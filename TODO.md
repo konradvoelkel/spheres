@@ -218,8 +218,12 @@ the atlas, not an item here.
   2026-12-07.
 - [ ] New literature: until the weekly stage of the leads pipeline runs, go through the daily leads by hand (read up to
   2026-12-25) and hand what is relevant to the literature campaign. To read next: 2612.32689 (Hurewicz image of $ko_{C_2}$).
-- [ ] Baer 2026 (arXiv 2609.23984; SPEC §2.3.2), what is left: the 127 groups for $n\geq36$, which need a larger window (`n_max` is 35); the groups behind the orders, where a source gives them
+- [ ] Baer 2026 (arXiv 2609.23984; SPEC §2.3.2), what is left: the 127 groups for $n\geq36$ (the window reaches them since 2026-12-25; 83 of them have a value from Thomeier, with the same order); the groups behind the orders, where a source gives them
   (first the joint work with Balderrama, Belmont and Isaksen that the paper announces for the metastable groups).
+- [ ] Near-stable groups after Thomeier (`thomeier_near_stable_orders_38_87`), what is left: the groups behind the 66 orders. His Satz 1.7 (c) gives them on three spheres of each
+  stem $r\equiv6$ mod 8 where $[\iota_{r+1},\iota_{r+1}]$ is not divisible by 2; a source for that condition has to be read.
+- [ ] Toda 2003 at 3, what is left: the extensions behind the 61 orders in `toda_2003_3_primary_orders_58_78`; the stems 76 and 77 (his Proposition 6.3 leaves two cases); the cell $(5,79)$, where table 6.5
+  and Theorem 6.4 differ.
 - [ ] $C_2$-unstable atlas, beyond the equivariant degree (in since 2026-12-08): low stems. An arXiv search
   (2026-12-08) found no further unstable values; tom Dieck II.4 gives none for $p-q\leq1$.
 - [ ] Explicit rational stems over Spec ℤ (proposal C-25): DFJK Cor. 6.2 with Borel 1974 and Soulé 1979 gives
@@ -310,9 +314,9 @@ Needs Konrad:
   the weight grading of the statement (it is the ungraded module), and the products $h_i\cdot$ in Lean.
 - [ ] Ext in Lean beyond t ≤ 30 (over ℂ, classical, modulo τ): the fast check (`MotivicBitCheck.lean`) stops at 30 because it encodes ξ₁ to ξ₄ only. Next: a fifth variable, rows by weight and
   only modulo τ, one proof per degree; from t = 34 on `pairCheck` must allow units with a higher power of τ. The plan and the measurements are in `research/verified-programs.md` §7.
-- [ ] The dataset of Lin, Wang and Xu beyond stem 127: it lists 636 differentials longer than $d_2$ in the stems 128 to 159. Read what the authors claim for these stems; if it holds, ranges like those to stem 127, with much smaller upper ends than our bounds (128: 20 instead of 43). And the full map
+- [ ] The dataset of Lin, Wang and Xu beyond stem 127: it lists 636 differentials longer than $d_2$ in the stems 128 to 159, and goes on to stem + filtration 261. Read what the authors claim for these stems; if it holds, ranges like those to stem 127, with much smaller upper ends than our bounds (128: 20 instead of 43). And the full map
   to tmf in `scripts/tmf_map.py`, which lowers twelve bounds by 1 (`research/stem-bounds.md` §5).
-- [ ] Bounds for the stems 91 to 158 (`research/stem-bounds.md`; tmf is in): the next step towards groups, for instance lower bounds from the Hurewicz image of tmf (Behrens–Mahowald–Quigley 2020) in the stems 128 to 158.
+- [ ] Bounds for the stems 91 to 176 (`research/stem-bounds.md`; tmf is in): the next step towards groups, for instance lower bounds from the Hurewicz image of tmf (Behrens–Mahowald–Quigley 2020) in the stems 128 to 176.
 - [ ] The stems 94 to 127 one by one, from the data set of Lin, Wang and Xu (ranges: `/ext/large/#ranges`): what is open in stem 93 are three questions on multiplication by 2; in 94, 98, 101,
   104, 105 and 123 one factor 2 of the order, each one differential (`research/stems-beyond-90.md`, "One open factor 2"). Settle them, and for the 3-primary part beyond stem 106 (upper bounds to stem 158: `research/odd-primes.md` §3, shown on `/ext/odd/3/`). The tables of `/ext/odd/` are from runs of at most 4 minutes; the runs of an hour and 32 GB per prime are to be done when the machine is free. Open there for Konrad (§4): the bounds as cells, Table A3.5 to stem 1000 as entries, two entries for `/dissent/`, publishing `oddnov`.
 - [ ] From Ext to the stems by rules (`research/stems-procedure.md` §7, rows 3 to 5): the full Leibniz rule with all classical $d_2$ (needs a longer product table, a run to ask for), differentials from hidden extensions in $C\tau$,

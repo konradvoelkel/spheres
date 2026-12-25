@@ -11,7 +11,7 @@ import { ATLAS_PRIMES, baseChar, defaultBase, fillBases, guessFor, locMark, MAP_
 import { generatorsLine, unstableLine } from "./elements.mjs";
 import { errataFor } from "./errata.mjs";
 import { groupPages } from "./group-index.mjs";
-import { cellUrl, kindOf, openPath, pageUrl, titlePlain } from "./links.mjs";
+import { cellUrl, kindOf, OPEN_SPLIT, openPath, pageUrl, titlePlain } from "./links.mjs";
 import { notesFor } from "./notes.mjs";
 import { problemsFor } from "./problems.mjs";
 import { citeInline } from "./sources.mjs";
@@ -377,6 +377,10 @@ function startCell(a, cells) {
   return cells.filter(isStart).sort(smaller)[0]?.id ?? null;
 }
 
+// The part of a large grid that is drawn first, [last x, last y]: the explorer adds the rest when the reader gets there
+// (explorer.js, grow); the table without JavaScript ends there (explorer.mjs), as a page may have 2 MB.
+const FIRST_PART = { classical_unstable: [73, 35] };
+
 /** The data module D of a page's grid, with the ids of the items, notes and errata the page must carry for it. */
 export function gridData(a, pg) {
   const data = new GridData(a);
@@ -384,6 +388,8 @@ export function gridData(a, pg) {
   const D = {
     atlas: a.id,
     openPath: openPath(a.id),
+    // the open cells of the larger spheres are on a second page: [first n of it, its path]
+    ...(OPEN_SPLIT[a.id] ? { openRest: [OPEN_SPLIT[a.id], openPath(a.id, { n: OPEN_SPLIT[a.id] })] } : {}),
     html: data.html,
     cells,
     items: allItems,
@@ -395,6 +401,7 @@ export function gridData(a, pg) {
     modes: a.modes,
     ranges: pg.ranges || a.ranges,
     start: startCell(a, cells),
+    ...(FIRST_PART[a.id] ? { first: FIRST_PART[a.id] } : {}),
     modeLabels: a.mode_labels,
     ...(a.row_names ? { rowNames: a.row_names } : {}),
     techniques: Object.keys(techniques),

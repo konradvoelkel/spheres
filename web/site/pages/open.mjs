@@ -14,6 +14,7 @@ import {
   kindOf,
   openAnchor,
   isSettled,
+  OPEN_SPLIT,
   openPath,
   problemUrl,
   SOLVED_PATH,
@@ -267,22 +268,33 @@ const GUESS_INTRO =
   "not fit, it is corrected, and where the known facts cannot be compared with a guess, there is none. <strong>A " +
   "wild guess is not mathematics</strong>: it is not a value of the atlas, not a conjecture and not a claim of " +
   "anyone's; it only shows which neighbouring value a first guess would copy.</p>";
-for (const aid of openAtlases) {
+// The pages of an atlas: [path, its cells, the spheres it covers, the other page]; one page, except where OPEN_SPLIT cuts.
+function openPages(aid) {
   const cs = openByAtlas[aid];
-  page(openPath(aid), {
-    title: `Open cells: ${atlasHead(aid)}`,
+  const cut = OPEN_SPLIT[aid];
+  if (!cut) return [[openPath(aid), cs, "", ""]];
+  const [low, rest] = [openPath(aid), openPath(aid, { n: cut })];
+  const link = (path, words) => ` The cells of ${words} are on <a href="${path}">a page of their own</a>.`;
+  return [
+    [low, cs.filter((c) => c.target.n < cut), `, spheres up to dimension ${cut - 1}`, link(rest, `the spheres from dimension ${cut} on`)],
+    [rest, cs.filter((c) => c.target.n >= cut), `, spheres from dimension ${cut} on`, link(low, "the smaller spheres")],
+  ];
+}
+for (const [aid, path, cs, part, other] of openAtlases.flatMap((aid) => openPages(aid).map((p) => [aid, ...p]))) {
+  page(path, {
+    title: `Open cells: ${atlasHead(aid)}${part}`,
     description:
       `The ${plural(cs.length, "cell")} of the ${atlasWords(aid)} atlas that the literature does not determine, ` +
       "each with its bounds, a wild guess and what the other atlases say.",
     sub: OPEN_ATLAS_SUB,
     ld: breadcrumbs([
       ["Open problems", "/open/"],
-      [atlasHead(aid), null],
+      [`${atlasHead(aid)}${part}`, null],
     ]),
     body:
-      `<h1 id="open-${aid}">Open cells: ${esc(atlasHead(aid))}</h1><p class="lede">The ${plural(cs.length, "cell")}` +
-      " of this atlas that the atlas does not determine, with the constraints coming from the other atlases " +
-      'through the maps. The <a href="/open/">open problems</a> page has the problems of the field and the ' +
+      `<h1 id="open-${aid}">Open cells: ${esc(atlasHead(aid))}${part}</h1><p class="lede">The ${plural(cs.length, "cell")}` +
+      ` of this atlas${part ? " on these spheres" : ""} that the atlas does not determine, with the constraints coming from the other atlases ` +
+      `through the maps.${other} The <a href="/open/">open problems</a> page has the problems of the field and the ` +
       `conjectures; the <a href="${atlasPath(aid)}">atlas</a> shows them in the grid.</p>\n` +
       `${GUESS_INTRO}<div class="tablewrap"><table class="open-cells"><thead><tr><th scope="col">Cell</th><th ` +
       'scope="col"><span aria-hidden="true">⚂ </span>Wild guess <span class="legend">(not mathematics)</span>' +

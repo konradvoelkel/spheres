@@ -1589,7 +1589,7 @@ The milestones after M9 (the site M10, the repository M11, submissions M12, data
 - Display windows (`atlases[].display` in the YAML; as of 2026-12-16): motivic unstable $p\le14$, $q\le7$,
   $m\in[-1,4]$, $t\in[-q,4]$; $C_2$ unstable $p\le8$, $q\le4$, $m\in[-1,4]$, $t\in[-q,4]$; motivic stable
   $m\in[-1,64]$, $w\in[-5,6]$; $\eta$-periodic $m\in[-1,24]$; $C_2$ stable $m\in[-3,12]$, $w\in[-9,16]$; classical
-  unstable $n\le35$, $k\in[-1,73]$; étale $n\le10$, $k\in[-1,13]$; classical stable $k\in[-1,126]$. The YAML is
+  unstable $n\le90$, $k\in[-1,89]$ (since 2026-12-25); étale $n\le10$, $k\in[-1,13]$; classical stable $k\in[-1,126]$. The YAML is
   authoritative. Cells beyond the sourced data stay empty ("nothing catalogued"), never open.
 - The boundary of the known stays visible (Konrad, 2026-12-04): `display` is the minimum window. If the last
   column (stem $k$ of the classical and étale atlases, Milnor–Witt stem $m$ of the stable motivic and $C_2$ atlases) has no
@@ -2317,6 +2317,7 @@ for ℤ/2 ⊕ ℤ/24) and the console's previews (1.7 MB). Now:
   write path is off the server's CSP says `connect-src 'none'`, and `import()` needs only `script-src 'self'`.
 - **Without JavaScript** the page shows the static table of the default view, each cell linked to its source, as
   before; until the module is loaded the reader sees that table. If loading fails, the page says so and keeps it.
+- **The unstable classical atlas to $S^{90}$** (2026-12-25): its table without JavaScript ends at $S^{35}$ and stem 73 (`FIRST_PART`), where the explorer's first drawing ends too: it adds the rest when the reader moves past the edge, asks for the whole grid or follows a link to a cell there; and its open cells are on two pages, up to $S^{24}$ and from $S^{25}$ on (`OPEN_SPLIT`).
 - **The check.** `web/build.mjs` fails on an HTML page above 2 MB and on a `data-src` without its module; the
   Playwright test `pages of sane size …` checks the sizes, the shared module and the table without JavaScript.
 
@@ -2950,7 +2951,7 @@ computations in Rust are connected to the formalisation in Lean.
 
 Konrad asked for a landing page with the question people type into a search engine as its heading: `/first-unknown-stable-stem/`, "What is the first
 unknown stable stem?". Its answers in this order: the published table (stem 84), what the atlas has for stem 84, the first gap of the atlas (85), the stems 91 to 93
-(conclusions of the atlas, `classical_stable_pi_91_lwx` and the entries after it), and the first stem with only a bound (94) and without one (154). The build fails when the data no longer agree with the stems the prose names. Linked from
+(conclusions of the atlas, `classical_stable_pi_91_lwx` and the entries after it), and the first stem with only a bound (94) and without one (178, with the table to stem + filtration 267). The build fails when the data no longer agree with the stems the prose names. Linked from
 the list of stems on `/classical-stable/`, the pages of the stems from 84 to 94 and `/open/`.
 
 The ranges for the 2-primary orders of the stems 91 to 127 (`data/ext/stem-ranges-lwx-2.json`, `/ext/large/#ranges`, the pages of the stems) are counted from the published data set

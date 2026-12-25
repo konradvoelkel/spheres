@@ -1,10 +1,11 @@
 """The large Ext table over C (SPEC §13.38): from the output of the atlas's fork of sseq to `data/ext/`.
 
-    uv run python scripts/ext_large.py TABLE.csv --tmax 202 --commit f2fe2a5 --reference DIR
+    uv run python scripts/ext_large.py TABLE.csv --tmax 267 --commit bc1744f507 --reference DIR
 
-TABLE.csv is written by `cmot_table.py` of https://github.com/konradvoelkel/sseq (ext/examples). DIR holds the
+TABLE.csv is written by `cmot_table.py` of https://github.com/konradvoelkel/sseq (ext/examples), or put together from `sphere.csv` and
+`products-sphere.csv` of its `cmot_tables`, which hold the same (checked for the table to 240). DIR holds the
 unpacked files of Beauvais-Feisthauer, Chua and Chatham, Zenodo 8021736: their classical Ext groups are compared with the table at tau = 1 in
-every bidegree, and their d_2 gives the number of classes left on the E_3 page. Two files are written:
+every bidegree of the stems they cover (to 256), and their d_2 gives the number of classes left on the E_3 page. Two files are written:
 
 - `motivic-c-large.csv.gz`: every class: stem, filtration, index, weight, the power of tau that kills it, and its products by the h_i;
 - `large-2.json`: what the table is, and the number of classes in every stem that is complete.
@@ -91,7 +92,8 @@ def main() -> None:
             (int(r["stem"]), int(r["Adams_filtration"])): int(r["rank"])
             for r in csv.DictReader(f)
         }
-    for n in range(1, a.tmax + 1):
+    last = min(a.tmax, max(n for n, _ in theirs))
+    for n in range(1, last + 1):
         for s in range(1, a.tmax - n + 1):
             if free[n, s] != theirs.get((n, s), 0):
                 raise SystemExit(
@@ -114,7 +116,7 @@ def main() -> None:
         "classes": len(rows),
         "classes_free": sum(e2.values()),
         "complete_to_stem": {"classical": cl, "C": mo},
-        "verification": f"at tau = 1 the number of classes agrees with Zenodo 8021736 in all {compared} bidegrees of positive stem; "
+        "verification": f"at tau = 1 the number of classes agrees with Zenodo 8021736 in all {compared} bidegrees of the stems 1 to {last}; "
         "e3 is computed from the d_2 published there; further checks in tests/test_ext_large.py",
         "columns": ["stem", "classical_e2", "classical_e3", "C_torsion"],
         "rows": [

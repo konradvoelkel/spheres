@@ -18402,4 +18402,4724 @@ theorem baer_order_two_stems_36_48.n3_i50 :
   sorry
 -- ATLAS-STUB-END: baer_order_two_stems_36_48.n3_i50
 
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n30_i64  sha256:d1a84f4718fb9fe3
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n30_i64`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/8. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n30_i64 :
+    Nonempty (Additive (SpherePi 30 64) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n30_i64
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n31_i65  sha256:b0913141d7f82f7e
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n31_i65`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/8. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n31_i65 :
+    Nonempty (Additive (SpherePi 31 65) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n31_i65
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n31_i67  sha256:c6ff553cf10485a1
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n31_i67`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n31_i67 :
+    Nonempty (Additive (SpherePi 31 67) ≃+ ZMod 2 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n31_i67
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n32_i66  sha256:30f69e7cf888c46e
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n32_i66`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + (Z/8)^2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n32_i66 :
+    Nonempty (Additive (SpherePi 32 66) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × (ZMod 8 × ZMod 8) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n32_i66
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n32_i68  sha256:209cf71e983ec033
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n32_i68`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n32_i68 :
+    Nonempty (Additive (SpherePi 32 68) ≃+ ZMod 2 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n32_i68
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n33_i67  sha256:c43efbda3d1bd521
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n33_i67`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/8. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n33_i67 :
+    Nonempty (Additive (SpherePi 33 67) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n33_i67
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n33_i69  sha256:d509e9ee202d93bc
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n33_i69`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n33_i69 :
+    Nonempty (Additive (SpherePi 33 69) ≃+ ZMod 2 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n33_i69
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n33_i70  sha256:45e89382e929343e
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n33_i70`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n33_i70 :
+    Nonempty (Additive (SpherePi 33 70) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n33_i70
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n34_i68  sha256:3263b429542127bc
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n34_i68`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + (Z/4)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n34_i68 :
+    Nonempty (Additive (SpherePi 34 68) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n34_i68
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n34_i69  sha256:7877050513862b34
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n34_i69`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8 + Z/27 + Z/7 + Z/19. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n34_i69 :
+    Nonempty (Additive (SpherePi 34 69) ≃+ (ZMod 2 × ZMod 2) × ZMod 8 × ZMod 27 × ZMod 7 × ZMod 19) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n34_i69
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n34_i70  sha256:cb86b3eaec66f733
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n34_i70`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/4 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n34_i70 :
+    Nonempty (Additive (SpherePi 34 70) ≃+ ZMod 2 × ZMod 4 × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n34_i70
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n34_i71  sha256:8eeec49d07578312
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n34_i71`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n34_i71 :
+    Nonempty (Additive (SpherePi 34 71) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n34_i71
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n35_i69  sha256:379480312df378e6
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n35_i69`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n35_i69 :
+    Nonempty (Additive (SpherePi 35 69) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n35_i69
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n35_i70  sha256:21ed9c2fbe35858f
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n35_i70`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8 + Z/27 + Z/7 + Z/19. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n35_i70 :
+    Nonempty (Additive (SpherePi 35 70) ≃+ (ZMod 2 × ZMod 2) × ZMod 8 × ZMod 27 × ZMod 7 × ZMod 19) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n35_i70
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n35_i71  sha256:947af5cc55e90c94
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n35_i71`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n35_i71 :
+    Nonempty (Additive (SpherePi 35 71) ≃+ (ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n35_i71
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n35_i72  sha256:f0bb55c63a03cda3
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n35_i72`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n35_i72 :
+    Nonempty (Additive (SpherePi 35 72) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n35_i72
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n36_i71  sha256:75c4b38eff5a8737
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n36_i71`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^2 + Z/8 + Z/27 + Z/7 + Z/19. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n36_i71 :
+    Nonempty (Additive (SpherePi 36 71) ≃+ ℤ × (ZMod 2 × ZMod 2) × ZMod 8 × ZMod 27 × ZMod 7 × ZMod 19) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n36_i71
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n36_i72  sha256:889596d2d50ff286
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n36_i72`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n36_i72 :
+    Nonempty (Additive (SpherePi 36 72) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n36_i72
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n36_i73  sha256:dd83694437e5bae9
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n36_i73`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n36_i73 :
+    Nonempty (Additive (SpherePi 36 73) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n36_i73
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n36_i76  sha256:5de1bed819790972
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n36_i76`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n36_i76 :
+    Nonempty (Additive (SpherePi 36 76) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n36_i76
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n36_i77  sha256:0eab17f2fe17ddba
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n36_i77`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n36_i77 :
+    Nonempty (Additive (SpherePi 36 77) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n36_i77
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n37_i73  sha256:57fd50218c217ce7
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n37_i73`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n37_i73 :
+    Nonempty (Additive (SpherePi 37 73) ≃+ (ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n37_i73
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n37_i74  sha256:1ea52ce3b3e03a7b
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n37_i74`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n37_i74 :
+    Nonempty (Additive (SpherePi 37 74) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n37_i74
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n37_i77  sha256:c8bc26b2360c7ecb
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n37_i77`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n37_i77 :
+    Nonempty (Additive (SpherePi 37 77) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n37_i77
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n37_i78  sha256:a2efac574d297e99
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n37_i78`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n37_i78 :
+    Nonempty (Additive (SpherePi 37 78) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n37_i78
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n38_i75  sha256:096489af5123c8b9
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n38_i75`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n38_i75 :
+    Nonempty (Additive (SpherePi 38 75) ≃+ ℤ × (ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n38_i75
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n38_i77  sha256:7a8f09e04cd1716e
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n38_i77`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/16 + (Z/3)^2 + Z/25 + Z/11. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n38_i77 :
+    Nonempty (Additive (SpherePi 38 77) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16 × (ZMod 3 × ZMod 3) × ZMod 25 × ZMod 11) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n38_i77
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n38_i78  sha256:5027e33c1a710ef7
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n38_i78`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + (Z/4)^2 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n38_i78 :
+    Nonempty (Additive (SpherePi 38 78) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n38_i78
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n38_i79  sha256:3278d620bd8025d9
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n38_i79`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n38_i79 :
+    Nonempty (Additive (SpherePi 38 79) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n38_i79
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n38_i80  sha256:8242d8d096b7842d
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n38_i80`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + (Z/8)^2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n38_i80 :
+    Nonempty (Additive (SpherePi 38 80) ≃+ (ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n38_i80
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n39_i78  sha256:0fdcd831fb3585fa
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n39_i78`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/16 + (Z/3)^2 + Z/25 + Z/11. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n39_i78 :
+    Nonempty (Additive (SpherePi 39 78) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16 × (ZMod 3 × ZMod 3) × ZMod 25 × ZMod 11) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n39_i78
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n39_i79  sha256:faad2e0a75d91bc7
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n39_i79`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n39_i79 :
+    Nonempty (Additive (SpherePi 39 79) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n39_i79
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n39_i80  sha256:fab9ce89a4e78ad6
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n39_i80`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n39_i80 :
+    Nonempty (Additive (SpherePi 39 80) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n39_i80
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n39_i81  sha256:0488e80ed04a0c3a
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n39_i81`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + (Z/8)^2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n39_i81 :
+    Nonempty (Additive (SpherePi 39 81) ≃+ (ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n39_i81
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n39_i83  sha256:dcf99b8da62d21b2
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n39_i83`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n39_i83 :
+    Nonempty (Additive (SpherePi 39 83) ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n39_i83
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n40_i79  sha256:97f51eec50552cff
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n40_i79`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^5 + Z/16 + (Z/3)^2 + Z/25 + Z/11. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n40_i79 :
+    Nonempty (Additive (SpherePi 40 79) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16 × (ZMod 3 × ZMod 3) × ZMod 25 × ZMod 11) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n40_i79
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n40_i80  sha256:4bdd5038d6cf6da7
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n40_i80`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n40_i80 :
+    Nonempty (Additive (SpherePi 40 80) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n40_i80
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n40_i81  sha256:5838b7a92f028d53
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n40_i81`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^7. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n40_i81 :
+    Nonempty (Additive (SpherePi 40 81) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n40_i81
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n40_i82  sha256:e97f0a1bdc807eea
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n40_i82`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + (Z/8)^3 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n40_i82 :
+    Nonempty (Additive (SpherePi 40 82) ≃+ (ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8 × ZMod 8) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n40_i82
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n40_i84  sha256:810de2e44d5e8731
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n40_i84`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n40_i84 :
+    Nonempty (Additive (SpherePi 40 84) ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n40_i84
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n41_i81  sha256:d4a0c2c4382b6121
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n41_i81`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n41_i81 :
+    Nonempty (Additive (SpherePi 41 81) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n41_i81
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n41_i82  sha256:d4586da882eb7218
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n41_i82`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n41_i82 :
+    Nonempty (Additive (SpherePi 41 82) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n41_i82
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n41_i83  sha256:d1c38d44347bfdba
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n41_i83`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + (Z/8)^2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n41_i83 :
+    Nonempty (Additive (SpherePi 41 83) ≃+ (ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n41_i83
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n41_i85  sha256:61b1457b70c9b58b
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n41_i85`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n41_i85 :
+    Nonempty (Additive (SpherePi 41 85) ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n41_i85
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n41_i86  sha256:de1d3d2645be124a
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n41_i86`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/16 + Z/9 + Z/5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n41_i86 :
+    Nonempty (Additive (SpherePi 41 86) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16 × ZMod 9 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n41_i86
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n42_i83  sha256:117a2fc4422d4ee6
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n42_i83`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n42_i83 :
+    Nonempty (Additive (SpherePi 42 83) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n42_i83
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n42_i84  sha256:d7bb1c53d3564a5f
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n42_i84`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/8 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n42_i84 :
+    Nonempty (Additive (SpherePi 42 84) ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n42_i84
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n42_i85  sha256:ed662713337d0826
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n42_i85`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + Z/3 + Z/23. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n42_i85 :
+    Nonempty (Additive (SpherePi 42 85) ≃+ ZMod 8 × ZMod 3 × ZMod 23) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n42_i85
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n42_i86  sha256:59cf7a970435836d
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n42_i86`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/4 + Z/8 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n42_i86 :
+    Nonempty (Additive (SpherePi 42 86) ≃+ ZMod 4 × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n42_i86
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n42_i87  sha256:e2df3ece92fb0b80
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n42_i87`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/16 + Z/9 + Z/5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n42_i87 :
+    Nonempty (Additive (SpherePi 42 87) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16 × ZMod 9 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n42_i87
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n43_i85  sha256:d363fb1014ff37af
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n43_i85`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/8 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n43_i85 :
+    Nonempty (Additive (SpherePi 43 85) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n43_i85
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n43_i86  sha256:411e4c885ddb0938
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n43_i86`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + Z/3 + Z/23. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n43_i86 :
+    Nonempty (Additive (SpherePi 43 86) ≃+ ZMod 8 × ZMod 3 × ZMod 23) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n43_i86
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n43_i87  sha256:76e5c88834c00e63
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n43_i87`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/8. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n43_i87 :
+    Nonempty (Additive (SpherePi 43 87) ≃+ ZMod 2 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n43_i87
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n43_i88  sha256:afa5941ad1e52247
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n43_i88`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/16 + Z/9 + Z/5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n43_i88 :
+    Nonempty (Additive (SpherePi 43 88) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16 × ZMod 9 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n43_i88
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n44_i87  sha256:21ebadbf2798d58c
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n44_i87`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + Z/8 + Z/3 + Z/23. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n44_i87 :
+    Nonempty (Additive (SpherePi 44 87) ≃+ ℤ × ZMod 8 × ZMod 3 × ZMod 23) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n44_i87
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n44_i88  sha256:56d79acbe222f657
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n44_i88`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n44_i88 :
+    Nonempty (Additive (SpherePi 44 88) ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n44_i88
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n44_i89  sha256:ce08df758be3bc7e
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n44_i89`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/16 + Z/9 + Z/5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n44_i89 :
+    Nonempty (Additive (SpherePi 44 89) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16 × ZMod 9 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n44_i89
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n44_i92  sha256:0eb43d9cfd063edd
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n44_i92`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n44_i92 :
+    Nonempty (Additive (SpherePi 44 92) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n44_i92
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n44_i93  sha256:cbf9051b14da5a50
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n44_i93`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n44_i93 :
+    Nonempty (Additive (SpherePi 44 93) ≃+ (ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n44_i93
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n45_i89  sha256:d683fd03ffa64154
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n45_i89`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/8. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n45_i89 :
+    Nonempty (Additive (SpherePi 45 89) ≃+ ZMod 2 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n45_i89
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n45_i90  sha256:40d3e222ffa1816c
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n45_i90`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/16 + Z/9 + Z/5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n45_i90 :
+    Nonempty (Additive (SpherePi 45 90) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16 × ZMod 9 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n45_i90
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n45_i93  sha256:05c062921ea50895
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n45_i93`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n45_i93 :
+    Nonempty (Additive (SpherePi 45 93) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n45_i93
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n45_i94  sha256:f8260e3edd625ca7
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n45_i94`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n45_i94 :
+    Nonempty (Additive (SpherePi 45 94) ≃+ (ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n45_i94
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n46_i91  sha256:26663147b9692b5b
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n46_i91`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^3 + Z/16 + Z/9 + Z/5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n46_i91 :
+    Nonempty (Additive (SpherePi 46 91) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16 × ZMod 9 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n46_i91
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n46_i93  sha256:b4f70695826de711
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n46_i93`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/32 + Z/3 + Z/9 + Z/5 + Z/7 + Z/13. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n46_i93 :
+    Nonempty (Additive (SpherePi 46 93) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 32 × ZMod 3 × ZMod 9 × ZMod 5 × ZMod 7 × ZMod 13) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n46_i93
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n46_i94  sha256:245a62286caa45d1
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n46_i94`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + (Z/4)^2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n46_i94 :
+    Nonempty (Additive (SpherePi 46 94) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n46_i94
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n46_i95  sha256:b8b909e17e8f8304
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n46_i95`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n46_i95 :
+    Nonempty (Additive (SpherePi 46 95) ≃+ (ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n46_i95
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n46_i96  sha256:7c5187d6a7134ac1
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n46_i96`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/8 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n46_i96 :
+    Nonempty (Additive (SpherePi 46 96) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n46_i96
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n47_i94  sha256:1d20c4c0e20ac000
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n47_i94`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/32 + Z/3 + Z/9 + Z/5 + Z/7 + Z/13. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n47_i94 :
+    Nonempty (Additive (SpherePi 47 94) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 32 × ZMod 3 × ZMod 9 × ZMod 5 × ZMod 7 × ZMod 13) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n47_i94
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n47_i95  sha256:092e1f3b9f892a1f
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n47_i95`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n47_i95 :
+    Nonempty (Additive (SpherePi 47 95) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n47_i95
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n47_i96  sha256:297f47f0ef04d7f8
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n47_i96`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n47_i96 :
+    Nonempty (Additive (SpherePi 47 96) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n47_i96
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n47_i97  sha256:49aa3ac209ef6136
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n47_i97`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/8 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n47_i97 :
+    Nonempty (Additive (SpherePi 47 97) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n47_i97
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n47_i99  sha256:c83ce915f34212f6
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n47_i99`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n47_i99 :
+    Nonempty (Additive (SpherePi 47 99) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n47_i99
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n48_i100  sha256:34e98c8f3aba5bb7
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n48_i100`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n48_i100 :
+    Nonempty (Additive (SpherePi 48 100) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n48_i100
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n48_i95  sha256:d68abbfa527ba467
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n48_i95`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^3 + Z/4 + Z/32 + Z/3 + Z/9 + Z/5 + Z/7 + Z/13. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n48_i95 :
+    Nonempty (Additive (SpherePi 48 95) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 32 × ZMod 3 × ZMod 9 × ZMod 5 × ZMod 7 × ZMod 13) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n48_i95
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n48_i96  sha256:86037a297fc4f853
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n48_i96`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n48_i96 :
+    Nonempty (Additive (SpherePi 48 96) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n48_i96
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n48_i97  sha256:bc74c84f59137827
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n48_i97`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n48_i97 :
+    Nonempty (Additive (SpherePi 48 97) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n48_i97
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n48_i98  sha256:58fb70d5e2805600
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n48_i98`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + (Z/8)^2 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n48_i98 :
+    Nonempty (Additive (SpherePi 48 98) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n48_i98
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n49_i101  sha256:b612cd5ba56201f2
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n49_i101`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n49_i101 :
+    Nonempty (Additive (SpherePi 49 101) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n49_i101
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n49_i102  sha256:945b402dd816e7a9
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n49_i102`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n49_i102 :
+    Nonempty (Additive (SpherePi 49 102) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n49_i102
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n49_i97  sha256:516eaba47d0200a8
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n49_i97`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n49_i97 :
+    Nonempty (Additive (SpherePi 49 97) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n49_i97
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n49_i98  sha256:04a50f1451e4f7b8
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n49_i98`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n49_i98 :
+    Nonempty (Additive (SpherePi 49 98) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n49_i98
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n49_i99  sha256:4681d32d62d3f1c7
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n49_i99`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/8 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n49_i99 :
+    Nonempty (Additive (SpherePi 49 99) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n49_i99
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n50_i100  sha256:754272ecbdfc9a17
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n50_i100`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n50_i100 :
+    Nonempty (Additive (SpherePi 50 100) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n50_i100
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n50_i101  sha256:0a3a9d745a13c736
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n50_i101`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + (Z/8)^2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n50_i101 :
+    Nonempty (Additive (SpherePi 50 101) ≃+ ZMod 2 × (ZMod 8 × ZMod 8) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n50_i101
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n50_i102  sha256:9872b44c89f90e20
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n50_i102`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n50_i102 :
+    Nonempty (Additive (SpherePi 50 102) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n50_i102
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n50_i103  sha256:27407690ecacde9e
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n50_i103`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n50_i103 :
+    Nonempty (Additive (SpherePi 50 103) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n50_i103
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n50_i99  sha256:3134d350a3b28c2f
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n50_i99`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n50_i99 :
+    Nonempty (Additive (SpherePi 50 99) ≃+ ℤ × (ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n50_i99
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n51_i101  sha256:73883779f7bb0976
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n51_i101`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n51_i101 :
+    Nonempty (Additive (SpherePi 51 101) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n51_i101
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n51_i102  sha256:ffd60f6ae863d85a
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n51_i102`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + (Z/8)^2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n51_i102 :
+    Nonempty (Additive (SpherePi 51 102) ≃+ ZMod 2 × (ZMod 8 × ZMod 8) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n51_i102
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n51_i103  sha256:9ccee15673687faf
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n51_i103`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n51_i103 :
+    Nonempty (Additive (SpherePi 51 103) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n51_i103
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n51_i104  sha256:9c7bccff4135234d
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n51_i104`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n51_i104 :
+    Nonempty (Additive (SpherePi 51 104) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n51_i104
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n52_i103  sha256:1fb4c74d568f8ff9
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n52_i103`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + Z/2 + (Z/8)^2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n52_i103 :
+    Nonempty (Additive (SpherePi 52 103) ≃+ ℤ × ZMod 2 × (ZMod 8 × ZMod 8) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n52_i103
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n52_i104  sha256:aecae694eb65df93
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n52_i104`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n52_i104 :
+    Nonempty (Additive (SpherePi 52 104) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n52_i104
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n52_i105  sha256:a5f15163080f3d81
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n52_i105`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n52_i105 :
+    Nonempty (Additive (SpherePi 52 105) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n52_i105
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n52_i108  sha256:28ad6b556f2f4f44
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n52_i108`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n52_i108 :
+    Nonempty (Additive (SpherePi 52 108) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n52_i108
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n52_i109  sha256:2459290c138d16ba
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n52_i109`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n52_i109 :
+    Nonempty (Additive (SpherePi 52 109) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n52_i109
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n53_i105  sha256:400e67f518608259
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n53_i105`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n53_i105 :
+    Nonempty (Additive (SpherePi 53 105) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n53_i105
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n53_i106  sha256:dd259032cc7bbd88
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n53_i106`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n53_i106 :
+    Nonempty (Additive (SpherePi 53 106) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n53_i106
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n53_i109  sha256:e7c6cded8c672c3a
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n53_i109`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n53_i109 :
+    Nonempty (Additive (SpherePi 53 109) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n53_i109
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n53_i110  sha256:1de83b0086582c7c
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n53_i110`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n53_i110 :
+    Nonempty (Additive (SpherePi 53 110) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n53_i110
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n54_i107  sha256:b05a9c69bb60915a
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n54_i107`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n54_i107 :
+    Nonempty (Additive (SpherePi 54 107) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n54_i107
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n54_i109  sha256:9eab458f1b0754a9
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n54_i109`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/16 + (Z/3)^2 + Z/5 + Z/29. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n54_i109 :
+    Nonempty (Additive (SpherePi 54 109) ≃+ ZMod 16 × (ZMod 3 × ZMod 3) × ZMod 5 × ZMod 29) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n54_i109
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n54_i110  sha256:df298cf16ec93e1c
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n54_i110`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n54_i110 :
+    Nonempty (Additive (SpherePi 54 110) ≃+ ZMod 2 × ZMod 4 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n54_i110
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n54_i111  sha256:6eb89f02fee307bd
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n54_i111`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n54_i111 :
+    Nonempty (Additive (SpherePi 54 111) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n54_i111
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n54_i112  sha256:99e4902e05e76e43
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n54_i112`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n54_i112 :
+    Nonempty (Additive (SpherePi 54 112) ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n54_i112
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n55_i110  sha256:3f25ccce35aad98b
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n55_i110`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/16 + (Z/3)^2 + Z/5 + Z/29. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n55_i110 :
+    Nonempty (Additive (SpherePi 55 110) ≃+ ZMod 16 × (ZMod 3 × ZMod 3) × ZMod 5 × ZMod 29) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n55_i110
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n55_i111  sha256:dcdf7192e27ad31f
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n55_i111`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n55_i111 :
+    Nonempty (Additive (SpherePi 55 111) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n55_i111
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n55_i112  sha256:84d15838f95a2386
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n55_i112`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n55_i112 :
+    Nonempty (Additive (SpherePi 55 112) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n55_i112
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n55_i113  sha256:0b6d1d985c2ca29f
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n55_i113`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n55_i113 :
+    Nonempty (Additive (SpherePi 55 113) ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n55_i113
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n55_i115  sha256:c9da8f8e70fc3342
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n55_i115`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n55_i115 :
+    Nonempty (Additive (SpherePi 55 115) ≃+ ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n55_i115
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n56_i111  sha256:0494e7ce7db269a4
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n56_i111`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + Z/16 + (Z/3)^2 + Z/5 + Z/29. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n56_i111 :
+    Nonempty (Additive (SpherePi 56 111) ≃+ ℤ × ZMod 16 × (ZMod 3 × ZMod 3) × ZMod 5 × ZMod 29) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n56_i111
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n56_i112  sha256:fb47ca15258b26e7
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n56_i112`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n56_i112 :
+    Nonempty (Additive (SpherePi 56 112) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n56_i112
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n56_i113  sha256:27ee0d899271b2a5
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n56_i113`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n56_i113 :
+    Nonempty (Additive (SpherePi 56 113) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n56_i113
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n56_i114  sha256:388925ba509bf738
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n56_i114`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + (Z/8)^2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n56_i114 :
+    Nonempty (Additive (SpherePi 56 114) ≃+ (ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n56_i114
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n56_i116  sha256:9fbcc632280dc407
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n56_i116`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n56_i116 :
+    Nonempty (Additive (SpherePi 56 116) ≃+ ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n56_i116
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n57_i113  sha256:840d75ed30ee709f
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n57_i113`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n57_i113 :
+    Nonempty (Additive (SpherePi 57 113) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n57_i113
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n57_i114  sha256:aab561073b1c1810
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n57_i114`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n57_i114 :
+    Nonempty (Additive (SpherePi 57 114) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n57_i114
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n57_i115  sha256:18f153459ff3923b
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n57_i115`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n57_i115 :
+    Nonempty (Additive (SpherePi 57 115) ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n57_i115
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n57_i117  sha256:aaab3fd79cfb6034
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n57_i117`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n57_i117 :
+    Nonempty (Additive (SpherePi 57 117) ≃+ ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n57_i117
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n57_i118  sha256:73a5cd41b4ec4b04
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n57_i118`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n57_i118 :
+    Nonempty (Additive (SpherePi 57 118) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n57_i118
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n58_i115  sha256:200bc33014dcb59c
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n58_i115`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n58_i115 :
+    Nonempty (Additive (SpherePi 58 115) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n58_i115
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n58_i116  sha256:4bcb6b49a9c7abc3
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n58_i116`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n58_i116 :
+    Nonempty (Additive (SpherePi 58 116) ≃+ (ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n58_i116
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n58_i117  sha256:ae38199dc0cb10c0
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n58_i117`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n58_i117 :
+    Nonempty (Additive (SpherePi 58 117) ≃+ (ZMod 2 × ZMod 2) × ZMod 8 × ZMod 9 × ZMod 7 × ZMod 11 × ZMod 31) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n58_i117
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n58_i118  sha256:a0173c3c602b48bb
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n58_i118`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/4)^2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n58_i118 :
+    Nonempty (Additive (SpherePi 58 118) ≃+ (ZMod 4 × ZMod 4) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n58_i118
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n58_i119  sha256:abb75e060d3a7f83
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n58_i119`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n58_i119 :
+    Nonempty (Additive (SpherePi 58 119) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n58_i119
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n59_i117  sha256:07e08e0c2bc854e9
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n59_i117`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n59_i117 :
+    Nonempty (Additive (SpherePi 59 117) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n59_i117
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n59_i118  sha256:6f1e31e392664121
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n59_i118`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n59_i118 :
+    Nonempty (Additive (SpherePi 59 118) ≃+ (ZMod 2 × ZMod 2) × ZMod 8 × ZMod 9 × ZMod 7 × ZMod 11 × ZMod 31) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n59_i118
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n59_i119  sha256:4e48225e867d19ec
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n59_i119`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n59_i119 :
+    Nonempty (Additive (SpherePi 59 119) ≃+ ZMod 2 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n59_i119
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n59_i120  sha256:fb2334c5a0543651
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n59_i120`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n59_i120 :
+    Nonempty (Additive (SpherePi 59 120) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n59_i120
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n60_i119  sha256:0e99ed0f250dd182
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n60_i119`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^2 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n60_i119 :
+    Nonempty (Additive (SpherePi 60 119) ≃+ ℤ × (ZMod 2 × ZMod 2) × ZMod 8 × ZMod 9 × ZMod 7 × ZMod 11 × ZMod 31) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n60_i119
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n60_i120  sha256:1bd4482dd8483103
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n60_i120`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n60_i120 :
+    Nonempty (Additive (SpherePi 60 120) ≃+ (ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n60_i120
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n60_i121  sha256:fefac3d0cf0dfded
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n60_i121`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n60_i121 :
+    Nonempty (Additive (SpherePi 60 121) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n60_i121
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n60_i125  sha256:cef5866fa0b94b7c
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n60_i125`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^9 + Z/4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n60_i125 :
+    Nonempty (Additive (SpherePi 60 125) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n60_i125
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n61_i121  sha256:b1eb1c2b5ab40537
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n61_i121`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n61_i121 :
+    Nonempty (Additive (SpherePi 61 121) ≃+ ZMod 2 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n61_i121
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n61_i122  sha256:a9df1ba513fa0954
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n61_i122`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n61_i122 :
+    Nonempty (Additive (SpherePi 61 122) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n61_i122
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n61_i126  sha256:ea15a2af94577542
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n61_i126`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^9 + Z/4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n61_i126 :
+    Nonempty (Additive (SpherePi 61 126) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n61_i126
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n62_i123  sha256:6003edba75e48997
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n62_i123`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n62_i123 :
+    Nonempty (Additive (SpherePi 62 123) ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n62_i123
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n62_i125  sha256:7e2868ff1d9bbbd4
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n62_i125`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n62_i125 :
+    Nonempty (Additive (SpherePi 62 125) ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 128 × ZMod 3 × ZMod 5 × ZMod 17) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n62_i125
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n62_i127  sha256:504923e6c60b952d
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n62_i127`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^9 + Z/4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n62_i127 :
+    Nonempty (Additive (SpherePi 62 127) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n62_i127
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n62_i128  sha256:825af222aadb18d1
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n62_i128`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/8)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n62_i128 :
+    Nonempty (Additive (SpherePi 62 128) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n62_i128
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n63_i126  sha256:5fb89b7c04bc5b02
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n63_i126`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n63_i126 :
+    Nonempty (Additive (SpherePi 63 126) ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 128 × ZMod 3 × ZMod 5 × ZMod 17) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n63_i126
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n63_i127  sha256:f712a0e371a93aa1
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n63_i127`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n63_i127 :
+    Nonempty (Additive (SpherePi 63 127) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n63_i127
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n63_i128  sha256:ab81c2f7de185677
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n63_i128`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^10 + Z/4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n63_i128 :
+    Nonempty (Additive (SpherePi 63 128) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n63_i128
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n63_i129  sha256:6c3933d0374ae33c
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n63_i129`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/8)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n63_i129 :
+    Nonempty (Additive (SpherePi 63 129) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n63_i129
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n63_i131  sha256:5cb86e83f4c09ffd
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n63_i131`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n63_i131 :
+    Nonempty (Additive (SpherePi 63 131) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n63_i131
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n64_i127  sha256:eb57ed4e4dd0b110
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n64_i127`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^2 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n64_i127 :
+    Nonempty (Additive (SpherePi 64 127) ≃+ ℤ × (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 128 × ZMod 3 × ZMod 5 × ZMod 17) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n64_i127
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n64_i128  sha256:903ec22f848e7bbc
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n64_i128`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^8 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n64_i128 :
+    Nonempty (Additive (SpherePi 64 128) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n64_i128
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n64_i129  sha256:555d435e7b2dbdad
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n64_i129`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^11 + Z/4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n64_i129 :
+    Nonempty (Additive (SpherePi 64 129) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n64_i129
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n64_i130  sha256:8a57a31abbd730e5
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n64_i130`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/8)^3 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n64_i130 :
+    Nonempty (Additive (SpherePi 64 130) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8 × ZMod 8) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n64_i130
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n64_i132  sha256:6ea82062a7d6c090
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n64_i132`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n64_i132 :
+    Nonempty (Additive (SpherePi 64 132) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n64_i132
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n65_i129  sha256:9b33a49543643fe0
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n65_i129`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n65_i129 :
+    Nonempty (Additive (SpherePi 65 129) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n65_i129
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n65_i130  sha256:4e2b1140655305d8
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n65_i130`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^10 + Z/4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n65_i130 :
+    Nonempty (Additive (SpherePi 65 130) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n65_i130
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n65_i131  sha256:4c9f0197011bdf83
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n65_i131`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/8)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n65_i131 :
+    Nonempty (Additive (SpherePi 65 131) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n65_i131
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n65_i133  sha256:b0fe3a0573cbf37b
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n65_i133`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n65_i133 :
+    Nonempty (Additive (SpherePi 65 133) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n65_i133
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n65_i134  sha256:c7008cb39ac5e921
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n65_i134`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n65_i134 :
+    Nonempty (Additive (SpherePi 65 134) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n65_i134
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n66_i131  sha256:4e1c626b2ab61fdf
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n66_i131`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^9 + Z/4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n66_i131 :
+    Nonempty (Additive (SpherePi 66 131) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n66_i131
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n66_i132  sha256:4114fbb3c29d3296
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n66_i132`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4 + Z/8. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n66_i132 :
+    Nonempty (Additive (SpherePi 66 132) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n66_i132
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n66_i133  sha256:e51d9c09e9b8feda
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n66_i133`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/8 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n66_i133 :
+    Nonempty (Additive (SpherePi 66 133) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n66_i133
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n66_i134  sha256:0663a0288f06067a
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n66_i134`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n66_i134 :
+    Nonempty (Additive (SpherePi 66 134) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n66_i134
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n66_i135  sha256:f0dbacda20fa3a64
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n66_i135`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n66_i135 :
+    Nonempty (Additive (SpherePi 66 135) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n66_i135
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n67_i133  sha256:95f79a54c5dfe882
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n67_i133`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/8. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n67_i133 :
+    Nonempty (Additive (SpherePi 67 133) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n67_i133
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n67_i134  sha256:121366818a1a129e
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n67_i134`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/8 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n67_i134 :
+    Nonempty (Additive (SpherePi 67 134) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n67_i134
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n67_i135  sha256:52ccea4f8b67ca67
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n67_i135`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n67_i135 :
+    Nonempty (Additive (SpherePi 67 135) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n67_i135
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n67_i136  sha256:920dfdc134598206
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n67_i136`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n67_i136 :
+    Nonempty (Additive (SpherePi 67 136) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n67_i136
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n68_i135  sha256:5443ad7da76a22d0
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n68_i135`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^3 + Z/4 + Z/8 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n68_i135 :
+    Nonempty (Additive (SpherePi 68 135) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n68_i135
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n68_i136  sha256:26042a8853b43b9e
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n68_i136`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n68_i136 :
+    Nonempty (Additive (SpherePi 68 136) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n68_i136
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n68_i137  sha256:ad49f1b509a35ea9
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n68_i137`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n68_i137 :
+    Nonempty (Additive (SpherePi 68 137) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n68_i137
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n68_i140  sha256:03c8695bbe6cde03
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n68_i140`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^8 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n68_i140 :
+    Nonempty (Additive (SpherePi 68 140) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n68_i140
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n68_i141  sha256:1650dd19f84b9fd6
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n68_i141`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^7. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n68_i141 :
+    Nonempty (Additive (SpherePi 68 141) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n68_i141
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n69_i137  sha256:c5c856be284f6f04
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n69_i137`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n69_i137 :
+    Nonempty (Additive (SpherePi 69 137) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n69_i137
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n69_i138  sha256:542382ad94032880
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n69_i138`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n69_i138 :
+    Nonempty (Additive (SpherePi 69 138) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n69_i138
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n69_i141  sha256:3080ecd2c99aab87
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n69_i141`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^8 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n69_i141 :
+    Nonempty (Additive (SpherePi 69 141) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n69_i141
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n69_i142  sha256:f8bf59b60ffdf9ad
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n69_i142`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^7. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n69_i142 :
+    Nonempty (Additive (SpherePi 69 142) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n69_i142
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n70_i139  sha256:dc5e455388e8d95a
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n70_i139`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n70_i139 :
+    Nonempty (Additive (SpherePi 70 139) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n70_i139
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n70_i141  sha256:ddf3c7d61e075898
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n70_i141`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4 + Z/8 + Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n70_i141 :
+    Nonempty (Additive (SpherePi 70 141) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 16 × ZMod 27 × ZMod 5 × ZMod 7 × ZMod 13 × ZMod 19 × ZMod 37) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n70_i141
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n70_i142  sha256:4efd3f9978731313
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n70_i142`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^8 + Z/4 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n70_i142 :
+    Nonempty (Additive (SpherePi 70 142) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n70_i142
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n70_i143  sha256:1d1a5bc3ccb5feaf
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n70_i143`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^7. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n70_i143 :
+    Nonempty (Additive (SpherePi 70 143) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n70_i143
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n70_i144  sha256:41109ec8db17da64
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n70_i144`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + (Z/4)^3 + Z/8 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n70_i144 :
+    Nonempty (Additive (SpherePi 70 144) ≃+ ZMod 2 × (ZMod 4 × ZMod 4 × ZMod 4) × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n70_i144
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n71_i142  sha256:05569be401912a43
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n71_i142`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4 + Z/8 + Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n71_i142 :
+    Nonempty (Additive (SpherePi 71 142) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 16 × ZMod 27 × ZMod 5 × ZMod 7 × ZMod 13 × ZMod 19 × ZMod 37) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n71_i142
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n71_i143  sha256:ec1e294ce2ba3dfc
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n71_i143`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^9 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n71_i143 :
+    Nonempty (Additive (SpherePi 71 143) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n71_i143
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n71_i144  sha256:38f813d30ca4a3e2
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n71_i144`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^8. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n71_i144 :
+    Nonempty (Additive (SpherePi 71 144) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n71_i144
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n71_i145  sha256:ead1567d620436f8
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n71_i145`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + (Z/4)^3 + Z/8 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n71_i145 :
+    Nonempty (Additive (SpherePi 71 145) ≃+ ZMod 2 × (ZMod 4 × ZMod 4 × ZMod 4) × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n71_i145
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n71_i147  sha256:53b338feb7ce1704
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n71_i147`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n71_i147 :
+    Nonempty (Additive (SpherePi 71 147) ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n71_i147
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n72_i143  sha256:e45aa95793ac661a
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n72_i143`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^5 + Z/4 + Z/8 + Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n72_i143 :
+    Nonempty (Additive (SpherePi 72 143) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 16 × ZMod 27 × ZMod 5 × ZMod 7 × ZMod 13 × ZMod 19 × ZMod 37) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n72_i143
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n72_i144  sha256:1384ceea6ad75c2f
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n72_i144`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^10 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n72_i144 :
+    Nonempty (Additive (SpherePi 72 144) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n72_i144
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n72_i145  sha256:27dfcd25a96990e4
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n72_i145`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^9. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n72_i145 :
+    Nonempty (Additive (SpherePi 72 145) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n72_i145
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n72_i146  sha256:8b963c5e6ab485fb
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n72_i146`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + (Z/4)^3 + (Z/8)^2 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n72_i146 :
+    Nonempty (Additive (SpherePi 72 146) ≃+ ZMod 2 × (ZMod 4 × ZMod 4 × ZMod 4) × (ZMod 8 × ZMod 8) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n72_i146
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n72_i148  sha256:419f17265de4edaa
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n72_i148`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n72_i148 :
+    Nonempty (Additive (SpherePi 72 148) ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n72_i148
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n73_i145  sha256:eb2521dddbdcc5e9
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n73_i145`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^9 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n73_i145 :
+    Nonempty (Additive (SpherePi 73 145) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n73_i145
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n73_i146  sha256:ac22c8092559b006
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n73_i146`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^8. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n73_i146 :
+    Nonempty (Additive (SpherePi 73 146) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n73_i146
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n73_i147  sha256:57e0a18f8ccc0900
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n73_i147`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + (Z/4)^3 + Z/8 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n73_i147 :
+    Nonempty (Additive (SpherePi 73 147) ≃+ ZMod 2 × (ZMod 4 × ZMod 4 × ZMod 4) × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n73_i147
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n73_i149  sha256:062e9db87dceb46d
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n73_i149`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n73_i149 :
+    Nonempty (Additive (SpherePi 73 149) ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n73_i149
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n73_i150  sha256:bca432b8c5da1165
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n73_i150`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n73_i150 :
+    Nonempty (Additive (SpherePi 73 150) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n73_i150
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n74_i147  sha256:73cd8148c1be69d5
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n74_i147`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^7. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n74_i147 :
+    Nonempty (Additive (SpherePi 74 147) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n74_i147
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n74_i148  sha256:5cbb39675f507814
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n74_i148`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + (Z/4)^4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n74_i148 :
+    Nonempty (Additive (SpherePi 74 148) ≃+ ZMod 2 × (ZMod 4 × ZMod 4 × ZMod 4 × ZMod 4) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n74_i148
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n74_i149  sha256:d6050e0be53392fd
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n74_i149`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/8 + Z/3 + Z/9. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n74_i149 :
+    Nonempty (Additive (SpherePi 74 149) ≃+ ZMod 2 × ZMod 8 × ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n74_i149
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n74_i150  sha256:c3e323692eef4524
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n74_i150`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + (Z/4)^2 + Z/3 + Z/5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n74_i150 :
+    Nonempty (Additive (SpherePi 74 150) ≃+ (ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × ZMod 3 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n74_i150
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n74_i151  sha256:6e8a9efb9daee6d9
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n74_i151`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n74_i151 :
+    Nonempty (Additive (SpherePi 74 151) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n74_i151
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n75_i149  sha256:d766460d37b40785
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n75_i149`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + (Z/4)^3 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n75_i149 :
+    Nonempty (Additive (SpherePi 75 149) ≃+ (ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4 × ZMod 4) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n75_i149
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n75_i150  sha256:1ab542db0922868e
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n75_i150`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/8 + Z/3 + Z/9. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n75_i150 :
+    Nonempty (Additive (SpherePi 75 150) ≃+ ZMod 2 × ZMod 8 × ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n75_i150
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n75_i151  sha256:db50ee5dcb034247
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n75_i151`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n75_i151 :
+    Nonempty (Additive (SpherePi 75 151) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n75_i151
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n75_i152  sha256:46958668103500c8
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n75_i152`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n75_i152 :
+    Nonempty (Additive (SpherePi 75 152) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n75_i152
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n76_i151  sha256:6935c4bbbc0f76b7
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n76_i151`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + Z/2 + Z/8 + Z/3 + Z/9. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n76_i151 :
+    Nonempty (Additive (SpherePi 76 151) ≃+ ℤ × ZMod 2 × ZMod 8 × ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n76_i151
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n76_i152  sha256:991157adc2c03432
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n76_i152`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/4 + Z/5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n76_i152 :
+    Nonempty (Additive (SpherePi 76 152) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n76_i152
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n76_i153  sha256:07de79abf2e8a724
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n76_i153`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n76_i153 :
+    Nonempty (Additive (SpherePi 76 153) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n76_i153
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n76_i156  sha256:171100f0ca56d62c
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n76_i156`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^9. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n76_i156 :
+    Nonempty (Additive (SpherePi 76 156) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n76_i156
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n76_i157  sha256:405ab1d17b03ff78
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n76_i157`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4 + Z/8 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n76_i157 :
+    Nonempty (Additive (SpherePi 76 157) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n76_i157
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n77_i153  sha256:288596d9e9c7b15d
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n77_i153`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n77_i153 :
+    Nonempty (Additive (SpherePi 77 153) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n77_i153
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n77_i154  sha256:980c12414401bba5
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n77_i154`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n77_i154 :
+    Nonempty (Additive (SpherePi 77 154) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n77_i154
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n77_i157  sha256:5e89aff97a7f9f48
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n77_i157`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^9. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n77_i157 :
+    Nonempty (Additive (SpherePi 77 157) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n77_i157
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n77_i158  sha256:3a23fc821f52acc3
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n77_i158`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4 + Z/8 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n77_i158 :
+    Nonempty (Additive (SpherePi 77 158) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n77_i158
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n78_i155  sha256:eca14be22e8cfff4
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n78_i155`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^5 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n78_i155 :
+    Nonempty (Additive (SpherePi 78 155) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n78_i155
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n78_i157  sha256:9fa90944718d8b09
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n78_i157`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4 + Z/32 + Z/3 + Z/25 + Z/11 + Z/41. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n78_i157 :
+    Nonempty (Additive (SpherePi 78 157) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 32 × ZMod 3 × ZMod 25 × ZMod 11 × ZMod 41) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n78_i157
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n78_i158  sha256:effe3fe245975a60
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n78_i158`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^9 + Z/4 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n78_i158 :
+    Nonempty (Additive (SpherePi 78 158) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n78_i158
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n78_i159  sha256:54d0ddc5286e9ad0
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n78_i159`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4 + Z/8 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n78_i159 :
+    Nonempty (Additive (SpherePi 78 159) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n78_i159
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n78_i160  sha256:48e46ca9e26f3ced
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n78_i160`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/8)^2 + Z/3 + Z/7. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n78_i160 :
+    Nonempty (Additive (SpherePi 78 160) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 3 × ZMod 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n78_i160
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n79_i158  sha256:bfaca300af890bf7
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n79_i158`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4 + Z/32 + Z/3 + Z/25 + Z/11 + Z/41. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n79_i158 :
+    Nonempty (Additive (SpherePi 79 158) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 32 × ZMod 3 × ZMod 25 × ZMod 11 × ZMod 41) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n79_i158
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n79_i159  sha256:f8c8c813279b66df
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n79_i159`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^10. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n79_i159 :
+    Nonempty (Additive (SpherePi 79 159) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n79_i159
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n79_i160  sha256:3146d1bd1a3dc309
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n79_i160`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4 + Z/8 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n79_i160 :
+    Nonempty (Additive (SpherePi 79 160) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n79_i160
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n79_i161  sha256:b74b97610468008a
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n79_i161`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/8)^2 + Z/3 + Z/7. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n79_i161 :
+    Nonempty (Additive (SpherePi 79 161) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 3 × ZMod 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n79_i161
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n79_i163  sha256:474014df042c066c
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n79_i163`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n79_i163 :
+    Nonempty (Additive (SpherePi 79 163) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n79_i163
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n80_i159  sha256:cba8c005c27a5b57
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n80_i159`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^6 + Z/4 + Z/32 + Z/3 + Z/25 + Z/11 + Z/41. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n80_i159 :
+    Nonempty (Additive (SpherePi 80 159) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 32 × ZMod 3 × ZMod 25 × ZMod 11 × ZMod 41) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n80_i159
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n80_i160  sha256:0fc918bd54ccf7ea
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n80_i160`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^11. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n80_i160 :
+    Nonempty (Additive (SpherePi 80 160) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n80_i160
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n80_i161  sha256:fc247591ee13cfbe
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n80_i161`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4 + Z/8 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n80_i161 :
+    Nonempty (Additive (SpherePi 80 161) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n80_i161
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n80_i162  sha256:b00a3739b3af8d5a
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n80_i162`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/8)^3 + (Z/3)^2 + Z/7. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n80_i162 :
+    Nonempty (Additive (SpherePi 80 162) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8 × ZMod 8) × (ZMod 3 × ZMod 3) × ZMod 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n80_i162
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n80_i164  sha256:59d6177a7d1470b4
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n80_i164`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n80_i164 :
+    Nonempty (Additive (SpherePi 80 164) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n80_i164
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n81_i161  sha256:dbee0fb24f1434f5
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n81_i161`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^10. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n81_i161 :
+    Nonempty (Additive (SpherePi 81 161) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n81_i161
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n81_i162  sha256:bf74f244559f2910
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n81_i162`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4 + Z/8 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n81_i162 :
+    Nonempty (Additive (SpherePi 81 162) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n81_i162
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n81_i163  sha256:ecdbe715ad5b6299
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n81_i163`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/8)^2 + Z/3 + Z/7. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n81_i163 :
+    Nonempty (Additive (SpherePi 81 163) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 3 × ZMod 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n81_i163
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n81_i165  sha256:cbf3f3ecfd807417
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n81_i165`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n81_i165 :
+    Nonempty (Additive (SpherePi 81 165) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n81_i165
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n82_i163  sha256:bf26f78610dca9c5
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n82_i163`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^5 + Z/4 + Z/8 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n82_i163 :
+    Nonempty (Additive (SpherePi 82 163) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n82_i163
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n82_i164  sha256:8832b6cf02de8b11
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n82_i164`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4 + Z/8 + Z/3 + Z/7. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n82_i164 :
+    Nonempty (Additive (SpherePi 82 164) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 3 × ZMod 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n82_i164
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n82_i165  sha256:db5e668b553abcb5
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n82_i165`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + (Z/8)^2 + Z/9 + Z/5 + Z/49 + Z/43. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n82_i165 :
+    Nonempty (Additive (SpherePi 82 165) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 9 × ZMod 5 × ZMod 49 × ZMod 43) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n82_i165
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n82_i166  sha256:7403a8e95188d8b9
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n82_i166`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4 + (Z/3)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n82_i166 :
+    Nonempty (Additive (SpherePi 82 166) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × (ZMod 3 × ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n82_i166
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n83_i165  sha256:effa3e19e837726b
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n83_i165`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/8 + Z/3 + Z/7. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n83_i165 :
+    Nonempty (Additive (SpherePi 83 165) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 3 × ZMod 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n83_i165
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n83_i166  sha256:1e90e41362f3106a
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n83_i166`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + (Z/8)^2 + Z/9 + Z/5 + Z/49 + Z/43. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n83_i166 :
+    Nonempty (Additive (SpherePi 83 166) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 9 × ZMod 5 × ZMod 49 × ZMod 43) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n83_i166
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n83_i167  sha256:b79ac9576df25fef
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n83_i167`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n83_i167 :
+    Nonempty (Additive (SpherePi 83 167) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n83_i167
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n84_i167  sha256:4a1fc80ae9e02707
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n84_i167`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^3 + (Z/8)^2 + Z/9 + Z/5 + Z/49 + Z/43. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n84_i167 :
+    Nonempty (Additive (SpherePi 84 167) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 9 × ZMod 5 × ZMod 49 × ZMod 43) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n84_i167
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n84_i168  sha256:458c37cd1339afdc
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n84_i168`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n84_i168 :
+    Nonempty (Additive (SpherePi 84 168) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n84_i168
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n84_i172  sha256:d760878f742f58d0
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n84_i172`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n84_i172 :
+    Nonempty (Additive (SpherePi 84 172) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n84_i172
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n84_i173  sha256:b55c84f38b5b00a2
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n84_i173`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n84_i173 :
+    Nonempty (Additive (SpherePi 84 173) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n84_i173
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n85_i169  sha256:efceb4a26c9b20c8
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n85_i169`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/3)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n85_i169 :
+    Nonempty (Additive (SpherePi 85 169) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n85_i169
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n85_i173  sha256:2d02763b051c73cf
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n85_i173`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n85_i173 :
+    Nonempty (Additive (SpherePi 85 173) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n85_i173
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n85_i174  sha256:efefead236b1dd01
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n85_i174`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n85_i174 :
+    Nonempty (Additive (SpherePi 85 174) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n85_i174
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n86_i173  sha256:2aab1e5be81d8c6f
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n86_i173`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n86_i173 :
+    Nonempty (Additive (SpherePi 86 173) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16 × ZMod 3 × ZMod 5 × ZMod 23) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n86_i173
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n86_i174  sha256:bb6a076bc8a1bd8c
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n86_i174`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + (Z/4)^2 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n86_i174 :
+    Nonempty (Additive (SpherePi 86 174) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n86_i174
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n86_i175  sha256:7b631b8d400d35e7
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n86_i175`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n86_i175 :
+    Nonempty (Additive (SpherePi 86 175) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n86_i175
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n87_i174  sha256:16f6ab43ea6c6f54
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n87_i174`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n87_i174 :
+    Nonempty (Additive (SpherePi 87 174) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16 × ZMod 3 × ZMod 5 × ZMod 23) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n87_i174
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n87_i175  sha256:174501ec67b66e09
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n87_i175`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n87_i175 :
+    Nonempty (Additive (SpherePi 87 175) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n87_i175
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n87_i176  sha256:a5a12b360e32774e
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n87_i176`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n87_i176 :
+    Nonempty (Additive (SpherePi 87 176) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n87_i176
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n88_i175  sha256:6cca463d90804fd2
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n88_i175`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^5 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n88_i175 :
+    Nonempty (Additive (SpherePi 88 175) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16 × ZMod 3 × ZMod 5 × ZMod 23) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n88_i175
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n88_i176  sha256:71ca73d969cf9f94
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n88_i176`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n88_i176 :
+    Nonempty (Additive (SpherePi 88 176) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n88_i176
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n88_i177  sha256:261b5e5f59801b48
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n88_i177`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^7. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n88_i177 :
+    Nonempty (Additive (SpherePi 88 177) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n88_i177
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n89_i177  sha256:26cf498242c6aa7f
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n89_i177`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n89_i177 :
+    Nonempty (Additive (SpherePi 89 177) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n89_i177
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n89_i178  sha256:fd8a4cc79629df4d
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n89_i178`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n89_i178 :
+    Nonempty (Additive (SpherePi 89 178) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n89_i178
+
+-- ATLAS-STUB-BEGIN: thomeier_near_stable_stems_34_89.n90_i179  sha256:2236f0261f78ca4e
+/-- Atlas table cell `thomeier_near_stable_stems_34_89.n90_i179`: The last unstable groups in the stems 34 to 89 (Thomeier).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/thomeier_near_stable_stems_34_89/ -/
+theorem thomeier_near_stable_stems_34_89.n90_i179 :
+    Nonempty (Additive (SpherePi 90 179) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: thomeier_near_stable_stems_34_89.n90_i179
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n11_i73  sha256:6ce139e4b36b7ec5
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n11_i73`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto (Z/3)^2); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n11_i73 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 11 73)) ℤ_[3] →+ ZMod 3 × ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n11_i73
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n11_i81  sha256:b0c67cbf3801736e
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n11_i81`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n11_i81 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 11 81)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n11_i81
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n11_i89  sha256:059b51815c88c64e
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n11_i89`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto (Z/3)^2); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n11_i89 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 11 89)) ℤ_[3] →+ ZMod 3 × ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n11_i89
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n13_i75  sha256:59f26a889d99e534
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n13_i75`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto (Z/3)^2); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n13_i75 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 13 75)) ℤ_[3] →+ ZMod 3 × ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n13_i75
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n13_i83  sha256:0812024e209a809f
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n13_i83`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n13_i83 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 13 83)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n13_i83
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n13_i87  sha256:5d040db8bd8b932d
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n13_i87`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n13_i87 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 13 87)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n13_i87
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n13_i91  sha256:0e782b4163e6330d
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n13_i91`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto (Z/3)^2); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n13_i91 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 13 91)) ℤ_[3] →+ ZMod 3 × ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n13_i91
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n15_i73  sha256:b7c6ece7c227c907
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n15_i73`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n15_i73 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 15 73)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n15_i73
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n15_i77  sha256:e420f32720802a81
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n15_i77`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n15_i77 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 15 77)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n15_i77
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n15_i81  sha256:36d2c35d0fc094ed
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n15_i81`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n15_i81 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 15 81)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n15_i81
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n15_i85  sha256:1385c904637ad71c
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n15_i85`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n15_i85 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 15 85)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n15_i85
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n15_i89  sha256:b41105983ec69a0c
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n15_i89`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto (Z/3)^2); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n15_i89 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 15 89)) ℤ_[3] →+ ZMod 3 × ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n15_i89
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n15_i93  sha256:05619500c1297e8d
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n15_i93`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto (Z/3)^2); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n15_i93 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 15 93)) ℤ_[3] →+ ZMod 3 × ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n15_i93
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n17_i75  sha256:c61ebc494526b4e2
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n17_i75`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n17_i75 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 17 75)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n17_i75
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n17_i79  sha256:215c61028cd9c32c
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n17_i79`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n17_i79 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 17 79)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n17_i79
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n17_i91  sha256:eef2f492e9ec1ead
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n17_i91`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto (Z/3)^2); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n17_i91 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 17 91)) ℤ_[3] →+ ZMod 3 × ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n17_i91
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n17_i95  sha256:611884fdc669225b
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n17_i95`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n17_i95 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 17 95)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n17_i95
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n19_i77  sha256:0aab353e75cf0f93
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n19_i77`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n19_i77 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 19 77)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n19_i77
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n19_i81  sha256:f2f9f95327a8b94c
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n19_i81`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n19_i81 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 19 81)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n19_i81
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n19_i93  sha256:3f4c7dfe5483a057
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n19_i93`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto (Z/3)^2); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n19_i93 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 19 93)) ℤ_[3] →+ ZMod 3 × ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n19_i93
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n19_i97  sha256:663a949735089c03
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n19_i97`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n19_i97 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 19 97)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n19_i97
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n21_i83  sha256:eb126e3fe45cc684
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n21_i83`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto (Z/3)^2); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n21_i83 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 21 83)) ℤ_[3] →+ ZMod 3 × ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n21_i83
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n21_i91  sha256:461b06d8f5baccf7
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n21_i91`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n21_i91 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 21 91)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n21_i91
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n21_i95  sha256:0db08e6082886698
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n21_i95`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n21_i95 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 21 95)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n21_i95
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n21_i99  sha256:aee546b29de14bb0
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n21_i99`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto (Z/3)^2); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n21_i99 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 21 99)) ℤ_[3] →+ ZMod 3 × ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n21_i99
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n23_i101  sha256:7967e9fcf0e0255b
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n23_i101`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n23_i101 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 23 101)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n23_i101
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n23_i85  sha256:c390b93edafe4729
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n23_i85`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n23_i85 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 23 85)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n23_i85
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n23_i93  sha256:dcc9d98a3385f76e
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n23_i93`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n23_i93 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 23 93)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n23_i93
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n23_i97  sha256:9ddf52bad8421e0e
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n23_i97`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n23_i97 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 23 97)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n23_i97
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n25_i103  sha256:cb7e4c1a19dd6917
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n25_i103`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n25_i103 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 25 103)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n25_i103
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n25_i87  sha256:f87ca64b5fd8becb
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n25_i87`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n25_i87 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 25 87)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n25_i87
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n25_i95  sha256:fe47607eb873591c
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n25_i95`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n25_i95 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 25 95)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n25_i95
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n25_i99  sha256:e59fe719e7e1a0dd
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n25_i99`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n25_i99 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 25 99)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n25_i99
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n27_i101  sha256:c49a659384f3ecd0
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n27_i101`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto (Z/3)^2); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n27_i101 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 27 101)) ℤ_[3] →+ ZMod 3 × ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n27_i101
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n27_i105  sha256:cf22f823eb25546b
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n27_i105`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n27_i105 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 27 105)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n27_i105
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n27_i89  sha256:5996d1bd8df85a0d
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n27_i89`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n27_i89 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 27 89)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n27_i89
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n29_i103  sha256:adad3b911e869947
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n29_i103`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n29_i103 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 29 103)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n29_i103
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n29_i107  sha256:62f08cc316fdf128
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n29_i107`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n29_i107 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 29 107)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n29_i107
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n29_i91  sha256:4ce4f8133ca4b0f7
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n29_i91`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n29_i91 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 29 91)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n29_i91
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n31_i105  sha256:7c40e4761163174c
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n31_i105`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n31_i105 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 31 105)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n31_i105
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n31_i109  sha256:a30b1b52bfd71093
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n31_i109`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n31_i109 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 31 109)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n31_i109
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n31_i93  sha256:6334336d8f25a959
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n31_i93`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n31_i93 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 31 93)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n31_i93
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n33_i107  sha256:d98964c67811d5e4
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n33_i107`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n33_i107 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 33 107)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n33_i107
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n33_i111  sha256:c3e6f995eb75d170
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n33_i111`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n33_i111 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 33 111)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n33_i111
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n35_i109  sha256:24b5cd475c6e9220
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n35_i109`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n35_i109 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 35 109)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n35_i109
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n35_i113  sha256:7adbd264f9ab0cc9
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n35_i113`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n35_i113 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 35 113)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n35_i113
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n37_i111  sha256:76324f2da8d88b5c
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n37_i111`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n37_i111 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 37 111)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n37_i111
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n37_i115  sha256:d403f678457d60e7
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n37_i115`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n37_i115 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 37 115)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n37_i115
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n5_i63  sha256:baafd9e3c313fe31
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n5_i63`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n5_i63 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 5 63)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n5_i63
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n5_i67  sha256:17a3eef6022a0689
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n5_i67`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n5_i67 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 5 67)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n5_i67
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n5_i71  sha256:cec04304d7b0c35e
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n5_i71`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n5_i71 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 5 71)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n5_i71
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n5_i83  sha256:ea1ac616e60bd198
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n5_i83`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n5_i83 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 5 83)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n5_i83
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n7_i65  sha256:d2bb9251e66f464a
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n7_i65`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n7_i65 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 7 65)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n7_i65
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n7_i69  sha256:73c9f8fa0eaf6e84
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n7_i69`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n7_i69 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 7 69)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n7_i69
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n7_i73  sha256:8c8ca657be490768
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n7_i73`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n7_i73 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 7 73)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n7_i73
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n7_i85  sha256:c0b9d98beec32ae2
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n7_i85`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n7_i85 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 7 85)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n7_i85
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n9_i67  sha256:cbdd704756752aae
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n9_i67`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n9_i67 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 9 67)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n9_i67
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n9_i71  sha256:a5a43888eb8f0c27
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n9_i71`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto (Z/3)^2); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n9_i71 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 9 71)) ℤ_[3] →+ ZMod 3 × ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n9_i71
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n9_i75  sha256:49f5cfa22b9dac3b
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n9_i75`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n9_i75 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 9 75)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n9_i75
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n9_i79  sha256:0aaeceb6ee3ef5bb
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n9_i79`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto Z/3); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n9_i79 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 9 79)) ℤ_[3] →+ ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n9_i79
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_orders_58_78.n9_i87  sha256:642150b11c4cbd96
+/-- Atlas table cell `toda_2003_3_primary_orders_58_78.n9_i87`: 3-primary orders of odd spheres, stems 58–78 (after Toda).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (surjects onto (Z/3)^2); completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_orders_58_78/ -/
+theorem toda_2003_3_primary_orders_58_78.n9_i87 :
+    ∃ f : TensorProduct ℤ (Additive (SpherePi 9 87)) ℤ_[3] →+ ZMod 3 × ZMod 3, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_orders_58_78.n9_i87
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n11_i69  sha256:0ad2d81146e23559
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n11_i69`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n11_i69 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 11 69)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n11_i69
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n11_i70  sha256:2567a72715d80bd8
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n11_i70`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n11_i70 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 11 70)) ℤ_[3] ≃+ ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n11_i70
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n11_i74  sha256:248264ac33000221
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n11_i74`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n11_i74 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 11 74)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n11_i74
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n11_i77  sha256:f77c9bd2bb65680e
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n11_i77`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n11_i77 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 11 77)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n11_i77
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n11_i78  sha256:dfae2fc13521d5cf
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n11_i78`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n11_i78 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 11 78)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n11_i78
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n11_i82  sha256:93916081c360d508
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n11_i82`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n11_i82 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 11 82)) ℤ_[3] ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n11_i82
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n11_i85  sha256:33484d517c9ee147
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n11_i85`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n11_i85 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 11 85)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n11_i85
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n11_i86  sha256:9e76d8b70a427b95
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n11_i86`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n11_i86 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 11 86)) ℤ_[3] ≃+ (ZMod 3 × ZMod 3) × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n11_i86
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n11_i90  sha256:aa81cd4433cc664b
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n11_i90`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n11_i90 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 11 90)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n11_i90
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n13_i71  sha256:70d52ed7cd28d74b
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n13_i71`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n13_i71 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 13 71)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n13_i71
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n13_i72  sha256:66e331a1a1369fbf
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n13_i72`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n13_i72 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 13 72)) ℤ_[3] ≃+ ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n13_i72
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n13_i76  sha256:4cfc402bc4f8b987
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n13_i76`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n13_i76 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 13 76)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n13_i76
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n13_i79  sha256:2524fccd76fd80d6
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n13_i79`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n13_i79 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 13 79)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n13_i79
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n13_i80  sha256:b56cab7e9a284946
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n13_i80`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n13_i80 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 13 80)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n13_i80
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n13_i84  sha256:f1ca06578ee6a02c
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n13_i84`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n13_i84 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 13 84)) ℤ_[3] ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n13_i84
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n13_i88  sha256:0a5e31b0c7f8580b
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n13_i88`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n13_i88 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 13 88)) ℤ_[3] ≃+ (ZMod 3 × ZMod 3) × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n13_i88
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n13_i92  sha256:3d974f9c641022f1
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n13_i92`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n13_i92 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 13 92)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n13_i92
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n15_i74  sha256:b1144f1a31182cc5
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n15_i74`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n15_i74 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 15 74)) ℤ_[3] ≃+ ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n15_i74
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n15_i78  sha256:52128a1a885e3582
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n15_i78`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n15_i78 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 15 78)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n15_i78
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n15_i82  sha256:0569c3579f98acef
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n15_i82`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n15_i82 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 15 82)) ℤ_[3] ≃+ ZMod 3 × ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n15_i82
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n15_i86  sha256:f5fcecc888215a45
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n15_i86`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n15_i86 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 15 86)) ℤ_[3] ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n15_i86
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n15_i90  sha256:5324ee72c8917713
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n15_i90`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^3 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n15_i90 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 15 90)) ℤ_[3] ≃+ (ZMod 3 × ZMod 3 × ZMod 3) × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n15_i90
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n15_i94  sha256:42c6fa2ca0eb6954
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n15_i94`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n15_i94 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 15 94)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n15_i94
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n17_i76  sha256:d092899e1224df8f
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n17_i76`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n17_i76 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 17 76)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n17_i76
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n17_i80  sha256:9fbf4bc3864e2802
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n17_i80`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n17_i80 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 17 80)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n17_i80
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n17_i83  sha256:bccf0bbf0d60fadc
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n17_i83`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n17_i83 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 17 83)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n17_i83
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n17_i84  sha256:3d74ec3b0dced749
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n17_i84`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n17_i84 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 17 84)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n17_i84
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n17_i87  sha256:5794189a7c39ad85
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n17_i87`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n17_i87 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 17 87)) ℤ_[3] ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n17_i87
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n17_i88  sha256:c31de6c299d3d089
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n17_i88`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n17_i88 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 17 88)) ℤ_[3] ≃+ ZMod 3 × ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n17_i88
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n17_i92  sha256:0dcc5c45eef6817f
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n17_i92`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n17_i92 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 17 92)) ℤ_[3] ≃+ (ZMod 3 × ZMod 3) × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n17_i92
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n17_i96  sha256:676646cf4f53fcfa
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n17_i96`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n17_i96 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 17 96)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n17_i96
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n19_i78  sha256:09c0097fde6cfb4e
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n19_i78`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n19_i78 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 19 78)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n19_i78
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n19_i82  sha256:f4bb88d68421bddd
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n19_i82`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n19_i82 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 19 82)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n19_i82
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n19_i85  sha256:5ec9668043d20f9c
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n19_i85`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n19_i85 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 19 85)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n19_i85
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n19_i86  sha256:e2d4fa70ee3ed368
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n19_i86`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n19_i86 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 19 86)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n19_i86
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n19_i89  sha256:489fffd49a5ef654
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n19_i89`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n19_i89 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 19 89)) ℤ_[3] ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n19_i89
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n19_i90  sha256:4d07d6ff0cab8ead
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n19_i90`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n19_i90 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 19 90)) ℤ_[3] ≃+ ZMod 3 × ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n19_i90
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n19_i94  sha256:0901befbb5db30dc
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n19_i94`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n19_i94 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 19 94)) ℤ_[3] ≃+ (ZMod 3 × ZMod 3) × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n19_i94
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n19_i98  sha256:c494f81480b7307f
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n19_i98`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n19_i98 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 19 98)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n19_i98
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n21_i100  sha256:e307ad19c69ff72c
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n21_i100`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n21_i100 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 21 100)) ℤ_[3] ≃+ ZMod 3 × ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n21_i100
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n21_i79  sha256:7db64bcd7f8bebf2
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n21_i79`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n21_i79 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 21 79)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n21_i79
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n21_i80  sha256:5269f03f2ade44ca
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n21_i80`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n21_i80 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 21 80)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n21_i80
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n21_i84  sha256:f6a6ec518baf95a9
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n21_i84`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n21_i84 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 21 84)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n21_i84
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n21_i87  sha256:12236207aff71353
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n21_i87`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n21_i87 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 21 87)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n21_i87
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n21_i88  sha256:59a5e1ba0887337c
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n21_i88`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n21_i88 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 21 88)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n21_i88
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n21_i92  sha256:dbb6e48de519e0e6
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n21_i92`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n21_i92 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 21 92)) ℤ_[3] ≃+ ZMod 3 × ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n21_i92
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n21_i96  sha256:dd6961ad2f4bcb96
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n21_i96`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n21_i96 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 21 96)) ℤ_[3] ≃+ ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n21_i96
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n23_i102  sha256:491a24e0ba3f275a
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n23_i102`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n23_i102 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 23 102)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n23_i102
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n23_i81  sha256:83b67f69114a7e4c
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n23_i81`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n23_i81 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 23 81)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n23_i81
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n23_i82  sha256:c00c66667e142f23
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n23_i82`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n23_i82 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 23 82)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n23_i82
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n23_i86  sha256:c552f3b1e1137fe0
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n23_i86`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n23_i86 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 23 86)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n23_i86
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n23_i89  sha256:d60e076465c1bc96
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n23_i89`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n23_i89 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 23 89)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n23_i89
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n23_i90  sha256:a67ced882cc9aeea
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n23_i90`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n23_i90 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 23 90)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n23_i90
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n23_i94  sha256:78961aaca7a9e81d
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n23_i94`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n23_i94 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 23 94)) ℤ_[3] ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n23_i94
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n23_i98  sha256:b605f4ee60ca5f48
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n23_i98`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n23_i98 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 23 98)) ℤ_[3] ≃+ ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n23_i98
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n25_i100  sha256:4e10565e9031c8d4
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n25_i100`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n25_i100 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 25 100)) ℤ_[3] ≃+ ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n25_i100
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n25_i104  sha256:361171459d69bea5
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n25_i104`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n25_i104 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 25 104)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n25_i104
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n25_i83  sha256:243cbc0a09286876
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n25_i83`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n25_i83 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 25 83)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n25_i83
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n25_i84  sha256:01d263bcc3cf3e1e
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n25_i84`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n25_i84 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 25 84)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n25_i84
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n25_i88  sha256:59200df1fa1c5a7e
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n25_i88`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n25_i88 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 25 88)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n25_i88
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n25_i91  sha256:0edc780bc8846e79
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n25_i91`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n25_i91 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 25 91)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n25_i91
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n25_i92  sha256:71c019fa7359ac88
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n25_i92`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n25_i92 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 25 92)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n25_i92
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n25_i96  sha256:061153c9cb301796
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n25_i96`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n25_i96 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 25 96)) ℤ_[3] ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n25_i96
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n27_i102  sha256:8b50a7d51eb2c99d
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n27_i102`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n27_i102 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 27 102)) ℤ_[3] ≃+ (ZMod 3 × ZMod 3) × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n27_i102
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n27_i106  sha256:c077bf17c56ce62a
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n27_i106`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n27_i106 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 27 106)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n27_i106
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n27_i85  sha256:f1e5ca5fcf5ba6a8
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n27_i85`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n27_i85 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 27 85)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n27_i85
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n27_i86  sha256:7d22b4c8c0ff3695
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n27_i86`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n27_i86 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 27 86)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n27_i86
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n27_i90  sha256:ecce4e23cd9ab525
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n27_i90`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n27_i90 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 27 90)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n27_i90
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n27_i93  sha256:c606eb04d1c2b947
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n27_i93`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n27_i93 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 27 93)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n27_i93
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n27_i94  sha256:b6d4e45415febfb6
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n27_i94`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n27_i94 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 27 94)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n27_i94
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n27_i97  sha256:7202987422a35199
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n27_i97`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n27_i97 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 27 97)) ℤ_[3] ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n27_i97
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n27_i98  sha256:13ce0d5b26447603
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n27_i98`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n27_i98 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 27 98)) ℤ_[3] ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n27_i98
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n29_i100  sha256:ef20327fd27f2d0c
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n29_i100`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n29_i100 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 29 100)) ℤ_[3] ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n29_i100
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n29_i104  sha256:0ab35a2dd20b9a34
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n29_i104`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n29_i104 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 29 104)) ℤ_[3] ≃+ ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n29_i104
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n29_i108  sha256:8d5dec1328704f26
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n29_i108`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n29_i108 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 29 108)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n29_i108
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n29_i87  sha256:b82f3322fe778b1d
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n29_i87`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n29_i87 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 29 87)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n29_i87
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n29_i88  sha256:bc1abc31e3129c95
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n29_i88`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n29_i88 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 29 88)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n29_i88
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n29_i92  sha256:143a1a9ef84c6d44
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n29_i92`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n29_i92 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 29 92)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n29_i92
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n29_i95  sha256:2d116e4b45880722
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n29_i95`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n29_i95 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 29 95)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n29_i95
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n29_i96  sha256:1f02b86301db2e56
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n29_i96`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n29_i96 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 29 96)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n29_i96
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n29_i99  sha256:ee3e229237b69aa7
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n29_i99`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n29_i99 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 29 99)) ℤ_[3] ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n29_i99
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n31_i101  sha256:21303026d6ca2cfe
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n31_i101`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n31_i101 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 31 101)) ℤ_[3] ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n31_i101
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n31_i102  sha256:39aa285d770825c5
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n31_i102`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n31_i102 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 31 102)) ℤ_[3] ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n31_i102
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n31_i106  sha256:0ceca3b0c5ded055
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n31_i106`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n31_i106 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 31 106)) ℤ_[3] ≃+ ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n31_i106
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n31_i110  sha256:fc195854ff71ddd0
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n31_i110`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n31_i110 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 31 110)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n31_i110
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n31_i89  sha256:5be7e37a8f8f23a0
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n31_i89`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n31_i89 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 31 89)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n31_i89
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n31_i90  sha256:27ced0637712ad9d
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n31_i90`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n31_i90 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 31 90)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n31_i90
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n31_i94  sha256:c1a329e477c026aa
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n31_i94`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n31_i94 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 31 94)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n31_i94
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n31_i97  sha256:84ccef006fe8465f
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n31_i97`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n31_i97 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 31 97)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n31_i97
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n31_i98  sha256:4768aed5fb426c6e
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n31_i98`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n31_i98 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 31 98)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n31_i98
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n33_i100  sha256:a392fd13df63e288
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n33_i100`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n33_i100 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 33 100)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n33_i100
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n33_i103  sha256:41ffe635a0b3ca5a
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n33_i103`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n33_i103 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 33 103)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n33_i103
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n33_i104  sha256:1bc7fbb06ee160b0
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n33_i104`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n33_i104 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 33 104)) ℤ_[3] ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n33_i104
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n33_i108  sha256:71caaa356ddc4ac8
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n33_i108`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n33_i108 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 33 108)) ℤ_[3] ≃+ ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n33_i108
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n33_i112  sha256:07879d8095ef4bc4
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n33_i112`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n33_i112 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 33 112)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n33_i112
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n33_i91  sha256:bd179f8ea46d2d84
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n33_i91`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n33_i91 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 33 91)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n33_i91
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n33_i92  sha256:057dcf395647b2c2
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n33_i92`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n33_i92 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 33 92)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n33_i92
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n33_i95  sha256:e48998c3b753e005
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n33_i95`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n33_i95 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 33 95)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n33_i95
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n33_i96  sha256:0b932f1912e3dff1
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n33_i96`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n33_i96 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 33 96)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n33_i96
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n33_i99  sha256:b36fcf3d972a994b
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n33_i99`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n33_i99 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 33 99)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n33_i99
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n35_i101  sha256:b88129f0f5dd9ace
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n35_i101`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n35_i101 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 35 101)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n35_i101
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n35_i102  sha256:d63eab9cd8c1c44e
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n35_i102`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n35_i102 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 35 102)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n35_i102
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n35_i105  sha256:dca5a23c22da8cc4
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n35_i105`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n35_i105 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 35 105)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n35_i105
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n35_i106  sha256:193895f7d7a55d35
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n35_i106`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n35_i106 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 35 106)) ℤ_[3] ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n35_i106
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n35_i110  sha256:c3e4d9df0086ac19
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n35_i110`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n35_i110 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 35 110)) ℤ_[3] ≃+ ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n35_i110
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n35_i114  sha256:88317351e8be31ce
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n35_i114`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n35_i114 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 35 114)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n35_i114
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n35_i93  sha256:1df971dbefd46cbc
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n35_i93`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n35_i93 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 35 93)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n35_i93
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n35_i94  sha256:c0caaaefbded959f
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n35_i94`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n35_i94 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 35 94)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n35_i94
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n35_i97  sha256:14ce86ec29071e23
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n35_i97`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n35_i97 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 35 97)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n35_i97
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n35_i98  sha256:89026aa8520a900a
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n35_i98`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n35_i98 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 35 98)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n35_i98
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n37_i100  sha256:a3534f6b8730bc70
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n37_i100`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n37_i100 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 37 100)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n37_i100
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n37_i103  sha256:8f1c650937bfa1bf
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n37_i103`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n37_i103 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 37 103)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n37_i103
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n37_i104  sha256:911ba86d74541da6
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n37_i104`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n37_i104 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 37 104)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n37_i104
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n37_i107  sha256:cd50b1141b5d772f
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n37_i107`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n37_i107 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 37 107)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n37_i107
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n37_i108  sha256:5e285de1acb4b465
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n37_i108`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n37_i108 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 37 108)) ℤ_[3] ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n37_i108
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n37_i112  sha256:dd755b8994529462
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n37_i112`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n37_i112 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 37 112)) ℤ_[3] ≃+ ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n37_i112
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n37_i116  sha256:c1cb7abee1d76db9
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n37_i116`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n37_i116 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 37 116)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n37_i116
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n37_i95  sha256:6e7f751d711c719b
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n37_i95`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n37_i95 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 37 95)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n37_i95
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n37_i96  sha256:92ce8aa05eb555b4
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n37_i96`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n37_i96 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 37 96)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n37_i96
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n37_i99  sha256:2e3597cf17e97143
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n37_i99`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n37_i99 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 37 99)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n37_i99
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n3_i61  sha256:151eecd9395f4c86
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n3_i61`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n3_i61 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 61)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n3_i61
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n3_i62  sha256:e7942efca3cd6367
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n3_i62`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n3_i62 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 62)) ℤ_[3] ≃+ ZMod 3 × ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n3_i62
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n3_i65  sha256:2b28a9ba7fd3aa20
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n3_i65`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n3_i65 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 65)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n3_i65
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n3_i66  sha256:a46f071f609e9841
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n3_i66`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n3_i66 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 66)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n3_i66
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n3_i69  sha256:b21237a67cbdaa84
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n3_i69`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n3_i69 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 69)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n3_i69
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n3_i70  sha256:37b0494914e123c1
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n3_i70`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n3_i70 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 70)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n3_i70
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n3_i73  sha256:03107377b726a499
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n3_i73`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n3_i73 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 73)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n3_i73
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n3_i74  sha256:f8ff3490b6e4a6b9
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n3_i74`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n3_i74 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 74)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n3_i74
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n3_i77  sha256:119bbca871d37320
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n3_i77`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n3_i77 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 77)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n3_i77
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n3_i78  sha256:bb6937fd9cb6b993
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n3_i78`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n3_i78 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 78)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n3_i78
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n3_i81  sha256:2a26379ad8b2fe8b
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n3_i81`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n3_i81 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 81)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n3_i81
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n3_i82  sha256:3a5df5fe23706f2f
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n3_i82`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n3_i82 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 82)) ℤ_[3] ≃+ ZMod 3 × ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n3_i82
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n5_i64  sha256:959f560cbfead2f6
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n5_i64`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n5_i64 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 64)) ℤ_[3] ≃+ ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n5_i64
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n5_i68  sha256:b00925e7985c121a
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n5_i68`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n5_i68 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 68)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n5_i68
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n5_i72  sha256:8d971cabe81264a2
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n5_i72`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n5_i72 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 72)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n5_i72
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n5_i75  sha256:b81506189f5037ba
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n5_i75`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n5_i75 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 75)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n5_i75
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n5_i76  sha256:c2597d60e049faf8
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n5_i76`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n5_i76 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 76)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n5_i76
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n5_i79  sha256:e79c6e53b5e0bf78
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n5_i79`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n5_i79 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 79)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n5_i79
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n5_i80  sha256:d3c7bfa66aa443fc
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n5_i80`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n5_i80 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 80)) ℤ_[3] ≃+ ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n5_i80
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n7_i66  sha256:a65f3f890a7aa9dd
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n7_i66`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n7_i66 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 7 66)) ℤ_[3] ≃+ ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n7_i66
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n7_i70  sha256:de5c912026047242
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n7_i70`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n7_i70 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 7 70)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n7_i70
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n7_i74  sha256:688a2ddd324d156e
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n7_i74`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n7_i74 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 7 74)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n7_i74
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n7_i77  sha256:9d5cf9d3c7729998
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n7_i77`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n7_i77 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 7 77)) ℤ_[3] ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n7_i77
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n7_i78  sha256:a85c28c5fb983fd4
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n7_i78`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n7_i78 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 7 78)) ℤ_[3] ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n7_i78
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n7_i81  sha256:55bc2f2e9375a350
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n7_i81`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n7_i81 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 7 81)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n7_i81
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n7_i82  sha256:1c0654754fd3fdf3
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n7_i82`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n7_i82 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 7 82)) ℤ_[3] ≃+ ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n7_i82
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n7_i86  sha256:eeadc4b76a573a19
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n7_i86`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n7_i86 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 7 86)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n7_i86
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n9_i68  sha256:a6e47f409b49f4b7
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n9_i68`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n9_i68 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 9 68)) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n9_i68
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n9_i72  sha256:189d6a3f6bf599b9
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n9_i72`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n9_i72 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 9 72)) ℤ_[3] ≃+ ZMod 3 × ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n9_i72
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n9_i76  sha256:373505abe93b9bed
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n9_i76`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n9_i76 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 9 76)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n9_i76
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n9_i80  sha256:2c300e689e9e597d
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n9_i80`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n9_i80 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 9 80)) ℤ_[3] ≃+ ZMod 3 × ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n9_i80
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n9_i83  sha256:05812a9c29eaaae3
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n9_i83`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n9_i83 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 9 83)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n9_i83
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n9_i84  sha256:059f891be0a99d47
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n9_i84`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n9_i84 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 9 84)) ℤ_[3] ≃+ ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n9_i84
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_58_79.n9_i88  sha256:1b8c59fb0f3df7a4
+/-- Atlas table cell `toda_2003_3_primary_stems_58_79.n9_i88`: 3-primary groups of odd spheres, stems 58–79 (after Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_58_79/ -/
+theorem toda_2003_3_primary_stems_58_79.n9_i88 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 9 88)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n9_i88
+
 end AtlasOfSpheres.ClassicalUnstable

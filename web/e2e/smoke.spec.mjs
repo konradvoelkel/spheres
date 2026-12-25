@@ -978,8 +978,14 @@ test(
     // Ctrl + wheel zooms in about the pointer
     await page.mouse.move(b.x + 200, b.y + 120);
     await page.keyboard.down("Control");
+    await page.evaluate(() => {
+      window.wheeled = 0;
+      addEventListener("wheel", (e) => (window.wheeled += e.deltaY), { passive: true });
+    });
     for (let i = 0; i < 8; i++) await page.mouse.wheel(0, -120);
     await page.keyboard.up("Control");
+    // all of it has arrived (the browser may join events): a late one would stop the flight that the key 0 starts below
+    await expect.poll(() => page.evaluate(() => window.wheeled)).toBe(-960);
     await expect(map).not.toHaveClass(/\bfar\b/);
     // keys on the focused map: 0 shows the whole grid, + zooms in
     await map.focus();
@@ -1496,6 +1502,56 @@ test("the real forms: 17 exceptional ones, with the homotopy groups of the maxim
   await page.goto("/exceptional/");
   await expect(page.locator('#real-forms ~ p a[href="/real-forms/"]').first()).toBeVisible();
   expect(w.errors).toEqual([]);
+});
+
+test("a large grid is drawn in two steps; the rest comes past the edge, with the whole grid, or for a linked cell", async ({
+  page,
+  baseURL,
+}) => {
+  const w = watch(page, baseURL);
+  const rows = page.locator("#grid tbody tr");
+  const cell = page.locator('#grid button.cell[aria-label^="i = 36, n = 35:"]');
+  const open = async (hash = "") => {
+    await page.goto("about:blank");
+    await page.goto(`/classical-unstable/${hash}`);
+    await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
+  };
+  await open("#cell=2_3");
+  await expect(rows).toHaveCount(35);
+  await expect(page.locator("#grid caption")).toContainText("Drawn up to k = 73 and n = 35 so far");
+  await expect(page.locator("#grid td.selected")).toHaveCount(1);
+  // a cell in the first part, at its edge; then past the edge: the rest is drawn and the cell only moves with the pan
+  await open("#sel=35_36");
+  await expect(rows).toHaveCount(35);
+  const map = page.locator(".gridwrap.map");
+  const top = async () => (await cell.boundingBox()).y - (await map.boundingBox()).y; // focus may scroll the page
+  const before = await top();
+  await map.focus();
+  await page.keyboard.press("ArrowUp");
+  await expect(rows).toHaveCount(90);
+  await expect(page.locator("#grid thead th")).toHaveCount(92);
+  await expect(page.locator("#grid caption")).not.toContainText("Drawn up to");
+  await expect.poll(async () => Math.round((await top()) - before)).toBe(80);
+  await expect(page.locator("#grid td.selected button")).toHaveAttribute("aria-label", /^i = 36, n = 35:/);
+  await expect(page.locator(".map-rows span.selected")).toHaveText("35");
+  await open();
+  await page.getByRole("button", { name: "Show the whole grid" }).click();
+  await expect(rows).toHaveCount(90);
+  await open("#cell=60_119");
+  await expect(rows).toHaveCount(90);
+  await map.scrollIntoViewIfNeeded();
+  await expect(page.locator("#grid td.selected")).toBeInViewport();
+  expect(w.errors).toEqual([]);
+});
+
+test("open cells of the larger spheres: on a second page, where the drawer leads", async ({ page }) => {
+  await page.goto("/classical-unstable/#cell=36_91");
+  await expect(page.locator('#drawer a[href^="/open/"]').first()).toHaveAttribute(
+    "href",
+    "/open/classical-unstable/larger-spheres/#cell-classical_unstable-36_91",
+  );
+  await page.goto("/open/classical-unstable/larger-spheres/");
+  await expect(page.locator('tr[id="cell-classical_unstable-36_91"]')).toHaveCount(1);
 });
 
 test("Techniques under Notes, where to start; wild guesses beside the open cells", async ({ browser, baseURL }) => {
@@ -2163,7 +2219,7 @@ test("item page: the other atlases in a few lines, about a quarter of the page's
   const html = await (await request.get("/classical-stable/e/classical_stable_pi_61/")).text();
   const body = html.slice(html.indexOf("<body"));
   const sec = html.slice(html.indexOf("<h2>In the other atlases</h2>"), html.indexOf('<h2 id="lean">'));
-  expect(extractedWords(sec) / extractedWords(body)).toBeLessThan(0.27); // 0.25 until the window of the stable atlas grew to 67
+  expect(extractedWords(sec) / extractedWords(body)).toBeLessThan(0.31); // 0.25 until the window of the stable atlas grew to 67, 0.27 until that of the unstable one grew to S^90
   expect(sec.match(/for p = /g)?.length).toBe(3); // three lines name the primes, once each
   expect(sec).toContain(">2</a>, <a ");
   expect(sec).toMatch(/<details class="more"><summary>And \d+ links about whose map nothing is recorded<\/summary>/);
