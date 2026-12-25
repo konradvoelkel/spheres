@@ -12,6 +12,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   (`SPEC.md` §13.56). And the compact groups **$\operatorname{SU}(n)$, $\operatorname{Spin}(n)$, $\operatorname{Sp}(n)$ and $G_2$ to $E_8$ with the involution of the split form**, over $C_2$: weight 0 is the homotopy of
   a maximal compact subgroup of the real points, the stable range of $\operatorname{SU}(n)$ is K-theory with Reality. We found no source that states these $C_2$-equivariant groups; the values in weight $b\geq1$ and the degrees 0 and 1 are our conclusions from
   general theorems and say so (§13.57). No statements in Lean yet.
+- A second look at our own unrefereed arguments (bounds for the stems, hidden extensions, rules H, F, E and K, the 3-primary bounds): no wrong value found. The notes in `research/` now say where a proof was worded wrongly, that the bounds beyond stem 90
+  rest on the published $d_3$ below it, and which conditions the programs do not check. `scripts/small_complexes.py` left out some weights where the torsion by τ has order 3 or more; corrected.
 - The rational motivic stable stems in weight $-1$ over a field now show $0$ instead of the name of a K-group that is $0$ (67 cells). The validator compares the values of families with proved zeros.
 - **$\pi_{9,5}$ over ℂ is no longer open**: it is $(\mathbb{Z}/2)^3$, integrally. Gant and Williams (2026) prove that complex realization is an isomorphism on the integral stable stems for
   $s\geq1$, $-1\leq w\leq\frac12s+1$, and on the unstable groups in the range of the $\mathbb{P}^1$-Freudenthal theorem; both are rules now. The first unstable sheaf of the split
