@@ -24,6 +24,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   $\operatorname{Spin}_n$ for odd $n$ is entered after Wendt. Three corrections: Minami 2024, Gant–Williams 2026, Wendt 2018.
 - The pages of the spheres name the generators at the prime 2 in the stems **20 to 32** too, and in stem 33 to $S^9$, after Mimura and Toda (1963), Mimura (1965), Mimura, Mori and Oda (1975), from stem 25 on Oda (1979), and in stem 32 Miyauchi and Mukai (2017), with order, suspension and Hopf invariant (`SPEC.md` §13.53).
 - **Generators at the prime 3** of the unstable groups in the stems 1 to 19, after Toda (1962, Chapter XIII): 131 elements, with their suspensions. The names of the unstable sources are matched with our stable generators to stem 28.
+- **$\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ beyond the stable range, for every $n$:** $\pi_{2n+4}$ to $\pi_{2n+6}$ of $\operatorname{SU}(n)$ and $\pi_{4n+3}$ to $\pi_{4n+8}$ of $\operatorname{Sp}(n)$, after Mimura's survey (1995), 19 rules
+  (`SPEC.md` §13.34).
 - The map of all atlases is redrawn as an overview, with the atlases of groups in three boxes, split, compact and with an involution; `/maps/` has a second picture with a floor for each theory (`SPEC.md` §13.55).
 
 ## 2026-12-23 — v0.10.0: three stems beyond 90, generators, our own Ext tables

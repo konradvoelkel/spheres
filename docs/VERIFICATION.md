@@ -5259,3 +5259,13 @@ All on page images of the journal versions.
 - **Our conclusion, four names on $S^3$:** $\alpha_1(3)\alpha_1(6)$, $\alpha_1(3)\alpha_3'(6)$, $\alpha_1(3)\alpha_1(6)\beta_1(9)$ and $\alpha_1(3)\alpha_4(6)$ generate the stems 6, 14, 16 and 18: there $G(\beta)=\alpha_1(3)\circ E\beta$ is onto in the sequence of Proposition 13.3, with the values of Δ on pp. 183–184.
 - **Double suspensions that are 0:** those of stems 6, 14, 16, 17 ((13.14)) and 18 out of $S^3$. In stem 14 also our conclusion: $\pi_{16}(S^3)\to\pi_{18}(S^5)$ is an isomorphism, so $\pi_{19}(S^5)$ maps onto the relative group of order 3 next to it, and the image of $\pi_{17}(S^3)$ is 0.
 - **Not named by Toda**, left out: $\pi_{19}(S^5)$, $\pi_{21}(S^7)$, $\pi_{23}(S^5)$, $\pi_{25}(S^7)$, $\pi_{27}(S^9)$, each of order 3.
+
+## Log, 2026-12-25 (Claude, metastable groups of $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$; SPEC §13.34)
+
+- **Read:** Mimura, Homotopy theory of Lie groups, Handbook of Algebraic Topology (1995), Chapter 19, §3.2: the table on p. 970 and the formulas on p. 971, on the rendered pages; pp. 968, 969, 972, 973 in the text layer. The chapter gives no proofs
+  and refers to Matsunaga (1961 to 1963), Mimura (1966) and Toda (1959), which we have not read.
+- **Entered:** 19 rules, $\pi_{2n+4}$ to $\pi_{2n+6}$ of $\operatorname{SU}(n)$ and $\pi_{4n+3}$ to $\pi_{4n+8}$ of $\operatorname{Sp}(n)$. For $\pi_{2n+5}$ and $\pi_{2n+6}$ of $\operatorname{SU}(n)$ the source gives the group of $\operatorname{U}(n+1)$; we inserted its formula for that.
+- **Checked:** the table on p. 970 against the atlas for $\operatorname{SU}(n)$, $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$ in the degrees 6 to 15: every cell the atlas determines agrees. The formulas for $\operatorname{SU}(n)$ against 19 cells of the tables from
+  Mimura–Toda (1964) and Ôguchi (1964): no difference. For $\operatorname{Sp}(n)$ the odd part is a summand of that of $\operatorname{SU}(2n)$ in the 34 cells where both are known. Ôguchi's relations (pp. 91–93, Tables II and III)
+  agree with the orders at 2 of $\pi_{14}(\operatorname{Sp}(3))$, $\pi_{18}(\operatorname{Sp}(4))$, $\pi_{22}(\operatorname{Sp}(5))$.
+- **Not covered:** Ôguchi's generators for $\operatorname{Sp}(n)$ are not entered. He takes the groups from Mimura–Toda, Homotopy groups of symplectic groups (1964), of which we have no copy.

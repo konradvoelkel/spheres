@@ -2694,6 +2694,8 @@ atlas stays an atlas of spheres: the title of the site and its counts of "atlase
   $A\mapsto(Aq)\cdot q^{-1}$ in $\Omega^nS^n$ is moved to the constant base point. The stable families need Bott periodicity, which neither mathlib nor TauCeti has.
 - **Site.** The console has a row "Groups" under the board; the sign is a row of rings (§13.30); on the concept map they stand above.
 
+Since 2026-12-25 the rules go to $\pi_{2n+6}(\operatorname{SU}(n))$ and $\pi_{4n+8}(\operatorname{Sp}(n))$ for every $n$, after Mimura's survey (Handbook of Algebraic Topology, 1995, p. 971), which states them without proof.
+
 ### 13.35 Progress against a goal (Konrad, 2026-12-17)
 
 `/progress/`, a page under About, says how far each atlas is. Konrad chose the picture and the goal of 128 stems; the other goals are

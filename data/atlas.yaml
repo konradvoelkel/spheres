@@ -3790,6 +3790,18 @@ references:
       Notation: $n$ for $\mathbb{Z}/n$, $\infty$ for $\mathbb{Z}$, $(2)^k$ for $(\mathbb{Z}/2)^k$.
     read: >-
       Read in the journal version.
+  - id: MimuraHandbook1995
+    type: incollection
+    authors: [Mamoru Mimura]
+    title: Homotopy theory of Lie groups
+    year: 1995
+    venue: 'Handbook of Algebraic Topology (ed. I. M. James), Elsevier, Chapter 19'
+    pages: 951–991
+    contains: >-
+      A survey. §3.2 has a table of $\pi_k(G)$ for $6\leq k\leq15$ and the simple groups of low rank (p. 970), and formulas for $\pi_{2n+r}(\operatorname{SU}(n))$, $r\leq6$,
+      and $\pi_{4n+r}(\operatorname{Sp}(n))$, $2\leq r\leq8$ (p. 971), without proofs. §4 lists the splittings of the exceptional groups at the primes without torsion (p. 973).
+    read: >-
+      Read: pp. 968–973.
   - id: MimuraMoriOda1975
     type: article
     authors: [Mamoru Mimura, Masamitsu Mori, Nobuyuki Oda]
@@ -8071,6 +8083,44 @@ rules:
       note: >-
         Kervaire read on the page image of p. 161, Mimura–Toda on that of p. 218.
     added: '2026-12-17'
+  - id: su_2n_plus_5_zero
+    atlas: classical_su
+    title: '$\pi_{2n+5}(\operatorname{SU}(n))=0$ for $n\equiv6,10\pmod{12}$'
+    kind: vanishing
+    where: n >= 4 and n % 4 == 2 and n % 3 != 2 and i == 2*n + 5
+    base: {id: integral}
+    status: proved
+    statement: >-
+      $\pi_{2n+5}(\operatorname{SU}(n))\cong\pi_{2n+5}(\operatorname{SU}(n+1))=0$ for $n\equiv6,10\pmod{12}$, where $\gcd(n+4,24)/2=1$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971.
+    added: '2026-12-25'
+  - id: sp_4n_plus_5_zero
+    atlas: classical_sp
+    title: '$\pi_{4n+5}(\operatorname{Sp}(n))=0$ for $n\equiv3,5\pmod6$'
+    kind: vanishing
+    where: n >= 1 and n % 2 == 1 and n % 3 != 1 and i == 4*n + 5
+    base: {id: integral}
+    status: proved
+    statement: >-
+      $\pi_{4n+5}(\operatorname{Sp}(n))=0$ for $n\equiv3,5\pmod6$, where $\gcd(24,n+2)=1$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971.
+    added: '2026-12-25'
   - id: su_2n_plus_3_zero
     atlas: classical_su
     title: '$\pi_{2n+3}(\operatorname{SU}(n))=0$ for $n\equiv7,11\pmod{12}$'
@@ -16166,6 +16216,431 @@ families:
       note: >-
         Read on the page images of pp. 216–218, with the correction of two misprints. The cases $n=1$ ($\mathbb{Z}/12=\pi_6(S^3)$) and $n=2$ ($\mathbb{Z}/120$, Mimura–Toda 1964) agree.
     added: '2026-12-17'
+  - id: su_2n_plus_4_even
+    atlas: classical_su
+    title: '$\pi_{2n+4}(\operatorname{SU}(n))$ for even $n$'
+    params: [n, i]
+    where: n >= 4 and n % 2 == 0 and i == 2*n + 4
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(n+2)*gcd24(n)//48}', plain: 'Z/@{factorial(n+2)*gcd24(n)//48}'}
+    statement: >-
+      $\pi_{2n+4}(\operatorname{SU}(n))\cong\mathbb{Z}/\tfrac{(n+2)!\,\gcd(24,n)}{48}$ for even $n\geq4$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: su_2n_plus_4_odd
+    atlas: classical_su
+    title: '$\pi_{2n+4}(\operatorname{SU}(n))$ for odd $n$'
+    params: [n, i]
+    where: n >= 3 and n % 2 == 1 and i == 2*n + 4
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(n+2)*gcd24(n+3)//24}', plain: 'Z/@{factorial(n+2)*gcd24(n+3)//24}'}
+    statement: >-
+      $\pi_{2n+4}(\operatorname{SU}(n))\cong\mathbb{Z}/\tfrac{(n+2)!\,\gcd(24,n+3)}{24}$ for odd $n\geq3$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: su_2n_plus_5_odd
+    atlas: classical_su
+    title: '$\pi_{2n+5}(\operatorname{SU}(n))$ for odd $n$'
+    params: [n, i]
+    where: n >= 3 and n % 2 == 1 and i == 2*n + 5
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{gcd24(n+1)}', plain: 'Z/@{gcd24(n+1)}'}
+    statement: >-
+      $\pi_{2n+5}(\operatorname{SU}(n))\cong\pi_{2n+5}(\operatorname{SU}(n+1))$, cyclic of order $\gcd(n+1,24)$ for odd $n\geq3$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The book writes the group as that of $\operatorname{U}(n+1)$ in the same degree; the order is that of its formula one or two degrees lower with $n+1$ in the place of $n$. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: su_2n_plus_5_even
+    atlas: classical_su
+    title: '$\pi_{2n+5}(\operatorname{SU}(n))$ for even $n$'
+    params: [n, i]
+    where: n >= 4 and n % 2 == 0 and (n % 4 == 0 or n % 3 == 2) and i == 2*n + 5
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{gcd24(n+4)//2}', plain: 'Z/@{gcd24(n+4)//2}'}
+    statement: >-
+      $\pi_{2n+5}(\operatorname{SU}(n))\cong\pi_{2n+5}(\operatorname{SU}(n+1))$, cyclic of order $\gcd(n+4,24)/2$ for even $n\geq4$; it is $0$ where that is $1$ (`su_2n_plus_5_zero`).
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The book writes the group as that of $\operatorname{U}(n+1)$ in the same degree; the order is that of its formula one or two degrees lower with $n+1$ in the place of $n$. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: su_2n_plus_6_0
+    atlas: classical_su
+    title: '$\pi_{2n+6}(\operatorname{SU}(n))$ for $n\equiv0\pmod4$'
+    params: [n, i]
+    where: n >= 4 and n % 4 == 0 and i == 2*n + 6
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(n+3)*gcd24(n+4)//24}\oplus\mathbb{Z}/2', plain: 'Z/@{factorial(n+3)*gcd24(n+4)//24} + Z/2'}
+    statement: >-
+      $\pi_{2n+6}(\operatorname{SU}(n))\cong\pi_{2n+6}(\operatorname{SU}(n+1))\oplus\mathbb{Z}/2$ for $n\equiv0\pmod4$, and the first summand is cyclic of order $(n+3)!\,\gcd(24,n+4)/24$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The book writes the group as that of $\operatorname{U}(n+1)$ in the same degree; the order is that of its formula one or two degrees lower with $n+1$ in the place of $n$. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: su_2n_plus_6_1
+    atlas: classical_su
+    title: '$\pi_{2n+6}(\operatorname{SU}(n))$ for $n\equiv1\pmod4$'
+    params: [n, i]
+    where: n >= 5 and n % 4 == 1 and i == 2*n + 6
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(n+3)*gcd24(n+1)//48}\oplus\mathbb{Z}/2', plain: 'Z/@{factorial(n+3)*gcd24(n+1)//48} + Z/2'}
+    statement: >-
+      $\pi_{2n+6}(\operatorname{SU}(n))\cong\pi_{2n+6}(\operatorname{SU}(n+1))\oplus\mathbb{Z}/2$ for $n\equiv1\pmod4$, $n\geq5$, and the first summand is cyclic of order $(n+3)!\,\gcd(24,n+1)/48$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The book writes the group as that of $\operatorname{U}(n+1)$ in the same degree; the order is that of its formula one or two degrees lower with $n+1$ in the place of $n$. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: su_2n_plus_6_2
+    atlas: classical_su
+    title: '$\pi_{2n+6}(\operatorname{SU}(n))$ for $n\equiv2\pmod4$'
+    params: [n, i]
+    where: n >= 6 and n % 4 == 2 and i == 2*n + 6
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(n+3)*gcd24(n+4)//24}', plain: 'Z/@{factorial(n+3)*gcd24(n+4)//24}'}
+    statement: >-
+      $\pi_{2n+6}(\operatorname{SU}(n))\cong\pi_{2n+6}(\operatorname{SU}(n+1))$ for $n\equiv2\pmod4$, $n\geq6$, cyclic of order $(n+3)!\,\gcd(24,n+4)/24$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The book writes the group as that of $\operatorname{U}(n+1)$ in the same degree; the order is that of its formula one or two degrees lower with $n+1$ in the place of $n$. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: su_2n_plus_6_3
+    atlas: classical_su
+    title: '$\pi_{2n+6}(\operatorname{SU}(n))$ for $n\equiv3\pmod4$'
+    params: [n, i]
+    where: n >= 3 and n % 4 == 3 and i == 2*n + 6
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(n+3)*gcd24(n+1)//48}', plain: 'Z/@{factorial(n+3)*gcd24(n+1)//48}'}
+    statement: >-
+      $\pi_{2n+6}(\operatorname{SU}(n))\cong\pi_{2n+6}(\operatorname{SU}(n+1))$ for $n\equiv3\pmod4$, cyclic of order $(n+3)!\,\gcd(24,n+1)/48$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The book writes the group as that of $\operatorname{U}(n+1)$ in the same degree; the order is that of its formula one or two degrees lower with $n+1$ in the place of $n$. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: sp_4n_plus_3
+    atlas: classical_sp
+    title: '$\pi_{4n+3}(\operatorname{Sp}(n))$'
+    params: [n, i]
+    where: n >= 1 and i == 4*n + 3
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+    statement: >-
+      $\pi_{4n+3}(\operatorname{Sp}(n))\cong\mathbb{Z}/2$ for all $n\geq1$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: sp_4n_plus_4_even
+    atlas: classical_sp
+    title: '$\pi_{4n+4}(\operatorname{Sp}(n))$ for even $n$'
+    params: [n, i]
+    where: n >= 2 and n % 2 == 0 and i == 4*n + 4
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '(\mathbb{Z}/2)^2', plain: '(Z/2)^2'}
+    statement: >-
+      $\pi_{4n+4}(\operatorname{Sp}(n))\cong(\mathbb{Z}/2)^2$ for even $n$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: sp_4n_plus_4_odd
+    atlas: classical_sp
+    title: '$\pi_{4n+4}(\operatorname{Sp}(n))$ for odd $n$'
+    params: [n, i]
+    where: n >= 1 and n % 2 == 1 and i == 4*n + 4
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+    statement: >-
+      $\pi_{4n+4}(\operatorname{Sp}(n))\cong\mathbb{Z}/2$ for odd $n$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: sp_4n_plus_5_even
+    atlas: classical_sp
+    title: '$\pi_{4n+5}(\operatorname{Sp}(n))$ for even $n$'
+    params: [n, i]
+    where: n >= 2 and n % 2 == 0 and i == 4*n + 5
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{gcd24(n+2)}\oplus\mathbb{Z}/2', plain: 'Z/@{gcd24(n+2)} + Z/2'}
+    statement: >-
+      $\pi_{4n+5}(\operatorname{Sp}(n))\cong\mathbb{Z}/\gcd(24,n+2)\oplus\mathbb{Z}/2$ for even $n$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: sp_4n_plus_5_odd
+    atlas: classical_sp
+    title: '$\pi_{4n+5}(\operatorname{Sp}(n))$ for $n\equiv1\pmod6$'
+    params: [n, i]
+    where: n >= 1 and n % 6 == 1 and i == 4*n + 5
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}
+    statement: >-
+      $\pi_{4n+5}(\operatorname{Sp}(n))\cong\mathbb{Z}/\gcd(24,n+2)$ for odd $n$, which is $\mathbb{Z}/3$ for $n\equiv1\pmod6$ and else $0$ (`sp_4n_plus_5_zero`).
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: sp_4n_plus_6_even
+    atlas: classical_sp
+    title: '$\pi_{4n+6}(\operatorname{Sp}(n))$ for even $n$'
+    params: [n, i]
+    where: n >= 2 and n % 2 == 0 and i == 4*n + 6
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(2*n+3)*gcd24(n+2)//12}', plain: 'Z/@{factorial(2*n+3)*gcd24(n+2)//12}'}
+    statement: >-
+      $\pi_{4n+6}(\operatorname{Sp}(n))\cong\mathbb{Z}/\tfrac{(2n+3)!\,\gcd(24,n+2)}{12}$ for even $n$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: sp_4n_plus_6_odd
+    atlas: classical_sp
+    title: '$\pi_{4n+6}(\operatorname{Sp}(n))$ for odd $n$'
+    params: [n, i]
+    where: n >= 1 and n % 2 == 1 and i == 4*n + 6
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(2*n+3)*gcd24(n+2)//24}', plain: 'Z/@{factorial(2*n+3)*gcd24(n+2)//24}'}
+    statement: >-
+      $\pi_{4n+6}(\operatorname{Sp}(n))\cong\mathbb{Z}/\tfrac{(2n+3)!\,\gcd(24,n+2)}{24}$ for odd $n$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: sp_4n_plus_7
+    atlas: classical_sp
+    title: '$\pi_{4n+7}(\operatorname{Sp}(n))$'
+    params: [n, i]
+    where: n >= 1 and i == 4*n + 7
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+    statement: >-
+      $\pi_{4n+7}(\operatorname{Sp}(n))\cong\mathbb{Z}/2$ for all $n\geq1$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: sp_4n_plus_8
+    atlas: classical_sp
+    title: '$\pi_{4n+8}(\operatorname{Sp}(n))$'
+    params: [n, i]
+    where: n >= 1 and i == 4*n + 8
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '(\mathbb{Z}/2)^2', plain: '(Z/2)^2'}
+    statement: >-
+      $\pi_{4n+8}(\operatorname{Sp}(n))\cong(\mathbb{Z}/2)^2$ for all $n\geq1$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
   - id: abh_s2_first_stem_char0
     atlas: motivic_unstable
     title: First stem of $S^{2+d,d}$, char. $0$
