@@ -5200,3 +5200,10 @@ All on page images of the journal versions.
 - **Known only up to other elements**, as the notes of the elements say: in stem 29 the suspensions of $\nu_5\bar\kappa_8\nu_{28}^2$, $\nu_5^3\bar\kappa_{14}$ and $\tilde\varepsilon'$; in stem 30 those of $\phi_9\sigma_{32}$, of the second generator of $\pi_{42}(S^{12})$ and of $\omega_{16}\kappa_{32}$.
 - **Our conclusions**, not stated by Oda: $E(\sigma_8\sigma^{*\prime})$ is an odd multiple of $2\sigma_9\sigma^*_{16}$; $E(E\theta^V\pm2\theta^{IV})$ is an odd multiple of $4E\theta^{IV}$ (from (8.18)); $E(E^4\theta^{IV}+2x\theta''')$ is an odd multiple of $16E\theta'''$ (from (8.24)). The notes give the argument.
 - **Checked** as before to stem 30; the comparison with the stable stems we compute ends with that file, at stem 29.
+
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stem 31; SPEC §13.53)
+
+- Oda 1979 (SHA-256 5d9c4d6aaaf74b37), Part III, pp. 104–107 and 142–150 on page images; compared with the list B.5.7 of Yang et al. (2610.28447v4, TeX source): the same generators and orders.
+- **Two groups after the later source:** Oda leaves open one summand of $\pi_{40}(S^9)$ ((10.2), $\bar\nu_9\nu_{17}\bar\kappa_{20}$ is zero or not) and the extension in $\pi_{41}(S^{10})$ ((10.5), $2\kappa^*_{10}=x\delta_{10}\sigma_{34}$ with $x=0$ or $1$). Inoue and Mukai (1210.0995v1, Theorem 1.1) prove that the element is zero and that $x=1$.
+- **Known only up to other elements**, as the notes of the elements say: the suspensions of $\sigma_8\tilde\varepsilon_{15}$, $\sigma_8EG_1$, $E\alpha'''_3$, $\sigma_9\delta_{16}$, $\sigma_9\bar\sigma'_{16}$, $\alpha^V_3$ and $E^3\kappa^{*\prime}$.
+- **Checked** as before to stem 31. Oda's stems 32 and 33 (Propositions 9.10 and 9.20, $n\leq8$) are read and not entered.

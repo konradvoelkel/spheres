@@ -1,4 +1,4 @@
-"""Generators of the unstable groups in stems 1 to 30 at the prime 2 (`unstable_elements_stems_…`), against the
+"""Generators of the unstable groups in stems 1 to 31 at the prime 2 (`unstable_elements_stem…`), against the
 exact sequence of suspension, Hopf invariant and Delta, the atlas's values, and the stable stems we compute (SPEC §13.53)."""
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from atlas.checks_elements import combination
 from atlas.loader import load_plain
 
 ROOT = Path(__file__).resolve().parent.parent
-LAST = 30
+LAST = 31
 VALUES = (
     "toda_unstable_table",
     "toda_1962_unstable_tables",
@@ -38,7 +38,7 @@ def data() -> dict[str, Any]:
 def rows(data: dict[str, Any]) -> dict[str, dict[str, Any]]:
     out: dict[str, dict[str, Any]] = {}
     for t in data["element_tables"]:
-        if t["id"].startswith("unstable_elements_stems_"):
+        if t["id"].startswith("unstable_elements_stem"):
             out |= {e["name"]: e for e in t["elements"]}
     return out
 
