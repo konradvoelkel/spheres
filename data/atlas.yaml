@@ -8539,7 +8539,7 @@ map_rules:
         24 in the text layer; Araki–Iriye's pp. 27, 32, 38 on 2026-12-15. The argument is the atlas's, drafted by
         Claude. A second Claude session checked the criterion, the cases $w=6,7$, the relations on the bottom cell, and
         $w=14,19$ given their inputs. On 2026-12-25 a third session went through every generator for $8\leq w\leq30$ and
-        read Crabb's pp. 30 and 33 on the page images. $h_1^2h_4^2=0$ is confirmed by the atlas's Ext table, which another program computed. $c_1^2\neq0$ is not needed: $\bar\sigma^2$ has filtration at least 6, where $\pi_{38}$ has only $\nu^2\kappa_1$, and $i\nu^2=0$. No person has read the argument.
+        read Crabb's pp. 30 and 33 on the page images. $h_1^2h_4^2=0$ is confirmed by the atlas's Ext table, which agrees with published tables. $c_1^2\neq0$ is not needed: $\bar\sigma^2$ has filtration at least 6, where $\pi_{38}$ has only $\nu^2\kappa_1$, and $i\nu^2=0$. No person has read the argument.
     added: '2026-12-16'
   - id: afw_real_mw_line
     title: Real realization on the Milnor–Witt line of $\mathbb{A}^n\smallsetminus0$
