@@ -3228,7 +3228,7 @@ references:
     arxiv: '1910.14116'
     doi: 10.4310/acta.2023.v231.n2.a1
     read: >-
-      Read as arXiv v3: §1 and §3.3 on the page images. Proofs not checked.
+      Read as arXiv v3: §1 and §3.3. Proofs not checked.
   - id: BurklundHahnSenger2026
     type: article
     authors: [Robert Burklund, Jeremy Hahn, Andrew Senger]
@@ -5267,7 +5267,7 @@ references:
       Computes the 2-primary EHP spectral sequence and the Goodwillie spectral sequences of $S^1$ to $S^6$ again through the 19-stem
       (Table 6.5.4 and the tables after it), without solving the extensions.
     read: >-
-      Read as arXiv v2: the introduction, §6.4 and Tables 6.5.1 (its second page) and 6.5.4 on the page images.
+      Read as arXiv v2: the introduction, §6.4 and Tables 6.5.1 (its second page) and 6.5.4.
   - id: Behrens2012SE2
     type: article
     authors: [Mark Behrens]
