@@ -117,12 +117,8 @@ $\mathbb{Q}$ in degree 0 ([Röndigs–Spitzweck–Østvær 2019](/refs/#ref-Rond
 
 We would therefore write, for spheres over a field $k$,
 
-$$
-\begin{aligned}
-\text{motivic, completed at }\ell\text{ and }\eta&=\text{topology with weights}+\text{Galois},\\
-\text{motivic}&=\text{topology with weights}+\text{Galois}+\text{motivic cohomology of }k.
-\end{aligned}
-$$
+- completed at $\ell$ and $\eta$: **motivic = topology with weights + Galois**,
+- without completion: **motivic = topology with weights + Galois + motivic cohomology of $k$**.
 
-The forms belong to the Galois term. The last two terms overlap: a unit up to squares belongs to both. These are slogans and our opinion, not theorems. They do not say how the parts are glued. They are about
+The forms belong to the Galois term. In the second line the last two terms overlap: a unit up to squares belongs to both. These are slogans and our opinion, not theorems. They do not say how the parts are glued. They are about
 spheres and what is built from them, not about all varieties, and they say nothing about unstable groups or about completion at the characteristic of $k$.
