@@ -50,6 +50,24 @@ test("names as the literature writes them", () => {
   assert.equal(nameOf("h2 A''"), "h₂A″");
 });
 
+test("two names are equated only if both are exactly that class", () => {
+  // the class named h₀⁴h₄ in stem 15 is h₀⁴h₄ + τh₁d₀: h₁ times it is h₁²d₀, but not h₀⁴h₁h₄, which is 0 (the pages said so until 2026-12-26)
+  const names16 = at(classical, 16, 6).map((c) => [c.label, c.also]);
+  assert.deepEqual(names16, [["h₁²d₀", null]]);
+  assert.deepEqual(
+    at(classical, 32, 14).map((c) => c.also),
+    at(classical, 32, 14).map(() => null),
+  );
+  // true ones stay
+  assert.deepEqual([at(classical, 9, 3)[0].label, at(classical, 9, 3)[0].also].sort(), ["h₁²h₃", "h₂³"]);
+  assert.deepEqual([at(classical, 17, 5)[0].label, at(classical, 17, 5)[0].also].sort(), ["h₀e₀", "h₂d₀"]);
+  // h₀h₁ = h₁h₂ = 0: no class is such a product. Names with P, Δ, M are brackets, not products
+  const [h0, h1, h2] = [/h₀/, /h₁(?![₀-₉])/, /h₂(?![₀-₉])/];
+  for (const c of [...classical, ...motivic])
+    for (const n of [c.label, c.also])
+      if (n && !/[PΔM+]/.test(n)) assert.ok(!(h1.test(n) && (h0.test(n) || h2.test(n))), `stem ${c.stem}, filtration ${c.f}: ${n}`);
+});
+
 test("a class has its published name, else a product that is exactly that class", () => {
   assert.equal(at(classical, 0, 0)[0].label, "1");
   assert.equal(at(classical, 0, 2)[0].label, "h₀²");

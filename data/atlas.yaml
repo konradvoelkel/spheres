@@ -36727,8 +36727,10 @@ notes:
       $2^{\gamma(s-1)}$, is too small for $s\leq4$ and for $7\leq s\leq12$ (erratum `behrens_shah_thm_7_4_period`).
       James periodicity of the stunted projective spectrum that carries $\lambda_{s,w}$ gives the period
       $2^{\gamma(s+1)}$, where $\gamma(m)$ counts the $k$ with $0<k\leq m$ and $k\equiv0,1,2,4\bmod8$. For
-      $s=0,\dots,13$ this is $2,4,4,8,8,8,8,16,32,64,64,128,128,128$, the minimal periods in Iriye's table. No source
-      read states this period; it is the atlas's own reading.
+      $s=0,\dots,13$ this is $2,4,4,8,8,8,8,16,32,64,64,128,128,128$, the minimal periods in Iriye's table. Bredon
+      announced this period in 1967, without proof, for his groups $\pi^*_{s,w}$ of the free part, which are the
+      $a$-torsion there, and as best possible for $s+1\equiv0,1,2,4\bmod8$. Guillou and Isaksen derive from it the
+      period of $\pi^{C_2}_{s,w}$ for $w\geq s+2$ and of its $a$-power torsion for $w\leq\frac12(s+1)$.
     about:
       - {atlas: c2_stable, source: {s: 0, w: -1}}
       - {atlas: c2_stable, source: {s: 0, w: -3}}
@@ -36740,11 +36742,16 @@ notes:
       - {ref: BehrensShah2020, locator: 'Theorem 7.4 and its proof; (7.3) (v3, pp. 26–27)', note: 'the a-torsion outside the cone is λ_{i,j}, the homotopy of a stunted projective spectrum; the printed period 2^{γ(i−1)}'}
       - {ref: Iriye1982, locator: 'Table 2 (p. 743)', note: 'λ^S_{p,q} for 0 ≤ p + q ≤ 13 by q mod 8, from row 7 on by q mod 16 to 128; minimal periods 2, 4, 4, 8, 8, 8, 8, 16, 32, 64, 64, 128, 128, 128 in rows 0 to 13'}
       - {ref: Landweber1969, locator: 'Proposition 6.1 and the paragraph before it (p. 135)', note: 'the periodicity Ω^{p,m}_n ≅ Ω^{p+a_m,m}_n behind Theorem 7.4; with its range "isomorphisms if m > n" it would give 2^{γ(s)}, which fails at s = 0, 1, 3, 7, 8, 9 and 11'}
+      - {ref: Bredon1967, locator: 'Theorem (p. 270)', note: 'π*_{n,k} ≅ π*_{n,k−j} if 2^{Φ(n+1)} divides j; best possible when n + 1 ≡ 0, 1, 2, 4 mod 8; announced without proof'}
+      - {ref: GuillouIsaksen2024, locator: 'Notation 3.8, Theorems 3.9 and 3.10, Proposition 3.11 (v1, p. 11)', note: 'the period p_s = 2^{φ(s+1)} for s ≥ 0 in coweight c ≤ −2, and for the ρ-power torsion in coweight c ≥ (s−1)/2'}
     verification:
-      level: unverified
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
       note: >-
-        The period $2^{\gamma(s+1)}$ is the atlas's reading (James periodicity for the cells of $\lambda_{s,w}$),
-        checked only against Iriye's table; no source read states it. The cited pages were read on the page images on
+        Bredon p. 270 and Guillou–Isaksen v1 p. 11 were read on the page images on 2026-12-26: both state the period
+        $2^{\gamma(s+1)}$. James periodicity for the cells of $\lambda_{s,w}$ is the atlas's own second argument for it.
+        The other cited pages were read on the page images on
         2026-12-07 (Behrens–Shah arXiv 1908.08378v3 pp. 26–27, Iriye p. 743, Landweber p. 135). Konrad asked for the
         note on 2026-12-07. On 2026-12-10 (claude-fable-5-2) all rows 0–13 of Iriye's Table 2 were read on the page
         image: the minimal periods are $2^{\gamma(s+1)}$ in every row, and the printed $2^{\gamma(s-1)}$ equals them
@@ -39281,7 +39288,7 @@ errata:
       ref: BehrensShah2020
       place: 'Theorem 7.4 (v3, p. 27)'
       printed: 'period $2^{\gamma(s-1)}$'
-      correct: 'larger for $s\leq4$ and $7\leq s\leq12$; $2^{\gamma(s+1)}$ is a period for $s\leq13$'
+      correct: 'period $2^{\gamma(s+1)}$; the printed one is too small for $s\leq4$ and $7\leq s\leq12$'
     sources:
       - {ref: BehrensShah2020, locator: 'Theorem 7.4 and its proof (v3, p. 27)', says: 'outside $j-1\leq i\leq2j$, $a$-torsion of $\pi^{C_2}_{i,j}$ isomorphic to that of $\pi^{C_2}_{i,j+2^{\gamma(i-1)}}$; $\lambda_{i,j}$ is the $a$-torsion there'}
       - {ref: Iriye1982, locator: 'Table 2 (p. 743)', says: 'the groups $\lambda^S_{p,q}$ for $0\leq p+q\leq13$ by $q\bmod8$; row 1 reads $0,2^2,2,4$ repeated, row 4 reads $2,0,0,8,2,0,2,16$, and row 7 has $2$ for $q\equiv6$ and $2^2$ for $q\equiv14\bmod16$'}
@@ -39302,11 +39309,13 @@ errata:
       state: resolved
       text: >-
         Iriye's computed groups settle that the printed period is too small for $s\leq4$ and for $7\leq s\leq12$. The
-        correct general period is not stated in a source read here: James periodicity for the stunted projective
-        spectrum that carries $\lambda_{s,w}$ gives $2^{\gamma(s+1)}$, consistent with all of Iriye's rows $0$ to $13$;
-        that step is the atlas's. Argument drafted by Claude; not checked by a second reader.
+        period $2^{\gamma(s+1)}$ is stated by Bredon, announced without proof, and by Guillou and Isaksen, who refer to
+        Bredon for the free part; it agrees with all of Iriye's rows $0$ to $13$. James periodicity for the stunted
+        projective spectrum that carries $\lambda_{s,w}$ gives the same; that step is the atlas's.
       by:
         - {ref: Iriye1982, locator: 'Table 2 (p. 743)'}
+        - {ref: Bredon1967, locator: 'Theorem (p. 270)'}
+        - {ref: GuillouIsaksen2024, locator: 'Notation 3.8, Theorems 3.9 and 3.10 (v1, p. 11)'}
         - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)'}
       basis: atlas
     atlas_choice: >-

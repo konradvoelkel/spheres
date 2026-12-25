@@ -89,7 +89,7 @@ const checks = (c) =>
   "torsion and the products with h₀, h₁, h₂. Where several classes share a place a name can belong to more than one of them: f₀ in stem 18, " +
   "for example, is as good a name for f₀ + h₀²h₂h₄. So there a name means the class only up to " +
   (c ? "multiples of τ and classes killed by a smaller power of τ" : "classes that over ℂ have a larger weight") +
-  `. A name written with several factors is a product, one with + a sum. ${unnamed(c)} The names go back to several authors; for the generators in low stems see ` +
+  `. A name written with several factors is a product, one with + a sum. An equals sign between two names stands only where both are exactly that class. ${unnamed(c)} The names go back to several authors; for the generators in low stems see ` +
   `${cite("Isaksen2019StableStems", "Table 8")}. Download: <a href="/data/ext/names-c-2.json" download>names-c-2.json</a>.</p>` +
   '<h2 id="theory">What it rests on</h2>' +
   (c

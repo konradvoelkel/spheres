@@ -48,19 +48,80 @@ export const nameOf = (raw) => written(factors(raw));
 
 /**
  * Gives every class a `label`: the first of its `ways` to be written if it has one, else a product with h₀, h₁, h₂ that is
- * exactly this class (no other summand, no power of τ), else null. `also`: another product that is the same class.
+ * this class (no other summand, no power of τ), else null. `also`: another product that is the same class.
+ *
+ * A name of the data files holds only up to multiples of τ and classes that a smaller power of τ kills: the class with the
+ * name h₀⁴h₄ in stem 15 is h₀⁴h₄ + τh₁d₀, and h₁ times it is not 0. So the names are multiplied out as elements, sums of
+ * classes with powers of τ, from those that are certain: nothing else stands in their place, or h_i kills all that they may
+ * be off by. A way is `exact` if its element is this class; `also` is written between exact ways only. A class that no
+ * element reaches gets the product of a name that is not exact, a name in the same sense, unless h_i takes what that name
+ * may be off by to this very class: then the product may as well be 0.
  */
 function label(cs) {
+  const places = Map.groupBy(cs, (c) => `${c.stem},${c.f}`);
+  const weight = (c) => (c.over ?? c).w;
+  const offBy = (c) => places.get(`${c.stem},${c.f}`).filter((y) => y !== c && weight(y) >= weight(c));
+  const times = (v, i, exact) => ({ ...v, e: v.e.map((x, j) => x + (i === j)), exact });
+  // h_i times a sum { class: power of τ } mod 2, a class killed by τ^kill; null if the table does not have it
+  const product = (sum, i) => {
+    const out = new Map();
+    for (const [n, p] of sum) {
+      if (cs[n].open?.[i]) return null;
+      for (const [t, q] of cs[n].h[i]) {
+        if (cs[t].kill !== null && p + q >= cs[t].kill) continue;
+        if (!out.delete(t)) out.set(t, p + q); // the weight fixes the power, so equal classes cancel
+      }
+    }
+    return out;
+  };
+  const seen = new Set();
+  const byFiltration = [];
+  const reach = (way, sum) => {
+    if (!sum?.size) return;
+    const [[n, p]] = sum;
+    const name = `${cs[n].stem},${cs[n].f},${written(way)}`;
+    if (seen.has(name)) return;
+    seen.add(name);
+    (byFiltration[cs[n].f] ??= []).push([way, sum]);
+    if (sum.size > 1 || p) return;
+    const same = cs[n].ways.find((v) => written(v) === written(way));
+    if (same) same.exact = true;
+    else cs[n].ways.push(way);
+  };
   // a product with h_i raises f by one, so the factors of a class come before it
-  for (const c of [...cs].sort((x, y) => x.f - y.f))
-    if (c.ways.length && !c.ways[0].sum)
+  const named = Map.groupBy(cs, (c) => c.f);
+  for (let f = 0; f < Math.max(byFiltration.length, ...[...named.keys()].map((k) => k + 1)); f++) {
+    for (const c of named.get(f) ?? []) {
+      const [v] = c.ways;
+      if (!v) {
+        if (c.loose) c.ways = [c.loose];
+      } else if (!v.sum) {
+        // exact already: reached, or taken over from the class over ℂ
+        if (v.exact || !offBy(c).length) reach(v, new Map([[c.i, 0]]));
+        else
+          for (const i of [0, 1, 2])
+            if (offBy(c).every((y) => product([[y.i, 0]], i)?.size === 0)) reach(times(v, i, true), product([[c.i, 0]], i));
+      } else if (v.sum) v.exact = !offBy(c).length;
+    }
+    for (const [way, sum] of byFiltration[f] ?? []) {
+      way.exact = true;
+      for (const i of [0, 1, 2]) reach(times(way, i, true), product(sum, i));
+    }
+    for (const c of named.get(f) ?? []) {
+      const [v] = c.ways;
+      if (!v || v.sum || v.exact) continue;
       c.h.forEach((terms, i) => {
         if (terms.length !== 1 || terms[0][1] !== 0) return;
-        const to = cs[terms[0][0]];
-        const way = { ...c.ways[0], e: c.ways[0].e.map((x, j) => x + (i === j)) };
-        if (!to.ways.some((v) => written(v) === written(way))) to.ways.push(way);
+        const [[t]] = terms;
+        if (offBy(c).every((y) => !y.open?.[i] && !y.h[i].some(([n]) => n === t))) cs[t].loose ??= times(v, i, false);
       });
-  for (const c of cs) [c.label = null, c.also = null] = c.ways.map(written);
+    }
+  }
+  for (const c of cs) {
+    const [first, second] = c.ways;
+    c.label = first ? written(first) : null;
+    c.also = first?.exact && second?.exact ? written(second) : null;
+  }
   return cs;
 }
 
@@ -122,6 +183,7 @@ export function classesOverC(csv, names, last) {
       const ways = name.has(k) ? [factors(name.get(k))] : [];
       cs.push({ ...c, key: k, i: cs.length, ways, tower: c.kill === 1 && c.stem > 0 && survives(k) ? 1 : 0 });
     }
+  for (const c of cs) c.open = c.h.map((x) => x.includes("?")); // products the table does not have
   for (const c of cs) c.h = [0, 1, 2].map((i) => terms(c, i).flatMap(([t, p]) => (index.has(t) ? [[index.get(t), p]] : [])));
   for (const c of cs) if (c.tower) for (const [t] of c.h[1]) if (cs[t].tower) cs[t].tower = 2;
   return anchors(label(cs));

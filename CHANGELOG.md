@@ -5,6 +5,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- **Corrected: false equations between names on the Ext pages**, for example "h₁²d₀ = h₀⁴h₁h₄" in stem 16, where the right-hand side is 0. Two names are now equated only where both are exactly that class (`web/lib/ext.mjs`).
 - **The large Ext table over $\mathbb{C}$ reaches stem + filtration 267** ([`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/), before: 240): 258,413 classes, complete over $\mathbb{C}$ to stem 133 and classically to stem 177. The upper bounds for the 2-primary stable stems
   now go to stem 176 (before: 158), and 37 of the 68 older ones fall. What the table was compared with, and how far: `docs/VERIFICATION.md`; the bounds: `research/stem-bounds.md`.
 - **The homotopy groups of $F_4$ in degrees 1 to 5 proved in Lean**: $\pi_3=\mathbb{Z}$, the other four $0$, eleven cells. Down a chain of stabilizers from $F_4$ to $G_2$, whose orbits have no homotopy up to degree 6; on the way, $F_4$ acts

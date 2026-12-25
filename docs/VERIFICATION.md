@@ -5151,6 +5151,14 @@ Read in the text layer; journal versions were not compared. No source was found 
 - **Compared.** The exact sequence $\pi_{i+b}(G)\to\pi^{C_2}_{i+b\sigma}\to\pi^{C_2}_{i+(b-1)\sigma}\to\pi_{i+b-1}(G)$ in the 451 cells where all four groups are in the atlas: ranks and zeros are consistent. The first version of `c2su_stable_zero` had a wrong condition, and `c2exc_pi1` held in too
   many weights; both were found by reading the tables, before the commit.
 
+## Log, 2026-12-26 (Claude: the period of the $a$-torsion over $C_2$; the names on the Ext pages)
+
+- **`beyond_c2_a_torsion_period`, erratum `behrens_shah_thm_7_4_period`.** Both said that no source read states the period $2^{\gamma(s+1)}$. Two do, read on page images: Bredon 1967, Theorem (p. 270; journal scan, sha256 `71eaf816992378b8`):
+  $\pi^*_{n,k}\approx\pi^*_{n,k-j}$ for $2^{\Phi(n+1)}\mid j$, best possible when $n+1\equiv0,1,2,4$ mod 8, announced without proof; Guillou–Isaksen (arXiv 2404.14627v1, sha256 `525de2eb1a2d6dbc`), Notation 3.8, Theorems 3.9 and 3.10,
+  Proposition 3.11 and the proof (p. 11), which take the periodicity of the free part from Bredon. Our argument by James periodicity stays as a second one.
+- **`/ext/classical/`, `/ext/motivic-c/`.** Two names were equated where one was only right up to other classes, for example "h₁²d₀ = h₀⁴h₁h₄" in stem 16, where the right-hand side is 0. The names are now multiplied out as elements
+  (`label` in `web/lib/ext.mjs`). Test: 2,013 published names (Isaksen–Wang–Xu) are also reached as products, and none contradicts its class.
+
 ## Log, 2026-12-25 (Claude, three questions: Minami, Gant–Williams, Wendt)
 
 - Minami, *Non-null framed bordant simple Lie groups* (2408.02682v1, SHA-256 13a8b45f559d08ce), page images of pp. 2 and 6: Theorem 2 (v) prints $\mathbb{Z}_{240}\oplus\mathbb{Z}_2$ for $\pi^s_{15}$, the end of its proof
