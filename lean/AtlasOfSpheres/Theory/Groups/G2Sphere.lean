@@ -54,8 +54,8 @@ The action is special to the octonions: it uses that automorphisms preserve the 
 which is proved in `ForTauCeti/Algebra/CayleyDickson/Automorphism.lean` for the Cayley–Dickson
 double of the quaternions over any field. The fibre sequence is `TauCeti.isFiberSequence_orbitMap`
 for this action, with the stabilizer and its inclusion as the fibre; any group acting continuously
-on a space would do. The next instance would be `Spin(7)` on `S⁷` or `F₄` on the Cayley plane,
-neither of which is written.
+on a space would do. `F₄` on the Cayley plane is in `F4LowHomotopy.lean`; `Spin(7)` on `S⁷` is not
+written.
 
 The section and the transitivity are special to `ℝ`: they use square roots, the norm and the
 connectedness of `S⁶`. The automorphisms $\lambda_p$ exist over any field
