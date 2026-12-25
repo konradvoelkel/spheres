@@ -14,8 +14,11 @@ F2[rho]/rho^r of Ext generated in the degree of y.
 
 A bar is found when stem + filtration of y is at most the bound TOP; none below the bound is missing.
 
-    uv run python scripts/ext_motivic_r.py --write    # data/ext/motivic-r-2.json
-    uv run python scripts/ext_motivic_r.py --check    # the stored file is what the program writes
+The generators of Ext as an F2[rho]-module (`generators`) are written with the names that Isaksen, Wang and Xu give the classes over C which they
+reduce to modulo rho. A name fixes a generator up to multiples of rho; where two classes over C share the degree, both names are given.
+
+    uv run python scripts/ext_motivic_r.py --write    # data/ext/motivic-r-2.json and data/ext/motivic-r-generators-2.json
+    uv run python scripts/ext_motivic_r.py --check    # the stored files are what the program writes
 """
 
 from __future__ import annotations
@@ -30,6 +33,10 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / "data" / "ext" / "motivic-r-2.json"
+GENERATORS = ROOT / "data" / "ext" / "motivic-r-generators-2.json"
+OVER_C = ROOT / "data" / "ext" / "iwx-motivic-c-e2-2.json"
+LAST_STEM = 30
+EDGE = 5
 TOP = 45
 COWEIGHT = 13
 
@@ -410,6 +417,196 @@ class Groups:
         return out
 
 
+class Basis:
+    """Ext over R in one coweight as an F2[rho]-module: the ends of the bars, and free generators."""
+
+    def __init__(
+        self, stages: list[list[Generator]], coweight: int, top: int
+    ) -> None:
+        self.groups = Groups(stages, coweight)
+        self.stages, self.top = stages, top
+        self.ends: dict[tuple[int, int], list[tuple[int, int]]] = defaultdict(
+            list
+        )
+        for f in range(len(stages) - 1):
+            for _, _, y, r in self.groups.above.bars(f):
+                if r:
+                    stem = min(
+                        self.groups.complex.stem(f + 1, h) for h in bits(y)
+                    )
+                    self.ends[f + 1, stem].append((y, r))
+
+    @cache  # noqa: B019
+    def at(self, f: int, stem: int) -> list[tuple[int, int | None]]:
+        """The generators in a degree, each with the power of rho that kills it (None: free)."""
+        g = self.groups
+        seen = Reduced(g.boundaries(f, stem) + g.cocycles(f, stem + 1))
+        out: list[tuple[int, int | None]] = []
+        for x, r in [
+            *self.ends[f, stem],
+            *((x, None) for x in g.cocycles(f, stem)),
+        ]:
+            if rest := seen.rest(x):
+                seen.table[rest.bit_length()] = rest
+                out.append((x, r))
+        return out
+
+    def multiples(self, f: int, stem: int) -> list[tuple[int, int, int, int]]:
+        """An F2-basis of Ext in a degree: (vector, stem and number of the generator, power of rho)."""
+        return [
+            (x, s, i, s - stem)
+            for s in range(stem, self.top - f + 1)
+            for i, (x, r) in enumerate(self.at(f, s))
+            if r is None or s - stem < r
+        ]
+
+    def express(self, y: int, f: int, stem: int) -> list[tuple[int, int, int]]:
+        """A class as a sum of (stem of the generator, its number, power of rho)."""
+        zero = Reduced(self.groups.boundaries(f, stem))
+        table: dict[int, tuple[int, int]] = {}
+        basis = self.multiples(f, stem)
+        for i, (x, *_) in enumerate(basis):
+            v, track = zero.rest(x), 1 << i
+            while v and (hit := table.get(v.bit_length())):
+                v, track = zero.rest(v ^ hit[0]), track ^ hit[1]
+            assert v, "the generators are independent"
+            table[v.bit_length()] = (v, track)
+        v, track = zero.rest(y), 0
+        while v:
+            hit = table[v.bit_length()]
+            v, track = zero.rest(v ^ hit[0]), track ^ hit[1]
+        return [basis[i][1:] for i in bits(track)]
+
+    def columns(self, stem: int, last: int) -> Counter[tuple[int, int]]:
+        """The columns under h_0 + rho h_1, which detects 2, in a stem to filtration `last`: (filtration of the first class, length)."""
+        rank: Counter[tuple[int, int]] = Counter()
+        for f in range(last + 1):
+            some = [x for x, *_ in self.multiples(f, stem)]
+            rank[f, 0] = len(some)
+            for k in range(1, last - f + 1):
+                g = f + k
+                zero = Reduced(self.groups.boundaries(g, stem))
+                more = []
+                for x in some:
+                    y = self.groups.product(0, x, g - 1)
+                    y ^= self.groups.product(1, x, g - 1)
+                    if rest := zero.rest(y):
+                        zero.table[rest.bit_length()] = rest
+                        more.append(y)
+                some = more
+                if not some:
+                    break
+                rank[f, k] = len(some)
+        out: Counter[tuple[int, int]] = Counter()
+        for f in range(last + 1):
+            for n in range(1, last - f + 2):
+                number = (rank[f, n - 1] - rank[f - 1, n]) - (
+                    rank[f, n] - rank[f - 1, n + 1]
+                )
+                if number:
+                    out[f, n] = number
+        return out
+
+
+def names_over_c() -> dict[tuple[int, int], list[tuple[int, int, str]]]:
+    """By stem and filtration: the weight, the power of tau that kills it (0: none) and the name of each generator over C.
+
+    The published file stops an h_0- or h_1-tower at a class marked `loc`; it is continued here."""
+    d = json.loads(OVER_C.read_text(encoding="utf-8"))
+    out = defaultdict(list)
+    for row in d["rows"]:
+        r = dict(zip(d["columns"], row, strict=True))
+        s, f, w, name = r["stem"], r["f"], r["w"], r["name"]
+        out[s, f].append((w, r["tautorsion"], name))
+        for step, periodic in (
+            (0, r["h0"] == "loc" or r["h0_tau"] == "loc"),
+            (1, r["h1_periodic"]),
+        ):
+            for k in range(1, TOP if periodic else 0):
+                more = times_h(name, step, k)
+                out[s + step * k, f + k].append(
+                    (w + step * k, r["tautorsion"], more)
+                )
+    return out
+
+
+def times_h(name: str, i: int, k: int) -> str:
+    """The name times h_i^k: "h1^3" becomes "h1^5", "c0 h1^2" becomes "c0 h1^4"."""
+    words = name.split()
+    for j, word in enumerate(words):
+        base, _, power = word.partition("^")
+        if base == f"h{i}":
+            words[j] = f"h{i}^{int(power or 1) + k}"
+            return " ".join(words)
+    extra = f"h{i}^{k}" if k > 1 else f"h{i}"
+    return extra if name == "1" else f"{extra} {name}"
+
+
+def generators(top: int, coweight: int) -> dict[str, Any]:
+    stages = resolution(top)
+    names = names_over_c()
+    rows: list[list[Any]] = []
+    for c in range(coweight):
+        basis = Basis(stages, c, top)
+        # near the end of the resolution long bars are cut off; runs to 50 and 56 agree with 45 below this line
+        box = [
+            (s, f)
+            for s in range(LAST_STEM + 1)
+            for f in range(min(len(stages) - 2, top - s - EDGE))
+        ]
+        for s, f in box:
+            for i, (x, r) in enumerate(basis.at(f, s)):
+                over = [
+                    (w - (s - c), name)
+                    for w, kill, name in names.get((s, f), [])
+                    if w - (s - c) >= 0 and (not kill or w - (s - c) < kill)
+                ]
+                rows.append(
+                    [
+                        c,
+                        s,
+                        f,
+                        i,
+                        r,
+                        [
+                            (f"t^{a} " if a > 1 else "t " if a else "")
+                            + ("" if a and name == "1" else name)
+                            for a, name in over
+                        ],
+                        *(
+                            [
+                                list(y)
+                                for y in basis.express(
+                                    basis.groups.product(h, x, f), f + 1, s + h
+                                )
+                            ]
+                            for h in (0, 1)
+                        ),
+                    ]
+                )
+    return {
+        "kind": "generators of Ext over R at the prime 2 as a module over F2[rho], with their products by h_0 and h_1",
+        "program": "scripts/ext_motivic_r.py",
+        "names": "those of Isaksen, Wang and Xu (doi:10.5281/zenodo.6987156, CC BY 4.0) for the class over C that a generator reduces to, t for tau; two names where two "
+        "classes over C have the degree",
+        "stems_to": LAST_STEM,
+        "stem_plus_filtration_below": top - EDGE,
+        "coweight_to": coweight - 1,
+        "columns": [
+            "coweight",
+            "stem",
+            "f",
+            "number",
+            "killed_by_rho_to_the",
+            "names",
+            "h0",
+            "h1",
+        ],
+        "products": "each product is a sum of [stem, number, k]: rho^k times the generator of that stem and number, in the filtration one higher and the same coweight",
+        "rows": rows,
+    }
+
+
 def table(top: int, coweight: int) -> dict[str, Any]:
     stages = resolution(top)
     count: Counter[tuple[int, int, int, int]] = Counter()
@@ -434,7 +631,8 @@ def table(top: int, coweight: int) -> dict[str, Any]:
 def dump(doc: dict[str, Any]) -> str:
     head = {k: v for k, v in doc.items() if k != "rows"}
     rows = ",\n".join(
-        "  " + json.dumps(r, separators=(",", ":")) for r in doc["rows"]
+        "  " + json.dumps(r, separators=(",", ":"), ensure_ascii=False)
+        for r in doc["rows"]
     )
     return (
         json.dumps(head, indent=1)[:-2] + ',\n "rows": [\n' + rows + "\n ]\n}\n"
@@ -447,15 +645,18 @@ def main() -> int:
     group.add_argument("--write", action="store_true")
     group.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    text = dump(table(TOP, COWEIGHT))
-    if args.write:
-        FILE.write_text(text)
-        return 0
-    if FILE.read_text() != text:
-        print(f"{FILE.relative_to(ROOT)}: not what the program writes")
-        return 1
-    print("ok")
-    return 0
+    status = 0
+    for path, doc in (
+        (FILE, table(TOP, COWEIGHT)),
+        (GENERATORS, generators(TOP, COWEIGHT)),
+    ):
+        text = dump(doc)
+        if args.write:
+            path.write_text(text)
+        elif path.read_text() != text:
+            print(f"{path.relative_to(ROOT)}: not what the program writes")
+            status = 1
+    return status
 
 
 if __name__ == "__main__":

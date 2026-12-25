@@ -9,6 +9,7 @@ from collections import Counter
 from functools import cache
 from itertools import product
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -170,3 +171,75 @@ def test_the_printed_hidden_extensions(
             if len(found) > 1:
                 several.append(source)
     assert several == [r"\tau^2 f_0"]
+
+
+@pytest.fixture(scope="module")
+def printed_generators() -> list[list[Any]]:
+    doc = json.loads((DATA / "motivic-r-generators-2.json").read_text())
+    return [list(r) for r in doc["rows"]]
+
+
+def test_the_stored_generators() -> None:
+    assert (DATA / "motivic-r-generators-2.json").read_text() == R.dump(
+        R.generators(R.TOP, R.COWEIGHT)
+    )
+
+
+def test_every_generator_has_the_name_of_a_class_over_c(
+    printed_generators: list[list[Any]],
+) -> None:
+    """One name, or two where two classes over C have the degree. The generators that are free over F2[rho] are Ext over the classical Steenrod algebra
+    in the degrees (s, f) -> stem 2s + f, coweight s (Dugger-Isaksen, Theorem 4.1)."""
+    assert {len(r[5]) for r in printed_generators} == {1, 2}
+    several = Counter(tuple(r[:3]) for r in printed_generators if len(r[5]) > 1)
+    assert set(several.values()) <= {1, 2}
+    large = json.loads((DATA / "classical-2.json").read_text())
+    classical: Counter[tuple[int, int, int]] = Counter()
+    for row in large["rows"]:
+        s, f = row[:2]
+        if (
+            2 * s + f <= R.LAST_STEM
+            and 2 * s + 2 * f < R.TOP - R.EDGE
+            and s < R.COWEIGHT
+        ):
+            classical[s, 2 * s + f, f] += 1
+    free = Counter(tuple(r[:3]) for r in printed_generators if r[4] is None)
+    assert free == classical
+
+
+BASES: dict[int, R.Basis] = {}
+
+
+def basis_of(stages: list[list[R.Generator]], c: int) -> R.Basis:
+    if c not in BASES:
+        BASES[c] = R.Basis(stages, c, R.TOP)
+    return BASES[c]
+
+
+def test_ext_has_the_order_of_the_stable_groups(
+    stages: list[list[R.Generator]],
+) -> None:
+    """The stable groups over R that the atlas carries over from C2 (r_stems_by_realization): Ext has their order in the coweights 4, 5 and 8 to 12, where
+    no Adams differential meets these stems, and at least their order in the coweights 6 and 7."""
+    text = (ROOT / "data" / "atlas.yaml").read_text()
+    seen = 0
+    for name in ("r_stems_by_realization", "r_stems_12_13_by_realization"):
+        table = text.split(f"  - id: {name}\n")[1].split("\n  - id: ")[0]
+        cells = re.findall(
+            r"source: \{s: (-?\d+), w: (-?\d+)\}, value: \{latex: [^ ]+, plain: ([^}]*)\}",
+            table.replace("\n        value:", ", value:"),
+        )
+        for a, b, plain in cells:
+            s, c = int(a), int(a) - int(b)
+            if "Z_2" in plain or not 4 <= c <= 12 or s < 0:
+                continue
+            exponent = 0
+            for q, k in re.findall(r"Z/(\d+)(?:\)\^(\d+))?", plain):
+                exponent += (int(q).bit_length() - 1) * int(k or 1)
+            basis = basis_of(stages, c)
+            size = sum(len(basis.multiples(f, s)) for f in range(13))
+            assert size >= exponent, (s, c)
+            if c not in (6, 7):
+                assert size == exponent, (s, c)
+            seen += 1
+    assert seen > 100

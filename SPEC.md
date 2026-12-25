@@ -3137,11 +3137,16 @@ Konrad, 2026-12-24: with seven atlases of groups (eight since §13.56) the one m
 
 - **What.** Differentials and hidden extensions as Belmont and Isaksen print them (arXiv 2001.03606v1, Tables 4, 5, 7, 8 and 12 to 17), on `/ext/motivic-r/`: the ρ-Bockstein spectral sequence from Ext over ℂ to Ext over ℝ, then the
   Adams spectral sequence. File: `data/ext/motivic-r-belmont-isaksen.json`, typed by hand; classes in TeX, with the paper's names.
-- **What not.** No Ext over ℝ and no $E_\infty$ page: the paper has them only as charts, and the atlas does not read charts. No value of the atlas rests on the tables.
+- **What not.** No $E_\infty$ page: the paper has it only as charts, and the atlas does not read charts. No value of the atlas rests on the tables.
 - **Check.** `tests/test_motivic_r_tables.py` computes the degree of every monomial and compares it with the printed place, and the target with what the differential or extension asks for. It found one misprint (`belmont_isaksen_table_7_tau_power`).
 - **Computed again** (2026-12-25). `scripts/ext_motivic_r.py` computes a minimal resolution over the ℝ-motivic Steenrod algebra to stem + filtration 45 and coweight 13 (5 seconds), and `data/ext/motivic-r-2.json` keeps the ρ-Bockstein
   differentials by degree. `tests/test_ext_motivic_r.py` checks the Adem relations on $H^*((B\mu_2)^3)$, the resolution modulo ρ against our table over ℂ (488 generators), all 62 rows of Tables 4 and 5, and all 75 rows of Tables 7 and 8. The comparison is
-  by degree; that there are no other differentials or extensions is not tested. The groups Ext over ℝ are not on the site.
+  by degree; that there are no other differentials or extensions is not tested.
+- **Ext over ℝ** (2026-12-25), `/ext/motivic-r/classes/`, file `data/ext/motivic-r-generators-2.json` of the same program: the generators over $\mathbb{F}_2[\rho]$ in stems 0 to 30, stem + filtration below 40, coweight at most 12, with the power of $\rho$ that kills them and
+  their products by $h_0$ and $h_1$. The name is that of the class over ℂ to which a generator reduces (the data of Isaksen, Wang and Xu), two names where the degree has two classes. Closer to the end of the resolution (45) long bars are cut off; runs to 50 and 56 agree with
+  45 in the stored range. A test compares the free generators with the classical Ext (Dugger–Isaksen, Theorem 4.1).
+- **Stable groups over ℝ** (2026-12-25): `r_stems_by_realization` and `r_stems_12_13_by_realization`, the 2-completed $C_2$-equivariant groups carried over by `bgi_iso`; `conclusion: atlas`. A test compares their orders with Ext: equal in coweights 4, 5 and 8 to 12,
+  at most that in 6 and 7, where Adams differentials are known.
 
 ### 13.59 The real forms of the groups (Konrad, 2026-12-25: "Yes, build the table of real forms")
 

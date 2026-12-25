@@ -531,4 +531,1314 @@ theorem dugger_isaksen_r_motivic_negative_stems.sm4_wm5 (S_ℝ : SphereCompletio
   sorry
 -- ATLAS-STUB-END: dugger_isaksen_r_motivic_negative_stems.sm4_wm5
 
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s12_w0  sha256:45b0df5e38b89280
+/-- Atlas table cell `r_stems_12_13_by_realization.s12_w0`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s12_w0 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 12 0).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s12_w0
+
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s12_w1  sha256:6ff0e51db6274202
+/-- Atlas table cell `r_stems_12_13_by_realization.s12_w1`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/8)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s12_w1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 12 1).sections ≃+ ZMod 8 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s12_w1
+
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s12_w2  sha256:95ab589699bcaa09
+/-- Atlas table cell `r_stems_12_13_by_realization.s12_w2`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/8 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s12_w2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 12 2).sections ≃+ ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s12_w2
+
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s12_w3  sha256:ac94cd75f7791c52
+/-- Atlas table cell `r_stems_12_13_by_realization.s12_w3`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s12_w3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 12 3).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s12_w3
+
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s12_w4  sha256:9dce788bfcb615e1
+/-- Atlas table cell `r_stems_12_13_by_realization.s12_w4`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s12_w4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 12 4).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s12_w4
+
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s12_wm1  sha256:d4497af66854d5d8
+/-- Atlas table cell `r_stems_12_13_by_realization.s12_wm1`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s12_wm1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 12 (-1)).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s12_wm1
+
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s12_wm2  sha256:591a8ae594180dfe
+/-- Atlas table cell `r_stems_12_13_by_realization.s12_wm2`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s12_wm2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 12 (-2)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s12_wm2
+
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s12_wm3  sha256:ae4357aa36b14094
+/-- Atlas table cell `r_stems_12_13_by_realization.s12_wm3`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/32)^2 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s12_wm3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 12 (-3)).sections ≃+ (ZMod 32 × ZMod 32) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s12_wm3
+
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s12_wm4  sha256:e1ce7dd98cf7c288
+/-- Atlas table cell `r_stems_12_13_by_realization.s12_wm4`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s12_wm4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 12 (-4)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s12_wm4
+
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s12_wm5  sha256:dd7cf49c80832d8f
+/-- Atlas table cell `r_stems_12_13_by_realization.s12_wm5`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^6; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s12_wm5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 12 (-5)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s12_wm5
+
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s13_w0  sha256:33c77d0699f94b1a
+/-- Atlas table cell `r_stems_12_13_by_realization.s13_w0`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s13_w0 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 13 0).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s13_w0
+
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s13_w1  sha256:e0fe62c945caa5ee
+/-- Atlas table cell `r_stems_12_13_by_realization.s13_w1`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s13_w1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 13 1).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s13_w1
+
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s13_w2  sha256:bf09d229f966be1a
+/-- Atlas table cell `r_stems_12_13_by_realization.s13_w2`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/8)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s13_w2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 13 2).sections ≃+ ZMod 8 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s13_w2
+
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s13_w3  sha256:4bf3fcc45a85aae5
+/-- Atlas table cell `r_stems_12_13_by_realization.s13_w3`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/8 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s13_w3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 13 3).sections ≃+ ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s13_w3
+
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s13_w4  sha256:0cdc247817d70d22
+/-- Atlas table cell `r_stems_12_13_by_realization.s13_w4`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s13_w4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 13 4).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s13_w4
+
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s13_w5  sha256:4e9121976ffbb9de
+/-- Atlas table cell `r_stems_12_13_by_realization.s13_w5`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s13_w5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 13 5).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s13_w5
+
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s13_wm1  sha256:4613e478c6d67b08
+/-- Atlas table cell `r_stems_12_13_by_realization.s13_wm1`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s13_wm1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 13 (-1)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s13_wm1
+
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s13_wm2  sha256:b4102e42e368fe19
+/-- Atlas table cell `r_stems_12_13_by_realization.s13_wm2`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/32)^2 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s13_wm2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 13 (-2)).sections ≃+ (ZMod 32 × ZMod 32) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s13_wm2
+
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s13_wm3  sha256:c98606c0d6ae78fb
+/-- Atlas table cell `r_stems_12_13_by_realization.s13_wm3`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s13_wm3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 13 (-3)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s13_wm3
+
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s13_wm4  sha256:0cec76e4d0e58e69
+/-- Atlas table cell `r_stems_12_13_by_realization.s13_wm4`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^6; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s13_wm4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 13 (-4)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s13_wm4
+
+-- ATLAS-STUB-BEGIN: r_stems_12_13_by_realization.s13_wm5  sha256:f80f1613c7afe708
+/-- Atlas table cell `r_stems_12_13_by_realization.s13_wm5`: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status announced; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/8)^2 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_12_13_by_realization/ -/
+theorem r_stems_12_13_by_realization.s13_wm5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 13 (-5)).sections ≃+ (ZMod 8 × ZMod 8) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_12_13_by_realization.s13_wm5
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s0_wm4  sha256:8051117d65ca9815
+/-- Atlas table cell `r_stems_by_realization.s0_wm4`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z_2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s0_wm4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 0 (-4)).sections ≃+ ℤ_[2]) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s0_wm4
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s0_wm5  sha256:19afb1a60a987ead
+/-- Atlas table cell `r_stems_by_realization.s0_wm5`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s0_wm5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 0 (-5)).sections ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s0_wm5
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s10_w0  sha256:17f8d7091288158c
+/-- Atlas table cell `r_stems_by_realization.s10_w0`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/8 + (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s10_w0 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 10 0).sections ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s10_w0
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s10_w1  sha256:014c350e3a320e84
+/-- Atlas table cell `r_stems_by_realization.s10_w1`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^7; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s10_w1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 10 1).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s10_w1
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s10_w2  sha256:0ea73bbfdfecc4c9
+/-- Atlas table cell `r_stems_by_realization.s10_w2`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s10_w2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 10 2).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s10_w2
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s10_w3  sha256:85afa1f627381695
+/-- Atlas table cell `r_stems_by_realization.s10_w3`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/16)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s10_w3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 10 3).sections ≃+ ZMod 16 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s10_w3
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s10_w4  sha256:d208dcaa4f804377
+/-- Atlas table cell `r_stems_by_realization.s10_w4`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s10_w4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 10 4).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s10_w4
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s10_w5  sha256:3f82b3f180a35fb0
+/-- Atlas table cell `r_stems_by_realization.s10_w5`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s10_w5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 10 5).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s10_w5
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s10_w6  sha256:0248925aa1948e5c
+/-- Atlas table cell `r_stems_by_realization.s10_w6`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s10_w6 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 10 6).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s10_w6
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s10_w7  sha256:3fabfb53363df3bd
+/-- Atlas table cell `r_stems_by_realization.s10_w7`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/8; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s10_w7 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 10 7).sections ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s10_w7
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s10_wm1  sha256:3a16364cb9e5dd06
+/-- Atlas table cell `r_stems_by_realization.s10_wm1`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/8)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s10_wm1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 10 (-1)).sections ≃+ ZMod 8 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s10_wm1
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s10_wm2  sha256:e4749dccf081d782
+/-- Atlas table cell `r_stems_by_realization.s10_wm2`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s10_wm2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 10 (-2)).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s10_wm2
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s10_wm3  sha256:f05d25fda1695a06
+/-- Atlas table cell `r_stems_by_realization.s10_wm3`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s10_wm3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 10 (-3)).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s10_wm3
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s10_wm4  sha256:a8e218c45f5b2eb2
+/-- Atlas table cell `r_stems_by_realization.s10_wm4`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^6; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s10_wm4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 10 (-4)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s10_wm4
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s10_wm5  sha256:004ac3e11373d8ed
+/-- Atlas table cell `r_stems_by_realization.s10_wm5`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/32)^2 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s10_wm5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 10 (-5)).sections ≃+ (ZMod 32 × ZMod 32) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s10_wm5
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s11_w0  sha256:052667f2fa2b0340
+/-- Atlas table cell `r_stems_by_realization.s11_w0`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/8)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s11_w0 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 11 0).sections ≃+ ZMod 8 × ZMod 8 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s11_w0
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s11_w1  sha256:a2cab1eddc9ea909
+/-- Atlas table cell `r_stems_by_realization.s11_w1`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/8 + (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s11_w1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 11 1).sections ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s11_w1
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s11_w2  sha256:5248c7e93f10b17f
+/-- Atlas table cell `r_stems_by_realization.s11_w2`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/8 + (Z/2)^5; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s11_w2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 11 2).sections ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s11_w2
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s11_w3  sha256:f4f2f4661209fdce
+/-- Atlas table cell `r_stems_by_realization.s11_w3`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s11_w3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 11 3).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s11_w3
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s11_w4  sha256:53ab65607296e964
+/-- Atlas table cell `r_stems_by_realization.s11_w4`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/32 + Z/16 + Z/4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s11_w4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 11 4).sections ≃+ ZMod 32 × ZMod 16 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s11_w4
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s11_w5  sha256:59bc1395d109983d
+/-- Atlas table cell `r_stems_by_realization.s11_w5`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s11_w5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 11 5).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s11_w5
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s11_w6  sha256:3852425d49ff956c
+/-- Atlas table cell `r_stems_by_realization.s11_w6`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/8; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s11_w6 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 11 6).sections ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s11_w6
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s11_w7  sha256:a79c7d07a66bef90
+/-- Atlas table cell `r_stems_by_realization.s11_w7`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s11_w7 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 11 7).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s11_w7
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s11_wm1  sha256:2849c8d96f2f70e9
+/-- Atlas table cell `r_stems_by_realization.s11_wm1`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s11_wm1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 11 (-1)).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s11_wm1
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s11_wm2  sha256:ea40796709d263c3
+/-- Atlas table cell `r_stems_by_realization.s11_wm2`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/8; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s11_wm2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 11 (-2)).sections ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s11_wm2
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s11_wm3  sha256:824710ecccd0450b
+/-- Atlas table cell `r_stems_by_realization.s11_wm3`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s11_wm3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 11 (-3)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s11_wm3
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s11_wm4  sha256:e76114013eec4e55
+/-- Atlas table cell `r_stems_by_realization.s11_wm4`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/64 + Z/32 + Z/4 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s11_wm4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 11 (-4)).sections ≃+ ZMod 64 × ZMod 32 × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s11_wm4
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s11_wm5  sha256:9e1321a3d1d33723
+/-- Atlas table cell `r_stems_by_realization.s11_wm5`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s11_wm5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 11 (-5)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s11_wm5
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s12_w5  sha256:e55b43296e1fda36
+/-- Atlas table cell `r_stems_by_realization.s12_w5`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/16)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s12_w5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 12 5).sections ≃+ ZMod 16 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s12_w5
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s12_w6  sha256:2f67c51bf34c4ad3
+/-- Atlas table cell `r_stems_by_realization.s12_w6`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s12_w6 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 12 6).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s12_w6
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s12_w7  sha256:dff8b44bbf22abed
+/-- Atlas table cell `r_stems_by_realization.s12_w7`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s12_w7 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 12 7).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s12_w7
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s12_w8  sha256:09dfee7fc5ec8a7a
+/-- Atlas table cell `r_stems_by_realization.s12_w8`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s12_w8 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 12 8).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s12_w8
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s13_w6  sha256:46c600dd67280795
+/-- Atlas table cell `r_stems_by_realization.s13_w6`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/16)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s13_w6 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 13 6).sections ≃+ ZMod 16 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s13_w6
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s13_w7  sha256:84852bcce0bb797a
+/-- Atlas table cell `r_stems_by_realization.s13_w7`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s13_w7 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 13 7).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s13_w7
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s13_w8  sha256:bc5f4ece8afbf095
+/-- Atlas table cell `r_stems_by_realization.s13_w8`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s13_w8 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 13 8).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s13_w8
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s14_w7  sha256:d07b365642b11223
+/-- Atlas table cell `r_stems_by_realization.s14_w7`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/16)^2 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s14_w7 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 14 7).sections ≃+ (ZMod 16 × ZMod 16) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s14_w7
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s14_w8  sha256:66ab743689706748
+/-- Atlas table cell `r_stems_by_realization.s14_w8`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s14_w8 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 14 8).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s14_w8
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s14_w9  sha256:a1e8778c1aa6216b
+/-- Atlas table cell `r_stems_by_realization.s14_w9`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s14_w9 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 14 9).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s14_w9
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s15_w9  sha256:d211ed9dfb7244b7
+/-- Atlas table cell `r_stems_by_realization.s15_w9`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s15_w9 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 15 9).sections ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s15_w9
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s16_w10  sha256:243ca94867b0539d
+/-- Atlas table cell `r_stems_by_realization.s16_w10`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s16_w10 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 16 10).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s16_w10
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s16_w9  sha256:8b5470ca1daf1dff
+/-- Atlas table cell `r_stems_by_realization.s16_w9`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/16 + Z/8 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s16_w9 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 16 9).sections ≃+ ZMod 16 × ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s16_w9
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s17_w10  sha256:909bcf826dd82a39
+/-- Atlas table cell `r_stems_by_realization.s17_w10`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/16 + Z/4 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s17_w10 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 17 10).sections ≃+ ZMod 16 × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s17_w10
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s18_w11  sha256:dd665d26e4edea93
+/-- Atlas table cell `r_stems_by_realization.s18_w11`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/16 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s18_w11 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 18 11).sections ≃+ ZMod 16 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s18_w11
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s1_wm3  sha256:64d78a076b78c9f8
+/-- Atlas table cell `r_stems_by_realization.s1_wm3`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s1_wm3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 1 (-3)).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s1_wm3
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s1_wm4  sha256:97e8c73e3b107923
+/-- Atlas table cell `r_stems_by_realization.s1_wm4`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s1_wm4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 1 (-4)).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s1_wm4
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s1_wm5  sha256:4826496767b42959
+/-- Atlas table cell `r_stems_by_realization.s1_wm5`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s1_wm5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 1 (-5)).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s1_wm5
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s2_wm2  sha256:627346dad1291b61
+/-- Atlas table cell `r_stems_by_realization.s2_wm2`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s2_wm2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 2 (-2)).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s2_wm2
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s2_wm3  sha256:9031e1f8f2dc3708
+/-- Atlas table cell `r_stems_by_realization.s2_wm3`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s2_wm3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 2 (-3)).sections ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s2_wm3
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s2_wm4  sha256:3db6edb84c80379b
+/-- Atlas table cell `r_stems_by_realization.s2_wm4`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s2_wm4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 2 (-4)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s2_wm4
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s2_wm5  sha256:34555bafa5d1bc3f
+/-- Atlas table cell `r_stems_by_realization.s2_wm5`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/16 + Z/8; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s2_wm5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 2 (-5)).sections ≃+ ZMod 16 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s2_wm5
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s3_wm1  sha256:1f1b0141f16c66d0
+/-- Atlas table cell `r_stems_by_realization.s3_wm1`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s3_wm1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 3 (-1)).sections ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s3_wm1
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s3_wm2  sha256:3ba3ccca44c6fd4f
+/-- Atlas table cell `r_stems_by_realization.s3_wm2`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s3_wm2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 3 (-2)).sections ≃+ ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s3_wm2
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s3_wm3  sha256:ad6dba96ff56ffc5
+/-- Atlas table cell `r_stems_by_realization.s3_wm3`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s3_wm3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 3 (-3)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s3_wm3
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s3_wm4  sha256:d709f3904727510b
+/-- Atlas table cell `r_stems_by_realization.s3_wm4`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/16)^2 + Z/4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s3_wm4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 3 (-4)).sections ≃+ (ZMod 16 × ZMod 16) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s3_wm4
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s3_wm5  sha256:c330c77480c3610d
+/-- Atlas table cell `r_stems_by_realization.s3_wm5`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s3_wm5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 3 (-5)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s3_wm5
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s4_w0  sha256:e3f31c1c113b825a
+/-- Atlas table cell `r_stems_by_realization.s4_w0`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s4_w0 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 4 0).sections ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s4_w0
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s4_w1  sha256:331861a6650187b8
+/-- Atlas table cell `r_stems_by_realization.s4_w1`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/8)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s4_w1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 4 1).sections ≃+ ZMod 8 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s4_w1
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s4_wm1  sha256:5c06ad0105b794a1
+/-- Atlas table cell `r_stems_by_realization.s4_wm1`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s4_wm1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 4 (-1)).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s4_wm1
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s4_wm2  sha256:86b01f27262df23c
+/-- Atlas table cell `r_stems_by_realization.s4_wm2`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s4_wm2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 4 (-2)).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s4_wm2
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s4_wm3  sha256:3cda42142a50c43b
+/-- Atlas table cell `r_stems_by_realization.s4_wm3`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/16)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s4_wm3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 4 (-3)).sections ≃+ ZMod 16 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s4_wm3
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s4_wm4  sha256:57790fb060b07b1c
+/-- Atlas table cell `r_stems_by_realization.s4_wm4`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s4_wm4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 4 (-4)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s4_wm4
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s4_wm5  sha256:13cdc271f666fb26
+/-- Atlas table cell `r_stems_by_realization.s4_wm5`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s4_wm5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 4 (-5)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s4_wm5
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s5_w0  sha256:bc422f10473ce8e9
+/-- Atlas table cell `r_stems_by_realization.s5_w0`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s5_w0 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 5 0).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s5_w0
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s5_w1  sha256:a6db46ccde4fe74a
+/-- Atlas table cell `r_stems_by_realization.s5_w1`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s5_w1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 5 1).sections ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s5_w1
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s5_w2  sha256:d3b9704b99d4b840
+/-- Atlas table cell `r_stems_by_realization.s5_w2`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/8)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s5_w2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 5 2).sections ≃+ ZMod 8 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s5_w2
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s5_wm1  sha256:cc3455b31c193326
+/-- Atlas table cell `r_stems_by_realization.s5_wm1`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s5_wm1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 5 (-1)).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s5_wm1
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s5_wm2  sha256:eb1ed1ae437558c4
+/-- Atlas table cell `r_stems_by_realization.s5_wm2`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/16)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s5_wm2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 5 (-2)).sections ≃+ ZMod 16 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s5_wm2
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s5_wm3  sha256:3115761bc78cf177
+/-- Atlas table cell `r_stems_by_realization.s5_wm3`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s5_wm3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 5 (-3)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s5_wm3
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s5_wm4  sha256:7eb716843861763b
+/-- Atlas table cell `r_stems_by_realization.s5_wm4`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s5_wm4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 5 (-4)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s5_wm4
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s5_wm5  sha256:f249b06f3b5b9fa9
+/-- Atlas table cell `r_stems_by_realization.s5_wm5`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s5_wm5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 5 (-5)).sections ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s5_wm5
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s6_w0  sha256:3df1ac6c53a7fc4c
+/-- Atlas table cell `r_stems_by_realization.s6_w0`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s6_w0 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 6 0).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s6_w0
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s6_w1  sha256:a10b3b2a0e1c374c
+/-- Atlas table cell `r_stems_by_realization.s6_w1`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s6_w1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 6 1).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s6_w1
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s6_w2  sha256:49b82e3f2f0d7cb7
+/-- Atlas table cell `r_stems_by_realization.s6_w2`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s6_w2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 6 2).sections ≃+ ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s6_w2
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s6_w3  sha256:4e29e8f7a3039a37
+/-- Atlas table cell `r_stems_by_realization.s6_w3`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/8)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s6_w3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 6 3).sections ≃+ ZMod 8 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s6_w3
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s6_wm1  sha256:4a5df08b14a0a3b8
+/-- Atlas table cell `r_stems_by_realization.s6_wm1`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/16)^2 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s6_wm1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 6 (-1)).sections ≃+ (ZMod 16 × ZMod 16) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s6_wm1
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s6_wm2  sha256:3754096b4d7e5016
+/-- Atlas table cell `r_stems_by_realization.s6_wm2`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s6_wm2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 6 (-2)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s6_wm2
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s6_wm3  sha256:20d0b546212d0a2c
+/-- Atlas table cell `r_stems_by_realization.s6_wm3`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s6_wm3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 6 (-3)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s6_wm3
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s6_wm4  sha256:8275f7ce8ce7798a
+/-- Atlas table cell `r_stems_by_realization.s6_wm4`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s6_wm4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 6 (-4)).sections ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s6_wm4
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s6_wm5  sha256:84f39a0a4acd0df0
+/-- Atlas table cell `r_stems_by_realization.s6_wm5`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/8)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s6_wm5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 6 (-5)).sections ≃+ ZMod 8 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s6_wm5
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s7_w0  sha256:4e52a01535f92dd4
+/-- Atlas table cell `r_stems_by_realization.s7_w0`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/16)^3 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s7_w0 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 7 0).sections ≃+ (ZMod 16 × ZMod 16 × ZMod 16) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s7_w0
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s7_w1  sha256:d7f529cf001722f1
+/-- Atlas table cell `r_stems_by_realization.s7_w1`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s7_w1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 7 1).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s7_w1
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s7_w2  sha256:1a218f7bb5d2900c
+/-- Atlas table cell `r_stems_by_realization.s7_w2`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/16; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s7_w2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 7 2).sections ≃+ ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s7_w2
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s7_w3  sha256:597f9d3c9e51d8b9
+/-- Atlas table cell `r_stems_by_realization.s7_w3`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s7_w3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 7 3).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s7_w3
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s7_wm1  sha256:476d19143658af84
+/-- Atlas table cell `r_stems_by_realization.s7_wm1`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s7_wm1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 7 (-1)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s7_wm1
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s7_wm2  sha256:1893b67e0b01be22
+/-- Atlas table cell `r_stems_by_realization.s7_wm2`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/16 + (Z/2)^4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s7_wm2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 7 (-2)).sections ≃+ ZMod 16 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s7_wm2
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s7_wm3  sha256:aebab0420790a802
+/-- Atlas table cell `r_stems_by_realization.s7_wm3`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s7_wm3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 7 (-3)).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s7_wm3
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s7_wm4  sha256:7b7ffeb6c691cac6
+/-- Atlas table cell `r_stems_by_realization.s7_wm4`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/16 + Z/8 + Z/4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s7_wm4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 7 (-4)).sections ≃+ ZMod 16 × ZMod 8 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s7_wm4
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s7_wm5  sha256:b57f103d8996c216
+/-- Atlas table cell `r_stems_by_realization.s7_wm5`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s7_wm5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 7 (-5)).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s7_wm5
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s8_w0  sha256:c7c0bc5cddd9c424
+/-- Atlas table cell `r_stems_by_realization.s8_w0`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^7; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s8_w0 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 8 0).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s8_w0
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s8_w1  sha256:bab2ab8f4afae6e1
+/-- Atlas table cell `r_stems_by_realization.s8_w1`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/16)^2 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s8_w1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 8 1).sections ≃+ (ZMod 16 × ZMod 16) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s8_w1
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s8_w2  sha256:c008cc0ae3866aeb
+/-- Atlas table cell `r_stems_by_realization.s8_w2`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/4 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s8_w2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 8 2).sections ≃+ ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s8_w2
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s8_w3  sha256:7bfc2919a79eb752
+/-- Atlas table cell `r_stems_by_realization.s8_w3`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s8_w3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 8 3).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s8_w3
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s8_w4  sha256:9949ac8127dd9fa2
+/-- Atlas table cell `r_stems_by_realization.s8_w4`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s8_w4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 8 4).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s8_w4
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s8_wm1  sha256:208e0a5b2d553a18
+/-- Atlas table cell `r_stems_by_realization.s8_wm1`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^7; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s8_wm1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 8 (-1)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s8_wm1
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s8_wm2  sha256:9e4801cccade948f
+/-- Atlas table cell `r_stems_by_realization.s8_wm2`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/4 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s8_wm2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 8 (-2)).sections ≃+ ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s8_wm2
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s8_wm3  sha256:d3d97e619a2c00e5
+/-- Atlas table cell `r_stems_by_realization.s8_wm3`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/8)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s8_wm3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 8 (-3)).sections ≃+ ZMod 8 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s8_wm3
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s8_wm4  sha256:f15cb06c30f536d0
+/-- Atlas table cell `r_stems_by_realization.s8_wm4`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s8_wm4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 8 (-4)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s8_wm4
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s8_wm5  sha256:04b2846dd1013280
+/-- Atlas table cell `r_stems_by_realization.s8_wm5`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s8_wm5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 8 (-5)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s8_wm5
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s9_w0  sha256:5b912eb9564833bd
+/-- Atlas table cell `r_stems_by_realization.s9_w0`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^10; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s9_w0 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 9 0).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s9_w0
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s9_w1  sha256:fffaebded0a16166
+/-- Atlas table cell `r_stems_by_realization.s9_w1`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s9_w1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 9 1).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s9_w1
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s9_w2  sha256:48bd8c2d66b5397b
+/-- Atlas table cell `r_stems_by_realization.s9_w2`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/16)^2 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s9_w2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 9 2).sections ≃+ (ZMod 16 × ZMod 16) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s9_w2
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s9_w3  sha256:26fc9f4128a9d8e2
+/-- Atlas table cell `r_stems_by_realization.s9_w3`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/4 + (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s9_w3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 9 3).sections ≃+ ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s9_w3
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s9_w4  sha256:f71b1fe92e360554
+/-- Atlas table cell `r_stems_by_realization.s9_w4`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s9_w4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 9 4).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s9_w4
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s9_w5  sha256:b1781b3c4ece4941
+/-- Atlas table cell `r_stems_by_realization.s9_w5`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s9_w5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 9 5).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s9_w5
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s9_wm1  sha256:77fe0acd1475d53a
+/-- Atlas table cell `r_stems_by_realization.s9_wm1`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/8 + (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s9_wm1 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 9 (-1)).sections ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s9_wm1
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s9_wm2  sha256:6ba96bff5c4ffa59
+/-- Atlas table cell `r_stems_by_realization.s9_wm2`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/8)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s9_wm2 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 9 (-2)).sections ≃+ ZMod 8 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s9_wm2
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s9_wm3  sha256:17a1bff96d38c855
+/-- Atlas table cell `r_stems_by_realization.s9_wm3`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s9_wm3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 9 (-3)).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s9_wm3
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s9_wm4  sha256:5650baa95da9a49a
+/-- Atlas table cell `r_stems_by_realization.s9_wm4`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s9_wm4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 9 (-4)).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s9_wm4
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.s9_wm5  sha256:0c11aaeb9d449158
+/-- Atlas table cell `r_stems_by_realization.s9_wm5`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/4 + (Z/2)^4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.s9_wm5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 9 (-5)).sections ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.s9_wm5
+
+-- ATLAS-STUB-BEGIN: r_stems_by_realization.sm1_wm5  sha256:0c71bf5b0b0627de
+/-- Atlas table cell `r_stems_by_realization.sm1_wm5`: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_by_realization/ -/
+theorem r_stems_by_realization.sm1_wm5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ (-1) (-5)).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_by_realization.sm1_wm5
+
 end AtlasOfSpheres.MotivicStable

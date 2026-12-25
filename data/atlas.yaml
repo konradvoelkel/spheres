@@ -19401,6 +19401,201 @@ tables:
       kind: completion
       at: 2
       note: 'the $H\mathbb{F}_2$-nilpotent completion, which over $\mathbb{R}$ is the 2-completion (Hu–Kriz–Ormsby, Theorem 1)'
+  - id: r_stems_by_realization
+    atlas: motivic_stable
+    title: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones
+    base: {id: R}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\hat\pi_{s,w}$ over $\mathbb{R}$, 2-completed, at the places of the window where $2w-s<5$, the 2-completed $C_2$-equivariant group is known and the atlas had no value: mostly Milnor–Witt degrees $s-w=4$ to $7$, and $8$ to $16$ for stems up to $11$. The groups are
+      the 2-completions of the $C_2$-equivariant ones, carried over by realization. No source was found that lists them.
+    sketch: >-
+      Realization from $\mathbb{R}$ to $C_2$ is an isomorphism on the stems completed at $2$ and $\eta$ in this range (`bgi_iso`). Over $\mathbb{R}$ this completion is the completion at $2$ (Hu–Kriz–Ormsby).
+      Over $C_2$ it is too: the fibre of $\mathbb{S}_2\to(\mathbb{S}_2)^\wedge_\eta$ is the limit of $\mathbb{S}_2$ under $\eta$, that is of the spheres $S^{n\sigma}$. Its part from $EC_{2+}\wedge S^{n\sigma}$ has as fixed points the stunted
+      projective spaces $\mathbb{RP}^\infty_n$, which are $(n-1)$-connected, so the limit vanishes; on geometric fixed points $\eta$ is $\pm2$, and the limit of a 2-complete spectrum of finite type under $2$ vanishes. The groups over $C_2$ are finitely generated, so completing
+      them means tensoring with $\mathbb{Z}_2$.
+    techniques: []
+    citations:
+      - {ref: BelmontGuillouIsaksen2020, locator: 'Theorem 1.1(1) (v1, p. 2)', note: 'realization is an isomorphism for 2w − s < 5, (s,w) ≠ (0,2)'}
+      - {ref: Iriye1982, locator: 'Table 2 (p. 743)', role: original, note: 'λ^S_{p,q} by the stem p + q and the residue of q = s − w, mod 8 and finer for q ≡ 6, 7'}
+      - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: original, note: 'π_{p,q} ≅ λ_{p,q} ⊕ π_q for p < q or q < −1'}
+      - {ref: DuggerIsaksen2017, locator: 'Table 1 (v1, p. 10)', note: 'the C₂-equivariant groups of the stems up to 11, after Araki–Iriye and Iriye'}
+      - {ref: GuillouIsaksen2024, locator: 'Figure 14.5 (v1, pp. 91–99)', note: 'the C₂-equivariant groups of the stems 12 to 18'}
+      - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574); Corollary 3 (p. 575)', note: 'over R the HZ/2-nilpotent completion of the sphere is its 2-completion'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        The isomorphism and the $C_2$-equivariant groups were read; the step from one to the other is ours. An independent check: our computation of Ext over $\mathbb{R}$ (`scripts/ext_motivic_r.py`) has exactly the order of these groups in degrees $s-w=4$, $5$ and $8$ to $12$, and no smaller one in degrees $6$ and $7$, where Adams differentials are known.
+    added: '2026-12-25'
+    cells:
+      - {source: {s: 4, w: 1}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
+      - {source: {s: 5, w: 2}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
+      - {source: {s: 6, w: 3}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
+      - {source: {s: 10, w: 7}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {source: {s: -1, w: -5}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 0, w: -4}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {source: {s: 1, w: -3}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 2, w: -2}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 3, w: -1}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {source: {s: 4, w: 0}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {source: {s: 5, w: 1}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {source: {s: 6, w: 2}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {source: {s: 7, w: 3}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 8, w: 4}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {source: {s: 9, w: 5}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 10, w: 6}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 11, w: 7}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 12, w: 8}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 0, w: -5}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {source: {s: 1, w: -4}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 2, w: -3}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {source: {s: 3, w: -2}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {source: {s: 4, w: -1}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 5, w: 0}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 6, w: 1}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 7, w: 2}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
+      - {source: {s: 8, w: 3}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 9, w: 4}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {source: {s: 10, w: 5}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 11, w: 6}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {source: {s: 12, w: 7}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 13, w: 8}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 14, w: 9}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 1, w: -5}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 2, w: -4}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 3, w: -3}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 4, w: -2}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 5, w: -1}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 6, w: 0}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 7, w: 1}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 8, w: 2}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {source: {s: 9, w: 3}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/4 + (Z/2)^2'}}
+      - {source: {s: 10, w: 4}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {source: {s: 11, w: 5}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 12, w: 6}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 13, w: 7}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 14, w: 8}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 15, w: 9}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {source: {s: 16, w: 10}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 2, w: -5}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8', plain: 'Z/16 + Z/8'}}
+      - {source: {s: 3, w: -4}, value: {latex: '(\mathbb{Z}/16)^{2}\oplus\mathbb{Z}/4', plain: '(Z/16)^2 + Z/4'}}
+      - {source: {s: 4, w: -3}, value: {latex: '(\mathbb{Z}/16)^{2}', plain: '(Z/16)^2'}}
+      - {source: {s: 5, w: -2}, value: {latex: '(\mathbb{Z}/16)^{2}', plain: '(Z/16)^2'}}
+      - {source: {s: 6, w: -1}, value: {latex: '(\mathbb{Z}/16)^{2}\oplus\mathbb{Z}/2', plain: '(Z/16)^2 + Z/2'}}
+      - {source: {s: 7, w: 0}, value: {latex: '(\mathbb{Z}/16)^{3}\oplus\mathbb{Z}/2', plain: '(Z/16)^3 + Z/2'}}
+      - {source: {s: 8, w: 1}, value: {latex: '(\mathbb{Z}/16)^{2}\oplus\mathbb{Z}/2', plain: '(Z/16)^2 + Z/2'}}
+      - {source: {s: 9, w: 2}, value: {latex: '(\mathbb{Z}/16)^{2}\oplus\mathbb{Z}/2', plain: '(Z/16)^2 + Z/2'}}
+      - {source: {s: 10, w: 3}, value: {latex: '(\mathbb{Z}/16)^{2}', plain: '(Z/16)^2'}}
+      - {source: {s: 11, w: 4}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/16\oplus\mathbb{Z}/4', plain: 'Z/32 + Z/16 + Z/4'}}
+      - {source: {s: 12, w: 5}, value: {latex: '(\mathbb{Z}/16)^{2}', plain: '(Z/16)^2'}}
+      - {source: {s: 13, w: 6}, value: {latex: '(\mathbb{Z}/16)^{2}', plain: '(Z/16)^2'}}
+      - {source: {s: 14, w: 7}, value: {latex: '(\mathbb{Z}/16)^{2}\oplus\mathbb{Z}/2', plain: '(Z/16)^2 + Z/2'}}
+      - {source: {s: 16, w: 9}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/8 + Z/2'}}
+      - {source: {s: 17, w: 10}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/4 + Z/2'}}
+      - {source: {s: 18, w: 11}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}}
+      - {source: {s: 3, w: -5}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 4, w: -4}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 5, w: -3}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 6, w: -2}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {source: {s: 7, w: -1}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {source: {s: 8, w: 0}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {source: {s: 9, w: 1}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {source: {s: 10, w: 2}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 11, w: 3}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 4, w: -5}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 5, w: -4}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 6, w: -3}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {source: {s: 7, w: -2}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/16 + (Z/2)^4'}}
+      - {source: {s: 8, w: -1}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {source: {s: 9, w: 0}, value: {latex: '(\mathbb{Z}/2)^{10}', plain: '(Z/2)^10'}}
+      - {source: {s: 10, w: 1}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {source: {s: 11, w: 2}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/8 + (Z/2)^5'}}
+      - {source: {s: 5, w: -5}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {source: {s: 6, w: -4}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {source: {s: 7, w: -3}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 8, w: -2}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {source: {s: 9, w: -1}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}}
+      - {source: {s: 10, w: 0}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + (Z/2)^3'}}
+      - {source: {s: 11, w: 1}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}}
+      - {source: {s: 6, w: -5}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
+      - {source: {s: 7, w: -4}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4', plain: 'Z/16 + Z/8 + Z/4'}}
+      - {source: {s: 8, w: -3}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
+      - {source: {s: 9, w: -2}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
+      - {source: {s: 10, w: -1}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
+      - {source: {s: 11, w: 0}, value: {latex: '(\mathbb{Z}/8)^{3}', plain: '(Z/8)^3'}}
+      - {source: {s: 7, w: -5}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 8, w: -4}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {source: {s: 9, w: -3}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 10, w: -2}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 11, w: -1}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 8, w: -5}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 9, w: -4}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {source: {s: 10, w: -3}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 11, w: -2}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {source: {s: 9, w: -5}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/4 + (Z/2)^4'}}
+      - {source: {s: 10, w: -4}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {source: {s: 11, w: -3}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {source: {s: 10, w: -5}, value: {latex: '(\mathbb{Z}/32)^{2}\oplus\mathbb{Z}/2', plain: '(Z/32)^2 + Z/2'}}
+      - {source: {s: 11, w: -4}, value: {latex: '\mathbb{Z}/64\oplus\mathbb{Z}/32\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/64 + Z/32 + Z/4 + Z/2'}}
+      - {source: {s: 11, w: -5}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+    localization:
+      kind: completion
+      at: 2
+  - id: r_stems_12_13_by_realization
+    atlas: motivic_stable
+    title: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones
+    base: {id: R}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: announced
+    conclusion: atlas
+    statement: >-
+      $\hat\pi_{s,w}$ over $\mathbb{R}$, 2-completed, for $s=12,13$ and $8\leq s-w\leq18$ in the window: the 2-completions of the $C_2$-equivariant groups, carried over by realization as in `r_stems_by_realization`. The $C_2$-equivariant values
+      are announced only (`iriye_c2_stems_12_13_high_degree`).
+    techniques: []
+    citations:
+      - {ref: BelmontGuillouIsaksen2020, locator: 'Theorem 1.1(1) (v1, p. 2)', note: 'realization is an isomorphism for 2w − s < 5, (s,w) ≠ (0,2)'}
+      - {ref: Iriye1982, locator: 'Table 2 (p. 743)', role: original, note: 'λ^S_{p,q} by the stem p + q and the residue of q = s − w, mod 8 and finer for q ≡ 6, 7'}
+      - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: original, note: 'π_{p,q} ≅ λ_{p,q} ⊕ π_q for p < q or q < −1'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        As `r_stems_by_realization`. In degrees $s-w=8$ to $12$ our Ext over $\mathbb{R}$ has exactly the order of these groups.
+    added: '2026-12-25'
+    cells:
+      - {source: {s: 12, w: 4}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 13, w: 5}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 12, w: 3}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {source: {s: 13, w: 4}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {source: {s: 12, w: 2}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {source: {s: 13, w: 3}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {source: {s: 12, w: 1}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
+      - {source: {s: 13, w: 2}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
+      - {source: {s: 12, w: 0}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 13, w: 1}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 12, w: -1}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 13, w: 0}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 12, w: -2}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {source: {s: 13, w: -1}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {source: {s: 12, w: -3}, value: {latex: '(\mathbb{Z}/32)^{2}\oplus\mathbb{Z}/2', plain: '(Z/32)^2 + Z/2'}}
+      - {source: {s: 13, w: -2}, value: {latex: '(\mathbb{Z}/32)^{2}\oplus\mathbb{Z}/2', plain: '(Z/32)^2 + Z/2'}}
+      - {source: {s: 12, w: -4}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 13, w: -3}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 12, w: -5}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {source: {s: 13, w: -4}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {source: {s: 13, w: -5}, value: {latex: '(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/2', plain: '(Z/8)^2 + Z/2'}}
+    localization:
+      kind: completion
+      at: 2
   - id: ormsby_ostvaer_finite_field_first_stem
     atlas: motivic_stable
     title: The first Milnor–Witt stem over a finite field
@@ -19752,6 +19947,118 @@ tables:
         citations:
           - {ref: Iriye1982, locator: 'Table 2 (p. 743), row 13, column 7, 7(16)', role: original, note: 'λ = Z/16 ⊕ Z/3'}
           - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: original, note: 'p = 6 < q = 7'}
+  - id: iriye_c2_stems_high_degree
+    atlas: c2_stable
+    title: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    statement: >-
+      $\pi^{C_2}_{s,w}$ for the stems $0\leq s\leq11$ in Milnor–Witt degree $8\leq s-w\leq12$. There $\pi^{C_2}_{s,w}\cong\lambda_{s,w}\oplus\pi^s_{s-w}$ by Araki–Iriye's
+      Proposition 4.8, and Iriye's Table 2 lists $\lambda$ by the stem and the residue of $s-w$. $\pi^s_k$ marks the summand split off by the
+      fixed point map; groups are not completed.
+    techniques: []
+    citations:
+      - {ref: Iriye1982, locator: 'Table 2 (p. 743)', role: transcribed_from, note: 'λ^S_{p,q} by the stem p + q and the residue of q = s − w, mod 8 and finer for q ≡ 6, 7'}
+      - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: original, note: 'π_{p,q} ≅ λ_{p,q} ⊕ π_q for p < q or q < −1'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Table 2 read on the page image. Read the same way, it gives the 2-primary parts of all 51 values of the atlas with $0\leq s\leq13$ and $1\leq s-w\leq7$ to which Proposition 4.8 applies. Putting the residue and the two sources together is the atlas's step.
+    added: '2026-12-25'
+    cells:
+      - {source: {s: 0, w: -8}, value: {latex: '\mathbb{Z}\oplus\pi^s_{8}', plain: 'Z + pi^s_8'}}
+      - {source: {s: 1, w: -7}, value: {latex: '\pi^s_{8}', plain: 'pi^s_8'}}
+      - {source: {s: 2, w: -6}, value: {latex: '\pi^s_{8}', plain: 'pi^s_8'}}
+      - {source: {s: 3, w: -5}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{8}', plain: 'Z/2 + pi^s_8'}}
+      - {source: {s: 4, w: -4}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{8}', plain: 'Z/2 + pi^s_8'}}
+      - {source: {s: 5, w: -3}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{8}', plain: 'Z/2 + pi^s_8'}}
+      - {source: {s: 6, w: -2}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\pi^s_{8}', plain: '(Z/2)^2 + pi^s_8'}}
+      - {source: {s: 7, w: -1}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\pi^s_{8}', plain: '(Z/2)^3 + pi^s_8'}}
+      - {source: {s: 8, w: 0}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\pi^s_{8}', plain: '(Z/2)^5 + pi^s_8'}}
+      - {source: {s: 9, w: 1}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\pi^s_{8}', plain: '(Z/2)^3 + pi^s_8'}}
+      - {source: {s: 10, w: 2}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/2\oplus\pi^s_{8}', plain: 'Z/3 + Z/2 + pi^s_8'}}
+      - {source: {s: 11, w: 3}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{8}', plain: 'Z/2 + pi^s_8'}}
+      - {source: {s: 0, w: -9}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{9}', plain: 'Z/2 + pi^s_9'}}
+      - {source: {s: 1, w: -8}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\pi^s_{9}', plain: '(Z/2)^2 + pi^s_9'}}
+      - {source: {s: 2, w: -7}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{9}', plain: 'Z/2 + pi^s_9'}}
+      - {source: {s: 3, w: -6}, value: {latex: '\mathbb{Z}/12\oplus\pi^s_{9}', plain: 'Z/12 + pi^s_9'}}
+      - {source: {s: 4, w: -5}, value: {latex: '\pi^s_{9}', plain: 'pi^s_9'}}
+      - {source: {s: 5, w: -4}, value: {latex: '\pi^s_{9}', plain: 'pi^s_9'}}
+      - {source: {s: 6, w: -3}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{9}', plain: 'Z/2 + pi^s_9'}}
+      - {source: {s: 7, w: -2}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/2\oplus\pi^s_{9}', plain: 'Z/240 + Z/2 + pi^s_9'}}
+      - {source: {s: 8, w: -1}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\pi^s_{9}', plain: '(Z/2)^4 + pi^s_9'}}
+      - {source: {s: 9, w: 0}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\pi^s_{9}', plain: '(Z/2)^7 + pi^s_9'}}
+      - {source: {s: 10, w: 1}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\pi^s_{9}', plain: '(Z/2)^4 + pi^s_9'}}
+      - {source: {s: 11, w: 2}, value: {latex: '\mathbb{Z}/504\oplus(\mathbb{Z}/2)^{2}\oplus\pi^s_{9}', plain: 'Z/504 + (Z/2)^2 + pi^s_9'}}
+      - {source: {s: 1, w: -9}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{10}', plain: 'Z/2 + pi^s_10'}}
+      - {source: {s: 2, w: -8}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\pi^s_{10}', plain: '(Z/2)^2 + pi^s_10'}}
+      - {source: {s: 3, w: -7}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{10}', plain: 'Z/2 + pi^s_10'}}
+      - {source: {s: 4, w: -6}, value: {latex: '\pi^s_{10}', plain: 'pi^s_10'}}
+      - {source: {s: 5, w: -5}, value: {latex: '\pi^s_{10}', plain: 'pi^s_10'}}
+      - {source: {s: 6, w: -4}, value: {latex: '\pi^s_{10}', plain: 'pi^s_10'}}
+      - {source: {s: 7, w: -3}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{10}', plain: 'Z/2 + pi^s_10'}}
+      - {source: {s: 8, w: -2}, value: {latex: '\mathbb{Z}/4\oplus\pi^s_{10}', plain: 'Z/4 + pi^s_10'}}
+      - {source: {s: 9, w: -1}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\pi^s_{10}', plain: 'Z/8 + Z/2 + pi^s_10'}}
+      - {source: {s: 10, w: 0}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus(\mathbb{Z}/2)^{2}\oplus\pi^s_{10}', plain: 'Z/8 + Z/3 + (Z/2)^2 + pi^s_10'}}
+      - {source: {s: 11, w: 1}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\pi^s_{10}', plain: 'Z/8 + Z/2 + pi^s_10'}}
+      - {source: {s: 2, w: -9}, value: {latex: '\mathbb{Z}/8\oplus\pi^s_{11}', plain: 'Z/8 + pi^s_11'}}
+      - {source: {s: 3, w: -8}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus\pi^s_{11}', plain: 'Z/24 + Z/8 + pi^s_11'}}
+      - {source: {s: 4, w: -7}, value: {latex: '\mathbb{Z}/8\oplus\pi^s_{11}', plain: 'Z/8 + pi^s_11'}}
+      - {source: {s: 5, w: -6}, value: {latex: '\mathbb{Z}/8\oplus\pi^s_{11}', plain: 'Z/8 + pi^s_11'}}
+      - {source: {s: 6, w: -5}, value: {latex: '\mathbb{Z}/8\oplus\pi^s_{11}', plain: 'Z/8 + pi^s_11'}}
+      - {source: {s: 7, w: -4}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/4\oplus\pi^s_{11}', plain: 'Z/240 + Z/4 + pi^s_11'}}
+      - {source: {s: 8, w: -3}, value: {latex: '\mathbb{Z}/8\oplus\pi^s_{11}', plain: 'Z/8 + pi^s_11'}}
+      - {source: {s: 9, w: -2}, value: {latex: '\mathbb{Z}/8\oplus\pi^s_{11}', plain: 'Z/8 + pi^s_11'}}
+      - {source: {s: 10, w: -1}, value: {latex: '\mathbb{Z}/8\oplus\pi^s_{11}', plain: 'Z/8 + pi^s_11'}}
+      - {source: {s: 11, w: 0}, value: {latex: '\mathbb{Z}/63\oplus(\mathbb{Z}/8)^{2}\oplus\pi^s_{11}', plain: 'Z/63 + (Z/8)^2 + pi^s_11'}}
+      - {source: {s: 3, w: -9}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{12}', plain: 'Z/2 + pi^s_12'}}
+      - {source: {s: 4, w: -8}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{12}', plain: 'Z/2 + pi^s_12'}}
+      - {source: {s: 5, w: -7}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{12}', plain: 'Z/2 + pi^s_12'}}
+      - {source: {s: 6, w: -6}, value: {latex: '\mathbb{Z}/4\oplus\pi^s_{12}', plain: 'Z/4 + pi^s_12'}}
+      - {source: {s: 7, w: -5}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\pi^s_{12}', plain: '(Z/2)^2 + pi^s_12'}}
+      - {source: {s: 8, w: -4}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\pi^s_{12}', plain: '(Z/2)^4 + pi^s_12'}}
+      - {source: {s: 9, w: -3}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\pi^s_{12}', plain: '(Z/2)^2 + pi^s_12'}}
+      - {source: {s: 10, w: -2}, value: {latex: '\mathbb{Z}/3\oplus\pi^s_{12}', plain: 'Z/3 + pi^s_12'}}
+      - {source: {s: 11, w: -1}, value: {latex: '\pi^s_{12}', plain: 'pi^s_12'}}
+  - id: iriye_c2_stems_12_13_high_degree
+    atlas: c2_stable
+    title: $C_2$-equivariant stable stems 12 and 13 in Milnor–Witt degrees 8 to 12, after Iriye
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: announced
+    statement: >-
+      $\pi^{C_2}_{s,w}\cong\lambda_{s,w}\oplus\pi^s_{s-w}$ for $s=12,13$ and $8\leq s-w\leq12$, with $\lambda$ from Iriye's Table 2. Iriye proves these two stems in one sentence only
+      (`iriye_stems_12_13`), so they are entered as announced. $\pi^s_k$ marks the summand split off by the fixed point map; groups are not completed.
+    techniques: []
+    citations:
+      - {ref: Iriye1982, locator: 'Table 2 (p. 743)', role: transcribed_from, note: 'λ^S_{p,q} by the stem p + q and the residue of q = s − w, mod 8 and finer for q ≡ 6, 7'}
+      - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: original, note: 'π_{p,q} ≅ λ_{p,q} ⊕ π_q for p < q or q < −1'}
+      - {ref: Iriye1982, locator: 'Introduction (p. 733)', role: original, note: 'the stems 12 and 13 follow from the forgetful exact sequence; no further proof'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Table 2 read on the page image; the last rows are the stems 12 and 13.
+    added: '2026-12-25'
+    cells:
+      - {source: {s: 12, w: 4}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{8}', plain: 'Z/2 + pi^s_8'}}
+      - {source: {s: 13, w: 5}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{8}', plain: 'Z/2 + pi^s_8'}}
+      - {source: {s: 12, w: 3}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\pi^s_{9}', plain: '(Z/2)^2 + pi^s_9'}}
+      - {source: {s: 13, w: 4}, value: {latex: '\mathbb{Z}/3\oplus(\mathbb{Z}/2)^{2}\oplus\pi^s_{9}', plain: 'Z/3 + (Z/2)^2 + pi^s_9'}}
+      - {source: {s: 12, w: 2}, value: {latex: '\mathbb{Z}/8\oplus\pi^s_{10}', plain: 'Z/8 + pi^s_10'}}
+      - {source: {s: 13, w: 3}, value: {latex: '\mathbb{Z}/8\oplus\pi^s_{10}', plain: 'Z/8 + pi^s_10'}}
+      - {source: {s: 12, w: 1}, value: {latex: '\mathbb{Z}/8\oplus\pi^s_{11}', plain: 'Z/8 + pi^s_11'}}
+      - {source: {s: 13, w: 2}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\pi^s_{11}', plain: 'Z/8 + Z/3 + pi^s_11'}}
+      - {source: {s: 12, w: 0}, value: {latex: '\pi^s_{12}', plain: 'pi^s_12'}}
+      - {source: {s: 13, w: 1}, value: {latex: '\pi^s_{12}', plain: 'pi^s_12'}}
   - id: mimura_toda_stem_20
     atlas: classical_unstable
     title: 2-primary unstable groups in the 20-stem (Mimura–Toda)

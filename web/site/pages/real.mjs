@@ -75,8 +75,8 @@ page(PATH, {
     `${crumbs("Over ℝ")}\n<h1>Over ℝ: differentials and hidden extensions</h1>\n` +
     `<p class="lede">Two spectral sequences lead from Ext over ℂ to the stable groups over ℝ, completed at 2: the ρ-Bockstein spectral sequence to Ext over ℝ, and the Adams ` +
     `spectral sequence from there to the <a href="${atlasCanon("motivic_stable")}">motivic stable stems</a>. These are the tables that Belmont and Isaksen print for both.</p>\n` +
-    `<p>The coweight is the stem minus the weight, and ρ, in stem −1 and weight −1, has coweight 0. The Ext groups themselves and the resulting groups are not here: the paper shows them only in charts, ` +
-    "which the atlas does not read off. So this page is no complete picture of any stem.</p>\n" +
+    `<p>The coweight is the stem minus the weight, and ρ, in stem −1 and weight −1, has coweight 0. <a href="/ext/motivic-r/classes/">Ext over ℝ</a>, computed by us, has its own page with charts. The E<sub>∞</sub> page is not here: the paper shows it only in charts, ` +
+    `which the atlas does not read off. The groups the atlas knows are in <a href="${atlasCanon("motivic_stable")}">the atlas of the motivic stable stems</a>.</p>\n` +
     `<p>We typed the tables from arXiv version 1 of ${read("Tables 4, 5, 7, 8 and 12 to 17")}, and compared them with the pages. A test checks that every class and every target has the degree its row asks for. ` +
     `It found <a href="${itemUrl("belmont_isaksen_table_7_tau_power")}">one misprint</a>, corrected here. The mathematics is theirs; none of it is proved in Lean.</p>\n` +
     `<p>Tables 4, 5, 7 and 8 we also checked by a computation of our own, a minimal resolution over the ℝ-motivic Steenrod algebra to stem + filtration ${COMPUTED.stem_plus_filtration_of_the_target_to}: every printed differential occurs in its degree with its length, ` +

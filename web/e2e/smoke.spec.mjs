@@ -1439,6 +1439,7 @@ test("the sections beside the long pages", async ({ browser, baseURL }, testInfo
     "/ext/odd/",
     "/ext/odd/3/",
     "/ext/motivic-r/",
+    "/ext/motivic-r/classes/",
     "/ext/mod-tau/",
     "/real-forms/",
   ]) {
@@ -3165,6 +3166,20 @@ test("over ℝ: ten printed tables, with the power of ρ written, and no scrolli
   await expect(page.locator("main table")).toHaveCount(10);
   await expect(page.locator("#table-12 ~ .tablewrap").first().locator("tbody tr")).toHaveCount(10);
   await expect(page.locator('main nav.subnav [aria-current="page"]')).toHaveText("Over ℝ");
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  expect(w.errors).toEqual([]);
+});
+
+test("Ext over ℝ: a chart for each coweight, and every circle leads to its class", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/ext/motivic-r/classes/");
+  await expect(page.locator("main svg.ext-chart[viewBox]")).toHaveCount(13);
+  const hrefs = await page.locator(".ext-chart a").evaluateAll((as) => as.map((a) => a.getAttribute("href").slice(1)));
+  const ids = new Set(await page.locator("main [id]").evaluateAll((es) => es.map((e) => e.id)));
+  expect(hrefs.length).toBeGreaterThan(300);
+  expect(hrefs.filter((x) => !ids.has(x))).toEqual([]);
+  await expect(page.locator('main nav.subnav [aria-current="page"]')).toHaveText("Over ℝ: classes");
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   expect(w.errors).toEqual([]);
