@@ -131,7 +131,6 @@ const sourcesOf = (md, where) => {
 ESSAYS.forEach((e, i) => {
   const path = essayUrl(e);
   const md = readFileSync(join(ROOT, "web/content/essays", `${e.slug}.md`), "utf8");
-  const others = ESSAYS.filter((x) => x !== e);
   const records = { ...refs, ...extraWorks(e.slug) };
   const numbers = numbering(md, records, `essay ${e.slug}`);
   const cited = citeVars(md, numbers);
@@ -160,6 +159,6 @@ ESSAYS.forEach((e, i) => {
       sourcesOf(md, `essay ${e.slug}`) +
       (e.notes.length ? shortNotes(e) : "") +
       `\n<p>${i + 1 < ESSAYS.length ? `Next: <a href="${essayUrl(ESSAYS[i + 1])}">${esc(ESSAYS[i + 1].title)}</a>. ` : ""}` +
-      `All essays: ${others.map((x) => `<a href="${essayUrl(x)}">${esc(x.title)}</a>`).join(" · ")}</p>`,
+      `<a href="/notes/#essays">All ${ESSAYS.length} essays</a></p>`,
   });
 });

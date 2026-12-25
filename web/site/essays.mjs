@@ -100,6 +100,60 @@ export const ESSAYS = [
       "hoyois_sphere_without_a1",
     ],
   },
+  {
+    slug: "what-a-weight-is",
+    title: "What a weight is",
+    line: "Why motivic spheres have two indices, what the second one counts, and how to translate between papers.",
+    description:
+      "The weight of a motivic sphere counts its punctured lines. One cell of the atlas, the Hopf map ν, written in the " +
+      "indexings of eight conventions.",
+    notes: [],
+  },
+  {
+    slug: "what-tau-is",
+    title: "What τ is",
+    line: "Invert τ and motivic stems over ℂ become topology; set it to zero and they become algebra.",
+    description:
+      "Why ℂ-motivic stable stems are classical stems with weights and τ-torsion, why the cofibre of τ is algebraic, and " +
+      "how that computes stems.",
+    notes: [],
+  },
+  {
+    slug: "reading-an-ext-chart",
+    title: "How to read an Ext chart",
+    line: "Circles, lines, differentials and a hidden product, worked through on the classical chart in stems 0 to 20.",
+    description:
+      "What the circles and lines of an Adams chart mean, how differentials remove circles, and how the 2-primary stable " +
+      "stems 0 to 20 are read off.",
+    notes: ["two_primary_outside_j_to_stem_20"],
+  },
+  {
+    slug: "maps-between-the-atlases",
+    title: "The maps between the atlases",
+    line: "What the maps do to the Hopf map η, and what a map can and cannot prove about a cell.",
+    description:
+      "Complex and real points, fixed points, stabilization and completion applied to η, and what each kind of map proves " +
+      "about a cell of the atlas.",
+    notes: ["bredon_fixed_and_underlying_images"],
+  },
+  {
+    slug: "the-base-field",
+    title: "The base field as a parameter",
+    line: "What the first stable stems of motivic spheres look like over ℂ, ℝ, finite fields, ℚ₅ and ℚ, and why.",
+    description:
+      "Motivic stable stems change with the base field: ν and the classical η stay, units and symbols multiply them. Three " +
+      "groups over five fields.",
+    notes: ["beyond_real_closed_fields", "beyond_characteristic_p_at_p", "beyond_number_rings_localized"],
+  },
+  {
+    slug: "homotopy-sheaves",
+    title: "Why unstable motivic homotopy groups are sheaves",
+    line: "A motivic sphere is tested on families of points, and from π₁ on it is enough to test on fields.",
+    description:
+      "What a cell of the unstable motivic atlas is: homotopy sheaves, contractions, strong and strict 𝔸¹-invariance, and " +
+      "why fields suffice.",
+    notes: [],
+  },
 ];
 export const essayUrl = (e) => `/notes/${e.slug}/`;
 const ESSAY_OF = {};

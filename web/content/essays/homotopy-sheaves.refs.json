@@ -1,0 +1,21 @@
+[
+  {
+    "id": "Bachmann2024StronglyInvariant",
+    "authors": ["Tom Bachmann"],
+    "title": "Strongly $\\mathbb{A}^1$-invariant sheaves (after F. Morel)",
+    "year": 2024,
+    "arxiv": "2406.11526",
+    "read": "Read as arXiv v1 (17 June 2024): §1.1–1.4, §2.1, Corollaries 2.4 and 2.10, §4.1. Lecture notes with a complete proof of Morel's theorem."
+  },
+  {
+    "id": "Ayoub2023Pi0",
+    "authors": ["Joseph Ayoub"],
+    "title": "Counterexamples to F. Morel's conjecture on $\\pi_0^{\\mathbb{A}^1}$",
+    "year": 2023,
+    "venue": "Comptes Rendus Mathématique",
+    "volume": "361",
+    "pages": "1087–1090",
+    "doi": "10.5802/crmath.472",
+    "read": "Read in full in the published version."
+  }
+]
