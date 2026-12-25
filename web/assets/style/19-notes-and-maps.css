@@ -144,3 +144,8 @@ ol.essay-refs li:target {
     break-inside: avoid;
   }
 }
+/* The line at the end of a chapter of the history that leads to the essays on it. */
+.chapter-essays {
+  border-left: 3px solid var(--line);
+  padding-left: 0.8rem;
+}

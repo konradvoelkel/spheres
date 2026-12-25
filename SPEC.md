@@ -1760,6 +1760,10 @@ same citations and lists of references: weights, Ext charts, the maps, the base 
 brackets, odd primes, the chromatic picture, Bott periodicity, exceptional groups, vector bundles, the Kervaire invariant. Each was read against its sources by a second reader; steps of
 our own are marked in the text and listed in `docs/VERIFICATION.md`. `/notes/` lists the essays in groups (`ESSAY_GROUPS` in `web/site/essays.mjs`; the build fails if an essay is in none or in two).
 
+2026-12-25 (Konrad: groups plus paths, and the history linked to the essays): `/notes/` has the history first, as the overview, then three suggested orders (`ESSAY_PATHS`), then the
+groups. Each chapter of the history ends with a line of the essays on the same matter, and each essay names its chapter; both come from `HISTORY_CHAPTERS`, and the build fails if an
+essay is in no chapter or in two. "Next" at the end of an essay is the next one of its group.
+
 ### 13.8 The selected cell, carried across atlases (Konrad, 2026-12-04)
 
 Konrad: a selected cell should stay highlighted, and switching atlas should select the

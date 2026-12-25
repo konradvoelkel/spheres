@@ -305,7 +305,6 @@ export const ESSAY_GROUPS = [
     "Groups, bundles and manifolds",
     ["bott-periodicity", "exceptional-groups", "vector-bundles", "exotic-spheres", "kervaire-invariant-one"],
   ],
-  ["History", ["history"]],
 ].map(([label, slugs]) => [
   label,
   slugs.map((slug) => {
@@ -317,9 +316,63 @@ export const ESSAY_GROUPS = [
 {
   const grouped = ESSAY_GROUPS.flatMap(([, es]) => es.map((e) => e.slug));
   const twice = grouped.filter((x, i) => grouped.indexOf(x) !== i);
-  const none = ESSAYS.map((e) => e.slug).filter((x) => !grouped.includes(x));
+  const none = ESSAYS.map((e) => e.slug).filter((x) => x !== "history" && !grouped.includes(x));
   if (twice.length || none.length) throw new Error(`essay groups: twice ${twice}, in none ${none}`);
 }
+const bySlug = (slug, where) => {
+  const e = ESSAYS.find((x) => x.slug === slug);
+  if (!e) throw new Error(`${where}: there is no essay ${slug}`);
+  return e;
+};
+/** The history stands above the groups: it goes through the same subjects in the order of time. */
+export const HISTORY = bySlug("history", "essays");
+/** Ways through the essays for readers who come from different places; an essay may be on several. */
+export const ESSAY_PATHS = [
+  ["From algebraic geometry", ["homotopy-sheaves", "why-quadratic-forms", "the-base-field", "vector-bundles"]],
+  ["From topology", ["what-a-weight-is", "what-tau-is", "eta-is-not-nilpotent", "c2-and-real-motivic"]],
+  [
+    "Classical stems",
+    ["reading-an-ext-chart", "toda-brackets", "from-unstable-to-stable", "odd-primes", "the-chromatic-picture"],
+  ],
+].map(([label, slugs]) => [label, slugs.map((slug) => bySlug(slug, `essay path ${label}`))]);
+/** Chapters of the history (their headings) and the essays on the same matter; the links go both ways. */
+export const HISTORY_CHAPTERS = [
+  ["A zero that lasted fourteen years", ["hopf-fibrations"]],
+  ["The path space", ["why-24", "from-unstable-to-stable"]],
+  ["The groups that act", ["image-of-j", "bott-periodicity", "exotic-spheres"]],
+  ["Tables", ["toda-brackets", "exceptional-groups"]],
+  ["One prime at a time", ["odd-primes", "eta-is-not-nilpotent", "exponents"]],
+  ["Colours", ["the-chromatic-picture"]],
+  ["The machine", ["reading-an-ext-chart"]],
+  ["An involution enters", ["c2-and-real-motivic"]],
+  [
+    "Spheres over a field",
+    [
+      "why-quadratic-forms",
+      "the-motivic-sign",
+      "the-base-field",
+      "slices-and-lines",
+      "vector-bundles",
+      "what-a-weight-is",
+      "what-tau-is",
+      "maps-between-the-atlases",
+    ],
+  ],
+  ["The quadratic form comes back", ["kervaire-invariant-one"]],
+  ["What a space is", ["homotopy-sheaves"]],
+].map(([label, slugs]) => [label, slugs.map((slug) => bySlug(slug, `history, ${label}`))]);
+{
+  const told = HISTORY_CHAPTERS.flatMap(([, es]) => es);
+  const twice = told.filter((e, i) => told.indexOf(e) !== i).map((e) => e.slug);
+  const none = ESSAYS.filter((e) => e !== HISTORY && !told.includes(e)).map((e) => e.slug);
+  if (twice.length || none.length) throw new Error(`chapters of the history: twice ${twice}, in none ${none}`);
+}
+/** The essay after this one in its group, or null. */
+export const nextInGroup = (e) => {
+  const [label, es] = ESSAY_GROUPS.find(([, xs]) => xs.includes(e)) || [];
+  const next = es?.[es.indexOf(e) + 1];
+  return next ? [label, next] : null;
+};
 export const essayUrl = (e) => `/notes/${e.slug}/`;
 const ESSAY_OF = {};
 for (const e of ESSAYS)

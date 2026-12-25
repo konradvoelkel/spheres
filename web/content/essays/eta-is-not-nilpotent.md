@@ -89,4 +89,4 @@ $W(k)_{(2)}$, and the other positive stems vanish [@BachmannHopkins2020EtaPeriod
 This spectrum sees a class of the sphere only if no power of $\eta$ kills it. Over $\mathbb{C}$, after completion at 2, multiplication by $\eta$ is an isomorphism
 for $w>\frac35s+1$ [@GheorgheIsaksen2016, Theorem 4.8]. It does not lead out of this region, so there the two agree (our step).
 
-The relations $\eta\nu=0$ and $\eta(1+\langle-1\rangle)=0$ already hold on [small spheres](/notes/unstable_null_hopf_relations/). A relation $\eta^n=0$ holds on no sphere, since it would hold stably too.
+The relations $\eta\nu=0$ and $\eta(1+\langle-1\rangle)=0$ already hold on [small spheres](/notes/unstable_null_hopf_relations/); the second comes from [the sign in motivic commutativity](/notes/the-motivic-sign/). A relation $\eta^n=0$ holds on no sphere, since it would hold stably too.

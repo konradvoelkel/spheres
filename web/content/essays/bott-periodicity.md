@@ -2,6 +2,8 @@ In the tables of the groups [$\operatorname{SU}(n)$](/su/), [$\operatorname{SO}(
 long as the degree is small compared with $n$. In algebraic geometry the periods become bidegrees: $(2,1)$ for algebraic K-theory $\mathrm{KGL}$ and $(8,4)$ for hermitian K-theory $\mathrm{KQ}$. The first number is the
 period of topology, the second is the [weight](/notes/what-a-weight-is/).
 
+The [exceptional groups](/notes/exceptional-groups/) belong to no such family, and there is nothing for them to stabilize to.
+
 ## The stable ranges
 
 Bott's theorem is about the unions $\operatorname{SU}$, $\operatorname{SO}$ and $\operatorname{Sp}$ over all $n$, the rows $n=\infty$ [@Bott1959, Corollary to Theorem II, (1.5), pp. 314–315]. For $i\geq1$:

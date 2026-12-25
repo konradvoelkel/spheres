@@ -6,7 +6,7 @@ import { cellUrl, crumbsNav, noteUrl, pageUrl } from "../links.mjs";
 import { verifBadge } from "../badges.mjs";
 import { citeList } from "../sources.mjs";
 import { NOTE_KIND, noteYear, sameIdx, splitFirstSentence } from "../notes.mjs";
-import { ESSAYS, ESSAY_GROUPS, essayLink, essayUrl } from "../essays.mjs";
+import { ESSAYS, ESSAY_GROUPS, ESSAY_PATHS, HISTORY, essayLink, essayUrl } from "../essays.mjs";
 import { SPHERE_NS, sphereUrl } from "../group-index.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { page, subnav } from "../frame.mjs";
@@ -27,9 +27,16 @@ const startHere = () =>
 // The essays, each with a page of its own (web/site/essays.mjs).
 const essays = () =>
   '<section aria-labelledby="essays"><h2 id="essays">Essays</h2><p>One subject each, told at length. The notes below stay short.</p>' +
+  `<p>The overview: <a href="${essayUrl(HISTORY)}">${esc(HISTORY.title)}</a>. ${esc(HISTORY.line)}</p>` +
+  '<h3 id="paths">Three ways in</h3><p>Each essay can be read on its own. These are orders that we suggest.</p><ul class="essay-paths">' +
+  ESSAY_PATHS.map(
+    ([label, es]) =>
+      `<li><strong>${esc(label)}:</strong> ${es.map((e) => `<a href="${essayUrl(e)}">${esc(e.title)}</a>`).join(" → ")}</li>`,
+  ).join("") +
+  "</ul>" +
   ESSAY_GROUPS.map(
     ([label, es]) =>
-      `<h3>${esc(label)}</h3><ul>${es.map((e) => `<li><a href="${essayUrl(e)}">${esc(e.title)}</a>. ${esc(e.line)}</li>`).join("")}</ul>`,
+      `<h3>${esc(label)}</h3><ul class="essay-group">${es.map((e) => `<li><a href="${essayUrl(e)}">${esc(e.title)}</a>. ${esc(e.line)}</li>`).join("")}</ul>`,
   ).join("") +
   "</section>";
 // The three chapters of /notes/ as the subnavigation (it was a plain list, nav.toc, until 2026-12-06), after "Start here".

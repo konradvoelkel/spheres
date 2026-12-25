@@ -51,7 +51,7 @@ turns on this example.
 
 Browder showed that the invariant can be nonzero only in the dimensions $2^{j+1}-2$, and there exactly when the class $h_j^2$ of the Adams spectral sequence survives
 ([Browder 1969](/refs/#ref-Browder1969), Theorem 7.1). Hill, Hopkins and Ravenel excluded all dimensions from 254 on ([2016](/refs/#ref-HillHopkinsRavenel2016), Theorem 1.1). Lin, Wang and Xu settled the last case, 126
-([2024](/refs/#ref-LinWangXu2024), Corollary 1.2, a preprint). The dimensions are 2, 6, 14, 30, 62 and 126.
+([2024](/refs/#ref-LinWangXu2024), Corollary 1.2, a preprint). The dimensions are 2, 6, 14, 30, 62 and 126. The essay on [the Kervaire invariant](/notes/kervaire-invariant-one/) says more.
 
 ## Spheres with one smooth structure
 
