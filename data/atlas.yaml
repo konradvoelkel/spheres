@@ -39122,6 +39122,66 @@ errata:
         Isaksen's §1.4 read on the page image of v2, p. 4; Wang–Xu on the page images of v2, pp. 2 and 4. The published
         Memoir was not checked for a correction.
     added: '2026-12-06'
+  - id: isaksen_2019_table_24_row_21_6
+    kind: misprint
+    title: 'Isaksen, Stable stems, Table 24: the 2-extension from $h_0h_2g$ is in degree $(23,6)$, not $(21,6)$'
+    statement: >-
+      The third row of the table of classical hidden extensions gives the hidden extension by 2 from $h_0h_2g$ to $Ph_1d_0$ the
+      degree $(s,f)=(21,6)$. The class $h_0h_2g$ lies in the stem $0+3+20=23$, and an extension by 2 stays in its stem; $Ph_1d_0$ lies in
+      the stem 23 too. The degree is $(23,6)$.
+    correction:
+      ref: Isaksen2019StableStems
+      place: 'Table 24, third row (arXiv v2, p. 120)'
+      printed: '$(21,6)$'
+      correct: '$(23,6)$'
+    sources:
+      - {ref: Isaksen2019StableStems, locator: 'Table 24, third row (arXiv v2, p. 120)', says: '$(21,6)$, type 2, from $h_0h_2g$ to $Ph_1d_0$'}
+      - {ref: Isaksen2019StableStems, locator: 'Table 24, first row (arXiv v2, p. 120)', says: '$(20,6)$, type $\nu$, from $h_0^2g$ to $Ph_1d_0$, which puts $Ph_1d_0$ in the stem 23'}
+    about:
+      - {atlas: classical_stable, source: {k: 23}}
+    resolution:
+      state: resolved
+      text: Settled by the first row of the same table and by the degrees. Only the printed degree is wrong; the extension is not affected.
+      by:
+        - {ref: Isaksen2019StableStems, locator: 'Table 24, first row (arXiv v2, p. 120)'}
+      basis: source
+    atlas_choice: 'None: no value of the atlas depends on the printed degree.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Page 120 of arXiv v2, the last arXiv version, read on the page image. The published version (Memoirs of the AMS) was not compared, so the misprint may be corrected there.
+    added: '2026-12-26'
+  - id: lin_wang_xu_2024_h_j_survival
+    kind: misprint
+    title: 'Lin–Wang–Xu 2024, introduction: $h_j$ survives if and only if $j\leq3$, not $j\geq3$'
+    statement: >-
+      The introduction recalls Adams's theorem on the Hopf invariant as "$h_j$ survives in the Adams spectral sequence if and only
+      if $j\geq3$". The classes that survive are $h_0,h_1,h_2,h_3$, which detect $2,\eta,\nu,\sigma$. The next formula of the
+      paper says $d_2(h_j)=h_0h_{j-1}^2\neq0$ for $j\geq4$. The sign should be $\leq$.
+    correction:
+      ref: LinWangXu2024
+      place: '§1 (v2, p. 2)'
+      printed: 'if and only if $j\geq3$'
+      correct: 'if and only if $j\leq3$'
+    sources:
+      - {ref: LinWangXu2024, locator: '§1 (v2, p. 2)', says: '$h_j$ survives in the Adams spectral sequence "if and only if $j\geq3$"'}
+      - {ref: LinWangXu2024, locator: '§1, the display after it (v2, p. 2)', says: '$d_2(h_j)=h_0h_{j-1}^2\neq0$ for $j\geq4$'}
+    resolution:
+      state: resolved
+      text: Settled by the next display of the paper. The theorems of the paper are not affected.
+      by:
+        - {ref: LinWangXu2024, locator: '§1, the display after it (v2, p. 2)'}
+      basis: source
+    atlas_choice: 'None: no value of the atlas is taken from this sentence.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Page 2 of arXiv v2, the last version on 2026-12-26, read on the page image.
+    added: '2026-12-26'
   - id: iwx_stem_40_two_versions
     kind: superseded
     title: 'Isaksen–Wang–Xu 2020, Table 1, row 40: $2^3\cdot4$ should be $2^4\cdot4$'
@@ -41297,6 +41357,45 @@ errata:
         The table of p. 110 read on the page image (2026-12-17); Proposition 4.4 read on the page image of p. 132, its
         proof through the tables (4.10), (3.13), (4.11) and (4.16) on pp. 121 and 131–133.
     added: '2026-12-17'
+  - id: mimura_toda_1991_pi_23_e8
+    kind: error
+    title: 'Mimura–Toda 1991, Remark 7.16′: $\pi_{23}(E_8)$ is $\mathbb{Z}\oplus\mathbb{Z}/2$, not $\mathbb{Z}$'
+    statement: >-
+      Remark 7.16′ states, without proof, $\pi_{22}(E_8)=0$ and $\pi_{23}(E_8)\cong\mathbb{Z}$. By Theorem 7.15 on the same page
+      $\pi_i(E_8)\cong\pi_i(K)$ for $i\neq3$, $i<28$, with $K=S^{15}\cup e^{23}\cup e^{27}$. As $\pi_{22}(E_8)=0$, the attaching
+      map of the 23-cell generates $\pi_{22}(S^{15})\cong\mathbb{Z}/240$. Its composite with $\eta$ is the image of
+      $\pi_{24}(K,S^{15})\cong\mathbb{Z}/2$ in $\pi_{23}(S^{15})\cong(\mathbb{Z}/2)^2$, so a $\mathbb{Z}/2$ remains in
+      $\pi_{23}(K)$; the quotient by it is the kernel of $\mathbb{Z}\to\mathbb{Z}/240$. Hence
+      $\pi_{23}(E_8)\cong\mathbb{Z}\oplus\mathbb{Z}/2$. Kachi's table of 1968 has $Z+Z_2$ for the 2-primary part.
+    correction:
+      ref: MimuraToda1991
+      place: 'Chapter VI, Remark 7.16′ (p. 362)'
+      printed: '$\pi_{23}(E_8)\cong\mathbb{Z}$'
+      correct: '$\pi_{23}(E_8)\cong\mathbb{Z}\oplus\mathbb{Z}/2$'
+    sources:
+      - {ref: MimuraToda1991, locator: 'Chapter VI, Remark 7.16′ (p. 362)', says: '$\pi_{22}(E_8)=0$, $\pi_{23}(E_8)\cong\mathbf{Z}$'}
+      - {ref: MimuraToda1991, locator: 'Chapter VI, Theorem 7.15 (p. 362)', says: 'a map $f\colon K=S^{15}\cup e^{23}\cup e^{27}\to E_8$ with $f_*\colon\pi_i(K)\cong\pi_i(E_8)$ for $i\neq3$ and $i<28$'}
+      - {ref: KachiNagoya1968, locator: '§1, the table of $\pi_j(E_8:2)$ (p. 109)', says: '$0$ in degree 22 and $Z+Z_2$ in degree 23'}
+    about:
+      - {atlas: exceptional, target: {n: 8}, source: {i: 23}}
+    resolution:
+      state: resolved
+      text: >-
+        The book's own Theorem 7.15 and Kachi's table agree on a summand $\mathbb{Z}/2$. The remark has no proof, so we cannot
+        tell a misprint from a slip. The argument from Theorem 7.15 is ours.
+      by:
+        - {ref: MimuraToda1991, locator: 'Chapter VI, Theorem 7.15 (p. 362)'}
+        - {ref: KachiNagoya1968, locator: '§1, the table of $\pi_j(E_8:2)$ (p. 109)'}
+      basis: atlas
+    atlas_choice: >-
+      The atlas has the 2-primary part from Kachi (`kachi_1968_e678_two_primary`): $\mathbb{Z}_{2}\oplus\mathbb{Z}/2$.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Mimura–Toda p. 362 read on the page image; Kachi's table compared in the text layer (its page image was read on 2026-12-17). The authors have not been asked.
+    added: '2026-12-26'
   - id: kachi_mimura_1999_e6_degrees_11_15
     kind: misprint
     title: 'Kachi–Mimura 1999, Theorem 1: $\pi_{11}(E_6:3)$ and $\pi_{15}(E_6:3)$ are infinite cyclic, not $0$'
@@ -41470,6 +41569,40 @@ errata:
       note: >-
         Ravenel p. 393 and Bousfield p. 269 read on the page images; $i=7$ gives $v=4$ in Bousfield's formula.
     added: '2026-12-21'
+  - id: ravenel_1984_8_15_cokernel_dimensions
+    kind: misprint
+    title: 'Ravenel 1984, Theorem 8.15(c): the cokernel $\mathbb{Z}/2$ is in dimensions 0 and 1, not 1 and 2'
+    statement: >-
+      Theorem 8.15(c) says that for $p=2$ the map $\pi_*S^0\to\pi_*L_1S^0$ has a cokernel of $\mathbb{Z}/(2)$ in dimensions 1 and
+      2. Part (b) of the same theorem gives $\pi_0L_1S^0=\mathbb{Z}_{(2)}\oplus\mathbb{Z}/2$ and
+      $\pi_1L_1S^0=(\mathbb{Z}/2)^2$, where the sphere has $\mathbb{Z}_{(2)}$ and $\mathbb{Z}/2$. In dimension 2 both groups
+      are $\mathbb{Z}/2$, generated by $\eta^2$, so there is no cokernel. The dimensions are 0 and 1. (The sentence is about
+      non-negative dimensions; in dimension $-2$, for example, the cokernel is $\mathbb{Q}/\mathbb{Z}_{(2)}$.)
+    correction:
+      ref: Ravenel1984
+      place: 'Theorem 8.15(c) (p. 393)'
+      printed: 'in dimensions 1 and 2'
+      correct: 'in dimensions 0 and 1'
+    sources:
+      - {ref: Ravenel1984, locator: 'Theorem 8.15(c) (p. 393)', says: 'the map $\pi_*S^0\to\pi_*L_1S^0$ "has a cokernel of $Z/(2)$ in dimensions 1 and 2"'}
+      - {ref: Ravenel1984, locator: 'Theorem 8.15(b) (p. 393)', says: '$Z_{(2)}\oplus Z/(2)$ for $i=0$, $Z/(2)\oplus Z/(2)$ for $i=8s+1$, $Z/(2)$ for $i=8s+2$'}
+      - {ref: Ravenel1984, locator: 'Theorem 8.15(d) (p. 393)', says: 'names the element of order 2 in $\pi_0$, and $\alpha_1$ and $\alpha_1\alpha_{-3}\rho_1$ as generators of $\pi_1$'}
+    resolution:
+      state: resolved
+      text: >-
+        Settled by the theorem itself: part (b) gives the groups, and part (d) names the two additional classes, one in $\pi_0$
+        and one in $\pi_1$.
+      by:
+        - {ref: Ravenel1984, locator: 'Theorem 8.15(b) and (d) (p. 393)'}
+      basis: source
+    atlas_choice: 'None: no value of the atlas is taken from this sentence.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Ravenel p. 393 read on the page image. The comparison with the stems 0 to 2 of the sphere is ours.
+    added: '2026-12-26'
   - id: ravenel_1984_8_10_exponent_j
     kind: misprint
     title: 'Ravenel 1984, Theorem 8.10(b): the exponent $j$ in $\mathbb{Z}/(p^j)$ should be $k+1$'
@@ -41504,6 +41637,37 @@ errata:
       note: >-
         Ravenel p. 391 and Bousfield p. 269 read on the page images; with $i+1=2(p-1)sp^k$, Bousfield's $v-1$ is Ravenel's $k$.
     added: '2026-12-21'
+  - id: ravenel_2003_theorem_4_4_47_indices
+    kind: misprint
+    title: 'Ravenel 2003, Theorem 4.4.47: two indices should be $4i+1$'
+    statement: >-
+      The theorem prints $d_3(\bar\alpha_{4i+3})=\bar\alpha_1^3\bar\alpha_{4i+3}$, and says that twice the homotopy element
+      of $\alpha_{4i+2}$ is $\bar\alpha_1^2\bar\alpha_{4i}$ for $i\geq1$. As $\bar\alpha_n$ lies in the stem $2n-1$, neither has the right
+      degree: $d_3(\bar\alpha_{4i+3})$ lies in the stem $8i+4$ and $\bar\alpha_1^3\bar\alpha_{4i+3}$ in $8i+8$; twice $\alpha_{4i+2}$ lies in
+      the stem $8i+3$ and $\bar\alpha_1^2\bar\alpha_{4i}$ in $8i+1$. The paragraph before the theorem, which it sums up, has
+      $\bar\alpha_{4i+1}$ in both places. The formula $d_3(\bar\alpha_{4i+2})=\bar\alpha_1^3\bar\alpha_{4i}$ is right.
+    correction:
+      ref: Ravenel2003
+      place: 'Theorem 4.4.47 (p. 143)'
+      printed: '$d_3(\bar\alpha_{4i+3})=\bar\alpha_1^3\bar\alpha_{4i+3}$; twice it is $\bar\alpha_1^2\bar\alpha_{4i}$'
+      correct: '$d_3(\bar\alpha_{4i+3})=\bar\alpha_1^3\bar\alpha_{4i+1}$; twice it is $\bar\alpha_1^2\bar\alpha_{4i+1}$'
+    sources:
+      - {ref: Ravenel2003, locator: 'Theorem 4.4.47 (p. 143)', says: '$d_3(\bar\alpha_{4i+3})=\bar\alpha_1^3\bar\alpha_{4i+3}$ for $i\geq0$; twice the element of $\alpha_{4i+2}$ is $\bar\alpha_1^2\bar\alpha_{4i}$ for $i\geq1$ and $\bar\alpha_1^3$ for $i=0$'}
+      - {ref: Ravenel2003, locator: 'the paragraph before Theorem 4.4.47 (p. 143)', says: '$d_3(\bar\alpha_{4i+3})=\bar\alpha_1^3\bar\alpha_{4i+1}$, and $2\alpha_{4i+2}=\bar\alpha_1^2\bar\alpha_{4i+1}$ in homotopy'}
+    resolution:
+      state: resolved
+      text: Settled by the paragraph before the theorem and by the degrees.
+      by:
+        - {ref: Ravenel2003, locator: 'the paragraph before Theorem 4.4.47 (p. 143)'}
+      basis: source
+    atlas_choice: 'None: no value of the atlas is taken from this theorem.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Page 143 of the second edition read on the page image, in the PDF we have. The count of degrees is ours; the first edition was not compared.
+    added: '2026-12-26'
   - id: kylling_2015_thm_4_1_2_relation
     kind: misprint
     title: 'Kylling 2015, Theorem 4.1.2: the relation $v^2-h_1^2w_1$ should be $v^2-h_0^2w_1$'

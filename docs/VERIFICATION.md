@@ -5151,6 +5151,16 @@ Read in the text layer; journal versions were not compared. No source was found 
 - **Compared.** The exact sequence $\pi_{i+b}(G)\to\pi^{C_2}_{i+b\sigma}\to\pi^{C_2}_{i+(b-1)\sigma}\to\pi_{i+b-1}(G)$ in the 451 cells where all four groups are in the atlas: ranks and zeros are consistent. The first version of `c2su_stable_zero` had a wrong condition, and `c2exc_pi1` held in too
   many weights; both were found by reading the tables, before the commit.
 
+## Log, 2026-12-26 (Claude, five entries for the Corrections page)
+
+All read on the page images; they were found by the readers of the essays and read again for the entries.
+
+- `Ravenel1984`, Theorem 8.15 (p. 393): (c) has "dimensions 1 and 2", (b) and (d) give 0 and 1 | erratum ravenel_1984_8_15_cokernel_dimensions
+- `Ravenel2003`, Theorem 4.4.47 and the paragraph before it (p. 143): two indices differ, and the degrees fit the paragraph | erratum ravenel_2003_theorem_4_4_47_indices
+- `MimuraToda1991`, Chapter VI, Theorem 7.15 and Remark 7.16′ (p. 362); `KachiNagoya1968` p. 109 in the text layer only | erratum mimura_toda_1991_pi_23_e8 (the argument from Theorem 7.15 is ours)
+- `Isaksen2019StableStems`, Table 24 (arXiv v2, p. 120): the published version was not compared | erratum isaksen_2019_table_24_row_21_6
+- `LinWangXu2024`, §1 (v2, p. 2) | erratum lin_wang_xu_2024_h_j_survival
+
 ## Log, 2026-12-26 (Claude: the period of the $a$-torsion over $C_2$; the names on the Ext pages)
 
 - **`beyond_c2_a_torsion_period`, erratum `behrens_shah_thm_7_4_period`.** Both said that no source read states the period $2^{\gamma(s+1)}$. Two do, read on page images: Bredon 1967, Theorem (p. 270; journal scan, sha256 `71eaf816992378b8`):
