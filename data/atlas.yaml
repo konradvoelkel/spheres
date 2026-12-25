@@ -2270,6 +2270,8 @@ references:
     pages: 2561–2601
     arxiv: '1204.0770'
     doi: '10.1215/00127094-2819299'
+    read: >-
+      Read as arXiv 1204.0770v5, at the places cited; the page numbers are those of that version. The published version was not compared.
   - id: AsokFasel2014Spheres
     type: article
     authors: [Aravind Asok, Jean Fasel]
@@ -2397,6 +2399,8 @@ references:
     year: 2002
     venue: Cambridge University Press
     url: https://pi.math.cornell.edu/~hatcher/AT/AT.pdf
+    read: >-
+      Read in the author's online edition, at the places cited; the page numbers are those printed there.
   - id: HatcherVBKT
     type: book
     authors: [Allen Hatcher]
@@ -2551,6 +2555,8 @@ references:
     year: 2008
     venue: Rankin Lectures, University of Glasgow, slides
     url: https://math.ucr.edu/home/baez/numbers/24.pdf
+    read: >-
+      Read: slides 3, 9 and 14.
   - id: Freed2012Bordism
     type: misc
     authors: [Daniel S. Freed]
@@ -2558,6 +2564,8 @@ references:
     year: 2012
     venue: lecture notes, M392C, University of Texas at Austin
     url: https://people.math.harvard.edu/~dafr/M392C-2012/Notes/lecture5.pdf
+    read: >-
+      Read in the notes on the author's page, at the places cited (pp. 4–9).
   - id: IsaksenWangXu2023
     type: article
     authors: [Daniel C. Isaksen, Guozhen Wang, Zhouli Xu]
@@ -2603,8 +2611,11 @@ references:
     volume: '104'
     pages: 637–665
     doi: 10.1007/BF01457962
+    contains: >-
+      The maps $S^3\to S^2$ form infinitely many classes (Satz I), by the invariant $\gamma$, the linking number of the preimages of two points (Satz II and p. 638).
+      The map $z=(x_1+ix_2)/(x_3+ix_4)$ has great circles as preimages, any two of them linked with linking number $\pm1$, so $\gamma=\pm1$ (p. 655).
     read: >-
-      Not read yet.
+      Read in a scan of the journal: the introduction with Satz I and II (pp. 637–638) and the example of the map with great circles as fibres (p. 655).
   - id: Mondal2025
     type: preprint
     authors: [Trishan Mondal]
@@ -2626,6 +2637,7 @@ references:
     arxiv: '1602.08356'
     doi: '10.2140/akt.2018.3.331'
     contains: >-
+      The atlas cites nothing from it.
       Definition 4.11: the shifted stable $\mathbb{A}^1$-connectivity property of a noetherian scheme of
       dimension $d$ ($\mathbb{A}^1$-localization takes $i$-connective $S^1$-spectra to $(i-d)$-connective ones).
       Question 4.12: does every regular one have it? Remark 4.13: known for fields and, by Theorem 4.16, for
@@ -3819,7 +3831,7 @@ references:
     volume: '46'
     pages: 1–19
     read: >-
-      Not read yet: the record is taken from the bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara (arXiv
+      The printed article after the preprint of Inoue and Mukai (`InoueMukai2012`), with the same title and a third author. Not read: the record is taken from the bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara (arXiv
       2610.28447v4, pp. 270–273), which attributes to it the groups cited from it here.
   - id: MiyauchiMukai2017
     type: article
@@ -4003,6 +4015,7 @@ references:
     authors: [Tomohisa Inoue, Juno Mukai]
     title: The 2-components of the 31-stem homotopy groups of the 9 and 10-spheres
     year: 2012
+    venue: 'arXiv; printed with a third author as `InoueMiyauchiMukai2015`'
     arxiv: '1210.0995'
     contains: >-
       Theorem 1.1 determines the 2-primary components $\pi^9_{40}$ and $\pi^{10}_{41}$ that Oda (1979, Theorem
@@ -4091,11 +4104,11 @@ references:
     pages: 299–316
     doi: 10.1090/conm/181/02039
     contains: >-
-      Corrects Kochman's 1990 book in the stems 54–64 (its §§2–3 replace pp. 226–253 there).
+      Corrects Kochman's 1990 book in the stems 54–64 (its §§2–3 replace pp. 226–253 there). States $\pi^s_{61}=0$ at 2 (pp. 300, 312).
     notation: >-
       All spectra are localized at 2.
     read: >-
-      Read: p. 299 (§1) and p. 312 (§5, the table of the 2-primary stems 54–64), in the publisher's PDF.
+      Read: pp. 299–300 (§1) and p. 312 (§5, the table of the 2-primary stems 54–64), in the publisher's PDF.
   - id: KahnPriddy1978
     type: article
     authors: [Daniel S. Kahn, Stewart B. Priddy]
@@ -5028,11 +5041,11 @@ references:
     venue: Trudy Matematicheskogo Instituta imeni V. A. Steklova (Proc. Steklov Inst. Math.)
     volume: '246'
     pages: 106–115
+    arxiv: 'math/0301013'
     contains: >-
-      Cited as the proof of $s_0(\mathbb{1})=H\mathbb{Z}$ in characteristic $0$, as Levine reports it (The
-      homotopy coniveau tower, arXiv v1, p. 5).
+      Theorem 6.6: $s_0(\mathbb{1})=H_{\mathbb{Z}}$ over a field of characteristic $0$.
     read: >-
-      Not read yet.
+      Read as arXiv math/0301013v1 (dated December 2002): Theorem 6.6 and its proof (p. 15). The published version was not compared.
   - id: Levine2008
     type: article
     authors: [Marc Levine]
@@ -5558,6 +5571,7 @@ references:
     year: 1964
     venue: Princeton University
     contains: >-
+      The atlas cites nothing from it.
       Its two published parts were read instead: the announcement *The cohomology of the Steenrod algebra;
       stable homotopy groups of spheres* (Bull. AMS 71, 1965; `May1965`) and *The cohomology of restricted Lie
       algebras and of Hopf algebras* (J. Algebra 3, 1966).
@@ -5579,6 +5593,8 @@ references:
     venue: Contemporary Mathematics 19 (American Mathematical Society)
     pages: 9–23
     doi: '10.1090/conm/019/711039'
+    contains: >-
+      The atlas cites nothing from it.
     read: >-
       Not read: the record is taken from the reference lists of the papers that cite it, among them
       Barratt–Jones–Mahowald 1984 (`BarrattJonesMahowald1984`, read).
@@ -5696,7 +5712,7 @@ references:
     volume: '104'
     doi: '10.2307/1971055'
     read: >-
-      Not read yet; cited as Kolderup–Röndigs–Østvær and Blumberg–Mandell cite it.
+      Not read: no copy at hand; cited as Kolderup–Röndigs–Østvær and Blumberg–Mandell cite it.
   - id: BelmontShimomura2022
     type: article
     authors: [Eva Belmont, Katsumi Shimomura]
@@ -6406,7 +6422,7 @@ references:
     pages: 964–1029
     doi: '10.2307/2372843'
     read: >-
-      Not read yet; the statements on the first non-zero homotopy groups of $E_6$, $E_7$, $E_8$ are taken from
+      Not read: no copy at hand; the statements on the first non-zero homotopy groups of $E_6$, $E_7$, $E_8$ are taken from
       Kachi 1968, §1 (p. 109), which attributes them to it.
   - id: Harper1974
     type: incollection
@@ -29337,6 +29353,7 @@ entries:
     techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
       - {ref: WangXu2017, locator: 'Theorem 1.9 (v4, p. 3)', note: '"The 2-primary π_61 = 0, and therefore the sphere S^61 has a unique smooth structure."'}
+      - {ref: KochmanMahowald1995, locator: '§1 (p. 300); §5, table (p. 312)', note: 'state π_61 = 0 at 2 earlier, from an Atiyah–Hirzebruch computation; Wang and Xu prove it by another route'}
       - {ref: WangXu2017, locator: '§2, proof of the first claim of Theorem 1.9 (v4, p. 9)', note: 'the three differentials; "There are no elements left in the E∞-page of the 61-stem."'}
       - {ref: WangXu2017, locator: 'proof of the second claim of Theorem 1.9 (v4, p. 3)', note: 'the cokernel of J in dimension 61 vanishes at all odd primes, from Ravenel''s table'}
       - {ref: Ravenel2003, locator: 'Appendix 3, Tables A3.4 (p. 369) and A3.5 (p. 370), and the omitted im J summands (p. 366)', note: 'no element in stem 61 at p = 3, 5; im J at p only in stems (2p − 2)t − 1'}
@@ -31016,13 +31033,14 @@ notes:
       - {ref: Hatcher2002, locator: '§2.2, the degree and its properties (a)–(e) (p. 134): a reflection has degree −1'}
       - {ref: Hatcher2002, locator: 'Corollary 4.25 and its proof (p. 361): the degree map π_n(S^n) → Z is an isomorphism; the suspensions'}
       - {ref: Mondal2025, locator: '§3, Theorem 3.1 and the paragraph before it (p. 17): the degree as a sum of signs; Hopf''s theorem'}
+      - {ref: Hopf1931, locator: 'Introduction, p. 638 and footnote 1: maps S^n → S^n are classified by the degree, after Brouwer (1911) and Hopf (Math. Annalen 96, 1926)'}
       - {ref: Freed2012Bordism, locator: '(5.23)–(5.24), p. 4: the Pontryagin–Thom isomorphism'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-06'
       note: Read 2026-12-06 in the cached copies (Hatcher's online edition, Mondal arXiv v1, Freed's lecture 5); logged in docs/VERIFICATION.md.
-    discovered: 1925
+    discovered: 1926
   - id: stem_1_spin
     kind: interpretation
     title: Stem 1 — the rotation a spin structure sees
@@ -31068,12 +31086,13 @@ notes:
       - {ref: Hatcher2002, locator: 'Example 4.45 (pp. 377–378): the Hopf bundle, its fibres on the tori T_ρ'}
       - {ref: Hatcher2002, locator: 'Example 4.51: π_3(S^2) infinite cyclic, generated by the Hopf map'}
       - {ref: Hatcher2002, locator: '§4.B (p. 427): the Hopf invariant by cup products; H = 1 for the attaching map of CP^2'}
-      - {ref: Hopf1931, locator: 'the linking number of the preimages of two points (not read)'}
+      - {ref: Hopf1931, locator: 'Introduction, p. 638: γ is the linking number of the preimages of two points; p. 655: the preimages under z = (x₁+ix₂)/(x₃+ix₄) are great circles, any two linked with linking number ±1'}
     verification:
-      level: unverified
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
       note: >-
-        Hatcher's Examples 4.45, 4.51 and §4.B were read 2026-12-06. That two fibres are linked once is drawn from his
-        description of the fibres on the tori; the definition by linking numbers is Hopf's (1931), not read yet.
+        Hatcher's Examples 4.45, 4.51 and §4.B were read 2026-12-06, Hopf (1931), pp. 638 and 655, on the page images.
     discovered: 1931
   - id: sphere_s0_unit_reals
     kind: interpretation
@@ -33550,7 +33569,7 @@ problems:
       and 17, and Conjecture 12 by their weight-zero equivalence.
     history:
       - {date: 2002, event: 'stated (Conjecture 10); divisibility part unknown even over a field of characteristic 0', ref: Voevodsky2002, locator: 'Conjecture 10 and the paragraph after it (p. 12); Introduction (p. 4)', note: 'lecture at Irvine, 1998; published 2002'}
-      - {date: 2004, event: 'proved over fields of characteristic 0', ref: Voevodsky2004ZeroSlice, locator: 'as reported by Levine, The homotopy coniveau tower (arXiv v1, p. 5)', second_hand: true}
+      - {date: 2004, event: 'proved over fields of characteristic 0', ref: Voevodsky2004ZeroSlice, locator: 'Theorem 6.6 (arXiv v1, p. 15)'}
       - {date: 2008, event: 'proved over perfect fields: σ_0 1 ≅ HZ, the 0th layer of the homotopy coniveau tower, which is the slice tower', ref: Levine2008, locator: 'Theorem 10.5.1 (arXiv v1, p. 59); Introduction (p. 5)'}
       - {date: 2025, event: 'over every qcqs scheme, with HZ defined as s^0 KGL: the unit induces s^0(1) ≃ HZ; Conjectures 10, 12 and 17 established', ref: BachmannElmantoMorrow2025, locator: 'Theorem 1.6(1) (v1, p. 5); Remark 1.7 (p. 6)'}
     about:
@@ -35131,10 +35150,11 @@ errata:
         The table is superseded. Barratt–Mahowald–Tangora, the sequel by the same two authors with Barratt, list generators giving the
         current groups in the stems 33, 34 and 41, and the current order $2^7$ in stem 40; their list still has three generators in stem 37 and
         a group of order 16 in stem 38 (the extension there called non-trivial in a note added in proof). The current groups in 37 and 38 are those of Ravenel and of
-        Isaksen–Wang–Xu, the one in 40 that of Isaksen–Wang–Xu 2023; which paper first corrected them (Kochman credits Bruner 1984) was not traced.
+        Isaksen–Wang–Xu, the one in 40 that of Isaksen–Wang–Xu 2023. The groups in 37 and 38 were corrected by Bruner's differential in the 38-stem of 1984, as Wang and Xu (2017) and Kochman report; Bruner's paper was not read here.
       by:
         - {ref: BarrattMahowaldTangora1970, locator: '§4, stems (33), (34), (41) (pp. 315–316)'}
         - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1 (v1, pp. 3–5)'}
+        - {ref: WangXu2017, locator: 'Introduction (v4, pp. 6–7)'}
         - {ref: IsaksenWangXu2023, locator: 'Table 1, row 40 (v3, p. 6)'}
       basis: other
     atlas_choice: >-
@@ -35963,6 +35983,11 @@ errata:
         says: >-
           $\pi^2_{k1}=0$ for $k=2l+1$, $2l+2$, $l\geq1$; "The column under $m=1$ follows from the relation
           $\pi^2_{k1}=(k^{k+2})$"
+      - ref: Freudenthal1938
+        locator: Introduction, p. 301, with footnotes 5 and 8
+        says: >-
+          $\pi_{d+2}(S^d)$ has at most two elements; Pontrjagin's complete result on the 1-stem and the 2-stem was announced
+          without a sketch of a proof (Oslo Congress 1936), and does not seem to follow directly from the theorems of the paper
     about:
       - atlas: classical_unstable
         target: {n: 3}

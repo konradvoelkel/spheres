@@ -38,7 +38,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | Map rules | 93 | 1 |
 | Exact sequences | 7 | 0 |
 | Maps | 61 | 0 |
-| Notes | 60 | 6 |
+| Notes | 61 | 5 |
 | Problems | 22 | 0 |
 | Errata | 89 | 0 |
 <!-- status-numbers:end -->

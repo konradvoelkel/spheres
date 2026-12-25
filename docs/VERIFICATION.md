@@ -5242,3 +5242,12 @@ All on page images of the journal versions.
 - **Checked:** `tests/test_harris_splittings.py` compares the odd parts of the integral groups of $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$, $\operatorname{SU}(3)$ and $\operatorname{SU}(4)$ wherever the atlas has all terms. One disagreement: $\pi_{27}(\operatorname{SU}(3))$.
 - Furukawa 1978 (SHA-256 ceb69c420542885a), pp. 71–73 and 77 on the page images: the printed $\pi_{27}(\operatorname{SU}(3))=2+4+5+9$ lacks the $\mathbb{Z}/3$ of $\pi_{27}(S^3)$ that the splitting on p. 73 gives (erratum `furukawa_1978_degree_27`). The cell is now
   $\mathbb{Z}/180\oplus\mathbb{Z}/6$. The 3-primary parts of $\operatorname{Sp}(2)$ and $\operatorname{SU}(4)$ are as printed; that $\pi_{27}(\operatorname{Sp}(2))$ has no 3-torsion rests on Furukawa alone.
+
+## Log, 2026-12-25 (Claude, faults in the records of the literature)
+
+- **Read now.** Hopf 1931 (SHA-256 a77c1f48a0360f01), pp. 637–638 and 655 on page images: the linking number of two preimages, and the map with great circles as preimages. `hopf_invariant_linking_number` is `citation_checked` with it.
+  Voevodsky, arXiv math/0301013v1 (ee84d52217938f15), Theorem 6.6 (p. 15), text layer. Wang and Xu 2017 (e13534583737c5b5), pp. 6–7, text layer: Bruner's differential corrected the stems 37 and 38.
+  Kochman and Mahowald 1995 (88cb46ba921a5ba5), p. 300 on the page image and p. 312: $\pi^s_{61}=0$ at 2. Freudenthal 1938 (a0b6dfa4b87484c6), pp. 300–301, text layer, with footnotes 5 and 8.
+- **Year.** The note on the degree had 1925 as its year, without a source. Hopf (1931, p. 638) cites Brouwer (1911) and his own paper of 1926; the note has 1926.
+- **Not read, no copy at hand:** Bott and Samelson 1958, Lee and Szczarba 1976, Inoue, Miyauchi and Mukai 2015, Bruner 1984.
+- Five records are cited by nothing and say so: Abe 1940, Liulevicius 1962, May 1964, Barratt, Jones and Mahowald 1983, Schmidt and Strunk 2018.
