@@ -948,6 +948,22 @@ test("phone width: the console folds, the grid comes early, the drawer head stay
   await ctx.close();
 });
 
+test("the page stays where it is when the rest of a large grid is drawn", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/classical-unstable/");
+  await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
+  // the top edge of the map above the window: then the browser holds on to a cell, and new rows come in above it
+  await page.locator(".gridwrap.map").evaluate((n) => scrollTo(0, n.getBoundingClientRect().top + scrollY + 200));
+  const top = () => page.evaluate(() => Math.round(scrollY));
+  const rows = () => page.locator("#grid tbody tr").count();
+  const [place, before] = [await top(), await rows()];
+  await page.getByRole("button", { name: "Show the whole grid" }).evaluate((n) => n.click());
+  await expect.poll(rows).toBeGreaterThan(before);
+  await page.waitForTimeout(500); // the browser moves the page with its next layout
+  expect(Math.abs((await top()) - place)).toBeLessThan(5);
+  expect(w.errors).toEqual([]);
+});
+
 test(
   "the grid is a map: drag, zoom, whole grid, rulers; a drag opens nothing; a linked cell comes into view clear of " +
     "the drawer",
