@@ -54,7 +54,7 @@ Each ends with a test, and the work can stop there with something useful.
 | 1 | *Done, §8:* verdicts on vectors, in the present ledger | same results as today, and the 8 sums become facts (5 did, 3 are open) | existing tables |
 | 2 | *Done, §9:* the engine for $S$, $C\tau$ and the cofibres of 2, η, ν | gives at least everything of the ledger to stem 90, no contradiction, blind against print (passed) | existing tables |
 | 3 | *Done, §10:* the Leibniz rule and the Mahowald trick with crossings | LWX Example 6.8 (false without the condition) is refused; blind gain counted (passed) | existing tables |
-| 4 | More complexes: two and three cells from 2, η, ν, σ | gain per complex to stem 90; keep only those that give something | **new Ext runs, to be asked for** |
+| 4 | *Begun, §12: $C\sigma$ settles one class to stem 90.* More complexes: two and three cells from 2, η, ν, σ | gain per complex to stem 90; keep only those that give something | **new Ext runs, to be asked for** |
 | 5 | mmf, or tmf classically | IWX Tables 7 to 9, rows with the reason "mmf" | the map to Ext over $A(2)$, partly new runs |
 | 6 | Brackets from a fixed list of entries, with indeterminacy | the 7 missed differentials whose reason is a shuffle | stage 3 |
 
@@ -69,7 +69,7 @@ Stages 0 and 1 are worth doing by themselves. Stage 2 is the point of decision: 
 
 ## 6. To be asked of Konrad when it starts
 
-1. The runs of stage 4: which complexes, how far, on which machine. One small case is measured, §11.
+1. The runs of stage 4: which complexes, how far, on which machine. $C\sigma$ is done, §12: whether it stays out of the standard run, and whether complexes with three and more cells are worth a program.
 2. Whether to write to anyone about the machine of LWX instead of building a second one.
 
 ## 7. Stage 0: the machine paper, and what we would add
@@ -318,3 +318,25 @@ The dimension is at most 8 in one degree of $C\sigma/\tau$ to stem 60, so listin
 So $C\sigma$ alone gives three correct verdicts, the same number as $C\eta$, and nothing beside the others. No contradiction in any of these runs. Whether it gives more where 442 classes are open, only the run to stem 99 or 105 can tell.
 
 **More than two cells** are another matter: there $\operatorname{Ext}(M)$ over ℂ is not given by products on the sphere alone, since it needs the products on $\operatorname{Ext}$ of a complex with two cells, which we do not have. That is a program to write, or a run of `cmot` for such a complex. Not measured.
+
+## 12. Stage 4, first complex: $C\sigma$ to stem 105
+
+*2026-12-25, on Konrad's word. Everything here was only computed; the argument for $BP_*(C\sigma)$ (§11) and the rules are ours and unrefereed. Nothing of it is in the engine's code or in the atlas.*
+
+**Result: next to $C2$, $C\eta$ and $C\nu$, the complex $C\sigma$ settles one more class to stem 90, with its two τ-multiples, and none in the stems 91 to 96.**
+
+| open basis elements | without $C\sigma$ | with | without, classical data | with, classical data |
+|---|---|---|---|---|
+| to stem 90 | 442 | **439** | 217 | **214** |
+| stems 91 to 96 | 287 | 287 | 125 | 125 |
+| time, stem 96 | 10 minutes | 42 minutes | 9 minutes | 50 minutes |
+| memory | 2.8 GB | 3.7 GB | 2.8 GB | 3.7 GB |
+
+- **The class** is 67.5.2, in stem 67, filtration 5, weight 35: $d_2$ is not zero. The engine reads it from $d_2$ in $C\sigma/\tau$ on the class over it in stem 75. Then $\tau\cdot67.5.1+67.5.2$ survives to $E_6$, before only to $E_2$.
+  Print agrees and has it already: $d_2(n_1)\ne0$ and $\tau Q_3$ survives. The rank of the forced deaths does not grow (1,906 and 1,961 of 2,047), because $d_2$ has rank 1 in this degree and that was known from $\tau\cdot67.5.1$; new is which sum survives $d_2$.
+- **Tests.** No contradiction; blind test without violation; the ledger test 9,652 of 9,652 without and with classical data; no verdict lost. Replay: all 1,794,415 facts follow from their premises alone, and all 1,800,207 with classical data. `spectra_replay.py` ran out of 7 GB on so many facts; a variant that reads them from the file on demand needs 5.4 GB with 4 processes, and 6 to 9 minutes.
+- **The run of `algnov`:** 3.5 minutes on 4 threads, 2.3 GB. In the tables to stem 104 the dimensions are right in all 14,842 degrees, both cell maps are exact, linear and commute with the differentials, and the sphere of this run equals the older table row for row to stem 103.
+- **No limit of the engine explains the small gain to stem 90.** It lists no group of more than $2^{12}$ elements and so skips 241 degrees of $C\sigma/\tau$, from stem 84 on. None of the 439 open classes, their possible targets, or the places over them in $C\sigma$ is such a degree. For the stems 91 to 96 this was not looked at.
+- **The estimate of §11 was wrong for the engine**: 14 minutes expected, 42 needed (one run at a time, `cmot` beside it). For `algnov` it was right within the factor 2.
+
+**What follows.** The plan keeps only complexes that give something (§4). One class for four to five times the time is too little for the standard run, so $C\sigma$ should stay out of it; the tables can be made again in four minutes. This says nothing about complexes with three and more cells.
