@@ -9,6 +9,13 @@ nodes:
     origin: literature
     atlas: [levine_betti_weight_zero]
     text: atlas
+  - label: at:gant-williams-betti
+    kind: theorem
+    title: Complex realization is an isomorphism on integral stems for $-1\leq w\leq\frac12s+1$, $s\geq1$
+    state: cited
+    origin: literature
+    atlas: [gant_williams_betti]
+    text: atlas
   - label: at:rso-betti-second-stem
     kind: theorem
     title: Complex realization is an isomorphism on the second Milnor–Witt stem over $\mathbb{C}$, weights 
@@ -48,6 +55,13 @@ nodes:
     state: cited
     origin: literature
     atlas: [stahn_tau_local_betti_7]
+    text: atlas
+  - label: at:gant-williams-unstable-betti
+    kind: theorem
+    title: Complex realization is an isomorphism on unstable groups of motivic spheres in a range
+    state: cited
+    origin: literature
+    atlas: [gant_williams_unstable_betti]
     text: atlas
   - label: at:afh-hopf-quadrics-complex
     kind: theorem

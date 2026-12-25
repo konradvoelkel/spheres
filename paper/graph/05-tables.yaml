@@ -213,6 +213,48 @@ nodes:
     origin: literature
     atlas: [unstable_elements_stems_14_to_19]
     text: atlas
+  - label: at:unstable-elements-stems-20-to-22
+    kind: theorem
+    title: Generators of the unstable groups in stems 20 to 22, at the prime 2
+    state: cited
+    origin: literature
+    atlas: [unstable_elements_stems_20_to_22]
+    text: atlas
+  - label: at:unstable-elements-stems-23-to-24
+    kind: theorem
+    title: Generators of the unstable groups in stems 23 and 24, at the prime 2
+    state: cited
+    origin: literature
+    atlas: [unstable_elements_stems_23_to_24]
+    text: atlas
+  - label: at:unstable-elements-stems-25-and-26
+    kind: theorem
+    title: Generators of the unstable groups in stems 25 and 26, at the prime 2
+    state: cited
+    origin: literature
+    atlas: [unstable_elements_stems_25_and_26]
+    text: atlas
+  - label: at:unstable-elements-stems-27-and-28
+    kind: theorem
+    title: Generators of the unstable groups in stems 27 and 28, at the prime 2
+    state: cited
+    origin: literature
+    atlas: [unstable_elements_stems_27_and_28]
+    text: atlas
+  - label: at:unstable-elements-stems-29-and-30
+    kind: theorem
+    title: Generators of the unstable groups in stems 29 and 30, at the prime 2
+    state: cited
+    origin: literature
+    atlas: [unstable_elements_stems_29_and_30]
+    text: atlas
+  - label: at:unstable-elements-stem-31
+    kind: theorem
+    title: Generators of the unstable groups in stem 31, at the prime 2
+    state: cited
+    origin: literature
+    atlas: [unstable_elements_stem_31]
+    text: atlas
   - label: at:toda-pi-65-s-9-three-primary
     kind: theorem
     title: The 3-primary component of $\pi_{65}(S^9)$

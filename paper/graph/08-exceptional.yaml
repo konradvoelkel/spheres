@@ -315,6 +315,32 @@ nodes:
     atlas: [g2_degree_25]
     uses: [alg:primary, fin:rational-unstable, fin:first-p-torsion, at:yang-2026-g2, 
           at:kachi-mimura-1999-three-primary, inp:toda-p, inp:mt-p]
+  - label: exc:sp-su-28
+    kind: theorem
+    title: Sp(2) and SU(4) in degree 28
+    state: complete
+    origin: atlas
+    atlas: [sp2_degree_28_integral, su4_degree_28_integral]
+    uses: [alg:flat, alg:primary, at:mimura-1965-stems-21-22, fin:integral-from-parts, lie:fibrations, 
+          lie:covers, at:oda-1978-su, at:furukawa-1978-sp, at:oda-1978-sp]
+  - label: exc:so26-29
+    kind: theorem
+    title: The rotation groups in the degrees 26 to 29
+    state: complete
+    origin: atlas
+    atlas: [so_degrees_26_to_29_integral]
+    uses: [sph:freudenthal, at:toda-1962-unstable-tables, at:mimura-toda-1963-stem-20, 
+          at:mimura-1965-stems-21-22, at:toda-stable-stems, lie:fibrations, lie:bott-range, lie:sp-4n2, 
+          at:furukawa-1978-sp, at:yang-2026-so-25, at:yang-2026-so-26, at:yang-2026-so-27, at:yang-2026-so-28, 
+          at:yang-2026-so-29, inp:harris, exc:sp-su-28]
+  - label: exc:g2-26-28
+    kind: theorem
+    title: The group of type G_2 in the degrees 26 and 28
+    state: complete
+    origin: atlas
+    atlas: [g2_degrees_26_28_integral]
+    uses: [alg:primary, at:toda-1962-unstable-tables, at:mimura-toda-1963-stem-20, at:mimura-1965-stems-21-22, 
+          at:yang-2026-g2, at:kachi-mimura-1999-three-primary, exc:sequences, exc:g2-25, exc:so26-29]
   - label: inp:mimura-f4
     kind: input
     title: The sequence for the exceptional group of rank four

@@ -12,6 +12,10 @@ All groups of the finite list are almost simple except $\operatorname{Spin}_4\co
 unions that define the stable groups, so these are $\mathbb A^1$-connected too. Now use the last sentence of \nref{inp:morel-contraction}.
 \end{nodeproof}
 
+
+
+
+
 \generated{at:stab-msl-iso}
 
 \generated{at:stab-msp-iso}
@@ -64,6 +68,32 @@ union.
 \nref{inp:gw-sheaves}(b): $-i-1\equiv3,2,1,0$ for $i\equiv0,1,2,3$ modulo $4$. A strictly $\mathbb A^1$-invariant sheaf is determined by its values on fields in the sense that a map which is an isomorphism on all finitely generated extensions of
 $k$ is an isomorphism.
 \item For $b\ge i+2$ the lower index is $-(b-i-1)<0$, so the sheaf is $\W^{(b-i-1)-b}=\W^{-i-1}$ by \nref{inp:gw-sheaves}(b). It is $\W$ if $i+1\equiv0$ modulo $4$ and $0$ otherwise.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{inp:spin-first-unstable}
+Let $k$ have characteristic different from $2$ and $m\ge5$. There is an exact sequence
+$\GWsh^0_m\to\mathbf V_m\to\pi_{m-2}^{\mathbb A^1}(\operatorname{SO}_{2m-1})\to\GWsh^0_{m-1}\to0$, where $\mathbf V_m$ is the first nontrivial homotopy sheaf of $\operatorname{SO}_{2m+1}/\operatorname{SO}_{2m-1}$: $\mathbf V_m=\I^m$ for $m$ odd and
+$\mathbf V_m=\KMW_m/2$ for $m$ even. $(\I^m)_{-b}\cong\I^{m-b}$, and $\I^j=\W$ for $j\le0$.
+\end{node}
+
+\begin{node}{mg:spin-first-unstable}
+Let $k$ have characteristic different from $2$, $m\ge5$, $\mathbf V_m$ as in \nref{inp:spin-first-unstable}, and $\mathbf D_m=\coker(\GWsh^0_m\to\mathbf V_m)$. For $b\ge0$ write $P_b=\pi_{m-2+b,b}(\operatorname{Spin}_{2m-1})$.
+\begin{enumerate}
+\item There is a short exact sequence $0\to\mathbf D_m\to P_0\to\GWsh^0_{m-1}\to0$.
+\item For $1\le b\le m-1$ there is a short exact sequence $0\to(\mathbf D_m)_{-b}\to P_b\to\GWsh^{-b}_{m-1-b}\to0$, and $(\mathbf D_m)_{-b}$ is the cokernel of a map from $\GWsh^{-b}_{m-b}$ to $\I^{m-b}$ ($m$ odd) or $\KMW_{m-b}/2$ ($m$ even).
+\item If $m\equiv3$ modulo $4$ and $b\ge m$, then $P_b\cong\W$.
+\item If $m\equiv1$ modulo $4$, there is an exact sequence $\Z/2\to\W\to P_m\to\W\to0$, and for $b\ge m+1$ a short exact sequence $0\to\W\to P_b\to\W\to0$.
+\item If $m\equiv2$ modulo $4$, then $P_m\cong\coker(\Z\to\GW/2)$ and $P_b\cong\W/2$ for $b\ge m+1$.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item $m-2\ge3$, so $\pi_{m-2}^{\mathbb A^1}(\operatorname{Spin}_{2m-1})\cong\pi_{m-2}^{\mathbb A^1}(\operatorname{SO}_{2m-1})$ by \nref{mot:covering}, as in the proof of \nref{mg:spin-stable}. With \nref{inp:spin-first-unstable} this is (a).
+\item Contract $b$ times: $P_b$ is the contraction of $P_0$ (\nref{inp:morel-contraction}(b), \nref{mg:connected}). By \nref{mot:exact}, applied to the two short exact sequences that make up the sequence, and \nref{inp:gw-sheaves}(a),
+$\GWsh^{-b}_{m-b}\to(\mathbf V_m)_{-b}\to P_b\to\GWsh^{-b}_{m-1-b}\to0$ is exact, where $(\mathbf V_m)_{-b}$ is $\I^{m-b}$ or $\KMW_{m-b}/2$ (\nref{inp:contraction-kmw}). This is (b).
+\item Let $b\ge m$. $(\mathbf V_m)_{-b}$ is $\W$ for $m$ odd; for $m$ even it is $\GW/2$ if $b=m$ and $\W/2$ if $b>m$ (\nref{mot:kmw}). The last sheaf is $\W^{(b-m+1)-b}=\W^{1-m}$ and the first one is $\GWsh^{-m}_0$ for $b=m$, $\W^{-m}$ for $b>m$ (\nref{inp:gw-sheaves}(b)).
+\item By \nref{inp:gw-sheaves}(b): for $m\equiv3$, $\GWsh^{-m}_0=\GWsh^1_0=0$, $\W^{-m}=\W^1=0$, $\W^{1-m}=\W^2=0$. For $m\equiv1$, $\GWsh^{-m}_0=\GWsh^3_0=\Z/2$, $\W^{-m}=\W^3=0$, $\W^{1-m}=\W^0=\W$. For $m\equiv2$, $\GWsh^{-m}_0=\GWsh^2_0=\Z$, $\W^{-m}=\W^2=0$, $\W^{1-m}=\W^3=0$. Insert this in the sequence of (2).\qedhere
 \end{steps}
 \end{nodeproof}
 

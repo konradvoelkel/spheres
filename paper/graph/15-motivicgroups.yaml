@@ -70,6 +70,24 @@ nodes:
     atlas: [mspin_stable, mspin_stable_contracted, mspin_stable_weight_gw, mspin_stable_weight_z2, 
           mspin_stable_weight_z, mspin_stable_witt, mspin_stable_weight_zero, mspin_stable_witt_zero]
     uses: [inp:morel-contraction, mot:covering, mg:connected, inp:gw-sheaves, inp:so-stable]
+  - label: inp:spin-first-unstable
+    kind: input
+    title: The first unstable group of the odd spin groups
+    state: cited
+    origin: literature
+    sources:
+      - [Wendt2018WittCancellation, 'Proposition A.3 with its proof (v1, pp. 25–26), Proposition 4.1 (p. 15)']
+      - [AsokFasel2014Spheres, 'Proposition 2.9 (v3, p. 9)']
+  - label: mg:spin-first-unstable
+    kind: theorem
+    title: The first unstable group of the odd spin groups and its contractions
+    state: complete
+    origin: atlas
+    atlas: [mspin_first_unstable, mspin_first_unstable_contracted, mspin_first_unstable_witt, 
+          mspin_first_unstable_witt_extension, mspin_first_unstable_weight_m, mspin_first_unstable_witt_mod_2, 
+          mspin_first_unstable_weight_m_2_mod_4]
+    uses: [mot:kmw, inp:morel-contraction, inp:contraction-kmw, mot:exact, mot:covering, mg:connected, 
+          inp:gw-sheaves, mg:spin-stable, inp:spin-first-unstable]
   - label: inp:sp-first-unstable
     kind: input
     title: The first unstable group of the symplectic groups

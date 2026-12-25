@@ -558,6 +558,13 @@ nodes:
     origin: literature
     atlas: [motivic_stable_pi_6_4_char_p]
     text: atlas
+  - label: at:hornbostel-pi-9-5-c
+    kind: theorem
+    title: $\pi_{9,5}$ over $\mathbb{C}$
+    state: cited
+    origin: literature
+    atlas: [hornbostel_pi_9_5_c]
+    text: atlas
   - label: at:belmont-isaksen-c-motivic-pi-15-5
     kind: theorem
     title: $\pi_{15,5}$ over $\mathbb{C}$, 2-completed
