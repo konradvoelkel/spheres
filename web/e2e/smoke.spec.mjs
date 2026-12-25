@@ -224,7 +224,7 @@ test("the drawer of stem 19 explains 264, and links the note's page", async ({ p
   expect(w.errors).toEqual([]);
 });
 
-test("a stem says why: its notes and essays; the five essays, also on a phone", async ({ page, baseURL }) => {
+test("a stem says why: its notes and essays; the six essays, also on a phone", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/classical-stable/stem/3/");
   const why = page.locator("#why + ul.why");
@@ -236,9 +236,14 @@ test("a stem says why: its notes and essays; the five essays, also on a phone", 
   await expect(page.locator('ul.why a[href="/notes/kervaire_invariant_one/"]')).toBeVisible();
   await page.goto("/notes/");
   const essays = await page.locator("#essays ~ ul a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-  expect(essays.length).toBe(5);
+  expect(essays.length).toBe(6);
+  // the history links the table of all works; both fill in their counts
+  await page.goto("/notes/history/");
+  await page.locator('main p a[href="/notes/history/works/"]').first().click();
+  await expect(page.locator("h1")).toHaveText("The works the atlas uses, by year");
+  await expect(page.locator('main td a[href="/refs/Serre1951/"]')).toHaveCount(1);
   await page.setViewportSize({ width: 375, height: 812 });
-  for (const path of [...essays, "/classical-stable/stem/3/"]) {
+  for (const path of [...essays, "/notes/history/works/", "/classical-stable/stem/3/"]) {
     await page.goto(path);
     expect([path, await page.evaluate(() => document.documentElement.scrollWidth)]).toEqual([path, 375]);
   }
