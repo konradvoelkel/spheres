@@ -17,6 +17,10 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - Draft of a **history** of the homotopy groups of spheres, told through the works the atlas uses: `/notes/history/`, with a table of all of them by year at `/notes/history/works/`, made from the citations
   (`web/lib/works.mjs`, `research/history-lens.md`). Reworked the same day: explicit citations with a list of references (`[@Id, p. 3]` in an essay, `web/lib/essay-cite.mjs`; works outside the atlas in
   `web/content/essays/history.refs.json`), new chapters on chromatic theory and on foundations, Rokhlin's twelve for the third stem, the author named as Claude.
+- **The last unstable groups in the stems 34 to 89**: 257 groups after Thomeier (1966), from the known stable stems, and 66 orders at 2 where he gives only the order. They agree with Baer's orders in all 105 places where both
+  have one. For them the grid of the classical unstable atlas now reaches $S^{90}$ and stem 89.
+- **3-primary groups of odd spheres in twelve more stems, 58 to 79**, after Toda (2003): 154 groups, and 61 orders with a quotient where the extension is not settled. Toda's table leaves out the unstable alpha
+  family; putting it back is our step. Two misprints in his report are recorded.
 - **Ext over ℝ with names and charts** ([`/ext/motivic-r/classes/`](https://spheres.konradvoelkel.com/ext/motivic-r/classes/)): the generators over $\mathbb{F}_2[\rho]$ to stem 30 and coweight 12, with $\rho$-torsion and products by $h_0$ and $h_1$, computed by us. And
   **131 stable groups over ℝ**, completed at 2, in cells that were empty: the $C_2$-equivariant groups carried over by realization, which is our step; the orders of Ext confirm them. For this the groups over $C_2$ in Milnor–Witt degrees 8 to 12 are entered to stem 13, after Iriye
   (`SPEC.md` §13.58).

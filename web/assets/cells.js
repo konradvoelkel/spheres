@@ -1,5 +1,5 @@
 // The cells of the grid as buttons: a value with its marks, a value in a coefficients view, an empty cell.
-// `view` is the Explorer (explorer.js): its data D, its state st, the selected cell sel, and open(cell, value, filled).
+// `view` is the Explorer (explorer.js): its data D, its state st, and open(cell, value, filled).
 import { coefMark, coefView, coefWords, groupHtml } from "./coef.js";
 import { el, typeset } from "./dom.js";
 import { leanShown, secondValue, shownIn, techClass, visible } from "./grid-core.js";
@@ -19,10 +19,9 @@ const newCell = () => el("button", { type: "button", className: "cell" });
 /** A mark inside a cell; the button's label says the same in words. */
 const mark = (className, text, title) => el("span", { className, title, "aria-hidden": "true" }, text);
 
-/** What every cell has: its label, the mark of the selected one, and the click that opens the drawer. */
+/** What every cell has: its label and the click that opens the drawer. */
 function finish(view, btn, c, label, v, filled = null) {
   btn.setAttribute("aria-label", `${c.coords}: ${label}`);
-  if (c === view.sel) btn.setAttribute("aria-current", "true");
   btn.addEventListener("click", () => view.open(c, v, filled));
   return btn;
 }

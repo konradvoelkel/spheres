@@ -39,10 +39,11 @@ export function drawerBody(view, c, v, filled) {
   if (!filled && (!v || v.st === "open_unknown")) facts.row("Wild guess", wildGuess(view, c));
   // An open cell links to its own row among its atlas's open cells, /open/<atlas>/ (Konrad, 2026-12-07), where its guess
   // and the other atlases stand too.
+  const openPage = D.openRest && Number.parseInt(c.id, 10) >= D.openRest[0] ? D.openRest[1] : D.openPath;
   if (c.op)
     facts.row(
       "Open problems",
-      el("a", { href: `${D.openPath}#cell-${D.atlas}-${c.id}` }, "this cell among the open cells →"),
+      el("a", { href: `${openPage}#cell-${D.atlas}-${c.id}` }, "this cell among the open cells →"),
     );
   return [
     facts.dl,
