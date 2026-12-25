@@ -36,6 +36,7 @@ import "./site/pages/techniques.mjs";
 import "./site/pages/tables.mjs";
 import "./site/pages/notes.mjs";
 import "./site/pages/essays.mjs";
+import "./site/pages/history-works.mjs";
 import "./site/pages/corrections.mjs";
 import "./site/pages/refs.mjs";
 import "./site/pages/contribute.mjs";

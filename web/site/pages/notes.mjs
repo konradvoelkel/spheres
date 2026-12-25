@@ -26,7 +26,7 @@ const startHere = () =>
       "</ol></section>";
 // The essays, each with a page of its own (web/site/essays.mjs).
 const essays = () =>
-  '<section aria-labelledby="essays"><h2 id="essays">Essays</h2><p>Five subjects told at length. The notes below stay short.</p>' +
+  '<section aria-labelledby="essays"><h2 id="essays">Essays</h2><p>A history of the subject and six subjects told at length. The notes below stay short.</p>' +
   `<ul>${ESSAYS.map((e) => `<li><a href="${essayUrl(e)}">${esc(e.title)}</a>. ${esc(e.line)}</li>`).join("")}</ul></section>`;
 // The three chapters of /notes/ as the subnavigation (it was a plain list, nav.toc, until 2026-12-06), after "Start here".
 const NOTES_SUB = subnav("Chapters of this page", [

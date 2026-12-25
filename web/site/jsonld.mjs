@@ -57,7 +57,7 @@ export const atlasDatasetRef = (aid) =>
   );
 /** The graph of a page that is not an item: a WebPage (author, licence, the site and the atlas's Dataset it belongs to, what
  *  it is `about` with its plain-text spellings) next to its breadcrumbs. */
-export const pageGraph = ({ path, title, description, atlas, trail, about = null, parts = [], modified = null }) => ({
+export const pageGraph = ({ path, title, description, atlas, trail, about = null, parts = [], modified = null, author = null }) => ({
   "@graph": [
     {
       "@type": "WebPage",
@@ -67,7 +67,7 @@ export const pageGraph = ({ path, title, description, atlas, trail, about = null
       description: descText(description),
       inLanguage: "en",
       isPartOf: [siteRef(), ...(atlas ? [atlasDatasetRef(atlas)] : []), ...parts],
-      author: personRef(),
+      author: author ?? personRef(),
       license: CC_BY,
       ...(modified ? { dateModified: modified } : {}),
       ...(about ? { about } : {}),
