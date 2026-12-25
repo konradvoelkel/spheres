@@ -1,6 +1,7 @@
 // The table of the works the atlas uses, as tab-separated text, from the oldest to the newest (web/lib/works.mjs):
 //   node web/works.mjs [--bundle build/atlas-bundle.json] [--summary]
 // --summary prints counts only: works per decade, how they were read, the works that nothing cites.
+import { citedIds } from "./lib/essay-cite.mjs";
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,7 +11,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const at = process.argv.indexOf("--bundle");
 const bundle = JSON.parse(readFileSync(at > 0 ? process.argv[at + 1] : join(ROOT, "build/atlas-bundle.json"), "utf8"));
 const dir = join(ROOT, "web/content/essays");
-const essays = Object.fromEntries(readdirSync(dir).map((f) => [f.replace(/\.md$/, ""), readFileSync(join(dir, f), "utf8")]));
+const essays = Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith(".md")).map((f) => [f.replace(/\.md$/, ""), readFileSync(join(dir, f), "utf8")]));
 const rows = worksUsed({ bundle, essays, log: readFileSync(join(ROOT, "docs/VERIFICATION.md"), "utf8") });
 
 if (process.argv.includes("--summary")) {
@@ -35,7 +36,8 @@ if (process.argv.includes("--summary")) {
   console.log(`marked as an original source: ${rows.filter((r) => r.original).length}`);
   console.log(`cited by nothing: ${names((r) => !Object.keys(r.uses).length)}`);
   console.log(`not in the log of checks: ${names((r) => !r.logged)}`);
-  console.log(`not in the history: ${names((r) => !r.letter && !(essays.history || "").includes(`/refs/${r.id}/`))}`);
+  const told = new Set(citedIds(essays.history || ""));
+  console.log(`not in the history: ${names((r) => !r.letter && !told.has(r.id))}`);
 } else {
   const line = (cells) => console.log(cells.join("\t"));
   line(["id", "year", "authors", "title", "venue", "used for", "marked original", "second hand", "reading", "in the log"]);

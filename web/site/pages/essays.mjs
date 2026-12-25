@@ -1,13 +1,15 @@
 // /notes/<slug>/: the essays, texts in web/content/essays/.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { blocks, esc, inline, tex } from "../../lib/md.mjs";
+import { citeVars, numbering, workLine } from "../../lib/essay-cite.mjs";
 import { exponentInJ, factorsOfJ, orderOfJ } from "../../lib/image-of-j.mjs";
 import { ROOT } from "../config.mjs";
-import { NOTES_BY_ID } from "../bundle.mjs";
+import { NOTES_BY_ID, refs } from "../bundle.mjs";
 import { ESSAYS, essayUrl } from "../essays.mjs";
 import { stemUrl } from "../group-index.mjs";
-import { crumbsNav, noteUrl } from "../links.mjs";
+import { crumbsNav, noteUrl, refUrl } from "../links.mjs";
+import { refLinks } from "../sources.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
 import { PROVED } from "../lean-report.mjs";
@@ -75,9 +77,43 @@ const shortNotes = (e) =>
   e.notes.map((id) => `<li><a href="${noteUrl(id)}">${inline(NOTES_BY_ID[id].title, id)}</a></li>`).join("") +
   "</ul>";
 
+/** The works an essay cites beside the atlas's own: web/content/essays/<slug>.refs.json, if there is one. */
+const extraWorks = (slug) => {
+  const file = join(ROOT, "web/content/essays", `${slug}.refs.json`);
+  if (!existsSync(file)) return {};
+  const list = JSON.parse(readFileSync(file, "utf8"));
+  for (const r of list) {
+    if (refs[r.id]) throw new Error(`${slug}.refs.json: ${r.id} is a reference of the atlas already`);
+    for (const f of ["id", "authors", "title", "year", "read"])
+      if (!r[f] || (f === "authors" && !r.authors.length)) throw new Error(`${slug}.refs.json: ${r.id} lacks ${f}`);
+  }
+  return Object.fromEntries(list.map((r) => [r.id, { ...r, extra: true }]));
+};
+/** The list of the works an essay cites with [@Id], numbered as in the text. */
+const references = (numbers, records) =>
+  '\n<h2 id="references">References</h2>\n<p class="legend">A work with “record” is a source of the atlas, and its record says ' +
+  "what we read of it. A work marked ∘ is cited for this text only: no value of the atlas rests on it, and the line says " +
+  'what was read.</p>\n<ol class="essay-refs">' +
+  [...numbers.keys()]
+    .map((id) => {
+      const r = records[id];
+      const links = [r.extra ? "" : `<a href="${refUrl(id)}">record</a>`, refLinks(r)].filter(Boolean).join(" · ");
+      return (
+        `<li id="ref-${esc(id)}">${r.extra ? "∘ " : ""}${workLine(r)}${links ? ` ${links}.` : ""}` +
+        `${r.extra ? ` <span class="legend">${inline(r.read, id)}</span>` : ""}</li>`
+      );
+    })
+    .join("") +
+  "</ol>";
+
 ESSAYS.forEach((e, i) => {
   const path = essayUrl(e);
   const others = ESSAYS.filter((x) => x !== e);
+  const source = readFileSync(join(ROOT, "web/content/essays", `${e.slug}.md`), "utf8");
+  const records = { ...refs, ...extraWorks(e.slug) };
+  const numbers = numbering(source, records, `essay ${e.slug}`);
+  const cited = citeVars(source, numbers);
+  const { text } = cited;
   page(path, {
     title: e.title,
     description: e.description,
@@ -87,6 +123,7 @@ ESSAYS.forEach((e, i) => {
       path,
       title: e.title,
       description: e.description,
+      ...(e.author ? { author: { "@type": "SoftwareApplication", name: e.author } } : {}),
       trail: [
         ["Notes", "/notes/"],
         [e.title, null],
@@ -95,7 +132,9 @@ ESSAYS.forEach((e, i) => {
     body:
       crumbsNav('<a href="/notes/">Notes</a>', esc(e.title)) +
       `\n<h1>${esc(e.title)}</h1>\n` +
-      blocks(readFileSync(join(ROOT, "web/content/essays", `${e.slug}.md`), "utf8"), `essay ${e.slug}`, vars) +
+      (e.author ? `<p class="byline">By ${esc(e.author)}</p>\n` : "") +
+      blocks(text, `essay ${e.slug}`, { ...vars, ...cited.vars }) +
+      (numbers.size ? references(numbers, records) : "") +
       (e.notes.length ? shortNotes(e) : "") +
       `\n<p>${i + 1 < ESSAYS.length ? `Next: <a href="${essayUrl(ESSAYS[i + 1])}">${esc(ESSAYS[i + 1].title)}</a>. ` : ""}` +
       `All essays: ${others.map((x) => `<a href="${essayUrl(x)}">${esc(x.title)}</a>`).join(" · ")}</p>`,
