@@ -978,8 +978,14 @@ test(
     // Ctrl + wheel zooms in about the pointer
     await page.mouse.move(b.x + 200, b.y + 120);
     await page.keyboard.down("Control");
+    await page.evaluate(() => {
+      window.wheeled = 0;
+      addEventListener("wheel", (e) => (window.wheeled += e.deltaY), { passive: true });
+    });
     for (let i = 0; i < 8; i++) await page.mouse.wheel(0, -120);
     await page.keyboard.up("Control");
+    // all of it has arrived (the browser may join events): a late one would stop the flight that the key 0 starts below
+    await expect.poll(() => page.evaluate(() => window.wheeled)).toBe(-960);
     await expect(map).not.toHaveClass(/\bfar\b/);
     // keys on the focused map: 0 shows the whole grid, + zooms in
     await map.focus();
