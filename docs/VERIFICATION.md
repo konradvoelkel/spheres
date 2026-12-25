@@ -5176,3 +5176,12 @@ All on page images of the journal versions.
   so $E\sigma^{*\prime\prime\prime}$ is an odd multiple of $\rho_{13}\sigma_{28}$ and the generator of order $4$ goes to $\pm4\rho_{13}\sigma_{28}$, up to the two other generators.
 - **Checked**: exactness of $E$, $H$, $\Delta$ on all spheres to stem 22, the orders against the atlas's tables, the stable groups against our Ext tables, $E(\alpha\beta)=E\alpha\,E\beta$ (`tests/test_unstable_elements.py`).
 - A second look at the maps of the groups with an involution: the fixed points of $\operatorname{Sp}(n)$ are $\operatorname{U}(n)$, whose $\pi_1$ is $\mathbb{Z}$; the map to the atlas of $\operatorname{SU}(n)$ now has no target in degree 1. No value depended on it.
+
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 23 and 24; SPEC §13.53)
+
+- Mimura–Mori–Oda 1975 (SHA-256 8d945a4a8d079da5), pp. 1–42 on page images: Theorem 1.1, §§2 to 6 completely.
+- Oda 1979 (5d9c4d6aaaf74b37), pp. 49–60, 107 and 108 on page images: Part I, (2.1) to (2.7), Propositions 3.1 to 3.5 with proofs; Part III, Propositions 2.1 and 2.2.
+- **Known only up to other elements**, as the notes say: the suspensions of $E\bar\rho'$, $\sigma_8\eta^{*\prime}$, $\bar\varepsilon^*_{18}$, $\sigma_8\eta^{*\prime}\eta_{31}$, $\tilde\varepsilon_{16}$, $\mu^*_{17}$ and $\bar\sigma'_{19}$.
+- **Our own steps**, from the source and Oda's relations: the suspensions of $\sigma_9\omega_{16}$, $\bar\nu^*_{17}$, $\sigma_9\varepsilon^*_{16}$, $\eta^*_{17}\varepsilon_{33}$ and $\eta^*_{17}\bar\nu_{33}$.
+- **A later improvement:** Mimura, Mori and Oda (4.39) have $\psi_{22}=0$ only up to $8\bar\rho_{22}$, $4\nu_{22}\bar\kappa_{25}$ and $\phi_{22}$. Yang et al. (v4, the lemma and remark on lifts of $\sigma_9^2$, read in the TeX source) prove $\psi_{22}=0$ and $\Delta(\nu_{43})=\psi_{21}$: $\psi_{10}$ is the J-image of an element that is torsion and goes to zero in $\pi_{23}(SO)$. The table follows them.
+- **Checked** as before to stem 24. In stem 23 the comparison with our Ext tables needs the hidden extension $4\nu\bar\kappa=\eta^3\bar\kappa\neq0$, which the classes do not show.
