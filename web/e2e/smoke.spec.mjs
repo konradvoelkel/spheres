@@ -239,6 +239,11 @@ test("a stem says why: its notes and essays; the six essays, also on a phone", a
   expect(essays.length).toBe(6);
   // the history links the table of all works; both fill in their counts
   await page.goto("/notes/history/");
+  // its author, and a citation that leads to its line in the list of references
+  await expect(page.locator("main .byline")).toHaveText("By Claude");
+  await page.locator('main .cite a[href="#ref-Pontrjagin1936Oslo"]').first().click();
+  await expect(page.locator("ol.essay-refs li#ref-Pontrjagin1936Oslo")).toBeInViewport();
+  await expect(page.locator('ol.essay-refs li#ref-Serre1951 a[href="/refs/Serre1951/"]')).toHaveText("record");
   await page.locator('main p a[href="/notes/history/works/"]').first().click();
   await expect(page.locator("h1")).toHaveText("The works the atlas uses, by year");
   await expect(page.locator('main td a[href="/refs/Serre1951/"]')).toHaveCount(1);

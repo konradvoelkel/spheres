@@ -264,7 +264,7 @@ Display (correctness first):
 
 Finding one's way:
 - [ ] A figure on the home page (the Hopf fibration, or the stem-k diagonal of the grid).
-- [ ] The history (`web/content/essays/history.md`, `research/history-lens.md`): Konrad reads the draft; link the essay on quadratic forms once it is there.
+- [ ] The history (`web/content/essays/history.md`, `research/history-lens.md`): Konrad reads the reworked draft; link the essay on quadratic forms once it is there; sources still to get for it are listed in the lens.
 - [ ] The essays on `/notes/` have a figure only for the image of J. The Hopf fibrations (linked circles) and the K3 argument would gain most from one.
 - [ ] nLab links per atlas, map and technique (the concept map of the atlases and maps is on `/maps/` and the home page).
 - [ ] `/open/` and its pages per atlas: the lists of open groups as tables (Konrad, 2026-12-23: later). Columns: group, what is known (the

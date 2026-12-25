@@ -1750,7 +1750,9 @@ exotic spheres, Hopf fibrations, exponents (texts in `web/content/essays/`, thei
 comes from its notes or names its source with a locator.
 
 2026-12-25 (Konrad asked for a draft): a sixth essay, `/notes/history/`, is a history told through the works the atlas uses, about 5,700 words and
-without short notes of its own. Its table `/notes/history/works/` lists every work that something in the atlas cites, by decade, from the citations
+without short notes of its own (reworked the same day to about 9,000 words: explicit citations, chapters on chromatic theory and on foundations, "By Claude" under the title). An essay
+cites with `[@Id]` or `[@Id, p. 3]`: a number in brackets that links to a list of references at its end, in alphabetical order (`web/lib/essay-cite.mjs`). An `Id` is a reference of
+the atlas or an entry of `web/content/essays/<slug>.refs.json`, the works an essay cites that support nothing in the atlas; these are marked ∘ in the list and say what was read. Its table `/notes/history/works/` lists every work that something in the atlas cites, by decade, from the citations
 (`web/lib/works.mjs`; personal letters are left out). What the text is meant to show, and its rules: `research/history-lens.md`.
 
 ### 13.8 The selected cell, carried across atlases (Konrad, 2026-12-04)

@@ -21,11 +21,14 @@ same function in higher dimensions is the Kervaire invariant, whose last case wa
 
 ## What others have done
 
-Opened and used: J. P. May, *Stable algebraic topology, 1945–1966* (the ideas, up to 1966, by one who took part); the
-historical introduction of Hill, Hopkins and Ravenel, *The Arf–Kervaire invariant problem in algebraic topology* (one problem);
-the history in §2 of Wang and Xu 2017 (the stable stems, stem by stem from Toda on); Adams's talk on Toda's work (1990); the table of
-contents of James's volume *History of Topology*. Not opened, so nothing is said about their contents: Dieudonné's *History of
-Algebraic and Differential Topology*, G. W. Whitehead's *Fifty years of homotopy theory* (behind a barrier for programs).
+Opened and used: J. P. May, *Stable algebraic topology, 1945–1966* (the ideas, up to 1966, by one who took part; read in full as the preprint); the
+historical introduction of Hill, Hopkins and Ravenel to the Kervaire problem; the history in §2 of Wang and Xu 2017; Adams's talk on
+Toda's work (given 1988, printed 1990); James's memoir of Adams; Hilton's obituary of Hopf; Guillou and Marin's edition of Rokhlin's notes;
+an interview with Serre (2003); Ravenel's two books and web pages for the chromatic story, with Hopkins's retrospective in Peterson's book;
+the prefaces and introductions of Quillen, Hovey, Goerss–Jardine, Elmendorf–Kriz–Mandell–May, Hovey–Shipley–Smith, Jardine, Morel–Voevodsky,
+Lurie and the HoTT book for the foundations. Not opened, so nothing is said about their contents: Dieudonné's *History of Algebraic and
+Differential Topology*, G. W. Whitehead's *Fifty years of homotopy theory* (behind a barrier for programs), the rest of James's volume
+*History of Topology*.
 
 ## Rules of the text
 
@@ -33,7 +36,18 @@ Priority, motives and biography only with a source, given at the place. What is 
 with their correction and without a judgment of the authors; letters to the atlas stay out. Publication years as in the bibliography; an
 earlier announcement is named where it matters.
 
+Since the rework of 2026-12-25 (Konrad: explicit citations; more on chromatic theory and on foundations; other histories may be used; the
+author is Claude alone): every claim that rests on a source has a citation `[@Id, locator]`, which becomes a number and a line in the list
+of references. Works that support no value of the atlas are in `web/content/essays/history.refs.json` with what was read, and are marked ∘
+in the list; they are not added to `data/atlas.yaml`. Quotations are avoided: the sources are paraphrased.
+
 ## Open
 
-- Konrad reads the draft: the length, the tone, the place under `/notes/`.
-- Pontrjagin's notes of 1936, 1938 and 1950 were not read; the text has them from Freudenthal, the two Whiteheads, a review and Hill–Hopkins–Ravenel.
+- Konrad reads the reworked draft: the length (about 9,000 words), the tone, the place under `/notes/`.
+- Not seen, and wanted for the text: Pontrjagin's notes of 1938 and 1950; Rokhlin's notes of 1951; G. W. Whitehead's *Fifty years of
+  homotopy theory*; Dieudonné's history; Hopf's recollections of 1966; Ravenel's "Life after the telescope conjecture" and "Progress report
+  on the telescope conjecture"; Hopkins's "Global methods in homotopy theory"; Lewis 1991 and Joyal 2002; the *Science* article of 1976 on
+  $\gamma_1$.
+- Which stem Mahowald found wrong on a first of April (Hopkins's retrospective does not say).
+- The year of the Oxford meeting: Adams 1955, James 1954, Hilton 1953.
+- Pictures (the framed torus, the Hopf fibration, a chromatic picture) are not made.
