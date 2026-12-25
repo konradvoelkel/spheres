@@ -1755,6 +1755,11 @@ cites with `[@Id]` or `[@Id, p. 3]`: a number in brackets that links to a list o
 the atlas or an entry of `web/content/essays/<slug>.refs.json`, the works an essay cites that support nothing in the atlas; these are marked ∘ in the list and say what was read. Its table `/notes/history/works/` lists every work that something in the atlas cites, by decade, from the citations
 (`web/lib/works.mjs`; personal letters are left out). What the text is meant to show, and its rules: `research/history-lens.md`.
 
+2026-12-25 (Konrad chose 18 of 24 proposed subjects and asked for drafts): eighteen more essays of at most 1,150 words (the motivic sign: 500), with the
+same citations and lists of references: weights, Ext charts, the maps, the base field, homotopy sheaves, the motivic sign, η, τ, $C_2$ and ℝ, slices, from unstable to stable, Toda
+brackets, odd primes, the chromatic picture, Bott periodicity, exceptional groups, vector bundles, the Kervaire invariant. Each was read against its sources by a second reader; steps of
+our own are marked in the text and listed in `docs/VERIFICATION.md`. `/notes/` lists the essays in groups (`ESSAY_GROUPS` in `web/site/essays.mjs`; the build fails if an essay is in none or in two).
+
 ### 13.8 The selected cell, carried across atlases (Konrad, 2026-12-04)
 
 Konrad: a selected cell should stay highlighted, and switching atlas should select the
