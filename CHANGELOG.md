@@ -11,7 +11,11 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - Five more atlases of groups. The split **$\operatorname{Spin}_n$** as a motivic space: Milnor and Milnor–Witt K-theory in degree 1, Hermitian K-theory in the stable range, after Asok–Hoyois–Wendt and Wendt
   (`SPEC.md` §13.56). And the compact groups **$\operatorname{SU}(n)$, $\operatorname{Spin}(n)$, $\operatorname{Sp}(n)$ and $G_2$ to $E_8$ with the involution of the split form**, over $C_2$: weight 0 is the homotopy of
   a maximal compact subgroup of the real points, the stable range of $\operatorname{SU}(n)$ is K-theory with Reality. We found no source that states these $C_2$-equivariant groups; the values in weight $b\geq1$ and the degrees 0 and 1 are our conclusions from
-  general theorems and say so (§13.57). No statements in Lean yet.
+  general theorems and say so (§13.57). In Lean the split $\operatorname{Spin}_n$, and $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ with their involution, are defined and their values stated; none is proved.
+- **[The real forms of the simple groups](https://spheres.konradvoelkel.com/real-forms/)**: the 17 forms of $G_2$ to $E_8$, each with its maximal compact subgroup and its homotopy groups to degree 23, the seven classical families
+  and the forms of $\operatorname{SO}(8)$, after Yokota, Mimura–Toda and Adams–Taïbi. Two corrections to Mimura–Toda (1991) (`SPEC.md` §13.59).
+- **Integral groups in degrees 26 to 29**, concluded here from the known primary parts: $\operatorname{SO}(n)$ for $n\geq7$ in degrees 26 to 28, except $\pi_{28}(\operatorname{SO}(11))$, and for $n\geq15$ in degree 29; $\operatorname{Sp}(2)$ and
+  $\operatorname{SU}(4)$ in degree 28; $G_2$ in degrees 26 and 28.
 - **Over ℝ** ([`/ext/motivic-r/`](https://spheres.konradvoelkel.com/ext/motivic-r/)): the differentials and hidden extensions that Belmont and Isaksen print, ten tables with 183 rows, for the ρ-Bockstein and the Adams spectral sequence (`SPEC.md` §13.58).
   One misprint in their Table 7 is under Corrections. A program of our own, a minimal resolution over the ℝ-motivic Steenrod algebra, finds every printed ρ-Bockstein differential and hidden extension by h₀ and h₁ again (`scripts/ext_motivic_r.py`).
 - **$\pi_{27}(\operatorname{SU}(3))$ corrected** to $\mathbb{Z}/180\oplus\mathbb{Z}/6$: Furukawa's table (1978), which we had copied, lacks a $\mathbb{Z}/3$ that his own splitting gives. A test now compares the groups of $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$,
@@ -21,7 +25,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - The rational motivic stable stems in weight $-1$ over a field now show $0$ instead of the name of a K-group that is $0$ (67 cells). The validator compares the values of families with proved zeros.
 - **$\pi_{9,5}$ over ℂ is no longer open**: it is $(\mathbb{Z}/2)^3$, integrally. Gant and Williams (2026) prove that complex realization is an isomorphism on the integral stable stems for
   $s\geq1$, $-1\leq w\leq\frac12s+1$, and on the unstable groups in the range of the $\mathbb{P}^1$-Freudenthal theorem; both are rules now. The first unstable sheaf of the split
-  $\operatorname{Spin}_n$ for odd $n$ is entered after Wendt. Three corrections: Minami 2024, Gant–Williams 2026, Wendt 2018.
+  $\operatorname{Spin}_n$ for odd $n\geq9$ is entered after Wendt, with its contractions. Three corrections: Minami 2024, Gant–Williams 2026, Wendt 2018.
 - The pages of the spheres name the generators at the prime 2 in the stems **20 to 32** too, and in stem 33 to $S^9$, after Mimura and Toda (1963), Mimura (1965), Mimura, Mori and Oda (1975), from stem 25 on Oda (1979), and in stem 32 Miyauchi and Mukai (2017), with order, suspension and Hopf invariant (`SPEC.md` §13.53).
 - **Generators at the prime 3** of the unstable groups in the stems 1 to 19, after Toda (1962, Chapter XIII): 131 elements, with their suspensions. The names of the unstable sources are matched with our stable generators to stem 28.
 - **$\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ beyond the stable range, for every $n$:** $\pi_{2n+4}$ to $\pi_{2n+6}$ of $\operatorname{SU}(n)$ and $\pi_{4n+3}$ to $\pi_{4n+8}$ of $\operatorname{Sp}(n)$, after Mimura's survey (1995), 19 rules

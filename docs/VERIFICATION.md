@@ -5296,3 +5296,26 @@ All on page images of the journal versions.
   The cell relation $i\nu^2=0$ for $w\equiv3$ mod 8 was taken from the earlier check.
 - Crabb 1980, pp. 30–33 on the page images: Proposition (4.6) is on p. 30, not p. 28; corrected.
 - First sources: Hopf 1931 (read before) added to `classical_degree` and to Toda's table for $\pi_3(S^2)$; Wang–Xu marked as the original for $\pi_{61}^s=0$, with Kochman–Mahowald's earlier statement at 2 still cited beside it.
+
+## Log, 2026-12-25 (Claude: Wendt on the orthogonal groups)
+
+- **Wendt**, *Motivic obstructions to Witt cancellation* (arXiv 1810.04228v1), Appendix A: Proposition A.3 with its proof and Remarks A.2, A.4 (pp. 24–26) on the page
+  images of pp. 25–26, Remark A.5 (p. 27) and Proposition 4.1 (pp. 15–16) in the text layer. Families `mspin_first_unstable` and six more: the first sheaf outside the stable
+  range of $\operatorname{Spin}_{2m-1}$, $m\geq5$, with its contractions. Tested before entering: for $m=3$ the sequence agrees with $\pi_1(\operatorname{Spin}_5)=\KMW_2$ (the
+  kernel of $\KMW_2\to\KM_2$ is $\mathbf{I}^3$), for $m=4$ with $\pi_2(\operatorname{Spin}_7)=\mathbf{K}^{\mathrm{ind}}_3$ only if the first map is onto. Remark A.4 says it is zero for all
+  even $m$ over algebraically closed fields: entered as the correction `wendt_2018_remark_a_4_rank_7`.
+- **Integral groups from primary parts** (no new reading): `so_degrees_26_to_29_integral`, `sp2_degree_28_integral`, `su4_degree_28_integral`,
+  `g2_degrees_26_28_integral`. At odd primes the groups of $\operatorname{Sp}(m)$, $2\leq m\leq6$, in degrees 26 to 28 follow from the sphere groups, the known groups in
+  degrees 24 and 25 and $\pi_{26}(\operatorname{Sp}(6))=\mathbb{Z}/13!$; worked out by hand and, independently, by a search over all orders that fit the exact sequences at
+  $p=3,\dots,13$: one solution each, the same. The $3$-component of $\pi_{26}(G_2)$ from the same sequences has the order Kachi and Mimura print. Not forced, and left open: the
+  $3$-component in degree 29 below $\operatorname{SO}(15)$, and whether that of $\pi_{28}(\operatorname{SU}(3))$ (order 9) is cyclic.
+
+## Log, 2026-12-25 (Claude: the real forms of the groups; SPEC §13.59)
+
+- **Yokota**, *Exceptional Lie groups* (arXiv 0902.0431v1): Theorems 1.13.1 (p. 23), 2.14.1 (p. 67), 3.15.1 (p. 105, on the page image), 4.15.1 (p. 156) and 5.13.1 (p. 199), the polar decompositions of the 12 non-compact exceptional groups, with the
+  definitions before them; the others in the text layer. The proofs were not checked. His $Ss(16)$ is written $\operatorname{Spin}(16)/\mathbb{Z}_2$.
+- **Adams–Taïbi** (arXiv 1611.05956v2): Theorem 3.12, Corollary 3.15 and the text after Definition 4.1 (pp. 8–11), §10.1 (p. 30), and the table of the exceptional groups (p. 31, on the page image): the same 17 forms with the same types of $K$, and the real ranks.
+- **Mimura–Toda 1991**, on the page images: Theorem 4.11 and Corollary 4.12 of Ch. I (pp. 34–35; p. 34 in the text layer), the list in Ch. III §6 (p. 147), Remarks 7.18 and 7.19 of Ch. V (p. 304). Three misprints, in two corrections: `mimura_toda_1991_diii` and
+  `mimura_toda_1991_exceptional_subgroups`.
+- **Compared.** The dimensions in all 12 rows (E105). The groups of the five split forms with weight 0 of `c2_exceptional`: 74 cells, all equal; that atlas took the same $K$ from other sources.
+- **Our own steps.** $\pi_1$ from the finite quotient; the kernel of $\operatorname{GL}_m(\mathbb{H})\to\mathbb{R}_{>0}$ as $\operatorname{SL}_m(\mathbb{H})$; which involution belongs to which classical name.

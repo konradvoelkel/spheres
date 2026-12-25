@@ -560,9 +560,31 @@ def test_the_split_groups_are_stated_on_their_motivic_spaces() -> None:
     assert "UnstablePi k (MotSL k n.toNat)" in by["msl_stable_integers"]
     assert "UnstablePiGrp k (MotSp k n.toNat)" in by["msp_pi1"]
     assert "UnstablePi k (MotG2 k) 6 4" in by["mexc_g2_pi2_weight_4"]
+    assert "UnstablePiGrp k (MotSpin k n.toNat)" in by["mspin_pi1"]
     # the stable group is no motivic space in Lean yet
     with pytest.raises(LT.Unexpressible):
         LT.cell("motivic_sl", "sheaf", {"n": INFTY}, {"a": 3, "b": 0}, ctx("k"))
+
+
+def test_the_groups_with_an_involution_are_stated_on_their_c2_spaces() -> None:
+    """SU(n) and Sp(n) (EquivariantGroups.lean); like the spheres, a cell is a group for a - b ≥ 1, and a zero is one
+    point. Spin(n) and the exceptional groups have no C₂-space in Lean yet."""
+    blocks, skipped = L.inventory(DOM, PLAIN)
+    by = {b.key: b for b in blocks}
+    assert (
+        "Nonempty (Additive (C2SpPi n.toNat (Int.toNat (1 + b)) b.toNat) ≃+ ℤ)"
+        in by["c2sp_pi1"].statement
+    )
+    assert "[NeZero (" in by["c2su_pi1"].binders + by["c2su_pi1"].statement
+    assert (
+        by["c2su_connected"].statement
+        == "Subsingleton (C2SUPi n.toNat b.toNat b.toNat)"
+    )
+    assert "NeZero" not in by["c2su_connected"].binders
+    left = {s.reason for s in skipped if s.category == "c2_group"}
+    assert left == {
+        "this compact group with an involution has no Lean definition"
+    }
 
 
 def test_a_requirement_without_a_rendering_leaves_no_statement() -> None:

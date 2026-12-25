@@ -9,6 +9,7 @@ from . import domain
 from .checks_cells import check_cells, check_exponents
 from .checks_elements import check_elements
 from .checks_ext import check_ext_bound
+from .checks_forms import check_forms
 from .checks_items import (
     check_expressions,
     check_items,
@@ -78,6 +79,7 @@ def check_all(plain: dict[str, Any]) -> list[Finding]:
         *check_map_constraints(A, plain),
         *check_citation_roles(plain),
         *check_elements(A, plain),
+        *check_forms(A, plain),
         *check_ext_bound(A, plain),
     ]
     if not any(f.severity == "error" for f in found):

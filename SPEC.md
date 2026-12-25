@@ -3095,7 +3095,7 @@ truth prevents divergence and mistakes."
 - **$\operatorname{SL}_2=\operatorname{Sp}_2$ has no values of its own.** The first column is an equivalence to $\mathbb{A}^2\smallsetminus0=S^{3,2}$, and its map rule (`level: sheaf`) carries the values of that page over. This is where the values are kept, not where they come from: $\pi_1$ is computed on the sphere (the group gives that it is abelian), $\pi_2$ on the group $\operatorname{Sp}_2$ (Asok–Fasel). The rules and the two results at $S^{3,2}$ say so.
 - **Maps.** `complex_betti` to `classical_su`, `classical_sp` (the size is halved) and `exceptional`; `evaluation` to `motivic_unstable`, for the exceptional groups $G_2\to G_2/\operatorname{SL}_3\simeq S^{6,3}$ only; `stabilization` onto the row $\infty$.
   No real realization: over $\mathbb{R}$ the points are the split real form, and we know no comparison theorem.
-- **Lean.** `Interface/MotivicGroups.lean` names the spaces `MotSL`, `MotSp`, `MotG2`; a value whose sheaf has a Lean form is stated on them. $F_4$ to $E_8$, the stable groups and the maps have no statement yet. The atlases have no goal on `/progress/`.
+- **Lean.** `Interface/MotivicGroups.lean` names the spaces `MotSL`, `MotSp`, `MotG2` (and `MotSpin`, §13.56), and the sheaf `KQSheaf` of Quillen K-theory; a value whose sheaf has a Lean form is stated on them. $F_4$ to $E_8$, the stable groups and the maps have no statement yet. The atlases have no goal on `/progress/`.
 
 ### 13.55 Two pictures of the atlases (2026-12-24)
 
@@ -3114,8 +3114,8 @@ Konrad, 2026-12-24: with seven atlases of groups (eight since §13.56) the one m
 - **Small $n$ has no values of its own**: $\operatorname{Spin}_3=\operatorname{SL}_2$, $\operatorname{Spin}_5=\operatorname{Sp}_4$ and $\operatorname{Spin}_6=\operatorname{SL}_4$ take theirs along map rules of the kind `inclusion`; $\operatorname{Spin}_4$ and $\operatorname{Spin}_8$ have
   direct-sum rules.
 - **The stable range is ours in one step.** The source states it for $\operatorname{SO}(n)$; the covering carries it over from degree $2$ on, and the contractions are applied to it (§13.43).
-- **The first unstable sheaf** (2026-12-25), for odd $n=2i+3$ only: an extension of $\GWsh^0_{i+1}$ by a cokernel $\mathbf{R}_{i+2}$ whose defining map the source does not compute. $\mathbf{R}$ is our name.
-- **Maps.** `complex_betti` to `classical_so` (through the covering), `evaluation` $\operatorname{Spin}_n\to Q_{n-1}$ for $n\geq4$, `stabilization`, `inclusion` of $G_2$ in $\operatorname{Spin}_7$. No statement in Lean yet: the group has no motivic space there.
+- **The first unstable sheaf** (2026-12-25), for odd $n=2m-1\geq9$ only: an extension of $\GWsh^0_{m-1}$ by a cokernel $\mathbf{D}_m$ whose defining map the source does not compute. $\mathbf{D}$ is our name.
+- **Maps.** `complex_betti` to `classical_so` (through the covering), `evaluation` $\operatorname{Spin}_n\to Q_{n-1}$ for $n\geq4$, `stabilization`, `inclusion` of $G_2$ in $\operatorname{Spin}_7$. In Lean the group is `MotSpin` (2026-12-25): the even units $u$ of the Clifford algebra of the split form that preserve the vectors and have $u\bar u=1$, for every ring; that this is the simply connected group scheme is not proved there.
 
 ### 13.57 The groups with an involution (Konrad, 2026-12-24: "Split Spin groups first, then the C₂ groups")
 
@@ -3125,7 +3125,8 @@ Konrad, 2026-12-24: with seven atlases of groups (eight since §13.56) the one m
   this a direct-sum rule may have one summand, and over $C_2$ the summands from classical atlases are read over their own base (`Atlas.direct_sum`).
 - **Weight $b\geq1$.** The stable range of $\operatorname{SU}(n)$ is $\pi_{i-b+1}(\mathrm{KO})$, from Atiyah's K-theory with Reality. For the other groups there are only the degrees $0$ and $1$ in small weights and what the exceptional isomorphisms give.
 - **Our own steps** (§13.43): no source was found that states these groups. The entries name what was read and what we conclude.
-- **Maps.** `c2_betti` from the split groups, `underlying` to the compact ones, `fixed_points`, `evaluation` to `c2_unstable`, `stabilization`, and `inclusion` for the exceptional isomorphisms. No statement in Lean yet.
+- **Maps.** `c2_betti` from the split groups, `underlying` to the compact ones, `fixed_points`, `evaluation` to `c2_unstable`, `stabilization`, and `inclusion` for the exceptional isomorphisms.
+- **Lean** (2026-12-25). $\operatorname{SU}(n)$ with complex conjugation and $\operatorname{Sp}(n)$ with conjugation by $i$ are $C_2$-spaces (`C2SUPi`, `C2SpPi`), and their values are stated; $\operatorname{Spin}(n)$, the exceptional groups and the maps are not. A cell with $a=b$ is only a pointed set there (`research/lean-weaker-statements.md`).
 
 ### 13.58 The printed tables over ℝ (2026-12-25)
 
@@ -3136,6 +3137,17 @@ Konrad, 2026-12-24: with seven atlases of groups (eight since §13.56) the one m
 - **Computed again** (2026-12-25). `scripts/ext_motivic_r.py` computes a minimal resolution over the ℝ-motivic Steenrod algebra to stem + filtration 45 and coweight 13 (5 seconds), and `data/ext/motivic-r-2.json` keeps the ρ-Bockstein
   differentials by degree. `tests/test_ext_motivic_r.py` checks the Adem relations on $H^*((B\mu_2)^3)$, the resolution modulo ρ against our table over ℂ (488 generators), all 62 rows of Tables 4 and 5, and all 75 rows of Tables 7 and 8. The comparison is
   by degree; that there are no other differentials or extensions is not tested. The groups Ext over ℝ are not on the site.
+
+### 13.59 The real forms of the groups (Konrad, 2026-12-25: "Yes, build the table of real forms")
+
+- **A page, not an atlas**: `/real-forms/`. A real form is homeomorphic to $K\times\mathbb{R}^d$, $K$ a maximal compact subgroup, so there is no new homotopy: the page reads the groups of $K$ off the atlases of the compact groups when the site is
+  built. It lists the 17 real forms of $G_2$ to $E_8$ with their groups to degree 23, the seven classical families with a formula, and the forms of $\operatorname{SO}(8)$ as an example.
+- **Data** (`real_forms`): one item per source, one verification, a row per form: `compact` (its compact form), `subgroup` ($K$ in LaTeX), `factors` (the simple factors of $K$, each an atlas and a size, or an expression in a family), `circles`, `quotient`, `euclidean` ($d$), `index`
+  (the number in the name), `real_rank`, `split`. Such a table adds no value to a cell.
+- **E105**: the dimensions do not add up, or the index is not $d-\dim K$, or a form is listed twice.
+- **The sum** over the factors is integral where every factor is known integrally; else the parts at 2 and 3 are shown as far as every factor has them. $\pi_1$ follows from the circles and the finite quotient; this step is ours.
+- **Compared at every build**: the groups of the five split forms with weight 0 of `c2_exceptional`, where both are known. The build fails if they differ.
+- **Links** from the pages of the compact groups and of the groups with an involution, and from `/maps/`. No entry in the menu.
 
 ## 14. Contributions and moderation (implemented 2026-12-04, live since 2026-12-06; votes until 2026-12-23)
 

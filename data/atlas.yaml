@@ -174,7 +174,7 @@ atlases:
       over $\mathbb{Z}$ and pulled back to the base; $\pi_{a,b}$ is the $b$-fold contraction of the sheaf $\pi_{a-b}$. For $a-b\geq2$ they are
       those of the split $\operatorname{SO}_n$. The page $n=\infty$ is the stable group.
     bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, char2_field, Spec_Z]
-    display: {n_min: 3, n_max: 12, i_min: 0, i_max: 7, b_min: 0, b_max: 9}
+    display: {n_min: 3, n_max: 13, i_min: 0, i_max: 7, b_min: 0, b_max: 9}
     default_target: {n: 7}
   - id: motivic_exceptional
     label: Split exceptional groups
@@ -2286,6 +2286,7 @@ vocabularies:
       plain: "K^Q_#0"
       latex: '\mathbf{K}^{\mathrm{Q}}_{#0}'
       role: sheaf
+      lean: 'KQSheaf {k} #0'
       description: >-
         The Nisnevich sheaf of Quillen K-theory groups. It is $\mathbb{Z}$, $\mathbb{G}_m$ and $\KM_2$ for $n=0,1,2$.
     - id: Kind
@@ -2318,24 +2319,24 @@ vocabularies:
       role: sheaf
       description: >-
         The $j$-fold contraction of Asok–Fasel's sheaf $\mathbf{T}_n$.
+    - id: DWendt
+      plain: "D_#0"
+      latex: '\mathbf{D}_{#0}'
+      role: sheaf
+      description: >-
+        Our name for the cokernel of Wendt's map from $\GWsh^0_m$ to the first homotopy sheaf of $\operatorname{SO}(2m+1)/\operatorname{SO}(2m-1)$: a quotient of $\mathbf{I}^m$ for $m$ odd, of $\KMW_m/2$ for $m$ even.
+    - id: DWendtc
+      plain: "D_#0^(-#1)"
+      latex: '(\mathbf{D}_{#0})_{-#1}'
+      role: sheaf
+      description: >-
+        The $j$-fold contraction of the sheaf $\mathbf{D}_m$.
     - id: Tprimec
       plain: "T'_#0^(-#1)"
       latex: '(\mathbf{T}^{\prime}_{#0})_{-#1}'
       role: sheaf
       description: >-
         The $j$-fold contraction of Asok–Fasel's sheaf $\mathbf{T}^{\prime}_n$.
-    - id: RWendt
-      plain: "R_#0"
-      latex: '\mathbf{R}_{#0}'
-      role: sheaf
-      description: >-
-        The atlas's name for the cokernel in Wendt's Proposition A.3 (1810.04228): of a map $\GWsh^0_n\to\KMW_n/2$ for $n$ even, $\GWsh^0_n\to\mathbf{I}^n$ for $n$ odd.
-    - id: RWendtc
-      plain: "R_#0^(-#1)"
-      latex: '(\mathbf{R}_{#0})_{-#1}'
-      role: sheaf
-      description: >-
-        The $j$-fold contraction of $\mathbf{R}_n$.
     - id: W_half_pi_s
       plain: W[1/2] (x) pi^s_#0
       latex: \W[1/2]\otimes\pi^s_{#0}
@@ -6668,6 +6669,26 @@ references:
       All groups there are 2-primary components.
     read: >-
       Read in a scan, pp. 95–98 and 100–103 (§§6–7, the unitary groups).
+  - id: Yokota2009
+    type: preprint
+    authors: [Ichiro Yokota]
+    title: Exceptional Lie groups
+    year: 2009
+    arxiv: '0902.0431'
+    contains: >-
+      The compact exceptional groups as groups of linear maps, their involutions with the fixed points, and the polar decompositions of the non-compact real forms.
+    read: >-
+      Read as arXiv v1: the preface and the statements on the non-compact groups (§§1.13, 2.14, 3.15, 4.15, 5.13). The proofs were not checked.
+  - id: AdamsTaibi2016
+    type: preprint
+    authors: [Jeffrey Adams, Olivier Taïbi]
+    title: Galois and Cartan cohomology of real groups
+    year: 2016
+    arxiv: '1611.05956'
+    contains: >-
+      The correspondence between real forms and Cartan involutions (§3), the Cartan decomposition (§4), and tables of the real forms of the simple groups (§10).
+    read: >-
+      Read as arXiv v2: the introduction, §3, the start of §4 and the tables of §10. The proofs were not checked.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -17780,69 +17801,228 @@ families:
     added: '2026-12-24'
   - id: mspin_first_unstable
     atlas: motivic_spin
-    title: 'The first unstable sheaf of $\operatorname{Spin}_{2i+3}$'
-    params: [n, i]
-    where: i >= 3 and n == 2*i + 3
-    target: {n: n}
-    source: {a: i, b: 0}
+    title: '$\pi_{m-2}(\operatorname{Spin}_{2m-1})$: the first unstable sheaf'
+    params: [m]
+    where: m >= 5 and m < 1000
+    target: {n: 2*m - 1}
+    source: {a: m - 2, b: 0}
     base: {id: perfect_field, requires: [char_ne_2]}
     level: sheaf
     group_kind: abelian
     regime: unstable
     status: proved
     conclusion: atlas
-    value: {latex: '\mathbf{R}_{@{i+2}}\mathbin{.}\GWsh^{0}_{@{i+1}}', plain: 'R_@{i+2} . GW^0_@{i+1}', extension: {sub: '\mathbf{R}_{@{i+2}}', quotient: '\GWsh^{0}_{@{i+1}}', split: unknown}}
+    value: {latex: '\mathbf{D}_{@{m}}\mathbin{.}\GWsh^{0}_{@{m-1}}', plain: 'D_@{m} . GW^0_@{m-1}', extension: {sub: '\mathbf{D}_{@{m}}', quotient: '\GWsh^{0}_{@{m-1}}', split: unknown}}
     statement: >-
-      One rank below the stable range, over a perfect field of characteristic $\neq2$, there is an exact sequence $0\to\mathbf{R}_{i+2}\to\pi_i^{\mathbb{A}^1}(\operatorname{Spin}_{2i+3})\to\GWsh^0_{i+1}\to0$. Here $\mathbf{R}_n$ is
-      the cokernel of a map from $\GWsh^0_n$ to $\pi_{n-1}$ of $\operatorname{SO}(2n+1)/\operatorname{SO}(2n-1)$, which is $\KMW_n/2$ for $n$ even and $\mathbf{I}^n$ for $n$ odd. The source does not compute this map; its author
-      suspects that it is zero for large $n$ (Remark A.5). For $i=2$ it is onto, since $\pi_2(\operatorname{Spin}_7)\cong\mathbf{K}^{\mathrm{ind}}_3=\GWsh^0_3$ (`mspin_pi2`).
+      There is an exact sequence $\GWsh^0_m\to\pi_{m-1}(V_{2,2m+1})\to\pi_{m-2}^{\mathbb{A}^1}(\operatorname{Spin}_{2m-1})\to\GWsh^0_{m-1}\to0$ over a field of characteristic $\neq2$, where the first sheaf of the Stiefel variety $V_{2,2m+1}=\operatorname{SO}(2m+1)/\operatorname{SO}(2m-1)$ is $\mathbf{I}^m$ for $m$ odd and $\KMW_m/2$ for $m$ even. We write $\mathbf{D}_m$ for the cokernel of the first map. The source suspects that this map is $0$, as in topology, and does not prove it. For $m=4$, that is $\operatorname{Spin}_7$, it is onto and $\pi_2$ is $\mathbf{K}^{\mathrm{ind}}_3$ (`mspin_pi2`).
     techniques:
       - {id: hermitian_k_theory, role: primary}
       - {id: contractions, role: contributory}
     citations:
-      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 with its proof (v1, pp. 25–26)', note: 'GW^0_n → π_(n−1)(V_(2,2n+1)) → π_(n−2)(SO(2n−1)) → GW^0_(n−1) → 0; here n = i + 2'}
-      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'π_(n−1)(V_(2,2n+1)) is K^MW_n/2 for n even, I^n for n odd'}
-      - {ref: Wendt2018WittCancellation, locator: 'Remark A.5 (v1, p. 27)', note: 'what one might suspect of the first map'}
-    verification:
-      level: citation_checked
-      by: claude-opus-5-6
-      date: '2026-12-25'
-      note: >-
-        Proposition A.3 and its proof read on the page images of arXiv 1810.04228v1, pp. 25 and 26, Proposition 4.1 in the text layer. The source states it for $\operatorname{SO}(2n-1)$; our step: the double covering
-        $\operatorname{Spin}\to\operatorname{SO}$ is an isomorphism on $\pi_i$ for $i\geq2$.
-    added: '2026-12-25'
-  - id: mspin_first_unstable_contracted
-    atlas: motivic_spin
-    title: 'The first unstable sheaf of $\operatorname{Spin}_{2i+3}$, contracted'
-    params: [n, i, b]
-    where: i >= 3 and n == 2*i + 3 and b >= 1 and b <= i
-    target: {n: n}
-    source: {a: i + b, b: b}
-    base: {id: perfect_field, requires: [char_ne_2]}
-    level: sheaf
-    group_kind: abelian
-    regime: unstable
-    status: proved
-    conclusion: atlas
-    value: {latex: '(\mathbf{R}_{@{i+2}})_{-@{b}}\mathbin{.}\GWsh^{@{-b}}_{@{i+1-b}}', plain: 'R_@{i+2}^(-@{b}) . GW^@{-b}_@{i+1-b}', extension: {sub: '(\mathbf{R}_{@{i+2}})_{-@{b}}', quotient: '\GWsh^{@{-b}}_{@{i+1-b}}', split: unknown}}
-    statement: >-
-      The $b$-fold contraction of the sequence of `mspin_first_unstable`. $(\mathbf{R}_n)_{-b}$ is a quotient of $\KMW_{n-b}/2$ for $n$ even and of $\mathbf{I}^{n-b}$ for $n$ odd, $n=i+2$.
-    techniques:
-      - {id: hermitian_k_theory, role: primary}
-      - {id: contractions, role: contributory}
-    citations:
-      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 with its proof (v1, pp. 25–26)', note: 'GW^0_n → π_(n−1)(V_(2,2n+1)) → π_(n−2)(SO(2n−1)) → GW^0_(n−1) → 0; here n = i + 2'}
-      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'π_(n−1)(V_(2,2n+1)) is K^MW_n/2 for n even, I^n for n odd'}
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 and its proof (v1, pp. 25–26)', note: 'π_(m−2)(SO(2m−1)) between GW^0_(m−1) and the first sheaf of the Stiefel variety'}
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1): K^MW_m/2 for m even, I^m for m odd'}
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
-      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7, Remark 2.8 and Proposition 2.9 (v3, p. 9)', note: 'contraction is exact; the contractions of K^MW_n'}
       - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-25'
       note: >-
-        Proposition A.3 and its proof read on the page images of arXiv 1810.04228v1, pp. 25 and 26, Proposition 4.1 in the text layer. The source states it for $\operatorname{SO}(2n-1)$; our step: the double covering
-        $\operatorname{Spin}\to\operatorname{SO}$ is an isomorphism on $\pi_i$ for $i\geq2$. The contractions are ours: contraction is exact.
+        Read on the page images of arXiv 1810.04228v1, pp. 25–26, and in the text layer, pp. 15–16. The source states it for the split $\operatorname{SO}(2m-1)$; our steps: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is an isomorphism on $\pi_i$ for $i\geq2$, and contraction is exact.
+    added: '2026-12-25'
+  - id: mspin_first_unstable_contracted
+    atlas: motivic_spin
+    title: 'Contractions of $\pi_{m-2}(\operatorname{Spin}_{2m-1})$'
+    params: [m, b]
+    where: m >= 5 and m < 1000 and b >= 1 and b <= m - 1
+    target: {n: 2*m - 1}
+    source: {a: m - 2 + b, b: b}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '(\mathbf{D}_{@{m}})_{-@{b}}\mathbin{.}\GWsh^{@{-b}}_{@{m-1-b}}', plain: 'D_@{m}^(-@{b}) . GW^@{-b}_@{m-1-b}', extension: {sub: '(\mathbf{D}_{@{m}})_{-@{b}}', quotient: '\GWsh^{@{-b}}_{@{m-1-b}}', split: unknown}}
+    statement: >-
+      For $1\leq b\leq m-1$ there is a short exact sequence $0\to(\mathbf{D}_m)_{-b}\to\pi_{m-2+b,b}(\operatorname{Spin}_{2m-1})\to\GWsh^{-b}_{m-1-b}\to0$, and $(\mathbf{D}_m)_{-b}$ is the cokernel of a map from $\GWsh^{-b}_{m-b}$ to $\mathbf{I}^{m-b}$ ($m$ odd) or $\KMW_{m-b}/2$ ($m$ even).
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 and its proof (v1, pp. 25–26)', note: 'π_(m−2)(SO(2m−1)) between GW^0_(m−1) and the first sheaf of the Stiefel variety'}
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1): K^MW_m/2 for m even, I^m for m odd'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page images of arXiv 1810.04228v1, pp. 25–26, and in the text layer, pp. 15–16. The source states it for the split $\operatorname{SO}(2m-1)$; our steps: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is an isomorphism on $\pi_i$ for $i\geq2$, and contraction is exact.
+    added: '2026-12-25'
+  - id: mspin_first_unstable_witt
+    atlas: motivic_spin
+    title: '$\pi_{m-2}(\operatorname{Spin}_{2m-1})$, $m\equiv3\pmod4$, in high weight'
+    params: [m, b]
+    where: m >= 7 and m < 1000 and m % 4 == 3 and b >= m
+    target: {n: 2*m - 1}
+    source: {a: m - 2 + b, b: b}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {sheaf: W}
+    statement: >-
+      For $m\equiv3\pmod4$ and $b\geq m$ both Grothendieck–Witt sheaves in the contracted sequence are $0$: $\GWsh^{-m}_0=\GWsh^1_0$ for $b=m$, $\W^{-m}=\W^1$ for $b>m$, and $\W^{1-m}=\W^2$. So the $b$-fold contraction of $\pi_{m-2}(\operatorname{Spin}_{2m-1})$ is $(\mathbf{I}^m)_{-b}=\W$.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 and its proof (v1, pp. 25–26)', note: 'π_(m−2)(SO(2m−1)) between GW^0_(m−1) and the first sheaf of the Stiefel variety'}
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1): K^MW_m/2 for m even, I^m for m odd'}
+      - {ref: AsokFasel2014Duke, locator: '§4.1, after Definition 4.1 (v5, p. 11)', note: 'GW^j_(−i) = W^(i+j) for i > 0'}
+      - {ref: Wendt2018WittCancellation, locator: 'Remark A.2 (v1, pp. 24–25)', note: 'GW^i_0 of a field for i modulo 4, and the negative groups as Witt groups'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page images of arXiv 1810.04228v1, pp. 25–26, and in the text layer, pp. 15–16. The source states it for the split $\operatorname{SO}(2m-1)$; our steps: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is an isomorphism on $\pi_i$ for $i\geq2$, and contraction is exact.
+    added: '2026-12-25'
+  - id: mspin_first_unstable_witt_extension
+    atlas: motivic_spin
+    title: '$\pi_{m-2}(\operatorname{Spin}_{2m-1})$, $m\equiv1\pmod4$, in high weight'
+    params: [m, b]
+    where: m >= 5 and m < 1000 and m % 4 == 1 and b >= m + 1
+    target: {n: 2*m - 1}
+    source: {a: m - 2 + b, b: b}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\W\mathbin{.}\W', plain: 'W . W', extension: {sub: '\W', quotient: '\W', split: unknown}}
+    statement: >-
+      For $m\equiv1\pmod4$ and $b\geq m+1$ the contracted sequence is $0\to\W\to\pi_{m-2+b,b}(\operatorname{Spin}_{2m-1})\to\W\to0$: the first term is $\W^{-m}=\W^3=0$, the last one $\W^{1-m}=\W$.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 and its proof (v1, pp. 25–26)', note: 'π_(m−2)(SO(2m−1)) between GW^0_(m−1) and the first sheaf of the Stiefel variety'}
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1): K^MW_m/2 for m even, I^m for m odd'}
+      - {ref: AsokFasel2014Duke, locator: '§4.1, after Definition 4.1 (v5, p. 11)', note: 'GW^j_(−i) = W^(i+j) for i > 0'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page images of arXiv 1810.04228v1, pp. 25–26, and in the text layer, pp. 15–16. The source states it for the split $\operatorname{SO}(2m-1)$; our steps: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is an isomorphism on $\pi_i$ for $i\geq2$, and contraction is exact.
+    added: '2026-12-25'
+  - id: mspin_first_unstable_weight_m
+    atlas: motivic_spin
+    title: '$\pi_{m-2}(\operatorname{Spin}_{2m-1})$, $m\equiv1\pmod4$, weight $m$'
+    params: [m]
+    where: m >= 5 and m < 1000 and m % 4 == 1
+    target: {n: 2*m - 1}
+    source: {a: 2*m - 2, b: m}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '(\mathbf{D}_{@{m}})_{-@{m}}\mathbin{.}\W', plain: 'D_@{m}^(-@{m}) . W', extension: {sub: '(\mathbf{D}_{@{m}})_{-@{m}}', quotient: '\W', split: unknown}}
+    statement: >-
+      For $m\equiv1\pmod4$ the $m$-fold contraction is the exact sequence $\mathbb{Z}/2\to\W\to\pi_{2m-2,m}(\operatorname{Spin}_{2m-1})\to\W\to0$, with $\mathbb{Z}/2=\GWsh^{-m}_0$, so $(\mathbf{D}_m)_{-m}$ is $\W$ modulo the image of $\mathbb{Z}/2$. Over algebraically closed fields the first map is $0$ by topological realization, says the source.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 and its proof (v1, pp. 25–26)', note: 'π_(m−2)(SO(2m−1)) between GW^0_(m−1) and the first sheaf of the Stiefel variety'}
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1): K^MW_m/2 for m even, I^m for m odd'}
+      - {ref: AsokFasel2014Duke, locator: '§4.1, after Definition 4.1 (v5, p. 11)', note: 'GW^j_(−i) = W^(i+j) for i > 0'}
+      - {ref: Wendt2018WittCancellation, locator: 'Remark A.2 (v1, pp. 24–25)', note: 'GW^i_0 of a field for i modulo 4, and the negative groups as Witt groups'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page images of arXiv 1810.04228v1, pp. 25–26, and in the text layer, pp. 15–16. The source states it for the split $\operatorname{SO}(2m-1)$; our steps: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is an isomorphism on $\pi_i$ for $i\geq2$, and contraction is exact.
+    added: '2026-12-25'
+  - id: mspin_first_unstable_witt_mod_2
+    atlas: motivic_spin
+    title: '$\pi_{m-2}(\operatorname{Spin}_{2m-1})$, $m\equiv2\pmod4$, in high weight'
+    params: [m, b]
+    where: m >= 6 and m < 1000 and m % 4 == 2 and b >= m + 1
+    target: {n: 2*m - 1}
+    source: {a: m - 2 + b, b: b}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\W/2', plain: 'W/2'}
+    statement: >-
+      For $m\equiv2\pmod4$ and $b\geq m+1$ the outer sheaves $\W^{-m}=\W^2$ and $\W^{1-m}=\W^3$ are $0$, so the $b$-fold contraction of $\pi_{m-2}(\operatorname{Spin}_{2m-1})$ is $(\KMW_m/2)_{-b}=\W/2$.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 and its proof (v1, pp. 25–26)', note: 'π_(m−2)(SO(2m−1)) between GW^0_(m−1) and the first sheaf of the Stiefel variety'}
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1): K^MW_m/2 for m even, I^m for m odd'}
+      - {ref: AsokFasel2014Duke, locator: '§4.1, after Definition 4.1 (v5, p. 11)', note: 'GW^j_(−i) = W^(i+j) for i > 0'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page images of arXiv 1810.04228v1, pp. 25–26, and in the text layer, pp. 15–16. The source states it for the split $\operatorname{SO}(2m-1)$; our steps: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is an isomorphism on $\pi_i$ for $i\geq2$, and contraction is exact.
+    added: '2026-12-25'
+  - id: mspin_first_unstable_weight_m_2_mod_4
+    atlas: motivic_spin
+    title: '$\pi_{m-2}(\operatorname{Spin}_{2m-1})$, $m\equiv2\pmod4$, weight $m$'
+    params: [m]
+    where: m >= 6 and m < 1000 and m % 4 == 2
+    target: {n: 2*m - 1}
+    source: {a: 2*m - 2, b: m}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '(\mathbf{D}_{@{m}})_{-@{m}}', plain: 'D_@{m}^(-@{m})'}
+    statement: >-
+      For $m\equiv2\pmod4$ the $m$-fold contraction is $(\mathbf{D}_m)_{-m}=\operatorname{coker}(\mathbb{Z}\to\GW/2)$, with $\mathbb{Z}=\GWsh^{-m}_0$; the quotient $\W^{1-m}=\W^3$ is $0$. Over algebraically closed fields the map is $0$ by topological realization, says the source.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 and its proof (v1, pp. 25–26)', note: 'π_(m−2)(SO(2m−1)) between GW^0_(m−1) and the first sheaf of the Stiefel variety'}
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1): K^MW_m/2 for m even, I^m for m odd'}
+      - {ref: AsokFasel2014Duke, locator: '§4.1, after Definition 4.1 (v5, p. 11)', note: 'GW^j_(−i) = W^(i+j) for i > 0'}
+      - {ref: Wendt2018WittCancellation, locator: 'Remark A.2 (v1, pp. 24–25)', note: 'GW^i_0 of a field for i modulo 4, and the negative groups as Witt groups'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page images of arXiv 1810.04228v1, pp. 25–26, and in the text layer, pp. 15–16. The source states it for the split $\operatorname{SO}(2m-1)$; our steps: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is an isomorphism on $\pi_i$ for $i\geq2$, and contraction is exact.
     added: '2026-12-25'
   - id: c2su_pi1
     atlas: c2_su
@@ -23421,6 +23601,34 @@ tables:
     added: '2026-12-22'
     cells:
       - {target: {n: 2}, source: {i: 25}, value: {latex: '\mathbb{Z}/224\oplus\mathbb{Z}/2', plain: 'Z/224 + Z/2'}}
+  - id: g2_degrees_26_28_integral
+    atlas: exceptional
+    title: '$\pi_{26}(G_2)$ and $\pi_{28}(G_2)$, from the primary parts'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\pi_{26}(G_2)\cong\mathbb{Z}/43680\oplus\mathbb{Z}/6$ and $\pi_{28}(G_2)\cong(\mathbb{Z}/2)^3$: at $2$ by Yang et al., at $3$ by Kachi–Mimura ($(\mathbb{Z}/3)^2$ and $0$), and at the primes $p\geq5$ by our argument, $\mathbb{Z}/455$ and $0$. No source at hand states the integral groups.
+    sketch: >-
+      We use $G_2\to\operatorname{Spin}(7)\to S^7$ at the primes $p\geq5$. In degree $26$: $\pi_{27}(S^7)$ is $0$ there, $\pi_{26}(\operatorname{Spin}(7))$ is $\mathbb{Z}/5005$ (`so_degrees_26_to_29_integral`), $\pi_{26}(S^7)$ is $\mathbb{Z}/11$ and $\pi_{25}(G_2)$ is $\mathbb{Z}/7$, so the map to $S^7$ is onto and its kernel is $\mathbb{Z}/455$. In degree $28$: $\pi_{29}(S^7)$ and $\pi_{28}(\operatorname{Spin}(7))$ have no $p$-torsion.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Proposition 11.2.4 (v4, p. 136), Proposition 13.3.11 (p. 184)', note: 'the 2-primary components (`yang_2026_g2`)'}
+      - {ref: KachiMimura1999, locator: 'Theorem 1, the table (pp. 47–48)', note: 'the 3-primary components (`kachi_mimura_1999_three_primary`)'}
+      - {ref: Mimura1967, locator: '§3, the sequence on p. 143; §9 (p. 172)', note: 'the bundle G₂ → Spin(7) → S⁷'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        No new reading: the 2-primary components and the sphere groups are the atlas's cells, read earlier. The $3$-component of $\pi_{26}(G_2)$ has the order the same sequence gives. The argument is ours.
+    added: '2026-12-25'
+    cells:
+      - {target: {n: 2}, source: {i: 26}, value: {latex: '\mathbb{Z}/43680\oplus\mathbb{Z}/6', plain: 'Z/43680 + Z/6'}}
+      - {target: {n: 2}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
   - id: f4_degree_23
     atlas: exceptional
     title: '$\pi_{23}(F_4)$, from Mimura and the extension for $G_2$'
@@ -24190,7 +24398,7 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      **2-primary components, not the integral groups:** $\pi_{26}(\operatorname{SO}(n))$ for $3\leq n\leq27$; for $n\geq28$ the group is $0$ (the stable group $\pi_{26}(\operatorname{SO})=0$ has no 2-primary part). The paper localizes at 2. The groups are finite. The odd components are not in the paper (its odd-primary sections stop at degree 25) and stay open here.
+      **2-primary components, not the integral groups:** $\pi_{26}(\operatorname{SO}(n))$ for $3\leq n\leq27$; for $n\geq28$ the group is $0$ (the stable group $\pi_{26}(\operatorname{SO})=0$ has no 2-primary part). The paper localizes at 2. The groups are finite. The odd components are not in the paper (its odd-primary sections stop at degree 25); the integral groups we conclude are in the table `so_degrees_26_to_29_integral`.
     techniques: []
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 11.1.1 (v4, pp. 133–134)', note: 'with generators and relations; the groups are written π_26(SO(m))'}
@@ -24854,7 +25062,7 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      **2-primary components, not the integral groups:** $\pi_{27}(\operatorname{SO}(n))$ for $3\leq n\leq27$ with the free summands $\mathbb{Z}_2$ for $n\geq15$ (the rank is 1 from $n=15$ on; $n=28$, where it is 2, lies outside the window; $\pi_{27}(\operatorname{SO}(n))$ for $n\geq29$ is $\mathbb{Z}$). The paper localizes at 2: its $\mathbb{Z}_{(2)}$ is written $\mathbb{Z}_2$ here. The odd components are not in the paper (its odd-primary sections stop at degree 25) and stay open here.
+      **2-primary components, not the integral groups:** $\pi_{27}(\operatorname{SO}(n))$ for $3\leq n\leq27$ with the free summands $\mathbb{Z}_2$ for $n\geq15$ (the rank is 1 from $n=15$ on; $n=28$, where it is 2, lies outside the window; $\pi_{27}(\operatorname{SO}(n))$ for $n\geq29$ is $\mathbb{Z}$). The paper localizes at 2: its $\mathbb{Z}_{(2)}$ is written $\mathbb{Z}_2$ here. The odd components are not in the paper (its odd-primary sections stop at degree 25); the integral groups we conclude are in the table `so_degrees_26_to_29_integral`.
     techniques: []
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 12.1.1 (v4, pp. 162–163)', note: 'with generators and relations; the groups are written π_27(SO(m))'}
@@ -24900,7 +25108,7 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      **2-primary components, not the integral groups:** $\pi_{28}(\operatorname{SO}(n))$ for $3\leq n\leq27$ except $n=11$, where the paper leaves two groups, $(\mathbb{Z}/2)^5$ or $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/4$ (open entry `yang_2026_so_28_n11`); $\pi_{28}(\operatorname{SO}(12))$ is given there without generators (as $(\mathbb{Z}/2)^6$). For $n\geq30$ the group is $0$. The paper localizes at 2: its $\mathbb{Z}_{(2)}$ is written $\mathbb{Z}_2$ here. The odd components are not in the paper (its odd-primary sections stop at degree 25) and stay open here.
+      **2-primary components, not the integral groups:** $\pi_{28}(\operatorname{SO}(n))$ for $3\leq n\leq27$ except $n=11$, where the paper leaves two groups, $(\mathbb{Z}/2)^5$ or $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/4$ (open entry `yang_2026_so_28_n11`); $\pi_{28}(\operatorname{SO}(12))$ is given there without generators (as $(\mathbb{Z}/2)^6$). For $n\geq30$ the group is $0$. The paper localizes at 2: its $\mathbb{Z}_{(2)}$ is written $\mathbb{Z}_2$ here. The odd components are not in the paper (its odd-primary sections stop at degree 25); the integral groups we conclude are in the table `so_degrees_26_to_29_integral`.
     techniques: []
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 13.1.1 (v4, pp. 172–173)', note: 'with generators and relations; the groups are written π_28(SO(m))'}
@@ -25059,6 +25267,32 @@ tables:
       - {target: {n: 4}, source: {i: 34}, value: {latex: '(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{5}', plain: '(Z/8)^2 + (Z/2)^5'}}
       - {target: {n: 4}, source: {i: 35}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + Z/4 + (Z/2)^3'}}
       - {target: {n: 4}, source: {i: 36}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/8 + Z/4 + (Z/2)^6'}}
+  - id: su4_degree_28_integral
+    atlas: classical_su
+    title: '$\pi_{28}(\operatorname{SU}(4))$, from its primary parts'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\pi_{28}(\operatorname{SU}(4))$: the odd component is that of $\pi_{28}(S^5)$, $\mathbb{Z}/4095\oplus\mathbb{Z}/3$. No source at hand states the integral group. For $\operatorname{SU}(3)$ the exact sequences give the order $4095$ of the odd component, but not whether its $3$-part is cyclic.
+    sketch: >-
+      In $\operatorname{Sp}(2)\to\operatorname{SU}(4)\to S^5$ the groups $\pi_{28}(\operatorname{Sp}(2))$ and $\pi_{27}(\operatorname{Sp}(2))$ have no odd torsion (`sp2_degree_28_integral`), so $\pi_{28}(\operatorname{SU}(4))\to\pi_{28}(S^5)$ is an isomorphism at odd primes.
+    techniques: []
+    citations:
+      - {ref: Oda1978, locator: 'the table (p. 77); Theorems 4.1, 5.1 and 6.1 (pp. 82–88)', note: 'the 2-primary component (`oda_1978_su`)'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)', note: 'the homotopy sequences of the bundles over spheres'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        No new reading: the 2-primary components and the sphere groups are the atlas's cells, read earlier. The orders were derived twice, by hand and by a search over all orders that fit the exact sequences of $\operatorname{Sp}(m)$, $m\leq7$, at the primes $3$ to $13$; both give the same single solution. The argument is ours.
+    added: '2026-12-25'
+    cells:
+      - {target: {n: 4}, source: {i: 28}, value: {latex: '\mathbb{Z}/32760\oplus\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/32760 + Z/12 + (Z/2)^2'}}
   - id: oda_1978_sp
     atlas: classical_sp
     title: '2-primary components of $\pi_i(\operatorname{Sp}(2))$, $24\leq i\leq36$ (Oda 1978)'
@@ -25093,6 +25327,32 @@ tables:
       - {target: {n: 2}, source: {i: 34}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/4 + Z/2'}}
       - {target: {n: 2}, source: {i: 35}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
       - {target: {n: 2}, source: {i: 36}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/4 + (Z/2)^5'}}
+  - id: sp2_degree_28_integral
+    atlas: classical_sp
+    title: '$\pi_{28}(\operatorname{Sp}(2))$, from its primary parts'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\pi_{28}(\operatorname{Sp}(2))$ has no odd torsion, so it is its 2-primary component $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$. No source at hand states the integral group.
+    sketch: >-
+      In $S^3\to\operatorname{Sp}(2)\to S^7$, at odd primes, $\pi_{28}(S^3)=0$, $\pi_{28}(S^7)=\mathbb{Z}/3$, $\pi_{27}(S^3)=\mathbb{Z}/3$ and $\pi_{27}(\operatorname{Sp}(2))=0$. So $\pi_{28}(S^7)\to\pi_{27}(S^3)$ is onto, hence an isomorphism, and $\pi_{28}(\operatorname{Sp}(2))=0$.
+    techniques: []
+    citations:
+      - {ref: Oda1978, locator: 'the table (p. 77); Theorems 4.1, 5.1 and 6.1 (pp. 82–88)', note: 'the 2-primary component (`oda_1978_sp`)'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)', note: 'the homotopy sequences of the bundles over spheres'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        No new reading: the 2-primary components and the sphere groups are the atlas's cells, read earlier. The orders were derived twice, by hand and by a search over all orders that fit the exact sequences of $\operatorname{Sp}(m)$, $m\leq7$, at the primes $3$ to $13$; both give the same single solution. The argument is ours.
+    added: '2026-12-25'
+    cells:
+      - {target: {n: 2}, source: {i: 28}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
   - id: yang_2026_so_29
     atlas: classical_so
     title: '2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026)'
@@ -25124,6 +25384,107 @@ tables:
       - {target: {n: 18}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
       - {target: {n: 19}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/4 + (Z/2)^2'}}
       - {target: {n: 20}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
+      - {target: {n: 21}, source: {i: 29}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/2', plain: '(Z/4)^2 + Z/2'}}
+      - {target: {n: 22}, source: {i: 29}, value: {latex: '(\mathbb{Z}/4)^{2}', plain: '(Z/4)^2'}}
+      - {target: {n: 23}, source: {i: 29}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 24}, source: {i: 29}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 25}, source: {i: 29}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 26}, source: {i: 29}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 27}, source: {i: 29}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+  - id: so_degrees_26_to_29_integral
+    atlas: classical_so
+    title: '$\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\pi_{26}$, $\pi_{27}$ and $\pi_{28}$ of $\operatorname{SO}(n)$ for $7\leq n\leq27$, except $\pi_{28}(\operatorname{SO}(11))$, and $\pi_{29}$ for $15\leq n\leq27$. The 2-primary components are those of Yang et al.; the odd ones are our argument, from the sphere groups and exact sequences. No source at hand states these integral groups.
+    sketch: >-
+      At odd primes $\pi_i(\operatorname{SO}(2m+1))\cong\pi_i(\operatorname{Sp}(m))$ and $\pi_i(\operatorname{SO}(2m+2))\cong\pi_i(\operatorname{SO}(2m+1))\oplus\pi_i(S^{2m+1})$. For $m\geq7$ the group $\pi_i(\operatorname{Sp}(m))$ is stable, without odd torsion. Below that we go down along $\operatorname{Sp}(m-1)\to\operatorname{Sp}(m)\to S^{4m-1}$ from $\pi_{26}(\operatorname{Sp}(6))=\mathbb{Z}/13!$, all groups at odd primes. $\pi_{27}(S^{4m-1})=0$ for $m=4,5,6$, so each $\pi_{26}(\operatorname{Sp}(m-1))$ is a subgroup of the next and cyclic; the known groups in degree $25$ fix the index: $3$ in $\operatorname{Sp}(6)$, $5$ in $\operatorname{Sp}(5)$, $9$ in $\operatorname{Sp}(4)$. The orders are $2027025$, $405405$ and $45045$ for $m=5,4,3$. In degrees $27$ and $28$ everything vanishes except $\pi_{28}(\operatorname{Sp}(4))\cong\pi_{28}(S^{15})=\mathbb{Z}/3$. In degree $29$ the $3$-components for $m\leq6$ stay open.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 11.1.1 (v4, pp. 133–134), Theorem 12.1.1 (pp. 162–163), Theorem 13.1.1 (pp. 172–173), Theorem 14.1.1 (pp. 197–198)', note: 'the 2-primary components'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(7.25), (7.26) (v4, p. 65)', note: 'the odd-primary comparison with Sp(m) and spheres, after Harris 1961'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)', note: 'the homotopy sequences of the bundles over spheres'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        No new reading: the 2-primary components and the sphere groups are the atlas's cells, read earlier. The orders were derived twice, by hand and by a search over all orders that fit the exact sequences of $\operatorname{Sp}(m)$, $m\leq7$, at the primes $3$ to $13$; both give the same single solution. The argument is ours.
+    added: '2026-12-25'
+    cells:
+      - {target: {n: 7}, source: {i: 26}, value: {latex: '\mathbb{Z}/1441440\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/1441440 + Z/8 + (Z/2)^2'}}
+      - {target: {n: 8}, source: {i: 26}, value: {latex: '\mathbb{Z}/1441440\oplus\mathbb{Z}/264\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/1441440 + Z/264 + Z/8 + (Z/2)^3'}}
+      - {target: {n: 9}, source: {i: 26}, value: {latex: '\mathbb{Z}/12972960\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/12972960 + Z/8 + (Z/2)^2'}}
+      - {target: {n: 10}, source: {i: 26}, value: {latex: '\mathbb{Z}/25945920\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/25945920 + Z/8 + Z/4 + Z/2'}}
+      - {target: {n: 11}, source: {i: 26}, value: {latex: '\mathbb{Z}/129729600\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/129729600 + Z/8 + (Z/2)^2'}}
+      - {target: {n: 12}, source: {i: 26}, value: {latex: '\mathbb{Z}/259459200\oplus\mathbb{Z}/240\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/259459200 + Z/240 + Z/4 + (Z/2)^3'}}
+      - {target: {n: 13}, source: {i: 26}, value: {latex: '\mathbb{Z}/778377600\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/778377600 + Z/8 + (Z/2)^2'}}
+      - {target: {n: 14}, source: {i: 26}, value: {latex: '\mathbb{Z}/1556755200\oplus\mathbb{Z}/24', plain: 'Z/1556755200 + Z/24'}}
+      - {target: {n: 15}, source: {i: 26}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 16}, source: {i: 26}, value: {latex: '\mathbb{Z}/504\oplus\mathbb{Z}/8', plain: 'Z/504 + Z/8'}}
+      - {target: {n: 17}, source: {i: 26}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 18}, source: {i: 26}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 19}, source: {i: 26}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 20}, source: {i: 26}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/4', plain: 'Z/240 + Z/4'}}
+      - {target: {n: 21}, source: {i: 26}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 22}, source: {i: 26}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 23}, source: {i: 26}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 24}, source: {i: 26}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8', plain: 'Z/24 + Z/8'}}
+      - {target: {n: 25}, source: {i: 26}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 26}, source: {i: 26}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 27}, source: {i: 26}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 27}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {n: 8}, source: {i: 27}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/8 + Z/2'}}
+      - {target: {n: 9}, source: {i: 27}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {n: 10}, source: {i: 27}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8', plain: 'Z/24 + Z/8'}}
+      - {target: {n: 11}, source: {i: 27}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {n: 12}, source: {i: 27}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/4 + (Z/2)^2'}}
+      - {target: {n: 13}, source: {i: 27}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {n: 14}, source: {i: 27}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {n: 15}, source: {i: 27}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 16}, source: {i: 27}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 17}, source: {i: 27}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 18}, source: {i: 27}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/3', plain: 'Z + Z/3'}}
+      - {target: {n: 19}, source: {i: 27}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
+      - {target: {n: 20}, source: {i: 27}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{4}', plain: 'Z + (Z/2)^4'}}
+      - {target: {n: 21}, source: {i: 27}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
+      - {target: {n: 22}, source: {i: 27}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/4', plain: 'Z + Z/4'}}
+      - {target: {n: 23}, source: {i: 27}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 24}, source: {i: 27}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 25}, source: {i: 27}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 26}, source: {i: 27}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 27}, source: {i: 27}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 8}, source: {i: 28}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/6 + (Z/2)^6'}}
+      - {target: {n: 9}, source: {i: 28}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/6 + (Z/2)^3'}}
+      - {target: {n: 10}, source: {i: 28}, value: {latex: '\mathbb{Z}/264\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/264 + Z/6 + (Z/2)^2'}}
+      - {target: {n: 12}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 13}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 14}, source: {i: 28}, value: {latex: '\mathbb{Z}/480', plain: 'Z/480'}}
+      - {target: {n: 15}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 16}, source: {i: 28}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 17}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 18}, source: {i: 28}, value: {latex: '\mathbb{Z}/504', plain: 'Z/504'}}
+      - {target: {n: 19}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 20}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 21}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 22}, source: {i: 28}, value: {latex: '\mathbb{Z}/240', plain: 'Z/240'}}
+      - {target: {n: 23}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 24}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 25}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 26}, source: {i: 28}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}
+      - {target: {n: 27}, source: {i: 28}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 15}, source: {i: 29}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 16}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
+      - {target: {n: 17}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {n: 18}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {n: 19}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/4 + (Z/2)^2'}}
+      - {target: {n: 20}, source: {i: 29}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/12 + (Z/2)^3'}}
       - {target: {n: 21}, source: {i: 29}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/2', plain: '(Z/4)^2 + Z/2'}}
       - {target: {n: 22}, source: {i: 29}, value: {latex: '(\mathbb{Z}/4)^{2}', plain: '(Z/4)^2'}}
       - {target: {n: 23}, source: {i: 29}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
@@ -27389,6 +27750,50 @@ element_tables:
       - {name: '\alpha_5(20)', target: {n: 20}, source: {i: 39}, order: 3, basis: true, suspends_to: '\alpha_5(21)'}
       - {name: '[\iota_{20},\iota_{20}]', target: {n: 20}, source: {i: 39}, order: infinite, basis: true, suspends_to: '0'}
       - {name: '\alpha_5(21)', target: {n: 21}, source: {i: 40}, order: 3, basis: true}
+real_forms:
+  - id: exceptional_real_forms
+    title: The non-compact real forms of $G_2$, $F_4$, $E_6$, $E_7$ and $E_8$
+    status: proved
+    statement: >-
+      Each of the 12 groups is homeomorphic to $K\times\mathbb{R}^d$ with $K$ a maximal compact subgroup, so it has the homotopy groups of $K$. The groups are the real points of the simply
+      connected complex groups. The number in the name is $d-\dim K$.
+    citations:
+      - {ref: Yokota2009, locator: 'Theorems 1.13.1, 2.14.1, 3.15.1, 4.15.1 and 5.13.1 (v1)', role: transcribed_from, note: '$K$ and $d$'}
+      - {ref: AdamsTaibi2016, locator: '§10.2, table of the simply connected exceptional groups (v2, p. 31)', role: confirmation, note: 'the list of the forms, the type of $K$, the real rank, and which form is split'}
+      - {ref: MimuraToda1991, locator: 'Ch. V, Remarks 7.18 and 7.19 (p. 304)', role: confirmation, note: '$K$ with its finite quotient, where it has maximal rank'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: 'The five theorems, the table of Adams and Taïbi and the two remarks of Mimura and Toda read, partly on page images; the proofs were not checked. The three sources agree, but for two misprints in the third. The dimensions add up in every row (E105). That Yokota''s groups are the real points of the simply connected complex groups is his description of them as fixed points'}
+    added: '2026-12-25'
+    forms:
+      - {name: 'G_{2(2)}', compact: {atlas: exceptional, n: 2}, subgroup: '(\operatorname{Sp}(1)\times\operatorname{Sp}(1))/\mathbb{Z}_2', factors: [{atlas: classical_sp, n: 1}, {atlas: classical_sp, n: 1}], quotient: 2, euclidean: 8, index: 2, real_rank: 2, split: true, locator: 'Theorem 1.13.1 (p. 23)'}
+      - {name: 'F_{4(4)}', compact: {atlas: exceptional, n: 4}, subgroup: '(\operatorname{Sp}(1)\times\operatorname{Sp}(3))/\mathbb{Z}_2', factors: [{atlas: classical_sp, n: 1}, {atlas: classical_sp, n: 3}], quotient: 2, euclidean: 28, index: 4, real_rank: 4, split: true, locator: 'Theorem 2.14.1 (p. 67)'}
+      - {name: 'F_{4(-20)}', compact: {atlas: exceptional, n: 4}, subgroup: '\operatorname{Spin}(9)', factors: [{atlas: classical_so, n: 9}], euclidean: 16, index: -20, real_rank: 1, locator: 'Theorem 2.14.1 (p. 67)'}
+      - {name: 'E_{6(6)}', compact: {atlas: exceptional, n: 6}, subgroup: '\operatorname{Sp}(4)/\mathbb{Z}_2', factors: [{atlas: classical_sp, n: 4}], quotient: 2, euclidean: 42, index: 6, real_rank: 6, split: true, locator: 'Theorem 3.15.1 (p. 105)'}
+      - {name: 'E_{6(2)}', compact: {atlas: exceptional, n: 6}, subgroup: '(\operatorname{Sp}(1)\times\operatorname{SU}(6))/\mathbb{Z}_2', factors: [{atlas: classical_sp, n: 1}, {atlas: classical_su, n: 6}], quotient: 2, euclidean: 40, index: 2, real_rank: 4, locator: 'Theorem 3.15.1 (p. 105)'}
+      - {name: 'E_{6(-14)}', compact: {atlas: exceptional, n: 6}, subgroup: '(\operatorname{U}(1)\times\operatorname{Spin}(10))/\mathbb{Z}_4', factors: [{atlas: classical_so, n: 10}], circles: 1, quotient: 4, euclidean: 32, index: -14, real_rank: 2, locator: 'Theorem 3.15.1 (p. 105)'}
+      - {name: 'E_{6(-26)}', compact: {atlas: exceptional, n: 6}, subgroup: 'F_4', factors: [{atlas: exceptional, n: 4}], euclidean: 26, index: -26, real_rank: 2, locator: 'Theorem 3.15.1 (p. 105)'}
+      - {name: 'E_{7(7)}', compact: {atlas: exceptional, n: 7}, subgroup: '\operatorname{SU}(8)/\mathbb{Z}_2', factors: [{atlas: classical_su, n: 8}], quotient: 2, euclidean: 70, index: 7, real_rank: 7, split: true, locator: 'Theorem 4.15.1 (p. 156)'}
+      - {name: 'E_{7(-5)}', compact: {atlas: exceptional, n: 7}, subgroup: '(\operatorname{SU}(2)\times\operatorname{Spin}(12))/\mathbb{Z}_2', factors: [{atlas: classical_su, n: 2}, {atlas: classical_so, n: 12}], quotient: 2, euclidean: 64, index: -5, real_rank: 4, locator: 'Theorem 4.15.1 (p. 156)'}
+      - {name: 'E_{7(-25)}', compact: {atlas: exceptional, n: 7}, subgroup: '(\operatorname{U}(1)\times E_6)/\mathbb{Z}_3', factors: [{atlas: exceptional, n: 6}], circles: 1, quotient: 3, euclidean: 54, index: -25, real_rank: 3, locator: 'Theorem 4.15.1 (p. 156)'}
+      - {name: 'E_{8(8)}', compact: {atlas: exceptional, n: 8}, subgroup: '\operatorname{Spin}(16)/\mathbb{Z}_2', factors: [{atlas: classical_so, n: 16}], quotient: 2, euclidean: 128, index: 8, real_rank: 8, split: true, locator: 'Theorem 5.13.1 (p. 199)'}
+      - {name: 'E_{8(-24)}', compact: {atlas: exceptional, n: 8}, subgroup: '(\operatorname{SU}(2)\times E_7)/\mathbb{Z}_2', factors: [{atlas: classical_su, n: 2}, {atlas: exceptional, n: 7}], quotient: 2, euclidean: 112, index: -24, real_rank: 4, locator: 'Theorem 5.13.1 (p. 199)'}
+  - id: classical_real_forms
+    title: The non-compact real forms of the classical groups
+    status: proved
+    statement: >-
+      The families of non-compact real forms of $\operatorname{SL}_n$, $\operatorname{SO}_n$ and $\operatorname{Sp}_{2n}$ over $\mathbb{C}$, with a maximal compact subgroup $K$ of each.
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. I, Theorem 4.11 and Corollary 4.12 (pp. 34–35); Ch. III §6, list of the classical symmetric spaces (p. 147)', role: transcribed_from, note: 'the polar decompositions of the linear and symplectic groups; the involutions of the compact groups with their fixed points'}
+      - {ref: AdamsTaibi2016, locator: 'Corollary 3.15 and the text after Definition 4.1 (v2, p. 11); §10.1 (p. 30)', role: confirmation, note: 'real forms correspond to involutions, with the Cartan decomposition; the names of the groups'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: 'Read on page images. For SL_m(H), SU(p,q), SO(p,q), SO*(2n) and Sp(p,q) the source has the involution of the compact group; that K is its fixed points is Cartan''s correspondence as Adams and Taïbi state it, and matching the involution with the name of the group is our step. In (DIII) the source prints Sp(n) for U(n), entered as a correction'}
+    added: '2026-12-25'
+    forms:
+      - {name: '\operatorname{SL}_n(\mathbb{R})', compact: {atlas: classical_su, n: n}, subgroup: '\operatorname{SO}(n)', factors: [{atlas: classical_so, n: n}], split: true, locator: 'Corollary 4.12 (1) (p. 35)'}
+      - {name: '\operatorname{SL}_m(\mathbb{H})', compact: {atlas: classical_su, n: '2m'}, subgroup: '\operatorname{Sp}(m)', factors: [{atlas: classical_sp, n: m}], locator: 'Theorem 4.11 (p. 34); (AII) (p. 147)', note: 'the kernel of $\operatorname{GL}_m(\mathbb{H})\to\mathbb{R}_{>0}$'}
+      - {name: '\operatorname{SU}(p,q)', compact: {atlas: classical_su, n: p+q}, subgroup: 'S(\operatorname{U}(p)\times\operatorname{U}(q))', factors: [{atlas: classical_su, n: p}, {atlas: classical_su, n: q}], circles: 1, locator: '(AIII) (p. 147)'}
+      - {name: '\operatorname{SO}(p,q)', compact: {atlas: classical_so, n: p+q}, subgroup: 'S(\operatorname{O}(p)\times\operatorname{O}(q))', factors: [{atlas: classical_so, n: p}, {atlas: classical_so, n: q}], locator: '(BDI), (BDII) (p. 147)', note: 'two components for $p,q\geq1$; split for $|p-q|\leq1$'}
+      - {name: '\operatorname{SO}^*(2n)', compact: {atlas: classical_so, n: 2n}, subgroup: '\operatorname{U}(n)', factors: [{atlas: classical_su, n: n}], circles: 1, locator: '(DIII) (p. 147), with the correction'}
+      - {name: '\operatorname{Sp}_{2n}(\mathbb{R})', compact: {atlas: classical_sp, n: n}, subgroup: '\operatorname{U}(n)', factors: [{atlas: classical_su, n: n}], circles: 1, split: true, locator: 'Corollary 4.12 (2) (p. 35); (CI) (p. 147)'}
+      - {name: '\operatorname{Sp}(p,q)', compact: {atlas: classical_sp, n: p+q}, subgroup: '\operatorname{Sp}(p)\times\operatorname{Sp}(q)', factors: [{atlas: classical_sp, n: p}, {atlas: classical_sp, n: q}], locator: '(CII) (p. 147)'}
 relations:
   - id: stable_product_eta_times_eta_2
     atlas: classical_stable
@@ -38585,6 +38990,54 @@ errata:
       date: '2026-12-24'
       note: Read in arXiv v3, in the text layer; the published version was not compared. The exact sequence is our step.
     added: '2026-12-24'
+  - id: mimura_toda_1991_diii
+    kind: misprint
+    title: 'Mimura–Toda 1991, list of the classical symmetric spaces: (DIII) is $\operatorname{SO}(2n)/\operatorname{U}(n)$'
+    statement: >-
+      The list of the irreducible symmetric spaces of classical type gives (DIII) as $\operatorname{SO}(2n)/r(\operatorname{Sp}(n))$ with the involution $A\mapsto J_nAJ_n^{-1}$. The real matrices that commute
+      with $J_n$ are the complex ones, so the fixed points are $r(\operatorname{U}(n))$, of dimension $n^2$. The group $\operatorname{Sp}(n)$ has dimension $n(2n+1)$, more than
+      $\operatorname{SO}(2n)$ itself.
+    correction:
+      ref: MimuraToda1991
+      place: Ch. III §6, (DIII) (p. 147)
+      printed: $\operatorname{SO}(2n)/r(\operatorname{Sp}(n))$
+      correct: $\operatorname{SO}(2n)/r(\operatorname{U}(n))$
+    sources:
+      - {ref: MimuraToda1991, locator: 'Ch. III §6, (DIII) (p. 147)', says: '$\operatorname{SO}(2n)/r(\operatorname{Sp}(n))$, $\sigma(A)=J_nAJ_n^{-1}$'}
+    resolution:
+      state: resolved
+      text: Settled by the involution that the list itself gives.
+      by:
+        - {ref: MimuraToda1991, locator: 'Ch. III §6, (DIII) (p. 147)'}
+      basis: source
+    atlas_choice: The [table of real forms](/real-forms/) has $K=\operatorname{U}(n)$ for $\operatorname{SO}^*(2n)$.
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: Read on the page image. The fixed points and the dimensions are our step.}
+    added: '2026-12-25'
+  - id: mimura_toda_1991_exceptional_subgroups
+    kind: misprint
+    title: 'Mimura–Toda 1991, Remarks 7.18 and 7.19: a circle in (EVII), and a quotient by $\mathbb{Z}/2$ in $E_6$'
+    statement: >-
+      Remark 7.18 gives (EVII) as $E_7/(E_6\times A_1)$. The factor is a circle: $E_6\times A_1$ would have rank $7$ and dimension $81$, while Remark 7.19 lists $(E_6\times T)/\mathbb{Z}_3$ as
+      the subgroup of $E_7$. Remark 7.19 prints $(\operatorname{SU}(2)\times\operatorname{SU}(6))\subset E_6$ without a quotient. The subgroup is
+      $(\operatorname{SU}(2)\times\operatorname{SU}(6))/\mathbb{Z}_2$.
+    correction:
+      ref: MimuraToda1991
+      place: Ch. V, Remarks 7.18 and 7.19 (p. 304)
+      printed: $E_7/(E_6\times A_1)$; $(\operatorname{SU}(2)\times\operatorname{SU}(6))\subset E_6$
+      correct: $E_7/(E_6\times T)$; $(\operatorname{SU}(2)\times\operatorname{SU}(6))/\mathbb{Z}_2\subset E_6$
+    sources:
+      - {ref: MimuraToda1991, locator: 'Ch. V, Remarks 7.18 and 7.19 (p. 304)', says: '(EVII) with $E_6\times A_1$, then $(E_6\times T)/\mathbb{Z}_3\subset E_7$; $(\operatorname{SU}(2)\times\operatorname{SU}(6))\subset E_6$'}
+      - {ref: Yokota2009, locator: 'Theorems 3.15.1 (v1, p. 105) and 4.15.1 (p. 156)', says: '$(\operatorname{Sp}(1)\times\operatorname{SU}(6))/\mathbb{Z}_2$ in $E_{6(2)}$ and $(\operatorname{U}(1)\times E_6)/\mathbb{Z}_3$ in $E_{7(-25)}$'}
+      - {ref: AdamsTaibi2016, locator: '§10.2 (v2, p. 31)', says: 'types $A_5A_1$ in $E_6$ and $E_6T$ in $E_7$'}
+    resolution:
+      state: resolved
+      text: Settled by Yokota's theorems, and for (EVII) by the next remark of the book itself.
+      by:
+        - {ref: Yokota2009, locator: 'Theorems 3.15.1 (v1, p. 105) and 4.15.1 (p. 156)'}
+      basis: source
+    atlas_choice: The [table of real forms](/real-forms/) follows Yokota.
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: Read on the page image of the book and in the text layer and on the page image of the arXiv versions.}
+    added: '2026-12-25'
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization

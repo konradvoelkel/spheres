@@ -19,6 +19,7 @@
 import "./site/pages/atlases.mjs";
 import "./site/pages/items.mjs";
 import "./site/pages/groups.mjs";
+import "./site/pages/real-forms.mjs";
 import "./site/pages/home.mjs";
 import "./site/pages/maps.mjs";
 import "./site/pages/ext.mjs";
