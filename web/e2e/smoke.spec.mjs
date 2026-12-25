@@ -224,7 +224,7 @@ test("the drawer of stem 19 explains 264, and links the note's page", async ({ p
   expect(w.errors).toEqual([]);
 });
 
-test("a stem says why: its notes and essays; the seven essays, also on a phone", async ({ page, baseURL }) => {
+test("a stem says why: its notes and essays; the essays, also on a phone", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/classical-stable/stem/3/");
   const why = page.locator("#why + ul.why");
@@ -236,7 +236,7 @@ test("a stem says why: its notes and essays; the seven essays, also on a phone",
   await expect(page.locator('ul.why a[href="/notes/kervaire_invariant_one/"]')).toBeVisible();
   await page.goto("/notes/");
   const essays = await page.locator("#essays ~ ul a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-  expect(essays.length).toBe(7);
+  expect(essays.length).toBe(25);
   // the history links the table of all works; both fill in their counts
   await page.goto("/notes/history/");
   // its author, and a citation that leads to its line in the list of references

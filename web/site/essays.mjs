@@ -47,7 +47,12 @@ export const ESSAYS = [
     description:
       "How Kervaire and Milnor count exotic spheres with the stable stems: the 28 smooth 7-spheres, the cokernel of J and " +
       "the Kervaire invariant.",
-    notes: ["exotic_spheres_and_zeta", "exotic_spheres_and_coker_j", "kervaire_invariant_one", "arf_invariant_stems_1_2"],
+    notes: [
+      "exotic_spheres_and_zeta",
+      "exotic_spheres_and_coker_j",
+      "kervaire_invariant_one",
+      "arf_invariant_stems_1_2",
+    ],
   },
   {
     slug: "hopf-fibrations",
@@ -154,7 +159,167 @@ export const ESSAYS = [
       "why fields suffice.",
     notes: [],
   },
+  {
+    slug: "eta-is-not-nilpotent",
+    title: "η is not nilpotent",
+    line: "In topology η⁴ = 0. Over every field all powers of the motivic η are nonzero, because 1 has odd rank.",
+    description:
+      "Why no power of the motivic Hopf map η vanishes over any field, what the Witt ring has to do with it, " +
+      "and what is left when η is inverted.",
+    notes: ["beyond_eta_periodic_stems", "beyond_eta_periodic_z_half", "unstable_null_hopf_relations"],
+  },
+  {
+    slug: "from-unstable-to-stable",
+    title: "From unstable to stable",
+    line: "How the groups of a stem settle as the sphere grows, followed in stem 7 from S² to S⁹.",
+    description:
+      "The Freudenthal range, the EHP sequence at 2 and at odd primes, spheres of origin, stem 7 step by step, " +
+      "and the motivic stable range.",
+    notes: ["kahn_priddy_stems_from_rp_infinity"],
+  },
+  {
+    slug: "odd-primes",
+    title: "The odd primes",
+    line: "Where p-torsion begins, the 3-primary stems 1 to 40 read off one page, and for which p the families exist.",
+    description:
+      "Why the first p-torsion is in stem 2p-3, how the 3-primary stable stems to 40 are read off one page, and " +
+      "for which primes α, β and γ survive.",
+    notes: [
+      "serre_odd_primes_even_and_odd_spheres",
+      "odd_torsion_outside_image_of_j",
+      "three_primary_classes_stems_31_80",
+    ],
+  },
+  {
+    slug: "toda-brackets",
+    title: "Toda brackets",
+    line: "What a bracket is, one computed with its indeterminacy, and how brackets name elements and decide extensions.",
+    description:
+      "The Toda bracket ⟨η,2,η⟩ computed in full, with conventions, and how brackets name elements of the " +
+      "stable stems and settle extensions.",
+    notes: ["two_primary_outside_j_21_to_28"],
+  },
+  {
+    slug: "the-chromatic-picture",
+    title: "The chromatic picture",
+    line: "Why torsion in the stems repeats with fixed steps, and what the failed telescope conjecture was about.",
+    description:
+      "Periodic families in the stable stems, heights, the K(1)-local sphere and the image of J, nilpotence, " +
+      "and where the telescope conjecture holds or fails.",
+    notes: ["telescope_conjecture", "nilpotence", "beyond_k2_local_sphere"],
+  },
+  {
+    slug: "kervaire-invariant-one",
+    title: "Kervaire invariant one",
+    line: "One bit on the stable stems, nonzero in just six dimensions; the last one, 126, rests on a preprint.",
+    description:
+      "What the Kervaire invariant is, how the Adams filtration shows it, why it is nonzero only in dimensions " +
+      "2 to 126, and where the case 126 stands.",
+    notes: ["eta_j_family"],
+  },
+  {
+    slug: "the-motivic-sign",
+    title: "The sign in motivic commutativity",
+    line: "Exchanging two factors 𝔾ₘ gives ε = −⟨−1⟩ instead of −1; the rule for all bidegrees, checked on η².",
+    description:
+      "Why swapping two punctured lines gives −⟨−1⟩ and not −1, the commutativity rule for motivic stable " +
+      "stems, and a check on η² over ℂ and ℝ.",
+    notes: [],
+  },
+  {
+    slug: "slices-and-lines",
+    title: "Slices and the first lines",
+    line: "How the slice filtration computes the first motivic stable stems over a general field.",
+    description:
+      "The slices of the motivic sphere are motivic cohomology with Adams–Novikov coefficients. What lines 0, 1 " +
+      "and 2 see of them, and how 24 becomes 12 · 2.",
+    notes: [],
+  },
+  {
+    slug: "vector-bundles",
+    title: "Vector bundles and unstable motivic groups",
+    line: "Splitting a line off an algebraic vector bundle is a question about the first homotopy sheaves of 𝔸ⁿ∖0.",
+    description:
+      "How maps into a motivic space classify vector bundles on smooth affine varieties, and why splitting off " +
+      "a line needs unstable groups of 𝔸ⁿ∖0.",
+    notes: [],
+  },
+  {
+    slug: "bott-periodicity",
+    title: "Bott periodicity, classical and algebraic",
+    line: "The stable ranges of SU, SO and Sp, and the periods (2,1) of KGL and (8,4) of KQ, read off the tables.",
+    description:
+      "Where the homotopy groups of SU(n), SO(n), Sp(n) repeat, where they stop, and how the periods 2 and 8 " +
+      "become the bidegrees (2,1) and (8,4).",
+    notes: [],
+  },
+  {
+    slug: "exceptional-groups",
+    title: "The exceptional groups",
+    line: "Why their homotopy groups begin with long gaps, and how a fibration over S⁶ gives those of G₂.",
+    description:
+      "Homotopy groups of G₂ to E₈: rational degrees, the gaps at the start, π₅ to π₉ of G₂ from its fibration " +
+      "over S⁶, and the split motivic form.",
+    notes: [],
+  },
+  {
+    slug: "c2-and-real-motivic",
+    title: "C₂-equivariant and ℝ-motivic",
+    line: "In low weights the two atlases agree after completion; above that, the equivariant groups have more.",
+    description:
+      "How ℝ-motivic and C₂-equivariant stable stems are related: ρ and τ, the range of the isomorphism, the " +
+      "negative cone, and how values pass.",
+    notes: ["segal_c2_weight_zero_splitting", "beyond_c2_a_torsion_period", "c2_stems_modulo_nilpotents"],
+  },
 ];
+/** The essays in groups, for the list on /notes/; every essay stands in exactly one. */
+export const ESSAY_GROUPS = [
+  [
+    "Reading the atlas",
+    [
+      "what-a-weight-is",
+      "reading-an-ext-chart",
+      "maps-between-the-atlases",
+      "the-base-field",
+      "homotopy-sheaves",
+      "the-motivic-sign",
+    ],
+  ],
+  [
+    "Why the groups look as they do",
+    [
+      "why-24",
+      "why-quadratic-forms",
+      "eta-is-not-nilpotent",
+      "what-tau-is",
+      "c2-and-real-motivic",
+      "slices-and-lines",
+      "from-unstable-to-stable",
+    ],
+  ],
+  [
+    "Classical stems",
+    ["hopf-fibrations", "image-of-j", "toda-brackets", "odd-primes", "exponents", "the-chromatic-picture"],
+  ],
+  [
+    "Groups, bundles and manifolds",
+    ["bott-periodicity", "exceptional-groups", "vector-bundles", "exotic-spheres", "kervaire-invariant-one"],
+  ],
+  ["History", ["history"]],
+].map(([label, slugs]) => [
+  label,
+  slugs.map((slug) => {
+    const e = ESSAYS.find((x) => x.slug === slug);
+    if (!e) throw new Error(`essay group ${label}: there is no essay ${slug}`);
+    return e;
+  }),
+]);
+{
+  const grouped = ESSAY_GROUPS.flatMap(([, es]) => es.map((e) => e.slug));
+  const twice = grouped.filter((x, i) => grouped.indexOf(x) !== i);
+  const none = ESSAYS.map((e) => e.slug).filter((x) => !grouped.includes(x));
+  if (twice.length || none.length) throw new Error(`essay groups: twice ${twice}, in none ${none}`);
+}
 export const essayUrl = (e) => `/notes/${e.slug}/`;
 const ESSAY_OF = {};
 for (const e of ESSAYS)

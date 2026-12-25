@@ -1,0 +1,22 @@
+[
+  {
+    "id": "AsokHoyoisWendt2017",
+    "authors": ["Aravind Asok", "Marc Hoyois", "Matthias Wendt"],
+    "title": "Affine representability results in $\\mathbb{A}^1$-homotopy theory, I: vector bundles",
+    "year": 2017,
+    "venue": "Duke Mathematical Journal",
+    "volume": "166",
+    "pages": "1923–1953",
+    "arxiv": "1506.07093",
+    "doi": "10.1215/00127094-0000014X",
+    "read": "Read as arXiv v3 (30 November 2016): §1 and §5.2. The published version was not compared."
+  },
+  {
+    "id": "AsokFaselLerbet2025",
+    "authors": ["Aravind Asok", "Jean Fasel", "Samuel Lerbet"],
+    "title": "Splitting vector bundles over real algebraic varieties",
+    "year": 2025,
+    "arxiv": "2511.15616",
+    "read": "Read as arXiv v2 (17 October 2026): the introduction. A preprint; the proofs were not read."
+  }
+]
