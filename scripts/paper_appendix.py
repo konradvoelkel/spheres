@@ -79,7 +79,7 @@ def open_statements(paper: Paper) -> Iterator[str]:
             rf"\cite{{{c['ref']}}}" for c in x.get("citations", [])
         )
         body = text(x.get("statement") or x["title"], {}, paper.items)
-        yield rf"\openitem{{{esc(i)}}}{{{x['status']}}}{{{body}}}{{{cites}}}"
+        yield rf"\openitem{{{esc(i)}}}{{{esc(x['status'])}}}{{{body}}}{{{cites}}}"
 
 
 def bibliography(paper: Paper) -> Iterator[str]:

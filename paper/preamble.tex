@@ -46,8 +46,12 @@
 \newtheorem{Input}[Theorem]{Input}
 \theoremstyle{definition}
 \newtheorem{Definition}[Theorem]{Definition}
-\foreach \k in {Theorem,Proposition,Lemma,Corollary,Input,Definition}{%
-  \expandafter\crefname\expandafter{\k}{\k}{\k s}}
+\crefname{Theorem}{Theorem}{Theorems}
+\crefname{Proposition}{Proposition}{Propositions}
+\crefname{Lemma}{Lemma}{Lemmas}
+\crefname{Input}{Input}{Inputs}
+\crefname{Definition}{Definition}{Definitions}
+\crefname{Corollary}{Corollary}{Corollaries}
 
 % A statement. Its kind, its title and the line below it come from the graph.
 \newcommand{\declarenode}[4]{%
