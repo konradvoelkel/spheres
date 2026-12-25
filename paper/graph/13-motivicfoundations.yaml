@@ -1,62 +1,62 @@
 title: Motivic spaces and contractions
 part: Motivic homotopy
-reason: The theorems of Morel that everything in this part quotes, and the calculus of contractions, which turns
-  one computed sheaf into a whole row of values.
+reason: The theorems of Morel that everything in this part quotes, and the calculus of contractions, which 
+  turns one computed sheaf into a whole row of values.
 nodes:
-- label: mot:spaces
-  kind: definition
-  title: Motivic spaces and spheres
-  state: complete
-  origin: background
-- label: mot:contraction
-  kind: definition
-  title: Contraction
-  state: complete
-  origin: background
-- label: mot:kmw
-  kind: definition
-  title: Milnor–Witt K-theory
-  state: complete
-  origin: background
-- label: inp:morel-contraction
-  kind: input
-  title: Homotopy sheaves and contraction
-  state: cited
-  origin: literature
-  sources:
-  - [Morel2012, ms Theorem 5.13; ms Theorem 1.9 and Introduction]
-- label: inp:contraction-kmw
-  kind: input
-  title: Contractions of the K-theory sheaves
-  state: cited
-  origin: literature
-  sources:
-  - [Morel2012, ms Lemma 1.48]
-  - [AsokFasel2014Spheres, 'Theorem 2.2 (v3, p. 7)']
-- label: inp:morel-connectivity
-  kind: input
-  title: Connectivity
-  state: sketch
-  origin: literature
-  sources:
-  - [Morel2012, ms Theorem 5.38]
-- label: inp:morel-sphere
-  kind: input
-  title: The first homotopy sheaf of a sphere
-  state: sketch
-  origin: literature
-  sources:
-  - [Morel2012, 'ms Theorem 5.40, Remarks 5.41 and 5.42']
-- label: mot:exact
-  kind: lemma
-  title: Contraction is exact
-  state: cited
-  origin: literature
-  sources:
-  - [Morel2012, ms Lemma 6.33 and its use]
-- label: mot:constant
-  kind: lemma
-  title: Contraction of a constant sheaf
-  state: complete
-  origin: literature
-  uses: ['mot:contraction']
+  - label: mot:spaces
+    kind: definition
+    title: Motivic spaces and spheres
+    state: complete
+    origin: background
+  - label: mot:contraction
+    kind: definition
+    title: Contraction
+    state: complete
+    origin: background
+  - label: mot:kmw
+    kind: definition
+    title: Milnor–Witt K-theory
+    state: complete
+    origin: background
+  - label: inp:morel-contraction
+    kind: input
+    title: Homotopy sheaves and contraction
+    state: cited
+    origin: literature
+    sources:
+      - [Morel2012, ms Theorem 5.13; ms Theorem 1.9 and Introduction]
+  - label: inp:contraction-kmw
+    kind: input
+    title: Contractions of the K-theory sheaves
+    state: cited
+    origin: literature
+    sources:
+      - [Morel2012, ms Lemma 1.48]
+      - [AsokFasel2014Spheres, 'Theorem 2.2 (v3, p. 7)']
+  - label: inp:morel-connectivity
+    kind: input
+    title: Connectivity
+    state: sketch
+    origin: literature
+    sources:
+      - [Morel2012, ms Theorem 5.38]
+  - label: inp:morel-sphere
+    kind: input
+    title: The first homotopy sheaf of a sphere
+    state: sketch
+    origin: literature
+    sources:
+      - [Morel2012, 'ms Theorem 5.40, Remarks 5.41 and 5.42']
+  - label: mot:exact
+    kind: lemma
+    title: Contraction is exact
+    state: cited
+    origin: literature
+    sources:
+      - [Morel2012, ms Lemma 6.33 and its use]
+  - label: mot:constant
+    kind: lemma
+    title: Contraction of a constant sheaf
+    state: complete
+    origin: literature
+    uses: [mot:contraction]

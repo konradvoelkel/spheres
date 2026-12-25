@@ -3,86 +3,86 @@ part: Spheres
 reason: 'What holds for all stems at once, prime by prime: it needs the general theorems of the last chapter and
   is needed to put integral groups together from primary parts.'
 nodes:
-- label: inp:serre-finite
-  kind: input
-  title: Finiteness of the homotopy groups of spheres
-  state: sketch
-  origin: literature
-  sources:
-  - [Serre1951, 'Ch. V, Proposition 3 (p. 494), Proposition 5 (p. 498), Corollary 2 (p. 498)']
-- label: fin:rational-unstable
-  kind: theorem
-  title: Rational homotopy groups of spheres
-  state: complete
-  origin: literature
-  atlas: [serre_rational_unstable_q, serre_rational_unstable_zero]
-  uses: ['inp:serre-finite']
-- label: fin:rational-stable
-  kind: corollary
-  title: Rational stable stems
-  state: complete
-  origin: literature
-  atlas: [serre_rational_stable_q, serre_rational_stable_zero]
-  uses: ['fin:rational-unstable']
-  lean: [serre_rational_stable_q]
-- label: fin:ehp-odd
-  kind: theorem
-  title: The suspension sequence for odd spheres
-  state: sketch
-  origin: literature
-  atlas: [james_ehp_odd]
-- label: fin:ehp-two
-  kind: theorem
-  title: The suspension sequence at the prime 2
-  state: sketch
-  origin: literature
-  atlas: [james_ehp_2]
-- label: fin:odd-splitting
-  kind: theorem
-  title: Even spheres at odd primes
-  state: complete
-  origin: literature
-  sources:
-  - [Serre1953, 'Ch. IV, Corollaries 1 and 2 to Proposition 5 (p. 282)']
-  uses: ['inp:james', 'sph:whitehead-hopf', 'inp:whitehead']
-- label: fin:first-p-torsion
-  kind: input
-  title: The first torsion at an odd prime
-  state: sketch
-  origin: literature
-  sources:
-  - [Serre1953, 'Ch. IV, Proposition 11 and its Corollary (p. 285)']
-- label: fin:selick
-  kind: theorem
-  title: The exponent of the 3-sphere at odd primes
-  state: sketch
-  origin: literature
-  atlas: [selick_odd_exponent_s3]
-- label: fin:integral-from-parts
-  kind: theorem
-  title: Integral groups from primary parts
-  state: complete
-  origin: atlas
-  atlas: [integral_unstable_stems_23_24, integral_unstable_stems_25_31]
-  uses: ['alg:primary', 'inp:serre-finite', 'fin:odd-splitting']
-- label: inp:bousfield-kan
-  kind: input
-  title: Completion of nilpotent spaces
-  state: cited
-  origin: background
-  sources:
-  - [BousfieldKan1972, 'Ch. VI, 5.1 Proposition and 5.2 Example (p. 183)']
-- label: fin:completion
-  kind: theorem
-  title: Completed spheres
-  state: complete
-  origin: literature
-  atlas: [bousfield_kan_completion]
-  uses: ['inp:bousfield-kan', 'inp:serre-finite']
-- label: fin:etale-circle
-  kind: corollary
-  title: The completed circle
-  state: complete
-  origin: literature
-  atlas: [etale_s1_aspherical]
-  uses: ['fin:completion', 'sph:circle']
+  - label: inp:serre-finite
+    kind: input
+    title: Finiteness of the homotopy groups of spheres
+    state: sketch
+    origin: literature
+    sources:
+      - [Serre1951, 'Ch. V, Proposition 3 (p. 494), Proposition 5 (p. 498), Corollary 2 (p. 498)']
+  - label: fin:rational-unstable
+    kind: theorem
+    title: Rational homotopy groups of spheres
+    state: complete
+    origin: literature
+    atlas: [serre_rational_unstable_q, serre_rational_unstable_zero]
+    uses: [inp:serre-finite]
+  - label: fin:rational-stable
+    kind: corollary
+    title: Rational stable stems
+    state: complete
+    origin: literature
+    atlas: [serre_rational_stable_q, serre_rational_stable_zero]
+    uses: [fin:rational-unstable]
+    lean: [serre_rational_stable_q]
+  - label: fin:ehp-odd
+    kind: theorem
+    title: The suspension sequence for odd spheres
+    state: sketch
+    origin: literature
+    atlas: [james_ehp_odd]
+  - label: fin:ehp-two
+    kind: theorem
+    title: The suspension sequence at the prime 2
+    state: sketch
+    origin: literature
+    atlas: [james_ehp_2]
+  - label: fin:odd-splitting
+    kind: theorem
+    title: Even spheres at odd primes
+    state: complete
+    origin: literature
+    sources:
+      - [Serre1953, 'Ch. IV, Corollaries 1 and 2 to Proposition 5 (p. 282)']
+    uses: [inp:james, sph:whitehead-hopf, inp:whitehead]
+  - label: fin:first-p-torsion
+    kind: input
+    title: The first torsion at an odd prime
+    state: sketch
+    origin: literature
+    sources:
+      - [Serre1953, 'Ch. IV, Proposition 11 and its Corollary (p. 285)']
+  - label: fin:selick
+    kind: theorem
+    title: The exponent of the 3-sphere at odd primes
+    state: sketch
+    origin: literature
+    atlas: [selick_odd_exponent_s3]
+  - label: fin:integral-from-parts
+    kind: theorem
+    title: Integral groups from primary parts
+    state: complete
+    origin: atlas
+    atlas: [integral_unstable_stems_23_24, integral_unstable_stems_25_31]
+    uses: [alg:primary, inp:serre-finite, fin:odd-splitting]
+  - label: inp:bousfield-kan
+    kind: input
+    title: Completion of nilpotent spaces
+    state: cited
+    origin: background
+    sources:
+      - [BousfieldKan1972, 'Ch. VI, 5.1 Proposition and 5.2 Example (p. 183)']
+  - label: fin:completion
+    kind: theorem
+    title: Completed spheres
+    state: complete
+    origin: literature
+    atlas: [bousfield_kan_completion]
+    uses: [inp:bousfield-kan, inp:serre-finite]
+  - label: fin:etale-circle
+    kind: corollary
+    title: The completed circle
+    state: complete
+    origin: literature
+    atlas: [etale_s1_aspherical]
+    uses: [fin:completion, sph:circle]

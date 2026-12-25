@@ -1,110 +1,113 @@
 title: Groups with an involution
 part: Equivariant homotopy for the group of order two
-reason: The compact groups with the involution of the split form; it needs the fixed point theorems of this part
-  and the homotopy of the compact groups.
+reason: The compact groups with the involution of the split form; it needs the fixed point theorems of this 
+  part and the homotopy of the compact groups.
 nodes:
-- label: c2g:def
-  kind: definition
-  title: The groups with their involutions
-  state: complete
-  origin: background
-- label: inp:keurentjes
-  kind: input
-  title: The fixed points
-  state: cited
-  origin: literature
-  sources:
-  - [Keurentjes2003, 'Appendix C.1, the table (v3, p. 46)']
-- label: c2g:weight-zero
-  kind: theorem
-  title: Weight zero
-  state: complete
-  origin: literature
-  atlas: [c2spin_3_4_weight_0, c2spin_7_weight_0, c2spin_8_weight_0, c2spin_9_weight_0, c2spin_10_weight_0, c2spin_11_weight_0,
-    c2spin_12_weight_0, c2spin_stable_weight_0, c2exc_g2_weight_0, c2exc_f4_weight_0, c2exc_e6_weight_0, c2exc_e7_weight_0,
-    c2exc_e8_weight_0, c2sp_fixed_iso]
-  uses: ['inp:keurentjes', 'inp:covering']
-- label: c2g:fixed
-  kind: theorem
-  title: The fixed point map in low degrees
-  state: complete
-  origin: literature
-  atlas: [c2su_fixed_iso, c2su_fixed_onto]
-  uses: ['c2:extension', 'c2:cells']
-- label: c2g:low
-  kind: theorem
-  title: Low degrees
-  state: complete
-  origin: atlas
-  atlas: [c2su_pi1, c2spin_pi1, c2sp_pi1, c2exc_pi1, c2su_connected, c2spin_connected, c2sp_connected, c2exc_connected]
-  uses: ['c2g:fixed']
-- label: c2g:stable
-  kind: theorem
-  title: Stable ranges
-  state: complete
-  origin: literature
-  atlas: [stab_c2su_iso, stab_c2su_edge, stab_c2sp_iso, stab_c2sp_edge]
-  uses: ['c2:extension', 'c2:cells']
-- label: c2g:stable-spin
-  kind: theorem
-  title: The stable range of the spin groups
-  state: complete
-  origin: literature
-  atlas: [stab_c2spin_iso, stab_c2spin_edge]
-  uses: ['c2:extension', 'c2:cells']
-- label: c2g:low-rank
-  kind: theorem
-  title: Coincidences in low rank
-  state: complete
-  origin: literature
-  atlas: [eval_c2su_iso, eval_c2sp_iso]
-  uses: ['c2:spheres']
-- label: at:c2su-stable-z
-  kind: theorem
-  title: '$\operatorname{SU}(n)$, stable range: the groups $\mathbb{Z}$ of $\mathrm{KO}$'
-  state: cited
-  origin: atlas
-  atlas: [c2su_stable_z]
-  text: atlas
-- label: at:c2su-stable-z2
-  kind: theorem
-  title: '$\operatorname{SU}(n)$, stable range: the groups $\mathbb{Z}/2$ of $\mathrm{KO}$'
-  state: cited
-  origin: atlas
-  atlas: [c2su_stable_z2]
-  text: atlas
-- label: at:c2su-stable-zero
-  kind: theorem
-  title: '$\operatorname{SU}(n)$, stable range: the zeros of $\mathrm{KO}$'
-  state: cited
-  origin: atlas
-  atlas: [c2su_stable_zero]
-  text: atlas
-- label: at:c2spin-4-splitting
-  kind: theorem
-  title: $\operatorname{Spin}(4)$ is $\operatorname{SU}(2)\times\operatorname{SU}(2)$, with involution
-  state: cited
-  origin: literature
-  atlas: [c2spin_4_splitting]
-  text: atlas
-- label: at:c2spin-8-splitting
-  kind: theorem
-  title: $\operatorname{Spin}(8)$ is $\operatorname{Spin}(7)\times S^{3+4\sigma}$
-  state: cited
-  origin: literature
-  atlas: [c2spin_8_splitting]
-  text: atlas
-- label: at:c2su-in-c2spin-iso
-  kind: theorem
-  title: $\operatorname{SU}(2)=\operatorname{Spin}(3)$, $\operatorname{SU}(4)=\operatorname{Spin}(6)$, with involution
-  state: cited
-  origin: literature
-  atlas: [c2su_in_c2spin_iso]
-  text: atlas
-- label: at:c2sp-in-c2spin-iso
-  kind: theorem
-  title: $\operatorname{Sp}(1)=\operatorname{Spin}(3)$, $\operatorname{Sp}(2)=\operatorname{Spin}(5)$, with involution
-  state: cited
-  origin: literature
-  atlas: [c2sp_in_c2spin_iso]
-  text: atlas
+  - label: c2g:def
+    kind: definition
+    title: The groups with their involutions
+    state: complete
+    origin: background
+  - label: inp:keurentjes
+    kind: input
+    title: The fixed points
+    state: cited
+    origin: literature
+    sources:
+      - [Keurentjes2003, 'Appendix C.1, the table (v3, p. 46)']
+  - label: c2g:weight-zero
+    kind: theorem
+    title: Weight zero
+    state: complete
+    origin: literature
+    atlas: [c2spin_3_4_weight_0, c2spin_7_weight_0, c2spin_8_weight_0, c2spin_9_weight_0, c2spin_10_weight_0, 
+          c2spin_11_weight_0, c2spin_12_weight_0, c2spin_stable_weight_0, c2exc_g2_weight_0, c2exc_f4_weight_0,
+      c2exc_e6_weight_0, c2exc_e7_weight_0, c2exc_e8_weight_0, c2sp_fixed_iso]
+    uses: [inp:keurentjes, inp:covering]
+  - label: c2g:fixed
+    kind: theorem
+    title: The fixed point map in low degrees
+    state: complete
+    origin: literature
+    atlas: [c2su_fixed_iso, c2su_fixed_onto]
+    uses: [c2:extension, c2:cells]
+  - label: c2g:low
+    kind: theorem
+    title: Low degrees
+    state: complete
+    origin: atlas
+    atlas: [c2su_pi1, c2spin_pi1, c2sp_pi1, c2exc_pi1, c2su_connected, c2spin_connected, c2sp_connected, 
+          c2exc_connected]
+    uses: [c2g:fixed]
+  - label: c2g:stable
+    kind: theorem
+    title: Stable ranges
+    state: complete
+    origin: literature
+    atlas: [stab_c2su_iso, stab_c2su_edge, stab_c2sp_iso, stab_c2sp_edge]
+    uses: [c2:extension, c2:cells]
+  - label: c2g:stable-spin
+    kind: theorem
+    title: The stable range of the spin groups
+    state: complete
+    origin: literature
+    atlas: [stab_c2spin_iso, stab_c2spin_edge]
+    uses: [c2:extension, c2:cells]
+  - label: c2g:low-rank
+    kind: theorem
+    title: Coincidences in low rank
+    state: complete
+    origin: literature
+    atlas: [eval_c2su_iso, eval_c2sp_iso]
+    uses: [c2:spheres]
+  - label: at:c2su-stable-z
+    kind: theorem
+    title: '$\operatorname{SU}(n)$, stable range: the groups $\mathbb{Z}$ of $\mathrm{KO}$'
+    state: cited
+    origin: atlas
+    atlas: [c2su_stable_z]
+    text: atlas
+  - label: at:c2su-stable-z2
+    kind: theorem
+    title: '$\operatorname{SU}(n)$, stable range: the groups $\mathbb{Z}/2$ of $\mathrm{KO}$'
+    state: cited
+    origin: atlas
+    atlas: [c2su_stable_z2]
+    text: atlas
+  - label: at:c2su-stable-zero
+    kind: theorem
+    title: '$\operatorname{SU}(n)$, stable range: the zeros of $\mathrm{KO}$'
+    state: cited
+    origin: atlas
+    atlas: [c2su_stable_zero]
+    text: atlas
+  - label: at:c2spin-4-splitting
+    kind: theorem
+    title: $\operatorname{Spin}(4)$ is $\operatorname{SU}(2)\times\operatorname{SU}(2)$, with involution
+    state: cited
+    origin: literature
+    atlas: [c2spin_4_splitting]
+    text: atlas
+  - label: at:c2spin-8-splitting
+    kind: theorem
+    title: $\operatorname{Spin}(8)$ is $\operatorname{Spin}(7)\times S^{3+4\sigma}$
+    state: cited
+    origin: literature
+    atlas: [c2spin_8_splitting]
+    text: atlas
+  - label: at:c2su-in-c2spin-iso
+    kind: theorem
+    title: $\operatorname{SU}(2)=\operatorname{Spin}(3)$, $\operatorname{SU}(4)=\operatorname{Spin}(6)$, with 
+      involution
+    state: cited
+    origin: literature
+    atlas: [c2su_in_c2spin_iso]
+    text: atlas
+  - label: at:c2sp-in-c2spin-iso
+    kind: theorem
+    title: $\operatorname{Sp}(1)=\operatorname{Spin}(3)$, $\operatorname{Sp}(2)=\operatorname{Spin}(5)$, with 
+      involution
+    state: cited
+    origin: literature
+    atlas: [c2sp_in_c2spin_iso]
+    text: atlas

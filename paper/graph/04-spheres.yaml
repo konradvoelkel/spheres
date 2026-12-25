@@ -3,161 +3,168 @@ part: Spheres
 reason: 'Ordered by what is used: the circle and vanishing first, then the Hopf fibrations, which give the degree,
   then suspension, which gives the stable groups, then the splittings and the first stems.'
 nodes:
-- label: sph:circle
-  kind: theorem
-  title: The circle
-  state: complete
-  origin: literature
-  atlas: [pi_i_s1_vanishing]
-  uses: ['inp:covering']
-  lean: [pi_i_s1_vanishing]
-- label: sph:vanishing
-  kind: theorem
-  title: Vanishing below the dimension
-  state: complete
-  origin: literature
-  atlas: [classical_vanishing]
-  uses: ['inp:cellular']
-  lean: [classical_vanishing]
-- label: sph:hopf-def
-  kind: definition
-  title: The Hopf maps
-  state: complete
-  origin: background
-- label: sph:hopf-bundle
-  kind: proposition
-  title: The Hopf fibrations
-  state: complete
-  origin: literature
-  uses: ['sph:hopf-def']
-- label: sph:hopf-iso
-  kind: theorem
-  title: The homotopy groups of the 2-sphere
-  state: complete
-  origin: literature
-  atlas: [classical_hopf_iso]
-  uses: ['sph:hopf-bundle', 'inp:les', 'sph:circle']
-  lean: [classical_hopf_iso]
-- label: sph:degree
-  kind: theorem
-  title: The degree
-  state: complete
-  origin: literature
-  atlas: [classical_degree]
-  uses: ['sph:hopf-iso', 'inp:freudenthal']
-  lean: [classical_degree]
-- label: sph:freudenthal
-  kind: theorem
-  title: The stable range
-  state: complete
-  origin: literature
-  atlas: [freudenthal_iso]
-  uses: ['inp:freudenthal']
-  lean: [freudenthal_iso]
-- label: sph:stable-def
-  kind: definition
-  title: Stable homotopy groups
-  state: complete
-  origin: background
-- label: sph:stable-negative
-  kind: corollary
-  title: Negative stems
-  state: complete
-  origin: literature
-  atlas: [classical_stable_vanishing]
-  uses: ['sph:vanishing']
-  lean: [classical_stable_vanishing]
-- label: sph:james-cell
-  kind: proposition
-  title: The first cell of the James construction
-  state: complete
-  origin: literature
-  uses: ['inp:james', 'inp:les-pair', 'inp:hurewicz']
-- label: sph:whitehead-hopf
-  kind: proposition
-  title: The Whitehead square
-  state: complete
-  origin: literature
-  uses: ['inp:hopf-hom']
-- label: sph:edge
-  kind: theorem
-  title: The edge of the stable range
-  state: complete
-  origin: literature
-  atlas: [freudenthal_edge]
-  uses: ['sph:james-cell']
-  lean: [freudenthal_edge]
-- label: sph:hopf-one
-  kind: lemma
-  title: The Hopf maps have Hopf invariant one
-  state: complete
-  origin: literature
-  uses: ['sph:hopf-bundle']
-- label: sph:even
-  kind: theorem
-  title: One step below the edge
-  state: complete
-  origin: literature
-  atlas: [freudenthal_even_sphere_2n_surjective]
-  uses: ['sph:james-cell', 'sph:whitehead-hopf']
-  lean: [freudenthal_even_sphere_2n_surjective]
-- label: sph:hopf-splitting
-  kind: theorem
-  title: The Hopf fibrations split
-  state: complete
-  origin: literature
-  atlas: [hopf_splitting_s4_s8]
-  uses: ['hty:null-fibre', 'sph:hopf-bundle']
-  lean: [hopf_splitting_s4_s8]
-- label: sph:hopf-edge
-  kind: theorem
-  title: Suspension from the 1-, 3- and 7-sphere
-  state: complete
-  origin: literature
-  atlas: [hopf_edge_suspension_iso]
-  uses: ['sph:hopf-splitting', 'sph:edge']
-  lean: [hopf_edge_suspension_iso]
-- label: sph:stem1
-  kind: theorem
-  title: The first stem
-  state: complete
-  origin: literature
-  atlas: [serre_stem_1]
-  uses: ['sph:hopf-iso', 'sph:edge', 'sph:whitehead-hopf']
-  lean: [serre_stem_1]
-- label: sph:stem2
-  kind: theorem
-  title: The second stem
-  state: complete
-  origin: literature
-  atlas: [serre_stem_2]
-  uses: ['sph:stem1', 'sph:even', 'sph:hopf-edge', 'inp:eta-squared']
-  lean: [serre_stem_2]
-- label: inp:pi6s3
-  kind: input
-  title: The sixth homotopy group of the 3-sphere
-  state: sketch
-  origin: literature
-  sources:
-  - [Serre1953CMH, Corollary in no. 38 (p. 229) and no. 40 (pp. 229–230)]
-- label: sph:stem3
-  kind: theorem
-  title: The third stem
-  state: complete
-  origin: literature
-  atlas: [serre_stem_3_stable]
-  uses: ['inp:pi6s3', 'sph:hopf-splitting', 'sph:edge']
-- label: inp:pi9s5
-  kind: input
-  title: The ninth homotopy group of the 5-sphere
-  state: cited
-  origin: literature
-  sources:
-  - [Serre1953CMH, no. 41 (pp. 230–231)]
-- label: sph:stem4
-  kind: theorem
-  title: The fourth stem
-  state: complete
-  origin: literature
-  atlas: [serre_stem_4_stable]
-  uses: ['inp:pi9s5', 'sph:edge', 'sph:freudenthal']
+  - label: sph:circle
+    kind: theorem
+    title: The circle
+    state: complete
+    origin: literature
+    atlas: [pi_i_s1_vanishing]
+    uses: [inp:covering]
+    lean: [pi_i_s1_vanishing]
+  - label: sph:vanishing
+    kind: theorem
+    title: Vanishing below the dimension
+    state: complete
+    origin: literature
+    atlas: [classical_vanishing]
+    uses: [inp:cellular]
+    lean: [classical_vanishing]
+  - label: sph:hopf-def
+    kind: definition
+    title: The Hopf maps
+    state: complete
+    origin: background
+  - label: sph:hopf-bundle
+    kind: proposition
+    title: The Hopf fibrations
+    state: complete
+    origin: literature
+    uses: [sph:hopf-def]
+  - label: sph:hopf-iso
+    kind: theorem
+    title: The homotopy groups of the 2-sphere
+    state: complete
+    origin: literature
+    atlas: [classical_hopf_iso]
+    uses: [inp:les, sph:circle, sph:hopf-bundle]
+    lean: [classical_hopf_iso]
+  - label: sph:degree
+    kind: theorem
+    title: The degree
+    state: complete
+    origin: literature
+    atlas: [classical_degree]
+    uses: [inp:freudenthal, sph:circle, sph:vanishing]
+    lean: [classical_degree]
+  - label: hty:null-fibre
+    kind: proposition
+    title: Fibrations of spheres whose fibre is a sphere
+    state: complete
+    origin: literature
+    uses: [alg:split, inp:les, hty:boundary, sph:circle, sph:vanishing, sph:degree]
+  - label: sph:freudenthal
+    kind: theorem
+    title: The stable range
+    state: complete
+    origin: literature
+    atlas: [freudenthal_iso]
+    uses: [inp:freudenthal, sph:vanishing]
+    lean: [freudenthal_iso]
+  - label: sph:stable-def
+    kind: definition
+    title: Stable homotopy groups
+    state: complete
+    origin: background
+    uses: [sph:freudenthal]
+  - label: sph:stable-negative
+    kind: corollary
+    title: Negative stems
+    state: complete
+    origin: literature
+    atlas: [classical_stable_vanishing]
+    uses: [sph:vanishing, sph:stable-def]
+    lean: [classical_stable_vanishing]
+  - label: sph:james-cell
+    kind: proposition
+    title: The first cell of the James construction
+    state: complete
+    origin: literature
+    uses: [conv:whitehead, inp:les-pair, inp:cellular, inp:hurewicz, inp:james]
+  - label: sph:whitehead-hopf
+    kind: proposition
+    title: The Whitehead square
+    state: complete
+    origin: literature
+    uses: [conv:hopf-invariant, inp:hopf-hom]
+  - label: sph:edge
+    kind: theorem
+    title: The edge of the stable range
+    state: complete
+    origin: literature
+    atlas: [freudenthal_edge]
+    uses: [inp:hopf-hom, sph:degree, sph:freudenthal, sph:james-cell, sph:whitehead-hopf]
+    lean: [freudenthal_edge]
+  - label: sph:hopf-one
+    kind: lemma
+    title: The Hopf maps have Hopf invariant one
+    state: complete
+    origin: literature
+    uses: [inp:thom, sph:hopf-bundle]
+  - label: sph:even
+    kind: theorem
+    title: One step below the edge
+    state: complete
+    origin: literature
+    atlas: [freudenthal_even_sphere_2n_surjective]
+    uses: [sph:circle, sph:hopf-iso, sph:degree, sph:james-cell, sph:whitehead-hopf, sph:edge, sph:hopf-one]
+    lean: [freudenthal_even_sphere_2n_surjective]
+  - label: sph:hopf-splitting
+    kind: theorem
+    title: The Hopf fibrations split
+    state: complete
+    origin: literature
+    atlas: [hopf_splitting_s4_s8]
+    uses: [sph:hopf-bundle, hty:null-fibre]
+    lean: [hopf_splitting_s4_s8]
+  - label: sph:hopf-edge
+    kind: theorem
+    title: Suspension from the 1-, 3- and 7-sphere
+    state: complete
+    origin: literature
+    atlas: [hopf_edge_suspension_iso]
+    uses: [sph:edge, sph:hopf-splitting]
+    lean: [hopf_edge_suspension_iso]
+  - label: sph:stem1
+    kind: theorem
+    title: The first stem
+    state: complete
+    origin: literature
+    atlas: [serre_stem_1]
+    uses: [inp:hopf-hom, sph:hopf-iso, sph:degree, sph:freudenthal, sph:whitehead-hopf, sph:edge, sph:hopf-one]
+    lean: [serre_stem_1]
+  - label: sph:stem2
+    kind: theorem
+    title: The second stem
+    state: complete
+    origin: literature
+    atlas: [serre_stem_2]
+    uses: [inp:eta-squared, sph:hopf-iso, sph:freudenthal, sph:even, sph:hopf-edge, sph:stem1]
+    lean: [serre_stem_2]
+  - label: inp:pi6s3
+    kind: input
+    title: The sixth homotopy group of the 3-sphere
+    state: sketch
+    origin: literature
+    sources:
+      - [Serre1953CMH, 'no. 38, Lemme 3 (p. 228) and its corollary (p. 229); no. 40 (pp. 229–230)']
+  - label: sph:stem3
+    kind: theorem
+    title: The third stem
+    state: complete
+    origin: literature
+    atlas: [serre_stem_3_stable]
+    uses: [alg:z-plus-cyclic, sph:degree, sph:freudenthal, sph:edge, sph:hopf-splitting, inp:pi6s3]
+  - label: inp:pi9s5
+    kind: input
+    title: The ninth homotopy group of the 5-sphere
+    state: cited
+    origin: literature
+    sources:
+      - [Serre1953CMH, no. 41 (pp. 230–231)]
+  - label: sph:stem4
+    kind: theorem
+    title: The fourth stem
+    state: complete
+    origin: literature
+    atlas: [serre_stem_4_stable]
+    uses: [sph:freudenthal, sph:edge, inp:pi9s5]

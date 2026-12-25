@@ -2,33 +2,33 @@ title: Conventions
 part: Foundations
 reason: Every later statement uses this notation; nothing here needs a proof.
 nodes:
-- label: conv:spaces
-  kind: definition
-  title: Spaces, maps, homotopy groups
-  state: complete
-  origin: background
-- label: conv:suspension
-  kind: definition
-  title: Suspension and loops
-  state: complete
-  origin: background
-- label: conv:composition
-  kind: definition
-  title: Composition
-  state: complete
-  origin: background
-- label: conv:whitehead
-  kind: definition
-  title: Whitehead product
-  state: complete
-  origin: background
-- label: conv:hopf-invariant
-  kind: definition
-  title: Hopf invariant
-  state: complete
-  origin: background
-- label: conv:localization
-  kind: definition
-  title: Localization, completion, primary parts
-  state: complete
-  origin: background
+  - label: conv:spaces
+    kind: definition
+    title: Spaces, maps, homotopy groups
+    state: complete
+    origin: background
+  - label: conv:suspension
+    kind: definition
+    title: Suspension and loops
+    state: complete
+    origin: background
+  - label: conv:composition
+    kind: definition
+    title: Composition
+    state: complete
+    origin: background
+  - label: conv:whitehead
+    kind: definition
+    title: Whitehead product
+    state: complete
+    origin: background
+  - label: conv:hopf-invariant
+    kind: definition
+    title: Hopf invariant
+    state: complete
+    origin: background
+  - label: conv:localization
+    kind: definition
+    title: Localization, completion, primary parts
+    state: complete
+    origin: background

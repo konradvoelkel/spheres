@@ -1,0 +1,48 @@
+\begin{node}{conv:spaces}
+\emph{Space} means a compactly generated weak Hausdorff space with a base point, \emph{map} a continuous map that
+preserves base points, and homotopies preserve base points. The base point is written $*$. $S^n\subset\R^{n+1}$ is the
+unit sphere with base point $e_1=(1,0,\dots,0)$, $D^n\subset\R^n$ the unit disk. For $n\ge1$, $\pi_n(X)$ is the group of
+homotopy classes of maps $S^n\to X$, equivalently of maps of pairs $(D^n,S^{n-1})\to(X,*)$; it is abelian for $n\ge2$
+and written additively then. $\pi_0(X)$ is the pointed set of path components. $\iota_n\in\pi_n(S^n)$ is the class of
+the identity. A space is \emph{$n$-connected} if it is non-empty and $\pi_i(X)=0$ for $0\le i\le n$. $H_*$ and $H^*$ are
+singular homology and cohomology, with integral coefficients if none are written. $\Z/m$ is the cyclic group of order
+$m\geq1$.
+\end{node}
+
+\begin{node}{conv:suspension}
+$\Sigma X=S^1\wedge X$ is the reduced suspension and $\Omega X$ the space of maps $S^1\to X$. The adjunction gives a natural
+isomorphism $\pi_i(\Omega X)\cong\pi_{i+1}(X)$ for $i\ge1$, and a bijection for $i=0$. A homeomorphism
+$\Sigma S^n\cong S^{n+1}$ of degree $1$ is fixed once and for all. The \emph{suspension}
+$E\colon\pi_i(X)\to\pi_{i+1}(\Sigma X)$ sends $f$ to $\Sigma f$; it is the map induced on $\pi_i$ by the unit
+$X\to\Omega\Sigma X$, hence a homomorphism for $i\ge1$. The \emph{stem} of a class in $\pi_i(S^n)$ is $k=i-n$.
+\end{node}
+
+\begin{node}{conv:composition}
+For $\alpha\in\pi_i(S^m)$ and $\beta\in\pi_m(X)$, $\beta\circ\alpha\in\pi_i(X)$ is the class of the composite
+$S^i\to S^m\to X$. For fixed $\beta$ the map $\alpha\mapsto\beta\circ\alpha$ is the homomorphism $\beta_*$. For fixed
+$\alpha$ the map $\beta\mapsto\beta\circ\alpha$ is a homomorphism if $\alpha=E\alpha'$ is a suspension, because the sum of
+two maps out of $S^m$ is formed with the pinch map $S^m\to S^m\vee S^m$, and $\Sigma\alpha'$ commutes with pinching in the
+suspension coordinate; it is not a homomorphism in general.
+\end{node}
+
+\begin{node}{conv:whitehead}
+Let $p,q\ge1$. The product $S^p\times S^q$ is obtained from $S^p\vee S^q$ by attaching one cell of dimension $p+q$; let
+$w_{p,q}\colon S^{p+q-1}\to S^p\vee S^q$ be the attaching map. For $\alpha\in\pi_p(X)$, $\beta\in\pi_q(X)$ the
+\emph{Whitehead product} is $[\alpha,\beta]=(\alpha\vee\beta)\circ w_{p,q}\in\pi_{p+q-1}(X)$. We use only
+$[\iota_n,\iota_n]\in\pi_{2n-1}(S^n)$, the \emph{Whitehead square}. All statements about it are insensitive to its sign.
+\end{node}
+
+\begin{node}{conv:hopf-invariant}
+Let $n\ge2$ and $f\colon S^{2n-1}\to S^n$. The space $C_f=S^n\cup_fe^{2n}$ has $H^n(C_f)=\Z x$ and $H^{2n}(C_f)=\Z y$,
+where $x$ restricts to the chosen generator of $H^n(S^n)$ and $y$ is the image of the chosen generator of
+$H^{2n}(S^{2n})$ under the map that collapses $S^n$. The \emph{Hopf invariant} $H(f)\in\Z$ is defined by $x^2=H(f)\,y$.
+It depends only on the homotopy class of $f$, since the homotopy type of $C_f$ under $S^n$ and over $S^{2n}$ does.
+\end{node}
+
+\begin{node}{conv:localization}
+Let $A$ be an abelian group and $p$ a prime. $\Z_{(p)}\subset\Q$ is the ring of fractions with denominator prime to $p$,
+$\Z_p$ the ring of $p$-adic integers. $A_{(p)}=A\otimes\Z_{(p)}$ is the \emph{localization} of $A$ at $p$. The
+\emph{$p$-primary part} $A(p)\subset A$ is the subgroup of the elements whose order is a power of $p$. The \emph{odd part}
+of a finite abelian group is the subgroup of the elements of odd order. A homomorphism is an isomorphism (injective,
+surjective) \emph{at $p$} if it is so after $\otimes\Z_{(p)}$.
+\end{node}

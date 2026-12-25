@@ -2,224 +2,228 @@ title: Realizations
 part: Motivic homotopy
 reason: Maps from the motivic groups to the classical and the equivariant ones; it needs all three.
 nodes:
-- label: at:levine-betti-weight-zero
-  kind: theorem
-  title: Complex realization is an isomorphism in weight zero over $\mathbb{C}$
-  state: cited
-  origin: literature
-  atlas: [levine_betti_weight_zero]
-  text: atlas
-- label: at:rso-betti-second-stem
-  kind: theorem
-  title: Complex realization is an isomorphism on the second Milnor–Witt stem over $\mathbb{C}$, weights $-1$ to
-    $4$
-  state: cited
-  origin: literature
-  atlas: [rso_betti_second_stem]
-  text: atlas
-- label: at:gheorghe-isaksen-tau-local-betti
-  kind: theorem
-  title: Complex realization is an isomorphism in the $\tau$-local region over $\mathbb{C}$, after 2-completion
-  state: cited
-  origin: literature
-  atlas: [gheorghe_isaksen_tau_local_betti]
-  text: atlas
-- label: at:stahn-tau-local-betti-3
-  kind: theorem
-  title: Complex realization is an isomorphism in the $\tau$-local region over $\mathbb{C}$, after 3-completion
-    (Stahn)
-  state: cited
-  origin: literature
-  atlas: [stahn_tau_local_betti_3]
-  text: atlas
-- label: at:stahn-tau-local-betti-5
-  kind: theorem
-  title: Complex realization is an isomorphism in the $\tau$-local region over $\mathbb{C}$, after 5-completion
-    (Stahn)
-  state: cited
-  origin: literature
-  atlas: [stahn_tau_local_betti_5]
-  text: atlas
-- label: at:stahn-tau-local-betti-7
-  kind: theorem
-  title: Complex realization is an isomorphism in the $\tau$-local region over $\mathbb{C}$, after 7-completion
-    (Stahn)
-  state: cited
-  origin: literature
-  atlas: [stahn_tau_local_betti_7]
-  text: atlas
-- label: at:afh-hopf-quadrics-complex
-  kind: theorem
-  title: Complex realization hits $\Sigma^{2i+1}\eta$ and $\Sigma^{2i}\eta^2$ on punctured affine spaces over $\mathbb{C}$
-  state: cited
-  origin: literature
-  atlas: [afh_hopf_quadrics_complex]
-  text: atlas
-- label: at:afh-alpha1-squared-realization-onto-pi-9-s3
-  kind: theorem
-  title: Complex realization is onto $\pi_9(S^3)$ from $\pi_{9,6}$ and $\pi_{9,5}$ of $\mathbb{A}^2\smallsetminus0$
-  state: cited
-  origin: literature
-  atlas: [afh_alpha1_squared_realization_onto_pi_9_s3]
-  text: atlas
-- label: at:af-sl2-realization-onto-pi-2p-s3
-  kind: theorem
-  title: Complex realization of $\mathrm{SL}_2$ is onto $\pi_6(S^3)$ and $\pi_{10}(S^3)$
-  state: cited
-  origin: literature
-  atlas: [af_sl2_realization_onto_pi_2p_s3]
-  text: atlas
-- label: at:af-a3-realization-onto-pi-12-s5
-  kind: theorem
-  title: Complex realization is onto $\pi_{12}(S^5)$ from $\pi_{12,7}(\mathbb{A}^3\smallsetminus0)$
-  state: cited
-  origin: literature
-  atlas: [af_a3_realization_onto_pi_12_s5]
-  text: atlas
-- label: at:complex-realization-morel-diagonal
-  kind: theorem
-  title: Complex realization on $\pi_{p,q}(S^{p,q})$ is the isomorphism $\mathrm{GW}(\mathbb{C})\cong\mathbb{Z}$
-  state: cited
-  origin: literature
-  atlas: [complex_realization_morel_diagonal]
-  text: atlas
-- label: at:complex-realization-morel-eta-eta2
-  kind: theorem
-  title: Complex realization on Morel's line one and two weights up hits $\eta$ and $\eta^2$
-  state: cited
-  origin: literature
-  atlas: [complex_realization_morel_eta_eta2]
-  text: atlas
-- label: at:complex-msl-iso
-  kind: theorem
-  title: Complex realization of $\operatorname{SL}_n$ at the edge of the stable range
-  state: cited
-  origin: literature
-  atlas: [complex_msl_iso]
-  text: atlas
-- label: at:complex-msp-iso
-  kind: theorem
-  title: Complex realization of $\operatorname{Sp}_n$ at the edge of the stable range
-  state: cited
-  origin: literature
-  atlas: [complex_msp_iso]
-  text: atlas
-- label: at:complex-mexc-g2-iso
-  kind: theorem
-  title: Complex realization of $G_2$
-  state: cited
-  origin: literature
-  atlas: [complex_mexc_g2_iso]
-  text: atlas
-- label: at:afw-real-mw-line
-  kind: theorem
-  title: Real realization on the Milnor–Witt line of $\mathbb{A}^n\smallsetminus0$
-  state: cited
-  origin: literature
-  atlas: [afw_real_mw_line]
-  text: atlas
-- label: at:afw-real-a3-minus-0
-  kind: theorem
-  title: Real realization on $\pi_3$ of $\mathbb{A}^3\smallsetminus0$ and its contractions
-  state: cited
-  origin: literature
-  atlas: [afw_real_a3_minus_0]
-  text: atlas
-- label: at:af-real-realization-a3-onto-pi3-s2
-  kind: theorem
-  title: Real realization of $\mathbb{A}^3\smallsetminus0$ is onto $\pi_3(S^2)$ in weights $0$ to $5$
-  state: cited
-  origin: literature
-  atlas: [af_real_realization_a3_onto_pi3_s2]
-  text: atlas
-- label: at:dugger-isaksen-iso
-  kind: theorem
-  title: R-motivic and C₂-equivariant stems agree in a range
-  state: cited
-  origin: literature
-  atlas: [dugger_isaksen_iso]
-  text: atlas
-- label: at:dugger-isaksen-inj
-  kind: theorem
-  title: R-motivic to C₂-equivariant, injective edge
-  state: cited
-  origin: literature
-  atlas: [dugger_isaksen_inj]
-  text: atlas
-- label: at:bgi-iso
-  kind: theorem
-  title: R-motivic and C₂-equivariant stems agree in a wider range
-  state: cited
-  origin: literature
-  atlas: [bgi_iso]
-  text: atlas
-- label: at:bgi-inj
-  kind: theorem
-  title: R-motivic to C₂-equivariant, injective edge (wider range)
-  state: cited
-  origin: literature
-  atlas: [bgi_inj]
-  text: atlas
-- label: at:bhs-c2-weight-zero
-  kind: theorem
-  title: $C_2$-realization is an isomorphism in weight zero over $\mathbb{R}$
-  state: cited
-  origin: literature
-  atlas: [bhs_c2_weight_zero]
-  text: atlas
-- label: at:heller-ormsby-iso
-  kind: theorem
-  title: $C_2$-realization is an isomorphism on integral stems in a range
-  state: cited
-  origin: literature
-  atlas: [heller_ormsby_iso]
-  text: atlas
-- label: at:heller-ormsby-inj
-  kind: theorem
-  title: $C_2$-realization is injective on integral stems at the edge of the range
-  state: cited
-  origin: literature
-  atlas: [heller_ormsby_inj]
-  text: atlas
-- label: at:heller-ormsby-p-complete-iso-3
-  kind: theorem
-  title: R-motivic and C₂-equivariant stems agree in a range after 3-completion
-  state: cited
-  origin: literature
-  atlas: [heller_ormsby_p_complete_iso_3]
-  text: atlas
-- label: at:heller-ormsby-p-complete-inj-3
-  kind: theorem
-  title: R-motivic to C₂-equivariant, injective edge after 3-completion
-  state: cited
-  origin: literature
-  atlas: [heller_ormsby_p_complete_inj_3]
-  text: atlas
-- label: at:heller-ormsby-p-complete-iso-5
-  kind: theorem
-  title: R-motivic and C₂-equivariant stems agree in a range after 5-completion
-  state: cited
-  origin: literature
-  atlas: [heller_ormsby_p_complete_iso_5]
-  text: atlas
-- label: at:heller-ormsby-p-complete-inj-5
-  kind: theorem
-  title: R-motivic to C₂-equivariant, injective edge after 5-completion
-  state: cited
-  origin: literature
-  atlas: [heller_ormsby_p_complete_inj_5]
-  text: atlas
-- label: at:heller-ormsby-p-complete-iso-7
-  kind: theorem
-  title: R-motivic and C₂-equivariant stems agree in a range after 7-completion
-  state: cited
-  origin: literature
-  atlas: [heller_ormsby_p_complete_iso_7]
-  text: atlas
-- label: at:heller-ormsby-p-complete-inj-7
-  kind: theorem
-  title: R-motivic to C₂-equivariant, injective edge after 7-completion
-  state: cited
-  origin: literature
-  atlas: [heller_ormsby_p_complete_inj_7]
-  text: atlas
+  - label: at:levine-betti-weight-zero
+    kind: theorem
+    title: Complex realization is an isomorphism in weight zero over $\mathbb{C}$
+    state: cited
+    origin: literature
+    atlas: [levine_betti_weight_zero]
+    text: atlas
+  - label: at:rso-betti-second-stem
+    kind: theorem
+    title: Complex realization is an isomorphism on the second Milnor–Witt stem over $\mathbb{C}$, weights 
+      $-1$ to $4$
+    state: cited
+    origin: literature
+    atlas: [rso_betti_second_stem]
+    text: atlas
+  - label: at:gheorghe-isaksen-tau-local-betti
+    kind: theorem
+    title: Complex realization is an isomorphism in the $\tau$-local region over $\mathbb{C}$, after 
+      2-completion
+    state: cited
+    origin: literature
+    atlas: [gheorghe_isaksen_tau_local_betti]
+    text: atlas
+  - label: at:stahn-tau-local-betti-3
+    kind: theorem
+    title: Complex realization is an isomorphism in the $\tau$-local region over $\mathbb{C}$, after 
+      3-completion (Stahn)
+    state: cited
+    origin: literature
+    atlas: [stahn_tau_local_betti_3]
+    text: atlas
+  - label: at:stahn-tau-local-betti-5
+    kind: theorem
+    title: Complex realization is an isomorphism in the $\tau$-local region over $\mathbb{C}$, after 
+      5-completion (Stahn)
+    state: cited
+    origin: literature
+    atlas: [stahn_tau_local_betti_5]
+    text: atlas
+  - label: at:stahn-tau-local-betti-7
+    kind: theorem
+    title: Complex realization is an isomorphism in the $\tau$-local region over $\mathbb{C}$, after 
+      7-completion (Stahn)
+    state: cited
+    origin: literature
+    atlas: [stahn_tau_local_betti_7]
+    text: atlas
+  - label: at:afh-hopf-quadrics-complex
+    kind: theorem
+    title: Complex realization hits $\Sigma^{2i+1}\eta$ and $\Sigma^{2i}\eta^2$ on punctured affine spaces 
+      over $\mathbb{C}$
+    state: cited
+    origin: literature
+    atlas: [afh_hopf_quadrics_complex]
+    text: atlas
+  - label: at:afh-alpha1-squared-realization-onto-pi-9-s3
+    kind: theorem
+    title: Complex realization is onto $\pi_9(S^3)$ from $\pi_{9,6}$ and $\pi_{9,5}$ of 
+      $\mathbb{A}^2\smallsetminus0$
+    state: cited
+    origin: literature
+    atlas: [afh_alpha1_squared_realization_onto_pi_9_s3]
+    text: atlas
+  - label: at:af-sl2-realization-onto-pi-2p-s3
+    kind: theorem
+    title: Complex realization of $\mathrm{SL}_2$ is onto $\pi_6(S^3)$ and $\pi_{10}(S^3)$
+    state: cited
+    origin: literature
+    atlas: [af_sl2_realization_onto_pi_2p_s3]
+    text: atlas
+  - label: at:af-a3-realization-onto-pi-12-s5
+    kind: theorem
+    title: Complex realization is onto $\pi_{12}(S^5)$ from $\pi_{12,7}(\mathbb{A}^3\smallsetminus0)$
+    state: cited
+    origin: literature
+    atlas: [af_a3_realization_onto_pi_12_s5]
+    text: atlas
+  - label: at:complex-realization-morel-diagonal
+    kind: theorem
+    title: Complex realization on $\pi_{p,q}(S^{p,q})$ is the isomorphism 
+      $\mathrm{GW}(\mathbb{C})\cong\mathbb{Z}$
+    state: cited
+    origin: literature
+    atlas: [complex_realization_morel_diagonal]
+    text: atlas
+  - label: at:complex-realization-morel-eta-eta2
+    kind: theorem
+    title: Complex realization on Morel's line one and two weights up hits $\eta$ and $\eta^2$
+    state: cited
+    origin: literature
+    atlas: [complex_realization_morel_eta_eta2]
+    text: atlas
+  - label: at:complex-msl-iso
+    kind: theorem
+    title: Complex realization of $\operatorname{SL}_n$ at the edge of the stable range
+    state: cited
+    origin: literature
+    atlas: [complex_msl_iso]
+    text: atlas
+  - label: at:complex-msp-iso
+    kind: theorem
+    title: Complex realization of $\operatorname{Sp}_n$ at the edge of the stable range
+    state: cited
+    origin: literature
+    atlas: [complex_msp_iso]
+    text: atlas
+  - label: at:complex-mexc-g2-iso
+    kind: theorem
+    title: Complex realization of $G_2$
+    state: cited
+    origin: literature
+    atlas: [complex_mexc_g2_iso]
+    text: atlas
+  - label: at:afw-real-mw-line
+    kind: theorem
+    title: Real realization on the Milnor–Witt line of $\mathbb{A}^n\smallsetminus0$
+    state: cited
+    origin: literature
+    atlas: [afw_real_mw_line]
+    text: atlas
+  - label: at:afw-real-a3-minus-0
+    kind: theorem
+    title: Real realization on $\pi_3$ of $\mathbb{A}^3\smallsetminus0$ and its contractions
+    state: cited
+    origin: literature
+    atlas: [afw_real_a3_minus_0]
+    text: atlas
+  - label: at:af-real-realization-a3-onto-pi3-s2
+    kind: theorem
+    title: Real realization of $\mathbb{A}^3\smallsetminus0$ is onto $\pi_3(S^2)$ in weights $0$ to $5$
+    state: cited
+    origin: literature
+    atlas: [af_real_realization_a3_onto_pi3_s2]
+    text: atlas
+  - label: at:dugger-isaksen-iso
+    kind: theorem
+    title: R-motivic and C₂-equivariant stems agree in a range
+    state: cited
+    origin: literature
+    atlas: [dugger_isaksen_iso]
+    text: atlas
+  - label: at:dugger-isaksen-inj
+    kind: theorem
+    title: R-motivic to C₂-equivariant, injective edge
+    state: cited
+    origin: literature
+    atlas: [dugger_isaksen_inj]
+    text: atlas
+  - label: at:bgi-iso
+    kind: theorem
+    title: R-motivic and C₂-equivariant stems agree in a wider range
+    state: cited
+    origin: literature
+    atlas: [bgi_iso]
+    text: atlas
+  - label: at:bgi-inj
+    kind: theorem
+    title: R-motivic to C₂-equivariant, injective edge (wider range)
+    state: cited
+    origin: literature
+    atlas: [bgi_inj]
+    text: atlas
+  - label: at:bhs-c2-weight-zero
+    kind: theorem
+    title: $C_2$-realization is an isomorphism in weight zero over $\mathbb{R}$
+    state: cited
+    origin: literature
+    atlas: [bhs_c2_weight_zero]
+    text: atlas
+  - label: at:heller-ormsby-iso
+    kind: theorem
+    title: $C_2$-realization is an isomorphism on integral stems in a range
+    state: cited
+    origin: literature
+    atlas: [heller_ormsby_iso]
+    text: atlas
+  - label: at:heller-ormsby-inj
+    kind: theorem
+    title: $C_2$-realization is injective on integral stems at the edge of the range
+    state: cited
+    origin: literature
+    atlas: [heller_ormsby_inj]
+    text: atlas
+  - label: at:heller-ormsby-p-complete-iso-3
+    kind: theorem
+    title: R-motivic and C₂-equivariant stems agree in a range after 3-completion
+    state: cited
+    origin: literature
+    atlas: [heller_ormsby_p_complete_iso_3]
+    text: atlas
+  - label: at:heller-ormsby-p-complete-inj-3
+    kind: theorem
+    title: R-motivic to C₂-equivariant, injective edge after 3-completion
+    state: cited
+    origin: literature
+    atlas: [heller_ormsby_p_complete_inj_3]
+    text: atlas
+  - label: at:heller-ormsby-p-complete-iso-5
+    kind: theorem
+    title: R-motivic and C₂-equivariant stems agree in a range after 5-completion
+    state: cited
+    origin: literature
+    atlas: [heller_ormsby_p_complete_iso_5]
+    text: atlas
+  - label: at:heller-ormsby-p-complete-inj-5
+    kind: theorem
+    title: R-motivic to C₂-equivariant, injective edge after 5-completion
+    state: cited
+    origin: literature
+    atlas: [heller_ormsby_p_complete_inj_5]
+    text: atlas
+  - label: at:heller-ormsby-p-complete-iso-7
+    kind: theorem
+    title: R-motivic and C₂-equivariant stems agree in a range after 7-completion
+    state: cited
+    origin: literature
+    atlas: [heller_ormsby_p_complete_iso_7]
+    text: atlas
+  - label: at:heller-ormsby-p-complete-inj-7
+    kind: theorem
+    title: R-motivic to C₂-equivariant, injective edge after 7-completion
+    state: cited
+    origin: literature
+    atlas: [heller_ormsby_p_complete_inj_7]
+    text: atlas

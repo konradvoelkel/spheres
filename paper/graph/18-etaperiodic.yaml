@@ -2,39 +2,40 @@ title: The sphere with the Hopf map inverted
 part: Motivic homotopy
 reason: It is a localization of the motivic stable stems, so it comes after them.
 nodes:
-- label: inp:bachmann-hopkins
-  kind: input
-  title: Theorem of Bachmann and Hopkins
-  state: sketch
-  origin: literature
-  sources:
-  - [BachmannHopkins2020EtaPeriodic, 'Theorem 8.1 (v4, p. 48)']
-- label: eta:general
-  kind: theorem
-  title: The periodic stems over a field
-  state: complete
-  origin: literature
-  atlas: [bh_eta_periodic_negative, bh_eta_periodic_stem_0, bh_eta_periodic_stems_4n_minus_1, bh_eta_periodic_stems_4n,
-    bh_eta_periodic_stems_odd_only]
-  uses: ['inp:bachmann-hopkins']
-- label: eta:complex
-  kind: theorem
-  title: Over the complex numbers
-  state: complete
-  origin: literature
-  atlas: [bh_eta_periodic_over_c, bh_eta_periodic_over_c_zero]
-  uses: ['eta:general']
-- label: eta:real
-  kind: theorem
-  title: Over the real numbers
-  state: complete
-  origin: literature
-  atlas: [bh_eta_periodic_over_r_4n_minus_1, bh_eta_periodic_over_r_other]
-  uses: ['eta:general']
-- label: at:gheorghe-isaksen-eta-local
-  kind: theorem
-  title: Inverting $\eta$ changes nothing above the line $w=\frac35s+1$ over $\mathbb{C}$, after 2-completion
-  state: cited
-  origin: literature
-  atlas: [gheorghe_isaksen_eta_local]
-  text: atlas
+  - label: inp:bachmann-hopkins
+    kind: input
+    title: Theorem of Bachmann and Hopkins
+    state: sketch
+    origin: literature
+    sources:
+      - [BachmannHopkins2020EtaPeriodic, 'Theorem 8.1 (v4, p. 48)']
+  - label: eta:general
+    kind: theorem
+    title: The periodic stems over a field
+    state: complete
+    origin: literature
+    atlas: [bh_eta_periodic_negative, bh_eta_periodic_stem_0, bh_eta_periodic_stems_4n_minus_1, 
+          bh_eta_periodic_stems_4n, bh_eta_periodic_stems_odd_only]
+    uses: [inp:bachmann-hopkins]
+  - label: eta:complex
+    kind: theorem
+    title: Over the complex numbers
+    state: complete
+    origin: literature
+    atlas: [bh_eta_periodic_over_c, bh_eta_periodic_over_c_zero]
+    uses: [eta:general]
+  - label: eta:real
+    kind: theorem
+    title: Over the real numbers
+    state: complete
+    origin: literature
+    atlas: [bh_eta_periodic_over_r_4n_minus_1, bh_eta_periodic_over_r_other]
+    uses: [eta:general]
+  - label: at:gheorghe-isaksen-eta-local
+    kind: theorem
+    title: Inverting $\eta$ changes nothing above the line $w=\frac35s+1$ over $\mathbb{C}$, after 
+      2-completion
+    state: cited
+    origin: literature
+    atlas: [gheorghe_isaksen_eta_local]
+    text: atlas
