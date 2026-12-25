@@ -31,7 +31,8 @@ def test_a_cycle_a_gap_and_a_wrong_reference_are_found(
     chapters[1].nodes[1] = dataclasses.replace(
         second, sources=[["Nobody1900", "p. 1"]]
     )
-    dropped = chapters[-1].nodes.pop()
+    dropped = next(n for n in chapters[-1].nodes if n.notes)
+    chapters[-1].nodes.remove(dropped)
     broken.chapters = chapters
     found = "\n".join(paper.problems(broken))
     assert f"{first.label} uses {second.label}, which comes later" in found
