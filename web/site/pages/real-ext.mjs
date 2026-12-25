@@ -83,7 +83,7 @@ const list = (c) => {
 };
 const free = all.filter((c) => c.killed === null && c.coweight > 0);
 const title = "Ext over ℝ at the prime 2: classes and charts";
-const description = `Ext over the ℝ-motivic Steenrod algebra at 2 as a module over 𝔽₂[ρ], computed for the atlas to stem ${T.stems_to} and stem − weight ${T.coweight_to}: charts, names, ρ-torsion, products with h₀ and h₁.`;
+const description = `Ext over the ℝ-motivic Steenrod algebra at 2 over 𝔽₂[ρ], computed to stem ${T.stems_to} and coweight ${T.coweight_to}: charts, names, ρ-torsion, products with h₀ and h₁.`;
 page(PATH, {
   sided: true,
   above: SUB(PATH),

@@ -6289,6 +6289,14 @@ references:
       $\neq2$), Theorems A, B and C. Corollaries 4.2 and 4.3 (p. 10), Theorems 5.13 and 5.14 (p. 23) and Theorem
       7.1 (p. 29) read. The proofs were not checked.
     proofs_unchecked: true
+  - id: Lin2026Kervaire
+    type: preprint
+    authors: [Weinan Lin]
+    title: The length of Kervaire differentials in the Adams spectral sequence
+    year: 2026
+    arxiv: '2612.33289'
+    contains: >-
+      A preprint of December 2026, not refereed; the author says that AI had a substantial part in finding and completing the proofs, which the author reviewed.
   - id: LinWangXu2024Machine
     type: preprint
     authors:
@@ -11055,7 +11063,7 @@ families:
       commutator induces
       $\KMW_{2i}/\big((1+\varepsilon^i)\KMW_{2i}+\rho^{i-2}\KMW_{i+2}\big)\cong\gamma_2\mathbf{P}_i/\gamma_3\mathbf{P}_i$
       ($\rho=[-1]$, $\varepsilon=-\langle-1\rangle$), and the triple commutator gives $\KM_{3i}/3\cong\gamma_3\mathbf{P}_i$.
-      Already $\pi^{\mathbb{A}^1}_1(S^{4,3})$ has class $3$. Du's presentation $\mathcal{S}(N_i)\cong\mathbf{P}_i$ holds as for
+      Already $\pi^{\mathbb{A}^1}_1(S^{4,3})$ has class $3$. Over an algebraically closed or real closed base, sections over a field of transcendence degree $3i$, and no less, show the class $3$ (Corollary 4.8). Du's presentation $\mathcal{S}(N_i)\cong\mathbf{P}_i$ holds as for
       even $i$ (`pi1_s1_gm_even`).
     techniques:
       - {id: a1_hurewicz, role: primary}
@@ -12812,6 +12820,39 @@ families:
       note: >-
         Corollaries 4.2, 4.3 (p. 10) and Theorems 5.13, 5.14 (p. 23) read in the text layer; Du's notation $K_i=\KMW_i$, $\mathbf{k}_j(\ell)=\KM_j/\ell$ on pp. 1–2. Proofs not read.
     added: '2026-12-22'
+  - id: pi1_s1_gm_far_contractions_odd
+    atlas: motivic_unstable
+    title: '$\pi_{1+b,b}$ of $S^{i+1,i}$, odd $i$, $2i<b<3i$'
+    params: [i, b]
+    where: i >= 3 and i % 2 == 1 and b >= 2*i + 1 and b <= 3*i - 1
+    target: {p: 1 + i, q: i}
+    source: {a: 1 + b, b: b}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\W\oplus\W/2\oplus\KM_{@{3*i-b}}/3', plain: 'W + W/2 + K^M_@{3*i-b}/3'}
+    statement: >-
+      For odd $i\geq3$ and $2i<b<3i$, $\pi^{\mathbb{A}^1}_{1+b,b}(S^{i+1,i})\cong\W\oplus\W/2\oplus\KM_{3i-b}/3$. The same argument gives the sheaves farther out, which are not shown in the table: $\W\oplus\W/2\oplus\mathbb{Z}/3$ for $b=3i$, $i$ odd, and
+      $\W\oplus\W/2$ for $b>3i$, $i$ odd, and for $b>2i$, $i\geq4$ even.
+    sketch: >-
+      Du's Theorem 4.1 gives $\KMW_{i-b}\oplus(C_2)_{-b}\oplus(C_3)_{-b}$ for $b\geq i-2$. Here $\KMW_{i-b}=\W$ since $b>i$, and $(C_2)_{-b}\cong\W/2$ for $b>2i$ by his Theorem 5.14; $C_3$ is $\KM_{3i}/3$ for odd $i$ and $0$ for even $i$. Du states the parts; that they give the whole sheaf for $b>2i$ is the atlas's remark.
+    techniques:
+      - {id: contractions, role: primary}
+      - {id: milnor_witt_k_theory, role: contributory}
+    citations:
+      - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem 4.1 (v1, p. 9)', role: original, note: 'the splitting of the b-fold contraction for b ≥ i − 2; the third summand for odd i'}
+      - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem 5.14 (v1, p. 23)', role: original, note: '(C₂)_{−(2i+s)} ≅ W/2W for s > 0'}
+      - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem A (v1, p. 2)', note: 'class 2 in even weight; γ_3 P_r ≅ K^M_{3r}/3 in odd weight'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Theorems 4.1 and 5.14 read on the page images of pp. 9 and 23 of arXiv 2612.28733v1, Theorem A earlier. The proofs were not checked. A preprint, not refereed.
+    added: '2026-12-25'
   - id: abh_first_stem_suspended
     atlas: motivic_unstable
     title: First stem of $S^s_s\wedge\mathbb{G}_m^{\wedge d}$, $s\geq4$
@@ -36109,6 +36150,7 @@ problems:
       - {date: 1984, event: 'dimension 62: a class θ_5 ∈ π_62 detected by φ_{5,5} exists, built from relations amongst Toda brackets', ref: BarrattJonesMahowald1984, locator: 'Theorem 2.1 (pp. 536–537)'}
       - {date: 2009, event: 'h_j² does not survive for j ≥ 7: no θ_j, so only dimensions 2, 6, 14, 30, 62 and possibly 126', ref: HillHopkinsRavenel2016, locator: 'Theorem 1.1 and the paragraph after it (v4, p. 2)', note: 'arXiv 0908.3724 (2009); published in the Annals in 2016; 126 left open there'}
       - {date: 2024, event: 'dimension 126 exists; so exactly 2, 6, 14, 30, 62, 126', ref: LinWangXu2024, locator: 'Theorem 1.1, Corollary 1.2 (v2, p. 1)'}
+      - {date: '2026-12', event: 'the nonzero differentials on h_i², i ≥ 7, get arbitrarily long', ref: Lin2026Kervaire, locator: 'Theorem 1.1 (v1, p. 2)'}
     about: [{atlas: classical_stable, source: {k: 126}}]
     verification:
       level: citation_checked
@@ -36599,6 +36641,7 @@ problems:
       - {date: 2023, event: 'still open on the 3-line and above; on the 3-line only the families {h_j²h_{j+k+1} + h_{j+1}h_{j+k}²}, k ≥ 2, remain', ref: BurklundXu2023, locator: 'Remark 1.21 (v3, p. 4)'}
       - {date: '2026-02', event: 'the family e_j on the 4-line: d_2(e_j) = h_0x_{j−1} ≠ 0 for j ≥ 2', ref: LiLi2026EFamily, locator: 'Theorem 1.8 (v1, p. 2); Corollary 1.9 and Remark 1.10 (v1, p. 3)', note: 'still open on the 3-line: the families {h_j²h_{j+k+1} + h_{j+1}h_{j+k}²}, k ≥ 2 (v1, p. 2)'}
       - {date: '2026-11', event: 'the families f_j, p_j, D_3(j), p′_j on the 4-line support nonzero differentials for all j; of the seven indecomposable families of the 4-line only d_j and g_{j+1} remain', ref: BensonLi2026Uniform, locator: 'Theorem 1.4 and the paragraphs after Remark 1.1 (v1, p. 3)', note: 'the paper calls the fate of d_j settled in joint work in progress, not yet out'}
+      - {date: '2026-12', event: 'the length of the differential on h_i² tends to infinity: with d_r(h_i²) ≠ 0 for r = r_i, lim inf r_i/i ≥ 1/2; this disproves the Uniform Doomsday Conjecture of Burklund and Xu, a stronger statement than Minami''s, which stays open', ref: Lin2026Kervaire, locator: 'Theorem 1.1 and the paragraph before it (v1, p. 2)'}
     about: [atlas: classical_stable]
     verification:
       level: citation_checked
