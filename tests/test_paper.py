@@ -3,11 +3,17 @@
 from __future__ import annotations
 
 import dataclasses
+import os
 
 import paper_tex
 import pytest
 
 import paper
+
+pytestmark = pytest.mark.skipif(
+    os.environ.get("PAPER") != "1",
+    reason="the paper is a paused draft (paper/README.md); PAPER=1 runs it",
+)
 
 
 @pytest.fixture(scope="module")

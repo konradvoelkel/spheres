@@ -1,5 +1,17 @@
 # The proofs behind the atlas
 
+**Preliminary research draft, paused on 2026-12-25.** We do not find it useful for human readers yet. It stays here for our
+own use, is linked from nowhere, and is to be resumed later. Meanwhile it does not follow the atlas.
+
+To resume:
+
+- merge the state of the atlas: `uv run python scripts/paper.py check` lists the facts that have no statement yet; `PAPER=1 uv run pytest tests/test_paper.py` runs the
+  tests, which are skipped otherwise, so that a new fact of the atlas does not fail the check of the repository;
+- decide what would make the text useful for human readers;
+- prove in full the sketches of our own conclusions (`gap` in the graph): `c2s:split`, `c2s:pi-15-8`, `c2s:weight-12`, `com:toda-65`;
+- rule H (`com:rule-h`): a source or a proof for the facts on the synthetic sphere of the ℂ-motivic Adams spectral sequence;
+- then proofs instead of citations or sketches for the rational stems, the exponents, Bott periodicity and the $e$-invariant, and after that the motivic stable stems.
+
 A paper with the proofs of the facts of the atlas in plain English, written to be formalized from: every statement
 stands alone, names what it uses, and says how far it is proved here. English, LaTeX, one file per chapter.
 

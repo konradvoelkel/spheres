@@ -378,12 +378,9 @@ Needs Konrad:
   it publishes tags and an olean cache, or shares a mathlib commit with a TauCeti tag.
 - [ ] Lean: mathlib asks for the `module` keyword in importing files (warning only); adopt when stubs need `public` exports.
 
-### The proof paper (`paper/README.md`)
+### The proof paper (paused)
 
-- [ ] Sketches of our own conclusions, to be proved in full (the `gap` in `paper/graph/` says what is open): `c2s:split`, `c2s:pi-15-8`, `c2s:weight-12`, `com:toda-65`.
-- [ ] Rule H (`com:rule-h`) is a sketch: the facts on the synthetic sphere of the $\mathbb C$-motivic Adams spectral sequence have no source yet, or need a proof.
-- [ ] Next, in the order of use: proofs instead of citations for the rational stems, the exponents, Bott periodicity and the $e$-invariant; then the motivic stable stems.
-- [ ] Konrad: whether the PDF goes on the site.
+- [ ] Resume the draft in `paper/` when Konrad says so; first question: what would make it useful for human readers. What is open is in `paper/README.md`.
 
 ## M14 — `v1.0.0`, with a DOI (after M13)
 
