@@ -21,11 +21,11 @@ nodes:
     state: complete
     origin: literature
     atlas: [j_so_injective, j_so_surjective]
-    uses: [inp:adams]
+    uses: [sph:stem1, sph:stem3, at:toda-stable-stems, lie:bott-range, inp:adams]
   - label: j:unstable
     kind: corollary
     title: J on the special orthogonal groups in the stable range
     state: complete
     origin: literature
     atlas: [j_stable_injective, j_stable_surjective]
-    uses: [j:stable, lie:stable-range, sph:freudenthal]
+    uses: [sph:freudenthal, lie:stable-range, j:def, j:stable]

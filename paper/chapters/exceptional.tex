@@ -1,0 +1,247 @@
+\generated{at:su-2n-plus-3-zero}
+
+\generated{at:su-2n-plus-2-even}
+
+\generated{at:su-2n-plus-2-odd}
+
+\generated{at:su-2n-plus-3-even}
+
+\generated{at:su-2n-plus-3-odd}
+
+\generated{at:mimura-toda-1964-su}
+
+\generated{at:oguchi-1964-unitary}
+
+\generated{at:furukawa-1978-su}
+
+\generated{at:oda-1978-su}
+
+\generated{at:mimura-toda-1964-sp}
+
+\generated{at:furukawa-1978-sp}
+
+\generated{at:oda-1978-sp}
+
+\generated{at:kervaire-1960-so}
+
+\generated{at:mimura-1967-so}
+
+\generated{at:kachi-mukai-1999-so}
+
+\generated{at:kachi-mukai-2000-so}
+
+\generated{at:yang-2026-so-23}
+
+\generated{at:yang-2026-so-23-integral}
+
+\generated{at:yang-2026-so-24}
+
+\generated{at:yang-2026-so-25}
+
+\generated{at:yang-2026-so-26}
+
+\generated{at:yang-2026-so-27}
+
+\generated{at:yang-2026-so-28}
+
+\generated{at:yang-2026-so-29}
+
+\generated{at:mimura-1967-exceptional}
+
+\generated{at:g2-degree-23}
+
+\generated{at:mimura-1967-f4-22}
+
+\generated{at:yang-2026-g2}
+
+\generated{at:kachi-1968-e678-two-primary}
+
+\generated{at:bott-samelson-e678-low}
+
+\generated{at:kachi-mimura-1999-f4-22}
+
+\generated{at:kachi-mimura-1999-three-primary}
+
+\generated{at:mimura-toda-1970-p-geq-5}
+
+\generated{at:mimura-toda-1970-p-geq-11}
+
+\begin{node}{exc:sequences}
+\begin{enumerate}
+\item There is a fibre bundle $\SU(3)\to G_2\to S^6$, and its sequence of homotopy groups is exact.
+\item There is a fibre bundle $G_2\to\Spin(7)\to S^7$, and its sequence of homotopy groups is exact. For $i\ge2$,
+$\pi_i(\Spin(7))\cong\pi_i(\SO(7))$.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+$G_2$ acts transitively on the unit sphere $S^6$ of the octonions with real part $0$ with stabilizer $\SU(3)$, and $\Spin(7)$ acts transitively on $S^7$
+through its spin representation with stabilizer $G_2$; both facts are quoted from the source. The orbit map $G\to G/H$ of a closed subgroup of a
+compact Lie group is a fibre bundle, so \nref{inp:les} applies. $\Spin(7)\to\SO(7)$ is a covering, so \nref{inp:covering} gives the last claim.
+\end{nodeproof}
+
+\begin{node}{exc:f4-spin9}
+$\pi_i(\Spin(9))\to\pi_i(F_4)$ is an isomorphism for $i\le6$.
+\end{node}
+\begin{nodeproof}
+$F_4/\Spin(9)$ is the octonionic projective plane $\Pi$ (quoted from the source), which has a cell structure with cells of dimension $0$, $8$ and $16$
+(\src{Hatcher2002}, Example 4.47). So $\pi_i(\Pi)=0$ for $i\le7$ by \nref{inp:cellular}. In the exact sequence of
+$\Spin(9)\to F_4\to\Pi$ (\nref{inp:les}) the groups $\pi_{i+1}(\Pi)$ and $\pi_i(\Pi)$ are zero for $i\le6$.
+\end{nodeproof}
+
+\generated{exc:g2-spin7}
+
+\begin{node}{exc:so14}
+$\pi_{14}(\SO(10))\cong\pi_{14}(\SO(11))\cong\Z/8$ and $\pi_{14}(\SO(12))\cong\Z/4\oplus\Z/24$.
+\end{node}
+\begin{nodeproof}
+By Kervaire the three groups are $\Z/8d$, $\Z/8d$ and $\Z/4\oplus\Z/24d$ with $d\in\{1,2\}$, one $d$ for each group (\src{Kervaire1960}, p.~161). We show
+$d=1$ with the sequences of \nref{lie:fibrations}. The groups of spheres are from \nref{at:toda-unstable-table}, those of $\SO(9)$ from
+\nref{at:mimura-1967-so}, those of $\SO(11)$ and $\SO(12)$ in the degrees $11$ to $13$ from \nref{at:kervaire-1960-so}.
+\begin{steps}
+\item $\pi_{14}(\SO(9))=\Z/8\oplus\Z/2\to\pi_{14}(\SO(10))\to\pi_{14}(S^9)=0$ is exact. So $\pi_{14}(\SO(10))$ is a quotient of a group in which $8x=0$ for all
+$x$; it is cyclic of order $8d$, so $d=1$.
+\item $\pi_{15}(S^{10})=0\to\pi_{14}(\SO(10))\to\pi_{14}(\SO(11))\to\pi_{14}(S^{10})=0$ is exact, so $\pi_{14}(\SO(11))\cong\Z/8$.
+\item The sequence of $\SO(11)\to\SO(12)\to S^{11}$ is, from $\pi_{15}(S^{11})$ to $\pi_{11}(\SO(11))$,
+\begin{multline*}
+0\to\Z/8\to\pi_{14}(\SO(12))\xrightarrow{a}\Z/24\xrightarrow{b}(\Z/2)^2\xrightarrow{c}(\Z/2)^2\xrightarrow{d}\Z/2\\
+\xrightarrow{e}\Z/2\xrightarrow{f}(\Z/2)^2\xrightarrow{g}\Z/2\xrightarrow{h}\Z.
+\end{multline*}
+$h=0$, since $\Z$ is torsion-free. So $g$ is onto, $\ker g=\im f$ has order $2$, $f$ is injective, $e=0$, $d$ is onto, $\ker d=\im c$ has order $2$,
+$\ker c=\im b$ has order $2$, and $\im a=\ker b$ has order $12$.
+\item By \nref{alg:orders}, $|\pi_{14}(\SO(12))|=8\cdot12=96$. The order of $\Z/4\oplus\Z/24d$ is $96d$, so $d=1$.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{exc:so15}
+$\pi_{15}(\SO(10))\cong\Z\oplus(\Z/2)^2$.
+\end{node}
+\begin{nodeproof}
+Groups of spheres are from \nref{at:toda-unstable-table}, $\pi_{14}(\SO(9))=\Z/8\oplus\Z/2$ and $\pi_{15}(\SO(9))=\Z\oplus(\Z/2)^3$ from
+\nref{at:mimura-1967-so}, $\pi_{15}(\SO(11))=\Z\oplus\Z/2$ from \nref{at:kervaire-1960-so}. The sequences are those of \nref{lie:fibrations}.
+\begin{steps}
+\item $\pi_{16}(S^9)=\Z/240\xrightarrow{\partial}\pi_{15}(\SO(9))\to\pi_{15}(\SO(10))\to\pi_{15}(S^9)=\Z/2\xrightarrow{\partial'}\pi_{14}(\SO(9))\to
+\pi_{14}(\SO(10))\to\pi_{14}(S^9)=0$ is exact. By \nref{exc:so14} the last non-zero group has $8$ elements, so the kernel of the map onto it has
+$16/8=2$ elements. This is $\im\partial'$, so $\partial'$ is injective, and $\pi_{15}(\SO(10))\cong\pi_{15}(\SO(9))/\im\partial$.
+\item $\im\partial$ is cyclic and finite. By \nref{alg:torsion-image} it lies in $(\Z/2)^3$, so it has at most two elements, and
+$\pi_{15}(\SO(10))\cong\Z\oplus(\Z/2)^3$ or $\Z\oplus(\Z/2)^2$.
+\item $\pi_{16}(S^{10})=\Z/2\to\pi_{15}(\SO(10))\to\pi_{15}(\SO(11))=\Z\oplus\Z/2$ is exact. The torsion subgroup of $\pi_{15}(\SO(10))$ maps to $\Z/2$ with a
+kernel of at most two elements, so it has at most four elements. This leaves the second group in (2).\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{inp:harris}
+Let $p$ be an odd prime and $m\ge1$, $i\geq2$. Then $\pi_i(\SO(2m+1))_{(p)}\cong\pi_i(\Sp(m))_{(p)}$ and
+$\pi_i(\SO(2m+2))_{(p)}\cong\pi_i(\SO(2m+1))_{(p)}\oplus\pi_i(S^{2m+1})_{(p)}$.
+\end{node}
+
+\begin{node}{exc:so21-22}
+The integral groups $\pi_{21}(\SO(n))$ for $10\le n\le16$ and $\pi_{22}(\SO(n))$ for $10\le n\le20$ are those of the table
+\atlasid{hirato\_kachi\_mukai\_2006\_so}: the $2$-primary parts are those of the source, the odd parts are
+\begin{center}
+\begin{tabular}{c|ccccccc}
+$n$&$10$&$11$&$12$&$13$--$15$&$16$&$17$--$19$&$20$\\\hline
+$\pi_{21}$&$\Z/3$&$0$&$\Z/3$&$0$&$0$&&\\
+$\pi_{22}$&$\Z/155925\oplus\Z/3$&$\Z/155925$&$\Z/155925\oplus\Z/63$&$0$&$\Z/15$&$0$&$\Z/3$
+\end{tabular}
+\end{center}
+\end{node}
+\begin{nodeproof}
+All groups here are finite, so by \nref{alg:primary} it is enough to find the odd parts. We use \nref{inp:harris} for every odd $p$.
+\begin{steps}
+\item $n=2m+1$ odd, $m\ge5$. The odd part is that of $\pi_i(\Sp(m))$. $\pi_{21}(\Sp(m))=\Z/2$, as $21<4m+2$ (\nref{lie:bott-range}), so the odd part is $0$.
+$\pi_{22}(\Sp(5))=\Z/(2\cdot11!)$ (\nref{lie:sp-4n2}), and $11!=2^8\cdot155925$. For $m\ge6$, $\pi_{22}(\Sp(m))=0$ (\nref{lie:bott-range}).
+\item $n=2m+2$ even. The odd part is the sum of that of $\SO(2m+1)$ and that of $\pi_i(S^{2m+1})$. For $m=4$ the odd parts of $\pi_{21}(\SO(9))=\Z/12$ and of
+$\pi_{22}(\SO(9))=\Z/2494800\oplus\Z/8\oplus(\Z/2)^2$ are $\Z/3$ and $\Z/155925$ (\nref{at:mimura-1967-so}).
+\item The odd parts of $\pi_i(S^{2m+1})$, for $S^9$ and $S^{11}$ from \nref{at:toda-unstable-table} and \nref{at:toda-1962-unstable-tables}, for the larger spheres, where the stem is stable (\nref{sph:freudenthal}), from \nref{at:toda-stable-stems}. $i=21$: on $S^9$ (stem $12$) $0$, on
+$S^{11}$ (stem $10$) $\Z/3$, on $S^{13}$ (stem $8$) $0$, on $S^{15}$ (stem $6$) $0$. $i=22$: on $S^9$ (stem $13$) $\Z/3$, on $S^{11}$ (stem $11$) $\Z/63$, on
+$S^{13}$ (stem $9$) $0$, on $S^{15}$ (stem $7$) $\Z/15$, on $S^{17}$ (stem $5$) $0$, on $S^{19}$ (stem $3$) $\Z/3$.
+\item Adding (1) or (2) and (3) gives the table.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{inp:toda-p}
+Localized at $5$, $\pi_{25}(S^3)\cong\Z/5$ is generated by $\alpha_1(3)\circ\alpha_2(10)$, where $\alpha_1(3)\in\pi_{10}(S^3)$ and
+$\alpha_2(10)\in\pi_{25}(S^{10})$, $E\alpha_2(10)=\alpha_2(11)\in\pi_{26}(S^{11})$; and $\pi_{25}(S^{11})_{(5)}=0$.
+\end{node}
+
+\begin{node}{inp:mt-p}
+\begin{enumerate}
+\item Localized at $5$, $G_2$ is homotopy equivalent to the total space of a fibration $S^3\to B_1(5)\to S^{11}$ whose boundary map satisfies
+$\partial(Ex)=\alpha_1(3)\circ x$ for $x\in\pi_{i-1}(S^{10})$.
+\item Localized at a prime $p\ge7$, $G_2$ is homotopy equivalent to $S^3\times S^{11}$. Localized at a prime $p\ge17$, $E_6$ is homotopy
+equivalent to $S^3\times S^9\times S^{11}\times S^{15}\times S^{17}\times S^{23}$.
+\item $\pi_i(E_6)$ is finitely generated; for $i\ge3$ its rank is $1$ for $i=3,9,11,15,17,23$ and $0$ otherwise.
+\end{enumerate}
+\end{node}
+
+\begin{node}{exc:g2-25}
+$\pi_{25}(G_2)\cong\Z/224\oplus\Z/2$.
+\end{node}
+\begin{nodeproof}
+$\pi_{25}(G_2)$ is finitely generated and of rank $0$, because $G_2$ and $S^3\times S^{11}$ have the same rational homotopy groups by
+\nref{inp:mt-p}(b) (localize at $7$), which vanish in degree $25$ by \nref{fin:rational-unstable}. So by \nref{alg:primary} it is the sum of its
+primary parts.
+\begin{steps}
+\item At $2$ it is $\Z/32\oplus\Z/2$ (\nref{at:yang-2026-g2}). At $3$ it is $0$ (\nref{at:kachi-mimura-1999-three-primary}).
+\item At $5$, by \nref{inp:mt-p}(a), $\pi_{26}(S^{11})\xrightarrow{\partial}\pi_{25}(S^3)\to\pi_{25}(G_2)\to\pi_{25}(S^{11})$ is exact after localization. By
+\nref{inp:toda-p} the last group is $0$, and $\partial(\alpha_2(11))=\partial(E\alpha_2(10))=\alpha_1(3)\circ\alpha_2(10)$ generates $\pi_{25}(S^3)_{(5)}$. So
+$\pi_{25}(G_2)_{(5)}=0$.
+\item At $p\ge7$ the group is $\pi_{25}(S^3)_{(p)}\oplus\pi_{25}(S^{11})_{(p)}$ by \nref{inp:mt-p}(b). We use \nref{fin:first-p-torsion}. For $S^{11}$:
+$11+2p-3\ge22$; for $p=7$, $22<25<11+28-6=33$, so the group is $0$; for $p\ge11$, $25<11+2p-3$, so it is $0$.
+\item For $S^3$: for $p=7$, $25=4p-3$, so the group is $\Z/7$. For $p=11$, $2p=22<25<4p-3=41$, so it is $0$. For $p\ge13$, $25<2p$, so it is $0$.
+\item The sum is $\Z/32\oplus\Z/2\oplus\Z/7\cong\Z/224\oplus\Z/2$.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{inp:mimura-f4}
+Localized at $2$ there is an exact sequence
+$\pi_{24}(X)\xrightarrow{\Delta}\pi_{23}(G_2)\to\pi_{23}(F_4)\to\pi_{23}(X)\xrightarrow{\Delta}\pi_{22}(G_2)$, with $X=S^{15}\cup_\sigma e^{23}$.
+\begin{enumerate}
+\item The last $\Delta$ is a map from $\Z_{(2)}\oplus\Z/2$ onto $\Z/8\oplus\Z/2$ that is not zero on the torsion subgroup.
+\item The cokernel of the first $\Delta$ has order $4$, and $\pi_{23}(G_2)_{(2)}$ has order $8$.
+\item Let $p\colon G_2\to S^6$ be the projection. $p_*\Delta(\iota_{15})=\bar\nu_6+\varepsilon_6$, where $\iota_{15}$ is the class of
+$S^{15}\subset X$; and $\Delta(\iota_{15}\circ E\alpha)=\Delta(\iota_{15})\circ\alpha$.
+\item $\pi_{23}(F_4)\cong\Z\oplus G$ with a group $G$ of order $4$; it has no odd torsion.
+\end{enumerate}
+\end{node}
+
+\begin{node}{inp:toda-64}
+$\sigma_{14}\circ\eta_{21}=\bar\nu_{14}+\varepsilon_{14}$ in $\pi_{22}(S^{14})$, and $\sigma_{14}\circ\eta_{21}\circ\mu_{22}$ generates a
+direct summand $\Z/2$ of $\pi_{31}(S^{14})$, in particular it is not zero. Here $\mu_{22}=E^8\mu_{14}\in\pi_{31}(S^{22})$, and
+$\bar\nu_{14}+\varepsilon_{14}=E^8(\bar\nu_6+\varepsilon_6)$.
+\end{node}
+
+\begin{node}{exc:f4-23}
+$\pi_{23}(F_4)\cong\Z\oplus\Z/4$.
+\end{node}
+\begin{nodeproof}
+By \nref{inp:mimura-f4}(d) we have to show $G\cong\Z/4$, and may localize at $2$.
+\begin{steps}
+\item By \nref{inp:mimura-f4}(a) the kernel $K$ of the last $\Delta$ is torsion-free: the torsion subgroup $\Z/2$ of the source is mapped
+injectively. So $\pi_{23}(F_4)_{(2)}$ is an extension of the torsion-free group $K$ by the finite group $C=\coker(\pi_{24}(X)\to\pi_{23}(G_2))$, and
+its torsion subgroup is $C$. So $G\cong C$, of order $4$ (b).
+\item By \nref{at:g2-degree-23}, $\pi_{23}(G_2)=\Z/4\{a\}\oplus\Z/2\{b\}$, where $2a$ is in the image of $\pi_{23}(\SU(3))$, so $p_*(2a)=0$. By (1)
+the image $D$ of $\Delta\colon\pi_{24}(X)\to\pi_{23}(G_2)$ has order $8/4=2$.
+\item $D$ contains $z=\Delta(\iota_{15}\circ\mu_{15})=\Delta(\iota_{15})\circ\mu_{14}$, and $p_*z=(\bar\nu_6+\varepsilon_6)\circ\mu_{14}$ by
+\nref{inp:mimura-f4}(c). Its eighth suspension is $(\bar\nu_{14}+\varepsilon_{14})\circ\mu_{22}=\sigma_{14}\circ\eta_{21}\circ\mu_{22}\ne0$ by
+\nref{inp:toda-64}. So $p_*z\ne0$, and $z\ne0$, $z\ne2a$.
+\item So $D=\{0,z\}$, and $z$ is an element of order $2$ other than $2a$: $z=b$ or $z=b+2a$. In both cases $\pi_{23}(G_2)/D$ is generated by the class of $a$,
+and $2a\notin D$. So it is cyclic of order $4$.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{exc:e6}
+For $10\le i\le22$ the group $\pi_i(E_6)$ is the direct sum of $\Z^r$, with $r=1$ for $i=11,15,17$ and $r=0$ otherwise, and the $p$-primary parts in the
+tables \atlasid{kachi\_1968\_e678\_two\_primary} for $p=2$, \atlasid{kachi\_mimura\_1999\_three\_primary} for $p=3$ and
+\atlasid{mimura\_toda\_1970\_p\_geq\_5} for $5\le p\le13$. For $p\ge17$ the $p$-primary part is $0$. The result is the table
+\atlasid{e6\_integral\_from\_primary\_parts}.
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item By \nref{inp:mt-p}(c) and \nref{alg:primary} the group is the sum of $\Z^r$ and its primary parts.
+\item For $p\le13$ the parts are quoted from \nref{at:kachi-1968-e678-two-primary}, \nref{at:kachi-mimura-1999-three-primary} and
+\nref{at:mimura-toda-1970-p-geq-5}.
+\item Let $p\ge17$. By \nref{inp:mt-p}(b) the $p$-primary part is the sum of those of $\pi_i(S^n)$, $n=3,9,11,15,17,23$. By
+\nref{fin:first-p-torsion} the first $p$-torsion of $\pi_*(S^n)$ is in degree $n+2p-3\ge2p\ge34>22$. So it is $0$.\qedhere
+\end{steps}
+\end{nodeproof}

@@ -1,0 +1,257 @@
+\begin{node}{lie:groups}
+$\Orth(n)$, $\U(n)$, $\Sp(n)$ are the groups of the $\R$-, $\C$-, $\Ha$-linear isometries of $\R^n$, $\C^n$, $\Ha^n$ ($\Ha^n$ as a right
+vector space, matrices acting from the left); $\SO(n)$ and $\SU(n)$ are the subgroups of determinant $1$. $e_1,\dots,e_n$ is the standard basis.
+$G(n)\subset G(n+1)$ is the subgroup that fixes $e_{n+1}$, for each of the families $G=\SO,\SU,\Sp$; $G=\bigcup_nG(n)$ with the
+colimit topology. $\Spin(n)\to\SO(n)$, $n\ge3$, is the connected double covering. Forgetting structure, $\Ha^n=\C^{2n}$, gives
+$\Sp(n)\subset\SU(2n)$: the eigenvalues of a quaternionic isometry come in pairs $\lambda,\bar\lambda$, so its complex determinant is $1$.
+\end{node}
+
+\begin{node}{lie:fibrations}
+Evaluation at the last basis vector, $A\mapsto Ae_n$, is a fibre bundle in each of the cases
+\begin{align*}
+\SO(n-1)\to\SO(n)&\to S^{n-1}\ (n\ge2),\\
+\SU(n-1)\to\SU(n)&\to S^{2n-1}\ (n\ge2),\\
+\Sp(n-1)\to\Sp(n)&\to S^{4n-1}\ (n\geq1),
+\end{align*}
+and its long sequence of homotopy groups is exact.
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item Let $G(n)$ act on the unit sphere $S$ of $K^n$, $K=\R,\C,\Ha$. The action is transitive: a unit vector $v$ can be completed to an orthonormal
+basis $(v_1,\dots,v_{n-1},v)$, whose matrix is an isometry that sends $e_n$ to $v$; for $\SO$ and $\SU$, $n\ge2$, multiply $v_1$ by a scalar of
+absolute value $1$ to get determinant $1$. The stabilizer of $e_n$ fixes the orthogonal complement of $e_n$ as a set; it is $G(n-1)$.
+\item There is a local section near $e_n$: for $v$ close to $e_n$ the vectors $v,e_1,\dots,e_{n-1}$ are linearly independent; apply the
+Gram--Schmidt process to them in this order, put $v$ last, and correct the determinant in the first column. This depends continuously on
+$v$. Call the result $s(v)\in G(n)$, $s(v)e_n=v$, for $v\in U$.
+\item $U\times G(n-1)\to p^{-1}(U)$, $(v,B)\mapsto s(v)B$, is a homeomorphism over $U$, with inverse $A\mapsto(Ae_n,s(Ae_n)^{-1}A)$. By
+transitivity the translates of $U$ cover $S$, so $p$ is a fibre bundle.
+\item $S$ is path-connected except for $\SO(1)\to\SO(1)\to S^0$, which is not in the list. So \nref{inp:les} applies.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{lie:stable-range}
+$\pi_i(\SU(n))\to\pi_i(\SU)$ is an isomorphism for $i<2n$ and onto for $i=2n$. $\pi_i(\SO(n))\to\pi_i(\SO)$ is an isomorphism for $i<n-1$ and
+onto for $i=n-1$. $\pi_i(\Sp(n))\to\pi_i(\Sp)$ is an isomorphism for $i<4n+2$ and onto for $i=4n+2$. The same holds with
+$G(N)$, $N\geq n$, in place of $G$. Here $n\ge1$.
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item Let $m(n)$ be $2n$, $n-1$, $4n+2$ for $G=\SU,\SO,\Sp$. $G(n+1)/G(n)$ is the sphere $S^{m(n)+1}$ (\nref{lie:fibrations}), which is
+$m(n)$-connected (\nref{sph:vanishing}). By \nref{hty:range}, $\pi_i(G(n))\to\pi_i(G(n+1))$ is bijective for $i<m(n)$ and onto for
+$i=m(n)$.
+\item $m(n)$ increases strictly with $n$. So for $i\le m(n)$ all later maps $\pi_i(G(n'))\to\pi_i(G(n'+1))$, $n'>n$, are bijective, and the claim
+for $G(N)$ follows.
+\item A compact subset of $G=\bigcup G(n)$ lies in some $G(n)$, since each $G(n)$ is closed in $G(n+1)$. So $\pi_i(G)$ is the colimit of
+the groups $\pi_i(G(N))$.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{lie:rank-one}
+\begin{enumerate}
+\item $\SU(2)\to S^3$, $A\mapsto Ae_1$, is a homeomorphism.
+\item $\Sp(1)$ is the group of the unit quaternions, the sphere $S^3$.
+\item $\SO(2)\cong S^1$; so $\pi_1(\SO(2))\cong\Z$ and $\pi_i(\SO(2))=0$ for $i\ge2$.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+(a) A matrix in $\SU(2)$ has the form $\begin{pmatrix}a&-\bar b\\b&\bar a\end{pmatrix}$ with $|a|^2+|b|^2=1$: its second column is a unit vector
+orthogonal to $(a,b)$, so $\lambda(-\bar b,\bar a)$ with $|\lambda|=1$, and the determinant is $\lambda$. So the first column determines the matrix,
+and every unit vector occurs. (b) An $\Ha$-linear map $\Ha\to\Ha$ is left multiplication by an element $q$, and it is isometric if and only if
+$|q|=1$. (c) A rotation of $\R^2$ is multiplication by a complex number of absolute value $1$. The homotopy groups are those of
+\nref{sph:circle}.
+\end{nodeproof}
+
+\begin{node}{lie:covers}
+There are double coverings $\Sp(1)\to\SO(3)$, $\Sp(2)\to\SO(5)$ and $\SU(4)\to\SO(6)$. So for $i\ge2$, $\pi_i(\Sp(1))\cong\pi_i(\SO(3))$,
+$\pi_i(\Sp(2))\cong\pi_i(\SO(5))$ and $\pi_i(\SU(4))\cong\pi_i(\SO(6))$.
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item \emph{Principle.} Let $\rho\colon G\to G'$ be a homomorphism of compact connected Lie groups of the same dimension with finite kernel. The
+derivative of $\rho$ is injective, because a one-parameter subgroup in the kernel would be infinite; so it is bijective, $\rho$ is open, and its
+image is open and compact, hence all of $G'$. So $\rho$ is a covering with $|\ker\rho|$ sheets. The groups here are
+connected: this follows from \nref{lie:fibrations} by induction, starting with a connected group of rank one (\nref{lie:rank-one}),
+since base and fibre are connected.
+\item $\Sp(1)$ acts on the space $\R^3$ of the quaternions with real part $0$ by $x\mapsto qx\bar q$, isometrically. If $q$ acts trivially, it commutes
+with $i,j,k$, so it is real, $q=\pm1$. Both groups have dimension $3$.
+\item Let $V$ be the real vector space of the matrices $X=\begin{pmatrix}r&q\\\bar q&-r\end{pmatrix}$, $r\in\R$, $q\in\Ha$; $\dim V=5$. These are the
+matrices $X=X^*$ over $\Ha$ with real trace $0$. $\Sp(2)$ acts by $X\mapsto AXA^{-1}$, $A^{-1}=A^*$; this preserves $X=X^*$, and also the real
+part of the trace. $X^2=(r^2+|q|^2)\cdot1$, so the Euclidean norm of $X$ is preserved. If $A$ acts trivially, it commutes with
+$\operatorname{diag}(1,-1)$, so it is diagonal, $A=\operatorname{diag}(a,b)$, and $aq=qb$ for all $q\in\Ha$. With $q=1$, $a=b$, and $a$ commutes with
+all $q$; so $A=\pm1$. $\dim\Sp(2)=3+7=10=\dim\SO(5)$ by \nref{lie:fibrations}.
+\item Let $\SU(4)$ act on $\Lambda^2\C^4$, of complex dimension $6$. Let $\mathrm{vol}=e_1\wedge e_2\wedge e_3\wedge e_4$, and define the antilinear map
+$*$ of $\Lambda^2\C^4$ by $\alpha\wedge{*\beta}=\langle\alpha,\beta\rangle\mathrm{vol}$, where $\langle\,,\rangle$ is linear in the first variable. It
+commutes with $\SU(4)$, which preserves $\langle\,,\rangle$ and $\mathrm{vol}$, and $*e_{12}=e_{34}$, $*e_{34}=e_{12}$, $*e_{13}=-e_{24}$,
+$*e_{24}=-e_{13}$, $*e_{14}=e_{23}$, $*e_{23}=e_{14}$ with $e_{ij}=e_i\wedge e_j$; so $**=1$. The fixed space of $*$ is a real vector space of
+dimension $6$, preserved by $\SU(4)$, on which $\langle\,,\rangle$ is real, since $\langle*\alpha,*\beta\rangle=\overline{\langle\alpha,\beta\rangle}$. If
+$A$ acts trivially on it, then trivially on $\Lambda^2\C^4$. So $A$ maps every plane of $\C^4$ to itself, hence every line, as the
+intersection of two planes; so $A=\lambda\cdot1$, and $\lambda^2=1$. $\dim\SU(4)=3+5+7=15=\dim\SO(6)$.
+\item The statement on homotopy groups is \nref{inp:covering}.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{lie:so4-so8}
+For $n=4$ and $n=8$ there is a homeomorphism $\SO(n-1)\times S^{n-1}\cong\SO(n)$. So for $i\ge2$
+\[\pi_i(\SO(4))\cong\pi_i(S^3)\oplus\pi_i(S^3),\qquad\pi_i(\SO(8))\cong\pi_i(\SO(7))\oplus\pi_i(S^7).\]
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item Let $K=\Ha$ or $\Oc$, $n=\dim K$, and let $\SO(n-1)\subset\SO(n)$ here be the stabilizer of $1\in K=\R^n$; it is conjugate to the one of
+\nref{lie:groups}. For $x\in S^{n-1}$ let $L_x(y)=xy$. $L_x$ is isometric because $|xy|=|x||y|$ (\nref{sph:hopf-def}); it has determinant $1$,
+since $x\mapsto\det L_x$ is continuous on a connected space and $L_1=\id$. And $L_x(1)=x$.
+\item $(B,x)\mapsto L_xB$ is a homeomorphism $\SO(n-1)\times S^{n-1}\to\SO(n)$, with inverse $A\mapsto(L_{A1}^{-1}A,A1)$.
+\item Use \nref{inp:product}, and for $n=4$ also $\pi_i(\SO(3))\cong\pi_i(\Sp(1))=\pi_i(S^3)$ (\nref{lie:covers}).\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{inp:bott}
+For $i\ge1$ the groups $\pi_i(\U)$ depend on $i$ modulo $2$ only, and $\pi_i(\Orth)$, $\pi_i(\Sp)$ on $i$ modulo $8$ only, and
+\begin{center}
+\begin{tabular}{c|cccccccc}
+$i$ modulo $8$&$0$&$1$&$2$&$3$&$4$&$5$&$6$&$7$\\\hline
+$\pi_i(\U)$&$0$&$\Z$&$0$&$\Z$&$0$&$\Z$&$0$&$\Z$\\
+$\pi_i(\Orth)$&$\Z/2$&$\Z/2$&$0$&$\Z$&$0$&$0$&$0$&$\Z$\\
+$\pi_i(\Sp)$&$0$&$0$&$0$&$\Z$&$\Z/2$&$\Z/2$&$0$&$\Z$
+\end{tabular}
+\end{center}
+\end{node}
+\begin{nodesketch}
+Bott applies Morse theory to the space of paths between two points of a compact symmetric space. The minimal geodesics
+form a manifold, and all other geodesics have large index, so the manifold and the path space have the same homotopy groups in a range. For
+$\SU(2m)$ and the points $1$, $-1$ the manifold is the Grassmannian of $m$-planes in $\C^{2m}$, which gives $\pi_i(\U)\cong\pi_{i+2}(\U)$. For
+$\Orth$ the same step is made eight times, through $\Orth/\U$, $\U/\Sp$, $\Z\times B\Sp$, $\Sp$, $\Sp/\U$, $\U/\Orth$ and
+$\Z\times B\Orth$. The table then follows from $\pi_0$ of these spaces.
+\end{nodesketch}
+
+\begin{node}{lie:bott-range}
+Let $1\le n\le\infty$ and $i\ge1$.
+\begin{enumerate}
+\item For $i<2n$: $\pi_i(\SU(n))\cong\Z$ if $i\ge3$ is odd, and $\pi_i(\SU(n))=0$ if $i$ is even or $i=1$.
+\item For $i<n-1$: $\pi_i(\SO(n))$ is $\Z/2$ for $i\equiv0,1$, $\Z$ for $i\equiv3,7$, and $0$ for $i\equiv2,4,5,6$ modulo $8$.
+\item For $i<4n+2$: $\pi_i(\Sp(n))$ is $\Z/2$ for $i\equiv4,5$, $\Z$ for $i\equiv3,7$, and $0$ for $i\equiv0,1,2,6$ modulo $8$.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+By \nref{lie:stable-range} it is enough to treat $n=\infty$. $\SO$ is the component of the unit in $\Orth$, so they have the same $\pi_i$ for
+$i\ge1$. The map $\SU\times S^1\to\U$, $(A,z)\mapsto A\cdot\operatorname{diag}(z,1,1,\dots)$, is a homeomorphism; so
+$\pi_i(\U)\cong\pi_i(\SU)\oplus\pi_i(S^1)$ by \nref{inp:product}. By \nref{sph:circle}, $\pi_i(\SU)\cong\pi_i(\U)$ for $i\ge2$. For $i=1$,
+$\pi_1(\SU)=\pi_1(\SU(1))=0$ by \nref{lie:stable-range}, $1<2$. Now read off \nref{inp:bott}.
+\end{nodeproof}
+
+\begin{node}{inp:chern}
+Let $m\ge1$. A class in $H^{2m}(S^{2m})\cong\Z$ is the Chern class $c_m(E)$ of some complex vector bundle $E$ on $S^{2m}$ if and only if it is
+divisible by $(m-1)!$.
+\end{node}
+
+\begin{node}{inp:clutching}
+\begin{enumerate}
+\item For $k\ge2$ and $r\ge1$ the map that sends $f\colon S^{k-1}\to\U(r)$ to the bundle $E_f$ on $S^k$, glued from two trivial bundles over
+the two half-spheres by $f$, is a bijection from $\pi_{k-1}(\U(r))$ to the set of isomorphism classes of complex vector bundles of
+rank $r$ on $S^k$.
+\item For a complex vector bundle $E$ of rank $r$ on a CW complex $X$, the first obstruction to a section of its unit sphere bundle is
+$\pm c_r(E)\in H^{2r}(X)$.
+\item $c_i(E\oplus\C)=c_i(E)$ for the trivial line bundle $\C$.
+\end{enumerate}
+\end{node}
+
+\begin{node}{lie:euler}
+Let $n\ge1$, $f\colon S^{2n+1}\to\SU(n+1)$, and $p\colon\SU(n+1)\to S^{2n+1}$ evaluation at $e_{n+1}$. Then
+$c_{n+1}(E_f)=\pm\deg(p\circ f)$ in $H^{2n+2}(S^{2n+2})=\Z$.
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item Give $S^{2n+2}$ the cell structure with one $0$-cell and one $(2n+2)$-cell. Let $D_+$ and $D_-$ be the half-spheres, and let $E_f$ be glued
+from $D_+\times\C^{n+1}$ and $D_-\times\C^{n+1}$ by $(x,v)\in\partial D_-\times\C^{n+1}\mapsto(x,f(x)v)\in D_+\times\C^{n+1}$, or by the inverse; the
+other choice replaces $f$ by $x\mapsto f(x)^{-1}$, that is, by $-f$ in homotopy, and changes both sides of the claim by a sign.
+\item The vector $e_{n+1}$ gives a section of the unit sphere bundle over $D_-$. In the trivialization over $D_+$ it is on the boundary the map
+$S^{2n+1}\to S^{2n+1}$, $x\mapsto f(x)e_{n+1}=p(f(x))$.
+\item $D_-$ is contractible and may be taken for the $0$-skeleton thickened, and $D_+$ for the $(2n+2)$-cell. The obstruction to extending the
+section over the cell is the class of this map in $\pi_{2n+1}(S^{2n+1})=\Z$, that is, its degree (\nref{sph:degree}). There are no other
+cells, so $\pm\deg(pf)$ is the first obstruction. By \nref{inp:clutching}(b) it is $\pm c_{n+1}(E_f)$.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{lie:su-2n}
+Let $n\ge2$. $\pi_{2n}(\SU(n))\cong\Z/n!$. The map $p_*\colon\pi_{2n+1}(\SU(n+1))\to\pi_{2n+1}(S^{2n+1})$ is a homomorphism $\Z\to\Z$ with image
+$n!\,\Z$; this holds for $n\geq1$. The group $\pi_{2n}(\SU(n))$ is generated by $\partial\iota_{2n+1}$.
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item By \nref{lie:fibrations}, $\pi_{2n+1}(\SU(n+1))\xrightarrow{p_*}\pi_{2n+1}(S^{2n+1})\xrightarrow{\partial}\pi_{2n}(\SU(n))\to\pi_{2n}(\SU(n+1))$ is exact. The
+last group is $0$ and the first is $\Z$ by \nref{lie:bott-range}, as $2n+1<2(n+1)$. So $\pi_{2n}(\SU(n))$ is the cokernel of $p_*$, and
+$\pi_{2n+1}(S^{2n+1})=\Z\iota_{2n+1}$ (\nref{sph:degree}).
+\item By \nref{lie:euler} the image of $p_*$ is, up to sign, the set of the numbers $c_{n+1}(E_f)$ for $f\in\pi_{2n+1}(\SU(n+1))$. Since
+$\pi_{2n+1}(\SU(n+1))=\pi_{2n+1}(\U(n+1))$ (the quotient is a circle, \nref{sph:circle}), these are by \nref{inp:clutching}(a) the numbers
+$c_{n+1}(E)$ for the bundles $E$ of rank $n+1$ on $S^{2n+2}$.
+\item The rank does not matter: let $E$ be a bundle of rank $r$ on $S^{2n+2}$. Adding trivial line bundles we may assume $r\ge n+1$, by
+\nref{inp:clutching}(c). Then $E=E_f$ with $f\in\pi_{2n+1}(\U(r))$, and $f$ comes from $\pi_{2n+1}(\U(n+1))$ by \nref{lie:stable-range}. So
+$E$ is the sum of a bundle of rank $n+1$ and a trivial bundle, and the two have the same $c_{n+1}$.
+\item So by \nref{inp:chern} with $m=n+1$ the image is $n!\,\Z$.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{inp:vector-fields}
+Let $N=2^r(2s+1)$ with $s\ge1$, $r\geq0$. There are no $2^r$ tangent vector fields on $S^{N-1}\subset\R^N$ that are orthonormal at every point.
+\end{node}
+
+\begin{node}{lie:frames}
+Let $n\ge2$, let $W$ be the space of pairs $(x,v)$ of unit vectors in $\C^{n+2}$ with $\langle x,v\rangle=0$, and $q\colon W\to S^{2n+3}$, $q(x,v)=x$, a
+fibre bundle with fibre $S^{2n+1}$. Let $\partial$ be the boundary map of its exact sequence. Then
+$\partial\iota_{2n+3}\in\pi_{2n+2}(S^{2n+1})\cong\Z/2$ is $0$ for even $n$ and not $0$ for odd $n$.
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item $q$ is a fibre bundle by the argument of \nref{lie:fibrations}(1)--(3): $\SU(n+2)$ acts transitively on $S^{2n+3}$ with local sections, and
+compatibly on $W$. $\pi_{2n+2}(S^{2n+1})\cong\Z/2$ by \nref{sph:stem1}.
+\item $\partial\iota_{2n+3}=0$ if and only if $q$ has a section. If $\partial\iota_{2n+3}=0$, there is by exactness (\nref{inp:les}) a map
+$g\colon S^{2n+3}\to W$ with $qg\simeq\id$; lifting this homotopy, which starts at $qg$, we get $g'\simeq g$ with $qg'=\id$. The converse is clear
+from exactness: a section $g$ gives $\iota_{2n+3}=q_*[g]$.
+\item Let $n$ be even. Then $x\mapsto(x,v(x))$ with $v(x)=(-\bar x_2,\bar x_1,-\bar x_4,\bar x_3,\dots)$ is a section: $n+2$ is even, $|v(x)|=1$, and
+$\langle x,v(x)\rangle=\sum_j(-x_{2j-1}x_{2j}+x_{2j}x_{2j-1})=0$.
+\item Let $n$ be odd and suppose that $x\mapsto(x,v(x))$ is a section. With respect to the real inner product $\operatorname{Re}\langle\,,\rangle$ on
+$\C^{n+2}=\R^{2n+4}$ the vectors $x$, $ix$, $v(x)$ are orthonormal: $\operatorname{Re}\langle x,ix\rangle=0$, and $v(x)$ is orthogonal to $\C x$. So $ix$ and
+$v(x)$ are two orthonormal tangent fields on $S^{2n+3}$. But $2n+4=2(n+2)$ with $n+2\ge5$ odd, so this contradicts \nref{inp:vector-fields} with
+$r=1$.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{lie:su-2n-1}
+Let $n\ge2$. $\pi_{2n+1}(\SU(n))\cong\Z/2$ for even $n$, and $\pi_{2n+1}(\SU(n))=0$ for odd $n$.
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item By \nref{lie:fibrations} the sequence
+\[\pi_{2n+2}(\SU(n+1))\xrightarrow{p_*}\pi_{2n+2}(S^{2n+1})\to\pi_{2n+1}(\SU(n))\to\pi_{2n+1}(\SU(n+1))\xrightarrow{p_*}\pi_{2n+1}(S^{2n+1})\]
+is exact. The last map is injective by \nref{lie:su-2n}. So $\pi_{2n+1}(\SU(n))$ is the cokernel of the first map, and
+$\pi_{2n+2}(S^{2n+1})\cong\Z/2$ (\nref{sph:stem1}).
+\item By \nref{lie:su-2n} for $n+1$, $\pi_{2n+2}(\SU(n+1))$ is generated by $\partial'\iota_{2n+3}$, with $\partial'$ the boundary map of
+$\SU(n+1)\to\SU(n+2)\to S^{2n+3}$.
+\item The map $\SU(n+2)\to W$, $A\mapsto(Ae_{n+2},Ae_{n+1})$, lies over the identity of $S^{2n+3}$, with $W$ as in \nref{lie:frames}, and on the
+fibres over $e_{n+2}$ it is $p\colon\SU(n+1)\to S^{2n+1}$. By naturality (\nref{inp:les}), $p_*\partial'\iota_{2n+3}=\partial\iota_{2n+3}$.
+\item So the image of the first map in (1) is generated by $\partial\iota_{2n+3}$. By \nref{lie:frames} it is $0$ for even $n$ and
+everything for odd $n$.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{inp:quaternionification}
+Let $n\ge1$. The inclusion $\Sp(n+1)\subset\SU(2n+2)$ induces on $\pi_{4n+3}$, where both groups are infinite cyclic, multiplication by $\pm1$ if $n$ is
+even and by $\pm2$ if $n$ is odd.
+\end{node}
+
+\begin{node}{lie:sp-4n2}
+Let $n\ge1$. $\pi_{4n+2}(\Sp(n))\cong\Z/(2n+1)!$ for even $n$, and $\pi_{4n+2}(\Sp(n))\cong\Z/\bigl(2\cdot(2n+1)!\bigr)$ for odd $n$. In particular
+$\pi_6(S^3)\cong\Z/12$.
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item By \nref{lie:fibrations},
+$\pi_{4n+3}(\Sp(n+1))\xrightarrow{p'_*}\pi_{4n+3}(S^{4n+3})\to\pi_{4n+2}(\Sp(n))\to\pi_{4n+2}(\Sp(n+1))$ is exact. The last group is $0$ by
+\nref{lie:bott-range}(c), as $4n+2<4(n+1)+2$ and $4n+2\equiv2,6$ modulo $8$. So $\pi_{4n+2}(\Sp(n))$ is the cokernel of $p'_*$.
+\item $p'$ is evaluation at a unit vector $u$ of $\Ha^{n+1}=\C^{2n+2}$. It is the restriction to $\Sp(n+1)$ of the evaluation
+$\SU(2n+2)\to S^{4n+3}$ at $u$, which is homotopic to the evaluation $p$ at the last basis vector, because the sphere is path-connected. So
+$p'_*$ is the composite of $\pi_{4n+3}(\Sp(n+1))\to\pi_{4n+3}(\SU(2n+2))$ and $p_*$.
+\item The image of $p_*$ is $(2n+1)!\,\Z$, by \nref{lie:su-2n} for $2n+1$ in place of $n$, and $p_*$ is injective. The first map has index $1$ for even and
+$2$ for odd $n$ (\nref{inp:quaternionification}). So the image of $p'_*$ is $(2n+1)!\,\Z$ or $2(2n+1)!\,\Z$.
+\item For $n=1$, $\Sp(1)=S^3$ (\nref{lie:rank-one}), and $2\cdot3!=12$.\qedhere
+\end{steps}
+\end{nodeproof}

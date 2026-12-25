@@ -15,14 +15,14 @@ nodes:
     state: complete
     origin: literature
     atlas: [su_fibration, so_fibration, sp_fibration]
-    uses: [lie:groups, inp:les]
+    uses: [inp:les]
   - label: lie:stable-range
     kind: theorem
     title: The stable range
     state: complete
     origin: literature
     atlas: [stab_su_iso, stab_su_edge, stab_so_iso, stab_so_edge, stab_sp_iso, stab_sp_edge]
-    uses: [lie:fibrations, hty:range, sph:vanishing]
+    uses: [hty:range, sph:vanishing, lie:fibrations]
     lean: [stab_su_iso, stab_su_edge, stab_so_iso, stab_so_edge, stab_sp_iso, stab_sp_edge]
   - label: lie:rank-one
     kind: theorem
@@ -30,7 +30,7 @@ nodes:
     state: complete
     origin: literature
     atlas: [su2_is_s3, sp1_is_s3, so2_circle, so2_circle_zero]
-    uses: [lie:groups, sph:circle]
+    uses: [sph:circle]
     lean: [su2_is_s3, sp1_is_s3, so2_circle, so2_circle_zero]
   - label: lie:covers
     kind: theorem
@@ -38,7 +38,7 @@ nodes:
     state: complete
     origin: literature
     atlas: [spin_cover_sp_iso, spin_cover_su_iso]
-    uses: [lie:groups, inp:covering]
+    uses: [inp:covering, lie:fibrations, lie:rank-one]
     lean: [spin_cover_sp_iso, spin_cover_su_iso]
   - label: lie:so4-so8
     kind: theorem
@@ -46,7 +46,7 @@ nodes:
     state: complete
     origin: literature
     atlas: [so4_splitting, so8_splitting]
-    uses: [lie:fibrations, lie:covers, inp:product]
+    uses: [inp:product, sph:hopf-def, lie:groups, lie:covers]
     lean: [so4_splitting, so8_splitting]
   - label: inp:bott
     kind: input
@@ -63,45 +63,56 @@ nodes:
     origin: literature
     atlas: [su_stable_zero, so_stable_zero, sp_stable_zero, su_stable_z, so_stable_z, so_stable_z2, 
           sp_stable_z, sp_stable_z2]
-    uses: [inp:bott, lie:stable-range]
+    uses: [inp:product, sph:circle, lie:stable-range, inp:bott]
   - label: inp:chern
     kind: input
     title: Chern classes on even spheres
     state: cited
     origin: background
     sources:
-      - [HatcherVBKT, Corollary 4.4 (p. 111)]
+      - [HatcherVBKT, Corollary 4.4 (p. 110)]
   - label: inp:clutching
     kind: input
-    title: Clutching functions
+    title: Clutching functions and the Euler class
     state: cited
     origin: background
     sources:
-      - [HatcherVBKT, Proposition 1.11 (p. 24)]
+      - [HatcherVBKT, 'Proposition 1.11 (p. 23), Theorem 3.2 (p. 78), Propositions 3.13(c) (p. 91) and 3.22 (p.
+            105)']
   - label: lie:euler
     kind: lemma
     title: The top Chern class of a clutched bundle
     state: complete
     origin: literature
+    uses: [sph:degree, inp:clutching]
   - label: lie:su-2n
     kind: theorem
     title: The first unstable group of the unitary groups
     state: complete
     origin: literature
     atlas: [su_2n]
-    uses: [lie:fibrations, lie:bott-range, inp:chern, lie:euler]
-  - label: lie:sq2
+    uses: [sph:circle, sph:degree, lie:fibrations, lie:stable-range, lie:bott-range, inp:chern, inp:clutching, 
+          lie:euler]
+  - label: inp:vector-fields
+    kind: input
+    title: Vector fields on spheres
+    state: cited
+    origin: background
+    sources:
+      - [Hatcher2002, Example 4L.5 (pp. 493–494)]
+  - label: lie:frames
     kind: lemma
-    title: The first two cells of a Stiefel manifold
+    title: Complex frames of two vectors
     state: complete
     origin: literature
+    uses: [inp:les, sph:stem1, lie:fibrations, inp:vector-fields]
   - label: lie:su-2n-1
     kind: theorem
     title: The second unstable group of the unitary groups
     state: complete
     origin: literature
     atlas: [su_2n_plus_1, su_2n_plus_1_zero]
-    uses: [lie:su-2n, lie:sq2, sph:stem1]
+    uses: [inp:les, sph:stem1, lie:fibrations, lie:su-2n, lie:frames]
   - label: inp:quaternionification
     kind: input
     title: Symplectic and unitary groups in the stable range
@@ -115,4 +126,4 @@ nodes:
     state: complete
     origin: literature
     atlas: [sp_4n_plus_2_even, sp_4n_plus_2_odd]
-    uses: [lie:fibrations, lie:bott-range, inp:quaternionification, lie:su-2n]
+    uses: [lie:fibrations, lie:rank-one, lie:bott-range, lie:su-2n, inp:quaternionification]

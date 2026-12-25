@@ -247,7 +247,7 @@ nodes:
     state: complete
     origin: literature
     atlas: [g2_fibration, spin7_g2_fibration]
-    uses: [inp:les]
+    uses: [inp:les, inp:covering]
   - label: exc:f4-spin9
     kind: theorem
     title: Spin(9) in the exceptional group of rank four
@@ -268,14 +268,15 @@ nodes:
     state: complete
     origin: atlas
     atlas: [so_degree_14]
-    uses: [lie:fibrations, alg:orders]
+    uses: [alg:orders, at:toda-unstable-table, lie:fibrations, at:kervaire-1960-so, at:mimura-1967-so]
   - label: exc:so15
     kind: theorem
     title: Degree 15 of SO(10)
     state: complete
     origin: atlas
     atlas: [so_degree_15]
-    uses: [exc:so14, lie:fibrations, alg:torsion-image]
+    uses: [alg:torsion-image, at:toda-unstable-table, lie:fibrations, at:kervaire-1960-so, at:mimura-1967-so, 
+          exc:so14]
   - label: inp:harris
     kind: input
     title: The orthogonal groups at odd primes
@@ -289,7 +290,8 @@ nodes:
     state: complete
     origin: atlas
     atlas: [hirato_kachi_mukai_2006_so]
-    uses: [inp:harris, alg:primary]
+    uses: [alg:primary, sph:freudenthal, at:toda-unstable-table, at:toda-1962-unstable-tables, 
+          at:toda-stable-stems, lie:bott-range, lie:sp-4n2, at:mimura-1967-so, inp:harris]
   - label: inp:toda-p
     kind: input
     title: Toda on the p-primary parts
@@ -311,7 +313,8 @@ nodes:
     state: complete
     origin: atlas
     atlas: [g2_degree_25]
-    uses: [inp:toda-p, inp:mt-p, alg:primary]
+    uses: [alg:primary, fin:rational-unstable, fin:first-p-torsion, at:yang-2026-g2, 
+          at:kachi-mimura-1999-three-primary, inp:toda-p, inp:mt-p]
   - label: inp:mimura-f4
     kind: input
     title: The sequence for the exceptional group of rank four
@@ -332,11 +335,12 @@ nodes:
     state: complete
     origin: atlas
     atlas: [f4_degree_23]
-    uses: [inp:mimura-f4, inp:toda-64]
+    uses: [at:g2-degree-23, inp:mimura-f4, inp:toda-64]
   - label: exc:e6
     kind: theorem
     title: The group of type E_6 in the degrees 10 to 22
     state: complete
     origin: atlas
     atlas: [e6_integral_from_primary_parts]
-    uses: [inp:mt-p, alg:primary]
+    uses: [alg:primary, fin:first-p-torsion, at:kachi-1968-e678-two-primary, 
+          at:kachi-mimura-1999-three-primary, at:mimura-toda-1970-p-geq-5, inp:mt-p]
