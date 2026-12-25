@@ -58,16 +58,16 @@
     "read": "Read: the page, as an image of the scan of the International Mathematical Union."
   },
   {
-    "id": "Eckmann1951Review",
+    "id": "Eckmann1952Review",
     "authors": ["Beno Eckmann"],
     "title": "Review of L. S. Pontryagin, Homotopy classification of the mappings of an $(n+2)$-dimensional sphere on an $n$-dimensional one, Doklady Akad. Nauk SSSR 70 (1950), 957–959",
-    "year": 1951,
-    "venue": "Mathematical Reviews, MR0042121",
+    "year": 1952,
+    "venue": "Mathematical Reviews 13, 57b (MR0042121)",
     "read": "Read: the review. Pontrjagin's note itself was not seen."
   },
   {
     "id": "GuillouMarin1986",
-    "authors": ["Lucien Guillou", "Alexis Marin"],
+    "authors": ["Lucien Guillou", "Alexis Marin (eds.)"],
     "title": "À la recherche de la topologie perdue",
     "year": 1986,
     "venue": "Progress in Mathematics 62, Birkhäuser",
@@ -210,17 +210,6 @@
     "read": "Read: abstract and pp. 777–778."
   },
   {
-    "id": "BarthelBeaudry2020",
-    "authors": ["Tobias Barthel", "Agnès Beaudry"],
-    "title": "Chromatic structures in stable homotopy theory",
-    "year": 2020,
-    "venue": "in: Handbook of Homotopy Theory, Chapman and Hall/CRC",
-    "pages": "163–220",
-    "arxiv": "1901.09004",
-    "doi": "10.1201/9781351251624-5",
-    "read": "Read as arXiv v2 (2019); page numbers are that version's."
-  },
-  {
     "id": "Peterson2019",
     "authors": ["Eric Peterson"],
     "title": "Formal Geometry and Bordism Operations",
@@ -254,14 +243,6 @@
     "venue": "Mathematical Surveys and Monographs 63, American Mathematical Society",
     "doi": "10.1090/surv/063",
     "read": "Read as the author's file: the preface."
-  },
-  {
-    "id": "GoerssJardine1999",
-    "authors": ["Paul G. Goerss", "John F. Jardine"],
-    "title": "Simplicial Homotopy Theory",
-    "year": 1999,
-    "venue": "Progress in Mathematics, Birkhäuser",
-    "read": "Read as the authors' file: the preface."
   },
   {
     "id": "EKMM1997",
@@ -323,18 +304,6 @@
     "read": "Read: pp. 45–49, 94 and the references."
   },
   {
-    "id": "ToenVezzosi2005",
-    "authors": ["Bertrand Toën", "Gabriele Vezzosi"],
-    "title": "Homotopical algebraic geometry I: Topos theory",
-    "year": 2005,
-    "venue": "Advances in Mathematics",
-    "volume": "193",
-    "pages": "257–372",
-    "arxiv": "math/0207028",
-    "doi": "10.1016/j.aim.2004.05.004",
-    "read": "Read as arXiv v4 (2004): the introduction."
-  },
-  {
     "id": "LurieHTT",
     "authors": ["Jacob Lurie"],
     "title": "Higher Topos Theory",
@@ -371,7 +340,7 @@
     "title": "A very short note on homotopy λ-calculus",
     "year": 2006,
     "venue": "note",
-    "read": "Read: the note, six pages, dated 2 October 2006. Not printed."
+    "read": "Read: the note, seven pages, dated 2 October 2006. Not printed."
   },
   {
     "id": "AwodeyWarren2009",
