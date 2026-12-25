@@ -19656,12 +19656,10 @@ tables:
     conclusion: atlas
     statement: >-
       $\hat\pi_{s,w}$ over $\mathbb{R}$, 2-completed, at the places of the window where $2w-s<5$, the 2-completed $C_2$-equivariant group is known and the atlas had no value: mostly Milnor–Witt degrees $s-w=4$ to $7$, and $8$ to $16$ for stems up to $11$. The groups are
-      the 2-completions of the $C_2$-equivariant ones, carried over by realization. No source was found that lists them.
+      the 2-completions of the $C_2$-equivariant ones, carried over by realization. For $s-w\leq12$ they are in the atlas of $C_2$; the ten cells with $s-w\geq13$ come straight from Iriye's Table 2 and Proposition 4.8. Belmont and Isaksen determine the groups with $s-w\leq11$ by an $E_\infty$-page and its hidden extensions; we found no source that lists them.
     sketch: >-
-      Realization from $\mathbb{R}$ to $C_2$ is an isomorphism on the stems completed at $2$ and $\eta$ in this range (`bgi_iso`). Over $\mathbb{R}$ this completion is the completion at $2$ (Hu–Kriz–Ormsby).
-      Over $C_2$ it is too: the fibre of $\mathbb{S}_2\to(\mathbb{S}_2)^\wedge_\eta$ is the limit of $\mathbb{S}_2$ under $\eta$, that is of the spheres $S^{n\sigma}$. Its part from $EC_{2+}\wedge S^{n\sigma}$ has as fixed points the stunted
-      projective spaces $\mathbb{RP}^\infty_n$, which are $(n-1)$-connected, so the limit vanishes; on geometric fixed points $\eta$ is $\pm2$, and the limit of a 2-complete spectrum of finite type under $2$ vanishes. The groups over $C_2$ are finitely generated, so completing
-      them means tensoring with $\mathbb{Z}_2$.
+      Realization from $\mathbb{R}$ to $C_2$ is an isomorphism in this range between the targets of the two Adams spectral sequences (`bgi_iso`). Both are the 2-completions: over $\mathbb{R}$ by Hu, Kriz and Ormsby, over $C_2$ by Hu and Kriz, as Heller and Ormsby quote and prove it (their Lemma 2.9). The
+      groups over $C_2$ are finitely generated, so completing them means tensoring with $\mathbb{Z}_2$. The five cells on the edge $2w-s=4$ of the range are $(10,7)$, $(12,8)$, $(14,9)$, $(16,10)$ and $(18,11)$.
     techniques: []
     citations:
       - {ref: BelmontGuillouIsaksen2020, locator: 'Theorem 1.1(1) (v1, p. 2)', note: 'realization is an isomorphism for 2w − s < 5, (s,w) ≠ (0,2)'}
@@ -19670,12 +19668,14 @@ tables:
       - {ref: DuggerIsaksen2017, locator: 'Table 1 (v1, p. 10)', note: 'the C₂-equivariant groups of the stems up to 11, after Araki–Iriye and Iriye'}
       - {ref: GuillouIsaksen2024, locator: 'Figure 14.5 (v1, pp. 91–99)', note: 'the C₂-equivariant groups of the stems 12 to 18'}
       - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574); Corollary 3 (p. 575)', note: 'over R the HZ/2-nilpotent completion of the sphere is its 2-completion'}
+      - {ref: HellerOrmsby2014Galois, locator: 'Proposition 2.8 and Lemma 2.9 (v3, p. 9)', note: 'the HZ/2-completion of a connective C₂-spectrum is its 2-completion; quoted there from Hu–Kriz 2001, Corollary 6.47'}
+      - {ref: BelmontIsaksen2022, locator: 'Tables 12 and 13 (arXiv v1)', note: 'differentials and hidden extensions over ℝ for s − w ≤ 11; the excess of our Ext in degrees 6 and 7 fits them'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-25'
       note: >-
-        The isomorphism and the $C_2$-equivariant groups were read; the step from one to the other is ours. An independent check: our computation of Ext over $\mathbb{R}$ (`scripts/ext_motivic_r.py`) has exactly the order of these groups in degrees $s-w=4$, $5$ and $8$ to $12$, and no smaller one in degrees $6$ and $7$, where Adams differentials are known.
+        The isomorphism and the $C_2$-equivariant groups were read; the step from one to the other is ours. An independent check: our computation of Ext over $\mathbb{R}$ (`scripts/ext_motivic_r.py`) has exactly the order of these groups in degrees $s-w=4$, $5$ and $8$ to $12$, and no smaller one in degrees $6$ and $7$, where Adams differentials are known; the comparison is for Adams filtration at most 12. Read a second time on 2026-12-25 by a separate reader, who found no wrong value (docs/VERIFICATION.md).
     added: '2026-12-25'
     cells:
       - {source: {s: 4, w: 1}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
@@ -19802,7 +19802,7 @@ tables:
     conclusion: atlas
     statement: >-
       $\hat\pi_{s,w}$ over $\mathbb{R}$, 2-completed, for $s=12,13$ and $8\leq s-w\leq18$ in the window: the 2-completions of the $C_2$-equivariant groups, carried over by realization as in `r_stems_by_realization`. The $C_2$-equivariant values
-      are announced only (`iriye_c2_stems_12_13_high_degree`).
+      are announced only: for $s-w\leq12$ see `iriye_c2_stems_12_13_high_degree`, for $13$ to $18$ they come straight from Iriye's Table 2 and Proposition 4.8.
     techniques: []
     citations:
       - {ref: BelmontGuillouIsaksen2020, locator: 'Theorem 1.1(1) (v1, p. 2)', note: 'realization is an isomorphism for 2w − s < 5, (s,w) ≠ (0,2)'}
@@ -19813,7 +19813,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-25'
       note: >-
-        As `r_stems_by_realization`. In degrees $s-w=8$ to $12$ our Ext over $\mathbb{R}$ has exactly the order of these groups.
+        As `r_stems_by_realization`. In degrees $s-w=8$ to $12$ our Ext over $\mathbb{R}$ has exactly the order of these groups, for Adams filtration at most 12; the degrees $13$ to $18$ were not compared.
     added: '2026-12-25'
     cells:
       - {source: {s: 12, w: 4}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}

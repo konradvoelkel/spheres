@@ -76,7 +76,7 @@ The graded pieces of $k$ are added over $w$.
 ## 3a. tmf (2026-12-25)
 
 The unit map $\varphi$ of tmf is a map of spectral sequences, so it takes permanent cycles to permanent cycles. Let $V\subset E_2^k$ be the span of the classes whose image in $\mathrm{Ext}_{A(2)}$ is known, and $Z$ the
-classes there that are hit or have no known differential. The permanent cycles in $V$ lie in the kernel of $(d_2,\varphi)\colon V\to E_2^{n-1,f+2}\oplus\mathrm{Ext}_{A(2)}^k/Z$, so $s(k)$ is at least the rank of this map.
+classes there that are hit or have no known differential. If a class of tmf is undetermined from $E_q$ on, $Z$ also contains the sources on $E_q$ and later: the sum of the two may be permanent (found by the second reader, below; to stem 160 the table has no such class). The permanent cycles in $V$ lie in the kernel of $(d_2,\varphi)\colon V\to E_2^{n-1,f+2}\oplus\mathrm{Ext}_{A(2)}^k/Z$, so $s(k)$ is at least the rank of this map.
 The equations of $\varphi(d_3x)=d_3(\varphi x)$ are used in §2 as well. (D5) The ring $\mathrm{Ext}_{A(2)}$, $\varphi$ on generators and the differentials of tmf: Lin, Wang, Xu (Zenodo 14272279); their differentials of the sphere are not read.
 
 It says more in 120 places and lowers all 68 bounds, by 1 to 6 (the largest: 157, 80 to 74). `data/ext/stem-bounds-2.json` keeps both columns; §5 is about the first. Tests: no contradiction with the published differentials to stem 90, with their $d_3$ to stem 0, 60 and 90
@@ -121,7 +121,7 @@ These are about the bounds without tmf.
   - 94 and 95 rest on $d_4$ from $(95,41,48)$ and $(95,42,48)$. Both are published: $d_4(P^6h_0^4Q')=P^{10}h_0d_0$ and
     $d_4(P^6h_0^5Q')=P^{10}h_0^2d_0$, for $C\tau$ in `algNovikov-E4.csv` (6987227), and for the sphere in `Adams-classical-E3.csv` (6987157). The program
     did not read these entries. They alone give the two bounds; `algnov` is not needed for them.
-  - 110 and 111 rest on $d_3$ from $(111,50,56)$ and $(111,51,56)$, from `algnov` only. Nobody has confirmed them. What fits: the classes lie on the 1-line, where
+  - 110 and 111 rest on $d_3$ from $(111,50,56)$ and $(111,51,56)$, from `algnov` only. The dataset of Lin, Wang and Xu has a $d_3$ of the sphere from both bidegrees (seen 2026-12-25). What also fits: the classes lie on the 1-line, where
     $\mathrm{Ext}^{1,112}$ of $BP_*BP$ is cyclic of order $2^5$, so five classes of their $h_0$-tower survive; in (D3′) these are the top five, filtrations 52 to 56. That says
     nothing about the length 3.
 - The differentials beyond stem 110, which no curated chart confirms, matter for the stems 111, 112, 116 and 117 too: with (D3) only to stem 110 the bounds are
@@ -168,4 +168,11 @@ These are about the bounds without tmf.
     In $(143,67,72)$ the class lies on the 1-line; that it does not survive is known (above), its $d_3$ is not.
 - One $d_5$ of $C\tau$ at $(109,5)$, in both of their tables and in (D3′) but not on their classical chart, lowers the stems 108 and 109 by one each.
 - From stem 151 on (D3′) has nothing: these bounds rest on $d_2$ and $d_3$ alone.
-- Not compared: the stems from 128 on; no published differentials beyond $d_2$ are known to us there.
+- Not used: the dataset of Lin, Wang and Xu lists 1678 differentials of the sphere in the stems 128 to 159, 636 of them longer than $d_2$. The second reader compared: no bound contradicts them, and $d_3$ agrees wherever both decide. Counting their table directly would
+  give much smaller upper ends (128: 20 instead of 43; 158: 28 instead of 80). We have not checked what the authors claim for these stems.
+- That the spectral sequence of $C\tau$ is the algebraic Novikov spectral sequence, on which (D3′) rests, is published: Gheorghe, Wang and Xu, Theorem 1.17.
+
+**Second reading (2026-12-25).** A separate reader, given the statement, the data and the sources, looked for a gap or a counterexample and found no wrong bound. Nothing is subtracted twice: for each bidegree the program takes the largest of the three lower bounds, not their sum. A program
+of the reader's own, from the raw files and without any $d_3$, stays at or above the known order in all 88 stems to 90 that were compared, and so does ours with $d_3$ known to stem 0, 30, 45, 60, 75 and 90. No bound lies below the image of J, tmf's part or the lower ends after Lin, Wang and Xu.
+The bounds use neither the rules for hidden extensions nor the ledger nor the geometric boundary theorem. Unrefereed are our own argument (§§2 to 3a) and the tables of `cmot` and `algnov`; without `algnov` 26 bounds would be higher, mostly by 1 to 3, those of 126 and 127 by 38 and 36.
+Not covered: the solver for $d_3$ line by line, `cmot` and `algnov` themselves, the tables of Bruner and Rognes. With the full map to tmf twelve bounds (94, 95, 99 to 102, 110, 111, 115 to 118) would fall by 1 more.
