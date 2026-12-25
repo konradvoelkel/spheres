@@ -1,4 +1,4 @@
-"""Toda's generators of the unstable groups in stems 1 to 19 at the prime 2 (`unstable_elements_stems_…`), against the
+"""Generators of the unstable groups in stems 1 to 22 at the prime 2 (`unstable_elements_stems_…`), against the
 exact sequence of suspension, Hopf invariant and Delta, the atlas's values, and the stable stems we compute (SPEC §13.53)."""
 
 from __future__ import annotations
@@ -14,7 +14,13 @@ from atlas.checks_elements import combination
 from atlas.loader import load_plain
 
 ROOT = Path(__file__).resolve().parent.parent
-LAST = 19
+LAST = 22
+VALUES = (
+    "toda_unstable_table",
+    "toda_1962_unstable_tables",
+    "mimura_toda_stem_20",
+    "mimura_stems_21_22",
+)
 Group = list[
     tuple[str, int]
 ]  # name and order of each generator, 0 for infinite
@@ -161,12 +167,7 @@ def test_suspensions_fit_the_exact_sequence(
 def test_orders_are_the_two_primary_values(
     data: dict[str, Any], rows: dict[str, dict[str, Any]]
 ) -> None:
-    cells = [
-        c
-        for t in data["tables"]
-        if t["id"] in ("toda_unstable_table", "toda_1962_unstable_tables")
-        for c in t["cells"]
-    ]
+    cells = [c for t in data["tables"] if t["id"] in VALUES for c in t["cells"]]
     seen = set()
     for c in cells:
         n, k = c["target"]["n"], c["source"]["i"] - c["target"]["n"]
@@ -174,7 +175,7 @@ def test_orders_are_the_two_primary_values(
             continue
         want = []
         for part in c["value"]["plain"].replace("⊕", "+").split("+"):
-            m = re.fullmatch(r"\(?Z(?:/(\d+))?\)?(?:\^(\d+))?", part.strip())
+            m = re.fullmatch(r"\(?Z(?:/(\d+)|_2)?\)?(?:\^(\d+))?", part.strip())
             if part.strip() == "0":
                 continue
             assert m, c["value"]

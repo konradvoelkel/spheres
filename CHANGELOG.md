@@ -16,6 +16,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - **$\pi_{9,5}$ over ℂ is no longer open**: it is $(\mathbb{Z}/2)^3$, integrally. Gant and Williams (2026) prove that complex realization is an isomorphism on the integral stable stems for
   $s\geq1$, $-1\leq w\leq\frac12s+1$, and on the unstable groups in the range of the $\mathbb{P}^1$-Freudenthal theorem; both are rules now. The first unstable sheaf of the split
   $\operatorname{Spin}_n$ for odd $n$ is entered after Wendt. Three corrections: Minami 2024, Gant–Williams 2026, Wendt 2018.
+- The pages of the spheres name the generators at the prime 2 in the stems **20 to 22** too, after Mimura and Toda (1963) and Mimura (1965), with order, suspension and Hopf invariant (`SPEC.md` §13.53).
 - The map of all atlases is redrawn as an overview, with the atlases of groups in three boxes, split, compact and with an involution; `/maps/` has a second picture with a floor for each theory (`SPEC.md` §13.55).
 
 ## 2026-12-23 — v0.10.0: three stems beyond 90, generators, our own Ext tables

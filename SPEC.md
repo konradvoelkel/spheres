@@ -3060,7 +3060,7 @@ truth prevents divergence and mistakes."
   `two_primary_outside_j_21_to_28` does so for the later stems.
 - **One copy.** The drawer of a cell and the page of Toda's table take their line of generators from the element tables; the notes on the cells that repeated them are gone.
 
-### 13.53 The unstable groups: generators at 2 in stems 1 to 19 (Konrad, 2026-12-23; implemented the same day)
+### 13.53 The unstable groups: generators at 2 in stems 1 to 22 (Konrad, 2026-12-23; stems 20 to 22 on 2026-12-25)
 
 - **Data.** The element tables `unstable_elements_stems_1_to_7`, `unstable_elements_stems_8_to_13` and `unstable_elements_stems_14_to_19` (base `two_primary`): Toda's generators on $S^2$ to the first stable sphere $S^{k+2}$, from his Chapters V to VII, X and XII. Two fields are new.
   `suspends_to` is the suspension: an element, an integer times one, a sum of these, or `0` (**E100**, **E101** if it does not lie one sphere up). An element that is itself a sum has its name in parentheses. `hopf_invariant` is what the source states, up to sign.
@@ -3072,8 +3072,9 @@ truth prevents divergence and mistakes."
   "Generators", marked "at the prime 2".
 - **One value of our own.** $E(\eta_2\varepsilon')=0$: Toda leaves it open up to $\eta_3^2\mu_5$, and the note of the element has our argument.
 - **Later sources.** Where Toda leaves a relation or the single summands open, the table follows Mimura and Toda (1963) for $\kappa_7$ and Yang, Hirato, Lee, Miyauchi, Mukai and Ohara (2026, Table A.2.1 and B.1.9) for the rest.
+  Stem 20 is after Mimura and Toda (1963), the stems 21 and 22 after Mimura (1965): `unstable_elements_stems_20_to_22`.
   $\eta^{*\prime}$ and $\eta^*_{16}$ are chosen in their brackets so that no summand $\sigma\mu$ appears in their suspensions; the notes of the elements say so.
-- **Not there.** Odd primes; stems from 20 on; a Hopf invariant that Toda does not state is left empty, not computed.
+- **Not there.** Odd primes; stems from 23 on; a Hopf invariant that the source does not state is left empty, not computed.
 
 ### 13.54 The split groups as motivic spaces (Konrad, 2026-12-24)
 
@@ -3111,7 +3112,7 @@ Konrad, 2026-12-24: with seven atlases of groups (eight since §13.56) the one m
 
 - **Four atlases on the $C_2$ floor**, `c2_su`, `c2_spin`, `c2_sp`, `c2_exceptional`: $\pi^{C_2}_{i+b\sigma}(G)$ for the compact group $G$ with the involution of the split form, which is complex conjugation on the complex points. $n$ counts as for the compact groups. Other
   real forms are other involutions on the same group; they have no atlas (`research/motivic-groups.md` §9).
-- **Weight 0 is the homotopy of the fixed points**, a maximal compact subgroup $K$ of the real points. For $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ this is a map rule of the kind `fixed_points`; where $K$ is a product or another group, a direct-sum rule. For
+- **Weight 0 is the homotopy of the fixed points**, a maximal compact subgroup $K$ of the real points. For $\operatorname{SU}(n)$, and for $\operatorname{Sp}(n)$ from degree $2$ on, this is a map rule of the kind `fixed_points` (the fixed points of $\operatorname{Sp}(n)$ are $\operatorname{U}(n)$, so in degree $1$ the map to $\operatorname{SU}(n)$ does not exist); where $K$ is a product or another group, a direct-sum rule. For
   this a direct-sum rule may have one summand, and over $C_2$ the summands from classical atlases are read over their own base (`Atlas.direct_sum`).
 - **Weight $b\geq1$.** The stable range of $\operatorname{SU}(n)$ is $\pi_{i-b+1}(\mathrm{KO})$, from Atiyah's K-theory with Reality. For the other groups there are only the degrees $0$ and $1$ in small weights and what the exceptional isomorphisms give.
 - **Our own steps** (§13.43): no source was found that states these groups. The entries name what was read and what we conclude.

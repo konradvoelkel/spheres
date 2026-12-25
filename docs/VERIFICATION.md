@@ -5163,3 +5163,16 @@ Read in the text layer; journal versions were not compared. No source was found 
 - Wendt, Witt cancellation (1810.04228v1, SHA-256 f20f595faf349e3b), page images of pp. 25–27: Proposition A.3 with its proof, Remarks A.4 and A.5; Proposition 4.1 (p. 15) in the text layer. The proposition is for $\operatorname{SO}(2n-1)$ only and leaves
   the first map of its sequence open. Remark A.4 says that this map is $0$ over an algebraically closed field after $n$ contractions; for $n=4$ that is false (`wendt_2018_remark_a_4_rank_7`).
 - **Our own steps**: $\operatorname{Spin}$ for $\operatorname{SO}$ from degree 2 on, and the contractions (`mspin_first_unstable_contracted`).
+
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 20 to 22; SPEC §13.53)
+
+All on page images of the journal versions.
+
+- Mimura–Toda 1963 (SHA-256 7ee2a7261f8a7dcd), pp. 43–56: Lemmas 15.3, 15.4, 16.1 to 16.6, (16.1) to (16.12) and the groups of §XVI (i) with their generators.
+- Mimura 1965 (aae013c16b9f0db3), pp. 301–324: Theorems A and B, §§7 and 8 completely. Six misprints, without effect on the results (`mimura_1965_misprints`).
+- Mimura 1964 (42787143dd8ea97c), pp. 187–190: Lemma 6.2, the elements $\sigma^{*\prime\prime\prime}$, $\sigma^{*\prime\prime}$, $\sigma^{*\prime}$ and $\sigma^*_{16}$.
+- Yang et al. 2026: B.2.1, B.3.1, B.3.2 and the relations of these stems in Table A.3.1, in the TeX source of v4; the same generators.
+- **Our own step**: the suspensions of the first two generators of $\pi_{34}(S^{12})$. Mimura gives $\Delta(\zeta_{25})=2\sigma^{*\prime\prime\prime}+x\sigma_{12}\rho_{19}$ up to $\varepsilon_{12}\kappa_{20}$ and $\nu_{12}\bar\sigma_{15}$, with $x$ odd, of order $8$, and (8.7);
+  so $E\sigma^{*\prime\prime\prime}$ is an odd multiple of $\rho_{13}\sigma_{28}$ and the generator of order $4$ goes to $\pm4\rho_{13}\sigma_{28}$, up to the two other generators.
+- **Checked**: exactness of $E$, $H$, $\Delta$ on all spheres to stem 22, the orders against the atlas's tables, the stable groups against our Ext tables, $E(\alpha\beta)=E\alpha\,E\beta$ (`tests/test_unstable_elements.py`).
+- A second look at the maps of the groups with an involution: the fixed points of $\operatorname{Sp}(n)$ are $\operatorname{U}(n)$, whose $\pi_1$ is $\mathbb{Z}$; the map to the atlas of $\operatorname{SU}(n)$ now has no target in degree 1. No value depended on it.
