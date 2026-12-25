@@ -3133,6 +3133,9 @@ Konrad, 2026-12-24: with seven atlases of groups (eight since §13.56) the one m
   Adams spectral sequence. File: `data/ext/motivic-r-belmont-isaksen.json`, typed by hand; classes in TeX, with the paper's names.
 - **What not.** No Ext over ℝ and no $E_\infty$ page: the paper has them only as charts, and the atlas does not read charts. No value of the atlas rests on the tables.
 - **Check.** `tests/test_motivic_r_tables.py` computes the degree of every monomial and compares it with the printed place, and the target with what the differential or extension asks for. It found one misprint (`belmont_isaksen_table_7_tau_power`).
+- **Computed again** (2026-12-25). `scripts/ext_motivic_r.py` computes a minimal resolution over the ℝ-motivic Steenrod algebra to stem + filtration 45 and coweight 13 (5 seconds), and `data/ext/motivic-r-2.json` keeps the ρ-Bockstein
+  differentials by degree. `tests/test_ext_motivic_r.py` checks the Adem relations on $H^*((B\mu_2)^3)$, the resolution modulo ρ against our table over ℂ (488 generators), all 62 rows of Tables 4 and 5, and all 75 rows of Tables 7 and 8. The comparison is
+  by degree; that there are no other differentials or extensions is not tested. The groups Ext over ℝ are not on the site.
 
 ## 14. Contributions and moderation (implemented 2026-12-04, live since 2026-12-06; votes until 2026-12-23)
 

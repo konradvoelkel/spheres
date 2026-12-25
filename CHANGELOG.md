@@ -13,7 +13,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   a maximal compact subgroup of the real points, the stable range of $\operatorname{SU}(n)$ is K-theory with Reality. We found no source that states these $C_2$-equivariant groups; the values in weight $b\geq1$ and the degrees 0 and 1 are our conclusions from
   general theorems and say so (§13.57). No statements in Lean yet.
 - **Over ℝ** ([`/ext/motivic-r/`](https://spheres.konradvoelkel.com/ext/motivic-r/)): the differentials and hidden extensions that Belmont and Isaksen print, ten tables with 183 rows, for the ρ-Bockstein and the Adams spectral sequence (`SPEC.md` §13.58).
-  One misprint in their Table 7 is under Corrections.
+  One misprint in their Table 7 is under Corrections. A program of our own, a minimal resolution over the ℝ-motivic Steenrod algebra, finds every printed ρ-Bockstein differential and hidden extension by h₀ and h₁ again (`scripts/ext_motivic_r.py`).
 - **$\pi_{27}(\operatorname{SU}(3))$ corrected** to $\mathbb{Z}/180\oplus\mathbb{Z}/6$: Furukawa's table (1978), which we had copied, lacks a $\mathbb{Z}/3$ that his own splitting gives. A test now compares the groups of $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$,
   $\operatorname{SU}(3)$ and $\operatorname{SU}(4)$ at odd primes with the splittings of Harris (1961, 1962). The $C_2$-equivariant Freudenthal range cites Hauschild (1977) first-hand; his Korollar (2.6) is under Corrections.
 - A second look at our own unrefereed arguments (bounds for the stems, hidden extensions, rules H, F, E and K, the 3-primary bounds): no wrong value found. The notes in `research/` now say where a proof was worded wrongly, that the bounds beyond stem 90
