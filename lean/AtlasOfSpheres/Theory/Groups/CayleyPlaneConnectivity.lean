@@ -46,8 +46,8 @@ variable {Y F : Type} [TopologicalSpace Y] [T2Space Y] [NormedAddCommGroup F] [N
 
 /-- The cube `Iᵏ` as a subset of `ℝᵏ`. -/
 private def cubeHomeomorph (k : ℕ) : (Fin k → I) ≃ₜ {x : Fin k → ℝ | ∀ i, x i ∈ I} where
-  toFun x := ⟨fun i ↦ x i, fun i ↦ (x i).2⟩
-  invFun x i := ⟨x.1 i, x.2 i⟩
+  toFun x := ⟨fun i ↦ x i, fun i ↦ (x i).property⟩
+  invFun x i := ⟨x.val i, x.property i⟩
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := by fun_prop
@@ -63,20 +63,20 @@ theorem exists_genLoop_notMem_range {k : ℕ} (φ : OpenPartialHomeomorph Y F) (
   have hD : IsClosed {x : Fin k → ℝ | ∀ i, x i ∈ I} := by
     simp only [ofPred_forall]
     exact isClosed_iInter fun i ↦ isClosed_Icc.preimage (continuous_apply i)
-  let f' : C({x : Fin k → ℝ | ∀ i, x i ∈ I}, Y) := f.1.comp ⟨e.symm, e.symm.continuous⟩
+  let f' : C({x : Fin k → ℝ | ∀ i, x i ∈ I}, Y) := f.val.comp ⟨e.symm, e.symm.continuous⟩
   obtain ⟨g', ⟨H⟩, -, p, -, hp⟩ := f'.exists_homotopyRel_notMem_range hD (by simpa using hk) φ
     (c := 0) one_pos (by rw [hφ]; exact subset_univ _)
   have hbd (y : Fin k → I) (hy : y ∈ Cube.boundary (Fin k)) :
       e y ∈ (f' ⁻¹' (φ.symm '' ball 0 1))ᶜ := by
     rintro ⟨q, -, hq⟩
     refine hb ?_
-    have h1 : f' (e y) = b := (congrArg f.1 (e.symm_apply_apply y)).trans (f.2 y hy)
+    have h1 : f' (e y) = b := (congrArg f.val (e.symm_apply_apply y)).trans (f.property y hy)
     rw [← h1, ← hq]
     exact φ.map_target (hφ ▸ mem_univ q)
-  have hfe : f'.comp ⟨e, e.continuous⟩ = f.1 := by
-    ext y; exact congrArg f.1 (e.symm_apply_apply y)
+  have hfe : f'.comp ⟨e, e.continuous⟩ = f.val := by
+    ext y; exact congrArg f.val (e.symm_apply_apply y)
   let g : Ω^ (Fin k) Y b := ⟨g'.comp ⟨e, e.continuous⟩, fun y hy ↦ by
-    have h1 : f' (e y) = b := (congrArg f.1 (e.symm_apply_apply y)).trans (f.2 y hy)
+    have h1 : f' (e y) = b := (congrArg f.val (e.symm_apply_apply y)).trans (f.property y hy)
     exact (H.fst_eq_snd (hbd y hy)).symm.trans h1⟩
   refine ⟨φ.symm p, φ.map_target (hφ ▸ mem_univ p), g, ?_, fun x hx ↦ hp ⟨e x, hx⟩⟩
   refine ⟨{ toFun := fun z ↦ H (z.1, e z.2)
@@ -100,7 +100,7 @@ theorem subsingleton_pi_of_compl_singleton {k : ℕ} (φ : OpenPartialHomeomorph
     have hbp : b ∈ ({p}ᶜ : Set Y) := fun hbp ↦ hb (by rw [mem_singleton_iff.1 hbp]; exact hp)
     have hs := h p hp hbp
     let g₁ : Ω^ (Fin k) ({p}ᶜ : Set Y) ⟨b, hbp⟩ :=
-      ⟨⟨fun x ↦ ⟨g x, hg x⟩, by fun_prop⟩, fun y hy ↦ Subtype.ext (g.2 y hy)⟩
+      ⟨⟨fun x ↦ ⟨g x, hg x⟩, by fun_prop⟩, fun y hy ↦ Subtype.ext (g.property y hy)⟩
     have h1 : GenLoop.Homotopic g₁ GenLoop.const :=
       Quotient.exact (Subsingleton.elim (α := π_ k ({p}ᶜ : Set Y) ⟨b, hbp⟩) ⟦g₁⟧ ⟦GenLoop.const⟧)
     exact Quotient.sound (hfg.trans
@@ -146,40 +146,40 @@ lemma realOct_mem_sphere {x : RealOct} :
 
 /-- **The line `x₀ = 0` of the Cayley plane is `S⁸`.** -/
 noncomputable def cayleyLineHomeomorph : cayleyLine ≃ₜ sphere (0 : RealOct) 1 where
-  toFun X := ⟨WithLp.toLp 2 (X.1.diag 1 - X.1.diag 2, (2 : ℝ) • X.1.offDiag 0), by
-    obtain ⟨h, hn, -⟩ := cayleyLine_eq X.2
+  toFun X := ⟨WithLp.toLp 2 (X.val.diag 1 - X.val.diag 2, (2 : ℝ) • X.val.offDiag 0), by
+    obtain ⟨h, hn, -⟩ := cayleyLine_eq X.property
     rw [realOct_mem_sphere]
-    change (X.1.diag 1 - X.1.diag 2) ^ 2 + normSq ((2 : ℝ) • X.1.offDiag 0) = 1
+    change (X.val.diag 1 - X.val.diag 2) ^ 2 + normSq ((2 : ℝ) • X.val.offDiag 0) = 1
     rw [normSq_smul, hn]
-    linear_combination (X.1.diag 1 + X.1.diag 2 + 1) * h⟩
-  invFun x := ⟨⟨![0, (1 + x.1.fst) / 2, (1 - x.1.fst) / 2], ![(2⁻¹ : ℝ) • x.1.snd, 0, 0]⟩,
+    linear_combination (X.val.diag 1 + X.val.diag 2 + 1) * h⟩
+  invFun x := ⟨⟨![0, (1 + x.val.fst) / 2, (1 - x.val.fst) / 2], ![(2⁻¹ : ℝ) • x.val.snd, 0, 0]⟩,
     mem_cayleyLine (by ring) (by
-      have h := realOct_mem_sphere.1 x.2
+      have h := realOct_mem_sphere.1 x.property
       rw [normSq_smul]; linear_combination h / 4)⟩
   left_inv X := by
-    obtain ⟨h, -, h1, h2⟩ := cayleyLine_eq X.2
+    obtain ⟨h, -, h1, h2⟩ := cayleyLine_eq X.property
     refine Subtype.ext (CompactAlbertAlgebra.ext (funext fun i ↦ ?_) (funext fun i ↦ ?_))
     · match i with
-      | 0 => exact X.2.2.symm
-      | 1 => change (1 + (X.1.diag 1 - X.1.diag 2)) / 2 = X.1.diag 1; linarith
-      | 2 => change (1 - (X.1.diag 1 - X.1.diag 2)) / 2 = X.1.diag 2; linarith
+      | 0 => exact X.property.2.symm
+      | 1 => change (1 + (X.val.diag 1 - X.val.diag 2)) / 2 = X.val.diag 1; linarith
+      | 2 => change (1 - (X.val.diag 1 - X.val.diag 2)) / 2 = X.val.diag 2; linarith
     · match i with
-      | 0 => change (2⁻¹ : ℝ) • (2 : ℝ) • X.1.offDiag 0 = X.1.offDiag 0; module
+      | 0 => change (2⁻¹ : ℝ) • (2 : ℝ) • X.val.offDiag 0 = X.val.offDiag 0; module
       | 1 => exact h1.symm
       | 2 => exact h2.symm
   right_inv x := by
     refine Subtype.ext (WithLp.ofLp_injective 2 (Prod.ext ?_ ?_))
-    · change (1 + x.1.fst) / 2 - (1 - x.1.fst) / 2 = x.1.fst; ring
-    · change (2 : ℝ) • (2⁻¹ : ℝ) • x.1.snd = x.1.snd; module
+    · change (1 + x.val.fst) / 2 - (1 - x.val.fst) / 2 = x.val.fst; ring
+    · change (2 : ℝ) • (2⁻¹ : ℝ) • x.val.snd = x.val.snd; module
   continuous_toFun := by
     refine Continuous.subtype_mk ((WithLp.prod_continuous_toLp 2 _ _).comp ?_) _
     exact (((continuous_diag 1).sub (continuous_diag 2)).prodMk
       ((continuous_offDiag 0).const_smul (2 : ℝ))).comp continuous_subtypeVal
   continuous_invFun := by
     refine Continuous.subtype_mk ?_ _
-    have hf : Continuous fun x : sphere (0 : RealOct) 1 ↦ x.1.fst :=
+    have hf : Continuous fun x : sphere (0 : RealOct) 1 ↦ x.val.fst :=
       continuous_fst.comp ((WithLp.prod_continuous_ofLp 2 _ _).comp continuous_subtypeVal)
-    have hs : Continuous fun x : sphere (0 : RealOct) 1 ↦ x.1.snd :=
+    have hs : Continuous fun x : sphere (0 : RealOct) 1 ↦ x.val.snd :=
       continuous_snd.comp ((WithLp.prod_continuous_ofLp 2 _ _).comp continuous_subtypeVal)
     rw [← continuousOn_univ]
     refine continuousOn_albert (fun i ↦ ?_) (fun i ↦ ?_) <;> rw [continuousOn_univ]
@@ -337,7 +337,7 @@ private lemma continuous_cayleyContraction :
   have ht : Continuous fun p : ℝ × puncturedCayleyPlane ↦ p.1 := continuous_fst
   have hN : Continuous fun p : ℝ × puncturedCayleyPlane ↦ contrNorm p.1 p.2 :=
     ((ht.pow 2).mul (hd 0)).add (continuous_const.sub (hd 0))
-  refine (hN.inv₀ fun p ↦ (contrNorm_pos p.1 p.2.2).ne').smul ?_
+  refine (hN.inv₀ fun p ↦ (contrNorm_pos p.1 p.2.property).ne').smul ?_
   rw [← continuousOn_univ]
   refine continuousOn_albert (fun i ↦ ?_) (fun i ↦ ?_) <;> rw [continuousOn_univ]
   · match i with
@@ -352,12 +352,12 @@ private lemma continuous_cayleyContraction :
 /-- **The Cayley plane without the point `E₀` is homotopy equivalent to the line `x₀ = 0`.** -/
 noncomputable def puncturedCayleyPlaneHomotopyEquiv :
     ContinuousMap.HomotopyEquiv puncturedCayleyPlane cayleyLine where
-  toFun := ⟨fun X ↦ ⟨cayleyContraction 0 X, cayleyContraction_zero_mem X.2⟩,
+  toFun := ⟨fun X ↦ ⟨cayleyContraction 0 X, cayleyContraction_zero_mem X.property⟩,
     (continuous_cayleyContraction.comp (continuous_const.prodMk continuous_id)).subtype_mk _⟩
-  invFun := ⟨fun X ↦ ⟨X, X.2.1, by rw [X.2.2]; exact zero_ne_one⟩,
+  invFun := ⟨fun X ↦ ⟨X, X.property.1, by rw [X.property.2]; exact zero_ne_one⟩,
     continuous_subtypeVal.subtype_mk _⟩
   left_inv := ⟨{
-    toFun p := ⟨cayleyContraction p.1 p.2, cayleyContraction_mem_punctured _ p.2.2⟩
+    toFun p := ⟨cayleyContraction p.1 p.2, cayleyContraction_mem_punctured _ p.2.property⟩
     continuous_toFun := (continuous_cayleyContraction.comp
       ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)).subtype_mk _
     map_zero_left _ := rfl
@@ -365,7 +365,7 @@ noncomputable def puncturedCayleyPlaneHomotopyEquiv :
   right_inv := by
     convert ContinuousMap.Homotopic.refl _ using 1
     ext1 X
-    exact Subtype.ext (cayleyContraction_of_line X.2).symm
+    exact Subtype.ext (cayleyContraction_of_line X.property).symm
 
 /-! ## A chart, and the connectivity -/
 
@@ -439,9 +439,9 @@ private lemma affinePoint_eq {X : Albert} (hX : X ∈ cayleyPlane) (h0 : X.diag 
 /-- The affine chart `x₀ ≠ 0` of the Cayley plane, with values in `𝕆²`. -/
 noncomputable def cayleyChart :
     OpenPartialHomeomorph cayleyPlane (DivisionOctonionReal × DivisionOctonionReal) where
-  toFun X := ((X.1.diag 0)⁻¹ • X.1.offDiag 1, (X.1.diag 0)⁻¹ • X.1.offDiag 2)
+  toFun X := ((X.val.diag 0)⁻¹ • X.val.offDiag 1, (X.val.diag 0)⁻¹ • X.val.offDiag 2)
   invFun p := ⟨affinePoint p, affinePoint_mem p⟩
-  source := {X | X.1.diag 0 ≠ 0}
+  source := {X | X.val.diag 0 ≠ 0}
   target := univ
   map_source' _ _ := mem_univ _
   map_target' p _ := by
@@ -449,8 +449,8 @@ noncomputable def cayleyChart :
     have := (affine_pos p).ne'
     simpa using this
   left_inv' X hX := by
-    have h0 : X.1.diag 0 ≠ 0 := hX
-    exact Subtype.ext (affinePoint_eq X.2 h0 (smul_inv_smul₀ h0 _) (smul_inv_smul₀ h0 _))
+    have h0 : X.val.diag 0 ≠ 0 := hX
+    exact Subtype.ext (affinePoint_eq X.property h0 (smul_inv_smul₀ h0 _) (smul_inv_smul₀ h0 _))
   right_inv' p _ := by
     have hN := (affine_pos p).ne'
     refine Prod.ext ?_ ?_
@@ -463,7 +463,7 @@ noncomputable def cayleyChart :
   continuousOn_toFun := by
     have hd := (continuous_diag 0).comp (continuous_subtypeVal (p := (· ∈ cayleyPlane)))
     have ho (i) := (continuous_offDiag i).comp (continuous_subtypeVal (p := (· ∈ cayleyPlane)))
-    have hi : ContinuousOn (fun X : cayleyPlane ↦ (X.1.diag 0)⁻¹) {X | X.1.diag 0 ≠ 0} :=
+    have hi : ContinuousOn (fun X : cayleyPlane ↦ (X.val.diag 0)⁻¹) {X | X.val.diag 0 ≠ 0} :=
       hd.continuousOn.inv₀ fun _ h ↦ h
     exact (hi.smul (ho 1).continuousOn).prodMk (hi.smul (ho 2).continuousOn)
   continuousOn_invFun := by
@@ -490,15 +490,17 @@ noncomputable def cayleyChart :
 point to `E₀`. -/
 lemma subsingleton_pi_cayleyPlane_compl {k : ℕ} (hk : k < 8) (p : cayleyPlane)
     (x : ({p}ᶜ : Set cayleyPlane)) : Subsingleton (π_ k ({p}ᶜ : Set cayleyPlane) x) := by
-  obtain ⟨g, hg⟩ := exists_smul_albE0 p.2
+  obtain ⟨g, hg⟩ := exists_smul_albE0 p.property
   have hgi : g⁻¹ • (p : Albert) = albE0 := by rw [← hg, inv_smul_smul]
   let e : ({p}ᶜ : Set cayleyPlane) ≃ₜ puncturedCayleyPlane :=
-    { toFun X := ⟨g⁻¹ • (X.1.1 : Albert), smul_mem_cayleyPlane _ X.1.2, fun h ↦ X.2 <| by
-        have h1 := eq_albE0 (smul_mem_cayleyPlane _ X.1.2) h
+    { toFun X := ⟨g⁻¹ • (X.val.val : Albert), smul_mem_cayleyPlane _ X.val.property,
+        fun h ↦ X.property <| by
+        have h1 := eq_albE0 (smul_mem_cayleyPlane _ X.val.property) h
         rw [← hgi] at h1
         exact Subtype.ext (smul_left_cancel _ h1)⟩
-      invFun X := ⟨⟨g • (X.1 : Albert), smul_mem_cayleyPlane _ X.2.1⟩, fun h ↦ X.2.2 <| by
-        have h1 : g • (X.1 : Albert) = g • albE0 := (congrArg Subtype.val h).trans hg.symm
+      invFun X := ⟨⟨g • (X.val : Albert), smul_mem_cayleyPlane _ X.property.1⟩,
+        fun h ↦ X.property.2 <| by
+        have h1 : g • (X.val : Albert) = g • albE0 := (congrArg Subtype.val h).trans hg.symm
         rw [smul_left_cancel _ h1]
         rfl⟩
       left_inv X := Subtype.ext (Subtype.ext (smul_inv_smul g _))
@@ -512,8 +514,8 @@ lemma subsingleton_pi_cayleyPlane_compl {k : ℕ} (hk : k < 8) (p : cayleyPlane)
 
 /-- `F₄` acts on the Cayley plane by homeomorphisms. -/
 noncomputable def cayleyPlaneHomeomorph (g : F4) : cayleyPlane ≃ₜ cayleyPlane where
-  toFun X := ⟨g • (X : Albert), smul_mem_cayleyPlane g X.2⟩
-  invFun X := ⟨g⁻¹ • (X : Albert), smul_mem_cayleyPlane _ X.2⟩
+  toFun X := ⟨g • (X : Albert), smul_mem_cayleyPlane g X.property⟩
+  invFun X := ⟨g⁻¹ • (X : Albert), smul_mem_cayleyPlane _ X.property⟩
   left_inv X := Subtype.ext (inv_smul_smul g _)
   right_inv X := Subtype.ext (smul_inv_smul g _)
   continuous_toFun := by fun_prop
@@ -531,7 +533,7 @@ theorem subsingleton_pi_cayleyPlane {k : ℕ} (hk : k < 8) (x : cayleyPlane) :
       fun p _ hp ↦ subsingleton_pi_cayleyPlane_compl hk p _
     rw [Module.finrank_prod, DivisionOctonionReal.finrank_eq_eight]
     omega
-  obtain ⟨g, hg⟩ := exists_smul_albE0 x.2
+  obtain ⟨g, hg⟩ := exists_smul_albE0 x.property
   obtain ⟨h, hh⟩ := exists_smul_albE0 albE1_mem
   have hx : cayleyPlaneHomeomorph (h * g⁻¹) x = ⟨albE1, albE1_mem⟩ := Subtype.ext <| by
     change (h * g⁻¹) • (x : Albert) = albE1

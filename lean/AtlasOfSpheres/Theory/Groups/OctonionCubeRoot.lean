@@ -51,6 +51,23 @@ lemma sub_re_mul_self {z : DivisionOctonionReal} (hz : ‖z‖ = 1) :
   simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, h]
   module
 
+/-- A unit octonion with real part `±1` is its own cube, since it is `±1`. -/
+private lemma mul_self_mul_self_of_re_sq {z : DivisionOctonionReal} (hz : ‖z‖ = 1)
+    (h1 : z.fst.re ^ 2 = 1) : z * z * z = z := by
+  have hw := sub_re_mul_self hz
+  rw [h1, sub_self, zero_smul] at hw
+  have h0 : z - z.fst.re • (1 : DivisionOctonionReal) = 0 := by
+    have h := congrArg normSq hw
+    rw [normSq_mul, map_zero, mul_self_eq_zero] at h
+    exact normSq_eq_zero.1 h
+  rw [sub_eq_zero] at h0
+  have hr (r : ℝ) (h : r ^ 2 = 1) : r • (1 : DivisionOctonionReal) * r • 1 * r • 1 = r • 1 := by
+    simp only [smul_mul_assoc, mul_smul_comm, one_mul, smul_smul]
+    congr 1
+    linear_combination r * h
+  rw [h0]
+  exact hr _ h1
+
 /-- **The cube of `octCbrt z` is `z`**, for a unit octonion `z`.
 
 Proof: the imaginary part `w` of `z = cos t + w` has `w² = -sin² t`, so `1` and `w` multiply like
@@ -64,21 +81,8 @@ lemma octCbrt_mul_mul {z : DivisionOctonionReal} (hz : ‖z‖ = 1) :
   have hsq := Real.sin_sq_add_cos_sq (octAngle z)
   unfold octCbrt
   split_ifs with hs
-  · -- `z = ±1`
-    rw [hs, hcos] at hsq
-    have h1 : z.fst.re ^ 2 = 1 := by linarith
-    rw [h1, sub_self, zero_smul] at hw
-    have h0 : z - z.fst.re • (1 : DivisionOctonionReal) = 0 := by
-      have h := congrArg normSq hw
-      rw [normSq_mul, map_zero, mul_self_eq_zero] at h
-      exact normSq_eq_zero.1 h
-    rw [sub_eq_zero] at h0
-    have hr (r : ℝ) (h : r ^ 2 = 1) : r • (1 : DivisionOctonionReal) * r • 1 * r • 1 = r • 1 := by
-      simp only [smul_mul_assoc, mul_smul_comm, one_mul, smul_smul]
-      congr 1
-      linear_combination r * h
-    rw [h0]
-    exact hr _ h1
+  · rw [hs, hcos] at hsq
+    exact mul_self_mul_self_of_re_sq hz (by linarith)
   · set w := z - z.fst.re • (1 : DivisionOctonionReal) with hwdef
     have hz' : z = Real.cos (octAngle z) • (1 : DivisionOctonionReal) + w := by
       rw [hcos, hwdef]; abel

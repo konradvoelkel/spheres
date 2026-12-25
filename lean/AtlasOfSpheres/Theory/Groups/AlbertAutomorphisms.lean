@@ -243,7 +243,11 @@ noncomputable def trialityMap (z : DivisionOctonionReal) :
 
 /-- The first triality map is the left multiplication by `z`. -/
 @[simp] lemma trialityMap_zero (z x) : trialityMap z 0 x = z * x := rfl
+
+/-- The second triality map is the right multiplication by `z`. -/
 @[simp] lemma trialityMap_one (z x) : trialityMap z 1 x = x * z := rfl
+
+/-- The third triality map is $x \mapsto \bar z x \bar z$. -/
 @[simp] lemma trialityMap_two (z x) : trialityMap z 2 x = star z * x * star z := rfl
 
 /-- The triality maps of a unit octonion preserve the norm form. -/
@@ -421,6 +425,9 @@ lemma continuous_rot : Continuous F4.rot := by
   rw [← continuousOn_univ]
   refine continuousOn_albert (fun i ↦ ?_) (fun i ↦ ?_) <;>
     simp only [F4.rot_smul, albertRot_apply, continuousOn_univ] <;>
-    fin_cases i <;> simp <;> fun_prop
+    fin_cases i <;>
+    simp only [Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val] <;>
+    fun_prop
 
 end AtlasOfSpheres

@@ -39,7 +39,7 @@ theorem nonempty_pi_inf_stabilizer_mulEquiv (H : Subgroup G) (S : Set V) {x₀ :
     Nonempty (HomotopyGroup.Pi i (H ⊓ stabilizer G x₀ : Subgroup G) 1 ≃*
       HomotopyGroup.Pi i H 1) := by
   let act : MulAction H S :=
-    { smul h v := ⟨(h : G) • (v : V), hS h h.2 v v.2⟩
+    { smul h v := ⟨(h : G) • (v : V), hS h h.property v v.property⟩
       one_smul v := Subtype.ext (one_smul G (v : V))
       mul_smul a b v := Subtype.ext (mul_smul (a : G) (b : G) (v : V)) }
   have hcoe (h : H) (v : S) : ((h • v : S) : V) = (h : G) • (v : V) := rfl
@@ -50,14 +50,14 @@ theorem nonempty_pi_inf_stabilizer_mulEquiv (H : Subgroup G) (S : Set V) {x₀ :
     ⟨Subgroup.inclusion inf_le_left, continuous_inclusion inf_le_left⟩
   have hj : IsEmbedding j := IsEmbedding.inclusion (inf_le_left (a := H) (b := stabilizer G x₀))
   have hsurj : Function.Surjective fun h : H ↦ h • (⟨x₀, hx₀⟩ : S) := fun v ↦ by
-    obtain ⟨h, hh, hv⟩ := htrans v v.2
+    obtain ⟨h, hh, hv⟩ := htrans v v.property
     exact ⟨⟨h, hh⟩, Subtype.ext hv⟩
   obtain ⟨U, hU, ⟨z₀, hz₀S, hz₀U⟩, s, hs, hsU⟩ := hsec
   obtain ⟨g, hg⟩ := hsurj ⟨z₀, hz₀S⟩
   -- The section near `z₀ = g x₀` is carried to `x₀` by `g⁻¹`.
   classical
   let t : S → H := fun z ↦ g⁻¹ * if h : ((g • z : S) : V) ∈ U then
-    ⟨s (g • z : S), (hsU _ ⟨(g • z).2, h⟩).1⟩ else 1
+    ⟨s (g • z : S), (hsU _ ⟨(g • z).property, h⟩).1⟩ else 1
   have hgc : Continuous fun z : S ↦ ((g • z : S) : V) :=
     continuous_subtypeVal.comp (continuous_const_smul g)
   have hsec' : ∃ W : Set S, IsOpen W ∧ (⟨x₀, hx₀⟩ : S) ∈ W ∧ ∃ t : S → H, ContinuousOn t W ∧
@@ -69,19 +69,19 @@ theorem nonempty_pi_inf_stabilizer_mulEquiv (H : Subgroup G) (S : Set V) {x₀ :
       exact hz₀U
     · refine continuousOn_const.mul ?_
       rw [IsInducing.subtypeVal.continuousOn_iff]
-      refine (hs.comp hgc.continuousOn fun z hz ↦ ⟨(g • z).2, hz⟩).congr fun z hz ↦ ?_
+      refine (hs.comp hgc.continuousOn fun z hz ↦ ⟨(g • z).property, hz⟩).congr fun z hz ↦ ?_
       have hz' : ((g • z : S) : V) ∈ U := hz
       simp [hz']
     · have hz' : ((g • z : S) : V) ∈ U := hz
-      have h1 : t z = g⁻¹ * ⟨s (g • z : S), (hsU _ ⟨(g • z).2, hz'⟩).1⟩ := by simp [t, hz']
+      have h1 : t z = g⁻¹ * ⟨s (g • z : S), (hsU _ ⟨(g • z).property, hz'⟩).1⟩ := by simp [t, hz']
       rw [h1, mul_smul, inv_smul_eq_iff]
-      exact Subtype.ext (hsU _ ⟨(g • z).2, hz'⟩).2
+      exact Subtype.ext (hsU _ ⟨(g • z).property, hz'⟩).2
   have F := isFiberSequence_orbitMap (x₀ := (⟨x₀, hx₀⟩ : S)) j hj (fun h ↦ by
     constructor
     · rintro ⟨k, rfl⟩
-      exact Subtype.ext k.2.2
+      exact Subtype.ext k.property.2
     · intro hh
-      exact ⟨⟨h, h.2, congrArg Subtype.val hh⟩, rfl⟩) hsurj hsec'
+      exact ⟨⟨h, h.property, congrArg Subtype.val hh⟩, rfl⟩) hsurj hsec'
   exact ⟨homotopyGroupEquivOfIsNConnected (F.isNConnected_incl hπ) rfl i hi⟩
 
 end AtlasOfSpheres

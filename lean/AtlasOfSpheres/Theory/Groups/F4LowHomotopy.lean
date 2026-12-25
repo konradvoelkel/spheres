@@ -244,96 +244,111 @@ lemma subsingleton_pi_octSphere {k : ℕ} (hk : k ≤ 6) (x : sphere (0 : Divisi
   subsingleton_homotopyGroup_sphere_of_lt (n := 7) DivisionOctonionReal.finrank_eq_eight
     (by rw [Nat.card_fin]; omega) x
 
+/-- The quotient of the directions of the entries `2` and `1`. -/
+private noncomputable def planeQuot (X : Albert) : DivisionOctonionReal :=
+  octDir (X.offDiag 2) * star (octDir (X.offDiag 1))
+
+/-- The matrices whose entries `1` and `2` do not vanish. -/
+private def planeEntries : Set Albert := {X | X.offDiag 1 ≠ 0} ∩ {X | X.offDiag 2 ≠ 0}
+
+/-- The set on which `cayleySection` is continuous: `x₀` and `1 - x₀` and the entries `1` and `2` do
+not vanish, and `planeQuot` is not real. -/
+private noncomputable def planeOpen : Set Albert :=
+  (planeEntries ∩ (fun X ↦ Real.sin (octAngle (planeQuot X))) ⁻¹' {0}ᶜ) ∩
+    ({X | X.diag 0 ≠ 0} ∩ {X | X.diag 0 < 1})
+
+/-- `planeQuot` is continuous where the two entries do not vanish. -/
+private lemma continuousOn_planeQuot : ContinuousOn planeQuot planeEntries := by
+  have hd1 : ContinuousOn (fun X : Albert ↦ octDir (X.offDiag 1)) planeEntries :=
+    continuousOn_octDir.comp (continuous_offDiag 1).continuousOn fun X hX ↦ hX.1
+  have hd2 : ContinuousOn (fun X : Albert ↦ octDir (X.offDiag 2)) planeEntries :=
+    continuousOn_octDir.comp (continuous_offDiag 2).continuousOn fun X hX ↦ hX.2
+  exact hd2.mul ((contDiff_star (n := 0)).continuous.comp_continuousOn hd1)
+
+/-- The set `planeOpen` is open. -/
+private lemma isOpen_planeOpen : IsOpen planeOpen := by
+  have hW : IsOpen planeEntries := (isOpen_ne.preimage (continuous_offDiag 1)).inter
+    (isOpen_ne.preimage (continuous_offDiag 2))
+  have ha := (Real.continuous_sin.comp continuous_octAngle).comp_continuousOn continuousOn_planeQuot
+  exact (ha.isOpen_inter_preimage hW isOpen_compl_singleton).inter
+    ((isOpen_ne.preimage (continuous_diag 0)).inter (isOpen_Iio.preimage (continuous_diag 0)))
+
+/-- The set `planeOpen` meets the Cayley plane, in the point with the homogeneous coordinates
+`(1, ℓ, 1)` for an imaginary unit `ℓ`. -/
+private lemma cayleyPlane_inter_planeOpen_nonempty : (cayleyPlane ∩ planeOpen).Nonempty := by
+  let l : DivisionOctonionReal := ⟨0, 1⟩
+  have hl : normSq l = 1 := by simp [l, normSq_def]
+  have hln : ‖l‖ = 1 := by rw [norm_eq_sqrt_normSq, hl, Real.sqrt_one]
+  have hdir {x : DivisionOctonionReal} (hx : ‖x‖ = 1) : octDir ((3⁻¹ : ℝ) • x) = x := by
+    have h0 : (3⁻¹ : ℝ) • x ≠ 0 := smul_ne_zero (by norm_num) (norm_ne_zero_iff.1 (by simp [hx]))
+    have hn : ‖(3⁻¹ : ℝ) • x‖ = 3⁻¹ := by rw [norm_smul, hx]; norm_num
+    have h := norm_smul_octDir ((3⁻¹ : ℝ) • x)
+    rw [hn] at h
+    exact smul_right_injective _ (by norm_num : (3⁻¹ : ℝ) ≠ 0) h
+  refine ⟨⟨![3⁻¹, 3⁻¹, 3⁻¹], ![(3⁻¹ : ℝ) • star l, (3⁻¹ : ℝ) • 1, (3⁻¹ : ℝ) • l]⟩, ?_, ?_, ?_⟩
+  · rw [mem_cayleyPlane_iff]
+    refine ⟨?_, ⟨?_, ?_, ?_⟩, ?_, ?_, ?_⟩
+    · change (3⁻¹ : ℝ) + 3⁻¹ + 3⁻¹ = 1; norm_num
+    · change normSq ((3⁻¹ : ℝ) • star l) = 3⁻¹ * 3⁻¹
+      rw [normSq_smul, normSq_star, hl]; norm_num
+    · change normSq ((3⁻¹ : ℝ) • (1 : DivisionOctonionReal)) = 3⁻¹ * 3⁻¹
+      rw [normSq_smul, map_one]; norm_num
+    · change normSq ((3⁻¹ : ℝ) • l) = 3⁻¹ * 3⁻¹
+      rw [normSq_smul, hl]; norm_num
+    · change star (((3⁻¹ : ℝ) • (1 : DivisionOctonionReal)) * ((3⁻¹ : ℝ) • l)) =
+        (3⁻¹ : ℝ) • (3⁻¹ : ℝ) • star l
+      simp only [smul_mul_assoc, mul_smul_comm, CayleyDickson.star_smul, one_mul]
+    · change star (((3⁻¹ : ℝ) • l) * ((3⁻¹ : ℝ) • star l)) =
+        (3⁻¹ : ℝ) • (3⁻¹ : ℝ) • (1 : DivisionOctonionReal)
+      simp only [smul_mul_assoc, mul_smul_comm, CayleyDickson.star_smul, self_mul_star, hl,
+        star_one, one_smul]
+    · change star (((3⁻¹ : ℝ) • star l) * ((3⁻¹ : ℝ) • (1 : DivisionOctonionReal))) =
+        (3⁻¹ : ℝ) • (3⁻¹ : ℝ) • l
+      simp only [mul_smul_comm, CayleyDickson.star_smul, mul_one, star_star]
+  · refine ⟨⟨?_, ?_⟩, ?_⟩
+    · exact smul_ne_zero (by norm_num) oct_one_ne_zero
+    · exact smul_ne_zero (by norm_num) (norm_ne_zero_iff.1 (by simp [hln]))
+    · change Real.sin (octAngle (octDir ((3⁻¹ : ℝ) • l) *
+        star (octDir ((3⁻¹ : ℝ) • (1 : DivisionOctonionReal))))) ≠ 0
+      rw [hdir hln, hdir norm_one, star_one, mul_one]
+      simp [octAngle, l]
+  · constructor
+    · change (3⁻¹ : ℝ) ≠ 0; norm_num
+    · change (3⁻¹ : ℝ) < 1; norm_num
+/-- The section of the action on the Cayley plane is continuous on `planeOpen`. -/
+private lemma continuousOn_cayleySection :
+    ContinuousOn cayleySection (cayleyPlane ∩ planeOpen) := by
+  have hsub : cayleyPlane ∩ planeOpen ⊆ planeEntries := fun X hX ↦ hX.2.1.1
+  have c1 : ContinuousOn (fun X : Albert ↦ F4.triality 1 (X.offDiag 1))
+      (cayleyPlane ∩ planeOpen) :=
+    (continuousOn_triality 1).comp (continuous_offDiag 1).continuousOn fun X hX ↦ (hsub hX).1
+  have hz (X : Albert) : ‖planeQuot X‖ = 1 := by
+    rw [planeQuot, norm_mul, norm_star, norm_octDir, norm_octDir, one_mul]
+  have c2 : ContinuousOn (fun X : Albert ↦ F4.twist 1 (octCbrt (planeQuot X)))
+      (cayleyPlane ∩ planeOpen) :=
+    (continuousOn_twist 1).comp (continuousOn_octCbrt.comp (continuousOn_planeQuot.mono hsub)
+      fun X hX ↦ hX.2.1.2) fun X _ ↦ norm_ne_zero_iff.1 (by rw [norm_octCbrt (hz X)]; simp)
+  have c3 : ContinuousOn (fun X : Albert ↦ Real.arccos (√(X.diag 1) / √(1 - X.diag 0)))
+      (cayleyPlane ∩ planeOpen) :=
+    Real.continuous_arccos.comp_continuousOn
+      ((Real.continuous_sqrt.comp (continuous_diag 1)).continuousOn.div
+        (Real.continuous_sqrt.comp (continuous_const.sub (continuous_diag 0))).continuousOn
+        fun X hX ↦ (Real.sqrt_pos.2 (sub_pos.2 hX.2.2.2)).ne')
+  have c4 : Continuous fun X : Albert ↦ Real.arccos √(X.diag 0) :=
+    Real.continuous_arccos.comp (Real.continuous_sqrt.comp (continuous_diag 0))
+  exact (c1.mul c2).mul ((continuous_rot.comp_continuousOn c3).mul
+    (((continuous_const.mul (continuous_rot.comp c4)).mul continuous_const).mul
+      continuous_const).continuousOn)
+
 /-- First step: `F₄` acts on the Cayley plane. -/
 theorem nonempty_pi_f4Stab₁ (hi : i ≤ 5) : Nonempty (HomotopyGroup.Pi i f4Stab₁ 1 ≃*
-    HomotopyGroup.Pi i (⊤ : Subgroup F4) 1) := by
-  refine nonempty_pi_inf_stabilizer_mulEquiv ⊤ cayleyPlane albE0_mem
+    HomotopyGroup.Pi i (⊤ : Subgroup F4) 1) :=
+  nonempty_pi_inf_stabilizer_mulEquiv ⊤ cayleyPlane albE0_mem
     (fun h _ v hv ↦ smul_mem_cayleyPlane h hv)
-    (fun v hv ↦ (exists_smul_albE0 hv).imp fun g hg ↦ ⟨trivial, hg⟩) ?_ (n := 6)
-    (fun k hk ↦ subsingleton_pi_cayleyPlane (by omega) _) (by omega)
-  -- The section `cayleySection` is continuous where `x₀`, `x₁ + x₂`, `a₁`, `a₂` do not vanish and
-  -- the quotient of the directions of `a₂` and `a₁` is not real.
-  let W : Set Albert := {X | X.offDiag 1 ≠ 0} ∩ {X | X.offDiag 2 ≠ 0}
-  have hW : IsOpen W := (isOpen_ne.preimage (continuous_offDiag 1)).inter
-    (isOpen_ne.preimage (continuous_offDiag 2))
-  have hd1 : ContinuousOn (fun X : Albert ↦ octDir (X.offDiag 1)) W :=
-    continuousOn_octDir.comp (continuous_offDiag 1).continuousOn fun X hX ↦ hX.1
-  have hd2 : ContinuousOn (fun X : Albert ↦ octDir (X.offDiag 2)) W :=
-    continuousOn_octDir.comp (continuous_offDiag 2).continuousOn fun X hX ↦ hX.2
-  have hq : ContinuousOn
-      (fun X : Albert ↦ octDir (X.offDiag 2) * star (octDir (X.offDiag 1))) W :=
-    hd2.mul ((contDiff_star (n := 0)).continuous.comp_continuousOn hd1)
-  have ha := (Real.continuous_sin.comp continuous_octAngle).comp_continuousOn hq
-  let U₁ : Set Albert := W ∩ (fun X : Albert ↦ Real.sin (octAngle
-    (octDir (X.offDiag 2) * star (octDir (X.offDiag 1))))) ⁻¹' {0}ᶜ
-  have hU₁ : IsOpen U₁ := ha.isOpen_inter_preimage hW isOpen_compl_singleton
-  let U₂ : Set Albert := {X | X.diag 0 ≠ 0} ∩ {X | X.diag 0 < 1}
-  have hU₂ : IsOpen U₂ := (isOpen_ne.preimage (continuous_diag 0)).inter
-    (isOpen_Iio.preimage (continuous_diag 0))
-  refine ⟨U₁ ∩ U₂, hU₁.inter hU₂, ?_, cayleySection, ?_,
-    fun z hz ↦ ⟨trivial, cayleySection_smul hz.1 hz.2.2.1⟩⟩
-  · -- the point with the homogeneous coordinates `(1, ℓ, 1)`
-    let l : DivisionOctonionReal := ⟨0, 1⟩
-    have hl : normSq l = 1 := by simp [l, normSq_def]
-    have hln : ‖l‖ = 1 := by rw [norm_eq_sqrt_normSq, hl, Real.sqrt_one]
-    have hdir {x : DivisionOctonionReal} (hx : ‖x‖ = 1) : octDir ((3⁻¹ : ℝ) • x) = x := by
-      have h0 : (3⁻¹ : ℝ) • x ≠ 0 := smul_ne_zero (by norm_num) (norm_ne_zero_iff.1 (by simp [hx]))
-      have hn : ‖(3⁻¹ : ℝ) • x‖ = 3⁻¹ := by rw [norm_smul, hx]; norm_num
-      have h := norm_smul_octDir ((3⁻¹ : ℝ) • x)
-      rw [hn] at h
-      exact smul_right_injective _ (by norm_num : (3⁻¹ : ℝ) ≠ 0) h
-    refine ⟨⟨![3⁻¹, 3⁻¹, 3⁻¹], ![(3⁻¹ : ℝ) • star l, (3⁻¹ : ℝ) • 1, (3⁻¹ : ℝ) • l]⟩, ?_, ?_, ?_⟩
-    · rw [mem_cayleyPlane_iff]
-      refine ⟨?_, ⟨?_, ?_, ?_⟩, ?_, ?_, ?_⟩
-      · change (3⁻¹ : ℝ) + 3⁻¹ + 3⁻¹ = 1; norm_num
-      · change normSq ((3⁻¹ : ℝ) • star l) = 3⁻¹ * 3⁻¹
-        rw [normSq_smul, normSq_star, hl]; norm_num
-      · change normSq ((3⁻¹ : ℝ) • (1 : DivisionOctonionReal)) = 3⁻¹ * 3⁻¹
-        rw [normSq_smul, map_one]; norm_num
-      · change normSq ((3⁻¹ : ℝ) • l) = 3⁻¹ * 3⁻¹
-        rw [normSq_smul, hl]; norm_num
-      · change star (((3⁻¹ : ℝ) • (1 : DivisionOctonionReal)) * ((3⁻¹ : ℝ) • l)) =
-          (3⁻¹ : ℝ) • (3⁻¹ : ℝ) • star l
-        simp only [smul_mul_assoc, mul_smul_comm, CayleyDickson.star_smul, one_mul]
-      · change star (((3⁻¹ : ℝ) • l) * ((3⁻¹ : ℝ) • star l)) =
-          (3⁻¹ : ℝ) • (3⁻¹ : ℝ) • (1 : DivisionOctonionReal)
-        simp only [smul_mul_assoc, mul_smul_comm, CayleyDickson.star_smul, self_mul_star, hl,
-          star_one, one_smul]
-      · change star (((3⁻¹ : ℝ) • star l) * ((3⁻¹ : ℝ) • (1 : DivisionOctonionReal))) =
-          (3⁻¹ : ℝ) • (3⁻¹ : ℝ) • l
-        simp only [mul_smul_comm, CayleyDickson.star_smul, mul_one, star_star]
-    · refine ⟨⟨?_, ?_⟩, ?_⟩
-      · exact smul_ne_zero (by norm_num) oct_one_ne_zero
-      · exact smul_ne_zero (by norm_num) (norm_ne_zero_iff.1 (by simp [hln]))
-      · change Real.sin (octAngle (octDir ((3⁻¹ : ℝ) • l) *
-          star (octDir ((3⁻¹ : ℝ) • (1 : DivisionOctonionReal))))) ≠ 0
-        rw [hdir hln, hdir norm_one, star_one, mul_one]
-        simp [octAngle, l]
-    · constructor
-      · change (3⁻¹ : ℝ) ≠ 0; norm_num
-      · change (3⁻¹ : ℝ) < 1; norm_num
-  · have hsub : cayleyPlane ∩ (U₁ ∩ U₂) ⊆ W := fun X hX ↦ hX.2.1.1
-    have c1 : ContinuousOn (fun X : Albert ↦ F4.triality 1 (X.offDiag 1))
-        (cayleyPlane ∩ (U₁ ∩ U₂)) :=
-      (continuousOn_triality 1).comp (continuous_offDiag 1).continuousOn fun X hX ↦ (hsub hX).1
-    have hz (X : Albert) : ‖octDir (X.offDiag 2) * star (octDir (X.offDiag 1))‖ = 1 := by
-      rw [norm_mul, norm_star, norm_octDir, norm_octDir, one_mul]
-    have c2 : ContinuousOn (fun X : Albert ↦
-        F4.twist 1 (octCbrt (octDir (X.offDiag 2) * star (octDir (X.offDiag 1)))))
-        (cayleyPlane ∩ (U₁ ∩ U₂)) :=
-      (continuousOn_twist 1).comp (continuousOn_octCbrt.comp (hq.mono hsub)
-        fun X hX ↦ hX.2.1.2) fun X _ ↦ norm_ne_zero_iff.1 (by rw [norm_octCbrt (hz X)]; simp)
-    have c3 : ContinuousOn (fun X : Albert ↦ Real.arccos (√(X.diag 1) / √(1 - X.diag 0)))
-        (cayleyPlane ∩ (U₁ ∩ U₂)) :=
-      Real.continuous_arccos.comp_continuousOn
-        ((Real.continuous_sqrt.comp (continuous_diag 1)).continuousOn.div
-          (Real.continuous_sqrt.comp (continuous_const.sub (continuous_diag 0))).continuousOn
-          fun X hX ↦ (Real.sqrt_pos.2 (sub_pos.2 hX.2.2.2)).ne')
-    have c4 : Continuous fun X : Albert ↦ Real.arccos √(X.diag 0) :=
-      Real.continuous_arccos.comp (Real.continuous_sqrt.comp (continuous_diag 0))
-    exact (c1.mul c2).mul ((continuous_rot.comp_continuousOn c3).mul
-      (((continuous_const.mul (continuous_rot.comp c4)).mul continuous_const).mul
-        continuous_const).continuousOn)
+    (fun v hv ↦ (exists_smul_albE0 hv).imp fun g hg ↦ ⟨trivial, hg⟩)
+    ⟨planeOpen, isOpen_planeOpen, cayleyPlane_inter_planeOpen_nonempty, cayleySection,
+      continuousOn_cayleySection, fun z hz ↦ ⟨trivial, cayleySection_smul hz.1 hz.2.2.1⟩⟩
+    (n := 6) (fun k hk ↦ subsingleton_pi_cayleyPlane (by omega) _) (by omega)
 
 /-- The section of the action on the line `x₀ = 0`. -/
 lemma lineSection_smul {X : Albert} (hX : X ∈ cayleyLine) :
@@ -409,8 +424,8 @@ lemma continuous_albF1 : Continuous albF1 := by
 
 /-- The unit octonions at the place `0` are an `S⁷`. -/
 noncomputable def unitF0Homeomorph : unitF0 ≃ₜ sphere (0 : DivisionOctonionReal) 1 where
-  toFun X := ⟨X.1.offDiag 0, by obtain ⟨_, a, ha, rfl⟩ := X; exact ha⟩
-  invFun a := ⟨albF0 a, a, a.2, rfl⟩
+  toFun X := ⟨X.val.offDiag 0, by obtain ⟨_, a, ha, rfl⟩ := X; exact ha⟩
+  invFun a := ⟨albF0 a, a, a.property, rfl⟩
   left_inv := by rintro ⟨_, a, ha, rfl⟩; rfl
   right_inv _ := rfl
   continuous_toFun := by
@@ -419,8 +434,8 @@ noncomputable def unitF0Homeomorph : unitF0 ≃ₜ sphere (0 : DivisionOctonionR
 
 /-- The unit octonions at the place `1` are an `S⁷`. -/
 noncomputable def unitF1Homeomorph : unitF1 ≃ₜ sphere (0 : DivisionOctonionReal) 1 where
-  toFun X := ⟨X.1.offDiag 1, by obtain ⟨_, a, ha, rfl⟩ := X; exact ha⟩
-  invFun a := ⟨albF1 a, a, a.2, rfl⟩
+  toFun X := ⟨X.val.offDiag 1, by obtain ⟨_, a, ha, rfl⟩ := X; exact ha⟩
+  invFun a := ⟨albF1 a, a, a.property, rfl⟩
   left_inv := by rintro ⟨_, a, ha, rfl⟩; rfl
   right_inv _ := rfl
   continuous_toFun := by
@@ -664,9 +679,9 @@ lemma continuous_G2_iff {T : Type*} [TopologicalSpace T] {s : T → G2} :
 /-- **What fixes `E₀`, `E₁` and the entries `1` at the places `0` and `1` is `G₂`.** -/
 noncomputable def f4Stab₄Homeomorph : G2 ≃ₜ f4Stab₄ where
   toFun g := ⟨g.toF4, g.toF4_mem⟩
-  invFun g := f4ToG2 g.2
+  invFun g := f4ToG2 g.property
   left_inv _ := Subtype.ext (LinearEquiv.ext fun _ ↦ rfl)
-  right_inv g := Subtype.ext (toF4_f4ToG2 g.2)
+  right_inv g := Subtype.ext (toF4_f4ToG2 g.property)
   continuous_toFun := by
     refine Continuous.subtype_mk ?_ _
     rw [← continuousOn_univ]
