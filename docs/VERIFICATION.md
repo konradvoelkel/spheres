@@ -5206,7 +5206,15 @@ All on page images of the journal versions.
 - Oda 1979 (SHA-256 5d9c4d6aaaf74b37), Part III, pp. 104–107 and 142–150 on page images; compared with the list B.5.7 of Yang et al. (2610.28447v4, TeX source): the same generators and orders.
 - **Two groups after the later source:** Oda leaves open one summand of $\pi_{40}(S^9)$ ((10.2), $\bar\nu_9\nu_{17}\bar\kappa_{20}$ is zero or not) and the extension in $\pi_{41}(S^{10})$ ((10.5), $2\kappa^*_{10}=x\delta_{10}\sigma_{34}$ with $x=0$ or $1$). Inoue and Mukai (1210.0995v1, Theorem 1.1) prove that the element is zero and that $x=1$.
 - **Known only up to other elements**, as the notes of the elements say: the suspensions of $\sigma_8\tilde\varepsilon_{15}$, $\sigma_8EG_1$, $E\alpha'''_3$, $\sigma_9\delta_{16}$, $\sigma_9\bar\sigma'_{16}$, $\alpha^V_3$ and $E^3\kappa^{*\prime}$.
-- **Checked** as before to stem 31. Oda's stems 32 and 33 (Propositions 9.10 and 9.20, $n\leq8$) are read and not entered.
+- **Checked** as before to stem 31. Oda's stems 32 and 33 follow in the next log.
+
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 32 and 33; SPEC §13.53)
+
+- Oda 1979 (SHA-256 5d9c4d6aaaf74b37), Part III, pp. 119–120, 122, 125 and 142–146 on page images: Propositions 9.10 (stem 32) and 9.20 (stem 33), $n\leq8$, with the Hopf invariants of Proposition 4.4 and the values of Δ in Propositions 4.8 and 4.9.
+- Miyauchi and Mukai 2017 (SHA-256 46ebb68741842bbb): Theorem 1.1 (pp. 320–321) on page images; the values of $P$ (our Δ) in §5 and §6 (pp. 355–381) in the text layer. The proofs were not checked.
+- **Known only up to other elements**, as the notes say: in stem 32 the suspensions of $\nu_4\delta''$, $\nu_4\sigma'\omega_{14}\nu_{30}^2$, $G_0^{(2)}$, $\sigma_8\eta^{*\prime}\mu_{31}$, $E^3\phi''\sigma_{33}$, $\eta^{*2}_{17}$, $\mu^{**}_{17}$, $\theta^{\prime*}$ and $\theta''_{33}$; in stem 33 those of $\eta_2\phi'\sigma_{28}$, $\nu_4\sigma'\bar\rho_{14}$, $\nu_4\sigma'\phi_{14}$ and $\nu_4\sigma'\psi_{14}$.
+- **Our conclusion:** $E(\sigma_{11}\xi_{18}\sigma_{36})=0$, from the relation $\sigma_{12}\xi_{19}=2\xi_{12}\sigma_{30}$ (2.63) and the exponent 2 of $\pi_{44}(S^{12})$; the paper lists the image of $E$ without it.
+- **Checked:** orders against the atlas's values in both stems, the exact sequence of $E$, $H$ and Δ for every sphere in stem 32 and for $n\leq8$ in stem 33, compositions, and the stable group.
 
 ## Log, 2026-12-25 (Claude, the printed tables over ℝ; SPEC §13.58)
 

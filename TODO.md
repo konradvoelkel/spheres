@@ -240,7 +240,7 @@ the atlas, not an item here.
   38, 40, 60; the many $\mathbb{Z}/2$: Adams spectral sequence, tmf where a source says so). The 3-primary classes of
   stems 31–80 have their note since 2026-12-08.
 - [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at
-  odd primes, and at 2 from stem 32 on (Oda 1979 for $n\leq8$ in stems 32 and 33, Miyauchi and Mukai for stem 32) (check them as in `tests/test_unstable_elements.py`); the stable stems from 30 on, where some differentials are open in the ledger and hidden extensions become frequent; the motivic stems.
+  odd primes, and at 2 in stem 33 from $S^{10}$ on, where the groups are not known; the stable stems from 30 on, where some differentials are open in the ledger and hidden extensions become frequent; the motivic stems.
 - [ ] The same: from stem 22 on the unstable tables end in stable elements with Mimura's and Oda's names ($\varepsilon\kappa$, $\bar\rho$, $\phi$, $\delta$, $\bar\mu\sigma$, $\varepsilon\bar\kappa$, …). Say with a source which combination of the
   generators on the pages of the stems each one is (`node web/build.mjs` keeps them apart, `web/site/elements.mjs`, `FOREIGN`).
 - [ ] Bendersky–Davis 1992 (2-primary $v_1$-periodic homotopy of $\operatorname{SU}(n)$): only Theorem 1.1 was looked at, nothing entered. The atlas has no place for $v_1$-periodic groups; they could stand as an essay, or as a check of the 2-primary groups of $\operatorname{SU}(n)$.
