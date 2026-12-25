@@ -77,7 +77,7 @@ and C (Claude drafts and reviews a pull request) are off (`research/leads-pipeli
   above gives the counts per section. There is no expert-review level (Konrad, 2026-12-07); an item whose Lean
   statements are all proved is shown as "proved in Lean".
 - Every finding code of the validator has a failing fixture. The Python code passes ruff and mypy `strict`.
-- The Lean statements type-check against mathlib and TauCeti; no axiom of our own is left (2026-12-16). **<!--n:lean.proved-->158<!--/n--> are proved**, with only the
+- The Lean statements type-check against mathlib and TauCeti; no axiom of our own is left (2026-12-16). **<!--n:lean.proved-->162<!--/n--> are proved**, with only the
   three standard axioms under them; every other proof is `sorry`:
   - <!--n:lean.proved.classical_unstable-->58<!--/n--> classical unstable: $\pi_i(S^n)=0$ for $i<n$, $\pi_n(S^n)\cong\mathbb{Z}$ for every $n\geq1$, the circle,
     $\pi_3(S^2)\cong\mathbb{Z}$, the Hopf isomorphism $\pi_i(S^2)\cong\pi_i(S^3)$, and Freudenthal's suspension theorem (`Freudenthal.lean`:

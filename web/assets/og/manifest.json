@@ -49,7 +49,7 @@
  },
  "atlas-c2-su": {
   "path": "/c2-su/",
-  "inputs": "00c1a644d2770a16"
+  "inputs": "1a8e605f4ed1d955"
  },
  "atlas-c2-spin": {
   "path": "/c2-spin/",
@@ -57,7 +57,7 @@
  },
  "atlas-c2-sp": {
   "path": "/c2-sp/",
-  "inputs": "6b7f8c11721ac7e0"
+  "inputs": "e7228bf797199960"
  },
  "atlas-c2-exceptional": {
   "path": "/c2-exceptional/",

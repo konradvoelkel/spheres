@@ -5,6 +5,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- **First $C_2$-equivariant groups of $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ proved in Lean**: degree 0 in weights up to 2 and degree 1 in weights 0 and 1, from the fixed groups $\operatorname{SO}(n)$ and $\operatorname{U}(n)$.
 - Draft of a **history** of the homotopy groups of spheres, told through the works the atlas uses: `/notes/history/`, with a table of all of them by year at `/notes/history/works/`, made from the citations
   (`web/lib/works.mjs`, `research/history-lens.md`). Reworked the same day: explicit citations with a list of references (`[@Id, p. 3]` in an essay, `web/lib/essay-cite.mjs`; works outside the atlas in
   `web/content/essays/history.refs.json`), new chapters on chromatic theory and on foundations, Rokhlin's twelve for the third stem, the author named as Claude.
@@ -25,7 +26,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - Five more atlases of groups. The split **$\operatorname{Spin}_n$** as a motivic space: Milnor and Milnor–Witt K-theory in degree 1, Hermitian K-theory in the stable range, after Asok–Hoyois–Wendt and Wendt
   (`SPEC.md` §13.56). And the compact groups **$\operatorname{SU}(n)$, $\operatorname{Spin}(n)$, $\operatorname{Sp}(n)$ and $G_2$ to $E_8$ with the involution of the split form**, over $C_2$: weight 0 is the homotopy of
   a maximal compact subgroup of the real points, the stable range of $\operatorname{SU}(n)$ is K-theory with Reality. We found no source that states these $C_2$-equivariant groups; the values in weight $b\geq1$ and the degrees 0 and 1 are our conclusions from
-  general theorems and say so (§13.57). In Lean the split $\operatorname{Spin}_n$, and $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ with their involution, are defined and their values stated; none is proved.
+  general theorems and say so (§13.57). In Lean the split $\operatorname{Spin}_n$, and $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ with their involution, are defined and their values stated.
 - **[The real forms of the simple groups](https://spheres.konradvoelkel.com/real-forms/)**: the 17 forms of $G_2$ to $E_8$, each with its maximal compact subgroup and its homotopy groups to degree 23, the seven classical families
   and the forms of $\operatorname{SO}(8)$, after Yokota, Mimura–Toda and Adams–Taïbi. Two corrections to Mimura–Toda (1991) (`SPEC.md` §13.59).
 - **Integral groups in degrees 26 to 29**, concluded here from the known primary parts: $\operatorname{SO}(n)$ for $n\geq7$ in degrees 26 to 28, except $\pi_{28}(\operatorname{SO}(11))$, and for $n\geq15$ in degree 29; $\operatorname{Sp}(2)$ and
