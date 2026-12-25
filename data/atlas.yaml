@@ -21643,6 +21643,7 @@ tables:
     citations:
       - {ref: MimuraMoriOda1975, locator: 'Theorem 1.1, pp. 2–5', note: 'the 2-primary parts'}
       - {ref: Toda1966, locator: 'Theorem 11.1 (pp. 236–240)', note: 'the p-primary components for odd p and odd spheres, as the tables `toda_1966_3_primary_stems_20_32` and those for p = 5 to 19 evaluate them; primes above 19 have no torsion in these stems'}
+      - {ref: Toda1962, locator: 'Chapter XIII (pp. 172–185)', note: 'the odd parts in the stems up to 19 of the summand $\pi_i(S^{2n-1})$, as the tables of the atlas have them'}
       - {ref: Serre1953, locator: 'Ch. IV, Corollaries 1 and 2 to Proposition 5 (p. 282)', note: 'n even, p odd: the p-component of π_i(S^n) is that of π_{i−1}(S^{n−1}) ⊕ π_i(S^{2n−1})'}
     verification:
       level: citation_checked
@@ -21720,6 +21721,7 @@ tables:
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B.5 (v4, pp. 263–268)', note: 'the 2-primary parts, after Oda (1979) and Inoue–Miyauchi–Mukai (2015)'}
       - {ref: Toda1966, locator: 'Theorem 11.1 (pp. 236–240)', note: 'the p-primary components for odd p and odd spheres, as the tables `toda_1966_3_primary_stems_20_32` and those for p = 5 to 19 evaluate them; primes above 19 have no torsion in these stems'}
+      - {ref: Toda1962, locator: 'Chapter XIII (pp. 172–185)', note: 'the odd parts in the stems up to 19 of the summand $\pi_i(S^{2n-1})$, as the tables of the atlas have them'}
       - {ref: Serre1953, locator: 'Ch. IV, Corollaries 1 and 2 to Proposition 5 (p. 282)', note: 'n even, p odd: the p-component of π_i(S^n) is that of π_{i−1}(S^{n−1}) ⊕ π_i(S^{2n−1})'}
     verification:
       level: citation_checked
@@ -23696,7 +23698,7 @@ tables:
       from Kachi–Mimura, at the primes $p\geq5$ from Mimura–Toda, whose Lemma 4.3 also gives the free part, one $\mathbb{Z}$ in each
       degree of a primitive generator ($3,9,11,15,17,23$). No source at hand states these integral groups. That the primes
       $p\geq17$, which are not in Mimura–Toda's table, contribute nothing is the atlas's step: there $E_6$ is $p$-equivalent to
-      $S^3\times S^9\times S^{11}\times S^{15}\times S^{17}\times S^{23}$, whose first $p$-torsion lies in degree $2p+2\geq36$.
+      $S^3\times S^9\times S^{11}\times S^{15}\times S^{17}\times S^{23}$, whose first $p$-torsion lies in degree $2p\geq34$, on $S^3$.
     techniques: []
     citations:
       - {ref: KachiNagoya1968, locator: '§1, the table of $E_6$ (p. 110)', note: 'the 2-primary components of $E_6$ (`kachi_1968_e678_two_primary`)'}
@@ -31996,7 +31998,7 @@ entries:
     value:
       latex: \mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}
       plain: Z/64 + Z/4 + (Z/2)^3
-    statement: $\pi^{C_2}_{15,12}\cong\mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from Mahowald's table of the 2-primary stable homotopy of stunted projective spaces; no source read states it as a $C_2$-equivariant stem.
+    statement: $\pi^{C_2}_{15,12}\cong\mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from Mahowald's table of the 2-primary stable homotopy of stunted projective spaces; no source read states it as a $C_2$-equivariant stem. The order is confirmed by the number of classes in those charts. The group structure rests on that table, and Mahowald warns (p. 12) that not all its extensions are settled; one more extension by 2 is not excluded.
     sketch: Isotropy separation gives an exact sequence $\pi^s_4\to\pi_3(P_{-12})\to\pi^{C_2}_{15,12}\to\pi^s_3\to\pi_2(P_{-12})$. Here $\pi^s_4=0$, and the last map is injective because the root invariants of $\nu$ and of its multiples live on cells above dimension $-12$. So the group is $\pi_3(P_{-12})$. By James periodicity $\pi_3(P_{-12})$ is read in Mahowald's column $n\equiv4$ mod $16$, row $k=15$.
     techniques: []
     citations:
@@ -32010,7 +32012,7 @@ entries:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled (p. 51); a computation of the atlas with the Adams spectral sequence of $P_{-12}$, drafted by Claude, gives the same group.
+      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled, "particularly" in Table 4.1 (p. 12, also p. 51). At $(15,8)$ his row $k=15$ also disagrees with the atlas (erratum `gi_bi_two_extension_stem_15_coweight_7`). On 2026-12-25 the $E_2$-page of $P_{-12}$ was computed again by a separate resolution. Its multiplications by $h_0$ agree with the group, but a hidden extension is not excluded by it, so the earlier computation of the atlas is no independent proof of the structure.
     lean:
       status: none
     added: '2026-12-15'
@@ -32033,7 +32035,7 @@ entries:
     value:
       latex: \mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}
       plain: Z/4 + (Z/2)^4
-    statement: $\pi^{C_2}_{16,12}\cong\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from Mahowald's table of the 2-primary stable homotopy of stunted projective spaces; no source read states it as a $C_2$-equivariant stem.
+    statement: $\pi^{C_2}_{16,12}\cong\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from Mahowald's table of the 2-primary stable homotopy of stunted projective spaces; no source read states it as a $C_2$-equivariant stem. The order is confirmed by the number of classes in those charts. The group structure rests on that table, and Mahowald warns (p. 12) that not all its extensions are settled; one more extension by 2 is not excluded.
     sketch: Isotropy separation gives an exact sequence $\pi^s_5\to\pi_4(P_{-12})\to\pi^{C_2}_{16,12}\to\pi^s_4$ with $\pi^s_4=\pi^s_5=0$. So the group is $\pi_4(P_{-12})$. By James periodicity $\pi_4(P_{-12})$ is read in Mahowald's column $n\equiv4$ mod $16$, row $k=16$.
     techniques: []
     citations:
@@ -32047,7 +32049,7 @@ entries:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled (p. 51); a computation of the atlas with the Adams spectral sequence of $P_{-12}$, drafted by Claude, gives the same group.
+      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled, "particularly" in Table 4.1 (p. 12, also p. 51). At $(15,8)$ his row $k=15$ also disagrees with the atlas (erratum `gi_bi_two_extension_stem_15_coweight_7`). On 2026-12-25 the $E_2$-page of $P_{-12}$ was computed again by a separate resolution. Its multiplications by $h_0$ agree with the group, but a hidden extension is not excluded by it, so the earlier computation of the atlas is no independent proof of the structure.
     lean:
       status: none
     added: '2026-12-15'
@@ -32070,7 +32072,7 @@ entries:
     value:
       latex: (\mathbb{Z}/2)^{7}
       plain: (Z/2)^7
-    statement: $\pi^{C_2}_{17,12}\cong(\mathbb{Z}/2)^{7}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from Mahowald's table of the 2-primary stable homotopy of stunted projective spaces; no source read states it as a $C_2$-equivariant stem.
+    statement: $\pi^{C_2}_{17,12}\cong(\mathbb{Z}/2)^{7}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from Mahowald's table of the 2-primary stable homotopy of stunted projective spaces; no source read states it as a $C_2$-equivariant stem. The order is confirmed by the number of classes in those charts. The group structure rests on that table, and Mahowald warns (p. 12) that not all its extensions are settled; one more extension by 2 is not excluded.
     sketch: Isotropy separation gives an exact sequence $\pi^s_6\to\pi_5(P_{-12})\to\pi^{C_2}_{17,12}\to\pi^s_5=0$. The group $\pi^s_6=\mathbb{Z}/2\cdot\nu^2$ injects, so the stem is $\pi_5(P_{-12})/(\mathbb{Z}/2)$. By James periodicity $\pi_5(P_{-12})$ is read in Mahowald's column $n\equiv4$ mod $16$, row $k=17$.
     techniques: []
     citations:
@@ -32084,7 +32086,7 @@ entries:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled (p. 51); a computation of the atlas with the Adams spectral sequence of $P_{-12}$, drafted by Claude, gives the same group.
+      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled, "particularly" in Table 4.1 (p. 12, also p. 51). At $(15,8)$ his row $k=15$ also disagrees with the atlas (erratum `gi_bi_two_extension_stem_15_coweight_7`). On 2026-12-25 the $E_2$-page of $P_{-12}$ was computed again by a separate resolution. Its multiplications by $h_0$ agree with the group, but a hidden extension is not excluded by it, so the earlier computation of the atlas is no independent proof of the structure.
     lean:
       status: none
     added: '2026-12-15'

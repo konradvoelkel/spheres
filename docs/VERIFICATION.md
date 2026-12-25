@@ -5319,3 +5319,9 @@ All on page images of the journal versions.
   `mimura_toda_1991_exceptional_subgroups`.
 - **Compared.** The dimensions in all 12 rows (E105). The groups of the five split forms with weight 0 of `c2_exceptional`: 74 cells, all equal; that atlas took the same $K$ from other sources.
 - **Our own steps.** $\pi_1$ from the finite quotient; the kernel of $\operatorname{GL}_m(\mathbb{H})\to\mathbb{R}_{>0}$ as $\operatorname{SL}_m(\mathbb{H})$; which involution belongs to which classical name.
+
+## Log, 2026-12-25 (Claude, remarks from the proof paper)
+
+- `c2_stable_pi_15_12`, `_16_12`, `_17_12`: Mahowald 1967, p. 12 on the page image: "not all the group extensions have been settled. This applies particularly to table 4.1." The three statements say so now. $E_2$ of the Adams spectral sequence of $P_{-12}$ computed by a small
+  separate resolution (it gives the known groups of $\mathbb{RP}^\infty$ to degree 9): 13, 7 and 10 classes in the stems 3, 4 and 5, against the orders $2^{11}$, $2^6$ and $2^8$. The multiplications by $h_0$ fit the groups; hidden extensions are not excluded.
+- `e6_integral_from_primary_parts`: the first $p$-torsion of the product of spheres is on $S^3$, in degree $2p\geq34$, not $2p+2\geq36$; the conclusion holds. `integral_unstable_stems_23_24`, `_25_31`: Toda 1962, Chapter XIII, named as the source of the odd parts of the lower stems.

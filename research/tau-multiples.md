@@ -3,6 +3,10 @@
 > 2026-12-23. Built and tested: rule H in `scripts/cofibre_transport.py`, the pages after $E_4$ in `scripts/ext_pages.py`, Ext of three small
 > complexes in `scripts/small_complexes.py`. No value here is in the atlas. The proof in §1 is ours and nobody has refereed it. Open: §8.
 
+**Two inputs used here without a source over $\mathbb C$** (2026-12-25, from the reading for the proof paper). (1) That the map $p$ commutes with the differentials and induces $p_*$ on the associated graded groups is the geometric boundary theorem. We know it in print only
+for ordinary spectra (Ravenel 2003, Theorem 2.3.4). Its proof uses only Adams resolutions and their cofibres, so it should carry over, but we have not found the motivic case stated. The notes on hidden extensions and on τ use it too. (2) Rule H needs facts about the synthetic sphere of the
+$\mathbb C$-motivic Adams spectral sequence for which we know no source, so its proof is a sketch. Both gaps should be closed before a new stem rests on these rules.
+
 ## 1. Rule H
 
 Everything at the prime 2 over $\mathbb C$, with the cofibre sequence $S^{0,-1}\xrightarrow{\tau}S\xrightarrow{i}C\tau\xrightarrow{p}S^{1,-1}$.
