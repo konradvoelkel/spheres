@@ -240,7 +240,7 @@ the atlas, not an item here.
   38, 40, 60; the many $\mathbb{Z}/2$: Adams spectral sequence, tmf where a source says so). The 3-primary classes of
   stems 31–80 have their note since 2026-12-08.
 - [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at
-  odd primes, and at 2 from stem 29 on (Oda 1979) (check them as in `tests/test_unstable_elements.py`); the stable stems from 30 on, where some differentials are open in the ledger and hidden extensions become frequent; the motivic stems.
+  odd primes, and at 2 from stem 31 on (Oda 1979) (check them as in `tests/test_unstable_elements.py`); the stable stems from 30 on, where some differentials are open in the ledger and hidden extensions become frequent; the motivic stems.
 - [ ] Gant–Williams (2510.10033, Corollary 3.2 and p. 8): the integral motivic stems with $s\geq1$, $w\geq-1$ are the same over every algebraically closed field of characteristic $0$. A base rule carries completed
   values only (E095); let it carry integral ones where a source says so.
 - [ ] Frontier (`scripts/frontier.py`): the next cells of the list (the atlas-internal gaps of the first 32 are closed,

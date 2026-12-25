@@ -5193,3 +5193,10 @@ All on page images of the journal versions.
 - **Known only up to other elements**, as the notes of the elements say: in stem 25 the suspensions of $\nu_4\sigma'\rho_{14}$, $E\phi'$, $E\phi'''$ and $E^3\phi''$; in stem 26 those of $\eta_2\phi'$, $\nu_4\bar\rho'$, $\nu_5\bar\kappa_8\nu_{28}$, $R_1$, $E\tau'''-8\tau^{IV}$ and $EM_1^{(1)}$; in stem 27 that of $E\mu'_3$; in stem 28 those of $\nu_4(\phi'''-tE^2\phi'')$, $\nu_4E^2\phi''$, $EC_2^{(1)}$ and $E^2F_2$.
 - Misprints of indices found on the way (they change no group): p. 66, Proposition 6.3 (11), $\eta_{35}^2\sigma_{38}$ for $\eta_{35}^2\sigma_{37}$; p. 70, (7.13), $\eta_7\bar\mu_8\sigma_{25}$ for $\eta_8\bar\mu_9\sigma_{26}$; p. 93, Proposition 4.5 (12), $\zeta_{39}$ for $\zeta_{37}$.
 - **Checked** as before to stem 28.
+
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 29 and 30; SPEC §13.53)
+
+- Oda 1979 (SHA-256 5d9c4d6aaaf74b37), Part III, pp. 104–142 on page images, completely; compared with the lists of generators B.5.5 and B.5.6 of Yang et al. (2610.28447v4, TeX source): the same generators and orders. The element of $\pi_{35}(S^6)$ with $2\tilde\varepsilon'=\Delta(\tilde\varepsilon_{13})$ is written $\bar\varepsilon'$ there; the table writes it with the tilde of $\tilde\varepsilon_{13}$, to keep it apart from Toda's $\bar\varepsilon'$ in $\pi_{20}(S^3)$.
+- **Known only up to other elements**, as the notes of the elements say: in stem 29 the suspensions of $\nu_5\bar\kappa_8\nu_{28}^2$, $\nu_5^3\bar\kappa_{14}$ and $\tilde\varepsilon'$; in stem 30 those of $\phi_9\sigma_{32}$, of the second generator of $\pi_{42}(S^{12})$ and of $\omega_{16}\kappa_{32}$.
+- **Our conclusions**, not stated by Oda: $E(\sigma_8\sigma^{*\prime})$ is an odd multiple of $2\sigma_9\sigma^*_{16}$; $E(E\theta^V\pm2\theta^{IV})$ is an odd multiple of $4E\theta^{IV}$ (from (8.18)); $E(E^4\theta^{IV}+2x\theta''')$ is an odd multiple of $16E\theta'''$ (from (8.24)). The notes give the argument.
+- **Checked** as before to stem 30; the comparison with the stable stems we compute ends with that file, at stem 29.
