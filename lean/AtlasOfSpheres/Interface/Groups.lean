@@ -6,6 +6,7 @@ import AtlasOfSpheres.Theory.Groups.G2Stabilizer
 import AtlasOfSpheres.Theory.Groups.G2LowHomotopy
 import AtlasOfSpheres.Theory.Groups.G2PiFive
 import AtlasOfSpheres.Theory.Groups.G2Spin7
+import AtlasOfSpheres.Theory.Groups.F4LowHomotopy
 import AtlasOfSpheres.Theory.Groups.DegreeFive
 import AtlasOfSpheres.Theory.Groups.ClassicalGroupsEval
 import AtlasOfSpheres.Theory.Groups.ClassicalGroupsValues
