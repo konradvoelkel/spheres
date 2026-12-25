@@ -110,7 +110,6 @@ completed, and [those of $\mathbb{C}$](/notes/bbx_alg_closed_as_over_c/) are top
 *Without completion* they add more. Rationally the sphere splits into motivic cohomology and the rational Witt ring ([Ananyevskiy–Levine–Panin 2017](/refs/#ref-AnanyevskiyLevinePanin2017), p. 2 and Theorem 5). The latter vanishes when
 $-1$ is a sum of squares, as in $\mathbb{Q}(i)$ ([Ormsby–Østvær 2014](/refs/#ref-OrmsbyOstvaer2014), Theorem 6.2). In topology every stem except 0 is finite. But over $\mathbb{Q}(i)$ the stable maps from $S^1$ to $\mathbb{G}_m^{\wedge2}$ are
 rationally $H^{1,2}(k,\mathbb{Q})$, of dimension 1, the number of pairs of complex embeddings (§8.5 there; Ananyevskiy–Levine–Panin, Remark 5; in the atlas [a family](/motivic-stable/f/dfjk_rational_stems_fields/) and a [note](/notes/motivic_serre_finiteness/)).
-([Röndigs–Spitzweck–Østvær 2019](/refs/#ref-RondigsSpitzweckOstvaer2019), Corollary 3.53).
 
 We would therefore write, for spheres over a field $k$:
 
