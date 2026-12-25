@@ -228,7 +228,7 @@ Konrad's word.
 - I1.1 and I1.2 both touch `data/atlas.yaml`, in different entries: the integrator merges I1.1 first and runs `fmt_atlas.py`.
 
 **Between I1 and I2: Verso docstrings (V), decided 2026-12-21 (Konrad: "yes to the verso plans").**
-- **The situation:** mathlib master writes its docstrings in Verso since 2026-12-18: every file migrated, the default `doc.verso true` set (mathlib4#47535), and Markdown math replaced by Verso's math syntax with citations in the `cite` role (#47549, #47242). Tau Ceti has Verso docstring roles of its own (`scripts/DocRoles.lean`). Our pin is 21 commits before the switch. Our 399 files are Markdown docstrings, with about 4,700 spans of `$…$` math in 80 files.
+- **The situation:** mathlib master writes its docstrings in Verso since 2026-12-18: every file migrated, the default `doc.verso true` set (mathlib4#47535), and Markdown math replaced by Verso's math syntax with citations in the `cite` role (#47549, #47242). Tau Ceti has Verso docstring roles of its own (`scripts/DocRoles.lean`). Our pin was 21 commits before the switch then; since 2026-12-25 it is past it. Our 399 files are Markdown docstrings, with about 4,700 spans of `$…$` math in 80 files.
 - **Why it matters:** nothing breaks while we keep Markdown, but every file offered upstream must be in Verso. The exporter (`lean/ArgumentExport.lean`, `findDocString?`) and the site's rendering of docstrings must follow any change.
 - **The steps:**
   1. Check what `findDocString?` returns for a Verso docstring.
@@ -236,7 +236,7 @@ Konrad's word.
   3. Set `doc.verso true` for the package.
   4. Adapt the exporter, the site's renderer and their tests.
 - **Size:** M.
-- **Timing:** it touches every hand-written file, so it runs alone, like S1, with no Lean lane active, after the pin has moved past mathlib's switch.
+- **Timing:** it touches every hand-written file, so it runs alone, like S1, with no Lean lane active, after the pin has moved past mathlib's switch (it has, with `main-2026-12-24`).
 - **Verso Blueprint** still has no licence file (2026-12-21), so decision 4 of the lane plan (our own exporter) stands.
 
 **Next, I2** (after I1 and V):

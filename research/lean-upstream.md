@@ -114,7 +114,8 @@ reversal of homotopy groups, the first-column files, `Coprod.lean`, and the file
 rest) were searched by text in the same pin (TauCeti rev `b31dc62`); each names what it found. Not every new file is general: the
 files with nothing to offer are listed at the end, with the duplicates of library lemmas found on the way. On 2026-12-21 the pin moved
 to TauCeti `main-2026-12-20` (rev `9417c6f`, mathlib `59eeb89`, Lean `v4.38.0-rc1`); what the new TauCeti files mean for ours is in
-"Since the pin of 2026-12-20" below.
+"Since the pin of 2026-12-20" below, and on 2026-12-25 to `main-2026-12-24` (rev `4cab274`, mathlib
+`3b556f8`, Lean `v4.38.0-rc2`), with a section of its own.
 
 ## `ForMathlib/`
 
@@ -233,6 +234,21 @@ declaration name over `ForTauCeti/` and `ForMathlib/`. None of them replaces one
 | `ForTauCeti/Topology/Algebra/Matrix/UnitaryGroup/FirstColumn.lean`, `…/SpecialUnitaryGroup/FirstColumn.lean` | `Topology/Grassmannian/StiefelFibration/Unitary.lean`, `…/SpecialUnitary.lean` (`unitaryFrameMap`, `specialUnitaryFrameMap` to `r`-frames in `Fin (r + m)`); `Topology/Grassmannian/SphereBundle/Basic.lean`, `…/SpecialUnitary.lean` (`specialOrthogonalSphereMap`, `specialUnitarySphereMap` on `Fin (1 + n)`); `Topology/Algebra/Quaternion/Symplectic/FirstColumn.lean` (`quaternionUnitaryFirstColumn`) | not the same statements: TauCeti indexes by `Fin (1 + n)` and `Fin (r + m)` where ours uses `Fin (n + 1)`, maps to frames or to the sphere of `RCLike` scalars, and treats `ℍ` in a file of its own; ours is one statement for every normed division ring with a star (ℝ, ℂ, ℍ). Replacing ours means transporting along `Fin (n + 1) ≃ Fin (1 + n)` in the nine files that use them (`ClassicalGroups`, `BottMap`, `G2Sphere`, …): a package of its own |
 | `mem_boundary_of_tangentCircleGenLoop_eq` (`ForTauCeti/AlgebraicTopology/Sphere/ReflectionMap.lean`) | a lemma of the same name in `AlgebraicTopology/Sphere/TangentCircle.lean` | TauCeti's is private; kept |
 | `ForTauCeti/Algebra/CayleyDickson/Automorphism.lean` | `Algebra/Octonion/Automorphism.lean` (`trace_map_of_mem_automorphismGroup`, `norm_map_of_mem_automorphismGroup`) | the same facts for TauCeti's split octonions `Octonion R`; ours are for the Cayley–Dickson double `CayleyDickson ℍ[R]`. Kept |
+
+## Since the pin of 2026-12-24
+
+Read on 2026-12-25 in TauCeti `main-2026-12-24` (rev `4cab274`): every declaration name that TauCeti or mathlib gained since the pin before,
+compared with the names in `Theory/`, `ForTauCeti/` and `ForMathlib/` (11 names in common, the ones that matter in the table), and the
+headers of the new files near the atlas. A duplicate under another name can have been missed.
+
+| Ours | TauCeti now | Verdict |
+|---|---|---|
+| `Theory/Steenrod/DualSteenrod.lean` (`DualSteenrod`: `𝔽₂[ξ₁, ξ₂, …]` with Milnor's coproduct, a bialgebra) | `Algebra/HopfAlgebra/Milnor.lean` (`MilnorHopfAlgebra R p`, [5869b26](https://github.com/TauCetiProject/TauCeti/commit/5869b26fab)): the same formula for every ring of exponential characteristic `p`, with the antipode | the same object. `MilnorHopfAlgebra (ZMod 2) 2` can replace ours; it is a structure around the polynomial ring where ours is a type synonym, so the files on grading, weights and primitives, which see through ours, have to follow. A package of its own (S to M): the Ext statements rest on it |
+| `cubeLeftHalf_update` (`ForTauCeti/AlgebraicTopology/Sphere/ReflectionMap.lean`) | a lemma of the same name in `Topology/Homotopy/Cube/Basic.lean`, for an update of any point | ours was the case of a point's own coordinate, doubled. **Dropped**; `ReflectionMap.lean` uses TauCeti's |
+| `realizationPoint` (`Theory/Simplicial/BousfieldKan.lean`) | `PointedSSet.realizationPoint` (`AlgebraicTopology/SimplicialSet/Pointed/HomotopyGroup.lean`, [219d2ce](https://github.com/TauCetiProject/TauCeti/commit/219d2ce9ac)), with the homotopy groups of a pointed simplicial set as functors | the point for a pointed simplicial set, ours for a vertex; kept |
+
+What an open item could use: the James reduced product as a CW complex, the connectivity of its stages and their relative homology
+([7761895](https://github.com/TauCetiProject/TauCeti/commit/7761895112), [9884e91](https://github.com/TauCetiProject/TauCeti/commit/9884e912a5), [41c8218](https://github.com/TauCetiProject/TauCeti/commit/41c8218308)). They are steps towards `J(Sⁿ) ≃ ΩSⁿ⁺¹` and an EHP sequence, which is still not there.
 
 ## New files with nothing general (2026-12-20)
 

@@ -175,8 +175,8 @@ Open:
 
 ## 3. Lane G: the pin of 2026-12-20
 
-The pin is at Tau Ceti `main-2026-12-20` (`9417c6f`; mathlib `59eeb89`; Lean `v4.38.0-rc1`). What a later pin move needs
-to know:
+The pin was moved to Tau Ceti `main-2026-12-20` (`9417c6f`; mathlib `59eeb89`; Lean `v4.38.0-rc1`), and on 2026-12-25 to
+`main-2026-12-24` (one file repaired). What a later pin move needs to know:
 - **`Nat.iterate` is in core now and unfolds outside:** `f^[n+1] a = f (f^[n] a)`. The 𝔾ₘ-loops and the loops of
   `EqSpace` therefore have their own iterates with the old unfolding: `gmLoopsIter` (`MotivicHomotopy.lean`) and
   `EqSpace.loopsIter` (`RealizationLoops.lean`), each with `_succ`, `_succ'` and `_eq_iterate`.
@@ -188,4 +188,8 @@ to know:
   indexing (`Fin (n + 1)` against `Fin (1 + n)`, `Fin (r + m)`) and in generality. Replacing ours is a package of its
   own, since nine files use them.
 - **Cost of a pin move:** a branch on an older pin that merges the trunk needs the new toolchain and a fresh `.lake`:
-  mathlib from its cache, Tau Ceti built from source, about 20 minutes on Konrad's machine.
+  mathlib from its cache, Tau Ceti built from source, about 20 minutes on Konrad's machine (31 on 2026-12-25,
+  beside other work).
+- **A new worktree without a second download:** `git clone --local --no-checkout` of the packages in the main checkout's
+  `lean/.lake/packages` works only if the copies are marked as partial clones too (`extensions.partialClone`,
+  `remote.origin.promisor`, `remote.origin.partialclonefilter`) and checked out at the new revisions before `lake update`.

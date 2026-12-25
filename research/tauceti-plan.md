@@ -360,6 +360,10 @@ write nothing here.
 - Item 4 (equivariant) is more urgent than it looked.
 - Repeat this survey before every wave of upstream work: `uv run python scripts/tauceti_survey.py --since YYYY-MM-DD` does it,
   in a few minutes, and writes `build/tauceti-survey/report.md`.
+- **The survey misses what TauCeti merges from its own Forgejo server** (`git.taucetiproject.org`; found 2026-12-25): 1,942 of the 5,047
+  commits between `main-2026-12-20` and `main-2026-12-24` carry `Source-PR: forgejo:…` and no GitHub pull request. The number in such
+  a commit's title is the Forgejo one; on GitHub the same number is something else. Until the script reads the commits too, look
+  through `git log` between two tags as well, and cite the commit.
 
 
 ### 7.5 Replies in "Atlas of Spheres up/downstream" (from 2026-12-21)
