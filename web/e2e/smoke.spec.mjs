@@ -1488,6 +1488,46 @@ test("the real forms: 17 exceptional ones, with the homotopy groups of the maxim
   expect(w.errors).toEqual([]);
 });
 
+test("a large grid is drawn in two steps; the rest comes past the edge, with the whole grid, or for a linked cell", async ({
+  page,
+  baseURL,
+}) => {
+  const w = watch(page, baseURL);
+  const rows = page.locator("#grid tbody tr");
+  const cell = page.locator('#grid button.cell[aria-label^="i = 36, n = 35:"]');
+  const open = async (hash = "") => {
+    await page.goto("about:blank");
+    await page.goto(`/classical-unstable/${hash}`);
+    await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
+  };
+  await open("#cell=2_3");
+  await expect(rows).toHaveCount(35);
+  await expect(page.locator("#grid caption")).toContainText("Drawn up to k = 73 and n = 35 so far");
+  await expect(page.locator("#grid td.selected")).toHaveCount(1);
+  // a cell in the first part, at its edge; then past the edge: the rest is drawn and the cell only moves with the pan
+  await open("#sel=35_36");
+  await expect(rows).toHaveCount(35);
+  const map = page.locator(".gridwrap.map");
+  const top = async () => (await cell.boundingBox()).y - (await map.boundingBox()).y; // focus may scroll the page
+  const before = await top();
+  await map.focus();
+  await page.keyboard.press("ArrowUp");
+  await expect(rows).toHaveCount(90);
+  await expect(page.locator("#grid thead th")).toHaveCount(92);
+  await expect(page.locator("#grid caption")).not.toContainText("Drawn up to");
+  await expect.poll(async () => Math.round((await top()) - before)).toBe(80);
+  await expect(page.locator("#grid td.selected button")).toHaveAttribute("aria-label", /^i = 36, n = 35:/);
+  await expect(page.locator(".map-rows span.selected")).toHaveText("35");
+  await open();
+  await page.getByRole("button", { name: "Show the whole grid" }).click();
+  await expect(rows).toHaveCount(90);
+  await open("#cell=60_119");
+  await expect(rows).toHaveCount(90);
+  await map.scrollIntoViewIfNeeded();
+  await expect(page.locator("#grid td.selected")).toBeInViewport();
+  expect(w.errors).toEqual([]);
+});
+
 test("open cells of the larger spheres: on a second page, where the drawer leads", async ({ page }) => {
   await page.goto("/classical-unstable/#cell=36_91");
   await expect(page.locator('#drawer a[href^="/open/"]').first()).toHaveAttribute(

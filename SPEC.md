@@ -2311,7 +2311,7 @@ for ℤ/2 ⊕ ℤ/24) and the console's previews (1.7 MB). Now:
   write path is off the server's CSP says `connect-src 'none'`, and `import()` needs only `script-src 'self'`.
 - **Without JavaScript** the page shows the static table of the default view, each cell linked to its source, as
   before; until the module is loaded the reader sees that table. If loading fails, the page says so and keeps it.
-- **The unstable classical atlas to $S^{90}$** (2026-12-25): its table without JavaScript ends at $S^{35}$ and stem 73 (`STATIC_END`), and its open cells are on two pages, up to $S^{24}$ and from $S^{25}$ on (`OPEN_SPLIT`).
+- **The unstable classical atlas to $S^{90}$** (2026-12-25): its table without JavaScript ends at $S^{35}$ and stem 73 (`FIRST_PART`), where the explorer's first drawing ends too: it adds the rest when the reader moves past the edge, asks for the whole grid or follows a link to a cell there; and its open cells are on two pages, up to $S^{24}$ and from $S^{25}$ on (`OPEN_SPLIT`).
 - **The check.** `web/build.mjs` fails on an HTML page above 2 MB and on a `data-src` without its module; the
   Playwright test `pages of sane size …` checks the sizes, the shared module and the table without JavaScript.
 

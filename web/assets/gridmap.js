@@ -110,6 +110,8 @@ class GridMap {
   #flight = 0;
   #drawnZ = null;
   #started = false;
+  /** Draws what is not drawn yet of a large grid, and says whether there was any (set by the explorer). */
+  grow = () => false;
 
   constructor(wrap, table, cover) {
     Object.assign(this, { wrap, table, cover });
@@ -160,6 +162,29 @@ class GridMap {
     this.#started = true;
     this.#fillKey();
     this.draw();
+  }
+
+  /** After rows at the top and columns at the right were added: what is in the middle of the view stays there. */
+  grown() {
+    const middle = (ruler, at) => ruler.labels.find((l) => l.at + l.size > at) ?? ruler.labels.at(-1);
+    const { z, tx, ty } = this.view;
+    const col = middle(this.cols, (this.box.w / 2 - tx) / z);
+    const row = middle(this.rows, (this.box.h / 2 - ty) / z);
+    this.measure();
+    const shift = (ruler, l) => (l ? l.at - (ruler.labels.find((m) => m.text === l.text)?.at ?? l.at) : 0);
+    this.view = { z, tx: tx + shift(this.cols, col) * z, ty: ty + shift(this.rows, row) * z };
+    this.#fillKey();
+    this.draw();
+  }
+
+  /** A view past the top or right edge of a grid that is not drawn whole draws the rest; the view, moved with it. */
+  #growFor(view) {
+    const { z, tx, ty } = view;
+    const past = ty > 0 || tx + this.world.w * z < this.box.w;
+    const old = this.view;
+    if (!past || !this.grow()) return view;
+    const k = z / old.z;
+    return { z, tx: tx + (this.view.tx - old.tx) * k, ty: ty + (this.view.ty - old.ty) * k };
   }
 
   /** The key names the marks this grid has, in the order of KEY. */
@@ -240,7 +265,7 @@ class GridMap {
   moveTo(view) {
     this.stop();
     const { z, tx, ty } = this.view;
-    this.view = this.clamped(view);
+    this.view = this.clamped(this.#growFor(view));
     this.#planned ||= requestAnimationFrame(() => this.draw());
     return this.view.z !== z || this.view.tx !== tx || this.view.ty !== ty;
   }
@@ -252,7 +277,7 @@ class GridMap {
 
   /** The view zoomed by factor f about a point of the box. */
   zoomed(f, { x, y }, view = this.view) {
-    return this.clamped(zoomAbout(view, f, x, y, this.minZ));
+    return this.clamped(this.#growFor(zoomAbout(view, f, x, y, this.minZ)));
   }
 
   zoomIn(steps = 1) {
@@ -285,6 +310,7 @@ class GridMap {
   }
 
   whole() {
+    this.grow();
     return this.clamped({ z: this.minZ, tx: Infinity, ty: Infinity });
   }
 
