@@ -3060,7 +3060,7 @@ truth prevents divergence and mistakes."
   `two_primary_outside_j_21_to_28` does so for the later stems.
 - **One copy.** The drawer of a cell and the page of Toda's table take their line of generators from the element tables; the notes on the cells that repeated them are gone.
 
-### 13.53 The unstable groups: generators at 2 in stems 1 to 24 (Konrad, 2026-12-23; stems 20 to 24 on 2026-12-25)
+### 13.53 The unstable groups: generators at 2 in stems 1 to 26 (Konrad, 2026-12-23; stems 20 to 26 on 2026-12-25)
 
 - **Data.** The element tables `unstable_elements_stems_1_to_7`, `unstable_elements_stems_8_to_13` and `unstable_elements_stems_14_to_19` (base `two_primary`): Toda's generators on $S^2$ to the first stable sphere $S^{k+2}$, from his Chapters V to VII, X and XII. Two fields are new.
   `suspends_to` is the suspension: an element, an integer times one, a sum of these, or `0` (**E100**, **E101** if it does not lie one sphere up). An element that is itself a sum has its name in parentheses. `hopf_invariant` is what the source states, up to sign.
@@ -3075,7 +3075,7 @@ truth prevents divergence and mistakes."
   Stem 20 is after Mimura and Toda (1963), the stems 21 and 22 after Mimura (1965): `unstable_elements_stems_20_to_22`. The stems 23 and 24 are after Mimura, Mori and Oda (1975), with relations of Oda (1979): `unstable_elements_stems_23_to_24`.
   There several suspensions are known only up to other elements; the note of the element says up to which.
   $\eta^{*\prime}$ and $\eta^*_{16}$ are chosen in their brackets so that no summand $\sigma\mu$ appears in their suspensions; the notes of the elements say so.
-- **Not there.** Odd primes; stems from 25 on; a Hopf invariant that the source does not state is left empty, not computed.
+- **Not there.** Odd primes; stems from 27 on; a Hopf invariant that the source does not state is left empty, not computed.
 
 ### 13.54 The split groups as motivic spaces (Konrad, 2026-12-24)
 
