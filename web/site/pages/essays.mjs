@@ -4,10 +4,11 @@ import { join } from "node:path";
 import { blocks, esc, inline, tex } from "../../lib/md.mjs";
 import { exponentInJ, factorsOfJ, orderOfJ } from "../../lib/image-of-j.mjs";
 import { ROOT } from "../config.mjs";
-import { NOTES_BY_ID } from "../bundle.mjs";
+import { NOTES_BY_ID, refs } from "../bundle.mjs";
 import { ESSAYS, essayUrl } from "../essays.mjs";
 import { stemUrl } from "../group-index.mjs";
 import { crumbsNav, noteUrl } from "../links.mjs";
+import { refLinks } from "../sources.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
 
@@ -59,8 +60,31 @@ const ruler = () => {
 };
 const vars = { orders: { html: ordersTable() }, ruler: { html: ruler() } };
 
+/** The works an essay links to, in the order of the text: authors, title, where it appeared, and where to find it. */
+const sourcesOf = (md, where) => {
+  const ids = [...new Set([...md.matchAll(/\/refs\/#ref-([A-Za-z0-9_]+)/g)].map((m) => m[1]))];
+  if (!ids.length) return "";
+  return (
+    '\n<h2 id="sources">Sources</h2><ol class="cites">' +
+    ids
+      .map((id) => {
+        const r = refs[id];
+        if (!r) throw new Error(`${where}: there is no reference ${id}`);
+        const at = `${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}`;
+        const links = refLinks(r);
+        return (
+          `<li>${esc(r.authors.join(", "))}, <a href="/refs/#ref-${esc(id)}"><em>${inline(r.title, id)}</em></a>${at}, ${r.year}.` +
+          `${links ? ` ${links}` : ""}${r.proofs_unchecked ? ' <span class="legend">Recent preprint; its proofs were not checked here.</span>' : ""}</li>`
+        );
+      })
+      .join("") +
+    "</ol>"
+  );
+};
+
 ESSAYS.forEach((e, i) => {
   const path = essayUrl(e);
+  const md = readFileSync(join(ROOT, "web/content/essays", `${e.slug}.md`), "utf8");
   const others = ESSAYS.filter((x) => x !== e);
   page(path, {
     title: e.title,
@@ -79,7 +103,8 @@ ESSAYS.forEach((e, i) => {
     body:
       crumbsNav('<a href="/notes/">Notes</a>', esc(e.title)) +
       `\n<h1>${esc(e.title)}</h1>\n` +
-      blocks(readFileSync(join(ROOT, "web/content/essays", `${e.slug}.md`), "utf8"), `essay ${e.slug}`, vars) +
+      blocks(md, `essay ${e.slug}`, vars) +
+      sourcesOf(md, `essay ${e.slug}`) +
       '\n<h2 id="notes">The short notes on this subject</h2><p>Written by Claude, like the notes it is drawn from. Each note has ' +
       "its sources with page or theorem, and says whether they were checked.</p><ul>" +
       e.notes.map((id) => `<li><a href="${noteUrl(id)}">${inline(NOTES_BY_ID[id].title, id)}</a></li>`).join("") +

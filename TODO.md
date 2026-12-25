@@ -361,6 +361,10 @@ Needs Konrad:
   it publishes tags and an olean cache, or shares a mathlib commit with a TauCeti tag.
 - [ ] Lean: mathlib asks for the `module` keyword in importing files (warning only); adopt when stubs need `public` exports.
 
+### The proof paper (paused)
+
+- [ ] Resume the draft in `paper/` when Konrad says so; first question: what would make it useful for human readers. What is open is in `paper/README.md`.
+
 ## M14 — `v1.0.0`, with a DOI (after M13)
 
 - [ ] Konrad: the GitHub settings still missing on 2026-12-16 (`research/archive/going-public.md` §2.6): a ruleset on `main` (no force push, no

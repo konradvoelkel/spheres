@@ -44,6 +44,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - [Techniques](https://spheres.konradvoelkel.com/techniques/): every one of the 33 pages has a worked example now.
 - Twelve of Baer's ranges for orders of unstable 2-primary groups (stems 36 to 50) are narrowed by counting along exact sequences, nine of them to one order; our conclusion, given as a note.
 - The map of all atlases is redrawn as an overview, with the atlases of groups in three boxes, split, compact and with an involution; `/maps/` has a second picture with a floor for each theory (`SPEC.md` §13.55).
+- A sixth essay, **[Why quadratic forms appear in motivic homotopy theory](https://spheres.konradvoelkel.com/notes/why-quadratic-forms/)**: from the degree of a map to $\mathrm{GW}(k)$ and Milnor–Witt K-theory, and what is right and wrong in
+  "motivic = classical + quadratic forms + Galois". Every essay now ends with a list of its sources. One correction: Röndigs–Spitzweck–Østvær (2019), Corollary 3.53.
 
 ## 2026-12-23 — v0.10.0: three stems beyond 90, generators, our own Ext tables
 

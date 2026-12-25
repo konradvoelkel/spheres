@@ -74,6 +74,22 @@ export const ESSAYS = [
       "james_two_primary_orders",
     ],
   },
+  {
+    slug: "why-quadratic-forms",
+    title: "Why quadratic forms appear in motivic homotopy theory",
+    line: "An orientation is a unit up to squares, and a degree is a sum of orientations.",
+    description:
+      "Why the degree of a motivic sphere is a quadratic form: units up to squares, one map counted twice, and duality " +
+      "on finite schemes.",
+    notes: [
+      "degree_winding_number_orientation",
+      "eta_inverted_sphere",
+      "witt_ring_of_finite_fields",
+      "motivic_serre_finiteness",
+      "bbx_alg_closed_as_over_c",
+      "hoyois_sphere_without_a1",
+    ],
+  },
 ];
 export const essayUrl = (e) => `/notes/${e.slug}/`;
 const ESSAY_OF = {};

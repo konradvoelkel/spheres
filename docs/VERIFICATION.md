@@ -5341,3 +5341,27 @@ All on page images of the journal versions.
 - `Lin2026Kervaire` (arXiv 2612.33289v1): Theorem 1.1 and the paragraph before it, p. 2 on the page image. The Uniform Doomsday Conjecture is Conjecture 1.22 of Burklund–Xu (text layer). Proofs not checked.
 - `stable_elements_30_to_60`: `Adams-classical-Einfty.csv` of Zenodo 6987157 (with its README, p. 3, for the columns), read by a program; its columns give the 2-primary groups of the atlas in every stem 1 to 81 with a stored value but 40, 41 (two $h_1$-multiples in the $h_0$-column) and 45. For 45: Isaksen–Wang–Xu 2023, p. 15 on the page image, "$4\theta_{4.5}$ is detected by
   $h_0h_5d_0$". The element $2\theta_{4.5}-\{h_5d_0\}$ of order 2 is our conclusion from the group. At 3: Toda 2003, (5.1.1), p. 42 on the page image.
+
+## Log, 2026-12-25 (Claude: a misprint in Röndigs–Spitzweck–Østvær, Corollary 3.53)
+
+- **Read on page images** by the session that wrote the note on quadratic forms, and again in the text layer before the entry: Röndigs–Spitzweck–Østvær (arXiv 1604.00365v2), Corollary 3.53 (p. 37), $\mathbb{Q}^s$ at $(-1,\text{odd})$ over a
+  totally imaginary number field; Ananyevskiy–Levine–Panin (arXiv 1504.04860v1), Remark 5 (p. 10), $\dim H^1(K,\mathbb{Q}(n))=r_2$ for $n$ even and $r_1+r_2$ for $n$ odd; Ormsby–Østvær (arXiv 1310.2970v2), §8.5 (p. 26), $H^1(k;\mathbb{Q}(2))=\mathbb{Q}^{r_2}$.
+- **Entered** as `rondigs_spitzweck_ostvaer_2019_corollary_3_53_weights`, on Konrad's word. No value of the atlas rests on the corollary.
+- **Not done.** The published version (Annals 189) was not compared, Borel's paper was not read, the authors were not asked. Why the text says "odd" is our guess.
+
+## Log, 2026-12-25 (Claude, the essay `/notes/why-quadratic-forms/`)
+
+Read in the text layer of the copies named; journal versions were not compared unless said.
+
+- Morel 2012, manuscript: Definition 2.1 to Remark 2.12 (pp. 61–66), Lemmas 2.40 to 2.43 with their proofs (pp. 89–91), Theorem 5.40 to Corollary 5.43 (pp. 195–196), Theorem 6.36 and Remark 6.37 (pp. 226–227).
+- Morel 2004 (Comment. Math. Helv. 79, published version): introduction (pp. 689–690), Theorem 5.3 with its proof and Remark 5.5 (p. 702).
+- Cazanave 2012 (published version): §§3.2 to 3.5 (pp. 516–523); Theorem 3.6 (p. 517; 3.7 in arXiv v2) is cited in the essay. The Bézout form of $ax-b/x$ is $\langle a\rangle+\langle b\rangle$ (our computation from Definition 3.4).
+- Kass–Wickelgren (1608.05669v3), Main Theorem and the text after it (pp. 1–2). Hoyois 2014 (1309.6147v3), pp. 1–5.
+- Elmanto–Hoyois–Khan–Sosnilo–Yakerson (1711.05248v6), §1.2 and Theorem 3.5.18 (p. 42). Hoyois–Jelisiejew–Nardin–Yakerson (2103.15474v4), §1, §2 to Example 2.4, Theorem 10.1 (p. 28).
+- Elman–Karpenko–Merkurjev, manuscript: Lemma 4.4 to Theorem 4.8 (p. 23). Voevodsky 2011 (published version): Theorem 6.16 (p. 436).
+- Ananyevskiy–Levine–Panin (1504.04860v1): Remark 4 and Theorem 5 (p. 9). Ormsby 2026 (2610.29065v1): §1 (pp. 1–4). Bachmann–Burklund–Xu (2503.12060v1): §1.1 to §1.3 with Remark 1.2 (pp. 1–3), Theorem 7.13 and Example 7.15 (p. 44), Theorem 8.3 (p. 50).
+- Read for the revised last section: Voevodsky 2011, Theorem 6.17 (p. 437; the comparison with $L$-cohomology, which for coefficients prime to the characteristic is étale cohomology of $\mu^{\otimes q}$ by Mazza–Voevodsky–Weibel, Theorem 10.2); Mazza–Voevodsky–Weibel, lecture notes, Theorem 3.6 (p. 22: $H^{p,q}(k)=0$ for $p>q$), Theorem 5.1 and Example 19.7; Elman–Karpenko–Merkurjev, Fact 16.2 (p. 68, quoted there, not proved).
+- Ormsby–Østvær (1310.2970v2), Theorem 6.2 (p. 22) and §8.5 (p. 26): $\pi_{1-2\alpha}\otimes\mathbb{Q}=H^1(k;\mathbb{Q}(2))=\mathbb{Q}^{r_2}$ for a nonreal number field, zero for a finite field. Röndigs–Spitzweck–Østvær (1604.00365v2), Corollary 3.53 (p. 37), page image. Borel's and Quillen's computations were not read at their own source. For imaginary number fields the corollary prints rank $r_2$ at $(-1,\text{odd})$ only; by Ormsby–Østvær, and by Ananyevskiy–Levine–Panin, Remark 5, it is also $r_2$ at $(-1,-2)$, and no restriction to negative weight is printed. The final essay does not cite the corollary. The correction is entered on the trunk as `rondigs_spitzweck_ostvaer_2019_corollary_3_53_weights`.
+- Read for the version with the list of sources (the same copies): Morel 2012, manuscript, Introduction, Corollaries 24 and 25 (pp. 15–16); Kass–Wickelgren, Propositions 14 and 15 (pp. 11–12) and Lemma 33 (p. 23); Cazanave, Theorem 3.22 (p. 522); Elmanto–Hoyois–Khan–Sosnilo–Yakerson, the remark after Theorem 3.5.18 (p. 42: an analogue of the Barratt–Priddy–Quillen theorem); Hoyois–Jelisiejew–Nardin–Yakerson, Theorem 10.1 as a whole (p. 28, $S$ regular over a field). The Milnor conjecture is cited as Elman–Karpenko–Merkurjev quote it; the papers of Voevodsky and of Orlov, Vishik and Voevodsky were not read for it.
+- **Our own steps.** The Bézout matrix of $ax-b/x$. The two counts of $f(x)=ax-b/x$ (values $a-b$ and $\infty$), and of $x+1/x$ over $\mathbb{R}$. That trace forms generate $\mathrm{GW}(k)$ outside characteristic 2: $\langle2\rangle+\langle2a\rangle$ for $k(\sqrt a)$, with $a=2$ for $\langle2\rangle$ and $\langle1\rangle$ for $k$ itself. That every power of $\eta$ is nonzero over $\mathbb{C}$, from $K^{MW}_{-n}=W$. The closing formulas are an
+  opinion and marked as slogans. The essay no longer names Segal's theorem.
