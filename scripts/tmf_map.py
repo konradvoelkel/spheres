@@ -340,6 +340,25 @@ class UnitMap:
         rest, value = self.at[k].split(v) if k in self.at else (v, ZERO)
         return None if rest else self.tmf.vector(value)
 
+    def stopped(self, k: Bideg) -> int:
+        """A lower bound for dim E_2 - dim(permanent cycles) at k: the rank of (d_2, phi) on the classes with a known image,
+        phi taken modulo the classes of tmf that have no known differential."""
+        permanent = Echelon()
+        for v, hit, page, target in self.tmf.rows.get(k, ()):
+            if hit is not None or page is None or target is None:
+                permanent.add(v)
+        size = len(self.tmf.basis.get(k, ()))
+        if len(permanent) == size or k not in self.at:
+            return 0
+        d2 = self.b.d2.get(k, {})
+        rank = Echelon()
+        for x, value in self.at[k].rows.values():
+            d = 0
+            for i in bits(x):
+                d ^= d2.get(i, 0)
+            rank.add(permanent.reduce(self.tmf.vector(value)) | d << size)
+        return len(rank)
+
     def equations(
         self,
         r: int,

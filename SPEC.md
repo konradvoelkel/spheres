@@ -2792,7 +2792,7 @@ $t\le30$ since 2026-12-23 (P4, P5). Not built: differentials of the sphere, exte
   large table, E103 takes its numbers from there: classically the classes left after d₂, from stem 91 on the bounds below.
 - **Bounds from longer differentials** (Konrad, 2026-12-22): `scripts/ext_bounds.py` derives from published tables (d₂, d₃ to stem 90), the
   cofibre of τ by the atlas's program `algnov`, compared with the published table in every run, and the weights of the large table which differentials are forced, and writes `data/ext/stem-bounds-2.json`. They are the atlas's
-  conclusion (§13.43) and the pages say so; the argument, its tests and what it depends on are in `research/stem-bounds.md`. They determine no group.
+  conclusion (§13.43) and the pages say so; the argument, its tests and what it depends on are in `research/stem-bounds.md`. Since 2026-12-25 the unit map of tmf lowers them once more; the file has both columns, the site shows the second. They determine no group.
 - **The large table** (Konrad, 2026-12-22): Ext over ℂ far beyond 60, computed with the atlas's fork of `sseq` (`cmot`), as
   `data/ext/motivic-c-large.csv.gz` with the counts per stem in `large-2.json`; `scripts/ext_large.py` writes both, and compares every
   bidegree at τ = 1 with the published classical table while it does. The page `/ext/large/` has the download, an overview chart, and the bounds. The program has its own section

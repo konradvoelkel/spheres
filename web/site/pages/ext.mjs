@@ -5,7 +5,7 @@ import { supNum } from "../../lib/groups.mjs";
 import { COMPUTED_BADGE, LEAN_COMPUTED_BADGE } from "../badges.mjs";
 import { atlases, B, refs } from "../bundle.mjs";
 import { REPO } from "../config.mjs";
-import { BOUND_STEMS, className, EXT, inStem, LARGE, LAST_STEM, largeClassical, MOD_TAU, ODD, PARTS, powerOf2, SMALL, stemLength, RANGES, rangeText } from "../ext.mjs";
+import { BOUND_STEMS, BOUND_WITHOUT_TMF, className, EXT, inStem, LARGE, LAST_STEM, largeClassical, MOD_TAU, ODD, PARTS, powerOf2, SMALL, stemLength, RANGES, rangeText } from "../ext.mjs";
 import { atlasCanon, stemUrl } from "../group-index.mjs";
 import { cellUrl, crumbsNav, itemUrl, shortRef } from "../links.mjs";
 import { pageGraph } from "../jsonld.mjs";
@@ -352,15 +352,19 @@ page(EXT.motivic.path, {
       "<li><strong>Every length.</strong> A class that supports a differential in the motivic cofibre of τ does not survive in the sphere " +
       `either, if no class killed by a power of τ interferes. The differentials there were computed by machine and published (${zenodo(6987227, "Isaksen–Wang–Xu")}), ` +
       'and again, with more of them, by <a href="/tools/#algebraic-novikov">the atlas’s program <code>algnov</code></a>, whose table is used here; ' +
-      "the table over ℂ on this page says where nothing interferes.</li></ul>" +
+      "the table over ℂ on this page says where nothing interferes.</li>" +
+      "<li><strong>tmf.</strong> The sphere maps to the spectrum of topological modular forms. A class that goes to a class with a differential there does not " +
+      `survive in the sphere either. The map and the differentials of tmf were published by Lin, Wang and Xu (${zenodo(14272279, "Zenodo 14272279")}). This lowers ` +
+      `every bound, by at most a factor ${powerOf2(Math.max(...[...BOUND_WITHOUT_TMF].map(([k, b]) => b - LARGE.stems.get(k).bound)))}.</li></ul>` +
       "<p>As a test the program was run with the known d₃ only up to stem 0, 30, 40, 60, 75 and 80. Up to stem 90 it never found a differential " +
       `that the published tables do not have. In the stems 91 to 127 nothing it found contradicts the dataset of Lin, Wang and Xu (${zenodo(14272279, "Zenodo 14272279")}): ` +
-      "d₂ has the same rank in every place, d₃ has it in all 328 places where both decide it (in 106 it is not zero), and nowhere does the program find more differentials than their " +
+      "d₂ has the same rank in every place, d₃ has it in all 330 places where both decide it (in 108 it is not zero), and nowhere does the program find more differentials than their " +
       'data allow (<a href="https://arxiv.org/abs/2412.10876">arXiv 2412.10876</a>). No person has refereed the argument yet.</p>' +
       "<p>The table of <code>algnov</code> has all 2,436 differentials of the published machine table, each from the same place with the same length, and its E₂ is " +
       "what the table over ℂ predicts in all 26,985 degrees up to stem 150. This compares numbers in each degree, not names of classes. The method is the one of the " +
       "published table, Guozhen Wang’s, and no person has reviewed the program.</p>" +
-      "<p>What some of the bounds rest on:</p><ul>" +
+      "<p>What some of the bounds rest on. This list and the table below it are about the bounds without tmf, the column <code>bound</code> of the file; the pages show " +
+      "<code>bound_with_tmf</code>.</p><ul>" +
       "<li><strong>94 and 95:</strong> two d₄ from stem 95, in filtrations 41 and 42. Isaksen, Wang and Xu published them, for the cofibre " +
       `(${zenodo(6987227, "Zenodo 6987227")}) and for the sphere (${zenodo(6987157, "Zenodo 6987157")}); only their machine table stops at filtration 40.</li>` +
       "<li><strong>110 and 111:</strong> two d₃ of the cofibre from stem 111, in filtrations 50 and 51. They come from <code>algnov</code> alone, and nobody has confirmed " +

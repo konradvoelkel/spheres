@@ -125,7 +125,7 @@ def test_groups(
         for c in t.get("cells") or [t]:
             k = (c.get("source") or {}).get("k")
             v = (c.get("value") or {}).get("plain") or ""
-            if k in range(30, 61) and "Z/" in v:
+            if isinstance(k, int) and 30 <= k <= 60 and "Z/" in v:
                 want[k] = [
                     int(n)
                     for n, e in re.findall(r"Z/(\d+)\)?(?:\^(\d+))?", v)

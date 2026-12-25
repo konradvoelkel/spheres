@@ -3195,7 +3195,7 @@ test("the explainer: its numbers are the large table's, and the pages it serves 
   const large = await (await page.request.get("/data/ext/large-2.json")).json();
   const stems = await (await page.request.get("/data/ext/stem-bounds-2.json")).json();
   const [, e2, e3] = large.rows.find(([k]) => k === 126);
-  const [, , b] = stems.rows.find(([k]) => k === 126);
+  const [, , , b] = stems.rows.find(([k]) => k === 126);
   await expect(bound).toContainText(`${e2} classes`);
   await expect(bound).toContainText(`leave ${e3} of them`);
   await expect(bound).toContainText(`leave ${b}`);

@@ -18,9 +18,9 @@ def test_the_bounds_continue_the_large_table() -> None:
     assert [r[0] for r in rows] == list(
         range(91, large["complete_to_stem"]["classical"])
     )
-    for stem, e3, bound in rows:
+    for stem, e3, bound, with_tmf in rows:
         assert e3 == after_d2[stem]
-        assert 0 < bound <= e3
+        assert 0 < with_tmf < bound <= e3
 
 
 def test_the_bounds_leave_room_for_the_image_of_j() -> None:
@@ -28,7 +28,7 @@ def test_the_bounds_leave_room_for_the_image_of_j() -> None:
     rows = json.loads((EXT / "stem-bounds-2.json").read_text(encoding="utf-8"))[
         "rows"
     ]
-    for stem, _, bound in rows:
+    for stem, _, _, bound in rows:
         if stem % 8 == 7:
             k = (stem + 1) // 8
             assert bound >= 4 + (k & -k).bit_length() - 1
@@ -49,6 +49,8 @@ def test_what_single_differentials_carry() -> None:
         139: 45, 140: 50, 141: 59, 142: 56, 143: 66, 144: 58, 147: 52, 148: 55, 149: 67, 150: 65,
     }  # fmt: skip
     assert any("algnov-150" in s for s in doc["sources"])
+    # the page: "by at most a factor 2^6"
+    assert max(r[2] - r[3] for r in doc["rows"]) == 6
 
 
 def test_the_published_ranges() -> None:
@@ -59,7 +61,7 @@ def test_the_published_ranges() -> None:
     bounds = json.loads(
         (EXT / "stem-bounds-2.json").read_text(encoding="utf-8")
     )
-    bound = {r[0]: r[2] for r in bounds["rows"]}
+    bound = {r[0]: r[3] for r in bounds["rows"]}
     assert [r[0] for r in doc["rows"]] == list(range(91, 128))
     assert all(0 <= low <= high <= bound[n] for n, low, high in doc["rows"])
     exact = {n: low for n, low, high in doc["rows"] if low == high}

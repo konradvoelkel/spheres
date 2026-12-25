@@ -38,7 +38,9 @@ export const EXT_FILES = { "/ext/classical/": "names-c-2.json", "/ext/motivic-c/
 };
 /** Bounds from differentials of every length (scripts/ext_bounds.py, research/stem-bounds.md): the atlas's conclusion. */
 const BOUNDS = load("stem-bounds-2");
-const sharper = new Map(BOUNDS.rows.map(([stem, , bound]) => [stem, bound]));
+const sharper = new Map(BOUNDS.rows.map(([stem, , , bound]) => [stem, bound]));
+/** The same bounds before tmf is used: what the page says about single differentials is about these. */
+export const BOUND_WITHOUT_TMF = new Map(BOUNDS.rows.map(([stem, , bound]) => [stem, bound]));
 export const BOUND_STEMS = [BOUNDS.rows[0][0], BOUNDS.rows.at(-1)[0]];
 /** Ranges for the order from the data set of Lin, Wang and Xu (scripts/ext_published_ranges.py): stem -> exponents [at least, at most]. */
 export const RANGES = new Map(load("stem-ranges-lwx-2").rows.map(([stem, low, high]) => [stem, [low, high]]));
