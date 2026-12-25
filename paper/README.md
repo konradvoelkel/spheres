@@ -53,3 +53,13 @@ Defaults that we set ourselves:
 - What the atlas has as open, conjectured or announced is listed in an appendix, without any argument.
 - The history of a result is not told; the sources name the originals.
 - Where a proof here is our own wording of a known argument, the source of the statement is still the one of the atlas.
+
+## The second reading (2026-12-25)
+
+Six readers (language models, each with the text and the sources only, not with our notes) read the hand-written chapters as they stood at commit `8efffeb8`: 0 false statements, 6 gaps in proofs or sketches, 7 locators that were wrong or
+incomplete, about 40 small remarks. The gaps and locators are corrected, and so are most of the small remarks. Not covered:
+
+- the statements written after that commit: `com:stems-from-tables`, `com:toda-65`, `c2s:split`, `c2s:weight-12`, `c2s:pi-15-8`, `mst:negative`, `real:pi-15-8` and their inputs; and the corrections themselves;
+- the statements that are generated from the atlas (they were checked for the atlas, not again for the paper), and the tables behind the proofs, which were taken from the atlas;
+- the proofs in the sources; the sketches, except for plausibility; the programs behind the chapter on computations, and `com:rule-h`;
+- `inp:keurentjes`, `inp:bott` (Table 4.1 of Mimura and Toda) and the two EHP sequences against James: not compared with their sources.

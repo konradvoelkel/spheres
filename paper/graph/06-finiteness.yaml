@@ -64,12 +64,13 @@ nodes:
     state: complete
     origin: atlas
     atlas: [integral_unstable_stems_23_24, integral_unstable_stems_25_31]
-    uses: [alg:primary, at:toda-unstable-table, at:toda-1962-unstable-tables, at:oda-stems-25-31, 
-          at:mimura-toda-1963-stem-20, at:mimura-1965-stems-21-22, at:mimura-mori-oda-1975-stems-23-24, 
-          at:toda-1966-3-primary-stems-20-32, at:toda-1966-5-primary-stems-20-42, 
-          at:toda-1966-7-primary-stems-20-42, at:toda-1966-11-primary-stems-20-42, 
-          at:toda-1966-13-primary-stems-20-42, at:toda-1966-17-primary-stems-20-42, 
-          at:toda-1966-19-primary-stems-20-42, inp:serre-finite, fin:odd-splitting, fin:first-p-torsion]
+    uses: [alg:primary, sph:degree, sph:freudenthal, at:toda-unstable-table, at:toda-1962-unstable-tables, 
+          at:oda-stems-25-31, at:mimura-toda-1963-stem-20, at:mimura-1965-stems-21-22, 
+          at:mimura-mori-oda-1975-stems-23-24, at:toda-1966-3-primary-stems-20-32, 
+          at:toda-1966-5-primary-stems-20-42, at:toda-1966-7-primary-stems-20-42, 
+          at:toda-1966-11-primary-stems-20-42, at:toda-1966-13-primary-stems-20-42, 
+          at:toda-1966-17-primary-stems-20-42, at:toda-1966-19-primary-stems-20-42, at:toda-stable-stems, 
+          inp:serre-finite, fin:odd-splitting, fin:first-p-torsion]
   - label: inp:bousfield-kan
     kind: input
     title: Completion of nilpotent spaces

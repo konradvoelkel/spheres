@@ -25,8 +25,8 @@ $\KMW_{q-b}$ by \nref{inp:contraction-kmw}. The names of $\KMW_0$ and $\KMW_n$, 
 \end{enumerate}
 \end{node}
 \begin{nodeproof}
-(a) is \nref{inp:morel-sphere}(c). (b) is its $b$-fold contraction (\nref{inp:morel-contraction}(b)), and $\Z_{-b}=0$ by \nref{mot:constant}. (c): $S^1=K(\Z,1)$, and $\Z$ is strictly
-$\mathbb A^1$-invariant, so $S^1$ is $\mathbb A^1$-local by \nref{mot:contraction}, and $\pi_s^{\mathbb A^1}(S^1)=0$ for $s\ge2$. Contract.
+(a) is \nref{inp:morel-sphere}(c). (b) is its $b$-fold contraction (\nref{inp:morel-contraction}(b)), and $\Z_{-b}=0$ by \nref{mot:constant}. (c): $S^1=K(\Z,1)$. By (a) $\Z$ is a homotopy sheaf $\pi_1^{\mathbb A^1}$, so it is strongly
+$\mathbb A^1$-invariant by \nref{inp:morel-contraction}(a), and $S^1$ is $\mathbb A^1$-local by \nref{mot:contraction}, and $\pi_s^{\mathbb A^1}(S^1)=0$ for $s\ge2$. Contract.
 \end{nodeproof}
 
 \begin{node}{ms:gm}
@@ -59,7 +59,7 @@ $\mathcal O(X\times\mathbb A^1)^\times=\mathcal O(X)^\times$, the sheaf is $\mat
 $S^s\wedge\Gm^{\wedge b}\wedge U_+$, $s\ge1$, to a sheaf of sets is constant. This is (a).
 \item Let $U$ be smooth and irreducible (the henselian local case is a limit of these). A section over $U$ of the presheaf in (b) is an element $f$ of $\Gm^{\wedge q}(\Gm^b\times U)$ that restricts to the base point on each face $\{t_j=1\}$, $1\le j\le b$. Suppose $f$ is not
 the base point. As $\Gm^b\times U$ is irreducible, $f$ is the class of $(f_1,\dots,f_q)$ with units $f_i\ne1$, by (1).
-\item $U$ is integral and normal, so $f_i=u_it_1^{n_{i1}}\cdots t_b^{n_{ib}}$ with $u_i\in\mathcal O(U)^\times$. The face $\{t_j=1\}\cong\Gm^{b-1}\times U$ is irreducible. By (1), $f$ is the base point there if and only if for some $i$ the restriction
+\item $U$ is integral and normal, so by \nref{mot:constant}, step (2) of its proof, applied $b$ times, $f_i=u_it_1^{n_{i1}}\cdots t_b^{n_{ib}}$ with $u_i\in\mathcal O(U)^\times$. The face $\{t_j=1\}\cong\Gm^{b-1}\times U$ is irreducible. By (1), $f$ is the base point there if and only if for some $i$ the restriction
 of $f_i$ is $1$. This means $u_i=1$ and $n_{il}=0$ for $l\ne j$, so $f_i$ is a power of $t_j$, with exponent different from $0$ because $f_i\ne1$.
 \item So each $j\in\{1,\dots,b\}$ has an index $i(j)$ with $f_{i(j)}$ a nontrivial power of $t_j$. $j\mapsto i(j)$ is injective, hence $b\le q$. For $b\ge q+1$ only the base point is left.\qedhere
 \end{steps}

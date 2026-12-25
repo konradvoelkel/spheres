@@ -268,15 +268,15 @@ nodes:
     state: complete
     origin: atlas
     atlas: [so_degree_14]
-    uses: [alg:orders, at:toda-unstable-table, lie:fibrations, at:kervaire-1960-so, at:mimura-1967-so]
+    uses: [alg:orders, at:toda-1962-unstable-tables, lie:fibrations, at:kervaire-1960-so, at:mimura-1967-so]
   - label: exc:so15
     kind: theorem
     title: Degree 15 of SO(10)
     state: complete
     origin: atlas
     atlas: [so_degree_15]
-    uses: [alg:torsion-image, at:toda-unstable-table, lie:fibrations, at:kervaire-1960-so, at:mimura-1967-so, 
-          exc:so14]
+    uses: [alg:torsion-image, at:toda-1962-unstable-tables, lie:fibrations, at:kervaire-1960-so, 
+          at:mimura-1967-so, exc:so14]
   - label: inp:harris
     kind: input
     title: The orthogonal groups at odd primes
@@ -284,14 +284,22 @@ nodes:
     origin: literature
     sources:
       - [YangHiratoLeeMiyauchiMukaiOhara2026, '(7.25), (7.26) (v4, p. 65)']
+  - label: inp:hkm
+    kind: input
+    title: The 2-primary parts in the degrees 21 and 22
+    state: cited
+    origin: literature
+    sources:
+      - [HiratoKachiMukai2006, Theorems 0.1 and 0.2 (pp. 2–3)]
   - label: exc:so21-22
     kind: theorem
-    title: The odd parts in the degrees 21 and 22
+    title: The rotation groups in the degrees 21 and 22
     state: complete
     origin: atlas
     atlas: [hirato_kachi_mukai_2006_so]
     uses: [alg:primary, sph:freudenthal, at:toda-unstable-table, at:toda-1962-unstable-tables, 
-          at:toda-stable-stems, lie:bott-range, lie:sp-4n2, at:mimura-1967-so, inp:harris]
+          at:toda-stable-stems, inp:serre-finite, lie:fibrations, lie:bott-range, lie:sp-4n2, 
+          at:mimura-1967-so, inp:harris, inp:hkm]
   - label: inp:toda-p
     kind: input
     title: Toda on the p-primary parts
@@ -330,9 +338,9 @@ nodes:
     origin: atlas
     atlas: [so_degrees_26_to_29_integral]
     uses: [sph:freudenthal, at:toda-1962-unstable-tables, at:mimura-toda-1963-stem-20, 
-          at:mimura-1965-stems-21-22, at:toda-stable-stems, lie:fibrations, lie:bott-range, lie:sp-4n2, 
-          at:furukawa-1978-sp, at:yang-2026-so-25, at:yang-2026-so-26, at:yang-2026-so-27, at:yang-2026-so-28, 
-          at:yang-2026-so-29, inp:harris, exc:sp-su-28]
+          at:mimura-1965-stems-21-22, at:toda-stable-stems, inp:serre-finite, lie:fibrations, lie:bott-range, 
+          lie:sp-4n2, at:furukawa-1978-sp, at:yang-2026-so-25, at:yang-2026-so-26, at:yang-2026-so-27, 
+          at:yang-2026-so-28, at:yang-2026-so-29, inp:harris, exc:sp-su-28]
   - label: exc:g2-26-28
     kind: theorem
     title: The group of type G_2 in the degrees 26 and 28
@@ -347,14 +355,15 @@ nodes:
     state: cited
     origin: literature
     sources:
-      - [Mimura1967, '(3.4)–(3.6), (3.11) (pp. 145–149), (8.1)′, (8.3), (8.5) (pp. 170–171)']
+      - [Mimura1967, 'the table on p. 132; (3.4)–(3.6), (3.11) (pp. 145–149); Proposition 4.1 (pp. 149–150); Theorem
+            6.1 (p. 160); (8.1)′, (8.3), (8.5) (pp. 170–171)']
   - label: inp:toda-64
     kind: input
     title: A relation of Toda
     state: cited
     origin: literature
     sources:
-      - [Toda1962, Lemma 6.4 (p. 54)]
+      - [Toda1962, 'Lemma 6.4 (p. 54), Theorem 12.17 (p. 155)']
   - label: exc:f4-23
     kind: theorem
     title: Degree 23 of the group of rank four

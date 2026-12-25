@@ -4,7 +4,7 @@ $\R$. Complex conjugation acts on $\mathcal G(\C)$. $G\subset\mathcal G(\C)$ is 
 fixed points $G^{C_2}$ are a maximal compact subgroup of $\mathcal G(\R)$; the inclusions $G\to\mathcal G(\C)$ and $G^{C_2}\to\mathcal G(\R)$ are homotopy
 equivalences. So $G$ is $\SU(n)$, $\Sp(n)$, $\Spin(n)$ or the compact simply connected exceptional group, with an involution. The base point is the unit. For $\SU(n)$ the
 involution is complex conjugation of matrices, and $\SU(n)^{C_2}=\SO(n)$. For $\Sp(n)$ the fixed points are $\U(n)$. $\Spin(n)^{C_2}$ is the preimage of
-$\SO(\lceil n/2\rceil)\times\SO(\lfloor n/2\rfloor)$ in $\Spin(n)$. We write $\pi^{C_2}_{i+b\sigma}(G)=\pi^{C_2}_{a,b}(G)$ with $a=i+b$.
+$\SO(\lceil n/2\rceil)\times\SO(\lfloor n/2\rfloor)$ in $\Spin(n)$. The group $\SU(1)$ is trivial. On $\Sp(n)$ the involution is $A\mapsto\mathbf iA\mathbf i^{-1}$, on $\Spin(n)$ the lift of the conjugation by $\operatorname{diag}(1,-1,1,-1,\dots)$. With these choices $G(n)\subset G(n+1)$ is a $C_2$-map; the stable groups $\SU$, $\Sp$, $\Spin$ are the unions, with the unions of the fixed points as fixed points. We write $\pi^{C_2}_{i+b\sigma}(G)=\pi^{C_2}_{a,b}(G)$ with $a=i+b$.
 \end{node}
 
 \begin{node}{inp:keurentjes}
@@ -34,7 +34,7 @@ $\Spin(12)$&$\pi_i(\SU(4))^2$&$\Sp(n)$&$\pi_i(\SU(n))$
 \end{node}
 \begin{nodeproof}
 \begin{steps}
-\item $S^i$ with trivial action has values in fixed points, so $\pi^{C_2}_i(G)=\pi_i(G^{C_2})$, as in \nref{c2:fixed-iso}(1).
+\item $S^i$ with trivial action has values in fixed points, so $\pi^{C_2}_i(G)=\pi_i(G^{C_2})$, by \nref{c2:fixed-iso}(a) and the first step of its proof.
 \item Finite coverings do not change $\pi_i$ for $i\ge2$ (\nref{inp:covering}). So \nref{inp:keurentjes} and \nref{inp:product} give $\pi_i(G^{C_2})$ in terms of the factors.
 \item The factors: $\pi_i(\SO(2))=0$ (\nref{lie:rank-one}); $\pi_i(\SO(3))=\pi_i(S^3)$, $\pi_i(\SO(5))=\pi_i(\Sp(2))$, $\pi_i(\SO(6))=\pi_i(\SU(4))$ (\nref{lie:covers});
 $\pi_i(\SO(4))=\pi_i(S^3)^2$ (\nref{lie:so4-so8}); $\pi_i(\SU(2))=\pi_i(S^3)$ (\nref{lie:rank-one}); $\pi_i(\U(n))=\pi_i(\SU(n))$, since $\U(n)\cong\SU(n)\times S^1$ as
@@ -108,6 +108,7 @@ $S^{1+2\sigma}$. The second claim holds because $\operatorname{Sp}_2=\operatorna
 \begin{node}{inp:kr}
 Let $\U=\bigcup_n\U(n)$ with complex conjugation. For $i,b\ge0$ with $i\ge1$ or $b\ge2$ there is an isomorphism $\pi^{C_2}_{i+b\sigma}(\U)\cong\pi_{i-b+1}(\mathrm{KO})$. The group
 $\pi_j(\mathrm{KO})$ is $\Z$ for $j\equiv0,4$, $\Z/2$ for $j\equiv1,2$, and $0$ for $j\equiv3,5,6,7$ modulo $8$, for all $j\in\Z$.
+For $i=0$ the set on the left has the group structure of $\U$.
 \end{node}
 
 \begin{node}{c2g:su-stable}

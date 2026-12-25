@@ -163,7 +163,7 @@ $\pi_{14}(\SO(10))\cong\pi_{14}(\SO(11))\cong\Z/8$ and $\pi_{14}(\SO(12))\cong\Z
 \end{node}
 \begin{nodeproof}
 By Kervaire the three groups are $\Z/8d$, $\Z/8d$ and $\Z/4\oplus\Z/24d$ with $d\in\{1,2\}$, one $d$ for each group (\src{Kervaire1960}, p.~161). We show
-$d=1$ with the sequences of \nref{lie:fibrations}. The groups of spheres are from \nref{at:toda-unstable-table}, those of $\SO(9)$ from
+$d=1$ with the sequences of \nref{lie:fibrations}. The groups of spheres are from \nref{at:toda-1962-unstable-tables}, those of $\SO(9)$ from
 \nref{at:mimura-1967-so}, those of $\SO(11)$ and $\SO(12)$ in the degrees $11$ to $13$ from \nref{at:kervaire-1960-so}.
 \begin{steps}
 \item $\pi_{14}(\SO(9))=\Z/8\oplus\Z/2\to\pi_{14}(\SO(10))\to\pi_{14}(S^9)=0$ is exact. So $\pi_{14}(\SO(10))$ is a quotient of a group in which $8x=0$ for all
@@ -184,7 +184,7 @@ $\ker c=\im b$ has order $2$, and $\im a=\ker b$ has order $12$.
 $\pi_{15}(\SO(10))\cong\Z\oplus(\Z/2)^2$.
 \end{node}
 \begin{nodeproof}
-Groups of spheres are from \nref{at:toda-unstable-table}, $\pi_{14}(\SO(9))=\Z/8\oplus\Z/2$ and $\pi_{15}(\SO(9))=\Z\oplus(\Z/2)^3$ from
+Groups of spheres are from \nref{at:toda-1962-unstable-tables}, $\pi_{14}(\SO(9))=\Z/8\oplus\Z/2$ and $\pi_{15}(\SO(9))=\Z\oplus(\Z/2)^3$ from
 \nref{at:mimura-1967-so}, $\pi_{15}(\SO(11))=\Z\oplus\Z/2$ from \nref{at:kervaire-1960-so}. The sequences are those of \nref{lie:fibrations}.
 \begin{steps}
 \item $\pi_{16}(S^9)=\Z/240\xrightarrow{\partial}\pi_{15}(\SO(9))\to\pi_{15}(\SO(10))\to\pi_{15}(S^9)=\Z/2\xrightarrow{\partial'}\pi_{14}(\SO(9))\to
@@ -202,9 +202,13 @@ Let $p$ be an odd prime and $m\ge1$, $i\geq2$. Then $\pi_i(\SO(2m+1))_{(p)}\cong
 $\pi_i(\SO(2m+2))_{(p)}\cong\pi_i(\SO(2m+1))_{(p)}\oplus\pi_i(S^{2m+1})_{(p)}$.
 \end{node}
 
+\begin{node}{inp:hkm}
+The $2$-primary parts of $\pi_{21}(\SO(n))$ and $\pi_{22}(\SO(n))$ for $n\ge10$ are those of the $2$-primary part of the table \atlasid{hirato\_kachi\_mukai\_2006\_so}.
+\end{node}
+
 \begin{node}{exc:so21-22}
 The integral groups $\pi_{21}(\SO(n))$ for $10\le n\le16$ and $\pi_{22}(\SO(n))$ for $10\le n\le20$ are those of the table
-\atlasid{hirato\_kachi\_mukai\_2006\_so}: the $2$-primary parts are those of the source, the odd parts are
+\atlasid{hirato\_kachi\_mukai\_2006\_so}: the $2$-primary parts are those of \nref{inp:hkm}, the odd parts are
 \begin{center}
 \begin{tabular}{c|ccccccc}
 $n$&$10$&$11$&$12$&$13$--$15$&$16$&$17$--$19$&$20$\\\hline
@@ -214,7 +218,7 @@ $\pi_{22}$&$\Z/155925\oplus\Z/3$&$\Z/155925$&$\Z/155925\oplus\Z/63$&$0$&$\Z/15$&
 \end{center}
 \end{node}
 \begin{nodeproof}
-All groups here are finite, so by \nref{alg:primary} it is enough to find the odd parts. We use \nref{inp:harris} for every odd $p$.
+The groups are finitely generated, by \nref{lie:fibrations} and \nref{inp:serre-finite}, and finite, since no sphere in these sequences has a rational class in the degrees $21$ and $22$. So by \nref{alg:primary} and \nref{inp:hkm} it is enough to find the odd parts. We use \nref{inp:harris} for every odd $p$.
 \begin{steps}
 \item $n=2m+1$ odd, $m\ge5$. The odd part is that of $\pi_i(\Sp(m))$. $\pi_{21}(\Sp(m))=\Z/2$, as $21<4m+2$ (\nref{lie:bott-range}), so the odd part is $0$.
 $\pi_{22}(\Sp(5))=\Z/(2\cdot11!)$ (\nref{lie:sp-4n2}), and $11!=2^8\cdot155925$. For $m\ge6$, $\pi_{22}(\Sp(m))=0$ (\nref{lie:bott-range}).
@@ -250,7 +254,7 @@ $\pi_{25}(G_2)$ is finitely generated and of rank $0$, because $G_2$ and $S^3\ti
 \nref{inp:mt-p}(b) (localize at $7$), which vanish in degree $25$ by \nref{fin:rational-unstable}. So by \nref{alg:primary} it is the sum of its
 primary parts.
 \begin{steps}
-\item At $2$ it is $\Z/32\oplus\Z/2$ (\nref{at:yang-2026-g2}). At $3$ it is $0$ (\nref{at:kachi-mimura-1999-three-primary}).
+\item (Table 2 of Mimura and Toda 1970, p. 329, has $0$ for $p=7$ in this degree. This contradicts their own decomposition in \nref{inp:mt-p}(b), which we use.) At $2$ it is $\Z/32\oplus\Z/2$ (\nref{at:yang-2026-g2}). At $3$ it is $0$ (\nref{at:kachi-mimura-1999-three-primary}).
 \item At $5$, by \nref{inp:mt-p}(a), $\pi_{26}(S^{11})\xrightarrow{\partial}\pi_{25}(S^3)\to\pi_{25}(G_2)\to\pi_{25}(S^{11})$ is exact after localization. By
 \nref{inp:toda-p} the last group is $0$, and $\partial(\alpha_2(11))=\partial(E\alpha_2(10))=\alpha_1(3)\circ\alpha_2(10)$ generates $\pi_{25}(S^3)_{(5)}$. So
 $\pi_{25}(G_2)_{(5)}=0$.
@@ -296,7 +300,7 @@ $B_{29}$&&&&&$0$&$0$&$\Z/3$&$0$&$0$&$0$
 $A_{27}=0$ and $A_{29}(m)=0$ for $m\ge7$. For $n=27$ only $A_i(13)=0$ is needed.
 \end{node}
 \begin{nodeproof}
-The $2$-primary parts are \nref{at:yang-2026-so-26}, \nref{at:yang-2026-so-27}, \nref{at:yang-2026-so-28} and \nref{at:yang-2026-so-29}. By \nref{inp:harris} the odd torsion is that of $\pi_i(\Sp(m))$, plus that of $\pi_i(S^{2m+1})$ if $n=2m+2$. Below every group stands for its localization away from $2$.
+The groups are finitely generated, by \nref{lie:fibrations} and \nref{inp:serre-finite}. The rank can be read off modulo torsion at any odd prime: by the steps below and \nref{inp:harris} it is $1$ for $i=27$, $m\ge7$, and $0$ otherwise, as the spheres $S^{2m+1}$ have finite groups in these degrees. The $2$-primary parts are \nref{at:yang-2026-so-26}, \nref{at:yang-2026-so-27}, \nref{at:yang-2026-so-28} and \nref{at:yang-2026-so-29}. By \nref{inp:harris} the odd torsion is that of $\pi_i(\Sp(m))$, plus that of $\pi_i(S^{2m+1})$ if $n=2m+2$. Below every group stands for its localization away from $2$.
 \begin{steps}
 \item $B_i(m)=\pi_i(S^{2m+1})$. For $m=3$ use \nref{at:toda-1962-unstable-tables} ($i=26$), \nref{at:mimura-toda-1963-stem-20} ($i=27$) and \nref{at:mimura-1965-stems-21-22} ($i=28$); for $4\le m\le7$ \nref{at:toda-1962-unstable-tables}. For $m\ge8$ the group is stable (\nref{sph:freudenthal}), and the odd parts of the stable stems $1$ to
 $12$ are $0$, $0$, $\Z/3$, $0$, $0$, $0$, $\Z/15$, $0$, $0$, $\Z/3$, $\Z/63$, $0$ (\nref{at:toda-stable-stems}).
@@ -309,7 +313,7 @@ $\pi_{25}(\Sp(5))=0$. Its kernel has order $5$, so $\pi_{26}(\Sp(4))$ has order 
 \item For $m=3$: $\pi_{26}(\Sp(2))=\Z/15015$ and $\pi_{25}(\Sp(2))=\Z/105$ (\nref{at:furukawa-1978-sp}), $\pi_{26}(S^{11})=\Z/15$ and $\pi_{25}(S^{11})=0$ (\nref{at:toda-1962-unstable-tables}). So $\pi_{25}(\Sp(2))\to\pi_{25}(\Sp(3))=\Z/21$ is onto with kernel of order $5$, which is the image of $\pi_{26}(S^{11})$. The
 image of $\pi_{26}(\Sp(3))$ in $\pi_{26}(S^{11})$ has order $3$, and $\pi_{26}(\Sp(3))$ has order $3\cdot15015=45045$.
 \item $i=27$: $\pi_{27}(\Sp(2))=0$ (\nref{at:furukawa-1978-sp}) and $\pi_{27}(S^{4m-1})=0$ for $m=3,\dots,6$ as in (3). By induction $\pi_{27}(\Sp(m))=0$ for $m=3,\dots,6$.
-\item $i=28$: $\pi_{28}(\Sp(2))=0$ (\nref{exc:sp-su-28}) and $\pi_{28}(S^{11})=0$, so $\pi_{28}(\Sp(3))=0$. For $m=4$, $0=\pi_{28}(\Sp(3))\to\pi_{28}(\Sp(4))\to\pi_{28}(S^{15})=\Z/3\to\pi_{27}(\Sp(3))=0$ is exact. For $m=6$ and $m=5$ we go down from $\pi_{28}(\Sp(7))=0$: $\pi_{29}(S^{27})=0$ gives $\pi_{28}(\Sp(6))=0$, and
+\item $i=28$: $\pi_{28}(\Sp(2))=0$ (\nref{exc:sp-su-28}) and $\pi_{28}(S^{11})=0$ (this and $\pi_{28}(S^{15})$ from \nref{at:toda-1962-unstable-tables}), so $\pi_{28}(\Sp(3))=0$. For $m=4$, $0=\pi_{28}(\Sp(3))\to\pi_{28}(\Sp(4))\to\pi_{28}(S^{15})=\Z/3\to\pi_{27}(\Sp(3))=0$ is exact. For $m=6$ and $m=5$ we go down from $\pi_{28}(\Sp(7))=0$: $\pi_{29}(S^{27})=0$ gives $\pi_{28}(\Sp(6))=0$, and
 $\pi_{29}(S^{23})=0$ gives $\pi_{28}(\Sp(5))=0$ (stems $2$ and $6$).\qedhere
 \end{steps}
 \end{nodeproof}

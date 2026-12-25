@@ -1,7 +1,7 @@
 \begin{node}{lie:groups}
 $\Orth(n)$, $\U(n)$, $\Sp(n)$ are the groups of the $\R$-, $\C$-, $\Ha$-linear isometries of $\R^n$, $\C^n$, $\Ha^n$ ($\Ha^n$ as a right
 vector space, matrices acting from the left); $\SO(n)$ and $\SU(n)$ are the subgroups of determinant $1$. $e_1,\dots,e_n$ is the standard basis.
-$G(n)\subset G(n+1)$ is the subgroup that fixes $e_{n+1}$, for each of the families $G=\SO,\SU,\Sp$; $G=\bigcup_nG(n)$ with the
+$G(n)\subset G(n+1)$ is the subgroup that fixes $e_{n+1}$, for each of the families $G=\Orth,\SO,\U,\SU,\Sp$, where $\Sp(0)$ is the trivial group; $G=\bigcup_nG(n)$ with the
 colimit topology. $\Spin(n)\to\SO(n)$, $n\ge3$, is the connected double covering. Forgetting structure, $\Ha^n=\C^{2n}$, gives
 $\Sp(n)\subset\SU(2n)$: the eigenvalues of a quaternionic isometry come in pairs $\lambda,\bar\lambda$, so its complex determinant is $1$.
 \end{node}
@@ -25,7 +25,7 @@ Gram--Schmidt process to them in this order, put $v$ last, and correct the deter
 $v$. Call the result $s(v)\in G(n)$, $s(v)e_n=v$, for $v\in U$.
 \item $U\times G(n-1)\to p^{-1}(U)$, $(v,B)\mapsto s(v)B$, is a homeomorphism over $U$, with inverse $A\mapsto(Ae_n,s(Ae_n)^{-1}A)$. By
 transitivity the translates of $U$ cover $S$, so $p$ is a fibre bundle.
-\item $S$ is path-connected except for $\SO(1)\to\SO(1)\to S^0$, which is not in the list. So \nref{inp:les} applies.\qedhere
+\item $S$ is path-connected except for the case $n=1$ of $\SO$, with $S^0$, which is not in the list. So \nref{inp:les} applies.\qedhere
 \end{steps}
 \end{nodeproof}
 
@@ -146,7 +146,7 @@ divisible by $(m-1)!$.
 \begin{node}{inp:clutching}
 \begin{enumerate}
 \item For $k\ge2$ and $r\ge1$ the map that sends $f\colon S^{k-1}\to\U(r)$ to the bundle $E_f$ on $S^k$, glued from two trivial bundles over
-the two half-spheres by $f$, is a bijection from $\pi_{k-1}(\U(r))$ to the set of isomorphism classes of complex vector bundles of
+the two half-spheres by $f$, is a bijection from $\pi_{k-1}(\U(r))$ (based and free classes agree, since $\U(r)$ is a path-connected group) to the set of isomorphism classes of complex vector bundles of
 rank $r$ on $S^k$.
 \item For a complex vector bundle $E$ of rank $r$ on a CW complex $X$, the first obstruction to a section of its unit sphere bundle is
 $\pm c_r(E)\in H^{2r}(X)$.
@@ -184,7 +184,7 @@ $\pi_{2n+1}(S^{2n+1})=\Z\iota_{2n+1}$ (\nref{sph:degree}).
 $\pi_{2n+1}(\SU(n+1))=\pi_{2n+1}(\U(n+1))$ (the quotient is a circle, \nref{sph:circle}), these are by \nref{inp:clutching}(a) the numbers
 $c_{n+1}(E)$ for the bundles $E$ of rank $n+1$ on $S^{2n+2}$.
 \item The rank does not matter: let $E$ be a bundle of rank $r$ on $S^{2n+2}$. Adding trivial line bundles we may assume $r\ge n+1$, by
-\nref{inp:clutching}(c). Then $E=E_f$ with $f\in\pi_{2n+1}(\U(r))$, and $f$ comes from $\pi_{2n+1}(\U(n+1))$ by \nref{lie:stable-range}. So
+\nref{inp:clutching}(c). Then $E=E_f$ with $f\in\pi_{2n+1}(\U(r))$, and $f$ comes from $\pi_{2n+1}(\U(n+1))$ by \nref{lie:stable-range}, which holds for $\U$ in degrees $\ge2$ as well, since $\U(r)/\SU(r)=S^1$. So
 $E$ is the sum of a bundle of rank $n+1$ and a trivial bundle, and the two have the same $c_{n+1}$.
 \item So by \nref{inp:chern} with $m=n+1$ the image is $n!\,\Z$.\qedhere
 \end{steps}

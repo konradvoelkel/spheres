@@ -24,7 +24,7 @@ nodes:
     state: cited
     origin: literature
     sources:
-      - [Morel2012, ms Theorem 5.13; ms Theorem 1.9 and Introduction]
+      - [Morel2012, 'ms Theorem 5.13; Theorem 9 of the Introduction, proved as ms Theorem 5.1 and Corollary 5.2']
   - label: inp:contraction-kmw
     kind: input
     title: Contractions of the K-theory sheaves
@@ -32,7 +32,7 @@ nodes:
     origin: literature
     sources:
       - [Morel2012, ms Lemma 1.48]
-      - [AsokFasel2014Spheres, 'Theorem 2.2 (v3, p. 7)']
+      - [AsokFasel2014Spheres, 'Lemma 2.7 and Proposition 2.9 (v3, p. 9)']
   - label: mot:exact
     kind: lemma
     title: Contraction is exact

@@ -57,7 +57,7 @@ $(\alpha,\beta)\mapsto E\alpha+w\circ\beta$ is an isomorphism
 \end{node}
 \begin{nodeproof}
 For $n=2$ take $w=\eta$; the map is an isomorphism even before localization, by \nref{sph:hopf-splitting}. Let $n\ge4$, and put
-$G=\Omega S^n$, realized as a topological group of the same weak homotopy type, with unit map $e\colon S^{n-1}\to G$. All homology is with
+$G=\Omega S^n$, realized as a topological group $G$ with a weak equivalence $G\simeq\Omega S^n$ that respects the products up to homotopy (Kan's loop group; maps from loop spaces to $G$ are taken through it), with unit map $e\colon S^{n-1}\to G$. All homology is with
 coefficients $R=\Z_{(p)}$.
 \begin{steps}
 \item By \nref{inp:james}(c), $H_*(G)$ is the tensor algebra on $x=e_*[S^{n-1}]$, that is, the polynomial ring $R[x]$ as a ring, with $x$
@@ -125,8 +125,9 @@ $p$-primary part.
 $p$-primary part of $\pi_{n+k}(S^n)$ is $0$ by \nref{fin:first-p-torsion}.
 \item (c) is \nref{fin:odd-splitting}, since the $p$-primary part of a finitely generated group is the torsion subgroup of its localization
 (\nref{alg:primary}). In the first summand the stem is $k$, on the odd sphere $S^{n-1}$; in the second it is $k+1-n<k$, on $S^{2n-1}$, and
-the group is read off from the tables of that stem, or is known from \nref{at:toda-unstable-table},
-\nref{at:toda-1962-unstable-tables}, \nref{at:mimura-toda-1963-stem-20} and \nref{at:mimura-1965-stems-21-22} for the stems below $23$.\qedhere
+the group is read off from the tables of that stem, or, for the stems below $23$, from \nref{at:toda-unstable-table},
+\nref{at:toda-1962-unstable-tables}, \nref{at:mimura-toda-1963-stem-20} and \nref{at:mimura-1965-stems-21-22}, and where the group is stable (\nref{sph:freudenthal}) from \nref{at:toda-stable-stems}. For $k=n-1$ the second group is
+$\pi_{2n-1}(S^{2n-1})\cong\Z$ (\nref{sph:degree}), without torsion.\qedhere
 \end{steps}
 \end{nodeproof}
 

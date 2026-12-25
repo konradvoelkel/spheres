@@ -52,7 +52,8 @@ nodes:
     state: cited
     origin: literature
     sources:
-      - [tomDieck1987, II (2.6) with the definitions before (2.5) (pp. 106–107)]
+      - [tomDieck1987, 'II (2.5), applied relative to the base point, with the definitions before it; (2.6) is the
+            form without base points (pp. 106–107)']
   - label: c2g:stable
     kind: theorem
     title: Stable ranges
@@ -81,7 +82,8 @@ nodes:
     origin: literature
     sources:
       - [GritschacherHausmann2018, 'Theorem 1.1, n = 1 (v2, p. 1), Remark 2.5 (p. 6)']
-      - [Greenlees2017Four, '§3: Lemma 3.1, Corollary 3.3, Lemma 3.4 and the text after it (v3, pp. 10–13)']
+      - [Greenlees2017Four, '§3: Lemma 3.1, Corollary 3.3, Lemma 3.4, Corollary 3.5 and the text around them (v3,
+            pp. 10–13)']
   - label: c2g:su-stable
     kind: theorem
     title: The stable groups of SU(n) with conjugation

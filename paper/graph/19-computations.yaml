@@ -15,11 +15,19 @@ nodes:
     origin: literature
     sources:
       - [GheorgheWangXu2021, 'Theorem 1.17 and Theorem 1.18 (v3, §1.3)']
+  - label: inp:boundary
+    kind: input
+    title: The boundary map of a cofibre sequence
+    state: cited
+    origin: literature
+    sources:
+      - [Ravenel2003, 'Theorem 2.3.4 with its proof (Ch. 2, §3)']
   - label: com:ext-les
     kind: lemma
     title: Exact sequences of Ext groups
     state: complete
     origin: literature
+    uses: [inp:boundary]
   - label: com:ext
     kind: theorem
     title: Tables of Ext
@@ -79,7 +87,7 @@ nodes:
     title: Multiples of the classes h of the next stem
     state: complete
     origin: atlas
-    uses: [com:ext-les, com:rule-f]
+    uses: [com:setting, com:ext-les, com:rule-f]
   - label: com:rules-e-k
     kind: proposition
     title: Two rules for the ledger

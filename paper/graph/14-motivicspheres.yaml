@@ -39,7 +39,7 @@ nodes:
     state: complete
     origin: atlas
     atlas: [gm_smash_discrete_vanishing, gm_smash_higher_contractions]
-    uses: [mot:contraction]
+    uses: [mot:contraction, mot:constant]
   - label: ms:hopf
     kind: theorem
     title: The projective line and the punctured plane
