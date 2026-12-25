@@ -73,7 +73,7 @@
  },
  "atlas-sp": {
   "path": "/sp/",
-  "inputs": "e2ba0b6532be402f"
+  "inputs": "348aeec91cd06125"
  },
  "atlas-exceptional": {
   "path": "/exceptional/",
@@ -81,7 +81,7 @@
  },
  "section-maps": {
   "path": "/maps/",
-  "inputs": "4298a11010408ce8"
+  "inputs": "bd1e67eaa1e05f11"
  },
  "section-open": {
   "path": "/open/",
