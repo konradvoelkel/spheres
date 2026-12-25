@@ -10,6 +10,8 @@ import { stemUrl } from "../group-index.mjs";
 import { crumbsNav, noteUrl } from "../links.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
+import { PROVED } from "../lean-report.mjs";
+import { WORKS } from "../works.mjs";
 
 const stemLink = (k) => (stemUrl(k) ? `<a href="${stemUrl(k)}">${k}</a>` : String(k));
 /** The orders of the image of J in the stems 3 to 47, with their factors. */
@@ -57,7 +59,21 @@ const ruler = () => {
     "ruler. Drawn from the two rules above.</figcaption></figure>"
   );
 };
-const vars = { orders: { html: ordersTable() }, ruler: { html: ruler() } };
+const vars = {
+  orders: { html: ordersTable() },
+  ruler: { html: ruler() },
+  // the history counts the works it is told through (web/site/works.mjs)
+  works: WORKS.length,
+  first: WORKS[0].year,
+  last: WORKS.at(-1).year,
+  gap: WORKS.filter((w) => w.year >= 1980 && w.year < 2000).length,
+  proved: PROVED[0].statements.length,
+};
+const shortNotes = (e) =>
+  '\n<h2 id="notes">The short notes on this subject</h2><p>Written by Claude, like the notes it is drawn from. Each note has ' +
+  "its sources with page or theorem, and says whether they were checked.</p><ul>" +
+  e.notes.map((id) => `<li><a href="${noteUrl(id)}">${inline(NOTES_BY_ID[id].title, id)}</a></li>`).join("") +
+  "</ul>";
 
 ESSAYS.forEach((e, i) => {
   const path = essayUrl(e);
@@ -80,10 +96,8 @@ ESSAYS.forEach((e, i) => {
       crumbsNav('<a href="/notes/">Notes</a>', esc(e.title)) +
       `\n<h1>${esc(e.title)}</h1>\n` +
       blocks(readFileSync(join(ROOT, "web/content/essays", `${e.slug}.md`), "utf8"), `essay ${e.slug}`, vars) +
-      '\n<h2 id="notes">The short notes on this subject</h2><p>Written by Claude, like the notes it is drawn from. Each note has ' +
-      "its sources with page or theorem, and says whether they were checked.</p><ul>" +
-      e.notes.map((id) => `<li><a href="${noteUrl(id)}">${inline(NOTES_BY_ID[id].title, id)}</a></li>`).join("") +
-      `</ul>\n<p>${i + 1 < ESSAYS.length ? `Next: <a href="${essayUrl(ESSAYS[i + 1])}">${esc(ESSAYS[i + 1].title)}</a>. ` : ""}` +
+      (e.notes.length ? shortNotes(e) : "") +
+      `\n<p>${i + 1 < ESSAYS.length ? `Next: <a href="${essayUrl(ESSAYS[i + 1])}">${esc(ESSAYS[i + 1].title)}</a>. ` : ""}` +
       `All essays: ${others.map((x) => `<a href="${essayUrl(x)}">${esc(x.title)}</a>`).join(" · ")}</p>`,
   });
 });
