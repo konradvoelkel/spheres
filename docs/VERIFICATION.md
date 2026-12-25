@@ -5207,3 +5207,22 @@ All on page images of the journal versions.
 - **Two groups after the later source:** Oda leaves open one summand of $\pi_{40}(S^9)$ ((10.2), $\bar\nu_9\nu_{17}\bar\kappa_{20}$ is zero or not) and the extension in $\pi_{41}(S^{10})$ ((10.5), $2\kappa^*_{10}=x\delta_{10}\sigma_{34}$ with $x=0$ or $1$). Inoue and Mukai (1210.0995v1, Theorem 1.1) prove that the element is zero and that $x=1$.
 - **Known only up to other elements**, as the notes of the elements say: the suspensions of $\sigma_8\tilde\varepsilon_{15}$, $\sigma_8EG_1$, $E\alpha'''_3$, $\sigma_9\delta_{16}$, $\sigma_9\bar\sigma'_{16}$, $\alpha^V_3$ and $E^3\kappa^{*\prime}$.
 - **Checked** as before to stem 31. Oda's stems 32 and 33 (Propositions 9.10 and 9.20, $n\leq8$) are read and not entered.
+
+## Log, 2026-12-25 (Claude, the printed tables over ℝ; SPEC §13.58)
+
+- Belmont–Isaksen, arXiv 2001.03606v1 (SHA-256 787fa9a27c2d57ec), on page images: Tables 4 and 5 (pp. 26–27), 7 and 8 (pp. 29–30), 12 to 17 (pp. 34–36). In the text layer: Propositions 6.1 and 6.2, Theorem 6.11, Propositions 7.8 and 7.10, Theorems 8.6 and 8.13,
+  Proposition 9.1, Theorems 9.3, 9.8 and 10.1, with their proofs as far as they say what the tables are complete for. The proofs of the rows were not checked. The journal version was not seen.
+- **Entered** as printed, 183 rows; two additions: the filtration in Table 15, which prints only $(s,w)$, and the row $k=0$ for the family of Table 17.
+- **Checked** by a test: the degree of every class and target. One misprint: Table 7, $(18,5,6)$, $\tau^6h_0f_0$ for $\tau^4h_0f_0$.
+- **"Some" or "all":** Theorem 9.8 says "some hidden η extensions"; §9 announces all through coweight 11, and the proof excludes the others. The page says so.
+
+## Log, 2026-12-25 (Claude, Hauschild 1977; Harris 1961 and 1962; Furukawa 1978 in degree 27)
+
+- Hauschild, Äquivariante Homotopie I, Arch. Math. 29 (SHA-256 6ca5fc7d2a304e10): pp. 161–162 on the page images. Satz (2.4) is now the first source of `c2_freudenthal_iso` and `c2_freudenthal_edge`. With $[a/b]$ read as rounding up, its two
+  conditions for $U=\rho$ are the three inequalities of the rule; Satz (2.3) says "smallest integer greater than", which read strictly gives one degree less for even dimensions. Korollar (2.6) is false as printed for
+  $i+j=2(r+t)-1$ (erratum `hauschild_1977_korollar_2_6`); the counterexample is ours.
+- Harris, Ann. of Math. 74 (SHA-256 c2ddf5c9a7549b23): (1) to (4), pp. 407–408, on the page images; Ann. of Math. 76 (SHA-256 eb0e2e6dea632328): Theorems 1 and 2, pp. 295–296, on the page images, to p. 301 in the text layer. The proofs were not checked. Cited where
+  the atlas uses the comparison of $\operatorname{SO}$ with $\operatorname{Sp}$ at odd primes, until now after Yang et al. only.
+- **Checked:** `tests/test_harris_splittings.py` compares the odd parts of the integral groups of $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$, $\operatorname{SU}(3)$ and $\operatorname{SU}(4)$ wherever the atlas has all terms. One disagreement: $\pi_{27}(\operatorname{SU}(3))$.
+- Furukawa 1978 (SHA-256 ceb69c420542885a), pp. 71–73 and 77 on the page images: the printed $\pi_{27}(\operatorname{SU}(3))=2+4+5+9$ lacks the $\mathbb{Z}/3$ of $\pi_{27}(S^3)$ that the splitting on p. 73 gives (erratum `furukawa_1978_degree_27`). The cell is now
+  $\mathbb{Z}/180\oplus\mathbb{Z}/6$. The 3-primary parts of $\operatorname{Sp}(2)$ and $\operatorname{SU}(4)$ are as printed; that $\pi_{27}(\operatorname{Sp}(2))$ has no 3-torsion rests on Furukawa alone.

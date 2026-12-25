@@ -241,6 +241,11 @@ the atlas, not an item here.
   stems 31–80 have their note since 2026-12-08.
 - [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at
   odd primes, and at 2 from stem 32 on (Oda 1979 for $n\leq8$ in stems 32 and 33, Miyauchi and Mukai for stem 32) (check them as in `tests/test_unstable_elements.py`); the stable stems from 30 on, where some differentials are open in the ledger and hidden extensions become frequent; the motivic stems.
+- [ ] The same: from stem 22 on the unstable tables end in stable elements with Mimura's and Oda's names ($\varepsilon\kappa$, $\bar\rho$, $\phi$, $\delta$, $\bar\mu\sigma$, $\varepsilon\bar\kappa$, …). Say with a source which combination of the
+  generators on the pages of the stems each one is (`node web/build.mjs` keeps them apart, `web/site/elements.mjs`, `FOREIGN`).
+- [ ] Bendersky–Davis 1992 (2-primary $v_1$-periodic homotopy of $\operatorname{SU}(n)$): only Theorem 1.1 was looked at, nothing entered. The atlas has no place for $v_1$-periodic groups; they could stand as an essay, or as a check of the 2-primary groups of $\operatorname{SU}(n)$.
+- [ ] Harris 1961, (1) to (3): the odd parts of $\pi_i(\operatorname{SO}(2m+1))$ where the atlas has only $\operatorname{Sp}(m)$ or the reverse. As a map rule this needs a base for the groups away from 2.
+- [ ] Over ℝ (SPEC §13.58): compute Ext over ℝ from our table over ℂ by the ρ-Bockstein spectral sequence and check Tables 4, 5, 7 and 8 of Belmont–Isaksen against it.
 - [ ] Gant–Williams (2510.10033, Corollary 3.2 and p. 8): the integral motivic stems with $s\geq1$, $w\geq-1$ are the same over every algebraically closed field of characteristic $0$. A base rule carries completed
   values only (E095); let it carry integral ones where a source says so.
 - [ ] Frontier (`scripts/frontier.py`): the next cells of the list (the atlas-internal gaps of the first 32 are closed,

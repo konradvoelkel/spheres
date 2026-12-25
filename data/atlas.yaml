@@ -3032,7 +3032,7 @@ references:
     doi: '10.1016/j.topol.2007.03.005'
     contains: >-
       §1 states the bijective range of the equivariant suspension map for finite based $G$-CW-complexes,
-      attributed to Hauschild (not read).
+      attributed to Hauschild (1977, Satz (2.4)).
     read: >-
       Read as arXiv v1 (12 Feb 2020; the manuscript is dated March 2007). The published version was not
       compared.
@@ -3536,6 +3536,48 @@ references:
     read: >-
       Read as arXiv v3 (9 Apr 2025), whose arXiv comment says it is to appear in Ann. Sci. Éc. Norm. Supér. The
       published version was not compared.
+  - id: Hauschild1977
+    type: article
+    authors: [H. Hauschild]
+    title: Äquivariante Homotopie I
+    year: 1977
+    venue: Archiv der Mathematik
+    volume: '29'
+    pages: 158–165
+    doi: '10.1007/BF01220390'
+    contains: >-
+      The equivariant suspension theorem for a compact Lie group (Satz (2.4), p. 161), with corollaries for $S^{rV}$ (2.5) and for the representation spheres of $\mathbb{Z}/2$ (2.6).
+    read: >-
+      Read: §2, pp. 161–162; the other sections were looked through.
+  - id: Harris1961
+    type: article
+    authors: [Bruno Harris]
+    title: On the homotopy groups of the classical groups
+    year: 1961
+    venue: Annals of Mathematics
+    volume: '74'
+    pages: 407–413
+    doi: '10.2307/1970240'
+    contains: >-
+      Up to 2-primary groups, for all $i$: $\pi_i(\operatorname{SU}(2n))\cong\pi_i(\operatorname{Sp}(n))\oplus\pi_i(\operatorname{SU}(2n)/\operatorname{Sp}(n))$,
+      $\pi_i(\operatorname{SU}(2n+1))\cong\pi_i(\operatorname{SO}(2n+1))\oplus\pi_i(\operatorname{SU}(2n+1)/\operatorname{SO}(2n+1))$ and
+      $\pi_i(\operatorname{Sp}(n))\cong\pi_i(\operatorname{SO}(2n+1))$; the same for Stiefel manifolds.
+    read: >-
+      Read: all pages; the statements (1) to (4) on pp. 407–408. The proofs were not checked.
+  - id: Harris1962
+    type: article
+    authors: [Bruno Harris]
+    title: Suspensions and characteristic maps for symmetric spaces
+    year: 1962
+    venue: Annals of Mathematics
+    volume: '76'
+    pages: 295–305
+    doi: '10.2307/1970276'
+    contains: >-
+      Theorem 1 (p. 295): for a symmetric pair $(G,K)$ with $H^*(G)\to H^*(K)$ onto, $\pi_j(G)$ is $\pi_j(K)\oplus\pi_j(G/K)$ away from 2 and the torsion primes of $G$; among the pairs
+      $(\operatorname{SU}(2n+1),\operatorname{SO}(2n+1))$, $(\operatorname{SU}(2n),\operatorname{Sp}(n))$, $(\operatorname{Spin}(2n),\operatorname{Spin}(2n-1))$ and $(E_6,F_4)$. Theorem 2 (p. 296): the Bott suspension.
+    read: >-
+      Read: pp. 295–301; the proofs were not checked, pp. 302–305 were not read.
   - id: May1996
     type: book
     authors: [J. Peter May]
@@ -3766,7 +3808,7 @@ references:
       and stem 31 for $n\le29$; §9 (from p. 142; Propositions 9.10 and 9.20), stems 32 and 33 for $n\le8$. Left open there: one summand of $\pi_{40}(S^9)$, and the extensions in $\pi_{41}(S^{10})$ and in
       $\pi_{n+33}(S^n)$ for $n=6,7,8$. The groups for $n=2,4,8$, absent from the announcement of 1977, are included.
     read: >-
-      Read in the journal version, on page images: pp. 49–150, with the relations, Hopf invariants and values of Δ behind the tables of generators. The proofs were read, not checked. Yang et al. (2026, pp. 250–251)
+      Read in the journal version: pp. 49–150, with the relations, Hopf invariants and values of Δ behind the tables of generators. The proofs were read, not checked. Yang et al. (2026, pp. 250–251)
       correct four misprints in relations (pp. 60, 82, 111, 113); the groups are not among them.
   - id: InoueMiyauchiMukai2015
     type: article
@@ -8512,6 +8554,7 @@ map_rules:
     techniques:
       - {id: equivariant_freudenthal, role: primary}
     citations:
+      - {ref: Hauschild1977, locator: 'Satz (2.4) and its proof (pp. 161–162)', role: original, note: 'E(U) bijective if for all isotropy groups H on V: π_i(X^H) = 0 for i ≤ [|V^H|/2] when U^H ≠ 0, and π_i((X ∧ S^U)^K) = 0 for i ≤ |V^H| + |U^K| + 1 for isotropy groups K < H on U; from 1 × V it is onto. With [·] read as rounding up and U = ρ these are the three inequalities; his Korollar (2.6) for S^{r,t} is misprinted (erratum hauschild_1977_korollar_2_6)'}
       - {ref: May1996, locator: 'Theorem IX.1.4 (ms p. 95)', note: 'η: Y → Ω^VΣ^VY is a ν-equivalence if ν(H) ≤ 2c^H(Y) + 1 for H with V^H ≠ 0 and ν(H) ≤ c^K(Y) for K ⊆ H with V^K ≠ V^H; Σ^V: [X,Y]_G → [Σ^VX,Σ^VY]_G is onto if dim X^H ≤ ν(H) and bijective if dim X^H ≤ ν(H) − 1 for all H'}
       - {ref: May1996, locator: 'IX §1 (ms p. 94)', note: 'c^H(Y) the connectivity of Y^H, −1 if Y^H is not path connected; the theorem due first to Hauschild'}
       - {ref: May1996, locator: 'Definitions IX.2.1, IX.2.2, Corollary IX.2.3, Remark IX.2.4 (ms pp. 95–96)', note: 'complete universe, V^∞ for V the regular representation of a finite G; {X,Y}_G = colim_V [Σ^VX,Σ^VY]_G; for G finite all suspensions past some V_0(X) are isomorphisms; π^G_V(X) = {S^V,X}_G'}
@@ -8520,7 +8563,7 @@ map_rules:
       - {ref: Yavuz2024, locator: 'Theorem 2.1.28 (v1, p. 23)', note: 'quoting May 1996, Theorem IX.1.4: Σ^V : [X,Y]_G → [Σ^V X, Σ^V Y]_G bijective if dim X^H ≤ v(H) − 1 for all H'}
       - {ref: Yavuz2024, locator: 'Theorem 2.1.29 (v1, pp. 23–24)', note: 'the three conditions for G = C_2'}
       - {ref: Yavuz2024, locator: 'Definition 2.1.25, Examples 2.1.26 (v1, p. 22)', note: 'dimension functions and c^H(Y)'}
-      - {ref: Szymik2007, locator: '§1, p. 7 (arXiv v1)', note: 'the same bijective range for finite based G-CW-complexes: conn Y^H ≥ dim X^H / 2 when V^H ≠ 0, conn Y^K ≥ dim X^H + 1 when K < H and V^H ≠ V^K; attributed to Hauschild'}
+      - {ref: Szymik2007, locator: '§1, p. 7 (arXiv v1)', note: 'the same bijective range for finite based G-CW-complexes: conn Y^H ≥ dim X^H / 2 when V^H ≠ 0, conn Y^K ≥ dim X^H + 1 when K < H and V^H ≠ V^K; attributed to Hauschild (Hauschild1977)'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -8547,6 +8590,7 @@ map_rules:
     techniques:
       - {id: equivariant_freudenthal, role: primary}
     citations:
+      - {ref: Hauschild1977, locator: 'Satz (2.4) (p. 161)', role: original, note: 'onto from 1 × V under the conditions for V'}
       - {ref: May1996, locator: 'Theorem IX.1.4 (ms p. 95)', note: 'Σ^V onto if dim X^H ≤ ν(H) for all H'}
       - {ref: May1996, locator: 'Definition IX.2.2 (ms p. 95)', note: 'the stable group as the colimit over indexing spaces'}
       - {ref: tomDieck1987, locator: II (2.8)–(2.10) (p. 108), note: 'π_i(B) = 0 for i < Hur(B); if n(H) ≤ 2 Hur(Y^H) − 1 when dim V^H > 0 and n(H) ≤ Hur(Y^K) − 1 when K ⊂ H, dim V^K > dim V^H, then η: Y → Ω^VΣ^VY is an n-equivalence'}
@@ -23221,6 +23265,8 @@ tables:
       - {ref: Kachi1968, locator: 'Proposition 4.1', role: original, note: 'the 2-primary groups of $\pi_{16}(R_n)$, $n\leq17$ and $n\geq18$ (pp. 24–25); read on the page image'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(8.21) (v4, p. 79), §5.6 (p. 45)', role: confirmation, note: 'the 2-primary parts of π_16(SO(10)) and π_18(SO(13)), restated'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(7.25), (7.26) (v4, p. 65)', note: 'the odd components: at odd primes SO(2m+1) has the groups of Sp(m), and SO(2m+2) those of SO(2m+1) × S^(2m+1)'}
+      - {ref: Harris1961, locator: '(3) (p. 407)', role: original, note: 'π_i(Sp(m)) ≅ π_i(SO(2m+1)) up to 2-primary groups, for all i'}
+      - {ref: Harris1962, locator: 'Theorem 1 and the pairs after it (p. 295)', note: 'away from 2, π_i(Spin(2m+2)) ≅ π_i(Spin(2m+1)) ⊕ π_i(S^(2m+1))'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -23253,6 +23299,7 @@ tables:
       - {ref: KachiMukai2000, locator: 'Introduction, the table (p. 89)', role: original, note: 'the integral groups for all n'}
       - {ref: KachiMukai2000, locator: 'Theorems 2.1 (p. 93) and 3.2 (pp. 101–102)', note: 'the 2-primary components, with generators'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(7.26) (v4, p. 65)', note: 'at odd primes π_k(SO(10)) is π_k(SO(9)) + π_k(S⁹)'}
+      - {ref: Harris1962, locator: 'Theorem 1 and the pairs after it (p. 295)', note: 'away from 2, π_i(Spin(2m+2)) ≅ π_i(Spin(2m+1)) ⊕ π_i(S^(2m+1))'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -23287,6 +23334,8 @@ tables:
     citations:
       - {ref: HiratoKachiMukai2006, locator: 'Theorems 0.1 (p. 2) and 0.2 (pp. 2–3)', role: original, note: 'the 2-primary components for all n, with generators; there R_n is SO(n)'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(7.25), (7.26) (v4, p. 65)', note: 'the odd-primary comparison with Sp(n) and spheres, after Harris 1961'}
+      - {ref: Harris1961, locator: '(3) (p. 407)', role: original, note: 'π_i(Sp(m)) ≅ π_i(SO(2m+1)) up to 2-primary groups, for all i'}
+      - {ref: Harris1962, locator: 'Theorem 1 and the pairs after it (p. 295)', note: 'away from 2, π_i(Spin(2m+2)) ≅ π_i(Spin(2m+1)) ⊕ π_i(S^(2m+1))'}
       - {ref: Mimura1967, locator: '§1, the table (p. 132)', note: 'the odd parts of π_21 and π_22 of Spin(9)'}
       - {ref: Kervaire1960, locator: 'p. 161, the table, r = 2, 3, 4', role: confirmation, note: 'π_22 for n = 18, 19, 20 up to d'}
     verification:
@@ -23373,6 +23422,8 @@ tables:
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 8.1.1 (v4, pp. 66–67)', role: original, note: 'the 2-primary components, as in the table `yang_2026_so_23`'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Proposition 8.6.1 (v4, p. 89)', role: original, note: 'the odd components, with the proof from Sp(m) and spheres, relations (7.25), (7.26)'}
+      - {ref: Harris1961, locator: '(3) (p. 407)', role: original, note: 'π_i(Sp(m)) ≅ π_i(SO(2m+1)) up to 2-primary groups, for all i'}
+      - {ref: Harris1962, locator: 'Theorem 1 and the pairs after it (p. 295)', note: 'away from 2, π_i(Spin(2m+2)) ≅ π_i(Spin(2m+1)) ⊕ π_i(S^(2m+1))'}
     verification:
       level: citation_checked
       by: claude-sonnet-5-5
@@ -24266,7 +24317,7 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$ for $i=24,\dots,27$. In degree 26 the printed groups are incomplete at the odd primes; the cells carry the groups that Furukawa's own splittings give (erratum `furukawa_1978_degree_26`).
+      $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$ for $i=24,\dots,27$. In degree 26 the printed groups are incomplete at the odd primes; the cells carry the groups that Furukawa's own splittings give (erratum `furukawa_1978_degree_26`). In degree 27 the printed group of $\operatorname{SU}(3)$ lacks a summand $\mathbb{Z}/3$ (erratum `furukawa_1978_degree_27`).
     techniques: []
     citations:
       - {ref: Furukawa1978, locator: 'Theorem 1.1, the tables (pp. 71–72)', role: original, note: 'the groups, and generators of the 2-primary components'}
@@ -24281,7 +24332,7 @@ tables:
       - {target: {n: 3}, source: {i: 24}, value: {latex: '\mathbb{Z}/132', plain: 'Z/132'}}
       - {target: {n: 3}, source: {i: 25}, value: {latex: '\mathbb{Z}/210\oplus\mathbb{Z}/6', plain: 'Z/210 + Z/6'}}
       - {target: {n: 3}, source: {i: 26}, value: {latex: '\mathbb{Z}/2730\oplus\mathbb{Z}/6\oplus\mathbb{Z}/3', plain: 'Z/2730 + Z/6 + Z/3'}, note: 'Furukawa prints $(2)^2+3$; the 2-primary part is his, the odd part is $\pi_{26}(S^3)\oplus\pi_{26}(S^5)$ at odd primes by his §3 (p. 73), with the atlas''s sphere groups (erratum `furukawa_1978_degree_26`)'}
-      - {target: {n: 3}, source: {i: 27}, value: {latex: '\mathbb{Z}/180\oplus\mathbb{Z}/2', plain: 'Z/180 + Z/2'}}
+      - {target: {n: 3}, source: {i: 27}, value: {latex: '\mathbb{Z}/180\oplus\mathbb{Z}/6', plain: 'Z/180 + Z/6'}, note: 'Furukawa prints $2+4+5+9$; the summand $\mathbb{Z}/3$ of $\pi_{27}(S^3)$ is added by his splitting at odd primes, §3 (p. 73) (erratum `furukawa_1978_degree_27`)'}
       - {target: {n: 4}, source: {i: 24}, value: {latex: '\mathbb{Z}/264\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/264 + (Z/2)^3'}}
       - {target: {n: 4}, source: {i: 25}, value: {latex: '\mathbb{Z}/840\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/840 + Z/6 + (Z/2)^2'}}
       - {target: {n: 4}, source: {i: 26}, value: {latex: '\mathbb{Z}/120120\oplus\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/120120 + Z/6 + Z/2'}, note: 'Furukawa prints the group without $\mathbb{Z}/13$; the summand $\mathbb{Z}/13$ of $\pi_{26}(S^3)$ is added by his splitting at $p\geq5$ (erratum `furukawa_1978_degree_26`)'}
@@ -34144,6 +34195,31 @@ errata:
         $(2)^2$; the column count (21 value cells per row, header $n=1..20$ and "$n>k+1$") is consistent. The page is
         undated.
     added: '2026-12-07'
+  - id: belmont_isaksen_table_7_tau_power
+    kind: misprint
+    title: 'Belmont–Isaksen, Table 7: $\tau^6h_0f_0$ in $(18,5,6)$ should be $\tau^4h_0f_0$'
+    statement: >-
+      Table 7 lists hidden $h_0$-extensions in the $\rho$-Bockstein spectral sequence. The row of coweight $12$ at $(18,5,6)$ prints the source as
+      $\tau^6h_0f_0$, with target $\rho^5\tau^3h_2^2e_0$. As $f_0$ lies in $(18,4,10)$ and $\tau$ lowers the weight by one, $\tau^6h_0f_0$ has weight $4$, not $6$.
+    correction:
+      ref: BelmontIsaksen2022
+      place: 'Table 7, row $(18,5,6)$ (arXiv v1, p. 29)'
+      printed: '$\tau^6h_0f_0$'
+      correct: '$\tau^4h_0f_0$'
+    sources:
+      - {ref: BelmontIsaksen2022, locator: 'Table 7 (v1, p. 29)', says: 'coweight 12, $(18,5,6)$: source $\tau^6h_0f_0$, target $\rho^5\tau^3h_2^2e_0$'}
+      - {ref: BelmontIsaksen2022, locator: 'Table 12 (v1, p. 34)', says: '$f_0$ lies in $(18,4,10)$'}
+    resolution:
+      state: resolved
+      text: >-
+        The printed coweight, the printed degree and the degree of the target all ask for $\tau^4h_0f_0$.
+      by:
+        - {ref: BelmontIsaksen2022, locator: 'Table 7 (v1, p. 29)'}
+      basis: source
+    atlas_choice: >-
+      The table on [Over ℝ](/ext/motivic-r/) has the corrected class.
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: 'read on the page image of arXiv 2001.03606v1; the journal version not seen'}
+    added: '2026-12-25'
   - id: mimura_1965_misprints
     kind: misprint
     title: 'Mimura 1965, §§7 and 8: six misprinted formulas'
@@ -37173,6 +37249,67 @@ errata:
         and the isomorphism for $\operatorname{Sp}(2)$ (p. 77) read on the page images on 2026-12-21. The sphere groups are the
         atlas's; the splitting of $\operatorname{SU}(4)$ at $p\geq5$ is the atlas's step, as $\operatorname{SU}(4)$ is $p$-regular for $p\geq5$.
     added: '2026-12-17'
+  - id: furukawa_1978_degree_27
+    kind: error
+    title: 'Furukawa 1978, Theorem 1.1: $\pi_{27}(\operatorname{SU}(3))$ lacks a summand $\mathbb{Z}/3$'
+    statement: >-
+      Theorem 1.1 prints $\pi_{27}(\operatorname{SU}(3))=2+4+5+9$. The paper's own §3 has $\pi_i(\operatorname{SU}(3):p)\cong\pi_i(S^3:p)\oplus\pi_i(S^5:p)$ for every odd prime $p$, and its table of odd components has $3$ for $\pi_{27}(S^3)$ and $5+9$ for $\pi_{27}(S^5)$. So the odd part is $3+5+9$.
+    correction:
+      ref: Furukawa1978
+      place: 'Theorem 1.1 (p. 71), $\operatorname{SU}(3)$, $i=27$'
+      printed: '$2+4+5+9$'
+      correct: '$2+4+3+5+9$'
+    sources:
+      - {ref: Furukawa1978, locator: 'Theorem 1.1, the first table (p. 71), column $i=27$', says: 'π_27(SU(3)) = 2+4+5+9'}
+      - {ref: Furukawa1978, locator: '§2, the table of odd components, and §3 (p. 73)', says: 'the odd components of π_27 are 3 for S³ and 5+9 for S⁵; at odd primes π_i(SU(3)) is the sum of the two'}
+    about:
+      - {atlas: classical_su, target: {n: 3}, source: {i: 27}}
+    resolution:
+      state: resolved
+      text: >-
+        The splitting on p. 73 and the table above it give $3+5+9$. Toda (1966) has the same 3-primary groups, $\mathbb{Z}/3$ and $\mathbb{Z}/9$. The printed groups of
+        $\operatorname{SU}(4)$ and $\operatorname{Sp}(2)$ in degree 27 fit each other: up to 2-primary groups they differ by $\pi_{27}(S^5)$, as Harris (1961) requires.
+      by:
+        - {ref: Furukawa1978, locator: '§2, the table of odd components, and §3 (p. 73)'}
+        - {ref: Toda1966, locator: 'Theorem 11.1 (pp. 236–240)'}
+      basis: source
+    atlas_choice: >-
+      `furukawa_1978_su` carries $\mathbb{Z}/180\oplus\mathbb{Z}/6$, with a note.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Pp. 71–73 and 77 read on the page images. Found by comparing the atlas's groups at odd primes with the splittings of Harris (1961).
+    added: '2026-12-25'
+  - id: hauschild_1977_korollar_2_6
+    kind: error
+    title: 'Hauschild 1977, Korollar (2.6): the bound $i+j<2(r+t)$ should be $i+j<2(r+t)-1$'
+    statement: >-
+      Korollar (2.6) states that suspension by the sign representation, $[S^{i,j},S^{r,t}]\to[S^{i,j+1},S^{r,t+1}]$ over $\mathbb{Z}/2$, is bijective if $i+j<2(r+t)$ and $i+1<r+t$; $i$ and $r$ count the trivial summands.
+      For $i+j=2(r+t)-1$ this fails, for example at $(i,j,r,t)=(1,6,4,0)$.
+    correction:
+      ref: Hauschild1977
+      place: 'Korollar (2.6) (p. 162)'
+      printed: '$i+j<2(r+t)$'
+      correct: '$i+j<2(r+t)-1$'
+    sources:
+      - {ref: Hauschild1977, locator: 'Korollar (2.6) (p. 162)', says: 'E is bijective if i + j < 2(r + t) and i + 1 < r + t'}
+      - {ref: Hauschild1977, locator: 'Satz (2.3) and Satz (2.4) (i) (p. 161)', says: 'the condition is π_i(X^H) = 0 for i ≤ [|V^H|/2], where [a/b] is a/b rounded to an integer above it'}
+    resolution:
+      state: resolved
+      text: >-
+        Our argument. In the example $S^{4,0}$ has the trivial action, so the source is $[S^{1,6}/(\mathbb{Z}/2),S^4]=[\Sigma^2\mathbb{RP}^5,S^4]$, a group of rank 1: rationally only the top cell, in dimension 7,
+        and $\pi_7(S^4)$ contribute. The target $[S^{1,7},S^{4,1}]$ is finite: the fixed points map $S^1\to S^4$, and off them the underlying sphere is $S^5$, whose only rational homotopy is in degree 5, while $S^{1,7}$ relative to its fixed points, $\Sigma^2\mathbb{RP}^6_+$ after division by the group, has rational cohomology, untwisted or twisted, in degrees 2 and 8 only. So the map is not injective. Satz (2.4) with its rounding gives the corrected bound; Korollar (2.6) drops
+        the rounding. Satz (2.3) defines $[a/b]$ as the smallest integer greater than $a/b$; read strictly, for even $i+j$ this asks for one degree more than Freudenthal's theorem needs.
+      by:
+        - {ref: Hauschild1977, locator: 'Satz (2.4) (i) (p. 161)'}
+        - {ref: May1996, locator: 'Theorem IX.1.4 (ms p. 95)'}
+      basis: atlas
+    atlas_choice: >-
+      The rule `c2_freudenthal_iso` uses the range of May (1996), $a\leq2p-2$, which is the corrected bound.
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: 'the statements read on the page images of pp. 161–162; the counterexample is ours'}
+    added: '2026-12-25'
   - id: ravenel_1984_8_15_degree_8s_minus_1
     kind: misprint
     title: 'Ravenel 1984, Theorem 8.15(b): $\mathbb{Z}_{(2)}/(2s)$ in degree $8s-1$ should be $\mathbb{Z}_{(2)}/(16s)$'

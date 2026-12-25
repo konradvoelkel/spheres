@@ -92,6 +92,7 @@ Cells without any value in the present windows (**tested**; the five empty ones 
 - **The ℝ page is where values are missing.** Belmont–Isaksen computed the stems over ℝ for s − w ≤ 11, but the groups are only in their charts, not in the paper. A page with Ext, differentials and
   extensions is the form in which that could be entered. **But:** the atlas does not read charts (Konrad, 2026-12-08, `TODO.md`, "Not doing"). So this page needs either the data behind the charts as
   a file, or the steps worked out from the tables and arguments printed in the paper, or a new decision (D8).
+  **Entered 2026-12-25:** the printed tables of differentials and hidden extensions (SPEC §13.58), not Ext over ℝ. To compute Ext over ℝ from our table over ℂ and to replay Tables 4, 5, 7 and 8 against it is open.
 - **The BP_*BP page explains differentials.** Isaksen–Wang–Xu get most differentials over ℂ by comparison with S/τ (arXiv 2001.04247v1, §6, steps 1–7, **read**). It belongs
   to layer 2 more than to layer 1.
 

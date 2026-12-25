@@ -3119,6 +3119,13 @@ Konrad, 2026-12-24: with seven atlases of groups (eight since §13.56) the one m
 - **Our own steps** (§13.43): no source was found that states these groups. The entries name what was read and what we conclude.
 - **Maps.** `c2_betti` from the split groups, `underlying` to the compact ones, `fixed_points`, `evaluation` to `c2_unstable`, `stabilization`, and `inclusion` for the exceptional isomorphisms. No statement in Lean yet.
 
+### 13.58 The printed tables over ℝ (2026-12-25)
+
+- **What.** Differentials and hidden extensions as Belmont and Isaksen print them (arXiv 2001.03606v1, Tables 4, 5, 7, 8 and 12 to 17), on `/ext/motivic-r/`: the ρ-Bockstein spectral sequence from Ext over ℂ to Ext over ℝ, then the
+  Adams spectral sequence. File: `data/ext/motivic-r-belmont-isaksen.json`, typed by hand; classes in TeX, with the paper's names.
+- **What not.** No Ext over ℝ and no $E_\infty$ page: the paper has them only as charts, and the atlas does not read charts. No value of the atlas rests on the tables.
+- **Check.** `tests/test_motivic_r_tables.py` computes the degree of every monomial and compares it with the printed place, and the target with what the differential or extension asks for. It found one misprint (`belmont_isaksen_table_7_tau_power`).
+
 ## 14. Contributions and moderation (implemented 2026-12-04, live since 2026-12-06; votes until 2026-12-23)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the

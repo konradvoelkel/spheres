@@ -66,16 +66,28 @@ const combination = (s) =>
     const m = /^(\d+)(.+)$/.exec(x);
     return BORN.has(x) || !m ? [1, x] : [+m[1], m[2]];
   });
+/** The names of an unstable source that the page of the stem does not have, with their orders: which element there they are, no source read says. */
+const FOREIGN = new Map();
+const stableOrder = (name) => FOREIGN.get(name) ?? AT.get(name).order;
+/** The name without the sphere: "\\nu_5" is "\\nu", and "\\mu_{3,27}", μ₃ on S²⁷, is "\\mu_3". */
+const stableName = (name) =>
+  name
+    .replace(/_\{(\d+),\d+\}/g, "@$1")
+    .replace(/_(\{\d+\}|\d)/g, "")
+    .replace(/@(\d+)/g, "_$1");
 /** The stable element an unstable one becomes, as a Map from names to coefficients; empty where it dies on the way. */
 function stably(e) {
   const sum = new Map();
   if (!e.suspends_to) {
-    const name = e.name.replace(/_(\{\d+\}|\d)/g, "");
-    if (!AT.has(name)) throw new Error(`elements: no stable element ${name}`);
-    return sum.set(AT.get(name).name, 1); // the name its page has, not an alias
+    const name = stableName(e.name);
+    const known = AT.get(name);
+    if (known?.k === e.k) return sum.set(known.name, 1); // the name its page has, not an alias
+    if (known) throw new Error(`elements: ${name} is an element of stem ${known.k}, not ${e.k}`);
+    FOREIGN.set(name, e.order);
+    return sum.set(name, 1);
   }
   for (const [m, up] of combination(e.suspends_to))
-    for (const [name, c] of stably(BORN.get(up))) sum.set(name, ((sum.get(name) || 0) + m * c) % AT.get(name).order);
+    for (const [name, c] of stably(BORN.get(up))) sum.set(name, ((sum.get(name) || 0) + m * c) % stableOrder(name));
   for (const [name, c] of sum) if (!c) sum.delete(name);
   return sum;
 }
@@ -113,12 +125,16 @@ export function sphereElementsHtml(n) {
         return (
           `<tr><td><a href="#pi-${n + e.k}">${e.k}</a></td><th scope="row">${tex(e.name)}</th><td>${order(e)}</td>` +
           `<td>${e.suspends_to ? tex(e.suspends_to) : "stable"}</td>` +
-          `<td>${st.size ? `<a href="${stemUrl(e.k)}#generators">${tex(sumTex(st))}</a>` : "0"}</td>` +
+          `<td>${!st.size ? "0" : generators(e.k).length ? `<a href="${stemUrl(e.k)}#generators">${tex(sumTex(st))}</a>` : tex(sumTex(st))}</td>` +
           `<td>${e.hopf_invariant ? tex(e.hopf_invariant) : ""}</td><td>${e.note ? inline(e.note, "elements") : ""}</td></tr>`
         );
       })
       .join("")}</tbody></table></div>\n` +
-    `<p class="legend">Hopf invariants are up to sign. Read in: ${citeInline([...cites.values()].map(({ note: _, ...c }) => c), esc("elements"))}</p>\n`
+    `<p class="legend">Hopf invariants are up to sign. ${
+      mine.some((e) => [...stably(e).keys()].some((x) => !AT.has(x)))
+        ? "From stem 22 on some stable elements have the name of the source here, and the page of the stem has other generators; which combination of those they are is not worked out. "
+        : ""
+    }Read in: ${citeInline([...cites.values()].map(({ note: _, ...c }) => c), esc("elements"))}</p>\n`
   );
 }
 

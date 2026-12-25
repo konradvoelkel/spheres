@@ -21,7 +21,7 @@
  },
  "atlas-motivic-stable": {
   "path": "/motivic-stable/",
-  "inputs": "5bb87648046b9761"
+  "inputs": "86412061c009dbf9"
  },
  "atlas-c2-stable": {
   "path": "/c2-stable/",
@@ -81,7 +81,7 @@
  },
  "section-maps": {
   "path": "/maps/",
-  "inputs": "955d6f9d8a3f14ea"
+  "inputs": "4298a11010408ce8"
  },
  "section-open": {
   "path": "/open/",

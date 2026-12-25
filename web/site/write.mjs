@@ -154,7 +154,7 @@ writeFileSync(
     "proved, refuted) and its dated history with sources, and every cell the atlases do not determine\n" +
     `- [Ext tables](${ORIGIN}/ext/): the E_2 page of the Adams spectral sequence at 2, classical and ` +
     `over C, with names to stem ${LAST_STEM}; every class up to stem + filtration ${LARGE.tmax}: ${ORIGIN}/data/ext/${LARGE.table}; the Adams-Novikov ` +
-    `E_2 term at the odd primes 3 to 23: ${ORIGIN}/ext/odd/\n` +
+    `E_2 term at the odd primes 3 to 23: ${ORIGIN}/ext/odd/; published differentials and hidden extensions over R: ${ORIGIN}/ext/motivic-r/\n` +
     `- [Data overview](${ORIGIN}/data/): what each file holds, and which fields are stable\n` +
     "\n" +
     "## Pages\n" +
