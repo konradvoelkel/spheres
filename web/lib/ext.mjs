@@ -48,9 +48,19 @@ export const nameOf = (raw) => written(factors(raw));
 
 /**
  * Gives every class a `label`: the first of its `ways` to be written if it has one, else a product with h₀, h₁, h₂ that is
- * exactly this class (no other summand, no power of τ), else null. `also`: another product that is the same class.
+ * exactly this class (no other summand, no power of τ), else null. `also`: another product that is the same class. A name of
+ * the data files says which class is meant only up to the others in its place, and a product inherits that. So `also` is given
+ * only where both names go back to a class that is alone in its place (h₀⁴h₄ is not: h₁ times it is not h₁²d₀), and never for a
+ * product that is zero by h₀h₁ = h₁h₂ = h₀h₂² = 0 and h₀³h₂ = h₀h₁³ = 0.
  */
+const vanishes = ({ e: [a, b, c] }) => (a && b) || (b && c) || (a && c > 1) || (a > 2 && c);
 function label(cs) {
+  const beside = new Map();
+  for (const c of cs) beside.set(`${c.stem},${c.f}`, [...(beside.get(`${c.stem},${c.f}`) || []), c]);
+  // over ℂ the nonzero τᵏx of a class x of higher weight are in the place too
+  const alone = (c) =>
+    beside.get(`${c.stem},${c.f}`).every((x) => x === c || x.w < c.w || (x.kill !== null && x.kill <= x.w - c.w));
+  const sure = new Map(cs.flatMap((c) => c.ways.map((w) => [w, alone(c)])));
   // a product with h_i raises f by one, so the factors of a class come before it
   for (const c of [...cs].sort((x, y) => x.f - y.f))
     if (c.ways.length && !c.ways[0].sum)
@@ -58,9 +68,15 @@ function label(cs) {
         if (terms.length !== 1 || terms[0][1] !== 0) return;
         const to = cs[terms[0][0]];
         const way = { ...c.ways[0], e: c.ways[0].e.map((x, j) => x + (i === j)) };
-        if (!to.ways.some((v) => written(v) === written(way))) to.ways.push(way);
+        if (to.ways.some((v) => written(v) === written(way))) return;
+        sure.set(way, sure.get(c.ways[0]) && !vanishes(way));
+        to.ways.push(way);
       });
-  for (const c of cs) [c.label = null, c.also = null] = c.ways.map(written);
+  for (const c of cs) {
+    c.label = c.ways.length ? written(c.ways[0]) : null;
+    const also = sure.get(c.ways[0]) && c.ways.slice(1).find((w) => sure.get(w));
+    c.also = also ? written(also) : null;
+  }
   return cs;
 }
 
