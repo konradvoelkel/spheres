@@ -39,18 +39,18 @@ def test_what_single_differentials_carry() -> None:
     doc = json.loads((EXT / "stem-bounds-2.json").read_text(encoding="utf-8"))
     bound = {r[0]: r[2] for r in doc["rows"]}
     assert [bound[n] for n in (94, 95, 110, 111)] == [17, 29, 23, 31]
-    assert [bound[n] for n in (108, 109, 112, 116, 117)] == [12, 13, 25, 25, 23]
+    assert [bound[n] for n in (108, 109, 112, 116, 117)] == [12, 13, 23, 25, 22]
     assert {
         n: bound[n]
         for n in [*range(120, 128), *range(130, 135), *range(139, 151)]
         if n not in (122, 145, 146)
     } == {
-        120: 29, 121: 27, 123: 33, 124: 31, 125: 32, 126: 42, 127: 56, 130: 43, 131: 40, 132: 43, 133: 46, 134: 50,
-        139: 45, 140: 50, 141: 59, 142: 56, 143: 66, 144: 58, 147: 52, 148: 55, 149: 67, 150: 65,
+        120: 25, 121: 24, 123: 33, 124: 29, 125: 30, 126: 42, 127: 56, 130: 42, 131: 40, 132: 43, 133: 46, 134: 49,
+        139: 40, 140: 45, 141: 56, 142: 55, 143: 65, 144: 55, 147: 49, 148: 52, 149: 59, 150: 58,
     }  # fmt: skip
     assert any("algnov-150" in s for s in doc["sources"])
-    # the page: "by at most a factor 2^6"
-    assert max(r[2] - r[3] for r in doc["rows"]) == 6
+    # the page: "by at most a factor 2^7"
+    assert max(r[2] - r[3] for r in doc["rows"]) == 7
 
 
 def test_the_published_ranges() -> None:

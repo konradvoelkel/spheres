@@ -94,10 +94,14 @@ const COST =
   `<p>The runs are not entirely comparable: their targets differ (stem + filtration ${RUN16.target} on 16 threads, ${RUN8.target} on 8 cores), the versions of the program differ ` +
   "slightly, and other programs ran on the machine during the run on 8 cores. The run on 16 threads is the one to go by: it has the more recent version and was not disturbed.</p>" +
   "<p><strong>How far would it get?</strong> At the end of that run the time doubled about every 11 degrees of stem + filtration. If that goes on, the same machine gets in</p><ul>" +
-  REACH.map(([time, t]) => `<li><strong>${time}</strong> to stem + filtration about ${t}: stem ${classicalTo(t)}, over ℂ stem ${t / 2}</li>`).join("") +
-  "</ul><p>This is a rough extrapolation. The one run that went further, in parts to 240, says little about it: by this rule it would take about five hours, and it took more than fourteen, " +
-  "but with pauses, beside other programs, and up to 231 with an older version that needed more than an hour up to 202. Also, 64 GB of RAM get in the way: from about 250 on the program has to read its stored results from the disk, which is slower, and from " +
-  "about 290 on its working data no longer fit. The 24 GB of the graphics card last longer. Beyond 280 the program itself would need a change. The graphics card is busy only " +
+  REACH.map(
+    ([time, t]) =>
+      `<li><strong>${time}</strong> to stem + filtration about ${t}: stem ${classicalTo(t)}, over ℂ stem ${t / 2}</li>`,
+  ).join("") +
+  `</ul><p>This is a rough extrapolation, and in practice it takes longer. The one run that went further, in parts to ${LARGE.tmax}, would take about 29 hours by this rule, and it took about 60: ` +
+  "with restarts, beside other programs, and up to 231 with an older version that needed more than an hour up to 202. The last part, from 252 to 267, took 31 hours in place of 18. 64 GB of RAM get in the way: " +
+  "from about 250 on the program has to read its stored results from the disk, which is slower. And its own data reached 49 GB for a short time, with four degrees at once, in the degrees 264 to 267. " +
+  "So beyond that it has to work on fewer degrees at once, which is slower too. The 24 GB of the graphics card last longer. Beyond 280 the program itself would need a change. The graphics card is busy only " +
   "about a third of the time.</p>" +
   `<details><summary>The numbers</summary><div class="tablewrap"><table class="pg-numbers"><thead><tr><th scope="col" rowspan="2">Stem</th><th scope="col" rowspan="2">Stem + filtration</th>` +
   `${RUNS.map((r) => `<th scope="colgroup" colspan="3">${r.name}, set to ${r.target}</th>`).join("")}<th scope="colgroup" colspan="${SHORT.length}">Set to 151 (without the GPU: 120)</th></tr><tr>` +
@@ -129,7 +133,7 @@ const OURS =
   '<a href="/ext/#method">How Ext is computed</a> in general is explained on the Ext page.</p>' +
   `<p>On one computer (8 processor cores, an RTX 4090) it takes about ${Math.round(SHORT[3][1][degree.indexOf(132)])} seconds up to stem + filtration 132, the range of the machine ` +
   `table of Isaksen, Wang and Xu, about ${Math.round(T16[last] / 60)} minutes up to ${degree[last]}. The large table comes from a run in parts to ${LARGE.tmax}: about nine hours to 231, ` +
-  `with pauses and with an older, slower version, and five more hours from 233 on. The program stores its state, so a longer run goes on from a ` +
+  `with pauses and with an older, slower version, and about 50 more hours from there on. The program stores its state, so a longer run goes on from a ` +
   `shorter one. <a href="${LARGE.path}#sources">What was checked</a> is said with the table.</p>` +
   `<p><a href="${SPEED}">What it costs and why it is fast</a>: the measured times and memory for each stem, how far it would get, and the five steps ` +
   "that save the time.</p>\n" +
@@ -192,14 +196,20 @@ const NOVIKOV_COST =
     height: 300,
     from: novStems[0] - 10,
     dots: true,
-    tip: (i) => `stem ${novStems[i]}: ${time(novTime[i])}, RAM ${novGib(novRam[i])} (${novRuns[i] === 1 ? "one run" : `median of ${novRuns[i]} runs`})`,
+    tip: (i) =>
+      `stem ${novStems[i]}: ${time(novTime[i])}, RAM ${novGib(novRam[i])} (${novRuns[i] === 1 ? "one run" : `median of ${novRuns[i]} runs`})`,
     label:
       `The cost of algnov against the stem, from ${novStems[0]} to ${novStems[novLast]}: the time in minutes and RAM in gigabytes, on 16 threads. ` +
       `At stem ${novStems[novLast]} they are ${time(novTime[novLast])} and ${novGib(novRam[novLast])}.`,
   }) +
   '<details><summary>The numbers</summary><div class="tablewrap"><table class="pg-numbers"><thead><tr><th scope="col">Stem</th><th scope="col">Time</th>' +
   '<th scope="col">RAM</th><th scope="col">Runs</th></tr></thead><tbody>' +
-  novStems.map((n, i) => `<tr><th scope="row">${n}</th><td>${sec(novTime[i])}</td><td>${novGib(novRam[i])}</td><td>${novRuns[i]}</td></tr>`).join("") +
+  novStems
+    .map(
+      (n, i) =>
+        `<tr><th scope="row">${n}</th><td>${sec(novTime[i])}</td><td>${novGib(novRam[i])}</td><td>${novRuns[i]}</td></tr>`,
+    )
+    .join("") +
   '</tbody></table></div><p class="legend"><a href="/data/ext/algnov-timing.json" download>The points and the method [JSON]</a></p></details>';
 /** The program for the algebraic Novikov spectral sequence, a repository of its own (Konrad, 2026-12-22). */
 const NOVIKOV =
@@ -213,7 +223,7 @@ const NOVIKOV =
   "On request the program also writes the classes with names, their products with h₀, h₁, h₂, …, and each differential with its source and target; " +
   `<a href="${ALGNOV}#names-products-and-differentials-between-named-classes">its README</a> says how.</p>` +
   `<p><a href="/ext/large/#bounds">The bounds for the stems ${BOUND_STEMS[0]} to ${BOUND_STEMS[1]}</a> ` +
-  'use the table, and many of them from stem 110 on rest on its differentials alone. ' +
+  "use the table, and many of them from stem 110 on rest on its differentials alone. " +
   "No group in the atlas rests on it.</p>" +
   `<p>On all 16 threads of a Ryzen 7 5700X, without a GPU, stem ${novStems[novLast]} takes ${time(novTime[novLast])} and ${novGib(novRam[novLast])} of RAM ` +
   `(<a href="${SPEED}#novikov-cost">time and memory for each stem</a>).</p>` +
@@ -228,16 +238,17 @@ const NOVIKOV =
   "give exactly the differentials d<sub>r</sub> with r ≤ R.</li>" +
   "<li><strong>Read off the differentials.</strong> The primitives of the resolution, filtered by powers of I, are a complex of free modules. " +
   "The Curtis algorithm reduces it by leading terms, and each pair it finds is a differential.</li></ol>" +
-  '<h3 id="novikov-checks">What was checked</h3><p>To stem 150, E₂ agrees in all 26,985 degrees with what <a href="/ext/large/">the table of Ext ' +
+  '<h3 id="novikov-checks">What was checked</h3><p>To stem 150, E₂ agrees in all 26,997 degrees with what <a href="/ext/large/">the table of Ext ' +
   "over ℂ</a> gives, the cokernel and the kernel of τ; the two programs share no code. All 2,436 differentials in the machine table of Isaksen, Wang and " +
   `Xu (<a href="https://doi.org/10.5281/zenodo.6987227">Zenodo 6987227</a>) are found with the same length. That table ends at stem 120 and weight 61, so ` +
   "from stem 84 on ours has differentials that theirs lacks. To stem 80, for s ≤ 30, the list of differentials is complete; beyond, a d<sub>r</sub> with r > 14 is not excluded. " +
   "None of this is a proof in Lean, and no expert has reviewed the program.</p>" +
   '<h3 id="novikov-credits">Whose work it is</h3><p>The method is Guozhen Wang’s (<a href="https://doi.org/10.1007/s11401-021-0277-2">Computations of the ' +
-  'Adams–Novikov E₂-term</a>, 2021): the filtration works on any resolution, so one can take a minimal one, lift it and apply the Curtis algorithm. ' +
+  "Adams–Novikov E₂-term</a>, 2021): the filtration works on any resolution, so one can take a minimal one, lift it and apply the Curtis algorithm. " +
   '<a href="/tools/others/#effort-wang_minimal_resolution">Wang’s program</a> made the published tables. Removing the error step by step is what ' +
   `Christian Nassau proposed for the ℂ-motivic Steenrod algebra (${NASSAU}, §7). The code was written with Claude, without copying from either; ` +
-  `<a href="${ALGNOV}#where-the-ideas-come-from">its README</a> says in detail where each idea comes from.</p>` + "\n";
+  `<a href="${ALGNOV}#where-the-ideas-come-from">its README</a> says in detail where each idea comes from.</p>` +
+  "\n";
 
 // Anchors that stood on /tools/ until 2026-12-23 (assets/download.js); the README of cmot links /tools/#speedup.
 const MOVED = ["speedup", "cost", "novikov-cost"].map((x) => [x, SPEED]);
@@ -248,7 +259,7 @@ const ODD_PRIMES =
   "<p><code>oddnov</code> computes, at any odd prime p, the algebraic Novikov spectral sequence with its differentials, and from it the E₂-page of the " +
   "Adams–Novikov spectral sequence of the sphere: the groups Ext over BP<sub>*</sub>BP, and their products with p, with α₁, β₁ and any other chosen class. " +
   '<a href="/ext/odd/">The tables for the primes 3 to 23</a> come from it. It computes no Adams–Novikov differential, so it gives no stable stem. ' +
-  "It is about 1,800 lines of Rust without dependencies: <a href=\"https://github.com/konradvoelkel/oddnov\">github.com/konradvoelkel/oddnov</a>.</p>" +
+  'It is about 1,800 lines of Rust without dependencies: <a href="https://github.com/konradvoelkel/oddnov">github.com/konradvoelkel/oddnov</a>.</p>' +
   '<p><a href="/tools/speed/#odd-cost">What it costs</a>: time and memory of the run behind each table.</p>' +
   '<h3 id="odd-idea">How it works</h3><ol>' +
   "<li><strong>Few generators.</strong> In units of 2p − 2, the generators v₁, v₂, v₃ have the degrees 1, p + 1, p² + p + 1. So at large p a long range of stems needs only small " +
@@ -319,7 +330,7 @@ const ODD_COST =
     ({ path, prime, tmax, complete_to_stem: stem, program_run: r }) =>
       `<tr><th scope="row"><a href="${path}">${prime}</a></th><td>${tmax}</td><td>${stem.toLocaleString("en-US")}</td><td>${Math.round(r.seconds)} s</td><td>${r.gigabytes.toFixed(1)} GB</td></tr>`,
   ).join("") +
-  "</tbody></table></div><p>The runs for p = 7 and 13 used the first version of the program, the others <a href=\"/tools/#odd-memory\">the present one</a>, which needs much less memory: a product into degree t needs only the degrees t, t − 1 and t − p, so older ones can be dropped. Memory sets the range at the larger primes.</p>";
+  '</tbody></table></div><p>The runs for p = 7 and 13 used the first version of the program, the others <a href="/tools/#odd-memory">the present one</a>, which needs much less memory: a product into degree t needs only the degrees t, t − 1 and t − p, so older ones can be dropped. Memory sets the range at the larger primes.</p>';
 
 page(SPEED, {
   title: "What our programs cost, and why cmot is fast",
