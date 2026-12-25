@@ -5157,10 +5157,10 @@ Read in the text layer of the copies named; journal versions were not compared u
 
 - Morel 2012, manuscript: Definition 2.1 to Remark 2.12 (pp. 61–66), Lemmas 2.40 to 2.43 with their proofs (pp. 89–91), Theorem 5.40 to Corollary 5.43 (pp. 195–196), Theorem 6.36 and Remark 6.37 (pp. 226–227).
 - Morel 2004 (Comment. Math. Helv. 79, published version): introduction (pp. 689–690), Theorem 5.3 with its proof and Remark 5.5 (p. 702).
-- Cazanave 2012 (published version): §§3.2 to 3.5 (pp. 516–523). Used only to check the class of $ax-b/x$: its Bézout form is $\langle a\rangle+\langle b\rangle$.
+- Cazanave 2012 (published version): §§3.2 to 3.5 (pp. 516–523); Theorem 3.6 (p. 517; 3.7 in arXiv v2) is cited in the essay. The Bézout form of $ax-b/x$ is $\langle a\rangle+\langle b\rangle$ (our computation from Definition 3.4).
 - Kass–Wickelgren (1608.05669v3), Main Theorem and the text after it (pp. 1–2). Hoyois 2014 (1309.6147v3), pp. 1–5.
 - Elmanto–Hoyois–Khan–Sosnilo–Yakerson (1711.05248v6), §1.2 and Theorem 3.5.18 (p. 42). Hoyois–Jelisiejew–Nardin–Yakerson (2103.15474v4), §1, §2 to Example 2.4, Theorem 10.1 (p. 28).
 - Elman–Karpenko–Merkurjev, manuscript: Lemma 4.4 to Theorem 4.8 (p. 23). Voevodsky 2011 (published version): Theorem 6.16 (p. 436).
 - Ananyevskiy–Levine–Panin (1504.04860v1): Remark 4 and Theorem 5 (p. 9). Ormsby 2026 (2610.29065v1): §1 (pp. 1–4). Bachmann–Burklund–Xu (2503.12060v1): §1.1 to §1.3 (pp. 1–3), Theorem 7.13 and Example 7.15 (p. 44), Theorem 8.3 (p. 50).
 - **Our own steps.** The two counts of $f(x)=ax-b/x$ (values $a-b$ and $\infty$), and of $x+1/x$ over $\mathbb{R}$. That trace forms generate $\mathrm{GW}(k)$ outside characteristic 2: $\langle2\rangle+\langle2a\rangle$ for $k(\sqrt a)$, and $a=2$. The closing formula is an
-  opinion and marked as a slogan. The theorem of Artin and Schreier on orderings and that of Segal were not read at a source of their own (Segal's as Ormsby states it).
+  opinion and marked as a slogan. The theorem of Segal was not read at a source of its own, only as Ormsby states it.
