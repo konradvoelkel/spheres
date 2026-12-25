@@ -5185,3 +5185,11 @@ All on page images of the journal versions.
 - **Our own steps**, from the source and Oda's relations: the suspensions of $\sigma_9\omega_{16}$, $\bar\nu^*_{17}$, $\sigma_9\varepsilon^*_{16}$, $\eta^*_{17}\varepsilon_{33}$ and $\eta^*_{17}\bar\nu_{33}$.
 - **A later improvement:** Mimura, Mori and Oda (4.39) have $\psi_{22}=0$ only up to $8\bar\rho_{22}$, $4\nu_{22}\bar\kappa_{25}$ and $\phi_{22}$. Yang et al. (v4, the lemma and remark on lifts of $\sigma_9^2$, read in the TeX source) prove $\psi_{22}=0$ and $\Delta(\nu_{43})=\psi_{21}$: $\psi_{10}$ is the J-image of an element that is torsion and goes to zero in $\pi_{23}(SO)$. The table follows them.
 - **Checked** as before to stem 24. In stem 23 the comparison with our Ext tables needs the hidden extension $4\nu\bar\kappa=\eta^3\bar\kappa\neq0$, which the classes do not show.
+
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 25 to 28; SPEC §13.53)
+
+- Oda 1979 (SHA-256 5d9c4d6aaaf74b37), Parts I and II, pp. 49–103 on page images, completely; compared with the lists of generators B.5.1 to B.5.4 of Yang et al. (2610.28447v4, TeX source).
+- **One summand sharpened after the later source:** in $\pi_{32}(S^7)$ and $\pi_{32}(S^4)$ Oda writes two generators, among them $\phi'''$ and $E^2\phi''$, with the group $\mathbb{Z}/4\oplus\mathbb{Z}/8$ in one bracket, since $2\phi'''=\nu_7^2\bar\sigma_{13}$ only up to a multiple of $2E^2\phi''$. The table has the element $\phi'''-tE^2\phi''$ of order 4 of Yang et al.
+- **Known only up to other elements**, as the notes of the elements say: in stem 25 the suspensions of $\nu_4\sigma'\rho_{14}$, $E\phi'$, $E\phi'''$ and $E^3\phi''$; in stem 26 those of $\eta_2\phi'$, $\nu_4\bar\rho'$, $\nu_5\bar\kappa_8\nu_{28}$, $R_1$, $E\tau'''-8\tau^{IV}$ and $EM_1^{(1)}$; in stem 27 that of $E\mu'_3$; in stem 28 those of $\nu_4(\phi'''-tE^2\phi'')$, $\nu_4E^2\phi''$, $EC_2^{(1)}$ and $E^2F_2$.
+- Misprints of indices found on the way (they change no group): p. 66, Proposition 6.3 (11), $\eta_{35}^2\sigma_{38}$ for $\eta_{35}^2\sigma_{37}$; p. 70, (7.13), $\eta_7\bar\mu_8\sigma_{25}$ for $\eta_8\bar\mu_9\sigma_{26}$; p. 93, Proposition 4.5 (12), $\zeta_{39}$ for $\zeta_{37}$.
+- **Checked** as before to stem 28.

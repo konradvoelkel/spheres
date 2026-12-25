@@ -1,4 +1,4 @@
-"""Generators of the unstable groups in stems 1 to 26 at the prime 2 (`unstable_elements_stems_…`), against the
+"""Generators of the unstable groups in stems 1 to 28 at the prime 2 (`unstable_elements_stems_…`), against the
 exact sequence of suspension, Hopf invariant and Delta, the atlas's values, and the stable stems we compute (SPEC §13.53)."""
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from atlas.checks_elements import combination
 from atlas.loader import load_plain
 
 ROOT = Path(__file__).resolve().parent.parent
-LAST = 26
+LAST = 28
 VALUES = (
     "toda_unstable_table",
     "toda_1962_unstable_tables",

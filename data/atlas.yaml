@@ -25745,6 +25745,204 @@ element_tables:
       - {name: '\eta_{27}\mu_{3,28}', target: {n: 27}, source: {i: 53}, order: 2, basis: true, suspends_to: '\eta_{28}\mu_{3,29}'}
       - {name: '\nu_{28}^2\bar\kappa_{34}', target: {n: 28}, source: {i: 54}, order: 2, basis: true}
       - {name: '\eta_{28}\mu_{3,29}', target: {n: 28}, source: {i: 54}, order: 2, basis: true}
+  - id: unstable_elements_stems_27_and_28
+    atlas: classical_unstable
+    title: Generators of the unstable groups in stems 27 and 28, at the prime 2
+    base: {id: two_primary}
+    status: proved
+    statement: >-
+      Generators of the 2-primary part of $\pi_{n+k}(S^n)$ for $k=27,28$ and $2\leq n\leq k+2$, after Oda; from $n=k+2$ on suspension is an isomorphism. For each: its order, the element or the sum it suspends to, and its Hopf invariant where the source states it, up to sign. An index is the sphere, $E$ is the suspension and $\alpha\beta$ the composite; $A_i$, $B_i$, $C_i$ and $D_i$ with or without upper index are Oda's elements; the table of the stems 25 and 26 says which elements of the lower stems $A_1$, $B_1$, $C_1$ and $D_1$ are.
+    citations:
+      - {ref: Oda1979, locator: 'Part II, Theorem 2 (pp. 80–81); §2 (pp. 81–88), §3 (pp. 88–90), §4 (pp. 90–94), §5 (pp. 94–97), §6 (pp. 98–103)', role: original, note: 'generators, orders, suspensions and Hopf invariants; page numbers in the notes of the elements are those of this paper'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'B.5.3 and B.5.4 (pp. 264–265)', note: 'the same generators, from the TeX source of v4; the summand of order 4 of the group on S⁴ in stem 28'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: 'Oda, Part II (pp. 79–103) read on page images. A suspension is stated there or follows from a stated value of Δ or a stated relation; where it is known only up to other elements, its note says so. All suspensions fit the exact sequence of E, H and Δ, and the orders the values of the atlas (tests/test_unstable_elements.py)'}
+    added: '2026-12-25'
+    elements:
+      - {name: '\eta_2\bar\mu''\sigma_{22}', target: {n: 2}, source: {i: 29}, order: 4, basis: true, suspends_to: '0', note: 'equal to $\Delta(\bar\zeta_5\sigma_{24})$ (p. 92, up to sign)'}
+      - {name: '\eta_2\nu''\phi_6', target: {n: 2}, source: {i: 29}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\nu_5\phi_8)$ (p. 92)'}
+      - {name: '\eta_2\bar\alpha\nu_{26}', target: {n: 2}, source: {i: 29}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\nu_5\bar\kappa_8\nu_{28})$ (p. 92)'}
+      - {name: '\eta_2^2\mu_{3,4}', target: {n: 2}, source: {i: 29}, order: 2, basis: true, suspends_to: '2\mu''_3', note: '$2\mu''_3=\eta_3^2\mu_{3,5}$ (Proposition 3.1 (1), p. 88)'}
+      - {name: '\nu''\delta_6', target: {n: 3}, source: {i: 30}, order: 2, basis: true, suspends_to: 'E\nu''\delta_7', hopf_invariant: '4\phi''''', note: 'its Hopf invariant is stated up to $\eta_5\bar\mu_6\sigma_{23}$ and $\nu_5\varepsilon_8\kappa_{16}$ (p. 90)'}
+      - {name: '\nu''\bar\mu_6\sigma_{23}', target: {n: 3}, source: {i: 30}, order: 2, basis: true, suspends_to: 'E\nu''\bar\mu_7\sigma_{24}', hopf_invariant: '\eta_5\bar\mu_6\sigma_{23}'}
+      - {name: '\varepsilon_3\bar\sigma_{11}', target: {n: 3}, source: {i: 30}, order: 2, basis: true, suspends_to: '\varepsilon_4\bar\sigma_{12}', hopf_invariant: '\nu_5^2\bar\sigma_{11}'}
+      - {name: '\mu''_3', target: {n: 3}, source: {i: 30}, order: 4, basis: true, suspends_to: 'E\mu''_3', hopf_invariant: '\mu_{3,5}', note: 'in the Toda bracket $\{\bar\mu'',4\iota_{22},4\sigma_{22}\}_1$; its Hopf invariant is stated up to $\eta_5\bar\mu_6\sigma_{23}$ (p. 88)'}
+      - {name: '\nu_4\sigma''\omega_{14}\eta_{30}', target: {n: 4}, source: {i: 31}, order: 2, basis: true, suspends_to: '0', note: '$\Delta(\sigma_9\varepsilon^*_{16})=\nu_4\sigma''\omega_{14}\eta_{30}+E\nu''\delta_7$ up to $E\nu''\bar\mu_7\sigma_{24}$ (p. 92)'}
+      - {name: '\nu_4\sigma''\bar\mu_{14}', target: {n: 4}, source: {i: 31}, order: 2, basis: true, suspends_to: '0', note: '$\Delta(\sigma_9\bar\mu_{16})=\nu_4\sigma''\bar\mu_{14}+E\nu''\bar\mu_7\sigma_{24}$ (p. 92)'}
+      - {name: '\nu_4\bar\sigma''_7', target: {n: 4}, source: {i: 31}, order: 2, basis: true, suspends_to: '\nu_5\bar\sigma''_8'}
+      - {name: '\nu_4\bar\zeta''_7', target: {n: 4}, source: {i: 31}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\sigma_9^2\eta_{23}\mu_{24})$ (p. 92)'}
+      - {name: '\nu_4^2\sigma_{10}\kappa_{17}', target: {n: 4}, source: {i: 31}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\sigma_9\nu_{16}\kappa_{19})$ (p. 92)'}
+      - {name: '\nu_4\bar\mu_7\sigma_{24}', target: {n: 4}, source: {i: 31}, order: 2, basis: true, suspends_to: '\nu_5\bar\mu_8\sigma_{25}'}
+      - {name: '\nu_4\delta_7', target: {n: 4}, source: {i: 31}, order: 2, basis: true, suspends_to: '\nu_5\delta_8'}
+      - {name: 'E\nu''\delta_7', target: {n: 4}, source: {i: 31}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\delta_9)$ (p. 92)'}
+      - {name: 'E\nu''\bar\mu_7\sigma_{24}', target: {n: 4}, source: {i: 31}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\bar\mu_9\sigma_{26})$ (p. 92)'}
+      - {name: '\varepsilon_4\bar\sigma_{12}', target: {n: 4}, source: {i: 31}, order: 2, basis: true, suspends_to: '0', note: '$\Delta(\bar\sigma''_9)=\varepsilon_4\bar\sigma_{12}$ up to $E\nu''\bar\mu_7\sigma_{24}$ (p. 92)'}
+      - {name: 'E\mu''_3', target: {n: 4}, source: {i: 31}, order: 4, basis: true, suspends_to: '2\zeta_{3,5}', note: 'up to $\nu_5\bar\mu_8\sigma_{25}$ (Proposition 3.1 (2), p. 88)'}
+      - {name: '\sigma''''''\bar\kappa_{12}', target: {n: 5}, source: {i: 32}, order: 2, basis: true, suspends_to: '2\sigma''''\bar\kappa_{13}', hopf_invariant: '4\nu_9\bar\kappa_{12}'}
+      - {name: '\nu_5\bar\sigma''_8', target: {n: 5}, source: {i: 32}, order: 2, basis: true, suspends_to: '0', note: '$\nu_6\bar\sigma''_9=0$ (Proposition 2.2 (7), p. 84)'}
+      - {name: '\nu_5\bar\mu_8\sigma_{25}', target: {n: 5}, source: {i: 32}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\bar\rho_{11})$ (p. 92)'}
+      - {name: '\nu_5\delta_8', target: {n: 5}, source: {i: 32}, order: 2, basis: true, suspends_to: '0', note: '$\nu_6\delta_9=0$ (Proposition 2.2 (7), p. 84)'}
+      - {name: '\zeta_{3,5}', target: {n: 5}, source: {i: 32}, order: 8, basis: true, suspends_to: '\zeta_{3,6}', hopf_invariant: '8\bar\rho_9', note: 'in the Toda bracket $\{\bar\zeta_5,8\iota_{24},2\sigma_{24}\}_1$ (p. 88)'}
+      - {name: '\Delta(\rho_{13}\sigma_{28})', target: {n: 6}, source: {i: 33}, order: 16, basis: true, suspends_to: '0', hopf_invariant: '\sigma_{11}\rho_{18}', note: 'its Hopf invariant is stated up to $2\sigma_{11}\rho_{18}$ (p. 90)'}
+      - {name: '\sigma''''\bar\kappa_{13}', target: {n: 6}, source: {i: 33}, order: 4, basis: true, suspends_to: '2\sigma''\bar\kappa_{14}', hopf_invariant: '\varepsilon_{11}\kappa_{19}'}
+      - {name: '\bar\nu_6\bar\sigma_{14}', target: {n: 6}, source: {i: 33}, order: 2, basis: true, suspends_to: '\bar\nu_7\bar\sigma_{15}', hopf_invariant: '\nu_{11}\bar\sigma_{14}'}
+      - {name: '\zeta_{3,6}', target: {n: 6}, source: {i: 33}, order: 8, basis: true, suspends_to: '\zeta_{3,7}'}
+      - {name: '\sigma''\bar\kappa_{14}', target: {n: 7}, source: {i: 34}, order: 8, basis: true, suspends_to: 'E\sigma''\bar\kappa_{15}', hopf_invariant: '\eta_{13}\bar\kappa_{14}'}
+      - {name: '\bar\nu_7\bar\sigma_{15}', target: {n: 7}, source: {i: 34}, order: 2, basis: true, suspends_to: '\bar\nu_8\bar\sigma_{16}'}
+      - {name: '\zeta_{3,7}', target: {n: 7}, source: {i: 34}, order: 8, basis: true, suspends_to: '\zeta_{3,8}'}
+      - {name: '\sigma_8\bar\kappa_{15}', target: {n: 8}, source: {i: 35}, order: 8, basis: true, suspends_to: '\sigma_9\bar\kappa_{16}'}
+      - {name: 'E\sigma''\bar\kappa_{15}', target: {n: 8}, source: {i: 35}, order: 8, basis: true, suspends_to: '2\sigma_9\bar\kappa_{16}', note: '$\Delta(\bar\kappa_{17})=\pm(2\sigma_8\bar\kappa_{15}-E\sigma''\bar\kappa_{15})$ (p. 92)'}
+      - {name: '\bar\nu_8\bar\sigma_{16}', target: {n: 8}, source: {i: 35}, order: 2, basis: true, suspends_to: '\bar\nu_9\bar\sigma_{17}'}
+      - {name: '\zeta_{3,8}', target: {n: 8}, source: {i: 35}, order: 8, basis: true, suspends_to: '\zeta_{3,9}'}
+      - {name: '\sigma_9\bar\kappa_{16}', target: {n: 9}, source: {i: 36}, order: 8, basis: true, suspends_to: '\sigma_{10}\bar\kappa_{17}'}
+      - {name: '\bar\nu_9\bar\sigma_{17}', target: {n: 9}, source: {i: 36}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\bar\sigma_{19})$ (p. 92)'}
+      - {name: '\zeta_{3,9}', target: {n: 9}, source: {i: 36}, order: 8, basis: true, suspends_to: '\zeta_{3,10}'}
+      - {name: '\Delta(\nu^*_{21})', target: {n: 10}, source: {i: 37}, order: 4, basis: true, suspends_to: '0', hopf_invariant: '2\nu^*_{19}'}
+      - {name: '\sigma_{10}\bar\kappa_{17}', target: {n: 10}, source: {i: 37}, order: 8, basis: true, suspends_to: '\sigma_{11}\bar\kappa_{18}'}
+      - {name: '\zeta_{3,10}', target: {n: 10}, source: {i: 37}, order: 8, basis: true, suspends_to: '\zeta_{3,11}'}
+      - {name: 'C_1^{II}', target: {n: 11}, source: {i: 38}, order: 2, basis: true, suspends_to: 'EC_1^{II}', hopf_invariant: '\eta_{21}\omega_{22}', note: 'its Hopf invariant is stated up to $\eta_{21}\sigma_{22}\mu_{29}$ (p. 88)'}
+      - {name: 'C_1^{(1)}\sigma_{31}', target: {n: 11}, source: {i: 38}, order: 2, basis: true, suspends_to: 'EC_1^{(1)}\sigma_{32}', hopf_invariant: '\eta_{21}\mu_{22}\sigma_{31}'}
+      - {name: '\sigma_{11}\bar\kappa_{18}', target: {n: 11}, source: {i: 38}, order: 8, basis: true, suspends_to: '\sigma_{12}\bar\kappa_{19}', note: '$\Delta(\nu_{23}\kappa_{26})=4\sigma_{11}\bar\kappa_{18}$ (p. 92)'}
+      - {name: '\zeta_{3,11}', target: {n: 11}, source: {i: 38}, order: 8, basis: true, suspends_to: '\zeta_{3,12}'}
+      - {name: 'A_1^{II}', target: {n: 12}, source: {i: 39}, order: 2, basis: true, suspends_to: 'EA_1^{II}', hopf_invariant: '\omega_{23}', note: 'its Hopf invariant is stated up to $\sigma_{23}\mu_{30}$ (p. 88)'}
+      - {name: 'A_1^{(1)}\sigma_{32}', target: {n: 12}, source: {i: 39}, order: 2, basis: true, suspends_to: 'EA_1^{(1)}\sigma_{33}', hopf_invariant: '\mu_{23}\sigma_{32}'}
+      - {name: 'EC_1^{II}', target: {n: 12}, source: {i: 39}, order: 2, basis: true, suspends_to: '0', note: 'Proposition 3.1 (3), p. 88'}
+      - {name: 'EC_1^{(1)}\sigma_{32}', target: {n: 12}, source: {i: 39}, order: 2, basis: true, suspends_to: '0', note: 'p. 95'}
+      - {name: '\sigma_{12}\bar\kappa_{19}', target: {n: 12}, source: {i: 39}, order: 4, basis: true, suspends_to: '\sigma_{13}\bar\kappa_{20}'}
+      - {name: '\zeta_{3,12}', target: {n: 12}, source: {i: 39}, order: 8, basis: true, suspends_to: '\zeta_{3,13}'}
+      - {name: 'EA_1^{II}', target: {n: 13}, source: {i: 40}, order: 2, basis: true, suspends_to: 'E^2A_1^{II}'}
+      - {name: 'EA_1^{(1)}\sigma_{33}', target: {n: 13}, source: {i: 40}, order: 2, basis: true, suspends_to: '0', note: 'p. 95'}
+      - {name: '\sigma_{13}\bar\kappa_{20}', target: {n: 13}, source: {i: 40}, order: 4, basis: true, suspends_to: '\sigma_{14}\bar\kappa_{21}', note: '$\Delta(\bar\varepsilon_{27})=2\sigma_{13}\bar\kappa_{20}$ (p. 92)'}
+      - {name: '\zeta_{3,13}', target: {n: 13}, source: {i: 40}, order: 8, basis: true, suspends_to: '\zeta_{3,14}'}
+      - {name: 'E^2A_1^{II}', target: {n: 14}, source: {i: 41}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\sigma_{29}^2)$ (p. 96)'}
+      - {name: '\sigma_{14}\bar\kappa_{21}', target: {n: 14}, source: {i: 41}, order: 2, basis: true, suspends_to: '0', note: '$\Delta(\kappa_{29})=\sigma_{14}\bar\kappa_{21}-\bar\kappa_{14}\sigma_{34}$ and $\bar\kappa_{14}\sigma_{34}=0$ (p. 96)'}
+      - {name: '\zeta_{3,14}', target: {n: 14}, source: {i: 41}, order: 8, basis: true, suspends_to: '\zeta_{3,15}'}
+      - {name: '\zeta_{3,15}', target: {n: 15}, source: {i: 42}, order: 8, basis: true, suspends_to: '\zeta_{3,16}'}
+      - {name: '\zeta_{3,16}', target: {n: 16}, source: {i: 43}, order: 8, basis: true, suspends_to: '\zeta_{3,17}'}
+      - {name: '\zeta_{3,17}', target: {n: 17}, source: {i: 44}, order: 8, basis: true, suspends_to: '\zeta_{3,18}'}
+      - {name: '\zeta_{3,18}', target: {n: 18}, source: {i: 45}, order: 8, basis: true, suspends_to: '\zeta_{3,19}'}
+      - {name: 'C_2^{I}', target: {n: 19}, source: {i: 46}, order: 2, basis: true, suspends_to: 'EC_2^{I}', hopf_invariant: '\eta_{37}\varepsilon_{38}', note: 'its Hopf invariant is stated up to $\eta_{37}^2\sigma_{39}$ (p. 88)'}
+      - {name: 'C_2\sigma_{39}', target: {n: 19}, source: {i: 46}, order: 2, basis: true, suspends_to: 'EC_2\sigma_{40}', hopf_invariant: '\eta_{37}^2\sigma_{39}'}
+      - {name: '\zeta_{3,19}', target: {n: 19}, source: {i: 46}, order: 8, basis: true, suspends_to: '\zeta_{3,20}'}
+      - {name: 'A_2^{I}', target: {n: 20}, source: {i: 47}, order: 2, basis: true, suspends_to: 'EA_2^{I}', hopf_invariant: '\varepsilon_{39}', note: 'its Hopf invariant is stated up to $\eta_{39}\sigma_{40}$ (p. 88)'}
+      - {name: 'A_2\sigma_{40}', target: {n: 20}, source: {i: 47}, order: 2, basis: true, suspends_to: 'EA_2\sigma_{41}', hopf_invariant: '\eta_{39}\sigma_{40}'}
+      - {name: 'EC_2^{I}', target: {n: 20}, source: {i: 47}, order: 2, basis: true, suspends_to: '0', note: '(5.21)'}
+      - {name: 'EC_2\sigma_{40}', target: {n: 20}, source: {i: 47}, order: 2, basis: true, suspends_to: '0', note: '(5.21)'}
+      - {name: '\zeta_{3,20}', target: {n: 20}, source: {i: 47}, order: 8, basis: true, suspends_to: '\zeta_{3,21}'}
+      - {name: 'EA_2^{I}', target: {n: 21}, source: {i: 48}, order: 2, basis: true, suspends_to: '2V_2', note: '$\Delta(\nu_{45}^2)=2V_2=E^2A_2^{I}$ (5.27)'}
+      - {name: 'EA_2\sigma_{41}', target: {n: 21}, source: {i: 48}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\sigma_{43})$ (p. 92)'}
+      - {name: '\zeta_{3,21}', target: {n: 21}, source: {i: 48}, order: 8, basis: true, suspends_to: '\zeta_{3,22}'}
+      - {name: 'V_2', target: {n: 22}, source: {i: 49}, order: 4, basis: true, suspends_to: 'EV_2', hopf_invariant: '\nu_{43}^2'}
+      - {name: '\zeta_{3,22}', target: {n: 22}, source: {i: 49}, order: 8, basis: true, suspends_to: '\zeta_{3,23}'}
+      - {name: 'EV_2', target: {n: 23}, source: {i: 50}, order: 2, basis: true, suspends_to: 'E^2V_2'}
+      - {name: '\zeta_{3,23}', target: {n: 23}, source: {i: 50}, order: 8, basis: true, suspends_to: '\zeta_{3,24}'}
+      - {name: 'E^2V_2', target: {n: 24}, source: {i: 51}, order: 2, basis: true, suspends_to: 'E^3V_2'}
+      - {name: '\zeta_{3,24}', target: {n: 24}, source: {i: 51}, order: 8, basis: true, suspends_to: '\zeta_{3,25}'}
+      - {name: 'E^3V_2', target: {n: 25}, source: {i: 52}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\nu_{51})$ (p. 92)'}
+      - {name: '\zeta_{3,25}', target: {n: 25}, source: {i: 52}, order: 8, basis: true, suspends_to: '\zeta_{3,26}'}
+      - {name: '\zeta_{3,26}', target: {n: 26}, source: {i: 53}, order: 8, basis: true, suspends_to: '\zeta_{3,27}'}
+      - {name: '\zeta_{3,27}', target: {n: 27}, source: {i: 54}, order: 8, basis: true, suspends_to: '\zeta_{3,28}'}
+      - {name: '\Delta(\iota_{57})', target: {n: 28}, source: {i: 55}, order: infinite, basis: true, suspends_to: '0', hopf_invariant: '2\iota_{55}', note: 'the Whitehead product $[\iota_{28},\iota_{28}]$, up to sign'}
+      - {name: '\zeta_{3,28}', target: {n: 28}, source: {i: 55}, order: 8, basis: true, suspends_to: '\zeta_{3,29}'}
+      - {name: '\zeta_{3,29}', target: {n: 29}, source: {i: 56}, order: 8, basis: true}
+      - {name: '\eta_2\nu''\delta_6', target: {n: 2}, source: {i: 30}, order: 2, basis: true, suspends_to: '0', note: '$\Delta$ is onto $\pi_{30}(S^2)$ (6.1)'}
+      - {name: '\eta_2\nu''\bar\mu_6\sigma_{23}', target: {n: 2}, source: {i: 30}, order: 2, basis: true, suspends_to: '0', note: '$\Delta$ is onto $\pi_{30}(S^2)$ (6.1)'}
+      - {name: '\eta_2\varepsilon_3\bar\sigma_{11}', target: {n: 2}, source: {i: 30}, order: 2, basis: true, suspends_to: '0', note: '$\Delta$ is onto $\pi_{30}(S^2)$ (6.1)'}
+      - {name: '\eta_2\mu''_3', target: {n: 2}, source: {i: 30}, order: 4, basis: true, suspends_to: '0', note: '$\Delta$ is onto $\pi_{30}(S^2)$ (6.1)'}
+      - {name: '\nu''\eta_6\bar\mu_7\sigma_{24}', target: {n: 3}, source: {i: 31}, order: 2, basis: true, suspends_to: 'E\nu''\eta_7\bar\mu_8\sigma_{25}', hopf_invariant: '4\bar\zeta_5\sigma_{24}'}
+      - {name: '\nu''\mu_{3,6}', target: {n: 3}, source: {i: 31}, order: 2, basis: true, suspends_to: 'E\nu''\mu_{3,7}', hopf_invariant: '\eta_5\mu_{3,6}'}
+      - {name: '\phi''\nu_{28}', target: {n: 3}, source: {i: 31}, order: 2, basis: true, suspends_to: 'E\phi''\nu_{29}', hopf_invariant: '\phi_5\nu_{28}', note: 'its Hopf invariant is stated up to $4\bar\zeta_5\sigma_{24}$ (p. 91)'}
+      - {name: '\varepsilon_3\bar\kappa_{11}', target: {n: 3}, source: {i: 31}, order: 2, basis: true, suspends_to: '\varepsilon_4\bar\kappa_{12}', hopf_invariant: '\nu_5^2\bar\kappa_{11}'}
+      - {name: '\nu_4(\phi''''''-tE^2\phi'''')', target: {n: 4}, source: {i: 32}, order: 4, basis: true, suspends_to: '\nu_5E\phi''''''', note: 'up to $2\nu_5E\phi''''''$ and $\nu_5\eta_8\bar\mu_9\sigma_{26}$; $t$ is the integer of the element of $\pi_{32}(S^7)$'}
+      - {name: '\nu_4E^2\phi''''', target: {n: 4}, source: {i: 32}, order: 8, basis: true, suspends_to: '0', note: 'up to $2\nu_5E\phi''''''$ and $\nu_5\eta_8\bar\mu_9\sigma_{26}$ (6.5)'}
+      - {name: '\nu_4\sigma''\eta_{14}\bar\mu_{15}', target: {n: 4}, source: {i: 32}, order: 2, basis: true, suspends_to: '0', note: '$\Delta(\sigma_9\eta_{16}\bar\mu_{17})=\nu_4\sigma''\eta_{14}\bar\mu_{15}+E\nu''\eta_7\bar\mu_8\sigma_{25}$ (p. 93)'}
+      - {name: '\nu_4\mu_{3,7}', target: {n: 4}, source: {i: 32}, order: 2, basis: true, suspends_to: '\nu_5\mu_{3,8}'}
+      - {name: '\nu_4\eta_7\bar\mu_8\sigma_{25}', target: {n: 4}, source: {i: 32}, order: 2, basis: true, suspends_to: '\nu_5\eta_8\bar\mu_9\sigma_{26}'}
+      - {name: 'E\nu''\eta_7\bar\mu_8\sigma_{25}', target: {n: 4}, source: {i: 32}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\eta_9\bar\mu_{10}\sigma_{27})$ (p. 93)'}
+      - {name: 'E\nu''\mu_{3,7}', target: {n: 4}, source: {i: 32}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\mu_{3,9})$ (p. 93)'}
+      - {name: 'E\phi''\nu_{29}', target: {n: 4}, source: {i: 32}, order: 2, basis: true, suspends_to: '2\nu_5E\phi''''''', note: '(6.5)'}
+      - {name: '\varepsilon_4\bar\kappa_{12}', target: {n: 4}, source: {i: 32}, order: 2, basis: true, suspends_to: '\varepsilon_5\bar\kappa_{13}'}
+      - {name: '\nu_5E\phi''''''', target: {n: 5}, source: {i: 33}, order: 4, basis: true, suspends_to: '\nu_6E^2\phi''''''', note: '$\Delta(\bar\sigma''_{11})=\pm2\nu_5E\phi''''''$ up to $\nu_5\eta_8\bar\mu_9\sigma_{26}$ (p. 93)'}
+      - {name: '\nu_5\mu_{3,8}', target: {n: 5}, source: {i: 33}, order: 2, basis: true, suspends_to: '8\Delta(\bar\rho_{13})', note: '$\nu_6\mu_{3,9}=8\Delta(\bar\rho_{13})$ (Proposition 2.4 (4), p. 87)'}
+      - {name: '\nu_5\eta_8\bar\mu_9\sigma_{26}', target: {n: 5}, source: {i: 33}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\bar\mu_{11}\sigma_{28})$ (p. 93)'}
+      - {name: '\varepsilon_5\bar\kappa_{13}', target: {n: 5}, source: {i: 33}, order: 2, basis: true, suspends_to: '\varepsilon_6\bar\kappa_{14}'}
+      - {name: '\Delta(\bar\rho_{13})', target: {n: 6}, source: {i: 34}, order: 16, basis: true, suspends_to: '0', hopf_invariant: '2\bar\rho_{11}'}
+      - {name: '\bar\nu_6\bar\kappa_{14}', target: {n: 6}, source: {i: 34}, order: 8, basis: true, suspends_to: '\bar\nu_7\bar\kappa_{15}', hopf_invariant: '\nu_{11}\bar\kappa_{14}', note: '$\Delta(\nu_{13}\bar\kappa_{16})=\pm2\bar\nu_6\bar\kappa_{14}$ (p. 93); its Hopf invariant is stated up to $2\nu_{11}\bar\kappa_{14}$ (p. 91)'}
+      - {name: '\nu_6E^2\phi''''''', target: {n: 6}, source: {i: 34}, order: 2, basis: true, suspends_to: '0', note: 'Proposition 2.3 (3), p. 86'}
+      - {name: '\varepsilon_6\bar\kappa_{14}', target: {n: 6}, source: {i: 34}, order: 2, basis: true, suspends_to: '\varepsilon_7\bar\kappa_{15}'}
+      - {name: '\phi''''''\nu_{32}', target: {n: 7}, source: {i: 35}, order: 2, basis: true, suspends_to: 'E\phi''''''\nu_{33}', hopf_invariant: '\nu_{13}\bar\sigma_{16}'}
+      - {name: '\sigma''\eta_{14}\bar\kappa_{15}', target: {n: 7}, source: {i: 35}, order: 2, basis: true, suspends_to: 'E\sigma''\eta_{15}\bar\kappa_{16}', hopf_invariant: '\varepsilon_{13}\kappa_{21}'}
+      - {name: '\bar\nu_7\bar\kappa_{15}', target: {n: 7}, source: {i: 35}, order: 2, basis: true, suspends_to: '\bar\nu_8\bar\kappa_{16}'}
+      - {name: '\varepsilon_7\bar\kappa_{15}', target: {n: 7}, source: {i: 35}, order: 2, basis: true, suspends_to: '\varepsilon_8\bar\kappa_{16}'}
+      - {name: '\sigma_8E^2\lambda\nu_{33}', target: {n: 8}, source: {i: 36}, order: 2, basis: true, suspends_to: '0', note: '$\sigma_9E^3\lambda=2\sigma_9\nu^*_{16}$ (Part I, Proposition 3.1 (8), p. 55)'}
+      - {name: '\sigma_8^4', target: {n: 8}, source: {i: 36}, order: 2, basis: true, suspends_to: '\sigma_9^4'}
+      - {name: '\sigma_8\eta_{15}\bar\kappa_{16}', target: {n: 8}, source: {i: 36}, order: 2, basis: true, suspends_to: '\sigma_9\eta_{16}\bar\kappa_{17}'}
+      - {name: 'E\phi''''''\nu_{33}', target: {n: 8}, source: {i: 36}, order: 2, basis: true, suspends_to: '\sigma_9\nu^*_{16}\nu_{34}', note: '(6.18)'}
+      - {name: 'E\sigma''\eta_{15}\bar\kappa_{16}', target: {n: 8}, source: {i: 36}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\eta_{17}\bar\kappa_{18})$ (p. 93)'}
+      - {name: '\bar\nu_8\bar\kappa_{16}', target: {n: 8}, source: {i: 36}, order: 2, basis: true, suspends_to: '\bar\nu_9\bar\kappa_{17}'}
+      - {name: '\varepsilon_8\bar\kappa_{16}', target: {n: 8}, source: {i: 36}, order: 2, basis: true, suspends_to: '\varepsilon_9\bar\kappa_{17}'}
+      - {name: '\sigma_9^4', target: {n: 9}, source: {i: 37}, order: 2, basis: true, suspends_to: '\sigma_{10}^4'}
+      - {name: '\sigma_9\eta_{16}\bar\kappa_{17}', target: {n: 9}, source: {i: 37}, order: 2, basis: true, suspends_to: '\bar\nu_{10}\bar\kappa_{18}+\varepsilon_{10}\bar\kappa_{18}', note: '$\Delta(\bar\kappa_{19})=\sigma_9\eta_{16}\bar\kappa_{17}+\varepsilon_9\bar\kappa_{17}+\bar\nu_9\bar\kappa_{17}$ (p. 93)'}
+      - {name: '\sigma_9\nu^*_{16}\nu_{34}', target: {n: 9}, source: {i: 37}, order: 2, basis: true, suspends_to: '\sigma_{10}\nu^*_{17}\nu_{35}'}
+      - {name: '\bar\nu_9\bar\kappa_{17}', target: {n: 9}, source: {i: 37}, order: 2, basis: true, suspends_to: '\bar\nu_{10}\bar\kappa_{18}'}
+      - {name: '\varepsilon_9\bar\kappa_{17}', target: {n: 9}, source: {i: 37}, order: 2, basis: true, suspends_to: '\varepsilon_{10}\bar\kappa_{18}'}
+      - {name: 'F_1^{(1)}', target: {n: 10}, source: {i: 38}, order: 8, basis: true, suspends_to: 'EF_1^{(1)}', hopf_invariant: '\bar\zeta_{19}', note: '$\Delta(\bar\zeta_{21})=\pm2F_1^{(1)}$ up to $\sigma_{10}\nu^*_{17}\nu_{35}$ (6.22); its Hopf invariant is stated up to $2\bar\zeta_{19}$ (p. 89)'}
+      - {name: '\sigma_{10}^4', target: {n: 10}, source: {i: 38}, order: 2, basis: true, suspends_to: '\sigma_{11}^4'}
+      - {name: '\sigma_{10}\nu^*_{17}\nu_{35}', target: {n: 10}, source: {i: 38}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\bar\sigma_{21})$ (6.22)'}
+      - {name: '\bar\nu_{10}\bar\kappa_{18}', target: {n: 10}, source: {i: 38}, order: 2, basis: true, suspends_to: '\bar\nu_{11}\bar\kappa_{19}'}
+      - {name: '\varepsilon_{10}\bar\kappa_{18}', target: {n: 10}, source: {i: 38}, order: 2, basis: true, suspends_to: '\varepsilon_{11}\bar\kappa_{19}'}
+      - {name: 'C_1\omega_{23}', target: {n: 11}, source: {i: 39}, order: 2, basis: true, suspends_to: 'EC_1\omega_{24}', hopf_invariant: '4\nu^*_{21}'}
+      - {name: 'C_1^{(2)}', target: {n: 11}, source: {i: 39}, order: 2, basis: true, suspends_to: 'EC_1^{(2)}', hopf_invariant: '\eta_{21}\bar\mu_{22}'}
+      - {name: 'EF_1^{(1)}', target: {n: 11}, source: {i: 39}, order: 2, basis: true, suspends_to: 'E^2F_1^{(1)}', note: 'equal to $C_1\sigma_{23}\mu_{30}$ (p. 89)'}
+      - {name: '\sigma_{11}^4', target: {n: 11}, source: {i: 39}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\nu^*_{23})$ (p. 93)'}
+      - {name: '\bar\nu_{11}\bar\kappa_{19}', target: {n: 11}, source: {i: 39}, order: 2, basis: true, suspends_to: '\bar\nu_{12}\bar\kappa_{20}'}
+      - {name: '\varepsilon_{11}\bar\kappa_{19}', target: {n: 11}, source: {i: 39}, order: 2, basis: true, suspends_to: '\varepsilon_{12}\bar\kappa_{20}'}
+      - {name: 'A_1^{(2)}', target: {n: 12}, source: {i: 40}, order: 2, basis: true, suspends_to: 'EA_1^{(2)}', hopf_invariant: '\bar\mu_{23}', note: 'its Hopf invariant is stated up to $\eta_{23}\sigma_{24}\mu_{31}$ (p. 89)'}
+      - {name: 'A_1\omega_{24}', target: {n: 12}, source: {i: 40}, order: 2, basis: true, suspends_to: 'EA_1\omega_{25}', hopf_invariant: '\varepsilon^*_{23}'}
+      - {name: 'A_1\sigma_{24}\mu_{31}', target: {n: 12}, source: {i: 40}, order: 2, basis: true, suspends_to: 'EA_1\sigma_{25}\mu_{32}', hopf_invariant: '\eta_{23}\sigma_{24}\mu_{31}'}
+      - {name: 'EC_1^{(2)}', target: {n: 12}, source: {i: 40}, order: 2, basis: true, suspends_to: '0', note: '$\Delta(\bar\mu_{25})=EC_1^{(2)}$ up to $\Delta(\eta_{25}\sigma_{26}\mu_{33})$ (p. 89)'}
+      - {name: 'EC_1\omega_{24}', target: {n: 12}, source: {i: 40}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\varepsilon^*_{25})$ (p. 93)'}
+      - {name: 'E^2F_1^{(1)}', target: {n: 12}, source: {i: 40}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\eta_{25}\sigma_{26}\mu_{33})$ (p. 93)'}
+      - {name: '\bar\nu_{12}\bar\kappa_{20}', target: {n: 12}, source: {i: 40}, order: 2, basis: true, suspends_to: '\varepsilon_{13}\bar\kappa_{21}', note: '$\Delta(\nu_{25}\kappa_{28})=\varepsilon_{12}\bar\kappa_{20}+\bar\nu_{12}\bar\kappa_{20}$ (p. 93)'}
+      - {name: '\varepsilon_{12}\bar\kappa_{20}', target: {n: 12}, source: {i: 40}, order: 2, basis: true, suspends_to: '\varepsilon_{13}\bar\kappa_{21}'}
+      - {name: 'EA_1^{(2)}', target: {n: 13}, source: {i: 41}, order: 2, basis: true, suspends_to: '16\Delta(\rho_{29})', note: 'Proposition 3.2 (7), p. 89'}
+      - {name: 'EA_1\omega_{25}', target: {n: 13}, source: {i: 41}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\omega_{27})$ (p. 93)'}
+      - {name: 'EA_1\sigma_{25}\mu_{32}', target: {n: 13}, source: {i: 41}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\sigma_{27}\mu_{34})$ (p. 93)'}
+      - {name: '\varepsilon_{13}\bar\kappa_{21}', target: {n: 13}, source: {i: 41}, order: 2, basis: true, suspends_to: '\varepsilon_{14}\bar\kappa_{22}'}
+      - {name: '\Delta(\rho_{29})', target: {n: 14}, source: {i: 42}, order: 32, basis: true, suspends_to: '0', hopf_invariant: '2\rho_{27}'}
+      - {name: '\varepsilon_{14}\bar\kappa_{22}', target: {n: 14}, source: {i: 42}, order: 2, basis: true, suspends_to: '\varepsilon_{15}\bar\kappa_{23}'}
+      - {name: '\varepsilon_{15}\bar\kappa_{23}', target: {n: 15}, source: {i: 43}, order: 2, basis: true, suspends_to: '\varepsilon_{16}\bar\kappa_{24}'}
+      - {name: '\varepsilon_{16}\bar\kappa_{24}', target: {n: 16}, source: {i: 44}, order: 2, basis: true, suspends_to: '\varepsilon_{17}\bar\kappa_{25}'}
+      - {name: '\varepsilon_{17}\bar\kappa_{25}', target: {n: 17}, source: {i: 45}, order: 2, basis: true, suspends_to: '\varepsilon_{18}\bar\kappa_{26}'}
+      - {name: 'F_2', target: {n: 18}, source: {i: 46}, order: 8, basis: true, suspends_to: 'EF_2', hopf_invariant: '\zeta_{35}', note: '$2F_2=\Delta(\zeta_{37})$ up to twice it; its Hopf invariant is stated up to $2\zeta_{35}$ (p. 89)'}
+      - {name: '\varepsilon_{18}\bar\kappa_{26}', target: {n: 18}, source: {i: 46}, order: 2, basis: true, suspends_to: '\varepsilon_{19}\bar\kappa_{27}'}
+      - {name: 'C_2^{(1)}', target: {n: 19}, source: {i: 47}, order: 2, basis: true, suspends_to: 'EC_2^{(1)}', hopf_invariant: '\eta_{37}\mu_{38}'}
+      - {name: 'EF_2', target: {n: 19}, source: {i: 47}, order: 2, basis: true, suspends_to: 'E^2F_2', note: 'equal to $C_2\varepsilon_{39}$ up to $\varepsilon_{19}\bar\kappa_{27}$ (p. 89)'}
+      - {name: '\varepsilon_{19}\bar\kappa_{27}', target: {n: 19}, source: {i: 47}, order: 2, basis: true, suspends_to: '\varepsilon_{20}\bar\kappa_{28}'}
+      - {name: 'A_2^{(1)}', target: {n: 20}, source: {i: 48}, order: 2, basis: true, suspends_to: 'EA_2^{(1)}', hopf_invariant: '\mu_{39}', note: 'its Hopf invariant is stated up to $\eta_{39}\varepsilon_{40}$ and $\eta_{39}^2\sigma_{41}$ (p. 89)'}
+      - {name: 'A_2\varepsilon_{40}', target: {n: 20}, source: {i: 48}, order: 2, basis: true, suspends_to: 'EA_2\varepsilon_{41}', hopf_invariant: '\eta_{39}\varepsilon_{40}'}
+      - {name: 'A_2\eta_{40}\sigma_{41}', target: {n: 20}, source: {i: 48}, order: 2, basis: true, suspends_to: 'EA_2\eta_{41}\sigma_{42}', hopf_invariant: '\eta_{39}^2\sigma_{41}'}
+      - {name: 'EC_2^{(1)}', target: {n: 20}, source: {i: 48}, order: 2, basis: true, suspends_to: '0', note: 'up to $\varepsilon_{21}\bar\kappa_{29}$, from $\Delta(\mu_{41})$ (p. 93)'}
+      - {name: 'E^2F_2', target: {n: 20}, source: {i: 48}, order: 2, basis: true, suspends_to: '0', note: 'up to $\varepsilon_{21}\bar\kappa_{29}$, from $\Delta(\eta_{41}\varepsilon_{42})$ (p. 93)'}
+      - {name: '\varepsilon_{20}\bar\kappa_{28}', target: {n: 20}, source: {i: 48}, order: 2, basis: true, suspends_to: '\varepsilon_{21}\bar\kappa_{29}'}
+      - {name: 'EA_2^{(1)}', target: {n: 21}, source: {i: 49}, order: 2, basis: true, suspends_to: '8\Delta(\sigma_{45})', note: 'p. 103'}
+      - {name: 'EA_2\varepsilon_{41}', target: {n: 21}, source: {i: 49}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\varepsilon_{43})$ (p. 93)'}
+      - {name: 'EA_2\eta_{41}\sigma_{42}', target: {n: 21}, source: {i: 49}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\eta_{43}\sigma_{44})$ (p. 93)'}
+      - {name: '\varepsilon_{21}\bar\kappa_{29}', target: {n: 21}, source: {i: 49}, order: 2, basis: true, suspends_to: '\varepsilon_{22}\bar\kappa_{30}'}
+      - {name: '\Delta(\sigma_{45})', target: {n: 22}, source: {i: 50}, order: 16, basis: true, suspends_to: '0', hopf_invariant: '2\sigma_{43}'}
+      - {name: '\varepsilon_{22}\bar\kappa_{30}', target: {n: 22}, source: {i: 50}, order: 2, basis: true, suspends_to: '\varepsilon_{23}\bar\kappa_{31}'}
+      - {name: '\varepsilon_{23}\bar\kappa_{31}', target: {n: 23}, source: {i: 51}, order: 2, basis: true, suspends_to: '\varepsilon_{24}\bar\kappa_{32}'}
+      - {name: '\varepsilon_{24}\bar\kappa_{32}', target: {n: 24}, source: {i: 52}, order: 2, basis: true, suspends_to: '\varepsilon_{25}\bar\kappa_{33}'}
+      - {name: '\varepsilon_{25}\bar\kappa_{33}', target: {n: 25}, source: {i: 53}, order: 2, basis: true, suspends_to: '\varepsilon_{26}\bar\kappa_{34}'}
+      - {name: '\Delta(\nu_{53})', target: {n: 26}, source: {i: 54}, order: 4, basis: true, suspends_to: '0', hopf_invariant: '2\nu_{51}'}
+      - {name: '\varepsilon_{26}\bar\kappa_{34}', target: {n: 26}, source: {i: 54}, order: 2, basis: true, suspends_to: '\varepsilon_{27}\bar\kappa_{35}'}
+      - {name: 'C_3', target: {n: 27}, source: {i: 55}, order: 2, basis: true, suspends_to: 'EC_3', hopf_invariant: '\eta_{53}^2'}
+      - {name: '\varepsilon_{27}\bar\kappa_{35}', target: {n: 27}, source: {i: 55}, order: 2, basis: true, suspends_to: '\varepsilon_{28}\bar\kappa_{36}'}
+      - {name: 'A_3', target: {n: 28}, source: {i: 56}, order: 2, basis: true, suspends_to: 'EA_3', hopf_invariant: '\eta_{55}'}
+      - {name: 'EC_3', target: {n: 28}, source: {i: 56}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\eta_{57})$ (p. 93)'}
+      - {name: '\varepsilon_{28}\bar\kappa_{36}', target: {n: 28}, source: {i: 56}, order: 2, basis: true, suspends_to: '\varepsilon_{29}\bar\kappa_{37}'}
+      - {name: 'EA_3', target: {n: 29}, source: {i: 57}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\iota_{59})$ (p. 93), the Whitehead product $[\iota_{29},\iota_{29}]$ up to sign'}
+      - {name: '\varepsilon_{29}\bar\kappa_{37}', target: {n: 29}, source: {i: 57}, order: 2, basis: true, suspends_to: '\varepsilon_{30}\bar\kappa_{38}'}
+      - {name: '\varepsilon_{30}\bar\kappa_{38}', target: {n: 30}, source: {i: 58}, order: 2, basis: true}
 relations:
   - id: stable_product_eta_times_eta_2
     atlas: classical_stable
