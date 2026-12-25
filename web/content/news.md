@@ -24,7 +24,7 @@ What v1.0.0 will contain, counted on this build:
 
 **Generators.** The pages of the [stable stems](/classical-stable/) 0 to 29 name the generators and say how they multiply. The pages of the spheres $S^2$ to $S^{21}$ name those at the prime 2 up to stem 19, after Toda ([example: $S^3$](/classical-unstable/s/3/#generators)). For 584 unstable groups in the stems 33 to 50 the order of the 2-primary part is now given, exactly or between two bounds, after a preprint by Baer whose proofs were not checked here.
 
-**Our own computations.** Three programs of the atlas, all [public](/tools/), stand behind new tables: [Ext over $\mathbb{C}$](/ext/large/) up to stem + filtration 240, the spectral sequence [modulo $\tau$](/ext/mod-tau/) with all its differentials up to stem 95, and the Adams–Novikov $E_2$ page at [the primes 3 to 23](/ext/odd/). No expert has reviewed these programs; each page says what the tables were compared with. If spectral sequences are new to you, start with [In plain words](/ext/explainer/).
+**Our own computations.** Three programs of the atlas, all [public](/tools/), stand behind new tables: [Ext over $\mathbb{C}$](/ext/large/) up to stem + filtration 267, the spectral sequence [modulo $\tau$](/ext/mod-tau/) with all its differentials up to stem 95, and the Adams–Novikov $E_2$ page at [the primes 3 to 23](/ext/odd/). No expert has reviewed these programs; each page says what the tables were compared with. If spectral sequences are new to you, start with [In plain words](/ext/explainer/).
 
 **Lean.** For stem + filtration up to 30, [Lean](/lean/) has checked the table of Ext, classically, over $\mathbb{C}$ and modulo $\tau$. The group $\pi_5(S^2)\cong\mathbb{Z}/2$ is proved too.
 

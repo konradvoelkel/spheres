@@ -35,7 +35,10 @@ LAST: int = SUMMARY["complete_to_stem"]["classical"]
 KNOWN = 90  # Isaksen-Wang-Xu claim completeness to this stem
 type Bideg = tuple[int, int]  # stem, filtration
 type Trideg = tuple[int, int, int]  # and weight
-FMAX = 80  # no class of a positive stem used here lies above (the highest are at (159, 80) and (160, 79))
+LWX = 261  # stem + filtration to which the data of Lin, Wang and Xu go
+FMAX = (
+    (LAST + 4) // 2
+)  # no class of the stems 1 to LAST + 1 lies above (Adams: Ext vanishes for 0 < n < 2 f - 3)
 ALGNOV = (
     "https://github.com/konradvoelkel/algnov/blob/20a36be/data/algnov-150.csv"
 )
@@ -695,8 +698,8 @@ class Bounds:
         self.bound = {n: e2[n] - S[n] - S[n + 1] for n in range(1, self.N)}
 
     def compare_lwx(self, folder: Path) -> dict[str, Any]:
-        """Against the data of Lin, Wang and Xu in the stems 91 to 127, by ranks in each bidegree. A level 10000 - r
-        is the source of a d_r, undetermined if no value is given."""
+        """Against the data of Lin, Wang and Xu beyond stem 90, by ranks in each bidegree of their range, stem + filtration at most 261. A level
+        10000 - r is the source of a d_r, undetermined if no value is given."""
         listed: dict[Bideg, Counter[int]] = defaultdict(Counter)
         unknown: dict[Bideg, list[int]] = defaultdict(list)
         for x in read_lwx(folder / "S0_AdamsE2_ss.csv"):
@@ -706,7 +709,7 @@ class Bounds:
                     unknown[k].append(10000 - level)
                 else:
                     listed[k][10000 - level] += 1
-        ks = [k for k in self.s if KNOWN < k[0] <= 127]
+        ks = [k for k in self.s if k[0] > KNOWN and sum(k) <= LWX]
         d3 = [
             k
             for k in ks
@@ -715,7 +718,16 @@ class Bounds:
             and not any(r <= 3 for r in unknown[k])
         ]
         return {
-            "d2 differs": [k for k in ks if self.r2[k] != listed[k][2]],
+            "d2 differs": [
+                k
+                for k in ks
+                if not 0
+                <= self.r2[k] - listed[k][2]
+                <= sum(r <= 2 for r in unknown[k])
+            ],
+            "d2 undetermined there, known here": [
+                k for k in ks if self.r2[k] > listed[k][2]
+            ],
             "d3 compared": len(d3),
             "of these nonzero": sum(1 for k in d3 if self.r3[k]),
             "d3 differs": [k for k in d3 if self.r3[k] != listed[k][3]],

@@ -5396,3 +5396,14 @@ Each argument went to a separate reader (Claude) with the statement, the data an
   `toda_2003_theorem_6_3_cell_27_74`. In (6.4.1) the first index is printed 69 and has to be 79.
 - **Our own steps.** The order of the subgroup $A$ (tested on the 246 cells of the 3-primary tables in the stems 20 to 55 with $k\equiv2,3$ mod 4); that $A$ is a direct summand for $k=4r-1$ and $m>\nu$, by the image of J; on $S^3$ by Selick's exponent.
 - **Not entered.** $k=76,77$; the cell $(5,79)$, a dot in the table that Theorem 6.4 does not have.
+
+## Log, 2026-12-25 (Claude, the large Ext table to stem + filtration 267 and the bounds to stem 176)
+
+- **The table** (`data/ext/motivic-c-large.csv.gz`, `large-2.json`; program `cmot`, version `bc1744f507`). At τ = 1 the number of classes agrees with Zenodo 8021736 in all 35,456 bidegrees of its range, the stems 1 to 256 (with stem + filtration at most 267), and with the ranks of Lin, Wang and Xu
+  (Zenodo 7865526) in every bidegree to stem + filtration 261, where their table ends: 23,822 classes.
+- *Not compared:* the classes killed by a power of τ and the weights beyond stem + filtration 132, for which we know no published table. There only inner checks speak: the program checks d² = 0 and exactness as it runs; the maps between the sphere and the cofibre of τ are exact in all 88,540 places,
+  and the products by the $h_i$ commute with each other and with these maps wherever both sides are in range (about 4 million cases).
+- The first 188,721 classes, to stem + filtration 251, are those of an earlier table, with the same weights, torsion and products. Against the published table to 240 only products that were open there are new; no entry changed.
+- **The bounds** (`stem-bounds-2.json`). Blind, with the published $d_3$ only to stem 0, 30, 40, 60, 75 and 80: no $d_3$ to stem 90 is wrong, no bidegree has more differentials than published, and no bound lies below the published $E_\infty$. Against the differentials of Lin, Wang and Xu
+  (Zenodo 14272279), from stem 91 to stem + filtration 261: no contradiction; the one bidegree where a $d_3$ differs, (173,22), is explained in `research/stem-bounds.md` §4. No bound lies below the upper ends of `stem-ranges-lwx-2.json`.
+- *Not covered:* the second reading of the same day was of the 68 bounds to stem 158 from the table to 240. Nobody has read the new ones a second time; the argument is the same.

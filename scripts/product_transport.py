@@ -2,7 +2,7 @@
 
 It is used by `complex_transport.py --products DIR`; DIR has the tables of `cmot_tables` with products by all factors: factors.csv,
 sphere.csv.gz and products-sphere.csv.gz. They are of the resolution of `cmot`, complete to stem + filtration 232, on the
-same classes as `data/ext/motivic-c-large.csv.gz`, which now ends at 240. Nothing is concluded from a degree beyond 231.
+same classes as `data/ext/motivic-c-large.csv.gz`, which now ends at 267. Nothing is concluded from a degree beyond 231.
 
 Let a be a permanent cycle, so d_r(a x) = a d_r(x) on E_r for each x that survives to E_r.
 
