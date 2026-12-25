@@ -100,3 +100,37 @@ nodes:
     state: computed
     origin: atlas
     notes: [odd-primes-tables, odd-primes-bounds]
+  - label: inp:machine-tables
+    kind: input
+    title: Six stems in published tables
+    state: cited
+    origin: literature
+    sources:
+      - [LinWangXu2024Dataset, 'S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stems 84, 91, 92, 97, 109, 110']
+      - [LinWangXu2024Machine, '§§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)']
+      - [IsaksenWangXu2023, 'Lemma 5.65 and its proof (v3, pp. 49–50)']
+      - [IsaksenWangXu2022AlgebraicNovikovData, 'algNovikov-E2.csv, line 4748']
+  - label: inp:odd-parts
+    kind: input
+    title: The odd torsion of four stems
+    state: cited
+    origin: literature
+    sources:
+      - [IsaksenWangXu2020PNAS, 'Theorem 2.1 and Table 1, row 84 (v1, p. 5)']
+      - [Ravenel2003, Tables A3.4 and A3.5; Theorems 1.1.13 and 1.1.14 (p. 5)]
+  - label: com:stems-from-tables
+    kind: theorem
+    title: Six stable stems read from published tables
+    state: complete
+    origin: atlas
+    atlas: [classical_stable_pi_84_lwx, classical_stable_pi_91_lwx, classical_stable_pi_92_lwx, 
+          classical_stable_pi_97_lwx, classical_stable_pi_109_two_primary_lwx, 
+          classical_stable_pi_110_two_primary_lwx]
+    uses: [com:ext, inp:machine-tables, inp:odd-parts]
+  - label: com:toda-65
+    kind: theorem
+    title: A group of the 9-sphere at the prime 3
+    state: sketch
+    origin: atlas
+    atlas: [toda_pi_65_s_9_three_primary]
+    gap: that the image of the double suspension is no larger is read from the lists of Toda, not derived

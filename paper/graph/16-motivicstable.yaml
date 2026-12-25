@@ -374,14 +374,6 @@ nodes:
     origin: literature
     atlas: [dugger_isaksen_r_motivic_mw_stems_0_3]
     text: atlas
-  - label: at:dugger-isaksen-r-motivic-negative-stems
-    kind: theorem
-    title: Negative topological stems of Milnor–Witt stems 1 to 3 over $\mathbb{R}$, 2-completed
-    state: missing
-    origin: atlas
-    atlas: [dugger_isaksen_r_motivic_negative_stems]
-    gap: our own argument stands in the entry of the atlas; it has not been written out here
-    text: atlas
   - label: at:ormsby-ostvaer-finite-field-first-stem
     kind: theorem
     title: The first Milnor–Witt stem over a finite field
@@ -572,14 +564,6 @@ nodes:
     origin: literature
     atlas: [belmont_isaksen_c_motivic_pi_15_5]
     text: atlas
-  - label: at:motivic-stable-pi-15-8-r
-    kind: theorem
-    title: $\pi_{15,8}$ over $\mathbb{R}$, 2-completed
-    state: missing
-    origin: atlas
-    atlas: [motivic_stable_pi_15_8_r]
-    gap: our own argument stands in the entry of the atlas; it has not been written out here
-    text: atlas
   - label: at:wo-pi-19-0-fq-1mod4
     kind: theorem
     title: The stem $\pi_{19,0}$ over $\mathbb{F}_q$, $q\equiv1\bmod4$, $2$-completed
@@ -594,3 +578,17 @@ nodes:
     origin: literature
     atlas: [wo_pi_20_0_fq_1mod4]
     text: atlas
+  - label: inp:di-negative
+    kind: input
+    title: The first Milnor–Witt stems over the reals in negative degrees
+    state: cited
+    origin: literature
+    sources:
+      - [DuggerIsaksen2017MW, 'Table 7 (v1, p. 23), Proposition 7.1 (p. 16), §8.7 (p. 21)']
+  - label: mst:negative
+    kind: theorem
+    title: Negative stems over the reals
+    state: complete
+    origin: atlas
+    atlas: [dugger_isaksen_r_motivic_negative_stems]
+    uses: [inp:di-negative]

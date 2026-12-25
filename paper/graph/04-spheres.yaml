@@ -85,28 +85,29 @@ nodes:
     title: The Whitehead square
     state: complete
     origin: literature
-    uses: [conv:hopf-invariant, inp:hopf-hom]
+    uses: [conv:whitehead, conv:hopf-invariant, inp:hopf-hom]
   - label: sph:edge
     kind: theorem
     title: The edge of the stable range
     state: complete
     origin: literature
     atlas: [freudenthal_edge]
-    uses: [inp:hopf-hom, sph:degree, sph:freudenthal, sph:james-cell, sph:whitehead-hopf]
+    uses: [conv:whitehead, inp:hopf-hom, sph:degree, sph:freudenthal, sph:james-cell, sph:whitehead-hopf]
     lean: [freudenthal_edge]
   - label: sph:hopf-one
     kind: lemma
     title: The Hopf maps have Hopf invariant one
     state: complete
     origin: literature
-    uses: [inp:thom, sph:hopf-bundle]
+    uses: [conv:hopf-invariant, inp:thom, sph:hopf-bundle]
   - label: sph:even
     kind: theorem
     title: One step below the edge
     state: complete
     origin: literature
     atlas: [freudenthal_even_sphere_2n_surjective]
-    uses: [sph:circle, sph:hopf-iso, sph:degree, sph:james-cell, sph:whitehead-hopf, sph:edge, sph:hopf-one]
+    uses: [inp:hopf-hom, sph:circle, sph:hopf-iso, sph:degree, sph:james-cell, sph:whitehead-hopf, sph:edge, 
+          sph:hopf-one]
     lean: [freudenthal_even_sphere_2n_surjective]
   - label: sph:hopf-splitting
     kind: theorem

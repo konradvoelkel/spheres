@@ -241,3 +241,10 @@ nodes:
     origin: literature
     atlas: [heller_ormsby_p_complete_inj_7]
     text: atlas
+  - label: real:pi-15-8
+    kind: corollary
+    title: The stem of degree 15 and weight 8 over the reals
+    state: complete
+    origin: atlas
+    atlas: [motivic_stable_pi_15_8_r]
+    uses: [c2s:pi-15-8, at:bgi-iso]

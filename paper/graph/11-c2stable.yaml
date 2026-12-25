@@ -25,14 +25,15 @@ nodes:
     origin: literature
     atlas: [fixed_points_split]
     text: atlas
-  - label: at:fixed-points-split-2w
+  - label: c2s:split
     kind: theorem
-    title: Geometric fixed points split at $s=2w$ for $w\leq30$
-    state: missing
+    title: Sections of the fixed point map on the diagonal
+    state: sketch
     origin: atlas
     atlas: [fixed_points_split_2w]
-    gap: our own argument stands in the entry of the atlas; it has not been written out here
-    text: atlas
+    gap: the products in the stems up to 60 and the two computations in Ext that the argument uses are not 
+      isolated and located
+    uses: [c2s:onto]
   - label: c2s:rational
     kind: theorem
     title: Rational equivariant stems
@@ -71,35 +72,27 @@ nodes:
     origin: literature
     atlas: [araki_iriye_wide_stems]
     text: atlas
-  - label: at:c2-stable-pi-15-8
+  - label: inp:c2-separation
+    kind: input
+    title: Stunted projective spectra and three orders
+    state: cited
+    origin: literature
+    sources:
+      - [Crabb1980, Proposition (4.6) (p. 28)]
+      - [Mahowald1967Metastable, 'Table 4.1, column n ≡ 4 mod 16, rows k = 15, 16, 17 (p. 7)']
+      - [GuillouIsaksen2024, 'Figure 14.5, coweights 3, 4 and 5 (v1, pp. 95–97)']
+  - label: c2s:weight-12
     kind: theorem
-    title: The $C_2$-equivariant stem $\pi^{C_2}_{15,8}$
-    state: missing
+    title: Three stems of weight 12
+    state: complete
+    origin: atlas
+    atlas: [c2_stable_pi_15_12, c2_stable_pi_16_12, c2_stable_pi_17_12]
+    uses: [at:toda-stable-stems, inp:c2-separation]
+  - label: c2s:pi-15-8
+    kind: theorem
+    title: The equivariant stem of degree 15 and weight 8
+    state: sketch
     origin: atlas
     atlas: [c2_stable_pi_15_8]
-    gap: our own argument stands in the entry of the atlas; it has not been written out here
-    text: atlas
-  - label: at:c2-stable-pi-15-12
-    kind: theorem
-    title: The $C_2$-equivariant stem $\pi^{C_2}_{15,12}$
-    state: missing
-    origin: atlas
-    atlas: [c2_stable_pi_15_12]
-    gap: our own argument stands in the entry of the atlas; it has not been written out here
-    text: atlas
-  - label: at:c2-stable-pi-16-12
-    kind: theorem
-    title: The $C_2$-equivariant stem $\pi^{C_2}_{16,12}$
-    state: missing
-    origin: atlas
-    atlas: [c2_stable_pi_16_12]
-    gap: our own argument stands in the entry of the atlas; it has not been written out here
-    text: atlas
-  - label: at:c2-stable-pi-17-12
-    kind: theorem
-    title: The $C_2$-equivariant stem $\pi^{C_2}_{17,12}$
-    state: missing
-    origin: atlas
-    atlas: [c2_stable_pi_17_12]
-    gap: our own argument stands in the entry of the atlas; it has not been written out here
-    text: atlas
+    gap: the operations on equivariant real K-theory and the extensions read from the charts are not isolated 
+      and located
