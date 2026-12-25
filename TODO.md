@@ -216,8 +216,14 @@ the atlas, not an item here.
   2026-12-07.
 - [ ] New literature: until the weekly stage of the leads pipeline runs, go through the daily leads by hand (read up to
   2026-12-25) and hand what is relevant to the literature campaign. To read next: 2612.32689 (Hurewicz image of $ko_{C_2}$).
-- [ ] Baer 2026 (arXiv 2609.23984; SPEC §2.3.2), what is left: the 127 groups for $n\geq36$, which need a larger window (`n_max` is 35); the groups behind the orders, where a source gives them
+- [ ] Baer 2026 (arXiv 2609.23984; SPEC §2.3.2), what is left: the 127 groups for $n\geq36$ (the window reaches them since 2026-12-25; 83 of them have a value from Thomeier, with the same order); the groups behind the orders, where a source gives them
   (first the joint work with Balderrama, Belmont and Isaksen that the paper announces for the metastable groups).
+- [ ] The grid of the unstable classical atlas to $S^{90}$ opens slowly (2026-12-25, measured here: 2.2 s instead of 0.9 s, with the processor slowed four times about 9 s instead of 4 s; the layout of about 8,000 cells, `measure` in
+  `web/assets/gridmap.js`): draw only the part up to $S^{35}$ and stem 73 at first, or accept it.
+- [ ] Near-stable groups after Thomeier (`thomeier_near_stable_orders_38_87`), what is left: the groups behind the 66 orders. His Satz 1.7 (c) gives them on three spheres of each
+  stem $r\equiv6$ mod 8 where $[\iota_{r+1},\iota_{r+1}]$ is not divisible by 2; a source for that condition has to be read.
+- [ ] Toda 2003 at 3, what is left: the extensions behind the 61 orders in `toda_2003_3_primary_orders_58_78`; the stems 76 and 77 (his Proposition 6.3 leaves two cases); the cell $(5,79)$, where table 6.5
+  and Theorem 6.4 differ.
 - [ ] $C_2$-unstable atlas, beyond the equivariant degree (in since 2026-12-08): low stems. An arXiv search
   (2026-12-08) found no further unstable values; tom Dieck II.4 gives none for $p-q\leq1$.
 - [ ] Explicit rational stems over Spec ℤ (proposal C-25): DFJK Cor. 6.2 with Borel 1974 and Soulé 1979 gives

@@ -37,7 +37,7 @@ atlases:
     path: classical-unstable
     description: Homotopy groups $\pi_i(S^n)$ of spheres.
     bases: [integral, two_primary]
-    display: {n_max: 35, k_min: -1, k_max: 73}
+    display: {n_max: 90, k_min: -1, k_max: 89}
   - id: classical_stable
     label: Classical, stable
     kind: classical_stable
@@ -4168,7 +4168,7 @@ references:
     pages: 225–250
     doi: '10.1007/bf01360248'
     read: >-
-      Read: pp. 225–227 (Introduction, § 1 up to Satz 1.4).
+      Read: pp. 225–228 (Introduction, § 1 up to Satz 1.8).
   - id: BarrattMahowaldTangora1970
     type: article
     authors: [M. G. Barratt, M. E. Mahowald, M. C. Tangora]
@@ -20890,6 +20890,379 @@ tables:
       - {target: {n: 33}, source: {i: 66}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
       - {target: {n: 34}, source: {i: 67}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}_{2}', plain: (Z/2)^5 + Z_2}}
       - {target: {n: 35}, source: {i: 68}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
+  - id: thomeier_near_stable_stems_34_89
+    atlas: classical_unstable
+    title: The last unstable groups in the stems 34 to 89 (Thomeier)
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{n+r}(S^n)$ for $34\le r\le89$ and $r-5\le n\le r+1$, the last spheres before the stable range, where Thomeier gives the group from the stable stem $\pi^s_r$: it is $\pi^s_r$ or $\pi^s_r$ with a small summand that depends only on $n-r$ and on $r$ mod 8. Where he gives only the order (stems $r\equiv3,6,7$ mod 8, some spheres), see `thomeier_near_stable_orders_38_87`. Left out are the stems 85 and 86, whose stable groups are not known, and what Theorem 1.1 excludes in the stem 64 ($k=8$ a power of 2).
+    sketch: >-
+      With $G_r=\pi^s_r$ and $G^{q}_r=\pi_{2r+q+2}(S^{r+q+2})$, $q=-1,\dots,-7$, Theorems 1.1 to 1.6 and 1.8 list $G^q_r$ for $r=8k,\dots,8k+7$; for example $G^{-2}_{8k+2}\cong G_{8k+2}\oplus\mathbb{Z}/4$. The atlas puts the known stable stems in for $G_r$ and writes the sum by prime powers.
+    techniques: []
+    citations:
+      - {ref: Thomeier1966, locator: 'Satz 1.1–1.6 and 1.8 (pp. 227–228)', role: original, note: 'the groups in terms of the stable stem; k ≥ 1, in Satz 1.1 for q ≤ −4 only if k is not a power of 2, in Satz 1.3 for q = −6 only if k ≥ 2'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1 (v1, pp. 3–5)', note: 'the stable groups, as in the table `iwx_stable_stems_20_90`; the stems 51, 60, 61, 62, 70, 71, 82, 83, 84 and 87 as in their own entries'}
+      - {ref: Baer2026, locator: 'Tables 4 and 5 (v1, pp. 16–17)', note: 'orders of the 2-primary parts to stem 50, by another method: they agree'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        The eight theorems were read on the page images; their proofs were not checked. The sums were formed by a script. The same script reproduces 141 groups and orders of the atlas in the stems 8 to 33. In the stems 34 to 50 the 2-primary orders agree with Baer's tables wherever both have one (with the companion table 105 cells, 83 of them for $n\ge36$; read there in the text layer).
+    added: '2026-12-25'
+    cells:
+      - {target: {n: 30}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/4 + Z/8'}}
+      - {target: {n: 31}, source: {i: 65}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/4 + Z/8'}}
+      - {target: {n: 32}, source: {i: 66}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/4 + (Z/8)^2 + Z/3'}}
+      - {target: {n: 33}, source: {i: 67}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/4 + Z/8'}}
+      - {target: {n: 34}, source: {i: 68}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/4)^{2}', plain: '(Z/2)^3 + (Z/4)^2'}}
+      - {target: {n: 35}, source: {i: 69}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4', plain: '(Z/2)^4 + Z/4'}}
+      - {target: {n: 34}, source: {i: 69}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/27\oplus\mathbb{Z}/7\oplus\mathbb{Z}/19', plain: '(Z/2)^2 + Z/8 + Z/27 + Z/7 + Z/19'}}
+      - {target: {n: 35}, source: {i: 70}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/27\oplus\mathbb{Z}/7\oplus\mathbb{Z}/19', plain: '(Z/2)^2 + Z/8 + Z/27 + Z/7 + Z/19'}}
+      - {target: {n: 36}, source: {i: 71}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/27\oplus\mathbb{Z}/7\oplus\mathbb{Z}/19', plain: 'Z + (Z/2)^2 + Z/8 + Z/27 + Z/7 + Z/19'}}
+      - {target: {n: 31}, source: {i: 67}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/3', plain: 'Z/2 + Z/3'}}
+      - {target: {n: 32}, source: {i: 68}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/3', plain: 'Z/2 + Z/3'}}
+      - {target: {n: 33}, source: {i: 69}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/3', plain: 'Z/2 + Z/3'}}
+      - {target: {n: 34}, source: {i: 70}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/3)^{2}', plain: 'Z/2 + Z/4 + (Z/3)^2'}}
+      - {target: {n: 35}, source: {i: 71}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/3', plain: '(Z/2)^2 + Z/3'}}
+      - {target: {n: 36}, source: {i: 72}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/3'}}
+      - {target: {n: 37}, source: {i: 73}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/3', plain: '(Z/2)^2 + Z/3'}}
+      - {target: {n: 33}, source: {i: 70}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/3'}}
+      - {target: {n: 34}, source: {i: 71}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/3'}}
+      - {target: {n: 35}, source: {i: 72}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/3', plain: '(Z/2)^4 + Z/3'}}
+      - {target: {n: 36}, source: {i: 73}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/3', plain: '(Z/2)^4 + Z/3'}}
+      - {target: {n: 37}, source: {i: 74}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/3'}}
+      - {target: {n: 38}, source: {i: 75}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/3', plain: 'Z + (Z/2)^2 + Z/3'}}
+      - {target: {n: 38}, source: {i: 77}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11', plain: '(Z/2)^5 + Z/16 + (Z/3)^2 + Z/25 + Z/11'}}
+      - {target: {n: 39}, source: {i: 78}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11', plain: '(Z/2)^5 + Z/16 + (Z/3)^2 + Z/25 + Z/11'}}
+      - {target: {n: 40}, source: {i: 79}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11', plain: 'Z + (Z/2)^5 + Z/16 + (Z/3)^2 + Z/25 + Z/11'}}
+      - {target: {n: 36}, source: {i: 76}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3', plain: '(Z/2)^5 + Z/4 + Z/3'}}
+      - {target: {n: 37}, source: {i: 77}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3', plain: '(Z/2)^5 + Z/4 + Z/3'}}
+      - {target: {n: 38}, source: {i: 78}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^5 + (Z/4)^2 + (Z/3)^2'}}
+      - {target: {n: 39}, source: {i: 79}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3', plain: '(Z/2)^6 + Z/4 + Z/3'}}
+      - {target: {n: 40}, source: {i: 80}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3', plain: '(Z/2)^7 + Z/4 + Z/3'}}
+      - {target: {n: 41}, source: {i: 81}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3', plain: '(Z/2)^6 + Z/4 + Z/3'}}
+      - {target: {n: 36}, source: {i: 77}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 37}, source: {i: 78}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 38}, source: {i: 79}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 39}, source: {i: 80}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 40}, source: {i: 81}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {target: {n: 41}, source: {i: 82}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 42}, source: {i: 83}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{5}', plain: 'Z + (Z/2)^5'}}
+      - {target: {n: 38}, source: {i: 80}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3', plain: '(Z/2)^2 + (Z/8)^2 + Z/3'}}
+      - {target: {n: 39}, source: {i: 81}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3', plain: '(Z/2)^2 + (Z/8)^2 + Z/3'}}
+      - {target: {n: 40}, source: {i: 82}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/8)^{3}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^2 + (Z/8)^3 + (Z/3)^2'}}
+      - {target: {n: 41}, source: {i: 83}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3', plain: '(Z/2)^2 + (Z/8)^2 + Z/3'}}
+      - {target: {n: 42}, source: {i: 84}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^2 + Z/4 + Z/8 + Z/3'}}
+      - {target: {n: 43}, source: {i: 85}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/8 + Z/3'}}
+      - {target: {n: 42}, source: {i: 85}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/23', plain: 'Z/8 + Z/3 + Z/23'}}
+      - {target: {n: 43}, source: {i: 86}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/23', plain: 'Z/8 + Z/3 + Z/23'}}
+      - {target: {n: 44}, source: {i: 87}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/23', plain: 'Z + Z/8 + Z/3 + Z/23'}}
+      - {target: {n: 39}, source: {i: 83}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 40}, source: {i: 84}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 41}, source: {i: 85}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 42}, source: {i: 86}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: 'Z/4 + Z/8 + Z/3'}}
+      - {target: {n: 43}, source: {i: 87}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: 'Z/2 + Z/8'}}
+      - {target: {n: 44}, source: {i: 88}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 45}, source: {i: 89}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: 'Z/2 + Z/8'}}
+      - {target: {n: 41}, source: {i: 86}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/16\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5', plain: '(Z/2)^4 + Z/16 + Z/9 + Z/5'}}
+      - {target: {n: 42}, source: {i: 87}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/16\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5', plain: '(Z/2)^4 + Z/16 + Z/9 + Z/5'}}
+      - {target: {n: 43}, source: {i: 88}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/16\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5', plain: '(Z/2)^5 + Z/16 + Z/9 + Z/5'}}
+      - {target: {n: 44}, source: {i: 89}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/16\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5', plain: '(Z/2)^5 + Z/16 + Z/9 + Z/5'}}
+      - {target: {n: 45}, source: {i: 90}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/16\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5', plain: '(Z/2)^4 + Z/16 + Z/9 + Z/5'}}
+      - {target: {n: 46}, source: {i: 91}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/16\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5', plain: 'Z + (Z/2)^3 + Z/16 + Z/9 + Z/5'}}
+      - {target: {n: 46}, source: {i: 93}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13', plain: '(Z/2)^3 + Z/4 + Z/32 + Z/3 + Z/9 + Z/5 + Z/7 + Z/13'}}
+      - {target: {n: 47}, source: {i: 94}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13', plain: '(Z/2)^3 + Z/4 + Z/32 + Z/3 + Z/9 + Z/5 + Z/7 + Z/13'}}
+      - {target: {n: 48}, source: {i: 95}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13', plain: 'Z + (Z/2)^3 + Z/4 + Z/32 + Z/3 + Z/9 + Z/5 + Z/7 + Z/13'}}
+      - {target: {n: 44}, source: {i: 92}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4', plain: '(Z/2)^4 + Z/4'}}
+      - {target: {n: 45}, source: {i: 93}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4', plain: '(Z/2)^4 + Z/4'}}
+      - {target: {n: 46}, source: {i: 94}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/3', plain: '(Z/2)^4 + (Z/4)^2 + Z/3'}}
+      - {target: {n: 47}, source: {i: 95}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: '(Z/2)^5 + Z/4'}}
+      - {target: {n: 48}, source: {i: 96}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4', plain: '(Z/2)^6 + Z/4'}}
+      - {target: {n: 49}, source: {i: 97}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: '(Z/2)^5 + Z/4'}}
+      - {target: {n: 44}, source: {i: 93}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/3', plain: '(Z/2)^2 + Z/3'}}
+      - {target: {n: 45}, source: {i: 94}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/3', plain: '(Z/2)^2 + Z/3'}}
+      - {target: {n: 46}, source: {i: 95}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/3', plain: '(Z/2)^2 + Z/3'}}
+      - {target: {n: 47}, source: {i: 96}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/3'}}
+      - {target: {n: 48}, source: {i: 97}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/3', plain: '(Z/2)^4 + Z/3'}}
+      - {target: {n: 49}, source: {i: 98}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/3'}}
+      - {target: {n: 50}, source: {i: 99}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/3', plain: 'Z + (Z/2)^2 + Z/3'}}
+      - {target: {n: 46}, source: {i: 96}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/8 + Z/3'}}
+      - {target: {n: 47}, source: {i: 97}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/8 + Z/3'}}
+      - {target: {n: 48}, source: {i: 98}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^3 + (Z/8)^2 + (Z/3)^2'}}
+      - {target: {n: 49}, source: {i: 99}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/8 + Z/3'}}
+      - {target: {n: 50}, source: {i: 100}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/4 + Z/3'}}
+      - {target: {n: 51}, source: {i: 101}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/3', plain: '(Z/2)^4 + Z/3'}}
+      - {target: {n: 50}, source: {i: 101}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3', plain: 'Z/2 + (Z/8)^2 + Z/3'}}
+      - {target: {n: 51}, source: {i: 102}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3', plain: 'Z/2 + (Z/8)^2 + Z/3'}}
+      - {target: {n: 52}, source: {i: 103}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3', plain: 'Z + Z/2 + (Z/8)^2 + Z/3'}}
+      - {target: {n: 47}, source: {i: 99}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/3'}}
+      - {target: {n: 48}, source: {i: 100}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/3'}}
+      - {target: {n: 49}, source: {i: 101}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/3'}}
+      - {target: {n: 50}, source: {i: 102}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^3 + Z/4 + (Z/3)^2'}}
+      - {target: {n: 51}, source: {i: 103}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/3', plain: '(Z/2)^4 + Z/3'}}
+      - {target: {n: 52}, source: {i: 104}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/3', plain: '(Z/2)^5 + Z/3'}}
+      - {target: {n: 53}, source: {i: 105}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/3', plain: '(Z/2)^4 + Z/3'}}
+      - {target: {n: 49}, source: {i: 102}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 50}, source: {i: 103}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 51}, source: {i: 104}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 52}, source: {i: 105}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 53}, source: {i: 106}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 54}, source: {i: 107}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{4}', plain: 'Z + (Z/2)^4'}}
+      - {target: {n: 54}, source: {i: 109}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5\oplus\mathbb{Z}/29', plain: 'Z/16 + (Z/3)^2 + Z/5 + Z/29'}}
+      - {target: {n: 55}, source: {i: 110}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5\oplus\mathbb{Z}/29', plain: 'Z/16 + (Z/3)^2 + Z/5 + Z/29'}}
+      - {target: {n: 56}, source: {i: 111}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5\oplus\mathbb{Z}/29', plain: 'Z + Z/16 + (Z/3)^2 + Z/5 + Z/29'}}
+      - {target: {n: 52}, source: {i: 108}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 53}, source: {i: 109}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 54}, source: {i: 110}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3', plain: 'Z/2 + Z/4 + Z/3'}}
+      - {target: {n: 55}, source: {i: 111}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 56}, source: {i: 112}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 57}, source: {i: 113}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 52}, source: {i: 109}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 53}, source: {i: 110}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 54}, source: {i: 111}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 55}, source: {i: 112}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 56}, source: {i: 113}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 57}, source: {i: 114}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 58}, source: {i: 115}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{3}', plain: 'Z + (Z/2)^3'}}
+      - {target: {n: 54}, source: {i: 112}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 55}, source: {i: 113}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 56}, source: {i: 114}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3', plain: '(Z/2)^2 + (Z/8)^2 + Z/3'}}
+      - {target: {n: 57}, source: {i: 115}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 58}, source: {i: 116}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
+      - {target: {n: 59}, source: {i: 117}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 58}, source: {i: 117}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7\oplus\mathbb{Z}/11\oplus\mathbb{Z}/31', plain: '(Z/2)^2 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31'}}
+      - {target: {n: 59}, source: {i: 118}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7\oplus\mathbb{Z}/11\oplus\mathbb{Z}/31', plain: '(Z/2)^2 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31'}}
+      - {target: {n: 60}, source: {i: 119}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7\oplus\mathbb{Z}/11\oplus\mathbb{Z}/31', plain: 'Z + (Z/2)^2 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31'}}
+      - {target: {n: 55}, source: {i: 115}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 56}, source: {i: 116}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 57}, source: {i: 117}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 58}, source: {i: 118}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/3', plain: '(Z/4)^2 + Z/3'}}
+      - {target: {n: 59}, source: {i: 119}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: 'Z/2 + Z/4'}}
+      - {target: {n: 60}, source: {i: 120}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
+      - {target: {n: 61}, source: {i: 121}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: 'Z/2 + Z/4'}}
+      - {target: {n: 57}, source: {i: 118}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 58}, source: {i: 119}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 59}, source: {i: 120}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 60}, source: {i: 121}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 61}, source: {i: 122}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 62}, source: {i: 123}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 62}, source: {i: 125}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/128\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/17', plain: '(Z/2)^2 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17'}}
+      - {target: {n: 63}, source: {i: 126}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/128\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/17', plain: '(Z/2)^2 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17'}}
+      - {target: {n: 64}, source: {i: 127}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/128\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/17', plain: 'Z + (Z/2)^2 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17'}}
+      - {target: {n: 63}, source: {i: 127}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}}
+      - {target: {n: 64}, source: {i: 128}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4', plain: '(Z/2)^8 + Z/4'}}
+      - {target: {n: 65}, source: {i: 129}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}}
+      - {target: {n: 60}, source: {i: 125}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3', plain: '(Z/2)^9 + Z/4 + Z/3'}}
+      - {target: {n: 61}, source: {i: 126}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3', plain: '(Z/2)^9 + Z/4 + Z/3'}}
+      - {target: {n: 62}, source: {i: 127}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3', plain: '(Z/2)^9 + Z/4 + Z/3'}}
+      - {target: {n: 63}, source: {i: 128}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3', plain: '(Z/2)^10 + Z/4 + Z/3'}}
+      - {target: {n: 64}, source: {i: 129}, value: {latex: '(\mathbb{Z}/2)^{11}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3', plain: '(Z/2)^11 + Z/4 + Z/3'}}
+      - {target: {n: 65}, source: {i: 130}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3', plain: '(Z/2)^10 + Z/4 + Z/3'}}
+      - {target: {n: 66}, source: {i: 131}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3', plain: 'Z + (Z/2)^9 + Z/4 + Z/3'}}
+      - {target: {n: 62}, source: {i: 128}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^6 + (Z/8)^2'}}
+      - {target: {n: 63}, source: {i: 129}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^6 + (Z/8)^2'}}
+      - {target: {n: 64}, source: {i: 130}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/8)^{3}\oplus\mathbb{Z}/3', plain: '(Z/2)^6 + (Z/8)^3 + Z/3'}}
+      - {target: {n: 65}, source: {i: 131}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^6 + (Z/8)^2'}}
+      - {target: {n: 66}, source: {i: 132}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/4 + Z/8'}}
+      - {target: {n: 67}, source: {i: 133}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/8', plain: '(Z/2)^7 + Z/8'}}
+      - {target: {n: 66}, source: {i: 133}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/4 + Z/8 + Z/3'}}
+      - {target: {n: 67}, source: {i: 134}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/4 + Z/8 + Z/3'}}
+      - {target: {n: 68}, source: {i: 135}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: 'Z + (Z/2)^3 + Z/4 + Z/8 + Z/3'}}
+      - {target: {n: 63}, source: {i: 131}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/3'}}
+      - {target: {n: 64}, source: {i: 132}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/3'}}
+      - {target: {n: 65}, source: {i: 133}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/3'}}
+      - {target: {n: 66}, source: {i: 134}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^3 + Z/4 + (Z/3)^2'}}
+      - {target: {n: 67}, source: {i: 135}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/3', plain: '(Z/2)^4 + Z/3'}}
+      - {target: {n: 68}, source: {i: 136}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/3', plain: '(Z/2)^5 + Z/3'}}
+      - {target: {n: 69}, source: {i: 137}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/3', plain: '(Z/2)^4 + Z/3'}}
+      - {target: {n: 65}, source: {i: 134}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 66}, source: {i: 135}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 67}, source: {i: 136}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 68}, source: {i: 137}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 69}, source: {i: 138}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 70}, source: {i: 139}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{4}', plain: 'Z + (Z/2)^4'}}
+      - {target: {n: 70}, source: {i: 141}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/27\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19\oplus\mathbb{Z}/37', plain: '(Z/2)^5 + Z/4 + Z/8 + Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37'}}
+      - {target: {n: 71}, source: {i: 142}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/27\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19\oplus\mathbb{Z}/37', plain: '(Z/2)^5 + Z/4 + Z/8 + Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37'}}
+      - {target: {n: 72}, source: {i: 143}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/27\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19\oplus\mathbb{Z}/37', plain: 'Z + (Z/2)^5 + Z/4 + Z/8 + Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37'}}
+      - {target: {n: 68}, source: {i: 140}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/3', plain: '(Z/2)^8 + Z/3'}}
+      - {target: {n: 69}, source: {i: 141}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/3', plain: '(Z/2)^8 + Z/3'}}
+      - {target: {n: 70}, source: {i: 142}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^8 + Z/4 + (Z/3)^2'}}
+      - {target: {n: 71}, source: {i: 143}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/3', plain: '(Z/2)^9 + Z/3'}}
+      - {target: {n: 72}, source: {i: 144}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/3', plain: '(Z/2)^10 + Z/3'}}
+      - {target: {n: 73}, source: {i: 145}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/3', plain: '(Z/2)^9 + Z/3'}}
+      - {target: {n: 68}, source: {i: 141}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {target: {n: 69}, source: {i: 142}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {target: {n: 70}, source: {i: 143}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {target: {n: 71}, source: {i: 144}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8'}}
+      - {target: {n: 72}, source: {i: 145}, value: {latex: '(\mathbb{Z}/2)^{9}', plain: '(Z/2)^9'}}
+      - {target: {n: 73}, source: {i: 146}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8'}}
+      - {target: {n: 74}, source: {i: 147}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{7}', plain: 'Z + (Z/2)^7'}}
+      - {target: {n: 70}, source: {i: 144}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/4)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: 'Z/2 + (Z/4)^3 + Z/8 + Z/3'}}
+      - {target: {n: 71}, source: {i: 145}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/4)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: 'Z/2 + (Z/4)^3 + Z/8 + Z/3'}}
+      - {target: {n: 72}, source: {i: 146}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/4)^{3}\oplus(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/3)^{2}', plain: 'Z/2 + (Z/4)^3 + (Z/8)^2 + (Z/3)^2'}}
+      - {target: {n: 73}, source: {i: 147}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/4)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: 'Z/2 + (Z/4)^3 + Z/8 + Z/3'}}
+      - {target: {n: 74}, source: {i: 148}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/4)^{4}\oplus\mathbb{Z}/3', plain: 'Z/2 + (Z/4)^4 + Z/3'}}
+      - {target: {n: 75}, source: {i: 149}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/4)^{3}\oplus\mathbb{Z}/3', plain: '(Z/2)^2 + (Z/4)^3 + Z/3'}}
+      - {target: {n: 74}, source: {i: 149}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/2 + Z/8 + Z/3 + Z/9'}}
+      - {target: {n: 75}, source: {i: 150}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/2 + Z/8 + Z/3 + Z/9'}}
+      - {target: {n: 76}, source: {i: 151}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z + Z/2 + Z/8 + Z/3 + Z/9'}}
+      - {target: {n: 71}, source: {i: 147}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/5', plain: '(Z/2)^2 + Z/4 + Z/5'}}
+      - {target: {n: 72}, source: {i: 148}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/5', plain: '(Z/2)^2 + Z/4 + Z/5'}}
+      - {target: {n: 73}, source: {i: 149}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/5', plain: '(Z/2)^2 + Z/4 + Z/5'}}
+      - {target: {n: 74}, source: {i: 150}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^2 + (Z/4)^2 + Z/3 + Z/5'}}
+      - {target: {n: 75}, source: {i: 151}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/5', plain: '(Z/2)^3 + Z/4 + Z/5'}}
+      - {target: {n: 76}, source: {i: 152}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/5', plain: '(Z/2)^4 + Z/4 + Z/5'}}
+      - {target: {n: 77}, source: {i: 153}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/5', plain: '(Z/2)^3 + Z/4 + Z/5'}}
+      - {target: {n: 73}, source: {i: 150}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4', plain: '(Z/2)^6 + Z/4'}}
+      - {target: {n: 74}, source: {i: 151}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4', plain: '(Z/2)^6 + Z/4'}}
+      - {target: {n: 75}, source: {i: 152}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}}
+      - {target: {n: 76}, source: {i: 153}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}}
+      - {target: {n: 77}, source: {i: 154}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4', plain: '(Z/2)^6 + Z/4'}}
+      - {target: {n: 78}, source: {i: 155}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: 'Z + (Z/2)^5 + Z/4'}}
+      - {target: {n: 78}, source: {i: 157}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11\oplus\mathbb{Z}/41', plain: '(Z/2)^6 + Z/4 + Z/32 + Z/3 + Z/25 + Z/11 + Z/41'}}
+      - {target: {n: 79}, source: {i: 158}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11\oplus\mathbb{Z}/41', plain: '(Z/2)^6 + Z/4 + Z/32 + Z/3 + Z/25 + Z/11 + Z/41'}}
+      - {target: {n: 80}, source: {i: 159}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11\oplus\mathbb{Z}/41', plain: 'Z + (Z/2)^6 + Z/4 + Z/32 + Z/3 + Z/25 + Z/11 + Z/41'}}
+      - {target: {n: 76}, source: {i: 156}, value: {latex: '(\mathbb{Z}/2)^{9}', plain: '(Z/2)^9'}}
+      - {target: {n: 77}, source: {i: 157}, value: {latex: '(\mathbb{Z}/2)^{9}', plain: '(Z/2)^9'}}
+      - {target: {n: 78}, source: {i: 158}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3', plain: '(Z/2)^9 + Z/4 + Z/3'}}
+      - {target: {n: 79}, source: {i: 159}, value: {latex: '(\mathbb{Z}/2)^{10}', plain: '(Z/2)^10'}}
+      - {target: {n: 80}, source: {i: 160}, value: {latex: '(\mathbb{Z}/2)^{11}', plain: '(Z/2)^11'}}
+      - {target: {n: 81}, source: {i: 161}, value: {latex: '(\mathbb{Z}/2)^{10}', plain: '(Z/2)^10'}}
+      - {target: {n: 76}, source: {i: 157}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^5 + Z/4 + Z/8 + (Z/3)^2'}}
+      - {target: {n: 77}, source: {i: 158}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^5 + Z/4 + Z/8 + (Z/3)^2'}}
+      - {target: {n: 78}, source: {i: 159}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^5 + Z/4 + Z/8 + (Z/3)^2'}}
+      - {target: {n: 79}, source: {i: 160}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^6 + Z/4 + Z/8 + (Z/3)^2'}}
+      - {target: {n: 80}, source: {i: 161}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^7 + Z/4 + Z/8 + (Z/3)^2'}}
+      - {target: {n: 81}, source: {i: 162}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^6 + Z/4 + Z/8 + (Z/3)^2'}}
+      - {target: {n: 82}, source: {i: 163}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{2}', plain: 'Z + (Z/2)^5 + Z/4 + Z/8 + (Z/3)^2'}}
+      - {target: {n: 78}, source: {i: 160}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/7', plain: '(Z/2)^6 + (Z/8)^2 + Z/3 + Z/7'}}
+      - {target: {n: 79}, source: {i: 161}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/7', plain: '(Z/2)^6 + (Z/8)^2 + Z/3 + Z/7'}}
+      - {target: {n: 80}, source: {i: 162}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/8)^{3}\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/7', plain: '(Z/2)^6 + (Z/8)^3 + (Z/3)^2 + Z/7'}}
+      - {target: {n: 81}, source: {i: 163}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/7', plain: '(Z/2)^6 + (Z/8)^2 + Z/3 + Z/7'}}
+      - {target: {n: 82}, source: {i: 164}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/7', plain: '(Z/2)^6 + Z/4 + Z/8 + Z/3 + Z/7'}}
+      - {target: {n: 83}, source: {i: 165}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/7', plain: '(Z/2)^7 + Z/8 + Z/3 + Z/7'}}
+      - {target: {n: 82}, source: {i: 165}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/49\oplus\mathbb{Z}/43', plain: '(Z/2)^3 + (Z/8)^2 + Z/9 + Z/5 + Z/49 + Z/43'}}
+      - {target: {n: 83}, source: {i: 166}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/49\oplus\mathbb{Z}/43', plain: '(Z/2)^3 + (Z/8)^2 + Z/9 + Z/5 + Z/49 + Z/43'}}
+      - {target: {n: 84}, source: {i: 167}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/49\oplus\mathbb{Z}/43', plain: 'Z + (Z/2)^3 + (Z/8)^2 + Z/9 + Z/5 + Z/49 + Z/43'}}
+      - {target: {n: 79}, source: {i: 163}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^5 + (Z/3)^2'}}
+      - {target: {n: 80}, source: {i: 164}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^5 + (Z/3)^2'}}
+      - {target: {n: 81}, source: {i: 165}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^5 + (Z/3)^2'}}
+      - {target: {n: 82}, source: {i: 166}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/3)^{3}', plain: '(Z/2)^5 + Z/4 + (Z/3)^3'}}
+      - {target: {n: 83}, source: {i: 167}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^6 + (Z/3)^2'}}
+      - {target: {n: 84}, source: {i: 168}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^7 + (Z/3)^2'}}
+      - {target: {n: 85}, source: {i: 169}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^6 + (Z/3)^2'}}
+      - {target: {n: 86}, source: {i: 173}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23', plain: '(Z/2)^5 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23'}}
+      - {target: {n: 87}, source: {i: 174}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23', plain: '(Z/2)^5 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23'}}
+      - {target: {n: 88}, source: {i: 175}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23', plain: 'Z + (Z/2)^5 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23'}}
+      - {target: {n: 84}, source: {i: 172}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: '(Z/2)^5 + Z/4'}}
+      - {target: {n: 85}, source: {i: 173}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: '(Z/2)^5 + Z/4'}}
+      - {target: {n: 86}, source: {i: 174}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/3', plain: '(Z/2)^5 + (Z/4)^2 + Z/3'}}
+      - {target: {n: 87}, source: {i: 175}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4', plain: '(Z/2)^6 + Z/4'}}
+      - {target: {n: 88}, source: {i: 176}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}}
+      - {target: {n: 89}, source: {i: 177}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4', plain: '(Z/2)^6 + Z/4'}}
+      - {target: {n: 84}, source: {i: 173}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 85}, source: {i: 174}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 86}, source: {i: 175}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 87}, source: {i: 176}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 88}, source: {i: 177}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {target: {n: 89}, source: {i: 178}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 90}, source: {i: 179}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{5}', plain: 'Z + (Z/2)^5'}}
+  - id: thomeier_near_stable_orders_38_87
+    atlas: classical_unstable
+    title: Orders at 2 of the last unstable groups (Thomeier)
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    statement: >-
+      The order of the 2-primary component of $\pi_{n+r}(S^n)$, for the last unstable groups of the stems $r\equiv3,6,7$ mod 8 between 38 and 87 of which Thomeier gives the order and not the group: twice the order of $\pi^s_r$ for $r\equiv3$ and $7$; for $r\equiv6$ the order of $\pi^s_r$ times $2$, $4$, $8$, $192$, $16$, $16$ on $S^{r+1}$, $S^r$, …, $S^{r-4}$. So for $r\equiv6$ the whole group on $S^{r-2}$ has one more factor 3 than $\pi^s_r$; otherwise the odd parts have the order of the stable one. Six more, on $S^{31}$ to $S^{35}$ in the stems 35, 38 and 39, have the same orders in `baer_orders_stems_33_50`. Left out are the stem 86, whose stable group is not known, and what the theorems exclude in the stems 62 and 63 ($k+1=8$ a power of 2).
+    sketch: >-
+      Theorems 1.4, 1.7 and 1.8, with the known stable stems. The three groups of a stem $r\equiv3$ mod 8 are isomorphic to each other, and so are the last two of a stem $r\equiv6$ and the three of a stem $r\equiv7$. Under a condition on a Whitehead product (it is not divisible by 2) Thomeier gives the groups too; we did not check for which $r$ it holds.
+    techniques: []
+    citations:
+      - {ref: Thomeier1966, locator: 'Satz 1.4, 1.7 and 1.8 (pp. 227–228)', role: original, note: 'the orders; Satz 1.7 (b) and 1.8 for q ≤ −4 only if k + 1 is not a power of 2'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1 (v1, pp. 3–5)', note: 'the stable groups, as in the table `iwx_stable_stems_20_90`; the stems 51, 60, 61, 62, 70, 71, 82, 83, 84 and 87 as in their own entries'}
+      - {ref: Baer2026, locator: 'Tables 4 and 5 (v1, pp. 16–17)', note: 'the orders to stem 50, by another method: they agree'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        The theorems were read on the page images; their proofs were not checked. The orders were computed by a script from the stable groups of the atlas and agree with Baer's tables to stem 50.
+    added: '2026-12-25'
+    cells:
+      - {target: {n: 36}, source: {i: 74}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
+      - {target: {n: 37}, source: {i: 75}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
+      - {target: {n: 38}, source: {i: 76}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
+      - {target: {n: 39}, source: {i: 77}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
+      - {target: {n: 36}, source: {i: 75}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
+      - {target: {n: 37}, source: {i: 76}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
+      - {target: {n: 39}, source: {i: 82}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
+      - {target: {n: 40}, source: {i: 83}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
+      - {target: {n: 41}, source: {i: 84}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
+      - {target: {n: 42}, source: {i: 88}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
+      - {target: {n: 43}, source: {i: 89}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
+      - {target: {n: 44}, source: {i: 90}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
+      - {target: {n: 45}, source: {i: 91}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
+      - {target: {n: 46}, source: {i: 92}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
+      - {target: {n: 47}, source: {i: 93}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
+      - {target: {n: 43}, source: {i: 90}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
+      - {target: {n: 44}, source: {i: 91}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
+      - {target: {n: 45}, source: {i: 92}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
+      - {target: {n: 47}, source: {i: 98}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
+      - {target: {n: 48}, source: {i: 99}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
+      - {target: {n: 49}, source: {i: 100}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
+      - {target: {n: 50}, source: {i: 104}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
+      - {target: {n: 51}, source: {i: 105}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
+      - {target: {n: 52}, source: {i: 106}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
+      - {target: {n: 53}, source: {i: 107}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
+      - {target: {n: 54}, source: {i: 108}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
+      - {target: {n: 55}, source: {i: 109}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
+      - {target: {n: 51}, source: {i: 106}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
+      - {target: {n: 52}, source: {i: 107}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
+      - {target: {n: 53}, source: {i: 108}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
+      - {target: {n: 55}, source: {i: 114}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
+      - {target: {n: 56}, source: {i: 115}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
+      - {target: {n: 57}, source: {i: 116}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
+      - {target: {n: 61}, source: {i: 123}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
+      - {target: {n: 62}, source: {i: 124}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
+      - {target: {n: 63}, source: {i: 125}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
+      - {target: {n: 63}, source: {i: 130}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
+      - {target: {n: 64}, source: {i: 131}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
+      - {target: {n: 65}, source: {i: 132}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
+      - {target: {n: 66}, source: {i: 136}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
+      - {target: {n: 67}, source: {i: 137}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
+      - {target: {n: 68}, source: {i: 138}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 14}}}}
+      - {target: {n: 69}, source: {i: 139}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
+      - {target: {n: 70}, source: {i: 140}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
+      - {target: {n: 71}, source: {i: 141}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
+      - {target: {n: 67}, source: {i: 138}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 15}}}}
+      - {target: {n: 68}, source: {i: 139}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 15}}}}
+      - {target: {n: 69}, source: {i: 140}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 15}}}}
+      - {target: {n: 71}, source: {i: 146}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
+      - {target: {n: 72}, source: {i: 147}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
+      - {target: {n: 73}, source: {i: 148}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
+      - {target: {n: 74}, source: {i: 152}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
+      - {target: {n: 75}, source: {i: 153}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
+      - {target: {n: 76}, source: {i: 154}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 13}}}}
+      - {target: {n: 77}, source: {i: 155}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
+      - {target: {n: 78}, source: {i: 156}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
+      - {target: {n: 79}, source: {i: 157}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
+      - {target: {n: 75}, source: {i: 154}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 14}}}}
+      - {target: {n: 76}, source: {i: 155}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 14}}}}
+      - {target: {n: 77}, source: {i: 156}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 14}}}}
+      - {target: {n: 79}, source: {i: 162}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
+      - {target: {n: 80}, source: {i: 163}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
+      - {target: {n: 81}, source: {i: 164}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
+      - {target: {n: 83}, source: {i: 170}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
+      - {target: {n: 84}, source: {i: 171}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
+      - {target: {n: 85}, source: {i: 172}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
   - id: baer_order_two_stems_36_48
     atlas: classical_unstable
     title: 2-primary groups of order 2 in the stems 36 to 48 (Baer)
@@ -23739,7 +24112,7 @@ tables:
       $3\le n\le35$, and $k=56,57,60,61,64,65,68,69,72,73$, from Toda's table of 2003 for $56\le k<80$. That table
       gives the groups modulo the subgroup $A$ generated by the unstable alpha families, which is zero except in the stems
       $k=4r-1$ and $4r-2$; so in the stems $k\equiv0,1\pmod4$ entered here it gives the groups themselves. The stems
-      $k\equiv2,3\pmod4$ (quotients by $A$) are not entered, nor are $k=76,77$, which Toda says are not yet fixed. Where
+      $k\equiv2,3\pmod4$ (quotients by $A$) are in `toda_2003_3_primary_stems_58_79` and `toda_2003_3_primary_orders_58_78`; not entered are $k=76,77$, which Toda says are not yet fixed. Where
       the table and the theorems of the same report differ, the cells $(n,k)=(7,64)$, $(9,64)$ follow Theorem 6.2 and
       $(23,72)$, $(25,72)$, $(31,72)$, $(23,73)$ the table (errata `toda_2003_cells_7_9_64`,
       `toda_2003_stems_72_73_block`). One printed cell is left out, $(9,56)$, where a summand is missing (erratum
@@ -23936,6 +24309,277 @@ tables:
       - {target: {n: 31}, source: {i: 104}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 33}, source: {i: 106}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 35}, source: {i: 108}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+    localization: {kind: completion, at: 3}
+  - id: toda_2003_3_primary_stems_58_79
+    atlas: classical_unstable
+    title: 3-primary groups of odd spheres, stems 58–79 (after Toda)
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      **The 3-primary components** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(3)}$ (not the integral groups) for odd $n$, $3\le n\le37$, and $k=58,59,62,63,66,67,70,71,74,75,78,79$, where they follow from Toda's table of 2003. The table gives the quotient by the cyclic subgroup $A$ of the unstable alpha family; putting $A$ back is our step. Where the extension is not settled the order is in `toda_2003_3_primary_orders_58_78`. Not entered are $k=76,77$, which Toda calls not yet fixed, and the cell $(n,k)=(5,79)$, where the table has a dot that his Theorem 6.4 lacks.
+    sketch: >-
+      Let $k=4r-1$ or $4r-2$, $n=2m+1$, and $\nu$ the exponent of 3 in $r$. For $k=4r-1$, $A$ is cyclic of order $3^{s+1}$, $s=\min(\nu,m-1)$. For $m>\nu$ it maps isomorphically onto the image of J at 3, which is a direct summand of the stable stem, so $A$ is a direct summand. For $k=4r-2$ and $m\le r-1$ the order is $3^{s+1}$ with $s=\min(\nu,r-1-m,m-1)$, and beyond $A=0$. The group is then known where $A=0$, where the quotient is 0, and on $S^3$, where every element of the 3-primary part has order 3 (Selick).
+    techniques:
+      - {id: ehp_spectral_sequence, role: primary}
+    citations:
+      - {ref: Toda2003, locator: 'table 6.5, rows $k=58$–$79$ (pp. 73–74)', role: transcribed_from, note: 'the groups mod A; the rows k ≡ 2, 3 mod 4 without 76, 77'}
+      - {ref: Toda2003, locator: 'Theorem 4.3 (p. 39); (4.3.4) and the diagram after Proposition 4.6 (p. 40)', note: 'the subgroup A and its order; the printed Min(ν, m) has to be Min(ν, m − 1), erratum `toda_2003_alpha_subgroup_index`'}
+      - {ref: Toda2003, locator: 'Theorems 6.1 (pp. 63–64), 6.2 (pp. 67–68), 6.3 (pp. 69–70), 6.4 (pp. 70–71) and (6.4.1) (p. 72)', role: original, note: 'the groups mod A as three parts; they agree with the table at the cells entered, but for the misprint `toda_2003_theorem_6_3_cell_27_74`'}
+      - {ref: Selick1978, locator: 'Theorem, §1, p. 407', note: '3 annihilates the 3-primary part of π_i(S³), i > 3'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        A dot of the table is $\mathbb{Z}/3$, a circle $\mathbb{Z}/9$, stacked symbols are a direct sum. Table and theorems were read on the page images and compared cell by cell. The order of $A$ was tested by a script on the 246 cells of the atlas's 3-primary tables in the stems 20 to 55 with $k\equiv2,3$ mod 4: each has a cyclic summand of that order. On $S^{37}$ the values agree with the stable stems. An unrefereed report; that $A$ splits off is our conclusion, not checked by a second reader.
+    added: '2026-12-25'
+    cells:
+      - {target: {n: 3}, source: {i: 61}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 69}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 71}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 79}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 81}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 83}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 85}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 29}, source: {i: 87}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 31}, source: {i: 89}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 33}, source: {i: 91}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 35}, source: {i: 93}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 37}, source: {i: 95}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 62}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 64}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/3 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 66}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/3 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 68}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 70}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/3 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 72}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/3 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 74}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/3 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 76}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 78}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 80}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 82}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 84}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 86}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 29}, source: {i: 88}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 31}, source: {i: 90}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 33}, source: {i: 92}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 35}, source: {i: 94}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 37}, source: {i: 96}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 65}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 33}, source: {i: 95}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 35}, source: {i: 97}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 37}, source: {i: 99}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 66}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 68}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 70}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 72}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 74}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 76}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 78}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 80}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 82}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 84}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 86}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 88}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 90}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 29}, source: {i: 92}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 31}, source: {i: 94}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 33}, source: {i: 96}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 35}, source: {i: 98}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 37}, source: {i: 100}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 69}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 77}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 79}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 83}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 85}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 87}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 89}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 91}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 93}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 29}, source: {i: 95}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 31}, source: {i: 97}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 33}, source: {i: 99}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 35}, source: {i: 101}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 37}, source: {i: 103}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 70}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 72}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 74}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 76}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 78}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 80}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 82}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 84}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 86}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 88}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 90}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 92}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 94}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 29}, source: {i: 96}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 31}, source: {i: 98}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 33}, source: {i: 100}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 35}, source: {i: 102}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 37}, source: {i: 104}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 73}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 75}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 77}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 87}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 89}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 97}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 29}, source: {i: 99}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 31}, source: {i: 101}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 33}, source: {i: 103}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 35}, source: {i: 105}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 37}, source: {i: 107}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 74}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 76}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 78}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 80}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/27', plain: 'Z/3 + Z/27'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 82}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 84}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 86}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 88}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/27', plain: 'Z/3 + Z/27'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 90}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/27', plain: 'Z/3 + Z/27'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 92}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/27', plain: 'Z/3 + Z/27'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 94}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 96}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 98}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 29}, source: {i: 100}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 31}, source: {i: 102}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 33}, source: {i: 104}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 35}, source: {i: 106}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 37}, source: {i: 108}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 77}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 79}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 81}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 83}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 85}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 78}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 80}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/3 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 82}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/3 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 84}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/3 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 86}, value: {latex: '(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/9', plain: '(Z/3)^2 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 88}, value: {latex: '(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/9', plain: '(Z/3)^2 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 90}, value: {latex: '(\mathbb{Z}/3)^{3}\oplus\mathbb{Z}/9', plain: '(Z/3)^3 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 92}, value: {latex: '(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/9', plain: '(Z/3)^2 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 94}, value: {latex: '(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/9', plain: '(Z/3)^2 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 96}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/3 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 98}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/3 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 100}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/3 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 102}, value: {latex: '(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/9', plain: '(Z/3)^2 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 29}, source: {i: 104}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/3 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 31}, source: {i: 106}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/3 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 33}, source: {i: 108}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/3 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 35}, source: {i: 110}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/3 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 37}, source: {i: 112}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/3 + Z/9'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 81}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 82}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 86}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 88}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 90}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 92}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 94}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 96}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 98}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 100}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 102}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 104}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 106}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 29}, source: {i: 108}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 31}, source: {i: 110}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 33}, source: {i: 112}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 35}, source: {i: 114}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 37}, source: {i: 116}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+    localization: {kind: completion, at: 3}
+  - id: toda_2003_3_primary_orders_58_78
+    atlas: classical_unstable
+    title: 3-primary orders of odd spheres, stems 58–78 (after Toda)
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    conclusion: atlas
+    statement: >-
+      The order of the 3-primary component of $\pi_{n+k}(S^n)$, and a quotient of it, for odd $n$ and $k=58,62,66,70,74,78$, where Toda's table of 2003 gives a nonzero group modulo the cyclic subgroup $A$ of the unstable alpha family and $A\neq0$. Whether the group is the direct sum of the two is not said there; in the stems up to 55, where he gives the full groups, it is.
+    sketch: >-
+      The order is that of Toda's quotient times that of $A$, which is $3^{s+1}$ with $s=\min(\nu,r-1-m,m-1)$ for $k=4r-2$, $n=2m+1$, and $\nu$ the exponent of 3 in $r$.
+    techniques:
+      - {id: ehp_spectral_sequence, role: primary}
+    citations:
+      - {ref: Toda2003, locator: 'table 6.5, rows $k=58,62,66,70,74,78$ (pp. 73–74)', role: transcribed_from, note: 'the groups mod A'}
+      - {ref: Toda2003, locator: 'Theorem 4.3 (p. 39); (4.3.4) and the diagram after Proposition 4.6 (p. 40)', note: 'the subgroup A and its order; see the erratum `toda_2003_alpha_subgroup_index`'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        A dot of the table is $\mathbb{Z}/3$, a circle $\mathbb{Z}/9$, stacked symbols are a direct sum. Read on the page images; the order of $A$ was tested as for `toda_2003_3_primary_stems_58_79`. The product of the two orders is our step.
+    added: '2026-12-25'
+    cells:
+      - {target: {n: 5}, source: {i: 63}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 3, log_max: 3}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 9'}
+      - {target: {n: 7}, source: {i: 65}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 3, log_max: 3}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 9'}
+      - {target: {n: 9}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 3, log_max: 3}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 9'}
+      - {target: {n: 15}, source: {i: 73}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 3, log_max: 3}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 9'}
+      - {target: {n: 17}, source: {i: 75}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 3, log_max: 3}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 9'}
+      - {target: {n: 19}, source: {i: 77}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 3, log_max: 3}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 9'}
+      - {target: {n: 5}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 7}, source: {i: 69}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 9}, source: {i: 71}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 3, log_max: 3}, surjects_onto: ['(\mathbb{Z}/3)^{2}']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 11}, source: {i: 73}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 3, log_max: 3}, surjects_onto: ['(\mathbb{Z}/3)^{2}']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 13}, source: {i: 75}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 3, log_max: 3}, surjects_onto: ['(\mathbb{Z}/3)^{2}']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 15}, source: {i: 77}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 17}, source: {i: 79}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 19}, source: {i: 81}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 21}, source: {i: 83}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 3, log_max: 3}, surjects_onto: ['(\mathbb{Z}/3)^{2}']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 23}, source: {i: 85}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 25}, source: {i: 87}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 27}, source: {i: 89}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 29}, source: {i: 91}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 31}, source: {i: 93}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 5}, source: {i: 71}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 7}, source: {i: 73}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 9}, source: {i: 75}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 15}, source: {i: 81}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 9}, source: {i: 79}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 4, log_max: 4}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 27'}
+      - {target: {n: 11}, source: {i: 81}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 4, log_max: 4}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 27'}
+      - {target: {n: 13}, source: {i: 83}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 4, log_max: 4}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 27'}
+      - {target: {n: 15}, source: {i: 85}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 4, log_max: 4}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 27'}
+      - {target: {n: 21}, source: {i: 91}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 4, log_max: 4}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 27'}
+      - {target: {n: 23}, source: {i: 93}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 4, log_max: 4}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 27'}
+      - {target: {n: 25}, source: {i: 95}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 4, log_max: 4}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 27'}
+      - {target: {n: 13}, source: {i: 87}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 15}, source: {i: 89}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 3, log_max: 3}, surjects_onto: ['(\mathbb{Z}/3)^{2}']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 17}, source: {i: 91}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 3, log_max: 3}, surjects_onto: ['(\mathbb{Z}/3)^{2}']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 19}, source: {i: 93}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 3, log_max: 3}, surjects_onto: ['(\mathbb{Z}/3)^{2}']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 21}, source: {i: 95}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 23}, source: {i: 97}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 25}, source: {i: 99}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 27}, source: {i: 101}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 3, log_max: 3}, surjects_onto: ['(\mathbb{Z}/3)^{2}']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 29}, source: {i: 103}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 31}, source: {i: 105}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 33}, source: {i: 107}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 35}, source: {i: 109}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 37}, source: {i: 111}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 5}, source: {i: 83}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 7}, source: {i: 85}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 9}, source: {i: 87}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 3, log_max: 3}, surjects_onto: ['(\mathbb{Z}/3)^{2}']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 11}, source: {i: 89}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 3, log_max: 3}, surjects_onto: ['(\mathbb{Z}/3)^{2}']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 13}, source: {i: 91}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 3, log_max: 3}, surjects_onto: ['(\mathbb{Z}/3)^{2}']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 15}, source: {i: 93}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 3, log_max: 3}, surjects_onto: ['(\mathbb{Z}/3)^{2}']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 17}, source: {i: 95}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 19}, source: {i: 97}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 21}, source: {i: 99}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 3, log_max: 3}, surjects_onto: ['(\mathbb{Z}/3)^{2}']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 23}, source: {i: 101}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 25}, source: {i: 103}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 27}, source: {i: 105}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 29}, source: {i: 107}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 31}, source: {i: 109}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 33}, source: {i: 111}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 35}, source: {i: 113}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
+      - {target: {n: 37}, source: {i: 115}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 2, log_max: 2}, surjects_onto: ['\mathbb{Z}/3']}}, note: '3-primary component; the kernel of the map onto Toda’s group is cyclic of order 3'}
     localization: {kind: completion, at: 3}
   - id: mimura_toda_1964_su
     atlas: classical_su
@@ -36904,6 +37548,70 @@ errata:
       date: '2026-12-25'
       note: >-
         Pages 39, 40 and 60 read on the page images.
+    added: '2026-12-25'
+  - id: toda_2003_alpha_subgroup_index
+    kind: misprint
+    title: 'Toda 2003, (4.3.4): the order of the unstable alpha family is one power of 3 too large on the first spheres'
+    statement: >-
+      (4.3.4) says that the subgroup $A$ of $\pi_{2m+rq}(S^{2m+1})$ is generated by $\alpha_r^{(s)}(2m+1)$ with $s=\min(\nu,m)$, an element of order $p^{s+1}$. For $m=1$, $p=3$ and $r=6$ this is an element of order $9$ in $\pi_{26}(S^3)$. But 3 annihilates the 3-primary part of $\pi_i(S^3)$ (Selick), and Theorem 4.3 of the report has $\alpha_r^{(s)}(2m+1)$ only for $s<m$. So $s=\min(\nu,m-1)$. The same holds for $\alpha_r^{*(s)}$ in the stem $rq-2$.
+    correction:
+      ref: Toda2003
+      place: '(4.3.4) (p. 40)'
+      printed: '$s=\min(\nu,m)$; $s=\min(\nu,r-m,m)$'
+      correct: '$s=\min(\nu,m-1)$; $s=\min(\nu,r-1-m,m-1)$'
+    sources:
+      - {ref: Toda2003, locator: '(4.3.4) (p. 40)', says: '$A$ is generated by $\alpha_r^{(s)}$ for $s=\min(\nu,m)$'}
+      - {ref: Toda2003, locator: 'Theorem 4.3 (p. 39)', says: 'the elements exist for $s\leq\nu$ and $s<m$ and have order $p^{s+1}$'}
+      - {ref: Selick1978, locator: 'Theorem, §1, p. 407', says: '$p$ annihilates the $p$-primary part of $\pi_i(S^3)$, $i>3$'}
+    about:
+      - {atlas: classical_unstable, target: {n: 3}, source: {i: 26}}
+      - {atlas: classical_unstable, target: {n: 3}, source: {i: 25}}
+    resolution:
+      state: resolved
+      text: >-
+        Theorem 4.3 and the diagram after Proposition 4.6 of the same report, and Selick’s theorem, leave only $m-1$. With it all 246 values of the atlas in the stems 20 to 55 of this kind fit, with $m$ eight do not.
+      by:
+        - {ref: Toda2003, locator: 'Theorem 4.3 (p. 39)'}
+        - {ref: Selick1978, locator: 'Theorem, §1, p. 407'}
+      basis: source
+    atlas_choice: 'The tables `toda_2003_3_primary_stems_58_79` and `toda_2003_3_primary_orders_58_78` use $m-1$. No older value changes.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Pages 39 and 40 read on the page images. The end of the second formula, $r-1-m$, is read off the diagram and the stems 22, 34 and 46.
+    added: '2026-12-25'
+  - id: toda_2003_theorem_6_3_cell_27_74
+    kind: misprint
+    title: 'Toda 2003, Theorem 6.3(1): the first of two entries $(27,75)$ should be $(27,74)$'
+    statement: >-
+      The list of simple elements in Theorem 6.3(1) ends with $(27,75)$ twice, for $ab^2$ and for $AB^2$. Table 6.5 has one dot in each of the cells $(27,74)$ and $(27,75)$ outside the long rows. In Theorem 6.2(1) the same two elements lie in neighbouring stems, $(21,62)$ and $(21,63)$.
+    correction:
+      ref: Toda2003
+      place: 'Theorem 6.3(1) (p. 69)'
+      printed: '$(27,75)$ $(27,75)$'
+      correct: '$(27,74)$ $(27,75)$'
+    sources:
+      - {ref: Toda2003, locator: 'Theorem 6.3(1) (p. 69)', says: '$(27,75)$ for $ab^2$ and again for $AB^2$'}
+      - {ref: Toda2003, locator: 'table 6.5, rows $k=74$, $75$ (p. 73)', says: 'a dot at $n=27$ in the lower row of each'}
+      - {ref: Toda2003, locator: 'Theorem 6.2(1) (p. 67)', says: '$ab^2$ at $(21,62)$, $AB^2$ at $(21,63)$'}
+    about:
+      - {atlas: classical_unstable, target: {n: 27}, source: {i: 101}}
+    resolution:
+      state: resolved
+      text: >-
+        The table and the parallel pair in the stems 62 and 63 agree on $(27,74)$.
+      by:
+        - {ref: Toda2003, locator: 'table 6.5, row $k=74$ (p. 73)'}
+      basis: source
+    atlas_choice: 'As in the table: `toda_2003_3_primary_orders_58_78`.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Pages 67, 69 and 73 read on the page images.
     added: '2026-12-25'
   - id: gant_williams_2026_minus_one_stem
     kind: error

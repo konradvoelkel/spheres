@@ -5365,3 +5365,14 @@ Read in the text layer of the copies named; journal versions were not compared u
 - Read for the version with the list of sources (the same copies): Morel 2012, manuscript, Introduction, Corollaries 24 and 25 (pp. 15–16); Kass–Wickelgren, Propositions 14 and 15 (pp. 11–12) and Lemma 33 (p. 23); Cazanave, Theorem 3.22 (p. 522); Elmanto–Hoyois–Khan–Sosnilo–Yakerson, the remark after Theorem 3.5.18 (p. 42: an analogue of the Barratt–Priddy–Quillen theorem); Hoyois–Jelisiejew–Nardin–Yakerson, Theorem 10.1 as a whole (p. 28, $S$ regular over a field). The Milnor conjecture is cited as Elman–Karpenko–Merkurjev quote it; the papers of Voevodsky and of Orlov, Vishik and Voevodsky were not read for it.
 - **Our own steps.** The Bézout matrix of $ax-b/x$. The two counts of $f(x)=ax-b/x$ (values $a-b$ and $\infty$), and of $x+1/x$ over $\mathbb{R}$. That trace forms generate $\mathrm{GW}(k)$ outside characteristic 2: $\langle2\rangle+\langle2a\rangle$ for $k(\sqrt a)$, with $a=2$ for $\langle2\rangle$ and $\langle1\rangle$ for $k$ itself. That every power of $\eta$ is nonzero over $\mathbb{C}$, from $K^{MW}_{-n}=W$. The closing formulas are an
   opinion and marked as slogans. The essay no longer names Segal's theorem.
+
+## Log, 2026-12-25 (Claude: Thomeier's near-stable groups to stem 89, Toda's 3-primary stems 58 to 79)
+
+- **Thomeier 1966** (sha256 `bc9c5e91ef2ca31c`), Satz 1.1 to 1.8 (pp. 227–228), page images; the proofs were not checked. Entered: `thomeier_near_stable_stems_34_89` (257 groups), `thomeier_near_stable_orders_38_87` (66 orders).
+  The stable groups are those of the atlas; 85 and 86 are not known. Checked by a script: the theorems reproduce 141 groups and orders of the atlas in the stems 8 to 33; the 2-primary orders agree with Baer
+  (arXiv 2609.23984v1, sha256 `4f33557e6492355c`, Tables 3 to 5, text layer) in all 105 places to stem 50 where both have a value, 83 of them for $n\geq36$.
+- **Toda 2003** (sha256 `43f6d32f0313`), page images: Theorem 4.3 (p. 39), (4.3.4) and the diagram after Proposition 4.6 (p. 40), Theorems 6.1 to 6.4 (pp. 63–64, 67–71), Proposition 6.3 and (6.4.1) (p. 72), table 6.5 (pp. 73–74), rows
+  $k\equiv2,3$ mod 4, each cell against the theorems. Entered: `toda_2003_3_primary_stems_58_79` (154 groups), `toda_2003_3_primary_orders_58_78` (61 orders), and the misprints `toda_2003_alpha_subgroup_index` and
+  `toda_2003_theorem_6_3_cell_27_74`. In (6.4.1) the first index is printed 69 and has to be 79.
+- **Our own steps.** The order of the subgroup $A$ (tested on the 246 cells of the 3-primary tables in the stems 20 to 55 with $k\equiv2,3$ mod 4); that $A$ is a direct summand for $k=4r-1$ and $m>\nu$, by the image of J; on $S^3$ by Selick's exponent.
+- **Not entered.** $k=76,77$; the cell $(5,79)$, a dot in the table that Theorem 6.4 does not have.

@@ -1488,6 +1488,16 @@ test("the real forms: 17 exceptional ones, with the homotopy groups of the maxim
   expect(w.errors).toEqual([]);
 });
 
+test("open cells of the larger spheres: on a second page, where the drawer leads", async ({ page }) => {
+  await page.goto("/classical-unstable/#cell=36_91");
+  await expect(page.locator('#drawer a[href^="/open/"]').first()).toHaveAttribute(
+    "href",
+    "/open/classical-unstable/larger-spheres/#cell-classical_unstable-36_91",
+  );
+  await page.goto("/open/classical-unstable/larger-spheres/");
+  await expect(page.locator('tr[id="cell-classical_unstable-36_91"]')).toHaveCount(1);
+});
+
 test("Techniques under Notes, where to start; wild guesses beside the open cells", async ({ browser, baseURL }) => {
   const ctx = await browser.newContext({ baseURL, javaScriptEnabled: false });
   const page = await ctx.newPage();
@@ -2153,7 +2163,7 @@ test("item page: the other atlases in a few lines, about a quarter of the page's
   const html = await (await request.get("/classical-stable/e/classical_stable_pi_61/")).text();
   const body = html.slice(html.indexOf("<body"));
   const sec = html.slice(html.indexOf("<h2>In the other atlases</h2>"), html.indexOf('<h2 id="lean">'));
-  expect(extractedWords(sec) / extractedWords(body)).toBeLessThan(0.27); // 0.25 until the window of the stable atlas grew to 67
+  expect(extractedWords(sec) / extractedWords(body)).toBeLessThan(0.31); // 0.25 until the window of the stable atlas grew to 67, 0.27 until that of the unstable one grew to S^90
   expect(sec.match(/for p = /g)?.length).toBe(3); // three lines name the primes, once each
   expect(sec).toContain(">2</a>, <a ");
   expect(sec).toMatch(/<details class="more"><summary>And \d+ links about whose map nothing is recorded<\/summary>/);

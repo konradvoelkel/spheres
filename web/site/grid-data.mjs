@@ -11,7 +11,7 @@ import { ATLAS_PRIMES, baseChar, defaultBase, fillBases, guessFor, locMark, MAP_
 import { generatorsLine, unstableLine } from "./elements.mjs";
 import { errataFor } from "./errata.mjs";
 import { groupPages } from "./group-index.mjs";
-import { cellUrl, kindOf, openPath, pageUrl, titlePlain } from "./links.mjs";
+import { cellUrl, kindOf, OPEN_SPLIT, openPath, pageUrl, titlePlain } from "./links.mjs";
 import { notesFor } from "./notes.mjs";
 import { problemsFor } from "./problems.mjs";
 import { citeInline } from "./sources.mjs";
@@ -384,6 +384,8 @@ export function gridData(a, pg) {
   const D = {
     atlas: a.id,
     openPath: openPath(a.id),
+    // the open cells of the larger spheres are on a second page: [first n of it, its path]
+    ...(OPEN_SPLIT[a.id] ? { openRest: [OPEN_SPLIT[a.id], openPath(a.id, { n: OPEN_SPLIT[a.id] })] } : {}),
     html: data.html,
     cells,
     items: allItems,
