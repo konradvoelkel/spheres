@@ -41,4 +41,14 @@ theorem su_2n_plus_3_zero (n i : ℤ) (h : n ≥ 3 ∧ n % 4 = 3 ∧ n % 3 ≠ 0
   sorry
 -- ATLAS-STUB-END: su_2n_plus_3_zero
 
+-- ATLAS-STUB-BEGIN: su_2n_plus_5_zero  sha256:239c4bebe2157500
+/-- Atlas vanishing rule `su_2n_plus_5_zero`: $\pi_{2n+5}(\operatorname{SU}(n))=0$ for $n\equiv6,10\pmod{12}$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/su/r/su_2n_plus_5_zero/ -/
+theorem su_2n_plus_5_zero (n i : ℤ) (h : n ≥ 4 ∧ n % 4 = 2 ∧ n % 3 ≠ 2 ∧ i = (2 * n) + 5) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su_2n_plus_5_zero
+
 end AtlasOfSpheres.ClassicalSU

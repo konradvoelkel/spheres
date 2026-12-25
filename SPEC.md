@@ -2694,6 +2694,8 @@ atlas stays an atlas of spheres: the title of the site and its counts of "atlase
   $A\mapsto(Aq)\cdot q^{-1}$ in $\Omega^nS^n$ is moved to the constant base point. The stable families need Bott periodicity, which neither mathlib nor TauCeti has.
 - **Site.** The console has a row "Groups" under the board; the sign is a row of rings (§13.30); on the concept map they stand above.
 
+Since 2026-12-25 the rules go to $\pi_{2n+6}(\operatorname{SU}(n))$ and $\pi_{4n+8}(\operatorname{Sp}(n))$ for every $n$, after Mimura's survey (Handbook of Algebraic Topology, 1995, p. 971), which states them without proof.
+
 ### 13.35 Progress against a goal (Konrad, 2026-12-17)
 
 `/progress/`, a page under About, says how far each atlas is. Konrad chose the picture and the goal of 128 stems; the other goals are
@@ -3060,7 +3062,7 @@ truth prevents divergence and mistakes."
   `two_primary_outside_j_21_to_28` does so for the later stems.
 - **One copy.** The drawer of a cell and the page of Toda's table take their line of generators from the element tables; the notes on the cells that repeated them are gone.
 
-### 13.53 The unstable groups: generators at 2 in stems 1 to 31 (Konrad, 2026-12-23; stems 20 to 31 on 2026-12-25)
+### 13.53 The unstable groups: generators at 2 in stems 1 to 32, and 33 to $S^9$ (Konrad, 2026-12-23; from stem 20 on 2026-12-25)
 
 - **Data.** The element tables `unstable_elements_stems_1_to_7`, `unstable_elements_stems_8_to_13` and `unstable_elements_stems_14_to_19` (base `two_primary`): Toda's generators on $S^2$ to the first stable sphere $S^{k+2}$, from his Chapters V to VII, X and XII. Two fields are new.
   `suspends_to` is the suspension: an element, an integer times one, a sum of these, or `0` (**E100**, **E101** if it does not lie one sphere up). An element that is itself a sum has its name in parentheses. `hopf_invariant` is what the source states, up to sign.
@@ -3068,14 +3070,20 @@ truth prevents divergence and mistakes."
   the suspensions determine the order of $\pi_{n+k+1}(S^{2n+1})$ for every $n$, and this has to be the order in the same table. A changed suspension fails the test
   (tried 2026-12-23 in stems 1 to 7: 35 of 35 such changes; in stems 1 to 13, with the rule $E(\alpha\circ\beta)=E\alpha\circ E\beta$ as a second test: 197 of 222; in stems 1 to 19: 616 of 711; the other
   ones change only which of several elements has the image, which the orders do not show, and rest on the text). The orders are also compared with the values of the atlas, and on the first stable sphere with `data/ext/low-stems-2.json`.
+- **At the prime 3.** `unstable_elements_3_primary_stems_1_to_19`, after Toda's Chapter XIII, on the integral base with a completion at 3, so that E098 compares it with the values. Even spheres by his splitting (13.1), with the Whitehead products as names.
+  Five groups of order 3 on odd spheres have no named generator in the source; they are left out, and the page says so. Tests: `tests/test_unstable_elements_odd.py`.
+- **Two names for one element.** The unstable tables end in stable elements with the names of their sources. To stem 28 each is matched with a generator of §13.52: an equal one is an alias, one that agrees only up to other elements
+  stands in the field `called` with `up_to`, and the page of the sphere writes ≡. The build stops at a name below stem 30 that is not matched. From stem 30 on the pages of the stems have no generators.
 - **Site.** The page of a sphere lists its generators: order, suspension, stable image, Hopf invariant. The page of a stem says on which sphere an element with a stated Hopf invariant appears, also where the stable group is 0. The drawer has the line
   "Generators", marked "at the prime 2".
 - **One value of our own.** $E(\eta_2\varepsilon')=0$: Toda leaves it open up to $\eta_3^2\mu_5$, and the note of the element has our argument.
 - **Later sources.** Where Toda leaves a relation or the single summands open, the table follows Mimura and Toda (1963) for $\kappa_7$ and Yang, Hirato, Lee, Miyauchi, Mukai and Ohara (2026, Table A.2.1 and B.1.9) for the rest.
   Stem 20 is after Mimura and Toda (1963), the stems 21 and 22 after Mimura (1965): `unstable_elements_stems_20_to_22`. The stems 23 and 24 are after Mimura, Mori and Oda (1975), with relations of Oda (1979): `unstable_elements_stems_23_to_24`; from stem 25 on they are after Oda (1979), compared with Yang et al. (2026): `unstable_elements_stems_25_and_26`, `unstable_elements_stems_27_and_28`, `unstable_elements_stems_29_and_30`, `unstable_elements_stem_31` (with the two groups he left open after Inoue and Mukai (2012)).
+  Stem 32 is after Oda for $n\leq8$ and Miyauchi and Mukai (2017) from $n=9$ on: `unstable_elements_stem_32`. Stem 33 is entered where the groups are known with their generators, to $S^9$: `unstable_elements_stem_33_low_spheres`,
+  without the suspensions out of $S^9$ (the page says "not listed"); a test of its own compares it with the exact sequence. The $\eta_4$ of Miyauchi and Mukai lies in stem 32 and is called $\eta_5$ on the pages, since our $\eta_4$ lies in stem 16.
   There several suspensions are known only up to other elements; the note of the element says up to which.
   $\eta^{*\prime}$ and $\eta^*_{16}$ are chosen in their brackets so that no summand $\sigma\mu$ appears in their suspensions; the notes of the elements say so.
-- **Not there.** Odd primes; stems from 32 on; a Hopf invariant that the source does not state is left empty, not computed.
+- **Not there.** At 3 the stems from 20 on, the primes from 5 on; at 2 stem 33 from $S^{10}$ on and the stems after it; a Hopf invariant that the source does not state is left empty, not computed.
 
 ### 13.54 The split groups as motivic spaces (Konrad, 2026-12-24)
 
@@ -3126,6 +3134,9 @@ Konrad, 2026-12-24: with seven atlases of groups (eight since §13.56) the one m
   Adams spectral sequence. File: `data/ext/motivic-r-belmont-isaksen.json`, typed by hand; classes in TeX, with the paper's names.
 - **What not.** No Ext over ℝ and no $E_\infty$ page: the paper has them only as charts, and the atlas does not read charts. No value of the atlas rests on the tables.
 - **Check.** `tests/test_motivic_r_tables.py` computes the degree of every monomial and compares it with the printed place, and the target with what the differential or extension asks for. It found one misprint (`belmont_isaksen_table_7_tau_power`).
+- **Computed again** (2026-12-25). `scripts/ext_motivic_r.py` computes a minimal resolution over the ℝ-motivic Steenrod algebra to stem + filtration 45 and coweight 13 (5 seconds), and `data/ext/motivic-r-2.json` keeps the ρ-Bockstein
+  differentials by degree. `tests/test_ext_motivic_r.py` checks the Adem relations on $H^*((B\mu_2)^3)$, the resolution modulo ρ against our table over ℂ (488 generators), all 62 rows of Tables 4 and 5, and all 75 rows of Tables 7 and 8. The comparison is
+  by degree; that there are no other differentials or extensions is not tested. The groups Ext over ℝ are not on the site.
 
 ### 13.59 The real forms of the groups (Konrad, 2026-12-25: "Yes, build the table of real forms")
 

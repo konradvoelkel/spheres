@@ -46,18 +46,13 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 - [ ] Raw `$...$` in the remark after a value with several summands ("contains … — the element $v_2^{32j}\bar\kappa$ …") on about 40 pages of families.
 - [ ] Technique pages Google shows for broad searches: a classical section on Hopf fibrations (link the essay `/notes/hopf-fibrations/`), the classical Hurewicz theorem, an
   overview of the spectral sequences; links between techniques.
-- [ ] Techniques without a worked example (13 of 33): $\mathbb{A}^1$-connectivity, Hurewicz and coverings, symplectic sequences, $\mathbb{P}^1$-Freudenthal, the motivic
-  EHP and J, strictly invariant sheaves, equivariant Freudenthal, bo-resolution, the Adams conjecture, chromatic, Goodwillie. Each needs a source read at a locator.
 - [ ] Toda's tables of odd-primary stems (`toda_1966_*`, `toda_1968_*`) carry no technique: the method rests on Part I of the series, not read.
   Mimura 1965 is labelled from Oda's description of it (1979, p. 49), not from the paper.
 - [ ] Competing pages named by their source and linking each other: Hatcher p. 339 and Toda 1962; the two Mimura–Toda pages on the 20-stem; Mimura and
   Mimura–Mori–Oda where they cover the same cells. C₂ and motivic sphere pages overlap (the cell chooser inside `<main>`).
-- [ ] Sources named first: `firstAppearance` of an item is the citation marked original, else the oldest work cited; where the data mark a
-  textbook original (π₆₁ˢ names Ravenel 2003, Hopf's theorem Hatcher; stem pages 0–19 name Hatcher, not Toda 1962; π₃(S²) not Hopf 1931),
-  name the first source (data work). Locators: the data has them; 174 of 1,387 classical sphere rows and 51 of 127 stem rows
-  (counted 2026-12-21) show only the works inline, since their table has several citations (Toda 1966; Toda 1967, 1968;
-  Ravenel 2003; Behrens–Hill–Hopkins–Mahowald) and the locators are in the Sources list. Per-row locators need data saying
-  which citation covers which row.
+- [ ] Sources per row: 174 of 1,387 classical sphere rows and 51 of 127 stem rows (counted 2026-12-21) show only the works inline, since their table has several
+  citations (Toda 1966; Toda 1967, 1968; Ravenel 2003; Behrens–Hill–Hopkins–Mahowald); the locators are in the Sources list. Locators per row, and Hopf 1931 as the
+  first source of π₃(S²), need data saying which citation covers which row.
 - [ ] Phone: the menu takes three rows; the edge shadow of a wide table is invisible at the top of a long one (a radial gradient), no keyboard access
   (`tabindex`); targets 1–3 px under 24 px.
 - [ ] For machines: JSON for the 163 stem and classical sphere pages (or llms.txt sends single lookups to the pages); scripts and styles with a hash in the name, then immutable.
@@ -127,8 +122,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] formal-conjectures (efforts `formal_conjectures_*`): contributing needs a Google CLA signed by Konrad and an issue first. Candidates: a referencing PR for `Millennium/Poincare.lean` (Behrens–Hill–Hopkins–Mahowald 2020, Isaksen–Wang–Xu 2023 as sources of `smooth_known_cases`); a new file for the Barratt–Mahowald exponents of odd spheres; the open stable stems as `@[question value]` items (ask on the #Formal-conjectures Zulip channel first whether they want value questions). Konrad talks to the maintainers of both first. Tau Ceti's roadmap job board could take "Toda's stable stems through 19, cell by cell" with atlas ids as the acceptance list.
 - [ ] Reading list over all areas (`research/literature/reading-list-2026-12-23.md`, local): what to read further, to read for the first time and to obtain, each with what it would give. Next: the unstable groups
   of spheres from stem 20 on, with generators; then $\operatorname{Sp}(n)$ and $\operatorname{SU}(n)$; then the tables over ℝ and the C₂-equivariant ones. Its top says what has been read since.
-- [ ] Papers to obtain for the literature campaign: `research/literature/for-konrad-pdfs.md` (local), §1 (Oka's three Hiroshima papers, open access on Project Euclid; lower priority Morel's rationalized preprint, Mimura's
-  Handbook chapter, Friedlander AM 104) and §2 (cited pre-1960 classics); §3 lists what could not be obtained.
+- [ ] Papers to obtain for the literature campaign: `research/literature/for-konrad-pdfs.md` (local), §1 (Oka's three Hiroshima papers, open access on Project Euclid; lower priority Morel's rationalized preprint, Friedlander AM 104) and §2 (cited pre-1960 classics); §3 lists what could not be obtained.
 - [ ] Problem statuses from C-25/D-18, as entered unless Konrad says otherwise: `morel_rational_witt_cohomology_conjecture` is `proved` on DFJK's word (Morel's form uses Nisnevich cohomology of $S$, theirs Zariski cohomology of $S_\mathbb{Q}$; not compared); `smooth_models_of_motivic_spheres` is `partly` as of ADF v3 (2015), later work on their Conjecture 2.3.3 not searched. DFJK's introduction (p. 9) prints the Adams weight as $(n)$, Corollary 6.2 as $(i)$: an erratum entry only if wanted.
 
 - [ ] Lean, unstable C₂ (`Equivariant.lean`, `RepSphereSmash.lean`, `EquivariantSmash.lean`, `EquivariantHomotopy.lean`,
@@ -225,8 +219,7 @@ the atlas, not an item here.
 - [ ] Du 2026 (arXiv 2612.28733), not entered: the Witt layers $L_s/L_{s+1}$ and $(C_2)_{-(2i+s)}\simeq\W/2\W$ (Theorem 5.14), the
   transcendence degrees of Corollary 4.8 and the finite quotients of §6 (no cells). Characteristic 2 stays open (`pi1_s1_gm_open`).
 - [ ] Baer 2026 (arXiv 2609.23984; SPEC §2.3.2), what is left: the 127 groups for $n\geq36$, which need a larger window (`n_max` is 35); the groups behind the orders, where a source gives them
-  (first the joint work with Balderrama, Belmont and Isaksen that the paper announces for the metastable groups); 14 ranges that counting along the EHP sequence narrows, our own argument, not
-  entered until it has a second reading.
+  (first the joint work with Balderrama, Belmont and Isaksen that the paper announces for the metastable groups).
 - [ ] $C_2$-unstable atlas, beyond the equivariant degree (in since 2026-12-08): low stems. An arXiv search
   (2026-12-08) found no further unstable values; tom Dieck II.4 gives none for $p-q\leq1$.
 - [ ] Explicit rational stems over Spec ℤ (proposal C-25): DFJK Cor. 6.2 with Borel 1974 and Soulé 1979 gives
@@ -240,12 +233,10 @@ the atlas, not an item here.
   38, 40, 60; the many $\mathbb{Z}/2$: Adams spectral sequence, tmf where a source says so). The 3-primary classes of
   stems 31–80 have their note since 2026-12-08.
 - [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at
-  odd primes, and at 2 from stem 32 on (Oda 1979 for $n\leq8$ in stems 32 and 33, Miyauchi and Mukai for stem 32) (check them as in `tests/test_unstable_elements.py`); the stable stems from 30 on, where some differentials are open in the ledger and hidden extensions become frequent; the motivic stems.
-- [ ] The same: from stem 22 on the unstable tables end in stable elements with Mimura's and Oda's names ($\varepsilon\kappa$, $\bar\rho$, $\phi$, $\delta$, $\bar\mu\sigma$, $\varepsilon\bar\kappa$, …). Say with a source which combination of the
-  generators on the pages of the stems each one is (`node web/build.mjs` keeps them apart, `web/site/elements.mjs`, `FOREIGN`).
+  3 from stem 20 on and at the primes from 5 on (Toda 1965, 1966), and at 2 in stem 33 from $S^{10}$ on, where the groups are not known; the stable stems from 30 on, where some differentials are open in the ledger and hidden extensions become frequent; the motivic stems.
 - [ ] Bendersky–Davis 1992 (2-primary $v_1$-periodic homotopy of $\operatorname{SU}(n)$): only Theorem 1.1 was looked at, nothing entered. The atlas has no place for $v_1$-periodic groups; they could stand as an essay, or as a check of the 2-primary groups of $\operatorname{SU}(n)$.
 - [ ] Harris 1961, (1) to (3): the odd parts of $\pi_i(\operatorname{SO}(2m+1))$ where the atlas has only $\operatorname{Sp}(m)$ or the reverse. As a map rule this needs a base for the groups away from 2.
-- [ ] Over ℝ (SPEC §13.58): compute Ext over ℝ from our table over ℂ by the ρ-Bockstein spectral sequence and check Tables 4, 5, 7 and 8 of Belmont–Isaksen against it.
+- [ ] Over ℝ (SPEC §13.58): our program computes Ext over ℝ now, without names. Open: a table of Ext over ℝ with names and a chart; whether Tables 5, 7 and 8 of Belmont–Isaksen are complete; the stable groups over ℝ from it and Tables 12 to 16 (empty cells of the atlas).
 - [ ] Gant–Williams (2510.10033, Corollary 3.2 and p. 8): the integral motivic stems with $s\geq1$, $w\geq-1$ are the same over every algebraically closed field of characteristic $0$. A base rule carries completed
   values only (E095); let it carry integral ones where a source says so.
 - [ ] Frontier (`scripts/frontier.py`): the next cells of the list (the atlas-internal gaps of the first 32 are closed,
@@ -293,8 +284,6 @@ Lean and AI provers:
 - [ ] Open problems with two stated alternatives (stems 70, 71, 82–87) as Lean statements.
 
 Mathematics (to read before entering):
-- [ ] `/maps/`: citations for ℙ¹-stabilization, stable complex and real realization, unstable fixed points and the
-  underlying map (Morel–Voevodsky 1999, Voevodsky ICM 1998, Bachmann 2018, …), read at their locators.
 - [ ] `c2_stable_pi_15_8`: a locator for the Bott class of $8+8\sigma$ in $C_2$-equivariant KO-theory and $\psi^3$ on it, and a
   second reading of the charts and of the order $8$ of the corrected $\rho\eta_4$.
 
@@ -303,12 +292,12 @@ Needs Konrad:
   SU(3), SU(4), Sp(2) to degree 27 integrally and to 36 at 2. Open: (1) $\pi_{29}(\operatorname{SO}(n))$ for $7\leq n\leq14$ is open in the source; $\pi_{28}(\operatorname{SO}(11))$ is one of two
   groups (entry `yang_2026_so_28_n11`). (2) The $3$-component of $\pi_{29}(\operatorname{SO}(n))$ for $n\leq14$: it comes from
   $\pi_{29}(\operatorname{Sp}(m))$, $m\leq6$, where the exact sequences leave several orders; the integral groups in degrees 26 to 28 are in (table `so_degrees_26_to_29_integral`). (4) No table at hand
-  for $\operatorname{SU}(n)$, $n\geq5$, and $\operatorname{Sp}(n)$, $n\geq3$, in degrees 24 to 29 (stable ranges: $\operatorname{Sp}(n)$ is stable below $4n+2$; $\operatorname{SU}(n)$ below $2n$); $\pi_{28}(\operatorname{SU}(3))$ integrally (is the
+  for $\operatorname{SU}(n)$, $n\geq5$, and $\operatorname{Sp}(n)$, $n\geq3$, in degrees 24 to 29 beyond the formulas for $\pi_{2n+r}$, $r\leq6$, and $\pi_{4n+r}$, $r\leq8$ (Mimura–Toda, Homotopy groups of symplectic groups, 1964, would give $\operatorname{Sp}(n)$ to degree 23; no copy) (stable ranges: $\operatorname{Sp}(n)$ is stable below $4n+2$; $\operatorname{SU}(n)$ below $2n$); $\pi_{28}(\operatorname{SU}(3))$ integrally (is the
   $3$-part, of order 9, cyclic?) and degree 29 of SU(3), SU(4), Sp(2) (the $3$-parts). (5) Kachi 1968 (Shinshu), the proofs, Oda 1978 and Furukawa 1978 outside degree 26, the proofs were not read; Mimura–Toda 1970 confirms the components at $p\geq5$ of $G_2$ and $F_4$ (cited); its proof on p. 326 has a false step that does not touch Theorem 4.2 (Dissent `mimura_toda_1970_thm_4_2_spin_step`).
 - [ ] The exceptional groups, what is left (SPEC §13.37). In: $G_2$, $F_4$ to degree 23 integrally ($\pi_{22}(F_4)=\mathbb{Z}/27$), the 2-primary parts of $E_6$, $E_7$, $E_8$ to degrees 22, 25, 28 (Kachi 1968),
   the 3-primary parts of $G_2$ to $E_8$ to degrees 36, 34, 34, 33, 36 (Kachi–Mimura 1999, base `three_primary`), the components at the primes $p\geq5$ of $F_4$ and $E_6$ to degrees 33 and 31 (Mimura–Toda 1970, base `p_geq_5`), at the primes $p\geq11$ of $E_7$ and $E_8$ to degrees 41 and 81 (base `p_geq_11`, Konrad, 2026-12-21; $\pi_{74}(E_8)$ left out, erratum `mimura_toda_1970_table_6_e8_degree_74`). Open: the 2-primary parts of $\pi_{24}$, $\pi_{27}$ of $G_2$ (not stated in Yang et al.; degrees 25, 26 and 28 are in),
-  everything of $F_4$ above 23 at 2 and at primes $\geq5$ above 33, integral groups of $E_6$ above 22 (the 2-primary parts stop there), of $E_7$, $E_8$ above the first ones (they need the components at 5 and 7, where neither group is quasi $p$-regular: no source at hand; Mimura's Handbook chapter
-  has tables), the table of Kachi–Mimura prints 0 for $\pi_{11}(E_6:3)$,
+  everything of $F_4$ above 23 at 2 and at primes $\geq5$ above 33, integral groups of $E_6$ above 22 (the 2-primary parts stop there), of $E_7$, $E_8$ above the first ones (they need the components at 5 and 7, where neither group is quasi $p$-regular: Mimura's Handbook chapter,
+  p. 973, has only the splittings there), the table of Kachi–Mimura prints 0 for $\pi_{11}(E_6:3)$,
   $\pi_{15}(E_6:3)$, entered as $\mathbb{Z}_3$ (erratum `kachi_mimura_1999_e6_degrees_11_15`; no finite summand, by the atlas's own argument from $E_6\simeq_{(3)}F_4\times B_2(9,17)$); $\pi_{26}(E_7:3)$ is "9 or 3" in the paper.
   Lean: all five groups are defined (`ExceptionalGroups.lean`), nothing about them is proved (not even that they are compact and connected); for $E_7$ and $E_8$ the identities behind the definitions (Yokota's Lemma 4.1.1, the Jacobi identity of $\mathfrak{e}_8^{\mathbb{C}}$) are checked only numerically (`lean/numerics/yokota_check.py`); open are these identities in Lean and the four maps
   ($G_2\to S^6$, $\operatorname{SU}(3)\to G_2$, $G_2\to\operatorname{SO}(7)$, $\operatorname{Spin}(9)\to F_4$).
@@ -329,9 +318,6 @@ Needs Konrad:
 - [ ] Later (Konrad, 2026-12-24): a general engine for several spectra, `research/several-spectra-plan.md`; first read arXiv 2412.10876. When to begin is in its §2.
 - [ ] Parked (Konrad, 2026-12-16: not now): a page on the K(1)-local sphere and the $v_1$-periodic part of each stem,
   `research/k1-local-page.md`.
-- [ ] The fixed point map on $s=2w$ (problem `c2_fixed_points_split_diagonal`, rule `fixed_points_split_2w`): a second reader for what the
-  second Claude session left out for $8\leq w\leq30$ ($\bar\sigma^2=\nu^2\kappa_1$, $\eta_4^2=0$, the two Ext computations, the generators); open from $w=31$. Best candidate found for a failure: $w=45$, where the
-  square of $\{\Delta h_1g\}$ is nonzero in $\pi_{90}(\mathrm{tmf})$; not computed.
 - [ ] Lean: `fixed_points_split` ($s>2w$) by the section $F(t,u,v)=f(t,u)\wedge f(t,v)$, additive because $t$ is shared (sharing more coordinates gives
   the smaller weights; needed at one stage past Freudenthal's range only), and `fixed_points_onto_2w` by $f\wedge f$ in the same file. To build:
   $S^n\wedge S^n$ with the swap as $S^{2n,n}$, and the degree of the diagonal on fixed points.

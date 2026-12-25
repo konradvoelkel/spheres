@@ -30,7 +30,7 @@ The pages of the Adams spectral sequence ([Ext](/ext/)) are drawn from [motivic-
 
 At the odd primes p = 3, 5, 7, 11, 13, 17, 19 and 23 the files are `/data/ext/adams-novikov-p.json`, for example [adams-novikov-3.json](/data/ext/adams-novikov-3.json): the E₂ page of the Adams–Novikov spectral sequence for s ≥ 2 ([Odd primes](/ext/odd/)). A row is a class: s, t (the degree divided by 2p − 2), Adams filtration, name, and its products with p, α₁ and β₁ as pairs of a row number (from 0) and a coefficient.
 
-The tables of Belmont and Isaksen over ℝ ([Over ℝ](/ext/motivic-r/)) are in [motivic-r-belmont-isaksen.json](/data/ext/motivic-r-belmont-isaksen.json): per table its number in the paper, the locator, `columns`, and rows with stem, filtration, weight, the class and its target in TeX. The factor ρʳ of a Bockstein differential is left out there, as in print.
+The tables of Belmont and Isaksen over ℝ ([Over ℝ](/ext/motivic-r/)) are in [motivic-r-belmont-isaksen.json](/data/ext/motivic-r-belmont-isaksen.json): per table its number in the paper, the locator, `columns`, and rows with stem, filtration, weight, the class and its target in TeX. The factor ρʳ of a Bockstein differential is left out there, as in print. [motivic-r-2.json](/data/ext/motivic-r-2.json) has the Bockstein differentials that our own program finds, without names: stem, filtration and weight of the source, the length r, and how many there are.
 
 ## The results and the sources
 

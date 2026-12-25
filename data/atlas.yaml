@@ -430,6 +430,18 @@ vocabularies:
           by: claude
           date: '2026-12-04'
           note: Written by Claude from the cited passages, read 2026-12-04 in Morel's manuscript (A1TopologyLNM.pdf).
+      example:
+        text: >-
+          Take $\mathbb{A}^3\smallsetminus0=S^{5,3}$, which is $S^2\wedge\mathbb{G}_m^{\wedge3}$. As a simplicial presheaf it is a double suspension, so it is simplicially 1-connected, and the theorem gives $\pi_0=\pi_1=0$ for the $\mathbb{A}^1$-homotopy sheaves. The bound is sharp: $\pi_2=\KMW_3$. Compare the points: over $\mathbb{R}$ they are $\mathbb{R}^3\smallsetminus0\simeq S^2$, with first group in degree 2, but over $\mathbb{C}$ they are $S^5$, with first group in degree 5. In $S^{p,q}$ only the $p-q$ simplicial circles count for the connectivity.
+        citations:
+          - {ref: Morel2012, locator: 'ms Introduction, Theorem 18 (p. 13)'}
+          - {ref: Morel2012, locator: 'ms Theorem 5.39 and Remark 5.41 (p. 195)'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25.
     - id: a1_hurewicz
       label: A¹-Hurewicz theorem
       category: foundations
@@ -447,6 +459,17 @@ vocabularies:
           by: claude
           date: '2026-12-04'
           note: Written by Claude from the cited passages, read 2026-12-04 in Morel's manuscript (A1TopologyLNM.pdf).
+      example:
+        text: >-
+          The sphere $S^{4,2}=S^2\wedge\mathbb{G}_m^{\wedge2}$ is 1-connected, so its $\pi_2$ is its first homology sheaf, the free strictly $\mathbb{A}^1$-invariant sheaf on $\mathbb{G}_m^{\wedge2}$. By Morel this is $\KMW_2$. For $S^{2,0}=S^2$ the same argument gives $\mathbb{Z}$, and for $S^{3,1}$ it gives $\KMW_1$. Contracting $\KMW_2$ twice gives $\KMW_0=\mathrm{GW}$: so $\pi_{4,2}(S^{4,2})(k)=\mathrm{GW}(k)$, where topology has the degree in $\mathbb{Z}$. For $S^{3,2}=\mathbb{A}^2\smallsetminus0$ the case $n=1$ needs care, since $\pi_1$ need not be abelian; here it is, and equals $\KMW_2$.
+        citations:
+          - {ref: Morel2012, locator: 'ms Theorem 5.39, Remarks 5.40 and 5.41 (p. 195)'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25.
     - id: contractions
       label: Contractions and 𝔾ₘ-loops
       category: foundations
@@ -518,6 +541,18 @@ vocabularies:
           by: claude
           date: '2026-12-04'
           note: Written by Claude from the cited passages, read 2026-12-04 in Morel's manuscript (A1TopologyLNM.pdf).
+      example:
+        text: >-
+          The projection $\mathbb{A}^3\smallsetminus0\to\mathbb{P}^2$ is a $\mathbb{G}_m$-torsor with 1-connected total space. So it is the universal covering, $\pi_1(\mathbb{P}^2)=\mathbb{G}_m$, and for $i\geq2$ the sheaves $\pi_i(\mathbb{P}^2)$ and $\pi_i(\mathbb{A}^3\smallsetminus0)$ agree: $\pi_2(\mathbb{P}^2)=\KMW_3$. On real points this is the double covering $S^2\to\mathbb{R}\mathrm{P}^2$ up to homotopy. For $\mathbb{P}^1$ the total space $\mathbb{A}^2\smallsetminus0$ is not simply connected, its $\pi_1$ is $\KMW_2$; then $\pi_1(\mathbb{P}^1)$ is an extension of $\mathbb{G}_m$ by $\KMW_2$, and it is not abelian.
+        citations:
+          - {ref: Morel2012, locator: 'ms Introduction, Theorem 27 (p. 17); p. 9 (π_1 of P¹ is not abelian)'}
+          - {ref: Morel2012, locator: 'ms Theorem 5.39 (p. 195)'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25. The remark on real points is the atlas’s.
     - id: hopf_fiber_sequences
       label: Hopf fibrations
       category: geometric
@@ -569,6 +604,19 @@ vocabularies:
           by: claude
           date: '2026-12-04'
           note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 1204.0770v5.
+      example:
+        text: >-
+          Over a perfect field of characteristic $\neq2$ take $\mathrm{Sp}_2\to\mathrm{Sp}_4\to\mathbb{A}^4\smallsetminus0$, with $\mathrm{Sp}_2=\mathrm{SL}_2\simeq\mathbb{A}^2\smallsetminus0$. The base is 2-connected with $\pi_3=\KMW_4$, so $\KMW_4\to\pi_2(\mathrm{SL}_2)\to\pi_2(\mathrm{Sp}_4)\to0$ is exact, and $\pi_2(\mathrm{Sp}_4)=\mathrm{K}^{\mathrm{Sp}}_3$ is stable. The left image $\mathbf{T}'_4$ is, up to a quotient of $\mathbf{I}^5$, a quotient of $\KM_4/12$. Topology shows the 12: from $\operatorname{Sp}(1)\to\operatorname{Sp}(2)\to S^7$ and $\pi_6(\operatorname{Sp}(2))=0$, the group $\mathbb{Z}=\pi_7(S^7)$ maps onto $\pi_6(S^3)=\mathbb{Z}/12$.
+        citations:
+          - {ref: AsokFasel2014Duke, locator: 'Proposition 2.2, Theorem 2.3, Corollary 2.4 (v5, p. 6); Theorem 2.6 (p. 7)'}
+          - {ref: AsokFasel2014Duke, locator: 'Theorem 3.3 (v5, p. 10), with n = 1'}
+          - {ref: MimuraHandbook1995, locator: '§3.2, the table (p. 970): π_6 of Sp(1) and Sp(2)'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25. The comparison with topology is the atlas’s.
     - id: hermitian_k_theory
       label: Hermitian K-theory and Bott periodicity
       category: comparison
@@ -642,6 +690,18 @@ vocabularies:
           by: claude
           date: '2026-12-04'
           note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 2306.04631v3.
+      example:
+        text: >-
+          In characteristic 0 take $S^{7,4}=\mathbb{A}^4\smallsetminus0$, so $p=7$, $q=4$ and $a=\min(13,14)=13$. The fiber of the map to the stable object is weakly $S^{13,8}$-cellular, hence 4-connected, since $13-8=5$. So $\pi_i(S^{7,4})$ is already stable for $i\leq4$. With the stable result of Röndigs, Spitzweck and Østvær this gives $0\to\KM_{6-j}/24\to\pi_{4+j,j}(S^{7,4})\to\mathbf{GW}^{4-j}_{5-j}$. The 24 is that of the classical $\pi_{10}(S^7)=\mathbb{Z}/24$, which is stable as well.
+        citations:
+          - {ref: AsokBachmannHopkins2023, locator: 'Theorem 1 (v3, p. 3) and Theorem 6.3.3 (p. 67)'}
+          - {ref: AsokBachmannHopkins2023, locator: 'Theorem 7.2.1 (v3, p. 70), with d = 4'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25. The connectivity of the fiber is the atlas’s reading of the theorem.
     - id: motivic_ehp
       label: Simplicial EHP sequence
       category: comparison
@@ -675,6 +735,17 @@ vocabularies:
             JSTOR scan (pp. 170, 183) by claude-opus-5-5, 2026-12-04, for the classical James construction only. The sentence on
             HP from AWW Theorems 4.4.1 and 2, read on the page images of arXiv 1507.05152v2 (pp. 3, 38–39) by claude-opus,
             2026-12-06; its specialization p = 2 matching ABH's d^1 is the atlas's.
+      example:
+        text: >-
+          Over $\mathbb{R}$ an element of $\mathrm{GW}$ has a rank, seen on complex points, and a signature, seen on real points. For $S^{3,1}$ we have $p=2$, $q=1$, and $\mathrm{HP}=1-\epsilon=1+\langle-1\rangle=h$ has rank 2 and signature 0. These are the two classical answers at once: the complex points are $S^3$, and $[\iota_4,\iota_4]$ has Hopf invariant $\pm2$; the real points are $S^2$, and $[\iota_3,\iota_3]$ has Hopf invariant 0. In general the rank is $1-(-1)^{p+q}$, as for $S^{p+q}$, and the signature $1-(-1)^p$, as for $S^p$.
+        citations:
+          - {ref: AsokWickelgrenWilliams2017, locator: 'Theorem 4.4.1 and the text after it (v2, pp. 38–40)'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25. The evaluation for S^{3,1} is the one the paper gives for p even and q odd.
     - id: slice_spectral_sequence
       label: Slices and stable stems
       category: spectral_sequence
@@ -720,6 +791,19 @@ vocabularies:
           by: claude
           date: '2026-12-04'
           note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 1209.5631v4; arXiv 1604.00365v2.
+      example:
+        text: >-
+          Apply complex realization to $12\nu=\eta^2\eta_{\mathrm{top}}$. Both $\eta$ and $\eta_{\mathrm{top}}$ go to the classical $\eta\in\pi_1^s$, and $\nu$ goes to the classical $\nu$, so one gets $12\nu=\eta^3$, the element of order 2 in $\pi_3^s=\mathbb{Z}/24$. Unstably, over $\mathbb{C}$, Asok and Fasel find $\pi_{8,5}(\mathbb{A}^3\smallsetminus0)=\mathbb{Z}/24$, generated by a connecting map $\delta$; realization sends it to a generator of $\pi_8(S^5)$, a unit times the suspension of the Hopf map $S^7\to S^4$. So the 24 of the image of J is present before any stabilization to the motivic sphere spectrum.
+        citations:
+          - {ref: RondigsSpitzweckOstvaer2019, locator: '§1.2 (v2, p. 2)'}
+          - {ref: AsokFasel2015JAMS, locator: '§5 (v4, pp. 22–24)'}
+          - {ref: Hatcher2002, locator: '§4.2 (p. 385): η³ = 12ν'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25. That realization turns the relation into the classical one is the atlas’s remark.
     - id: complex_realization
       label: Complex realization
       category: realization
@@ -796,6 +880,18 @@ vocabularies:
           by: claude
           date: '2026-12-04'
           note: Written by Claude from the cited remark, read 2026-12-04 in Morel's manuscript. The last sentence describes the atlas's use.
+      example:
+        text: >-
+          The sphere $S^{2,2}=\mathbb{G}_m^{\wedge2}$ has no simplicial circle. It is a sheaf of sets, and $\mathbb{A}^1$-invariant, so it is its own localization: all $\pi_i$ with $i\geq1$ vanish. Yet its complex points are $S^2$, with $\pi_3=\mathbb{Z}$, and after one suspension $S^{3,2}=\mathbb{A}^2\smallsetminus0$ has $\pi_1=\KMW_2$. So the spheres $S^{q,q}$ are far from the stable range, and their rows in the atlas are $0$ in positive simplicial degree.
+        citations:
+          - {ref: Morel2012, locator: 'ms Introduction, Remark 8 (p. 9)'}
+          - {ref: Morel2012, locator: 'ms Remark 5.41 (p. 195): a smash power of G_m is A¹-invariant'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25. The comparison with the complex points is the atlas’s.
     - id: affine_grassmannians
       label: Affine Grassmannians and exotic periodicity
       category: geometric
@@ -874,6 +970,18 @@ vocabularies:
           by: claude-opus-5-5
           date: '2026-12-04'
           note: Written by Claude from the cited passages, read 2026-12-04 in May's manuscript and tom Dieck's book (rendered pages), arXiv 2408.15891v1 and 2002.04880v1. May and tom Dieck state the theorem first-hand (May says it is due first to Hauschild); Yavuz and Szymik quote it.
+      example:
+        text: >-
+          Let $G=C_2$ and suspend by $V=\sigma$; then $V^{C_2}=0$, and the conditions are $\nu(e)\leq2c^e(Y)+1$ and $\nu(C_2)\leq c^e(Y)$. For $X=Y=S^n$ the second allows only $\nu(C_2)=n-1<\dim X^{C_2}=n$: no statement, and in fact $\mathbb{Z}$ becomes $\mathbb{Z}^2$. For $X=Y=S^{n+\sigma}$, $n\geq1$, it allows $\nu(C_2)=n$: the suspension is onto. For $S^{n+2\sigma}$ it allows $n+1$: an isomorphism, and so from there on. The new $\mathbb{Z}$ records the degree on the fixed points: a map of $S^n$, with trivial action, cannot choose it separately.
+        citations:
+          - {ref: May1996, locator: 'Theorem IX.1.4 (ms p. 95)'}
+          - {ref: tomDieck1987, locator: 'II (2.6), (2.8)–(2.10) (pp. 107–108)'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, May read 2026-12-25, tom Dieck earlier. The dimension functions were worked out by the atlas; the groups agree with tom Dieck’s.
     - id: motivic_adams_spectral_sequence
       label: Motivic Adams spectral sequence
       category: spectral_sequence
@@ -1080,6 +1188,18 @@ vocabularies:
             Written by Claude from the cited passages, read 2026-12-04 on the page images of the journal version. The slope
             $1/5$ rewrites Theorem 1.1(c), $E_\infty^{s,t}=0$ for $6s>t+12$, in the coordinates (stem $t-s$, filtration $s$);
             that rewriting is the atlas's.
+      example:
+        text: >-
+          Read the 2-primary stable stems 7, 8 and 9 off the theorem. Stem 7: $4k=8$, so $\rho=4$ and filtration 1 gives $\mathbb{Z}/16$, all of the 2-part of $\pi_7^s=\mathbb{Z}/240$. Stem 8: filtration 1 gives one $\mathbb{Z}/2$; the group is $(\mathbb{Z}/2)^2$, so one more class lies in higher filtration. Stem 9: filtrations 0 and 1 give a $\mathbb{Z}/2$ each; the group is $(\mathbb{Z}/2)^3$, so again one class is left. These two leftover classes are not $v_1$-periodic.
+        citations:
+          - {ref: Mahowald1981bo, locator: 'Theorem 1.1 (pp. 365–366)'}
+          - {ref: Toda1962, locator: 'Ch. XIV, table of G_k with generators, p. 189'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25. The comparison with Toda’s table is the atlas’s.
     - id: ehp_spectral_sequence
       label: EHP sequence (classical)
       category: spectral_sequence
@@ -1183,6 +1303,19 @@ vocabularies:
             Written by Claude from the cited passages, read 2026-12-04 (Quillen on the page images of pp. 67–68 and in the text of p. 69; Ravenel on
             the page image of p. 409). Adams's papers J(X) I–IV, where the consequences for the stems are drawn, were not read
             for this technique.
+      example:
+        text: >-
+          Let $x$ generate $\widetilde{KO}(S^4)=\mathbb{Z}$. On $S^4$ the operation $\psi^k$ is multiplication by $k^2$, so the theorem says $k^n(k^2-1)J(x)=0$ for some $n$. With $k=2$ the order of $J(x)$ divides $2^n\cdot3$, with $k=3$ it divides $3^m\cdot8$; together it divides 24. This is the best possible bound: $J(x)$ corresponds to an element of $\pi_3^s=\mathbb{Z}/24$, and the image of J is the whole group. The same computation on $S^8$, with $k^4-1$, gives 240.
+        citations:
+          - {ref: Quillen1971, locator: 'Theorem 1.1 (p. 68)'}
+          - {ref: HatcherVBKT, locator: 'Proposition 2.21 (p. 64): ψ^k on the K-theory of S^(2n) is multiplication by k^n'}
+          - {ref: HatcherVBKT, locator: 'Chapter 4, introduction (p. 107): the order of the image of J'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25. Hatcher states ψ^k for complex K-theory; complexification is injective on S^4 and S^8. The arithmetic is the atlas’s.
     - id: milnor_moore
       label: Rational homotopy of H-spaces (Milnor–Moore)
       category: foundations
@@ -1248,6 +1381,18 @@ vocabularies:
           by: claude-opus-5-5
           date: '2026-12-05'
           note: Written by Claude from the cited passages, read 2026-12-05 on the page images of Konrad's JSTOR scan.
+      example:
+        text: >-
+          Take $p=3$. First order: $H^1(BP_*)$ is generated by $\alpha_{s3^n/n+1}$ of order $3^{n+1}$, in stem $4s3^n-1$, for $s$ prime to 3. So the stems 3 and 7 get $\mathbb{Z}/3$ and stem 11 gets $\mathbb{Z}/9$, the 3-primary image of J. Second order: the first class of $H^2(BP_*)$ is $\beta_1$, of internal degree $2(p^2-1)-2(p-1)=12$, hence in stem 10. It gives the $\mathbb{Z}/3$ in $\pi_{10}^s=\mathbb{Z}/6$, the first 3-torsion that J does not explain.
+        citations:
+          - {ref: MillerRavenelWilson1977, locator: 'Theorem 2.2 and Remark 2.3 (p. 477)'}
+          - {ref: MillerRavenelWilson1977, locator: 'Theorem 2.6 (p. 478)'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25. The stems and the comparison with the 3-primary groups are the atlas’s.
     - id: goodwillie_tower
       label: Goodwillie tower of the identity
       category: foundations
@@ -1277,6 +1422,18 @@ vocabularies:
             Written by Claude from the cited passages, read 2026-12-07 on the page images of the journal version (Konrad's
             copy, sha256 e8ce1b87b60a), pp. 744–747 and 778. Serre's and Mahowald–Thompson's theorems are as Arone and
             Mahowald state them, not read in the originals.
+      example:
+        text: >-
+          Start with $S^3$. The first stage is $\Omega^\infty\Sigma^\infty S^3$, and every further layer has only torsion. So $\pi_*(S^3)\otimes\mathbb{Q}$ is that of the stable sphere, one $\mathbb{Q}$ in degree 3. For $S^2$ the tower is twice as long, and the layer $D_2$ counts rationally too: the stable part gives $\mathbb{Q}$ in degree 2, $D_2$ a second one in degree 3, where $\pi_3(S^2)=\mathbb{Z}$ is generated by the Hopf map. At $p=2$ two stages, $D_1$ and $D_2$, already see all $v_1$-periodic homotopy of $S^3$.
+        citations:
+          - {ref: AroneMahowald1999, locator: 'Theorem 0.1 and Theorem 4.1 (p. 747)'}
+          - {ref: AroneMahowald1999, locator: 'Introduction (pp. 744–745): Serre’s theorem for v₀, Mahowald–Thompson for v₁'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25. The remark on S² is the atlas’s conclusion from the statement for even spheres and Serre’s theorem.
   maps:
     - id: complex_unstable
       label: Complex realization
@@ -2271,6 +2428,8 @@ references:
     pages: 2561–2601
     arxiv: '1204.0770'
     doi: '10.1215/00127094-2819299'
+    read: >-
+      Read as arXiv 1204.0770v5, at the places cited; the page numbers are those of that version. The published version was not compared.
   - id: AsokFasel2014Spheres
     type: article
     authors: [Aravind Asok, Jean Fasel]
@@ -2398,6 +2557,8 @@ references:
     year: 2002
     venue: Cambridge University Press
     url: https://pi.math.cornell.edu/~hatcher/AT/AT.pdf
+    read: >-
+      Read in the author's online edition, at the places cited; the page numbers are those printed there.
   - id: HatcherVBKT
     type: book
     authors: [Allen Hatcher]
@@ -2552,6 +2713,8 @@ references:
     year: 2008
     venue: Rankin Lectures, University of Glasgow, slides
     url: https://math.ucr.edu/home/baez/numbers/24.pdf
+    read: >-
+      Read: slides 3, 9 and 14.
   - id: Freed2012Bordism
     type: misc
     authors: [Daniel S. Freed]
@@ -2559,6 +2722,8 @@ references:
     year: 2012
     venue: lecture notes, M392C, University of Texas at Austin
     url: https://people.math.harvard.edu/~dafr/M392C-2012/Notes/lecture5.pdf
+    read: >-
+      Read in the notes on the author's page, at the places cited (pp. 4–9).
   - id: IsaksenWangXu2023
     type: article
     authors: [Daniel C. Isaksen, Guozhen Wang, Zhouli Xu]
@@ -2604,8 +2769,11 @@ references:
     volume: '104'
     pages: 637–665
     doi: 10.1007/BF01457962
+    contains: >-
+      The maps $S^3\to S^2$ form infinitely many classes (Satz I), by the invariant $\gamma$, the linking number of the preimages of two points (Satz II and p. 638).
+      The map $z=(x_1+ix_2)/(x_3+ix_4)$ has great circles as preimages, any two of them linked with linking number $\pm1$, so $\gamma=\pm1$ (p. 655).
     read: >-
-      Not read yet.
+      Read in a scan of the journal: the introduction with Satz I and II (pp. 637–638) and the example of the map with great circles as fibres (p. 655).
   - id: Mondal2025
     type: preprint
     authors: [Trishan Mondal]
@@ -2627,6 +2795,7 @@ references:
     arxiv: '1602.08356'
     doi: '10.2140/akt.2018.3.331'
     contains: >-
+      The atlas cites nothing from it.
       Definition 4.11: the shifted stable $\mathbb{A}^1$-connectivity property of a noetherian scheme of
       dimension $d$ ($\mathbb{A}^1$-localization takes $i$-connective $S^1$-spectra to $(i-d)$-connective ones).
       Question 4.12: does every regular one have it? Remark 4.13: known for fields and, by Theorem 4.16, for
@@ -3779,6 +3948,18 @@ references:
       Notation: $n$ for $\mathbb{Z}/n$, $\infty$ for $\mathbb{Z}$, $(2)^k$ for $(\mathbb{Z}/2)^k$.
     read: >-
       Read in the journal version.
+  - id: MimuraHandbook1995
+    type: incollection
+    authors: [Mamoru Mimura]
+    title: Homotopy theory of Lie groups
+    year: 1995
+    venue: 'Handbook of Algebraic Topology (ed. I. M. James), Elsevier, Chapter 19'
+    pages: 951–991
+    contains: >-
+      A survey. §3.2 has a table of $\pi_k(G)$ for $6\leq k\leq15$ and the simple groups of low rank (p. 970), and formulas for $\pi_{2n+r}(\operatorname{SU}(n))$, $r\leq6$,
+      and $\pi_{4n+r}(\operatorname{Sp}(n))$, $2\leq r\leq8$ (p. 971), without proofs. §4 lists the splittings of the exceptional groups at the primes without torsion (p. 973).
+    read: >-
+      Read: pp. 968–973.
   - id: MimuraMoriOda1975
     type: article
     authors: [Mamoru Mimura, Masamitsu Mori, Nobuyuki Oda]
@@ -3820,7 +4001,7 @@ references:
     volume: '46'
     pages: 1–19
     read: >-
-      Not read yet: the record is taken from the bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara (arXiv
+      The printed article after the preprint of Inoue and Mukai (`InoueMukai2012`), with the same title and a third author. Not read: the record is taken from the bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara (arXiv
       2610.28447v4, pp. 270–273), which attributes to it the groups cited from it here.
   - id: MiyauchiMukai2017
     type: article
@@ -3836,7 +4017,7 @@ references:
     notation: >-
       Everything is localized at 2.
     read: >-
-      Read: pp. 319–321 (Theorem 1.1) and p. 361 (§5, $\pi^9_{42}$).
+      Read: pp. 319–327 (Theorem 1.1 and the relations of §2), §5 and §6 (pp. 355–381). The proofs were not checked.
   - id: YangWu2025
     type: article
     authors: [Juxin Yang, Jie Wu]
@@ -4004,6 +4185,7 @@ references:
     authors: [Tomohisa Inoue, Juno Mukai]
     title: The 2-components of the 31-stem homotopy groups of the 9 and 10-spheres
     year: 2012
+    venue: 'arXiv; printed with a third author as `InoueMiyauchiMukai2015`'
     arxiv: '1210.0995'
     contains: >-
       Theorem 1.1 determines the 2-primary components $\pi^9_{40}$ and $\pi^{10}_{41}$ that Oda (1979, Theorem
@@ -4092,11 +4274,11 @@ references:
     pages: 299–316
     doi: 10.1090/conm/181/02039
     contains: >-
-      Corrects Kochman's 1990 book in the stems 54–64 (its §§2–3 replace pp. 226–253 there).
+      Corrects Kochman's 1990 book in the stems 54–64 (its §§2–3 replace pp. 226–253 there). States $\pi^s_{61}=0$ at 2 (pp. 300, 312).
     notation: >-
       All spectra are localized at 2.
     read: >-
-      Read: p. 299 (§1) and p. 312 (§5, the table of the 2-primary stems 54–64), in the publisher's PDF.
+      Read: pp. 299–300 (§1) and p. 312 (§5, the table of the 2-primary stems 54–64), in the publisher's PDF.
   - id: KahnPriddy1978
     type: article
     authors: [Daniel S. Kahn, Stewart B. Priddy]
@@ -5029,11 +5211,11 @@ references:
     venue: Trudy Matematicheskogo Instituta imeni V. A. Steklova (Proc. Steklov Inst. Math.)
     volume: '246'
     pages: 106–115
+    arxiv: 'math/0301013'
     contains: >-
-      Cited as the proof of $s_0(\mathbb{1})=H\mathbb{Z}$ in characteristic $0$, as Levine reports it (The
-      homotopy coniveau tower, arXiv v1, p. 5).
+      Theorem 6.6: $s_0(\mathbb{1})=H_{\mathbb{Z}}$ over a field of characteristic $0$.
     read: >-
-      Not read yet.
+      Read as arXiv math/0301013v1 (dated December 2002): Theorem 6.6 and its proof (p. 15). The published version was not compared.
   - id: Levine2008
     type: article
     authors: [Marc Levine]
@@ -5559,6 +5741,7 @@ references:
     year: 1964
     venue: Princeton University
     contains: >-
+      The atlas cites nothing from it.
       Its two published parts were read instead: the announcement *The cohomology of the Steenrod algebra;
       stable homotopy groups of spheres* (Bull. AMS 71, 1965; `May1965`) and *The cohomology of restricted Lie
       algebras and of Hopf algebras* (J. Algebra 3, 1966).
@@ -5580,6 +5763,8 @@ references:
     venue: Contemporary Mathematics 19 (American Mathematical Society)
     pages: 9–23
     doi: '10.1090/conm/019/711039'
+    contains: >-
+      The atlas cites nothing from it.
     read: >-
       Not read: the record is taken from the reference lists of the papers that cite it, among them
       Barratt–Jones–Mahowald 1984 (`BarrattJonesMahowald1984`, read).
@@ -5697,7 +5882,7 @@ references:
     volume: '104'
     doi: '10.2307/1971055'
     read: >-
-      Not read yet; cited as Kolderup–Röndigs–Østvær and Blumberg–Mandell cite it.
+      Not read: no copy at hand; cited as Kolderup–Röndigs–Østvær and Blumberg–Mandell cite it.
   - id: BelmontShimomura2022
     type: article
     authors: [Eva Belmont, Katsumi Shimomura]
@@ -6407,7 +6592,7 @@ references:
     pages: 964–1029
     doi: '10.2307/2372843'
     read: >-
-      Not read yet; the statements on the first non-zero homotopy groups of $E_6$, $E_7$, $E_8$ are taken from
+      Not read: no copy at hand; the statements on the first non-zero homotopy groups of $E_6$, $E_7$, $E_8$ are taken from
       Kachi 1968, §1 (p. 109), which attributes them to it.
   - id: Harper1974
     type: incollection
@@ -8076,6 +8261,44 @@ rules:
       note: >-
         Kervaire read on the page image of p. 161, Mimura–Toda on that of p. 218.
     added: '2026-12-17'
+  - id: su_2n_plus_5_zero
+    atlas: classical_su
+    title: '$\pi_{2n+5}(\operatorname{SU}(n))=0$ for $n\equiv6,10\pmod{12}$'
+    kind: vanishing
+    where: n >= 4 and n % 4 == 2 and n % 3 != 2 and i == 2*n + 5
+    base: {id: integral}
+    status: proved
+    statement: >-
+      $\pi_{2n+5}(\operatorname{SU}(n))\cong\pi_{2n+5}(\operatorname{SU}(n+1))=0$ for $n\equiv6,10\pmod{12}$, where $\gcd(n+4,24)/2=1$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971.
+    added: '2026-12-25'
+  - id: sp_4n_plus_5_zero
+    atlas: classical_sp
+    title: '$\pi_{4n+5}(\operatorname{Sp}(n))=0$ for $n\equiv3,5\pmod6$'
+    kind: vanishing
+    where: n >= 1 and n % 2 == 1 and n % 3 != 1 and i == 4*n + 5
+    base: {id: integral}
+    status: proved
+    statement: >-
+      $\pi_{4n+5}(\operatorname{Sp}(n))=0$ for $n\equiv3,5\pmod6$, where $\gcd(24,n+2)=1$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971.
+    added: '2026-12-25'
   - id: su_2n_plus_3_zero
     atlas: classical_su
     title: '$\pi_{2n+3}(\operatorname{SU}(n))=0$ for $n\equiv7,11\pmod{12}$'
@@ -8316,13 +8539,13 @@ map_rules:
       a power of 2, since then $2x^2=0$. This settles $w=7$. For $x$ of order 2 the condition is that $ix^2$ is divisible by 2. The cells give:
       $2i=i\eta=0$ for $w\equiv1$ mod 4; $i\eta$ divisible by 2 for $w\equiv2$ mod 4; $i\nu^2=0$ for $w\equiv3$ mod 8. What is left up to 30 is
       $x^2=0$ (for $w=6$, $\nu^4=0$), except: $w=14$, $\kappa^2=\epsilon\bar\kappa$, where $i\epsilon$ is divisible by 2 because
-      $\epsilon\in\langle\eta,\nu^2,2\rangle$ modulo $\eta\sigma$; $w=19$, $\bar\sigma^2=\nu^2\kappa_1$; $w=25$ (and 17), where $i\mu=2u$ from
+      $\epsilon\in\langle\eta,\nu^2,2\rangle$ modulo $\eta\sigma$; $w=19$, $\bar\sigma^2$ is $0$ or $\nu^2\kappa_1$; $w=25$ (and 17), where $i\mu=2u$ from
       $\mu\in\langle\eta,2,\alpha\rangle$ with $\alpha$ divisible by 2, so $i\mu^2=2u\mu=0$. At $w=18$ and $20$ the generators of order 8
       have $4x^2=0$, as $4\pi_{36}=4\pi_{40}=0$ at 2.
     citations:
       - {ref: ArakiIriye1982, locator: 'Proposition 4.2 (p. 15), Corollary 4.7 and Proposition 4.8 (p. 18)', note: 'the sum formula, Sq(mx) = m Sq(x) + m(m−1)/2 · δ₁ξ̃⁻¹(x²), and the splitting for s > 2w'}
       - {ref: ArakiIriye1982, locator: 'Proposition 5.2 (p. 18); pp. 27, 32 and 38', role: confirmation, note: 'w = 0: θ with φ∘θ = id; the groups π^S_{1,1}, π^S_{2,2}, π^S_{3,3}, split at w = 1, 2, 3'}
-      - {ref: Crabb1980, locator: 'Proposition (4.6) (p. 28), Lemma (4.10) (p. 33)', note: 'the fixed point sequence with stunted projective spaces; the sum formula'}
+      - {ref: Crabb1980, locator: 'Proposition (4.6) (p. 30), Lemma (4.10) (p. 33)', note: 'the fixed point sequence with stunted projective spaces; the sum formula'}
       - {ref: IsaksenWangXu2023, locator: 'Table 1 (v3, pp. 5–6); Lemma 7.137 (p. 89); Table 24, rows (16,2,9) and (20,4,11) (p. 120)', note: 'the groups; θ₄² = 0; ση₄ detected by h₄c₀; κ² = εκ̄'}
       - {ref: Toda1962, locator: 'pp. 189–190, with Theorem 14.1', note: 'generators; ε ∈ ⟨ν², 2ι, η⟩; νε = ησ² = ε² = ν̄² = 0, μ² = ημ̄, σμ = ηρ'}
       - {ref: Adams1966, locator: 'Proposition 3.2 (p. 28); Theorem 12.13 (p. 68), Example 12.15 (p. 69)', note: 'μ_{8s+1} ∈ {η, 2, α_s} of order 2; e-invariants of products'}
@@ -8336,9 +8559,8 @@ map_rules:
         The cited pages read on the page images on 2026-12-16, Crabb's (4.6) and Isaksen–Wang–Xu's Lemma 7.137 and Table
         24 in the text layer; Araki–Iriye's pp. 27, 32, 38 on 2026-12-15. The argument is the atlas's, drafted by
         Claude. A second Claude session checked the criterion, the cases $w=6,7$, the relations on the bottom cell, and
-        $w=14,19$ given their inputs. Without a second reader are $\bar\sigma^2=\nu^2\kappa_1$, $\eta_4^2=0$, the list
-        of generators up to $w=30$, Crabb's page, and two Ext computations by a program of Claude's ($h_1^2h_4^2=0$,
-        $c_1^2\neq0$).
+        $w=14,19$ given their inputs. On 2026-12-25 a third session went through every generator for $8\leq w\leq30$ and
+        read Crabb's pp. 30 and 33 on the page images. $h_1^2h_4^2=0$ is confirmed by the atlas's Ext table, which agrees with published tables. $c_1^2\neq0$ is not needed: $\bar\sigma^2$ has filtration at least 6, where $\pi_{38}$ has only $\nu^2\kappa_1$, and $i\nu^2=0$. No person has read the argument.
     added: '2026-12-16'
   - id: afw_real_mw_line
     title: Real realization on the Milnor–Witt line of $\mathbb{A}^n\smallsetminus0$
@@ -13085,6 +13307,7 @@ families:
       suspensions have degree $k$, so the group is infinite and the degree an isomorphism.
     techniques: []
     citations:
+      - {ref: Hopf1931, locator: 'Introduction, p. 638 and footnote 1', note: 'maps S^n → S^n are classified by the degree, after Brouwer (1911) and Hopf (Math. Annalen 96, 1926); the paper of 1926 was not read'}
       - {ref: Hatcher2002, locator: 'Corollary 4.25 and its proof (p. 361)', note: 'π_n(S^n) ≈ Z, generated by the identity map, for all n ≥ 1; the degree map π_n(S^n) → Z is an isomorphism'}
       - {ref: Hatcher2002, locator: '§2.2, the degree, property (c) (p. 134)', note: 'that maps of equal degree are homotopic is "a fundamental theorem of Hopf from around 1925", proved in Corollary 4.25'}
     verification:
@@ -16171,6 +16394,431 @@ families:
       note: >-
         Read on the page images of pp. 216–218, with the correction of two misprints. The cases $n=1$ ($\mathbb{Z}/12=\pi_6(S^3)$) and $n=2$ ($\mathbb{Z}/120$, Mimura–Toda 1964) agree.
     added: '2026-12-17'
+  - id: su_2n_plus_4_even
+    atlas: classical_su
+    title: '$\pi_{2n+4}(\operatorname{SU}(n))$ for even $n$'
+    params: [n, i]
+    where: n >= 4 and n % 2 == 0 and i == 2*n + 4
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(n+2)*gcd24(n)//48}', plain: 'Z/@{factorial(n+2)*gcd24(n)//48}'}
+    statement: >-
+      $\pi_{2n+4}(\operatorname{SU}(n))\cong\mathbb{Z}/\tfrac{(n+2)!\,\gcd(24,n)}{48}$ for even $n\geq4$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: su_2n_plus_4_odd
+    atlas: classical_su
+    title: '$\pi_{2n+4}(\operatorname{SU}(n))$ for odd $n$'
+    params: [n, i]
+    where: n >= 3 and n % 2 == 1 and i == 2*n + 4
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(n+2)*gcd24(n+3)//24}', plain: 'Z/@{factorial(n+2)*gcd24(n+3)//24}'}
+    statement: >-
+      $\pi_{2n+4}(\operatorname{SU}(n))\cong\mathbb{Z}/\tfrac{(n+2)!\,\gcd(24,n+3)}{24}$ for odd $n\geq3$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: su_2n_plus_5_odd
+    atlas: classical_su
+    title: '$\pi_{2n+5}(\operatorname{SU}(n))$ for odd $n$'
+    params: [n, i]
+    where: n >= 3 and n % 2 == 1 and i == 2*n + 5
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{gcd24(n+1)}', plain: 'Z/@{gcd24(n+1)}'}
+    statement: >-
+      $\pi_{2n+5}(\operatorname{SU}(n))\cong\pi_{2n+5}(\operatorname{SU}(n+1))$, cyclic of order $\gcd(n+1,24)$ for odd $n\geq3$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The book writes the group as that of $\operatorname{U}(n+1)$ in the same degree; the order is that of its formula one or two degrees lower with $n+1$ in the place of $n$. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: su_2n_plus_5_even
+    atlas: classical_su
+    title: '$\pi_{2n+5}(\operatorname{SU}(n))$ for even $n$'
+    params: [n, i]
+    where: n >= 4 and n % 2 == 0 and (n % 4 == 0 or n % 3 == 2) and i == 2*n + 5
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{gcd24(n+4)//2}', plain: 'Z/@{gcd24(n+4)//2}'}
+    statement: >-
+      $\pi_{2n+5}(\operatorname{SU}(n))\cong\pi_{2n+5}(\operatorname{SU}(n+1))$, cyclic of order $\gcd(n+4,24)/2$ for even $n\geq4$; it is $0$ where that is $1$ (`su_2n_plus_5_zero`).
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The book writes the group as that of $\operatorname{U}(n+1)$ in the same degree; the order is that of its formula one or two degrees lower with $n+1$ in the place of $n$. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: su_2n_plus_6_0
+    atlas: classical_su
+    title: '$\pi_{2n+6}(\operatorname{SU}(n))$ for $n\equiv0\pmod4$'
+    params: [n, i]
+    where: n >= 4 and n % 4 == 0 and i == 2*n + 6
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(n+3)*gcd24(n+4)//24}\oplus\mathbb{Z}/2', plain: 'Z/@{factorial(n+3)*gcd24(n+4)//24} + Z/2'}
+    statement: >-
+      $\pi_{2n+6}(\operatorname{SU}(n))\cong\pi_{2n+6}(\operatorname{SU}(n+1))\oplus\mathbb{Z}/2$ for $n\equiv0\pmod4$, and the first summand is cyclic of order $(n+3)!\,\gcd(24,n+4)/24$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The book writes the group as that of $\operatorname{U}(n+1)$ in the same degree; the order is that of its formula one or two degrees lower with $n+1$ in the place of $n$. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: su_2n_plus_6_1
+    atlas: classical_su
+    title: '$\pi_{2n+6}(\operatorname{SU}(n))$ for $n\equiv1\pmod4$'
+    params: [n, i]
+    where: n >= 5 and n % 4 == 1 and i == 2*n + 6
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(n+3)*gcd24(n+1)//48}\oplus\mathbb{Z}/2', plain: 'Z/@{factorial(n+3)*gcd24(n+1)//48} + Z/2'}
+    statement: >-
+      $\pi_{2n+6}(\operatorname{SU}(n))\cong\pi_{2n+6}(\operatorname{SU}(n+1))\oplus\mathbb{Z}/2$ for $n\equiv1\pmod4$, $n\geq5$, and the first summand is cyclic of order $(n+3)!\,\gcd(24,n+1)/48$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The book writes the group as that of $\operatorname{U}(n+1)$ in the same degree; the order is that of its formula one or two degrees lower with $n+1$ in the place of $n$. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: su_2n_plus_6_2
+    atlas: classical_su
+    title: '$\pi_{2n+6}(\operatorname{SU}(n))$ for $n\equiv2\pmod4$'
+    params: [n, i]
+    where: n >= 6 and n % 4 == 2 and i == 2*n + 6
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(n+3)*gcd24(n+4)//24}', plain: 'Z/@{factorial(n+3)*gcd24(n+4)//24}'}
+    statement: >-
+      $\pi_{2n+6}(\operatorname{SU}(n))\cong\pi_{2n+6}(\operatorname{SU}(n+1))$ for $n\equiv2\pmod4$, $n\geq6$, cyclic of order $(n+3)!\,\gcd(24,n+4)/24$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The book writes the group as that of $\operatorname{U}(n+1)$ in the same degree; the order is that of its formula one or two degrees lower with $n+1$ in the place of $n$. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: su_2n_plus_6_3
+    atlas: classical_su
+    title: '$\pi_{2n+6}(\operatorname{SU}(n))$ for $n\equiv3\pmod4$'
+    params: [n, i]
+    where: n >= 3 and n % 4 == 3 and i == 2*n + 6
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(n+3)*gcd24(n+1)//48}', plain: 'Z/@{factorial(n+3)*gcd24(n+1)//48}'}
+    statement: >-
+      $\pi_{2n+6}(\operatorname{SU}(n))\cong\pi_{2n+6}(\operatorname{SU}(n+1))$ for $n\equiv3\pmod4$, cyclic of order $(n+3)!\,\gcd(24,n+1)/48$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The book writes the group as that of $\operatorname{U}(n+1)$ in the same degree; the order is that of its formula one or two degrees lower with $n+1$ in the place of $n$. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: sp_4n_plus_3
+    atlas: classical_sp
+    title: '$\pi_{4n+3}(\operatorname{Sp}(n))$'
+    params: [n, i]
+    where: n >= 1 and i == 4*n + 3
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+    statement: >-
+      $\pi_{4n+3}(\operatorname{Sp}(n))\cong\mathbb{Z}/2$ for all $n\geq1$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: sp_4n_plus_4_even
+    atlas: classical_sp
+    title: '$\pi_{4n+4}(\operatorname{Sp}(n))$ for even $n$'
+    params: [n, i]
+    where: n >= 2 and n % 2 == 0 and i == 4*n + 4
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '(\mathbb{Z}/2)^2', plain: '(Z/2)^2'}
+    statement: >-
+      $\pi_{4n+4}(\operatorname{Sp}(n))\cong(\mathbb{Z}/2)^2$ for even $n$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: sp_4n_plus_4_odd
+    atlas: classical_sp
+    title: '$\pi_{4n+4}(\operatorname{Sp}(n))$ for odd $n$'
+    params: [n, i]
+    where: n >= 1 and n % 2 == 1 and i == 4*n + 4
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+    statement: >-
+      $\pi_{4n+4}(\operatorname{Sp}(n))\cong\mathbb{Z}/2$ for odd $n$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: sp_4n_plus_5_even
+    atlas: classical_sp
+    title: '$\pi_{4n+5}(\operatorname{Sp}(n))$ for even $n$'
+    params: [n, i]
+    where: n >= 2 and n % 2 == 0 and i == 4*n + 5
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{gcd24(n+2)}\oplus\mathbb{Z}/2', plain: 'Z/@{gcd24(n+2)} + Z/2'}
+    statement: >-
+      $\pi_{4n+5}(\operatorname{Sp}(n))\cong\mathbb{Z}/\gcd(24,n+2)\oplus\mathbb{Z}/2$ for even $n$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: sp_4n_plus_5_odd
+    atlas: classical_sp
+    title: '$\pi_{4n+5}(\operatorname{Sp}(n))$ for $n\equiv1\pmod6$'
+    params: [n, i]
+    where: n >= 1 and n % 6 == 1 and i == 4*n + 5
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}
+    statement: >-
+      $\pi_{4n+5}(\operatorname{Sp}(n))\cong\mathbb{Z}/\gcd(24,n+2)$ for odd $n$, which is $\mathbb{Z}/3$ for $n\equiv1\pmod6$ and else $0$ (`sp_4n_plus_5_zero`).
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: sp_4n_plus_6_even
+    atlas: classical_sp
+    title: '$\pi_{4n+6}(\operatorname{Sp}(n))$ for even $n$'
+    params: [n, i]
+    where: n >= 2 and n % 2 == 0 and i == 4*n + 6
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(2*n+3)*gcd24(n+2)//12}', plain: 'Z/@{factorial(2*n+3)*gcd24(n+2)//12}'}
+    statement: >-
+      $\pi_{4n+6}(\operatorname{Sp}(n))\cong\mathbb{Z}/\tfrac{(2n+3)!\,\gcd(24,n+2)}{12}$ for even $n$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: sp_4n_plus_6_odd
+    atlas: classical_sp
+    title: '$\pi_{4n+6}(\operatorname{Sp}(n))$ for odd $n$'
+    params: [n, i]
+    where: n >= 1 and n % 2 == 1 and i == 4*n + 6
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(2*n+3)*gcd24(n+2)//24}', plain: 'Z/@{factorial(2*n+3)*gcd24(n+2)//24}'}
+    statement: >-
+      $\pi_{4n+6}(\operatorname{Sp}(n))\cong\mathbb{Z}/\tfrac{(2n+3)!\,\gcd(24,n+2)}{24}$ for odd $n$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: sp_4n_plus_7
+    atlas: classical_sp
+    title: '$\pi_{4n+7}(\operatorname{Sp}(n))$'
+    params: [n, i]
+    where: n >= 1 and i == 4*n + 7
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+    statement: >-
+      $\pi_{4n+7}(\operatorname{Sp}(n))\cong\mathbb{Z}/2$ for all $n\geq1$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
+  - id: sp_4n_plus_8
+    atlas: classical_sp
+    title: '$\pi_{4n+8}(\operatorname{Sp}(n))$'
+    params: [n, i]
+    where: n >= 1 and i == 4*n + 8
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '(\mathbb{Z}/2)^2', plain: '(Z/2)^2'}
+    statement: >-
+      $\pi_{4n+8}(\operatorname{Sp}(n))\cong(\mathbb{Z}/2)^2$ for all $n\geq1$.
+    techniques: []
+    citations:
+      - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of p. 971. The formula agrees with the tables of the atlas for the groups of low rank.
+    added: '2026-12-25'
   - id: abh_s2_first_stem_char0
     atlas: motivic_unstable
     title: First stem of $S^{2+d,d}$, char. $0$
@@ -17770,6 +18418,7 @@ tables:
       - {ref: Toda1962, locator: 'Ch. XIV, Table I, p. 186', role: original, note: 'the original source for n ≥ 2 (Toda starts at n = 2, k = 1); all 49 cells with n ≥ 2, k ≥ 1 agree'}
       - {ref: Toda1962, locator: 'Chapters IV–VII (pp. 34–81), X (pp. 95–111), XII (pp. 135–171): the 2-primary components; Chapter XIII (pp. 172–185): the odd components', role: original, note: 'where the groups of the tables are computed, as the Contents and the Introduction (pp. 3–4) say: k ≤ 13 in Chapters IV–VII, k = 14, 15 in X, 16 ≤ k ≤ 19 in XII, the odd components for k ≤ 19 in XIII; the chapters themselves were not read'}
       - {ref: Kervaire1960CMH, locator: 'Lemma 5.1 and the paragraph after it (p. 267); proof (p. 268)', role: confirmation, note: 'rows 9 and 10 only: for n ≥ 12 composition with η maps π_{n+9}(S^n) onto the 2-component of π_{n+10}(S^n), Z/2 (Toda, as Kervaire cites him), with the 2-component of π_{n+9}(S^n) (Z/2)^3; so the 2-part of stem 10 is η times stem 9, as the generator η∘μ says; proof sketched'}
+      - {ref: Hopf1931, locator: 'Introduction, p. 638; p. 655', note: 'π_3(S^2) is infinite: the linking number of two preimages separates the maps; read, it agrees'}
       - {ref: Toda1952, locator: 'Appendix 2, c)–f) (p. 81)', note: 'π_{n+k}(S^n) for k = 2, …, 5, n ≤ 7 and the stable rows; read, they agree, except π_6(S^2), printed Z_2 (erratum toda_1952_pi_6_s_2)'}
       - {ref: Serre1951, locator: 'Ch. V, Proposition 4 and the Example after it (pp. 496–497)', note: 'the 3-part of π_6(S^3) is nonzero (π_6(S^3) ⊗ F_3 = F_3), the first odd torsion; known to Steenrod, unpublished; read'}
       - {ref: Serre1953, locator: 'Ch. IV, Proposition 10 (p. 284)', note: 'π_{n+1}(S^n) ≅ π_{n+2}(S^n) ≅ Z/2 for n ≥ 3, and π_6(S^3) of order 12 (cyclicity left open there, Remark 3, p. 285); read, they agree'}
@@ -19764,7 +20413,7 @@ tables:
     regime: unstable
     status: open_unknown
     statement: >-
-      The order of the 2-primary component of $\pi_{n+s}(S^n)$ for $33\le s\le50$ and $2\le n\le35$ below the stable range, exactly or between two powers of 2. The source gives the orders and not the groups. Left out are the groups that the atlas has (stem 33 for $n\le9$ and $n\ge28$, and those of order 2, table `baer_order_two_stems_36_48`) and those that contain a $\mathbb{Z}$, of which the source gives no order.
+      The order of the 2-primary component of $\pi_{n+s}(S^n)$ for $33\le s\le50$ and $2\le n\le35$ below the stable range, exactly or between two powers of 2. The source gives the orders and not the groups. In twelve places the orders of the neighbours narrow the source's range, in nine of them to one order; the note of the cell says how. Left out are the groups that the atlas has (stem 33 for $n\le9$ and $n\ge28$, and those of order 2, table `baer_order_two_stems_36_48`) and those that contain a $\mathbb{Z}$, of which the source gives no order.
     sketch: >-
       A computer proof: a program finds differentials of the unstable Adams spectral sequence from those of the stable one for the sphere and for $S/2$ (Isaksen–Wang–Xu, Lin–Wang–Xu; assumed as published, to stem 80), by the maps of the EHP sequence and the Leibniz rule. Where differentials stay open, the order is known only between two bounds.
     techniques:
@@ -19773,12 +20422,13 @@ tables:
     citations:
       - {ref: Baer2026, locator: 'Tables 2, 3 and 4 (v1, pp. 14–16), rows $s=33$ to $s=50$', note: 'read on the page images; a single entry $e$ means order $2^e$, an entry $e/\ell$ order between $2^\ell$ and $2^e$'}
       - {ref: Baer2026, locator: 'Theorem 1.1 (v1, p. 1); §1.3.1 (p. 3); §4.5 (p. 13)', note: 'the statement, and how the tables are to be read'}
+      - {ref: James1957, locator: '§1 Introduction (p. 74): the suspension sequence; Theorem (1.1)', note: 'the exact sequence at 2, for the notes'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-23'
       note: >-
-        All entries were read on the page images of arXiv v1 and compared with the PDF text layer. The proofs were not checked and the program was not rerun. The numbers are the source's own, also where the atlas could narrow a range.
+        All entries were read on the page images of arXiv v1 and compared with the PDF text layer. The proofs were not checked and the program was not rerun. The numbers are the source's own, also where the atlas narrows a range: the twelve notes are the atlas's conclusions from James's exact sequence at 2 and the splittings by the Hopf fibrations (`hopf_splitting_s4_s8`), found by a program that ran over all sequences and checked by hand on 2026-12-25; a test repeats them.
     added: '2026-12-23'
     cells:
       - {target: {n: 10}, source: {i: 43}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 5}}}}
@@ -19873,7 +20523,7 @@ tables:
       - {target: {n: 5}, source: {i: 41}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 6}, source: {i: 42}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 6}}}}
       - {target: {n: 7}, source: {i: 43}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 1, log_max: 2}}}}
-      - {target: {n: 8}, source: {i: 44}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 5}}}}
+      - {target: {n: 8}, source: {i: 44}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 5}, note: 'counting in the exact sequence $\pi_{46}(S^{17})\to\pi_{44}(S^8)\to\pi_{45}(S^9)$ gives between $2^{3}$ and $2^{4}$ (the atlas, from the orders of this table)'}}}
       - {target: {n: 9}, source: {i: 45}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 2, log_max: 2}}}}
       - {target: {n: 10}, source: {i: 46}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 11}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
@@ -19901,7 +20551,7 @@ tables:
       - {target: {n: 5}, source: {i: 42}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 6}, source: {i: 43}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 7}, source: {i: 44}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
-      - {target: {n: 8}, source: {i: 45}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 12}}}}
+      - {target: {n: 8}, source: {i: 45}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 12}, note: 'counting in the isomorphism with $\pi_{44}(S^7)\oplus\pi_{45}(S^{15})$ gives $2^{11}$ exactly (the atlas, from the orders of this table)'}}}
       - {target: {n: 9}, source: {i: 46}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
       - {target: {n: 10}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 11}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
@@ -19934,7 +20584,7 @@ tables:
       - {target: {n: 5}, source: {i: 43}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 6}, source: {i: 44}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
       - {target: {n: 7}, source: {i: 45}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
-      - {target: {n: 8}, source: {i: 46}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 17, log_max: 19}}}}
+      - {target: {n: 8}, source: {i: 46}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 17, log_max: 19}, note: 'counting in the isomorphism with $\pi_{45}(S^7)\oplus\pi_{46}(S^{15})$ gives $2^{19}$ exactly (the atlas, from the orders of this table)'}}}
       - {target: {n: 9}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
       - {target: {n: 10}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
       - {target: {n: 11}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
@@ -20133,7 +20783,7 @@ tables:
       - {target: {n: 35}, source: {i: 78}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 2}, source: {i: 46}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 3}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
-      - {target: {n: 4}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 14}}}}
+      - {target: {n: 4}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 14}, note: 'counting in the isomorphism with $\pi_{47}(S^3)\oplus\pi_{48}(S^7)$ gives between $2^{13}$ and $2^{14}$ (the atlas, from the orders of this table)'}}}
       - {target: {n: 5}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 6}, source: {i: 50}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 7}, source: {i: 51}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
@@ -20167,7 +20817,7 @@ tables:
       - {target: {n: 35}, source: {i: 79}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 2}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 3}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
-      - {target: {n: 4}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 13}}}}
+      - {target: {n: 4}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 13}, note: 'counting in the isomorphism with $\pi_{48}(S^3)\oplus\pi_{49}(S^7)$ gives $2^{13}$ exactly (the atlas, from the orders of this table)'}}}
       - {target: {n: 5}, source: {i: 50}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 6}, source: {i: 51}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 2, log_max: 3}}}}
       - {target: {n: 7}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
@@ -20274,7 +20924,7 @@ tables:
       - {target: {n: 10}, source: {i: 58}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 12}}}}
       - {target: {n: 11}, source: {i: 59}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 8}}}}
       - {target: {n: 12}, source: {i: 60}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 11}}}}
-      - {target: {n: 13}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 8}}}}
+      - {target: {n: 13}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 8}, note: 'counting in the exact sequence $\pi_{61}(S^{13})\to\pi_{62}(S^{14})\to\pi_{62}(S^{27})$ gives $2^{8}$ exactly (the atlas, from the orders of this table)'}}}
       - {target: {n: 14}, source: {i: 62}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 15}}}}
       - {target: {n: 15}, source: {i: 63}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 14}}}}
       - {target: {n: 16}, source: {i: 64}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 19, log_max: 20}}}}
@@ -20299,9 +20949,9 @@ tables:
       - {target: {n: 35}, source: {i: 83}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
       - {target: {n: 2}, source: {i: 51}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 3}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
-      - {target: {n: 4}, source: {i: 53}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 12}}}}
+      - {target: {n: 4}, source: {i: 53}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 12}, note: 'counting in the isomorphism with $\pi_{52}(S^3)\oplus\pi_{53}(S^7)$ gives $2^{12}$ exactly (the atlas, from the orders of this table)'}}}
       - {target: {n: 5}, source: {i: 54}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 7}}}}
-      - {target: {n: 6}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 13}}}}
+      - {target: {n: 6}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 13}, note: 'counting in the exact sequence $\pi_{54}(S^5)\to\pi_{55}(S^6)\to\pi_{55}(S^{11})$ gives between $2^{10}$ and $2^{12}$ (the atlas, from the orders of this table)'}}}
       - {target: {n: 7}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 8}}}}
       - {target: {n: 8}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 15}}}}
       - {target: {n: 9}, source: {i: 58}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 8}}}}
@@ -20315,8 +20965,8 @@ tables:
       - {target: {n: 17}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 12}}}}
       - {target: {n: 18}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 10}}}}
       - {target: {n: 19}, source: {i: 68}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
-      - {target: {n: 20}, source: {i: 69}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
-      - {target: {n: 21}, source: {i: 70}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 6}}}}
+      - {target: {n: 20}, source: {i: 69}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}, note: 'counting in the exact sequence $\pi_{71}(S^{41})\to\pi_{69}(S^{20})\to\pi_{70}(S^{21})$ gives $2^{6}$ exactly (the atlas, from the orders of this table)'}}}
+      - {target: {n: 21}, source: {i: 70}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 6}, note: 'counting in the exact sequence $\pi_{72}(S^{43})\to\pi_{70}(S^{21})\to\pi_{71}(S^{22})$ gives $2^{5}$ exactly (the atlas, from the orders of this table)'}}}
       - {target: {n: 22}, source: {i: 71}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 23}, source: {i: 72}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 24}, source: {i: 73}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
@@ -20333,7 +20983,7 @@ tables:
       - {target: {n: 35}, source: {i: 84}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 2}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 6}, note: 'the source gives $2^6$ exactly for the isomorphic group $\pi_{52}(S^3)$'}}}
       - {target: {n: 3}, source: {i: 53}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
-      - {target: {n: 4}, source: {i: 54}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 17}}}}
+      - {target: {n: 4}, source: {i: 54}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 17}, note: 'counting in the isomorphism with $\pi_{53}(S^3)\oplus\pi_{54}(S^7)$ gives between $2^{16}$ and $2^{17}$ (the atlas, from the orders of this table)'}}}
       - {target: {n: 5}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 8}}}}
       - {target: {n: 6}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 12}}}}
       - {target: {n: 7}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 5}}}}
@@ -24919,10 +25569,13 @@ element_tables:
       Generators of $\pi^s_k$ for $21\leq k\leq29$. At the prime 2 the class that detects each, its filtration and the number of classes above it are computed by the atlas
       (`scripts/low_stems.py`); in stem 29 nothing is left at 2, by one differential that the atlas's ledger decides (SPEC §13.52). The names are those of Ravenel and of Isaksen, Wang and Xu. A name with a class of filtration $f$ is fixed
       only up to elements of higher filtration. In stem 23 the column over $\nu\bar\kappa$ has two classes and the order is 8: a hidden extension. At odd primes the generators of the image of J
-      continue Toda's names from the stems to 19.
+      continue Toda's names from the stems to 19. The unstable tables use the names of Mimura, Mori and Oda ($\bar\rho$, $\phi$, $\delta$, $\mu_3$, $\zeta_3$); each generator says which of them it is, and up to what.
     citations:
       - {ref: Ravenel2003, locator: 'Tables A3.3 (p. 367) and A3.4 (p. 369)', role: confirmation, note: 'the 2-primary elements outside the v₁-periodic part, with their Adams classes; α₁β₁², β₂ and α₁β₂ at 3'}
       - {ref: IsaksenWangXu2023, locator: '§8, Tables 1, 15, 18 and 24 (v3, pp. 97, 125, 127, 134)', role: confirmation, note: 'ρ₂₃ and μ₂₅ with their classes; the hidden products by 2, η and σ'}
+      - {ref: MimuraMoriOda1975, locator: 'Theorem 1.2 and Remark 1.3, p. 5', role: confirmation, note: 'ρ̄ generates the image of J; φ and δ are products stably'}
+      - {ref: BrunerRognes2021, locator: 'Theorem 11.61 (22)–(28), pp. 461–462', role: confirmation, note: 'the groups with generators; εκ = η²κ̄, σμ̄ = ηρ̄, εκ̄ = κ²'}
+      - {ref: MiyauchiMukai2017, locator: '(2.66) and (2.88), pp. 327, 329', role: confirmation, note: 'ηφ ≡ δ and σω ≡ φ, for the names φ and δ of Mimura, Mori and Oda'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'the rows of all six tables read on page images. The classes at 2 come from the atlas''s own tables; the orders agree with its values for these stems, with the one hidden extension (tests/test_low_stems.py)'}
     added: '2026-12-23'
     ext: low-stems-2
@@ -24930,27 +25583,27 @@ element_tables:
       - {name: '\sigma^3', source: {k: 21}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h2^2 h4'}, note: 'the class is also $h_3^3$'}
       - {name: '\eta\bar\kappa', source: {k: 21}, order: 2, basis: true, filtration: 5, detected_by: {class: 't h1 g'}}
       - {name: '\nu\bar\sigma', source: {k: 22}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h2 c1'}}
-      - {name: '\eta^2\bar\kappa', source: {k: 22}, order: 2, basis: true, filtration: 8, detected_by: {class: 'P d0'}, note: 'the classes do not show this product by $\eta$ (Isaksen–Wang–Xu, Table 18)'}
-      - {name: '\eta^*\sigma', source: {k: 23}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h4 c0'}, note: 'the classes do not show this product (Isaksen–Wang–Xu, Table 24)'}
+      - {name: '\eta^2\bar\kappa', aliases: ['\varepsilon\kappa'], source: {k: 22}, order: 2, basis: true, filtration: 8, detected_by: {class: 'P d0'}, note: 'the classes do not show this product by $\eta$ (Isaksen–Wang–Xu, Table 18)'}
+      - {name: '\eta^*\sigma', called: [{name: '\phi', up_to: '$4\nu\bar\kappa$'}], source: {k: 23}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h4 c0'}, note: 'the classes do not show this product (Isaksen–Wang–Xu, Table 24)'}
       - {name: '\nu\bar\kappa', source: {k: 23}, order: 8, basis: true, filtration: 5, detected_by: {class: 'h2 g'}, note: 'of order 8, not 4 as the column of classes suggests: $4\nu=\eta^3$, and $\eta^3\bar\kappa$ is not zero'}
       - {name: '4\nu\bar\kappa', source: {k: 23}, order: 2, filtration: 9, detected_by: {class: 'P h1 d0'}}
-      - {name: '\rho_{23}', source: {k: 23}, order: 16, basis: true, filtration: 9, detected_by: {class: 'h0^2 i'}, note: 'generates the image of J at 2; in the Toda bracket $\langle\sigma,16,2\rho_{15}\rangle$ (Isaksen–Wang–Xu)'}
+      - {name: '\rho_{23}', called: [{name: '\bar\rho', up_to: 'an odd multiple and elements of $\{\nu\bar\kappa,\eta^*\sigma\}$'}], source: {k: 23}, order: 16, basis: true, filtration: 9, detected_by: {class: 'h0^2 i'}, note: 'generates the image of J at 2; in the Toda bracket $\langle\sigma,16,2\rho_{15}\rangle$ (Isaksen–Wang–Xu)'}
       - {name: '\alpha_6''', source: {k: 23}, order: 9, basis: true, note: 'generates the image of J at 3'}
       - {name: '\alpha_1\beta_1^2', source: {k: 23}, order: 3, basis: true}
       - {name: '\alpha_{3,5}', source: {k: 23}, order: 5, basis: true, note: 'generates the image of J at 5'}
       - {name: '\alpha_{2,7}', source: {k: 23}, order: 7, basis: true, note: 'generates the image of J at 7'}
       - {name: '\alpha_{1,13}', source: {k: 23}, order: 13, basis: true, note: 'generates the image of J at 13'}
-      - {name: '\eta\eta^*\sigma', source: {k: 24}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 h4 c0'}}
-      - {name: '\eta\rho_{23}', source: {k: 24}, order: 2, basis: true, filtration: 11, detected_by: {class: 'P^2 c0'}, note: 'the classes do not show this product (Isaksen–Wang–Xu, Table 18)'}
-      - {name: '\eta^2\rho_{23}', source: {k: 25}, order: 2, basis: true, filtration: 12, detected_by: {class: 'P^2 h1 c0'}}
-      - {name: '\mu_{25}', source: {k: 25}, order: 2, basis: true, filtration: 13, detected_by: {class: 'P^3 h1'}, note: 'the next of Adams''s elements after $\mu$ and $\bar\mu$'}
+      - {name: '\eta\eta^*\sigma', called: [{name: '\delta', up_to: '$\eta\rho_{23}$'}], source: {k: 24}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 h4 c0'}}
+      - {name: '\eta\rho_{23}', aliases: ['\bar\mu\sigma'], source: {k: 24}, order: 2, basis: true, filtration: 11, detected_by: {class: 'P^2 c0'}, note: 'the classes do not show this product (Isaksen–Wang–Xu, Table 18)'}
+      - {name: '\eta^2\rho_{23}', aliases: ['\eta\bar\mu\sigma'], source: {k: 25}, order: 2, basis: true, filtration: 12, detected_by: {class: 'P^2 h1 c0'}}
+      - {name: '\mu_{25}', called: [{name: '\mu_3', up_to: '$\eta^2\rho_{23}$'}], source: {k: 25}, order: 2, basis: true, filtration: 13, detected_by: {class: 'P^3 h1'}, note: 'the next of Adams''s elements after $\mu$ and $\bar\mu$'}
       - {name: '\nu^2\bar\kappa', source: {k: 26}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h2^2 g'}}
-      - {name: '\eta\mu_{25}', source: {k: 26}, order: 2, basis: true, filtration: 14, detected_by: {class: 'P^3 h1^2'}}
+      - {name: '\eta\mu_{25}', aliases: ['\eta\mu_3'], source: {k: 26}, order: 2, basis: true, filtration: 14, detected_by: {class: 'P^3 h1^2'}}
       - {name: '\beta_2', source: {k: 26}, order: 3, basis: true}
-      - {name: '\zeta_{27}', source: {k: 27}, order: 8, basis: true, filtration: 13, detected_by: {class: 'P^3 h2'}, note: 'generates the image of J at 2; the name is ours, after $\zeta$ and $\bar\zeta$'}
+      - {name: '\zeta_{27}', called: [{name: '\zeta_3', up_to: 'an odd multiple'}], source: {k: 27}, order: 8, basis: true, filtration: 13, detected_by: {class: 'P^3 h2'}, note: 'generates the image of J at 2; the name is ours, after $\zeta$ and $\bar\zeta$'}
       - {name: '4\zeta_{27}', source: {k: 27}, order: 2, filtration: 15, detected_by: {class: 'P^3 h1^3'}, note: 'equal to $\eta^2\mu_{25}$ by our table'}
       - {name: '\alpha_7', source: {k: 27}, order: 3, basis: true, note: 'generates the image of J at 3'}
-      - {name: '\kappa^2', source: {k: 28}, order: 2, basis: true, filtration: 8, detected_by: {class: 'd0^2'}}
+      - {name: '\kappa^2', aliases: ['\varepsilon\bar\kappa'], source: {k: 28}, order: 2, basis: true, filtration: 8, detected_by: {class: 'd0^2'}}
       - {name: '\alpha_1\beta_2', source: {k: 29}, order: 3, basis: true}
   - id: unstable_elements_stems_1_to_7
     atlas: classical_unstable
@@ -26705,6 +27358,398 @@ element_tables:
       - {name: '\omega^*_{33}', target: {n: 33}, source: {i: 64}, order: 2, basis: true}
       - {name: '\kappa^*_{33}', target: {n: 33}, source: {i: 64}, order: 2, basis: true}
       - {name: '\rho_{3,33}', target: {n: 33}, source: {i: 64}, order: 64, basis: true}
+  - id: unstable_elements_stem_32
+    atlas: classical_unstable
+    title: Generators of the unstable groups in stem 32, at the prime 2
+    base: {id: two_primary}
+    status: proved
+    statement: >-
+      Generators of the 2-primary part of $\pi_{n+32}(S^n)$ for $2\leq n\leq34$, after Oda for $n\leq8$ and after Miyauchi and Mukai from $n=9$ on; from $n=34$ on suspension is an isomorphism. For each: its order, the element or the sum it suspends to, and its Hopf invariant where the source states it, up to sign. An index is the sphere, $E$ is the suspension and $\alpha\beta$ the composite; the letters are those of the two papers, as in the tables of the stems before.
+    citations:
+      - {ref: Oda1979, locator: 'Part III, Proposition 9.10 (pp. 143–144), with Proposition 3.6 (pp. 119–120), Proposition 4.4 (p. 122) and Proposition 4.8 (p. 125)', role: original, note: 'the generators for $n\leq8$, their orders, Hopf invariants and the values of Δ'}
+      - {ref: MiyauchiMukai2017, locator: 'Theorem 1.1 (pp. 320–321), §5 (pp. 355–373) and §6 (pp. 373–381)', role: original, note: 'the generators for $n\geq9$, their orders, Hopf invariants and the values of Δ, there called $P$'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: 'Oda pp. 119–120, 122, 125 and 142–146 and the theorem of Miyauchi and Mukai (pp. 320–321) read on page images, §5 and §6 in the text layer. The proofs were not checked. A suspension is stated there or follows from a stated value of Δ or a stated relation; where it is known only up to other elements, its note says so. All suspensions fit the exact sequence of E, H and Δ, and the orders the values of the atlas (tests/test_unstable_elements.py)'}
+    added: '2026-12-25'
+    elements:
+      - {name: '\eta_2\delta_3\sigma_{27}', target: {n: 2}, source: {i: 34}, order: 2, basis: true, suspends_to: '2\phi''\sigma_{28}', note: '$2\phi''\sigma_{28}=\eta_3\delta_4\sigma_{28}$ (Oda, p. 143)'}
+      - {name: '\eta_2\varepsilon_3\nu_{11}\bar\kappa_{14}', target: {n: 2}, source: {i: 34}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\nu_5\bar\nu_8\bar\kappa_{16})$ (Oda, p. 125)'}
+      - {name: '\eta_2\nu''\varepsilon_6\bar\kappa_{14}', target: {n: 2}, source: {i: 34}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\nu_5\varepsilon_8\bar\kappa_{16})$ (Oda, p. 125)'}
+      - {name: '\eta_2\phi''\nu_{28}^2', target: {n: 2}, source: {i: 34}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\nu_5E\phi''''''\nu_{33})$ (Oda, p. 125)'}
+      - {name: '\phi''\sigma_{28}', target: {n: 3}, source: {i: 35}, order: 4, basis: true, suspends_to: 'E\phi''\sigma_{29}', hopf_invariant: '\phi_5\sigma_{28}', note: 'its Hopf invariant is stated up to $\alpha''_2\sigma_{28}$ (Oda, p. 122)'}
+      - {name: '\nu''\eta_6\varepsilon_7\bar\kappa_{15}', target: {n: 3}, source: {i: 35}, order: 2, basis: true, suspends_to: 'E\nu''\eta_7\varepsilon_8\bar\kappa_{16}', hopf_invariant: '4\nu_5\sigma_8\bar\kappa_{15}'}
+      - {name: '\mu_{3,3}\sigma_{28}', target: {n: 3}, source: {i: 35}, order: 2, basis: true, suspends_to: '\mu_{3,4}\sigma_{29}', hopf_invariant: '\alpha''_2\sigma_{28}'}
+      - {name: '\nu_4\delta''''', target: {n: 4}, source: {i: 36}, order: 8, basis: true, suspends_to: '0', note: 'zero up to elements of $E^2\pi_{35}(S^3)$: $\Delta(\sigma_9\sigma^*_{16})=\nu_4\delta''''$ up to $2\nu_4\delta''''$ and other elements (Oda, p. 144)'}
+      - {name: '\nu_4\sigma''\varepsilon_{14}\kappa_{22}', target: {n: 4}, source: {i: 36}, order: 2, basis: true, suspends_to: '0', note: '$\Delta(\sigma_9\varepsilon_{16}\kappa_{24})=\nu_4\sigma''\varepsilon_{14}\kappa_{22}+E\nu''\eta_7\varepsilon_8\bar\kappa_{16}$ (Oda, p. 125)'}
+      - {name: '\nu_4\sigma''\omega_{14}\nu_{30}^2', target: {n: 4}, source: {i: 36}, order: 2, basis: true, suspends_to: '0', note: 'zero up to elements of $E^2\pi_{35}(S^3)$: $\Delta(\sigma_9\omega_{16}\nu_{32}^2)=\nu_4\sigma''\omega_{14}\nu_{30}^2$ up to $E\pi_{35}(S^3)$ (Oda, p. 125)'}
+      - {name: '\nu_4\phi_7\nu_{30}^2', target: {n: 4}, source: {i: 36}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\sigma_9\nu_{16}\bar\sigma_{19})$ (Oda, p. 125)'}
+      - {name: '\nu_4\eta_7\varepsilon_8\bar\kappa_{16}', target: {n: 4}, source: {i: 36}, order: 2, basis: true, suspends_to: '\nu_5\eta_8\varepsilon_9\bar\kappa_{17}'}
+      - {name: 'E\phi''\sigma_{29}', target: {n: 4}, source: {i: 36}, order: 4, basis: true, suspends_to: '2\phi''''\sigma_{30}', note: '$2\phi''''\sigma_{30}=E^2\phi''\sigma_{30}$ (Oda, p. 144)'}
+      - {name: 'E\nu''\eta_7\varepsilon_8\bar\kappa_{16}', target: {n: 4}, source: {i: 36}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\eta_9\varepsilon_{10}\bar\kappa_{18})$ (Oda, p. 125)'}
+      - {name: '\mu_{3,4}\sigma_{29}', target: {n: 4}, source: {i: 36}, order: 2, basis: true, suspends_to: '\mu_{3,5}\sigma_{30}'}
+      - {name: '\phi''''\sigma_{30}', target: {n: 5}, source: {i: 37}, order: 8, basis: true, suspends_to: 'E\phi''''\sigma_{31}', hopf_invariant: '\sigma_9^4'}
+      - {name: '\nu_5\eta_8\varepsilon_9\bar\kappa_{17}', target: {n: 5}, source: {i: 37}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\varepsilon_{11}\bar\kappa_{19})$ (Oda, p. 125)'}
+      - {name: '\mu_{3,5}\sigma_{30}', target: {n: 5}, source: {i: 37}, order: 2, basis: true, suspends_to: '\mu_{3,6}\sigma_{31}'}
+      - {name: 'G_0^{(2)}', target: {n: 6}, source: {i: 38}, order: 8, basis: true, suspends_to: '\sigma''\eta_{14}\sigma_{15}\bar\mu_{22}', hopf_invariant: '\zeta_{3,11}', note: 'its Hopf invariant is stated up to $2\zeta_{3,11}$ (Oda, p. 120), its suspension up to $2E^2\phi''''\sigma_{32}$ (Oda, p. 144)'}
+      - {name: '\Delta(\sigma_{13}\bar\kappa_{20})', target: {n: 6}, source: {i: 38}, order: 4, basis: true, suspends_to: '0', hopf_invariant: '2\sigma_{11}\bar\kappa_{18}'}
+      - {name: '\Delta(EA_1^{II})', target: {n: 6}, source: {i: 38}, order: 2, basis: true, suspends_to: '0', hopf_invariant: 'C_1^{II}', note: 'Oda states the Hopf invariant for an element $\Delta(EA_1)^{II}$, up to $C_1^{(1)}\sigma_{31}$ and $4\sigma_{11}\bar\kappa_{18}$ (p. 120), and takes $\Delta(EA_1^{II})$ as the generator instead (p. 144)'}
+      - {name: '\Delta(EA_1^{(1)}\sigma_{33})', target: {n: 6}, source: {i: 38}, order: 2, basis: true, suspends_to: '0', hopf_invariant: 'C_1^{(1)}\sigma_{31}'}
+      - {name: 'E\phi''''\sigma_{31}', target: {n: 6}, source: {i: 38}, order: 8, basis: true, suspends_to: 'E^2\phi''''\sigma_{32}'}
+      - {name: '\mu_{3,6}\sigma_{31}', target: {n: 6}, source: {i: 38}, order: 2, basis: true, suspends_to: '\mu_{3,7}\sigma_{32}'}
+      - {name: '\sigma''\mu_{3,14}', target: {n: 7}, source: {i: 39}, order: 2, basis: true, suspends_to: 'E\sigma''\mu_{3,15}', hopf_invariant: '\eta_{13}\mu_{3,14}'}
+      - {name: '\sigma''\eta_{14}\sigma_{15}\bar\mu_{22}', target: {n: 7}, source: {i: 39}, order: 2, basis: true, suspends_to: 'E\sigma''\eta_{15}\sigma_{16}\bar\mu_{23}'}
+      - {name: 'E^2\phi''''\sigma_{32}', target: {n: 7}, source: {i: 39}, order: 8, basis: true, suspends_to: 'E^3\phi''''\sigma_{33}'}
+      - {name: '\mu_{3,7}\sigma_{32}', target: {n: 7}, source: {i: 39}, order: 2, basis: true, suspends_to: '\mu_{3,8}\sigma_{33}'}
+      - {name: '\sigma_8\xi_{15}\sigma_{33}', target: {n: 8}, source: {i: 40}, order: 8, basis: true, suspends_to: '\sigma_9\xi_{16}\sigma_{34}'}
+      - {name: '\sigma_8\eta^{*\prime}\mu_{31}', target: {n: 8}, source: {i: 40}, order: 2, basis: true, suspends_to: '0', note: 'zero up to $\sigma_9^2\eta_{23}\bar\mu_{24}$, from $\Delta(\eta^*_{17}\mu_{33})$ (Miyauchi and Mukai, p. 356); Oda''s generator is $\sigma_8D_1\mu_{31}$, equal up to $\sigma_8\eta_{15}\bar\mu_{16}\sigma_{33}$'}
+      - {name: '\sigma_8\mu_{3,15}', target: {n: 8}, source: {i: 40}, order: 2, basis: true, suspends_to: '\sigma_9\mu_{3,16}'}
+      - {name: '\sigma_8\eta_{15}\bar\mu_{16}\sigma_{33}', target: {n: 8}, source: {i: 40}, order: 2, basis: true, suspends_to: '\sigma_9^2\eta_{23}\bar\mu_{24}', note: '$\sigma_9\eta_{16}\bar\mu_{17}\sigma_{34}=\sigma_9^2\eta_{23}\bar\mu_{24}$ (Miyauchi and Mukai, p. 357)'}
+      - {name: 'E\sigma''\mu_{3,15}', target: {n: 8}, source: {i: 40}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\mu_{3,17})$ (Miyauchi and Mukai, p. 355)'}
+      - {name: 'E\sigma''\eta_{15}\sigma_{16}\bar\mu_{23}', target: {n: 8}, source: {i: 40}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\eta_{17}\bar\mu_{18}\sigma_{35})$ (Miyauchi and Mukai, p. 355)'}
+      - {name: 'E^3\phi''''\sigma_{33}', target: {n: 8}, source: {i: 40}, order: 8, basis: true, suspends_to: '2\sigma_9\xi_{16}\sigma_{34}', note: 'up to $4\sigma_9\xi_{16}\sigma_{34}$ (Miyauchi and Mukai, p. 355)'}
+      - {name: '\mu_{3,8}\sigma_{33}', target: {n: 8}, source: {i: 40}, order: 2, basis: true, suspends_to: '\mu_{3,9}\sigma_{34}'}
+      - {name: '\sigma_9\xi_{16}\sigma_{34}', target: {n: 9}, source: {i: 41}, order: 8, basis: true, suspends_to: '\sigma_{10}\xi_{17}\sigma_{35}', note: '$\Delta(\bar\sigma''_{19})=4\sigma_9\xi_{16}\sigma_{34}$ up to $\sigma_9^2\eta_{23}\bar\mu_{24}$ (Miyauchi and Mukai, p. 357)'}
+      - {name: '\sigma_9\mu_{3,16}', target: {n: 9}, source: {i: 41}, order: 2, basis: true, suspends_to: '\sigma_{10}\mu_{3,17}'}
+      - {name: '\sigma_9^2\eta_{23}\bar\mu_{24}', target: {n: 9}, source: {i: 41}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\bar\mu_{19}\sigma_{36})$ (Miyauchi and Mukai, p. 357)'}
+      - {name: '\mu_{3,9}\sigma_{34}', target: {n: 9}, source: {i: 41}, order: 2, basis: true, suspends_to: '\sigma_{10}\mu_{3,17}+8\Delta(\bar\rho_{21})', note: '$\sigma_{10}\mu_{3,17}+\mu_{3,10}\sigma_{35}=8[\iota_{10},\bar\rho_{10}]$ ((5.2), Miyauchi and Mukai, p. 357)'}
+      - {name: '\Delta(\bar\rho_{21})', target: {n: 10}, source: {i: 42}, order: 16, basis: true, suspends_to: '0', hopf_invariant: '2\bar\rho_{19}', note: 'the Whitehead product $[\iota_{10},\bar\rho_{10}]$ (Miyauchi and Mukai, p. 358)'}
+      - {name: '\overline{\nu\bar\kappa}_{10}', target: {n: 10}, source: {i: 42}, order: 8, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{11}', hopf_invariant: '\nu_{19}\bar\kappa_{22}', note: '$\Delta(\nu_{21}\bar\kappa_{24})=2\overline{\nu\bar\kappa}_{10}$ up to $\sigma_{10}\xi_{17}\sigma_{35}$ and $8\Delta(\bar\rho_{21})$ ((5.3), Miyauchi and Mukai, pp. 357–358)'}
+      - {name: '\sigma_{10}\xi_{17}\sigma_{35}', target: {n: 10}, source: {i: 42}, order: 4, basis: true, suspends_to: '\sigma_{11}\xi_{18}\sigma_{36}', note: '$\Delta(\psi_{21})=2\sigma_{10}\xi_{17}\sigma_{35}$ (Miyauchi and Mukai, p. 358)'}
+      - {name: '\sigma_{10}\mu_{3,17}', target: {n: 10}, source: {i: 42}, order: 2, basis: true, suspends_to: '\sigma_{11}\mu_{3,18}'}
+      - {name: '\overline{\nu\bar\kappa}_{11}', target: {n: 11}, source: {i: 43}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{12}'}
+      - {name: '\sigma_{11}\xi_{18}\sigma_{36}', target: {n: 11}, source: {i: 43}, order: 2, basis: true, suspends_to: '0', note: '$\sigma_{12}\xi_{19}=2\xi_{12}\sigma_{30}$ ((2.63), Miyauchi and Mukai, p. 327), and $\pi_{44}(S^{12})$ has exponent 2'}
+      - {name: '\lambda''\kappa_{29}', target: {n: 11}, source: {i: 43}, order: 2, basis: true, suspends_to: 'E\lambda''\kappa_{30}', hopf_invariant: '\varepsilon_{21}\kappa_{29}'}
+      - {name: '\sigma_{11}\mu_{3,18}', target: {n: 11}, source: {i: 43}, order: 2, basis: true, suspends_to: '\sigma_{12}\mu_{3,19}'}
+      - {name: '\overline{\nu\bar\kappa}_{12}', target: {n: 12}, source: {i: 44}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{13}'}
+      - {name: '\theta\bar\kappa_{24}', target: {n: 12}, source: {i: 44}, order: 2, basis: true, suspends_to: 'E\theta\bar\kappa_{25}', hopf_invariant: '\eta_{23}\bar\kappa_{24}'}
+      - {name: 'E\lambda''\kappa_{30}', target: {n: 12}, source: {i: 44}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\eta_{25}\bar\kappa_{26})$ (Miyauchi and Mukai, p. 362)'}
+      - {name: '\xi_{12}\sigma_{30}^2', target: {n: 12}, source: {i: 44}, order: 2, basis: true, suspends_to: '\xi_{13}\sigma_{31}^2', hopf_invariant: '\sigma_{23}^3'}
+      - {name: '\sigma_{12}\mu_{3,19}', target: {n: 12}, source: {i: 44}, order: 2, basis: true, suspends_to: '\sigma_{13}\mu_{3,20}'}
+      - {name: '\overline{\nu\bar\kappa}_{13}', target: {n: 13}, source: {i: 45}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{14}'}
+      - {name: '\lambda\kappa_{31}', target: {n: 13}, source: {i: 45}, order: 2, basis: true, suspends_to: 'E\lambda\kappa_{32}', hopf_invariant: '4\bar\kappa_{25}'}
+      - {name: 'E\theta\bar\kappa_{25}', target: {n: 13}, source: {i: 45}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\bar\kappa_{27})$ (Miyauchi and Mukai, p. 363)'}
+      - {name: '\xi_{13}\sigma_{31}^2', target: {n: 13}, source: {i: 45}, order: 2, basis: true, suspends_to: '\xi_{14}\sigma_{32}^2'}
+      - {name: '\sigma_{13}\mu_{3,20}', target: {n: 13}, source: {i: 45}, order: 2, basis: true, suspends_to: '\sigma_{14}\mu_{3,21}'}
+      - {name: '\overline{\nu\bar\kappa}_{14}', target: {n: 14}, source: {i: 46}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{15}'}
+      - {name: '\bar\zeta^*', target: {n: 14}, source: {i: 46}, order: 8, basis: true, suspends_to: 'E\bar\zeta^*', hopf_invariant: '\bar\zeta_{27}', note: '$\Delta(\bar\zeta_{29})=\pm2\bar\zeta^*$ (Lemma 5.3, Miyauchi and Mukai, p. 364); its Hopf invariant is stated up to $2\bar\zeta_{27}$'}
+      - {name: 'E\lambda\kappa_{32}', target: {n: 14}, source: {i: 46}, order: 2, basis: true, suspends_to: 'E^2\lambda\kappa_{33}'}
+      - {name: '\bar{\bar\sigma}_{14}', target: {n: 14}, source: {i: 46}, order: 2, basis: true, suspends_to: '\bar{\bar\sigma}_{15}', hopf_invariant: '\bar\sigma_{27}', note: 'its Hopf invariant is stated up to $4\bar\zeta_{27}$ (Lemma 5.5, Miyauchi and Mukai, p. 368)'}
+      - {name: '\xi_{14}\sigma_{32}^2', target: {n: 14}, source: {i: 46}, order: 2, basis: true, suspends_to: '\xi_{15}\sigma_{33}^2'}
+      - {name: '\sigma_{14}\mu_{3,21}', target: {n: 14}, source: {i: 46}, order: 2, basis: true, suspends_to: '\sigma_{15}\mu_{3,22}'}
+      - {name: '\overline{\nu\bar\kappa}_{15}', target: {n: 15}, source: {i: 47}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{16}'}
+      - {name: 'E\bar\zeta^*', target: {n: 15}, source: {i: 47}, order: 2, basis: true, suspends_to: 'E^2\bar\zeta^*'}
+      - {name: 'E^2\lambda\kappa_{33}', target: {n: 15}, source: {i: 47}, order: 2, basis: true, suspends_to: 'E^3\lambda\kappa_{34}'}
+      - {name: '\eta^{*\prime}\eta^*_{31}', target: {n: 15}, source: {i: 47}, order: 2, basis: true, suspends_to: 'E\eta^{*\prime}\eta^*_{32}', hopf_invariant: '\eta_{29}^2\eta^*_{31}'}
+      - {name: '\mu^{*\prime\prime}', target: {n: 15}, source: {i: 47}, order: 2, basis: true, suspends_to: 'E\mu^{*\prime\prime}', hopf_invariant: '\eta_{29}\bar\mu_{30}'}
+      - {name: '\bar{\bar\sigma}_{15}', target: {n: 15}, source: {i: 47}, order: 2, basis: true, suspends_to: '\bar{\bar\sigma}_{16}'}
+      - {name: '\xi_{15}\sigma_{33}^2', target: {n: 15}, source: {i: 47}, order: 2, basis: true, suspends_to: '\xi_{16}\sigma_{34}^2'}
+      - {name: '\sigma_{15}\mu_{3,22}', target: {n: 15}, source: {i: 47}, order: 2, basis: true, suspends_to: '\sigma_{16}\mu_{3,23}'}
+      - {name: '\overline{\nu\bar\kappa}_{16}', target: {n: 16}, source: {i: 48}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{17}'}
+      - {name: 'E^2\bar\zeta^*', target: {n: 16}, source: {i: 48}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\eta_{33}^2\rho_{35})$ (Miyauchi and Mukai, p. 372)'}
+      - {name: 'E^3\lambda\kappa_{34}', target: {n: 16}, source: {i: 48}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\nu_{33}\kappa_{36})$ (Miyauchi and Mukai, p. 372)'}
+      - {name: '\eta^{*2}_{16}', target: {n: 16}, source: {i: 48}, order: 2, basis: true, suspends_to: '\eta^{*2}_{17}', hopf_invariant: '\eta_{31}\eta^*_{32}'}
+      - {name: '\mu^{**}_{16}', target: {n: 16}, source: {i: 48}, order: 2, basis: true, suspends_to: '\mu^{**}_{17}', hopf_invariant: '\bar\mu_{31}', note: 'its Hopf invariant is stated up to $\eta_{31}^2\rho_{33}$ (p. 371)'}
+      - {name: '\nu^*_{16}\kappa_{34}', target: {n: 16}, source: {i: 48}, order: 2, basis: true, suspends_to: '\nu^*_{17}\kappa_{35}', hopf_invariant: '\nu_{31}\kappa_{34}'}
+      - {name: '\eta^*_{16}\eta_{32}\rho_{33}', target: {n: 16}, source: {i: 48}, order: 2, basis: true, suspends_to: '\eta^*_{17}\eta_{33}\rho_{34}', hopf_invariant: '\eta_{31}^2\rho_{33}'}
+      - {name: 'E\eta^{*\prime}\eta^*_{32}', target: {n: 16}, source: {i: 48}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\eta_{33}\eta^*_{34})$ (Miyauchi and Mukai, p. 372)'}
+      - {name: 'E\mu^{*\prime\prime}', target: {n: 16}, source: {i: 48}, order: 2, basis: true, suspends_to: '0', note: '$\Delta(\bar\mu_{33})=E\mu^{*\prime\prime}$ up to $E^2\bar\zeta^*$ (Miyauchi and Mukai, p. 372)'}
+      - {name: '\bar{\bar\sigma}_{16}', target: {n: 16}, source: {i: 48}, order: 2, basis: true, suspends_to: '\bar{\bar\sigma}_{17}'}
+      - {name: '\xi_{16}\sigma_{34}^2', target: {n: 16}, source: {i: 48}, order: 2, basis: true, suspends_to: '\xi_{17}\sigma_{35}^2'}
+      - {name: '\sigma_{16}\mu_{3,23}', target: {n: 16}, source: {i: 48}, order: 2, basis: true, suspends_to: '\sigma_{17}\mu_{3,24}'}
+      - {name: '\overline{\nu\bar\kappa}_{17}', target: {n: 17}, source: {i: 49}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{18}'}
+      - {name: '\eta^{*2}_{17}', target: {n: 17}, source: {i: 49}, order: 2, basis: true, suspends_to: '\xi_{18}\sigma_{36}^2', note: 'up to $\sigma_{18}\mu_{3,25}$: $\Delta(\eta^*_{35})=\eta^{*2}_{17}+\xi_{17}\sigma_{35}^2$ up to $\sigma_{17}\mu_{3,24}$ (Miyauchi and Mukai, p. 373)'}
+      - {name: '\mu^{**}_{17}', target: {n: 17}, source: {i: 49}, order: 2, basis: true, suspends_to: '16\Delta(\rho_{37})', note: 'up to elements of $E^3\pi_{47}(S^{15})$ (Miyauchi and Mukai, p. 374)'}
+      - {name: '\nu^*_{17}\kappa_{35}', target: {n: 17}, source: {i: 49}, order: 2, basis: true, suspends_to: '2\bar{\bar\varepsilon}_{18}', note: '(6.1), Miyauchi and Mukai, p. 374'}
+      - {name: '\eta^*_{17}\eta_{33}\rho_{34}', target: {n: 17}, source: {i: 49}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\eta_{35}\rho_{36})$ (Miyauchi and Mukai, p. 373)'}
+      - {name: '\bar{\bar\sigma}_{17}', target: {n: 17}, source: {i: 49}, order: 2, basis: true, suspends_to: '\bar{\bar\sigma}_{18}'}
+      - {name: '\xi_{17}\sigma_{35}^2', target: {n: 17}, source: {i: 49}, order: 2, basis: true, suspends_to: '\xi_{18}\sigma_{36}^2'}
+      - {name: '\sigma_{17}\mu_{3,24}', target: {n: 17}, source: {i: 49}, order: 2, basis: true, suspends_to: '\sigma_{18}\mu_{3,25}'}
+      - {name: '\overline{\nu\bar\kappa}_{18}', target: {n: 18}, source: {i: 50}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{19}'}
+      - {name: '\Delta(\rho_{37})', target: {n: 18}, source: {i: 50}, order: 32, basis: true, suspends_to: '0', hopf_invariant: '2\rho_{35}', note: 'the Whitehead product $[\iota_{18},\rho_{18}]$ (Miyauchi and Mukai, p. 374)'}
+      - {name: '\bar{\bar\varepsilon}_{18}', target: {n: 18}, source: {i: 50}, order: 4, basis: true, suspends_to: '\bar{\bar\varepsilon}_{19}', hopf_invariant: '\bar\varepsilon_{35}', note: '$2\bar{\bar\varepsilon}_{18}=\nu^*_{18}\kappa_{36}$ ((6.1), Miyauchi and Mukai, p. 374)'}
+      - {name: '\bar{\bar\sigma}_{18}', target: {n: 18}, source: {i: 50}, order: 2, basis: true, suspends_to: '\bar{\bar\sigma}_{19}'}
+      - {name: '\xi_{18}\sigma_{36}^2', target: {n: 18}, source: {i: 50}, order: 2, basis: true, suspends_to: '\xi_{19}\sigma_{37}^2'}
+      - {name: '\sigma_{18}\mu_{3,25}', target: {n: 18}, source: {i: 50}, order: 2, basis: true, suspends_to: '\sigma_{19}\mu_{3,26}'}
+      - {name: '\overline{\nu\bar\kappa}_{19}', target: {n: 19}, source: {i: 51}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{20}'}
+      - {name: '\bar{\bar\varepsilon}_{19}', target: {n: 19}, source: {i: 51}, order: 4, basis: true, suspends_to: '\bar{\bar\varepsilon}_{20}', note: '$\Delta(\kappa_{39})=2\bar{\bar\varepsilon}_{19}$ ((6.3), Miyauchi and Mukai, p. 375)'}
+      - {name: '\bar{\bar\sigma}_{19}', target: {n: 19}, source: {i: 51}, order: 2, basis: true, suspends_to: '\bar{\bar\sigma}_{20}'}
+      - {name: '\xi_{19}\sigma_{37}^2', target: {n: 19}, source: {i: 51}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\sigma_{39}^2)$ ((6.2), Miyauchi and Mukai, p. 375)'}
+      - {name: '\sigma_{19}\mu_{3,26}', target: {n: 19}, source: {i: 51}, order: 2, basis: true, suspends_to: '\sigma_{20}\mu_{3,27}'}
+      - {name: '\overline{\nu\bar\kappa}_{20}', target: {n: 20}, source: {i: 52}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{21}'}
+      - {name: '\bar{\bar\varepsilon}_{20}', target: {n: 20}, source: {i: 52}, order: 2, basis: true, suspends_to: '\bar{\bar\varepsilon}_{21}'}
+      - {name: '\bar{\bar\sigma}_{20}', target: {n: 20}, source: {i: 52}, order: 2, basis: true, suspends_to: '\bar{\bar\sigma}_{21}'}
+      - {name: '\sigma_{20}\mu_{3,27}', target: {n: 20}, source: {i: 52}, order: 2, basis: true, suspends_to: '\sigma_{21}\mu_{3,28}'}
+      - {name: '\overline{\nu\bar\kappa}_{21}', target: {n: 21}, source: {i: 53}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{22}'}
+      - {name: '\bar{\bar\varepsilon}_{21}', target: {n: 21}, source: {i: 53}, order: 2, basis: true, suspends_to: '\bar{\bar\varepsilon}_{22}'}
+      - {name: '\bar{\bar\sigma}_{21}', target: {n: 21}, source: {i: 53}, order: 2, basis: true, suspends_to: '\bar{\bar\sigma}_{22}'}
+      - {name: '\sigma_{21}\mu_{3,28}', target: {n: 21}, source: {i: 53}, order: 2, basis: true, suspends_to: '\sigma_{22}\mu_{3,29}'}
+      - {name: '\overline{\nu\bar\kappa}_{22}', target: {n: 22}, source: {i: 54}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{23}'}
+      - {name: '\bar{\bar\varepsilon}_{22}', target: {n: 22}, source: {i: 54}, order: 2, basis: true, suspends_to: '\bar{\bar\varepsilon}_{23}'}
+      - {name: '\bar{\bar\sigma}_{22}', target: {n: 22}, source: {i: 54}, order: 2, basis: true, suspends_to: '\bar{\bar\sigma}_{23}'}
+      - {name: '\bar\zeta^{*\prime}', target: {n: 22}, source: {i: 54}, order: 8, basis: true, suspends_to: '\theta''_{23}\eta_{53}^2', hopf_invariant: '\zeta_{43}', note: '$\Delta(\zeta_{45})$ is an odd multiple of $2\bar\zeta^{*\prime}$; its Hopf invariant is stated up to $2\zeta_{43}$ (Miyauchi and Mukai, p. 376)'}
+      - {name: '\sigma_{22}\mu_{3,29}', target: {n: 22}, source: {i: 54}, order: 2, basis: true, suspends_to: '\sigma_{23}\mu_{3,30}'}
+      - {name: '\overline{\nu\bar\kappa}_{23}', target: {n: 23}, source: {i: 55}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{24}'}
+      - {name: '\bar{\bar\varepsilon}_{23}', target: {n: 23}, source: {i: 55}, order: 2, basis: true, suspends_to: '\bar{\bar\varepsilon}_{24}'}
+      - {name: '\bar{\bar\sigma}_{23}', target: {n: 23}, source: {i: 55}, order: 2, basis: true, suspends_to: '\bar{\bar\sigma}_{24}'}
+      - {name: '\tilde\eta^{*\prime}', target: {n: 23}, source: {i: 55}, order: 2, basis: true, suspends_to: 'E\tilde\eta^{*\prime}', hopf_invariant: '\eta_{45}\mu_{46}'}
+      - {name: '\theta''_{23}\eta_{53}^2', target: {n: 23}, source: {i: 55}, order: 2, basis: true, suspends_to: '\theta''_{24}\eta_{54}^2'}
+      - {name: '\sigma_{23}\mu_{3,30}', target: {n: 23}, source: {i: 55}, order: 2, basis: true, suspends_to: '\sigma_{24}\mu_{3,31}'}
+      - {name: '\overline{\nu\bar\kappa}_{24}', target: {n: 24}, source: {i: 56}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{25}'}
+      - {name: '\bar{\bar\varepsilon}_{24}', target: {n: 24}, source: {i: 56}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\nu_{49}^3)$ (Miyauchi and Mukai, p. 378)'}
+      - {name: '\bar{\bar\sigma}_{24}', target: {n: 24}, source: {i: 56}, order: 2, basis: true, suspends_to: '\bar{\bar\sigma}_{25}'}
+      - {name: '\theta''_{24}\eta_{54}^2', target: {n: 24}, source: {i: 56}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\eta_{49}^2\sigma_{51})$ ((6.5), Miyauchi and Mukai, p. 378)'}
+      - {name: 'E\tilde\eta^{*\prime}', target: {n: 24}, source: {i: 56}, order: 2, basis: true, suspends_to: '0', note: '$\Delta(\mu_{49})=E\tilde\eta^{*\prime}$ up to $\Delta(\eta_{49}\varepsilon_{50})$ and $\Delta(\eta_{49}^2\sigma_{51})$ (Miyauchi and Mukai, p. 378)'}
+      - {name: '\tilde\eta\eta_{48}\sigma_{49}', target: {n: 24}, source: {i: 56}, order: 2, basis: true, suspends_to: 'E\tilde\eta\eta_{49}\sigma_{50}', hopf_invariant: '\eta_{47}^2\sigma_{49}'}
+      - {name: '\tilde\eta\bar\nu_{48}', target: {n: 24}, source: {i: 56}, order: 2, basis: true, suspends_to: 'E\tilde\eta\bar\nu_{49}', hopf_invariant: '\nu_{47}^3'}
+      - {name: '\tilde\eta^*', target: {n: 24}, source: {i: 56}, order: 2, basis: true, suspends_to: 'E\tilde\eta^*', hopf_invariant: '\mu_{47}', note: 'its Hopf invariant is stated up to $\eta_{47}^2\sigma_{49}$ and $\nu_{47}^3$ (p. 378)'}
+      - {name: '\sigma_{24}\mu_{3,31}', target: {n: 24}, source: {i: 56}, order: 2, basis: true, suspends_to: '\sigma_{25}\mu_{3,32}'}
+      - {name: '\overline{\nu\bar\kappa}_{25}', target: {n: 25}, source: {i: 57}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{26}'}
+      - {name: '\bar{\bar\sigma}_{25}', target: {n: 25}, source: {i: 57}, order: 2, basis: true, suspends_to: '\bar{\bar\sigma}_{26}'}
+      - {name: 'E\tilde\eta\eta_{49}\sigma_{50}', target: {n: 25}, source: {i: 57}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\eta_{51}\sigma_{52})$ (Miyauchi and Mukai, p. 379)'}
+      - {name: 'E\tilde\eta\bar\nu_{49}', target: {n: 25}, source: {i: 57}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\bar\nu_{51})$ (Miyauchi and Mukai, p. 379)'}
+      - {name: 'E\tilde\eta^*', target: {n: 25}, source: {i: 57}, order: 2, basis: true, suspends_to: '8\Delta(\sigma_{53})', note: 'Miyauchi and Mukai, p. 379'}
+      - {name: '\sigma_{25}\mu_{3,32}', target: {n: 25}, source: {i: 57}, order: 2, basis: true, suspends_to: '\sigma_{26}\mu_{3,33}'}
+      - {name: '\overline{\nu\bar\kappa}_{26}', target: {n: 26}, source: {i: 58}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{27}'}
+      - {name: '\bar{\bar\sigma}_{26}', target: {n: 26}, source: {i: 58}, order: 2, basis: true, suspends_to: '\bar{\bar\sigma}_{27}'}
+      - {name: '\Delta(\sigma_{53})', target: {n: 26}, source: {i: 58}, order: 16, basis: true, suspends_to: '0', hopf_invariant: '2\sigma_{51}', note: 'the Whitehead product $[\iota_{26},\sigma_{26}]$ (Miyauchi and Mukai, p. 379)'}
+      - {name: '\sigma_{26}\mu_{3,33}', target: {n: 26}, source: {i: 58}, order: 2, basis: true, suspends_to: '\sigma_{27}\mu_{3,34}'}
+      - {name: '\overline{\nu\bar\kappa}_{27}', target: {n: 27}, source: {i: 59}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{28}'}
+      - {name: '\bar{\bar\sigma}_{27}', target: {n: 27}, source: {i: 59}, order: 2, basis: true, suspends_to: '\bar{\bar\sigma}_{28}'}
+      - {name: '\sigma_{27}\mu_{3,34}', target: {n: 27}, source: {i: 59}, order: 2, basis: true, suspends_to: '\sigma_{28}\mu_{3,35}'}
+      - {name: '\overline{\nu\bar\kappa}_{28}', target: {n: 28}, source: {i: 60}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{29}'}
+      - {name: '\bar{\bar\sigma}_{28}', target: {n: 28}, source: {i: 60}, order: 2, basis: true, suspends_to: '\bar{\bar\sigma}_{29}'}
+      - {name: '\sigma_{28}\mu_{3,35}', target: {n: 28}, source: {i: 60}, order: 2, basis: true, suspends_to: '\sigma_{29}\mu_{3,36}'}
+      - {name: '\overline{\nu\bar\kappa}_{29}', target: {n: 29}, source: {i: 61}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{30}'}
+      - {name: '\bar{\bar\sigma}_{29}', target: {n: 29}, source: {i: 61}, order: 2, basis: true, suspends_to: '\bar{\bar\sigma}_{30}'}
+      - {name: '\sigma_{29}\mu_{3,36}', target: {n: 29}, source: {i: 61}, order: 2, basis: true, suspends_to: '\sigma_{30}\mu_{3,37}'}
+      - {name: '\overline{\nu\bar\kappa}_{30}', target: {n: 30}, source: {i: 62}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{31}'}
+      - {name: '\bar{\bar\sigma}_{30}', target: {n: 30}, source: {i: 62}, order: 2, basis: true, suspends_to: '\bar{\bar\sigma}_{31}'}
+      - {name: '\eta_{4,30}', target: {n: 30}, source: {i: 62}, order: 8, basis: true, suspends_to: '\eta_{4,31}', hopf_invariant: '\nu_{59}', note: '$2\eta_{4,30}=[\iota_{30},\nu_{30}]$ up to $E\alpha''''''$ (Miyauchi and Mukai, p. 380), so it suspends to an element of order 2. The stable $\eta_4$ of this source, in $\langle\eta,2\iota,\theta_4\rangle$ (p. 381), lies in stem 32 and is the one usually called $\eta_5$'}
+      - {name: '\sigma_{30}\mu_{3,37}', target: {n: 30}, source: {i: 62}, order: 2, basis: true, suspends_to: '\sigma_{31}\mu_{3,38}'}
+      - {name: '\overline{\nu\bar\kappa}_{31}', target: {n: 31}, source: {i: 63}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{32}'}
+      - {name: '\bar{\bar\sigma}_{31}', target: {n: 31}, source: {i: 63}, order: 2, basis: true, suspends_to: '\bar{\bar\sigma}_{32}'}
+      - {name: '\eta_{4,31}', target: {n: 31}, source: {i: 63}, order: 2, basis: true, suspends_to: '\eta_{4,32}'}
+      - {name: '\theta^{\prime*}', target: {n: 31}, source: {i: 63}, order: 2, basis: true, suspends_to: '\Delta(\eta_{65})', hopf_invariant: '\eta_{61}^2', note: 'up to $\sigma_{32}\mu_{3,39}$ (Miyauchi and Mukai, p. 381); in the Toda bracket $\{\theta''_{31},4\iota_{61},\eta_{61}\}_1$'}
+      - {name: '\sigma_{31}\mu_{3,38}', target: {n: 31}, source: {i: 63}, order: 2, basis: true, suspends_to: '\sigma_{32}\mu_{3,39}'}
+      - {name: '\overline{\nu\bar\kappa}_{32}', target: {n: 32}, source: {i: 64}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{33}'}
+      - {name: '\bar{\bar\sigma}_{32}', target: {n: 32}, source: {i: 64}, order: 2, basis: true, suspends_to: '\bar{\bar\sigma}_{33}'}
+      - {name: '\eta_{4,32}', target: {n: 32}, source: {i: 64}, order: 2, basis: true, suspends_to: '\eta_{4,33}'}
+      - {name: '\theta''''_{32}', target: {n: 32}, source: {i: 64}, order: 2, basis: true, suspends_to: '\theta''''_{33}', hopf_invariant: '\eta_{63}', note: 'in the Toda bracket $\{\theta''_{32},2\iota_{62},\eta_{62}\}_1$ (Miyauchi and Mukai, p. 381)'}
+      - {name: '\Delta(\eta_{65})', target: {n: 32}, source: {i: 64}, order: 2, basis: true, suspends_to: '0', note: 'the Whitehead product $[\iota_{32},\eta_{32}]$'}
+      - {name: '\sigma_{32}\mu_{3,39}', target: {n: 32}, source: {i: 64}, order: 2, basis: true, suspends_to: '\sigma_{33}\mu_{3,40}'}
+      - {name: '\overline{\nu\bar\kappa}_{33}', target: {n: 33}, source: {i: 65}, order: 2, basis: true, suspends_to: '\overline{\nu\bar\kappa}_{34}'}
+      - {name: '\bar{\bar\sigma}_{33}', target: {n: 33}, source: {i: 65}, order: 2, basis: true, suspends_to: '\bar{\bar\sigma}_{34}'}
+      - {name: '\eta_{4,33}', target: {n: 33}, source: {i: 65}, order: 2, basis: true, suspends_to: '\eta_{4,34}'}
+      - {name: '\theta''''_{33}', target: {n: 33}, source: {i: 65}, order: 2, basis: true, suspends_to: '\eta_{4,34}', note: 'up to $\sigma_{34}\mu_{3,41}$: $\Delta(\iota_{67})=\theta''''_{33}+\eta_{4,33}$ up to $\sigma_{33}\mu_{3,40}$ (Miyauchi and Mukai, p. 381)'}
+      - {name: '\sigma_{33}\mu_{3,40}', target: {n: 33}, source: {i: 65}, order: 2, basis: true, suspends_to: '\sigma_{34}\mu_{3,41}'}
+      - {name: '\overline{\nu\bar\kappa}_{34}', target: {n: 34}, source: {i: 66}, order: 2, basis: true}
+      - {name: '\bar{\bar\sigma}_{34}', target: {n: 34}, source: {i: 66}, order: 2, basis: true}
+      - {name: '\eta_{4,34}', target: {n: 34}, source: {i: 66}, order: 2, basis: true}
+      - {name: '\sigma_{34}\mu_{3,41}', target: {n: 34}, source: {i: 66}, order: 2, basis: true}
+  - id: unstable_elements_stem_33_low_spheres
+    atlas: classical_unstable
+    title: Generators of the unstable groups in stem 33 on the spheres to $S^9$, at the prime 2
+    base: {id: two_primary}
+    status: proved
+    statement: >-
+      Generators of the 2-primary part of $\pi_{n+33}(S^n)$ for $2\leq n\leq9$, after Oda for $n\leq8$, with the extensions he left open for $n=6,7,8$ after Yang and Wu, and after Miyauchi and Mukai for $n=9$. For each: its order, the element or the sum it suspends to, and its Hopf invariant where the source states it, up to sign. The suspensions out of $S^9$ are left out, since the groups from $S^{10}$ on are not known. An index is the sphere, $E$ is the suspension and $\alpha\beta$ the composite.
+    citations:
+      - {ref: Oda1979, locator: 'Part III, Proposition 9.20 (pp. 144–146), with Propositions 3.7 and 3.8 (p. 120), Proposition 4.4 (p. 122) and Proposition 4.9 (p. 125)', role: original, note: 'the generators for $n\leq8$, their Hopf invariants and the values of Δ'}
+      - {ref: MiyauchiMukai2017, locator: '§5 (pp. 359–361)', role: original, note: 'the generators for $n=9$ and the values of Δ from $S^{17}$, there called $P$'}
+      - {ref: YangWu2025, locator: 'Theorem 1.1 and Corollary 1.2 (p. 2, authors'' version)', note: 'the extensions for $n=6,7,8$'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: 'Oda pp. 120, 122, 125 and 144–146 read on page images, Miyauchi and Mukai pp. 359–361 in the text layer. The proofs were not checked. All suspensions fit the exact sequence of E, H and Δ, and the orders the values of the atlas (tests/test_unstable_elements.py)'}
+    added: '2026-12-25'
+    elements:
+      - {name: '\eta_2\nu''\eta_6\varepsilon_7\bar\kappa_{15}', target: {n: 2}, source: {i: 35}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\nu_5\eta_8\varepsilon_9\bar\kappa_{17})$ (Oda, p. 125)'}
+      - {name: '\eta_2\phi''\sigma_{28}', target: {n: 2}, source: {i: 35}, order: 4, basis: true, suspends_to: '0', note: 'zero up to $\eta_3\mu_{3,4}\sigma_{29}$: $\Delta(\phi''''\sigma_{30})=\eta_2\phi''\sigma_{28}$ up to $\eta_2\mu_{3,3}\sigma_{28}$ (Oda, p. 125)'}
+      - {name: '\eta_2\mu_{3,3}\sigma_{28}', target: {n: 2}, source: {i: 35}, order: 2, basis: true, suspends_to: '\eta_3\mu_{3,4}\sigma_{29}'}
+      - {name: '\mu_{4,3}', target: {n: 3}, source: {i: 36}, order: 2, basis: true, suspends_to: '\mu_{4,4}', hopf_invariant: '\alpha''_3', note: 'in the Toda bracket $\{\mu_{3,3},2\iota_{28},8\sigma_{28}\}_1$ (Oda, p. 120)'}
+      - {name: '\nu''\phi_6\sigma_{29}', target: {n: 3}, source: {i: 36}, order: 2, basis: true, suspends_to: 'E\nu''\phi_7\sigma_{30}', hopf_invariant: '\delta_5\sigma_{29}'}
+      - {name: '\eta_3\mu_{3,4}\sigma_{29}', target: {n: 3}, source: {i: 36}, order: 2, basis: true, suspends_to: '\eta_4\mu_{3,5}\sigma_{30}'}
+      - {name: '\nu_4\sigma''\bar\rho_{14}', target: {n: 4}, source: {i: 37}, order: 8, basis: true, suspends_to: '0', note: 'zero up to elements of $E^2\pi_{36}(S^3)$: $\Delta(\sigma_9\bar\rho_{16})$ is an odd multiple of $\nu_4\sigma''\bar\rho_{14}$ up to $E\pi_{36}(S^3)$ (Oda, p. 125)'}
+      - {name: '\nu_4\sigma''\phi_{14}', target: {n: 4}, source: {i: 37}, order: 2, basis: true, suspends_to: '0', note: 'zero up to elements of $E^2\pi_{36}(S^3)$: $\Delta(\sigma_9\phi_{16})$ is $\nu_4\sigma''\phi_{14}$ up to $E\pi_{36}(S^3)$ (Oda, p. 125)'}
+      - {name: '\nu_4\sigma''\psi_{14}', target: {n: 4}, source: {i: 37}, order: 2, basis: true, suspends_to: '0', note: 'zero up to elements of $E^2\pi_{36}(S^3)$: $\Delta(\sigma_9\psi_{16})$ is $\nu_4\sigma''\psi_{14}$ up to $E\pi_{36}(S^3)$ (Oda, p. 125)'}
+      - {name: '\nu_4^2\sigma_{10}\bar\kappa_{17}', target: {n: 4}, source: {i: 37}, order: 8, basis: true, suspends_to: '0', note: 'equal to $\Delta(\sigma_9\nu_{16}\bar\kappa_{19})$ (Oda, p. 125)'}
+      - {name: '\nu_4\phi_7\sigma_{30}', target: {n: 4}, source: {i: 37}, order: 2, basis: true, suspends_to: '\nu_5\phi_8\sigma_{31}'}
+      - {name: '\mu_{4,4}', target: {n: 4}, source: {i: 37}, order: 2, basis: true, suspends_to: '\mu_{4,5}'}
+      - {name: 'E\nu''\phi_7\sigma_{30}', target: {n: 4}, source: {i: 37}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\phi_9\sigma_{32})$ (Oda, p. 125)'}
+      - {name: '\eta_4\mu_{3,5}\sigma_{30}', target: {n: 4}, source: {i: 37}, order: 2, basis: true, suspends_to: '\eta_5\mu_{3,6}\sigma_{31}'}
+      - {name: '\nu_5\sigma_8\nu_{15}\bar\kappa_{18}', target: {n: 5}, source: {i: 38}, order: 2, basis: true, suspends_to: '2\kappa''_6', hopf_invariant: '\nu_9^3\bar\kappa_{18}', note: '$2\kappa''_6=\nu_6\sigma_9\nu_{16}\bar\kappa_{19}$ by Yang and Wu (2025); Oda left open whether $2\kappa''_6$ is this element or 0'}
+      - {name: '\nu_5\phi_8\sigma_{31}', target: {n: 5}, source: {i: 38}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\sigma_{11}\sigma^*_{18})$ (Oda, p. 145)'}
+      - {name: '\mu_{4,5}', target: {n: 5}, source: {i: 38}, order: 2, basis: true, suspends_to: '\mu_{4,6}'}
+      - {name: '\eta_5\mu_{3,6}\sigma_{31}', target: {n: 5}, source: {i: 38}, order: 2, basis: true, suspends_to: '\eta_6\mu_{3,7}\sigma_{32}'}
+      - {name: '\Delta(EA_1^{(2)})', target: {n: 6}, source: {i: 39}, order: 2, basis: true, suspends_to: '0', hopf_invariant: 'C_1^{(2)}', note: 'its Hopf invariant is stated up to $EF_1^{(1)}$, for an element $\bar\beta''''$ in whose place Oda takes this one (pp. 120, 146)'}
+      - {name: '\Delta(EA_1\omega_{25})', target: {n: 6}, source: {i: 39}, order: 2, basis: true, suspends_to: '0', hopf_invariant: 'C_1\omega_{23}'}
+      - {name: '\Delta(EA_1\sigma_{25}\mu_{32})', target: {n: 6}, source: {i: 39}, order: 2, basis: true, suspends_to: '0', hopf_invariant: 'C_1\sigma_{23}\mu_{30}'}
+      - {name: '\bar\sigma_6\sigma_{25}^2', target: {n: 6}, source: {i: 39}, order: 2, basis: true, suspends_to: '\bar\sigma_7\sigma_{26}^2', hopf_invariant: '\sigma_{11}^4'}
+      - {name: '\mu_{4,6}', target: {n: 6}, source: {i: 39}, order: 2, basis: true, suspends_to: '\mu_{4,7}'}
+      - {name: '\eta_6\mu_{3,7}\sigma_{32}', target: {n: 6}, source: {i: 39}, order: 2, basis: true, suspends_to: '\eta_7\mu_{3,8}\sigma_{33}'}
+      - {name: '\kappa''_6', target: {n: 6}, source: {i: 39}, order: 4, basis: true, suspends_to: '\kappa''_7', hopf_invariant: '\bar\nu_{11}\bar\kappa_{19}', note: 'of order 4 by Yang and Wu (2025)'}
+      - {name: '\bar\sigma_7\sigma_{26}^2', target: {n: 7}, source: {i: 40}, order: 2, basis: true, suspends_to: '\bar\sigma_8\sigma_{27}^2'}
+      - {name: '\mu_{4,7}', target: {n: 7}, source: {i: 40}, order: 2, basis: true, suspends_to: '\mu_{4,8}'}
+      - {name: '\eta_7\mu_{3,8}\sigma_{33}', target: {n: 7}, source: {i: 40}, order: 2, basis: true, suspends_to: '\eta_8\mu_{3,9}\sigma_{34}'}
+      - {name: '\kappa''_7', target: {n: 7}, source: {i: 40}, order: 4, basis: true, suspends_to: '\kappa''_8', note: 'of order 4 by Yang and Wu (2025)'}
+      - {name: '\sigma''\eta_{14}\mu_{3,15}', target: {n: 7}, source: {i: 40}, order: 2, basis: true, suspends_to: 'E\sigma''\eta_{15}\mu_{3,16}', hopf_invariant: '4\zeta_{3,13}'}
+      - {name: '\bar\sigma_8\sigma_{27}^2', target: {n: 8}, source: {i: 41}, order: 2, basis: true, suspends_to: '\bar\sigma_9\sigma_{28}^2'}
+      - {name: '\mu_{4,8}', target: {n: 8}, source: {i: 41}, order: 2, basis: true, suspends_to: '\mu_{4,9}'}
+      - {name: '\eta_8\mu_{3,9}\sigma_{34}', target: {n: 8}, source: {i: 41}, order: 2, basis: true, suspends_to: '\eta_9\mu_{3,10}\sigma_{35}'}
+      - {name: '\kappa''_8', target: {n: 8}, source: {i: 41}, order: 4, basis: true, suspends_to: '\kappa''_9', note: 'of order 4 by Yang and Wu (2025); $\Delta(\nu_{17}^2\bar\kappa_{23})=2\kappa''_8$ (Miyauchi and Mukai, p. 359)'}
+      - {name: '\sigma_8E^3\tau^{IV}', target: {n: 8}, source: {i: 41}, order: 8, basis: true, suspends_to: '0', note: '$\Delta(EM_1^{(1)})$ is an odd multiple of $\sigma_8E^3\tau^{IV}$ up to $2\kappa''_8$ (Miyauchi and Mukai, p. 360)'}
+      - {name: '\sigma_8\eta_{15}\mu_{3,16}', target: {n: 8}, source: {i: 41}, order: 2, basis: true, suspends_to: '\sigma_9\eta_{16}\mu_{3,17}'}
+      - {name: '\sigma_8\nu_{15}^2\bar\kappa_{21}', target: {n: 8}, source: {i: 41}, order: 2, basis: true, suspends_to: '\sigma_9\nu_{16}^2\bar\kappa_{22}'}
+      - {name: 'E\sigma''\eta_{15}\mu_{3,16}', target: {n: 8}, source: {i: 41}, order: 2, basis: true, suspends_to: '0', note: 'equal to $\Delta(\eta_{17}\mu_{3,18})$ (Miyauchi and Mukai, p. 359)'}
+      - {name: '\bar\sigma_9\sigma_{28}^2', target: {n: 9}, source: {i: 42}, order: 2, basis: true, note: 'equal to $\Delta(\xi_{19}\sigma_{37})$ ((5.5), Miyauchi and Mukai, p. 361)'}
+      - {name: '\mu_{4,9}', target: {n: 9}, source: {i: 42}, order: 2, basis: true}
+      - {name: '\eta_9\mu_{3,10}\sigma_{35}', target: {n: 9}, source: {i: 42}, order: 2, basis: true, note: '$\Delta(\mu_{3,19})=\sigma_9\eta_{16}\mu_{3,17}+\eta_9\mu_{3,10}\sigma_{35}$ (Miyauchi and Mukai, p. 361)'}
+      - {name: '\kappa''_9', target: {n: 9}, source: {i: 42}, order: 2, basis: true}
+      - {name: '\sigma_9\eta_{16}\mu_{3,17}', target: {n: 9}, source: {i: 42}, order: 2, basis: true}
+      - {name: '\sigma_9\nu_{16}^2\bar\kappa_{22}', target: {n: 9}, source: {i: 42}, order: 2, basis: true}
+  - id: unstable_elements_3_primary_stems_1_to_19
+    atlas: classical_unstable
+    title: Generators at the prime 3 of the unstable groups in stems 1 to 19
+    base: {id: integral}
+    localization: {kind: completion, at: 3}
+    status: proved
+    statement: >-
+      Generators of the 3-primary components of $\pi_{n+k}(S^n)$, $1\leq k\leq19$, $2\leq n\leq k+2$, after Toda. On an odd sphere they are his. On an even sphere
+      $E\alpha+[\iota_{2m},\iota_{2m}]\circ\beta$ gives $\pi_{i-1}(S^{2m-1};3)\oplus\pi_i(S^{4m-1};3)\cong\pi_i(S^{2m};3)$ (13.1), and suspension sends the second summand to $0$. In five
+      groups of order 3 on odd spheres, $\pi_{19}(S^5)$, $\pi_{21}(S^7)$, $\pi_{23}(S^5)$, $\pi_{25}(S^7)$ and $\pi_{27}(S^9)$, Toda names no generator; they and the summands
+      that come from them on even spheres are left out here.
+    citations:
+      - {ref: Toda1962, locator: '(13.1), Propositions 13.3 and 13.6, Lemma 13.8, Theorems 13.4, 13.9 and 13.10 with their proofs (pp. 172–185)', role: original, note: 'generators, orders and double suspensions'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: 'pp. 174, 175, 180 and 182–185 read on page images, the rest of the chapter in the text layer. The orders agree with the atlas''s values, the double suspensions with the stable groups (tests/test_unstable_elements_odd.py). The four generators marked as our names follow from the exact sequence of Proposition 13.3'}
+    added: '2026-12-25'
+    elements:
+      - {name: '[\iota_2,\iota_2]', target: {n: 2}, source: {i: 3}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1(3)', target: {n: 3}, source: {i: 6}, order: 3, basis: true, suspends_to: '\alpha_1(4)'}
+      - {name: '\alpha_1(4)', target: {n: 4}, source: {i: 7}, order: 3, basis: true, suspends_to: '\alpha_1(5)'}
+      - {name: '[\iota_4,\iota_4]', target: {n: 4}, source: {i: 7}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1(5)', target: {n: 5}, source: {i: 8}, order: 3, basis: true}
+      - {name: '[\iota_2,\iota_2]\alpha_1(3)', target: {n: 2}, source: {i: 6}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]', target: {n: 6}, source: {i: 11}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1(3)\alpha_1(6)', target: {n: 3}, source: {i: 9}, order: 3, basis: true, suspends_to: '\alpha_1(4)\alpha_1(7)', note: 'our name for it: with $G(\beta)=\alpha_1(3)\circ E\beta$ in the exact sequence of Proposition 13.3'}
+      - {name: '\alpha_1(4)\alpha_1(7)', target: {n: 4}, source: {i: 10}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]\alpha_1(7)', target: {n: 4}, source: {i: 10}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_2,\iota_2]\alpha_1(3)\alpha_1(6)', target: {n: 2}, source: {i: 9}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_2(3)', target: {n: 3}, source: {i: 10}, order: 3, basis: true, suspends_to: '\alpha_2(4)', note: 'in the Toda bracket $\langle\alpha_1,3,\alpha_1\rangle$, as all $\alpha_{i+1}$ in $\langle\alpha_i,3,\alpha_1\rangle$'}
+      - {name: '\alpha_2(4)', target: {n: 4}, source: {i: 11}, order: 3, basis: true, suspends_to: '\alpha_2(5)'}
+      - {name: '\alpha_2(5)', target: {n: 5}, source: {i: 12}, order: 3, basis: true, suspends_to: '\alpha_2(6)'}
+      - {name: '\alpha_2(6)', target: {n: 6}, source: {i: 13}, order: 3, basis: true, suspends_to: '\alpha_2(7)'}
+      - {name: '\alpha_2(7)', target: {n: 7}, source: {i: 14}, order: 3, basis: true, suspends_to: '\alpha_2(8)'}
+      - {name: '\alpha_2(8)', target: {n: 8}, source: {i: 15}, order: 3, basis: true, suspends_to: '\alpha_2(9)'}
+      - {name: '[\iota_8,\iota_8]', target: {n: 8}, source: {i: 15}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_2(9)', target: {n: 9}, source: {i: 16}, order: 3, basis: true}
+      - {name: '[\iota_2,\iota_2]\alpha_2(3)', target: {n: 2}, source: {i: 10}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]\alpha_1(11)', target: {n: 6}, source: {i: 14}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{10},\iota_{10}]', target: {n: 10}, source: {i: 19}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1(3)\alpha_2(6)', target: {n: 3}, source: {i: 13}, order: 3, basis: true, suspends_to: '\alpha_1(4)\alpha_2(7)'}
+      - {name: '\alpha_1(4)\alpha_2(7)', target: {n: 4}, source: {i: 14}, order: 3, basis: true, suspends_to: '6\beta_1(5)', note: '$E$ of it is $\alpha_1(5)\alpha_2(8)=-3\beta_1(5)$'}
+      - {name: '[\iota_4,\iota_4]\alpha_2(7)', target: {n: 4}, source: {i: 14}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1(5)', target: {n: 5}, source: {i: 15}, order: 9, basis: true, suspends_to: '\beta_1(6)', note: 'in the Toda bracket $\{\alpha_1(5),\alpha_1(8),\alpha_1(11)\}_1$; $3\beta_1(5)=-\alpha_1(5)\alpha_2(8)$ (Lemma 13.8)'}
+      - {name: '\beta_1(6)', target: {n: 6}, source: {i: 16}, order: 9, basis: true, suspends_to: '\beta_1(7)'}
+      - {name: '\beta_1(7)', target: {n: 7}, source: {i: 17}, order: 3, basis: true, suspends_to: '\beta_1(8)'}
+      - {name: '\beta_1(8)', target: {n: 8}, source: {i: 18}, order: 3, basis: true, suspends_to: '\beta_1(9)'}
+      - {name: '[\iota_8,\iota_8]\alpha_1(15)', target: {n: 8}, source: {i: 18}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1(9)', target: {n: 9}, source: {i: 19}, order: 3, basis: true, suspends_to: '\beta_1(10)'}
+      - {name: '\beta_1(10)', target: {n: 10}, source: {i: 20}, order: 3, basis: true, suspends_to: '\beta_1(11)'}
+      - {name: '\beta_1(11)', target: {n: 11}, source: {i: 21}, order: 3, basis: true, suspends_to: '\beta_1(12)'}
+      - {name: '\beta_1(12)', target: {n: 12}, source: {i: 22}, order: 3, basis: true}
+      - {name: '[\iota_2,\iota_2]\alpha_1(3)\alpha_2(6)', target: {n: 2}, source: {i: 13}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_3(3)', target: {n: 3}, source: {i: 14}, order: 3, basis: true, suspends_to: '\alpha_3(4)'}
+      - {name: '\alpha_3(4)', target: {n: 4}, source: {i: 15}, order: 3, basis: true, suspends_to: '3\alpha_3''(5)'}
+      - {name: '\alpha_3''(5)', target: {n: 5}, source: {i: 16}, order: 9, basis: true, suspends_to: '\alpha_3''(6)', note: '$3\alpha_3''(5)=\alpha_3(5)$ (Theorem 13.9)'}
+      - {name: '\alpha_3''(6)', target: {n: 6}, source: {i: 17}, order: 9, basis: true, suspends_to: '\alpha_3''(7)'}
+      - {name: '\alpha_3''(7)', target: {n: 7}, source: {i: 18}, order: 9, basis: true, suspends_to: '\alpha_3''(8)'}
+      - {name: '\alpha_3''(8)', target: {n: 8}, source: {i: 19}, order: 9, basis: true, suspends_to: '\alpha_3''(9)'}
+      - {name: '\alpha_3''(9)', target: {n: 9}, source: {i: 20}, order: 9, basis: true, suspends_to: '\alpha_3''(10)'}
+      - {name: '\alpha_3''(10)', target: {n: 10}, source: {i: 21}, order: 9, basis: true, suspends_to: '\alpha_3''(11)'}
+      - {name: '\alpha_3''(11)', target: {n: 11}, source: {i: 22}, order: 9, basis: true, suspends_to: '\alpha_3''(12)'}
+      - {name: '\alpha_3''(12)', target: {n: 12}, source: {i: 23}, order: 9, basis: true, suspends_to: '\alpha_3''(13)'}
+      - {name: '[\iota_{12},\iota_{12}]', target: {n: 12}, source: {i: 23}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_3''(13)', target: {n: 13}, source: {i: 24}, order: 9, basis: true}
+      - {name: '[\iota_2,\iota_2]\alpha_3(3)', target: {n: 2}, source: {i: 14}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]\alpha_2(11)', target: {n: 6}, source: {i: 18}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{10},\iota_{10}]\alpha_1(19)', target: {n: 10}, source: {i: 22}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1(3)\beta_1(6)', target: {n: 3}, source: {i: 16}, order: 3, basis: true, suspends_to: '\alpha_1(4)\beta_1(7)'}
+      - {name: '\alpha_1(4)\beta_1(7)', target: {n: 4}, source: {i: 17}, order: 3, basis: true, suspends_to: '\alpha_1(5)\beta_1(8)'}
+      - {name: '[\iota_4,\iota_4]\beta_1(7)', target: {n: 4}, source: {i: 17}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1(5)\beta_1(8)', target: {n: 5}, source: {i: 18}, order: 3, basis: true, suspends_to: '\alpha_1(6)\beta_1(9)'}
+      - {name: '\alpha_1(6)\beta_1(9)', target: {n: 6}, source: {i: 19}, order: 3, basis: true, suspends_to: '\alpha_1(7)\beta_1(10)'}
+      - {name: '\alpha_1(7)\beta_1(10)', target: {n: 7}, source: {i: 20}, order: 3, basis: true, suspends_to: '\alpha_1(8)\beta_1(11)'}
+      - {name: '\alpha_1(8)\beta_1(11)', target: {n: 8}, source: {i: 21}, order: 3, basis: true, suspends_to: '\alpha_1(9)\beta_1(12)'}
+      - {name: '\alpha_1(9)\beta_1(12)', target: {n: 9}, source: {i: 22}, order: 3, basis: true, suspends_to: '\alpha_1(10)\beta_1(13)'}
+      - {name: '\alpha_1(10)\beta_1(13)', target: {n: 10}, source: {i: 23}, order: 3, basis: true, suspends_to: '\alpha_1(11)\beta_1(14)'}
+      - {name: '\alpha_1(11)\beta_1(14)', target: {n: 11}, source: {i: 24}, order: 3, basis: true, suspends_to: '\alpha_1(12)\beta_1(15)'}
+      - {name: '\alpha_1(12)\beta_1(15)', target: {n: 12}, source: {i: 25}, order: 3, basis: true, suspends_to: '\alpha_1(13)\beta_1(16)'}
+      - {name: '\alpha_1(13)\beta_1(16)', target: {n: 13}, source: {i: 26}, order: 3, basis: true, suspends_to: '\alpha_1(14)\beta_1(17)'}
+      - {name: '\alpha_1(14)\beta_1(17)', target: {n: 14}, source: {i: 27}, order: 3, basis: true, suspends_to: '\alpha_1(15)\beta_1(18)'}
+      - {name: '[\iota_{14},\iota_{14}]', target: {n: 14}, source: {i: 27}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1(15)\beta_1(18)', target: {n: 15}, source: {i: 28}, order: 3, basis: true}
+      - {name: '[\iota_2,\iota_2]\alpha_1(3)\beta_1(6)', target: {n: 2}, source: {i: 16}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1(3)\alpha_3''(6)', target: {n: 3}, source: {i: 17}, order: 3, basis: true, suspends_to: '\alpha_1(4)\alpha_3''(7)', note: 'our name for it: with $G(\beta)=\alpha_1(3)\circ E\beta$ in the exact sequence of Proposition 13.3'}
+      - {name: '\alpha_1(4)\alpha_3''(7)', target: {n: 4}, source: {i: 18}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]\alpha_3''(7)', target: {n: 4}, source: {i: 18}, order: 9, basis: true, suspends_to: '0'}
+      - {name: '[\iota_8,\iota_8]\alpha_2(15)', target: {n: 8}, source: {i: 22}, order: 3, suspends_to: '0'}
+      - {name: '[\iota_{12},\iota_{12}]\alpha_1(23)', target: {n: 12}, source: {i: 26}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_2,\iota_2]\alpha_1(3)\alpha_3''(6)', target: {n: 2}, source: {i: 17}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_4(3)', target: {n: 3}, source: {i: 18}, order: 3, basis: true, suspends_to: '\alpha_4(4)'}
+      - {name: '\alpha_4(4)', target: {n: 4}, source: {i: 19}, order: 3, basis: true, suspends_to: '\alpha_4(5)'}
+      - {name: '\alpha_4(5)', target: {n: 5}, source: {i: 20}, order: 3, basis: true, suspends_to: '\alpha_4(6)'}
+      - {name: '\alpha_4(6)', target: {n: 6}, source: {i: 21}, order: 3, basis: true, suspends_to: '\alpha_4(7)'}
+      - {name: '[\iota_6,\iota_6]\beta_1(11)', target: {n: 6}, source: {i: 21}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_4(7)', target: {n: 7}, source: {i: 22}, order: 3, basis: true, suspends_to: '\alpha_4(8)'}
+      - {name: '\alpha_4(8)', target: {n: 8}, source: {i: 23}, order: 3, basis: true, suspends_to: '\alpha_4(9)'}
+      - {name: '\alpha_4(9)', target: {n: 9}, source: {i: 24}, order: 3, basis: true, suspends_to: '\alpha_4(10)'}
+      - {name: '\alpha_4(10)', target: {n: 10}, source: {i: 25}, order: 3, basis: true, suspends_to: '\alpha_4(11)'}
+      - {name: '\alpha_4(11)', target: {n: 11}, source: {i: 26}, order: 3, basis: true, suspends_to: '\alpha_4(12)'}
+      - {name: '\alpha_4(12)', target: {n: 12}, source: {i: 27}, order: 3, basis: true, suspends_to: '\alpha_4(13)'}
+      - {name: '\alpha_4(13)', target: {n: 13}, source: {i: 28}, order: 3, basis: true, suspends_to: '\alpha_4(14)'}
+      - {name: '\alpha_4(14)', target: {n: 14}, source: {i: 29}, order: 3, basis: true, suspends_to: '\alpha_4(15)'}
+      - {name: '\alpha_4(15)', target: {n: 15}, source: {i: 30}, order: 3, basis: true, suspends_to: '\alpha_4(16)'}
+      - {name: '\alpha_4(16)', target: {n: 16}, source: {i: 31}, order: 3, basis: true, suspends_to: '\alpha_4(17)'}
+      - {name: '[\iota_{16},\iota_{16}]', target: {n: 16}, source: {i: 31}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_4(17)', target: {n: 17}, source: {i: 32}, order: 3, basis: true}
+      - {name: '[\iota_2,\iota_2]\alpha_4(3)', target: {n: 2}, source: {i: 18}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1(3)\alpha_1(6)\beta_1(9)', target: {n: 3}, source: {i: 19}, order: 3, basis: true, suspends_to: '\alpha_1(4)\alpha_1(7)\beta_1(10)', note: 'our name for it: with $G(\beta)=\alpha_1(3)\circ E\beta$ in the exact sequence of Proposition 13.3'}
+      - {name: '\alpha_1(4)\alpha_1(7)\beta_1(10)', target: {n: 4}, source: {i: 20}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]\alpha_1(7)\beta_1(10)', target: {n: 4}, source: {i: 20}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]\alpha_3''(11)', target: {n: 6}, source: {i: 22}, order: 9, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{10},\iota_{10}]\alpha_2(19)', target: {n: 10}, source: {i: 26}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{14},\iota_{14}]\alpha_1(27)', target: {n: 14}, source: {i: 30}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_2,\iota_2]\alpha_1(3)\alpha_1(6)\beta_1(9)', target: {n: 2}, source: {i: 19}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_2(3)\beta_1(10)', target: {n: 3}, source: {i: 20}, order: 3, basis: true, suspends_to: '\alpha_2(4)\beta_1(11)', note: '(p. 184)'}
+      - {name: '\alpha_2(4)\beta_1(11)', target: {n: 4}, source: {i: 21}, order: 3, suspends_to: '0'}
+      - {name: '[\iota_8,\iota_8]\beta_1(15)', target: {n: 8}, source: {i: 25}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{18},\iota_{18}]', target: {n: 18}, source: {i: 35}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '[\iota_2,\iota_2]\alpha_2(3)\beta_1(10)', target: {n: 2}, source: {i: 20}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1(3)\alpha_4(6)', target: {n: 3}, source: {i: 21}, order: 3, basis: true, suspends_to: '\alpha_1(4)\alpha_4(7)', note: 'our name for it: with $G(\beta)=\alpha_1(3)\circ E\beta$ in the exact sequence of Proposition 13.3'}
+      - {name: '\alpha_1(4)\alpha_4(7)', target: {n: 4}, source: {i: 22}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]\alpha_4(7)', target: {n: 4}, source: {i: 22}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]\alpha_1(11)\beta_1(14)', target: {n: 6}, source: {i: 24}, order: 3, suspends_to: '0'}
+      - {name: '[\iota_8,\iota_8]\alpha_3''(15)', target: {n: 8}, source: {i: 26}, order: 9, suspends_to: '0'}
+      - {name: '[\iota_{12},\iota_{12}]\alpha_2(23)', target: {n: 12}, source: {i: 30}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{16},\iota_{16}]\alpha_1(31)', target: {n: 16}, source: {i: 34}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_2,\iota_2]\alpha_1(3)\alpha_4(6)', target: {n: 2}, source: {i: 21}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_5(3)', target: {n: 3}, source: {i: 22}, order: 3, basis: true, suspends_to: '\alpha_5(4)'}
+      - {name: '\alpha_5(4)', target: {n: 4}, source: {i: 23}, order: 3, basis: true, suspends_to: '\alpha_5(5)'}
+      - {name: '\alpha_5(5)', target: {n: 5}, source: {i: 24}, order: 3, basis: true, suspends_to: '\alpha_5(6)'}
+      - {name: '\alpha_5(6)', target: {n: 6}, source: {i: 25}, order: 3, basis: true, suspends_to: '\alpha_5(7)'}
+      - {name: '\alpha_5(7)', target: {n: 7}, source: {i: 26}, order: 3, basis: true, suspends_to: '\alpha_5(8)'}
+      - {name: '\alpha_5(8)', target: {n: 8}, source: {i: 27}, order: 3, basis: true, suspends_to: '\alpha_5(9)'}
+      - {name: '\alpha_5(9)', target: {n: 9}, source: {i: 28}, order: 3, basis: true, suspends_to: '\alpha_5(10)'}
+      - {name: '\alpha_5(10)', target: {n: 10}, source: {i: 29}, order: 3, basis: true, suspends_to: '\alpha_5(11)'}
+      - {name: '[\iota_{10},\iota_{10}]\beta_1(19)', target: {n: 10}, source: {i: 29}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_5(11)', target: {n: 11}, source: {i: 30}, order: 3, basis: true, suspends_to: '\alpha_5(12)'}
+      - {name: '\alpha_5(12)', target: {n: 12}, source: {i: 31}, order: 3, basis: true, suspends_to: '\alpha_5(13)'}
+      - {name: '\alpha_5(13)', target: {n: 13}, source: {i: 32}, order: 3, basis: true, suspends_to: '\alpha_5(14)'}
+      - {name: '\alpha_5(14)', target: {n: 14}, source: {i: 33}, order: 3, basis: true, suspends_to: '\alpha_5(15)'}
+      - {name: '\alpha_5(15)', target: {n: 15}, source: {i: 34}, order: 3, basis: true, suspends_to: '\alpha_5(16)'}
+      - {name: '\alpha_5(16)', target: {n: 16}, source: {i: 35}, order: 3, basis: true, suspends_to: '\alpha_5(17)'}
+      - {name: '\alpha_5(17)', target: {n: 17}, source: {i: 36}, order: 3, basis: true, suspends_to: '\alpha_5(18)'}
+      - {name: '\alpha_5(18)', target: {n: 18}, source: {i: 37}, order: 3, basis: true, suspends_to: '\alpha_5(19)'}
+      - {name: '\alpha_5(19)', target: {n: 19}, source: {i: 38}, order: 3, basis: true, suspends_to: '\alpha_5(20)'}
+      - {name: '\alpha_5(20)', target: {n: 20}, source: {i: 39}, order: 3, basis: true, suspends_to: '\alpha_5(21)'}
+      - {name: '[\iota_{20},\iota_{20}]', target: {n: 20}, source: {i: 39}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_5(21)', target: {n: 21}, source: {i: 40}, order: 3, basis: true}
 real_forms:
   - id: exceptional_real_forms
     title: The non-compact real forms of $G_2$, $F_4$, $E_6$, $E_7$ and $E_8$
@@ -29493,7 +30538,8 @@ entries:
       arithmetic is the atlas's.
     techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
-      - {ref: WangXu2017, locator: 'Theorem 1.9 (v4, p. 3)', note: '"The 2-primary π_61 = 0, and therefore the sphere S^61 has a unique smooth structure."'}
+      - {ref: WangXu2017, locator: 'Theorem 1.9 (v4, p. 3)', role: original, note: '"The 2-primary π_61 = 0, and therefore the sphere S^61 has a unique smooth structure."'}
+      - {ref: KochmanMahowald1995, locator: '§1 (p. 300); §5, table (p. 312)', note: 'state π_61 = 0 at 2 earlier, from an Atiyah–Hirzebruch computation; Wang and Xu prove it by another route'}
       - {ref: WangXu2017, locator: '§2, proof of the first claim of Theorem 1.9 (v4, p. 9)', note: 'the three differentials; "There are no elements left in the E∞-page of the 61-stem."'}
       - {ref: WangXu2017, locator: 'proof of the second claim of Theorem 1.9 (v4, p. 3)', note: 'the cokernel of J in dimension 61 vanishes at all odd primes, from Ravenel''s table'}
       - {ref: Ravenel2003, locator: 'Appendix 3, Tables A3.4 (p. 369) and A3.5 (p. 370), and the omitted im J summands (p. 366)', note: 'no element in stem 61 at p = 3, 5; im J at p only in stems (2p − 2)t − 1'}
@@ -31173,13 +32219,14 @@ notes:
       - {ref: Hatcher2002, locator: '§2.2, the degree and its properties (a)–(e) (p. 134): a reflection has degree −1'}
       - {ref: Hatcher2002, locator: 'Corollary 4.25 and its proof (p. 361): the degree map π_n(S^n) → Z is an isomorphism; the suspensions'}
       - {ref: Mondal2025, locator: '§3, Theorem 3.1 and the paragraph before it (p. 17): the degree as a sum of signs; Hopf''s theorem'}
+      - {ref: Hopf1931, locator: 'Introduction, p. 638 and footnote 1: maps S^n → S^n are classified by the degree, after Brouwer (1911) and Hopf (Math. Annalen 96, 1926)'}
       - {ref: Freed2012Bordism, locator: '(5.23)–(5.24), p. 4: the Pontryagin–Thom isomorphism'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-06'
       note: Read 2026-12-06 in the cached copies (Hatcher's online edition, Mondal arXiv v1, Freed's lecture 5); logged in docs/VERIFICATION.md.
-    discovered: 1925
+    discovered: 1926
   - id: stem_1_spin
     kind: interpretation
     title: Stem 1 — the rotation a spin structure sees
@@ -31225,12 +32272,13 @@ notes:
       - {ref: Hatcher2002, locator: 'Example 4.45 (pp. 377–378): the Hopf bundle, its fibres on the tori T_ρ'}
       - {ref: Hatcher2002, locator: 'Example 4.51: π_3(S^2) infinite cyclic, generated by the Hopf map'}
       - {ref: Hatcher2002, locator: '§4.B (p. 427): the Hopf invariant by cup products; H = 1 for the attaching map of CP^2'}
-      - {ref: Hopf1931, locator: 'the linking number of the preimages of two points (not read)'}
+      - {ref: Hopf1931, locator: 'Introduction, p. 638: γ is the linking number of the preimages of two points; p. 655: the preimages under z = (x₁+ix₂)/(x₃+ix₄) are great circles, any two linked with linking number ±1'}
     verification:
-      level: unverified
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
       note: >-
-        Hatcher's Examples 4.45, 4.51 and §4.B were read 2026-12-06. That two fibres are linked once is drawn from his
-        description of the fibres on the tori; the definition by linking numbers is Hopf's (1931), not read yet.
+        Hatcher's Examples 4.45, 4.51 and §4.B were read 2026-12-06, Hopf (1931), pp. 638 and 655, on the page images.
     discovered: 1931
   - id: sphere_s0_unit_reals
     kind: interpretation
@@ -33707,7 +34755,7 @@ problems:
       and 17, and Conjecture 12 by their weight-zero equivalence.
     history:
       - {date: 2002, event: 'stated (Conjecture 10); divisibility part unknown even over a field of characteristic 0', ref: Voevodsky2002, locator: 'Conjecture 10 and the paragraph after it (p. 12); Introduction (p. 4)', note: 'lecture at Irvine, 1998; published 2002'}
-      - {date: 2004, event: 'proved over fields of characteristic 0', ref: Voevodsky2004ZeroSlice, locator: 'as reported by Levine, The homotopy coniveau tower (arXiv v1, p. 5)', second_hand: true}
+      - {date: 2004, event: 'proved over fields of characteristic 0', ref: Voevodsky2004ZeroSlice, locator: 'Theorem 6.6 (arXiv v1, p. 15)'}
       - {date: 2008, event: 'proved over perfect fields: σ_0 1 ≅ HZ, the 0th layer of the homotopy coniveau tower, which is the slice tower', ref: Levine2008, locator: 'Theorem 10.5.1 (arXiv v1, p. 59); Introduction (p. 5)'}
       - {date: 2025, event: 'over every qcqs scheme, with HZ defined as s^0 KGL: the unit induces s^0(1) ≃ HZ; Conjectures 10, 12 and 17 established', ref: BachmannElmantoMorrow2025, locator: 'Theorem 1.6(1) (v1, p. 5); Remark 1.7 (p. 6)'}
     about:
@@ -34654,6 +35702,34 @@ errata:
       The generators (`unstable_elements_stems_20_to_22`) use the corrected formulas.
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: read on the page images of the journal version}
     added: '2026-12-25'
+  - id: mimura_mori_oda_1975_misprints
+    kind: misprint
+    title: 'Mimura, Mori and Oda 1975: seven misprints'
+    statement: >-
+      Seven places in the computation of the stems 23 and 24 have a wrong index, letter or number. Each is corrected by the context, and no result is affected.
+    correction:
+      ref: MimuraMoriOda1975
+      place: 'Theorem 1.1 (a) (p. 2); p. 24, three times; p. 28; (5.38) and (5.39) (p. 40)'
+      printed: '$\pi^5_{29}$ and $\pi^6_{28}$ in stem 23; $\Delta(\eta^*_{17})$ modulo $\sigma_8\circ\mu_{22}$; a second (4.12) after (4.20); $4E^3\bar\rho$; $H(\eta_{45})=2\sigma^*_{22}$; $\sigma''_{20}\equiv0$; $\sigma_{19}\circ\bar\mu_{19}$'
+      correct: '$\pi^5_{28}$ and $\pi^6_{29}$; modulo $\sigma_8^2\circ\mu_{22}$; (4.21); $4E^3\bar\rho''$; $\Delta(\eta_{45})=2\sigma^*_{22}$; $\bar\sigma''_{20}\equiv0$; $\sigma_{19}\circ\bar\mu_{26}$'
+    sources:
+      - {ref: MimuraMoriOda1975, locator: 'Remark 1.3 (p. 5) and the proof of (5.38) (p. 40)', says: '$\phi_5\in\pi^5_{28}$; it is enough to show $\bar\sigma''\equiv0$ in the stable range'}
+      - {ref: MiyauchiMukai2017, locator: '(2.93) (p. 329)', says: '$P(\eta^*_{17})$ is known modulo $\sigma_8^2\mu_{22}$ and three other elements'}
+    about:
+      - {atlas: classical_unstable, target: {n: 5}, source: {i: 28}}
+      - {atlas: classical_unstable, target: {n: 6}, source: {i: 29}}
+    resolution:
+      state: resolved
+      text: >-
+        Degrees and spheres decide: in the 23-stem $\pi^n_i$ has $i=n+23$, $\sigma_8\circ\mu_{22}$ and $\sigma_{19}\circ\bar\mu_{19}$ are no compositions, and $\eta_{45}\in\pi_{46}(S^{45})$ has the image $2\sigma^*_{22}\in\pi_{44}(S^{22})$ under $\Delta$, not under $H$.
+        The element of (4.20) and (4.21) is $\bar\rho'$, and the proof of (5.38) is about $\bar\sigma'$.
+      by:
+        - {ref: MimuraMoriOda1975, locator: 'Remark 1.3 (p. 5), (4.20) (p. 24) and the proof of (5.38) (p. 40)'}
+      basis: source
+    atlas_choice: >-
+      The groups and the generators (`unstable_elements_stems_23_to_24`) use the corrected formulas.
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: read on the page images of the journal version}
+    added: '2026-12-25'
   - id: mimura_1965_pi_36_s_14
     kind: misprint
     title: 'Mimura 1965, Appendix: $\pi_{36}(S^{14})$ should be $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^3$'
@@ -35260,10 +36336,11 @@ errata:
         The table is superseded. Barratt–Mahowald–Tangora, the sequel by the same two authors with Barratt, list generators giving the
         current groups in the stems 33, 34 and 41, and the current order $2^7$ in stem 40; their list still has three generators in stem 37 and
         a group of order 16 in stem 38 (the extension there called non-trivial in a note added in proof). The current groups in 37 and 38 are those of Ravenel and of
-        Isaksen–Wang–Xu, the one in 40 that of Isaksen–Wang–Xu 2023; which paper first corrected them (Kochman credits Bruner 1984) was not traced.
+        Isaksen–Wang–Xu, the one in 40 that of Isaksen–Wang–Xu 2023. The groups in 37 and 38 were corrected by Bruner's differential in the 38-stem of 1984, as Wang and Xu (2017) and Kochman report; Bruner's paper was not read here.
       by:
         - {ref: BarrattMahowaldTangora1970, locator: '§4, stems (33), (34), (41) (pp. 315–316)'}
         - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1 (v1, pp. 3–5)'}
+        - {ref: WangXu2017, locator: 'Introduction (v4, pp. 6–7)'}
         - {ref: IsaksenWangXu2023, locator: 'Table 1, row 40 (v3, p. 6)'}
       basis: other
     atlas_choice: >-
@@ -36092,6 +37169,11 @@ errata:
         says: >-
           $\pi^2_{k1}=0$ for $k=2l+1$, $2l+2$, $l\geq1$; "The column under $m=1$ follows from the relation
           $\pi^2_{k1}=(k^{k+2})$"
+      - ref: Freudenthal1938
+        locator: Introduction, p. 301, with footnotes 5 and 8
+        says: >-
+          $\pi_{d+2}(S^d)$ has at most two elements; Pontrjagin's complete result on the 1-stem and the 2-stem was announced
+          without a sketch of a proof (Oslo Congress 1936), and does not seem to follow directly from the theorems of the paper
     about:
       - atlas: classical_unstable
         target: {n: 3}

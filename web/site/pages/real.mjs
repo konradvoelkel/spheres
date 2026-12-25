@@ -1,7 +1,7 @@
 // /ext/motivic-r/: differentials and hidden extensions over ℝ, as Belmont and Isaksen print them (SPEC §13.58).
 import { tex } from "../../lib/md.mjs";
 import { refs } from "../bundle.mjs";
-import { REAL } from "../ext.mjs";
+import { REAL, REAL_COMPUTED as COMPUTED } from "../ext.mjs";
 import { page } from "../frame.mjs";
 import { atlasCanon } from "../group-index.mjs";
 import { itemUrl } from "../links.mjs";
@@ -79,6 +79,9 @@ page(PATH, {
     "which the atlas does not read off. So this page is no complete picture of any stem.</p>\n" +
     `<p>We typed the tables from arXiv version 1 of ${read("Tables 4, 5, 7, 8 and 12 to 17")}, and compared them with the pages. A test checks that every class and every target has the degree its row asks for. ` +
     `It found <a href="${itemUrl("belmont_isaksen_table_7_tau_power")}">one misprint</a>, corrected here. The mathematics is theirs; none of it is proved in Lean.</p>\n` +
+    `<p>Tables 4, 5, 7 and 8 we also checked by a computation of our own, a minimal resolution over the ℝ-motivic Steenrod algebra to stem + filtration ${COMPUTED.stem_plus_filtration_of_the_target_to}: every printed differential occurs in its degree with its length, ` +
+    "and every printed hidden extension is divisible by exactly the printed power of ρ. The comparison is by degrees, not by names, and it does not test the statements that there are no others. For the Adams spectral sequence there is no such check. " +
+    'The differentials that the program finds, by degree: <a href="/data/ext/motivic-r-2.json" download>motivic-r-2.json</a>.</p>\n' +
     `<h2 id="bockstein">From ℂ to ℝ: the ρ-Bockstein spectral sequence</h2><p>It starts with Ext over ℂ and a polynomial variable ρ. The paper leaves out the factor ρ<sup>r</sup> of a differential d<sub>r</sub>; here it is written.</p>\n` +
     part("rho_bockstein").map(table).join("") +
     '<h2 id="adams">The Adams spectral sequence over ℝ</h2>\n' +

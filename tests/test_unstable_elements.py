@@ -1,4 +1,4 @@
-"""Generators of the unstable groups in stems 1 to 31 at the prime 2 (`unstable_elements_stem…`), against the
+"""Generators of the unstable groups in stems 1 to 32, and 33 to S^9, at the prime 2 (`unstable_elements_stem…`), against the
 exact sequence of suspension, Hopf invariant and Delta, the atlas's values, and the stable stems we compute (SPEC §13.53)."""
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from atlas.checks_elements import combination
 from atlas.loader import load_plain
 
 ROOT = Path(__file__).resolve().parent.parent
-LAST = 31
+LAST = 32
 VALUES = (
     "toda_unstable_table",
     "toda_1962_unstable_tables",
@@ -22,6 +22,7 @@ VALUES = (
     "mimura_stems_21_22",
     "mimura_mori_oda_stems_23_24",
     "oda_stems_25_31",
+    "miyauchi_mukai_stem_32",
 )
 Group = list[
     tuple[str, int]
@@ -166,6 +167,30 @@ def test_suspensions_fit_the_exact_sequence(
     assert seen > 60
 
 
+def test_stem_33_on_low_spheres(
+    data: dict[str, Any], rows: dict[str, dict[str, Any]]
+) -> None:
+    """Stem 33 is known to S^9: the same sequence, and the orders of `stem_33_low_spheres`."""
+    for n in range(2, 9):
+        _, coker = kernel_and_cokernel(rows, n, 33)
+        ker, _ = kernel_and_cokernel(rows, n, 32)
+        middle = group(rows, 2 * n + 1, 33 - n)
+        assert coker[0] == ker[0] == 0
+        assert size([o for _, o in middle], len(middle)) == (
+            0,
+            coker[1] * ker[1],
+        ), n
+    table = next(t for t in data["tables"] if t["id"] == "stem_33_low_spheres")
+    for c in table["cells"]:
+        n = c["target"]["n"]
+        want = []
+        for part in c["value"]["plain"].split("+"):
+            m = re.fullmatch(r"\(?Z/(\d+)\)?(?:\^(\d+))?", part.strip())
+            assert m, c["value"]
+            want += [int(m[1])] * int(m[2] or 1)
+        assert sorted(o for _, o in group(rows, n, 33)) == sorted(want), n
+
+
 def test_orders_are_the_two_primary_values(
     data: dict[str, Any], rows: dict[str, dict[str, Any]]
 ) -> None:
@@ -239,6 +264,12 @@ def test_suspension_is_a_homomorphism_of_compositions(
     names = {w: n for n in rows if (w := word(n))}
     seen = 0
     for w, name in names.items():
+        at = rows[name]["target"]["n"]
+        if (
+            "suspends_to" not in rows[name]
+            and rows[name]["source"]["i"] > 2 * at - 2
+        ):
+            continue  # stem 33 on S^9: the suspension is left out
         for cut in range(1, len(w)):
             a, b = names.get(w[:cut]), w[cut:]
             if (
