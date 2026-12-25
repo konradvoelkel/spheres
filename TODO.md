@@ -50,12 +50,9 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
   Mimura 1965 is labelled from Oda's description of it (1979, p. 49), not from the paper.
 - [ ] Competing pages named by their source and linking each other: Hatcher p. 339 and Toda 1962; the two Mimura–Toda pages on the 20-stem; Mimura and
   Mimura–Mori–Oda where they cover the same cells. C₂ and motivic sphere pages overlap (the cell chooser inside `<main>`).
-- [ ] Sources named first: `firstAppearance` of an item is the citation marked original, else the oldest work cited; where the data mark a
-  textbook original (π₆₁ˢ names Ravenel 2003, Hopf's theorem Hatcher; stem pages 0–19 name Hatcher, not Toda 1962; π₃(S²) not Hopf 1931),
-  name the first source (data work). Locators: the data has them; 174 of 1,387 classical sphere rows and 51 of 127 stem rows
-  (counted 2026-12-21) show only the works inline, since their table has several citations (Toda 1966; Toda 1967, 1968;
-  Ravenel 2003; Behrens–Hill–Hopkins–Mahowald) and the locators are in the Sources list. Per-row locators need data saying
-  which citation covers which row.
+- [ ] Sources per row: 174 of 1,387 classical sphere rows and 51 of 127 stem rows (counted 2026-12-21) show only the works inline, since their table has several
+  citations (Toda 1966; Toda 1967, 1968; Ravenel 2003; Behrens–Hill–Hopkins–Mahowald); the locators are in the Sources list. Locators per row, and Hopf 1931 as the
+  first source of π₃(S²), need data saying which citation covers which row.
 - [ ] Phone: the menu takes three rows; the edge shadow of a wide table is invisible at the top of a long one (a radial gradient), no keyboard access
   (`tabindex`); targets 1–3 px under 24 px.
 - [ ] For machines: JSON for the 163 stem and classical sphere pages (or llms.txt sends single lookups to the pages); scripts and styles with a hash in the name, then immutable.
@@ -222,8 +219,7 @@ the atlas, not an item here.
 - [ ] Du 2026 (arXiv 2612.28733), not entered: the Witt layers $L_s/L_{s+1}$ and $(C_2)_{-(2i+s)}\simeq\W/2\W$ (Theorem 5.14), the
   transcendence degrees of Corollary 4.8 and the finite quotients of §6 (no cells). Characteristic 2 stays open (`pi1_s1_gm_open`).
 - [ ] Baer 2026 (arXiv 2609.23984; SPEC §2.3.2), what is left: the 127 groups for $n\geq36$, which need a larger window (`n_max` is 35); the groups behind the orders, where a source gives them
-  (first the joint work with Balderrama, Belmont and Isaksen that the paper announces for the metastable groups); 14 ranges that counting along the EHP sequence narrows, our own argument, not
-  entered until it has a second reading.
+  (first the joint work with Balderrama, Belmont and Isaksen that the paper announces for the metastable groups).
 - [ ] $C_2$-unstable atlas, beyond the equivariant degree (in since 2026-12-08): low stems. An arXiv search
   (2026-12-08) found no further unstable values; tom Dieck II.4 gives none for $p-q\leq1$.
 - [ ] Explicit rational stems over Spec ℤ (proposal C-25): DFJK Cor. 6.2 with Borel 1974 and Soulé 1979 gives
@@ -323,9 +319,6 @@ Needs Konrad:
 - [ ] Later (Konrad, 2026-12-24): a general engine for several spectra, `research/several-spectra-plan.md`; first read arXiv 2412.10876. When to begin is in its §2.
 - [ ] Parked (Konrad, 2026-12-16: not now): a page on the K(1)-local sphere and the $v_1$-periodic part of each stem,
   `research/k1-local-page.md`.
-- [ ] The fixed point map on $s=2w$ (problem `c2_fixed_points_split_diagonal`, rule `fixed_points_split_2w`): a second reader for what the
-  second Claude session left out for $8\leq w\leq30$ ($\bar\sigma^2=\nu^2\kappa_1$, $\eta_4^2=0$, the two Ext computations, the generators); open from $w=31$. Best candidate found for a failure: $w=45$, where the
-  square of $\{\Delta h_1g\}$ is nonzero in $\pi_{90}(\mathrm{tmf})$; not computed.
 - [ ] Lean: `fixed_points_split` ($s>2w$) by the section $F(t,u,v)=f(t,u)\wedge f(t,v)$, additive because $t$ is shared (sharing more coordinates gives
   the smaller weights; needed at one stage past Freudenthal's range only), and `fixed_points_onto_2w` by $f\wedge f$ in the same file. To build:
   $S^n\wedge S^n$ with the swap as $S^{2n,n}$, and the degree of the diagonal on fixed points.

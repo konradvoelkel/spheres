@@ -27,6 +27,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - **$\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ beyond the stable range, for every $n$:** $\pi_{2n+4}$ to $\pi_{2n+6}$ of $\operatorname{SU}(n)$ and $\pi_{4n+3}$ to $\pi_{4n+8}$ of $\operatorname{Sp}(n)$, after Mimura's survey (1995), 19 rules
   (`SPEC.md` §13.34).
 - [Techniques](https://spheres.konradvoelkel.com/techniques/): every one of the 33 pages has a worked example now.
+- Twelve of Baer's ranges for orders of unstable 2-primary groups (stems 36 to 50) are narrowed by counting along exact sequences, nine of them to one order; our conclusion, given as a note.
 - The map of all atlases is redrawn as an overview, with the atlases of groups in three boxes, split, compact and with an involution; `/maps/` has a second picture with a floor for each theory (`SPEC.md` §13.55).
 
 ## 2026-12-23 — v0.10.0: three stems beyond 90, generators, our own Ext tables

@@ -4537,7 +4537,7 @@ page (SHA-256 `41eb89ff98596a9f`).
 
 | Source (version read) | Locator | What it says (paraphrase) | Used by |
 |---|---|---|---|
-| Crabb 1980 | Corollary (4.11), Lemma (4.10) (p. 33, image); Prop. (4.6) (p. 28, text) | after Bredon: $\omega_{i,j}\to\omega_j$ onto for $i\leq2j$, split for $i<2j$; the operation $P^2$ with its sum formula; the fixed point sequence | `fixed_points_split`, `fixed_points_onto_2w`, `fixed_points_split_2w`, `dugger_isaksen_2017_split_citation` |
+| Crabb 1980 | Corollary (4.11), Lemma (4.10) (p. 33, image); Prop. (4.6) (p. 30, text; first logged as p. 28) | after Bredon: $\omega_{i,j}\to\omega_j$ onto for $i\leq2j$, split for $i<2j$; the operation $P^2$ with its sum formula; the fixed point sequence | `fixed_points_split`, `fixed_points_onto_2w`, `fixed_points_split_2w`, `dugger_isaksen_2017_split_citation` |
 | Araki–Iriye 1982 | Prop. 4.2 (p. 15), Cor. 4.7, Prop. 4.8, 5.2 (p. 18), image | sum formula; $Sq(mx)=m\,Sq(x)+\frac{m(m-1)}2\delta_1\tilde\xi^{-1}(x^2)$; splitting for $s>2w$; $\phi\theta=\mathrm{id}$ | the same |
 | Toda 1962 | pp. 189–190 with Theorem 14.1, image | $\epsilon\in\langle\nu^2,2\iota,\eta\rangle$; $\nu\epsilon=\eta\sigma^2=\epsilon^2=\bar\nu^2=0$, $\mu^2=\eta\bar\mu$, $\sigma\mu=\eta\rho$ | `fixed_points_split_2w` |
 | Adams 1966 | Prop. 3.2 (p. 28), Theorem 12.13 (p. 68), Example 12.15 (p. 69), image | $d$ and $e$ of composites; $\mu_{8s+1}\in\{\eta,2,\alpha_s\}$ of order 2 with $e_C=\frac12$; $e_R(\theta\mu_r)\neq0$ | the same |
@@ -5286,3 +5286,13 @@ All on page images of the journal versions.
   the rendered page). Tom Dieck, cited for the groups of the equivariant example, is as recorded in the summary; those pages were not opened again.
 - **Our own steps** are named in the note of each example: mostly the comparison with the classical groups, and the dimension functions for $C_2$.
 - The locators of the maps: every map of the atlas has a citation read at its place; the task was done and is gone from `TODO.md`.
+
+## Log, 2026-12-25 (Claude, second reading of two arguments of the atlas)
+
+- **Baer's ranges.** The earlier count (14 ranges, `TODO.md`) had left no list. Counted again from Tables 2 to 5 (pp. 14–17, text layer) and the groups of the atlas, over all sequences of James for $n\le50$ and the splittings over $S^2$, $S^4$, $S^8$:
+  twelve ranges in the stems 33 to 50 get narrower. Which two more the earlier count had is not known. No contradiction came up in any sequence. The twelve steps were checked by hand and are repeated by `tests/test_baer_counting.py`.
+- **The fixed point map for $8\leq w\leq30$** (`fixed_points_split_2w`): the generators of $\pi_w$ compared with Isaksen–Wang–Xu, Table 1 (v3, pp. 5–6), and the condition checked for each. $\eta_4^2=0$: $h_1^2h_4^2=0$ in our Ext table; in filtration 5 and above
+  $\pi_{32}$ has $q$, seen in tmf, where $\eta_4$ goes to $0$, and the image of J, seen by the $e$-invariant, which vanishes on the product. $\rho^2=0$ and $\bar\rho^2=0$ by filtration (stems 30 and 46). $\sigma^4=0$ through tmf. No gap found.
+  The cell relation $i\nu^2=0$ for $w\equiv3$ mod 8 was taken from the earlier check.
+- Crabb 1980, pp. 30–33 on the page images: Proposition (4.6) is on p. 30, not p. 28; corrected.
+- First sources: Hopf 1931 (read before) added to `classical_degree` and to Toda's table for $\pi_3(S^2)$; Wang–Xu marked as the original for $\pi_{61}^s=0$, with Kochman–Mahowald's earlier statement at 2 still cited beside it.
