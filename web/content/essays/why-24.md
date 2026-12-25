@@ -6,7 +6,7 @@ read off a Bernoulli number.
 The Hopf map $S^7\to S^4$ has the unit quaternions $S^3$ as its fibre. Its suspensions give $\nu\in\pi^s_3$. In the language of framed manifolds, where $\pi^s_n$ is the group of closed $n$-manifolds
 with a stable framing up to framed bordism, $\nu$ is the sphere $S^3=SU(2)$ framed by left translation ([Freed 2012](/refs/#ref-Freed2012Bordism), (5.23)–(5.24) and (5.57)).
 
-The group reaches its stable size on $S^5$:
+The group [reaches its stable size](/notes/from-unstable-to-stable/) on $S^5$:
 
 | Group | Value |
 |---|---|

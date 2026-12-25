@@ -76,6 +76,11 @@ test("a class has its published name, else a product that is exactly that class"
   assert.deepEqual([at(classical, 3, 3)[0].label, at(classical, 3, 3)[0].also].sort(), ["h₀²h₂", "h₁³"]);
   assert.equal(at(motivic, 3, 3).length, 1);
   assert.equal(at(motivic, 3, 3)[0].label, "h₁³");
+  // h₀⁴h₄ names its class only up to h₁d₀, so h₁ times it is no second name of h₁²d₀; and no name is a product with h₀h₁ or h₁h₂
+  assert.deepEqual([at(classical, 16, 6)[0].label, at(classical, 16, 6)[0].also], ["h₁²d₀", null]);
+  assert.deepEqual([at(classical, 32, 14)[0].label, at(classical, 32, 14)[0].also], ["P²h₁²d₀", null]);
+  assert.deepEqual([at(classical, 9, 3)[0].label, at(classical, 9, 3)[0].also], ["h₁²h₃", "h₂³"]);
+  for (const c of [...classical, ...motivic]) assert.doesNotMatch(c.also ?? "", /h₀[⁰¹²³⁴-⁹]*h₁(?![₀-₉])|h₁[⁰¹²³⁴-⁹]*h₂(?![₀-₉])/);
   assert.equal(at(classical, 14, 2)[0].label, "h₃²");
   assert.equal(at(classical, 22, 9)[0].label, "Ph₀d₀");
   assert.equal(at(classical, 62, 2)[0].label, "h₅²");

@@ -118,9 +118,11 @@ function label(cs) {
     }
   }
   for (const c of cs) {
-    const [first, second] = c.ways;
+    const [first, ...others] = c.ways;
     c.label = first ? written(first) : null;
-    c.also = first?.exact && second?.exact ? written(second) : null;
+    // Δ²h₀h₁²d₀ is h₀ times a bracket and need not be 0, but it reads like a product with h₀h₁ = 0; h₁h₂ = 0 likewise
+    const second = first?.exact && others.find((v) => v.exact && !(v.e[1] && (v.e[0] || v.e[2])));
+    c.also = second ? written(second) : null;
   }
   return cs;
 }

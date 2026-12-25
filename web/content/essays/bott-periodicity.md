@@ -1,0 +1,96 @@
+In the tables of the groups [$\operatorname{SU}(n)$](/su/), [$\operatorname{SO}(n)$](/so/) and [$\operatorname{Sp}(n)$](/sp/) a large part repeats: with period 2 for $\operatorname{SU}$, with period 8 for $\operatorname{SO}$ and $\operatorname{Sp}$. This is Bott periodicity, and it holds as
+long as the degree is small compared with $n$. In algebraic geometry the periods become bidegrees: $(2,1)$ for algebraic K-theory $\mathrm{KGL}$ and $(8,4)$ for hermitian K-theory $\mathrm{KQ}$. The first number is the
+period of topology, the second is the [weight](/notes/what-a-weight-is/).
+
+The [exceptional groups](/notes/exceptional-groups/) belong to no such family, and there is nothing for them to stabilize to.
+
+## The stable ranges
+
+Bott's theorem is about the unions $\operatorname{SU}$, $\operatorname{SO}$ and $\operatorname{Sp}$ over all $n$, the rows $n=\infty$ [@Bott1959, Corollary to Theorem II, (1.5), pp. 314–315]. For $i\geq1$:
+
+| $i$ modulo 8 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| $\pi_i(\operatorname{SU})$, $i\geq2$ | $0$ | $\mathbb{Z}$ | $0$ | $\mathbb{Z}$ | $0$ | $\mathbb{Z}$ | $0$ | $\mathbb{Z}$ |
+| $\pi_i(\operatorname{SO})$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $0$ | $\mathbb{Z}$ | $0$ | $0$ | $0$ | $\mathbb{Z}$ |
+| $\pi_i(\operatorname{Sp})$ | $0$ | $0$ | $0$ | $\mathbb{Z}$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $0$ | $\mathbb{Z}$ |
+
+The last two rows are the same up to a shift by 4.
+
+How far does the row of a finite $n$ agree with $n=\infty$? The step from $n$ to $n+1$ has a sphere as quotient, for example $\operatorname{SU}(n+1)/\operatorname{SU}(n)=S^{2n+1}$. It changes no homotopy group in degrees $i<2n$. This gives the ranges
+[@MimuraToda1991, Ch. IV, (6.11), p. 216], and the next group shows that they end there, with two exceptions for $\operatorname{SO}$:
+
+| Group | Quotient | Stable for | Next group | Its stable value |
+|---|---|---|---|---|
+| $\operatorname{SU}(n)$, $n\geq2$ | $S^{2n+1}$ | $i\leq2n-1$ | [$\pi_{2n}=\mathbb{Z}/n!$](/su/f/su_2n/) | $0$ |
+| $\operatorname{SO}(n)$ | $S^n$ | $i\leq n-2$ | $\pi_{n-1}$, for example $\mathbb{Z}\oplus\mathbb{Z}$ if $4\mid n$ | $\mathbb{Z}$ |
+| $\operatorname{Sp}(n)$ | $S^{4n+3}$ | $i\leq4n+1$ | $\pi_{4n+2}=\mathbb{Z}/(2n+1)!$ [for even $n$](/sp/f/sp_4n_plus_2_even/), $\mathbb{Z}/2(2n+1)!$ [for odd $n$](/sp/f/sp_4n_plus_2_odd/) | $0$ |
+
+For $\operatorname{SO}(n)$ with $n\geq3$, $\pi_{n-1}$ differs from the stable group except for $n=3$ and $7$, where both are $0$ [@MimuraToda1991, Ch. IV, Corollary 6.14 (1), p. 217].
+
+For the factorial, look at the exact sequence
+
+$$
+\pi_{2n+1}(\operatorname{SU}(n+1))\to\pi_{2n+1}(S^{2n+1})\to\pi_{2n}(\operatorname{SU}(n))\to\pi_{2n}(\operatorname{SU}(n+1))=0.
+$$
+
+The first two groups are $\mathbb{Z}$. An element of $\pi_{2n+1}(\operatorname{SU}(n+1))$ is a vector bundle on $S^{2n+2}$; its image in $\mathbb{Z}$ is, up to sign, the Chern class $c_{n+1}$, and these classes are exactly the multiples of $n!$, as Bott showed [@Bott1958, p. 56; @MimuraToda1991, Ch. IV, proof of Theorem 6.13 (2), p. 217]. So $\pi_6(\operatorname{SU}(3))=\mathbb{Z}/6$, although $\pi_6(\operatorname{SU})=0$.
+
+## KGL: the period (2,1)
+
+Topological K-theory turns Bott's theorem into periodic spectra $\mathrm{KU}$ and $\mathrm{KO}$, with $\pi_{i+1}(\mathrm{KU})=\pi_i(\operatorname{SU})$ for $i\geq2$ and $\pi_{i+1}(\mathrm{KO})=\pi_i(\operatorname{SO})$ for $i\geq1$. Over a field $k$ the counterpart of $\mathrm{KU}$ is the motivic spectrum $\mathrm{KGL}$ of algebraic
+K-theory. A Bott element in $\pi_{2,1}(\mathrm{KGL})$ gives an equivalence
+
+$$
+S^{2,1}\wedge\mathrm{KGL}\simeq\mathrm{KGL}
+$$
+
+[@AnanyevskiyRondigsOstvaer2017, (1.1)]. Here $S^{2,1}=\mathbb{P}^1$, and $\pi_{s,w}(\mathrm{KGL})=K_{s-2w}(k)$ [@AnanyevskiyRondigsOstvaer2017, Remark 2.5]. Along a fixed weight there is no such period: $K_0(k)=\mathbb{Z}$,
+$K_1(k)=k^\times$, and all groups in negative degrees are $0$.
+
+The [table of the stable group $\operatorname{SL}$](/motivic-sl/s/inf/) shows this. Its row of weight 0 contains the sheaves of K-groups $\mathbf{K}_2,\mathbf{K}_3,\ldots$, no two of them equal: $\mathbf{K}_n$ becomes $\mathbb{Z}$ after $n$ [contractions](/techniques/contractions/), and $0$ after one more. On the line $\pi_{2i+1,i+1}$, $i\geq1$, every cell is $\mathbb{Z}$, as in the odd degrees of $\operatorname{SU}$.
+
+## KQ: the period (8,4), read off a table
+
+The counterpart of $\mathrm{KO}$ is $\mathrm{KQ}$, the K-theory of [quadratic forms](/notes/why-quadratic-forms/). For it
+
+$$
+S^{8,4}\wedge\mathrm{KQ}\simeq\mathrm{KQ}
+$$
+
+[@Hornbostel2005, Introduction and the construction before Theorem 5.5, pp. 678–679; @AnanyevskiyRondigsOstvaer2017, (1.1)]. Why four copies of $\mathbb{P}^1$? Each smash product with $\mathbb{P}^1$ shifts the kind of form by one, and there are four kinds: $\pi_{s,w}(\mathrm{KQ})=\mathrm{GW}^{-w}_{s-2w}(k)$, where the upper index of the
+Grothendieck–Witt groups counts modulo 4 (this is [@CalmesHarpazNardin2024, Proposition 1.0.4], rewritten by us in our indexing). Index 0 stands for symmetric and index 2 for symplectic forms [@AsokFasel2014Duke, §4.1]. So half a period, $(4,2)$, leads from $\operatorname{SO}$ to $\operatorname{Sp}$, as the shift by 4 does above.
+
+A whole period is visible in the [table of the stable group $\operatorname{Spin}$](/motivic-spin/s/inf/), over a perfect field $k$ of characteristic $\neq2$. For each degree $a$ we take one weight, $w=\lfloor a/2\rfloor+1$. In terms of $\mathrm{KQ}$ these are the groups $\mathrm{GW}^{-w}_0(k)$ for odd $a$ and $\mathrm{GW}^{-w}_{-1}(k)=W^{1-w}(k)$ for even $a$ [@Wendt2018WittCancellation, Remark A.2]. The table compares them with topology:
+
+| Cell of $\operatorname{Spin}$ | Value | Over $\mathbb{C}$ | In topology |
+|---|---|---|---|
+| $\pi_{7,4}$ | [$\mathrm{GW}(k)$](/motivic-spin/f/mspin_stable_weight_gw/) | $\mathbb{Z}$ | $\pi_7(\operatorname{SO})=\mathbb{Z}$ |
+| $\pi_{8,5}$ | [$W(k)$](/motivic-spin/f/mspin_stable_witt/) | $\mathbb{Z}/2$ | $\pi_8(\operatorname{SO})=\mathbb{Z}/2$ |
+| $\pi_{9,5}$ | [$\mathbb{Z}/2$](/motivic-spin/f/mspin_stable_weight_z2/) | $\mathbb{Z}/2$ | $\pi_9(\operatorname{SO})=\mathbb{Z}/2$ |
+| $\pi_{10,6}$ | [$0$](/motivic-spin/f/mspin_stable_witt_zero/) | $0$ | $\pi_{10}(\operatorname{SO})=0$ |
+| $\pi_{11,6}$ | [$\mathbb{Z}$](/motivic-spin/f/mspin_stable_weight_z/) | $\mathbb{Z}$ | $\pi_{11}(\operatorname{SO})=\mathbb{Z}$ |
+| $\pi_{12,7}$, $\pi_{13,7}$, $\pi_{14,8}$ | $0$ | $0$ | $0$ |
+| $\pi_{15,8}$ | $\mathrm{GW}(k)$ | $\mathbb{Z}$ | $\pi_{15}(\operatorname{SO})=\mathbb{Z}$ |
+
+That these groups reproduce the classical ones over an algebraically closed field is a remark of Wendt [@Wendt2018WittCancellation, Remark A.2]. We do not claim that complex realization is an isomorphism on each cell.
+
+The table contains more than topology. For $k=\mathbb{R}$, $W(\mathbb{R})=\mathbb{Z}$ stands where topology has $\mathbb{Z}/2$. And over every $k$ the Witt groups do not stop: $\pi_{3+b,b}=W(k)$ for all $b\geq5$. So already over $\mathbb{C}$, $\pi_{10,7}=\mathbb{Z}/2$, while $\pi_{10}(\operatorname{SO})=0$. We read these Witt groups as the trace in $\mathrm{KQ}$ of the fact that [$\eta$ is not nilpotent](/notes/eta-is-not-nilpotent/).
+
+## The motivic stable ranges
+
+Here $\pi_i$ is the sheaf in weight 0, and contracting it gives $\pi_{i+b,b}$ for all $b$. So a range for $i=a-b$ covers whole columns. All three hold over perfect fields of characteristic $\neq2$:
+
+- [$\operatorname{SL}_n$](/motivic-sl/f/msl_stable/): $1\leq i\leq n-2$ [@AsokFasel2014Spheres, Theorem 3.2].
+- [$\operatorname{Sp}_n$](/motivic-sp/f/msp_stable/), with $n$ the size of the matrices, even, so that $\operatorname{Sp}_{2m}(\mathbb{C})$ corresponds to the classical $\operatorname{Sp}(m)$: $1\leq i\leq n-1$ [@AsokFasel2014Duke, Theorem 2.6].
+- [$\operatorname{Spin}_n$](/motivic-spin/f/mspin_stable/): $2\leq i\leq\lfloor n/2\rfloor-2$ [@Wendt2018WittCancellation, Proposition A.1], stated there for $\operatorname{SO}$. The passage to the double covering is a step of the atlas.
+
+The factorial returns just outside: $\pi_{6,4}(\operatorname{SL}_3)=\mathbb{Z}/6$, over the same fields. Over $\mathbb{C}$, complex realization is an isomorphism [$\pi_{2n,n+1}(\operatorname{SL}_n)(\mathbb{C})\cong\pi_{2n}(\operatorname{SU}(n))=\mathbb{Z}/n!$](/motivic-sl/f/msl_unitary_factorial/) for $n\geq3$ [@AsokFasel2014Spheres, Theorem 5.5].
+
+## The condition on 2
+
+$\mathrm{KGL}$ and its period need no condition on 2 [@CalmesHarpazNardin2024, Remark 8.1.3]. For $\mathrm{KQ}$ the classical construction assumes that 2 is invertible on the base [@Hornbostel2005, Introduction; @AnanyevskiyRondigsOstvaer2017, §1]. If it is, symmetric and quadratic forms are the same. If not, they differ, and no Grothendieck–Witt theory
+of the classical kinds of forms is $\mathbb{A}^1$-invariant, even over fields [@CalmesHarpazNardin2024, §1, p. 3], as a motivic spectrum requires.
+
+Calmès, Harpaz and Nardin use a homotopical version of symmetric forms and obtain a spectrum $\mathrm{KQ}$ over $\operatorname{Spec}\mathbb{Z}$, hence by pullback over every base (quasi-compact and quasi-separated), with the same period of four copies of $\mathbb{P}^1$ [@CalmesHarpazNardin2024, Proposition 1.0.7 and Remark 8.1.3]. This is a preprint; we did not read the proofs. The values above assume characteristic $\neq2$, and we do not extend them.
+
+For the homotopy of spheres, $\operatorname{SO}$ matters through the [image of $J$](/notes/image-of-j/) and $\mathrm{KQ}$ through the [first motivic stem](/techniques/hermitian_k_theory/).

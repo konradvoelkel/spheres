@@ -1,0 +1,29 @@
+[
+  {
+    "id": "AnanyevskiyRondigsOstvaer2017",
+    "authors": ["Alexey Ananyevskiy", "Oliver Röndigs", "Paul Arne Østvær"],
+    "title": "On very effective hermitian K-theory",
+    "year": 2017,
+    "arxiv": "1712.01349",
+    "read": "Read as arXiv v1 (4 December 2017): §1, and §2 to Remark 2.14. The published version was not compared; its numbering is different."
+  },
+  {
+    "id": "Hornbostel2005",
+    "authors": ["Jens Hornbostel"],
+    "title": "$\\mathbb{A}^1$-representability of hermitian K-theory and Witt groups",
+    "year": 2005,
+    "venue": "Topology",
+    "volume": "44",
+    "pages": "661–687",
+    "doi": "10.1016/j.top.2004.10.004",
+    "read": "Read in the published version: the introduction (pp. 661–664) and the construction of the spectrum in §5 with Theorem 5.5 (pp. 678–679)."
+  },
+  {
+    "id": "CalmesHarpazNardin2024",
+    "authors": ["Baptiste Calmès", "Yonatan Harpaz", "Denis Nardin"],
+    "title": "A motivic spectrum representing hermitian K-theory",
+    "year": 2024,
+    "arxiv": "2402.15136",
+    "read": "Read as arXiv v2 (24 January 2025): the introduction (statements), Example 7.4.8, Definition 8.1.1 to Remark 8.1.4. The proofs were not read."
+  }
+]

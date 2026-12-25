@@ -10,7 +10,7 @@ $$
 J\colon\pi_i(O)\to\pi^s_i.
 $$
 
-The source is known by Bott periodicity. It is $\mathbb{Z}$ for $i=4n-1$, $\mathbb{Z}/2$ for $i\equiv0,1\pmod8$ and zero otherwise.
+The source is known by [Bott periodicity](/notes/bott-periodicity/). It is $\mathbb{Z}$ for $i=4n-1$, $\mathbb{Z}/2$ for $i\equiv0,1\pmod8$ and zero otherwise.
 
 ## The orders
 
