@@ -8,12 +8,23 @@ nodes:
     title: Representation spheres
     state: complete
     origin: background
+  - label: c2s:def
+    kind: definition
+    title: Equivariant stable stems
+    state: complete
+    origin: background
+    uses: [c2:spheres]
   - label: c2:cells
     kind: lemma
     title: The cells of a representation sphere
     state: complete
     origin: literature
-    uses: [c2:spheres]
+  - label: c2:cofibre
+    kind: proposition
+    title: Adding a sign coordinate
+    state: complete
+    origin: literature
+    uses: [c2:cells]
   - label: c2:extension
     kind: proposition
     title: Extension over free cells
@@ -25,7 +36,7 @@ nodes:
     state: complete
     origin: literature
     atlas: [c2_fixed_points_trivial_source, c2_fixed_points_below_underlying, c2_fixed_points_underlying_edge]
-    uses: [c2:cells, c2:extension, sph:vanishing]
+    uses: [sph:vanishing, c2:cells, c2:extension]
     lean: [c2_fixed_points_trivial_source, c2_fixed_points_below_underlying, c2_fixed_points_underlying_edge]
   - label: c2:vanishing
     kind: theorem
@@ -33,7 +44,7 @@ nodes:
     state: complete
     origin: literature
     atlas: [c2_unstable_vanishing, c2_unstable_sign_target_vanishing]
-    uses: [c2:fixed-iso, sph:vanishing]
+    uses: [sph:vanishing, c2:fixed-iso]
     lean: [c2_unstable_vanishing, c2_unstable_sign_target_vanishing]
   - label: c2:trivial-target
     kind: theorem
@@ -41,14 +52,8 @@ nodes:
     state: complete
     origin: literature
     atlas: [c2_trivial_target_sign_row, c2_trivial_target_two_sign_row]
-    uses: [c2:spheres]
+    uses: [conv:composition, sph:degree]
     lean: [c2_trivial_target_sign_row, c2_trivial_target_two_sign_row]
-  - label: c2:cofibre
-    kind: proposition
-    title: Maps out of a sphere with one more sign coordinate
-    state: complete
-    origin: literature
-    uses: [c2:cells]
   - label: inp:c2-freudenthal
     kind: input
     title: The equivariant suspension theorem
@@ -62,7 +67,7 @@ nodes:
     state: complete
     origin: literature
     atlas: [c2_freudenthal_iso, c2_freudenthal_edge]
-    uses: [inp:c2-freudenthal, c2:spheres]
+    uses: [sph:vanishing, c2s:def, inp:c2-freudenthal]
     lean: [c2_freudenthal_iso, c2_freudenthal_edge]
   - label: c2:degree
     kind: theorem
@@ -70,5 +75,5 @@ nodes:
     state: complete
     origin: literature
     atlas: [c2_equivariant_degree, c2_sign_suspended_self_maps]
-    uses: [c2:cofibre, c2:fixed-iso, sph:degree]
+    uses: [sph:degree, c2:cofibre, c2:fixed-iso, c2:freudenthal]
     lean: [c2_equivariant_degree, c2_sign_suspended_self_maps]

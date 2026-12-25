@@ -1,0 +1,65 @@
+\begin{node}{c2s:negative}
+For $s<0$ and every $w\in\Z$ the fixed point map $\phi\colon\pi^{C_2}_{s,w}\to\pi^s_{s-w}$ is an isomorphism. So $\pi^{C_2}_{s,w}=0$ for $s<0$ and $s<w$.
+\end{node}
+\begin{nodeproof}
+$\pi^{C_2}_{s,w}$ is the colimit of the groups $\pi^{C_2}_{p+s,q+w}(S^{p,q})$ (\nref{c2s:def}). As $p+s<p$, $\phi$ is an isomorphism from each of them to
+$\pi_{(p-q)+(s-w)}(S^{p-q})$ by \nref{c2:fixed-iso}(b), and it is compatible with suspensions. So it is an isomorphism on the colimits, and the colimit on the right is
+$\pi^s_{s-w}$. For $s-w<0$ this is $0$ by \nref{sph:stable-negative}.
+\end{nodeproof}
+
+\begin{node}{c2s:onto}
+For every $w\in\Z$ the fixed point map $\phi\colon\pi^{C_2}_{2w,w}\to\pi^s_w$ is onto.
+\end{node}
+\begin{nodeproof}
+For $w<0$ the target is $0$ (\nref{sph:stable-negative}). Let $w\ge0$, and let $f\colon S^{n+w}\to S^n$ represent a class of $\pi^s_w$. Let $C_2$ act on
+$S^m\wedge S^m$ by interchanging the factors. $S^m\wedge S^m$ is the one-point compactification of $\R^m\otimes(\R\oplus\R)$, and $\R\oplus\R$ with the interchange is
+$1\oplus\sigma$; so $S^m\wedge S^m\cong S^{2m,m}$, and its fixed points are the diagonal $S^m$. $f\wedge f\colon S^{2(n+w),n+w}\to S^{2n,n}$ is a $C_2$-map that represents
+a class of $\pi^{C_2}_{2w,w}$, and its restriction to the diagonal is $f$. (The map $f\mapsto f\wedge f$ is not additive, so this gives no splitting.)
+\end{nodeproof}
+
+\generated{at:fixed-points-split}
+
+\generated{at:fixed-points-split-2w}
+
+\begin{node}{c2s:rational}
+$\dim_\Q(\pi^{C_2}_{s,w}\otimes\Q)$ is
+\begin{enumerate}
+\item $2$ for $s=w=0$;
+\item $1$ for $s=w\ne0$;
+\item $1$ for $s=0$ and $w\ne0$ even;
+\item $0$ in all other cases: $s=0$ and $w$ odd, or $s\ne0$ and $s\ne w$.
+\end{enumerate}
+In (b), $\phi\otimes\Q$ is an isomorphism to $\pi^s_0\otimes\Q$; in (c), $u\otimes\Q$ is one.
+\end{node}
+\begin{nodeproof}
+Write $A(s,w)=\pi^{C_2}_{s,w}\otimes\Q$, and $\delta=\Q$ if a stated condition holds, $0$ if not.
+\begin{steps}
+\item Take $V$ of underlying dimension $p+s-1$ with $q+w-1$ sign summands, and $Y=S^{p,q}$, in \nref{c2:cofibre}, pass to the colimit over $(p,q)$ and tensor
+with $\Q$. With \nref{fin:rational-stable} this gives, for all $s,w$, the exact sequence
+\[A(s,w-1)\xrightarrow{u}\delta(s=0)\xrightarrow{t}A(s,w)\xrightarrow{r}A(s-1,w-1)\xrightarrow{u}\delta(s=1),\]
+and for $s=0$ the composite $ut$ is multiplication by $1+(-1)^{q+w}(-1)^q=1+(-1)^w$. The maps $r$ commute with $\phi$.
+\item $s<0$: by \nref{c2s:negative} and \nref{fin:rational-stable}, $A(s,w)\cong\delta(s=w)$ by $\phi$.
+\item $s=0$, $w$ even: $ut=2$, so $t$ is injective and $u\colon A(0,w)\to\Q$ is onto. The sequence becomes $0\to\Q\to A(0,w)\to A(-1,w-1)\to0$, and
+$A(-1,w-1)=\delta(w=0)$. So $\dim A(0,w)=2$ for $w=0$ and $1$ for even $w\ne0$; in the second case $u$ is an isomorphism.
+\item $s=0$, $w$ odd: $w-1$ is even, so $u\colon A(0,w-1)\to\Q$ is onto by (3), $t=0$, and $A(0,w)\cong A(-1,w-1)=\delta(w=0)=0$.
+\item $s=1$: $A(1,w)\cong\ker(u\colon A(0,w-1)\to\Q)$. For even $w$ this is $0$ by (4). For odd $w$, $u$ is onto by (3), so the dimension is $1$ for $w=1$ and $0$ for $w\ne1$.
+For $w=1$, $\phi$ is injective on $\ker u$ by \nref{c2:degree}, since a class in $\pi^{C_2}_{0,0}$ is determined by the two degrees.
+\item $s\ge2$: $r\colon A(s,w)\to A(s-1,w-1)$ is an isomorphism. By induction $A(s,w)\cong A(1,w-s+1)=\delta(w=s)$, compatibly with $\phi$.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\generated{at:araki-iriye-low-stems}
+
+\generated{at:araki-iriye-more-stems}
+
+\generated{at:gi-c2-stable-stems}
+
+\generated{at:araki-iriye-wide-stems}
+
+\generated{at:c2-stable-pi-15-8}
+
+\generated{at:c2-stable-pi-15-12}
+
+\generated{at:c2-stable-pi-16-12}
+
+\generated{at:c2-stable-pi-17-12}

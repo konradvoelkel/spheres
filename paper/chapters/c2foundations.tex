@@ -1,0 +1,168 @@
+\begin{node}{c2:spheres}
+$C_2=\{1,g\}$ is the group of order two. A $C_2$-space has a base point fixed by $g$, and $C_2$-maps and $C_2$-homotopies
+preserve it. $\sigma$ is the real line on which $g$ acts by $-1$. For integers $0\le q\le p$, $S^{p,q}$ is the one-point compactification of
+$\R^{p-q}\oplus q\sigma$, with base point $\infty$; so $S^{p,q}\wedge S^{p',q'}=S^{p+p',q+q'}$, the underlying space is $S^p$ and the fixed point space is
+$S^{p-q}$. We also write $S^V$ for the one-point compactification of a representation $V$. For a $C_2$-space $X$,
+$\pi^{C_2}_{a,b}(X)=[S^{a,b},X]^{C_2}_*$ is the set of $C_2$-homotopy classes of $C_2$-maps. For $a-b\ge1$ it is a group, abelian for $a-b\ge2$, by means of the
+coordinates with trivial action. The \emph{underlying map} $u\colon\pi^{C_2}_{a,b}(X)\to\pi_a(X)$ forgets the action; the \emph{fixed point map}
+$\phi\colon\pi^{C_2}_{a,b}(X)\to\pi_{a-b}(X^{C_2})$ restricts to fixed points. Both are homomorphisms when the source is a group. For $X=S^{p,q}$ the
+\emph{stem} is $k=a-p$ and the \emph{Milnor--Witt stem} is $m=(a-b)-(p-q)$.
+\end{node}
+
+\begin{node}{c2s:def}
+For $s,w\in\Z$ the \emph{equivariant stable stem} $\pi^{C_2}_{s,w}$ is the colimit of the groups $[S^{p+s,q+w},S^{p,q}]^{C_2}_*$ over the pairs $(p,q)$ for which
+they are defined, ordered by $(p,q)\le(p',q')$ if $q\le q'$ and $p-q\le p'-q'$, with the suspensions as maps. The pairs
+$(p_0+2k,q_0+k)$, $k\ge0$, that is, the suspensions by multiples of $\rho=1+\sigma$, are cofinal for every $(p_0,q_0)$. The maps
+$u\colon\pi^{C_2}_{s,w}\to\pi^s_s$ and $\phi\colon\pi^{C_2}_{s,w}\to\pi^s_{s-w}$ are the colimits of those of \nref{c2:spheres}.
+\end{node}
+
+\begin{node}{c2:cells}
+Let $0\le b\le a$. $S^{a,b}$ is obtained from its fixed point space $S^{a-b}$ by attaching free cells $C_2\times D^j$, one for each of the dimensions
+$j=a-b+1,\dots,a$. More precisely, for every representation $V$ there is a cofibre sequence of $C_2$-spaces
+\[(C_2)_+\wedge S^V\xrightarrow{c}S^V\to S^{V\oplus\sigma}\to(C_2)_+\wedge\Sigma S^V,\]
+where $c$ is the action map and the last map collapses $S^V\subset S^{V\oplus\sigma}$.
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item $S^{V\oplus\sigma}$ is $S^V\wedge S^\sigma$. The points of $S^\sigma=\R\cup\{\infty\}$ other than $0,\infty$ form the free orbit $C_2\times(0,\infty)$. So
+$S^\sigma$ is the unreduced suspension of $C_2$, with $S^0=\{0,\infty\}$ as cone points; that is, the cofibre of $(C_2)_+\to S^0$.
+\item Smashing with $S^V$ gives the cofibre sequence; $(C_2)_+\wedge S^V\to S^V$ is the projection if $C_2$ acts diagonally on the source, and after
+the homeomorphism $(h,x)\mapsto(h,h^{-1}x)$ it is the action map $(h,x)\mapsto hx$ on the space induced from the underlying sphere.
+\item If $V$ has underlying dimension $j-1$, the complement of $S^V$ in $S^{V\oplus\sigma}$ consists of the two half-spaces $x_\sigma>0$ and $x_\sigma<0$, which $g$
+interchanges: one free cell of dimension $j$. Start with $V=\R^{a-b}$ and add $\sigma$ $b$ times.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{c2:cofibre}
+Let $Y$ be a $C_2$-space, $V$ a representation and $d=\dim V$. There is an exact sequence of pointed sets
+\[[S^{V\oplus1},Y]^{C_2}\xrightarrow{u}\pi_{d+1}(Y)\xrightarrow{t}[S^{V\oplus\sigma},Y]^{C_2}\xrightarrow{r}[S^V,Y]^{C_2}\xrightarrow{u}\pi_d(Y).\]
+It is a sequence of groups and homomorphisms if $V^{C_2}\ne0$. $r$ is restriction to $S^V\subset S^{V\oplus\sigma}$, $u$ is the underlying map, and $\phi r=\phi$.
+Moreover
+\[u(t(\alpha))=\alpha+\epsilon\,g_*\alpha\quad\text{for }\alpha\in\pi_{d+1}(Y),\]
+where $\epsilon=(-1)^e$ is the degree of $g$ on $S^{V\oplus\sigma}$, $e$ the number of the summands $\sigma$ in $V\oplus\sigma$. (If $d=0$, read the sum as the product in
+$\pi_1(Y)$ in one of the two orders.)
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item Map the cofibre sequence of \nref{c2:cells}, continued by the suspension of $c$, into $Y$. $C_2$-maps $(C_2)_+\wedge S^V\to Y$ are maps $S^V\to Y$ of the
+underlying spaces, so $[(C_2)_+\wedge S^V,Y]^{C_2}=\pi_d(Y)$ and $[(C_2)_+\wedge\Sigma S^V,Y]^{C_2}=\pi_{d+1}(Y)$; precomposition with $c$ is $u$. This gives
+the sequence. The restriction $r$ does not change the map on fixed points, since $(S^V)^{C_2}=(S^{V\oplus\sigma})^{C_2}$.
+\item $t(\alpha)$ is the composite $S^{V\oplus\sigma}\to(C_2)_+\wedge S^{d+1}\to Y$, where the second map is $\alpha$ on the summand of $1$ and $g\circ\alpha$ on that of $g$.
+The underlying first map is the pinch map of $S^{d+1}$ onto the two half-spheres. On the half $x_\sigma>0$ we use its identification with the cell; the
+other half is identified by $x\mapsto gx$, which has degree $\epsilon$. So $u(t(\alpha))$ is the sum of $\alpha$ and $\epsilon\,g_*\alpha$.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{c2:extension}
+Let $X$ be a $C_2$-space obtained from a subspace $A$ by attaching finitely many free cells $C_2\times D^j$ with $1\le j\le d$, in the order of their dimension,
+and let $Y$ be a $C_2$-space.
+\begin{enumerate}
+\item If the underlying space of $Y$ is $(d-1)$-connected, every $C_2$-map $A\to Y$ extends to a $C_2$-map $X\to Y$.
+\item If the underlying space of $Y$ is $d$-connected, restriction $[X,Y]^{C_2}\to[A,Y]^{C_2}$ is bijective.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item A $C_2$-map on $C_2\times D^j$ is determined by its restriction to $1\times D^j$, which may be any map. So to extend a $C_2$-map over a free cell
+$C_2\times D^j$ we have to extend a map $S^{j-1}\to Y$ to $D^j$. This is possible if $\pi_{j-1}(Y,y)=0$ for all $y$. As $j-1\le d-1$, (a) follows, cell by cell.
+\item Surjectivity in (b) is (a). For injectivity, let $f_0,f_1\colon X\to Y$ be $C_2$-maps with $f_0|_A\simeq f_1|_A$. The two maps and the homotopy form a
+$C_2$-map on $X\times\{0,1\}\cup A\times[0,1]$, and $X\times[0,1]$ is obtained from this subspace by attaching free cells $C_2\times D^j\times[0,1]$ of dimension
+$j+1\le d+1$. Since $Y$ is $d$-connected, (1) gives an extension. The homotopy preserves the base point, which lies in $A$.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{c2:fixed-iso}
+Consider $\phi\colon\pi^{C_2}_{a,b}(S^{p,q})\to\pi_{a-b}(S^{p-q})$.
+\begin{enumerate}
+\item If $b=0$, $\phi$ is bijective.
+\item If $a<p$, $\phi$ is bijective.
+\item If $a=p$, $\phi$ is onto.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item A $C_2$-map from a space with trivial action takes its values in the fixed points of the target, and so does a $C_2$-homotopy. So
+$[S^{a-b},S^{p,q}]^{C_2}=\pi_{a-b}(S^{p-q})$. For $b=0$ this is (a).
+\item $S^{a,b}$ is obtained from $S^{a-b}$ by attaching free cells of dimension between $1$ and $a$ (\nref{c2:cells}; for $a-b\geq0$ the first one has dimension
+$a-b+1\ge1$). The underlying space of $S^{p,q}$ is $S^p$, which is $(p-1)$-connected (\nref{sph:vanishing}). So \nref{c2:extension}(b) with $d=a\le p-1$ gives (b), and
+\nref{c2:extension}(a) with $d=a=p$ gives (c).\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{c2:vanishing}
+\begin{enumerate}
+\item $\pi^{C_2}_{a,b}(S^{p,q})=0$ if $a<p$ and $a-b<p-q$.
+\item $\pi^{C_2}_{a,b}(S^{q,q})=0$ if $a-b\ge1$ and either $b=0$ or $a<q$.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+By \nref{c2:fixed-iso}(a), (b), the fixed point map is a bijection to $\pi_{a-b}(S^{p-q})$ in all these cases. In (a) this is $0$ by \nref{sph:vanishing}. In (b) it is
+$\pi_{a-b}(S^0)$ with $a-b\ge1$, which is $0$, because a map from the connected space $S^{a-b}$ to the discrete space $S^0$ is constant.
+\end{nodeproof}
+
+\begin{node}{c2:trivial-target}
+Let $p\ge0$, so that $S^{p,0}$ is $S^p$ with trivial action.
+\begin{enumerate}
+\item $\pi^{C_2}_{a,1}(S^{p,0})=0$ for $a\ge1$.
+\item $\pi^{C_2}_{a,2}(S^{p,0})\cong\pi_a(S^p)$ for $a\ge3$, as groups. Under this isomorphism the underlying map is precomposition with a map $S^a\to S^a$ of degree
+$\pm2$, that is, multiplication by $\pm2$.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item Let $K$ have trivial action. A $C_2$-map $X\to K$ is the same as a map $X/C_2\to K$; applied to $X\wedge[0,1]_+$ this shows
+$[X,K]^{C_2}=[X/C_2,K]$. For $X=S^{a,b}=S^{a-b}\wedge S^{b\sigma}$, $X/C_2=S^{a-b}\wedge(S^{b\sigma}/C_2)$, as $C_2$ acts on the second factor only.
+\item $S^\sigma/C_2$ is the arc $[0,\infty]$ with base point $\infty$, which is contractible relative to the base point. So $S^{a,1}/C_2$ is contractible. This is (a).
+\item $S^{2\sigma}=\C\cup\{\infty\}$ with $g(z)=-z$, and $z\mapsto z^2$ induces a homeomorphism $S^{2\sigma}/C_2\to\C\cup\{\infty\}=S^2$. So
+$S^{a,2}/C_2\cong S^{a-2}\wedge S^2=S^a$. The group structures come from the first factor on both sides, $a-2\ge1$.
+\item The quotient map $S^{a,2}\to S^{a,2}/C_2$ is the $(a-2)$-fold suspension of $z\mapsto z^2$, a map of degree $\pm2$. For $a\ge3$ it is a suspension, so by
+\nref{conv:composition} precomposition with it is multiplication by $\pm2$, by \nref{sph:degree}.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{inp:c2-freudenthal}
+Let $Y$ be a $C_2$-space of the $C_2$-homotopy type of a $C_2$-CW complex, $V$ a representation, $X$ a finite $C_2$-CW complex, and $c^e$, $c^{C_2}$ the
+connectivities of $Y$ and $Y^{C_2}$ ($-1$ if the space is not path-connected). Suppose the numbers $\nu(e)$, $\nu(C_2)$ satisfy $\nu(H)\le2c^H+1$ for every $H\in\{e,C_2\}$
+with $V^H\ne0$, and $\nu(C_2)\le c^e$ if $V\ne V^{C_2}$. Then the suspension
+$[X,Y]^{C_2}\to[S^V\wedge X,S^V\wedge Y]^{C_2}$ is onto if $\dim X^H\le\nu(H)$ for both $H$, and bijective if $\dim X^H\le\nu(H)-1$ for both $H$.
+\end{node}
+
+\begin{node}{c2:freudenthal}
+Stabilization $\pi^{C_2}_{a,b}(S^{p,q})\to\pi^{C_2}_{a-p,b-q}$ is an isomorphism if
+\[a\le2p-2,\qquad a-b\le2(p-q)-2,\qquad a-b\le p-2,\]
+and onto if $a\le2p-1$, $a-b\le2(p-q)-1$ and $a-b\le p-1$.
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item Apply \nref{inp:c2-freudenthal} to $V=\rho=1+\sigma$, $Y=S^{p,q}$, $X=S^{a,b}$. By \nref{sph:vanishing}, $c^e=p-1$ and $c^{C_2}=p-q-1$ (also for $p=q$, where
+$Y^{C_2}=S^0$). $V^H\ne0$ for both $H$, and $V\ne V^{C_2}$. So $\nu(e)=2p-1$ and $\nu(C_2)=\min(2(p-q)-1,p-1)$ are allowed. $\dim X=a$ and $\dim X^{C_2}=a-b$. So suspension
+by $\rho$ is bijective under the first three inequalities and onto under the last three.
+\item Suspension by $\rho$ replaces $(a,b,p,q)$ by $(a+2,b+1,p+2,q+1)$. If the last three inequalities hold, then the first three hold after this step:
+$a+2\le2p+1\le2(p+2)-2$; $(a-b)+1\le2(p-q)=2(p-q+1)-2$; $(a-b)+1\le p=(p+2)-2$. So all later suspensions by $\rho$ are bijective.
+\item By \nref{c2s:def} the stable group is the colimit over these suspensions.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{c2:degree}
+Let $n\ge2$, $q\ge1$ and $p=n+q$. For a $C_2$-map $f\colon S^{p,q}\to S^{p,q}$ let $\deg f$ and $\deg f^{C_2}$ be the degrees of $f$ on $S^p$ and on $S^n$. The map
+\[\pi^{C_2}_{p,q}(S^{p,q})\to\Z^2,\qquad f\mapsto(\deg f,\deg f^{C_2}),\]
+is an injective homomorphism with image $\{(x,y):x\equiv y\text{ modulo }2\}$, which has the basis $(1,1)$, the identity, and $(2,0)$. So
+$\pi^{C_2}_{p,q}(S^{p,q})\cong\Z^2$. For $q\ge2$ stabilization is an isomorphism from this group to $\pi^{C_2}_{0,0}$, which is thereby the Burnside ring of $C_2$:
+finite $C_2$-sets $T$ correspond to $(|T|,|T^{C_2}|)$.
+\end{node}
+\begin{nodeproof}
+Put $Y=S^{p,q}$ and $V=n+(q-1)\sigma$, $\dim V=p-1$.
+\begin{steps}
+\item By \nref{c2:cofibre},
+$[S^{V\oplus1},Y]^{C_2}\xrightarrow{u}\pi_p(S^p)\xrightarrow{t}\pi^{C_2}_{p,q}(S^{p,q})\xrightarrow{r}[S^V,Y]^{C_2}\xrightarrow{u}\pi_{p-1}(S^p)=0$ is an exact sequence of abelian groups, as
+$n\ge2$.
+\item $g$ has degree $(-1)^q$ on $S^{V\oplus\sigma}$ and on $Y=S^{p,q}$. So $u(t(\iota_p))=\iota_p+(-1)^q(-1)^q\iota_p=2\iota_p$. So $ut$ is multiplication by $2$ on
+$\pi_p(S^p)=\Z$ (\nref{sph:degree}), and $t$ is injective. $t(\iota_p)$ has degrees $(2,0)$: $\phi(t(\iota_p))=\phi(r(t(\iota_p)))=0$.
+\item $\phi\colon[S^V,Y]^{C_2}\to\pi_n(S^n)=\Z$ is an isomorphism by \nref{c2:fixed-iso}(b), since $p-1<p$. So $\phi r=\phi$ is onto with kernel $\im t$.
+\item The identity has degrees $(1,1)$. So by (3) every class is $y\cdot\id+z\cdot t(\iota_p)$ with unique $y,z\in\Z$, and its degrees are $(y+2z,y)$. This gives
+injectivity and the image.
+\item Let $q\ge2$. $p\le2p-2$, $n\le2n-2$ and $n\le p-2$ hold, so \nref{c2:freudenthal} gives the isomorphism with $\pi^{C_2}_{0,0}$, which is compatible with the
+two degrees and with composition. The Burnside ring is the ring generated by the finite $C_2$-sets; by $T\mapsto(|T|,|T^{C_2}|)$ it is the subring of $\Z^2$ with basis
+$(1,1)$, for a point, and $(2,0)$, for $C_2$.\qedhere
+\end{steps}
+\end{nodeproof}

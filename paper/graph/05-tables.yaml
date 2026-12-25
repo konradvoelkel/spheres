@@ -216,9 +216,10 @@ nodes:
   - label: at:toda-pi-65-s-9-three-primary
     kind: theorem
     title: The 3-primary component of $\pi_{65}(S^9)$
-    state: cited
+    state: missing
     origin: atlas
     atlas: [toda_pi_65_s_9_three_primary]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:toda-stable-stems
     kind: theorem
@@ -405,9 +406,10 @@ nodes:
   - label: at:classical-stable-pi-84-lwx
     kind: theorem
     title: The 84-stem
-    state: cited
+    state: missing
     origin: atlas
     atlas: [classical_stable_pi_84_lwx]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:classical-stable-pi-87-iwx-2023
     kind: theorem
@@ -426,37 +428,42 @@ nodes:
   - label: at:classical-stable-pi-91-lwx
     kind: theorem
     title: The 91-stem
-    state: cited
+    state: missing
     origin: atlas
     atlas: [classical_stable_pi_91_lwx]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:classical-stable-pi-92-lwx
     kind: theorem
     title: The 92-stem
-    state: cited
+    state: missing
     origin: atlas
     atlas: [classical_stable_pi_92_lwx]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:classical-stable-pi-97-lwx
     kind: theorem
     title: The 97-stem
-    state: cited
+    state: missing
     origin: atlas
     atlas: [classical_stable_pi_97_lwx]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:classical-stable-pi-109-two-primary-lwx
     kind: theorem
     title: The 2-primary 109-stem
-    state: cited
+    state: missing
     origin: atlas
     atlas: [classical_stable_pi_109_two_primary_lwx]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:classical-stable-pi-110-two-primary-lwx
     kind: theorem
     title: The 2-primary 110-stem
-    state: cited
+    state: missing
     origin: atlas
     atlas: [classical_stable_pi_110_two_primary_lwx]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: tab:relations
     kind: theorem

@@ -3,19 +3,21 @@ part: Equivariant homotopy for the group of order two
 reason: The stable groups are colimits of the groups of the last chapter; the fixed point map compares them 
   with the classical stems, and stunted projective spaces measure the difference.
 nodes:
-  - label: c2s:def
-    kind: definition
-    title: Equivariant stable stems
-    state: complete
-    origin: background
   - label: c2s:negative
     kind: theorem
     title: Negative stems
     state: complete
     origin: literature
     atlas: [fixed_points_negative, c2_stable_negative_vanishing]
-    uses: [c2:fixed-iso, sph:stable-negative]
+    uses: [sph:stable-negative, c2s:def, c2:fixed-iso]
     lean: [fixed_points_negative, c2_stable_negative_vanishing]
+  - label: c2s:onto
+    kind: theorem
+    title: The fixed point map on the diagonal
+    state: complete
+    origin: literature
+    atlas: [fixed_points_onto_2w]
+    uses: [sph:stable-negative]
   - label: at:fixed-points-split
     kind: theorem
     title: Geometric fixed points split
@@ -23,19 +25,13 @@ nodes:
     origin: literature
     atlas: [fixed_points_split]
     text: atlas
-  - label: at:fixed-points-onto-2w
-    kind: theorem
-    title: Geometric fixed points are onto on the line $s=2w$
-    state: cited
-    origin: literature
-    atlas: [fixed_points_onto_2w]
-    text: atlas
   - label: at:fixed-points-split-2w
     kind: theorem
     title: Geometric fixed points split at $s=2w$ for $w\leq30$
-    state: cited
-    origin: literature
+    state: missing
+    origin: atlas
     atlas: [fixed_points_split_2w]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: c2s:rational
     kind: theorem
@@ -45,7 +41,7 @@ nodes:
     atlas: [heller_ormsby_rational_c2_zero, heller_ormsby_rational_c2_integer_degrees, 
           segal_rational_c2_finite, greenlees_quigley_rational_c2_fixed_line, 
           greenlees_quigley_rational_c2_stem_zero_even, greenlees_quigley_rational_c2_stem_zero_odd]
-    uses: [fin:rational-stable]
+    uses: [fin:rational-stable, c2:cofibre, c2:degree, c2s:negative]
     lean: [heller_ormsby_rational_c2_zero]
   - label: at:araki-iriye-low-stems
     kind: theorem
@@ -78,28 +74,32 @@ nodes:
   - label: at:c2-stable-pi-15-8
     kind: theorem
     title: The $C_2$-equivariant stem $\pi^{C_2}_{15,8}$
-    state: cited
+    state: missing
     origin: atlas
     atlas: [c2_stable_pi_15_8]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:c2-stable-pi-15-12
     kind: theorem
     title: The $C_2$-equivariant stem $\pi^{C_2}_{15,12}$
-    state: cited
+    state: missing
     origin: atlas
     atlas: [c2_stable_pi_15_12]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:c2-stable-pi-16-12
     kind: theorem
     title: The $C_2$-equivariant stem $\pi^{C_2}_{16,12}$
-    state: cited
+    state: missing
     origin: atlas
     atlas: [c2_stable_pi_16_12]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:c2-stable-pi-17-12
     kind: theorem
     title: The $C_2$-equivariant stem $\pi^{C_2}_{17,12}$
-    state: cited
+    state: missing
     origin: atlas
     atlas: [c2_stable_pi_17_12]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas

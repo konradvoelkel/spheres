@@ -140,9 +140,10 @@ nodes:
   - label: at:msp-first-unstable-contracted
     kind: theorem
     title: Contractions of $\pi_n(\operatorname{Sp}_n)$
-    state: cited
+    state: missing
     origin: atlas
     atlas: [msp_first_unstable_contracted]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:msp-symplectic-factorial-even
     kind: theorem
@@ -196,58 +197,66 @@ nodes:
   - label: at:mspin-stable
     kind: theorem
     title: '$\operatorname{Spin}_n$ in the stable range: orthogonal K-theory'
-    state: cited
+    state: missing
     origin: atlas
     atlas: [mspin_stable]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:mspin-stable-contracted
     kind: theorem
     title: $\operatorname{Spin}_n$ in the stable range, contracted
-    state: cited
+    state: missing
     origin: atlas
     atlas: [mspin_stable_contracted]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:mspin-stable-weight-gw
     kind: theorem
     title: $\operatorname{Spin}_n$ in the stable range, weight $i+1$, $i\equiv3\pmod4$
-    state: cited
+    state: missing
     origin: atlas
     atlas: [mspin_stable_weight_gw]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:mspin-stable-weight-z2
     kind: theorem
     title: $\operatorname{Spin}_n$ in the stable range, weight $i+1$, $i\equiv0\pmod4$
-    state: cited
+    state: missing
     origin: atlas
     atlas: [mspin_stable_weight_z2]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:mspin-stable-weight-z
     kind: theorem
     title: $\operatorname{Spin}_n$ in the stable range, weight $i+1$, $i\equiv1\pmod4$
-    state: cited
+    state: missing
     origin: atlas
     atlas: [mspin_stable_weight_z]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:mspin-stable-witt
     kind: theorem
     title: '$\operatorname{Spin}_n$, stable range: Witt sheaf in high weight'
-    state: cited
+    state: missing
     origin: atlas
     atlas: [mspin_stable_witt]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:mspin-stable-weight-zero
     kind: theorem
     title: $\operatorname{Spin}_n$ in the stable range, weight $i+1$, $i\equiv2\pmod4$
-    state: cited
+    state: missing
     origin: atlas
     atlas: [mspin_stable_weight_zero]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:mspin-stable-witt-zero
     kind: theorem
     title: '$\operatorname{Spin}_n$ in the stable range: zeros in high weight'
-    state: cited
+    state: missing
     origin: atlas
     atlas: [mspin_stable_witt_zero]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:mspin-4-pi2
     kind: theorem
@@ -266,9 +275,10 @@ nodes:
   - label: at:mexc-g2-pi2-contracted
     kind: theorem
     title: Contractions of $\pi_2(G_2)$, weights $2$ and $3$
-    state: cited
+    state: missing
     origin: atlas
     atlas: [mexc_g2_pi2_contracted]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:mexc-g2-pi2
     kind: theorem
@@ -280,9 +290,10 @@ nodes:
   - label: at:mexc-g2-pi2-weight-1
     kind: theorem
     title: $\pi_{3,1}(G_2)$
-    state: cited
+    state: missing
     origin: atlas
     atlas: [mexc_g2_pi2_weight_1]
+    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:mexc-g2-pi2-weight-4
     kind: theorem

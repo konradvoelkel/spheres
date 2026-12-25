@@ -15,6 +15,13 @@ nodes:
     origin: literature
     sources:
       - [Keurentjes2003, 'Appendix C.1, the table (v3, p. 46)']
+  - label: inp:split-real
+    kind: input
+    title: Fundamental groups
+    state: cited
+    origin: literature
+    sources:
+      - [MorelSawant2023Cellular, 'Remark 16 (v3, pp. 8–9)']
   - label: c2g:weight-zero
     kind: theorem
     title: Weight zero
@@ -23,14 +30,14 @@ nodes:
     atlas: [c2spin_3_4_weight_0, c2spin_7_weight_0, c2spin_8_weight_0, c2spin_9_weight_0, c2spin_10_weight_0, 
           c2spin_11_weight_0, c2spin_12_weight_0, c2spin_stable_weight_0, c2exc_g2_weight_0, c2exc_f4_weight_0,
       c2exc_e6_weight_0, c2exc_e7_weight_0, c2exc_e8_weight_0, c2sp_fixed_iso]
-    uses: [inp:keurentjes, inp:covering]
+    uses: [inp:covering, inp:product, lie:rank-one, lie:covers, lie:so4-so8, c2:fixed-iso, inp:keurentjes]
   - label: c2g:fixed
     kind: theorem
     title: The fixed point map in low degrees
     state: complete
     origin: literature
     atlas: [c2su_fixed_iso, c2su_fixed_onto]
-    uses: [c2:extension, c2:cells]
+    uses: [c2:cells, c2:extension, c2g:def, inp:split-real]
   - label: c2g:low
     kind: theorem
     title: Low degrees
@@ -38,49 +45,50 @@ nodes:
     origin: atlas
     atlas: [c2su_pi1, c2spin_pi1, c2sp_pi1, c2exc_pi1, c2su_connected, c2spin_connected, c2sp_connected, 
           c2exc_connected]
-    uses: [c2g:fixed]
+    uses: [c2g:def, inp:split-real, c2g:fixed]
+  - label: inp:tomdieck
+    kind: input
+    title: Equivalences in a range
+    state: cited
+    origin: literature
+    sources:
+      - [tomDieck1987, II (2.6) with the definitions before (2.5) (pp. 106–107)]
   - label: c2g:stable
     kind: theorem
     title: Stable ranges
     state: complete
     origin: literature
     atlas: [stab_c2su_iso, stab_c2su_edge, stab_c2sp_iso, stab_c2sp_edge]
-    uses: [c2:extension, c2:cells]
+    uses: [lie:stable-range, c2g:def, inp:tomdieck]
   - label: c2g:stable-spin
     kind: theorem
     title: The stable range of the spin groups
     state: complete
     origin: literature
     atlas: [stab_c2spin_iso, stab_c2spin_edge]
-    uses: [c2:extension, c2:cells]
+    uses: [lie:stable-range, c2g:def, inp:split-real, inp:tomdieck]
   - label: c2g:low-rank
     kind: theorem
     title: Coincidences in low rank
     state: complete
     origin: literature
     atlas: [eval_c2su_iso, eval_c2sp_iso]
-    uses: [c2:spheres]
-  - label: at:c2su-stable-z
-    kind: theorem
-    title: '$\operatorname{SU}(n)$, stable range: the groups $\mathbb{Z}$ of $\mathrm{KO}$'
+    uses: [lie:rank-one, c2g:def]
+  - label: inp:kr
+    kind: input
+    title: The stable unitary group with conjugation
     state: cited
-    origin: atlas
-    atlas: [c2su_stable_z]
-    text: atlas
-  - label: at:c2su-stable-z2
+    origin: literature
+    sources:
+      - [GritschacherHausmann2018, 'Theorem 1.1, n = 1 (v2, p. 1), Remark 2.5 (p. 6)']
+      - [Greenlees2017Four, '§3: Lemma 3.1, Corollary 3.3, Lemma 3.4 and the text after it (v3, pp. 10–13)']
+  - label: c2g:su-stable
     kind: theorem
-    title: '$\operatorname{SU}(n)$, stable range: the groups $\mathbb{Z}/2$ of $\mathrm{KO}$'
-    state: cited
+    title: The stable groups of SU(n) with conjugation
+    state: complete
     origin: atlas
-    atlas: [c2su_stable_z2]
-    text: atlas
-  - label: at:c2su-stable-zero
-    kind: theorem
-    title: '$\operatorname{SU}(n)$, stable range: the zeros of $\mathrm{KO}$'
-    state: cited
-    origin: atlas
-    atlas: [c2su_stable_zero]
-    text: atlas
+    atlas: [c2su_stable_z, c2su_stable_z2, c2su_stable_zero]
+    uses: [sph:circle, c2:cofibre, c2g:stable, inp:kr]
   - label: at:c2spin-4-splitting
     kind: theorem
     title: $\operatorname{Spin}(4)$ is $\operatorname{SU}(2)\times\operatorname{SU}(2)$, with involution
