@@ -255,7 +255,8 @@ coordinates of the real form. -/
 def conjLin (A : M4) : (Fin 6 → ℝ) →ₗ[ℝ] (Fin 6 → ℝ) :=
   coordLin ∘ₗ (LinearMap.mulLeft ℝ A ∘ₗ LinearMap.mulRight ℝ Aᵀ) ∘ₗ vecMatLin
 
-/-- `conjLin A v` is the vector of coordinates of $`A Z A^{\mathsf T}`, for $`Z` the matrix of `v`. -/
+/-- `conjLin A v` is the vector of coordinates of $`A Z A^{\mathsf T}`, for $`Z` the matrix of
+`v`. -/
 lemma conjLin_apply (A : M4) (v : Fin 6 → ℝ) :
     conjLin A v = coord (A * (vecMat v * Aᵀ)) := rfl
 

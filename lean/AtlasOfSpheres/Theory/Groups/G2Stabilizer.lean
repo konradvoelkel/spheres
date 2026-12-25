@@ -226,8 +226,8 @@ noncomputable def SU3.toG2 (U : SU 3) : G2 :=
   (⟨unitaryOctLinearEquiv ⟨U, SU3.mem_unitaryGroup U⟩, unitaryOctLinearEquiv_mem U⟩ :
     automorphismGroup ℝ DivisionOctonionReal)
 
-/-- A matrix $`U` of $`\mathrm{SU}(3)` acts on $`\mathbb{O} = \mathbb{C} \times \mathbb{C}^3` by $`(w,
-z) \mapsto (w, U z)`. -/
+/-- A matrix $`U` of $`\mathrm{SU}(3)` acts on $`\mathbb{O} = \mathbb{C} \times \mathbb{C}^3` by
+$`(w, z) \mapsto (w, U z)`. -/
 lemma SU3.toG2_apply (U : SU 3) (x : DivisionOctonionReal) :
     (SU3.toG2 U).toLinearEquiv x = octOfC (octW x) ((U : Matrix (Fin 3) (Fin 3) ℂ) *ᵥ octZ x) :=
   rfl

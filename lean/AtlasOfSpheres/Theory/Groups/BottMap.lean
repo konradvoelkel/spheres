@@ -299,7 +299,8 @@ def bottS : C(Sphere 2 × I, SU 2) where
     exact ((continuous_rotP (continuous_projS.comp continuous_fst) he).matrix_mul
       (continuous_rotP continuous_const (Complex.continuous_conj.comp he))).subtype_mk _
 
-/-- The Bott map of $`\mathrm{SU}(2)` after the Hopf map is the Bott map of $`S^3` based at $`v_0`. -/
+/-- The Bott map of $`\mathrm{SU}(2)` after the Hopf map is the Bott map of $`S^3` based at
+$`v_0`. -/
 lemma bottS_hopfPt (w : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) (t : I) :
     bottS (hopfPt w, t) = bott v₀ (w, t) :=
   Subtype.ext (by simp [bottS, coe_bott, projS_hopfPt])
@@ -317,8 +318,8 @@ lemma rotP_proj_v₀ (u : ℂ) : rotP (proj (vec v₀)) u = !![u, 0; 0, 1] := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [rotP, proj_apply, vec_v₀]
 
-/-- The second column of the Bott map of $`\mathrm{SU}(2)` at $`(x, t)`, in the coordinates of $`x \in
-S^2 \subset \mathbb{R}^3`. -/
+/-- The second column of the Bott map of $`\mathrm{SU}(2)` at $`(x, t)`, in the coordinates of
+$`x \in S^2 \subset \mathbb{R}^3`. -/
 lemma bottS_apply_one (p : Sphere 2 × I) :
     (bottS p).val 0 1 = (e p.2 - 1) * (((p.1.val 1 : ℝ) : ℂ) + ((p.1.val 0 : ℝ) : ℂ) *
         Complex.I) / 2 ∧

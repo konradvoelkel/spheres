@@ -288,7 +288,8 @@ lemma flipSphere_comp_hopfPt : flipSphere.comp hopfPt = hopfPt.comp conjSphere :
 
 Proof: the Hopf map $`h` is bijective on $`\pi_3` (TauCeti), so every class is $`h_* b`. Since
 $`r \circ h = h \circ c` (`flipSphere_comp_hopfPt`) and the conjugation $`c` is homotopic to the
-identity relative to the base point (`conjSphere_homotopicRel`), $`r_* h_* b = h_* c_* b = h_* b`. -/
+identity relative to the base point (`conjSphere_homotopicRel`),
+$`r_* h_* b = h_* c_* b = h_* b`. -/
 theorem map_flipSphere (a : SpherePi 2 3) : HomotopyGroup.map flipSphere flipSphere_pt a = a := by
   let P := sphereHomeomorphOfLinearIsometryEquiv
     (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap (0 : Fin 3) 2))

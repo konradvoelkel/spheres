@@ -411,13 +411,14 @@ def root (n : Name) : M Json := do
     ("name", n.toString), ("declaration", o.toString),
     ("axioms", Json.arr <| axioms.map (Json.str ·.toString))]
 
-/-- The module docstrings of a module as Markdown, each with its line. Verso keeps them as snippets with
-their sections, not as strings; Markdown ones, of a module without `doc.verso`, are strings. -/
+/-- The module docstrings of a module as Markdown, each with its line. Verso keeps them as snippets
+with their sections, not as strings; Markdown ones, of a module without `doc.verso`, are strings. -/
 def moduleDocs (env : Environment) (m : Name) : CoreM (Array (String × Nat)) := do
   let md := ((getModuleDoc? env m).getD #[]).map fun d ↦ (d.doc, d.declarationRange.pos.line)
   let verso ← ((getVersoModuleDoc? env m).getD #[]).mapM fun s ↦ do
     let text ← s.text.mapM fun b ↦ Doc.MarkdownM.run' (Doc.ToMarkdown.toMarkdown b)
-    let parts ← s.sections.mapM fun (level, _, part) ↦ Doc.MarkdownM.run' (Doc.partMarkdown level part)
+    let parts ← s.sections.mapM fun (level, _, part) ↦
+      Doc.MarkdownM.run' (Doc.partMarkdown level part)
     return ("\n\n".intercalate (text ++ parts).toList, s.declarationRange.pos.line)
   return (md ++ verso).qsort (·.2 < ·.2)
 

@@ -301,8 +301,8 @@ theorem vecMat_mul_add_mul (v x : Fin 5 → ℝ) :
   fin_cases i <;> fin_cases j <;> ext <;>
     simp [vecMat, quat, dotProduct, Fin.sum_univ_five] <;> ring
 
-/-- For the matrices $`X_v`, $`X_x` with coordinates $`v`, $`x`: $`X_v X_x X_v = X_{2 (v \cdot x) v - (v
-\cdot v) x}`. -/
+/-- For the matrices $`X_v`, $`X_x` with coordinates $`v`, $`x`:
+$`X_v X_x X_v = X_{2 (v \cdot x) v - (v \cdot v) x}`. -/
 theorem vecMat_mul_mul (v x : Fin 5 → ℝ) :
     vecMat v * (vecMat x * vecMat v) = vecMat ((2 * (v ⬝ᵥ x)) • v - (v ⬝ᵥ v) • x) := by
   have h' : vecMat v * vecMat x = (2 * (v ⬝ᵥ x)) • (1 : M2) - vecMat x * vecMat v :=
