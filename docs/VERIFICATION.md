@@ -5251,3 +5251,11 @@ All on page images of the journal versions.
 - **Year.** The note on the degree had 1925 as its year, without a source. Hopf (1931, p. 638) cites Brouwer (1911) and his own paper of 1926; the note has 1926.
 - **Not read, no copy at hand:** Bott and Samelson 1958, Lee and Szczarba 1976, Inoue, Miyauchi and Mukai 2015, Bruner 1984.
 - Five records are cited by nothing and say so: Abe 1940, Liulevicius 1962, May 1964, Barratt, Jones and Mahowald 1983, Schmidt and Strunk 2018.
+
+## Log, 2026-12-25 (Claude, generators at the prime 3 in stems 1 to 19)
+
+- **Read:** Toda 1962 (his Chapter XIII), pp. 174, 175, 180 and 182–185 on page images, pp. 172–179 and 181 in the text layer: (13.1), Propositions 13.3 and 13.6, Lemma 13.8, Theorems 13.4, 13.9, 13.10 with their proofs.
+- **Toda's:** the groups, and the generators $\alpha_i$, $\alpha_3'$, $\beta_1$, $\alpha_1(3)\alpha_2(6)$, $\alpha_1\beta_1$, $\alpha_2(3)\beta_1(10)$.
+- **Our conclusion, four names on $S^3$:** $\alpha_1(3)\alpha_1(6)$, $\alpha_1(3)\alpha_3'(6)$, $\alpha_1(3)\alpha_1(6)\beta_1(9)$ and $\alpha_1(3)\alpha_4(6)$ generate the stems 6, 14, 16 and 18: there $G(\beta)=\alpha_1(3)\circ E\beta$ is onto in the sequence of Proposition 13.3, with the values of Δ on pp. 183–184.
+- **Double suspensions that are 0:** those of stems 6, 14, 16, 17 ((13.14)) and 18 out of $S^3$. In stem 14 also our conclusion: $\pi_{16}(S^3)\to\pi_{18}(S^5)$ is an isomorphism, so $\pi_{19}(S^5)$ maps onto the relative group of order 3 next to it, and the image of $\pi_{17}(S^3)$ is 0.
+- **Not named by Toda**, left out: $\pi_{19}(S^5)$, $\pi_{21}(S^7)$, $\pi_{23}(S^5)$, $\pi_{25}(S^7)$, $\pi_{27}(S^9)$, each of order 3.

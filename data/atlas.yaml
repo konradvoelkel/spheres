@@ -26608,6 +26608,153 @@ element_tables:
       - {name: '\kappa''_9', target: {n: 9}, source: {i: 42}, order: 2, basis: true}
       - {name: '\sigma_9\eta_{16}\mu_{3,17}', target: {n: 9}, source: {i: 42}, order: 2, basis: true}
       - {name: '\sigma_9\nu_{16}^2\bar\kappa_{22}', target: {n: 9}, source: {i: 42}, order: 2, basis: true}
+  - id: unstable_elements_3_primary_stems_1_to_19
+    atlas: classical_unstable
+    title: Generators at the prime 3 of the unstable groups in stems 1 to 19
+    base: {id: integral}
+    localization: {kind: completion, at: 3}
+    status: proved
+    statement: >-
+      Generators of the 3-primary components of $\pi_{n+k}(S^n)$, $1\leq k\leq19$, $2\leq n\leq k+2$, after Toda. On an odd sphere they are his. On an even sphere
+      $E\alpha+[\iota_{2m},\iota_{2m}]\circ\beta$ gives $\pi_{i-1}(S^{2m-1};3)\oplus\pi_i(S^{4m-1};3)\cong\pi_i(S^{2m};3)$ (13.1), and suspension sends the second summand to $0$. In five
+      groups of order 3 on odd spheres, $\pi_{19}(S^5)$, $\pi_{21}(S^7)$, $\pi_{23}(S^5)$, $\pi_{25}(S^7)$ and $\pi_{27}(S^9)$, Toda names no generator; they and the summands
+      that come from them on even spheres are left out here.
+    citations:
+      - {ref: Toda1962, locator: '(13.1), Propositions 13.3 and 13.6, Lemma 13.8, Theorems 13.4, 13.9 and 13.10 with their proofs (pp. 172–185)', role: original, note: 'generators, orders and double suspensions'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: 'pp. 174, 175, 180 and 182–185 read on page images, the rest of the chapter in the text layer. The orders agree with the atlas''s values, the double suspensions with the stable groups (tests/test_unstable_elements_odd.py). The four generators marked as our names follow from the exact sequence of Proposition 13.3'}
+    added: '2026-12-25'
+    elements:
+      - {name: '[\iota_2,\iota_2]', target: {n: 2}, source: {i: 3}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1(3)', target: {n: 3}, source: {i: 6}, order: 3, basis: true, suspends_to: '\alpha_1(4)'}
+      - {name: '\alpha_1(4)', target: {n: 4}, source: {i: 7}, order: 3, basis: true, suspends_to: '\alpha_1(5)'}
+      - {name: '[\iota_4,\iota_4]', target: {n: 4}, source: {i: 7}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1(5)', target: {n: 5}, source: {i: 8}, order: 3, basis: true}
+      - {name: '[\iota_2,\iota_2]\alpha_1(3)', target: {n: 2}, source: {i: 6}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]', target: {n: 6}, source: {i: 11}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1(3)\alpha_1(6)', target: {n: 3}, source: {i: 9}, order: 3, basis: true, suspends_to: '\alpha_1(4)\alpha_1(7)', note: 'our name for it: with $G(\beta)=\alpha_1(3)\circ E\beta$ in the exact sequence of Proposition 13.3'}
+      - {name: '\alpha_1(4)\alpha_1(7)', target: {n: 4}, source: {i: 10}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]\alpha_1(7)', target: {n: 4}, source: {i: 10}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_2,\iota_2]\alpha_1(3)\alpha_1(6)', target: {n: 2}, source: {i: 9}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_2(3)', target: {n: 3}, source: {i: 10}, order: 3, basis: true, suspends_to: '\alpha_2(4)', note: 'in the Toda bracket $\langle\alpha_1,3,\alpha_1\rangle$, as all $\alpha_{i+1}$ in $\langle\alpha_i,3,\alpha_1\rangle$'}
+      - {name: '\alpha_2(4)', target: {n: 4}, source: {i: 11}, order: 3, basis: true, suspends_to: '\alpha_2(5)'}
+      - {name: '\alpha_2(5)', target: {n: 5}, source: {i: 12}, order: 3, basis: true, suspends_to: '\alpha_2(6)'}
+      - {name: '\alpha_2(6)', target: {n: 6}, source: {i: 13}, order: 3, basis: true, suspends_to: '\alpha_2(7)'}
+      - {name: '\alpha_2(7)', target: {n: 7}, source: {i: 14}, order: 3, basis: true, suspends_to: '\alpha_2(8)'}
+      - {name: '\alpha_2(8)', target: {n: 8}, source: {i: 15}, order: 3, basis: true, suspends_to: '\alpha_2(9)'}
+      - {name: '[\iota_8,\iota_8]', target: {n: 8}, source: {i: 15}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_2(9)', target: {n: 9}, source: {i: 16}, order: 3, basis: true}
+      - {name: '[\iota_2,\iota_2]\alpha_2(3)', target: {n: 2}, source: {i: 10}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]\alpha_1(11)', target: {n: 6}, source: {i: 14}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{10},\iota_{10}]', target: {n: 10}, source: {i: 19}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1(3)\alpha_2(6)', target: {n: 3}, source: {i: 13}, order: 3, basis: true, suspends_to: '\alpha_1(4)\alpha_2(7)'}
+      - {name: '\alpha_1(4)\alpha_2(7)', target: {n: 4}, source: {i: 14}, order: 3, basis: true, suspends_to: '6\beta_1(5)', note: '$E$ of it is $\alpha_1(5)\alpha_2(8)=-3\beta_1(5)$'}
+      - {name: '[\iota_4,\iota_4]\alpha_2(7)', target: {n: 4}, source: {i: 14}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1(5)', target: {n: 5}, source: {i: 15}, order: 9, basis: true, suspends_to: '\beta_1(6)', note: 'in the Toda bracket $\{\alpha_1(5),\alpha_1(8),\alpha_1(11)\}_1$; $3\beta_1(5)=-\alpha_1(5)\alpha_2(8)$ (Lemma 13.8)'}
+      - {name: '\beta_1(6)', target: {n: 6}, source: {i: 16}, order: 9, basis: true, suspends_to: '\beta_1(7)'}
+      - {name: '\beta_1(7)', target: {n: 7}, source: {i: 17}, order: 3, basis: true, suspends_to: '\beta_1(8)'}
+      - {name: '\beta_1(8)', target: {n: 8}, source: {i: 18}, order: 3, basis: true, suspends_to: '\beta_1(9)'}
+      - {name: '[\iota_8,\iota_8]\alpha_1(15)', target: {n: 8}, source: {i: 18}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1(9)', target: {n: 9}, source: {i: 19}, order: 3, basis: true, suspends_to: '\beta_1(10)'}
+      - {name: '\beta_1(10)', target: {n: 10}, source: {i: 20}, order: 3, basis: true, suspends_to: '\beta_1(11)'}
+      - {name: '\beta_1(11)', target: {n: 11}, source: {i: 21}, order: 3, basis: true, suspends_to: '\beta_1(12)'}
+      - {name: '\beta_1(12)', target: {n: 12}, source: {i: 22}, order: 3, basis: true}
+      - {name: '[\iota_2,\iota_2]\alpha_1(3)\alpha_2(6)', target: {n: 2}, source: {i: 13}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_3(3)', target: {n: 3}, source: {i: 14}, order: 3, basis: true, suspends_to: '\alpha_3(4)'}
+      - {name: '\alpha_3(4)', target: {n: 4}, source: {i: 15}, order: 3, basis: true, suspends_to: '3\alpha_3''(5)'}
+      - {name: '\alpha_3''(5)', target: {n: 5}, source: {i: 16}, order: 9, basis: true, suspends_to: '\alpha_3''(6)', note: '$3\alpha_3''(5)=\alpha_3(5)$ (Theorem 13.9)'}
+      - {name: '\alpha_3''(6)', target: {n: 6}, source: {i: 17}, order: 9, basis: true, suspends_to: '\alpha_3''(7)'}
+      - {name: '\alpha_3''(7)', target: {n: 7}, source: {i: 18}, order: 9, basis: true, suspends_to: '\alpha_3''(8)'}
+      - {name: '\alpha_3''(8)', target: {n: 8}, source: {i: 19}, order: 9, basis: true, suspends_to: '\alpha_3''(9)'}
+      - {name: '\alpha_3''(9)', target: {n: 9}, source: {i: 20}, order: 9, basis: true, suspends_to: '\alpha_3''(10)'}
+      - {name: '\alpha_3''(10)', target: {n: 10}, source: {i: 21}, order: 9, basis: true, suspends_to: '\alpha_3''(11)'}
+      - {name: '\alpha_3''(11)', target: {n: 11}, source: {i: 22}, order: 9, basis: true, suspends_to: '\alpha_3''(12)'}
+      - {name: '\alpha_3''(12)', target: {n: 12}, source: {i: 23}, order: 9, basis: true, suspends_to: '\alpha_3''(13)'}
+      - {name: '[\iota_{12},\iota_{12}]', target: {n: 12}, source: {i: 23}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_3''(13)', target: {n: 13}, source: {i: 24}, order: 9, basis: true}
+      - {name: '[\iota_2,\iota_2]\alpha_3(3)', target: {n: 2}, source: {i: 14}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]\alpha_2(11)', target: {n: 6}, source: {i: 18}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{10},\iota_{10}]\alpha_1(19)', target: {n: 10}, source: {i: 22}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1(3)\beta_1(6)', target: {n: 3}, source: {i: 16}, order: 3, basis: true, suspends_to: '\alpha_1(4)\beta_1(7)'}
+      - {name: '\alpha_1(4)\beta_1(7)', target: {n: 4}, source: {i: 17}, order: 3, basis: true, suspends_to: '\alpha_1(5)\beta_1(8)'}
+      - {name: '[\iota_4,\iota_4]\beta_1(7)', target: {n: 4}, source: {i: 17}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1(5)\beta_1(8)', target: {n: 5}, source: {i: 18}, order: 3, basis: true, suspends_to: '\alpha_1(6)\beta_1(9)'}
+      - {name: '\alpha_1(6)\beta_1(9)', target: {n: 6}, source: {i: 19}, order: 3, basis: true, suspends_to: '\alpha_1(7)\beta_1(10)'}
+      - {name: '\alpha_1(7)\beta_1(10)', target: {n: 7}, source: {i: 20}, order: 3, basis: true, suspends_to: '\alpha_1(8)\beta_1(11)'}
+      - {name: '\alpha_1(8)\beta_1(11)', target: {n: 8}, source: {i: 21}, order: 3, basis: true, suspends_to: '\alpha_1(9)\beta_1(12)'}
+      - {name: '\alpha_1(9)\beta_1(12)', target: {n: 9}, source: {i: 22}, order: 3, basis: true, suspends_to: '\alpha_1(10)\beta_1(13)'}
+      - {name: '\alpha_1(10)\beta_1(13)', target: {n: 10}, source: {i: 23}, order: 3, basis: true, suspends_to: '\alpha_1(11)\beta_1(14)'}
+      - {name: '\alpha_1(11)\beta_1(14)', target: {n: 11}, source: {i: 24}, order: 3, basis: true, suspends_to: '\alpha_1(12)\beta_1(15)'}
+      - {name: '\alpha_1(12)\beta_1(15)', target: {n: 12}, source: {i: 25}, order: 3, basis: true, suspends_to: '\alpha_1(13)\beta_1(16)'}
+      - {name: '\alpha_1(13)\beta_1(16)', target: {n: 13}, source: {i: 26}, order: 3, basis: true, suspends_to: '\alpha_1(14)\beta_1(17)'}
+      - {name: '\alpha_1(14)\beta_1(17)', target: {n: 14}, source: {i: 27}, order: 3, basis: true, suspends_to: '\alpha_1(15)\beta_1(18)'}
+      - {name: '[\iota_{14},\iota_{14}]', target: {n: 14}, source: {i: 27}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1(15)\beta_1(18)', target: {n: 15}, source: {i: 28}, order: 3, basis: true}
+      - {name: '[\iota_2,\iota_2]\alpha_1(3)\beta_1(6)', target: {n: 2}, source: {i: 16}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1(3)\alpha_3''(6)', target: {n: 3}, source: {i: 17}, order: 3, basis: true, suspends_to: '\alpha_1(4)\alpha_3''(7)', note: 'our name for it: with $G(\beta)=\alpha_1(3)\circ E\beta$ in the exact sequence of Proposition 13.3'}
+      - {name: '\alpha_1(4)\alpha_3''(7)', target: {n: 4}, source: {i: 18}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]\alpha_3''(7)', target: {n: 4}, source: {i: 18}, order: 9, basis: true, suspends_to: '0'}
+      - {name: '[\iota_8,\iota_8]\alpha_2(15)', target: {n: 8}, source: {i: 22}, order: 3, suspends_to: '0'}
+      - {name: '[\iota_{12},\iota_{12}]\alpha_1(23)', target: {n: 12}, source: {i: 26}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_2,\iota_2]\alpha_1(3)\alpha_3''(6)', target: {n: 2}, source: {i: 17}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_4(3)', target: {n: 3}, source: {i: 18}, order: 3, basis: true, suspends_to: '\alpha_4(4)'}
+      - {name: '\alpha_4(4)', target: {n: 4}, source: {i: 19}, order: 3, basis: true, suspends_to: '\alpha_4(5)'}
+      - {name: '\alpha_4(5)', target: {n: 5}, source: {i: 20}, order: 3, basis: true, suspends_to: '\alpha_4(6)'}
+      - {name: '\alpha_4(6)', target: {n: 6}, source: {i: 21}, order: 3, basis: true, suspends_to: '\alpha_4(7)'}
+      - {name: '[\iota_6,\iota_6]\beta_1(11)', target: {n: 6}, source: {i: 21}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_4(7)', target: {n: 7}, source: {i: 22}, order: 3, basis: true, suspends_to: '\alpha_4(8)'}
+      - {name: '\alpha_4(8)', target: {n: 8}, source: {i: 23}, order: 3, basis: true, suspends_to: '\alpha_4(9)'}
+      - {name: '\alpha_4(9)', target: {n: 9}, source: {i: 24}, order: 3, basis: true, suspends_to: '\alpha_4(10)'}
+      - {name: '\alpha_4(10)', target: {n: 10}, source: {i: 25}, order: 3, basis: true, suspends_to: '\alpha_4(11)'}
+      - {name: '\alpha_4(11)', target: {n: 11}, source: {i: 26}, order: 3, basis: true, suspends_to: '\alpha_4(12)'}
+      - {name: '\alpha_4(12)', target: {n: 12}, source: {i: 27}, order: 3, basis: true, suspends_to: '\alpha_4(13)'}
+      - {name: '\alpha_4(13)', target: {n: 13}, source: {i: 28}, order: 3, basis: true, suspends_to: '\alpha_4(14)'}
+      - {name: '\alpha_4(14)', target: {n: 14}, source: {i: 29}, order: 3, basis: true, suspends_to: '\alpha_4(15)'}
+      - {name: '\alpha_4(15)', target: {n: 15}, source: {i: 30}, order: 3, basis: true, suspends_to: '\alpha_4(16)'}
+      - {name: '\alpha_4(16)', target: {n: 16}, source: {i: 31}, order: 3, basis: true, suspends_to: '\alpha_4(17)'}
+      - {name: '[\iota_{16},\iota_{16}]', target: {n: 16}, source: {i: 31}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_4(17)', target: {n: 17}, source: {i: 32}, order: 3, basis: true}
+      - {name: '[\iota_2,\iota_2]\alpha_4(3)', target: {n: 2}, source: {i: 18}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1(3)\alpha_1(6)\beta_1(9)', target: {n: 3}, source: {i: 19}, order: 3, basis: true, suspends_to: '\alpha_1(4)\alpha_1(7)\beta_1(10)', note: 'our name for it: with $G(\beta)=\alpha_1(3)\circ E\beta$ in the exact sequence of Proposition 13.3'}
+      - {name: '\alpha_1(4)\alpha_1(7)\beta_1(10)', target: {n: 4}, source: {i: 20}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]\alpha_1(7)\beta_1(10)', target: {n: 4}, source: {i: 20}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]\alpha_3''(11)', target: {n: 6}, source: {i: 22}, order: 9, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{10},\iota_{10}]\alpha_2(19)', target: {n: 10}, source: {i: 26}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{14},\iota_{14}]\alpha_1(27)', target: {n: 14}, source: {i: 30}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_2,\iota_2]\alpha_1(3)\alpha_1(6)\beta_1(9)', target: {n: 2}, source: {i: 19}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_2(3)\beta_1(10)', target: {n: 3}, source: {i: 20}, order: 3, basis: true, suspends_to: '\alpha_2(4)\beta_1(11)', note: '(p. 184)'}
+      - {name: '\alpha_2(4)\beta_1(11)', target: {n: 4}, source: {i: 21}, order: 3, suspends_to: '0'}
+      - {name: '[\iota_8,\iota_8]\beta_1(15)', target: {n: 8}, source: {i: 25}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{18},\iota_{18}]', target: {n: 18}, source: {i: 35}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '[\iota_2,\iota_2]\alpha_2(3)\beta_1(10)', target: {n: 2}, source: {i: 20}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1(3)\alpha_4(6)', target: {n: 3}, source: {i: 21}, order: 3, basis: true, suspends_to: '\alpha_1(4)\alpha_4(7)', note: 'our name for it: with $G(\beta)=\alpha_1(3)\circ E\beta$ in the exact sequence of Proposition 13.3'}
+      - {name: '\alpha_1(4)\alpha_4(7)', target: {n: 4}, source: {i: 22}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]\alpha_4(7)', target: {n: 4}, source: {i: 22}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]\alpha_1(11)\beta_1(14)', target: {n: 6}, source: {i: 24}, order: 3, suspends_to: '0'}
+      - {name: '[\iota_8,\iota_8]\alpha_3''(15)', target: {n: 8}, source: {i: 26}, order: 9, suspends_to: '0'}
+      - {name: '[\iota_{12},\iota_{12}]\alpha_2(23)', target: {n: 12}, source: {i: 30}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{16},\iota_{16}]\alpha_1(31)', target: {n: 16}, source: {i: 34}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_2,\iota_2]\alpha_1(3)\alpha_4(6)', target: {n: 2}, source: {i: 21}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_5(3)', target: {n: 3}, source: {i: 22}, order: 3, basis: true, suspends_to: '\alpha_5(4)'}
+      - {name: '\alpha_5(4)', target: {n: 4}, source: {i: 23}, order: 3, basis: true, suspends_to: '\alpha_5(5)'}
+      - {name: '\alpha_5(5)', target: {n: 5}, source: {i: 24}, order: 3, basis: true, suspends_to: '\alpha_5(6)'}
+      - {name: '\alpha_5(6)', target: {n: 6}, source: {i: 25}, order: 3, basis: true, suspends_to: '\alpha_5(7)'}
+      - {name: '\alpha_5(7)', target: {n: 7}, source: {i: 26}, order: 3, basis: true, suspends_to: '\alpha_5(8)'}
+      - {name: '\alpha_5(8)', target: {n: 8}, source: {i: 27}, order: 3, basis: true, suspends_to: '\alpha_5(9)'}
+      - {name: '\alpha_5(9)', target: {n: 9}, source: {i: 28}, order: 3, basis: true, suspends_to: '\alpha_5(10)'}
+      - {name: '\alpha_5(10)', target: {n: 10}, source: {i: 29}, order: 3, basis: true, suspends_to: '\alpha_5(11)'}
+      - {name: '[\iota_{10},\iota_{10}]\beta_1(19)', target: {n: 10}, source: {i: 29}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_5(11)', target: {n: 11}, source: {i: 30}, order: 3, basis: true, suspends_to: '\alpha_5(12)'}
+      - {name: '\alpha_5(12)', target: {n: 12}, source: {i: 31}, order: 3, basis: true, suspends_to: '\alpha_5(13)'}
+      - {name: '\alpha_5(13)', target: {n: 13}, source: {i: 32}, order: 3, basis: true, suspends_to: '\alpha_5(14)'}
+      - {name: '\alpha_5(14)', target: {n: 14}, source: {i: 33}, order: 3, basis: true, suspends_to: '\alpha_5(15)'}
+      - {name: '\alpha_5(15)', target: {n: 15}, source: {i: 34}, order: 3, basis: true, suspends_to: '\alpha_5(16)'}
+      - {name: '\alpha_5(16)', target: {n: 16}, source: {i: 35}, order: 3, basis: true, suspends_to: '\alpha_5(17)'}
+      - {name: '\alpha_5(17)', target: {n: 17}, source: {i: 36}, order: 3, basis: true, suspends_to: '\alpha_5(18)'}
+      - {name: '\alpha_5(18)', target: {n: 18}, source: {i: 37}, order: 3, basis: true, suspends_to: '\alpha_5(19)'}
+      - {name: '\alpha_5(19)', target: {n: 19}, source: {i: 38}, order: 3, basis: true, suspends_to: '\alpha_5(20)'}
+      - {name: '\alpha_5(20)', target: {n: 20}, source: {i: 39}, order: 3, basis: true, suspends_to: '\alpha_5(21)'}
+      - {name: '[\iota_{20},\iota_{20}]', target: {n: 20}, source: {i: 39}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_5(21)', target: {n: 21}, source: {i: 40}, order: 3, basis: true}
 relations:
   - id: stable_product_eta_times_eta_2
     atlas: classical_stable

@@ -3068,6 +3068,8 @@ truth prevents divergence and mistakes."
   the suspensions determine the order of $\pi_{n+k+1}(S^{2n+1})$ for every $n$, and this has to be the order in the same table. A changed suspension fails the test
   (tried 2026-12-23 in stems 1 to 7: 35 of 35 such changes; in stems 1 to 13, with the rule $E(\alpha\circ\beta)=E\alpha\circ E\beta$ as a second test: 197 of 222; in stems 1 to 19: 616 of 711; the other
   ones change only which of several elements has the image, which the orders do not show, and rest on the text). The orders are also compared with the values of the atlas, and on the first stable sphere with `data/ext/low-stems-2.json`.
+- **At the prime 3.** `unstable_elements_3_primary_stems_1_to_19`, after Toda's Chapter XIII, on the integral base with a completion at 3, so that E098 compares it with the values. Even spheres by his splitting (13.1), with the Whitehead products as names.
+  Five groups of order 3 on odd spheres have no named generator in the source; they are left out, and the page says so. Tests: `tests/test_unstable_elements_odd.py`.
 - **Two names for one element.** The unstable tables end in stable elements with the names of their sources. To stem 28 each is matched with a generator of §13.52: an equal one is an alias, one that agrees only up to other elements
   stands in the field `called` with `up_to`, and the page of the sphere writes ≡. The build stops at a name below stem 30 that is not matched. From stem 30 on the pages of the stems have no generators.
 - **Site.** The page of a sphere lists its generators: order, suspension, stable image, Hopf invariant. The page of a stem says on which sphere an element with a stated Hopf invariant appears, also where the stable group is 0. The drawer has the line
@@ -3079,7 +3081,7 @@ truth prevents divergence and mistakes."
   without the suspensions out of $S^9$ (the page says "not listed"); a test of its own compares it with the exact sequence. The $\eta_4$ of Miyauchi and Mukai lies in stem 32 and is called $\eta_5$ on the pages, since our $\eta_4$ lies in stem 16.
   There several suspensions are known only up to other elements; the note of the element says up to which.
   $\eta^{*\prime}$ and $\eta^*_{16}$ are chosen in their brackets so that no summand $\sigma\mu$ appears in their suspensions; the notes of the elements say so.
-- **Not there.** Odd primes; stem 33 from $S^{10}$ on and the stems after it; a Hopf invariant that the source does not state is left empty, not computed.
+- **Not there.** At 3 the stems from 20 on, the primes from 5 on; at 2 stem 33 from $S^{10}$ on and the stems after it; a Hopf invariant that the source does not state is left empty, not computed.
 
 ### 13.54 The split groups as motivic spaces (Konrad, 2026-12-24)
 
