@@ -1,5 +1,5 @@
 // /real-forms/: the real forms of the simple groups, each with its maximal compact subgroup, and their homotopy groups read
-// off the atlases of the compact groups (SPEC §13.58). A page, not an atlas: it holds no value of its own.
+// off the atlases of the compact groups (SPEC §13.59). A page, not an atlas: it holds no value of its own.
 import { inline, tex } from "../../lib/md.mjs";
 import { fundamentalGroup, groupTex, knownSum, sameGroup } from "../../lib/real-forms.mjs";
 import { statusBadge, verifBadge } from "../badges.mjs";

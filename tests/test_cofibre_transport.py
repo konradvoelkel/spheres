@@ -8,6 +8,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 import cofibre_transport as ct
+import proof_trace as pt
 import pytest
 from cofibre_transport import Cofibre, Space, Trideg
 
@@ -146,14 +147,17 @@ def test_a_proof_belongs_to_the_class_and_not_to_its_degree(
     assert len(co.may_be_hit((11, 4, 5), 3)) == 1
 
 
-def test_what_reads_other_verdicts_rests_on_all_their_inputs() -> None:
-    k, c = ct.Verdict("survives", "K"), ct.Verdict("dies", "C")
-    alone = ct.inputs_of([k, ct.Verdict("open", "C")])
-    assert ct.rests_on(k, alone) == "ext+algnov+maps"
-    assert "classical" in ct.rests_on(k, ct.inputs_of([k, c]))
-    assert "classical" not in ct.rests_on(
-        ct.Verdict("survives", "B2"), ct.inputs_of([k, c])
-    )
+def test_a_verdict_rests_on_the_inputs_of_its_premises_only() -> None:
+    out = pt.Ledger()
+    a, b, c, d = ((n, 1, 0) for n in (5, 6, 7, 8))
+    out[a, 0] = ct.Verdict("dies", "C", "d_2(x) is not zero")
+    out[b, 0] = ct.Verdict("survives", "B2")
+    for x, premise in ((c, a), (d, b)):
+        pt.fresh(out, (premise, 0))
+        out[x, 0] = ct.Verdict("survives", "K")
+    rests = pt.inputs(out.facts, ct.inputs_of_rule)
+    of = {x: ct.rests_on(out[x, 0], rests[out.at[x, 0]]) for x in (c, d)}
+    assert of == {c: "ext+algnov+maps+classical", d: "ext+algnov+maps"}
 
 
 def test_outside_the_computed_region_nothing_is_proved() -> None:
@@ -492,8 +496,6 @@ def test_a_classical_death_stays_with_a_differential_from_another_rule() -> (
         assert (out[X, 0].rule, out[X, 0].detail) == (want, detail)
     v = ct.Verdict("dies", "C+P", detail)
     assert ct.classical_verdict(ext, X, 0, v) == "dies"
-    assert ct.rests_on(v, "everything") == "everything"
-    assert ct.inputs_of([v]) == "ext+algnov+maps+classical+products"
 
 
 def test_a_classical_death_says_nothing_about_torsion_and_never_meets_a_cycle() -> (

@@ -240,10 +240,14 @@ the atlas, not an item here.
   38, 40, 60; the many $\mathbb{Z}/2$: Adams spectral sequence, tmf where a source says so). The 3-primary classes of
   stems 31–80 have their note since 2026-12-08.
 - [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at
-  odd primes, and at 2 from stem 20 on (Mimura and Toda 1963, Mimura 1965; check them as in `tests/test_unstable_elements.py`); the stable stems from 30 on, where some differentials are open in the ledger and hidden extensions become frequent; the motivic stems.
-- [ ] Minami, arXiv 2408.02682, Theorem 2 (p. 2) seems to give $\mathbb{Z}/240$ in stem 15, where the atlas has $\mathbb{Z}/480$ (the image of J there; the whole
-  group is $\mathbb{Z}/480\oplus\mathbb{Z}/2$). Seen in passing on 2026-12-23, not followed up: read what the theorem claims (a group, or the order of one element), then either a
-  Corrections entry or nothing.
+  odd primes, and at 2 from stem 32 on (Oda 1979 for $n\leq8$ in stems 32 and 33, Miyauchi and Mukai for stem 32) (check them as in `tests/test_unstable_elements.py`); the stable stems from 30 on, where some differentials are open in the ledger and hidden extensions become frequent; the motivic stems.
+- [ ] The same: from stem 22 on the unstable tables end in stable elements with Mimura's and Oda's names ($\varepsilon\kappa$, $\bar\rho$, $\phi$, $\delta$, $\bar\mu\sigma$, $\varepsilon\bar\kappa$, …). Say with a source which combination of the
+  generators on the pages of the stems each one is (`node web/build.mjs` keeps them apart, `web/site/elements.mjs`, `FOREIGN`).
+- [ ] Bendersky–Davis 1992 (2-primary $v_1$-periodic homotopy of $\operatorname{SU}(n)$): only Theorem 1.1 was looked at, nothing entered. The atlas has no place for $v_1$-periodic groups; they could stand as an essay, or as a check of the 2-primary groups of $\operatorname{SU}(n)$.
+- [ ] Harris 1961, (1) to (3): the odd parts of $\pi_i(\operatorname{SO}(2m+1))$ where the atlas has only $\operatorname{Sp}(m)$ or the reverse. As a map rule this needs a base for the groups away from 2.
+- [ ] Over ℝ (SPEC §13.58): compute Ext over ℝ from our table over ℂ by the ρ-Bockstein spectral sequence and check Tables 4, 5, 7 and 8 of Belmont–Isaksen against it.
+- [ ] Gant–Williams (2510.10033, Corollary 3.2 and p. 8): the integral motivic stems with $s\geq1$, $w\geq-1$ are the same over every algebraically closed field of characteristic $0$. A base rule carries completed
+  values only (E095); let it carry integral ones where a source says so.
 - [ ] Frontier (`scripts/frontier.py`): the next cells of the list (the atlas-internal gaps of the first 32 are closed,
   2026-12-08; the negative stems over ℂ are in by Gheorghe–Isaksen, `gheorghe_isaksen_negative_stems`).
 - [ ] Stable-range imports (M4): over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær. The range rule
@@ -320,6 +324,9 @@ Needs Konrad:
 - [ ] Bounds for the stems 91 to 158 (`research/stem-bounds.md` §5): comparison with tmf, the next step towards groups.
 - [ ] The stems 94 to 127 one by one, from the data set of Lin, Wang and Xu (ranges: `/ext/large/#ranges`): what is open in stem 93 are three questions on multiplication by 2; in 94, 98, 101,
   104, 105 and 123 one factor 2 of the order, each one differential (`research/stems-beyond-90.md`, "One open factor 2"). Settle them, and for the 3-primary part beyond stem 106 (upper bounds to stem 158: `research/odd-primes.md` §3, shown on `/ext/odd/3/`). The tables of `/ext/odd/` are from runs of at most 4 minutes; the runs of an hour and 32 GB per prime are to be done when the machine is free. Open there for Konrad (§4): the bounds as cells, Table A3.5 to stem 1000 as entries, two entries for `/dissent/`, publishing `oddnov`.
+- [ ] From Ext to the stems by rules (`research/stems-procedure.md` §7, rows 3 to 5): the full Leibniz rule with all classical $d_2$ (needs a longer product table, a run to ask for), differentials from hidden extensions in $C\tau$,
+  extensions as facts that rule E reads (`research/tau-extensions.md` §7), what the extensions beyond stem 90 say about the stems. The arguments there and rule F (§5) need a reader, and rule F a source over $\mathbb{C}$ for $2\theta_4=0$.
+- [ ] Later (Konrad, 2026-12-24): a general engine for several spectra, `research/several-spectra-plan.md`; first read arXiv 2412.10876. When to begin is in its §2.
 - [ ] Parked (Konrad, 2026-12-16: not now): a page on the K(1)-local sphere and the $v_1$-periodic part of each stem,
   `research/k1-local-page.md`.
 - [ ] The fixed point map on $s=2w$ (problem `c2_fixed_points_split_diagonal`, rule `fixed_points_split_2w`): a second reader for what the

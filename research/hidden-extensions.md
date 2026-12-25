@@ -20,8 +20,12 @@ If $h_ix$ is zero, or a sum of targets, the extension is hidden. The program lis
 **Top cell.** Let $y$ on $E_\infty(C\tau)$ have $p(y)=z$, and let $z$ be no sum of targets. If for every $a$ detected by $y$ the product $h\,a$ is detected by a class $b$ such that $p(b)$ is no sum of targets, then
 $\beta=p(a)$ is detected by $z$ and $h\beta=p(h\,a)$ by such a $p(b)$.
 
-*Limits.* The target is one class only if one remains. The table of the published paper asks in addition that no element of higher filtration has the same multiple ("crossing"); this is not checked. Differentials and permanent cycles of the sphere are taken from
+*Limits.* The target is one class only if one remains. The published tables ask in addition that no class of higher filtration has an element with a multiple detected by the same target (Isaksen–Wang–Xu, Definition 2.10 (3)); this is not checked. Differentials and permanent cycles of the sphere are taken from
 the ledger of `scripts/cofibre_transport.py` (with the rules of `research/tau-multiples.md`), and depend on those arguments.
+
+*Two places in the program that are not strict* (found by a second reader, 2026-12-25; not changed yet). `Sphere.hits` treats two equal known targets as "not complete" in the degree of the target; but the sum of the two sources may
+support a longer differential, whose target lies in a higher filtration, and there nothing is marked. The second reader's run with this corrected gave the same extensions; we have not repeated it. And `read_boundaries` skips a target marked `?`,
+which should mean "anything may be hit". Our tables for $C\tau$ have such a mark only for targets in the stems 110 and 111 (looked up), beyond the range of this note.
 
 ## 2. Blind test
 
@@ -48,8 +52,8 @@ With the ledger of §5 it is one more by ν, 32 in all, all of them in print.
 ## 3. Two classes that are not permanent cycles
 
 **$Q_2$ at (57,7,30).** Here $h_2Q_2=d_2(61.6.1)$. Were $Q_2$ permanent, να would be nonzero for α detected by it: ν takes all four elements over $i(Q_2)$ to the one element of $\pi_{60,32}(C\tau)$ of filtration 10. The class that detects να would have filtration
-9 or 10. In filtration 9 one class is $d_2$ of 61.7.1 and the others support a $d_2$; in filtration 10 the only one, 60.10.2, supports a $d_2$ to 59.12.1. So $Q_2$ supports a differential. **Which one is not proved here**:
-the pages 3, 4, 6 and 9 are left. In print it is $d_3(Q_2)=\tau^2gT$ (Isaksen–Wang–Xu).
+9 or 10. In filtration 9 there are two classes of this weight: 60.9.2 is $d_2$ of 61.7.1, and 60.9.1 supports a $d_2$ to 59.11.2; in filtration 10 the only one, 60.10.2, supports a $d_2$ to 59.12.1. So $Q_2$ supports a differential. **Which one is not proved here**:
+the pages 3, 4, 6 and 9 are left. In print it is $d_3(Q_2)=\tau^2gt$ (Isaksen–Wang–Xu, Table 6).
 
 **68.5.0 at (68,5,36)**, $h_0d_2$ in print, in the same way with η: the product would be detected in filtration 7, where only 69.7.1 is left, and that is a target. The pages 4, 8, 9 and 12 are left; in print it is a $d_4$.
 
@@ -123,11 +127,10 @@ target. This matters because each named target is a permanent cycle (rule D), an
 
 ## 6. Open
 
-1. Sources that are τ-multiples, and hidden values of $i$ and $p$.
+1. Sources that are τ-multiples, and hidden values of $i$ and $p$: built in part (`tau-extensions.md`, 2026-12-24).
 2. The length of the differential on $Q_2$: exclude page 9. The bounds beyond stem 90 use $d_3$ (`research/tau-multiples.md` §3, last but one row).
 3. Beyond stem 83: `algnov groups` needs more than 64 bits near stem 115, and longer runs.
 4. A reading of §1 and §4 by a person. An agent has read rule K closely, and rule E only where the two meet.
-5. The column `rests_on` names every input of the whole ledger for a rule that reads other verdicts; it does not trace which one was used.
 
 ## 7. To repeat it
 

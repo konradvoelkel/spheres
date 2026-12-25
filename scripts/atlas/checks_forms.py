@@ -1,4 +1,4 @@
-"""The real forms of the simple groups (SPEC §13.58): each has a maximal compact subgroup K and is homeomorphic to
+"""The real forms of the simple groups (SPEC §13.59): each has a maximal compact subgroup K and is homeomorphic to
 K × ℝ^d. The checks compare the dimensions, so that a wrong factor or a wrong number does not pass."""
 
 from __future__ import annotations

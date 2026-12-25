@@ -378,3 +378,28 @@ def test_a_known_death_without_a_target_is_an_error(tmp_path: Path) -> None:
     rule, out = setting(tmp_path, INJECTIVE, {(E, 0): old, (T, 0): CYCLE})
     with pytest.raises(ArithmeticError):
         rule.apply(out, 50)
+
+
+def test_a_differential_is_linear_over_tau(tmp_path: Path) -> None:
+    """d_2(e) = t is known, so d_2(tau e) = tau t, without a table of products by tau; a multiple outside the range is not made."""
+    rule, out = setting(tmp_path, {}, {})
+    s = rule.sphere
+    for g in (E, T):
+        s.ext.torsion[g] = 2
+        deg = g[0], g[1], WEIGHTS[g] - 1
+        s.ext.index[g, 1] = deg, 0
+        s.ext.basis[deg].append((g, 1))
+    products = rule.complexes[0]
+    assert isinstance(products, pt.Products)
+    out[E, 0] = ct.Verdict("dies", "B1!", "d_2(x) = 19.5.0")
+    out[E, 1] = OPEN
+    out[T, 0], out[T, 1] = CYCLE, OPEN
+    rule.know(out, 50)
+    assert products.study((E, 1), [2]) == {2: {1}}
+    assert products.permanent((19, 5, 10), 1)
+    del out[T, 1]
+    rule.know(out, 50)
+    assert (19, 5, 10) not in products.cycles
+    products.listed = {(19, 5, 10)}
+    rule.know(out, 50)
+    assert products.permanent((19, 5, 10), 1)

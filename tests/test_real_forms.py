@@ -1,4 +1,4 @@
-"""The real forms (SPEC §13.58): the numbers of a form fit together, or E105."""
+"""The real forms (SPEC §13.59): the numbers of a form fit together, or E105."""
 
 from copy import deepcopy
 from typing import Any

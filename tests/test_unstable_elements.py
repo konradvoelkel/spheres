@@ -1,4 +1,4 @@
-"""Toda's generators of the unstable groups in stems 1 to 19 at the prime 2 (`unstable_elements_stems_…`), against the
+"""Generators of the unstable groups in stems 1 to 31 at the prime 2 (`unstable_elements_stem…`), against the
 exact sequence of suspension, Hopf invariant and Delta, the atlas's values, and the stable stems we compute (SPEC §13.53)."""
 
 from __future__ import annotations
@@ -14,7 +14,15 @@ from atlas.checks_elements import combination
 from atlas.loader import load_plain
 
 ROOT = Path(__file__).resolve().parent.parent
-LAST = 19
+LAST = 31
+VALUES = (
+    "toda_unstable_table",
+    "toda_1962_unstable_tables",
+    "mimura_toda_stem_20",
+    "mimura_stems_21_22",
+    "mimura_mori_oda_stems_23_24",
+    "oda_stems_25_31",
+)
 Group = list[
     tuple[str, int]
 ]  # name and order of each generator, 0 for infinite
@@ -30,7 +38,7 @@ def data() -> dict[str, Any]:
 def rows(data: dict[str, Any]) -> dict[str, dict[str, Any]]:
     out: dict[str, dict[str, Any]] = {}
     for t in data["element_tables"]:
-        if t["id"].startswith("unstable_elements_stems_"):
+        if t["id"].startswith("unstable_elements_stem"):
             out |= {e["name"]: e for e in t["elements"]}
     return out
 
@@ -161,12 +169,7 @@ def test_suspensions_fit_the_exact_sequence(
 def test_orders_are_the_two_primary_values(
     data: dict[str, Any], rows: dict[str, dict[str, Any]]
 ) -> None:
-    cells = [
-        c
-        for t in data["tables"]
-        if t["id"] in ("toda_unstable_table", "toda_1962_unstable_tables")
-        for c in t["cells"]
-    ]
+    cells = [c for t in data["tables"] if t["id"] in VALUES for c in t["cells"]]
     seen = set()
     for c in cells:
         n, k = c["target"]["n"], c["source"]["i"] - c["target"]["n"]
@@ -174,7 +177,7 @@ def test_orders_are_the_two_primary_values(
             continue
         want = []
         for part in c["value"]["plain"].replace("⊕", "+").split("+"):
-            m = re.fullmatch(r"\(?Z(?:/(\d+))?\)?(?:\^(\d+))?", part.strip())
+            m = re.fullmatch(r"\(?Z(?:/(\d+)|_2)?\)?(?:\^(\d+))?", part.strip())
             if part.strip() == "0":
                 continue
             assert m, c["value"]
@@ -197,7 +200,10 @@ def test_stable_images_are_classes_we_compute(
     for r in (dict(zip(d["columns"], r, strict=True)) for r in d["rows"]):
         if r["generator"]:
             towers[r["stem"]].append(r["order"])
-    for k in range(1, LAST + 1):
+    # the classes do not show 4 nu kappa-bar = eta^3 kappa-bar in stem 23: h2 g has order 8, not 4 (scripts/low_stems.py)
+    assert sorted(towers[23]) == [2, 2, 4, 16]
+    towers[23] = [2, 8, 16]
+    for k in range(1, min(LAST, d["last_stem"]) + 1):
         assert sorted(o for _, o in group(rows, k + 2, k)) == sorted(towers[k])
 
 

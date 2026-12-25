@@ -22,6 +22,8 @@ from collections.abc import Iterator, Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from proof_trace import Ids, Ledger, fresh, note, reads
+
 if TYPE_CHECKING:
     from cofibre_transport import Elt, Verdict
 
@@ -184,6 +186,7 @@ class Sphere:
         for n, f, index in self.weight:
             self.at[n, f].append(index)
         self.status: dict[tuple[int, int, int, int], tuple[str, str, str]] = {}
+        self.out: Mapping[Elt, Verdict] = {}
         if ledger is None:
             return
         with ledger.open() as fh:
@@ -198,6 +201,7 @@ class Sphere:
 
     def learn(self, out: Mapping[Elt, Verdict], mortal: set[Elt]) -> None:
         """The ledger while it grows; `mortal`: open classes that are not permanent cycles."""
+        self.out = out
         self.status = {
             (*g, j): (
                 "dies" if (g, j) in mortal else v.status,
@@ -206,6 +210,11 @@ class Sphere:
             )
             for (g, j), v in out.items()
         }
+
+    def look(self, n: int, f: int, g: int, j: int) -> tuple[str, str, str]:
+        """The verdict on a class, its detail and the pages that are open."""
+        note(self.out, ((n, f, g), j))
+        return self.status.get((n, f, g, j), ("open", "", ""))
 
     def basis(self, degree: Degree) -> list[tuple[int, int]]:
         n, f, w = degree
@@ -227,23 +236,18 @@ class Sphere:
 
     def permanent(self, degree: Degree, x: Element) -> bool:
         n, f, _ = degree
-        return all(
-            self.status.get((n, f, g, j), ("open",))[0] == "survives"
-            for g, j in x
-        )
+        return all(self.look(n, f, g, j)[0] == "survives" for g, j in x)
 
     def excluded(self, degree: Degree, x: Element) -> bool:
         """The ledger proves that x is not a permanent cycle, or cannot tell for a sum with a class that dies."""
         n, f, _ = degree
-        return any(
-            self.status.get((n, f, g, j), ("open",))[0] == "dies" for g, j in x
-        )
+        return any(self.look(n, f, g, j)[0] == "dies" for g, j in x)
 
     def dies(self, degree: Degree, x: Element) -> bool:
         """Some differential on x is not zero, for a single class: a sum could be a permanent cycle."""
         n, f, _ = degree
         return len(x) == 1 and all(
-            self.status.get((n, f, g, j), ("open",))[0] == "dies" for g, j in x
+            self.look(n, f, g, j)[0] == "dies" for g, j in x
         )
 
     def times(self, degree: Degree, x: Element, h: str) -> Element | None:
@@ -274,9 +278,7 @@ class Sphere:
         complete = True
         for r in range(2, f + 1):
             for g, j in self.basis((n + 1, f - r, w)):
-                status, detail, pages = self.status.get(
-                    (n + 1, f - r, g, j), ("open", "", "")
-                )
+                status, detail, pages = self.look(n + 1, f - r, g, j)
                 if status == "survives":
                     continue
                 m = (
@@ -454,9 +456,8 @@ class Search:
 
     def bottom(
         self,
-    ) -> list[tuple[Degree, Element, list[tuple[Degree, Element]]]]:
+    ) -> Iterator[tuple[Degree, Element, list[tuple[Degree, Element]]]]:
         """The first statement: x, and what may detect its product with h."""
-        out = []
         for f in sorted({k for k, _ in self.classes}):
             degree = self.group.stem, f, self.group.weight
             generators = [
@@ -465,6 +466,7 @@ class Search:
             for size in range(1, len(generators) + 1):
                 for c in itertools.combinations(generators, size):
                     x = frozenset(c)
+                    fresh(self.sphere.out)
                     form = self.inclusion(degree, x)
                     if (
                         form is None
@@ -474,9 +476,7 @@ class Search:
                         continue
                     images = self.images((f, form))
                     if all(any(b) for b in images) and self.hidden(degree, x):
-                        found = self.detecting(degree, images)
-                        out.append((degree, x, found))
-        return out
+                        yield degree, x, self.detecting(degree, images)
 
     def top(self) -> list[Row]:
         out = []
@@ -566,6 +566,7 @@ class Homotopy:
         self.groups = read_groups(groups, self.boundaries)
         self.sphere = Sphere()
         self.tally: Counter[str] = Counter()
+        self.read: dict[Elt, Ids] = {}  # what a conclusion rests on
 
     def unknown(self, degree: Degree, x: Element) -> list[Elt]:
         """The summands of x that are not known to be permanent cycles."""
@@ -582,6 +583,7 @@ class Homotopy:
         """Open classes that are not permanent cycles, and open classes that are, with the reason."""
         self.sphere.learn(out, mortal)
         self.tally.clear()
+        self.read = {}
         dead: dict[Elt, str] = {}
         cycles: dict[Elt, str] = {}
         for s in searches(self.groups, self.maps, self.boundaries, self.sphere):
@@ -592,16 +594,20 @@ class Homotopy:
                 ] += 1
                 if not found:
                     if not left:
-                        raise ArithmeticError(
-                            f"{s.factor} on {self.sphere.name(degree, x)}: nothing detects the product"
-                        )
+                        text = f"{s.factor} on {self.sphere.name(degree, x)}: nothing detects the product"
+                        if not isinstance(out, Ledger):
+                            raise ArithmeticError(text)
+                        g, j = min(x)
+                        out.dispute(((degree[0], degree[1], g), j), text)
                     if len(left) == 1:
+                        self.read[left[0]] = reads(out)
                         dead[left[0]] = (
                             f"{s.factor} times it would not be zero in the cofibre, and no class can detect that product"
                         )
                 elif not left and len(found) == 1:
                     rest = self.unknown(*found[0])
                     if len(rest) == 1:
+                        self.read[rest[0]] = reads(out)
                         cycles[rest[0]] = (
                             f"it detects {s.factor} times {self.sphere.name(degree, x)}"
                         )

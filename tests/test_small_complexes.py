@@ -33,3 +33,25 @@ def test_eta_is_not_nilpotent_over_c_and_h1_dies_in_its_cofibre(
 ) -> None:
     m = sc.Multiplication(ext, 1)
     assert [sc.dimension(m, (f, f, f)) for f in range(1, 9)] == [0] * 8
+
+
+@pytest.mark.parametrize("name", list(sc.COMPLEXES))
+def test_the_weights_listed_are_all_that_matter(name: str) -> None:
+    """Torsion of higher order, and torsion in the target of h, reach below the weights of the generators."""
+    ext = ct.read_ext(ct.TABLE, 50, 10**6)
+    m = sc.Multiplication(ext, sc.COMPLEXES[name][0])
+    for n in range(47):
+        for f in range(1, 26):
+            listed = sc.weights(m, (n, f))
+            if not listed:
+                continue
+            lowest = sc.dimension(m, (n, f, listed[0]))
+            for k in range(1, 30):
+                assert sc.dimension(m, (n, f, listed[0] - k)) == lowest
+                assert sc.dimension(m, (n, f, listed[-1] + k)) == 0
+
+
+def test_a_class_on_torsion_of_higher_order() -> None:
+    m = sc.Multiplication(ct.read_ext(ct.TABLE, 48, 10**6), 0)
+    assert 24 in sc.weights(m, (46, 12))
+    assert sc.dimension(m, (46, 12, 24)) == 1

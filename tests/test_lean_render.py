@@ -690,6 +690,8 @@ def test_affine_reproduces_the_map(map_kind: str, fk: str) -> None:
         (map_kind, fk) in SINGLE_GROUPS
         or map_kind == "stable_j_homomorphism"
         or (map_kind in ("complex_betti", "c2_betti") and fk == "motivic_sp")
+        # and the fixed points of Sp(n) have no map to SU(n) in degree 1
+        or (map_kind, fk) == ("fixed_points", "c2_sp")
     ):
         with pytest.raises(LT.Unexpressible):
             LM.affine(map_kind, fk, tk)

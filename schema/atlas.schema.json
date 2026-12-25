@@ -3244,7 +3244,7 @@
     "form_table": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Real forms of simple groups with their maximal compact subgroups, transcribed from one source (SPEC §13.58). Adds no value to a cell; the page /real-forms/ reads the homotopy groups off the compact atlases.",
+      "description": "Real forms of simple groups with their maximal compact subgroups, transcribed from one source (SPEC §13.59). Adds no value to a cell; the page /real-forms/ reads the homotopy groups off the compact atlases.",
       "required": [
         "id",
         "title",

@@ -1,4 +1,4 @@
-// The homotopy groups of a product of compact groups, for /real-forms/ (SPEC §13.58). A group is given as the bundle's `fg`:
+// The homotopy groups of a product of compact groups, for /real-forms/ (SPEC §13.59). A group is given as the bundle's `fg`:
 // [rank, orders of the cyclic summands, primes p of the summands ℤ_p]. Pure; web/site/pages/real-forms.mjs draws the page.
 import { primePowers } from "./groups.mjs";
 

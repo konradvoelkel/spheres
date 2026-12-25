@@ -3060,7 +3060,7 @@ truth prevents divergence and mistakes."
   `two_primary_outside_j_21_to_28` does so for the later stems.
 - **One copy.** The drawer of a cell and the page of Toda's table take their line of generators from the element tables; the notes on the cells that repeated them are gone.
 
-### 13.53 The unstable groups: generators at 2 in stems 1 to 19 (Konrad, 2026-12-23; implemented the same day)
+### 13.53 The unstable groups: generators at 2 in stems 1 to 31 (Konrad, 2026-12-23; stems 20 to 31 on 2026-12-25)
 
 - **Data.** The element tables `unstable_elements_stems_1_to_7`, `unstable_elements_stems_8_to_13` and `unstable_elements_stems_14_to_19` (base `two_primary`): Toda's generators on $S^2$ to the first stable sphere $S^{k+2}$, from his Chapters V to VII, X and XII. Two fields are new.
   `suspends_to` is the suspension: an element, an integer times one, a sum of these, or `0` (**E100**, **E101** if it does not lie one sphere up). An element that is itself a sum has its name in parentheses. `hopf_invariant` is what the source states, up to sign.
@@ -3072,8 +3072,10 @@ truth prevents divergence and mistakes."
   "Generators", marked "at the prime 2".
 - **One value of our own.** $E(\eta_2\varepsilon')=0$: Toda leaves it open up to $\eta_3^2\mu_5$, and the note of the element has our argument.
 - **Later sources.** Where Toda leaves a relation or the single summands open, the table follows Mimura and Toda (1963) for $\kappa_7$ and Yang, Hirato, Lee, Miyauchi, Mukai and Ohara (2026, Table A.2.1 and B.1.9) for the rest.
+  Stem 20 is after Mimura and Toda (1963), the stems 21 and 22 after Mimura (1965): `unstable_elements_stems_20_to_22`. The stems 23 and 24 are after Mimura, Mori and Oda (1975), with relations of Oda (1979): `unstable_elements_stems_23_to_24`; from stem 25 on they are after Oda (1979), compared with Yang et al. (2026): `unstable_elements_stems_25_and_26`, `unstable_elements_stems_27_and_28`, `unstable_elements_stems_29_and_30`, `unstable_elements_stem_31` (with the two groups he left open after Inoue and Mukai (2012)).
+  There several suspensions are known only up to other elements; the note of the element says up to which.
   $\eta^{*\prime}$ and $\eta^*_{16}$ are chosen in their brackets so that no summand $\sigma\mu$ appears in their suspensions; the notes of the elements say so.
-- **Not there.** Odd primes; stems from 20 on; a Hopf invariant that Toda does not state is left empty, not computed.
+- **Not there.** Odd primes; stems from 32 on; a Hopf invariant that the source does not state is left empty, not computed.
 
 ### 13.54 The split groups as motivic spaces (Konrad, 2026-12-24)
 
@@ -3104,20 +3106,28 @@ Konrad, 2026-12-24: with seven atlases of groups (eight since §13.56) the one m
 - **Small $n$ has no values of its own**: $\operatorname{Spin}_3=\operatorname{SL}_2$, $\operatorname{Spin}_5=\operatorname{Sp}_4$ and $\operatorname{Spin}_6=\operatorname{SL}_4$ take theirs along map rules of the kind `inclusion`; $\operatorname{Spin}_4$ and $\operatorname{Spin}_8$ have
   direct-sum rules.
 - **The stable range is ours in one step.** The source states it for $\operatorname{SO}(n)$; the covering carries it over from degree $2$ on, and the contractions are applied to it (§13.43).
+- **The first unstable sheaf** (2026-12-25), for odd $n=2m-1\geq9$ only: an extension of $\GWsh^0_{m-1}$ by a cokernel $\mathbf{D}_m$ whose defining map the source does not compute. $\mathbf{D}$ is our name.
 - **Maps.** `complex_betti` to `classical_so` (through the covering), `evaluation` $\operatorname{Spin}_n\to Q_{n-1}$ for $n\geq4$, `stabilization`, `inclusion` of $G_2$ in $\operatorname{Spin}_7$. In Lean the group is `MotSpin` (2026-12-25): the even units $u$ of the Clifford algebra of the split form that preserve the vectors and have $u\bar u=1$, for every ring; that this is the simply connected group scheme is not proved there.
 
 ### 13.57 The groups with an involution (Konrad, 2026-12-24: "Split Spin groups first, then the C₂ groups")
 
 - **Four atlases on the $C_2$ floor**, `c2_su`, `c2_spin`, `c2_sp`, `c2_exceptional`: $\pi^{C_2}_{i+b\sigma}(G)$ for the compact group $G$ with the involution of the split form, which is complex conjugation on the complex points. $n$ counts as for the compact groups. Other
   real forms are other involutions on the same group; they have no atlas (`research/motivic-groups.md` §9).
-- **Weight 0 is the homotopy of the fixed points**, a maximal compact subgroup $K$ of the real points. For $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ this is a map rule of the kind `fixed_points`; where $K$ is a product or another group, a direct-sum rule. For
+- **Weight 0 is the homotopy of the fixed points**, a maximal compact subgroup $K$ of the real points. For $\operatorname{SU}(n)$, and for $\operatorname{Sp}(n)$ from degree $2$ on, this is a map rule of the kind `fixed_points` (the fixed points of $\operatorname{Sp}(n)$ are $\operatorname{U}(n)$, so in degree $1$ the map to $\operatorname{SU}(n)$ does not exist); where $K$ is a product or another group, a direct-sum rule. For
   this a direct-sum rule may have one summand, and over $C_2$ the summands from classical atlases are read over their own base (`Atlas.direct_sum`).
 - **Weight $b\geq1$.** The stable range of $\operatorname{SU}(n)$ is $\pi_{i-b+1}(\mathrm{KO})$, from Atiyah's K-theory with Reality. For the other groups there are only the degrees $0$ and $1$ in small weights and what the exceptional isomorphisms give.
 - **Our own steps** (§13.43): no source was found that states these groups. The entries name what was read and what we conclude.
 - **Maps.** `c2_betti` from the split groups, `underlying` to the compact ones, `fixed_points`, `evaluation` to `c2_unstable`, `stabilization`, and `inclusion` for the exceptional isomorphisms.
 - **Lean** (2026-12-25). $\operatorname{SU}(n)$ with complex conjugation and $\operatorname{Sp}(n)$ with conjugation by $i$ are $C_2$-spaces (`C2SUPi`, `C2SpPi`), and their values are stated; $\operatorname{Spin}(n)$, the exceptional groups and the maps are not. A cell with $a=b$ is only a pointed set there (`research/lean-weaker-statements.md`).
 
-### 13.58 The real forms of the groups (Konrad, 2026-12-25: "Yes, build the table of real forms")
+### 13.58 The printed tables over ℝ (2026-12-25)
+
+- **What.** Differentials and hidden extensions as Belmont and Isaksen print them (arXiv 2001.03606v1, Tables 4, 5, 7, 8 and 12 to 17), on `/ext/motivic-r/`: the ρ-Bockstein spectral sequence from Ext over ℂ to Ext over ℝ, then the
+  Adams spectral sequence. File: `data/ext/motivic-r-belmont-isaksen.json`, typed by hand; classes in TeX, with the paper's names.
+- **What not.** No Ext over ℝ and no $E_\infty$ page: the paper has them only as charts, and the atlas does not read charts. No value of the atlas rests on the tables.
+- **Check.** `tests/test_motivic_r_tables.py` computes the degree of every monomial and compares it with the printed place, and the target with what the differential or extension asks for. It found one misprint (`belmont_isaksen_table_7_tau_power`).
+
+### 13.59 The real forms of the groups (Konrad, 2026-12-25: "Yes, build the table of real forms")
 
 - **A page, not an atlas**: `/real-forms/`. A real form is homeomorphic to $K\times\mathbb{R}^d$, $K$ a maximal compact subgroup, so there is no new homotopy: the page reads the groups of $K$ off the atlases of the compact groups when the site is
   built. It lists the 17 real forms of $G_2$ to $E_8$ with their groups to degree 23, the seven classical families with a formula, and the forms of $\operatorname{SO}(8)$ as an example.
