@@ -26,6 +26,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - **Generators at the prime 3** of the unstable groups in the stems 1 to 19, after Toda (1962, Chapter XIII): 131 elements, with their suspensions. The names of the unstable sources are matched with our stable generators to stem 28.
 - **$\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ beyond the stable range, for every $n$:** $\pi_{2n+4}$ to $\pi_{2n+6}$ of $\operatorname{SU}(n)$ and $\pi_{4n+3}$ to $\pi_{4n+8}$ of $\operatorname{Sp}(n)$, after Mimura's survey (1995), 19 rules
   (`SPEC.md` §13.34).
+- [Techniques](https://spheres.konradvoelkel.com/techniques/): every one of the 33 pages has a worked example now.
 - The map of all atlases is redrawn as an overview, with the atlases of groups in three boxes, split, compact and with an involution; `/maps/` has a second picture with a floor for each theory (`SPEC.md` §13.55).
 
 ## 2026-12-23 — v0.10.0: three stems beyond 90, generators, our own Ext tables

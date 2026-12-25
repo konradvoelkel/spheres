@@ -46,8 +46,6 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 - [ ] Raw `$...$` in the remark after a value with several summands ("contains … — the element $v_2^{32j}\bar\kappa$ …") on about 40 pages of families.
 - [ ] Technique pages Google shows for broad searches: a classical section on Hopf fibrations (link the essay `/notes/hopf-fibrations/`), the classical Hurewicz theorem, an
   overview of the spectral sequences; links between techniques.
-- [ ] Techniques without a worked example (13 of 33): $\mathbb{A}^1$-connectivity, Hurewicz and coverings, symplectic sequences, $\mathbb{P}^1$-Freudenthal, the motivic
-  EHP and J, strictly invariant sheaves, equivariant Freudenthal, bo-resolution, the Adams conjecture, chromatic, Goodwillie. Each needs a source read at a locator.
 - [ ] Toda's tables of odd-primary stems (`toda_1966_*`, `toda_1968_*`) carry no technique: the method rests on Part I of the series, not read.
   Mimura 1965 is labelled from Oda's description of it (1979, p. 49), not from the paper.
 - [ ] Competing pages named by their source and linking each other: Hatcher p. 339 and Toda 1962; the two Mimura–Toda pages on the 20-stem; Mimura and
@@ -290,8 +288,6 @@ Lean and AI provers:
 - [ ] Open problems with two stated alternatives (stems 70, 71, 82–87) as Lean statements.
 
 Mathematics (to read before entering):
-- [ ] `/maps/`: citations for ℙ¹-stabilization, stable complex and real realization, unstable fixed points and the
-  underlying map (Morel–Voevodsky 1999, Voevodsky ICM 1998, Bachmann 2018, …), read at their locators.
 - [ ] `c2_stable_pi_15_8`: a locator for the Bott class of $8+8\sigma$ in $C_2$-equivariant KO-theory and $\psi^3$ on it, and a
   second reading of the charts and of the order $8$ of the corrected $\rho\eta_4$.
 

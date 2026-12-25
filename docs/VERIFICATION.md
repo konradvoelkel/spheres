@@ -5279,3 +5279,10 @@ All on page images of the journal versions.
 - **Iriye 1982, Table 2** (p. 743, on the rendered page): the groups $\lambda^S_{p,q}$. By Araki–Iriye, Proposition 4.8, $\pi^S_{p,q}\cong\lambda^S_{p,q}\oplus\pi^s_q$ for $p<q$ or $q<-1$. All 86 cells of our tables for $\pi^{C_2}_{s,w}$ in that range with $0\leq s\leq13$ agree
   (`tests/test_iriye_lambda.py`). For $-1\leq q\leq p$ only the orders were compared, where both groups are finite (51 cells): they are compatible with the exact sequence.
 
+## Log, 2026-12-25 (Claude, worked examples for the last 13 techniques)
+
+- **Read again at the places cited in the examples:** Morel (ms pp. 9, 13, 17, 195), Asok–Fasel 1204.0770v5 (pp. 6, 7, 10) and 1209.5631v4 (pp. 22–24), Asok–Bachmann–Hopkins v3 (pp. 3, 67, 70), Asok–Wickelgren–Williams v2 (Theorem 2 and p. 40),
+  Röndigs–Spitzweck–Østvær v2 (p. 2), Mahowald 1981 (pp. 365–366, on the rendered pages), Miller–Ravenel–Wilson (pp. 477–478), Arone–Mahowald (p. 747 and Theorem 4.1 again on p. 778), Quillen (p. 68), Hatcher (p. 385; vector bundles, p. 64). May (ms p. 95, on
+  the rendered page). Tom Dieck, cited for the groups of the equivariant example, is as recorded in the summary; those pages were not opened again.
+- **Our own steps** are named in the note of each example: mostly the comparison with the classical groups, and the dimension functions for $C_2$.
+- The locators of the maps: every map of the atlas has a citation read at its place; the task was done and is gone from `TODO.md`.

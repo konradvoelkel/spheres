@@ -430,6 +430,18 @@ vocabularies:
           by: claude
           date: '2026-12-04'
           note: Written by Claude from the cited passages, read 2026-12-04 in Morel's manuscript (A1TopologyLNM.pdf).
+      example:
+        text: >-
+          Take $\mathbb{A}^3\smallsetminus0=S^{5,3}$, which is $S^2\wedge\mathbb{G}_m^{\wedge3}$. As a simplicial presheaf it is a double suspension, so it is simplicially 1-connected, and the theorem gives $\pi_0=\pi_1=0$ for the $\mathbb{A}^1$-homotopy sheaves. The bound is sharp: $\pi_2=\KMW_3$. Compare the points: over $\mathbb{R}$ they are $\mathbb{R}^3\smallsetminus0\simeq S^2$, with first group in degree 2, but over $\mathbb{C}$ they are $S^5$, with first group in degree 5. In $S^{p,q}$ only the $p-q$ simplicial circles count for the connectivity.
+        citations:
+          - {ref: Morel2012, locator: 'ms Introduction, Theorem 18 (p. 13)'}
+          - {ref: Morel2012, locator: 'ms Theorem 5.39 and Remark 5.41 (p. 195)'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25.
     - id: a1_hurewicz
       label: A¹-Hurewicz theorem
       category: foundations
@@ -447,6 +459,17 @@ vocabularies:
           by: claude
           date: '2026-12-04'
           note: Written by Claude from the cited passages, read 2026-12-04 in Morel's manuscript (A1TopologyLNM.pdf).
+      example:
+        text: >-
+          The sphere $S^{4,2}=S^2\wedge\mathbb{G}_m^{\wedge2}$ is 1-connected, so its $\pi_2$ is its first homology sheaf, the free strictly $\mathbb{A}^1$-invariant sheaf on $\mathbb{G}_m^{\wedge2}$. By Morel this is $\KMW_2$. For $S^{2,0}=S^2$ the same argument gives $\mathbb{Z}$, and for $S^{3,1}$ it gives $\KMW_1$. Contracting $\KMW_2$ twice gives $\KMW_0=\mathrm{GW}$: so $\pi_{4,2}(S^{4,2})(k)=\mathrm{GW}(k)$, where topology has the degree in $\mathbb{Z}$. For $S^{3,2}=\mathbb{A}^2\smallsetminus0$ the case $n=1$ needs care, since $\pi_1$ need not be abelian; here it is, and equals $\KMW_2$.
+        citations:
+          - {ref: Morel2012, locator: 'ms Theorem 5.39, Remarks 5.40 and 5.41 (p. 195)'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25.
     - id: contractions
       label: Contractions and 𝔾ₘ-loops
       category: foundations
@@ -518,6 +541,18 @@ vocabularies:
           by: claude
           date: '2026-12-04'
           note: Written by Claude from the cited passages, read 2026-12-04 in Morel's manuscript (A1TopologyLNM.pdf).
+      example:
+        text: >-
+          The projection $\mathbb{A}^3\smallsetminus0\to\mathbb{P}^2$ is a $\mathbb{G}_m$-torsor with 1-connected total space. So it is the universal covering, $\pi_1(\mathbb{P}^2)=\mathbb{G}_m$, and for $i\geq2$ the sheaves $\pi_i(\mathbb{P}^2)$ and $\pi_i(\mathbb{A}^3\smallsetminus0)$ agree: $\pi_2(\mathbb{P}^2)=\KMW_3$. On real points this is the double covering $S^2\to\mathbb{R}\mathrm{P}^2$ up to homotopy. For $\mathbb{P}^1$ the total space $\mathbb{A}^2\smallsetminus0$ is not simply connected, its $\pi_1$ is $\KMW_2$; then $\pi_1(\mathbb{P}^1)$ is an extension of $\mathbb{G}_m$ by $\KMW_2$, and it is not abelian.
+        citations:
+          - {ref: Morel2012, locator: 'ms Introduction, Theorem 27 (p. 17); p. 9 (π_1 of P¹ is not abelian)'}
+          - {ref: Morel2012, locator: 'ms Theorem 5.39 (p. 195)'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25. The remark on real points is the atlas’s.
     - id: hopf_fiber_sequences
       label: Hopf fibrations
       category: geometric
@@ -569,6 +604,19 @@ vocabularies:
           by: claude
           date: '2026-12-04'
           note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 1204.0770v5.
+      example:
+        text: >-
+          Over a perfect field of characteristic $\neq2$ take $\mathrm{Sp}_2\to\mathrm{Sp}_4\to\mathbb{A}^4\smallsetminus0$, with $\mathrm{Sp}_2=\mathrm{SL}_2\simeq\mathbb{A}^2\smallsetminus0$. The base is 2-connected with $\pi_3=\KMW_4$, so $\KMW_4\to\pi_2(\mathrm{SL}_2)\to\pi_2(\mathrm{Sp}_4)\to0$ is exact, and $\pi_2(\mathrm{Sp}_4)=\mathrm{K}^{\mathrm{Sp}}_3$ is stable. The left image $\mathbf{T}'_4$ is, up to a quotient of $\mathbf{I}^5$, a quotient of $\KM_4/12$. Topology shows the 12: from $\operatorname{Sp}(1)\to\operatorname{Sp}(2)\to S^7$ and $\pi_6(\operatorname{Sp}(2))=0$, the group $\mathbb{Z}=\pi_7(S^7)$ maps onto $\pi_6(S^3)=\mathbb{Z}/12$.
+        citations:
+          - {ref: AsokFasel2014Duke, locator: 'Proposition 2.2, Theorem 2.3, Corollary 2.4 (v5, p. 6); Theorem 2.6 (p. 7)'}
+          - {ref: AsokFasel2014Duke, locator: 'Theorem 3.3 (v5, p. 10), with n = 1'}
+          - {ref: MimuraHandbook1995, locator: '§3.2, the table (p. 970): π_6 of Sp(1) and Sp(2)'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25. The comparison with topology is the atlas’s.
     - id: hermitian_k_theory
       label: Hermitian K-theory and Bott periodicity
       category: comparison
@@ -642,6 +690,18 @@ vocabularies:
           by: claude
           date: '2026-12-04'
           note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 2306.04631v3.
+      example:
+        text: >-
+          In characteristic 0 take $S^{7,4}=\mathbb{A}^4\smallsetminus0$, so $p=7$, $q=4$ and $a=\min(13,14)=13$. The fiber of the map to the stable object is weakly $S^{13,8}$-cellular, hence 4-connected, since $13-8=5$. So $\pi_i(S^{7,4})$ is already stable for $i\leq4$. With the stable result of Röndigs, Spitzweck and Østvær this gives $0\to\KM_{6-j}/24\to\pi_{4+j,j}(S^{7,4})\to\mathbf{GW}^{4-j}_{5-j}$. The 24 is that of the classical $\pi_{10}(S^7)=\mathbb{Z}/24$, which is stable as well.
+        citations:
+          - {ref: AsokBachmannHopkins2023, locator: 'Theorem 1 (v3, p. 3) and Theorem 6.3.3 (p. 67)'}
+          - {ref: AsokBachmannHopkins2023, locator: 'Theorem 7.2.1 (v3, p. 70), with d = 4'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25. The connectivity of the fiber is the atlas’s reading of the theorem.
     - id: motivic_ehp
       label: Simplicial EHP sequence
       category: comparison
@@ -675,6 +735,17 @@ vocabularies:
             JSTOR scan (pp. 170, 183) by claude-opus-5-5, 2026-12-04, for the classical James construction only. The sentence on
             HP from AWW Theorems 4.4.1 and 2, read on the page images of arXiv 1507.05152v2 (pp. 3, 38–39) by claude-opus,
             2026-12-06; its specialization p = 2 matching ABH's d^1 is the atlas's.
+      example:
+        text: >-
+          Over $\mathbb{R}$ an element of $\mathrm{GW}$ has a rank, seen on complex points, and a signature, seen on real points. For $S^{3,1}$ we have $p=2$, $q=1$, and $\mathrm{HP}=1-\epsilon=1+\langle-1\rangle=h$ has rank 2 and signature 0. These are the two classical answers at once: the complex points are $S^3$, and $[\iota_4,\iota_4]$ has Hopf invariant $\pm2$; the real points are $S^2$, and $[\iota_3,\iota_3]$ has Hopf invariant 0. In general the rank is $1-(-1)^{p+q}$, as for $S^{p+q}$, and the signature $1-(-1)^p$, as for $S^p$.
+        citations:
+          - {ref: AsokWickelgrenWilliams2017, locator: 'Theorem 4.4.1 and the text after it (v2, pp. 38–40)'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25. The evaluation for S^{3,1} is the one the paper gives for p even and q odd.
     - id: slice_spectral_sequence
       label: Slices and stable stems
       category: spectral_sequence
@@ -720,6 +791,19 @@ vocabularies:
           by: claude
           date: '2026-12-04'
           note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 1209.5631v4; arXiv 1604.00365v2.
+      example:
+        text: >-
+          Apply complex realization to $12\nu=\eta^2\eta_{\mathrm{top}}$. Both $\eta$ and $\eta_{\mathrm{top}}$ go to the classical $\eta\in\pi_1^s$, and $\nu$ goes to the classical $\nu$, so one gets $12\nu=\eta^3$, the element of order 2 in $\pi_3^s=\mathbb{Z}/24$. Unstably, over $\mathbb{C}$, Asok and Fasel find $\pi_{8,5}(\mathbb{A}^3\smallsetminus0)=\mathbb{Z}/24$, generated by a connecting map $\delta$; realization sends it to a generator of $\pi_8(S^5)$, a unit times the suspension of the Hopf map $S^7\to S^4$. So the 24 of the image of J is present before any stabilization to the motivic sphere spectrum.
+        citations:
+          - {ref: RondigsSpitzweckOstvaer2019, locator: '§1.2 (v2, p. 2)'}
+          - {ref: AsokFasel2015JAMS, locator: '§5 (v4, pp. 22–24)'}
+          - {ref: Hatcher2002, locator: '§4.2 (p. 385): η³ = 12ν'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25. That realization turns the relation into the classical one is the atlas’s remark.
     - id: complex_realization
       label: Complex realization
       category: realization
@@ -796,6 +880,18 @@ vocabularies:
           by: claude
           date: '2026-12-04'
           note: Written by Claude from the cited remark, read 2026-12-04 in Morel's manuscript. The last sentence describes the atlas's use.
+      example:
+        text: >-
+          The sphere $S^{2,2}=\mathbb{G}_m^{\wedge2}$ has no simplicial circle. It is a sheaf of sets, and $\mathbb{A}^1$-invariant, so it is its own localization: all $\pi_i$ with $i\geq1$ vanish. Yet its complex points are $S^2$, with $\pi_3=\mathbb{Z}$, and after one suspension $S^{3,2}=\mathbb{A}^2\smallsetminus0$ has $\pi_1=\KMW_2$. So the spheres $S^{q,q}$ are far from the stable range, and their rows in the atlas are $0$ in positive simplicial degree.
+        citations:
+          - {ref: Morel2012, locator: 'ms Introduction, Remark 8 (p. 9)'}
+          - {ref: Morel2012, locator: 'ms Remark 5.41 (p. 195): a smash power of G_m is A¹-invariant'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25. The comparison with the complex points is the atlas’s.
     - id: affine_grassmannians
       label: Affine Grassmannians and exotic periodicity
       category: geometric
@@ -874,6 +970,18 @@ vocabularies:
           by: claude-opus-5-5
           date: '2026-12-04'
           note: Written by Claude from the cited passages, read 2026-12-04 in May's manuscript and tom Dieck's book (rendered pages), arXiv 2408.15891v1 and 2002.04880v1. May and tom Dieck state the theorem first-hand (May says it is due first to Hauschild); Yavuz and Szymik quote it.
+      example:
+        text: >-
+          Let $G=C_2$ and suspend by $V=\sigma$; then $V^{C_2}=0$, and the conditions are $\nu(e)\leq2c^e(Y)+1$ and $\nu(C_2)\leq c^e(Y)$. For $X=Y=S^n$ the second allows only $\nu(C_2)=n-1<\dim X^{C_2}=n$: no statement, and in fact $\mathbb{Z}$ becomes $\mathbb{Z}^2$. For $X=Y=S^{n+\sigma}$, $n\geq1$, it allows $\nu(C_2)=n$: the suspension is onto. For $S^{n+2\sigma}$ it allows $n+1$: an isomorphism, and so from there on. The new $\mathbb{Z}$ records the degree on the fixed points: a map of $S^n$, with trivial action, cannot choose it separately.
+        citations:
+          - {ref: May1996, locator: 'Theorem IX.1.4 (ms p. 95)'}
+          - {ref: tomDieck1987, locator: 'II (2.6), (2.8)–(2.10) (pp. 107–108)'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, May read 2026-12-25, tom Dieck earlier. The dimension functions were worked out by the atlas; the groups agree with tom Dieck’s.
     - id: motivic_adams_spectral_sequence
       label: Motivic Adams spectral sequence
       category: spectral_sequence
@@ -1080,6 +1188,18 @@ vocabularies:
             Written by Claude from the cited passages, read 2026-12-04 on the page images of the journal version. The slope
             $1/5$ rewrites Theorem 1.1(c), $E_\infty^{s,t}=0$ for $6s>t+12$, in the coordinates (stem $t-s$, filtration $s$);
             that rewriting is the atlas's.
+      example:
+        text: >-
+          Read the 2-primary stable stems 7, 8 and 9 off the theorem. Stem 7: $4k=8$, so $\rho=4$ and filtration 1 gives $\mathbb{Z}/16$, all of the 2-part of $\pi_7^s=\mathbb{Z}/240$. Stem 8: filtration 1 gives one $\mathbb{Z}/2$; the group is $(\mathbb{Z}/2)^2$, so one more class lies in higher filtration. Stem 9: filtrations 0 and 1 give a $\mathbb{Z}/2$ each; the group is $(\mathbb{Z}/2)^3$, so again one class is left. These two leftover classes are not $v_1$-periodic.
+        citations:
+          - {ref: Mahowald1981bo, locator: 'Theorem 1.1 (pp. 365–366)'}
+          - {ref: Toda1962, locator: 'Ch. XIV, table of G_k with generators, p. 189'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25. The comparison with Toda’s table is the atlas’s.
     - id: ehp_spectral_sequence
       label: EHP sequence (classical)
       category: spectral_sequence
@@ -1183,6 +1303,19 @@ vocabularies:
             Written by Claude from the cited passages, read 2026-12-04 (Quillen on the page images of pp. 67–68 and in the text of p. 69; Ravenel on
             the page image of p. 409). Adams's papers J(X) I–IV, where the consequences for the stems are drawn, were not read
             for this technique.
+      example:
+        text: >-
+          Let $x$ generate $\widetilde{KO}(S^4)=\mathbb{Z}$. On $S^4$ the operation $\psi^k$ is multiplication by $k^2$, so the theorem says $k^n(k^2-1)J(x)=0$ for some $n$. With $k=2$ the order of $J(x)$ divides $2^n\cdot3$, with $k=3$ it divides $3^m\cdot8$; together it divides 24. This is the best possible bound: $J(x)$ corresponds to an element of $\pi_3^s=\mathbb{Z}/24$, and the image of J is the whole group. The same computation on $S^8$, with $k^4-1$, gives 240.
+        citations:
+          - {ref: Quillen1971, locator: 'Theorem 1.1 (p. 68)'}
+          - {ref: HatcherVBKT, locator: 'Proposition 2.21 (p. 64): ψ^k on the K-theory of S^(2n) is multiplication by k^n'}
+          - {ref: HatcherVBKT, locator: 'Chapter 4, introduction (p. 107): the order of the image of J'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25. Hatcher states ψ^k for complex K-theory; complexification is injective on S^4 and S^8. The arithmetic is the atlas’s.
     - id: milnor_moore
       label: Rational homotopy of H-spaces (Milnor–Moore)
       category: foundations
@@ -1248,6 +1381,18 @@ vocabularies:
           by: claude-opus-5-5
           date: '2026-12-05'
           note: Written by Claude from the cited passages, read 2026-12-05 on the page images of Konrad's JSTOR scan.
+      example:
+        text: >-
+          Take $p=3$. First order: $H^1(BP_*)$ is generated by $\alpha_{s3^n/n+1}$ of order $3^{n+1}$, in stem $4s3^n-1$, for $s$ prime to 3. So the stems 3 and 7 get $\mathbb{Z}/3$ and stem 11 gets $\mathbb{Z}/9$, the 3-primary image of J. Second order: the first class of $H^2(BP_*)$ is $\beta_1$, of internal degree $2(p^2-1)-2(p-1)=12$, hence in stem 10. It gives the $\mathbb{Z}/3$ in $\pi_{10}^s=\mathbb{Z}/6$, the first 3-torsion that J does not explain.
+        citations:
+          - {ref: MillerRavenelWilson1977, locator: 'Theorem 2.2 and Remark 2.3 (p. 477)'}
+          - {ref: MillerRavenelWilson1977, locator: 'Theorem 2.6 (p. 478)'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25. The stems and the comparison with the 3-primary groups are the atlas’s.
     - id: goodwillie_tower
       label: Goodwillie tower of the identity
       category: foundations
@@ -1277,6 +1422,18 @@ vocabularies:
             Written by Claude from the cited passages, read 2026-12-07 on the page images of the journal version (Konrad's
             copy, sha256 e8ce1b87b60a), pp. 744–747 and 778. Serre's and Mahowald–Thompson's theorems are as Arone and
             Mahowald state them, not read in the originals.
+      example:
+        text: >-
+          Start with $S^3$. The first stage is $\Omega^\infty\Sigma^\infty S^3$, and every further layer has only torsion. So $\pi_*(S^3)\otimes\mathbb{Q}$ is that of the stable sphere, one $\mathbb{Q}$ in degree 3. For $S^2$ the tower is twice as long, and the layer $D_2$ counts rationally too: the stable part gives $\mathbb{Q}$ in degree 2, $D_2$ a second one in degree 3, where $\pi_3(S^2)=\mathbb{Z}$ is generated by the Hopf map. At $p=2$ two stages, $D_1$ and $D_2$, already see all $v_1$-periodic homotopy of $S^3$.
+        citations:
+          - {ref: AroneMahowald1999, locator: 'Theorem 0.1 and Theorem 4.1 (p. 747)'}
+          - {ref: AroneMahowald1999, locator: 'Introduction (pp. 744–745): Serre’s theorem for v₀, Mahowald–Thompson for v₁'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-25'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-25. The remark on S² is the atlas’s conclusion from the statement for even spheres and Serre’s theorem.
   maps:
     - id: complex_unstable
       label: Complex realization
