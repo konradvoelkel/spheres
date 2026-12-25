@@ -8,7 +8,7 @@ defaultTargets = ["AtlasOfSpheres"]
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-rev = "main-2026-12-20"
+rev = "main-2026-12-24"
 
 [[lean_lib]]
 name = "AtlasOfSpheres"

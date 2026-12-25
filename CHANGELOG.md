@@ -5,6 +5,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- **Lean: TauCeti `main-2026-12-24`**, mathlib `3b556f8`, Lean `v4.38.0-rc2` (before: `main-2026-12-20`, `59eeb89`, `v4.38.0-rc1`). One file of ours changed: an import added, a lemma dropped for TauCeti's of the same name; no
+  statement changed, all 162 proofs stand. mathlib's docstrings are in Verso from here on, so our own conversion can start (`research/interim-plan.md`). TauCeti now has the dual Steenrod algebra too, as a Hopf algebra
+  (`research/lean-upstream.md`, "Since the pin of 2026-12-24").
 - **First $C_2$-equivariant groups of $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ proved in Lean**: degree 0 in weights up to 2 and degree 1 in weights 0 and 1, from the fixed groups $\operatorname{SO}(n)$ and $\operatorname{U}(n)$.
 - Draft of a **history** of the homotopy groups of spheres, told through the works the atlas uses: `/notes/history/`, with a table of all of them by year at `/notes/history/works/`, made from the citations
   (`web/lib/works.mjs`, `research/history-lens.md`). Reworked the same day: explicit citations with a list of references (`[@Id, p. 3]` in an essay, `web/lib/essay-cite.mjs`; works outside the atlas in

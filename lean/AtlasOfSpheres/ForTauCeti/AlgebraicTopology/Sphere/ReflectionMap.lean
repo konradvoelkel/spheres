@@ -7,6 +7,7 @@ module
 
 public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute
 public import TauCeti.AlgebraicTopology.Singular.Sphere
+public import TauCeti.AlgebraicTopology.Sphere.HomotopyGroup
 public import TauCeti.AlgebraicTopology.Sphere.TangentCircle
 public import TauCeti.Topology.Homotopy.HomotopyGroup.TransAt
 
@@ -331,14 +332,6 @@ lemma sphereReflectionMap_of_inner_eq_zero {x : sphere (0 : V) 1} (hx : ⟪(x : 
     sphereReflectionMap hu x = ⟨u, mem_sphere_zero_iff_norm.2 hu⟩ :=
   Subtype.ext ((coe_sphereReflectionMap_eq_iff hu x).2 hx)
 
-/-- Halving the `i`-th coordinate undoes doubling it. -/
-lemma cubeLeftHalf_update {N : Type*} [DecidableEq N] (i : N) (t : I^N) {a : I}
-    (ha : (a : ℝ) = 2 * t i) : cubeLeftHalf i (Function.update t i a) = t := by
-  funext j
-  rcases eq_or_ne j i with rfl | hj
-  · exact Subtype.ext (by rw [coe_cubeLeftHalf_apply_self, Function.update_self, ha]; ring)
-  · rw [cubeLeftHalf_apply_of_ne hj, Function.update_of_ne hj]
-
 /-- Halving the `i`-th coordinate of the cube is injective. -/
 lemma cubeLeftHalf_injective {N : Type*} [DecidableEq N] (i : N) :
     Function.Injective (cubeLeftHalf (N := N) i) := fun y z h ↦ by
@@ -391,7 +384,8 @@ theorem exists_reflectionHalfGenLoop_eq (hsurj : ∀ q, q ≠ p₀ → ∃ y, c 
       linarith
     exact absurd hx (not_lt.2 (mul_nonpos_of_nonneg_of_nonpos (by positivity) hsin))
   refine ⟨Function.update t 0 ⟨2 * t 0, ⟨by linarith [(t 0).property.1], by linarith⟩⟩, ?_⟩
-  rw [reflectionHalfGenLoop_apply, cubeLeftHalf_update 0 t rfl]
+  rw [reflectionHalfGenLoop_apply, cubeLeftHalf_update (mul_div_cancel_left₀ _ two_ne_zero),
+    Function.update_eq_self]
 
 /-- **The collapsed upper half identifies only points of the boundary**, when $c$ covers the
 equator off $p_0$ and identifies only points of the boundary: the points over the equator are on
@@ -455,7 +449,8 @@ theorem map_sphereReflectionMap_tangentCircleGenLoop
   rcases le_or_gt (t 0 : ℝ) (1 / 2) with h | h
   · rw [GenLoop.transAt_apply_of_le 0 _ _ h
         (a := ⟨2 * t 0, ⟨by linarith [(t 0).property.1], by linarith⟩⟩) rfl,
-      GenLoop.map_apply, reflectionHalfGenLoop_apply, cubeLeftHalf_update 0 t rfl]
+      GenLoop.map_apply, reflectionHalfGenLoop_apply,
+      cubeLeftHalf_update (mul_div_cancel_left₀ _ two_ne_zero), Function.update_eq_self]
   · rw [GenLoop.transAt_apply_of_lt 0 _ _ h
         (a := ⟨2 * t 0 - 1, ⟨by linarith, by linarith [(t 0).property.2]⟩⟩) rfl,
       GenLoop.map_apply, GenLoop.map_apply, GenLoop.symmAt_apply, reflectionHalfGenLoop_apply]
