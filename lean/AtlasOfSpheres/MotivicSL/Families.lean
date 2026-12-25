@@ -81,4 +81,24 @@ theorem msl_unitary_z (n : ℤ) (h : n ≥ 3 ∧ n < 1000) (h1 : 0 ≤ n) (h2 : 
   sorry
 -- ATLAS-STUB-END: msl_unitary_z
 
+-- ATLAS-STUB-BEGIN: msl_first_unstable_odd_milnor  sha256:78493bbc688ced49
+/-- Atlas family `msl_first_unstable_odd_milnor`: Contractions of $\pi_{n-1}(\operatorname{SL}_n)$, $n$ odd, weights $n-1$ and $n$.
+Status proved; verification citation_checked; base perfect field k (requires: char_ne_2).
+Value: K^M_@{n+1-b}/@{factorial(n)} . K^Q_@{n-b}. See https://spheres.konradvoelkel.com/motivic-sl/f/msl_first_unstable_odd_milnor/ -/
+theorem msl_first_unstable_odd_milnor (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n b : ℤ) (h : n ≥ 3 ∧ n < 1000 ∧ n % 2 = 1 ∧ b ≥ n - 1 ∧ b ≤ n) (h1 : 0 ≤ n) (h2 : 0 ≤ (n - 1) + b) (h3 : 0 ≤ b) :
+    AbSheaf.IsExtension (AbSheaf.modN (KMSm k ((n + 1) - b)) (factorialZ n)) (UnstablePi k (MotSL k n.toNat) (Int.toNat ((n - 1) + b)) b.toNat) (KQSheaf k (n - b)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_first_unstable_odd_milnor
+
+-- ATLAS-STUB-BEGIN: msl_stable  sha256:c55c7567ce650061
+/-- Atlas family `msl_stable`: $\operatorname{SL}_n$ in the stable range: Quillen K-theory.
+Status proved; verification citation_checked; base perfect field k (requires: char_ne_2).
+Value: K^Q_@{i+1-b}. See https://spheres.konradvoelkel.com/motivic-sl/f/msl_stable/ -/
+theorem msl_stable (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n i b : ℤ) (h : i ≥ 2 ∧ i ≤ n - 2 ∧ b ≥ 0 ∧ b ≤ i - 2) (h1 : 0 ≤ n) (h2 : 0 ≤ i + b) (h3 : 0 ≤ b) :
+    AbSheaf.Iso (UnstablePi k (MotSL k n.toNat) (Int.toNat (i + b)) b.toNat) (KQSheaf k ((i + 1) - b)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_stable
+
 end AtlasOfSpheres.MotivicSL

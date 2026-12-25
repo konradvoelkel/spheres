@@ -649,7 +649,7 @@ def _unstable_pi(k: str, space: str, s: Indices, ctx: Ctx) -> tuple[str, bool]:
 
 
 def _split_group(name: str) -> Callable[[Indices, Indices, Ctx], Any]:
-    """π_{a,b} of SLₙ or of the symplectic group of matrices of size n (Interface/MotivicGroups.lean)."""
+    """π_{a,b} of SLₙ, of the symplectic group of matrices of size n or of Spinₙ (Interface/MotivicGroups.lean)."""
 
     def group(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
         k = need_field(ctx, "the motivic atlas")
@@ -673,15 +673,10 @@ def _split_exceptional(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     return _unstable_pi(k, f"MotG2 {k}", s, ctx)
 
 
-def _split_spin(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
-    """π_{a,b} of the split Spin_n, which has no motivic space in Lean yet."""
-    raise Unexpressible("the split spin groups have no Lean definition", "spin")
-
-
-def _c2_group(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
-    """π^{C₂}_{i+bσ} of a compact group with its split involution, which is no C₂-space in Lean yet."""
+def _no_c2_group(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+    """π^{C₂}_{i+bσ} of Spin(n) or an exceptional group with its involution, which is no C₂-space in Lean yet."""
     raise Unexpressible(
-        "the compact groups with an involution have no Lean definition",
+        "this compact group with an involution has no Lean definition",
         "c2_group",
     )
 
@@ -793,6 +788,31 @@ def _c2_unstable(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     return f"Additive ({c2_set(t, s, ctx)})", False
 
 
+def _c2_group(name: str) -> Cell:
+    """π^{C₂}_{a,b} of SU(n) or Sp(n) with the split involution (`EquivariantGroups.lean`), like `_c2_unstable`."""
+
+    def group(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+        if t["n"] == INFTY:
+            raise Unexpressible(
+                "the stable group with an involution has no Lean definition",
+                "index",
+            )
+        a, b = s["a"], s["b"]
+        lhs = f"Additive ({name} {nexpr(t['n'], ctx)} {nexpr(a, ctx)} {nexpr(b, ctx)})"
+        if isinstance(a, int) and isinstance(b, int):
+            if a - b < 1:
+                raise Unexpressible(
+                    "π^{C₂}_{a,a} is only a pointed set in Lean, not a group",
+                    "index",
+                )
+            return lhs, a - b >= 2
+        ctx.c2_inst = f"[NeZero ({nexpr(a, ctx)} - {nexpr(b, ctx)})]"
+        ctx.inst(ctx.c2_inst)
+        return lhs, False
+
+    return group
+
+
 def _c2_stable(_: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     return f"C2StablePi {zexpr(s['s'])} {zexpr(s['w'])}", True
 
@@ -804,7 +824,7 @@ SHEAF_CELLS: dict[str, Cell] = {
     "eta_periodic": _eta_periodic,
     "motivic_sl": _split_group("MotSL"),
     "motivic_sp": _split_group("MotSp"),
-    "motivic_spin": _split_spin,
+    "motivic_spin": _split_group("MotSpin"),
     "motivic_exceptional": _split_exceptional,
 }
 GROUP_CELLS: dict[str, Cell] = {
@@ -815,7 +835,10 @@ GROUP_CELLS: dict[str, Cell] = {
     "etale": _etale,
     **{kind: _classical_group(name) for kind, name in GROUP_PI.items()},
     "exceptional": _exceptional,
-    **dict.fromkeys(C2_GROUP_KINDS, _c2_group),
+    "c2_su": _c2_group("C2SUPi"),
+    "c2_sp": _c2_group("C2SpPi"),
+    "c2_spin": _no_c2_group,
+    "c2_exceptional": _no_c2_group,
 }
 
 
@@ -828,7 +851,7 @@ def c2_set(t: Indices, s: Indices, ctx: Ctx) -> str:
     )
 
 
-C2_GROUP = re.compile(r"Additive \((C2Pi .+)\)")
+C2_GROUP = re.compile(r"Additive \((C2(?:|SU|Sp)Pi .+)\)")
 
 
 def quantify(

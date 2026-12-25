@@ -25,7 +25,7 @@ $\partial v=U$. Its image in $\pi(\nu S/\lambda^{r-1})$ differs from $\tau\tilde
 $\pi(\nu S)$. So $v$ mod λ is $\tau x+c$ with $c$ a permanent cycle, and $d_{r+s-1}(\tau x)=d_{r+s-1}(\tau x+c)=w$. ∎
 
 Two limits. The value $w$ may be zero on $E_{r+s-1}$; the program claims a death only if it can show that no shorter differential hits $w$. And $y$ must be
-known in Ext, not only modulo shorter differentials; the program starts from $r\ge3$ only where none can exist.
+known in Ext, not only modulo shorter differentials; the program starts from $r\ge3$ only where none can exist, or from a differential that this statement itself has given: there the proof finds $w$ in Ext.
 
 **Example.** $d_2(e_0g)=h_1^2e_0^2$. In $C\tau$ the class over $h_1^2e_0^2$ has $d_2=i(c_0d_0^2)$: so $d_3(\tau e_0g)=c_0d_0^2$. The class over $c_0d_0^2$ has
 $d_2=i(Pd_0^2)$: so $d_4(\tau^2e_0g)=Pd_0^2$. Both are as published (Isaksen–Wang–Xu, arXiv 2001.04511v3, after Lemma 5.12: there the second gives the first).
@@ -33,6 +33,8 @@ $d_2=i(Pd_0^2)$: so $d_4(\tau^2e_0g)=Pd_0^2$. Both are as published (Isaksen–W
 **Classical meaning.** $d_4(\tau^2e_0g^3)=d_0^3e_0^2$ is a differential over $\mathbb C$, but a τ-multiple of the target is hit by a shorter differential, so
 classically the target is zero and nothing follows. The column `classical` says "dies" for $r>2$ only if no τ-multiple of the target is hit
 earlier (`HiddenTau.lasts`). Before, it did not ask this, and four classes were wrong there: (57,10), (66,8), (105,18), (108,13).
+One gap is left in `lasts` (found by a second reader, 2026-12-25): it checks the weights down to the one where the torsion of the target and of the possible sources ends, but not the torsion in the other degrees $(n,f')$, $f'<f$, that these
+sources may hit. A source whose own shorter differential dies there by τ could then hit a lower τ-multiple of the target unseen. In our tables it does not happen: all 117 verdicts of the ledger that use `lasts` hold with these degrees included (replayed 2026-12-25).
 
 ## 2. What it gives (measured)
 
@@ -68,7 +70,7 @@ The bounds use the published $d_2$ and products of the classical Ext (Zenodo 802
 - `small_complexes.py`: Ext of the cofibres of 2, η and ν over $\mathbb C$ to stem 112, as $\mathbb F_2$-dimensions, from the products by $h_0,h_1,h_2$. The classical
   dimensions agree with Lin–Wang–Xu in all 9,142 bidegrees compared. How τ and the $h_i$ act across the two cells is not computed, and no differential.
 - tmf (`tmf_map.py`, input of `ext_pages.py --tmf`): the unit map φ is a map of spectral sequences, so $\varphi(d_rx)=d_r(\varphi x)$. And if tmf has $d_q(\varphi x)\neq0$
-  with $q>r$, no class of the sphere maps to the value, and no page between is possible, then $d_r(x)\neq0$; so $d_3(d_0i^2)\neq0$, since tmf has a $d_4$. The ring Ext over $A(2)$, φ
+  with $q>r$, no class of the sphere maps to the value modulo the targets of shorter differentials of tmf, and no page between is possible, then $d_r(x)\neq0$; so $d_3(d_0i^2)\neq0$, since tmf has a $d_4$. The ring Ext over $A(2)$, φ
   on generators and the differentials of tmf are published (Lin–Wang–Xu, Zenodo 14272279); their differentials of the sphere are not read. Checks (measured): the ring has
   the dimensions of our Ext over $A(2)$ in all 1,337 bidegrees of our table; $d_2$ obeys the Leibniz rule on 4,020 monomials; φ is the same however a class is written as a product,
   and it is known in 1,799 of the 1,995 bidegrees to stem 153 where both sides are nonzero. tmf speaks about 130 sources of $d_3$ and 198 of $d_4$. No contradiction with

@@ -99,6 +99,7 @@ export const SUB = (path) =>
         ["/ext/", "Overview", "", null, path === "/ext/"],
         ["/ext/classical/", "Classical", "", null, path === "/ext/classical/"],
         ["/ext/motivic-c/", "Over ℂ", "", null, path === "/ext/motivic-c/"],
+        ["/ext/motivic-r/", "Over ℝ", "", null, path === "/ext/motivic-r/"],
         ["/ext/mod-tau/", "Modulo τ", "", null, path.startsWith(MOD_TAU.path)],
         ["/ext/large/", "Table and bounds", "", null, path === "/ext/large/"],
         ["/ext/odd/", "Odd primes", "", null, path.startsWith("/ext/odd/")],
@@ -455,10 +456,10 @@ page("/ext/", {
     '<a href="/ext/odd/">At the odd primes 3 to 23</a>: the E₂ page of the Adams–Novikov spectral sequence</td></tr>' +
     '<tr><th scope="row">2. Differentials</th><td>Which classes cancel each other; what is left is the E<sub>∞</sub> page</td>' +
     `<td>for the sphere only what they leave at most in a stem, in <a href="${LARGE.path}#stems">the large table</a>; all of them for ` +
-    `<a href="${MOD_TAU.path}">the cofibre of τ</a> and three small complexes over it, to stem ${MOD_TAU.last}</td></tr>` +
+    `<a href="${MOD_TAU.path}">the cofibre of τ</a> and three small complexes over it, to stem ${MOD_TAU.last}; <a href="/ext/motivic-r/">over ℝ</a> the published ones, to stem − weight 12</td></tr>` +
     '<tr><th scope="row">3. Extensions</th><td>How the classes left in a stem form a group: ℤ/4 or ℤ/2 ⊕ ℤ/2</td>' +
     `<td>to stem 28, with the generators on the page of each stem; in <a href="${stemUrl(23)}#generators">stem 23</a> one is hidden from the classes. ` +
-    'Beyond that they are contained in the groups, which come from the literature; there is no table of them yet</td></tr>' +
+    'Beyond that they are contained in the groups, which come from the literature; there is no table of them yet. <a href="/ext/motivic-r/#adams">Over ℝ</a> the hidden ones by ρ, h and η that are published</td></tr>' +
     '<tr><th scope="row">4. Groups</th><td>The stable homotopy groups</td>' +
     `<td><a href="${atlasCanon("classical_stable")}">Classical stable</a>, <a href="${atlasCanon(GM.id)}">motivic stable</a></td></tr>` +
     "</tbody></table></div>\n" +

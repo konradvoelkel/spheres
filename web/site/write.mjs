@@ -101,7 +101,7 @@ cpSync(DATA_DIR, join(OUT, "data"), { recursive: true });
 for (const f of ["cells.schema.json", "page.schema.json"]) cpSync(join(ROOT, "schema", f), join(OUT, "data", f));
 // the Ext tables, as the repository has them (SPEC §13.38)
 mkdirSync(join(OUT, "data/ext"), { recursive: true });
-for (const f of [...new Set(Object.values(EXT_FILES)), LARGE.table, "stem-bounds-2.json", "stem-ranges-lwx-2.json", "cmot-timing.json", "algnov-timing.json", "classical-2.json", "motivic-c-2.json", "low-stems-2.json"]) cpSync(join(ROOT, "data/ext", f), join(OUT, "data/ext", f));
+for (const f of [...new Set(Object.values(EXT_FILES)), LARGE.table, "stem-bounds-2.json", "stem-ranges-lwx-2.json", "cmot-timing.json", "algnov-timing.json", "classical-2.json", "motivic-c-2.json", "motivic-r-2.json", "low-stems-2.json"]) cpSync(join(ROOT, "data/ext", f), join(OUT, "data/ext", f));
 // /favicon.ico at the root, where browsers and crawlers look for it without asking the page
 cpSync(join(ROOT, "web/assets/favicon.ico"), join(OUT, "favicon.ico"));
 // The write path's endpoints and the moderation are no pages for search engines.
@@ -154,7 +154,7 @@ writeFileSync(
     "proved, refuted) and its dated history with sources, and every cell the atlases do not determine\n" +
     `- [Ext tables](${ORIGIN}/ext/): the E_2 page of the Adams spectral sequence at 2, classical and ` +
     `over C, with names to stem ${LAST_STEM}; every class up to stem + filtration ${LARGE.tmax}: ${ORIGIN}/data/ext/${LARGE.table}; the Adams-Novikov ` +
-    `E_2 term at the odd primes 3 to 23: ${ORIGIN}/ext/odd/\n` +
+    `E_2 term at the odd primes 3 to 23: ${ORIGIN}/ext/odd/; published differentials and hidden extensions over R: ${ORIGIN}/ext/motivic-r/\n` +
     `- [Data overview](${ORIGIN}/data/): what each file holds, and which fields are stable\n` +
     "\n" +
     "## Pages\n" +

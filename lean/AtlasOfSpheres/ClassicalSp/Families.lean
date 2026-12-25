@@ -51,4 +51,94 @@ theorem sp_4n_plus_2_odd (n i : ℤ) (h : n ≥ 1 ∧ n % 2 = 1 ∧ i = (4 * n) 
   sorry
 -- ATLAS-STUB-END: sp_4n_plus_2_odd
 
+-- ATLAS-STUB-BEGIN: sp_4n_plus_3  sha256:595d5ebb4ce3065f
+/-- Atlas family `sp_4n_plus_3`: $\pi_{4n+3}(\operatorname{Sp}(n))$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/sp/f/sp_4n_plus_3/ -/
+theorem sp_4n_plus_3 (n i : ℤ) (h : n ≥ 1 ∧ i = (4 * n) + 3) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Nonempty (Additive (CompactSpPi n.toNat i.toNat) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_4n_plus_3
+
+-- ATLAS-STUB-BEGIN: sp_4n_plus_4_even  sha256:7d7740e16a024a4f
+/-- Atlas family `sp_4n_plus_4_even`: $\pi_{4n+4}(\operatorname{Sp}(n))$ for even $n$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/sp/f/sp_4n_plus_4_even/ -/
+theorem sp_4n_plus_4_even (n i : ℤ) (h : n ≥ 2 ∧ n % 2 = 0 ∧ i = (4 * n) + 4) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Nonempty (Additive (CompactSpPi n.toNat i.toNat) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_4n_plus_4_even
+
+-- ATLAS-STUB-BEGIN: sp_4n_plus_4_odd  sha256:d0baa2414ca9d2a8
+/-- Atlas family `sp_4n_plus_4_odd`: $\pi_{4n+4}(\operatorname{Sp}(n))$ for odd $n$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/sp/f/sp_4n_plus_4_odd/ -/
+theorem sp_4n_plus_4_odd (n i : ℤ) (h : n ≥ 1 ∧ n % 2 = 1 ∧ i = (4 * n) + 4) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Nonempty (Additive (CompactSpPi n.toNat i.toNat) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_4n_plus_4_odd
+
+-- ATLAS-STUB-BEGIN: sp_4n_plus_5_even  sha256:c6d8c8d95ea1e027
+/-- Atlas family `sp_4n_plus_5_even`: $\pi_{4n+5}(\operatorname{Sp}(n))$ for even $n$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/@{gcd24(n+2)} + Z/2. See https://spheres.konradvoelkel.com/sp/f/sp_4n_plus_5_even/ -/
+theorem sp_4n_plus_5_even (n i : ℤ) (h : n ≥ 2 ∧ n % 2 = 0 ∧ i = (4 * n) + 5) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Nonempty (Additive (CompactSpPi n.toNat i.toNat) ≃+ ZMod (gcd24 (n + 2)) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_4n_plus_5_even
+
+-- ATLAS-STUB-BEGIN: sp_4n_plus_5_odd  sha256:4361bd0e87c5f3e2
+/-- Atlas family `sp_4n_plus_5_odd`: $\pi_{4n+5}(\operatorname{Sp}(n))$ for $n\equiv1\pmod6$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3. See https://spheres.konradvoelkel.com/sp/f/sp_4n_plus_5_odd/ -/
+theorem sp_4n_plus_5_odd (n i : ℤ) (h : n ≥ 1 ∧ n % 6 = 1 ∧ i = (4 * n) + 5) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Nonempty (Additive (CompactSpPi n.toNat i.toNat) ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_4n_plus_5_odd
+
+-- ATLAS-STUB-BEGIN: sp_4n_plus_6_even  sha256:0deeef8ae5d01ba7
+/-- Atlas family `sp_4n_plus_6_even`: $\pi_{4n+6}(\operatorname{Sp}(n))$ for even $n$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/@{factorial(2*n+3)*gcd24(n+2)//12}. See https://spheres.konradvoelkel.com/sp/f/sp_4n_plus_6_even/ -/
+theorem sp_4n_plus_6_even (n i : ℤ) (h : n ≥ 2 ∧ n % 2 = 0 ∧ i = (4 * n) + 6) (h1 : 0 ≤ n) (h2 : 0 ≤ i) (h3 : 0 ≤ ((factorialZ ((2 * n) + 3) : ℤ) * (gcd24 (n + 2) : ℤ)) / 12) [NeZero i.toNat] :
+    Nonempty (Additive (CompactSpPi n.toNat i.toNat) ≃+ ZMod (Int.toNat (((factorialZ ((2 * n) + 3) : ℤ) * (gcd24 (n + 2) : ℤ)) / 12))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_4n_plus_6_even
+
+-- ATLAS-STUB-BEGIN: sp_4n_plus_6_odd  sha256:1bbdf6280000a7c3
+/-- Atlas family `sp_4n_plus_6_odd`: $\pi_{4n+6}(\operatorname{Sp}(n))$ for odd $n$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/@{factorial(2*n+3)*gcd24(n+2)//24}. See https://spheres.konradvoelkel.com/sp/f/sp_4n_plus_6_odd/ -/
+theorem sp_4n_plus_6_odd (n i : ℤ) (h : n ≥ 1 ∧ n % 2 = 1 ∧ i = (4 * n) + 6) (h1 : 0 ≤ n) (h2 : 0 ≤ i) (h3 : 0 ≤ ((factorialZ ((2 * n) + 3) : ℤ) * (gcd24 (n + 2) : ℤ)) / 24) [NeZero i.toNat] :
+    Nonempty (Additive (CompactSpPi n.toNat i.toNat) ≃+ ZMod (Int.toNat (((factorialZ ((2 * n) + 3) : ℤ) * (gcd24 (n + 2) : ℤ)) / 24))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_4n_plus_6_odd
+
+-- ATLAS-STUB-BEGIN: sp_4n_plus_7  sha256:dd356b1add5f5ec9
+/-- Atlas family `sp_4n_plus_7`: $\pi_{4n+7}(\operatorname{Sp}(n))$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/sp/f/sp_4n_plus_7/ -/
+theorem sp_4n_plus_7 (n i : ℤ) (h : n ≥ 1 ∧ i = (4 * n) + 7) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Nonempty (Additive (CompactSpPi n.toNat i.toNat) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_4n_plus_7
+
+-- ATLAS-STUB-BEGIN: sp_4n_plus_8  sha256:d7ea7bee6c167a55
+/-- Atlas family `sp_4n_plus_8`: $\pi_{4n+8}(\operatorname{Sp}(n))$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/sp/f/sp_4n_plus_8/ -/
+theorem sp_4n_plus_8 (n i : ℤ) (h : n ≥ 1 ∧ i = (4 * n) + 8) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Nonempty (Additive (CompactSpPi n.toNat i.toNat) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_4n_plus_8
+
 end AtlasOfSpheres.ClassicalSp

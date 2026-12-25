@@ -1,0 +1,7 @@
+# References that only the paper needs; every other one is taken from data/atlas.yaml (same fields).
+- id: HatcherVBKT
+  authors: [Allen Hatcher]
+  title: Vector bundles and K-theory
+  year: 2017
+  venue: book project, version 2.2 (file of 2022-01-07, 124 pages)
+  url: https://pi.math.cornell.edu/~hatcher/VBKT/VBpage.html

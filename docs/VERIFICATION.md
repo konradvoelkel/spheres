@@ -4537,7 +4537,7 @@ page (SHA-256 `41eb89ff98596a9f`).
 
 | Source (version read) | Locator | What it says (paraphrase) | Used by |
 |---|---|---|---|
-| Crabb 1980 | Corollary (4.11), Lemma (4.10) (p. 33, image); Prop. (4.6) (p. 28, text) | after Bredon: $\omega_{i,j}\to\omega_j$ onto for $i\leq2j$, split for $i<2j$; the operation $P^2$ with its sum formula; the fixed point sequence | `fixed_points_split`, `fixed_points_onto_2w`, `fixed_points_split_2w`, `dugger_isaksen_2017_split_citation` |
+| Crabb 1980 | Corollary (4.11), Lemma (4.10) (p. 33, image); Prop. (4.6) (p. 30, text; first logged as p. 28) | after Bredon: $\omega_{i,j}\to\omega_j$ onto for $i\leq2j$, split for $i<2j$; the operation $P^2$ with its sum formula; the fixed point sequence | `fixed_points_split`, `fixed_points_onto_2w`, `fixed_points_split_2w`, `dugger_isaksen_2017_split_citation` |
 | Araki–Iriye 1982 | Prop. 4.2 (p. 15), Cor. 4.7, Prop. 4.8, 5.2 (p. 18), image | sum formula; $Sq(mx)=m\,Sq(x)+\frac{m(m-1)}2\delta_1\tilde\xi^{-1}(x^2)$; splitting for $s>2w$; $\phi\theta=\mathrm{id}$ | the same |
 | Toda 1962 | pp. 189–190 with Theorem 14.1, image | $\epsilon\in\langle\nu^2,2\iota,\eta\rangle$; $\nu\epsilon=\eta\sigma^2=\epsilon^2=\bar\nu^2=0$, $\mu^2=\eta\bar\mu$, $\sigma\mu=\eta\rho$ | `fixed_points_split_2w` |
 | Adams 1966 | Prop. 3.2 (p. 28), Theorem 12.13 (p. 68), Example 12.15 (p. 69), image | $d$ and $e$ of composites; $\mu_{8s+1}\in\{\eta,2,\alpha_s\}$ of order 2 with $e_C=\frac12$; $e_R(\theta\mu_r)\neq0$ | the same |
@@ -5150,6 +5150,182 @@ Read in the text layer; journal versions were not compared. No source was found 
   from the connectivity of representation spheres. The degrees $0$ and $1$ in small weights, from the cells of $S^{i+b\sigma}$.
 - **Compared.** The exact sequence $\pi_{i+b}(G)\to\pi^{C_2}_{i+b\sigma}\to\pi^{C_2}_{i+(b-1)\sigma}\to\pi_{i+b-1}(G)$ in the 451 cells where all four groups are in the atlas: ranks and zeros are consistent. The first version of `c2su_stable_zero` had a wrong condition, and `c2exc_pi1` held in too
   many weights; both were found by reading the tables, before the commit.
+
+## Log, 2026-12-25 (Claude, three questions: Minami, Gant–Williams, Wendt)
+
+- Minami, *Non-null framed bordant simple Lie groups* (2408.02682v1, SHA-256 13a8b45f559d08ce), page images of pp. 2 and 6: Theorem 2 (v) prints $\mathbb{Z}_{240}\oplus\mathbb{Z}_2$ for $\pi^s_{15}$, the end of its proof
+  $\mathbb{Z}_{420}\oplus\mathbb{Z}_2$. A misprint for $480$ (`minami_2024_thm_2_stem_15`); the claim of the theorem is about the $\mathbb{Z}/2$. The other proofs were not read.
+- Gant–Williams (2510.10033v3, SHA-256 aa3ae6fe17da8916), text layer of pp. 1–4 and 7–17: Theorem 1.1, (1), Remark 1.3, Notation 1.4, Proposition 3.1, Corollaries 3.2 to 3.4, Remarks 3.5 to 3.8, Propositions 4.1 and 4.3, the proofs of
+  Theorems 1.5 and 1.6. Statement (1) is about the **stable** sphere over an algebraically closed field of characteristic $0$, with $S^{s,w}$ as in the atlas; $(s,w)=(9,5)$ lies in its range, $5\leq\frac92+1$. So
+  $\pi_{9,5}(\mathbb{1}_{\mathbb{C}})\cong\pi^s_9=(\mathbb{Z}/2)^3$ integrally (`hornbostel_pi_9_5_c`, open until now). Rules `gant_williams_betti` and `gant_williams_unstable_betti`. Not entered: that the integral groups with $s\geq1$, $w\geq-1$
+  are the same over every algebraically closed field of characteristic $0$ (a base rule carries completed values only, E095), and the results on Stiefel varieties (no atlas).
+- One degree in that paper has to be left out, $(s,w)=(-1,-1)$, where the group is $k^\times$ (`gant_williams_2026_minus_one_stem`).
+- Wendt, Witt cancellation (1810.04228v1, SHA-256 f20f595faf349e3b), page images of pp. 25–27: Proposition A.3 with its proof, Remarks A.4 and A.5; Proposition 4.1 (p. 15) in the text layer. The proposition is for $\operatorname{SO}(2n-1)$ only and leaves
+  the first map of its sequence open. Remark A.4 says that this map is $0$ over an algebraically closed field after $n$ contractions; for $n=4$ that is false (`wendt_2018_remark_a_4_rank_7`).
+- **Our own steps**: $\operatorname{Spin}$ for $\operatorname{SO}$ from degree 2 on, and the contractions (`mspin_first_unstable_contracted`).
+
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 20 to 22; SPEC §13.53)
+
+All on page images of the journal versions.
+
+- Mimura–Toda 1963 (SHA-256 7ee2a7261f8a7dcd), pp. 43–56: Lemmas 15.3, 15.4, 16.1 to 16.6, (16.1) to (16.12) and the groups of §XVI (i) with their generators.
+- Mimura 1965 (aae013c16b9f0db3), pp. 301–324: Theorems A and B, §§7 and 8 completely. Six misprints, without effect on the results (`mimura_1965_misprints`).
+- Mimura 1964 (42787143dd8ea97c), pp. 187–190: Lemma 6.2, the elements $\sigma^{*\prime\prime\prime}$, $\sigma^{*\prime\prime}$, $\sigma^{*\prime}$ and $\sigma^*_{16}$.
+- Yang et al. 2026: B.2.1, B.3.1, B.3.2 and the relations of these stems in Table A.3.1, in the TeX source of v4; the same generators.
+- **Our own step**: the suspensions of the first two generators of $\pi_{34}(S^{12})$. Mimura gives $\Delta(\zeta_{25})=2\sigma^{*\prime\prime\prime}+x\sigma_{12}\rho_{19}$ up to $\varepsilon_{12}\kappa_{20}$ and $\nu_{12}\bar\sigma_{15}$, with $x$ odd, of order $8$, and (8.7);
+  so $E\sigma^{*\prime\prime\prime}$ is an odd multiple of $\rho_{13}\sigma_{28}$ and the generator of order $4$ goes to $\pm4\rho_{13}\sigma_{28}$, up to the two other generators.
+- **Checked**: exactness of $E$, $H$, $\Delta$ on all spheres to stem 22, the orders against the atlas's tables, the stable groups against our Ext tables, $E(\alpha\beta)=E\alpha\,E\beta$ (`tests/test_unstable_elements.py`).
+- A second look at the maps of the groups with an involution: the fixed points of $\operatorname{Sp}(n)$ are $\operatorname{U}(n)$, whose $\pi_1$ is $\mathbb{Z}$; the map to the atlas of $\operatorname{SU}(n)$ now has no target in degree 1. No value depended on it.
+
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 23 and 24; SPEC §13.53)
+
+- Mimura–Mori–Oda 1975 (SHA-256 8d945a4a8d079da5), pp. 1–42 on page images: Theorem 1.1, §§2 to 6 completely.
+- Oda 1979 (5d9c4d6aaaf74b37), pp. 49–60, 107 and 108 on page images: Part I, (2.1) to (2.7), Propositions 3.1 to 3.5 with proofs; Part III, Propositions 2.1 and 2.2.
+- **Known only up to other elements**, as the notes say: the suspensions of $E\bar\rho'$, $\sigma_8\eta^{*\prime}$, $\bar\varepsilon^*_{18}$, $\sigma_8\eta^{*\prime}\eta_{31}$, $\tilde\varepsilon_{16}$, $\mu^*_{17}$ and $\bar\sigma'_{19}$.
+- **Our own steps**, from the source and Oda's relations: the suspensions of $\sigma_9\omega_{16}$, $\bar\nu^*_{17}$, $\sigma_9\varepsilon^*_{16}$, $\eta^*_{17}\varepsilon_{33}$ and $\eta^*_{17}\bar\nu_{33}$.
+- **A later improvement:** Mimura, Mori and Oda (4.39) have $\psi_{22}=0$ only up to $8\bar\rho_{22}$, $4\nu_{22}\bar\kappa_{25}$ and $\phi_{22}$. Yang et al. (v4, the lemma and remark on lifts of $\sigma_9^2$, read in the TeX source) prove $\psi_{22}=0$ and $\Delta(\nu_{43})=\psi_{21}$: $\psi_{10}$ is the J-image of an element that is torsion and goes to zero in $\pi_{23}(SO)$. The table follows them.
+- **Checked** as before to stem 24. In stem 23 the comparison with our Ext tables needs the hidden extension $4\nu\bar\kappa=\eta^3\bar\kappa\neq0$, which the classes do not show.
+
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 25 to 28; SPEC §13.53)
+
+- Oda 1979 (SHA-256 5d9c4d6aaaf74b37), Parts I and II, pp. 49–103 on page images, completely; compared with the lists of generators B.5.1 to B.5.4 of Yang et al. (2610.28447v4, TeX source).
+- **One summand sharpened after the later source:** in $\pi_{32}(S^7)$ and $\pi_{32}(S^4)$ Oda writes two generators, among them $\phi'''$ and $E^2\phi''$, with the group $\mathbb{Z}/4\oplus\mathbb{Z}/8$ in one bracket, since $2\phi'''=\nu_7^2\bar\sigma_{13}$ only up to a multiple of $2E^2\phi''$. The table has the element $\phi'''-tE^2\phi''$ of order 4 of Yang et al.
+- **Known only up to other elements**, as the notes of the elements say: in stem 25 the suspensions of $\nu_4\sigma'\rho_{14}$, $E\phi'$, $E\phi'''$ and $E^3\phi''$; in stem 26 those of $\eta_2\phi'$, $\nu_4\bar\rho'$, $\nu_5\bar\kappa_8\nu_{28}$, $R_1$, $E\tau'''-8\tau^{IV}$ and $EM_1^{(1)}$; in stem 27 that of $E\mu'_3$; in stem 28 those of $\nu_4(\phi'''-tE^2\phi'')$, $\nu_4E^2\phi''$, $EC_2^{(1)}$ and $E^2F_2$.
+- Misprints of indices found on the way (they change no group): p. 66, Proposition 6.3 (11), $\eta_{35}^2\sigma_{38}$ for $\eta_{35}^2\sigma_{37}$; p. 70, (7.13), $\eta_7\bar\mu_8\sigma_{25}$ for $\eta_8\bar\mu_9\sigma_{26}$; p. 93, Proposition 4.5 (12), $\zeta_{39}$ for $\zeta_{37}$.
+- **Checked** as before to stem 28.
+
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 29 and 30; SPEC §13.53)
+
+- Oda 1979 (SHA-256 5d9c4d6aaaf74b37), Part III, pp. 104–142 on page images, completely; compared with the lists of generators B.5.5 and B.5.6 of Yang et al. (2610.28447v4, TeX source): the same generators and orders. The element of $\pi_{35}(S^6)$ with $2\tilde\varepsilon'=\Delta(\tilde\varepsilon_{13})$ is written $\bar\varepsilon'$ there; the table writes it with the tilde of $\tilde\varepsilon_{13}$, to keep it apart from Toda's $\bar\varepsilon'$ in $\pi_{20}(S^3)$.
+- **Known only up to other elements**, as the notes of the elements say: in stem 29 the suspensions of $\nu_5\bar\kappa_8\nu_{28}^2$, $\nu_5^3\bar\kappa_{14}$ and $\tilde\varepsilon'$; in stem 30 those of $\phi_9\sigma_{32}$, of the second generator of $\pi_{42}(S^{12})$ and of $\omega_{16}\kappa_{32}$.
+- **Our conclusions**, not stated by Oda: $E(\sigma_8\sigma^{*\prime})$ is an odd multiple of $2\sigma_9\sigma^*_{16}$; $E(E\theta^V\pm2\theta^{IV})$ is an odd multiple of $4E\theta^{IV}$ (from (8.18)); $E(E^4\theta^{IV}+2x\theta''')$ is an odd multiple of $16E\theta'''$ (from (8.24)). The notes give the argument.
+- **Checked** as before to stem 30; the comparison with the stable stems we compute ends with that file, at stem 29.
+
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stem 31; SPEC §13.53)
+
+- Oda 1979 (SHA-256 5d9c4d6aaaf74b37), Part III, pp. 104–107 and 142–150 on page images; compared with the list B.5.7 of Yang et al. (2610.28447v4, TeX source): the same generators and orders.
+- **Two groups after the later source:** Oda leaves open one summand of $\pi_{40}(S^9)$ ((10.2), $\bar\nu_9\nu_{17}\bar\kappa_{20}$ is zero or not) and the extension in $\pi_{41}(S^{10})$ ((10.5), $2\kappa^*_{10}=x\delta_{10}\sigma_{34}$ with $x=0$ or $1$). Inoue and Mukai (1210.0995v1, Theorem 1.1) prove that the element is zero and that $x=1$.
+- **Known only up to other elements**, as the notes of the elements say: the suspensions of $\sigma_8\tilde\varepsilon_{15}$, $\sigma_8EG_1$, $E\alpha'''_3$, $\sigma_9\delta_{16}$, $\sigma_9\bar\sigma'_{16}$, $\alpha^V_3$ and $E^3\kappa^{*\prime}$.
+- **Checked** as before to stem 31. Oda's stems 32 and 33 follow in the next log.
+
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 32 and 33; SPEC §13.53)
+
+- Oda 1979 (SHA-256 5d9c4d6aaaf74b37), Part III, pp. 119–120, 122, 125 and 142–146 on page images: Propositions 9.10 (stem 32) and 9.20 (stem 33), $n\leq8$, with the Hopf invariants of Proposition 4.4 and the values of Δ in Propositions 4.8 and 4.9.
+- Miyauchi and Mukai 2017 (SHA-256 46ebb68741842bbb): Theorem 1.1 (pp. 320–321) on page images; the values of $P$ (our Δ) in §5 and §6 (pp. 355–381) in the text layer. The proofs were not checked.
+- **Known only up to other elements**, as the notes say: in stem 32 the suspensions of $\nu_4\delta''$, $\nu_4\sigma'\omega_{14}\nu_{30}^2$, $G_0^{(2)}$, $\sigma_8\eta^{*\prime}\mu_{31}$, $E^3\phi''\sigma_{33}$, $\eta^{*2}_{17}$, $\mu^{**}_{17}$, $\theta^{\prime*}$ and $\theta''_{33}$; in stem 33 those of $\eta_2\phi'\sigma_{28}$, $\nu_4\sigma'\bar\rho_{14}$, $\nu_4\sigma'\phi_{14}$ and $\nu_4\sigma'\psi_{14}$.
+- **Our conclusion:** $E(\sigma_{11}\xi_{18}\sigma_{36})=0$, from the relation $\sigma_{12}\xi_{19}=2\xi_{12}\sigma_{30}$ (2.63) and the exponent 2 of $\pi_{44}(S^{12})$; the paper lists the image of $E$ without it.
+- **Checked:** orders against the atlas's values in both stems, the exact sequence of $E$, $H$ and Δ for every sphere in stem 32 and for $n\leq8$ in stem 33, compositions, and the stable group.
+
+## Log, 2026-12-25 (Claude, stable names in stems 22 to 28, and misprints in Mimura–Mori–Oda 1975)
+
+- **Read on page images:** Bruner and Rognes 2021, Theorem 11.61 (8)–(36), pp. 461–462 (authors' version); Mimura, Mori and Oda 1975, pp. 2, 5, 24, 28, 39, 40; Miyauchi and Mukai 2017, (2.56)–(2.93), pp. 327–329.
+- **Equal:** $\varepsilon\kappa=\eta^2\bar\kappa$, $\bar\mu\sigma=\eta\rho_{23}$ and $\varepsilon\bar\kappa=\kappa^2$ are stated by Bruner and Rognes. $\eta\bar\mu\sigma=\eta^2\rho_{23}$ and $\eta\mu_3=\eta\mu_{25}$ follow, the second as $\eta^3\rho_{23}=4\nu\rho_{23}=0$.
+- **Up to other elements, our conclusion:** $\phi\equiv\sigma\omega$ modulo $4\nu\bar\kappa$ (2.88), and $\omega$ and $\eta^*$ differ stably at most by $\eta\rho$ (Toda, Proposition 12.20), on which $\sigma$ is zero; so $\phi\equiv\eta^*\sigma$.
+  $\delta\equiv\eta\phi$ modulo $\bar\mu\sigma$ (2.66), as $E\varepsilon'$ is $2\nu\sigma=0$ stably; so $\delta\equiv\eta\eta^*\sigma$. For $\bar\rho$, $\mu_3$ and $\zeta_3$ the orders and the bases leave no more than what `up_to` says.
+- **Misprints:** seven, in the erratum `mimura_mori_oda_1975_misprints`; no result is affected.
+
+## Log, 2026-12-25 (Claude, the printed tables over ℝ; SPEC §13.58)
+
+- Belmont–Isaksen, arXiv 2001.03606v1 (SHA-256 787fa9a27c2d57ec), on page images: Tables 4 and 5 (pp. 26–27), 7 and 8 (pp. 29–30), 12 to 17 (pp. 34–36). In the text layer: Propositions 6.1 and 6.2, Theorem 6.11, Propositions 7.8 and 7.10, Theorems 8.6 and 8.13,
+  Proposition 9.1, Theorems 9.3, 9.8 and 10.1, with their proofs as far as they say what the tables are complete for. The proofs of the rows were not checked. The journal version was not seen.
+- **Entered** as printed, 183 rows; two additions: the filtration in Table 15, which prints only $(s,w)$, and the row $k=0$ for the family of Table 17.
+- **Checked** by a test: the degree of every class and target. One misprint: Table 7, $(18,5,6)$, $\tau^6h_0f_0$ for $\tau^4h_0f_0$.
+- **"Some" or "all":** Theorem 9.8 says "some hidden η extensions"; §9 announces all through coweight 11, and the proof excludes the others. The page says so.
+
+## Log, 2026-12-25 (Claude, Hauschild 1977; Harris 1961 and 1962; Furukawa 1978 in degree 27)
+
+- Hauschild, Äquivariante Homotopie I, Arch. Math. 29 (SHA-256 6ca5fc7d2a304e10): pp. 161–162 on the page images. Satz (2.4) is now the first source of `c2_freudenthal_iso` and `c2_freudenthal_edge`. With $[a/b]$ read as rounding up, its two
+  conditions for $U=\rho$ are the three inequalities of the rule; Satz (2.3) says "smallest integer greater than", which read strictly gives one degree less for even dimensions. Korollar (2.6) is false as printed for
+  $i+j=2(r+t)-1$ (erratum `hauschild_1977_korollar_2_6`); the counterexample is ours.
+- Harris, Ann. of Math. 74 (SHA-256 c2ddf5c9a7549b23): (1) to (4), pp. 407–408, on the page images; Ann. of Math. 76 (SHA-256 eb0e2e6dea632328): Theorems 1 and 2, pp. 295–296, on the page images, to p. 301 in the text layer. The proofs were not checked. Cited where
+  the atlas uses the comparison of $\operatorname{SO}$ with $\operatorname{Sp}$ at odd primes, until now after Yang et al. only.
+- **Checked:** `tests/test_harris_splittings.py` compares the odd parts of the integral groups of $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$, $\operatorname{SU}(3)$ and $\operatorname{SU}(4)$ wherever the atlas has all terms. One disagreement: $\pi_{27}(\operatorname{SU}(3))$.
+- Furukawa 1978 (SHA-256 ceb69c420542885a), pp. 71–73 and 77 on the page images: the printed $\pi_{27}(\operatorname{SU}(3))=2+4+5+9$ lacks the $\mathbb{Z}/3$ of $\pi_{27}(S^3)$ that the splitting on p. 73 gives (erratum `furukawa_1978_degree_27`). The cell is now
+  $\mathbb{Z}/180\oplus\mathbb{Z}/6$. The 3-primary parts of $\operatorname{Sp}(2)$ and $\operatorname{SU}(4)$ are as printed; that $\pi_{27}(\operatorname{Sp}(2))$ has no 3-torsion rests on Furukawa alone.
+
+## Log, 2026-12-25 (Claude, faults in the records of the literature)
+
+- **Read now.** Hopf 1931 (SHA-256 a77c1f48a0360f01), pp. 637–638 and 655 on page images: the linking number of two preimages, and the map with great circles as preimages. `hopf_invariant_linking_number` is `citation_checked` with it.
+  Voevodsky, arXiv math/0301013v1 (ee84d52217938f15), Theorem 6.6 (p. 15), text layer. Wang and Xu 2017 (e13534583737c5b5), pp. 6–7, text layer: Bruner's differential corrected the stems 37 and 38.
+  Kochman and Mahowald 1995 (88cb46ba921a5ba5), p. 300 on the page image and p. 312: $\pi^s_{61}=0$ at 2. Freudenthal 1938 (a0b6dfa4b87484c6), pp. 300–301, text layer, with footnotes 5 and 8.
+- **Year.** The note on the degree had 1925 as its year, without a source. Hopf (1931, p. 638) cites Brouwer (1911) and his own paper of 1926; the note has 1926.
+- **Not read, no copy at hand:** Bott and Samelson 1958, Lee and Szczarba 1976, Inoue, Miyauchi and Mukai 2015, Bruner 1984.
+- Five records are cited by nothing and say so: Abe 1940, Liulevicius 1962, May 1964, Barratt, Jones and Mahowald 1983, Schmidt and Strunk 2018.
+
+## Log, 2026-12-25 (Claude, generators at the prime 3 in stems 1 to 19)
+
+- **Read:** Toda 1962 (his Chapter XIII), pp. 174, 175, 180 and 182–185 on page images, pp. 172–179 and 181 in the text layer: (13.1), Propositions 13.3 and 13.6, Lemma 13.8, Theorems 13.4, 13.9, 13.10 with their proofs.
+- **Toda's:** the groups, and the generators $\alpha_i$, $\alpha_3'$, $\beta_1$, $\alpha_1(3)\alpha_2(6)$, $\alpha_1\beta_1$, $\alpha_2(3)\beta_1(10)$.
+- **Our conclusion, four names on $S^3$:** $\alpha_1(3)\alpha_1(6)$, $\alpha_1(3)\alpha_3'(6)$, $\alpha_1(3)\alpha_1(6)\beta_1(9)$ and $\alpha_1(3)\alpha_4(6)$ generate the stems 6, 14, 16 and 18: there $G(\beta)=\alpha_1(3)\circ E\beta$ is onto in the sequence of Proposition 13.3, with the values of Δ on pp. 183–184.
+- **Double suspensions that are 0:** those of stems 6, 14, 16, 17 ((13.14)) and 18 out of $S^3$. In stem 14 also our conclusion: $\pi_{16}(S^3)\to\pi_{18}(S^5)$ is an isomorphism, so $\pi_{19}(S^5)$ maps onto the relative group of order 3 next to it, and the image of $\pi_{17}(S^3)$ is 0.
+- **Not named by Toda**, left out: $\pi_{19}(S^5)$, $\pi_{21}(S^7)$, $\pi_{23}(S^5)$, $\pi_{25}(S^7)$, $\pi_{27}(S^9)$, each of order 3.
+
+## Log, 2026-12-25 (Claude, metastable groups of $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$; SPEC §13.34)
+
+- **Read:** Mimura, Homotopy theory of Lie groups, Handbook of Algebraic Topology (1995), Chapter 19, §3.2: the table on p. 970 and the formulas on p. 971, on the rendered pages; pp. 968, 969, 972, 973 in the text layer. The chapter gives no proofs
+  and refers to Matsunaga (1961 to 1963), Mimura (1966) and Toda (1959), which we have not read.
+- **Entered:** 19 rules, $\pi_{2n+4}$ to $\pi_{2n+6}$ of $\operatorname{SU}(n)$ and $\pi_{4n+3}$ to $\pi_{4n+8}$ of $\operatorname{Sp}(n)$. For $\pi_{2n+5}$ and $\pi_{2n+6}$ of $\operatorname{SU}(n)$ the source gives the group of $\operatorname{U}(n+1)$; we inserted its formula for that.
+- **Checked:** the table on p. 970 against the atlas for $\operatorname{SU}(n)$, $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$ in the degrees 6 to 15: every cell the atlas determines agrees. The formulas for $\operatorname{SU}(n)$ against 19 cells of the tables from
+  Mimura–Toda (1964) and Ôguchi (1964): no difference. For $\operatorname{Sp}(n)$ the odd part is a summand of that of $\operatorname{SU}(2n)$ in the 34 cells where both are known. Ôguchi's relations (pp. 91–93, Tables II and III)
+  agree with the orders at 2 of $\pi_{14}(\operatorname{Sp}(3))$, $\pi_{18}(\operatorname{Sp}(4))$, $\pi_{22}(\operatorname{Sp}(5))$.
+- **Not covered:** Ôguchi's generators for $\operatorname{Sp}(n)$ are not entered. He takes the groups from Mimura–Toda, Homotopy groups of symplectic groups (1964), of which we have no copy.
+
+## Log, 2026-12-25 (Claude, Ext over ℝ computed; Iriye's second table)
+
+- **Ext over ℝ** (`scripts/ext_motivic_r.py`, SPEC §13.58). A minimal resolution over the ℝ-motivic Steenrod algebra, stem + filtration at most 45, coweight at most 13. The Adem relations were written from memory and are tested on the cohomology of three copies of
+  $B\mu_2$, where they hold for $a+b\leq12$. Modulo ρ the resolution has the 488 generators of our table over ℂ, degree by degree. A separate program in C++ (not kept) gave the same table.
+- **Belmont–Isaksen against it:** the 62 differentials of Tables 4 and 5 occur, each in its degree and with its length. Of the 75 hidden extensions of Tables 7 and 8, 74 come out with exactly the printed power of ρ for every lift of the source; for $\tau^2f_0$ in Table 8
+  it depends on the lift, because there is a second class in its degree. Compared are degrees, not names. Not tested: that there are no others.
+- **Iriye 1982, Table 2** (p. 743, on the rendered page): the groups $\lambda^S_{p,q}$. By Araki–Iriye, Proposition 4.8, $\pi^S_{p,q}\cong\lambda^S_{p,q}\oplus\pi^s_q$ for $p<q$ or $q<-1$. All 86 cells of our tables for $\pi^{C_2}_{s,w}$ in that range with $0\leq s\leq13$ agree
+  (`tests/test_iriye_lambda.py`). For $-1\leq q\leq p$ only the orders were compared, where both groups are finite (51 cells): they are compatible with the exact sequence.
+
+## Log, 2026-12-25 (Claude, worked examples for the last 13 techniques)
+
+- **Read again at the places cited in the examples:** Morel (ms pp. 9, 13, 17, 195), Asok–Fasel 1204.0770v5 (pp. 6, 7, 10) and 1209.5631v4 (pp. 22–24), Asok–Bachmann–Hopkins v3 (pp. 3, 67, 70), Asok–Wickelgren–Williams v2 (Theorem 2 and p. 40),
+  Röndigs–Spitzweck–Østvær v2 (p. 2), Mahowald 1981 (pp. 365–366, on the rendered pages), Miller–Ravenel–Wilson (pp. 477–478), Arone–Mahowald (p. 747 and Theorem 4.1 again on p. 778), Quillen (p. 68), Hatcher (p. 385; vector bundles, p. 64). May (ms p. 95, on
+  the rendered page). Tom Dieck, cited for the groups of the equivariant example, is as recorded in the summary; those pages were not opened again.
+- **Our own steps** are named in the note of each example: mostly the comparison with the classical groups, and the dimension functions for $C_2$.
+- The locators of the maps: every map of the atlas has a citation read at its place; the task was done and is gone from `TODO.md`.
+
+## Log, 2026-12-25 (Claude, second reading of two arguments of the atlas)
+
+- **Baer's ranges.** The earlier count (14 ranges, `TODO.md`) had left no list. Counted again from Tables 2 to 5 (pp. 14–17, text layer) and the groups of the atlas, over all sequences of James for $n\le50$ and the splittings over $S^2$, $S^4$, $S^8$:
+  twelve ranges in the stems 33 to 50 get narrower. Which two more the earlier count had is not known. No contradiction came up in any sequence. The twelve steps were checked by hand and are repeated by `tests/test_baer_counting.py`.
+- **The fixed point map for $8\leq w\leq30$** (`fixed_points_split_2w`): the generators of $\pi_w$ compared with Isaksen–Wang–Xu, Table 1 (v3, pp. 5–6), and the condition checked for each. $\eta_4^2=0$: $h_1^2h_4^2=0$ in our Ext table; in filtration 5 and above
+  $\pi_{32}$ has $q$, seen in tmf, where $\eta_4$ goes to $0$, and the image of J, seen by the $e$-invariant, which vanishes on the product. $\rho^2=0$ and $\bar\rho^2=0$ by filtration (stems 30 and 46). $\sigma^4=0$ through tmf. No gap found.
+  The cell relation $i\nu^2=0$ for $w\equiv3$ mod 8 was taken from the earlier check.
+- Crabb 1980, pp. 30–33 on the page images: Proposition (4.6) is on p. 30, not p. 28; corrected.
+- First sources: Hopf 1931 (read before) added to `classical_degree` and to Toda's table for $\pi_3(S^2)$; Wang–Xu marked as the original for $\pi_{61}^s=0$, with Kochman–Mahowald's earlier statement at 2 still cited beside it.
+
+## Log, 2026-12-25 (Claude: Wendt on the orthogonal groups)
+
+- **Wendt**, *Motivic obstructions to Witt cancellation* (arXiv 1810.04228v1), Appendix A: Proposition A.3 with its proof and Remarks A.2, A.4 (pp. 24–26) on the page
+  images of pp. 25–26, Remark A.5 (p. 27) and Proposition 4.1 (pp. 15–16) in the text layer. Families `mspin_first_unstable` and six more: the first sheaf outside the stable
+  range of $\operatorname{Spin}_{2m-1}$, $m\geq5$, with its contractions. Tested before entering: for $m=3$ the sequence agrees with $\pi_1(\operatorname{Spin}_5)=\KMW_2$ (the
+  kernel of $\KMW_2\to\KM_2$ is $\mathbf{I}^3$), for $m=4$ with $\pi_2(\operatorname{Spin}_7)=\mathbf{K}^{\mathrm{ind}}_3$ only if the first map is onto. Remark A.4 says it is zero for all
+  even $m$ over algebraically closed fields: entered as the correction `wendt_2018_remark_a_4_rank_7`.
+- **Integral groups from primary parts** (no new reading): `so_degrees_26_to_29_integral`, `sp2_degree_28_integral`, `su4_degree_28_integral`,
+  `g2_degrees_26_28_integral`. At odd primes the groups of $\operatorname{Sp}(m)$, $2\leq m\leq6$, in degrees 26 to 28 follow from the sphere groups, the known groups in
+  degrees 24 and 25 and $\pi_{26}(\operatorname{Sp}(6))=\mathbb{Z}/13!$; worked out by hand and, independently, by a search over all orders that fit the exact sequences at
+  $p=3,\dots,13$: one solution each, the same. The $3$-component of $\pi_{26}(G_2)$ from the same sequences has the order Kachi and Mimura print. Not forced, and left open: the
+  $3$-component in degree 29 below $\operatorname{SO}(15)$, and whether that of $\pi_{28}(\operatorname{SU}(3))$ (order 9) is cyclic.
+
+## Log, 2026-12-25 (Claude: the real forms of the groups; SPEC §13.59)
+
+- **Yokota**, *Exceptional Lie groups* (arXiv 0902.0431v1): Theorems 1.13.1 (p. 23), 2.14.1 (p. 67), 3.15.1 (p. 105, on the page image), 4.15.1 (p. 156) and 5.13.1 (p. 199), the polar decompositions of the 12 non-compact exceptional groups, with the
+  definitions before them; the others in the text layer. The proofs were not checked. His $Ss(16)$ is written $\operatorname{Spin}(16)/\mathbb{Z}_2$.
+- **Adams–Taïbi** (arXiv 1611.05956v2): Theorem 3.12, Corollary 3.15 and the text after Definition 4.1 (pp. 8–11), §10.1 (p. 30), and the table of the exceptional groups (p. 31, on the page image): the same 17 forms with the same types of $K$, and the real ranks.
+- **Mimura–Toda 1991**, on the page images: Theorem 4.11 and Corollary 4.12 of Ch. I (pp. 34–35; p. 34 in the text layer), the list in Ch. III §6 (p. 147), Remarks 7.18 and 7.19 of Ch. V (p. 304). Three misprints, in two corrections: `mimura_toda_1991_diii` and
+  `mimura_toda_1991_exceptional_subgroups`.
+- **Compared.** The dimensions in all 12 rows (E105). The groups of the five split forms with weight 0 of `c2_exceptional`: 74 cells, all equal; that atlas took the same $K$ from other sources.
+- **Our own steps.** $\pi_1$ from the finite quotient; the kernel of $\operatorname{GL}_m(\mathbb{H})\to\mathbb{R}_{>0}$ as $\operatorname{SL}_m(\mathbb{H})$; which involution belongs to which classical name.
+
+## Log, 2026-12-25 (Claude: a misprint in Röndigs–Spitzweck–Østvær, Corollary 3.53)
+
+- **Read on page images** by the session that wrote the note on quadratic forms, and again in the text layer before the entry: Röndigs–Spitzweck–Østvær (arXiv 1604.00365v2), Corollary 3.53 (p. 37), $\mathbb{Q}^s$ at $(-1,\text{odd})$ over a
+  totally imaginary number field; Ananyevskiy–Levine–Panin (arXiv 1504.04860v1), Remark 5 (p. 10), $\dim H^1(K,\mathbb{Q}(n))=r_2$ for $n$ even and $r_1+r_2$ for $n$ odd; Ormsby–Østvær (arXiv 1310.2970v2), §8.5 (p. 26), $H^1(k;\mathbb{Q}(2))=\mathbb{Q}^{r_2}$.
+- **Entered** as `rondigs_spitzweck_ostvaer_2019_corollary_3_53_weights`, on Konrad's word. No value of the atlas rests on the corollary.
+- **Not done.** The published version (Annals 189) was not compared, Borel's paper was not read, the authors were not asked. Why the text says "odd" is our guess.
 
 ## Log, 2026-12-25 (Claude, the essay `/notes/why-quadratic-forms/`)
 

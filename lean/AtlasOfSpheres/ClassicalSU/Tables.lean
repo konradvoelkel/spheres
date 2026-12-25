@@ -961,12 +961,12 @@ theorem furukawa_1978_su.n3_i25 :
   sorry
 -- ATLAS-STUB-END: furukawa_1978_su.n3_i25
 
--- ATLAS-STUB-BEGIN: furukawa_1978_su.n3_i27  sha256:09c6ce3e456b00de
+-- ATLAS-STUB-BEGIN: furukawa_1978_su.n3_i27  sha256:949c55a521fdb012
 /-- Atlas table cell `furukawa_1978_su.n3_i27`: $\operatorname{SU}(3)$ and $\operatorname{SU}(4)$ in degrees 24 to 27 (Furukawa 1978).
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
-Value: Z/180 + Z/2. See https://spheres.konradvoelkel.com/su/t/furukawa_1978_su/ -/
+Value: Z/180 + Z/6. See https://spheres.konradvoelkel.com/su/t/furukawa_1978_su/ -/
 theorem furukawa_1978_su.n3_i27 :
-    Nonempty (Additive (SUPi 3 27) ≃+ ZMod 180 × ZMod 2) := by
+    Nonempty (Additive (SUPi 3 27) ≃+ ZMod 180 × ZMod 6) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: furukawa_1978_su.n3_i27
@@ -1280,5 +1280,15 @@ theorem furukawa_1978_su.n4_i26 :
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: furukawa_1978_su.n4_i26
+
+-- ATLAS-STUB-BEGIN: su4_degree_28_integral.n4_i28  sha256:27a5ea1dc29fb9c4
+/-- Atlas table cell `su4_degree_28_integral.n4_i28`: $\pi_{28}(\operatorname{SU}(4))$, from its primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/32760 + Z/12 + (Z/2)^2. See https://spheres.konradvoelkel.com/su/t/su4_degree_28_integral/ -/
+theorem su4_degree_28_integral.n4_i28 :
+    Nonempty (Additive (SUPi 4 28) ≃+ ZMod 32760 × ZMod 12 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su4_degree_28_integral.n4_i28
 
 end AtlasOfSpheres.ClassicalSU

@@ -1,0 +1,88 @@
+\usepackage{amsmath,amssymb,amsthm,mathtools,stmaryrd}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{enumitem,xcolor,tikz-cd}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{cleveref}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em}
+\emergencystretch=3em
+\hfuzz=2pt
+
+% The macros of the atlas (web/katex-macros.json).
+\newcommand{\KMW}{\mathbf{K}^{\mathrm{MW}}}
+\newcommand{\KM}{\mathbf{K}^{\mathrm{M}}}
+\newcommand{\GW}{\mathbf{GW}}
+\newcommand{\GWsh}{\mathbf{GW}}
+\newcommand{\W}{\mathbf{W}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\I}{\mathbf{I}}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Ha}{\mathbb{H}}
+\newcommand{\Oc}{\mathbb{O}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\U}{U}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\Orth}{O}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\Spin}{Spin}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+
+% One counter for everything that has a label.
+\newtheorem{Theorem}{Theorem}[chapter]
+\newtheorem{Proposition}[Theorem]{Proposition}
+\newtheorem{Lemma}[Theorem]{Lemma}
+\newtheorem{Corollary}[Theorem]{Corollary}
+\newtheorem{Input}[Theorem]{Input}
+\theoremstyle{definition}
+\newtheorem{Definition}[Theorem]{Definition}
+\crefname{Theorem}{Theorem}{Theorems}
+\crefname{Proposition}{Proposition}{Propositions}
+\crefname{Lemma}{Lemma}{Lemmas}
+\crefname{Input}{Input}{Inputs}
+\crefname{Definition}{Definition}{Definitions}
+\crefname{Corollary}{Corollary}{Corollaries}
+
+% A statement. Its kind, its title and the line below it come from the graph.
+\newcommand{\declarenode}[4]{%
+  \expandafter\gdef\csname node@kind@#1\endcsname{#2}%
+  \expandafter\gdef\csname node@title@#1\endcsname{#3}%
+  \expandafter\gdef\csname node@info@#1\endcsname{#4}}
+\newcommand{\declaretext}[2]{\expandafter\gdef\csname node@text@#1\endcsname{#2}}
+\newenvironment{node}[1]{%
+  \gdef\nodelabel{#1}%
+  \edef\nodekind{\csname node@kind@#1\endcsname}%
+  \expandafter\begin\expandafter{\nodekind}[\csname node@title@#1\endcsname]\label{#1}%
+}{%
+  \par\smallskip
+  {\normalfont\footnotesize\color{black!62}\raggedright
+   \texttt{\nodelabel}: \csname node@info@\nodelabel\endcsname\par}%
+  \expandafter\end\expandafter{\nodekind}}
+\newcommand{\generated}[1]{\begin{node}{#1}\csname node@text@#1\endcsname\end{node}}
+\newenvironment{nodeproof}{\begin{proof}}{\end{proof}}
+\newenvironment{nodesketch}{\begin{proof}[Sketch, not a proof]}{\end{proof}}
+\newenvironment{nodecomputation}{\begin{proof}[Computation and argument, ours, unrefereed]}{\end{proof}}
+% Steps of a proof, and a reference to one of them.
+\newlist{steps}{enumerate}{1}
+\setlist[steps]{label=\textup{(\arabic*)},leftmargin=2.4em}
+
+\newcommand{\nref}[1]{\cref{#1}}
+\newcommand{\later}[1]{\cref{#1}}
+\newcommand{\src}[1]{\cite{#1}}
+\newcommand{\breakable}[1]{{\ttfamily\hyphenchar\font=`\-\relax #1}}
+\newcommand{\atlasid}[1]{{\footnotesize\ttfamily\let\oldus\_\def\_{\oldus\allowbreak}#1}}
+\newcommand{\leanname}[1]{\atlasid{#1}}
+\newcommand{\range}[1]{{\footnotesize\ttfamily #1}}
+\newcommand{\chapterreason}[1]{\noindent{\itshape #1}\par\bigskip}
+\newcommand{\tablehead}[2]{\medskip\noindent\textbf{#2} (\atlasid{#1})\par\nopagebreak\noindent\small}
+\newcommand{\openitem}[4]{\medskip\noindent\atlasid{#1} (\textbf{#2}). #3 #4\par}

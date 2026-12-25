@@ -18,7 +18,8 @@ IWX = Isaksen–Wang–Xu, arXiv 2001.04511v3.
 | Named permanent cycles to stem 90 | 469 of 565 | **472 of 565** |
 | Named differentials to stem 90 | 438 of 461 | 438 of 461 |
 
-No contradiction with print, in sources or targets. Without published classical data and orders the numbers for extensions by 2, η, ν and τ are the same, and 1,165 classes are open instead of 1,253.
+No contradiction with print, in sources or targets. Without published classical data and orders the numbers for extensions by 2, η and τ in this table are the same; two of the extensions by ν are missing, on 30.2.0 and on 66.6.0, and of the hidden values of $i$ and $p$ 1 and 5 are left instead of
+3 and 13. 1,165 classes are open instead of 1,253.
 
 ## 2. Proof trees
 
@@ -26,6 +27,7 @@ Each change of a verdict is a fact with a number. Its premises are the facts tha
 them, and the run goes on; at the end it says so and fails. `replay_proofs.py` derives each fact a second time from its premises alone: **all 12,260 derived facts follow** (47,116 in all; the others come from the tables).
 
 - The replay uses the same rules. It checks that the premises are complete, not that the rules are right.
+- Two kinds of facts it does not derive anew (found by a second reader, 2026-12-25): for the verdicts "dies classically" (`lasts`) and for rule E it checks that the rule applies to the class, and returns the verdict as it is in the file. A changed page or target would pass there.
 - Which τ-multiples are looked at is a choice of range and no premise. The first replay after the change of §3 failed for three facts because of this, and the replay now takes the range from the whole file.
 - The column `rests_on` is now exact: it names the inputs that the tree of this verdict reaches.
 - The trees may be larger than needed, never smaller. In a sample, rules M, P and K had many premises that could be left out one at a time.
@@ -53,7 +55,7 @@ $d_j$ hit; the part of filtration equal to that of $b$ can be removed by a chang
 that is a contradiction. The value holds for *every* α detected by $a$ if τ takes no class between the filtrations of $a$ and $b$ to a filtration up to that of $b$, and the program notes whether that is proved.
 
 **A trap.** Let $x$ and $y$ both support a $d_3$ with the same value. Then $x+y$ lives longer. So "$x$ is open on page 3 only" does not mean that no differential from its degree is longer. The first version missed this and reported
-a contradiction at (30,12), where $d_4(\tau d_0e_0+h_0^7h_5)=P^2d_0$. There is a test for it.
+a contradiction at (30,12), where $d_4(\tau^2d_0e_0+h_0^7h_5)=P^2d_0$. There is a test for it.
 
 ### Squares
 
@@ -76,6 +78,8 @@ Let $m$ and $f$ be two of τ, 2, η, ν, σ. Below, "$a$ goes to $b$ by $m$" mea
 
 ## 6. Beyond stem 90 (ours, computed, unrefereed; not entered in the atlas)
 
+Three entries need the published classical data and orders, and are not found without them: τ on 92.18.0, τ on 106.22.2 and η on τ·105.21.1.
+
 Classes are stem.filtration.index of our tables; the weight is that of the source.
 
 - **by τ:** 92.18.0 → τ²·92.19.0; 94.16.0 → 94.18.2 (for some element); 94.19.0 → τ·94.20.0; 95.20.0 → τ·95.21.0; τ²·95.21.0 → 95.22.1; 99.15.0 → 99.18.0 + 99.18.1; 99.20.0 → τ·99.21.0; 100.16.0 → 100.19.0 + 100.19.1 (for some); 100.17.0 → 100.19.0 + 100.19.1;
@@ -88,6 +92,7 @@ These are extensions over ℂ. Whether one of them changes the order or the shap
 
 ## 7. Limits and what is open
 
+- **The premises of an extension that the count forces are not complete** (a second reader, 2026-12-25): the facts that prove the other candidates to be zero are used but not listed, so such an extension cannot be replayed from its premises alone.
 - **Why 34 of 65 are missing.** A single open class in a degree is a joker in the count. Found are 15 of 22 hidden τ extensions to stem 59, 11 of 28 from 60 to 80, 5 of 15 from 81 to 90. More differentials (next steps 3 and 4 of `stems-procedure.md` §7) help directly.
 - The count uses dimensions only. The maps by 2, η, ν commute with all three maps and could exclude pairings. Not built.
 - Extensions are not yet facts of the ledger. They have premises, but no rule of the ledger reads them. Rule E could: a hidden extension excludes that its target is hit.

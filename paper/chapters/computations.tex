@@ -1,0 +1,298 @@
+\noindent Everything in this chapter except the inputs is ours, and nobody has refereed it. The rules below are used by programs that read published and computed tables; the tables are described, not reproduced. A proof here is a proof of the
+rule. That a program applies the rule correctly is a separate claim, and rests on tests only.
+
+\begin{node}{com:setting}
+Everything is over $\C$ and completed at $2$. $S$ is the motivic sphere spectrum, $S^{n,w}$ its suspensions, $\pi_{n,w}(X)=[S^{n,w},X]$. $\tau\in\pi_{0,-1}(S)$ realizes to the identity. There are cofibre sequences
+\[S^{0,-1}\xrightarrow{\tau}S\xrightarrow{i}C\tau\xrightarrow{p}S^{1,-1},\qquad S^{|f|}\xrightarrow{f}S\xrightarrow{j}M\xrightarrow{q}\Sigma S^{|f|},\]
+the second for $f\in\{2,\eta,\nu\}$, where $S^{|f|}$ is the sphere of the bidegree of $f$: $(0,0)$, $(1,1)$, $(3,2)$. $M/\tau$ is $M\wedge C\tau$.
+\begin{enumerate}
+\item $E_r(X)$ is the motivic Adams spectral sequence of a finite complex $X$ at $2$, $\Ext(X)=E_2(X)$, with tridegrees $(n,s,w)$: stem, Adams filtration, weight. $d_r$ goes from $(n,s,w)$ to $(n-1,s+r,w)$. It converges strongly, and in each stem $n\ge1$ and weight the filtration
+of $\pi_{n,w}(S)$ and $\pi_{n,w}(C\tau)$ is finite; in stem $0$ it is complete and separated (all this is part of the hypotheses here).
+\item A \emph{permanent cycle} is a class of $\Ext(X)$ on which all $d_r$ vanish. $x\in\Ext(X)$ \emph{survives to} $E_r$ if $d_2,\dots,d_{r-1}$ vanish on it. $B_r(X)\subset\Ext(X)$ is the set of classes that survive to $E_r$ and are $0$ there; its elements are
+represented by sums of targets of differentials shorter than $d_r$. For $x$ that survives to $E_r$, a class $t\in\Ext(X)$ \emph{represents} $d_r(x)$ if it survives to $E_r$ and its class there is $d_r(x)$. Two such $t$ differ by an element of $B_r(X)$.
+\item $\alpha\in\pi_{*,*}(X)$ is \emph{detected by} $x\in\Ext(X)$ if $x$ is a permanent cycle which is not $0$ on $E_\infty$, and $\alpha$ has the Adams filtration of $x$ and the class of $x$ in the associated graded group, which is $E_\infty(X)$.
+\item $\Ext(S)$ is $\F_2[\tau]$ in filtration $0$ and, in filtration $1$, the free $\F_2[\tau]$-module on classes $h_l$ in the stems $2^l-1$, $l\ge0$, of weight $2^{l-1}$ for $l\ge1$ and $0$ for $l=0$; $h_0h_j^2\ne0$ for $j\ge3$. $h_0,h_1,h_2$ detect $2,\eta,\nu$. Smash products give pairings $E_r(X)\otimes E_r(Y)\to E_r(X\wedge Y)$, for the finite $X$, $Y$ that occur here, with $d_r(ax)=d_r(a)x+a\,d_r(x)$, that represent the smash product on homotopy groups; in particular all spectral sequences are modules over $E_r(S)$.
+\item $E_r^{\mathrm{cl}}$ is the classical Adams spectral sequence of the sphere at $2$. Setting $\tau=1$ is a map of spectral sequences $\Ext(S)\to E_2^{\mathrm{cl}}$, multiplicative, with kernel the $\tau$-power torsion.
+\end{enumerate}
+\end{node}
+
+\begin{node}{inp:special-fibre}
+The motivic Adams spectral sequence of $C\tau$ is isomorphic to the algebraic Novikov spectral sequence at $2$, regraded: with $I=(2,v_1,\dots)$, $E_2^{(2w-s,a,w)}(C\tau)\cong\Ext^{s,2w}_{BP_*BP}(BP_*,I^{a-s}/I^{a-s+1})$, in stem $2w-s$, filtration $a$ and weight $w$. It converges to $\pi_{2w-s,w}(C\tau)\cong\Ext^{s,2w}_{BP_*BP}(BP_*,BP_*)$, completed at $2$.
+\end{node}
+
+\begin{node}{inp:boundary}
+Let $W\to X\to Y\xrightarrow{\partial}\Sigma W$ be a cofibre sequence for which $\partial$ induces $0$ on homology. Then the connecting homomorphism $\Ext^s(Y)\to\Ext^{s+1}(W)$ of the short exact sequence of homologies commutes with the differentials of the Adams spectral sequences, and the maps
+$E_\infty^s(Y)\to E_\infty^{s+1}(W)$ that it induces are those that $\partial_*$ induces on the associated graded groups. (The source proves it for the Adams spectral sequence of a homology theory on ordinary spectra. The proof uses only Adams resolutions and their cofibres; we use it for motivic homology over $\C$, and have not
+found this case in print.)
+\end{node}
+
+\begin{node}{com:ext-les}
+\begin{enumerate}
+\item Let $f\in\{2,\eta,\nu\}$ be detected by $h$. The maps $j$ and $q$ induce an exact sequence $\Ext^{s-1}(S^{|f|})\xrightarrow{h}\Ext^s(S)\xrightarrow{j}\Ext^s(M)\xrightarrow{q}\Ext^s(\Sigma S^{|f|})\xrightarrow{h}\Ext^{s+1}(\Sigma S)$, $s$ the filtration.
+\item The maps $i$ and $p$ induce an exact sequence $\Ext(S)\xrightarrow{\tau}\Ext(S)\xrightarrow{i}\Ext(C\tau)\xrightarrow{p}\Ext(S)\xrightarrow{\tau}\Ext(S)$, in which $p$ goes from $(n,s,w)$ to $(n-1,s+1,w+1)$.
+\item The map $p$ of (b) commutes with all $d_r$, and on $E_\infty$ it is the map that $p_*\colon\pi_{n,w}(C\tau)\to\pi_{n-1,w+1}(S)$ induces on associated graded groups, with the filtration raised by $1$.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item $f$ induces $0$ on motivic homology, so the homology of $M$ is an extension of comodules, and the long exact sequence of $\Ext$ has as boundary the multiplication by the class of this extension, which is $h$. $q$ is induced by a map of comodules, so it preserves the filtration.
+\item $\tau$ induces on motivic homology the injective multiplication by $\tau$. The short exact sequence of comodules is now that of the homology of $S^{0,-1}$, $S$, $C\tau$; its long exact sequence has as boundary a map
+$\Ext^{s}(C\tau)\to\Ext^{s+1}(S^{0,-1})$. This is $p$, up to the suspension.
+\item (c) is \nref{inp:boundary} for $S\to C\tau\to S^{1,-1}$, where $p$ is the third map of a cofibre sequence and induces $0$ on homology.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{com:ext}
+We have computed: $\Ext(S)$ over $\C$ with the weights, the power of $\tau$ that annihilates each generator, and products with $h_0,h_1,h_2$, for all $n,s$ with $n+s\le240$ (products by $h_0$, $h_1$, $h_2$ as far as their targets lie in this range); the $E_2$ page and the differentials $d_r$, $r\le14$, of $E_r(C\tau)$ to stem $150$ and Adams--Novikov
+filtration $40$.
+\end{node}
+\begin{nodecomputation}
+\emph{Input}: the motivic Steenrod algebra at $2$ over $\F_2[\tau]$ in its Milnor basis; for the second table $BP_*BP$ at $2$. \emph{Algorithm}: a free resolution that is minimal modulo $\tau$, computed degree by degree (program \texttt{cmot}); a minimal resolution over
+$BP_*BP$ modulo the ideal $(2,v_1,\dots)$, lifted to $BP_*BP$, and the filtration by the powers of this ideal (program \texttt{algnov}), read as $E_r(C\tau)$ by \nref{inp:special-fibre}. \emph{Output}: the files \texttt{data/ext/motivic-c-large.csv.gz} and the table
+\texttt{algnov-150.csv} in the repository of that program. \emph{Checks}: with $\tau=1$ the first table has the published classical dimensions in all bidegrees compared; $E_2(C\tau)$ of the second is what \nref{com:ext-les}(b) predicts from the first in all tridegrees with $0<n\le150$ that lie in the range of both tables. For
+$n+s\le30$ the values of $\Ext(S)$ are proved in Lean, for the algebra defined there. The note named above lists the rest. Nothing in these tables is a statement about homotopy groups.
+\end{nodecomputation}
+
+\begin{node}{com:bound}
+For $91\le n\le158$ the $2$-primary part of $\pi_n^s$ has at most $2^{b(n)}$ elements, with $b(n)$ in the following table, provided the data named in the argument are correct.
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{r|rrrrrrrrrr}
+&0&1&2&3&4&5&6&7&8&9\\\hline
+9&&13&15&18&17&29&22&18&18&26\\
+10&22&16&19&21&19&18&18&20&12&13\\
+11&23&31&25&27&24&28&25&23&29&36\\
+12&29&27&30&33&31&32&42&56&45&46\\
+13&43&40&43&46&50&55&47&37&36&45\\
+14&50&59&56&66&58&52&51&52&55&67\\
+15&65&51&47&45&53&59&64&80&85&\\
+\end{tabular}
+\end{center}
+The row gives the stem without its last digit, the column the last digit.
+\end{node}
+\begin{nodecomputation}
+\begin{steps}
+\item Let $e(n)=\sum_s\dim E_2^{\mathrm{cl},n,s}$ and let $c(n)$ be the codimension of the permanent cycles in stem $n$. The differentials into stem $n$ start in stem $n+1$, and the sum of their ranks is $c(n+1)$. So for $n>0$ the order of the
+$2$-primary part of $\pi_n^s$ is $2^{e(n)-c(n)-c(n+1)}$. For $n>0$ all these numbers are finite. Each lower bound for $c$ gives an upper bound for the order.
+\item \emph{Lower bounds for $c$.} In each bidegree the larger of two numbers is taken: the rank of $d_2$ plus a lower bound for the rank of $d_3$; and a count of the differentials of $E_r(C\tau)$ that start in classes over that bidegree. The
+arguments for both are in §§2 and 3 of the note named above and are not repeated here.
+\item \emph{Input}: the published $E_2$ page, its products and all $d_2$ to stem $200$ (Zenodo 8021736), the published $d_3$ to stem $90$ (Zenodo 6987157), the published differentials of $C\tau$ (Zenodo 6987227) and the tables of \nref{com:ext}.
+\emph{Algorithm}: \texttt{scripts/ext\_bounds.py}. \emph{Output}: \texttt{data/ext/stem-bounds-2.json}.\qedhere
+\end{steps}
+\end{nodecomputation}
+
+\begin{node}{com:bottom}
+Let $h\in\pi_{*,*}(S)$.
+\begin{enumerate}
+\item (Bottom cell.) Let $x\in\Ext(S)$ be a permanent cycle such that $i(x)$ is not $0$ on $E_\infty(C\tau)$, and let $A\subset\pi_{*,*}(C\tau)$ be the set of elements detected by $i(x)$. If $ha\ne0$ for all $a\in A$, then $h\alpha\ne0$ for every $\alpha\in\pi_{*,*}(S)$ detected by $x$.
+Moreover the filtration of $h\alpha$ is at most that of $h\,i(\alpha)$, and if they are equal and $y$ detects $h\alpha$, then $i(y)$ detects $h\,i(\alpha)$.
+\item (Top cell.) Let $y\in\Ext(C\tau)$ be a permanent cycle such that $p(y)$ is not $0$ on $E_\infty(S)$, and let $a$ be detected by $y$. Then $p(a)$ is detected by $p(y)$. If $ha$ is detected by $b$ and $p(b)$ is not $0$ on $E_\infty(S)$, then $h\,p(a)$ is detected by $p(b)$, up to the sign that comes from the suspension.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item A map of spectra does not lower the filtration, and it induces on associated graded groups the map of $E_\infty$ pages. So if $x$ detects $\alpha$ and $i(x)\ne0$ on $E_\infty(C\tau)$, then $i(x)$ detects $i(\alpha)$, that is, $i(\alpha)\in A$.
+\item $i$ is a map of modules over $\pi_{*,*}(S)$, so $i(h\alpha)=h\,i(\alpha)\ne0$; hence $h\alpha\ne0$. As $i$ does not lower filtrations, the filtration of $h\alpha$ is at most that of its image. If they are equal, the class of $i(h\alpha)$ in the associated graded group
+is the image of the class of $h\alpha$, which is $i(y)$. This is (a).
+\item $p$ raises the filtration by $1$, and on associated graded groups in this sense it is the map $p$ on $E_\infty$ (\nref{com:ext-les}(c)). So $p(a)$ is detected by $p(y)$ if $p(y)\ne0$ there. Apply this to $ha$ and $b$, and use $p(ha)=\pm h\,p(a)$.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{com:rule-h}
+Let $x,y\in\Ext(S)$, $r\ge2$, let $x$ survive to $E_r$, $d_r(x)=y$, where no differential shorter than $d_r$ hits the tridegree of $y$, and let $\tau y=0$ in $\Ext(S)$. Let $z\in\Ext(C\tau)$ with $p(z)=y$, and let $z$ survive to $E_s(C\tau)$. For $2\le q\le s$ let $W_q$ be the set of classes
+$w\in\Ext(S)$, in the tridegree of a $d_{r+q-1}$ of $\tau x$, such that $i(w)$ represents $d_q(z)$. If $W_q=\{0\}$ for $q<s$ and $W_s=\{w\}$, then $\tau x$ survives to $E_{r+s-1}$ and $w$ represents $d_{r+s-1}(\tau x)$.
+\end{node}
+\begin{nodesketch}
+The argument uses the synthetic sphere $\nu S$ of the $\C$-motivic Adams spectral sequence, with its parameter $\lambda$ and boundary maps $\partial$. We have not isolated the facts about it as inputs with locators; that is what is missing here.
+$d_r(x)=y$ means that some $Y\in\pi(\nu S)$ reduces to $y$ modulo $\lambda$ and is the boundary of a lift $\tilde x\in\pi(\nu S/\lambda^{r-1})$ of $x$. Since $\tau y=0$, $\tau Y=\lambda U_2$, and $U_2$ can be chosen such that $i(U_2)$ is the boundary of $z$. If $U_q$ reduces into $W_q=\{0\}$,
+then $U_q=\lambda U_{q+1}$, and $U_{q+1}$ reduces into $W_{q+1}$, because $\lambda$-power torsion reduces to targets of shorter differentials. So $\tau Y=\lambda^{s-1}U$ with $U$ reducing to $w$. As $\lambda^{r+s-2}U=\lambda^{r-1}\tau Y=0$, $U$ is the boundary of some
+$v\in\pi(\nu S/\lambda^{r+s-2})$, and $v$ reduces to $\tau x+c$ with $c$ a permanent cycle. Hence $d_{r+s-1}(\tau x)=d_{r+s-1}(\tau x+c)$ is represented by $w$.
+\end{nodesketch}
+
+\begin{node}{com:targets}
+\begin{enumerate}
+\item If $t\in\Ext(S)$ represents some $d_r(x)$, then $t$ is a permanent cycle. Sums of permanent cycles and their multiples by $\tau$ are permanent cycles.
+\item Let $(n,s)$ be a bidegree and $r\ge2$ such that no nonzero class of $E_2^{\mathrm{cl},n,s}$ survives to $E_{r+1}^{\mathrm{cl}}$. Let $x\in\Ext(S)$ lie in stem $n$ and filtration $s$, not annihilated by any power of $\tau$. Then no $\tau^kx$, $k\ge0$, survives to $E_{r+1}(S)$.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item $t$ survives to $E_r$, and $d_r(t)=d_rd_r(x)=0$ on $E_r$. On $E_{r+1}$ the class of $t$ is $0$, so all later differentials vanish on it. The differentials are additive, and $d_r(\tau x)=\tau d_r(x)$, as $\tau$ is a permanent cycle of filtration $0$. This is (a).
+\item If $\tau^kx$ survived to $E_{r+1}(S)$, its image under $\tau=1$ would survive to $E_{r+1}^{\mathrm{cl}}$ (\nref{com:setting}(e)). This image is that of $x$, and it is not $0$ because $x$ is not $\tau$-power torsion. That contradicts the assumption.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{com:rule-m}
+Let $M$ be the cofibre of $f\in\{2,\eta,\nu\}$, $h\in\{h_0,h_1,h_2\}$ the class that detects $f$, $e\in\Ext(S)$ with $he=0$, $z\in\Ext(M)$ with $q(z)=e$, and $\bar z$ the image of $z$ in $\Ext(M/\tau)$. Suppose $z$ survives to $E_r(M)$.
+\begin{enumerate}
+\item $\bar z$ and $e$ survive to $E_r$. There is $W\in\Ext(M)$ whose image $\overline W$ in $\Ext(M/\tau)$ represents $d_r(\bar z)$ and such that $q(W)$ represents $d_r(e)$.
+\item Suppose moreover that $d_r(\bar z)=0$, $d_r(e)=0$, $B_r(S)=0$ in the tridegree of $d_r(e)$, and that no $u\in\Ext(S)$ with $j(u)\ne0$ in the tridegree of $d_r(z)$ has the image of $j(u)$ in $B_r(M/\tau)$. Then $z$ survives to $E_{r+1}(M)$.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item The maps $q$ and $M\to M/\tau$ induce maps of spectral sequences. Let $W$ represent $d_r(z)$. Its images represent $d_r(q(z))=d_r(e)$ and $d_r(\bar z)$. This is (a).
+\item In (b), $q(W)$ represents $0$ on $E_r(S)$, so $q(W)\in B_r(S)=0$. By \nref{com:ext-les}(a) $W=j(u)$ for some $u\in\Ext(S)$. As $d_r(\bar z)=0$, $\overline W\in B_r(M/\tau)$. The last assumption gives $W=j(u)=0$, so $d_r(z)=0$.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{com:rule-p}
+Let $a\in\Ext(S)$ be a permanent cycle.
+\begin{enumerate}
+\item Products of permanent cycles are permanent cycles.
+\item Let $e\in\Ext(S)$ survive to $E_r$, let $t$ represent $d_r(e)$ and $v$ represent $d_r(ae)$. Then $at-v\in B_r(S)$. If $v\notin B_r(S)$, then $e$ does not survive to $E_{r+1}$.
+\item Let $e=ay+c$ with $c$ a permanent cycle, and let $y$ survive to $E_r$, with $d_r(y)$ represented by $t$. Then $e$ survives to $E_r$, and $at$ represents $d_r(e)$.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item $d_r(ax)=d_r(a)x+a\,d_r(x)=a\,d_r(x)$ on $E_r$ for every $x$ that survives to $E_r$; so $ax$ survives to $E_r$ too, by induction on $r$. For $x$ a permanent cycle this is (a), and with additivity it is (c).
+\item In (b), $at$ and $v$ both represent $d_r(ae)$, so they differ by an element of $B_r(S)$. If $e$ survived to $E_{r+1}$, then $d_r(e)=0$, so $d_r(ae)=0$ and $v\in B_r(S)$.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{com:rule-f}
+Let $M$ be the cofibre of $f\in\{2,\eta,\nu\}$, $h$ the class that detects $f$, $a\in\Ext(S)$ with $ha=0$, $z\in\Ext(M)$ with $q(z)=a$, and $y\in\Ext(S)$.
+\begin{enumerate}
+\item If $j(y)$ and $z$ survive to $E_r(M)$, then $ya$ survives to $E_r(S)$. If both are permanent cycles, so is $ya$.
+\item If moreover $d_r(j(y))=0$ on $E_r(M)$, $t$ represents $d_r(a)$, and $B_r(S)=0$ in the tridegree of $t$, then $yt$ represents $d_r(ya)$.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+Let $DM$ be the dual of $M$, and $\Sigma^V$ short for the suspension by $\Sigma S^{|f|}$.
+\begin{steps}
+\item The dual of the cofibre sequence of $f$ is $DM\xrightarrow{Dj}S\xrightarrow{Df}D(S^{|f|})$. $Df$ is $f$, desuspended, up to a unit of $\pi_{0,0}(S)$. So $DM\simeq\Sigma^{-V}M$, and under this equivalence $Dj$ is $\Sigma^{-V}q$, up to a unit, which is $1$ on $\Ext$ modulo $2$ in filtration $0$.
+\item The evaluation $\mathrm{ev}\colon M\wedge DM\to S$ induces a pairing of spectral sequences $\langle-,-\rangle\colon E_r(M)\otimes E_r(DM)\to E_r(S)$ with $d_r\langle u,v\rangle=\langle d_ru,v\rangle+\langle u,d_rv\rangle$, linear over $\Ext(S)$ on $E_2$. $\mathrm{ev}\circ(j\wedge1)\colon DM\to S$
+is $Dj$, by the definition of the dual map. With (1) this gives $\langle j(y),v\rangle=y\,q(v)$ for $y\in\Ext(S)$ and $v\in\Ext(M)$, where the degrees are shifted by $V$.
+\item So $ya=\langle j(y),z\rangle$. If both entries survive to $E_r$, or are permanent cycles, so is their product. This is (a).
+\item In (b), let $W\in\Ext(M)$ represent $d_r(z)$. Then $d_r(ya)=\langle d_r(j(y)),z\rangle+\langle j(y),W\rangle$ is represented by $y\,q(W)$. $q(W)$ represents $d_r(q(z))=d_r(a)$, so $q(W)-t\in B_r(S)=0$. Hence $q(W)=t$ in $\Ext(S)$.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{com:kervaire}
+Let $j\ge3$ and suppose there is $\theta\in\pi_{*,*}(S)$ detected by $h_j^2$ with $2\theta=0$. Let $M$ be the cofibre of $2$, with bottom cell $j_M\colon S\to M$. Then $j_M(h_{j+1})$ is a permanent cycle. So by \nref{com:rule-f}(a), $h_{j+1}a$ is a permanent cycle for each $a\in\Ext(S)$ with
+$h_0a=0$ that has a permanent cycle $z\in\Ext(M)$ with $q(z)=a$.
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item As $2\theta=0$, there is $x\in\pi_{*,*}(M)$ with $q(x)=\theta$, in stem $2^{j+1}-1$ and weight $2^j$. $q$ does not lower the filtration, and $\theta$ has filtration $2$; so $x$ has filtration at most $2$.
+\item Suppose it is $2$, and let $z\in\Ext(M)$ detect $x$. Then $q(z)$ is the class of $\theta$ in filtration $2$, so $q(z)=h_j^2$ up to targets of differentials. A target in filtration $2$ is a $d_2$ from filtration $0$, where $\Ext(S)$ lies in stem $0$; so $q(z)=h_j^2$. By \nref{com:ext-les}(a)
+$h_0h_j^2=0$, which is false for $j\ge3$ (\nref{com:setting}(d)).
+\item So $x$ is detected in filtration $0$ or $1$. By \nref{com:ext-les}(a), $\Ext(M)$ in these filtrations comes from $\Ext(S)$ in the stem $2^{j+1}-1$, by $j_M$, and from the classes $e\in\Ext(S)$ of stem $2^{j+1}-2$ with $h_0e=0$, by $q$. In filtration $0$ and in filtration $1$, where the generators over
+$\F_2[\tau]$ are the $h_l$ of stem $2^l-1$, there is no class in the even stem $2^{j+1}-2>0$. In stem $2^{j+1}-1$ and weight $2^j$ the only nonzero class is $h_{j+1}$. So $j_M(h_{j+1})$ detects $x$, and it is a permanent cycle.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{com:rules-e-k}
+\begin{enumerate}
+\item (Rule E.) Let $h\in\{2,\eta,\nu\}$, let $x\in\Ext(S)$ be such that $i(x)$ is a permanent cycle of $C\tau$ and not $0$ on $E_\infty(C\tau)$, and let $ha\ne0$ for all $a\in\pi_{*,*}(C\tau)$ detected by $i(x)$. Let $g$ be the largest filtration of such a product $ha$. If in the sum of the bidegrees (stem and weight) of $h$ and $x$ no class of $\Ext(S)$ of filtration larger than
+that of $x$ and at most $g$ can detect an element, then $x$ is not a permanent cycle. If $x$ is a permanent cycle and only one class $y$ is left, then $y$ is a permanent cycle.
+\item (Rule K, first part.) Let $t$ represent $d_r(x)$, $t=\sum e_l$, and let all $e_l$ survive to $E_q$. Then every sum of representatives of the $d_q(e_l)$ lies in $B_q(S)$.
+\item (Rule K, second part.) If $i(x)$ is a permanent cycle of $C\tau$ and $t$ represents $d_r(x)$, then $i(t)\in B_r(C\tau)$.
+\item (Targets of known deaths.) Suppose $x\in\Ext(S)$ does not survive to $E_{q+1}$, that $x$ is known to support no nonzero $d_r$ with $r\le q$ and $r\ne r_0$, and that every nonzero value of $d_{r_0}(x)$ is excluded except the one that $t$ represents. Then $t$ represents $d_{r_0}(x)$.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item (a): let $x$ be a permanent cycle. It is not $0$ on $E_\infty(S)$, since its image under $i$ is not; so some $\alpha$ is detected by it. By \nref{com:bottom}(a) $h\alpha\ne0$, and its filtration is larger than that of $x$, since $h$ has filtration $1$, and at most $g$. The class that detects
+$h\alpha$ is a permanent cycle. If no class is possible, this is a contradiction; if one is left, it is this one.
+\item (b): $t$ is a permanent cycle (\nref{com:targets}(a)), so $0=d_q(t)=\sum d_q(e_l)$ on $E_q$. (c): $i(t)$ represents $d_r(i(x))=0$.
+\item (d): $x$ supports a nonzero $d_r$ with $r\le q$, and only $r=r_0$ is possible.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{com:tau}
+Fix the stem and weight and consider the sequence
+\[\cdots\to\pi_{n+1,w}(C\tau)\xrightarrow{p}\pi_{n,w+1}(S)\xrightarrow{\tau}\pi_{n,w}(S)\xrightarrow{i}\pi_{n,w}(C\tau)\xrightarrow{p}\pi_{n-1,w+1}(S)\to\cdots,\qquad n\ge2.\]
+\begin{enumerate}
+\item On $E_\infty$ the three maps form a complex. Let $Z=\ker\tau/\im p$, $Y=\ker i/\im\tau$, $C=\ker p/\im i$ be its homology groups at $\pi_{n,w+1}(S)$, $\pi_{n,w}(S)$ and $\pi_{n,w}(C\tau)$. There is a spectral sequence that starts with these groups and ends with $0$, whose differentials go from $Z$ to $Y$, from
+$Y$ to $C$, and from $C$ to the group $Z$ one stem lower, always to a filtration strictly higher than that of the image on $E_\infty$. If a differential takes $a\in Z$ to $b\in Y$, $b\ne0$, there is $\alpha$ detected by a representative of $a$ such that $\tau\alpha$ is detected by a representative of $b$.
+\item Let $m,f\in\pi_{*,*}(S)$. Write $a\xrightarrow{m}b$ if $a$ is a permanent cycle, not $0$ on $E_\infty$, and $m\alpha$ is detected by $b$ for every $\alpha$ detected by $a$. If $a\xrightarrow{m}b$, $a\xrightarrow{f}z$ and $z\xrightarrow{m}y$, then $f\beta$ is detected by $y$ for some $\beta$ detected by $b$.
+\item If $a\xrightarrow{m}b$ and $b\xrightarrow{f}c$, then $f\alpha\ne0$ for every $\alpha$ detected by $a$.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item The sequence is exact, so it is an acyclic complex $K$. Filter it by the Adams filtrations, shifted by $1$ at each passage through $p$, so that the maps preserve the filtration (\nref{com:ext-les}(c)). The spectral sequence of this filtered complex has as $E_0$ the associated graded groups, which are the $E_\infty$ pages, with the
+three induced maps as $d_0$. These form a complex, and $E_1$ consists of $Z$, $Y$, $C$.
+\item We stop the sequence at stem $1$, where the filtrations are finite (\nref{com:setting}(a)); in stem $0$ $\tau$ is injective on $E_\infty(S)$, so nothing is lost there. So the spectral sequence converges to the homology of $K$, which is $0$. Its differential $d_l$, $l\ge1$, raises the filtration by $l$ and has the degree of the map of $K$; this gives the three kinds. $d_l(a)=b$ means: $a$ has a lift $\alpha\in K$ whose image under the
+map of $K$ has filtration $l$ higher and the class $b$ there, up to the images of earlier differentials; these can be removed by changing $\alpha$ by an element of higher filtration. This is (a).
+\item (b): let $\alpha$ be detected by $a$ and $\beta=m\alpha$; $b$ detects $\beta$. $f\alpha$ is detected by $z$, so $f\beta=\pm m(f\alpha)$ is detected by $y$, as signs do not matter modulo $2$.
+\item (c): $m(f\alpha)=\pm f(m\alpha)$ is detected by $c$, so it is not $0$, and $f\alpha\ne0$.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{com:odd}
+For the primes $3\le P\le23$ we have computed $\Ext_{BP_*BP}(BP_*,BP_*)$ at $P$, the $E_2$ page of the Adams--Novikov spectral sequence, in all internal degrees $t\le(2P-2)T$ with $T=78,137,185,416,432,670,765,965$ for $P=3,5,7,11,13,17,19,23$, with products by $\alpha_1$ and $\beta_1$. With the published differentials
+to stem $108$ and their multiples as input, the $3$-primary part of the cokernel of $J$ is $0$ in the stems $124$, $135$, $155$ and $158$, provided these data are correct.
+\end{node}
+\begin{nodecomputation}
+\begin{steps}
+\item \emph{Input}: the Hopf algebroid $BP_*BP$ at $P$ in the coordinates of the logarithm. \emph{Algorithm}: a minimal resolution over $BP_*BP$ modulo $I=(P,v_1,\dots)$, its lift modulo a power of $P$, and the filtration by powers of $I$ (program \texttt{oddnov}). \emph{Output}:
+\texttt{data/ext/adams-novikov-P.json}. \emph{Checks}: the ranks of the Adams $E_2$ page agree with an independent program in the ranges listed in the note; lines $1$ and $2$ and all lines to stem $(P^2+P)(2P-2)$ agree with the theorems in print, up to one misprint at $P=3$ described there.
+\item The order of the $3$-primary part of a stem is at most that of what is left of its column on any page. After the published differentials and their multiples by permanent cycles, nothing is left in the four stems beyond line $1$, where the image of $J$ is. The stems $124$ and $158$ are not of the form
+$4t-1$, so the image of $J$ has no $3$-primary part there, and the whole $3$-primary part of $\pi_{124}^s$ and $\pi_{158}^s$ is $0$.\qedhere
+\end{steps}
+\end{nodecomputation}
+
+\begin{node}{inp:machine-tables}
+In this statement stems and groups are classical and localized at $2$; $E_\infty$ is that of the Adams spectral sequence of the sphere, and $D_{11}$ is a class of $\Ext$ in stem $109$ and filtration $5$. We say that $2$ kills $x\in E_\infty$ if $x$ detects some $\alpha$ with $2\alpha=0$; and $x\to y$ means that $2\alpha$ is detected by $y$ for every $\alpha$ detected by $x$.
+\begin{enumerate}
+\item The following classes are a basis of $E_\infty$ in the stem, up to the classes named in the third column.
+\begin{center}\small
+\begin{tabular}{l|p{42mm}|p{34mm}|p{38mm}}
+stem&filtrations&undecided in the dataset&multiplication by $2$\\\hline
+$84$&$4,6,9,10,14$&&$2$ kills all five\\
+$91$&$9,12,13,45,46,47$&is filtration $9$ hit by $d_5(g_3)$?&$45\to46\to47$\\
+$92$&$5,6,7,10,12$&$d_5(g_3)$, $g_3$ in filtration $4$&$5\to6$; $2$ kills the others\\
+$97$&$7,9,9,12,13,48,49$&&$2$ kills all seven\\
+$109$&$8,9,10,10,13,15$&$d_5(D_{11})$&$13\to15$; $2$ kills the others\\
+$110$&$6,8,9,10,10,11,15,16,16$, $17,18,22$&&$10\to11$ for one class, $18\to22$; $2$ kills the others
+\end{tabular}
+\end{center}
+\item In stem $91$ no element detected in filtration $12$, $13$ or $45$ is divisible by $2$.
+\item $d_5(g_3)=h_6d_0^2\neq0$, which is the class in stem $91$ and filtration $9$.
+\item Over $\C$, $D_{11}$ has weight $57$ and is not divisible by $\tau$. Its image $i(D_{11})\in\Ext(C\tau)$ survives to $E_5(C\tau)$, and $d_5(i(D_{11}))=\Delta h_1h_6g\ne0$.
+\item Classically $d_2(D_{11})=0$, $d_2(h_3x_{101,8})\ne0$, and no differential shorter than $d_5$ hits stem $108$, filtration $10$.
+\end{enumerate}
+\end{node}
+
+\begin{node}{inp:odd-parts}
+The odd torsion of $\pi^s_k$ is $(\Z/3)^2$ for $k=84$, $(\Z/3)^3\oplus\Z/47$ for $k=91$, $(\Z/3)^2$ for $k=92$, and $0$ for $k=97$.
+\end{node}
+
+\begin{node}{com:stems-from-tables}
+\begin{enumerate}
+\item $\pi^s_{84}\cong(\Z/2)^5\oplus(\Z/3)^2$.
+\item $\pi^s_{91}\cong(\Z/2)^2\oplus\Z/8\oplus(\Z/3)^3\oplus\Z/47$.
+\item $\pi^s_{92}\cong(\Z/2)^3\oplus\Z/4\oplus(\Z/3)^2$.
+\item $\pi^s_{97}\cong(\Z/2)^7$.
+\item The $2$-primary part of $\pi^s_{109}$ is $(\Z/2)^4\oplus\Z/4$.
+\item The $2$-primary part of $\pi^s_{110}$ is $(\Z/2)^8\oplus(\Z/4)^2$.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+The odd parts are \nref{inp:odd-parts}, so let $A$ be the $2$-primary part of the stem, with its finite Adams filtration. References (a) to (e) are to \nref{inp:machine-tables}.
+\begin{steps}
+\item Let $K=\{\alpha\in A:2\alpha=0\}$ with the induced filtration. Its associated graded group is a subspace of $E_\infty$, and contains the classes that $2$ kills. If $x\to y$ and $x'$ is a sum of classes of the same filtration that $2$ kills, then $x+x'$ is not in it: let $\alpha$ be detected by
+$x+x'$, and $\alpha'$ with $2\alpha'=0$ by $x'$; then $\alpha-\alpha'$ is detected by $x$, so $2\alpha=2(\alpha-\alpha')\neq0$. In the table at most one class of each filtration has an arrow. So $\dim_{\F_2}K$ is the number of classes that $2$ kills, and this is the number of cyclic summands of $A$.
+\item Stems $84$ and $97$: $|A|=2^5$ and $2^7$, and $K$ has the same order. So $2A=0$.
+\item Stem $92$: by (c) $g_3$ does not survive, so $|A|=2^5$. By (1) there are $4$ summands. So $A\cong(\Z/2)^3\oplus\Z/4$.
+\item Stem $91$: by (c) the class in filtration $9$ is $0$ in $E_\infty$, so $|A|=2^5$. Let $F\subset A$ be the subgroup of filtration at least $45$; it has order $8$, and by the arrows it is cyclic, and its elements of filtration $45$ are its generators. By (b) every element of $2A$ has filtration at least $46$, so
+$2A\subset2F$, hence $2A=2F$, of order $4$. So $A$ has $5-2=3$ summands. $4A=4F\ne0$ and $8A=8F=0$. So $A\cong\Z/8\oplus(\Z/2)^2$.
+\item Stem $109$: we show $d_5(D_{11})\ne0$ classically. Over $\C$ let $d_r(D_{11})\ne0$ with $r<5$. Since $i(D_{11})$ survives to $E_5(C\tau)$, this is a condition on the targets, and our table of $\Ext$ (\nref{com:ext}) excludes it: for $r=2$ the target group is free over $\F_2[\tau]$, so $d_2$ would not vanish classically, but $d_2(D_{11})=0$ by (e); for $r=3$ the target group is $0$; for $r=4$ it is generated by $\tau y$ with $d_2(y)\ne0$, and $d_2(\tau y)=\tau d_2(y)\neq0$, so it has no class that survives to $E_4$. So $D_{11}$ survives to $E_5$, and $d_5(D_{11})$ is represented by some $w$ with $i(w)=\Delta h_1h_6g$ modulo targets of
+shorter differentials of $C\tau$. By the table $w=\Delta h_1h_6g+\epsilon\,\tau h_0h_3x_{101,8}$ with $\epsilon\in\{0,1\}$. The two classes have no $\tau$-torsion, so $w$ goes to a class that is not $0$ under $\tau=1$; by (e) no shorter differential hits it. So $d_5(D_{11})\neq0$ classically, and $|A|=2^6$. By (1)
+there are $5$ summands. So $A\cong(\Z/2)^4\oplus\Z/4$.
+\item Stem $110$: $|A|=2^{12}$, and by (1) there are $10$ summands. So $A$ is $(\Z/2)^8\oplus(\Z/4)^2$ or $(\Z/2)^9\oplus\Z/8$, and $|2A|=4$. Suppose the second case. Then $2A\cong\Z/4$, and it contains elements of filtration $11$ and, for the subgroup $A^{22}$ of filtration at least $22$, which has order $2$, $A^{22}\subset2A$. So
+$A^{22}=4A$. Now $\bar\kappa\in\pi^s_{20}$ has filtration $4$, and $\{w\}\in\pi^s_{45}$ filtration $9$, so $\bar\kappa\{w\}^2\in A^{22}=4A$. But its image in $\pi_{110}(\mathrm{tmf})$, whose $2$-primary part is $\Z/4$, is $2\kappa_4\ne0$ (\src{BrunerRognes2021}, Proposition 11.83, p.~499, and Table 9.4, p.~340), and
+$4$ kills this group. This is a contradiction.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{com:toda-65}
+The $3$-primary part of $\pi_{65}(S^9)$ is $(\Z/3)^3$.
+\end{node}
+\begin{nodesketch}
+All groups are $3$-primary; there is no unstable element of the $\alpha$-family in this stem. Toda's exact sequence (5.1.3) (\src{Toda2003}, p.~43) contains $\pi_{63}(S^7)\xrightarrow{E^2}\pi_{65}(S^9)\xrightarrow{H}Q$, where $Q\cong\Z/3$ is generated by an element $B^4$. By Toda's Proposition 5.1 (p.~45), with $m=4$, there is an element
+$P(E')$ of order $3$ in $\pi_{65}(S^9)$ with $HP(E')=\pm B^4\neq0$. So $H$ is onto and $\pi_{65}(S^9)\cong\im E^2\oplus\Z/3$. Toda's Theorem 6.1(3) (p.~63) lists two summands $\Z/3$, both in $\im E^2$. That $\im E^2$ is not larger we take from Toda's lists for $S^7$ and from the orders in his sequence at $S^7$, $S^9$ and $S^{11}$, which
+then fit; this last step is not carried out here. Toda's table 6.5 prints $(\Z/3)^2$.
+\end{nodesketch}

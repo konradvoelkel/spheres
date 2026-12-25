@@ -508,13 +508,17 @@ MAPS: dict[
             ("c2_exceptional", "exceptional"),
         )
     },
-    **{
-        ("fixed_points", kind): (
-            to,
-            lambda t, s: (dict(t), {"i": s["a"] - s["b"]}),
-        )
-        for kind, to in (("c2_su", "classical_so"), ("c2_sp", "classical_su"))
-    },
+    ("fixed_points", "c2_su"): (
+        "classical_so",
+        lambda t, s: (dict(t), {"i": s["a"] - s["b"]}),
+    ),
+    # the fixed points of Sp(n) are U(n), whose pi_1 is Z and not that of SU(n)
+    ("fixed_points", "c2_sp"): (
+        "classical_su",
+        lambda t, s: (
+            None if s["a"] - s["b"] == 1 else (dict(t), {"i": s["a"] - s["b"]})
+        ),
+    ),
     ("evaluation", "c2_su"): ("c2_unstable", _first_column),
     ("evaluation", "c2_sp"): (
         "c2_unstable",
