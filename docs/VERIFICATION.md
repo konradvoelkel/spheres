@@ -5163,3 +5163,13 @@ Read in the text layer; journal versions were not compared. No source was found 
   degrees 24 and 25 and $\pi_{26}(\operatorname{Sp}(6))=\mathbb{Z}/13!$; worked out by hand and, independently, by a search over all orders that fit the exact sequences at
   $p=3,\dots,13$: one solution each, the same. The $3$-component of $\pi_{26}(G_2)$ from the same sequences has the order Kachi and Mimura print. Not forced, and left open: the
   $3$-component in degree 29 below $\operatorname{SO}(15)$, and whether that of $\pi_{28}(\operatorname{SU}(3))$ (order 9) is cyclic.
+
+## Log, 2026-12-25 (Claude: the real forms of the groups; SPEC §13.58)
+
+- **Yokota**, *Exceptional Lie groups* (arXiv 0902.0431v1): Theorems 1.13.1 (p. 23), 2.14.1 (p. 67), 3.15.1 (p. 105, on the page image), 4.15.1 (p. 156) and 5.13.1 (p. 199), the polar decompositions of the 12 non-compact exceptional groups, with the
+  definitions before them; the others in the text layer. The proofs were not checked. His $Ss(16)$ is written $\operatorname{Spin}(16)/\mathbb{Z}_2$.
+- **Adams–Taïbi** (arXiv 1611.05956v2): Theorem 3.12, Corollary 3.15 and the text after Definition 4.1 (pp. 8–11), §10.1 (p. 30), and the table of the exceptional groups (p. 31, on the page image): the same 17 forms with the same types of $K$, and the real ranks.
+- **Mimura–Toda 1991**, on the page images: Theorem 4.11 and Corollary 4.12 of Ch. I (pp. 34–35; p. 34 in the text layer), the list in Ch. III §6 (p. 147), Remarks 7.18 and 7.19 of Ch. V (p. 304). Three misprints, in two corrections: `mimura_toda_1991_diii` and
+  `mimura_toda_1991_exceptional_subgroups`.
+- **Compared.** The dimensions in all 12 rows (E105). The groups of the five split forms with weight 0 of `c2_exceptional`: 74 cells, all equal; that atlas took the same $K$ from other sources.
+- **Our own steps.** $\pi_1$ from the finite quotient; the kernel of $\operatorname{GL}_m(\mathbb{H})\to\mathbb{R}_{>0}$ as $\operatorname{SL}_m(\mathbb{H})$; which involution belongs to which classical name.

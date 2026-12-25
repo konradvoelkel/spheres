@@ -6414,6 +6414,26 @@ references:
       All groups there are 2-primary components.
     read: >-
       Read in a scan, pp. 95–98 and 100–103 (§§6–7, the unitary groups).
+  - id: Yokota2009
+    type: preprint
+    authors: [Ichiro Yokota]
+    title: Exceptional Lie groups
+    year: 2009
+    arxiv: '0902.0431'
+    contains: >-
+      The compact exceptional groups as groups of linear maps, their involutions with the fixed points, and the polar decompositions of the non-compact real forms.
+    read: >-
+      Read as arXiv v1: the preface and the statements on the non-compact groups (§§1.13, 2.14, 3.15, 4.15, 5.13). The proofs were not checked.
+  - id: AdamsTaibi2016
+    type: preprint
+    authors: [Jeffrey Adams, Olivier Taïbi]
+    title: Galois and Cartan cohomology of real groups
+    year: 2016
+    arxiv: '1611.05956'
+    contains: >-
+      The correspondence between real forms and Cartan involutions (§3), the Cartan decomposition (§4), and tables of the real forms of the simple groups (§10).
+    read: >-
+      Read as arXiv v2: the introduction, §3, the start of §4 and the tables of §10. The proofs were not checked.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -25313,6 +25333,50 @@ element_tables:
       - {name: '\Delta(\iota_{41})', target: {n: 20}, source: {i: 39}, order: infinite, basis: true, suspends_to: '0', hopf_invariant: '2\iota_{39}', note: 'the Whitehead product $[\iota_{20},\iota_{20}]$, up to sign'}
       - {name: '\bar\zeta_{21}', target: {n: 21}, source: {i: 40}, order: 8, basis: true}
       - {name: '\bar\sigma_{21}', target: {n: 21}, source: {i: 40}, order: 2, basis: true}
+real_forms:
+  - id: exceptional_real_forms
+    title: The non-compact real forms of $G_2$, $F_4$, $E_6$, $E_7$ and $E_8$
+    status: proved
+    statement: >-
+      Each of the 12 groups is homeomorphic to $K\times\mathbb{R}^d$ with $K$ a maximal compact subgroup, so it has the homotopy groups of $K$. The groups are the real points of the simply
+      connected complex groups. The number in the name is $d-\dim K$.
+    citations:
+      - {ref: Yokota2009, locator: 'Theorems 1.13.1, 2.14.1, 3.15.1, 4.15.1 and 5.13.1 (v1)', role: transcribed_from, note: '$K$ and $d$'}
+      - {ref: AdamsTaibi2016, locator: '§10.2, table of the simply connected exceptional groups (v2, p. 31)', role: confirmation, note: 'the list of the forms, the type of $K$, the real rank, and which form is split'}
+      - {ref: MimuraToda1991, locator: 'Ch. V, Remarks 7.18 and 7.19 (p. 304)', role: confirmation, note: '$K$ with its finite quotient, where it has maximal rank'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: 'The five theorems, the table of Adams and Taïbi and the two remarks of Mimura and Toda read, partly on page images; the proofs were not checked. The three sources agree, but for two misprints in the third. The dimensions add up in every row (E105). That Yokota''s groups are the real points of the simply connected complex groups is his description of them as fixed points'}
+    added: '2026-12-25'
+    forms:
+      - {name: 'G_{2(2)}', compact: {atlas: exceptional, n: 2}, subgroup: '(\operatorname{Sp}(1)\times\operatorname{Sp}(1))/\mathbb{Z}_2', factors: [{atlas: classical_sp, n: 1}, {atlas: classical_sp, n: 1}], quotient: 2, euclidean: 8, index: 2, real_rank: 2, split: true, locator: 'Theorem 1.13.1 (p. 23)'}
+      - {name: 'F_{4(4)}', compact: {atlas: exceptional, n: 4}, subgroup: '(\operatorname{Sp}(1)\times\operatorname{Sp}(3))/\mathbb{Z}_2', factors: [{atlas: classical_sp, n: 1}, {atlas: classical_sp, n: 3}], quotient: 2, euclidean: 28, index: 4, real_rank: 4, split: true, locator: 'Theorem 2.14.1 (p. 67)'}
+      - {name: 'F_{4(-20)}', compact: {atlas: exceptional, n: 4}, subgroup: '\operatorname{Spin}(9)', factors: [{atlas: classical_so, n: 9}], euclidean: 16, index: -20, real_rank: 1, locator: 'Theorem 2.14.1 (p. 67)'}
+      - {name: 'E_{6(6)}', compact: {atlas: exceptional, n: 6}, subgroup: '\operatorname{Sp}(4)/\mathbb{Z}_2', factors: [{atlas: classical_sp, n: 4}], quotient: 2, euclidean: 42, index: 6, real_rank: 6, split: true, locator: 'Theorem 3.15.1 (p. 105)'}
+      - {name: 'E_{6(2)}', compact: {atlas: exceptional, n: 6}, subgroup: '(\operatorname{Sp}(1)\times\operatorname{SU}(6))/\mathbb{Z}_2', factors: [{atlas: classical_sp, n: 1}, {atlas: classical_su, n: 6}], quotient: 2, euclidean: 40, index: 2, real_rank: 4, locator: 'Theorem 3.15.1 (p. 105)'}
+      - {name: 'E_{6(-14)}', compact: {atlas: exceptional, n: 6}, subgroup: '(\operatorname{U}(1)\times\operatorname{Spin}(10))/\mathbb{Z}_4', factors: [{atlas: classical_so, n: 10}], circles: 1, quotient: 4, euclidean: 32, index: -14, real_rank: 2, locator: 'Theorem 3.15.1 (p. 105)'}
+      - {name: 'E_{6(-26)}', compact: {atlas: exceptional, n: 6}, subgroup: 'F_4', factors: [{atlas: exceptional, n: 4}], euclidean: 26, index: -26, real_rank: 2, locator: 'Theorem 3.15.1 (p. 105)'}
+      - {name: 'E_{7(7)}', compact: {atlas: exceptional, n: 7}, subgroup: '\operatorname{SU}(8)/\mathbb{Z}_2', factors: [{atlas: classical_su, n: 8}], quotient: 2, euclidean: 70, index: 7, real_rank: 7, split: true, locator: 'Theorem 4.15.1 (p. 156)'}
+      - {name: 'E_{7(-5)}', compact: {atlas: exceptional, n: 7}, subgroup: '(\operatorname{SU}(2)\times\operatorname{Spin}(12))/\mathbb{Z}_2', factors: [{atlas: classical_su, n: 2}, {atlas: classical_so, n: 12}], quotient: 2, euclidean: 64, index: -5, real_rank: 4, locator: 'Theorem 4.15.1 (p. 156)'}
+      - {name: 'E_{7(-25)}', compact: {atlas: exceptional, n: 7}, subgroup: '(\operatorname{U}(1)\times E_6)/\mathbb{Z}_3', factors: [{atlas: exceptional, n: 6}], circles: 1, quotient: 3, euclidean: 54, index: -25, real_rank: 3, locator: 'Theorem 4.15.1 (p. 156)'}
+      - {name: 'E_{8(8)}', compact: {atlas: exceptional, n: 8}, subgroup: '\operatorname{Spin}(16)/\mathbb{Z}_2', factors: [{atlas: classical_so, n: 16}], quotient: 2, euclidean: 128, index: 8, real_rank: 8, split: true, locator: 'Theorem 5.13.1 (p. 199)'}
+      - {name: 'E_{8(-24)}', compact: {atlas: exceptional, n: 8}, subgroup: '(\operatorname{SU}(2)\times E_7)/\mathbb{Z}_2', factors: [{atlas: classical_su, n: 2}, {atlas: exceptional, n: 7}], quotient: 2, euclidean: 112, index: -24, real_rank: 4, locator: 'Theorem 5.13.1 (p. 199)'}
+  - id: classical_real_forms
+    title: The non-compact real forms of the classical groups
+    status: proved
+    statement: >-
+      The families of non-compact real forms of $\operatorname{SL}_n$, $\operatorname{SO}_n$ and $\operatorname{Sp}_{2n}$ over $\mathbb{C}$, with a maximal compact subgroup $K$ of each.
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. I, Theorem 4.11 and Corollary 4.12 (pp. 34–35); Ch. III §6, list of the classical symmetric spaces (p. 147)', role: transcribed_from, note: 'the polar decompositions of the linear and symplectic groups; the involutions of the compact groups with their fixed points'}
+      - {ref: AdamsTaibi2016, locator: 'Corollary 3.15 and the text after Definition 4.1 (v2, p. 11); §10.1 (p. 30)', role: confirmation, note: 'real forms correspond to involutions, with the Cartan decomposition; the names of the groups'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: 'Read on page images. For SL_m(H), SU(p,q), SO(p,q), SO*(2n) and Sp(p,q) the source has the involution of the compact group; that K is its fixed points is Cartan''s correspondence as Adams and Taïbi state it, and matching the involution with the name of the group is our step. In (DIII) the source prints Sp(n) for U(n), entered as a correction'}
+    added: '2026-12-25'
+    forms:
+      - {name: '\operatorname{SL}_n(\mathbb{R})', compact: {atlas: classical_su, n: n}, subgroup: '\operatorname{SO}(n)', factors: [{atlas: classical_so, n: n}], split: true, locator: 'Corollary 4.12 (1) (p. 35)'}
+      - {name: '\operatorname{SL}_m(\mathbb{H})', compact: {atlas: classical_su, n: '2m'}, subgroup: '\operatorname{Sp}(m)', factors: [{atlas: classical_sp, n: m}], locator: 'Theorem 4.11 (p. 34); (AII) (p. 147)', note: 'the kernel of $\operatorname{GL}_m(\mathbb{H})\to\mathbb{R}_{>0}$'}
+      - {name: '\operatorname{SU}(p,q)', compact: {atlas: classical_su, n: p+q}, subgroup: 'S(\operatorname{U}(p)\times\operatorname{U}(q))', factors: [{atlas: classical_su, n: p}, {atlas: classical_su, n: q}], circles: 1, locator: '(AIII) (p. 147)'}
+      - {name: '\operatorname{SO}(p,q)', compact: {atlas: classical_so, n: p+q}, subgroup: 'S(\operatorname{O}(p)\times\operatorname{O}(q))', factors: [{atlas: classical_so, n: p}, {atlas: classical_so, n: q}], locator: '(BDI), (BDII) (p. 147)', note: 'two components for $p,q\geq1$; split for $|p-q|\leq1$'}
+      - {name: '\operatorname{SO}^*(2n)', compact: {atlas: classical_so, n: 2n}, subgroup: '\operatorname{U}(n)', factors: [{atlas: classical_su, n: n}], circles: 1, locator: '(DIII) (p. 147), with the correction'}
+      - {name: '\operatorname{Sp}_{2n}(\mathbb{R})', compact: {atlas: classical_sp, n: n}, subgroup: '\operatorname{U}(n)', factors: [{atlas: classical_su, n: n}], circles: 1, split: true, locator: 'Corollary 4.12 (2) (p. 35); (CI) (p. 147)'}
+      - {name: '\operatorname{Sp}(p,q)', compact: {atlas: classical_sp, n: p+q}, subgroup: '\operatorname{Sp}(p)\times\operatorname{Sp}(q)', factors: [{atlas: classical_sp, n: p}, {atlas: classical_sp, n: q}], locator: '(CII) (p. 147)'}
 relations:
   - id: stable_product_eta_times_eta_2
     atlas: classical_stable
@@ -36299,6 +36363,54 @@ errata:
       date: '2026-12-24'
       note: Read in arXiv v3, in the text layer; the published version was not compared. The exact sequence is our step.
     added: '2026-12-24'
+  - id: mimura_toda_1991_diii
+    kind: misprint
+    title: 'Mimura–Toda 1991, list of the classical symmetric spaces: (DIII) is $\operatorname{SO}(2n)/\operatorname{U}(n)$'
+    statement: >-
+      The list of the irreducible symmetric spaces of classical type gives (DIII) as $\operatorname{SO}(2n)/r(\operatorname{Sp}(n))$ with the involution $A\mapsto J_nAJ_n^{-1}$. The real matrices that commute
+      with $J_n$ are the complex ones, so the fixed points are $r(\operatorname{U}(n))$, of dimension $n^2$. The group $\operatorname{Sp}(n)$ has dimension $n(2n+1)$, more than
+      $\operatorname{SO}(2n)$ itself.
+    correction:
+      ref: MimuraToda1991
+      place: Ch. III §6, (DIII) (p. 147)
+      printed: $\operatorname{SO}(2n)/r(\operatorname{Sp}(n))$
+      correct: $\operatorname{SO}(2n)/r(\operatorname{U}(n))$
+    sources:
+      - {ref: MimuraToda1991, locator: 'Ch. III §6, (DIII) (p. 147)', says: '$\operatorname{SO}(2n)/r(\operatorname{Sp}(n))$, $\sigma(A)=J_nAJ_n^{-1}$'}
+    resolution:
+      state: resolved
+      text: Settled by the involution that the list itself gives.
+      by:
+        - {ref: MimuraToda1991, locator: 'Ch. III §6, (DIII) (p. 147)'}
+      basis: source
+    atlas_choice: The [table of real forms](/real-forms/) has $K=\operatorname{U}(n)$ for $\operatorname{SO}^*(2n)$.
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: Read on the page image. The fixed points and the dimensions are our step.}
+    added: '2026-12-25'
+  - id: mimura_toda_1991_exceptional_subgroups
+    kind: misprint
+    title: 'Mimura–Toda 1991, Remarks 7.18 and 7.19: a circle in (EVII), and a quotient by $\mathbb{Z}/2$ in $E_6$'
+    statement: >-
+      Remark 7.18 gives (EVII) as $E_7/(E_6\times A_1)$. The factor is a circle: $E_6\times A_1$ would have rank $7$ and dimension $81$, while Remark 7.19 lists $(E_6\times T)/\mathbb{Z}_3$ as
+      the subgroup of $E_7$. Remark 7.19 prints $(\operatorname{SU}(2)\times\operatorname{SU}(6))\subset E_6$ without a quotient. The subgroup is
+      $(\operatorname{SU}(2)\times\operatorname{SU}(6))/\mathbb{Z}_2$.
+    correction:
+      ref: MimuraToda1991
+      place: Ch. V, Remarks 7.18 and 7.19 (p. 304)
+      printed: $E_7/(E_6\times A_1)$; $(\operatorname{SU}(2)\times\operatorname{SU}(6))\subset E_6$
+      correct: $E_7/(E_6\times T)$; $(\operatorname{SU}(2)\times\operatorname{SU}(6))/\mathbb{Z}_2\subset E_6$
+    sources:
+      - {ref: MimuraToda1991, locator: 'Ch. V, Remarks 7.18 and 7.19 (p. 304)', says: '(EVII) with $E_6\times A_1$, then $(E_6\times T)/\mathbb{Z}_3\subset E_7$; $(\operatorname{SU}(2)\times\operatorname{SU}(6))\subset E_6$'}
+      - {ref: Yokota2009, locator: 'Theorems 3.15.1 (v1, p. 105) and 4.15.1 (p. 156)', says: '$(\operatorname{Sp}(1)\times\operatorname{SU}(6))/\mathbb{Z}_2$ in $E_{6(2)}$ and $(\operatorname{U}(1)\times E_6)/\mathbb{Z}_3$ in $E_{7(-25)}$'}
+      - {ref: AdamsTaibi2016, locator: '§10.2 (v2, p. 31)', says: 'types $A_5A_1$ in $E_6$ and $E_6T$ in $E_7$'}
+    resolution:
+      state: resolved
+      text: Settled by Yokota's theorems, and for (EVII) by the next remark of the book itself.
+      by:
+        - {ref: Yokota2009, locator: 'Theorems 3.15.1 (v1, p. 105) and 4.15.1 (p. 156)'}
+      basis: source
+    atlas_choice: The [table of real forms](/real-forms/) follows Yokota.
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: Read on the page image of the book and in the text layer and on the page image of the arXiv versions.}
+    added: '2026-12-25'
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization

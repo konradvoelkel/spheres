@@ -1439,6 +1439,7 @@ test("the sections beside the long pages", async ({ browser, baseURL }, testInfo
     "/ext/odd/",
     "/ext/odd/3/",
     "/ext/mod-tau/",
+    "/real-forms/",
   ]) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(path);
@@ -1469,6 +1470,20 @@ test("the sections beside the long pages", async ({ browser, baseURL }, testInfo
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
   await ctx.close();
+});
+
+test("the real forms: 17 exceptional ones, with the homotopy groups of the maximal compact subgroup", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/real-forms/");
+  await expect(page.locator("#exceptional ~ .tablewrap").first().locator("tbody tr")).toHaveCount(17);
+  // E8(8) has K = Spin(16)/(Z/2): pi_1 = Z/2, pi_7 = Z, pi_15 = Z + Z
+  const e8 = page.locator("#type-8 + .tablewrap tbody tr");
+  await expect(e8).toHaveCount(23);
+  for (const [i, tex] of [[1, "Z/2"], [7, "Z"], [15, "Z^2"]])
+    expect((await e8.nth(i - 1).locator("td").nth(1).innerText()).replace(/\s/g, "")).toBe(tex);
+  await page.goto("/exceptional/");
+  await expect(page.locator('#real-forms ~ p a[href="/real-forms/"]').first()).toBeVisible();
+  expect(w.errors).toEqual([]);
 });
 
 test("Techniques under Notes, where to start; wild guesses beside the open cells", async ({ browser, baseURL }) => {

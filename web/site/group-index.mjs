@@ -55,6 +55,11 @@ export function groupIndex(a) {
       '<p><a href="/first-unknown-stable-stem/">What is the first unknown stable stem?</a></p>'
     );
   }
+  if (/^(?:classical_(?:su|so|sp)|exceptional|c2_(?:su|spin|sp|exceptional))$/.test(a.id))
+    return (
+      '<h2 id="real-forms">Real forms</h2><p>The other real forms of these groups, such as SL<sub>n</sub>(ℝ), SO(p, q) and E<sub>8(8)</sub>, have the homotopy groups of ' +
+      'their maximal compact subgroups: <a href="/real-forms/">table of the real forms</a>.</p>'
+    );
   return "";
 }
 

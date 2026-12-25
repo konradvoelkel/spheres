@@ -3117,6 +3117,17 @@ Konrad, 2026-12-24: with seven atlases of groups (eight since §13.56) the one m
 - **Maps.** `c2_betti` from the split groups, `underlying` to the compact ones, `fixed_points`, `evaluation` to `c2_unstable`, `stabilization`, and `inclusion` for the exceptional isomorphisms.
 - **Lean** (2026-12-25). $\operatorname{SU}(n)$ with complex conjugation and $\operatorname{Sp}(n)$ with conjugation by $i$ are $C_2$-spaces (`C2SUPi`, `C2SpPi`), and their values are stated; $\operatorname{Spin}(n)$, the exceptional groups and the maps are not. A cell with $a=b$ is only a pointed set there (`research/lean-weaker-statements.md`).
 
+### 13.58 The real forms of the groups (Konrad, 2026-12-25: "Yes, build the table of real forms")
+
+- **A page, not an atlas**: `/real-forms/`. A real form is homeomorphic to $K\times\mathbb{R}^d$, $K$ a maximal compact subgroup, so there is no new homotopy: the page reads the groups of $K$ off the atlases of the compact groups when the site is
+  built. It lists the 17 real forms of $G_2$ to $E_8$ with their groups to degree 23, the seven classical families with a formula, and the forms of $\operatorname{SO}(8)$ as an example.
+- **Data** (`real_forms`): one item per source, one verification, a row per form: `compact` (its compact form), `subgroup` ($K$ in LaTeX), `factors` (the simple factors of $K$, each an atlas and a size, or an expression in a family), `circles`, `quotient`, `euclidean` ($d$), `index`
+  (the number in the name), `real_rank`, `split`. Such a table adds no value to a cell.
+- **E105**: the dimensions do not add up, or the index is not $d-\dim K$, or a form is listed twice.
+- **The sum** over the factors is integral where every factor is known integrally; else the parts at 2 and 3 are shown as far as every factor has them. $\pi_1$ follows from the circles and the finite quotient; this step is ours.
+- **Compared at every build**: the groups of the five split forms with weight 0 of `c2_exceptional`, where both are known. The build fails if they differ.
+- **Links** from the pages of the compact groups and of the groups with an involution, and from `/maps/`. No entry in the menu.
+
 ## 14. Contributions and moderation (implemented 2026-12-04, live since 2026-12-06; votes until 2026-12-23)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the
