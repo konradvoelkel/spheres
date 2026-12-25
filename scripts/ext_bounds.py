@@ -34,7 +34,7 @@ LAST: int = SUMMARY["complete_to_stem"]["classical"]
 KNOWN = 90  # Isaksen-Wang-Xu claim completeness to this stem
 type Bideg = tuple[int, int]  # stem, filtration
 type Trideg = tuple[int, int, int]  # and weight
-FMAX = 80  # above every class of a positive stem used here
+FMAX = 80  # no class of a positive stem used here lies above (the highest are at (159, 80) and (160, 79))
 ALGNOV = (
     "https://github.com/konradvoelkel/algnov/blob/20a36be/data/algnov-150.csv"
 )

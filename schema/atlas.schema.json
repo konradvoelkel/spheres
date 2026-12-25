@@ -168,6 +168,12 @@
         "$ref": "#/$defs/element_table"
       }
     },
+    "real_forms": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/form_table"
+      }
+    },
     "relations": {
       "type": "array",
       "items": {
@@ -3205,6 +3211,155 @@
         "added": {
           "type": "string",
           "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      }
+    },
+    "form_factor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "atlas",
+        "n"
+      ],
+      "description": "A compact simple group: its atlas and its size there, a number or, for a family, an expression such as p.",
+      "properties": {
+        "atlas": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "n": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        }
+      }
+    },
+    "form_table": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Real forms of simple groups with their maximal compact subgroups, transcribed from one source (SPEC §13.59). Adds no value to a cell; the page /real-forms/ reads the homotopy groups off the compact atlases.",
+      "required": [
+        "id",
+        "title",
+        "status",
+        "citations",
+        "verification",
+        "added",
+        "forms"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$",
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "proved",
+            "announced"
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "description": "Markdown with $...$ math, rendered by KaTeX with web/katex-macros.json."
+        },
+        "citations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/citation"
+          }
+        },
+        "verification": {
+          "$ref": "#/$defs/verification"
+        },
+        "added": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "forms": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "compact",
+              "subgroup",
+              "factors"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "description": "LaTeX, the group of real points; unique (E105)."
+              },
+              "compact": {
+                "$ref": "#/$defs/form_factor",
+                "description": "The compact form."
+              },
+              "subgroup": {
+                "type": "string",
+                "minLength": 1,
+                "description": "LaTeX, a maximal compact subgroup K."
+              },
+              "factors": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/form_factor"
+                },
+                "description": "The simple factors of K. K has the homotopy groups of their product in degrees ≥ 2."
+              },
+              "circles": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "The dimension of the centre of K, if positive."
+              },
+              "quotient": {
+                "type": "integer",
+                "minimum": 2,
+                "description": "K is the quotient of the product of its simply connected factors and circles by a cyclic group of this order."
+              },
+              "euclidean": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "d, where the group is homeomorphic to K × ℝ^d."
+              },
+              "index": {
+                "type": "integer",
+                "description": "The number in brackets in the name: d − dim K (E105)."
+              },
+              "real_rank": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "split": {
+                "const": true
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Where in the cited works this form is."
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Markdown with $...$ math."
+              }
+            }
+          }
         }
       }
     },

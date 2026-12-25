@@ -5141,4 +5141,24 @@ theorem g2_degree_25.n2_i25 :
   sorry
 -- ATLAS-STUB-END: g2_degree_25.n2_i25
 
+-- ATLAS-STUB-BEGIN: g2_degrees_26_28_integral.n2_i26  sha256:7638f655e7cee9c5
+/-- Atlas table cell `g2_degrees_26_28_integral.n2_i26`: $\pi_{26}(G_2)$ and $\pi_{28}(G_2)$, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/43680 + Z/6. See https://spheres.konradvoelkel.com/exceptional/t/g2_degrees_26_28_integral/ -/
+theorem g2_degrees_26_28_integral.n2_i26 :
+    Nonempty (Additive (G2Pi 26) ≃+ ZMod 43680 × ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: g2_degrees_26_28_integral.n2_i26
+
+-- ATLAS-STUB-BEGIN: g2_degrees_26_28_integral.n2_i28  sha256:ede541203361868f
+/-- Atlas table cell `g2_degrees_26_28_integral.n2_i28`: $\pi_{26}(G_2)$ and $\pi_{28}(G_2)$, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/exceptional/t/g2_degrees_26_28_integral/ -/
+theorem g2_degrees_26_28_integral.n2_i28 :
+    Nonempty (Additive (G2Pi 28) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: g2_degrees_26_28_integral.n2_i28
+
 end AtlasOfSpheres.Exceptional

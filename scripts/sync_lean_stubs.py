@@ -61,9 +61,9 @@ INTERFACE = {
     "MotivicSp": "MotivicGroups",
     "MotivicSpin": "MotivicGroups",
     "MotivicExceptional": "MotivicGroups",
-    "C2SU": "Equivariant",
+    "C2SU": "EquivariantGroups",
     "C2Spin": "Equivariant",
-    "C2Sp": "Equivariant",
+    "C2Sp": "EquivariantGroups",
     "C2Exceptional": "Equivariant",
     "Maps.lean": "Maps",
 }

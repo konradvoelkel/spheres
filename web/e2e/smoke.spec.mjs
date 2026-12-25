@@ -1438,7 +1438,9 @@ test("the sections beside the long pages", async ({ browser, baseURL }, testInfo
     "/ext/large/",
     "/ext/odd/",
     "/ext/odd/3/",
+    "/ext/motivic-r/",
     "/ext/mod-tau/",
+    "/real-forms/",
   ]) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(path);
@@ -1469,6 +1471,20 @@ test("the sections beside the long pages", async ({ browser, baseURL }, testInfo
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
   await ctx.close();
+});
+
+test("the real forms: 17 exceptional ones, with the homotopy groups of the maximal compact subgroup", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/real-forms/");
+  await expect(page.locator("#exceptional ~ .tablewrap").first().locator("tbody tr")).toHaveCount(17);
+  // E8(8) has K = Spin(16)/(Z/2): pi_1 = Z/2, pi_7 = Z, pi_15 = Z + Z
+  const e8 = page.locator("#type-8 + .tablewrap tbody tr");
+  await expect(e8).toHaveCount(23);
+  for (const [i, tex] of [[1, "Z/2"], [7, "Z"], [15, "Z^2"]])
+    expect((await e8.nth(i - 1).locator("td").nth(1).innerText()).replace(/\s/g, "")).toBe(tex);
+  await page.goto("/exceptional/");
+  await expect(page.locator('#real-forms ~ p a[href="/real-forms/"]').first()).toBeVisible();
+  expect(w.errors).toEqual([]);
 });
 
 test("Techniques under Notes, where to start; wild guesses beside the open cells", async ({ browser, baseURL }) => {
@@ -2137,7 +2153,7 @@ test("item page: the other atlases in a few lines, about a quarter of the page's
   const body = html.slice(html.indexOf("<body"));
   const sec = html.slice(html.indexOf("<h2>In the other atlases</h2>"), html.indexOf('<h2 id="lean">'));
   expect(extractedWords(sec) / extractedWords(body)).toBeLessThan(0.27); // 0.25 until the window of the stable atlas grew to 67
-  expect(sec.match(/for p = /g)?.length).toBe(2); // two lines name the primes, once each
+  expect(sec.match(/for p = /g)?.length).toBe(3); // three lines name the primes, once each
   expect(sec).toContain(">2</a>, <a ");
   expect(sec).toMatch(/<details class="more"><summary>And \d+ links about whose map nothing is recorded<\/summary>/);
   expect(sec).toContain("π₆₂(S¹)"); // every cell is still named, as text
@@ -3043,7 +3059,7 @@ test("the Ext pages: a class of the chart leads to its line, τ = 1 to the other
   await page.locator("#c-14-4 a").click();
   await expect(page).toHaveURL(/\/ext\/motivic-c\/#c-14-4-8$/);
   await expect(page.locator("#c-14-4-8 b")).toHaveText("d₀");
-  await expect(page.locator("#gaps + p + div tbody tr")).toHaveCount(7);
+  await expect(page.locator("#gaps + p + div tbody tr")).toHaveCount(6);
   await page.goto("/ext/classical/");
   await expect(page.locator("svg.ext-chart")).toHaveCount(3);
   await page.locator('svg.ext-chart a[href="#c-62-2"]').click();
@@ -3140,6 +3156,17 @@ test("the odd primes: one page per prime, and every link to a class has its line
     const links = await page.locator('main a[href^="#"]').evaluateAll((es) => es.map((e) => e.getAttribute("href").slice(1)));
     expect(links.filter((x) => !ids.includes(x)), String(p)).toEqual([]);
   }
+  expect(w.errors).toEqual([]);
+});
+
+test("over ℝ: ten printed tables, with the power of ρ written, and no scrolling sideways on a phone", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/ext/motivic-r/");
+  await expect(page.locator("main table")).toHaveCount(10);
+  await expect(page.locator("#table-12 ~ .tablewrap").first().locator("tbody tr")).toHaveCount(10);
+  await expect(page.locator('main nav.subnav [aria-current="page"]')).toHaveText("Over ℝ");
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   expect(w.errors).toEqual([]);
 });
 
@@ -3246,7 +3273,7 @@ test("the page of a sphere names Toda's generators at 2, and so does the drawer 
   await expect(row.locator("td").nth(1)).toHaveText("8"); // sigma' has order 8
   await row.locator('a[href*="/stem/7/"]').click();
   await expect(page.locator("#generators")).toBeVisible();
-  await page.goto("/classical-unstable/s/22/"); // stable in this range: nothing of its own
+  await page.goto("/classical-unstable/s/34/"); // no table of generators reaches it
   await expect(page.locator("#generators")).toHaveCount(0);
   await page.goto("/classical-unstable/#cell=7_14");
   await expect(page.getByText("at the prime 2:")).toBeVisible();

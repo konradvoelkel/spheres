@@ -366,3 +366,10 @@ def test_where_a_map_sends_a_cell(
     map_kind: str, kind: str, cell: Any, image: Any
 ) -> None:
     assert transform(map_kind, kind, MAPS[map_kind, kind][0], *cell) == image
+
+
+def test_fixed_points_of_sp_skip_degree_one() -> None:
+    """Sp(n) has the fixed points U(n); pi_1(U(n)) = Z is not pi_1(SU(n)) = 0."""
+    _, send = MAPS["fixed_points", "c2_sp"]
+    assert send({"n": 3}, {"a": 2, "b": 1}) is None
+    assert send({"n": 3}, {"a": 3, "b": 1}) == ({"n": 3}, {"i": 2})
