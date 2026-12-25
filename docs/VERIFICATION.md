@@ -5319,3 +5319,10 @@ All on page images of the journal versions.
   `mimura_toda_1991_exceptional_subgroups`.
 - **Compared.** The dimensions in all 12 rows (E105). The groups of the five split forms with weight 0 of `c2_exceptional`: 74 cells, all equal; that atlas took the same $K$ from other sources.
 - **Our own steps.** $\pi_1$ from the finite quotient; the kernel of $\operatorname{GL}_m(\mathbb{H})\to\mathbb{R}_{>0}$ as $\operatorname{SL}_m(\mathbb{H})$; which involution belongs to which classical name.
+
+## Log, 2026-12-25 (Claude: a misprint in Röndigs–Spitzweck–Østvær, Corollary 3.53)
+
+- **Read on page images** by the session that wrote the note on quadratic forms, and again in the text layer before the entry: Röndigs–Spitzweck–Østvær (arXiv 1604.00365v2), Corollary 3.53 (p. 37), $\mathbb{Q}^s$ at $(-1,\text{odd})$ over a
+  totally imaginary number field; Ananyevskiy–Levine–Panin (arXiv 1504.04860v1), Remark 5 (p. 10), $\dim H^1(K,\mathbb{Q}(n))=r_2$ for $n$ even and $r_1+r_2$ for $n$ odd; Ormsby–Østvær (arXiv 1310.2970v2), §8.5 (p. 26), $H^1(k;\mathbb{Q}(2))=\mathbb{Q}^{r_2}$.
+- **Entered** as `rondigs_spitzweck_ostvaer_2019_corollary_3_53_weights`, on Konrad's word. No value of the atlas rests on the corollary.
+- **Not done.** The published version (Annals 189) was not compared, Borel's paper was not read, the authors were not asked. Why the text says "odd" is our guess.

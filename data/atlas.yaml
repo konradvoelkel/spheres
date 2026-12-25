@@ -38192,6 +38192,46 @@ errata:
       date: '2026-12-15'
       note: Ormsby–Østvær v2, pp. 26–27, and Röndigs–Spitzweck–Østvær v2, pp. 57–58, read on page images. The evaluation over $\mathbb{F}_q$ (cohomological dimension 1; Quillen's $K_3(\mathbb{F}_q)$) is the atlas's; the authors have not been asked.
     added: '2026-12-15'
+  - id: rondigs_spitzweck_ostvaer_2019_corollary_3_53_weights
+    kind: misprint
+    title: 'Röndigs–Spitzweck–Østvær 2019, Corollary 3.53: over an imaginary number field the rational groups in $s=-1$ sit in every weight $q\leq-2$, not in the odd weights'
+    statement: "For a totally imaginary number field with $s$ pairs of complex embeddings, the corollary prints $\\pi_{p,q}(\\mathbb{1})\\otimes\\mathbb{Q}\\cong\\mathbb{Q}^s$ at $(p,q)=(-1,\\text{odd})$, and $0$ in all degrees other than these, $(0,0)$ and $(-1,-1)$. But $\\pi_{-1,q}(\\mathbb{1})\\otimes\\mathbb{Q}=H^1(k,\\mathbb{Q}(-q))$ has dimension $s$ for every $q\\leq-2$, even or odd, and is $0$ for $q\\geq0$. For $q=-2$ this is $K_3(k)\\otimes\\mathbb{Q}$. The part of the corollary about finite fields is not affected."
+    correction:
+      ref: RondigsSpitzweckOstvaer2019
+      place: 'Corollary 3.53 (v2, p. 37), totally imaginary number fields'
+      printed: '$\mathbb{Q}^s$ at $(p,q)=(-1,\text{odd})$'
+      correct: '$\mathbb{Q}^s$ at $(p,q)=(-1,q)$ for all $q\leq-2$'
+    sources:
+      - ref: RondigsSpitzweckOstvaer2019
+        locator: Corollary 3.53 (v2, p. 37)
+        says: $\mathbb{Q}^s$ at $(-1,\text{odd})$, $\mathbb{Q}^\infty$ at $(-1,-1)$, $\mathbb{Q}$ at $(0,0)$, $0$ otherwise
+      - ref: AnanyevskiyLevinePanin2017
+        locator: Remark 5 (v1, p. 10)
+        says: for a number field, $H^1(K,\mathbb{Q}(n))$ has dimension $r_2$ for $n$ even and $r_1+r_2$ for $n$ odd, so $r_2$ in both cases when $r_1=0$
+      - ref: OrmsbyOstvaer2014
+        locator: §8.5 (v2, p. 26)
+        says: for a nonreal number field, $\pi_{1-2\alpha}\otimes\mathbb{Q}=H^1(k;\mathbb{Q}(2))=\mathbb{Q}^{r_2}$; in the atlas's indices this is $(-1,-2)$
+    about:
+      - atlas: motivic_stable
+        source:
+          s: -1
+          w: -2
+    resolution:
+      state: resolved
+      text: Two other papers give rank $r_2$ in weight $-2$. The proof of the corollary rests on Borel's ranks of the K-groups, which are nonzero in odd K-theory degree $2n-1$ for every weight $n\geq2$; "odd" may come from there.
+      by:
+        - ref: AnanyevskiyLevinePanin2017
+          locator: Remark 5 (v1, p. 10)
+        - ref: OrmsbyOstvaer2014
+          locator: §8.5 (v2, p. 26)
+      basis: atlas
+    atlas_choice: 'None: no cell takes its value from this corollary. The rational groups in weight $w\leq-2$ are those of `dfjk_rational_stems_fields`.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: The three places read on page images of the arXiv versions named. The published version (Annals 189) was not compared, Borel's paper was not read, and the authors have not been asked.
+    added: '2026-12-25'
   - id: toda_2003_cell_9_56
     kind: error
     title: 'Toda 2003, table 6.5 and Theorem 6.1(3): $\pi_{65}(S^9)$ at 3 should be $(\mathbb{Z}/3)^3$, not $(\mathbb{Z}/3)^2$'
