@@ -1,0 +1,337 @@
+title: Motivic spheres
+part: Motivic homotopy
+reason: The values that follow from Morel's theorems by contraction, proved here; then the values of the 
+  literature beyond them, cited.
+nodes:
+  - label: ms:vanishing
+    kind: theorem
+    title: Vanishing below the diagonal
+    state: complete
+    origin: literature
+    atlas: [morel_vanishing]
+    uses: [inp:morel-contraction, inp:morel-connectivity]
+  - label: ms:line
+    kind: theorem
+    title: The Milnor–Witt line
+    state: complete
+    origin: literature
+    atlas: [morel_line, a2_minus_0_line]
+    uses: [mot:kmw, inp:morel-contraction, inp:contraction-kmw, inp:morel-sphere, ms:vanishing]
+  - label: ms:simplicial
+    kind: theorem
+    title: Simplicial spheres
+    state: complete
+    origin: literature
+    atlas: [simplicial_sphere_degree, simplicial_sphere_contracted, simplicial_circle_higher_vanishing, 
+          simplicial_circle_contracted]
+    uses: [mot:contraction, inp:morel-contraction, mot:constant, inp:morel-sphere]
+  - label: ms:gm
+    kind: theorem
+    title: The multiplicative group
+    state: complete
+    origin: literature
+    atlas: [gm_pi_0_0, gm_pi_1_1, gm_discrete_vanishing, gm_higher_contractions]
+    uses: [mot:contraction, mot:constant]
+    lean: [gm_pi_0_0, gm_pi_1_1, gm_discrete_vanishing, gm_higher_contractions]
+  - label: ms:gm-smash
+    kind: theorem
+    title: Smash powers of the multiplicative group
+    state: complete
+    origin: atlas
+    atlas: [gm_smash_discrete_vanishing, gm_smash_higher_contractions]
+    uses: [mot:contraction, mot:constant]
+  - label: ms:hopf
+    kind: theorem
+    title: The projective line and the punctured plane
+    state: complete
+    origin: literature
+    atlas: [hopf_iso]
+    uses: [inp:morel-contraction, mot:covering, ms:vanishing]
+  - label: inp:p1-contraction
+    kind: input
+    title: The fundamental group of the projective line
+    state: cited
+    origin: literature
+    sources:
+      - [Morel2012, ms Corollary 6.34]
+  - label: ms:p1
+    kind: theorem
+    title: Contractions of the fundamental group of the projective line
+    state: complete
+    origin: literature
+    atlas: [p1_contracted_witt, pi_3_2_of_s_2_1]
+    uses: [mot:kmw, inp:morel-contraction, inp:contraction-kmw, mot:constant, inp:p1-contraction]
+  - label: at:afh-rational-vanishing-above-weight
+    kind: theorem
+    title: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$, $a\geq b+2$
+    state: cited
+    origin: literature
+    atlas: [afh_rational_vanishing_above_weight]
+    text: atlas
+  - label: at:afh-rational-vanishing-above-weight-a-eq-b-plus-1
+    kind: theorem
+    title: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$, $a=b+1$
+    state: cited
+    origin: literature
+    atlas: [afh_rational_vanishing_above_weight_a_eq_b_plus_1]
+    text: atlas
+  - label: at:afh-rational-vanishing-above-weight-a-eq-b
+    kind: theorem
+    title: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$, $a=b$
+    state: cited
+    origin: literature
+    atlas: [afh_rational_vanishing_above_weight_a_eq_b]
+    text: atlas
+  - label: at:pi1-s1-gm-even
+    kind: theorem
+    title: $\pi_1$ of $S^1\wedge\mathbb{G}_m^{\wedge i}$, even $i\geq4$
+    state: cited
+    origin: literature
+    atlas: [pi1_s1_gm_even]
+    text: atlas
+  - label: at:pi1-s1-gm-odd
+    kind: theorem
+    title: $\pi_1$ of $S^1\wedge\mathbb{G}_m^{\wedge i}$, odd $i\geq3$
+    state: cited
+    origin: literature
+    atlas: [pi1_s1_gm_odd]
+    text: atlas
+  - label: at:abh-first-stem-punctured
+    kind: theorem
+    title: First stem of $\mathbb{A}^d\smallsetminus0$ for $d\geq4$
+    state: cited
+    origin: literature
+    atlas: [abh_first_stem_punctured]
+    text: atlas
+  - label: at:abh-first-stem-punctured-high
+    kind: theorem
+    title: First stem of $\mathbb{A}^d\smallsetminus0$ for $d\geq4$, at $j\geq d+3$
+    state: cited
+    origin: literature
+    atlas: [abh_first_stem_punctured_high]
+    text: atlas
+  - label: at:abh-first-stem-s3
+    kind: theorem
+    title: First stem of $S^{3+d,d}$, $d\geq4$
+    state: cited
+    origin: literature
+    atlas: [abh_first_stem_s3]
+    text: atlas
+  - label: at:abh-rso-first-stem-stable-range
+    kind: theorem
+    title: First stem of $S^{s+d,d}$ in weight $r-d\leq-6$, from the stable first stem
+    state: cited
+    origin: literature
+    atlas: [abh_rso_first_stem_stable_range]
+    text: atlas
+  - label: at:abh-p1-smash-stable
+    kind: theorem
+    title: Stabilization of $\pi_{n+1}((\mathbb{P}^1)^{\wedge n})$, characteristic $0$
+    state: cited
+    origin: literature
+    atlas: [abh_p1_smash_stable]
+    text: atlas
+  - label: at:afw-nu-kernel
+    kind: theorem
+    title: $\KM_{n+2}/24$ inside $\pi_{n+1}((\mathbb{P}^1)^{\wedge n})$, $n\geq4$
+    state: cited
+    origin: literature
+    atlas: [afw_nu_kernel]
+    text: atlas
+  - label: at:aww-a3-witt-line
+    kind: theorem
+    title: The Witt line of $\pi_3(\mathbb{A}^3\smallsetminus0)$
+    state: cited
+    origin: literature
+    atlas: [aww_a3_witt_line]
+    text: atlas
+  - label: at:aww-first-stem-s-j-3
+    kind: theorem
+    title: $\pi_{j+1}(S^j_s\wedge\mathbb{G}_m^{\wedge3})$, $j\geq4$
+    state: cited
+    origin: literature
+    atlas: [aww_first_stem_s_j_3]
+    text: atlas
+  - label: at:aww-z24-line
+    kind: theorem
+    title: $\mathbb{Z}/24$ in $\pi_{j+6,5}(S^j_s\wedge\mathbb{G}_m^{\wedge3})$
+    state: cited
+    origin: literature
+    atlas: [aww_z24_line]
+    text: atlas
+  - label: at:pi2-sl2-contractions-nonsplit
+    kind: theorem
+    title: $\pi_{2+m,m}$ of $\mathbb{A}^2\smallsetminus0$, $m=1,2$
+    state: cited
+    origin: literature
+    atlas: [pi2_sl2_contractions_nonsplit]
+    text: atlas
+  - label: at:pi2-sl2-contraction-3
+    kind: theorem
+    title: $\pi_{5,3}$ of $\mathbb{A}^2\smallsetminus0$
+    state: cited
+    origin: literature
+    atlas: [pi2_sl2_contraction_3]
+    text: atlas
+  - label: at:pi2-sl2-contractions-high
+    kind: theorem
+    title: $\pi_{2+m,m}$ of $\mathbb{A}^2\smallsetminus0$, $m\geq4$
+    state: cited
+    origin: literature
+    atlas: [pi2_sl2_contractions_high]
+    text: atlas
+  - label: at:abh-first-stem-suspended
+    kind: theorem
+    title: First stem of $S^s_s\wedge\mathbb{G}_m^{\wedge d}$, $s\geq4$
+    state: cited
+    origin: literature
+    atlas: [abh_first_stem_suspended]
+    text: atlas
+  - label: at:afh-rational-punctured-affine-space
+    kind: theorem
+    title: Rationally, the sections of $\pi_{i,0}(\mathbb{A}^n\smallsetminus0)$ are motivic cohomology 
+      (Asok–Fasel–Hopkins)
+    state: cited
+    origin: literature
+    atlas: [afh_rational_punctured_affine_space]
+    text: atlas
+  - label: at:abh-s2-first-stem-char0
+    kind: theorem
+    title: First stem of $S^{2+d,d}$, char. $0$
+    state: cited
+    origin: literature
+    atlas: [abh_s2_first_stem_char0]
+    text: atlas
+  - label: at:pi-1-0-of-s-2-1
+    kind: theorem
+    title: The $\mathbb{A}^1$-fundamental sheaf of $\mathbb{P}^1$
+    state: cited
+    origin: literature
+    atlas: [pi_1_0_of_s_2_1]
+    text: atlas
+  - label: at:pi-2-1-of-s-2-1-alg-closed
+    kind: theorem
+    title: $[\mathbb{P}^1,\mathbb{P}^1]$ over an algebraically closed field
+    state: cited
+    origin: literature
+    atlas: [pi_2_1_of_s_2_1_alg_closed]
+    text: atlas
+  - label: at:pi-2-1-of-s-2-1-sections
+    kind: theorem
+    title: $[\mathbb{P}^1,\mathbb{P}^1]$
+    state: cited
+    origin: literature
+    atlas: [pi_2_1_of_s_2_1_sections]
+    text: atlas
+  - label: at:pi-2-1-of-s-2-1-sheaf
+    kind: theorem
+    title: Contracted fundamental sheaf of $\mathbb{P}^1$
+    state: cited
+    origin: literature
+    atlas: [pi_2_1_of_s_2_1_sheaf]
+    text: atlas
+  - label: at:abh-pi-5-2-of-s-3-1-c
+    kind: theorem
+    title: $\pi_{5,2}(S^2_s\wedge\mathbb{G}_m)$ over $\mathbb{C}$
+    state: cited
+    origin: literature
+    atlas: [abh_pi_5_2_of_s_3_1_c]
+    text: atlas
+  - label: at:abh-pi-6-3-of-s-3-1-c
+    kind: theorem
+    title: $\pi_{6,3}(S^2_s\wedge\mathbb{G}_m)$ over $\mathbb{C}$
+    state: cited
+    origin: literature
+    atlas: [abh_pi_6_3_of_s_3_1_c]
+    text: atlas
+  - label: at:pi-2-0-of-s-3-2
+    kind: theorem
+    title: $\pi_2$ of $\mathbb{A}^2\smallsetminus0$ (equivalently of $\mathrm{SL}_2$)
+    state: cited
+    origin: literature
+    atlas: [pi_2_0_of_s_3_2]
+    text: atlas
+  - label: at:spec-z-pi-2-2-of-s-3-2
+    kind: theorem
+    title: Connectivity of $\mathbb{A}^2\smallsetminus0$ over $\operatorname{Spec}\mathbb{Z}$
+    state: cited
+    origin: literature
+    atlas: [spec_z_pi_2_2_of_s_3_2]
+    text: atlas
+  - label: at:pi-3-2-of-s-3-2-sections
+    kind: theorem
+    title: $\mathbb{A}^1$-Brouwer degree of $\mathbb{A}^2\smallsetminus0$
+    state: cited
+    origin: literature
+    atlas: [pi_3_2_of_s_3_2_sections]
+    text: atlas
+  - label: at:pi-5-3-of-s-3-2-c
+    kind: theorem
+    title: $\pi_{5,3}(\mathbb{A}^2\smallsetminus0)$ over $\mathbb{C}$
+    state: cited
+    origin: literature
+    atlas: [pi_5_3_of_s_3_2_c]
+    text: atlas
+  - label: at:pi-6-4-of-s-3-2-c
+    kind: theorem
+    title: $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$ over $\mathbb{C}$
+    state: cited
+    origin: literature
+    atlas: [pi_6_4_of_s_3_2_c]
+    text: atlas
+  - label: at:pi-6-4-of-s-3-2-three-part
+    kind: theorem
+    title: The 3-part of $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$ over nonreal fields
+    state: cited
+    origin: literature
+    atlas: [pi_6_4_of_s_3_2_three_part]
+    text: atlas
+  - label: at:pi-3-0-of-s-5-3
+    kind: theorem
+    title: $\pi_3$ of $\mathbb{A}^3\smallsetminus0$
+    state: cited
+    origin: literature
+    atlas: [pi_3_0_of_s_5_3]
+    text: atlas
+  - label: at:pi-8-5-of-s-5-3-c
+    kind: theorem
+    title: $\pi_{8,5}(\mathbb{A}^3\smallsetminus0)$ over $\mathbb{C}$
+    state: cited
+    origin: literature
+    atlas: [pi_8_5_of_s_5_3_c]
+    text: atlas
+  - label: at:pi-8-5-of-s-5-3
+    kind: theorem
+    title: $\pi_{8,5}(\mathbb{A}^3\smallsetminus0)$, the $24$ of $\nu$ glued to the Witt sheaf
+    state: cited
+    origin: literature
+    atlas: [pi_8_5_of_s_5_3]
+    text: atlas
+  - label: at:afw-pi-4-0-of-s-6-3
+    kind: theorem
+    title: $\pi_4$ of $(\mathbb{P}^1)^{\wedge3}$
+    state: cited
+    origin: literature
+    atlas: [afw_pi_4_0_of_s_6_3]
+    text: atlas
+  - label: at:pi-4-0-of-s-6-3
+    kind: theorem
+    title: Stabilization of $\pi_4((\mathbb{P}^1)^{\wedge3})$
+    state: cited
+    origin: literature
+    atlas: [pi_4_0_of_s_6_3]
+    text: atlas
+  - label: at:afw-pi-9-5-of-s-6-3
+    kind: theorem
+    title: $\pi_{9,5}$ of $(\mathbb{P}^1)^{\wedge3}$
+    state: cited
+    origin: literature
+    atlas: [afw_pi_9_5_of_s_6_3]
+    text: atlas
+  - label: at:afw-pi-10-6-of-s-6-3
+    kind: theorem
+    title: A vanishing sheaf of $(\mathbb{P}^1)^{\wedge3}$
+    state: cited
+    origin: literature
+    atlas: [afw_pi_10_6_of_s_6_3]
+    text: atlas

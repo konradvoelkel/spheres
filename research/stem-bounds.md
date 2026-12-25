@@ -24,7 +24,7 @@ its kernel is $\tau\tilde E_2$. A bidegree is $k=(n,f)$.
 
 Let $s(n,f)$ be the dimension of $E_2^{n,f}$ minus that of the permanent cycles. Every differential into stem $n$ comes from stem $n+1$, so
 $\dim E_\infty^{n}=\dim E_2^{n}-\sum_f s(n,f)-\sum_f s(n+1,f)$ for $n>0$. Lower bounds for $s$ give the claim. The program takes in each bidegree the larger
-of two: (a) the rank of $d_2$ plus a lower bound for the rank of $d_3$ (§2); (b) a count from $C\tau$ (§3).
+of two: (a) the rank of $d_2$ plus a lower bound for the rank of $d_3$ (§2); (b) a count from $C\tau$ (§3). With `--tmf` a third is taken: (c) a rank in tmf (§3a).
 
 ## 2. The differential $d_3$
 
@@ -70,10 +70,22 @@ $\tilde E_{p+1}$. ∎
 **Count.** Under T, $\dim E_2^{k}-\dim(\text{permanent cycles})$ in the graded piece $F^w/F^{w+1}$ is at least $N-(c-\varphi)$.
 *Proof.* Let $x\in F^wE_2$ be a permanent cycle and $\tilde x$ a lift of weight $w$. By the Lemma $d_r\tilde x=0$ for $r\le R$, so $i\tilde x$ survives to
 $E_{R+1}(C\tau)$. The elements of $E_2(C\tau)^{n,f,w}$ that survive have dimension at most $c-N$. $F^w/F^{w+1}$ embeds into the $\varphi$-dimensional quotient of
-$E_2(C\tau)^{n,f,w}$ spanned by the free generators, so the permanent cycles have dimension at most $c-N$ there. ∎
+the subspace $\operatorname{coker}\tau\subset E_2(C\tau)^{n,f,w}$ by the images of the torsion classes, and there the class of $x$ is the image of $i\tilde x$, so the permanent cycles have dimension at most $c-N$ there. ∎
 The graded pieces of $k$ are added over $w$.
 
+## 3a. tmf (2026-12-25)
+
+The unit map $\varphi$ of tmf is a map of spectral sequences, so it takes permanent cycles to permanent cycles. Let $V\subset E_2^k$ be the span of the classes whose image in $\mathrm{Ext}_{A(2)}$ is known, and $Z$ the
+classes there that are hit or have no known differential. The permanent cycles in $V$ lie in the kernel of $(d_2,\varphi)\colon V\to E_2^{n-1,f+2}\oplus\mathrm{Ext}_{A(2)}^k/Z$, so $s(k)$ is at least the rank of this map.
+The equations of $\varphi(d_3x)=d_3(\varphi x)$ are used in §2 as well. (D5) The ring $\mathrm{Ext}_{A(2)}$, $\varphi$ on generators and the differentials of tmf: Lin, Wang, Xu (Zenodo 14272279); their differentials of the sphere are not read.
+
+It says more in 120 places and lowers all 68 bounds, by 1 to 6 (the largest: 157, 80 to 74). `data/ext/stem-bounds-2.json` keeps both columns; §5 is about the first. Tests: no contradiction with the published differentials to stem 90, with their $d_3$ to stem 0, 60 and 90
+(the rank found rises to 412 of 499); none with Lin–Wang–Xu in the stems 91 to 127 (813 of their 1042 differentials found). The second is the weaker test, since they use the same table of tmf.
+
 ## 4. Tests
+
+These are about the bounds without tmf.
+
 
 - Every published $d_2$ to stem 159 obeys the weight rule (2835 nonzero values).
 - $E_2(C\tau)$ predicted from (D4) equals the curated table in every tridegree with $0<n\le110$ inside the range of (D4), after dropping the second lines of
@@ -92,7 +104,7 @@ The graded pieces of $k$ are added over $w$.
 - (D3′) beyond stem 120, against the same tables 18–28 (stems 122 to 127, $s\le25$, all 375 classes): in every bidegree the rank of $d_2$ is theirs, the rank of $d_3$ is
   theirs where the program decides $d_3$, and the program never finds more differentials than they list (107 found, 164 listed with a value). In stem 127 they
   have $d_2(h_0^ih_7)$ for $i\le14$ and $d_3(h_0^ih_7)$ for $15\le i\le24$, the lengths of `algnov`. For the other stems above 120 and for higher filtrations we know no published table.
-- The whole data set of Lin, Wang, Xu (Zenodo 14272279), stems 91 to 127, by ranks in every bidegree (`--lwx`): $d_2$ is theirs everywhere, $d_3$ in all 328 bidegrees
+- The whole data set of Lin, Wang, Xu (Zenodo 14272279), stems 91 to 127 (their stems below 91 are not compared here), by ranks in every bidegree (`--lwx`): $d_2$ is theirs everywhere, $d_3$ in all 328 bidegrees
   where both decide it (106 nonzero), and nowhere does the program find more differentials than their data allow. It finds 772 of the 1042 they list. The bounds lie above
   the upper ends of `data/ext/stem-ranges-lwx-2.json` in all 37 stems.
 - The table to 240 in place of 231 (2026-12-23) contains the old one unchanged. It lowers 22 bounds, by the additional equations: 101, 102, 104, 105, 117, 118,
@@ -102,6 +114,8 @@ The graded pieces of $k$ are added over $w$.
 
 ## 5. What the bounds depend on
 
+- *The published $d_3$ to stem 90 (D2).* They matter for nearly every bound, since the Leibniz rule carries them on. Without any of them (`--seed 0`, 2026-12-25) 66 of the 68 bounds are higher, all but those of 95 and 103:
+  by at most 10 (147: 52 to 62), for instance 94: 17 to 20, 125: 32 to 40, 141: 59 to 67, 158: 85 to 90.
 - *What (D3′) adds to (D3) up to stem 120: four differentials of $C\tau$ above filtration 40, where the machine table ends.* With (D3) alone the bounds are 94: 19 (not 17), 95: 31 (29),
   110: 25 (23), 111: 33 (31); all others below 120 are the same.
   - 94 and 95 rest on $d_4$ from $(95,41,48)$ and $(95,42,48)$. Both are published: $d_4(P^6h_0^4Q')=P^{10}h_0d_0$ and

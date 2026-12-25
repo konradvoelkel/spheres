@@ -391,6 +391,9 @@ def test_transform_lands_in_the_target_kind(
             "fixed_points",
         ):
             stable = False
+        # the fixed points of Sp(n) are U(n): no map to SU(n) in degree 1
+        if (map_kind, from_kind) == ("fixed_points", "c2_sp"):
+            stable = ts[1]["a"] - ts[1]["b"] == 1
         assert (out is not None) == (
             stable == (map_kind == "stable_j_homomorphism")
         )

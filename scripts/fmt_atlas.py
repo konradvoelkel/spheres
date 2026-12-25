@@ -36,6 +36,7 @@ TOP = [
     "families",
     "tables",
     "element_tables",
+    "real_forms",
     "relations",
     "entries",
     "notes",

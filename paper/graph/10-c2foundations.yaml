@@ -1,0 +1,79 @@
+title: Spheres with an involution
+part: Equivariant homotopy for the group of order two
+reason: Equivariant maps are built cell by cell, on the fixed points first and then on free cells; so this 
+  part needs only the ordinary spheres and one lemma on free cells.
+nodes:
+  - label: c2:spheres
+    kind: definition
+    title: Representation spheres
+    state: complete
+    origin: background
+  - label: c2s:def
+    kind: definition
+    title: Equivariant stable stems
+    state: complete
+    origin: background
+    uses: [c2:spheres]
+  - label: c2:cells
+    kind: lemma
+    title: The cells of a representation sphere
+    state: complete
+    origin: literature
+  - label: c2:cofibre
+    kind: proposition
+    title: Adding a sign coordinate
+    state: complete
+    origin: literature
+    uses: [c2:cells]
+  - label: c2:extension
+    kind: proposition
+    title: Extension over free cells
+    state: complete
+    origin: literature
+  - label: c2:fixed-iso
+    kind: theorem
+    title: The fixed point map below the underlying dimension
+    state: complete
+    origin: literature
+    atlas: [c2_fixed_points_trivial_source, c2_fixed_points_below_underlying, c2_fixed_points_underlying_edge]
+    uses: [sph:vanishing, c2:cells, c2:extension]
+    lean: [c2_fixed_points_trivial_source, c2_fixed_points_below_underlying, c2_fixed_points_underlying_edge]
+  - label: c2:vanishing
+    kind: theorem
+    title: Vanishing
+    state: complete
+    origin: literature
+    atlas: [c2_unstable_vanishing, c2_unstable_sign_target_vanishing]
+    uses: [sph:vanishing, c2:fixed-iso]
+    lean: [c2_unstable_vanishing, c2_unstable_sign_target_vanishing]
+  - label: c2:trivial-target
+    kind: theorem
+    title: Targets with trivial action
+    state: complete
+    origin: literature
+    atlas: [c2_trivial_target_sign_row, c2_trivial_target_two_sign_row]
+    uses: [conv:composition, sph:degree]
+    lean: [c2_trivial_target_sign_row, c2_trivial_target_two_sign_row]
+  - label: inp:c2-freudenthal
+    kind: input
+    title: The equivariant suspension theorem
+    state: cited
+    origin: literature
+    sources:
+      - [May1996, Theorem IX.1.4 (ms p. 95)]
+  - label: c2:freudenthal
+    kind: theorem
+    title: The equivariant stable range
+    state: complete
+    origin: literature
+    atlas: [c2_freudenthal_iso, c2_freudenthal_edge]
+    uses: [sph:vanishing, c2s:def, inp:c2-freudenthal]
+    lean: [c2_freudenthal_iso, c2_freudenthal_edge]
+  - label: c2:degree
+    kind: theorem
+    title: Equivariant degrees
+    state: complete
+    origin: literature
+    atlas: [c2_equivariant_degree, c2_sign_suspended_self_maps]
+    uses: [sph:degree, c2:cofibre, c2:fixed-iso, c2:freudenthal]
+    lean: [c2_equivariant_degree, c2_sign_suspended_self_maps]

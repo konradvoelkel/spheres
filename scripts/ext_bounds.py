@@ -1,12 +1,13 @@
 """Upper bounds for the 2-primary stable stems from published differentials (research/stem-bounds.md has the argument).
 
-    uv run python scripts/ext_bounds.py --reference DIR --algnov FILE [--seed 90] [--without STEM,FILTRATION,WEIGHT ...] [--lwx DIR] [--write]
+    uv run python scripts/ext_bounds.py --reference DIR --algnov FILE [--seed 90] [--without STEM,FILTRATION,WEIGHT ...] [--tmf DIR] [--lwx DIR] [--write]
 
 DIR holds the unpacked data sets 8021736 (Ext, products, d_2; Beauvais-Feisthauer, Chua, Chatham), 6987157 (Adams charts) and 6987227 (algebraic
 Novikov; both Isaksen, Wang, Xu) of Zenodo. FILE is data/algnov-150.csv of github.com/konradvoelkel/algnov: the algebraic Novikov spectral sequence by
 the atlas's own program; every run compares it with the published machine table. Without it the published table is used alone. --seed: the published d_3 are used up to this stem; what is derived beyond is compared with the
 published differentials up to stem 90. --without withholds what FILE says about a tridegree of the cofibre
-and shows which bounds rise: so one sees what each rests on. --write puts the bounds into data/ext/stem-bounds-2.json."""
+and shows which bounds rise: so one sees what each rests on. --tmf: the same once more with the unit map of tmf
+(`tmf_map.py`, files of Zenodo 14272279), the last column. --write puts the bounds into data/ext/stem-bounds-2.json."""
 
 from __future__ import annotations
 
@@ -34,7 +35,7 @@ LAST: int = SUMMARY["complete_to_stem"]["classical"]
 KNOWN = 90  # Isaksen-Wang-Xu claim completeness to this stem
 type Bideg = tuple[int, int]  # stem, filtration
 type Trideg = tuple[int, int, int]  # and weight
-FMAX = 80  # above every class of a positive stem used here
+FMAX = 80  # no class of a positive stem used here lies above (the highest are at (159, 80) and (160, 79))
 ALGNOV = (
     "https://github.com/konradvoelkel/algnov/blob/20a36be/data/algnov-150.csv"
 )
@@ -667,6 +668,20 @@ class Bounds:
                     if m > 0 and self.torsion_free(k, w, max(d)):
                         c += m
             self.s[k] = max(c, self.r2[k] + self.r3[k])
+        self.add_up()
+
+    def use_tmf(self, unit: Any) -> int:
+        """What must map to a class of tmf with a differential does not survive either (`tmf_map.UnitMap`); the number of places where that says more."""
+        more = 0
+        for k, v in self.s.items():
+            s = unit.stopped(k)
+            if s > v:
+                self.s[k] = s
+                more += 1
+        self.add_up()
+        return more
+
+    def add_up(self) -> None:
         S: Counter[int] = Counter()
         e2: Counter[int] = Counter()
         for k, v in self.s.items():
@@ -737,6 +752,21 @@ class Bounds:
         }
 
 
+def report(b: Bounds, lwx: Path | None) -> None:
+    c = b.compare()
+    for k, v in c.items():
+        print(f"{k}: {v}")
+    if (
+        c["too many"]
+        or c["d3 wrong"]
+        or c["stems below the published E_infinity"]
+    ):
+        raise SystemExit("contradicts the published differentials")
+    if lwx:
+        for name, v in b.compare_lwx(lwx).items():
+            print(f"Lin-Wang-Xu, {name}: {v}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(
         description=__doc__,
@@ -751,6 +781,7 @@ def main() -> None:
         default=[],
         type=lambda s: tuple(int(x) for x in s.split(",")),
     )
+    ap.add_argument("--tmf", type=Path, help="folder of Zenodo 14272279")
     ap.add_argument("--lwx", type=Path, help="folder of Zenodo 14272279")
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args()
@@ -771,18 +802,7 @@ def main() -> None:
         "highest filtration listed:",
         b.machine_top,
     )
-    c = b.compare()
-    for k, v in c.items():
-        print(f"{k}: {v}")
-    if (
-        c["too many"]
-        or c["d3 wrong"]
-        or c["stems below the published E_infinity"]
-    ):
-        raise SystemExit("contradicts the published differentials")
-    if a.lwx:
-        for name, v in b.compare_lwx(a.lwx).items():
-            print(f"Lin-Wang-Xu, {name}: {v}")
+    report(b, a.lwx)
     out = [[n, b.after_d2[n], b.bound[n]] for n in range(KNOWN + 1, b.N)]
     print(" ".join(f"{n}:{x}/{y}" for n, x, y in out))
     if a.without:
@@ -791,19 +811,32 @@ def main() -> None:
             "higher without these:",
             {n: f"{full[n]} -> {y}" for n, _, y in out if y != full[n]},
         )
+    if a.tmf:
+        from ext_pages import ThirdPage
+        from tmf_map import Tmf
+
+        third = ThirdPage(None, a.tmf, Tmf(a.tmf, LAST))
+        t = Bounds(
+            a.reference, a.seed, a.algnov, without=a.without, extra=third
+        )
+        print("with tmf: more in", t.use_tmf(third.unit), "places")
+        report(t, a.lwx)
+        out = [[*r, t.bound[r[0]]] for r in out]
+        print(" ".join(f"{n}:{x}/{y}" for n, _, x, y in out))
     if a.write:
-        if a.seed != KNOWN or not a.algnov or a.without:
+        if a.seed != KNOWN or not a.algnov or not a.tmf or a.without:
             raise SystemExit(
-                "--write needs the default seed, --algnov and no --without"
+                "--write needs the default seed, --algnov, --tmf and no --without"
             )
         doc = {
-            "columns": ["stem", "after_d2", "bound"],
+            "columns": ["stem", "after_d2", "bound", "bound_with_tmf"],
             "seed": KNOWN,
             "sources": [
                 "zenodo:8021736",
                 "zenodo:6987157",
                 "zenodo:6987227",
                 ALGNOV,
+                "zenodo:14272279 (tmf and the map S -> tmf)",
             ],
             "rows": out,
         }

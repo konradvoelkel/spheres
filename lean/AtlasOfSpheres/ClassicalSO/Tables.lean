@@ -3561,4 +3561,754 @@ theorem yang_2026_so_29.n6_i29 :
   sorry
 -- ATLAS-STUB-END: yang_2026_so_29.n6_i29
 
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n10_i26  sha256:da918b966ea9653f
+/-- Atlas table cell `so_degrees_26_to_29_integral.n10_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/25945920 + Z/8 + Z/4 + Z/2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n10_i26 :
+    Nonempty (Additive (SOPi 10 26) ≃+ ZMod 25945920 × ZMod 8 × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n10_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n10_i27  sha256:1f84f5b9acdc8fc9
+/-- Atlas table cell `so_degrees_26_to_29_integral.n10_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + Z/8. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n10_i27 :
+    Nonempty (Additive (SOPi 10 27) ≃+ ZMod 24 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n10_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n10_i28  sha256:b571e464ca76dfa7
+/-- Atlas table cell `so_degrees_26_to_29_integral.n10_i28`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/264 + Z/6 + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n10_i28 :
+    Nonempty (Additive (SOPi 10 28) ≃+ ZMod 264 × ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n10_i28
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n11_i26  sha256:835bef3a795238c5
+/-- Atlas table cell `so_degrees_26_to_29_integral.n11_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/129729600 + Z/8 + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n11_i26 :
+    Nonempty (Additive (SOPi 11 26) ≃+ ZMod 129729600 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n11_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n11_i27  sha256:d263e58aa0c60de5
+/-- Atlas table cell `so_degrees_26_to_29_integral.n11_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + Z/2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n11_i27 :
+    Nonempty (Additive (SOPi 11 27) ≃+ ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n11_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n12_i26  sha256:0417a90e23db7678
+/-- Atlas table cell `so_degrees_26_to_29_integral.n12_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/259459200 + Z/240 + Z/4 + (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n12_i26 :
+    Nonempty (Additive (SOPi 12 26) ≃+ ZMod 259459200 × ZMod 240 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n12_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n12_i27  sha256:67ae45857ea5dfe9
+/-- Atlas table cell `so_degrees_26_to_29_integral.n12_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n12_i27 :
+    Nonempty (Additive (SOPi 12 27) ≃+ ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n12_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n12_i28  sha256:88bfdb1f490c7197
+/-- Atlas table cell `so_degrees_26_to_29_integral.n12_i28`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n12_i28 :
+    Nonempty (Additive (SOPi 12 28) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n12_i28
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n13_i26  sha256:4668fa3197a74992
+/-- Atlas table cell `so_degrees_26_to_29_integral.n13_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/778377600 + Z/8 + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n13_i26 :
+    Nonempty (Additive (SOPi 13 26) ≃+ ZMod 778377600 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n13_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n13_i27  sha256:52d0976695313994
+/-- Atlas table cell `so_degrees_26_to_29_integral.n13_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/4 + Z/2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n13_i27 :
+    Nonempty (Additive (SOPi 13 27) ≃+ ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n13_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n13_i28  sha256:4c4c53e6a33e4461
+/-- Atlas table cell `so_degrees_26_to_29_integral.n13_i28`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n13_i28 :
+    Nonempty (Additive (SOPi 13 28) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n13_i28
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n14_i26  sha256:af4ed57cfe2b1dd7
+/-- Atlas table cell `so_degrees_26_to_29_integral.n14_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/1556755200 + Z/24. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n14_i26 :
+    Nonempty (Additive (SOPi 14 26) ≃+ ZMod 1556755200 × ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n14_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n14_i27  sha256:2441d1141f78ca76
+/-- Atlas table cell `so_degrees_26_to_29_integral.n14_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + Z/2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n14_i27 :
+    Nonempty (Additive (SOPi 14 27) ≃+ ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n14_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n14_i28  sha256:0f41ac8ea6f7041a
+/-- Atlas table cell `so_degrees_26_to_29_integral.n14_i28`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/480. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n14_i28 :
+    Nonempty (Additive (SOPi 14 28) ≃+ ZMod 480) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n14_i28
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n15_i26  sha256:1b903810d9240d3a
+/-- Atlas table cell `so_degrees_26_to_29_integral.n15_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n15_i26 :
+    Nonempty (Additive (SOPi 15 26) ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n15_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n15_i27  sha256:afff27292252f36a
+/-- Atlas table cell `so_degrees_26_to_29_integral.n15_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n15_i27 :
+    Nonempty (Additive (SOPi 15 27) ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n15_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n15_i28  sha256:653c63f06a78f82f
+/-- Atlas table cell `so_degrees_26_to_29_integral.n15_i28`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n15_i28 :
+    Nonempty (Additive (SOPi 15 28) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n15_i28
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n15_i29  sha256:2b3fb7ba5703e0b6
+/-- Atlas table cell `so_degrees_26_to_29_integral.n15_i29`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n15_i29 :
+    Nonempty (Additive (SOPi 15 29) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n15_i29
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n16_i26  sha256:0a172283a887d3a6
+/-- Atlas table cell `so_degrees_26_to_29_integral.n16_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504 + Z/8. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n16_i26 :
+    Nonempty (Additive (SOPi 16 26) ≃+ ZMod 504 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n16_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n16_i27  sha256:7e8127bbb7d310b1
+/-- Atlas table cell `so_degrees_26_to_29_integral.n16_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n16_i27 :
+    Nonempty (Additive (SOPi 16 27) ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n16_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n16_i28  sha256:2ecbe0f35380db9f
+/-- Atlas table cell `so_degrees_26_to_29_integral.n16_i28`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n16_i28 :
+    Nonempty (Additive (SOPi 16 28) ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n16_i28
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n16_i29  sha256:62162cf4daae3ee2
+/-- Atlas table cell `so_degrees_26_to_29_integral.n16_i29`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n16_i29 :
+    Nonempty (Additive (SOPi 16 29) ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n16_i29
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n17_i26  sha256:7c4fe7bb4b02210b
+/-- Atlas table cell `so_degrees_26_to_29_integral.n17_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n17_i26 :
+    Nonempty (Additive (SOPi 17 26) ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n17_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n17_i27  sha256:f9bafcb59c328fcb
+/-- Atlas table cell `so_degrees_26_to_29_integral.n17_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n17_i27 :
+    Nonempty (Additive (SOPi 17 27) ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n17_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n17_i28  sha256:fbd26946ea70e602
+/-- Atlas table cell `so_degrees_26_to_29_integral.n17_i28`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n17_i28 :
+    Nonempty (Additive (SOPi 17 28) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n17_i28
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n17_i29  sha256:23a791f70de3153c
+/-- Atlas table cell `so_degrees_26_to_29_integral.n17_i29`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/4 + Z/2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n17_i29 :
+    Nonempty (Additive (SOPi 17 29) ≃+ ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n17_i29
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n18_i26  sha256:a0b01d93745cc315
+/-- Atlas table cell `so_degrees_26_to_29_integral.n18_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n18_i26 :
+    Nonempty (Additive (SOPi 18 26) ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n18_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n18_i27  sha256:7ecc578e3e4e2328
+/-- Atlas table cell `so_degrees_26_to_29_integral.n18_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + Z/3. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n18_i27 :
+    Nonempty (Additive (SOPi 18 27) ≃+ ℤ × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n18_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n18_i28  sha256:bd378c14aa09269e
+/-- Atlas table cell `so_degrees_26_to_29_integral.n18_i28`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n18_i28 :
+    Nonempty (Additive (SOPi 18 28) ≃+ ZMod 504) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n18_i28
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n18_i29  sha256:ffda06caae13eab8
+/-- Atlas table cell `so_degrees_26_to_29_integral.n18_i29`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/4 + Z/2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n18_i29 :
+    Nonempty (Additive (SOPi 18 29) ≃+ ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n18_i29
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n19_i26  sha256:0eeee67a291b3f00
+/-- Atlas table cell `so_degrees_26_to_29_integral.n19_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n19_i26 :
+    Nonempty (Additive (SOPi 19 26) ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n19_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n19_i27  sha256:ed91c2686be54382
+/-- Atlas table cell `so_degrees_26_to_29_integral.n19_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n19_i27 :
+    Nonempty (Additive (SOPi 19 27) ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n19_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n19_i28  sha256:2a7cd92943bb53d3
+/-- Atlas table cell `so_degrees_26_to_29_integral.n19_i28`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n19_i28 :
+    Nonempty (Additive (SOPi 19 28) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n19_i28
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n19_i29  sha256:c4645c260af96d77
+/-- Atlas table cell `so_degrees_26_to_29_integral.n19_i29`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n19_i29 :
+    Nonempty (Additive (SOPi 19 29) ≃+ ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n19_i29
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n20_i26  sha256:8b78973f4689a22a
+/-- Atlas table cell `so_degrees_26_to_29_integral.n20_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/240 + Z/4. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n20_i26 :
+    Nonempty (Additive (SOPi 20 26) ≃+ ZMod 240 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n20_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n20_i27  sha256:6cd437fa0c3982cb
+/-- Atlas table cell `so_degrees_26_to_29_integral.n20_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^4. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n20_i27 :
+    Nonempty (Additive (SOPi 20 27) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n20_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n20_i28  sha256:ade1b55286f9ceab
+/-- Atlas table cell `so_degrees_26_to_29_integral.n20_i28`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n20_i28 :
+    Nonempty (Additive (SOPi 20 28) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n20_i28
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n20_i29  sha256:8185525faa57f1f5
+/-- Atlas table cell `so_degrees_26_to_29_integral.n20_i29`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/12 + (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n20_i29 :
+    Nonempty (Additive (SOPi 20 29) ≃+ ZMod 12 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n20_i29
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n21_i26  sha256:aedf7e479394da3c
+/-- Atlas table cell `so_degrees_26_to_29_integral.n21_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n21_i26 :
+    Nonempty (Additive (SOPi 21 26) ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n21_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n21_i27  sha256:ebba5ac755ed54ed
+/-- Atlas table cell `so_degrees_26_to_29_integral.n21_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n21_i27 :
+    Nonempty (Additive (SOPi 21 27) ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n21_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n21_i28  sha256:3344252138167535
+/-- Atlas table cell `so_degrees_26_to_29_integral.n21_i28`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n21_i28 :
+    Nonempty (Additive (SOPi 21 28) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n21_i28
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n21_i29  sha256:a6b1967e7986fe4d
+/-- Atlas table cell `so_degrees_26_to_29_integral.n21_i29`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/4)^2 + Z/2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n21_i29 :
+    Nonempty (Additive (SOPi 21 29) ≃+ (ZMod 4 × ZMod 4) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n21_i29
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n22_i26  sha256:b27a62be2c624572
+/-- Atlas table cell `so_degrees_26_to_29_integral.n22_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n22_i26 :
+    Nonempty (Additive (SOPi 22 26) ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n22_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n22_i27  sha256:1241607a71ac45f4
+/-- Atlas table cell `so_degrees_26_to_29_integral.n22_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + Z/4. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n22_i27 :
+    Nonempty (Additive (SOPi 22 27) ≃+ ℤ × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n22_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n22_i28  sha256:1bc2c1c35018643c
+/-- Atlas table cell `so_degrees_26_to_29_integral.n22_i28`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/240. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n22_i28 :
+    Nonempty (Additive (SOPi 22 28) ≃+ ZMod 240) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n22_i28
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n22_i29  sha256:291702e4b3711670
+/-- Atlas table cell `so_degrees_26_to_29_integral.n22_i29`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/4)^2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n22_i29 :
+    Nonempty (Additive (SOPi 22 29) ≃+ ZMod 4 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n22_i29
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n23_i26  sha256:9ab55b1c5de5bf9f
+/-- Atlas table cell `so_degrees_26_to_29_integral.n23_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n23_i26 :
+    Nonempty (Additive (SOPi 23 26) ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n23_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n23_i27  sha256:be3f6a68c69440c8
+/-- Atlas table cell `so_degrees_26_to_29_integral.n23_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + Z/2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n23_i27 :
+    Nonempty (Additive (SOPi 23 27) ≃+ ℤ × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n23_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n23_i28  sha256:920fb1a2159da6d0
+/-- Atlas table cell `so_degrees_26_to_29_integral.n23_i28`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n23_i28 :
+    Nonempty (Additive (SOPi 23 28) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n23_i28
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n23_i29  sha256:f29fc4fe1cb3d6bd
+/-- Atlas table cell `so_degrees_26_to_29_integral.n23_i29`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n23_i29 :
+    Nonempty (Additive (SOPi 23 29) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n23_i29
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n24_i26  sha256:8b2079a1f44ffe17
+/-- Atlas table cell `so_degrees_26_to_29_integral.n24_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + Z/8. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n24_i26 :
+    Nonempty (Additive (SOPi 24 26) ≃+ ZMod 24 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n24_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n24_i27  sha256:4dc6048ec95fcf00
+/-- Atlas table cell `so_degrees_26_to_29_integral.n24_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + Z/2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n24_i27 :
+    Nonempty (Additive (SOPi 24 27) ≃+ ℤ × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n24_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n24_i28  sha256:2f844b70fff26a1f
+/-- Atlas table cell `so_degrees_26_to_29_integral.n24_i28`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n24_i28 :
+    Nonempty (Additive (SOPi 24 28) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n24_i28
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n24_i29  sha256:fbf1c9ce2aedf529
+/-- Atlas table cell `so_degrees_26_to_29_integral.n24_i29`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n24_i29 :
+    Nonempty (Additive (SOPi 24 29) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n24_i29
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n25_i26  sha256:0144752ec00ad3ec
+/-- Atlas table cell `so_degrees_26_to_29_integral.n25_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n25_i26 :
+    Nonempty (Additive (SOPi 25 26) ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n25_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n25_i27  sha256:77ea26ca1a2f95ad
+/-- Atlas table cell `so_degrees_26_to_29_integral.n25_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + Z/2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n25_i27 :
+    Nonempty (Additive (SOPi 25 27) ≃+ ℤ × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n25_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n25_i28  sha256:4be7161a735f13be
+/-- Atlas table cell `so_degrees_26_to_29_integral.n25_i28`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n25_i28 :
+    Nonempty (Additive (SOPi 25 28) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n25_i28
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n25_i29  sha256:12bd1e2e0ff69ddc
+/-- Atlas table cell `so_degrees_26_to_29_integral.n25_i29`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n25_i29 :
+    Nonempty (Additive (SOPi 25 29) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n25_i29
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n26_i26  sha256:ae02b13b5fe634da
+/-- Atlas table cell `so_degrees_26_to_29_integral.n26_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/4. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n26_i26 :
+    Nonempty (Additive (SOPi 26 26) ≃+ ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n26_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n26_i27  sha256:513d077904e3f953
+/-- Atlas table cell `so_degrees_26_to_29_integral.n26_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n26_i27 :
+    Nonempty (Additive (SOPi 26 27) ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n26_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n26_i28  sha256:7362eaa0194f78f6
+/-- Atlas table cell `so_degrees_26_to_29_integral.n26_i28`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/12. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n26_i28 :
+    Nonempty (Additive (SOPi 26 28) ≃+ ZMod 12) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n26_i28
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n26_i29  sha256:60afd9df5c7eb552
+/-- Atlas table cell `so_degrees_26_to_29_integral.n26_i29`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n26_i29 :
+    Nonempty (Additive (SOPi 26 29) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n26_i29
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n27_i26  sha256:f95bac9649276a2d
+/-- Atlas table cell `so_degrees_26_to_29_integral.n27_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n27_i26 :
+    Nonempty (Additive (SOPi 27 26) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n27_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n27_i27  sha256:3c4818217b91e9fd
+/-- Atlas table cell `so_degrees_26_to_29_integral.n27_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n27_i27 :
+    Nonempty (Additive (SOPi 27 27) ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n27_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n27_i28  sha256:4eac59a6361fb9e4
+/-- Atlas table cell `so_degrees_26_to_29_integral.n27_i28`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n27_i28 :
+    Nonempty (Additive (SOPi 27 28) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n27_i28
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n27_i29  sha256:b84d72ade856d983
+/-- Atlas table cell `so_degrees_26_to_29_integral.n27_i29`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n27_i29 :
+    Nonempty (Additive (SOPi 27 29) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n27_i29
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n7_i26  sha256:4409547482f71b17
+/-- Atlas table cell `so_degrees_26_to_29_integral.n7_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/1441440 + Z/8 + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n7_i26 :
+    Nonempty (Additive (SOPi 7 26) ≃+ ZMod 1441440 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n7_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n7_i27  sha256:b86d44be0f930a82
+/-- Atlas table cell `so_degrees_26_to_29_integral.n7_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + Z/2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n7_i27 :
+    Nonempty (Additive (SOPi 7 27) ≃+ ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n7_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n7_i28  sha256:5bfb4c4e9e73b724
+/-- Atlas table cell `so_degrees_26_to_29_integral.n7_i28`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n7_i28 :
+    Nonempty (Additive (SOPi 7 28) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n7_i28
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n8_i26  sha256:d6a9bd071dfe245b
+/-- Atlas table cell `so_degrees_26_to_29_integral.n8_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/1441440 + Z/264 + Z/8 + (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n8_i26 :
+    Nonempty (Additive (SOPi 8 26) ≃+ ZMod 1441440 × ZMod 264 × ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n8_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n8_i27  sha256:757ffac0cf7e1043
+/-- Atlas table cell `so_degrees_26_to_29_integral.n8_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + Z/8 + Z/2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n8_i27 :
+    Nonempty (Additive (SOPi 8 27) ≃+ ZMod 24 × ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n8_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n8_i28  sha256:fad4bfca7dbc9891
+/-- Atlas table cell `so_degrees_26_to_29_integral.n8_i28`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^6. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n8_i28 :
+    Nonempty (Additive (SOPi 8 28) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n8_i28
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n9_i26  sha256:81ef41257ce9d246
+/-- Atlas table cell `so_degrees_26_to_29_integral.n9_i26`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/12972960 + Z/8 + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n9_i26 :
+    Nonempty (Additive (SOPi 9 26) ≃+ ZMod 12972960 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n9_i26
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n9_i27  sha256:e13c4020abb1af3e
+/-- Atlas table cell `so_degrees_26_to_29_integral.n9_i27`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + Z/2. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n9_i27 :
+    Nonempty (Additive (SOPi 9 27) ≃+ ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n9_i27
+
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n9_i28  sha256:14a95c616d347c74
+/-- Atlas table cell `so_degrees_26_to_29_integral.n9_i28`: $\pi_i(\operatorname{SO}(n))$ in degrees 26 to 29, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/ -/
+theorem so_degrees_26_to_29_integral.n9_i28 :
+    Nonempty (Additive (SOPi 9 28) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_26_to_29_integral.n9_i28
+
 end AtlasOfSpheres.ClassicalSO

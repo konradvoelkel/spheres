@@ -171,11 +171,11 @@ test("a cell link opens its drawer with the links to other atlases", async ({ pa
 
 test("a copied value says in words where it comes from; a map shows its strongest statement", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
-  await page.goto("/c2-stable/#cell=_.8.0");
+  await page.goto("/motivic-stable/?base=R#cell=_.11.2");
   const d = page.locator("#drawer");
   const how = d.locator("dt", { hasText: /^How$/ }).locator("xpath=following-sibling::dd[1]");
   await expect(how).toContainText(/^Copied from .* along C₂-realization\. The map is an isomorphism there: /);
-  await expect(how.locator("a").first()).toHaveAttribute("href", /^\/motivic-stable\/.*#cell=_\.8\.0$/);
+  await expect(how.locator("a").first()).toHaveAttribute("href", /^\/c2-stable\/.*#cell=_\.11\.2$/);
   await expect(d.locator("dl")).not.toContainText("c2_stable_realization"); // names, not ids
   await page.goto("/classical-unstable/#cell=3_6");
   const li = d.locator("section.links li li").filter({ has: page.locator('a[href*="/motivic-unstable/s/3-2/"][href*="6.4"]') });
@@ -487,7 +487,7 @@ test("bounds: one statement per row, and Toda's bounds at single primes as one g
   await expect(dd("All values here").locator("li", { hasText: /^contains Z\/19 — / })).toHaveCount(1);
   // π_n(S^n) = Z on a sphere above S^8 comes from the classical degree theorem, not from Morel via a map (audit A1)
   await page.goto("/classical-unstable/s/10/");
-  await expect(page.locator("tr#pi-10")).toContainText("Hatcher 2002, Corollary 4.25");
+  await expect(page.locator("tr#pi-10")).toContainText("Hopf 1931, Introduction, p. 638");
   await expect(page.locator("tr#pi-10")).not.toContainText("carried along");
   expect(w.errors).toEqual([]);
 });
@@ -1448,7 +1448,10 @@ test("the sections beside the long pages", async ({ browser, baseURL }, testInfo
     "/ext/large/",
     "/ext/odd/",
     "/ext/odd/3/",
+    "/ext/motivic-r/",
+    "/ext/motivic-r/classes/",
     "/ext/mod-tau/",
+    "/real-forms/",
   ]) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(path);
@@ -1479,6 +1482,20 @@ test("the sections beside the long pages", async ({ browser, baseURL }, testInfo
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
   await ctx.close();
+});
+
+test("the real forms: 17 exceptional ones, with the homotopy groups of the maximal compact subgroup", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/real-forms/");
+  await expect(page.locator("#exceptional ~ .tablewrap").first().locator("tbody tr")).toHaveCount(17);
+  // E8(8) has K = Spin(16)/(Z/2): pi_1 = Z/2, pi_7 = Z, pi_15 = Z + Z
+  const e8 = page.locator("#type-8 + .tablewrap tbody tr");
+  await expect(e8).toHaveCount(23);
+  for (const [i, tex] of [[1, "Z/2"], [7, "Z"], [15, "Z^2"]])
+    expect((await e8.nth(i - 1).locator("td").nth(1).innerText()).replace(/\s/g, "")).toBe(tex);
+  await page.goto("/exceptional/");
+  await expect(page.locator('#real-forms ~ p a[href="/real-forms/"]').first()).toBeVisible();
+  expect(w.errors).toEqual([]);
 });
 
 test("Techniques under Notes, where to start; wild guesses beside the open cells", async ({ browser, baseURL }) => {
@@ -2147,7 +2164,7 @@ test("item page: the other atlases in a few lines, about a quarter of the page's
   const body = html.slice(html.indexOf("<body"));
   const sec = html.slice(html.indexOf("<h2>In the other atlases</h2>"), html.indexOf('<h2 id="lean">'));
   expect(extractedWords(sec) / extractedWords(body)).toBeLessThan(0.27); // 0.25 until the window of the stable atlas grew to 67
-  expect(sec.match(/for p = /g)?.length).toBe(2); // two lines name the primes, once each
+  expect(sec.match(/for p = /g)?.length).toBe(3); // three lines name the primes, once each
   expect(sec).toContain(">2</a>, <a ");
   expect(sec).toMatch(/<details class="more"><summary>And \d+ links about whose map nothing is recorded<\/summary>/);
   expect(sec).toContain("π₆₂(S¹)"); // every cell is still named, as text
@@ -3053,7 +3070,7 @@ test("the Ext pages: a class of the chart leads to its line, τ = 1 to the other
   await page.locator("#c-14-4 a").click();
   await expect(page).toHaveURL(/\/ext\/motivic-c\/#c-14-4-8$/);
   await expect(page.locator("#c-14-4-8 b")).toHaveText("d₀");
-  await expect(page.locator("#gaps + p + div tbody tr")).toHaveCount(7);
+  await expect(page.locator("#gaps + p + div tbody tr")).toHaveCount(6);
   await page.goto("/ext/classical/");
   await expect(page.locator("svg.ext-chart")).toHaveCount(3);
   await page.locator('svg.ext-chart a[href="#c-62-2"]').click();
@@ -3153,6 +3170,31 @@ test("the odd primes: one page per prime, and every link to a class has its line
   expect(w.errors).toEqual([]);
 });
 
+test("over ℝ: ten printed tables, with the power of ρ written, and no scrolling sideways on a phone", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/ext/motivic-r/");
+  await expect(page.locator("main table")).toHaveCount(10);
+  await expect(page.locator("#table-12 ~ .tablewrap").first().locator("tbody tr")).toHaveCount(10);
+  await expect(page.locator('main nav.subnav [aria-current="page"]')).toHaveText("Over ℝ");
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  expect(w.errors).toEqual([]);
+});
+
+test("Ext over ℝ: a chart for each coweight, and every circle leads to its class", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/ext/motivic-r/classes/");
+  await expect(page.locator("main svg.ext-chart[viewBox]")).toHaveCount(13);
+  const hrefs = await page.locator(".ext-chart a").evaluateAll((as) => as.map((a) => a.getAttribute("href").slice(1)));
+  const ids = new Set(await page.locator("main [id]").evaluateAll((es) => es.map((e) => e.id)));
+  expect(hrefs.length).toBeGreaterThan(300);
+  expect(hrefs.filter((x) => !ids.has(x))).toEqual([]);
+  await expect(page.locator('main nav.subnav [aria-current="page"]')).toHaveText("Over ℝ: classes");
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  expect(w.errors).toEqual([]);
+});
+
 test("the explainer: its numbers are the large table's, and the pages it serves link it", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/ext/explainer/");
@@ -3163,7 +3205,7 @@ test("the explainer: its numbers are the large table's, and the pages it serves 
   const large = await (await page.request.get("/data/ext/large-2.json")).json();
   const stems = await (await page.request.get("/data/ext/stem-bounds-2.json")).json();
   const [, e2, e3] = large.rows.find(([k]) => k === 126);
-  const [, , b] = stems.rows.find(([k]) => k === 126);
+  const [, , , b] = stems.rows.find(([k]) => k === 126);
   await expect(bound).toContainText(`${e2} classes`);
   await expect(bound).toContainText(`leave ${e3} of them`);
   await expect(bound).toContainText(`leave ${b}`);
@@ -3210,7 +3252,7 @@ test("the first unknown stable stem: the question as heading, the answers, and l
   expect(w.errors).toEqual([]);
 });
 
-test("the page of a stable stem to 29 names its generators and products (SPEC §13.52)", async ({ page }) => {
+test("the page of a stable stem to 60 names its generators and products (SPEC §13.52)", async ({ page }) => {
   await page.goto("/classical-stable/stem/20/");
   const rows = page.locator("table.elements tbody tr");
   await expect(rows).toHaveCount(2);
@@ -3220,7 +3262,7 @@ test("the page of a stable stem to 29 names its generators and products (SPEC §
   await expect(page.locator(":target")).toHaveCount(1);
   await page.goto("/classical-stable/stem/4/"); // zero: nothing to name
   await expect(page.locator("#generators")).toHaveCount(0);
-  await page.goto("/classical-stable/stem/30/"); // beyond the table
+  await page.goto("/classical-stable/stem/61/"); // beyond the table
   await expect(page.locator("#generators")).toHaveCount(0);
 });
 
@@ -3254,9 +3296,9 @@ test("the page of a sphere names Toda's generators at 2, and so does the drawer 
   await page.goto("/classical-unstable/s/7/");
   const row = page.locator("table.elements tbody tr").filter({ has: page.locator('a[href="#pi-14"]') });
   await expect(row.locator("td").nth(1)).toHaveText("8"); // sigma' has order 8
-  await row.locator('a[href*="/stem/7/"]').click();
+  await row.locator('a[href*="/stem/7/"]').first().click(); // at 2; the generator at 3 links there too
   await expect(page.locator("#generators")).toBeVisible();
-  await page.goto("/classical-unstable/s/22/"); // stable in this range: nothing of its own
+  await page.goto("/classical-unstable/s/35/"); // no table of generators reaches it
   await expect(page.locator("#generators")).toHaveCount(0);
   await page.goto("/classical-unstable/#cell=7_14");
   await expect(page.getByText("at the prime 2:")).toBeVisible();

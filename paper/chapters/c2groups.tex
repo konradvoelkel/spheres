@@ -1,0 +1,139 @@
+\begin{node}{c2g:def}
+Let $\mathcal G$ be one of the split, simply connected groups $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$, $\operatorname{Spin}_n$ ($n\geq3$), $G_2$, $F_4$, $E_6$, $E_7$, $E_8$ over
+$\R$. Complex conjugation acts on $\mathcal G(\C)$. $G\subset\mathcal G(\C)$ is a maximal compact subgroup that is stable under conjugation and whose
+fixed points $G^{C_2}$ are a maximal compact subgroup of $\mathcal G(\R)$; the inclusions $G\to\mathcal G(\C)$ and $G^{C_2}\to\mathcal G(\R)$ are homotopy
+equivalences. So $G$ is $\SU(n)$, $\Sp(n)$, $\Spin(n)$ or the compact simply connected exceptional group, with an involution. The base point is the unit. For $\SU(n)$ the
+involution is complex conjugation of matrices, and $\SU(n)^{C_2}=\SO(n)$. For $\Sp(n)$ the fixed points are $\U(n)$. $\Spin(n)^{C_2}$ is the preimage of
+$\SO(\lceil n/2\rceil)\times\SO(\lfloor n/2\rfloor)$ in $\Spin(n)$. The group $\SU(1)$ is trivial. On $\Sp(n)$ the involution is $A\mapsto\mathbf iA\mathbf i^{-1}$, on $\Spin(n)$ the lift of the conjugation by $\operatorname{diag}(1,-1,1,-1,\dots)$. With these choices $G(n)\subset G(n+1)$ is a $C_2$-map; the stable groups $\SU$, $\Sp$, $\Spin$ are the unions, with the unions of the fixed points as fixed points. We write $\pi^{C_2}_{i+b\sigma}(G)=\pi^{C_2}_{a,b}(G)$ with $a=i+b$.
+\end{node}
+
+\begin{node}{inp:keurentjes}
+Up to finite coverings $G^{C_2}$ is $\SO(4)$ for $G_2$, $\Sp(3)\times\SU(2)$ for $F_4$, $\Sp(4)$ for $E_6$, $\SU(8)$ for $E_7$, $\Spin(16)$ for $E_8$, $\U(n)$ for $\Sp(n)$, and
+$\SO(\lceil n/2\rceil)\times\SO(\lfloor n/2\rfloor)$ for $\Spin(n)$.
+\end{node}
+
+\begin{node}{inp:split-real}
+Let $G$ be as in the definition of the groups with their involutions, and not trivial. $G$ is path-connected with $\pi_1(G)=\pi_2(G)=0$. $G^{C_2}$ is path-connected.
+If $\mathcal G$ is simple, $\pi_1(G^{C_2})\cong\Z$ for $\mathcal G=\operatorname{Sp}_{2n}$, $n\geq1$, and $\pi_1(G^{C_2})\cong\Z/2$ otherwise, where
+$\operatorname{SL}_2=\operatorname{Sp}_2=\operatorname{Spin}_3$ and $\operatorname{Spin}_5=\operatorname{Sp}_4$ count as symplectic.
+\end{node}
+
+\begin{node}{c2g:weight-zero}
+Let $i\ge2$. $\pi^{C_2}_i(G)$, in weight $b=0$, is the following group, with $\pi_i$ short for $\pi_i(S^3)$.
+\begin{center}
+\begin{tabular}{l|l@{\qquad}l|l}
+$\Spin(3)$, $\Spin(4)$&$0$&$\Spin$ (stable)&$\pi_i(\SO)^2$\\
+$\Spin(7)$&$\pi_i^3$&$G_2$&$\pi_i^2$\\
+$\Spin(8)$&$\pi_i^4$&$F_4$&$\pi_i(\Sp(3))\oplus\pi_i$\\
+$\Spin(9)$&$\pi_i(\Sp(2))\oplus\pi_i^2$&$E_6$&$\pi_i(\Sp(4))$\\
+$\Spin(10)$&$\pi_i(\Sp(2))^2$&$E_7$&$\pi_i(\SU(8))$\\
+$\Spin(11)$&$\pi_i(\SU(4))\oplus\pi_i(\Sp(2))$&$E_8$&$\pi_i(\SO(16))$\\
+$\Spin(12)$&$\pi_i(\SU(4))^2$&$\Sp(n)$&$\pi_i(\SU(n))$
+\end{tabular}
+\end{center}
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item $S^i$ with trivial action has values in fixed points, so $\pi^{C_2}_i(G)=\pi_i(G^{C_2})$, by \nref{c2:fixed-iso}(a) and the first step of its proof.
+\item Finite coverings do not change $\pi_i$ for $i\ge2$ (\nref{inp:covering}). So \nref{inp:keurentjes} and \nref{inp:product} give $\pi_i(G^{C_2})$ in terms of the factors.
+\item The factors: $\pi_i(\SO(2))=0$ (\nref{lie:rank-one}); $\pi_i(\SO(3))=\pi_i(S^3)$, $\pi_i(\SO(5))=\pi_i(\Sp(2))$, $\pi_i(\SO(6))=\pi_i(\SU(4))$ (\nref{lie:covers});
+$\pi_i(\SO(4))=\pi_i(S^3)^2$ (\nref{lie:so4-so8}); $\pi_i(\SU(2))=\pi_i(S^3)$ (\nref{lie:rank-one}); $\pi_i(\U(n))=\pi_i(\SU(n))$, since $\U(n)\cong\SU(n)\times S^1$ as
+spaces; $\Spin(16)\to\SO(16)$ is a covering. The fixed points of $\Spin(n)$ are, up to covering: $n=3$: $\SO(2)$; $4$: $\SO(2)^2$; $7$: $\SO(4)\times\SO(3)$; $8$: $\SO(4)^2$;
+$9$: $\SO(5)\times\SO(4)$; $10$: $\SO(5)^2$; $11$: $\SO(6)\times\SO(5)$; $12$: $\SO(6)^2$. For the stable group both factors go to $\SO$.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{c2g:fixed}
+Let $G$ be as in \nref{c2g:def}. The fixed point map $\pi^{C_2}_{i+b\sigma}(G)\to\pi_i(G^{C_2})$ is bijective if $b=0$ or $i+b\le2$, and onto if $i+b=3$. For $G=\SU(n)$ the
+target is $\pi_i(\SO(n))$.
+\end{node}
+\begin{nodeproof}
+$S^{i+b\sigma}$ is obtained from $S^i$ by attaching free cells of dimension at most $i+b$ (\nref{c2:cells}), and maps from $S^i$ land in $G^{C_2}$. $G$ is $2$-connected by
+\nref{inp:split-real}. Apply \nref{c2:extension}(b) with $d=i+b\le2$ and (a) with $d=3$.
+\end{nodeproof}
+
+\begin{node}{c2g:low}
+Let $G$ be as in \nref{c2g:def}.
+\begin{enumerate}
+\item $\pi^{C_2}_{b\sigma}(G)=0$ for $0\le b\le2$.
+\item Let $b\in\{0,1\}$. $\pi^{C_2}_{1+b\sigma}(G)$ is $\Z/2$ for $\SU(n)$, $n\ge3$, for $\Spin(n)$, $n\ge6$, and for $G_2$, $F_4$, $E_6$, $E_7$, $E_8$; it is $\Z$ for $\Sp(n)$, $n\ge1$.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+In all cases $i+b\le2$, so by \nref{c2g:fixed} the group is $\pi_i(G^{C_2})$, with $i=0$ in (a) and $i=1$ in (b). Both are given by \nref{inp:split-real} (for $\SU(1)=1$ (a) is trivial, and
+$\Spin(4)=\Spin(3)\times\Spin(3)$ has a connected fixed point group as well).
+\end{nodeproof}
+
+\begin{node}{inp:tomdieck}
+Let $f\colon Y\to Z$ be a $C_2$-map and $\nu(e),\nu(C_2)\ge0$ integers such that for every base point $\pi_i(Y^H)\to\pi_i(Z^H)$ is bijective for $i<\nu(H)$ and onto for
+$i=\nu(H)$, for $H=e$ and $H=C_2$ (with $Y^e=Y$). Let $0\le b\le a$. Then $f_*\colon\pi^{C_2}_{a,b}(Y)\to\pi^{C_2}_{a,b}(Z)$ is onto if $a\le\nu(e)$ and $a-b\le\nu(C_2)$, and bijective if
+$a<\nu(e)$ and $a-b<\nu(C_2)$.
+\end{node}
+
+\begin{node}{c2g:stable}
+\begin{enumerate}
+\item $\pi^{C_2}_{a,b}(\SU(n))\to\pi^{C_2}_{a,b}(\SU)$ is bijective if $a-b\le n-2$ and $a\le2n-1$, and onto if $a-b\le n-1$ and $a\le2n$.
+\item $\pi^{C_2}_{a,b}(\Sp(n))\to\pi^{C_2}_{a,b}(\Sp)$ is bijective if $a-b\le2n-1$ and $a\le4n+1$, and onto if $a-b\le2n$ and $a\le4n+2$.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+We apply \nref{inp:tomdieck} to the inclusion of $G(n)$ in the stable group. On the underlying spaces it is bijective on $\pi_i$ for $i<\nu(e)$ and onto for $i=\nu(e)$ with
+$\nu(e)=2n$ for $\SU$ and $4n+2$ for $\Sp$ (\nref{lie:stable-range}). On the fixed points it is $\SO(n)\to\SO$, with $\nu(C_2)=n-1$, and $\U(n)\to\U$, with $\nu(C_2)=2n$
+(\nref{c2g:def}, \nref{lie:stable-range}, as $\U(n)\cong\SU(n)\times S^1$).
+\end{nodeproof}
+
+\begin{node}{c2g:stable-spin}
+Let $n\ge3$. $\pi^{C_2}_{a,b}(\Spin(n))\to\pi^{C_2}_{a,b}(\Spin)$ is bijective if $a-b\le\lfloor n/2\rfloor-2$ and $a\le n-2$, and onto if $a-b\le\lfloor n/2\rfloor-1$ and $a\le n-1$.
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item We apply \nref{inp:tomdieck} with $\nu(e)=n-1$ and $\nu(C_2)=\lfloor n/2\rfloor-1$. On underlying spaces: $\pi_i(\Spin(n))=\pi_i(\SO(n))$ for $i\ge2$, and $\Spin(n)$ is $1$-connected; so
+the claim for $\nu(e)$ is \nref{lie:stable-range}.
+\item Let $F_n=\SO(\lceil n/2\rceil)\times\SO(\lfloor n/2\rfloor)$. $F_n\to\SO\times\SO$ is bijective on $\pi_i$ for $i<\nu(C_2)$ and onto for $i=\nu(C_2)$ (\nref{lie:stable-range}).
+\item $\Spin(n)^{C_2}$ is the preimage of $F_n$ (\nref{c2g:def}); so it is the pull-back of the double covering $\Spin^{C_2}\to\SO\times\SO$ along $F_n\to\SO\times\SO$. All these spaces are
+path-connected (\nref{inp:split-real}). For $i\ge2$ the coverings do not change $\pi_i$. $\pi_1$ of the pull-back is the preimage of the subgroup $\pi_1(\Spin^{C_2})$ under
+$\pi_1(F_n)\to\pi_1(\SO\times\SO)$. If this map is bijective or onto, so is the map from the preimage to the subgroup.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{c2g:low-rank}
+$\SU(2)$ with complex conjugation is $C_2$-homeomorphic to $S^{3,2}=S^{1+2\sigma}$, and $\Sp(1)$ with its involution is the same $C_2$-space as $\SU(2)$.
+\end{node}
+\begin{nodeproof}
+$A\mapsto Ae_1$ is a homeomorphism to the unit sphere of $\C^2$ (\nref{lie:rank-one}(a)) and commutes with conjugation. As a representation $\C^2$ with conjugation is
+$2\oplus2\sigma$, and stereographic projection from the fixed point $e_1$, which corresponds to the unit of $\SU(2)$, identifies the unit sphere of $2\oplus2\sigma$ with
+$S^{1+2\sigma}$. The second claim holds because $\operatorname{Sp}_2=\operatorname{SL}_2$ (\nref{c2g:def}).
+\end{nodeproof}
+
+\begin{node}{inp:kr}
+Let $\U=\bigcup_n\U(n)$ with complex conjugation. For $i,b\ge0$ with $i\ge1$ or $b\ge2$ there is an isomorphism $\pi^{C_2}_{i+b\sigma}(\U)\cong\pi_{i-b+1}(\mathrm{KO})$. The group
+$\pi_j(\mathrm{KO})$ is $\Z$ for $j\equiv0,4$, $\Z/2$ for $j\equiv1,2$, and $0$ for $j\equiv3,5,6,7$ modulo $8$, for all $j\in\Z$.
+For $i=0$ the set on the left has the group structure of $\U$.
+\end{node}
+
+\begin{node}{c2g:su-stable}
+Let $i,b\ge0$ with $i\ge1$ or $b\ge2$, and let $n\ge i+2$, $2n\ge i+b+1$, or $n=\infty$. Then
+$\pi^{C_2}_{i+b\sigma}(\SU(n))\cong\pi_{i-b+1}(\mathrm{KO})$: it is $\Z$ for $i-b+1\equiv0,4$, $\Z/2$ for $i-b+1\equiv1,2$, and $0$ for $i-b+1\equiv3,5,6,7$ modulo $8$.
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item By \nref{c2g:stable}(a) with $a=i+b$ we may take $n=\infty$.
+\item $\SU\times\U(1)\to\U$, $(A,z)\mapsto A\operatorname{diag}(z,1,\dots)$, is a $C_2$-homeomorphism, and $\U(1)$ with conjugation is $S^\sigma$. So
+$\pi^{C_2}_{i+b\sigma}(\U)\cong\pi^{C_2}_{i+b\sigma}(\SU)\times\pi^{C_2}_{i+b\sigma}(S^\sigma)$. We show that the last factor is $0$; then \nref{inp:kr} gives the claim. $S^\sigma=\U(1)$ is a topological
+abelian group, so all sets of homotopy classes of maps to it are abelian groups and all maps in \nref{c2:cofibre} are homomorphisms.
+\item $i\ge1$: for $b=0$ the group is $\pi_i(S^0)=0$. For $b\ge1$, $\pi_{i+b}(S^1)\to\pi^{C_2}_{i+b\sigma}(S^\sigma)\to\pi^{C_2}_{i+(b-1)\sigma}(S^\sigma)$ is exact, and $\pi_{i+b}(S^1)=0$ as $i+b\ge2$
+(\nref{sph:circle}). Use induction on $b$.
+\item $i=0$, $b=1$: $0=\pi_1(S^0)\to\pi_1(S^1)\xrightarrow{t}[S^\sigma,S^\sigma]^{C_2}\to[S^0,S^\sigma]^{C_2}=\Z/2\to0$ is exact. $ut=1+(-1)(-1)=2$. The identity is not in the image of $t$, because it
+is not constant on $S^0$. So every element is $t(k)$ or $\id+t(k)$, with underlying degree $2k$ or $2k+1$; hence $u$ is injective on $[S^\sigma,S^\sigma]^{C_2}$.
+\item $i=0$, $b=2$: $\pi_2(S^1)=0\to\pi^{C_2}_{2\sigma}(S^\sigma)\to[S^\sigma,S^\sigma]^{C_2}\xrightarrow{u}\pi_1(S^1)$ is exact, and $u$ is injective by (4). So the group is $0$. For $b\ge3$ use
+$\pi_b(S^1)=0$ and induction.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\generated{at:c2spin-4-splitting}
+
+\generated{at:c2spin-8-splitting}
+
+\generated{at:c2su-in-c2spin-iso}
+
+\generated{at:c2sp-in-c2spin-iso}

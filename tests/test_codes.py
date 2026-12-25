@@ -687,6 +687,28 @@ def m_e102(d: dict[str, Any]) -> None:
     )
 
 
+def m_e105(d: dict[str, Any]) -> None:
+    # `cls` is no atlas of compact groups, so it has no group of size 2
+    d["real_forms"] = [
+        {
+            "id": "forms",
+            "title": "Forms",
+            "status": "proved",
+            "citations": [{"ref": d["references"][0]["id"]}],
+            "verification": {"level": "unverified"},
+            "added": "2026-12-25",
+            "forms": [
+                {
+                    "name": "G",
+                    "compact": {"atlas": "cls", "n": 2},
+                    "subgroup": "K",
+                    "factors": [],
+                }
+            ],
+        }
+    ]
+
+
 CASES: dict[str, Callable[[dict[str, Any]], str | None]] = {
     name[2:].upper(): fn
     for name, fn in list(globals().items())

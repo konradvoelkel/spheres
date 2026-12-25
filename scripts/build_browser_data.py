@@ -889,6 +889,7 @@ def build(
         "tables": [table_record(A, tb) for tb in A.tables.values()],
         "entries": entries,
         "element_tables": plain.get("element_tables") or [],
+        "real_forms": plain.get("real_forms") or [],
         "relations": plain.get("relations") or [],
         "notes": plain.get("notes") or [],
         "sphere_links": sphere_links(A),

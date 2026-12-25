@@ -395,4 +395,24 @@ theorem furukawa_1978_sp.n2_i26 :
   sorry
 -- ATLAS-STUB-END: furukawa_1978_sp.n2_i26
 
+-- ATLAS-STUB-BEGIN: sp2_degree_28_integral.n2_i28  sha256:2c5113d55d2cfff3
+/-- Atlas table cell `sp2_degree_28_integral.n2_i28`: $\pi_{28}(\operatorname{Sp}(2))$, from its primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^3. See https://spheres.konradvoelkel.com/sp/t/sp2_degree_28_integral/ -/
+theorem sp2_degree_28_integral.n2_i28 :
+    Nonempty (Additive (CompactSpPi 2 28) ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp2_degree_28_integral.n2_i28
+
+-- ATLAS-STUB-BEGIN: sp2_degree_29_integral.n2_i29  sha256:05c2117d96f660ba
+/-- Atlas table cell `sp2_degree_29_integral.n2_i29`: $\pi_{29}(\operatorname{Sp}(2))$, from its primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/144 + (Z/2)^3. See https://spheres.konradvoelkel.com/sp/t/sp2_degree_29_integral/ -/
+theorem sp2_degree_29_integral.n2_i29 :
+    Nonempty (Additive (CompactSpPi 2 29) ≃+ ZMod 144 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp2_degree_29_integral.n2_i29
+
 end AtlasOfSpheres.ClassicalSp

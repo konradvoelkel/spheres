@@ -106,13 +106,35 @@ const references = (numbers, records) =>
     .join("") +
   "</ol>";
 
+/** The works an essay links to, in the order of the text: authors, title, where it appeared, and where to find it. */
+const sourcesOf = (md, where) => {
+  const ids = [...new Set([...md.matchAll(/\/refs\/#ref-([A-Za-z0-9_]+)/g)].map((m) => m[1]))];
+  if (!ids.length) return "";
+  return (
+    '\n<h2 id="sources">Sources</h2><ol class="cites">' +
+    ids
+      .map((id) => {
+        const r = refs[id];
+        if (!r) throw new Error(`${where}: there is no reference ${id}`);
+        const at = `${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}`;
+        const links = refLinks(r);
+        return (
+          `<li>${esc(r.authors.join(", "))}, <a href="/refs/#ref-${esc(id)}"><em>${inline(r.title, id)}</em></a>${at}, ${r.year}.` +
+          `${links ? ` ${links}` : ""}${r.proofs_unchecked ? ' <span class="legend">Recent preprint; its proofs were not checked here.</span>' : ""}</li>`
+        );
+      })
+      .join("") +
+    "</ol>"
+  );
+};
+
 ESSAYS.forEach((e, i) => {
   const path = essayUrl(e);
+  const md = readFileSync(join(ROOT, "web/content/essays", `${e.slug}.md`), "utf8");
   const others = ESSAYS.filter((x) => x !== e);
-  const source = readFileSync(join(ROOT, "web/content/essays", `${e.slug}.md`), "utf8");
   const records = { ...refs, ...extraWorks(e.slug) };
-  const numbers = numbering(source, records, `essay ${e.slug}`);
-  const cited = citeVars(source, numbers);
+  const numbers = numbering(md, records, `essay ${e.slug}`);
+  const cited = citeVars(md, numbers);
   const { text } = cited;
   page(path, {
     title: e.title,
@@ -135,6 +157,7 @@ ESSAYS.forEach((e, i) => {
       (e.author ? `<p class="byline">By ${esc(e.author)}</p>\n` : "") +
       blocks(text, `essay ${e.slug}`, { ...vars, ...cited.vars }) +
       (numbers.size ? references(numbers, records) : "") +
+      sourcesOf(md, `essay ${e.slug}`) +
       (e.notes.length ? shortNotes(e) : "") +
       `\n<p>${i + 1 < ESSAYS.length ? `Next: <a href="${essayUrl(ESSAYS[i + 1])}">${esc(ESSAYS[i + 1].title)}</a>. ` : ""}` +
       `All essays: ${others.map((x) => `<a href="${essayUrl(x)}">${esc(x.title)}</a>`).join(" · ")}</p>`,

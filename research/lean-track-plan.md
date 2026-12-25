@@ -179,31 +179,31 @@ may fail).
 |---|---|---|
 | classical unstable | 1,871 | 54 |
 | classical stable | 250 | 5 |
-| `SO(n)` | 361 | 22 |
-| `SU(n)` | 137 | 6 |
-| `Sp(n)` | 43 | 3 |
-| exceptional groups | 513 | 8 |
-| `C₂` stable | 237 | 30 |
+| `SO(n)` | 436 | 22 |
+| `SU(n)` | 157 | 6 |
+| `Sp(n)` | 55 | 3 |
+| exceptional groups | 515 | 8 |
+| `C₂` stable | 301 | 30 |
 | `C₂` unstable | 6 | 6 |
-| motivic stable | 137 | 0 |
-| motivic unstable | 59 | 4 |
+| motivic stable | 268 | 0 |
+| motivic unstable | 60 | 4 |
 | `η`-periodic | 9 | 0 |
-| split `SL_n` | 11 | 0 |
+| split `SL_n` | 13 | 0 |
 | split `Sp_n` | 7 | 0 |
-| split `Spin_n` | 0 | 0 |
+| split `Spin_n` | 18 | 0 |
 | split exceptional groups | 2 | 0 |
-| `C₂`: `SU(n)` | 0 | 0 |
+| `C₂`: `SU(n)` | 5 | 0 |
 | `C₂`: `Spin(n)` | 0 | 0 |
-| `C₂`: `Sp(n)` | 0 | 0 |
+| `C₂`: `Sp(n)` | 2 | 0 |
 | `C₂`: exceptional groups | 0 | 0 |
 | étale | 1 | 0 |
-| maps between the atlases | 44 | 20 |
-| **all** | **3,688** | **158** |
+| maps between the atlases | 46 | 20 |
+| **all** | **4,022** | **158** |
 <!-- numbers:lean-by-atlas:end -->
 
-<!--n:lean.missing-->122<!--/n--> items have no statement, and <!--n:lean.open-->590<!--/n--> values are open, with nothing to state (the table and these numbers are written by
+<!--n:lean.missing-->104<!--/n--> items have no statement, and <!--n:lean.open-->590<!--/n--> values are open, with nothing to state (the table and these numbers are written by
 `scripts/status_numbers.py`). What the ten milestones showed stays true: the cheap layer is used up (since the first stem every proof cost a file
-or more for one to four statements), and about 2,900 of the <!--n:lean.unproved-->3,530<!--/n--> unproved statements are out of reach of any plan of this size (table cells from
+or more for one to four statements), and about 2,900 of the <!--n:lean.unproved-->3,864<!--/n--> unproved statements are out of reach of any plan of this size (table cells from
 the third stem on, the classical groups above degree 6, the exceptional groups, the motivic values on Morel's theorems). For them
 `citation_checked` stays the top for the foreseeable future.
 

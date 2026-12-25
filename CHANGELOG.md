@@ -8,15 +8,47 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - Draft of a **history** of the homotopy groups of spheres, told through the works the atlas uses: `/notes/history/`, with a table of all of them by year at `/notes/history/works/`, made from the citations
   (`web/lib/works.mjs`, `research/history-lens.md`). Reworked the same day: explicit citations with a list of references (`[@Id, p. 3]` in an essay, `web/lib/essay-cite.mjs`; works outside the atlas in
   `web/content/essays/history.refs.json`), new chapters on chromatic theory and on foundations, Rokhlin's twelve for the third stem, the author named as Claude.
+- **Ext over ℝ with names and charts** ([`/ext/motivic-r/classes/`](https://spheres.konradvoelkel.com/ext/motivic-r/classes/)): the generators over $\mathbb{F}_2[\rho]$ to stem 30 and coweight 12, with $\rho$-torsion and products by $h_0$ and $h_1$, computed by us. And
+  **131 stable groups over ℝ**, completed at 2, in cells that were empty: the $C_2$-equivariant groups carried over by realization, which is our step; the orders of Ext confirm them. For this the groups over $C_2$ in Milnor–Witt degrees 8 to 12 are entered to stem 13, after Iriye
+  (`SPEC.md` §13.58).
+- From the preprints of December 2026: $\pi_{1+b,b}(S^{i+1,i})$ for $b>2i$ after Du, and Lin's theorem that the differentials on $h_i^2$ get arbitrarily long, in the history of the Kervaire invariant problem and of Minami's conjecture.
+- **Sharper bounds for the stems 91 to 158** ([`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/#bounds)): a class that goes to a class of tmf with a differential does not survive. All 68 bounds fall, by a factor up to $2^6$ (`research/stem-bounds.md` §3a). Of the six open
+  factors of 2 in the stems 94 to 123, tmf excludes one length each in the stems 101 and 105; none is settled.
+- **More integral groups**, concluded here from the primary parts: $\operatorname{SU}(3)$ in degrees 28 to 36, $\operatorname{Sp}(2)$ and $\operatorname{SU}(4)$ in degree 29. And the first sheaf outside the stable range of the split $\operatorname{Spin}_n$ for even $n\geq10$, as an extension, by an
+  argument of our own (`SPEC.md` §13.56).
+- **Generators of the stable stems 30 to 60**, from the $E_\infty$-page that Isaksen, Wang and Xu publish and, at 3, Toda's list of 2003; the orders agree with the groups of every stem (`SPEC.md` §13.52).
+- **Generators at the odd primes.** The unstable groups at 3 in the stems 20 to 32 after Toda's diagrams of 2003, and at 5, 7, 11, 13, 17 and 19 in the stems 1 to 42 after his theorem of 1965, on every sphere to the first stable one, with order and suspension
+  (`SPEC.md` §13.53). The five classes at 3 that had no name are $\alpha^*_4$ and $\alpha^*_5$. All orders agree with the values of the atlas.
 - Three new atlases: the split groups **$\operatorname{SL}_n$**, **$\operatorname{Sp}_n$** and **$G_2$ to $E_8$** as motivic spaces, after Asok–Fasel, Morel–Sawant and Asok–Hoyois–Wendt. In the stable range the
   sheaves are algebraic K-theory, one degree further an extension; of $F_4$ to $E_8$ only $\pi_0$ and $\pi_1$ are known to us. Maps lead to the compact groups and to the motivic spheres. In Lean the spaces of
   $\operatorname{SL}_n$, $\operatorname{Sp}_n$ and $G_2$ are defined, no value is proved (`SPEC.md` §13.54, `research/motivic-groups.md`).
 - Five more atlases of groups. The split **$\operatorname{Spin}_n$** as a motivic space: Milnor and Milnor–Witt K-theory in degree 1, Hermitian K-theory in the stable range, after Asok–Hoyois–Wendt and Wendt
   (`SPEC.md` §13.56). And the compact groups **$\operatorname{SU}(n)$, $\operatorname{Spin}(n)$, $\operatorname{Sp}(n)$ and $G_2$ to $E_8$ with the involution of the split form**, over $C_2$: weight 0 is the homotopy of
   a maximal compact subgroup of the real points, the stable range of $\operatorname{SU}(n)$ is K-theory with Reality. We found no source that states these $C_2$-equivariant groups; the values in weight $b\geq1$ and the degrees 0 and 1 are our conclusions from
-  general theorems and say so (§13.57). No statements in Lean yet.
+  general theorems and say so (§13.57). In Lean the split $\operatorname{Spin}_n$, and $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ with their involution, are defined and their values stated; none is proved.
+- **[The real forms of the simple groups](https://spheres.konradvoelkel.com/real-forms/)**: the 17 forms of $G_2$ to $E_8$, each with its maximal compact subgroup and its homotopy groups to degree 23, the seven classical families
+  and the forms of $\operatorname{SO}(8)$, after Yokota, Mimura–Toda and Adams–Taïbi. Two corrections to Mimura–Toda (1991) (`SPEC.md` §13.59).
+- **Integral groups in degrees 26 to 29**, concluded here from the known primary parts: $\operatorname{SO}(n)$ for $n\geq7$ in degrees 26 to 28, except $\pi_{28}(\operatorname{SO}(11))$, and for $n\geq15$ in degree 29; $\operatorname{Sp}(2)$ and
+  $\operatorname{SU}(4)$ in degree 28; $G_2$ in degrees 26 and 28.
+- **Over ℝ** ([`/ext/motivic-r/`](https://spheres.konradvoelkel.com/ext/motivic-r/)): the differentials and hidden extensions that Belmont and Isaksen print, ten tables with 183 rows, for the ρ-Bockstein and the Adams spectral sequence (`SPEC.md` §13.58).
+  One misprint in their Table 7 is under Corrections. A program of our own, a minimal resolution over the ℝ-motivic Steenrod algebra, finds every printed ρ-Bockstein differential and hidden extension by h₀ and h₁ again (`scripts/ext_motivic_r.py`).
+- **$\pi_{27}(\operatorname{SU}(3))$ corrected** to $\mathbb{Z}/180\oplus\mathbb{Z}/6$: Furukawa's table (1978), which we had copied, lacks a $\mathbb{Z}/3$ that his own splitting gives. A test now compares the groups of $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$,
+  $\operatorname{SU}(3)$ and $\operatorname{SU}(4)$ at odd primes with the splittings of Harris (1961, 1962). The $C_2$-equivariant Freudenthal range cites Hauschild (1977) first-hand; his Korollar (2.6) is under Corrections.
+- A second look at our own unrefereed arguments (bounds for the stems, hidden extensions, rules H, F, E and K, the 3-primary bounds): no wrong value found. The notes in `research/` now say where a proof was worded wrongly, that the bounds beyond stem 90
+  rest on the published $d_3$ below it, and which conditions the programs do not check. `scripts/small_complexes.py` left out some weights where the torsion by τ has order 3 or more; corrected.
 - The rational motivic stable stems in weight $-1$ over a field now show $0$ instead of the name of a K-group that is $0$ (67 cells). The validator compares the values of families with proved zeros.
+- **$\pi_{9,5}$ over ℂ is no longer open**: it is $(\mathbb{Z}/2)^3$, integrally. Gant and Williams (2026) prove that complex realization is an isomorphism on the integral stable stems for
+  $s\geq1$, $-1\leq w\leq\frac12s+1$, and on the unstable groups in the range of the $\mathbb{P}^1$-Freudenthal theorem; both are rules now. The first unstable sheaf of the split
+  $\operatorname{Spin}_n$ for odd $n\geq9$ is entered after Wendt, with its contractions. Three corrections: Minami 2024, Gant–Williams 2026, Wendt 2018.
+- The pages of the spheres name the generators at the prime 2 in the stems **20 to 32** too, and in stem 33 to $S^9$, after Mimura and Toda (1963), Mimura (1965), Mimura, Mori and Oda (1975), from stem 25 on Oda (1979), and in stem 32 Miyauchi and Mukai (2017), with order, suspension and Hopf invariant (`SPEC.md` §13.53).
+- **Generators at the prime 3** of the unstable groups in the stems 1 to 19, after Toda (1962, Chapter XIII): 131 elements, with their suspensions. The names of the unstable sources are matched with our stable generators to stem 28.
+- **$\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ beyond the stable range, for every $n$:** $\pi_{2n+4}$ to $\pi_{2n+6}$ of $\operatorname{SU}(n)$ and $\pi_{4n+3}$ to $\pi_{4n+8}$ of $\operatorname{Sp}(n)$, after Mimura's survey (1995), 19 rules
+  (`SPEC.md` §13.34).
+- [Techniques](https://spheres.konradvoelkel.com/techniques/): every one of the 33 pages has a worked example now.
+- Twelve of Baer's ranges for orders of unstable 2-primary groups (stems 36 to 50) are narrowed by counting along exact sequences, nine of them to one order; our conclusion, given as a note.
 - The map of all atlases is redrawn as an overview, with the atlases of groups in three boxes, split, compact and with an involution; `/maps/` has a second picture with a floor for each theory (`SPEC.md` §13.55).
+- A sixth essay, **[Why quadratic forms appear in motivic homotopy theory](https://spheres.konradvoelkel.com/notes/why-quadratic-forms/)**: from the degree of a map to $\mathrm{GW}(k)$ and Milnor–Witt K-theory, and what is right and wrong in
+  "motivic = classical + quadratic forms + Galois". Every essay now ends with a list of its sources. One correction: Röndigs–Spitzweck–Østvær (2019), Corollary 3.53.
 
 ## 2026-12-23 — v0.10.0: three stems beyond 90, generators, our own Ext tables
 

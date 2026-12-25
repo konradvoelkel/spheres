@@ -21,4 +21,14 @@ theorem sp_stable_zero (n i : ℤ) (h : i ≥ 1 ∧ i < (4 * n) + 2 ∧ (i % 8 =
   sorry
 -- ATLAS-STUB-END: sp_stable_zero
 
+-- ATLAS-STUB-BEGIN: sp_4n_plus_5_zero  sha256:b1e468f4558d9d07
+/-- Atlas vanishing rule `sp_4n_plus_5_zero`: $\pi_{4n+5}(\operatorname{Sp}(n))=0$ for $n\equiv3,5\pmod6$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/sp/r/sp_4n_plus_5_zero/ -/
+theorem sp_4n_plus_5_zero (n i : ℤ) (h : n ≥ 1 ∧ n % 2 = 1 ∧ n % 3 ≠ 1 ∧ i = (4 * n) + 5) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Nonempty (Additive (CompactSpPi n.toNat i.toNat) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_4n_plus_5_zero
+
 end AtlasOfSpheres.ClassicalSp

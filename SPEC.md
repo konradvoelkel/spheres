@@ -2700,6 +2700,8 @@ atlas stays an atlas of spheres: the title of the site and its counts of "atlase
   $A\mapsto(Aq)\cdot q^{-1}$ in $\Omega^nS^n$ is moved to the constant base point. The stable families need Bott periodicity, which neither mathlib nor TauCeti has.
 - **Site.** The console has a row "Groups" under the board; the sign is a row of rings (§13.30); on the concept map they stand above.
 
+Since 2026-12-25 the rules go to $\pi_{2n+6}(\operatorname{SU}(n))$ and $\pi_{4n+8}(\operatorname{Sp}(n))$ for every $n$, after Mimura's survey (Handbook of Algebraic Topology, 1995, p. 971), which states them without proof.
+
 ### 13.35 Progress against a goal (Konrad, 2026-12-17)
 
 `/progress/`, a page under About, says how far each atlas is. Konrad chose the picture and the goal of 128 stems; the other goals are
@@ -2796,7 +2798,7 @@ $t\le30$ since 2026-12-23 (P4, P5). Not built: differentials of the sphere, exte
   large table, E103 takes its numbers from there: classically the classes left after d₂, from stem 91 on the bounds below.
 - **Bounds from longer differentials** (Konrad, 2026-12-22): `scripts/ext_bounds.py` derives from published tables (d₂, d₃ to stem 90), the
   cofibre of τ by the atlas's program `algnov`, compared with the published table in every run, and the weights of the large table which differentials are forced, and writes `data/ext/stem-bounds-2.json`. They are the atlas's
-  conclusion (§13.43) and the pages say so; the argument, its tests and what it depends on are in `research/stem-bounds.md`. They determine no group.
+  conclusion (§13.43) and the pages say so; the argument, its tests and what it depends on are in `research/stem-bounds.md`. Since 2026-12-25 the unit map of tmf lowers them once more; the file has both columns, the site shows the second. They determine no group.
 - **The large table** (Konrad, 2026-12-22): Ext over ℂ far beyond 60, computed with the atlas's fork of `sseq` (`cmot`), as
   `data/ext/motivic-c-large.csv.gz` with the counts per stem in `large-2.json`; `scripts/ext_large.py` writes both, and compares every
   bidegree at τ = 1 with the published classical table while it does. The page `/ext/large/` has the download, an overview chart, and the bounds. The program has its own section
@@ -3055,6 +3057,8 @@ truth prevents divergence and mistakes."
   `research/tau-multiples.md`, which also uses published $d_2$), and one target is possible. The program takes it from there, as `LEDGER`. From stem 30 on some differentials are open in the ledger too.
 - **No gap is read as a zero.** The file of the cofibre leaves $h_1$-towers out. A class whose image is not in it gets its differential from the tower or by Leibniz, or the program stops.
   A first version took "not in the file" for "no differential" and kept $Pe_0$ in stem 25; the comparison with the groups showed it.
+- **From 30 to 60 from published data** (2026-12-25). `stable_elements_30_to_60`: the classes of the $E_\infty$-page of Isaksen, Wang and Xu with their hidden extensions by 2 (`data/ext/iwx-classical-einfty-2.json`, written by `scripts/ext_reference.py`), and Toda's names at 3. The page says that this is not our
+  computation. $\{x\}$ is an element detected by $x$. `tests/test_stable_elements_30.py` compares the orders with the columns of the file and with the groups.
 - **At odd primes.** The image of J by its formula, and the rest from `adams-novikov-P.json`.
 - **Read in sources.** What a computation cannot give or does not show: the names, which are a convention; which element of a class a name means; products hidden in Ext
   ($\eta\rho$, $\sigma\mu$, …); that no extension by 2 is hidden. Two element tables, `stable_elements_to_20` and `stable_elements_21_to_28`, and relations, most from Toda 1962, p. 189 and Theorem 14.1.
@@ -3066,7 +3070,7 @@ truth prevents divergence and mistakes."
   `two_primary_outside_j_21_to_28` does so for the later stems.
 - **One copy.** The drawer of a cell and the page of Toda's table take their line of generators from the element tables; the notes on the cells that repeated them are gone.
 
-### 13.53 The unstable groups: generators at 2 in stems 1 to 19 (Konrad, 2026-12-23; implemented the same day)
+### 13.53 The unstable groups: generators at 2 in stems 1 to 32, and 33 to $S^9$; at the odd primes (Konrad, 2026-12-23; from stem 20 on 2026-12-25)
 
 - **Data.** The element tables `unstable_elements_stems_1_to_7`, `unstable_elements_stems_8_to_13` and `unstable_elements_stems_14_to_19` (base `two_primary`): Toda's generators on $S^2$ to the first stable sphere $S^{k+2}$, from his Chapters V to VII, X and XII. Two fields are new.
   `suspends_to` is the suspension: an element, an integer times one, a sum of these, or `0` (**E100**, **E101** if it does not lie one sphere up). An element that is itself a sum has its name in parentheses. `hopf_invariant` is what the source states, up to sign.
@@ -3074,12 +3078,23 @@ truth prevents divergence and mistakes."
   the suspensions determine the order of $\pi_{n+k+1}(S^{2n+1})$ for every $n$, and this has to be the order in the same table. A changed suspension fails the test
   (tried 2026-12-23 in stems 1 to 7: 35 of 35 such changes; in stems 1 to 13, with the rule $E(\alpha\circ\beta)=E\alpha\circ E\beta$ as a second test: 197 of 222; in stems 1 to 19: 616 of 711; the other
   ones change only which of several elements has the image, which the orders do not show, and rest on the text). The orders are also compared with the values of the atlas, and on the first stable sphere with `data/ext/low-stems-2.json`.
+- **At the prime 3.** `unstable_elements_3_primary_stems_1_to_19`, after Toda's Chapter XIII, on the integral base with a completion at 3, so that E098 compares it with the values. Even spheres by his splitting (13.1), with the Whitehead products as names.
+  Five groups of order 3 on odd spheres have no named generator there; they have the names $\alpha^*_4$, $\alpha^*_5$ of Toda (2003).
+- **At 3 in the stems 20 to 32, and at 5 to 19 in the stems 1 to 42.** `unstable_elements_3_primary_stems_20_to_32` after the diagrams of Toda (2003), `unstable_elements_5_primary_stems_1_to_42` and its siblings for 7, 11, 13, 17 and 19 after Toda (1965).
+  A class without a name in the source that he describes as an image of $P$ is called $P(Q^m(\xi))$, and the test compares its degree with $m$ and $\xi$. Multiples and double suspensions are known up to a unit; the generators are chosen so that they hold exactly.
+  Tests for all of them: `tests/test_unstable_elements_odd.py`.
+- **Two names for one element.** The unstable tables end in stable elements with the names of their sources. To stem 28 each is matched with a generator of §13.52: an equal one is an alias, one that agrees only up to other elements
+  stands in the field `called` with `up_to`, and the page of the sphere writes ≡. The build stops at a name below stem 30 that is not matched. From stem 30 on the pages of the stems have no generators.
 - **Site.** The page of a sphere lists its generators: order, suspension, stable image, Hopf invariant. The page of a stem says on which sphere an element with a stated Hopf invariant appears, also where the stable group is 0. The drawer has the line
   "Generators", marked "at the prime 2".
 - **One value of our own.** $E(\eta_2\varepsilon')=0$: Toda leaves it open up to $\eta_3^2\mu_5$, and the note of the element has our argument.
 - **Later sources.** Where Toda leaves a relation or the single summands open, the table follows Mimura and Toda (1963) for $\kappa_7$ and Yang, Hirato, Lee, Miyauchi, Mukai and Ohara (2026, Table A.2.1 and B.1.9) for the rest.
+  Stem 20 is after Mimura and Toda (1963), the stems 21 and 22 after Mimura (1965): `unstable_elements_stems_20_to_22`. The stems 23 and 24 are after Mimura, Mori and Oda (1975), with relations of Oda (1979): `unstable_elements_stems_23_to_24`; from stem 25 on they are after Oda (1979), compared with Yang et al. (2026): `unstable_elements_stems_25_and_26`, `unstable_elements_stems_27_and_28`, `unstable_elements_stems_29_and_30`, `unstable_elements_stem_31` (with the two groups he left open after Inoue and Mukai (2012)).
+  Stem 32 is after Oda for $n\leq8$ and Miyauchi and Mukai (2017) from $n=9$ on: `unstable_elements_stem_32`. Stem 33 is entered where the groups are known with their generators, to $S^9$: `unstable_elements_stem_33_low_spheres`,
+  without the suspensions out of $S^9$ (the page says "not listed"); a test of its own compares it with the exact sequence. The $\eta_4$ of Miyauchi and Mukai lies in stem 32 and is called $\eta_5$ on the pages, since our $\eta_4$ lies in stem 16.
+  There several suspensions are known only up to other elements; the note of the element says up to which.
   $\eta^{*\prime}$ and $\eta^*_{16}$ are chosen in their brackets so that no summand $\sigma\mu$ appears in their suspensions; the notes of the elements say so.
-- **Not there.** Odd primes; stems from 20 on; a Hopf invariant that Toda does not state is left empty, not computed.
+- **Not there.** At 3 the stems from 20 on, the primes from 5 on; at 2 stem 33 from $S^{10}$ on and the stems after it; a Hopf invariant that the source does not state is left empty, not computed.
 
 ### 13.54 The split groups as motivic spaces (Konrad, 2026-12-24)
 
@@ -3091,7 +3106,7 @@ truth prevents divergence and mistakes."
 - **$\operatorname{SL}_2=\operatorname{Sp}_2$ has no values of its own.** The first column is an equivalence to $\mathbb{A}^2\smallsetminus0=S^{3,2}$, and its map rule (`level: sheaf`) carries the values of that page over. This is where the values are kept, not where they come from: $\pi_1$ is computed on the sphere (the group gives that it is abelian), $\pi_2$ on the group $\operatorname{Sp}_2$ (Asok–Fasel). The rules and the two results at $S^{3,2}$ say so.
 - **Maps.** `complex_betti` to `classical_su`, `classical_sp` (the size is halved) and `exceptional`; `evaluation` to `motivic_unstable`, for the exceptional groups $G_2\to G_2/\operatorname{SL}_3\simeq S^{6,3}$ only; `stabilization` onto the row $\infty$.
   No real realization: over $\mathbb{R}$ the points are the split real form, and we know no comparison theorem.
-- **Lean.** `Interface/MotivicGroups.lean` names the spaces `MotSL`, `MotSp`, `MotG2`; a value whose sheaf has a Lean form is stated on them. $F_4$ to $E_8$, the stable groups and the maps have no statement yet. The atlases have no goal on `/progress/`.
+- **Lean.** `Interface/MotivicGroups.lean` names the spaces `MotSL`, `MotSp`, `MotG2` (and `MotSpin`, §13.56), and the sheaf `KQSheaf` of Quillen K-theory; a value whose sheaf has a Lean form is stated on them. $F_4$ to $E_8$, the stable groups and the maps have no statement yet. The atlases have no goal on `/progress/`.
 
 ### 13.55 Two pictures of the atlases (2026-12-24)
 
@@ -3110,17 +3125,46 @@ Konrad, 2026-12-24: with seven atlases of groups (eight since §13.56) the one m
 - **Small $n$ has no values of its own**: $\operatorname{Spin}_3=\operatorname{SL}_2$, $\operatorname{Spin}_5=\operatorname{Sp}_4$ and $\operatorname{Spin}_6=\operatorname{SL}_4$ take theirs along map rules of the kind `inclusion`; $\operatorname{Spin}_4$ and $\operatorname{Spin}_8$ have
   direct-sum rules.
 - **The stable range is ours in one step.** The source states it for $\operatorname{SO}(n)$; the covering carries it over from degree $2$ on, and the contractions are applied to it (§13.43).
-- **Maps.** `complex_betti` to `classical_so` (through the covering), `evaluation` $\operatorname{Spin}_n\to Q_{n-1}$ for $n\geq4$, `stabilization`, `inclusion` of $G_2$ in $\operatorname{Spin}_7$. No statement in Lean yet: the group has no motivic space there.
+- **The first unstable sheaf** (2026-12-25). For odd $n=2m-1\geq9$, after Wendt: an extension of $\GWsh^0_{m-1}$ by a cokernel $\mathbf{D}_m$ whose defining map the source does not compute. For even $n=2m\geq10$, by our own argument: an extension of $\GWsh^0_m$ by a quotient $\mathbf{D}'_m$ of
+  $\KMW_m\oplus\KMW_{m+1}$, the first sheaf of $\operatorname{Spin}_{2m+2}/\operatorname{Spin}_{2m}$. $\mathbf{D}$ and $\mathbf{D}'$ are our names.
+- **Maps.** `complex_betti` to `classical_so` (through the covering), `evaluation` $\operatorname{Spin}_n\to Q_{n-1}$ for $n\geq4$, `stabilization`, `inclusion` of $G_2$ in $\operatorname{Spin}_7$. In Lean the group is `MotSpin` (2026-12-25): the even units $u$ of the Clifford algebra of the split form that preserve the vectors and have $u\bar u=1$, for every ring; that this is the simply connected group scheme is not proved there.
 
 ### 13.57 The groups with an involution (Konrad, 2026-12-24: "Split Spin groups first, then the C₂ groups")
 
 - **Four atlases on the $C_2$ floor**, `c2_su`, `c2_spin`, `c2_sp`, `c2_exceptional`: $\pi^{C_2}_{i+b\sigma}(G)$ for the compact group $G$ with the involution of the split form, which is complex conjugation on the complex points. $n$ counts as for the compact groups. Other
   real forms are other involutions on the same group; they have no atlas (`research/motivic-groups.md` §9).
-- **Weight 0 is the homotopy of the fixed points**, a maximal compact subgroup $K$ of the real points. For $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ this is a map rule of the kind `fixed_points`; where $K$ is a product or another group, a direct-sum rule. For
+- **Weight 0 is the homotopy of the fixed points**, a maximal compact subgroup $K$ of the real points. For $\operatorname{SU}(n)$, and for $\operatorname{Sp}(n)$ from degree $2$ on, this is a map rule of the kind `fixed_points` (the fixed points of $\operatorname{Sp}(n)$ are $\operatorname{U}(n)$, so in degree $1$ the map to $\operatorname{SU}(n)$ does not exist); where $K$ is a product or another group, a direct-sum rule. For
   this a direct-sum rule may have one summand, and over $C_2$ the summands from classical atlases are read over their own base (`Atlas.direct_sum`).
 - **Weight $b\geq1$.** The stable range of $\operatorname{SU}(n)$ is $\pi_{i-b+1}(\mathrm{KO})$, from Atiyah's K-theory with Reality. For the other groups there are only the degrees $0$ and $1$ in small weights and what the exceptional isomorphisms give.
 - **Our own steps** (§13.43): no source was found that states these groups. The entries name what was read and what we conclude.
-- **Maps.** `c2_betti` from the split groups, `underlying` to the compact ones, `fixed_points`, `evaluation` to `c2_unstable`, `stabilization`, and `inclusion` for the exceptional isomorphisms. No statement in Lean yet.
+- **Maps.** `c2_betti` from the split groups, `underlying` to the compact ones, `fixed_points`, `evaluation` to `c2_unstable`, `stabilization`, and `inclusion` for the exceptional isomorphisms.
+- **Lean** (2026-12-25). $\operatorname{SU}(n)$ with complex conjugation and $\operatorname{Sp}(n)$ with conjugation by $i$ are $C_2$-spaces (`C2SUPi`, `C2SpPi`), and their values are stated; $\operatorname{Spin}(n)$, the exceptional groups and the maps are not. A cell with $a=b$ is only a pointed set there (`research/lean-weaker-statements.md`).
+
+### 13.58 The printed tables over ℝ (2026-12-25)
+
+- **What.** Differentials and hidden extensions as Belmont and Isaksen print them (arXiv 2001.03606v1, Tables 4, 5, 7, 8 and 12 to 17), on `/ext/motivic-r/`: the ρ-Bockstein spectral sequence from Ext over ℂ to Ext over ℝ, then the
+  Adams spectral sequence. File: `data/ext/motivic-r-belmont-isaksen.json`, typed by hand; classes in TeX, with the paper's names.
+- **What not.** No $E_\infty$ page: the paper has it only as charts, and the atlas does not read charts. No value of the atlas rests on the tables.
+- **Check.** `tests/test_motivic_r_tables.py` computes the degree of every monomial and compares it with the printed place, and the target with what the differential or extension asks for. It found one misprint (`belmont_isaksen_table_7_tau_power`).
+- **Computed again** (2026-12-25). `scripts/ext_motivic_r.py` computes a minimal resolution over the ℝ-motivic Steenrod algebra to stem + filtration 45 and coweight 13 (5 seconds), and `data/ext/motivic-r-2.json` keeps the ρ-Bockstein
+  differentials by degree. `tests/test_ext_motivic_r.py` checks the Adem relations on $H^*((B\mu_2)^3)$, the resolution modulo ρ against our table over ℂ (488 generators), all 62 rows of Tables 4 and 5, and all 75 rows of Tables 7 and 8. The comparison is
+  by degree; that there are no other differentials or extensions is not tested.
+- **Ext over ℝ** (2026-12-25), `/ext/motivic-r/classes/`, file `data/ext/motivic-r-generators-2.json` of the same program: the generators over $\mathbb{F}_2[\rho]$ in stems 0 to 30, stem + filtration below 40, coweight at most 12, with the power of $\rho$ that kills them and
+  their products by $h_0$ and $h_1$. The name is that of the class over ℂ to which a generator reduces (the data of Isaksen, Wang and Xu), two names where the degree has two classes. Closer to the end of the resolution (45) long bars are cut off; runs to 50 and 56 agree with
+  45 in the stored range. A test compares the free generators with the classical Ext (Dugger–Isaksen, Theorem 4.1).
+- **Stable groups over ℝ** (2026-12-25): `r_stems_by_realization` and `r_stems_12_13_by_realization`, the 2-completed $C_2$-equivariant groups carried over by `bgi_iso`; `conclusion: atlas`. A test compares their orders with Ext: equal in coweights 4, 5 and 8 to 12,
+  at most that in 6 and 7, where Adams differentials are known.
+
+### 13.59 The real forms of the groups (Konrad, 2026-12-25: "Yes, build the table of real forms")
+
+- **A page, not an atlas**: `/real-forms/`. A real form is homeomorphic to $K\times\mathbb{R}^d$, $K$ a maximal compact subgroup, so there is no new homotopy: the page reads the groups of $K$ off the atlases of the compact groups when the site is
+  built. It lists the 17 real forms of $G_2$ to $E_8$ with their groups to degree 23, the seven classical families with a formula, and the forms of $\operatorname{SO}(8)$ as an example.
+- **Data** (`real_forms`): one item per source, one verification, a row per form: `compact` (its compact form), `subgroup` ($K$ in LaTeX), `factors` (the simple factors of $K$, each an atlas and a size, or an expression in a family), `circles`, `quotient`, `euclidean` ($d$), `index`
+  (the number in the name), `real_rank`, `split`. Such a table adds no value to a cell.
+- **E105**: the dimensions do not add up, or the index is not $d-\dim K$, or a form is listed twice.
+- **The sum** over the factors is integral where every factor is known integrally; else the parts at 2 and 3 are shown as far as every factor has them. $\pi_1$ follows from the circles and the finite quotient; this step is ours.
+- **Compared at every build**: the groups of the five split forms with weight 0 of `c2_exceptional`, where both are known. The build fails if they differ.
+- **Links** from the pages of the compact groups and of the groups with an involution, and from `/maps/`. No entry in the menu.
 
 ## 14. Contributions and moderation (implemented 2026-12-04, live since 2026-12-06; votes until 2026-12-23)
 

@@ -185,6 +185,7 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 | `EquivariantStemOne.lean` | **Stem `1` in the weights `4, 8, 12, …`**: for `p ≥ 5`, `π^{C₂}_{p+1,4}(S^{p,0}) ≅ ℤ/2 × ℤ/2`, hence the stable stem `π^{C₂}_{1,4} ≅ ℤ/2 × ℤ/2` (the atlas cell `araki_iriye_low_stems.s1_w4`), and `π^{C₂}_{2,4} ≅ ℤ/2 × K` with `K` the image of `π_{p+2}(Sᵖ)` (`c2StablePi_two_four`; not yet the atlas value). In the weights `4j`: for the sphere the hypotheses `hsurj` and `hker` of the splitting follow from the values of stem `0` (`surjective_signFiberMapHom_sphere_self`, `exists_mul_self_of_signFiberMapHom_sphere_self`), and `hsurj'` follows from the named hypothesis `C2StemOneIsTorsion (2k+1)`, that the stable stem `π^{C₂}_{1,2k+1}` is a torsion group (`surjective_signFiberMapHom_sphere_succ`); under it `π^{C₂}_{p+1,2k+2}(S^{p,0}) ≅ ℤ/2 × ℤ/2` for odd `k` and `p ≥ 2k + 3`, and the stable stem `π^{C₂}_{1,2k+2} ≅ ℤ/2 × ℤ/2` (`c2Pi_zero_succ_of_odd`, `c2StablePi_one_of_odd`). The hypothesis is proved for `w = 3` only (`c2StemOneIsTorsion_three`), so the weights `8, 12, …` close no atlas statement |
 | `EquivariantCompression.lean` | The equivariant Whitehead theorem for the spheres `S^{bσ}`, in a range: a based `C₂`-map that is `m₁`-connected on the fixed points and `m₂`-connected on the underlying spaces induces a map of `Map_*(S^{bσ}, −)^{C₂}` that is bijective on `π_n` for `n < m₁`, `n + b < m₂`, cell by cell |
 | `EquivariantFixedPoints.lean` | The fixed-point map of the `C₂`-equivariant stable stems |
+| `EquivariantGroups.lean` | `SU(n)` with complex conjugation and `Sp(n)` with conjugation by `i` as `C₂`-spaces, which matrices are fixed, and their homotopy groups `C2SUPi`, `C2SpPi`; no value is proved |
 | `EquivariantHomotopy.lean` | Homotopy classes, the group law and the underlying map of `π^{C₂}_{a,b}(S^{p,q})` |
 | `EquivariantMapping.lean` | Spaces of equivariant maps |
 | `EquivariantRange.lean` | The range in which fixed points determine equivariant maps |
@@ -375,6 +376,7 @@ $C_2$-spaces as presheaves on the orbit category, $C_2$-spectra and `SH(C₂)`, 
 | `MotivicNaturality.lean` | The homotopy sheaves are functorial, and the suspension map is natural |
 | `MotivicPoint.lean` | A first value: the homotopy sheaves of the point are trivial |
 | `MotivicSpace.lean` | Motivic spaces and motivic spheres |
+| `MotivicSpin.lean` | The split `Spinₙ` as a functor on rings, inside the units of the Clifford algebra of the split form; not proved: that it is the simply connected Chevalley group scheme |
 | `MotivicStabilization.lean` | The stabilization `π_{a,b}(S^{p,q}) ⟶ π_{a-p,b-q}(𝟙)` of the motivic homotopy sheaves |
 | `MotivicSuspensionSet.lean` | The motivic homotopy sheaves of sets on maps of pointed spaces, and their `𝔾ₘ`-suspension in every degree `n ≥ 0`; in positive degree it is the suspension of the groups |
 | `MotivicSuspensionSetZero.lean` | The simplicial suspension on the motivic homotopy sheaves of sets in degree zero, `π_{0+w,w}(E) ⟶ π_{1+w,w}(E')`, through the exchange `Ω_{𝔾ₘ}^w Ω ⟶ Ω Ω_{𝔾ₘ}^w` and `π_0(Ω K) ≃ π_1(K)` |
@@ -473,6 +475,7 @@ use Morel's axioms (`SmKTheory`, `MilnorWittExactSequence`, `MilnorWittFiltratio
 | `HermitianKSpectrum.lean` | The hermitian K-theory spectrum `𝐊𝐐` |
 | `HermitianR.lean` | The hermitian `R•`-construction |
 | `KRing.lean` | Quillen's K-groups of a ring |
+| `KTheorySheaf.lean` | The Nisnevich sheaves `𝐊^Q_n`, `n ≥ 1`, of Quillen K-theory on the smooth schemes over any base, from based free modules; the comparison with the K-theory of schemes is not proved |
 | `QuillenK.lean` | Quillen's K-groups of an exact category |
 | `SimplicialCategoryPi.lean` | Homotopy groups of the realization of a simplicial category |
 | `StrictFormFunctors.lean` | Equalities of form functors |

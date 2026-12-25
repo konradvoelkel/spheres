@@ -343,4 +343,14 @@ theorem pi2_s1_gm_odd_summands (k : Type*) [Field k] [PerfectField k] (hchar : r
   sorry
 -- ATLAS-STUB-END: pi2_s1_gm_odd_summands
 
+-- ATLAS-STUB-BEGIN: pi1_s1_gm_far_contractions_odd  sha256:22a12a67e1c62f1c
+/-- Atlas family `pi1_s1_gm_far_contractions_odd`: $\pi_{1+b,b}$ of $S^{i+1,i}$, odd $i$, $2i<b<3i$.
+Status proved; verification citation_checked; base perfect field k (requires: char_ne_2).
+Value: W + W/2 + K^M_@{3*i-b}/3. See https://spheres.konradvoelkel.com/motivic-unstable/f/pi1_s1_gm_far_contractions_odd/ -/
+theorem pi1_s1_gm_far_contractions_odd (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (i b : ℤ) (h : i ≥ 3 ∧ i % 2 = 1 ∧ b ≥ (2 * i) + 1 ∧ b ≤ (3 * i) - 1) (h1 : 0 ≤ 1 + i) (h2 : 0 ≤ i) (h3 : 0 ≤ 1 + b) (h4 : 0 ≤ b) :
+    GrpSheaf.Iso (UnstablePiGrp k (MotSphere k (Int.toNat (1 + i)) i.toNat) (Int.toNat (1 + b)) b.toNat) (AbSheaf.toGrp (AbSheaf.sum (WittSheafSm k) (AbSheaf.sum (AbSheaf.modN (WittSheafSm k) 2) (AbSheaf.modN (KMSm k ((3 * i) - b)) 3)))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi1_s1_gm_far_contractions_odd
+
 end AtlasOfSpheres.Unstable

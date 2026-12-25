@@ -149,7 +149,8 @@ One line of `facts.csv`:
 
 A contradiction does not stop step 7 and is not resolved by the program. Both facts and all that rests on them get the mark `disputed`, and a person looks at the smallest common part of the two trees. Until now the program stops at the first one.
 
-The order 4, 5, 6 is only for speed. All rules are monotone (more facts never take one back), so the fixed point does not depend on it; the blind test does not either.
+The order 4, 5, 6 is only for speed. As mathematics all rules are monotone (more facts never take one back), so the fixed point would not depend on it. The program is not quite: rule H reads "no differential before page $r$" off a class that is still open, and no longer once
+the verdict is only "some $d_r$ is not zero". That can lose a conclusion, never give a wrong one.
 
 ### What a Lean checker would need
 
@@ -165,7 +166,7 @@ Adams spectral sequence has these properties, *then* this class is a permanent c
 **Why this one.** Of the 129 named permanent cycles that the ledger did not reach or reached only up to a sum, about 50 are products $h_6a$. IWX prove them one by one with $\langle\alpha,2,\theta_5\rangle$, 18 of the 37 rows of their Table 5; rule P cannot
 see them, since $h_6$ supports a $d_2$. No other single missing rule covers so many, and the tables were there.
 
-**Setting.** $h\in\{h_0,h_1,h_2\}$ detects $f\in\{2,\eta,\nu\}$, $M$ is the cofibre of $f$, $j:S\to M$ the bottom cell, $q:M\to S^{|f|+1}$ the top cell. The dual of $M$ is a shift of $M$, and the dual of $j$ is $q$.
+**Setting.** $h\in\{h_0,h_1,h_2\}$ detects $f\in\{2,\eta,\nu\}$, $M$ is the cofibre of $f$, $j:S\to M$ the bottom cell, $q:M\to S^{|f|+1}$ the top cell (with weights $S^{1,0}$, $S^{2,1}$, $S^{4,2}$). The dual of $M$ is a shift of $M$, and the dual of $j$ is $q$.
 
 **Statement.** Let $ha=0$ in Ext, $z\in\mathrm{Ext}(M)$ with $q(z)=a$, and $y$ any class of Ext.
 
@@ -178,16 +179,18 @@ shorter hits its degree, $q(w)=t$ in Ext. Hence $d_r(ya)=\langle j(y),w\rangle=y
 
 There is **no condition on crossing differentials**; it is inside the assumption that $j(y)$ and $z$ survive.
 
-**Where $j(y)$ survives though $y$ does not.** $d_2(h_{j+1})=h_0h_j^2$ is zero in $\mathrm{Ext}(S/2)$. *If $2\theta_j=0$, then $j(h_{j+1})$ is a permanent cycle of $S/2$:* there is $x\in\pi(S/2)$ with $q(x)=\theta_j$. Its filtration is at most 2. It
-is not 2, for a class $z$ there would have $q(z)=h_j^2$, so $h_0h_j^2=0$ in Ext, which is false. In filtration at most 1 the only class of this stem is $j(h_{j+1})$. ∎
+**Where $j(y)$ survives though $y$ does not.** $d_2(h_{j+1})=h_0h_j^2$ is zero in $\mathrm{Ext}(S/2)$. *If $j\ge3$ and $2\theta_j=0$, then $j(h_{j+1})$ is a permanent cycle of $S/2$:* there is $x\in\pi(S/2)$ with $q(x)=\theta_j$. Its filtration is at most 2. It
+is not 2, for a class $z$ there would have $q(z)=h_j^2$, so $h_0h_j^2=0$ in Ext, which is false for $j\ge3$. In filtration at most 1 the only class of this stem is $j(h_{j+1})$. ∎
 
-With this F1 for $y=h_6$ says: $h_6a$ is a permanent cycle if $h_0a=0$ and *one lift* of $a$ to $S/2$ is permanent, that is, if one element α of order 2 is detected by $a$. That is what the bracket needs too.
+With this F1 for $y=h_6$ says: $h_6a$ is a permanent cycle if $h_0a=0$ and *one lift* of $a$ to $S/2$ is permanent. Then an element α of order 2 is detected by $a$; the converse can fail, as the lift of α to $\pi(S/2)$ may have lower filtration. The bracket needs such an α too, and Moss's theorem besides that there
+are no crossing differentials.
 
 **How the program knows that $j(y)$ and $z$ survive.** Two modes, and the ledger names them differently.
 
 - `--duality own` (letter F): from the tables of $M/\tau$ alone, as in rule M: the reduction survives, and no class killed by the reduction could be the target.
 - `--duality orders` (letter O): besides, for $h_4,h_5,h_6$, the published $2\sigma^2=0$, $2\theta_4=0$, $2\theta_5=0$ (for the last IWX, proof of Lemma 7.24, cite Xu, *The strong Kervaire invariant problem in dimension 62*; the first follows from graded
-  commutativity, the second is classical, both from memory, and a source for the second over $\mathbb C$ is still to be looked up). Verdicts that use this name `orders` among the inputs. The program stops if a table denies one of the three.
+  commutativity, the second is classical, both from memory). The classical relations suffice over $\mathbb C$: $\pi_{s,w}(C\tau)=\mathrm{Ext}_{BP_*BP}^{2w-s,2w}$ is zero for $2w<s$ and for $2w=s\ne0$, so $\tau:\pi_{n,w+1}\to\pi_{n,w}$ is an isomorphism for $2w\le n$, $n>0$, and in
+  stem $n=2^{j+1}-2$ the group of weight $2^j$, that of $\theta_j$, is the classical one. Verdicts that use this name `orders` among the inputs. The program stops if a table denies one of the three.
 
 Here $y$ or $a$ is one of the 30 factors of the product table; $z$ is taken for every coset of lifts that is possible, and the shortest life counts.
 

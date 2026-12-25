@@ -456,4 +456,24 @@ theorem abh_quadrics_complex_realization_onto (p q a b : ℤ) (h : (p = (2 * q) 
   sorry
 -- ATLAS-STUB-END: abh_quadrics_complex_realization_onto
 
+-- ATLAS-STUB-BEGIN: gant_williams_betti  sha256:625faa8063354a54
+/-- Atlas map rule `gant_williams_betti`: Complex realization is an isomorphism on integral stems for $-1\leq w\leq\frac12s+1$, $s\geq1$.
+Status proved; verification citation_checked; base \mathbb{C} (requires: none).
+Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
+theorem gant_williams_betti (s w : ℤ) (h : s ≥ 1 ∧ w ≥ -1 ∧ 2 * w ≤ s + 2 ∧ (¬(s = w + 1 ∧ w = 1)) ∧ (¬(s = w + 2 ∧ (w = 2 ∨ w = 3)))) :
+    Function.Bijective (motivicComplexStable s w) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gant_williams_betti
+
+-- ATLAS-STUB-BEGIN: gant_williams_unstable_betti  sha256:6dfc24a8e8ab782b
+/-- Atlas map rule `gant_williams_unstable_betti`: Complex realization is an isomorphism on unstable groups of motivic spheres in a range.
+Status proved; verification citation_checked; base \mathbb{C} (requires: none).
+Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
+theorem gant_williams_unstable_betti (p q a b : ℤ) (h : p - q ≥ 2 ∧ q ≥ 2 ∧ a - b ≤ (2 * (p - q)) - 2 ∧ a - b ≤ p - 2 ∧ 2 * b ≤ ((a - p) + (2 * q)) + 2 ∧ a ≥ p + 1 ∧ b ≥ q - 1) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) [NeZero a.toNat] :
+    Function.Bijective (motivicComplex p.toNat q.toNat a.toNat b.toNat (by omega) (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gant_williams_unstable_betti
+
 end AtlasOfSpheres.Maps

@@ -106,3 +106,24 @@ def test_a_longer_differential_of_tmf_that_the_sphere_cannot_follow() -> None:
     u = unit(tmf, {k: 1, t3: 0, t4: 1})
     assert equations(u, 3, {k: 1, t3: 1}) == [0b11]
     assert equations(u, 3, {k: 1, t3: 1, t4: 1}) == []  # d_4 is possible
+
+
+def test_what_maps_to_a_class_with_a_differential_does_not_survive() -> None:
+    """The rank of (d_2, phi modulo the classes of tmf without a known differential)."""
+    k = (10, 3)
+    m: list[tm.Monomial] = [(0,), (1,), (2,)]
+    tmf = object.__new__(tm.Tmf)
+    tmf.basis = {k: m}
+    tmf.index = {x: i for i, x in enumerate(m)}
+    # e_0 is hit, e_1 has a d_4, of e_2 the table knows only that it has some differential
+    tmf.rows = {k: [(1, 2, None, None), (2, None, 4, 1), (4, None, 5, None)]}
+    u = object.__new__(tm.UnitMap)
+    u.tmf = tmf
+    u.at = {k: tm.Echelon()}
+    for x, value in ((1, {m[0]}), (2, {m[1]}), (4, {m[0], m[1]}), (8, {m[2]})):
+        u.at[k].add(x, frozenset(value))
+    u.b = SimpleNamespace(d2={})
+    assert u.stopped(k) == 1
+    u.b = SimpleNamespace(d2={k: {2: 1}})
+    assert u.stopped(k) == 2
+    assert u.stopped((11, 3)) == 0
