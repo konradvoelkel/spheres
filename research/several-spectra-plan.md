@@ -69,7 +69,7 @@ Stages 0 and 1 are worth doing by themselves. Stage 2 is the point of decision: 
 
 ## 6. To be asked of Konrad when it starts
 
-1. The runs of stage 4: which complexes, how far, on which machine. Measure one small case first.
+1. The runs of stage 4: which complexes, how far, on which machine. One small case is measured, §11.
 2. Whether to write to anyone about the machine of LWX instead of building a second one.
 
 ## 7. Stage 0: the machine paper, and what we would add
@@ -285,3 +285,36 @@ from $M$ to $S$, for each of $h=\tau,h_0,h_1,h_2$. The older rule for the triang
 value through several maps exactly.
 
 **Not checked.** The new verdicts are not compared one by one with the literature; those in stems 91 to 96 are not blind-tested. Nothing was run to stem 112. The option `--no-leibniz` gives the engine of stage 2.
+
+## 11. Before stage 4: one small run, measured
+
+*2026-12-25, on Konrad's word: one complex in a low range. Nothing of it is in the engine or in the atlas. Labels: [measured], [extrapolated].*
+
+**Which complex.** $C\sigma$, the next one with two cells. No run of `cmot` is needed: over ℂ the engine builds $\operatorname{Ext}(M)$ from the products by $h_3$, which are in the tables. Only $M/\tau$ is new, and `algnov` gets it from the sphere's differentials as for η and ν:
+$BP_*(C\sigma)=A\{1,y\}$ with $y=q_1^4+2q_1q_2$, and $\eta_R(y)-y$ generates $\operatorname{Ext}^1$ in degree 4 (order 16). The change is about 30 lines in a copy of `algnov`, not committed there. (Ours, unrefereed, like the argument for the other three.)
+
+**The run** [measured], stem 61, $s\le41$, $d_r$ with $r\le14$, 4 threads, with `cmot` running beside it: 8 seconds, 166 MB; about 3 of the 8 seconds are for $C\sigma$, the others for the sphere. Naming and checking take 10 seconds more.
+
+**Checks**, to stem 60: the dimensions agree with kernel and cokernel of $h_3$ in all 3,031 degrees; both cell maps are exact, linear over $h_0,\dots,h_3$ and commute with all $d_r$. The sphere of the same run equals the older table row for row to stem 59. The changed program gives for $C\nu$ the old classes, maps and differentials;
+where products or permanence differ, the short run knows less at its end.
+
+**Cost further out** [extrapolated from the runs of 2026-12-23 to the stems 60 and 116; may be wrong by a factor of 2]. The top cell is in stem 8, so stem $n$ of the sphere needs stem $n+8$ of $C\sigma$.
+
+| the sphere to stem | $C\sigma$ to stem | `algnov`, 4 threads | memory |
+|---|---|---|---|
+| 90 | 99 | 4 minutes | 2 GB |
+| 96 | 105 | 6 minutes | 2.5 GB |
+| 107 | 116 | 11 minutes | 4 GB |
+
+The engine then takes longer: to stem 60, 52 seconds with four complexes and 36 with three (two runs at a time), 0.9 GB instead of 0.8. For stem 96 that suggests about 14 minutes and 3 to 4 GB.
+The dimension is at most 8 in one degree of $C\sigma/\tau$ to stem 60, so listing all vectors is still possible there.
+
+**The gain is not known.** To stem 60 the engine leaves 9 classes open, with $C\sigma$, without it, and with no complex at all: the range is too short. Without the hidden extensions of $C\tau$ as input there is something to see:
+
+| complexes | none | $C2$ | $C\nu$ | $C\eta$ | $C\sigma$ | first three | all four |
+|---|---|---|---|---|---|---|---|
+| open to stem 60 | 12 | 12 | 12 | 9 | 9 | 9 | 9 |
+
+So $C\sigma$ alone gives three correct verdicts, the same number as $C\eta$, and nothing beside the others. No contradiction in any of these runs. Whether it gives more where 442 classes are open, only the run to stem 99 or 105 can tell.
+
+**More than two cells** are another matter: there $\operatorname{Ext}(M)$ over ℂ is not given by products on the sphere alone, since it needs the products on $\operatorname{Ext}$ of a complex with two cells, which we do not have. That is a program to write, or a run of `cmot` for such a complex. Not measured.
