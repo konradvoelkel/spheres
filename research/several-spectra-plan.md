@@ -54,7 +54,7 @@ Each ends with a test, and the work can stop there with something useful.
 | 1 | *Done, §8:* verdicts on vectors, in the present ledger | same results as today, and the 8 sums become facts (5 did, 3 are open) | existing tables |
 | 2 | *Done, §9:* the engine for $S$, $C\tau$ and the cofibres of 2, η, ν | gives at least everything of the ledger to stem 90, no contradiction, blind against print (passed) | existing tables |
 | 3 | *Done, §10:* the Leibniz rule and the Mahowald trick with crossings | LWX Example 6.8 (false without the condition) is refused; blind gain counted (passed) | existing tables |
-| 4 | *Begun, §12: $C\sigma$ settles one class to stem 90.* More complexes: two and three cells from 2, η, ν, σ | gain per complex to stem 90; keep only those that give something | **new Ext runs, to be asked for** |
+| 4 | *Begun, §12: $C\sigma$ settles one class to stem 90, left out for now.* More complexes: two and three cells from 2, η, ν, σ | gain per complex to stem 90; keep only those that give something | **new Ext runs, to be asked for** |
 | 5 | mmf, or tmf classically | IWX Tables 7 to 9, rows with the reason "mmf" | the map to Ext over $A(2)$, partly new runs |
 | 6 | Brackets from a fixed list of entries, with indeterminacy | the 7 missed differentials whose reason is a shuffle | stage 3 |
 
@@ -69,7 +69,7 @@ Stages 0 and 1 are worth doing by themselves. Stage 2 is the point of decision: 
 
 ## 6. To be asked of Konrad when it starts
 
-1. The runs of stage 4: which complexes, how far, on which machine. $C\sigma$ is done, §12: whether it stays out of the standard run, and whether complexes with three and more cells are worth a program.
+1. The runs of stage 4: which complexes, how far, on which machine. $C\sigma$ is done and left out for now, §12. Open: whether complexes with three and more cells are worth a program.
 2. Whether to write to anyone about the machine of LWX instead of building a second one.
 
 ## 7. Stage 0: the machine paper, and what we would add
@@ -339,4 +339,4 @@ So $C\sigma$ alone gives three correct verdicts, the same number as $C\eta$, and
 - **No limit of the engine explains the small gain to stem 90.** It lists no group of more than $2^{12}$ elements and so skips 241 degrees of $C\sigma/\tau$, from stem 84 on. None of the 439 open classes, their possible targets, or the places over them in $C\sigma$ is such a degree. For the stems 91 to 96 this was not looked at.
 - **The estimate of §11 was wrong for the engine**: 14 minutes expected, 42 needed (one run at a time, `cmot` beside it). For `algnov` it was right within the factor 2.
 
-**What follows.** The plan keeps only complexes that give something (§4). One class for four to five times the time is too little for the standard run, so $C\sigma$ should stay out of it; the tables can be made again in four minutes. This says nothing about complexes with three and more cells.
+**Decided (Konrad, 2026-12-25): $C\sigma$ stays out of the standard run for now.** One class for four to five times the time is too little; the tables can be made again in four minutes. The change to `algnov` is kept as a patch outside the repository, not committed there. This says nothing about complexes with three and more cells.
