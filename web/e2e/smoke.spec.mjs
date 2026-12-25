@@ -171,11 +171,11 @@ test("a cell link opens its drawer with the links to other atlases", async ({ pa
 
 test("a copied value says in words where it comes from; a map shows its strongest statement", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
-  await page.goto("/c2-stable/#cell=_.8.0");
+  await page.goto("/motivic-stable/?base=R#cell=_.11.2");
   const d = page.locator("#drawer");
   const how = d.locator("dt", { hasText: /^How$/ }).locator("xpath=following-sibling::dd[1]");
   await expect(how).toContainText(/^Copied from .* along C₂-realization\. The map is an isomorphism there: /);
-  await expect(how.locator("a").first()).toHaveAttribute("href", /^\/motivic-stable\/.*#cell=_\.8\.0$/);
+  await expect(how.locator("a").first()).toHaveAttribute("href", /^\/c2-stable\/.*#cell=_\.11\.2$/);
   await expect(d.locator("dl")).not.toContainText("c2_stable_realization"); // names, not ids
   await page.goto("/classical-unstable/#cell=3_6");
   const li = d.locator("section.links li li").filter({ has: page.locator('a[href*="/motivic-unstable/s/3-2/"][href*="6.4"]') });
@@ -3242,7 +3242,7 @@ test("the first unknown stable stem: the question as heading, the answers, and l
   expect(w.errors).toEqual([]);
 });
 
-test("the page of a stable stem to 29 names its generators and products (SPEC §13.52)", async ({ page }) => {
+test("the page of a stable stem to 60 names its generators and products (SPEC §13.52)", async ({ page }) => {
   await page.goto("/classical-stable/stem/20/");
   const rows = page.locator("table.elements tbody tr");
   await expect(rows).toHaveCount(2);
@@ -3252,7 +3252,7 @@ test("the page of a stable stem to 29 names its generators and products (SPEC §
   await expect(page.locator(":target")).toHaveCount(1);
   await page.goto("/classical-stable/stem/4/"); // zero: nothing to name
   await expect(page.locator("#generators")).toHaveCount(0);
-  await page.goto("/classical-stable/stem/30/"); // beyond the table
+  await page.goto("/classical-stable/stem/61/"); // beyond the table
   await expect(page.locator("#generators")).toHaveCount(0);
 });
 

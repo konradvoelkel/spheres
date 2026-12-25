@@ -162,7 +162,7 @@ def test_names_with_p_have_their_degree(groups: Groups) -> None:
 
 
 def test_stable_groups(data: dict[str, Any], groups: Groups) -> None:
-    """What is left on the first stable sphere, against the stable stems; past stem 29 the names are not in them yet."""
+    """What is left on the first stable sphere, against the stable stems, at the primes that have tables of unstable elements."""
     stable = defaultdict(list)
     for t in data["element_tables"]:
         if t["atlas"] == "classical_stable":
@@ -170,9 +170,8 @@ def test_stable_groups(data: dict[str, Any], groups: Groups) -> None:
                 if (
                     e.get("basis")
                     and e["order"] != "infinite"
-                    and e["order"] % 2
+                    and (p := next((q for q in LAST if e["order"] % q == 0), 0))
                 ):
-                    p = next(p for p in LAST if e["order"] % p == 0)
                     stable[p, e["source"]["k"]].append((e["name"], e["order"]))
     top = max(k for _, k in stable)
     for p in LAST:

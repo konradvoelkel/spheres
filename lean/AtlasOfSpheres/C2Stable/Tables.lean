@@ -2271,8 +2271,8 @@ theorem gi_c2_stable_stems.s21_w14 :
   sorry
 -- ATLAS-STUB-END: gi_c2_stable_stems.s21_w14
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_12_13_high_degree.s12_w0  sha256:86e36fc69dedb89e
-/-- Atlas table cell `iriye_c2_stems_12_13_high_degree.s12_w0`: $C_2$-equivariant stable stems 12 and 13 in Milnor–Witt degrees 8 to 12, after Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_12_13_high_degree.s12_w0  sha256:a055db193d0a304e
+/-- Atlas table cell `iriye_c2_stems_12_13_high_degree.s12_w0`: $C_2$ stable stems 12, 13, Milnor–Witt degrees 8 to 12.
 Status announced; verification citation_checked; base the group C_2 (requires: none).
 Value: pi^s_12. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_12_13_high_degree/ -/
 theorem iriye_c2_stems_12_13_high_degree.s12_w0 :
@@ -2281,8 +2281,8 @@ theorem iriye_c2_stems_12_13_high_degree.s12_w0 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_12_13_high_degree.s12_w0
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_12_13_high_degree.s12_w1  sha256:f4d6ace78dda437e
-/-- Atlas table cell `iriye_c2_stems_12_13_high_degree.s12_w1`: $C_2$-equivariant stable stems 12 and 13 in Milnor–Witt degrees 8 to 12, after Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_12_13_high_degree.s12_w1  sha256:4183570a218afce9
+/-- Atlas table cell `iriye_c2_stems_12_13_high_degree.s12_w1`: $C_2$ stable stems 12, 13, Milnor–Witt degrees 8 to 12.
 Status announced; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/8 + pi^s_11. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_12_13_high_degree/ -/
 theorem iriye_c2_stems_12_13_high_degree.s12_w1 :
@@ -2291,8 +2291,8 @@ theorem iriye_c2_stems_12_13_high_degree.s12_w1 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_12_13_high_degree.s12_w1
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_12_13_high_degree.s12_w2  sha256:040fba85de0299a0
-/-- Atlas table cell `iriye_c2_stems_12_13_high_degree.s12_w2`: $C_2$-equivariant stable stems 12 and 13 in Milnor–Witt degrees 8 to 12, after Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_12_13_high_degree.s12_w2  sha256:92f6a7416ec5c7ae
+/-- Atlas table cell `iriye_c2_stems_12_13_high_degree.s12_w2`: $C_2$ stable stems 12, 13, Milnor–Witt degrees 8 to 12.
 Status announced; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/8 + pi^s_10. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_12_13_high_degree/ -/
 theorem iriye_c2_stems_12_13_high_degree.s12_w2 :
@@ -2301,8 +2301,8 @@ theorem iriye_c2_stems_12_13_high_degree.s12_w2 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_12_13_high_degree.s12_w2
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_12_13_high_degree.s12_w3  sha256:b668e9ddfff55d27
-/-- Atlas table cell `iriye_c2_stems_12_13_high_degree.s12_w3`: $C_2$-equivariant stable stems 12 and 13 in Milnor–Witt degrees 8 to 12, after Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_12_13_high_degree.s12_w3  sha256:0117ae806cec72fc
+/-- Atlas table cell `iriye_c2_stems_12_13_high_degree.s12_w3`: $C_2$ stable stems 12, 13, Milnor–Witt degrees 8 to 12.
 Status announced; verification citation_checked; base the group C_2 (requires: none).
 Value: (Z/2)^2 + pi^s_9. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_12_13_high_degree/ -/
 theorem iriye_c2_stems_12_13_high_degree.s12_w3 :
@@ -2311,8 +2311,8 @@ theorem iriye_c2_stems_12_13_high_degree.s12_w3 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_12_13_high_degree.s12_w3
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_12_13_high_degree.s12_w4  sha256:67ff89abec651948
-/-- Atlas table cell `iriye_c2_stems_12_13_high_degree.s12_w4`: $C_2$-equivariant stable stems 12 and 13 in Milnor–Witt degrees 8 to 12, after Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_12_13_high_degree.s12_w4  sha256:6614c3392a998841
+/-- Atlas table cell `iriye_c2_stems_12_13_high_degree.s12_w4`: $C_2$ stable stems 12, 13, Milnor–Witt degrees 8 to 12.
 Status announced; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/2 + pi^s_8. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_12_13_high_degree/ -/
 theorem iriye_c2_stems_12_13_high_degree.s12_w4 :
@@ -2321,8 +2321,8 @@ theorem iriye_c2_stems_12_13_high_degree.s12_w4 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_12_13_high_degree.s12_w4
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_12_13_high_degree.s13_w1  sha256:ce0f192e293c017a
-/-- Atlas table cell `iriye_c2_stems_12_13_high_degree.s13_w1`: $C_2$-equivariant stable stems 12 and 13 in Milnor–Witt degrees 8 to 12, after Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_12_13_high_degree.s13_w1  sha256:b79b919b86e2f1f1
+/-- Atlas table cell `iriye_c2_stems_12_13_high_degree.s13_w1`: $C_2$ stable stems 12, 13, Milnor–Witt degrees 8 to 12.
 Status announced; verification citation_checked; base the group C_2 (requires: none).
 Value: pi^s_12. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_12_13_high_degree/ -/
 theorem iriye_c2_stems_12_13_high_degree.s13_w1 :
@@ -2331,8 +2331,8 @@ theorem iriye_c2_stems_12_13_high_degree.s13_w1 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_12_13_high_degree.s13_w1
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_12_13_high_degree.s13_w2  sha256:06058bac6dc8b274
-/-- Atlas table cell `iriye_c2_stems_12_13_high_degree.s13_w2`: $C_2$-equivariant stable stems 12 and 13 in Milnor–Witt degrees 8 to 12, after Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_12_13_high_degree.s13_w2  sha256:1de4e348c75cba73
+/-- Atlas table cell `iriye_c2_stems_12_13_high_degree.s13_w2`: $C_2$ stable stems 12, 13, Milnor–Witt degrees 8 to 12.
 Status announced; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/8 + Z/3 + pi^s_11. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_12_13_high_degree/ -/
 theorem iriye_c2_stems_12_13_high_degree.s13_w2 :
@@ -2341,8 +2341,8 @@ theorem iriye_c2_stems_12_13_high_degree.s13_w2 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_12_13_high_degree.s13_w2
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_12_13_high_degree.s13_w3  sha256:a0c1a9fcb94b4f68
-/-- Atlas table cell `iriye_c2_stems_12_13_high_degree.s13_w3`: $C_2$-equivariant stable stems 12 and 13 in Milnor–Witt degrees 8 to 12, after Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_12_13_high_degree.s13_w3  sha256:60bcddaf789c274d
+/-- Atlas table cell `iriye_c2_stems_12_13_high_degree.s13_w3`: $C_2$ stable stems 12, 13, Milnor–Witt degrees 8 to 12.
 Status announced; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/8 + pi^s_10. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_12_13_high_degree/ -/
 theorem iriye_c2_stems_12_13_high_degree.s13_w3 :
@@ -2351,8 +2351,8 @@ theorem iriye_c2_stems_12_13_high_degree.s13_w3 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_12_13_high_degree.s13_w3
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_12_13_high_degree.s13_w4  sha256:96fe7364301dabe8
-/-- Atlas table cell `iriye_c2_stems_12_13_high_degree.s13_w4`: $C_2$-equivariant stable stems 12 and 13 in Milnor–Witt degrees 8 to 12, after Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_12_13_high_degree.s13_w4  sha256:25e681779187cfa9
+/-- Atlas table cell `iriye_c2_stems_12_13_high_degree.s13_w4`: $C_2$ stable stems 12, 13, Milnor–Witt degrees 8 to 12.
 Status announced; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/3 + (Z/2)^2 + pi^s_9. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_12_13_high_degree/ -/
 theorem iriye_c2_stems_12_13_high_degree.s13_w4 :
@@ -2361,8 +2361,8 @@ theorem iriye_c2_stems_12_13_high_degree.s13_w4 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_12_13_high_degree.s13_w4
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_12_13_high_degree.s13_w5  sha256:1b729ac0326c9da0
-/-- Atlas table cell `iriye_c2_stems_12_13_high_degree.s13_w5`: $C_2$-equivariant stable stems 12 and 13 in Milnor–Witt degrees 8 to 12, after Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_12_13_high_degree.s13_w5  sha256:f431402a2614e4f1
+/-- Atlas table cell `iriye_c2_stems_12_13_high_degree.s13_w5`: $C_2$ stable stems 12, 13, Milnor–Witt degrees 8 to 12.
 Status announced; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/2 + pi^s_8. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_12_13_high_degree/ -/
 theorem iriye_c2_stems_12_13_high_degree.s13_w5 :
@@ -2371,8 +2371,8 @@ theorem iriye_c2_stems_12_13_high_degree.s13_w5 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_12_13_high_degree.s13_w5
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s0_wm8  sha256:0eacc84225b93586
-/-- Atlas table cell `iriye_c2_stems_high_degree.s0_wm8`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s0_wm8  sha256:810713daf1c34c07
+/-- Atlas table cell `iriye_c2_stems_high_degree.s0_wm8`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z + pi^s_8. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s0_wm8 :
@@ -2381,8 +2381,8 @@ theorem iriye_c2_stems_high_degree.s0_wm8 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s0_wm8
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s0_wm9  sha256:0540ff894a6078df
-/-- Atlas table cell `iriye_c2_stems_high_degree.s0_wm9`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s0_wm9  sha256:1d956b3991e047b7
+/-- Atlas table cell `iriye_c2_stems_high_degree.s0_wm9`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/2 + pi^s_9. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s0_wm9 :
@@ -2391,8 +2391,8 @@ theorem iriye_c2_stems_high_degree.s0_wm9 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s0_wm9
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s10_w0  sha256:94e1871563ef3164
-/-- Atlas table cell `iriye_c2_stems_high_degree.s10_w0`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s10_w0  sha256:989a6735d47d8ced
+/-- Atlas table cell `iriye_c2_stems_high_degree.s10_w0`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/8 + Z/3 + (Z/2)^2 + pi^s_10. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s10_w0 :
@@ -2401,8 +2401,8 @@ theorem iriye_c2_stems_high_degree.s10_w0 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s10_w0
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s10_w1  sha256:267908f3e53bee85
-/-- Atlas table cell `iriye_c2_stems_high_degree.s10_w1`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s10_w1  sha256:dee8e4229b48817a
+/-- Atlas table cell `iriye_c2_stems_high_degree.s10_w1`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: (Z/2)^4 + pi^s_9. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s10_w1 :
@@ -2411,8 +2411,8 @@ theorem iriye_c2_stems_high_degree.s10_w1 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s10_w1
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s10_w2  sha256:1ecf46cebcaab06b
-/-- Atlas table cell `iriye_c2_stems_high_degree.s10_w2`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s10_w2  sha256:72edd2317c6a16bd
+/-- Atlas table cell `iriye_c2_stems_high_degree.s10_w2`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/3 + Z/2 + pi^s_8. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s10_w2 :
@@ -2421,8 +2421,8 @@ theorem iriye_c2_stems_high_degree.s10_w2 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s10_w2
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s10_wm1  sha256:6edd13696f1bccf4
-/-- Atlas table cell `iriye_c2_stems_high_degree.s10_wm1`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s10_wm1  sha256:13e46047382b6b52
+/-- Atlas table cell `iriye_c2_stems_high_degree.s10_wm1`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/8 + pi^s_11. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s10_wm1 :
@@ -2431,8 +2431,8 @@ theorem iriye_c2_stems_high_degree.s10_wm1 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s10_wm1
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s10_wm2  sha256:498bb71bb8ef89fd
-/-- Atlas table cell `iriye_c2_stems_high_degree.s10_wm2`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s10_wm2  sha256:133a2a50129bd8eb
+/-- Atlas table cell `iriye_c2_stems_high_degree.s10_wm2`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/3 + pi^s_12. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s10_wm2 :
@@ -2441,8 +2441,8 @@ theorem iriye_c2_stems_high_degree.s10_wm2 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s10_wm2
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s11_w0  sha256:984d38cb6cc16676
-/-- Atlas table cell `iriye_c2_stems_high_degree.s11_w0`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s11_w0  sha256:eb6eea0896ec5c4a
+/-- Atlas table cell `iriye_c2_stems_high_degree.s11_w0`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/63 + (Z/8)^2 + pi^s_11. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s11_w0 :
@@ -2451,8 +2451,8 @@ theorem iriye_c2_stems_high_degree.s11_w0 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s11_w0
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s11_w1  sha256:068d46ddb6d2d73d
-/-- Atlas table cell `iriye_c2_stems_high_degree.s11_w1`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s11_w1  sha256:a8501c4dd677a804
+/-- Atlas table cell `iriye_c2_stems_high_degree.s11_w1`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/8 + Z/2 + pi^s_10. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s11_w1 :
@@ -2461,8 +2461,8 @@ theorem iriye_c2_stems_high_degree.s11_w1 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s11_w1
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s11_w2  sha256:d5089fa0fbca157a
-/-- Atlas table cell `iriye_c2_stems_high_degree.s11_w2`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s11_w2  sha256:94f8667a9bc43ab4
+/-- Atlas table cell `iriye_c2_stems_high_degree.s11_w2`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/504 + (Z/2)^2 + pi^s_9. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s11_w2 :
@@ -2471,8 +2471,8 @@ theorem iriye_c2_stems_high_degree.s11_w2 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s11_w2
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s11_w3  sha256:d612534e83ecc2b6
-/-- Atlas table cell `iriye_c2_stems_high_degree.s11_w3`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s11_w3  sha256:7b47bcf5c0eac119
+/-- Atlas table cell `iriye_c2_stems_high_degree.s11_w3`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/2 + pi^s_8. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s11_w3 :
@@ -2481,8 +2481,8 @@ theorem iriye_c2_stems_high_degree.s11_w3 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s11_w3
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s11_wm1  sha256:80d992b9ebc1cf15
-/-- Atlas table cell `iriye_c2_stems_high_degree.s11_wm1`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s11_wm1  sha256:0deb30bbdd843819
+/-- Atlas table cell `iriye_c2_stems_high_degree.s11_wm1`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: pi^s_12. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s11_wm1 :
@@ -2491,8 +2491,8 @@ theorem iriye_c2_stems_high_degree.s11_wm1 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s11_wm1
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s1_wm7  sha256:30f2cded0c30bb8b
-/-- Atlas table cell `iriye_c2_stems_high_degree.s1_wm7`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s1_wm7  sha256:433b37bb8ecfddee
+/-- Atlas table cell `iriye_c2_stems_high_degree.s1_wm7`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: pi^s_8. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s1_wm7 :
@@ -2501,8 +2501,8 @@ theorem iriye_c2_stems_high_degree.s1_wm7 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s1_wm7
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s1_wm8  sha256:67ed3ff889b9693f
-/-- Atlas table cell `iriye_c2_stems_high_degree.s1_wm8`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s1_wm8  sha256:837e424449819a72
+/-- Atlas table cell `iriye_c2_stems_high_degree.s1_wm8`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: (Z/2)^2 + pi^s_9. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s1_wm8 :
@@ -2511,8 +2511,8 @@ theorem iriye_c2_stems_high_degree.s1_wm8 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s1_wm8
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s1_wm9  sha256:fe4d3f3893352b3f
-/-- Atlas table cell `iriye_c2_stems_high_degree.s1_wm9`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s1_wm9  sha256:b349a05de70a9073
+/-- Atlas table cell `iriye_c2_stems_high_degree.s1_wm9`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/2 + pi^s_10. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s1_wm9 :
@@ -2521,8 +2521,8 @@ theorem iriye_c2_stems_high_degree.s1_wm9 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s1_wm9
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s2_wm6  sha256:3ca309b33d66d394
-/-- Atlas table cell `iriye_c2_stems_high_degree.s2_wm6`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s2_wm6  sha256:344b3679c8ccab06
+/-- Atlas table cell `iriye_c2_stems_high_degree.s2_wm6`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: pi^s_8. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s2_wm6 :
@@ -2531,8 +2531,8 @@ theorem iriye_c2_stems_high_degree.s2_wm6 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s2_wm6
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s2_wm7  sha256:2e52d6e70de5a15d
-/-- Atlas table cell `iriye_c2_stems_high_degree.s2_wm7`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s2_wm7  sha256:0310082d3895a8b6
+/-- Atlas table cell `iriye_c2_stems_high_degree.s2_wm7`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/2 + pi^s_9. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s2_wm7 :
@@ -2541,8 +2541,8 @@ theorem iriye_c2_stems_high_degree.s2_wm7 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s2_wm7
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s2_wm8  sha256:f38cc21c355cb482
-/-- Atlas table cell `iriye_c2_stems_high_degree.s2_wm8`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s2_wm8  sha256:8eed18c53e3728d8
+/-- Atlas table cell `iriye_c2_stems_high_degree.s2_wm8`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: (Z/2)^2 + pi^s_10. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s2_wm8 :
@@ -2551,8 +2551,8 @@ theorem iriye_c2_stems_high_degree.s2_wm8 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s2_wm8
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s2_wm9  sha256:fecb6d2882e51790
-/-- Atlas table cell `iriye_c2_stems_high_degree.s2_wm9`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s2_wm9  sha256:530b64b0396aeef2
+/-- Atlas table cell `iriye_c2_stems_high_degree.s2_wm9`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/8 + pi^s_11. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s2_wm9 :
@@ -2561,8 +2561,8 @@ theorem iriye_c2_stems_high_degree.s2_wm9 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s2_wm9
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s3_wm5  sha256:17799e041acca7f1
-/-- Atlas table cell `iriye_c2_stems_high_degree.s3_wm5`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s3_wm5  sha256:55343c0d7d28365d
+/-- Atlas table cell `iriye_c2_stems_high_degree.s3_wm5`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/2 + pi^s_8. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s3_wm5 :
@@ -2571,8 +2571,8 @@ theorem iriye_c2_stems_high_degree.s3_wm5 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s3_wm5
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s3_wm6  sha256:ea9e6d83450b62c9
-/-- Atlas table cell `iriye_c2_stems_high_degree.s3_wm6`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s3_wm6  sha256:50d4028656092d0f
+/-- Atlas table cell `iriye_c2_stems_high_degree.s3_wm6`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/12 + pi^s_9. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s3_wm6 :
@@ -2581,8 +2581,8 @@ theorem iriye_c2_stems_high_degree.s3_wm6 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s3_wm6
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s3_wm7  sha256:07374af56cf5c809
-/-- Atlas table cell `iriye_c2_stems_high_degree.s3_wm7`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s3_wm7  sha256:dcbef976080368f7
+/-- Atlas table cell `iriye_c2_stems_high_degree.s3_wm7`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/2 + pi^s_10. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s3_wm7 :
@@ -2591,8 +2591,8 @@ theorem iriye_c2_stems_high_degree.s3_wm7 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s3_wm7
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s3_wm8  sha256:bfa0c8e530bd81fb
-/-- Atlas table cell `iriye_c2_stems_high_degree.s3_wm8`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s3_wm8  sha256:5500c492bc2bdc6e
+/-- Atlas table cell `iriye_c2_stems_high_degree.s3_wm8`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/24 + Z/8 + pi^s_11. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s3_wm8 :
@@ -2601,8 +2601,8 @@ theorem iriye_c2_stems_high_degree.s3_wm8 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s3_wm8
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s3_wm9  sha256:64b25e19ba4da1e7
-/-- Atlas table cell `iriye_c2_stems_high_degree.s3_wm9`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s3_wm9  sha256:2fc0136134ff38d1
+/-- Atlas table cell `iriye_c2_stems_high_degree.s3_wm9`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/2 + pi^s_12. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s3_wm9 :
@@ -2611,8 +2611,8 @@ theorem iriye_c2_stems_high_degree.s3_wm9 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s3_wm9
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s4_wm4  sha256:dadee3aa3c73b231
-/-- Atlas table cell `iriye_c2_stems_high_degree.s4_wm4`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s4_wm4  sha256:37576533e84c4448
+/-- Atlas table cell `iriye_c2_stems_high_degree.s4_wm4`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/2 + pi^s_8. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s4_wm4 :
@@ -2621,8 +2621,8 @@ theorem iriye_c2_stems_high_degree.s4_wm4 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s4_wm4
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s4_wm5  sha256:6f4372bebe1e5eae
-/-- Atlas table cell `iriye_c2_stems_high_degree.s4_wm5`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s4_wm5  sha256:93d84eeb33d8e9aa
+/-- Atlas table cell `iriye_c2_stems_high_degree.s4_wm5`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: pi^s_9. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s4_wm5 :
@@ -2631,8 +2631,8 @@ theorem iriye_c2_stems_high_degree.s4_wm5 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s4_wm5
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s4_wm6  sha256:60a27d0051f41e3a
-/-- Atlas table cell `iriye_c2_stems_high_degree.s4_wm6`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s4_wm6  sha256:23c833e14afbb0aa
+/-- Atlas table cell `iriye_c2_stems_high_degree.s4_wm6`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: pi^s_10. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s4_wm6 :
@@ -2641,8 +2641,8 @@ theorem iriye_c2_stems_high_degree.s4_wm6 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s4_wm6
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s4_wm7  sha256:379ff825f4f9487d
-/-- Atlas table cell `iriye_c2_stems_high_degree.s4_wm7`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s4_wm7  sha256:714dfa33264ffe91
+/-- Atlas table cell `iriye_c2_stems_high_degree.s4_wm7`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/8 + pi^s_11. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s4_wm7 :
@@ -2651,8 +2651,8 @@ theorem iriye_c2_stems_high_degree.s4_wm7 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s4_wm7
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s4_wm8  sha256:0fba1c704ba5a9dc
-/-- Atlas table cell `iriye_c2_stems_high_degree.s4_wm8`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s4_wm8  sha256:24e2d1120d04af1c
+/-- Atlas table cell `iriye_c2_stems_high_degree.s4_wm8`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/2 + pi^s_12. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s4_wm8 :
@@ -2661,8 +2661,8 @@ theorem iriye_c2_stems_high_degree.s4_wm8 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s4_wm8
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s5_wm3  sha256:48fa65654b41b12a
-/-- Atlas table cell `iriye_c2_stems_high_degree.s5_wm3`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s5_wm3  sha256:e56f65de0611fe7c
+/-- Atlas table cell `iriye_c2_stems_high_degree.s5_wm3`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/2 + pi^s_8. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s5_wm3 :
@@ -2671,8 +2671,8 @@ theorem iriye_c2_stems_high_degree.s5_wm3 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s5_wm3
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s5_wm4  sha256:9a6e011f59945535
-/-- Atlas table cell `iriye_c2_stems_high_degree.s5_wm4`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s5_wm4  sha256:0dcdfca1abb7784a
+/-- Atlas table cell `iriye_c2_stems_high_degree.s5_wm4`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: pi^s_9. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s5_wm4 :
@@ -2681,8 +2681,8 @@ theorem iriye_c2_stems_high_degree.s5_wm4 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s5_wm4
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s5_wm5  sha256:deef92aafd0cc4a6
-/-- Atlas table cell `iriye_c2_stems_high_degree.s5_wm5`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s5_wm5  sha256:87d52ef72fa2134e
+/-- Atlas table cell `iriye_c2_stems_high_degree.s5_wm5`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: pi^s_10. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s5_wm5 :
@@ -2691,8 +2691,8 @@ theorem iriye_c2_stems_high_degree.s5_wm5 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s5_wm5
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s5_wm6  sha256:e9d0d77bf996beb0
-/-- Atlas table cell `iriye_c2_stems_high_degree.s5_wm6`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s5_wm6  sha256:657ddbd17717a8ad
+/-- Atlas table cell `iriye_c2_stems_high_degree.s5_wm6`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/8 + pi^s_11. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s5_wm6 :
@@ -2701,8 +2701,8 @@ theorem iriye_c2_stems_high_degree.s5_wm6 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s5_wm6
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s5_wm7  sha256:a8be9afc42df4590
-/-- Atlas table cell `iriye_c2_stems_high_degree.s5_wm7`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s5_wm7  sha256:21b9d6ef1d37ce1f
+/-- Atlas table cell `iriye_c2_stems_high_degree.s5_wm7`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/2 + pi^s_12. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s5_wm7 :
@@ -2711,8 +2711,8 @@ theorem iriye_c2_stems_high_degree.s5_wm7 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s5_wm7
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s6_wm2  sha256:8f2e9083cd14fc41
-/-- Atlas table cell `iriye_c2_stems_high_degree.s6_wm2`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s6_wm2  sha256:722dad9cd72d1742
+/-- Atlas table cell `iriye_c2_stems_high_degree.s6_wm2`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: (Z/2)^2 + pi^s_8. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s6_wm2 :
@@ -2721,8 +2721,8 @@ theorem iriye_c2_stems_high_degree.s6_wm2 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s6_wm2
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s6_wm3  sha256:da2b0576322147d8
-/-- Atlas table cell `iriye_c2_stems_high_degree.s6_wm3`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s6_wm3  sha256:f26ebdfbec45b37a
+/-- Atlas table cell `iriye_c2_stems_high_degree.s6_wm3`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/2 + pi^s_9. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s6_wm3 :
@@ -2731,8 +2731,8 @@ theorem iriye_c2_stems_high_degree.s6_wm3 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s6_wm3
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s6_wm4  sha256:93a2427db9c96d90
-/-- Atlas table cell `iriye_c2_stems_high_degree.s6_wm4`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s6_wm4  sha256:f4bd0c38e0ef62a3
+/-- Atlas table cell `iriye_c2_stems_high_degree.s6_wm4`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: pi^s_10. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s6_wm4 :
@@ -2741,8 +2741,8 @@ theorem iriye_c2_stems_high_degree.s6_wm4 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s6_wm4
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s6_wm5  sha256:fa00e5ffd2856d05
-/-- Atlas table cell `iriye_c2_stems_high_degree.s6_wm5`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s6_wm5  sha256:73233690e0c68bf9
+/-- Atlas table cell `iriye_c2_stems_high_degree.s6_wm5`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/8 + pi^s_11. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s6_wm5 :
@@ -2751,8 +2751,8 @@ theorem iriye_c2_stems_high_degree.s6_wm5 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s6_wm5
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s6_wm6  sha256:49343759878b8ea3
-/-- Atlas table cell `iriye_c2_stems_high_degree.s6_wm6`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s6_wm6  sha256:4eb81c50cf2a2e58
+/-- Atlas table cell `iriye_c2_stems_high_degree.s6_wm6`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/4 + pi^s_12. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s6_wm6 :
@@ -2761,8 +2761,8 @@ theorem iriye_c2_stems_high_degree.s6_wm6 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s6_wm6
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s7_wm1  sha256:d910665501b6d9b6
-/-- Atlas table cell `iriye_c2_stems_high_degree.s7_wm1`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s7_wm1  sha256:24e7b6d24573731a
+/-- Atlas table cell `iriye_c2_stems_high_degree.s7_wm1`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: (Z/2)^3 + pi^s_8. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s7_wm1 :
@@ -2771,8 +2771,8 @@ theorem iriye_c2_stems_high_degree.s7_wm1 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s7_wm1
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s7_wm2  sha256:218d4134b97bf94e
-/-- Atlas table cell `iriye_c2_stems_high_degree.s7_wm2`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s7_wm2  sha256:1b4a38bf3fb94f0d
+/-- Atlas table cell `iriye_c2_stems_high_degree.s7_wm2`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/240 + Z/2 + pi^s_9. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s7_wm2 :
@@ -2781,8 +2781,8 @@ theorem iriye_c2_stems_high_degree.s7_wm2 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s7_wm2
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s7_wm3  sha256:de8d77cec2b9bbfa
-/-- Atlas table cell `iriye_c2_stems_high_degree.s7_wm3`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s7_wm3  sha256:298c256622286101
+/-- Atlas table cell `iriye_c2_stems_high_degree.s7_wm3`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/2 + pi^s_10. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s7_wm3 :
@@ -2791,8 +2791,8 @@ theorem iriye_c2_stems_high_degree.s7_wm3 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s7_wm3
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s7_wm4  sha256:20fe961b049cbeb9
-/-- Atlas table cell `iriye_c2_stems_high_degree.s7_wm4`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s7_wm4  sha256:116a7f4bdc9606ca
+/-- Atlas table cell `iriye_c2_stems_high_degree.s7_wm4`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/240 + Z/4 + pi^s_11. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s7_wm4 :
@@ -2801,8 +2801,8 @@ theorem iriye_c2_stems_high_degree.s7_wm4 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s7_wm4
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s7_wm5  sha256:4cb590235a21d70b
-/-- Atlas table cell `iriye_c2_stems_high_degree.s7_wm5`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s7_wm5  sha256:8bdbbf34daedee68
+/-- Atlas table cell `iriye_c2_stems_high_degree.s7_wm5`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: (Z/2)^2 + pi^s_12. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s7_wm5 :
@@ -2811,8 +2811,8 @@ theorem iriye_c2_stems_high_degree.s7_wm5 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s7_wm5
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s8_w0  sha256:efb3d151f5af40b2
-/-- Atlas table cell `iriye_c2_stems_high_degree.s8_w0`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s8_w0  sha256:27429b284fb2ab82
+/-- Atlas table cell `iriye_c2_stems_high_degree.s8_w0`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: (Z/2)^5 + pi^s_8. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s8_w0 :
@@ -2821,8 +2821,8 @@ theorem iriye_c2_stems_high_degree.s8_w0 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s8_w0
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s8_wm1  sha256:aacdcdfc1a1b22a4
-/-- Atlas table cell `iriye_c2_stems_high_degree.s8_wm1`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s8_wm1  sha256:378097e1bb053642
+/-- Atlas table cell `iriye_c2_stems_high_degree.s8_wm1`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: (Z/2)^4 + pi^s_9. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s8_wm1 :
@@ -2831,8 +2831,8 @@ theorem iriye_c2_stems_high_degree.s8_wm1 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s8_wm1
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s8_wm2  sha256:629ec8348410c5ff
-/-- Atlas table cell `iriye_c2_stems_high_degree.s8_wm2`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s8_wm2  sha256:94ec81f56ec42514
+/-- Atlas table cell `iriye_c2_stems_high_degree.s8_wm2`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/4 + pi^s_10. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s8_wm2 :
@@ -2841,8 +2841,8 @@ theorem iriye_c2_stems_high_degree.s8_wm2 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s8_wm2
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s8_wm3  sha256:6d8e00a50d10e845
-/-- Atlas table cell `iriye_c2_stems_high_degree.s8_wm3`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s8_wm3  sha256:a0de48efb1881ee1
+/-- Atlas table cell `iriye_c2_stems_high_degree.s8_wm3`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/8 + pi^s_11. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s8_wm3 :
@@ -2851,8 +2851,8 @@ theorem iriye_c2_stems_high_degree.s8_wm3 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s8_wm3
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s8_wm4  sha256:92752d6d9a252e2a
-/-- Atlas table cell `iriye_c2_stems_high_degree.s8_wm4`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s8_wm4  sha256:64e0cb06fa76cac8
+/-- Atlas table cell `iriye_c2_stems_high_degree.s8_wm4`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: (Z/2)^4 + pi^s_12. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s8_wm4 :
@@ -2861,8 +2861,8 @@ theorem iriye_c2_stems_high_degree.s8_wm4 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s8_wm4
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s9_w0  sha256:3ff0bf48bffa01ef
-/-- Atlas table cell `iriye_c2_stems_high_degree.s9_w0`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s9_w0  sha256:c41224e899e3b888
+/-- Atlas table cell `iriye_c2_stems_high_degree.s9_w0`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: (Z/2)^7 + pi^s_9. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s9_w0 :
@@ -2871,8 +2871,8 @@ theorem iriye_c2_stems_high_degree.s9_w0 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s9_w0
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s9_w1  sha256:1bc0026352b0c472
-/-- Atlas table cell `iriye_c2_stems_high_degree.s9_w1`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s9_w1  sha256:18c772db64c21ed8
+/-- Atlas table cell `iriye_c2_stems_high_degree.s9_w1`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: (Z/2)^3 + pi^s_8. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s9_w1 :
@@ -2881,8 +2881,8 @@ theorem iriye_c2_stems_high_degree.s9_w1 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s9_w1
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s9_wm1  sha256:e0a839e198b0b365
-/-- Atlas table cell `iriye_c2_stems_high_degree.s9_wm1`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s9_wm1  sha256:4a6aee1340279c38
+/-- Atlas table cell `iriye_c2_stems_high_degree.s9_wm1`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/8 + Z/2 + pi^s_10. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s9_wm1 :
@@ -2891,8 +2891,8 @@ theorem iriye_c2_stems_high_degree.s9_wm1 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s9_wm1
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s9_wm2  sha256:95f9d049ec92d6c4
-/-- Atlas table cell `iriye_c2_stems_high_degree.s9_wm2`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s9_wm2  sha256:9ddae74cfdb4e06f
+/-- Atlas table cell `iriye_c2_stems_high_degree.s9_wm2`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z/8 + pi^s_11. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s9_wm2 :
@@ -2901,8 +2901,8 @@ theorem iriye_c2_stems_high_degree.s9_wm2 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s9_wm2
 
--- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s9_wm3  sha256:c268df89104c55a7
-/-- Atlas table cell `iriye_c2_stems_high_degree.s9_wm3`: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye.
+-- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s9_wm3  sha256:627a1fb90d682e50
+/-- Atlas table cell `iriye_c2_stems_high_degree.s9_wm3`: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye).
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: (Z/2)^2 + pi^s_12. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_c2_stems_high_degree/ -/
 theorem iriye_c2_stems_high_degree.s9_wm3 :

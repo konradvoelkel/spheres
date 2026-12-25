@@ -19519,7 +19519,7 @@ tables:
       note: 'the $H\mathbb{F}_2$-nilpotent completion, which over $\mathbb{R}$ is the 2-completion (Hu–Kriz–Ormsby, Theorem 1)'
   - id: r_stems_by_realization
     atlas: motivic_stable
-    title: Stable stems over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones
+    title: Stable stems over $\mathbb{R}$, 2-completed, by $C_2$-realization
     base: {id: R}
     level: sections
     group_kind: abelian
@@ -19665,7 +19665,7 @@ tables:
       at: 2
   - id: r_stems_12_13_by_realization
     atlas: motivic_stable
-    title: Stable stems 12 and 13 over $\mathbb{R}$, 2-completed, from the $C_2$-equivariant ones
+    title: Stable stems 12 and 13 over $\mathbb{R}$, by $C_2$-realization
     base: {id: R}
     level: sections
     group_kind: abelian
@@ -20065,7 +20065,7 @@ tables:
           - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: original, note: 'p = 6 < q = 7'}
   - id: iriye_c2_stems_high_degree
     atlas: c2_stable
-    title: $C_2$-equivariant stable stems in Milnor–Witt degrees 8 to 12, after Araki–Iriye
+    title: $C_2$ stable stems, Milnor–Witt degrees 8 to 12 (Iriye)
     base: {id: C2}
     level: sections
     group_kind: abelian
@@ -20143,7 +20143,7 @@ tables:
       - {source: {s: 11, w: -1}, value: {latex: '\pi^s_{12}', plain: 'pi^s_12'}}
   - id: iriye_c2_stems_12_13_high_degree
     atlas: c2_stable
-    title: $C_2$-equivariant stable stems 12 and 13 in Milnor–Witt degrees 8 to 12, after Iriye
+    title: $C_2$ stable stems 12, 13, Milnor–Witt degrees 8 to 12
     base: {id: C2}
     level: sections
     group_kind: abelian
