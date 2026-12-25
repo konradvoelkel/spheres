@@ -1400,7 +1400,7 @@ vocabularies:
         Goodwillie's calculus of functors applied to the identity functor of pointed spaces: a tower of fibrations under $X$,
         starting from $P_1(X)\simeq\Omega^\infty\Sigma^\infty X$, whose layers are infinite loop spaces. For spheres it resolves
         unstable periodic homotopy by finitely many stable pieces.
-      references: [AroneMahowald1999]
+      references: [AroneMahowald1999, Behrens2012EHP]
       summary:
         text: >-
           Goodwillie's calculus approximates the identity functor of pointed spaces by a tower of $P_n(X)$ under $X$, from
@@ -3217,6 +3217,18 @@ references:
       2), so $\Pi_{a,b}$ is the atlas's $\pi_{a+b,b}$; in weight $0$ the two indexings agree.
     read: >-
       Read as arXiv v4 (7 Mar 2013). The published version was not compared.
+  - id: BurklundHahnSenger2023
+    type: article
+    authors: [Robert Burklund, Jeremy Hahn, Andrew Senger]
+    title: On the boundaries of highly connected, almost closed manifolds
+    year: 2023
+    venue: Acta Mathematica
+    volume: '231'
+    pages: 205–344
+    arxiv: '1910.14116'
+    doi: 10.4310/acta.2023.v231.n2.a1
+    read: >-
+      Read as arXiv v3: §1 and §3.3 on the page images. Proofs not checked.
   - id: BurklundHahnSenger2026
     type: article
     authors: [Robert Burklund, Jeremy Hahn, Andrew Senger]
@@ -5242,6 +5254,20 @@ references:
     read: >-
       Read in the authors' typescript (30 pages, numbered 1–30 like the published ones). The published version
       was not compared.
+  - id: Behrens2012EHP
+    type: book
+    authors: [Mark Behrens]
+    title: The Goodwillie tower and the EHP sequence
+    year: 2012
+    venue: Memoirs of the American Mathematical Society
+    volume: 218, no. 1026
+    arxiv: '1009.1125'
+    doi: 10.1090/s0065-9266-2011-00645-3
+    contains: >-
+      Computes the 2-primary EHP spectral sequence and the Goodwillie spectral sequences of $S^1$ to $S^6$ again through the 19-stem
+      (Table 6.5.4 and the tables after it), without solving the extensions.
+    read: >-
+      Read as arXiv v2: the introduction, §6.4 and Tables 6.5.1 (its second page) and 6.5.4 on the page images.
   - id: Behrens2012SE2
     type: article
     authors: [Mark Behrens]
@@ -18749,6 +18775,7 @@ tables:
       - {ref: Toda1962, locator: 'Ch. XIV, Table II, p. 187', role: transcribed_from, note: 'k = 11..19, n = 2..11'}
       - {ref: Toda1962, locator: 'Ch. XIV, Table III, p. 188', role: transcribed_from, note: 'k = 11..19, n = 12..20'}
       - {ref: Toda1962, locator: 'Chapters IV–VII (pp. 34–81), X (pp. 95–111), XII (pp. 135–171): the 2-primary components; Chapter XIII (pp. 172–185): the odd components', role: original, note: 'where the groups of the tables are computed, as the Contents and the Introduction (pp. 3–4) say: k ≤ 13 in Chapters IV–VII, k = 14, 15 in X, 16 ≤ k ≤ 19 in XII, the odd components for k ≤ 19 in XIII; the chapters themselves were not read'}
+      - {ref: Behrens2012EHP, locator: 'Table 6.5.4 (arXiv v2, pp. 63–65)', role: confirmation, note: 'a second computation of the 2-primary orders, by another method; two lines of the table are missing (erratum behrens_2012_table_6_5_4)'}
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: 'each row read on the scanned page images (pp. 186–188) and re-read once before entry; index translation i = n + k'}
     added: '2026-12-04'
     cells:
@@ -35326,6 +35353,47 @@ notes:
         Read on the publisher's scan. James's and Mahowald's results and the conjecture are as Selick states them (p. 97), not
         read in their sources. The printed exponent $(3/2)n+\epsilon$ is not an integer for odd $n$; the note uses it only for
         even $n$. The maxima 4, 8, 8, 16 are the atlas's arithmetic on its own tables (stems at most 33), not a theorem.
+  - id: stable_stem_exponent_upper_bounds
+    kind: numerology
+    title: How large can the order of an element of a stable stem be?
+    text: >-
+      Write $p^{e(n)}$ for the largest order of an element in the $p$-primary part of the $n$-th stable stem. Burklund proves
+      $e(n)\leq\frac{(2p-1)n}{(2p-2)(2p^2-2)}+o(n)$ for every prime $p$, about $n/4$ at $p=2$, with an error term that grows more slowly than $n$. The reason is a bound on
+      the Adams filtration of the elements outside the image of J (and, at 2, the $\mu$-family), since multiplication by $p$ raises the filtration. At
+      $p=3$ such elements have filtration at most $\frac{25}{184}n+20+\ell(n)$, where $\ell(n)$ is the 3-adic valuation of $n+2$ if
+      $4$ divides $n+2$, and $0$ otherwise. The truth is expected to be far smaller: the image of J gives only logarithmic growth, and no better lower
+      bound is known. In the range of the atlas the bounds say little; they matter for large $n$.
+    about:
+      - {atlas: classical_stable, source: {k: 15}}
+    citations:
+      - {ref: BurklundHahnSenger2023, locator: 'Theorem 1.7 (arXiv v3, pp. 3–4)', note: 'due to Burklund; the bounds on the Adams filtration'}
+      - {ref: BurklundHahnSenger2023, locator: 'Definition 3.7, Theorem 3.8 (p. 13) and Remark 3.9 (p. 14)', note: 'the exponent; sublinear growth is expected, the best lower bound is logarithmic'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        The statements read on the page images of arXiv 1910.14116v3, pp. 3, 4 and 13, Remark 3.9 in the text layer; the proofs (Appendix B) not checked. That the bounds say little in the range of the
+        atlas is our remark.
+  - id: boundaries_of_highly_connected_manifolds
+    kind: interpretation
+    title: Boundaries of highly connected manifolds, and the image of J
+    text: >-
+      Take a compact smooth manifold of dimension $2k$ to $2k+3$ that is $(k-1)$-connected and whose boundary is a homotopy sphere. Which exotic
+      spheres occur as boundaries? For $k>232$ only those that bound a parallelizable manifold: the class of the boundary in $\pi^s_*/\operatorname{im}J$ is zero. In
+      small dimensions this fails, in the 8-stem and the 16-stem (examples of Frank and Stolz). In homotopy theory the main case says: for $n>31$ the kernel of
+      $\pi^s_{8n-1}\to\pi_{8n-1}(MO\langle4n\rangle)$ is exactly the image of J, a conjecture of Galatius and Randal-Williams.
+    about:
+      - {atlas: classical_stable, source: {k: 8}}
+      - {atlas: classical_stable, source: {k: 16}}
+    citations:
+      - {ref: BurklundHahnSenger2023, locator: 'Theorem 1.1, Remark 1.2 and Theorem 1.4 (arXiv v3, p. 2)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read on the page image of arXiv 1910.14116v3, p. 2. The examples of Frank and Stolz are as the authors state them; the proofs were not checked.
   - id: sphere_of_origin_image_of_j_odd
     kind: numerology
     title: Where the odd-primary image of J is born
@@ -36873,6 +36941,40 @@ errata:
       date: '2026-12-25'
       note: >-
         Pages 2 and 6 read on the page images of arXiv 2408.02682v1.
+    added: '2026-12-25'
+  - id: behrens_2012_table_6_5_4
+    kind: misprint
+    title: 'Behrens 2012, Table 6.5.4: two differentials are missing'
+    statement: >-
+      Behrens's table of the EHP spectral sequence lists every differential through the 19-stem, so it gives the order of the 2-primary part of each $\pi_{n+k}(S^n)$ with $k\leq19$. In two places
+      a line is missing that his Table 6.5.1 has: $\alpha_{6/2}(4)[5]\leftarrow\alpha_{6/3}(4)[6]$ for $k=16$, and $2\sigma(8)[11]\leftarrow\sigma(8)[12]$ for $k=18$. Without them $\pi_{22}(S^6)$ would
+      have a 2-primary part of order $2^3$ and $\pi_{30}(S^{12})$ one of order $2^7$; with them the orders are $2^5$ and $2^{10}$, as in Toda.
+    correction:
+      ref: Behrens2012EHP
+      place: 'Table 6.5.4, columns $k=16$ and $k=18$ (arXiv v2, pp. 64–65)'
+      printed: 'no line with target $\alpha_{6/2}(4)[5]$ or $2\sigma(8)[11]$'
+      correct: '$\alpha_{6/2}(4)[5]\leftarrow\alpha_{6/3}(4)[6]$ for $k=16$; $2\sigma(8)[11]\leftarrow\sigma(8)[12]$ for $k=18$'
+    sources:
+      - {ref: Behrens2012EHP, locator: 'Table 6.5.4 (arXiv v2, pp. 64–65)', says: 'neither line'}
+      - {ref: Behrens2012EHP, locator: 'Table 6.5.1, columns $k=17$ and $k=19$ (arXiv v2, p. 60)', says: '$\alpha_{6/3}(4)[6]\to\alpha_{6/2}(4)[5]$ and $\sigma(8)[12]\to2\sigma(8)[11]$'}
+      - {ref: Toda1962, locator: 'Tables II and III (pp. 187–188)', says: '$\pi_{22}(S^6)$ and $\pi_{30}(S^{12})$ have 2-primary parts of order $2^5$ and $2^{10}$'}
+    about:
+      - {atlas: classical_unstable, target: {n: 6}, source: {i: 22}}
+      - {atlas: classical_unstable, target: {n: 12}, source: {i: 30}}
+    resolution:
+      state: resolved
+      text: >-
+        The differentials of Table 6.5.1 lift to Table 6.5.4, as the author says; these two were not copied. With them all 199 groups that we compared have Toda's order.
+      by:
+        - {ref: Behrens2012EHP, locator: 'Table 6.5.1 (arXiv v2, p. 60)'}
+      basis: other
+    atlas_choice: 'No value changes.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Both tables read on the page images of arXiv 1009.1125v2; the printed Memoir was not seen. The comparison is a test (`tests/test_ehp_table.py`).
     added: '2026-12-25'
   - id: toda_2003_theorem_4_3_range
     kind: misprint
