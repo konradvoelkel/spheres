@@ -8,76 +8,92 @@ nodes:
     title: The setting
     state: complete
     origin: background
+  - label: inp:special-fibre
+    kind: input
+    title: The cofibre of the element tau
+    state: cited
+    origin: literature
+    sources:
+      - [GheorgheWangXu2021, 'Theorem 1.17 and Theorem 1.18 (v3, §1.3)']
+  - label: com:ext-les
+    kind: lemma
+    title: Exact sequences of Ext groups
+    state: complete
+    origin: literature
   - label: com:ext
     kind: theorem
     title: Tables of Ext
     state: computed
     origin: atlas
     notes: [ext-tables]
-    uses: [com:setting]
+    uses: [inp:special-fibre, com:ext-les]
   - label: com:bound
     kind: theorem
     title: Upper bounds for the stems 91 to 158
     state: computed
     origin: atlas
     notes: [stem-bounds, stem-bounds-d3, stem-bounds-longer]
-    uses: [com:setting, com:ext]
+    uses: [com:ext]
   - label: com:bottom
     kind: proposition
     title: Hidden extensions forced by the cofibre of the element tau
     state: complete
     origin: atlas
     notes: [hidden-bottom]
-    uses: [com:setting]
+    uses: [com:ext-les]
   - label: com:rule-h
     kind: proposition
     title: Differentials on multiples of tau
-    state: complete
+    state: sketch
     origin: atlas
     notes: [transport-rule-h]
-    uses: [com:setting]
+    gap: the facts about the synthetic sphere that the argument uses are not isolated and located
   - label: com:targets
     kind: proposition
     title: Targets and classical differentials
-    state: missing
+    state: complete
     origin: atlas
     notes: [transport-targets]
-    gap: the argument stands in the research note and has not been written out here
+    uses: [com:setting]
   - label: com:rule-m
     kind: proposition
     title: The cofibres of 2 and of the first two Hopf maps modulo tau
-    state: missing
+    state: complete
     origin: atlas
     notes: [transport-rule-m]
-    gap: the argument stands in the research note and has not been written out here
+    uses: [com:ext-les]
   - label: com:rule-p
     kind: proposition
     title: Products by permanent cycles
-    state: missing
+    state: complete
     origin: atlas
     notes: [transport-rule-p]
-    gap: the argument stands in the research note and has not been written out here
   - label: com:rule-f
     kind: proposition
     title: Products in three cofibres
-    state: missing
+    state: complete
     origin: atlas
     notes: [transport-rule-f]
-    gap: the argument stands in the research note and has not been written out here
+  - label: com:kervaire
+    kind: proposition
+    title: Multiples of the classes h of the next stem
+    state: complete
+    origin: atlas
+    uses: [com:ext-les, com:rule-f]
   - label: com:rules-e-k
     kind: proposition
     title: Two rules for the ledger
-    state: missing
+    state: complete
     origin: atlas
     notes: [hidden-rules-e-k, hidden-targets]
-    gap: the argument stands in the research note and has not been written out here
+    uses: [com:bottom, com:targets]
   - label: com:tau
     kind: proposition
     title: Hidden extensions by tau
-    state: missing
+    state: complete
     origin: atlas
     notes: [tau-exactness, tau-squares]
-    gap: the argument stands in the research note and has not been written out here
+    uses: [com:setting, com:ext-les]
   - label: com:odd
     kind: theorem
     title: The odd primes

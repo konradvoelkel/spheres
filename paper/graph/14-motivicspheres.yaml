@@ -9,14 +9,14 @@ nodes:
     state: complete
     origin: literature
     atlas: [morel_vanishing]
-    uses: [inp:morel-connectivity, inp:morel-contraction]
+    uses: [inp:morel-contraction, inp:morel-connectivity]
   - label: ms:line
     kind: theorem
     title: The Milnor–Witt line
     state: complete
     origin: literature
     atlas: [morel_line, a2_minus_0_line]
-    uses: [inp:morel-sphere, inp:morel-contraction, inp:contraction-kmw]
+    uses: [mot:kmw, inp:morel-contraction, inp:contraction-kmw, inp:morel-sphere, ms:vanishing]
   - label: ms:simplicial
     kind: theorem
     title: Simplicial spheres
@@ -24,14 +24,14 @@ nodes:
     origin: literature
     atlas: [simplicial_sphere_degree, simplicial_sphere_contracted, simplicial_circle_higher_vanishing, 
           simplicial_circle_contracted]
-    uses: [inp:morel-sphere, mot:constant]
+    uses: [mot:contraction, inp:morel-contraction, mot:constant, inp:morel-sphere]
   - label: ms:gm
     kind: theorem
     title: The multiplicative group
     state: complete
     origin: literature
     atlas: [gm_pi_0_0, gm_pi_1_1, gm_discrete_vanishing, gm_higher_contractions]
-    uses: [mot:constant]
+    uses: [mot:contraction, mot:constant]
     lean: [gm_pi_0_0, gm_pi_1_1, gm_discrete_vanishing, gm_higher_contractions]
   - label: ms:gm-smash
     kind: theorem
@@ -39,20 +39,28 @@ nodes:
     state: complete
     origin: atlas
     atlas: [gm_smash_discrete_vanishing, gm_smash_higher_contractions]
+    uses: [mot:contraction]
   - label: ms:hopf
     kind: theorem
     title: The projective line and the punctured plane
-    state: cited
+    state: complete
     origin: literature
     atlas: [hopf_iso]
-    text: atlas
+    uses: [inp:morel-contraction, mot:covering, ms:vanishing]
+  - label: inp:p1-contraction
+    kind: input
+    title: The fundamental group of the projective line
+    state: cited
+    origin: literature
+    sources:
+      - [Morel2012, ms Corollary 6.34]
   - label: ms:p1
     kind: theorem
     title: Contractions of the fundamental group of the projective line
     state: complete
     origin: literature
     atlas: [p1_contracted_witt, pi_3_2_of_s_2_1]
-    uses: [inp:contraction-kmw]
+    uses: [mot:kmw, inp:morel-contraction, inp:contraction-kmw, mot:constant, inp:p1-contraction]
   - label: at:afh-rational-vanishing-above-weight
     kind: theorem
     title: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$, $a\geq b+2$

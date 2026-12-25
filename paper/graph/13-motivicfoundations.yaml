@@ -33,20 +33,6 @@ nodes:
     sources:
       - [Morel2012, ms Lemma 1.48]
       - [AsokFasel2014Spheres, 'Theorem 2.2 (v3, p. 7)']
-  - label: inp:morel-connectivity
-    kind: input
-    title: Connectivity
-    state: sketch
-    origin: literature
-    sources:
-      - [Morel2012, ms Theorem 5.38]
-  - label: inp:morel-sphere
-    kind: input
-    title: The first homotopy sheaf of a sphere
-    state: sketch
-    origin: literature
-    sources:
-      - [Morel2012, 'ms Theorem 5.40, Remarks 5.41 and 5.42']
   - label: mot:exact
     kind: lemma
     title: Contraction is exact
@@ -57,6 +43,27 @@ nodes:
   - label: mot:constant
     kind: lemma
     title: Contraction of a constant sheaf
+    state: complete
+    origin: literature
+  - label: inp:morel-connectivity
+    kind: input
+    title: Connectivity
+    state: sketch
+    origin: literature
+    sources:
+      - [Morel2012, ms Theorem 5.38]
+    uses: [inp:morel-contraction]
+  - label: inp:morel-sphere
+    kind: input
+    title: The first homotopy sheaf of a sphere
+    state: sketch
+    origin: literature
+    sources:
+      - [Morel2012, 'ms Theorem 5.40, Remarks 5.41 and 5.42']
+    uses: [inp:morel-connectivity]
+  - label: mot:covering
+    kind: proposition
+    title: Torsors and higher homotopy sheaves
     state: complete
     origin: literature
     uses: [mot:contraction]

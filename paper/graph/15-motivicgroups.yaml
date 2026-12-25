@@ -16,7 +16,28 @@ nodes:
     state: complete
     origin: literature
     atlas: [msl_connected, msp_connected, mexc_connected, mspin_connected]
-    uses: [inp:morel-sawant, inp:morel-contraction]
+    uses: [inp:morel-contraction, inp:morel-sawant]
+  - label: at:stab-msl-iso
+    kind: theorem
+    title: Stable range of $\operatorname{SL}_n$
+    state: cited
+    origin: literature
+    atlas: [stab_msl_iso]
+    text: atlas
+  - label: at:stab-msp-iso
+    kind: theorem
+    title: Stable range of $\operatorname{Sp}_n$
+    state: cited
+    origin: literature
+    atlas: [stab_msp_iso]
+    text: atlas
+  - label: at:stab-mspin-iso
+    kind: theorem
+    title: Stable range of $\operatorname{Spin}_n$
+    state: cited
+    origin: literature
+    atlas: [stab_mspin_iso]
+    text: atlas
   - label: mg:pi1
     kind: theorem
     title: The fundamental group and its contractions
@@ -24,7 +45,61 @@ nodes:
     origin: literature
     atlas: [msl_pi1, msl_pi1_weight_2, msl_pi1_vanishing, mexc_pi1, mexc_pi1_weight_2, mexc_pi1_vanishing, 
           mspin_pi1, mspin_pi1_weight_2, mspin_pi1_vanishing, msp_pi1]
-    uses: [inp:morel-sawant, inp:contraction-kmw]
+    uses: [mot:kmw, inp:morel-contraction, inp:contraction-kmw, inp:morel-sawant, mg:connected, 
+          at:stab-msl-iso, at:stab-msp-iso, at:stab-mspin-iso]
+  - label: inp:gw-sheaves
+    kind: input
+    title: Grothendieck–Witt sheaves
+    state: cited
+    origin: literature
+    sources:
+      - [AsokFasel2014Duke, 'Proposition 4.4 (v5, p. 12) and §4.1 after Definition 4.1 (p. 11)']
+      - [Wendt2018WittCancellation, 'Remark A.2 (v1, pp. 24–25)']
+  - label: inp:so-stable
+    kind: input
+    title: The stable range of the orthogonal groups
+    state: cited
+    origin: literature
+    sources:
+      - [Wendt2018WittCancellation, 'Proposition A.1 (v1, p. 24)']
+  - label: mg:spin-stable
+    kind: theorem
+    title: The stable groups of the spin groups
+    state: complete
+    origin: atlas
+    atlas: [mspin_stable, mspin_stable_contracted, mspin_stable_weight_gw, mspin_stable_weight_z2, 
+          mspin_stable_weight_z, mspin_stable_witt, mspin_stable_weight_zero, mspin_stable_witt_zero]
+    uses: [inp:morel-contraction, mot:covering, mg:connected, inp:gw-sheaves, inp:so-stable]
+  - label: inp:sp-first-unstable
+    kind: input
+    title: The first unstable group of the symplectic groups
+    state: cited
+    origin: literature
+    atlas: [msp_first_unstable]
+    sources:
+      - [AsokFasel2014Duke, 'Theorem 3 (v5, p. 2) and Theorem 3.3 (p. 10)']
+  - label: mg:sp-contracted
+    kind: corollary
+    title: Its contractions
+    state: complete
+    origin: atlas
+    atlas: [msp_first_unstable_contracted]
+    uses: [inp:morel-contraction, mot:exact, mg:connected, inp:gw-sheaves, inp:sp-first-unstable]
+  - label: inp:g2-second
+    kind: input
+    title: The second homotopy sheaf of G2
+    state: cited
+    origin: literature
+    atlas: [mexc_g2_pi2]
+    sources:
+      - [AsokHoyoisWendt2019Octonions, 'Theorem 3.4.6 (v1, p. 28), Lemma 3.2.1 (p. 20)']
+  - label: mg:g2-contracted
+    kind: corollary
+    title: Its contractions
+    state: complete
+    origin: atlas
+    atlas: [mexc_g2_pi2_weight_1, mexc_g2_pi2_contracted]
+    uses: [inp:morel-contraction, inp:contraction-kmw, mot:exact, mg:connected, inp:g2-second]
   - label: at:msl-stable-vanishing
     kind: theorem
     title: $\operatorname{SL}_n$ in the stable range is $0$ in weights above $i+1$
@@ -130,21 +205,6 @@ nodes:
     origin: literature
     atlas: [msp_stable_contracted]
     text: atlas
-  - label: at:msp-first-unstable
-    kind: theorem
-    title: $\pi_n(\operatorname{Sp}_n)$
-    state: cited
-    origin: literature
-    atlas: [msp_first_unstable]
-    text: atlas
-  - label: at:msp-first-unstable-contracted
-    kind: theorem
-    title: Contractions of $\pi_n(\operatorname{Sp}_n)$
-    state: missing
-    origin: atlas
-    atlas: [msp_first_unstable_contracted]
-    gap: our own argument stands in the entry of the atlas; it has not been written out here
-    text: atlas
   - label: at:msp-symplectic-factorial-even
     kind: theorem
     title: $\pi_{2n+2,n+2}(\operatorname{Sp}_n)$ over $\mathbb{C}$, $n\equiv0\pmod4$
@@ -194,70 +254,6 @@ nodes:
     origin: literature
     atlas: [mspin_pi2]
     text: atlas
-  - label: at:mspin-stable
-    kind: theorem
-    title: '$\operatorname{Spin}_n$ in the stable range: orthogonal K-theory'
-    state: missing
-    origin: atlas
-    atlas: [mspin_stable]
-    gap: our own argument stands in the entry of the atlas; it has not been written out here
-    text: atlas
-  - label: at:mspin-stable-contracted
-    kind: theorem
-    title: $\operatorname{Spin}_n$ in the stable range, contracted
-    state: missing
-    origin: atlas
-    atlas: [mspin_stable_contracted]
-    gap: our own argument stands in the entry of the atlas; it has not been written out here
-    text: atlas
-  - label: at:mspin-stable-weight-gw
-    kind: theorem
-    title: $\operatorname{Spin}_n$ in the stable range, weight $i+1$, $i\equiv3\pmod4$
-    state: missing
-    origin: atlas
-    atlas: [mspin_stable_weight_gw]
-    gap: our own argument stands in the entry of the atlas; it has not been written out here
-    text: atlas
-  - label: at:mspin-stable-weight-z2
-    kind: theorem
-    title: $\operatorname{Spin}_n$ in the stable range, weight $i+1$, $i\equiv0\pmod4$
-    state: missing
-    origin: atlas
-    atlas: [mspin_stable_weight_z2]
-    gap: our own argument stands in the entry of the atlas; it has not been written out here
-    text: atlas
-  - label: at:mspin-stable-weight-z
-    kind: theorem
-    title: $\operatorname{Spin}_n$ in the stable range, weight $i+1$, $i\equiv1\pmod4$
-    state: missing
-    origin: atlas
-    atlas: [mspin_stable_weight_z]
-    gap: our own argument stands in the entry of the atlas; it has not been written out here
-    text: atlas
-  - label: at:mspin-stable-witt
-    kind: theorem
-    title: '$\operatorname{Spin}_n$, stable range: Witt sheaf in high weight'
-    state: missing
-    origin: atlas
-    atlas: [mspin_stable_witt]
-    gap: our own argument stands in the entry of the atlas; it has not been written out here
-    text: atlas
-  - label: at:mspin-stable-weight-zero
-    kind: theorem
-    title: $\operatorname{Spin}_n$ in the stable range, weight $i+1$, $i\equiv2\pmod4$
-    state: missing
-    origin: atlas
-    atlas: [mspin_stable_weight_zero]
-    gap: our own argument stands in the entry of the atlas; it has not been written out here
-    text: atlas
-  - label: at:mspin-stable-witt-zero
-    kind: theorem
-    title: '$\operatorname{Spin}_n$ in the stable range: zeros in high weight'
-    state: missing
-    origin: atlas
-    atlas: [mspin_stable_witt_zero]
-    gap: our own argument stands in the entry of the atlas; it has not been written out here
-    text: atlas
   - label: at:mspin-4-pi2
     kind: theorem
     title: $\pi_2(\operatorname{Spin}_4)$
@@ -271,29 +267,6 @@ nodes:
     state: cited
     origin: literature
     atlas: [mexc_g2_pi2_vanishing]
-    text: atlas
-  - label: at:mexc-g2-pi2-contracted
-    kind: theorem
-    title: Contractions of $\pi_2(G_2)$, weights $2$ and $3$
-    state: missing
-    origin: atlas
-    atlas: [mexc_g2_pi2_contracted]
-    gap: our own argument stands in the entry of the atlas; it has not been written out here
-    text: atlas
-  - label: at:mexc-g2-pi2
-    kind: theorem
-    title: $\pi_2(G_2)$
-    state: cited
-    origin: literature
-    atlas: [mexc_g2_pi2]
-    text: atlas
-  - label: at:mexc-g2-pi2-weight-1
-    kind: theorem
-    title: $\pi_{3,1}(G_2)$
-    state: missing
-    origin: atlas
-    atlas: [mexc_g2_pi2_weight_1]
-    gap: our own argument stands in the entry of the atlas; it has not been written out here
     text: atlas
   - label: at:mexc-g2-pi2-weight-4
     kind: theorem
@@ -323,13 +296,6 @@ nodes:
     origin: literature
     atlas: [eval_mspin_split]
     text: atlas
-  - label: at:stab-msl-iso
-    kind: theorem
-    title: Stable range of $\operatorname{SL}_n$
-    state: cited
-    origin: literature
-    atlas: [stab_msl_iso]
-    text: atlas
   - label: at:stab-msl-edge
     kind: theorem
     title: Edge of the stable range of $\operatorname{SL}_n$
@@ -337,26 +303,12 @@ nodes:
     origin: literature
     atlas: [stab_msl_edge]
     text: atlas
-  - label: at:stab-msp-iso
-    kind: theorem
-    title: Stable range of $\operatorname{Sp}_n$
-    state: cited
-    origin: literature
-    atlas: [stab_msp_iso]
-    text: atlas
   - label: at:stab-msp-edge
     kind: theorem
     title: Edge of the stable range of $\operatorname{Sp}_n$
     state: cited
     origin: literature
     atlas: [stab_msp_edge]
-    text: atlas
-  - label: at:stab-mspin-iso
-    kind: theorem
-    title: Stable range of $\operatorname{Spin}_n$
-    state: cited
-    origin: literature
-    atlas: [stab_mspin_iso]
     text: atlas
   - label: at:stab-mspin-edge
     kind: theorem

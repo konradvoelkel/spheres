@@ -1,0 +1,167 @@
+\begin{node}{inp:morel-sawant}
+Let $G$ be a split semisimple, almost simple, simply connected group over $k$. Then $G$ is $\mathbb A^1$-connected, and $\pi_1^{\mathbb A^1}(G)\cong\KMW_2$ if $G$ is of symplectic type
+($\operatorname{Sp}_{2n}$, $n\ge1$), $\pi_1^{\mathbb A^1}(G)\cong\KM_2$ otherwise.
+\end{node}
+
+\begin{node}{mg:connected}
+Let $G$ be $\operatorname{SL}_n$ ($n\ge2$), $\operatorname{Sp}_{2n}$ ($n\ge1$), $\operatorname{Spin}_n$ ($n\ge3$) or one of the split simply connected groups $G_2$, $F_4$, $E_6$, $E_7$, $E_8$, or one of the stable groups
+$\operatorname{SL}$, $\operatorname{Sp}$, $\operatorname{Spin}$. Then $\pi_{b,b}(G)$ is trivial for all $b\ge0$.
+\end{node}
+\begin{nodeproof}
+All groups of the finite list are almost simple except $\operatorname{Spin}_4\cong\operatorname{SL}_2\times\operatorname{SL}_2$, so they are $\mathbb A^1$-connected by \nref{inp:morel-sawant}. $\pi_0^{\mathbb A^1}$ commutes with the filtered
+unions that define the stable groups, so these are $\mathbb A^1$-connected too. Now use the last sentence of \nref{inp:morel-contraction}.
+\end{nodeproof}
+
+\generated{at:stab-msl-iso}
+
+\generated{at:stab-msp-iso}
+
+\generated{at:stab-mspin-iso}
+
+\begin{node}{mg:pi1}
+\begin{enumerate}
+\item Let $G$ be $\operatorname{SL}_n$ ($n\ge3$), $\operatorname{Spin}_n$ ($n\ge6$), $G_2$, $F_4$, $E_6$, $E_7$ or $E_8$, or the stable group $\operatorname{SL}$ or $\operatorname{Spin}$. Then $\pi_{1+b,b}(G)\cong\KM_{2-b}$: it is $\KM_2$, $\Gm$, $\Z$ for $b=0,1,2$ and $0$ for $b\ge3$.
+\item $\pi_{1+b,b}(\operatorname{Sp}_{2n})\cong\KMW_{2-b}$ for $n\ge1$ and $b\ge0$, and the same holds for $\operatorname{Sp}$.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item For the finite groups $b=0$ is \nref{inp:morel-sawant}: the groups in (a) are almost simple and not of symplectic type (the exceptional isomorphisms $\operatorname{SL}_2=\operatorname{Sp}_2=\operatorname{Spin}_3$ and
+$\operatorname{Spin}_5=\operatorname{Sp}_4$ lie outside the ranges given).
+\item For the stable groups, $\pi_1^{\mathbb A^1}$ of $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$, $\operatorname{Spin}_n$ agrees with that of the stable group for large $n$: \nref{at:stab-msl-iso}, \nref{at:stab-msp-iso}, \nref{at:stab-mspin-iso}.
+\item The groups are $\mathbb A^1$-connected (\nref{mg:connected}), so $\pi_{1+b,b}(G)$ is the $b$-fold contraction of $\pi_1^{\mathbb A^1}(G)$ (\nref{inp:morel-contraction}(b)). Use
+\nref{inp:contraction-kmw} and, for the names, \nref{mot:kmw}.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{inp:gw-sheaves}
+Let $k$ have characteristic different from $2$. $\GWsh^j_i$, $i,j\in\Z$, is the sheaf of Grothendieck--Witt groups; it depends on $j$ modulo $4$ only.
+\begin{enumerate}
+\item $(\GWsh^j_i)_{-1}\cong\GWsh^{j-1}_{i-1}$.
+\item On fields, $\GWsh^j_0$ is the Grothendieck--Witt group, $0$, $\Z$, $\Z/2$ for $j\equiv0,1,2,3$ modulo $4$. $\GWsh^j_{-i}=\W^{i+j}$ for $i>0$, the sheaf of Balmer's Witt groups, which is $\W$ for $i+j\equiv0$ modulo $4$ and $0$
+otherwise.
+\end{enumerate}
+\end{node}
+
+\begin{node}{inp:so-stable}
+Let $k$ have characteristic different from $2$ and let $1\le i\le m-2$, or $m=\infty$ and $i\ge1$. Then $\pi_i^{\mathbb A^1}(\operatorname{SO}_{2m})\cong\pi_i^{\mathbb A^1}(\operatorname{SO}_{2m+1})\cong\GWsh^0_{i+1}$.
+\end{node}
+
+\begin{node}{mg:spin-stable}
+Let $k$ have characteristic different from $2$, $i\ge3$ and $2i+4\le n\le\infty$. Then $\pi_i^{\mathbb A^1}(\operatorname{Spin}_n)\cong\GWsh^0_{i+1}$, and for $b\ge1$:
+\begin{enumerate}
+\item for $b\le i$, $\pi_{i+b,b}(\operatorname{Spin}_n)\cong\GWsh^{-b}_{i+1-b}$;
+\item for $b=i+1$, $\pi_{i+b,b}(\operatorname{Spin}_n)\cong\GWsh^{-i-1}_0$, which is $\Z/2$, $\Z$, $0$, $\GW$ for $i\equiv0,1,2,3$ modulo $4$;
+\item for $b\ge i+2$, $\pi_{i+b,b}(\operatorname{Spin}_n)\cong\W^{-i-1}$, which is $\W$ for $i\equiv3$ modulo $4$ and $0$ otherwise.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item $\operatorname{Spin}_n\to\operatorname{SO}_n$ is an étale torsor under $\mu_2$, of order $2$, prime to the characteristic. So $\pi_i^{\mathbb A^1}(\operatorname{Spin}_n)\cong\pi_i^{\mathbb A^1}(\operatorname{SO}_n)$ for $i\ge2$ (\nref{mot:covering}); for $n=\infty$ pass to the
+union.
+\item Write $n=2m$ or $n=2m+1$. $n\ge2i+4$ gives $m\ge i+2$, so \nref{inp:so-stable} gives $\GWsh^0_{i+1}$.
+\item By \nref{inp:morel-contraction}(b) and \nref{mg:connected}, $\pi_{i+b,b}$ is the $b$-fold contraction, which is $\GWsh^{-b}_{i+1-b}$ by \nref{inp:gw-sheaves}(a). This is (a), and (b) follows with the values of
+\nref{inp:gw-sheaves}(b): $-i-1\equiv3,2,1,0$ for $i\equiv0,1,2,3$ modulo $4$. A strictly $\mathbb A^1$-invariant sheaf is determined by its values on fields in the sense that a map which is an isomorphism on all finitely generated extensions of
+$k$ is an isomorphism.
+\item For $b\ge i+2$ the lower index is $-(b-i-1)<0$, so the sheaf is $\W^{(b-i-1)-b}=\W^{-i-1}$ by \nref{inp:gw-sheaves}(b). It is $\W$ if $i+1\equiv0$ modulo $4$ and $0$ otherwise.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{inp:sp-first-unstable}
+Let $k$ have characteristic different from $2$ and let $n\ge4$ be even. There is a short exact sequence $0\to\mathbf T'_{n+2}\to\pi_n^{\mathbb A^1}(\operatorname{Sp}_n)\to\GWsh^2_{n+1}\to0$, where $\operatorname{Sp}_n$ is the group of $n\times n$ matrices and
+$\mathbf T'_{n+2}$ is an extension of a quotient of $\KM_{n+2}/2(n+1)!$ by a quotient of $\I^{n+3}$.
+\end{node}
+
+\begin{node}{mg:sp-contracted}
+In the situation of \nref{inp:sp-first-unstable} let $1\le b\le n+1$. There is a short exact sequence
+$0\to(\mathbf T'_{n+2})_{-b}\to\pi_{n+b,b}(\operatorname{Sp}_n)\to\GWsh^{2-b}_{n+1-b}\to0$.
+\end{node}
+\begin{nodeproof}
+Contract the sequence of \nref{inp:sp-first-unstable} $b$ times. Contraction is exact (\nref{mot:exact}), the middle term becomes $\pi_{n+b,b}(\operatorname{Sp}_n)$ (\nref{inp:morel-contraction}(b), \nref{mg:connected}), and the last one is given by
+\nref{inp:gw-sheaves}(a).
+\end{nodeproof}
+
+\begin{node}{inp:g2-second}
+Let $k$ be infinite of characteristic different from $2$. There is a short exact sequence $0\to\mathbf S_4/3\to\pi_2^{\mathbb A^1}(G_2)\to\mathbf K^{\mathrm{ind}}_3\to0$ and an epimorphism $\KM_4/3\to\mathbf S_4/3$ that becomes an isomorphism
+after two contractions. $(\mathbf K^{\mathrm{ind}}_3)_{-1}=0$.
+\end{node}
+
+\begin{node}{mg:g2-contracted}
+In the situation of \nref{inp:g2-second}, $\pi_{3,1}(G_2)\cong(\mathbf S_4)_{-1}/3$, and $\pi_{2+b,b}(G_2)\cong\KM_{4-b}/3$ for $b\ge2$. For $b=4$ this is $\Z/3$.
+\end{node}
+\begin{nodeproof}
+Contract $b\ge1$ times. By \nref{mot:exact} and $(\mathbf K^{\mathrm{ind}}_3)_{-b}=0$, $\pi_{2+b,b}(G_2)=\pi_2^{\mathbb A^1}(G_2)_{-b}\cong(\mathbf S_4/3)_{-b}$ (\nref{inp:morel-contraction}(b), \nref{mg:connected}). For $b=1$ this is
+$(\mathbf S_4)_{-1}/3$ by \nref{mot:exact}. For $b\ge2$ it is $(\KM_4/3)_{-b}\cong\KM_{4-b}/3$ by \nref{inp:g2-second}, \nref{mot:exact} and \nref{inp:contraction-kmw}.
+\end{nodeproof}
+
+\generated{at:msl-stable-vanishing}
+
+\generated{at:msl-first-unstable-odd-vanishing}
+
+\generated{at:msl-stable}
+
+\generated{at:msl-stable-milnor}
+
+\generated{at:msl-stable-integers}
+
+\generated{at:msl-first-unstable-even}
+
+\generated{at:msl-first-unstable-odd}
+
+\generated{at:msl-first-unstable-even-contracted}
+
+\generated{at:msl-first-unstable-odd-contracted}
+
+\generated{at:msl-first-unstable-odd-milnor}
+
+\generated{at:msl-first-unstable-odd-factorial}
+
+\generated{at:msl-unitary-z}
+
+\generated{at:msl-unitary-factorial}
+
+\generated{at:msp-stable}
+
+\generated{at:msp-stable-contracted}
+
+\generated{at:msp-symplectic-factorial-even}
+
+\generated{at:msp-symplectic-factorial-odd}
+
+\generated{at:mspin-pi2-vanishing}
+
+\generated{at:mspin-4-splitting}
+
+\generated{at:mspin-8-splitting}
+
+\generated{at:mspin-4-pi1}
+
+\generated{at:mspin-pi2}
+
+\generated{at:mspin-4-pi2}
+
+\generated{at:mexc-g2-pi2-vanishing}
+
+\generated{at:mexc-g2-pi2-weight-4}
+
+\generated{at:eval-msl-2-iso}
+
+\generated{at:eval-msp-2-iso}
+
+\generated{at:eval-mspin-split}
+
+\generated{at:stab-msl-edge}
+
+\generated{at:stab-msp-edge}
+
+\generated{at:stab-mspin-edge}
+
+\generated{at:stab-mspin-pi2}
+
+\generated{at:msl-in-mspin-iso}
+
+\generated{at:msp-in-mspin-iso}
+
+\generated{at:mg2-in-mspin-iso}
+
+\generated{at:mg2-in-mspin-onto}

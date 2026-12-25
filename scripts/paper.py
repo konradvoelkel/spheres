@@ -265,7 +265,8 @@ def node_problems(paper: Paper, n: Node) -> Iterator[str]:
         yield f"{n.label}: a generated statement has an atlas id and no proof"
     if n.kind == "definition":
         return
-    if n.state in ("cited", "sketch") and not (n.sources or n.atlas):
+    known = n.sources or n.atlas or (n.state == "sketch" and n.gap)
+    if n.state in ("cited", "sketch") and not known:
         yield f"{n.label}: {n.state} without a source"
     if n.state == "missing" and not n.gap:
         yield f"{n.label}: missing, but `gap` does not say what"

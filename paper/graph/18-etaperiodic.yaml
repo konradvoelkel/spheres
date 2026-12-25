@@ -9,6 +9,11 @@ nodes:
     origin: literature
     sources:
       - [BachmannHopkins2020EtaPeriodic, 'Theorem 8.1 (v4, p. 48)']
+  - label: eta:nonreal
+    kind: lemma
+    title: Witt rings of fields that cannot be ordered
+    state: complete
+    origin: literature
   - label: eta:general
     kind: theorem
     title: The periodic stems over a field
@@ -16,7 +21,7 @@ nodes:
     origin: literature
     atlas: [bh_eta_periodic_negative, bh_eta_periodic_stem_0, bh_eta_periodic_stems_4n_minus_1, 
           bh_eta_periodic_stems_4n, bh_eta_periodic_stems_odd_only]
-    uses: [inp:bachmann-hopkins]
+    uses: [alg:flat, sph:stable-negative, fin:rational-stable, inp:bachmann-hopkins, eta:nonreal]
   - label: eta:complex
     kind: theorem
     title: Over the complex numbers
@@ -30,7 +35,7 @@ nodes:
     state: complete
     origin: literature
     atlas: [bh_eta_periodic_over_r_4n_minus_1, bh_eta_periodic_over_r_other]
-    uses: [eta:general]
+    uses: [eta:general, eta:complex]
   - label: at:gheorghe-isaksen-eta-local
     kind: theorem
     title: Inverting $\eta$ changes nothing above the line $w=\frac35s+1$ over $\mathbb{C}$, after 
