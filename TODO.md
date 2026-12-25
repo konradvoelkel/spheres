@@ -233,7 +233,7 @@ the atlas, not an item here.
   38, 40, 60; the many $\mathbb{Z}/2$: Adams spectral sequence, tmf where a source says so). The 3-primary classes of
   stems 31–80 have their note since 2026-12-08.
 - [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at 3 from stem 33 on (Toda 2003, Theorem 5.3, has them to stem 45 and the orders agree with the atlas to stem 42), and at 2 in stem 33 from $S^{10}$ on, where the groups are not known;
-  the stable stems from 30 on, where some differentials are open in the ledger and hidden extensions become frequent; the motivic stems.
+  the stable stems from 61 on (the data of Isaksen, Wang and Xu reach stem 95), and 30 to 60 by our own computation; matching the generators of Miyauchi and Mukai in the stems 31 and 32 with those of the pages of the stems; the motivic stems.
 - [ ] Bendersky–Davis 1992 (2-primary $v_1$-periodic homotopy of $\operatorname{SU}(n)$): only Theorem 1.1 was looked at, nothing entered. The atlas has no place for $v_1$-periodic groups; they could stand as an essay, or as a check of the 2-primary groups of $\operatorname{SU}(n)$.
 - [ ] Harris 1961, (1) to (3): the odd parts of $\pi_i(\operatorname{SO}(2m+1))$ where the atlas has only $\operatorname{Sp}(m)$ or the reverse. As a map rule this needs a base for the groups away from 2.
 - [ ] Over ℝ (SPEC §13.58): our program computes Ext over ℝ now, without names. Open: a table of Ext over ℝ with names and a chart; whether Tables 5, 7 and 8 of Belmont–Isaksen are complete; the stable groups over ℝ from it and Tables 12 to 16 (empty cells of the atlas).

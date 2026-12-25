@@ -3051,6 +3051,8 @@ truth prevents divergence and mistakes."
   `research/tau-multiples.md`, which also uses published $d_2$), and one target is possible. The program takes it from there, as `LEDGER`. From stem 30 on some differentials are open in the ledger too.
 - **No gap is read as a zero.** The file of the cofibre leaves $h_1$-towers out. A class whose image is not in it gets its differential from the tower or by Leibniz, or the program stops.
   A first version took "not in the file" for "no differential" and kept $Pe_0$ in stem 25; the comparison with the groups showed it.
+- **From 30 to 60 from published data** (2026-12-25). `stable_elements_30_to_60`: the classes of the $E_\infty$-page of Isaksen, Wang and Xu with their hidden extensions by 2 (`data/ext/iwx-classical-einfty-2.json`, written by `scripts/ext_reference.py`), and Toda's names at 3. The page says that this is not our
+  computation. $\{x\}$ is an element detected by $x$. `tests/test_stable_elements_30.py` compares the orders with the columns of the file and with the groups.
 - **At odd primes.** The image of J by its formula, and the rest from `adams-novikov-P.json`.
 - **Read in sources.** What a computation cannot give or does not show: the names, which are a convention; which element of a class a name means; products hidden in Ext
   ($\eta\rho$, $\sigma\mu$, …); that no extension by 2 is hidden. Two element tables, `stable_elements_to_20` and `stable_elements_21_to_28`, and relations, most from Toda 1962, p. 189 and Theorem 14.1.
