@@ -419,7 +419,7 @@
         },
         "conclusion": {
           "const": "atlas",
-          "description": "No source read states the value: the atlas concludes it from the results cited (\"concluded here\" on the site). Absent otherwise."
+          "description": "No source read states the value (of an open value: the bound): the atlas concludes it from the results cited (\"concluded here\" on the site). Absent otherwise."
         },
         "root": {
           "type": "string",

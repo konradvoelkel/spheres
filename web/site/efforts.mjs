@@ -123,7 +123,7 @@ const TASKS = [
   [
     "motivic",
     "Compute Ext in motivic and equivariant homotopy theory",
-    ["wang_minimal_resolution", "massprog", "ma_borel_c2_adams"],
+    ["wang_minimal_resolution", "massprog", "ma_borel_c2_adams", "dugger_isaksen_motivic_ext"],
   ],
   ["stable", "Find differentials and stable homotopy groups", ["lin_sseqcpp", "kochman_bp_ahss"]],
   [
@@ -138,7 +138,7 @@ const TASKS = [
       "cubical_agda_brunerie_computation",
     ],
   ],
-  ["tables", "Look up finished tables and charts", ["iwx_zenodo_charts", "bruner_rognes_tmf"]],
+  ["tables", "Look up finished tables and charts", ["iwx_zenodo_charts", "bruner_rognes_tmf", "curtis_tangora_tables"]],
   [
     "algebra",
     "Calculate with the Steenrod algebra, its modules and cohomology",
