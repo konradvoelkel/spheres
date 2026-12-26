@@ -1882,8 +1882,8 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 - **Basis.** In stem 8 we take $\eta\sigma$ and $\varepsilon$, as each is a product or a class of its own; Toda takes $\bar\nu$ and $\varepsilon$.
 - **Site.** The section "Generators" on the page of a stem (`web/site/elements.mjs`): element, order, Adams class, what it is; the products that land in the stem, those that are zero, and where its generators lead. The notes `two_primary_outside_j_to_stem_20` and
   `two_primary_outside_j_21_to_28` say what the image of J leaves at 2.
-- **Reasons from stem 30 on.** To stem 60 a note `two_primary_outside_j_…` goes through its stems one by one: the group outside the image of J and the family $\mu$, each generator of the table, and what kind of reason it has: a product, a Toda bracket, an image in
-  $\mathrm{tmf}$, a hidden extension. Where no source gives one, the note says that we know only the Adams spectral sequence. From stem 61 on two notes follow one reason through the stems, the brackets $\langle x,2,\theta_5\rangle$ and what $\mathrm{tmf}$ sees. `tests/test_two_primary_notes.py`
+- **Reasons from stem 30 on.** To stem 80 a note `two_primary_outside_j_…` goes through its stems one by one: the group outside the image of J and the family $\mu$, each generator of the table, and what kind of reason it has: a product, a Toda bracket, an image in
+  $\mathrm{tmf}$, a hidden extension. Where no source gives one, the note says that we know only the Adams spectral sequence. Two notes follow one reason through the stems from 61 to 90, the brackets $\langle x,2,\theta_5\rangle$ and what $\mathrm{tmf}$ sees. `tests/test_two_primary_notes.py`
   compares every group and element in them with the atlas and with the groups of $\mathrm{tmf}$. An image of order $2^k$ in $\mathrm{tmf}$ is only used for a lower bound of the order.
 - **One copy.** The drawer of a cell and the page of Toda's table take their line of generators from the element tables.
 
