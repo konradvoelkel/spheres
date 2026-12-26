@@ -441,8 +441,8 @@ theorem dfjk_rational_stems_spec_z_zero (m w : ℤ) (h : m ≥ 1 ∧ w ≤ -1 �
   sorry
 -- ATLAS-STUB-END: dfjk_rational_stems_spec_z_zero
 
--- ATLAS-STUB-BEGIN: kmxz_ko_image_z2_r  sha256:53b96dfc64285f78
-/-- Atlas family `kmxz_ko_image_z2_r`: $`\mathbb{Z}/2` as a quotient of stems over $`\mathbb{R}`, from $`ko_{C_2}`.
+-- ATLAS-STUB-BEGIN: kmxz_ko_image_z2_r  sha256:28a281dd11db6562
+/-- Atlas family `kmxz_ko_image_z2_r`: A quotient $`\mathbb{Z}/2` over $`\mathbb{R}`, from $`ko_{C_2}`.
 Status `open_unknown`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: ? (surjects onto Z/2); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/kmxz_ko_image_z2_r/). -/
 theorem kmxz_ko_image_z2_r (s w : ℤ) (h : (2 * w) - s < 5 ∧ s ≥ 1 ∧ (((s - w) % 4 = 1 ∧ (s % 8 = 0 ∨ s % 8 = 2)) ∨ ((s - w) % 4 = 2 ∧ (s % 8 = 1 ∨ s % 8 = 3)))) (S_ℝ : SphereCompletion ℝ 2) :
@@ -451,8 +451,8 @@ theorem kmxz_ko_image_z2_r (s w : ℤ) (h : (2 * w) - s < 5 ∧ s ≥ 1 ∧ (((s
   sorry
 -- ATLAS-STUB-END: kmxz_ko_image_z2_r
 
--- ATLAS-STUB-BEGIN: kmxz_ko_image_z2_squared_r  sha256:38240f2d5b5ab425
-/-- Atlas family `kmxz_ko_image_z2_squared_r`: $`(\mathbb{Z}/2)^2` as a quotient of stems over $`\mathbb{R}`, from $`ko_{C_2}`.
+-- ATLAS-STUB-BEGIN: kmxz_ko_image_z2_squared_r  sha256:6344a367cb874960
+/-- Atlas family `kmxz_ko_image_z2_squared_r`: A quotient $`(\mathbb{Z}/2)^2` over $`\mathbb{R}`, from $`ko_{C_2}`.
 Status `open_unknown`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: ? (surjects onto (Z/2)^2); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/kmxz_ko_image_z2_squared_r/). -/
 theorem kmxz_ko_image_z2_squared_r (s w : ℤ) (h : (2 * w) - s < 5 ∧ s ≥ 1 ∧ (((s - w) % 4 = 1 ∧ s % 8 = 1) ∨ ((s - w) % 4 = 2 ∧ s % 8 = 2))) (S_ℝ : SphereCompletion ℝ 2) :

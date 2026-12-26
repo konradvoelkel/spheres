@@ -18823,7 +18823,7 @@ families:
     added: '2026-12-05'
   - id: galaz_garcia_144_periodic_z3_s23
     atlas: classical_unstable
-    title: '144-periodic elements of order 3 on $S^n$, $n\geq23$'
+    title: '144-periodic 3-torsion on $S^n$, $n\geq23$'
     params: [n, m, j]
     where: >-
       n >= 23 and j >= 0 and (m == 10 or m == 20 or m == 30 or m == 40)
@@ -19125,7 +19125,7 @@ families:
     localization: {kind: completion, at: 2}
   - id: kmxz_ko_image_z2_c2
     atlas: c2_stable
-    title: '$\mathbb{Z}/2$ in the image of the $C_2$-equivariant stems in $ko_{C_2}$'
+    title: 'An image $\mathbb{Z}/2$ over $C_2$ in $ko_{C_2}$'
     params: [s, w]
     where: >-
       s >= 1 and (((s - w) % 4 == 1 and (s % 8 == 0 or s % 8 == 2)) or ((s - w) % 4 == 2 and (s % 8 == 1 or s % 8 == 3)))
@@ -19160,7 +19160,7 @@ families:
     localization: {kind: completion, at: 2}
   - id: kmxz_ko_image_z2_r
     atlas: motivic_stable
-    title: '$\mathbb{Z}/2$ as a quotient of stems over $\mathbb{R}$, from $ko_{C_2}$'
+    title: 'A quotient $\mathbb{Z}/2$ over $\mathbb{R}$, from $ko_{C_2}$'
     params: [s, w]
     where: >-
       2*w - s < 5 and s >= 1 and (((s - w) % 4 == 1 and (s % 8 == 0 or s % 8 == 2)) or ((s - w) % 4 == 2 and (s % 8 == 1 or s % 8 == 3)))
@@ -19196,7 +19196,7 @@ families:
     localization: {kind: completion, at: 2}
   - id: kmxz_ko_image_z2_squared_c2
     atlas: c2_stable
-    title: '$(\mathbb{Z}/2)^2$ in the image of the $C_2$-equivariant stems in $ko_{C_2}$'
+    title: 'An image $(\mathbb{Z}/2)^2$ over $C_2$ in $ko_{C_2}$'
     params: [s, w]
     where: >-
       s >= 1 and (((s - w) % 4 == 1 and s % 8 == 1) or ((s - w) % 4 == 2 and s % 8 == 2))
@@ -19231,7 +19231,7 @@ families:
     localization: {kind: completion, at: 2}
   - id: kmxz_ko_image_z2_squared_r
     atlas: motivic_stable
-    title: '$(\mathbb{Z}/2)^2$ as a quotient of stems over $\mathbb{R}$, from $ko_{C_2}$'
+    title: 'A quotient $(\mathbb{Z}/2)^2$ over $\mathbb{R}$, from $ko_{C_2}$'
     params: [s, w]
     where: >-
       2*w - s < 5 and s >= 1 and (((s - w) % 4 == 1 and s % 8 == 1) or ((s - w) % 4 == 2 and s % 8 == 2))

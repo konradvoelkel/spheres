@@ -291,8 +291,8 @@ theorem classical_degree (n k : ℤ) (h : n ≥ 1 ∧ k = 0) (h1 : 0 ≤ n) (h2 
   exact aux _ _ (by omega) (by omega)
 -- ATLAS-STUB-END: classical_degree
 
--- ATLAS-STUB-BEGIN: galaz_garcia_144_periodic_z3_s23  sha256:458c08e0cd5b9c3f
-/-- Atlas family `galaz_garcia_144_periodic_z3_s23`: 144-periodic elements of order 3 on $`S^n`, $`n\geq23`.
+-- ATLAS-STUB-BEGIN: galaz_garcia_144_periodic_z3_s23  sha256:717063d7a0e49262
+/-- Atlas family `galaz_garcia_144_periodic_z3_s23`: 144-periodic 3-torsion on $`S^n`, $`n\geq23`.
 Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: ? (contains Z/3). See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/f/galaz_garcia_144_periodic_z3_s23/). -/
 theorem galaz_garcia_144_periodic_z3_s23 (n m j : ℤ) (h : n ≥ 23 ∧ j ≥ 0 ∧ (m = 10 ∨ m = 20 ∨ m = 30 ∨ m = 40)) (h1 : 0 ≤ n) (h2 : 0 ≤ (n + m) + (144 * j)) [NeZero (Int.toNat ((n + m) + (144 * j)))] :

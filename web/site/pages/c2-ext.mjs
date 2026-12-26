@@ -130,7 +130,10 @@ for (const cell of A.pages.flatMap((p) => p.cells)) {
     if (n === null) continue;
     if (n > bound[0] + bound[1]) throw new Error(`ext: the C₂-equivariant group in (${s}, ${w}) is larger than Ext allows`);
     lengths.set(`${s},${s - w}`, n);
-    const from = cell.cands.filter((x) => (x.localization?.kind ?? "completion") === "completion").map((x) => x.root ?? x.origin_id);
+    // a lower bound from elsewhere (status open_unknown) is not where the value comes from
+    const from = cell.cands
+      .filter((x) => x.status !== "open_unknown" && (x.localization?.kind ?? "completion") === "completion")
+      .map((x) => x.root ?? x.origin_id);
     if (from.some((id) => id.includes("iriye"))) origins.iriye += 1;
     else if (from.some((id) => id.startsWith("r_stems_"))) origins.real += 1;
     else if (from.every((id) => id === "gi_c2_stable_stems")) origins.charts += 1;
