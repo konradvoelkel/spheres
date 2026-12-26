@@ -107,7 +107,7 @@ and C (Claude drafts and reviews a pull request) are off (`research/leads-pipeli
   (`MotivicCompletion.lean`); that a completion exists is not proved in Lean, and none of these statements is proved.
 - Also in Lean, but not a statement of the atlas: the dimension of $\operatorname{Ext}^{s,t}(\mathbb{F}_2,\mathbb{F}_2)$ over the Steenrod algebra for
   $t\le30$, over $\mathbb{C}$ and modulo τ in the same range (`MotivicBitExtMore.lean`, `MotivicBitExt.lean`, from the output of `cmot`), from a resolution found by a program and checked by the kernel, on the three standard axioms.
-- What the definitions rest on (SPEC §5.1 in detail, the open comparisons in `TODO.md`):
+- What the definitions rest on (SPEC §5.1 in detail, the open comparisons in `research/lean-plan.md` §3.8):
 
   | Area | Defined here | Proved about it | Not proved |
   |---|---|---|---|

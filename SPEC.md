@@ -525,7 +525,7 @@ Since 2026-12-16 no notion of a statement is an axiom of our own: each is a defi
 of schemes. What is built here for them is defined and type-checked, but in most cases nobody has proved in Lean that it is the object of the
 literature. This section says for each notion which definition stands, in which file, what is proved about it, and what is **not proved**.
 A statement of the atlas means what its definitions mean, no more. The file headers have the constructions and the sources; the open work is in
-`TODO.md`. The items whose statement says less than their text are listed in `research/lean-weaker-statements.md`.
+`research/lean-plan.md` §3. The items whose statement says less than their text are listed in `research/lean-weaker-statements.md`.
 
 The notions are gathered, one file per area, in `lean/AtlasOfSpheres/Interface/`; a generated file imports only the interface of its atlas. A name
 of the interface often only wraps a construction; the file given below is the one with the construction. The theory is in `lean/AtlasOfSpheres/Theory/`, general lemmas in `ForMathlib/` and `ForTauCeti/`. Paths below are relative to `lean/AtlasOfSpheres/`; a file named

@@ -47,21 +47,11 @@ Entries are drafted with the help of a language model (Claude, by Anthropic) and
 
 To find what the atlas is still missing, Claude also goes through the literature itself, following citations and authors outward from the sources the atlas already has. By {{lit_date}} it had considered **{{lit_considered}} papers** and sorted them by title and abstract. It read {{lit_read}} of them, most only in part, looking for statements and not for proofs, and compared the statements it found on homotopy groups of spheres with the atlas, cell by cell, and it set {{lit_set_aside}} aside as not about spheres. What it found went through the same checks as everything else; what it could not settle is under [Corrections](/corrections/), as "Didn't understand". Most of what is left is older work with no copy online; the [sources not yet seen](/refs/#not-seen) are the most wanted.
 
-## Size, and how long the checks take
+## Size, and the checks
 
 This build has {{atlases}} atlases with {{cells}} cells shown, {{open_cells}} of them open; behind them {{entries}} entries, {{families}} families, {{rules}} rules, {{tables}} source tables ({{table_cells}} cells) and {{map_rules}} map rules along {{maps}} maps. Of the entries, families, rules and tables, {{checked}} are *citation checked* and {{unverified}} *unverified*. They cite {{refs}} works; {{errata}} misprints and disagreements are recorded under [Corrections](/corrections/), and {{efforts}} formalizations and computer tools elsewhere are listed. There are {{lean_statements}} Lean statements.
 
-Every change runs the whole check before it is published. Rough times on a 16-thread desktop (December 2026), about five minutes in all:
-
-| part | time | share |
-|---|---|---|
-| Python: validating the data, about 570 tests of the data and the code, linting and type checks | about 2¾ min | ~55 % |
-| Python: expanding families, rules and the maps into the cells of the site | about 1 min | ~20 % |
-| Lean: compiling the statements and their proofs against mathlib and TauCeti, and the audit of their axioms | seconds when only the statements change (TauCeti is built from source once, and mathlib's compiled library is a one-time download of several GB) | ~3 % |
-| JavaScript: rendering the {{atlases}} atlases and every page, unit tests | about 10 s | ~3 % |
-| a browser clicking through the site (23 scenarios) | about 35 s | ~12 % |
-
-So most of the time is spent in Python, checking the data against itself. Lean is fast because only {{lean_proofs}} of the {{lean_statements}} statements have a proof so far; the others are still `sorry`.
+Every change runs the whole check before it is published: the data against itself, the Lean statements and their proofs, and a browser clicking through the site.
 
 ## Contributing
 
