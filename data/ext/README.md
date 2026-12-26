@@ -70,3 +70,53 @@ Download the record from Zenodo by hand and unpack it into a folder. All are und
 ## The same programs elsewhere
 
 `scripts/ext_certificate.py`, `ext_certificate_motivic.py` and `ext_certificate_cmot.py` write data for Lean (`lean/AtlasOfSpheres/Theory/Steenrod/`); Lean checks them and trusts none of the programs. Their docstrings have the commands.
+
+## What the tables hold
+
+The pages that show them, and the rules for what a page may say: `SPEC.md`, in the sections named here.
+
+### The steps of a computation (SPEC §13.38)
+
+- **Bounds from longer differentials.** `scripts/ext_bounds.py` derives which differentials are forced from published tables (d₂, d₃ to stem 90), the cofibre of τ by the atlas's program `algnov` (compared with the published table in every run), the weights
+  of the large table and the unit map of tmf, and writes `data/ext/stem-bounds-2.json`; the site shows the column with tmf. They are the atlas's conclusion (§13.43), and the pages say so; the argument, its tests and what it depends on:
+  `research/stem-bounds.md`. They determine no group.
+- **The large table**: Ext over ℂ far beyond $t=60$, computed with the atlas's fork of `sseq` (`cmot`): `data/ext/motivic-c-large.csv.gz`, with the counts per stem in `large-2.json`. `scripts/ext_large.py` writes both and compares every bidegree at τ = 1 with the published
+  classical table. The published d₂ (Zenodo 8021736) enters only as the number of classes it leaves in a stem. `/ext/large/` has the download, an overview chart and the bounds.
+- **The cofibre of τ.** `/ext/mod-tau/` shows its Adams spectral sequence over ℂ to stem 95 with every differential, from `algnov` and the maps between it and Ext over ℂ. `scripts/mod_tau_tables.py` writes `data/ext/mod-tau-2.json`: in each degree a basis in which every
+  differential goes from one class to one class, each class a sum of images $x$ and lifts $\bar x$ of classes over ℂ, the $h_1$-towers after their first class left out. `/ext/mod-tau/2/`, `/eta/` and `/nu/` do the same for the cofibres of 2, η and ν modulo τ
+  (`mod-tau-cofibre-*.json`), whose classes are named by the classes of the cofibre of τ on the two cells, $x[0]$ and $x[n]$. Each has two pages, stems 0 to 60 and 61 to 95 (`higher/`): the published names end at 95. Where only $d_r=0$ for $r\le14$ is proved, the file
+  (`zero_through`) and the page say so: one class in stem 95 modulo 2, and one in stem 96 of the cofibre of τ.
+- **Names.** `scripts/ext_names.py` matches the classes with the published chart data of Isaksen–Wang–Xu: all identifications that respect degree, torsion and the products with $h_0,h_1,h_2$. A class gets a name (or a sum of names) if all of them agree on it, up to
+  multiples of τ and classes killed by a smaller power of τ (`data/ext/names-c-2.json`); else a product that is exactly that class; else none, and its place stands for it.
+
+### The odd primes (SPEC §13.47)
+
+- **File.** `data/ext/adams-novikov-P.json`, written by `scripts/odd_prime_tables.py`: a row per class of filtration $s\ge2$ with its products by $p$, $\alpha_1$, $\beta_1$, the groups, and the published differentials with their sources. The line $s=1$ is the image
+  of $J$ and is stated as a formula. Names only where Miller–Ravenel–Wilson's Theorem 2.6 fixes the class up to a unit, and for its products with $\alpha_1$ and $\beta_1$.
+
+### The stable stems: generators, products, reasons (SPEC §13.52)
+
+- **Stems 1 to 29 at 2, computed here.** `scripts/low_stems.py` writes `data/ext/low-stems-2.json` from our own tables (Ext over ℂ with its weights, the differentials of the cofibre of τ): which classes survive, the columns under multiplication by $h_0$, the products by
+  $h_1$ and $h_2$. The program stops if a differential is undecided. The columns are the 2-primary groups of the atlas, but for one hidden extension by 2 in stem 23 ($4\nu\bar\kappa=\eta^3\bar\kappa$).
+- **Why 29.** Into stem 29 goes one $d_3$, from the class at (30, 6), whose value is a multiple of τ. These tables do not see it; the ledger proves that it is not zero (rule C of `research/tau-multiples.md`, which also uses published $d_2$), and one target is possible. The program
+  takes it from there, as `LEDGER`. From stem 30 on some differentials are open in the ledger too.
+- **Stems 30 to 60, from published data.** `stable_elements_30_to_60`: the classes of the $E_\infty$-page of Isaksen, Wang and Xu with their hidden extensions by 2 (`data/ext/iwx-classical-einfty-2.json`, written by `scripts/ext_reference.py`), and Toda's names at 3. The page says that this is not our
+  computation. $\{x\}$ is an element detected by $x$.
+- **Stems 62 to 92, the same way.** `stable_elements_62_to_92`, without the stems 85 and 86, whose groups are not known; $\pi^s_{61}=0$. The page is older than the computations of Lin, Wang and Xu: seven classes in the stems 70, 71, 84 and 90 to 92 are left out, as they do not survive
+  there, and then the columns are the groups of the atlas. At 3 and 5 the names are those of Ravenel's tables A3.4 and A3.5, with Toda's $\lambda$ in stem 68.
+
+### Ext over ℝ (SPEC §13.58)
+
+- **The printed tables**, `/ext/motivic-r/`, file `data/ext/motivic-r-belmont-isaksen.json`, typed by hand: differentials and hidden extensions as Belmont and Isaksen print them (arXiv 2001.03606v1, Tables 4, 5, 7, 8 and 12 to 17), first the ρ-Bockstein spectral sequence from Ext over ℂ to Ext over ℝ,
+  then the Adams spectral sequence; classes in TeX, with the paper's names. No $E_\infty$ page: the paper has it only as charts (§13.38). No value of the atlas rests on the tables. `tests/test_motivic_r_tables.py` computes the degree of every monomial and compares it with the printed place, and the target with
+  what the differential or extension asks for; it found the misprint `belmont_isaksen_table_7_tau_power`.
+- **Computed again.** `scripts/ext_motivic_r.py` computes a minimal resolution over the ℝ-motivic Steenrod algebra to stem + filtration 45 and coweight 13; `data/ext/motivic-r-2.json` keeps the ρ-Bockstein differentials by degree. `tests/test_ext_motivic_r.py` checks the Adem relations on
+  $H^*((B\mu_2)^3)$, the resolution modulo ρ against our table over ℂ, and all rows of Tables 4, 5, 7 and 8. The comparison is by degree. The other direction: all 621
+  differentials of the program follow from the rows of Tables 4 and 5 by multiplication, and its hidden $h_0$- and $h_1$-extensions to stem + filtration 40 and coweight 12 from those of Tables 7 and 8, but for one row missing in Table 8
+  (`belmont_isaksen_table_8_missing_row`). Extensions that depend on the choice of a lift are not counted.
+- **The classes**, `/ext/motivic-r/classes/`, file `data/ext/motivic-r-generators-2.json` of the same program: the generators over $\mathbb{F}_2[\rho]$ in stems 0 to 30, stem + filtration below 40, coweight at most 12, with the power of $\rho$ that kills them and their products by $h_0$ and $h_1$. The name is
+  that of the class over ℂ to which a generator reduces (the data of Isaksen, Wang and Xu), two names where the degree has two classes. Closer to the end of the resolution (45) long bars are cut off; runs to 50 and 56 agree with 45 in the stored range. A test compares the free generators with the classical Ext
+  (Dugger–Isaksen, Theorem 4.1).
+- **Products, differentials, groups.** `scripts/ext_motivic_r_products.py` computes all products in Ext over ℝ by chain maps of the resolution, exactly; only the choice of the class behind a printed name stays free. `scripts/ext_motivic_r_adams.py` (about two minutes;
+  `data/ext/motivic-r-adams-2.json`) finds the maps that satisfy the Leibniz rule, a space of dimension 10 for $d_2$ and 7 for $d_3$; the printed values single out one of each, and all rows of Tables 12 and 13 agree with it. $E_4=E_\infty$ gives the orders. For the groups it uses $2=h+\rho\eta$ and
+  reads Tables 14 to 16 as complete; every choice they leave for twice a class is run through. A group is entered if all choices agree (`r_stems_adams_8_11`), else its order (`r_stems_adams_8_11_orders`). Blind test: the 95 known groups in Milnor–Witt degrees 4 to 11.
