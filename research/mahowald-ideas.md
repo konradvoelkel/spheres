@@ -1,6 +1,6 @@
 # Ideas for the atlas from the works of Mark Mahowald
 
-> 2026-12-26. The second of the ten mathematicians Konrad asked for, after [`morava-ideas.md`](morava-ideas.md) and Snaith. **Nothing here is decided**, except that one correction is already made (§1). The list of works, with
+> 2026-12-26. The second of the ten mathematicians Konrad asked for, after [`morava-ideas.md`](morava-ideas.md) and Snaith. **Konrad chose ideas 1 to 4 the same day, and they are built**: 99 groups of $\operatorname{SO}(n)$ (the rest of the table is an open task in `TODO.md`), the essay `the-root-invariant`, a section in `exponents`, and two additions to `kervaire-invariant-one`. The other ideas are open. The list of works, with
 > what was obtained and read, is [`mahowald-bibliography.md`](mahowald-bibliography.md).
 
 Mark Edward Mahowald, 1931–2013, worked at Northwestern University from 1963. The atlas already rests on several of the papers: the image of J in the EHP sequence, the family $\eta_j$, the differentials with Tangora and Barratt, the class in
@@ -73,6 +73,9 @@ The powers of 2 go to the edge of the Adams spectral sequence: $R(2^i)$ is known
 p. 23 and the odd primes on p. 10 (read), after Mahowald–Ravenel, Johnson and Sadofsky. That the invariant of a $v_n$-periodic class is $v_n$-torsion is Mahowald–Shick, *Bull. London Math. Soc.* 20 (1988), Theorem 1.4 (helper).
 
 **In the atlas.** No page explains it. It is used without a definition in a $C_2$-equivariant entry and in a correction, and two motivic versions are cited. An essay could join these: the $C_2$-equivariant stems compute the invariant.
+
+**A check on the letters of the table (ours).** $\pi_{-1}(P_{-N})$ must contain an element of order 2, 4, 8, 16, 16, 16, 16, 32, 32, 64, 128, 256 for $N=1,\dots,12$, by the values $R(2^i)$. For $N\leq9$ this is the largest summand in Mahowald's table. For $N=10,\dots,15$ the entry in the table has a letter: there the large group
+depends on more than $n$ modulo 16.
 
 **Open.** Mahowald and Ravenel conjectured that $R(\theta_j)$ contains $\theta_{j+1}$ if both exist (*Toward a global understanding*, 1987, §8; helper). Whether it is known for $\theta_5$ was not looked up.
 

@@ -49,6 +49,8 @@ In stem 7 the third term is $\pi_{n+8}(S^{2n+1})$. For $n=4,5,6,7$ its 2-primary
 
 The *sphere of origin* of a stable class is the smallest sphere on which it exists. Write $\sigma$ for the stable class of $\sigma_8$. At 2 the table says that $8\sigma,4\sigma,2\sigma,\sigma$ are born on $S^5,S^6,S^7,S^8$.
 
+For the classes of Kervaire invariant one the spheres of origin follow a rule: see [the table there](/notes/kervaire-invariant-one/).
+
 The EHP spectral sequence at 2 does this for all stems at once. It starts from the groups $\pi_{n+k}(S^{2n-1})$, and its $E_\infty$-term lists the stable classes by the sphere on which they are born
 [@Ravenel2003, Proposition 1.5.7].
 

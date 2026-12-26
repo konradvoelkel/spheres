@@ -576,3 +576,10 @@ checked again by a second reader:
 - **Our own steps**, unrefereed: the odd components (sketch of the table), and putting the parts together.
 - **Compared:** `tests/test_mahowald_so_table.py`: the rows 0 to 14 against all groups of $\operatorname{SO}(n)$, $n\geq13$, to degree 29, integral and 2-primary; the validator's exact-sequence checks. Two independent copies of the rows agree.
 - **Not entered:** the rows 15 to 29 and the places with letters (`TODO.md`, the groups acting on spheres).
+
+## Log, 2026-12-26 (Claude: three essays after Mahowald)
+
+- **The root invariant** (new essay). Read: Behrens (Geom. Topol. Monogr. 10, 2007), Theorem 4.1 and Definition 4.2 (p. 9), the values on p. 10, p. 23 and Theorem 11.1 (p. 30) on page images; Mahowald–Ravenel 1987, §8, on page images of the second author's file. Ours: the computation of $R(2)$, the comparison of
+  $R(2^i)$ with the rows 0 to 8 of Mahowald's Table 4.1, and the names $\mu$, $\zeta$ for Behrens's $\bar\alpha_5$, $\bar\alpha_{6/2}$. Mahowald–Ravenel print the bound $m\geq2n+1$; their own example $R(\nu)=\sigma$ has $n=3$, $m=5$. The essay does not use the bound.
+- **Exponents**, section on $\operatorname{Sp}(n)$. Read: Bendersky–Davis–Mahowald 1995, pp. 320 and 321 on page images, p. 369 in the text layer. The comparison with 20 groups is ours (`tests/test_symplectic_v1_periodic.py`).
+- **Kervaire invariant one**, two additions. Read on page images: notes of a talk by Mahowald and Goerss (2010), pp. 8 and 9; Cohen–Jones–Mahowald 1985, pp. 101 and 118. The table of the spheres of origin has no proof in the talk; Crabb–Knapp, named there, was not read.
