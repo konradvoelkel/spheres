@@ -6,7 +6,7 @@
 inputs:
   - id: rows-110
     lean: TwoPrimary110.lean#rows110
-    used_in: [twoPrimary_stableStem_110, stableStem_110]
+    used_in: [twoPrimary_stableStem_110, twoPrimary_stableStem_110_of_map, stableStem_110, stableStem_110_of_map]
     kind: table
     claim: The Adams spectral sequence of the sphere at 2 has in stem 110 these 73 classes on its page 2, with these fates. Twelve are permanent cycles that are not hit.
     sources:
@@ -22,7 +22,7 @@ inputs:
       after: 'The number in the claim is corrected.'
   - id: rows-form
     lean: Rows.lean#HasRows
-    used_in: [twoPrimary_stableStem_110, stableStem_110, 'twoPrimary_stem‹n›']
+    used_in: [twoPrimary_stableStem_110, twoPrimary_stableStem_110_of_map, stableStem_110, stableStem_110_of_map, 'twoPrimary_stem‹n›']
     kind: table
     claim: 'What a list of lines says: the order of each group on page 2, and the orders of the images of the differentials into and out of the stem.'
     sources:
@@ -65,7 +65,7 @@ inputs:
       note: 'The card names no source, but Ravenel has it: h_0 represents 2, and the pairing of the spectral sequences is compatible with the product in homotopy, so filtrations add.'
   - id: doubles-110
     lean: TwoPrimary110.lean#Doubles
-    used_in: [twoPrimary_stableStem_110, stableStem_110]
+    used_in: [twoPrimary_stableStem_110, twoPrimary_stableStem_110_of_map, stableStem_110, stableStem_110_of_map]
     kind: table
     claim: Some element of filtration 10 in stem 110 has a double of filtration exactly 11, and some element of filtration 18 has one of filtration exactly 22.
     sources:
@@ -96,7 +96,7 @@ inputs:
       after: 'The program compares the classes for every stem that is used, and none of the 70 stems lies beyond 89.'
   - id: exact-moore
     lean: Reader.lean#CofibreRows.exact
-    used_in: [twoPrimary_stableStem_110, stableStem_110, 'twoPrimary_stem‹n›']
+    used_in: [twoPrimary_stableStem_110, stableStem_110]
     kind: standard
     claim: An element of the stable stem maps to zero in the homotopy of S/2 if and only if it is twice an element, also on the 2-primary parts.
     sources: []
@@ -109,7 +109,7 @@ inputs:
       note: 'Standard: the long exact sequence of the cofibre sequence of 2, and localization is exact. The card names no source; I read it only for the prime 3.'
   - id: image-rows-110
     lean: TwoPrimary110.lean#imageRows110
-    used_in: [twoPrimary_stableStem_110, stableStem_110]
+    used_in: [twoPrimary_stableStem_110, twoPrimary_stableStem_110_of_map, stableStem_110, stableStem_110_of_map]
     kind: table
     claim: Ten classes of stem 110 have a nonzero image under S -> S/2, in the given filtrations; the targets are independent. For the class in filtration 17 the image has filtration 18, for the others the same filtration.
     sources:
@@ -125,7 +125,7 @@ inputs:
   - id: not-hit
     lean: ImagesAndLayers.lean#Reading.not_hit
     with: [ImagesAndLayers.lean#Reading]
-    used_in: [twoPrimary_stableStem_110, stableStem_110, 'twoPrimary_stem‹n›']
+    used_in: [twoPrimary_stableStem_110, stableStem_110]
     kind: table
     claim: The targets of these rows are not hit by a differential of S/2, and no combination of them is. For stem 110 all ten have level 9000, and no open differential out of stem 111 of S/2 can reach filtration 18 or lower.
     sources:
@@ -137,9 +137,32 @@ inputs:
       verdict: confirmed
       read: 'C2_AdamsE2_ss.csv, stems 110 and 111; cofseq_S0__C2__S0.csv, stem 110'
       note: 'All ten targets lie in the span of lines of level 9000, and no combination of them lies in the span of the hit classes of its filtration. The only undetermined differential out of stem 111 starts in filtration 15 and has length at least 5, so it lands in filtration 20 or higher. Level 9000 alone says only ''permanent cycle''; ''not hit'' follows from the complete list of hit classes.'
+  - id: moore-map
+    lean: MapOfStems.lean#CofibreMap
+    used_in: [twoPrimary_stableStem_110_of_map, stableStem_110_of_map, 'twoPrimary_stem‹n›']
+    kind: standard
+    claim: 'The map S -> S/2 gives a map of the Adams spectral sequences that converges to the map of the homotopy groups; both filtrations are finite; the sphere''s sequence has the 2-primary stem as its limit; and an element goes to zero in S/2 if and only if it is twice an element. The last field, the rows, has cards of its own.'
+    sources: []
+  - id: map-rows
+    lean: MapOfStems.lean#MapRows
+    used_in: [twoPrimary_stableStem_110_of_map, stableStem_110_of_map, 'twoPrimary_stem‹n›']
+    kind: table
+    claim: 'For the rows of S -> S/2 with target in one filtration: the targets are independent; a target of a row of jump 0 is the image, on page 2, of a permanent cycle; no combination of the targets but zero is hit in S/2.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 0; C2_AdamsE2_ss.csv'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+      - {ref: 'this atlas', locator: 'scripts/conditional_map.py computes the image on page 2 from the relations of the data set; it is the target in all rows of jump 0 that are used'}
+  - id: map-rows-jump
+    lean: MapOfStems.lean#MapRows.jump
+    used_in: [twoPrimary_stableStem_110_of_map, stableStem_110_of_map, 'twoPrimary_stem‹n›']
+    kind: table
+    claim: 'For a row with a jump: the target detects the image of some element of the stem. This is a statement about homotopy and cannot be seen on page 2. There is one such row in the stem 110 and there are 20 in 19 of the other stems.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 0, levels below 10000'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
   - id: tmf
     lean: TwoPrimary110.lean#TmfDetection
-    used_in: [twoPrimary_stableStem_110, stableStem_110]
+    used_in: [twoPrimary_stableStem_110, twoPrimary_stableStem_110_of_map, stableStem_110, stableStem_110_of_map]
     kind: print, one step ours
     claim: The 2-primary part of the 110th homotopy group of tmf is Z/4, and an element of Adams filtration at least 22 in stem 110 has a nonzero image there. The element is kappa-bar times the square of an element w of stem 45; ours is that its filtration is at least 4 + 9 + 9.
     sources:
@@ -153,7 +176,7 @@ inputs:
       note: 'The proposition names degree 110 expressly: 2 kappa_4 is nonzero and is the image of kappa-bar times the square of {w}, and Table 9.4 gives Z/4 generated by kappa_4. That table lists only the B-power torsion; that this is the whole group needs Theorems 9.26 and 9.27, whose torsion-free part is zero in degree 110. Table 11.3 gives g in filtration 4 and w in filtration 9, so the filtration is at least 22.'
   - id: finite
     lean: Stem110.lean#OnlyTwoAndThree.finite
-    used_in: [stableStem_110]
+    used_in: [stableStem_110, stableStem_110_of_map]
     kind: standard
     claim: The stable stem 110 is finite.
     sources:
@@ -167,7 +190,7 @@ inputs:
       note: 'Stated for unstable groups of spheres; the stable stem 110 is one of them by Freudenthal''s theorem.'
   - id: primes-from-5
     lean: Stem110.lean#OnlyTwoAndThree.no_order
-    used_in: [stableStem_110]
+    used_in: [stableStem_110, stableStem_110_of_map]
     kind: print
     claim: The stable stem 110 has no element of prime order 5 or more.
     sources:
@@ -182,7 +205,7 @@ inputs:
   - id: orders-3
     lean: ThreePrimary.lean#PageInputs.order_E2
     with: [ThreePrimary.lean#tableE2]
-    used_in: [threePrimary_stableStem_109, threePrimary_stableStem_110, stableStem_110]
+    used_in: [threePrimary_stableStem_109, threePrimary_stableStem_110, stableStem_110, stableStem_110_of_map]
     kind: table
     claim: The Adams–Novikov E_2 page at 3 has in the stems 107 to 111 these orders and nothing else.
     sources:
@@ -228,7 +251,7 @@ inputs:
       note: 'The lemma gives d_5(x_96) = beta_1^2 x_75; the claim is alpha_1 beta_1 times this. The paper says only that alpha_1 beta_1^2 x_75 is nonzero; that alpha_1 beta_1^3 x_75 in (108,12) is nonzero comes from the products of the atlas''s table.'
   - id: d5-110
     lean: ThreePrimary.lean#PageInputs.d5_110_14
-    used_in: [threePrimary_stableStem_109, threePrimary_stableStem_110, stableStem_110]
+    used_in: [threePrimary_stableStem_109, threePrimary_stableStem_110, stableStem_110, stableStem_110_of_map]
     kind: print, linearity, table
     claim: d_5 from (110,14) to (109,19) is not zero.
     sources:
@@ -243,7 +266,7 @@ inputs:
       note: 'The source gives d_5(eta_1) = beta_1^3 beta_2 and that alpha_1 beta_1^3 beta_2 is nonzero. The claim is alpha_1 beta_1^5 times the differential; that alpha_1 beta_1^8 beta_2 is nonzero in (109,19) comes only from the atlas''s table.'
   - id: d9-111
     lean: ThreePrimary.lean#PageInputs.d9_111_13
-    used_in: [threePrimary_stableStem_110, stableStem_110]
+    used_in: [threePrimary_stableStem_110, stableStem_110, stableStem_110_of_map]
     kind: print, linearity
     claim: d_9 from (111,13) to (110,22) is not zero, so beta_1^11 is still there on page 9.
     sources:
@@ -259,7 +282,7 @@ inputs:
       note: 'Both give d_9(alpha_1 beta_4) = beta_1^6; the claim is beta_1^5 times this. That beta_1^11 is nonzero on page 9, which neither source says, follows from the table: it generates (110,22), the only possible earlier source (111,17) is zero, and so is its own target (109,27). Table 1 prints filtration 6 for alpha_1 beta_4; it must be 3.'
   - id: beta-9-8
     lean: ThreePrimary.lean#PageInputs.d5_110_2
-    used_in: [threePrimary_stableStem_109, threePrimary_stableStem_110, stableStem_110]
+    used_in: [threePrimary_stableStem_109, threePrimary_stableStem_110, stableStem_110, stableStem_110_of_map]
     kind: print
     claim: beta_{9/8} in (110,2) is a permanent cycle, so d_5 is zero on it.
     sources:
@@ -273,7 +296,7 @@ inputs:
       note: 'The theorem with t = 0 and j = 8 says it, and the degree 16*9 - 4*8 - 2 = 110 is right. Lean says it for the whole group (110,2), which is right because the table gives this group order 3, generated by beta_{9/8}.'
   - id: image-j-111
     lean: ThreePrimary.lean#PageInputs.d5_111_1
-    used_in: [threePrimary_stableStem_110, stableStem_110]
+    used_in: [threePrimary_stableStem_110, stableStem_110, stableStem_110_of_map]
     kind: print
     claim: The class in (111,1) is in the image of J and a permanent cycle.
     sources:
@@ -287,7 +310,7 @@ inputs:
       note: 'For odd p every element of Ext^1 is a permanent cycle represented in the image of J. This covers the whole group (111,1).'
   - id: lift-110
     lean: ThreePrimary.lean#Lift110
-    used_in: [threePrimary_stableStem_110, stableStem_110]
+    used_in: [threePrimary_stableStem_110, stableStem_110, stableStem_110_of_map]
     kind: ours, from print
     claim: Some element killed by 3 in the 3-primary stem 110 has Adams–Novikov filtration exactly 2.
     sources:

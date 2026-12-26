@@ -54,7 +54,9 @@ def fingerprint(statement: str) -> str:
 
 
 def inputs() -> list[dict[str, Any]]:
-    records = yaml.safe_load(INPUTS.read_text(encoding="utf-8"))["inputs"]
+    records: list[dict[str, Any]] = yaml.safe_load(
+        INPUTS.read_text(encoding="utf-8")
+    )["inputs"]
     ids = [r["id"] for r in records]
     assert len(set(ids)) == len(ids), "two records with one id"
     return records

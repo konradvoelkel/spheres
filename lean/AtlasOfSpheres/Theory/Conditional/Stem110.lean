@@ -87,6 +87,25 @@ theorem nonempty_addEquiv_prod_primaryComponent {G : Type*} [AddCommGroup G]
     · change (v * 3 ^ b) • x + (u * 2 ^ a) • x = x
       rw [← add_smul, add_comm, huv, one_smul]
 
+/-- *The stem from its parts*: without other primes, and with the groups at $`2` and $`3`. -/
+theorem stableStem_110_of_parts (h₀ : OnlyTwoAndThree (StableStem 110))
+    (h₂ : Nonempty (TwoPrimaryStem 110 ≃+ (Fin 8 → ZMod 2) × (Fin 2 → ZMod 4)))
+    (h₃ : Nonempty (ThreePrimaryStem 110 ≃+ (Fin 2 → ZMod 3))) :
+    Nonempty (StableStem 110 ≃+
+      (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) ×
+        (ZMod 4 × ZMod 4) × (ZMod 3 × ZMod 3)) := by
+  obtain ⟨e⟩ := nonempty_addEquiv_prod_primaryComponent h₀
+  obtain ⟨e₂⟩ := h₂
+  obtain ⟨e₃⟩ := h₃
+  obtain ⟨f⟩ := nonempty_addEquiv_of_card (p := 2) (n := 8)
+    (G := ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)
+    (by simp only [Nat.card_prod, Nat.card_zmod]; norm_num)
+    (fun x ↦ ZModModule.char_nsmul_eq_zero 2 x)
+  let g (R : Type) [AddCommGroup R] : (Fin 2 → R) ≃+ R × R :=
+    { (finTwoArrowEquiv R) with map_add' := fun _ _ ↦ rfl }
+  exact ⟨e.trans ((e₂.prodCongr e₃).trans (AddEquiv.prodAssoc.trans
+    (f.symm.prodCongr ((g (ZMod 4)).prodCongr (g (ZMod 3))))))⟩
+
 /-- *Conditional: $`\pi^s_{110}` is
 $`(\mathbb{Z}/2)^8 \oplus (\mathbb{Z}/4)^2 \oplus (\mathbb{Z}/3)^2`.* The conclusion is the
 statement of the atlas entry `classical_stable_pi_110`; the hypotheses are not proved in Lean. -/
@@ -100,17 +119,8 @@ theorem stableStem_110 (h₀ : OnlyTwoAndThree (StableStem 110))
     (C₃ : ConvergesTo E₃ 110 (ThreePrimaryStem 110)) (hx : Lift110 C₃) :
     Nonempty (StableStem 110 ≃+
       (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) ×
-        (ZMod 4 × ZMod 4) × (ZMod 3 × ZMod 3)) := by
-  obtain ⟨e⟩ := nonempty_addEquiv_prod_primaryComponent h₀
-  obtain ⟨e₂⟩ := twoPrimary_stableStem_110 h₂ C₂ d K t
-  obtain ⟨e₃⟩ := threePrimary_stableStem_110 h₃ C₃ hx
-  obtain ⟨f⟩ := nonempty_addEquiv_of_card (p := 2) (n := 8)
-    (G := ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)
-    (by simp only [Nat.card_prod, Nat.card_zmod]; norm_num)
-    (fun x ↦ ZModModule.char_nsmul_eq_zero 2 x)
-  let g (R : Type) [AddCommGroup R] : (Fin 2 → R) ≃+ R × R :=
-    { (finTwoArrowEquiv R) with map_add' := fun _ _ ↦ rfl }
-  exact ⟨e.trans ((e₂.prodCongr e₃).trans (AddEquiv.prodAssoc.trans
-    (f.symm.prodCongr ((g (ZMod 4)).prodCongr (g (ZMod 3))))))⟩
+        (ZMod 4 × ZMod 4) × (ZMod 3 × ZMod 3)) :=
+  stableStem_110_of_parts h₀ (twoPrimary_stableStem_110 h₂ C₂ d K t)
+    (threePrimary_stableStem_110 h₃ C₃ hx)
 
 end AtlasOfSpheres.Conditional

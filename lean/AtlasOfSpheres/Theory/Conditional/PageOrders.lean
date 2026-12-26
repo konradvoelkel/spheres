@@ -24,7 +24,8 @@ Any spectral sequence of abelian groups with this indexing, that begins on page 
 are followed, so nothing is said about names of classes or products. TauCeti has a general notion of
 convergence (`CategoryTheory.SpectralSequence.Convergence`) with filtered objects of an abelian
 category; `ConvergesTo` is the special case that is needed, with subgroups, so that it can be read
-without that theory. That the two agree is not proved here.
+without that theory. That TauCeti's notion gives this one is `ConvergingStem.convergesTo` in
+`MapOfStems.lean`.
 -/
 
 namespace AtlasOfSpheres.Conditional

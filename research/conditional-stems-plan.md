@@ -1,6 +1,6 @@
 # Plans for further conditional Lean work on the stable stems
 
-> 2026-12-26. A and B are built (Konrad, 2026-12-26); C to I are proposed, and nothing of them is decided. What exists is in `conditional-stems.md`: the stems 109 at 3 and 110 at 3, at 2 and as a whole group. Konrad asked for extensive plans.
+> 2026-12-26. A, B and C are built (Konrad, 2026-12-26); D to I are proposed, and nothing of them is decided. What exists is in `conditional-stems.md`: the stems 109 at 3 and 110 at 3, at 2 and as a whole group. Konrad asked for extensive plans.
 > *Conditional* means: a theorem with named hypotheses that are not proved in Lean. No such theorem proves a stem.
 
 ## 1. The answer in short
@@ -8,7 +8,7 @@
 - **The first step was one general theorem, not another stem** (A, built). The rows of Lin–Wang–Xu (LWX) for one stem now go into Lean literally, and the counting is general. A theorem "rows give the group" with a generator would cover **71 stems up to
   126** at once (§2, measured). Seventy of them have a known group, so it would also be the test on known stems that we lack.
 - **It gives no new stem.** Beyond 90 the stem 110 is the only one with complete rows. Everything else there has an open differential, extension or target.
-- **For new stems the gap is naturality.** Today "this row means that in homotopy" is a hypothesis. With maps of spectral sequences and their convergence, which mathlib and TauCeti have, it becomes a theorem. That is the package with the
+- **For new stems the gap was naturality** (C, built). "This row means that in homotopy" was a hypothesis. With maps of spectral sequences and their convergence, which mathlib and TauCeti have, it becomes a theorem. That is the package with the
   greatest gain in trust (package C).
 - **Not worth it now:** proofs of single differentials, Toda brackets as real objects, the stems 85 and 86.
 - **Recommended order:** A (reader for complete stems), B (cards for the review), C (naturality), D (109 at 2 as its test), then stop and look. E to H only if a stem is to be published that needs them.
@@ -55,7 +55,9 @@ also uses the rows for elements killed by 2 and says "one of these two groups".
 
 [`conditional-inputs.md`](conditional-inputs.md), with one reading by a fresh agent. **Open:** a reading by a person; the rows of the 70 stems were read by a script only.
 
-### C. Naturality: reading a row becomes a theorem
+### C. Naturality: reading a row becomes a theorem (built 2026-12-26)
+
+*Result:* `conditional-stems.md` §12. All five steps, with step 1 well below the limit; step 4 as planned, so a jump row is a hypothesis about homotopy. Of the stem 86 only the rule is done, not the stem. The plan was:
 
 - **Goal.** A map of spectra gives a map of spectral sequences and a filtered map of the groups. From this: if $a$ detects $y$, and $f_*(a)$ is not hit, then $f(y)\ne0$ and is detected by $f_*(a)$.
 - **Now a hypothesis:** the field `row` of `Reading`, the fields of `CofibrePosition`, and the detection in tmf. **Afterwards** only $f_*$ on $E_2$, the differentials of the target, and "the map is compatible".
@@ -123,7 +125,7 @@ As proposed in `conditional-stems.md` §6: one line below the argument, a link t
 
 | Step | Needs | May run beside |
 |---|---|---|
-| C naturality | – | everything |
+| C naturality (built) | – | everything |
 | D 109 at 2 | C | E |
 | E 3-primary | `Rows.lean` for any prime | D |
 | F 94, 93 | a second reader for 94 | everything |
@@ -142,6 +144,6 @@ The five rules of `conditional-stems.md` §8, and three from the work on 110 at 
 
 ## 6. For Konrad to decide
 
-1. Whether to go on with C, and with D as its test.
+1. Whether to go on with D, the test of C on a new stem.
 2. The wording for the site (I), before anything is shown.
 3. Whether the inputs should also be read by a person outside; for the seven inputs of 110 at 2 this is perhaps the most useful single question to an expert.

@@ -188,6 +188,12 @@ def test_the_complete_stems_are_generated() -> None:
     subprocess.run([sys.executable, script, os.environ["LWX_DIR"]], check=True)
 
 
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_rows_of_jump_0_are_the_map_on_ext() -> None:
+    script = ROOT / "scripts/conditional_map.py"
+    subprocess.run([sys.executable, script, os.environ["LWX_DIR"]], check=True)
+
+
 def test_the_cards_of_the_hypotheses_are_up_to_date() -> None:
     subprocess.run(
         [sys.executable, ROOT / "scripts/conditional_cards.py"], check=True
@@ -222,3 +228,4 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         "CofibreRows.exact",
         "Reading.not_hit",
     } <= cards
+    assert {"CofibreMap", "MapRows", "MapRows.jump"} <= cards

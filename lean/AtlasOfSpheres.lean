@@ -68,6 +68,10 @@ import AtlasOfSpheres.Theory.Conditional.CyclicTower
 import AtlasOfSpheres.Theory.Conditional.Reader
 import AtlasOfSpheres.Theory.Conditional.FiltrationPieces
 import AtlasOfSpheres.Theory.Conditional.ReaderModel
+import AtlasOfSpheres.Theory.Conditional.Detection
+import AtlasOfSpheres.Theory.Conditional.MapOfStems
+import AtlasOfSpheres.Theory.Conditional.MapModel
+import AtlasOfSpheres.Theory.Conditional.TwoPrimary110Map
 import AtlasOfSpheres.Theory.Conditional.CompleteStems
 import AtlasOfSpheres.Theory.Steenrod.MotivicBitCheck
 import AtlasOfSpheres.Theory.Steenrod.MotivicBitData

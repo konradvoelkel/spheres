@@ -37,6 +37,7 @@ variable {G : Type*} [AddCommGroup G]
 
 /-- A *finite decreasing filtration* $`G = F^0 \supseteq F^1 \supseteq \dots \supseteq F^N = 0` of
 an abelian group by subgroups, indexed by $`\mathbb{Z}`. -/
+@[ext]
 structure FiniteFiltration (G : Type*) [AddCommGroup G] where
   /-- The stage $`F^s`. -/
   stage : ℤ → AddSubgroup G

@@ -659,6 +659,10 @@ The theorems have hypotheses (printed theorems, rows of tables, steps of ours) t
 | `Reader.lean` | *Conditional:* from the complete rows of a stem to its 2-primary part, once for all stems (`StemTable.nonempty_addEquiv_of_isTower`, `StemTable.nonempty_addEquiv_of_nil`); the order alone if there are several towers |
 | `FiltrationPieces.lean` | Products of filtered groups and `ℤ/2` in one filtration, to build models from |
 | `ReaderModel.lean` | The hypotheses of `Reader.lean` do not contradict each other, for every table that can be arranged in chains (`StemTable.exists_model`) |
+| `Detection.lean` | When a class on the page 2 detects an element of the limit, for TauCeti's converging spectral sequences; a map carries it over, and an element detected by a class that is not hit is not zero (`Detects.map_ne_zero`) |
+| `MapOfStems.lean` | TauCeti's convergence gives `ConvergesTo`. *Conditional:* the rows of jump 0 for `S → S/2` are read by a theorem and not by a hypothesis (`MapRows.reading`), from a map of converging spectral sequences; the rule of the stem 86 for them (`not_two_dvd`) |
+| `MapModel.lean` | These hypotheses do not contradict each other, for every table in chains that begin at the rows for `S → S/2` (`StemTable.exists_map_model`) |
+| `TwoPrimary110Map.lean` | *Conditional:* the stem 110 on this basis (`twoPrimary_stableStem_110_of_map`, `stableStem_110_of_map`), with a model of the hypotheses at 2 |
 | `CompleteStems.lean` | *Conditional, generated* by `scripts/conditional_stems.py`: 70 stems up to 89 with complete rows; the group in 65 of them, the order in 5. The groups are those of the atlas (a test compares) |
 
 ### Prepared for mathlib and TauCeti

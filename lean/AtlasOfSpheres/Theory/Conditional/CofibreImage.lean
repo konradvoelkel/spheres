@@ -24,8 +24,10 @@ does not object: the mistake is then in the hypothesis.
 
 ## Generality
 
-One position of a map of spectral sequences, for any abelian groups. The spectral sequences are not
-formalized: a `CofibrePosition` has what they give at this position.
+One position of a map of spectral sequences, for any abelian groups. A `CofibrePosition` has what
+the spectral sequences give at this position. `CofibreMap.position` in `MapOfStems.lean` makes one
+from a map of converging spectral sequences; the example with a hidden extension is given only as a
+position.
 -/
 
 namespace AtlasOfSpheres.Conditional

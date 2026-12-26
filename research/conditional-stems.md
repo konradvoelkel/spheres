@@ -15,6 +15,7 @@
   as we misread it, the proof would have been one line and accepted (§5).
 - **110 at 2** (§10): seven inputs, the rows entered literally. Writing them down found one place where the table says less than our argument used, the class (110,15). The value does not change.
 - **All stems with complete rows** (§11): one general theorem reads 70 more stems, and gives the known group in 65 of them. In the other five the rows alone do not decide, and it says only the order.
+- **The reading of rows** (§12): for a row of jump 0 it is now a theorem, from a map of converging spectral sequences. For a row with a jump it stays a hypothesis about homotopy.
 - **The inputs as cards** ([`conditional-inputs.md`](conditional-inputs.md)): each hypothesis with its source and Lean statement, and what a fresh reader found.
 - **Recommendation.** Worth it as a form of bookkeeping for a stem we want to publish; not worth a campaign for single stems. If it goes on, then with general theorems: `conditional-stems-plan.md`.
 
@@ -37,7 +38,7 @@ theorem threePrimary_stableStem_110 {E : StemSpectralSequence} (h : PageInputs E
 | Extensions | `Lift110`, `Lifts109`, statements about elements of the homotopy group | the exact sequence of $S/3$ perhaps; the detection needs the geometric boundary theorem |
 
 - **The spectral sequence is mathlib's** (`CategoryTheory.SpectralSequence`), of abelian groups, indexed by stem and filtration. We define only what convergence means here (`ConvergesTo`), with subgroups, so that a topologist can read it. TauCeti has a general
-  `SpectralSequence.Convergence` with filtered objects; that ours is a case of it is not proved. TauCeti also counts dimensions over a field (`DimensionCount.lean`); we need orders, because extensions are the question.
+  `SpectralSequence.Convergence` with filtered objects; it gives ours (`ConvergingStem.convergesTo`, §12). TauCeti also counts dimensions over a field (`DimensionCount.lean`); we need orders, because extensions are the question.
 - **Hypotheses about homotopy elements are the best ones**: "some element killed by 3 has filtration exactly 2" can be checked by a reader without knowing how Lean encodes a page.
 
 ## 3. The example
@@ -195,10 +196,9 @@ So a conditional proof of 93 now would check the easy half.
 
 ## 9. Open
 
-- `ConvergesTo` against TauCeti's `SpectralSequence.Convergence`.
 - A review of the inputs in §3.1 by a person; the products of the table were not recomputed for this note.
 - The positive use of X on a known stem.
-- §10: the reading of the two double rows and of the jump row (17) in homotopy is a hypothesis.
+- §10, §12: the reading of the double rows and of the rows with a jump in homotopy is a hypothesis.
 
 ## 10. The stem 110 at 2, and the whole stem
 
@@ -288,3 +288,52 @@ rereading, and it is why `exists_model` now covers every table of the file, not 
 - *Bruner–Rognes* was opened: Proposition 11.83 names the degree 110, and the filtrations 4 and 9 are in their Table 11.3.
 
 Not read again: the rows of the 70 stems, which only the program has read, apart from samples in the stems 15 and 31. The reader is a language model of the same kind as the author, so this is no independent expert.
+
+## 12. The reading of a row as a theorem
+
+Until here "this row says that in homotopy" was a hypothesis (`Reading.row`, `Reading.not_hit`). `Detection.lean` and `MapOfStems.lean` prove it for the rows of jump 0.
+
+**What is proved.** TauCeti has converging spectral sequences and their maps. On this basis:
+
+1. TauCeti's convergence gives our `ConvergesTo`, if the filtration is finite and the groups on page 2 are finite (`ConvergingStem.convergesTo`).
+2. *Detection:* $a\in E_2^{n,s}$ detects $y\in F^s$ if both have the same class in $F^s/F^{s+1}$. A map of converging sequences carries this over (`Detects.map`).
+3. If $a$ detects $y$ and $f_*(a)$ is not hit, then $f(y)\ne0$ (`Detects.map_ne_zero`). For $S\to S/2$ this is the rule of the stem 86: then $y$ is not twice another element (`not_two_dvd`).
+4. So the rows of jump 0 bound the image of $i$ from below (`MapRows.reading`), and the reader of §11 and the proof for 110 run on facts about page 2.
+
+**The hypotheses for a stem now** (`StemTable.MapHypotheses`, `Stem110Map`):
+
+| | Hypothesis | Kind |
+|---|---|---|
+| 1 | $S\to S/2$ gives a map of converging spectral sequences with finite filtrations; exactness (`CofibreMap`) | standard; no source looked up |
+| 2 | the lines of the stem (`HasRows`) | table |
+| 3 | rows of jump 0: the target is $i_*(a)$ on page 2 for a permanent cycle $a$ (`MapRows.row`) | table, **and computed again**, see below |
+| 4 | no combination of the targets is hit in $S/2$ (`MapRows.not_hit`) | table |
+| 5 | rows with a jump: the target detects some $i(y)$ (`MapRows.jump`) | table, a statement about homotopy |
+| 6 | the multiplications by 2 (`Tower`, `Doubles`); 2 raises the filtration (only in the reader) | table, about homotopy; standard |
+| 7 | for 110: the detection in tmf | print, as in §10 |
+
+Of the 195 rows for $i$ that are used, 174 have jump 0: 165 in the 70 stems and nine of the ten in 110. In 51 of the 70 stems there is no row with a jump.
+
+**Hypothesis 3 against the relations.** The data set has no table of $i_*$. But $i_*(a)$ is $a$ times the bottom cell of $S/2$, and the data set has the relations. `scripts/conditional_map.py` reduces the product and compares. In all 174 rows of jump 0 the target is
+exactly $i_*(a)$. In the 21 rows with a jump $i_*(a)$ is zero or hit, as it must be. So our reading of "jump 0" is right for the rows that are used. The relations are from the same data set; only the map is computed by us.
+
+**What it changes for the stem 86.** The mistake of §5 was to write a row down as a statement about homotopy. For a row of jump 0 there is now one form only, that of page 2, and "not hit" is a field of its own. Without this field `MapRows.reading` breaks. The example with a hidden extension in
+`CofibreImage.lean` is still one position given by hand, not two spectral sequences; `CofibreMap.position` shows that every map of converging sequences gives such a position. The stem 86 itself is not done; its argument uses a row of jump 1.
+
+**Models.** Every filtered map of finitely filtered groups is the limit of a map of converging sequences (`realizeMap`). With this the new hypotheses have a model for each of the 70 stems and for 110 at 2 (`StemTable.exists_map_model`, `exists_model_stem110Map`).
+
+**Wrong inputs** (run once on copies of `MapOfStems.lean`):
+
+| Change | The proof |
+|---|---|
+| `not_hit` missing: only the image on page 2 | breaks |
+| `row` with an $a$ that is not a permanent cycle | breaks |
+| a row with a jump without its statement on homotopy, or with $i_*(a)=0$ instead | breaks |
+| fewer targets than rows | breaks |
+| exactness in one direction only | breaks |
+| the rule of the stem 86 with $i_*(a)\ne0$ instead of "not hit" | breaks |
+| `J_eq_bot` missing | holds |
+
+The last field is not needed by a proof. It forbids entering a row of jump 0 under `jump`, that is as a statement about homotopy.
+
+**What stays open.** The cards for the three new hypotheses (`moore-map`, `map-rows`, `map-rows-jump`) have not been read by a second reader. The multiplications by 2 could in principle be read in the same way, from the row for a map of degree 0 that raises the filtration; not looked into.
