@@ -27370,10 +27370,54 @@ tables:
       - {source: {s: 15, w: 10}, value: {latex: '0', plain: '0'}}
       - {source: {s: 16, w: 10}, value: {latex: '0', plain: '0'}}
       - {source: {s: 17, w: 11}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 21, w: 12}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 21, w: 12}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\sigma^3', latex: '\eta\bar\kappa']}}
       - {source: {s: 21, w: 13}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^4\mu_{17}']}}
-      - {source: {s: 22, w: 13}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 22, w: 13}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\nu\bar\sigma', latex: '\eta^2\bar\kappa']}}
       - {source: {s: 22, w: 14}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^5\mu_{17}']}}
+    localization: {kind: completion, at: 2, note: 'the 2-complete motivic stable homotopy ring over $\mathbb{C}$ (Isaksen, §1.7 (7))'}
+  - id: c_motivic_stems_23_to_30_high_weights
+    atlas: motivic_stable
+    title: Stems 23 to 30 over $\mathbb{C}$, in high weights
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\pi_{s,w}$ of the 2-completed motivic sphere over $\mathbb{C}$ in 19 degrees with $w>\frac12s+1$, where realization need not be an isomorphism. The Adams differentials and the hidden extensions are in the tables of Isaksen and of Isaksen, Wang and Xu; they do not list the groups. That the tables determine these is our conclusion, and nobody has refereed it. Here $\{h_2g\}$ is the element $x$ with $\tau x=\nu\bar\kappa$, and $\{h_1h_3g\}$ the element $y$ with $\tau y=\kappa^2$ and $\eta^2y=0$.
+    sketch: >-
+      (1) The printed differentials and their multiples by $\tau$, $h_0$, $h_1$, $h_2$ leave the classes that detect the generators named and, in stem 23, their multiples by $2$, and no others in these degrees; so the order of each group is known. (2) In stem 23 extensions by $2$ are hidden from $h_0h_2g$ to $h_1c_0d_0$ and from $\tau h_0h_2g$ to $Ph_1d_0$. So in the degree $(23,14)$ the classes $h_2g$, $h_0h_2g$, $h_1c_0d_0$ give $\mathbb{Z}/8$; in $(23,13)$ the classes $\tau h_2g$, $\tau h_0h_2g$, $Ph_1d_0$ give $\mathbb{Z}/8$ and $h_4c_0$, which detects $\sigma\eta_4$ of order $2$, a second summand. (3) In the other degrees each class detects one generator named, and these have order $2$: a group with one class has order $2$; products with $\eta$, $\nu^2$ or $\kappa$ are killed by $2$; and $2\{h_1h_3g\}$ is $0$ or $\eta^5\rho_{23}$, but $\eta$ kills it and $\eta^6\rho_{23}\neq0$. So the groups are sums of $\mathbb{Z}/2$, one for each class.
+    techniques: [{id: motivic_adams_spectral_sequence, role: primary}]
+    citations:
+      - {ref: IsaksenWangXu2023, locator: '§8, Tables 4, 6 and 7 (v3, pp. 101, 110, 113)', note: 'the Adams differentials d₂, d₃ and d₄ from the stems up to 31'}
+      - {ref: IsaksenWangXu2023, locator: 'Theorems 5.1, 5.7, 5.37, 5.58 and 5.68 with Tables 8 and 9 (v3, pp. 35, 36, 43, 47, 50, 115)', note: 'on the generators not listed the differentials are zero; the first d₅ comes from stem 56, the first later one from stem 68'}
+      - {ref: IsaksenWangXu2023, locator: '§8, Table 15 (v3, p. 125)', note: 'the hidden extensions by 2; those in stem 23 are the only ones before stem 40'}
+      - {ref: IsaksenWangXu2023, locator: 'Theorem 7.14 with Table 17 (v3, pp. 68, 126)', note: 'the possible hidden extensions by 2 that are not decided: none before stem 59'}
+      - {ref: Isaksen2019StableStems, locator: 'Tables 8, 20 and 21 (v2, pp. 99, 115, 116)', role: confirmation, note: 'the same differentials; Δh₂² is called r'}
+      - {ref: Isaksen2019StableStems, locator: 'Proposition 4.1.14 with Table 27 (v2, pp. 52, 121); Lemma 4.2.17 (v2, pp. 57–58)', note: 'the hidden extensions by 2, and that there are no others to stem 59 but for two possible ones, in the stems 51 and 59'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the tables and theorems read on the rendered pages. The groups are ours; they are what the differentials and extensions leave of our table of Ext over $\mathbb{C}$, and their orders fit the exact sequence with the homotopy of the cofibre of $\tau$, which another program computed (tests/test_ext_motivic_c_adams.py). The numbered argument is in research/c-motivic-stems-23-to-30.md; a second Claude reading computed the groups before it read the argument, and they agree'}
+    added: '2026-12-26'
+    cells:
+      - {source: {s: 23, w: 14}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8', generators: [latex: '\{h_2g\}']}}
+      - {source: {s: 23, w: 13}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2', generators: [latex: '\nu\bar\kappa', latex: '\sigma\eta_4']}}
+      - {source: {s: 24, w: 15}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 24, w: 14}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta\sigma\eta_4']}}
+      - {source: {s: 25, w: 16}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 25, w: 15}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^2\sigma\eta_4']}}
+      - {source: {s: 25, w: 14}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^2\rho_{23}']}}
+      - {source: {s: 26, w: 16}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\nu\{h_2g\}']}}
+      - {source: {s: 26, w: 15}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\nu^2\bar\kappa', latex: '\eta^3\rho_{23}']}}
+      - {source: {s: 27, w: 17}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 27, w: 16}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^4\rho_{23}']}}
+      - {source: {s: 27, w: 15}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^2\mu_{25}']}}
+      - {source: {s: 28, w: 17}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\{h_1h_3g\}', latex: '\eta^5\rho_{23}']}}
+      - {source: {s: 28, w: 16}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\kappa^2', latex: '\eta^3\mu_{25}']}}
+      - {source: {s: 29, w: 18}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\nu^2\{h_2g\}', latex: '\eta^6\rho_{23}']}}
+      - {source: {s: 29, w: 17}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\eta\kappa^2', latex: '\eta^4\mu_{25}']}}
+      - {source: {s: 29, w: 16}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 30, w: 18}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^5\mu_{25}']}}
+      - {source: {s: 30, w: 17}, value: {latex: '0', plain: '0'}}
     localization: {kind: completion, at: 2, note: 'the 2-complete motivic stable homotopy ring over $\mathbb{C}$ (Isaksen, §1.7 (7))'}
   - id: dugger_isaksen_r_motivic_mw_stems_0_3
     atlas: motivic_stable
@@ -44199,6 +44243,114 @@ element_tables:
       - {name: '\{h_2e_0\}', source: {s: 20, w: 12}, order: 4, basis: true, filtration: 5, detected_by: {class: 'h2 e0'}, realizes_to: '2\bar\kappa', note: 'no source we read names it; an element with $\tau x=2\bar\kappa$ and $2x=\nu^2\kappa$'}
       - {name: '\nu^2\kappa', source: {s: 20, w: 12}, order: 2, filtration: 6, detected_by: {class: 'h0 h2 e0'}, realizes_to: '4\bar\kappa'}
       - {name: '\bar\kappa', source: {s: 20, w: 11}, order: 8, basis: true, filtration: 4, detected_by: {class: 't g'}, realizes_to: '\bar\kappa'}
+  - id: c_motivic_elements_21_to_30
+    atlas: motivic_stable
+    title: Generators of the $\mathbb{C}$-motivic stable stems 21 to 30
+    base: {id: C}
+    localization: {kind: completion, at: 2, note: 'the 2-complete motivic stable homotopy ring over $\mathbb{C}$ (Isaksen, §1.7 (7))'}
+    status: proved
+    statement: >-
+      **Generators of the 2-completed groups, not of the integral ones.** The table `c_motivic_elements_to_20` continued to the stems $21\leq s\leq30$, with the same rule: each generator stands once, in the highest weight in which it exists, and in the lower weights stand its multiples by $\tau$, if it realizes to one of our generators of the classical stem. Four multiples
+      by $\tau$ are not seen on the last page of the Adams spectral sequence, where $\tau$ kills the class: $\tau\eta^2\bar\kappa$ is detected by $Pd_0$, $\tau\cdot4\{h_2g\}=4\nu\bar\kappa$ by $Ph_1d_0$, $\tau\{h_1h_3g\}=\kappa^2$ and $\tau\nu^2\{h_2g\}=\eta\kappa^2$. The element $\nu^2\{h_2g\}$ is the only one here that realizes to $0$ while $\tau$ does not kill it; $\tau^2$ does. Also $\tau\eta^2\mu_{25}=4\zeta_{27}$. All
+      other elements that realize to $0$ are killed by $\tau$.
+
+      The names $\{h_2g\}$ and $\{h_1h_3g\}$ are ours, after the classes. The orders, the realizations, the multiples by $\tau$ and the equations between elements are our conclusions, not read in a source, and nobody has refereed them. For $w\leq\frac12s+1$ realization is an isomorphism onto the 2-completed classical stem (Gheorghe–Isaksen, Theorem 4.5), so the classical
+      generators give those of $\pi_{s,w}$, and an element of such a degree is $0$ if it realizes to $0$; this gives $\tau\eta^3\rho_{23}=0$ and $\tau\eta^3\mu_{25}=0$, as $\eta^3=4\nu$ and the classical stems 26 and 28 have no element of order $4$. Also $\tau\eta^2\sigma\eta_4=0$, as the group in the degree $(25,14)$ is generated by $\eta^2\rho_{23}$, and $\eta$ kills the first ($\tau\eta^3\sigma\eta_4=4\nu\sigma\eta_4=0$) but not the second; and $\tau^2\nu^2\{h_2g\}=0$, as the group in the degree $(29,16)$ is $0$. In higher weights the classes come from the table
+      `c_motivic_stems_23_to_30_high_weights`. The multiples of $\rho_{23}$ and $\mu_{25}$ by powers of $\eta$ are never zero, so an element that a power of $\eta$ kills is none of them; this gives $2\{h_1h_3g\}=0$, and the equations $\tau\{h_1h_3g\}=\kappa^2$ and $\eta\{h_1h_3g\}=\nu^2\{h_2g\}$ exactly and not only up to higher filtration:
+      both sides are detected by the same class, and $\eta^2$ kills both, since $\eta\nu=0$ and $\eta^2\kappa=0$ (the group in the degree $(16,10)$ is $0$). So $\nu^3\bar\kappa=\nu^2\tau\{h_2g\}=\tau\eta\{h_1h_3g\}=\eta\kappa^2$.
+    citations:
+      - {ref: Isaksen2019StableStems, locator: 'Table 1 (v2, p. 95)', role: original, note: 'names, degrees and classes of κ̄, ρ₂₃, η₄, σ̄, θ₄ and of the families μ and ζ'}
+      - {ref: IsaksenWangXu2023, locator: '§8, Tables 1, 4, 6 and 7 (v3, pp. 97, 101, 110, 113)', note: 'the same names, and the differentials'}
+      - {ref: IsaksenWangXu2023, locator: '§8, Tables 14, 15, 18 and 21 (v3, pp. 123, 125, 127, 131)', note: 'the hidden extensions by τ, 2, η and ν'}
+      - {ref: Isaksen2019StableStems, locator: 'Tables 25, 27, 29 and 31 (v2, pp. 120–122); Lemma 4.2.16 (v2, p. 57)', role: confirmation, note: 'the same hidden extensions; ση₄ is detected by h₄c₀'}
+      - {ref: GheorgheIsaksen2016, locator: 'Theorem 4.5 (v1, p. 6)', note: 'multiplication by τ and realization are isomorphisms for w ≤ s/2 + 1, s > 0'}
+      - {ref: GheorgheIsaksen2016, locator: 'Theorem 4.8 (v1, p. 6)', note: 'above the line w = 3s/5 + 1 multiplication by η is an isomorphism'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the rows of the tables named and Theorems 4.5 and 4.8 read on the rendered pages. The rest is ours; tests/test_c_motivic_elements.py compares it, cell by cell, with the last page of the Adams spectral sequence, with the values of the atlas and with the classical generators. The numbered argument is in research/c-motivic-stems-23-to-30.md; a second Claude reading found the same rows'}
+    added: '2026-12-26'
+    ext: iwx-motivic-c-e2-2
+    elements:
+      - {name: '\eta^{21}', source: {s: 21, w: 21}, order: 2, basis: true, filtration: 21, realizes_to: '0'}
+      - {name: '\eta^{13}\varepsilon', source: {s: 21, w: 18}, order: 2, basis: true, filtration: 16, realizes_to: '0'}
+      - {name: '\eta^{12}\mu_9', source: {s: 21, w: 17}, order: 2, basis: true, filtration: 17, realizes_to: '0'}
+      - {name: '\eta^6\rho_{15}', source: {s: 21, w: 14}, order: 2, basis: true, filtration: 12, realizes_to: '0'}
+      - {name: '\eta^4\mu_{17}', source: {s: 21, w: 13}, order: 2, basis: true, filtration: 13, realizes_to: '0'}
+      - {name: '\sigma^3', source: {s: 21, w: 12}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h2^2 h4'}, realizes_to: '\sigma^3'}
+      - {name: '\eta\bar\kappa', source: {s: 21, w: 12}, order: 2, basis: true, filtration: 5, detected_by: {class: 't h1 g'}, realizes_to: '\eta\bar\kappa'}
+      - {name: '\eta^{22}', source: {s: 22, w: 22}, order: 2, basis: true, filtration: 22, realizes_to: '0'}
+      - {name: '\eta^{14}\varepsilon', source: {s: 22, w: 19}, order: 2, basis: true, filtration: 17, realizes_to: '0'}
+      - {name: '\eta^{13}\mu_9', source: {s: 22, w: 18}, order: 2, basis: true, filtration: 18, realizes_to: '0'}
+      - {name: '\eta^7\rho_{15}', source: {s: 22, w: 15}, order: 2, basis: true, filtration: 13, realizes_to: '0'}
+      - {name: '\eta^5\mu_{17}', source: {s: 22, w: 14}, order: 2, basis: true, filtration: 14, realizes_to: '0'}
+      - {name: '\nu\bar\sigma', source: {s: 22, w: 13}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h2 c1'}, realizes_to: '\nu\bar\sigma'}
+      - {name: '\eta^2\bar\kappa', aliases: ['\varepsilon\kappa'], source: {s: 22, w: 13}, order: 2, basis: true, filtration: 7, detected_by: {class: 'c0 d0'}, realizes_to: '\eta^2\bar\kappa', note: 'detected by $c_0d_0$, a class that $\tau$ kills; its multiple $\tau\eta^2\bar\kappa$ is not zero and is detected by $Pd_0$'}
+      - {name: '\eta^{23}', source: {s: 23, w: 23}, order: 2, basis: true, filtration: 23, realizes_to: '0'}
+      - {name: '\eta^{15}\varepsilon', source: {s: 23, w: 20}, order: 2, basis: true, filtration: 18, realizes_to: '0'}
+      - {name: '\eta^{14}\mu_9', source: {s: 23, w: 19}, order: 2, basis: true, filtration: 19, realizes_to: '0'}
+      - {name: '\eta^8\rho_{15}', source: {s: 23, w: 16}, order: 2, basis: true, filtration: 14, realizes_to: '0'}
+      - {name: '\eta^6\mu_{17}', source: {s: 23, w: 15}, order: 2, basis: true, filtration: 15, realizes_to: '0'}
+      - {name: '\{h_2g\}', source: {s: 23, w: 14}, order: 8, basis: true, filtration: 5, detected_by: {class: 'h2 g'}, realizes_to: '\nu\bar\kappa', note: 'the element $x$ with $\tau x=\nu\bar\kappa$; there is one, as $\tau$ is injective on this group'}
+      - {name: '4\{h_2g\}', aliases: ['\eta^3\bar\kappa'], source: {s: 23, w: 14}, order: 2, filtration: 8, realizes_to: '4\nu\bar\kappa', note: 'detected by $h_1c_0d_0$'}
+      - {name: '\nu\bar\kappa', source: {s: 23, w: 13}, order: 8, filtration: 5, realizes_to: '\nu\bar\kappa', note: 'the multiple $\tau\{h_2g\}$'}
+      - {name: '\sigma\eta_4', source: {s: 23, w: 13}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h4 c0'}, realizes_to: '\eta^*\sigma'}
+      - {name: '\rho_{23}', source: {s: 23, w: 12}, order: 16, basis: true, filtration: 9, detected_by: {class: 'h0^2 i'}, realizes_to: '\rho_{23}', note: 'Isaksen, Wang and Xu take an element detected by $h_0^2i+\tau Ph_1d_0$; up to higher filtration the two differ by $4\tau\nu\bar\kappa$'}
+      - {name: '\eta^{24}', source: {s: 24, w: 24}, order: 2, basis: true, filtration: 24, realizes_to: '0'}
+      - {name: '\eta^{16}\varepsilon', source: {s: 24, w: 21}, order: 2, basis: true, filtration: 19, realizes_to: '0'}
+      - {name: '\eta^{15}\mu_9', source: {s: 24, w: 20}, order: 2, basis: true, filtration: 20, realizes_to: '0'}
+      - {name: '\eta^9\rho_{15}', source: {s: 24, w: 17}, order: 2, basis: true, filtration: 15, realizes_to: '0'}
+      - {name: '\eta^7\mu_{17}', source: {s: 24, w: 16}, order: 2, basis: true, filtration: 16, realizes_to: '0'}
+      - {name: '\eta\sigma\eta_4', source: {s: 24, w: 14}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 h4 c0'}, realizes_to: '\eta\eta^*\sigma'}
+      - {name: '\eta\rho_{23}', source: {s: 24, w: 13}, order: 2, basis: true, filtration: 11, detected_by: {class: 'P^2 c0'}, realizes_to: '\eta\rho_{23}'}
+      - {name: '\eta^{25}', source: {s: 25, w: 25}, order: 2, basis: true, filtration: 25, realizes_to: '0'}
+      - {name: '\eta^{17}\varepsilon', source: {s: 25, w: 22}, order: 2, basis: true, filtration: 20, realizes_to: '0'}
+      - {name: '\eta^{16}\mu_9', source: {s: 25, w: 21}, order: 2, basis: true, filtration: 21, realizes_to: '0'}
+      - {name: '\eta^{10}\rho_{15}', source: {s: 25, w: 18}, order: 2, basis: true, filtration: 16, realizes_to: '0'}
+      - {name: '\eta^8\mu_{17}', source: {s: 25, w: 17}, order: 2, basis: true, filtration: 17, realizes_to: '0'}
+      - {name: '\eta^2\sigma\eta_4', aliases: ['\nu^2\bar\sigma'], source: {s: 25, w: 15}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h1^2 h4 c0'}, realizes_to: '0'}
+      - {name: '\eta^2\rho_{23}', source: {s: 25, w: 14}, order: 2, basis: true, filtration: 12, detected_by: {class: 'P^2 h1 c0'}, realizes_to: '\eta^2\rho_{23}'}
+      - {name: '\mu_{25}', source: {s: 25, w: 13}, order: 2, basis: true, filtration: 13, detected_by: {class: 'P^3 h1'}, realizes_to: '\mu_{25}'}
+      - {name: '\eta^{26}', source: {s: 26, w: 26}, order: 2, basis: true, filtration: 26, realizes_to: '0'}
+      - {name: '\eta^{18}\varepsilon', source: {s: 26, w: 23}, order: 2, basis: true, filtration: 21, realizes_to: '0'}
+      - {name: '\eta^{17}\mu_9', source: {s: 26, w: 22}, order: 2, basis: true, filtration: 22, realizes_to: '0'}
+      - {name: '\eta^{11}\rho_{15}', source: {s: 26, w: 19}, order: 2, basis: true, filtration: 17, realizes_to: '0'}
+      - {name: '\eta^9\mu_{17}', source: {s: 26, w: 18}, order: 2, basis: true, filtration: 18, realizes_to: '0'}
+      - {name: '\nu\{h_2g\}', source: {s: 26, w: 16}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h2^2 g'}, realizes_to: '\nu^2\bar\kappa'}
+      - {name: '\eta^3\rho_{23}', source: {s: 26, w: 15}, order: 2, basis: true, filtration: 13, realizes_to: '0'}
+      - {name: '\nu^2\bar\kappa', source: {s: 26, w: 15}, order: 2, filtration: 6, realizes_to: '\nu^2\bar\kappa', note: 'the multiple $\tau\nu\{h_2g\}$'}
+      - {name: '\eta\mu_{25}', source: {s: 26, w: 14}, order: 2, basis: true, filtration: 14, detected_by: {class: 'P^3 h1^2'}, realizes_to: '\eta\mu_{25}'}
+      - {name: '\eta^{27}', source: {s: 27, w: 27}, order: 2, basis: true, filtration: 27, realizes_to: '0'}
+      - {name: '\eta^{19}\varepsilon', source: {s: 27, w: 24}, order: 2, basis: true, filtration: 22, realizes_to: '0'}
+      - {name: '\eta^{18}\mu_9', source: {s: 27, w: 23}, order: 2, basis: true, filtration: 23, realizes_to: '0'}
+      - {name: '\eta^{12}\rho_{15}', source: {s: 27, w: 20}, order: 2, basis: true, filtration: 18, realizes_to: '0'}
+      - {name: '\eta^{10}\mu_{17}', source: {s: 27, w: 19}, order: 2, basis: true, filtration: 19, realizes_to: '0'}
+      - {name: '\eta^4\rho_{23}', source: {s: 27, w: 16}, order: 2, basis: true, filtration: 14, realizes_to: '0'}
+      - {name: '\eta^2\mu_{25}', source: {s: 27, w: 15}, order: 2, basis: true, filtration: 15, detected_by: {class: 'P^3 h1^3'}, realizes_to: '4\zeta_{27}'}
+      - {name: '\zeta_{27}', source: {s: 27, w: 14}, order: 8, basis: true, filtration: 13, detected_by: {class: 'P^3 h2'}, realizes_to: '\zeta_{27}'}
+      - {name: '\eta^{28}', source: {s: 28, w: 28}, order: 2, basis: true, filtration: 28, realizes_to: '0'}
+      - {name: '\eta^{20}\varepsilon', source: {s: 28, w: 25}, order: 2, basis: true, filtration: 23, realizes_to: '0'}
+      - {name: '\eta^{19}\mu_9', source: {s: 28, w: 24}, order: 2, basis: true, filtration: 24, realizes_to: '0'}
+      - {name: '\eta^{13}\rho_{15}', source: {s: 28, w: 21}, order: 2, basis: true, filtration: 19, realizes_to: '0'}
+      - {name: '\eta^{11}\mu_{17}', source: {s: 28, w: 20}, order: 2, basis: true, filtration: 20, realizes_to: '0'}
+      - {name: '\eta^5\rho_{23}', source: {s: 28, w: 17}, order: 2, basis: true, filtration: 15, realizes_to: '0'}
+      - {name: '\{h_1h_3g\}', source: {s: 28, w: 17}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h1 h3 g'}, realizes_to: '\kappa^2', note: 'the element $y$ detected by $h_1h_3g$ with $\eta^2y=0$; the other one, $y+\eta^5\rho_{23}$, has all multiples by powers of $\eta$ nonzero. Then $\tau y=\kappa^2$'}
+      - {name: '\eta^3\mu_{25}', source: {s: 28, w: 16}, order: 2, basis: true, filtration: 16, realizes_to: '0'}
+      - {name: '\kappa^2', source: {s: 28, w: 16}, order: 2, filtration: 8, detected_by: {class: 'd0^2'}, realizes_to: '\kappa^2', note: 'the multiple $\tau\{h_1h_3g\}$'}
+      - {name: '\eta^{29}', source: {s: 29, w: 29}, order: 2, basis: true, filtration: 29, realizes_to: '0'}
+      - {name: '\eta^{21}\varepsilon', source: {s: 29, w: 26}, order: 2, basis: true, filtration: 24, realizes_to: '0'}
+      - {name: '\eta^{20}\mu_9', source: {s: 29, w: 25}, order: 2, basis: true, filtration: 25, realizes_to: '0'}
+      - {name: '\eta^{14}\rho_{15}', source: {s: 29, w: 22}, order: 2, basis: true, filtration: 20, realizes_to: '0'}
+      - {name: '\eta^{12}\mu_{17}', source: {s: 29, w: 21}, order: 2, basis: true, filtration: 21, realizes_to: '0'}
+      - {name: '\eta^6\rho_{23}', source: {s: 29, w: 18}, order: 2, basis: true, filtration: 16, realizes_to: '0'}
+      - {name: '\nu^2\{h_2g\}', aliases: ['\eta\{h_1h_3g\}'], source: {s: 29, w: 18}, order: 2, basis: true, filtration: 7, detected_by: {class: 'h1^2 h3 g'}, realizes_to: '0', tau_torsion: 2, note: 'realizes to $0$, but $\tau\nu^2\{h_2g\}=\eta\kappa^2$ is not zero; $\tau^2$ kills it'}
+      - {name: '\eta^4\mu_{25}', source: {s: 29, w: 17}, order: 2, basis: true, filtration: 17, realizes_to: '0'}
+      - {name: '\eta\kappa^2', aliases: ['\nu^3\bar\kappa'], source: {s: 29, w: 17}, order: 2, filtration: 9, detected_by: {class: 'h1 d0^2'}, realizes_to: '0', note: 'the multiple $\tau\nu^2\{h_2g\}$'}
+      - {name: '\eta^{30}', source: {s: 30, w: 30}, order: 2, basis: true, filtration: 30, realizes_to: '0'}
+      - {name: '\eta^{22}\varepsilon', source: {s: 30, w: 27}, order: 2, basis: true, filtration: 25, realizes_to: '0'}
+      - {name: '\eta^{21}\mu_9', source: {s: 30, w: 26}, order: 2, basis: true, filtration: 26, realizes_to: '0'}
+      - {name: '\eta^{15}\rho_{15}', source: {s: 30, w: 23}, order: 2, basis: true, filtration: 21, realizes_to: '0'}
+      - {name: '\eta^{13}\mu_{17}', source: {s: 30, w: 22}, order: 2, basis: true, filtration: 22, realizes_to: '0'}
+      - {name: '\eta^7\rho_{23}', source: {s: 30, w: 19}, order: 2, basis: true, filtration: 17, realizes_to: '0'}
+      - {name: '\eta^5\mu_{25}', source: {s: 30, w: 18}, order: 2, basis: true, filtration: 18, realizes_to: '0'}
+      - {name: '\theta_4', source: {s: 30, w: 16}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h4^2'}, realizes_to: '\theta_4'}
 real_forms:
   - id: exceptional_real_forms
     title: The non-compact real forms of $G_2$, $F_4$, $E_6$, $E_7$ and $E_8$
@@ -44812,6 +44964,62 @@ relations:
     citations:
       - {ref: Isaksen2019StableStems, locator: 'Table 34 (v2, p. 124)', note: 'printed as ν³ + η²σ = ηε, after Toda'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: c_motivic_product_tau_times_h1h3g
+    atlas: motivic_stable
+    title: '$\tau\cdot \{h_1h_3g\}=\kappa^2$'
+    base: {id: C}
+    kind: product
+    of: ['\tau', '\{h_1h_3g\}']
+    equals: '\kappa^2'
+    status: proved
+    statement: 'In the 2-completed groups over $\mathbb{C}$. The sources give the classes: a hidden extension by $\tau$ from $h_1h_3g$ to $d_0^2$. The equation is ours: $\tau\{h_1h_3g\}-\kappa^2$ has higher filtration, so it is $0$ or $\eta^3\mu_{25}$; $\eta^2$ kills it, and $\eta^5\mu_{25}\neq0$. The numbered argument is in research/c-motivic-stems-23-to-30.md.'
+    citations:
+      - {ref: IsaksenWangXu2023, locator: '§8, Table 14 (v3, p. 123)', note: 'from h₁h₃g to d₀²'}
+      - {ref: Isaksen2019StableStems, locator: 'Table 25 (v2, p. 120)', role: confirmation}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the rows read on the rendered pages; the step from the classes to the elements is ours'}
+    added: '2026-12-26'
+  - id: c_motivic_product_eta_times_eta_2_bar_kappa
+    atlas: motivic_stable
+    title: '$\eta\cdot \eta^2\bar\kappa=4\{h_2g\}$'
+    base: {id: C}
+    kind: product
+    of: ['\eta', '\eta^2\bar\kappa']
+    equals: '4\{h_2g\}'
+    status: proved
+    statement: 'In the 2-completed groups over $\mathbb{C}$. The sources give the classes: a hidden extension by $2$ from $h_0h_2g$ to $h_1c_0d_0$, and one by $\eta$ from $\tau h_1g$ to $c_0d_0$. Both sides are detected by $h_1c_0d_0$, and no class of higher filtration is left in this degree. The numbered argument is in research/c-motivic-stems-23-to-30.md.'
+    citations:
+      - {ref: IsaksenWangXu2023, locator: '§8, Tables 15 and 18 (v3, pp. 125, 127)', note: 'from h₀h₂g to h₁c₀d₀ by 2, from τh₁g to c₀d₀ by η'}
+      - {ref: Isaksen2019StableStems, locator: 'Tables 27 and 29 (v2, p. 121)', role: confirmation}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the rows read on the rendered pages; that they give the equation is ours'}
+    added: '2026-12-26'
+  - id: c_motivic_product_nu_times_nu_bar_sigma
+    atlas: motivic_stable
+    title: '$\nu\cdot \nu\bar\sigma=\eta^2\sigma\eta_4$'
+    base: {id: C}
+    kind: product
+    of: ['\nu', '\nu\bar\sigma']
+    equals: '\eta^2\sigma\eta_4'
+    status: proved
+    statement: 'In the 2-completed groups over $\mathbb{C}$. Both sides are detected by $h_1^2h_4c_0$, and the group in this degree is $\mathbb{Z}/2$. Realization sends both to $0$. The numbered argument is in research/c-motivic-stems-23-to-30.md.'
+    citations:
+      - {ref: IsaksenWangXu2023, locator: '§8, Table 21 (v3, p. 131)', note: 'from h₂c₁ to h₁²h₄c₀'}
+      - {ref: Isaksen2019StableStems, locator: 'Table 31 (v2, p. 122)', role: confirmation}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the rows read on the rendered pages; exact because the group is ℤ/2'}
+    added: '2026-12-26'
+  - id: c_motivic_product_nu_times_nu_2_bar_kappa
+    atlas: motivic_stable
+    title: '$\nu\cdot \nu^2\bar\kappa=\eta\kappa^2$'
+    base: {id: C}
+    kind: product
+    of: ['\nu', '\nu^2\bar\kappa']
+    equals: '\eta\kappa^2'
+    status: proved
+    statement: 'In the 2-completed groups over $\mathbb{C}$. The sources give the classes: a hidden extension by $\nu$ from $\tau h_2^2g$ to $h_1d_0^2$. The equation is ours: with $\nu\bar\kappa=\tau\{h_2g\}$, $\nu^2\{h_2g\}=\eta\{h_1h_3g\}$ and $\tau\{h_1h_3g\}=\kappa^2$ it is $\nu^3\bar\kappa=\tau\nu^2\{h_2g\}=\tau\eta\{h_1h_3g\}=\eta\kappa^2$. The numbered argument is in research/c-motivic-stems-23-to-30.md.'
+    citations:
+      - {ref: IsaksenWangXu2023, locator: '§8, Table 21 (v3, p. 131)', note: 'from τh₂²g to h₁d₀²'}
+      - {ref: Isaksen2019StableStems, locator: 'Table 31 (v2, p. 122)', role: confirmation}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the rows read on the rendered pages; the step from the classes to the elements is ours'}
     added: '2026-12-26'
 entries:
   - id: gm_pi_0_0

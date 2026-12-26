@@ -1,5 +1,5 @@
-"""The generators of the C-motivic stable stems 0 to 20 (`c_motivic_elements_to_20`) against Ext over C with its Adams differentials, the
-values of the atlas and the classical generators (SPEC §13.39)."""
+"""The generators of the C-motivic stable stems 0 to 30 (`c_motivic_elements_to_20`, `c_motivic_elements_21_to_30`) against the last page of the
+Adams spectral sequence over C, the values of the atlas and the classical generators (SPEC §13.39)."""
 
 from __future__ import annotations
 
@@ -9,21 +9,21 @@ from math import prod
 from pathlib import Path
 from typing import Any
 
+import ext_motivic_c_adams as C
 import pytest
 from atlas.checks_elements import combination
 from atlas.loader import load_plain
 
 ROOT = Path(__file__).resolve().parent.parent
-LAST = 20
-# Isaksen, Stable stems, Tables 8 and 20: source and target as (stem, filtration, weight); with their multiples by h_0 and h_1
-DIFFERENTIALS = {
-    (15, 1, 8): (14, 3, 8),  # h4 -> h0 h3^2
-    (15, 2, 8): (14, 5, 8),  # h0 h4 -> h0 d0
-    (15, 3, 8): (14, 6, 8),  # h0^2 h4 -> h0^2 d0
-    (18, 4, 10): (17, 6, 10),  # f0 -> h0^2 e0
-} | {
-    (17 + k, 4 + k, 10 + k): (16 + k, 6 + k, 10 + k)  # h1^k (e0 -> h1^2 d0)
-    for k in range(5)
+LAST = 30
+TABLES = ("c_motivic_elements_to_20", "c_motivic_elements_21_to_30")
+# the place of a class -> the stem and the filtration of the class that detects tau times its element
+HIDDEN_BY_TAU = {
+    (s, f, w): (target[0], target[1])
+    for by, s, f, w, _, _, _, target in json.loads(C.FILE.read_text())[
+        "hidden_extensions"
+    ]
+    if by == "tau"
 }
 Rows = list[dict[str, Any]]
 Cells = dict[tuple[int, int], Rows]
@@ -37,11 +37,12 @@ def data() -> dict[str, Any]:
 
 @pytest.fixture(scope="module")
 def rows(data: dict[str, Any]) -> Rows:
-    out: Rows = next(
-        t["elements"]
+    out: Rows = [
+        e
         for t in data["element_tables"]
-        if t["id"] == "c_motivic_elements_to_20"
-    )
+        if t["id"] in TABLES
+        for e in t["elements"]
+    ]
     return out
 
 
@@ -50,7 +51,7 @@ def classical(data: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return {
         n: e
         for t in data["element_tables"]
-        if t["id"] == "stable_elements_to_20"
+        if t["atlas"] == "classical_stable"
         for e in t["elements"]
         for n in (e["name"], *e.get("aliases", []))
     }
@@ -58,7 +59,8 @@ def classical(data: dict[str, Any]) -> dict[str, dict[str, Any]]:
 
 @pytest.fixture(scope="module")
 def bases(rows: Rows, classical: dict[str, dict[str, Any]]) -> Cells:
-    """The basis of each cell with weight >= -6: its own rows, and the multiples by tau of those above."""
+    """The basis of each cell with weight >= -6: its own rows, and the multiples by tau of those above. A multiple of an element that realizes to
+    0 has the realization 0 too."""
     out = defaultdict(list)
     for e in rows:
         if e.get("basis"):
@@ -67,27 +69,26 @@ def bases(rows: Rows, classical: dict[str, dict[str, Any]]) -> Cells:
             if classical.get(e["realizes_to"], {}).get("basis"):
                 for v in range(-6, w):
                     out[s, v].append(e)
+            for v in range(w - e.get("tau_torsion", 1) + 1, w):
+                out[s, v].append(e)
     return out
 
 
-def survivors() -> list[tuple[int, int, int, int | None]]:
-    """The classes left: stem, filtration, weight, and the power of tau that kills the class."""
-    d = json.loads((ROOT / "data" / "ext" / "motivic-c-2.json").read_text())
-    at = {tuple(r[:3]): r[3] for r in d["rows"] if r[0] <= LAST + 1}
-    assert len(at) == sum(r[0] <= LAST + 1 for r in d["rows"])
-    for x, y in DIFFERENTIALS.items():
-        assert at[x] == at[y], x
-    gone = {*DIFFERENTIALS, *DIFFERENTIALS.values()}
-    return [(*x, k) for x, k in at.items() if x not in gone and x[0] <= LAST]
+@pytest.fixture(scope="module")
+def survivors() -> list[tuple[C.Class, int, int | None]]:
+    """The classes left on the last page, with their highest and lowest weight (None: all below)."""
+    t = C.Table()
+    last = C.pages(t)[0][-1]
+    return [x for s in range(1, LAST + 1) for x in C.weights(t, last, s)]
 
 
-def test_orders_are_the_classes_left(bases: Cells) -> None:
+def test_orders_are_the_classes_left(
+    bases: Cells, survivors: list[tuple[C.Class, int, int | None]]
+) -> None:
     left: dict[tuple[int, int], int] = defaultdict(int)
-    for s, _, w, kill in survivors():
-        for v in (
-            range(-6, w + 1) if kill is None else range(w - kill + 1, w + 1)
-        ):
-            left[s, v] += s > 0
+    for x, high, low in survivors:
+        for v in range(-6 if low is None else low, high + 1):
+            left[x[0], v] += 1
     for s in range(1, LAST + 1):
         for w in range(-6, LAST + 3):
             assert prod(e["order"] for e in bases[s, w]) == 2 ** left[s, w], (
@@ -96,17 +97,51 @@ def test_orders_are_the_classes_left(bases: Cells) -> None:
             )
 
 
-def test_every_class_left_is_named_or_a_multiple(rows: Rows) -> None:
-    """A basis element of order 2^n stands on a class; the filtration and the tau-torsion of that class are the element's."""
-    classes = {x[:3]: x[3] for x in survivors()}
+def test_the_orders_are_those_of_the_groups(bases: Cells) -> None:
+    """Not only their product: with the extensions by 2 the last page gives the cyclic summands."""
+    groups = dict(json.loads(C.FILE.read_text())["rows"])
+    for s in range(1, LAST + 1):
+        for w in range(-6, s + 1):
+            want: list[int] = next(
+                (
+                    g
+                    for high, low, g in groups[s]
+                    if w <= high and (low is None or w >= low)
+                ),
+                [],
+            )
+            mine = sorted((e["order"] for e in bases[s, w]), reverse=True)
+            assert mine == [2**n for n in want], (s, w)
+
+
+def test_every_class_left_is_named_or_a_multiple(
+    rows: Rows, survivors: list[tuple[C.Class, int, int | None]]
+) -> None:
+    """A basis element stands on a class of its filtration that is left in its weight and in no higher one. The class is left in all lower weights
+    if the element has all its multiples by tau there, and only in this one if tau kills the element; the exceptions are the hidden extensions
+    by tau, where the multiple is detected by a class of higher filtration."""
+    classes = {(x[0], x[1], high): low for x, high, low in survivors}
+    hidden = HIDDEN_BY_TAU
+    seen = set()
     for e in rows:
         s, w = e["source"]["s"], e["source"]["w"]
         if not e.get("basis") or s == 0:
             continue
-        assert (s, e["filtration"], w) in classes, e["name"]
-        kill = classes[s, e["filtration"], w]
-        # otherwise tau would have a hidden extension here
-        assert (e["realizes_to"] == "0") == (kill == 1), e["name"]
+        at = (s, e["filtration"], w)
+        assert at in classes, e["name"]
+        if at in hidden:
+            seen.add(at)
+            assert classes[at] == w
+            assert (*hidden[at], w - 1) in classes, e["name"]
+            # tau^k x is left as long as the class it goes to
+            forever = classes[(*hidden[at], w - 1)] is None
+            assert forever == (e["realizes_to"] != "0"), e["name"]
+            assert ("tau_torsion" in e) == (not forever), e["name"]
+        else:
+            assert (e["realizes_to"] == "0") == (classes[at] == w), e["name"]
+            assert "tau_torsion" not in e
+    # h_1 c_0 d_0 in the degree (23, 8, 14) is no generator, but 4{h_2 g}
+    assert hidden.keys() - seen == {(23, 8, 14)}
 
 
 def test_inverting_tau_gives_the_classical_generators(
@@ -126,7 +161,10 @@ def test_inverting_tau_gives_the_classical_generators(
             assert {c["name"] for c in mine} == want, (s, w)
             for e, c in zip(bases[s, w], mine, strict=True):
                 assert e["order"] == c["order"], e["name"]
-                assert e.get("filtration") == c.get("filtration"), e["name"]
+                # a hidden extension by tau raises the filtration
+                at = (s, e.get("filtration"), e["source"]["w"])
+                f = HIDDEN_BY_TAU.get(at, at)[1]
+                assert f == c.get("filtration"), e["name"]
 
 
 def test_realization_is_a_homomorphism(
@@ -175,7 +213,7 @@ def test_the_validator_sees_a_wrong_order_below_a_generator(
     d = {**data}
     d["element_tables"] = [
         t
-        if t["id"] != "c_motivic_elements_to_20"
+        if t["id"] not in TABLES
         else {
             **t,
             "elements": [e for e in t["elements"] if e["name"] != "\\kappa"],
@@ -212,3 +250,68 @@ def test_a_wrong_realization_is_found(data: dict[str, Any]) -> None:
     assert codes(first) == codes("0") == []
     assert codes("\\eta") == ["E101"]
     assert codes("\\nowhere") == ["E100"]
+
+
+def test_the_multiples_of_an_element_that_realizes_to_0(
+    data: dict[str, Any],
+) -> None:
+    """tau nu^2 {h_2 g} = eta kappa^2 is not 0 (`tau_torsion`): without it E098 misses a generator, and with a realization E101 speaks."""
+    from atlas.checks_elements import _bases_against_values, _tau_multiples
+    from atlas.model import Atlas
+
+    table = next(t for t in data["element_tables"] if t["id"] == TABLES[1])
+    row = next(e for e in table["elements"] if "tau_torsion" in e)
+    A = Atlas(data)
+    assert _tau_multiples(A, data, table, row) == [{"s": 29, "w": 17}]
+    less = {k: v for k, v in row.items() if k != "tau_torsion"}
+    d = {
+        **data,
+        "element_tables": [
+            {**table, "elements": [less]},
+            *(
+                t
+                for t in data["element_tables"]
+                if t["atlas"] == "classical_stable"
+            ),
+        ],
+    }
+    assert _tau_multiples(A, d, table, less) == []
+    rest = [
+        {
+            **table,
+            "elements": [
+                less if e is row else e
+                for e in table["elements"]
+                if e["source"]["s"] == 29
+            ],
+        }
+    ]
+    found = list(_bases_against_values(A, {**d, "element_tables": rest}))
+    assert [f.code for f in found] == ["E098"]
+    assert "17" in found[0].message
+
+
+def test_a_wrong_tau_torsion_is_found(data: dict[str, Any]) -> None:
+    from atlas.checks_elements import _realized_in, _tau_torsion
+    from atlas.model import Atlas
+
+    table = next(t for t in data["element_tables"] if t["id"] == TABLES[1])
+    row = next(e for e in table["elements"] if "tau_torsion" in e)
+    A = Atlas(data)
+    to = _realized_in(A, "motivic_stable")
+    assert to == "classical_stable"
+    assert _realized_in(A, "classical_stable") == ""
+
+    def messages(to: str, **kw: Any) -> list[str]:
+        found = list(_tau_torsion(to, {**row, **kw}, ()))
+        assert all(f.code == "E101" for f in found)
+        return [f.message for f in found]
+
+    assert messages(to) == []
+    assert len(messages(to, basis=False)) == 1
+    assert "no basis" in messages(to, basis=False)[0]
+    assert "no realization" in messages("")[0]
+    assert "realizes to 0" in messages(to, realizes_to="\\kappa")[0]
+    # in stem 29 realization is injective in the weights up to 15: the multiple in weight 16 may be one that is not 0
+    assert messages(to, tau_torsion=3) == []
+    assert "weight 15" in messages(to, tau_torsion=4)[0]
