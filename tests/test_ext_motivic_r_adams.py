@@ -47,6 +47,56 @@ def atlas_groups(names: tuple[str, ...]) -> dict[tuple[int, int], list[int]]:
     return out
 
 
+# stem, filtration, weight; P is the operator
+GENERATOR = {
+    "rho": (-1, 0, -1),
+    "t": (0, 0, -1),
+    "P": (8, 4, 4),
+    "h0": (0, 1, 0),
+    "h1": (1, 1, 1),
+    "h2": (3, 1, 2),
+    "h3": (7, 1, 4),
+    "h4": (15, 1, 8),
+    "c0": (8, 3, 5),
+    "c1": (19, 3, 11),
+    "d0": (14, 4, 8),
+    "e0": (17, 4, 10),
+    "f0": (18, 4, 10),
+    "g": (20, 4, 12),
+    "i": (23, 7, 12),
+    "j": (26, 7, 14),
+    "k": (29, 7, 16),
+}
+
+
+def degrees_of(text: str) -> set[tuple[int, ...]]:
+    """The degrees of the monomials of a name such as `rho^4 (f0 or t h1^3 h4) + t e0`."""
+    out = set()
+    for front, inner, plain in re.findall(
+        r"([^()+]*)\(([^()]*)\)|([^()+]+)", text.replace(" + ", "+")
+    ):
+        for monomial in inner.split(" or ") if inner else [plain]:
+            total = [0, 0, 0]
+            for factor in (front + " " + monomial).split():
+                name, _, power = factor.partition("^")
+                for i, x in enumerate(GENERATOR[name]):
+                    total[i] += x * int(power or 1)
+            out.add(tuple(total))
+    return out
+
+
+def test_the_differentials_have_the_right_degrees() -> None:
+    """The class lies in its place, the value one stem back and r filtrations up, in the same weight."""
+    column = {c: i for i, c in enumerate(DOC["differential_columns"])}
+    for row in DOC["differentials"]:
+        r, c, s, f = (
+            row[column[x]] for x in ("page", "coweight", "stem", "filtration")
+        )
+        assert degrees_of(row[column["class"]]) == {(s, f, s - c)}, row
+        assert degrees_of(row[column["value"]]) == {(s - 1, f + r, s - c)}, row
+    assert {r[0] for r in DOC["differentials"]} == {2, 3}
+
+
 BLIND = ("r_stems_by_realization", "r_stems_12_13_by_realization")
 
 

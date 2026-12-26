@@ -29,6 +29,10 @@ export const REAL = load("motivic-r-belmont-isaksen");
 export const REAL_COMPUTED = load("motivic-r-2");
 /** The generators of Ext over ℝ with names and products, by the same program. */
 export const REAL_CLASSES = load("motivic-r-generators-2");
+/** The Adams differentials over ℝ, the last page and what it says about the groups (scripts/tables/ext_motivic_r_adams.py). */
+export const REAL_ADAMS = load("motivic-r-adams-2");
+/** The printed differentials and hidden extensions over ℂ to stem 22, and what follows (scripts/tables/ext_motivic_c_adams.py). */
+export const C_ADAMS = load("motivic-c-adams-2");
 /** The files under /data/ext/, by the page they belong to. */
 export const EXT_FILES = { "/ext/classical/": "names-c-2.json", "/ext/motivic-c/": "names-c-2.json", "/ext/large/": "large-2.json", "/ext/motivic-r/": "motivic-r-belmont-isaksen.json", "/ext/motivic-r/classes/": "motivic-r-generators-2.json", ...Object.fromEntries(ODD.map((t) => [t.path, `adams-novikov-${t.prime}.json`])), ...Object.fromEntries(
     [["", "2"], ["2/", "cofibre-2"], ["eta/", "cofibre-eta"], ["nu/", "cofibre-nu"]].flatMap(([p, f]) =>
@@ -104,6 +108,16 @@ export function largeClassical() {
     delete c.r;
   }
   return cs;
+}
+/** What becomes of a class over ℂ on the way to E∞, by `key`: { d: [r, class it goes to] } or { hit: [r, class it comes from] }. */
+export const FATE = new Map();
+{
+  const at = new Map(overC.map((c) => [c.key, c]));
+  for (const [x, r, y] of C_ADAMS.moved) {
+    const [a, b] = [at.get(x.join()), at.get(y.join())];
+    FATE.set(a.key, { d: [r, b] });
+    FATE.set(b.key, { hit: [r, a] });
+  }
 }
 export const inStem = (table, k) => table.classes.filter((c) => c.stem === k);
 

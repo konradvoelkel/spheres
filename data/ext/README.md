@@ -1,6 +1,6 @@
 # The tables of Ext and of the stems: where each comes from
 
-37 files: computed by the atlas, cut from published data, or copied from papers. **None is edited by hand.** The programs' docstrings say what a table means; the fields at the top of each JSON file name its program, its range and its sources. Most files have a test in `tests/`.
+38 files: computed by the atlas, cut from published data, or copied from papers. **None is edited by hand.** The programs' docstrings say what a table means; the fields at the top of each JSON file name its program, its range and its sources. Most files have a test in `tests/`.
 How the tables are used: `SPEC.md` §13.38 and after.
 
 The site does not need any of the programs below: it reads these files. They matter only if a table is to be extended or checked.
@@ -14,6 +14,7 @@ The site does not need any of the programs below: it reads these files. They mat
 | `classical-2`, `classical-A1-2`, `classical-A2-2`, `motivic-c-2`, `motivic-c-A1-2`, `motivic-c-A2-2` | `ext_motivic.py` | about a minute for `--check` |
 | `motivic-r-2`, `motivic-r-generators-2` | `ext_motivic_r.py` | half a minute for `--check` |
 | `motivic-r-adams-2` | `ext_motivic_r_adams.py --write`, with the products of `ext_motivic_r_products.py` and the rules of `ext_motivic_r_groups.py`; the printed values it uses are in the first script | two to four minutes |
+| `motivic-c-adams-2` | `ext_motivic_c_adams.py --write`; the printed values it uses are in the script | a second |
 | `low-stems-2` | `low_stems.py` (without `--write`; it writes by default) | reads `motivic-c-large.csv.gz`, `mod-tau-2`, `names-c-2` |
 
 The tests compute only a small range anew. `EXT_FULL=1 uv run pytest tests/test_ext_motivic.py tests/test_ext_subalgebras.py` computes the whole range of the first line (about 70 seconds more).
@@ -87,6 +88,9 @@ The pages that show them, and the rules for what a page may say: `SPEC.md`, in t
   differential goes from one class to one class, each class a sum of images $x$ and lifts $\bar x$ of classes over ℂ, the $h_1$-towers after their first class left out. `/ext/mod-tau/2/`, `/eta/` and `/nu/` do the same for the cofibres of 2, η and ν modulo τ
   (`mod-tau-cofibre-*.json`), whose classes are named by the classes of the cofibre of τ on the two cells, $x[0]$ and $x[n]$. Each has two pages, stems 0 to 60 and 61 to 95 (`higher/`): the published names end at 95. Where only $d_r=0$ for $r\le14$ is proved, the file
   (`zero_through`) and the page say so: one class in stem 95 modulo 2, and one in stem 96 of the cofibre of τ.
+- **The Adams spectral sequence over ℂ to stem 22**, `/ext/motivic-c/#differentials`: `scripts/tables/ext_motivic_c_adams.py` holds the printed $d_2$, $d_3$ and hidden extensions by τ, 2, η and ν of Isaksen–Wang–Xu (arXiv 2001.04511v3, §8) and of Isaksen, *Stable stems*, each with its
+  locator, matches the names with our classes by stem, filtration and weight, continues the differentials by the products with τ, $h_0,h_1,h_2$, and writes the last page and the groups (`data/ext/motivic-c-adams-2.json`). Only $f_0$ has a second class in its place, with the same $d_2$.
+  `tests/test_ext_motivic_c_adams.py` checks the degrees and compares the groups with every group over ℂ that the atlas has in stems 1 to 22; the build does the same with the cells it shows.
 - **Names.** `scripts/tables/ext_names.py` matches the classes with the published chart data of Isaksen–Wang–Xu: all identifications that respect degree, torsion and the products with $h_0,h_1,h_2$. A class gets a name (or a sum of names) if all of them agree on it, up to
   multiples of τ and classes killed by a smaller power of τ (`data/ext/names-c-2.json`); else a product that is exactly that class; else none, and its place stands for it.
 
@@ -120,6 +124,7 @@ The pages that show them, and the rules for what a page may say: `SPEC.md`, in t
   (Dugger–Isaksen, Theorem 4.1).
 - **Products, differentials, groups.** `scripts/tables/ext_motivic_r_products.py` computes all products in Ext over ℝ by chain maps of the resolution, exactly; only the choice of the class behind a printed name stays free. `scripts/tables/ext_motivic_r_adams.py` (two to four minutes;
   `data/ext/motivic-r-adams-2.json`) finds the maps that satisfy the Leibniz rule, a space of dimension 10 for $d_2$ and 7 for $d_3$; the printed values single out one of each, and all rows of Tables 12 and 13 agree with it. $E_4=E_\infty$ gives the orders.
+  The file has the differentials on the generators in stems 0 to 30 (`differentials`) and, for each group, the classes of the last page.
 - **From the last page to the groups over ℝ**: `scripts/tables/ext_motivic_r_groups.py`, an argument of ours that nobody has refereed; its docstring has the rules with their proofs. It reads Tables 14 to 16 as complete, chooses no lifts, and bounds the subgroups $2^nM$ and $M[2^n]$ of each group $M$.
   The file lists the groups that stay possible; a group is entered if it is the only one (`r_stems_adams_8_11`, 46 cells). Three arguments apply to single cells of degree 11, one of them with $C_2$-equivariant K-theory. Blind test: of the 95 known groups in Milnor–Witt degrees 4 to 11 none is excluded, and 92 are
   the only possibility.

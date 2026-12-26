@@ -32,6 +32,7 @@ import ext_motivic_r_products as P
 ROOT = Path(__file__).resolve().parents[2]
 FILE = ROOT / "data" / "ext" / "motivic-r-adams-2.json"
 TOTAL, LAST, COWEIGHT = 39, 16, 12
+NAMED = 30  # the last stem of motivic-r-generators-2.json, which has the names
 
 Degree = tuple[int, int, int]  # coweight, stem, filtration
 Vector = int
@@ -648,12 +649,35 @@ class Groups:
         return self.page.coordinates(y, t)
 
 
+def differentials(adams: Adams, third: Page) -> list[list[Any]]:
+    """The values of d_2 and d_3 that are not 0, on the generators of E_2 and E_3 over F2[rho] in the stems to `NAMED`."""
+    of_2 = [(z[:3], adams.one(z)[0]) for z in sorted(adams.algebra.classes)]
+    of_3 = [(d, v) for d, some in adams.module(third).items() for v in some]
+    out: list[list[Any]] = []
+    for r, some, map_ in (
+        (2, of_2, adams.differential_2),
+        (3, sorted(of_3), adams.differential_3),
+    ):
+        for d, v in some:
+            if d[1] > NAMED or not (value := map_(v, d)):
+                continue
+            t = (d[0] - 1, d[1] - 1, d[2] + r)
+            basis = [adams.basis(d)[i] for i in R.bits(v)]
+            # the number of the generator in motivic-r-generators-2.json, if it is one
+            number = (
+                basis[0][1] if len(basis) == 1 and not basis[0][2] else None
+            )
+            out.append([r, *d, number, adams.show(v, d), adams.show(value, t)])
+    return out
+
+
 def table() -> dict[str, Any]:
     import ext_motivic_r_groups as G  # it imports this file
 
     algebra = P.Algebra(P.Resolution(), COWEIGHT, LAST, TOTAL)
     adams = Adams(algebra)
-    page = adams.third(adams.second())
+    third = adams.second()
+    page = adams.third(third)
     groups = Groups(adams, page)
     bounds = G.Bounds(groups, G.multipliers(adams, page))
     rows = []
@@ -694,8 +718,31 @@ def table() -> dict[str, Any]:
             "classes",
         ],
         "groups": "rank_of_rho: of rho on the page, to the stem below, without Table 14; a group is the list of the exponents of its cyclic summands, [3, 1] for Z/8 + Z/2; `possible` has every group that the rules of scripts/tables/ext_motivic_r_groups.py leave, one: the group is forced",
+        "differential_columns": [
+            "page",
+            "coweight",
+            "stem",
+            "filtration",
+            "number",
+            "class",
+            "value",
+        ],
+        "differentials_note": f"every d_2 and d_3 that is not 0 on a generator over F2[rho] of E_2 or E_3, in the stems to {NAMED}, stem + filtration to {TOTAL}, filtration to {LAST}, coweight to {COWEIGHT}; d(rho x) = rho d(x); number: that of the generator in motivic-r-generators-2.json, null for a class of E_3 that is a sum or a multiple; a value of d_3 is right up to the targets of d_2",
+        "differentials": differentials(adams, third),
         "rows": rows,
     }
+
+
+def dump(doc: dict[str, Any]) -> str:
+    """As `R.dump`, with one line per differential too."""
+    lines = ",\n".join(
+        "  " + json.dumps(r, separators=(",", ":"), ensure_ascii=False)
+        for r in doc["differentials"]
+    )
+    text = R.dump(doc | {"differentials": []})
+    return text.replace(
+        '"differentials": []', '"differentials": [\n' + lines + "\n ]"
+    )
 
 
 def main() -> int:
@@ -704,7 +751,7 @@ def main() -> int:
     some.add_argument("--write", action="store_true")
     some.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    text = R.dump(table())
+    text = dump(table())
     if args.write:
         FILE.write_text(text)
     elif FILE.read_text() != text:
