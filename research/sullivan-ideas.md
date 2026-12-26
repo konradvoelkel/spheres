@@ -20,7 +20,7 @@ No new value for a homotopy group of a sphere. The gain is on the edges of the t
 | 2 | **Smooth, piecewise linear, topological**: the groups $\pi_i(G/O)$, $\pi_i(G/PL)$, $\Theta_i$ side by side | a table in `exotic-spheres`, computed from our stems, and a test | theorem; the comparison ours | a program for the table as far as our stems go | medium |
 | 3 | **The primes of the exotic spheres**: 7, 23, 31, 37, 47, … | a paragraph in `exotic-spheres` | stated; the meaning ours, tested to 107 | write out the short argument | very small |
 | 4 | **Odd spheres that are loop spaces at a prime** | a section with a table in `odd-primes` | theorem | none | small |
-| 5 | **What a map of degree $d$ does to homotopy groups** | a section in `from-unstable-to-stable`, a table for small spheres, a test | example stated; the calculation ours | a table from Toda's formulas | small |
+| 5 | **What a map of degree $d$ does to homotopy groups** | a section in `from-unstable-to-stable`, a table for small spheres, a test | example stated; the formula by Toda 1952 | a table from Toda's formulas | small |
 | 6 | **One prime at a time**: the arithmetic square with worked examples | an essay, together with idea 6 of the Adams note | theorem | choose the examples | medium |
 | 7 | **The Sullivan conjecture and real points** | a paragraph in `segals-conjecture` and `c2-and-real-motivic` | theorem (Miller, Carlsson, Lannes) | wait for the reading of Haynes Miller | small |
 | 8 | **Free loop spaces of spheres, rationally**, and closed geodesics | an open problem and a small table | theorem | decide whether it belongs to the atlas | small |
@@ -87,11 +87,11 @@ MIT, p. 103 (read): for odd $p$ the $p$-completed sphere $S^{n-1}$ is a loop spa
 
 (The table is the corollary written out; $S^3$ is a group.) It stands well beside `hopf-fibrations`: at 2 the list of good spheres ends at once, at odd primes it never ends.
 
-### 2.5 A map of degree d (example stated; the calculation ours)
+### 2.5 A map of degree d (example stated; the formula by Toda 1952)
 
 MIT, p. 34 (read): a map of degree $d$ on $S^2$ multiplies $\pi_3(S^2)=\mathbb{Z}$ by $d^2$; a map of degree 2 on $S^4$ acts on $\pi_8(S^4)=(\mathbb{Z}/2)^2$ by the matrix with rows $(0,1)$, $(0,0)$, found by David Frank; and a map of degree $d$ is nilpotent on the $d$-torsion of every $\pi_j(S^i)$.
 
-**The calculation (ours, up to signs, with Toda's formulas):** $(2\iota_4)\circ\nu_4=4\nu_4-E\nu'$. Compose with $\eta_7$: $\nu_4\eta_7$ goes to $E\nu'\eta_7$, and $E\nu'\eta_7$ goes to 0. So doubling the sphere does not double its homotopy groups, and only in the stable range does the difference go away. The atlas shows the groups but says nothing on this. A table of the maps of degree 2 for small spheres can be made from Toda's Hopf invariants, and Frank's example tests it.
+**The calculation (Toda 1952, *Some relations in homotopy groups of spheres*, Corollary (4.4); found again by us):** $(2\iota_4)\circ\nu_4=4\nu_4-E\nu'$. Compose with $\eta_7$: $\nu_4\eta_7$ goes to $E\nu'\eta_7$, and $E\nu'\eta_7$ goes to 0. So doubling the sphere does not double its homotopy groups, and only in the stable range does the difference go away. The atlas shows the groups but says nothing on this. A table of the maps of degree 2 for small spheres can be made from Toda's Hopf invariants, and Frank's example tests it.
 
 ### 2.6 One prime at a time (theorem)
 

@@ -63,13 +63,13 @@ A map $S^n\to S^n$ of degree $d$ acts on every group $\pi_i(S^n)$. In the stable
 
 - **On $S^3$ and $S^7$**, and at odd primes on every odd sphere, it still multiplies by $d$, because these spheres have a multiplication and the $d$-th power has degree $d$.
 - **On $S^2$** it multiplies $\pi_i(S^2)$, $i\ge3$, by $d^2$. For $\eta_2$ this is Hopf's theorem, and every element is $\eta_2\circ\beta$ with $\beta\in\pi_i(S^3)$.
-- **On $S^4$** the action mixes two summands. An element of $\pi_i(S^4)$ is $\nu_4\circ E\gamma+E\beta$ with $\gamma\in\pi_{i-1}(S^6)$ and $\beta\in\pi_{i-1}(S^3)$, as long as $i\le12$ [@Toda1962, (5.6), p. 42]. At the prime 2 (our calculation)
+- **On $S^4$** the action mixes two summands. An element of $\pi_i(S^4)$ is $\nu_4\circ E\gamma+E\beta$ with $\gamma\in\pi_{i-1}(S^6)$ and $\beta\in\pi_{i-1}(S^3)$, as long as $i\le12$ [@Toda1962, (5.6), p. 42]. The first formula is Toda's, for $\nu_4$ itself [@Toda1952Relations, Corollary (4.4), p. 77]; the rest follows by composing. At the prime 2
 
 $$
 \nu_4\circ E\gamma\;\mapsto\;d^2\,\nu_4\circ E\gamma-\tbinom d2\,E(\nu'\circ\gamma),\qquad E\beta\;\mapsto\;d\,E\beta .
 $$
 
-To see this, write the image of $\nu_4$ as $x\nu_4+yE\nu'$. The Hopf invariant is multiplied by $d^2$, so $x=d^2$. After one more suspension the map is multiplication by $d$, and $E^2\nu'=2\nu_5$ [@Toda1962, (5.5), p. 42]. So $d^2+2y\equiv d$ modulo 8, which gives $y=-\binom d2$ modulo 4, the order of $\nu'$.
+Here is a short way to see it (Toda's proof uses the quaternions). Write the image of $\nu_4$ as $x\nu_4+yE\nu'$. The Hopf invariant is multiplied by $d^2$, so $x=d^2$. After one more suspension the map is multiplication by $d$, and $E^2\nu'=2\nu_5$ [@Toda1962, (5.5), p. 42]. So $d^2+2y\equiv d$ modulo 8, which gives $y=-\binom d2$ modulo 4, the order of $\nu'$.
 
 For $d=2$, at the prime 2:
 

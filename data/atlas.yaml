@@ -6615,6 +6615,17 @@ references:
     read: >-
       Read in the numdam scan: the introduction with Satz I–III and their consequences (pp. 299–302), and the
       date of receipt (p. 314); the rest not read here.
+  - id: Toda1952Relations
+    type: article
+    authors: [Hirosi Toda]
+    title: Some relations in homotopy groups of spheres
+    year: 1952
+    venue: Journal of the Institute of Polytechnics, Osaka City University, Series A
+    volume: '2'
+    pages: 71–80
+    url: https://ocu-omu.repo.nii.ac.jp/record/2007923/files/DB-M-002-02-01.pdf
+    read: >-
+      Read: pp. 76–78.
   - id: Toda1960
     type: article
     authors: [Hirosi Toda]
