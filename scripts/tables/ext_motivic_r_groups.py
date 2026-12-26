@@ -1,8 +1,8 @@
 """What the last page of the Adams spectral sequence over R at the prime 2 (`ext_motivic_r_adams.py`) says about the groups. The argument is ours and
-unrefereed; a second instance of Claude has read it on 2026-12-26 with the task to refute it, found no wrong step and closed gaps in the text. It uses Belmont and Isaksen (arXiv 2001.03606v1): Tables 14 to 16, read as the complete lists of the hidden extensions by rho, h and eta
-to coweight 11, Remark 2.2, Corollary 3.5, and single rows of Tables 10 and 11. The tables leave out a multiple by rho of a row; `Bounds.hidden` adds it.
-Theorem 9.8 there says that Table 16 lists "some" extensions by eta. It is read as complete because the paper says so of its analysis (pp. 2 and 22) and
-its proof treats the absences; without that, only the cells (9,17) and (10,22) would open, and Lemma 9.10 (no hidden eta on tau c_1) closes them again.
+unrefereed; Claude has read it twice with the task to refute it. The numbered proofs, the tests against other sources and fourteen groups worked out by hand
+are in `research/ext-r-groups.md`. It uses Belmont and Isaksen (arXiv 2001.03606v1): Table 14 as the complete list of the hidden extensions by rho to
+coweight 11 (Proposition 9.1; its completeness is also tested here, by the orders over C), single rows of Tables 10, 11, 15 and 16, Remark 2.2 and
+Corollary 3.5. That Tables 15 and 16 are complete is not used. Table 16 leaves out a multiple by rho of a row; `Bounds.hidden` adds it.
 
 **What is computed.** M is the 2-completed group in a coweight c and stem s, finite, with the Adams filtration F^p; gr of a subgroup is a subspace
 of E_infinity. For each n three subspaces are kept in each cell:
@@ -27,8 +27,10 @@ by 2^n. A lift of v minus a lift of 2-power order of the same class lies in high
  4. Factors (`factors`). 2^n (g x) = g (2^n x). If 2^n x is in F^p, the product is in F^(p + f(g)). For g = rho, its class lies in the image of V_n,
     which `image` bounds with Table 14. In particular 2 rho^k x = rho^(k+1) eta x is a multiple of rho^(k+1).
  5. Classes killed by eta (`killed_by_eta`). If eta x = 0, then 2^n x = h^n x, and rho and eta kill this element. So its class is killed by rho and
-    h_1 and is no source in Tables 14 and 16. eta x = 0 for some lift x of v if h_1 v = 0 and no source of Table 16 is in the degree, and for x = nu
-    y.
+    h_1. eta x = 0 for some lift x of v if x = nu y or x = h y; if h_1 v = 0 and each class y of filtration >= f(v) + 2 in the stem of eta x with
+    h_0 y = 0 is h_1 times a class of filtration > f(v) (h eta x = 0, and these multiples can be subtracted); and for the multiples by rho of
+    the group in coweight 9, stem 19 (`eta_kills_19`): there eta x is in F^5, nu eta x = 0 and h_2 is injective on the filtration 5 of the stem 20,
+    so eta x is in F^6 = {0, e}; e is not 0 over C, but eta pi_19 = 0 there (see c). This contains Lemma 9.10 of Belmont and Isaksen.
  6. Real points (`killed_by_rho`, `real`). Real realization is a ring map Phi from the coweight c to the classical stem c with Phi(rho) = 1, so
     Phi(h) = 0. On constant elements it is the identity: rho^(c-1) times these is a group T of the order of the classical stem in the stem 1. For
     the coweights 6 and 8 to 11 the bound of `image` for rho^(c-1) M has the same order. So it is T, Phi is injective on it, and Phi is not 0 on an
@@ -43,8 +45,8 @@ by 2^n. A lift of v minus a lift of 2-power order of the same class lies in high
 
  a. Stem 23. Th_4 c_0 detects sigma times tau eta_4 (Table 11), and by the rules above 2 kills the whole group of tau eta_4 (stem 16, coweight 8).
  b. The class rho h_3 g in the stem 26 with a lift y. 8 rho^k y = rho^(k+3) eta^3 y, and eta^3 y is in F^8 of the stem 29. In the stem 26 the only
-    class in the filtrations 8 to 13 is P^2 h_1^2 c_0. It is not a multiple of rho, as Ext over C has no class of this coweight in the filtration 13
-    from the stem 27 on, and no target of Table 14. So rho^3 eta^3 y is in F^14 there, and rho^5 eta^3 y in F^14 of the stem 24, which is 0.
+    class in the filtrations 8 to 13 is P^2 h_1^2 c_0. It is not a multiple of rho: its image in Ext over C, P^2 h_1^2 c_0, is not 0, no differential hits its degree,
+    and it is no target of Table 14. So rho^3 eta^3 y is in F^14 there, and rho^5 eta^3 y in F^14 of the stem 24, which is 0.
  c. Stem 19, x in <rho, h, y>, y = tau^2 sigma-bar (Table 10), of the class t^3 c_1. Here h y = 0 for every lift y: rho h y = 0, and rho is
     injective on the stem 19 of coweight 10. Then h x is in <h, rho, h> y, and <h, rho, h> lies in the stem 0 of coweight 1, where everything is a
     multiple of rho (Corollary 3.8: the cokernel of rho is the kernel of a map of Z_2 onto Z_2). So h kills the indeterminacy too. So 2x = rho t with t = eta x + m y, m in the stem 1 of coweight 1, where m becomes a
@@ -67,6 +69,7 @@ by 2^n. A lift of v minus a lift of 2-power order of the same class lies in high
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable, Iterator
+from functools import partial
 from itertools import count
 
 import ext_motivic_r as R
@@ -201,6 +204,7 @@ class Bounds:
         self.sources = {by: self.hidden(by) for by in groups.hidden}
         self.points = {x: self.killed_by_rho(x) for x in CELLS}
         self.U, self.V, self.L = (self.start(k) for k in (0, 1, 2))
+        self.check_eta_19()
         self.changed = True
         while self.changed:
             self.changed = False
@@ -221,6 +225,12 @@ class Bounds:
             self.cancel()
             self.rho_squared()
             self.single()
+        # `groups` looks at the exponents to N only: 2^N kills every group
+        assert all(
+            not any(self.V[x][N].values())
+            or all(len(self.L[x][N][f]) == n for f, n in self.size[x].items())
+            for x in CELLS
+        )
 
     def hidden(self, by: str) -> dict[A.Degree, tuple[int, A.Degree, int]]:
         """The rows of a table of hidden extensions by the degree of the source, with their multiples by rho^k."""
@@ -500,9 +510,7 @@ class Bounds:
 
     def killed_by_eta(self, x: Cell, n: int) -> None:
         for f in self.size[x]:
-            some: list[int] = []
-            if (*x, f) not in self.sources["eta"] and f < A.LAST:
-                some = self.kernel_of_eta(x, f)
+            some = list(self.kernel_of_eta(x, f)) if f < A.LAST else []
             for m in self.multiply.get((x[0] - 1, x[1] - 3, f - 1), ()):
                 if m.g[0] == A.NAMES["h2"][:3]:
                     some += m.rows
@@ -514,21 +522,67 @@ class Bounds:
                 for v in meet(span(some), self.not_visible(x, f, n)):
                     self.order_divides(x, n, f, v)
 
-    def kernel_of_eta(self, x: Cell, f: int) -> list[int]:
-        return A.kernel(self.size[x][f], lambda v: self.act("eta", v, x, f))
+    def kernel_of_eta(self, x: Cell, f: int) -> Space:
+        """Classes with a lift that eta kills, without Table 16."""
+        visible = A.kernel(self.size[x][f], lambda v: self.act("eta", v, x, f))
+        if not visible or self.no_target_of_eta(x, f):
+            return tuple(visible)
+        # eta h = 0
+        some = [self.act("h", v, x, f - 1) for v in self.full(x, f - 1)]
+        if x[0] == 9 and x[1] <= 19:
+            some += self.eta_kills_19(x, f)
+        return meet(tuple(visible), span(some))
+
+    def no_target_of_eta(self, x: Cell, f: int) -> bool:
+        """Whether eta times a lift can be made 0 if h_1 kills the class: what is left is killed by h_0, and h_1 F^(f+1) can be subtracted."""
+        above = (x[0], x[1] + 1)
+
+        def h(g: int, v: int) -> int:
+            return self.act("h", v, above, g)
+
+        for g in range(f + 2, A.LAST + 1):
+            left = A.kernel(self.page.size((*above, g)), partial(h, g))
+            some = (
+                [self.act("eta", v, x, g - 1) for v in self.full(x, g - 1)]
+                if g - 1 > f
+                else []
+            )
+            if not all(inside(v, span(some)) for v in left):
+                return False
+        return True
+
+    def check_eta_19(self) -> None:
+        """What rule 5 uses in coweight 9, stem 19."""
+        top, above = (9, 19), (9, 20)
+        there = {g: self.page.size((*above, g)) for g in range(5, A.LAST + 1)}
+        assert min(self.size[top]) == 3
+        assert {g for g, n in there.items() if n} == {5, 6}
+        assert there[6] == 1
+        assert not any(self.act("eta", v, top, 3) for v in self.full(top, 3))
+        assert any(
+            len(span(m.rows)) == there[5]
+            for m in self.multiply[9, 20, 5]
+            if m.g[0] == A.NAMES["h2"][:3]
+        )
+
+    def eta_kills_19(self, x: Cell, f: int) -> list[int]:
+        """rho^k times the classes in coweight 9, stem 19."""
+        top = (9, 19)
+        if f not in self.size[top]:
+            return []
+        some = list(self.full(top, f))
+        for s in range(19, x[1], -1):
+            some = [self.act("rho", v, (9, s), f) for v in some]
+        return some
 
     def killed_by_both(self, x: Cell, f: int) -> Space:
         """Contains the classes of the elements that rho and eta kill and on which Phi vanishes."""
-        out = [
+        return span(
             u
             for u in elements(self.points[x][f])
             if not self.act("rho", u, x, f)
             and (f == A.LAST or not self.act("eta", u, x, f))
-        ]
-        for by in ("rho", "eta"):
-            if hit := self.sources[by].get((*x, f)):
-                out = [u for u in out if u != hit[0]]
-        return span(out)
+        )
 
     # rule 6
 
