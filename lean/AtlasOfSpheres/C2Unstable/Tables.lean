@@ -11,8 +11,8 @@ namespace AtlasOfSpheres.C2Unstable
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a10_b4  sha256:870caa7ad4c4e94f
-/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a10_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a10_b4  sha256:7a369d0d624f307f
+/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a10_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/15 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p2_q0_a10_b4 :
@@ -21,8 +21,8 @@ theorem c2_unstable_projective_groups.p2_q0_a10_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p2_q0_a10_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a4_b3  sha256:1b6754e30e5afbad
-/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a4_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a4_b3  sha256:77d31c0279bf4e7b
+/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a4_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p2_q0_a4_b3 :
@@ -31,8 +31,8 @@ theorem c2_unstable_projective_groups.p2_q0_a4_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p2_q0_a4_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a5_b3  sha256:5ee24abbd752298a
-/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a5_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a5_b3  sha256:78dabb4bffc99c3a
+/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a5_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p2_q0_a5_b3 :
@@ -41,8 +41,8 @@ theorem c2_unstable_projective_groups.p2_q0_a5_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p2_q0_a5_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a5_b4  sha256:10a6a22aca36af84
-/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a5_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a5_b4  sha256:6c9a0a67f1c876b6
+/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a5_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p2_q0_a5_b4 :
@@ -51,8 +51,8 @@ theorem c2_unstable_projective_groups.p2_q0_a5_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p2_q0_a5_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a6_b3  sha256:a78e30a30f6d26fc
-/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a6_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a6_b3  sha256:23bee56c43b23625
+/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a6_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p2_q0_a6_b3 :
@@ -61,8 +61,8 @@ theorem c2_unstable_projective_groups.p2_q0_a6_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p2_q0_a6_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a6_b4  sha256:ca9a9d43a31131d9
-/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a6_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a6_b4  sha256:849eb03164ff0db4
+/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a6_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/12 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p2_q0_a6_b4 :
@@ -71,8 +71,8 @@ theorem c2_unstable_projective_groups.p2_q0_a6_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p2_q0_a6_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a7_b3  sha256:3b5899f888f3bf19
-/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a7_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a7_b3  sha256:995998885062888d
+/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a7_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p2_q0_a7_b3 :
@@ -81,8 +81,8 @@ theorem c2_unstable_projective_groups.p2_q0_a7_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p2_q0_a7_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a7_b4  sha256:e6ba0bf915c1bf66
-/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a7_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a7_b4  sha256:702ddfb5a7370007
+/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a7_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p2_q0_a7_b4 :
@@ -91,8 +91,8 @@ theorem c2_unstable_projective_groups.p2_q0_a7_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p2_q0_a7_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a8_b3  sha256:1a33c64c693f8b04
-/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a8_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a8_b3  sha256:591a3d098d203ede
+/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a8_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p2_q0_a8_b3 :
@@ -101,8 +101,8 @@ theorem c2_unstable_projective_groups.p2_q0_a8_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p2_q0_a8_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a8_b4  sha256:c20864d50cf2fa65
-/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a8_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a8_b4  sha256:39004bf371bd7dc1
+/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a8_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p2_q0_a8_b4 :
@@ -111,8 +111,8 @@ theorem c2_unstable_projective_groups.p2_q0_a8_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p2_q0_a8_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a9_b3  sha256:c3c25a5847a35ac8
-/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a9_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a9_b3  sha256:f34cc2da26abea07
+/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a9_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p2_q0_a9_b3 :
@@ -121,8 +121,8 @@ theorem c2_unstable_projective_groups.p2_q0_a9_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p2_q0_a9_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a9_b4  sha256:774c40d7744e06cb
-/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a9_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p2_q0_a9_b4  sha256:29978258c7395788
+/-- Atlas table cell `c2_unstable_projective_groups.p2_q0_a9_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/4 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p2_q0_a9_b4 :
@@ -131,8 +131,8 @@ theorem c2_unstable_projective_groups.p2_q0_a9_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p2_q0_a9_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a10_b3  sha256:73091fa5f6b3f120
-/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a10_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a10_b3  sha256:5a88a1018f16410c
+/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a10_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: 0. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p3_q0_a10_b3 :
@@ -141,8 +141,8 @@ theorem c2_unstable_projective_groups.p3_q0_a10_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p3_q0_a10_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a10_b4  sha256:8c85ba19b1f51e84
-/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a10_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a10_b4  sha256:2ef522641db75d0c
+/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a10_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/15 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p3_q0_a10_b4 :
@@ -151,8 +151,8 @@ theorem c2_unstable_projective_groups.p3_q0_a10_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p3_q0_a10_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a11_b4  sha256:3aad2594586d50cf
-/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a11_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a11_b4  sha256:7ae4b9b151a33f91
+/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a11_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p3_q0_a11_b4 :
@@ -161,8 +161,8 @@ theorem c2_unstable_projective_groups.p3_q0_a11_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p3_q0_a11_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a5_b3  sha256:f762f2108aff6372
-/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a5_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a5_b3  sha256:fa14ad0704b0a093
+/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a5_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p3_q0_a5_b3 :
@@ -171,8 +171,8 @@ theorem c2_unstable_projective_groups.p3_q0_a5_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p3_q0_a5_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a6_b3  sha256:278969eb1092aaa4
-/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a6_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a6_b3  sha256:e8b23f03f3479506
+/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a6_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p3_q0_a6_b3 :
@@ -181,8 +181,8 @@ theorem c2_unstable_projective_groups.p3_q0_a6_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p3_q0_a6_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a6_b4  sha256:f71f6a08e757e350
-/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a6_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a6_b4  sha256:ca06f47b3ff34ca3
+/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a6_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/12 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p3_q0_a6_b4 :
@@ -191,8 +191,8 @@ theorem c2_unstable_projective_groups.p3_q0_a6_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p3_q0_a6_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a7_b3  sha256:156e7993ada3926a
-/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a7_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a7_b3  sha256:a0603a6246e9e982
+/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a7_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p3_q0_a7_b3 :
@@ -201,8 +201,8 @@ theorem c2_unstable_projective_groups.p3_q0_a7_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p3_q0_a7_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a7_b4  sha256:c9067dbe0458e1c9
-/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a7_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a7_b4  sha256:6256e4c38715d3a4
+/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a7_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p3_q0_a7_b4 :
@@ -211,8 +211,8 @@ theorem c2_unstable_projective_groups.p3_q0_a7_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p3_q0_a7_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a8_b3  sha256:91a0c5fd6a5b5142
-/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a8_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a8_b3  sha256:936bcc9f4b15fd3b
+/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a8_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p3_q0_a8_b3 :
@@ -221,8 +221,8 @@ theorem c2_unstable_projective_groups.p3_q0_a8_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p3_q0_a8_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a8_b4  sha256:74aff45eccc61464
-/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a8_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a8_b4  sha256:276a9e1d1cda5eed
+/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a8_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p3_q0_a8_b4 :
@@ -231,8 +231,8 @@ theorem c2_unstable_projective_groups.p3_q0_a8_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p3_q0_a8_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a9_b3  sha256:9c379428ba0f9396
-/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a9_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a9_b3  sha256:a3129575ee8634c6
+/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a9_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p3_q0_a9_b3 :
@@ -241,8 +241,8 @@ theorem c2_unstable_projective_groups.p3_q0_a9_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p3_q0_a9_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a9_b4  sha256:197d065d62eed98c
-/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a9_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p3_q0_a9_b4  sha256:a8a1935c8d01a7a5
+/-- Atlas table cell `c2_unstable_projective_groups.p3_q0_a9_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/4 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p3_q0_a9_b4 :
@@ -251,8 +251,8 @@ theorem c2_unstable_projective_groups.p3_q0_a9_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p3_q0_a9_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a10_b3  sha256:21dbf0fad33ddf9e
-/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a10_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a10_b3  sha256:8cebe3dd230e0274
+/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a10_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p4_q0_a10_b3 :
@@ -261,8 +261,8 @@ theorem c2_unstable_projective_groups.p4_q0_a10_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p4_q0_a10_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a10_b4  sha256:1baf72962915ca1a
-/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a10_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a10_b4  sha256:272e6c4016b507e8
+/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a10_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/24 + (Z/4)^2 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p4_q0_a10_b4 :
@@ -271,8 +271,8 @@ theorem c2_unstable_projective_groups.p4_q0_a10_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p4_q0_a10_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a11_b3  sha256:2f0ecd71d3eff00d
-/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a11_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a11_b3  sha256:3d3f4862f23ba83d
+/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a11_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p4_q0_a11_b3 :
@@ -281,8 +281,8 @@ theorem c2_unstable_projective_groups.p4_q0_a11_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p4_q0_a11_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a11_b4  sha256:ca3a48636efdf895
-/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a11_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a11_b4  sha256:c71b9425963cd114
+/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a11_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/15 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p4_q0_a11_b4 :
@@ -291,8 +291,8 @@ theorem c2_unstable_projective_groups.p4_q0_a11_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p4_q0_a11_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a12_b4  sha256:3a357c1bdcee3c1a
-/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a12_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a12_b4  sha256:b95301d6ed9a0d43
+/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a12_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p4_q0_a12_b4 :
@@ -301,8 +301,8 @@ theorem c2_unstable_projective_groups.p4_q0_a12_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p4_q0_a12_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a6_b3  sha256:a7325326575bbf83
-/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a6_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a6_b3  sha256:3a159947633df7ea
+/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a6_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p4_q0_a6_b3 :
@@ -311,8 +311,8 @@ theorem c2_unstable_projective_groups.p4_q0_a6_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p4_q0_a6_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a7_b3  sha256:0365cae4ffd24a5a
-/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a7_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a7_b3  sha256:3748ed27c87be34b
+/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a7_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p4_q0_a7_b3 :
@@ -321,8 +321,8 @@ theorem c2_unstable_projective_groups.p4_q0_a7_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p4_q0_a7_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a7_b4  sha256:732badaff1f721fb
-/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a7_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a7_b4  sha256:e8f90b7d0b6f23ea
+/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a7_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z + Z/12 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p4_q0_a7_b4 :
@@ -331,8 +331,8 @@ theorem c2_unstable_projective_groups.p4_q0_a7_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p4_q0_a7_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a8_b3  sha256:6453f77dff2c9c5b
-/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a8_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a8_b3  sha256:12d2262a846b842a
+/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a8_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p4_q0_a8_b3 :
@@ -341,8 +341,8 @@ theorem c2_unstable_projective_groups.p4_q0_a8_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p4_q0_a8_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a8_b4  sha256:391d346bcb1cb90c
-/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a8_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a8_b4  sha256:dda5d1d34e7e9c05
+/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a8_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p4_q0_a8_b4 :
@@ -351,8 +351,8 @@ theorem c2_unstable_projective_groups.p4_q0_a8_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p4_q0_a8_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a9_b3  sha256:370bb9e5f722f6b7
-/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a9_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a9_b3  sha256:fb78157d2b689086
+/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a9_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/4)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p4_q0_a9_b3 :
@@ -361,8 +361,8 @@ theorem c2_unstable_projective_groups.p4_q0_a9_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p4_q0_a9_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a9_b4  sha256:ea9e61294ee336f0
-/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a9_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p4_q0_a9_b4  sha256:1b7310bc6fcc0409
+/-- Atlas table cell `c2_unstable_projective_groups.p4_q0_a9_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p4_q0_a9_b4 :
@@ -371,8 +371,8 @@ theorem c2_unstable_projective_groups.p4_q0_a9_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p4_q0_a9_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a10_b3  sha256:2e7a3660bbe16b73
-/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a10_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a10_b3  sha256:54a9b4927641c1a1
+/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a10_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p5_q0_a10_b3 :
@@ -381,8 +381,8 @@ theorem c2_unstable_projective_groups.p5_q0_a10_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p5_q0_a10_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a10_b4  sha256:be1a07f3d3c08a7b
-/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a10_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a10_b4  sha256:9fcac4c0fa085ee6
+/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a10_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p5_q0_a10_b4 :
@@ -391,8 +391,8 @@ theorem c2_unstable_projective_groups.p5_q0_a10_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p5_q0_a10_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a11_b3  sha256:19a8ed1737d0ec76
-/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a11_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a11_b3  sha256:ca77c4923f8852f1
+/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a11_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p5_q0_a11_b3 :
@@ -401,8 +401,8 @@ theorem c2_unstable_projective_groups.p5_q0_a11_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p5_q0_a11_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a11_b4  sha256:38c2f851842861ac
-/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a11_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a11_b4  sha256:5a7f5c809e4ba40a
+/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a11_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p5_q0_a11_b4 :
@@ -411,8 +411,8 @@ theorem c2_unstable_projective_groups.p5_q0_a11_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p5_q0_a11_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a12_b3  sha256:ef7e9f247e6b7d00
-/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a12_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a12_b3  sha256:f09b368f7535c8f3
+/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a12_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p5_q0_a12_b3 :
@@ -421,8 +421,8 @@ theorem c2_unstable_projective_groups.p5_q0_a12_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p5_q0_a12_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a12_b4  sha256:e0703e2412583c0c
-/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a12_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a12_b4  sha256:5b57b030a74204a6
+/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a12_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/30 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p5_q0_a12_b4 :
@@ -431,8 +431,8 @@ theorem c2_unstable_projective_groups.p5_q0_a12_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p5_q0_a12_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a13_b4  sha256:d8782976d1568c33
-/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a13_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a13_b4  sha256:350953595537934f
+/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a13_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p5_q0_a13_b4 :
@@ -441,8 +441,8 @@ theorem c2_unstable_projective_groups.p5_q0_a13_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p5_q0_a13_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a7_b3  sha256:50b810ab5643a447
-/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a7_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a7_b3  sha256:416f88efd7773631
+/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a7_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p5_q0_a7_b3 :
@@ -451,8 +451,8 @@ theorem c2_unstable_projective_groups.p5_q0_a7_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p5_q0_a7_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a8_b3  sha256:d4f3189794a42229
-/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a8_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a8_b3  sha256:29e72fcde7dd592e
+/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a8_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p5_q0_a8_b3 :
@@ -461,8 +461,8 @@ theorem c2_unstable_projective_groups.p5_q0_a8_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p5_q0_a8_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a8_b4  sha256:e2ac7412a04a418c
-/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a8_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a8_b4  sha256:6a67c45363cd4b7d
+/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a8_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/24 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p5_q0_a8_b4 :
@@ -471,8 +471,8 @@ theorem c2_unstable_projective_groups.p5_q0_a8_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p5_q0_a8_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a9_b3  sha256:012091fb1c2176c6
-/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a9_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a9_b3  sha256:5ba28ffe659e6c1d
+/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a9_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p5_q0_a9_b3 :
@@ -481,8 +481,8 @@ theorem c2_unstable_projective_groups.p5_q0_a9_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p5_q0_a9_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a9_b4  sha256:bbd104b304f0b7cd
-/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a9_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p5_q0_a9_b4  sha256:e8f5db3c08a5c6bd
+/-- Atlas table cell `c2_unstable_projective_groups.p5_q0_a9_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p5_q0_a9_b4 :
@@ -491,8 +491,8 @@ theorem c2_unstable_projective_groups.p5_q0_a9_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p5_q0_a9_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a10_b3  sha256:68c586528d3c8299
-/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a10_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a10_b3  sha256:ffb0f522645df6da
+/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a10_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p6_q0_a10_b3 :
@@ -501,8 +501,8 @@ theorem c2_unstable_projective_groups.p6_q0_a10_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p6_q0_a10_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a10_b4  sha256:c92dd2ba38f4193b
-/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a10_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a10_b4  sha256:2887222307c985ae
+/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a10_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p6_q0_a10_b4 :
@@ -511,8 +511,8 @@ theorem c2_unstable_projective_groups.p6_q0_a10_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p6_q0_a10_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a11_b3  sha256:afcdfd7e61a35d99
-/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a11_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a11_b3  sha256:715750b36d8ce481
+/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a11_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p6_q0_a11_b3 :
@@ -521,8 +521,8 @@ theorem c2_unstable_projective_groups.p6_q0_a11_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p6_q0_a11_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a11_b4  sha256:22dc41f7505b140d
-/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a11_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a11_b4  sha256:6a6b71ed0d277080
+/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a11_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p6_q0_a11_b4 :
@@ -531,8 +531,8 @@ theorem c2_unstable_projective_groups.p6_q0_a11_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p6_q0_a11_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a12_b3  sha256:f8c19e6a3abe6ebd
-/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a12_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a12_b3  sha256:5be86cee6f13d7ca
+/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a12_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p6_q0_a12_b3 :
@@ -541,8 +541,8 @@ theorem c2_unstable_projective_groups.p6_q0_a12_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p6_q0_a12_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a12_b4  sha256:53f448fe4d917f00
-/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a12_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a12_b4  sha256:75a7af36d6cb164c
+/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a12_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p6_q0_a12_b4 :
@@ -551,8 +551,8 @@ theorem c2_unstable_projective_groups.p6_q0_a12_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p6_q0_a12_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a13_b3  sha256:7a1ebb9fe736ab5d
-/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a13_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a13_b3  sha256:3e4c79be2beb9731
+/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a13_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p6_q0_a13_b3 :
@@ -561,8 +561,8 @@ theorem c2_unstable_projective_groups.p6_q0_a13_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p6_q0_a13_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a13_b4  sha256:16ce53ce84265c46
-/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a13_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a13_b4  sha256:ec2ec9fcf1df07bf
+/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a13_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/60 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p6_q0_a13_b4 :
@@ -571,8 +571,8 @@ theorem c2_unstable_projective_groups.p6_q0_a13_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p6_q0_a13_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a14_b4  sha256:464e31394ce69722
-/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a14_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a14_b4  sha256:03069d42d7296366
+/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a14_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/24 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p6_q0_a14_b4 :
@@ -581,8 +581,8 @@ theorem c2_unstable_projective_groups.p6_q0_a14_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p6_q0_a14_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a8_b3  sha256:f26e8def19afa1e5
-/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a8_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a8_b3  sha256:192612889d6df25f
+/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a8_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p6_q0_a8_b3 :
@@ -591,8 +591,8 @@ theorem c2_unstable_projective_groups.p6_q0_a8_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p6_q0_a8_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a9_b3  sha256:55f17f8c19c9ec6d
-/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a9_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a9_b3  sha256:4dbc6803d85d18ee
+/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a9_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p6_q0_a9_b3 :
@@ -601,8 +601,8 @@ theorem c2_unstable_projective_groups.p6_q0_a9_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p6_q0_a9_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a9_b4  sha256:0f38f1ec9ddd0fa6
-/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a9_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p6_q0_a9_b4  sha256:1cd37afac5f83b88
+/-- Atlas table cell `c2_unstable_projective_groups.p6_q0_a9_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/24 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p6_q0_a9_b4 :
@@ -611,8 +611,8 @@ theorem c2_unstable_projective_groups.p6_q0_a9_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p6_q0_a9_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a10_b3  sha256:1014c0e3573eadbe
-/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a10_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a10_b3  sha256:f1b109dc86387d4f
+/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a10_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p7_q0_a10_b3 :
@@ -621,8 +621,8 @@ theorem c2_unstable_projective_groups.p7_q0_a10_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p7_q0_a10_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a10_b4  sha256:0af77ca48eac2008
-/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a10_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a10_b4  sha256:cad0333ca0bfc526
+/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a10_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/24 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p7_q0_a10_b4 :
@@ -631,8 +631,8 @@ theorem c2_unstable_projective_groups.p7_q0_a10_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p7_q0_a10_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a11_b3  sha256:a69ac936e7b50ded
-/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a11_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a11_b3  sha256:af4ab980933a830a
+/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a11_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p7_q0_a11_b3 :
@@ -641,8 +641,8 @@ theorem c2_unstable_projective_groups.p7_q0_a11_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p7_q0_a11_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a11_b4  sha256:631d46a297bc8a62
-/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a11_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a11_b4  sha256:61e1a109b5679c84
+/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a11_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p7_q0_a11_b4 :
@@ -651,8 +651,8 @@ theorem c2_unstable_projective_groups.p7_q0_a11_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p7_q0_a11_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a12_b3  sha256:396060b183828467
-/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a12_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a12_b3  sha256:48391cae2bcd656c
+/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a12_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: 0. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p7_q0_a12_b3 :
@@ -661,8 +661,8 @@ theorem c2_unstable_projective_groups.p7_q0_a12_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p7_q0_a12_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a12_b4  sha256:c16f59b4809f2c22
-/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a12_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a12_b4  sha256:5f2ddb50aa8a2584
+/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a12_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p7_q0_a12_b4 :
@@ -671,8 +671,8 @@ theorem c2_unstable_projective_groups.p7_q0_a12_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p7_q0_a12_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a13_b3  sha256:57d8f68605142791
-/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a13_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a13_b3  sha256:5fc6012c97c86e59
+/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a13_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p7_q0_a13_b3 :
@@ -681,8 +681,8 @@ theorem c2_unstable_projective_groups.p7_q0_a13_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p7_q0_a13_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a13_b4  sha256:71d6a799328495d4
-/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a13_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a13_b4  sha256:edb5a9fe0912af04
+/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a13_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p7_q0_a13_b4 :
@@ -691,8 +691,8 @@ theorem c2_unstable_projective_groups.p7_q0_a13_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p7_q0_a13_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a14_b3  sha256:6d2d17e30436a6ff
-/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a14_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a14_b3  sha256:87e25176d3f2f123
+/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a14_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p7_q0_a14_b3 :
@@ -701,8 +701,8 @@ theorem c2_unstable_projective_groups.p7_q0_a14_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p7_q0_a14_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a14_b4  sha256:361695205be77169
-/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a14_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a14_b4  sha256:206ee72a45812db6
+/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a14_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/120 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p7_q0_a14_b4 :
@@ -711,8 +711,8 @@ theorem c2_unstable_projective_groups.p7_q0_a14_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p7_q0_a14_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a15_b4  sha256:b3c3ac911b8a9be6
-/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a15_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a15_b4  sha256:ff89e912c6fe05c3
+/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a15_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p7_q0_a15_b4 :
@@ -721,8 +721,8 @@ theorem c2_unstable_projective_groups.p7_q0_a15_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p7_q0_a15_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a9_b3  sha256:6317061074e3930d
-/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a9_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p7_q0_a9_b3  sha256:66487e7e8b87fa59
+/-- Atlas table cell `c2_unstable_projective_groups.p7_q0_a9_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p7_q0_a9_b3 :
@@ -731,8 +731,8 @@ theorem c2_unstable_projective_groups.p7_q0_a9_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p7_q0_a9_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a10_b3  sha256:1a8532825aeb7a4f
-/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a10_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a10_b3  sha256:e60e05c59ee36444
+/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a10_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p8_q0_a10_b3 :
@@ -741,8 +741,8 @@ theorem c2_unstable_projective_groups.p8_q0_a10_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p8_q0_a10_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a11_b3  sha256:606e4d5da8e439bb
-/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a11_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a11_b3  sha256:bde940609f176800
+/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a11_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p8_q0_a11_b3 :
@@ -751,8 +751,8 @@ theorem c2_unstable_projective_groups.p8_q0_a11_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p8_q0_a11_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a11_b4  sha256:88626e7b36089085
-/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a11_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a11_b4  sha256:65041612980fb42b
+/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a11_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/24 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p8_q0_a11_b4 :
@@ -761,8 +761,8 @@ theorem c2_unstable_projective_groups.p8_q0_a11_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p8_q0_a11_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a12_b3  sha256:ad3d9492634c9c5e
-/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a12_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a12_b3  sha256:ff52535277915cdb
+/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a12_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p8_q0_a12_b3 :
@@ -771,8 +771,8 @@ theorem c2_unstable_projective_groups.p8_q0_a12_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p8_q0_a12_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a12_b4  sha256:8d4d834d030e66f1
-/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a12_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a12_b4  sha256:0201e77b5d8e430a
+/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a12_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p8_q0_a12_b4 :
@@ -781,8 +781,8 @@ theorem c2_unstable_projective_groups.p8_q0_a12_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p8_q0_a12_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a13_b3  sha256:6a9b4713ab447204
-/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a13_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a13_b3  sha256:2a08c850ed376b3a
+/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a13_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: 0. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p8_q0_a13_b3 :
@@ -791,8 +791,8 @@ theorem c2_unstable_projective_groups.p8_q0_a13_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p8_q0_a13_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a13_b4  sha256:ebba01949e10841a
-/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a13_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a13_b4  sha256:d00c17b75e11bd7a
+/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a13_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p8_q0_a13_b4 :
@@ -801,8 +801,8 @@ theorem c2_unstable_projective_groups.p8_q0_a13_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p8_q0_a13_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a14_b3  sha256:166ddb89fd1cea5a
-/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a14_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a14_b3  sha256:51f003abf475984b
+/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a14_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p8_q0_a14_b3 :
@@ -811,8 +811,8 @@ theorem c2_unstable_projective_groups.p8_q0_a14_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p8_q0_a14_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a14_b4  sha256:e3c2be7216350f57
-/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a14_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a14_b4  sha256:93fb9e9f9721abdd
+/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a14_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p8_q0_a14_b4 :
@@ -821,8 +821,8 @@ theorem c2_unstable_projective_groups.p8_q0_a14_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p8_q0_a14_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a15_b3  sha256:df52ea9b97f47888
-/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a15_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a15_b3  sha256:0c4355356fca87e2
+/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a15_b3`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p8_q0_a15_b3 :
@@ -831,8 +831,8 @@ theorem c2_unstable_projective_groups.p8_q0_a15_b3 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p8_q0_a15_b3
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a15_b4  sha256:568d55a52c379e74
-/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a15_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a15_b4  sha256:72f4747a74f3b6fa
+/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a15_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z + Z/120 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p8_q0_a15_b4 :
@@ -841,8 +841,8 @@ theorem c2_unstable_projective_groups.p8_q0_a15_b4 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_projective_groups.p8_q0_a15_b4
 
--- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a16_b4  sha256:3391eac2658b3fe6
-/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a16_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to a sphere with trivial action.
+-- ATLAS-STUB-BEGIN: c2_unstable_projective_groups.p8_q0_a16_b4  sha256:1eac7279b599ad07
+/-- Atlas table cell `c2_unstable_projective_groups.p8_q0_a16_b4`: Maps from $`S^{n+3\sigma}`, $`S^{n+4\sigma}` to spheres fixed by $`C_2`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_projective_groups/). -/
 theorem c2_unstable_projective_groups.p8_q0_a16_b4 :

@@ -51,8 +51,8 @@ theorem c2_trivial_target_sign_row (p q a b : ℤ) (h : q = 0 ∧ b = 1 ∧ a �
   exact subsingleton_c2Pi_zero_one _ _
 -- ATLAS-STUB-END: c2_trivial_target_sign_row
 
--- ATLAS-STUB-BEGIN: c2_circle_target_vanishing  sha256:796f23081442385a
-/-- Atlas vanishing rule `c2_circle_target_vanishing`: Maps into the circles $`S^1` and $`S^\sigma`.
+-- ATLAS-STUB-BEGIN: c2_circle_target_vanishing  sha256:212195dc77038824
+/-- Atlas vanishing rule `c2_circle_target_vanishing`: Maps into $`S^1` and $`S^\sigma`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: 0. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/r/c2_circle_target_vanishing/). -/
 theorem c2_circle_target_vanishing (p q a b : ℤ) (h : p = 1 ∧ b ≥ 1 ∧ a - b ≥ 1) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :

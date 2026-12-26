@@ -8002,7 +8002,7 @@ rules:
     localization: {kind: inversion, at: char}
   - id: c2_circle_target_vanishing
     atlas: c2_unstable
-    title: Maps into the circles $S^1$ and $S^\sigma$
+    title: 'Maps into $S^1$ and $S^\sigma$'
     kind: vanishing
     where: p == 1 and b >= 1 and a - b >= 1
     base: {id: C2}
@@ -17496,7 +17496,7 @@ families:
     added: '2026-12-04'
   - id: c2_degree_fixed_circle
     atlas: c2_unstable
-    title: The equivariant degree when the fixed points are a circle
+    title: 'Degree with a fixed circle'
     params: [q]
     where: q >= 1
     target: {p: q + 1, q: q}
@@ -28894,7 +28894,7 @@ tables:
       - {target: {p: 8, q: 4}, source: {a: 12, b: 4}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
   - id: c2_unstable_projective_groups
     atlas: c2_unstable
-    title: Maps from $S^{n+3\sigma}$, $S^{n+4\sigma}$ to a sphere with trivial action
+    title: 'Maps from $S^{n+3\sigma}$, $S^{n+4\sigma}$ to spheres fixed by $C_2$'
     base: {id: C2}
     level: sections
     group_kind: abelian
