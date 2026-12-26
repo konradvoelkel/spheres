@@ -28,13 +28,13 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 
 ### Search and phone (SEO audit of 2026-12-16, 80/100; local reports in `private/`)
 
-- [ ] Structured data of tables and atlases: version, dates, keywords, a DataDownload with name and size; a DataCatalog on `/data/`. After the
-  deploy: "Validate fix" in Search Console for the Dataset error (357 pages without `description`, Konrad).
+- [ ] After the deploy: "Validate fix" in Search Console for the Dataset error (357 pages without `description`, Konrad).
 - [ ] Search Console: 543 of 674 pages indexed on 2026-12-16, 39 of 127 stems; look again about 2026-12-30. Konrad, after the next deploy: "Request
   indexing" for the classical spheres S¹ to S⁵ and stems 1, 2, 7, 8, 10.
-- [ ] Speed on the phone: `/` and `/classical-unstable/` (TBT 870–1,860 ms; `measure()` in `gridmap.js` forces a layout, the 6.5 MB data module,
-  20,000 elements), `/open/classical-unstable/` (34,000 elements): `content-visibility`, the module in bands, the grid in chunks. Worked: TBT
-  under 200 ms. The home page repeats 97 % of `/classical-unstable/`: a window of the grid there would do (Konrad decides).
+- [ ] Speed on the phone, the rest: `/` and `/classical-unstable/` block for about 0.6 s (a four times slowed processor; 1.3–1.5 s before the grid
+  started with a corner, 2026-12-26), `/open/classical-unstable/` 0.2–0.3 s. What is left is the first layout of the table in the page and of the
+  corner that replaces it, and the 6.5 MB data module (bands). Worked: TBT under 200 ms. The home page repeats 97 % of `/classical-unstable/`: a
+  window of the grid there would do (Konrad decides).
 - [ ] Extracted text: a superscript over a subscript (`.katex.ktx .ss`, 7,769 on 404 pages, e.g. $\pi^s_{21}$ in tables) still reads in pieces,
   since its `sup` and `sub` are blocks; `writing-mode: vertical-lr` on `.ss` joins the text but moved glyphs by up to 23 px (tried 2026-12-21).
   The single marks (`u.tx`) read whole since 2026-12-21. The 480 formulas KaTeX renders read about three times.
@@ -63,11 +63,6 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 
 ### Accessibility (Google's Modern Web Guidance at `64a6d70`, read 2026-12-21; the quick fixes are in)
 
-- [ ] Headings inside `<summary>` (accessibility, accordion): those of `foldRow` (`frame.mjs`), 7 on `/maps/`, 62 on the pages of the maps, the
-  rest on `/refs/` and `/dissent/`; JAWS and TalkBack drop them from the outline. `<h3><button aria-expanded>` with the body `hidden="until-found"`, `<details>`
-  kept without JavaScript.
-- [ ] Tables without a name (accessibility §Tables): 349 of 844 on 316 pages (20 of 21 on `/lean/`); `aria-labelledby` to the heading above,
-  in the shared table builders.
 - [ ] Verification badges say what was read, and when, only in `title` (html §5): 916 on `/`, 345 on `/lean/`; out of reach for keyboard,
   touch and most screen readers. A toggletip (button and popover), or the same text in the drawer.
 - [ ] Grid map on touch: `touch-action: none` on a box up to 75 % of the viewport, so a swipe there never scrolls the page; a trade with
@@ -217,13 +212,12 @@ the atlas, not an item here.
   run on the GitHub mirror. Konrad to decide whether the kernel-checked comparator statements change the rule of
   2026-12-07.
 - [ ] New literature: until the weekly stage of the leads pipeline runs, go through the daily leads by hand (read up to
-  2026-12-25) and hand what is relevant to the literature campaign. To read next: 2612.32689 (Hurewicz image of $ko_{C_2}$).
+  2026-12-25) and hand what is relevant to the literature campaign.
 - [ ] Baer 2026 (arXiv 2609.23984; SPEC §2.3.2), what is left: the 127 groups for $n\geq36$ (the window reaches them since 2026-12-25; 83 of them have a value from Thomeier, with the same order); the groups behind the orders, where a source gives them
   (first the joint work with Balderrama, Belmont and Isaksen that the paper announces for the metastable groups).
-- [ ] Near-stable groups after Thomeier (`thomeier_near_stable_orders_38_87`), what is left: the groups behind the 66 orders. His Satz 1.7 (c) gives them on three spheres of each
-  stem $r\equiv6$ mod 8 where $[\iota_{r+1},\iota_{r+1}]$ is not divisible by 2; a source for that condition has to be read.
-- [ ] Toda 2003 at 3, what is left: the extensions behind the 61 orders in `toda_2003_3_primary_orders_58_78`; the stems 76 and 77 (his Proposition 6.3 leaves two cases); the cell $(5,79)$, where table 6.5
-  and Theorem 6.4 differ.
+- [ ] Near-stable groups after Thomeier (`thomeier_near_stable_orders_38_87`), what is left: the groups behind the 51 orders. For $r\equiv3$ and $7$ mod 8 his theorems give them where $[\nu_{r-2},\iota_{r-2}]$ is not divisible by 2; a source for that condition has to be read.
+- [ ] Toda 2003 at 3, what is left: the extensions behind the 61 orders in `toda_2003_3_primary_orders_58_78`; four groups in the stems 76 and 77 ($S^5$ depends on a case
+  that he leaves open, on $S^7$ the extension is open); the cells $(5,79)$ and $(17,77)$, where table 6.5 and Theorem 6.4 differ.
 - [ ] $C_2$-unstable atlas, beyond the equivariant degree (in since 2026-12-08): low stems. An arXiv search
   (2026-12-08) found no further unstable values; tom Dieck II.4 gives none for $p-q\leq1$.
 - [ ] Explicit rational stems over Spec ℤ (proposal C-25): DFJK Cor. 6.2 with Borel 1974 and Soulé 1979 gives
@@ -236,11 +230,12 @@ the atlas, not an item here.
   2-primary summands outside the image of J and the $\mu$ family from stem 30 on ($\mathbb{Z}/8$ in 44; $\mathbb{Z}/4$ in 34,
   38, 40, 60; the many $\mathbb{Z}/2$: Adams spectral sequence, tmf where a source says so). The 3-primary classes of
   stems 31–80 have their note since 2026-12-08.
-- [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at 3 from stem 33 on (Toda 2003, Theorem 5.3, has them to stem 45 and the orders agree with the atlas to stem 42), and at 2 in stem 33 from $S^{10}$ on, where the groups are not known;
-  the stable stems from 61 on (the data of Isaksen, Wang and Xu reach stem 95), and 30 to 60 by our own computation; matching the generators of Miyauchi and Mukai in the stems 31 and 32 with those of the pages of the stems; the motivic stems.
+- [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at 3 from stem 46 on (Toda 2003, Theorems 5.4 to 6.4), and at 2 in stem 33 from $S^{10}$ on, where the groups are not known;
+  the stable stems from 61 on (the data of Isaksen, Wang and Xu reach stem 95), and 30 to 60 by our own computation; which combinations of $\kappa_1$, $\{q\}$ and $\eta_5$ the elements $\overline{\nu\bar\kappa}$ and $\bar{\bar\sigma}$ of Miyauchi and Mukai are (stem 32); the motivic stems.
 - [ ] Bendersky–Davis 1992 (2-primary $v_1$-periodic homotopy of $\operatorname{SU}(n)$): only Theorem 1.1 was looked at, nothing entered. The atlas has no place for $v_1$-periodic groups; they could stand as an essay, or as a check of the 2-primary groups of $\operatorname{SU}(n)$.
 - [ ] Harris 1961, (1) to (3): the odd parts of $\pi_i(\operatorname{SO}(2m+1))$ where the atlas has only $\operatorname{Sp}(m)$ or the reverse. As a map rule this needs a base for the groups away from 2.
-- [ ] Over ℝ (SPEC §13.58). Open: whether Tables 5, 7 and 8 of Belmont–Isaksen are complete; the stable groups over ℝ in coweights 8 to 11 from stem 14 on, from our Ext and Tables 12 to 16 (no $C_2$-equivariant values are known to us there).
+- [ ] Over ℝ (SPEC §13.58). Open: the stable groups over ℝ in coweights 8 to 11 from stem 14 on (no $C_2$-equivariant values are known to us there). Tried 2026-12-26: in none of the stems 14 to 25 is the group forced by the degrees of the classes alone. It needs the Adams $d_2$ and $d_3$ of
+  Tables 12 and 13 on all of Ext, so products in Ext over ℝ beyond those with $h_0$ and $h_1$, then Tables 14 to 16.
 - [ ] Gant–Williams (2510.10033, Corollary 3.2 and p. 8): the integral motivic stems with $s\geq1$, $w\geq-1$ are the same over every algebraically closed field of characteristic $0$. A base rule carries completed
   values only (E095); let it carry integral ones where a source says so.
 - [ ] Frontier (`scripts/frontier.py`): the next cells of the list (the atlas-internal gaps of the first 32 are closed,
@@ -314,8 +309,6 @@ Needs Konrad:
   the weight grading of the statement (it is the ungraded module), and the products $h_i\cdot$ in Lean.
 - [ ] Ext in Lean beyond t ≤ 30 (over ℂ, classical, modulo τ): the fast check (`MotivicBitCheck.lean`) stops at 30 because it encodes ξ₁ to ξ₄ only. Next: a fifth variable, rows by weight and
   only modulo τ, one proof per degree; from t = 34 on `pairCheck` must allow units with a higher power of τ. The plan and the measurements are in `research/verified-programs.md` §7.
-- [ ] The dataset of Lin, Wang and Xu beyond stem 127: it lists 636 differentials longer than $d_2$ in the stems 128 to 159, and goes on to stem + filtration 261. Read what the authors claim for these stems; if it holds, ranges like those to stem 127, with much smaller upper ends than our bounds (128: 20 instead of 43). And the full map
-  to tmf in `scripts/tmf_map.py`, which lowers twelve bounds by 1 (`research/stem-bounds.md` §5).
 - [ ] Bounds for the stems 91 to 176 (`research/stem-bounds.md`; tmf is in): the next step towards groups, for instance lower bounds from the Hurewicz image of tmf (Behrens–Mahowald–Quigley 2020) in the stems 128 to 176.
 - [ ] The stems 94 to 127 one by one, from the data set of Lin, Wang and Xu (ranges: `/ext/large/#ranges`): what is open in stem 93 are three questions on multiplication by 2; in 94, 98, 101,
   104, 105 and 123 one factor 2 of the order, each one differential (`research/stems-beyond-90.md`, "One open factor 2"). Settle them, and for the 3-primary part beyond stem 106 (upper bounds to stem 158: `research/odd-primes.md` §3, shown on `/ext/odd/3/`). The tables of `/ext/odd/` are from runs of at most 4 minutes; the runs of an hour and 32 GB per prime are to be done when the machine is free. Open there for Konrad (§4): the bounds as cells, Table A3.5 to stem 1000 as entries, two entries for `/dissent/`, publishing `oddnov`.

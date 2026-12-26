@@ -90,7 +90,7 @@ the rules E and K 1,071 (`research/hidden-extensions.md` §4): 12 in the stems t
 **Stem 91 is settled**, not by our programs but by published tables: `classical_stable_pi_91_lwx`, from the data set of Lin, Wang and Xu and Lemma 5.65 of Isaksen, Wang
 and Xu.
 
-**The stems 92, 97 and the 2-primary parts of 109 and 110** are settled in the same way, the order in 93; for the others up to 127 there is a range (`data/ext/stem-ranges-lwx-2.json`).
+**The stems 92, 97 and the 2-primary parts of 109 and 110** are settled in the same way, the order in 93; for the others up to 173 there is a range (`data/ext/stem-ranges-lwx-2.json`).
 
 **One open factor 2.** Stem 109 had one and is settled (2026-12-23): $d_5(D_{11})$ is not zero, because it is not zero on the cofibre of τ, in the table of Isaksen, Wang and Xu and
 in ours; so `classical_stable_pi_109_two_primary_lwx`, and at most $2^4$ in stem 108. In the other six the ledger decides nothing. The data set (its version of 2025-02-15 is the latest) leaves

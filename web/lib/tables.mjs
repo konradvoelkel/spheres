@@ -268,3 +268,33 @@ export function fitTables(html, budget = 69) {
     return wrap + open + rest.slice(0, first.index) + row + rest.slice(first.index + first[0].length);
   });
 }
+
+/** Give every table without a caption or a name the heading above it as its name (accessibility §Tables): a screen reader
+ *  lists the tables of a page by name. A heading without an id gets one. */
+export function nameTables(html) {
+  let heading = null;
+  let made = 0;
+  const ids = new Map(); // where a heading without an id starts -> the id it gets
+  const named = html.replace(
+    /<(h[1-6])\b([^>]*)>|<table\b([^>]*)>(?!\s*<caption)/g,
+    (tag, h, headAttrs, tableAttrs, at) => {
+      if (h) {
+        heading = { at, id: /(?:^|\s)id="([^"]+)"/.exec(headAttrs)?.[1] };
+        return tag;
+      }
+      if (!heading || /\saria-label(ledby)?=/.test(tableAttrs)) return tag;
+      if (!heading.id) ids.set(heading.at, (heading.id = `table-heading-${++made}`));
+      return `<table${tableAttrs} aria-labelledby="${heading.id}">`;
+    },
+  );
+  let n = 0;
+  if (!made) return named;
+  // the headings keep their order: count those without an id that got one
+  const wanted = [...ids.keys()];
+  const starts = [...html.matchAll(/<h[1-6]\b/g)].map((m) => m.index);
+  const nth = new Map(wanted.map((at) => [starts.indexOf(at), ids.get(at)]));
+  return named.replace(/<h[1-6]\b/g, (tag) => {
+    const id = nth.get(n++);
+    return id ? `${tag} id="${id}"` : tag;
+  });
+}

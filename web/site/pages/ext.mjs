@@ -446,7 +446,7 @@ page(EXT.motivic.path, {
         : "") +
       '<a href="/data/ext/stem-bounds-2.json" download>the bounds [JSON]</a></p>\n' +
       `<h2 id="ranges">The stems ${[...RANGES.keys()][0]} to ${[...RANGES.keys()].at(-1)} by the dataset of Lin, Wang and Xu</h2>` +
-      "<p>Their machine proofs decide most differentials of the sphere in this range, far more than the program above " +
+      "<p>Their machine proofs decide most differentials of the sphere in this range, far more than the program above. The table ends where theirs is no longer complete " +
       '(<a href="https://doi.org/10.5281/zenodo.14272279">Zenodo 14272279</a>, <a href="https://arxiv.org/abs/2412.10876">arXiv 2412.10876</a>). ' +
       "Counting what their table leaves gives a range for the order of the 2-primary part. The count is the atlas’s: the upper end takes every undecided class as " +
       "surviving, the lower end lets every undecided differential hit a class where it can. In every stem up to 90 where the atlas has the group, the order lies in this range. " +
