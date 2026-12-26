@@ -1687,6 +1687,8 @@ homotopy to that of the spheres. They stand under the heading "Groups acting on 
   $\pi_i(\operatorname{SO}(2m+1))\cong\pi_i(\operatorname{Sp}(m))$ and $\pi_i(\operatorname{SO}(2m+2))\cong\pi_i(\operatorname{SO}(2m+1))\oplus\pi_i(S^{2m+1})$. From his splittings of $\operatorname{SU}(n)$ it follows by our own step, which he does not state (one common quotient $\operatorname{SU}(2m+1)/\operatorname{Sp}(m)=\operatorname{SU}(2m+2)/\operatorname{Sp}(m+1)$, and cancellation), that
   $\pi_i(\operatorname{SU}(2m+1))\oplus\pi_i(\operatorname{Sp}(m+1))\cong\pi_i(\operatorname{SU}(2m+2))\oplus\pi_i(\operatorname{Sp}(m))$.
   These are no map rules; `tests/test_harris_splittings.py` compares every cell where all terms are known.
+- **$\operatorname{Sp}(2)$ at odd primes.** At $p\geq5$, $\pi_i(\operatorname{Sp}(2))\cong\pi_i(S^3)\oplus\pi_i(S^7)$ for all $i$ (Mimura–Toda 1964, p. 239). At 3 two exact sequences determine the orders in degrees 8 to 36: the one of the bundle over $S^7$,
+  and one of our own with the groups of Toda's $Q_2^5$, the fibre of $S^5\to\Omega^2S^7$ (entry `sp2_degrees_30_to_36_integral`, `tests/test_sp2_odd_parts.py`).
 - **Sources**: `data/README.md`.
 - **Lean**: `lean/README.md`, "The groups in Lean".
 
