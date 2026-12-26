@@ -58,30 +58,20 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 
 ### Faults
 
-- [ ] Working notes in public text, what is left (task and decision numbers, file hashes, unlinked item ids): out of the data's notes or
-  rephrased, and into the pattern of `tests/test_public_notes.py`.
-- [ ] Raw `$...$` in the remark after a value with several summands ("contains … — the element $v_2^{32j}\bar\kappa$ …") on about 40 pages of families.
-- [ ] Phone: the menu takes three rows; the edge shadow of a wide table is invisible at the top of a long one (a radial gradient), no keyboard access
-  (`tabindex`); targets 1–3 px under 24 px.
 - [ ] Server repo (role `spheres`), not here: `immutable` with a year's max-age for the font files, a redirect for `//about/` (answers 200), HSTS
   `includeSubDomains`, `security.txt`.
-- [ ] Narrow table columns on a phone still break words ("Moti/vic, unst/able" in `/maps/`' "From → to", `/lean/`'s
-  atlas column, item pages' "Cells shown"): shorter labels or a stacked layout below 40rem.
 
 ### Accessibility (Google's Modern Web Guidance at `64a6d70`, read 2026-12-21; the quick fixes are in)
 
-- [ ] Verification badges say what was read, and when, only in `title` (html §5): 916 on `/`, 345 on `/lean/`; out of reach for keyboard,
-  touch and most screen readers. A toggletip (button and popover), or the same text in the drawer.
 - [ ] Grid map on touch: `touch-action: none` on a box up to 75 % of the viewport, so a swipe there never scrolls the page; a trade with
   panning (accessibility §5).
-- [ ] Drawer on phones: probably Shift+Tab reaches grid cells hidden behind it (not tested); `inert` on the covered map, or a `<dialog>` on
-  narrow screens (html §6).
 - [ ] Trusted Types (security): `require-trusted-types-for 'script'` with one policy for the few `innerHTML` sinks (`dom.js`, `cells.js`,
   `explorer.js`, `progress.js`), and a report endpoint; in the server repo and here.
-- [ ] Smaller: heading jumps h1 → h3 on `/lean/` and `/progress/`; the global `*` reset (`02-base.css`); a px breakpoint
-  (`17-logo-and-formulas.css`); `pre` and `.katex-display` scroll without `tabindex`; the zoomed-out map shows status by colour alone and no
-  `forced-colors` rule exists (likely blank in Windows High Contrast, untested); five font preloads on grid pages (two or three advised); a
-  screen-reader test of the hidden TeX marks (`u.tx`, `font-size: 0`).
+- [ ] Smaller: the global `*` reset (`02-base.css`); a px breakpoint (`17-logo-and-formulas.css`); the zoomed-out map shows status by
+  colour alone (its key says which); five font preloads on grid pages (two or three advised); the labels of the concept map are 10 px high to
+  the finger on a phone.
+- [ ] A test with a real screen reader and a real phone: the badges' texts (`reach.js`), the open drawer, the hidden TeX marks (`u.tx`,
+  `font-size: 0`), Windows' high contrast (so far only Chromium's emulation).
 
 ## M12 — Submissions
 

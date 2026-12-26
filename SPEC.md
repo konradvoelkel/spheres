@@ -1464,7 +1464,11 @@ Many comparison theorems hold only after completion; Dugger–Isaksen's $\mathbb
 - **The unstable classical atlas**: its static table ends at $S^{35}$ and stem 73 (`FIRST_PART`), as does the explorer's first drawing; the rest is added when the reader moves past
   the edge, asks for the whole grid or follows a link there. Its open cells are on two pages, to $S^{24}$ and from $S^{25}$ on (`OPEN_SPLIT`).
 - **The check**: `web/build.mjs` fails on an HTML page above 2 MB and on a `data-src` without its module.
-- **Column widths** (`fitTables` in `web/lib/tables.mjs`, for every page) are set by the build as `--cw` on the cells of the first row, so that no URL or Lean name widens the page. On a phone a wide table scrolls.
+- **Column widths** (`fitTables` in `web/lib/tables.mjs`, for every page) are set by the build as `--cw` on the cells of the first row with one cell in every column, so that no URL or Lean name widens the page. On a phone a wide table scrolls.
+- **Without a mouse** (`web/assets/reach.js`, on every page). A box that scrolls sideways is a stop for the Tab key while it does. A
+  badge for the verification is a button that shows what was checked, and when; the build writes it as text with a title, so the pages stay small. On
+  a screen of 34rem or less the page under the open drawer is `inert`. No heading skips a level. What can be pressed is 24 px high. With forced
+  colours the marks of the map, the bars and the pictures keep their own (`24-reach.css`). `web/e2e/access.spec.mjs` tests all of it.
 
 ### 13.24 Values shown as what they are
 
