@@ -2911,4 +2911,244 @@ theorem iriye_c2_stems_high_degree.s9_wm3 :
   sorry
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s9_wm3
 
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s15_w7  sha256:b1f0701b0e625391
+/-- Atlas table cell `c2_stems_adams_8_11.s15_w7`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s15_w7 :
+    Nonempty (TensorProduct ℤ (C2StablePi 15 7) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s15_w7
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s16_w8  sha256:04b2b0c5b253f9fb
+/-- Atlas table cell `c2_stems_adams_8_11.s16_w8`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/2)^7; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s16_w8 :
+    Nonempty (TensorProduct ℤ (C2StablePi 16 8) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s16_w8
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s17_w8  sha256:00dcf0fd8f929499
+/-- Atlas table cell `c2_stems_adams_8_11.s17_w8`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/2)^12; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s17_w8 :
+    Nonempty (TensorProduct ℤ (C2StablePi 17 8) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s17_w8
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s17_w9  sha256:70e9dd9a58e9e484
+/-- Atlas table cell `c2_stems_adams_8_11.s17_w9`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s17_w9 :
+    Nonempty (TensorProduct ℤ (C2StablePi 17 9) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s17_w9
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s18_w10  sha256:a24e483b75182457
+/-- Atlas table cell `c2_stems_adams_8_11.s18_w10`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/8 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s18_w10 :
+    Nonempty (TensorProduct ℤ (C2StablePi 18 10) ℤ_[2] ≃+ ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s18_w10
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s18_w8  sha256:d00450c03503e612
+/-- Atlas table cell `c2_stems_adams_8_11.s18_w8`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/8)^2 + Z/4 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s18_w8 :
+    Nonempty (TensorProduct ℤ (C2StablePi 18 8) ℤ_[2] ≃+ (ZMod 8 × ZMod 8) × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s18_w8
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s18_w9  sha256:edc074625182d269
+/-- Atlas table cell `c2_stems_adams_8_11.s18_w9`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/2)^8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s18_w9 :
+    Nonempty (TensorProduct ℤ (C2StablePi 18 9) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s18_w9
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s19_w10  sha256:83792f6d57024922
+/-- Atlas table cell `c2_stems_adams_8_11.s19_w10`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/8 + (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s19_w10 :
+    Nonempty (TensorProduct ℤ (C2StablePi 19 10) ℤ_[2] ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s19_w10
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s19_w11  sha256:494121e3605f5b3c
+/-- Atlas table cell `c2_stems_adams_8_11.s19_w11`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s19_w11 :
+    Nonempty (TensorProduct ℤ (C2StablePi 19 11) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s19_w11
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s19_w9  sha256:4837d689228a289a
+/-- Atlas table cell `c2_stems_adams_8_11.s19_w9`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/8 + Z/4 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s19_w9 :
+    Nonempty (TensorProduct ℤ (C2StablePi 19 9) ℤ_[2] ≃+ ZMod 8 × ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s19_w9
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s20_w10  sha256:14f35ab750705d50
+/-- Atlas table cell `c2_stems_adams_8_11.s20_w10`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/8 + Z/4 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s20_w10 :
+    Nonempty (TensorProduct ℤ (C2StablePi 20 10) ℤ_[2] ≃+ ZMod 8 × ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s20_w10
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s20_w11  sha256:005df8110646c507
+/-- Atlas table cell `c2_stems_adams_8_11.s20_w11`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s20_w11 :
+    Nonempty (TensorProduct ℤ (C2StablePi 20 11) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s20_w11
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s20_w12  sha256:7458d309b20fbc1b
+/-- Atlas table cell `c2_stems_adams_8_11.s20_w12`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s20_w12 :
+    Nonempty (TensorProduct ℤ (C2StablePi 20 12) ℤ_[2] ≃+ ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s20_w12
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s20_w9  sha256:e5fd09b507e7fe41
+/-- Atlas table cell `c2_stems_adams_8_11.s20_w9`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/8)^2 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s20_w9 :
+    Nonempty (TensorProduct ℤ (C2StablePi 20 9) ℤ_[2] ≃+ (ZMod 8 × ZMod 8) × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s20_w9
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s21_w10  sha256:939eb5c4963f697c
+/-- Atlas table cell `c2_stems_adams_8_11.s21_w10`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/8)^2 + Z/4 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s21_w10 :
+    Nonempty (TensorProduct ℤ (C2StablePi 21 10) ℤ_[2] ≃+ (ZMod 8 × ZMod 8) × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s21_w10
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s21_w11  sha256:f08c8d3b2e2bd752
+/-- Atlas table cell `c2_stems_adams_8_11.s21_w11`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/8 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s21_w11 :
+    Nonempty (TensorProduct ℤ (C2StablePi 21 11) ℤ_[2] ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s21_w11
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s21_w12  sha256:44f8a19e0d5ce320
+/-- Atlas table cell `c2_stems_adams_8_11.s21_w12`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s21_w12 :
+    Nonempty (TensorProduct ℤ (C2StablePi 21 12) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s21_w12
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s22_w11  sha256:6afe3559a875ac49
+/-- Atlas table cell `c2_stems_adams_8_11.s22_w11`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/8)^2 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s22_w11 :
+    Nonempty (TensorProduct ℤ (C2StablePi 22 11) ℤ_[2] ≃+ (ZMod 8 × ZMod 8) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s22_w11
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s22_w12  sha256:6dcd007b1c8130f9
+/-- Atlas table cell `c2_stems_adams_8_11.s22_w12`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/4 + (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s22_w12 :
+    Nonempty (TensorProduct ℤ (C2StablePi 22 12) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s22_w12
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s22_w13  sha256:0773b57bd808aea8
+/-- Atlas table cell `c2_stems_adams_8_11.s22_w13`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s22_w13 :
+    Nonempty (TensorProduct ℤ (C2StablePi 22 13) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s22_w13
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s23_w12  sha256:5360b568ab043527
+/-- Atlas table cell `c2_stems_adams_8_11.s23_w12`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/32 + Z/8 + (Z/4)^2 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s23_w12 :
+    Nonempty (TensorProduct ℤ (C2StablePi 23 12) ℤ_[2] ≃+ ZMod 32 × ZMod 8 × (ZMod 4 × ZMod 4) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s23_w12
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s23_w13  sha256:9f6d9a72725b5405
+/-- Atlas table cell `c2_stems_adams_8_11.s23_w13`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/8 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s23_w13 :
+    Nonempty (TensorProduct ℤ (C2StablePi 23 13) ℤ_[2] ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s23_w13
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s24_w13  sha256:ea8e9e5f707a2504
+/-- Atlas table cell `c2_stems_adams_8_11.s24_w13`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/8)^2 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s24_w13 :
+    Nonempty (TensorProduct ℤ (C2StablePi 24 13) ℤ_[2] ≃+ (ZMod 8 × ZMod 8) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s24_w13
+
+-- ATLAS-STUB-BEGIN: c2_stems_adams_8_11.s24_w14  sha256:c40271177d089ae2
+/-- Atlas table cell `c2_stems_adams_8_11.s24_w14`: $`C_2`-equivariant stable stems 15–24, coweights 8 to 11.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/4 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams_8_11/). -/
+theorem c2_stems_adams_8_11.s24_w14 :
+    Nonempty (TensorProduct ℤ (C2StablePi 24 14) ℤ_[2] ≃+ ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_adams_8_11.s24_w14
+
 end AtlasOfSpheres.C2Stable
