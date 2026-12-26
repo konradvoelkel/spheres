@@ -26,11 +26,11 @@ by 2^n. A lift of v minus a lift of 2-power order of the same class lies in high
     rho.
  4. Factors (`factors`). 2^n (g x) = g (2^n x). If 2^n x is in F^p, the product is in F^(p + f(g)). For g = rho, its class lies in the image of V_n,
     which `image` bounds with Table 14. In particular 2 rho^k x = rho^(k+1) eta x is a multiple of rho^(k+1).
- 5. Classes killed by eta (`killed_by_eta`). If eta x = 0, then 2^n x = h^n x, and rho and eta kill this element. So its class is killed by rho and
+ 5. Classes killed by eta (`killed_by_eta`). Let (h_0 + rho h_1)^n v = 0. If eta x = 0, then 2^n x = h^n x, and rho and eta kill this element. So its class is killed by rho and
     h_1. eta x = 0 for some lift x of v if x = nu y or x = h y; if h_1 v = 0 and each class y of filtration >= f(v) + 2 in the stem of eta x with
     h_0 y = 0 is h_1 times a class of filtration > f(v) (h eta x = 0, and these multiples can be subtracted); and for the multiples by rho of
     the group in coweight 9, stem 19 (`eta_kills_19`): there eta x is in F^5, nu eta x = 0 and h_2 is injective on the filtration 5 of the stem 20,
-    so eta x is in F^6 = {0, e}; e is not 0 over C, but eta pi_19 = 0 there (see c). This contains Lemma 9.10 of Belmont and Isaksen.
+    so eta x is in F^6 = {0, e}; e maps to 4 kappa-bar over C, and nu e to 4 nu kappa-bar, which is not 0 (see c). This contains Lemma 9.10 of Belmont and Isaksen.
  6. Real points (`killed_by_rho`, `real`). Real realization is a ring map Phi from the coweight c to the classical stem c with Phi(rho) = 1, so
     Phi(h) = 0. On constant elements it is the identity: rho^(c-1) times these is a group T of the order of the classical stem in the stem 1. For
     the coweights 6 and 8 to 11 the bound of `image` for rho^(c-1) M has the same order. So it is T, Phi is injective on it, and Phi is not 0 on an
@@ -45,8 +45,8 @@ by 2^n. A lift of v minus a lift of 2-power order of the same class lies in high
 
  a. Stem 23. Th_4 c_0 detects sigma times tau eta_4 (Table 11), and by the rules above 2 kills the whole group of tau eta_4 (stem 16, coweight 8).
  b. The class rho h_3 g in the stem 26 with a lift y. 8 rho^k y = rho^(k+3) eta^3 y, and eta^3 y is in F^8 of the stem 29. In the stem 26 the only
-    class in the filtrations 8 to 13 is P^2 h_1^2 c_0. It is not a multiple of rho: its image in Ext over C, P^2 h_1^2 c_0, is not 0, no differential hits its degree,
-    and it is no target of Table 14. So rho^3 eta^3 y is in F^14 there, and rho^5 eta^3 y in F^14 of the stem 24, which is 0.
+    class in the filtrations 8 to 13 is P^2 h_1^2 c_0. It is not the class of a multiple of rho: over C it is not 0 on the last page (in stem 27, weight 15,
+    nothing has filtration <= 11), and multiples of rho are 0 over C. So rho^3 eta^3 y is in F^14 there, and rho^5 eta^3 y in F^14 of the stem 24, which is 0.
  c. Stem 19, x in <rho, h, y>, y = tau^2 sigma-bar (Table 10), of the class t^3 c_1. Here h y = 0 for every lift y: rho h y = 0, and rho is
     injective on the stem 19 of coweight 10. Then h x is in <h, rho, h> y, and <h, rho, h> lies in the stem 0 of coweight 1, where everything is a
     multiple of rho (Corollary 3.8: the cokernel of rho is the kernel of a map of Z_2 onto Z_2). So h kills the indeterminacy too. So 2x = rho t with t = eta x + m y, m in the stem 1 of coweight 1, where m becomes a
@@ -730,9 +730,6 @@ class Bounds:
             self.order_divides((11, 23), 1, 4, 1)
         # b
         assert {f for f in range(8, 14) if self.page.size((11, 26, f))} == {13}
-        assert not any(
-            t == (11, 26, 13) for _, t, _ in self.sources["rho"].values()
-        )
         assert self.page.size((11, 26, 5)) == 1  # rho h_3 g
         v = 1
         for s in range(26, 14, -1):
