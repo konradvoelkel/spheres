@@ -32791,11 +32791,12 @@ tables:
     statement: >-
       $\pi_{20}(\operatorname{SU}(5))\cong\mathbb{Z}/7560\oplus\mathbb{Z}/2$, $\pi_{21}(\operatorname{SU}(5))\cong\mathbb{Z}/16$, $\pi_{22}(\operatorname{SU}(5))\cong\mathbb{Z}/2640\oplus\mathbb{Z}/6$ and $\pi_{22}(\operatorname{SU}(6))\cong\mathbb{Z}/166320\oplus\mathbb{Z}/6$. The 2-primary components are Ôguchi's; the odd parts are our argument, from Harris's splittings. No source at hand states these integral groups.
     sketch: >-
-      All groups are tensored with $\mathbb{Z}[1/2]$. (1) On $\pi_i(\operatorname{SU}(2m+1))$ complex conjugation has order $2$, so the group is the sum of the part it fixes and the part where it is $-1$; $\pi_i(\operatorname{Sp}(m))$ maps isomorphically onto the first (Harris, p. 413). So the sequence of $\operatorname{Sp}(m)\to\operatorname{SU}(2m+1)\to\operatorname{SU}(2m+1)/\operatorname{Sp}(m)$ splits: $\pi_i(\operatorname{SU}(2m+1))\cong\pi_i(\operatorname{Sp}(m))\oplus\pi_i(\operatorname{SU}(2m+1)/\operatorname{Sp}(m))$.
+      All groups are tensored with $\mathbb{Z}[1/2]$. (1) On $\pi_i(\operatorname{SU}(2m+1))$ complex conjugation has order $2$, so the group is the sum of the part it fixes and the part where it is $-1$; $\pi_i(\operatorname{Sp}(m))$ maps isomorphically onto the first (Harris, pp. 411 and 413). So the sequence of $\operatorname{Sp}(m)\to\operatorname{SU}(2m+1)\to\operatorname{SU}(2m+1)/\operatorname{Sp}(m)$ splits: $\pi_i(\operatorname{SU}(2m+1))\cong\pi_i(\operatorname{Sp}(m))\oplus\pi_i(\operatorname{SU}(2m+1)/\operatorname{Sp}(m))$.
       (2) $\operatorname{Sp}(m+1)$ is transitive on $S^{4m+3}=\operatorname{SU}(2m+2)/\operatorname{SU}(2m+1)$, so $\operatorname{SU}(2m+1)$ is transitive on $\operatorname{SU}(2m+2)/\operatorname{Sp}(m+1)$, with stabilizer $\operatorname{Sp}(m)$: the two quotients are one space $X$. (3) By Harris (1), $\pi_i(\operatorname{SU}(2m+2))\cong\pi_i(\operatorname{Sp}(m+1))\oplus\pi_i(X)$. (4) Finitely generated modules over $\mathbb{Z}[1/2]$ can be cancelled in sums, so $\pi_i(\operatorname{SU}(2m+2))$ and $\pi_i(\operatorname{Sp}(m+1))$ determine $\pi_i(X)$, and with $\pi_i(\operatorname{Sp}(m))$ they determine $\pi_i(\operatorname{SU}(2m+1))$. (5) Take $m=2$. In degree $20$ this gives $\pi_{20}(X)=\mathbb{Z}/945$ and in degree $21$ it gives $\pi_{21}(X)=0$; $\pi_{20}(\operatorname{Sp}(2))$ and $\pi_{21}(\operatorname{Sp}(2))$ have no odd torsion. (6) In degree $22$ use $S^5=\operatorname{SU}(4)/\operatorname{Sp}(2)\to X=\operatorname{SU}(5)/\operatorname{Sp}(2)\to S^9$: $\pi_{22}(S^5)$ and $\pi_{21}(S^5)$ have no odd torsion, so $\pi_{22}(X)\cong\pi_{22}(S^9)=\mathbb{Z}/3$. Adding $\pi_{22}(\operatorname{Sp}(2))=\mathbb{Z}/165$ and $\pi_{22}(\operatorname{Sp}(3))=\mathbb{Z}/10395$ gives $\operatorname{SU}(5)$ and $\operatorname{SU}(6)$. (7) The groups are finite, and $\mathbb{Z}[1/2]$ keeps every odd prime at once, so no prime is left out.
     techniques: []
     citations:
       - {ref: Oguchi1964, locator: 'Theorems (6.6) (p. 96) and (6.11) (p. 98)', note: 'the 2-primary components (oguchi_1964_unitary)'}
+      - {ref: Harris1961, locator: '§4, the proof of (3) (p. 411)', note: 'Sp(m) × SU(2m+1)/SO(2m+1) → SU(2m+1) is an isomorphism in cohomology away from 2, so π_i(Sp(m)) is a direct summand of π_i(SU(2m+1)) there'}
       - {ref: Harris1961, locator: '§6, the proof of (4), case k = n (p. 413)', note: 'away from 2, π_i(Sp(m)) maps isomorphically onto the part of π_i(SU(2m+1)) that complex conjugation fixes'}
       - {ref: Harris1961, locator: '(1) (p. 407)', note: 'away from 2, π_i(SU(2n)) ≅ π_i(Sp(n)) ⊕ π_i(SU(2n)/Sp(n)), for all i'}
       - {ref: Lundell1992, locator: 'the tables of π_{2n−1+k}(SU(n)), k = 9, 10 (pp. 254–255), and π_{4n+1+k}(Sp(n)), k = 7 to 9 (p. 256)', note: 'the groups of SU(6) and Sp(3)'}
@@ -32806,7 +32807,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        Harris read as rendered; steps (2) and (4) are ours and unrefereed. The rule $\pi_i(\operatorname{SU}(2m+1))\oplus\pi_i(\operatorname{Sp}(m+1))\cong\pi_i(\operatorname{SU}(2m+2))\oplus\pi_i(\operatorname{Sp}(m))$ away from $2$ holds in all 124 cases where the atlas had the four groups before, and the orders fit the exact sequences of $\operatorname{SU}(n)\to\operatorname{SU}(n+1)\to S^{2n+1}$ at every odd prime (`tests/test_harris_splittings.py`). Step (6) is ours too. Ôguchi's groups read again as rendered.
+        Harris read as rendered; steps (2) and (4) are ours and unrefereed. The rule $\pi_i(\operatorname{SU}(2m+1))\oplus\pi_i(\operatorname{Sp}(m+1))\cong\pi_i(\operatorname{SU}(2m+2))\oplus\pi_i(\operatorname{Sp}(m))$ away from $2$ holds in all 124 cases where the atlas had the four groups before, and the orders fit the exact sequences of $\operatorname{SU}(n)\to\operatorname{SU}(n+1)\to S^{2n+1}$ at every odd prime (`tests/test_harris_splittings.py`). Step (6) is ours too. Ôguchi's groups read again as rendered. A second instance of Claude recomputed the values (2026-12-26); still unrefereed.
     added: '2026-12-26'
     cells:
       - {target: {n: 5}, source: {i: 20}, value: {latex: '\mathbb{Z}/7560\oplus\mathbb{Z}/2', plain: 'Z/7560 + Z/2'}}
@@ -32825,10 +32826,11 @@ tables:
     statement: >-
       **The odd components, not the integral groups:** $\pi_{2n+10}$ and $\pi_{2n+11}$ of $\operatorname{SU}(n)$ for $n=7,9,11$, tensored with $\mathbb{Z}[1/2]$. They follow from the groups of $\operatorname{SU}(n+1)$, $\operatorname{Sp}(\frac{n-1}2)$ and $\operatorname{Sp}(\frac{n+1}2)$ in the same degree. No source at hand states them.
     sketch: >-
-      All groups are tensored with $\mathbb{Z}[1/2]$. (1) On $\pi_i(\operatorname{SU}(2m+1))$ complex conjugation has order $2$, so the group is the sum of the part it fixes and the part where it is $-1$; $\pi_i(\operatorname{Sp}(m))$ maps isomorphically onto the first (Harris, p. 413). So the sequence of $\operatorname{Sp}(m)\to\operatorname{SU}(2m+1)\to\operatorname{SU}(2m+1)/\operatorname{Sp}(m)$ splits: $\pi_i(\operatorname{SU}(2m+1))\cong\pi_i(\operatorname{Sp}(m))\oplus\pi_i(\operatorname{SU}(2m+1)/\operatorname{Sp}(m))$.
+      All groups are tensored with $\mathbb{Z}[1/2]$. (1) On $\pi_i(\operatorname{SU}(2m+1))$ complex conjugation has order $2$, so the group is the sum of the part it fixes and the part where it is $-1$; $\pi_i(\operatorname{Sp}(m))$ maps isomorphically onto the first (Harris, pp. 411 and 413). So the sequence of $\operatorname{Sp}(m)\to\operatorname{SU}(2m+1)\to\operatorname{SU}(2m+1)/\operatorname{Sp}(m)$ splits: $\pi_i(\operatorname{SU}(2m+1))\cong\pi_i(\operatorname{Sp}(m))\oplus\pi_i(\operatorname{SU}(2m+1)/\operatorname{Sp}(m))$.
       (2) $\operatorname{Sp}(m+1)$ is transitive on $S^{4m+3}=\operatorname{SU}(2m+2)/\operatorname{SU}(2m+1)$, so $\operatorname{SU}(2m+1)$ is transitive on $\operatorname{SU}(2m+2)/\operatorname{Sp}(m+1)$, with stabilizer $\operatorname{Sp}(m)$: the two quotients are one space $X$. (3) By Harris (1), $\pi_i(\operatorname{SU}(2m+2))\cong\pi_i(\operatorname{Sp}(m+1))\oplus\pi_i(X)$. (4) Finitely generated modules over $\mathbb{Z}[1/2]$ can be cancelled in sums, so $\pi_i(\operatorname{SU}(2m+2))$ and $\pi_i(\operatorname{Sp}(m+1))$ determine $\pi_i(X)$, and with $\pi_i(\operatorname{Sp}(m))$ they determine $\pi_i(\operatorname{SU}(2m+1))$. Here $m=3,4,5$, and the groups on the right are the atlas's integral groups, from Lundell's tables.
     techniques: []
     citations:
+      - {ref: Harris1961, locator: '§4, the proof of (3) (p. 411)', note: 'Sp(m) × SU(2m+1)/SO(2m+1) → SU(2m+1) is an isomorphism in cohomology away from 2, so π_i(Sp(m)) is a direct summand of π_i(SU(2m+1)) there'}
       - {ref: Harris1961, locator: '§6, the proof of (4), case k = n (p. 413)', note: 'away from 2, π_i(Sp(m)) maps isomorphically onto the part of π_i(SU(2m+1)) that complex conjugation fixes'}
       - {ref: Harris1961, locator: '(1) (p. 407)', note: 'away from 2, π_i(SU(2n)) ≅ π_i(Sp(n)) ⊕ π_i(SU(2n)/Sp(n)), for all i'}
       - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 9, 10 (pp. 254–255)', note: 'the groups of SU(8), SU(10), SU(12)'}
@@ -32838,7 +32840,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        Harris read as rendered; steps (2) and (4) are ours and unrefereed. The rule $\pi_i(\operatorname{SU}(2m+1))\oplus\pi_i(\operatorname{Sp}(m+1))\cong\pi_i(\operatorname{SU}(2m+2))\oplus\pi_i(\operatorname{Sp}(m))$ away from $2$ holds in all 124 cases where the atlas had the four groups before, and the orders fit the exact sequences of $\operatorname{SU}(n)\to\operatorname{SU}(n+1)\to S^{2n+1}$ at every odd prime (`tests/test_harris_splittings.py`).
+        Harris read as rendered; steps (2) and (4) are ours and unrefereed. The rule $\pi_i(\operatorname{SU}(2m+1))\oplus\pi_i(\operatorname{Sp}(m+1))\cong\pi_i(\operatorname{SU}(2m+2))\oplus\pi_i(\operatorname{Sp}(m))$ away from $2$ holds in all 124 cases where the atlas had the four groups before, and the orders fit the exact sequences of $\operatorname{SU}(n)\to\operatorname{SU}(n+1)\to S^{2n+1}$ at every odd prime (`tests/test_harris_splittings.py`). A second instance of Claude recomputed the values (2026-12-26); still unrefereed.
     added: '2026-12-26'
     cells:
       - {target: {n: 7}, source: {i: 24}, value: {latex: '\mathbb{Z}/10395\oplus\mathbb{Z}/3', plain: 'Z/10395 + Z/3'}}
@@ -34422,7 +34424,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        The argument is ours and unrefereed. It rests on two groups; the order $9$ of $\pi_{29}(\operatorname{Sp}(4))$ at $3$ follows also from other lines of Lundell's table: $\pi_{29}(\operatorname{Sp}(5))$ and $\pi_{31}(S^{19})$ vanish at $3$, $\pi_{30}(\operatorname{Sp}(4))$ and $\pi_{30}(\operatorname{Sp}(5))$ both have order $81$ and $\pi_{30}(S^{19})$ has order $9$.
+        The argument is ours and unrefereed. It rests on two groups; that $\pi_{29}(\operatorname{Sp}(4))$ is $\mathbb{Z}/9$ at $3$ follows also from other lines of Lundell's table. At $3$, $\pi_{31}(S^{19})=0$, and $\pi_{30}(\operatorname{Sp}(4))$ and $\pi_{30}(\operatorname{Sp}(5))$ both have order $81$, so $\pi_{30}(\operatorname{Sp}(4))\to\pi_{30}(\operatorname{Sp}(5))$ is an isomorphism. Hence $\pi_{30}(S^{19})=\mathbb{Z}/9$ maps one-to-one into $\pi_{29}(\operatorname{Sp}(4))$, and onto it, since $\pi_{29}(\operatorname{Sp}(5))=0$. A second instance of Claude recomputed the values (2026-12-26); still unrefereed.
     added: '2026-12-26'
     cells:
       - {target: {n: 3}, source: {i: 29}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}}
@@ -34591,7 +34593,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        Harris read as rendered: the statements hold for all $i$ and all $m$. The groups of the spheres and of $\operatorname{Sp}(m)$ are the atlas's, read earlier. For $n=7,8$ the value rests on our argument for $\operatorname{Sp}(3)$, unrefereed. The orders fit the exact sequences of $\operatorname{SO}(n)\to\operatorname{SO}(n+1)\to S^n$ at every odd prime (`tests/test_harris_splittings.py`).
+        Harris read as rendered: the statements hold for all $i$ and all $m$. The groups of the spheres and of $\operatorname{Sp}(m)$ are the atlas's, read earlier. For $n=7,8$ the value rests on our argument for $\operatorname{Sp}(3)$, unrefereed. The orders fit the exact sequences of $\operatorname{SO}(n)\to\operatorname{SO}(n+1)\to S^n$ at every odd prime (`tests/test_harris_splittings.py`). A second instance of Claude recomputed the values (2026-12-26); still unrefereed.
     added: '2026-12-26'
     cells:
       - {target: {n: 7}, source: {i: 29}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}}

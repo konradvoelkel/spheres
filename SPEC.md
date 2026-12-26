@@ -1665,7 +1665,8 @@ homotopy to that of the spheres. They stand under the heading "Groups acting on 
 - **J.** Two map rules from Adams (1966), in the stable range $n\ge i+2$: one-to-one for $i\equiv0,1\pmod8$, onto for $i=1,3,7,11$. In the other degrees $i=4s-1$ the image is the summand of `adams_image_of_j_summand`.
 - **Values at 2.** Where the literature gives 2-primary components only, they have `localization: {kind: completion, at: 2}`, never an integral value.
 - **Values away from 2.** Where only the odd part is known, the item stands on the base `integral` with `localization: {kind: inversion, at: [2]}` (§13.41): all odd primes at once, so no base of its own. By Harris (1961, 1962), away from 2 and for all $i\ge2$,
-  $\pi_i(\operatorname{SO}(2m+1))\cong\pi_i(\operatorname{Sp}(m))$, $\pi_i(\operatorname{SO}(2m+2))\cong\pi_i(\operatorname{SO}(2m+1))\oplus\pi_i(S^{2m+1})$ and $\pi_i(\operatorname{SU}(2m+1))\oplus\pi_i(\operatorname{Sp}(m+1))\cong\pi_i(\operatorname{SU}(2m+2))\oplus\pi_i(\operatorname{Sp}(m))$.
+  $\pi_i(\operatorname{SO}(2m+1))\cong\pi_i(\operatorname{Sp}(m))$ and $\pi_i(\operatorname{SO}(2m+2))\cong\pi_i(\operatorname{SO}(2m+1))\oplus\pi_i(S^{2m+1})$. From his splittings of $\operatorname{SU}(n)$ it follows by our own step, which he does not state (one common quotient $\operatorname{SU}(2m+1)/\operatorname{Sp}(m)=\operatorname{SU}(2m+2)/\operatorname{Sp}(m+1)$, and cancellation), that
+  $\pi_i(\operatorname{SU}(2m+1))\oplus\pi_i(\operatorname{Sp}(m+1))\cong\pi_i(\operatorname{SU}(2m+2))\oplus\pi_i(\operatorname{Sp}(m))$.
   These are no map rules; `tests/test_harris_splittings.py` compares every cell where all terms are known.
 - **Sources**: `data/README.md`.
 - **Lean**: `lean/README.md`, "The groups in Lean".
