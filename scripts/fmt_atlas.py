@@ -54,6 +54,7 @@ COMMON = [
     "terms",
     "shift",
     "from_base",
+    "integral",
     "between",
     "summands",
     "property",

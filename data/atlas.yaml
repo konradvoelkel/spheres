@@ -7775,6 +7775,38 @@ rules:
         $2$ and $\eta$ to completion at $2$ are the atlas's steps.
     added: '2026-12-11'
     localization: {kind: completion, at: 2}
+  - id: gant_williams_alg_closed_char0_from_c
+    atlas: motivic_stable
+    title: The integral stems over algebraically closed fields of characteristic $0$
+    kind: base_change
+    where: s >= 1 and w >= -1
+    from_base: C
+    integral: true
+    base: {id: alg_closed, requires: [char_0]}
+    level: sections
+    status: proved
+    statement: >-
+      For every algebraically closed field $k$ of characteristic $0$, $s\geq1$ and $w\geq-1$, there is an isomorphism of integral groups
+      $\pi_{s,w}(\mathbb{1}_k)\cong\pi_{s,w}(\mathbb{1}_{\mathbb{C}})$, and these groups are finite. For $w\leq-2$ the group over a field $k$ has the further summand $H^{-s}(k;\mathbb{Z}(-w))$, which the
+      Beilinson–Soulé conjecture says is $0$; at $s=0$ the source makes no such comparison; in degree $(-1,-1)$ the group is $k^\times$, which depends on $k$. In characteristic $p>0$ the source says nothing.
+    sketch: >-
+      Corollary 3.2: for $s\neq0$, $w\geq-1$ and $(s,w)\neq(-1,-1)$, $\pi_{s,w}(\mathbb{1}_k)$ is the product of the groups $\pi_{s,w}(\mathbb{1}^\wedge_p)$ over all primes $p$. These are finite $p$-groups, $0$ for $s<2p-3$ (Proposition 3.1),
+      and do not depend on $k$: the paper quotes Röndigs–Østvær's rigidity theorem for this. Putting the two together is the atlas's step.
+    techniques:
+      - {id: adams_novikov_spectral_sequence, role: contributory}
+    citations:
+      - {ref: GantWilliams2026, locator: 'Corollary 3.2 (v3, p. 10)', note: 'k algebraically closed of characteristic 0; s ≠ 0, w ≥ −1, (s,w) ≠ (−1,−1): π_{s,w}(1) → ∏_p π_{s,w}(1^∧_p) is an isomorphism'}
+      - {ref: GantWilliams2026, locator: '§3, the sentence after (7) (v3, p. 8)', note: 'the homotopy groups of the p-completions do not depend on the choice of k, after Röndigs–Østvær'}
+      - {ref: GantWilliams2026, locator: 'Proposition 3.1 (v3, p. 8)', note: 'for s ≠ 0 the group π_{s,w}(1^∧_p) is a finite p-group, 0 for s < 2p − 3'}
+      - {ref: GantWilliams2026, locator: 'Remark 3.7 (v3, p. 13)', note: 'the comparison through the algebraic closure of Q, stated for realization where 0 ≤ w ≤ s/2 + 1'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages 2, 8, 10, 11 and 13 of arXiv 2510.10033v3. The paper does not state the comparison of two fields in one sentence for this whole range; it follows from Corollary 3.2 and the sentence on p. 8. Röndigs–Østvær's
+        theorem itself was not read.
+    added: '2026-12-26'
   - id: bbx_alg_closed_eta_from_c
     atlas: motivic_stable
     title: Over an algebraically closed field of characteristic $\neq2$, the stems completed at $2$ and $\eta$ are those of $\mathbb{C}$

@@ -76,7 +76,7 @@ CODES: dict[str, str] = {
     "E091": "a citation of a reference marked `not_seen` that is not `second_hand`",
     "E094": "an open value bounded `nonzero` where a value or a vanishing rule says 0",
     "E093": "an item conditional on an effort not yet in mathlib or complete is not `unverified` (SPEC §13.27)",
-    "E095": "base rule ill-formed (from_base on a rule of another kind or missing, not a completion, not at sections level, or carrying a base to itself)",
+    "E095": "base rule ill-formed (from_base on a rule of another kind or missing, neither a completion nor integral values that a source gives, not at sections level, or carrying a base to itself)",
     "E096": "exact sequence contradicted by its groups: rank, order, exponent or number of generators (SPEC §13.33)",
     "E097": "exact sequence ill-formed (its three groups over different bases, or a shift of an unknown parameter)",
     "E098": "the orders of an element table's basis of a cell do not give the cell's value (SPEC §13.39)",

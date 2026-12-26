@@ -388,12 +388,20 @@ def _carried_agrees(
             over = next((b for b in targets if covers(c, b, requires)), None)
             if over is None:
                 continue
-            how = compare_values(A, A.plain_term(plain), plain, c.term, c.plain)
+            term, there = c.term, c.plain
+            if r.get("integral") and c.sheaf:
+                # a sheaf value of the target counts by its group there; where the atlas does not know
+                # that group (`W(k)`), there is nothing to compare
+                sv = A.sections_value(c, over)
+                if not sv or sv["origin"] == "formal":
+                    continue
+                term, there = A.plain_term(str(sv["plain"])), str(sv["plain"])
+            how = compare_values(A, A.plain_term(plain), plain, term, there)
             if how in DISAGREE:
                 yield Finding(
                     DISAGREE[how],
                     f"{r['id']}: {k.group_tex(t, s)} = {plain} over {r['from_base']} "
-                    f"but {c.plain} from {c.origin_id} over {over}",
+                    f"but {there} from {c.origin_id} over {over}",
                     P,
                 )
 

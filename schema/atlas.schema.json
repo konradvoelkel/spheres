@@ -2042,7 +2042,11 @@
         },
         "from_base": {
           "type": "string",
-          "description": "For kind base_change (SPEC §13.29): the base whose values the rule carries, at its `localization` (a completion), to every base of `base` (with its `requires`) at the cells of `where`, at sections level. The values arrive marked `transport`, with the rule's localization and hypotheses, status and verification the weaker of the value's and the rule's."
+          "description": "For kind base_change (SPEC §13.29): the base whose values the rule carries, at its `localization` (a completion) or, with `integral`, as integral values, to every base of `base` (with its `requires`) at the cells of `where`, at sections level. The values arrive marked `transport`, with the rule's localization and hypotheses, status and verification the weaker of the value's and the rule's."
+        },
+        "integral": {
+          "const": true,
+          "description": "For kind base_change (SPEC §13.29): the rule carries integral values, in place of a `localization`. `where` names the range and `citations` the source, at a locator. The validator (E095) accepts it only where a source gives integral values: in a motivic stable atlas between algebraically closed fields of characteristic 0, for s >= 1 and w >= -1."
         },
         "between": {
           "type": "array",
