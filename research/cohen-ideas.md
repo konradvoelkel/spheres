@@ -51,7 +51,7 @@ The paper refers to Cohen's course of 1987 for the proof; we do not have it. **W
 Let $P^m(q)=S^{m-1}\cup_qe^m$. One might expect $q$ to kill its homotopy groups. It does not.
 
 - For $p>3$, $n>1$, $k>0$ the groups $\pi_{2p^kn-1}(P^{2n+1}(p^r))$ and $\pi_{4p^kn-2p^k-1}(P^{2n}(p^r))$ contain $\mathbb{Z}/p^{r+1}$: Cohen–Moore–Neisendorfer, *Torsion in homotopy groups*, Theorem 1.4, p. 123 (read). The first case is $\mathbb{Z}/25$ in $\pi_{19}(P^5(5))$.
-- At 2: $\pi_{3+8t}(P^5(4))$ contains $\mathbb{Z}/8$, and $\pi_{7+8t}(P^9(2^r))$ contains $\mathbb{Z}/2^{r+1}$ for $r=2,3$, for all $t\geq1$: Amelotte–Cohen–Luo, arXiv:2111.03944v1, Theorem 6.6, p. 20 (read). The proof of Theorem 6.5 there gives an element of order 8 in $\pi_7(P^5(4))$.
+- At 2: $\pi_{3+8t}(P^5(4))$ contains $\mathbb{Z}/8$, and $\pi_{7+8t}(P^9(2^r))$ contains $\mathbb{Z}/2^{r+1}$ for $r=2,3$, for all $t\geq1$: Amelotte–Cohen–Luo, arXiv:2111.03944v1, Theorem 6.6, p. 20 (read). The proof of Theorem 6.5 there gives an element of order 8 in $\pi_7(P^5(4))$. For $P^5(4)$ the proof shows an element of order at least 8, but not why it generates a direct summand (helper).
 - **By hand (ours).** At 2, $\pi_7(S^4)$ is $\mathbb{Z}\nu_4\oplus\mathbb{Z}/4\,E\nu'$ with $[\iota_4,\iota_4]=2\nu_4-E\nu'$. A map of degree $d$ sends $\nu_4$ to $d^2\nu_4-\tfrac{d(d-1)}{2}E\nu'$, and in $P^5(d)$ both this and $d[\iota_4,\iota_4]$ become zero. For $d=4$ what is left of $\pi_7(S^4)$ is
   $\mathbb{Z}/8\oplus\mathbb{Z}/2$. For $d=8$ it is $\mathbb{Z}/16\oplus\mathbb{Z}/4$. So the element of order $2d$ is $\nu_4$. This uses the formula that `from-unstable-to-stable` already has.
 - If $X$ is simply connected with nonzero reduced mod $p$ homology, $p>3$, then $p\,\pi_*(\Sigma^2X)$ is not finite: *Torsion in homotopy groups*, Corollary 14.4, p. 166 (read in the text layer).
@@ -92,7 +92,7 @@ All seen on the page by the main session. Preprints and notes; the printed versi
 | Cohen–Johnson, arXiv:math/0509533v1, Proposition 1.6(2), p. 3 | "for $n=1,3,7,15,31,63$" and "$2k+1$" | $2n+1$ in both | as printed it would settle $S^{127}$, which the paper calls unknown (helper) |
 | Cohen–Wu 2008, Example 3.3(3), p. 174 | $V_r=B_{1,r}+\cdots+B_{r-1,r}$ | the sum stops at $B_{n-q+1,r}$ | the paper's own examples (1) and (2) and the line below |
 
-The helper reports more in the same texts: a wrong generator in Lemma 23.6 of the notes, and two slips on p. 13 of math/0409307. The wrong cohomology of commuting triples in $SU(2)$ in arXiv:math/0603197 was corrected by the authors (*Math. Ann.* 347, 2010).
+The helper reports more in the same texts: a wrong generator in Lemma 23.6 of the notes, two slips on p. 13 of math/0409307, and in Cohen–Johnson, Theorem 1.7 (pp. 4–5), a number $z$ whose formula is one too large against the paper's own example. The wrong cohomology of commuting triples in $SU(2)$ in arXiv:math/0603197 was corrected by the authors (*Math. Ann.* 347, 2010).
 
 ### 2.8 Open questions (stated; later answers not searched)
 
