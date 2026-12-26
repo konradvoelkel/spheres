@@ -2,17 +2,19 @@
 
 Continues [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md) (quoted as "N"), same notation.
 
-**Draft of 2026-12-27, ours and not refereed. No second reading yet; nothing of it is in the atlas.**
+**Ours, and not refereed.** Written in one session of Claude on 2026-12-27. §1 to §5 were gone through by two others, one for SL and one for Sp: they found no error in the tables, corrected three sentences of the text and supplied the steps marked (*); the first has read these. No mathematician has read any of it.
+
+**§6 has had no second reading yet.**
 
 k has characteristic 0 and contains Q̄. K_i = K^M_i, K^Q Quillen's sheaves. A . B has the subsheaf A and the quotient B. For a group G and the lowest cell A^d∖0 of its stable quotient (d = n+1 for SL_n, 2m+2 for Sp_{2m}) put w = b − d, b the weight.
 
 ## 1. Tools
 
 1. **Constants.** M(Q̄) for a sheaf M below. A product [x]c with c a constant of finite order vanishes over Q̄, as units of Q̄ are divisible. If M = M' + (constants) with M'(Q̄) = 0 then M = M' ⊕ M(Q̄), by specialization.
-2. **Divisible parts.** By the lemma of N §5, H^{i,j}(F;Z), i < j, is divisible. Every homomorphism from it to a group of bounded exponent is 0. Its torsion is the image of H^{i−1,j}(F;Q/Z) = K_{i−1}(F) ⊗ Q/Z: constant for i = 1, 0 for i ≤ 0. In K^Q_j the graded pieces are H^{2q−j,q}, and the Chern classes c_q map the piece q ≤ j−1 to the corresponding piece H^{2q−j,q} on the cell A^q∖0 of SL/SL_n by ±(q−1)!. That map is onto, and its kernel is the (q−1)!-torsion.
-3. **Chains.** If c is a constant with hc = 0 or of finite order, then c·K^MW_j has the layers K_j/(order of c), η c·K_{j+1}, η²c·K_{j+2}, …, from the top. Each step does not split as long as the next class η^i c is not 0: a section contracts to a lift of a generator killed by η.
+2. **Divisible parts.** By the lemma of N §5, H^{i,j}(F;Z), i < j, is divisible. Every homomorphism from it to a group of bounded exponent is 0. Its torsion is the image of H^{i−1,j}(F;Q/Z) = K_{i−1}(F) ⊗ Q/Z: constant for i = 1, 0 for i ≤ 0. The graded pieces of K^Q_j are the whole groups H^{2q−j,q}, q ≤ j (*): the differentials of the motivic spectral sequence have finite order and start at divisible groups. Without Q̄ this is false (*The K-book*, VI, 4.3). In weight b the class c_{q+b} maps the piece q < j to H^{2q−j,q} on the cell A^{q+b}∖0 of SL/SL_n, by ±(q+b−1)!. That map is onto, and its kernel is the torsion of that order. The pieces H^{i,j} with i ≤ 0 are uniquely divisible; where the target has no such piece they give no relation (*), as what is left of it has bounded exponent.
+3. **Chains.** If c is a constant with hc = 0 or of finite order, then c·K^MW_j has the layers K_j/(order of c), η c·K_{j+1}, η²c·K_{j+2}, …, from the top. (c[x^m] = m·c[x], as ηc[−1] = 0.) Each step does not split as long as the next class η^i c is not 0: a section contracts to a lift of a generator killed by η, and a lift over k differs from the constant one by products of units with lower classes, which times η are again such products and cannot cancel a constant (*).
 4. **Realization.** A constant with a non-zero complex realization is not 0. All orders of constants below are found from the cells; the groups π_a(SU(n)), π_a(Sp(m)) are quoted for η-multiples and as tests.
-5. **The 1-stem and the 2-stem.** For w ≤ 0, π_{w+1,w}(1) has the layers K_{2−w}/24·ν, K_{1−w}/2·ηη_top, K_{−w}/2·η_top, H^{−1−w,−w}, with η²η_top = 12ν. For w ≤ −1, π_{w+2,w}(1) has the layers K_{4−w}/2·ν², K_{1−w}/24·ζν, K_{−w}/2·η_top², K_{−1−w}/2·θ, H^{−2−w,−w}, with ηθ = η_top², ηη_top² = 12ζν (N §5, §6).
+5. **The 1-stem and the 2-stem.** For w ≤ 0, π_{w+1,w}(1) has the layers K_{2−w}/24·ν, K_{1−w}/2·ηη_top, K_{−w}/2·η_top, H^{−1−w,−w}, with η²η_top = 12ν. For w ≤ −1, π_{w+2,w}(1) has the layers K_{4−w}/2·ν², K_{1−w}/24·ζν, K_{−w}/2·η_top², K_{−1−w}/2·θ, H^{−2−w,−w}, with ηθ = η_top², ηη_top² = 12ζν (N §5, §6). In these weights the exact sequences of Röndigs–Spitzweck–Østvær simplify, as ρ = 0 and H^{i,j}/2 = 0 for i < j (*).
 
 ## 2. The second unstable sheaf π_n(SL_n), n ≥ 3
 
@@ -23,7 +25,7 @@ U_w = π_n(SL_n)_{−b} is an extension of Λ = ker(K^Q_{−w} → π_n(SL/SL_n)
 - *The divisible part* H^{−1−w,−w} of cell 0 is covered by K^Q_{1−w}, and the kernel gives no new relation: its elements are products of symbols with constants of weight n−1, which go to 0 over Q̄.
 - *Λ.* K^Q_{−w} → K_{−w} (n odd) or hK^MW_{−w} ≅ K_{−w} (n even) is n! on K_{−w}, and 0 on the rest up to that. So Λ = 0 for w = 0, μ_{n!} for w = −1, K_1/n! for w = −2, and K_2/n! . K_3^ind for w = −3. Let c be the constant of order n! in weight n; it exists as Q_{−1}(Q̄) = 0. Λ is c·K_{−1−w}, for w ≥ −2.
 - *ηc.* It is a constant in weight n+1, so in Z/2·η_top for n even and 0 for n odd. For n even c is the boundary of the generator ι of the bottom cell, and ηc realizes to ∂(ι∘η) ≠ 0 in π_{2n+1}(SU(n)) = Z/2, as π_{2n+2}(SU) = 0. So **ηc = η_top** for n even.
-- *K_3^ind splits off* for w = −3. U/prod = K_3^ind, prod the subsheaf generated by products with symbols; prod(Q̄) = 0 gives the section on K_3^ind(Q̄), and K_3^ind(F)/K_3^ind(Q̄) is uniquely divisible, so the section extends in one way.
+- *K_3^ind splits off* for w = −3. U/prod = K_3^ind, prod the subsheaf generated by products with symbols (*): prod has bounded exponent e, so e : U → U factors as φ : K_3^ind → U; φ kills the e-torsion, which is constant and lifts to torsion of the same order as U(Q̄) = K_3^ind(Q̄); so φ/e is a section.
 
 Write [A | B | C] for a chain, from the bottom, in which no step splits.
 
@@ -47,7 +49,7 @@ w = −3, weight n−2: raise every index in the table for w = −2 by one and a
 
 w = −1 is N §6. V_w is an extension of Λ = ker(K^Q_{1−w} → π_{n+1}(SL/SL_n)_{−b}) by P/K^Q_{2−w}. Notation of N §6; e is the class there with ηe ∈ {0, (g/2)δ}.
 
-- *P/K^Q_{2−w}.* The products of N §6 with one more symbol for each step, by the same relations. The divisible parts H^{−2−w,−w} on cell 0 and H^{−1−w,1−w} on cell 1 are covered by K^Q. The kernel of that map consists of products of symbols with the constants that occur for w = −1, so it kills θ[x] for n odd and nothing for n even.
+- *P/K^Q_{2−w}.* The products of N §6 with one more symbol for each step, by the same relations. The divisible parts H^{−2−w,−w} on cell 0 and H^{−1−w,1−w} on cell 1 are covered by K^Q. The kernel of that map consists of products of symbols with the constants that occur for w = −1, so it kills θ[x] for n odd and nothing for n even; for w = −3 also of the torsion constants of H^{1,3}, which go to 0, as P(Q̄) has only uniquely divisible parts there (*). For 8 ∤ n the class 12ζν is γ[−1], which K^Q kills; this ends the chain (*).
 - *Λ for w = −2.* K^Q_3 → π_{n+1}(SL/SL_n)_{−b}: on K_3^ind it is n! to H^{1,2} on cell 0, on K_3 it is R (or R/2) on cell 1. The constants of finite order in the target are 0. So Λ = ζ·K_2 ⊕ Z/n!, ζ·K_2 = e·K_2 ≅ K_2/R or K_2/(R/2).
 - *The constant c*, of order n!, in weight n−1. As in §2, ηc = θ for n even and 0 for n odd.
 - *w = −3.* Λ = e·K_3 ⊕ c·K_1, extended by H^{0,2}(Z). The latter is uniquely divisible, so it is a direct summand. (Röndigs–Spitzweck–Østvær, Remark 2.39, say that H^{0,2} = 0 can be deduced from the literature; we have not checked this and do not use it.)
@@ -71,8 +73,8 @@ g = (24,m+2). r = (2m+1)! for m even, 2(2m+1)! for m odd. The top cell A^{2m+4}�
 - *Bottom.* GW^{2−b}_{1−w} is 0 for (m odd, w = 0, −1); K_3^ind for (m odd, −2), as GW^0_3 = K^Q_3/K_3; generated by classes that go to 0 (N §3) and by H^{1,2} for m even; and H^{2,3} . Z/2 for (m odd, −3). It covers the divisible part and no more. So the bottom is B_w with the layers K_{2−w}/g·ν, K_{1−w}/2·ηη_top, K_{−w}/2·η_top, and 12ν ≠ 0 in Z/g exactly for m ≡ 6 mod 8.
 - *m odd.* GW^{2−b}_{−w} = Z (w = 0), K_1 (−1), GW^0_2 = K_2 ⊕ Z/2 (−2), GW^1_3 (−3), with the layers K_3, K_1/2, Z/2. On K_j the map is multiplication by r/2 times h, the constants of finite order go to 0. So Λ = 0; μ_r; K_1/r ⊕ Z/2; and for w = −3 the layers K_2/r, K_1/2, Z/2. Let c be the constant of order r in weight 2m+1 and v the one of order 2 in weight 2m.
 - *m even.* GW^{2−b}_{−w} = K^MW_{−w} for −3 ≤ w ≤ 0. The form is (r/2)h under (Q̄), so Λ = I^{1−w} ⊕ ζ_r·K_{−1−w} (the second for w ≤ −1). The first is s·K^MW_{1−w} for a constant s in weight 2m+3 that lifts the generator of W^0. s can be chosen with 2s = 0, as π_{4m+4}(Sp(m)) = (Z/2)² and the two layers over Q̄ map isomorphically to it; then hs = 0 and s·K^MW_{1−w} ≅ I^{1−w} splits off. In weight 2m+4 the same with π_{4m+5}(Sp(m)) = Z/g ⊕ Z/2.
-- *ηc = η_top*: the realization ∂(ι∘η) is not 0 in π_{4m+3}(Sp(m)) = Z/2, as π_{4m+4}(Sp) → π_{4m+4}(Sp/Sp(m)) is 0.
-- *ηv = (r/2)c, m odd.* v realizes to xη², x a generator of π_{4m−1}(Sp). xη³ = x∘12ν is the boundary of an extension of x to the cofibre of 12ν. In KO the class 1 extends over that cofibre to 1 + u² modulo KO_4 = Z·2u² (e_R(ν) = 1/24). So the degree on S^{4m+3} is r/2 modulo r, which is not 0. For m = 1 this is η³ = 6ν' in π_6(S³).
+- *ηc = η_top*: c realizes to a generator of π_{4m+2}(Sp(m)) = Z/r (*): it is the Bockstein of a class β' over Z/r that lifts a generator β of the stable group with coefficients Z/r; if c were a multiple of a prime l | r, then (r/l)β' would come from π_{4m+3}(Sp(m)) = Z/2, but it is not 0 in Z/r on S^{4m+3}. The realization ∂(ι∘η) is not 0 in π_{4m+3}(Sp(m)) = Z/2, as π_{4m+4}(Sp) → π_{4m+4}(Sp/Sp(m)) is 0.
+- *ηv = (r/2)c, m odd.* The kernel of η on GW^0_2 is H(K_2), so η maps v to a generator of ker(K_1 → K_1, x ↦ x²), that is to −1 = ζ_r^{r/2} (*). The same over C: v realizes to xη², x a generator of π_{4m−1}(Sp). xη³ = x∘12ν is the boundary of an extension of x to the cofibre of 12ν. In KO the class 1 extends over that cofibre to 1 + u² modulo KO_4 = Z·2u² (e_R(ν) = 1/24). So the degree on S^{4m+3} is r/2 modulo r, which is not 0. For m = 1 this is η³ = 6ν' in π_6(S³).
 
 | m | w = 0, weight 2m+2 | w = −1, weight 2m+1 |
 |---|---|---|
@@ -92,7 +94,7 @@ For m even also: weight 2m+4: Z/g ⊕ W; weight 2m+3: K_1/g ⊕ Z/2 ⊕ W.
 
 g = (24,m+2), N' = 24/g, t = (2m+3)!/N' for m odd and 2(2m+3)!/N' for m even, r as in §4.
 
-- *P* (N §3 with more symbols): K_{4−w}/2·ν² for m even; γ·K^MW_{2−w} = I^{3−w} ⊕ K_{2−w}, not split for m ≡ 6 mod 8; the layers K_{1−w}/g·ζν, K_{−w}/2·η_top², K_{−1−w}/2·θ with 12ζν ≠ 0 exactly for m ≡ 6 mod 8; the divisible part. The products of the 1-stem of the top cell with ν lie in K_{4−w}/2·ν², by N §5.
+- *P* (N §3 with more symbols): K_{4−w}/2·ν² for m even; I^{3−w} ⊕ γ·K_{2−w}, and for m ≡ 6 mod 8 instead γ·K^MW_{2−w}, a non-split extension of K_{2−w} by I^{3−w}; the layers K_{1−w}/g·ζν, K_{−w}/2·η_top², K_{−1−w}/2·θ; the divisible part. For m ≢ 6 mod 8 the class 12ζν is γ[−1], which is not 0 in P but is killed by the stable group, as −1 is a t-th power; for m ≡ 6 mod 8 it is not 0 in the value (*). The products of the 1-stem of the top cell with ν lie in K_{4−w}/2·ν², by N §5.
 - *Image of GW^{2−b}_{2−w}.* It acts on K_{2−w} by t and covers the divisible part. The other classes are products of symbols with constants of finite order that go to 0.
 - *Λ = ker(GW^{2−b}_{1−w} → …), m odd.* GW^3_2 = 0 (w = −1). GW^0_3 = K_3^ind (w = −2): Λ = Z/r, generated by a constant c' of weight 2m; the forgetful map K_3^ind → K_3^ind is 2 and the cell gives (2m+1)!. GW^1_4 = H^{2,3} . Z/2 (w = −3): Λ = c'·K_1 ⊕ Z/2.
 - *Λ, m even.* GW^1_2 = K^MW_1·η_top/(2,η²), GW^2_3 with H^{1,2} on top, GW^3_4 with H^{2,3}. The classes of η_top go to 0; from the others one gets c' of order r in weight 2m. Let f, of weight 2m+2, be the constant of order 2 over η_top (N §3). ηf is a lift e as in N §3, so η²f = (t/2)γ ≠ 0. So f·K^MW_{−w} and γ·K^MW_{2−w} form a chain K_{2−w}/t ǀ K_{1−w}/2 ǀ K_{−w}/2.
@@ -116,8 +118,50 @@ g = (24,m+2), N' = 24/g, t = (2m+3)!/N' for m odd and 2(2m+3)!/N' for m even, r 
 | even, ≢ 6 mod 8 | K_7/2 ⊕ I⁶ ⊕ [K_5/t ǀ K_4/2 ǀ K_3/2] ⊕ K_4/g ⊕ [K_3/2 ǀ K_2/2 ǀ K_1/r] |
 | 6 mod 8 | K_7/2 ⊕ [I⁶ ǀ K_5/t ǀ K_4/2 ǀ K_3/2] ⊕ [K_4/g ǀ K_3/2 ǀ K_2/2 ǀ K_1/r] |
 
-## 6. Tests
+## 6. Down to weight 0
+
+**SL_n, n ≥ 3, all weights b ≤ n−2 (w ≤ −3).** Put K^ind_j = K^Q_j/K_j; under (Q̄) it is a successive extension of the divisible sheaves H^{2q−j,q}, 2 ≤ q < j. Then 0 → prod_w → π_n(SL_n)_{−b} → K^ind_{−w} → 0, where prod_w has the form of the table for w = −2 with the indices raised:
+
+| n | prod_w |
+|---|---|
+| 0 mod 8 | [K_{2−w}/g ǀ K_{1−w}/2 ǀ K_{−w}/2 ǀ K_{−1−w}/n!] ⊕ K_{1−w}/R |
+| 2, 4, 6 mod 8 | [K_{2−w}/g ǀ K_{1−w}/R] ⊕ [K_{1−w}/2 ǀ K_{−w}/2 ǀ K_{−1−w}/n!] |
+| 1, 3, 7 mod 8 | K_{2−w}/g' ⊕ K_{1−w}/(R/2) ⊕ K_{−1−w}/n! |
+| 5 mod 8 | [K_{2−w}/g' ǀ K_{1−w}/(R/2)] ⊕ K_{−1−w}/n! |
+
+*Proof.* As in §2. (i) Λ → K^ind_{−w} is onto: K^Q_{−w} → K_{−w} is n! on K_{−w}, so modulo n!K_{−w} it factors through K^ind_{−w}, which is divisible, and is 0. The kernel is the n!-torsion c·K_{−1−w} of K_{−w}. (ii) Relations: K^Q_{1−w} covers the part H^{−1−w,−w} of cell 0. Its pieces with q < −w map to a group of bounded exponent, so to the image of the rest. The kernel on H^{−1−w,−w} is the n!-torsion, products of K_{−2−w} with torsion constants of weight n−1, which go to 0. ∎
+
+For b = 0 this is the sheaf π_n(SL_n) itself. Example: **π_3(SL_3) = (K_6/3 ⊕ K_5/12 ⊕ K_3/6) . K^ind_4**, and K^ind_4 has the layers H^{2,3} and H^{0,2}. For w = −3 the extension splits (§2); for w ≤ −4 we do not decide it.
+
+The same for π_{n+1}(SL_n), n ≥ 4, w ≤ −4: products as in §3 with raised indices, and the quotient K^Q_{1−w} modulo its pieces q ≥ −w.
+
+**Sp_{2m}, m ≥ 1.** §4 holds for m = 1 too: d = 4, the 1-stem is stable there (Asok–Bachmann–Hopkins, Theorem 7.2.1, d ≥ 4), a ≡ ±3, g = 3, r = 12, and ηv = 6c is η³ = 6ν'. One weight further, w = −4, weight 2m−2:
+
+- The bottom is as before, its divisible part H^{3,4} covered by GW_5.
+- m odd: GW^2_4 has the layers K_4, K_2/2, K_1/2 and H^{0,2} (their Theorem 2.38; H^{0,2} is uniquely divisible, see §3). Let v' be the constant of order 2 in weight 2m−1 (§4, w = −3). ηv' = v, as they realize to xη and xη². Λ = c·K_3 + v·K_2 + v'·K_1 + H^{0,2}.
+- m even: GW^0_4 = K^MW_4 . H^{0,2}, and Λ = I⁵ ⊕ c·K_3 ⊕ H^{0,2}.
+- H^{0,2} is uniquely divisible and the rest has bounded exponent or (I⁵, K_j/N) exponent 2 and N, so it is a direct summand.
+
+| m | w = −4, weight 2m−2 |
+|---|---|
+| odd | K_6/g ⊕ [K_5/2 ǀ K_4/2 ǀ K_3/r ǀ K_2/2 ǀ K_1/2] ⊕ H^{0,2} |
+| even, ≢ 6 mod 8 | K_6/g ⊕ [K_5/2 ǀ K_4/2 ǀ K_3/r] ⊕ I⁵ ⊕ H^{0,2} |
+| 6 mod 8 | [K_6/g ǀ K_5/2 ǀ K_4/2 ǀ K_3/r] ⊕ I⁵ ⊕ H^{0,2} |
+
+So for m = 1 **the whole sheaf π_3(S^{3,2}) = π_3(SL_2)**, under (Q̄), from weight 4 down:
+
+| b | π_3(SL_2)_{−b} |
+|---|---|
+| 4 | K_2/3 ⊕ K_1/2 ⊕ Z/2 |
+| 3 | K_3/3 ⊕ [K_2/2 ǀ K_1/2] ⊕ μ_12 |
+| 2 | K_4/3 ⊕ [K_3/2 ǀ K_2/2 ǀ K_1/12] ⊕ Z/2 |
+| 1 | K_5/3 ⊕ [K_4/2 ǀ K_3/2 ǀ K_2/12 ǀ K_1/2] ⊕ Z/2 |
+| 0 | K_6/3 ⊕ [K_5/2 ǀ K_4/2 ǀ K_3/12 ǀ K_2/2 ǀ K_1/2] ⊕ H^{0,2} |
+
+*Over C* the constants are π_7, π_6, π_5, π_4 of S³: Z/2, Z/12, Z/2, Z/2.
+
+## 7. Tests
 
 - *Contraction.* Each table contracts to the one before it.
-- *Over C*, π_a with a = i + b: §2: Z/2 or 0, Z/n!, 0, 0 for a = 2n+1, 2n, 2n−1, 2n−2 (torsion). §3: Z/n!, 0. §4 and §5: Z/2, Z/r, then Z/2 (m odd) or 0, then for §4 the same: π_{4m+3}, π_{4m+2}, π_{4m+1}, π_{4m} of Sp(m). The values Z/n!, Z/r are no input.
+- *Over C*, π_a with a = i + b: §2: Z/2 or 0, then Z/n! for a = 2n+1, 2n; §3: Z/n! for a = 2n. For a < 2n the comparison theorem does not apply (for w = −3 in §2 the torsion Q/Z of K_3^ind(C) belongs to π_{2n−1}(SU(n)) = Z). §4 and §5: Z/2, Z/r, then Z/2 (m odd) or 0, then for §4 the same: π_{4m+3}, π_{4m+2}, π_{4m+1}, π_{4m} of Sp(m). The values Z/n!, Z/r are no input.
 - *Odd primes.* For SL_5 the layers prime to 6 are K_4/5, K_4/7, K_2/5, Z/5 in §3, w = −2, and K_4/5, K_2/5, K_3^ind in §2, w = −3: those of the rule in `motivic-groups-odd-primes.md`, whose proof is different (H^{2,3}(Z/5) = K_2/5, H^{0,2}(Z/5) = Z/5).
