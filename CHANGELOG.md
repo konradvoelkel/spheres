@@ -5,6 +5,9 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **New essay: [Segal's conjecture in the table](https://spheres.konradvoelkel.com/notes/segals-conjecture/)**: why the $C_2$-equivariant stems of weight 0 are the cohomotopy of the infinite projective space, with the groups up to stem 11 compared with a table of 1967.
+- **After works of J. F. Adams**: ten Toda brackets with their values in the essay on [the image of J](https://spheres.konradvoelkel.com/notes/image-of-j/#brackets-inside-the-image); [the edge](https://spheres.konradvoelkel.com/ext/classical/#edge) of the classical Ext chart, drawn and tested in the filtrations 1 to 90; where exactly real K-theory gains its factor 2;
+  Adams named as the source of the numbers 24, 240, 504, …; two new entries on the [Corrections page](https://spheres.konradvoelkel.com/corrections/) (a bracket in *On the groups J(X). IV*, three differentials in the lectures of 1961). No value of the atlas changes.
 - **99 new groups of $\operatorname{SO}(n)$, in degrees 30 to 36** (before: up to degree 29), for $17\leq n\leq37$, after a theorem of Barratt and Mahowald and a table that Mahowald printed in 1967. The odd parts are ours and unrefereed. The same table and rule give every
   group up to degree 29 that we had from other sources, for $n\geq13$ ([`/so/`](https://spheres.konradvoelkel.com/so/)).
 - **New essay: [the root invariant](https://spheres.konradvoelkel.com/notes/the-root-invariant/)**, Mahowald's rule that turns 2 into $\eta$, $\eta$ into $\nu$, $\nu$ into $\sigma$: the definition, the first case by hand, and tables of the known first values.

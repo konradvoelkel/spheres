@@ -87,3 +87,9 @@ On other even spheres this fails at the prime 2 but holds after 2 is inverted, w
 
 The suspensions of the last three maps generate the stems 1, 3 and 7, which are $\mathbb{Z}/2$, $\mathbb{Z}/24$ and $\mathbb{Z}/240$. All of them lie in the [image of J](/notes/image-of-j/), which is the whole stem in these three cases
 ([Freed 2012](/refs/#ref-Freed2012Bordism), (5.56)). The first bundle gives multiplication by 2 in stem 0.
+
+The cup product does not show that $\eta$ stays nonzero after suspension, because products vanish in a suspension. Adams's e-invariant does, in one line ([Adams 1966](/refs/#ref-Adams1966), Example 7.4, p. 41). Let $L$ be the canonical line bundle on $\mathbb{CP}^2$ and $x$ its first Chern class. The Chern character of $L-1$ is
+$$
+e^x-1=x+\tfrac12x^2 .
+$$
+The coefficient $\frac12$ on the upper cell is the invariant. Another choice of the class changes it by a whole number, so in $\mathbb{Q}/\mathbb{Z}$ it is not zero, and it does not change under double suspension. If a suspension of $\eta$ were trivial, the two cells would come apart and the invariant would be 0.

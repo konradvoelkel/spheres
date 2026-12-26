@@ -81,6 +81,8 @@ $$
 $$
 shows that $\pi_2$ of the mod 2 Moore spectrum $C2$ has order 4. So it is $\mathbb{Z}/4$ [@Rondigs2019Moore, §1, p. 1], although 2 kills both $\pi_2$ and $\pi_1$ of the sphere.
 
+**In the image of J** a bracket can be computed with fractions: [ten examples](/notes/image-of-j/#brackets-inside-the-image).
+
 ## Over the complex numbers
 
 Motivic brackets have a weight as well, and it adds up. Over $\mathbb{C}$, after 2-completion, $\langle2,\eta,2\rangle$ lies in weight 1 and $\eta^2$ in weight 2. The value is $\tau\eta^2$ [@Isaksen2019StableStems, Table 23]: the element [$\tau$](/notes/what-tau-is/) makes up the difference.

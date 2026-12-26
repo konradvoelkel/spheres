@@ -583,3 +583,11 @@ checked again by a second reader:
   $R(2^i)$ with the rows 0 to 8 of Mahowald's Table 4.1, and the names $\mu$, $\zeta$ for Behrens's $\bar\alpha_5$, $\bar\alpha_{6/2}$. Mahowald–Ravenel print the bound $m\geq2n+1$; their own example $R(\nu)=\sigma$ has $n=3$, $m=5$. The essay does not use the bound.
 - **Exponents**, section on $\operatorname{Sp}(n)$. Read: Bendersky–Davis–Mahowald 1995, pp. 320 and 321 on page images, p. 369 in the text layer. The comparison with 20 groups is ours (`tests/test_symplectic_v1_periodic.py`).
 - **Kervaire invariant one**, two additions. Read on page images: notes of a talk by Mahowald and Goerss (2010), pp. 8 and 9; Cohen–Jones–Mahowald 1985, pp. 101 and 118. The table of the spheres of origin has no proof in the talk; Crabb–Knapp, named there, was not read.
+
+## Log, 2026-12-26 (Claude: after works of J. F. Adams)
+
+- **Brackets in the image of J** (`image-of-j`). Read on page images: Adams, *On the groups J(X). IV* (Topology 5, 1966), pp. 41, 44, 45 and 53–56. The ten examples recomputed from Theorems 11.1 and 11.5 with Corollaries 11.6 and 11.7 (`tests/test_image_of_j_brackets.py`): nine agree, the first example of Theorem 11.5 does
+  not (`adams_1966_bracket_j3_2j3_12`, ours). The proofs were not read. The correction in Topology 7 (1968), p. 331, was not to be had. That $\langle\nu,8,\nu\rangle=8\sigma$ follows from the formula is our step.
+- **The edge of the chart** (`/ext/classical/#edge`). Read: Adams's lectures of 1961 (Lecture Notes in Mathematics 3, 1964), pp. 55, 61 and 62 on page images, where the edge is stated without proof; Ravenel 2003, Theorem 3.4.5(a) (p. 87), text layer, with a proof that leaves details to the reader. Both forms agree. Compared with the large table in the filtrations 1 to 90 (`tests/test_ext_edge.py`).
+- **Segal's conjecture** (new essay, and a paragraph in the history). Read: Adams 1982, pp. 202–204, and the Bourbaki exposé 645, p. 258, on page images; Carlsson 1984, pp. 189–190, text layer. Ours: which torsion the completion removes, and the comparison of the groups for $n=1,\dots,11$ with column 1 of Mahowald's Table 4.1 (`tests/test_segal_weight_zero.py`).
+- **Two corrections**: `adams_1966_bracket_j3_2j3_12` and `adams_1964_lectures_d3_h2h4`, both concluded by us. The edition of 1969 of the lectures was not seen.

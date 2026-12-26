@@ -1,6 +1,6 @@
 # Ideas for the atlas from the works of J. F. Adams
 
-> 2026-12-26. The third of the ten mathematicians Konrad asked for, after [`snaith-ideas.md`](snaith-ideas.md) and [`mahowald-ideas.md`](mahowald-ideas.md). **Nothing here is decided.** The list of works, with what was obtained and read, is
+> 2026-12-26. The third of the ten mathematicians Konrad asked for, after [`snaith-ideas.md`](snaith-ideas.md) and [`mahowald-ideas.md`](mahowald-ideas.md). **Built on 2026-12-26 (Konrad): 1 to 5; 6 to 8 are undecided.** The list of works, with what was obtained and read, is
 > [`adams-bibliography.md`](adams-bibliography.md).
 
 John Frank Adams, 1930–1989, worked in Manchester and Cambridge. The atlas already rests on the theorem on Hopf invariant one, on the papers J(X) I, III and IV, and on the spectral sequence that has Adams's name. This note lists only what is not in the atlas yet.

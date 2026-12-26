@@ -31,7 +31,7 @@ and the framing restricts on each to the Lie framing. So 24 copies of $\nu$ boun
 
 The surface does not show that $12\nu\neq0$. For this one needs an invariant that is defined on the whole stem and takes a value of order 24 on $\nu$.
 
-Adams's e-invariant does it. In its complex form it sends the J-image of a generator of $\pi_3(U)$ to $\pm B_2/2=\pm1/12$ in $\mathbb{Q}/\mathbb{Z}$, where $B_2=1/6$ is the second Bernoulli number. So the order of the stem is divisible by 12. The same construction with real K-theory gains the missing factor 2 ([Hatcher, Vector Bundles and K-Theory](/refs/#ref-HatcherVBKT), Theorem 4.7 and §4.1). The two halves together
+Adams's e-invariant does it. In its complex form it sends the J-image of a generator of $\pi_3(U)$ to $\pm B_2/2=\pm1/12$ in $\mathbb{Q}/\mathbb{Z}$, where $B_2=1/6$ is the second Bernoulli number. So the order of the stem is divisible by 12. The same construction with real K-theory gains the missing factor 2: in this stem the complex invariant is twice the real one ([Adams 1966](/refs/#ref-Adams1966), Proposition 7.14, p. 44; [Hatcher, Vector Bundles and K-Theory](/refs/#ref-HatcherVBKT), Theorem 4.7 and §4.1). The two halves together
 give 24.
 
 This argument works in every stem $4n-1$. It is the subject of the essay on [the image of J](/notes/image-of-j/). By Euler's formula $\zeta(1-2n)=-B_{2n}/2n$ one can also say that 24 is the denominator of
@@ -48,7 +48,7 @@ This is the first case of a rule. For even $n$ let $w_n$ be the largest $m$ such
 | $w_n$ | 24 | 240 | 504 | 480 | 264 | 65520 | 24 |
 | stem $2n-1$ | 3 | 7 | 11 | 15 | 19 | 23 | 27 |
 
-The number $w_n$ is the order of the [image of J](/notes/image-of-j/) in the stem $2n-1$. The definition is known from the K-theory of number rings ([Snaith 2005](/refs/#ref-Snaith2005RelativeK0), p. 2 of the preprint), and the proof is elementary:
+The number $w_n$ is the order of the [image of J](/notes/image-of-j/) in the stem $2n-1$. Adams introduced it as $m(n)$, by its prime factors, and characterized it as the highest common factor of the numbers $k^N(k^n-1)$ for all $k$ and a large $N$ ([Adams 1966](/refs/#ref-Adams1966), pp. 53–54, from part II of the series). The definition with units is also used in the K-theory of number rings ([Snaith 2005](/refs/#ref-Snaith2005RelativeK0), p. 2 of the preprint). The proof is elementary:
 
 - **An odd prime $p$.** The units modulo $p^r$ form a cyclic group of order $p^{r-1}(p-1)$. So $a^n\equiv1$ holds for all of them exactly if $p-1$ divides $n$ and $p^{r-1}$ divides $n$. If $p-1$ divides $n$, then $w_n$ contains $p$ once more often than $n$ does; otherwise it does not contain $p$.
 - **The prime 2.** For $r\geq3$ the largest order of a unit modulo $2^r$ is $2^{r-2}$. So $w_n$ contains 2 two times more often than $n$ does.

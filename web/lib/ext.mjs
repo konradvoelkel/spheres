@@ -353,6 +353,9 @@ export const LEAN_TO = 30;
 /** Is this class of the sphere or of the cofibre of τ in the range of the theorems? */
 export const leanVerified = (c) => c.stem + c.f <= LEAN_TO;
 
+/** Adams's edge: Ext^{f, f+stem} at 2 is zero for 0 < stem < edgeStem(f), and not at edgeStem(f) (f ≥ 1). */
+export const edgeStem = (f) => 2 * f - [1, 1, 2, 3][f % 4];
+
 /** The classes of the h₀-tower of stem 0 the table below a chart writes out; the circles above them link the stem. */
 export const TOWER = 4;
 const UX = 32; // one stem: 32 of them fill the page
@@ -366,8 +369,9 @@ const TOP = 12;
  * stem 0 (or those of the classes marked `inf`) and the h₁-towers have no end and leave by an arrow. Every circle links to its class in the table below the charts, which
  * is the chart as text: the drawing itself is hidden from screen readers and its links are no tab stops. Differentials (`d`) are
  * lines one stem back and r up, d₄ and longer ones in one style. `ux`: the width of a stem, for crowded parts.
+ * `edge`: the first stem with a class in filtration f ≥ 1, drawn as steps.
  */
-export function extChart(cs, from, to, ux = UX) {
+export function extChart(cs, from, to, ux = UX, edge = null) {
   const near = cs.filter((c) => c.tower < 2 && c.stem >= from - 3 && c.stem <= to + 3);
   const inside = (c) => c.stem >= from && c.stem <= to;
   const endless = (c) => c.inf ?? c.stem === 0;
@@ -396,6 +400,12 @@ export function extChart(cs, from, to, ux = UX) {
       `<path class="g" d="M${LEFT} ${Y(f)}H${W - 10}"/><text x="${LEFT - 6}" y="${Y(f) + 4}" text-anchor="end">${f}</text>`,
     );
   const out = [];
+  if (edge) {
+    const x = (stem) => r1(mid(stem) - ux / 2);
+    const fs = Array.from({ length: top }, (_, i) => i + 1).filter((f) => edge(f) >= from && edge(f) <= to);
+    const steps = fs.map((f) => `H${x(edge(f))}V${Y(f) - UY / 2}`);
+    if (fs.length) out.push(`<path class="edge" d="M${from ? LEFT : x(edge(fs[0]))} ${Y(fs[0]) + UY / 2}${steps.join("")}"/>`);
+  }
   for (const i of [2, 1, 0]) {
     const plain = [];
     const tau = [];

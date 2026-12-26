@@ -5121,6 +5121,19 @@ references:
       the stable stems.
     read: >-
       Read in a scan of the journal version: pp. 67–68, p. 69 (to Theorem 1.6), and the reference list.
+  - id: Adams1964Lectures
+    type: book
+    authors: [J. F. Adams]
+    title: Stable homotopy theory
+    year: 1964
+    venue: Lecture Notes in Mathematics, Springer (lectures at Berkeley in 1961, notes by A. T. Vasquez)
+    volume: '3'
+    doi: 10.1007/978-3-662-15942-2
+    contains: >-
+      The edge of the Adams $E_2$ page at the prime 2 and the periodicity near it (Lecture 5, pp. 61–62), stated without proof there;
+      a table of differentials (Appendix to Lecture 4, p. 55).
+    read: >-
+      Read in the edition of 1964: pp. 55, 61 and 62. There is an edition of 1969, which we have not seen.
   - id: Adams1966
     type: article
     authors: [J. F. Adams]
@@ -5136,7 +5149,7 @@ references:
     read: >-
       Read in the journal version, pp. 21–22, where §1 states the results on the stable stems $\pi^S_r$:
       Theorems 1.1–1.6 (image of the stable $J$-homomorphism $J:\pi_r(SO)\to\pi^S_r$ and the elements $\mu_r$).
-      Also §7, pp. 41–46, on the $e$-invariants. The proofs of §§8–12 were not read; a correction appeared in Topology 7 (1968), 331 (not read).
+      Also §7, pp. 41–46, on the $e$-invariants, and pp. 53–56 (§11: Toda brackets, the numbers $m(t)$). The proofs of §§8–12 were not read; a correction appeared in Topology 7 (1968), 331 (not read).
   - id: KervaireMilnor1958
     type: incollection
     authors: [John W. Milnor, Michel A. Kervaire]
@@ -50382,6 +50395,70 @@ problems:
         known from there only. The proofs were not checked.
     added: '2026-12-26'
 errata:
+  - id: adams_1966_bracket_j3_2j3_12
+    kind: misprint
+    title: 'Adams, J(X) IV, p. 55: the bracket $\langle j_3,2j_3,12\rangle$ is $8j_7$, not $0$'
+    statement: >-
+      The first of the examples on Theorem 11.5 prints $\{j_3,2j_3,12\iota\}=0$ modulo $12j_7$. By the theorem itself the bracket is $8j_7$ modulo $12j_7$. At the prime $3$, Corollary 11.6 gives the
+      e-invariant $-12\cdot\frac12\cdot\frac16\cdot\frac1{12}=-\frac1{12}$, while the indeterminacy consists of the multiples of $\frac{12}{240}=\frac1{20}$, which is a 3-adic integer. So the 3-primary part is not zero. At $2$ it is zero.
+    correction:
+      ref: Adams1966
+      place: '§11, Examples on Theorem 11.5, first line (p. 55)'
+      printed: '$\{j_3,2j_3,12\}=0$ mod $12j_7$'
+      correct: '$\{j_3,2j_3,12\}=8j_7$ mod $12j_7$'
+    sources:
+      - {ref: Adams1966, locator: '§11, Examples on Theorem 11.5 (p. 55)', says: '$\{j_3,2j_3,12\}=0$ mod $12j_7$'}
+      - {ref: Adams1966, locator: 'Corollary 11.6 (p. 56)', says: 'at an odd prime $e\{h,g,q\iota\}=-q\frac{b-c}{a-c}e(Sg)e(h)$'}
+      - {ref: Adams1966, locator: 'Example 7.17 (p. 45)', says: '$e(j_3)=\frac1{24}$, $e(j_7)=-\frac1{240}$ for the real invariant'}
+    about:
+      - {atlas: classical_stable, source: {k: 7}}
+    resolution:
+      state: resolved
+      text: >-
+        The value follows from the formula one page later. The other nine examples of the paper agree with the formulas.
+      by:
+        - {ref: Adams1966, locator: 'Corollaries 11.6 and 11.7 (p. 56)'}
+      basis: atlas
+    atlas_choice: 'The essay on the image of $J$ gives $8j_7$. No group of the atlas depends on it.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Pages 45 and 53–56 read on page images of the journal version. The recomputation is ours (`tests/test_image_of_j_brackets.py`). A correction by the author, Topology 7 (1968), p. 331, was not to be had; it may name this line.
+    added: '2026-12-26'
+  - id: adams_1964_lectures_d3_h2h4
+    kind: error
+    title: 'Adams, lectures of 1961, p. 55: three differentials $d_3$ from $h_2h_4$ are zero'
+    statement: >-
+      The table lists $d_3(h_2h_4)=h_2g$, $d_3(h_0h_2h_4)=h_0h_2g$ and $d_3(h_0^2h_2h_4)=h_0^2h_2g$, where $g$ is the class in stem $14$ that is called $d_0$ today. In stem $18$ the $E_2$ page has six classes: $h_2h_4$, $h_0h_2h_4$, $h_0^2h_2h_4$, $f_0$, $h_1e_0$ and
+      $P^2h_1^2$. Without the first three at most $2^3$ elements would be left, but the 2-primary part of $\pi^s_{18}$ is $\mathbb{Z}/8\oplus\mathbb{Z}/2$, with $2^4$ elements.
+    correction:
+      ref: Adams1964Lectures
+      place: 'Appendix to Lecture 4 (p. 55), the last three differentials'
+      printed: '$d_3(h_2h_4)=h_2g$, $d_3(h_0h_2h_4)=h_0h_2g$, $d_3(h_0^2h_2h_4)=h_0^2h_2g$'
+      correct: 'all three are $0$'
+    sources:
+      - {ref: Adams1964Lectures, locator: 'Appendix to Lecture 4 (p. 55)', says: 'lists the three among the known differentials'}
+      - {ref: Toda1962, locator: 'Theorem 14.1 and the table of the stable groups (pp. 189–190)', says: '$\nu^*$ has order $8$ in $\pi^s_{18}$ at the prime $2$'}
+      - {ref: Ravenel2003, locator: 'Theorem 3.4.3(a) (p. 86)', says: '$h_2h_4$ is among the exceptions that can be permanent cycles'}
+    about:
+      - {atlas: classical_stable, source: {k: 18}}
+    resolution:
+      state: resolved
+      text: >-
+        The three classes detect $\nu^*$, $2\nu^*$ and $4\nu^*$. The other three differentials of the list, on $h_4$, $h_0h_4$ and $h_0^2h_4$, are right.
+      by:
+        - {ref: Toda1962, locator: 'Theorem 14.1 and the table of the stable groups (pp. 189–190)'}
+      basis: atlas
+    atlas_choice: 'No value changes: the 2-primary part of $\pi^s_{18}$ is $\mathbb{Z}/8\oplus\mathbb{Z}/2$, as in Toda.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Page 55 read on the page image of the edition of 1964; whether the edition of 1969 repairs it was not seen. The count is ours, from the table of Ext of the atlas.
+    added: '2026-12-26'
   - id: rondigs_2022_theorem_4_8_kernel
     kind: unclear
     title: 'Röndigs, proof of Theorem 4.8: the kernel of multiplication by $2$ into $\KM_4/12$'
