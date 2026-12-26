@@ -19,7 +19,7 @@
 - **109 at 2 and the whole stem** (§13): the one differential that the table leaves open is a theorem, from facts over $\mathbb C$ and in the cofibre of τ. The table alone allows the other answer.
 - **The 3-primary stems 109 to 158** (§15): one theorem and one table for all 50. Lean shows that the table leaves no differential open and gives the groups; the table contains deductions of ours.
 - **The whole stem 108** (§16): two lines that the table leaves open are settled by theorems, one from the table of the stem 109 and one from a lemma of ours on the Adams tower.
-- **The inputs as cards** ([`conditional-inputs.md`](conditional-inputs.md)): each hypothesis with its source and Lean statement, and what three fresh readers found (§11, §14, §15).
+- **The inputs as cards** ([`conditional-inputs.md`](conditional-inputs.md)): each hypothesis with its source and Lean statement, and what four fresh readers found (§11, §14, §15, §16).
 - **Recommendation.** Worth it as a form of bookkeeping for a stem we want to publish; not worth a campaign for single stems. If it goes on, then with general theorems: `conditional-stems-plan.md`.
 
 ## 2. The shape of a conditional theorem
@@ -452,7 +452,7 @@ It also solved for all $d_5$ of the range at once, from five printed ones, and f
 | 2 | the lines of the stem 109 and the facts over $\mathbb C$ (`rows_109`, `overC`) | as in §13 | as in §13 |
 | 3 | the map $S/2\to S^1$, with its rows of jump 0 in the filtrations 6 and 13 (`map`, `lifts108`) | standard; table, **computed again** | LWX, `cofseq_S0__C2__S0.csv`; `scripts/conditional_map.py` |
 | 4 | both classes in filtration 10 come from $S/2$ (`ten`): one row of jump 0, computed again, and one with a jump | table; the jump is about homotopy | the same file |
-| 5 | two steps of the Adams tower with the multiplication by 2: squares and exactness (`DoublingStep`) | standard | no page read for it |
+| 5 | two steps of the Adams tower with the multiplication by 2: squares and exactness (`DoublingStep`) | standard | Ravenel pp. 42–44, 51 for the tower; the multiplication by 2: below |
 | 6 | how $h_0a$ and $d_2(a)$ are read in the tower (`DoublingStep.reads`, `DoublingStep.lifts`) | **ours**, from standard facts | the proof in `stems-push.md` §12 |
 | 7 | one class of $S/2$ in $(108,8)$, with $d_5\ne0$ (`card_moore`, `diff_moore`) | table, one machine proof | LWX, `C2_AdamsE2_ss.csv`, level 9995 |
 
@@ -470,7 +470,18 @@ that the classes stand for these elements is 6.
 `exists_rows108_permanent`: another spectral sequence has the table of the stem 108 and a permanent class in filtration 7. So the table does not decide the order, and 5 to 7 are needed.
 
 **What it does not do.** It gives no evidence for 6 or 7. The atlas's entry names the same weak points: the lemma is ours and unrefereed, and it rests on one machine-proved differential. The Adams tower is not defined in Lean, so `DoublingStep` speaks of some groups and maps with these properties.
-The nine new cards have not been read by a fresh reader yet, nor has our addition of the stem 108 to the card on primes from 5 on.
+
+**The multiplication by 2 on the tower** (proof by the reader of the cards). Let $j:I\to S$ be the fibre of $S\to H\mathbb F_2$, and $S_s=I^{\wedge s}$, where the maps of the tower remove the last factor. The map 2 is zero in $H\mathbb F_2$, so it lifts to $t:S\to I$. Let $t$ add a factor in front. Then it commutes strictly with the maps of the tower, so it is a map
+of cofibre sequences, and the squares of `DoublingStep` commute. Adding in front and then removing the last factor is multiplication by 2, because the two maps $I\wedge I\to I$ are homotopic: their difference lies in $H^{-1}(I\wedge I;\mathbb F_2)=0$.
+
+**The second reading** (2026-12-26). A fourth fresh agent, with the sources and the raw tables and without our notes, read the nine new cards and the stem 108 in the card on primes from 5 on. None is refuted, and no Lean statement changed. It proved `reads` and `lifts` for itself. What it found:
+
+- **`lifts-108-two` is confirmed in part.** That nothing hits $(108,13)$ does not follow from the table of LWX, which would allow a $d_8$ on $D_{11}$. It needs $d_5(D_{11})\ne0$, a hypothesis of the same theorem; the card says so now.
+- **The places we had named in Ravenel for `tower-step`** did not support it. They are replaced, and the proof is above.
+- **`reads` needs that $h_0x_{108,6}$ is the only class but zero in $(108,7)$.** It is. For another stem this has to be checked.
+- **Two second reasons.** The class of $S/2$ in $(108,8)$ is no permanent cycle also because $h_2$ times it is the image of $x_{111,9,2}$, whose $d_5$ is not zero in the sphere (§12 of `stems-push.md` says the same). And $d_9=0$ at 3 also because its target is gone from page 6 on.
+
+*Still open:* the machine proof of $d_5(x_{111,9,2})=h_2x_{107,13}$ goes through another spectrum and was not traced; the tables themselves were not checked. The reader is a language model of the same kind as the author.
 
 **Wrong inputs** (run once on copies of `TwoPrimary108.lean` and `DoublingLemma.lean`; the unchanged copies pass). The proof breaks without any one of: the lifts of 4; the orders and the differentials of 1; the table of the stem 109; the facts over $\mathbb C$; the step of the tower;
 each of the two facts of 7; each of the two lifts of 3; the zero $d_9$ at 3; and, in the lemma, each square, each exactness and each reading. It also breaks if the class in filtration 7, or both classes in filtration 10, are entered as permanent. As in §13, this shows that our proof uses them all, not that no other proof could do without.
