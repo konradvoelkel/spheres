@@ -640,7 +640,11 @@ test(
       .filter((p) => /\/[eftr]\/[^/]+\/(lean\/)?$/.test(p));
     expect(paths.length).toBeGreaterThan(300);
     const titles = [];
-    for (const p of paths) titles.push(metaOf(await (await request.get(p)).text()).title);
+    for (const p of paths) {
+      const page = await (await request.get(p)).text();
+      titles.push(metaOf(page).title);
+      expect(page.includes("NaN"), `${p} says NaN`).toBe(false);
+    }
     expect(
       titles.filter((t) => t.includes("…")),
       "a title cut with an ellipsis",

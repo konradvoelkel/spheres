@@ -21255,7 +21255,7 @@ tables:
       level: unverified
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §2 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
     added: '2026-12-26'
     cells:
       - target:
@@ -21326,7 +21326,7 @@ tables:
       level: unverified
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §2 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
     added: '2026-12-26'
     cells:
       - target:
@@ -21421,7 +21421,7 @@ tables:
       level: unverified
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §2 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
     added: '2026-12-26'
     cells:
       - target:
@@ -21520,7 +21520,7 @@ tables:
       level: unverified
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §2 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
     added: '2026-12-26'
     cells:
       - target:
@@ -21580,7 +21580,7 @@ tables:
       level: unverified
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §2 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
     added: '2026-12-26'
     cells:
       - target:
@@ -22005,7 +22005,7 @@ tables:
       level: unverified
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §2 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
     added: '2026-12-26'
     cells:
       - target:
@@ -22114,7 +22114,7 @@ tables:
       level: unverified
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §2 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
     added: '2026-12-26'
     cells:
       - target:
@@ -22351,7 +22351,7 @@ tables:
       level: unverified
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §2 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
     added: '2026-12-26'
     cells:
       - target:
@@ -23372,7 +23372,7 @@ tables:
       level: unverified
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §2 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
     added: '2026-12-26'
     cells:
       - target:
@@ -23464,7 +23464,7 @@ tables:
       level: unverified
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §2 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
     added: '2026-12-26'
     cells:
       - target:
@@ -23561,7 +23561,7 @@ tables:
       level: unverified
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §2 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
     added: '2026-12-26'
     cells:
       - target:
@@ -23866,7 +23866,7 @@ tables:
       level: unverified
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §2 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `research/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
     added: '2026-12-26'
     cells:
       - target:
@@ -44148,6 +44148,53 @@ entries:
         Read in the arXiv version named, in the text layer. Our step: contraction is exact, applied to the sequence of Theorem 3.4.6.
     lean: {status: none}
     added: '2026-12-24'
+  - id: mexc_g2_pi2_weight_1_rondigs
+    atlas: motivic_exceptional
+    title: $\pi_{3,1}(G_2)$ with $\mathbf{S}_4=\KM_4/6$
+    target:
+      n: 2
+    source:
+      a: 3
+      b: 1
+    base:
+      id: perfect_field
+      requires:
+        - infinite
+        - char_ne_2
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: \KM_3/3
+      plain: K^M_3/3
+    statement: The contraction of $\pi_2(G_2)$ is $\KM_3/3$, because $\mathbf{S}_4=\KM_4/6$ and the quotient $\mathbf{K}^{\mathrm{ind}}_3$ vanishes after one contraction.
+    techniques:
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokHoyoisWendt2019Octonions
+        locator: Theorem 3.4.6 (v1, p. 28)
+        note: with S_4/3
+      - ref: FengYangYin2026
+        locator: Corollary 6.1
+        note: S_4 = K^M_4/6 over every infinite perfect field
+      - ref: Rondigs2022ProjectivePlane
+        locator: Theorem 4.8 (v3, pp. 21–23)
+        note: the same in characteristic ≠ 2, 3
+      - ref: AsokFasel2014Spheres
+        locator: Lemma 2.7 and Remark 2.8 (v3, p. 9)
+        note: the contractions of K^M_n and K^Q_n; contraction is exact
+    supersedes: mexc_g2_pi2_weight_1
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'Read in the versions named. Our step: contraction is exact, applied to the sequence of Theorem 3.4.6 with the value of $\mathbf{S}_4$.'
+    lean:
+      status: none
+    added: '2026-12-26'
   - id: mexc_g2_pi2_weight_4
     atlas: motivic_exceptional
     title: '$\pi_{6,4}(G_2)=\mathbb{Z}/3$'
