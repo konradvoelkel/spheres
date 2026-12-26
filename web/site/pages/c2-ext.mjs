@@ -1,10 +1,12 @@
-// /ext/c2/: Ext over the C₂-equivariant Steenrod algebra: Ext over ℝ and the part of the negative cone, computed by scripts/tables/ext_c2.py (SPEC §13.58).
-import { classText, extChart, twoLength } from "../../lib/ext.mjs";
+// /ext/c2/: Ext over the C₂-equivariant Steenrod algebra: Ext over ℝ and the part of the negative cone, computed by scripts/tables/ext_c2.py; then the Adams spectral sequence and the groups, by ext_c2_groups.py (SPEC §13.58).
+import { classText, extChart, groupText, twoExponents, twoLength } from "../../lib/ext.mjs";
 import { cellValues, supNum } from "../../lib/groups.mjs";
 import { esc, tex } from "../../lib/md.mjs";
-import { atlases, refs } from "../bundle.mjs";
+import { COMPUTED_BADGE } from "../badges.mjs";
+import { atlases, B, refs, tables } from "../bundle.mjs";
+import { REPO } from "../config.mjs";
 import { BASE_LOC, atlasCanon } from "../group-index.mjs";
-import { C2_CONE as T, C2_PRINTED as PRINTED, powerOf2, stemLength } from "../ext.mjs";
+import { C2_ADAMS as ADAMS, C2_CONE as T, C2_PRINTED as PRINTED, powerOf2, stemGroup, stemLength } from "../ext.mjs";
 import { page } from "../frame.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { cellUrl, itemUrl } from "../links.mjs";
@@ -24,14 +26,23 @@ const TOWER = 4;
 // ---------- the classes of the negative cone ----------
 const at = Object.fromEntries(T.columns.map((c, i) => [c, i]));
 const power = (letter, k) => (k ? letter + (k > 1 ? supNum(k) : "") : "");
-/** "g/t^3 h0^3 h3" -> "γ/τ³·h₀³h₃", "Q(h1^4)" -> "Q·h₁⁴" */
-function coneText(name) {
+/** "g/t^3 h0^3 h3" -> "γ/τ³·h₀³h₃", "Q(h1^4)" -> "Q·h₁⁴"; divided by ρʲ: "γ/(ρ²τ³)·h₀³h₃", "Q/ρ²·h₁⁴" */
+function coneText(name, j = 0) {
   const [, q] = /^Q\((.*)\)$/.exec(name) ?? [];
-  if (q !== undefined) return `Q·${classText(q)}`;
+  if (q !== undefined) return `Q${j ? `/${power("ρ", j)}` : ""}·${classText(q)}`;
   const [, k, x] = /^g\/t(?:\^(\d+))? ?(.*)$/.exec(name) ?? [];
   if (x === undefined) throw new Error(`ext: the name ${name}`);
-  return `γ/${power("τ", +(k ?? 1))}${x && x !== "1" ? `·${classText(x)}` : ""}`;
+  const tau = power("τ", +(k ?? 1));
+  return `γ/${j ? `(${power("ρ", j)}${tau})` : tau}${x && x !== "1" ? `·${classText(x)}` : ""}`;
 }
+/** A class of both parts, as ext_c2_groups.py writes it: "g/t^3 h0 h3^2 /r^4 + rho^2 h1^6 d0"; "(A or B) /r" has two possible names. */
+const termText = (term) => {
+  const [, name, divided, k] = /^(.*?)( \/r(?:\^(\d+))?)?$/.exec(term);
+  if (!/g\/t|Q\(/.test(name)) return classText(term);
+  const names = /^\((.*)\)$/.exec(name)?.[1].split(" or ") ?? [name];
+  return names.map((x) => coneText(x, divided ? +(k ?? 1) : 0)).join(" or ");
+};
+const anyText = (s) => s.split(" + ").map(termText).join(" + ");
 const either = (names) => [...new Set(names.map(coneText))].join(" or ");
 const all = T.rows.map((r) => {
   const [coweight, stem, f, number] = ["coweight", "stem", "f", "number"].map((k) => r[at[k]]);
@@ -118,8 +129,10 @@ function groupLength(plain) {
   return n;
 }
 const lengths = new Map();
-/** What the values rest on: Araki and Iriye, the charts of Guillou and Isaksen alone, our groups over ℝ, or an entry for one group. */
-const origins = { iriye: 0, charts: 0, real: 0, single: 0 };
+/** The item with the groups that entered the atlas from this page. */
+const ENTERED = "c2_stems_adams";
+/** What the values rest on: Araki and Iriye, the charts of Guillou and Isaksen alone, our groups over ℝ, the last page below, or an entry for one group. */
+const origins = { iriye: 0, charts: 0, real: 0, adams: 0, single: 0 };
 for (const cell of A.pages.flatMap((p) => p.cells)) {
   const { s, w } = cell.source;
   const bound = counted.get(`${s},${s - w}`);
@@ -136,6 +149,7 @@ for (const cell of A.pages.flatMap((p) => p.cells)) {
       .map((x) => x.root ?? x.origin_id);
     if (from.some((id) => id.includes("iriye"))) origins.iriye += 1;
     else if (from.some((id) => id.startsWith("r_stems_"))) origins.real += 1;
+    else if (from.every((id) => id === ENTERED)) origins.adams += 1;
     else if (from.every((id) => id === "gi_c2_stable_stems")) origins.charts += 1;
     else if (from.every((id) => id.startsWith("c2_stable_pi_"))) origins.single += 1;
     else throw new Error(`ext: where does the C₂-equivariant group in (${s}, ${w}) come from: ${from.join(", ")}?`);
@@ -160,23 +174,145 @@ const countTable = (cs) =>
   Array.from({ length: LAST + 1 }, (_, s) => `<tr><th scope="row">${s}</th>${cs.map((c) => count(s, c)).join("")}</tr>`).join("") +
   "</tbody></table></div>\n";
 
+// ---------- the Adams spectral sequence and the groups ----------
+const DCOL = Object.fromEntries(ADAMS.differential_columns.map((c, i) => [c, i]));
+const GCOL = Object.fromEntries(ADAMS.columns.map((c, i) => [c, i]));
+const field = (r, name) => r[GCOL[name]];
+const ADAMS_COWEIGHTS = [...new Set(ADAMS.rows.map((r) => field(r, "coweight")))];
+const GROUP_COWEIGHTS = ADAMS_COWEIGHTS.filter((c) => c < 8);
+const rowOf = new Map(ADAMS.rows.map((r) => [`${field(r, "stem")},${field(r, "coweight")}`, r]));
+/** The exponents of the finite 2-primary summands of a group in plain text, largest first, the classical stems π^s_k written out; null if it is no such sum. */
+function exponents(plain) {
+  const out = [];
+  for (const part of plain.split(" + ").map((x) => x.trim())) {
+    if (["0", "Z", "Z_2"].includes(part)) continue;
+    const [, stem] = /^pi\^s_(\d+)$/.exec(part) ?? [];
+    if (stem !== undefined) {
+      const g = exponents(stemGroup(+stem) ?? "?");
+      if (!g) return null;
+      out.push(...g);
+      continue;
+    }
+    const some = twoExponents(part);
+    if (!some) return null;
+    out.push(...some);
+  }
+  return out.sort((a, b) => b - a);
+}
+/** The groups of the atlas against those that are left: the build fails if one is excluded. */
+const inAtlas = new Set();
+const tested = { forced: 0, among: 0 };
+for (const cell of A.pages.flatMap((p) => p.cells)) {
+  const { s, w } = cell.source;
+  const at_ = `${s},${s - w}`;
+  const r = rowOf.get(at_);
+  if (!r) continue;
+  for (const v of cellValues(cell, ["C2"], BASE_LOC)) {
+    if (!["proved", "announced"].includes(v.x.status) || (v.key !== "Z" && v.key !== "completion:2")) continue;
+    inAtlas.add(at_);
+    const known = exponents(v.x.plain);
+    const possible = field(r, "possible");
+    if (!known || !possible) continue;
+    if (!possible.some((g) => g.join() === known.join())) throw new Error(`ext: the last page over C₂ excludes the group of the atlas in (${s}, ${w})`);
+    if (cell.cands.some((x) => (x.root ?? x.origin_id) === ENTERED)) continue;
+    tested[possible.length === 1 ? "forced" : "among"] += 1;
+    break;
+  }
+}
+if (tested.forced < 100) throw new Error(`ext: only ${tested.forced} groups over C₂ to compare with the last page`);
+const SHOWN = 3;
+const groupCell = (s, c) => {
+  const r = rowOf.get(`${s},${c}`);
+  if (!r) return "<td></td>";
+  const free = field(r, "rank") ? "ℤ₂" : "";
+  const sum = (g) => (free ? (g.length ? `${free} ⊕ ${groupText(g)}` : free) : groupText(g));
+  const possible = field(r, "possible");
+  const text = possible.length > SHOWN ? `${possible.length} groups of order 2${supNum(field(r, "log2_order"))}` : possible.map(sum).join(" or ");
+  return inAtlas.has(`${s},${c}`) ? `<td><a href="${cellUrl("c2_stable", null, {}, { s, w: s - c })}">${text}</a></td>` : `<td>${text}</td>`;
+};
+const GROUP_STEMS = [...new Set(ADAMS.rows.map((r) => field(r, "stem")))].sort((a, b) => a - b);
+const groupTable = (cs) =>
+  '<div class="tablewrap"><table><thead><tr><th scope="col">Stem</th>' +
+  cs.map((c) => `<th scope="col">Coweight ${minus(c)}</th>`).join("") +
+  "</tr></thead><tbody>" +
+  GROUP_STEMS.map((s) => `<tr><th scope="row">${s}</th>${cs.map((c) => groupCell(s, c)).join("")}</tr>`).join("") +
+  "</tbody></table></div>\n";
+const forced = ADAMS.rows.filter((r) => field(r, "possible")?.length === 1).length;
+const judged = ADAMS.rows.filter((r) => field(r, "possible")).length;
+const degree = (c, s, f) => `(${s}, ${f}, ${minus(s - c)})`;
+const differentialTable = (c) => {
+  const rows = ADAMS.differentials.filter((r) => r[DCOL.coweight] === c);
+  if (!rows.length) return "";
+  return (
+    `<details><summary>Coweight ${minus(c)}: ${rows.length} differential${rows.length > 1 ? "s" : ""}</summary><div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">Stem, filtration, weight</th><th scope="col">Class</th><th scope="col">Page</th><th scope="col">Differential</th></tr></thead><tbody>` +
+    rows
+      .map(
+        (r) =>
+          `<tr><td>${degree(c, r[DCOL.stem], r[DCOL.f])}</td><th scope="row">${esc(anyText(r[DCOL.class]))}</th><td>${r[DCOL.page]}</td><td>${esc(anyText(r[DCOL.value]))}</td></tr>`,
+      )
+      .join("") +
+    "</tbody></table></div></details>\n"
+  );
+};
+const lastPage = (c) =>
+  `<details><summary>The last page in coweight ${minus(c)}</summary><div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">Stem</th><th scope="col">Classes, by filtration</th><th scope="col">Order</th></tr></thead><tbody>` +
+  ADAMS.rows
+    .filter((r) => field(r, "coweight") === c && field(r, "classes").length)
+    .map((r) => {
+      const classes = [...Map.groupBy(field(r, "classes"), ([f]) => f)].map(([f, xs]) => `<b>${f}:</b> ${xs.map(([, x]) => esc(anyText(x))).join(", ")}`).join("; ");
+      return `<tr><th scope="row">${field(r, "stem")}</th><td>${classes}</td><td>2<sup>${field(r, "log2_order")}</sup></td></tr>`;
+    })
+    .join("") +
+  "</tbody></table></div></details>\n";
+const open = ADAMS.decided
+  .map(([page_, c, s, f, x, y]) => `<li>d<sub>${page_}</sub> of ${esc(anyText(x))} in ${degree(c, s, f)} has no term ${esc(anyText(y))}</li>`)
+  .join("");
+const note = REPO ? `<a href="${REPO}/blob/${B.version.commit}/research/ext-c2-groups.md">a note</a>` : "the note <code>research/ext-c2-groups.md</code>";
+const adamsPart =
+  `<h2 id="adams">The Adams spectral sequence</h2><p class="computed-line">${COMPUTED_BADGE} Computed by us in coweights −1 to 8 and stems 1 to 25, with values and theorems from two papers. Nobody has refereed it.</p>` +
+  "<p>A differential d<sub>r</sub> is one linear map on both parts together. It commutes with ρ, with the map to the classical spectral sequence and with the transfer back from it, and it satisfies the Leibniz rule for products with Ext over ℝ, where " +
+  `<a href="/ext/motivic-r/#differentials">all differentials</a> are known. These conditions leave few choices. Two values go in that follow from rows of Table 11.3, d₂ of Q·Ph₁⁴ and Q·P²h₁⁴. ${ADAMS.decided.length} more choices are settled because Guillou and Isaksen say which differentials there are ` +
+  `(${read("Theorems 11.7, 11.10 and 11.14, pp. 46–51")}). All other rows of Tables 11.3 and 11.4 in stems up to 28 then come out as printed. There is no differential after d₃.</p>` +
+  `<details><summary>The ${ADAMS.decided.length} choices that these theorems settle</summary><ul>${open}</ul></details>\n` +
+  '<h3 id="differentials">The differentials that are not zero</h3><p>For each coweight a basis of the classes that support one, multiples and quotients by ρ included. A class of Ext over ℝ has its name from <a href="/ext/motivic-r/classes/#names">our list there</a>. The values of d₃ hold up to the targets of d₂.</p>\n' +
+  ADAMS_COWEIGHTS.map(differentialTable).join("") +
+  '<h3 id="last-page">What stays</h3><p>For each stem a basis over 𝔽₂ of the last page. In coweight 0 the endless tower is left out; it is the ℤ₂ in the group.</p>\n' +
+  ADAMS_COWEIGHTS.map(lastPage).join("") +
+  '<h2 id="groups">Which groups follow</h2><p><strong>The step from the last page to the groups is our own argument, which nobody has refereed.</strong> The last page gives the order. For the structure we use 2 = h − ρη and the hidden extensions by ρ, h and η, which Guillou and Isaksen list completely in this range (Tables 12.1, 13.1 and 13.2 <a href="#table-12.1">below</a>). ' +
+  `They bound the subgroups 2ⁿM and M[2ⁿ] of each group M. In ${forced} of ${judged} places one group is left. The numbered proofs are in ${note}.</p>` +
+  `<p>We compared the result with the groups that the atlas has from other sources: ${tested.forced} are the only group left, ${tested.among} are among several, and none is excluded; the build fails if one is. In stems 12 and higher most of them come from the charts of the same paper, so they do not test its tables. ` +
+  `The ${tables[ENTERED].cells.length} groups that the atlas did not have entered it from here, as <a href="${itemUrl(ENTERED)}">an item of its own</a>. In coweight 8 the lists of hidden extensions end, and we have only the order.</p>` +
+  "<p>The groups are completed at 2. A link leads to the place in the atlas; its value counts where several groups are left here. In coweight 0 the splitting is shown only for stems 6 to 17.</p>" +
+  groupTable(GROUP_COWEIGHTS.filter((c) => c < 4)) +
+  groupTable(GROUP_COWEIGHTS.filter((c) => c >= 4));
+
 // ---------- the printed tables ----------
-const MISPRINT = "guillou_isaksen_table_11_3_p_h1";
+/** The rows with a misprint, by table: the row, the item, the target as it should be. */
+const MISPRINTS = {
+  11.3: ["(30, 15, 8)", "guillou_isaksen_table_11_3_p_h1", "\\rho h_1^{13} e_0 + \\frac{Q}{\\rho} P h_1^{11} c_0"],
+  12.1: ["(15, 3, 3)", "guillou_isaksen_table_12_1_c_0", "\\frac{Q}{\\rho^2} h_1^3 c_0"],
+};
+/** What an extension multiplies with. */
+const FACTOR = { 10.1: "h₀", 10.2: "h₁", 12.1: "ρ", 13.1: "h", 13.2: "η" };
 const FOUND = {
   9.1: "Our computation has each of these differentials, with this length and this target.",
   10.1: "Here h₀ times the class is not zero, though the names do not show it. In the first four rows k ≥ 0 is any number. Our computation has each extension that lies in its range.",
   10.2: "Here h₁ times the class is not zero, though the names do not show it. Our computation has all of them.",
-  11.3: "The theorem says that no other generator of the part of the negative cone supports a d₂ in stems below 31 and coweights −1 to 8. In our computation all these classes exist; the differentials we do not compute.",
-  11.4: "In our computation all these classes exist; the differentials we do not compute.",
+  11.3: 'The theorem says that no other generator of the part of the negative cone supports a d₂ in stems below 31 and coweights −1 to 8. Rows in stems up to 28 come out of <a href="#adams">our computation</a>, but two of them are its input.',
+  11.4: 'All rows in stems up to 28 come out of <a href="#adams">our computation</a>.',
+  12.1: "On the last page ρ times the class is zero, but ρ times an element that it detects is not. The theorem says that these are all in stems below 26 and coweights −1 to 7; we use the list as complete. In the family k ≥ 0 is any number.",
+  13.1: "The same for the element h = 2 + ρη, which h₀ detects. All in stems below 26 and coweights −1 to 7.",
+  13.2: "The same for η. All with a source in stems below 25 and coweights −1 to 7.",
 };
 const printed = (t) => {
   const col = Object.fromEntries(t.columns.map((c, i) => [c, i]));
   const page_ = col.page !== undefined;
+  const misprint = MISPRINTS[t.table];
   return (
     `<h3 id="table-${t.table}">${t.title}</h3><p>${read(t.locator)}. ${FOUND[t.table]}` +
-    (t.table === "11.3" ? ` The row (30, 15, 8) is shown as printed; it has <a href="${itemUrl(MISPRINT)}">a misprint</a>, and the target should be ${m("\\rho h_1^{13} e_0 + \\frac{Q}{\\rho} P h_1^{11} c_0")}.` : "") +
+    (misprint ? ` The row ${misprint[0]} is shown as printed; it has <a href="${itemUrl(misprint[1])}">a misprint</a>, and the target should be ${m(misprint[2])}.` : "") +
     '</p><div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">Stem, filtration, coweight</th><th scope="col">Class</th>' +
-    `${page_ ? '<th scope="col">Page</th>' : ""}<th scope="col">${t.kind === "extension" ? `Times ${t.table === "10.1" ? "h₀" : "h₁"}` : "Differential"}</th></tr></thead><tbody>` +
+    `${page_ ? '<th scope="col">Page</th>' : ""}<th scope="col">${t.kind === "extension" ? `Times ${FACTOR[t.table]}` : "Differential"}</th></tr></thead><tbody>` +
     t.rows
       .map((r, i) => {
         const [place, x, y] = t.families?.[i] ?? [`(${r.slice(0, 3).join(", ")})`, r[col.source], r[col.target]];
@@ -190,7 +326,7 @@ const printed = (t) => {
 const [low, high] = [COWEIGHTS[0], COWEIGHTS.at(-1)];
 const endless = all.filter((c) => c.length === null);
 const title = "C₂-equivariant Ext at the prime 2: the negative cone";
-const description = `C₂-equivariant Ext at 2: Ext over ℝ plus the part of the negative cone, computed to stem ${T.stems_to}, with charts, products and printed tables.`;
+const description = `C₂-equivariant Ext at 2: Ext over ℝ plus the part of the negative cone, with charts to stem ${T.stems_to}, the Adams differentials, the last page and the groups.`;
 page(PATH, {
   sided: true,
   above: SUB(PATH),
@@ -218,7 +354,7 @@ page(PATH, {
     `<p><strong>Ext over C₂ is the direct sum of Ext over ℝ and Ext<sub>NC</sub>, and no connecting map is needed.</strong> The sum is one of modules over Ext over ℝ, not only of vector spaces, and even one of algebras, where the product of two classes of Ext<sub>NC</sub> is 0 ` +
     `(${arxiv("1708.09568", "Guillou–Hill–Isaksen–Ravenel", "Proposition 2.2, pp. 7–8 of version 2")}; ${read("§4, p. 12")}). The reason is that the cohomology of a point splits already as a module over the Steenrod algebra. ` +
     "That follows from the degrees. An operation of positive degree lowers the coweight, which is at least 0 on the first part and at most −2 on the second, so it cannot lead from the second part to the first. It also lowers the stem, which is ≤ 0 on the first part and ≥ 0 on the second, so it cannot lead from the first to the second. (This argument is ours; the papers take the splitting as known.)</p>" +
-    `<p>The Adams spectral sequence does not split. Some differentials and extensions lead from one part to the other (${read("§8, p. 30")}); Table 11.3 <a href="#table-11.3">below</a> has examples.</p>\n` +
+    `<p>The Adams spectral sequence does not split. Some differentials and extensions lead from one part to the other (${read("§8, p. 30")}); it is <a href="#adams">below</a>.</p>\n` +
     '<h2 id="reading">How to read the charts</h2><p>Every class of Ext<sub>NC</sub> is killed by a power of ρ. A circle is a class x with ρx = 0. To its right in the same row, where the chart leaves them out, lie the classes x/ρ, x/ρ², … as far as they exist: ρ has stem −1, so x/ρʲ is j stems further on. ' +
     "The list says how many there are. If x/ρʳ does not exist, that is because of a differential d<sub>r</sub>(x/ρʳ) in the ρ-Bockstein spectral sequence, and the list gives its value. An open circle: we have found this end. " +
     `A filled one (${endless.length} classes in all): the end lies beyond the computation.</p>` +
@@ -232,24 +368,25 @@ page(PATH, {
     `The build compares this with every finite group that <a href="${atlasCanon("c2_stable")}">the atlas</a> has in this range, ${compared} of them, and fails if one is too large. In ${equal} the order is exactly 2ⁿ (in bold); in the others there must be differentials. ` +
     `For example stem 15 in coweight 1 has ${counted.get("15,1").join(" + ")} classes and a group of order ${powerOf2(lengths.get("15,1"))}. A sign ∞ stands for a tower without end.</p>\n` +
     `<p>The comparison is not independent in every place. In ${origins.iriye} of the ${compared} the atlas has a value of Araki and Iriye, found by other methods. In ${origins.charts} the group rests only on the charts of the same paper (${read("Figure 14.5")}). ` +
-    `In ${origins.real} it comes from the groups over ℝ that we found ourselves with Ext over ℝ, and ${origins.single} are entries of their own.</p>\n` +
+    `In ${origins.real} it comes from the groups over ℝ that we found ourselves with Ext over ℝ, ${origins.adams} are read off the last page <a href="#groups">below</a>, and ${origins.single} are entries of their own.</p>\n` +
     `<h3 id="counts-negative">Coweights ${minus(COUNT_COWEIGHTS[0])} to 1</h3>${countTable(COUNT_COWEIGHTS.filter((c) => c < 2))}` +
     `<h3 id="counts-positive">Coweights 2 to ${COUNT_COWEIGHTS.at(-1)}</h3>${countTable(COUNT_COWEIGHTS.filter((c) => c >= 2))}` +
     `<h2 id="chart">Charts</h2><p>${COWEIGHTS.map((c) => `<a href="#coweight-${c}">Coweight ${minus(c)}</a>`).join(", ")}.</p>\n` +
     COWEIGHTS.map(
       (c) => `<h3 id="coweight-${c}">Coweight ${minus(c)}</h3>${extChart(drawn(c), 0, T.stems_to)}<details><summary>The classes of coweight ${minus(c)}</summary>${list(c)}</details>`,
     ).join("\n") +
-    `\n<h2 id="printed">The printed tables</h2><p>Guillou and Isaksen worked out the part of the negative cone in coweights −2 to 8 and stems to 30, and in coweights −9 to −2 in stems below 8 (${read("Theorem 10.8, p. 40")}). We typed these tables from arXiv version 1 and compared them with the pages; the mathematics is theirs. ` +
-    "The rest of their result is in charts, which we have not read off here.</p>\n" +
+    `\n${adamsPart}<h2 id="printed">The printed tables</h2><p>Guillou and Isaksen worked out the part of the negative cone in coweights −2 to 8 and stems to 30, and in coweights −9 to −2 in stems below 8 (${read("Theorem 10.8, p. 40")}). We typed these tables from arXiv version 1 and compared them with the pages; the mathematics is theirs. ` +
+    "The rest of their result is in charts, which we have not read off here. Tables 9.1 to 10.2 are about Ext, the others about the Adams spectral sequence.</p>\n" +
     PRINTED.tables.map(printed).join("") +
     `<h2 id="decided">Two points the paper leaves open</h2><p>Both are about Ext<sub>NC</sub>, and our computation decides them. No person has reviewed the program; a second one gives the same ranks (<a href="#checks">below</a>).</p><ul>` +
     `<li>Does d₉ of ${m("\\frac{\\gamma}{\\rho^9\\tau} h_2 c_1")} hit ${m("\\frac{\\gamma}{\\tau^7} h_0^3 h_4^2")} in stem 30, coweight 6 (${read("§9, p. 31")})? No: ` +
     `${m("\\frac{\\gamma}{\\rho^9\\tau} h_2 c_1")} survives, and ${m("\\frac{\\gamma}{\\rho^{10}\\tau} h_2 c_1")} supports a <a href="#n7-22-4">d₁₀</a>. The other class <a href="#n6-30-5">survives</a> too.</li>` +
     `<li>Are there hidden h₁-extensions from stem 29, filtration 4, in coweights −2 and 6 (${read("Theorem 10.8, p. 40")})? Yes, in both, for the class that ρ⁸ kills (in coweight −2 the degree has a second class): ${m("h_1\\cdot\\frac{\\gamma}{\\rho^7\\tau^{10}} h_2 c_1 = \\frac{\\gamma}{\\tau^{15}} h_0^3 h_4^2")} and ` +
     `${m("h_1\\cdot\\frac{\\gamma}{\\rho^7\\tau^2} h_2 c_1 = \\frac{\\gamma}{\\tau^7} h_0^3 h_4^2")}.</li></ul>\n` +
-    '<h2 id="checks">Checks</h2><ul><li>A second program, written separately by another instance of Claude without code of the first, gives the same dimensions and the same ranks of ρ, h₀ and h₁ in the whole range. It finds the operations over ℝ from the classical ones, on Borel cohomology. It is not in our repository.</li><li>All rows of the printed Tables 9.1, 10.1 and 10.2 in our range agree with the computation, and all classes in Tables 11.3 and 11.4 exist in it, but for the one misprint.</li>' +
+    '<h2 id="checks">Checks</h2><ul><li>A second program, written separately by another instance of Claude without code of the first, gives the same dimensions and the same ranks of ρ, h₀ and h₁ in the whole range. It finds the operations over ℝ from the classical ones, on Borel cohomology. It is not in our repository.</li><li>All rows of the printed Tables 9.1, 10.1 and 10.2 in our range agree with the computation, and the differentials of Tables 11.3 and 11.4 in stems up to 28 with the result of ours, but for the one misprint.</li>' +
     "<li>The number of classes on the first page of the ρ-Bockstein spectral sequence agrees with what our table over ℂ predicts, in every degree that we compared.</li>" +
     "<li>In coweights below −1 the part of the negative cone must be a shifted copy of the ρ-torsion over ℝ; we compared the two in a smaller range.</li>" +
+    "<li>By the cofibre of ρ, the last page and Table 12.1 give the orders of the classical stems. They are right in coweights 2 to 7 and stems up to 24.</li>" +
     "<li>No group of the atlas is larger than the number of classes allows, as above.</li></ul><p>None of this is proved in Lean.</p>\n" +
-    '<p>Download: our table, <a href="/data/ext/c2-2.json" download>c2-2.json</a>; the printed ones, <a href="/data/ext/c2-guillou-isaksen.json" download>c2-guillou-isaksen.json</a>.</p>',
+    '<p>Download: our table, <a href="/data/ext/c2-2.json" download>c2-2.json</a>; the Adams spectral sequence and the groups, <a href="/data/ext/c2-adams-2.json" download>c2-adams-2.json</a>; the printed ones, <a href="/data/ext/c2-guillou-isaksen.json" download>c2-guillou-isaksen.json</a>.</p>',
 });
