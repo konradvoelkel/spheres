@@ -45,6 +45,8 @@ PERMANENT = {
     # by lifts to the cofibres of 2 and of sigma, arguments of ours: p h_6, C_1
     (96, 5, "0"),
     (106, 6, "0"),
+    # research/stems-push.md, section 14, ours: x_{101,7}
+    (101, 7, "0"),
     # research/stems-push.md, section 13, ours: Delta_1 g_2, and so its product with h_3
     (96, 8, "0"),
     (103, 9, "0"),
@@ -283,7 +285,7 @@ def main() -> None:
                 "zenodo:14272279",
                 "arxiv:2001.04511v3, Lemma 5.65",
                 "zenodo:6987227, d_5(DD11)",
-                "research/stem-bounds.md, section 6, and research/stems-push.md, sections 11 to 13 (seven permanent cycles and two differentials; unrefereed)",
+                "research/stem-bounds.md, section 6, and research/stems-push.md, sections 11 to 14 (eight permanent cycles and two differentials; unrefereed)",
                 "Bruner-Rognes, Table 9.4 and Theorem 11.89",
                 "arxiv:2011.08956v4, Theorem 1.2",
                 "arxiv:2105.02601v3, Remarks 1.3 and 1.4",

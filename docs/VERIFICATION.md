@@ -591,8 +591,20 @@ these values. Each argument is ours and unrefereed, written by one instance of C
 - **The dataset** (Zenodo 14875701) and the tables of the cofibre of τ (Zenodo 6987227): read by scripts, for the sphere, the cofibres of 2, η and ν, and the proof rows named in the entries. The multiplications by η on the cofibre of τ in stems 95 to 98 agree with `algnov groups 98 8 62`.
 - **Our own steps**: all of §§10 to 13. The weakest input of each is named there: Lemma 5.78 for 86, the row 2528046 for 95 and 96, the premises of the row 2411536 for 98, the row 2419585 for 108. The blind test for 95 and 96 is thin.
 - **Behrens–Hill–Hopkins–Mahowald**: the cells for 96, 98 and 108 of `bhhm_coker_j_two_primary_stems_96_122` moved into the new entries, as subgroups that are contained; read on 2026-12-05, not again.
-- **A consequence**: $h_3\Delta_1g_2$ is a permanent cycle, so the range in stem 102 is $2^9$ at both ends. No entry states this.
+- **A consequence**: $h_3\Delta_1g_2$ is a permanent cycle, so the range in stem 102 is $2^9$ at both ends.
 - The log above, "Not entered: stem 86", is overtaken by this one.
+
+## Log, 2026-12-26 (Claude: the stems 96, 102 and 108, and the order at 2 in stem 101)
+
+Four new entries with `conclusion: atlas`: `classical_stable_pi_96` and `classical_stable_pi_108`, which supersede the entries for the orders there, `classical_stable_pi_102`, and `classical_stable_pi_101_two_primary_order`. No source states these values. Each argument is ours and unrefereed, written by one instance of Claude
+and read by a second one with programs of its own and the task to refute it; `research/stems-push.md` §§14 to 17 is the version after that. Konrad decided on 2026-12-26 that they enter.
+
+- **Isaksen–Wang–Xu** (arXiv 2001.04511v3), Table 5, row (95,5,50) (p. 109), text layer: $h_6d_1$ detects $\langle\kappa_1,2,\theta_5\rangle$. Used in stem 96.
+- **Their data for the cofibre of τ** (Zenodo 6987227), `algNovikov-Einfty.csv`: in stem 96, weight 50, a hidden 2-extension from filtration 8 to 15, and one from 15 to 16. The atlas's `algnov` has the same. The $\mathbb{Z}/8$ in stem 96 rests on this value; without it three groups remain possible.
+- **Ravenel**, second edition, Table A3.4 (p. 369) and Table A3.5 (p. 370), text layer: at 3 nothing in stem 96, $\beta_1^2\beta_{6/3}$ and $\beta_1x_{92}$ in 102, $\beta_2\beta_{6/3}$ in 108, all of order 3; at 5 nothing in the three stems. Theorem 7.5.3 ends at 106; for 108 the atlas's own table of the Adams–Novikov spectral sequence leaves the same order.
+- **The dataset of Lin, Wang and Xu** (Zenodo 14875701): read by scripts, for the sphere, the cofibres of 2, σ and $\theta_5$, and complexes of three and four cells. For stem 101 the value of their map from the cofibre of σ was computed from their file.
+- **Adams 1966**, Theorem 1.1 (p. 21): the cell for 96 of `adams_image_of_j_stems_91_124` moved into the new entry; read on 2026-12-04, not again.
+- **Our own steps**: all of §§14 to 17, with the weakest input of each named there. No known stem tests the passage from the cofibre of τ for the factor 2.
 
 ## Log, 2026-12-26 (Claude, Opus 5.6): ℝ, ℂ and $C_2$, Harris, Toda at 3, reasons to stem 80, efforts
 

@@ -1,5 +1,5 @@
 // /first-unknown-stable-stem/: the question people type into a search engine, and its answers (Konrad, 2026-12-23, SPEC §13.45).
-// The stems 84 to 86, 91 to 98, 102, 108 to 110 are named in prose; the build fails when the data no longer say what the prose says.
+// The stems 84 to 86, 91 to 98, 101, 102, 108 to 110 are named in prose; the build fails when the data no longer say what the prose says.
 import { cellValues, subNum } from "../../lib/groups.mjs";
 import { esc } from "../../lib/md.mjs";
 import { GS, refs } from "../bundle.mjs";
@@ -24,7 +24,7 @@ const gaps = [...STEM_CELLS.keys()].filter((k) => group(k) === null).sort((a, b)
 const noBound = LARGE.complete_to_stem.classical + 1;
 const lastRange = [...RANGES.keys()].at(-1);
 const exact = (k) => RANGES.get(k)[0] === RANGES.get(k)[1];
-if (gaps.slice(0, 4).join() !== "95,96,98,99" || !group(85) || !group(86) || !group(93) || !group(94) || !group(109) || !group(110) || !exact(93) || !exact(94) || ![95, 96, 98, 102, 105, 108].every(exact) || exact(99) || LARGE.stems.has(noBound))
+if (gaps.slice(0, 4).join() !== "95,98,99,100" || ![85, 86, 93, 94, 96, 102, 108, 109, 110].every(group) || !exact(93) || !exact(94) || ![95, 98, 101, 105].every(exact) || exact(99) || LARGE.stems.has(noBound))
   throw new Error(`first-unknown: the first gaps are now ${gaps.slice(0, 4)}; rewrite the page`);
 
 const TITLE = "What is the first unknown stable stem?";
@@ -87,12 +87,13 @@ page(PATH, {
     '<h2 id="edge">Past the edge of the map: stem 95, then stem ' +
     `${noBound}</h2>\n` +
     `<p><strong>From stem 95 on the atlas mostly has only orders and bounds.</strong> The 2-primary part of ${pi(95)} has ` +
-    `<a href="${itemUrl("classical_stable_pi_95_two_primary_order")}">${rangeText(95)}</a>, that of ${pi(96)} has ` +
-    `<a href="${itemUrl("classical_stable_pi_96_two_primary_order")}">${rangeText(96)}</a>; which groups they are, we do not know. Both orders are conclusions of ours, unrefereed, ` +
+    `<a href="${itemUrl("classical_stable_pi_95_two_primary_order")}">${rangeText(95)}</a>; which group it is, we do not know. The order is a conclusion of ours, unrefereed, ` +
     `like those in <a href="${itemUrl("classical_stable_pi_98_two_primary_order")}">stem 98</a> and ` +
-    `<a href="${itemUrl("classical_stable_pi_108_two_primary_order")}">stem 108</a>. Up to stem ${lastRange} the dataset gives ` +
+    `<a href="${itemUrl("classical_stable_pi_101_two_primary_order")}">stem 101</a>. Up to stem ${lastRange} the dataset gives ` +
     `<a href="${LARGE.path}#ranges">a range for the order at 2 in every stem</a>, and in a few stems, like <a href="${itemUrl("classical_stable_pi_97_lwx")}">stem 97</a>, the group; in <a href="${itemUrl("classical_stable_pi_109")}">stem 109</a> and ` +
-    `<a href="${itemUrl("classical_stable_pi_110")}">stem 110</a> we conclude it with the 3-primary part as well. ` +
+    `<a href="${itemUrl("classical_stable_pi_110")}">stem 110</a> we conclude it with the 3-primary part as well. We conclude three more groups by arguments of our own, unrefereed: ` +
+    `<a href="${itemUrl("classical_stable_pi_96")}">${pi(96)} = ${group(96)}</a>, the least certain of them, because its ℤ/8 rests on one computed value, ` +
+    `<a href="${itemUrl("classical_stable_pi_102")}">${pi(102)} = ${group(102)}</a> and <a href="${itemUrl("classical_stable_pi_108")}">${pi(108)} = ${group(108)}</a>. ` +
     `From stem ${lastRange + 1} on there is only <a href="${LARGE.path}#bounds">an upper bound</a>, concluded here: count the ` +
     "classes on the E₂ page of the Adams spectral sequence and take away those that known differentials remove.</p>\n" +
     `<p><strong>From stem ${noBound} on the atlas has not even a bound.</strong> Its table of the E₂ page is complete to stem ${noBound - 1}. This edge is one of ` +
