@@ -1988,7 +1988,9 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 - **Back to $C_2$**: `c2_stems_adams_8_11`, the 2-complete groups of `r_stems_adams_8_11` at the 24 places with $2w-s<5$ and $s<3w-5$; `conclusion: atlas`. At $s\geq3w-5$ the build carries them itself (`dugger_isaksen_iso`); `bgi_iso` has a `qualifier` and carries nothing. `tests/test_c2_stems_from_r.py` recomputes the
   table and compares the kernels of the fixed point map with Mahowald's table of 1967; the three entries that differ are named there.
 - **`/ext/c2/`** has Ext over the $C_2$-equivariant Steenrod algebra as the direct sum of Ext over ℝ and the part of the negative cone, a sum of modules over Ext over ℝ without a connecting map (Guillou–Hill–Isaksen–Ravenel, arXiv 1708.09568v2, Prop. 2.2). The part of the negative cone is our computation; the printed
-  tables of Guillou–Isaksen stand beside it, marked as theirs. No chart is read off, and Adams differentials appear only as printed. The build counts the classes of both parts in each stem and coweight and fails if a finite 2-completed or integral group of `c2_stable` is larger than they allow.
+  tables of Guillou–Isaksen stand beside it, marked as theirs. No chart is read off. The build counts the classes of both parts in each stem and coweight and fails if a finite 2-completed or integral group of `c2_stable` is larger than they allow.
+- **The Adams spectral sequence over $C_2$**, on the same page for stems to 25 and coweights −1 to 7: every differential, the number of classes that stay, and the groups that are left (`c2-adams-2`). The page says which two values and which theorems of Guillou–Isaksen go in, and that the step to the groups is our own argument, which nobody has refereed (`research/ext-c2-groups.md`).
+  The build fails if a group of `c2_stable` in this range is not among those that are left. A group is entered only if it is the only one left and the atlas has no value (`c2_stems_adams`, 2-completed, `conclusion: atlas`).
 
 ### 13.59 The real forms of the groups
 

@@ -708,3 +708,9 @@ Each argument of our own named here was read by a second instance of Claude with
 
 - `c2_unstable_split_groups`, `c2_unstable_projective_groups`, two rules and one family. Read as rendered: Bredon 1968, pp. 286–289 (p. 291 as text); Toda 1962, pp. 31, 39–50 (Propositions 5.1 to 5.15). **The splittings are our own argument**, unrefereed (`research/c2-unstable-splitting.md`). A second instance of Claude derived them again and recomputed all 284 cells with a program of its own.
 - Guillou–Hill–Isaksen–Ravenel, arXiv 1708.09568v2, pp. 33–38, as rendered: `beyond_ko_c2_homotopy_ring`, `ghir_2020_remark_11_27_order`. Belmont–Isaksen–Kong, arXiv 2204.05937v1, pp. 4–5, as rendered: `c2_v1_periodic_stems`. Balderrama, arXiv 2103.13895v3, Table 1 (p. 22), as rendered. The published versions were not compared.
+
+## Log, 2026-12-26 (Claude: the Adams spectral sequence over C₂)
+
+- `c2_stems_adams`, `data/ext/c2-adams-2.json`. Guillou–Isaksen, arXiv 2404.14627v1, read as rendered: Propositions 3.6, 3.7 (p. 10), 8.1 (p. 27), 11.4 (p. 45), Theorems 11.7 (p. 46), 11.10 (p. 49), 11.14 (p. 51), §12 (p. 52), 12.6 with Table 12.1 (pp. 54–55), 13.1 with Table 13.1 (pp. 57–58), 13.11 with Table 13.2 (p. 60), Figure 14.5 (pp. 91–98): statements, proofs only in part. Landweber 1969, Theorem 2.2 (pp. 125–126), from the earlier reading; Heller–Ormsby, arXiv 1401.4728v3, Lemma 2.9.
+- **The groups are our conclusion**, unrefereed. A second instance of Claude found all 15 right, with a second proof (`research/ext-c2-groups.md`, §7); $(20,15)$, $(21,15)$ and $(22,16)$ rest on a step of ours over $\mathbb{R}$ (`research/ext-r-groups.md`, step (d)).
+- `guillou_isaksen_table_12_1_c_0`: Tables 12.1 (p. 55) and 13.2 (p. 60), as rendered.

@@ -28337,7 +28337,7 @@ tables:
       - {ref: GuillouIsaksen2024, locator: 'Figure 14.5 (v1, pp. 91–99)', note: 'the E∞-page in coweights −1 to 7, stems ≤ 30; key in §14.5 (p. 64)'}
       - {ref: GuillouIsaksen2024, locator: '§1, p. 3; §1.3, p. 5', note: 'the groups are determined for s ≤ 25 and −1 ≤ c ≤ 7; they "can be read from these charts in the usual way"'}
       - {ref: GuillouIsaksen2024, locator: '§12, p. 52; Theorem 12.6 and Table 12.1 (pp. 54–55)', note: 'h = 2 + ρη, detected by h₀; all hidden ρ-extensions for s < 26, −1 ≤ c ≤ 7'}
-      - {ref: GuillouIsaksen2024, locator: 'Theorem 13.1 and Table 13.1 (p. 57); Theorem 13.11 and Table 13.2 (p. 58)', note: 'all hidden h-extensions (s < 26) and η-extensions (sources s < 25); ρ·h = 0 and h·η = 0'}
+      - {ref: GuillouIsaksen2024, locator: 'Theorem 13.1 and Table 13.1 (p. 57); Theorem 13.11 and Table 13.2 (p. 60)', note: 'all hidden h-extensions (s < 26) and η-extensions (sources s < 25); ρ·h = 0 and h·η = 0'}
       - {ref: GuillouIsaksen2024, locator: '§1, p. 2; §2, pp. 6–7', note: 'everything is 2-completed; indexing by stem and coweight'}
       - {ref: DuggerIsaksen2017, locator: '§1.2 (v1, p. 2)', note: 'the fixed point map π_{s,w} → π_{s−w} is split for s ≥ 2w (Bredon); used for the summands marked in the cell notes'}
     verification:
@@ -28399,6 +28399,51 @@ tables:
       - {source: {s: 19, w: 12}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/4', plain: 'Z/32 + Z/4'}, note: '2-completed; Figure 14.5, coweight 7, stem 19'}
       - {source: {s: 20, w: 13}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}, note: '2-completed; Figure 14.5, coweight 7, stem 20'}
       - {source: {s: 21, w: 14}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/4 + Z/2'}, note: '2-completed; Figure 14.5, coweight 7, stem 21'}
+    localization: {kind: completion, at: 2}
+  - id: c2_stems_adams
+    atlas: c2_stable
+    title: $C_2$-equivariant stable stems 14–22 from the Adams spectral sequence
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\hat\pi^{C_2}_{s,w}$ of the 2-completed sphere in fifteen places with $13\leq w\leq16$ and stems $14\leq s\leq22$. Guillou and Isaksen give the differentials and the hidden extensions by $\rho$, $\mathsf h$ and $\eta$ in tables and the $E_\infty$-page as charts; they do not list the groups. That these determine the groups is our conclusion.
+    sketch: >-
+      Our program computes $\operatorname{Ext}$ over $C_2$ and all differentials as linear maps that commute with $\rho$, the underlying map, the transfer and the products with $\operatorname{Ext}$ over $\mathbb{R}$; two printed values and three printed theorems fix what this leaves open. For the group we use $2=\mathsf h-\rho\eta$. The complete lists of hidden extensions bound, for every $n$, the subgroups $2^nM$ and $M[2^n]$ of each group $M$: both are ideals in the ring of all stable groups; a multiple can be subtracted if it is visible; and a product with an element of a negative coweight is killed by $2^n$ if the other factor is. In coweight $0$ the fixed point map splits off a $\mathbb{Z}_2$, whose generator Landweber's theorem gives. In $(21,13)$ and $(22,14)$ the last page is empty. The proofs, as numbered steps: `research/ext-c2-groups.md`.
+    techniques: [{id: adams_spectral_sequence, role: primary}]
+    citations:
+      - {ref: GuillouIsaksen2024, locator: 'Theorem 11.7 with Table 11.3 (v1, pp. 46–48); Theorem 11.10 with Table 11.4 (pp. 49–50); Theorem 11.14 (p. 51)', note: 'the Adams differentials on the part of the negative cone, stems < 27, coweights −1 to 8'}
+      - {ref: GuillouIsaksen2024, locator: 'Theorem 12.6 with Table 12.1 (v1, pp. 54–55); Theorem 13.1 with Table 13.1 (pp. 57–58); Theorem 13.11 with Table 13.2 (p. 60); §12 (p. 52)', note: 'all hidden extensions by ρ, h and η, stems < 26 (η: sources in stems < 25), coweights −1 to 7; $\mathsf h=2+\rho\eta$'}
+      - {ref: GuillouIsaksen2024, locator: 'Propositions 3.6 and 3.7 (v1, p. 10); Proposition 11.4 (p. 45)', note: 'the spectral sequence of $C_{2+}$ is the classical one; the classes in stems < 8, coweights −9 to −2 are permanent'}
+      - {ref: BelmontIsaksen2022, locator: 'Theorem 8.6 with Table 12 (v1, pp. 20, 34); Theorem 8.13 with Table 13 (pp. 21, 35)', note: 'the differentials over ℝ; $E_4=E_\infty$'}
+      - {ref: Landweber1969, locator: 'Theorem 2.2 (pp. 125–126)', note: 'the image of the fixed point map $\pi^{C_2}_{n,n}\to\mathbb{Z}$'}
+      - {ref: HellerOrmsby2014Galois, locator: 'Lemma 2.9 (v3, p. 9)', note: 'the completion at $H\mathbb{Z}/2$ is the 2-completion; after Hu–Kriz 2001, Corollary 6.47'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        The theorems and tables were read on the pages for their statements, not their proofs. The groups are the atlas's conclusion by `scripts/tables/ext_c2_adams.py` and `scripts/tables/ext_c2_groups.py`; nobody has refereed it. It takes Tables 12.1, 13.1 and 13.2 as complete, as the theorems state, with one misprint corrected (`guillou_isaksen_table_12_1_c_0`). A second reading, also by Claude, tried to refute the 15 groups and proved them again without these three tables; there $(20,15)$, $(21,15)$ and $(22,16)$ rest on an element of order 2 over $\mathbb{R}$, which is our own argument too (`research/ext-r-groups.md`, step (d)). Of the groups that the atlas has from elsewhere in stems 1 to 25 and coweights −1 to 7, 143 are the only possibility that the argument leaves, 5 are among several, and none is excluded; those in stems 12 and higher mostly rest on the same paper.
+    added: '2026-12-26'
+    cells:
+      - {source: {s: 14, w: 15}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 15, w: 16}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/16 + (Z/2)^3'}}
+      - {source: {s: 15, w: 15}, value: {latex: '\mathbb{Z}_{2}\oplus(\mathbb{Z}/2)^{3}', plain: 'Z_2 + (Z/2)^3'}}
+      - {source: {s: 16, w: 16}, value: {latex: '\mathbb{Z}_{2}\oplus(\mathbb{Z}/2)^{5}', plain: 'Z_2 + (Z/2)^5'}}
+      - {source: {s: 16, w: 15}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {source: {s: 17, w: 16}, value: {latex: '(\mathbb{Z}/2)^{9}', plain: '(Z/2)^9'}}
+      - {source: {s: 17, w: 15}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {source: {s: 18, w: 16}, value: {latex: '(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: '(Z/8)^2 + (Z/2)^2'}}
+      - {source: {s: 19, w: 15}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {source: {s: 20, w: 16}, value: {latex: '(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/2', plain: '(Z/8)^2 + Z/2'}}
+      - {source: {s: 20, w: 15}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {source: {s: 21, w: 15}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {source: {s: 22, w: 16}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {source: {s: 21, w: 13}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 22, w: 14}, value: {latex: '0', plain: '0'}}
     localization: {kind: completion, at: 2}
   - id: araki_iriye_wide_stems
     atlas: c2_stable
@@ -56593,6 +56638,30 @@ errata:
         The degrees ask for $h_1^{13}e_0$ and for a factor $P$, which has stem $8$ and filtration $4$. Table 8.3 of the same paper has this factor too, as $v_1^4$, in the $h_1$-periodic form of the same differential. The row $(25,12,8)$ times $h_1^3$ gives $\rho^3h_1^{13}e_0$, which is $\rho^2$ times the corrected target.
       by:
         - {ref: GuillouIsaksen2024, locator: 'Table 8.3 (v1, p. 30)'}
+      basis: source
+    atlas_choice: >-
+      The table on [Over C₂](/ext/c2/) shows the row as printed, with the corrected target beside it.
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the pages of arXiv 2404.14627v1; a journal version not seen'}
+    added: '2026-12-26'
+  - id: guillou_isaksen_table_12_1_c_0
+    kind: misprint
+    title: 'Guillou–Isaksen, Table 12.1: the target in $(15,3,3)$'
+    statement: >-
+      Table 12.1 lists the hidden $\rho$-extensions on the $E_\infty$-page over $C_2$. The row $(15,3,3)$ prints the target of $\frac{\gamma}{\tau^3}h_0^2h_4$ as $\frac{Q}{\rho^2}h_1^2c_0$. A multiple of $\rho$ from stem $15$ lies in stem $14$, but $\frac{Q}{\rho^2}h_1^2c_0$ lies in stem $13$.
+    correction:
+      ref: GuillouIsaksen2024
+      place: 'Table 12.1, row $(15,3,3)$ (arXiv v1, p. 55)'
+      printed: '$\frac{Q}{\rho^2}h_1^2c_0$'
+      correct: '$\frac{Q}{\rho^2}h_1^3c_0$'
+    sources:
+      - {ref: GuillouIsaksen2024, locator: 'Table 12.1 (v1, p. 55)', says: '$(15,3,3)$: source $\frac{\gamma}{\tau^3}h_0^2h_4$, target $\frac{Q}{\rho^2}h_1^2c_0$'}
+      - {ref: GuillouIsaksen2024, locator: 'Table 13.2, row $(15,3,3)$ (v1, p. 60)', says: 'the hidden $\eta$-extension from the same class goes to $\frac{Q}{\rho^3}h_1^4c_0$'}
+    resolution:
+      state: resolved
+      text: >-
+        The class $h_1^kc_0$ has stem $8+k$, $Q$ adds $1$ and dividing by $\rho^2$ adds $2$, so stem $14$ asks for $k=3$; no other class with $Q$ is in stem $14$ and this filtration. Table 13.2 agrees: $\rho$ times its target is $\frac{Q}{\rho^2}h_1^4c_0$, which is $h_1$ times the corrected one.
+      by:
+        - {ref: GuillouIsaksen2024, locator: 'Table 13.2 (v1, p. 60)'}
       basis: source
     atlas_choice: >-
       The table on [Over C₂](/ext/c2/) shows the row as printed, with the corrected target beside it.
