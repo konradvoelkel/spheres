@@ -167,6 +167,45 @@ in stem $11+11+27=49=3+20+26$. This product generates the 3-primary part of [ste
 
 The theorem covers all odd $q$ in place of 3. The product modulo $q$ is associative exactly if 3 does not divide $q$ or 9 does: so modulo 9 it is associative again. ("Exactly" uses the same example, for $q$ divisible by 3 and not by 9; Toda states it for $q=3$.)
 
+## The same pattern for $\operatorname{SL}_2(\mathbb{Z})$
+
+Behind the [exponent theorem](/notes/exponents/) stands a fibration. For an odd prime $p$, and after localizing at $p$, there is a space $T_p(2n+1)$ with
+
+$$
+S^{2n-1}\to T_p(2n+1)\to\Omega S^{2n+1},
+$$
+
+first found by Anick [@GrayTheriault2010, Theorem 1.1]. Its cohomology is a divided power algebra on a class of degree $2n$, cut down so that everything is torsion: in degree $2ni$ there is one cyclic group, of order $p$ times the power of $p$ in $i$, and nothing in the other positive degrees [@CallegaroCohenSalvetti2013, Theorem 8.1, p. 38].
+
+The same algebra comes up in arithmetic. Let $\operatorname{SL}_2(\mathbb{Z})$ act on the polynomials in $x,y$ with integer coefficients, and let $M_m$ be those of degree $m$. The rational part of $H^1(\operatorname{SL}_2(\mathbb{Z});M_m)$ comes from modular forms. For $p>3$ the $p$-torsion is a product of two such cut-down algebras, on the classes [@CallegaroCohenSalvetti2013, Theorem 3.7, p. 8]
+
+$$
+P=xy\,(x^{p-1}-y^{p-1})\ \text{ of degree }p+1,\qquad Q\ \text{ of degree }p(p-1).
+$$
+
+So for $p=5$ there are cyclic groups in the polynomial degrees $6i+20j$, with $(i,j)\neq(0,0)$:
+
+| Degree $m$ | 6 | 12 | 18 | 20 | 24 | 26 | 30 | 32 | 36 | 38 | 40 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 5-torsion of $H^1(\operatorname{SL}_2(\mathbb{Z});M_m)$ | 5 | 5 | 5 | 5 | 5 | 5 | 25 | 5 | 5 | 5 | 5 |
+
+We computed this row again from the group itself, and it agrees. The degrees are the ones of $T_p(2p+3)$ and $T_p(2p^2-2p+1)$, if $x$ and $y$ are given degree 2. Whether $\operatorname{SL}_2(\mathbb{Z})$ knows something about homotopy groups of spheres is a hope of the authors, not a result. The theorem they state for the product of the two spaces is [wrong as printed](/corrections/callegaro_cohen_salvetti_2013_product/).
+
+## The upper edge
+
+The page is empty above a certain line. Write $T(2r)=pr$ and $T(2r+1)=pr+1$. For odd $p$ nothing lives on line $s\geq1$ in internal degree below $T(s)\,q$ [@Miller1981Relations, Theorem 8.10, p. 306]. Exactly there lie the classes $\beta_1^r$ and $\alpha_1\beta_1^r$:
+
+| Line $s$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| Class | $\alpha_1$ | $\beta_1$ | $\alpha_1\beta_1$ | $\beta_1^2$ | $\alpha_1\beta_1^2$ | $\beta_1^3$ | $\alpha_1\beta_1^3$ |
+| first stem, $p=3$ | 3 | 10 | 13 | 20 | 23 | 30 | 33 |
+| first stem, $p=5$ | 7 | 38 | 45 | 76 | 83 | 114 | 121 |
+| first stem, $p=7$ | 11 | 82 | 93 | 164 | 175 | 246 | 257 |
+
+So the edge has slope $1/(p^2-p-1)$: 1/5 at 3, 1/19 at 5, 1/41 at 7. In [our tables](/ext/odd/) for the primes 3 to 23 no group lies above it, and on each line from 2 on there is one at its foot, as far as the tables go. The page is thin because $p$ is large. On the page no power of $\beta_1$ is zero. In the stems one is, by [Nishida's theorem](/notes/nilpotence/), so differentials have to reach the edge.
+
+There is a similar line for spheres. Harper and Miller compared the unstable Adams $E_2$-pages of $S^{2n-1}$ and $S^{2n+1}$. Above a line of slope $1/2(p^2-1)$ the difference is *stable*: it is the page of the Moore spectrum $S^0\cup_pe^1$ [@HarperMiller1982, Metastability Theorem, p. 320]. This is the odd counterpart of a theorem of Mahowald at 2.
+
 ## Easier for longer
 
 For every odd $p$, a differential ends on line $2p+1$ or higher, and the first class there is $\alpha_1\beta_1^p$, in stem $p^2q-3$. We read this off Theorem 4.4.20 and checked it in [our tables](/ext/odd/) for the primes 3 to 23. It is

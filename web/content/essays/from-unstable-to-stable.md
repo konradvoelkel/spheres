@@ -83,6 +83,61 @@ For $d=2$, at the prime 2:
 
 So a map of degree 2 is not zero on $\pi_8(S^4)$, although twice every element is zero. Done twice, it is zero. Sullivan gives this example, found by David Frank, and concludes in general that a map of degree $d$ is nilpotent on the $d$-torsion of $\pi_i(S^n)$ [@Sullivan2005Geometric, p. 34].
 
+## Doubling an odd sphere
+
+On an odd sphere the first correction is a Whitehead product. With $w=[\iota_{n},\iota_{n}]$, $n$ odd, and the Hopf invariant $H$, at the prime 2,
+
+$$
+(2\iota_n)\circ\alpha=2\alpha+w\circ H(\alpha),\qquad 2w=0 .
+$$
+
+The sign does not matter, because $2w=0$. The same formula compares two maps of the loop space: a map of degree 2, looped, and the map that runs through each loop twice [@CohenJohnson2006, Proposition 1.5, p. 3]. Which spheres make them equal?
+
+- **After one loop** the two maps are homotopic only for $S^1$, $S^3$, $S^7$, where $w=0$ [@CohenJohnson2006, Proposition 1.6(1), p. 3].
+- **After two loops** they are homotopic exactly if $w$ is divisible by 2. This adds $S^{15}$, $S^{31}$ and $S^{63}$, and no sphere whose dimension is not $2^j-1$ [@CohenJohnson2006, Proposition 1.6(2), pp. 3–4]. It is the [Kervaire invariant](/notes/kervaire-invariant-one/) once more.
+- **On other spheres** more loops are needed, if any number is enough: at least 3 on $S^5$, 7 on $S^9$, 5 on $S^{11}$, 7 on $S^{13}$, 15 on $S^{17}$ [@CohenJohnson2006, Table 1, p. 2].
+
+So on $S^5$ the two maps are different. Do the homotopy groups notice? In our tables they do not:
+
+**On every odd sphere a map of degree 2 doubles every element of $\pi_{n+k}(S^n)$, for $0\le k\le32$.**
+
+This is our own reading of the [tables of generators](/classical-unstable/), and nobody has refereed it. Two remarks do most of the work. The correction $w\circ H(\alpha)$ goes to zero under suspension, because $w$ does. And it is zero if $\alpha$ is a suspension, because then $H(\alpha)=0$. So only the places matter where $E$ is not injective and some generator has a Hopf invariant. There are
+few of them, and each falls to a known relation. On $S^5$, where $w=\nu_5\eta_8$ [@Toda1962, (5.10), p. 44]:
+
+| Stem | $H(\alpha)$ | Why $\nu_5\eta_8\circ H(\alpha)=0$ |
+|---|---|---|
+| 11, 18, 24, 27, 31 | $8\sigma_9$, $8\sigma_9^2$, $4\bar\kappa_9$, $4\nu_9\bar\kappa_{12}$ and $8\bar\rho_9$, $4\zeta_{3,9}$ | an even multiple |
+| 13, 21, 29, 30 | $\nu_9^3$, $\nu_9\kappa_{12}$, $\nu_9^2\bar\sigma_{15}$, $\nu_9^2\bar\kappa_{15}$ | $\eta_8\nu_9=0$ |
+| 25, 32 | $\sigma_9^3$, $\sigma_9^4$ | $\nu_5\eta_8\sigma_9=\nu_5\bar\nu_8+\nu_5\varepsilon_8$, and $\bar\nu_8\sigma_{16}=\varepsilon_8\sigma_{16}=0$ |
+| 30 | $\bar\sigma_9\sigma_{28}$ | $\nu_5\eta_8\bar\sigma_9=0$, since $E$ is injective in stem 23 |
+
+The relations are Toda's [@Toda1962, (5.9), p. 44, (7.17), p. 70, and Lemma 10.7, p. 107]. On $S^9$, $S^{11}$, $S^{13}$ and the larger spheres it goes the same way. Whether the two maps agree on all homotopy groups of $S^5$ we do not know. Cohen and Johnson call it a natural conjecture that they become homotopic after $n$ loops, on the component of the constant map [@CohenJohnson2006, abstract].
+
+## Vector fields and Whitehead squares
+
+How far can a Whitehead square be pushed back? The answer is a question about hair. A sphere $S^{n-1}$ in $\mathbb{R}^n$ can be combed only for even $n$, and one may ask for several tangent fields that are linearly independent at every point. Write $n=2^{4b+c}\cdot(\text{odd number})$ with $0\le c\le3$, and
+
+$$
+\rho(n)=8b+2^c .
+$$
+
+Hurwitz and Radon constructed $\rho(n)-1$ such fields, and Adams proved in 1962 that there are no more [@Ravenel2003, Theorem 1.5.16, p. 31]. James had translated the question into homotopy groups: $S^{n-1}$ has $r-1$ independent fields exactly if the Whitehead square $w_{n-1}=[\iota_{n-1},\iota_{n-1}]$ is an $(r-1)$-fold suspension [@Ravenel2003, Theorem 1.5.15, p. 30]. Together:
+
+**The Whitehead square $w_{n-1}\in\pi_{2n-3}(S^{n-1})$ comes from $S^{n-\rho(n)}$ and from no smaller sphere.**
+
+The reason is short. The fields squeeze the twisting of the tangent bundle into a smaller orthogonal group, and the [J-homomorphism](/notes/image-of-j/) carries it to a smaller sphere [@MillerRavenel1993, p. 15 of the typescript]. By Toda, the element found there has as its Hopf invariant a generator of the image of J in stem $\rho(n)-1$ (the same place).
+
+Our tables of generators show it, in Toda's names:
+
+| $n$ | Fields on $S^{n-1}$ | $w_{n-1}$ | comes from | Hopf invariant |
+|---|---|---|---|---|
+| 6 | 1 on $S^5$ | $\nu_5\eta_8$ | $\nu_4\eta_7$ on $S^4$ | $\eta$ |
+| 10 | 1 on $S^9$ | $\sigma_9\eta_{16}+\bar\nu_9+\varepsilon_9$ | $\sigma_8\eta_{15}+\bar\nu_8+\varepsilon_8$ on $S^8$ | $\eta$ |
+| 12 | 3 on $S^{11}$ | $\sigma_{11}\nu_{18}$ | $\sigma_8\nu_{15}$ on $S^8$ | $\nu$ |
+| 14 | 1 on $S^{13}$ | $E\theta$ | $\theta$ on $S^{12}$ | $\eta$ |
+
+For $n=4$ and $n=8$ there are 3 and 7 fields, as many as the dimension of $S^3$ and $S^7$ allows, and $w_{n-1}=0$. For $n=16$ there are 8 fields on $S^{15}$, and $w_{15}$ comes from $S^7$.
+
 ## Odd primes
 
 For $n$ even the sequence above fails at odd primes. In stem 7 and for $n=2$ it would be $\mathbb{Z}/3\to\mathbb{Z}/15\to\mathbb{Z}/2$, which is not exact: the elements of order 5 in $\mathbb{Z}/15$ go to zero in $\mathbb{Z}/2$ but do not come from $\mathbb{Z}/3$.

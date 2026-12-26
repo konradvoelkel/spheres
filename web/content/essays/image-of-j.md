@@ -89,6 +89,21 @@ In the stems $8k$ and $8k+1$, $k\ge1$, J is injective and its image is a summand
 the stems $8k+1$ and $8k+2$. They are not in the image of J, but real K-theory detects them
 ([Adams 1966](/refs/#ref-Adams1966), Theorems 1.1–1.4; [Ravenel 2003](/refs/#ref-Ravenel2003), Theorems 1.1.13 and 1.1.14). In stem 9 these two account for two of the three summands $\mathbb{Z}/2$.
 
+## What comes from the circle
+
+A framed manifold with a complex line bundle on it gives a new framed manifold, one dimension higher: the circle bundle. This is the *circle transfer*, a map $\pi_*^s(\Sigma\mathbb{CP}^\infty_+)\to\pi^s_*$. The Hopf fibration $S^3\to S^2$ gives $\nu$ in this way. Which other elements are circle bundles?
+
+Becker and Schultz showed that everything in the image of the *complex* J-homomorphism $\pi_i(U)\to\pi^s_i$ is one [@Miller1982Bernoulli, Theorem 2.5, p. 441], but neither the generator of the image of J in stem $8k-1$ nor $\mu$ in stem $8k+1$, for $k\geq1$ [@Miller1982Bernoulli, Theorem 4.7 and Remark 4.8, p. 448].
+
+| Stem | 1 | 3 | 7 | 9 | 11 | 15 | 17 | 19 |
+|---|---|---|---|---|---|---|---|---|
+| Class | $\eta$ | $\nu$ | $\sigma$ | $\mu$ | $\zeta$ | $\rho$ | $\bar\mu$ | $\bar\zeta$ |
+| a circle bundle | yes | yes | only $2\sigma$ | no | yes | only $2\rho$ | no | yes |
+
+The class stands for a generator of the image of J at the prime 2, except in the stems 9 and 17. That the stems $8k+3$ say yes is our step: there a generator of $\pi_{8k+3}(U)$ goes to a generator of $\pi_{8k+3}(O)$.
+
+Miller found the reason in one line of numbers. On the first line of the Adams–Novikov spectral sequence the transfer hits a subgroup of index 2, except in the stems 1 and 3, where it hits everything [@Miller1982Bernoulli, Theorem 4.6, p. 448]. It is given by Bernoulli numbers, once more. They can be formed for every formal group in place of the exponential function, and the denominators of $B_n/n$ are never worse than the classical ones [@Miller1982Bernoulli, Theorem 1.3, p. 438]. How formal groups govern the stems is told in [the chromatic picture](/notes/the-chromatic-picture/).
+
 ## Where the classes are born
 
 At an odd prime $p$, an element of order $p^t$ in the image of J exists already on $S^{2t+1}$ and not on $S^{2t}$ ([Gray 1969](/refs/#ref-Gray1969), Main Theorem 6.2; the second half is Hoffman's). Large order needs a large

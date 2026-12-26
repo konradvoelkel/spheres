@@ -235,6 +235,13 @@ All on page images of the journal versions.
 - **Not opened**: Röndigs, *Remarks on motivic Moore spectra*, which Appendix B cites for $\langle\mathsf{h},\eta,\mathsf{h}\rangle$; Toda for $\langle\eta,\nu,\eta\rangle=\nu^2$.
 - **Tests**: the orders over $\mathbb{C}$ against $\pi_{2n+4}$, $\pi_{2n+5}$ of $\operatorname{SU}(n)$ and $\pi_{4m+5}$, $\pi_{4m+6}$ of $\operatorname{Sp}(m)$; the rule at odd primes for $\operatorname{SL}_4$, $\operatorname{SL}_5$, $\operatorname{SL}_6$, $\operatorname{Sp}_4$; each value contracted against the next weight.
 
+## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n in weight n+1; SPEC §13.60)
+
+Four families, `msl_third_unstable_w0_*` (the cases $n\equiv1,3\pmod8$ stand in the statements of the families for $n\equiv5,7$). The values are ours; the proof is `research/motivic-groups-next-weight.md` §4, gone through step by step in another session of Claude, which found no error in the values and supplied missing steps; the first session has read these.
+
+- **Read for this**: Röndigs–Spitzweck–Østvær (2103.17116v1), Theorems 1.1, 2.32, 2.38 and 5.8 and Remark 5.10 with the text on $\eta_{\mathrm{top}}^2/\eta$ (pp. 39–40). Levine 1989 as in the next log. The comparison with $\operatorname{SU}(n)$ is `sl_unstable_betti_divisible` of the atlas, which rests on preprints.
+- **Tests**: over $\mathbb{C}$ the orders are those of $\pi_{2n+2}(\operatorname{SU}(n))$; for even $n$ the group structure is an input. One contraction gives the values of weight $n+2$. The congruences were checked for $4\leq n<400$. No test sees the layers $\KM_j/m$ with $j\geq1$ or their extensions beyond what the contraction shows.
+
 ## Log, 2026-12-26 (Claude: the third unstable sheaf of Sp_2m in weight 2m+2; SPEC §13.60)
 
 Two families, `msp_third_unstable_even_w0` and `msp_third_unstable_odd_w0`. The values are ours; the proof is `research/motivic-groups-next-weight.md` §3, gone through step by step in another session of Claude. It found no error in the values, supplied missing steps, and settled the outer extension for even $m$ ($(\mathbb{Z}/2)^2$ splits off, $\KM_1/2$ does not); the first session redid that argument.
@@ -689,3 +696,24 @@ Each argument of our own named here was read by a second instance of Claude with
 - **Products and brackets of stable elements** (23 relations). Read on page images: the places named in the relations; the degrees and the coefficients in the essays are tested (`tests/test_toda_brackets_odd.py`).
 - **First spheres at the prime 3** (`odd-primes`). Read on page images: Toda 1967, pp. 841–842 (a list whose proof is deferred), Toda 2003, p. 3. Compared with our tables of generators, which come from Toda's papers too: all ten classes and all three relations agree (`tests/test_three_primary_births.py`).
 - **The mod 3 Hopf invariant** (`hopf-fibrations`). Read on page images: Toda 1958 II, pp. 146–147 and 155–156; Nakaoka–Toda 1954, pp. 9 and 12. The proofs were read only for Proposition 2.5. **Ours:** which elements the triple products on $S^4$ and $S^6$ are.
+
+## Log, 2026-12-26 (Claude: after works of Frederick R. Cohen)
+
+- **Braids** (`braids`). Read on page images: Cohen–Wu, arXiv math/0409307v1 (`ba60c64c1f84e64a`), p. 10; Cohen–May–Taylor 1981 (`89522e7e42af14fe`), pp. 99, 101, 102, 104; Cohen–Lada–May (`26e48725614cbc2d`), pp. 235, 346–349. In the text layer: Cohen–Wu 2008, arXiv 0904.0783v1 (`7915663480a7ef4b`), pp. 169, 179–184, 187–188. The exact sequence: Berrick–Cohen–Wong–Wu 2006, Theorem 1.2, read with pp. 265–270 and 313–322 in the published version; its proof was not checked. **Ours:** that $[x_2,x_1]=(\sigma_2^{-1}\sigma_1)^3$, computed with Artin's action; the rank 5 of the level 4 subgroup; the count by powers of 2 (`tests/test_braids.py`).
+- **Degree 2 on odd spheres** (`from-unstable-to-stable`). Read: Cohen–Johnson, arXiv math/0509533v1 (`378748258e0b5e4b`), pp. 1–4; on page images Toda 1962, pp. 43, 44, 63, 64, 107; (7.17), p. 70, from earlier notes. **Ours, unrefereed:** doubling up to stem 32. It rests on the generators, suspensions and Hopf invariants of the element tables; Hopf invariants that a source gives only up to other terms matter only where the suspension is injective, or lie in the same case (`tests/test_cohen_tables.py`).
+- **Moore spaces, bundles** (`exponents`). Read: Cohen–Moore–Neisendorfer 1979 (*Torsion*, `f35e469ce70cef3c`), pp. 121–123; Amelotte–Cohen–Luo, arXiv 2111.03944v1 (`40c1a7d868afb148`), pp. 1, 20; F. Cohen–R. Cohen–Kuhn–Neisendorfer 1983 (`c3f2083adf7a652e`), pp. 47–48. **Ours:** the groups left of $\pi_7(S^4)$ in $P^5(d)$. For $P^5(4)$ Amelotte–Cohen–Luo show an element of order at least 8; why it generates a summand was not followed.
+- **$\operatorname{SL}_2(\mathbb{Z})$** (`odd-primes`). Read: Callegaro–Cohen–Salvetti, arXiv 1204.5390v1 (`cfef38c12e2aba37`), pp. 8, 10, 38. The torsion at 5 and 7 was computed again up to degree 40.
+- **Seven errata**: Berrick–Cohen–Wong–Wu, p. 318; the places above, and arXiv 1207.5652v1 (`0117d44a90eb57b4`), p. 7; Cohen's lectures, version of 2013 (`1f94115537f2a1b9`), pp. 62–63. The arguments are ours. No printed version was compared.
+- **Open problems**: Selick 1983 (`7dde3f99768bcc65`), pp. 431–432, on the page image; arXiv 2612.21217v2 (`8d8cf74aaf5ac907`), pp. 1–3, and 2612.21622v1 (`b490a74462a3f26d`), pp. 1–2, in the text layer. No proof was checked.
+
+## Log, 2026-12-26 (Claude: after works of Haynes Miller)
+
+- **Five errata.** Read on page images: Miller 1981, *Relations* (`2f94bf4110a424f1`), pp. 293–295, 301, 306; Dwyer–Miller–Wilkerson 1992 (`acedc1187deff751`), p. 31; Miller 1985, *Stable splittings* (`2f0efb41895fba95`), p. 411; Ravenel 2003, online edition, pp. 30–31. Andrews–Miller, author's version of October 2017 (`d836e5a6fe7e84ef`), p. 18, says that Lemma 6.7 is not correct as stated; what is wrong in it was not examined.
+  **Ours, unrefereed:** the counterexample $b_{1,0}$ to Corollary 4.10; the count of reflection groups in Theorem 1.8. The two groups with octahedral image were found by a computer among the subgroups generated by two or three reflections; the monomial ones are tested (`tests/test_miller_works.py`). No later correction by the authors was looked up, except for Lemma 6.7.
+- **Two older errata** have a second source, handwritten notes of an MIT seminar of 1965 (`9bf685a8c8e46732`), pp. 44, 46, 47 of the scan.
+- **Vector fields** (`from-unstable-to-stable`). Read: Ravenel 2003, Theorems 1.5.15 and 1.5.16, pp. 30–31, on the page image; Miller–Ravenel 1993, typescript, in the text layer. Both report theorems of James, Toda and Adams, whose papers were not read for this. The table is from our tables of generators.
+- **Inverting $h_1$** (`eta-is-not-nilpotent`). Read: Andrews–Miller, Corollary 9.2.2, p. 18, and Theorem 9.4.1, p. 25. The comparison with our table is ours and is tested.
+- **The Sullivan conjecture** (`segals-conjecture`). Read: Miller 1984 (`0c42385e54553248`), pp. 39, 77–78; the typed talk of 1983 (`977a1f514de66a3b`), p. 4, for Zabrodsky's formula and for McGibbon and Neisendorfer, whose papers were not read. **Ours:** $[\mathbb{CP}^\infty,S^m]$.
+- **The root invariant**. Read: Miller 1990 (`6487a685d4981171`), pp. 211–212. The paper of Jones was not read. The table of the essay is tested against the bound.
+- **The circle transfer** (`image-of-j`). Read on page images: Miller 1982 (`1b75b15b092d34d9`), pp. 438–441, 448. **Ours:** the stems $8k+3$.
+- **The odd edge** (`odd-primes`). Read: Miller 1981, Theorem 8.10, p. 306, on the page image; Harper–Miller 1982 (`2e7f0fe55374c12e`), pp. 319–321. The edge is tested in the eight tables.
