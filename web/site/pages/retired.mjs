@@ -8,6 +8,7 @@ import { page } from "../frame.mjs";
 const RETIRED = [
   ["thomeier_near_stable_orders_38_87", "the table of orders near the stable range (Thomeier)", "classical_unstable", "near_stable_groups_stems_35_87"],
   ["toda_2003_3_primary_orders_58_78", "the table of 3-primary orders, stems 58–78 (Toda)", "classical_unstable", "toda_2003_3_primary_stems_58_79"],
+  ["r_stems_adams_8_11_orders", "the table of orders of stable stems over ℝ (Belmont–Isaksen)", "motivic_stable", "r_stems_adams_8_11"],
 ];
 
 for (const [old, title, aid, now] of RETIRED) {

@@ -6,14 +6,13 @@ Belmont and Isaksen (arXiv 2001.03606v1), and what it forces about the stable gr
 2. **d_3** likewise on E_3 (Table 13, Theorem 8.13). There are no longer differentials to coweight 12 (Theorem 8.13), so E_4 is E_infinity. This gives
    the order of each group.
 3. **Extensions.** 2 = h + rho eta, h detected by h_0 (Remark 2.2), rho h = 0 and h eta = 0. Tables 14 to 16 are read as the complete lists of the
-   hidden extensions by rho, h and eta to coweight 11, as the paper says. Twice a lift of a class is then known up to an explicit set of classes of
-   higher filtration (`Groups.open`); every choice in it gives a group, and the group is forced if all choices give the same one. The set is
-   larger than the truth may be: a group that is not forced here may still be determined by a better argument.
+   hidden extensions by rho, h and eta to coweight 11, as the paper says. `ext_motivic_r_groups.py` has the rules that follow for the groups, with
+   their proofs, which are ours. A group with more than one possibility may still be determined by a better argument.
 
 What is out of reach: the classes with stem + filtration above 39 or filtration above 16 are left out (they span an ideal that the differentials
 respect). In the coweights 8 to 11 these are powers of h_1 times few classes, and no group in the cells listed in `CELLS` sees them.
 
-    uv run python scripts/ext_motivic_r_adams.py --write    # data/ext/motivic-r-adams-2.json, about five minutes
+    uv run python scripts/ext_motivic_r_adams.py --write    # data/ext/motivic-r-adams-2.json, about three minutes
     uv run python scripts/ext_motivic_r_adams.py --check
 """
 
@@ -24,7 +23,6 @@ import json
 import sys
 from collections.abc import Callable, Iterable
 from functools import cache
-from itertools import product
 from pathlib import Path
 from typing import Any
 
@@ -34,14 +32,10 @@ import ext_motivic_r_products as P
 ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / "data" / "ext" / "motivic-r-adams-2.json"
 TOTAL, LAST, COWEIGHT = 39, 16, 12
-LIMIT = 12  # with more open bits than this the choices are not run through
 
 Degree = tuple[int, int, int]  # coweight, stem, filtration
 Vector = int
 Echelon = dict[int, int]
-Gr = dict[
-    int, list[int]
-]  # by filtration: vectors that span a subspace of E_infinity
 
 # the cells in which nothing is lost by the bounds TOTAL and LAST
 CELLS = {
@@ -620,8 +614,8 @@ class Adams:
 
 
 class Groups:
-    """What E_infinity and the printed hidden extensions say about the group in a coweight and stem. A lift is an element of the group that a
-    class of E_infinity detects; F(p) are the elements of filtration >= p. `Gr` holds subspaces of E_infinity in coordinates of the page."""
+    """E_infinity in coordinates, with the products by rho, h_0 and h_1 and the printed hidden extensions. What this says about the groups:
+    `ext_motivic_r_groups.py`."""
 
     def __init__(self, adams: Adams, page: Page) -> None:
         self.adams, self.page = adams, page
@@ -653,227 +647,18 @@ class Groups:
             y = self.adams.times(*self.adams.one(g), x, d)
         return self.page.coordinates(y, t)
 
-    @cache  # noqa: B019
-    def row(self, c: int, f: int) -> list[tuple[int, int, int]]:
-        """E_infinity in a coweight and filtration as a sum of cyclic F2[rho]-modules: (stem, generator, first stem in which it is 0; -1: none)."""
-        out: list[list[int]] = []
-        active: list[tuple[int, int]] = []
-        for s in range(TOTAL - f, -1, -1):
-            active = [(g, self.act("rho", v, (c, s + 1, f))) for g, v in active]
-            while relation := self.relation([v for _, v in active]):
-                last = relation[-1]  # the generator of the lowest stem
-                g = active[last][0]
-                for j in relation[:-1]:
-                    m, w, _ = out[active[j][0]]
-                    for q in range(m, out[g][0], -1):
-                        w = self.act("rho", w, (c, q, f))
-                    out[g][1] ^= w
-                out[g][2] = s
-                del active[last]
-            t = echelon(v for _, v in active)
-            for i in range(self.size((c, s, f))):
-                if w := rest(1 << i, t):
-                    t[w.bit_length()] = w
-                    active.append((len(out), 1 << i))
-                    out.append([s, 1 << i, -1])
-        return [(s, v, end) for s, v, end in out]
-
-    @staticmethod
-    def relation(vectors: list[int]) -> list[int]:
-        """The numbers of vectors with sum 0, the last as small as possible."""
-        t: dict[int, tuple[int, int]] = {}
-        for i, v in enumerate(vectors):
-            track = 1 << i
-            while v and (hit := t.get(v.bit_length())):
-                v, track = v ^ hit[0], track ^ hit[1]
-            if not v:
-                return R.bits(track)
-            t[v.bit_length()] = (v, track)
-        return []
-
-    def above(self, c: int, s: int, p: int) -> Gr:
-        """F(p)."""
-        some = {f: self.size((c, s, f)) for f in range(p, LAST + 1)}
-        return {f: [1 << i for i in range(n)] for f, n in some.items() if n}
-
-    @staticmethod
-    def join(*some: Gr) -> Gr:
-        out: Gr = {}
-        for x in some:
-            for f, v in x.items():
-                out.setdefault(f, []).extend(v)
-        return {f: list(echelon(v).values()) for f, v in out.items()}
-
-    def image(self, by: str, x: Gr, c: int, s: int, whole: bool = False) -> Gr:
-        """A subspace that contains the classes of rho, h or eta times a subgroup whose classes lie in x. Where the product of a class is 0 on the
-        page and no hidden extension is listed, some lift has the product 0, and every other lift differs from it by an element of higher
-        filtration of the whole group."""
-        out: Gr = {}
-        low = None
-        for f, vectors in x.items():
-            t = echelon(self.act(by, v, (c, s, f)) for v in vectors)
-            if t:
-                out.setdefault(f + SHIFT[by][2], []).extend(t.values())
-            if len(t) < len(vectors) and low is None:
-                low = f
-            for d, e, y, _ in self.hidden[by]:
-                if d[:2] == (c, s) and f <= d[2]:
-                    out.setdefault(e[2], []).append(y)
-        if low is not None and not whole:
-            higher = self.above(c, s, low + 1)
-            return self.join(out, self.image(by, higher, c, s, True))
-        return self.join(out)
-
-    def is_multiple(self, by: str, v: int, d: Degree) -> bool:
-        """Whether some lift of v is a multiple of h or eta: v is a sum of visible products and of targets of hidden extensions."""
-        e = (d[0], d[1] - SHIFT[by][1], d[2] - 1)
-        some = [self.act(by, 1 << i, e) for i in range(self.size(e))]
-        some += [y for _, t, y, _ in self.hidden[by] if t == d]
-        return not rest(v, echelon(some))
-
-    def product(self, by: str, v: int, d: Degree) -> tuple[int, int, Gr]:
-        """h or eta times the lift of v: the class that detects it as far as it is known, with its filtration (0: not known), and the classes of what
-        may be added. The lift is a multiple of h where there is one, then h eta = 0; else a multiple of eta where there is one."""
-        c, s, f = d
-        t = plus(d, SHIFT[by])
-        if by == "eta" and self.is_multiple("h", v, d):
-            return 0, 0, {}
-        if (
-            by == "h"
-            and not self.is_multiple("h", v, d)
-            and self.is_multiple("eta", v, d)
-        ):
-            return 0, 0, {}
-        if visible := self.act(by, v, d):
-            return t[2], visible, self.above(c, t[1], t[2] + 1)
-        more = self.image(by, self.above(c, s, f + 1), c, s)
-        for e, target, y, x in self.hidden[by]:
-            if e == d:
-                known = x == v
-                higher = self.above(c, t[1], target[2] + known)
-                more = self.join(more, higher)
-                if known:
-                    return target[2], y, more
-        return 0, 0, more
-
-    def parts(self, f: int, v: int, c: int, s: int) -> list[int]:
-        """v as a sum of elements of the basis that `row` gives."""
-        basis = [y for _, y, _ in self.cell(c, s, f)]
-        return [basis[i] for i in R.bits(coordinates(v, {}, basis))]
-
-    def cell(self, c: int, s: int, f: int) -> list[tuple[Degree, int, int]]:
-        """The basis of a degree that `row` gives: (degree of the generator z, rho^k z, z)."""
-        out = []
-        for m, v, end in self.row(c, f):
-            if m >= s > end:
-                y = v
-                for q in range(m, s, -1):
-                    y = self.act("rho", y, (c, q, f))
-                out.append(((c, m, f), y, v))
-        return out
-
-    def open(
-        self, c: int, s: int
-    ) -> tuple[list[tuple[int, int]], list[int], list[list[int]]]:
-        """A basis of E_infinity in the cell, as (filtration, coordinates); twice each element as far as the page shows it; and the elements by
-        which twice a lift can differ. The lifts of rho^k z are rho^k times one lift of z, and 2 rho^k z = rho^(k+1) eta z."""
-        basis = [
-            (f, y, d, v)
-            for f in range(1, LAST + 1)
-            for d, y, v in self.cell(c, s, f)
-        ]
-        assert len(basis) == sum(
-            self.size((c, s, f)) for f in range(1, LAST + 1)
-        )
-
-        def mask(f: int, v: int) -> int:
-            here = [i for i, b in enumerate(basis) if b[0] == f]
-            some = coordinates(v, {}, [basis[i][1] for i in here])
-            return sum(1 << here[i] for i in R.bits(some))
-
-        twice, freedom = [], []
-        for f, _, d, v in basis:
-            p, w, more = self.product("eta", v, d)
-            parts = self.parts(p, w, c, d[1] + 1) if w else []
-            for q in range(d[1] + 1, s, -1):
-                more = self.image("rho", more, c, q)
-                left = []
-                for x in parts:
-                    if y := self.act("rho", x, (c, q, p)):
-                        left.append(y)
-                    else:
-                        lost = self.image("rho", {p: [x]}, c, q)
-                        more = self.join(more, lost)
-                parts = left
-            total = 0
-            for x in parts:
-                total ^= mask(p, x)
-            if d[1] == s:
-                p, w, some = self.product("h", v, d)
-                total ^= mask(p, w) if w else 0
-                more = self.join(more, some)
-            assert all(g >= f + 2 for g in more)
-            twice.append(total)
-            freedom.append([mask(g, x) for g, xs in more.items() for x in xs])
-        return [b[:2] for b in basis], twice, freedom
-
-    def types(self, c: int, s: int) -> tuple[int, list[int], list[list[int]]]:
-        """The logarithm of the order; the group if the lifts have no further extension; all groups the open choices give (empty: not run through).
-        A group is the list of the exponents of its cyclic summands."""
-        basis, twice, freedom = self.open(c, s)
-        choices = [(i, x) for i, some in enumerate(freedom) for x in some]
-        found = set()
-        if len(choices) <= LIMIT:
-            for choice in product((0, 1), repeat=len(choices)):
-                some = list(twice)
-                for (i, x), e in zip(choices, choice, strict=True):
-                    some[i] ^= x * e
-                found.add(group(some))
-        return (
-            len(basis),
-            list(group(twice)),
-            [list(g) for g in sorted(found)],
-        )
-
-
-def group(twice: list[int]) -> tuple[int, ...]:
-    """The 2-group with generators e_i and the relations 2 e_i = the sum of the e_j in twice[i], as exponents of its cyclic summands."""
-    n, mod = len(twice), 1 << 20
-    a = [
-        [(2 * (i == j) - (x >> j & 1)) % mod for j in range(n)]
-        for i, x in enumerate(twice)
-    ]
-    out = []
-    while a:
-        e, i, j = min(
-            ((x & -x).bit_length() - 1 if x else 99, i, j)
-            for i, r in enumerate(a)
-            for j, x in enumerate(r)
-        )
-        assert e < 20
-        a[0], a[i] = a[i], a[0]
-        for r in a:
-            r[0], r[j] = r[j], r[0]
-        if e:
-            out.append(e)
-        inverse = pow(a[0][0] >> e, -1, mod)
-        for r in a[1:]:
-            q = (r[0] >> e) * inverse % mod
-            for k, x in enumerate(a[0]):
-                r[k] = (r[k] - q * x) % mod
-        a = [r[1:] for r in a[1:]]
-    return tuple(sorted(out, reverse=True))
-
 
 def table() -> dict[str, Any]:
+    import ext_motivic_r_groups as G  # it imports this file
+
     algebra = P.Algebra(P.Resolution(), COWEIGHT, LAST, TOTAL)
     adams = Adams(algebra)
     page = adams.third(adams.second())
     groups = Groups(adams, page)
+    bounds = G.Bounds(groups, G.multipliers(adams, page))
     rows = []
     for c, stems in CELLS.items():
         for s in stems:
-            order, plain, types = groups.types(c, s)
             classes = [
                 [f, adams.show(v, (c, s, f))]
                 for f in range(1, LAST + 1)
@@ -888,7 +673,8 @@ def table() -> dict[str, Any]:
                 )
                 for f in range(1, LAST + 1)
             )
-            rows.append([c, s, order, rank, plain, types, classes])
+            possible = [list(p) for p in bounds.groups((c, s))]
+            rows.append([c, s, len(classes), rank, possible, classes])
     return {
         "kind": "the Adams spectral sequence over R at the prime 2: E_infinity and what it says about the 2-completed stable groups",
         "program": "scripts/ext_motivic_r_adams.py",
@@ -904,11 +690,10 @@ def table() -> dict[str, Any]:
             "stem",
             "log2_order",
             "rank_of_rho",
-            "without_further_extensions",
             "possible",
             "classes",
         ],
-        "groups": "rank_of_rho: of rho on the page, to the stem below, without Table 14; a group is the list of the exponents of its cyclic summands, [3, 1] for Z/8 + Z/2; `possible` has every group that the open extensions allow, one: the group is forced, none: too many choices to run through",
+        "groups": "rank_of_rho: of rho on the page, to the stem below, without Table 14; a group is the list of the exponents of its cyclic summands, [3, 1] for Z/8 + Z/2; `possible` has every group that the rules of scripts/ext_motivic_r_groups.py leave, one: the group is forced",
         "rows": rows,
     }
 
