@@ -23,7 +23,7 @@ Nothing at $p\ge5$ beyond what the table shows. In 85 and 86 the published sourc
 ($2^8\cdot3^2\cdot5\cdot7$) and an open extension; 109 and 110 had their 2-primary parts in the atlas (our conclusions from LWX) and no
 3-primary group in print.
 
-Also reduced to one question each (§6): 98, 101, 104, 105, 108. A 3-primary table for 111 to 158 and a gap in a 2025 paper at stem 129 (§7).
+Also reduced to one question each (§6): 98, 101, 104, 108; the order in stem 105 is settled ($2^6$, `stem-bounds.md` §6, ours). A 3-primary table for 111 to 158 and a gap in a 2025 paper at stem 129 (§7).
 
 ## 2. Stem 93
 - 2-primary: LWX leave no differential open; eight classes survive (filtrations 5, 10, 11, 13 three times, 14, 15).
@@ -106,7 +106,7 @@ Also reduced to one question each (§6): 98, 101, 104, 105, 108. A 3-primary tab
 | 98 | $2^6$ or $2^7$ | $M_1h_2$: permanent, $d_7$ to $e_0gA$, or $d_8$ to $h_0^3h_3x_{91,11}$ |
 | 101 | $2^6$ or $2^7$ | $d_9(x_{101,7})=g\Delta^2d_1$? zero if $g^2\Delta^2d_1$ (120,20) survives to $E_9$ |
 | 104 | $2^6$ or $2^7$ | $d_6(h_0h_3x_{97,7})=e_0g\,x_{66,7}$? |
-| 105 | $2^5$ or $2^6$ | $d_{12}(C_1)=g^2Mg$? |
+| 105 | $2^6$ | settled: $d_{12}(C_1)=0$ (`stem-bounds.md` §6, ours, unrefereed); the group is open |
 | 108 | $2^3$ or $2^4$ | $d_4(h_0x_{108,6})=h_0^2\Delta h_6g$? (= motivic $d_3(x_{108,7})=\tau h_1g_2H_1$) |
 
 **Stem 94 (worker c5, 2026-12-26; ours, unrefereed; in the atlas as `classical_stable_pi_94`):** $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$ at 2, without
