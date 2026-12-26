@@ -4390,6 +4390,16 @@ references:
       $\varphi$ is the fixed point map and $\psi$ the forgetful one. Integral, not completed.
     read: >-
       Read in the JSTOR scan; page numbers are the journal's.
+  - id: Jannsen2010
+    type: preprint
+    authors: [Uwe Jannsen]
+    title: Weights in arithmetic geometry
+    year: 2010
+    arxiv: '1003.0927'
+    contains: >-
+      A survey: weights in Hodge theory and in $\ell$-adic and $p$-adic cohomology. §2 states Deligne's theorem on the weights of $H^n(\overline{U},\mathbb{Q}_\ell)$ for a smooth variety over a finitely generated field.
+    read: >-
+      Read as arXiv v1 (3 March 2010): §2 (pp. 3–4). A survey; Deligne's theorems are cited there, not proved.
   - id: James1955
     type: article
     authors: [I. M. James]
@@ -7634,7 +7644,7 @@ references:
     volume: '145'
     url: https://sites.math.rutgers.edu/~weibel/Kbook.html
     read: >-
-      Read in the author's file of Chapter IV (dated 17 August 2012): pp. 12, 13, 51 and 52; of Chapter VI (dated 18 September 2012): pp. 7, 15, 16, 23, 24, 55, 60 and 61. The printed book was not compared.
+      Read in the author's file of Chapter IV (dated 17 August 2012): pp. 12, 13, 51 and 52; of Chapter VI (dated 18 September 2012): pp. 7, 15 to 18, 23, 24, 55, 60 and 61. The printed book was not compared.
   - id: Dupont2024MixedTate
     type: preprint
     authors: [Clément Dupont]
@@ -15648,6 +15658,342 @@ families:
       - ref: Levine1989
         locator: Theorem 4.13 and Corollary 4.14 (pp. 336–337)
         note: the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-next-weight.md`.'
+    added: '2026-12-26'
+
+  - id: msl_third_unstable_wm1_4_mod_8
+    atlas: motivic_sl
+    title: $\pi_{2n+1,n}(\operatorname{SL}_n)$, $n\equiv4\pmod8$
+    params:
+      - n
+    where: n >= 4 and n < 998 and n % 8 == 4
+    target:
+      n: n
+    source:
+      a: 2*n + 1
+      b: n
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_5/2\oplus\KM_4/@{gcd24(n+4)//2}\oplus\KM_3/@{factorial(n+2)*gcd24(n)//48}\oplus\KM_2/@{gcd24(n)}\oplus\KM_1/2\oplus\mathbb{Z}/2)\mathbin{.}\KM_1/@{factorial(n+1)}'
+      plain: '(K^M_5/2 + K^M_4/@{gcd24(n+4)//2} + K^M_3/@{factorial(n+2)*gcd24(n)//48} + K^M_2/@{gcd24(n)} + K^M_1/2 + Z/2) . K^M_1/@{factorial(n+1)}'
+      extension:
+        sub: '\KM_5/2\oplus\KM_4/@{gcd24(n+4)//2}\oplus\KM_3/@{factorial(n+2)*gcd24(n)//48}\oplus\KM_2/@{gcd24(n)}\oplus\KM_1/2\oplus\mathbb{Z}/2'
+        quotient: '\KM_1/@{factorial(n+1)}'
+        split: 'no'
+    statement: 'For $n\equiv4\pmod8$: the direct summands $\KM_5/2$, $\KM_4/\tfrac{(24,n+4)}2$, $\KM_3/T$, $\KM_1/2$ and $\mathbb{Z}/2$, $T=(n+2)!\,(24,n)/48$, and an extension of $\KM_1/(n+1)!$ by $\KM_2/(24,n)$ that does not split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $n\equiv0\pmod8$, outside the table, the layers are the same, but $\KM_1/(n+1)!$ splits off and the extension of $\KM_1/2$ by $\KM_2/(24,n)$ does not split.'
+    sketch: '$\operatorname{SL}/\operatorname{SL}_n$ has the cells $\mathbb{A}^{n+1+j}\smallsetminus0$. The products of symbols with the class $\gamma$ and with the lower stems of the first two cells make up $\pi_{n+2}(\operatorname{SL}/\operatorname{SL}_n)$ up to $\mathbf{K}_3^{\mathrm{ind}}$, which $\mathbf{K}^{\mathrm{Q}}_3$ covers, as it is divisible. The layer $\KM_1/m$ is the kernel of $\mathbf{K}^{\mathrm{Q}}_2\to\pi_{n+1}(\operatorname{SL}/\operatorname{SL}_n)$; whether it splits off is read off on $\pi_{2n+3}(\operatorname{SU}(n))$. The proof: `research/motivic-groups-next-weight.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: Theorem 6.3.3 (v3)
+        note: the fibre of X → QX for X in O(S^(p,q)); a preprint
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 1.2 and the paragraph after it (v1, p. 4)
+        note: the second stable stem over a field of characteristic 0
+      - ref: AsokFasel2014Spheres
+        locator: Lemma 3.5 (v3, p. 14)
+        note: the attaching maps η and 0
+      - ref: Adams1966
+        locator: §7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)
+        note: the e-invariant on the 3-stem
+      - ref: AsokFasel2014Spheres
+        locator: Corollary 3.11 and Theorem 3.14 (v3, pp. 17, 20)
+        note: Suslin’s map
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Remark 5.10 (v1, pp. 39–40)
+        note: complex realization is an isomorphism on π_{6,4}, and the class η_top²/η in weight −1; that ⟨η,ν,η⟩ = ν² in topology is from Toda, not opened
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)
+        note: the 1-stem in weights 0 and −1 is generated by ν and η_top, and that of KQ in weight −2
+      - ref: Weibel2013KBook
+        locator: Chapter VI, Theorem 4.1 (p. 16 of the chapter)
+        note: motivic and étale cohomology agree in degrees up to the weight; read in the version of 2012 on the author’s page
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)
+        note: the second homotopy group of KQ in weight 0, and the kernel and the image of the unit map
+      - ref: Levine1989
+        locator: Theorem 4.13 and Corollary 4.14 (pp. 336–337)
+        note: the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one
+      - ref: Jannsen2010
+        locator: §2 (v1, pp. 3–4)
+        note: the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal
+      - ref: Weibel2013KBook
+        locator: Chapter VI, 4.3.1 and Proposition 4.3.2 (pp. 17–18 of the chapter)
+        note: K_3 of a field and its Milnor part
+      - ref: BachmannEngelmannMattis2025
+        locator: Theorem C and Theorem 6.51, Remark 6.33 (arXiv 2511.07064v1)
+        note: the comparison with SU(n); a preprint
+      - ref: Kervaire1960
+        locator: p. 161, the table of π_(2m+r)(U(m)), r = 1
+        note: π_{2n+1}(SU(n))
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-next-weight.md`.'
+    added: '2026-12-26'
+
+  - id: msl_third_unstable_wm1_2_mod_4
+    atlas: motivic_sl
+    title: $\pi_{2n+1,n}(\operatorname{SL}_n)$, $n\equiv2\pmod4$
+    params:
+      - n
+    where: n >= 6 and n < 998 and n % 4 == 2 and n % 3 != 2
+    target:
+      n: n
+    source:
+      a: 2*n + 1
+      b: n
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_3/@{factorial(n+2)*gcd24(n)//48}\oplus\KM_2/@{gcd24(n)}\oplus\KM_1/2\oplus\mathbb{Z}/2)\mathbin{.}\KM_1/@{factorial(n+1)}'
+      plain: '(K^M_3/@{factorial(n+2)*gcd24(n)//48} + K^M_2/@{gcd24(n)} + K^M_1/2 + Z/2) . K^M_1/@{factorial(n+1)}'
+      extension:
+        sub: '\KM_3/@{factorial(n+2)*gcd24(n)//48}\oplus\KM_2/@{gcd24(n)}\oplus\KM_1/2\oplus\mathbb{Z}/2'
+        quotient: '\KM_1/@{factorial(n+1)}'
+        split: 'no'
+    statement: 'For $n\geq6$, $n\equiv2\pmod4$: the direct summands $\KM_4/\tfrac{(24,n+4)}2$, $\KM_3/T$, $\KM_1/2$ and $\mathbb{Z}/2$, $T=(n+2)!\,(24,n)/48$, and an extension of $\KM_1/(n+1)!$ by $\KM_2/(24,n)$ that does not split. The first summand is $0$ if $3\nmid n+4$; the family states this case. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: '$\operatorname{SL}/\operatorname{SL}_n$ has the cells $\mathbb{A}^{n+1+j}\smallsetminus0$. The products of symbols with the class $\gamma$ and with the lower stems of the first two cells make up $\pi_{n+2}(\operatorname{SL}/\operatorname{SL}_n)$ up to $\mathbf{K}_3^{\mathrm{ind}}$, which $\mathbf{K}^{\mathrm{Q}}_3$ covers, as it is divisible. The layer $\KM_1/m$ is the kernel of $\mathbf{K}^{\mathrm{Q}}_2\to\pi_{n+1}(\operatorname{SL}/\operatorname{SL}_n)$; whether it splits off is read off on $\pi_{2n+3}(\operatorname{SU}(n))$. The proof: `research/motivic-groups-next-weight.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: Theorem 6.3.3 (v3)
+        note: the fibre of X → QX for X in O(S^(p,q)); a preprint
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 1.2 and the paragraph after it (v1, p. 4)
+        note: the second stable stem over a field of characteristic 0
+      - ref: AsokFasel2014Spheres
+        locator: Lemma 3.5 (v3, p. 14)
+        note: the attaching maps η and 0
+      - ref: Adams1966
+        locator: §7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)
+        note: the e-invariant on the 3-stem
+      - ref: AsokFasel2014Spheres
+        locator: Corollary 3.11 and Theorem 3.14 (v3, pp. 17, 20)
+        note: Suslin’s map
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Remark 5.10 (v1, pp. 39–40)
+        note: complex realization is an isomorphism on π_{6,4}, and the class η_top²/η in weight −1; that ⟨η,ν,η⟩ = ν² in topology is from Toda, not opened
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)
+        note: the 1-stem in weights 0 and −1 is generated by ν and η_top, and that of KQ in weight −2
+      - ref: Weibel2013KBook
+        locator: Chapter VI, Theorem 4.1 (p. 16 of the chapter)
+        note: motivic and étale cohomology agree in degrees up to the weight; read in the version of 2012 on the author’s page
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)
+        note: the second homotopy group of KQ in weight 0, and the kernel and the image of the unit map
+      - ref: Levine1989
+        locator: Theorem 4.13 and Corollary 4.14 (pp. 336–337)
+        note: the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one
+      - ref: Jannsen2010
+        locator: §2 (v1, pp. 3–4)
+        note: the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal
+      - ref: Weibel2013KBook
+        locator: Chapter VI, 4.3.1 and Proposition 4.3.2 (pp. 17–18 of the chapter)
+        note: K_3 of a field and its Milnor part
+      - ref: BachmannEngelmannMattis2025
+        locator: Theorem C and Theorem 6.51, Remark 6.33 (arXiv 2511.07064v1)
+        note: the comparison with SU(n); a preprint
+      - ref: Kervaire1960
+        locator: p. 161, the table of π_(2m+r)(U(m)), r = 1
+        note: π_{2n+1}(SU(n))
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-next-weight.md`.'
+    added: '2026-12-26'
+
+  - id: msl_third_unstable_wm1_5_mod_8
+    atlas: motivic_sl
+    title: $\pi_{2n+1,n}(\operatorname{SL}_n)$, $n\equiv5\pmod8$
+    params:
+      - n
+    where: n >= 5 and n < 998 and n % 8 == 5
+    target:
+      n: n
+    source:
+      a: 2*n + 1
+      b: n
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '((\KM_5/2\mathbin{.}\KM_4/@{gcd24(n+1)})\oplus\KM_2/@{gcd24(n+3)//2})\mathbin{.}(\KM_3/@{factorial(n+2)*gcd24(n+3)//24}\oplus\KM_1/@{factorial(n+1)//2})'
+      plain: '(K^M_5/2 . K^M_4/@{gcd24(n+1)} + K^M_2/@{gcd24(n+3)//2}) . (K^M_3/@{factorial(n+2)*gcd24(n+3)//24} + K^M_1/@{factorial(n+1)//2})'
+      extension:
+        sub: '(\KM_5/2\mathbin{.}\KM_4/@{gcd24(n+1)})\oplus\KM_2/@{gcd24(n+3)//2}'
+        quotient: '\KM_3/@{factorial(n+2)*gcd24(n+3)//24}\oplus\KM_1/@{factorial(n+1)//2}'
+        split: 'no'
+    statement: 'For $n\equiv5\pmod8$: the direct sum of a sheaf with the layers $\KM_5/2$, $\KM_4/(24,n+1)$, $\KM_3/T$ from the bottom, $T=(n+2)!\,(24,n+3)/24$, and of an extension of $\KM_1/\tfrac{(n+1)!}2$ by $\KM_2/\tfrac{(24,n+3)}2$. None of these extensions splits. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $n\equiv1\pmod8$, $n\geq9$, outside the table, the layers are the same, and only the extension of $\KM_4/(24,n+1)$ by $\KM_5/2$ does not split.'
+    sketch: '$\operatorname{SL}/\operatorname{SL}_n$ has the cells $\mathbb{A}^{n+1+j}\smallsetminus0$. The products of symbols with the class $\gamma$ and with the lower stems of the first two cells make up $\pi_{n+2}(\operatorname{SL}/\operatorname{SL}_n)$ up to $\mathbf{K}_3^{\mathrm{ind}}$, which $\mathbf{K}^{\mathrm{Q}}_3$ covers, as it is divisible. The layer $\KM_1/m$ is the kernel of $\mathbf{K}^{\mathrm{Q}}_2\to\pi_{n+1}(\operatorname{SL}/\operatorname{SL}_n)$; whether it splits off is read off on $\pi_{2n+3}(\operatorname{SU}(n))$. The proof: `research/motivic-groups-next-weight.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: Theorem 6.3.3 (v3)
+        note: the fibre of X → QX for X in O(S^(p,q)); a preprint
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 1.2 and the paragraph after it (v1, p. 4)
+        note: the second stable stem over a field of characteristic 0
+      - ref: AsokFasel2014Spheres
+        locator: Lemma 3.5 (v3, p. 14)
+        note: the attaching maps η and 0
+      - ref: Adams1966
+        locator: §7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)
+        note: the e-invariant on the 3-stem
+      - ref: AsokFasel2014Spheres
+        locator: Corollary 3.11 and Theorem 3.14 (v3, pp. 17, 20)
+        note: Suslin’s map
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Remark 5.10 (v1, pp. 39–40)
+        note: complex realization is an isomorphism on π_{6,4}, and the class η_top²/η in weight −1; that ⟨η,ν,η⟩ = ν² in topology is from Toda, not opened
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)
+        note: the 1-stem in weights 0 and −1 is generated by ν and η_top, and that of KQ in weight −2
+      - ref: Weibel2013KBook
+        locator: Chapter VI, Theorem 4.1 (p. 16 of the chapter)
+        note: motivic and étale cohomology agree in degrees up to the weight; read in the version of 2012 on the author’s page
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)
+        note: the second homotopy group of KQ in weight 0, and the kernel and the image of the unit map
+      - ref: Levine1989
+        locator: Theorem 4.13 and Corollary 4.14 (pp. 336–337)
+        note: the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one
+      - ref: Jannsen2010
+        locator: §2 (v1, pp. 3–4)
+        note: the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal
+      - ref: Weibel2013KBook
+        locator: Chapter VI, 4.3.1 and Proposition 4.3.2 (pp. 17–18 of the chapter)
+        note: K_3 of a field and its Milnor part
+      - ref: BachmannEngelmannMattis2025
+        locator: Theorem C and Theorem 6.51, Remark 6.33 (arXiv 2511.07064v1)
+        note: the comparison with SU(n); a preprint
+      - ref: Kervaire1960
+        locator: p. 161, the table of π_(2m+r)(U(m)), r = 1
+        note: π_{2n+1}(SU(n))
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-next-weight.md`.'
+    added: '2026-12-26'
+
+  - id: msl_third_unstable_wm1_7_mod_8
+    atlas: motivic_sl
+    title: $\pi_{2n+1,n}(\operatorname{SL}_n)$, $n\equiv7\pmod8$
+    params:
+      - n
+    where: n >= 7 and n < 998 and n % 8 == 7 and n % 3 != 0
+    target:
+      n: n
+    source:
+      a: 2*n + 1
+      b: n
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_4/@{gcd24(n+1)}\oplus\KM_1/@{factorial(n+1)//2})\mathbin{.}\KM_3/@{factorial(n+2)*gcd24(n+3)//24}'
+      plain: '(K^M_4/@{gcd24(n+1)} + K^M_1/@{factorial(n+1)//2}) . K^M_3/@{factorial(n+2)*gcd24(n+3)//24}'
+      extension:
+        sub: '\KM_4/@{gcd24(n+1)}\oplus\KM_1/@{factorial(n+1)//2}'
+        quotient: '\KM_3/@{factorial(n+2)*gcd24(n+3)//24}'
+        split: 'no'
+    statement: 'For $n\equiv7\pmod8$: an extension of $\KM_3/T$, $T=(n+2)!\,(24,n+3)/24$, by $\KM_4/(24,n+1)$ that does not split, and the direct summands $\KM_1/\tfrac{(n+1)!}2$ and $\KM_2/(3,n)$. The family states it for $3\nmid n$, where the last summand is $0$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $n\equiv3\pmod8$, $n\geq11$, outside the table, the layers are the same and the extension splits.'
+    sketch: '$\operatorname{SL}/\operatorname{SL}_n$ has the cells $\mathbb{A}^{n+1+j}\smallsetminus0$. The products of symbols with the class $\gamma$ and with the lower stems of the first two cells make up $\pi_{n+2}(\operatorname{SL}/\operatorname{SL}_n)$ up to $\mathbf{K}_3^{\mathrm{ind}}$, which $\mathbf{K}^{\mathrm{Q}}_3$ covers, as it is divisible. The layer $\KM_1/m$ is the kernel of $\mathbf{K}^{\mathrm{Q}}_2\to\pi_{n+1}(\operatorname{SL}/\operatorname{SL}_n)$; whether it splits off is read off on $\pi_{2n+3}(\operatorname{SU}(n))$. The proof: `research/motivic-groups-next-weight.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: Theorem 6.3.3 (v3)
+        note: the fibre of X → QX for X in O(S^(p,q)); a preprint
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 1.2 and the paragraph after it (v1, p. 4)
+        note: the second stable stem over a field of characteristic 0
+      - ref: AsokFasel2014Spheres
+        locator: Lemma 3.5 (v3, p. 14)
+        note: the attaching maps η and 0
+      - ref: Adams1966
+        locator: §7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)
+        note: the e-invariant on the 3-stem
+      - ref: AsokFasel2014Spheres
+        locator: Corollary 3.11 and Theorem 3.14 (v3, pp. 17, 20)
+        note: Suslin’s map
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Remark 5.10 (v1, pp. 39–40)
+        note: complex realization is an isomorphism on π_{6,4}, and the class η_top²/η in weight −1; that ⟨η,ν,η⟩ = ν² in topology is from Toda, not opened
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)
+        note: the 1-stem in weights 0 and −1 is generated by ν and η_top, and that of KQ in weight −2
+      - ref: Weibel2013KBook
+        locator: Chapter VI, Theorem 4.1 (p. 16 of the chapter)
+        note: motivic and étale cohomology agree in degrees up to the weight; read in the version of 2012 on the author’s page
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)
+        note: the second homotopy group of KQ in weight 0, and the kernel and the image of the unit map
+      - ref: Levine1989
+        locator: Theorem 4.13 and Corollary 4.14 (pp. 336–337)
+        note: the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one
+      - ref: Jannsen2010
+        locator: §2 (v1, pp. 3–4)
+        note: the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal
+      - ref: Weibel2013KBook
+        locator: Chapter VI, 4.3.1 and Proposition 4.3.2 (pp. 17–18 of the chapter)
+        note: K_3 of a field and its Milnor part
+      - ref: BachmannEngelmannMattis2025
+        locator: Theorem C and Theorem 6.51, Remark 6.33 (arXiv 2511.07064v1)
+        note: the comparison with SU(n); a preprint
+      - ref: Kervaire1960
+        locator: p. 161, the table of π_(2m+r)(U(m)), r = 1
+        note: π_{2n+1}(SU(n))
     verification:
       level: citation_checked
       by: claude-opus-5-6
