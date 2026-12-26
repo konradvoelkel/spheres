@@ -7054,6 +7054,51 @@ references:
       The correspondence between real forms and Cartan involutions (§3), the Cartan decomposition (§4), and tables of the real forms of the simple groups (§10).
     read: >-
       Read as arXiv v2: the introduction, §3, the start of §4 and the tables of §10. The proofs were not checked.
+  - id: BarthelSchlankStapletonWeinstein2024
+    type: preprint
+    authors: [Tobias Barthel, Tomer M. Schlank, Nathaniel Stapleton, Jared Weinstein]
+    title: On the rationalization of the $K(n)$-local sphere
+    year: 2024
+    arxiv: '2402.00960'
+    read: >-
+      Read as arXiv v2 (2025): pp. 2, 3 and 9–11. The proofs were not checked.
+  - id: BarthelMannRaySchlankSengerWeinsteinZhou2026
+    type: preprint
+    authors: [Tobias Barthel, Lucas Mann, Rin Ray, Tomer M. Schlank, Andrew Senger, Jared Weinstein, Xinyu Zhou]
+    title: On the chromatic splitting conjecture in coheight 1
+    year: 2026
+    arxiv: '2611.27879'
+    read: >-
+      Read as arXiv v1 (20 November 2026): pp. 1–4. The proofs were not checked.
+  - id: BeaudryGoerssHenn2022
+    type: article
+    authors: [Agnès Beaudry, Paul G. Goerss, Hans-Werner Henn]
+    title: Chromatic splitting for the $K(2)$-local sphere at $p=2$
+    year: 2022
+    venue: Geometry & Topology
+    volume: '26'
+    pages: 377–476
+    arxiv: '1712.08182'
+    read: >-
+      Read as arXiv v4 (dated 8 October 2020): pp. 1–6. The printed version was not compared.
+  - id: Weibel2013KBook
+    type: book
+    authors: [Charles A. Weibel]
+    title: 'The K-book: an introduction to algebraic K-theory'
+    year: 2013
+    venue: Graduate Studies in Mathematics, American Mathematical Society
+    volume: '145'
+    url: https://sites.math.rutgers.edu/~weibel/Kbook.html
+    read: >-
+      Read in the author's file of Chapter IV (dated 17 August 2012): pp. 12, 13, 51 and 52. The printed book was not compared.
+  - id: Dupont2024MixedTate
+    type: preprint
+    authors: [Clément Dupont]
+    title: An introduction to mixed Tate motives
+    year: 2024
+    arxiv: '2404.03770'
+    read: >-
+      Read as arXiv v2 (28 December 2024): pp. 19–22. A survey; Borel's theorems are cited there, not proved.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -17433,46 +17478,75 @@ families:
     added: '2026-12-05'
   - id: dfjk_rational_stems_spec_z
     atlas: motivic_stable
-    title: Rationally, the positive Milnor–Witt stems over $\operatorname{Spec}\mathbb{Z}$ are rational K-theory of $\mathbb{Z}$
+    title: Over $\operatorname{Spec}\mathbb{Z}$, rationally, $\pi_{-1,-n}$ is $\mathbb{Q}$ for odd $n\geq3$
+    params: [m]
+    where: m >= 2 and m % 2 == 0
+    source: {s: -1, w: -m - 1}
+    base: {id: Spec_Z}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Q}', plain: Q}
+    statement: >-
+      **Rationalized.** $\pi_{-1,-n}(\mathbb{1}_{\mathbb{Z}})\otimes\mathbb{Q}\cong\mathbb{Q}$ for $n=3,5,7,\dots$. The reason: for every regular scheme $S$, $\pi_{s,w}(\mathbb{1}_S)\otimes\mathbb{Q}$ is the Adams weight $-w$ piece of $K_{m-w}(S)\otimes\mathbb{Q}$, $m=s-w$, plus $H^{-m}_{\mathrm{Zar}}(S_{\mathbb{Q}},\mathbf{W})\otimes\mathbb{Q}$, with
+      $S_{\mathbb{Q}}$ the characteristic-zero fibre. For $S=\operatorname{Spec}\mathbb{Z}$ and $m\geq1$ the Witt summand is cohomology of the point $\operatorname{Spec}\mathbb{Q}$ in negative degree, so
+      $\pi_{s,w}(\mathbb{1}_{\mathbb{Z}})\otimes\mathbb{Q}\cong K^{(-w)}_{m-w}(\mathbb{Z})\otimes\mathbb{Q}$. By Borel $K_j(\mathbb{Z})\otimes\mathbb{Q}$, $j\geq2$, is $\mathbb{Q}$ for $j=5,9,13,\dots$ and $0$ otherwise, and $K_{2n-1}$ lies in Adams weight $n$. So
+      in weight $-n$, $n=3,5,7,\dots$, the stem $-1$ has rank 1. For the other cells with $m\geq1$ and $w\leq-1$ see `dfjk_rational_stems_spec_z_zero`.
+    sketch: >-
+      The unit $\mathbb{1}_S\otimes\mathbb{Q}\to\mathbf{H}_{\mathrm{MW}}\mathbb{Q}_S=\mathbf{H}_{\mathrm{M}}\mathbb{Q}_S\oplus\mathbf{H}_{\mathrm{W}}\mathbb{Q}_S$ is an isomorphism (Corollary 6.2): the plus part is Beilinson motivic cohomology, rational K-theory in one Adams
+      weight; the minus part is the Witt spectrum (Theorem 5.13), which by the Key Lemma only sees the characteristic-zero fibre. With $w=-n$ the K-theory degree $m+n$ is $2n-1$ exactly for $m=n-1$, that is $s=-1$.
+    techniques: []
+    citations:
+      - {ref: DegliseFaselKhanJin2021, locator: 'Corollary 6.2 (v3, p. 24)', note: 'Hom_{SH(S)_Q}(1_S, 1_S(i)[n]) ≅ K^{(i)}_{2i−n}(S) ⊕ H^{n−i}_Zar(S_Q, W) ⊗ Q, S regular'}
+      - {ref: DegliseFaselKhanJin2021, locator: 'Introduction, (V) Comparison (v3, p. 9)', note: 'the same formula, written [1_S, 1_S(i)[n]] ⊗_Z Q; the intro prints the Adams weight as (n), Corollary 6.2 as (i)'}
+      - {ref: DegliseFaselKhanJin2021, locator: 'p. 5, footnote 4; §2.1 (v3, p. 12)', note: '1(1) := Th(A¹)[−2]; X_Q = X ×_Spec(Z) Spec(Q)'}
+      - {ref: Weibel2013KBook, locator: 'Chapter IV, Theorems 1.17 and 1.18 (author''s file, p. 12)', note: 'Borel: K_n(Z) ⊗ Q ≅ K_n(Q) ⊗ Q for n ≥ 2, of rank 1 for n ≡ 1 mod 4 and 0 otherwise'}
+      - {ref: Dupont2024MixedTate, locator: '(26) and (29) (v2, pp. 19–20)', note: 'for a number field F and n ≥ 1, the piece of weight n of K_{2n−i}(F) ⊗ Q is 0 unless i = 1'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Déglise–Fasel–Khan–Jin read on the page images of arXiv 2005.10147v3, pp. 5, 8, 9, 12 and 24 (2026-12-05); Weibel p. 12 and Dupont pp. 19–20 on the page images (2026-12-26). Borel's papers of 1974 and 1977 were not read. The atlas's
+        steps: $\mathbb{1}(i)[n]=S^{n,i}$ (from footnote 4 and $\mathrm{Th}(\mathbb{A}^1)=\mathbb{P}^1=S^{2,1}$), so the group is $\pi_{-n,-i}$, and with $i=-w$, $n=-s$ the K-theory degree $2i-n$ is $m-w$ and the Witt degree $n-i$ is $-m$; Zariski
+        cohomology vanishes in negative degree; the Adams operations are natural, so $K^{(i)}_n(\mathbb{Z})=K^{(i)}_n(\mathbb{Q})$ for $n\geq2$, and $m-w\geq2$ here; the graded piece of the $\gamma$-filtration is the Adams eigenspace.
+        Until 2026-12-26 this family gave all cells with $m\geq1$, $w\leq-1$ as $K^{(-w)}_{m-w}(\mathbb{Z})\otimes\mathbb{Q}$, not evaluated.
+    added: '2026-12-05'
+    localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$'}
+  - id: dfjk_rational_stems_spec_z_zero
+    atlas: motivic_stable
+    title: Over $\operatorname{Spec}\mathbb{Z}$, rationally, the other positive Milnor–Witt stems of negative weight vanish
     params: [m, w]
-    where: m >= 1 and w <= -1
+    where: m >= 1 and w <= -1 and not (m % 2 == 0 and w == -m - 1)
     source: {s: m + w, w: w}
     base: {id: Spec_Z}
     level: sections
     group_kind: abelian
     regime: stable
     status: proved
-    value: {latex: 'K^{(@{-w})}_{@{m-w}}\otimes\mathbb{Q}', plain: 'KQ^(@{-w})_@{m-w}'}
+    value: {latex: '0', plain: '0'}
     statement: >-
-      **Rationalized.** For every regular scheme $S$, $\pi_{s,w}(\mathbb{1}_S)\otimes\mathbb{Q}$ is the Adams weight $-w$
-      piece of $K_{m-w}(S)\otimes\mathbb{Q}$ plus $H^{-m}_{\mathrm{Zar}}(S_{\mathbb{Q}},\mathbf{W})\otimes\mathbb{Q}$, with
-      $S_{\mathbb{Q}}$ the characteristic-zero fibre. For $S=\operatorname{Spec}\mathbb{Z}$ and $m\geq1$ the Witt summand is
-      cohomology of the point $\operatorname{Spec}\mathbb{Q}$ in negative degree, so
-      $\pi_{s,w}(\mathbb{1}_{\mathbb{Z}})\otimes\mathbb{Q}\cong K^{(-w)}_{m-w}(\mathbb{Z})\otimes\mathbb{Q}$. Recorded for
-      weight $w\leq-1$, where the Adams weight is positive. Borel's computation of $K_*(\mathbb{Z})\otimes\mathbb{Q}$ would
-      make these groups explicit; the atlas has not read it.
-    sketch: >-
-      The unit $\mathbb{1}_S\otimes\mathbb{Q}\to\mathbf{H}_{\mathrm{MW}}\mathbb{Q}_S=\mathbf{H}_{\mathrm{M}}\mathbb{Q}_S\oplus\mathbf{H}_{\mathrm{W}}\mathbb{Q}_S$
-      is an isomorphism (Corollary 6.2): the plus part is Beilinson motivic cohomology, rational K-theory in one Adams
-      weight; the minus part is the Witt spectrum (Theorem 5.13), which by the Key Lemma only sees the
-      characteristic-zero fibre.
+      **Rationalized.** $\pi_{s,w}(\mathbb{1}_{\mathbb{Z}})\otimes\mathbb{Q}=0$ for Milnor–Witt stem $m=s-w\geq1$ and weight $w\leq-1$, except for $s=-1$ and $w=-3,-5,-7,\dots$, where the group is $\mathbb{Q}$ (`dfjk_rational_stems_spec_z`). The group is
+      $K^{(-w)}_{m-w}(\mathbb{Z})\otimes\mathbb{Q}$, and by Borel this is $0$ unless $m-w=2(-w)-1$ and $-w\geq3$ is odd.
     techniques: []
     citations:
       - {ref: DegliseFaselKhanJin2021, locator: 'Corollary 6.2 (v3, p. 24)', note: 'Hom_{SH(S)_Q}(1_S, 1_S(i)[n]) ≅ K^{(i)}_{2i−n}(S) ⊕ H^{n−i}_Zar(S_Q, W) ⊗ Q, S regular'}
       - {ref: DegliseFaselKhanJin2021, locator: 'Introduction, (V) Comparison (v3, p. 9)', note: 'the same formula, written [1_S, 1_S(i)[n]] ⊗_Z Q; the intro prints the Adams weight as (n), Corollary 6.2 as (i)'}
       - {ref: DegliseFaselKhanJin2021, locator: 'p. 5, footnote 4; §2.1 (v3, p. 12)', note: '1(1) := Th(A¹)[−2]; X_Q = X ×_Spec(Z) Spec(Q)'}
+      - {ref: Weibel2013KBook, locator: 'Chapter IV, Theorems 1.17 and 1.18 (author''s file, p. 12)', note: 'Borel: K_n(Z) ⊗ Q ≅ K_n(Q) ⊗ Q for n ≥ 2, of rank 1 for n ≡ 1 mod 4 and 0 otherwise'}
+      - {ref: Dupont2024MixedTate, locator: '(26) and (29) (v2, pp. 19–20)', note: 'for a number field F and n ≥ 1, the piece of weight n of K_{2n−i}(F) ⊗ Q is 0 unless i = 1'}
     verification:
       level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-05'
+      by: claude-opus-5-6
+      date: '2026-12-26'
       note: >-
-        Read on the page images of arXiv 2005.10147v3, pp. 5, 8, 9, 12 and 24. The atlas's steps: $\mathbb{1}(i)[n]=S^{n,i}$
-        (from footnote 4 and $\mathrm{Th}(\mathbb{A}^1)=\mathbb{P}^1=S^{2,1}$), so the group is $\pi_{-n,-i}$, and with
-        $i=-w$, $n=-s$ the K-theory degree $2i-n$ is $m-w$ and the Witt degree $n-i$ is $-m$; Zariski cohomology vanishes
-        in negative degree; $\mathrm{Hom}$ in $\mathrm{SH}(S)_{\mathbb{Q}}$ is $\pi_{s,w}\otimes\mathbb{Q}$ as the introduction
-        writes it.
-    added: '2026-12-05'
-    localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$ (Corollary 6.2 is a statement in $\mathrm{SH}(S)_{\mathbb{Q}}$)'}
+        Déglise–Fasel–Khan–Jin read on the page images of arXiv 2005.10147v3, pp. 5, 8, 9, 12 and 24 (2026-12-05); Weibel p. 12 and Dupont pp. 19–20 on the page images (2026-12-26). Borel's papers of 1974 and 1977 were not read. The atlas's
+        steps: $\mathbb{1}(i)[n]=S^{n,i}$ (from footnote 4 and $\mathrm{Th}(\mathbb{A}^1)=\mathbb{P}^1=S^{2,1}$), so the group is $\pi_{-n,-i}$, and with $i=-w$, $n=-s$ the K-theory degree $2i-n$ is $m-w$ and the Witt degree $n-i$ is $-m$; Zariski
+        cohomology vanishes in negative degree; the Adams operations are natural, so $K^{(i)}_n(\mathbb{Z})=K^{(i)}_n(\mathbb{Q})$ for $n\geq2$, and $m-w\geq2$ here; the graded piece of the $\gamma$-filtration is the Adams eigenspace.
+        The formula in weight $-1$ agrees with the rule `mvw_rational_weight_minus_one_vanishing` over fields.
+    added: '2026-12-26'
+    localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$'}
   - id: dfjk_rational_stems_fields
     atlas: motivic_stable
     title: Rationally, the positive Milnor–Witt stems of weight at most $-2$ over a field are rational K-theory
@@ -24963,7 +25037,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-25'
       note: >-
-        The isomorphism and the $C_2$-equivariant groups were read; the step from one to the other is ours. An independent check: our computation of Ext over $\mathbb{R}$ (`scripts/ext_motivic_r.py`) has exactly the order of these groups in degrees $s-w=4$, $5$ and $8$ to $12$, and no smaller one in degrees $6$ and $7$, where Adams differentials are known; the comparison is for Adams filtration at most 12. Read a second time on 2026-12-25 by a separate reader, who found no wrong value (docs/VERIFICATION.md).
+        The isomorphism and the $C_2$-equivariant groups were read; the step from one to the other is ours. An independent check: our computation of Ext over $\mathbb{R}$ (`scripts/tables/ext_motivic_r.py`) has exactly the order of these groups in degrees $s-w=4$, $5$ and $8$ to $12$, and no smaller one in degrees $6$ and $7$, where Adams differentials are known; the comparison is for Adams filtration at most 12. Read a second time on 2026-12-25 by a separate reader, who found no wrong value (docs/VERIFICATION.md).
     added: '2026-12-25'
     cells:
       - {source: {s: 4, w: 1}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
@@ -25151,7 +25225,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        Tables 11 to 16 were read as printed, the theorems and proofs of §§8 and 9 for their statements only. The groups are the atlas's conclusion by `scripts/ext_motivic_r_adams.py`; nobody has refereed it. It takes Tables 14 to 16 as complete to degree $11$: the introduction (p. 2) says that all extensions by $\rho$, $h$ and $\eta$ are considered exhaustively, §9 opens by saying that it analyzes all of them through coweight 11 (p. 22), and the proof of Theorem 9.8 excludes further extensions by $\eta$ in all cases in this range; only the wording of that theorem calls its table some of them. A second instance of Claude read the argument from the last page to the groups (2026-12-26) and found no gap. The published version was not compared. The same program gives the known group in all cells where the atlas has one from $C_2$ (Milnor–Witt degrees $4$ to $11$, stems to $18$), and the orders fit those of the classical stems through Corollary 3.8 of the paper (`tests/test_ext_motivic_r_adams.py`).
+        Tables 11 to 16 were read as printed, the theorems and proofs of §§8 and 9 for their statements only. The groups are the atlas's conclusion by `scripts/tables/ext_motivic_r_adams.py`; nobody has refereed it. It takes Tables 14 to 16 as complete to degree $11$: the introduction (p. 2) says that all extensions by $\rho$, $h$ and $\eta$ are considered exhaustively, §9 opens by saying that it analyzes all of them through coweight 11 (p. 22), and the proof of Theorem 9.8 excludes further extensions by $\eta$ in all cases in this range; only the wording of that theorem calls its table some of them. A second instance of Claude read the argument from the last page to the groups (2026-12-26) and found no gap. The published version was not compared. The same program gives the known group in all cells where the atlas has one from $C_2$ (Milnor–Witt degrees $4$ to $11$, stems to $18$), and the orders fit those of the classical stems through Corollary 3.8 of the paper (`tests/test_ext_motivic_r_adams.py`).
     added: '2026-12-26'
     cells:
       - {source: {s: 14, w: 6}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
@@ -25202,7 +25276,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        The tables were read as printed. The orders are the atlas's conclusion by `scripts/ext_motivic_r_adams.py`; nobody has refereed it. The published version was not compared. The same program gives the known group in all cells where the atlas has one from $C_2$ (Milnor–Witt degrees $4$ to $11$, stems to $18$), and the orders fit those of the classical stems through Corollary 3.8 of the paper (`tests/test_ext_motivic_r_adams.py`).
+        The tables were read as printed. The orders are the atlas's conclusion by `scripts/tables/ext_motivic_r_adams.py`; nobody has refereed it. The published version was not compared. The same program gives the known group in all cells where the atlas has one from $C_2$ (Milnor–Witt degrees $4$ to $11$, stems to $18$), and the orders fit those of the classical stems through Corollary 3.8 of the paper (`tests/test_ext_motivic_r_adams.py`).
     added: '2026-12-26'
     cells:
       - {source: {s: 15, w: 7}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
@@ -32308,7 +32382,7 @@ element_tables:
     status: proved
     statement: >-
       Generators of $\pi^s_k$ for $k\leq20$. At the prime 2 the class that detects each, its filtration and the number of classes above it are computed by the atlas
-      (`scripts/low_stems.py`); the names are Toda's, for stem 20 Ravenel's. A name with a class of filtration $f$ is fixed only up to elements of higher filtration. In stem 8
+      (`scripts/tables/low_stems.py`); the names are Toda's, for stem 20 Ravenel's. A name with a class of filtration $f$ is fixed only up to elements of higher filtration. In stem 8
       Toda's generators are $\bar\nu$ and $\varepsilon$; here $\eta\sigma=\bar\nu+\varepsilon$ stands in for $\bar\nu$. At odd primes $\alpha_{i,p}$ is Toda's name, without $p$ for $p=3$.
     citations:
       - {ref: Toda1962, locator: 'Ch. XIV, table of generators, p. 189', role: original, note: 'names and orders for k ≤ 19'}
@@ -32375,7 +32449,7 @@ element_tables:
     status: proved
     statement: >-
       Generators of $\pi^s_k$ for $21\leq k\leq29$. At the prime 2 the class that detects each, its filtration and the number of classes above it are computed by the atlas
-      (`scripts/low_stems.py`); in stem 29 nothing is left at 2, by one differential that the atlas's ledger decides (SPEC §13.52). The names are those of Ravenel and of Isaksen, Wang and Xu. A name with a class of filtration $f$ is fixed
+      (`scripts/tables/low_stems.py`); in stem 29 nothing is left at 2, by one differential that the atlas's ledger decides (SPEC §13.52). The names are those of Ravenel and of Isaksen, Wang and Xu. A name with a class of filtration $f$ is fixed
       only up to elements of higher filtration. In stem 23 the column over $\nu\bar\kappa$ has two classes and the order is 8: a hidden extension. At odd primes the generators of the image of J
       continue Toda's names from the stems to 19. The unstable tables use the names of Mimura, Mori and Oda ($\bar\rho$, $\phi$, $\delta$, $\mu_3$, $\zeta_3$); each generator says which of them it is, and up to what.
     citations:
@@ -43033,6 +43107,55 @@ entries:
     lean:
       status: none
     added: '2026-12-15'
+  - id: classical_stable_pi_85
+    atlas: classical_stable
+    title: 'The 85-stem'
+    source:
+      k: 85
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}'
+      plain: '(Z/2)^5 + (Z/4)^2 + (Z/3)^2'
+    statement: '$\pi^s_{85}\cong(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}$. No text read here states this group: it is the atlas''s own conclusion, by an argument nobody outside has refereed. The published sources leave two groups at the prime 2, $(\mathbb{Z}/2)^5\oplus(\mathbb{Z}/4)^2$ and $(\mathbb{Z}/2)^7\oplus\mathbb{Z}/4$, decided by one hidden 2-extension, from $h_1f_2$ in filtration 5 to $h_2h_4Q_3$ (Isaksen–Wang–Xu, Table 17; undetermined in the dataset of Lin, Wang and Xu). We conclude that it holds. Over $\mathbb{C}$, the proof of Lemma 5.26 of Isaksen–Wang–Xu together with the differential $d_9$ on the class $x_{85,6}+h_0^3c_3$ in the dataset of Lin, Wang and Xu forces the class $h_1f_2$ of weight 45 to die; the element in question is detected by $\tau h_1f_2$, of weight 44, and its image in the cofibre of $\tau$ by $h_0^3c_3$. In motivic Ext, $h_0\cdot h_0^3c_3=\tau^2h_2h_4Q_3$. A Toda bracket, the geometric boundary theorem for the cofibre sequence of $\tau$ on the Moore spectrum (whose Ext in the degree $(86,6,44)$ holds only multiples of $\tau$), and the fact that $\tau\,i(h_2h_4Q_3)$ is a permanent cycle that is not hit there carry the extension to the sphere; Betti realization gives the classical one. The odd part is that of both sources. **Weak points:** the argument is ours and unrefereed; it takes the Toda bracket of Lemma 5.26 from print and the $d_9$ from the machine-proved dataset; the two analogous known cases (stems 66 and 86) do not meet its hypothesis, so the mechanism has not been tested on a known case.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+      - id: cofiber_of_tau
+        role: primary
+    citations:
+      - ref: IsaksenWangXu2023
+        locator: 'Table 1, row 85 (v3, p. 7); Table 17, rows with s = 85 (v3, p. 126)'
+        note: 'the alternatives at the prime 2; the possible hidden 2-extension on h_1f_2'
+      - ref: IsaksenWangXu2023
+        locator: 'Lemma 5.26 and its proof, Remark 5.27 (v3)'
+        note: 'the Toda bracket in the cofibre of τ; the lemma labels its class (85,6,45), the weight is 44'
+      - ref: IsaksenWangXu2023
+        locator: 'Table 9, row (85, 6, 44) (v3, p. 115)'
+        note: 'the differential d_9 left undecided there'
+      - ref: LinWangXu2024Dataset
+        locator: 'S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stem 85; Table of Proofs, rows 2670051 and 2670052'
+        note: 'd_9 on (85,6) is not zero; nine surviving classes; the extension on the class of filtration 5 is undetermined'
+      - ref: LinWangXu2024Machine
+        locator: '§§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)'
+        note: 'how the tables are read, and what a machine proof consists of'
+      - ref: IsaksenWangXu2020PNAS
+        locator: 'Theorem 2.1 and Table 1, row 85 (v1, p. 5)'
+        note: 'the odd-primary part'
+    supersedes: classical_stable_pi_85_iwx
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-26'
+      note: 'The cited statements were read at the locators during the push for new stems of 2026-12-26 (Lemma 5.26 and its proof in the text layer of v3), the dataset by scripts. The value is the atlas’s own conclusion: one derivation, rebuilt step by step by a second reader, with no outside referee'
+    lean:
+      status: none
+    added: '2026-12-26'
   - id: classical_stable_pi_85_iwx
     atlas: classical_stable
     title: The 85-stem (2-primary part not determined)
@@ -43360,6 +43483,55 @@ entries:
     lean:
       status: none
     added: '2026-12-23'
+  - id: classical_stable_pi_93
+    atlas: classical_stable
+    title: 'The 93-stem'
+    source:
+      k: 93
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7'
+      plain: 'Z/16 + (Z/2)^4 + Z/9 + Z/5 + Z/7'
+    statement: '$\pi^s_{93}\cong\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7$. No text read here states this group: it is the atlas''s own conclusion, by an argument nobody outside has refereed. At the prime 2 the dataset of Lin, Wang and Xu leaves no differential open, and eight classes survive, in filtrations 5, 10, 11, 13 (three), 14 and 15; one class of filtration 13 starts a $\mathbb{Z}/8$ through 14 and 15. Burklund, Isaksen and Xu show a hidden 2-extension from $h_0^4\Delta h_2^2h_6$ in filtration 11 to that class, which makes it $\mathbb{Z}/16$. The classes of filtration 10, 13 and 13 have order 2 in the dataset. For the class $h_1g_3$ of filtration 5 we take $x\in\langle\theta_4,2,\theta_5\rangle$, with $\theta_5\in\langle2,\theta_4,\theta_4,2\rangle$ (Wang–Xu). By the shuffle of Isaksen–Wang–Xu (Proposition 7.16 with Corollary 6.2), $2x=\langle2,\theta_4,2\rangle\theta_5=\eta\theta_4\theta_5$, and $\theta_4\theta_5$ is divisible by 2 (their Lemma 5.83), so $2x=0$. That $x$ is detected by $h_1g_3$ follows from their Lemma 5.65, which bounds its filtration by 6, and from the motivic groups over $\mathbb{C}$ (the atlas''s table), where only $\tau h_1g_3$ survives in filtration at most 6. So there are five cyclic summands. The atlas''s groups of the cofibre of $\tau$ exclude $\mathbb{Z}/32$ as well. The odd part is Ravenel''s. **Weak points:** the argument is ours and unrefereed; the step from Lemma 5.65 to the detection of $x$ uses the indeterminacy of a bracket in the cofibre of $\tau$, handled by the atlas''s own computation.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+      - id: cofiber_of_tau
+        role: contributory
+    citations:
+      - ref: LinWangXu2024Dataset
+        locator: 'S0_AdamsE2_ss.csv, stems 93 and 94; cofseq_S0__C2__S0.csv, stem 93'
+        note: 'eight permanent classes that are not hit, nothing undetermined; multiplication by 2: 13 → 14 → 15; the classes of filtration 10, 13 and 13 have order 2'
+      - ref: BurklundIsaksenXu2024
+        locator: 'Proposition 3.29 and Remark 3.30 (arXiv v1, p. 20)'
+        note: 'the hidden 2-extension from h_0^4Δh_2^2h_6 (93,11) to P^2h_6d_0 (93,13)'
+      - ref: WangXu2017
+        locator: 'Corollary 1.10 and its proof (arXiv v4, pp. 3–4)'
+        note: 'θ_5 lies in the strictly defined bracket ⟨2, θ_4, θ_4, 2⟩'
+      - ref: IsaksenWangXu2023
+        locator: 'Proposition 7.16, Corollary 6.2, Lemmas 5.65 and 5.83 (v3)'
+        note: 'the shuffle, the bracket ⟨2, θ_4, 2⟩ = ηθ_4, the bracket in the cofibre of τ detected by h_0^3h_4^2h_6, θ_4θ_5 divisible by 2'
+      - ref: LinWangXu2024Machine
+        locator: '§§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)'
+        note: 'how the tables are read, and what a machine proof consists of'
+      - ref: Ravenel2003
+        locator: 'Table A3.4, stem 93; Table A3.5; Theorem 1.1.14 (p. 5)'
+        note: 'Z/9 at 3, α₁β₂ at 5, α₁β₁ at 7; nothing at p ≥ 11'
+    supersedes: classical_stable_pi_93_lwx
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-26'
+      note: 'The cited statements were read at the locators during the push for new stems of 2026-12-26 (Wang–Xu, Corollary 1.10, in the text layer of arXiv v4), the dataset by scripts. The value is the atlas’s own conclusion: two derivations by different readers with their own code, with no outside referee. The motivic groups are from the atlas’s table `motivic-c-large`, the groups of the cofibre of τ from the atlas’s program `algnov`'
+    lean:
+      status: none
+    added: '2026-12-26'
   - id: classical_stable_pi_93_lwx
     atlas: classical_stable
     title: 'The 93-stem (order known)'
@@ -43403,6 +43575,57 @@ entries:
     lean:
       status: none
     added: '2026-12-23'
+  - id: classical_stable_pi_94
+    atlas: classical_stable
+    title: 'The 94-stem'
+    source:
+      k: 94
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/3)^{2}'
+      plain: 'Z/4 + (Z/2)^5 + (Z/3)^2'
+    statement: '$\pi^s_{94}\cong\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/3)^{2}$, of order $2^7\cdot3^2=1152$. No text read here states this group: it is the atlas''s own conclusion, by an argument nobody outside has refereed. At the prime 2 seven classes of the dataset of Lin, Wang and Xu are left, in filtrations 4, 6 (two), 9, 10, 11 and 16. The dataset leaves open whether the last one, $\Delta^3h_2c_1$, is hit by $h_2g_3$ or by $h_1x_{94,8}$; a comparison with motivic homotopy over $\mathbb{C}$ shows that it is not. So the order is $2^7$ and $\Delta^3h_2c_1$ detects an element $D\neq0$. The dataset also shows that all multiples of 2 lie in $\{0,D\}$. In the cofibre of $\eta$ the image of $\Delta^3h_2c_1$ is hit by a $d_3$, and nothing of filtration above 13 is left in that stem; so $D=\eta z$. The multiplications by $\eta$ in stem 93 then force $D=\eta^2u$, where $u$ is the element of stem 92 detected by $x_{92,12}$. Nothing in stem 92 has higher filtration, so $2u=0$. By the shuffle of Isaksen, Wang and Xu, $\eta^2u=\langle2,\eta,2\rangle u=2\langle\eta,2,u\rangle$. So $D$ is divisible by 2, and there is exactly one summand $\mathbb{Z}/4$. The 3-primary part is Ravenel''s; there is nothing at $p\geq5$. **Weak points:** the argument is ours and unrefereed. It needs $D\neq0$, which is our own comparison; without it the 2-primary part would be $(\mathbb{Z}/2)^6$. The $d_3$ in the cofibre of $\eta$ is machine-proved; the atlas followed its proof back to a $d_3$ of the sphere and did not rerun the computation.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+      - id: cofiber_of_tau
+        role: contributory
+    citations:
+      - ref: LinWangXu2024Dataset
+        locator: 'S0_AdamsE2_ss.csv, stems 92 to 95; cofseq_S0__C2__S0.csv, stem 94'
+        note: 'seven classes in stem 94; the only open differentials are d₁₁ on h₂g₃ (95,5) and d₇ on h₁x₉₄,₈ (95,9), both into (94,16); nothing above filtration 12 survives in stem 92'
+      - ref: LinWangXu2024Dataset
+        locator: 'Ceta_AdamsE2_ss.csv, stems 94 and 95; cofseq_S0__Ceta__S0.csv, stems 92 to 94'
+        note: 'd₃ from (95,13) hits the image of Δ³h₂c₁ in (94,16); nothing survives in stem 94 above filtration 13; the multiplications by η in stem 93'
+      - ref: IsaksenWangXu2022AlgebraicNovikovData
+        locator: 'algNovikov-E2.csv and algNovikov-Einfty.csv, (94,14) in weight 50'
+        note: 'the image of Δ²h₁²g₂ in the cofibre of τ survives: Einfty, line 957, under the name h₁²x₉₂,₁₂; line 950 gives y₉₄,₁₀ a hidden h₀-extension onto it'
+      - ref: BurklundIsaksenXu2024
+        locator: 'Proposition 3.29 and Remark 3.30 (arXiv v1, p. 20)'
+        note: 'the hidden 2-extension from h_0^4Δh_2^2h_6 to P^2h_6d_0 in stem 93, so that η times an element detected by P²h₆d₀ is zero'
+      - ref: IsaksenWangXu2023
+        locator: 'Corollary 6.2 with its proof; proof of Lemma 6.26 (v3)'
+        note: '⟨2, η, 2⟩ = τη², and the shuffle τη²α = ⟨2, η, 2⟩α = 2⟨η, 2, α⟩'
+      - ref: LinWangXu2024Machine
+        locator: '§§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)'
+        note: 'how the tables are read, and what a machine proof consists of'
+      - ref: Ravenel2003
+        locator: 'Table A3.4, stem 94; Table A3.5; Theorems 1.1.13 and 1.1.14 (p. 5)'
+        note: '(Z/3)² at 3, generated by α₁β₁γ₂ and β₁²β₅; nothing at p ≥ 5'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'The rows of the dataset and the statements of Isaksen–Wang–Xu and Burklund–Isaksen–Xu were read at the locators (text layer). Ravenel’s part is as in the atlas’s tables for the primes 3 and 5. The value is the atlas’s own conclusion: the argument was checked by a second reader with its own code, and the order 2⁷ was found twice, by two sessions (`research/stem-bounds.md` §6, `research/stems-push.md` §6), with no outside referee'
+    lean:
+      status: none
+    added: '2026-12-26'
   - id: classical_stable_pi_97_lwx
     atlas: classical_stable
     title: 'The 97-stem'
@@ -43449,6 +43672,48 @@ entries:
     lean:
       status: none
     added: '2026-12-23'
+  - id: classical_stable_pi_109
+    atlas: classical_stable
+    title: 'The 109-stem'
+    source:
+      k: 109
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/3)^{3}'
+      plain: '(Z/2)^4 + Z/4 + (Z/3)^3'
+    statement: '$\pi^s_{109}\cong(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/3)^{3}$, of order $2^6\cdot3^3$. No text read here states this group: it is the atlas''s own conclusion, by an argument nobody outside has refereed. The 2-primary part is the atlas''s conclusion from the dataset of Lin, Wang and Xu (entry for the 2-primary stem). At the prime 3, in the Adams–Novikov spectral sequence: the $E_2$ term in stems 105 to 113 is the atlas''s table, checked against the independent data of Belmont and Wang. With the printed differentials $d_5(\beta_4)=\alpha_1\beta_1^2\beta_{3/3}$, $d_5(x_{57})=\beta_1^3\beta_2$, $d_5(x_{96})=\beta_1^2x_{75}$ and $d_9(\alpha_1\beta_4)=\beta_1^6$ and the permanent cycles of Belmont and Shimomura, $E_\infty$ has three classes, two in filtration 3 and one in filtration 7. There is no hidden extension: $\alpha_1$ times a 3-torsion element detected by $\beta_{9/9}+c\beta_7$, and an element built from the class $\alpha_1v_1v_2^7$ on the generalized Moore spectrum $S/(3,v_1^2)$ (Belmont–Shimomura, Lemma 5.6) have order 3 and independent images. So $(\mathbb{Z}/3)^3$. There is nothing at primes $p\ge5$. **Weak points:** the argument is ours and unrefereed; the three derivations made all use the same printed differentials at the prime 3.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+      - id: adams_novikov_spectral_sequence
+        role: primary
+    citations:
+      - ref: LinWangXu2024Dataset
+        locator: 'S0_AdamsE2_ss.csv, stems 108 to 110; cofseq_S0__C2__S0.csv, stem 109'
+        note: 'the 2-primary part, as in the entry for the 2-primary stem'
+      - ref: BelmontShimomura2022
+        locator: 'Table 1; Lemmas 3.4, 4.3 and 5.6; Theorem 5.1 and its proof (arXiv v2)'
+        note: 'the differentials d_5(β_4), d_5(x_57), d_9(α_1β_4) (Table 1, from Ravenel), d_5(x_96) (Lemma 3.4); β_{9/8} and the classes j_2(α_1v_1v_2^7) are permanent'
+      - ref: Ravenel2003
+        locator: 'Table A3.4, stems 105 to 111; Theorem 7.5.3'
+        note: 'the permanent cycles α_1, β_1, β_2, β_5 and x_106 = β_{9/9} + cβ_7, 3-torsion'
+      - ref: Ravenel2003
+        locator: 'Theorems 1.1.13 and 1.1.14 (p. 5)'
+        note: 'nothing at p ≥ 5 in this stem'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-26'
+      note: 'The cited statements were read at the locators during the push for new stems of 2026-12-26, the datasets by scripts. The value is the atlas’s own conclusion: derived three times by different readers, the $E_2$ facts at 3 on the atlas’s table `adams-novikov-3` and on Belmont–Wang’s data, with no outside referee'
+    lean:
+      status: none
+    added: '2026-12-26'
   - id: classical_stable_pi_109_two_primary_lwx
     atlas: classical_stable
     title: 'The 2-primary 109-stem'
@@ -43492,6 +43757,48 @@ entries:
     lean:
       status: none
     added: '2026-12-23'
+  - id: classical_stable_pi_110
+    atlas: classical_stable
+    title: 'The 110-stem'
+    source:
+      k: 110
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\mathbb{Z}/2)^{8}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}'
+      plain: '(Z/2)^8 + (Z/4)^2 + (Z/3)^2'
+    statement: '$\pi^s_{110}\cong(\mathbb{Z}/2)^{8}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}$, of order $2^{12}\cdot3^2$. No text read here states this group: it is the atlas''s own conclusion, by an argument nobody outside has refereed. The 2-primary part is the atlas''s conclusion from the dataset of Lin, Wang and Xu (entry for the 2-primary stem). At the prime 3, in the Adams–Novikov spectral sequence, with the same inputs as for stem 109: the classes of filtration 2 ($\beta_{9/8}$) and 6 ($\beta_1\beta_2\beta_5$) survive; the class of filtration 14 supports a $d_5$ and the one of filtration 22, $\beta_1^{11}$, is zero after $d_9(\alpha_1\beta_4)=\beta_1^6$. There is no extension: $\beta_{9/8}$ is the image of a permanent class on the Moore spectrum $S/3$ (Belmont–Shimomura, Lemma 4.3), so the element it detects is killed by 3, while an element of order 3 in $\mathbb{Z}/9$ would have filtration 6. So $(\mathbb{Z}/3)^2$. There is nothing at primes $p\ge5$. **Weak points:** the argument is ours and unrefereed; the derivations made all use the same printed differentials at the prime 3.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+      - id: adams_novikov_spectral_sequence
+        role: primary
+    citations:
+      - ref: LinWangXu2024Dataset
+        locator: 'S0_AdamsE2_ss.csv, stems 110 and 111; cofseq_S0__C2__S0.csv, stem 110'
+        note: 'the 2-primary part, as in the entry for the 2-primary stem'
+      - ref: BelmontShimomura2022
+        locator: 'Table 1; Lemmas 3.4 and 4.3; Theorem 5.1 (arXiv v2)'
+        note: 'the differentials d_5(β_4), d_5(x_57), d_9(α_1β_4), d_5(x_96); β_{9/8} = j_8(v_2^9) is the image of a permanent class on S/3'
+      - ref: Ravenel2003
+        locator: 'Table A3.4, stems 105 to 111; Theorems 1.1.13 and 1.1.14 (p. 5)'
+        note: 'the permanent cycles α_1, β_1, β_2, β_5; nothing at p ≥ 5'
+      - ref: BrunerRognes2021
+        locator: 'Proposition 11.83 and its proof (p. 499); Table 9.4, row n = 110 (p. 340)'
+        note: 'the step with tmf at the prime 2, as in the entry for the 2-primary stem'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-26'
+      note: 'The cited statements were read at the locators during the push for new stems of 2026-12-26, the datasets by scripts. The value is the atlas’s own conclusion: derived three times by different readers, the $E_2$ facts at 3 on the atlas’s table `adams-novikov-3` and on Belmont–Wang’s data, with no outside referee'
+    lean:
+      status: none
+    added: '2026-12-26'
   - id: classical_stable_pi_110_three_primary_beta_9_8
     atlas: classical_stable
     title: The 3-primary 110-stem is nonzero
@@ -43543,7 +43850,7 @@ entries:
     value:
       latex: '(\mathbb{Z}/2)^{8}\oplus(\mathbb{Z}/4)^{2}'
       plain: '(Z/2)^8 + (Z/4)^2'
-    statement: '**2-primary part only.** $\pi^s_{110}\otimes\mathbb{Z}_{(2)}\cong(\mathbb{Z}/2)^{8}\oplus(\mathbb{Z}/4)^{2}$, of order $2^{12}$. No text read here states this group: it is the atlas''s conclusion from published tables. The dataset of Lin, Wang and Xu leaves no differential open into or out of this stem; twelve classes survive. Ten of them detect elements killed by 2, so there are ten cyclic summands and $2\pi$ has order 4, with classes in filtrations 11 and 22. That leaves $(\mathbb{Z}/2)^8\oplus(\mathbb{Z}/4)^2$ and $(\mathbb{Z}/2)^9\oplus\mathbb{Z}/8$. In the second case the one nonzero element $c$ of filtration 22 would be four times another. But $\bar\kappa\{w\}^2$ has filtration at least $4+9+9=22$ and maps to $2\kappa_4\neq0$ in $\pi_{110}(\mathrm{tmf})\cong\mathbb{Z}/4$ (Bruner–Rognes), so $c=\bar\kappa\{w\}^2$ has nonzero image, while four times any element maps to 0. The 3-primary part is not known (it is not 0); the 5-primary part is 0. The differentials and extensions of the dataset are machine-proved; the atlas read the tables and did not rerun the computation.'
+    statement: '**2-primary part only.** $\pi^s_{110}\otimes\mathbb{Z}_{(2)}\cong(\mathbb{Z}/2)^{8}\oplus(\mathbb{Z}/4)^{2}$, of order $2^{12}$. No text read here states this group: it is the atlas''s conclusion from published tables. The dataset of Lin, Wang and Xu leaves no differential open into or out of this stem; twelve classes survive. Ten of them have a named image in the Moore spectrum $S/2$ that is not hit, so the multiples of 2 have order at most 4; the two multiplications by 2 in the dataset give exactly 4, with classes in filtrations 11 and 22. So there are ten cyclic summands. That leaves $(\mathbb{Z}/2)^8\oplus(\mathbb{Z}/4)^2$ and $(\mathbb{Z}/2)^9\oplus\mathbb{Z}/8$. In the second case the one nonzero element $c$ of filtration 22 would be four times another. But $\bar\kappa\{w\}^2$ has filtration at least $4+9+9=22$ and maps to $2\kappa_4\neq0$ in $\pi_{110}(\mathrm{tmf})\cong\mathbb{Z}/4$ (Bruner–Rognes), so $c=\bar\kappa\{w\}^2$ has nonzero image, while four times any element maps to 0. The 3-primary part is concluded in the entry for the whole stem; the 5-primary part is 0. The differentials and extensions of the dataset are machine-proved; the atlas read the tables and did not rerun the computation.'
     techniques:
       - id: adams_spectral_sequence
         role: primary
@@ -43553,7 +43860,7 @@ entries:
         note: 'twelve permanent classes that are not hit, in filtrations 6, 8, 9, 10 (two), 11, 15, 16 (two), 17, 18, 22; nothing undetermined'
       - ref: LinWangXu2024Dataset
         locator: 'cofseq_S0__C2__S0.csv, stem 110'
-        note: 'multiplication by 2: 10 → 11 and 18 → 22; the ten other classes lift to S/2; the classes of filtration 11 and 22 are the only ones divisible by 2'
+        note: 'multiplication by 2: 10 → 11 and 18 → 22; ten classes have a named image in S/2 that is not hit (for the class of filtration 15 the row names no source in S/2, and C2 (111,15) has an open d_5; the value is not affected); the classes of filtration 11 and 22 are the only ones divisible by 2'
       - ref: LinWangXu2024Machine
         locator: '§§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)'
         note: 'how the tables are read, and what a machine proof consists of'
@@ -47623,6 +47930,29 @@ problems:
         Lin–Wang–Xu, arXiv 2412.10879v2, p. 3, read in the text layer (docs/VERIFICATION.md). The papers of 1983 and 2016 are known from there
         only. The two questions were the last step of `kervaire_invariant_problem` until 2026-12-23.
     added: '2026-12-23'
+  - id: chromatic_splitting_conjecture
+    title: Hopkins's chromatic splitting conjecture
+    status: partly
+    statement: >-
+      Weak form: for every $n\geq1$ and every prime $p$ the map $L_{n-1}X\to L_{n-1}L_{K(n)}X$ is the inclusion of a summand, for $X$ the $p$-completion of a finite spectrum. Strong form, for the sphere:
+      the other summands are $L_{n-i}S_p^d$, one for each non-empty subset of $\{1,\dots,n\}$ with largest element $i$ and with $d$ the sum of $1-2j$ over its elements $j$. The strong form is true for $n=1$, and for $n=2$ at odd $p$;
+      for $n=p=2$ it is false as stated, with two more summands, while the weak form holds there. For $n\geq3$ both are open.
+    asked: Hopkins, in Hovey 1995
+    remaining: Both forms for $n\geq3$; what the strong form should say at $p=2$.
+    history:
+      - {date: 1995, event: 'stated, as a conjecture of Hopkins', ref: BeaudryGoerssHenn2022, locator: 'p. 5 (arXiv v4)', second_hand: true, note: "Hovey, Bousfield localization functors and Hopkins' chromatic splitting conjecture"}
+      - {date: 2022, event: 'n = p = 2: the weak form holds, the strong form fails; the two extra summands are localizations of suspended mod 2 Moore spectra', ref: BeaudryGoerssHenn2022, locator: 'Theorem 1.1.6 (p. 4) and p. 5 (arXiv v4)', note: 'on arXiv since 2017; that the strong form fails follows already from an earlier paper of Beaudry, cited there'}
+      - {date: 2024, event: 'after rationalization the prediction for the homotopy groups of the K(n)-local sphere is true for every n and p', ref: BarthelSchlankStapletonWeinstein2024, locator: 'Theorem A (v2, p. 2) and p. 3'}
+      - {date: '2026-11', event: 'after localization at K(n−1), p odd: the weak form holds if p − 1 does not divide n − 1; for n = 2 a new proof of the strong form', ref: BarthelMannRaySchlankSengerWeinsteinZhou2026, locator: 'Corollary B and Theorem C (v1, p. 3)'}
+    about: [atlas: classical_stable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        The statements read in Beaudry–Goerss–Henn, Conjectures 1.1.10 and 1.1.11 (arXiv v4, pp. 5–6), on the page images; the two preprints on their pages 2 and 3. Hovey's paper of 1995 and the proofs for $n=2$ at odd $p$ are
+        known from there only. The proofs were not checked.
+    added: '2026-12-26'
 errata:
   - id: rondigs_2022_theorem_4_8_kernel
     kind: unclear
@@ -49466,7 +49796,7 @@ errata:
     added: '2026-12-26'
   - id: davies_2026_corollary_4_4_gap
     kind: gap
-    title: 'Davies 2026, Proposition 4.3 and Corollary 4.4: two steps fail in the proofs; Theorem C loses its proof in stem 129'
+    title: 'Davies 2026, Proposition 4.3 and Corollary 4.4: two steps fail in the proofs; Theorem C fails at stem 129, by our own computation'
     statement: >-
       The proof of Corollary 4.4 uses "$\beta_{3^ns/j,i+2}=3\beta_{3^ns/j,i+1}$" to reduce to $i=0$, and the proof of Proposition 4.3 makes the same reduction. The
       relation goes the other way: by the paper's own description $\beta_{3^ns/j,i+1}=\partial_0^{i+1}(\partial_1^j(v_2^{3^ns}))$, so $3\beta_{3^ns/j,i+2}=\beta_{3^ns/j,i+1}$. That
@@ -49475,12 +49805,18 @@ errata:
 
       By our own argument the corollary fails in stem $130$. There the 2-line is $\mathbb{Z}/9$, generated by $\beta_{9/3,2}$, and $\beta_1\beta_{9/3,2}=\pm\beta_4\beta_{6/3}$ on the
       $E_2$-page. By Propositions 3.11 and 3.10, $\beta_4$ and $\beta_{6/3}$ go to $\beta\Delta^2$ and $\beta\Delta^3$ in $\mathrm{TMF}$, up to units. The product $\beta^2\Delta^5$ is
-      not $0$, so $\beta_{9/3,2}$ does not go to $0$, although Corollary 4.4 and Proposition 4.3 say so.
+      not $0$, so $\beta_{9/3,2}$ does not go to $0$, although Corollary 4.4 and Proposition 4.3 say so. In the same way the corollary fails in stem $274$: there
+      $\beta_1\beta_{18/3,2}=\pm\beta_4\beta_{15/3}\neq0$, and this product goes to $\beta^2\Delta^{11}$, up to a unit.
 
 
       The proof of Proposition 4.7, and with it of Theorem C, uses the corollary in this stem for the products $[\alpha_1\beta_7]\beta_1^2$ and
-      $\beta_1[\alpha_1\beta_{3/3}]\beta_{6/3}$ in stem $129$. We do not say that these products are $0$, only that this proof does not show the contrary. By the conditions
-      of Miller, Ravenel and Wilson on the indices, classes with $i\geq1$ occur, among the stems of the corollary, exactly in those $\equiv130$ mod $144$.
+      $\beta_1[\alpha_1\beta_{3/3}]\beta_{6/3}$ in stem $129$.
+
+
+      By our own computation, which nobody has refereed, both products are $0$: Theorem C fails at stem $129$. They have Adams–Novikov filtration at least $7$, and in stem $129$ nothing of
+      filtration at least $4$ survives. In filtration $7$ the group is $\mathbb{Z}/3$, and $d_5(\beta_{9/3,2})$ is a generator, because $\beta_1d_5(\beta_{9/3,2})=\pm d_5(\beta_4)\beta_{6/3}\neq0$. In
+      filtration $11$ the group is $(\mathbb{Z}/3)^2$; one class is $d_5(\beta_{3/3}x_{96})$ and another supports a $d_5$, both from $d_5(x_{96})=\pm\beta_1^2x_{75}$. In filtration $23$ the generator is
+      $d_5(\alpha_1\beta_1^7x_{57})$. So the $3$-primary part of $\pi^s_{129}$ is $\mathbb{Z}/3$, generated by $\alpha_1\beta_{9/4}$. By the conditions of Miller, Ravenel and Wilson on the indices, classes with $i\geq1$ occur, among the stems of the corollary, exactly in those $\equiv130$ mod $144$.
 
 
       A second step is missing in the proof of Proposition 4.3, for $j>3^{n-1}$. There $v_2^{3^ns}$ is replaced by $v_2^{3^ns+9N}$ with $N$ large, and the case
@@ -49492,11 +49828,12 @@ errata:
       - {ref: Davies2026BetaOne, locator: 'proof of Proposition 4.3 (v2, p. 17)', says: '$\beta_{3^ns/j,i+1}$ is $\partial_0^{i+1}(\partial_1^j(v_2^{3^ns}))$; it suffices to take $i=0$; $N$ large enough that "$j\leq(3^n+N)/3$"'}
       - {ref: MillerRavenelWilson1977, locator: 'Theorem 2.6 (p. 477)', says: 'the 2-line is a direct sum of cyclic groups generated by $\beta_{p^ns/j,i+1}$, of order $p^{i+1}$, with $p^i\mid j\leq a_{n-i}$'}
       - {ref: Davies2026BetaOne, locator: 'Propositions 3.10 and 3.11 (v2, pp. 13–14)', says: 'the images of $\beta_{6/3}$ and $\beta_4$ are $\beta\Delta^3$ and $\beta\Delta^2$ up to units'}
+      - {ref: BelmontShimomura2022, locator: 'Table 1; Lemma 3.4 with its proof (arXiv v2, pp. 7–8)', says: '$d_5(\beta_4)=\alpha_1\beta_1^2\beta_{3/3}$, $d_5(x_{57})=\beta_1^3\beta_2$ and $d_5(x_{96})=\beta_1^2x_{75}$, the last because $\pi_{96}$ is $0$ at $3$ (Ravenel, Table A3.4)'}
       - {ref: Davies2026BetaOne, locator: 'Proposition 4.7 and its proof (v2, pp. 17–18)', says: 'a $d_5$ killing the products is impossible, as its source maps to zero by Corollary 4.4'}
     resolution:
       state: open
       text: >-
-        Open: whether the two products in stem 129 are nonzero, and whether Proposition 4.3 holds for $i=0$ and $j>3^{n-1}$. The author has not been asked.
+        By our own computation the two products in stem 129 are 0. Open: the further products of the family (1.3), in the stems $129+144k$ with $k\geq1$, and whether Proposition 4.3 holds for $i=0$ and $j>3^{n-1}$. The author has not been asked.
     atlas_choice: 'No value of the atlas rests on the corollary.'
     verification:
       level: citation_checked
@@ -49505,6 +49842,8 @@ errata:
       note: >-
         Pages 13–18 of arXiv v2 read, pp. 16 and 17 on the page image. The indices in the stems were counted by a script from Theorem 2.6 of Miller, Ravenel and Wilson. The counterexample is the atlas's own and unrefereed: the group in stem 130 and the product were computed from the published
         tables of Belmont and Wang (github.com/ebelmont/ANSS_data).
+        The computation in stem 129 is ours too: the $E_2$ terms and products come from two programs, Wang's as run by Belmont and Wang and the atlas's `oddnov`, which agree on 536 products
+        compared. The product in stem 284, for the failure in stem 274, comes from `oddnov` alone. The weakest input for stem 129 is that $\pi_{96}$ has no 3-primary part, from Ravenel's Table A3.4, on which $d_5(x_{96})\neq0$ rests.
     added: '2026-12-26'
   - id: iwx_stem_40_two_versions
     kind: superseded

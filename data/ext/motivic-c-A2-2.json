@@ -1,7 +1,7 @@
 {
  "base": "C",
  "prime": 2,
- "program": "scripts/ext_motivic.py",
+ "program": "scripts/tables/ext_motivic.py",
  "kind": "Ext table over the C-motivic sub-Hopf algebra A(2) of the Steenrod algebra at the prime 2, as generators of a module over F2[tau]",
  "tmax": 100,
  "columns": [

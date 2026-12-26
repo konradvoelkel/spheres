@@ -188,7 +188,7 @@ All on page images of the journal versions.
 
 ## Log, 2026-12-25 (Claude, Ext over ℝ computed; Iriye's second table)
 
-- **Ext over ℝ** (`scripts/ext_motivic_r.py`, SPEC §13.58). A minimal resolution over the ℝ-motivic Steenrod algebra, stem + filtration at most 45, coweight at most 13. The Adem relations were written from memory and are tested on the cohomology of three copies of
+- **Ext over ℝ** (`scripts/tables/ext_motivic_r.py`, SPEC §13.58). A minimal resolution over the ℝ-motivic Steenrod algebra, stem + filtration at most 45, coweight at most 13. The Adem relations were written from memory and are tested on the cohomology of three copies of
   $B\mu_2$, where they hold for $a+b\leq12$. Modulo ρ the resolution has the 488 generators of our table over ℂ, degree by degree. A separate program in C++ (not kept) gave the same table.
 - **Belmont–Isaksen against it:** the 62 differentials of Tables 4 and 5 occur, each in its degree and with its length. Of the 75 hidden extensions of Tables 7 and 8, 74 come out with exactly the printed power of ρ for every lift of the source; for $\tau^2f_0$ in Table 8
   it depends on the lift, because there is a second class in its degree. Compared are degrees, not names. Not tested: that there are no others.
@@ -408,12 +408,22 @@ All read on the page images; they were found by the readers of the essays and re
 - **Thomeier 1966**, Satz 1.7 (c) (p. 228, page image), with **Hill–Hopkins–Ravenel** (arXiv 0908.3724v4), Theorem 1.5 (p. 3, rendered): the Whitehead square on $S^{n+1}$ is not divisible by 2 unless $n$ is 1, 2, 6, 14, 30, 62 or 126. So 15 groups in the stems 38, 46, 54, 70 and 78 are known; entered in
   `thomeier_near_stable_stems_34_89`, their orders are those entered before. The stem 62 stays open.
 - **Toda 2003**, pp. 70–72 and 74 (scan, PDF 77–79 and 81): Theorem 6.4, Proposition 6.3 and table 6.5 for $k=76,77$. Entered: the 32 cells on which both cases of Proposition 6.3 agree (`toda_2003_3_primary_stems_76_77`). At $(17,77)$ the table has one dot more than the theorem; not entered.
-- **Belmont–Isaksen, Tables 5, 7 and 8** (arXiv 2001.03606v1, pp. 26–30), completeness against `scripts/ext_motivic_r.py`: each of our 621 Bockstein differentials (stem + filtration to 45, coweight to 13) starts at a multiple of a printed source, on the same page (`tests/test_ext_motivic_r.py`). Hidden extensions by $h_0$ and $h_1$ (coweight to 12,
+- **Belmont–Isaksen, Tables 5, 7 and 8** (arXiv 2001.03606v1, pp. 26–30), completeness against `scripts/tables/ext_motivic_r.py`: each of our 621 Bockstein differentials (stem + filtration to 45, coweight to 13) starts at a multiple of a printed source, on the same page (`tests/test_ext_motivic_r.py`). Hidden extensions by $h_0$ and $h_1$ (coweight to 12,
   stem + filtration to 40), compared by names, the last 16 by hand: all follow from printed rows but the one at $(21,5,11)$, which the proof of Lemma 8.11 cites from Table 8 and Table 8 lacks (p. 30, rendered).
 - **Kong–Ma–Xu–Zhang** (arXiv 2612.32689v1), Theorem 1.1 (p. 4) and Corollary 1.2 (p. 7) rendered, Theorems A and B (pp. 1–2) in the text layer: note `c2_stems_elements_of_large_order`. **Davies** (arXiv 2511.02324v2), Theorems A and C, Table 1 (pp. 2–3, rendered): family `davies_144_periodic_3_primary`. In (1.4) the paper prints
   $\beta_{6+9w/9}$ once; read as $\beta_{6+9w/3}$, and the list of stems is the same without that factor.
   Corrected on the same day, before publication, after a hint from a second reading: the proof of Corollary 4.4 (p. 16) has a gap, and with it Proposition 4.7, which Theorem C needs. The classes 49 and 129 mod 144 rest only on it and are
   taken out (33 classes before, 31 now). 24 follow from Proposition 4.2 (p. 15, proof read), seven from **Carrick–Davies** (arXiv 2410.02564v3), Theorem A (p. 4, rendered).
+
+## Log, 2026-12-26 (Claude, the bounds with the cofibre of τ to stem 180)
+
+- **The table** `algnov-180.csv` (SHA-256 `52b21375ac8facb2`…; stems to 180, Adams–Novikov filtration to 40, all $d_r$ with $r\leq15$; 3 hours, 46 GB). It equals the table to stem 150 on its range. Its $E_2$ is what the table over ℂ predicts in all 42,195 tridegrees where that one reaches, all 2,436 differentials of the machine table
+  (Zenodo 6987227, to stem 120) are in it, the $h_1$-towers are those of Andrews and Miller, and the 1-line has the known orders to weight 90.
+- *Not compared:* the differentials beyond stem 120, for which we know no published table of the cofibre. Evidence for them is indirect, from the sphere, in the next point.
+- **The bounds** (`stem-bounds-2.json`). 20 of the 86 are smaller, all in the stems 152 to 176, none is larger. (The twelve bounds lowered with the full map to tmf the same day are others; the file has both.) Blind, with the published $d_3$ only to stem 0, 30, 40, 60, 75 and 80: as before, nothing wrong and nothing too many. Against Lin, Wang and Xu (Zenodo 14272279), from stem 91 to stem + filtration 261: no contradiction; the one bidegree
+  where a $d_3$ differs is still (173,22), `research/stem-bounds.md` §4.
+- Which differentials of `algnov` alone the bounds rest on was searched again: 38 places and two towers on the 1-line (`research/stem-bounds.md` §5). From 34 of the 38 Lin, Wang and Xu have a differential of the same length in the sphere.
+- *Not covered:* nobody has read the new bounds a second time, and no person has reviewed `algnov`.
 
 ## Log, 2026-12-26 (Claude, Opus 5.6): faults and additions found while writing the eighteen essays
 
@@ -447,3 +457,48 @@ Page images unless "text layer" is said. No proof was checked.
 - **Baer**, arXiv 2609.23984v1, Tables 4 and 5 (pp. 16–17), page images: 52 orders for $n\geq36$; 75 others agree with the groups of the atlas.
 - **`r_stems_adams_8_11`, `r_stems_adams_8_11_orders`.** Belmont–Isaksen, arXiv 2001.03606v1, Tables 11 to 16 (pp. 34–35), rendered; Theorems 8.6, 8.13, 9.3, 9.8, Proposition 9.1, Remark 2.2 and Corollary 3.8 for their statements; p. 2 and p. 22 for the completeness of Tables 14 to 16. The published
   version was not compared. The groups and orders are conclusions of ours, compared with 95 known groups.
+
+## Log, 2026-12-26 (Claude, Opus 5.6): heights at odd primes, the rational K(n)-local sphere, chromatic splitting
+
+- **Ravenel 2003**, on the page images of the author's file (book pages): 5.1.7 to 5.1.10 (p. 150), 5.1.12 to 5.1.16 (p. 151), 5.2.1 (p. 158), 5.3.5 (p. 166), the opening of §5.4 (p. 173), 6.2.10 (p. 196). Used for the least height of a class on line $s\ge2$ at an odd
+  prime (`web/lib/odd.mjs`, `lowestHeight`; essay `the-chromatic-picture`). Our step, unrefereed: $\mathrm{Ext}^i(M_{m+1}^{j-1})=0$ for $i>n^2$ makes $v_m$ injective on $\mathrm{Ext}^i(M_m^j)$, where every element is killed by a power of $v_m$, so that group is 0; $n$ such steps
+  lead from $M_n^0$ to $M_0^n$. With 5.2.1 and 5.3.5 the columns 0 and 1 give nothing on the lines $s\ge2$ in positive degrees.
+- **Barthel–Schlank–Stapleton–Weinstein** (arXiv 2402.00960v2): Theorem A on the page image of p. 2; pp. 3 and 9–11 in the text layer. The degrees at heights 2 and 3 are our arithmetic.
+- **Beaudry–Goerss–Henn** (arXiv 1712.08182v4): Theorems 1.1.6 (p. 4, text layer), Conjectures 1.1.10 and 1.1.11 (pp. 5–6, page images). **Barthel–Beaudry** (arXiv 1901.09004v2): Conjecture 2.20 (p. 14, text layer), 6.3 and Theorem 6.7 (pp. 47–48, page images).
+  **Barthel–Mann–Ray–Schlank–Senger–Weinstein–Zhou** (arXiv 2611.27879v1): Theorem A, Corollary B, Theorem C (p. 3, page image). Entered: the problem `chromatic_splitting_conjecture`. No proof was checked.
+- **Morava** (arXiv 1406.3286v2): the Proposition of §2 (pp. 2–3, page image of p. 3). The rows $n\le3$ were computed again from its recursion; $n=2,3$ agree with the paper. The Corollary on p. 4 is not used.
+
+## Log, 2026-12-26 (Claude, Opus 5.6): rational stems over ℤ (C-25), the two halves of zeta
+
+- **Weibel, The K-book**, Chapter IV in the author's file of 17 August 2012: Theorems 1.17 and 1.18 (Borel) on the page image of p. 12. For $F=\mathbb{Q}$ ($r_1=1$, $r_2=0$) the rank of $K_n$, $n\ge2$, is 1 for $n\equiv1\pmod4$ and 0 otherwise, and the same for $\mathbb{Z}$.
+- **Dupont** (arXiv 2404.03770v2), pp. 19–20 on the page images: Theorem 5.1 (the regulator and $\zeta_F(n)$), (26), (29): over a number field $K_{2n-i}\otimes\mathbb{Q}$ has a piece of weight $n$ only for $i=1$. Used with **Déglise–Fasel–Khan–Jin**, Corollary 6.2 (read 2026-12-05), for
+  `dfjk_rational_stems_spec_z` (now $\mathbb{Q}$ in $(s,w)=(-1,-n)$, $n\ge3$ odd) and the new `dfjk_rational_stems_spec_z_zero`. The steps that are ours are named in the entries. Borel's papers were not read.
+- **Deligne–Goncharov** (arXiv math/0302267v2), (2.1.3), text layer; **Ravenel 2003**, Theorems 5.2.6 and 5.3.7, text layer; **Morava** (arXiv math/0306151v3, §4.2; arXiv 0908.3124v1, §1), text layer: only for the essay `two-halves-of-zeta`.
+
+## Log, 2026-12-26 (Claude, the stems 85, 93, 94, 109 and 110; the push for new stems, `research/stems-push.md`)
+
+Five new entries with `conclusion: atlas`: `classical_stable_pi_85`, `classical_stable_pi_93`, `classical_stable_pi_94`, `classical_stable_pi_109`, `classical_stable_pi_110`. No source states these
+groups; each is the atlas's own argument, unrefereed, written up in `research/stems-push.md` §2 to §4 and §6. Konrad decided on 2026-12-26 that such results enter as
+"concluded here". The cited statements were read at their locators by the readers of the push (background workers of one session, each with its own scripts), and
+checked again by a second reader:
+
+- Isaksen–Wang–Xu (2001.04511v3): Table 1, rows 85 and 93; Table 9, row (85, 6, 44); Table 17; Lemma 5.26 with its proof and Remark 5.27 (the lemma labels its class
+  (85, 6, 45); the weight is 44, a misprint); Lemma 5.65; Lemma 5.83; Corollary 6.2; Proposition 7.16. Text layer, with the page images for the tables.
+- Burklund–Isaksen–Xu (2408.00987v1): Proposition 3.29 and Remark 3.30 (p. 20).
+- Wang–Xu (1601.02184v4): Corollary 1.10 and its proof (pp. 3–4): $\theta_5$ lies in the strictly defined bracket $\langle2,\theta_4,\theta_4,2\rangle$, by Moss's theorem.
+  Read on 2026-12-26 in the text layer of the arXiv version; the Annals version was not compared.
+- Belmont–Shimomura (2109.01059v2): Table 1, Lemmas 3.4, 4.3 and 5.6, Theorem 5.1 with its proof.
+- Lin–Wang–Xu, the dataset: read by scripts from the archive logged on 2026-12-15; on 2026-12-26 the full record was fetched from the Zenodo API (record 14875701, the
+  latest version of 14272279, checksums as given there); the files read before are byte-identical.
+- **Our own steps.** All five arguments (§2 to §4 and §6 of the note). The $E_2$ terms at 3 from the atlas's table `adams-novikov-3`, checked against Belmont–Wang's data. The
+  motivic groups from `motivic-c-large`, the groups of the cofibre of τ from `algnov`.
+- **Stem 94.** Read for it: the proof of Lemma 6.26 of Isaksen–Wang–Xu (the shuffle), text layer; the dataset's rows for the sphere in the stems 92 to 95 and for the cofibre of η in 94 and 95.
+  That $\Delta^3h_2c_1$ is not hit is `research/stem-bounds.md` §6. The $d_3$ in the cofibre of η was followed in the proof table back to a $d_3$ of the sphere, not computed again.
+- **Not entered:** stem 86. Its argument needs that the class $\Delta^2t\cdot\bar h_1$ at (86, 15) survives in the Adams spectral sequence of the Moore spectrum; the full
+  dataset leaves the differential $d_4$ on the generator at (87, 11) undetermined.
+
+## Log, 2026-12-26 (Claude: Theorem C of Davies 2026 in stem 129)
+
+- `davies_2026_corollary_4_4_gap`: now says that Theorem C fails at stem 129, by our own computation; Konrad approved the wording on 2026-12-26. Read: Belmont–Shimomura (2109.01059v2), Table 1 (p. 7) and Lemma 3.4 with
+  its proof (p. 8), text layer. **Our own step**, unrefereed: nothing of filtration at least 4 survives in stem 129 at the prime 3 (`research/stems-push.md` §7). Weakest input: $\pi_{96}$ has no 3-primary part (Ravenel,
+  Table A3.4), through the proof of Lemma 3.4.

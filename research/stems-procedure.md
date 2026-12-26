@@ -1,6 +1,6 @@
 # From Ext to the stems: which arguments are rules, and one procedure for them
 
-> 2026-12-23. **Built and tested blind:** rule F, products in the cofibres of 2, η and ν (§5; `scripts/duality_transport.py`, option `--duality`). It is ours and nobody has refereed it.
+> 2026-12-23. **Built and tested blind:** rule F, products in the cofibres of 2, η and ν (§5; `scripts/stems/duality_transport.py`, option `--duality`). It is ours and nobody has refereed it.
 > **Decided** (Konrad, 2026-12-24, §8): the ledger is extended now, a general engine is planned for later (`several-spectra-plan.md`). **Built since:** proof trees and hidden extensions across τ (`tau-extensions.md`, with the newer numbers).
 > **Proposed:** the rest of §4 and of §7. No value of the atlas
 > changes through this note, and none of our programs' values beyond stem 90 is entered anywhere.
@@ -9,7 +9,8 @@ The question: `cmot` gives Ext over $\mathbb C$, `algnov` the Adams spectral seq
 program can apply to every class, in which order, and what is left for ideas?
 
 Short names: IWX = Isaksen–Wang–Xu, *Stable homotopy groups of spheres: from dimension 0 to 90*, arXiv 2001.04511v3; LWX = Lin–Wang–Xu, arXiv 2412.10879v2. Statements with a locator were read there.
-The *ledger* is the output of `scripts/complex_transport.py`: one verdict (permanent cycle, supports a $d_r$, open) for each class and τ-multiple.
+*Since 2026-12-25 the engine of `several-spectra-plan.md` §9 is the reference and this ledger a test of it; the numbers below are those of the ledger.*
+The *ledger* is the output of `scripts/stems/complex_transport.py`: one verdict (permanent cycle, supports a $d_r$, open) for each class and τ-multiple.
 
 ## 1. The answer in short
 
@@ -68,7 +69,7 @@ memory: Baues, Nassau, Chua). The miscellaneous extensions (Table 24, 25 rows): 
 **LWX** have made four of these into two theorems about a map $f$ and a cofibre sequence, in which "no crossing" is a condition on finite data: the Generalized Leibniz Rule (Theorem 6.1: from $d_r(x)=x_\infty$,
 $f(x)=y$ in filtration $m$ and $f(x_\infty)=y_\infty$ in filtration $l$ follows $d_{r+l-m}(y)=y_\infty$, if the extensions and the differential have no crossing) and the Generalized Mahowald Trick (Theorem 6.12, the same for the
 three maps of a triangle). Example 6.8 shows that the rule is false without the condition. Their machine applies such rules to many spectra and maps at once and writes its proofs out. Near stem 126 it excludes 101 of 105 possible
-targets; the last ones are done by hand with the two theorems (§7 there). The companion paper on the machine, arXiv 2412.10876, was not at hand and has not been read for this note.
+targets; the last ones are done by hand with the two theorems (§7 there). The companion paper on the machine, arXiv 2412.10876, was read later (`several-spectra-plan.md` §7).
 
 **Our own work beyond 90** used the same kinds: the stems 91, 92, 93, 97, 109 and 110 come from the data of LWX, the number of cyclic summands from the cofibre of 2 (exactness, kind 11 with 2 instead of τ), one group from tmf
 (5), one $d_5$ from $C\tau$ (1). Reading the group off order and number of summands is a rule; it is not written as a program.
@@ -161,7 +162,7 @@ Adams spectral sequence has these properties, *then* this class is a permanent c
 
 ## 5. Rule F: products in the cofibres of 2, η and ν
 
-*Ours, unrefereed.* Code: `scripts/duality_transport.py`; tests: `tests/test_duality_transport.py`.
+*Ours, unrefereed.* Code: `scripts/stems/duality_transport.py`; tests: `tests/test_duality_transport.py`.
 
 **Why this one.** Of the 129 named permanent cycles that the ledger did not reach or reached only up to a sum, about 50 are products $h_6a$. IWX prove them one by one with $\langle\alpha,2,\theta_5\rangle$, 18 of the 37 rows of their Table 5; rule P cannot
 see them, since $h_6$ supports a $d_2$. No other single missing rule covers so many, and the tables were there.
@@ -282,8 +283,8 @@ Shall the ledger be extended as in §4, premises first (row 1, then row 2 of §7
 
 ```bash
 # the ledger with rule F: the options of research/tau-multiples.md and research/hidden-extensions.md, and
-uv run python scripts/complex_transport.py ... --complexes DIR --products DIR --duality orders --out DIR     # about two and a half minutes
-uv run python scripts/cofibre_blind_test.py --cofibre DIR --reference DIR --ledger LEDGER.csv
+uv run python scripts/stems/complex_transport.py ... --complexes DIR --products DIR --duality orders --out DIR     # about two and a half minutes
+uv run python scripts/stems/cofibre_blind_test.py --cofibre DIR --reference DIR --ledger LEDGER.csv
 uv run pytest tests/test_duality_transport.py
 ```
 

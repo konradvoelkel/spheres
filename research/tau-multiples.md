@@ -1,7 +1,7 @@
 # Differentials on τ-multiples, and what follows for the stems beyond 90
 
-> 2026-12-23. Built and tested: rule H in `scripts/cofibre_transport.py`, the pages after $E_4$ in `scripts/ext_pages.py`, Ext of three small
-> complexes in `scripts/small_complexes.py`. No value here is in the atlas. The proof in §1 is ours and nobody has refereed it. Open: §8.
+> 2026-12-23. Built and tested: rule H in `scripts/stems/cofibre_transport.py`, the pages after $E_4$ in `scripts/tables/ext_pages.py`, Ext of three small
+> complexes in `scripts/stems/small_complexes.py`. No value here is in the atlas. The proof in §1 is ours and nobody has refereed it. Open: §8.
 
 **Two inputs used here without a source over $\mathbb C$** (2026-12-25, from the reading for the proof paper). (1) That the map $p$ commutes with the differentials and induces $p_*$ on the associated graded groups is the geometric boundary theorem. We know it in print only
 for ordinary spectra (Ravenel 2003, Theorem 2.3.4). Its proof uses only Adams resolutions and their cofibres, so it should carry over, but we have not found the motivic case stated. The notes on hidden extensions and on τ use it too. (2) Rule H needs facts about the synthetic sphere of the
@@ -111,7 +111,7 @@ has a possible target too; 28 lie beyond stem 90. This is an upper bound: the ma
 
 ## 6. Rule M: the cofibres of 2, η and ν modulo τ
 
-`scripts/complex_transport.py`; the tables of the small complexes come from `algnov` (`cofibre_tables.py` there) and are not in the repository. The proof is ours and nobody has refereed it.
+`scripts/stems/complex_transport.py`; the tables of the small complexes come from `algnov` (`cofibre_tables.py` there) and are not in the repository. The proof is ours and nobody has refereed it.
 
 Let $M$ be the cofibre of a map detected by $h\in\{h_0,h_1,h_2\}$, $j$ the bottom cell, $q$ the map to the top cell. Let $he=0$ in Ext of the sphere, $z$ in Ext of $M$ with $q(z)=e$, and
 $\bar z$ its reduction in Ext of $M/\tau$. Write $B_r$ for the targets in $M/\tau$ of differentials shorter than $d_r$.
@@ -152,7 +152,7 @@ The second gain has a simple cause: in the file of maps used before, 662 values 
 
 ## 7. Rule P: products by permanent cycles
 
-`scripts/product_transport.py`, used by `complex_transport.py --products DIR`. The proof is ours and nobody has refereed it.
+`scripts/stems/product_transport.py`, used by `complex_transport.py --products DIR`. The proof is ours and nobody has refereed it.
 
 **Statement.** Let $a$ be a permanent cycle of the sphere over $\mathbb C$, $B_r$ the targets of differentials shorter than $d_r$.
 
@@ -208,7 +208,7 @@ $h_0,\dots,h_3$, $c_0$, $c_1$, $d_0$, $n$, $\tau g$, $h_2g$, $Ph_1$, $Ph_2$, $Pc
 
 ## 9. The rules of the transport from $C\tau$ to the sphere
 
-What `scripts/cofibre_transport.py` uses, beside rules H, D and C above, M and P (§6, §7), E and K (`research/hidden-extensions.md`) and F (`research/stems-procedure.md`). The arguments are short and ours; nobody has refereed them. They use the
+What `scripts/stems/cofibre_transport.py` uses, beside rules H, D and C above, M and P (§6, §7), E and K (`research/hidden-extensions.md`) and F (`research/stems-procedure.md`). The arguments are short and ours; nobody has refereed them. They use the
 geometric boundary theorem over $\mathbb C$, see the caveat at the top of this note.
 
 **Degrees.** A class has (stem, Adams filtration, weight) $(n,f,w)$, and $d_r$ goes from $(n,f,w)$ to $(n-1,f+r,w)$. The bottom cell $i$ keeps $(n,f,w)$. The top cell induces the connecting map $\delta$ on Ext, from
@@ -263,4 +263,4 @@ A `?` or `-` after a rule in the ledger marks a class that stays open there. The
    One step is not argued in that note: the program takes $r\le n$, $n$ the stem, as a bound for the length of a differential.
 
 **Checks** (measured 2026-12-22 and 2026-12-23, stems to 113). Two readers for two independent formats of the input give the same differential for all 192 classes for which both name one, in the stems to 45. T3 reaches 67 classes; the bottom cell had decided all of them, with the same page and the same
-target. T1 gave 14 new permanent cycles and narrowed 255 classes. The published differentials, compared by ranks in each bidegree (`scripts/cofibre_published.py`), contradict no verdict in 392 bidegrees.
+target. T1 gave 14 new permanent cycles and narrowed 255 classes. The published differentials, compared by ranks in each bidegree (`scripts/stems/cofibre_published.py`), contradict no verdict in 392 bidegrees.

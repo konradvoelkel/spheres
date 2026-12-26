@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { curves } from "../lib/curves.mjs";
 import { gunzipSync } from "node:zlib";
 import { atTauOne, classesModTau, classesOverC, extChart, extName, inWeight, LEAN_TO, leanVerified, nameOf, twoLength } from "../lib/ext.mjs";
-import { oddChart, oddClasses, oddName } from "../lib/odd.mjs";
+import { heightBands, lowestHeight, oddChart, oddClasses, oddName } from "../lib/odd.mjs";
 
 const file = (n) => readFileSync(new URL(`../../data/ext/${n}`, import.meta.url));
 const load = (n) => JSON.parse(file(`${n}.json`).toString("utf8"));
@@ -219,4 +219,25 @@ test("the odd primes: names, towers of β₁, and one dot for each class", () =>
     assert.equal(svg.match(/h0/g).length, t.rows.length);
     assert.doesNotMatch(svg, /NaN|undefined/);
   }
+});
+
+test("the odd primes: the least height of a class, from its filtration", () => {
+  assert.deepEqual([2, 6, 7, 12, 13, 20, 21, 55].map((s) => lowestHeight(5, s)), [2, 2, 3, 3, 4, 4, 4, 4]);
+  assert.deepEqual([2, 6, 7, 12, 13, 20, 21, 30, 31, 53].map((s) => lowestHeight(7, s)), [2, 2, 3, 3, 4, 4, 5, 5, 6, 6]);
+  assert.ok([2, 7, 52].every((s) => lowestHeight(3, s) === 2)); // p − 1 divides 2
+  assert.throws(() => lowestHeight(5, 1)); // the line s = 1 is the image of J, height 1
+  assert.throws(() => lowestHeight(2, 2));
+  for (const p of [3, 5, 7, 11, 13, 17, 19, 23]) {
+    const { groups, rows } = load(`adams-novikov-${p}`);
+    const top = Math.max(...groups.map((g) => g[0]));
+    const bands = heightBands(p, top, groups);
+    assert.equal(bands.reduce((n, b) => n + b.groups, 0), groups.length);
+    assert.ok(bands.every((b, i) => !i || (b.from === bands[i - 1].to + 1 && b.n === bands[i - 1].n + 1)));
+    // the betas of line 2 have height 2, so the bound must allow it
+    assert.ok(rows.filter((r) => r[0] === 2).every((r) => lowestHeight(p, r[0]) === 2));
+  }
+  // the first class of height at least 3 at the prime 5 is α₁β₁³, in stem 121
+  const five = oddClasses(load("adams-novikov-5")).filter((c) => lowestHeight(5, c.s) > 2);
+  const first = five.reduce((a, b) => (b.stem < a.stem ? b : a));
+  assert.deepEqual([first.stem, first.s, first.name], [121, 7, "α₁β₁³"]);
 });

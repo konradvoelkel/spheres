@@ -1,7 +1,7 @@
 {
  "atlas-motivic-unstable": {
   "path": "/motivic-unstable/",
-  "inputs": "8007af8b957a1a46"
+  "inputs": "b68353d79b2c0c8a"
  },
  "atlas-c2-unstable": {
   "path": "/c2-unstable/",
@@ -33,11 +33,11 @@
  },
  "atlas-motivic-sl": {
   "path": "/motivic-sl/",
-  "inputs": "bf8b49ef553694e4"
+  "inputs": "6df945eafb9aae5b"
  },
  "atlas-motivic-spin": {
   "path": "/motivic-spin/",
-  "inputs": "7032110b4fee0c1f"
+  "inputs": "7bde6b03623c4c6c"
  },
  "atlas-motivic-sp": {
   "path": "/motivic-sp/",
@@ -45,7 +45,7 @@
  },
  "atlas-motivic-exceptional": {
   "path": "/motivic-exceptional/",
-  "inputs": "07a122d9ee5fdc1e"
+  "inputs": "2dd2b49cc4244926"
  },
  "atlas-c2-su": {
   "path": "/c2-su/",
@@ -81,7 +81,7 @@
  },
  "section-maps": {
   "path": "/maps/",
-  "inputs": "5cd43d800f1910d9"
+  "inputs": "4a7cc57db1084557"
  },
  "section-open": {
   "path": "/open/",
@@ -101,7 +101,7 @@
  },
  "section-tables": {
   "path": "/tables/",
-  "inputs": "1a94ef44dee56add"
+  "inputs": "12e49d2eae94a051"
  },
  "section-notes": {
   "path": "/notes/",

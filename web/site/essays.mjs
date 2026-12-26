@@ -178,6 +178,15 @@ export const ESSAYS = [
     notes: ["kahn_priddy_stems_from_rp_infinity"],
   },
   {
+    slug: "two-halves-of-zeta",
+    title: "The two halves of zeta",
+    line: "Zeta at negative numbers gives the image of J, zeta at 3, 5, 7, … the rational motivic stems over ℤ.",
+    description:
+      "Zeta at negative numbers gives the image of J; its values at 3, 5, 7, … belong to rational motivic stems over " +
+      "ℤ. Two theorems and an analogy.",
+    notes: [],
+  },
+  {
     slug: "odd-primes",
     title: "The odd primes",
     line: "Where p-torsion begins, the 3-primary stems 1 to 40 read off one page, and for which p the families exist.",
@@ -202,10 +211,10 @@ export const ESSAYS = [
   {
     slug: "the-chromatic-picture",
     title: "The chromatic picture",
-    line: "Why torsion in the stems repeats with fixed steps, and what the failed telescope conjecture was about.",
+    line: "Why torsion in the stems repeats with fixed steps, which heights a class can have, and what the telescope conjecture was about.",
     description:
-      "Periodic families in the stable stems, heights, the K(1)-local sphere and the image of J, nilpotence, " +
-      "and where the telescope conjecture holds or fails.",
+      "Periodic families in the stable stems, heights and how they are glued, a lowest height for each class at odd " +
+      "primes, and the telescope conjecture.",
     notes: ["telescope_conjecture", "nilpotence", "beyond_k2_local_sphere"],
   },
   {
@@ -295,6 +304,7 @@ export const ESSAY_GROUPS = [
       "c2-and-real-motivic",
       "slices-and-lines",
       "from-unstable-to-stable",
+      "two-halves-of-zeta",
     ],
   ],
   [
@@ -339,7 +349,7 @@ export const ESSAY_PATHS = [
 export const HISTORY_CHAPTERS = [
   ["A zero that lasted fourteen years", ["hopf-fibrations"]],
   ["The path space", ["why-24", "from-unstable-to-stable"]],
-  ["The groups that act", ["image-of-j", "bott-periodicity", "exotic-spheres"]],
+  ["The groups that act", ["image-of-j", "two-halves-of-zeta", "bott-periodicity", "exotic-spheres"]],
   ["Tables", ["toda-brackets", "exceptional-groups"]],
   ["One prime at a time", ["odd-primes", "eta-is-not-nilpotent", "exponents"]],
   ["Colours", ["the-chromatic-picture"]],

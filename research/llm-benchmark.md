@@ -33,7 +33,7 @@ Known benchmarks (miniF2F, ProofNet, PutnamBench) collect separate problems from
 
 ## 4. What would have to be built
 
-1. `/lean/statements.json`: every statement with id, file, text, hash, source and step (`TODO.md`).
+1. `/lean/statements.json`: every statement with id, file, text, hash, source and step (`research/site-wishes.md`).
 2. A tag `bench-YYYY-MM` on a commit with a green check and audit.
 3. `scripts/bench_check.py`: apply a submission to a clean copy, refuse other changes, build offline in a container, audit, measure; one failing fixture for each refusal.
 4. A static results page, `/lean/bench/`.

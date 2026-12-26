@@ -1,4 +1,4 @@
-"""The pieces of `scripts/cofibre_transport.py` that can be checked without the large tables.
+"""The pieces of `scripts/stems/cofibre_transport.py` that can be checked without the large tables.
 
 The blind test against Isaksen, Wang and Xu is not run here: it needs `data/ext/motivic-c-large.csv.gz` and the
 tables of `algnov`, which are not in the repository. `research/stems-beyond-90.md` §5 has its result.

@@ -48,7 +48,7 @@ TOOLS = [
 
 INSTRUCTIONS = """You help the moderators of the Atlas of Spheres, a curated, citeable dataset of homotopy groups
 of spheres across several homotopy theories (motivic, classical, C2-equivariant, étale; unstable and stable).
-The complete dataset, its JSON schema and the indexing conventions follow below.
+The indexing conventions, the JSON schema and an excerpt of the dataset follow below: the items nearest to the submission in full, of the others only the ids.
 
 A reader has submitted information. Your job is to turn it into a suggested change of the dataset that a
 moderator will check, edit and then accept or reject. Work like a careful referee:
@@ -61,7 +61,7 @@ moderator will check, edit and then accept or reject. Work like a careful refere
 3. Write the change as a contribution:
        changes:
          - action: add | replace
-           collection: entries | families | tables | rules | map_rules | references
+           collection: entries | families | tables | rules | map_rules | references | problems | errata | efforts
            item: { ...the whole item, exactly as it would stand in the dataset... }
    Prefer amending an existing item (`replace`, the whole item) over adding a near duplicate. Add a
    `references` item if the source is not in the dataset yet. Use only ids that exist in the vocabularies
