@@ -209,7 +209,11 @@ class Names:
         for s, f, w, kill, *_ in doc["rows"]:
             c = s - w
             name = (
-                " or ".join(n for v, _, n in known.get((s, f), []) if v == w)
+                " or ".join(
+                    n
+                    for v, k, n in known.get((s, f), [])
+                    if (v, k) == (w, kill or 0)
+                )
                 if s
                 else R.times_h("1", 0, f)
                 if f

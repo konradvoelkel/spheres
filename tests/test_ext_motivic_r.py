@@ -276,6 +276,26 @@ def test_every_differential_follows_from_a_printed_one() -> None:
     assert sum(r[4] for r in bars) == 621
 
 
+def test_every_name_of_a_generator_is_a_class_over_c() -> None:
+    """A generator over R reduces to a class over C in its degree. It has as many names as our table over C has classes tau^a x there that are not 0:
+    a name with a tau that kills it, like tau^2 h_1^3 c_0, would be one too many."""
+    over_c: dict[tuple[int, int], list[tuple[int, int | None]]] = {}
+    for s, f, w, kill, *_ in json.loads(
+        (DATA / "motivic-c-2.json").read_text()
+    )["rows"]:
+        over_c.setdefault((s, f), []).append((w, kill))
+    rows = json.loads((DATA / "motivic-r-generators-2.json").read_text())[
+        "rows"
+    ]
+    for c, s, f, _, _, names, *_ in rows:
+        classes = [
+            w
+            for w, kill in over_c[s, f]
+            if w >= s - c and (kill is None or w - (s - c) < kill)
+        ]
+        assert len(set(names)) == len(names) == len(classes) > 0, (c, s, f)
+
+
 def test_the_row_that_table_8_leaves_out(
     stages: list[list[R.Generator]],
 ) -> None:
