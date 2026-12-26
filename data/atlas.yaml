@@ -331,7 +331,7 @@ vocabularies:
     - {id: infinite, label: $k$ infinite, satisfied_by: [infinite]}
     - {id: char_ne_2, label: '$\operatorname{char} k \neq 2$', satisfied_by: [char_0, char_odd]}
     - {id: char_0, label: '$\operatorname{char} k = 0$', satisfied_by: [char_0]}
-    - {id: nonreal, label: '$k$ nonreal ($-1$ a sum of squares)', satisfied_by: [alg_closed, finite, p_adic]}
+    - {id: nonreal, label: '$k$ nonreal ($-1$ a sum of squares)', satisfied_by: [alg_closed, finite, p_adic, char_odd, char_2]}
     - {id: finite_cd_level_4, label: '$\operatorname{cd} k<\infty$ and $-1$ a sum of four squares in $k$', satisfied_by: [alg_closed]}
     - {id: char_ne_3, label: '$\operatorname{char} k \neq 3$', satisfied_by: [char_0]}
     - {id: contains_quad_closed, label: '$k$ contains a quadratically closed subfield', satisfied_by: [alg_closed]}
@@ -2300,7 +2300,7 @@ vocabularies:
       latex: '\mathbf{S}_{#0}'
       role: sheaf
       description: >-
-        Asok–Fasel's sheaf $\mathbf{S}_n$, the cokernel of a map $\mathbf{K}^{\mathrm{Q}}_n\to\KM_n$; a quotient of $\KM_n/(n-1)!$, equal to it after $n-2$ contractions.
+        Asok–Fasel's sheaf $\mathbf{S}_n$, the cokernel of a map $\mathbf{K}^{\mathrm{Q}}_n\to\KM_n$; a quotient of $\KM_n/(n-1)!$, equal to it after $n-2$ contractions. Suslin's conjecture says that it is equal to it before contraction: proved for $n=3$ and $n=5$ (Asok–Fasel–Williams 2020), $n=4$ (Röndigs 2022, characteristic $\neq2,3$), and in a preprint for all $n$ over infinite perfect fields (Feng–Yang–Yin 2026).
     - id: SAFc
       plain: "S_#0^(-#1)"
       latex: '(\mathbf{S}_{#0})_{-#1}'
@@ -2324,7 +2324,7 @@ vocabularies:
       latex: '\mathbf{D}_{#0}'
       role: sheaf
       description: >-
-        Our name for the cokernel of Wendt's map from $\GWsh^0_m$ to the first homotopy sheaf of $\operatorname{SO}(2m+1)/\operatorname{SO}(2m-1)$: a quotient of $\mathbf{I}^m$ for $m$ odd, of $\KMW_m/2$ for $m$ even.
+        Our name for the cokernel of Wendt's map from $\GWsh^0_m$ to the first homotopy sheaf of $\operatorname{SO}(2m+1)/\operatorname{SO}(2m-1)$: a quotient of $\mathbf{I}^m$ for $m$ odd. For $m$ even the cokernel of the map from $\GWsh^0_m$ to $\KM_m/2$, the quotient of that sheaf by the image of the next Stiefel variety (`wendt_2018_proposition_a_3_even`).
     - id: DWendtc
       plain: "D_#0^(-#1)"
       latex: '(\mathbf{D}_{#0})_{-#1}'
@@ -2387,6 +2387,37 @@ vocabularies:
         base (the field, or $\mathbb{Z}$ over $\operatorname{Spec}\mathbb{Z}$): rational motivic
         cohomology $H^{2i-j}(-,\mathbb{Q}(i))$. Used for rationalized values only.
 references:
+  - id: Riou2010
+    type: article
+    authors:
+      - Joël Riou
+    title: Algebraic K-theory, A¹-homotopy and Riemann–Roch theorems
+    year: 2010
+    venue: Journal of Topology
+    arxiv: '0907.2710'
+    doi: 10.1112/jtopol/jtq005
+    read: 'Read as arXiv v2: Theorems 1.1.2 and 2.3.1, §5.3 to Definition 5.3.2 and the remark after it.'
+  - id: Rondigs2022ProjectivePlane
+    type: preprint
+    authors:
+      - Oliver Röndigs
+    title: Endomorphisms of the projective plane and the image of the Suslin–Hurewicz map
+    year: 2022
+    arxiv: '2103.11831'
+    contains: 'Theorem 4.8: over an infinite field of characteristic $\neq2,3$ the image of $K^{\mathrm{Q}}_4\to K^{\mathrm{M}}_4$ is $6K^{\mathrm{M}}_4$ (Suslin''s conjecture in degree 4). Corollary 4.9: $0\to\KM_4/6\to\pi_3(B\operatorname{SL}_3)\to\mathbf{K}^{\mathrm{Q}}_3\to0$.'
+    read: Read as arXiv v3 (22 Dec 2022), pp. 20–23. The published version was not compared.
+  - id: FengYangYin2026
+    type: preprint
+    authors:
+      - Mengzhudong Feng
+      - Wei Yang
+      - Haoran Yin
+    title: The image of the Suslin–Hurewicz homomorphism
+    year: 2026
+    url: https://github.com/timfeng-research/suslin-hurewicz
+    contains: 'Suslin''s conjecture in every degree: over every infinite field the image of $K^{\mathrm{Q}}_n\to K^{\mathrm{M}}_n$ is $(n-1)!\,K^{\mathrm{M}}_n$; over an infinite perfect field $\mathbf{S}_n=\KM_n/(n-1)!$; the first unstable homotopy sheaves of $B\operatorname{SL}_n$.'
+    read: Version 2 (4 Dec 2026), the LaTeX source, §2, Corollaries 6.1 and 6.3 and the proof of the main theorem read once; no gap found. Not on arXiv when read.
+    proofs_unchecked: true
   - id: Morel2012
     type: book
     authors: [Fabien Morel]
@@ -10991,6 +11022,57 @@ sequences:
         Read on the page images.
     added: '2026-12-17'
 families:
+  - id: msl_first_unstable_odd_suslin
+    atlas: motivic_sl
+    title: $\pi_{n-1}(\operatorname{SL}_n)$, $n$ odd, by Suslin’s conjecture
+    params:
+      - n
+      - b
+    where: n >= 3 and n < 1000 and n % 2 == 1 and b >= 0 and b <= n - 2
+    target:
+      n: n
+    source:
+      a: n - 1 + b
+      b: b
+    base:
+      id: perfect_field
+      requires:
+        - infinite
+        - char_ne_2
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value:
+      latex: \KM_{@{n+1-b}}/@{factorial(n)}\mathbin{.}\mathbf{K}^{\mathrm{Q}}_{@{n-b}}
+      plain: K^M_@{n+1-b}/@{factorial(n)} . K^Q_@{n-b}
+      extension:
+        sub: \KM_{@{n+1-b}}/@{factorial(n)}
+        quotient: \mathbf{K}^{\mathrm{Q}}_{@{n-b}}
+        split: unknown
+    statement: Over an infinite perfect field of characteristic $\neq2$ the sheaf $\mathbf{S}_{n+1}$ is $\KM_{n+1}/n!$, so for $n$ odd there is a short exact sequence $0\to\KM_{n+1-b}/n!\to\pi_{n-1+b,b}(\operatorname{SL}_n)\to\mathbf{K}^{\mathrm{Q}}_{n-b}\to0$. For $n=3$ (characteristic $\neq3$) this is Röndigs’s theorem; in general it is a preprint of Feng, Yang and Yin.
+    techniques:
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: FengYangYin2026
+        locator: Corollary 6.1
+        note: S_n = K^M_n/(n−1)!
+      - ref: AsokFasel2014Spheres
+        locator: Theorem 3.14 (v3, p. 20)
+        note: the exact sequence with S_(n+1)
+      - ref: FengYangYin2026
+        locator: Corollary 6.3
+        note: this sequence, for BSL_(2m+1)
+      - ref: Rondigs2022ProjectivePlane
+        locator: Corollary 4.9 (v3, p. 23)
+        note: n = 3, characteristic prime to 6
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: Read in the versions named. The contracted form is contraction applied to the sequence.
+    added: '2026-12-26'
   - id: etale_s1_aspherical
     atlas: etale
     title: The $\ell$-completed circle is $K(\mathbb{Z}_\ell,1)$
@@ -18113,13 +18195,14 @@ families:
     conclusion: atlas
     value: {latex: '\mathbf{D}_{@{m}}\mathbin{.}\GWsh^{0}_{@{m-1}}', plain: 'D_@{m} . GW^0_@{m-1}', extension: {sub: '\mathbf{D}_{@{m}}', quotient: '\GWsh^{0}_{@{m-1}}', split: unknown}}
     statement: >-
-      There is an exact sequence $\GWsh^0_m\to\pi_{m-1}(V_{2,2m+1})\to\pi_{m-2}^{\mathbb{A}^1}(\operatorname{Spin}_{2m-1})\to\GWsh^0_{m-1}\to0$ over a field of characteristic $\neq2$, where the first sheaf of the Stiefel variety $V_{2,2m+1}=\operatorname{SO}(2m+1)/\operatorname{SO}(2m-1)$ is $\mathbf{I}^m$ for $m$ odd and $\KMW_m/2$ for $m$ even. We write $\mathbf{D}_m$ for the cokernel of the first map. The source suspects that this map is $0$, as in topology, and does not prove it. For $m=4$, that is $\operatorname{Spin}_7$, it is onto and $\pi_2$ is $\mathbf{K}^{\mathrm{ind}}_3$ (`mspin_pi2`).
+      There is an exact sequence $\GWsh^0_m\to\mathbf{V}_m\to\pi_{m-2}^{\mathbb{A}^1}(\operatorname{Spin}_{2m-1})\to\GWsh^0_{m-1}\to0$ over a perfect field of characteristic $\neq2$, with $\mathbf{V}_m=\mathbf{I}^m$ for $m$ odd and $\mathbf{V}_m=\KM_m/2$ for $m$ even. We write $\mathbf{D}_m$ for the cokernel of the first map. The source has $\KMW_m/2$ for $m$ even; this is corrected in `wendt_2018_proposition_a_3_even`. It suspects that the first map is $0$, as in topology, and does not prove it. For $m=4$, that is $\operatorname{Spin}_7$, it is onto and $\pi_2$ is $\mathbf{K}^{\mathrm{ind}}_3$ (`mspin_pi2`).
     techniques:
       - {id: hermitian_k_theory, role: primary}
       - {id: contractions, role: contributory}
     citations:
       - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 and its proof (v1, pp. 25–26)', note: 'π_(m−2)(SO(2m−1)) between GW^0_(m−1) and the first sheaf of the Stiefel variety'}
-      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1): K^MW_m/2 for m even, I^m for m odd'}
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1), a quotient of K^MW_m by 2 or by h; for m odd it is I^m'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 3.5 (v3, p. 14)', note: 'K^MW_(m+1) → π_(m−1)(SL_m) → K^MW_m is η for m even and 0 for m odd'}
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
       - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
     verification:
@@ -18127,7 +18210,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-25'
       note: >-
-        Read on the page images of arXiv 1810.04228v1, pp. 25–26, and in the text layer, pp. 15–16. The source states it for the split $\operatorname{SO}(2m-1)$; our steps: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is an isomorphism on $\pi_i$ for $i\geq2$, and contraction is exact.
+        Read on the page images of arXiv 1810.04228v1, pp. 25–26, and in the text layer, pp. 15–16. The source states it for the split $\operatorname{SO}(2m-1)$; our steps: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is an isomorphism on $\pi_i$ for $i\geq2$, and contraction is exact. For $m$ even the source is corrected (2026-12-26): the map from the next Stiefel variety is multiplication by $\eta$, not $0$; the argument is ours, with Lemma 3.5 of Asok–Fasel (1204.4538v3, p. 14).
     added: '2026-12-25'
   - id: mspin_first_unstable_contracted
     atlas: motivic_spin
@@ -18144,13 +18227,14 @@ families:
     conclusion: atlas
     value: {latex: '(\mathbf{D}_{@{m}})_{-@{b}}\mathbin{.}\GWsh^{@{-b}}_{@{m-1-b}}', plain: 'D_@{m}^(-@{b}) . GW^@{-b}_@{m-1-b}', extension: {sub: '(\mathbf{D}_{@{m}})_{-@{b}}', quotient: '\GWsh^{@{-b}}_{@{m-1-b}}', split: unknown}}
     statement: >-
-      For $1\leq b\leq m-1$ there is a short exact sequence $0\to(\mathbf{D}_m)_{-b}\to\pi_{m-2+b,b}(\operatorname{Spin}_{2m-1})\to\GWsh^{-b}_{m-1-b}\to0$, and $(\mathbf{D}_m)_{-b}$ is the cokernel of a map from $\GWsh^{-b}_{m-b}$ to $\mathbf{I}^{m-b}$ ($m$ odd) or $\KMW_{m-b}/2$ ($m$ even).
+      For $1\leq b\leq m-1$ there is a short exact sequence $0\to(\mathbf{D}_m)_{-b}\to\pi_{m-2+b,b}(\operatorname{Spin}_{2m-1})\to\GWsh^{-b}_{m-1-b}\to0$, and $(\mathbf{D}_m)_{-b}$ is the cokernel of a map from $\GWsh^{-b}_{m-b}$ to $\mathbf{I}^{m-b}$ ($m$ odd) or $\KM_{m-b}/2$ ($m$ even).
     techniques:
       - {id: hermitian_k_theory, role: primary}
       - {id: contractions, role: contributory}
     citations:
       - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 and its proof (v1, pp. 25–26)', note: 'π_(m−2)(SO(2m−1)) between GW^0_(m−1) and the first sheaf of the Stiefel variety'}
-      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1): K^MW_m/2 for m even, I^m for m odd'}
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1), a quotient of K^MW_m by 2 or by h; for m odd it is I^m'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 3.5 (v3, p. 14)', note: 'K^MW_(m+1) → π_(m−1)(SL_m) → K^MW_m is η for m even and 0 for m odd'}
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
       - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
     verification:
@@ -18158,7 +18242,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-25'
       note: >-
-        Read on the page images of arXiv 1810.04228v1, pp. 25–26, and in the text layer, pp. 15–16. The source states it for the split $\operatorname{SO}(2m-1)$; our steps: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is an isomorphism on $\pi_i$ for $i\geq2$, and contraction is exact.
+        Read on the page images of arXiv 1810.04228v1, pp. 25–26, and in the text layer, pp. 15–16. The source states it for the split $\operatorname{SO}(2m-1)$; our steps: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is an isomorphism on $\pi_i$ for $i\geq2$, and contraction is exact. For $m$ even the source is corrected (2026-12-26): the map from the next Stiefel variety is multiplication by $\eta$, not $0$; the argument is ours, with Lemma 3.5 of Asok–Fasel (1204.4538v3, p. 14).
     added: '2026-12-25'
   - id: mspin_first_unstable_even
     atlas: motivic_spin
@@ -18244,7 +18328,7 @@ families:
       - {id: contractions, role: contributory}
     citations:
       - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 and its proof (v1, pp. 25–26)', note: 'π_(m−2)(SO(2m−1)) between GW^0_(m−1) and the first sheaf of the Stiefel variety'}
-      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1): K^MW_m/2 for m even, I^m for m odd'}
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1), a quotient of K^MW_m by 2 or by h; for m odd it is I^m'}
       - {ref: AsokFasel2014Duke, locator: '§4.1, after Definition 4.1 (v5, p. 11)', note: 'GW^j_(−i) = W^(i+j) for i > 0'}
       - {ref: Wendt2018WittCancellation, locator: 'Remark A.2 (v1, pp. 24–25)', note: 'GW^i_0 of a field for i modulo 4, and the negative groups as Witt groups'}
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
@@ -18277,7 +18361,7 @@ families:
       - {id: contractions, role: contributory}
     citations:
       - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 and its proof (v1, pp. 25–26)', note: 'π_(m−2)(SO(2m−1)) between GW^0_(m−1) and the first sheaf of the Stiefel variety'}
-      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1): K^MW_m/2 for m even, I^m for m odd'}
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1), a quotient of K^MW_m by 2 or by h; for m odd it is I^m'}
       - {ref: AsokFasel2014Duke, locator: '§4.1, after Definition 4.1 (v5, p. 11)', note: 'GW^j_(−i) = W^(i+j) for i > 0'}
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
       - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
@@ -18309,7 +18393,7 @@ families:
       - {id: contractions, role: contributory}
     citations:
       - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 and its proof (v1, pp. 25–26)', note: 'π_(m−2)(SO(2m−1)) between GW^0_(m−1) and the first sheaf of the Stiefel variety'}
-      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1): K^MW_m/2 for m even, I^m for m odd'}
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1), a quotient of K^MW_m by 2 or by h; for m odd it is I^m'}
       - {ref: AsokFasel2014Duke, locator: '§4.1, after Definition 4.1 (v5, p. 11)', note: 'GW^j_(−i) = W^(i+j) for i > 0'}
       - {ref: Wendt2018WittCancellation, locator: 'Remark A.2 (v1, pp. 24–25)', note: 'GW^i_0 of a field for i modulo 4, and the negative groups as Witt groups'}
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
@@ -18323,9 +18407,9 @@ families:
     added: '2026-12-25'
   - id: mspin_first_unstable_witt_mod_2
     atlas: motivic_spin
-    title: '$\pi_{m-2}(\operatorname{Spin}_{2m-1})$, $m\equiv2\pmod4$, in high weight'
+    title: '$\pi_{m-2}(\operatorname{Spin}_{2m-1})$, $m$ even, in high weight'
     params: [m, b]
-    where: m >= 6 and m < 1000 and m % 4 == 2 and b >= m + 1
+    where: m >= 6 and m < 1000 and m % 2 == 0 and b >= m + 1
     target: {n: 2*m - 1}
     source: {a: m - 2 + b, b: b}
     base: {id: perfect_field, requires: [char_ne_2]}
@@ -18334,16 +18418,17 @@ families:
     regime: unstable
     status: proved
     conclusion: atlas
-    value: {latex: '\W/2', plain: 'W/2'}
+    value: {latex: '0', plain: '0'}
     statement: >-
-      For $m\equiv2\pmod4$ and $b\geq m+1$ the outer sheaves $\W^{-m}=\W^2$ and $\W^{1-m}=\W^3$ are $0$, so the $b$-fold contraction of $\pi_{m-2}(\operatorname{Spin}_{2m-1})$ is $(\KMW_m/2)_{-b}=\W/2$.
+      For $m$ even and $b\geq m+1$ both ends of the contracted sequence vanish: $(\KM_m/2)_{-b}=0$ and $\GWsh^{-b}_{m-1-b}=\W^{1-m}=0$, since $1-m$ is odd. Until 2026-12-26 the value here was $\W/2$, from the source's $\KMW_m/2$ (`wendt_2018_proposition_a_3_even`).
     techniques:
       - {id: hermitian_k_theory, role: primary}
       - {id: contractions, role: contributory}
     citations:
       - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 and its proof (v1, pp. 25–26)', note: 'π_(m−2)(SO(2m−1)) between GW^0_(m−1) and the first sheaf of the Stiefel variety'}
-      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1): K^MW_m/2 for m even, I^m for m odd'}
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1), a quotient of K^MW_m by 2 or by h; for m odd it is I^m'}
       - {ref: AsokFasel2014Duke, locator: '§4.1, after Definition 4.1 (v5, p. 11)', note: 'GW^j_(−i) = W^(i+j) for i > 0'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 3.5 (v3, p. 14)', note: 'K^MW_(m+1) → π_(m−1)(SL_m) → K^MW_m is η for m even and 0 for m odd'}
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
       - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
     verification:
@@ -18351,13 +18436,13 @@ families:
       by: claude-opus-5-6
       date: '2026-12-25'
       note: >-
-        Read on the page images of arXiv 1810.04228v1, pp. 25–26, and in the text layer, pp. 15–16. The source states it for the split $\operatorname{SO}(2m-1)$; our steps: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is an isomorphism on $\pi_i$ for $i\geq2$, and contraction is exact.
+        Read on the page images of arXiv 1810.04228v1, pp. 25–26, and in the text layer, pp. 15–16. The source states it for the split $\operatorname{SO}(2m-1)$; our steps: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is an isomorphism on $\pi_i$ for $i\geq2$, and contraction is exact. For $m$ even the source is corrected (2026-12-26): the map from the next Stiefel variety is multiplication by $\eta$, not $0$; the argument is ours, with Lemma 3.5 of Asok–Fasel (1204.4538v3, p. 14).
     added: '2026-12-25'
   - id: mspin_first_unstable_weight_m_2_mod_4
     atlas: motivic_spin
-    title: '$\pi_{m-2}(\operatorname{Spin}_{2m-1})$, $m\equiv2\pmod4$, weight $m$'
+    title: '$\pi_{m-2}(\operatorname{Spin}_{2m-1})$, $m$ even, weight $m$'
     params: [m]
-    where: m >= 6 and m < 1000 and m % 4 == 2
+    where: m >= 6 and m < 1000 and m % 2 == 0
     target: {n: 2*m - 1}
     source: {a: 2*m - 2, b: m}
     base: {id: perfect_field, requires: [char_ne_2]}
@@ -18366,25 +18451,30 @@ families:
     regime: unstable
     status: proved
     conclusion: atlas
-    value: {latex: '(\mathbf{D}_{@{m}})_{-@{m}}', plain: 'D_@{m}^(-@{m})'}
+    value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
     statement: >-
-      For $m\equiv2\pmod4$ the $m$-fold contraction is $(\mathbf{D}_m)_{-m}=\operatorname{coker}(\mathbb{Z}\to\GW/2)$, with $\mathbb{Z}=\GWsh^{-m}_0$; the quotient $\W^{1-m}=\W^3$ is $0$. Over algebraically closed fields the map is $0$ by topological realization, says the source.
+      For $m$ even the $m$-fold contraction is $(\mathbf{D}_m)_{-m}$, the cokernel of a map $\GWsh^{-m}_0\to(\KM_m/2)_{-m}=\mathbb{Z}/2$; the quotient $\W^{1-m}$ is $0$. For $m\geq6$ the map is $0$: a class that it sends to $1$ would give a map $Q_{2m-1}\times Q_{2m-1}\to Q_{2m-1}$ of odd rank in the first variable and degree $1$ in the second, which the Adams operations on $K_0$ exclude unless $m\in\{1,2,4\}$.
+    sketch: >-
+      Let $x\in\pi_{m-1}(\operatorname{SO}(2m+1))_{-m}(F)$. As $\pi_{m-1}(Q_{2m})=0$, it lifts to $y$ in $\pi_{m-1}(\operatorname{SO}(2m))_{-m}(F)$, and the map sends $x$ to the rank modulo $2$ of the degree $e\in\GW(F)$ of $Q_{2m-1}\to\operatorname{SO}(2m)\to Q_{2m-1}$. The action $(s,v)\mapsto y(s)v$ has degrees $(e,1)$; let $C$ be the cone of its Hopf construction $S^{4m-1,2m}\to S^{2m,m}$.
+      Then $\widetilde K_0(C)=\mathbb{Z}\alpha\oplus\mathbb{Z}\beta$ with $\alpha^2=\pm\operatorname{rk}(e)\beta$: $C$ is the union of the two halves $C_\pm$, on which $\alpha$ vanishes, so $\alpha^2$ is the product of lifts of $\alpha$ to $\widetilde K_0(C/C_+)$ and $\widetilde K_0(C/C_-)$, and these restrict to $\operatorname{rk}(e)$ and $1$ times generators on the cells whose product is the top cell. Moreover $\psi^k\alpha=k^m\alpha+\mu_k\beta$ and $\psi^k\beta=k^{2m}\beta$ (Adams operations: Riou, arXiv 0907.2710, Theorems 1.1.2 and 2.3.1). If $\operatorname{rk}(e)$ is odd, so is $\mu_2$, as $\psi^2\alpha\equiv\alpha^2$ modulo $2$. From $\psi^2\psi^3=\psi^3\psi^2$: $2^m(2^m-1)\mu_3=3^m(3^m-1)\mu_2$, so $2^m$ divides $3^m-1$, and $m\in\{1,2,4\}$. This is the argument of Adams and Atiyah.
     techniques:
       - {id: hermitian_k_theory, role: primary}
       - {id: contractions, role: contributory}
     citations:
       - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 and its proof (v1, pp. 25–26)', note: 'π_(m−2)(SO(2m−1)) between GW^0_(m−1) and the first sheaf of the Stiefel variety'}
-      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1): K^MW_m/2 for m even, I^m for m odd'}
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'the first sheaf of V_(2,2m+1), a quotient of K^MW_m by 2 or by h; for m odd it is I^m'}
       - {ref: AsokFasel2014Duke, locator: '§4.1, after Definition 4.1 (v5, p. 11)', note: 'GW^j_(−i) = W^(i+j) for i > 0'}
       - {ref: Wendt2018WittCancellation, locator: 'Remark A.2 (v1, pp. 24–25)', note: 'GW^i_0 of a field for i modulo 4, and the negative groups as Witt groups'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 3.5 (v3, p. 14)', note: 'K^MW_(m+1) → π_(m−1)(SL_m) → K^MW_m is η for m even and 0 for m odd'}
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: Riou2010, locator: 'Theorems 1.1.2 and 2.3.1 (arXiv v2)', note: 'the λ-structure on ℤ × Gr in the homotopy category, which gives the Adams operations on [X, ℤ × Gr] for every space X'}
       - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-25'
       note: >-
-        Read on the page images of arXiv 1810.04228v1, pp. 25–26, and in the text layer, pp. 15–16. The source states it for the split $\operatorname{SO}(2m-1)$; our steps: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is an isomorphism on $\pi_i$ for $i\geq2$, and contraction is exact.
+        Read on the page images of arXiv 1810.04228v1, pp. 25–26, and in the text layer, pp. 15–16. The source states it for the split $\operatorname{SO}(2m-1)$; our steps: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is an isomorphism on $\pi_i$ for $i\geq2$, and contraction is exact. For $m$ even the source is corrected (2026-12-26): the map from the next Stiefel variety is multiplication by $\eta$, not $0$; the argument is ours, with Lemma 3.5 of Asok–Fasel (1204.4538v3, p. 14). That the map is $0$ is our own argument, in the sketch; no source was found. A second session went through every step on 2026-12-26.
     added: '2026-12-25'
   - id: c2su_pi1
     atlas: c2_su
@@ -38767,6 +38857,51 @@ entries:
         Read in the arXiv version named, in the text layer. The source allows every infinite field of characteristic $\neq2$; the base is perfect.
     lean: {status: none}
     added: '2026-12-24'
+  - id: mexc_g2_pi2_rondigs
+    atlas: motivic_exceptional
+    title: $\pi_2(G_2)$ with $\mathbf{S}_4=\KM_4/6$
+    target:
+      n: 2
+    source:
+      a: 2
+      b: 0
+    base:
+      id: perfect_field
+      requires:
+        - infinite
+        - char_ne_2
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value:
+      latex: \KM_4/3\mathbin{.}\mathbf{K}^{\mathrm{ind}}_3
+      plain: K^M_4/3 . K^ind_3
+      extension:
+        sub: \KM_4/3
+        quotient: \mathbf{K}^{\mathrm{ind}}_3
+        split: unknown
+    statement: Since $\mathbf{S}_4=\KM_4/6$, the sequence of Asok–Hoyois–Wendt reads $0\to\KM_4/3\to\pi_2^{\mathbb{A}^1}(G_2)\to\mathbf{K}^{\mathrm{ind}}_3\to0$.
+    techniques: []
+    citations:
+      - ref: AsokHoyoisWendt2019Octonions
+        locator: Theorem 3.4.6 (v1, p. 28)
+        note: with S_4/3
+      - ref: FengYangYin2026
+        locator: Corollary 6.1
+        note: S_4 = K^M_4/6 over every infinite perfect field
+      - ref: Rondigs2022ProjectivePlane
+        locator: Theorem 4.8 (v3, pp. 21–23)
+        note: the same in characteristic ≠ 2, 3
+    supersedes: mexc_g2_pi2
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: Read in the versions named; the two results are put together here.
+    lean:
+      status: none
+    added: '2026-12-26'
   - id: mexc_g2_pi2_weight_1
     atlas: motivic_exceptional
     title: '$\pi_{3,1}(G_2)$'
@@ -41813,6 +41948,34 @@ problems:
         only. The two questions were the last step of `kervaire_invariant_problem` until 2026-12-23.
     added: '2026-12-23'
 errata:
+  - id: rondigs_2022_theorem_4_8_kernel
+    kind: unclear
+    title: 'Röndigs, proof of Theorem 4.8: the kernel of multiplication by $2$ into $\KM_4/12$'
+    statement: The proof says that the kernel of $\KMW_\star\to\KM_\star/12$ given by $\pm2$ "is generated by $\eta$ and $6$". Modulo $\eta$ this map is $x\mapsto\pm2x$ on Milnor K-theory, and its kernel is $6\KM_4+{}_2\KM_4$, with ${}_2\KM_4$ the 2-torsion. Over $\mathbb{R}$ the element $\{-1\}^4$ is killed by $2$ and is not in $6K^{\mathrm{M}}_4(\mathbb{R})$. So the text gives that the image of $K^{\mathrm{Q}}_4$ lies in $6K^{\mathrm{M}}_4+{}_2K^{\mathrm{M}}_4$. At the prime $3$, and at $2$ if $-1$ is a square, this is the theorem (there ${}_2K^{\mathrm{M}}_4=\{-1\}K^{\mathrm{M}}_3\subset2K^{\mathrm{M}}_4$); in the other cases we did not see the last step.
+    sources:
+      - ref: Rondigs2022ProjectivePlane
+        locator: proof of Theorem 4.8, last lines (v3, p. 23)
+        says: the kernel is generated by $\eta$ and $6$ as a module
+      - ref: FengYangYin2026
+        locator: §7
+        says: over $\mathbb{R}$ the kernel is $6M+M[2]$, so an additional step is needed; their Theorem gives degree 4 independently
+    about:
+      - atlas: motivic_sl
+        target:
+          n: 3
+        source:
+          a: 2
+          b: 0
+    resolution:
+      state: open
+      text: 'The statement of the theorem is not in doubt here: Feng, Yang and Yin prove it by another argument (a preprint). What is unclear is only whether the written proof covers the prime 2 over fields without a square root of −1.'
+    atlas_choice: The atlas takes $\mathbf{S}_4=\KM_4/6$ and cites both papers.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'Röndigs read in arXiv v3, pp. 21–23; §7 of the preprint read in its LaTeX source. The example was recomputed: K^M_4(ℝ)/2 = ℤ/2 on {−1}⁴.'
+    added: '2026-12-26'
   - id: minami_2024_thm_2_stem_15
     kind: misprint
     title: 'Minami 2024, Theorem 2 (v): the cyclic summand of $\pi^s_{15}$ is $\mathbb{Z}/480$, not $\mathbb{Z}/240$'
@@ -42062,7 +42225,7 @@ errata:
     resolution:
       state: resolved
       text: >-
-        The remark holds for $n\geq6$ at most. For $n=4$ the fourfold contraction of $\pi_2(\operatorname{SO}(7))$ is $0$, so the map onto $(\KMW_4/2)_{-4}=\mathbb{Z}/2$ is onto. Proposition A.3 is not touched.
+        The remark holds for $n\geq6$ at most. For $n=4$ the fourfold contraction of $\pi_2(\operatorname{SO}(7))$ is $0$, so the map to $(\KM_4/2)_{-4}=\mathbb{Z}/2$ is onto. For even $n\geq6$ the map is $0$ after $n$-fold contraction over every perfect field of characteristic $\neq2$ (`mspin_first_unstable_weight_m_2_mod_4`). The second sheaf of Proposition A.3 for even $n$ is corrected in `wendt_2018_proposition_a_3_even`.
       by:
         - {ref: AsokHoyoisWendt2019Octonions, locator: 'Corollary 3.4.3 (v1, p. 27); Lemma 3.2.1 (v1, p. 20)'}
         - {ref: Kervaire1960, locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'}
@@ -42076,6 +42239,41 @@ errata:
         Remarks A.4 and A.5 read on the page images of arXiv 1810.04228v1, pp. 26 and 27. The other two sources as entered for `mspin_pi2`, `mspin_pi2_vanishing` and `kervaire_1960_so`; the comparison
         is the atlas's.
     added: '2026-12-25'
+  - id: wendt_2018_proposition_a_3_even
+    kind: error
+    title: 'Wendt 2018, Proposition A.3: for even $n$ the second sheaf is $\KM_n/2$, not $\KMW_n/2$'
+    statement: >-
+      Proposition A.3 gives, for a field of characteristic $\neq2$, an exact sequence $\GWsh^0_n\to\pi_{n-1}(V_{2,2n+1})\to\pi_{n-2}(\operatorname{SO}(2n-1))\to\GWsh^0_{n-1}\to0$, and its proof writes $\KMW_n/2$ for the second sheaf when $n$ is even.
+      The stable sheaf $\GWsh^0_n$ maps only to the quotient of this sheaf by the image of $a\colon\pi_n(V_{2,2n+3})\to\pi_{n-1}(V_{2,2n+1})$. The proof says that $a$ is $0$. For odd $n$ it is; for even $n$ it is multiplication by $\eta$.
+      So the sequence for even $n$ is $\GWsh^0_n\to\KM_n/2\to\pi_{n-2}(\operatorname{SO}(2n-1))\to\GWsh^0_{n-1}\to0$.
+    correction:
+      ref: Wendt2018WittCancellation
+      place: 'Proposition A.3, case $n$ even, and the end of its proof (v1, pp. 25–26)'
+      printed: '$\GWsh^0_n\to\KMW_n/2\to\pi_{n-2}(\operatorname{SO}(2n-1))$'
+      correct: '$\GWsh^0_n\to\KM_n/2\to\pi_{n-2}(\operatorname{SO}(2n-1))$'
+    sources:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 and its proof (v1, pp. 25–26)', says: 'for even $n$ the map between the two Stiefel varieties "is zero"'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 3.5 (v3, p. 14)', says: '$q_{n-1}\circ\delta_n=\eta$ for $n$ even, $0$ for $n$ odd'}
+      - {ref: Kervaire1960, locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)', says: '$\pi_{11}(\operatorname{SO}(11))=\mathbb{Z}$, $\pi_{12}(\operatorname{SO}(13))=\mathbb{Z}/2$ (`kervaire_1960_so`)'}
+    about:
+      - {atlas: motivic_spin, target: {n: 11}, source: {a: 11, b: 7}}
+    resolution:
+      state: resolved
+      text: >-
+        The sheaf $\pi_n(V_{2,2n+3})$ is generated by the sphere $Q_{2n+1}=\operatorname{SL}_{n+1}/\operatorname{SL}_n$, and the bundle over it is the one that defines $\operatorname{SL}_{n+1}\to Q_{2n+1}$; the proof uses the tangent bundle of $Q_{2n}$ instead. On this sphere $a$ is the composite $\KMW_{n+1}\to\pi_{n-1}(\operatorname{SL}_n)\to\KMW_n$ of Asok and Fasel, which is $\eta$ for even $n$.
+        Complex points confirm that $a\neq0$ for $n=6$: $\pi_{11}(\operatorname{SO}(11))=\mathbb{Z}$ has no torsion and $\pi_{12}(\operatorname{SO}(15))=0$, so $\pi_{13}(V_{2,15})\to\pi_{12}(\operatorname{SO}(13))\to\pi_{12}(V_{2,13})=\mathbb{Z}/2$ is onto.
+      by:
+        - {ref: AsokFasel2014Spheres, locator: 'Lemma 3.5 (v3, p. 14)'}
+        - {ref: Kervaire1960, locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'}
+      basis: atlas
+    atlas_choice: 'The families `mspin_first_unstable` and those after it use $\KM_m/2$ for even $m$. The case of odd $n$ is not touched.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read: Proposition A.3 with its proof, §2.3, §3, Propositions 2.9 and 4.1 in the text of arXiv 1810.04228v1, the only version on arXiv on 2026-12-26; Lemma 3.5 of arXiv 1204.4538v3 with its proof. The correction is ours; no erratum and no published version was found.
+    added: '2026-12-26'
   - id: mimura_toda_1970_thm_4_2_spin_step
     kind: gap
     title: 'Mimura–Toda 1970, proof of Theorem 4.2: $\pi_{4p-2}(\operatorname{Spin}(n))$ is not always stable, so one step fails'

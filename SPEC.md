@@ -1966,6 +1966,7 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 - **The stable range is ours in one step.** The source states it for $\operatorname{SO}(n)$; the covering carries it over from degree $2$ on, and the contractions are applied to it (§13.43).
 - **The first unstable sheaf.** For odd $n=2m-1\geq9$, after Wendt: an extension of $\GWsh^0_{m-1}$ by a cokernel $\mathbf{D}_m$ whose defining map the source does not compute. For even $n=2m\geq10$, by our own argument: an extension of $\GWsh^0_m$ by a quotient $\mathbf{D}'_m$ of
   $\KMW_m\oplus\KMW_{m+1}$, the first sheaf of $\operatorname{Spin}_{2m+2}/\operatorname{Spin}_{2m}$. $\mathbf{D}$ and $\mathbf{D}'$ are our names.
+  For $m$ even $\mathbf{D}_m$ is a quotient of $\KM_m/2$, not of $\KMW_m/2$ as the source prints (`wendt_2018_proposition_a_3_even`); for even $m\geq6$ the group is $\mathbb{Z}/2$ in weight $m$ and $0$ above.
 - **Maps.** `complex_betti` to `classical_so` (through the covering), `evaluation` $\operatorname{Spin}_n\to Q_{n-1}$ for $n\geq4$, `stabilization`, `inclusion` of $G_2$ in $\operatorname{Spin}_7$, `c2_betti`.
 - **Lean**: `MotSpin`, the even units $u$ of the Clifford algebra of the split form that preserve the vectors and have $u\bar u=1$, for every ring; that this is the simply connected group scheme is not proved there.
 

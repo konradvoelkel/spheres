@@ -101,4 +101,14 @@ theorem msl_stable (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k �
   sorry
 -- ATLAS-STUB-END: msl_stable
 
+-- ATLAS-STUB-BEGIN: msl_first_unstable_odd_suslin  sha256:19d5e240a594ed23
+/-- Atlas family `msl_first_unstable_odd_suslin`: $`\pi_{n-1}(\operatorname{SL}_n)`, $`n` odd, by Suslin’s conjecture.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Value: `K^M_@{n+1-b}/@{factorial(n)} . K^Q_@{n-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_first_unstable_odd_suslin/). -/
+theorem msl_first_unstable_odd_suslin (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (n b : ℤ) (h : n ≥ 3 ∧ n < 1000 ∧ n % 2 = 1 ∧ b ≥ 0 ∧ b ≤ n - 2) (h1 : 0 ≤ n) (h2 : 0 ≤ (n - 1) + b) (h3 : 0 ≤ b) :
+    AbSheaf.IsExtension (AbSheaf.modN (KMSm k ((n + 1) - b)) (factorialZ n)) (UnstablePi k (MotSL k n.toNat) (Int.toNat ((n - 1) + b)) b.toNat) (KQSheaf k (n - b)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_first_unstable_odd_suslin
+
 end AtlasOfSpheres.MotivicSL
