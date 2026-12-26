@@ -568,3 +568,11 @@ checked again by a second reader:
 - Technique `bo_resolution`: its note quoted the bound $6s>t+12$ of Mahowald's Theorem 1.1(c) of 1981. The addendum (Pacific J. Math. 111, 1984, PDF from Mathematical Sciences Publishers; p. 118 on the
   page image, pp. 117–119 in the text layer) corrects part (c): for $s>1$ classes of Adams filtration 0 or 1, and $E_\infty^{s,t}=0$ for $6s>t+14$ (Theorem 3, p. 119). Theorem 6.3 is proved again there
   (pp. 118–119). The slope $1/5$ and the statement on $v_1$-periodic classes stay. The proof of the vanishing line (pp. 119–123) was not checked.
+
+## Log, 2026-12-26 (Claude: SO(n) in degrees 30 to 36, after Mahowald)
+
+- Table `mahowald_1967_so_metastable`, 99 cells. Read on the page images: Mahowald, *On the metastable homotopy of $O(n)$* (Proc. AMS 19, 1968), p. 639, Theorem 2; *The metastable homotopy of $S^n$* (Memoirs AMS 72, 1967), pp. 5, 6, 7 and 12. The theorem prints
+  $\pi_{q-1}(V_{2n,n})$; the exact sequence gives $\pi_{q+1}$, and so does p. 5 of the memoir, which speaks of $BSO(n)$. In Table 4.1, row 8, column 8, the page has "5²", read as $2^5$; $\pi_{q}(\operatorname{SO}(24))$ in degree 31 rests on it, and the groups of degree up to 29 do not test this place.
+- **Our own steps**, unrefereed: the odd components (sketch of the table), and putting the parts together.
+- **Compared:** `tests/test_mahowald_so_table.py`: the rows 0 to 14 against all groups of $\operatorname{SO}(n)$, $n\geq13$, to degree 29, integral and 2-primary; the validator's exact-sequence checks. Two independent copies of the rows agree.
+- **Not entered:** the rows 15 to 29 and the places with letters (`TODO.md`, the groups acting on spheres).

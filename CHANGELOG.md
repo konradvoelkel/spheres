@@ -5,6 +5,8 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **99 new groups of $\operatorname{SO}(n)$, in degrees 30 to 36** (before: up to degree 29), for $17\leq n\leq37$, after a theorem of Barratt and Mahowald and a table that Mahowald printed in 1967. The odd parts are ours and unrefereed. The same table and rule give every
+  group up to degree 29 that we had from other sources, for $n\geq13$ ([`/so/`](https://spheres.konradvoelkel.com/so/)).
 - **Correction: the bo-resolution.** The note on the vanishing line quoted a bound of 1981 that Mahowald corrected in an addendum of 1984. The box now cites the addendum; what it says about the stable stems does not change.
 - **An atlas of spectra other than the sphere, [`/classical-spectra/`](https://spheres.konradvoelkel.com/classical-spectra/)**: $ko$, $ku$, $tmf$ (at 2, at 3 and integrally, degrees 0 to 191, after Bruner and Rognes) and the $K(1)$-local sphere at 2, 3, 5 and 7, in positive and negative degrees, with
   the unit maps from the stable stems, $ko\to ku$ and $tmf\to ko$. It stands under "Spectra" and is not counted among the atlases of spheres (SPEC §13.40).
