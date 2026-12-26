@@ -13369,7 +13369,7 @@ families:
     value:
       latex: \W/8
       plain: W/8
-    statement: For $b\geq7$ the sheaf $\pi_{4+b,b}(\operatorname{Sp}_4)$ is $\W/8$. In general, for $n=2m$, $m$ even, and $b\geq n+3$ the sheaf $\pi_{n+b,b}(\operatorname{Sp}_n)$ is $\W/2^mm!$. The quotient $\GWsh^{2-b}_{n+1-b}=\W^{1-n}$ is $0$, and the boundary map $\KSp_{n+2}\to\KMW_{n+2}$ is multiplication by an element with class $\pm2^mm!$ in $\W$.
+    statement: For $b\geq7$ the sheaf $\pi_{4+b,b}(\operatorname{Sp}_4)$ is $\W/8$. In general, for $n=2m$, $m$ even, and $b\geq n+3$ the sheaf $\pi_{n+b,b}(\operatorname{Sp}_n)$ is $\W/2^mm!$. The quotient $\GWsh^{2-b}_{n+1-b}=\W^{1-n}$ is $0$, and the boundary map $\mathbf{K}^{\mathrm{Sp}}_{n+2}\to\KMW_{n+2}$ is multiplication by an element with class $\pm2^mm!$ in $\W$.
     techniques:
       - id: symplectic_fiber_sequences
         role: primary
