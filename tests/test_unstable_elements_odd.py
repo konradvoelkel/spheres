@@ -114,7 +114,7 @@ def at(p: int, plain: str) -> list[int]:
 
 @pytest.mark.parametrize(
     ("p", "cells"),
-    [(3, 1450), (5, 300), (7, 300), (11, 300), (13, 300), (17, 300), (19, 300)],
+    [(3, 1452), (5, 300), (7, 300), (11, 300), (13, 300), (17, 300), (19, 300)],
 )
 def test_orders_are_the_values(
     data: dict[str, Any],
