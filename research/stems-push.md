@@ -152,7 +152,10 @@ derivation by a hidden τ-extension. Long differentials into the image of J in 1
   $\beta_1\beta_{9/3,2}=-\beta_4\beta_{6/3}$ had to be computed: $E_2(140,4)$ has rank 2 (noted by the mother session), and the argument by
   filtration alone does not show the product is nonzero. So Davies' Theorem C (1.3) at $t=s=w=0$ **fails at stem 129, by our own computation**; the
   same reversed sentence stands in Carrick–Davies 2410.02564v3, Prop. 3.34 (p. 29), whose statement is unaffected. Only stems
-  $\equiv130\pmod{144}$ can be affected; stem 273 is open (it needs an `oddnov` run to about $t\le80$). The weakest input is $\pi_{96}=0$ at 3
+  $\equiv130\pmod{144}$ can be affected; stem 273 is open. With `oddnov` to $t\le80$ (27 minutes, 3.4 GB) all six products of (1.3) there are
+  multiples of one class $L$ of $E_2(273,7)$ (rank 4), and $d_5(\beta_{18/3,2})=\pm L+\lambda K$, where $K$ spans the kernel of $\beta_1$; $\lambda=0$ iff
+  $d_5(\alpha_1\beta_{18/3,2})=0$, which is open. Even $\lambda=0$ would only move the products to filtration $\ge11$, where $E_2(273,s)\ne0$. Cor. 4.4 fails in
+  stem 274 too: $\beta_1\beta_{18/3,2}=-\beta_4\beta_{15/3}\ne0$ in $E_2(284,4)$ (computed) goes to $\pm\beta^2\Delta^{11}\ne0$ in TMF/τ by his Prop. 3.10 and 3.11. The weakest input is $\pi_{96}=0$ at 3
   (Ravenel, Table A3.4, read in a transcription).
 - The atlas's table `adams-novikov-3.json` has bounds from a run with products by $\beta_2,\beta_5,\beta_{6/3}$, which the file does not describe.
 

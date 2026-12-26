@@ -12,35 +12,35 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | What | Count |
 |---|---|
 | Atlases | 21: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale, classical_su, classical_so, classical_sp, exceptional, c2_su, c2_spin, c2_sp, c2_exceptional, motivic_sl, motivic_sp, motivic_spin, motivic_exceptional, classical_spectra |
-| Entries | 114 (proved 89, open_unknown 25) |
-| Families | 247 |
-| Tables | 109, with 5548 values |
+| Entries | 127 (proved 102, open_unknown 25) |
+| Families | 290 |
+| Tables | 121, with 5820 values |
 | Rules | 72 |
 | Maps | 70 |
-| Map rules | 114 |
-| References | 314 (4 not yet seen) |
+| Map rules | 119 |
+| References | 327 (4 not yet seen) |
 | Techniques | 33 |
 | Notes | 84 (numerology 33, interpretation 31, beyond 20) |
 | Problems | 23 (proved 9, partly 7, open 6, refuted 1) |
-| Errata | 121 (resolved 115, open 6) |
+| Errata | 123 (resolved 116, open 7) |
 | Efforts | 119 (formalization 97, tool 22; 46 partly unconfirmed) |
 | Formalization targets | 19 |
-| Lean statements | 4738 generated; 338 items without a statement (spectrum 229, symbol 24, localized 22, map 22, c2_group 21, exceptional 8, index 6, bound 2, direct_sum 2, qualifier 2); 637 open values, counted as open |
+| Lean statements | 4770 generated; 379 items without a statement (spectrum 229, localized 42, map 26, symbol 26, exceptional 23, c2_group 21, index 6, bound 2, direct_sum 2, qualifier 2); 637 open values, counted as open |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 
 | Section | `citation_checked` | `unverified` |
 |---|---:|---:|
-| Entries | 113 | 1 |
-| Families | 245 | 2 |
-| Tables | 108 | 1 |
+| Entries | 126 | 1 |
+| Families | 288 | 2 |
+| Tables | 108 | 13 |
 | Rules | 72 | 0 |
-| Map rules | 113 | 1 |
+| Map rules | 118 | 1 |
 | Exact sequences | 8 | 0 |
 | Maps | 70 | 0 |
 | Notes | 80 | 4 |
 | Problems | 23 | 0 |
-| Errata | 121 | 0 |
+| Errata | 123 | 0 |
 <!-- status-numbers:end -->
 
 ## What exists

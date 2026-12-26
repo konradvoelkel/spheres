@@ -90,8 +90,7 @@ export function whyHtml(atlas, source) {
     ns
       .map(
         (n) =>
-          `<li><a href="${noteUrl(n.id)}">${inline(n.title, n.id)}</a>. ` +
-          `${inline(opening(n.text), n.id)}</li>`,
+          `<li><a href="${noteUrl(n.id)}">${inline(n.title, n.id)}</a>. ` + `${inline(opening(n.text), n.id)}</li>`,
       )
       .join("") +
     "</ul>\n"

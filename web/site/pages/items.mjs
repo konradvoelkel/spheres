@@ -21,7 +21,16 @@ import {
   shortRef,
   titleHtml,
 } from "../links.mjs";
-import { afterParen, isOwn, itemBadge, leanBadge, levelBadge, PROP_LABEL, statusBadge, verifBadge } from "../badges.mjs";
+import {
+  afterParen,
+  isOwn,
+  itemBadge,
+  leanBadge,
+  levelBadge,
+  PROP_LABEL,
+  statusBadge,
+  verifBadge,
+} from "../badges.mjs";
 import { citeInline, citeList, locatorHtml, SRC_SKIP, techList, uncheckedNote } from "../sources.mjs";
 import { locMark } from "../console.mjs";
 import { actions } from "../contribute.mjs";
@@ -174,8 +183,9 @@ for (const e of B.entries) {
       ? ""
       : `<dt>Formalization status</dt><dd>${esc(lean.status)}</dd>` +
           "<dt>Missing mathlib notions</dt><dd>" +
-          ((lean.mathlib_targets || []).map((t) => `<a href="/lean/definitions/#t-${t}"><code>${esc(t)}</code></a>`).join(", ") ||
-            "none") +
+          ((lean.mathlib_targets || [])
+            .map((t) => `<a href="/lean/definitions/#t-${t}"><code>${esc(t)}</code></a>`)
+            .join(", ") || "none") +
           "</dd>",
   );
   const own = (e.implications || [])
@@ -269,7 +279,8 @@ for (const f of B.families) {
 /** The Lie group of a cell of SU(n), SO(n), Sp(n) or the exceptional groups, or the spectrum: "SO(10)", "G₂", "tmf". */
 const groupName = (c) => plainLabel(c.group_tex.replace(/^.*?\}\((.*)\)$/, "$1"));
 /** One cell for each Lie group or spectrum of a table, in the order of their numbers (`t`: the index that holds it). */
-const byRow = (cs, t) => [...new Map(cs.map((c) => [c.target[t], c])).values()].sort((x, y) => x.target[t] - y.target[t]);
+const byRow = (cs, t) =>
+  [...new Map(cs.map((c) => [c.target[t], c])).values()].sort((x, y) => x.target[t] - y.target[t]);
 /** "G₂", "G₂ and F₄", "SO(10) to SO(16)". */
 const listed = (xs) => (xs.length > 2 ? `${xs[0]} to ${xs.at(-1)}` : xs.join(" and "));
 
@@ -288,8 +299,8 @@ function tableAnswer(t, matrix) {
     ? ""
     : !isSphereAtlas(t.atlas)
       ? `, for ${listed(byRow(cs, tk[0]).map(groupName))}, in ${span(
-          `degree ${sk[0]}`,
-          cs.map((c) => c.source[sk[0]]),
+          `degree ${sk[0] === "a" ? "i" : sk[0]}`,
+          cs.map((c) => (sk[0] === "a" ? c.source.a - c.source.b : c.source[sk[0]])), // the split groups are indexed by (a, b), i = a − b
         )}`
       : sk.length === 1 && tk.length === 1
         ? `, for ${span(
@@ -423,7 +434,11 @@ for (const t of B.tables) {
           `${cellUrl(t.atlas, c.page, c.target, c.source)}">${tex(c.group_tex, false, t.id)}</a><br><code ` +
           `class="item-id">${esc(cellId(c.target, c.source, atlases[t.atlas]))}</code></td><td>` +
           `${tex(c.latex, false, t.id)}</td><td>` +
-          (t.cells[i].note ? inline(t.cells[i].note, t.id) : t.id === "toda_stable_stems" ? generatorsLine(c.source.k) : "") +
+          (t.cells[i].note
+            ? inline(t.cells[i].note, t.id)
+            : t.id === "toda_stable_stems"
+              ? generatorsLine(c.source.k)
+              : "") +
           (t.cells[i].value.bounds
             ? `${t.cells[i].note ? "<br>" : ""}Known: ${boundsHtml(t.cells[i].value.bounds, t.id)}`
             : "") +

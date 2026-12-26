@@ -255,8 +255,7 @@ export function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
     '<div class="explorer">',
     `${emptyNote(a)}<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its ` +
       "source.</p>",
-    `<div class="gridwrap"><table id="grid" class="grid" data-src="${src}">` +
-      `${staticGrid(a, D, st)}</table></div>`,
+    `<div class="gridwrap"><table id="grid" class="grid" data-src="${src}">` + `${staticGrid(a, D, st)}</table></div>`,
     `${afterGrid}<p id="counter" aria-live="polite"></p>`,
     filters(a, st),
     LEGEND,
