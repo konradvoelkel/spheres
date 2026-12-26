@@ -109,7 +109,7 @@ where the base alone does not give a requirement: with the mark † and the hypo
 | `l_adic` | $\ell$-completed | the étale atlas (§15.2) |
 
 Requirements: `perfect`, `infinite`, `char_ne_2`, `char_ne_3`, `char_0`, `char_pos`, `nonreal`, `finite_cd_level_4`, `cd_le_2`,
-`contains_quad_closed`, `q_1_mod_4`, `q_3_mod_4`, `residue_char_odd`, `hko_eta_2`; their exact meaning is the `label` in the data. A
+`contains_quad_closed`, `contains_alg_closed`, `q_1_mod_4`, `q_3_mod_4`, `residue_char_odd`, `hko_eta_2`; their exact meaning is the `label` in the data. A
 base's optional `characteristic` (0, a prime, or `{at_least: n}`) is used by the coefficients view (§13.15).
 
 Most unstable cells over `Spec_Z` are open or empty. That is an honest answer, and the site shows it.
@@ -1992,8 +1992,8 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 ### 13.60 Our own values for the split groups
 
 - **What they are.** Many values of `motivic_sl`, `motivic_sp`, `motivic_spin` and `motivic_exceptional` beyond the first unstable sheaf, and $\pi_3(S^{3,2})$ in weights 4 to 6, are stated by no source. They have `conclusion: atlas` (§13.43) and a verification note that says what was read and who
-  went through the argument: another session of Claude, no mathematician. The proofs are public: `research/motivic-groups-proofs.md`, `research/motivic-groups-metastable.md` for the third unstable sheaf of $\operatorname{SL}_n$ and $\operatorname{Sp}_{2m}$, and `research/motivic-groups-odd-primes.md` for the values away from small primes.
-- **Constants.** Where a constant class of $K_j(\mathbb{Q})/2$ in an extension or a relation is not determined, the value is stated only for fields that contain a quadratically closed subfield (`contains_quad_closed`).
+  went through the argument: another session of Claude, no mathematician. The proofs are public: `research/motivic-groups-proofs.md`, `research/motivic-groups-metastable.md` and `research/motivic-groups-next-weight.md` for the third unstable sheaf of $\operatorname{SL}_n$ and $\operatorname{Sp}_{2m}$, and `research/motivic-groups-odd-primes.md` for the values away from small primes.
+- **Constants.** Where a constant class of $K_j(\mathbb{Q})/2$ in an extension or a relation is not determined, the value is stated only for fields that contain a quadratically closed subfield (`contains_quad_closed`), or an algebraically closed one (`contains_alg_closed`) where constants at the prime $3$ or roots of unity matter too.
 - **Level.** `citation_checked` if every cited statement was read at its locator. The tables `*_away_from_*` are `unverified`, because their proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.
 - **Preprints as inputs** are named in the citations: most values in characteristic $0$ rest on Asok–Bachmann–Hopkins, the tables over nonreal fields on Bachmann–Hopkins, the comparison with $\pi_a(\operatorname{SU}(n))$ on Bachmann–Engelmann–Mattis.
 - **Away from small primes.** The tables are the output of `scripts/odd_prime_rule.py`, which reads the layers off the degrees of the group; `tests/test_odd_prime_rule.py` compares them. A cell with an integral value over the same bases has no row in them. The symbols `Hsheaf`, `Hsheaf3`, `Hsheaf5`,

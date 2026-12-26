@@ -83,7 +83,7 @@ The generator of K^Q_0 has rank (n+2)! on cell 2 (Suslin). With T = (n+2)!(24,n)
 
 *The inner extension for n ≡ 1.* Here ν̃η lies in ⟨η,ν,η⟩, which is ν² ≠ 0: so it is topologically (Toda, Lemma 5.12, not opened), complex realization is an isomorphism on π_{6,4} (Röndigs–Spitzweck–Østvær, Remark 5.10), and the indeterminacy is 0. A section of K_1/(24,n+1) would contract to a lift of a generator killed by η; but every lift is an odd multiple of ν̃ plus [c]ν², and times η that is ν², which survives in weight n+5. Under (Q) the extension is I/I³ ⊕ K_1/(3,n+1). For n ≡ 0 the cells 0 and 1 form a wedge and the sum is direct.
 
-Whether the extension by Z/T splits is not decided.
+Whether the extension by Z/T splits is not decided here; it does if k contains an algebraic closure of Q ([`motivic-groups-next-weight.md`](motivic-groups-next-weight.md) §2).
 
 ### 5.3 Sp_{2m}, m ≥ 2, weight 2m+3, under (Q)
 
@@ -107,5 +107,5 @@ Over C: the orders in 5.1 and 5.2 are those of π_{2n+5}(SU(n)) and π_{2n+4}(SU
 
 - The extension in weight 2m+4 for m even, and those in §5.
 - The constants u, v of §5 without (Q).
-- π_{n+1}(SL_n) in weights ≤ n+2; Sp_{2m} in weights ≤ 2m+2.
+- Lower weights: [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md).
 - m = 1, that is π_4(S^{3,2}), and SL_3: there d = 4 and the 2-stem is not stable.

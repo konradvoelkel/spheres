@@ -31,6 +31,9 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | Note | What it holds |
 |---|---|
 | [`lean-plan.md`](lean-plan.md) | the plan: what is proved, what comes next and in which order, what is missing in the libraries |
+| [`conditional-stems.md`](conditional-stems.md) | stable stems from named hypotheses that are not proved in Lean: what this gives, the stems 109 and 110; no stem is proved |
+| [`conditional-stems-plan.md`](conditional-stems-plan.md) | packages for more of it; A to D are built, the rest is proposed |
+| [`conditional-inputs.md`](conditional-inputs.md) | the hypotheses of these theorems as cards, with sources and the result of a reading by a fresh agent; written by a script from `conditional-inputs.yaml` |
 | [`lean-upstream.md`](lean-upstream.md) | files prepared for mathlib and TauCeti, and how TauCeti takes work |
 | [`lean-weaker-statements.md`](lean-weaker-statements.md) | statements that say less than their item; §3 is a proposal |
 | [`lean-k-theory-sheaves.md`](lean-k-theory-sheaves.md) | why the K-theory sheaves are defined as they are |
@@ -46,6 +49,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`motivic-groups.md`](motivic-groups.md) | the split groups as motivic spaces: why these, why no value over $\operatorname{Spec}\mathbb{Z}$; open values |
 | [`homogeneous-spaces-plan.md`](homogeneous-spaces-plan.md) | homogeneous and spherical spaces, from Stiefel varieties to affine Grassmannians: four programmes, with the literature |
 | [`motivic-groups-metastable.md`](motivic-groups-metastable.md) | programme 1: one more sheaf of $\operatorname{Sp}_{2m}$ and $\operatorname{SL}_n$ in high weights |
+| [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md) | programme 1: $\pi_{n+1}(\operatorname{SL}_n)$ in weight $n+2$; for $\operatorname{Sp}_{2m}$ in weight $2m+2$ a draft that lacks a source |
 | [`leads-pipeline.md`](leads-pipeline.md) | from new preprints to pull requests; the first stage runs on the server |
 | [`history-lens.md`](history-lens.md) | the history essay: its point of view and what it leaves out |
 | [`morava-ideas.md`](morava-ideas.md) | ideas for the atlas from the works of Jack Morava; 1 to 4 are built, 5 to 8 undecided |

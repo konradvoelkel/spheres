@@ -642,6 +642,38 @@ No statement of the atlas uses these files: a pilot for proving a computed table
 | `SteenrodResolutionTable.lean` | The table of coproducts in the check is correct and complete |
 | `TruncatedResolution.lean` | A free complex that is exact up to degree `N` already gives `Ext` up to degree `N` |
 
+### `Theory/Conditional/`: stems from named hypotheses
+
+No statement of the atlas uses these files, and none of them proves a stem: an exploration ([`research/conditional-stems.md`](../research/conditional-stems.md)).
+The theorems have hypotheses (printed theorems, rows of tables, steps of ours) that are not proved in Lean.
+
+| File | What it is |
+|---|---|
+| `FilteredGroups.lean` | A finite filtration of an abelian group: its order from the quotients, and when elements of order `p` exclude a hidden extension. The control: `ℤ/9` has the same quotients as `(ℤ/3)²` |
+| `PageOrders.lean` | Orders of groups on the pages of a spectral sequence of abelian groups, indexed by stem and filtration (`card_next`: `|E_{r+1}|·|im d_r| = |ker d_r|`), and convergence to a group |
+| `ThreePrimary.lean` | *Conditional:* the 3-primary parts of the stems 109 and 110 are `(ℤ/3)³` and `(ℤ/3)²`, if the hypotheses `PageInputs`, `ConvergesTo` and `Lifts109` or `Lift110` hold (`threePrimary_stableStem_109`, `threePrimary_stableStem_110`) |
+| `ThreePrimaryModel.lean` | These hypotheses do not contradict each other (`exists_model`), and without `Lift110` they allow `ℤ/9` (`exists_model_zmod_nine`). The model is not the Adams–Novikov spectral sequence |
+| `CofibreImage.lean` | When the image of a class in the cofibre of 2 excludes a hidden 2-extension: if it is not hit there (`not_two_dvd`); that it is not zero in `Ext` is not enough (`exists_two_dvd_of_algebraicImage`), the mistake of the first check of the stem 86 |
+| `ImagesAndLayers.lean` | A lower bound for the order of an image from rows of a table and their reading (`Reading`: a row, and separately that its target is not hit), and groups with two layers: `|G| = p^(n+2k)`, `p²G = 0`, `|pG| = p^k` give `(ℤ/p)^n × (ℤ/p²)^k` |
+| `Rows.lean` | A table of an Adams spectral sequence as a list of rows: filtration, and whether the class is permanent, hit by a `d_r` or supports one (`HasRows`); the orders on all pages and of the limit |
+| `TwoPrimary110.lean` | *Conditional:* the 2-primary part of the stem 110 is `(ℤ/2)⁸ × (ℤ/4)²`, if the 73 rows of Lin, Wang and Xu, two multiplications by 2, ten rows for `S/2` and a detection in tmf hold (`twoPrimary_stableStem_110`) |
+| `Stem110.lean` | *Conditional:* the statement of the atlas entry on the whole stem 110 from the hypotheses at 2 and at 3, finiteness, and that no prime `p ≥ 5` occurs (`stableStem_110`) |
+| `ModelPieces.lean` | Small spectral sequences to build models from: one group, one isomorphism `d_r`, sums |
+| `RowsModel.lean` | Every table of rows has a model (`exists_hasRows`): Lean never notices a wrong row |
+| `TwoPrimary110Model.lean` | The hypotheses of `TwoPrimary110.lean` do not contradict each other (`exists_model_twoPrimary_110`), and without the detection in tmf they allow an element of order 8 (`exists_model_order_eight`) |
+| `CyclicTower.lean` | Groups `(ℤ/p)^r × ℤ/p^(h+1)` from the order, a bound for `|pG|` and one element of high order; towers of multiplications by 2, and which condition on the steps they need |
+| `Reader.lean` | *Conditional:* from the complete rows of a stem to its 2-primary part, once for all stems (`StemTable.nonempty_addEquiv_of_isTower`, `StemTable.nonempty_addEquiv_of_nil`); the order alone if there are several towers |
+| `FiltrationPieces.lean` | Products of filtered groups and `ℤ/2` in one filtration, to build models from |
+| `ReaderModel.lean` | The hypotheses of `Reader.lean` do not contradict each other, for every table that can be arranged in chains (`StemTable.exists_model`) |
+| `Detection.lean` | When a class on the page 2 detects an element of the limit, for TauCeti's converging spectral sequences; a map carries it over, and an element detected by a class that is not hit is not zero (`Detects.map_ne_zero`) |
+| `MapOfStems.lean` | TauCeti's convergence gives `ConvergesTo`. *Conditional:* the rows of jump 0 for `S → S/2` are read by a theorem and not by a hypothesis (`MapRows.reading`), from a map of converging spectral sequences; the rule of the stem 86 for them (`not_two_dvd`) |
+| `MapModel.lean` | These hypotheses do not contradict each other, for every table in chains that begin at the rows for `S → S/2` (`StemTable.exists_map_model`) |
+| `TwoPrimary110Map.lean` | *Conditional:* the stem 110 on this basis (`twoPrimary_stableStem_110_of_map`, `stableStem_110_of_map`), with a model of the hypotheses at 2 |
+| `CompleteStems.lean` | *Conditional, generated* by `scripts/conditional_stems.py`: 70 stems up to 89 with complete rows; the group in 65 of them, the order in 5. The groups are those of the atlas (a test compares) |
+| `Transfer.lean` | Maps of spectral sequences on later pages: injectivity goes to the next page (`injective_succ`), and a differential is carried from the cofibre of τ to the classical sequence (`Carries.diff_ne_zero`). Tables with one open differential (`HasRowsExcept`) |
+| `TwoPrimary109.lean` | *Conditional:* the open `d₅` of the stem 109 is not zero, from facts over `ℂ` (`OverC.diff_ne_zero`); the 2-primary part is `(ℤ/2)⁴ × ℤ/4` and the whole stem the statement of the atlas entry (`twoPrimary_stableStem_109`, `stableStem_109`) |
+| `TwoPrimary109Model.lean` | The hypotheses at 2 do not contradict each other (`exists_model_stem109Two`), and the table alone allows `d₅ = 0` (`exists_hasRowsExcept_diff_eq_zero`) |
+
 ### Prepared for mathlib and TauCeti
 
 `ForMathlib/` and `ForTauCeti/`: general results that import only their target library. The list, with what is known of counterparts there, is

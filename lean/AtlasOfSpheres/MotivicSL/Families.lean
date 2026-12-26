@@ -321,4 +321,14 @@ theorem msl_third_unstable_zero (k : Type*) [Field k] [CharZero k] (n b : ℤ) (
   sorry
 -- ATLAS-STUB-END: msl_third_unstable_zero
 
+-- ATLAS-STUB-BEGIN: msl_third_unstable_w1_7_mod_8  sha256:f21d15177b4d0dd2
+/-- Atlas family `msl_third_unstable_w1_7_mod_8`: $`\pi_{2n+3,n+2}(\operatorname{SL}_n)`, $`n\equiv7\pmod8`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_2/@{gcd24(n+1)} . K^M_1/@{factorial(n+2)*gcd24(n+3)//24}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_third_unstable_w1_7_mod_8/). -/
+theorem msl_third_unstable_w1_7_mod_8 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n ≥ 7 ∧ n < 998 ∧ n % 8 = 7 ∧ n % 3 ≠ 0) (h1 : 0 ≤ n) (h2 : 0 ≤ (2 * n) + 3) (h3 : 0 ≤ n + 2) (h4 : 0 ≤ ((factorialZ (n + 2) : ℤ) * (gcd24 (n + 3) : ℤ)) / 24) :
+    AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) (gcd24 (n + 1))) (UnstablePi k (MotSL k n.toNat) (Int.toNat ((2 * n) + 3)) (Int.toNat (n + 2))) (AbSheaf.modN (KMSm k 1) (Int.toNat (((factorialZ (n + 2) : ℤ) * (gcd24 (n + 3) : ℤ)) / 24))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_third_unstable_w1_7_mod_8
+
 end AtlasOfSpheres.MotivicSL
