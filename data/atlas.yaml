@@ -26799,10 +26799,53 @@ tables:
       - {source: {s: 15, w: 10}, value: {latex: '0', plain: '0'}}
       - {source: {s: 16, w: 10}, value: {latex: '0', plain: '0'}}
       - {source: {s: 17, w: 11}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 21, w: 12}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 21, w: 12}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\sigma^3', latex: '\eta\bar\kappa']}}
       - {source: {s: 21, w: 13}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^4\mu_{17}']}}
-      - {source: {s: 22, w: 13}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 22, w: 13}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\nu\bar\sigma', latex: '\eta^2\bar\kappa']}}
       - {source: {s: 22, w: 14}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^5\mu_{17}']}}
+    localization: {kind: completion, at: 2, note: 'the 2-complete motivic stable homotopy ring over $\mathbb{C}$ (Isaksen, §1.7 (7))'}
+  - id: c_motivic_stems_23_to_30_high_weights
+    atlas: motivic_stable
+    title: Stems 23 to 30 over $\mathbb{C}$, in high weights
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\pi_{s,w}$ of the 2-completed motivic sphere over $\mathbb{C}$ in 19 degrees with $w>\frac12s+1$, where the groups are not those of the classical stem. The Adams differentials and the hidden extensions are in the tables of Isaksen and of Isaksen, Wang and Xu; they do not list the groups. That the tables determine these is our conclusion, and nobody has refereed it. Here $\{h_2g\}$ is the element $x$ with $\tau x=\nu\bar\kappa$, and $\{h_1h_3g\}$ the element $y$ with $\tau y=\kappa^2$ and $\eta^2y=0$.
+    sketch: >-
+      (1) The printed differentials and their multiples by $\tau$, $h_0$, $h_1$, $h_2$ leave the classes that detect the generators named, and no others in these degrees. (2) If $h_0b=0$ on the last page and no extension by $2$ is hidden on $b$, some element detected by $b$ has order $2$: a value $2\beta\neq0$ would be detected by a class to which also a class of higher filtration leads, and subtracting an element of that class raises the filtration of $2\beta$; the groups are finite. (3) The only hidden extensions by $2$ to stem 30 are from $h_0h_2g$ to $h_1c_0d_0$ and from $\tau h_0h_2g$ to $Ph_1d_0$, in stem 23. So in the degree $(23,14)$ the classes $h_2g$, $h_0h_2g$, $h_1c_0d_0$ give $\mathbb{Z}/8$, in $(23,13)$ the classes $\tau h_2g$, $\tau h_0h_2g$, $Ph_1d_0$ give $\mathbb{Z}/8$ and $h_4c_0$, which detects $\sigma\eta_4$, a second summand. In the other degrees $h_0$ is $0$ on the last page, so by (2) the groups are sums of $\mathbb{Z}/2$, one for each class.
+    techniques: [{id: motivic_adams_spectral_sequence, role: primary}]
+    citations:
+      - {ref: IsaksenWangXu2023, locator: '§8, Tables 4, 6 and 7 (v3, pp. 101, 110, 113)', note: 'the Adams differentials d₂, d₃ and d₄ from the stems up to 31'}
+      - {ref: IsaksenWangXu2023, locator: 'Theorems 5.1, 5.7, 5.37 and 5.58 (v3, pp. 35, 36, 43, 47)', note: 'on the generators not listed the differentials are zero; the first d₅ comes from stem 56'}
+      - {ref: IsaksenWangXu2023, locator: '§8, Table 15 (v3, p. 125)', note: 'the hidden extensions by 2; those in stem 23 are the only ones before stem 40'}
+      - {ref: Isaksen2019StableStems, locator: 'Tables 8, 20 and 21 (v2, pp. 99, 115, 116)', role: confirmation, note: 'the same differentials; Δh₂² is called r'}
+      - {ref: Isaksen2019StableStems, locator: 'Proposition 4.1.14 with Table 27 (v2, pp. 52, 121); Lemma 4.2.17 (v2, pp. 57–58)', note: 'the hidden extensions by 2, and that there are no others to stem 59 but for two possible ones, in the stems 51 and 59'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the tables and theorems read on the rendered pages. The groups are ours; they are what the differentials and extensions leave of our table of Ext over $\mathbb{C}$, and their orders fit the exact sequence with the homotopy of the cofibre of $\tau$, which another program computed (tests/test_ext_motivic_c_adams.py)'}
+    added: '2026-12-26'
+    cells:
+      - {source: {s: 23, w: 14}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8', generators: [latex: '\{h_2g\}']}}
+      - {source: {s: 23, w: 13}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2', generators: [latex: '\nu\bar\kappa', latex: '\sigma\eta_4']}}
+      - {source: {s: 24, w: 15}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 24, w: 14}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta\sigma\eta_4']}}
+      - {source: {s: 25, w: 16}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 25, w: 15}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^2\sigma\eta_4']}}
+      - {source: {s: 25, w: 14}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^2\rho_{23}']}}
+      - {source: {s: 26, w: 16}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\nu\{h_2g\}']}}
+      - {source: {s: 26, w: 15}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\nu^2\bar\kappa', latex: '\eta^3\rho_{23}']}}
+      - {source: {s: 27, w: 17}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 27, w: 16}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^4\rho_{23}']}}
+      - {source: {s: 27, w: 15}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^2\mu_{25}']}}
+      - {source: {s: 28, w: 17}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\{h_1h_3g\}', latex: '\eta^5\rho_{23}']}}
+      - {source: {s: 28, w: 16}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\kappa^2', latex: '\eta^3\mu_{25}']}}
+      - {source: {s: 29, w: 18}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\nu^2\{h_2g\}', latex: '\eta^6\rho_{23}']}}
+      - {source: {s: 29, w: 17}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\eta\kappa^2', latex: '\eta^4\mu_{25}']}}
+      - {source: {s: 29, w: 16}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 30, w: 18}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^5\mu_{25}']}}
+      - {source: {s: 30, w: 17}, value: {latex: '0', plain: '0'}}
     localization: {kind: completion, at: 2, note: 'the 2-complete motivic stable homotopy ring over $\mathbb{C}$ (Isaksen, §1.7 (7))'}
   - id: dugger_isaksen_r_motivic_mw_stems_0_3
     atlas: motivic_stable
