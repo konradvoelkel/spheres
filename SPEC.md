@@ -1410,9 +1410,10 @@ The end goal is the whole atlas checked in Lean. The atlas records what exists e
   No complex or real embedding: no realization evaluates there.
 - **Odd residue characteristic** is a requirement of the items, `residue_char_odd`, satisfied by no property. As with `q_1_mod_4` over $\mathbb{F}_q$,
   such an item applies to `p_adic_field` itself and to no other base.
-- **Requirements** `cd_le_2` and `nonreal` are satisfied by `p_adic`. Sources: Ormsby–Østvær name local fields among the low-dimensional
-  fields (arXiv 1310.2970v2, abstract), and low-dimensional fields of characteristic $\neq2$ are nonreal (their Theorem 6.2). `finite_cd_level_4` is not given: that $-1$
-  is a sum of four squares in $F$ is true but not stated in a source read for the atlas.
+- **Requirements** `cd_le_2`, `nonreal` and `finite_cd_level_4` are satisfied by `p_adic`. Sources: Ormsby–Østvær name local fields among the
+  low-dimensional fields, those with $\operatorname{cd}\leq2$ (arXiv 1310.2970v2, abstract), and low-dimensional fields of characteristic $\neq2$ are nonreal (their Theorem 6.2).
+  Every quadratic form of dimension $\geq5$ over $F$ is isotropic (Scharlau, *Quadratic and Hermitian Forms*, Chapter 6, Theorem 4.2, p. 217). The atlas's step: applied to
+  $\langle1,1,1,1,1\rangle$ it gives $-1$ as a sum of four squares.
 - **Values** (Ormsby 2011) depend on the residue field ($\nu_2(q-1)$ and similar), so they enter as bounds or opaque symbols, 2-complete (§13.11; $\operatorname{cd}_2(F[i])$ is
   finite, so the $H\mathbb{F}_2$-nilpotent completion is the 2-completion).
 
@@ -1687,6 +1688,8 @@ homotopy to that of the spheres. They stand under the heading "Groups acting on 
   $\pi_i(\operatorname{SO}(2m+1))\cong\pi_i(\operatorname{Sp}(m))$ and $\pi_i(\operatorname{SO}(2m+2))\cong\pi_i(\operatorname{SO}(2m+1))\oplus\pi_i(S^{2m+1})$. From his splittings of $\operatorname{SU}(n)$ it follows by our own step, which he does not state (one common quotient $\operatorname{SU}(2m+1)/\operatorname{Sp}(m)=\operatorname{SU}(2m+2)/\operatorname{Sp}(m+1)$, and cancellation), that
   $\pi_i(\operatorname{SU}(2m+1))\oplus\pi_i(\operatorname{Sp}(m+1))\cong\pi_i(\operatorname{SU}(2m+2))\oplus\pi_i(\operatorname{Sp}(m))$.
   These are no map rules; `tests/test_harris_splittings.py` compares every cell where all terms are known.
+- **$\operatorname{Sp}(2)$ at odd primes.** At $p\geq5$, $\pi_i(\operatorname{Sp}(2))\cong\pi_i(S^3)\oplus\pi_i(S^7)$ for all $i$ (Mimura–Toda 1964, p. 239). At 3 two exact sequences, with some products with $\beta_1(7)$, determine the orders in degrees 8 to 36: the one of the bundle over $S^7$,
+  and one of our own with the groups of Toda's $Q_2^5$, the fibre of $S^5\to\Omega^2S^7$ (entry `sp2_degrees_30_to_36_integral`, `tests/test_sp2_odd_parts.py`).
 - **Sources**: `data/README.md`.
 - **Lean**: `lean/README.md`, "The groups in Lean".
 
@@ -1903,15 +1906,15 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 - **Basis.** In stem 8 we take $\eta\sigma$ and $\varepsilon$, as each is a product or a class of its own; Toda takes $\bar\nu$ and $\varepsilon$.
 - **Site.** The section "Generators" on the page of a stem (`web/site/elements.mjs`): element, order, Adams class, what it is; the products that land in the stem, those that are zero, and where its generators lead. The notes `two_primary_outside_j_to_stem_20` and
   `two_primary_outside_j_21_to_28` say what the image of J leaves at 2.
-- **Reasons from stem 30 on.** To stem 80 a note `two_primary_outside_j_…` goes through its stems one by one: the group outside the image of J and the family $\mu$, each generator of the table, and what kind of reason it has: a product, a Toda bracket, an image in
+- **Reasons from stem 30 on.** To stem 92, without 85 and 86, a note `two_primary_outside_j_…` goes through its stems one by one: the group outside the image of J and the family $\mu$, each generator of the table, and what kind of reason it has: a product, a Toda bracket, an image in
   $\mathrm{tmf}$, a hidden extension. Where no source gives one, the note says that we know only the Adams spectral sequence. Two notes follow one reason through the stems from 61 to 90, the brackets $\langle x,2,\theta_5\rangle$ and what $\mathrm{tmf}$ sees. `tests/test_two_primary_notes.py`
-  compares every group and element in them with the atlas and with the groups of $\mathrm{tmf}$. An image of order $2^k$ in $\mathrm{tmf}$ is only used for a lower bound of the order.
+  compares every group and element in them with the atlas and with the groups of $\mathrm{tmf}$. From stem 81 on it also checks the stem of the brackets and products and the filtration of the products. An image of order $2^k$ in $\mathrm{tmf}$ is only used for a lower bound of the order.
 - **One copy.** The drawer of a cell and the page of Toda's table take their line of generators from the element tables.
 
 ### 13.53 The unstable groups: generators
 
 - **Sources**: `data/README.md`.
-- **`left_out`.** Where the group, and with it the choice of generators, is not known to us, the element table names the cell (a stem `k` with its spheres `n`; at 3, 9 cells in the stems 76, 77 and 79, and in the stems 80 to 92 the spheres below the stable range). Such a cell has no elements (**E106**), and the page of the sphere names these stems.
+- **`left_out`.** Where the group, and with it the choice of generators, is not known to us, the element table names the cell (a stem `k` with its spheres `n`; at 3, in the stems 80 to 92, the spheres below the stable range). Such a cell has no elements (**E106**), and the page of the sphere names these stems.
 - **Fields.** `suspends_to` is the suspension: an element, an integer times one, a sum of these, or `0` (**E100** for an unknown name, **E101** if it does not lie one sphere up). An element that is itself a sum has its name in parentheses. `hopf_invariant` is what the source states, up to
   sign; one that it does not state is left empty, not computed.
 - **Read, then checked.** No program of ours computes unstable groups, so the source is the base here, unlike in §13.52. The check is the exact sequence of $E$, $H$ and $\Delta$ at 2: the suspensions determine the order of $\pi_{n+k+1}(S^{2n+1})$ for every $n$, and this has to be the order in the
@@ -1982,8 +1985,12 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 - **The tables**, how they are made, what they hold and how they are checked: `data/ext/README.md`, "What the tables hold".
 - **`/ext/motivic-r/`** has the printed tables, the differentials $d_2$ and $d_3$ on all generators in stems 0 to 30, the last page, and the groups it leaves possible. It says that the step from the last page to the groups is our own argument, which nobody has refereed (`research/ext-r-groups.md`).
 - **Stable groups over ℝ**: `r_stems_by_realization` and `r_stems_12_13_by_realization`, the 2-completed $C_2$-equivariant groups carried over by `bgi_iso`; `conclusion: atlas`. A test compares their orders with Ext: equal in coweights 4, 5 and 8 to 12, at most that in 6 and 7, where Adams differentials are known.
+- **Back to $C_2$**: `c2_stems_adams_8_11`, the 2-complete groups of `r_stems_adams_8_11` at the 24 places with $2w-s<5$ and $s<3w-5$; `conclusion: atlas`. At $s\geq3w-5$ the build carries them itself (`dugger_isaksen_iso`); `bgi_iso` has a `qualifier` and carries nothing. `tests/test_c2_stems_from_r.py` recomputes the
+  table and compares the kernels of the fixed point map with Mahowald's table of 1967; the three entries that differ are named there.
 - **`/ext/c2/`** has Ext over the $C_2$-equivariant Steenrod algebra as the direct sum of Ext over ℝ and the part of the negative cone, a sum of modules over Ext over ℝ without a connecting map (Guillou–Hill–Isaksen–Ravenel, arXiv 1708.09568v2, Prop. 2.2). The part of the negative cone is our computation; the printed
-  tables of Guillou–Isaksen stand beside it, marked as theirs. No chart is read off, and Adams differentials appear only as printed. The build counts the classes of both parts in each stem and coweight and fails if a finite 2-completed or integral group of `c2_stable` is larger than they allow.
+  tables of Guillou–Isaksen stand beside it, marked as theirs. No chart is read off. The build counts the classes of both parts in each stem and coweight and fails if a finite 2-completed or integral group of `c2_stable` is larger than they allow.
+- **The Adams spectral sequence over $C_2$**, on the same page for stems to 25 and coweights −1 to 7: every differential, the number of classes that stay, and the groups that are left (`c2-adams-2`). The page says which two values and which theorems of Guillou–Isaksen go in, and that the step to the groups is our own argument, which nobody has refereed (`research/ext-c2-groups.md`).
+  The build fails if a group of `c2_stable` in this range is not among those that are left. A group is entered only if it is the only one left and the atlas has no value (`c2_stems_adams`, 2-completed, `conclusion: atlas`).
 
 ### 13.59 The real forms of the groups
 
