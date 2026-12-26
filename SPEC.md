@@ -1949,7 +1949,7 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 ### 13.58 Ext over ℝ
 
 - **The tables**, how they are made, what they hold and how they are checked: `data/ext/README.md`, "What the tables hold".
-- **`/ext/motivic-r/`** has the printed tables, the differentials $d_2$ and $d_3$ on all generators in stems 0 to 30, the last page, and the groups it leaves possible. It says that the step from the last page to the groups is our own argument, which nobody has refereed.
+- **`/ext/motivic-r/`** has the printed tables, the differentials $d_2$ and $d_3$ on all generators in stems 0 to 30, the last page, and the groups it leaves possible. It says that the step from the last page to the groups is our own argument, which nobody has refereed (`research/ext-r-groups.md`).
 - **Stable groups over ℝ**: `r_stems_by_realization` and `r_stems_12_13_by_realization`, the 2-completed $C_2$-equivariant groups carried over by `bgi_iso`; `conclusion: atlas`. A test compares their orders with Ext: equal in coweights 4, 5 and 8 to 12, at most that in 6 and 7, where Adams differentials are known.
 
 ### 13.59 The real forms of the groups

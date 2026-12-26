@@ -5,12 +5,12 @@ Belmont and Isaksen (arXiv 2001.03606v1), and what it forces about the stable gr
    algebra generators (Table 12, and 0 for every other generator, Theorem 8.6) single one out; every row of Table 12 is either used or reproduced.
 2. **d_3** likewise on E_3 (Table 13, Theorem 8.13). There are no longer differentials to coweight 12 (Theorem 8.13), so E_4 is E_infinity. This gives
    the order of each group.
-3. **Extensions.** 2 = h + rho eta, h detected by h_0 (Remark 2.2), rho h = 0 and h eta = 0. Tables 14 to 16 are read as the complete lists of the
-   hidden extensions by rho, h and eta to coweight 11, as the paper says. `ext_motivic_r_groups.py` has the rules that follow for the groups, with
-   their proofs, which are ours. A group with more than one possibility may still be determined by a better argument.
+3. **Extensions.** 2 = h + rho eta, h detected by h_0 (Remark 2.2), rho h = 0 and h eta = 0. Table 14 is read as the complete list of the hidden
+   extensions by rho to coweight 11 (Proposition 9.1); of Tables 15 and 16 only the rows are used. `ext_motivic_r_groups.py` has the rules that follow
+   for the groups, with their proofs, which are ours (`research/ext-r-groups.md`). A group with more than one possibility may still be determined by a better argument.
 
 What is out of reach: the classes with stem + filtration above 39 or filtration above 16 are left out (they span an ideal that the differentials
-respect). In the coweights 8 to 11 these are powers of h_1 times few classes, and no group in the cells listed in `CELLS` sees them.
+respect). No group in the cells listed in `CELLS` sees them: `research/ext-r-groups.md`, step 2.
 
     uv run python scripts/tables/ext_motivic_r_adams.py --write    # data/ext/motivic-r-adams-2.json, about five minutes
     uv run python scripts/tables/ext_motivic_r_adams.py --check
