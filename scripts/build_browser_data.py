@@ -1134,8 +1134,12 @@ def main(argv: list[str] | None = None) -> int:
             "with this end in `display` in the data the build is faster"
         )
     args.out.parent.mkdir(parents=True, exist_ok=True)
+    # On one line: only programs read it, and indented it is almost twice as large.
     args.out.write_text(
-        json.dumps(bundle, ensure_ascii=False, sort_keys=True, indent=1) + "\n",
+        json.dumps(
+            bundle, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        )
+        + "\n",
         encoding="utf-8",
     )
     plain_out = args.plain_out or args.out.with_name("atlas.json")
