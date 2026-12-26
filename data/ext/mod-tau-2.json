@@ -5,7 +5,7 @@
  "script": "scripts/tables/mod_tau_tables.py",
  "program": "https://github.com/konradvoelkel/algnov",
  "program_run": [
-  "algnov, scripts/cmot_basis.py, commit a9d38f4-dirty",
+  "algnov, scripts/cmot_basis.py, commit 5cd94ef",
   "stems <= 115, Adams-Novikov filtration s = 2*weight - stem <= 40, differentials d_r with r <= 14"
  ],
  "inputs_sha256": {

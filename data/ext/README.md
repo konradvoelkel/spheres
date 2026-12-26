@@ -31,14 +31,15 @@ Three programs in Rust, each in a public repository with a README on its use and
 | Files | Program and commit | Then here | Cost of the run |
 |---|---|---|---|
 | `motivic-c-large.csv.gz`, `large-2` | `cmot`, `bc1744f507`, to stem + filtration 267; `cmot_table.py` of the same repository turns its output into a table | `ext_large.py TABLE.csv --tmax 267 --commit bc1744f507 --reference DIR`, DIR = Zenodo 8021736 | about 60 hours in several parts, up to 49 GB of memory and a graphics card. To 205: 35 minutes, 7.5 GB |
-| `mod-tau-2` | `algnov` to stem 115, s ≤ 40, r ≤ 14, then its `scripts/cmot_basis.py` and `cmot_maps.py`; commit `a9d38f4-dirty` | `mod_tau_tables.py TABLES MAPS COFIBRES` | to stem 120: 2.5 minutes, 2.6 GB (3.2 GB with names) |
+| `mod-tau-2` | `algnov 116 41 14 table.csv - NAMES cofibres`, then its `scripts/cmot_basis.py` (to stem 115, s ≤ 40, r ≤ 14) and `cmot_maps.py` (to stem 112, stem + filtration 224); commit `5cd94ef` | `mod_tau_tables.py TABLES MAPS COFIBRES` | 11 minutes, 5.4 GB |
 | `mod-tau-cofibre-2`, `-eta`, `-nu` | the same, then `scripts/cofibre_tables.py`; commit `5d42756` | the same command | not recorded |
 | `adams-novikov-3` to `-23` | `oddnov` through its `scripts/far.py`, `stems.py`; commit `51a534e` for p = 3, 5, 11, 17, 19, 23 and `fea9dff` for 7, 13 | `odd_prime_tables.py RUNS` | 2 to 12 minutes, 1 to 4 GB; `program_run` in each file |
 | `stem-bounds-2` | `algnov-150.csv`, stored in the repository of `algnov` at `20a36be` (21 minutes, 11 GB) | `ext_bounds.py --reference DIR --algnov FILE --tmf DIR2 --write`, DIR = Zenodo 8021736, 6987157, 6987227; DIR2 = 14272279 | the script itself: not recorded |
 
-**What cannot be repeated exactly.**
+**What can be repeated exactly, and what cannot.**
 
-- `mod-tau-2` says `a9d38f4-dirty`: the program had changes that were not committed. The changes are not known. The file records the SHA-256 of its five inputs (`inputs_sha256`), so a new run can be compared with them.
+- `mod-tau-2` can be: run again on 2026-12-26 from commit `5cd94ef`, it gave the same five inputs byte for byte (`inputs_sha256`) and the same table. `cmot_basis.py` also reads the permanent cycles of an earlier run to stem 60 and the comparison of `cmot` with
+  `algnov` to stem + filtration 160; these two were taken from the first run. Without the cofibres (2.5 minutes to stem 120) the differentials are the same, and `degrees.csv` counts fewer translated classes in 51 degrees, which changes no row of the table.
 - The comparison between `cmot` and `algnov` needs the stored resolution of `cmot` (16 GB to stem + filtration 232). It is not published; `cmot` computes it again.
 - The settings of the parts of the 60-hour run are not recorded. The result does not depend on them.
 
