@@ -5318,6 +5318,112 @@ references:
       the stable stems.
     read: >-
       Read in a scan of the journal version: pp. 67–68, p. 69 (to Theorem 1.6), and the reference list.
+  - id: Quillen1976LetterMilnor
+    type: incollection
+    authors: [Daniel Quillen]
+    title: Letter from Quillen to Milnor on $\operatorname{Im}(\pi_iO\to\pi_i^s\to K_i\mathbb{Z})$
+    year: 1976
+    venue: Algebraic K-Theory, Evanston 1976, Lecture Notes in Mathematics
+    volume: '551'
+    pages: 182–188
+    doi: 10.1007/bfb0080001
+    contains: >-
+      The image of J in the stems $4s-1$ injects into $K_{4s-1}(\mathbb{Z})$, as a direct summand for even $s$; the elements $\mu$ split off; what finite fields see is the $e$-invariant.
+    read: >-
+      Read in the typed copy of 26 July 1972 in Quillen's notebook 1972-6, pp. 49–55 of the scan (seven pages, signed). The page numbers of our citations are those of that copy. The printed letter was not compared; that it is the same letter is our conclusion from title, addressee and length.
+  - id: QuillenNotebooks
+    type: misc
+    authors: [Daniel Quillen]
+    title: Working notebooks, 1968–2003 (scans)
+    year: 2003
+    venue: Clay Mathematics Institute, with an index by Glenys Luke
+    url: https://www.claymath.org/online-resources/quillen-notebooks/
+    contains: >-
+      Handwritten working notes, not meant for print. A locator such as "1969-5, p. 5" names the scan and its page.
+    read: >-
+      Read: single pages of 25 notebooks, in particular 1969-2, p. 38; 1969-5, pp. 1–10; 1969-12, pp. 1, 2, 18; 1970-7, p. 7; 1972-6, pp. 49–55; 1972-8, pp. 9, 46; 1975-1, p. 28; 1983-14, pp. 16–18. The year is that of the last notebook.
+  - id: Quillen1971Cohomology
+    type: incollection
+    authors: [Daniel Quillen]
+    title: Cohomology of groups
+    year: 1971
+    venue: Actes du Congrès International des Mathématiciens, Nice 1970, Tome 2
+    pages: 47–51
+    contains: >-
+      Theorem 1 (p. 51): $K_{2i}(\mathbb{F}_q)=0$ and $K_{2i-1}(\mathbb{F}_q)=\mathbb{Z}/(q^i-1)$ for $i\geq1$. An announcement.
+    read: >-
+      Read: pp. 50–51.
+  - id: Quillen1971Spinor
+    type: article
+    authors: [Daniel Quillen]
+    title: The mod 2 cohomology rings of extra-special 2-groups and the spinor groups
+    year: 1971
+    venue: Mathematische Annalen
+    volume: '194'
+    pages: 197–212
+    doi: 10.1007/BF01350050
+    contains: >-
+      The real dimension $2^h$ of the spin representations of $\operatorname{Spin}(n)$, Table (6.2), and the mod 2 cohomology of $B\operatorname{Spin}(n)$, Theorem 6.5.
+    read: >-
+      Read: pp. 210–211.
+  - id: Mitchell1994LQ
+    type: incollection
+    authors: [Stephen A. Mitchell]
+    title: On the Lichtenbaum–Quillen conjectures from a stable homotopy-theoretic viewpoint
+    year: 1994
+    venue: Algebraic Topology and Its Applications, Mathematical Sciences Research Institute Publications
+    volume: '27'
+    pages: 163–240
+    doi: 10.1007/978-1-4613-9526-3_7
+    contains: >-
+      Theorem 3.1 (p. 182): the map from the stable stems to $K_*(\mathbb{Z})$, with the authors of each part. It factors through the image of J, taken together with the elements $\mu$ (p. 183).
+    read: >-
+      Read: pp. 182–184. The papers cited there, by Browder, Waldhausen and Mitchell, were not read.
+  - id: EpaGanter2016
+    type: preprint
+    authors: [Narthana Epa, Nora Ganter]
+    title: Platonic and alternating 2-groups
+    year: 2016
+    arxiv: '1605.09192'
+    contains: >-
+      Lemma 5.3 (after Hausmann): for which $n$ the groups $\Sigma_n$, $A_n$ and $\tilde A_n$ give the stable stems 1, 2 and 3. Lemma 5.9: the binary tetrahedral group gives $\nu$.
+    read: >-
+      Read as arXiv v1: pp. 2, 16, 17 and 21. The version in *Higher Structures* and Hausmann's paper of 1978 were not compared.
+  - id: Levine2003ICM
+    type: incollection
+    authors: [Marc Levine]
+    title: Algebraic cobordism
+    year: 2003
+    venue: Proceedings of the International Congress of Mathematicians, Beijing 2002
+    arxiv: math/0304206
+    contains: >-
+      A survey of the algebraic cobordism of Levine and Morel: the universal oriented cohomology theory on smooth varieties over a field of characteristic zero.
+    read: >-
+      Read as arXiv v1: pp. 1–3.
+  - id: Zhu2016Grassmannians
+    type: preprint
+    authors: [Xinwen Zhu]
+    title: An introduction to affine Grassmannians and the geometric Satake equivalence
+    year: 2016
+    arxiv: '1603.05593'
+    contains: >-
+      Theorem 1.6.1 (p. 21): the polynomial loops in a compact group are the affine Grassmannian.
+    read: >-
+      Read in the arXiv version: pp. 21 and 29.
+  - id: Lam2011AffineSchubert
+    type: article
+    authors: [Thomas Lam]
+    title: Affine Schubert classes, Schur positivity, and combinatorial Hopf algebras
+    year: 2011
+    venue: Bulletin of the London Mathematical Society
+    volume: '43'
+    pages: 328–334
+    arxiv: '0906.0385'
+    doi: 10.1112/blms/bdq110
+    contains: >-
+      The homology of $\Omega\operatorname{SU}(n)$ and its basis of Schubert classes (pp. 1 and 3).
+    read: >-
+      Read as arXiv v1: pp. 1–3.
   - id: Adams1964Lectures
     type: book
     authors: [J. F. Adams]
@@ -7578,7 +7684,7 @@ references:
     volume: '145'
     url: https://sites.math.rutgers.edu/~weibel/Kbook.html
     read: >-
-      Read in the author's file of Chapter IV (dated 17 August 2012): pp. 12, 13, 51 and 52; of Chapter VI (dated 18 September 2012): pp. 15 to 18, 23 and 24. The printed book was not compared.
+      Read in the author's file of Chapter IV (dated 17 August 2012): pp. 12, 13, 51 and 52; of Chapter VI (dated 18 September 2012): pp. 7, 15 to 18, 23, 24, 55, 60 and 61. The printed book was not compared.
   - id: Dupont2024MixedTate
     type: preprint
     authors: [Clément Dupont]
@@ -62203,6 +62309,29 @@ errata:
     atlas_choice: 'The essay on the EHP sequence uses the theorem.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'p. 31 read on the page of the online edition; the printed book was not compared'}
     added: '2026-12-26'
+  - id: weibel_kbook_k_groups_of_z
+    kind: misprint
+    title: 'Weibel, The K-book, VI: two orders and $w_{10}$'
+    statement: >-
+      Let $w_i$ be the numbers of Example 2.1.2 and $c_k$ the numerator of $B_k/4k$, with $B_k$ as in that book. Theorem 10.1 prints $|K_{8k+6}(\mathbb{Z})|=c_{2k+1}$ and $K_{8k+7}(\mathbb{Z})\cong\mathbb{Z}/c_{4k+4}$. For $k=0$ the second would make $K_7(\mathbb{Z})$ trivial, but it is $\mathbb{Z}/240$. Example 2.1.2 prints $w_{10}=1320$ with a factor 5, although by the rule in the same place 5 divides $w_i$ only if 4 divides $i$.
+    correction:
+      ref: Weibel2013KBook
+      place: 'Chapter VI, Theorem 10.1 (5) and (6) (p. 60); Example 2.1.2 (p. 7), in the author''s file of 18 September 2012'
+      printed: '$c_{2k+1}$; $\mathbb{Z}/c_{4k+4}$; $w_{10}=1320=2^3\cdot3\cdot5\cdot11$'
+      correct: '$c_{2k+2}$; $\mathbb{Z}/w_{4k+4}$; $w_{10}=264=2^3\cdot3\cdot11$'
+    sources:
+      - {ref: Weibel2013KBook, locator: 'Chapter VI, Theorem 10.1 (p. 60)', says: 'the orders in the degrees $8k+6$ and $8k+7$ with wrong indices'}
+      - {ref: Weibel2013KBook, locator: 'Chapter VI, Table 10.1.1 (p. 60)', says: '$c_{2k+2}$ and $w_{4k+4}$, and $K_{19}(\mathbb{Z})=\mathbb{Z}/528$, which is $2\cdot264$'}
+    resolution:
+      state: resolved
+      text: >-
+        The table on the same page has all three right: $K_{22}(\mathbb{Z})=\mathbb{Z}/691$ with $691=c_6$, $K_7(\mathbb{Z})=\mathbb{Z}/240$ and $K_{19}(\mathbb{Z})=\mathbb{Z}/528$.
+      by:
+        - {ref: Weibel2013KBook, locator: 'Chapter VI, Table 10.1.1 (p. 60)'}
+      basis: source
+    atlas_choice: 'The essay on the image of J uses the table.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 7 and 60 read on the page image of the author''s file; the printed book was not compared, and the author''s list of errata could not be fetched'}
+    added: '2026-12-27'
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization
