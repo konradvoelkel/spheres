@@ -46,6 +46,36 @@ At 2 the answer is not known in general. James proved that passing from $S^{2n-1
 
 By these results the exponent is known on $S^3$ and $S^5$ and lies between the last two rows on $S^7$ and $S^9$. The table uses only the papers cited here, and the atlas has not searched for later improvements.
 
+## The groups $\operatorname{Sp}(n)$
+
+The same question can be asked for the groups that act on spheres. For $\operatorname{Sp}(n)$ at the prime 2 there is a formula. Bendersky, Davis and Mahowald computed the *periodic* part of the homotopy groups, the part that $v_1$, the class behind Bott periodicity, acts on invertibly
+[@BenderskyDavisMahowald1995, Theorem 1.5, p. 321]. In degree $4k-2$ it is
+
+$$
+\mathbb{Z}/2^{e(k,n)}\quad\text{for odd }k,\qquad \mathbb{Z}/2^{e(k,n)}\oplus(\mathbb{Z}/2)^{\lfloor\log_2(4n/3)\rfloor}\quad\text{for even }k .
+$$
+
+The number $e(k,n)$ comes from an elementary formula, for $k>n$ [@BenderskyDavisMahowald1995, (1.3) and (1.4), p. 320]. Let $\nu$ be the exponent of 2 in a rational number, and $\varepsilon_m$ the remainder of $m$ modulo 2. Then
+
+$$
+e(k,n)=\varepsilon_{k-1}+\min_{n<j\leq k}\bigl(\nu(c_{k,j})-\varepsilon_{k-j}\bigr),\qquad
+c_{k,j}=\frac1j\sum_{i=0}^{j-1}(-1)^i\binom{2j}{i}(j-i)^{2k}.
+$$
+
+The periodic group is a direct summand of some homotopy group, not of the one in its own degree [@BenderskyDavisMahowald1995, p. 320]. Yet in the [table of $\operatorname{Sp}(n)$](/sp/) the cyclic group of exactly this order is a summand in all 20 places that we could compare (our comparison):
+
+| $2^{e(k,n)}$ in degree | 10 | 14 | 18 | 22 | 26 | 30 | 34 |
+|---|---|---|---|---|---|---|---|
+| $\operatorname{Sp}(2)$ | 8 | 16 | 8 | 32 | 8 | | |
+| $\operatorname{Sp}(3)$ | | 32 | 16 | 32 | 128 | | |
+| $\operatorname{Sp}(4)$ | | | 128 | 128 | 128 | 256 | |
+| $\operatorname{Sp}(5)$ | | | | 512 | 128 | 1024 | 256 |
+| $\operatorname{Sp}(6)$ | | | | | 1024 | 4096 | 2048 |
+
+The first number of each row is known from Bott periodicity: it is the 2-part of $(2n+1)!$ for even $n$ and of $2\,(2n+1)!$ for odd $n$. The summands $\mathbb{Z}/2$ are often missing in low degrees: $\pi_{14}(\operatorname{Sp}(2))$ has none at 2, and the formula has one.
+
+So the 2-exponent of $\operatorname{Sp}(n)$ is at least the largest $e(k,n)$. For $n=1,\dots,7$ this gives elements of order $2^2,2^5,2^7,2^{12},2^{13},2^{16},2^{20}$, and for every $n$ an element of order at least $2^{2n-1}$ [@BenderskyDavisMahowald1995, Corollary 5.4 and Theorem 5.5, p. 369].
+
 ## The stable stems have no exponent
 
 All this is for a fixed sphere. In the stable stems the orders are unbounded, because the image of J contains cyclic groups of order $p^{t}$ for every $t$. An element of large order only needs a large sphere to live on.

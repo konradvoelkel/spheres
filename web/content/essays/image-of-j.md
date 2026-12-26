@@ -32,7 +32,8 @@ For $n=5$ they give $8\cdot3\cdot11=264$. The prime 11 divides because $(11-1)/2
 ## Why Bernoulli numbers
 
 Write $x/(e^x-1)=\sum B_kx^k/k!$, so that $B_2=1/6$, $B_4=-1/30$ and $B_{10}=5/66$. The e-invariant is built from the Chern character. On the J-image of a generator of $\pi_{4n-1}(U)$ it takes the value
-$\pm B_{2n}/2n$ in $\mathbb{Q}/\mathbb{Z}$, so the order is at least the denominator of that fraction ([Hatcher](/refs/#ref-HatcherVBKT), Theorems 4.7 and 4.9). Real K-theory doubles the bound. The result is
+$\pm B_{2n}/2n$ in $\mathbb{Q}/\mathbb{Z}$, so the order is at least the denominator of that fraction ([Hatcher](/refs/#ref-HatcherVBKT), Theorems 4.7 and 4.9). Real K-theory doubles the bound, in two ways. In the stems 3, 11, 19, … the complex invariant is
+twice the real one, so it loses a factor 2. In the stems 7, 15, 23, … the two invariants agree ([Adams 1966](/refs/#ref-Adams1966), Proposition 7.14, p. 44), but there a generator of $\pi_{4n-1}(U)$ goes to twice a generator of $\pi_{4n-1}(O)$. The result is
 
 $$
 a_n=2\cdot\text{denominator of }\frac{B_{2n}}{2n}.
@@ -43,6 +44,36 @@ on the number 24 has [the short proof](/notes/why-24/#the-largest-number-whose-u
 
 This argument bounds the order from below. The bound from above is harder. Adams proved that $a_n$ is right for odd $n$, and right up to a factor 2 for even $n$
 ([Adams 1966](/refs/#ref-Adams1966), Theorems 1.5 and 1.6). The factor was settled by the Adams conjecture, which [Quillen](/refs/#ref-Quillen1971) (Theorem 1.1) proved in 1971.
+
+## Brackets inside the image
+
+When two products vanish, a [Toda bracket](/notes/toda-brackets/) gives a new element. For the image of J Adams turned brackets into arithmetic. Let $j_r$ be the image of a generator in stem $r$, with the signs for which the real e-invariant is
+$$
+e(j_3)=\tfrac1{24},\quad e(j_7)=-\tfrac1{240},\quad e(j_{11})=\tfrac1{504},\quad e(j_{15})=-\tfrac1{480}
+$$
+([Adams 1966](/refs/#ref-Adams1966), Example 7.17, p. 45). If a whole number $q$ stands in the middle of the bracket, then
+$$
+e\langle\alpha,q,\beta\rangle=-q\,e(\alpha)\,e(\beta)\quad\text{modulo }1
+$$
+(Theorem 11.1, p. 53). Here all three $e$ may be complex invariants. These are $\frac1{12}$ on $j_3$ and $-\frac1{240}$ on $j_7$. So $\langle j_3,24,j_3\rangle$ has the invariant $-24\cdot\frac1{12}\cdot\frac1{12}=-\frac16$, and this is the invariant of $40j_7$. As $e$ is injective on
+stem 7 and the indeterminacy is zero, the bracket is $40j_7$. The same formula with 8 in place of 24 gives at the prime 2 that $\langle\nu,8,\nu\rangle=8\sigma$, the element of order 2 in $\mathbb{Z}/16$.
+
+If the number stands at the end, one more factor enters. For $\alpha$ and $\beta$ in the stems $r$ and $s$ it is $\frac{r+1}{r+s+2}$ at an odd prime, with a correction at 2 (Theorem 11.5 and Corollaries 11.6 and 11.7, pp. 55–56). Adams's examples (pp. 53 and 55):
+
+| Bracket | Value | Modulo |
+|---|---|---|
+| $\langle j_3,24,j_3\rangle$ | $40j_7$ | |
+| $\langle j_3,24,10j_7\rangle$ | $21j_{11}$ | |
+| $\langle j_3,24,21j_{11}\rangle$ | $80j_{15}$ | $\eta\kappa$ |
+| $\langle j_7,240,j_7\rangle$ | $2j_{15}$ | $\eta\kappa$ |
+| $\langle j_3,2j_3,12\rangle$ | $8j_7$ | $12j_7$ |
+| $\langle j_7,j_3,24\rangle$ | $-j_{11}$ | $24j_{11}$ |
+| $\langle j_3,j_7,240\rangle$ | $7j_{11}$ | $24j_{11}$ |
+| $\langle j_{11},j_3,24\rangle$ | $-4j_{15}$ | $24j_{15}$, $\eta\kappa$ |
+| $\langle j_7,2j_7,120\rangle$ | $j_{15}$ | $120j_{15}$, $\eta\kappa$ |
+| $\langle j_3,j_{11},504\rangle$ | $-4j_{15}$ | $24j_{15}$, $\eta\kappa$ |
+
+The fifth line is printed with the value 0, which contradicts the formula at the prime 3; [we corrected it](/corrections/adams_1966_bracket_j3_2j3_12/). A program of ours finds the other nine as printed. The element $\eta\kappa$ of stem 15 has e-invariant zero, so the formula cannot see it.
 
 ## Zeta and $E_8$
 

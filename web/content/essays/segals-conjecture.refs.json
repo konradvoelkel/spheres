@@ -1,0 +1,31 @@
+[
+  {
+    "id": "Adams1982Segal",
+    "authors": ["J. Frank Adams"],
+    "title": "Graeme Segal's Burnside ring conjecture",
+    "year": 1982,
+    "venue": "Bulletin of the American Mathematical Society (new series) 6",
+    "pages": "201–210",
+    "doi": "10.1090/S0273-0979-1982-14979-5",
+    "read": "Read: pp. 202–204 on page images, the rest in the text layer. A survey; the proofs of Lin's results are elsewhere and were not read."
+  },
+  {
+    "id": "Carlsson1984",
+    "authors": ["Gunnar Carlsson"],
+    "title": "Equivariant stable homotopy and Segal's Burnside ring conjecture",
+    "year": 1984,
+    "venue": "Annals of Mathematics 120",
+    "pages": "189–224",
+    "doi": "10.2307/2006940",
+    "read": "Read: the introduction (pp. 189–190). The proof was not read."
+  },
+  {
+    "id": "Adams1986Bourbaki",
+    "authors": ["J. Frank Adams"],
+    "title": "La conjecture de Segal",
+    "year": 1986,
+    "venue": "Séminaire Bourbaki 1984/85, exposé 645, Astérisque 133–134",
+    "pages": "255–260",
+    "read": "Read: p. 258 on the page image, the rest in the text layer."
+  }
+]

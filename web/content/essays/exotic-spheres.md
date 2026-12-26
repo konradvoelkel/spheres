@@ -53,6 +53,54 @@ Browder showed that the invariant can be nonzero only in the dimensions $2^{j+1}
 ([Browder 1969](/refs/#ref-Browder1969), Theorem 7.1). Hill, Hopkins and Ravenel excluded all dimensions from 254 on ([2016](/refs/#ref-HillHopkinsRavenel2016), Theorem 1.1). Lin, Wang and Xu settled the last case, 126
 ([2024](/refs/#ref-LinWangXu2024), Corollary 1.2, a recent preprint whose proofs were not checked here). The dimensions are 2, 6, 14, 30, 62 and 126. The essay on [the Kervaire invariant](/notes/kervaire-invariant-one/) says more.
 
+## Smooth, piecewise linear, and up to homotopy
+
+The two questions of the first section can be put into one long exact sequence of homotopy groups. Let $O$ be the stable orthogonal group and $G$ the space of self-maps of degree $\pm1$ of a large sphere, so that $\pi_i(G)=\pi^s_i$ for $i\ge1$. Between them stands $PL$, the piecewise linear version of $O$. The quotient $G/O$ compares smooth
+manifolds with homotopy types, and $G/PL$ does so for piecewise linear ones. For $i\ge5$ the sequence is ([Sullivan 1996](/refs/#ref-Sullivan1996Triangulating), p. 70)
+
+$$
+\cdots\to\pi_{i+1}(G/PL)\to\Theta_i\to\pi_i(G/O)\to\pi_i(G/PL)\to\Theta_{i-1}\to\cdots
+$$
+
+The groups $\pi_i(G/PL)$ are $0,\mathbb{Z}/2,0,\mathbb{Z}$, repeated with period 4. The groups $\pi_i(G/O)$ come from the stable stems: $J$ is injective on the finite groups $\pi_{i-1}(O)$, and its kernel on each $\mathbb{Z}$ is a $\mathbb{Z}$, so
+
+$$
+\pi_i(G/O)\cong\begin{cases}\pi^s_i/\operatorname{im}J\,\oplus\,\mathbb{Z}&\text{if }4\mid i,\\\pi^s_i/\operatorname{im}J&\text{otherwise.}\end{cases}
+$$
+
+| $i$ | $\pi_i(G/PL)$ | $\pi_i(G/O)$ | order of $bP_{i+1}$ | order of $\Theta_i$ |
+|---|---|---|---|---|
+| 5 | $0$ | $0$ | 1 | 1 |
+| 6 | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | 1 | 1 |
+| 7 | $0$ | $0$ | 28 | 28 |
+| 8 | $\mathbb{Z}$ | $\mathbb{Z}\oplus\mathbb{Z}/2$ | 1 | 2 |
+| 9 | $0$ | $(\mathbb{Z}/2)^2$ | 2 | 8 |
+| 10 | $\mathbb{Z}/2$ | $\mathbb{Z}/6$ | 1 | 6 |
+| 11 | $0$ | $0$ | 992 | 992 |
+| 12 | $\mathbb{Z}$ | $\mathbb{Z}$ | 1 | 1 |
+| 13 | $0$ | $\mathbb{Z}/3$ | 1 | 3 |
+| 14 | $\mathbb{Z}/2$ | $(\mathbb{Z}/2)^2$ | 1 | 2 |
+| 15 | $0$ | $\mathbb{Z}/2$ | 8128 | 16256 |
+| 16 | $\mathbb{Z}$ | $\mathbb{Z}\oplus\mathbb{Z}/2$ | 1 | 2 |
+| 17 | $0$ | $(\mathbb{Z}/2)^3$ | 2 | 16 |
+| 18 | $\mathbb{Z}/2$ | $\mathbb{Z}/8\oplus\mathbb{Z}/2$ | 1 | 16 |
+| 19 | $0$ | $\mathbb{Z}/2$ | 261632 | 523264 |
+
+Sullivan printed the column $\pi_i(G/O)$ in 1967 for $i\le19$. We computed it again from [our table of the stems](/classical-stable/), and it agrees. The last column is the product of the orders of $bP_{i+1}$ and of the kernel of $\pi_i(G/O)\to\pi_i(G/PL)$, without the $\mathbb{Z}$. That map is the Kervaire invariant for $i\equiv2$ modulo 4. It is onto for $i=6$ and $14$ and
+zero for $i=10$ and $18$.
+
+The space $G/PL$ itself is understood at each prime ([Sullivan 1974](/refs/#ref-Sullivan1974Genetics), p. 24). Away from 2 it is $BO$, the space of real K-theory. At 2 it is a product of spaces with one homotopy group each, except for one link between the groups in degrees 2 and 4.
+
+## The primes of the spheres that bound
+
+In dimension 7 the prime 7 appears, in dimension 11 the prime 31, in dimension 15 the prime 127. Which primes $p$ divide the order of $bP_{4k}$ for some $k$ with $2\le k\le(p-1)/2$? The order is $2^{2k-2}(2^{2k-1}-1)$ times a numerator, so there are two ways:
+
+- $p$ divides $2^{2k-1}-1$. Such a $k$ exists exactly if 2 has odd order modulo $p$. These are all primes $p\equiv7$ modulo 8, and some with $p\equiv1$, like 73 and 89.
+- $p$ divides the numerator of $\zeta(1-2k)$. Such a $k$ exists exactly if $p$ is an *irregular* prime in Kummer's sense: 37, 59, 67, 101, …
+
+Together these are 7, 23, 31, 37, 47, 59, 67, 71, 73, 79, 89, 101, 103, … Sullivan found the same primes in another place: for these odd primes, and no others, the smooth theory of vector bundles is not a direct summand of the topological one ([Sullivan 2005](/refs/#ref-Sullivan2005Geometric), p. 232). That the two lists describe the same primes is our observation, from the two
+conditions; we also compared them by computer up to 107.
+
 ## Spheres with one smooth structure
 
 Isaksen, Wang and Xu restate the conjecture that in dimensions above 4 only $S^5$, $S^6$, $S^{12}$, $S^{56}$ and $S^{61}$ have a unique smooth structure

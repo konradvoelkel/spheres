@@ -15942,8 +15942,8 @@ theorem toda_2003_3_primary_stems_56_73.n9_i73 :
   sorry
 -- ATLAS-STUB-END: toda_2003_3_primary_stems_56_73.n9_i73
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n10_i33  sha256:2cd3d436a4746512
-/-- Atlas table cell `integral_unstable_stems_23_24.n10_i33`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n10_i33  sha256:cec67c9645e97509
+/-- Atlas table cell `integral_unstable_stems_23_24.n10_i33`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/65520 + Z/24 + Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n10_i33 :
@@ -15952,8 +15952,8 @@ theorem integral_unstable_stems_23_24.n10_i33 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n10_i33
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n10_i34  sha256:0ffdc7b24f93b24c
-/-- Atlas table cell `integral_unstable_stems_23_24.n10_i34`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n10_i34  sha256:c635bbd11ef7caf8
+/-- Atlas table cell `integral_unstable_stems_23_24.n10_i34`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/480 + Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n10_i34 :
@@ -15962,8 +15962,8 @@ theorem integral_unstable_stems_23_24.n10_i34 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n10_i34
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n11_i34  sha256:3b71497f82363ba6
-/-- Atlas table cell `integral_unstable_stems_23_24.n11_i34`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n11_i34  sha256:4f733642ed2a4251
+/-- Atlas table cell `integral_unstable_stems_23_24.n11_i34`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/65520 + Z/24 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n11_i34 :
@@ -15972,8 +15972,8 @@ theorem integral_unstable_stems_23_24.n11_i34 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n11_i34
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n11_i35  sha256:4b3fc30ad472d94e
-/-- Atlas table cell `integral_unstable_stems_23_24.n11_i35`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n11_i35  sha256:fed194c6b2389bd0
+/-- Atlas table cell `integral_unstable_stems_23_24.n11_i35`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n11_i35 :
@@ -15982,8 +15982,8 @@ theorem integral_unstable_stems_23_24.n11_i35 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n11_i35
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n12_i35  sha256:85c2b7801d5e3f26
-/-- Atlas table cell `integral_unstable_stems_23_24.n12_i35`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n12_i35  sha256:04d0e3fe81c823ed
+/-- Atlas table cell `integral_unstable_stems_23_24.n12_i35`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/65520 + Z/24 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n12_i35 :
@@ -15992,8 +15992,8 @@ theorem integral_unstable_stems_23_24.n12_i35 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n12_i35
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n12_i36  sha256:56dfd09a8682ad2c
-/-- Atlas table cell `integral_unstable_stems_23_24.n12_i36`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n12_i36  sha256:9882403de7a688d0
+/-- Atlas table cell `integral_unstable_stems_23_24.n12_i36`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n12_i36 :
@@ -16002,8 +16002,8 @@ theorem integral_unstable_stems_23_24.n12_i36 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n12_i36
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n13_i36  sha256:7fa3818c62880f79
-/-- Atlas table cell `integral_unstable_stems_23_24.n13_i36`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n13_i36  sha256:3755861b3ed60d13
+/-- Atlas table cell `integral_unstable_stems_23_24.n13_i36`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/65520 + Z/24 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n13_i36 :
@@ -16012,8 +16012,8 @@ theorem integral_unstable_stems_23_24.n13_i36 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n13_i36
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n13_i37  sha256:a8cd8c8d5445d344
-/-- Atlas table cell `integral_unstable_stems_23_24.n13_i37`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n13_i37  sha256:e980896f69363ee6
+/-- Atlas table cell `integral_unstable_stems_23_24.n13_i37`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n13_i37 :
@@ -16022,8 +16022,8 @@ theorem integral_unstable_stems_23_24.n13_i37 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n13_i37
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n14_i37  sha256:7ef312fe3c082a2f
-/-- Atlas table cell `integral_unstable_stems_23_24.n14_i37`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n14_i37  sha256:c41d2f3d25107f58
+/-- Atlas table cell `integral_unstable_stems_23_24.n14_i37`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/65520 + Z/24 + Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n14_i37 :
@@ -16032,8 +16032,8 @@ theorem integral_unstable_stems_23_24.n14_i37 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n14_i37
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n14_i38  sha256:97aec3640d11c306
-/-- Atlas table cell `integral_unstable_stems_23_24.n14_i38`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n14_i38  sha256:cd77ad50558ed723
+/-- Atlas table cell `integral_unstable_stems_23_24.n14_i38`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/504 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n14_i38 :
@@ -16042,8 +16042,8 @@ theorem integral_unstable_stems_23_24.n14_i38 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n14_i38
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n15_i38  sha256:ae934de432bce0b3
-/-- Atlas table cell `integral_unstable_stems_23_24.n15_i38`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n15_i38  sha256:b400546324189701
+/-- Atlas table cell `integral_unstable_stems_23_24.n15_i38`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/65520 + Z/24 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n15_i38 :
@@ -16052,8 +16052,8 @@ theorem integral_unstable_stems_23_24.n15_i38 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n15_i38
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n15_i39  sha256:902c46bd9e698e9d
-/-- Atlas table cell `integral_unstable_stems_23_24.n15_i39`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n15_i39  sha256:7159556770cc07a3
+/-- Atlas table cell `integral_unstable_stems_23_24.n15_i39`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n15_i39 :
@@ -16062,8 +16062,8 @@ theorem integral_unstable_stems_23_24.n15_i39 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n15_i39
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n16_i39  sha256:0802e993469b15f6
-/-- Atlas table cell `integral_unstable_stems_23_24.n16_i39`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n16_i39  sha256:88ab2902c09d7210
+/-- Atlas table cell `integral_unstable_stems_23_24.n16_i39`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/65520 + Z/24 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n16_i39 :
@@ -16072,8 +16072,8 @@ theorem integral_unstable_stems_23_24.n16_i39 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n16_i39
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n16_i40  sha256:a1881b56ee9bee5a
-/-- Atlas table cell `integral_unstable_stems_23_24.n16_i40`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n16_i40  sha256:e1d0cec8912de597
+/-- Atlas table cell `integral_unstable_stems_23_24.n16_i40`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^9. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n16_i40 :
@@ -16082,8 +16082,8 @@ theorem integral_unstable_stems_23_24.n16_i40 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n16_i40
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n17_i40  sha256:d82c6fa7bd363f9a
-/-- Atlas table cell `integral_unstable_stems_23_24.n17_i40`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n17_i40  sha256:168d107e7bad8337
+/-- Atlas table cell `integral_unstable_stems_23_24.n17_i40`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/65520 + Z/24 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n17_i40 :
@@ -16092,8 +16092,8 @@ theorem integral_unstable_stems_23_24.n17_i40 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n17_i40
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n17_i41  sha256:784ac6ce4aa01406
-/-- Atlas table cell `integral_unstable_stems_23_24.n17_i41`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n17_i41  sha256:f17ee460d8f4f170
+/-- Atlas table cell `integral_unstable_stems_23_24.n17_i41`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n17_i41 :
@@ -16102,8 +16102,8 @@ theorem integral_unstable_stems_23_24.n17_i41 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n17_i41
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n18_i41  sha256:2c417dce24bb78b9
-/-- Atlas table cell `integral_unstable_stems_23_24.n18_i41`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n18_i41  sha256:a6301edcf0730162
+/-- Atlas table cell `integral_unstable_stems_23_24.n18_i41`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/65520 + Z/24 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n18_i41 :
@@ -16112,8 +16112,8 @@ theorem integral_unstable_stems_23_24.n18_i41 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n18_i41
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n18_i42  sha256:bf1ee56bb58719e9
-/-- Atlas table cell `integral_unstable_stems_23_24.n18_i42`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n18_i42  sha256:ec01ee32147b7f19
+/-- Atlas table cell `integral_unstable_stems_23_24.n18_i42`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/240 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n18_i42 :
@@ -16122,8 +16122,8 @@ theorem integral_unstable_stems_23_24.n18_i42 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n18_i42
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n19_i42  sha256:63641b5ef09c7fac
-/-- Atlas table cell `integral_unstable_stems_23_24.n19_i42`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n19_i42  sha256:05dadc5b24388eff
+/-- Atlas table cell `integral_unstable_stems_23_24.n19_i42`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/65520 + Z/24 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n19_i42 :
@@ -16132,8 +16132,8 @@ theorem integral_unstable_stems_23_24.n19_i42 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n19_i42
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n19_i43  sha256:b25feefefe104dd3
-/-- Atlas table cell `integral_unstable_stems_23_24.n19_i43`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n19_i43  sha256:cd03dba4d7cccb85
+/-- Atlas table cell `integral_unstable_stems_23_24.n19_i43`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n19_i43 :
@@ -16142,8 +16142,8 @@ theorem integral_unstable_stems_23_24.n19_i43 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n19_i43
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n20_i43  sha256:216d3ca3ab75333a
-/-- Atlas table cell `integral_unstable_stems_23_24.n20_i43`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n20_i43  sha256:349ca26849e17257
+/-- Atlas table cell `integral_unstable_stems_23_24.n20_i43`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/65520 + Z/24 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n20_i43 :
@@ -16152,8 +16152,8 @@ theorem integral_unstable_stems_23_24.n20_i43 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n20_i43
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n20_i44  sha256:0df7809f94d9773f
-/-- Atlas table cell `integral_unstable_stems_23_24.n20_i44`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n20_i44  sha256:f549570d85f2bb4b
+/-- Atlas table cell `integral_unstable_stems_23_24.n20_i44`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n20_i44 :
@@ -16162,8 +16162,8 @@ theorem integral_unstable_stems_23_24.n20_i44 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n20_i44
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n21_i44  sha256:b3fb1d01e69c21f1
-/-- Atlas table cell `integral_unstable_stems_23_24.n21_i44`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n21_i44  sha256:35e2388aa1d94fd2
+/-- Atlas table cell `integral_unstable_stems_23_24.n21_i44`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/65520 + Z/24 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n21_i44 :
@@ -16172,8 +16172,8 @@ theorem integral_unstable_stems_23_24.n21_i44 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n21_i44
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n21_i45  sha256:9f6b85ed9b1e4526
-/-- Atlas table cell `integral_unstable_stems_23_24.n21_i45`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n21_i45  sha256:65f809e84a091820
+/-- Atlas table cell `integral_unstable_stems_23_24.n21_i45`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n21_i45 :
@@ -16182,8 +16182,8 @@ theorem integral_unstable_stems_23_24.n21_i45 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n21_i45
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n22_i45  sha256:3c46966006f9fe61
-/-- Atlas table cell `integral_unstable_stems_23_24.n22_i45`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n22_i45  sha256:2940f0213d58568b
+/-- Atlas table cell `integral_unstable_stems_23_24.n22_i45`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/65520 + Z/24 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n22_i45 :
@@ -16192,8 +16192,8 @@ theorem integral_unstable_stems_23_24.n22_i45 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n22_i45
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n22_i46  sha256:84d10b4aaded8393
-/-- Atlas table cell `integral_unstable_stems_23_24.n22_i46`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n22_i46  sha256:48548e15988f2735
+/-- Atlas table cell `integral_unstable_stems_23_24.n22_i46`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/12 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n22_i46 :
@@ -16202,8 +16202,8 @@ theorem integral_unstable_stems_23_24.n22_i46 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n22_i46
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n23_i46  sha256:b791316fb4e9865e
-/-- Atlas table cell `integral_unstable_stems_23_24.n23_i46`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n23_i46  sha256:9d808074ab8dff59
+/-- Atlas table cell `integral_unstable_stems_23_24.n23_i46`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/65520 + Z/24 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n23_i46 :
@@ -16212,8 +16212,8 @@ theorem integral_unstable_stems_23_24.n23_i46 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n23_i46
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n23_i47  sha256:b06d764aead2575e
-/-- Atlas table cell `integral_unstable_stems_23_24.n23_i47`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n23_i47  sha256:680c6c5bbea908f4
+/-- Atlas table cell `integral_unstable_stems_23_24.n23_i47`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n23_i47 :
@@ -16222,8 +16222,8 @@ theorem integral_unstable_stems_23_24.n23_i47 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n23_i47
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n24_i47  sha256:635223a6d779b977
-/-- Atlas table cell `integral_unstable_stems_23_24.n24_i47`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n24_i47  sha256:c0c4d9ecb94f0f81
+/-- Atlas table cell `integral_unstable_stems_23_24.n24_i47`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + Z/65520 + Z/24 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n24_i47 :
@@ -16232,8 +16232,8 @@ theorem integral_unstable_stems_23_24.n24_i47 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n24_i47
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n24_i48  sha256:5866cf5b7f026da9
-/-- Atlas table cell `integral_unstable_stems_23_24.n24_i48`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n24_i48  sha256:cafaa6200b459d0e
+/-- Atlas table cell `integral_unstable_stems_23_24.n24_i48`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n24_i48 :
@@ -16242,8 +16242,8 @@ theorem integral_unstable_stems_23_24.n24_i48 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n24_i48
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n25_i49  sha256:61f24ed49c08f6c5
-/-- Atlas table cell `integral_unstable_stems_23_24.n25_i49`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n25_i49  sha256:1e4f8e5df2c7408c
+/-- Atlas table cell `integral_unstable_stems_23_24.n25_i49`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n25_i49 :
@@ -16252,8 +16252,8 @@ theorem integral_unstable_stems_23_24.n25_i49 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n25_i49
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n3_i26  sha256:a3dad67d0fb7ea5c
-/-- Atlas table cell `integral_unstable_stems_23_24.n3_i26`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n3_i26  sha256:f4194e039a62966c
+/-- Atlas table cell `integral_unstable_stems_23_24.n3_i26`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/5460 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n3_i26 :
@@ -16262,8 +16262,8 @@ theorem integral_unstable_stems_23_24.n3_i26 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n3_i26
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n3_i27  sha256:f6174c52f2ef2882
-/-- Atlas table cell `integral_unstable_stems_23_24.n3_i27`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n3_i27  sha256:871ec77d9b899b3e
+/-- Atlas table cell `integral_unstable_stems_23_24.n3_i27`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n3_i27 :
@@ -16272,8 +16272,8 @@ theorem integral_unstable_stems_23_24.n3_i27 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n3_i27
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n4_i27  sha256:5201c83475a45aab
-/-- Atlas table cell `integral_unstable_stems_23_24.n4_i27`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n4_i27  sha256:474ec538c964dcf1
+/-- Atlas table cell `integral_unstable_stems_23_24.n4_i27`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/10920 + Z/12 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n4_i27 :
@@ -16282,8 +16282,8 @@ theorem integral_unstable_stems_23_24.n4_i27 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n4_i27
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n4_i28  sha256:774105af51141fa7
-/-- Atlas table cell `integral_unstable_stems_23_24.n4_i28`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n4_i28  sha256:e7a973fb4404ad03
+/-- Atlas table cell `integral_unstable_stems_23_24.n4_i28`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/6)^2 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n4_i28 :
@@ -16292,8 +16292,8 @@ theorem integral_unstable_stems_23_24.n4_i28 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n4_i28
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n5_i28  sha256:b1bf6126231129fe
-/-- Atlas table cell `integral_unstable_stems_23_24.n5_i28`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n5_i28  sha256:c92aeaefe2cbb264
+/-- Atlas table cell `integral_unstable_stems_23_24.n5_i28`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/32760 + Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n5_i28 :
@@ -16302,8 +16302,8 @@ theorem integral_unstable_stems_23_24.n5_i28 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n5_i28
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n5_i29  sha256:6aac1f6fcdb0e1ce
-/-- Atlas table cell `integral_unstable_stems_23_24.n5_i29`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n5_i29  sha256:d368af8d50b7e988
+/-- Atlas table cell `integral_unstable_stems_23_24.n5_i29`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n5_i29 :
@@ -16312,8 +16312,8 @@ theorem integral_unstable_stems_23_24.n5_i29 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n5_i29
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n6_i29  sha256:3313dbd01ed95859
-/-- Atlas table cell `integral_unstable_stems_23_24.n6_i29`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n6_i29  sha256:bc53ece7d3f5b56b
+/-- Atlas table cell `integral_unstable_stems_23_24.n6_i29`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/32760 + Z/24 + (Z/4)^2 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n6_i29 :
@@ -16322,8 +16322,8 @@ theorem integral_unstable_stems_23_24.n6_i29 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n6_i29
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n6_i30  sha256:022cd32e62ab6059
-/-- Atlas table cell `integral_unstable_stems_23_24.n6_i30`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n6_i30  sha256:f4b7c209dced7d4c
+/-- Atlas table cell `integral_unstable_stems_23_24.n6_i30`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/264 + Z/6 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n6_i30 :
@@ -16332,8 +16332,8 @@ theorem integral_unstable_stems_23_24.n6_i30 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n6_i30
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n7_i30  sha256:6a0634e4098bff79
-/-- Atlas table cell `integral_unstable_stems_23_24.n7_i30`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n7_i30  sha256:7d81824fb3b82c91
+/-- Atlas table cell `integral_unstable_stems_23_24.n7_i30`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/32760 + Z/24 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n7_i30 :
@@ -16342,8 +16342,8 @@ theorem integral_unstable_stems_23_24.n7_i30 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n7_i30
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n7_i31  sha256:03e4e864359d43ad
-/-- Atlas table cell `integral_unstable_stems_23_24.n7_i31`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n7_i31  sha256:6e6a44308fbef819
+/-- Atlas table cell `integral_unstable_stems_23_24.n7_i31`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n7_i31 :
@@ -16352,8 +16352,8 @@ theorem integral_unstable_stems_23_24.n7_i31 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n7_i31
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n8_i31  sha256:c4fac3eb4d1badb7
-/-- Atlas table cell `integral_unstable_stems_23_24.n8_i31`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n8_i31  sha256:1daaa5621b547d4d
+/-- Atlas table cell `integral_unstable_stems_23_24.n8_i31`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/32760 + Z/24 + (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n8_i31 :
@@ -16362,8 +16362,8 @@ theorem integral_unstable_stems_23_24.n8_i31 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n8_i31
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n8_i32  sha256:530aaaa0d6722dc0
-/-- Atlas table cell `integral_unstable_stems_23_24.n8_i32`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n8_i32  sha256:f15fc52392774a01
+/-- Atlas table cell `integral_unstable_stems_23_24.n8_i32`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + (Z/2)^11. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n8_i32 :
@@ -16372,8 +16372,8 @@ theorem integral_unstable_stems_23_24.n8_i32 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n8_i32
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n9_i32  sha256:270739df1b062166
-/-- Atlas table cell `integral_unstable_stems_23_24.n9_i32`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n9_i32  sha256:bc3a29d60b24ab77
+/-- Atlas table cell `integral_unstable_stems_23_24.n9_i32`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/65520 + Z/24 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n9_i32 :
@@ -16382,8 +16382,8 @@ theorem integral_unstable_stems_23_24.n9_i32 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n9_i32
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n9_i33  sha256:77a5bdbaabb1bd89
-/-- Atlas table cell `integral_unstable_stems_23_24.n9_i33`: Integral unstable groups in the 23- and 24-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_23_24.n9_i33  sha256:4d127ae0c31d3258
+/-- Atlas table cell `integral_unstable_stems_23_24.n9_i33`: Integral unstable groups in the 23- and 24-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_23_24/). -/
 theorem integral_unstable_stems_23_24.n9_i33 :
@@ -16392,8 +16392,8 @@ theorem integral_unstable_stems_23_24.n9_i33 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_23_24.n9_i33
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n10_i35  sha256:79ab6b4fe46698b4
-/-- Atlas table cell `integral_unstable_stems_25_31.n10_i35`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n10_i35  sha256:3bee30acec2c735d
+/-- Atlas table cell `integral_unstable_stems_25_31.n10_i35`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/4)^2 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n10_i35 :
@@ -16402,8 +16402,8 @@ theorem integral_unstable_stems_25_31.n10_i35 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n10_i35
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n10_i36  sha256:785c7159c34ee22d
-/-- Atlas table cell `integral_unstable_stems_25_31.n10_i36`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n10_i36  sha256:5a474b587c13f736
+/-- Atlas table cell `integral_unstable_stems_25_31.n10_i36`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + Z/12 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n10_i36 :
@@ -16412,8 +16412,8 @@ theorem integral_unstable_stems_25_31.n10_i36 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n10_i36
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n10_i37  sha256:69e0760d3ce311bf
-/-- Atlas table cell `integral_unstable_stems_25_31.n10_i37`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n10_i37  sha256:11fceebadf0e09f0
+/-- Atlas table cell `integral_unstable_stems_25_31.n10_i37`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + Z/8 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n10_i37 :
@@ -16422,8 +16422,8 @@ theorem integral_unstable_stems_25_31.n10_i37 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n10_i37
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n10_i38  sha256:5d2f6c61229baca3
-/-- Atlas table cell `integral_unstable_stems_25_31.n10_i38`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n10_i38  sha256:02bd934ed6fd7f64
+/-- Atlas table cell `integral_unstable_stems_25_31.n10_i38`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/264 + Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n10_i38 :
@@ -16432,8 +16432,8 @@ theorem integral_unstable_stems_25_31.n10_i38 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n10_i38
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n10_i39  sha256:664db2210498486e
-/-- Atlas table cell `integral_unstable_stems_25_31.n10_i39`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n10_i39  sha256:0ac9d0cb08495d19
+/-- Atlas table cell `integral_unstable_stems_25_31.n10_i39`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/48 + Z/24 + Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n10_i39 :
@@ -16442,8 +16442,8 @@ theorem integral_unstable_stems_25_31.n10_i39 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n10_i39
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n10_i40  sha256:0b61baea670a2c76
-/-- Atlas table cell `integral_unstable_stems_25_31.n10_i40`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n10_i40  sha256:8299bd78e579c765
+/-- Atlas table cell `integral_unstable_stems_25_31.n10_i40`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/48 + Z/12 + Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n10_i40 :
@@ -16452,8 +16452,8 @@ theorem integral_unstable_stems_25_31.n10_i40 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n10_i40
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n10_i41  sha256:944f3e590b030635
-/-- Atlas table cell `integral_unstable_stems_25_31.n10_i41`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n10_i41  sha256:8667b399acf69d59
+/-- Atlas table cell `integral_unstable_stems_25_31.n10_i41`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/4080 + Z/24 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n10_i41 :
@@ -16462,8 +16462,8 @@ theorem integral_unstable_stems_25_31.n10_i41 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n10_i41
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n11_i36  sha256:3e673fdd67b58189
-/-- Atlas table cell `integral_unstable_stems_25_31.n11_i36`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n11_i36  sha256:f3cec0198701e0ac
+/-- Atlas table cell `integral_unstable_stems_25_31.n11_i36`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/4 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n11_i36 :
@@ -16472,8 +16472,8 @@ theorem integral_unstable_stems_25_31.n11_i36 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n11_i36
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n11_i37  sha256:bc4a84dbd8be4c09
-/-- Atlas table cell `integral_unstable_stems_25_31.n11_i37`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n11_i37  sha256:55a1e3e6c3f1b808
+/-- Atlas table cell `integral_unstable_stems_25_31.n11_i37`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n11_i37 :
@@ -16482,8 +16482,8 @@ theorem integral_unstable_stems_25_31.n11_i37 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n11_i37
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n11_i38  sha256:43538ba39f499f45
-/-- Atlas table cell `integral_unstable_stems_25_31.n11_i38`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n11_i38  sha256:bcbd329d39859ea7
+/-- Atlas table cell `integral_unstable_stems_25_31.n11_i38`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n11_i38 :
@@ -16492,8 +16492,8 @@ theorem integral_unstable_stems_25_31.n11_i38 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n11_i38
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n11_i39  sha256:5f613b2a50b63e80
-/-- Atlas table cell `integral_unstable_stems_25_31.n11_i39`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n11_i39  sha256:d54f1afb0ed99ea9
+/-- Atlas table cell `integral_unstable_stems_25_31.n11_i39`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n11_i39 :
@@ -16502,8 +16502,8 @@ theorem integral_unstable_stems_25_31.n11_i39 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n11_i39
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n11_i40  sha256:b97ec9bc33a1047b
-/-- Atlas table cell `integral_unstable_stems_25_31.n11_i40`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n11_i40  sha256:9c85e3a858625fc2
+/-- Atlas table cell `integral_unstable_stems_25_31.n11_i40`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/48 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n11_i40 :
@@ -16512,8 +16512,8 @@ theorem integral_unstable_stems_25_31.n11_i40 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n11_i40
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n11_i41  sha256:09188259bb644507
-/-- Atlas table cell `integral_unstable_stems_25_31.n11_i41`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n11_i41  sha256:2f11a27aa445520f
+/-- Atlas table cell `integral_unstable_stems_25_31.n11_i41`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/48 + Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n11_i41 :
@@ -16522,8 +16522,8 @@ theorem integral_unstable_stems_25_31.n11_i41 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n11_i41
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n11_i42  sha256:17df7480c5b83def
-/-- Atlas table cell `integral_unstable_stems_25_31.n11_i42`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n11_i42  sha256:b5cd5d80af010f47
+/-- Atlas table cell `integral_unstable_stems_25_31.n11_i42`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/4080 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n11_i42 :
@@ -16532,8 +16532,8 @@ theorem integral_unstable_stems_25_31.n11_i42 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n11_i42
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n12_i37  sha256:401873c46f7a91b5
-/-- Atlas table cell `integral_unstable_stems_25_31.n12_i37`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n12_i37  sha256:ad3315ef31f0585b
+/-- Atlas table cell `integral_unstable_stems_25_31.n12_i37`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n12_i37 :
@@ -16542,8 +16542,8 @@ theorem integral_unstable_stems_25_31.n12_i37 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n12_i37
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n12_i38  sha256:f983256bccec3aa8
-/-- Atlas table cell `integral_unstable_stems_25_31.n12_i38`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n12_i38  sha256:01681a3c43661484
+/-- Atlas table cell `integral_unstable_stems_25_31.n12_i38`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/960 + Z/12 + Z/6 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n12_i38 :
@@ -16552,8 +16552,8 @@ theorem integral_unstable_stems_25_31.n12_i38 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n12_i38
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n12_i39  sha256:54e7606fc6ee4d0a
-/-- Atlas table cell `integral_unstable_stems_25_31.n12_i39`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n12_i39  sha256:1629529dba330a5f
+/-- Atlas table cell `integral_unstable_stems_25_31.n12_i39`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + Z/4 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n12_i39 :
@@ -16562,8 +16562,8 @@ theorem integral_unstable_stems_25_31.n12_i39 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n12_i39
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n12_i40  sha256:1f60af081ba122c4
-/-- Atlas table cell `integral_unstable_stems_25_31.n12_i40`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n12_i40  sha256:899c9c159b1896c9
+/-- Atlas table cell `integral_unstable_stems_25_31.n12_i40`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n12_i40 :
@@ -16572,8 +16572,8 @@ theorem integral_unstable_stems_25_31.n12_i40 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n12_i40
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n12_i41  sha256:a86d90fe530acadc
-/-- Atlas table cell `integral_unstable_stems_25_31.n12_i41`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n12_i41  sha256:794e0cdfc1819ddc
+/-- Atlas table cell `integral_unstable_stems_25_31.n12_i41`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/48 + Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n12_i41 :
@@ -16582,8 +16582,8 @@ theorem integral_unstable_stems_25_31.n12_i41 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n12_i41
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n12_i42  sha256:555b81fc155b75b5
-/-- Atlas table cell `integral_unstable_stems_25_31.n12_i42`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n12_i42  sha256:ae13bb684a96e758
+/-- Atlas table cell `integral_unstable_stems_25_31.n12_i42`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/1056 + Z/12 + Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n12_i42 :
@@ -16592,8 +16592,8 @@ theorem integral_unstable_stems_25_31.n12_i42 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n12_i42
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n12_i43  sha256:32e4977271924648
-/-- Atlas table cell `integral_unstable_stems_25_31.n12_i43`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n12_i43  sha256:2cd54ee2340d6fef
+/-- Atlas table cell `integral_unstable_stems_25_31.n12_i43`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/4080 + Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n12_i43 :
@@ -16602,8 +16602,8 @@ theorem integral_unstable_stems_25_31.n12_i43 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n12_i43
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n13_i38  sha256:38299487bf61e91c
-/-- Atlas table cell `integral_unstable_stems_25_31.n13_i38`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n13_i38  sha256:4caf91af4da94b79
+/-- Atlas table cell `integral_unstable_stems_25_31.n13_i38`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n13_i38 :
@@ -16612,8 +16612,8 @@ theorem integral_unstable_stems_25_31.n13_i38 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n13_i38
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n13_i39  sha256:d1c17abba50d5119
-/-- Atlas table cell `integral_unstable_stems_25_31.n13_i39`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n13_i39  sha256:2bd42b09b110f8fb
+/-- Atlas table cell `integral_unstable_stems_25_31.n13_i39`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n13_i39 :
@@ -16622,8 +16622,8 @@ theorem integral_unstable_stems_25_31.n13_i39 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n13_i39
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n13_i40  sha256:af20bfecad00cda3
-/-- Atlas table cell `integral_unstable_stems_25_31.n13_i40`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n13_i40  sha256:139e32c95868fd19
+/-- Atlas table cell `integral_unstable_stems_25_31.n13_i40`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n13_i40 :
@@ -16632,8 +16632,8 @@ theorem integral_unstable_stems_25_31.n13_i40 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n13_i40
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n13_i41  sha256:150bbba9f4c2a02c
-/-- Atlas table cell `integral_unstable_stems_25_31.n13_i41`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n13_i41  sha256:3e9a564c1834edca
+/-- Atlas table cell `integral_unstable_stems_25_31.n13_i41`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n13_i41 :
@@ -16642,8 +16642,8 @@ theorem integral_unstable_stems_25_31.n13_i41 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n13_i41
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n13_i42  sha256:e88f3243737520f4
-/-- Atlas table cell `integral_unstable_stems_25_31.n13_i42`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n13_i42  sha256:7644dd54f4b9143e
+/-- Atlas table cell `integral_unstable_stems_25_31.n13_i42`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n13_i42 :
@@ -16652,8 +16652,8 @@ theorem integral_unstable_stems_25_31.n13_i42 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n13_i42
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n13_i43  sha256:acbcbab2b62d3fb2
-/-- Atlas table cell `integral_unstable_stems_25_31.n13_i43`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n13_i43  sha256:4f58907d72a374ae
+/-- Atlas table cell `integral_unstable_stems_25_31.n13_i43`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/96 + Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n13_i43 :
@@ -16662,8 +16662,8 @@ theorem integral_unstable_stems_25_31.n13_i43 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n13_i43
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n13_i44  sha256:ffa63fa68c9b7599
-/-- Atlas table cell `integral_unstable_stems_25_31.n13_i44`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n13_i44  sha256:6e5594d2b2cb4ec9
+/-- Atlas table cell `integral_unstable_stems_25_31.n13_i44`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8160 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n13_i44 :
@@ -16672,8 +16672,8 @@ theorem integral_unstable_stems_25_31.n13_i44 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n13_i44
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n14_i39  sha256:4f2c7f60e2194c3d
-/-- Atlas table cell `integral_unstable_stems_25_31.n14_i39`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n14_i39  sha256:1e4b2aecef582285
+/-- Atlas table cell `integral_unstable_stems_25_31.n14_i39`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n14_i39 :
@@ -16682,8 +16682,8 @@ theorem integral_unstable_stems_25_31.n14_i39 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n14_i39
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n14_i40  sha256:d203e77f0442706d
-/-- Atlas table cell `integral_unstable_stems_25_31.n14_i40`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n14_i40  sha256:3376e29958889cbb
+/-- Atlas table cell `integral_unstable_stems_25_31.n14_i40`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/6)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n14_i40 :
@@ -16692,8 +16692,8 @@ theorem integral_unstable_stems_25_31.n14_i40 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n14_i40
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n14_i41  sha256:dac5ae50a161d50e
-/-- Atlas table cell `integral_unstable_stems_25_31.n14_i41`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n14_i41  sha256:05bd3412083ad43a
+/-- Atlas table cell `integral_unstable_stems_25_31.n14_i41`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n14_i41 :
@@ -16702,8 +16702,8 @@ theorem integral_unstable_stems_25_31.n14_i41 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n14_i41
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n14_i42  sha256:80ed9c0b8ee533a2
-/-- Atlas table cell `integral_unstable_stems_25_31.n14_i42`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n14_i42  sha256:447763c84083941f
+/-- Atlas table cell `integral_unstable_stems_25_31.n14_i42`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/480 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n14_i42 :
@@ -16712,8 +16712,8 @@ theorem integral_unstable_stems_25_31.n14_i42 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n14_i42
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n14_i43  sha256:d260974ba6eb3211
-/-- Atlas table cell `integral_unstable_stems_25_31.n14_i43`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n14_i43  sha256:566d5b36e58618bb
+/-- Atlas table cell `integral_unstable_stems_25_31.n14_i43`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n14_i43 :
@@ -16722,8 +16722,8 @@ theorem integral_unstable_stems_25_31.n14_i43 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n14_i43
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n14_i44  sha256:60eda52d3166a56b
-/-- Atlas table cell `integral_unstable_stems_25_31.n14_i44`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n14_i44  sha256:f8bd24297d12513c
+/-- Atlas table cell `integral_unstable_stems_25_31.n14_i44`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/192 + Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n14_i44 :
@@ -16732,8 +16732,8 @@ theorem integral_unstable_stems_25_31.n14_i44 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n14_i44
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n14_i45  sha256:33d22ab03a01dc4f
-/-- Atlas table cell `integral_unstable_stems_25_31.n14_i45`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n14_i45  sha256:086aba77d0c5fbf4
+/-- Atlas table cell `integral_unstable_stems_25_31.n14_i45`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16320 + Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n14_i45 :
@@ -16742,8 +16742,8 @@ theorem integral_unstable_stems_25_31.n14_i45 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n14_i45
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n15_i40  sha256:69134a096bed89a8
-/-- Atlas table cell `integral_unstable_stems_25_31.n15_i40`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n15_i40  sha256:f9bee12d0bf1fd12
+/-- Atlas table cell `integral_unstable_stems_25_31.n15_i40`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n15_i40 :
@@ -16752,8 +16752,8 @@ theorem integral_unstable_stems_25_31.n15_i40 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n15_i40
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n15_i41  sha256:a5003ed1e4b68b7e
-/-- Atlas table cell `integral_unstable_stems_25_31.n15_i41`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n15_i41  sha256:a5f5cdaeb0aa9f7b
+/-- Atlas table cell `integral_unstable_stems_25_31.n15_i41`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n15_i41 :
@@ -16762,8 +16762,8 @@ theorem integral_unstable_stems_25_31.n15_i41 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n15_i41
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n15_i42  sha256:1080259d3393429f
-/-- Atlas table cell `integral_unstable_stems_25_31.n15_i42`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n15_i42  sha256:f0604177b5cf92ab
+/-- Atlas table cell `integral_unstable_stems_25_31.n15_i42`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n15_i42 :
@@ -16772,8 +16772,8 @@ theorem integral_unstable_stems_25_31.n15_i42 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n15_i42
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n15_i43  sha256:dae5ae46543db2b9
-/-- Atlas table cell `integral_unstable_stems_25_31.n15_i43`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n15_i43  sha256:90bea5a16c53f272
+/-- Atlas table cell `integral_unstable_stems_25_31.n15_i43`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n15_i43 :
@@ -16782,8 +16782,8 @@ theorem integral_unstable_stems_25_31.n15_i43 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n15_i43
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n15_i44  sha256:1e410239ed7c9a8e
-/-- Atlas table cell `integral_unstable_stems_25_31.n15_i44`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n15_i44  sha256:51cc7b01abcd66fc
+/-- Atlas table cell `integral_unstable_stems_25_31.n15_i44`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n15_i44 :
@@ -16792,8 +16792,8 @@ theorem integral_unstable_stems_25_31.n15_i44 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n15_i44
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n15_i45  sha256:00eafc0388b20203
-/-- Atlas table cell `integral_unstable_stems_25_31.n15_i45`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n15_i45  sha256:5304c0c944e60846
+/-- Atlas table cell `integral_unstable_stems_25_31.n15_i45`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/192 + Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n15_i45 :
@@ -16802,8 +16802,8 @@ theorem integral_unstable_stems_25_31.n15_i45 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n15_i45
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n15_i46  sha256:45316644862a7351
-/-- Atlas table cell `integral_unstable_stems_25_31.n15_i46`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n15_i46  sha256:c014269c5f619bb3
+/-- Atlas table cell `integral_unstable_stems_25_31.n15_i46`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16320 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n15_i46 :
@@ -16812,8 +16812,8 @@ theorem integral_unstable_stems_25_31.n15_i46 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n15_i46
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n16_i41  sha256:4641b7cbba4788c6
-/-- Atlas table cell `integral_unstable_stems_25_31.n16_i41`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n16_i41  sha256:4db0d97d3eeabe52
+/-- Atlas table cell `integral_unstable_stems_25_31.n16_i41`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n16_i41 :
@@ -16822,8 +16822,8 @@ theorem integral_unstable_stems_25_31.n16_i41 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n16_i41
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n16_i42  sha256:ff5dfa237b25424d
-/-- Atlas table cell `integral_unstable_stems_25_31.n16_i42`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n16_i42  sha256:8663b22b9c65067a
+/-- Atlas table cell `integral_unstable_stems_25_31.n16_i42`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/504 + Z/24 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n16_i42 :
@@ -16832,8 +16832,8 @@ theorem integral_unstable_stems_25_31.n16_i42 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n16_i42
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n16_i43  sha256:408c0ac36486841e
-/-- Atlas table cell `integral_unstable_stems_25_31.n16_i43`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n16_i43  sha256:42376396dc5421e0
+/-- Atlas table cell `integral_unstable_stems_25_31.n16_i43`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n16_i43 :
@@ -16842,8 +16842,8 @@ theorem integral_unstable_stems_25_31.n16_i43 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n16_i43
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n16_i44  sha256:952b141375770305
-/-- Atlas table cell `integral_unstable_stems_25_31.n16_i44`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n16_i44  sha256:055b284a80b1ee50
+/-- Atlas table cell `integral_unstable_stems_25_31.n16_i44`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n16_i44 :
@@ -16852,8 +16852,8 @@ theorem integral_unstable_stems_25_31.n16_i44 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n16_i44
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n16_i45  sha256:ac560d7a8efe65f7
-/-- Atlas table cell `integral_unstable_stems_25_31.n16_i45`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n16_i45  sha256:c8586e853066bfd3
+/-- Atlas table cell `integral_unstable_stems_25_31.n16_i45`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n16_i45 :
@@ -16862,8 +16862,8 @@ theorem integral_unstable_stems_25_31.n16_i45 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n16_i45
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n16_i46  sha256:028b667ef57587b9
-/-- Atlas table cell `integral_unstable_stems_25_31.n16_i46`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n16_i46  sha256:3fe4ae5b8a4d09c5
+/-- Atlas table cell `integral_unstable_stems_25_31.n16_i46`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/1920 + Z/48 + Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n16_i46 :
@@ -16872,8 +16872,8 @@ theorem integral_unstable_stems_25_31.n16_i46 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n16_i46
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n16_i47  sha256:65c43c5b6ea62545
-/-- Atlas table cell `integral_unstable_stems_25_31.n16_i47`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n16_i47  sha256:c420829f40e96e38
+/-- Atlas table cell `integral_unstable_stems_25_31.n16_i47`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16320 + (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n16_i47 :
@@ -16882,8 +16882,8 @@ theorem integral_unstable_stems_25_31.n16_i47 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n16_i47
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n17_i42  sha256:195c4fb49a472165
-/-- Atlas table cell `integral_unstable_stems_25_31.n17_i42`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n17_i42  sha256:bafbc16e27423050
+/-- Atlas table cell `integral_unstable_stems_25_31.n17_i42`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n17_i42 :
@@ -16892,8 +16892,8 @@ theorem integral_unstable_stems_25_31.n17_i42 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n17_i42
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n17_i43  sha256:ab78934f8f1e6cfc
-/-- Atlas table cell `integral_unstable_stems_25_31.n17_i43`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n17_i43  sha256:4c9d5ec548e50a67
+/-- Atlas table cell `integral_unstable_stems_25_31.n17_i43`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n17_i43 :
@@ -16902,8 +16902,8 @@ theorem integral_unstable_stems_25_31.n17_i43 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n17_i43
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n17_i44  sha256:45d0af84dffb05f2
-/-- Atlas table cell `integral_unstable_stems_25_31.n17_i44`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n17_i44  sha256:d13b0fe8675cd3d8
+/-- Atlas table cell `integral_unstable_stems_25_31.n17_i44`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n17_i44 :
@@ -16912,8 +16912,8 @@ theorem integral_unstable_stems_25_31.n17_i44 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n17_i44
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n17_i45  sha256:6110cf5afe4a5837
-/-- Atlas table cell `integral_unstable_stems_25_31.n17_i45`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n17_i45  sha256:9fc1d9e62c1d14b8
+/-- Atlas table cell `integral_unstable_stems_25_31.n17_i45`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n17_i45 :
@@ -16922,8 +16922,8 @@ theorem integral_unstable_stems_25_31.n17_i45 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n17_i45
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n17_i46  sha256:c3f5e087b2de4529
-/-- Atlas table cell `integral_unstable_stems_25_31.n17_i46`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n17_i46  sha256:b7b6926083e7f29a
+/-- Atlas table cell `integral_unstable_stems_25_31.n17_i46`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n17_i46 :
@@ -16932,8 +16932,8 @@ theorem integral_unstable_stems_25_31.n17_i46 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n17_i46
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n17_i47  sha256:9960d86cea97e8fe
-/-- Atlas table cell `integral_unstable_stems_25_31.n17_i47`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n17_i47  sha256:b2fb96a527b784a3
+/-- Atlas table cell `integral_unstable_stems_25_31.n17_i47`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/192 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n17_i47 :
@@ -16942,8 +16942,8 @@ theorem integral_unstable_stems_25_31.n17_i47 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n17_i47
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n17_i48  sha256:76687d01a44ec2a0
-/-- Atlas table cell `integral_unstable_stems_25_31.n17_i48`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n17_i48  sha256:2cdc77943ec3fc4e
+/-- Atlas table cell `integral_unstable_stems_25_31.n17_i48`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16320 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n17_i48 :
@@ -16952,8 +16952,8 @@ theorem integral_unstable_stems_25_31.n17_i48 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n17_i48
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n18_i43  sha256:359f31962f55b439
-/-- Atlas table cell `integral_unstable_stems_25_31.n18_i43`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n18_i43  sha256:529ebcc12e446820
+/-- Atlas table cell `integral_unstable_stems_25_31.n18_i43`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n18_i43 :
@@ -16962,8 +16962,8 @@ theorem integral_unstable_stems_25_31.n18_i43 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n18_i43
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n18_i44  sha256:89d5b4d1593f76a3
-/-- Atlas table cell `integral_unstable_stems_25_31.n18_i44`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n18_i44  sha256:ccb413a23725ad85
+/-- Atlas table cell `integral_unstable_stems_25_31.n18_i44`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n18_i44 :
@@ -16972,8 +16972,8 @@ theorem integral_unstable_stems_25_31.n18_i44 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n18_i44
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n18_i45  sha256:3f61dcf95edff6b2
-/-- Atlas table cell `integral_unstable_stems_25_31.n18_i45`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n18_i45  sha256:e3ee0e9a175ba7cb
+/-- Atlas table cell `integral_unstable_stems_25_31.n18_i45`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n18_i45 :
@@ -16982,8 +16982,8 @@ theorem integral_unstable_stems_25_31.n18_i45 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n18_i45
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n18_i46  sha256:cd70daeecd48b02f
-/-- Atlas table cell `integral_unstable_stems_25_31.n18_i46`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n18_i46  sha256:a7848bf5d5f9fd90
+/-- Atlas table cell `integral_unstable_stems_25_31.n18_i46`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/504 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n18_i46 :
@@ -16992,8 +16992,8 @@ theorem integral_unstable_stems_25_31.n18_i46 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n18_i46
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n18_i47  sha256:72904e5821740424
-/-- Atlas table cell `integral_unstable_stems_25_31.n18_i47`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n18_i47  sha256:037c7ef5729a187f
+/-- Atlas table cell `integral_unstable_stems_25_31.n18_i47`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n18_i47 :
@@ -17002,8 +17002,8 @@ theorem integral_unstable_stems_25_31.n18_i47 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n18_i47
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n18_i48  sha256:655f17b5b0df7ae0
-/-- Atlas table cell `integral_unstable_stems_25_31.n18_i48`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n18_i48  sha256:c1458707b6b3f0b8
+/-- Atlas table cell `integral_unstable_stems_25_31.n18_i48`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/192 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n18_i48 :
@@ -17012,8 +17012,8 @@ theorem integral_unstable_stems_25_31.n18_i48 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n18_i48
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n18_i49  sha256:a0b8aeecdf616a9b
-/-- Atlas table cell `integral_unstable_stems_25_31.n18_i49`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n18_i49  sha256:a4e07bc5aea6b0bd
+/-- Atlas table cell `integral_unstable_stems_25_31.n18_i49`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16320 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n18_i49 :
@@ -17022,8 +17022,8 @@ theorem integral_unstable_stems_25_31.n18_i49 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n18_i49
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n19_i44  sha256:f5acf27a5955571e
-/-- Atlas table cell `integral_unstable_stems_25_31.n19_i44`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n19_i44  sha256:d71d5f3802ba8e84
+/-- Atlas table cell `integral_unstable_stems_25_31.n19_i44`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n19_i44 :
@@ -17032,8 +17032,8 @@ theorem integral_unstable_stems_25_31.n19_i44 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n19_i44
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n19_i45  sha256:979daedf6dda6ba0
-/-- Atlas table cell `integral_unstable_stems_25_31.n19_i45`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n19_i45  sha256:aa3990d3a32b99c7
+/-- Atlas table cell `integral_unstable_stems_25_31.n19_i45`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n19_i45 :
@@ -17042,8 +17042,8 @@ theorem integral_unstable_stems_25_31.n19_i45 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n19_i45
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n19_i46  sha256:e8220805603fabf3
-/-- Atlas table cell `integral_unstable_stems_25_31.n19_i46`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n19_i46  sha256:a6497df5032406fc
+/-- Atlas table cell `integral_unstable_stems_25_31.n19_i46`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n19_i46 :
@@ -17052,8 +17052,8 @@ theorem integral_unstable_stems_25_31.n19_i46 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n19_i46
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n19_i47  sha256:42f81483aa172d06
-/-- Atlas table cell `integral_unstable_stems_25_31.n19_i47`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n19_i47  sha256:4f7f203955544fe7
+/-- Atlas table cell `integral_unstable_stems_25_31.n19_i47`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n19_i47 :
@@ -17062,8 +17062,8 @@ theorem integral_unstable_stems_25_31.n19_i47 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n19_i47
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n19_i48  sha256:1dc3cd33e299b673
-/-- Atlas table cell `integral_unstable_stems_25_31.n19_i48`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n19_i48  sha256:39c3734c74bd74fb
+/-- Atlas table cell `integral_unstable_stems_25_31.n19_i48`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n19_i48 :
@@ -17072,8 +17072,8 @@ theorem integral_unstable_stems_25_31.n19_i48 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n19_i48
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n19_i49  sha256:3732832ff60588dc
-/-- Atlas table cell `integral_unstable_stems_25_31.n19_i49`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n19_i49  sha256:a1faeeb188583811
+/-- Atlas table cell `integral_unstable_stems_25_31.n19_i49`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/192. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n19_i49 :
@@ -17082,8 +17082,8 @@ theorem integral_unstable_stems_25_31.n19_i49 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n19_i49
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n19_i50  sha256:e14294def0d8ec25
-/-- Atlas table cell `integral_unstable_stems_25_31.n19_i50`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n19_i50  sha256:f2e7e078a8c4ab90
+/-- Atlas table cell `integral_unstable_stems_25_31.n19_i50`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16320 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n19_i50 :
@@ -17092,8 +17092,8 @@ theorem integral_unstable_stems_25_31.n19_i50 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n19_i50
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n20_i45  sha256:974c080d443eb2b2
-/-- Atlas table cell `integral_unstable_stems_25_31.n20_i45`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n20_i45  sha256:a9ae9be9c06b3d42
+/-- Atlas table cell `integral_unstable_stems_25_31.n20_i45`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n20_i45 :
@@ -17102,8 +17102,8 @@ theorem integral_unstable_stems_25_31.n20_i45 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n20_i45
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n20_i46  sha256:e8a1fc6d22432098
-/-- Atlas table cell `integral_unstable_stems_25_31.n20_i46`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n20_i46  sha256:7b158205fe0e8206
+/-- Atlas table cell `integral_unstable_stems_25_31.n20_i46`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/240 + Z/12 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n20_i46 :
@@ -17112,8 +17112,8 @@ theorem integral_unstable_stems_25_31.n20_i46 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n20_i46
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n20_i47  sha256:d963935822afa4f8
-/-- Atlas table cell `integral_unstable_stems_25_31.n20_i47`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n20_i47  sha256:0704544704d6bd60
+/-- Atlas table cell `integral_unstable_stems_25_31.n20_i47`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n20_i47 :
@@ -17122,8 +17122,8 @@ theorem integral_unstable_stems_25_31.n20_i47 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n20_i47
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n20_i48  sha256:58d4cb9a60b38ecd
-/-- Atlas table cell `integral_unstable_stems_25_31.n20_i48`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n20_i48  sha256:d10447e98cc79121
+/-- Atlas table cell `integral_unstable_stems_25_31.n20_i48`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n20_i48 :
@@ -17132,8 +17132,8 @@ theorem integral_unstable_stems_25_31.n20_i48 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n20_i48
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n20_i49  sha256:ca72a683c08471b3
-/-- Atlas table cell `integral_unstable_stems_25_31.n20_i49`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n20_i49  sha256:07d09f961428056f
+/-- Atlas table cell `integral_unstable_stems_25_31.n20_i49`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/6)^2 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n20_i49 :
@@ -17142,8 +17142,8 @@ theorem integral_unstable_stems_25_31.n20_i49 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n20_i49
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n20_i50  sha256:bce05ffbf16d525c
-/-- Atlas table cell `integral_unstable_stems_25_31.n20_i50`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n20_i50  sha256:35292182f2533e34
+/-- Atlas table cell `integral_unstable_stems_25_31.n20_i50`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8064 + Z/12. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n20_i50 :
@@ -17152,8 +17152,8 @@ theorem integral_unstable_stems_25_31.n20_i50 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n20_i50
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n20_i51  sha256:d13aaaf6b223669a
-/-- Atlas table cell `integral_unstable_stems_25_31.n20_i51`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n20_i51  sha256:ff9017882aa3965a
+/-- Atlas table cell `integral_unstable_stems_25_31.n20_i51`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16320 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n20_i51 :
@@ -17162,8 +17162,8 @@ theorem integral_unstable_stems_25_31.n20_i51 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n20_i51
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n21_i46  sha256:5dc179e3dc9a30a1
-/-- Atlas table cell `integral_unstable_stems_25_31.n21_i46`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n21_i46  sha256:44cdb2b9ffaef318
+/-- Atlas table cell `integral_unstable_stems_25_31.n21_i46`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n21_i46 :
@@ -17172,8 +17172,8 @@ theorem integral_unstable_stems_25_31.n21_i46 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n21_i46
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n21_i47  sha256:dca70b44a5c6ce96
-/-- Atlas table cell `integral_unstable_stems_25_31.n21_i47`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n21_i47  sha256:1966467997f492d5
+/-- Atlas table cell `integral_unstable_stems_25_31.n21_i47`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n21_i47 :
@@ -17182,8 +17182,8 @@ theorem integral_unstable_stems_25_31.n21_i47 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n21_i47
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n21_i48  sha256:994a7e0033e26beb
-/-- Atlas table cell `integral_unstable_stems_25_31.n21_i48`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n21_i48  sha256:e3b3c95225a475be
+/-- Atlas table cell `integral_unstable_stems_25_31.n21_i48`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n21_i48 :
@@ -17192,8 +17192,8 @@ theorem integral_unstable_stems_25_31.n21_i48 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n21_i48
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n21_i49  sha256:504121bb3c2d542a
-/-- Atlas table cell `integral_unstable_stems_25_31.n21_i49`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n21_i49  sha256:5fc175ed2b6afe14
+/-- Atlas table cell `integral_unstable_stems_25_31.n21_i49`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n21_i49 :
@@ -17202,8 +17202,8 @@ theorem integral_unstable_stems_25_31.n21_i49 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n21_i49
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n21_i50  sha256:a402dd3d6d2edced
-/-- Atlas table cell `integral_unstable_stems_25_31.n21_i50`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n21_i50  sha256:b45af032241f558c
+/-- Atlas table cell `integral_unstable_stems_25_31.n21_i50`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/12 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n21_i50 :
@@ -17212,8 +17212,8 @@ theorem integral_unstable_stems_25_31.n21_i50 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n21_i50
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n21_i51  sha256:ba7269c79ed81e6e
-/-- Atlas table cell `integral_unstable_stems_25_31.n21_i51`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n21_i51  sha256:3ecd7dd70a741ce1
+/-- Atlas table cell `integral_unstable_stems_25_31.n21_i51`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/192. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n21_i51 :
@@ -17222,8 +17222,8 @@ theorem integral_unstable_stems_25_31.n21_i51 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n21_i51
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n21_i52  sha256:9b9bf1bda76ef1e6
-/-- Atlas table cell `integral_unstable_stems_25_31.n21_i52`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n21_i52  sha256:5c641954280d9022
+/-- Atlas table cell `integral_unstable_stems_25_31.n21_i52`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16320 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n21_i52 :
@@ -17232,8 +17232,8 @@ theorem integral_unstable_stems_25_31.n21_i52 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n21_i52
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n22_i47  sha256:a95ea81ebb1ea7a7
-/-- Atlas table cell `integral_unstable_stems_25_31.n22_i47`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n22_i47  sha256:b2cae42fd2d8b0e6
+/-- Atlas table cell `integral_unstable_stems_25_31.n22_i47`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n22_i47 :
@@ -17242,8 +17242,8 @@ theorem integral_unstable_stems_25_31.n22_i47 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n22_i47
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n22_i48  sha256:86667b006ce5c8e9
-/-- Atlas table cell `integral_unstable_stems_25_31.n22_i48`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n22_i48  sha256:13baa7a5b05b5d17
+/-- Atlas table cell `integral_unstable_stems_25_31.n22_i48`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n22_i48 :
@@ -17252,8 +17252,8 @@ theorem integral_unstable_stems_25_31.n22_i48 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n22_i48
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n22_i49  sha256:ebcadad6c58c9fd9
-/-- Atlas table cell `integral_unstable_stems_25_31.n22_i49`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n22_i49  sha256:55223fdb284564e1
+/-- Atlas table cell `integral_unstable_stems_25_31.n22_i49`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n22_i49 :
@@ -17262,8 +17262,8 @@ theorem integral_unstable_stems_25_31.n22_i49 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n22_i49
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n22_i50  sha256:4c92281616ffc04c
-/-- Atlas table cell `integral_unstable_stems_25_31.n22_i50`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n22_i50  sha256:55d44164d7bedd38
+/-- Atlas table cell `integral_unstable_stems_25_31.n22_i50`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/240 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n22_i50 :
@@ -17272,8 +17272,8 @@ theorem integral_unstable_stems_25_31.n22_i50 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n22_i50
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n22_i51  sha256:5f1a30431d978b37
-/-- Atlas table cell `integral_unstable_stems_25_31.n22_i51`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n22_i51  sha256:3d0c48ac1be3e9c9
+/-- Atlas table cell `integral_unstable_stems_25_31.n22_i51`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n22_i51 :
@@ -17282,8 +17282,8 @@ theorem integral_unstable_stems_25_31.n22_i51 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n22_i51
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n22_i52  sha256:f63450ac70ba32e5
-/-- Atlas table cell `integral_unstable_stems_25_31.n22_i52`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n22_i52  sha256:94e76f6f210c32aa
+/-- Atlas table cell `integral_unstable_stems_25_31.n22_i52`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/192 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n22_i52 :
@@ -17292,8 +17292,8 @@ theorem integral_unstable_stems_25_31.n22_i52 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n22_i52
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n22_i53  sha256:e314f88edd2d5bc0
-/-- Atlas table cell `integral_unstable_stems_25_31.n22_i53`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n22_i53  sha256:aea56673433a132f
+/-- Atlas table cell `integral_unstable_stems_25_31.n22_i53`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16320 + Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n22_i53 :
@@ -17302,8 +17302,8 @@ theorem integral_unstable_stems_25_31.n22_i53 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n22_i53
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n23_i48  sha256:648cdab402dc9714
-/-- Atlas table cell `integral_unstable_stems_25_31.n23_i48`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n23_i48  sha256:e5dc8dcbc0f6e6e5
+/-- Atlas table cell `integral_unstable_stems_25_31.n23_i48`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n23_i48 :
@@ -17312,8 +17312,8 @@ theorem integral_unstable_stems_25_31.n23_i48 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n23_i48
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n23_i49  sha256:bbecec45a659ec89
-/-- Atlas table cell `integral_unstable_stems_25_31.n23_i49`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n23_i49  sha256:81aaf48ea35c2037
+/-- Atlas table cell `integral_unstable_stems_25_31.n23_i49`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n23_i49 :
@@ -17322,8 +17322,8 @@ theorem integral_unstable_stems_25_31.n23_i49 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n23_i49
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n23_i50  sha256:292267f9e99047b3
-/-- Atlas table cell `integral_unstable_stems_25_31.n23_i50`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n23_i50  sha256:052d74baa3ce791b
+/-- Atlas table cell `integral_unstable_stems_25_31.n23_i50`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n23_i50 :
@@ -17332,8 +17332,8 @@ theorem integral_unstable_stems_25_31.n23_i50 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n23_i50
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n23_i51  sha256:964f87525caf3e84
-/-- Atlas table cell `integral_unstable_stems_25_31.n23_i51`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n23_i51  sha256:0428dbc58ed6f9aa
+/-- Atlas table cell `integral_unstable_stems_25_31.n23_i51`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n23_i51 :
@@ -17342,8 +17342,8 @@ theorem integral_unstable_stems_25_31.n23_i51 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n23_i51
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n23_i52  sha256:7f4b9292b558e4ec
-/-- Atlas table cell `integral_unstable_stems_25_31.n23_i52`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n23_i52  sha256:0ad104bbd2802f58
+/-- Atlas table cell `integral_unstable_stems_25_31.n23_i52`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n23_i52 :
@@ -17352,8 +17352,8 @@ theorem integral_unstable_stems_25_31.n23_i52 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n23_i52
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n23_i53  sha256:6c8a4ea38ebc0ff8
-/-- Atlas table cell `integral_unstable_stems_25_31.n23_i53`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n23_i53  sha256:aaff1192fbd29e65
+/-- Atlas table cell `integral_unstable_stems_25_31.n23_i53`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/192 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n23_i53 :
@@ -17362,8 +17362,8 @@ theorem integral_unstable_stems_25_31.n23_i53 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n23_i53
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n23_i54  sha256:adb1725d1318c5a5
-/-- Atlas table cell `integral_unstable_stems_25_31.n23_i54`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n23_i54  sha256:25577eeb4e3cf0ed
+/-- Atlas table cell `integral_unstable_stems_25_31.n23_i54`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16320 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n23_i54 :
@@ -17372,8 +17372,8 @@ theorem integral_unstable_stems_25_31.n23_i54 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n23_i54
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n24_i49  sha256:bdb03bc9337102b7
-/-- Atlas table cell `integral_unstable_stems_25_31.n24_i49`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n24_i49  sha256:fe90c4c409500a5a
+/-- Atlas table cell `integral_unstable_stems_25_31.n24_i49`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n24_i49 :
@@ -17382,8 +17382,8 @@ theorem integral_unstable_stems_25_31.n24_i49 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n24_i49
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n24_i50  sha256:3cc3ff82db44370e
-/-- Atlas table cell `integral_unstable_stems_25_31.n24_i50`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n24_i50  sha256:458e1b2c74bef649
+/-- Atlas table cell `integral_unstable_stems_25_31.n24_i50`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/24)^2 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n24_i50 :
@@ -17392,8 +17392,8 @@ theorem integral_unstable_stems_25_31.n24_i50 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n24_i50
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n24_i51  sha256:e8a8a9453c36c725
-/-- Atlas table cell `integral_unstable_stems_25_31.n24_i51`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n24_i51  sha256:a7b5fae51e103f94
+/-- Atlas table cell `integral_unstable_stems_25_31.n24_i51`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n24_i51 :
@@ -17402,8 +17402,8 @@ theorem integral_unstable_stems_25_31.n24_i51 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n24_i51
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n24_i52  sha256:062527cd7aab5212
-/-- Atlas table cell `integral_unstable_stems_25_31.n24_i52`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n24_i52  sha256:271aedf29dc352f8
+/-- Atlas table cell `integral_unstable_stems_25_31.n24_i52`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n24_i52 :
@@ -17412,8 +17412,8 @@ theorem integral_unstable_stems_25_31.n24_i52 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n24_i52
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n24_i53  sha256:a8673f901b67aa26
-/-- Atlas table cell `integral_unstable_stems_25_31.n24_i53`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n24_i53  sha256:8e7beba8f6aa2dc9
+/-- Atlas table cell `integral_unstable_stems_25_31.n24_i53`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n24_i53 :
@@ -17422,8 +17422,8 @@ theorem integral_unstable_stems_25_31.n24_i53 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n24_i53
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n24_i54  sha256:07b1f4bef3dbcd06
-/-- Atlas table cell `integral_unstable_stems_25_31.n24_i54`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n24_i54  sha256:77feefa08bd1be6c
+/-- Atlas table cell `integral_unstable_stems_25_31.n24_i54`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/960 + Z/24 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n24_i54 :
@@ -17432,8 +17432,8 @@ theorem integral_unstable_stems_25_31.n24_i54 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n24_i54
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n24_i55  sha256:4b5486967a29c225
-/-- Atlas table cell `integral_unstable_stems_25_31.n24_i55`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n24_i55  sha256:d6ae41b573451ad8
+/-- Atlas table cell `integral_unstable_stems_25_31.n24_i55`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16320 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n24_i55 :
@@ -17442,8 +17442,8 @@ theorem integral_unstable_stems_25_31.n24_i55 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n24_i55
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n25_i50  sha256:0bcae0e495f37588
-/-- Atlas table cell `integral_unstable_stems_25_31.n25_i50`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n25_i50  sha256:b239de5d81d69172
+/-- Atlas table cell `integral_unstable_stems_25_31.n25_i50`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n25_i50 :
@@ -17452,8 +17452,8 @@ theorem integral_unstable_stems_25_31.n25_i50 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n25_i50
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n25_i51  sha256:dd75b28b1c95be6d
-/-- Atlas table cell `integral_unstable_stems_25_31.n25_i51`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n25_i51  sha256:4a31574eb3480546
+/-- Atlas table cell `integral_unstable_stems_25_31.n25_i51`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n25_i51 :
@@ -17462,8 +17462,8 @@ theorem integral_unstable_stems_25_31.n25_i51 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n25_i51
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n25_i52  sha256:1df7743bf7ab6080
-/-- Atlas table cell `integral_unstable_stems_25_31.n25_i52`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n25_i52  sha256:975055bd324dbf96
+/-- Atlas table cell `integral_unstable_stems_25_31.n25_i52`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n25_i52 :
@@ -17472,8 +17472,8 @@ theorem integral_unstable_stems_25_31.n25_i52 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n25_i52
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n25_i53  sha256:40f8d78082a3a04f
-/-- Atlas table cell `integral_unstable_stems_25_31.n25_i53`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n25_i53  sha256:d6d773584a2aaa52
+/-- Atlas table cell `integral_unstable_stems_25_31.n25_i53`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n25_i53 :
@@ -17482,8 +17482,8 @@ theorem integral_unstable_stems_25_31.n25_i53 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n25_i53
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n25_i54  sha256:7e04077e9e44ff91
-/-- Atlas table cell `integral_unstable_stems_25_31.n25_i54`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n25_i54  sha256:4dcdefd8c16cb8f4
+/-- Atlas table cell `integral_unstable_stems_25_31.n25_i54`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n25_i54 :
@@ -17492,8 +17492,8 @@ theorem integral_unstable_stems_25_31.n25_i54 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n25_i54
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n25_i55  sha256:76e9898c7521cf45
-/-- Atlas table cell `integral_unstable_stems_25_31.n25_i55`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n25_i55  sha256:6d497ccf2196b0a2
+/-- Atlas table cell `integral_unstable_stems_25_31.n25_i55`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/96 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n25_i55 :
@@ -17502,8 +17502,8 @@ theorem integral_unstable_stems_25_31.n25_i55 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n25_i55
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n25_i56  sha256:58ef98b5d3dce82d
-/-- Atlas table cell `integral_unstable_stems_25_31.n25_i56`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n25_i56  sha256:e6a9b5b597ba7998
+/-- Atlas table cell `integral_unstable_stems_25_31.n25_i56`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16320 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n25_i56 :
@@ -17512,8 +17512,8 @@ theorem integral_unstable_stems_25_31.n25_i56 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n25_i56
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n26_i51  sha256:931bab5b9d0f6db1
-/-- Atlas table cell `integral_unstable_stems_25_31.n26_i51`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n26_i51  sha256:f2c278d804c25c13
+/-- Atlas table cell `integral_unstable_stems_25_31.n26_i51`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n26_i51 :
@@ -17522,8 +17522,8 @@ theorem integral_unstable_stems_25_31.n26_i51 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n26_i51
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n26_i52  sha256:569b024cb20f4c72
-/-- Atlas table cell `integral_unstable_stems_25_31.n26_i52`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n26_i52  sha256:bd36a8f206c3e300
+/-- Atlas table cell `integral_unstable_stems_25_31.n26_i52`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/12 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n26_i52 :
@@ -17532,8 +17532,8 @@ theorem integral_unstable_stems_25_31.n26_i52 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n26_i52
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n26_i53  sha256:44e2091bc2ced62f
-/-- Atlas table cell `integral_unstable_stems_25_31.n26_i53`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n26_i53  sha256:9e12cf26bb9923ef
+/-- Atlas table cell `integral_unstable_stems_25_31.n26_i53`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n26_i53 :
@@ -17542,8 +17542,8 @@ theorem integral_unstable_stems_25_31.n26_i53 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n26_i53
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n26_i54  sha256:f1a1eb709de50eb4
-/-- Atlas table cell `integral_unstable_stems_25_31.n26_i54`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n26_i54  sha256:086382d0a16e3278
+/-- Atlas table cell `integral_unstable_stems_25_31.n26_i54`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n26_i54 :
@@ -17552,8 +17552,8 @@ theorem integral_unstable_stems_25_31.n26_i54 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n26_i54
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n26_i55  sha256:b03a650b8d179a7d
-/-- Atlas table cell `integral_unstable_stems_25_31.n26_i55`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n26_i55  sha256:fa8cfa13ebd66a21
+/-- Atlas table cell `integral_unstable_stems_25_31.n26_i55`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n26_i55 :
@@ -17562,8 +17562,8 @@ theorem integral_unstable_stems_25_31.n26_i55 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n26_i55
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n26_i56  sha256:a4b65c95fa5bd2f8
-/-- Atlas table cell `integral_unstable_stems_25_31.n26_i56`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n26_i56  sha256:6c1d671cb87576b3
+/-- Atlas table cell `integral_unstable_stems_25_31.n26_i56`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/96. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n26_i56 :
@@ -17572,8 +17572,8 @@ theorem integral_unstable_stems_25_31.n26_i56 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n26_i56
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n26_i57  sha256:4abea2bebac89044
-/-- Atlas table cell `integral_unstable_stems_25_31.n26_i57`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n26_i57  sha256:3f52b4a129cfa881
+/-- Atlas table cell `integral_unstable_stems_25_31.n26_i57`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16320 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n26_i57 :
@@ -17582,8 +17582,8 @@ theorem integral_unstable_stems_25_31.n26_i57 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n26_i57
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n27_i53  sha256:d2839b0799f30e3b
-/-- Atlas table cell `integral_unstable_stems_25_31.n27_i53`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n27_i53  sha256:02b72717dec006c9
+/-- Atlas table cell `integral_unstable_stems_25_31.n27_i53`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n27_i53 :
@@ -17592,8 +17592,8 @@ theorem integral_unstable_stems_25_31.n27_i53 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n27_i53
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n27_i54  sha256:aaafeb81347f189c
-/-- Atlas table cell `integral_unstable_stems_25_31.n27_i54`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n27_i54  sha256:5050045cd4233509
+/-- Atlas table cell `integral_unstable_stems_25_31.n27_i54`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n27_i54 :
@@ -17602,8 +17602,8 @@ theorem integral_unstable_stems_25_31.n27_i54 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n27_i54
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n27_i55  sha256:e4614c1ab8545063
-/-- Atlas table cell `integral_unstable_stems_25_31.n27_i55`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n27_i55  sha256:0762aa3e0545059d
+/-- Atlas table cell `integral_unstable_stems_25_31.n27_i55`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n27_i55 :
@@ -17612,8 +17612,8 @@ theorem integral_unstable_stems_25_31.n27_i55 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n27_i55
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n27_i56  sha256:fe94738a5cecf734
-/-- Atlas table cell `integral_unstable_stems_25_31.n27_i56`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n27_i56  sha256:270663c73f003da8
+/-- Atlas table cell `integral_unstable_stems_25_31.n27_i56`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n27_i56 :
@@ -17622,8 +17622,8 @@ theorem integral_unstable_stems_25_31.n27_i56 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n27_i56
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n27_i57  sha256:80df82afd1ae693e
-/-- Atlas table cell `integral_unstable_stems_25_31.n27_i57`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n27_i57  sha256:04923db10e3eff89
+/-- Atlas table cell `integral_unstable_stems_25_31.n27_i57`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/96. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n27_i57 :
@@ -17632,8 +17632,8 @@ theorem integral_unstable_stems_25_31.n27_i57 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n27_i57
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n27_i58  sha256:1849a06d79da71db
-/-- Atlas table cell `integral_unstable_stems_25_31.n27_i58`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n27_i58  sha256:5f9b697757dff20b
+/-- Atlas table cell `integral_unstable_stems_25_31.n27_i58`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16320 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n27_i58 :
@@ -17642,8 +17642,8 @@ theorem integral_unstable_stems_25_31.n27_i58 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n27_i58
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n28_i55  sha256:3b7eb7ba68df7ea4
-/-- Atlas table cell `integral_unstable_stems_25_31.n28_i55`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n28_i55  sha256:5cc0977bc048fb1b
+/-- Atlas table cell `integral_unstable_stems_25_31.n28_i55`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + Z/24. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n28_i55 :
@@ -17652,8 +17652,8 @@ theorem integral_unstable_stems_25_31.n28_i55 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n28_i55
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n28_i56  sha256:94861de3d0fd1750
-/-- Atlas table cell `integral_unstable_stems_25_31.n28_i56`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n28_i56  sha256:3c6713a3d24391d6
+/-- Atlas table cell `integral_unstable_stems_25_31.n28_i56`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n28_i56 :
@@ -17662,8 +17662,8 @@ theorem integral_unstable_stems_25_31.n28_i56 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n28_i56
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n28_i57  sha256:1b08c7d033321e04
-/-- Atlas table cell `integral_unstable_stems_25_31.n28_i57`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n28_i57  sha256:8e7a104f89dc2d29
+/-- Atlas table cell `integral_unstable_stems_25_31.n28_i57`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n28_i57 :
@@ -17672,8 +17672,8 @@ theorem integral_unstable_stems_25_31.n28_i57 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n28_i57
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n28_i58  sha256:7a6c2953ad1dabd5
-/-- Atlas table cell `integral_unstable_stems_25_31.n28_i58`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n28_i58  sha256:9c69aa9e4dd477df
+/-- Atlas table cell `integral_unstable_stems_25_31.n28_i58`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/96 + Z/12. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n28_i58 :
@@ -17682,8 +17682,8 @@ theorem integral_unstable_stems_25_31.n28_i58 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n28_i58
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n28_i59  sha256:ee86179b6b246621
-/-- Atlas table cell `integral_unstable_stems_25_31.n28_i59`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n28_i59  sha256:5b3776f0b12ba30d
+/-- Atlas table cell `integral_unstable_stems_25_31.n28_i59`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16320 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n28_i59 :
@@ -17692,8 +17692,8 @@ theorem integral_unstable_stems_25_31.n28_i59 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n28_i59
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n29_i57  sha256:4a8bf73323b2d1a3
-/-- Atlas table cell `integral_unstable_stems_25_31.n29_i57`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n29_i57  sha256:18628aca2def50af
+/-- Atlas table cell `integral_unstable_stems_25_31.n29_i57`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n29_i57 :
@@ -17702,8 +17702,8 @@ theorem integral_unstable_stems_25_31.n29_i57 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n29_i57
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n29_i58  sha256:9f8060a014fcc6d2
-/-- Atlas table cell `integral_unstable_stems_25_31.n29_i58`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n29_i58  sha256:749addeeb83a8650
+/-- Atlas table cell `integral_unstable_stems_25_31.n29_i58`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n29_i58 :
@@ -17712,8 +17712,8 @@ theorem integral_unstable_stems_25_31.n29_i58 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n29_i58
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n29_i59  sha256:2773dbad4378352c
-/-- Atlas table cell `integral_unstable_stems_25_31.n29_i59`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n29_i59  sha256:1576feea15806c0d
+/-- Atlas table cell `integral_unstable_stems_25_31.n29_i59`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/48. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n29_i59 :
@@ -17722,8 +17722,8 @@ theorem integral_unstable_stems_25_31.n29_i59 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n29_i59
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n29_i60  sha256:8cb2b4ba4e8bd9c6
-/-- Atlas table cell `integral_unstable_stems_25_31.n29_i60`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n29_i60  sha256:19c9e21e2f9c02d6
+/-- Atlas table cell `integral_unstable_stems_25_31.n29_i60`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16320 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n29_i60 :
@@ -17732,8 +17732,8 @@ theorem integral_unstable_stems_25_31.n29_i60 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n29_i60
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n30_i59  sha256:115de5bad1160ed6
-/-- Atlas table cell `integral_unstable_stems_25_31.n30_i59`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n30_i59  sha256:707170ea905e1659
+/-- Atlas table cell `integral_unstable_stems_25_31.n30_i59`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n30_i59 :
@@ -17742,8 +17742,8 @@ theorem integral_unstable_stems_25_31.n30_i59 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n30_i59
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n30_i60  sha256:2aa317854c4b5c60
-/-- Atlas table cell `integral_unstable_stems_25_31.n30_i60`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n30_i60  sha256:dbf012b50750a5d4
+/-- Atlas table cell `integral_unstable_stems_25_31.n30_i60`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n30_i60 :
@@ -17752,8 +17752,8 @@ theorem integral_unstable_stems_25_31.n30_i60 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n30_i60
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n30_i61  sha256:a4d5229cbef458b7
-/-- Atlas table cell `integral_unstable_stems_25_31.n30_i61`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n30_i61  sha256:8bc6fe6bd2d32569
+/-- Atlas table cell `integral_unstable_stems_25_31.n30_i61`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16320 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n30_i61 :
@@ -17762,8 +17762,8 @@ theorem integral_unstable_stems_25_31.n30_i61 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n30_i61
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n31_i61  sha256:9001bd854099039b
-/-- Atlas table cell `integral_unstable_stems_25_31.n31_i61`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n31_i61  sha256:36515643d0f6be3b
+/-- Atlas table cell `integral_unstable_stems_25_31.n31_i61`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n31_i61 :
@@ -17772,8 +17772,8 @@ theorem integral_unstable_stems_25_31.n31_i61 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n31_i61
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n31_i62  sha256:fd667f6bb41a85cf
-/-- Atlas table cell `integral_unstable_stems_25_31.n31_i62`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n31_i62  sha256:867fbccb5670374a
+/-- Atlas table cell `integral_unstable_stems_25_31.n31_i62`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16320 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n31_i62 :
@@ -17782,8 +17782,8 @@ theorem integral_unstable_stems_25_31.n31_i62 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n31_i62
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n32_i63  sha256:dba56244509e2f7d
-/-- Atlas table cell `integral_unstable_stems_25_31.n32_i63`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n32_i63  sha256:c4afd8aeaf2e5bc7
+/-- Atlas table cell `integral_unstable_stems_25_31.n32_i63`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + Z/16320 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n32_i63 :
@@ -17792,8 +17792,8 @@ theorem integral_unstable_stems_25_31.n32_i63 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n32_i63
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n3_i28  sha256:05c165509b43e661
-/-- Atlas table cell `integral_unstable_stems_25_31.n3_i28`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n3_i28  sha256:d9301e4620efd04d
+/-- Atlas table cell `integral_unstable_stems_25_31.n3_i28`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n3_i28 :
@@ -17802,8 +17802,8 @@ theorem integral_unstable_stems_25_31.n3_i28 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n3_i28
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n3_i29  sha256:d9762dbe9b4defc0
-/-- Atlas table cell `integral_unstable_stems_25_31.n3_i29`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n3_i29  sha256:b912b52ad3bb0a29
+/-- Atlas table cell `integral_unstable_stems_25_31.n3_i29`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/12 + Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n3_i29 :
@@ -17812,8 +17812,8 @@ theorem integral_unstable_stems_25_31.n3_i29 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n3_i29
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n3_i30  sha256:fb756c25c51e3fb8
-/-- Atlas table cell `integral_unstable_stems_25_31.n3_i30`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n3_i30  sha256:e1ebc122413ed6e3
+/-- Atlas table cell `integral_unstable_stems_25_31.n3_i30`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/12 + Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n3_i30 :
@@ -17822,8 +17822,8 @@ theorem integral_unstable_stems_25_31.n3_i30 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n3_i30
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n3_i31  sha256:9f159462c57a54f3
-/-- Atlas table cell `integral_unstable_stems_25_31.n3_i31`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n3_i31  sha256:85b15a4cd201c6e8
+/-- Atlas table cell `integral_unstable_stems_25_31.n3_i31`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n3_i31 :
@@ -17832,8 +17832,8 @@ theorem integral_unstable_stems_25_31.n3_i31 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n3_i31
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n3_i32  sha256:d5ec6129d66a8706
-/-- Atlas table cell `integral_unstable_stems_25_31.n3_i32`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n3_i32  sha256:a2d1aa1e89150ce1
+/-- Atlas table cell `integral_unstable_stems_25_31.n3_i32`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n3_i32 :
@@ -17842,8 +17842,8 @@ theorem integral_unstable_stems_25_31.n3_i32 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n3_i32
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n3_i33  sha256:0534bd8b9c4bffd1
-/-- Atlas table cell `integral_unstable_stems_25_31.n3_i33`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n3_i33  sha256:1a6b8b084010cc4a
+/-- Atlas table cell `integral_unstable_stems_25_31.n3_i33`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/60 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n3_i33 :
@@ -17852,8 +17852,8 @@ theorem integral_unstable_stems_25_31.n3_i33 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n3_i33
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n3_i34  sha256:4d3d8e104e130600
-/-- Atlas table cell `integral_unstable_stems_25_31.n3_i34`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n3_i34  sha256:55fb43ba3695a71a
+/-- Atlas table cell `integral_unstable_stems_25_31.n3_i34`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/510 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n3_i34 :
@@ -17862,8 +17862,8 @@ theorem integral_unstable_stems_25_31.n3_i34 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n3_i34
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n4_i29  sha256:57408cf2013397e2
-/-- Atlas table cell `integral_unstable_stems_25_31.n4_i29`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n4_i29  sha256:9cac578e296b3f88
+/-- Atlas table cell `integral_unstable_stems_25_31.n4_i29`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/72 + Z/4 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n4_i29 :
@@ -17872,8 +17872,8 @@ theorem integral_unstable_stems_25_31.n4_i29 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n4_i29
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n4_i30  sha256:666feba0ccf0dcbb
-/-- Atlas table cell `integral_unstable_stems_25_31.n4_i30`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n4_i30  sha256:a2ca198b2d8f99ec
+/-- Atlas table cell `integral_unstable_stems_25_31.n4_i30`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/32760 + Z/24 + Z/12 + Z/6 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n4_i30 :
@@ -17882,8 +17882,8 @@ theorem integral_unstable_stems_25_31.n4_i30 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n4_i30
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n4_i31  sha256:13de5ee2785cd1e7
-/-- Atlas table cell `integral_unstable_stems_25_31.n4_i31`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n4_i31  sha256:35ba64511bd1d149
+/-- Atlas table cell `integral_unstable_stems_25_31.n4_i31`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/12 + (Z/6)^2 + (Z/2)^8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n4_i31 :
@@ -17892,8 +17892,8 @@ theorem integral_unstable_stems_25_31.n4_i31 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n4_i31
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n4_i32  sha256:7dbb758732bbe827
-/-- Atlas table cell `integral_unstable_stems_25_31.n4_i32`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n4_i32  sha256:8ac5fd55bd29ca8d
+/-- Atlas table cell `integral_unstable_stems_25_31.n4_i32`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8 + Z/4 + (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n4_i32 :
@@ -17902,8 +17902,8 @@ theorem integral_unstable_stems_25_31.n4_i32 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n4_i32
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n4_i33  sha256:f25c51bffadb4f9a
-/-- Atlas table cell `integral_unstable_stems_25_31.n4_i33`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n4_i33  sha256:20a20843a770a342
+/-- Atlas table cell `integral_unstable_stems_25_31.n4_i33`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/2)^9. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n4_i33 :
@@ -17912,8 +17912,8 @@ theorem integral_unstable_stems_25_31.n4_i33 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n4_i33
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n4_i34  sha256:09814832fff7db3c
-/-- Atlas table cell `integral_unstable_stems_25_31.n4_i34`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n4_i34  sha256:df12305573f876a4
+/-- Atlas table cell `integral_unstable_stems_25_31.n4_i34`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/120 + Z/24 + Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n4_i34 :
@@ -17922,8 +17922,8 @@ theorem integral_unstable_stems_25_31.n4_i34 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n4_i34
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n4_i35  sha256:4c97076c80b392ff
-/-- Atlas table cell `integral_unstable_stems_25_31.n4_i35`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n4_i35  sha256:70e1c8317502c0b2
+/-- Atlas table cell `integral_unstable_stems_25_31.n4_i35`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/510 + (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n4_i35 :
@@ -17932,8 +17932,8 @@ theorem integral_unstable_stems_25_31.n4_i35 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n4_i35
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n5_i30  sha256:238b5656d3554186
-/-- Atlas table cell `integral_unstable_stems_25_31.n5_i30`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n5_i30  sha256:2bc518117cc2d6dd
+/-- Atlas table cell `integral_unstable_stems_25_31.n5_i30`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n5_i30 :
@@ -17942,8 +17942,8 @@ theorem integral_unstable_stems_25_31.n5_i30 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n5_i30
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n5_i31  sha256:997bc563679bdb2a
-/-- Atlas table cell `integral_unstable_stems_25_31.n5_i31`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n5_i31  sha256:b1345b34ccbeb1d5
+/-- Atlas table cell `integral_unstable_stems_25_31.n5_i31`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n5_i31 :
@@ -17952,8 +17952,8 @@ theorem integral_unstable_stems_25_31.n5_i31 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n5_i31
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n5_i32  sha256:6f43584ddc6ec295
-/-- Atlas table cell `integral_unstable_stems_25_31.n5_i32`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n5_i32  sha256:4235be342a5020b4
+/-- Atlas table cell `integral_unstable_stems_25_31.n5_i32`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n5_i32 :
@@ -17962,8 +17962,8 @@ theorem integral_unstable_stems_25_31.n5_i32 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n5_i32
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n5_i33  sha256:01eb1ad108d2d593
-/-- Atlas table cell `integral_unstable_stems_25_31.n5_i33`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n5_i33  sha256:11acb8069e3bb079
+/-- Atlas table cell `integral_unstable_stems_25_31.n5_i33`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n5_i33 :
@@ -17972,8 +17972,8 @@ theorem integral_unstable_stems_25_31.n5_i33 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n5_i33
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n5_i34  sha256:2c38b883e0dcc99d
-/-- Atlas table cell `integral_unstable_stems_25_31.n5_i34`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n5_i34  sha256:23f33612957a300a
+/-- Atlas table cell `integral_unstable_stems_25_31.n5_i34`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n5_i34 :
@@ -17982,8 +17982,8 @@ theorem integral_unstable_stems_25_31.n5_i34 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n5_i34
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n5_i35  sha256:d8ea38645c097cf4
-/-- Atlas table cell `integral_unstable_stems_25_31.n5_i35`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n5_i35  sha256:ec0f660d5de5bcfc
+/-- Atlas table cell `integral_unstable_stems_25_31.n5_i35`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/120 + Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n5_i35 :
@@ -17992,8 +17992,8 @@ theorem integral_unstable_stems_25_31.n5_i35 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n5_i35
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n5_i36  sha256:166c155042df25e3
-/-- Atlas table cell `integral_unstable_stems_25_31.n5_i36`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n5_i36  sha256:9af39e3d12a3bc31
+/-- Atlas table cell `integral_unstable_stems_25_31.n5_i36`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/510 + Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n5_i36 :
@@ -18002,8 +18002,8 @@ theorem integral_unstable_stems_25_31.n5_i36 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n5_i36
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n6_i31  sha256:768a4bebde3a96e8
-/-- Atlas table cell `integral_unstable_stems_25_31.n6_i31`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n6_i31  sha256:b134b4b62ebe9947
+/-- Atlas table cell `integral_unstable_stems_25_31.n6_i31`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + Z/4 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n6_i31 :
@@ -18012,8 +18012,8 @@ theorem integral_unstable_stems_25_31.n6_i31 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n6_i31
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n6_i32  sha256:7df08d8eda5c4bad
-/-- Atlas table cell `integral_unstable_stems_25_31.n6_i32`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n6_i32  sha256:ac9be059999001b9
+/-- Atlas table cell `integral_unstable_stems_25_31.n6_i32`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/4)^2 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n6_i32 :
@@ -18022,8 +18022,8 @@ theorem integral_unstable_stems_25_31.n6_i32 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n6_i32
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n6_i33  sha256:a003c1d1f6c02f04
-/-- Atlas table cell `integral_unstable_stems_25_31.n6_i33`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n6_i33  sha256:25c7eb4579afcefa
+/-- Atlas table cell `integral_unstable_stems_25_31.n6_i33`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/48 + Z/24 + Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n6_i33 :
@@ -18032,8 +18032,8 @@ theorem integral_unstable_stems_25_31.n6_i33 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n6_i33
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n6_i34  sha256:5dfac1bde1156bc4
-/-- Atlas table cell `integral_unstable_stems_25_31.n6_i34`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n6_i34  sha256:60b17826e0861575
+/-- Atlas table cell `integral_unstable_stems_25_31.n6_i34`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/65520 + Z/24 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n6_i34 :
@@ -18042,8 +18042,8 @@ theorem integral_unstable_stems_25_31.n6_i34 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n6_i34
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n6_i35  sha256:32cd61884d5a414b
-/-- Atlas table cell `integral_unstable_stems_25_31.n6_i35`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n6_i35  sha256:900af497d90cd662
+/-- Atlas table cell `integral_unstable_stems_25_31.n6_i35`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/12 + Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n6_i35 :
@@ -18052,8 +18052,8 @@ theorem integral_unstable_stems_25_31.n6_i35 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n6_i35
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n6_i36  sha256:975f60eca0784f71
-/-- Atlas table cell `integral_unstable_stems_25_31.n6_i36`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n6_i36  sha256:b3f783b8ac7b0fe2
+/-- Atlas table cell `integral_unstable_stems_25_31.n6_i36`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/120 + Z/12 + Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n6_i36 :
@@ -18062,8 +18062,8 @@ theorem integral_unstable_stems_25_31.n6_i36 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n6_i36
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n6_i37  sha256:8cb05f38041e27fb
-/-- Atlas table cell `integral_unstable_stems_25_31.n6_i37`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n6_i37  sha256:0298db1a3f6fe7cd
+/-- Atlas table cell `integral_unstable_stems_25_31.n6_i37`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/2040 + (Z/12)^2 + Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n6_i37 :
@@ -18072,8 +18072,8 @@ theorem integral_unstable_stems_25_31.n6_i37 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n6_i37
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n7_i32  sha256:77a4153b4731be0b
-/-- Atlas table cell `integral_unstable_stems_25_31.n7_i32`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n7_i32  sha256:010bd6d43a6ca850
+/-- Atlas table cell `integral_unstable_stems_25_31.n7_i32`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8 + Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n7_i32 :
@@ -18082,8 +18082,8 @@ theorem integral_unstable_stems_25_31.n7_i32 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n7_i32
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n7_i33  sha256:2a2a0105d75233c3
-/-- Atlas table cell `integral_unstable_stems_25_31.n7_i33`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n7_i33  sha256:ca7b3f6065d30f5d
+/-- Atlas table cell `integral_unstable_stems_25_31.n7_i33`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n7_i33 :
@@ -18092,8 +18092,8 @@ theorem integral_unstable_stems_25_31.n7_i33 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n7_i33
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n7_i34  sha256:c3530ea6d2950189
-/-- Atlas table cell `integral_unstable_stems_25_31.n7_i34`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n7_i34  sha256:1da1b5e56aa9c6af
+/-- Atlas table cell `integral_unstable_stems_25_31.n7_i34`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n7_i34 :
@@ -18102,8 +18102,8 @@ theorem integral_unstable_stems_25_31.n7_i34 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n7_i34
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n7_i35  sha256:aed51d28f4bdf1ec
-/-- Atlas table cell `integral_unstable_stems_25_31.n7_i35`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n7_i35  sha256:fc4a48c815bc073d
+/-- Atlas table cell `integral_unstable_stems_25_31.n7_i35`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n7_i35 :
@@ -18112,8 +18112,8 @@ theorem integral_unstable_stems_25_31.n7_i35 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n7_i35
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n7_i36  sha256:28b248e6ef41b21b
-/-- Atlas table cell `integral_unstable_stems_25_31.n7_i36`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n7_i36  sha256:55fe22ad185fdf98
+/-- Atlas table cell `integral_unstable_stems_25_31.n7_i36`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n7_i36 :
@@ -18122,8 +18122,8 @@ theorem integral_unstable_stems_25_31.n7_i36 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n7_i36
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n7_i37  sha256:603851ca890da42e
-/-- Atlas table cell `integral_unstable_stems_25_31.n7_i37`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n7_i37  sha256:e241b21922b6493c
+/-- Atlas table cell `integral_unstable_stems_25_31.n7_i37`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/120 + Z/24 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n7_i37 :
@@ -18132,8 +18132,8 @@ theorem integral_unstable_stems_25_31.n7_i37 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n7_i37
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n7_i38  sha256:2c4d09d9ae01995e
-/-- Atlas table cell `integral_unstable_stems_25_31.n7_i38`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n7_i38  sha256:88e314a2c318351d
+/-- Atlas table cell `integral_unstable_stems_25_31.n7_i38`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/2040 + Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n7_i38 :
@@ -18142,8 +18142,8 @@ theorem integral_unstable_stems_25_31.n7_i38 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n7_i38
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n8_i33  sha256:676e1b394e3039dd
-/-- Atlas table cell `integral_unstable_stems_25_31.n8_i33`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n8_i33  sha256:24114412ed7fdeec
+/-- Atlas table cell `integral_unstable_stems_25_31.n8_i33`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/8)^3 + Z/4 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n8_i33 :
@@ -18152,8 +18152,8 @@ theorem integral_unstable_stems_25_31.n8_i33 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n8_i33
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n8_i34  sha256:c5c6e13b19b29fd2
-/-- Atlas table cell `integral_unstable_stems_25_31.n8_i34`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n8_i34  sha256:1a64605f9f136c69
+/-- Atlas table cell `integral_unstable_stems_25_31.n8_i34`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/264 + Z/24 + (Z/2)^8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n8_i34 :
@@ -18162,8 +18162,8 @@ theorem integral_unstable_stems_25_31.n8_i34 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n8_i34
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n8_i35  sha256:678cd5fd7b2c37b5
-/-- Atlas table cell `integral_unstable_stems_25_31.n8_i35`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n8_i35  sha256:05dc404aeb08fef6
+/-- Atlas table cell `integral_unstable_stems_25_31.n8_i35`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/24)^2 + Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n8_i35 :
@@ -18172,8 +18172,8 @@ theorem integral_unstable_stems_25_31.n8_i35 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n8_i35
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n8_i36  sha256:c9a2d55533d5186f
-/-- Atlas table cell `integral_unstable_stems_25_31.n8_i36`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n8_i36  sha256:f2f8a6c3a870fc2c
+/-- Atlas table cell `integral_unstable_stems_25_31.n8_i36`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n8_i36 :
@@ -18182,8 +18182,8 @@ theorem integral_unstable_stems_25_31.n8_i36 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n8_i36
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n8_i37  sha256:df235cb043de08ab
-/-- Atlas table cell `integral_unstable_stems_25_31.n8_i37`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n8_i37  sha256:f3fe7818127faef6
+/-- Atlas table cell `integral_unstable_stems_25_31.n8_i37`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/48 + Z/8 + (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n8_i37 :
@@ -18192,8 +18192,8 @@ theorem integral_unstable_stems_25_31.n8_i37 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n8_i37
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n8_i38  sha256:7f1f5db08e53996e
-/-- Atlas table cell `integral_unstable_stems_25_31.n8_i38`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n8_i38  sha256:f7331219d9684af8
+/-- Atlas table cell `integral_unstable_stems_25_31.n8_i38`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/65520 + Z/120 + (Z/24)^2 + (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n8_i38 :
@@ -18202,8 +18202,8 @@ theorem integral_unstable_stems_25_31.n8_i38 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n8_i38
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n8_i39  sha256:6ef40ca79260b725
-/-- Atlas table cell `integral_unstable_stems_25_31.n8_i39`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n8_i39  sha256:1f628825953869a5
+/-- Atlas table cell `integral_unstable_stems_25_31.n8_i39`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/2040 + Z/6 + (Z/2)^9. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n8_i39 :
@@ -18212,8 +18212,8 @@ theorem integral_unstable_stems_25_31.n8_i39 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n8_i39
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n9_i34  sha256:ee8e92c1589b44d3
-/-- Atlas table cell `integral_unstable_stems_25_31.n9_i34`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n9_i34  sha256:bba90c2edf0211da
+/-- Atlas table cell `integral_unstable_stems_25_31.n9_i34`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8 + Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n9_i34 :
@@ -18222,8 +18222,8 @@ theorem integral_unstable_stems_25_31.n9_i34 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n9_i34
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n9_i35  sha256:aceafa34ee7db5ad
-/-- Atlas table cell `integral_unstable_stems_25_31.n9_i35`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n9_i35  sha256:f406fa5cc04c1f1e
+/-- Atlas table cell `integral_unstable_stems_25_31.n9_i35`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + Z/6 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n9_i35 :
@@ -18232,8 +18232,8 @@ theorem integral_unstable_stems_25_31.n9_i35 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n9_i35
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n9_i36  sha256:220c36857d00911d
-/-- Atlas table cell `integral_unstable_stems_25_31.n9_i36`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n9_i36  sha256:caa88accccc0efbb
+/-- Atlas table cell `integral_unstable_stems_25_31.n9_i36`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n9_i36 :
@@ -18242,8 +18242,8 @@ theorem integral_unstable_stems_25_31.n9_i36 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n9_i36
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n9_i37  sha256:9ee6aa0ec94378ad
-/-- Atlas table cell `integral_unstable_stems_25_31.n9_i37`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n9_i37  sha256:4c8bf1e1735fc320
+/-- Atlas table cell `integral_unstable_stems_25_31.n9_i37`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n9_i37 :
@@ -18252,8 +18252,8 @@ theorem integral_unstable_stems_25_31.n9_i37 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n9_i37
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n9_i38  sha256:f229189cfe0af751
-/-- Atlas table cell `integral_unstable_stems_25_31.n9_i38`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n9_i38  sha256:47dc87bf6ec0771d
+/-- Atlas table cell `integral_unstable_stems_25_31.n9_i38`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/48 + Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n9_i38 :
@@ -18262,8 +18262,8 @@ theorem integral_unstable_stems_25_31.n9_i38 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n9_i38
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n9_i39  sha256:e9fd583a6f80d6a9
-/-- Atlas table cell `integral_unstable_stems_25_31.n9_i39`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n9_i39  sha256:cf36df1027d8fddc
+/-- Atlas table cell `integral_unstable_stems_25_31.n9_i39`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/48 + Z/24 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n9_i39 :
@@ -18272,8 +18272,8 @@ theorem integral_unstable_stems_25_31.n9_i39 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n9_i39
 
--- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n9_i40  sha256:2b52b8f2cccdf93d
-/-- Atlas table cell `integral_unstable_stems_25_31.n9_i40`: Integral unstable groups in the 25- to 31-stems, from their primary parts.
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_25_31.n9_i40  sha256:c13bd1a10274b844
+/-- Atlas table cell `integral_unstable_stems_25_31.n9_i40`: Integral unstable groups in the 25- to 31-stems, from primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/4080 + Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_25_31/). -/
 theorem integral_unstable_stems_25_31.n9_i40 :

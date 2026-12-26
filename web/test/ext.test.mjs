@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { curves } from "../lib/curves.mjs";
 import { gunzipSync } from "node:zlib";
-import { atTauOne, classesModTau, classesOverC, classText, extChart, extName, groupText, inWeight, LEAN_TO, leanVerified, nameOf, twoExponents, twoLength } from "../lib/ext.mjs";
+import { atTauOne, classesModTau, classesOverC, classText, edgeStem, extChart, extName, groupText, inWeight, LEAN_TO, leanVerified, nameOf, twoExponents, twoLength } from "../lib/ext.mjs";
 import { heightBands, lowestHeight, oddChart, oddClasses, oddName } from "../lib/odd.mjs";
 
 const file = (n) => readFileSync(new URL(`../../data/ext/${n}`, import.meta.url));
@@ -167,6 +167,16 @@ test("the chart has a circle for every class but the end of the h₀-tower and t
         .sort(),
     );
   }
+});
+
+test("Adams's edge: no class above it, one on each step, and the steps are drawn only where they are asked for", () => {
+  const top = Math.floor(names.last_stem / 2);
+  for (let f = 1; f <= top; f++) {
+    const stems = classical.filter((c) => c.f === f && c.stem > 0).map((c) => c.stem);
+    assert.equal(Math.min(...stems), edgeStem(f), `filtration ${f}`);
+  }
+  assert.match(extChart(classical, 32, 63, undefined, edgeStem), /class="edge"/);
+  assert.doesNotMatch(extChart(motivic, 32, 63), /class="edge"/);
 });
 
 test("the cost of the program: rows in order, never cheaper with a longer range, and a curve for each run", () => {

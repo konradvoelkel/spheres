@@ -31,7 +31,7 @@ and the framing restricts on each to the Lie framing. So 24 copies of $\nu$ boun
 
 The surface does not show that $12\nu\neq0$. For this one needs an invariant that is defined on the whole stem and takes a value of order 24 on $\nu$.
 
-Adams's e-invariant does it. In its complex form it sends the J-image of a generator of $\pi_3(U)$ to $\pm B_2/2=\pm1/12$ in $\mathbb{Q}/\mathbb{Z}$, where $B_2=1/6$ is the second Bernoulli number. So the order of the stem is divisible by 12. The same construction with real K-theory gains the missing factor 2 ([Hatcher, Vector Bundles and K-Theory](/refs/#ref-HatcherVBKT), Theorem 4.7 and §4.1). The two halves together
+Adams's e-invariant does it. In its complex form it sends the J-image of a generator of $\pi_3(U)$ to $\pm B_2/2=\pm1/12$ in $\mathbb{Q}/\mathbb{Z}$, where $B_2=1/6$ is the second Bernoulli number. So the order of the stem is divisible by 12. The same construction with real K-theory gains the missing factor 2: in this stem the complex invariant is twice the real one ([Adams 1966](/refs/#ref-Adams1966), Proposition 7.14, p. 44; [Hatcher, Vector Bundles and K-Theory](/refs/#ref-HatcherVBKT), Theorem 4.7 and §4.1). The two halves together
 give 24.
 
 This argument works in every stem $4n-1$. It is the subject of the essay on [the image of J](/notes/image-of-j/). By Euler's formula $\zeta(1-2n)=-B_{2n}/2n$ one can also say that 24 is the denominator of
@@ -48,7 +48,7 @@ This is the first case of a rule. For even $n$ let $w_n$ be the largest $m$ such
 | $w_n$ | 24 | 240 | 504 | 480 | 264 | 65520 | 24 |
 | stem $2n-1$ | 3 | 7 | 11 | 15 | 19 | 23 | 27 |
 
-The number $w_n$ is the order of the [image of J](/notes/image-of-j/) in the stem $2n-1$. The definition is known from the K-theory of number rings ([Snaith 2005](/refs/#ref-Snaith2005RelativeK0), p. 2 of the preprint), and the proof is elementary:
+The number $w_n$ is the order of the [image of J](/notes/image-of-j/) in the stem $2n-1$. Adams introduced it as $m(n)$, by its prime factors, and characterized it as the highest common factor of the numbers $k^N(k^n-1)$ for all $k$ and a large $N$ ([Adams 1966](/refs/#ref-Adams1966), pp. 53–54, from part II of the series). The definition with units is also used in the K-theory of number rings ([Snaith 2005](/refs/#ref-Snaith2005RelativeK0), p. 2 of the preprint). The proof is elementary:
 
 - **An odd prime $p$.** The units modulo $p^r$ form a cyclic group of order $p^{r-1}(p-1)$. So $a^n\equiv1$ holds for all of them exactly if $p-1$ divides $n$ and $p^{r-1}$ divides $n$. If $p-1$ divides $n$, then $w_n$ contains $p$ once more often than $n$ does; otherwise it does not contain $p$.
 - **The prime 2.** For $r\geq3$ the largest order of a unit modulo $2^r$ is $2^{r-2}$. So $w_n$ contains 2 two times more often than $n$ does.
@@ -56,6 +56,26 @@ The number $w_n$ is the order of the [image of J](/notes/image-of-j/) in the ste
 By the theorem of von Staudt and Clausen the same powers of primes make up the denominator of $B_n/2n$. For $n=2$ the primes with $p-1$ dividing $2$ are 2 and 3, and $w_2=2^3\cdot3$.
 
 This describes the number; it does not prove that the group has this order. The link is K-theory: the Adams operation $\psi^a$ multiplies $\pi_{2n}(\mathrm{KU})$ by $a^n$, and $w_n$ is the largest number that divides $a^n-1$ for every $a$ prime to it.
+
+## The same number on lattices
+
+Dennis Sullivan met the numbers $w_n$ in a question on vector bundles ([Sullivan 1975](/refs/#ref-Sullivan1975Euler)). Let $n$ be even, and let $\gamma$ be a real vector bundle of rank $n$ over a finite complex $K$ that contains a bundle of lattices: in each fibre a copy of $\mathbb{Z}^n$, glued by matrices in $\operatorname{SL}_n(\mathbb{Z})$. Then the Euler class $e\in H^n(K;\mathbb{Z})$ of $\gamma$ has finite order, and
+
+$$
+w_n\,e=0 .
+$$
+
+The finite order is Sullivan's theorem. The bound with $w_n$ is stated there in a remark, without a proof. Here is one; it is ours, and nobody has refereed it.
+
+Divide each fibre by its lattice. The result is a bundle of tori $E\to K$ with a zero section $s$. Let $z\in H^n(E;\mathbb{Z})$ be the class dual to the zero section, so that $s^*z=e$. Multiplication by a number $k\ge2$ in every fibre is a covering map $k\colon E\to E$ with $k^n$ sheets.
+
+1. It keeps the zero section fixed. So its transfer $k_*$ satisfies $k_*z=z$, and $s^*k^*=s^*$.
+2. For a covering with $k^n$ sheets, $k_*k^*=k^n$. In the spectral sequence of $E\to K$ the map $k^*$ multiplies the part that comes from $H^q$ of the fibre by $k^q$. So $k^*$ becomes invertible when $k$ is inverted, and then $k^*k_*=k^n$ as well.
+3. Hence $k^*z=k^*k_*z=k^nz$ after $k$ is inverted. Apply $s^*$: there $e=k^ne$, which means $k^N(k^n-1)\,e=0$ for some $N$.
+
+This holds for every $k$, and $w_n$ is the highest common factor of these numbers.
+
+For $n=2$ the bound is not sharp: the universal class generates $H^2(\operatorname{SL}_2(\mathbb{Z});\mathbb{Z})\cong\mathbb{Z}/12$, so $12e=0$ already. For larger $n$ we do not know the exact order.
 
 ## The factors 8 and 3
 

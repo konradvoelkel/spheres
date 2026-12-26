@@ -16,7 +16,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`stem-bounds.md`](stem-bounds.md) | upper bounds for the 2-primary stable stems 91 to 177 |
 | [`stems-beyond-90.md`](stems-beyond-90.md) | the plan of the computation beyond stem 90, and which factor of 2 is open in which stem |
 | [`stems-procedure.md`](stems-procedure.md) | from Ext to the stems: which arguments are rules that a program can apply |
-| [`stems-push.md`](stems-push.md) | a push for new stems (2026-12-26): 85, 86, 93, 94, 109, 110 concluded here, and the orders at 2 in 95, 96, 98 and 108; the full LWX data and how to read them |
+| [`stems-push.md`](stems-push.md) | a push for new stems (2026-12-26): 85, 86, 93, 94, 96, 102, 108, 109, 110 concluded here, and the orders at 2 in 95, 98 and 101; the full LWX data and how to read them |
 | [`c2-stem-15-8.md`](c2-stem-15-8.md) | the proof for the $C_2$-equivariant stem (15,8), and what it says about a row of Mahowald's table of 1967 |
 | [`c-motivic-stems-23-to-30.md`](c-motivic-stems-23-to-30.md) | the $\mathbb{C}$-motivic stems 23 to 30 at 2: from the published differentials and hidden extensions to 19 groups, their generators and four equations, as numbered steps |
 | [`ext-r-groups.md`](ext-r-groups.md) | from the last page of the Adams spectral sequence over ℝ to the groups: numbered proofs, verdicts, tests, fourteen groups by hand |
@@ -50,11 +50,19 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`motivic-groups.md`](motivic-groups.md) | the split groups as motivic spaces: why these, why no value over $\operatorname{Spec}\mathbb{Z}$; open values |
 | [`homogeneous-spaces-plan.md`](homogeneous-spaces-plan.md) | homogeneous and spherical spaces, from Stiefel varieties to affine Grassmannians: four programmes, with the literature |
 | [`motivic-groups-metastable.md`](motivic-groups-metastable.md) | programme 1: one more sheaf of $\operatorname{Sp}_{2m}$ and $\operatorname{SL}_n$ in high weights |
-| [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md) | programme 1: $\pi_{n+1}(\operatorname{SL}_n)$ in weight $n+2$; for $\operatorname{Sp}_{2m}$ in weight $2m+2$ a draft that lacks a source |
+| [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md) | programme 1: $\pi_{n+1}(\operatorname{SL}_n)$ in weight $n+2$ and $\pi_{2m+2}(\operatorname{Sp}_{2m})$ in weight $2m+2$ |
 | [`leads-pipeline.md`](leads-pipeline.md) | from new preprints to pull requests; the first stage runs on the server |
 | [`history-lens.md`](history-lens.md) | the history essay: its point of view and what it leaves out |
 | [`morava-ideas.md`](morava-ideas.md) | ideas for the atlas from the works of Jack Morava; 1 to 4 are built, 5 to 8 undecided |
 | [`morava-bibliography.md`](morava-bibliography.md) | the works of Jack Morava, with what was obtained and read |
+| [`adams-ideas.md`](adams-ideas.md) | ideas for the atlas from the works of J. F. Adams; 1 to 5 are built, 6 to 8 undecided |
+| [`adams-bibliography.md`](adams-bibliography.md) | the works of J. F. Adams, with what was obtained and read |
+| [`sullivan-ideas.md`](sullivan-ideas.md) | ideas for the atlas from the works of Dennis Sullivan; 1 to 5 are built, 6 to 8 undecided |
+| [`sullivan-bibliography.md`](sullivan-bibliography.md) | the works of Dennis Sullivan, with what was obtained and read |
+| [`toda-ideas.md`](toda-ideas.md) | ideas for the atlas from the works of Hirosi Toda; all eight built, 1 in the stems 1 to 7 |
+| [`toda-bibliography.md`](toda-bibliography.md) | the works of Hirosi Toda, with what was obtained and read |
+| [`mahowald-ideas.md`](mahowald-ideas.md) | ideas for the atlas from the works of Mark Mahowald; 1 to 4 are built, 5 to 9 undecided |
+| [`mahowald-bibliography.md`](mahowald-bibliography.md) | the works of Mark Mahowald, with what was obtained and read |
 | [`snaith-ideas.md`](snaith-ideas.md) | ideas for the atlas from the works of Victor Snaith; 1 to 4 are built, 5 to 8 undecided |
 | [`snaith-bibliography.md`](snaith-bibliography.md) | the works of Victor Snaith, with what was obtained and read |
 | [`site-wishes.md`](site-wishes.md) | wishes for the site that nobody misses, to strike or take up |

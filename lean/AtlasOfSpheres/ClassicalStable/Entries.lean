@@ -616,4 +616,37 @@ theorem classical_stable_pi_98_two_primary_order :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_98_two_primary_order
 
+-- ATLAS-STUB-BEGIN: classical_stable_pi_102  sha256:36ee101af582ee86
+/-- Atlas `classical_stable_pi_102`: The 102-stem.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^7 + (Z/3)^2.
+See [the atlas](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_102/). -/
+theorem classical_stable_pi_102 :
+    Nonempty (StableStem 102 ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_102
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_108  sha256:d4be6f4ec8eb7dc9
+/-- Atlas `classical_stable_pi_108`: The 108-stem.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/3.
+See [the atlas](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_108/). -/
+theorem classical_stable_pi_108 :
+    Nonempty (StableStem 108 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_108
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_96  sha256:4ddaa1b206fec232
+/-- Atlas `classical_stable_pi_96`: The 96-stem.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/8 + (Z/4)^2 + (Z/2)^3.
+See [the atlas](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_96/). -/
+theorem classical_stable_pi_96 :
+    Nonempty (StableStem 96 ≃+ ZMod 8 × (ZMod 4 × ZMod 4) × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_96
+
 end AtlasOfSpheres.ClassicalStable
