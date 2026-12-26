@@ -146,7 +146,7 @@ def test_level_four() -> None:
     assert 1 + (order // 2) // 6 == 5
 
 
-def test_the_braid_of_eta_squared_needs_all_strands():
+def test_the_braid_of_eta_squared_needs_all_strands() -> None:
     """[[z0, z1 z2], [z0, z1]] with z0 z1 z2 z3 = 1: each strand taken away leaves the trivial walk; the word itself is not trivial."""
 
     def times(*ws: Word) -> Word:

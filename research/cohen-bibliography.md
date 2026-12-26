@@ -4,7 +4,7 @@
 
 **Read:** S = read through by a cheaper model with notes, proofs mostly not checked; part = introduction, statements or named sections only, by a cheaper model; P = places read by the main session on the page.
 
-## 1. Obtained: 46 entries
+## 1. Obtained: 47 entries
 
 arXiv versions were read where there is one, not the printed ones. The lecture notes of 2010 were read in a revision dated 2013.
 
@@ -21,6 +21,7 @@ arXiv versions were read where there is one, not the printed ones. The lecture n
 | 1984 | James maps and $E_ n$ ring spaces | May, Taylor | Trans. Am. Math. Soc. 281, 285-295 (1984). | [doi](https://doi.org/10.2307/1999534) | part |
 | 2003 | On representations and $K$-theory of the braid groups | Adem, Cohen | Math. Ann. 326, No. 3, 515-542 (2003). | [doi](https://doi.org/10.1007/s00208-003-0435-8), [math/0110138](https://arxiv.org/abs/math/0110138) | part |
 | 2006 | On injective homomorphisms for pure braid groups, and associated Lie algebras | Prassidis | J. Algebra 298, No. 2, 363-370 (2006). | [doi](https://doi.org/10.1016/j.jalgebra.2006.01.047), [math/0404278](https://arxiv.org/abs/math/0404278) | S |
+| 2006 | Configurations, braids, and homotopy groups | Berrick, Wong, Wu | J. Am. Math. Soc. 19, No. 2, 265-326 (2006). | [doi](https://doi.org/10.1090/S0894-0347-05-00507-2) | part, P |
 | 2006 | On the degree 2 map for a sphere | Johnson | Ádem, Alejandro (ed.) et al., Recent developments in algebraic topology. A conference to celebrate Sam Gitler's 70th birthday, San Miguel de Allende, México, December 3--6, 2003. Providence, RI: American Mathematical Society (AMS) (ISBN 0-8218-3676-5/pbk). Contemporary Mathematics 407, 83-99 (2006). | [math/0509533](https://arxiv.org/abs/math/0509533) | part, P |
 | 2007 | The stable braid group and the determinant of the Burau representation | Pakianathan | Ando, Matthew (ed.) et al., Proceedings of the Nishida Fest conferences on homotopy theory, Kinosaki, Japan, July 28--August 1 2003 and August 4--8, 2003. Dedicated to Gôrô Nishida on the occasion of his 60th birthday. Coventry: Geometry \& Topology Publications. Geometry and Topology Monographs 10, 117-129 (2007). | [math/0509577](https://arxiv.org/abs/math/0509577) | part |
 | 2007 | Commuting elements and spaces of homomorphisms | Adem | Math. Ann. 338, No. 3, 587-626 (2007); erratum ibid. 347, No. 1, 245-248 (2010). | [doi](https://doi.org/10.1007/s00208-007-0089-z), [math/0603197](https://arxiv.org/abs/math/0603197) | part |
@@ -57,7 +58,7 @@ arXiv versions were read where there is one, not the printed ones. The lecture n
 | 2025 | On Schur algebras and derivations of free Lie algebras | – | – | [2206.03548](https://arxiv.org/abs/2206.03548) | part |
 | 2026 | Configuration Spaces and Braid Groups | Pakianathan | Preprint, arXiv:2606.17193 [math.AT] (2026) | [2606.17193](https://arxiv.org/abs/2606.17193) | part |
 
-## 2. Not obtained: 104 entries
+## 2. Not obtained: 103 entries
 
 Those with an arXiv number are free; they were left out by their titles (toric topology, automorphisms of groups).
 
@@ -143,7 +144,6 @@ Those with an arXiv number are free; they were left out by their titles (toric t
 | 2004 | On braid groups, free groups, and the loop space of the 2-sphere | Wu | Arone, Gregory (ed.) et al., Categorical decomposition techniques in algebraic topology. Proceedings of the international conference in algebraic topology, Isle of Skye, UK, June 2001. Basel: Birkhäuser (ISBN 3-7643-0400-6/hbk). Prog. Math. 215, 93-105 (2004). | – |
 | 2004 | On loop spaces of configuration spaces, and related spaces | – | Bahri, Abbas (ed.) et al., Noncompact problems at the intersection of geometry, analysis, and topology. Proceedings of the conference on noncompact variational problems and general relativity held in honor of Haim Brezis and Felix Browder at Rutgers University, New Brunswick, NJ, USA, October 14--18, 2001. Providence, RI: American Mathematical Society (AMS) (ISBN 0-8218-3635-8/pbk). Contemporary Mathematics 350, 63-81 (2004). | – |
 | 2004 | On braid groups, homotopy groups, and modular forms | – | Bryden, John M. (ed.), Advances in topological quantum field theory. Proceedings of the NATO Advanced Research Workshop on new techniques in topological quantum field theory, Kananaskis Village, Canada, August 22--26, 2001. Dordrecht: Kluwer Academic Publishers (ISBN 1-4020-2771-0/pbk; 1-4020-2770-2/hbk). NATO Science Series II: Mathematics, Physics and Chemistry 179, 275-288 (2004). | – |
-| 2006 | Configurations, braids, and homotopy groups | Berrick, Wong, Wu | J. Am. Math. Soc. 19, No. 2, 265-326 (2006). | [doi](https://doi.org/10.1090/S0894-0347-05-00507-2) |
 | 2006 | Problems: braid groups, homotopy, cohomology, and representations | – | Farb, Benson (ed.), Problems on mapping class groups and related topics. Providence, RI: American Mathematical Society (AMS) (ISBN 0-8218-3838-5/hbk). Proceedings of Symposia in Pure Mathematics 74, 317-328 (2006). | – |
 | 2007 | Centralizers of Lie algebras associated to descending central series of certain poly-free groups | Cohen, Prassidis | J. Lie Theory 17, No. 2, 379-397 (2007). | [doi](https://doi.org/10.5802/jolt.452), [math/0603470](https://arxiv.org/abs/math/0603470) |
 | 2007 | Configurations and parallelograms associated to centers of mass | Kamiyama | Hubbuck, John (ed.) et al., Proceedings of the school and conference in algebraic topology, the Vietnam National University, Hanoi, Vietnam, August 9--20, 2004. In honor of Huỳnh Mùi on the occasion of his 60th birthday. Coventry: Geometry \& Topology Publications. Geometry and Topology Monographs 11, 17-32 (2007). | [0903.4867](https://arxiv.org/abs/0903.4867) |

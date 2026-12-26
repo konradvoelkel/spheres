@@ -57309,7 +57309,7 @@ errata:
     added: '2026-12-26'
   - id: callegaro_cohen_salvetti_2013_product
     kind: error
-    title: 'Callegaro–Cohen–Salvetti 2013, Theorem 8.2: the torsion is not the cohomology of a product of two spaces'
+    title: 'Callegaro–Cohen–Salvetti 2013, Thm 8.2: not a product of two spaces'
     statement: >-
       For $p>3$ the theorem identifies the $p$-torsion in the cohomology of $E\times_{SL_2(\mathbb{Z})}(\mathbb{CP}^\infty)^2$ with the reduced cohomology of $\Sigma(T_p(2p+3)\times T_p(2p^2-2p+1))$. The cohomology of a product also has terms $\mathrm{Tor}$, and these are missing on the left.
     correction:
@@ -57331,7 +57331,7 @@ errata:
     added: '2026-12-26'
   - id: callegaro_cohen_salvetti_2013_h2_b3
     kind: error
-    title: 'Callegaro–Cohen–Salvetti 2013, Theorem 3.10 a): $H^2(B_3;M)$ at the prime 2 misses classes in odd degree'
+    title: 'Callegaro–Cohen–Salvetti 2013, Thm 3.10 a): missing classes at 2'
     statement: >-
       The formula gives $H^2(B_3;M_n)_{(2)}$ for the polynomials of degree $n$. For $n=1$ it gives $0$, since its generators have the polynomial degrees $3$ and $2$. But $H^2(B_3;\mathbb{Z}^2)=\mathbb{Z}/2$.
     correction:
@@ -57353,7 +57353,7 @@ errata:
     added: '2026-12-26'
   - id: callegaro_cohen_salvetti_2014_rank
     kind: misprint
-    title: 'Callegaro–Cohen–Salvetti 2014, Proposition 2.10: the rank of $\Gamma(m)$'
+    title: 'Callegaro–Cohen–Salvetti 2014, Prop. 2.10: the rank of $\Gamma(m)$'
     statement: >-
       For $m>2$ whose first prime factor $p_1$ is odd, the rank of the free group $\Gamma(m)$ is given as $i(p_1(p_1^2-1)-1)+1$, where $i=|SL_2(\mathbb{Z}/m)|/(p_1(p_1^2-1))$. For $m=3$ this is $24$. The rank of $\Gamma(3)$ is $3$.
     correction:
@@ -57375,7 +57375,7 @@ errata:
     added: '2026-12-26'
   - id: cohen_2010_kernel_to_psl2
     kind: error
-    title: 'Cohen, lectures on configuration spaces, Theorem 23.1(1): the kernel of $B_4(S^2)\to PSL_2(\mathbb{Z})$ is the quaternion group'
+    title: 'Cohen, lectures, Theorem 23.1(1): the kernel is the quaternion group'
     statement: >-
       The theorem gives the dihedral group $D_8$ of order $8$ as the kernel. The order is right, but the group is the quaternion group $Q_8$.
     correction:
@@ -57441,7 +57441,7 @@ errata:
     added: '2026-12-26'
   - id: berrick_cohen_wong_wu_2006_five_strands
     kind: misprint
-    title: 'Berrick–Cohen–Wong–Wu 2006, § 7.4: the first factor of the braid of $\eta^2$'
+    title: 'Berrick–Cohen–Wong–Wu 2006, § 7.4: the braid of $\eta^2$'
     statement: >-
       The word $[[\hat z_0\hat z_1,\hat z_2],[\hat z_0,\hat z_1\hat z_2]]$ is written out in the elementary braids $\delta_i$. The factor $\hat z_0\hat z_1$ appears as $\delta_0^3\delta_1$. This is not a pure braid, while $\hat z_0$ and $\hat z_1$ are.
     correction:

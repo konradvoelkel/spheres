@@ -109,5 +109,5 @@ The helper reports more in the same texts: a wrong generator in Lemma 23.6 of th
 
 ## 4. What stays open
 
-- **Not obtained**, and wanted most: *Configurations, braids, and homotopy groups* (2006, the proof behind idea 1); *A course in some aspects of classical homotopy theory* (1987, the proof behind idea 2); *Two results on the 2-local EHP spectral sequence* (1995); *A remark on the homotopy groups of $\Sigma^n\mathbb{RP}^2$* (1995, with Wu); *Two-primary analogues of Selick's theorem* (1984). The first and the third are free at the American Mathematical Society, whose site does not admit automated readers such as Claude, so a person has to fetch them.
+- **Not obtained**, and wanted most: *A course in some aspects of classical homotopy theory* (1987, the proof behind idea 2); *Two results on the 2-local EHP spectral sequence* (1995); *A remark on the homotopy groups of $\Sigma^n\mathbb{RP}^2$* (1995, with Wu); *Two-primary analogues of Selick's theorem* (1984). The second is free at the American Mathematical Society, whose site does not admit automated readers such as Claude, so a person has to fetch it.
 - Proofs were not checked. The parts on toric topology and on groups of automorphisms were looked through only for spheres.
