@@ -40048,6 +40048,66 @@ errata:
       note: >-
         Read in arXiv v3: p. 41 and the row of Table 6 on the page image, Lemma 5.50 and Table 4 in the text layer. The published version was not compared.
     added: '2026-12-26'
+  - id: isaksen_wang_xu_2023_table_12_filtration
+    kind: misprint
+    title: 'Isaksen–Wang–Xu 2023, Table 12: $\tau^3gm^2$ has filtration $18$, not $19$'
+    statement: >-
+      The last row of Table 12 gives $\tau^3gm^2$ the degree $(s,f,w)=(90,19,49)$. The filtration is $18$: $g$ has filtration $4$ and $m$ has $7$, and $\tau$ has $0$. The paper gives $gm^2$ the degree $(90,18,52)$ and $\tau^2gm^2$ the degree $(90,18,50)$ in Tables 6 and 7.
+    correction:
+      ref: IsaksenWangXu2023
+      place: 'Table 12, last row (arXiv v3, p. 120)'
+      printed: '$(90,19,49)$'
+      correct: '$(90,18,49)$'
+    sources:
+      - {ref: IsaksenWangXu2023, locator: 'Table 12 (v3, p. 120)', says: '$\tau^3gm^2$ in $(90,19,49)$'}
+      - {ref: IsaksenWangXu2023, locator: 'Table 6 (v3, p. 112)', says: '$gm^2$ in $(90,18,52)$'}
+      - {ref: IsaksenWangXu2023, locator: 'Table 7 (v3, p. 114)', says: '$\tau^2gm^2$ in $(90,18,50)$'}
+    about:
+      - {atlas: classical_stable, source: {k: 90}}
+    resolution:
+      state: resolved
+      text: Settled by the degrees of $gm^2$ and $\tau^2gm^2$ in the same paper.
+      by:
+        - {ref: IsaksenWangXu2023, locator: 'Table 6 (v3, p. 112)'}
+      basis: source
+    atlas_choice: 'None: no value of the atlas depends on the printed degree.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read in arXiv v3: the misprinted row on the page image, the other rows in the text layer. The published version was not compared.
+    added: '2026-12-26'
+  - id: isaksen_wang_xu_2023_table_15_weight
+    kind: misprint
+    title: 'Isaksen–Wang–Xu 2023, Table 15: $\tau h_1h_4D_3$ has weight $40$, not $41$'
+    statement: >-
+      Table 15 gives $\tau h_1h_4D_3$ the degree $(s,f,w)=(77,6,41)$. That is the degree of $h_1h_4D_3$; multiplication by $\tau$ lowers the weight by $1$. Tables 12 and 18 of the paper give $\tau h_1h_4D_3$ the degree $(77,6,40)$.
+    correction:
+      ref: IsaksenWangXu2023
+      place: 'Table 15 (arXiv v3, p. 125)'
+      printed: '$(77,6,41)$'
+      correct: '$(77,6,40)$'
+    sources:
+      - {ref: IsaksenWangXu2023, locator: 'Table 15 (v3, p. 125)', says: '$\tau h_1h_4D_3$ in $(77,6,41)$'}
+      - {ref: IsaksenWangXu2023, locator: 'Table 12 (v3, p. 120)', says: '$\tau h_1h_4D_3$ in $(77,6,40)$'}
+      - {ref: IsaksenWangXu2023, locator: 'Table 18 (v3, p. 128)', says: '$\tau h_1h_4D_3$ in $(77,6,40)$'}
+    about:
+      - {atlas: classical_stable, source: {k: 77}}
+    resolution:
+      state: resolved
+      text: Settled by Table 12 of the same paper.
+      by:
+        - {ref: IsaksenWangXu2023, locator: 'Table 12 (v3, p. 120)'}
+      basis: source
+    atlas_choice: 'None: no value of the atlas depends on the printed degree.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read in arXiv v3: the misprinted row on the page image, the other rows in the text layer. The published version was not compared.
+    added: '2026-12-26'
   - id: davies_2026_corollary_4_4_gap
     kind: gap
     title: 'Davies 2026, Proposition 4.3 and Corollary 4.4: two steps fail in the proofs; Theorem C loses its proof in stem 129'

@@ -1593,11 +1593,29 @@ test("on a phone a large grid starts with a corner and grows in two steps", asyn
 });
 
 test("open cells of the larger spheres: on a second page, where the drawer leads", async ({ page }) => {
+  // The address of a cell far out draws the whole grid: 3 seconds here, more than 15 on a busy or slow machine (CI, 2026-12-26).
+  test.setTimeout(75_000);
+  await page.addInitScript(() => {
+    new MutationObserver(() => {
+      if (window.gridAtDrawer === undefined && document.querySelector('#drawer a[href^="/open/"]'))
+        window.gridAtDrawer = document.querySelectorAll("#grid td.selected").length;
+    }).observe(document, { subtree: true, childList: true });
+  });
   await page.goto("/classical-unstable/#cell=36_91");
   await expect(page.locator('#drawer a[href^="/open/"]').first()).toHaveAttribute(
     "href",
     "/open/classical-unstable/larger-spheres/#cell-classical_unstable-36_91",
+    { timeout: 45_000 },
   );
+  // the drawer with the answer first, then the rest of the grid, with the cell inside the map's box
+  expect(await page.evaluate(() => window.gridAtDrawer)).toBe(0);
+  await expect(page.locator("#grid td.selected")).toHaveCount(1, { timeout: 45_000 });
+  const inside = () =>
+    page.evaluate(() => {
+      const [cell, map] = ["#grid td.selected", ".gridwrap"].map((q) => document.querySelector(q).getBoundingClientRect());
+      return cell.left >= map.left && cell.right <= map.right && cell.top >= map.top && cell.bottom <= map.bottom;
+    });
+  await expect.poll(inside, { timeout: 45_000 }).toBe(true);
   await page.goto("/open/classical-unstable/larger-spheres/");
   await expect(page.locator('tr[id="cell-classical_unstable-36_91"]')).toHaveCount(1);
 });

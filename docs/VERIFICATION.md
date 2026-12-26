@@ -5154,6 +5154,8 @@ Read in the text layer; journal versions were not compared. No source was found 
 ## Log, 2026-12-26 (Claude, two entries for the Corrections page, found while working on the stems 85 and 129)
 
 - `isaksen_wang_xu_2023_lemma_5_26_weight`: arXiv 2001.04511v3, p. 41 and p. 112 on the page image, Lemma 5.50 (p. 45) and Table 4 (p. 106) in the text layer.
+- `isaksen_wang_xu_2023_table_12_filtration`, `isaksen_wang_xu_2023_table_15_weight`: the same version, p. 120 and p. 125 on the page image; the right degrees in Tables 6, 7 and 18 (pp. 112, 114, 128) in the text layer, and
+  by hand from the degrees of $g$, $m$, $h_1$, $h_4$ and $D_3$. Found by a session that compared the tables with ours.
 - `davies_2026_corollary_4_4_gap`: arXiv 2511.02324v2, pp. 2–3 and 13–18, p. 16 on the page image. **Our own step**, unrefereed: Corollary 4.4 fails in stem 130. Computed from the tables of
   Belmont and Wang: the 2-line there is $\mathbb{Z}/9$, and $\beta_1$ times its generator is $\pm\beta_4\beta_{6/3}$. Not claimed: that the two products in stem 129 vanish. The second step (Proposition 4.3, $j>3^{n-1}$, p. 17 on the
   page image) was found by one session and checked by another; no counterexample is known there. Indices by Miller–Ravenel–Wilson, Theorem 2.6.
