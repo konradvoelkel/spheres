@@ -50,7 +50,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`motivic-groups.md`](motivic-groups.md) | the split groups as motivic spaces: why these, why no value over $\operatorname{Spec}\mathbb{Z}$; open values |
 | [`homogeneous-spaces-plan.md`](homogeneous-spaces-plan.md) | homogeneous and spherical spaces, from Stiefel varieties to affine Grassmannians: four programmes, with the literature |
 | [`motivic-groups-metastable.md`](motivic-groups-metastable.md) | programme 1: one more sheaf of $\operatorname{Sp}_{2m}$ and $\operatorname{SL}_n$ in high weights |
-| [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md) | programme 1: $\pi_{n+1}(\operatorname{SL}_n)$ in weight $n+2$; for $\operatorname{Sp}_{2m}$ in weight $2m+2$ a draft that lacks a source |
+| [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md) | programme 1: $\pi_{n+1}(\operatorname{SL}_n)$ in weight $n+2$ and $\pi_{2m+2}(\operatorname{Sp}_{2m})$ in weight $2m+2$ |
 | [`leads-pipeline.md`](leads-pipeline.md) | from new preprints to pull requests; the first stage runs on the server |
 | [`history-lens.md`](history-lens.md) | the history essay: its point of view and what it leaves out |
 | [`morava-ideas.md`](morava-ideas.md) | ideas for the atlas from the works of Jack Morava; 1 to 4 are built, 5 to 8 undecided |

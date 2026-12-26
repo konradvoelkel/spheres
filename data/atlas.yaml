@@ -5845,6 +5845,20 @@ references:
       Theorem 6.6: $s_0(\mathbb{1})=H_{\mathbb{Z}}$ over a field of characteristic $0$.
     read: >-
       Read as arXiv math/0301013v1 (dated December 2002): Theorem 6.6 and its proof (p. 15). The published version was not compared.
+  - id: Levine1989
+    type: article
+    authors: [Marc Levine]
+    title: The indecomposable $K_3$ of fields
+    year: 1989
+    venue: Annales scientifiques de l'École normale supérieure (4)
+    volume: '22'
+    pages: 255–344
+    url: https://www.numdam.org/item/ASENS_1989_4_22_2_255_0/
+    contains: >-
+      Hilbert's Theorem 90 for relative $K_2$ of semi-local principal ideal rings, and from it the torsion and the divisible part of
+      $K_3^{\mathrm{ind}}(E)=K_3(E)/K^M_3(E)$ of a field.
+    read: >-
+      Read as the published version (Numdam): the introduction in part (pp. 255–257, 259), Corollaries 4.4 and 4.6 (pp. 328, 331), Theorems 4.12 and 4.13 and Corollary 4.14 (pp. 335–337), with their proofs.
   - id: Levine2008
     type: article
     authors: [Marc Levine]
@@ -15174,6 +15188,71 @@ families:
       date: '2026-12-26'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-metastable.md`.'
     added: '2026-12-26'
+  - id: msp_third_unstable_even_w0
+    atlas: motivic_sp
+    title: $\pi_{4m+4,2m+2}(\operatorname{Sp}_{2m})$, $m$ even
+    params:
+      - m
+    where: m >= 2 and m < 498 and m % 2 == 0 and m % 8 != 6
+    target:
+      n: 2*m
+    source:
+      a: 4*m + 4
+      b: 2*m + 2
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_4/2\oplus\mathbf{I}^{3}\oplus\KM_2/@{factorial(2*m+3)*gcd24(m+2)//12}\oplus\KM_1/@{gcd24(m+2)}\oplus(\mathbb{Z}/2)^2)\mathbin{.}\KM_1/2'
+      plain: '(K^M_4/2 + I^3 + K^M_2/@{factorial(2*m+3)*gcd24(m+2)//12} + K^M_1/@{gcd24(m+2)} + (Z/2)^2) . K^M_1/2'
+      extension:
+        sub: '\KM_4/2\oplus\mathbf{I}^{3}\oplus\KM_2/@{factorial(2*m+3)*gcd24(m+2)//12}\oplus\KM_1/@{gcd24(m+2)}\oplus(\mathbb{Z}/2)^2'
+        quotient: '\KM_1/2'
+        split: 'no'
+    statement: 'For $m\geq2$ even, $m\not\equiv6\pmod8$: an extension of $\KM_1/2$ by $\KM_4/2\oplus\mathbf{I}^3\oplus\KM_2/T\oplus\KM_1/(24,m+2)\oplus(\mathbb{Z}/2)^2$, $T=(2m+3)!\,(24,m+2)/12$, that does not split; $(\mathbb{Z}/2)^2$ is a direct summand of the whole. For $\operatorname{Sp}_4$: $T=1680$ and $\KM_1/4$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $m\equiv6\pmod8$, outside the table, the layers are the same, and $\KM_2/T$ is a non-split extension by $\mathbf{I}^3$ instead of a summand.'
+    sketch: 'The cells of $\operatorname{Sp}/\operatorname{Sp}_{2m}$ are those of the next weight. The class $\gamma$ that generates the free part two weights higher gives the products $\gamma[x][y]$; with the second stable stem of the first cell and $\mathbf{I}^3$ they make up $\pi_{2m+3}(\operatorname{Sp}/\operatorname{Sp}_{2m})$, and the sheaves $\GWsh^i_j$ of $\operatorname{Sp}$ act by multiples of $\gamma$. The proof: `research/motivic-groups-next-weight.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: Theorem 6.3.3 (v3)
+        note: the fibre of X → QX for X in O(S^(p,q)); a preprint
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 1.2 and the paragraph after it (v1, p. 4)
+        note: the second stable stem over a field of characteristic 0
+      - ref: AsokFasel2014Duke
+        locator: §4.1, after Definition 4.1 (v5, p. 11)
+        note: GW^j_(−i) = W^(i+j) for i > 0
+      - ref: Adams1966
+        locator: §7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)
+        note: the e-invariant on the 3-stem
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)
+        note: the second homotopy group of KQ in weight 0, and the kernel and the image of the unit map
+      - ref: Weibel2013KBook
+        locator: Chapter VI, Theorem 4.1 (p. 16 of the chapter)
+        note: motivic and étale cohomology agree in degrees up to the weight; read in the version of 2012 on the author’s page
+      - ref: Levine1989
+        locator: Theorem 4.13 and Corollary 4.14 (pp. 336–337)
+        note: the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one
+      - ref: BrunerRognes2021
+        locator: Example 3.15 (p. 131)
+        note: the cofibre sequence Σko → ko → ku; the generator in degree 4 goes to 2v₁²
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-next-weight.md`.'
+    added: '2026-12-26'
   - id: msp_third_unstable_even_w1
     atlas: motivic_sp
     title: $\pi_{4m+5,2m+3}(\operatorname{Sp}_{2m})$, $m$ even
@@ -15226,6 +15305,64 @@ families:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-metastable.md`.'
+    added: '2026-12-26'
+  - id: msp_third_unstable_odd_w0
+    atlas: motivic_sp
+    title: $\pi_{4m+4,2m+2}(\operatorname{Sp}_{2m})$, $m$ odd
+    params:
+      - m
+    where: m >= 3 and m < 498 and m % 2 == 1 and m % 3 != 1
+    target:
+      n: 2*m
+    source:
+      a: 4*m + 4
+      b: 2*m + 2
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbf{I}^{3}\oplus\KM_2/@{factorial(2*m+3)*gcd24(m+2)//24}\oplus\mathbb{Z}/2'
+      plain: 'I^3 + K^M_2/@{factorial(2*m+3)*gcd24(m+2)//24} + Z/2'
+    statement: 'For $m\geq3$ odd: $\mathbf{I}^3\oplus\KM_2/T\oplus\KM_1/(3,m+2)\oplus\mathbb{Z}/2$, $T=(2m+3)!\,(24,m+2)/24$. The family states it for $3\nmid m+2$, where the third summand is $0$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The cells of $\operatorname{Sp}/\operatorname{Sp}_{2m}$ are those of the next weight. The class $\gamma$ that generates the free part two weights higher gives the products $\gamma[x][y]$; with the second stable stem of the first cell and $\mathbf{I}^3$ they make up $\pi_{2m+3}(\operatorname{Sp}/\operatorname{Sp}_{2m})$, and the sheaves $\GWsh^i_j$ of $\operatorname{Sp}$ act by multiples of $\gamma$. The proof: `research/motivic-groups-next-weight.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: Theorem 6.3.3 (v3)
+        note: the fibre of X → QX for X in O(S^(p,q)); a preprint
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 1.2 and the paragraph after it (v1, p. 4)
+        note: the second stable stem over a field of characteristic 0
+      - ref: AsokFasel2014Duke
+        locator: §4.1, after Definition 4.1 (v5, p. 11)
+        note: GW^j_(−i) = W^(i+j) for i > 0
+      - ref: Adams1966
+        locator: §7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)
+        note: the e-invariant on the 3-stem
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)
+        note: the second homotopy group of KQ in weight 0, and the kernel and the image of the unit map
+      - ref: Weibel2013KBook
+        locator: Chapter VI, Theorem 4.1 (p. 16 of the chapter)
+        note: motivic and étale cohomology agree in degrees up to the weight; read in the version of 2012 on the author’s page
+      - ref: Levine1989
+        locator: Theorem 4.13 and Corollary 4.14 (pp. 336–337)
+        note: the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-next-weight.md`.'
     added: '2026-12-26'
   - id: msp_third_unstable_odd_w1
     atlas: motivic_sp
