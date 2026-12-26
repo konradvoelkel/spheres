@@ -243,3 +243,42 @@ def test_ext_has_the_order_of_the_stable_groups(
                 assert size == exponent, (s, c)
             seen += 1
     assert seen > 100
+
+
+def monomial(name: str) -> Counter[str]:
+    """The letters of a name in TeX or as in the data of Isaksen, Wang and Xu, with their exponents: t^2 h1 g."""
+    out: Counter[str] = Counter()
+    for word in re.sub(r"[{}_]|\\cdot", "", name.replace("\\tau", "t")).split():
+        letter, _, power = word.partition("^")
+        out[letter] += int(power or 1)
+    del out["1"]
+    return out
+
+
+def test_every_differential_follows_from_a_printed_one() -> None:
+    """Tables 4 and 5 are complete to stem + filtration 45 and coweight 13: each differential of the program starts in a degree with a class that is a
+    multiple of a printed source on the same page. The one name that differs is h_1^2 h_3 = h_2^3."""
+    printed = [
+        (r[4], monomial(r[3])) for n in (4, 5) for r in PRINTED[n]["rows"]
+    ]
+    over_c = R.names_over_c()
+    bars = json.loads((DATA / "motivic-r-2.json").read_text())["rows"]
+    left = []
+    for s, f, w, page, _ in bars:
+        names = [
+            monomial(f"t^{v - w} {name}" if v > w else name)
+            for v, kill, name in over_c[s, f]
+            if v >= w and (not kill or v - w < kill)
+        ]
+        if not any(p == page and x <= n for p, x in printed for n in names):
+            left.append((s, f, w, page))
+    assert left == [(9, 3, -2, 14)]
+    assert sum(r[4] for r in bars) == 621
+
+
+def test_the_row_that_table_8_leaves_out(
+    stages: list[list[R.Generator]],
+) -> None:
+    """h_1 times tau^2 h_1 g is rho times a class, as the proof of Lemma 8.11 says (erratum belmont_isaksen_table_8_missing_row)."""
+    assert set(R.Groups(stages, 10).extensions(1, 5, 21)) == {1}
+    assert not any(r[:3] == [21, 5, 11] for r in PRINTED[8]["rows"])

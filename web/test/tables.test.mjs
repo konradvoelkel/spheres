@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cellLines, columnWidths, fitTables, widthFor } from "../lib/tables.mjs";
+import { cellLines, columnWidths, fitTables, nameTables, widthFor } from "../lib/tables.mjs";
 
 const PROSE =
   "the image of the generator under the suspension, as computed by the spectral sequence of the fibration ".repeat(4);
@@ -65,4 +65,17 @@ test("fitTables writes the widths on the first row only, and leaves other tables
     `<div class="tablewrap"><table class="groups">${body}</div>`,
   );
   assert.equal(fitTables(`<table class="grid">${body}`), `<table class="grid">${body}`);
+});
+
+test("a table is named by the heading above it, unless it has a name", () => {
+  const html =
+    '<h2 id="a">A</h2><table class="x"><tr></tr></table><h3>B</h3><h3 class="c">C</h3><table><tr></tr></table><table></table>' +
+    '<table><caption>own</caption></table><table aria-label="own"></table>';
+  assert.equal(
+    nameTables(html),
+    '<h2 id="a">A</h2><table class="x" aria-labelledby="a"><tr></tr></table><h3>B</h3><h3 id="table-heading-1" class="c">C</h3>' +
+      '<table aria-labelledby="table-heading-1"><tr></tr></table><table aria-labelledby="table-heading-1"></table>' +
+      '<table><caption>own</caption></table><table aria-label="own"></table>',
+  );
+  assert.equal(nameTables("<table></table>"), "<table></table>");
 });

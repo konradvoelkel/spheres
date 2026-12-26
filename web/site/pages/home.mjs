@@ -6,7 +6,7 @@ import { ATLAS_ORDER, atlases, B, LIT_NUMBERS, LN, RELEASE, V, VDATE, VERSION } 
 import { fmtN, plainLabel, plural } from "../text.mjs";
 import { atlasPath, atlasTag, pageWord } from "../links.mjs";
 import { defaultPage, valuesIn, valuesText } from "../console.mjs";
-import { atlasDataset, creatorsRef, SITE_DATASET_DESC, SITE_DESC } from "../jsonld.mjs";
+import { atlasDataset, creatorsRef, download, SITE_DATASET_DESC, SITE_DESC } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
 import { CIT } from "../citation.mjs";
 import { explorerBody } from "../explorer.mjs";
@@ -101,8 +101,8 @@ page("/", {
           "algebraic topology",
         ],
         distribution: [
-          { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${ORIGIN}/atlas.json` },
-          { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${ORIGIN}/data/cells.json` },
+          download("/atlas.json", "The whole atlas: entries, families, rules, maps, references, techniques"),
+          download("/data/cells.json", "Every cell of every atlas with its values and sources"),
         ],
       },
     ],

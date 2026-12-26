@@ -8,7 +8,7 @@ import { cap, clip, descText, fmtN, lcFirst, metaText, plainLabel, plural, SUB, 
 import { atlasPath, atlasTag, atlasWords, crumbsNav, itemUrl, shortRef, titleHtml } from "./links.mjs";
 import { isOwn, STATUS_LABEL } from "./badges.mjs";
 import { atlasCanon, atlasHead } from "./group-index.mjs";
-import { atlasDatasetRef, breadcrumbs, CC_BY, creatorsRef, personRef, siteRef } from "./jsonld.mjs";
+import { atlasDatasetRef, breadcrumbs, CC_BY, creatorsRef, datasetVersion, download, personRef, siteRef } from "./jsonld.mjs";
 import { itemTitle } from "./item-parts.mjs";
 
 // Titles: the atlas's own words ("the 61-stem") are not what is searched for; a title leads with the value as a
@@ -314,6 +314,7 @@ export function itemMeta(it, k) {
   };
   const atlasDs = atlasDatasetRef(it.atlas);
   // a table is a dataset in its own right: what it holds is its source's, so it is based on that source
+  const file = download(`/data${path.replace(/\/$/, "")}.json`, `${metaText(it.title)}: values and sources`);
   const table =
     k === "table"
       ? {
@@ -327,6 +328,9 @@ export function itemMeta(it, k) {
           inLanguage: "en",
           creator: creatorsRef(),
           isPartOf: atlasDs,
+          ...datasetVersion(date),
+          keywords: ["homotopy groups", plainLabel(atlases[it.atlas].label), "table"],
+          ...(file ? { distribution: [file] } : {}),
           ...(works.length ? { isBasedOn: works.map(ref) } : {}),
         }
       : null;

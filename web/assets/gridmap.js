@@ -110,7 +110,7 @@ class GridMap {
   #flight = 0;
   #drawnZ = null;
   #started = false;
-  /** Draws what is not drawn yet of a large grid, and says whether there was any (set by the explorer). */
+  /** Draws the next part of a large grid, and says whether there was any (set by the explorer). */
   grow = () => false;
 
   constructor(wrap, table, cover) {
@@ -310,7 +310,7 @@ class GridMap {
   }
 
   whole() {
-    this.grow();
+    while (this.grow());
     return this.clamped({ z: this.minZ, tx: Infinity, ty: Infinity });
   }
 

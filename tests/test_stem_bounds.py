@@ -3,6 +3,8 @@ data that are not in the repository; its blind tests run with it."""
 
 from __future__ import annotations
 
+import csv
+import gzip
 import json
 from pathlib import Path
 
@@ -62,7 +64,14 @@ def test_the_published_ranges() -> None:
         (EXT / "stem-bounds-2.json").read_text(encoding="utf-8")
     )
     bound = {r[0]: r[3] for r in bounds["rows"]}
-    assert [r[0] for r in doc["rows"]] == list(range(91, 128))
+    assert [r[0] for r in doc["rows"]] == list(range(91, 174))
     assert all(0 <= low <= high <= bound[n] for n, low, high in doc["rows"])
     exact = {n: low for n, low, high in doc["rows"] if low == high}
+    with gzip.open(EXT / "motivic-c-large.csv.gz", "rt") as f:
+        top = max(
+            int(r["stem"]) + int(r["filtration"])
+            for r in csv.DictReader(f)
+            if not r["tau_torsion"] and 0 < int(r["stem"]) <= 174
+        )
+    assert top <= 261  # the last stem + filtration of the data set
     assert exact == {91: 5, 92: 5, 93: 8, 97: 7, 109: 6, 110: 12}

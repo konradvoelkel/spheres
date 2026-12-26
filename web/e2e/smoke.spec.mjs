@@ -135,7 +135,7 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   // /maps/: "proved" is the literature's, and the Lean link says how far Lean is (Konrad, 2026-12-07)
   await page.goto("/maps/#rule-heller_ormsby_iso"); // the address until 2026-12-23: forwarded to its map's page (SPEC §13.50)
   await expect(page).toHaveURL(/\/maps\/c2_stable_realization\/#rule-heller_ormsby_iso$/);
-  const ho = page.locator('details.row:has(> [id="rule-heller_ormsby_iso"])');
+  const ho = page.locator('.row:has(> [id="rule-heller_ormsby_iso"])');
   await expect(ho.locator(".badge.proved")).toHaveText("proved in the literature");
   await expect(ho).toContainText("Lean statement (proof not yet formalized)");
   // a link to a collapsed statement on /lean/ opens it; its summary is text, not a link
@@ -1568,6 +1568,30 @@ test("a large grid is drawn in two steps; the rest comes past the edge, with the
   expect(w.errors).toEqual([]);
 });
 
+test("on a phone a large grid starts with a corner and grows in two steps", async ({ browser, baseURL }) => {
+  const ctx = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 }, hasTouch: true });
+  const page = await ctx.newPage();
+  const rows = page.locator("#grid tbody tr");
+  await page.goto("/classical-unstable/");
+  await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
+  await expect(rows).toHaveCount(20);
+  await expect(page.locator("#grid caption")).toContainText("Drawn up to k = 24 and n = 20 so far");
+  await page.locator(".gridwrap.map").scrollIntoViewIfNeeded();
+  await expect(page.locator("#grid td[data-start]")).toBeInViewport();
+  // past the right edge: the part a wide screen starts with; the button draws all of it
+  await page.locator(".gridwrap.map").focus();
+  for (let i = 0; i < 40 && (await rows.count()) === 20; i++) await page.keyboard.press("ArrowRight");
+  await expect(rows).toHaveCount(35);
+  await page.getByRole("button", { name: "Show the whole grid" }).click();
+  await expect(rows).toHaveCount(90);
+  // a linked cell outside the corner is drawn and in view
+  await page.goto("about:blank");
+  await page.goto("/classical-unstable/#sel=35_36");
+  await expect(rows).toHaveCount(35);
+  await expect(page.locator("#grid td.selected")).toBeInViewport();
+  await ctx.close();
+});
+
 test("open cells of the larger spheres: on a second page, where the drawer leads", async ({ page }) => {
   await page.goto("/classical-unstable/#cell=36_91");
   await expect(page.locator('#drawer a[href^="/open/"]').first()).toHaveAttribute(
@@ -2697,18 +2721,28 @@ test("folded pages: short, every line opens by its address, Open all, the sectio
   }
   // a map with many rules: each a line that opens
   await page.goto("/maps/c2_stable_realization/");
-  const rows = page.locator("details.row");
+  const rows = page.locator(".row");
+  // the title of a line is a heading of the page's outline, with the button that opens it inside (accessibility, accordion)
+  const first = rows.first();
+  const button = first.getByRole("heading").first().getByRole("button");
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+  await expect(first.locator("> .in")).toBeHidden();
+  await button.press("Enter");
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+  await expect(first.locator("> .in")).toBeVisible();
+  await first.locator("> .row-head").click({ position: { x: 5, y: 12 } });
+  await expect(button).toHaveAttribute("aria-expanded", "false");
   const n = await rows.count();
   expect(n).toBeGreaterThan(3);
-  await expect(page.locator("details.row[open]")).toHaveCount(0);
-  await expect(page.locator("details.row > summary a, details.row > summary button")).toHaveCount(0); // a click on a line always opens it
+  await expect(page.locator(".row.open")).toHaveCount(0);
+  await expect(page.locator(".row-head a, details.row")).toHaveCount(0); // a click on a line always opens it
   expect(
     await rows.evaluateAll((ds) => ds.filter((d) => !d.children[1].id || !d.children[1].textContent.trim()).length),
   ).toBe(0);
   await page.getByRole("button", { name: "Open all" }).click();
-  await expect(page.locator("details.row[open]")).toHaveCount(n);
+  await expect(page.locator(".row.open")).toHaveCount(n);
   await page.getByRole("button", { name: "Close all" }).click();
-  await expect(page.locator("details.row[open]")).toHaveCount(0);
+  await expect(page.locator(".row.open")).toHaveCount(0);
   // the list of sections stays beside the page and marks where one is
   await page.goto("/maps/#maps-realization");
   const sub = page.locator("main.sided > nav.side");
@@ -2750,7 +2784,7 @@ test("notes and maps: a page each, linked from a line; old addresses arrive", as
   await page.locator("#map-stab_classical > a").click();
   await expect(page).toHaveURL(/\/maps\/stab_classical\/$/);
   await expect(page.locator(".map-example")).toHaveCount(1);
-  await expect(page.locator("details.row > #rule-freudenthal_edge")).toHaveCount(1);
+  await expect(page.locator(".row > #rule-freudenthal_edge")).toHaveCount(1);
   for (const [id, map] of [
     ["rule-heller_ormsby_iso", "c2_stable_realization"],
     ["rules-stab_su", "stab_su"],

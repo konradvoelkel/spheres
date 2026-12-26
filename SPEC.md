@@ -2964,7 +2964,7 @@ unknown stable stem?". Its answers in this order: the published table (stem 84),
 (conclusions of the atlas, `classical_stable_pi_91_lwx` and the entries after it), and the first stem with only a bound (94) and without one (178, with the table to stem + filtration 267). The build fails when the data no longer agree with the stems the prose names. Linked from
 the list of stems on `/classical-stable/`, the pages of the stems from 84 to 94 and `/open/`.
 
-The ranges for the 2-primary orders of the stems 91 to 127 (`data/ext/stem-ranges-lwx-2.json`, `/ext/large/#ranges`, the pages of the stems) are counted from the published data set
+The ranges for the 2-primary orders of the stems 91 to 173 (`data/ext/stem-ranges-lwx-2.json`, `/ext/large/#ranges`, the pages of the stems) are counted from the published data set
 of Lin, Wang and Xu by `scripts/ext_published_ranges.py`, with two differentials settled from Isaksen–Wang–Xu (stems 92 and 109): a conclusion of the atlas like the bounds of §13.38, and no cells of a table.
 
 ### 13.46 Values computed only here (Konrad, 2026-12-23; the labels for tables built, the mark for a value not)
@@ -3091,11 +3091,11 @@ truth prevents divergence and mistakes."
   ones change only which of several elements has the image, which the orders do not show, and rest on the text). The orders are also compared with the values of the atlas, and on the first stable sphere with `data/ext/low-stems-2.json`.
 - **At the prime 3.** `unstable_elements_3_primary_stems_1_to_19`, after Toda's Chapter XIII, on the integral base with a completion at 3, so that E098 compares it with the values. Even spheres by his splitting (13.1), with the Whitehead products as names.
   Five groups of order 3 on odd spheres have no named generator there; they have the names $\alpha^*_4$, $\alpha^*_5$ of Toda (2003).
-- **At 3 in the stems 20 to 32, and at 5 to 19 in the stems 1 to 42.** `unstable_elements_3_primary_stems_20_to_32` after the diagrams of Toda (2003), `unstable_elements_5_primary_stems_1_to_42` and its siblings for 7, 11, 13, 17 and 19 after Toda (1965).
+- **At 3 in the stems 20 to 45, and at 5 to 19 in the stems 1 to 42.** `unstable_elements_3_primary_stems_20_to_32` and `unstable_elements_3_primary_stems_33_to_45` after the diagrams of Toda (2003), `unstable_elements_5_primary_stems_1_to_42` and its siblings for 7, 11, 13, 17 and 19 after Toda (1965).
   A class without a name in the source that he describes as an image of $P$ is called $P(Q^m(\xi))$, and the test compares its degree with $m$ and $\xi$. Multiples and double suspensions are known up to a unit; the generators are chosen so that they hold exactly.
   Tests for all of them: `tests/test_unstable_elements_odd.py`.
 - **Two names for one element.** The unstable tables end in stable elements with the names of their sources. To stem 28 each is matched with a generator of §13.52: an equal one is an alias, one that agrees only up to other elements
-  stands in the field `called` with `up_to`, and the page of the sphere writes ≡. The build stops at a name below stem 30 that is not matched. From stem 30 on the pages of the stems have no generators.
+  stands in the field `called` with `up_to`, and the page of the sphere writes ≡. The build stops at a name below stem 30 that is not matched. In the stems 30 to 32 all are matched but $\overline{\nu\bar\kappa}$ and $\bar{\bar\sigma}$: with $\eta_5$ and $\eta\rho_{31}$ they generate the stem, but which combination of $\kappa_1$, $\{q\}$ and $\eta_5$ each is, no source we read says.
 - **Site.** The page of a sphere lists its generators: order, suspension, stable image, Hopf invariant. The page of a stem says on which sphere an element with a stated Hopf invariant appears, also where the stable group is 0. The drawer has the line
   "Generators", marked "at the prime 2".
 - **One value of our own.** $E(\eta_2\varepsilon')=0$: Toda leaves it open up to $\eta_3^2\mu_5$, and the note of the element has our argument.
@@ -3105,7 +3105,7 @@ truth prevents divergence and mistakes."
   without the suspensions out of $S^9$ (the page says "not listed"); a test of its own compares it with the exact sequence. The $\eta_4$ of Miyauchi and Mukai lies in stem 32 and is called $\eta_5$ on the pages, since our $\eta_4$ lies in stem 16.
   There several suspensions are known only up to other elements; the note of the element says up to which.
   $\eta^{*\prime}$ and $\eta^*_{16}$ are chosen in their brackets so that no summand $\sigma\mu$ appears in their suspensions; the notes of the elements say so.
-- **Not there.** At 3 the stems from 20 on, the primes from 5 on; at 2 stem 33 from $S^{10}$ on and the stems after it; a Hopf invariant that the source does not state is left empty, not computed.
+- **Not there.** At 3 the stems from 46 on, at 5 to 19 those from 43 on; at 2 stem 33 from $S^{10}$ on and the stems after it; a Hopf invariant that the source does not state is left empty, not computed.
 
 ### 13.54 The split groups as motivic spaces (Konrad, 2026-12-24)
 
@@ -3159,7 +3159,8 @@ Konrad, 2026-12-24: with seven atlases of groups (eight since §13.56) the one m
 - **Check.** `tests/test_motivic_r_tables.py` computes the degree of every monomial and compares it with the printed place, and the target with what the differential or extension asks for. It found one misprint (`belmont_isaksen_table_7_tau_power`).
 - **Computed again** (2026-12-25). `scripts/ext_motivic_r.py` computes a minimal resolution over the ℝ-motivic Steenrod algebra to stem + filtration 45 and coweight 13 (5 seconds), and `data/ext/motivic-r-2.json` keeps the ρ-Bockstein
   differentials by degree. `tests/test_ext_motivic_r.py` checks the Adem relations on $H^*((B\mu_2)^3)$, the resolution modulo ρ against our table over ℂ (488 generators), all 62 rows of Tables 4 and 5, and all 75 rows of Tables 7 and 8. The comparison is
-  by degree; that there are no other differentials or extensions is not tested.
+  by degree. The other direction (2026-12-26): all 621 differentials of the program follow from the rows of Tables 4 and 5 by multiplication, and its hidden $h_0$- and $h_1$-extensions to stem + filtration 40 and coweight 12 from those of Tables 7 and 8, but for one
+  row missing in Table 8 (`belmont_isaksen_table_8_missing_row`). Extensions that depend on the choice of a lift are not counted.
 - **Ext over ℝ** (2026-12-25), `/ext/motivic-r/classes/`, file `data/ext/motivic-r-generators-2.json` of the same program: the generators over $\mathbb{F}_2[\rho]$ in stems 0 to 30, stem + filtration below 40, coweight at most 12, with the power of $\rho$ that kills them and
   their products by $h_0$ and $h_1$. The name is that of the class over ℂ to which a generator reduces (the data of Isaksen, Wang and Xu), two names where the degree has two classes. Closer to the end of the resolution (45) long bars are cut off; runs to 50 and 56 agree with
   45 in the stored range. A test compares the free generators with the classical Ext (Dugger–Isaksen, Theorem 4.1).
