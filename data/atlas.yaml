@@ -6891,7 +6891,7 @@ references:
     year: 2024
     arxiv: '2402.00960'
     read: >-
-      Read as arXiv v2 (2025): p. 2 on the page image, pp. 3 and 9–11 in the text layer. The proofs were not checked.
+      Read as arXiv v2 (2025): pp. 2, 3 and 9–11. The proofs were not checked.
   - id: BarthelMannRaySchlankSengerWeinsteinZhou2026
     type: preprint
     authors: [Tobias Barthel, Lucas Mann, Rin Ray, Tomer M. Schlank, Andrew Senger, Jared Weinstein, Xinyu Zhou]
@@ -6899,7 +6899,7 @@ references:
     year: 2026
     arxiv: '2611.27879'
     read: >-
-      Read as arXiv v1 (20 November 2026): p. 3 on the page image, pp. 1, 2 and 4 in the text layer. The proofs were not checked.
+      Read as arXiv v1 (20 November 2026): pp. 1–4. The proofs were not checked.
   - id: BeaudryGoerssHenn2022
     type: article
     authors: [Agnès Beaudry, Paul G. Goerss, Hans-Werner Henn]
@@ -6910,7 +6910,7 @@ references:
     pages: 377–476
     arxiv: '1712.08182'
     read: >-
-      Read as arXiv v4 (dated 8 October 2020): pp. 5–6 on the page images, pp. 1–4 in the text layer. The printed version was not compared.
+      Read as arXiv v4 (dated 8 October 2020): pp. 1–6. The printed version was not compared.
   - id: Weibel2013KBook
     type: book
     authors: [Charles A. Weibel]
@@ -6920,7 +6920,7 @@ references:
     volume: '145'
     url: https://sites.math.rutgers.edu/~weibel/Kbook.html
     read: >-
-      Read in the author's file of Chapter IV (dated 17 August 2012): p. 12 on the page image, pp. 13, 51 and 52 in the text layer. The printed book was not compared.
+      Read in the author's file of Chapter IV (dated 17 August 2012): pp. 12, 13, 51 and 52. The printed book was not compared.
   - id: Dupont2024MixedTate
     type: preprint
     authors: [Clément Dupont]
@@ -6928,7 +6928,7 @@ references:
     year: 2024
     arxiv: '2404.03770'
     read: >-
-      Read as arXiv v2 (28 December 2024): pp. 19 and 20 on the page images, pp. 21 and 22 in the text layer. A survey; Borel's theorems are cited there, not proved.
+      Read as arXiv v2 (28 December 2024): pp. 19–22. A survey; Borel's theorems are cited there, not proved.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
