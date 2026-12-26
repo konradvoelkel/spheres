@@ -310,10 +310,29 @@ $\pi_{n+s}(S^n)$, $s\leq50$). An open value may say so in `value.bounds.order`:
 - **Shown** in "Known": "2-primary torsion of order $2^8$", "of order between $2^6$ and $2^8$", in the drawer and on the pages of the cell, the item and the
   table. The cell stays open and shows "?". The cells file carries it as `bounds.order`. An order stated on the $p$-primary base stands in the drawer on
   the default base too, with its source, unless the whole group is shown there.
+- **Two orders on one cell.** An order that the atlas concludes may stand beside the range of a source that it narrows (no E060). The cell shows
+  the narrower range; the wider one stays under "All values here" and in "Known" on the default base. A range that we narrow by an argument of
+  our own is an item of its own with `conclusion: atlas`, and the source's table keeps the source's range (`tests/test_baer_counting.py`).
 - **Transport** along an isomorphism keeps it, like the other bounds. **Wild guesses** keep to it (§6.3).
 - **Lean.** No statement: an item that says only an order is open there, like one with only a note.
 
 An order of $2^1$ is the group $\mathbb{Z}/2$, and is entered as this value.
+
+#### 2.3.3 The group is open, the bound is settled
+
+An open item with bounds makes two statements: that the group is not known, and what is known of it. `status: open_unknown` is the first; the
+second is read off the bounds, and there is no field for it.
+
+- **What counts.** `contains`, `surjects_onto`, `nonzero` and `order`. A bound is entered only when the cited source proves it, or when the atlas
+  concludes it from the results it cites; the item then has `conclusion: atlas` (§13.43). Bounds that are only a `note` settle nothing in this sense.
+- **The words** are "order" (every order stated is exact), "order bounds" (some order is only a range) or "bound" (anything else), with "proved" or
+  "concluded here".
+- **Where.** The item's page, the lists of open groups, the group and stem pages and the lists of items show two badges, "group open" and, for example, "order
+  concluded here". The answer line says "open; order concluded here: …"; the drawer says it in the row "Status" and beside the bounds of other
+  sources. The grid shows "?" and nothing more.
+- **Bound only.** An item whose cells all take their value from other sources keeps the one badge "bound only": there the group is not open.
+- **What does not change.** The cell is open everywhere: in the list of open groups, the counts, the status filter, the wild guesses and in Lean, where no
+  statement calls it proved.
 
 ### 2.4 Rules and the value of a cell
 
@@ -345,7 +364,7 @@ The first is shown, the others stay listed in the drawer ("All values here"). A 
 not hide a group derived elsewhere, and stays shown beside the value (Konrad, 2026-12-06).
 
 **Contradictions.** Two explicit values on one cell, level, base and localization are an error unless one `supersedes` the other or
-exactly one is announced (E060). Errors too: an explicit value or a family against a vanishing rule (E061) or against a family on whether
+exactly one is announced (E060), or one is an order we conclude that narrows the range of the other (§2.3.2). Errors too: an explicit value or a family against a vanishing rule (E061) or against a family on whether
 the group is zero (E062). An explicit value that differs from a family's is W063, cells joined by a proved isomorphism that differ are W065,
 values that cannot be compared W066. A bound stays beside a value and contradicts it only where a check says so (E094, E104).
 
@@ -1657,13 +1676,17 @@ sequences:
 $\operatorname{SU}(n)$, $\operatorname{SO}(n)$ and $\operatorname{Sp}(n)$ act transitively on spheres, and the fibration $G(n-1)\to G(n)\to S^{dn-1}$ ($d=1,2,4$ for $\operatorname{SO}$, $\operatorname{SU}$, $\operatorname{Sp}$) ties their
 homotopy to that of the spheres. They stand under the heading "Groups acting on spheres"; the site's counts of "atlases of spheres" do not include them.
 
-- **Kinds** `classical_su`, `classical_so`, `classical_sp`: target $n$ (the size of the matrices), source $i$, the group at the identity. One grid, $n$ against $i$. The windows go as far as the tables: degree 36 for $\operatorname{SU}(n)$, $n\le12$, and $\operatorname{Sp}(n)$, $n\le6$, partly only at 2; degree 29 for $\operatorname{SO}(n)$, $n\le27$, from degree 26 on only at 2 ($\pi_{28}(\operatorname{SO}(11))$ is open in the source).
+- **Kinds** `classical_su`, `classical_so`, `classical_sp`: target $n$ (the size of the matrices), source $i$, the group at the identity. One grid, $n$ against $i$. The windows go as far as the tables: degree 36 for $\operatorname{SU}(n)$, $n\le12$, and $\operatorname{Sp}(n)$, $n\le6$, partly only at 2; degree 29 for $\operatorname{SO}(n)$, $n\le27$ (at 2, $\pi_{28}(\operatorname{SO}(11))$ and $\pi_{29}(\operatorname{SO}(n))$, $7\le n\le14$, are open in the source).
 - **Stable range.** $\pi_i(G(n))$ is Bott's group for $i<d(n+1)-2$.
 - **Maps.** `evaluation` $A\mapsto Ae$ to $S^{dn-1}$, same $i$; `j_homomorphism` from $\pi_i(\operatorname{SO}(n))$ to $\pi_{i+n}(S^n)$; `covering` for $\operatorname{Sp}(1)\to\operatorname{SO}(3)$,
   $\operatorname{Sp}(2)\to\operatorname{SO}(5)$ and $\operatorname{SU}(4)\to\operatorname{SO}(6)$. A map kind may be defined for some cells only.
 - **Direct sums across atlases.** A summand of a rule of kind `direct_sum` may name its `atlas`; without it, it is the rule's own: $\pi_i(\operatorname{SO}(8))$ is the sum of a cell of $\operatorname{SO}(7)$ and a cell of $S^7$. **E023** for an unknown atlas.
 - **J.** Two map rules from Adams (1966), in the stable range $n\ge i+2$: one-to-one for $i\equiv0,1\pmod8$, onto for $i=1,3,7,11$. In the other degrees $i=4s-1$ the image is the summand of `adams_image_of_j_summand`.
 - **Values at 2.** Where the literature gives 2-primary components only, they have `localization: {kind: completion, at: 2}`, never an integral value.
+- **Values away from 2.** Where only the odd part is known, the item stands on the base `integral` with `localization: {kind: inversion, at: [2]}` (§13.41): all odd primes at once, so no base of its own. By Harris (1961, 1962), away from 2 and for all $i\ge2$,
+  $\pi_i(\operatorname{SO}(2m+1))\cong\pi_i(\operatorname{Sp}(m))$ and $\pi_i(\operatorname{SO}(2m+2))\cong\pi_i(\operatorname{SO}(2m+1))\oplus\pi_i(S^{2m+1})$. From his splittings of $\operatorname{SU}(n)$ it follows by our own step, which he does not state (one common quotient $\operatorname{SU}(2m+1)/\operatorname{Sp}(m)=\operatorname{SU}(2m+2)/\operatorname{Sp}(m+1)$, and cancellation), that
+  $\pi_i(\operatorname{SU}(2m+1))\oplus\pi_i(\operatorname{Sp}(m+1))\cong\pi_i(\operatorname{SU}(2m+2))\oplus\pi_i(\operatorname{Sp}(m))$.
+  These are no map rules; `tests/test_harris_splittings.py` compares every cell where all terms are known.
 - **Sources**: `data/README.md`.
 - **Lean**: `lean/README.md`, "The groups in Lean".
 
@@ -1709,17 +1732,18 @@ The stable groups (the unions over $n$) are a row of the atlases of §13.34, not
   `research/ext-and-spectra-plan.md`; how each table was made: `data/ext/README.md`.
 - **Ext table.** One item per table: base, prime, range, program, sources, verification. Its classes are in a generated file in `data/ext/`, each with degree $(s,f,w)$, the power of τ that kills it, name and products. Outside the range nothing is claimed.
   Ext over the sub-Hopf algebras $A(1)$ and $A(2)$, classical and over ℂ, are tables of the same kind: the $E_2$ pages of ko, tmf and their motivic forms (§13.40).
-- **Bases.** Classical, ℂ, the cofibre of τ, ℝ (§13.58) and the odd primes (§13.47). ℝ comes before $BP_*BP$ (Konrad, 2026-12-21).
+- **Bases.** Classical, ℂ, the cofibre of τ, ℝ and $C_2$ (§13.58) and the odd primes (§13.47). ℝ comes before $BP_*BP$ (Konrad, 2026-12-21).
 - **Maps.** τ = 1 from ℂ to classical; the copy of the classical table in $s+f=2w$; the restriction from $A$ to $A(1)$ and $A(2)$. The build checks each on the whole common range.
 - **Bound.** At the prime 2 the order of a stem is at most 2 to the number of its classes, where the spectral sequence converges (cited). A value that is larger is an error (**E103**). The bound is shown on cells without a value and used only in the stems
   a table has completely (`complete_to_stem` in the file). E103 takes its numbers from the large table: classically the classes left after d₂, from stem 91 on the bounds below; over ℂ all classes in the weight.
 - **The tables**, how they are made, what they hold and how they are checked: `data/ext/README.md`, "What the tables hold".
 - **Programs.** `/tools/#our-program` (`cmot`) and `/tools/#algebraic-novikov` (`algnov`), with the measured cost from `data/ext/cmot-timing.json` and `algnov-timing.json`; the general method is at `/ext/#method`.
-- **Pages.** `/ext/`, `/ext/classical/`, `/ext/motivic-c/`, `/ext/mod-tau/`, `/ext/large/`, `/ext/motivic-r/`, `/ext/odd/`, and a section on the page of every stem that has a bound. The two charts are drawn from the large table up to stem 95, in three
+- **Pages.** `/ext/`, `/ext/classical/`, `/ext/motivic-c/`, `/ext/mod-tau/`, `/ext/large/`, `/ext/motivic-r/`, `/ext/c2/`, `/ext/odd/`, and a section on the page of every stem that has a bound. The two charts are drawn from the large table up to stem 95, in three
   parts, and link each class to its line below; the text says everything the chart shows. Over ℂ an $h_1$-tower of classes killed by τ is an arrow at its first class. The tables to $t\le60$ of `scripts/tables/ext_motivic.py` are an independent check, for E103 and as downloads.
 - **What follows from the cofibre of τ.** The rules and their proofs, ours and unrefereed: `research/tau-multiples.md` (differentials on τ-multiples), `research/hidden-extensions.md`, `research/stems-procedure.md`, `research/tau-extensions.md`.
-- **Over ℂ to stem 22** `/ext/motivic-c/` has the whole Adams spectral sequence: the differentials and hidden extensions of two published tables, the fate of every class, and the groups. The page says what is printed and what follows by our computation. The build fails if a
-  group differs from the atlas; a value that is only rational does not count.
+- **Over ℂ to stem 30** `/ext/motivic-c/` has the whole Adams spectral sequence: the differentials and hidden extensions of two published tables, the fate of every class, and the groups. The page says what is printed and what follows by our computation. The build fails if a
+  group differs from the atlas; a value that is only rational does not count. A class can be left in some of its weights only (`stays_partly` in the file). `tests/test_ext_motivic_c_adams.py` compares the orders also with the exact sequence that ties the stems to the homotopy of the cofibre of τ, which another program computes.
+  Where the atlas has no other value, these groups are entered, completed at 2, as conclusions of the atlas.
 - **Differentials and extensions** of the sphere that enter the atlas are items with `status`, `verification` and a locator; a hidden extension is a relation (§13.39).
 - **Wording.** "Proved in Lean" on an Ext table speaks about Ext, not about homotopy groups; the page says so.
 - **Charts.** Tables are transcribed, charts are not read. Where a source has charts only, look first for the data behind them.
@@ -1739,9 +1763,9 @@ The atlas names the elements of its groups: Toda's $\eta_n$, $\nu'$, $\bar\mu$, 
   `2`); `equals` an element or `0`. Each with `status`, `verification` and a locator. **E100** for a name that no element table of the atlas has; **E101** when the degrees do not add up (a bracket lies one stem above the sum; stems in the classical atlases,
   stem and weight in the motivic and $C_2$ stable ones), or a product's filtration is below the sum of its factors'.
 - **Realization and τ.** In `motivic_stable`, `realizes_to` is the complex realization of an element: `0`, or a combination of elements of `classical_stable`, written like `suspends_to` (**E100**, **E101**). An element over ℂ has one row, in the highest weight in which it exists. If a basis element
-  realizes to a basis element, its multiples $\tau^kx$ belong to the bases of the lower weights; if it realizes to a multiple of one or to `0`, they do not. **E098** compares the bases, these multiples included, in every weight of the window with the cell's integral value and with its values
-  completed at the same prime. Table: `c_motivic_elements_to_20`, stems 0 to 20, completed at 2; `tests/test_c_motivic_elements.py` compares it also with the classes that the Adams differentials leave, in the cells without a value too.
-- **Site**: §13.52 and §13.53. Not there: elements over ℂ, pages of elements and of relations per atlas, a file of elements in `/data/` beside the cells.
+  realizes to a basis element, its multiples $\tau^kx$ belong to the bases of the lower weights; if it realizes to a multiple of one or to `0`, they do not. The exception is an element that realizes to `0` although τ does not kill it: `tau_torsion` is the least $k$ with $\tau^kx=0$, and the multiples below it belong to the bases too. **E101** if the row is no basis element, if the element does not realize to `0`, if the atlas has no realization, or if $\tau^{k-1}x$ lies in a weight $\leq\frac12s+1$, where realization is injective. The rule for elements that realize to a multiple or to `0` holds to stem 30, where the test below compares every weight with the last page; it is no theorem. If $x$ realizes to $2z$ and $z$ first exists two or more weights lower, $\tau x$ is a basis element in between; if $x$ realizes to `0`, $\tau x$ can be a multiple of another generator. So beyond stem 30 each such row needs its multiples by τ determined, and the test extended. **E098** compares the bases, these multiples included, in every weight of the window with the cell's integral value and with its values
+  completed at the same prime. Tables: `c_motivic_elements_to_20` and `c_motivic_elements_21_to_30`, completed at 2; `tests/test_c_motivic_elements.py` compares them also with the last page of the Adams spectral sequence and its hidden extensions by 2 and τ, in every weight.
+- **Site**: §13.52 and §13.53. The drawer of a cell over ℂ names its generators, completed at 2. Not there: pages of elements and of relations per atlas, a file of elements in `/data/` beside the cells.
 
 ### 13.40 Spectra
 
@@ -1783,14 +1807,15 @@ These bases hold all primes $p\geq5$ (or $\geq11$) at once, so that the tables o
 
 ### 13.43 The atlas's own conclusions, and what the pages say of a value
 
-- **`conclusion: atlas`** on an entry, family or table: no source read here states the value; the atlas concludes it from the results it cites, and the statement or sketch gives the argument. `status` stays the state of the mathematics (`proved`). A routine step from a
+- **`conclusion: atlas`** on an entry, family or table: no source read here states the value (of an open item: the bound); the atlas concludes it from the results it cites, and the statement or sketch gives the argument. `status` stays the state of the mathematics (`proved`). A routine step from a
   stated result (an index translation, a sum of listed summands, a specialization) does not make a value the atlas's conclusion.
 - **The mark** is **"concluded here"**: the badge, the drawer, the cell's label, the group and stem pages, the item's answer line and description. In the grid such a value has **∴** instead of ✓, and the status filter tells it apart (`?status=own`; `proved` means all three
   kinds: in Lean, in the literature, here). Where another source of the cell states the same value, that one counts (`concludedHere` in `grid-core.js`); a Lean proof stands above both. The cells files carry `conclusion: "atlas"`. A correction settled by our argument
   alone (`resolution.basis: atlas`, §13.14) has the same words.
 - **Counts "with a value"** count the groups whose whole integral value is shown over some base. A localized value and a value with an unknown part count as "known in part"; an open group counts as open, also with a bound; a group known only rationally as that. The cards,
   the sentence above a grid and "About these values" give counts that add up to each other.
-- **An open item with bounds** is described as "Partly known: …", never "Open: …" before the theorem it states.
+- **An open item with bounds** is described as "Partly known: …", never "Open: …" before the theorem it states; "Partly known (concluded here): …"
+  with `conclusion: atlas`, which is then about the bound (§2.3.3).
 
 ### 13.44 The explainer
 
@@ -1878,15 +1903,15 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 - **Basis.** In stem 8 we take $\eta\sigma$ and $\varepsilon$, as each is a product or a class of its own; Toda takes $\bar\nu$ and $\varepsilon$.
 - **Site.** The section "Generators" on the page of a stem (`web/site/elements.mjs`): element, order, Adams class, what it is; the products that land in the stem, those that are zero, and where its generators lead. The notes `two_primary_outside_j_to_stem_20` and
   `two_primary_outside_j_21_to_28` say what the image of J leaves at 2.
-- **Reasons from stem 30 on.** To stem 60 a note `two_primary_outside_j_…` goes through its stems one by one: the group outside the image of J and the family $\mu$, each generator of the table, and what kind of reason it has: a product, a Toda bracket, an image in
-  $\mathrm{tmf}$, a hidden extension. Where no source gives one, the note says that we know only the Adams spectral sequence. From stem 61 on two notes follow one reason through the stems, the brackets $\langle x,2,\theta_5\rangle$ and what $\mathrm{tmf}$ sees. `tests/test_two_primary_notes.py`
+- **Reasons from stem 30 on.** To stem 80 a note `two_primary_outside_j_…` goes through its stems one by one: the group outside the image of J and the family $\mu$, each generator of the table, and what kind of reason it has: a product, a Toda bracket, an image in
+  $\mathrm{tmf}$, a hidden extension. Where no source gives one, the note says that we know only the Adams spectral sequence. Two notes follow one reason through the stems from 61 to 90, the brackets $\langle x,2,\theta_5\rangle$ and what $\mathrm{tmf}$ sees. `tests/test_two_primary_notes.py`
   compares every group and element in them with the atlas and with the groups of $\mathrm{tmf}$. An image of order $2^k$ in $\mathrm{tmf}$ is only used for a lower bound of the order.
 - **One copy.** The drawer of a cell and the page of Toda's table take their line of generators from the element tables.
 
 ### 13.53 The unstable groups: generators
 
 - **Sources**: `data/README.md`.
-- **`left_out`.** Where the group, and with it the choice of generators, is not known to us, the element table names the cell (a stem `k` with its spheres `n`; 11 cells at 3, in the stems 76, 77 and 79). Such a cell has no elements (**E106**), and the page of the sphere names these stems.
+- **`left_out`.** Where the group, and with it the choice of generators, is not known to us, the element table names the cell (a stem `k` with its spheres `n`; at 3, 9 cells in the stems 76, 77 and 79, and in the stems 80 to 92 the spheres below the stable range). Such a cell has no elements (**E106**), and the page of the sphere names these stems.
 - **Fields.** `suspends_to` is the suspension: an element, an integer times one, a sum of these, or `0` (**E100** for an unknown name, **E101** if it does not lie one sphere up). An element that is itself a sum has its name in parentheses. `hopf_invariant` is what the source states, up to
   sign; one that it does not state is left empty, not computed.
 - **Read, then checked.** No program of ours computes unstable groups, so the source is the base here, unlike in §13.52. The check is the exact sequence of $E$, $H$ and $\Delta$ at 2: the suspensions determine the order of $\pi_{n+k+1}(S^{2n+1})$ for every $n$, and this has to be the order in the
@@ -1895,10 +1920,12 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 - **Two names for one element.** The unstable tables end in stable elements with the names of their sources. To stem 28 each is matched with a generator of §13.52: an equal one is an alias; one that agrees only up to other elements stands in the field `called`, `{name, up_to}`, and
   the page of the sphere writes ≡. The build stops at a name below stem 30 that is not matched. In the stems 30 to 32 all are matched. For $\overline{\nu\bar\kappa}$ and $\bar{\bar\sigma}$ in stem 32 this is an
   argument of ours, up to elements of higher filtration: they come from $S^{10}$ and $S^{14}$, and the lambda algebra bounds the Adams filtration of what comes from there, so the first is detected by $q$ and the second by $d_1$. The leading words agree with it: $q$ begins with $\lambda_9$ times $h_2g$ and $d_1$ with $\lambda_{13}$ times $c_1$, as the Hopf invariants $\nu_{19}\bar\kappa_{22}$ and $\bar\sigma_{27}$ in the source suggest (`tests/test_stem_32_names.py`). The $\eta_4$ of Miyauchi and Mukai lies in stem 32 and is called $\eta_5$ on the pages, since our $\eta_4$ lies in stem 16.
+- **At 3 after the stem 79**, where Toda's tables end, the generators are our conclusion from two theorems: for $k<2n$ the group of an odd sphere $S^n$ is stable at 3 (Toda 2003, (2.1.7)), and an even sphere splits. So the table for the stems 80 to 92 has the spheres $S^n$ with $2n>k$, $n$ odd, or
+  $2(n-1)>k$, $n$ even; the test compares its range with this condition.
 - **Choices.** Several suspensions in the later stems are known only up to other elements; the note of the element says up to which. $\eta^{*\prime}$ and $\eta^*_{16}$ are chosen in their brackets so that no summand $\sigma\mu$ appears in their suspensions.
 - **One value of our own.** $E(\eta_2\varepsilon')=0$: Toda leaves it open up to $\eta_3^2\mu_5$, and the note of the element has our argument.
 - **Site.** The page of a sphere lists its generators: order, suspension, stable image, Hopf invariant. The page of a stem says on which sphere an element with a stated Hopf invariant appears, also where the stable group is 0. The drawer has the line "Generators".
-- **Not there**: at 2 stem 33 from $S^{10}$ on and the stems after it; at 3 the stems after 79 and the cells of `left_out`; at 5 to 19 those after 42.
+- **Not there**: at 2 stem 33 from $S^{10}$ on and the stems after it; at 3 the stems after 92 and the cells of `left_out`; at 5 to 19 those after 42.
 
 ### 13.54 The split groups as motivic spaces
 
@@ -1946,11 +1973,13 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 - **Maps.** `c2_betti` from the split groups, `underlying` to the compact ones, `fixed_points`, `evaluation` to `c2_unstable`, `stabilization`, and `inclusion` for the exceptional isomorphisms.
 - **Lean**: `lean/README.md`, "The groups in Lean".
 
-### 13.58 Ext over ℝ
+### 13.58 Ext over ℝ and over $C_2$
 
 - **The tables**, how they are made, what they hold and how they are checked: `data/ext/README.md`, "What the tables hold".
-- **`/ext/motivic-r/`** has the printed tables, the differentials $d_2$ and $d_3$ on all generators in stems 0 to 30, the last page, and the groups it leaves possible. It says that the step from the last page to the groups is our own argument, which nobody has refereed.
+- **`/ext/motivic-r/`** has the printed tables, the differentials $d_2$ and $d_3$ on all generators in stems 0 to 30, the last page, and the groups it leaves possible. It says that the step from the last page to the groups is our own argument, which nobody has refereed (`research/ext-r-groups.md`).
 - **Stable groups over ℝ**: `r_stems_by_realization` and `r_stems_12_13_by_realization`, the 2-completed $C_2$-equivariant groups carried over by `bgi_iso`; `conclusion: atlas`. A test compares their orders with Ext: equal in coweights 4, 5 and 8 to 12, at most that in 6 and 7, where Adams differentials are known.
+- **`/ext/c2/`** has Ext over the $C_2$-equivariant Steenrod algebra as the direct sum of Ext over ℝ and the part of the negative cone, a sum of modules over Ext over ℝ without a connecting map (Guillou–Hill–Isaksen–Ravenel, arXiv 1708.09568v2, Prop. 2.2). The part of the negative cone is our computation; the printed
+  tables of Guillou–Isaksen stand beside it, marked as theirs. No chart is read off, and Adams differentials appear only as printed. The build counts the classes of both parts in each stem and coweight and fails if a finite 2-completed or integral group of `c2_stable` is larger than they allow.
 
 ### 13.59 The real forms of the groups
 

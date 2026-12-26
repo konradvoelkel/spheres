@@ -105,21 +105,20 @@ the atlas, not an item here.
   run on the GitHub mirror. Konrad to decide whether the kernel-checked comparator statements change the rule of
   2026-12-07.
 - [ ] New literature: until the weekly stage of the leads pipeline runs, go through the daily leads by hand (read up to
-  2026-12-26; a candidate: arXiv 2612.23477, Theorem 4.3, computer-aided) and hand what is relevant to the literature campaign.
+  2026-12-26) and hand what is relevant to the literature campaign.
 - [ ] Baer 2026 (arXiv 2609.23984; SPEC §2.3.2), what is left: the groups behind the orders, where a source gives them (first the joint work with Balderrama, Belmont and Isaksen that the paper announces for the metastable groups).
-- [ ] Toda 2003 at 3, what is left: the groups in the cells $(5,76)$ (a case that he leaves open), $(5,77)$, $(7,76)$ (the extension), $(5,79)$ and $(17,77)$ (table 6.5 and Theorem 6.4 differ); their generators and those of the even spheres that contain them (11 cells, `left_out`).
+- [ ] Toda 2003 at 3, what is left: the groups in the cells $(5,76)$ (a case that he leaves open), $(5,77)$, $(7,76)$ (the extension) and $(5,79)$ (table 6.5 and Theorem 6.4 differ); their generators and those of the even spheres that contain them (9 cells, `left_out`).
   $\pi_{117}(S^{39})$, just outside our table, would be $(\mathbb{Z}/3)^2$ at 3.
 - [ ] $C_2$-unstable atlas, beyond the equivariant degree (in since 2026-12-08): low stems. An arXiv search
   (2026-12-08) found no further unstable values; tom Dieck II.4 gives none for $p-q\leq1$.
 - [ ] `p_adic_field`: the property `finite_cd_level_4` needs a source at a locator (Lam, or Serre's *Galois
   Cohomology*; neither on arXiv). `cd_le_2` and `nonreal` are in since 2026-12-08.
-- [ ] Numerology (Konrad, 2026-12-06: a "why" for every number in the stable stems), what is left at 2 outside the image of J and the $\mu$ family: a reason beyond the Adams spectral sequence for $\{f_1\}$ (40) and $\{h_1Q_2\}$ (58), for the generators of $\mathbb{Z}/8$
-  in 42 and 44 and of $\mathbb{Z}/16$ in 45, and for the order 4 of $\{h_0^2h_3h_5\}$ (38); from stem 61 on all summands that are neither a bracket $\langle x,2,\theta_5\rangle$, a product with $\theta_5$ or $\eta_6$, nor seen by $\mathrm{tmf}$.
-- [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at 3 from stem 80 on, and at 2 in stem 33 from $S^{10}$ on, where the groups are not known; the stable stems 85, 86 and from 93 on, and 30 to 92 by our own computation; the motivic stems over ℂ from stem 21 on, and over ℝ.
+- [ ] Numerology (Konrad, 2026-12-06: a "why" for every number in the stable stems), what is left at 2 outside the image of J and the $\mu$ family: the stems 81 to 92 (38 generators without a note), the 20 generators of the stems 61 to 80 for which the notes give no reason, and a bracket for $\theta_{4.5}$ (45).
+- [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at 3 in the stems 80 to 92 below the stable range ($S^n$ with $2n\leq k$, where the groups are not known) and from stem 93 on, and at 2 in stem 33 from $S^{10}$ on, where the groups are not known; the stable stems 85, 86 and from 93 on, and 30 to 92 by our own computation; the motivic stems over ℂ from stem 31 on, and over ℝ.
 - [ ] Optional: compare the $d_2$ of the data set Zenodo 8021736 (`d2.csv`) with our own differentials; so far only the number of classes it leaves is used.
 - [ ] Bendersky–Davis 1992 (2-primary $v_1$-periodic homotopy of $\operatorname{SU}(n)$): only Theorem 1.1 was looked at, nothing entered. The atlas has no place for $v_1$-periodic groups; they could stand as an essay, or as a check of the 2-primary groups of $\operatorname{SU}(n)$.
-- [ ] Harris 1961, (1) to (3): the odd parts of $\pi_i(\operatorname{SO}(2m+1))$ where the atlas has only $\operatorname{Sp}(m)$ or the reverse. As a map rule this needs a base for the groups away from 2.
-- [ ] Over ℝ (SPEC §13.58). Milnor–Witt degree 11 from stem 25 on needs a longer resolution.
+- [ ] The odd parts of $\pi_i(\operatorname{Sp}(2))$ and $\pi_i(\operatorname{SU}(4))$, $30\leq i\leq36$: the 2-parts are in, at 3 the argument of `sp2_degree_29_integral` is needed for each degree; it completes 14 groups.
+- [ ] Over ℝ (SPEC §13.58). Milnor–Witt degree 11 from stem 25 on needs a longer resolution. In coweights 8 to 11 with $2w-s<5$ realization carries `r_stems_adams_8_11` to $C_2$: 2-primary groups that `c2_stable` lacks, for example at $(17,8)$ and $(18,9)$.
 - [ ] Frontier (`scripts/frontier.py`): the next cells of the list (the atlas-internal gaps of the first 32 are closed,
   2026-12-08; the negative stems over ℂ are in by Gheorghe–Isaksen, `gheorghe_isaksen_negative_stems`).
 - [ ] Stable-range imports (M4): over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær. The range rule
@@ -138,8 +137,7 @@ over finite fields until after v1.0.
   the C₂-equivariant ones. Its top says what has been read since.
 - [ ] Hornbostel's question on motivic nilpotence (Question 2.1; `/open/`): does the motivic Kahn–Priddy theorem of Balderrama (arXiv 2604.12679) bear on it? His way asks for an unstable one.
 - [ ] The groups acting on spheres, what is left (SPEC §13.34). In: $\operatorname{SO}(n)$ to degree 29 at 2 (Yang et al.; integrally to 25),
-  SU(3), SU(4), Sp(2) to degree 27 integrally and to 36 at 2. Open: (1) $\pi_{29}(\operatorname{SO}(n))$ for $7\leq n\leq14$ is open in the source; $\pi_{28}(\operatorname{SO}(11))$ is one of two
-  groups (entry `yang_2026_so_28_n11`). (2) The $3$-component of $\pi_{29}(\operatorname{SO}(7))$ and $\operatorname{SO}(8)$: by Harris it comes from $\pi_{29}(\operatorname{Sp}(3))$, a quotient of $\pi_{29}(\operatorname{Sp}(2);3)=\mathbb{Z}/9$; for $\operatorname{SO}(9)$ to $\operatorname{SO}(12)$ it is known by Lundell's tables ($\mathbb{Z}/9$, then $0$), but the 2-parts there are open.
+  SU(3), SU(4), Sp(2) to degree 27 integrally and to 36 at 2. Open: (1) at 2, $\pi_{29}(\operatorname{SO}(n))$ for $7\leq n\leq14$, and $\pi_{28}(\operatorname{SO}(11))$ (one of two groups, entry `yang_2026_so_28_n11`); the odd parts are in.
   (4) $\operatorname{SU}(n)$ beyond $\pi_{2n+9}$ and $\operatorname{Sp}(n)$ beyond $\pi_{4n+16}$. (5) Kachi 1968 (Shinshu), the proofs, Oda 1978 and Furukawa 1978 outside degree 26, the proofs were not read; Mimura–Toda 1970 confirms the components at $p\geq5$ of $G_2$ and $F_4$ (cited); its proof on p. 326 has a false step that does not touch Theorem 4.2 (Dissent `mimura_toda_1970_thm_4_2_spin_step`).
 - [ ] The exceptional groups, what is left (SPEC §13.37). In: $G_2$, $F_4$ to degree 23 integrally ($\pi_{22}(F_4)=\mathbb{Z}/27$), the 2-primary parts of $E_6$, $E_7$, $E_8$ to degrees 22, 25, 28 (Kachi 1968),
   the 3-primary parts of $G_2$ to $E_8$ to degrees 36, 34, 34, 33, 36 (Kachi–Mimura 1999, base `three_primary`), the components at the primes $p\geq5$ of $F_4$ and $E_6$ to degrees 33 and 31 (Mimura–Toda 1970, base `p_geq_5`), at the primes $p\geq11$ of $E_7$ and $E_8$ to degrees 41 and 81 (base `p_geq_11`, Konrad, 2026-12-21; $\pi_{74}(E_8)$ left out, erratum `mimura_toda_1970_table_6_e8_degree_74`). Open: the 2-primary parts of $\pi_{24}$, $\pi_{27}$ of $G_2$ (not stated in Yang et al.; degrees 25, 26 and 28 are in),
@@ -153,8 +151,8 @@ over finite fields until after v1.0.
   the misprint in Proposition 3.15 of Asok–Fasel (1204.4538v3), once the journal version is compared. On the $C_2$ floor (§13.57): the stable $\operatorname{Sp}$ and $\operatorname{Spin}$ in positive weight, $\pi_{1+2\sigma}$ of the exceptional groups, both without a source; in Lean, $\operatorname{Spin}(n)$, the exceptional groups and the maps.
   J from $\operatorname{SO}(n)$ is from memory, not to be entered. After our own values (§13.60): a form in the schema for a value known by its layers and for a splitting with localized summands; $\pi_4$ of $S^{3,2}$ and $G_2$ at the prime 3, for which there is an argument that needs a second reader; a source for the
   Adem relations of the motivic Steenrod algebra at odd primes, so that the tables away from small primes can be `citation_checked`.
-- [ ] Pages for the steps of a computation (`research/ext-and-spectra-plan.md` §5). In: Ext classical, over $\mathbb{C}$ and over $\mathbb{R}$.
-  Open: P6 from stem 23 on (hidden extensions by 2 begin there), P8 ($BP_*BP$) and P9 ($C_2$). In Lean over $\mathbb{C}$:
+- [ ] Pages for the steps of a computation (`research/ext-and-spectra-plan.md` §5). In: Ext classical, over $\mathbb{C}$, $\mathbb{R}$ and $C_2$.
+  Open: P6 from stem 31 on, P8 ($BP_*BP$), and over $C_2$ the Adams differentials on all classes, the last page and the groups. In Lean over $\mathbb{C}$:
   the weight grading of the statement (it is the ungraded module), and the products $h_i\cdot$ in Lean.
 - [ ] The motivic spectra $kgl$ and $kq$ with their covers (SPEC §13.40; `research/ext-and-spectra-plan.md` §7, W7 and W8), for which sources are missing; whether to build with open cells waits for Konrad, as do rows or pages for the covers of $KQ$ (K3) and the $v_1$-periodic part on the page of a stem. Elements over ℂ and in the stems 61 to 90: §6 there, W9 and W10.
 - [ ] Bounds for the stems 91 to 177 (`research/stem-bounds.md`): products of known families as further lower bounds. The arguments of §6 there, for the stems 94 to 96, 102, 103, 105 and 106, are read by other instances of Claude only, not refereed.
@@ -186,7 +184,7 @@ over finite fields until after v1.0.
   `resolve`; wait for the engine on `domain.py`, M9 above, and test it there); in `sequences.py` an unproved candidate that ranks before a proved one
   (`_read` skips it) and a sequence whose first atlas has other bases than its second (`bases`), neither built; the example tests of
   `tests/test_lean_render.py` stay (they fix the exact text of the Lean files).
-- [ ] Efforts (SPEC §13.17): reconfirm the 34 records marked partly unconfirmed; add the four the register could not source with an https URL (Reichert's ∞-groupoids, LFTCM 2022 Hopf, Dugger's motivic Ext, the Curtis–Tangora tables); refresh the open pull requests now and then.
+- [ ] Efforts (SPEC §13.17): 9 records are partly unconfirmed, the note of each says why; refresh the open pull requests now and then.
 - [ ] Computational roadmap (named on the about page, not started): mark which items rest on a machine computation
   (minimal resolutions, Ext, computer-found differentials) and which on deduction alone, and which programs could
   produce certificates for them; then a page beside `/lean/`.

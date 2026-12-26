@@ -63,13 +63,13 @@ Konrad, 2026-12-21, all as proposed:
 
 ## 5. Open: Ext, differentials, extensions
 
-- **P6, over ℂ.** Differentials and hidden extensions to stem 22 are on `/ext/motivic-c/`, and give the values the atlas has (SPEC §13.38). Open: the stems from 23 on, where the first hidden extensions by 2 start, with the same two sources; the hidden extensions as items with
-  relations between elements over ℂ; the groups in stems 10 to 22 that the last page gives and the atlas lacks. Classically this is done at 2 by another way: `scripts/tables/low_stems.py` derives the
+- **P6, over ℂ.** Differentials and hidden extensions to stem 30 are on `/ext/motivic-c/`, and give the values the atlas has (SPEC §13.38). Open: the stems from 31 on, with the same two sources; the hidden extensions as items with
+  relations between elements over ℂ; a few are in. Classically this is done at 2 by another way: `scripts/tables/low_stems.py` derives the
   groups to stem 29 (SPEC §13.52).
 - **P7, over ℝ.** Ext, the printed tables of differentials and hidden extensions, and the groups they give in part are in (SPEC §13.58). Open: whether Tables 5, 7 and 8 of Belmont–Isaksen are complete, and the
   groups in coweights 9 and 11 where two stay possible.
 - **P8, over $BP_*BP$ at 2.** The Adams spectral sequence of the cofibre of τ is on `/ext/mod-tau/`. Not built: the exact sequence of §2 as a check of the atlas's stems over ℂ (SPEC §13.33).
-- **P9, over $C_2$.** The negative cone after Guillou–Isaksen, with the splitting of §2 as a rule.
+- **P9, over $C_2$.** Ext with the negative cone is on `/ext/c2/` (SPEC §13.58). Open: the Adams differentials on all classes by the Leibniz rule, as over ℝ, and from them the last page and the groups.
 - **Restriction** from $A$ to $A(1)$ and $A(2)$ as a check on the names on both sides. The tables of both are there.
 - **Unstable, later.** The Λ-algebra gives an unstable $E_2$ page for each $S^n$, with an algebraic EHP sequence and the classical page as the limit (from memory). It would fit the sequences of SPEC §13.33.
 
@@ -77,9 +77,9 @@ A trap in the published data: the classical $E_2$ file of Isaksen–Wang–Xu li
 
 ## 6. Open: elements
 
-In: the stable stems 0 to 60, the stems 0 to 20 over ℂ with their complex realization (SPEC §13.39), and the unstable groups at 2 and at odd primes as SPEC §13.52 and §13.53 say.
+In: the stable stems 0 to 60, the stems 0 to 30 over ℂ with their complex realization (SPEC §13.39), and the unstable groups at 2 and at odd primes as SPEC §13.52 and §13.53 say.
 
-- **W9.** Elements over ℂ from stem 21 on, from Isaksen's *Stable stems* and Isaksen–Wang–Xu; from stem 22 on there are hidden extensions by τ, and from stem 40 on classes killed by $\tau^2$ and not by τ. The site does not show the generators over ℂ yet.
+- **W9.** Elements over ℂ from stem 31 on, from Isaksen's *Stable stems* and Isaksen–Wang–Xu; an element that realizes to 0 and that τ does not kill has the field `tau_torsion`, and from stem 40 on there are classes killed by $\tau^2$ and not by τ.
 - **W10.** The stems 61 to 90 with their hidden extensions, after Isaksen–Wang–Xu.
 - **Relations of Oguchi.** Oguchi 1964 (`Oguchi1964`), §2 and Table I, proves relations among Toda's 2-primary generators of $\pi_{n+k}(S^n)$, $10\leq k\leq19$, that are not in Toda's book. They were transcribed once from the page images. Before any
   enters, the decorations of the Greek letters in (2.17) and (2.20) have to be read again.

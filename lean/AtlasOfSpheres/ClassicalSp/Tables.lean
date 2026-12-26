@@ -735,4 +735,14 @@ theorem sp_4n_plus_15_integral.n5_i36 :
   sorry
 -- ATLAS-STUB-END: sp_4n_plus_15_integral.n5_i36
 
+-- ATLAS-STUB-BEGIN: sp3_degree_29_odd_part.n3_i29  sha256:5e9fa94318409163
+/-- Atlas table cell `sp3_degree_29_odd_part.n3_i29`: The odd part of $`\pi_{29}(\operatorname{Sp}(3))`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/9; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp3_degree_29_odd_part/). -/
+theorem sp3_degree_29_odd_part.n3_i29 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 3 29)) (Localization.Away (2 : ℤ)) ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp3_degree_29_odd_part.n3_i29
+
 end AtlasOfSpheres.ClassicalSp

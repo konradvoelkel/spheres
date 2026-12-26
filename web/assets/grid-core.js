@@ -288,6 +288,14 @@ export function orderText({ p, log_min: lo = 0, log_max: hi = null }) {
   return lo === 0 ? `${what}at most ${pow(hi)}` : `${what}between ${pow(lo)} and ${pow(hi)}`;
 }
 
+/** Whether such a text states the order itself, not a range for it. */
+export const exactOrder = (text) => !/ of order (at least|at most|between) /.test(text);
+
+/** What an open value's bounds say of the group (SPEC §2.3.3): its "order", "order bounds" where only a range is known, or a
+ *  "bound" (a subgroup, a quotient, ≠ 0); "" for bounds that are only a note. orders: the order texts (orderText). */
+export const boundNoun = (orders, others) =>
+  others ? "bound" : !orders.length ? "" : orders.every(exactOrder) ? "order" : "order bounds";
+
 /**
  * A value's bounds as one line: "nonzero; contains ℤ/24; surjects onto ℤ/2 — note". items: the "contains …" and
  * "surjects onto …" phrases, already formatted; note: the note as it is shown (HTML), noteText: its words, to test. A

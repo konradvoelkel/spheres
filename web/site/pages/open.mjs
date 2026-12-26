@@ -20,7 +20,7 @@ import {
   SOLVED_PATH,
   titleHtml,
 } from "../links.mjs";
-import { STATUS_LABEL, statusBadge, verifBadge } from "../badges.mjs";
+import { groupBadges, settledWords, STATUS_LABEL, statusBadge, verifBadge } from "../badges.mjs";
 import { guessFor } from "../console.mjs";
 import { aboutLinks, historyList, problemBadge } from "../problems.mjs";
 import { linksHtml } from "../cell-links.mjs";
@@ -53,10 +53,8 @@ for (const c of B.open_cells) {
 // A title that already ends in its status ("…, conjecture") gets no second badge saying the same.
 // An undetermined group with bounds says in words which part is open and which is known (the drawer's "Known").
 const statusAfter = (it) =>
-  it.status === "open_unknown" && it.value?.bounds
-    ? ' <span class="badge open_unknown" title="The group itself is not determined.">group open</span> ' +
-      '<span class="badge bound" title="What the statement says about the group is known, from the cited sources.">' +
-      "bound known</span>"
+  settledWords(it)
+    ? ` ${groupBadges(it)}`
     : plainLabel(it.title).toLowerCase().endsWith(STATUS_LABEL[it.status])
       ? ""
       : ` ${statusBadge(it.status)}`;
@@ -224,9 +222,9 @@ page(GROUPS_PATH, {
   ]),
   body:
     '<h1>Groups not determined, with what is known about them</h1><p class="lede">The groups below are open: ' +
-    'the literature does not determine them (<a href="/first-unknown-stable-stem/">the first unknown stable stem</a>). Where an item is marked <em>bound known</em>, its statement (a nonzero ' +
-    "class, a subgroup, a quotient, an exact sequence) is what the cited sources prove about the group; that part is " +
-    "settled, and only the group itself is open.</p>\n" +
+    'the literature does not determine them (<a href="/first-unknown-stable-stem/">the first unknown stable stem</a>). Where an item is marked <em>bound proved</em> or <em>order proved</em>, its ' +
+    "statement (a nonzero class, a subgroup, a quotient, the order) is what the cited sources prove about the group; with " +
+    "<em>concluded here</em> it is what we conclude from them. That part is settled, and only the group itself is open.</p>\n" +
     `<p class="legend"><a href="/open/">Open problems</a>, conjectures, and <a href="/open/#open-cells">every open cell by atlas</a></p>\n` +
     groupAtlases
       .map((aid) => `<h2 id="${groupsAnchor(aid)}">${esc(plainLabel(atlases[aid].label))}</h2><ul>${groupsOf(aid).map(itemLi).join("")}</ul>\n`)

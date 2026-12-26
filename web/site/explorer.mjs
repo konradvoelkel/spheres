@@ -4,7 +4,7 @@ import { cellShows, concludedHere, layout, parseState, rowName, secondValue } fr
 import { esc, inline, tex } from "../lib/md.mjs";
 import { frame } from "../lib/signs.mjs";
 import { answerLine, atlasIntro, dataBox } from "./about-values.mjs";
-import { isOwn, STATUS_FILTERS, STATUS_LABEL, statusBadge } from "./badges.mjs";
+import { groupBadges, STATUS_FILTERS, STATUS_LABEL } from "./badges.mjs";
 import { atlases, B, bases, PROBLEMS_BY_ID, RELEASE, V, VDATE, VERSION } from "./bundle.mjs";
 import { CIT } from "./citation.mjs";
 import { ORIGIN, WRITE } from "./config.mjs";
@@ -208,7 +208,7 @@ function usedItems(ids) {
     const [kind, it] = kindOf(id);
     return (
       `<li><a href="${allItems[id].url}">${titleHtml(it)}</a> <span class="badge">${kind.replace("_", " ")}</span> ` +
-      `${statusBadge(it.status, isOwn(it))}</li>`
+      `${groupBadges(it)}</li>`
     );
   });
   return `<ul>${lines.join("")}</ul>`;
@@ -265,7 +265,7 @@ export function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
     DRAWER,
     `<script type="application/json" id="cite-data">${citeData(a, pg)}</script>`,
     items.map(itemTemplate).join("\n"),
-    notes.map((id) => (PROBLEMS_BY_ID[id] ? problemTemplate(id) : noteTemplate(id, home))).join("\n"),
+    notes.map((id) => (PROBLEMS_BY_ID[id] ? problemTemplate(id) : noteTemplate(id, home || a.kind === "classical_unstable"))).join("\n"),
     errata.map(erratumTemplate).join("\n"),
   ].join("\n");
 }

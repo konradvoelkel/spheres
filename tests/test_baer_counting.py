@@ -1,13 +1,14 @@
-"""The twelve notes that narrow Baer's orders (table `baer_orders_stems_33_50`): each counted again from the orders in the atlas.
+"""The twelve orders that narrow Baer's (table `baer_orders_narrowed_stems_36_50`), each counted again from the orders in the atlas.
 
 Exponents e of the order 2^e of the 2-primary part. A sum adds them; A -> B -> C exact at B gives e(B) <= e(A) + e(C); and for
 A -> B -> C exact at B, e(A) >= e(B) - e(C).
 """
 
-import re
 from pathlib import Path
 
+from atlas.candidates import ranked
 from atlas.loader import load_plain
+from atlas.model import Atlas
 
 ATLAS = Path(__file__).resolve().parent.parent / "data" / "atlas.yaml"
 
@@ -24,16 +25,19 @@ SMALLER = {
 
 
 def test_the_twelve_narrowed_orders() -> None:
-    tables = load_plain(ATLAS)["tables"]
-    (table,) = [t for t in tables if t["id"] == "baer_orders_stems_33_50"]
+    tables = {t["id"]: t for t in load_plain(ATLAS)["tables"]}
+    narrowed = tables["baer_orders_narrowed_stems_36_50"]
+    assert narrowed["conclusion"] == "atlas"
     e: dict[tuple[int, int], Range] = {k: (v, v) for k, v in SMALLER.items()}
-    notes = {}
-    for c in table["cells"]:
-        b = c["value"]["bounds"]
-        key = (c["target"]["n"], c["source"]["i"])
-        e[key] = (b["order"]["log_min"], b["order"]["log_max"])
-        if "note" in b:
-            notes[key] = b["note"]
+
+    def orders(table: str) -> dict[tuple[int, int], Range]:
+        return {
+            (c["target"]["n"], c["source"]["i"]): (o["log_min"], o["log_max"])
+            for c in tables[table]["cells"]
+            for o in [c["value"]["bounds"]["order"]]
+        }
+
+    e |= orders("baer_orders_stems_33_50")
 
     def total(*keys: tuple[int, int]) -> Range:
         return sum(e[k][0] for k in keys), sum(e[k][1] for k in keys)
@@ -53,8 +57,30 @@ def test_the_twelve_narrowed_orders() -> None:
     got[21, 70] = cut((21, 70), 0, total((43, 72), (22, 71))[1])
     got[20, 69] = cut((20, 69), 0, e[41, 71][1] + got[21, 70][1])
 
-    assert set(got) == set(notes)
+    assert got == orders("baer_orders_narrowed_stems_36_50")
     for key, (lo, hi) in got.items():
         assert (lo, hi) != e[key]
-        said = [int(x) for x in re.findall(r"2\^\{?(\d+)\}?\$", notes[key])]
-        assert said == ([lo] if lo == hi else [lo, hi]), key
+    # each note names Baer's range
+    for c in narrowed["cells"]:
+        lo, hi = e[c["target"]["n"], c["source"]["i"]]
+        said = c["value"]["bounds"]["note"].rsplit("Baer", 1)[1]
+        assert f"between $2^{{{lo}}}$ and $2^{{{hi}}}$" in said
+
+
+def test_the_narrower_order_is_the_one_shown() -> None:
+    """Of two items that state an order on one cell the narrower one comes first (SPEC §2.3.2), the wider one stays beside it."""
+    A = Atlas(load_plain(ATLAS))
+    seen = 0
+    for (atlas, _, _), slot in A.resolve(A.candidates()).items():
+        if atlas != "classical_unstable":
+            continue
+        for base in slot["pick"]:
+            widths = [
+                o["log_max"] - o.get("log_min", 0)
+                for i in ranked(slot["cands"], base)
+                if (o := (slot["cands"][i].bounds or {}).get("order"))
+                and "log_max" in o
+            ]
+            assert widths[:1] == sorted(widths)[:1]
+            seen += len(widths) > 1
+    assert seen >= 12

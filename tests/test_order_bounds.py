@@ -122,3 +122,46 @@ def test_the_candidate_and_the_bundle_carry_it() -> None:
         for x in cells[0]["cands"]
         if x["origin_id"] == "extra_0"
     ] == [{"p": 2, "log_min": 6, "log_max": 8}]
+
+
+def test_our_narrower_order_beside_the_range_of_a_source(
+    validate_codes: ValidateCodes,
+) -> None:
+    """SPEC §2.3.2: no E060 for an order the atlas concludes inside a source's wider range, and the narrower one is shown."""
+
+    def codes(ours: dict[str, Any], theirs: dict[str, Any]) -> list[str]:
+        d = atlas_with((theirs, "two_primary"), (ours, "two_primary"))
+        d["entries"][-1]["conclusion"] = "atlas"
+        return validate_codes(d)
+
+    assert "E060" not in codes(order(3, 4), order(3, 5))
+    assert "E060" in codes(order(3, 5), order(3, 5))  # narrows nothing
+    assert "E060" in codes(order(2, 4), order(3, 5))  # not inside
+    d = atlas_with((order(3, 5), "two_primary"), (order(3, 4), "two_primary"))
+    assert "E060" in validate_codes(d)  # two sources: one supersedes the other
+    d["entries"][-1]["conclusion"] = "atlas"
+    A = Atlas(d)
+    (slot,) = [
+        s
+        for s in A.resolve(A.base_candidates()).values()
+        if any(c.origin_id == "extra_1" for c in s["cands"])
+    ]
+    assert slot["cands"][slot["pick"]["two_primary"]].origin_id == "extra_1"
+
+
+def test_an_open_group_with_a_settled_bound() -> None:
+    """SPEC §2.3.3: the group is open; `conclusion: atlas` on an open item is about a bound, so there must be one."""
+    real = real_plain()
+    own = [
+        it
+        for k in ("entries", "families", "tables")
+        for it in real[k]
+        if it["status"] == "open_unknown" and it.get("conclusion") == "atlas"
+    ]
+    assert "classical_stable_pi_105_two_primary_order" in {
+        it["id"] for it in own
+    }
+    settles = {"contains", "surjects_onto", "nonzero", "order"}
+    for it in own:
+        for v in [it] if "value" in it else it["cells"]:
+            assert settles & set(v["value"].get("bounds") or {}), it["id"]

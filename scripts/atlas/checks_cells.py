@@ -3,12 +3,13 @@ speak of the cell (SPEC §2.4, §13.11)."""
 
 from __future__ import annotations
 
+import math
 from collections import defaultdict
 from collections.abc import Iterable
 from typing import Any
 
 from . import terms as T
-from .candidates import Candidate, same_localization
+from .candidates import Candidate, same_localization, valueless
 from .coefficients import fg_form, loc_key
 from .compare import compare_loc_terms, compare_values, localized_differs
 from .expr import ExprError, compile_expr
@@ -75,8 +76,11 @@ def _by_cell(
 
 
 def _same_cell_twice(explicit: list[Value]) -> Findings:
-    """E060. An announced value may stand beside a proved one (SPEC §2.2.1); W043 compares them."""
-    seen: dict[tuple[Any, ...], str] = {}
+    """E060. An announced value may stand beside a proved one (SPEC §2.2.1); W043 compares them. An order that the atlas
+    concludes may stand beside the wider range it narrows (SPEC §2.3.2)."""
+    seen: defaultdict[
+        tuple[Any, ...], list[tuple[Candidate, dict[str, Any]]]
+    ] = defaultdict(list)
     for c, P, it in explicit:
         key = (
             c.pos,
@@ -84,14 +88,30 @@ def _same_cell_twice(explicit: list[Value]) -> Findings:
             loc_key(c.localization),
             c.status == "announced",
         )
-        if key in seen:
+        for o, other in seen[key]:
+            if _narrows(c, it, o, other) or _narrows(o, other, c, it):
+                continue
             yield Finding(
                 "E060",
-                f"same cell, base and level as {seen[key]!r}; use `supersedes`",
+                f"same cell, base and level as {o.origin_id!r}; use `supersedes`",
                 P,
             )
-        else:
-            seen[key] = c.origin_id
+            break
+        seen[key].append((c, it))
+
+
+def _narrows(
+    c: Candidate, it: dict[str, Any], o: Candidate, other: dict[str, Any]
+) -> bool:
+    """Whether the first is the atlas's own conclusion of an order inside the wider range that the second, a source's, gives."""
+    a, b = ((x.bounds or {}).get("order") for x in (c, o))
+    if not (a and b and a["p"] == b["p"] and valueless(c) and valueless(o)):
+        return False
+    if it.get("conclusion") != "atlas" or other.get("conclusion"):
+        return False
+    lo, hi = a.get("log_min", 0), a.get("log_max", math.inf)
+    least, most = b.get("log_min", 0), b.get("log_max", math.inf)
+    return least <= lo and hi <= most and (lo, hi) != (least, most)
 
 
 def _against_each_other(A: Atlas, explicit: list[Value]) -> Findings:

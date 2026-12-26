@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { glyphText } from "../assets/words.js";
+import { boundWords, glyphText, statusWords } from "../assets/words.js";
 import {
   parseState,
   serializeState,
@@ -16,6 +16,7 @@ import {
   secondValue,
   cellShows,
   mergePrimes,
+  boundNoun,
   boundsLine,
   orderText,
   htmlText,
@@ -324,4 +325,28 @@ test("the order of a group in words", () => {
   assert.equal(orderText({ p: 3, log_min: 2 }), "3-primary torsion of order at least $3^{2}$");
   assert.equal(orderText({ p: 3, log_min: 1, log_max: 1 }), "3-primary torsion of order $3$");
   assert.equal(orderText({ p: 2, log_max: 0 }), "no 2-primary torsion");
+});
+
+test("an open group with a settled bound: open and settled are two statements (SPEC §2.3.3)", () => {
+  const exact = orderText({ p: 2, log_min: 6, log_max: 6 });
+  const range = orderText({ p: 2, log_min: 6, log_max: 8 });
+  assert.equal(boundNoun([exact, orderText({ p: 2, log_max: 0 })], false), "order");
+  for (const r of [range, orderText({ p: 2, log_min: 6 }), orderText({ p: 2, log_max: 6 })])
+    assert.equal(boundNoun([exact, r], false), "order bounds");
+  assert.equal(boundNoun([exact], true), "bound"); // more than an order
+  assert.equal(boundNoun([], false), ""); // only a note
+
+  const open = { st: "open_unknown", pl: "?", bd: [[], [], null, 0, exact] };
+  assert.equal(boundWords(open), "; its order is proved in the literature");
+  assert.equal(boundWords({ ...open, ow: 1 }), "; its order is concluded here from the sources cited");
+  assert.equal(boundWords({ ...open, bd: [[], [], null, 0, range] }), "; the bounds on its order are proved in the literature");
+  assert.match(boundWords({ ...open, bd: [[3], [], null, 0] }), /^; the bound under “Known” is proved/);
+  for (const none of [{ ...open, bd: [[], [], "a note", 0] }, { st: "open_unknown" }, { ...open, st: "proved" }])
+    assert.equal(boundWords(none), "");
+  // the value itself stays open, in words, glyph and filter, also where the atlas concludes the bound
+  const own = { ...open, ow: 1, vf: "citation_checked" };
+  assert.equal(statusWords(own), "open / unknown");
+  assert.equal(glyphText(own), "?");
+  assert.equal(visible(own, parseState("?status=own", CL)), false);
+  assert.equal(visible(own, parseState("?status=open_unknown", CL)), true);
 });

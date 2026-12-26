@@ -281,6 +281,7 @@ test("the sections beside the long pages", async ({ browser, baseURL }, testInfo
     "/ext/odd/3/",
     "/ext/motivic-r/",
     "/ext/motivic-r/classes/",
+    "/ext/c2/",
     "/ext/mod-tau/",
     "/real-forms/",
   ]) {
@@ -1080,4 +1081,17 @@ test("pages claim no more than the data (SPEC §13.43)", async ({ page }) => {
   expect(await page.locator("#grid .cell.own").count()).toBeGreaterThan(0);
   await page.goto("/corrections/");
   await expect(page.locator(".badge.e-by-atlas").first()).toHaveText("concluded here");
+});
+
+test("an open group with a settled bound says both (SPEC §2.3.3)", async ({ page }) => {
+  await page.goto("/classical-stable/e/classical_stable_pi_105_two_primary_order/");
+  await expect(page.locator(".answer")).toContainText("open; order concluded here: 2-primary torsion of order");
+  await expect(page.locator("main .badge.open_unknown").first()).toHaveText("group open");
+  await expect(page.locator("main .badge.own").first()).toHaveText("order concluded here");
+  await page.goto("/classical-unstable/t/baer_orders_stems_33_50/");
+  await expect(page.locator(".answer")).toContainText("open; order bounds proved");
+  await expect(page.locator("main .badge.own")).toHaveCount(0);
+  await page.goto("/classical-stable/?base=two_primary#cell=_.105");
+  const status = page.locator("#drawer dt", { hasText: /^Status$/ }).locator("xpath=following-sibling::dd[1]");
+  await expect(status).toContainText("open / unknown; its order is concluded here from the sources cited");
 });

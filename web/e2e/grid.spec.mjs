@@ -90,7 +90,7 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   await grid.locator('button.cell[aria-label^="i = 35, n = 2:"]').click(); // π₃₅(S²): open / unknown
   await expect(drawer).toBeVisible();
   await expect(drawer.locator("dt", { hasText: /^Status$/ }).locator("xpath=following-sibling::dd[1]")).toHaveText(
-    "open / unknown",
+    "open / unknown; the bound under “Known” is proved in the literature", // SPEC §2.3.3
   );
   // after "All values here" and "Known", then the link to /open/ last
   expect((await dt.allTextContents()).slice(-4)).toEqual(["All values here", "Known", "Wild guess", "Open problems"]);

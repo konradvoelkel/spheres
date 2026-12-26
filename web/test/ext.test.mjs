@@ -253,16 +253,28 @@ test("classes and groups as text", () => {
   assert.equal(twoExponents("Z_2"), null);
 });
 
-test("over ℂ to stem 22 the file of the differentials and the classes of the page fit", () => {
+test("over ℂ the file of the differentials and the classes of the page fit", () => {
   const data = load("motivic-c-adams-2");
   const byKey = new Map(motivic.map((c) => [c.key, c]));
-  for (const [r, s, f, w, name, x, value, y] of data.differentials) {
-    const [a, b] = [byKey.get(x.join()), byKey.get(y.join())];
-    assert.deepEqual([a.stem, a.f, a.w, b.stem, b.f, b.w], [s, f, w, s - 1, f + r, w]);
-    assert.deepEqual([a.label, b.label], [classText(name), classText(value)]);
+  const at = (x) => byKey.get(x.join());
+  // a name of the source for a class that has another one in our table, or a power of τ before it
+  const same = { "Δh₂²": "Δh₂²", "h₀Δh₂²": "h₀r", "h₀h₂²g": "h₁³h₄c₀", "τh₁d₀²": "h₁d₀²", "τd₀e₀": "d₀e₀", "τ²d₀e₀": "d₀e₀" };
+  const named = (name) => same[classText(name)] ?? classText(name);
+  for (const [r, s, f, w, name, xs, value, y] of data.differentials) {
+    const b = at(y);
+    assert.deepEqual([b.stem, b.f, b.label], [s - 1, f + r, named(value)]);
+    assert.ok(b.w >= w);
+    name.split(" + ").forEach((n, i) => {
+      const a = at(xs[i]);
+      assert.deepEqual([a.stem, a.f, a.label], [s, f, named(n)]);
+      assert.ok(a.w >= w);
+    });
   }
-  for (const [x, r, y] of data.moved) {
-    const [a, b] = [byKey.get(x.join()), byKey.get(y.join())];
-    assert.deepEqual([a.stem - 1, a.f + r, a.w], [b.stem, b.f, b.w]);
-  }
+  for (const [xs, r, y, w] of data.moved)
+    for (const x of xs) {
+      const [a, b] = [at(x), at(y)];
+      assert.deepEqual([a.stem - 1, a.f + r], [b.stem, b.f]);
+      assert.ok(w <= a.w && w <= b.w);
+    }
+  assert.equal(data.last_stem, 30);
 });

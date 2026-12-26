@@ -28,6 +28,7 @@ import {
   leanBadge,
   levelBadge,
   PROP_LABEL,
+  settledWords,
   statusBadge,
   verifBadge,
 } from "../badges.mjs";
@@ -157,8 +158,8 @@ function entryAnswer(e) {
     const b = e.value?.bounds;
     return answerP(
       `${g}${esc(overBase(e))}: ` +
-        (BOUND_ONLY.has(e.id) ? "a bound only" : "open") +
-        (b ? `; ${boundsHtml(b, e.id)}` : ""),
+        (BOUND_ONLY.has(e.id) ? "a bound only" : `open${settledWords(e) && `; ${settledWords(e)}`}`) +
+        (b ? `${BOUND_ONLY.has(e.id) || !settledWords(e) ? ";" : ":"} ${boundsHtml(b, e.id)}` : ""),
       e,
     );
   }
@@ -318,13 +319,15 @@ function tableAnswer(t, matrix) {
           : "";
   const st = BOUND_ONLY.has(t.id)
     ? ", bounds only"
-    : t.status !== "proved" && STATUS_PHRASE[t.status]
-      ? `, ${STATUS_PHRASE[t.status]}`
-      : "";
+    : settledWords(t)
+      ? `, open; ${settledWords(t)}`
+      : t.status !== "proved" && STATUS_PHRASE[t.status]
+        ? `, ${STATUS_PHRASE[t.status]}`
+        : "";
   return answerP(
     `This table gives ${fmtN(cs.length)} ${esc(homotopyGroups(t.atlas, cs.length))}` +
       `${scope}${st}` +
-      (isOwn(t) ? ", concluded here from the sources cited" : ""),
+      (isOwn(t) && !settledWords(t) ? ", concluded here from the sources cited" : ""),
     t,
   );
 }

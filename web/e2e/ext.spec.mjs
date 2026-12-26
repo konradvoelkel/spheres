@@ -15,7 +15,7 @@ test("the Ext pages: a class of the chart leads to its line, τ = 1 to the other
   await page.locator("#c-14-4 a").click();
   await expect(page).toHaveURL(/\/ext\/motivic-c\/#c-14-4-8$/);
   await expect(page.locator("#c-14-4-8 b")).toHaveText("d₀");
-  await expect(page.locator("#gaps + p + div tbody tr")).toHaveCount(19);
+  await expect(page.locator("#gaps + p + div tbody tr")).toHaveCount(4);
   await page.goto("/ext/classical/");
   await expect(page.locator("svg.ext-chart")).toHaveCount(3);
   await page.locator('svg.ext-chart a[href="#c-62-2"]').click();
@@ -53,22 +53,25 @@ test("the Ext pages: a class of the chart leads to its line, τ = 1 to the other
   expect(w.errors).toEqual([]);
 });
 
-test("over ℂ to stem 22: differentials, hidden extensions, and the groups they give", async ({ page, baseURL }) => {
+test("over ℂ to stem 30: differentials, hidden extensions, and the groups they give", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/ext/motivic-c/");
-  await expect(page.locator("svg.ext-chart .d2")).toHaveCount(1); // in the chart to stem 22 alone
+  await expect(page.locator("svg.ext-chart .d2")).toHaveCount(1); // in the chart to stem 30 alone
   await expect(page.locator("svg.ext-chart .d3")).toHaveCount(1);
-  await expect(page.locator("#printed-differentials ~ .tablewrap").first().locator("tbody tr")).toHaveCount(5);
-  await expect(page.locator("#hidden ~ .tablewrap").first().locator("tbody tr")).toHaveCount(7);
+  await expect(page.locator("#printed-differentials ~ .tablewrap").first().locator("tbody tr")).toHaveCount(14);
+  await expect(page.locator("#hidden ~ .tablewrap").first().locator("tbody tr")).toHaveCount(15);
   await page.locator("#printed-differentials ~ .tablewrap").first().getByRole("link", { name: "h₄", exact: true }).click();
   await expect(page.locator("#c-15-1-8")).toBeInViewport();
   await expect(page.locator("#c-15-1-8")).toContainText("d₂ = h₀h₃²");
   await expect(page.locator("#c-14-5-8")).toContainText("hit by d₃ of h₀h₄");
   await expect(page.locator("#c-14-4-8")).toContainText("survives");
-  await expect(page.locator("#c-26-7-14")).not.toContainText("survives"); // beyond stem 22 nothing is said
+  await expect(page.locator("#c-29-9-17")).toContainText("survives; τ times it is hit by d₃ of Δh₂²");
+  await expect(page.locator("#c-31-8-18")).toContainText("d₃(τd₀e₀) = Pc₀d₀, d₄(τ²d₀e₀ + h₀⁷h₅) = P²d₀");
+  await expect(page.locator("#c-31-5-17")).not.toContainText("survives"); // beyond stem 30 nothing is said
   await expect(page.locator("#e-infinity ~ .tablewrap").first().locator("tbody tr").nth(14)).toContainText("w ≤ 8: ℤ/32 ⊕ ℤ/2");
+  await expect(page.locator("#e-infinity ~ .tablewrap").first().locator("tbody tr").nth(22)).toContainText("w = 14: ℤ/8");
   const data = await (await page.request.get("/data/ext/motivic-c-adams-2.json")).json();
-  expect(data.differentials.length).toBe(5);
+  expect(data.differentials.length).toBe(14);
   expect(w.errors).toEqual([]);
 });
 
@@ -139,7 +142,7 @@ test("over ℝ: ten printed tables and what follows from them, with the power of
   await page.goto("/ext/motivic-r/");
   // ten printed ones, d₂ and d₃ on all classes, the groups, and the last page in the coweights 4 to 11
   await expect(page.locator("main table")).toHaveCount(21);
-  await expect(page.locator("#groups + p")).toContainText("our own argument, and nobody has refereed it");
+  await expect(page.locator("#groups + p")).toContainText("nobody has refereed it");
   const group = page.locator('main td a[href$="cell=_.18.10"]');
   await expect(group).toHaveText("ℤ/8 ⊕ ℤ/2"); // coweight 8, as in the item r_stems_adams_8_11
   await expect(page.locator("#d2 + div tbody tr").filter({ hasText: "(15, 1, 8)" }).locator("td").first()).toHaveText("h₀h₃²");
@@ -163,6 +166,25 @@ test("Ext over ℝ: a chart for each coweight, and every circle leads to its cla
   expect(hrefs.length).toBeGreaterThan(300);
   expect(hrefs.filter((x) => !ids.has(x))).toEqual([]);
   await expect(page.locator('main nav.subnav [aria-current="page"]')).toHaveText("Over ℝ: classes");
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  expect(w.errors).toEqual([]);
+});
+
+test("Ext over C₂: charts and lists of the negative cone, the counts link the groups, the printed tables", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/ext/c2/");
+  await expect(page.locator("main svg.ext-chart[viewBox]")).toHaveCount(22);
+  const hrefs = await page.locator(".ext-chart a").evaluateAll((as) => as.map((a) => a.getAttribute("href").slice(1)));
+  const ids = new Set(await page.locator("main [id]").evaluateAll((es) => es.map((e) => e.id)));
+  expect(hrefs.length).toBeGreaterThan(700);
+  expect(hrefs.filter((x) => !ids.has(x))).toEqual([]);
+  await expect(page.locator('main nav.subnav [aria-current="page"]')).toHaveText("Over C₂");
+  await expect(page.locator('[id="table-9.1"] ~ .tablewrap').first().locator("tbody tr")).toHaveCount(28);
+  // stem 15 in coweight 1: twelve classes of the negative cone, none over ℝ, and a link to the cell of the atlas
+  const cell = page.locator("#counts-negative + .tablewrap tbody tr").nth(15).locator("td").last();
+  await expect(cell).toHaveText("0 + 12");
+  await expect(cell.locator("a")).toHaveAttribute("href", /#cell=/);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   expect(w.errors).toEqual([]);
@@ -246,9 +268,15 @@ test("the drawer gives the order of the 2-primary part on the integral base too 
   await page.goto("/classical-unstable/#cell=8_46"); // after Baer; the integral base has the 5-primary part only
   await expect(dd).toContainText("2-primary torsion of order between");
   await expect(dd.locator('a[href*="baer_orders_stems_33_50"]')).toBeVisible();
+  // ... which our own argument narrows: that order first, both with their source
+  await expect(dd.locator("a").first()).toHaveAttribute("href", /baer_orders_narrowed_stems_36_50/);
+  await expect(dd).toContainText("; concluded here)");
   await page.goto("/classical-unstable/?base=two_primary#cell=8_46");
-  await expect(dd).toContainText("2-primary torsion of order between");
+  await expect(dd).toContainText("by counting in the isomorphism with");
   await expect(dd).toHaveCount(1); // once, on its own base
+  const row = (name) => page.locator("#drawer dt", { hasText: name }).locator("xpath=following-sibling::dd[1]");
+  await expect(row(/^Status$/)).toContainText("its order is concluded here");
+  await expect(row(/^All values here$/)).toContainText("2-primary torsion of order between");
   await page.goto("/classical-unstable/#cell=8_15"); // a whole group: nothing to add
   await expect(page.locator("#drawer")).toBeVisible();
   await expect(dd).toHaveCount(0);
@@ -264,4 +292,12 @@ test("the page of a sphere names Toda's generators at 2, and so does the drawer 
   await expect(page.locator("#generators")).toHaveCount(0);
   await page.goto("/classical-unstable/#cell=7_14");
   await expect(page.getByText("at the prime 2:")).toBeVisible();
+});
+
+test("the drawer of a cell over ℂ names its generators, multiples by τ included", async ({ page }) => {
+  await page.goto("/motivic-stable/#cell=_.29.17");
+  const row = page.locator("dialog[open], #drawer").getByText("for the group completed at 2");
+  await expect(row).toBeVisible();
+  await expect(row).toContainText("(order 2)");
+  await expect(row).toContainText("τ"); // τν²{h₂g}, which realizes to 0 and is not killed by τ
 });

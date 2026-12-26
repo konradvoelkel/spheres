@@ -13,34 +13,34 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 |---|---|
 | Atlases | 21: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale, classical_su, classical_so, classical_sp, exceptional, c2_su, c2_spin, c2_sp, c2_exceptional, motivic_sl, motivic_sp, motivic_spin, motivic_exceptional, classical_spectra |
 | Entries | 132 (proved 103, open_unknown 29) |
-| Families | 312 |
-| Tables | 121, with 5817 values |
+| Families | 320 |
+| Tables | 128, with 5870 values |
 | Rules | 72 |
 | Maps | 70 |
 | Map rules | 119 |
-| References | 332 (4 not yet seen) |
+| References | 334 (4 not yet seen) |
 | Techniques | 33 |
-| Notes | 84 (numerology 33, interpretation 31, beyond 20) |
+| Notes | 92 (numerology 41, interpretation 31, beyond 20) |
 | Problems | 23 (proved 9, partly 7, open 6, refuted 1) |
-| Errata | 123 (resolved 118, open 5) |
-| Efforts | 119 (formalization 97, tool 22; 46 partly unconfirmed) |
+| Errata | 126 (resolved 121, open 5) |
+| Efforts | 123 (formalization 99, tool 24; 9 partly unconfirmed) |
 | Formalization targets | 19 |
-| Lean statements | 4786 generated; 386 items without a statement (spectrum 229, localized 42, symbol 33, map 26, exceptional 23, c2_group 21, index 6, bound 2, direct_sum 2, qualifier 2); 638 open values, counted as open |
+| Lean statements | 4835 generated; 386 items without a statement (spectrum 229, localized 42, symbol 33, map 26, exceptional 23, c2_group 21, index 6, bound 2, direct_sum 2, qualifier 2); 650 open values, counted as open |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 
 | Section | `citation_checked` | `unverified` |
 |---|---:|---:|
 | Entries | 131 | 1 |
-| Families | 310 | 2 |
-| Tables | 108 | 13 |
+| Families | 318 | 2 |
+| Tables | 115 | 13 |
 | Rules | 72 | 0 |
 | Map rules | 118 | 1 |
 | Exact sequences | 8 | 0 |
 | Maps | 70 | 0 |
-| Notes | 80 | 4 |
+| Notes | 88 | 4 |
 | Problems | 23 | 0 |
-| Errata | 123 | 0 |
+| Errata | 126 | 0 |
 <!-- status-numbers:end -->
 
 ## What exists
@@ -102,7 +102,7 @@ and C (Claude drafts and reviews a pull request) are off (`research/leads-pipeli
     in the whole space, and the boundary map of that fibration is the doubling on $\pi_*(S^p)$ (the free 3-cell of $S^{3\sigma}$ is attached by degree 2);
   - <!--n:lean.proved.motivic-->4<!--/n--> motivic (`MotivicGmValues.lean`), the homotopy sheaves of $S^{1,1}=\mathbb{G}_m$: $\pi_{0,0}=\mathbb{G}_m$, $\pi_{1,1}=\mathbb{Z}$, a point in
     $\pi_{b,b}$ for $b\ge2$, and $0$ off that line.
-- <!--n:lean.completed.statements-->265<!--/n--> of the statements (<!--n:lean.completed.items-->30<!--/n--> items of the stable motivic atlas) are about the sphere completed at a prime. They are stated for every
+- <!--n:lean.completed.statements-->288<!--/n--> of the statements (<!--n:lean.completed.items-->35<!--/n--> items of the stable motivic atlas) are about the sphere completed at a prime. They are stated for every
   completion of the sphere, an object of $\operatorname{SH}(k)$ with the universal property of the localization at $\mathbb{1}/\ell$
   (`MotivicCompletion.lean`); that a completion exists is not proved in Lean, and none of these statements is proved.
 - Also in Lean, but not a statement of the atlas: the dimension of $\operatorname{Ext}^{s,t}(\mathbb{F}_2,\mathbb{F}_2)$ over the Steenrod algebra for
