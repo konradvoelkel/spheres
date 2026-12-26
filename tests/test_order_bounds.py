@@ -122,3 +122,21 @@ def test_the_candidate_and_the_bundle_carry_it() -> None:
         for x in cells[0]["cands"]
         if x["origin_id"] == "extra_0"
     ] == [{"p": 2, "log_min": 6, "log_max": 8}]
+
+
+def test_an_open_group_with_a_settled_bound() -> None:
+    """SPEC §2.3.3: the group is open; `conclusion: atlas` on an open item is about a bound, so there must be one."""
+    real = real_plain()
+    own = [
+        it
+        for k in ("entries", "families", "tables")
+        for it in real[k]
+        if it["status"] == "open_unknown" and it.get("conclusion") == "atlas"
+    ]
+    assert "classical_stable_pi_105_two_primary_order" in {
+        it["id"] for it in own
+    }
+    settles = {"contains", "surjects_onto", "nonzero", "order"}
+    for it in own:
+        for v in [it] if "value" in it else it["cells"]:
+            assert settles & set(v["value"].get("bounds") or {}), it["id"]

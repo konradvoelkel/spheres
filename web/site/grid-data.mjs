@@ -171,14 +171,15 @@ function boundsOf({ contains, surjects_onto: onto, note, nonzero, order }, id, h
 }
 
 /** The orders of p-primary torsion that other bases of the atlas state (Baer's, on the 2-primary base): what they say holds
- *  for the group itself, so the drawer gives it on the default base too (Konrad, 2026-12-23): {level: [HTML, item]}. */
+ *  for the group itself, so the drawer gives it on the default base too (Konrad, 2026-12-23): {level: [HTML, item]}, and 1 where the
+ *  atlas concludes it. */
 function ordersElsewhere(a, c) {
   const out = {};
   for (const level of a.levels)
     for (const [base, s] of Object.entries(c.view[level] || {})) {
       if (!s || base === defaultBase(a)) continue;
       const cand = [s, ...(s.others || [])].map((o) => c.cands[o.c]).find((x) => x.bounds?.order);
-      if (cand) out[level] ??= [orderOf(cand.bounds, cand.origin_id)[0], cand.origin_id];
+      if (cand) out[level] ??= [orderOf(cand.bounds, cand.origin_id)[0], cand.origin_id, ...(ownValue(cand) ? [1] : [])];
     }
   return out;
 }

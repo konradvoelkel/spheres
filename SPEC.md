@@ -315,6 +315,22 @@ $\pi_{n+s}(S^n)$, $s\leq50$). An open value may say so in `value.bounds.order`:
 
 An order of $2^1$ is the group $\mathbb{Z}/2$, and is entered as this value.
 
+#### 2.3.3 The group is open, the bound is settled
+
+An open item with bounds makes two statements: that the group is not known, and what is known of it. `status: open_unknown` is the first; the
+second is read off the bounds, and there is no field for it.
+
+- **What counts.** `contains`, `surjects_onto`, `nonzero` and `order`. A bound is entered only when the cited source proves it, or when the atlas
+  concludes it from the results it cites; the item then has `conclusion: atlas` (§13.43). Bounds that are only a `note` settle nothing in this sense.
+- **The words** are "order" (every order stated is exact), "order bounds" (some order is only a range) or "bound" (anything else), with "proved" or
+  "concluded here".
+- **Where.** The item's page, the lists of open groups, the group and stem pages and the lists of items show two badges, "group open" and, for example, "order
+  concluded here". The answer line says "open; order concluded here: …"; the drawer says it in the row "Status" and beside the bounds of other
+  sources. The grid shows "?" and nothing more.
+- **Bound only.** An item whose cells all take their value from other sources keeps the one badge "bound only": there the group is not open.
+- **What does not change.** The cell is open everywhere: in the list of open groups, the counts, the status filter, the wild guesses and in Lean, where no
+  statement calls it proved.
+
 ### 2.4 Rules and the value of a cell
 
 A rule states a relation or a region, not one value. Fields: `id`, `atlas`, `title`, `kind`, `where` (over the coordinates of the atlas
@@ -1783,14 +1799,15 @@ These bases hold all primes $p\geq5$ (or $\geq11$) at once, so that the tables o
 
 ### 13.43 The atlas's own conclusions, and what the pages say of a value
 
-- **`conclusion: atlas`** on an entry, family or table: no source read here states the value; the atlas concludes it from the results it cites, and the statement or sketch gives the argument. `status` stays the state of the mathematics (`proved`). A routine step from a
+- **`conclusion: atlas`** on an entry, family or table: no source read here states the value (of an open item: the bound); the atlas concludes it from the results it cites, and the statement or sketch gives the argument. `status` stays the state of the mathematics (`proved`). A routine step from a
   stated result (an index translation, a sum of listed summands, a specialization) does not make a value the atlas's conclusion.
 - **The mark** is **"concluded here"**: the badge, the drawer, the cell's label, the group and stem pages, the item's answer line and description. In the grid such a value has **∴** instead of ✓, and the status filter tells it apart (`?status=own`; `proved` means all three
   kinds: in Lean, in the literature, here). Where another source of the cell states the same value, that one counts (`concludedHere` in `grid-core.js`); a Lean proof stands above both. The cells files carry `conclusion: "atlas"`. A correction settled by our argument
   alone (`resolution.basis: atlas`, §13.14) has the same words.
 - **Counts "with a value"** count the groups whose whole integral value is shown over some base. A localized value and a value with an unknown part count as "known in part"; an open group counts as open, also with a bound; a group known only rationally as that. The cards,
   the sentence above a grid and "About these values" give counts that add up to each other.
-- **An open item with bounds** is described as "Partly known: …", never "Open: …" before the theorem it states.
+- **An open item with bounds** is described as "Partly known: …", never "Open: …" before the theorem it states; "Partly known (concluded here): …"
+  with `conclusion: atlas`, which is then about the bound (§2.3.3).
 
 ### 13.44 The explainer
 
