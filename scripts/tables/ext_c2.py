@@ -3,11 +3,13 @@
 The cohomology of a point is M^C2 = M + NC, with M = F2[tau, rho] as over R and the negative cone NC with the basis gamma/(rho^j tau^k), j >= 0,
 k >= 1. Write (stem, filtration, coweight) for the degree of a class; rho has (-1, 0, 0), tau (0, 0, 1), gamma/(rho^j tau^k) has (j, 0, -1-k).
 
-1. The equivariant algebra is M^C2 (x)_M A with A the algebra over R (Guillou-Hill-Isaksen-Ravenel, arXiv 1708.09568v2, section 2.2). It is free over A's
-   coefficients, so M^C2 (x)_M P is a resolution of M^C2 if P -> M is the one over R, and Ext over C2 is the cohomology of Hom_A(P, M^C2).
-2. M^C2 = M + NC as a module over A, not only additively: an operation of degree k > 0 raises the degree s by k and the weight w by at most k/2,
-   so it lowers w - s, which is >= 0 on M and <= -2 on NC, and it cannot lead from M to NC, where s <= 0, since s >= 0 on M. So
-   Ext_C2 = Ext_R + Ext_NC as modules over Ext_R, with no connecting map (the same paper, Proposition 2.2), and the product of two classes of Ext_NC is 0.
+1. The equivariant algebra is M^C2 (x)_M A with A the algebra over R (Guillou-Hill-Isaksen-Ravenel, arXiv 1708.09568v2, section 2.2). Let P -> M be the
+   resolution over R. All P and M itself are free over M, so M^C2 (x)_M P -> M^C2 is still a resolution, and Ext over C2 is the cohomology of
+   Hom_A(P, M^C2).
+2. M^C2 = M + NC as a module over A, not only additively. This argument is ours; the papers take the splitting as known. An operation of degree k > 0
+   raises the cohomological degree s by k and the weight w by at most k/2. So it lowers the coweight w - s, which is >= 0 on M and <= -2 on NC, and does not
+   lead from NC to M. It raises s, which is >= 0 on M and <= 0 on NC, and does not lead from M to NC. So Ext_C2 = Ext_R + Ext_NC as modules
+   over Ext_R, with no connecting map, and the product of two classes of Ext_NC is 0 (the same paper, Proposition 2.2).
 3. In Hom_A(P, NC) a generator of P of coweight c' contributes to the coweight c the classes with tau^-k, k = c' - c - 1 >= 1, once in every stem from its own
    on: finitely many in each degree. A acts on gamma/(rho^j tau^k) as on tau^-k, and multiples of rho or tau that leave NC are 0 (Guillou-Isaksen, arXiv
    2404.14627v1, (4.1) and the sequence (5.3)). An operation of degree < 2^N does not see tau^(2^N), so tau^-k may be replaced by tau^(2^N - k); here 2^N = 64.

@@ -53306,11 +53306,12 @@ errata:
       correct: '$\rho h_1^{13}e_0+\frac{Q}{\rho}Ph_1^{11}c_0$'
     sources:
       - {ref: GuillouIsaksen2024, locator: 'Table 11.3 (v1, p. 48)', says: '$(30,15,8)$: source $\frac{Q}{\rho^5}P^2h_1^8$, target $\rho h_1^3e_0+\frac{Q}{\rho}h_1^{11}c_0$'}
+      - {ref: GuillouIsaksen2024, locator: 'Table 11.3, row $(25,12,8)$ (v1, p. 48)', says: '$d_2(\frac{Q}{\rho^3}P^2h_1^5)=\rho^3h_1^{10}e_0$'}
       - {ref: GuillouIsaksen2024, locator: 'Table 8.3 (v1, p. 30)', says: 'after $h_1$ is inverted, $d_2(\frac{Q}{\rho^6}v_1^8)=v_3+\frac{Q}{\rho^2}v_1^4v_2$'}
     resolution:
       state: resolved
       text: >-
-        The degrees ask for $h_1^{13}e_0$ and for a factor $P$, which has stem $8$ and filtration $4$. Table 8.3 of the same paper has this factor too, as $v_1^4$, in the $h_1$-periodic form of the same differential.
+        The degrees ask for $h_1^{13}e_0$ and for a factor $P$, which has stem $8$ and filtration $4$. Table 8.3 of the same paper has this factor too, as $v_1^4$, in the $h_1$-periodic form of the same differential. The row $(25,12,8)$ times $h_1^3$ gives $\rho^3h_1^{13}e_0$, which is $\rho^2$ times the corrected target.
       by:
         - {ref: GuillouIsaksen2024, locator: 'Table 8.3 (v1, p. 30)'}
       basis: source
