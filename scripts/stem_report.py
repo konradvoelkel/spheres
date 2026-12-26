@@ -1,10 +1,10 @@
 """One stem of the sphere, class by class: which classes the published bound leaves, and what could still happen to them.
 
-    uv run python scripts/stem_report.py --ledger LEDGER.csv --stem 91 --reference REF --algnov algnov-150.csv \\
+    uv run python scripts/stem_report.py --ledger LEDGER.csv --stem 91 --reference REF --algnov algnov-180.csv \\
         [--cofibre DIR] [--lwx S0_AdamsE2_ss.csv] [--closing NOTE.md] --out REPORT.md
 
 The ledger is that of `scripts/cofibre_transport.py`. The reduction to the bound is `scripts/ext_bounds.py`, run here and
-split by filtration; REF and algnov-150.csv are its inputs. --cofibre lets the report work out the pages left for a
+split by filtration; REF and algnov-180.csv are its inputs. --cofibre lets the report work out the pages left for a
 tau-multiple that the ledger does not list. --lwx is the sphere's table in the data set of Lin, Wang and Xu (Zenodo
 14272279); it is compared with our d_2 and d_3 before anything is read from it. --closing is written by hand.
 

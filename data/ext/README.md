@@ -34,7 +34,7 @@ Three programs in Rust, each in a public repository with a README on its use and
 | `mod-tau-2` | `algnov` to stem 115, s ≤ 40, r ≤ 14, then its `scripts/cmot_basis.py` and `cmot_maps.py`; commit `a9d38f4-dirty` | `mod_tau_tables.py TABLES MAPS COFIBRES` | to stem 120: 2.5 minutes, 2.6 GB (3.2 GB with names) |
 | `mod-tau-cofibre-2`, `-eta`, `-nu` | the same, then `scripts/cofibre_tables.py`; commit `5d42756` | the same command | not recorded |
 | `adams-novikov-3` to `-23` | `oddnov` through its `scripts/far.py`, `stems.py`; commit `51a534e` for p = 3, 5, 11, 17, 19, 23 and `fea9dff` for 7, 13 | `odd_prime_tables.py RUNS` | 2 to 12 minutes, 1 to 4 GB; `program_run` in each file |
-| `stem-bounds-2` | `algnov-150.csv`, stored in the repository of `algnov` at `20a36be` (21 minutes, 11 GB) | `ext_bounds.py --reference DIR --algnov FILE --tmf DIR2 --write`, DIR = Zenodo 8021736, 6987157, 6987227; DIR2 = 14272279 | the script itself: not recorded |
+| `stem-bounds-2` | `algnov-180.csv`, stored in the repository of `algnov` at `5d55f17` (3 hours, 46 GB) | `ext_bounds.py --reference DIR --algnov FILE --tmf DIR2 --write`, DIR = Zenodo 8021736, 6987157, 6987227; DIR2 = 14272279 | the script itself: not recorded |
 
 **What cannot be repeated exactly.**
 

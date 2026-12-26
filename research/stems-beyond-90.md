@@ -14,7 +14,7 @@ whose locator is still to be looked up; **ours** = an argument of this plan, che
 |---|---|---|
 | Ext over $A_{\mathbb C}$ at 2: weights, τ-torsion orders, products by $h_0,\dots,h_7$ | stem + filtration ≤ 267 (2026-12-25): over $\mathbb C$ complete to stem 133, classically to 177 | `cmot` |
 | Products by any class and threefold Massey products, for the sphere and for $C\tau$, and the maps $i$, $p$ between the two | built; tested to stem + filtration 100 | `cmot_products`, in the fork |
-| Adams differentials of $C\tau$, as ranks | stem ≤ 150 | `algnov` |
+| Adams differentials of $C\tau$, as ranks | stem ≤ 180 | `algnov` |
 | The same between named classes, with products by the $h_i$ | stem ≤ 120, filtration ≤ 40 | `algnov`, not published |
 | The join: an isomorphism between the two programs' $E_2$ of $C\tau$, by a chain map of resolutions | stem + filtration ≤ 160, 18,224 degrees; carried on along the $h_i$, every class through stem 112 is settled, 251 are open in the stems 113 to 120 | `algnov chain-map`, not published |
 | Upper bounds for the 2-primary stems | 91 to 176 | `scripts/ext_bounds.py` |

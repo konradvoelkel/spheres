@@ -60,7 +60,11 @@ def test_what_single_differentials_carry() -> None:
         120: 25, 121: 24, 123: 33, 124: 29, 125: 30, 126: 42, 127: 56, 130: 42, 131: 40, 132: 43, 133: 46, 134: 49,
         139: 40, 140: 45, 141: 56, 142: 55, 143: 65, 144: 55, 147: 49, 148: 52, 149: 59, 150: 58,
     }  # fmt: skip
-    assert any("algnov-150" in s for s in doc["sources"])
+    assert {n: bound[n] for n in [*range(152, 167), 171, 172, 174, 175, 176]} == {
+        152: 45, 153: 40, 154: 43, 155: 49, 156: 56, 157: 70, 158: 70, 159: 73, 160: 66, 161: 61, 162: 57, 163: 61,
+        164: 63, 165: 72, 166: 81, 171: 74, 172: 79, 174: 89, 175: 85, 176: 73,
+    }  # fmt: skip
+    assert any("algnov-180" in s for s in doc["sources"])
     # the page: "by at most a factor 2^7"
     assert max(r[2] - r[3] for r in doc["rows"]) == 7
 
