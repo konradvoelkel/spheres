@@ -2400,7 +2400,20 @@ references:
       Chapters 5–7 of the manuscript appear as chapters 6–8 of the Springer edition (AF15 and ABH cite [Mor12,
       Thm 6.13, 6.38, 6.40, 8.1] for manuscript 5.13, 5.38, 5.40, 7.1).
     read: >-
-      Locators marked "ms" use the numbering of the author's manuscript at the URL, which is what was read.
+      Locators marked "ms" use the numbering of the author's manuscript at the URL, which is what was read. Of the book Chapter 2 (§§1.1–1.3 of the
+      manuscript) was compared for some corrections.
+  - id: ColliotTheleneHooblerKahn1997
+    type: incollection
+    authors: [Jean-Louis Colliot-Thélène, Raymond T. Hoobler, Bruno Kahn]
+    title: The Bloch–Ogus–Gabber theorem
+    year: 1997
+    venue: 'Algebraic K-theory (Toronto, ON, 1996), Fields Institute Communications, vol. 16, American Mathematical Society'
+    pages: 31–94
+    contains: >-
+      A detailed proof of Gabber's geometric presentation theorem over an infinite field (Theorem 3.1.1), and from it the exactness of the Gersten complexes of étale cohomology and
+      of other cohomology theories.
+    read: >-
+      Read as a preprint of 68 pages: §3 (pp. 12–19). Page numbers are those of the preprint.
   - id: Ormsby2026Pi0
     type: preprint
     authors: [Kyle Ormsby]
@@ -4183,7 +4196,7 @@ references:
     pages: 225–250
     doi: '10.1007/bf01360248'
     read: >-
-      Read: pp. 225–228 (Introduction, § 1 up to Satz 1.8), 231–233 and 243–247.
+      Read: pp. 225–229 (Introduction, § 1 up to Satz 1.13), 231–234 and 243–247.
   - id: BarrattMahowaldTangora1970
     type: article
     authors: [M. G. Barratt, M. E. Mahowald, M. C. Tangora]
@@ -11905,7 +11918,8 @@ families:
       date: '2026-12-04'
       note: >-
         Corollary 4.9 states the range as n ≥ max{3m+5, 4m} (the introduction writes 2n ≥ max); the atlas records the
-        Corollary's narrower range, and m ≥ 0 from the Main Theorem. Characteristic 0 only: the comparison it rests on (ORØ Theorem 5.5) inverts the characteristic.
+        Corollary's narrower range, and m ≥ 0 from the Main Theorem. The Corollary is printed for characteristic ≠ 2; the entry has characteristic 0 only, because the comparison it rests on (ORØ Theorem 5.5) inverts the
+        characteristic (erratum `ormsby_rondigs_2020_corollary_4_9_characteristic`). Over $\mathbb{F}_q$ the groups are in `or_eta_periodic_witt_fq`, with the characteristic inverted.
     added: '2026-12-04'
   - id: rondigs_second_stem
     atlas: motivic_stable
@@ -43631,6 +43645,347 @@ errata:
       note: >-
         Pages 13–18 of arXiv v2 read, pp. 16 and 17 on the page image. The indices in the stems were counted by a script from Theorem 2.6 of Miller, Ravenel and Wilson. The counterexample is the atlas's own and unrefereed: the group in stem 130 and the product were computed from the published
         tables of Belmont and Wang (github.com/ebelmont/ANSS_data).
+    added: '2026-12-26'
+  - id: carrick_davies_2026_proposition_3_34_gap
+    kind: gap
+    title: 'Carrick–Davies 2026, Corollary 3.21 and Proposition 3.34: the proof covers only powers of 3'
+    statement: >-
+      Corollary 3.21 says that $(\widetilde{\partial\Delta^6})^s$ equals $v_2^{9s}$ up to a unit in $\pi_*\mathrm{j}^2/(3,v_1^j)$ for all $s\geq1$ and $1\leq j\leq4s$. Its proof
+      raises the congruence for $s=1$, modulo $(3,v_1^4)$, to a power. Modulo $3$ the cube of a sum is the sum of the cubes, so this gives the claim when $s$ is a power
+      of $3$. For other $s$ the mixed terms stay: for $s=2$ one gets the congruence modulo $v_1^4$, not $v_1^8$. In general the argument gives $j\leq4\cdot3^{\nu_3(s)}$.
+
+
+      The proof of Proposition 3.34 uses the corollary for the exponents $s3^{n-2}$ and $s3^{n-2}+N$ with $s$ prime to $3$, to show that $\beta_{s3^n/j}$ goes to $0$ in
+      $\pi_*\mathrm{j}^2$. The argument shows this for $j\leq4\cdot3^{n-2}$. By the conditions of Miller, Ravenel and Wilson the first classes it leaves out are
+      $\beta_{18/11}$ in stem $242$ (for the stems $\equiv98$ mod $144$) and $\beta_{54/35}$ in stem $722$ (for those $\equiv2$). We do not say that the corollary or the
+      proposition is false. Theorem A needs the proposition only for the elements that $\mathrm{j}^2$ does not detect.
+
+
+      Two slips do no harm. The proof of the corollary prints the exponent $9s$ on $\widetilde{\partial\Delta^6}$ for $s$. The proof of the proposition sets $i=0$ because
+      "$\beta_{s3^n/j,i+2}=3\beta_{s3^n/j,i+1}$"; the relation goes the other way. In these stems $j\equiv11$ or $35$ mod $36$, so $3\nmid j$, and only $i=0$ occurs.
+    sources:
+      - {ref: CarrickDavies2026Nonvanishing, locator: 'Corollary 3.21 and its proof (arXiv v3, p. 25)', says: 'the claim for $1\leq s$ and $1\leq j\leq4s$; it "follows from" Proposition 3.17, the case $s=1$'}
+      - {ref: CarrickDavies2026Nonvanishing, locator: 'Proposition 3.34 and its proof (arXiv v3, pp. 29–30)', says: 'nonzero elements in the stems $\equiv2,98$ mod $144$ are not in the Hurewicz image; Corollary 3.21 is used for $j\leq3^{n-2}\cdot4s$'}
+      - {ref: MillerRavenelWilson1977, locator: 'Theorem 2.6 (p. 477)', says: 'the 2-line is generated by the $\beta_{sp^n/j,i+1}$ with $p\nmid s$, $p^i\mid j\leq a_{n-i}$, and $j\leq p^n$ if $s=1$'}
+    resolution:
+      state: open
+      text: >-
+        Open: whether $\beta_{s3^n/j}$ goes to $0$ for $j>4\cdot3^{n-2}$ in these stems. A later proof by one of the authors (Davies, Proposition 4.3) has a missing step of the
+        same kind (`davies_2026_corollary_4_4_gap`). The authors have not been asked.
+      by:
+        - {ref: Davies2026BetaOne, locator: 'Proposition 4.3 and its proof (v2, pp. 15–17)'}
+    atlas_choice: >-
+      No value of the atlas rests on Proposition 3.34. The family `davies_144_periodic_3_primary` uses the statements that products are not zero, which do not need it. Corollary
+      4.3 of the paper, on products with $\beta_{5+9w}$, does need it; the atlas takes these products from Proposition 4.2 of Davies, whose proof does not.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Pages 24, 25, 29 and 30 of arXiv v3 and p. 477 of Miller, Ravenel and Wilson read as rendered; the journal version was not seen. The stems and indices were
+        counted by a script from Theorem 2.6. That the step is missing is our reading, not refereed.
+    added: '2026-12-26'
+  - id: thomeier_1966_4_2
+    kind: error
+    title: 'Thomeier 1966, § 4, 4.2: the kernel is $\mathbb{Z}/4$, not $(\mathbb{Z}/2)^2$; it fails in the stems 6, 14, 30 and 62'
+    statement: >-
+      Let $A=\pi_{8l+4}(S^{4l+2})$ and $G_r=\pi^s_r$. Thomeier states for all $l\geq1$ that $A/\mathbb{Z}_4\approx G_{4l+2}$ (4.1) and that
+      $A/(\mathbb{Z}_2\oplus\mathbb{Z}_2)\approx G_{4l+2}$ (4.2). The second fails in the stem $14$ ($l=3$): $A=\mathbb{Z}/8\oplus\mathbb{Z}/2$ has only one subgroup $(\mathbb{Z}/2)^2$, with
+      quotient $\mathbb{Z}/4$, but $G_{14}=(\mathbb{Z}/2)^2$. It fails in the stem $30$, where the 2-primary part of $A$ is $\mathbb{Z}/8$, and in the stem $62$, where it is
+      $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/8$ and that of $G_{62}$ is $(\mathbb{Z}/2)^4$. In these stems the Whitehead square on $S^{4l+3}$ is divisible by $2$. For $l=1$ both 4.1 and 4.2 fail, since
+      $\pi_{12}(S^6)=\mathbb{Z}/2=G_6$; Theorems 1.3 and 1.7 leave this stem out ($k\geq1$).
+
+
+      The step that fails concerns every $l$. In 4.1 and 4.2 one divides by the kernels of $E^3$ and $E^2$ on $A$. They are the same subgroup, because
+      $E\colon\pi_{8l+6}(S^{4l+4})\to\pi_{8l+7}(S^{4l+5})$ is an isomorphism (Freudenthal); for $l\geq2$ it is $\mathbb{Z}/4$, by the proof of 4.1. The proof of 4.2 takes it as the cokernel of
+      $H_2$, a quotient of $\mathbb{Z}_2\oplus\mathbb{Z}$ of order $4$, and concludes that it is $\mathbb{Z}_2\oplus\mathbb{Z}_2$. If the image of $H_2$ is generated by $(1,2)$, it is $\mathbb{Z}/4$.
+      (The image of $H_2$ is printed as $\mathbb{Z}_2$; it is infinite cyclic.)
+
+
+      From 4.1 and 4.2 the paper derives that the 2-primary part of $G_{4l+2}$ is not zero (4.3), the cases $r\equiv2,6$ mod $8$ of Theorem 1.9, and Theorems 1.11 and
+      1.12 on a summand $\mathbb{Z}/2$. These lose their proof; we do not say that they are false. For $r\equiv2$ mod $8$ the elements $\mu_r$ of Adams give the summand.
+      Theorems 1.1 to 1.8 are proved before § 4 and do not use 4.2.
+    correction:
+      ref: Thomeier1966
+      place: '§ 4, 4.1 and 4.2 (p. 247)'
+      printed: '$l\geq1$; $\operatorname{Koker}H_2\approx\mathbb{Z}_2\oplus\mathbb{Z}_2$, so $A/(\mathbb{Z}_2\oplus\mathbb{Z}_2)\approx G_{4l+2}$'
+      correct: '$l\geq2$; $\operatorname{Koker}H_2\approx\mathbb{Z}_4$, which is 4.1 again'
+    sources:
+      - {ref: Thomeier1966, locator: '§ 4, the two exact sequences and 4.1 to 4.3 (pp. 246–247)', says: '4.1, 4.2 and 4.3 for all $l\geq1$; $\operatorname{Koker}H_2$ has order 4 and "must" be $\mathbb{Z}_2\oplus\mathbb{Z}_2$'}
+      - {ref: Thomeier1966, locator: '2.21 (p) and (q) (p. 234)', says: '$\pi_{4k+3}(V_{4k+5,3})=\mathbb{Z}_4$ and $\pi_{4k+3}(V_{4k+4,2})=\mathbb{Z}\oplus\mathbb{Z}_2$'}
+      - {ref: Toda1962, locator: 'Ch. XIV, Table III (p. 188)', says: '$\pi_{28}(S^{14})=\mathbb{Z}/8\oplus\mathbb{Z}/2$; the stable group is $(\mathbb{Z}/2)^2$'}
+    about:
+      - {atlas: classical_unstable, target: {n: 14}, source: {i: 28}}
+      - {atlas: classical_unstable, target: {n: 30}, source: {i: 60}}
+      - {atlas: classical_unstable, target: {n: 62}, source: {i: 124}}
+    resolution:
+      state: resolved
+      text: >-
+        Toda's table contradicts 4.2 in the stem 14. That the two kernels are the same subgroup, and so the step fails for every $l$, is our argument from the paper's own sequences.
+      by:
+        - {ref: Toda1962, locator: 'Ch. XIV, Table III (p. 188)'}
+        - {ref: Thomeier1966, locator: '4.1 (p. 247); 2.21 (p) (p. 234)'}
+      basis: atlas
+    atlas_choice: >-
+      No value changes. The atlas uses Theorems 1.1 to 1.8 and results of § 2, not 4.1 to 4.3 or Theorems 1.9 to 1.12. Its groups in the stems 14, 30 and 62 have the kernel
+      $\mathbb{Z}/4$ of 4.1.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Pages 227–229, 234 and 243–247 of Thomeier and p. 188 of Toda read as rendered. The groups in the stems 30 and 62 are those of the atlas's own entries
+        (`near_stable_groups_stems_35_87` for 62, our conclusion). The argument about the kernels is ours and unrefereed. We did not look for another proof of 4.3 in the
+        stems $\equiv6$ mod $8$.
+    added: '2026-12-26'
+  - id: ormsby_rondigs_2020_corollary_4_9_characteristic
+    kind: gap
+    title: 'Ormsby–Röndigs 2020, Corollary 4.9: in odd characteristic the cited proof needs the characteristic inverted'
+    statement: >-
+      Corollary 4.9 says that $\pi_{m+n\alpha}\mathsf{S}\cong\pi_{m+n\alpha}\eta^{-1}\mathsf{S}$ if $\operatorname{cd}k<\infty$ and $n\geq\max\{3m+5,4m\}$, and computes these groups if moreover $k$ is not of
+      characteristic $2$ and $-1$ is a sum of four squares. It does not invert the characteristic. For the comparison it cites Theorem 5.5 of Ormsby, Röndigs and Østvær,
+      and that paper inverts the exponential characteristic throughout (Convention 1.7). So for a field of characteristic $p>2$ the citation gives
+      $\pi_{m+n\alpha}\mathsf{S}[1/p]$. On the groups of $\eta^{-1}\mathsf{S}$ multiplication by $p$ is an isomorphism (footnote 3 of the paper), so the Main Theorem is not affected; the $p$-torsion of
+      $\pi_{m+n\alpha}\mathsf{S}$ is what the citation does not reach. In characteristic $0$ nothing changes.
+    sources:
+      - {ref: OrmsbyRondigs2020, locator: 'Corollary 4.9 and its proof (v2, p. 12)', says: 'the comparison and the groups $0$ or $W(k)$, for $k$ not of characteristic 2; all but the last statement is credited to the earlier paper'}
+      - {ref: OrmsbyRondigs2020, locator: 'footnote 3 (v2, p. 3)', says: 'in odd characteristic $p$, multiplication by $p$ is an isomorphism on $W(k)$, "and hence on $\eta^{-1}\mathsf{S}$"'}
+      - {ref: OrmsbyRondigsOstvaer2017, locator: 'Convention 1.7 (v1, p. 3); Theorem 5.5 (v1, p. 12)', says: 'the exponential characteristic is always inverted and left out of the notation; the comparison for $m\geq0$ and $2n>\max\{3m+5,4m\}$'}
+    resolution:
+      state: open
+      text: >-
+        Open: whether the corollary holds in odd characteristic without inverting $p$. We know neither a proof nor a counterexample. The authors have not been asked.
+    atlas_choice: >-
+      The atlas enters the groups over fields of characteristic $0$ (`or_eta_periodic_witt`) and over $\mathbb{F}_q$ with the characteristic inverted
+      (`or_eta_periodic_witt_fq`). The range is printed in three forms: $n\geq\max$ here, $2n\geq\max$ in the introduction, $2n>\max$ in the earlier paper. The atlas takes the first, which lies
+      in the other two.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Pages 2 and 12 of arXiv 1906.11670v2 and pp. 3 and 12 of arXiv 1704.04744v1 read as rendered, footnote 3 in the text of the file. The journal versions were not seen.
+    added: '2026-12-26'
+  - id: morel_2012_axioms_b1_b2
+    kind: misprint
+    title: 'Morel 2012, axioms (B1) and (B2): $\neq0$ should be $=0$, and $\partial^\pi_v([u]\alpha)$ lacks the factor $-\langle-1\rangle$'
+    statement: >-
+      The axioms are for a $\mathbb{Z}$-graded functor $M_*$ on fields with residue maps. (B1) says that for "all but only finitely many" points $x$ of codimension one
+      $\partial^\pi_x(\alpha)\neq0$. It should be $=0$: the text says that (B1) is equivalent to Axiom (A2), that a class is unramified at almost all points.
+
+
+      (B2) prints $\partial^\pi_v([u]\alpha)=[\bar u]\,\partial^\pi_v(\alpha)$ for a unit $u$. Proposition 2.17 (2) proves $\partial^\pi_v([u]\alpha)=-\langle-1\rangle[\bar u]\,\partial^\pi_v(\alpha)$ for Milnor–Witt K-theory, the case
+      the axioms are made for, and says later that (B2) is clear from it. The printed form does not fit (B0), $[u][v]\alpha=-\langle-1\rangle[v][u]\alpha$: in Milnor K-theory
+      $\{u,\pi\}=-\{\pi,u\}$ has the residue $-\{\bar u\}$, not $\{\bar u\}$. What is built on (B2) is not harmed. Lemma 1.37 uses it where $\partial^\pi_v(\alpha)=0$, and in
+      the proof of Theorem 1.46 the factor multiplies the whole relation.
+    correction:
+      ref: Morel2012
+      place: 'axioms (B1) and (B2) (ms p. 47; book p. 37)'
+      printed: '(B1) $\partial^\pi_x(\alpha)\neq0$; (B2) $\partial^\pi_v([u]\alpha)=[\bar u]\,\partial^\pi_v(\alpha)$'
+      correct: '(B1) $\partial^\pi_x(\alpha)=0$; (B2) $\partial^\pi_v([u]\alpha)=-\langle-1\rangle[\bar u]\,\partial^\pi_v(\alpha)$'
+    sources:
+      - {ref: Morel2012, locator: 'ms §1.3, (B0), (B1), (B2) (p. 47); the same in the book, §2.3 (pp. 36–37)', says: 'the two formulas as printed, and $[u][v]\alpha=-\langle-1\rangle[v][u]\alpha$'}
+      - {ref: Morel2012, locator: 'ms Proposition 2.17 (2) (p. 70); p. 77', says: 'the formula with $-\langle-1\rangle$; (B0), (B1) and (B2) are "clear from our previous results"'}
+    resolution:
+      state: resolved
+      text: >-
+        The paper's own Proposition 2.17 and its remark that (B1) is equivalent to (A2) settle both.
+      by:
+        - {ref: Morel2012, locator: 'ms Proposition 2.17 (2) (p. 70); the sentence on (B1) and (A2) after (B3) (book p. 37)'}
+      basis: source
+    atlas_choice: 'Our Lean files take the formula of Proposition 2.17 as the axiom. No value of the atlas depends on it.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Manuscript pp. 46–47, 57–58, 70 and 77 and the book's pp. 36–37 read, the pages with the formulas as rendered. That the uses of (B2) are not harmed is our check.
+    added: '2026-12-26'
+  - id: morel_2012_lemma_1_43_gap
+    kind: gap
+    title: 'Morel 2012, proof of Lemma 1.43: (B4) (ii) does not cover a smooth curve that is ramified over the base'
+    statement: >-
+      Lemma 1.43 (2.43 in the book) says that $M_*(F)/M_*(X)\to\bigoplus_{y\neq y_0}H^1_y(X;M_*)$ is onto, for $X$ local, smooth, of dimension 2, and every $y_0$ of codimension one with $\overline{y_0}$ smooth.
+      The first case of the proof is a localization of $\mathbb{A}^1_U$, $U=\operatorname{Spec}(\mathcal{O}_v)$ with uniformizer $\pi$. If $\overline{y_0}$ is not the special fibre, the proof quotes (B4) (ii) for the surjectivity
+      of $H^1_{y_0}\to H^2_z$. But (B4) (ii) assumes that $\pi$ is a uniformizer of the local ring of $\overline{y_0}$ at $z$. For $y_0$ given by $T^2-\pi$, at the point $T=0$, this ring
+      is a discrete valuation ring with uniformizer $T$, and $\pi=T^2$. The axiom says nothing there.
+
+
+      By our own argument the gap can be avoided for infinite $k$: in the general case the map $X\to\mathbb{A}^1_U$ comes from a generic projection, which can be chosen so that $\overline{y_0}$ is
+      étale over $U$ at $z$. Then $\pi$ is a uniformizer, and only this case of $\mathbb{A}^1_U$ is needed. The paper does not say so.
+    sources:
+      - {ref: Morel2012, locator: 'ms Lemma 1.43 and its proof (pp. 54–55); Lemma 2.43 of the book (p. 43)', says: 'for every $y_0$ with $\overline{y_0}$ smooth over $k$; "By Axiom (B4)(ii)" the map to $H^2_z$ is surjective'}
+      - {ref: Morel2012, locator: 'Axiom (B4) (ii) (book p. 39); ms Theorem 2.27 (ii) (p. 77)', says: 'assumes that $\mathcal{O}_{D_P,Q}$ is a discrete valuation ring with $\pi$ as uniformizing element'}
+    resolution:
+      state: open
+      text: >-
+        Open: whether the author has the argument above or another one in mind. The lemma is not in doubt for infinite $k$ if our argument is right; it has not been refereed. The author has not been asked.
+    atlas_choice: >-
+      Our Lean files prove the first case with the added condition that $\overline{y_0}$ is unramified over $U$, and reach Axiom (A4) for Milnor and Milnor–Witt K-theory by another way, without this lemma. No value of
+      the atlas depends on it.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Manuscript pp. 53–55 and 77 and the book's p. 43 read as rendered; the book has the same proof. The example and the way around the gap are ours.
+    added: '2026-12-26'
+  - id: morel_2012_axiom_b5_uniformizer
+    kind: error
+    title: 'Morel 2012, axiom (B5) and Lemma 1.45: $\pi$ should generate the ideal of $y_0$ in $\mathcal{O}(X)$, not only in $\mathcal{O}_{X,y_0}$'
+    statement: >-
+      Let $X$ be local, smooth, of dimension 2, with closed point $z$, and $y_0$ of codimension one with $\overline{y_0}$ smooth. (B5) chooses a uniformizing element $\pi$ "of $y_0$ (in $\mathcal{O}_{X,y_0}$)", which identifies
+      $H^1_{y_0}(X;M_*)$ with $M_{*-1}(\kappa(y_0))$, and says that the kernel of $M_*(F)/M_*(X)\to\bigoplus_{y\neq y_0}H^1_y(X;M_*)$ becomes $M_{*-1}(\mathcal{O}_{\overline{y_0},z})$. This cannot hold for every such $\pi$. If
+      $u\in\mathcal{O}(X)$ restricts to a uniformizer $t$ of $\mathcal{O}_{\overline{y_0},z}$, then $u$ is a unit in $\mathcal{O}_{X,y_0}$ and $u\pi$ is another choice. It changes the identification by $\langle t\rangle$. For
+      Milnor–Witt K-theory in degree $0$, $\langle t\rangle=1+\eta[t]$ has the residue $\eta\neq0$ at $z$, so $\langle t\rangle$ does not preserve the unramified classes, and (B5) fails for one of
+      $\pi$ and $u\pi$.
+
+
+      The statement is meant for $\pi\in\mathcal{O}(X)$ that generates the prime ideal of $y_0$; two such elements differ by a unit of $\mathcal{O}(X)$. Lemma 1.45 1) has the same wording. The proof of Theorem 1.46 and Lemma
+      1.47 take $\pi_0$ from a pair of generators of the maximal ideal, so they are not affected. For theories on which $\langle u\rangle$ acts trivially, such as Milnor K-theory, any choice will do.
+    correction:
+      ref: Morel2012
+      place: 'axiom (B5) and Lemma 1.45 1) (ms pp. 55–56; book, (B5) and Lemma 2.45, p. 44); the proof of (B5) (ms p. 81)'
+      printed: 'a uniformizing element $\pi$ of $y_0$ (in $\mathcal{O}_{X,y_0}$)'
+      correct: 'a generator $\pi\in\mathcal{O}(X)$ of the prime ideal of $y_0$'
+    sources:
+      - {ref: Morel2012, locator: 'ms (B5) (p. 55), Lemma 1.45 1) (p. 56) and p. 81; the book (p. 44)', says: '"Choose a uniformizing element π of y₀ (in $\mathcal{O}_{X,y_0}$)"'}
+      - {ref: Morel2012, locator: 'ms §1.3, after (B3) (p. 47); Remark 2.20 (p. 71)', says: '$\partial_v^{u\pi}=\langle\bar u\rangle\partial_v^\pi$; for Milnor–Witt K-theory the residue depends on $\pi$'}
+      - {ref: Morel2012, locator: 'ms proof of Theorem 1.46 (p. 57)', says: '$(\pi_0,\pi_1)$ generate the maximal ideal and $\pi_0$ defines $y_0$'}
+    resolution:
+      state: resolved
+      text: >-
+        The dependence on $\pi$ is in the paper; that it contradicts (B5) as printed is our computation with $\langle t\rangle$. The proof of Theorem 1.46 uses the axiom in the corrected form.
+      by:
+        - {ref: Morel2012, locator: 'ms p. 47, after (B3); Theorem 2.15 (p. 68)'}
+      basis: atlas
+    atlas_choice: 'Our Lean files state (B5) for a generator of the prime ideal in the ring of $X$, and prove it for Milnor and Milnor–Witt K-theory. No value of the atlas depends on it.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Manuscript pp. 47, 55–58 and 81 and the book's pp. 44 and 46 read as rendered, ms pp. 68 and 71 in the text of the file. The counterexample is ours.
+    added: '2026-12-26'
+  - id: morel_2012_lemma_1_47_index
+    kind: misprint
+    title: 'Morel 2012, Lemma 1.47: $y_1$ corresponds to $\pi_1$, not $\pi_0$'
+    statement: >-
+      The lemma takes generators $(\pi_0,\pi_1)$ of the maximal ideal, lets $y_0$ be the divisor of $\pi_0$ and $y_1$ "that corresponding to $\pi_0$". The second should be $\pi_1$: the lemma then
+      compares $\Theta_{y_0,\pi_0}$ with $\Theta_{y_1,\pi_1}$, and the proof takes the coordinate axes of $\mathbb{A}^2$ for $y_0$ and $y_1$.
+    correction:
+      ref: Morel2012
+      place: 'Lemma 1.47 (ms p. 59; book, Lemma 2.47, p. 46)'
+      printed: '$y_1\in X^{(1)}$ that corresponding to $\pi_0$'
+      correct: '$y_1\in X^{(1)}$ that corresponding to $\pi_1$'
+    sources:
+      - {ref: Morel2012, locator: 'ms Lemma 1.47 (p. 59); Lemma 2.47 of the book (p. 46)', says: '$y_0$ and $y_1$ both correspond to $\pi_0$; the maps are $\Theta_{y_0,\pi_0}$ and $\Theta_{y_1,\pi_1}$'}
+    resolution:
+      state: resolved
+      text: 'The two maps of the lemma are defined only if $\pi_1$ is a uniformizer at $y_1$.'
+      by:
+        - {ref: Morel2012, locator: 'ms Lemma 1.47, the two composed isomorphisms (p. 59)'}
+      basis: source
+    atlas_choice: 'No value of the atlas depends on it.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'Manuscript p. 59 and the book''s p. 46 read as rendered.'
+    added: '2026-12-26'
+  - id: morel_2012_theorem_2_27_slips
+    kind: misprint
+    title: 'Morel 2012, §2.2, from Lemma 2.25 to Theorem 2.27 (ms pp. 74–80): several slips'
+    statement: >-
+      The slips are in the statements and proofs of the exact sequence for $F(T)$ and of Axiom (B4). None of them changes a result.
+
+
+      (a) Lemma 2.25 2) (p. 74) asks for a monic $P$. It should be irreducible: for $P=T^2$ and $G_1=G_2=T$ the remainder $G$ is $0$ and $[G]$ has no meaning. Monic is not needed, and the lemma is used on
+      p. 78 for a primitive $P$. (b) Page 75: the $G_i$ in the definition of $\mathcal{K}_P$ have degree $\leq d-1$, not $d-1$. (c) Page 76: in the composition after (2.4) the outer groups should have degree $n-1$, one less than the middle
+      one. (d) Diagram (2.5) (p. 77): in the lower row $K^{MW}_{n-1}$ should be $K^{MW}_{*-1}$, and $\kappa(v)$ in the last sum should be $\kappa(z)$.
+
+
+      (e) Theorem 2.27 (ii) (p. 77) prints $\partial^Q_Q$ for the residue on $F[T]/P$ with uniformizer $\pi$; page 78 writes $\partial^\pi_Q$, but leaves out the unit $\langle-\overline{P'}/Q'\rangle$. The proof (p. 80) gives
+      $\partial^{\pi,P}_Q=-\langle-\overline R\rangle\,\partial^\pi_Q$ with $\overline P=Q\overline R$. This is the printed unit when $Q$ is separable; otherwise $Q'=0$ and $\overline R$ has to stand there.
+
+
+      (f) Lemma 2.28 (p. 78): $P$ is primitive in $\mathcal{O}_v[T]$, not in $F[T]$; its proof has $f[T]/P$ for $F[T]/P$ and $P+u\pi^vG$ for $P+u\pi^vG_1$. (g) Page 79: $\eta^m[P][G_1]\dots[G_n]$ and $\alpha$ lie in degree $n+1-m$, not $n-m$.
+    correction:
+      ref: Morel2012
+      place: 'ms Lemma 2.25 2) (p. 74); Theorem 2.27 (ii) as repeated on p. 78; Lemma 2.28 (p. 78); p. 79'
+      printed: '$P$ monic; $-\partial^\pi_Q$; $P$ primitive in $F[T]$; $K^{MW}_{n-m}$'
+      correct: '$P$ irreducible; $-\langle-\overline R\rangle\,\partial^\pi_Q$ with $\overline P=Q\overline R$; $P$ primitive in $\mathcal{O}_v[T]$; $K^{MW}_{n+1-m}$'
+    sources:
+      - {ref: Morel2012, locator: 'ms Lemma 2.25 and the proof of Theorem 2.24 (pp. 74–76)', says: '$P$ monic of degree $d$, $G$ the remainder; the composition after (2.4)'}
+      - {ref: Morel2012, locator: 'ms (2.5), Theorem 2.27, Lemma 2.28 and the proof (pp. 77–80)', says: 'the statements as quoted; at the end the value $-\langle-\overline R\rangle\eta^m[\overline{G_2}]\dots[\overline{G_n}]$'}
+    resolution:
+      state: resolved
+      text: 'The proofs on the same pages show what is meant in each place.'
+      by:
+        - {ref: Morel2012, locator: 'ms the end of the proof of Theorem 2.27 (p. 80)'}
+      basis: source
+    atlas_choice: 'Our Lean files state (B4) with $\overline R$ and the uniformizer $\pi$. No value of the atlas depends on these lines.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Manuscript pp. 74–80 read as rendered. Chapter 3 of the book, which has this section, was not seen, so the slips may be corrected there. The remark on inseparable $Q$ is ours.
+    added: '2026-12-26'
+  - id: cthk_1997_lemma_3_5_1
+    kind: misprint
+    title: 'Colliot-Thélène–Hoobler–Kahn 1997, proof of Lemma 3.5.1: "isomorphism" should be "surjective"'
+    statement: >-
+      The proof says that $k[U_1,\dots,U_d]/\mathfrak{a}k[U_1,\dots,U_d]\to B/\mathfrak{a}B$ "is an isomorphism", where $\mathfrak{a}$ is the intersection of the maximal ideals $\mathfrak{p}_i$ of $k[U_1,\dots,U_{d-1}]$ and $B=k[Z]$. The left side
+      is a polynomial ring in $U_d$ over $k[U_1,\dots,U_{d-1}]/\mathfrak{a}$, of infinite dimension over $k$. The right side has finite dimension, because $B$ is a finite module over $k[U_1,\dots,U_{d-1}]$. The map is
+      surjective, and this is what Nakayama's lemma needs in the next sentence, which concludes that $k[U_1,\dots,U_d][1/f]\to B[1/f]$ is surjective. The lemma is not affected.
+    correction:
+      ref: ColliotTheleneHooblerKahn1997
+      place: 'proof of Lemma 3.5.1 (p. 19 of the preprint)'
+      printed: 'is an isomorphism'
+      correct: 'is surjective'
+    sources:
+      - {ref: ColliotTheleneHooblerKahn1997, locator: 'proof of Lemma 3.5.1 (preprint, p. 19)', says: 'the map modulo $\mathfrak{a}$ "is an isomorphism"; $B$ is finitely generated; so the map is surjective after inverting $f$'}
+    resolution:
+      state: resolved
+      text: 'The next sentence of the proof says that $B$ is a finitely generated module and uses only surjectivity.'
+      by:
+        - {ref: ColliotTheleneHooblerKahn1997, locator: 'proof of Lemma 3.5.1, the sentence with Nakayama''s lemma (preprint, p. 19)'}
+      basis: source
+    atlas_choice: 'No value of the atlas depends on it.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'Pages 18–19 of the preprint read as rendered. The printed volume was not seen.'
+    added: '2026-12-26'
+  - id: cthk_1997_section_3_indices
+    kind: misprint
+    title: 'Colliot-Thélène–Hoobler–Kahn 1997, Lemmas 3.3.1 and 3.4.1: three slips of indices'
+    statement: >-
+      Lemma 3.4.1 and its proof, and Lemma 3.4.2, number the points $t_i$ by $1\leq i\leq p$; in Theorem 3.1.1, whose notation they take, there are $r$ points. At the end of the proof of Lemma 3.4.1 (p. 16)
+      $\dim T'^i<\dim\mathcal{E}^{d-1}$ should be $\dim T'^i<\dim\mathcal{E}^d$, as announced earlier on the page: $T'^i$ is the locus in $\mathcal{E}^d$ where $d$ differentials are dependent at $t_i$, of codimension one. In the
+      proof of Lemma 3.3.1 (p. 15) $f_i^{(n)}(t_1,\dots,t_{d-1},1)$ is the coefficient of $T_d^n$ in $g_i$, not of $T_d$.
+    correction:
+      ref: ColliotTheleneHooblerKahn1997
+      place: 'Lemma 3.4.1 (pp. 15–16 of the preprint) and Lemma 3.4.2 (p. 17); proof of Lemma 3.4.1 (p. 16); proof of Lemma 3.3.1 (p. 15)'
+      printed: '$1\leq i\leq p$; $\dim T''^i<\dim\mathcal{E}^{d-1}$; the coefficient of $T_d$'
+      correct: '$1\leq i\leq r$; $\dim T''^i<\dim\mathcal{E}^d$; the coefficient of $T_d^n$'
+    sources:
+      - {ref: ColliotTheleneHooblerKahn1997, locator: 'Lemma 3.3.1 and Lemma 3.4.1 with their proofs (preprint, pp. 15–16)', says: 'the three places as quoted; earlier on p. 16 the aim is $\dim T''^i<\dim\mathcal{E}^d$'}
+      - {ref: ColliotTheleneHooblerKahn1997, locator: 'Theorem 3.1.1 (preprint, p. 13)', says: 'the points are $t_1,\dots,t_r$'}
+    resolution:
+      state: resolved
+      text: 'Theorem 3.1.1 and the first lines of the proofs have the right indices.'
+      by:
+        - {ref: ColliotTheleneHooblerKahn1997, locator: 'Theorem 3.1.1 (preprint, p. 13); proof of Lemma 3.4.1 (p. 16)'}
+      basis: source
+    atlas_choice: 'No value of the atlas depends on it.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'Pages 15 and 16 of the preprint read as rendered, pp. 13 and 17 in the text of the file. The printed volume was not seen.'
     added: '2026-12-26'
   - id: iwx_stem_40_two_versions
     kind: superseded
