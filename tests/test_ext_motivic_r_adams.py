@@ -113,24 +113,146 @@ def test_the_known_groups_come_out() -> None:
     assert several == {(7, 12), (7, 13), (7, 14)}
 
 
-def test_the_orders_fit_the_stems_over_c() -> None:
-    """0 -> coker(rho) -> pi over C -> ker(rho) -> 0 (Belmont-Isaksen, Corollary 3.8), with the rank of rho from the page and Table 14. In stems s <= 2c - 1 the group
-    over C has the order of the classical stem."""
-    classical = {14: 2, 15: 6, 16: 2, 17: 4, 18: 4, 19: 4, 20: 3, 21: 2}
-    hidden = {(c, s): 0 for c in A.CELLS for s in range(40)}
-    for c, s in [
-        *[(7, 15), (7, 17), (8, 15), (8, 15), (10, 15), (10, 15)],
-        *[(10, 23), (11, 15), (11, 17), (11, 18), (11, 23)],
-    ]:
-        hidden[c, s] += 1
+# the rows of Table 14 by coweight and stem of the source; none of them has a multiple by rho
+HIDDEN_RHO = [
+    *[(7, 15), (7, 17), (8, 15), (8, 15), (10, 15), (10, 15)],
+    *[(10, 23), (11, 15), (11, 17), (11, 18), (11, 23)],
+]
 
-    for c in range(8, 12):
-        for s, log in classical.items():
-            if s > 2 * c - 1:
-                continue
-            coker = ROWS[c, s][0] - ROWS[c, s + 1][1] - hidden[c, s + 1]
-            ker = ROWS[c - 1, s][0] - ROWS[c - 1, s][1] - hidden[c - 1, s]
-            assert coker + ker == log, (c, s)
+
+def rank_of_rho(c: int, s: int) -> int:
+    """The logarithm of the order of the image of rho on the group."""
+    rank: int = ROWS[c, s][1]
+    return rank + HIDDEN_RHO.count((c, s))
+
+
+@cache
+def over_c() -> dict[tuple[int, int], tuple[int, ...]]:
+    """The groups over C in the stems 1 to 22 by coweight and stem, to coweight 11; 0 is left out."""
+    text = (ROOT / "data" / "ext" / "motivic-c-adams-2.json").read_text()
+    return {
+        (s - w, s): tuple(sorted(group, reverse=True))
+        for s, some in json.loads(text)["rows"]
+        for first, last, group in some
+        for w in range(s - 11 if last is None else max(last, s - 11), first + 1)
+    }
+
+
+def test_the_orders_fit_the_stems_over_c() -> None:
+    """0 -> coker(rho) -> pi over C -> ker(rho) -> 0 (Belmont-Isaksen, Corollary 3.8), with the rank of rho from the page and Table 14. A row that Table 14
+    leaves out would make the left side too small."""
+    seen = 0
+    for c, s in ROWS:
+        if {(c, s + 1), (c - 1, s)} <= set(ROWS) and s <= 22:
+            coker = ROWS[c, s][0] - rank_of_rho(c, s + 1)
+            ker = ROWS[c - 1, s][0] - rank_of_rho(c - 1, s)
+            assert coker + ker == sum(over_c().get((c, s), ())), (c, s)
+            seen += 1
+    assert seen == 124
+
+
+@cache
+def partitions(n: int, largest: int = 99) -> list[tuple[int, ...]]:
+    if n == 0:
+        return [()]
+    return [
+        (k, *rest)
+        for k in range(min(n, largest), 0, -1)
+        for rest in partitions(n - k, k)
+    ]
+
+
+@cache
+def is_extension(
+    whole: tuple[int, ...], sub: tuple[int, ...], quotient: tuple[int, ...]
+) -> bool:
+    """Whether a finite abelian 2-group of the type `whole` has a subgroup of the type `sub` with this quotient: whether the Littlewood-Richardson
+    coefficient is not 0 (Hall). Looks for a skew tableau, row by row from the right."""
+    if sum(whole) != sum(sub) + sum(quotient) or len(sub) > len(whole):
+        return False
+    inner = sub + (0,) * (len(whole) - len(sub))
+    if any(a < b for a, b in zip(whole, inner, strict=True)):
+        return False
+    places = [
+        (i, j)
+        for i, n in enumerate(whole)
+        for j in range(n - 1, inner[i] - 1, -1)
+    ]
+    filled: dict[tuple[int, int], int] = {}
+    count = [len(whole) * 99, *(0 for _ in quotient)]
+
+    def fill(k: int) -> bool:
+        if k == len(places):
+            return True
+        i, j = places[k]
+        for v in range(
+            filled.get((i - 1, j), 0) + 1,
+            filled.get((i, j + 1), len(quotient)) + 1,
+        ):
+            if count[v] < quotient[v - 1] and count[v - 1] > count[v]:
+                count[v] += 1
+                filled[i, j] = v
+                done = fill(k + 1)
+                count[v] -= 1
+                del filled[i, j]
+                if done:
+                    return True
+        return False
+
+    return fill(0)
+
+
+def fits_over_c(groups: dict[tuple[int, int], list[tuple[int, ...]]]) -> bool:
+    """Whether images, kernels and cokernels of rho can be chosen that fit the groups over R and over C, as far as one pair at a time shows. Uses the
+    orders and Table 14, and none of the rules."""
+    cells = [(c, s) for c, s in groups if (c, s + 1) in groups]
+    image = {(c, s): partitions(rank_of_rho(c, s + 1)) for c, s in cells}
+    coker = {
+        (c, s): partitions(ROWS[c, s][0] - rank_of_rho(c, s + 1))
+        for c, s in cells
+    }
+    ker = {
+        (c, s): partitions(ROWS[c, s][0] - rank_of_rho(c, s)) for c, s in groups
+    }
+    some = [
+        (ker, (c, s + 1), image, (c, s), groups[c, s + 1]) for c, s in cells
+    ]
+    some += [(image, x, coker, x, groups[x]) for x in cells]
+    some += [
+        (coker, (c, s), ker, (c - 1, s), [over_c().get((c, s), ())])
+        for c, s in cells
+        if (c - 1, s) in groups and s <= 22
+    ]
+    changed = True
+    while changed:
+        changed = False
+        for first, x, second, y, whole in some:
+            pairs = [
+                (p, q)
+                for p in first[x]
+                for q in second[y]
+                if any(is_extension(g, p, q) for g in whole)
+            ]
+            left, right = {p for p, _ in pairs}, {q for _, q in pairs}
+            if len(left) < len(first[x]) or len(right) < len(second[y]):
+                changed = True
+                first[x], second[y] = sorted(left), sorted(right)
+            if not pairs:
+                return False
+    return True
+
+
+def test_the_groups_fit_the_groups_over_c() -> None:
+    """The long exact sequence of rho as a test of the groups, not only of their orders; three wrong groups fail."""
+    groups = {x: [tuple(g) for g in r[2]] for x, r in ROWS.items()}
+    assert fits_over_c(groups)
+    for x, wrong in {
+        (8, 15): (2, 1, 1, 1),
+        (9, 19): (3, 2, 1, 1, 1),
+        (11, 20): (4, 2, 1, 1, 1),
+    }.items():
+        assert sum(wrong) == ROWS[x][0]
+        assert not fits_over_c(groups | {x: [wrong]}), x
 
 
 def test_the_classical_stems_of_rule_6() -> None:

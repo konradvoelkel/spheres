@@ -6,7 +6,7 @@ import { citeMisc, citePlain, texPlain, today } from "./cite.js";
 import { coefView, coefWords, groupHtml, tensorWords } from "./coef.js";
 import { button, copyText, el, esc, idx, typeset, WRITE } from "./dom.js";
 import { boundsLine, parseState } from "./grid-core.js";
-import { derivedWords, hypWords, ORIGIN, STATUS_LABEL, statusWords, valueMark } from "./words.js";
+import { boundWords, derivedWords, hypWords, ORIGIN, STATUS_LABEL, statusWords, valueMark } from "./words.js";
 
 const titleOf = (D, id) => D.items[id]?.title || id;
 const sourceOf = (D, v) => `${ORIGIN[v.o]}: ${titleOf(D, v.i)}`;
@@ -95,12 +95,15 @@ function notesJump(notes) {
 }
 
 /** What another base says of the order of the torsion (c.od), on the default base, unless the whole group is shown there:
- *  the 2-primary orders after Baer stand on the 2-primary base (SPEC §2.3.2). With its source, as HTML. */
+ *  the 2-primary orders after Baer stand on the 2-primary base (SPEC §2.3.2). With its sources, as HTML. */
 function orderElsewhere({ D, st }, c, v) {
-  const [text, by] = c.od?.[st.level] || [];
-  if (!text || st.base !== parseState("", D).base || (v && !v.lz && v.st !== "open_unknown")) return null;
-  const it = D.items[by];
-  return `${text} (${it?.url ? `<a href="${esc(it.url)}">${esc(it.title)}</a>` : esc(titleOf(D, by))})`;
+  const orders = c.od?.[st.level] || [];
+  if (!orders.length || st.base !== parseState("", D).base || (v && !v.lz && v.st !== "open_unknown")) return null;
+  const link = (by) => {
+    const it = D.items[by];
+    return it?.url ? `<a href="${esc(it.url)}">${esc(it.title)}</a>` : esc(titleOf(D, by));
+  };
+  return orders.map(([text, by, own]) => `${text} (${link(by)}${own ? "; concluded here" : ""})`).join("; ");
 }
 
 function valueRows(view, facts, v, notesJump, order) {
@@ -125,7 +128,7 @@ function valueRows(view, facts, v, notesJump, order) {
   if (v.d) facts.row("Derived", derivedWords(v.d, D.levels));
   const hyp = (v.rq || []).map((r) => D.req?.[r]?.[0] || esc(r));
   facts.html("Base", esc(D.baseLabels[st.base]) + (hyp.length ? `, with ${hyp.join(", ")}` : ""));
-  facts.row("Status", statusWords(v) + (partial ? ` (the ${v.lz.w.replace(/[:,(].*$/, "").trim()})` : ""));
+  facts.row("Status", statusWords(v) + boundWords(v) + (partial ? ` (the ${v.lz.w.replace(/[:,(].*$/, "").trim()})` : ""));
   // proved in Lean: this value's own statement (v.lq), not the item as a whole (UX review 2026-12-07)
   facts.row("Verification", verifiedBy(D, v) + (v.lq ? "; proved in Lean" : ""));
   if (v.hw) facts.row("Source", itemRef(D, v.hw.r));
@@ -292,9 +295,7 @@ function otherValue(D, shown, x, first) {
   const isBound = x.st === "open_unknown" && (hasBounds || nonzero);
   const status = !isBound
     ? statusWords(x)
-    : shown.st === "open_unknown"
-      ? "bound only"
-      : "bound only; the group is the value above";
+    : `bound only${x.ow ? ", concluded here" : ""}${shown.st === "open_unknown" ? "" : "; the group is the value above"}`;
   const item = D.items[x.i];
   const derived = x.d && derivedWords(x.d, D.levels);
   const along = x.hw?.m ?? x.vw; // the maps a copied value went along; "" where the rule or sequence says it all
