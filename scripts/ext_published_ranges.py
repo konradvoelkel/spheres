@@ -42,6 +42,9 @@ PERMANENT = {
     (95, 5, "1"),
     (95, 9, "0"),
     (103, 7, "0"),
+    # by lifts to the cofibres of 2 and of sigma, arguments of ours: p h_6, C_1
+    (96, 5, "0"),
+    (106, 6, "0"),
     # theta_6 exists (Lin, Wang and Xu, arXiv 2412.10876v2, Theorem 1.1): h_6^2, and times h_1, h_3, h_1 h_3, c_0
     (126, 2, "0"),
     (127, 3, "0"),
@@ -276,7 +279,7 @@ def main() -> None:
                 "zenodo:14272279",
                 "arxiv:2001.04511v3, Lemma 5.65",
                 "zenodo:6987227, d_5(DD11)",
-                "research/stem-bounds.md, section 6 (three permanent cycles; unrefereed)",
+                "research/stem-bounds.md, section 6 (five permanent cycles; unrefereed)",
                 "Bruner-Rognes, Table 9.4 and Theorem 11.89",
                 "arxiv:2011.08956v4, Theorem 1.2",
                 "arxiv:2105.02601v3, Remarks 1.3 and 1.4",
