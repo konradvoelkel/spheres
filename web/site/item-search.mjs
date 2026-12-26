@@ -194,7 +194,7 @@ function itemDesc(it, k, distinct = false) {
   const status = BOUND_ONLY.has(it.id)
     ? "Bound only"
     : partlyKnown(it)
-      ? "Partly known"
+      ? `Partly known${isOwn(it) ? " (concluded here)" : ""}`
       : isOwn(it) && it.status === "proved"
         ? "Concluded here"
         : STATUS_WORD[it.status];

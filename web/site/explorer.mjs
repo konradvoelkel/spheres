@@ -4,7 +4,7 @@ import { cellShows, concludedHere, layout, parseState, rowName, secondValue } fr
 import { esc, inline, tex } from "../lib/md.mjs";
 import { frame } from "../lib/signs.mjs";
 import { answerLine, atlasIntro, dataBox } from "./about-values.mjs";
-import { isOwn, STATUS_FILTERS, STATUS_LABEL, statusBadge } from "./badges.mjs";
+import { groupBadges, STATUS_FILTERS, STATUS_LABEL } from "./badges.mjs";
 import { atlases, B, bases, PROBLEMS_BY_ID, RELEASE, V, VDATE, VERSION } from "./bundle.mjs";
 import { CIT } from "./citation.mjs";
 import { ORIGIN, WRITE } from "./config.mjs";
@@ -208,7 +208,7 @@ function usedItems(ids) {
     const [kind, it] = kindOf(id);
     return (
       `<li><a href="${allItems[id].url}">${titleHtml(it)}</a> <span class="badge">${kind.replace("_", " ")}</span> ` +
-      `${statusBadge(it.status, isOwn(it))}</li>`
+      `${groupBadges(it)}</li>`
     );
   });
   return `<ul>${lines.join("")}</ul>`;

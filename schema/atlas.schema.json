@@ -1317,7 +1317,7 @@
         },
         "conclusion": {
           "const": "atlas",
-          "description": "No source read here states the value; the atlas concludes it from the results cited (SPEC 13.43)."
+          "description": "No source read here states the value (of an open item: the bound); the atlas concludes it from the results cited (SPEC 13.43)."
         },
         "statement": {
           "type": "string",
@@ -1622,7 +1622,7 @@
         },
         "conclusion": {
           "const": "atlas",
-          "description": "No source read here states the value; the atlas concludes it from the results cited (SPEC 13.43)."
+          "description": "No source read here states the value (of an open item: the bound); the atlas concludes it from the results cited (SPEC 13.43)."
         },
         "statement": {
           "type": "string",
@@ -1803,7 +1803,7 @@
         },
         "conclusion": {
           "const": "atlas",
-          "description": "No source read here states the value; the atlas concludes it from the results cited (SPEC 13.43)."
+          "description": "No source read here states the value (of an open item: the bound); the atlas concludes it from the results cited (SPEC 13.43)."
         },
         "statement": {
           "type": "string",
