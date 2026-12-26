@@ -1087,7 +1087,7 @@ vocabularies:
         citations:
           - {ref: Ravenel2003, locator: '§1.2, Theorems 1.2.10–1.2.12 (pp. 8–9)', note: 'the h_i; h_i survives iff Hopf invariant one; d_2(h_i) = h_0h_{i−1}² ≠ 0 for i ≥ 4, i = 4 the first differential'}
           - {ref: Ravenel2003, locator: 'Lemma 3.1.3(b) (p. 60)', note: 'a_0 = h_0 detects multiplication by p'}
-          - {ref: Ravenel2003, locator: 'Figure 4.4.46 and the relation h_0²h_2 = h_1³ after it (p. 144)'}
+          - {ref: Ravenel2003, locator: 'Figure 4.4.46 and the relation h_0²h_2 = h_1³ after it (p. 143)'}
           - {ref: Ravenel2003, locator: '§1.1, table of the stems up to 15 (p. 3)'}
         verification:
           level: citation_checked
@@ -1153,7 +1153,7 @@ vocabularies:
         text: >-
           In the Adams–Novikov spectral sequence at $2$ the class $\alpha_1$ detects $\eta$, and $\alpha_1^4$ is hit by a $d_3$ from stem $5$. So classically $\eta^4=0$. Over $\mathbb{C}$ the power $\eta^4$ is not zero, only $\tau\eta^4=0$. In the homotopy of $C\tau$, which is the $E_2$-page before any differential, $\eta^4$ is the nonzero class $\alpha_1^4$. A classical differential $d_3$ thus shows as an element killed by $\tau$.
         citations:
-          - {ref: Ravenel2003, locator: '§4.4, the text after Figure 4.4.46 (p. 144)', note: 'α_1⁴ must be killed, by d_3 of the class in stem 5'}
+          - {ref: Ravenel2003, locator: '§4.4, the text after Figure 4.4.46 (p. 143)', note: 'α_1⁴ must be killed, by d_3 of the class in stem 5'}
           - {ref: DuggerIsaksen2010, locator: '§4 (v1, p. 10)', note: 'h_1 is not nilpotent, τh_1⁴ = 0'}
           - {ref: GheorgheWangXu2021, locator: '§1 (v3, pp. 3, 16)', note: 'the motivic Adams–Novikov spectral sequence is the τ-Bockstein spectral sequence; a classical d_{2r+1} is a τ-Bockstein d_r'}
         verification:
@@ -2803,7 +2803,9 @@ references:
       ($16\leq k\leq19$), the odd components in Chapter XIII.
     read: >-
       Read: Chapter XIV with its tables (pp. 186–190), Lemma 6.4 (p. 54), Theorem 12.17 (p. 155) and the
-      statements cited from pp. 176–179, in a scan of the reprint; page numbers are the printed ones. Of the
+      statements cited from pp. 176–179, in a scan of the reprint; page numbers are the printed ones. Also read, in
+      December 2026 for the essays: pp. 9–10 and 31–33 (Toda brackets, unstable and stable), pp. 40–42 (Lemma 5.2 to Proposition 5.6),
+      pp. 48–50 (Lemmas 5.13 and 5.14, Proposition 5.15), pp. 51–54 (Lemmas 6.1 to 6.4) and p. 84 (Chapter VIII, Example 2). Of the
       rest of Chapters IV–XIII only the contents and the introduction (pp. 3–4) were read.
   - id: WuSpheresTable
     type: misc
@@ -3990,6 +3992,7 @@ references:
       $h_j^2$.
     read: >-
       Read as arXiv v2 (22 Feb 2025); page numbers are those of that version.
+    proofs_unchecked: true
   - id: BhattacharyaBobkovaQuigley2026
     type: article
     authors: [Prasit Bhattacharya, Irina Bobkova, J. D. Quigley]
@@ -6626,7 +6629,8 @@ references:
     pages: 823–871
     arxiv: '1307.6596'
     read: >-
-      Read as arXiv v2: the introduction and Proposition 5.4 ($\eta\nu=0$, stably).
+      Read as arXiv v2: the introduction with Theorem 1.2, §2.3 with Proposition 2.5 and Remark 2.6 (p. 7), Lemma 4.8 and
+      Remark 4.9 (pp. 20–21) and Proposition 5.4 ($\eta\nu=0$, stably).
   - id: Bott1958
     type: article
     authors: [Raoul Bott]
@@ -6674,7 +6678,8 @@ references:
     pages: 217–250
     doi: 10.1215/kjm/1250524818
     read: >-
-      Read: p. 217, which has the table of results; the proofs (§§4–6) were not read.
+      Read: p. 217, which has the table of results; Theorem 4.1 (p. 232), (4.2) and Lemma 4.2 (p. 233); the
+      proofs (§§4–6) were not read.
   - id: MimuraToda1970
     type: article
     authors: [Mamoru Mimura, Hirosi Toda]
@@ -6722,8 +6727,8 @@ references:
     pages: 131–176
     doi: 10.1215/kjm/1250524375
     read: >-
-      Read: the table of results (pp. 131–133), §3 on the odd components (pp. 142–149), and the statements of
-      §§6, 8 and 9 (pp. 159–160, 170–172); the other proofs were not read.
+      Read: the table of results (pp. 131–133), §3 on the odd components (pp. 142–149), p. 152 (§4), and the
+      statements of §§6, 8 and 9 (pp. 159–161, 170–172); the other proofs were not read.
   - id: MiyauchiMukaiOhara2018
     type: article
     authors: [Toshiyuki Miyauchi, Juno Mukai, Mariko Ohara]
@@ -9125,8 +9130,8 @@ map_rules:
       $a-b\leq\min(2(p-q)-2,\,p-2)$, that is for Milnor–Witt stem $m\leq\min(p-q,q)-2$. So on such a sphere the
       unstable sheaf equals the stable one up to $m=p-q-2$ when $q\geq p-q$, and up to $m=q-2$ otherwise. For example
       $\pi_{d+j,j}(\mathbb{A}^d\smallsetminus0)\cong\pi_{1+j-d,j-d}(\mathbb{1})$ for $d\geq4$ (the first stem,
-      Asok–Bachmann–Hopkins' Theorem 7.2.1). The hypothesis $q\geq2$ cannot simply be dropped: for $q=0$ the map
-      $\pi_n(S^n)=\mathbb{Z}\to\GW$ is not an isomorphism.
+      Asok–Bachmann–Hopkins' Theorem 7.2.1). The bound $m\leq q-2$ cannot simply be dropped: for $q=0$ and $n\geq2$ the map
+      $\pi_n(S^n)=\mathbb{Z}\to\GW$ in the stem $m=0\leq n-2$ is not an isomorphism.
     sketch: >-
       Theorem 6.3.3 puts the fibre of $X\to QX$ for $X$ weakly $S^{p,q}$-cellular in $O(S^{c,2q})$ with
       $c=\min(2p-1,p+2q-1)$, so (Lemma 3.1.19) the fibre is $(c-2q-1)$-connected, and by Morel's
@@ -9154,6 +9159,9 @@ map_rules:
         stabilization are simply connected for p − q ≥ 2. Q is read as Ω^∞Σ^∞ = colim_i Ω^{2i,i}Σ^{2i,i} ("the second
         statement follows from the first"); the symbol is not defined on the pages read. Theorem 6.3.3 omits the field
         hypotheses of Theorem 6.3.1 on which it rests; the rule takes them from there.
+        On 2026-12-26 (claude-opus-5-6) Remark 6.3.2 was read again on the page image. Its example has $q=0$ and $m=0$, outside
+        $m\leq q-2$, so it speaks for that bound and not, as the rule said until then, for the hypothesis $q\geq2$. For $q\leq1$ the range
+        is $m<0$, where both groups vanish.
     added: '2026-12-04'
   - id: abh_p1_freudenthal_edge
     title: $\mathbb{P}^1$-Freudenthal suspension, edge of the stable range
@@ -9326,6 +9334,35 @@ map_rules:
         $\pi_{4p-3,2p-1}$: $(9,6)$ and $(9,5)$ for $p=3$. That the realization is onto $\pi_9(S^3)=\mathbb{Z}/3$ (the atlas's
         Toda cell) is the atlas's step from "coincide with $\alpha_1^{2,\mathrm{top}}$", which generates it.
     added: '2026-12-06'
+  - id: afh_alpha1_squared_realization_splits
+    title: Complex realization splits onto $\pi_9(S^3)$ from $\pi_{9,6}(\mathbb{A}^2\smallsetminus0)$
+    map: complex_unstable
+    where: p == 3 and q == 2 and a == 9 and b == 6
+    property: split_surjective
+    base: {id: C}
+    level: sections
+    status: proved
+    statement: >-
+      Over $\mathbb{C}$, complex realization $\pi_{9,6}(\mathbb{A}^2\smallsetminus0)(\mathbb{C})\to\pi_9(S^3)\cong\mathbb{Z}/3$ is split onto, so the
+      group has a summand $\mathbb{Z}/3$, generated by $\alpha_1^2$. The source states that $\alpha_1^2$ is $3_\epsilon$-torsion and realizes to the
+      generator; the splitting is our step.
+    sketch: >-
+      Since $-1$ is a square in $\mathbb{C}$, $3_\epsilon=3$, so $3\alpha_1^2=0$. The realization of $\alpha_1^2$ generates $\mathbb{Z}/3$, so sending this
+      generator to $\alpha_1^2$ is a section. In the cell $(9,5)$ the class $\tau\alpha_1^2$ is first defined modulo the multiples of $[\tau]$;
+      we did not show that one of its lifts has order 3, and claim no splitting there.
+    techniques:
+      - {id: complex_realization, role: primary}
+    citations:
+      - {ref: AsokFaselHopkins2025, locator: 'Lemma 2.2.10 and its proof (v3, p. 17)', note: 'α_1² is a p_ε-torsion class and realizes to α_1^{2,top}; π_{4p−3}(S³) ≅ Z/p'}
+      - {ref: AsokFaselHopkins2025, locator: 'Remark 2.1.8 (v3, p. 9)', note: 'n_ε = n if −1 is a square in k'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Lemma 2.2.10 read on the page image of arXiv 2008.03363v3, p. 17, Remark 2.1.8 in the text layer. The splitting is our
+        own step, not refereed.
+    added: '2026-12-26'
   - id: af_sl2_realization_onto_pi_2p_s3
     title: Complex realization of $\mathrm{SL}_2$ is onto $\pi_6(S^3)$ and $\pi_{10}(S^3)$
     map: complex_unstable
@@ -25916,6 +25953,47 @@ tables:
       - {target: {n: 8}, source: {i: 13}, value: {latex: '0', plain: '0'}}
       - {target: {n: 8}, source: {i: 14}, value: {latex: '0', plain: '0'}}
       - {target: {n: 8}, source: {i: 15}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+  - id: mimura_toda_1991_e7_e8_low
+    atlas: exceptional
+    title: '$E_7$ in degrees 12 to 15 and $E_8$ in degrees 16 to 22 (Mimura–Toda 1991)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{12}(E_7)\cong\pi_{13}(E_7)\cong\mathbb{Z}/2$, $\pi_{14}(E_7)=0$, $\pi_{15}(E_7)\cong\mathbb{Z}$; $\pi_{16}(E_8)\cong\pi_{17}(E_8)\cong\mathbb{Z}/2$, $\pi_{18}(E_8)\cong\mathbb{Z}/24$,
+      $\pi_{19}(E_8)=\pi_{20}(E_8)=0$, $\pi_{21}(E_8)\cong\mathbb{Z}/2$, $\pi_{22}(E_8)=0$. In this range $E_7$ and $E_8$ have the homotopy groups of complexes
+      $S^{11}\cup e^{15}$ and $S^{15}\cup e^{23}\cup e^{27}$ (except in degree 3). The book states $\pi_{14}$ and $\pi_{15}$ of $E_7$ and $\pi_{22}$ of $E_8$ in remarks, without
+      proof. Its value of $\pi_{23}(E_8)$ in the same remark is wrong (erratum `mimura_toda_1991_pi_23_e8`), so that degree is not entered.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. VI, Theorem 7.15, Corollary 7.16 and Remark 7.16′ (p. 362)', role: original, note: '$E_8$; the remark is stated without proof'}
+      - {ref: MimuraToda1991, locator: 'Ch. VI, Theorem 7.19 (1), Corollary 7.20 and Remark 7.20′ (1) (p. 363)', role: original, note: '$E_7$; the remark is stated without proof'}
+      - {ref: KachiNagoya1968, locator: '§1, the tables of $E_8$ and $E_7$ (pp. 109–110)', role: confirmation, note: 'the 2-primary components agree in all eleven degrees'}
+      - {ref: KachiMimura1999, locator: 'Theorem 1, the table (pp. 47–48)', role: confirmation, note: 'the 3-primary components agree in all eleven degrees'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Pp. 362 and 363 read on the page images. Every group was compared with the atlas's components at $2$, at $3$ and at $p\geq11$
+        (`kachi_1968_e678_two_primary`, `kachi_mimura_1999_three_primary`, `mimura_toda_1970_p_geq_11`): no disagreement. The atlas has no
+        table for these groups at $5$ and $7$, so there the book is the only source. The six groups of $E_6$ in Remark 7.20′ (2) agree with
+        `e6_integral_from_primary_parts`.
+    added: '2026-12-26'
+    cells:
+      - {target: {n: 7}, source: {i: 12}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 13}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 15}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 16}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 8}, source: {i: 17}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 8}, source: {i: 18}, value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}}
+      - {target: {n: 8}, source: {i: 19}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 20}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 21}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 8}, source: {i: 22}, value: {latex: '0', plain: '0'}}
   - id: kachi_mimura_1999_f4_22
     atlas: exceptional
     title: '$\pi_{22}(F_4)$ (Kachi–Mimura 1999 with Mimura 1967)'
@@ -35877,7 +35955,7 @@ notes:
       basis, is a framed bordism invariant. The torus representing $\eta^2$ has Arf invariant 1, so
       $\pi^s_2=\mathbb{Z}/2$. In every dimension $n\equiv2 \pmod 4$ a Kervaire invariant $\pi^s_n\to\mathbb{Z}/2$ enters
       the classification of exotic spheres; it is nonzero exactly in dimensions 2, 6, 14, 30, 62 and 126, the last case
-      settled by Lin, Wang and Xu.
+      settled by Lin, Wang and Xu in a recent preprint, whose proofs were not checked here.
     about:
       - {atlas: classical_stable, source: {k: 1}}
       - {atlas: classical_stable, source: {k: 2}}
@@ -36002,6 +36080,31 @@ notes:
         compared line by line with Theorem B here. On 2026-12-10 (claude-fable-5-2) the sentences on "best possible"
         were re-read in the scan's text layer (pp. 283–285): Theorem B is best possible "(stably)", with the example of
         coweight 1; Theorem C for $n$ and $t$ sufficiently large; its Corollary "in the stable category".
+  - id: bredon_two_cases_from_araki_iriye
+    kind: beyond
+    title: Two cases of Bredon's theorems, from the groups of Araki and Iriye
+    text: >-
+      Bredon announced [which classes the fixed point map and the underlying map reach](/notes/bredon_fixed_and_underlying_images/),
+      without proofs. Two cases follow from groups that Araki and Iriye computed; the arguments are ours. Multiplication by
+      $\rho\in\pi^{C_2}_{-1,-1}$ does not change fixed points, and its image is the kernel of $\psi\colon\pi^{C_2}_{s,w}\to\pi_s$. First, in
+      coweight 1 and for $s\geq4$ the map $\phi\colon\pi^{C_2}_{s,s-1}\to\pi_1$ factors through $\pi^{C_2}_{4,3}=0$, so it is zero. Second,
+      $\pi^{C_2}_{1,4}$ has order 4 and $\pi^{C_2}_{2,5}$ has order 2, so some class of $\pi^{C_2}_{1,4}$ is no multiple of $\rho$, and $\psi$ maps it
+      to the nonzero class of $\pi_1$.
+    about:
+      - {atlas: c2_stable, source: {s: 4, w: 3}}
+      - {atlas: c2_stable, source: {s: 7, w: 6}}
+      - {atlas: c2_stable, source: {s: 1, w: 4}}
+    citations:
+      - {ref: ArakiIriye1982, locator: '(1.5) (p. 4); p. 24, after the exact sequence of Proposition 5.3', note: 'the forgetful exact sequence with χ and ψ; φ∘χ = φ. Their χ is multiplication by ρ, and π^S_{p,q} is the stem s = p + q in weight p'}
+      - {ref: ArakiIriye1982, locator: 'Theorem 11.3 i) (p. 32); Theorem 8.7 iii) (p. 25); Theorem 9.6 iv) (p. 28)', note: 'π^S_{3,1} = 0; π^S_{4,−3} = Z/2 ⊕ Z/2 and π^S_{5,−3} = Z/2, from n = 1'}
+      - {ref: Bredon1968, locator: 'Theorem B (p. 283); Theorem C (p. 284)', note: 'the announced statements'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Araki–Iriye read on the page images, pp. 4, 24, 25, 27, 28 and 32. The two arguments are the atlas's and not refereed. The class of
+        the second is named by Araki–Iriye, (8.2) (p. 24).
   - id: thomas_zahler_gamma_1
     kind: beyond
     title: '$\gamma_1\neq0$ for $p\geq5$, and the controversy around it (Thomas–Zahler)'
@@ -36908,7 +37011,8 @@ notes:
       stem $2^{j+1}-2$. The framings of $S^1\times S^1$, $S^3\times S^3$ and $S^7\times S^7$ that Browder credits to
       Pontryagin give stems 2, 6 and 14, and Mahowald and Tangora's proof that $h_4^2$ survives gives stem 30. Barratt,
       Jones and Mahowald added 62; Hill, Hopkins and Ravenel excluded every dimension from 254 on; and Lin, Wang and Xu
-      showed that $h_6^2$ survives. So the dimensions are exactly 2, 6, 14, 30, 62 and 126.
+      show in a recent preprint, whose proofs were not checked here, that $h_6^2$ survives. With it the dimensions are exactly
+      2, 6, 14, 30, 62 and 126.
     about:
       - {atlas: classical_stable, source: {k: 2}}
       - {atlas: classical_stable, source: {k: 6}}
@@ -37774,7 +37878,7 @@ problems:
     statement: >-
       In which dimensions do framed manifolds of Kervaire invariant one exist? Browder reduced the question to the
       dimensions $2^{j+1}-2$ and the survival of $h_j^2$ in the Adams spectral sequence; they exist exactly in dimensions
-      2, 6, 14, 30, 62 and 126. Whether some $\theta_6$ has order 2 is a [problem of its own](/open/#problem-strong_kervaire_theta_6), and open.
+      2, 6, 14, 30, 62 and 126. The last dimension rests on a recent preprint of Lin, Wang and Xu, whose proofs were not checked here. Whether some $\theta_6$ has order 2 is a [problem of its own](/open/#problem-strong_kervaire_theta_6), and open.
     history:
       - {date: 1969, event: 'reduced to dimensions 2^{j+1} − 2 and the survival of h_j²', ref: Browder1969, locator: 'Theorem 7.1 (p. 178)'}
       - {date: 1984, event: 'dimension 62: a class θ_5 ∈ π_62 detected by φ_{5,5} exists, built from relations amongst Toda brackets', ref: BarrattJonesMahowald1984, locator: 'Theorem 2.1 (pp. 536–537)'}
@@ -37985,24 +38089,25 @@ problems:
     status: partly
     statement: >-
       Voevodsky's Conjecture 9: the slices of the motivic sphere spectrum are
-      $s_q(\mathbb{1})=\Sigma^q_TH_{\pi_{2q}N(MU)}$, the Eilenberg–MacLane spectrum of the complex of abelian groups
-      $\pi_{2q}N(MU)$ from the cosimplicial spectrum of $MU$, whose cohomology is
-      $\mathrm{Ext}^*_{MU_*MU}(MU_*,MU_*)_{2q}$, the Adams–Novikov $E_2$-term. He deduces it from his Conjectures 1 and 6
-      and credits the description to Charles Rezk. Over an algebraically closed field of characteristic $0$ it makes
-      the weight-$0$ slice spectral sequence the Adams–Novikov spectral sequence and predicts
-      $\pi_{p,0}(\mathbb{1})=\pi^s_p$, later proved by Levine (`levine_weight_zero`). Levine wrote out the proof of
-      the conjecture from the Hopkins–Morel computation of the slices of $\mathrm{MGL}$ (completed by Hoyois), over
-      the fields of his paper, and later identified the two spectral sequences after reindexing. Bachmann and Hopkins
-      prove the slices of $\mathrm{MGL}$ over every scheme, the input of Levine's argument; no source at hand states the
-      conjecture over other bases.
+      $s_q(\mathbb{1})=\Sigma^q_TH_{\pi_{2q}N(MU)}$, where the complex $\pi_{2q}N(MU)$ from the cosimplicial spectrum of $MU$ has
+      cohomology $\mathrm{Ext}^*_{MU_*MU}(MU_*,MU_*)_{2q}$, the Adams–Novikov $E_2$-term. He credits the description to Charles
+      Rezk. Over an algebraically closed field of characteristic $0$ it predicts $\pi_{p,0}(\mathbb{1})=\pi^s_p$, later proved
+      by Levine (`levine_weight_zero`), who also wrote out a proof of the conjecture over the fields of his paper from the
+      slices of $\mathrm{MGL}$ (Hopkins–Morel, Hoyois). Röndigs, Spitzweck and Østvær prove it with coefficients in a
+      localization $\Lambda$ of $\mathbb{Z}$ for compatible pairs $(S,\Lambda)$, for example $S$ ind-smooth over a field or a Dedekind
+      domain of mixed characteristic, with the positive residue characteristics inverted. By a theorem of Bachmann and
+      Hopkins, a recent preprint whose proofs were not checked here, $(\operatorname{Spec}F,\mathbb{Z})$ is compatible for every field $F$.
+      So the conjecture holds integrally over all fields; this last step is ours.
     asked: Voevodsky, 2002
     remaining: >-
-      Bases other than the fields of Levine's proof; no source we read states the conjecture there.
+      The integral statement over bases such as $\mathbb{Z}$, and bases outside the compatible pairs of Röndigs, Spitzweck
+      and Østvær, who conjecture that $(S,\mathbb{Z})$ is compatible if the connected components of $S$ are irreducible.
     history:
       - {date: 2002, event: 'stated (Conjecture 9), deduced from Conjectures 1 and 6; the description of the slices credited to Rezk', ref: Voevodsky2002, locator: '§3.4, Conjecture 9 (pp. 11–12); Introduction (p. 4)', note: 'lecture at Irvine, 1998; published 2002'}
       - {date: 2002, event: 'predicted consequence: over an algebraically closed field of characteristic 0, π_{p,0}(1) = π^s_p', ref: Voevodsky2002, locator: '§7, after (7.7) (p. 27)'}
       - {date: 2013, event: 'proof written out from the Hopkins–Morel theorem (Conjecture 8.1, its proof, Theorem 8.6), without claim to originality; E_2-terms compared over an algebraically closed field of characteristic 0 (Theorem 8.3)', ref: Levine2014, locator: '§8 (v4, pp. 23–29)', note: 'the field hypotheses of §8 are not restated there; the Hopkins–Morel theorem is cited from Hoyois'' preprint'}
       - {date: 2013, event: 'the Betti realization of the slice spectral sequence of the sphere is the Adams–Novikov spectral sequence after reindexing, k algebraically closed of characteristic 0', ref: Levine2013AdamsNovikov, locator: 'Introduction and Theorem 1 (v3, pp. 1–2)'}
+      - {date: 2019, event: 'proved for compatible pairs (S, Λ), Dedekind domains of mixed characteristic included, with the positive residue characteristics inverted', ref: RondigsSpitzweckOstvaer2019, locator: '§2 (v2, p. 4); Definition 2.1 and Remark 2.2 (p. 5); Theorem 2.12 (p. 10)', note: 'preprint of 2016'}
       - {date: '2026-11', event: 'the slices of MGL over every scheme, s_* MGL ≃ L_* ⊗ HZ (the Hopkins–Morel equivalence integrally, Theorem 7.2); the conjecture for the sphere is not stated', ref: BachmannHopkins2026Characteristic, locator: 'Theorems 7.2 and 7.3 (v1, p. 57)'}
     about:
       - {atlas: motivic_stable}
@@ -38012,10 +38117,11 @@ problems:
       date: '2026-12-05'
       note: >-
         Every step read at its locator on the page images: Voevodsky's scan pp. 4, 11–12, 27; Levine arXiv
-        1201.0283v4 pp. 23–25, 28–29; arXiv 1311.4179v3 pp. 1–2. The status `partly` is the atlas's: the sources read
-        settle the conjecture over fields (Levine's setting) and say nothing about other bases (Spitzweck's work over
-        Dedekind domains is not in the atlas). Bachmann–Hopkins arXiv 2611.02320v1 p. 57 read 2026-12-22 in the text layer;
-        the text was searched for the slices of the sphere and Conjecture 9, without a hit.
+        1201.0283v4 pp. 23–25, 28–29; arXiv 1311.4179v3 pp. 1–2. The status `partly` is the atlas's. Bachmann–Hopkins arXiv 2611.02320v1 p. 57 read 2026-12-22 in the text layer;
+        the text was searched for the slices of the sphere and Conjecture 9, without a hit. On 2026-12-26 (claude-opus-5-6) Röndigs–Spitzweck–Østvær v2, pp. 4, 5 and 10, read on the page
+        images, and Bachmann–Hopkins v1, pp. 57–58, in the text layer. Our step for a field $F$ of characteristic $p$
+        verifies Definition 2.1 with $\Lambda=\mathbb{Z}$: (1) is Theorem 7.2; (2) is $s_0H\mathbb{Z}\simeq H\mathbb{Z}$, which the proof of Theorem 7.3
+        cites, with $H\mathbb{Z}$ effective; (3) is the motivic cohomology of a field in weight $0$. It is not refereed.
     added: '2026-12-05'
   - id: voevodsky_zero_slice
     title: The zero slice of the motivic sphere spectrum is HZ (Voevodsky's Conjecture 10)
@@ -38348,7 +38454,7 @@ problems:
     status: open
     statement: >-
       Write $\theta_j\in\pi^s_{2^{j+1}-2}$ for a class detected by $h_j^2$; there can be several. For $j\leq5$ there is one with
-      $2\theta_j=0$, and $\theta_6$ exists in stem 126. Lin, Wang and Xu ask two questions that stay open: does some $\theta_6$ have
+      $2\theta_j=0$, and $\theta_6$ exists in stem 126, by a recent preprint of Lin, Wang and Xu whose proofs were not checked here. They ask two questions that stay open: does some $\theta_6$ have
       order 2 (the strong Kervaire invariant problem in dimension 126), and is $\theta_5^2=0$ for some $\theta_5$ in stem 62? By a theorem of Barratt, Jones and
       Mahowald, a $\theta_j$ with $2\theta_j=0$ and $\theta_j^2=0$ gives a $\theta_{j+1}$ of order 2. So a yes to the second question
       gives a yes to the first.

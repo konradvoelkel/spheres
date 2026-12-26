@@ -297,7 +297,8 @@ p. 33. **read**, checked on the page image.
 - **read**: for p > 2, the positive-dimensional part of π_*L₁S is the isomorphic image of the subgroup of π_*S detected by
   Ext¹ of the ANSS (im J). Source: Ravenel 1984, 8.10(c).
 - **read**: at p = 2, the "first order part" (im J and related elements) maps injectively, and π_*S → π_*L₁S has cokernel Z/2
-  in dimensions 1 and 2. Source: Ravenel 1984, 8.15(c).
+  in dimensions 0 and 1. Source: Ravenel 1984, 8.15(c), which prints "1 and 2" (erratum
+  `ravenel_1984_8_15_cokernel_dimensions`; corrected here 2026-12-26).
 - **read**: the connective model is j = fibre of ψ³ − 1 : ko → bspin (Lemma 11.44, p. 434). Its groups π_n(j) for n ≥ 2 are
   given in Lemma 11.46, p. 435:
   - Z₂/(16k) in degree 8k − 1;
@@ -429,7 +430,9 @@ data from memory) or must cite arXiv v1 explicitly. Decided 2026-12-21: arXiv v1
 
 **From memory**:
 
-- π_{s,w}kq = π_{s,w}KQ = GW^{[w]}_{s−2w}(F) for w ≥ 0 and s ≥ w, by analogy with kgl. Note ARØ's proof of Proposition 2.11
+- π_{s,w}kq = π_{s,w}KQ = GW^{[−w]}_{s−2w}(F) for w ≥ 0 and s ≥ w, by analogy with kgl. (Until 2026-12-26 this line
+  had the upper index [w]. That is wrong for odd w: it gives π_{2,1} = GW^{[1]}_0 = 0, but π_{2,1}kq ≅ μ₂(F), and GW^{[3]}_0 = Z/2
+  fits.) Note ARØ's proof of Proposition 2.11
   (p. 7) uses that the kq and KQ long exact sequences agree for t ≥ 1 and s ≥ t.
 - **read** (Bachmann, Table 1, p. 16): the sheaves π₀(GW^{[n]}) = GW, 0, Z, Z/2 for n = 0, 1, 2, 3.
 
@@ -543,7 +546,7 @@ All read:
 - tmf is periodic with period 192 at 2 and 72 at 3: **read** (Theorem 9.27, Lemma 13.16).
 - Bruner–Rognes "not on arXiv, a book to fetch": **already in the library** (preliminary version). Its tables suffice, so K7 is
   satisfiable for tmf.
-- kq values as GW and W symbols: the **0-line K^MW is read** (ARØ Theorem 4.2). π_{s,w}kq = GW^{[w]}_{s−2w} for w ≥ 0 stays
+- kq values as GW and W symbols: the **0-line K^MW is read** (ARØ Theorem 4.2). π_{s,w}kq = GW^{[−w]}_{s−2w} for w ≥ 0 stays
   **from memory**.
 
 ## 7. Sources still missing (not on arXiv, not in Konrad's library)

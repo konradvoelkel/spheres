@@ -476,4 +476,14 @@ theorem gant_williams_unstable_betti (p q a b : ℤ) (h : p - q ≥ 2 ∧ q ≥ 
   sorry
 -- ATLAS-STUB-END: gant_williams_unstable_betti
 
+-- ATLAS-STUB-BEGIN: afh_alpha1_squared_realization_splits  sha256:f84475c623fbdadc
+/-- Atlas map rule `afh_alpha1_squared_realization_splits`: Complex realization splits onto $`\pi_9(S^3)` from $`\pi_{9,6}(\mathbb{A}^2\smallsetminus0)`.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: `split_surjective`. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem afh_alpha1_squared_realization_splits (p q a b : ℤ) (h : p = 3 ∧ q = 2 ∧ a = 9 ∧ b = 6) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) [NeZero a.toNat] :
+    ∃ g : Additive (SpherePi p.toNat a.toNat) →+ (UnstablePi ℂ (MotSphere ℂ p.toNat q.toNat) a.toNat b.toNat).sections, (motivicComplex p.toNat q.toNat a.toNat b.toNat (by omega) (by omega)).comp g = AddMonoidHom.id _ := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: afh_alpha1_squared_realization_splits
+
 end AtlasOfSpheres.Maps
