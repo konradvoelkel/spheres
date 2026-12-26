@@ -111,7 +111,7 @@ few of them, and each falls to a known relation. On $S^5$, where $w=\nu_5\eta_8$
 | 25, 32 | $\sigma_9^3$, $\sigma_9^4$ | $\nu_5\eta_8\sigma_9=\nu_5\bar\nu_8+\nu_5\varepsilon_8$, and $\bar\nu_8\sigma_{16}=\varepsilon_8\sigma_{16}=0$ |
 | 30 | $\bar\sigma_9\sigma_{28}$ | $\nu_5\eta_8\bar\sigma_9=0$, since $E$ is injective in stem 23 |
 
-The relations are Toda's [@Toda1962, (5.9), p. 44; (7.17), p. 70; Lemma 10.7, p. 107]. On $S^9$, $S^{11}$, $S^{13}$ and the larger spheres it goes the same way. Whether the two maps agree on all homotopy groups of $S^5$ we do not know. Cohen and Johnson call it a natural conjecture that they become homotopic after $n$ loops, on the component of the constant map [@CohenJohnson2006, abstract].
+The relations are Toda's [@Toda1962, (5.9), p. 44, (7.17), p. 70, and Lemma 10.7, p. 107]. On $S^9$, $S^{11}$, $S^{13}$ and the larger spheres it goes the same way. Whether the two maps agree on all homotopy groups of $S^5$ we do not know. Cohen and Johnson call it a natural conjecture that they become homotopic after $n$ loops, on the component of the constant map [@CohenJohnson2006, abstract].
 
 ## Vector fields and Whitehead squares
 
