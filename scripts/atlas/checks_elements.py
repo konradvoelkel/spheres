@@ -246,14 +246,28 @@ def _realizations(A: Atlas, d: dict[str, Any], index: Index) -> Findings:
                     )
                 elif names[name][0][1] != ((el.get("source") or {}).get("s"),):
                     yield Finding("E101", f"{name!r} lies in another stem", P)
+            if "tau_torsion" in el and el.get("realizes_to") != ZERO:
+                yield Finding(
+                    "E101",
+                    f"a power of tau kills {el.get('name')!r}, so it realizes to 0",
+                    (*P[:-1], "tau_torsion"),
+                )
 
 
 def _tau_multiples(
     A: Atlas, d: dict[str, Any], tb: dict[str, Any], el: dict[str, Any]
 ) -> list[dict[str, Any]]:
     """The cells of the window below a basis element x in which tau^k x belongs to the basis too: all of them if x
-    realizes to a basis element, none if it realizes to a multiple of one or to 0 (SPEC §13.39)."""
+    realizes to a basis element, none if it realizes to a multiple of one or to 0 (SPEC §13.39). An element that realizes
+    to 0 may have a few such multiples, those by tau^k with k < `tau_torsion`."""
     to = _realized_in(A, tb["atlas"])
+    at = el["source"]
+    if to and "tau_torsion" in el:
+        return [
+            s
+            for _, s in A.window(tb["atlas"])
+            if s["s"] == at["s"] and 0 < at["w"] - s["w"] < el["tau_torsion"]
+        ]
     if not to or not any(
         el.get("realizes_to") in _names(e) and e.get("basis")
         for t in d["element_tables"]
@@ -261,7 +275,6 @@ def _tau_multiples(
         for e in t.get("elements") or []
     ):
         return []
-    at = el["source"]
     return [
         s
         for _, s in A.window(tb["atlas"])

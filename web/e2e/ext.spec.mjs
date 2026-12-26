@@ -15,7 +15,7 @@ test("the Ext pages: a class of the chart leads to its line, τ = 1 to the other
   await page.locator("#c-14-4 a").click();
   await expect(page).toHaveURL(/\/ext\/motivic-c\/#c-14-4-8$/);
   await expect(page.locator("#c-14-4-8 b")).toHaveText("d₀");
-  await expect(page.locator("#gaps + p + div tbody tr")).toHaveCount(19);
+  await expect(page.locator("#gaps + p + div tbody tr")).toHaveCount(4);
   await page.goto("/ext/classical/");
   await expect(page.locator("svg.ext-chart")).toHaveCount(3);
   await page.locator('svg.ext-chart a[href="#c-62-2"]').click();
@@ -53,22 +53,25 @@ test("the Ext pages: a class of the chart leads to its line, τ = 1 to the other
   expect(w.errors).toEqual([]);
 });
 
-test("over ℂ to stem 22: differentials, hidden extensions, and the groups they give", async ({ page, baseURL }) => {
+test("over ℂ to stem 30: differentials, hidden extensions, and the groups they give", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/ext/motivic-c/");
-  await expect(page.locator("svg.ext-chart .d2")).toHaveCount(1); // in the chart to stem 22 alone
+  await expect(page.locator("svg.ext-chart .d2")).toHaveCount(1); // in the chart to stem 30 alone
   await expect(page.locator("svg.ext-chart .d3")).toHaveCount(1);
-  await expect(page.locator("#printed-differentials ~ .tablewrap").first().locator("tbody tr")).toHaveCount(5);
-  await expect(page.locator("#hidden ~ .tablewrap").first().locator("tbody tr")).toHaveCount(7);
+  await expect(page.locator("#printed-differentials ~ .tablewrap").first().locator("tbody tr")).toHaveCount(14);
+  await expect(page.locator("#hidden ~ .tablewrap").first().locator("tbody tr")).toHaveCount(15);
   await page.locator("#printed-differentials ~ .tablewrap").first().getByRole("link", { name: "h₄", exact: true }).click();
   await expect(page.locator("#c-15-1-8")).toBeInViewport();
   await expect(page.locator("#c-15-1-8")).toContainText("d₂ = h₀h₃²");
   await expect(page.locator("#c-14-5-8")).toContainText("hit by d₃ of h₀h₄");
   await expect(page.locator("#c-14-4-8")).toContainText("survives");
-  await expect(page.locator("#c-26-7-14")).not.toContainText("survives"); // beyond stem 22 nothing is said
+  await expect(page.locator("#c-29-9-17")).toContainText("survives; τ times it is hit by d₃ of Δh₂²");
+  await expect(page.locator("#c-31-8-18")).toContainText("d₃(τd₀e₀) = Pc₀d₀, d₄(τ²d₀e₀ + h₀⁷h₅) = P²d₀");
+  await expect(page.locator("#c-31-5-17")).not.toContainText("survives"); // beyond stem 30 nothing is said
   await expect(page.locator("#e-infinity ~ .tablewrap").first().locator("tbody tr").nth(14)).toContainText("w ≤ 8: ℤ/32 ⊕ ℤ/2");
+  await expect(page.locator("#e-infinity ~ .tablewrap").first().locator("tbody tr").nth(22)).toContainText("w = 14: ℤ/8");
   const data = await (await page.request.get("/data/ext/motivic-c-adams-2.json")).json();
-  expect(data.differentials.length).toBe(5);
+  expect(data.differentials.length).toBe(14);
   expect(w.errors).toEqual([]);
 });
 
@@ -262,4 +265,12 @@ test("the page of a sphere names Toda's generators at 2, and so does the drawer 
   await expect(page.locator("#generators")).toHaveCount(0);
   await page.goto("/classical-unstable/#cell=7_14");
   await expect(page.getByText("at the prime 2:")).toBeVisible();
+});
+
+test("the drawer of a cell over ℂ names its generators, multiples by τ included", async ({ page }) => {
+  await page.goto("/motivic-stable/#cell=_.29.17");
+  const row = page.locator("dialog[open], #drawer").getByText("for the group completed at 2");
+  await expect(row).toBeVisible();
+  await expect(row).toContainText("(order 2)");
+  await expect(row).toContainText("τ"); // τν²{h₂g}, which realizes to 0 and is not killed by τ
 });
