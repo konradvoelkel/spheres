@@ -21,7 +21,9 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`c2-stem-15-8.md`](c2-stem-15-8.md) | the proof for the $C_2$-equivariant stem (15,8), and what it says about a row of Mahowald's table of 1967 |
 | [`c-motivic-stems-23-to-30.md`](c-motivic-stems-23-to-30.md) | the $\mathbb{C}$-motivic stems 23 to 30 at 2: from the published differentials and hidden extensions to 19 groups, their generators and four equations, as numbered steps |
 | [`ext-r-groups.md`](ext-r-groups.md) | from the last page of the Adams spectral sequence over ℝ to the groups: numbered proofs, verdicts, tests, fourteen groups by hand |
+| [`ext-c2-groups.md`](ext-c2-groups.md) | the Adams spectral sequence over $C_2$ to stem 25, coweights −1 to 7: how the differentials are found, and the step from the last page to the groups, as numbered steps |
 | [`c2-lower-bounds-ko.md`](c2-lower-bounds-ko.md) | a proof of the lower bounds for $C_2$-equivariant stems that $ko_{C_2}$ sees, without the preprints that state them |
+| [`c2-unstable-splitting.md`](c2-unstable-splitting.md) | proofs of the unstable $C_2$-groups that split into classical ones: few sign coordinates in the source, or none in the target |
 | [`tau-multiples.md`](tau-multiples.md) | differentials on τ-multiples; §9 has the proofs of the step to the sphere |
 | [`tau-extensions.md`](tau-extensions.md) | hidden extensions across τ; the ledger of arguments with proof trees |
 | [`hidden-extensions.md`](hidden-extensions.md) | hidden extensions that the cofibre of τ forces |

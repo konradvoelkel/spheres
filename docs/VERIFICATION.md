@@ -704,6 +704,41 @@ Each argument of our own named here was read by a second instance of Claude with
 - **First spheres at the prime 3** (`odd-primes`). Read on page images: Toda 1967, pp. 841–842 (a list whose proof is deferred), Toda 2003, p. 3. Compared with our tables of generators, which come from Toda's papers too: all ten classes and all three relations agree (`tests/test_three_primary_births.py`).
 - **The mod 3 Hopf invariant** (`hopf-fibrations`). Read on page images: Toda 1958 II, pp. 146–147 and 155–156; Nakaoka–Toda 1954, pp. 9 and 12. The proofs were read only for Proposition 2.5. **Ours:** which elements the triple products on $S^4$ and $S^6$ are.
 
+## Log, 2026-12-26 (Claude: Sp(2) and SU(4) in degrees 30 to 36)
+
+- Read as rendered: Mimura–Toda 1964 (SHA-256 begins `775ff7c84e1d51d4`), Lemma 2.3 (p. 220) and p. 239 with (5.2), the splitting of $\operatorname{Sp}(2)$ at every $p\geq5$; Harris 1961, (1) (p. 407); Toda 2003 (`43f6d32f0313`), pp. 4, 5, 7–10, 42, 48, 51, 60. The proofs in Toda's report were not checked.
+- **Our own steps**, unrefereed: steps 2 to 9 at 3 of `sp2_degrees_30_to_36_integral`, and `su4_degrees_30_to_36_integral`, `sp3_degrees_30_to_35_odd_part`. A second instance of Claude read them again and found a second proof for the degrees 30 and 31. Degree 36 has one proof.
+- **Compared:** `tests/test_sp2_odd_parts.py`: the 3-primary orders in degrees 8 to 29 come out as known.
+
+## Log, 2026-12-26 (Claude: nine groups at 3, stems 76, 77 and 79)
+
+- Read as rendered: Toda 2003 (`43f6d32f0313`), pp. 4–74; Thompson 1990, (2.1) and Theorem 1.3 (p. 537), pp. 538–539, 552; Behrens 2012 (arXiv v2), p. 38; Ravenel, second edition online, Table A3.4 (p. 369), Theorem 7.5.3 (pp. 278–279), p. 281.
+- **Ours**, unrefereed: `toda_2003_3_primary_s5_to_s8_stems_76_77`, `toda_2003_3_primary_s4_to_s6_stem_79` and the erratum `toda_2003_theorem_6_4_cell_5_79`. Three instances of Claude read the argument one after the other; the second replaced a quoted step of Toda (the extension on $S^5$) by a proof, the third proved the step on the top cell, which the literature states at 2 only. The orders of Proposition 6.3 are Toda's.
+
+## Log, 2026-12-26 (Claude: stable stems over C₂ from ℝ)
+
+- `c2_stems_adams_8_11`. Read as rendered: Belmont–Guillou–Isaksen, arXiv 2001.02251v1, Theorem 1.1 (p. 2), Proposition 4.2 (p. 8); Heller–Ormsby, arXiv 1401.4728v3, Proposition 2.8 and Lemma 2.9 (p. 9). Our steps: that both completions are the 2-completion, and the groups over $\mathbb{R}$, which were not derived again. A second instance of Claude recomputed the 24 groups from the last page.
+- `mahowald_1967_table_4_1_three_entries`. Table 4.1, rows 13 to 24 in the columns 3 and 4, and the entries $(14,10)$, $(21,6)$, as rendered. Calculation in `tests/test_c2_stems_from_r.py`; a second argument for the two extensions in `research/ext-r-groups.md`, §8.
+
+## Log, 2026-12-26 (Claude: reasons in the stems 81 to 92, p-adic fields, comparisons)
+
+- Notes `two_primary_outside_j_81_and_82` to `_91_and_92`, `two_primary_stem_71_order_8`, and changes in `_45_and_46`, `_71_to_73`. Read as rendered: Isaksen–Wang–Xu v3, pp. 54, 64, 74, 75, 81, 90, 117–119, 125, 131, 132, 134; Burklund–Isaksen–Xu v1, pp. 3, 9, 14, 18, 19; Xu v1, p. 6; Carrick–Davies v2, pp. 19–20; Behrens–Hill–Hopkins–Mahowald v4, p. 45. Products in Ext by a program from the data of Lin, Wang and Xu. A second instance of Claude read the notes against the pages.
+- Base `p_adic_field`, `finite_cd_level_4`. Scharlau 1985, Chapter 6, Theorem 4.2 with its proof (pp. 217–218): forms of dimension $\geq5$ are isotropic; applied to $\langle1,1,1,1,1\rangle$ (our step), $-1$ is a sum of four squares. Ormsby–Østvær, arXiv 1310.2970v2, pp. 1, 3; Ormsby–Röndigs, arXiv 1906.11670v2, Corollary 4.9 (p. 12), for the seven cells of `or_eta_periodic_witt`.
+- Adams $d_2$ against Zenodo 8021736, stems 1 to 112 (`scripts/tables/ext_d2_compare.py`): 898 bidegrees equal, 0 different, 154 compatible in part, 186 not decided by us.
+- OEIS A048648, revision 48 with its b-file (`tests/test_stem_orders_oeis.py`): 81 of 83 orders agree; 70 and 71 are twice ours. The b-file is partly made from the same sources, so this is not an independent check.
+- Efforts: the nine partly unconfirmed records read again, eight settled; open pull requests and roadmap files as of that day.
+
+## Log, 2026-12-26 (Claude: unstable groups over C₂, and two papers)
+
+- `c2_unstable_split_groups`, `c2_unstable_projective_groups`, two rules and one family. Read as rendered: Bredon 1968, pp. 286–289 (p. 291 as text); Toda 1962, pp. 31, 39–50 (Propositions 5.1 to 5.15). **The splittings are our own argument**, unrefereed (`research/c2-unstable-splitting.md`). A second instance of Claude derived them again and recomputed all 284 cells with a program of its own.
+- Guillou–Hill–Isaksen–Ravenel, arXiv 1708.09568v2, pp. 33–38, as rendered: `beyond_ko_c2_homotopy_ring`, `ghir_2020_remark_11_27_order`. Belmont–Isaksen–Kong, arXiv 2204.05937v1, pp. 4–5, as rendered: `c2_v1_periodic_stems`. Balderrama, arXiv 2103.13895v3, Table 1 (p. 22), as rendered. The published versions were not compared.
+
+## Log, 2026-12-26 (Claude: the Adams spectral sequence over C₂)
+
+- `c2_stems_adams`, `data/ext/c2-adams-2.json`. Guillou–Isaksen, arXiv 2404.14627v1, read as rendered: Propositions 3.6, 3.7 (p. 10), 8.1 (p. 27), 11.4 (p. 45), Theorems 11.7 (p. 46), 11.10 (p. 49), 11.14 (p. 51), §12 (p. 52), 12.6 with Table 12.1 (pp. 54–55), 13.1 with Table 13.1 (pp. 57–58), 13.11 with Table 13.2 (p. 60), Figure 14.5 (pp. 91–98): statements, proofs only in part. Landweber 1969, Theorem 2.2 (pp. 125–126), from the earlier reading; Heller–Ormsby, arXiv 1401.4728v3, Lemma 2.9.
+- **The groups are our conclusion**, unrefereed. A second instance of Claude found all 15 right, with a second proof (`research/ext-c2-groups.md`, §7); $(20,15)$, $(21,15)$ and $(22,16)$ rest on a step of ours over $\mathbb{R}$ (`research/ext-r-groups.md`, step (d)).
+- `guillou_isaksen_table_12_1_c_0`: Tables 12.1 (p. 55) and 13.2 (p. 60), as rendered.
+
 ## Log, 2026-12-26 (Claude: after works of Frederick R. Cohen)
 
 - **Braids** (`braids`). Read on page images: Cohen–Wu, arXiv math/0409307v1 (`ba60c64c1f84e64a`), p. 10; Cohen–May–Taylor 1981 (`89522e7e42af14fe`), pp. 99, 101, 102, 104; Cohen–Lada–May (`26e48725614cbc2d`), pp. 235, 346–349. In the text layer: Cohen–Wu 2008, arXiv 0904.0783v1 (`7915663480a7ef4b`), pp. 169, 179–184, 187–188. The exact sequence: Berrick–Cohen–Wong–Wu 2006, Theorem 1.2, read with pp. 265–270 and 313–322 in the published version; its proof was not checked. **Ours:** that $[x_2,x_1]=(\sigma_2^{-1}\sigma_1)^3$, computed with Artin's action; the rank 5 of the level 4 subgroup; the count by powers of 2 (`tests/test_braids.py`).

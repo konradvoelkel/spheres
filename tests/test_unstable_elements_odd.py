@@ -3,6 +3,7 @@ Toda's splitting on even spheres and the stable stems (SPEC §13.53)."""
 
 from __future__ import annotations
 
+import math
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -114,7 +115,7 @@ def at(p: int, plain: str) -> list[int]:
 
 @pytest.mark.parametrize(
     ("p", "cells"),
-    [(3, 1452), (5, 300), (7, 300), (11, 300), (13, 300), (17, 300), (19, 300)],
+    [(3, 1461), (5, 300), (7, 300), (11, 300), (13, 300), (17, 300), (19, 300)],
 )
 def test_orders_are_the_values(
     data: dict[str, Any],
@@ -293,3 +294,65 @@ def test_stable_range_after_the_stem_79(
                     for x, e in top.items()
                     if "[" not in x
                 }, (n, k)
+
+
+def test_orders_in_the_sequences_of_toda(groups: Groups) -> None:
+    """The counts behind the 3-primary groups of S^5 and S^7 in the stems 76, 77 and 79: the double suspension with the
+    invariants Q_2^3 and Q_2^5, and Toda's Theorem 2.4, which goes from S^7 and S^5 to S^3 without them."""
+
+    def size(n: int, k: int) -> int:
+        out = 1
+        for q in orders(groups.get((3, n, k), {})):
+            out *= q
+        return out
+
+    def torsion(n: int, k: int) -> int:
+        """The number of elements x with 3x = 0."""
+        return int(3 ** len(groups.get((3, n, k), {})))
+
+    names = {
+        x: e for (p, *_), g in groups.items() if p == 3 for x, e in g.items()
+    }
+
+    def image(n: int, k: int) -> int:
+        """The order of the image of E^2 from S^n; it sends basis elements to 0 or to multiples of different ones."""
+        out, seen = 1, set()
+        for e in groups.get((3, n, k), {}).values():
+            c, up = combination(e["suspends_to"], names)[0]
+            two = groups[3, n + 1, k][up]["suspends_to"]
+            if two == "0":
+                continue
+            c2, top = combination(two, names)[0]
+            assert top not in seen
+            seen.add(top)
+            order = groups[3, n + 2, k][top]["order"]
+            out *= order // math.gcd(order, c * c2)
+        return out
+
+    def invariants(m: int, k: int) -> int:
+        """The order of pi_{2m-1+k}(Q_2^{2m-1}) where Delta: S^{6m+1} -> S^{6m-1} is 0 on the first group and has the
+        3-torsion as kernel on the second, as E^2 is an isomorphism there (Toda, Theorem 2.2 and Lemma 2.1)."""
+        low, high = 6 * m - 1, 6 * m + 1
+        a, b = k - 4 * m + 2, k - 4 * m + 1
+        assert image(low, b) == size(low, b) == size(high, b)
+        assert size(high, a) == torsion(high, a)  # so 3 = E^2 Delta is 0
+        assert image(low, a) == size(low, a)
+        return size(low, a) * torsion(high, b)
+
+    # exactness on S^3, S^5 and S^7 in stem 79: the kernel of E^2 from below, the image of H from above
+    for n, k in [(5, 79), (7, 79)]:
+        hopf = size(n, k) // image(n - 2, k)
+        assert hopf * size(n - 2, k - 1) // image(n - 2, k - 1) == invariants(
+            (n - 1) // 2, k - 1
+        )
+    assert size(5, 79) // image(5, 79) == invariants(3, 79) == 3
+    # S^5 and S^7 in stem 76: P is 0 on the invariants of stem 75, as E^2 is injective there
+    assert image(3, 75) == size(3, 75) and image(5, 75) == size(5, 75)
+    assert size(5, 76) // image(3, 76) == size(7, 76) // image(5, 76) == 9
+    # Theorem 2.4: S^3 in stem 79 from the cokernel of Delta in stem 76 and its kernel in stem 75
+    assert image(5, 75) == size(7, 75)
+    cokernel = size(3, 79) // torsion(7, 75)
+    assert cokernel == 3
+    # the image of Delta is then the kernel of E^2, so 3 = E^2 Delta is 0 on S^7
+    assert size(5, 76) // cokernel == size(5, 76) // image(5, 76)
+    assert size(7, 76) == torsion(7, 76)
