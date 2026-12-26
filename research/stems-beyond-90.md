@@ -17,7 +17,7 @@ whose locator is still to be looked up; **ours** = an argument of this plan, che
 | Adams differentials of $C\tau$, as ranks | stem ≤ 180 | `algnov` |
 | The same between named classes, with products by the $h_i$ | stem ≤ 120, filtration ≤ 40 | `algnov`, not published |
 | The join: an isomorphism between the two programs' $E_2$ of $C\tau$, by a chain map of resolutions | stem + filtration ≤ 160, 18,224 degrees; carried on along the $h_i$, every class through stem 112 is settled, 251 are open in the stems 113 to 120 | `algnov chain-map`, not published |
-| Upper bounds for the 2-primary stems | 91 to 176 | `scripts/ext_bounds.py` |
+| Upper bounds for the 2-primary stems | 91 to 176 | `scripts/tables/ext_bounds.py` |
 
 The 13 published names that did not fit the join are explained. Three rows of the published tables remain, and are on `/dissent/`.
 
@@ -74,8 +74,8 @@ Done on 2026-12-22:
 - **A.** Stage 1 writes its tables: `cmot_tables` in the fork. Classes, maps and products by the $h_i$ to stem + filtration 232, since 2026-12-23 to 240 and since 2026-12-25 to 267; products by the other classes to 232.
 - **B.** Stage 2 writes the differentials of $C\tau$ in the basis of stage 1, through stem 112, and proves for which classes all differentials
   vanish: every one through stem 95, all but one through stem 103.
-- **C.** Stage 3, the transport: `scripts/cofibre_transport.py`, the blind test `scripts/cofibre_blind_test.py`, and the published differentials as a
-  separate layer, `scripts/cofibre_published.py`.
+- **C.** Stage 3, the transport: `scripts/stems/cofibre_transport.py`, the blind test `scripts/stems/cofibre_blind_test.py`, and the published differentials as a
+  separate layer, `scripts/stems/cofibre_published.py`.
 
 **The blind test.** The published differentials of the sphere (Isaksen, Wang, Xu, through stem 90) are no input of C. Of their 461 differentials whose
 source can be named, C forces 386 sources to support one; all 275 targets that can be compared agree. Of their 565 named survivors C forces 253. There

@@ -188,7 +188,7 @@ All on page images of the journal versions.
 
 ## Log, 2026-12-25 (Claude, Ext over ℝ computed; Iriye's second table)
 
-- **Ext over ℝ** (`scripts/ext_motivic_r.py`, SPEC §13.58). A minimal resolution over the ℝ-motivic Steenrod algebra, stem + filtration at most 45, coweight at most 13. The Adem relations were written from memory and are tested on the cohomology of three copies of
+- **Ext over ℝ** (`scripts/tables/ext_motivic_r.py`, SPEC §13.58). A minimal resolution over the ℝ-motivic Steenrod algebra, stem + filtration at most 45, coweight at most 13. The Adem relations were written from memory and are tested on the cohomology of three copies of
   $B\mu_2$, where they hold for $a+b\leq12$. Modulo ρ the resolution has the 488 generators of our table over ℂ, degree by degree. A separate program in C++ (not kept) gave the same table.
 - **Belmont–Isaksen against it:** the 62 differentials of Tables 4 and 5 occur, each in its degree and with its length. Of the 75 hidden extensions of Tables 7 and 8, 74 come out with exactly the printed power of ρ for every lift of the source; for $\tau^2f_0$ in Table 8
   it depends on the lift, because there is a second class in its degree. Compared are degrees, not names. Not tested: that there are no others.
@@ -387,7 +387,7 @@ All read on the page images; they were found by the readers of the essays and re
 - **Thomeier 1966**, Satz 1.7 (c) (p. 228, page image), with **Hill–Hopkins–Ravenel** (arXiv 0908.3724v4), Theorem 1.5 (p. 3, rendered): the Whitehead square on $S^{n+1}$ is not divisible by 2 unless $n$ is 1, 2, 6, 14, 30, 62 or 126. So 15 groups in the stems 38, 46, 54, 70 and 78 are known; entered in
   `thomeier_near_stable_stems_34_89`, their orders are those entered before. The stem 62 stays open.
 - **Toda 2003**, pp. 70–72 and 74 (scan, PDF 77–79 and 81): Theorem 6.4, Proposition 6.3 and table 6.5 for $k=76,77$. Entered: the 32 cells on which both cases of Proposition 6.3 agree (`toda_2003_3_primary_stems_76_77`). At $(17,77)$ the table has one dot more than the theorem; not entered.
-- **Belmont–Isaksen, Tables 5, 7 and 8** (arXiv 2001.03606v1, pp. 26–30), completeness against `scripts/ext_motivic_r.py`: each of our 621 Bockstein differentials (stem + filtration to 45, coweight to 13) starts at a multiple of a printed source, on the same page (`tests/test_ext_motivic_r.py`). Hidden extensions by $h_0$ and $h_1$ (coweight to 12,
+- **Belmont–Isaksen, Tables 5, 7 and 8** (arXiv 2001.03606v1, pp. 26–30), completeness against `scripts/tables/ext_motivic_r.py`: each of our 621 Bockstein differentials (stem + filtration to 45, coweight to 13) starts at a multiple of a printed source, on the same page (`tests/test_ext_motivic_r.py`). Hidden extensions by $h_0$ and $h_1$ (coweight to 12,
   stem + filtration to 40), compared by names, the last 16 by hand: all follow from printed rows but the one at $(21,5,11)$, which the proof of Lemma 8.11 cites from Table 8 and Table 8 lacks (p. 30, rendered).
 - **Kong–Ma–Xu–Zhang** (arXiv 2612.32689v1), Theorem 1.1 (p. 4) and Corollary 1.2 (p. 7) rendered, Theorems A and B (pp. 1–2) in the text layer: note `c2_stems_elements_of_large_order`. **Davies** (arXiv 2511.02324v2), Theorems A and C, Table 1 (pp. 2–3, rendered): family `davies_144_periodic_3_primary`. In (1.4) the paper prints
   $\beta_{6+9w/9}$ once; read as $\beta_{6+9w/3}$, and the list of stems is the same without that factor.

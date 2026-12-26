@@ -22,6 +22,7 @@ from functools import cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(1, str(Path(__file__).resolve().parent / "tables"))
 
 from ext_certificate import PRIMES
 from ext_certificate_motivic import contraction

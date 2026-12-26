@@ -1,4 +1,4 @@
-"""Files of papers on this machine: scan them, match them to references, name them (see scripts/pdf_library.py).
+"""Files of papers on this machine: scan them, match them to references, name them (see scripts/literature/pdf_library.py).
 
 A file is identified by its SHA-256 and by the text of its first pages, never by its old name. The files are data:
 only poppler, djvulibre and tesseract read them, each as a program of its own.

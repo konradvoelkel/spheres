@@ -1,6 +1,6 @@
 """The published-differentials layer: the parsing trap and the rank comparison.
 
-The layer is off by default and `scripts/cofibre_blind_test.py` never reads it, so the blind test stays a test.
+The layer is off by default and `scripts/stems/cofibre_blind_test.py` never reads it, so the blind test stays a test.
 """
 
 import cofibre_published as cp

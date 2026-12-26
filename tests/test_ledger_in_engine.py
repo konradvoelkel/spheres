@@ -102,7 +102,7 @@ def test_the_program_ends_with_an_error(tmp_path: Path, status: str) -> None:
     write("ledger.csv", [old(status)])
     done = subprocess.run(
         [
-            *(sys.executable, "scripts/ledger_in_engine.py"),
+            *(sys.executable, "scripts/stems/ledger_in_engine.py"),
             *("--ledger", tmp_path / "old.csv", "--engine", tmp_path),
         ],
         cwd=ROOT,

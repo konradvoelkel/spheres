@@ -1,7 +1,7 @@
 # Upper bounds for the 2-primary stable stems 91 to 176, and ranges
 
 Status (2026-12-22): argument and program written, read by a second reader (a separate Claude agent without the author's assessment), whose
-corrections are in; the change of (D3) to the atlas's own table, and its extension from stem 120 to 150 and then to 180 (2026-12-26), came after that reading; so did the longer tables (D4), to stem + filtration 240 (2026-12-23) and 267 (2026-12-25), and with the last one the stems 159 to 176. No person has refereed it. On the site at `/ext/large/#bounds`. Program: `scripts/ext_bounds.py`.
+corrections are in; the change of (D3) to the atlas's own table, and its extension from stem 120 to 150 and then to 180 (2026-12-26), came after that reading; so did the longer tables (D4), to stem + filtration 240 (2026-12-23) and 267 (2026-12-25), and with the last one the stems 159 to 176. No person has refereed it. On the site at `/ext/large/#bounds`. Program: `scripts/tables/ext_bounds.py`.
 
 **Claim.** For $91\le n\le176$ the 2-primary part of $\pi_n^s$ has at most $2^{b(n)}$ elements, $b(n)$ in `data/ext/stem-bounds-2.json`, provided the
 data below are correct.
@@ -200,7 +200,7 @@ These are about the bounds without tmf.
   |---|---|---|---|---|---|---|---|---|---|---|
   | to 150 | 58 | 62 | 66 | 76 | 82 | 75 | 80 | 91 | 88 | 74 |
   | to 180 | 57 | 61 | 63 | 72 | 81 | 74 | 79 | 89 | 85 | 73 |
-- Not used here: the differentials of the sphere in the dataset of Lin, Wang and Xu. Counted directly they give the ranges on `/ext/large/#ranges` (`scripts/ext_published_ranges.py`), since 2026-12-26 to stem 173, with much smaller upper ends (128: 20 instead of 43; 158: 28 instead of 67). No range lies above a bound.
+- Not used here: the differentials of the sphere in the dataset of Lin, Wang and Xu. Counted directly they give the ranges on `/ext/large/#ranges` (`scripts/tables/ext_published_ranges.py`), since 2026-12-26 to stem 173, with much smaller upper ends (128: 20 instead of 43; 158: 28 instead of 67). No range lies above a bound.
 - That the spectral sequence of $C\tau$ is the algebraic Novikov spectral sequence, on which (D3′) rests, is published: Gheorghe, Wang and Xu, Theorem 1.17.
 
 **Second reading (2026-12-25), of the 68 bounds from the table to 240; the stems 159 to 176 and (D3′) beyond stem 150 were not part of it.** A separate reader, given the statement, the data and the sources, looked for a gap or a counterexample and found no wrong bound. Nothing is subtracted twice: for each bidegree the program takes the largest of the three lower bounds, not their sum. A program
@@ -210,7 +210,7 @@ Not covered: the solver for $d_3$ line by line, `cmot` and `algnov` themselves, 
 
 ## 6. Ranges and lower ends (2026-12-26)
 
-`data/ext/stem-ranges-lwx-2.json` has for each stem from 91 to 173 a range for the exponent of 2 in the order, made by `scripts/ext_published_ranges.py`. In the data set of Lin, Wang and Xu (Zenodo 14272279)
+`data/ext/stem-ranges-lwx-2.json` has for each stem from 91 to 173 a range for the exponent of 2 in the order, made by `scripts/tables/ext_published_ranges.py`. In the data set of Lin, Wang and Xu (Zenodo 14272279)
 a class is permanent and not hit by a known differential, or it is hit, or it supports a known differential, or it is *undetermined* from some page on. Nobody has refereed this section. A second reading by another instance of Claude on 2026-12-26, from the raw tables, found no wrong range and two mistakes of wording, corrected here.
 
 **Upper end.** The permanent and the undetermined classes, less those undetermined ones that must die. Where the data set records a class as hit and gives no source, some undetermined class of

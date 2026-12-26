@@ -1,4 +1,4 @@
-"""`scripts/tmf_map.py` on made-up data: the files of Lin, Wang and Xu are not in the repository."""
+"""`scripts/tables/tmf_map.py` on made-up data: the files of Lin, Wang and Xu are not in the repository."""
 
 from __future__ import annotations
 

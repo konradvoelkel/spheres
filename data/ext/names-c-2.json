@@ -5,7 +5,7 @@
  "record": "https://zenodo.org/records/6987157",
  "license": "CC-BY-4.0",
  "file": "Adams-motivic-E2.csv",
- "changes": "the names of the classes of motivic-c-large.csv.gz, found by scripts/ext_names.py from degree, torsion and the products with h_0, h_1, h_2; up to multiples of tau and classes killed by a smaller power of tau",
+ "changes": "the names of the classes of motivic-c-large.csv.gz, found by scripts/tables/ext_names.py from degree, torsion and the products with h_0, h_1, h_2; up to multiples of tau and classes killed by a smaller power of tau",
  "last_stem": 95,
  "columns": [
   "stem",

@@ -95,10 +95,10 @@ const checks = (c) =>
   (c ? "this is" : "this is, at τ = 1,") +
   ` the part of <a href="${LARGE.path}">the large table</a> up to stem ${LAST_STEM}, where it has every class. No chart was copied. ` +
   `It agrees with published data ${c ? `(${zenodo(6987157, "Isaksen–Wang–Xu")})` : `(${zenodo(8021736, "Beauvais-Feisthauer–Chatham–Chua")})`}, and up to stem + filtration 60 with ` +
-  `${REPO ? `<a href="${REPO}/blob/${B.version.commit}/scripts/ext_motivic.py">a second program of the atlas</a>` : "a second program of the atlas"}, ` +
+  `${REPO ? `<a href="${REPO}/blob/${B.version.commit}/scripts/tables/ext_motivic.py">a second program of the atlas</a>` : "a second program of the atlas"}, ` +
   `whose tables are <a href="/data/ext/classical-2.json" download>classical-2.json</a> and <a href="/data/ext/motivic-c-2.json" download>motivic-c-2.json</a>.</p>` +
   `<h2 id="names">The names</h2><p>They are those of ${zenodo(6987157, "Isaksen–Wang–Xu")}, whose chart over ℂ has the same classes. ` +
-  `${REPO ? `<a href="${REPO}/blob/${B.version.commit}/scripts/ext_names.py">A program</a>` : "A program"} finds which class has which name, from the degree, the ` +
+  `${REPO ? `<a href="${REPO}/blob/${B.version.commit}/scripts/tables/ext_names.py">A program</a>` : "A program"} finds which class has which name, from the degree, the ` +
   "torsion and the products with h₀, h₁, h₂. Where several classes share a place a name can belong to more than one of them: f₀ in stem 18, " +
   "for example, is as good a name for f₀ + h₀²h₂h₄. So there a name means the class only up to " +
   (c ? "multiples of τ and classes killed by a smaller power of τ" : "classes that over ℂ have a larger weight") +
@@ -442,7 +442,7 @@ page(EXT.motivic.path, {
       "</tbody></table></div><p>" +
       (REPO
         ? `<a href="${REPO}/blob/${B.version.commit}/research/stem-bounds.md">The argument</a> · ` +
-          `<a href="${REPO}/blob/${B.version.commit}/scripts/ext_bounds.py">the program</a> · `
+          `<a href="${REPO}/blob/${B.version.commit}/scripts/tables/ext_bounds.py">the program</a> · `
         : "") +
       '<a href="/data/ext/stem-bounds-2.json" download>the bounds [JSON]</a></p>\n' +
       `<h2 id="ranges">The stems ${[...RANGES.keys()][0]} to ${[...RANGES.keys()].at(-1)} by the dataset of Lin, Wang and Xu</h2>` +

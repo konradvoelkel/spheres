@@ -110,7 +110,7 @@ stage 2 and to measure there; it is no reason to rebuild their list of 49 spectr
 
 ## 8. Stage 1: verdicts on sums
 
-*Built 2026-12-24: `scripts/vector_verdicts.py`, `replay_vectors.py`, `vector_blind_test.py`; the old programs are unchanged. The arguments are ours and nobody has refereed them; everything here was only computed.*
+*Built 2026-12-24: `scripts/stems/vector_verdicts.py`, `replay_vectors.py`, `vector_blind_test.py`; the old programs are unchanged. The arguments are ours and nobody has refereed them; everything here was only computed.*
 
 **Which sums, and why they are enough.** Let $x_1,\dots,x_k$ in one degree support known $d_r$ with values $y_i$. If a sum of the $y_i$ lies in the space $L_r$ of what is proved to be hit by shorter differentials, then it is zero on $E_r$, and the sum $s$ of
 these $x_i$ survives to $E_{r+1}$, as each $x_i$ survives to $E_r$ and $d_r$ is linear. One $s$ is taken for each independent relation, and again among sums that die later. The rules B, T, C, M, P, F and K are statements about classes of Ext, so they are applied to $s$
@@ -141,7 +141,7 @@ relations between their values (modulo everything that may be hit), and gives up
 
 ## 9. Stage 2: the engine
 
-*Built 2026-12-24 and 25: `scripts/spectra_engine.py` (the rules; no data), `spectra_tables.py` (the spectra, maps, triangle and pairings), `spectra_replay.py`, `spectra_blind_test.py`; the old programs are unchanged. The engine has no name yet.
+*Built 2026-12-24 and 25: `scripts/stems/spectra_engine.py` (the rules; no data), `spectra_tables.py` (the spectra, maps, triangle and pairings), `spectra_replay.py`, `spectra_blind_test.py`; the old programs are unchanged. The engine has no name yet.
 The arguments are ours and nobody has refereed them; the verdicts were only computed. In print are the inputs that are marked so: the classical deaths and $2\theta_j=0$.*
 
 **What it stores.** For every vector $x$ of every degree, not only for a basis: a page to which it survives, a page after which it is gone, and for each $r$ a set that contains every class of $E_2$ that represents $d_r(x)$. For a target: what is proved to be hit before $E_r$, and
@@ -200,7 +200,7 @@ these readers and the hidden extensions are a part that stays. A single proof is
 **Not checked, or not done.** The proofs that the rules hold are not written out in one place: for the triangle in `tau-multiples.md` §1, for the pairing in `stems-procedure.md` §5, for the rest they are the usual naturality and linearity. The replay checks the program against itself, not the rules or the tables. The new verdicts are not compared one by one with the literature. Between stem 90 and 112 nothing was blind-tested.
 Of 31 changes to the code that take a condition out, the tests find 29; the other two change no result.
 
-**The engine is the reference** (Konrad, 2026-12-25). New rules go into the engine only. The old ledger is kept as it is, as a test: `scripts/ledger_in_engine.py` ends with an error if a class that the ledger decides is missing, open or different in the engine, if a named
+**The engine is the reference** (Konrad, 2026-12-25). New rules go into the engine only. The old ledger is kept as it is, as a test: `scripts/stems/ledger_in_engine.py` ends with an error if a class that the ledger decides is missing, open or different in the engine, if a named
 differential has another page or value, or if a classical verdict is lost. It needs the tables, which are not in the repository, so CI runs only its unit tests; it is to be run after every change of a rule, with the replay and the blind test. Nothing from the engine has entered the atlas, and
 `data/ext/stem-bounds-2.json` is unchanged; that remains a decision of its own.
 
@@ -215,11 +215,11 @@ differential has another page or value, or if a classical verdict is lost. It ne
 - **Still on the old ledger:** `tau_extensions.py`, the hidden extensions across τ, reads its proof trees (`facts.csv`). Until it is moved, that part does not profit from the engine.
 
 ```bash
-uv run python scripts/spectra_tables.py --tables DIR --cofibre DIR --complexes DIR --products DIR --duality orders --groups FILE --groups-cofibre DIR --max-stem 96 --out OUT
+uv run python scripts/stems/spectra_tables.py --tables DIR --cofibre DIR --complexes DIR --products DIR --duality orders --groups FILE --groups-cofibre DIR --max-stem 96 --out OUT
 ```
 
 ```bash
-uv run python scripts/spectra_blind_test.py --reference DIR --classes OUT/classes.csv
+uv run python scripts/stems/spectra_blind_test.py --reference DIR --classes OUT/classes.csv
 ```
 
 The replay takes the options of the first command, without `--out`, and `--facts OUT/facts.csv --jobs 3`.
@@ -227,12 +227,12 @@ The replay takes the options of the first command, without `--out`, and `--facts
 The ledger as a test, both runs with the same options and the same `--max-stem`:
 
 ```bash
-uv run python scripts/ledger_in_engine.py --ledger LEDGER/ledger.csv --engine OUT --max-stem 90
+uv run python scripts/stems/ledger_in_engine.py --ledger LEDGER/ledger.csv --engine OUT --max-stem 90
 ```
 
 ## 10. Stage 3: the Leibniz rule and the Mahowald trick
 
-*Built 2026-12-25: the rule `leibniz` in `scripts/spectra_engine.py`. In print are Theorems 6.1 (Generalized Leibniz Rule) and 6.12 (Generalized Mahowald Trick) of LWX, read there with Definitions 5.4 and 5.9, Proposition 5.10, Corollary 6.23 and Examples 6.7, 6.8, 6.19. They are classical and have conditions on crossings.
+*Built 2026-12-25: the rule `leibniz` in `scripts/stems/spectra_engine.py`. In print are Theorems 6.1 (Generalized Leibniz Rule) and 6.12 (Generalized Mahowald Trick) of LWX, read there with Definitions 5.4 and 5.9, Proposition 5.10, Corollary 6.23 and Examples 6.7, 6.8, 6.19. They are classical and have conditions on crossings.
 The statement below is ours, over $\mathbb C$, and nobody has refereed it; the counts were only computed.*
 
 **Why no fact "extension along $f$" is needed.** In LWX an extension of $v$ along $f$ on some page is found from a differential $d(z)=g(b)$ in the cofibre of $f$, $z$ lying over $v$ (6.12), and is then put into the Leibniz rule (6.1). The engine already keeps, for every $z$ in the cofibre, a set

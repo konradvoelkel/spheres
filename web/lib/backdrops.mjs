@@ -1,6 +1,22 @@
 // The faint drawings beside the headings of the site's areas (SPEC §13.51): one motif for each area, computed here, an SVG of
 // 1600 × 900 in one ink. The site uses it as a CSS mask over the brand colour, so one file serves light and dark.
 // Pure: the two drawings made from data get the data as arguments; web/site/backdrops.mjs writes the files.
+//
+// **Why these.** A reading, not mathematics. Ext: the Adams $E_2$ page to stem 95, the thing on the page. Open problems: circles
+// that touch in one point, the point left white, the place we cannot fill in. Lean: the sphere cut by the octahedron's nine mirrors
+// into 48 equal triangles, small pieces without a gap. Tools: trefoils on a torus, the fibres of a map of Hopf invariant six, which
+// look wound by a machine. Techniques: two circles become one, a step in the film of $2\eta=0$. Notes: a framed circle, three times,
+// until the frame is at rest, the drawing that explains stem 1. Corrections: two families of circles slightly out of register, two
+// sources that almost agree. References: every source a spine by year, the taller the more often its id occurs in `data/atlas.yaml`;
+// the width is decoration. Contribute: circles packed in a circle, with room for one more in every gap. About: the globe of the
+// logo, the whole. No motif serves two areas.
+//
+// **Tried and dropped.** A drawing across the whole width of the page ran under the introductions. Drawings on the atlases (the
+// stems on a spiral) and on Maps (fibres of the Hopf map) compete with the console and the diagram.
+//
+// **How it is drawn.** `web/lib/backdrops.mjs` computes each as an SVG with one ink and three strengths of line, at every build,
+// since the shelf of the sources and the Ext chart are made from the data. A new area gets a function there, not a file from
+// elsewhere.
 
 const { abs, atan2, ceil, cos, exp, floor, hypot, log, log1p, max, min, PI, round, sin, sqrt, tan } = Math;
 const TAU = 2 * PI;
