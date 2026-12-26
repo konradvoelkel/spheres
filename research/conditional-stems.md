@@ -17,7 +17,7 @@
 - **All stems with complete rows** (§11): one general theorem reads 70 more stems, and gives the known group in 65 of them. In the other five the rows alone do not decide, and it says only the order.
 - **The reading of rows** (§12): for a row of jump 0 it is now a theorem, from a map of converging spectral sequences. For a row with a jump it stays a hypothesis about homotopy.
 - **109 at 2 and the whole stem** (§13): the one differential that the table leaves open is a theorem, from facts over $\mathbb C$ and in the cofibre of τ. The table alone allows the other answer.
-- **The inputs as cards** ([`conditional-inputs.md`](conditional-inputs.md)): each hypothesis with its source and Lean statement, and what a fresh reader found.
+- **The inputs as cards** ([`conditional-inputs.md`](conditional-inputs.md)): each hypothesis with its source and Lean statement, and what two fresh readers found (§11, §14).
 - **Recommendation.** Worth it as a form of bookkeeping for a stem we want to publish; not worth a campaign for single stems. If it goes on, then with general theorems: `conditional-stems-plan.md`.
 
 ## 2. The shape of a conditional theorem
@@ -337,7 +337,7 @@ exactly $i_*(a)$. In the 21 rows with a jump $i_*(a)$ is zero or hit, as it must
 
 The last field is not needed by a proof. It forbids entering a row of jump 0 under `jump`, that is as a statement about homotopy.
 
-**What stays open.** The cards for the three new hypotheses (`moore-map`, `map-rows`, `map-rows-jump`) have not been read by a second reader. The multiplications by 2 could in principle be read in the same way, from the row for a map of degree 0 that raises the filtration; not looked into.
+**What stays open.** The multiplications by 2 could in principle be read in the same way, from the row for a map of degree 0 that raises the filtration; not looked into.
 
 ## 13. The stem 109 at 2, and the whole stem
 
@@ -353,8 +353,8 @@ The last field is not needed by a proof. It forbids entering a row of jump 0 und
 | 2 | the $d_2$ out of $(108,9)$ is injective (`diff_108`) | table | the same file |
 | 3 | maps of spectral sequences $E\leftarrow M\to T$: from the sphere over $\mathbb C$ in weight 57 to the classical sequence, and to the cofibre of τ (`OverC.ρ`, `OverC.q`) | standard | IWX §1.1.2 (p. 3) |
 | 4 | over $\mathbb C$, page 2, weight 57: order 2 at $(109,5)$, zero at $(108,8)$; no τ-torsion at $(109,5)$, $(108,7)$, $(108,9)$, $(108,10)$; no multiple of τ at $(109,5)$ | table | ours, `data/ext/motivic-c-large.csv.gz` (a test compares) |
-| 5 | in the cofibre of τ: order 2 at $(109,5)$, and $d_5\ne0$ there (`OverC.card_T`, `OverC.diff_T`) | table; print for its meaning | IWX, `algNovikov-E2.csv`, line 4748; that this is the Adams spectral sequence of the cofibre is a theorem of Gheorghe–Wang–Xu, quoted in IWX (pp. 3, 25), proof not read here |
-| 6 | the map $S/2\to S^1$ and exactness (`LiftMap`) | standard | no source looked up |
+| 5 | in the cofibre of τ: order 2 at $(109,5)$, and $d_5\ne0$ there (`OverC.card_T`, `OverC.diff_T`) | table; print for its meaning | IWX, `algNovikov-E2.csv`, line 4748; that this is the Adams spectral sequence of the cofibre is a theorem of Gheorghe–Wang–Xu, Theorem 8.3 (p. 63) of arXiv 1809.09290v3, quoted in IWX (pp. 3, 25) |
+| 6 | the map $S/2\to S^1$ and exactness (`LiftMap`) | standard | convergence and finiteness: Ravenel 2.1.1, 2.1.12, 3.4.5; that the map of spectra gives a map of the sequences: no page found |
 | 7 | its four rows of jump 0, in the filtrations 8, 9, 10, 10 (`lifts109`) | table, **and computed again** | LWX, `cofseq_S0__C2__S0.csv`; `scripts/conditional_map.py` |
 | 8 | one multiplication by 2, from filtration 13 to 15 (`tower`) | table, about homotopy | the same file |
 
@@ -378,5 +378,19 @@ $(\mathbb Z/2)^4\oplus\mathbb Z/4$.
 **Wrong inputs** (run once on copies of `TwoPrimary109.lean`). The proof breaks without any one of: each of the orders in 4 and 5; injectivity at each of the four places; no multiple of τ; the $d_5$ of $T$; hypothesis 2; each direction of the exactness; one of the four lifts; the multiplication by 2.
 So it uses all of them. That it breaks does not show that no other proof could do without.
 
-**What stays open.** The 16 new cards have not been read by a second reader. The atlas's own program for the cofibre of τ is said to find the same $d_5$; not checked again here, and the committed table `mod-tau-2.json` ends below this stem. The argument stays ours and unrefereed; what Lean adds is that it has no gap between these
+**What stays open.** The $d_5$ of the cofibre is machine data, beyond the stem 90 to which Isaksen, Wang and Xu worked by hand, and the multiplication by 2 from 13 to 15 has one source, whose proof we could not check (§14). The atlas's own program for the cofibre of τ (`algnov`, a run to the stem 120) has the same $d_5$, from $(109,5)$ to $(108,10)$ in weight 57; the table in the repository, `mod-tau-2.json`, ends at the stem 96. The argument stays ours and unrefereed; what Lean adds is that it has no gap between these
 hypotheses and the group.
+
+## 14. The second reading of the cards
+
+2026-12-26: another fresh agent, with the sources and without our notes, read the 19 cards that were new in §12 and §13. All 19 are confirmed, none refuted. For a table this means: the table says it, and Lean says the same. It does not mean that the table is right.
+No Lean statement changed. What it found:
+
+- **`map-rows` asks for more than the source says.** Formula (3.4) of LWX gives a target only modulo boundaries; Lean asks for equality on page 2. The equality holds in all 174 rows and the four of §13, by our computation and by the reader's own program, not by the source.
+- **Rows with a jump, and multiplications by 2:** what an extension says about elements is Proposition 2.5(1) of the companion paper of Lin, Wang and Xu (arXiv 2412.10879v2, p. 8). We had cited only the notation.
+- **`moore-map` needs $n\ge1$.** In the stem 0 the group is $\mathbb Z_2$ and the filtration infinite. No theorem uses the stem 0.
+- **The cofibre of τ:** Theorem 8.3 of Gheorghe–Wang–Xu is an isomorphism of tri-graded spectral sequences, so it covers the differentials. The file is graded as the Adams sequence, so its $d_5$ is the $d_5$ we use. Of 1127 targets that the reader could match by name, two do not fit
+  this grading; not looked into. The row `DD11` fits.
+
+Not checked: the proof of the multiplication from 13 to 15 (the published list of machine proofs names a rule and no details); whether the tables are right; Theorem 4.13 of Gheorghe–Wang–Xu, on which their 8.3 rests. No page was found that states as a theorem that
+a map of spectra gives a map of the Adams sequences; it is immediate from the construction. That the sequences in Lean are the actual ones is said only in comments (§1). The reader is a language model of the same kind as the author.

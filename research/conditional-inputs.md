@@ -7,7 +7,7 @@ theorems are worth is decided here. What such a theorem gives and does not give:
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 16 confirmed, 19 not read again, 5 partly.
+State: 35 confirmed, 5 partly.
 
 ## `rows-110`
 
@@ -264,12 +264,12 @@ structure Reading {P : Type*} [AddCommGroup P] (D : FiniteFiltration P) (K : Add
 
 ## `moore-map`
 
-The map S -> S/2 gives a map of the Adams spectral sequences that converges to the map of the homotopy groups; both filtrations are finite; the sphere's sequence has the 2-primary stem as its limit; and an element goes to zero in S/2 if and only if it is twice an element. The last field, the rows, has cards of its own.
+For a stem n >= 1: the map S -> S/2 gives a map of the Adams spectral sequences that converges to the map of the homotopy groups; both filtrations are finite; the sphere's sequence has the 2-primary stem as its limit; and an element goes to zero in S/2 if and only if it is twice an element. The last field, the rows, has cards of its own.
 
 - Kind: standard
 - Used in: `twoPrimary_stableStem_110_of_map`, `stableStem_110_of_map`, `twoPrimary_stem‹n›`
-- Source: none named; a standard fact
-- **Not read again yet**
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 2.1.1 (pp. 41-42), Lemma 2.1.12 (p. 46), Theorem 3.4.5 (p. 87): convergence and finiteness. That a map of spectra gives a map of the sequences is standard; no page found
+- Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. True for n >= 1; for n = 0 it is false (the 2-adic integers, an infinite filtration), and no stem 0 is used. The kernel is right because 2 is bijective on the odd part. No page was found that states the naturality of the sequence as a theorem; it is immediate from the construction. *Since then:* n >= 1 and the places in Ravenel are added.
 
 In Lean (`MapOfStems.lean`, `CofibreMap`, fingerprint `6c82aa55ab57`):
 
@@ -301,14 +301,14 @@ structure CofibreMap (n : ℤ) (L : List (ℤ × ℤ)) (G : Type*) [AddCommGroup
 
 ## `map-rows`
 
-For the rows of S -> S/2 with target in one filtration: the targets are independent; a target of a row of jump 0 is the image, on page 2, of a permanent cycle; no combination of the targets but zero is hit in S/2.
+For the rows of S -> S/2 (for the stem 109: of S/2 -> S^1) with target in one filtration: the targets are independent; a target of a row of jump 0 is the image, on page 2, of a permanent cycle; no combination of the targets but zero is hit in the target of the map.
 
 - Kind: table
 - Used in: `twoPrimary_stableStem_110_of_map`, `stableStem_110_of_map`, `twoPrimary_stem‹n›`, `twoPrimary_stableStem_109`, `stableStem_109`
-- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 0; C2_AdamsE2_ss.csv
-- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- Source: this atlas, scripts/conditional_map.py computes the image on page 2 from the relations of the data set; it is the target in all rows of jump 0 that are used
-- **Not read again yet**
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 0; C2_AdamsE2_ss.csv. For the stem 109: iC = 1 in stem 110; S0_AdamsE2_ss.csv
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15; (3.4) gives a target only modulo boundaries
+- Source: this atlas, scripts/conditional_map.py computes the image on page 2 from the relations of the data set; it is the target, not only modulo boundaries, in all rows of jump 0 that are used
+- Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. (3.4) gives a target only modulo boundaries, Lean asks for equality on page 2. The reader computed the images with a program of its own: equality in all 174 rows of jump 0 and in the four for the stem 109. The targets are independent and not hit; open differentials of S/2 out of the next stem (for 61 and 110) end above all of them. *Since then:* The rows for the stem 109 and the remark on boundaries are added.
 
 In Lean (`MapOfStems.lean`, `MapRows`, fingerprint `aef53a6d580f`):
 
@@ -346,7 +346,8 @@ For a row with a jump: the target detects the image of some element of the stem.
 - Used in: `twoPrimary_stableStem_110_of_map`, `stableStem_110_of_map`, `twoPrimary_stem‹n›`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 0, levels below 10000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Source: Lin, Wang, Xu, arXiv 2412.10879v2, Proposition 2.5(1), p. 8: what an extension says about elements
+- Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. The statement about elements is Proposition 2.5(1) of the companion paper; (3.3) alone does not explain it. The numbers are right: one row in the stem 110, 20 in 19 other stems. *Since then:* The proposition is added to the sources.
 
 In Lean (`MapOfStems.lean`, `MapRows.jump`, fingerprint `96178f316657`):
 
@@ -648,7 +649,7 @@ The Adams spectral sequence of the sphere at 2 has in stem 109 these 67 classes 
 - Used in: `twoPrimary_stableStem_109`, `stableStem_109`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stem 109
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
-- **Not read again yet**
+- Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. All 67 lines agree, six of them permanent; their number in each filtration is that of the basis; the hits match the differentials out of stem 110 and into stem 108, but for the open one.
 
 In Lean (`TwoPrimary109.lean`, `rows109`, fingerprint `67b72d804f6d`):
 
@@ -683,7 +684,7 @@ What a list of lines says if one differential is open: as for a complete list, b
 - Used in: `twoPrimary_stableStem_109`, `stableStem_109`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 109 and 110: the only undetermined line is (109,5), level 9995
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5
-- **Not read again yet**
+- Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. The line at (109,5) is the only undetermined one in the stems 109 and 110. The one at (108,7) goes to the stem 107 and is not used.
 
 In Lean (`Transfer.lean`, `HasRowsExcept`, fingerprint `99760bf7b052`):
 
@@ -713,7 +714,7 @@ The group in stem 108 and filtration 9 has order 2 on page 2, and its class has 
 - Kind: table
 - Used in: `twoPrimary_stableStem_109`, `stableStem_109`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stem 108, filtration 9: one line, level 9998
-- **Not read again yet**
+- Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. One class, level 9998. Isaksen-Wang-Xu have the same d_2.
 
 In Lean (`TwoPrimary109.lean`, `Stem109Two.diff_108`, fingerprint `6ef3eea56db3`):
 
@@ -735,7 +736,8 @@ Some element of filtration 13 in stem 109 has a double of filtration exactly 15.
 - Used in: `twoPrimary_stableStem_109`, `stableStem_109`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, stem 109, iC = 2: from 13 to 15, level 9998
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.6 on p. 15
-- **Not read again yet**
+- Source: Lin, Wang, Xu, arXiv 2412.10879v2, Proposition 2.5(1), p. 8: what an extension says about elements
+- Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. The table gives it: the target is permanent and not hit. It has only this one source, and the proof could not be checked: the list of machine proofs names a rule for it and no details. *Since then:* The proposition on elements is added to the sources.
 
 In Lean (`TwoPrimary109.lean`, `Stem109Two.tower`, fingerprint `4059ed294251`):
 
@@ -769,8 +771,8 @@ The map from S/2 to the sphere S^1 (the top cell) gives a map of the Adams spect
 
 - Kind: standard
 - Used in: `twoPrimary_stableStem_109`, `stableStem_109`
-- Source: none named; a standard fact
-- **Not read again yet**
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 2.1.1 (pp. 41-42), Lemma 2.1.12 (p. 46), Theorem 3.4.5 (p. 87): convergence and finiteness. That a map of spectra gives a map of the sequences is standard; no page found
+- Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. The map onto the top cell keeps the filtration and lowers the stem by 1, as in Lean. Its image in the homotopy of S is what 2 kills. *Since then:* The places in Ravenel are added.
 
 In Lean (`TwoPrimary109.lean`, `LiftMap`, fingerprint `b4d705e6b5d0`):
 
@@ -806,7 +808,7 @@ In filtration 8, 9 and 10 of stem 109 there are one, one and two independent cla
 - Used in: `twoPrimary_stableStem_109`, `stableStem_109`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, stem 110, iC = 1, the lines of level 10000 in filtrations 8, 9 and 10; S0_AdamsE2_ss.csv, stem 109; C2_AdamsE2_ss.csv, stem 110
 - Source: this atlas, scripts/conditional_map.py computes the four images on page 2 from the relations of the data set and the names of its generators
-- **Not read again yet**
+- Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. The four classes of S/2 are permanent cycles in the table, as Lean needs. The reader computed the four images again and found the same; nothing is hit in these filtrations.
 
 In Lean (`TwoPrimary109.lean`, `lifts109`, fingerprint `762859d3f736`):
 
@@ -827,7 +829,7 @@ The motivic Adams spectral sequence over C of the sphere, in weight 57. Lean ask
 - Kind: standard
 - Used in: `twoPrimary_stableStem_109`, `stableStem_109`
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Section 1.1.2 (p. 3)
-- **Not read again yet**
+- Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. The differentials keep the weight, so one weight alone is a spectral sequence.
 
 In Lean (`TwoPrimary109.lean`, `OverC.M`, fingerprint `e51906a7b684`):
 
@@ -848,7 +850,7 @@ Realization gives a map from the motivic sequence over C, in one weight, to the 
 - Kind: standard
 - Used in: `twoPrimary_stableStem_109`, `stableStem_109`
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Section 1.1.2 (p. 3): realization gives differentials in the classical sequence; step (7) of the summary (p. 2)
-- **Not read again yet**
+- Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. Realization from one weight commutes with all differentials. That it is injective where it is used is the card c-tau-free.
 
 In Lean (`TwoPrimary109.lean`, `OverC.ρ`, fingerprint `9e82ab24472b`):
 
@@ -869,7 +871,7 @@ The motivic Adams spectral sequence over C of the cofibre of tau, in weight 57.
 - Kind: standard
 - Used in: `twoPrimary_stableStem_109`, `stableStem_109`
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Section 1.1.2 (p. 3): the maps of spectral sequences for the cofibre sequence of tau
-- **Not read again yet**
+- Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. The map to the cofibre keeps the weight, so both sequences are in weight 57.
 
 In Lean (`TwoPrimary109.lean`, `OverC.T`, fingerprint `d597a9fe0c2c`):
 
@@ -890,7 +892,7 @@ The map from the sphere to the cofibre of tau gives a map of the motivic Adams s
 - Kind: standard
 - Used in: `twoPrimary_stableStem_109`, `stableStem_109`
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Section 1.1.2 (p. 3): the maps of spectral sequences for the cofibre sequence of tau
-- **Not read again yet**
+- Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. The page has the diagram of the three spectral sequences.
 
 In Lean (`TwoPrimary109.lean`, `OverC.q`, fingerprint `e4cb0cdb987f`):
 
@@ -911,7 +913,7 @@ Over C and in weight 57, page 2 has order 2 at (109,5).
 - Kind: table
 - Used in: `twoPrimary_stableStem_109`, `stableStem_109`
 - Source: this atlas, data/ext/motivic-c-large.csv.gz, (109,5): one class, of weight 57, not killed by a power of tau
-- **Not read again yet**
+- Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. Both tables have one class, of weight 57, not killed by a power of tau.
 
 In Lean (`TwoPrimary109.lean`, `OverC.card_M`, fingerprint `04175d0921a6`):
 
@@ -932,7 +934,7 @@ Over C and in weight 57, page 2 is zero at (108,8).
 - Kind: table
 - Used in: `twoPrimary_stableStem_109`, `stableStem_109`
 - Source: this atlas, data/ext/motivic-c-large.csv.gz: no class at (108,8)
-- **Not read again yet**
+- Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. No class at (108,8) in any weight, so also no multiple of tau.
 
 In Lean (`TwoPrimary109.lean`, `OverC.card_M_108_8`, fingerprint `665a6ee2df21`):
 
@@ -953,7 +955,7 @@ Over C and in weight 57 no class of page 2 at (109,5), (108,7), (108,9) or (108,
 - Kind: table
 - Used in: `twoPrimary_stableStem_109`, `stableStem_109`
 - Source: this atlas, data/ext/motivic-c-large.csv.gz, these four positions, column tau_torsion
-- **Not read again yet**
+- Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. No torsion at the four positions in either table, and as many classes as in the classical sequence.
 
 In Lean (`TwoPrimary109.lean`, `OverC.ρ_injective`, fingerprint `cfcfb380a800`):
 
@@ -975,7 +977,7 @@ No class of page 2 over C at (109,5) in weight 57 but zero is tau times another,
 - Kind: table
 - Used in: `twoPrimary_stableStem_109`, `stableStem_109`
 - Source: this atlas, data/ext/motivic-c-large.csv.gz, (109,5): one class, of weight 57
-- **Not read again yet**
+- Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. No class of weight 58 at (109,5); the kernel of the map to the cofibre is the image of tau.
 
 In Lean (`TwoPrimary109.lean`, `OverC.q_injective`, fingerprint `d9c95bd3efd8`):
 
@@ -997,7 +999,7 @@ Page 2 for the cofibre of tau has order 2 at (109,5) in weight 57.
 - Used in: `twoPrimary_stableStem_109`, `stableStem_109`
 - Source: Isaksen, Wang, Xu, Zenodo 6987227, algNovikov-E2.csv: line 4748 is the only one at (109,5)
 - Source: this atlas, data/ext/motivic-c-large.csv.gz: the same by the exact sequence of tau, from (109,5) and (108,6)
-- **Not read again yet**
+- Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. Line 4748 is the only one at (109,5); the exact sequence of tau gives the same.
 
 In Lean (`TwoPrimary109.lean`, `OverC.card_T`, fingerprint `ca6f34c710ef`):
 
@@ -1018,8 +1020,9 @@ In the Adams spectral sequence of the cofibre of tau the class at (109,5) in wei
 - Kind: table, and print for its meaning
 - Used in: `twoPrimary_stableStem_109`, `stableStem_109`
 - Source: Isaksen, Wang, Xu, Zenodo 6987227, algNovikov-E2.csv, line 4748: DD11, d_5 = D h1 h6 g
-- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Section 1.1.2 (p. 3) and the beginning of Chapter 3 (p. 25), where the theorem is quoted, and Section 3.1 for the names; its proof was not read here
-- **Not read again yet**
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Section 1.1.2 (p. 3) and the beginning of Chapter 3 (p. 25), where the theorem is quoted, and Section 3.1 for the names
+- Source: Gheorghe, Wang, Xu, arXiv 1809.09290v3, Definition 8.2 and Theorem 8.3 (p. 63): an isomorphism of tri-graded spectral sequences
+- Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. The theorem covers all differentials, at each prime, for the completed sphere mod tau over C. The file is already graded as the Adams sequence, so d_5 means d_5. Two limits: the line is machine data, beyond the stem 90 to which Isaksen, Wang and Xu worked by hand; and Theorem 4.13, on which the proof rests, was read without its proof. *Since then:* Gheorghe, Wang and Xu are added to the sources.
 
 In Lean (`TwoPrimary109.lean`, `OverC.diff_T`, fingerprint `8fb6062f73ce`):
 
