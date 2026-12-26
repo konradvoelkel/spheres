@@ -3,7 +3,7 @@
 import { esc, inline, tex } from "../lib/md.mjs";
 import { B } from "./bundle.mjs";
 import { className, EXT } from "./ext.mjs";
-import { sphereUrl, stemUrl } from "./group-index.mjs";
+import { SPHERE_CELLS, sphereUrl, stemUrl } from "./group-index.mjs";
 import { citeInline } from "./sources.mjs";
 import { untilStable } from "./text.mjs";
 
@@ -170,6 +170,8 @@ function sectionHtml(n, p) {
   if (!mine.length) return "";
   const cites = new Map(mine.flatMap((e) => e.t.citations).map((c) => [`${c.ref} ${c.locator}`, c]));
   const gaps = missing(n, p);
+  // the stems from 90 on have generators but no row in the table of groups of the page
+  const rows = new Set((SPHERE_CELLS.get(n) || []).map((c) => c.source.i));
   const last = Math.max(...gaps, ...STEMS.filter((k) => onSphere(Math.min(n, k + 2), p, k).length));
   const hopf = mine.some((e) => e.hopf_invariant);
   return (
@@ -192,7 +194,7 @@ function sectionHtml(n, p) {
       .map((e) => {
         const st = stably(e);
         return (
-          `<tr><td><a href="#pi-${n + e.k}">${e.k}</a></td><th scope="row">${tex(e.name)}</th><td>${order(e)}</td>` +
+          `<tr><td>${rows.has(n + e.k) ? `<a href="#pi-${n + e.k}">${e.k}</a>` : e.k}</td><th scope="row">${tex(e.name)}</th><td>${order(e)}</td>` +
           `<td>${e.suspends_to ? tex(e.suspends_to) : leftOut(e) ? "not listed" : "stable"}</td>` +
           `<td>${!st ? "" : !st.size ? "0" : [...st.keys()].every((x) => AT.has(x)) ? `<a href="${stemUrl(e.k)}#generators">${tex(image(e, st))}</a>` : tex(image(e, st))}</td>` +
           `${hopf ? `<td>${e.hopf_invariant ? tex(e.hopf_invariant) : ""}</td>` : ""}<td>${e.note ? inline(e.note, "elements") : ""}</td></tr>`

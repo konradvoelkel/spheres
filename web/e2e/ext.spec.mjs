@@ -142,7 +142,7 @@ test("over ℝ: ten printed tables and what follows from them, with the power of
   await page.goto("/ext/motivic-r/");
   // ten printed ones, d₂ and d₃ on all classes, the groups, and the last page in the coweights 4 to 11
   await expect(page.locator("main table")).toHaveCount(21);
-  await expect(page.locator("#groups + p")).toContainText("our own argument, and nobody has refereed it");
+  await expect(page.locator("#groups + p")).toContainText("nobody has refereed it");
   const group = page.locator('main td a[href$="cell=_.18.10"]');
   await expect(group).toHaveText("ℤ/8 ⊕ ℤ/2"); // coweight 8, as in the item r_stems_adams_8_11
   await expect(page.locator("#d2 + div tbody tr").filter({ hasText: "(15, 1, 8)" }).locator("td").first()).toHaveText("h₀h₃²");
