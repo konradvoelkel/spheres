@@ -103,7 +103,10 @@ $2^7$, below). The row `0,94,16,0,0,10000` of the cofibre file states only an al
 to undetermined-free premises, with one link ($d_3$ on CW_2_A_eta (115,17)[5]) without a proof row of its own and an empty basis file for
 that complex. So the group question is exactly the order question: $D\ne0$ gives $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$, $D=0$ gives
 $(\mathbb{Z}/2)^6$. Both derivations of $D\ne0$ need that $i(\Delta^2h_1^2g_2)$ at (94,14,50) survives in the spectral sequence of $C\tau$,
-which only our `algnov` table says. Stem 94 stays out of the atlas until that is checked independently.
+which our `algnov` table says, and so do IWX's machine data (Zenodo 6987227): `algNovikov-E2.csv` has one class at (94,14,50),
+$\Delta^2h_1^2g_2$, without a differential, and `algNovikov-Einfty.csv` keeps one class there (named $h_1^2x_{92,12}$). With that, the argument
+for $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$ has no known gap (ours, unrefereed; the derivations of $D\ne0$ in r02 and w3 §2.5 were not rebuilt
+by v3 beyond this input). Not in the atlas: entering it waits for Konrad.
 
 The order $2^7$ in 94 rests on $d_2(95.10.2)=\tau\cdot94.12.1$ over $\mathbb{C}$ (LWX, our `cmot` and `algnov` tables), with a second
 derivation by a hidden τ-extension. Long differentials into the image of J in 104, 105, 108 are excluded via Bruner–Rognes
