@@ -83,37 +83,37 @@ def _order_of_nu(n: int, q: int, p: int, e: int = 12) -> int:
     part = p ** val(12)
     nu = (q * q - 1) // part * pow(12 // part, -1, m) * q ** (n + 1) % m
     basis = []
-    for c in (1, 2, 0):
+    for col in (1, 2, 0):
         rows = [r for r in rows if any(x % m for x in r)]
-        live = [r for r in rows if r[c] % m]
+        live = [r for r in rows if r[col] % m]
         if not live:
             continue
-        pivot = min(live, key=lambda r: val(r[c] % m))
-        v = val(pivot[c] % m)
-        inverse = pow(pivot[c] % m // p**v, -1, m)
+        pivot = min(live, key=lambda r: val(r[col] % m))
+        v = val(pivot[col] % m)
+        inverse = pow(pivot[col] % m // p**v, -1, m)
         pivot = [x * inverse % m for x in pivot]
         rows = [
             [
-                (x - r[c] % m // p**v * y) % m
+                (x - r[col] % m // p**v * y) % m
                 for x, y in zip(r, pivot, strict=True)
             ]
             for r in rows
         ]
         rows.append([x * p ** (e - v) % m for x in pivot])
-        basis.append((c, v, pivot))
+        basis.append((col, v, pivot))
 
     def in_lattice(w: list[int]) -> bool:
-        for c, v, pivot in basis:
-            if w[c] % p**v:
+        for col, v, pivot in basis:
+            if w[col] % p**v:
                 return False
-            f = w[c] // p**v
+            f = w[col] // p**v
             w = [(x - f * y) % m for x, y in zip(w, pivot, strict=True)]
         return not any(w)
 
     k = 0
     while not in_lattice([nu * p**k % m, 0, 0]):
         k += 1
-    return p**k
+    return int(p**k)
 
 
 def test_order_of_nu_is_the_denominator() -> None:
