@@ -59,7 +59,9 @@ No extension written with a dot splits. The one of K_2/(24,n+1) by K_3/2 is that
 
 ## 3. Draft: Sp_{2m}, m ≥ 2, weight 2m+2 (w = 0)
 
-**Not in the atlas.** The argument uses that K_3^ind(k)/24 = 0 under (Q̄), that is H^{1,2}(k;Z)/24 = 0. The literature attributes it to Merkurjev–Suslin and Levine; we have opened neither. The K-book (VI, 5.3.1) states the stronger rigidity K_3^ind(Q̄) ≅ K_3^ind(k) only as a conjecture. To read: Levine, *The indecomposable K_3 of fields* (1989), or Merkurjev–Suslin, *The group K_3 for a field* (1991).
+**Not in the atlas:** the text below has not had a second reading since its correction. The argument uses that K_3^ind(F)/24 = 0 for the fields F over k, under (Q̄), that is H^{1,2}(F;Z)/24 = 0.
+
+*Source, read on 2026-12-26:* M. Levine, *The indecomposable K_3 of fields*, Ann. Sci. ENS (4) 22 (1989), 255–344 ([Numdam](http://www.numdam.org/item/ASENS_1989_4_22_2_255_0/)), Theorem 4.13 and Corollary 4.14 (pp. 336–337). By 4.14, Bloch's group B(E) is uniquely l-divisible for l prime to the characteristic if E contains an algebraically closed field. By its proof, B(E) is K_3^ind(E) modulo the image of Q_l/Z_l(2), so K_3^ind(E) is an extension of an l-divisible group by an l-divisible one, and is l-divisible. With l = 2, 3 this gives the claim in characteristic 0, for every F over k, as F contains the same algebraically closed field. The rigidity that the K-book (VI, 5.3.1) states as a conjecture is not needed. Merkurjev–Suslin, *The group K_3 for a field* (1991), was not opened; Levine says (p. 259) that they proved the consequences for K_3 independently.
 
 g = (24,m+2), N = 24/g, R = (2m+3)!, a ≡ ±(m+2) mod 24.
 
@@ -68,7 +70,7 @@ g = (24,m+2), N = 24/g, R = (2m+3)!, a ≡ ±(m+2) mod 24.
 - I³ splits from K_4/2, by M §2 (*). K_2 splits off if N is even, that is for m ≢ 6 mod 8, and does not for m ≡ 6 mod 8.
 - *Stable groups.* m odd: GW^2_2 = K^MW_2 acts by R/N on K_2, GW^2_1 = 0. m even: GW^0_2 is H(K_2) and a constant Z/2, which goes to 0; H(K_2) acts by 2R/N; GW^0_1 = K_1/2 ⊕ Z/2 lies in the image of π_{2m+2}(Sp_{2m}), for Z/2 by π_{4m+4}(Sp(m)) = (Z/2)².
 
-| m | π_{2m+2}(Sp_{2m}) in weight 2m+2, under (Q̄) and the fact above |
+| m | π_{2m+2}(Sp_{2m}) in weight 2m+2, under (Q̄) |
 |---|---|
 | odd | I³ ⊕ K_2/(R/N) ⊕ K_1/g ⊕ Z/2 |
 | even | (((K_4/2 ⊕ I³) . K_2/(2R/N)) ⊕ K_1/g ⊕ Z/2) . (K_1/2 ⊕ Z/2) |
@@ -77,6 +79,6 @@ Over C this is Z/2 for m odd, as π_{4m+4}(Sp(m)); for m even that group is an i
 
 ## 4. What is open
 
-- The source for §3, and the outer extension there for m even.
+- A second reading of §3, and the outer extension there for m even.
 - Whether (Q) is enough in §2.
 - π_{n+1}(SL_n) in weights ≤ n+1, Sp_{2m} in weights ≤ 2m+1. From there on H^{1,2} and K_3^ind enter for SL_n too.
