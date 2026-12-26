@@ -2,7 +2,7 @@
 
 Programme 1 of [`homogeneous-spaces-plan.md`](homogeneous-spaces-plan.md). These values are **not in the atlas**.
 
-**Ours, and not refereed.** Written in one session of Claude on 2026-12-26. No mathematician has read it. Notation as in [`motivic-groups-proofs.md`](motivic-groups-proofs.md): π_i(G)_{−b} is the b-fold contraction, K_i = K^M_i, "A . B" has the subsheaf A and the quotient B, k has characteristic 0.
+**Ours, and not refereed.** Written in one session of Claude on 2026-12-26 and gone through step by step by a second one, which found no error and settled the two cases marked (*); the first has read those arguments. No mathematician has read any of it. Notation as in [`motivic-groups-proofs.md`](motivic-groups-proofs.md): π_i(G)_{−b} is the b-fold contraction, K_i = K^M_i, "A . B" has the subsheaf A and the quotient B, k has characteristic 0.
 
 ## 1. What is used
 
@@ -26,30 +26,30 @@ d = 2m+2 ≥ 6, w = b − d ≥ 2. The fibre sequences of the symplectic Stiefel
 |---|---|---|
 | ≥ 2m+7 | W/2^{m+1}(m+1)! | W |
 | 2m+6 | W/2^{m+1}(m+1)! | Z/2 ⊕ W |
-| 2m+5 | W/2^{m+1}(m+1)! | K_1/2 . W |
+| 2m+5 | W/2^{m+1}(m+1)! | K_1/2 ⊕ W |
 | 2m+4 | GW_N/(q) | K_2/2 . GW_N/(R·h) |
 
-*Splitting.* In weight 2m+6 the lift ηs̃ of the generator of W is killed by h, as hη = 0, so it gives a map from K^MW/h, that is W, and a section. In weight 2m+5 the obstruction is h·s̃ ∈ ⟨aν, η, h⟩ ⊂ K_1/2·ν², with zero indeterminacy as a is even. It contains (a/2)ν·⟨h, η, h⟩. For m ≡ 2 mod 4 the number a/2 is even and 2ν² = 0, so **it splits: K_1/2 ⊕ W**. For m ≡ 0 mod 4 we do not know the class; it is a constant in k^×/2, coming from Q, and is trivial if k contains the algebraic numbers.
+*Splitting.* In weight 2m+6 the lift ηs̃ of the generator of W is killed by h, as hη = 0, so it gives a map from K^MW/h, that is W, and a section. In weight 2m+5 the obstruction is h·s̃ ∈ ⟨aν, η, h⟩ ⊂ K_1/2·ν², with zero indeterminacy as a is even. It contains (a/2)ν·⟨h, η, h⟩, and every element of ⟨h, η, h⟩ is ηη_top modulo 2(K_1/24)ν (Röndigs, arXiv 2103.11831v3, Appendix B, which cites an earlier paper of his that we did not open). As νη = 0 and 2ν² = 0, the obstruction is 0: **it splits for every even m, K_1/2 ⊕ W** (*).
 *Layers in weight 2m+4.* m odd: I/xI . Z/(R/N). m even: K_2/2 . I . Z/(2R/N). ∎
 
 ## 3. SL_n, n ≥ 4
 
 d = n+1 ≥ 5, w = b − d. SL/SL_n has the cells A^{d+j}∖0, j = 0, 1, 2, 3 in this range. Cell j+1 is attached to cell j by η or 0, alternating: for n even by 0, η, 0; for n odd by η, 0, η (Asok–Fasel). The cell j = 2 is attached to the bottom by aν, with a = n(3n+5)/2 for n even and n(3n+1)/2 for n odd, up to sign, mod 12 (Lemma C there).
 In weights b ≥ n+5 we have w ≥ 4, and the stable groups K^Q_{n+3−b} and K^Q_{n+2−b} are 0. So π_{n+1}(SL_n)_{−b} = π_{n+2}(SL/SL_n)_{−b}. Its possible parts:
-- Cell 0, the 2-stem: Z/2·ν² for w = 4, 0 for w ≥ 5. Cell 1, the 1-stem in weight w−1 ≥ 3: 0.
+- Cell 0, the 2-stem: Z/2·ν² for w = 4, 0 for w ≥ 5. Cell 1, the 1-stem in weight w−1 ≥ 3: 0. Its 2-stem K_1/2·ν² for w = 4 maps to cell 0 by 0 or η, so by 0, as ην = 0.
 - Cell 2, W. For n even it maps isomorphically to cell 1 by η, so nothing is left. For n odd it survives, and cell 3 maps isomorphically onto it by η.
 
-So **π_{n+1}(SL_n)_{−b} = 0 for b ≥ n+6**. For b = n+5 what is left of Z/2·ν²: ν on cell 2 hits a·ν², and a is odd exactly for n ≡ 2, 3 mod 4. So the value is **0 for n ≡ 2, 3 mod 4** and **Z/2 for n ≡ 1 mod 4**. For n ≡ 0 mod 4 it is Z/2 or 0: we do not know whether cell 3, which then has no other target, hits ν². ∎
+So **π_{n+1}(SL_n)_{−b} = 0 for b ≥ n+6**. For b = n+5 what is left of Z/2·ν²: ν on cell 2 hits a·ν², and a is odd exactly for n ≡ 2, 3 mod 4. So the value is **0 for n ≡ 2, 3 mod 4** and **Z/2 for n ≡ 1 mod 4**. For n ≡ 0 mod 4 cell 3 could still hit ν². Its attaching map φ is 0 on cell 2, so it lifts to the cells 0 and 1, which form a wedge, as ([u]ν², cν). In this weight cell 3 contributes only multiples of η, and φ∘η = 0, as ην = 0. So the value is **Z/2 for n ≡ 0 mod 4** as well (*). ∎
 
 ## 4. Tests
 
 - *Complex points.* In weight 2m+4 the order over C is R(24,m+2)/24 for m odd and R(24,m+2)/12 for m even: these are the orders of π_{4m+6}(Sp(m)) in the atlas (Mimura–Toda), compared for 2 ≤ m < 40.
 - *The Witt part.* W has rank 1 for m even and 0 for m odd. The rule of [`motivic-groups-odd-primes.md`](motivic-groups-odd-primes.md) §4, whose proof is different, says the same for 2 ≤ m ≤ 13. For Sp_4 it gives W ⊕ Z/5 . Z/7 away from 6 in weight 8 and W in weights 9 to 11, as here (Z/1680 = Z/(2R/N)).
-- *SU(n).* π_{2n+6}(SU(n)) has a second summand Z/2 exactly for n ≡ 0, 1 mod 4 (in the atlas). This agrees with §3 for n ≡ 1, 2, 3 and suggests Z/2 for n ≡ 0. It is no proof: the weight is outside the range in which we compare with complex points.
+- *SU(n).* π_{2n+6}(SU(n)) has a second summand Z/2 exactly for n ≡ 0, 1 mod 4 (in the atlas). This agrees with §3 in all four classes. It is a test and no proof: these weights are outside the range in which we compare with complex points, for Sp_{2m} too.
 
 ## 5. What is open
 
-- The class of the extension for m ≡ 0 mod 4 in weight 2m+5, and of the extension in weight 2m+4 for m even.
-- π_{n+1}(SL_n) in weight n+5 for n ≡ 0 mod 4, and in weights ≤ n+4.
+- The extension in weight 2m+4 for m even.
+- π_{n+1}(SL_n) in weights ≤ n+4.
 - Sp_{2m} in weights ≤ 2m+3. There μ_24 enters the 2-stem (w = 1).
 - m = 1, that is π_4(S^{3,2}): the 2-stem of A^4∖0 is not stable (d = 4).

@@ -34,8 +34,8 @@ Searched for and **not found**: a motivic Weiss calculus (there are an equivaria
 
 SL_∞/SL_n and Sp_∞/Sp_{2n} have one sphere as a cell in every, or every second, degree. The stems 0, 1 and 2 are known, so three sheaves from the bottom are within reach for all n at once. The stems 0 and 1 are used up in `motivic-groups-proofs.md` §4 and §7.
 
-- **Done**: π_{2m+2}(Sp_{2m}) for m ≥ 2 in weights ≥ 2m+4, and π_{n+1}(SL_n) for n ≥ 4 in weights ≥ n+5 except n ≡ 0 mod 4 in weight n+5: [`motivic-groups-metastable.md`](motivic-groups-metastable.md).
-- **Next**: a second reading; the weights below, first Sp_{2m} in weight 2m+3; then SL_n in weights n+4 to n+1; then Spin_n, whose cells are the quadrics.
+- **Done**: π_{2m+2}(Sp_{2m}) for m ≥ 2 in weights ≥ 2m+4, and π_{n+1}(SL_n) for n ≥ 4 in weights ≥ n+5, with a second reading by another session of Claude: [`motivic-groups-metastable.md`](motivic-groups-metastable.md).
+- **Next**: the weights below, first Sp_{2m} in weight 2m+3; then SL_n in weights n+4 to n+1; then Spin_n, whose cells are the quadrics.
 - **Ends** where the 3-stem is needed, and for small n where the spheres are not stable.
 
 ## 4. Programme 2: the rank-one spaces and the exceptional ladder
