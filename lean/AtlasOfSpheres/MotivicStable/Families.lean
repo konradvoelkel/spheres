@@ -431,4 +431,14 @@ theorem oo_low_dim_second_stem_vanishing (k : Type*) [Field k] [PerfectField k] 
   sorry
 -- ATLAS-STUB-END: oo_low_dim_second_stem_vanishing
 
+-- ATLAS-STUB-BEGIN: dfjk_rational_stems_spec_z_zero  sha256:cd13b40c3738ed65
+/-- Atlas family `dfjk_rational_stems_spec_z_zero`: Over $`\operatorname{Spec}\mathbb{Z}`, rationally, the other positive Milnor–Witt stems of negative weight vanish.
+Status `proved`; verification `citation_checked`; base $`\operatorname{Spec}\mathbb{Z}` (requires: none).
+Value: 0; rationalized: cell and value are tensored with ℚ. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/dfjk_rational_stems_spec_z_zero/). -/
+theorem dfjk_rational_stems_spec_z_zero (m w : ℤ) (h : m ≥ 1 ∧ w ≤ -1 ∧ (¬(m % 2 = 0 ∧ w = (-m) - 1))) :
+    Nonempty (TensorProduct ℤ ((StablePi ℤ (m + w) w).sections) ℚ ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: dfjk_rational_stems_spec_z_zero
+
 end AtlasOfSpheres.MotivicStable

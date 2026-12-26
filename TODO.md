@@ -208,10 +208,6 @@ the atlas, not an item here.
   $\pi_{117}(S^{39})$, just outside our table, would be $(\mathbb{Z}/3)^2$ at 3.
 - [ ] $C_2$-unstable atlas, beyond the equivariant degree (in since 2026-12-08): low stems. An arXiv search
   (2026-12-08) found no further unstable values; tom Dieck II.4 gives none for $p-q\leq1$.
-- [ ] Explicit rational stems over Spec ℤ (proposal C-25): DFJK Cor. 6.2 with Borel 1974 and Soulé 1979 gives
-  $\pi_{-1,-(2k+1)}(\mathbb{1}_\mathbb{Z})\otimes\mathbb{Q}\cong\mathbb{Q}$ for $k\geq1$ and $0$ elsewhere with $m\geq1$.
-  Needs a source that is not on arXiv (Weibel's handbook chapter on the K-theory of rings of integers, or Borel and
-  Soulé): a download for Konrad's approval.
 - [ ] `p_adic_field`: the property `finite_cd_level_4` needs a source at a locator (Lam, or Serre's *Galois
   Cohomology*; neither on arXiv). `cd_le_2` and `nonreal` are in since 2026-12-08.
 - [ ] Numerology (Konrad, 2026-12-06: a "why" for every number in the stable stems): still without one are most
@@ -242,10 +238,6 @@ entries" as a task (one is added when a source proves something conditionally); 
 over finite fields until after v1.0.
 
 ### From the UX reviews with twelve personas (2026-12-06 and 2026-12-07; findings in the local `private/archive/UX-REVIEW-2026-12-0[67].md`)
-
-Display (correctness first):
-- [ ] Over Spec ℤ the family `dfjk_rational_stems_spec_z` prints the unevaluated $K^{(1)}_j\otimes\mathbb{Q}$ in weight −1; over fields the
-  cells show $0$. A $0$ over Spec ℤ needs a source of its own (weight 1 motivic cohomology of $\mathbb{Z}$).
 
 Finding one's way:
 - [ ] A figure on the home page (the Hopf fibration, or the stem-k diagonal of the grid).

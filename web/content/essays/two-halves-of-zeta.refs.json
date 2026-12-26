@@ -1,0 +1,29 @@
+[
+  {
+    "id": "DeligneGoncharov2005",
+    "authors": ["Pierre Deligne", "Alexander B. Goncharov"],
+    "title": "Groupes fondamentaux motiviques de Tate mixte",
+    "year": 2005,
+    "venue": "Annales scientifiques de l'École Normale Supérieure",
+    "arxiv": "math/0302267",
+    "read": "Read as the arXiv version, in the text layer: pp. 3–4 and 13–14, for the groups Ext¹ in (2.1.3). The printed version was not compared."
+  },
+  {
+    "id": "Morava2007MotivicThom",
+    "authors": ["Jack Morava"],
+    "title": "The motivic Thom isomorphism",
+    "year": 2007,
+    "venue": "Elliptic Cohomology, London Mathematical Society Lecture Note Series 342",
+    "pages": "265–285",
+    "arxiv": "math/0306151",
+    "read": "Read as arXiv v3, in large part; §4.2 is on p. 7 there."
+  },
+  {
+    "id": "Morava2009BaseMotives",
+    "authors": ["Jack Morava"],
+    "title": "A theory of base motives",
+    "year": 2009,
+    "arxiv": "0908.3124",
+    "read": "Read in full, arXiv v1. A sketch of a programme, as its author says; §1 is on pp. 1–3."
+  }
+]

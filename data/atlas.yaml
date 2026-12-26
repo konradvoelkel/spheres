@@ -6884,6 +6884,51 @@ references:
       The correspondence between real forms and Cartan involutions (§3), the Cartan decomposition (§4), and tables of the real forms of the simple groups (§10).
     read: >-
       Read as arXiv v2: the introduction, §3, the start of §4 and the tables of §10. The proofs were not checked.
+  - id: BarthelSchlankStapletonWeinstein2024
+    type: preprint
+    authors: [Tobias Barthel, Tomer M. Schlank, Nathaniel Stapleton, Jared Weinstein]
+    title: On the rationalization of the $K(n)$-local sphere
+    year: 2024
+    arxiv: '2402.00960'
+    read: >-
+      Read as arXiv v2 (2025): p. 2 on the page image, pp. 3 and 9–11 in the text layer. The proofs were not checked.
+  - id: BarthelMannRaySchlankSengerWeinsteinZhou2026
+    type: preprint
+    authors: [Tobias Barthel, Lucas Mann, Rin Ray, Tomer M. Schlank, Andrew Senger, Jared Weinstein, Xinyu Zhou]
+    title: On the chromatic splitting conjecture in coheight 1
+    year: 2026
+    arxiv: '2611.27879'
+    read: >-
+      Read as arXiv v1 (20 November 2026): p. 3 on the page image, pp. 1, 2 and 4 in the text layer. The proofs were not checked.
+  - id: BeaudryGoerssHenn2022
+    type: article
+    authors: [Agnès Beaudry, Paul G. Goerss, Hans-Werner Henn]
+    title: Chromatic splitting for the $K(2)$-local sphere at $p=2$
+    year: 2022
+    venue: Geometry & Topology
+    volume: '26'
+    pages: 377–476
+    arxiv: '1712.08182'
+    read: >-
+      Read as arXiv v4 (dated 8 October 2020): pp. 5–6 on the page images, pp. 1–4 in the text layer. The printed version was not compared.
+  - id: Weibel2013KBook
+    type: book
+    authors: [Charles A. Weibel]
+    title: 'The K-book: an introduction to algebraic K-theory'
+    year: 2013
+    venue: Graduate Studies in Mathematics, American Mathematical Society
+    volume: '145'
+    url: https://sites.math.rutgers.edu/~weibel/Kbook.html
+    read: >-
+      Read in the author's file of Chapter IV (dated 17 August 2012): p. 12 on the page image, pp. 13, 51 and 52 in the text layer. The printed book was not compared.
+  - id: Dupont2024MixedTate
+    type: preprint
+    authors: [Clément Dupont]
+    title: An introduction to mixed Tate motives
+    year: 2024
+    arxiv: '2404.03770'
+    read: >-
+      Read as arXiv v2 (28 December 2024): pp. 19 and 20 on the page images, pp. 21 and 22 in the text layer. A survey; Borel's theorems are cited there, not proved.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -14985,46 +15030,75 @@ families:
     added: '2026-12-05'
   - id: dfjk_rational_stems_spec_z
     atlas: motivic_stable
-    title: Rationally, the positive Milnor–Witt stems over $\operatorname{Spec}\mathbb{Z}$ are rational K-theory of $\mathbb{Z}$
+    title: Over $\operatorname{Spec}\mathbb{Z}$, rationally, $\pi_{-1,-n}$ is $\mathbb{Q}$ for odd $n\geq3$
+    params: [m]
+    where: m >= 2 and m % 2 == 0
+    source: {s: -1, w: -m - 1}
+    base: {id: Spec_Z}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Q}', plain: Q}
+    statement: >-
+      **Rationalized.** $\pi_{-1,-n}(\mathbb{1}_{\mathbb{Z}})\otimes\mathbb{Q}\cong\mathbb{Q}$ for $n=3,5,7,\dots$. The reason: for every regular scheme $S$, $\pi_{s,w}(\mathbb{1}_S)\otimes\mathbb{Q}$ is the Adams weight $-w$ piece of $K_{m-w}(S)\otimes\mathbb{Q}$, $m=s-w$, plus $H^{-m}_{\mathrm{Zar}}(S_{\mathbb{Q}},\mathbf{W})\otimes\mathbb{Q}$, with
+      $S_{\mathbb{Q}}$ the characteristic-zero fibre. For $S=\operatorname{Spec}\mathbb{Z}$ and $m\geq1$ the Witt summand is cohomology of the point $\operatorname{Spec}\mathbb{Q}$ in negative degree, so
+      $\pi_{s,w}(\mathbb{1}_{\mathbb{Z}})\otimes\mathbb{Q}\cong K^{(-w)}_{m-w}(\mathbb{Z})\otimes\mathbb{Q}$. By Borel $K_j(\mathbb{Z})\otimes\mathbb{Q}$, $j\geq2$, is $\mathbb{Q}$ for $j=5,9,13,\dots$ and $0$ otherwise, and $K_{2n-1}$ lies in Adams weight $n$. So
+      in weight $-n$, $n=3,5,7,\dots$, the stem $-1$ has rank 1. For the other cells with $m\geq1$ and $w\leq-1$ see `dfjk_rational_stems_spec_z_zero`.
+    sketch: >-
+      The unit $\mathbb{1}_S\otimes\mathbb{Q}\to\mathbf{H}_{\mathrm{MW}}\mathbb{Q}_S=\mathbf{H}_{\mathrm{M}}\mathbb{Q}_S\oplus\mathbf{H}_{\mathrm{W}}\mathbb{Q}_S$ is an isomorphism (Corollary 6.2): the plus part is Beilinson motivic cohomology, rational K-theory in one Adams
+      weight; the minus part is the Witt spectrum (Theorem 5.13), which by the Key Lemma only sees the characteristic-zero fibre. With $w=-n$ the K-theory degree $m+n$ is $2n-1$ exactly for $m=n-1$, that is $s=-1$.
+    techniques: []
+    citations:
+      - {ref: DegliseFaselKhanJin2021, locator: 'Corollary 6.2 (v3, p. 24)', note: 'Hom_{SH(S)_Q}(1_S, 1_S(i)[n]) ≅ K^{(i)}_{2i−n}(S) ⊕ H^{n−i}_Zar(S_Q, W) ⊗ Q, S regular'}
+      - {ref: DegliseFaselKhanJin2021, locator: 'Introduction, (V) Comparison (v3, p. 9)', note: 'the same formula, written [1_S, 1_S(i)[n]] ⊗_Z Q; the intro prints the Adams weight as (n), Corollary 6.2 as (i)'}
+      - {ref: DegliseFaselKhanJin2021, locator: 'p. 5, footnote 4; §2.1 (v3, p. 12)', note: '1(1) := Th(A¹)[−2]; X_Q = X ×_Spec(Z) Spec(Q)'}
+      - {ref: Weibel2013KBook, locator: 'Chapter IV, Theorems 1.17 and 1.18 (author''s file, p. 12)', note: 'Borel: K_n(Z) ⊗ Q ≅ K_n(Q) ⊗ Q for n ≥ 2, of rank 1 for n ≡ 1 mod 4 and 0 otherwise'}
+      - {ref: Dupont2024MixedTate, locator: '(26) and (29) (v2, pp. 19–20)', note: 'for a number field F and n ≥ 1, the piece of weight n of K_{2n−i}(F) ⊗ Q is 0 unless i = 1'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Déglise–Fasel–Khan–Jin read on the page images of arXiv 2005.10147v3, pp. 5, 8, 9, 12 and 24 (2026-12-05); Weibel p. 12 and Dupont pp. 19–20 on the page images (2026-12-26). Borel's papers of 1974 and 1977 were not read. The atlas's
+        steps: $\mathbb{1}(i)[n]=S^{n,i}$ (from footnote 4 and $\mathrm{Th}(\mathbb{A}^1)=\mathbb{P}^1=S^{2,1}$), so the group is $\pi_{-n,-i}$, and with $i=-w$, $n=-s$ the K-theory degree $2i-n$ is $m-w$ and the Witt degree $n-i$ is $-m$; Zariski
+        cohomology vanishes in negative degree; the Adams operations are natural, so $K^{(i)}_n(\mathbb{Z})=K^{(i)}_n(\mathbb{Q})$ for $n\geq2$, and $m-w\geq2$ here; the graded piece of the $\gamma$-filtration is the Adams eigenspace.
+        Until 2026-12-26 this family gave all cells with $m\geq1$, $w\leq-1$ as $K^{(-w)}_{m-w}(\mathbb{Z})\otimes\mathbb{Q}$, not evaluated.
+    added: '2026-12-05'
+    localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$'}
+  - id: dfjk_rational_stems_spec_z_zero
+    atlas: motivic_stable
+    title: Over $\operatorname{Spec}\mathbb{Z}$, rationally, the other positive Milnor–Witt stems of negative weight vanish
     params: [m, w]
-    where: m >= 1 and w <= -1
+    where: m >= 1 and w <= -1 and not (m % 2 == 0 and w == -m - 1)
     source: {s: m + w, w: w}
     base: {id: Spec_Z}
     level: sections
     group_kind: abelian
     regime: stable
     status: proved
-    value: {latex: 'K^{(@{-w})}_{@{m-w}}\otimes\mathbb{Q}', plain: 'KQ^(@{-w})_@{m-w}'}
+    value: {latex: '0', plain: '0'}
     statement: >-
-      **Rationalized.** For every regular scheme $S$, $\pi_{s,w}(\mathbb{1}_S)\otimes\mathbb{Q}$ is the Adams weight $-w$
-      piece of $K_{m-w}(S)\otimes\mathbb{Q}$ plus $H^{-m}_{\mathrm{Zar}}(S_{\mathbb{Q}},\mathbf{W})\otimes\mathbb{Q}$, with
-      $S_{\mathbb{Q}}$ the characteristic-zero fibre. For $S=\operatorname{Spec}\mathbb{Z}$ and $m\geq1$ the Witt summand is
-      cohomology of the point $\operatorname{Spec}\mathbb{Q}$ in negative degree, so
-      $\pi_{s,w}(\mathbb{1}_{\mathbb{Z}})\otimes\mathbb{Q}\cong K^{(-w)}_{m-w}(\mathbb{Z})\otimes\mathbb{Q}$. Recorded for
-      weight $w\leq-1$, where the Adams weight is positive. Borel's computation of $K_*(\mathbb{Z})\otimes\mathbb{Q}$ would
-      make these groups explicit; the atlas has not read it.
-    sketch: >-
-      The unit $\mathbb{1}_S\otimes\mathbb{Q}\to\mathbf{H}_{\mathrm{MW}}\mathbb{Q}_S=\mathbf{H}_{\mathrm{M}}\mathbb{Q}_S\oplus\mathbf{H}_{\mathrm{W}}\mathbb{Q}_S$
-      is an isomorphism (Corollary 6.2): the plus part is Beilinson motivic cohomology, rational K-theory in one Adams
-      weight; the minus part is the Witt spectrum (Theorem 5.13), which by the Key Lemma only sees the
-      characteristic-zero fibre.
+      **Rationalized.** $\pi_{s,w}(\mathbb{1}_{\mathbb{Z}})\otimes\mathbb{Q}=0$ for Milnor–Witt stem $m=s-w\geq1$ and weight $w\leq-1$, except for $s=-1$ and $w=-3,-5,-7,\dots$, where the group is $\mathbb{Q}$ (`dfjk_rational_stems_spec_z`). The group is
+      $K^{(-w)}_{m-w}(\mathbb{Z})\otimes\mathbb{Q}$, and by Borel this is $0$ unless $m-w=2(-w)-1$ and $-w\geq3$ is odd.
     techniques: []
     citations:
       - {ref: DegliseFaselKhanJin2021, locator: 'Corollary 6.2 (v3, p. 24)', note: 'Hom_{SH(S)_Q}(1_S, 1_S(i)[n]) ≅ K^{(i)}_{2i−n}(S) ⊕ H^{n−i}_Zar(S_Q, W) ⊗ Q, S regular'}
       - {ref: DegliseFaselKhanJin2021, locator: 'Introduction, (V) Comparison (v3, p. 9)', note: 'the same formula, written [1_S, 1_S(i)[n]] ⊗_Z Q; the intro prints the Adams weight as (n), Corollary 6.2 as (i)'}
       - {ref: DegliseFaselKhanJin2021, locator: 'p. 5, footnote 4; §2.1 (v3, p. 12)', note: '1(1) := Th(A¹)[−2]; X_Q = X ×_Spec(Z) Spec(Q)'}
+      - {ref: Weibel2013KBook, locator: 'Chapter IV, Theorems 1.17 and 1.18 (author''s file, p. 12)', note: 'Borel: K_n(Z) ⊗ Q ≅ K_n(Q) ⊗ Q for n ≥ 2, of rank 1 for n ≡ 1 mod 4 and 0 otherwise'}
+      - {ref: Dupont2024MixedTate, locator: '(26) and (29) (v2, pp. 19–20)', note: 'for a number field F and n ≥ 1, the piece of weight n of K_{2n−i}(F) ⊗ Q is 0 unless i = 1'}
     verification:
       level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-05'
+      by: claude-opus-5-6
+      date: '2026-12-26'
       note: >-
-        Read on the page images of arXiv 2005.10147v3, pp. 5, 8, 9, 12 and 24. The atlas's steps: $\mathbb{1}(i)[n]=S^{n,i}$
-        (from footnote 4 and $\mathrm{Th}(\mathbb{A}^1)=\mathbb{P}^1=S^{2,1}$), so the group is $\pi_{-n,-i}$, and with
-        $i=-w$, $n=-s$ the K-theory degree $2i-n$ is $m-w$ and the Witt degree $n-i$ is $-m$; Zariski cohomology vanishes
-        in negative degree; $\mathrm{Hom}$ in $\mathrm{SH}(S)_{\mathbb{Q}}$ is $\pi_{s,w}\otimes\mathbb{Q}$ as the introduction
-        writes it.
-    added: '2026-12-05'
-    localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$ (Corollary 6.2 is a statement in $\mathrm{SH}(S)_{\mathbb{Q}}$)'}
+        Déglise–Fasel–Khan–Jin read on the page images of arXiv 2005.10147v3, pp. 5, 8, 9, 12 and 24 (2026-12-05); Weibel p. 12 and Dupont pp. 19–20 on the page images (2026-12-26). Borel's papers of 1974 and 1977 were not read. The atlas's
+        steps: $\mathbb{1}(i)[n]=S^{n,i}$ (from footnote 4 and $\mathrm{Th}(\mathbb{A}^1)=\mathbb{P}^1=S^{2,1}$), so the group is $\pi_{-n,-i}$, and with $i=-w$, $n=-s$ the K-theory degree $2i-n$ is $m-w$ and the Witt degree $n-i$ is $-m$; Zariski
+        cohomology vanishes in negative degree; the Adams operations are natural, so $K^{(i)}_n(\mathbb{Z})=K^{(i)}_n(\mathbb{Q})$ for $n\geq2$, and $m-w\geq2$ here; the graded piece of the $\gamma$-filtration is the Adams eigenspace.
+        The formula in weight $-1$ agrees with the rule `mvw_rational_weight_minus_one_vanishing` over fields.
+    added: '2026-12-26'
+    localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$'}
   - id: dfjk_rational_stems_fields
     atlas: motivic_stable
     title: Rationally, the positive Milnor–Witt stems of weight at most $-2$ over a field are rational K-theory
@@ -41812,6 +41886,29 @@ problems:
         Lin–Wang–Xu, arXiv 2412.10879v2, p. 3, read in the text layer (docs/VERIFICATION.md). The papers of 1983 and 2016 are known from there
         only. The two questions were the last step of `kervaire_invariant_problem` until 2026-12-23.
     added: '2026-12-23'
+  - id: chromatic_splitting_conjecture
+    title: Hopkins's chromatic splitting conjecture
+    status: partly
+    statement: >-
+      Weak form: for every $n\geq1$ and every prime $p$ the map $L_{n-1}X\to L_{n-1}L_{K(n)}X$ is the inclusion of a summand, for $X$ the $p$-completion of a finite spectrum. Strong form, for the sphere:
+      the other summands are $L_{n-i}S_p^d$, one for each non-empty subset of $\{1,\dots,n\}$ with largest element $i$ and with $d$ the sum of $1-2j$ over its elements $j$. The strong form is true for $n=1$, and for $n=2$ at odd $p$;
+      for $n=p=2$ it is false as stated, with two more summands, while the weak form holds there. For $n\geq3$ both are open.
+    asked: Hopkins, in Hovey 1995
+    remaining: Both forms for $n\geq3$; what the strong form should say at $p=2$.
+    history:
+      - {date: 1995, event: 'stated, as a conjecture of Hopkins', ref: BeaudryGoerssHenn2022, locator: 'p. 5 (arXiv v4)', second_hand: true, note: "Hovey, Bousfield localization functors and Hopkins' chromatic splitting conjecture"}
+      - {date: 2022, event: 'n = p = 2: the weak form holds, the strong form fails; the two extra summands are localizations of suspended mod 2 Moore spectra', ref: BeaudryGoerssHenn2022, locator: 'Theorem 1.1.6 (p. 4) and p. 5 (arXiv v4)', note: 'on arXiv since 2017; that the strong form fails follows already from an earlier paper of Beaudry, cited there'}
+      - {date: 2024, event: 'after rationalization the prediction for the homotopy groups of the K(n)-local sphere is true for every n and p', ref: BarthelSchlankStapletonWeinstein2024, locator: 'Theorem A (v2, p. 2) and p. 3'}
+      - {date: '2026-11', event: 'after localization at K(n−1), p odd: the weak form holds if p − 1 does not divide n − 1; for n = 2 a new proof of the strong form', ref: BarthelMannRaySchlankSengerWeinsteinZhou2026, locator: 'Corollary B and Theorem C (v1, p. 3)'}
+    about: [atlas: classical_stable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        The statements read in Beaudry–Goerss–Henn, Conjectures 1.1.10 and 1.1.11 (arXiv v4, pp. 5–6), on the page images; the two preprints on their pages 2 and 3. Hovey's paper of 1995 and the proofs for $n=2$ at odd $p$ are
+        known from there only. The proofs were not checked.
+    added: '2026-12-26'
 errata:
   - id: minami_2024_thm_2_stem_15
     kind: misprint

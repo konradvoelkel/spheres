@@ -40,6 +40,8 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`motivic-groups.md`](motivic-groups.md) | the split groups as motivic spaces: why these, why no value over $\operatorname{Spec}\mathbb{Z}$; open values |
 | [`leads-pipeline.md`](leads-pipeline.md) | from new preprints to pull requests; the first stage runs on the server |
 | [`history-lens.md`](history-lens.md) | the history essay: its point of view and what it leaves out |
+| [`morava-ideas.md`](morava-ideas.md) | ideas for the atlas from the works of Jack Morava; 1 to 4 are built, 5 to 8 undecided |
+| [`morava-bibliography.md`](morava-bibliography.md) | the works of Jack Morava, with what was obtained and read |
 | [`visualization-ideas.md`](visualization-ideas.md) | interactive pictures, undecided |
 | [`llm-benchmark.md`](llm-benchmark.md) | the atlas as a benchmark for language models, a proposal |
 | [`fast-ci.md`](fast-ci.md) | how the CI is cut into jobs and why; what was refused |

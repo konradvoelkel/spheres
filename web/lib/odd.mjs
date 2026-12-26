@@ -35,7 +35,31 @@ export function oddClasses({ prime, q, rows }) {
   return cs;
 }
 
-/** Across: t, the internal degree over q; up: s. One dot per class, lines for α₁ (one on, one up) and β₁ (p on, two up). */
+/**
+ * The least height a class of filtration s >= 2 can have at an odd prime p: the least n >= 2 with s <= n² + n or p − 1 dividing n.
+ * Height n is column n of the chromatic spectral sequence, Ext^{s−n}(Mⁿ). It vanishes for s − n > n² unless p − 1 divides n (Morava's
+ * vanishing theorem, Ravenel 5.1.15, and the sequences of 5.1.16), and for s >= 2 in positive degrees if n <= 1 (Ravenel 5.2.1, 5.3.5).
+ */
+export function lowestHeight(p, s) {
+  if (p < 3 || s < 2) throw new Error(`lowestHeight: p = ${p}, s = ${s}`);
+  let n = 2;
+  while (n % (p - 1) && n * n + n < s) n++;
+  return n;
+}
+/** The filtrations 2 to top in runs of the same least height, each with the number of groups [s, t, …] in it. */
+export function heightBands(p, top, groups) {
+  const bands = [];
+  for (let s = 2; s <= top; s++) {
+    const n = lowestHeight(p, s);
+    if (bands.at(-1)?.n !== n) bands.push({ n, from: s, groups: 0 });
+    bands.at(-1).to = s;
+    bands.at(-1).groups += groups.filter((g) => g[0] === s).length;
+  }
+  return bands;
+}
+
+/** Across: t, the internal degree over q; up: s. One dot per class, lines for α₁ (one on, one up) and β₁ (p on, two up);
+ * dashed lines where the least height goes up. */
 export function oddChart(cs, { prime, tmax, q }) {
   const ux = Math.max(3, Math.min(14, Math.floor(3600 / tmax)));
   const uy = 9;
@@ -58,6 +82,10 @@ export function oddChart(cs, { prime, tmax, q }) {
     );
   for (let s = 2; s <= top; s += 10)
     out.push(`<path class="g" d="M${LEFT} ${Y(s)}H${W - 10}"/><text x="${LEFT - 6}" y="${Y(s) + 4}" text-anchor="end">${s}</text>`);
+  for (const { n, from } of heightBands(prime, top - 1, []).slice(1)) {
+    const y = r1(Y(from - 0.5));
+    out.push(`<path class="height" d="M${LEFT} ${y}H${W - 10}"/><text x="${LEFT + 4}" y="${y - 3}">height ≥ ${n}</text>`);
+  }
   for (const [cls, key] of [["h2", "beta1"], ["h1", "alpha1"]]) {
     const lines = cs.flatMap((c) => c[key].map(([to]) => `M${X.get(c.i)} ${Y(c.s)}L${X.get(to)} ${Y(cs[to].s)}`));
     out.push(`<path class="${cls}" d="${lines.join("")}"/>`);

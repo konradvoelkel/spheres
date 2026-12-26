@@ -17,6 +17,11 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - **The documents put in order, so that people can maintain the atlas without an assistant.** New: `docs/MAINTENANCE.md` (release, deploy, go back, raise the pins, recover), `data/ext/README.md` (how each computed table was made),
   `docs/DECISIONS.md` (in place of `DEVELOPMENT_PLAN.md`), `research/README.md` (a line for each note). `SPEC.md` says only what holds now, with its section numbers unchanged. The log of checks has a file for each day in
   `docs/verification/`. Finished notes are deleted; git has them, for example `git show 506d09df:research/lean-track-plan.md`; nine plans for Lean are now one, `research/lean-plan.md`.
+- **The rational motivic stems over $\mathbb{Z}$ are explicit**: for positive Milnor–Witt stem and negative weight they are $\mathbb{Q}$ in stem $-1$ and weight $-3,-5,-7,\dots$, and 0 elsewhere (Déglise–Fasel–Khan–Jin with Borel's ranks). A new essay, [the two halves of zeta](https://spheres.konradvoelkel.com/notes/two-halves-of-zeta/),
+  sets them beside the image of J.
+- **A lowest height for every class at an odd prime**: Morava's vanishing theorem bounds the height of a class of the Adams–Novikov $E_2$ page from its line alone (our step). It is drawn in the charts and counted at the primes 5 to 23 (for example
+  [`/ext/odd/5/`](https://spheres.konradvoelkel.com/ext/odd/5/)). The essay on the [chromatic picture](https://spheres.konradvoelkel.com/notes/the-chromatic-picture/) explains it, and now also gives the rational homotopy of the $K(n)$-local spheres and how the heights are glued.
+  Hopkins's chromatic splitting conjecture is a new entry among the open problems.
 - **Eighteen essays, and the [notes page](https://spheres.konradvoelkel.com/notes/) rearranged**: on weights, $\tau$, how to read an Ext chart, the maps between the atlases, $\eta$, Toda brackets, the odd primes, the exceptional groups and more.
   The history comes first, then three suggested ways in and the essays in four groups. What was read for them: `docs/VERIFICATION.md`.
 - **Five new entries on the [Corrections page](https://spheres.konradvoelkel.com/corrections/)**: misprints in Ravenel 1984 and 2003, Isaksen's *Stable stems* and Lin–Wang–Xu 2024, and the group $\pi_{23}(E_8)$ in Mimura–Toda 1991. No value of the atlas changes.

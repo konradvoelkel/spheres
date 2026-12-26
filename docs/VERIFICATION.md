@@ -426,3 +426,20 @@ Page images unless "text layer" is said. No proof was checked.
 - **Baer**, arXiv 2609.23984v1, Tables 4 and 5 (pp. 16–17), page images: 52 orders for $n\geq36$; 75 others agree with the groups of the atlas.
 - **`r_stems_adams_8_11`, `r_stems_adams_8_11_orders`.** Belmont–Isaksen, arXiv 2001.03606v1, Tables 11 to 16 (pp. 34–35), rendered; Theorems 8.6, 8.13, 9.3, 9.8, Proposition 9.1, Remark 2.2 and Corollary 3.8 for their statements; p. 2 and p. 22 for the completeness of Tables 14 to 16. The published
   version was not compared. The groups and orders are conclusions of ours, compared with 95 known groups.
+
+## Log, 2026-12-26 (Claude, Opus 5.6): heights at odd primes, the rational K(n)-local sphere, chromatic splitting
+
+- **Ravenel 2003**, on the page images of the author's file (book pages): 5.1.7 to 5.1.10 (p. 150), 5.1.12 to 5.1.16 (p. 151), 5.2.1 (p. 158), 5.3.5 (p. 166), the opening of §5.4 (p. 173), 6.2.10 (p. 196). Used for the least height of a class on line $s\ge2$ at an odd
+  prime (`web/lib/odd.mjs`, `lowestHeight`; essay `the-chromatic-picture`). Our step, unrefereed: $\mathrm{Ext}^i(M_{m+1}^{j-1})=0$ for $i>n^2$ makes $v_m$ injective on $\mathrm{Ext}^i(M_m^j)$, where every element is killed by a power of $v_m$, so that group is 0; $n$ such steps
+  lead from $M_n^0$ to $M_0^n$. With 5.2.1 and 5.3.5 the columns 0 and 1 give nothing on the lines $s\ge2$ in positive degrees.
+- **Barthel–Schlank–Stapleton–Weinstein** (arXiv 2402.00960v2): Theorem A on the page image of p. 2; pp. 3 and 9–11 in the text layer. The degrees at heights 2 and 3 are our arithmetic.
+- **Beaudry–Goerss–Henn** (arXiv 1712.08182v4): Theorems 1.1.6 (p. 4, text layer), Conjectures 1.1.10 and 1.1.11 (pp. 5–6, page images). **Barthel–Beaudry** (arXiv 1901.09004v2): Conjecture 2.20 (p. 14, text layer), 6.3 and Theorem 6.7 (pp. 47–48, page images).
+  **Barthel–Mann–Ray–Schlank–Senger–Weinstein–Zhou** (arXiv 2611.27879v1): Theorem A, Corollary B, Theorem C (p. 3, page image). Entered: the problem `chromatic_splitting_conjecture`. No proof was checked.
+- **Morava** (arXiv 1406.3286v2): the Proposition of §2 (pp. 2–3, page image of p. 3). The rows $n\le3$ were computed again from its recursion; $n=2,3$ agree with the paper. The Corollary on p. 4 is not used.
+
+## Log, 2026-12-26 (Claude, Opus 5.6): rational stems over ℤ (C-25), the two halves of zeta
+
+- **Weibel, The K-book**, Chapter IV in the author's file of 17 August 2012: Theorems 1.17 and 1.18 (Borel) on the page image of p. 12. For $F=\mathbb{Q}$ ($r_1=1$, $r_2=0$) the rank of $K_n$, $n\ge2$, is 1 for $n\equiv1\pmod4$ and 0 otherwise, and the same for $\mathbb{Z}$.
+- **Dupont** (arXiv 2404.03770v2), pp. 19–20 on the page images: Theorem 5.1 (the regulator and $\zeta_F(n)$), (26), (29): over a number field $K_{2n-i}\otimes\mathbb{Q}$ has a piece of weight $n$ only for $i=1$. Used with **Déglise–Fasel–Khan–Jin**, Corollary 6.2 (read 2026-12-05), for
+  `dfjk_rational_stems_spec_z` (now $\mathbb{Q}$ in $(s,w)=(-1,-n)$, $n\ge3$ odd) and the new `dfjk_rational_stems_spec_z_zero`. The steps that are ours are named in the entries. Borel's papers were not read.
+- **Deligne–Goncharov** (arXiv math/0302267v2), (2.1.3), text layer; **Ravenel 2003**, Theorems 5.2.6 and 5.3.7, text layer; **Morava** (arXiv math/0306151v3, §4.2; arXiv 0908.3124v1, §1), text layer: only for the essay `two-halves-of-zeta`.
