@@ -7025,7 +7025,7 @@ references:
     notation: >-
       All groups there are 2-primary components.
     read: >-
-      Read in a scan, pp. 95–98 and 100–103 (§§6–7, the unitary groups).
+      Read in a scan: pp. 90–98 and 100–103 (§§5–7, symplectic and unitary groups), Tables II and III (pp. 106–107) and the corrigenda (p. 111).
   - id: Yokota2009
     type: preprint
     authors: [Ichiro Yokota]
@@ -26497,7 +26497,6 @@ tables:
       - {target: {n: 10}, source: {i: 22}, value: {latex: '\mathbb{Z}/256\oplus\mathbb{Z}/2', plain: 'Z/256 + Z/2'}}
       - {target: {n: 11}, source: {i: 20}, value: {latex: '0', plain: '0'}}
       - {target: {n: 11}, source: {i: 21}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
-      - {target: {n: 11}, source: {i: 22}, value: {latex: '0', plain: '0'}}
   - id: lundell_1992_su
     atlas: classical_su
     title: '$\pi_{2n+7}$ to $\pi_{2n+9}$ of $\operatorname{SU}(n)$ (Lundell 1992)'
@@ -48699,6 +48698,71 @@ errata:
     atlas_choice: The [table of real forms](/real-forms/) follows Yokota.
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: Read on the page image of the book and in the text layer and on the page image of the arXiv versions.}
     added: '2026-12-25'
+  - id: oguchi_1964_thm_7_10_degree_22
+    kind: misprint
+    title: 'Ôguchi 1964, Theorem (7.10)(3): $\pi_{22}(U_n)=0$ holds for $n\geqq12$, not $n\geqq11$'
+    statement: >-
+      Theorem (7.10)(3) prints $\pi_{22}(U_n)=0$ for $n\geqq11$. By Bott $\pi_{2n}(U(n))$ is cyclic of order $n!$, so $\pi_{22}(U_{11})$ has the 2-primary component $\mathbb{Z}/256$; the group vanishes from $n=12$ on.
+    correction:
+      ref: Oguchi1964
+      place: 'Theorem (7.10)(3) (p. 103)'
+      printed: '$\pi_{22}(U_n)=0$ $(n\geqq11)$'
+      correct: '$\pi_{22}(U_{11})=Z_{256}$, $\pi_{22}(U_n)=0$ $(n\geqq12)$'
+    sources:
+      - {ref: Oguchi1964, locator: 'Theorem (7.10)(3) (p. 103)', says: '$\pi_{22}(U_n)=0$ for $n\geqq11$'}
+      - {ref: Oguchi1964, locator: 'Proposition (7.11)(7) (p. 103)', says: 'a composite is $128$ times a generator of $\pi_{22}(U_{11})$'}
+      - {ref: Bott1958, locator: 'Theorem 5, (8.2)', says: '$\pi_{2n}(U(n))$ is cyclic of order $n!$'}
+    about:
+      - {atlas: classical_su, target: {n: 11}, source: {i: 22}}
+    resolution:
+      state: resolved
+      text: >-
+        Proposition (7.11)(7) on the same page uses a generator of $\pi_{22}(U_{11})$ with a multiple by $128$, which fits a cyclic group of order $256$ and not the group $0$.
+      by:
+        - {ref: Oguchi1964, locator: 'Proposition (7.11)(7) (p. 103)'}
+        - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 1 (p. 254)'}
+      basis: source
+    atlas_choice: >-
+      `su_2n` has $\pi_{22}(\operatorname{SU}(11))\cong\mathbb{Z}/11!$; the table `oguchi_1964_unitary` leaves the cell out.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read as rendered.
+    added: '2026-12-26'
+  - id: oguchi_1964_6_1_five_mod_eight
+    kind: error
+    title: 'Ôguchi 1964, (6.1): $\pi_{2n+7}(U_n)$ has order 4 at 2 for $n\equiv5\pmod8$, not 8'
+    statement: >-
+      Formula (6.1) gives the 2-primary component of $\pi_{2n+7}(U_n)$ as cyclic of order $t(n)=8$ for $n\equiv5\pmod8$. Lundell's table, after Matsunaga with corrections due to Mosher, has order $4$. Ôguchi's own Theorem (6.6) has $Z_4$ for $n=5$; his footnote there supposes (6.1) to hold for $n\geqq6$.
+    correction:
+      ref: Oguchi1964
+      place: '(6.1) (p. 94), $t(n)$'
+      printed: '8 for $n\equiv4,5$ mod $8$'
+      correct: '8 for $n\equiv4$ mod $8$; 4 for $n\equiv5$ mod $8$'
+    sources:
+      - {ref: Oguchi1964, locator: '(6.1) (p. 94)', says: '$t(n)=8$ for $n\equiv4,5$ mod $8$'}
+      - {ref: Oguchi1964, locator: 'Theorem (6.6) and its footnote (p. 96)', says: '$\pi_{17}(U_5)=Z_4$, against (6.1)'}
+      - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 8 (p. 254)', says: 'the formula gives 2-primary order 4 for $n\equiv5$ mod $8$'}
+    about:
+      - {atlas: classical_su, target: {n: 5}, source: {i: 17}}
+    resolution:
+      state: resolved
+      text: >-
+        The later table is confirmed by an order count (ours, unrefereed) for $n\equiv5\pmod8$: in $\operatorname{SU}(n)\to\operatorname{SU}(n+1)\to S^{2n+1}$ the group $\pi_{2n+7}(\operatorname{SU}(n+1))$ has no 2-torsion, so $\pi_{2n+7}(\operatorname{SU}(n))$ at $2$ is the quotient of $\pi_{2n+8}(S^{2n+1})$, of order $16$ at $2$, by the image of $\pi_{2n+8}(\operatorname{SU}(n+1))$. The orders of $\pi_{2n+8}$ of $\operatorname{SU}(n+1)$ and $\operatorname{SU}(n)$ differ by a factor $4$ at $2$, so this image has order at least $4$ and the quotient at most $4$.
+      by:
+        - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 6 to 9 (p. 254)'}
+      basis: other
+    atlas_choice: >-
+      `oguchi_1964_unitary` has $\mathbb{Z}/4$ for $n=5$, from Theorem (6.6). The other values $n\equiv5\pmod8$ lie outside the window of the atlas.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Both formulas read as rendered and compared by a program for $6\leq n<2000$: they differ exactly for $n\equiv5\pmod8$. The order count was done by the same program for these $n$ up to $129$.
+    added: '2026-12-26'
   - id: lundell_1992_su_k10_odd_part
     kind: error
     title: 'Lundell 1992, $\pi_{2n+9}(\operatorname{SU}(n))$: the parts at 3 and 7'
