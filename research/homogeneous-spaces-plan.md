@@ -1,0 +1,72 @@
+# Homogeneous spaces: a plan in four programmes
+
+From projective spaces, Stiefel varieties, OP² and affine Grassmannians to the homotopy of the linear groups, and from there to spheres. Asked for by Konrad on 2026-12-26. Everything here that has no source is a plan or a guess.
+
+## 1. What is free
+
+In degrees i ≥ 2 many homogeneous spaces have the homotopy of something the atlas already has; they add pages, not knowledge.
+
+- **Flag varieties**: π_i(G/B) = π_i(G) for i ≥ 2, since G → G/B is a torsor under a split torus up to A¹-homotopy.
+- **Smooth toric varieties**: the same argument with Cox's quotient (Asok–Doran, arXiv 0902.1564). The complement of a coordinate arrangement splits into spheres after one suspension: Σ(A¹,G_m)^K ≃ ⋁_{I∉K} |K_I| ∧ S^{|I|+2,|I|} (Hornslien, arXiv 2406.13540v2, Theorem B). Unstably we know no such statement.
+- **HPⁿ**: the fibre inclusion SL_2 → A^{2n+2}∖0 is null for n ≥ 1, so ΩHPⁿ ≃ SL_2 × Ω(A^{2n+2}∖0).
+
+What can teach us something is the geometry: cells, Schubert varieties, equations.
+
+## 2. What the literature has
+
+| Subject | Source | What it gives us |
+|---|---|---|
+| Cells of spherical varieties | Voelkel, arXiv 1805.04338v1, Theorem 35 | ΣX has an unstable cell structure if X has a completion with one closed orbit as boundary: quadrics, HPⁿ, **OP²** |
+| Stiefel varieties of SL | Gant, arXiv 2509.07263v4 | the map Σ^{1,1}P^{n−1}/P^{n−r−1} → V_r(Aⁿ), highly connected; a stable splitting of V_2 |
+| The same over C | Gant–Williams, arXiv 2510.10033v3, Theorem 1.5 | a range where complex points give the unstable groups of V_r(Aⁿ) |
+| Symplectic Stiefel varieties | arXiv 2510.13687v2, Corollary 16, Proposition 17 | the first two sheaves; the attaching map is left open there |
+| The motive of GL_n | Gant, arXiv 2406.14687v1 | Miller's splitting in DM; in SH(k) a conjecture |
+| Freudenthal for P¹ | Asok–Bachmann–Hopkins, arXiv 2306.04631v3, Theorem 6.3.3 | when the sheaves of A^d∖0 are stable |
+| The 2-stem | Röndigs–Spitzweck–Østvær, arXiv 2103.17116v1, Theorem 1.2 | the new input for programme 1 |
+| K-theory of SL_{2n}/Sp_{2n} and E_6/F_4 | arXiv 1601.02145v1 | K-theory only, no homotopy sheaves |
+| Affine Grassmannians | Bachmann, arXiv 1801.08471v3, Theorem 20 | Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field |
+| The same in any characteristic | Bachmann–Hopkins, arXiv 2611.02320v1, §2.5 | cells for SL_n; the cofibre of Gr_{SL_2} built from A^m∖0 |
+
+Read in full text: 1805.04338, 2103.17116, 2306.04631, 2510.13687 and 2611.02320, at the statements named. The papers of Gant, Gant–Williams, Hornslien and Bachmann (1801.08471) were read through a summary with quotations; before a proof cites them, they must be opened. Of 0902.1564 and 1601.02145 only title and abstract are used here.
+Searched for and **not found**: a motivic Weiss calculus (there are an equivariant one, arXiv 2410.12087, and a unitary one), a motivic version of Ravenel's X(n), any motivic work on the homotopy of OP². Not finding is not proof that there is none.
+
+## 3. Programme 1: Stiefel varieties and stunted projective spaces → SL_n, Sp_{2n}
+
+SL_∞/SL_n and Sp_∞/Sp_{2n} have one sphere as a cell in every, or every second, degree. The stems 0, 1 and 2 are known, so three sheaves from the bottom are within reach for all n at once. The stems 0 and 1 are used up in `motivic-groups-proofs.md` §4 and §7.
+
+- **Done**: π_{2m+2}(Sp_{2m}) for m ≥ 2 in weights ≥ 2m+4, and π_{n+1}(SL_n) for n ≥ 4 in weights ≥ n+5 except n ≡ 0 mod 4 in weight n+5: [`motivic-groups-metastable.md`](motivic-groups-metastable.md).
+- **Next**: a second reading; the weights below, first Sp_{2m} in weight 2m+3; then SL_n in weights n+4 to n+1; then Spin_n, whose cells are the quadrics.
+- **Ends** where the 3-stem is needed, and for small n where the spheres are not stable.
+
+## 4. Programme 2: the rank-one spaces and the exceptional ladder
+
+| Quotient | Cells (3 inverted where marked) | Use |
+|---|---|---|
+| Spin_7/G_2, Spin_9/Spin_7 | S^{7,4}; S^{15,8} | in the atlas already |
+| F_4/Spin_9 = OP² | S^{8,4}, S^{16,8} | π_4 and π_5 of F_4 |
+| F_4/G_2 (3 inverted) | S^{15,8}, S^{23,12} | π_i(G_2) = π_i(F_4) for i ≤ 5 |
+| E_6/F_4 = {N = 1} ⊂ A^27 | S^{9,5}, S^{17,9}, S^{26,14} | π_i(F_4) = π_i(E_6) for i ≤ 2, and a boundary K^MW_5 → π_3(F_4) |
+| SL_{2n}/Sp_{2n}, SL_n/SO_n | S^{4j−3,2j−1}; mixed | unstable Bott periodicity |
+
+The cells of F_4/G_2 and E_6/F_4 are carried over from the compact groups and need a proof. First steps: the unsuspended cells of OP² (a conjecture in 1805.04338), then whether ΩOP² ≃ S^{7,4} × ΩS^{23,12}. An atlas "homogeneous spaces" with Pⁿ, HPⁿ, OP², Stiefel varieties and E_6/F_4 would hold the results; that is Konrad's decision.
+
+## 5. Programme 3: the affine Grassmannian
+
+π_i(Gr_G) = π_i(G)_{−1}, and Gr_G is filtered by projective Schubert varieties with cells S^{2i,i} only.
+
+- For SL_2 this is a filtration of Ω^{1,1}S^{3,2} with one cell S^{2i,i} for each i. Question: does its spectral sequence give π_3 and π_4 of S^{3,2} in weights 1 to 3, where we have nothing?
+- The map Gr_{SL_n} → BGL and its Thom spectrum, see programme 4.
+- A guess: in our rule at odd primes a degree d is linked to d+p−1. In geometric Satake the cohomology of Gr_G is described by the centralizer of a principal nilpotent, and the link may be the (p−1)-st power of that nilpotent.
+
+## 6. Programme 4: back to spheres
+
+- **Unstable**: A^n∖0 = SL_n/SL_{n−1}. Every new sheaf of SL_n bounds one of A^n∖0, and the other way round; the map rules of the atlas can test this for all cells at once.
+- **Stable**: Thom spectra X(n) of Gr_{SL_n} → BGL would interpolate between the sphere, X(1), and algebraic cobordism. Classically this tower proves the nilpotence theorem. First question: is X(2) → MGL an isomorphism in a range, and what is π_{*,*}X(2) over C?
+
+## 7. Spherical varieties
+
+The common frame: G/H with an open Borel orbit has finitely many Borel orbits, so its homotopy is governed by combinatorial data. In rank one these are, up to small exceptions, quadrics, Pⁿ, HPⁿ and OP². Each G/H degenerates to a horospherical variety, whose homotopy is close to that of a Levi quotient. That the degeneration says something about homotopy groups is a guess with no evidence.
+
+## 8. Order
+
+1. Programme 1, as above. 2. OP² and E_6/F_4, because they test the values of F_4 and E_6 we have. 3. Gr_{SL_2} as an experiment over C, where the answer is known in many weights. 4. X(n), if 3 works.
