@@ -1,6 +1,6 @@
 # Changelog before v0.4.0
 
-2026-12-04 to 2026-12-11, newest first; what came later is in [`CHANGELOG.md`](../CHANGELOG.md).
+2026-12-04 to 2026-12-11, newest first; what came later is in [`CHANGELOG-v0.4.0-to-v0.9.0.md`](CHANGELOG-v0.4.0-to-v0.9.0.md) and [`CHANGELOG.md`](../CHANGELOG.md).
 
 ## 2026-12-11 — Lean: the motivic stabilization `stab_motivic` is a real map
 

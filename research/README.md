@@ -14,6 +14,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`stem-bounds.md`](stem-bounds.md) | upper bounds for the 2-primary stable stems 91 to 177 |
 | [`stems-beyond-90.md`](stems-beyond-90.md) | the plan of the computation beyond stem 90, and which factor of 2 is open in which stem |
 | [`stems-procedure.md`](stems-procedure.md) | from Ext to the stems: which arguments are rules that a program can apply |
+| [`stems-push.md`](stems-push.md) | a push for new stems (2026-12-26): 85, 93, 94, 109, 110 concluded here, 86 reduced to one extension; the full LWX data and how to read them |
 | [`tau-multiples.md`](tau-multiples.md) | differentials on τ-multiples; §9 has the proofs of the step to the sphere |
 | [`tau-extensions.md`](tau-extensions.md) | hidden extensions across τ; the ledger of arguments with proof trees |
 | [`hidden-extensions.md`](hidden-extensions.md) | hidden extensions that the cofibre of τ forces |
@@ -36,12 +37,13 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 |---|---|
 | [`ext-and-spectra-plan.md`](ext-and-spectra-plan.md) | Ext, named elements and other spectra: decisions, reasons, what is open |
 | [`spectra-reading.md`](spectra-reading.md) | what was read for the atlases of spectra, with locators |
-| [`several-spectra-plan.md`](several-spectra-plan.md) | a general engine for several spectra, for later |
+| [`several-spectra-plan.md`](several-spectra-plan.md) | the general engine for several spectra: stages 0 to 3 built and the reference, the cofibre of σ measured (§12) |
 | [`motivic-groups.md`](motivic-groups.md) | the split groups as motivic spaces: why these, why no value over $\operatorname{Spec}\mathbb{Z}$; open values |
 | [`leads-pipeline.md`](leads-pipeline.md) | from new preprints to pull requests; the first stage runs on the server |
 | [`history-lens.md`](history-lens.md) | the history essay: its point of view and what it leaves out |
 | [`morava-ideas.md`](morava-ideas.md) | ideas for the atlas from the works of Jack Morava; 1 to 4 are built, 5 to 8 undecided |
 | [`morava-bibliography.md`](morava-bibliography.md) | the works of Jack Morava, with what was obtained and read |
+| [`site-wishes.md`](site-wishes.md) | wishes for the site that nobody misses, to strike or take up |
 | [`visualization-ideas.md`](visualization-ideas.md) | interactive pictures, undecided |
 | [`llm-benchmark.md`](llm-benchmark.md) | the atlas as a benchmark for language models, a proposal |
 | [`fast-ci.md`](fast-ci.md) | how the CI is cut into jobs and why; what was refused |

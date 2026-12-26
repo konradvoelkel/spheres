@@ -52,13 +52,13 @@ The site shows three of these counts (papers considered, sorted, read: most in p
 ### The PDF library
 
 A second local folder, outside every checkout, holds one PDF (or DjVu) per work that `data/atlas.yaml` cites, named
-`Author Year - Title [ReferenceKey].pdf`. `scripts/pdf_library.py` keeps it: it copies what is new, writes the index
+`Author Year - Title [ReferenceKey].pdf`. `scripts/literature/pdf_library.py` keeps it: it copies what is new, writes the index
 (checksum, origin, version read, the items that cite it, what has no file), and lists the papers on this machine that the
 atlas does not cite, ranked by hand in the folder's `judgements.yaml`. Run it after new references; without `--write` it
 only says what would change:
 
 ```bash
-uv run python -I scripts/pdf_library.py "$SPHERES_LIBRARY" --write
+uv run python -I scripts/literature/pdf_library.py "$SPHERES_LIBRARY" --write
 ```
 
 A reference with an arXiv number finds its file by itself. Every other one needs a line in the folder's `choices.yaml`

@@ -17,7 +17,7 @@ whose locator is still to be looked up; **ours** = an argument of this plan, che
 | Adams differentials of $C\tau$, as ranks | stem ≤ 180 | `algnov` |
 | The same between named classes, with products by the $h_i$ | stem ≤ 120, filtration ≤ 40 | `algnov`, not published |
 | The join: an isomorphism between the two programs' $E_2$ of $C\tau$, by a chain map of resolutions | stem + filtration ≤ 160, 18,224 degrees; carried on along the $h_i$, every class through stem 112 is settled, 251 are open in the stems 113 to 120 | `algnov chain-map`, not published |
-| Upper bounds for the 2-primary stems | 91 to 177 | `scripts/ext_bounds.py` |
+| Upper bounds for the 2-primary stems | 91 to 177 | `scripts/tables/ext_bounds.py` |
 
 The 13 published names that did not fit the join are explained. Three rows of the published tables remain, and are on `/dissent/`.
 
@@ -74,8 +74,8 @@ Done on 2026-12-22:
 - **A.** Stage 1 writes its tables: `cmot_tables` in the fork. Classes, maps and products by the $h_i$ to stem + filtration 232, since 2026-12-23 to 240 and since 2026-12-26 to 269; products by the other classes to 232.
 - **B.** Stage 2 writes the differentials of $C\tau$ in the basis of stage 1, through stem 112, and proves for which classes all differentials
   vanish: every one through stem 95, all but one through stem 103.
-- **C.** Stage 3, the transport: `scripts/cofibre_transport.py`, the blind test `scripts/cofibre_blind_test.py`, and the published differentials as a
-  separate layer, `scripts/cofibre_published.py`.
+- **C.** Stage 3, the transport: `scripts/stems/cofibre_transport.py`, the blind test `scripts/stems/cofibre_blind_test.py`, and the published differentials as a
+  separate layer, `scripts/stems/cofibre_published.py`.
 
 **The blind test.** The published differentials of the sphere (Isaksen, Wang, Xu, through stem 90) are no input of C. Of their 461 differentials whose
 source can be named, C forces 386 sources to support one; all 275 targets that can be compared agree. Of their 565 named survivors C forces 253. There
@@ -90,11 +90,11 @@ the rules E and K 1,071 (`research/hidden-extensions.md` §4): 12 in the stems t
 **Stem 91 is settled**, not by our programs but by published tables: `classical_stable_pi_91_lwx`, from the data set of Lin, Wang and Xu and Lemma 5.65 of Isaksen, Wang
 and Xu.
 
-**The stems 92, 97 and the 2-primary parts of 109 and 110** are settled in the same way, the order in 93 and, since 2026-12-26, in 94; for the others up to 173 there is a range (`data/ext/stem-ranges-lwx-2.json`).
+**The stems 92, 97 and the 2-primary parts of 109 and 110** are settled in the same way, and, since 2026-12-26, 93 and 94 (`stems-push.md`); for the others up to 173 there is a range (`data/ext/stem-ranges-lwx-2.json`).
 
 **One open factor 2.** Stem 109 had one and is settled (2026-12-23): $d_5(D_{11})$ is not zero, because it is not zero on the cofibre of τ, in the table of Isaksen, Wang and Xu and
 in ours; so `classical_stable_pi_109_two_primary_lwx`, and at most $2^4$ in stem 108. **Stem 94** had one too and is settled (2026-12-26):
-$h_2g_3$ ($d_{11}$) and $h_1x_{94,8}$ ($d_7$) do not hit $\Delta^3h_2c_1$, so the order is $2^7$. The argument is a comparison with motivic homotopy, ours and unrefereed (`stem-bounds.md` §6); no group is claimed. In the other five the ledger decides nothing. The data set (its version of 2025-02-15 is the latest) leaves
+$h_2g_3$ ($d_{11}$) and $h_1x_{94,8}$ ($d_7$) do not hit $\Delta^3h_2c_1$, so the order is $2^7$. The argument is a comparison with motivic homotopy, ours and unrefereed (`stem-bounds.md` §6); the group is concluded in `stems-push.md` §6. In the other five the ledger decides nothing. The data set (its version of 2025-02-15 is the latest) leaves
 these questions; names from it. "Or permanent": no other differential is left.
 
 | Stem | Open | What we know |
@@ -110,7 +110,7 @@ the source bidegree go to 0 in $\mathrm{Ext}_{A(2)}$, so the value of the differ
 sources go to 0, and so do the targets that are left, so tmf says nothing more. No paper we have read decides one of the five.
 
 **The stems 94 to 127** (2026-12-26). The range for the exponent of 2 in the order, and the differentials that keep it open. Classes are written with their (stem, filtration) and with the pages on which they could hit a class that is left in the data set; each of them may also be permanent, except where it says something else.
-Two targets of the same filtration are not told apart. In 94 the order is known and the group is not.
+Two targets of the same filtration are not told apart. In 94 the group is known too (`stems-push.md` §6).
 
 | Stem | Exponent | Undetermined classes of the next stem, and what they could do here | Undetermined classes of this stem |
 |---|---|---|---|

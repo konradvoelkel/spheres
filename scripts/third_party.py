@@ -39,9 +39,9 @@ The only third-party files the site serves:
 
 ## Data kept for tests (not served)
 
-`data/ext/names-c-2.json` has names from the same charts by Isaksen, Wang and Xu (CC BY 4.0), matched by `scripts/ext_names.py`; it is served,
+`data/ext/names-c-2.json` has names from the same charts by Isaksen, Wang and Xu (CC BY 4.0), matched by `scripts/tables/ext_names.py`; it is served,
 and names them. `tests/test_ext_reference.py` compares the atlas's own Ext tables with these published computations. The files in
-`data/ext/` are cut to t ≤ 60 by `scripts/ext_reference.py`, which also says which columns are kept; each file names its
+`data/ext/` are cut to t ≤ 60 by `scripts/tables/ext_reference.py`, which also says which columns are kept; each file names its
 authors, DOI and licence.
 
 | File | Source | Licence |

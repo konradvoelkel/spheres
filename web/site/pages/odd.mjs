@@ -164,7 +164,7 @@ for (const t of ODD) {
       `<h2 id="sources">Where the table comes from</h2><p>Computed for the atlas by <a href="/tools/#odd-primes">its program <code>oddnov</code></a>, with integers modulo ${p}${supNum(t.program_run.digits)}` +
       `${t.program_run.seconds ? `, in ${Math.round(t.program_run.seconds)} seconds on ${t.program_run.threads} threads with ${Math.max(1, Math.round(t.program_run.gigabytes))} GB of memory` : ""}. ` +
       '<a href="/ext/odd/#checks">The checks</a> are on the overview. No person has reviewed the program, and nothing here is proved in Lean.</p>' +
-      `<p>Download: <a href="/data/ext/adams-novikov-${p}.json" download>adams-novikov-${p}.json</a>, with every class and all products; ${file("scripts/odd_prime_tables.py", "the script")} that writes it explains the columns.</p>`,
+      `<p>Download: <a href="/data/ext/adams-novikov-${p}.json" download>adams-novikov-${p}.json</a>, with every class and all products; ${file("scripts/tables/odd_prime_tables.py", "the script")} that writes it explains the columns.</p>`,
   });
 }
 

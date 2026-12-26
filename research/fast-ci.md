@@ -16,7 +16,7 @@ A push without Lean changes takes about 2½ minutes on GitHub (measured 2026-12-
 
 - **Lean is skipped when its inputs did not change.** `scripts/lean_key.py` makes a key from everything the job reads. A green run on `main` leaves a mark under its key; a later run with the same key stops. The skip is inside the job, so the check `lean` always reports. Only runs on `main`
   write marks, so a pull request cannot.
-- **An input missing from the key is an error nobody sees at first.** So the nightly run builds everything without marks and without our own cached build. It also reads the TauCeti cache, which GitHub deletes after seven days without a reader.
+- **An input missing from the key is an error nobody sees at first.** So the nightly run builds everything without marks and without our own cached build (15 to 20 minutes, 2026-12-24 to 26). It also reads the TauCeti cache, which GitHub deletes after seven days without a reader.
 - **The slowest two tests** use a small atlas, and the real one at night (`WHOLE_ATLAS=1`).
 - **The data load with libyaml** (`scripts/atlas/loader.py`): 0.5 s instead of 7.
 
@@ -43,6 +43,5 @@ Konrad, 2026-12-23: stop here.
 
 ## 4. Open
 
-- Look at the first nightly run and its time.
 - **A light hook** (ruff, mypy, stubs, Node tests, under 10 s) with `site/deploy.sh` refusing a commit whose run is not green. The price: `main` can be red for some minutes. Konrad decides after a week of fast, green CI.
 - If pushes with Lean stay above 5 minutes: fetch the toolchain, TauCeti and mathlib side by side with steps of our own in place of `lean-action`.

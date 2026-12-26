@@ -1,4 +1,4 @@
-"""The Ext tables over the classical and the C-motivic Steenrod algebra (`scripts/ext_motivic.py`, `data/ext/`)."""
+"""The Ext tables over the classical and the C-motivic Steenrod algebra (`scripts/tables/ext_motivic.py`, `data/ext/`)."""
 
 from __future__ import annotations
 

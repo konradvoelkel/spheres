@@ -1,6 +1,6 @@
 {
  "kind": "E_infinity of the classical Adams spectral sequence of the sphere at the prime 2, stems 1 to 29",
- "script": "scripts/low_stems.py",
+ "script": "scripts/tables/low_stems.py",
  "inputs": ["motivic-c-large.csv.gz", "mod-tau-2.json", "names-c-2.json"],
  "note": "computed by the atlas from its own tables; the names of the classes are those of Isaksen, Wang and Xu",
  "last_stem": 29,

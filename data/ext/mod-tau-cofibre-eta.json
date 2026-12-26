@@ -7,7 +7,7 @@
   1
  ],
  "named_by": "mod-tau-2.json",
- "script": "scripts/mod_tau_tables.py",
+ "script": "scripts/tables/mod_tau_tables.py",
  "program": "https://github.com/konradvoelkel/algnov",
  "program_run": [
   "algnov, scripts/cofibre_tables.py, commit 5d42756",

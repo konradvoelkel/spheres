@@ -20,7 +20,7 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["scripts", "."]
+pythonpath = ["scripts", "scripts/stems", "scripts/tables", "."]
 
 # Code quality as in the EiPy notes, "Code-Qualität" (ruff, mypy). Line length 80 as there.
 [tool.ruff]
@@ -44,7 +44,7 @@ mccabe.max-complexity = 16  # a flat match over the constructors of a term; all 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["B011"]    # assert False is fine in tests
 # a research program, run only when the bounds are computed anew; its long functions follow the steps of the argument
-"scripts/ext_bounds.py" = ["C901", "PLR0915"]
+"scripts/tables/ext_bounds.py" = ["C901", "PLR0915"]
 
 [tool.ruff.format]
 quote-style = "double"
@@ -53,7 +53,7 @@ quote-style = "double"
 python_version = "3.13"
 strict = true
 files = ["scripts", "service", "tests"]
-mypy_path = "scripts:tests"
+mypy_path = "scripts:scripts/stems:scripts/tables:tests"
 explicit_package_bases = true
 ignore_missing_imports = true
 warn_redundant_casts = true
