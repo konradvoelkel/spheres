@@ -4223,6 +4223,23 @@ references:
       Notation: $n$ for $\mathbb{Z}/n$, $\infty$ for $\mathbb{Z}$, $(2)^k$ for $(\mathbb{Z}/2)^k$.
     read: >-
       Read in the journal version.
+  - id: Lundell1992
+    type: incollection
+    authors: [Albert T. Lundell]
+    title: Concise tables of James numbers and some homotopy of classical Lie groups and associated homogeneous spaces
+    year: 1992
+    venue: 'Algebraic Topology, Homotopy and Group Cohomology (Barcelona, 1990), Lecture Notes in Mathematics, vol. 1509, Springer'
+    pages: 250–272
+    doi: 10.1007/bfb0087515
+    contains: >-
+      Tables collected from the literature, with references and corrections, without proofs: the stable groups (p. 251), the complex and quaternionic James numbers (pp. 252–253),
+      $\pi_{2n-1+k}(\operatorname{SU}(n))$ for $k\leq10$ (pp. 254–255), $\pi_{4n+1+k}(\operatorname{Sp}(n))$ for $k\leq15$ (pp. 256–257) and $\pi_{n-2+k}(\operatorname{SO}(n))$ for $k\leq14$ (pp. 258–261), as
+      formulas in $n$; then homogeneous spaces.
+    notation: >-
+      An integer $m$ stands for $\mathbb{Z}/m$, $\infty$ for $\mathbb{Z}$, $(a,b)$ for the greatest common divisor, $m^r$ for $r$ copies.
+    read: >-
+      Read: pp. 250–261. The formulas for $\operatorname{SU}(n)$ with $k\leq7$ and $\operatorname{Sp}(n)$ with $k\leq7$ agree with the families of the atlas for all $n\leq100$, and the tables for $\operatorname{SO}(n)$ with
+      the groups of the atlas in degrees up to 29.
   - id: MimuraHandbook1995
     type: incollection
     authors: [Mamoru Mimura]
@@ -7022,7 +7039,7 @@ references:
     notation: >-
       All groups there are 2-primary components.
     read: >-
-      Read in a scan, pp. 95–98 and 100–103 (§§6–7, the unitary groups).
+      Read in a scan: pp. 90–98 and 100–103 (§§5–7, symplectic and unitary groups), Tables II and III (pp. 106–107) and the corrigenda (p. 111).
   - id: Yokota2009
     type: preprint
     authors: [Ichiro Yokota]
@@ -8704,6 +8721,7 @@ rules:
     techniques: []
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+      - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 6 (p. 254)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -8723,6 +8741,7 @@ rules:
     techniques: []
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 4 (p. 256)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -17471,6 +17490,7 @@ families:
     techniques: []
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+      - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 5 (p. 254)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -17496,6 +17516,7 @@ families:
     techniques: []
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+      - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 5 (p. 254)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -17521,6 +17542,7 @@ families:
     techniques: []
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+      - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 6 (p. 254)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -17546,6 +17568,7 @@ families:
     techniques: []
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+      - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 6 (p. 254)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -17571,6 +17594,7 @@ families:
     techniques: []
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+      - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 7 (p. 254)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -17596,6 +17620,7 @@ families:
     techniques: []
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+      - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 7 (p. 254)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -17621,6 +17646,7 @@ families:
     techniques: []
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+      - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 7 (p. 254)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -17646,6 +17672,7 @@ families:
     techniques: []
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Matsunaga (1961, 1962, 1963) for these groups'}
+      - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 7 (p. 254)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -17671,6 +17698,7 @@ families:
     techniques: []
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 2 (p. 256)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -17696,6 +17724,7 @@ families:
     techniques: []
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 3 (p. 256)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -17721,6 +17750,7 @@ families:
     techniques: []
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 3 (p. 256)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -17746,6 +17776,7 @@ families:
     techniques: []
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 4 (p. 256)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -17771,6 +17802,7 @@ families:
     techniques: []
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 4 (p. 256)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -17796,6 +17828,7 @@ families:
     techniques: []
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 5 (p. 256)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -17821,6 +17854,7 @@ families:
     techniques: []
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 5 (p. 256)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -17846,6 +17880,7 @@ families:
     techniques: []
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 6 (p. 256)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -17871,6 +17906,7 @@ families:
     techniques: []
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
+      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 7 (p. 256)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -26539,7 +26575,205 @@ tables:
       - {target: {n: 10}, source: {i: 22}, value: {latex: '\mathbb{Z}/256\oplus\mathbb{Z}/2', plain: 'Z/256 + Z/2'}}
       - {target: {n: 11}, source: {i: 20}, value: {latex: '0', plain: '0'}}
       - {target: {n: 11}, source: {i: 21}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
-      - {target: {n: 11}, source: {i: 22}, value: {latex: '0', plain: '0'}}
+  - id: lundell_1992_su
+    atlas: classical_su
+    title: '$\pi_{2n+7}$ to $\pi_{2n+9}$ of $\operatorname{SU}(n)$ (Lundell 1992)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{2n+7}$, $\pi_{2n+8}$ and $\pi_{2n+9}$ of $\operatorname{SU}(n)$ for $5\leq n\leq12$, without $\pi_{2n+9}$ for $n\equiv2\pmod3$. Lundell collects the groups as formulas in $n$, for all $n$, from work of Matsunaga, Mosher and Ôshima; the cells are these formulas evaluated. $\pi_{2n+8}$ has a summand of order $(n+4)!/W\{n+5,5\}$, where $W$ is a complex James number.
+    techniques: []
+    citations:
+      - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 8, 9, 10 (pp. 254–255)', note: 'the formulas, for n > 3 (k = 8) and n > 4 (k = 9, 10)'}
+      - {ref: Lundell1992, locator: 'Complex James Numbers W{n,k}, k = 5 (p. 252)'}
+      - {ref: Oguchi1964, locator: '(6.1) (p. 94) and Theorems (6.6), (6.11), (7.2) (pp. 95–100)', role: confirmation, note: 'the 2-primary components: of π_{2n+7} for 6 ≤ n ≤ 12, and of the other groups to degree 22'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read as rendered. Evaluated by a program and compared: with every 2-primary group of Ôguchi in these degrees, with the odd parts of $\pi_i(\operatorname{Sp}(m))$, a summand by Harris, and with the orders in the exact sequences of $\operatorname{SU}(n)\to\operatorname{SU}(n+1)\to S^{2n+1}$ at $2$, $3$, $5$ and $7$. For $k=10$ and odd $n$ one factor of the formula is $1/8$; it is read as the trivial group, which gives Ôguchi’s group for $n=5$. The odd part of the line $k=10$ is wrong for some $n$ (erratum `lundell_1992_su_k10_odd_part`); those $n$ are left out here. The proofs were not read.
+    added: '2026-12-26'
+    cells:
+      - {target: {n: 5}, source: {i: 17}, value: {latex: '\mathbb{Z}/20', plain: 'Z/20'}}
+      - {target: {n: 5}, source: {i: 18}, value: {latex: '\mathbb{Z}/2520', plain: 'Z/2520'}}
+      - {target: {n: 6}, source: {i: 19}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/12 + Z/2'}}
+      - {target: {n: 6}, source: {i: 20}, value: {latex: '\mathbb{Z}/15120\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/15120 + (Z/2)^2'}}
+      - {target: {n: 6}, source: {i: 21}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/12 + Z/2'}}
+      - {target: {n: 7}, source: {i: 21}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {n: 7}, source: {i: 22}, value: {latex: '\mathbb{Z}/166320\oplus\mathbb{Z}/2', plain: 'Z/166320 + Z/2'}}
+      - {target: {n: 7}, source: {i: 23}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 8}, source: {i: 23}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}}
+      - {target: {n: 8}, source: {i: 24}, value: {latex: '\mathbb{Z}/1330560\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/1330560 + (Z/2)^3'}}
+      - {target: {n: 9}, source: {i: 25}, value: {latex: '\mathbb{Z}/48', plain: 'Z/48'}}
+      - {target: {n: 9}, source: {i: 26}, value: {latex: '\mathbb{Z}/103783680', plain: 'Z/103783680'}}
+      - {target: {n: 9}, source: {i: 27}, value: {latex: '\mathbb{Z}/120', plain: 'Z/120'}}
+      - {target: {n: 10}, source: {i: 27}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/2', plain: 'Z/240 + Z/2'}}
+      - {target: {n: 10}, source: {i: 28}, value: {latex: '\mathbb{Z}/7264857600\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/7264857600 + (Z/2)^2'}}
+      - {target: {n: 10}, source: {i: 29}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/2', plain: '(Z/4)^2 + Z/2'}}
+      - {target: {n: 11}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {n: 11}, source: {i: 30}, value: {latex: '\mathbb{Z}/7264857600\oplus\mathbb{Z}/4', plain: 'Z/7264857600 + Z/4'}}
+      - {target: {n: 12}, source: {i: 31}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {n: 12}, source: {i: 32}, value: {latex: '\mathbb{Z}/87178291200\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/87178291200 + (Z/2)^3'}}
+      - {target: {n: 12}, source: {i: 33}, value: {latex: '\mathbb{Z}/72\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/72 + (Z/2)^2'}}
+  - id: su_2n_plus_9_from_next
+    atlas: classical_su
+    title: '$\pi_{2n+9}(\operatorname{SU}(n))$ for $n=5,8,11$, from its primary parts'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\pi_{19}(\operatorname{SU}(5))\cong\mathbb{Z}/6$, $\pi_{25}(\operatorname{SU}(8))\cong\mathbb{Z}/48\oplus(\mathbb{Z}/2)^3$ and $\pi_{31}(\operatorname{SU}(11))\cong\mathbb{Z}/24$. The 2-primary components are Lundell’s. His odd part fails here (erratum `lundell_1992_su_k10_odd_part`); ours comes from his own line for $\operatorname{SU}(n+1)$.
+    sketch: >-
+      In $\operatorname{SU}(n)\to\operatorname{SU}(n+1)\to S^{2n+1}$ the groups $\pi_{2n+10}(S^{2n+1})$ and $\pi_{2n+9}(S^{2n+1})$ lie in the stable stems $9$ and $8$ and are 2-primary. So $\pi_{2n+9}(\operatorname{SU}(n))$ and $\pi_{2n+9}(\operatorname{SU}(n+1))$ have the same odd part. The second is Lundell’s line $k=8$ for $n+1$: the 3-part is $\gcd(n+1,3)\gcd(n+6,9)$, the 5-part $\gcd(n+1,5)$, and there is no 7-part. For $n=5,8,11$ this is $\mathbb{Z}/3$.
+    techniques: []
+    citations:
+      - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 8 and 10 (pp. 254–255)', note: 'the 2-primary components for n, and the odd ones for n + 1'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)', note: 'the homotopy sequences of the bundles over spheres'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Lundell’s table read as rendered; the step to $\operatorname{SU}(n)$ is ours and unrefereed. For $n=5$ the exact sequences of the bundle over $S^9$ also give a group of order $3$ at $3$, and for $n=8$ the summand $\pi_{25}(\operatorname{Sp}(4))$ has $3$-torsion (`yang_2026_so_25`, by Harris).
+    added: '2026-12-26'
+    cells:
+      - {target: {n: 5}, source: {i: 19}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {n: 8}, source: {i: 25}, value: {latex: '\mathbb{Z}/48\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/48 + (Z/2)^3'}}
+      - {target: {n: 11}, source: {i: 31}, value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}}
+  - id: lundell_1992_sp
+    atlas: classical_sp
+    title: '$\operatorname{Sp}(3)$ to $\operatorname{Sp}(6)$, degrees 21 to 36 (Lundell 1992)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{4n+r}(\operatorname{Sp}(n))$ for $3\leq n\leq6$ and $r=9,10,11,12,14$, up to degree 36. Lundell collects the groups as formulas in $n$, for all $n$, from work of Ôshima, Morisugi and Imanishi; the cells are these formulas evaluated. $\pi_{4n+10}$ and $\pi_{4n+14}$ have a large cyclic summand, whose order is a factorial divided by a quaternionic James number $X\{n+3,3\}$ or $X\{n+4,4\}$, times $1$ or $2$.
+    techniques: []
+    citations:
+      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 8 to 11 and 13 (pp. 256–257)', note: 'the formulas'}
+      - {ref: Lundell1992, locator: 'Quaternionic James Numbers X{n,k}, k = 3, 4 (p. 253)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read as rendered. Evaluated by a program and compared: with the odd parts of $\pi_i(\operatorname{SO}(2n+1))$, equal by Harris, for all nine of these cells where the atlas has that group, and with the orders in the exact sequences of $\operatorname{Sp}(n)\to\operatorname{Sp}(n+1)\to S^{4n+3}$ at $2$, $3$, $5$ and $7$. For $k=8$ and even $n$ one factor of the formula is $1/2$; it is read as the trivial group, which gives the known $\pi_{17}(\operatorname{Sp}(2))$. The proofs were not read.
+    added: '2026-12-26'
+    cells:
+      - {target: {n: 3}, source: {i: 21}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/12 + Z/2'}}
+      - {target: {n: 3}, source: {i: 22}, value: {latex: '\mathbb{Z}/332640\oplus\mathbb{Z}/2', plain: 'Z/332640 + Z/2'}}
+      - {target: {n: 3}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 3}, source: {i: 24}, value: {latex: '\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/6 + Z/2'}}
+      - {target: {n: 3}, source: {i: 26}, value: {latex: '\mathbb{Z}/5765760\oplus\mathbb{Z}/2', plain: 'Z/5765760 + Z/2'}}
+      - {target: {n: 4}, source: {i: 25}, value: {latex: '\mathbb{Z}/48', plain: 'Z/48'}}
+      - {target: {n: 4}, source: {i: 26}, value: {latex: '\mathbb{Z}/51891840\oplus\mathbb{Z}/2', plain: 'Z/51891840 + Z/2'}}
+      - {target: {n: 4}, source: {i: 27}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 4}, source: {i: 28}, value: {latex: '\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/6 + Z/2'}}
+      - {target: {n: 4}, source: {i: 30}, value: {latex: '\mathbb{Z}/518918400\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/518918400 + (Z/2)^2'}}
+      - {target: {n: 5}, source: {i: 29}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/2', plain: '(Z/4)^2 + Z/2'}}
+      - {target: {n: 5}, source: {i: 30}, value: {latex: '\mathbb{Z}/14529715200\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/14529715200 + (Z/2)^2'}}
+      - {target: {n: 5}, source: {i: 31}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 5}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 5}, source: {i: 34}, value: {latex: '\mathbb{Z}/8821612800\oplus\mathbb{Z}/2', plain: 'Z/8821612800 + Z/2'}}
+      - {target: {n: 6}, source: {i: 33}, value: {latex: '\mathbb{Z}/72', plain: 'Z/72'}}
+      - {target: {n: 6}, source: {i: 34}, value: {latex: '\mathbb{Z}/4446092851200\oplus\mathbb{Z}/2', plain: 'Z/4446092851200 + Z/2'}}
+      - {target: {n: 6}, source: {i: 35}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 6}, source: {i: 36}, value: {latex: '\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/6 + Z/2'}}
+  - id: sp_4n_plus_13_integral
+    atlas: classical_sp
+    title: 'Five groups of $\operatorname{Sp}(3)$, $\operatorname{Sp}(4)$, $\operatorname{Sp}(5)$, from their parts'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\pi_{25}$, $\pi_{27}$ and $\pi_{28}$ of $\operatorname{Sp}(3)$, $\pi_{29}(\operatorname{Sp}(4))$ and $\pi_{33}(\operatorname{Sp}(5))$. The components at $2$, and in the degrees $4n+13$ those at $3$, are Lundell’s. For $\operatorname{Sp}(3)$ the odd part is that of $\operatorname{SO}(7)$; for the other two groups we show that there is no torsion at the primes from $5$ on.
+    sketch: >-
+      Take $\operatorname{Sp}(n)\to\operatorname{Sp}(n+1)\to S^{4n+3}$ in degree $4n+13$, $n=4,5$, at $p\geq5$. The group $\pi_{4n+14}(S^{4n+3})$ is $\mathbb{Z}/7$ at $7$ and $0$ at the other such primes. By Lundell’s line $k=13$ for $n$ and $k=9$ for $n+1$, the group $\pi_{4n+14}(\operatorname{Sp}(n+1))$ has at $7$ order $49$ and $\pi_{4n+14}(\operatorname{Sp}(n))$ order $7$. So $\pi_{4n+14}(\operatorname{Sp}(n+1))\to\pi_{4n+14}(S^{4n+3})$ is onto at $7$, and at every $p\geq5$ the map $\pi_{4n+13}(\operatorname{Sp}(n))\to\pi_{4n+13}(\operatorname{Sp}(n+1))$ is one-to-one. The target has no such torsion by the line $k=8$ for $n+1$.
+    techniques: []
+    citations:
+      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 8 and 12 to 15 (pp. 256–257)', note: 'the 2-primary components, and the 3-primary ones for k = 12; the footnote puts the 3-components for k = 14, 15 outside the range computed'}
+      - {ref: Harris1961, locator: '(3) (p. 407)', note: 'up to 2-primary groups, π_i(Sp(n)) ≅ π_i(SO(2n+1))'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Proposition 10.8.1 and its proof (v4, p. 132)', note: 'π_25(Sp(3)) = Z/21 at odd primes'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)', note: 'the homotopy sequences of the bundles over spheres'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Lundell’s table read as rendered; putting the parts together is ours and unrefereed. His line $k=12$ prints no component at $5$ or $7$ for $n>1$ (erratum `lundell_1992_sp_k12_primes_5_7`). $\pi_{27}$ and $\pi_{28}$ of $\operatorname{SO}(7)$ have no odd torsion by `so_degrees_26_to_29_integral`, itself our argument.
+    added: '2026-12-26'
+    cells:
+      - {target: {n: 3}, source: {i: 25}, value: {latex: '\mathbb{Z}/2688', plain: 'Z/2688'}}
+      - {target: {n: 3}, source: {i: 27}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 3}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 4}, source: {i: 29}, value: {latex: '\mathbb{Z}/36\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/36 + Z/4 + (Z/2)^2'}}
+      - {target: {n: 5}, source: {i: 33}, value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}}
+  - id: lundell_1992_sp_two_primary
+    atlas: classical_sp
+    title: '2-primary parts for $\operatorname{Sp}(4)$ and $\operatorname{Sp}(5)$ (Lundell 1992)'
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      **2-primary components, not the integral groups:** $\pi_{4n+15}$ and $\pi_{4n+16}$ of $\operatorname{Sp}(4)$ and $\operatorname{Sp}(5)$, after Morisugi. Lundell’s table leaves the 3-primary components in these degrees open.
+    techniques: []
+    citations:
+      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 14, 15, with footnote (1) (pp. 256–257)', note: 'the formulas for n > 2 and n ≥ 3; the 3-component is outside the range computed'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read as rendered and evaluated by a program. The orders fit the exact sequences of $\operatorname{Sp}(n)\to\operatorname{Sp}(n+1)\to S^{4n+3}$. The proofs were not read.
+    added: '2026-12-26'
+    cells:
+      - {target: {n: 4}, source: {i: 31}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 4}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 5}, source: {i: 35}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 5}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+  - id: sp_4n_plus_15_integral
+    atlas: classical_sp
+    title: '$\pi_{4n+15}$, $\pi_{4n+16}$ of $\operatorname{Sp}(4)$, $\operatorname{Sp}(5)$, from their parts'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\pi_{31}(\operatorname{Sp}(4))\cong\mathbb{Z}/6\oplus(\mathbb{Z}/2)^2$, $\pi_{32}(\operatorname{Sp}(4))\cong(\mathbb{Z}/2)^4$, $\pi_{35}(\operatorname{Sp}(5))\cong(\mathbb{Z}/2)^2$ and $\pi_{36}(\operatorname{Sp}(5))\cong(\mathbb{Z}/2)^4$. The 2-primary components are Lundell’s (`lundell_1992_sp_two_primary`). He leaves the 3-primary ones open; the odd parts here are our argument.
+    sketch: >-
+      All groups at odd primes, in $\operatorname{Sp}(n)\to\operatorname{Sp}(n+1)\to S^{4n+3}$. The stable stems $13$ and $14$ are $\mathbb{Z}/3$, generated by $\alpha_1\beta_1$, and $0$. For $n=4$: $\pi_{31}$ and $\pi_{32}$ of $\operatorname{Sp}(5)$ vanish by Lundell’s lines $k=10,11$, so $\pi_{31}(\operatorname{Sp}(4))\cong\pi_{32}(S^{19})=\mathbb{Z}/3$ and $\pi_{32}(\operatorname{Sp}(4))$ is a quotient of $\pi_{33}(S^{19})=0$. For $n=5$: $\pi_{35}(\operatorname{Sp}(6))=0$, $\pi_{36}(\operatorname{Sp}(6))=\mathbb{Z}/3$ and $\pi_{37}(S^{23})=0$. So both groups of $\operatorname{Sp}(5)$ vanish if $\pi_{36}(\operatorname{Sp}(6))\to\pi_{36}(S^{23})=\mathbb{Z}/3$ is not zero. Since $\pi_{36}(\operatorname{Sp}(7))=0$, the source is generated by $\gamma\circ\beta_1$ with $\gamma$ the boundary of the class of $S^{27}$. This $\gamma$ generates $\pi_{26}(\operatorname{Sp}(6))$, because $\pi_{26}(\operatorname{Sp}(7))=0$, and $\pi_{26}(\operatorname{Sp}(6))\to\pi_{26}(S^{23})$ is onto, because $\pi_{25}(\operatorname{Sp}(5))=0$. So $\gamma$ goes to $\pm\alpha_1$ and $\gamma\circ\beta_1$ to $\pm\alpha_1\beta_1\neq0$.
+    techniques: []
+    citations:
+      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 4, 7, 10, 11, 14, 15 (pp. 256–257)', note: 'the 2-primary components, and the odd parts of the neighbouring groups that the argument uses'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)', note: 'the homotopy sequences of the bundles over spheres'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Lundell’s table read as rendered; the sphere groups are the atlas’s. The argument is ours and unrefereed.
+    added: '2026-12-26'
+    cells:
+      - {target: {n: 4}, source: {i: 31}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/6 + (Z/2)^2'}}
+      - {target: {n: 4}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 5}, source: {i: 35}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 5}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
   - id: so_degree_14
     atlas: classical_so
     title: '$\pi_{14}(\operatorname{SO}(n))$ for $n=10,11,12$'
@@ -48983,6 +49217,137 @@ errata:
     atlas_choice: The [table of real forms](/real-forms/) follows Yokota.
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: Read on the page image of the book and in the text layer and on the page image of the arXiv versions.}
     added: '2026-12-25'
+  - id: oguchi_1964_thm_7_10_degree_22
+    kind: misprint
+    title: 'Ôguchi 1964, Theorem (7.10)(3): $\pi_{22}(U_n)=0$ holds for $n\geqq12$, not $n\geqq11$'
+    statement: >-
+      Theorem (7.10)(3) prints $\pi_{22}(U_n)=0$ for $n\geqq11$. By Bott $\pi_{2n}(U(n))$ is cyclic of order $n!$, so $\pi_{22}(U_{11})$ has the 2-primary component $\mathbb{Z}/256$; the group vanishes from $n=12$ on.
+    correction:
+      ref: Oguchi1964
+      place: 'Theorem (7.10)(3) (p. 103)'
+      printed: '$\pi_{22}(U_n)=0$ $(n\geqq11)$'
+      correct: '$\pi_{22}(U_{11})=Z_{256}$, $\pi_{22}(U_n)=0$ $(n\geqq12)$'
+    sources:
+      - {ref: Oguchi1964, locator: 'Theorem (7.10)(3) (p. 103)', says: '$\pi_{22}(U_n)=0$ for $n\geqq11$'}
+      - {ref: Oguchi1964, locator: 'Proposition (7.11)(7) (p. 103)', says: 'a composite is $128$ times a generator of $\pi_{22}(U_{11})$'}
+      - {ref: Bott1958, locator: 'Theorem 5, (8.2)', says: '$\pi_{2n}(U(n))$ is cyclic of order $n!$'}
+    about:
+      - {atlas: classical_su, target: {n: 11}, source: {i: 22}}
+    resolution:
+      state: resolved
+      text: >-
+        Proposition (7.11)(7) on the same page uses a generator of $\pi_{22}(U_{11})$ with a multiple by $128$, which fits a cyclic group of order $256$ and not the group $0$.
+      by:
+        - {ref: Oguchi1964, locator: 'Proposition (7.11)(7) (p. 103)'}
+        - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 1 (p. 254)'}
+      basis: source
+    atlas_choice: >-
+      `su_2n` has $\pi_{22}(\operatorname{SU}(11))\cong\mathbb{Z}/11!$; the table `oguchi_1964_unitary` leaves the cell out.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read as rendered.
+    added: '2026-12-26'
+  - id: oguchi_1964_6_1_five_mod_eight
+    kind: error
+    title: 'Ôguchi 1964, (6.1): $\pi_{2n+7}(U_n)$ has order 4 at 2 for $n\equiv5\pmod8$, not 8'
+    statement: >-
+      Formula (6.1) gives the 2-primary component of $\pi_{2n+7}(U_n)$ as cyclic of order $t(n)=8$ for $n\equiv5\pmod8$. Lundell's table, after Matsunaga with corrections due to Mosher, has order $4$. Ôguchi's own Theorem (6.6) has $Z_4$ for $n=5$; his footnote there supposes (6.1) to hold for $n\geqq6$.
+    correction:
+      ref: Oguchi1964
+      place: '(6.1) (p. 94), $t(n)$'
+      printed: '8 for $n\equiv4,5$ mod $8$'
+      correct: '8 for $n\equiv4$ mod $8$; 4 for $n\equiv5$ mod $8$'
+    sources:
+      - {ref: Oguchi1964, locator: '(6.1) (p. 94)', says: '$t(n)=8$ for $n\equiv4,5$ mod $8$'}
+      - {ref: Oguchi1964, locator: 'Theorem (6.6) and its footnote (p. 96)', says: '$\pi_{17}(U_5)=Z_4$, against (6.1)'}
+      - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 8 (p. 254)', says: 'the formula gives 2-primary order 4 for $n\equiv5$ mod $8$'}
+    about:
+      - {atlas: classical_su, target: {n: 5}, source: {i: 17}}
+    resolution:
+      state: resolved
+      text: >-
+        The later table is confirmed by an order count (ours, unrefereed) for $n\equiv5\pmod8$: in $\operatorname{SU}(n)\to\operatorname{SU}(n+1)\to S^{2n+1}$ the group $\pi_{2n+7}(\operatorname{SU}(n+1))$ has no 2-torsion, so $\pi_{2n+7}(\operatorname{SU}(n))$ at $2$ is the quotient of $\pi_{2n+8}(S^{2n+1})$, of order $16$ at $2$, by the image of $\pi_{2n+8}(\operatorname{SU}(n+1))$. The orders of $\pi_{2n+8}$ of $\operatorname{SU}(n+1)$ and $\operatorname{SU}(n)$ differ by a factor $4$ at $2$, so this image has order at least $4$ and the quotient at most $4$.
+      by:
+        - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 6 to 9 (p. 254)'}
+      basis: other
+    atlas_choice: >-
+      `oguchi_1964_unitary` has $\mathbb{Z}/4$ for $n=5$, from Theorem (6.6). The other values $n\equiv5\pmod8$ lie outside the window of the atlas.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Both formulas read as rendered and compared by a program for $6\leq n<2000$: they differ exactly for $n\equiv5\pmod8$. The order count was done by the same program for these $n$ up to $129$.
+    added: '2026-12-26'
+  - id: lundell_1992_su_k10_odd_part
+    kind: error
+    title: 'Lundell 1992, $\pi_{2n+9}(\operatorname{SU}(n))$: the parts at 3 and 7'
+    statement: >-
+      In the table of $\pi_{2n-1+k}(\operatorname{SU}(n))$ the line $k=10$ has the odd summands $(n+6,9)$, $(n+1,5)$ and $(n+6,7)$. The 3-part lacks the factor $(n+1,3)$, and there is no 7-part. The first cases are $n=5$ and $n=8$.
+    correction:
+      ref: Lundell1992
+      place: 'the line $k=10$ for $n>4$ (p. 255)'
+      printed: '$\oplus(n+6,9)\oplus(n+1,5)\oplus(n+6,7)$'
+      correct: '$\oplus(n+1,3)(n+6,9)\oplus(n+1,5)$'
+    sources:
+      - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 10 (p. 255)', says: 'odd part $(n+6,9)\oplus(n+1,5)\oplus(n+6,7)$ for $n>4$'}
+      - {ref: Lundell1992, locator: 'the same table, k = 8 (p. 254)', says: 'odd part $(n,3)(n+5,9)\oplus(n,5)$ for $n>3$'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'the proof of Proposition 10.8.1 (v4, p. 132)', says: '$\pi_{25}(\operatorname{Sp}(4))=\mathbb{Z}/3$, after Ōshima'}
+    about:
+      - {atlas: classical_su, target: {n: 5}, source: {i: 19}}
+      - {atlas: classical_su, target: {n: 8}, source: {i: 25}}
+      - {atlas: classical_su, target: {n: 11}, source: {i: 31}}
+    resolution:
+      state: resolved
+      text: >-
+        The table contradicts itself. The groups $\pi_{2n+10}$ and $\pi_{2n+9}$ of $S^{2n+1}$ have no odd torsion, so $\pi_{2n+9}(\operatorname{SU}(n))$ and $\pi_{2n+9}(\operatorname{SU}(n+1))$ have the same odd part, and the second is the line $k=8$ for $n+1$. For $n=8$ the 3-torsion is confirmed by $\pi_{25}(\operatorname{Sp}(4))$, a direct summand of $\pi_{25}(\operatorname{SU}(8))$ at odd primes (Harris).
+      by:
+        - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 8 (p. 254)'}
+        - {ref: Harris1961, locator: '(1) (p. 407)'}
+      basis: atlas
+    atlas_choice: >-
+      `su_2n_plus_9_from_next` has the corrected groups for $n=5,8,11$; for the other $n\leq12$ the printed formula is right (`lundell_1992_su`).
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Both lines read as rendered, enlarged. The argument is ours and unrefereed.
+    added: '2026-12-26'
+  - id: lundell_1992_sp_k12_primes_5_7
+    kind: error
+    title: 'Lundell 1992, $\pi_{4n+13}(\operatorname{Sp}(n))$: the parts at 5 and 7 are missing'
+    statement: >-
+      In the table of $\pi_{4n+1+k}(\operatorname{Sp}(n))$ the line $k=12$ has for $n>1$ only components at $2$ and $3$. For $n=3$ the group has 7-torsion, for $n=6$ it has 5-torsion.
+    correction:
+      ref: Lundell1992
+      place: 'the line $k=12$ for $n>1$ (p. 256)'
+      printed: 'no summand at 5 or 7'
+      correct: 'for $n\geq3$ add $\oplus(n+4,5)\oplus(n+4,7)$'
+    sources:
+      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 12 (p. 256)', says: 'summands at 2 and 3 only, for $n>1$'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'the proof of Proposition 10.8.1 (v4, p. 132)', says: '$\pi_{25}(\operatorname{Sp}(3))=\mathbb{Z}/21$ at odd primes'}
+    about:
+      - {atlas: classical_sp, target: {n: 3}, source: {i: 25}}
+    resolution:
+      state: resolved
+      text: >-
+        For $n=3$ settled by Yang et al. The general form is ours and unrefereed: the order of $\pi_{4n+13}(\operatorname{Sp}(n))$ at $5$ and $7$ follows from the exact sequence of $\operatorname{Sp}(n)\to\operatorname{Sp}(n+1)\to S^{4n+3}$ and Lundell's lines $k=13$ for $n$ and $k=8,9$ for $n+1$. It is $\gcd(n+4,5)$ and $\gcd(n+4,7)$, checked by a program for $3\leq n<900$.
+      by:
+        - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Proposition 10.8.1 (v4, p. 132)'}
+      basis: other
+    atlas_choice: >-
+      `sp_4n_plus_13_integral` has $\pi_{25}(\operatorname{Sp}(3))\cong\mathbb{Z}/2688$, with the factor $7$.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        The line read as rendered, enlarged; Proposition 10.8.1 read for the values it lists.
+    added: '2026-12-26'
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization
