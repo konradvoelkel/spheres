@@ -99,6 +99,11 @@ deciding $y_{94,10}$ (the reduction above is sufficient, not necessary). The ele
 there, proof rows 1252527–1252531), so $D=\eta z$; the $\eta$-rows force $D=\eta^2u$ with $u$ on $x_{92,12}$ and $2u=0$; then
 $\eta^2u=\langle2,\eta,2\rangle u=2\langle\eta,2,u\rangle$. Blind test: ten cases to stem 96, no contradiction. The weakest point is $D\ne0$ (the order
 $2^7$, below). The row `0,94,16,0,0,10000` of the cofibre file states only an algebraic image (§5).
+**Checked (worker v3, 2026-12-26, own readers):** steps 1 to 4 hold; step 1 rests on LWX's machine $d_3$ in $C\eta$, traced four levels back
+to undetermined-free premises, with one link ($d_3$ on CW_2_A_eta (115,17)[5]) without a proof row of its own and an empty basis file for
+that complex. So the group question is exactly the order question: $D\ne0$ gives $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$, $D=0$ gives
+$(\mathbb{Z}/2)^6$. Both derivations of $D\ne0$ need that $i(\Delta^2h_1^2g_2)$ at (94,14,50) survives in the spectral sequence of $C\tau$,
+which only our `algnov` table says. Stem 94 stays out of the atlas until that is checked independently.
 
 The order $2^7$ in 94 rests on $d_2(95.10.2)=\tau\cdot94.12.1$ over $\mathbb{C}$ (LWX, our `cmot` and `algnov` tables), with a second
 derivation by a hidden τ-extension. Long differentials into the image of J in 104, 105, 108 are excluded via Bruner–Rognes
