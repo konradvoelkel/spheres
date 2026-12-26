@@ -7,7 +7,7 @@ theorems are worth is decided here. What such a theorem gives and does not give:
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 35 confirmed, 8 not read again, 5 partly.
+State: 43 confirmed, 5 partly.
 
 ## `rows-110`
 
@@ -1044,7 +1044,7 @@ The Adams–Novikov E_2 page at 3 has in the stems 108 to 159 these orders (the 
 - Used in: `threePrimary_stem`, `threePrimary_stableStem_141`, `threePrimary_stableStem_129`
 - Source: this atlas, data/ext/adams-novikov-3.json for s from 2 on (a test compares)
 - Source: Ravenel, Complex cobordism, 2nd ed., line 1 is the image of J: Theorem 5.2.6(b) (p. 160) with (a), and Theorem 1.1.13 (p. 5)
-- **Not read again yet**
+- Read again on 2026-12-26 by a fresh agent (claude-opus-5-6): **confirmed**. All 214 entries agree with the file and, on line 1, with the orders of the image of J. The longer run of the same program has the same dimensions; independent are only Figure 4 (stems 140 to 144) and Lemma 3.1 (two zeros).
 
 In Lean (`RankTable.lean`, `Holds.order`, fingerprint `20d93d927943`):
 
@@ -1099,14 +1099,14 @@ The orders on the page $`2`.
 
 ## `range-ranks`
 
-These 89 differentials have an image of order 3 to the listed rank. 77 are products of eight printed differentials with permanent cycles, or sums of such; six follow by division, three by the product rule with beta_{3/3}, three by a count of ranks.
+These 89 differentials have an image of order 3 to the listed rank. 77 are products of six printed differentials with permanent cycles, or sums of such; six follow by division, three by the product rule with beta_{3/3}, three by a count of ranks.
 
 - Kind: print, linearity, table; twelve lines ours
 - Used in: `threePrimary_stem`, `threePrimary_stableStem_141`, `threePrimary_stableStem_129`
 - Source: this atlas, research/conditional-three-primary.csv, a reason and a source for each line; the ledger of research/stems-push.md §7
-- Source: Ravenel, Complex cobordism, 2nd ed., 4.4.22; p. 280; Theorem 7.5.3
+- Source: Ravenel, Complex cobordism, 2nd ed., 4.4.22; p. 280; Theorem 7.5.3, for eta_3
 - Source: Belmont, Shimomura, arXiv 2109.01059v2, Table 1 (p. 7), Lemma 3.4 (p. 8)
-- **Not read again yet**
+- Read again on 2026-12-26 by a fresh agent (claude-opus-5-6): **confirmed**. All 89 lines hold, given the products in E_2: each target product is nonzero at its place, and the reader solved for all d_5 at once by linearity and the product rule and found exactly these ranks. The products themselves are not checked. The claim said eight printed differentials; six are used. The list did not say why the rank is not larger in six lines, nor why the two terms of the product rule do not cancel. *Since then:* The number and the reasons in the list are corrected.
 
 In Lean (`RankTable.lean`, `Holds.rank`, fingerprint `1a6f3dbc5958`):
 
@@ -1152,7 +1152,7 @@ These 22 differentials are zero, because the whole group at the source consists 
 - Source: Belmont, Shimomura, arXiv 2109.01059v2, Theorem 5.1 (pp. 2 and 15), Lemma 4.3 (p. 13), Lemmas 3.3 and 3.4 (p. 8)
 - Source: Wan, arXiv 2611.26621, Theorem 1.1, for x_153; as the ledger cites it, no copy at hand
 - Source: Behrens, Pemmaraju 2004, Corollary 1.2, for beta_10; as Belmont and Shimomura cite it (p. 15), no copy at hand
-- **Not read again yet**
+- Read again on 2026-12-26 by a fresh agent (claude-opus-5-6): **confirmed**. At each place the named classes span the whole group. The places (153,3), (154,2) and (157,3) rest on Wan (a preprint of 2026, proof not checked) and on Behrens-Pemmaraju alone. The list cited a Corollary 1.2 of Belmont and Shimomura that does not exist; it is that of Behrens and Pemmaraju. *Since then:* The citation is corrected.
 
 In Lean (`RankTable.lean`, `Holds.zero`, fingerprint `5177fdbfa61f`):
 
@@ -1179,7 +1179,7 @@ From filtration 2 on, 3 kills the E_2 page in the stems 109 to 158 except at (12
 - Kind: table
 - Used in: `threePrimary_stem`, `threePrimary_stableStem_141`, `threePrimary_stableStem_129`
 - Source: this atlas, data/ext/adams-novikov-3.json, the exponents of the groups (a test compares)
-- **Not read again yet**
+- Read again on 2026-12-26 by a fresh agent (claude-opus-5-6): **confirmed**. The exponents above 1 are at these three places only.
 
 In Lean (`ThreePrimaryRange.lean`, `RangeInputs.killed`, fingerprint `ab3766c60484`):
 
@@ -1204,7 +1204,7 @@ Filtration 1 of the E_2 page is cyclic in each stem.
 - Kind: print
 - Used in: `threePrimary_stem`, `threePrimary_stableStem_141`, `threePrimary_stableStem_129`
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorem 5.2.6(a) and (b) (p. 160)
-- **Not read again yet**
+- Read again on 2026-12-26 by a fresh agent (claude-opus-5-6): **confirmed**. The formula in the book prints t = sp^i for a multiple of q; the orders used agree with 1.1.13. Where the group is zero the statement is trivial.
 
 In Lean (`ThreePrimaryRange.lean`, `RangeInputs.cyclic`, fingerprint `d22aa8e64236`):
 
@@ -1225,7 +1225,7 @@ The group at (141,3) of the E_2 page is cyclic, of order 27.
 - Kind: table
 - Used in: `threePrimary_stem`, `threePrimary_stableStem_141`
 - Source: this atlas, data/ext/adams-novikov-3.json, s = 3, t = 36
-- **Not read again yet**
+- Read again on 2026-12-26 by a fresh agent (claude-opus-5-6): **confirmed**. Figure 4 shows the group of order 27 independently.
 
 In Lean (`ThreePrimaryRange.lean`, `RangeInputs.cyclic_141`, fingerprint `9785e451b447`):
 
@@ -1249,7 +1249,7 @@ In 15 stems every surviving class in the lower listed filtration is detected by 
 - Source: Belmont, Shimomura, arXiv 2109.01059v2, Lemma 4.3 (p. 13), for beta_{9/j} from S/3; Lemma 5.6 (p. 17)
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorem 2.3.4(a) and (c) (p. 54); Table A3.4
 - Source: Wan, arXiv 2611.26621, Theorem 1.1, for x_153; as the ledger cites it, no copy at hand
-- **Not read again yet**
+- Read again on 2026-12-26 by a fresh agent (claude-opus-5-6): **confirmed**. The statement holds at all 15 places, but the reason given at (119,5) was wrong: the two named classes are proportional. Another reason works: beta_1 maps (109,3) isomorphically onto (119,5). At (154,2) order 3 was ascribed to Behrens and Pemmaraju, whose corollary does not speak of orders. *Since then:* Both reasons are replaced; for (154,2) by an argument of ours with alpha_1, which the reader has not seen. We computed both again with our own program.
 
 In Lean (`RankTable.lean`, `Extensions.lifts`, fingerprint `0829713cb794`):
 
@@ -1285,7 +1285,7 @@ The image of J splits off: a generator of filtration 1 is represented by an elem
 - Kind: print
 - Used in: `threePrimary_stem`
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorem 5.3.7(a) (p. 167); that im J is a direct summand is also said on p. 5, after 1.1.13
-- **Not read again yet**
+- Read again on 2026-12-26 by a fresh agent (claude-opus-5-6): **confirmed**. The seven stems are those with a cyclic summand and something above it. 5.3.7(a) gives the element that Lean asks for.
 
 In Lean (`RankTable.lean`, `Extensions.split`, fingerprint `72f6147ea61b`):
 

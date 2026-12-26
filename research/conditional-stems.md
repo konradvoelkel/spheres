@@ -18,7 +18,7 @@
 - **The reading of rows** (§12): for a row of jump 0 it is now a theorem, from a map of converging spectral sequences. For a row with a jump it stays a hypothesis about homotopy.
 - **109 at 2 and the whole stem** (§13): the one differential that the table leaves open is a theorem, from facts over $\mathbb C$ and in the cofibre of τ. The table alone allows the other answer.
 - **The 3-primary stems 109 to 158** (§15): one theorem and one table for all 50. Lean shows that the table leaves no differential open and gives the groups; the table contains deductions of ours.
-- **The inputs as cards** ([`conditional-inputs.md`](conditional-inputs.md)): each hypothesis with its source and Lean statement, and what two fresh readers found (§11, §14).
+- **The inputs as cards** ([`conditional-inputs.md`](conditional-inputs.md)): each hypothesis with its source and Lean statement, and what three fresh readers found (§11, §14, §15).
 - **Recommendation.** Worth it as a form of bookkeeping for a stem we want to publish; not worth a campaign for single stems. If it goes on, then with general theorems: `conditional-stems-plan.md`.
 
 ## 2. The shape of a conditional theorem
@@ -420,7 +420,7 @@ page (`Holds.card_page`), and the group (`Holds.nonempty_addEquiv`), at any prim
 
 **What it does not do.**
 
-- The 89 differentials are inputs. That most of them are products of eight printed ones with permanent cycles is said in the file, not proved in Lean; it would need the multiplicative structure. So the long chain of consequences, for which this package was planned, is only half here: Lean does the counting, not the propagation.
+- The 89 differentials are inputs. That most of them are products of six printed ones with permanent cycles is said in the file, not proved in Lean; it would need the multiplicative structure. So the long chain of consequences, for which this package was planned, is only half here: Lean does the counting, not the propagation.
 - The twelve lines of ours: six by division (the differential of a multiple is known), three by the product rule with $\beta_{3/3}$, three by a count of ranks. They are at (112,4), (122,2), (123,5), (129,3), (130,2), (130,6), (132,4), (133,3), (140,8), (143,5), (150,10) and (153,7).
 - Many products use classes other than $\alpha_1$ and $\beta_1$. They come from a longer run of `oddnov` that is not in the repository, so the reasons cannot be recomputed from the repository alone.
 - **Stem 129.** A published theorem implies more than our $\mathbb Z/3$ (`stems-push.md` §7). Lean does not decide this: it says that the hypotheses give $\mathbb Z/3$.
@@ -429,4 +429,10 @@ page (`Holds.card_page`), and the group (`Holds.nonempty_addEquiv`), at any prim
 111 (`exists_model_range_zmod_nine`), so 6 and 7 are needed. *Wrong inputs:* without any one of the 89 or of the 22 differentials the table is not complete (a test tries each). *Against other tables:* the stems 108 to 111 agree with the list typed by hand for §3, and in no
 stem does more survive than the atlas's table allows from the printed differentials alone. The groups were compared once with the report of the ledger: 49 agree, and for 129 the report had left the conflict open. This compares two readings of one ledger; it is no second source.
 
-**Not done.** The eight new cards have not been read by a second reader. For three of the sources no copy was at hand here, or only a quotation: Wan (arXiv 2611.26621) for $x_{153}$, Behrens–Pemmaraju for $\beta_{10}$, and the report itself for the products.
+**The second reading** (2026-12-26). A fresh agent, with the sources and the raw tables and without our notes, read the eight new cards. All eight statements hold, given the products in the table of $E_2$; no Lean statement changed. What it found wrong was in our reasons:
+
+- **(119,5):** the two classes we named, $\beta_{3/2}x_{81}$ and $\alpha_1\beta_1x_{106}$, are proportional, so they did not cover the group. It is $\beta_1$ times $(109,3)$, whose classes have order 3.
+- **(154,2):** we ascribed the order 3 of $\beta_{10}$ to Behrens and Pemmaraju, whose corollary gives only a permanent cycle. It follows from $\alpha_1$: three times the element could only lie in filtration 6, and there $\alpha_1$ is injective into the group at $(157,7)$, which survives.
+- **Six, not eight,** printed differentials are used, and a citation named the wrong paper. In nine lines the list did not say why the rank is exact.
+
+It also solved for all $d_5$ of the range at once, from five printed ones, and found the ranks of the list. *Still open:* the products in $E_2$ come from one program; the zeros at (153,3), (154,2) and (157,3) rest on Wan's preprint of 2026 and on Behrens–Pemmaraju, which nobody here has read in full. The reader is a language model of the same kind as the author.

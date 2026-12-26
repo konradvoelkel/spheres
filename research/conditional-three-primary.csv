@@ -1,14 +1,14 @@
 stem,s,r,rank,kind,reason,source
-108,12,5,1,multiple,d5(b4) = a1 b1^2 b3/3 times b1^5,Ravenel p. 280
+108,12,5,1,multiple,d5(b4) = a1 b1^2 b3/3 times b1^5,Belmont-Shimomura Table 1; Ravenel p. 280
 109,3,,,lift,a1 x106 and a1 b7,Ravenel Table A3.4; Belmont-Shimomura Lemma 5.6
-109,7,5,1,multiple,d5(x57) = b1^3 b2 times b2^2,Ravenel p. 280
+109,7,5,1,multiple,"d5(x57) = b1^3 b2 times b2^2; the rank is not 2, because the target has rank 2 and supports a d5 of rank 1",Ravenel p. 280; ours
 110,2,5,0,permanent,b9/8,Belmont-Shimomura Theorem 5.1 and Lemma 4.3
 110,2,,,lift,"b9/8, from S/3",Belmont-Shimomura Lemma 4.3; Ravenel 2.3.4
 110,14,5,1,multiple,d5(x57) = b1^3 b2 times a1 b1^5,Ravenel p. 280
 111,1,5,0,permanent,image of J,Ravenel 5.3.7(a)
 111,13,9,1,multiple,d9(a1 b4) = b1^6 times b1^5,Ravenel p. 280
 112,4,5,1,division,"the multiple of the class of (112;4) by a1 has a known differential, and one solution",ours
-112,8,5,0,permanent,"spanned by products of permanent cycles: a1 b1 x99, b1^3 b6/3",Ravenel Table A3.4; Belmont-Shimomura (1.1)
+112,8,5,0,permanent,"spanned by products of permanent cycles: a1 b1 x99, b1^3 b6/3","Belmont-Shimomura Lemma 3.4 for x99, (1.1) for b6/3"
 113,3,5,0,permanent,a1 b9/8,Belmont-Shimomura Theorem 5.1 and Lemma 4.3
 113,11,5,1,multiple,d5(x57) = b1^3 b2 times b1^3 b2,Ravenel p. 280
 114,18,5,1,multiple,d5(b3/3) = a1 b1^3 times b1^8,Ravenel 4.4.22
@@ -20,10 +20,10 @@ stem,s,r,rank,kind,reason,source
 117,15,5,1,multiple,d5(x57) = b1^3 b2 times b1^6,Ravenel p. 280
 118,2,5,0,permanent,b9/6,Belmont-Shimomura Theorem 5.1 and Lemma 4.3
 118,2,,,lift,"b9/6, from S/3",Belmont-Shimomura Lemma 4.3; Ravenel 2.3.4
-118,14,5,1,multiple,d5(b4) = a1 b1^2 b3/3 times b1^6,Ravenel p. 280
+118,14,5,1,multiple,d5(b4) = a1 b1^2 b3/3 times b1^6,Belmont-Shimomura Table 1; Ravenel p. 280
 119,1,5,0,permanent,image of J,Ravenel 5.3.7(a)
-119,5,,,lift,b3/2 x81 and a1 b1 x106,ours
-119,9,5,1,multiple,d5(x57) = b1^3 b2 times b1 b2^2,Ravenel p. 280
+119,5,,,lift,"b1 times the classes of (109;3), a1 x106 and a1 b7: b1 is an isomorphism there",ours
+119,9,5,1,multiple,"d5(x57) = b1^3 b2 times b1 b2^2; the rank is not 2, because the target has rank 2 and supports a d5 of rank 1",Ravenel p. 280; ours
 120,4,5,0,permanent,b1 b9/8,Belmont-Shimomura Theorem 5.1 and Lemma 4.3
 120,4,,,lift,b1 b9/8,ours
 120,16,5,1,multiple,d5(x57) = b1^3 b2 times a1 b1^6,Ravenel p. 280
@@ -32,7 +32,7 @@ stem,s,r,rank,kind,reason,source
 122,2,9,1,division,"the multiple of the class of (122;2) by b1 has a known differential, and one solution",ours
 122,2,,,lift,"b9/5, from S/3",Belmont-Shimomura Lemma 4.3; Ravenel 2.3.4
 122,6,5,1,multiple,d5(x96) = b1^2 x75 times b2,Belmont-Shimomura Lemma 3.4
-122,10,5,0,permanent,"spanned by products of permanent cycles: a1 b1^2 x99, b1^4 b6/3",Ravenel Table A3.4; Belmont-Shimomura (1.1)
+122,10,5,0,permanent,"spanned by products of permanent cycles: a1 b1^2 x99, b1^4 b6/3","Belmont-Shimomura Lemma 3.4 for x99, (1.1) for b6/3"
 123,1,9,0,permanent,image of J,Ravenel 5.3.7(a)
 123,5,5,1,division,"the multiple of the class of (123;5) by b1 has a known differential, and one solution",ours
 123,13,5,1,multiple,d5(x57) = b1^3 b2 times b1^4 b2,Ravenel p. 280
@@ -45,19 +45,19 @@ stem,s,r,rank,kind,reason,source
 127,1,5,0,permanent,image of J,Ravenel 5.3.7(a)
 127,5,,,lift,b1 times a permanent class of (117;3),ours
 127,17,5,1,multiple,d5(x57) = b1^3 b2 times b1^7,Ravenel p. 280
-128,16,5,1,multiple,d5(b4) = a1 b1^2 b3/3 times b1^7,Ravenel p. 280
+128,16,5,1,multiple,d5(b4) = a1 b1^2 b3/3 times b1^7,Belmont-Shimomura Table 1; Ravenel p. 280
 129,3,5,1,division,"the multiple of the class of (129;3) by b1 has a known differential, and one solution",ours
-129,11,5,1,multiple,d5(x57) = b1^3 b2 times b1^2 b2^2,Ravenel p. 280
+129,11,5,1,multiple,"d5(x57) = b1^3 b2 times b1^2 b2^2; the rank is not 2, because the target has rank 2 and supports a d5 of rank 1",Ravenel p. 280; ours
 130,2,5,1,division,"the multiple of the class of (130;2) by b1 has a known differential, and one solution",ours
 130,2,,,lift,"b9/3, from S/3",Belmont-Shimomura Lemma 4.3; Ravenel 2.3.4
-130,6,5,1,product rule,d5 of b3/3 times a class of (96;4),ours
+130,6,5,1,product rule,"d5 of b3/3 times a class of (96;4); the two terms are independent, so they do not cancel",ours
 130,18,5,1,multiple,d5(x57) = b1^3 b2 times a1 b1^7,Ravenel p. 280
 131,1,5,0,permanent,image of J,Ravenel 5.3.7(a)
 131,5,5,1,multiple,d5(x57) = b1^3 b2 times b5,Ravenel p. 280
 131,17,9,1,multiple,d9(a1 b4) = b1^6 times b1^7,Ravenel p. 280
 132,4,9,1,division,"the multiple of the class of (132;4) by b1 has a known differential, and one solution",ours
 132,8,5,1,multiple,d5(x96) = b1^2 x75 times b1 b2,Belmont-Shimomura Lemma 3.4
-132,12,5,0,permanent,"spanned by products of permanent cycles: a1 b1^3 x99, b1^5 b6/3",Ravenel Table A3.4; Belmont-Shimomura (1.1)
+132,12,5,0,permanent,"spanned by products of permanent cycles: a1 b1^3 x99, b1^5 b6/3","Belmont-Shimomura Lemma 3.4 for x99, (1.1) for b6/3"
 133,3,9,1,rank rule,"the multiple of the class of (133;3) by b1 has a known differential, and one solution; it fills the target, so the other classes can be corrected to cycles",ours
 133,7,5,1,multiple,d5(x96) = b1^2 x75 times a1 b3/3,Belmont-Shimomura Lemma 3.4
 133,15,5,1,multiple,d5(x57) = b1^3 b2 times b1^5 b2,Ravenel p. 280
@@ -69,18 +69,18 @@ stem,s,r,rank,kind,reason,source
 137,19,5,1,multiple,d5(x57) = b1^3 b2 times b1^8,Ravenel p. 280
 138,2,,,lift,"b9, from S/3",Belmont-Shimomura Lemma 4.3; Ravenel 2.3.4
 138,6,5,1,multiple,d5(x57) = b1^3 b2 times x81,Ravenel p. 280
-138,18,5,1,multiple,d5(b4) = a1 b1^2 b3/3 times b1^8,Ravenel p. 280
+138,18,5,1,multiple,d5(b4) = a1 b1^2 b3/3 times b1^8,Belmont-Shimomura Table 1; Ravenel p. 280
 139,1,5,0,permanent,image of J,Ravenel 5.3.7(a)
 139,5,5,1,multiple,d5(x57) = b1^3 b2 times b6/3,Ravenel p. 280
-139,13,5,1,multiple,d5(x57) = b1^3 b2 times b1^3 b2^2,Ravenel p. 280
-140,4,5,1,multiple,d5(b4) = a1 b1^2 b3/3 times b6/3,Ravenel p. 280
-140,8,5,1,product rule,d5 of b3/3 times a class of (106;6),ours
+139,13,5,1,multiple,"d5(x57) = b1^3 b2 times b1^3 b2^2; the rank is not 2, because the target has rank 2 and supports a d5 of rank 1",Ravenel p. 280; ours
+140,4,5,1,multiple,d5(b4) = a1 b1^2 b3/3 times b6/3,Belmont-Shimomura Table 1; Ravenel p. 280
+140,8,5,1,product rule,"d5 of b3/3 times a class of (106;6); the two terms are independent, so they do not cancel",ours
 140,20,5,1,multiple,d5(x57) = b1^3 b2 times a1 b1^8,Ravenel p. 280
 141,7,5,1,multiple,d5(x57) = b1^3 b2 times a1 x81,Ravenel p. 280
 141,19,9,1,multiple,d9(a1 b4) = b1^6 times b1^8,Ravenel p. 280
 142,6,9,1,multiple,d9(a1 b4) = b1^6 times x81,Ravenel p. 280
 142,10,5,1,multiple,d5(x96) = b1^2 x75 times b1^2 b2,Belmont-Shimomura Lemma 3.4
-142,14,5,0,permanent,"spanned by products of permanent cycles: a1 b1^4 x99, b1^6 b6/3",Ravenel Table A3.4; Belmont-Shimomura (1.1)
+142,14,5,0,permanent,"spanned by products of permanent cycles: a1 b1^4 x99, b1^6 b6/3","Belmont-Shimomura Lemma 3.4 for x99, (1.1) for b6/3"
 143,1,5,0,permanent,image of J,Ravenel 5.3.7(a)
 143,5,9,1,rank rule,"d9(a1 b4) = b1^6 times b6/3; it fills the target, so the other classes can be corrected to cycles",Ravenel p. 280; ours
 143,9,5,1,multiple,d5(x96) = b1^2 x75 times a1 b1 b3/3,Belmont-Shimomura Lemma 3.4
@@ -93,24 +93,24 @@ stem,s,r,rank,kind,reason,source
 147,1,5,0,permanent,image of J,Ravenel 5.3.7(a)
 147,21,5,1,multiple,d5(x57) = b1^3 b2 times b1^9,Ravenel p. 280
 148,8,5,1,multiple,d5(x57) = b1^3 b2 times b1 x81,Ravenel p. 280
-148,20,5,1,multiple,d5(b4) = a1 b1^2 b3/3 times b1^9,Ravenel p. 280
+148,20,5,1,multiple,d5(b4) = a1 b1^2 b3/3 times b1^9,Belmont-Shimomura Table 1; Ravenel p. 280
 149,7,5,1,multiple,d5(x57) = b1^3 b2 times b1 b6/3,Ravenel p. 280
-149,15,5,1,multiple,d5(x57) = b1^3 b2 times b1^4 b2^2,Ravenel p. 280
-150,6,5,1,multiple,d5(b4) = a1 b1^2 b3/3 times b1 b6/3,Ravenel p. 280
-150,10,5,1,product rule,d5 of b3/3 times a class of (116;8),ours
+149,15,5,1,multiple,"d5(x57) = b1^3 b2 times b1^4 b2^2; the rank is not 2, because the target has rank 2 and supports a d5 of rank 1",Ravenel p. 280; ours
+150,6,5,1,multiple,d5(b4) = a1 b1^2 b3/3 times b1 b6/3,Belmont-Shimomura Table 1; Ravenel p. 280
+150,10,5,1,product rule,"d5 of b3/3 times a class of (116;8); the two terms are independent, so they do not cancel",ours
 150,22,5,1,multiple,d5(x57) = b1^3 b2 times a1 b1^9,Ravenel p. 280
 151,9,5,1,multiple,d5(x57) = b1^3 b2 times a1 b1 x81,Ravenel p. 280
 151,21,9,1,multiple,d9(a1 b4) = b1^6 times b1^9,Ravenel p. 280
 152,8,9,1,multiple,d9(a1 b4) = b1^6 times b1 x81,Ravenel p. 280
 152,12,5,1,multiple,d5(x96) = b1^2 x75 times b1^3 b2,Belmont-Shimomura Lemma 3.4
-152,16,5,0,permanent,"spanned by products of permanent cycles: a1 b1^5 x99, b1^7 b6/3",Ravenel Table A3.4; Belmont-Shimomura (1.1)
+152,16,5,0,permanent,"spanned by products of permanent cycles: a1 b1^5 x99, b1^7 b6/3","Belmont-Shimomura Lemma 3.4 for x99, (1.1) for b6/3"
 153,3,5,0,permanent,x153,Wan Theorem 1.1
 153,3,,,lift,"x153, which has order 3",Wan Theorem 1.1
 153,7,9,1,rank rule,"d9(a1 b4) = b1^6 times b1 b6/3; it fills the target, so the other classes can be corrected to cycles",Ravenel p. 280; ours
 153,11,5,1,multiple,d5(x96) = b1^2 x75 times a1 b1^2 b3/3,Belmont-Shimomura Lemma 3.4
 153,19,5,1,multiple,d5(x57) = b1^3 b2 times b1^7 b2,Ravenel p. 280
-154,2,5,0,permanent,b10,Behrens-Pemmaraju; Belmont-Shimomura Corollary 1.2
-154,2,,,lift,"b10, which has order 3",Behrens-Pemmaraju
+154,2,5,0,permanent,b10,"Behrens-Pemmaraju Corollary 1.2, as Belmont-Shimomura cite it (p. 15)"
+154,2,,,lift,"b10: 3 times it can only lie in filtration 6, where a1 is injective into (157;7), which survives; a1 has order 3",ours
 154,26,5,1,multiple,d5(b3/3) = a1 b1^3 times b1^12,Ravenel 4.4.22
 155,1,5,0,permanent,image of J,Ravenel 5.3.7(a)
 155,13,5,2,multiple,d5(x57) = b1^3 b2 times b1^2 b2^3; and d5(b3/3) = a1 b1^3 times b1^4 x81,Ravenel p. 280; Ravenel 4.4.22
@@ -118,10 +118,10 @@ stem,s,r,rank,kind,reason,source
 156,12,5,1,multiple,d5(b3/3) = a1 b1^3 times b1^4 b6/3,Ravenel 4.4.22
 156,16,5,1,multiple,d5(x96) = b1^2 x75 times b1^6,Belmont-Shimomura Lemma 3.4
 156,20,5,1,multiple,d5(x57) = b1^3 b2 times a1 b1^7 b2,Ravenel p. 280
-157,3,5,0,permanent,a1 b10,Behrens-Pemmaraju; Belmont-Shimomura Corollary 1.2
+157,3,5,0,permanent,a1 b10,"Behrens-Pemmaraju Corollary 1.2, as Belmont-Shimomura cite it (p. 15)"
 157,3,,,lift,a1 b10,ours
 157,23,5,1,multiple,d5(x57) = b1^3 b2 times b1^10,Ravenel p. 280
 158,10,5,1,multiple,d5(x57) = b1^3 b2 times b1^2 x81,Ravenel p. 280
-158,22,5,1,multiple,d5(b4) = a1 b1^2 b3/3 times b1^10,Ravenel p. 280
+158,22,5,1,multiple,d5(b4) = a1 b1^2 b3/3 times b1^10,Belmont-Shimomura Table 1; Ravenel p. 280
 159,9,5,1,multiple,d5(x57) = b1^3 b2 times b1^2 b6/3,Ravenel p. 280
-159,17,5,1,multiple,d5(x57) = b1^3 b2 times b1^5 b2^2,Ravenel p. 280
+159,17,5,1,multiple,"d5(x57) = b1^3 b2 times b1^5 b2^2; the rank is not 2, because the target has rank 2 and supports a d5 of rank 1",Ravenel p. 280; ours
