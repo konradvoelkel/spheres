@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 48 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 57 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 43 confirmed, 5 partly.
+State: 51 confirmed, 6 partly.
 
 ## `rows-110`
 
@@ -301,10 +301,10 @@ structure CofibreMap (n : ℤ) (L : List (ℤ × ℤ)) (G : Type*) [AddCommGroup
 
 ## `map-rows`
 
-For the rows of S -> S/2 (for the stem 109: of S/2 -> S^1) with target in one filtration: the targets are independent; a target of a row of jump 0 is the image, on page 2, of a permanent cycle; no combination of the targets but zero is hit in the target of the map.
+For the rows of S -> S/2 (for the stems 108 and 109: of S/2 -> S^1) with target in one filtration: the targets are independent; a target of a row of jump 0 is the image, on page 2, of a permanent cycle; no combination of the targets but zero is hit in the target of the map.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_110_of_map`, `stableStem_110_of_map`, `twoPrimary_stem‹n›`, `twoPrimary_stableStem_109`, `stableStem_109`
+- Used in: `twoPrimary_stableStem_110_of_map`, `stableStem_110_of_map`, `twoPrimary_stem‹n›`, `twoPrimary_stableStem_109`, `stableStem_109`, `twoPrimary_stableStem_108`, `stableStem_108`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 0; C2_AdamsE2_ss.csv. For the stem 109: iC = 1 in stem 110; S0_AdamsE2_ss.csv
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15; (3.4) gives a target only modulo boundaries
 - Source: this atlas, scripts/conditional_map.py computes the image on page 2 from the relations of the data set; it is the target, not only modulo boundaries, in all rows of jump 0 that are used
@@ -393,10 +393,10 @@ structure TmfDetection (C : ConvergesTo E 110 G) where
 
 ## `finite`
 
-The stable stem 110 is finite; the same for 109.
+The stable stem 110 is finite; the same for 108 and 109.
 
 - Kind: standard
-- Used in: `stableStem_110`, `stableStem_110_of_map`, `stableStem_109`
+- Used in: `stableStem_110`, `stableStem_110_of_map`, `stableStem_109`, `stableStem_108`
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorem 1.1.8 (Serre, p. 3)
 - Read again on 2026-12-26 by a fresh agent (claude-opus-5-6): **confirmed**. Stated for unstable groups of spheres; the stable stem 110 is one of them by Freudenthal's theorem.
 
@@ -414,12 +414,12 @@ The group is finite.
 
 ## `primes-from-5`
 
-The stable stem 110 has no element of prime order 5 or more; the same for 109.
+The stable stem 110 has no element of prime order 5 or more; the same for 108 and 109.
 
 - Kind: print
-- Used in: `stableStem_110`, `stableStem_110_of_map`, `stableStem_109`
+- Used in: `stableStem_110`, `stableStem_110_of_map`, `stableStem_109`, `stableStem_108`
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorem 1.1.13 (image of J) and Theorem 1.1.14 (cokernel, in dimensions up to 3pq - 6), p. 5
-- Read again on 2026-12-26 by a fresh agent (claude-opus-5-6): **confirmed**. At 5 the range 3pq-6 is 114, so 110 is inside, and it grows with p. The listed cokernel is in stems 38, 45, 76, 83, 86, 93, 114 at 5 and 82, 93 below 114 at 7, nothing in 110; for larger p the first class is above 110. The image of J has no odd torsion in degree 110.
+- Read again on 2026-12-26 by a fresh agent (claude-opus-5-6): **confirmed**. At 5 the range 3pq-6 is 114, so 110 is inside, and it grows with p. The listed cokernel is in stems 38, 45, 76, 83, 86, 93, 114 at 5 and 82, 93 below 114 at 7, nothing in 110; for larger p the first class is above 110. The image of J has no odd torsion in degree 110. *Since then:* The stem 108 was added later; the reader of the cards for 108 confirms it: nothing there at 5, at 7 or from 11 on.
 
 In Lean (`Stem110.lean`, `OnlyTwoAndThree.no_order`, fingerprint `4d738faa40b9`):
 
@@ -438,7 +438,7 @@ There is nothing at the primes from $`5` on.
 The Adams–Novikov E_2 page at 3 has in the stems 107 to 111 these orders and nothing else.
 
 - Kind: table
-- Used in: `threePrimary_stableStem_109`, `threePrimary_stableStem_110`, `stableStem_110`, `stableStem_110_of_map`, `stableStem_109`
+- Used in: `threePrimary_stableStem_109`, `threePrimary_stableStem_110`, `stableStem_110`, `stableStem_110_of_map`, `stableStem_109`, `threePrimary_stableStem_108`, `stableStem_108`
 - Source: this atlas, data/ext/adams-novikov-3.json for s from 2 on; line 1 is the image of J (Ravenel, Theorem 1.1.13, p. 5, with Theorem 5.3.7(a), p. 167)
 - Read again on 2026-12-26 by a fresh agent (claude-opus-5-6): **partly**. The Lean list agrees with the file, which says it is complete to stem 261 and starts at s = 2; line 1 is Z/81 in 107, Z/3 in 111 and zero between, from the orders of the image of J. The table is the atlas's own computation, and I found no printed table of E_2 in these stems to compare with. That s = 0 is zero here is used but not said. *Since then:* Open: no second source for these stems. Line 0 is zero by the vanishing in positive stems.
 
@@ -466,7 +466,7 @@ def tableE2 : List ((ℤ × ℤ) × ℕ) :=
 d_5 from (108,12) to (107,17) is not zero.
 
 - Kind: print, linearity, table
-- Used in: `threePrimary_stableStem_109`, `stableStem_109`
+- Used in: `threePrimary_stableStem_109`, `stableStem_109`, `threePrimary_stableStem_108`, `stableStem_108`
 - Source: Ravenel, Complex cobordism, 2nd ed., p. 280, d_5(beta_4)
 - Source: Belmont, Shimomura, arXiv 2109.01059v2, Table 1 (p. 7)
 - Source: this atlas, data/ext/adams-novikov-3.json, the products by alpha_1 and beta_1: alpha_1 beta_1^7 beta_{3/3} is not zero
@@ -489,7 +489,7 @@ In Lean (`ThreePrimary.lean`, `PageInputs.d5_108_12`, fingerprint `5fd41df2f6c5`
 d_5 from (109,7) to (108,12) is not zero.
 
 - Kind: print, linearity, table
-- Used in: `threePrimary_stableStem_109`, `stableStem_109`
+- Used in: `threePrimary_stableStem_109`, `stableStem_109`, `threePrimary_stableStem_108`, `stableStem_108`
 - Source: Belmont, Shimomura, arXiv 2109.01059v2, Lemma 3.4 (p. 8)
 - Source: this atlas, data/ext/adams-novikov-3.json, the products by alpha_1 and beta_1: alpha_1 beta_1^3 x_75 is not zero
 - Read again on 2026-12-26 by a fresh agent (claude-opus-5-6): **confirmed**. The lemma gives d_5(x_96) = beta_1^2 x_75; the claim is alpha_1 beta_1 times this. The paper says only that alpha_1 beta_1^2 x_75 is nonzero; that alpha_1 beta_1^3 x_75 in (108,12) is nonzero comes from the products of the atlas's table.
@@ -556,7 +556,7 @@ In Lean (`ThreePrimary.lean`, `PageInputs.d9_111_13`, fingerprint `42b0561d72d9`
 beta_{9/8} in (110,2) is a permanent cycle, so d_5 is zero on it.
 
 - Kind: print
-- Used in: `threePrimary_stableStem_109`, `threePrimary_stableStem_110`, `stableStem_110`, `stableStem_110_of_map`, `stableStem_109`
+- Used in: `threePrimary_stableStem_109`, `threePrimary_stableStem_110`, `stableStem_110`, `stableStem_110_of_map`, `stableStem_109`, `threePrimary_stableStem_108`, `stableStem_108`
 - Source: Belmont, Shimomura, arXiv 2109.01059v2, Theorem 5.1 (pp. 2 and 15) and its proof (p. 17), Lemma 4.3 (p. 13)
 - Read again on 2026-12-26 by a fresh agent (claude-opus-5-6): **confirmed**. The theorem with t = 0 and j = 8 says it, and the degree 16*9 - 4*8 - 2 = 110 is right. Lean says it for the whole group (110,2), which is right because the table gives this group order 3, generated by beta_{9/8}.
 
@@ -646,7 +646,7 @@ def Lifts109 (C : ConvergesTo E 109 G) : Prop :=
 The Adams spectral sequence of the sphere at 2 has in stem 109 these 67 classes on its page 2, with these fates. Six are permanent cycles that are not hit. The line of filtration 5 is open in the table: it says that d_2, d_3 and d_4 are zero, and the list writes a d_5 there, which the next card leaves out.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_109`, `stableStem_109`
+- Used in: `twoPrimary_stableStem_109`, `stableStem_109`, `twoPrimary_stableStem_108`, `stableStem_108`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stem 109
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
 - Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. All 67 lines agree, six of them permanent; their number in each filtration is that of the basis; the hits match the differentials out of stem 110 and into stem 108, but for the open one.
@@ -681,7 +681,7 @@ The lines of the stem $`109`. The line of filtration $`5` is open in the table: 
 What a list of lines says if one differential is open: as for a complete list, but nothing about the d_r out of one filtration from one page on. For the stem 109 it is filtration 5 from page 5 on. No other differential out of or into the stem is open.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_109`, `stableStem_109`
+- Used in: `twoPrimary_stableStem_109`, `stableStem_109`, `twoPrimary_stableStem_108`, `stableStem_108`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 109 and 110: the only undetermined line is (109,5), level 9995
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5
 - Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. The line at (109,5) is the only undetermined one in the stems 109 and 110. The one at (108,7) goes to the stem 107 and is not used.
@@ -770,7 +770,7 @@ The multiplication by $`2` from filtration $`13` to $`15` (table).
 The map from S/2 to the sphere S^1 (the top cell) gives a map of the Adams spectral sequences that converges to the map of homotopy groups; written with the stem of S/2 lowered by 1. The filtration for the sphere is finite, its limit is the 2-primary stem, and an element is killed by 2 if and only if it comes from S/2. The last field, the rows, has a card of its own.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_109`, `stableStem_109`
+- Used in: `twoPrimary_stableStem_109`, `stableStem_109`, `twoPrimary_stableStem_108`, `stableStem_108`
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorem 2.1.1 (pp. 41-42), Lemma 2.1.12 (p. 46), Theorem 3.4.5 (p. 87): convergence and finiteness. That a map of spectra gives a map of the sequences is standard; no page found
 - Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. The map onto the top cell keeps the filtration and lowers the stem by 1, as in Lean. Its image in the homotopy of S is what 2 kills. *Since then:* The places in Ravenel are added.
 
@@ -827,7 +827,7 @@ The four rows of jump $`0`. A fifth, with a jump from filtration $`14` to $`15`,
 The motivic Adams spectral sequence over C of the sphere, in weight 57. Lean asks only for some spectral sequence M, and some T for the cofibre of tau, with the properties of the next cards.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_109`, `stableStem_109`
+- Used in: `twoPrimary_stableStem_109`, `stableStem_109`, `twoPrimary_stableStem_108`, `stableStem_108`
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Section 1.1.2 (p. 3)
 - Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. The differentials keep the weight, so one weight alone is a spectral sequence.
 
@@ -848,7 +848,7 @@ The Adams spectral sequence over $`\mathbb{C}`, in weight $`57`.
 Realization gives a map from the motivic sequence over C, in one weight, to the classical one, which commutes with all differentials. On page 2 it sets tau to 1.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_109`, `stableStem_109`
+- Used in: `twoPrimary_stableStem_109`, `stableStem_109`, `twoPrimary_stableStem_108`, `stableStem_108`
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Section 1.1.2 (p. 3): realization gives differentials in the classical sequence; step (7) of the summary (p. 2)
 - Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. Realization from one weight commutes with all differentials. That it is injective where it is used is the card c-tau-free.
 
@@ -869,7 +869,7 @@ Realization (standard): $`\tau` goes to $`1`.
 The motivic Adams spectral sequence over C of the cofibre of tau, in weight 57.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_109`, `stableStem_109`
+- Used in: `twoPrimary_stableStem_109`, `stableStem_109`, `twoPrimary_stableStem_108`, `stableStem_108`
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Section 1.1.2 (p. 3): the maps of spectral sequences for the cofibre sequence of tau
 - Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. The map to the cofibre keeps the weight, so both sequences are in weight 57.
 
@@ -890,7 +890,7 @@ The one of the cofibre of $`\tau`, in weight $`57`.
 The map from the sphere to the cofibre of tau gives a map of the motivic Adams spectral sequences.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_109`, `stableStem_109`
+- Used in: `twoPrimary_stableStem_109`, `stableStem_109`, `twoPrimary_stableStem_108`, `stableStem_108`
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Section 1.1.2 (p. 3): the maps of spectral sequences for the cofibre sequence of tau
 - Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. The page has the diagram of the three spectral sequences.
 
@@ -911,7 +911,7 @@ The map $`S \to C\tau` (standard).
 Over C and in weight 57, page 2 has order 2 at (109,5).
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_109`, `stableStem_109`
+- Used in: `twoPrimary_stableStem_109`, `stableStem_109`, `twoPrimary_stableStem_108`, `stableStem_108`
 - Source: this atlas, data/ext/motivic-c-large.csv.gz, (109,5): one class, of weight 57, not killed by a power of tau
 - Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. Both tables have one class, of weight 57, not killed by a power of tau.
 
@@ -932,7 +932,7 @@ The class $`D_{11}` alone (table over $`\mathbb{C}`).
 Over C and in weight 57, page 2 is zero at (108,8).
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_109`, `stableStem_109`
+- Used in: `twoPrimary_stableStem_109`, `stableStem_109`, `twoPrimary_stableStem_108`, `stableStem_108`
 - Source: this atlas, data/ext/motivic-c-large.csv.gz: no class at (108,8)
 - Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. No class at (108,8) in any weight, so also no multiple of tau.
 
@@ -953,7 +953,7 @@ Nothing in $`(108, 8)` in this weight (table over $`\mathbb{C}`).
 Over C and in weight 57 no class of page 2 at (109,5), (108,7), (108,9) or (108,10) is killed by a power of tau. So setting tau to 1 is injective there.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_109`, `stableStem_109`
+- Used in: `twoPrimary_stableStem_109`, `stableStem_109`, `twoPrimary_stableStem_108`, `stableStem_108`
 - Source: this atlas, data/ext/motivic-c-large.csv.gz, these four positions, column tau_torsion
 - Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. No torsion at the four positions in either table, and as many classes as in the classical sequence.
 
@@ -975,7 +975,7 @@ No class at these positions is killed by a power of $`\tau` (table over $`\mathb
 No class of page 2 over C at (109,5) in weight 57 but zero is tau times another, because weight 58 is zero there. So the map to the cofibre of tau is injective.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_109`, `stableStem_109`
+- Used in: `twoPrimary_stableStem_109`, `stableStem_109`, `twoPrimary_stableStem_108`, `stableStem_108`
 - Source: this atlas, data/ext/motivic-c-large.csv.gz, (109,5): one class, of weight 57
 - Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. No class of weight 58 at (109,5); the kernel of the map to the cofibre is the image of tau.
 
@@ -1312,5 +1312,278 @@ def plans3 : List StemPlan :=
 <details><summary>The comment in Lean</summary>
 
 If there is a cyclic summand and something above it, then some element that is killed by $`p^k` generates the group modulo the higher filtration.
+
+</details>
+
+## `rows-108`
+
+The Adams spectral sequence of the sphere at 2 has in stem 108 these 53 classes on its page 2, one of them in filtration 7. The differentials out of the stem have these ranks, but nothing is said about d_r on filtration 7 for r >= 4. The lines that are hit are used for their number on page 2 only: that they are hit is deduced from the table of the stem 109. The d_5 onto filtration 10 is not in the file; it is that deduction.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_108`, `stableStem_108`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stem 108; the one undetermined line is (108,7), level 9996
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- Read again on 2026-12-26 by a fourth fresh agent (claude-opus-5-6): **confirmed**. 53 lines. The Lean list differs from the file only in the open line of filtration 7 and in the hit line of filtration 10, and the claim names both. The orders are right for every r and s that the statement covers. The only other open differential at this stem is that of D_11, coming in.
+
+In Lean (`TwoPrimary108.lean`, `rest108`, fingerprint `2eed792db18d`):
+
+```lean
+def rest108 : List Row :=
+  [(6, .permanent), (6, .supports 2), (9, .supports 2), (10, .permanent), (10, .hit 5),
+    (11, .hit 2), (11, .supports 3), (13, .permanent), (14, .supports 2), (15, .hit 3),
+    (15, .supports 2), (16, .hit 2), (16, .hit 2), (16, .supports 2), (17, .hit 2),
+    (17, .supports 2), (17, .supports 4), (18, .supports 2), (19, .hit 2), (19, .supports 3),
+    (20, .hit 2), (20, .supports 2), (21, .hit 2), (21, .supports 4), (22, .hit 2), (22, .hit 2),
+    (23, .supports 2), (24, .hit 2), (24, .hit 3), (26, .supports 2), (27, .hit 2), (27, .hit 4),
+    (30, .hit 2), (30, .supports 4), (31, .hit 2), (32, .supports 2), (33, .hit 3),
+    (33, .supports 2), (33, .supports 4), (34, .hit 2), (34, .supports 2), (35, .hit 2),
+    (35, .hit 4), (36, .hit 2), (36, .hit 3), (37, .hit 2), (38, .hit 2), (39, .hit 4),
+    (42, .supports 3), (48, .hit 4), (49, .hit 2), (50, .hit 2)]
+
+def rows108 (r : ℤ) : List Row := (7, .supports r) :: rest108
+
+  card_two : ∀ s, Nat.card (StemSpectralSequence.group map.Y.E 2 (108, s)) =
+    2 ^ (rows108 4).countP (·.1 = s)
+
+  card_out : ∀ r (hr : 2 ≤ r) s, (s = 7 → r < 4) →
+    Nat.card (StemSpectralSequence.diff map.Y.E r (108, s) (107, s + r)).range =
+      2 ^ (rows108 4).count (s, .supports r)
+```
+
+<details><summary>The comment in Lean</summary>
+
+The lines of the stem $`108`, without the open one in filtration $`7`.
+
+</details>
+
+## `ten-108`
+
+Both classes of stem 108 in filtration 10 come from S/2: h_1 Delta h_6 g is the image on page 2 of a permanent cycle in (109,10) of S/2, and h_0 h_3 x_{101,8} detects the image of an element of S/2 that is detected in (109,9). The second is a row with a jump, a statement about homotopy. One combination of the two classes is hit; Lean does not need to know which.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_108`, `stableStem_108`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, stem 109, iC = 1: (109,10) level 10000 and (109,9) level 9999; C2_AdamsE2_ss.csv, stem 109; S0_AdamsE2_ss.csv, (108,10): two permanent classes
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- Source: Lin, Wang, Xu, arXiv 2412.10879v2, Proposition 2.5(1), p. 8: what an extension says about elements
+- Read again on 2026-12-26 by a fourth fresh agent (claude-opus-5-6): **confirmed**. Take for J the span of h_0 h_3 x_{101,8}. The table gives the jump only up to images of jump 0, but the other class also lifts, so this can be repaired. All four permanent cycles are covered, and a target that is hit does no harm.
+
+In Lean (`TwoPrimary108.lean`, `Stem108Two.ten`, fingerprint `ca914c548804`):
+
+```lean
+  ten : FilledRows map.φ 10
+
+structure FilledRows {n : ℤ} {X Y : ConvergingStem n} (φ : X ⟶ Y) (t : ℤ) where
+  /-- The span of the targets of the rows with a jump. -/
+  J : AddSubgroup ((Y.E.page 2).X (n, t))
+  /-- *The rows of jump $`0`*: up to rows with a jump, a permanent cycle is $`f_*(a)` on the page
+  $`2`, for a permanent cycle $`a`. -/
+  row : ∀ b ∈ permanentCycles Y.E (n, t), ∃ a ∈ permanentCycles X.E (n, t),
+    b - onPageTwo φ t a ∈ J
+  /-- *The rows with a jump*: a target detects some $`f(y)`. This is about homotopy. -/
+  jump : ∀ b ∈ J, ∃ y, DetectsAt t b (onGroups φ y)
+```
+
+<details><summary>The comment in Lean</summary>
+
+Both classes in filtration $`10` come from $`S/2` (table).
+
+</details>
+
+## `lifts-108-two`
+
+In filtration 6 and in filtration 13 of stem 108 there is one class that is the image, on page 2, of a permanent cycle of S/2 in stem 109 and the same filtration; neither is hit in the sphere. For filtration 13 this uses that the d_5 on D_{11} is not zero (the cards on the facts over C): the table alone would allow a d_8 from (109,5).
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_108`, `stableStem_108`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, stem 109, iC = 1, the lines of level 10000 in filtrations 6 and 13; S0_AdamsE2_ss.csv, stem 108; C2_AdamsE2_ss.csv, stem 109
+- Source: this atlas, scripts/conditional_map.py computes the images on page 2 from the relations of the data set and the names of its generators
+- Read again on 2026-12-26 by a fourth fresh agent (claude-opus-5-6): **partly**. The two images, computed again, are right and the classes of S/2 are permanent. That nothing hits (108,13) does not follow from the table: it leaves D_11 in (109,5) open from d_5 on, so a d_8 is not excluded. It needs that d_5(D_11) is not zero. *Since then:* The claim names this now. The fact is a hypothesis of the same theorem, so nothing is added.
+
+In Lean (`TwoPrimary108.lean`, `lifts108`, fingerprint `4e1d3c7b684b`):
+
+```lean
+def lifts108 : List (ℤ × ℤ) := [(6, 0), (13, 0)]
+```
+
+<details><summary>The comment in Lean</summary>
+
+The two rows of jump $`0` outside the filtration $`10`.
+
+</details>
+
+## `tower-step`
+
+Two steps of the Adams tower of the sphere and the multiplication by 2 between them: the groups, the boundaries, that the multiplication factors through the next step and commutes with the boundaries, and two pieces of exactness. For the stem 108 it is s = 6, n = 108, and a = x_{108,6}. The fields reads and lifts have cards of their own.
+
+- Kind: standard
+- Used in: `twoPrimary_stableStem_108`, `stableStem_108`
+- Source: Ravenel, Complex cobordism, 2nd ed., 2.1.3 (p. 42), (2.1.5) and (2.1.6) (p. 43), the diagram (2.1.9) and the text after it (p. 44), 2.2.10 (p. 51): the tower and its exact sequences. No place found for the multiplication by 2 that is compatible with the tower; proof in conditional-stems.md, section 16
+- Read again on 2026-12-26 by a fourth fresh agent (claude-opus-5-6): **confirmed**. True for the canonical tower, by a proof of the reader. The places named in Ravenel did not support it: Lemma 3.1.3(b) is about h_0 times a permanent cycle, and x_{108,6} is not one. Lean does not tie the six groups to the spectral sequences. *Since then:* The sources are corrected, and the proof is in conditional-stems.md, section 16.
+
+In Lean (`DoublingLemma.lean`, `DoublingStep`, fingerprint `79a3927e9c95`):
+
+```lean
+structure DoublingStep (E C : StemSpectralSequence) (x z : ℤ × ℤ) where
+  /-- $`\pi_n(S_{s+1})`. -/
+  A : Type
+  /-- $`\pi_n(S_s/S_{s+2})`. -/
+  Q₀ : Type
+  /-- $`\pi_n(S_{s+1}/S_{s+3})`. -/
+  Q₁ : Type
+  /-- $`\pi_n(S_{s+2}/S_{s+3})`. -/
+  L : Type
+  /-- $`\pi_{n-1}(S_{s+2})`. -/
+  B₀ : Type
+  /-- $`\pi_{n-1}(S_{s+3})`. -/
+  B₁ : Type
+  [groupA : AddCommGroup A]
+  [groupQ₀ : AddCommGroup Q₀]
+  [groupQ₁ : AddCommGroup Q₁]
+  [groupL : AddCommGroup L]
+  [groupB₀ : AddCommGroup B₀]
+  [groupB₁ : AddCommGroup B₁]
+  /-- The boundary of the first quotient. -/
+  δ₀ : Q₀ →+ B₀
+  /-- The boundary of the second quotient. -/
+  δ₁ : Q₁ →+ B₁
+  /-- The multiplication by $`2`, which raises the filtration, on the quotients. -/
+  m : Q₀ →+ Q₁
+  /-- The same on $`S_{s+2} \to S_{s+3}`. -/
+  m' : B₀ →+ B₁
+  /-- The projection $`S_{s+1} \to S_{s+1}/S_{s+3}`. -/
+  j : A →+ Q₁
+  /-- The inclusion of $`S_{s+2}/S_{s+3}`. -/
+  k : L →+ Q₁
+  /-- The map of the tower, $`S_{s+3} \to S_{s+2}`. -/
+  i : B₁ →+ B₀
+  /-- The multiplication commutes with the boundaries (standard). -/
+  comm : ∀ q, δ₁ (m q) = m' (δ₀ q)
+  /-- Followed by the map of the tower it is the multiplication by $`2` (standard). -/
+  i_m' : ∀ y, i (m' y) = 2 • y
+  /-- Exactness (standard). -/
+  δ₁_j : ∀ ξ, δ₁ (j ξ) = 0
+  /-- Exactness (standard): the boundary of $`S_{s+2}/S_{s+3}` goes to zero in $`S_{s+2}`. -/
+  i_δ₁_k : ∀ l, i (δ₁ (k l)) = 0
+  /-- A lift of $`a`; it exists because $`a` is a class on the page $`2`. -/
+  a : Q₀
+  /-- *How $`x` is read* (standard): twice the lift of $`a` stands for $`h_0a`. So if $`x` detects
+  $`\xi`, the two differ by something of higher filtration, after a change of $`\xi`. -/
+  reads : ∀ c ∈ permanentCycles E x, c ≠ 0 → ∃ ξ l, m a = j ξ + k l
+  /-- *How $`b` is read* (standard; uses $`b \neq 0`): the boundary of the lift of $`a` is detected
+  by $`b`. If it is killed by $`2`, it lifts to $`S/2`, and the class of the lift is over $`b`. -/
+  lifts : 2 • δ₀ a = 0 → ∃ c ∈ permanentCycles C z, c ≠ 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+*Two steps of the Adams tower and the multiplication by $`2`.* The tower is $`S = S_0 \leftarrow S_1 \leftarrow \dots`, and $`a` is a class of filtration $`s` in the stem $`n`. `E` is the spectral sequence of $`S`, with $`x = h_0a` at the position `x`; `C` is that of $`S/2`, with the classes over $`b = d_2(a)` at the position `z`.
+
+</details>
+
+## `tower-reads`
+
+Let the lift of a class a to the quotient of two steps of the tower be given. If h_0 a is not zero on page 2 and a permanent cycle, then twice the lift is, up to an element of the next filtration, the image of a homotopy element. For the stem 108: a = x_{108,6}, h_0 a is the one class of (108,7), and twice the lift stands for it.
+
+- Kind: ours, from standard facts
+- Used in: `twoPrimary_stableStem_108`, `stableStem_108`
+- Source: this atlas, research/stems-push.md, section 12, the lemma and its proof
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_basis.csv and _relations.csv: h_0 x_{108,6} is the basis element of (108,7)
+- Read again on 2026-12-26 by a fourth fresh agent (claude-opus-5-6): **confirmed**. Confirmed by a proof of the reader, made without ours. It uses that h_0 x_{108,6} is the only class of (108,7) but zero; with a second class the statement could fail.
+
+In Lean (`DoublingLemma.lean`, `DoublingStep.reads`, fingerprint `8decd43387ad`):
+
+```lean
+  reads : ∀ c ∈ permanentCycles E x, c ≠ 0 → ∃ ξ l, m a = j ξ + k l
+```
+
+<details><summary>The comment in Lean</summary>
+
+*How $`x` is read* (standard): twice the lift of $`a` stands for $`h_0a`. So if $`x` detects $`\xi`, the two differ by something of higher filtration, after a change of $`\xi`.
+
+</details>
+
+## `tower-lifts`
+
+The boundary y of the lift of a is detected by b = d_2(a). If 2y = 0, then y lifts to S/2 smash the tower, and the lift is detected by a permanent cycle of S/2 that goes to b on the top cell; it is not zero because b is not. For the stem 108: b = h_0 x_{107,7} in (107,8), and the class of S/2 is in (108,8), written (107,8) in Lean.
+
+- Kind: ours, from standard facts
+- Used in: `twoPrimary_stableStem_108`, `stableStem_108`
+- Source: this atlas, research/stems-push.md, section 12, the lemma and its proof
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (108,6): d_2 of the class 0 is the class of (107,8)
+- Read again on 2026-12-26 by a fourth fresh agent (claude-opus-5-6): **confirmed**. Confirmed by a proof of the reader, made without ours. It uses only that d_2(x_{108,6}) = h_0 x_{107,7} is not zero. That h_0 kills this class holds, but is not needed.
+
+In Lean (`DoublingLemma.lean`, `DoublingStep.lifts`, fingerprint `702d9a159b21`):
+
+```lean
+  lifts : 2 • δ₀ a = 0 → ∃ c ∈ permanentCycles C z, c ≠ 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+*How $`b` is read* (standard; uses $`b \neq 0`): the boundary of the lift of $`a` is detected by $`b`. If it is killed by $`2`, it lifts to $`S/2`, and the class of the lift is over $`b`.
+
+</details>
+
+## `moore-108-order`
+
+The page 2 of S/2 has one class in stem 108 and filtration 8; it lies over h_0 x_{107,7}. In Lean the stem is lowered by 1.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_108`, `stableStem_108`
+- Source: Lin, Wang, Xu, Zenodo 14875701, C2_AdamsE2_basis.csv, (108,8): one line, the generator with the name (h_0 (x_{107,7})[1])
+- Read again on 2026-12-26 by a fourth fresh agent (claude-opus-5-6): **confirmed**. The order is right, also by the long exact sequence. The class is a generator with this name, not h_0 times a class, which does not exist. *Since then:* The wording of the source is corrected.
+
+In Lean (`TwoPrimary108.lean`, `Stem108Two.card_moore`, fingerprint `f54b73d42962`):
+
+```lean
+  card_moore : Nat.card (StemSpectralSequence.group map.X.E 2 (107, 8)) = 2
+```
+
+<details><summary>The comment in Lean</summary>
+
+One class of $`S/2` in the stem $`108` and filtration $`8` (table).
+
+</details>
+
+## `moore-108-d5`
+
+The class of S/2 in stem 108 and filtration 8 supports a d_5 that is not zero, into (107,13). The whole claim that h_0 x_{108,6} is not a permanent cycle rests on it.
+
+- Kind: table, one machine proof
+- Used in: `twoPrimary_stableStem_108`, `stableStem_108`
+- Source: Lin, Wang, Xu, Zenodo 14875701, C2_AdamsE2_ss.csv, (108,8): level 9995; Table of Proofs, rows 2434785 and 2434786, and 2419584 and 2419585 (the last two: d_5(x_{111,9,2}) = h_2 x_{107,13} in the sphere)
+- Read again on 2026-12-26 by a fourth fresh agent (claude-opus-5-6): **confirmed**. In the table. That the class is no permanent cycle also follows from the d_5 of x_{111,9,2} in the sphere, since h_2 times the class is the image of x_{111,9,2}. That differential has a machine proof through another spectrum, which was not traced. *Since then:* The two rows with the reasons are added to the sources.
+
+In Lean (`TwoPrimary108.lean`, `Stem108Two.diff_moore`, fingerprint `acf85af10265`):
+
+```lean
+  diff_moore : StemSpectralSequence.diff map.X.E 5 (107, 8) (106, 13) ≠ 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+*It supports a $`d_5`* (table).
+
+</details>
+
+## `d9-108`
+
+At 3 the class of (108,4) is beta_2 beta_{6/3}, a product of permanent cycles, so d_9 from it to (107,13) is zero. A second reason needs no name for the class: (107,13) is gone from page 6 on.
+
+- Kind: print
+- Used in: `threePrimary_stableStem_108`, `stableStem_108`
+- Source: Ravenel, Complex cobordism, 2nd ed., Table A3.4 (p. 369), stem 108: beta_2 beta_{6/3} is in the list of the cokernel of J
+- Source: Belmont, Shimomura, arXiv 2109.01059v2, (1.1), for beta_{6/3}
+- Read again on 2026-12-26 by a fourth fresh agent (claude-opus-5-6): **confirmed**. Both factors are permanent cycles. No source read says that the product generates the group. It is not needed: beta_1^8 beta_2 in (106,18) must be hit by a d_5 from (107,13), which has order 3 and is so gone from page 6 on. *Since then:* The second reason is added to the claim.
+
+In Lean (`TwoPrimary108.lean`, `D9Zero`, fingerprint `6ca71b53e30e`):
+
+```lean
+def D9Zero (E : StemSpectralSequence) : Prop := E.diff 9 (108, 4) (107, 13) = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+(P3) *Print.* The class $`\beta_2\beta_{6/3}` in filtration $`4` is a product of permanent cycles, so its $`d_9` is zero. The table alone would allow a $`d_9` onto $`(107, 13)`.
 
 </details>

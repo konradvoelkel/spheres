@@ -76,6 +76,9 @@ import AtlasOfSpheres.Theory.Conditional.CompleteStems
 import AtlasOfSpheres.Theory.Conditional.Transfer
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary109
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary109Model
+import AtlasOfSpheres.Theory.Conditional.DoublingLemma
+import AtlasOfSpheres.Theory.Conditional.TwoPrimary108
+import AtlasOfSpheres.Theory.Conditional.TwoPrimary108Model
 import AtlasOfSpheres.Theory.Conditional.RankTable
 import AtlasOfSpheres.Theory.Conditional.RankTableCheck
 import AtlasOfSpheres.Theory.Conditional.ThreePrimaryTable
