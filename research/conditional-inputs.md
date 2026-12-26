@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 40 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 48 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 35 confirmed, 5 partly.
+State: 35 confirmed, 8 not read again, 5 partly.
 
 ## `rows-110`
 
@@ -1033,5 +1033,284 @@ In Lean (`TwoPrimary109.lean`, `OverC.diff_T`, fingerprint `8fb6062f73ce`):
 <details><summary>The comment in Lean</summary>
 
 *It has a $`d_5` that is not zero* (the same table).
+
+</details>
+
+## `range-orders`
+
+The Adams–Novikov E_2 page at 3 has in the stems 108 to 159 these orders (the exponent of 3 is listed) and nothing else.
+
+- Kind: table
+- Used in: `threePrimary_stem`, `threePrimary_stableStem_141`, `threePrimary_stableStem_129`
+- Source: this atlas, data/ext/adams-novikov-3.json for s from 2 on (a test compares)
+- Source: Ravenel, Complex cobordism, 2nd ed., line 1 is the image of J: Theorem 5.2.6(b) (p. 160) with (a), and Theorem 1.1.13 (p. 5)
+- **Not read again yet**
+
+In Lean (`RankTable.lean`, `Holds.order`, fingerprint `20d93d927943`):
+
+```lean
+  order : ∀ n s, T.first - 1 ≤ n → n ≤ T.last + 1 →
+    Nat.card (E.group 2 (n, s)) = p ^ T.length (n, s)
+
+def lengths3 : List ((ℤ × ℤ) × ℕ) :=
+  [((108, 4), 1), ((108, 12), 2), ((109, 3), 2), ((109, 7), 2), ((109, 19), 1), ((110, 2), 1),
+   ((110, 6), 1), ((110, 14), 1), ((110, 22), 1), ((111, 1), 1), ((111, 9), 2), ((111, 13), 1),
+   ((112, 4), 1), ((112, 8), 2), ((112, 16), 1), ((113, 3), 1), ((113, 11), 1), ((113, 23), 1),
+   ((114, 2), 1), ((114, 10), 2), ((114, 18), 1), ((115, 1), 1), ((115, 5), 3), ((115, 9), 1),
+   ((115, 13), 1), ((115, 17), 1), ((116, 4), 3), ((116, 8), 1), ((116, 12), 1), ((116, 20), 1),
+   ((117, 3), 2), ((117, 7), 1), ((117, 15), 1), ((117, 19), 1), ((118, 2), 1), ((118, 6), 1),
+   ((118, 14), 2), ((119, 1), 2), ((119, 5), 2), ((119, 9), 2), ((119, 21), 1), ((120, 4), 1),
+   ((120, 8), 1), ((120, 16), 1), ((120, 24), 1), ((121, 3), 1), ((121, 11), 2), ((121, 15), 1),
+   ((122, 2), 2), ((122, 6), 1), ((122, 10), 2), ((122, 18), 1), ((123, 1), 1), ((123, 5), 1),
+   ((123, 13), 1), ((123, 25), 1), ((124, 12), 2), ((124, 20), 1), ((125, 3), 1), ((125, 7), 2),
+   ((125, 11), 1), ((125, 15), 1), ((125, 19), 1), ((126, 2), 1), ((126, 6), 2), ((126, 10), 1),
+   ((126, 14), 1), ((126, 22), 1), ((127, 1), 1), ((127, 5), 1), ((127, 9), 1), ((127, 17), 1),
+   ((127, 21), 1), ((128, 8), 1), ((128, 16), 2), ((129, 3), 2), ((129, 7), 1), ((129, 11), 2),
+   ((129, 23), 1), ((130, 2), 2), ((130, 6), 2), ((130, 10), 1), ((130, 18), 1), ((130, 26), 1),
+   ((131, 1), 2), ((131, 5), 1), ((131, 13), 2), ((131, 17), 1), ((132, 4), 1), ((132, 8), 1),
+   ((132, 12), 2), ((132, 20), 1), ((133, 3), 2), ((133, 7), 1), ((133, 15), 1), ((133, 27), 1),
+   ((134, 2), 1), ((134, 14), 2), ((134, 22), 1), ((135, 1), 1), ((135, 9), 2), ((135, 13), 1),
+   ((135, 17), 1), ((135, 21), 1), ((136, 4), 1), ((136, 8), 1), ((136, 12), 1), ((136, 16), 1),
+   ((136, 24), 1), ((137, 3), 1), ((137, 11), 1), ((137, 19), 1), ((137, 23), 1), ((138, 2), 1),
+   ((138, 6), 2), ((138, 10), 1), ((138, 18), 2), ((139, 1), 1), ((139, 5), 1), ((139, 9), 1),
+   ((139, 13), 2), ((139, 25), 1), ((140, 4), 2), ((140, 8), 1), ((140, 12), 1), ((140, 20), 1),
+   ((140, 28), 1), ((141, 3), 3), ((141, 7), 1), ((141, 15), 2), ((141, 19), 1), ((142, 6), 1),
+   ((142, 10), 1), ((142, 14), 2), ((142, 22), 1), ((143, 1), 3), ((143, 5), 2), ((143, 9), 1),
+   ((143, 17), 1), ((143, 29), 1), ((144, 4), 2), ((144, 16), 2), ((144, 24), 1), ((145, 7), 1),
+   ((145, 11), 2), ((145, 15), 1), ((145, 19), 1), ((145, 23), 1), ((146, 6), 2), ((146, 10), 1),
+   ((146, 14), 1), ((146, 18), 1), ((146, 26), 1), ((147, 1), 1), ((147, 5), 1), ((147, 13), 1),
+   ((147, 21), 1), ((147, 25), 1), ((148, 4), 1), ((148, 8), 1), ((148, 12), 1), ((148, 20), 2),
+   ((149, 7), 2), ((149, 11), 1), ((149, 15), 2), ((149, 27), 1), ((150, 6), 1), ((150, 10), 1),
+   ((150, 14), 1), ((150, 22), 1), ((150, 30), 1), ((151, 1), 1), ((151, 5), 1), ((151, 9), 1),
+   ((151, 17), 2), ((151, 21), 1), ((152, 8), 1), ((152, 12), 1), ((152, 16), 2), ((152, 24), 1),
+   ((153, 3), 1), ((153, 7), 3), ((153, 11), 1), ((153, 19), 1), ((153, 31), 1), ((154, 2), 1),
+   ((154, 6), 1), ((154, 18), 2), ((154, 26), 1), ((155, 1), 2), ((155, 13), 2), ((155, 17), 1),
+   ((155, 21), 1), ((155, 25), 1), ((156, 4), 1), ((156, 8), 2), ((156, 12), 1), ((156, 16), 1),
+   ((156, 20), 1), ((156, 28), 1), ((157, 3), 1), ((157, 7), 1), ((157, 15), 1), ((157, 23), 1),
+   ((157, 27), 1), ((158, 10), 1), ((158, 14), 1), ((158, 22), 2), ((159, 1), 1), ((159, 5), 1),
+   ((159, 9), 1), ((159, 13), 1), ((159, 17), 2), ((159, 29), 1)]
+```
+
+<details><summary>The comment in Lean</summary>
+
+The orders on the page $`2`.
+
+</details>
+
+## `range-ranks`
+
+These 89 differentials have an image of order 3 to the listed rank. 77 are products of eight printed differentials with permanent cycles, or sums of such; six follow by division, three by the product rule with beta_{3/3}, three by a count of ranks.
+
+- Kind: print, linearity, table; twelve lines ours
+- Used in: `threePrimary_stem`, `threePrimary_stableStem_141`, `threePrimary_stableStem_129`
+- Source: this atlas, research/conditional-three-primary.csv, a reason and a source for each line; the ledger of research/stems-push.md §7
+- Source: Ravenel, Complex cobordism, 2nd ed., 4.4.22; p. 280; Theorem 7.5.3
+- Source: Belmont, Shimomura, arXiv 2109.01059v2, Table 1 (p. 7), Lemma 3.4 (p. 8)
+- **Not read again yet**
+
+In Lean (`RankTable.lean`, `Holds.rank`, fingerprint `1a6f3dbc5958`):
+
+```lean
+  rank : ∀ e ∈ T.ranks, ∀ hr : 2 ≤ e.1.1,
+    Nat.card (E.diff e.1.1 e.1.2 (e.1.2 + (-1, e.1.1))).range = p ^ T.rank e.1.1 e.1.2
+
+def ranks3 : List ((ℤ × ℤ × ℤ) × ℕ) :=
+  [((5, 108, 12), 1), ((5, 109, 7), 1), ((5, 110, 14), 1), ((9, 111, 13), 1), ((5, 112, 4), 1),
+   ((5, 113, 11), 1), ((5, 114, 18), 1), ((5, 115, 5), 2), ((5, 116, 4), 1), ((5, 116, 8), 1),
+   ((5, 116, 12), 1), ((5, 117, 15), 1), ((5, 118, 14), 1), ((5, 119, 9), 1), ((5, 120, 16), 1),
+   ((9, 121, 15), 1), ((9, 122, 2), 1), ((5, 122, 6), 1), ((5, 123, 5), 1), ((5, 123, 13), 1),
+   ((5, 124, 20), 1), ((5, 125, 7), 2), ((5, 126, 6), 1), ((5, 126, 10), 1), ((5, 126, 14), 1),
+   ((5, 127, 17), 1), ((5, 128, 16), 1), ((5, 129, 3), 1), ((5, 129, 11), 1), ((5, 130, 2), 1),
+   ((5, 130, 6), 1), ((5, 130, 18), 1), ((5, 131, 5), 1), ((9, 131, 17), 1), ((9, 132, 4), 1),
+   ((5, 132, 8), 1), ((9, 133, 3), 1), ((5, 133, 7), 1), ((5, 133, 15), 1), ((5, 134, 22), 1),
+   ((5, 135, 9), 2), ((5, 136, 8), 1), ((5, 136, 12), 1), ((5, 136, 16), 1), ((5, 137, 19), 1),
+   ((5, 138, 6), 1), ((5, 138, 18), 1), ((5, 139, 5), 1), ((5, 139, 13), 1), ((5, 140, 4), 1),
+   ((5, 140, 8), 1), ((5, 140, 20), 1), ((5, 141, 7), 1), ((9, 141, 19), 1), ((9, 142, 6), 1),
+   ((5, 142, 10), 1), ((9, 143, 5), 1), ((5, 143, 9), 1), ((5, 143, 17), 1), ((5, 144, 24), 1),
+   ((5, 145, 11), 2), ((5, 146, 10), 1), ((5, 146, 14), 1), ((5, 146, 18), 1), ((5, 147, 21), 1),
+   ((5, 148, 8), 1), ((5, 148, 20), 1), ((5, 149, 7), 1), ((5, 149, 15), 1), ((5, 150, 6), 1),
+   ((5, 150, 10), 1), ((5, 150, 22), 1), ((5, 151, 9), 1), ((9, 151, 21), 1), ((9, 152, 8), 1),
+   ((5, 152, 12), 1), ((9, 153, 7), 1), ((5, 153, 11), 1), ((5, 153, 19), 1), ((5, 154, 26), 1),
+   ((5, 155, 13), 2), ((5, 156, 12), 1), ((5, 156, 16), 1), ((5, 156, 20), 1), ((5, 157, 23), 1),
+   ((5, 158, 10), 1), ((5, 158, 22), 1), ((5, 159, 9), 1), ((5, 159, 17), 1)]
+```
+
+<details><summary>The comment in Lean</summary>
+
+The differentials that are not zero.
+
+</details>
+
+## `range-zeros`
+
+These 22 differentials are zero, because the whole group at the source consists of permanent cycles: image of J (9), beta_{9/8}, beta_{9/6}, x_153, beta_10 and products (9).
+
+- Kind: print, table
+- Used in: `threePrimary_stem`, `threePrimary_stableStem_141`, `threePrimary_stableStem_129`
+- Source: this atlas, research/conditional-three-primary.csv, a reason and a source for each line; the ledger of research/stems-push.md §7
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 5.3.7(a) (p. 167); Table A3.4
+- Source: Belmont, Shimomura, arXiv 2109.01059v2, Theorem 5.1 (pp. 2 and 15), Lemma 4.3 (p. 13), Lemmas 3.3 and 3.4 (p. 8)
+- Source: Wan, arXiv 2611.26621, Theorem 1.1, for x_153; as the ledger cites it, no copy at hand
+- Source: Behrens, Pemmaraju 2004, Corollary 1.2, for beta_10; as Belmont and Shimomura cite it (p. 15), no copy at hand
+- **Not read again yet**
+
+In Lean (`RankTable.lean`, `Holds.zero`, fingerprint `5177fdbfa61f`):
+
+```lean
+  zero : ∀ z ∈ T.zeros, ∀ hr : 2 ≤ z.1, E.diff z.1 z.2 (z.2 + (-1, z.1)) = 0
+
+def zeros3 : List (ℤ × ℤ × ℤ) :=
+  [(5, 110, 2), (5, 111, 1), (5, 112, 8), (5, 113, 3), (5, 118, 2), (5, 119, 1), (5, 120, 4),
+   (5, 121, 3), (5, 122, 10), (9, 123, 1), (5, 127, 1), (5, 131, 1), (5, 132, 12), (5, 139, 1),
+   (5, 142, 14), (5, 143, 1), (5, 147, 1), (5, 152, 16), (5, 153, 3), (5, 154, 2), (5, 155, 1),
+   (5, 157, 3)]
+```
+
+<details><summary>The comment in Lean</summary>
+
+The differentials that are assumed to be zero.
+
+</details>
+
+## `range-killed`
+
+From filtration 2 on, 3 kills the E_2 page in the stems 109 to 158 except at (129,3), (130,2) and (141,3).
+
+- Kind: table
+- Used in: `threePrimary_stem`, `threePrimary_stableStem_141`, `threePrimary_stableStem_129`
+- Source: this atlas, data/ext/adams-novikov-3.json, the exponents of the groups (a test compares)
+- **Not read again yet**
+
+In Lean (`ThreePrimaryRange.lean`, `RangeInputs.killed`, fingerprint `ab3766c60484`):
+
+```lean
+  killed : ∀ n s, 109 ≤ n → n ≤ 158 → 2 ≤ s → (n, s) ∉ notKilled3 →
+    ∀ g : E.group 2 (n, s), 3 • g = 0
+
+def notKilled3 : List (ℤ × ℤ) :=
+  [(129, 3), (130, 2), (141, 3)]
+```
+
+<details><summary>The comment in Lean</summary>
+
+From filtration 2 on, $`3` kills the page $`2` except at three places.
+
+</details>
+
+## `range-cyclic`
+
+Filtration 1 of the E_2 page is cyclic in each stem.
+
+- Kind: print
+- Used in: `threePrimary_stem`, `threePrimary_stableStem_141`, `threePrimary_stableStem_129`
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 5.2.6(a) and (b) (p. 160)
+- **Not read again yet**
+
+In Lean (`ThreePrimaryRange.lean`, `RangeInputs.cyclic`, fingerprint `d22aa8e64236`):
+
+```lean
+  cyclic : ∀ n, 109 ≤ n → n ≤ 158 → IsAddCyclic (E.group 2 (n, 1))
+```
+
+<details><summary>The comment in Lean</summary>
+
+Filtration 1 is cyclic: it is the image of $`J`.
+
+</details>
+
+## `range-cyclic-141`
+
+The group at (141,3) of the E_2 page is cyclic, of order 27.
+
+- Kind: table
+- Used in: `threePrimary_stem`, `threePrimary_stableStem_141`
+- Source: this atlas, data/ext/adams-novikov-3.json, s = 3, t = 36
+- **Not read again yet**
+
+In Lean (`ThreePrimaryRange.lean`, `RangeInputs.cyclic_141`, fingerprint `9785e451b447`):
+
+```lean
+  cyclic_141 : IsAddCyclic (E.group 2 (141, 3))
+```
+
+<details><summary>The comment in Lean</summary>
+
+The group of order 27 at $`(141, 3)` is cyclic.
+
+</details>
+
+## `range-lifts`
+
+In 15 stems every surviving class in the lower listed filtration is detected by an element killed by 3.
+
+- Kind: ours, from print
+- Used in: `threePrimary_stem`
+- Source: this atlas, research/conditional-three-primary.csv, a reason and a source for each line; the ledger of research/stems-push.md §7
+- Source: Belmont, Shimomura, arXiv 2109.01059v2, Lemma 4.3 (p. 13), for beta_{9/j} from S/3; Lemma 5.6 (p. 17)
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 2.3.4(a) and (c) (p. 54); Table A3.4
+- Source: Wan, arXiv 2611.26621, Theorem 1.1, for x_153; as the ledger cites it, no copy at hand
+- **Not read again yet**
+
+In Lean (`RankTable.lean`, `Extensions.lifts`, fingerprint `0829713cb794`):
+
+```lean
+  lifts : ∀ s ∈ P.lifts, C.stage s ≤ C.stage (s + 1) ⊔ killedBy G p
+
+def plans3 : List StemPlan :=
+  [⟨109, 1, 0, 3, [3]⟩, ⟨110, 1, 0, 2, [2]⟩, ⟨111, 1, 1, 1, []⟩, ⟨112, 1, 0, 2, []⟩,
+   ⟨113, 1, 0, 1, []⟩, ⟨114, 1, 0, 1, []⟩, ⟨115, 1, 1, 1, []⟩, ⟨116, 1, 0, 2, []⟩,
+   ⟨117, 1, 0, 3, [3]⟩, ⟨118, 1, 0, 2, [2]⟩, ⟨119, 1, 2, 3, [5]⟩, ⟨120, 1, 0, 2, [4]⟩,
+   ⟨121, 1, 0, 1, []⟩, ⟨122, 1, 0, 2, [2]⟩, ⟨123, 1, 1, 0, []⟩, ⟨124, 1, 0, 0, []⟩,
+   ⟨125, 1, 0, 1, []⟩, ⟨126, 1, 0, 2, [2]⟩, ⟨127, 1, 1, 2, [5]⟩, ⟨128, 1, 0, 0, []⟩,
+   ⟨129, 1, 0, 1, []⟩, ⟨130, 1, 0, 2, [2]⟩, ⟨131, 1, 2, 0, []⟩, ⟨132, 1, 0, 0, []⟩,
+   ⟨133, 1, 0, 1, []⟩, ⟨134, 1, 0, 1, []⟩, ⟨135, 1, 1, 0, []⟩, ⟨136, 1, 0, 1, []⟩,
+   ⟨137, 1, 0, 1, []⟩, ⟨138, 1, 0, 2, [2]⟩, ⟨139, 1, 1, 0, []⟩, ⟨140, 1, 0, 1, []⟩,
+   ⟨141, 3, 3, 0, []⟩, ⟨142, 1, 0, 0, []⟩, ⟨143, 1, 3, 1, []⟩, ⟨144, 1, 0, 2, []⟩,
+   ⟨145, 1, 0, 1, []⟩, ⟨146, 1, 0, 2, []⟩, ⟨147, 1, 1, 1, []⟩, ⟨148, 1, 0, 1, []⟩,
+   ⟨149, 1, 0, 1, []⟩, ⟨150, 1, 0, 0, []⟩, ⟨151, 1, 1, 1, []⟩, ⟨152, 1, 0, 0, []⟩,
+   ⟨153, 1, 0, 3, [3]⟩, ⟨154, 1, 0, 2, [2]⟩, ⟨155, 1, 2, 0, []⟩, ⟨156, 1, 0, 3, [4]⟩,
+   ⟨157, 1, 0, 2, [3]⟩, ⟨158, 1, 0, 0, []⟩]
+```
+
+<details><summary>The comment in Lean</summary>
+
+In the filtrations of the list every class is detected by an element killed by $`p`.
+
+</details>
+
+## `range-split`
+
+The image of J splits off: a generator of filtration 1 is represented by an element of the same order. Used in the stems 111, 115, 119, 127, 143, 147 and 151.
+
+- Kind: print
+- Used in: `threePrimary_stem`
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 5.3.7(a) (p. 167); that im J is a direct summand is also said on p. 5, after 1.1.13
+- **Not read again yet**
+
+In Lean (`RankTable.lean`, `Extensions.split`, fingerprint `72f6147ea61b`):
+
+```lean
+  split : P.k ≠ 0 → P.m ≠ 0 →
+    ∃ x : G, p ^ P.k • x = 0 ∧ C.stage (P.cyclic + 1) ⊔ .zmultiples x = ⊤
+
+def plans3 : List StemPlan :=
+  [⟨109, 1, 0, 3, [3]⟩, ⟨110, 1, 0, 2, [2]⟩, ⟨111, 1, 1, 1, []⟩, ⟨112, 1, 0, 2, []⟩,
+   ⟨113, 1, 0, 1, []⟩, ⟨114, 1, 0, 1, []⟩, ⟨115, 1, 1, 1, []⟩, ⟨116, 1, 0, 2, []⟩,
+   ⟨117, 1, 0, 3, [3]⟩, ⟨118, 1, 0, 2, [2]⟩, ⟨119, 1, 2, 3, [5]⟩, ⟨120, 1, 0, 2, [4]⟩,
+   ⟨121, 1, 0, 1, []⟩, ⟨122, 1, 0, 2, [2]⟩, ⟨123, 1, 1, 0, []⟩, ⟨124, 1, 0, 0, []⟩,
+   ⟨125, 1, 0, 1, []⟩, ⟨126, 1, 0, 2, [2]⟩, ⟨127, 1, 1, 2, [5]⟩, ⟨128, 1, 0, 0, []⟩,
+   ⟨129, 1, 0, 1, []⟩, ⟨130, 1, 0, 2, [2]⟩, ⟨131, 1, 2, 0, []⟩, ⟨132, 1, 0, 0, []⟩,
+   ⟨133, 1, 0, 1, []⟩, ⟨134, 1, 0, 1, []⟩, ⟨135, 1, 1, 0, []⟩, ⟨136, 1, 0, 1, []⟩,
+   ⟨137, 1, 0, 1, []⟩, ⟨138, 1, 0, 2, [2]⟩, ⟨139, 1, 1, 0, []⟩, ⟨140, 1, 0, 1, []⟩,
+   ⟨141, 3, 3, 0, []⟩, ⟨142, 1, 0, 0, []⟩, ⟨143, 1, 3, 1, []⟩, ⟨144, 1, 0, 2, []⟩,
+   ⟨145, 1, 0, 1, []⟩, ⟨146, 1, 0, 2, []⟩, ⟨147, 1, 1, 1, []⟩, ⟨148, 1, 0, 1, []⟩,
+   ⟨149, 1, 0, 1, []⟩, ⟨150, 1, 0, 0, []⟩, ⟨151, 1, 1, 1, []⟩, ⟨152, 1, 0, 0, []⟩,
+   ⟨153, 1, 0, 3, [3]⟩, ⟨154, 1, 0, 2, [2]⟩, ⟨155, 1, 2, 0, []⟩, ⟨156, 1, 0, 3, [4]⟩,
+   ⟨157, 1, 0, 2, [3]⟩, ⟨158, 1, 0, 0, []⟩]
+```
+
+<details><summary>The comment in Lean</summary>
+
+If there is a cyclic summand and something above it, then some element that is killed by $`p^k` generates the group modulo the higher filtration.
 
 </details>

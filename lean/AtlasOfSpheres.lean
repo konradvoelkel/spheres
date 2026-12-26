@@ -76,6 +76,11 @@ import AtlasOfSpheres.Theory.Conditional.CompleteStems
 import AtlasOfSpheres.Theory.Conditional.Transfer
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary109
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary109Model
+import AtlasOfSpheres.Theory.Conditional.RankTable
+import AtlasOfSpheres.Theory.Conditional.RankTableCheck
+import AtlasOfSpheres.Theory.Conditional.ThreePrimaryTable
+import AtlasOfSpheres.Theory.Conditional.ThreePrimaryRange
+import AtlasOfSpheres.Theory.Conditional.ThreePrimaryRangeModel
 import AtlasOfSpheres.Theory.Steenrod.MotivicBitCheck
 import AtlasOfSpheres.Theory.Steenrod.MotivicBitData
 import AtlasOfSpheres.Theory.Steenrod.MotivicBitExt

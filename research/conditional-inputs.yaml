@@ -602,3 +602,75 @@ inputs:
       read: 'algNovikov-E2.csv, lines 4748 and 4608; README-algNovikov.pdf pp. 3-4; IWX pp. 3, 25-26; Gheorghe-Wang-Xu pp. 12-14, 63-70'
       note: 'The theorem covers all differentials, at each prime, for the completed sphere mod tau over C. The file is already graded as the Adams sequence, so d_5 means d_5. Two limits: the line is machine data, beyond the stem 90 to which Isaksen, Wang and Xu worked by hand; and Theorem 4.13, on which the proof rests, was read without its proof.'
       after: 'Gheorghe, Wang and Xu are added to the sources.'
+  - id: range-orders
+    lean: RankTable.lean#Holds.order
+    with: [ThreePrimaryTable.lean#lengths3]
+    used_in: [threePrimary_stem, threePrimary_stableStem_141, threePrimary_stableStem_129]
+    kind: table
+    claim: 'The Adams–Novikov E_2 page at 3 has in the stems 108 to 159 these orders (the exponent of 3 is listed) and nothing else.'
+    sources:
+      - {ref: 'this atlas', locator: 'data/ext/adams-novikov-3.json for s from 2 on (a test compares)'}
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'line 1 is the image of J: Theorem 5.2.6(b) (p. 160) with (a), and Theorem 1.1.13 (p. 5)'}
+  - id: range-ranks
+    lean: RankTable.lean#Holds.rank
+    with: [ThreePrimaryTable.lean#ranks3]
+    used_in: [threePrimary_stem, threePrimary_stableStem_141, threePrimary_stableStem_129]
+    kind: print, linearity, table; twelve lines ours
+    claim: 'These 89 differentials have an image of order 3 to the listed rank. 77 are products of eight printed differentials with permanent cycles, or sums of such; six follow by division, three by the product rule with beta_{3/3}, three by a count of ranks.'
+    sources:
+      - {ref: 'this atlas', locator: 'research/conditional-three-primary.csv, a reason and a source for each line; the ledger of research/stems-push.md §7'}
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: '4.4.22; p. 280; Theorem 7.5.3'}
+      - {ref: 'Belmont, Shimomura, arXiv 2109.01059v2', locator: 'Table 1 (p. 7), Lemma 3.4 (p. 8)'}
+  - id: range-zeros
+    lean: RankTable.lean#Holds.zero
+    with: [ThreePrimaryTable.lean#zeros3]
+    used_in: [threePrimary_stem, threePrimary_stableStem_141, threePrimary_stableStem_129]
+    kind: print, table
+    claim: 'These 22 differentials are zero, because the whole group at the source consists of permanent cycles: image of J (9), beta_{9/8}, beta_{9/6}, x_153, beta_10 and products (9).'
+    sources:
+      - {ref: 'this atlas', locator: 'research/conditional-three-primary.csv, a reason and a source for each line; the ledger of research/stems-push.md §7'}
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 5.3.7(a) (p. 167); Table A3.4'}
+      - {ref: 'Belmont, Shimomura, arXiv 2109.01059v2', locator: 'Theorem 5.1 (pp. 2 and 15), Lemma 4.3 (p. 13), Lemmas 3.3 and 3.4 (p. 8)'}
+      - {ref: 'Wan, arXiv 2611.26621', locator: 'Theorem 1.1, for x_153; as the ledger cites it, no copy at hand'}
+      - {ref: 'Behrens, Pemmaraju 2004', locator: 'Corollary 1.2, for beta_10; as Belmont and Shimomura cite it (p. 15), no copy at hand'}
+  - id: range-killed
+    lean: ThreePrimaryRange.lean#RangeInputs.killed
+    with: [ThreePrimaryTable.lean#notKilled3]
+    used_in: [threePrimary_stem, threePrimary_stableStem_141, threePrimary_stableStem_129]
+    kind: table
+    claim: 'From filtration 2 on, 3 kills the E_2 page in the stems 109 to 158 except at (129,3), (130,2) and (141,3).'
+    sources:
+      - {ref: 'this atlas', locator: 'data/ext/adams-novikov-3.json, the exponents of the groups (a test compares)'}
+  - id: range-cyclic
+    lean: ThreePrimaryRange.lean#RangeInputs.cyclic
+    used_in: [threePrimary_stem, threePrimary_stableStem_141, threePrimary_stableStem_129]
+    kind: print
+    claim: 'Filtration 1 of the E_2 page is cyclic in each stem.'
+    sources:
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 5.2.6(a) and (b) (p. 160)'}
+  - id: range-cyclic-141
+    lean: ThreePrimaryRange.lean#RangeInputs.cyclic_141
+    used_in: [threePrimary_stem, threePrimary_stableStem_141]
+    kind: table
+    claim: 'The group at (141,3) of the E_2 page is cyclic, of order 27.'
+    sources:
+      - {ref: 'this atlas', locator: 'data/ext/adams-novikov-3.json, s = 3, t = 36'}
+  - id: range-lifts
+    lean: RankTable.lean#Extensions.lifts
+    with: [ThreePrimaryTable.lean#plans3]
+    used_in: [threePrimary_stem]
+    kind: ours, from print
+    claim: 'In 15 stems every surviving class in the lower listed filtration is detected by an element killed by 3.'
+    sources:
+      - {ref: 'this atlas', locator: 'research/conditional-three-primary.csv, a reason and a source for each line; the ledger of research/stems-push.md §7'}
+      - {ref: 'Belmont, Shimomura, arXiv 2109.01059v2', locator: 'Lemma 4.3 (p. 13), for beta_{9/j} from S/3; Lemma 5.6 (p. 17)'}
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 2.3.4(a) and (c) (p. 54); Table A3.4'}
+      - {ref: 'Wan, arXiv 2611.26621', locator: 'Theorem 1.1, for x_153; as the ledger cites it, no copy at hand'}
+  - id: range-split
+    lean: RankTable.lean#Extensions.split
+    with: [ThreePrimaryTable.lean#plans3]
+    used_in: [threePrimary_stem]
+    kind: print
+    claim: 'The image of J splits off: a generator of filtration 1 is represented by an element of the same order. Used in the stems 111, 115, 119, 127, 143, 147 and 151.'
+    sources:
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 5.3.7(a) (p. 167); that im J is a direct summand is also said on p. 5, after 1.1.13'}
