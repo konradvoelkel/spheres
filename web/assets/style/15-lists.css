@@ -44,7 +44,7 @@ nav.lcars.subnav .lc:active span + span {
   }
   nav.lcars.subnav .lc {
     min-width: 0;
-    padding: 0.15rem 0.6rem;
+    padding: 0.2rem 0.6rem;
     flex-direction: row;
     gap: 0.3em;
     align-items: baseline;

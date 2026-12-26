@@ -59,6 +59,9 @@ table.grid caption {
   font-size: 0.85rem;
   padding-top: 0.5rem;
 }
+:is(table.grid caption, .map-caption, .lc-legend) a {
+  padding-block: 0.2rem;
+}
 table.grid thead th:first-child {
   white-space: nowrap;
 }
