@@ -114,6 +114,32 @@
   stroke: currentcolor;
   stroke-width: 1.5;
 }
+/* The closed braid of η, on /notes/braids/. */
+.braid {
+  margin: 1.5rem 0;
+}
+.braid svg {
+  max-width: 100%;
+  height: auto;
+}
+.braid path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 4;
+}
+.braid .gap {
+  stroke: var(--bg);
+  stroke-width: 13;
+}
+.braid .s0 {
+  color: var(--t-motivic);
+}
+.braid .s1 {
+  color: var(--t-classical);
+}
+.braid .s2 {
+  color: var(--t-etale);
+}
 /* An essay with citations (/notes/history/): the author under the title, numbers in brackets, the list at the end. */
 .byline {
   margin-top: -0.4rem;

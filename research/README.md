@@ -61,6 +61,8 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`sullivan-bibliography.md`](sullivan-bibliography.md) | the works of Dennis Sullivan, with what was obtained and read |
 | [`toda-ideas.md`](toda-ideas.md) | ideas for the atlas from the works of Hirosi Toda; all eight built, 1 in the stems 1 to 7 |
 | [`toda-bibliography.md`](toda-bibliography.md) | the works of Hirosi Toda, with what was obtained and read |
+| [`cohen-ideas.md`](cohen-ideas.md) | ideas for the atlas from the works of Frederick R. Cohen; all eight built |
+| [`cohen-bibliography.md`](cohen-bibliography.md) | the works of Frederick R. Cohen, with what was obtained and read |
 | [`mahowald-ideas.md`](mahowald-ideas.md) | ideas for the atlas from the works of Mark Mahowald; 1 to 4 are built, 5 to 9 undecided |
 | [`mahowald-bibliography.md`](mahowald-bibliography.md) | the works of Mark Mahowald, with what was obtained and read |
 | [`snaith-ideas.md`](snaith-ideas.md) | ideas for the atlas from the works of Victor Snaith; 1 to 4 are built, 5 to 8 undecided |
