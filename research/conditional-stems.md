@@ -1,0 +1,197 @@
+# Conditional Lean proofs for stable stems
+
+> 2026-12-26. An exploration with a working example. **Built:** the 3-primary parts of the stems 109 and 110 follow, checked by Lean's kernel, from a list of named hypotheses
+> (`lean/AtlasOfSpheres/Theory/Conditional/`), with a proof that the hypotheses do not contradict each other. No `sorry`, no axiom of ours. **Not built, a proposal:** §6 (how to show it), §7 (what next). Nothing of it is in
+> the atlas, and no stem is proved here. The arguments for the stems are ours and unrefereed; they are in `research/stems-push.md`, on the branch `claude/spectra-engine-9a1a77` when this was written.
+
+## 1. The answer in short
+
+- **What a conditional proof gives.** A complete list of what a stem rests on, and the certainty that the steps from that list to the group have no gap. For 109 and 110 the list is short: 16 orders in a table, four differentials that
+  are not zero, two that are zero, convergence, and one input on extensions for each stem.
+- **What it does not give.** Any evidence for the list. A misread table or a wrongly quoted theorem goes in as a hypothesis, and Lean accepts it. The review moves from the argument to the hypotheses; it does not go away.
+- **A limit that is easy to miss.** The Adams–Novikov spectral sequence is not defined in Lean, so the theorem speaks of *some* spectral sequence with the listed properties. If the group is $(\mathbb Z/3)^2$, such a spectral sequence exists for
+  trivial reasons (our model). As a statement in Lean, "there is a spectral sequence with all this" thus says the same as the conclusion. What carries the mathematics is the claim, outside Lean, that *the* Adams–Novikov spectral sequence has the properties.
+- **Stem 86.** Not caught by the kernel alone. Caught if the row of the table is written down as what it literally says: then the step to "not divisible by 2" cannot be proved, and Lean has a counterexample. Had the row been written down
+  as we misread it, the proof would have been one line and accepted (§5).
+- **Recommendation.** Worth it as a form of bookkeeping for a stem we want to publish; not worth a campaign. Next, if at all: the 2-primary part of 110, whose last step is a real argument (§7). Not 93 yet.
+
+## 2. The shape of a conditional theorem
+
+```lean
+theorem threePrimary_stableStem_110 {E : StemSpectralSequence} (h : PageInputs E)
+    (C : ConvergesTo E 110 (ThreePrimaryStem 110)) (hx : Lift110 C) :
+    Nonempty (ThreePrimaryStem 110 ≃+ (Fin 2 → ZMod 3))
+```
+
+- **The conclusion is about the atlas's own group.** `ThreePrimaryStem n` is the 3-primary component of `StableStem n`, the stable stem the statements of the atlas use.
+- **The hypotheses are of four kinds**, and each has a name, its source and a plain sentence in its docstring:
+
+| Kind | In the example | Could it be proved later? |
+|---|---|---|
+| Rows of a table | the orders on $E_2$ | yes in principle: a certificate from `oddnov`, after $BP_*BP$ is defined (`verified-programs.md` §7, steps 4 and 5) |
+| Differentials, print and a product | four that are not zero, two that are zero | the products as the table; the printed differentials not soon |
+| Convergence | `ConvergesTo` | only after the spectral sequence is defined |
+| Extensions | `Lift110`, `Lifts109`, statements about elements of the homotopy group | the exact sequence of $S/3$ perhaps; the detection needs the geometric boundary theorem |
+
+- **The spectral sequence is mathlib's** (`CategoryTheory.SpectralSequence`), of abelian groups, indexed by stem and filtration. We define only what convergence means here (`ConvergesTo`), with subgroups, so that a topologist can read it. TauCeti has a general
+  `SpectralSequence.Convergence` with filtered objects; that ours is a case of it is not proved. TauCeti also counts dimensions over a field (`DimensionCount.lean`); we need orders, because extensions are the question.
+- **Hypotheses about homotopy elements are the best ones**: "some element killed by 3 has filtration exactly 2" can be checked by a reader without knowing how Lean encodes a page.
+
+## 3. The example
+
+### 3.1 The inputs
+
+Position $(n,s)$ is stem and filtration, $d_r\colon(n,s)\to(n-1,s+r)$. BS is Belmont–Shimomura, arXiv 2109.01059v2; R is Ravenel, 2nd ed. The column "read" says what was opened for this note; the rest is taken from the reports of the push.
+
+| | Input | Kind | Source | Read here | Used for |
+|---|---|---|---|---|---|
+| T | orders on $E_2$ in the stems 107 to 111 | table | `data/ext/adams-novikov-3.json` for $s\ge2$ (a test compares); line 1 is the image of $J$ | table yes | both |
+| D1 | $d_5(\beta_1^5\beta_4)=\alpha_1\beta_1^7\beta_{3/3}\ne0$, $(108,12)\to(107,17)$ | print, linearity, table | BS Table 1; R p. 280 | BS yes | 109 |
+| D2 | $d_5(\alpha_1\beta_1x_{96})=\alpha_1\beta_1^3x_{75}\ne0$, $(109,7)\to(108,12)$ | print, linearity, table | BS Lemma 3.4 | yes | 109 |
+| D3 | $d_5(\alpha_1\beta_1^5x_{57})=\pm\alpha_1\beta_1^8\beta_2\ne0$, $(110,14)\to(109,19)$ | print, linearity, table | R p. 280 ($d_5(\eta_1)=\pm\beta_1^3\beta_2$) | yes | both |
+| D4 | $d_9(\alpha_1\beta_1^5\beta_4)=\beta_1^{11}\ne0$ on $E_9$, $(111,13)\to(110,22)$ | print, linearity | BS, proof of Lemma 2.5 ($d_9(\alpha_1\beta_4)=\beta_1^6$); R p. 280 | BS yes | 110 |
+| P1 | $d_5=0$ on $\beta_{9/8}$, $(110,2)$ | print | BS Theorem 5.1 and its proof | yes | both |
+| P2 | $d_5=0$ on the image of $J$, $(111,1)$ | print | R Theorem 5.3.7(a) | yes | 110 |
+| C | the spectral sequence converges to the 3-primary part | standard | – | – | both |
+| X110 | some $x$ with $3x=0$ has filtration exactly 2 | ours, from print | BS Lemma 4.3 (a permanent cycle of $S/3$ over $\beta_{9/8}$); R Theorem 2.3.4; exactness | yes | 110 |
+| X109 | $x,y$ with $3x=3y=0$ in filtration 3, independent modulo $F^4$ | ours, from print | $x=\alpha_1\{x_{106}\}$, $3\alpha_1=0$; $y=j(j_2(u))$, BS Lemma 5.6 and the proof of Theorem 5.1; $\alpha_1$ injective on $E_2^{106,2}$ (table) | BS yes | 109 |
+
+In D4 the hypothesis is that $\beta_1^{11}$ is still not zero *on the page 9*. In Lean this is needed as stated; on paper it was a half sentence.
+
+### 3.2 The deduction
+
+*Stem 109.* On $E_5$: $(109,7)\to(108,12)\to(107,17)$ with orders $9,9,3$.
+
+1. D1: the second kernel has order 3. D2: it is the image of the first map. So $E_6^{108,12}=0$, and the first kernel has order 3; with P1 nothing comes in, so $|E_6^{109,7}|=3$.
+2. D3: $E_6^{109,19}=0$.
+3. T: $(109,3)$ has no source, and its only target $(108,12)$, for $d_9$, is zero by 1. It keeps order 9. After $E_6$ nothing else can happen.
+4. The order is $9\cdot3=27$, with $F^4=F^7$ of order 3.
+5. X109: the elements killed by 3 contain $F^4$, $x$ and $y$, at least 27 elements. So $3$ kills the group, which is $(\mathbb Z/3)^3$.
+
+*Stem 110.*
+
+1. D3: $E_6^{110,14}=0$ and $E_6^{109,19}=0$. D4: $E_{10}^{110,22}=0$.
+2. $(110,2)$: no source; the targets are $(109,7)$, zero by P1, and $(109,19)$, dead. $(110,6)$: the source is $(111,1)$, zero by P2; the target is $(109,19)$, dead. Both keep order 3.
+3. The order is 9, with $F^3=F^6$ of order 3. X110 gives an element of order 3 outside, so the group is $(\mathbb Z/3)^2$.
+
+### 3.3 The Lean files
+
+| File | Content |
+|---|---|
+| `FilteredGroups.lean` | order of a filtered group; $p$ kills it if enough elements of order $p$ exist; the control $\mathbb Z/9$ |
+| `PageOrders.lean` | $\lvert E_{r+1}\rvert\cdot\lvert\operatorname{im}d_r\rvert=\lvert\ker d_r\rvert$; positions that stay trivial or stay the same; `ConvergesTo` |
+| `ThreePrimary.lean` | the hypotheses and the two theorems; also the orders alone, without X (`card_stem_109`, `card_stem_110`) |
+| `ThreePrimaryModel.lean` | a spectral sequence with all the properties; the same pages with $\mathbb Z/9$ |
+| `CofibreImage.lean` | stem 86 (§5) |
+
+About 1,300 lines, half of them the model. Lean checks each file in 4 to 8 seconds.
+
+## 4. Keeping a hypothesis from being empty or false
+
+| Check | What was done | What it finds | What it does not find |
+|---|---|---|---|
+| A name, a source and a sentence for each input | docstrings of `PageInputs`, `Lift110`, `Lifts109` | nothing by itself; it makes the review possible | – |
+| Consistency | `exists_model`: one spectral sequence with all the properties, for both stems, with the lifts | contradictory inputs, from which everything would follow | false inputs that fit together |
+| A control with the other answer | `exists_model_zmod_nine`: the same pages converge to $\mathbb Z/9$ | that X110 is really needed and not hidden elsewhere | whether X110 is true |
+| Table against file | `tests/test_conditional_stems.py` | a typing error in the Lean table | an error of `oddnov` |
+| Wrong inputs | 28 variants, below | inputs the proof does not use; that the proof notices a change in the others | a proof that breaks shows only that *this* proof needs the input |
+
+**Wrong inputs** (run once by hand, on copies of the file; not a test in the repository):
+
+| Change | 109 | 110 |
+|---|---|---|
+| order three times larger at (107,17), (108,12), (109,3) or (109,7) | breaks | holds |
+| the same at (109,19) or (110,14) | breaks | breaks |
+| the same at (110,2), (110,6) or (110,22) | holds | breaks |
+| the same at (107,1), (107,5), (107,13), (108,4), (111,1), (111,9) or (111,13) | holds | holds |
+| an extra class at (108,8) / (109,11) / (110,10) / (111,5) | breaks / breaks / holds / holds | holds / breaks / breaks / holds |
+| without D1 or D2 | breaks | holds |
+| without D3 or P1 | breaks | breaks |
+| without D4 | holds | breaks |
+| without P2 | holds | breaks |
+| X110 without "not in $F^3$" | holds | breaks |
+| X109 without independence | breaks | holds |
+
+So seven of the sixteen orders do not matter at all, as long as the positions are there. This table is the clearest answer to "what does the stem rest on".
+
+**A stem whose answer is known.** The 3-primary stem 75 has, outside the image of $J$, the same shape as 110: one class of order 3 in each of two filtrations (5 and 9, table). There the group is $\mathbb Z/9$: $3x_{75}=\alpha_1\beta_1^2\beta_2^2$ (R Table A3.4,
+p. 369; atlas note `three_primary_classes_stems_31_80`). So counting alone would give the wrong answer, and our theorem rightly gives none without the input X. **This corrects a sentence of the push:** the report of its first worker says that 109 and
+110 are the first stems at 3 with $E_\infty$ in two filtrations. They are not; 75 is an earlier one, and 81 another (filtrations 3 and 7 on $E_2$, order $3^2$ left). It does not touch the argument for 109 and 110, which excludes the extension, but it is a warning:
+such extensions do occur. We have no known stem on which the *positive* use of X was tested.
+
+**What none of this catches:** a misquoted theorem, an error in the table that both programs share, a hypothesis that is true of another spectral sequence than the one meant, and a wrong indexing convention used throughout.
+
+## 5. Stem 86: would it have been caught?
+
+*The mistake.* The first check read a row of jump 0 in the file of Lin–Wang–Xu, for the class $a$ in $(86,16)$, as "$i(y)\ne0$ in $\pi_{86}(S/2)$, so $y$ is not twice another element". The row only says $i_*(a)\ne0$ in Ext of $S/2$. The class $i_*(a)$ can be
+hit by a differential of $S/2$ although $a$ is not hit in $S$, and then $i(y)$ may be zero there.
+
+*In Lean* (`CofibreImage.lean`, one position of the two spectral sequences):
+
+| How the input is written down | What Lean says |
+|---|---|
+| "$i_*(a)\ne0$ in Ext" (what the row says) | no proof exists: `exists_two_dvd_of_algebraicImage` has $\pi=\mathbb Z/4$, $y=2$, $i_*(a)\ne0$ |
+| "$i_*(a)$ is not hit by a differential of $S/2$" | proved: `not_two_dvd` |
+| "$i(y)\ne0$ in homotopy" (what we took it to say) | proved in one line: `not_two_dvd_of_image_ne_zero` |
+
+So the claim "it would have caught the mistake" is half right. The first check held the third line to be what the file says, and in that belief one writes the third line down. Then Lean has nothing to object to. The mistake shows only
+if a rule separates two things: a row is entered as its literal content, and the reading of rows is a theorem of its own. That rule could be kept without Lean too; Lean makes it impossible to skip.
+
+*Would a test on known stems have shown it?* Probably not. We looked at all 382 rows of the file with a known 2-extension up to stem 94: no target has a row that says "$i_*\ne0$", of jump 0 or any other. In stems where the file is
+complete the wrong reading never gives a wrong answer. It does so only where a row is open, and there we have nothing to compare with.
+
+*The present argument for 86* rests on a row of jump 1 at $(86,14)$. In this form its input is "that class survives in $S/2$", and `stems-push.md` §5 says which two differentials it needs. A conditional proof would state these and add little.
+
+## 6. Showing it in the atlas (a proposal, nothing changed)
+
+- Never as "proved in Lean", nor in its colour, count or filter. That label stays for proofs of the statement itself without extra hypotheses.
+- If such a stem enters the atlas, its status and verification come from the argument, as for any other entry. One line may stand below the argument: "The steps from the inputs to the group are checked in Lean; the inputs are not", with a link to the
+  list of inputs, each with its source.
+- The list is the useful part for a reader. It could be generated from the docstrings of the hypotheses, as the argument pages are.
+- Not a field of the schema before there are at least three such stems. Until then a citation-like note in the entry is enough.
+
+## 7. The next stems, and what they cost
+
+Judged from this example, the Lean part is small once the inputs are written as a numbered list. The larger part is the review of the hypotheses, which nobody has done yet.
+
+| Stem | Deduction | Hypotheses | Worth it? |
+|---|---|---|---|
+| 110 at 2 | $(\mathbb Z/2)^8\oplus(\mathbb Z/4)^2$: twelve classes, two multiplications by 2, and one element of $\pi_{110}(\mathrm{tmf})$ | the rows (literal!), exactness for $S/2$, the ring map to tmf, $\bar\kappa\{w\}^2\ne0$ there | **yes**: the last step is an argument, not a count, and the rows are of the kind that misled us |
+| 109 at 2 | $(\mathbb Z/2)^4\oplus\mathbb Z/4$: count and one extension | one $d_5$ that is itself derived from the cofibre of τ | only with that derivation, else the main step is a hypothesis |
+| 86 | short | two differentials of $S/2$ that only a program has | no, until the file of Lin–Wang–Xu for $S/2$ is read |
+| 85 | long | a Toda bracket in the cofibre of τ, the geometric boundary theorem, and a mechanism without a known case | no; a referee is needed, not a kernel |
+| 93 | below | below | not yet |
+
+**Stem 93 on paper.** The claim is $\mathbb Z/16\oplus(\mathbb Z/2)^4$ at 2. IWX is Isaksen–Wang–Xu, arXiv 2001.04511v3.
+
+| | Hypothesis | Source | State |
+|---|---|---|---|
+| 1 | eight classes survive, in the filtrations 5, 10, 11, 13 (three), 14, 15 | rows of Lin–Wang–Xu | read by two workers |
+| 2 | $2$ goes $13\to14\to15$; the other classes of 10 and 13 have lifts of order 2 | rows, to be stated literally | read by two workers |
+| 3 | some $z$ in filtration 11 has $2z$ detected by $P^2h_6d_0$ | Burklund–Isaksen–Xu, arXiv 2408.00987v1, Remark 3.30; it is "modulo a possible error term", which is zero classically because stem 93 has nothing in filtration 19 | read; the last step is ours |
+| 4 | $2\langle\theta_4,2,\theta_5\rangle=\langle2,\theta_4,2\rangle\theta_5$ | the shuffle in the proof of IWX Prop. 7.16 | read |
+| 5 | $\tau\eta\theta_4\in\langle2,\theta_4,2\rangle$ | IWX Cor. 6.2 | read |
+| 6 | $\theta_4\theta_5=2w$ | IWX Lemma 5.83, which needs $\theta_5\in\langle2,\theta_4,\theta_4,2\rangle$ | read |
+| 7 | $2\theta_5=0$ for *the same* $\theta_5$ | Burklund–Xu, arXiv 2302.11869, citing Wang–Xu 2017, Cor. 1.10 | **the last one not read by anybody here** |
+| 8 | an element of the bracket is detected by $h_1g_3$ | IWX Lemma 5.65, the indeterminacy in the cofibre of τ, and our motivic table | the repair of the indeterminacy is ours |
+
+From 4 to 7 the kernel would check $2y=\tau\eta\theta_4\theta_5=\tau\eta\cdot2w=0$: two lines. From 1 to 3 and 8 it would check a filtered group with one $\mathbb Z/16$: nothing new, a variant of `FilteredGroups.lean`. Two remarks:
+
+- **It would make one thing visible**: in 4, 6, 7 and 8 Lean needs one variable $\theta_5$. The question whether all sources mean the same element, today a remark under "residual", becomes a hypothesis with a name.
+- **The brackets can be avoided.** Lean has no Toda brackets for `StableStem` (we found none, and no product on it either; both would have to be defined). The hypothesis can be "some $y$ detected by $h_1g_3$ has $2y=\eta\theta_4\theta_5$". Then the bracket argument is outside Lean, and it is the hard part.
+
+So a conditional proof of 93 now would check the easy half. First someone should read Wang–Xu 2017; that settles more than Lean can.
+
+## 8. Rules, if this is continued
+
+1. A row of a table is a hypothesis with its literal content. A reading of rows is a lemma, or a hypothesis of its own with a name.
+2. Hypotheses about elements of the homotopy group before hypotheses about pages.
+3. One variable for one object, also across sources.
+4. With every conditional theorem come a model of the hypotheses and, where the count allows another group, a model with that group.
+5. The word "conditional" stands in the docstring and wherever the theorem is mentioned. No key in `lean/proved.txt`.
+
+## 9. Open
+
+- `ConvergesTo` against TauCeti's `SpectralSequence.Convergence`.
+- A review of the inputs in §3.1 by a person; the products of the table were not recomputed for this note.
+- The positive use of X on a known stem.

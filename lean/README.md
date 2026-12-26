@@ -528,6 +528,19 @@ No statement of the atlas uses these files: a pilot (`research/new-atlases-plan.
 | `SteenrodResolutionTable.lean` | The table of coproducts in the check is correct and complete |
 | `TruncatedResolution.lean` | A free complex that is exact up to degree `N` already gives `Ext` up to degree `N` |
 
+### `Theory/Conditional/`: stems from named hypotheses
+
+No statement of the atlas uses these files, and none of them proves a stem: an exploration ([`research/conditional-stems.md`](../research/conditional-stems.md)).
+The theorems have hypotheses (printed theorems, rows of tables, steps of ours) that are not proved in Lean.
+
+| File | What it is |
+|---|---|
+| `FilteredGroups.lean` | A finite filtration of an abelian group: its order from the quotients, and when elements of order `p` exclude a hidden extension. The control: `ℤ/9` has the same quotients as `(ℤ/3)²` |
+| `PageOrders.lean` | Orders of groups on the pages of a spectral sequence of abelian groups, indexed by stem and filtration (`card_next`: `|E_{r+1}|·|im d_r| = |ker d_r|`), and convergence to a group |
+| `ThreePrimary.lean` | *Conditional:* the 3-primary parts of the stems 109 and 110 are `(ℤ/3)³` and `(ℤ/3)²`, if the hypotheses `PageInputs`, `ConvergesTo` and `Lifts109` or `Lift110` hold (`threePrimary_stableStem_109`, `threePrimary_stableStem_110`) |
+| `ThreePrimaryModel.lean` | These hypotheses do not contradict each other (`exists_model`), and without `Lift110` they allow `ℤ/9` (`exists_model_zmod_nine`). The model is not the Adams–Novikov spectral sequence |
+| `CofibreImage.lean` | When the image of a class in the cofibre of 2 excludes a hidden 2-extension: if it is not hit there (`not_two_dvd`); that it is not zero in `Ext` is not enough (`exists_two_dvd_of_algebraicImage`), the mistake of the first check of the stem 86 |
+
 ### Prepared for mathlib and TauCeti
 
 `ForMathlib/` and `ForTauCeti/`: general results that import only their target library. The list, with what is known of counterparts there, is
