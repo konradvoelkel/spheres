@@ -1914,7 +1914,7 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 ### 13.53 The unstable groups: generators
 
 - **Sources**: `data/README.md`.
-- **`left_out`.** Where the group, and with it the choice of generators, is not known to us, the element table names the cell (a stem `k` with its spheres `n`; at 3, 9 cells in the stems 76, 77 and 79, and in the stems 80 to 92 the spheres below the stable range). Such a cell has no elements (**E106**), and the page of the sphere names these stems.
+- **`left_out`.** Where the group, and with it the choice of generators, is not known to us, the element table names the cell (a stem `k` with its spheres `n`; at 3, in the stems 80 to 92, the spheres below the stable range). Such a cell has no elements (**E106**), and the page of the sphere names these stems.
 - **Fields.** `suspends_to` is the suspension: an element, an integer times one, a sum of these, or `0` (**E100** for an unknown name, **E101** if it does not lie one sphere up). An element that is itself a sum has its name in parentheses. `hopf_invariant` is what the source states, up to
   sign; one that it does not state is left empty, not computed.
 - **Read, then checked.** No program of ours computes unstable groups, so the source is the base here, unlike in §13.52. The check is the exact sequence of $E$, $H$ and $\Delta$ at 2: the suspensions determine the order of $\pi_{n+k+1}(S^{2n+1})$ for every $n$, and this has to be the order in the
