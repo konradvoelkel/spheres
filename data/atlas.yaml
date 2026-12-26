@@ -13294,7 +13294,7 @@ families:
         - 2
   - id: msp_first_unstable_t_prime
     atlas: motivic_sp
-    title: $\pi_n(\operatorname{Sp}_n)$ over fields that contain a quadratically closed field
+    title: $\pi_n(\operatorname{Sp}_n)$ above a quadratically closed field
     params:
       - n
       - b
@@ -21545,7 +21545,7 @@ tables:
         - 2
   - id: msl_away_from_6_char0
     atlas: motivic_sl
-    title: $\operatorname{SL}_n$ beyond the first unstable sheaf, away from 6, characteristic 0
+    title: $\operatorname{SL}_n$ beyond the first unstable sheaf, away from 6, char. 0
     base:
       id: char0_field
     level: sheaf
@@ -22079,7 +22079,7 @@ tables:
         - 3
   - id: msp_away_from_6_char0
     atlas: motivic_sp
-    title: $\operatorname{Sp}_n$ beyond the first unstable sheaf, away from 6, characteristic 0
+    title: $\operatorname{Sp}_n$ beyond the first unstable sheaf, away from 6, char. 0
     base:
       id: char0_field
     level: sheaf

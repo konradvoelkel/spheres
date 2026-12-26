@@ -81,8 +81,8 @@ theorem msp_4_first_unstable_high_witt (k : Type*) [Field k] [PerfectField k] (h
   sorry
 -- ATLAS-STUB-END: msp_4_first_unstable_high_witt
 
--- ATLAS-STUB-BEGIN: msp_first_unstable_t_prime  sha256:846e79786a9c93a9
-/-- Atlas family `msp_first_unstable_t_prime`: $`\pi_n(\operatorname{Sp}_n)` over fields that contain a quadratically closed field.
+-- ATLAS-STUB-BEGIN: msp_first_unstable_t_prime  sha256:9091a8144db22873
+/-- Atlas family `msp_first_unstable_t_prime`: $`\pi_n(\operatorname{Sp}_n)` above a quadratically closed field.
 Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`, `contains_quad_closed`).
 Value: `K^MW_@{n+2-b}/@{factorial(n+1)*(1 + (n//2) % 2)} . GW^@{2-b}_@{n+1-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/f/msp_first_unstable_t_prime/). -/
 theorem msp_first_unstable_t_prime (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (hqc : ContainsQuadClosedSubfield k) (n b : ℤ) (h : n ≥ 4 ∧ n < 1000 ∧ n % 2 = 0 ∧ b ≥ 0 ∧ b ≤ n + 1) (h1 : 0 ≤ n) (h2 : 0 ≤ n + b) (h3 : 0 ≤ b) (h4 : 0 ≤ (factorialZ (n + 1) : ℤ) * (1 + ((n / 2) % 2))) :
