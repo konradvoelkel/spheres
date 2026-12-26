@@ -64,7 +64,7 @@ Konrad, 2026-12-21, all as proposed:
 ## 5. Open: Ext, differentials, extensions
 
 - **P6, over ℂ.** Differentials and hidden extensions to stem 30 are on `/ext/motivic-c/`, and give the values the atlas has (SPEC §13.38). Open: the stems from 31 on, with the same two sources; the hidden extensions as items with
-  relations between elements over ℂ, of which five are in. Classically this is done at 2 by another way: `scripts/tables/low_stems.py` derives the
+  relations between elements over ℂ; a few are in. Classically this is done at 2 by another way: `scripts/tables/low_stems.py` derives the
   groups to stem 29 (SPEC §13.52).
 - **P7, over ℝ.** Ext, the printed tables of differentials and hidden extensions, and the groups they give in part are in (SPEC §13.58). Open: whether Tables 5, 7 and 8 of Belmont–Isaksen are complete, and the
   groups in coweights 9 and 11 where two stay possible.
