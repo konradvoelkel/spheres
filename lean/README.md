@@ -650,11 +650,16 @@ The theorems have hypotheses (printed theorems, rows of tables, steps of ours) t
 | `CofibreImage.lean` | When the image of a class in the cofibre of 2 excludes a hidden 2-extension: if it is not hit there (`not_two_dvd`); that it is not zero in `Ext` is not enough (`exists_two_dvd_of_algebraicImage`), the mistake of the first check of the stem 86 |
 | `ImagesAndLayers.lean` | A lower bound for the order of an image from rows of a table and their reading (`Reading`: a row, and separately that its target is not hit), and groups with two layers: `|G| = p^(n+2k)`, `p²G = 0`, `|pG| = p^k` give `(ℤ/p)^n × (ℤ/p²)^k` |
 | `Rows.lean` | A table of an Adams spectral sequence as a list of rows: filtration, and whether the class is permanent, hit by a `d_r` or supports one (`HasRows`); the orders on all pages and of the limit |
-| `TwoPrimary110.lean` | *Conditional:* the 2-primary part of the stem 110 is `(ℤ/2)⁸ × (ℤ/4)²`, if the 68 rows of Lin, Wang and Xu, two multiplications by 2, ten rows for `S/2` and a detection in tmf hold (`twoPrimary_stableStem_110`) |
+| `TwoPrimary110.lean` | *Conditional:* the 2-primary part of the stem 110 is `(ℤ/2)⁸ × (ℤ/4)²`, if the 73 rows of Lin, Wang and Xu, two multiplications by 2, ten rows for `S/2` and a detection in tmf hold (`twoPrimary_stableStem_110`) |
 | `Stem110.lean` | *Conditional:* the statement of the atlas entry on the whole stem 110 from the hypotheses at 2 and at 3, finiteness, and that no prime `p ≥ 5` occurs (`stableStem_110`) |
 | `ModelPieces.lean` | Small spectral sequences to build models from: one group, one isomorphism `d_r`, sums |
 | `RowsModel.lean` | Every table of rows has a model (`exists_hasRows`): Lean never notices a wrong row |
 | `TwoPrimary110Model.lean` | The hypotheses of `TwoPrimary110.lean` do not contradict each other (`exists_model_twoPrimary_110`), and without the detection in tmf they allow an element of order 8 (`exists_model_order_eight`) |
+| `CyclicTower.lean` | Groups `(ℤ/p)^r × ℤ/p^(h+1)` from the order, a bound for `|pG|` and one element of high order; towers of multiplications by 2, and which condition on the steps they need |
+| `Reader.lean` | *Conditional:* from the complete rows of a stem to its 2-primary part, once for all stems (`StemTable.nonempty_addEquiv_of_isTower`, `StemTable.nonempty_addEquiv_of_nil`); the order alone if there are several towers |
+| `FiltrationPieces.lean` | Products of filtered groups and `ℤ/2` in one filtration, to build models from |
+| `ReaderModel.lean` | The hypotheses of `Reader.lean` do not contradict each other, for every table that can be arranged in chains (`StemTable.exists_model`) |
+| `CompleteStems.lean` | *Conditional, generated* by `scripts/conditional_stems.py`: 70 stems up to 89 with complete rows; the group in 65 of them, the order in 5. The groups are those of the atlas (a test compares) |
 
 ### Prepared for mathlib and TauCeti
 

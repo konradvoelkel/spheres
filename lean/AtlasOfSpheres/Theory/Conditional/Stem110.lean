@@ -94,7 +94,7 @@ theorem stableStem_110 (h₀ : OnlyTwoAndThree (StableStem 110))
     -- the Adams spectral sequence at 2
     {E₂ : StemSpectralSequence} (h₂ : HasRows E₂ 110 rows110)
     (C₂ : ConvergesTo E₂ 110 (TwoPrimaryStem 110)) (d : Doubles C₂)
-    (K : CofibreRows (TwoPrimaryStem 110)) (t : TmfDetection C₂)
+    (K : CofibreRows imageRows110 (TwoPrimaryStem 110)) (t : TmfDetection C₂)
     -- the Adams–Novikov spectral sequence at 3
     {E₃ : StemSpectralSequence} (h₃ : PageInputs E₃)
     (C₃ : ConvergesTo E₃ 110 (ThreePrimaryStem 110)) (hx : Lift110 C₃) :

@@ -1,6 +1,4 @@
-import AtlasOfSpheres.TauCeti
-import AtlasOfSpheres.Theory.Conditional.ImagesAndLayers
-import AtlasOfSpheres.Theory.Conditional.Rows
+import AtlasOfSpheres.Theory.Conditional.Reader
 
 /-!
 # Conditional: the 2-primary part of the stem 110 from named hypotheses
@@ -13,7 +11,7 @@ stable stem 110 is $`(\mathbb{Z}/2)^8 \oplus (\mathbb{Z}/4)^2`.
 
 *The hypotheses.*
 
-* `HasRows E 110 rows110`: the 68 lines of the table for the stem 110, literally.
+* `HasRows E 110 rows110`: the 73 lines of the table for the stem 110, literally.
 * `ConvergesTo E 110 _`: the spectral sequence converges to the 2-primary part. For the Adams
   spectral sequence this is standard; neither it nor its convergence is formalized.
 * `Doubles`: two multiplications by $`2`, from filtration 10 to 11 and from 18 to 22.
@@ -35,7 +33,8 @@ that without `TmfDetection` they allow an element of order 8.
 ## Generality
 
 The list of rows and the filtrations are those of the stem 110. The counting is general
-(`Rows.lean`), and so is the group theory (`ImagesAndLayers.lean`).
+(`Rows.lean`), and so are the use of the rows for $`S \to S/2` (`Reader.lean`) and the group theory
+(`ImagesAndLayers.lean`).
 
 ## References
 
@@ -85,15 +84,16 @@ lemma prod_permanent110 : ∏ s ∈ Finset.range 23, 2 ^ permanent110 s = 2 ^ 12
 
 /-- *The rows for $`S \to S/2`* in `cofseq_S0__C2__S0.csv` (column `iC` equal to $`0`, level
 $`10000 - j`): the filtration of the class in $`S` and the jump $`j` to the filtration of its image.
-The jump is $`0` except for the class in filtration 17. -/
+The jump is $`0` except for the class in filtration 17.
+
+The targets are not hit in $`S/2` (`Reading.not_hit`): `C2_AdamsE2_ss.csv` has level 9000 at all
+ten; the one open differential out of the stem 111 of $`S/2`, a $`d_5` or longer from filtration 15,
+ends in filtration 20 or higher, above all of them. -/
 def imageRows110 : List (ℤ × ℤ) :=
   [(6, 0), (8, 0), (9, 0), (10, 0), (10, 0), (15, 0), (16, 0), (16, 0), (17, 1), (18, 0)]
 
 /-- The number of these rows with target in the filtration $`t`. -/
-def targets110 (t : ℕ) : ℕ := imageRows110.countP fun x ↦ x.1 + x.2 = (t : ℤ)
-
-/-- There are ten rows. -/
-lemma prod_targets110 : ∏ t ∈ Finset.range 19, 2 ^ targets110 t = 2 ^ 10 := by decide +kernel
+abbrev targets110 (t : ℕ) : ℕ := targets imageRows110 t
 
 section Hypotheses
 
@@ -107,25 +107,6 @@ structure Doubles (C : ConvergesTo E 110 G) : Prop where
   from_ten : ∃ z ∈ C.stage 10, 2 • z ∈ C.stage 11 ∧ 2 • z ∉ C.stage 12
   /-- Some $`2z` with $`z` of filtration at least $`18` has filtration exactly $`22`. -/
   from_eighteen : ∃ z ∈ C.stage 18, 2 • z ∈ C.stage 22 ∧ 2 • z ∉ C.stage 23
-
-/-- *The cofibre of 2 in the stem 110*: the exact sequence
-$`\pi_{110}(S) \xrightarrow{2} \pi_{110}(S) \xrightarrow{i} \pi_{110}(S/2)` at the 2-primary part,
-and ten rows of a table with their reading. -/
-structure CofibreRows (G : Type*) [AddCommGroup G] where
-  /-- The group $`\pi_{110}(S/2)`. -/
-  P : Type
-  [groupP : AddCommGroup P]
-  /-- Its Adams filtration. -/
-  D : FiniteFiltration P
-  /-- The map $`i`. -/
-  i : G →+ P
-  /-- *Exactness* (print). -/
-  exact : ∀ y, i y = 0 ↔ ∃ z, 2 • z = y
-  /-- *The rows* `imageRows110` (table), read as in `Reading`: the rows themselves, and that their
-  targets are not hit in $`S/2`. For the second, `C2_AdamsE2_ss.csv` has level 9000 at all ten
-  targets; the one open differential out of the stem 111 of $`S/2`, a $`d_5` or longer from
-  filtration 15, ends in filtration 20 or higher, above all of them. -/
-  reading : ∀ t : ℕ, Nonempty (Reading D i.range t (targets110 t))
 
 /-- *Detection in $`\mathit{tmf}`* (print): a map from the stem to a group killed by $`4` that is
 not zero on some element of filtration at least $`22`.
@@ -166,22 +147,6 @@ theorem card_twoPrimary_110 (h : HasRows E 110 rows110) (C : ConvergesTo E 110 G
   · rw [C.card_step 22, hg, show (22 : ℤ) + 1 = 23 from rfl, h23, AddSubgroup.card_bot, mul_one]
     decide +kernel
 
-/-- The rows for $`S \to S/2` give $`|2G| \leq 4`. -/
-theorem CofibreRows.card_multiples_le (K : CofibreRows G) (hG : Nat.card G = 2 ^ 12) :
-    Nat.card (multiples G 2) ≤ 4 := by
-  let _ := K.groupP
-  have : Finite G := Nat.finite_of_card_ne_zero (by rw [hG]; positivity)
-  have : Finite K.i.range := Set.finite_range K.i
-  have h1 : 2 ^ 10 ≤ Nat.card K.i.range := by
-    rw [← prod_targets110]
-    exact K.D.prod_le_card K.i.range fun t _ ↦ (K.reading t).some.le_card
-  have h2 := StemSpectralSequence.card_ker_mul_card_range K.i
-  have h3 : K.i.ker = multiples G 2 := AddSubgroup.ext fun y ↦ K.exact y
-  rw [h3, hG] at h2
-  by_contra h4
-  have := Nat.mul_le_mul (Nat.succ_le_of_lt (not_le.1 h4)) h1
-  lia
-
 /-- The two doubles give $`|2G| \geq 3`. -/
 theorem Doubles.three_le {C : ConvergesTo E 110 G} [Finite G] (d : Doubles C) :
     3 ≤ Nat.card (multiples G 2) := by
@@ -202,12 +167,13 @@ theorem Doubles.three_le {C : ConvergesTo E 110 G} [Finite G] (d : Doubles C) :
 
 /-- *The 2-primary stem 110 from the hypotheses*, for any group to which $`E` converges. -/
 theorem nonempty_addEquiv_twoPrimary_110 (h : HasRows E 110 rows110) (C : ConvergesTo E 110 G)
-    (d : Doubles C) (K : CofibreRows G) (t : TmfDetection C) :
+    (d : Doubles C) (K : CofibreRows imageRows110 G) (t : TmfDetection C) :
     Nonempty (G ≃+ (Fin 8 → ZMod 2) × (Fin 2 → ZMod 4)) := by
   let _ := t.groupT
   obtain ⟨hG, h22, h23⟩ := card_twoPrimary_110 h C
   have : Finite G := Nat.finite_of_card_ne_zero (by rw [hG]; positivity)
-  have hle := K.card_multiples_le hG
+  have hle : Nat.card (multiples G 2) ≤ 4 :=
+    K.card_multiples_le (h := 2) (M := 19) (by decide) hG
   have h4 : Nat.card (multiples G 2) = 4 := by
     have h3 := d.three_le
     have hd := hG ▸ AddSubgroup.card_addSubgroup_dvd_card (multiples G 2)
@@ -238,17 +204,13 @@ theorem nonempty_addEquiv_twoPrimary_110 (h : HasRows E 110 rows110) (C : Conver
 
 end Groups
 
-/-- The 2-primary part of the stable stem $`\pi^s_n` of the atlas: its elements of order a power of
-$`2`. -/
-abbrev TwoPrimaryStem (n : ℤ) : Type := AddCommGroup.primaryComponent (StableStem n) 2
-
 /-- *Conditional: the 2-primary part of $`\pi^s_{110}` is
 $`(\mathbb{Z}/2)^8 \oplus (\mathbb{Z}/4)^2`*, if a spectral sequence with the rows `rows110`
 converges to it and `Doubles`, `CofibreRows` and `TmfDetection` hold. The group in the conclusion is
 that of the atlas; the hypotheses are not proved in Lean. -/
 theorem twoPrimary_stableStem_110 {E : StemSpectralSequence} (h : HasRows E 110 rows110)
     (C : ConvergesTo E 110 (TwoPrimaryStem 110)) (d : Doubles C)
-    (K : CofibreRows (TwoPrimaryStem 110)) (t : TmfDetection C) :
+    (K : CofibreRows imageRows110 (TwoPrimaryStem 110)) (t : TmfDetection C) :
     Nonempty (TwoPrimaryStem 110 ≃+ (Fin 8 → ZMod 2) × (Fin 2 → ZMod 4)) :=
   nonempty_addEquiv_twoPrimary_110 h C d K t
 

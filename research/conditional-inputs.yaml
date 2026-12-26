@@ -1,0 +1,319 @@
+# The hypotheses of the conditional theorems on stable stems, one record each. scripts/conditional_cards.py writes conditional-inputs.md
+# from this file and the Lean sources. kind: table, print, standard (known, not proved in Lean), ours (a step of our own, from print).
+# lean: File.lean#Name or File.lean#Structure.field; with: definitions that are shown beside it.
+# checked: what a reader found who saw the card but not our notes; `statement` is the
+# fingerprint of the Lean statement they saw, so a change of the statement asks for a new reading.
+inputs:
+  - id: rows-110
+    lean: TwoPrimary110.lean#rows110
+    used_in: [twoPrimary_stableStem_110, stableStem_110]
+    kind: table
+    claim: The Adams spectral sequence of the sphere at 2 has in stem 110 these 73 classes on its page 2, with these fates. Twelve are permanent cycles that are not hit.
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stem 110'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: '3fb5a564bae3'
+      verdict: partly
+      read: 'S0_AdamsE2_ss.csv, stems 109-111; S0_AdamsE2_basis.csv, stem 110; LWX p. 13, Notation 3.5'
+      note: 'The Lean list agrees with the file line by line (compared by program) and with the size of the basis. But it has 73 classes, not 68 as the claim says; twelve are permanent and not hit, as claimed. The hits also match the differentials out of stem 111, and no differential into or out of stem 110 is undetermined.'
+      after: 'The number in the claim is corrected.'
+  - id: rows-form
+    lean: Rows.lean#HasRows
+    used_in: [twoPrimary_stableStem_110, stableStem_110, 'twoPrimary_stem‹n›']
+    kind: table
+    claim: 'What a list of lines says: the order of each group on page 2, and the orders of the images of the differentials into and out of the stem.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: '60d5d323b7e9'
+      verdict: confirmed
+      read: 'LWX pp. 11-13, (3.1), (3.2) and Notation 3.5; pp. 13-15, (3.3), (3.4) and Notation 3.6'
+      note: 'A line gives a basis element of Z_{r-1}/Z_r or of B_r/B_{r-1}, so counting lines gives the orders in Lean. This needs that no differential into or out of the stem is undetermined ([NULL] with a level other than 9000); that holds for 110, 15 and 31, but the table has such lines in some stems from 67 on, so it must be tested for every n used.'
+  - id: convergence
+    lean: PageOrders.lean#ConvergesTo
+    used_in: [all]
+    kind: standard
+    claim: The spectral sequence converges to the 2-primary or the 3-primary part of the stable stem, which is finite, with a finite filtration in each stem.
+    sources:
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 2.2.3 (p. 50) and Theorem 4.4.1 (p. 128); finite by Theorem 1.1.8 (p. 3); the vanishing in high filtration, 3.4.5 (p. 87) at 2 and 5.1.23(a) (p. 166) at 3'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: 'b1f9f7e28bdd'
+      verdict: partly
+      read: 'Ravenel pp. 41-42 (2.1.1), 50 (2.2.3), 53 (2.2.14), 87 (3.4.5), 128 (4.4.1), 166 (5.1.23)'
+      note: 'The two cited theorems give a filtration whose graded group is E_infinity (at 2 of the completed group, at 3 for a p-local spectrum). They do not say that the group is finite, that the filtration is finite in a stem, or that E_r is constant for large r. These need Serre''s theorem and the vanishing of Ext in high filtration.'
+      after: 'The three missing places are added to the sources.'
+  - id: two-raises
+    lean: Reader.lean#Hypotheses.two_nsmul
+    used_in: ['twoPrimary_stem‹n›']
+    kind: standard
+    claim: Multiplication by 2 raises the Adams filtration by at least 1, because 2 has filtration 1.
+    sources:
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Lemma 3.1.3(b) (p. 60) with Theorem 2.3.3 (p. 54)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: '5dc34cc07dc2'
+      verdict: confirmed
+      read: 'Ravenel p. 60, Lemma 3.1.3(b); p. 54, Theorem 2.3.3'
+      note: 'The card names no source, but Ravenel has it: h_0 represents 2, and the pairing of the spectral sequences is compatible with the product in homotopy, so filtrations add.'
+  - id: doubles-110
+    lean: TwoPrimary110.lean#Doubles
+    used_in: [twoPrimary_stableStem_110, stableStem_110]
+    kind: table
+    claim: Some element of filtration 10 in stem 110 has a double of filtration exactly 11, and some element of filtration 18 has one of filtration exactly 22.
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, stem 110, iC = 2'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: '2e507b58905f'
+      verdict: confirmed
+      read: 'cofseq_S0__C2__S0.csv, stem 110, iC = 0 and 2; LWX pp. 13-15, (3.3) and Notation 3.6'
+      note: 'The lines are (iC 2, s 10, [2] to [1], level 9999) and (iC 2, s 18, [2] to [0], level 9996), so jumps 1 and 4; both targets are permanent and not hit in S0_AdamsE2_ss.csv. Notation 3.6 spells out only iC = 1; the reading of iC = 2 as multiplication by 2 is the analogous one, and the matching iC = 0 lines (levels 1 and 4) agree with it.'
+  - id: tower
+    lean: CyclicTower.lean#Tower
+    used_in: ['twoPrimary_stem‹n›']
+    kind: table
+    claim: The same for a list of doubles; where one row ends in the filtration in which the next begins, both speak of the same class. That is not automatic, and the program that writes the stems compares the classes in each stem.
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: 'e672e68b2d2e'
+      verdict: partly
+      read: 'cofseq_S0__C2__S0.csv, iC = 2, stems 15, 31 and 110 by hand, stems 1-127 by program; LWX pp. 13-15'
+      note: 'The form is right, and in stems 15 and 31 every doubling ends on the same class as the next begins (15: filtrations 4 to 8; 31: 11 to 16). In stems 1-126 every pair of determined lines that meets in a filtration agrees modulo hit classes. It is not a general rule: in stem 127 the line from filtration 15 ends on [4], while one of the two lines starting in 16 begins on [0], another class (the other, on [4], has an undetermined target), so the classes must be compared for every stem used; I did not see the Lean lists of the single stems.'
+      after: 'The program compares the classes for every stem that is used, and none of the 70 stems lies beyond 89.'
+  - id: exact-moore
+    lean: Reader.lean#CofibreRows.exact
+    used_in: [twoPrimary_stableStem_110, stableStem_110, 'twoPrimary_stem‹n›']
+    kind: standard
+    claim: An element of the stable stem maps to zero in the homotopy of S/2 if and only if it is twice an element, also on the 2-primary parts.
+    sources: []
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: 'b356b0c13210'
+      verdict: confirmed
+      read: 'Belmont-Shimomura pp. 12-13, (4.1), the same sequence at 3'
+      note: 'Standard: the long exact sequence of the cofibre sequence of 2, and localization is exact. The card names no source; I read it only for the prime 3.'
+  - id: image-rows-110
+    lean: TwoPrimary110.lean#imageRows110
+    used_in: [twoPrimary_stableStem_110, stableStem_110]
+    kind: table
+    claim: Ten classes of stem 110 have a nonzero image under S -> S/2, in the given filtrations; the targets are independent. For the class in filtration 17 the image has filtration 18, for the others the same filtration.
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, stem 110, iC = 0'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: 'd343af0aa28b'
+      verdict: confirmed
+      read: 'cofseq_S0__C2__S0.csv, stem 110, iC = 0 and 1; LWX pp. 13-15, (3.3), (3.4), Notation 3.6'
+      note: 'The ten lines of iC = 0 with a level above 5000 are those of Lean: nine of level 10000 and one of level 9999 (filtration 17 to 18). The targets in filtrations 10, 16 and 18 are independent, also modulo classes that are hit.'
+  - id: not-hit
+    lean: ImagesAndLayers.lean#Reading.not_hit
+    with: [ImagesAndLayers.lean#Reading]
+    used_in: [twoPrimary_stableStem_110, stableStem_110, 'twoPrimary_stem‹n›']
+    kind: table
+    claim: The targets of these rows are not hit by a differential of S/2, and no combination of them is. For stem 110 all ten have level 9000, and no open differential out of stem 111 of S/2 can reach filtration 18 or lower.
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'C2_AdamsE2_ss.csv, stems 110 and 111'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: '36a0cd3efd7c'
+      verdict: confirmed
+      read: 'C2_AdamsE2_ss.csv, stems 110 and 111; cofseq_S0__C2__S0.csv, stem 110'
+      note: 'All ten targets lie in the span of lines of level 9000, and no combination of them lies in the span of the hit classes of its filtration. The only undetermined differential out of stem 111 starts in filtration 15 and has length at least 5, so it lands in filtration 20 or higher. Level 9000 alone says only ''permanent cycle''; ''not hit'' follows from the complete list of hit classes.'
+  - id: tmf
+    lean: TwoPrimary110.lean#TmfDetection
+    used_in: [twoPrimary_stableStem_110, stableStem_110]
+    kind: print, one step ours
+    claim: The 2-primary part of the 110th homotopy group of tmf is Z/4, and an element of Adams filtration at least 22 in stem 110 has a nonzero image there. The element is kappa-bar times the square of an element w of stem 45; ours is that its filtration is at least 4 + 9 + 9.
+    sources:
+      - {ref: 'Bruner, Rognes, The Adams spectral sequence for topological modular forms', locator: 'Proposition 11.83 with its proof (p. 499); Table 9.4, row 110 (p. 340); Theorems 9.26 and 9.27 (pp. 337–338) for the whole group; Table 11.3 (p. 458) for the filtrations'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: '2a7a5813a8e7'
+      verdict: confirmed
+      read: 'Bruner-Rognes pp. 335, 337-338 (Theorems 9.26, 9.27), 339-340 (Table 9.4), 458 (Table 11.3), 493 (Theorem 11.80), 499 (Prop. 11.83 and proof)'
+      note: 'The proposition names degree 110 expressly: 2 kappa_4 is nonzero and is the image of kappa-bar times the square of {w}, and Table 9.4 gives Z/4 generated by kappa_4. That table lists only the B-power torsion; that this is the whole group needs Theorems 9.26 and 9.27, whose torsion-free part is zero in degree 110. Table 11.3 gives g in filtration 4 and w in filtration 9, so the filtration is at least 22.'
+  - id: finite
+    lean: Stem110.lean#OnlyTwoAndThree.finite
+    used_in: [stableStem_110]
+    kind: standard
+    claim: The stable stem 110 is finite.
+    sources:
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 1.1.8 (Serre, p. 3)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: '0320926eb8d0'
+      verdict: confirmed
+      read: 'Ravenel p. 3, Theorem 1.1.8'
+      note: 'Stated for unstable groups of spheres; the stable stem 110 is one of them by Freudenthal''s theorem.'
+  - id: primes-from-5
+    lean: Stem110.lean#OnlyTwoAndThree.no_order
+    used_in: [stableStem_110]
+    kind: print
+    claim: The stable stem 110 has no element of prime order 5 or more.
+    sources:
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 1.1.13 (image of J) and Theorem 1.1.14 (cokernel, in dimensions up to 3pq - 6), p. 5'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: '4d738faa40b9'
+      verdict: confirmed
+      read: 'Ravenel p. 5, Theorems 1.1.13 and 1.1.14'
+      note: 'At 5 the range 3pq-6 is 114, so 110 is inside, and it grows with p. The listed cokernel is in stems 38, 45, 76, 83, 86, 93, 114 at 5 and 82, 93 below 114 at 7, nothing in 110; for larger p the first class is above 110. The image of J has no odd torsion in degree 110.'
+  - id: orders-3
+    lean: ThreePrimary.lean#PageInputs.order_E2
+    with: [ThreePrimary.lean#tableE2]
+    used_in: [threePrimary_stableStem_109, threePrimary_stableStem_110, stableStem_110]
+    kind: table
+    claim: The Adams–Novikov E_2 page at 3 has in the stems 107 to 111 these orders and nothing else.
+    sources:
+      - {ref: 'this atlas', locator: 'data/ext/adams-novikov-3.json for s from 2 on; line 1 is the image of J (Ravenel, Theorem 1.1.13, p. 5, with Theorem 5.3.7(a), p. 167)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: '7e3d0b2a56bb'
+      verdict: partly
+      read: 'data/ext/adams-novikov-3.json, groups in stems 107-111; Ravenel p. 5 (1.1.13), p. 166 (5.1.23), p. 167 (5.3.7(a)); Belmont-Shimomura pp. 7-8'
+      note: 'The Lean list agrees with the file, which says it is complete to stem 261 and starts at s = 2; line 1 is Z/81 in 107, Z/3 in 111 and zero between, from the orders of the image of J. The table is the atlas''s own computation, and I found no printed table of E_2 in these stems to compare with. That s = 0 is zero here is used but not said.'
+      after: 'Open: no second source for these stems. Line 0 is zero by the vanishing in positive stems.'
+  - id: d5-108
+    lean: ThreePrimary.lean#PageInputs.d5_108_12
+    used_in: [threePrimary_stableStem_109]
+    kind: print, linearity, table
+    claim: d_5 from (108,12) to (107,17) is not zero.
+    sources:
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'p. 280, d_5(beta_4)'}
+      - {ref: 'Belmont, Shimomura, arXiv 2109.01059v2', locator: 'Table 1 (p. 7)'}
+      - {ref: 'this atlas', locator: 'data/ext/adams-novikov-3.json, the products by alpha_1 and beta_1: alpha_1 beta_1^7 beta_{3/3} is not zero'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: '5fd41df2f6c5'
+      verdict: confirmed
+      read: 'Ravenel p. 280 (page image); Belmont-Shimomura p. 7, Table 1 (page image); JSON rows with products'
+      note: 'Both sources give d_5(beta_4), in Belmont-Shimomura as alpha_1 beta_1^2 beta_{3/3}. The claim is beta_1^5 times this, in (108,12) and (107,17). That the product alpha_1 beta_1^7 beta_{3/3} is nonzero is in neither source at that place; it is in the products of the atlas''s table, where it generates (107,17).'
+  - id: d5-109
+    lean: ThreePrimary.lean#PageInputs.d5_109_7
+    used_in: [threePrimary_stableStem_109]
+    kind: print, linearity, table
+    claim: d_5 from (109,7) to (108,12) is not zero.
+    sources:
+      - {ref: 'Belmont, Shimomura, arXiv 2109.01059v2', locator: 'Lemma 3.4 (p. 8)'}
+      - {ref: 'this atlas', locator: 'data/ext/adams-novikov-3.json, the products by alpha_1 and beta_1: alpha_1 beta_1^3 x_75 is not zero'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: '4b6a25475093'
+      verdict: confirmed
+      read: 'Belmont-Shimomura p. 7 (Table 1, Lemma 3.1(2)), p. 8 (Lemma 3.4 and proof); JSON rows with products'
+      note: 'The lemma gives d_5(x_96) = beta_1^2 x_75; the claim is alpha_1 beta_1 times this. The paper says only that alpha_1 beta_1^2 x_75 is nonzero; that alpha_1 beta_1^3 x_75 in (108,12) is nonzero comes from the products of the atlas''s table.'
+  - id: d5-110
+    lean: ThreePrimary.lean#PageInputs.d5_110_14
+    used_in: [threePrimary_stableStem_109, threePrimary_stableStem_110, stableStem_110]
+    kind: print, linearity, table
+    claim: d_5 from (110,14) to (109,19) is not zero.
+    sources:
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'p. 280, d_5(eta_1)'}
+      - {ref: 'this atlas', locator: 'data/ext/adams-novikov-3.json, the products by alpha_1 and beta_1: alpha_1 beta_1^8 beta_2 is not zero'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: '07de6e020ea5'
+      verdict: confirmed
+      read: 'Ravenel p. 280 (page image); Belmont-Shimomura p. 7, Table 1; JSON rows with products'
+      note: 'The source gives d_5(eta_1) = beta_1^3 beta_2 and that alpha_1 beta_1^3 beta_2 is nonzero. The claim is alpha_1 beta_1^5 times the differential; that alpha_1 beta_1^8 beta_2 is nonzero in (109,19) comes only from the atlas''s table.'
+  - id: d9-111
+    lean: ThreePrimary.lean#PageInputs.d9_111_13
+    used_in: [threePrimary_stableStem_110, stableStem_110]
+    kind: print, linearity
+    claim: d_9 from (111,13) to (110,22) is not zero, so beta_1^11 is still there on page 9.
+    sources:
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'p. 280, d_9(alpha_1 beta_4)'}
+      - {ref: 'Belmont, Shimomura, arXiv 2109.01059v2', locator: 'proof of Lemma 2.5 (p. 5)'}
+      - {ref: 'this atlas', locator: 'data/ext/adams-novikov-3.json, the products by alpha_1 and beta_1: beta_1^11 is not zero, and (111,17) is zero, so nothing hits it before'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: '42b0561d72d9'
+      verdict: confirmed
+      read: 'Ravenel p. 280 (page image); Belmont-Shimomura p. 5 (proof of Lemma 2.5), p. 7 (Table 1); JSON groups and rows'
+      note: 'Both give d_9(alpha_1 beta_4) = beta_1^6; the claim is beta_1^5 times this. That beta_1^11 is nonzero on page 9, which neither source says, follows from the table: it generates (110,22), the only possible earlier source (111,17) is zero, and so is its own target (109,27). Table 1 prints filtration 6 for alpha_1 beta_4; it must be 3.'
+  - id: beta-9-8
+    lean: ThreePrimary.lean#PageInputs.d5_110_2
+    used_in: [threePrimary_stableStem_109, threePrimary_stableStem_110, stableStem_110]
+    kind: print
+    claim: beta_{9/8} in (110,2) is a permanent cycle, so d_5 is zero on it.
+    sources:
+      - {ref: 'Belmont, Shimomura, arXiv 2109.01059v2', locator: 'Theorem 5.1 (pp. 2 and 15) and its proof (p. 17), Lemma 4.3 (p. 13)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: 'e90de91e4af0'
+      verdict: confirmed
+      read: 'Belmont-Shimomura pp. 1, 2, 13, 15, 17; JSON group (110,2)'
+      note: 'The theorem with t = 0 and j = 8 says it, and the degree 16*9 - 4*8 - 2 = 110 is right. Lean says it for the whole group (110,2), which is right because the table gives this group order 3, generated by beta_{9/8}.'
+  - id: image-j-111
+    lean: ThreePrimary.lean#PageInputs.d5_111_1
+    used_in: [threePrimary_stableStem_110, stableStem_110]
+    kind: print
+    claim: The class in (111,1) is in the image of J and a permanent cycle.
+    sources:
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 5.3.7(a) (p. 167)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: '16bef7e41d23'
+      verdict: confirmed
+      read: 'Ravenel p. 167, Theorem 5.3.7(a)'
+      note: 'For odd p every element of Ext^1 is a permanent cycle represented in the image of J. This covers the whole group (111,1).'
+  - id: lift-110
+    lean: ThreePrimary.lean#Lift110
+    used_in: [threePrimary_stableStem_110, stableStem_110]
+    kind: ours, from print
+    claim: Some element killed by 3 in the 3-primary stem 110 has Adams–Novikov filtration exactly 2.
+    sources:
+      - {ref: 'Belmont, Shimomura, arXiv 2109.01059v2', locator: 'Lemma 4.3 (a permanent cycle of S/3 over beta_{9/8})'}
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 2.3.4(a) and (c) (p. 54), the geometric boundary theorem'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: '786d909f1532'
+      verdict: confirmed
+      read: 'Belmont-Shimomura p. 4, p. 13 (Lemma 4.3), p. 15; Ravenel p. 54, Theorem 2.3.4'
+      note: 'The class of Lemma 4.3 in (111,1) of S/3 converges to an element whose image under S/3 -> S^1 is killed by 3 by exactness and is detected by beta_{9/8} by Theorem 2.3.4(c). Two things are not said in the card: beta_{9/8} is nonzero in E_2 (the 2-line and the table), and it cannot be hit, because it is in filtration 2. With these the step is complete.'
+  - id: lifts-109
+    lean: ThreePrimary.lean#Lifts109
+    used_in: [threePrimary_stableStem_109]
+    kind: ours, from print
+    claim: Two elements killed by 3 in the 3-primary stem 109 have filtration 3, with independent classes there.
+    sources:
+      - {ref: 'Belmont, Shimomura, arXiv 2109.01059v2', locator: 'Lemma 5.6 and the proof of Theorem 5.1; Lemma 4.3'}
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Table A3.4 (p. 369, x_106); Theorems 2.3.3 and 2.3.4 (p. 54)'}
+      - {ref: 'this atlas', locator: 'data/ext/adams-novikov-3.json, the products by alpha_1 and beta_1: alpha_1 is injective on (106,2), so the two classes are independent'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-26'
+      statement: '1b3514dd4549'
+      verdict: partly
+      read: 'Belmont-Shimomura p. 13 (Lemma 4.3), p. 17 (Lemma 5.6, proof of Theorem 5.1); Ravenel p. 54 (2.3.3, 2.3.4), p. 369 (Table A3.4); JSON rows (106,2), (109,3)'
+      note: 'The sources give two elements killed by 3: alpha_1 x_106, because x_106 has order 3, and the element of alpha_1 beta_7, which factors through S/(3,v_1^2) and S/3. That their classes in (109,3) are independent is in none of the cited places; it needs that alpha_1 is injective on the group (106,2) of order 9, which I found only in the atlas''s table (rank 2). Nothing can hit filtration 3 here, so independence in E_2 is enough.'
+      after: 'The table is added to the sources; the independence rests on it alone.'

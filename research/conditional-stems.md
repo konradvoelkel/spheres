@@ -14,6 +14,8 @@
 - **Stem 86.** Not caught by the kernel alone. Caught if the row of the table is written down as what it literally says: then the step to "not divisible by 2" cannot be proved, and Lean has a counterexample. Had the row been written down
   as we misread it, the proof would have been one line and accepted (§5).
 - **110 at 2** (§10): seven inputs, the rows entered literally. Writing them down found one place where the table says less than our argument used, the class (110,15). The value does not change.
+- **All stems with complete rows** (§11): one general theorem reads 70 more stems, and gives the known group in 65 of them. In the other five the rows alone do not decide, and it says only the order.
+- **The inputs as cards** ([`conditional-inputs.md`](conditional-inputs.md)): each hypothesis with its source and Lean statement, and what a fresh reader found.
 - **Recommendation.** Worth it as a form of bookkeeping for a stem we want to publish; not worth a campaign for single stems. If it goes on, then with general theorems: `conditional-stems-plan.md`.
 
 ## 2. The shape of a conditional theorem
@@ -196,7 +198,7 @@ So a conditional proof of 93 now would check the easy half.
 - `ConvergesTo` against TauCeti's `SpectralSequence.Convergence`.
 - A review of the inputs in §3.1 by a person; the products of the table were not recomputed for this note.
 - The positive use of X on a known stem.
-- §10: the reading of the two double rows and of the jump row (17) in homotopy is a hypothesis; the page of Bruner–Rognes was not opened again for this note.
+- §10: the reading of the two double rows and of the jump row (17) in homotopy is a hypothesis.
 
 ## 10. The stem 110 at 2, and the whole stem
 
@@ -204,13 +206,13 @@ So a conditional proof of 93 now would check the easy half.
 
 | | Input (name in Lean) | Kind | Source | Read here |
 |---|---|---|---|---|
-| 1 | the 68 lines of the stem 110, twelve of them permanent (`HasRows`, `rows110`) | table | LWX, `S0_AdamsE2_ss.csv`; the number of classes in each filtration is also that of our own table (test) | yes |
+| 1 | the 73 lines of the stem 110, twelve of them permanent (`HasRows`, `rows110`) | table | LWX, `S0_AdamsE2_ss.csv`; the number of classes in each filtration is also that of our own table (test) | yes |
 | 2 | convergence (`ConvergesTo`) | standard | – | – |
 | 3 | two multiplications by 2: filtration $10\to11$ and $18\to22$ (`Doubles`) | table | LWX, `cofseq_S0__C2__S0.csv` | yes |
 | 4 | exactness of $\pi_{110}(S)\xrightarrow2\pi_{110}(S)\xrightarrow i\pi_{110}(S/2)$ (`CofibreRows.exact`) | standard | – | – |
 | 5 | ten rows for $i$ (`imageRows110`, `Reading.row`) | table | the same file | yes |
 | 6 | the targets of these rows are not hit in $S/2$ (`Reading.not_hit`) | table, and a line of ours | LWX, `C2_AdamsE2_ss.csv`: level 9000 at all ten; the only open differential that could come in ends in filtration 20 or higher, the targets are in 18 or lower | yes |
-| 7 | an element of filtration at least 22 is not zero in $\pi_{110}(\mathrm{tmf})$, a group killed by 4 (`TmfDetection`) | print; the filtration is ours | Bruner–Rognes, Prop. 11.83 and Table 9.4: the image of $\bar\kappa\{w\}^2$ is twice a generator of $\mathbb Z/4$; $4+9+9=22$ | no (read for the atlas entry; a worker of the push has a second way by LWX's tmf tables) |
+| 7 | an element of filtration at least 22 is not zero in $\pi_{110}(\mathrm{tmf})$, a group killed by 4 (`TmfDetection`) | print; the filtration is ours | Bruner–Rognes, Prop. 11.83 and Table 9.4: the image of $\bar\kappa\{w\}^2$ is twice a generator of $\mathbb Z/4$; $4+9+9=22$ | yes, by the fresh reader (§11); a worker of the push has a second way by LWX's tmf tables |
 
 *The deduction.* The order is $2^{12}$ (1, 2). $2\pi=\ker i$ (4) and $|\operatorname{im}i|\ge2^{10}$ (5, 6), so $|2\pi|\le4$; the two doubles are different and not zero (3), so $|2\pi|=4$. Left are $(\mathbb Z/2)^8\oplus(\mathbb Z/4)^2$ and
 $(\mathbb Z/2)^9\oplus\mathbb Z/8$. In the second, the element of filtration 22 is four times another and dies in tmf, against 7.
@@ -245,3 +247,44 @@ A row that is not permanent does not matter for the count, as the lines "without
 
 *The whole stem* (`stableStem_110` in `Stem110.lean`): the conclusion is word for word the statement of the entry `classical_stable_pi_110`. Its hypotheses are the seven above, those of §3 for 110, that the group is finite (Serre), and that no element has
 prime order $p\ge5$ (Ravenel, Theorems 1.1.13 and 1.1.14; the second reaches to the dimension $3pq-6$, which is 114 for $p=5$).
+
+## 11. The reader: all stems with complete rows
+
+`Reader.lean` has the theorem, `CompleteStems.lean` the stems; `scripts/conditional_stems.py` writes the second from the files of LWX and says in its head what *complete* means.
+
+**The theorem.** Three lists for a stem: the lines of the spectral sequence, the rows for $i\colon S\to S/2$, the rows for the multiplication by 2. The number $N$ of permanent lines gives the order $2^N$. The rows for $i$ give $|2\pi|\le2^h$, for $h$ doubles. If the
+doubles form one tower, it gives an element that $2^h$ does not kill, and the group is $(\mathbb Z/2)^{N-h-1}\oplus\mathbb Z/2^{h+1}$. Without doubles it is $(\mathbb Z/2)^N$.
+
+**The condition on a tower.** Every step but the first has to raise the filtration by exactly 1. The row of the second step speaks of *some* element $z'$ with the given class. The double $2z$ of the first step has the same class, and differs from $z'$ by something of higher
+filtration. If the step has length 1, twice that difference lies above the target, because 2 raises the filtration. If it is longer, it may not.
+
+**Result up to stem 126.**
+
+| | Stems |
+|---|---|
+| complete rows | 71: 1 to 62 without 23, then 64, 65, 74, 75, 76, 81, 84, 88, 89 and 110 |
+| the reader gives the group | 65: 38 without doubles, 27 with one tower |
+| these are the groups of the atlas | 65 of 65 (a test in the repository) |
+| several towers; only order and bound | 45, 47, 51, 74, 81, and 110 with tmf in §10 |
+
+- The agreement tests our reading of the files, not LWX: how far their tables were made to fit the literature we did not check. For the stem 84 the atlas's value is itself a conclusion of ours from the same files, so there it tests nothing.
+- **The stem 45 is a warning.** The doubles are $3\to4$ and $5\to6\to7$. Read naively, as chains, they give $\mathbb Z/4\oplus\mathbb Z/8\oplus(\mathbb Z/2)^2$. The group is $\mathbb Z/16\oplus(\mathbb Z/2)^3$. The rows allow both: twice an element of filtration 3 has the class in 4, and four times it can still have
+  the class in 6. So with several towers the rows of 2 alone are not enough, even in a stem where nothing is open. In Lean `exists_model_stem45` is the naive group.
+- For the five stems we looked, by a script that ran once, at all groups that sums of random terms of higher filtration produce: 45, 47, 74 and 81 leave two groups, 51 leaves three. The known one is among them each time.
+
+**A mistake on the way.** In the first version of `Hypotheses` the field `next` asked that every row end where the next one begins. For the stems with several towers this is false, so their theorems would have been true for the empty reason. No proof failed. It was found in
+rereading, and it is why `exists_model` now covers every table of the file, not only one stem.
+
+**The inputs as cards.** `conditional-inputs.yaml` has one record for each hypothesis of the theorems on 109 and 110 and of the reader: the claim in words, its kind, sources, and the result of a reading. `scripts/conditional_cards.py` adds the Lean statement and writes
+[`conditional-inputs.md`](conditional-inputs.md). A reading is tied to a fingerprint of the statement; after a change the card says that it is out of date.
+
+**What the reading found** (2026-12-26; a fresh agent with the sources and without our notes): of 21 cards 16 confirmed, 5 confirmed in part, none refuted.
+
+- *An error of ours:* the table for the stem 110 has 73 lines. We had written 68 in every description. The list in Lean was right, and no proof changes.
+- *Three places were missing* for the convergence: the cited theorems do not say that the group and its filtration are finite.
+- *The products carry more than we said.* In the four differentials at 3 print gives the differential of a generator. That the multiples we use are not zero is only in the atlas's own table of products; so is the independence of the two classes in the stem 109. For these the
+  table is an input, and we found no second source in print for the stems 107 to 111.
+- *Linked doubles:* that a row begins in the filtration in which another ends does not make it the same class; in the stem 127 of the files it is another one. The program compares the classes in each stem.
+- *Bruner–Rognes* was opened: Proposition 11.83 names the degree 110, and the filtrations 4 and 9 are in their Table 11.3.
+
+Not read again: the rows of the 70 stems, which only the program has read, apart from samples in the stems 15 and 31. The reader is a language model of the same kind as the author, so this is no independent expert.

@@ -7,10 +7,13 @@ import io
 import json
 import os
 import re
-from collections import Counter
+import subprocess
+import sys
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import pytest
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 LEAN = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/ThreePrimary.lean"
@@ -99,3 +102,123 @@ def test_the_rows_of_the_stem_110_are_those_of_the_data_set() -> None:
         if r["stem"] == "110"
     ]
     assert rows110() == published
+
+
+COMPLETE = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/CompleteStems.lean"
+
+
+def two_part(plain: str) -> Counter[int]:
+    """The exponents of the cyclic 2-groups in a value such as (Z/2)^3 + Z/24."""
+    out: Counter[int] = Counter()
+    for order, power in re.findall(r"\(?Z/(\d+)\)?(?:\^(\d+))?", plain):
+        n = int(order)
+        exponent = (n & -n).bit_length() - 1
+        if exponent:
+            out[exponent] += int(power or 1)
+    return out
+
+
+def atlas_two_parts() -> dict[int, list[Counter[int]]]:
+    """The 2-parts of the integral stable stems 1 to 90 that the atlas has as whole groups."""
+    atlas = yaml.load(
+        (ROOT / "data/atlas.yaml").read_text(), Loader=yaml.CSafeLoader
+    )
+    out: dict[int, list[Counter[int]]] = {}
+    for item in atlas["tables"] + atlas["entries"]:
+        if (
+            item.get("atlas") != "classical_stable"
+            or "three_primary" in item["id"]
+        ):
+            continue
+        for cell in item.get("cells") or [item]:
+            n = (cell.get("source") or {}).get("k")
+            plain = (cell.get("value") or {}).get("plain")
+            if (
+                isinstance(n, int)
+                and 0 < n <= 90
+                and plain
+                and "?" not in plain
+            ):
+                out.setdefault(n, []).append(two_part(plain))
+    return out
+
+
+def test_the_reader_gives_the_known_groups() -> None:
+    """The conclusions of the conditional theorems are the groups of the atlas, whose sources are others."""
+    text = COMPLETE.read_text(encoding="utf-8")
+    known = atlas_two_parts()
+    groups = re.findall(
+        r"Nonempty \(TwoPrimaryStem (\d+) ≃\+ \(Fin (\d+) → ZMod 2\)(?: × ZMod (\d+))?\)",
+        text,
+    )
+    assert len(groups) == 65
+    for n, r, top in groups:
+        found = Counter({1: int(r)}) + Counter(
+            {int(top).bit_length() - 1: 1} if top else {}
+        )
+        assert found in known[int(n)], n
+    orders = re.findall(r"Nat.card \(TwoPrimaryStem (\d+)\) = 2 \^ (\d+)", text)
+    assert [n for n, _ in orders] == ["45", "47", "51", "74", "81"]
+    for n, order in orders:
+        assert int(order) in [
+            sum(e * m for e, m in g.items()) for g in known[int(n)]
+        ], n
+
+
+def test_the_rows_of_the_complete_stems_count_the_classical_ext() -> None:
+    with gzip.open(ROOT / "data/ext/motivic-c-large.csv.gz", "rt") as f:
+        table: dict[int, Counter[int]] = defaultdict(Counter)
+        for r in csv.DictReader(f):
+            if not r["tau_torsion"]:
+                table[int(r["stem"])][int(r["filtration"])] += 1
+    found = re.findall(
+        r"stem := (\d+)\n  rows := (.*?)\n  image", COMPLETE.read_text(), re.S
+    )
+    assert len(found) == 70
+    for n, rows in found:
+        assert (
+            Counter(int(s) for s in re.findall(r"\((\d+), \.", rows))
+            == table[int(n)]
+        ), n
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_complete_stems_are_generated() -> None:
+    script = ROOT / "scripts/conditional_stems.py"
+    subprocess.run([sys.executable, script, os.environ["LWX_DIR"]], check=True)
+
+
+def test_the_cards_of_the_hypotheses_are_up_to_date() -> None:
+    subprocess.run(
+        [sys.executable, ROOT / "scripts/conditional_cards.py"], check=True
+    )
+
+
+def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
+    """The fields of the structures that are hypotheses, and the two statements on extensions."""
+    folder = ROOT / "lean/AtlasOfSpheres/Theory/Conditional"
+    text = (ROOT / "research/conditional-inputs.yaml").read_text(
+        encoding="utf-8"
+    )
+    cards = {r["lean"].split("#")[1] for r in yaml.safe_load(text)["inputs"]}
+    for file, structure in [
+        ("ThreePrimary.lean", "PageInputs"),
+        ("Stem110.lean", "OnlyTwoAndThree"),
+    ]:
+        body = (folder / file).read_text(encoding="utf-8")
+        body = body[body.index(f"structure {structure} ") :].split("\n\n")[0]
+        fields = set(re.findall(r"^  (\w+) :", body, re.M))
+        assert fields and {f"{structure}.{f}" for f in fields} <= cards
+    assert {
+        "Lift110",
+        "Lifts109",
+        "Doubles",
+        "TmfDetection",
+        "HasRows",
+    } <= cards
+    assert {
+        "ConvergesTo",
+        "Tower",
+        "CofibreRows.exact",
+        "Reading.not_hit",
+    } <= cards

@@ -1,11 +1,11 @@
 # Plans for further conditional Lean work on the stable stems
 
-> 2026-12-26. Proposed; nothing here is decided. What exists is in `conditional-stems.md`: the stems 109 at 3 and 110 at 3, at 2 and as a whole group. Konrad asked for extensive plans.
+> 2026-12-26. A and B are built (Konrad, 2026-12-26); C to I are proposed, and nothing of them is decided. What exists is in `conditional-stems.md`: the stems 109 at 3 and 110 at 3, at 2 and as a whole group. Konrad asked for extensive plans.
 > *Conditional* means: a theorem with named hypotheses that are not proved in Lean. No such theorem proves a stem.
 
 ## 1. The answer in short
 
-- **The next step is one general theorem, not another stem.** The rows of Lin–Wang–Xu (LWX) for one stem now go into Lean literally, and the counting is general. A theorem "rows give the group" with a generator would cover **71 stems up to
+- **The first step was one general theorem, not another stem** (A, built). The rows of Lin–Wang–Xu (LWX) for one stem now go into Lean literally, and the counting is general. A theorem "rows give the group" with a generator would cover **71 stems up to
   126** at once (§2, measured). Seventy of them have a known group, so it would also be the test on known stems that we lack.
 - **It gives no new stem.** Beyond 90 the stem 110 is the only one with complete rows. Everything else there has an open differential, extension or target.
 - **For new stems the gap is naturality.** Today "this row means that in homotopy" is a hypothesis. With maps of spectral sequences and their convergence, which mathlib and TauCeti have, it becomes a theorem. That is the package with the
@@ -46,23 +46,14 @@ So a conditional theorem on one of these always has, beside its rows, a hypothes
 *Size* counts Lean against the example: 110 at 2 took about 1,700 lines (group theory 290, rows 150, theorem 260, whole group 120, models 850), written and compiled in this session in well under an hour. Where I have no such basis I say so. The
 review by a person is not included anywhere.
 
-### A. The reader: from complete rows to the group
+### A. The reader: from complete rows to the group (built 2026-12-26)
 
-- **Goal.** One theorem: for lists `rows`, `image rows` and `double rows` that are complete for a stem, the 2-primary group. One generated file with the 71 lists.
-- **Steps.** (1) The rank from the image rows (exists for 110: `CofibreRows.card_multiples_le`; make it general). (2) The chains: $2^k\pi$ from below by the double rows. (3) Which groups remain: a decidable function on partitions; the theorem
-  says "one of these", and "this one" if the list has length one. (4) The generator, with a test against the files. (5) Consistency for all lists at once (exists: `exists_hasRows`; add the group side).
-- **Uses.** `Rows.lean`, `ImagesAndLayers.lean`, `RowsModel.lean`. **Size.** About that of 110 at 2 again; the generated file is long and trivial for the kernel.
-- **Hypotheses.** Per stem: the rows, convergence, exactness, `not_hit`. No argument of ours.
-- **What it gives.** A test of the reading on 70 known stems, by the kernel. It would show if our reading of a column were wrong. For the atlas: nothing new, but the list of what each stem below 63 rests on in LWX.
-- **Stop** if step 3 leaves more than about ten of the 71 stems with several groups; then keep the 48.
+`conditional-stems.md` §11: one theorem, 70 generated stems besides 110, the known group in 65 of them. **Open, small:** the five stems 45, 47, 51, 74 and 81. They need either one more input each, as tmf for 110, or a finer theorem that
+also uses the rows for elements killed by 2 and says "one of these two groups".
 
-### B. Cards for the review of the hypotheses
+### B. Cards for the review of the hypotheses (built 2026-12-26)
 
-- **Goal.** Reviewing a conditional theorem should not need Lean.
-- **Steps.** (1) A script that lists, for a theorem, every hypothesis with its docstring, kind (row, print, standard, ours) and locator. (2) For rows, the raw lines beside the Lean list. (3) A second reader (a fresh agent, without our notes)
-  reads each source at its locator and answers: does it say this? (4) The answers in a log like `docs/VERIFICATION.md`.
-- **Size.** Small. **What it gives.** The only check on the weak side of the whole method. I would do it before any theorem is shown to anyone.
-- **First use.** The ten inputs of 109 and 110 at 3, and the seven of 110 at 2.
+[`conditional-inputs.md`](conditional-inputs.md), with one reading by a fresh agent. **Open:** a reading by a person; the rows of the 70 stems were read by a script only.
 
 ### C. Naturality: reading a row becomes a theorem
 
@@ -132,11 +123,9 @@ As proposed in `conditional-stems.md` §6: one line below the argument, a link t
 
 | Step | Needs | May run beside |
 |---|---|---|
-| A reader | – | B, C |
-| B cards | – | A, C |
-| C naturality | – | A, B |
+| C naturality | – | everything |
 | D 109 at 2 | C | E |
-| E 3-primary | the change in `Rows.lean` from A | D |
+| E 3-primary | `Rows.lean` for any prime | D |
 | F 94, 93 | a second reader for 94 | everything |
 | G boundary theorem | C, the lists of E | F |
 | H, checker for LWX | C, G; the count of rows first | – |
@@ -153,6 +142,6 @@ The five rules of `conditional-stems.md` §8, and three from the work on 110 at 
 
 ## 6. For Konrad to decide
 
-1. Whether to go on at all, and if so with A, B and C in this order or only A and B.
+1. Whether to go on with C, and with D as its test.
 2. The wording for the site (I), before anything is shown.
 3. Whether the inputs should also be read by a person outside; for the seven inputs of 110 at 2 this is perhaps the most useful single question to an expert.
