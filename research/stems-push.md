@@ -2,7 +2,7 @@
 
 **State:** done. Nine whole groups are argued, each by our own unrefereed argument on printed sources, the tables of Lin–Wang–Xu (LWX)
 and Isaksen–Wang–Xu (IWX), and our own tables. Konrad decided on 2026-12-26 that they enter as "concluded here"; 85, 93, 94, 109 and 110 are
-in the atlas since then. A later round the same day settled the group in 86 (§10) and the 2-primary orders in 95, 96, 98 and 108 (§§11 to 13), and a last one the order in 101 and the groups in 96, 102 and 108 (§§14 to 17), again ours and unrefereed;
+in the atlas since then. A later round the same day settled the group in 86 (§10) and the 2-primary orders in 95, 96, 98 and 108 (§§11 to 13), the order in 101 and the groups in 96, 102 and 108 (§§14 to 17), and narrower ranges in 116, 119, 120, 127 and 128 (§18), again ours and unrefereed;
 Konrad decided on 2026-12-26 that these enter too. The detailed reports,
 code and runs are local (shared notes of the push, and `caches/stems-push/` on the larger disk), not in the repository.
 
@@ -326,3 +326,31 @@ The number of classes of $C2$ in stem 109 agrees: $8=5+3$, with $\pi_{109}=(\mat
 
 *Weak points.* (a) The computed value in step 1. **Without it three groups remain possible:** the one claimed, $(\mathbb{Z}/4)^3\oplus(\mathbb{Z}/2)^4$ and $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$. We have no direct proof of what it is equivalent to, $d_8(x_{97,7}[0])=x_{96,15}[0]$ in $C2$, which LWX leave open.
 (b) The order (§13). (c) The transfer gives 26 right answers and no wrong one for hidden extensions by η, ν and σ to stem 90 and is silent in 266 cases; for the factor 2, which is used here, all nine cases are silent. *What would refute it:* $x_{97,7}[0]$ permanent in $C2$, or a τ-torsion class of (96, weight 50) that the tables miss.
+
+## 18. Narrower ranges in the stems 116, 119, 120, 127 and 128 (2026-12-26; ours, unrefereed)
+
+**Claim.** The exponent of 2 in the order is 8 to 9 in stem 116, 8 to 14 in 119, 4 to 7 in 120, 15 to 24 in 127 and 6 to 20 in 128. A second and a third instance of Claude read the argument with the task to refute it, each with a program of its own; the lower end 4 in stem 120 was found by the third and read by one more.
+
+**The rule.** Let $F^v\subseteq\mathrm{Ext}$ be the image of $\mathrm{Ext}_{\mathbb C}$ in weight $v$; it grows when $v$ falls. If a classical class $z$ lifts to a class of weight $v$ over $\mathbb C$ that lives to $E_r$, then $d_r(z)\in F^v$ modulo what shorter differentials hit, by naturality.
+If moreover no differential of $C\tau$ shorter than $d_r$ arrives at the target in weight $v$, and the lift is a multiple of τ or $C\tau$ has no $d_r$ on it, then the value over $\mathbb C$ is $\tau y'$, so $d_r(z)\in F^{v+1}$. A target whose weight is exactly $v$ is then excluded.
+The lift can lose weight on the way: at each earlier page by the order of the τ-torsion at the target of $d_m$ in weight $v$, and by the weight of the sources of earlier boundaries there. After each loss the condition on these sources is checked again for the smaller weight.
+
+**What it excludes.**
+
+| Stem | No undetermined differential hits | because |
+|---|---|---|
+| 116 | (116,20), (116,21) | weight 60; the lifts from (117,7) and (117,10) keep weight 60 |
+| 119, 120 | $h_0x_{119,22}$ (119,23), from (120,16) | weight 62; it was the last target of $h_4x_{105,15}+h_3^2x_{106,14}$, which is therefore permanent |
+| 120 | $h_1x_{119,20}$ (120,21) | weight 62 |
+| 127, 128 | $h_1x_{126,17}$ (127,18), from (128,12); $h_1x_{126,18}$ (127,19); (127,21) | weights 66, 66, 65; so $[H_1]x_{66,7}$ and $x_{128,12}$ (128,12) are permanent |
+
+**Stem 120, the other two steps.** $d_4(d_0x_{107,12})=x_{120,20}$, perhaps plus $h_0^2d_0x_{106,14}$: in the cofibre of 2, and also in that of σ, the image of $d_0x_{107,12}$ has a $d_4$ onto the image of $x_{120,20}$, which is not hit before. This lowers the upper end to 7.
+And $g^6$ (120,24) is not hit: $\bar\kappa^6\ne0$ (Behrens, Hill, Hopkins and Mahowald, Proposition 12.1). If $g^6$ were hit, $\bar\kappa^6$ would have filtration at least 25, where only the image of $J$ (120,59) is left; an element detected there is not zero in the $K(1)$-local sphere, but $\pi_{20}L_{K(1)}S=0$. This gives the lower end 4.
+
+**Tests.** The rule allows all 653 known differentials $d_r$, $r\ge3$, to stem 130. 370 of them would notice a rule that claims one weight more, and 252 a rule without the loss from torsion; the loss from boundaries is tested by three only. The data set does not use $C\tau$ or weights as an input.
+
+*Weak points.* (a) Four entries of our own table of $C\tau$ (`algnov`), at (119,23), (120,21), (127,18) and (127,19) in the weights 62 and 66, have no published table to compare with. Without them the exponent would be 2 to 7 in stem 120 and 14 to 24 in 127, and 119 and 128 would keep the old ranges; 116 does not use them. The known differentials force 370 arrivals in that table, and none is missing.
+(b) The $d_4$ in the cofibres of 2 and σ are machine rows of LWX.
+*What would refute it:* a differential onto one of the classes of the table.
+
+*Not used.* A lower end 8 in stem 128 has been found and has had one reader. That $d_0x_{107,12}$ supports a $d_4$ also bears on stem 121, whose range is left as it was.

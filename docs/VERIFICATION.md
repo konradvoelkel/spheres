@@ -600,6 +600,14 @@ these values. Each argument is ours and unrefereed, written by one instance of C
 - **A consequence**: $h_3\Delta_1g_2$ is a permanent cycle, so the range in stem 102 is $2^9$ at both ends.
 - The log above, "Not entered: stem 86", is overtaken by this one.
 
+## Log, 2026-12-26 (Claude: the ranges in the stems 116, 119, 120, 127 and 128)
+
+`data/ext/stem-ranges-lwx-2.json`, no entry. Ours and unrefereed; the argument is `research/stems-push.md` §18. Konrad decided on 2026-12-26 that these ranges enter, in stem 120 with the lower end 4.
+
+- **Read by three instances of Claude**, the second and third with the task to refute and with programs of their own: the exclusions by weight, the two permanent classes in stem 128 and the one in 120, the $d_4$ on $d_0x_{107,12}$. The step for $\bar\kappa^6$ was found by the third; another instance read the argument, but not the table entries behind it.
+- **Behrens, Hill, Hopkins and Mahowald** (arXiv 1708.06854v4), Proposition 12.1: read before for the table `bhhm_coker_j_two_primary_stems_96_122`, not again.
+- **Not confirmed by a published table**: four entries of the atlas's table of the cofibre of τ, named there.
+
 ## Log, 2026-12-26 (Claude: the stems 96, 102 and 108, and the order at 2 in stem 101)
 
 Four new entries with `conclusion: atlas`: `classical_stable_pi_96` and `classical_stable_pi_108`, which supersede the entries for the orders there, `classical_stable_pi_102`, and `classical_stable_pi_101_two_primary_order`. No source states these values. Each argument is ours and unrefereed, written by one instance of Claude

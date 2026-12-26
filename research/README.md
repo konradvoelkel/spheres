@@ -16,7 +16,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`stem-bounds.md`](stem-bounds.md) | upper bounds for the 2-primary stable stems 91 to 177 |
 | [`stems-beyond-90.md`](stems-beyond-90.md) | the plan of the computation beyond stem 90, and which factor of 2 is open in which stem |
 | [`stems-procedure.md`](stems-procedure.md) | from Ext to the stems: which arguments are rules that a program can apply |
-| [`stems-push.md`](stems-push.md) | a push for new stems (2026-12-26): 85, 86, 93, 94, 96, 102, 108, 109, 110 concluded here, and the orders at 2 in 95, 98 and 101; the full LWX data and how to read them |
+| [`stems-push.md`](stems-push.md) | a push for new stems (2026-12-26): 85, 86, 93, 94, 96, 102, 108, 109, 110 concluded here, the orders at 2 in 95, 98 and 101, and narrower ranges in 116, 119, 120, 127 and 128; the full LWX data and how to read them |
 | [`c2-stem-15-8.md`](c2-stem-15-8.md) | the proof for the $C_2$-equivariant stem (15,8), and what it says about a row of Mahowald's table of 1967 |
 | [`c-motivic-stems-23-to-30.md`](c-motivic-stems-23-to-30.md) | the $\mathbb{C}$-motivic stems 23 to 30 at 2: from the published differentials and hidden extensions to 19 groups, their generators and four equations, as numbered steps |
 | [`ext-r-groups.md`](ext-r-groups.md) | from the last page of the Adams spectral sequence over ℝ to the groups: numbered proofs, verdicts, tests, fourteen groups by hand |
