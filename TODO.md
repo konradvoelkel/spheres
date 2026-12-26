@@ -163,6 +163,12 @@ over finite fields until after v1.0.
 - [ ] The push for new stems, `research/stems-push.md`: 85, 93, 94, 109 and 110 are in the atlas as concluded here (ours, unrefereed). Open: stem 86, is $\nu^2\{\Delta^2d_1\}$ divisible by 2 (§5); 98 conditional on one hidden extension (§6; `stems-beyond-90.md`), 105 with its order known and not the group; 101, 104, 108 (§6); stem 273 at 3 (§7).
 - [ ] From Ext to the stems by rules (`research/stems-procedure.md` §7, rows 3 to 5): the full Leibniz rule with all classical $d_2$ (needs a longer product table, a run to ask for), differentials from hidden extensions in $C\tau$,
   extensions as facts that rule E reads (`research/tau-extensions.md` §7), what the extensions beyond stem 90 say about the stems. The arguments have been read by a second instance of Claude, not by a person who knows the subject.
+- [ ] Unstable groups in the stems 33 to 50 (`research/unstable-groups-plan.md`): from the published orders to the groups, 122 of them outside the metastable range. Next: stage 1, which needs a download of about 25 MB from Zenodo.
+- [ ] More spectral sequence computations, for later (Konrad, 2026-12-26), by what they would give; every long run is to be asked for:
+  1. *mmf over ℂ*: Ext over $A(2)$ and the map to it from the sphere, for the differentials and extensions that Isaksen, Wang and Xu get by comparison with mmf (`research/stems-procedure.md` §2, row 5; `research/several-spectra-plan.md` §4, stage 5). Small runs.
+  2. *A longer product table over ℂ*, for the full Leibniz rule (the item above on rules). The program exists, one long run.
+  3. *Ext over ℝ* beyond stem + filtration 45, for Milnor–Witt degree 11 from stem 25 on (the item on ℝ above). Probably needs `cmot` over ℝ instead of the Python script.
+  4. *The prime 3* from stem 261 to about 400: `oddnov`, about an hour and up to 32 GB (`research/odd-primes.md`). $E_2$ only; the differentials are the bottleneck.
 - [ ] The general engine for several spectra (`research/several-spectra-plan.md`): stages 0 to 3 built, the engine is the reference; of stage 4 the cofibre of σ is computed and left out of the standard run for now (§12). The rest waits for Konrad.
 
 ### Lean
