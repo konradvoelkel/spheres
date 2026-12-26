@@ -3183,6 +3183,117 @@ references:
     doi: '10.1007/s10240-023-00139-1'
     read: >-
       Read as arXiv v3 (January 2023); page numbers are the printed ones of that version.
+  - id: Miller1981Relations
+    type: article
+    authors: [Haynes R. Miller]
+    title: On relations between Adams spectral sequences, with an application to the stable homotopy of a Moore space
+    year: 1981
+    venue: Journal of Pure and Applied Algebra
+    volume: '20'
+    pages: 287–312
+    doi: 10.1016/0022-4049(81)90064-5
+    contains: >-
+      Theorem 4.11: every element of the stable homotopy of the mod $p$ Moore spectrum, $p$ odd, comes after enough steps of the Adams self-map into a known part; this is the telescope conjecture at height 1. Theorem 8.10: a vanishing line for the Adams–Novikov $E_2$-term.
+    read: >-
+      Read: pp. 293–295, 301 and 306, statements only.
+  - id: Miller1982Bernoulli
+    type: incollection
+    authors: [Haynes Miller]
+    title: Universal Bernoulli numbers and the $S^1$-transfer
+    year: 1982
+    venue: Current Trends in Algebraic Topology, CMS Conference Proceedings
+    volume: 2, part 2
+    pages: 437–449
+    url: https://math.mit.edu/~hrm/papers/bernoulli.pdf
+    contains: >-
+      Bernoulli numbers of a formal group (§ 1), and the image of the circle transfer on the 1-line of the Adams–Novikov spectral sequence (Theorem 4.6).
+    read: >-
+      Read: pp. 438–441 and 448, statements only.
+  - id: HarperMiller1982
+    type: article
+    authors: [J. R. Harper, H. R. Miller]
+    title: On the double suspension homomorphism at odd primes
+    year: 1982
+    venue: Transactions of the American Mathematical Society
+    volume: '273'
+    pages: 319–331
+    doi: 10.1090/S0002-9947-1982-0664045-3
+    read: >-
+      Read: pp. 319–321.
+  - id: Miller1983SullivanTalk
+    type: misc
+    authors: [Haynes Miller]
+    title: Talk at the Cornell Topology Festival (on the Sullivan conjecture)
+    year: 1983
+    venue: typed notes on the author's page
+    url: https://math.mit.edu/~hrm/papers/cornell-1983.pdf
+    contains: >-
+      States Zabrodsky's theorem on phantom maps and the theorem of McGibbon and Neisendorfer on torsion in homotopy groups, without proofs.
+    read: >-
+      Read: typed p. 4. The papers of Zabrodsky and of McGibbon and Neisendorfer were not read.
+  - id: Miller1984Sullivan
+    type: article
+    authors: [Haynes Miller]
+    title: The Sullivan conjecture on maps from classifying spaces
+    year: 1984
+    venue: Annals of Mathematics
+    volume: '120'
+    pages: 39–87
+    doi: 10.2307/2007071
+    contains: >-
+      Theorem A: the space of pointed maps from the classifying space of a locally finite group to a connected finite-dimensional complex is weakly contractible. A correction (Ann. of Math. 121, 1985, 605–609) repairs the proof.
+    read: >-
+      Read: pp. 39 and 77–78, statements only.
+  - id: Miller1985Stiefel
+    type: article
+    authors: [Haynes Miller]
+    title: Stable splittings of Stiefel manifolds
+    year: 1985
+    venue: Topology
+    volume: '24'
+    pages: 411–419
+    doi: 10.1016/0040-9383(85)90012-6
+    contains: >-
+      Theorem C: a Stiefel manifold is stably a wedge of Thom spaces over Grassmannians.
+    read: >-
+      Read: p. 411.
+  - id: Miller1990Jones
+    type: incollection
+    authors: [Haynes Miller]
+    title: On Jones's Kahn–Priddy theorem
+    year: 1990
+    venue: Homotopy Theory and Related Topics, Lecture Notes in Mathematics
+    volume: '1418'
+    pages: 210–218
+    doi: 10.1007/BFb0083705
+    contains: >-
+      Jones's theorem that the root invariant at least doubles the stem at $p=2$, and its form at every prime, (1.5), (1.6) and (1.8).
+    read: >-
+      Read: pp. 211–212, statements only. The paper of Jones was not read.
+  - id: DwyerMillerWilkerson1992
+    type: article
+    authors: [W. G. Dwyer, H. R. Miller, C. W. Wilkerson]
+    title: Homotopical uniqueness of classifying spaces
+    year: 1992
+    venue: Topology
+    volume: '31'
+    pages: 29–45
+    doi: 10.1016/0040-9383(92)90062-M
+    contains: >-
+      Theorem 1.5: at an odd prime $p$ the polynomial cohomology rings of rank $r$ with $p\nmid n$, $n$ the product of the half degrees, correspond to the reflection groups of order $n$ over $\mathbb{Q}_p$.
+    read: >-
+      Read: p. 31.
+  - id: MITSeminar1965
+    type: misc
+    authors: [MIT Topology Seminar]
+    title: 'Topology seminar, summer 1965: Homotopy groups of spheres'
+    year: 1965
+    venue: handwritten notes, scan on the page of Haynes Miller
+    url: https://math.mit.edu/~hrm/manuscripts/topology-seminar-summer-65.pdf
+    contains: >-
+      Notes of talks by several speakers, with tables of Ext, the differentials and the 2-primary stems to stem 29.
+    read: >-
+      Read: pp. 44, 46 and 47 of the scan.
   - id: AndrewsMiller2017
     type: article
     authors: [Michael Andrews, Haynes Miller]
@@ -3194,7 +3305,7 @@ references:
     arxiv: '1710.08018'
     doi: 10.1112/topo.12034
     read: >-
-      Read as arXiv v1 (22 Oct 2017), Theorem 8.1; page numbers are those of that version.
+      Read as arXiv v1 (22 Oct 2017), Theorem 8.1; page numbers are those of that version. Corollary 9.2.2 and § 9.3 (p. 18) and Theorem 9.4.1 (p. 25) in the author's version of October 2017.
   - id: IsaksenWangXu2022AlgebraicNovikovData
     type: misc
     authors: [Daniel C. Isaksen, Guozhen Wang, Zhouli Xu]
@@ -54961,6 +55072,7 @@ errata:
       - {ref: Adams1964Lectures, locator: 'Appendix to Lecture 4 (p. 55)', says: 'lists the three among the known differentials'}
       - {ref: Toda1962, locator: 'Theorem 14.1 and the table of the stable groups (pp. 189–190)', says: '$\nu^*$ has order $8$ in $\pi^s_{18}$ at the prime $2$'}
       - {ref: Ravenel2003, locator: 'Theorem 3.4.3(a) (p. 86)', says: '$h_2h_4$ is among the exceptions that can be permanent cycles'}
+      - {ref: MITSeminar1965, locator: 'p. 44 of the scan', says: 'the differentials $d_3(h_0^ih_2h_4)$ of Adams''s Berkeley notes are incorrect'}
     about:
       - {atlas: classical_stable, source: {k: 18}}
     resolution:
@@ -58345,6 +58457,7 @@ errata:
       - {ref: May1965, locator: 'Theorem 1, row $k=23$ (p. 378)', says: '$H^{23}(A)=Z_2+Z_4+Z_8+Z_{16}$ and $\pi_{23}(S,2)=Z_2+Z_2+Z_8+Z_{16}$'}
       - {ref: May1965, locator: 'p. 378, the paragraph before Theorem 1', says: 'enough relations to determine $\pi_k(S,2)$ completely for $k\leq28$'}
       - {ref: MimuraMoriOda1974, locator: 'Remark 1.3 (p. 279)', says: 'the 2-primary stable 23-stem is $Z_{16}+Z_8+Z_2$'}
+      - {ref: MITSeminar1965, locator: 'pp. 46 and 47 of the scan', says: '$(Z_2)^2+Z_4+Z_{16}$: the right order $256$, but not the right group'}
     about:
       - {atlas: classical_stable, source: {k: 23}}
     resolution:
@@ -60253,6 +60366,120 @@ errata:
       basis: atlas
     atlas_choice: 'The essay on braids uses the second word of the same page, $[[\hat z_0,\hat z_1\hat z_2],[\hat z_0,\hat z_1]]$, whose braid is printed right.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'pp. 314 and 318 read on the page'}
+    added: '2026-12-26'
+  - id: miller_1981_corollary_4_10
+    kind: error
+    title: 'Miller 1981, Corollary 4.10: the range for the Moore spectrum is too large'
+    statement: >-
+      Let $V$ be the mod $p$ Moore spectrum, $p$ odd. The corollary says that $E_\infty(V)=\mathbb{F}_p[q_1]\otimes E[h_{1,0}]$ in all bidegrees with $t-s\leq(p^2-p-1)(s+1)$. For $p=3$ the class $b_{1,0}$ in filtration 2 and stem $10\leq15$ contradicts this.
+      It detects the image of $\beta_1\in\pi^s_{10}$, which is not zero because $\beta_1$ is not divisible by 3. The formula has only $q_1^2$ and $q_1h_{1,0}$ in filtration 2, in the stems 8 and 7.
+    correction:
+      ref: Miller1981Relations
+      place: 'Corollary 4.10 (p. 294)'
+      printed: '$t-s\leq(p^2-p-1)(s+1)$'
+      correct: 'a smaller range; $t-s\leq(p^2-p-1)(s-1)$ agrees with our computation for $p=3$, $s<24$'
+    sources:
+      - {ref: Miller1981Relations, locator: 'Corollary 4.10 (p. 294)', says: 'the formula for $E_\infty(V;H)$ in the range $t-s\leq(p^2-p-1)(s+1)$'}
+      - {ref: Miller1981Relations, locator: '(4.7) (p. 294)', says: 'the $E_2$-term in the same range contains the classes $b_{n,0}$ of bidegree $(2,2p(p^n-1))$'}
+    about:
+      - {atlas: classical_stable, source: {k: 10}}
+    resolution:
+      state: resolved
+      text: >-
+        The $E_2$-term (4.7) has the class $b_{1,0}$, and no differential removes it. The differentials (4.9) remove only its multiples by $q_1$. Theorem 4.11 is not affected: it needs the statement only after multiplication by powers of $q_1$.
+      by:
+        - {ref: Miller1981Relations, locator: '(4.7) and (4.9) (p. 294)'}
+        - {ref: Ravenel2003, locator: 'Theorem 1.1.14: at the prime 3 the first element outside the image of J is $\beta_1$ in stem 10'}
+      basis: atlas
+    atlas_choice: 'No value changes. The atlas uses the paper for Theorems 4.11 and 8.10.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'pp. 293–295 read on the page image; the counterexample and the smaller range are ours'}
+    added: '2026-12-26'
+  - id: miller_1981_lemma_6_7
+    kind: error
+    title: 'Miller 1981, Lemma 6.7 is not correct as stated'
+    statement: >-
+      The lemma compares two boundary maps in a square of cofibrations and is used in the proof of Theorem 6.1, the comparison of the differentials $d_2$ of two spectral sequences. Andrews and Miller say that it is not correct as stated and give a correct lemma that serves the same purpose.
+    sources:
+      - {ref: Miller1981Relations, locator: 'Lemma 6.7 (pp. 300–301)', says: 'the lemma on two boundary maps'}
+      - {ref: AndrewsMiller2017, locator: '§ 9.3 (p. 18 of the author''s version)', says: 'Lemma 6.7 is not correct as stated; a replacement and a new proof of the comparison'}
+    resolution:
+      state: resolved
+      text: >-
+        Corrected by Andrews and Miller. The comparison of the differentials stands.
+      by:
+        - {ref: AndrewsMiller2017, locator: '§ 9.3 (pp. 18–24 of the author''s version)'}
+      basis: authors
+    atlas_choice: 'Nothing in the atlas rests on the lemma.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the remark read on the page of the author''s version; what exactly is wrong in the lemma was not examined'}
+    added: '2026-12-26'
+  - id: dwyer_miller_wilkerson_1992_theorem_1_8
+    kind: error
+    title: 'Dwyer–Miller–Wilkerson 1992, Theorem 1.8: how many spaces have cohomology $\mathbb{F}_p[x_{24},x_{48}]$'
+    statement: >-
+      The theorem counts, for $p>3$, one space if $p\equiv1$, three if $p\equiv25$, two if $p\equiv13$ or $17$ modulo $48$, and none otherwise. For $p=37$ it gives none. But the monomial group $G(12,1,2)$ has the degrees $12$ and $24$ and is defined over the 12th roots of unity, which $\mathbb{Q}_{37}$ contains.
+      For $p\equiv1$ modulo $48$ it gives one, but $\mathbb{Z}/12\times\mathbb{Z}/24$ and $G(12,1,2)$ are two.
+    correction:
+      ref: DwyerMillerWilkerson1992
+      place: 'Theorem 1.8 (p. 31)'
+      printed: '1 if $p\equiv1$ mod 48, 3 if $p\equiv25$ mod 48, 2 if $p\equiv13,17$ mod 48, zero otherwise'
+      correct: '5 if $p\equiv1$ mod 24, 2 if $p\equiv13$ mod 24, zero otherwise'
+    sources:
+      - {ref: DwyerMillerWilkerson1992, locator: 'Theorem 1.8 (p. 31)', says: 'the four cases modulo 48, from a check of group tables'}
+      - {ref: DwyerMillerWilkerson1992, locator: 'Theorem 1.5 and Corollary 1.6 (p. 31)', says: 'the spaces correspond to complex reflection groups whose character field embeds in $\mathbb{Q}_p$'}
+    resolution:
+      state: resolved
+      text: >-
+        By Theorem 1.5 one counts complex reflection groups of rank 2 and order $288$ with degrees $12$ and $24$. Reducible: $\mathbb{Z}/12\times\mathbb{Z}/24$. Monomial: $G(m,q,2)$ has the degrees $m$ and $2m/q$, so $G(12,1,2)$ and $G(24,4,2)$. In the other groups the image in $\operatorname{PGL}_2$ has order $288/12=24$ and is the octahedral group.
+        They lie in the reflection group of order $576$ generated by the binary octahedral group and the 24th roots of unity, and a computer finds two of them there. The character field is $\mathbb{Q}(\zeta_{12})$ for $G(12,1,2)$ and one of the last two, and $\mathbb{Q}(\zeta_{24})$ for the other three.
+      by:
+        - {ref: DwyerMillerWilkerson1992, locator: 'Theorem 1.5 (p. 31)'}
+      basis: atlas
+    atlas_choice: 'The atlas does not use the count.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'p. 31 read on the page image; the count is ours; whether the authors corrected it later was not looked up'}
+    added: '2026-12-26'
+  - id: miller_1985_thom_space_of_lines
+    kind: misprint
+    title: 'Miller 1985, § 1: the first summand of a Stiefel manifold'
+    statement: >-
+      For $k=1$ and commutative $F$ the Thom space of $(n-q)$ copies of the canonical line bundle over $G_{q,1}=FP^{q-1}$ is printed as $\Sigma^{d-1}FP^{n-1}/FP^{n-2}$. That is a single cell, or two with the base point.
+    correction:
+      ref: Miller1985Stiefel
+      place: '§ 1, after Theorem C (p. 411)'
+      printed: '$\Sigma^{d-1}FP^{n-1}/FP^{n-2}$'
+      correct: '$\Sigma^{d-1}FP^{n-1}/FP^{n-q-1}$'
+    sources:
+      - {ref: Miller1985Stiefel, locator: '§ 1, after Theorem C (p. 411)', says: 'the formula for $k=1$'}
+    resolution:
+      state: resolved
+      text: >-
+        The Thom space of $m$ copies of the canonical line bundle over $FP^{q-1}$ is $FP^{q-1+m}/FP^{m-1}$. Here $m=n-q$. The printed formula is right only for $q=1$.
+      by:
+        - {ref: Miller1985Stiefel, locator: 'Theorem B (p. 411)'}
+      basis: source
+    atlas_choice: 'The atlas does not use the formula.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'p. 411 read on the page image'}
+    added: '2026-12-26'
+  - id: ravenel_2003_vector_fields_power_of_two
+    kind: misprint
+    title: 'Ravenel 2003, before Theorem 1.5.16: which number the power of 2 divides'
+    statement: >-
+      Theorem 1.5.15 is about vector fields on $S^{k-1}$. The next sentence says that their number depends on the largest power of 2 dividing $k+1$, and then writes $k=2^j(2s+1)$. After Theorem 1.5.16 the $\rho(k)-1$ vector fields are said to live on $S^k$.
+    correction:
+      ref: Ravenel2003
+      place: 'p. 31, the sentence before the formula for $\phi(j)$'
+      printed: '$k+1$'
+      correct: '$k$'
+    sources:
+      - {ref: Ravenel2003, locator: 'before Theorem 1.5.16 (p. 31)', says: 'the largest power of 2 dividing $k+1$'}
+    resolution:
+      state: resolved
+      text: >-
+        Theorem 1.5.16(a) on the same page has $S^{k-1}$ and $k=2^j(2s+1)$. For $k=4$ it gives the three fields of $S^3$.
+      by:
+        - {ref: Ravenel2003, locator: 'Theorem 1.5.16(a) (p. 31)'}
+      basis: source
+    atlas_choice: 'The essay on the EHP sequence uses the theorem.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'p. 31 read on the page of the online edition; the printed book was not compared'}
     added: '2026-12-26'
 efforts:
   - id: mathlib_homotopy_group

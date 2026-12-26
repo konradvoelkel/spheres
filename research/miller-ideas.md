@@ -1,6 +1,6 @@
 # Ideas for the atlas from the works of Haynes Miller
 
-> 2026-12-26. The seventh of the ten mathematicians Konrad asked for, after Snaith, Mahowald, Adams, Sullivan, Toda and F. Cohen. **Nothing here is built yet.** The list of works, with what was obtained and read, is [`miller-bibliography.md`](miller-bibliography.md).
+> 2026-12-26. The seventh of the ten mathematicians Konrad asked for, after Snaith, Mahowald, Adams, Sullivan, Toda and F. Cohen. **Ideas 1 to 7 are built** (see `CHANGELOG.md`); 8 to 10 are open. The list of works, with what was obtained and read, is [`miller-bibliography.md`](miller-bibliography.md).
 
 The atlas already uses Miller–Ravenel–Wilson (1977), the Bourbaki talk on the Kervaire invariant and the survey with Ravenel on Mahowald. This note looks for what lies beside them.
 
@@ -10,12 +10,12 @@ Short names: **Relations** = *On relations between Adams spectral sequences* (19
 
 ## 1. The answer in short
 
-No new value for a homotopy group of a sphere. The gain is three errors in the literature, two theorems that our own Ext tables confirm, and four subjects that are missing: vector fields, maps out of $\mathbb{RP}^\infty$, the circle transfer, stable splittings.
+No new value for a homotopy group of a sphere. The gain is three errors in the literature (and two misprints, one of them found in Ravenel while building), two theorems that our own Ext tables confirm, and four subjects that are missing: vector fields, maps out of $\mathbb{RP}^\infty$, the circle transfer, stable splittings.
 
 | | Idea | Becomes | Sure? | First step | Size |
 |---|---|---|---|---|---|
 | 1 | **Three wrong statements and a misprint** in printed papers, and two early witnesses of 1965 | entries on the corrections page | read; two of the arguments ours | none | small |
-| 2 | **Vector fields and Whitehead squares**: how far $[\iota_{n-1},\iota_{n-1}]$ desuspends | a section with a table in `from-unstable-to-stable`, a test | theorem of Adams; the second half stated without proof | find the printed source of the second half | small |
+| 2 | **Vector fields and Whitehead squares**: how far $[\iota_{n-1},\iota_{n-1}]$ desuspends | a section with a table in `from-unstable-to-stable`, a test | theorem of Adams and James; printed in Ravenel's book, Theorems 1.5.15 and 1.5.16 | none | small |
 | 3 | **Ext over ℂ after inverting $h_1$** | a paragraph and a formula in `eta-is-not-nilpotent`, a test | theorem; confirmed on our table | none | small |
 | 4 | **Maps out of $\mathbb{RP}^\infty$ and $\mathbb{CP}^\infty$**: the Sullivan conjecture, Serre's conjecture, phantom maps | a section in `segals-conjecture` | theorem; one example ours | read Zabrodsky's paper | small to medium |
 | 5 | **The root invariant at least doubles the stem**, a theorem and not a pattern | one sentence in `the-root-invariant`, a test | theorem (Jones) | none | very small |

@@ -191,6 +191,21 @@ So for $p=5$ there are cyclic groups in the polynomial degrees $6i+20j$, with $(
 
 We computed this row again from the group itself, and it agrees. The degrees are the ones of $T_p(2p+3)$ and $T_p(2p^2-2p+1)$, if $x$ and $y$ are given degree 2. Whether $\operatorname{SL}_2(\mathbb{Z})$ knows something about homotopy groups of spheres is a hope of the authors, not a result. The theorem they state for the product of the two spaces is [wrong as printed](/corrections/callegaro_cohen_salvetti_2013_product/).
 
+## The upper edge
+
+The page is empty above a certain line. Write $T(2r)=pr$ and $T(2r+1)=pr+1$. For odd $p$ nothing lives on line $s\geq1$ in internal degree below $T(s)\,q$ [@Miller1981Relations, Theorem 8.10, p. 306]. Exactly there lie the classes $\beta_1^r$ and $\alpha_1\beta_1^r$:
+
+| Line $s$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| Class | $\alpha_1$ | $\beta_1$ | $\alpha_1\beta_1$ | $\beta_1^2$ | $\alpha_1\beta_1^2$ | $\beta_1^3$ | $\alpha_1\beta_1^3$ |
+| first stem, $p=3$ | 3 | 10 | 13 | 20 | 23 | 30 | 33 |
+| first stem, $p=5$ | 7 | 38 | 45 | 76 | 83 | 114 | 121 |
+| first stem, $p=7$ | 11 | 82 | 93 | 164 | 175 | 246 | 257 |
+
+So the edge has slope $1/(p^2-p-1)$: 1/5 at 3, 1/19 at 5, 1/41 at 7. In [our tables](/ext/odd/) for the primes 3 to 23 no group lies above it, and on each line from 2 on there is one at its foot, as far as the tables go. The page is thin because $p$ is large. On the page no power of $\beta_1$ is zero. In the stems one is, by [Nishida's theorem](/notes/nilpotence/), so differentials have to reach the edge.
+
+There is a similar line for spheres. Harper and Miller compared the unstable Adams $E_2$-pages of $S^{2n-1}$ and $S^{2n+1}$. Above a line of slope $1/2(p^2-1)$ the difference is *stable*: it is the page of the Moore spectrum $S^0\cup_pe^1$ [@HarperMiller1982, Metastability Theorem, p. 320]. This is the odd counterpart of a theorem of Mahowald at 2.
+
 ## Easier for longer
 
 For every odd $p$, a differential ends on line $2p+1$ or higher, and the first class there is $\alpha_1\beta_1^p$, in stem $p^2q-3$. We read this off Theorem 4.4.20 and checked it in [our tables](/ext/odd/) for the primes 3 to 23. It is
