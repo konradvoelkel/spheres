@@ -1,8 +1,8 @@
-# The next weight: π_{n+1}(SL_n) in weight n+2, and a draft for π_{2m+2}(Sp_{2m}) in weight 2m+2
+# The next weight: π_{n+1}(SL_n) in weight n+2 and π_{2m+2}(Sp_{2m}) in weight 2m+2
 
 Continues [`motivic-groups-metastable.md`](motivic-groups-metastable.md) (quoted as "M"), same notation.
 
-**Ours, and not refereed.** Written in one session of Claude on 2026-12-26 and gone through by a second one. It found one error (γη for n ≡ 7 mod 8 in §2), now corrected, and supplied the steps marked (*); the first has redone the corrected step and read the others. No mathematician has read any of it. §2 is in the atlas (SPEC §13.60). §3 is **not**: it uses a fact for which we have opened no source.
+**Ours, and not refereed.** Written in one session of Claude on 2026-12-26 and gone through by a second one. It found one error (γη for n ≡ 7 mod 8 in §2), now corrected, and supplied the steps marked (*); the first has redone the corrected step and read the others. §3 had a second reading of its own, by a third session: it found no error in the values, supplied the steps marked (*) and settled the outer extension; the first has redone these steps. No mathematician has read any of it. §2 and §3 are in the atlas (SPEC §13.60).
 
 k has characteristic 0. **(Q̄)**: k contains an algebraic closure of Q. Everything in sight is defined over Q, so under (Q̄) every constant from Q in K_j/N, j ≥ 1, is 0, and all roots of unity are in k. (Q) of M leaves constants at the prime 3; for §2 it may be enough, but we have only a sketch of that.
 
@@ -57,28 +57,36 @@ No extension written with a dot splits. The one of K_2/(24,n+1) by K_3/2 is that
 
 *Tests.* Contracting once gives M §5.2. Over C the value is Z/(24,n) for n even and Z/((24,n+3)/2) for n odd, as π_{2n+3}(SU(n)) in the atlas. The extensions are invisible there.
 
-## 3. Draft: Sp_{2m}, m ≥ 2, weight 2m+2 (w = 0)
+## 3. Sp_{2m}, m ≥ 2, weight 2m+2 (w = 0)
 
-**Not in the atlas:** the text below has not had a second reading since its correction. The argument uses that K_3^ind(F)/24 = 0 for the fields F over k, under (Q̄), that is H^{1,2}(F;Z)/24 = 0.
+g = (24,m+2), N = 24/g, R = (2m+3)!, a ≡ ±(m+2) mod 24; P = π_{2m+3}(Sp/Sp_{2m})_{−b}.
 
-*Source, read on 2026-12-26:* M. Levine, *The indecomposable K_3 of fields*, Ann. Sci. ENS (4) 22 (1989), 255–344 ([Numdam](http://www.numdam.org/item/ASENS_1989_4_22_2_255_0/)), Theorem 4.13 and Corollary 4.14 (pp. 336–337). By 4.14, Bloch's group B(E) is uniquely l-divisible for l prime to the characteristic if E contains an algebraically closed field. By its proof, B(E) is K_3^ind(E) modulo the image of Q_l/Z_l(2), so K_3^ind(E) is an extension of an l-divisible group by an l-divisible one, and is l-divisible. With l = 2, 3 this gives the claim in characteristic 0, for every F over k, as F contains the same algebraically closed field. The rigidity that the K-book (VI, 5.3.1) states as a conjecture is not needed. Merkurjev–Suslin, *The group K_3 for a field* (1991), was not opened; Levine says (p. 259) that they proved the consequences for K_3 independently.
+**K_3^ind(F)/24 = 0** for the fields F over k, under (Q̄), that is H^{1,2}(F;Z)/24 = 0. M. Levine, *The indecomposable K_3 of fields*, Ann. Sci. ENS (4) 22 (1989), 255–344 ([Numdam](https://www.numdam.org/item/ASENS_1989_4_22_2_255_0/)): by Corollary 4.14 (p. 337) and its proof, for l prime to the characteristic and F containing an algebraically closed field, K_3^ind(F) modulo the image of Q_l/Z_l(2) is l-divisible; so K_3^ind(F) is l-divisible. Theorem 4.13 (p. 336) gives the same: K_3^ind(F)/l^n is that of the field of constants. The rigidity that the K-book (VI, 5.3.1) states as a conjecture is not needed.
 
-g = (24,m+2), N = 24/g, R = (2m+3)!, a ≡ ±(m+2) mod 24.
+- *Bottom cell.* The kernel of π_{2,0}(1) → π_{2,0}(kq) = GW^0_2 is K_4/2·ν² ⊕ H^{1,2}(Z)/24, with integral cohomology (Röndigs–Spitzweck–Østvær, Theorem 5.8), so it is K_4/2. GW^0_2 = H(K_2) ⊕ Z/2 (their Theorem 2.38), and by the proof of Theorem 5.8 the image is the 24-torsion of K_2 and Z/2·η_top². The 24-torsion of K_2 is ζ·K_1 ≅ K_1/24, again as K_3^ind/24 = 0. We write it K_1/24·ζν: it consists of the products of K_1 with the class ζν of order 24 in weight 1, and ηζν is a constant in K_2/2, so 0. As 2η_top² = 0, the sum K_4/2 ⊕ K_1/24·ζν ⊕ Z/2·η_top² is direct.
+- *What the 1-stem of the top cell kills* (*). For z in it, a symbol or not, νz goes to 0 in kq, so it lies in K_4/2, and a·νz = 0 for a even. For a odd the image is all of K_4/2. The other two summands are seen in kq and are not hit.
+- *Top cell.* K' = {y ∈ K^MW_2 : aȳ ∈ 24K_2}, that is ȳ ∈ N·K_2: the g-torsion of K_2 is ζ_g·K_1, and ζ_g is an N-th power.
+- *γ and γη.* γ, of weight 2m+4, lies over (N/2)h for N even and over a form of rank N for N odd. γη has no part in K_1/2·ν², a constant. So γη = 0 for N even; for N odd, that is for m ≡ 6 mod 8, it generates the summand W.
+- *P.* The products γ{x,y} meet the bottom cell in γ·ζ_N·K_1 = g·(K_1/24), as a/g is prime to N. What is left of K_1/24 is K_1/g. The lift s of the generator of W in weight 2m+5 has hs = 0 (M §2), so s[x][y][z] is a map from K^MW_3/h = I³ and splits it off. K_1/g splits off (*): with u(a/g) + vN = 1, (z,ȳ) ↦ uz + vȳ splits {(z,ȳ) : 24z = aȳ} into K_2 and its g-torsion. So
 
-- *Bottom cell.* π_{2,0}(1) = K_4/2·ν² ⊕ K_1/24·ζν ⊕ Z/2·η_top². The 1-stem of the top cell contains GW^2_3, which is not generated by symbols: K_3^ind acts on K_1/24·ζν through K_3^ind/24. That is where the fact above is needed. Given it, only a·K_4/2·ν² is killed.
-- *Top cell.* {y ∈ K^MW_2 : aȳ ∈ 24K_2}: the layer I³ and ȳ ∈ N·K_2, the image of γ{x,y}; the 24-torsion of K_2 is ζ·K_1. What is left of K_1/24 is K_1/g, which splits off, as does Z/2.
-- I³ splits from K_4/2, by M §2 (*). K_2 splits off if N is even, that is for m ≢ 6 mod 8, and does not for m ≡ 6 mod 8.
-- *Stable groups.* m odd: GW^2_2 = K^MW_2 acts by R/N on K_2, GW^2_1 = 0. m even: GW^0_2 is H(K_2) and a constant Z/2, which goes to 0; H(K_2) acts by 2R/N; GW^0_1 = K_1/2 ⊕ Z/2 lies in the image of π_{2m+2}(Sp_{2m}), for Z/2 by π_{4m+4}(Sp(m)) = (Z/2)².
+  P = K_4/2 (only for m even) ⊕ I³ ⊕ K_2 ⊕ K_1/g ⊕ Z/2 for m ≢ 6 mod 8. For m ≡ 6 mod 8, I³ ⊕ K_2 is replaced by γ·K^MW_2, a non-split extension of K_2 by I³; K_4/2 is a summand there too (*).
+- *Image of π_{2m+3}(Sp).* m odd: GW^2_2 = K^MW_2. Under (Q̄) the form q is R = (R/2)h, so it acts by (R/N)γ. m even: GW^0_2 = H(K_2) ⊕ Z/2. H(1) goes to R·h, so to (2R/N)γ modulo I, and H(K_2) acts by 2R/N on K_2; it does not meet the lower layers, as the difference would come from constants. The summand Z/2 is a constant and could only go to η_top². It goes to 0 (*), because π_{4m+5}(Sp) → π_{4m+5}(Sp/Sp(m)) is 0 (M §5.3).
+- *Image of π_{2m+2}(Sp)_{−b}* in π_{2m+2}(Sp/Sp_{2m})_{−b}. m odd: GW^2_1 = 0. m even: GW^0_1 = K_1/2 ⊕ Z/2 goes to 0. On K_1/2 the map is given by its contraction, a constant that is 0 by M §5.3 (*). On Z/2 it is seen over C, where π_{4m+4}(Sp) → π_{4m+4}(Sp/Sp(m)) is 0, as π_{4m+4}(Sp(m)) = (Z/2)².
+- *The outer extension, m even* (*).
+  - Z/2 splits off: over Q̄ the value has order 4 and goes isomorphically to π_{4m+4}(Sp(m)) = (Z/2)², so the class lifts to a constant of order 2.
+  - K_1/2 does not split off. A section would be a lift e, in weight 2m+3, of the generator of GW^3_0 = Z/2 with eη = 0. Topologically, let β ∈ π_{4m+4}(Sp(m)) lift the generator xη of π_{4m+4}(Sp), x a generator of π_{4m+3}(Sp). Then e goes to βη up to multiples of ν on the bottom cell, and those times η are 0. βη² is the boundary of a class w in ⟨p, xη, η²⟩, p : Sp → Sp/Sp(m), and 2w lies in p⟨xη, η², 2⟩. In KO, ⟨η,η²,2⟩ contains a generator A of KO_4: u² ∈ KU_4 goes to η², and 2u² is the image of A. So 2w has degree 2R on the top cell, up to an odd factor and modulo 4R, and w has the degree R up to an odd factor and modulo 2R. This is not 0 in π_{4m+6}(Sp(m)) = Z/(2R/N). So eη ≡ (R/N)γ modulo terms of rank 0, for every lift e over every field, and it is not 0.
 
 | m | π_{2m+2}(Sp_{2m}) in weight 2m+2, under (Q̄) |
 |---|---|
 | odd | I³ ⊕ K_2/(R/N) ⊕ K_1/g ⊕ Z/2 |
-| even | (((K_4/2 ⊕ I³) . K_2/(2R/N)) ⊕ K_1/g ⊕ Z/2) . (K_1/2 ⊕ Z/2) |
+| even, ≢ 6 mod 8 | ((K_4/2 ⊕ I³ ⊕ K_2/(2R/N) ⊕ K_1/g) . K_1/2) ⊕ (Z/2)² |
+| 6 mod 8 | ((K_4/2 ⊕ (I³ . K_2/(2R/N)) ⊕ K_1/g) . K_1/2) ⊕ (Z/2)² |
 
-Over C this is Z/2 for m odd, as π_{4m+4}(Sp(m)); for m even that group is an input.
+No extension written with a dot splits.
+
+*Tests.* Contracting once gives M §5.3. Over C the value is Z/2 for m odd, as π_{4m+4}(Sp(m)); for m even that group is an input and no test. C sees none of the layers K_4/2, I³, K_2/(·), K_1/g.
 
 ## 4. What is open
 
-- A second reading of §3, and the outer extension there for m even.
 - Whether (Q) is enough in §2.
 - π_{n+1}(SL_n) in weights ≤ n+1, Sp_{2m} in weights ≤ 2m+1. From there on H^{1,2} and K_3^ind enter for SL_n too.
