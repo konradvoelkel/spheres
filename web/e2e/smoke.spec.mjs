@@ -649,8 +649,8 @@ test(
     // 167 → 168: the 91-stem has an entry, and its Lean page's title names the stem and the atlas like the others
     // 168 → 170: the 92-stem (71 characters, group and all) and the 2-primary part of the 110-stem
     // 170 → 171: the 2-primary part of the 109-stem
-    // 171 → 174: with the four whole stems concluded here on 2026-12-26 (85, 93, 109, 110)
-    expect(titles.filter((t) => t.length > 70).length, "titles over 70 characters").toBeLessThan(174);
+    // 171 → 175: with the whole stems concluded here on 2026-12-26 (85, 93, 94, 109, 110)
+    expect(titles.filter((t) => t.length > 70).length, "titles over 70 characters").toBeLessThan(175);
     expect(Math.max(...titles.map((t) => t.length))).toBeLessThanOrEqual(135);
     expect(new Set(titles).size).toBe(titles.length);
     // the heading of an item page keeps the whole title, never cut
@@ -3032,6 +3032,21 @@ test("an accepted submission links what it became: an effort, a tool, a problem,
   }
 });
 
+test("the address of a table that another replaced leads there, with the cell (SPEC §13.50)", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  for (const [old, now, cell] of [
+    ["thomeier_near_stable_orders_38_87", "near_stable_groups_stems_35_87", ""],
+    ["toda_2003_3_primary_orders_58_78", "toda_2003_3_primary_stems_58_79", "#cell-11_73"],
+    ["toda_2003_3_primary_orders_58_78", "toda_2003_3_primary_stems_58_79", "lean/"],
+  ]) {
+    await page.goto(`/classical-unstable/t/${old}/${cell}`);
+    await expect(page).toHaveURL(`${baseURL}/classical-unstable/t/${now}/${cell}`);
+    if (cell.startsWith("#")) await expect(page.locator(cell)).toBeInViewport();
+  }
+  expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
+});
+
 test("references, open groups and running times on pages of their own; the old addresses arrive (SPEC §13.50)", async ({
   page,
   baseURL,
@@ -3380,7 +3395,7 @@ test("the first unknown stable stem: the question as heading, the answers, and l
   await expect(page.locator("main p.lede")).toContainText("By the standard published table it is stem 84");
   await expect(page.locator("#stem-84 + p")).toContainText("(ℤ/2)⁵ ⊕ (ℤ/3)²");
   const stems = await (await page.request.get("/data/ext/stem-bounds-2.json")).json();
-  await expect(page.locator("#edge + p")).toContainText("From stem 94 on the atlas mostly has only bounds");
+  await expect(page.locator("#edge + p")).toContainText("From stem 95 on the atlas mostly has only bounds");
   expect(stems.rows[0][0]).toBe(91);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

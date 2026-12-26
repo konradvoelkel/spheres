@@ -1,7 +1,7 @@
 # A push for new stable stems (2026-12-26)
 
-**State:** done. Five whole groups are argued, each by our own unrefereed argument on printed sources, the tables of Lin–Wang–Xu (LWX)
-and Isaksen–Wang–Xu (IWX), and our own tables. Konrad decided on 2026-12-26 that they enter as "concluded here"; 85, 93, 109 and 110 are
+**State:** done. Six whole groups are argued, each by our own unrefereed argument on printed sources, the tables of Lin–Wang–Xu (LWX)
+and Isaksen–Wang–Xu (IWX), and our own tables. Konrad decided on 2026-12-26 that they enter as "concluded here"; 85, 93, 94, 109 and 110 are
 in the atlas since then. 86 is not: the full LWX data leave its deciding differential open (§5). The detailed reports,
 code and runs are local (shared notes of the push, and `caches/stems-push/` on the larger disk), not in the repository.
 
@@ -16,13 +16,14 @@ stem nobody has settled. Workers were background agents of one session (the app 
 | 109 | $(\mathbb{Z}/2)^4\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/3)^3$ | §3 | two further workers |
 | 110 | $(\mathbb{Z}/2)^8\oplus(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/3)^2$ | §3 | two further workers |
 | 85 | $(\mathbb{Z}/2)^5\oplus(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/3)^2$ | §4 | a second worker; no blind test of the mechanism |
+| 94 | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5\oplus(\mathbb{Z}/3)^2$ | §6 | a second worker, own readers; the order also by another session |
 | 86 | $(\mathbb{Z}/2)^4\oplus(\mathbb{Z}/8)^2\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5$ | §5 | one LWX row; one differential in $C2$ to confirm |
 
 Nothing at $p\ge5$ beyond what the table shows. In 85 and 86 the published sources (IWX v3, Table 1) leave two groups each; 93 had its order
 ($2^8\cdot3^2\cdot5\cdot7$) and an open extension; 109 and 110 had their 2-primary parts in the atlas (our conclusions from LWX) and no
 3-primary group in print.
 
-Also reduced to one question each (§6): 94, 98, 101, 104, 105, 108. A 3-primary table for 111 to 158 and a gap in a 2025 paper at stem 129 (§7).
+Also reduced to one question each (§6): 98, 101, 104, 105, 108. A 3-primary table for 111 to 158 and a gap in a 2025 paper at stem 129 (§7).
 
 ## 2. Stem 93
 - 2-primary: LWX leave no differential open; eight classes survive (filtrations 5, 10, 11, 13 three times, 14, 15).
@@ -94,26 +95,27 @@ Also reduced to one question each (§6): 94, 98, 101, 104, 105, 108. A 3-primary
 ## 6. Reduced to one question
 | Stem | 2-primary | The question |
 |---|---|---|
-| 94 | $(\mathbb{Z}/2)^7$ or $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$; order $2^7$ (published range $2^6$–$2^7$) | is $y_{94,10}$ (= $e_5\in\mathrm{Ext}^{6,100}_{BP_*BP}$) a permanent cycle? if yes, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$ |
+| 94 | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$ (published range of the order $2^6$–$2^7$) | settled below; whether $y_{94,10}$ (= $e_5\in\mathrm{Ext}^{6,100}_{BP_*BP}$) is a permanent cycle stays open and is not needed |
 | 98 | $2^6$ or $2^7$ | $M_1h_2$: permanent, $d_7$ to $e_0gA$, or $d_8$ to $h_0^3h_3x_{91,11}$ |
 | 101 | $2^6$ or $2^7$ | $d_9(x_{101,7})=g\Delta^2d_1$? zero if $g^2\Delta^2d_1$ (120,20) survives to $E_9$ |
 | 104 | $2^6$ or $2^7$ | $d_6(h_0h_3x_{97,7})=e_0g\,x_{66,7}$? |
 | 105 | $2^5$ or $2^6$ | $d_{12}(C_1)=g^2Mg$? |
 | 108 | $2^3$ or $2^4$ | $d_4(h_0x_{108,6})=h_0^2\Delta h_6g$? (= motivic $d_3(x_{108,7})=\tau h_1g_2H_1$) |
 
-**Stem 94 (worker c5, 2026-12-26; ours, unrefereed, not yet checked by a second reader):** $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$ at 2, without
+**Stem 94 (worker c5, 2026-12-26; ours, unrefereed; in the atlas as `classical_stable_pi_94`):** $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$ at 2, without
 deciding $y_{94,10}$ (the reduction above is sufficient, not necessary). The element $D$ on $\Delta^3h_2c_1$ maps to 0 in $C\eta$ (LWX's $d_3$
 there, proof rows 1252527–1252531), so $D=\eta z$; the $\eta$-rows force $D=\eta^2u$ with $u$ on $x_{92,12}$ and $2u=0$; then
 $\eta^2u=\langle2,\eta,2\rangle u=2\langle\eta,2,u\rangle$. Blind test: ten cases to stem 96, no contradiction. The weakest point is $D\ne0$ (the order
 $2^7$, below). The row `0,94,16,0,0,10000` of the cofibre file states only an algebraic image (§5).
 **Checked (worker v3, 2026-12-26, own readers):** steps 1 to 4 hold; step 1 rests on LWX's machine $d_3$ in $C\eta$, traced four levels back
-to undetermined-free premises, with one link ($d_3$ on CW_2_A_eta (115,17)[5]) without a proof row of its own and an empty basis file for
-that complex. So the group question is exactly the order question: $D\ne0$ gives $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$, $D=0$ gives
+to undetermined-free premises, with one link, $d_3$ on (115,17)[5] of the complex
+CW_2_A_eta, without a proof row of its own. That link is closed: with the basis file rebuilt from the relations (§9) the class is $x_{115,17}$ on
+the bottom cell and its target $g\cdot\Delta^3h_2c_1$, so it is the image of the $d_3$ of the sphere, which has a proof row (249237). So the group question is exactly the order question: $D\ne0$ gives $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$, $D=0$ gives
 $(\mathbb{Z}/2)^6$. Both derivations of $D\ne0$ need that $i(\Delta^2h_1^2g_2)$ at (94,14,50) survives in the spectral sequence of $C\tau$,
 which our `algnov` table says, and so do IWX's machine data (Zenodo 6987227): `algNovikov-E2.csv` has one class at (94,14,50),
-$\Delta^2h_1^2g_2$, without a differential, and `algNovikov-Einfty.csv` keeps one class there (named $h_1^2x_{92,12}$). With that, the argument
-for $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$ has no known gap (ours, unrefereed; the derivations of $D\ne0$ in r02 and w3 §2.5 were not rebuilt
-by v3 beyond this input). Not in the atlas: entering it waits for Konrad.
+$\Delta^2h_1^2g_2$, without a differential, and `algNovikov-Einfty.csv` keeps one class there (line 957, named $h_1^2x_{92,12}$, which our first readers missed
+under that name; line 950 gives $y_{94,10}$ a hidden $h_0$-extension onto it, as in $2e_5$). So the order does not rest on our table alone. A third derivation of the order $2^7$, by another session
+without this push's reports, is in `stem-bounds.md` §6. Konrad decided on 2026-12-26 that the stem enters as concluded here.
 
 **Massey products (worker c2, 2026-12-26; computed and ours):** our own program (`res.cpp` in the work folder of c2: minimal resolution
 over $A$, chain maps, products, threefold Massey products with indeterminacy; to $t\le116$, $s\le7$ in 18 minutes and 0.75 GB; Ext agrees
@@ -156,3 +158,9 @@ below 90, nothing in 91 to 96); the cofibre of σ (§12 of `several-spectra-plan
 LWX's full record (Zenodo API, record 14875701 = latest version of 14272279; `kervaire_csv.rar`, `proofs_csv.rar`, `instructions.pdf`, md5
 as listed) and the papers Wang–Xu 1601.02184, Carrick–Davies 2410.02564 and 2506.20507, Davis–Mahowald 1989, on the larger disk under
 `caches/stems-push/` (not in the repository). A computation round of five workers (c1 to c5: §5, §6, §4, §7 and stem 94) runs on them.
+
+**Empty files of the record.** 24 of the 437 files are empty, among them the bases of $C2\wedge C2$, $C2\wedge C\eta$ and CW_2_A_eta. A basis can be rebuilt
+from the relations: the monomials (class of the sphere times generator) that no leading term divides, ordered by falling generator, then by the index of the
+class of the sphere. Up to stem + filtration 110 this gives the published basis of $C2$ (1133 bidegrees) and $C\nu$ (1529) with the same order; for $C2\wedge C2$
+the dimensions fit its table of differentials in all 1551 bidegrees to 112, for CW_2_A_eta in all 2441 to 134. In $C2\wedge C2$ the image of the generator at
+(87,11) has an open $d_4$ too, so naturality into it does not decide stem 86.

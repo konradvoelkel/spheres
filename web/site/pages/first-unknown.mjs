@@ -25,7 +25,7 @@ const gaps = [...STEM_CELLS.keys()].filter((k) => group(k) === null).sort((a, b)
 const noBound = LARGE.complete_to_stem.classical + 1;
 const lastRange = [...RANGES.keys()].at(-1);
 const exact = (k) => RANGES.get(k)[0] === RANGES.get(k)[1];
-if (gaps.slice(0, 4).join() !== "86,94,95,96" || !group(85) || !group(93) || !group(109) || !group(110) || !exact(93) || exact(94) || LARGE.stems.has(noBound))
+if (gaps.slice(0, 4).join() !== "86,95,96,98" || !group(85) || !group(93) || !group(94) || !group(109) || !group(110) || !exact(93) || !exact(94) || exact(95) || LARGE.stems.has(noBound))
   throw new Error(`first-unknown: the first gaps are now ${gaps.slice(0, 4)}; rewrite the page`);
 
 const TITLE = "What is the first unknown stable stem?";
@@ -74,18 +74,19 @@ page(PATH, {
     `<a href="${itemUrl("classical_stable_pi_91_lwx")}">${pi(91)} = ${group(91)}</a> and ` +
     `<a href="${itemUrl("classical_stable_pi_92_lwx")}">${pi(92)} = ${group(92)}</a>, again concluded here. ` +
     `For <a href="${stemUrl(93)}">stem 93</a> the dataset gives the order 80640, and we conclude the group, ` +
-    `<a href="${itemUrl("classical_stable_pi_93")}">${pi(93)} = ${group(93)}</a>, again unrefereed.</p>\n` +
+    `<a href="${itemUrl("classical_stable_pi_93")}">${pi(93)} = ${group(93)}</a>, and likewise ` +
+    `<a href="${itemUrl("classical_stable_pi_94")}">${pi(94)} = ${group(94)}</a>, again unrefereed.</p>\n` +
     '<div class="tablewrap"><table class="groups"><thead><tr><th scope="col">Stem</th><th scope="col">Group</th></tr></thead><tbody>' +
-    [82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93]
+    [82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94]
       .map(
         (k) =>
           `<tr><th scope="row"><a href="${stemUrl(k)}">π${subNum(k)}ˢ</a></th><td>${group(k) ?? "one of two groups of the same order"}</td></tr>`,
       )
       .join("") +
     "</tbody></table></div>\n" +
-    '<h2 id="edge">Past the edge of the map: stem 94, then stem ' +
+    '<h2 id="edge">Past the edge of the map: stem 95, then stem ' +
     `${noBound}</h2>\n` +
-    `<p><strong>From stem 94 on the atlas mostly has only bounds.</strong> The 2-primary part of ${pi(94)} has ${rangeText(94)}. Up to stem ${lastRange} the dataset gives ` +
+    `<p><strong>From stem 95 on the atlas mostly has only bounds.</strong> The 2-primary part of ${pi(95)} has ${rangeText(95)}. Up to stem ${lastRange} the dataset gives ` +
     `<a href="${LARGE.path}#ranges">such a range for every order</a>, and in a few stems, like <a href="${itemUrl("classical_stable_pi_97_lwx")}">stem 97</a>, the group; in <a href="${itemUrl("classical_stable_pi_109")}">stem 109</a> and ` +
     `<a href="${itemUrl("classical_stable_pi_110")}">stem 110</a> we conclude it with the 3-primary part as well. ` +
     `From stem ${lastRange + 1} on there is only <a href="${LARGE.path}#bounds">an upper bound</a>, concluded here: count the ` +

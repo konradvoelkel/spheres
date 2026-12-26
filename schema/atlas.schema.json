@@ -3431,6 +3431,20 @@
           "pattern": "^[a-z0-9-]+$",
           "description": "The Ext table in data/ext/ (file name without .json) that `detected_by` refers to."
         },
+        "left_out": {
+          "type": "array",
+          "minItems": 1,
+          "description": "classical_unstable: the groups in the range of this table that it does not list, as stem k with the spheres n; the statement says why. A group that is neither listed nor here has no torsion at the prime; one that is both is E106.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["k", "n"],
+            "properties": {
+              "k": {"type": "integer", "minimum": 1},
+              "n": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 2}}
+            }
+          }
+        },
         "elements": {
           "type": "array",
           "minItems": 1,

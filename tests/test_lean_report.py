@@ -119,15 +119,12 @@ ORDERS = {s["key"] for s in REP["open"] if s["item"] in ONLY_ORDER}
 def test_every_order_is_an_open_value() -> None:
     assert set(ONLY_ORDER) == {
         "baer_orders_stems_33_50",
-        "thomeier_near_stable_orders_38_87",
+        "r_stems_adams_8_11_orders",
     }
     assert len(ORDERS) == len(ONLY_ORDER)
-    # the others are stated, by their quotient
+    # no cell has a quotient beside the order since 2026-12-26; one that has is stated
     stated = {s["item"] for s in REP["statements"]}
-    assert {i for i, _ in ORDER_CELLS} - set(ONLY_ORDER) == {
-        "toda_2003_3_primary_orders_58_78"
-    }
-    assert "toda_2003_3_primary_orders_58_78" in stated
+    assert {i for i, _ in ORDER_CELLS} - set(ONLY_ORDER) <= stated
 
 
 def test_report_counts_agree_with_the_generator() -> None:

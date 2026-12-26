@@ -13,6 +13,7 @@ The site does not need any of the programs below: it reads these files. They mat
 |---|---|---|
 | `classical-2`, `classical-A1-2`, `classical-A2-2`, `motivic-c-2`, `motivic-c-A1-2`, `motivic-c-A2-2` | `ext_motivic.py` | about a minute for `--check` |
 | `motivic-r-2`, `motivic-r-generators-2` | `ext_motivic_r.py` | half a minute for `--check` |
+| `motivic-r-adams-2` | `ext_motivic_r_adams.py --write`, with the products of `ext_motivic_r_products.py`; the printed values it uses are in the script | two to three minutes |
 | `low-stems-2` | `low_stems.py` (without `--write`; it writes by default) | reads `motivic-c-large.csv.gz`, `mod-tau-2`, `names-c-2` |
 
 The tests compute only a small range anew. `EXT_FULL=1 uv run pytest tests/test_ext_motivic.py tests/test_ext_subalgebras.py` computes the whole range of the first line (about 70 seconds more).

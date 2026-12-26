@@ -561,4 +561,15 @@ theorem classical_stable_pi_93 :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_93
 
+-- ATLAS-STUB-BEGIN: classical_stable_pi_94  sha256:f70ac538a768e321
+/-- Atlas `classical_stable_pi_94`: The 94-stem.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^5 + (Z/3)^2.
+See [the atlas](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_94/). -/
+theorem classical_stable_pi_94 :
+    Nonempty (StableStem 94 ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_94
+
 end AtlasOfSpheres.ClassicalStable

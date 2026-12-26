@@ -307,6 +307,7 @@ build them one by one the same way.
 | | one `#print axioms` per statement took 45 minutes in all | `lean/AxiomAudit.lean`, one walk with one cache, 34 s |
 | | the CI build of TauCeti hit the limit of 60 minutes and so never saved its cache | the limit is 120 minutes |
 | 2026-12-25, to `main-2026-12-24` (Lean v4.38.0-rc2), one file | an import missing in `ReflectionMap.lean`; `cubeLeftHalf_update` exists in TauCeti | import added, ours dropped |
+| 2026-12-26, to `main-2026-12-25` (mathlib and Lean unchanged), no file | nothing; `continuous_comp_curry` exists in TauCeti, more general | ours dropped |
 
 After a raise, look for what TauCeti now has (`research/lean-upstream.md` records the searches) and drop ours. Names can collide with another meaning:
 our `Action.OrbitCategory` and TauCeti's `CategoryTheory.Shift.OrbitCategory`.
@@ -346,8 +347,12 @@ replies are in. Who plans to work on something says so by an issue in `TauCetiRo
 uv run python scripts/tauceti_survey.py --since YYYY-MM-DD
 ```
 
-The script sees GitHub only. TauCeti also merges from its own Forgejo server (1,942 of the 5,047 commits between the last two pins, marked `Source-PR: forgejo:…`), so
-read `git log` between two tags too.
+That script sees GitHub only. TauCeti also merges from its own Forgejo server (1,942 of 5,047 commits in four days, marked `Source-PR: forgejo:…`; the number in such a
+commit's title is not a GitHub number, so cite the commit). What landed between our pin and the newest nightly, with the imported modules that changed and the new names that we have too:
+
+```bash
+uv run python scripts/tauceti_pin.py
+```
 
 **Parked:** two small prepared changes, `congrEquiv` is functorial, and naturality of the connecting map δ for any map of fibres $\varphi$ with
 $\varphi\circ\iota'=\iota\circ f$ (it waits for TauCeti#59112). Text and patches: `git show 506d09df:research/tauceti-prs/T2.md`, `T3.md`, made against TauCeti `fb8329992a7`. Only as items of roadmaps:

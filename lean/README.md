@@ -98,6 +98,12 @@ These steps are put together from the configuration and the three raises of Dece
    git ls-remote --tags https://github.com/TauCetiProject/TauCeti 'main-*' | tail
    ```
 
+   What the newest one means for us (needs the packages in `lean/.lake`; writes a report to `build/tauceti-survey/`):
+
+   ```bash
+   uv run python scripts/tauceti_pin.py
+   ```
+
 3. In `lean/`, update the manifest and compare the toolchains. If they differ, copy TauCeti's file over ours and repeat the update.
 
    ```bash

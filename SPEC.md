@@ -1817,7 +1817,8 @@ conclusions of the atlas (`classical_stable_pi_91_lwx` and the entries after it)
 the list of stems on `/classical-stable/`, the pages of the stems from 84 to 94 and `/open/`.
 
 The ranges for the 2-primary orders of the stems 91 to 173 (`data/ext/stem-ranges-lwx-2.json`, `/ext/large/#ranges`, the pages of the stems) are counted from the published data set of Lin, Wang and Xu by `scripts/ext_published_ranges.py`, with two differentials settled from
-Isaksen–Wang–Xu (stems 92 and 109): a conclusion of the atlas like the bounds of §13.38, and no cells of a table.
+Isaksen–Wang–Xu (stems 92 and 109), permanent cycles from $\theta_6$ and $\eta_7$, and three from a comparison of ours that nobody has refereed (stems 94, 95, 102 and 103); the lower ends come from the image of J and the image in tmf
+(`research/stem-bounds.md` §6). A conclusion of the atlas like the bounds of §13.38, and no cells of a table.
 
 ### 13.46 Values and tables computed only here
 
@@ -1860,7 +1861,7 @@ ticks in the form ("I agree …") keep theirs: there the reader speaks.
 
 - A page answers its question on the first screen. A list of more than about 40 long items keeps a line per item and gives each item, or each group of items, a page of its own. A drawer is for detail of one item.
 - **Addresses stay.** An anchor that existed still arrives: either the line with the old id stays on the page and links on, or the page names the old anchors by their beginning in `<template id="moved" data-moved>` and `web/assets/download.js`
-  forwards. Without JavaScript the reader lands on the old page, which links the new one.
+  forwards. Without JavaScript the reader lands on the old page, which links the new one. An item that leaves the data because another replaces it gets a line in `web/site/pages/retired.mjs`: its address forwards to the new item, a cell's anchor included.
 - **So built**: `/lean/` (with `/lean/definitions/` and `/lean/elsewhere/`); `/corrections/` with a page per entry; `/refs/` with a page per work, `/refs/<id>/`; `/open/` with `/open/groups/` and `/open/solved/`; `/tools/` with `/tools/speed/`; `/notes/` with
   `/notes/<id>/`; `/maps/` with `/maps/<id>/`, its rules at `#rule-<id>` (`/maps/` forwards `#rule-…` and `#rules-…`).
 - Citations link the line, `/refs/#ref-<id>`: who follows one wants the work and its link. A work with fewer than 40 words of ours and fewer than 5 citing items has a page that is `noindex, follow`.
@@ -1891,6 +1892,8 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 - **No gap is read as a zero.** The file of the cofibre leaves $h_1$-towers out. A class whose image is not in it gets its differential from the tower or by Leibniz, or the program stops.
 - **Stems 30 to 60, from published data.** `stable_elements_30_to_60`: the classes of the $E_\infty$-page of Isaksen, Wang and Xu with their hidden extensions by 2 (`data/ext/iwx-classical-einfty-2.json`, written by `scripts/ext_reference.py`), and Toda's names at 3. The page says that this is not our
   computation. $\{x\}$ is an element detected by $x$.
+- **Stems 62 to 92, the same way.** `stable_elements_62_to_92`, without the stems 85 and 86, whose groups are not known; $\pi^s_{61}=0$. The page is older than the computations of Lin, Wang and Xu: seven classes in the stems 70, 71, 84 and 90 to 92 are left out, as they do not survive
+  there, and then the columns are the groups of the atlas. At 3 and 5 the names are those of Ravenel's tables A3.4 and A3.5, with Toda's $\lambda$ in stem 68.
 - **At odd primes.** The image of J by its formula, and the rest from `adams-novikov-P.json`.
 - **Read in sources**, what a computation cannot give or does not show: the names, which are a convention; which element of a class a name means; products hidden in Ext ($\eta\rho$, $\sigma\mu$, …); that no extension by 2 is hidden. Element tables
   `stable_elements_to_20` and `stable_elements_21_to_28`, and relations, most from Toda 1962, p. 189 and Theorem 14.1.
@@ -1916,18 +1919,21 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 - **At odd primes** (base `integral`, completed at the prime, so that E098 compares them with the values): `unstable_elements_3_primary_stems_1_to_19` after Toda's Chapter XIII, even spheres by his splitting (13.1), with the Whitehead products as names; five groups of order 3 on odd spheres
   have no named generator there and have the names $\alpha^*_4$, $\alpha^*_5$ of Toda (2003). `unstable_elements_3_primary_stems_20_to_32` and `unstable_elements_3_primary_stems_33_to_45` after the diagrams of Toda (2003). `unstable_elements_5_primary_stems_1_to_42` and its siblings for 7, 11, 13, 17 and 19 after Toda (1965). A class without a
   name in the source that he describes as an image of $P$ is called $P(Q^m(\xi))$, and the test compares its degree with $m$ and $\xi$. Multiples and double suspensions are known up to a unit; the generators are chosen so that they hold exactly.
+- **At 3 in the stems 46 to 79**: `unstable_elements_3_primary_stems_46_to_55`, `unstable_elements_3_primary_stems_56_to_70` and `unstable_elements_3_primary_stems_71_to_79` after Theorems 5.4 to 6.4 of Toda (2003). In the stems 58, 62, 66, 70, 74 and 78 the classes of his diagrams stand
+  beside the unstable alpha family and are fixed up to multiples of its elements of order 3. Six labels misprinted in the diagrams are in the erratum `toda_2003_labels_of_classes`.
+- **`left_out`.** Where the group, and with it the choice of generators, is not known to us, the element table names the cell (a stem `k` with its spheres `n`; 11 cells at 3, in the stems 76, 77 and 79). Such a cell has no elements (**E106**), and the page of the sphere names these stems.
 - **Fields.** `suspends_to` is the suspension: an element, an integer times one, a sum of these, or `0` (**E100** for an unknown name, **E101** if it does not lie one sphere up). An element that is itself a sum has its name in parentheses. `hopf_invariant` is what the source states, up to
   sign; one that it does not state is left empty, not computed.
 - **Read, then checked.** No program of ours computes unstable groups, so the source is the base here, unlike in §13.52. The check is the exact sequence of $E$, $H$ and $\Delta$ at 2: the suspensions determine the order of $\pi_{n+k+1}(S^{2n+1})$ for every $n$, and this has to be the order in the
   same table. A second test is the rule $E(\alpha\circ\beta)=E\alpha\circ E\beta$. Measured on the stems 1 to 19, 616 of 711 changed suspensions fail the tests; the others change only which of several elements has the image, which the orders do not show. The orders are also compared
   with the values of the atlas, and on the first stable sphere with `data/ext/low-stems-2.json`. At odd primes: `tests/test_unstable_elements_odd.py`.
 - **Two names for one element.** The unstable tables end in stable elements with the names of their sources. To stem 28 each is matched with a generator of §13.52: an equal one is an alias; one that agrees only up to other elements stands in the field `called`, `{name, up_to}`, and
-  the page of the sphere writes ≡. The build stops at a name below stem 30 that is not matched. In the stems 30 to 32 all are matched but $\overline{\nu\bar\kappa}$ and $\bar{\bar\sigma}$: with $\eta_5$ and $\eta\rho_{31}$ they
-  generate the stem, but which combination of $\kappa_1$, $\{q\}$ and $\eta_5$ each is, no source we read says. The $\eta_4$ of Miyauchi and Mukai lies in stem 32 and is called $\eta_5$ on the pages, since our $\eta_4$ lies in stem 16.
+  the page of the sphere writes ≡. The build stops at a name below stem 30 that is not matched. In the stems 30 to 32 all are matched. For $\overline{\nu\bar\kappa}$ and $\bar{\bar\sigma}$ in stem 32 this is an
+  argument of ours, up to elements of higher filtration: they come from $S^{10}$ and $S^{14}$, and the lambda algebra bounds the Adams filtration of what comes from there, so the first is detected by $q$ and the second by $d_1$ (`tests/test_stem_32_names.py`). The $\eta_4$ of Miyauchi and Mukai lies in stem 32 and is called $\eta_5$ on the pages, since our $\eta_4$ lies in stem 16.
 - **Choices.** Several suspensions in the later stems are known only up to other elements; the note of the element says up to which. $\eta^{*\prime}$ and $\eta^*_{16}$ are chosen in their brackets so that no summand $\sigma\mu$ appears in their suspensions.
 - **One value of our own.** $E(\eta_2\varepsilon')=0$: Toda leaves it open up to $\eta_3^2\mu_5$, and the note of the element has our argument.
 - **Site.** The page of a sphere lists its generators: order, suspension, stable image, Hopf invariant. The page of a stem says on which sphere an element with a stated Hopf invariant appears, also where the stable group is 0. The drawer has the line "Generators".
-- **Not there**: at 2 stem 33 from $S^{10}$ on and the stems after it; at 3 the stems after 45; at 5 to 19 those after 42.
+- **Not there**: at 2 stem 33 from $S^{10}$ on and the stems after it; at 3 the stems after 79 and the cells of `left_out`; at 5 to 19 those after 42.
 
 ### 13.54 The split groups as motivic spaces
 
@@ -1988,6 +1994,9 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
   that of the class over ℂ to which a generator reduces (the data of Isaksen, Wang and Xu), two names where the degree has two classes. Closer to the end of the resolution (45) long bars are cut off; runs to 50 and 56 agree with 45 in the stored range. A test compares the free generators with the classical Ext
   (Dugger–Isaksen, Theorem 4.1).
 - **Stable groups over ℝ**: `r_stems_by_realization` and `r_stems_12_13_by_realization`, the 2-completed $C_2$-equivariant groups carried over by `bgi_iso`; `conclusion: atlas`. A test compares their orders with Ext: equal in coweights 4, 5 and 8 to 12, at most that in 6 and 7, where Adams differentials are known.
+- **Products, differentials, groups.** `scripts/ext_motivic_r_products.py` computes all products in Ext over ℝ by chain maps of the resolution, exactly; only the choice of the class behind a printed name stays free. `scripts/ext_motivic_r_adams.py` (about two minutes;
+  `data/ext/motivic-r-adams-2.json`) finds the maps that satisfy the Leibniz rule, a space of dimension 10 for $d_2$ and 7 for $d_3$; the printed values single out one of each, and all rows of Tables 12 and 13 agree with it. $E_4=E_\infty$ gives the orders. For the groups it uses $2=h+\rho\eta$ and
+  reads Tables 14 to 16 as complete; every choice they leave for twice a class is run through. A group is entered if all choices agree (`r_stems_adams_8_11`), else its order (`r_stems_adams_8_11_orders`). Blind test: the 95 known groups in Milnor–Witt degrees 4 to 11.
 
 ### 13.59 The real forms of the groups
 
