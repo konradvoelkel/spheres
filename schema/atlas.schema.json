@@ -3459,6 +3459,42 @@
             }
           }
         },
+        "boundary": {
+          "type": "array",
+          "minItems": 1,
+          "description": "classical_unstable: the boundary map of the EHP sequence, from pi_(i+2)(S^(2n+1)) to pi_i(S^n), on the element `of` (E100, E101; SPEC \u00a713.53).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["of", "target", "source", "equals", "locator"],
+            "properties": {
+              "of": {"type": "string", "minLength": 1},
+              "target": {"type": "object", "additionalProperties": {"type": "integer"}},
+              "source": {"type": "object", "additionalProperties": {"type": "integer"}},
+              "equals": {"type": "string", "minLength": 1, "description": "An element of the group given by target and source, up to sign: '0', or a combination written like `suspends_to`."},
+              "locator": {"type": "string", "minLength": 1, "description": "The place in the first source of the table."},
+              "note": {"type": "string"}
+            }
+          }
+        },
+        "composites": {
+          "type": "array",
+          "minItems": 1,
+          "description": "classical_unstable: the composite of two elements, the second first; `of` = (an element of pi_a(S^n), an element of pi_i(S^a)) (E100, E101; SPEC \u00a713.53).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["of", "target", "source", "equals", "locator"],
+            "properties": {
+              "of": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string", "minLength": 1}},
+              "target": {"type": "object", "additionalProperties": {"type": "integer"}},
+              "source": {"type": "object", "additionalProperties": {"type": "integer"}},
+              "equals": {"type": "string", "minLength": 1, "description": "An element of the group given by target and source, up to sign: '0', or a combination written like `suspends_to`."},
+              "locator": {"type": "string", "minLength": 1, "description": "The place in the first source of the table."},
+              "note": {"type": "string"}
+            }
+          }
+        },
         "elements": {
           "type": "array",
           "minItems": 1,

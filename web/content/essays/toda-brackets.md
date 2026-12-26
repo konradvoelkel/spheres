@@ -24,6 +24,14 @@ $$
 $$
 The first has no sign. The second holds if $\alpha\beta$, $\beta\gamma$ and $\gamma\delta$ are zero. By the third, an author who composes in the other order gets the same bracket up to sign.
 
+There is also a Jacobi identity. If all three brackets below are defined, then [@Toda1962, (3.9) ii), p. 33; @Toda1959, Theorem 4.4 ii), p. 304]
+$$
+(-1)^{kl}\langle\alpha,\beta,\gamma\rangle+(-1)^{hk}\langle\beta,\gamma,\alpha\rangle+(-1)^{lh}\langle\gamma,\alpha,\beta\rangle\ni0 .
+$$
+It settles a whole family of brackets at [odd primes](/notes/odd-primes/#brackets-that-count).
+
+The bracket is older than the book we cite. In a paper received in September 1952 Toda glues the two null-homotopies, shows what the result depends on, and writes $\{\alpha,\beta,\gamma\}$ [@Toda1952, (5.5) and (5.6), p. 70]. We know of no earlier place. The next line is already a theorem: $\{2,\alpha,2\}=\alpha\eta$ modulo 2, if $2\alpha=0$.
+
 ## One bracket in full: $\langle\eta,2,\eta\rangle$
 
 Since $2\eta=0$, both $\langle\eta,2,\eta\rangle\subset\pi_3$ and $\langle2,\eta,2\rangle\subset\pi_2$ are defined.
@@ -44,6 +52,33 @@ $$
 
 The steps are Toda's, who carries them out on $S^3$ [@Toda1962, Lemma 5.2 and (5.4), pp. 40–41]; the stable wording is ours. Isaksen's table of brackets, which is over $\mathbb{C}$, has the same value [@Isaksen2019StableStems, Table 23]. We used that $\pi_3$ is $\mathbb{Z}/8$ and that $\eta^3=4\nu$. Toda goes the other way:
 he obtains $\eta^3=4\nu$ from this bracket on $S^3$ [@Toda1962, (5.3)–(5.5), pp. 40–42]. Without both inputs, the computation still shows that $\eta^3$ is twice something. On $S^3$ this is what makes the 2-primary part of $\pi_6(S^3)$ a $\mathbb{Z}/4$ and not $(\mathbb{Z}/2)^2$: see [the technique page](/techniques/toda_brackets/).
+
+## The same number on both sides
+
+Let $r\alpha=0$ for a whole number $r$. How does $\langle r,\alpha,r\rangle$ depend on $r$? If $r$ is odd, it contains 0. The proof is two lines [@Toda1959, Corollary 4.5, p. 305]: with $k=l=0$ the third rule says that the bracket is its own negative. So twice the bracket is $0$ modulo $r\pi_{h+1}$, and in the quotient by $r\pi_{h+1}$ one can divide by 2, as $r$ is odd.
+
+At $r=2$ the argument breaks, and so does the statement: $\langle2,\eta,2\rangle=\eta^2$. For every $\alpha$ of positive stem the pattern is [@Toda1962, Corollary 3.7, p. 31]
+
+| $r$ | $\langle r,\alpha,r\rangle$ contains |
+|---|---|
+| odd, or divisible by 4 | $0$ |
+| 2, 6, 10, 14, … | $\alpha\eta$ |
+
+This is why the mod 2 Moore spectrum below has a group $\mathbb{Z}/4$, and why multiplication by 3 is zero on the homotopy of the mod 3 Moore spectrum.
+
+## One element, many brackets
+
+The generator $\zeta$ of [stem 11](/classical-stable/stem/11/#generators) has order 8. Toda lists ten brackets that contain it, all with the indeterminacy $2\pi_{11}$ [@Toda1962, Lemma 9.1, p. 91]: these five, and the same read backwards.
+
+| Bracket | Stems of its entries |
+|---|---|
+| $\langle\sigma,\eta^3,2\rangle$ | 7, 3, 0 |
+| $\langle\eta\varepsilon,\eta,2\rangle$ | 9, 1, 0 |
+| $\langle\varepsilon,\eta^2,2\rangle$ | 8, 2, 0 |
+| $\langle\eta,\eta\varepsilon,2\rangle$ | 1, 9, 0 |
+| $\langle\eta^2,\varepsilon,2\rangle$ | 2, 8, 0 |
+
+The stems add up to 10, one less than 11. Each bracket fixes $\zeta$ only up to an even multiple, so it says that some generator lies in it, and not which one. The bracket $\langle2\sigma,8,\nu\rangle$, from Toda's list of definitions, does better: its indeterminacy is $2\sigma\pi_4+\pi_8\nu=0$ (our step, with $\varepsilon\nu=\bar\nu\nu=0$).
 
 ## How exact is a name?
 
@@ -73,6 +108,12 @@ The last bracket has indeterminacy $\sigma\pi_{11}+4\nu\pi_{15}=0$, so it is a s
 **Stem 23.** Multiplying $4\nu=\eta^3$ by $\bar\kappa\in\pi_{20}$ gives $4\nu\bar\kappa=\eta^3\bar\kappa$. This is not zero: $4\bar\kappa$ is detected by $h_0^2g$, and $\nu$ times it by $Ph_1d_0$ [@Isaksen2019StableStems, Table 24, p. 120]. So
 [$\nu\bar\kappa$ has order 8](/notes/two_primary_outside_j_21_to_28/), although its column in Ext has only two circles; the missing step is a hidden extension, tabulated over $\mathbb{C}$ [@IsaksenWangXu2023, Table 15, p. 125]. The element $\bar\kappa$ itself can be chosen in a
 fourfold bracket, $\langle\kappa,2,\eta,\nu\rangle$ [@IsaksenWangXu2023, Lemma 6.5, p. 58]. This too is proved over $\mathbb{C}$; complex realization carries the bracket to the classical one.
+
+**In a Lie group.** The bundle $S^3\to\operatorname{SU}(3)\to S^5$ has the boundary map $\Delta\colon\pi_{i+1}(S^5)\to\pi_i(S^3)$ with $\Delta(E\beta)=\eta_3\beta$ [@MimuraToda1964, Lemma 3.1, p. 224]. In degree 11, at the prime 2, it leaves an extension
+$$
+0\to\mathbb{Z}/2\{\varepsilon_3\}\to\pi_{11}(\operatorname{SU}(3))\to\mathbb{Z}/2\{\nu_5^2\}\to0 .
+$$
+Is the middle group $\mathbb{Z}/4$ or $(\mathbb{Z}/2)^2$? Let $[\nu_5^2]$ be an element over $\nu_5^2$. The product $\eta\nu^2$ is zero, which is why $\nu_5^2$ lifts, and $2\nu^2$ is zero as well. Then twice the lift is the bracket of the two relations: $2[\nu_5^2]$ is the image of $\varepsilon_3$, because $\varepsilon_4$ lies in $\{\eta_4,\nu_5^2,2\iota_{11}\}$ [@MimuraToda1964, pp. 219 and 235]. So the group is $\mathbb{Z}/4$. The paper settles 17 more extensions of this kind in $\operatorname{SU}(3)$, $\operatorname{SU}(4)$ and $\operatorname{Sp}(2)$ [@MimuraToda1964, (4.1), (5.1) and (6.2)]. All generators to degree 23 stand in our tables of [$\operatorname{SU}(n)$](/su/t/mimura_toda_1964_su/) and [$\operatorname{Sp}(n)$](/sp/t/mimura_toda_1964_sp/).
 
 **In general,** let $C\alpha$ be the cofibre of $\alpha$, with $j\colon S^0\to C\alpha$ the bottom cell. If $\tilde\beta\in\pi_*(C\alpha)$ lifts $\beta$, then $\tilde\beta\gamma$ lies in $j_*\langle\alpha,\beta,\gamma\rangle$ [@Isaksen2019StableStems, Proposition 3.1.6 and Remark 3.1.7]. For
 $\alpha=\gamma=2$ and $\beta=\eta$ this says $2\tilde\eta=j_*(\eta^2)$. This is not zero, because $\eta^2$ is not divisible by 2. The exact sequence

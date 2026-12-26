@@ -1,6 +1,6 @@
 # Ideas for the atlas from the works of Hirosi Toda
 
-> 2026-12-26. The fifth of the ten mathematicians Konrad asked for, after [`snaith-ideas.md`](snaith-ideas.md), [`mahowald-ideas.md`](mahowald-ideas.md), [`adams-ideas.md`](adams-ideas.md) and [`sullivan-ideas.md`](sullivan-ideas.md). **All ideas are undecided.** The list of works, with what was obtained and read, is
+> 2026-12-26. The fifth of the ten mathematicians Konrad asked for, after [`snaith-ideas.md`](snaith-ideas.md), [`mahowald-ideas.md`](mahowald-ideas.md), [`adams-ideas.md`](adams-ideas.md) and [`sullivan-ideas.md`](sullivan-ideas.md). **Built on 2026-12-26 (Konrad): all eight; idea 1 in the stems 1 to 7 only.** The list of works, with what was obtained and read, is
 > [`toda-bibliography.md`](toda-bibliography.md).
 
 No author is used more in the atlas: the unstable tables to stem 19 with their generators, stem 20, the 3-primary tables, and the groups $SU(3)$, $SU(4)$, $Sp(n)$ come from Toda and Mimura–Toda. So this reading looked for what lies beside the values.
@@ -25,7 +25,7 @@ No new value for a homotopy group of a sphere. The gain is the structure between
 | 7 | **Relations are born too**: $\beta_1^3\beta_2=0$ holds from $S^{15}$ on | a table in `from-unstable-to-stable` or `odd-primes` | theorem, stated | read the pages in the 2003 paper | small |
 | 8 | **Triple Whitehead products** $[\iota_{2n},[\iota_{2n},\iota_{2n}]]$ and the Hopf invariant at 3 | a section in `hopf-fibrations` | theorem | read Liulevicius's memoir | small |
 
-**Our recommendation: 1 to 6**, with idea 1 begun in stems 1 to 7 only. Ideas 7 and 8 need more reading first.
+Open: $\Delta$ and the composites from stem 8 on (*Composition methods*, chapters VI to XII).
 
 ## 2. The ideas in detail
 
@@ -102,11 +102,11 @@ This continues what `odd-primes` tells about 3: the first element of the 3-prima
 
 ### 2.7 Births of relations (theorem, stated; helper)
 
-*Unstable 3-primary homotopy groups of spheres* (2003), p. 3: $\beta_1^3\beta_2=0$ holds first on $S^{15}$, and $\beta_1^2\varepsilon'=0$ first on $S^9$. *An important relation* (1967), p. 842, lists for every odd $p$ the sphere on which each new generator is born, with the proof deferred. An unpublished typescript of 2006 has a similar list that disagrees in one place: $\alpha_1\beta_1^r\beta_s$ is born on $S^3$ in 1967 and on $S^{2p-1}$ in 2006. We believe 1967.
+*Unstable 3-primary homotopy groups of spheres* (2003), p. 3: $\beta_1^3\beta_2=0$ holds first on $S^{15}$, and $\beta_1^2\varepsilon'=0$ first on $S^9$. *An important relation* (1967), p. 842, lists for every odd $p$ the sphere on which each new generator is born, with the proof deferred. An unpublished typescript of 2006 has a similar list that disagrees in one place: $\alpha_1\beta_1^r\beta_s$ is born on $S^3$ in 1967 and on $S^{2p-1}$ in 2006. At $p=3$ our tables of generators agree with 1967, in this place and in all others (`tests/test_three_primary_births.py`).
 
 ### 2.8 Triple Whitehead products and the Hopf invariant at an odd prime
 
-II, p. 156 (read): $H_p$ is zero on $\pi_{2p^2}(S^{2p+1})$ (Corollary 2.12), and if $[\iota_{2t},[\iota_{2t},\iota_{2t}]]=0$, then the same product for $2pt$ is not zero (Corollary 2.13; for $p=3$). So Toda had part of the theorem on Hopf invariant one at odd primes in 1958. The full theorem is Liulevicius's and Shimada–Yamanoshita's; our entry for Liulevicius's memoir is marked as unread, and it should be read before a section is written.
+II, p. 156 (read): $H_p$ is zero on $\pi_{2p^2}(S^{2p+1})$ (Corollary 2.12), and if $[\iota_{2t},[\iota_{2t},\iota_{2t}]]=0$, then the same product for $2pt$ is not zero (Corollary 2.13; for $p=3$). So Toda had part of the theorem on Hopf invariant one at odd primes in 1958. The full theorem is Liulevicius's and Shimada–Yamanoshita's; his memoir is still unread, and the section in `hopf-fibrations` cites his announcement of 1960 as one without proofs.
 
 ## 3. Smaller finds
 

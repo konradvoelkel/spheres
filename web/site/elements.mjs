@@ -57,7 +57,7 @@ function whatHtml(e) {
     ...(e.aliases || []).filter((a) => !/_\{?\d|^\\epsilon$/.test(a)).map((a) => tex(`=${a}`)),
     ...(e.called || []).map((c) => `called ${tex(c.name)} in the unstable groups, up to ${inline(c.up_to, "elements")}`),
     ...(e.note ? [inline(e.note, "elements")] : []),
-    ...bs.map((r) => `in the Toda bracket ${tex(`\\langle ${r.of.join(",")}\\rangle`)}`),
+    ...(bs.length ? [`in the Toda bracket${bs.length > 1 ? "s" : ""} ${bs.map((r) => tex(`\\langle ${r.of.join(",")}\\rangle`)).join(", ")}`] : []),
   ].join("; ");
 }
 
@@ -149,6 +149,21 @@ const upTo = (e) => (e.suspends_to ? combination(e.suspends_to, e.p).some(([, up
 const image = (e, st) => (upTo(e) ? "\\equiv " : "") + sumTex(st);
 const sumTex = (sum) => [...sum].map(([name, c]) => (c === 1 ? name : `${c}${name}`)).join("+");
 
+// The generators of SU(3), SU(4) and Sp(2) at the prime 2 (SPEC §13.53).
+const GROUPS = Map.groupBy(
+  (B.element_tables || []).filter((t) => t.atlas === "classical_su" || t.atlas === "classical_sp").flatMap((t) => t.elements.map((e) => ({ ...e, atlas: t.atlas }))),
+  (e) => `${e.atlas} ${e.target.n} ${e.source.i}`,
+);
+
+/** One line for the drawer and for the page of a table: the generators of a group of SU(n) or Sp(n), with the relations that decide the extension. */
+export function lieGroupLine(atlas, n, i) {
+  const mine = GROUPS.get(`${atlas} ${n} ${i}`);
+  if (!mine) return "";
+  const said = mine.filter((e) => e.note).map((e) => `${tex(e.name)}: ${inline(e.note, "elements")}`);
+  const list = mine.map((e) => tex(e.name) + (e.order === "infinite" ? " (infinite order)" : ` (order ${e.order})`)).join(", ");
+  return `${mine.every((e) => e.order === "infinite") ? "" : "at the prime 2: "}${list}${said.length ? `. ${said.join("; ")}` : ""}`;
+}
+
 const anchor = (p) => (p === 2 ? "generators" : `generators-at-${p}`);
 
 /** The drawer's line for an unstable group. */
@@ -163,7 +178,37 @@ export function unstableLine(n, k) {
 }
 
 /** The sections on the page of a sphere. */
-export const sphereElementsHtml = (n) => PRIMES.map((p) => sectionHtml(n, p)).join("");
+export const sphereElementsHtml = (n) => PRIMES.map((p) => sectionHtml(n, p) + (p === 2 ? boundaryHtml(n) : "")).join("");
+
+/** The map Δ of the EHP sequence into the groups of a sphere, and the composites of generators that have another name. */
+function boundaryHtml(n) {
+  const tables = UNSTABLE.filter((t) => t.boundary);
+  const here = (r) => r.target.n === n;
+  const delta = tables.flatMap((t) => t.boundary.filter(here));
+  const composites = tables.flatMap((t) => (t.composites ?? []).filter(here));
+  if (!delta.length && !composites.length) return "";
+  const source = (t) => citeInline([{ ref: t.citations[0].ref }], esc("elements"));
+  const table = (head, rows) =>
+    `<div class="tablewrap"><table class="groups elements"><thead><tr><th scope="col">k</th><th scope="col">${head}</th><th scope="col">Value</th>` +
+    `<th scope="col">Where</th><th scope="col">Note</th></tr></thead><tbody>${rows
+      .map(
+        ([r, name]) =>
+          `<tr><td>${r.source.i - n}</td><th scope="row">${tex(name)}</th><td>${tex(r.equals)}</td><td>${esc(r.locator)}</td><td>${r.note ? inline(r.note, "elements") : ""}</td></tr>`,
+      )
+      .join("")}</tbody></table></div>\n`;
+  return (
+    (delta.length
+      ? `<h2 id="boundary">The boundary map at the prime 2</h2>\n<p>The map Δ: π<sub>i+2</sub>(S<sup>${2 * n + 1}</sup>) → π<sub>i</sub>(S<sup>${n}</sup>) on the generators, up to sign, ` +
+        "for the stems k = i − n from 1 to 7. Its image is what suspension sends to 0, and its kernel consists of the Hopf invariants of elements on the next sphere. " +
+        `Left out are the k where one of the two groups is zero at 2. Read in ${tables.map(source).join(", ")}.</p>\n` +
+        table("Element", delta.map((r) => [r, `\\Delta(${r.of})`]))
+      : "") +
+    (composites.length
+      ? `<h2 id="composites">Composites with another name</h2>\n<p>Two generators composed, the second one first, up to sign. Read in ${tables.map(source).join(", ")}.</p>\n` +
+        table("Composite", composites.map((r) => [r, r.of.join("\\circ ")]))
+      : "")
+  );
+}
 
 function sectionHtml(n, p) {
   const mine = onSphere(n, p);

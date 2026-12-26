@@ -83,6 +83,27 @@ They agree with [the atlas's table](/classical-stable/). Up to stem 45 the class
 
 The product with $\beta_1^2$ follows from stem 54, new differentials from stem 57 on [@Ravenel2003, pp. 278–280]. [A note](/notes/three_primary_classes_stems_31_80/) lists what survives to stem 80.
 
+## Where a class appears, and where a relation begins
+
+A stable class comes from some first sphere. Toda listed these spheres in 1967 for the classes that were new then, for every odd $p$, and deferred the proof [@Toda1967, Proposition 2 and the list on p. 842]. For $p=3$ our [tables of generators](/classical-unstable/) give the same spheres:
+
+| Class | $\beta_1^4$, $\beta_1^5$ | $\beta_1\beta_2$, $\beta_1^2\beta_2$ | $\alpha_1\beta_1\beta_2$, $\alpha_1\beta_1^2\beta_2$ | $\varepsilon'$ | $\varphi$ | $\varepsilon_2$ | $\varepsilon_1$ |
+|---|---|---|---|---|---|---|---|
+| Stem | 40, 50 | 36, 46 | 39, 49 | 37 | 45 | 42 | 38 |
+| First sphere, $p=3$ | $S^3$ | $S^5$ | $S^3$ | $S^7$ | $S^9$ | $S^{11}$ | $S^{15}$ |
+
+A power can appear earlier than its factors: $\beta_1$ itself comes from $S^5$.
+
+A relation has a first sphere too. A product that is zero stably can be nonzero on the small spheres, and it stays there until the suspension kills it. Three such products, at $p=3$:
+
+| Product | Stem | Nonzero up to | Zero from |
+|---|---|---|---|
+| $\alpha_1\beta_1^3$ | 33 | $S^{14}$ | $S^{15}$ |
+| $\beta_1^2\varepsilon'$ | 57 | $S^8$ | $S^9$ |
+| $\beta_1^3\beta_2$ | 56 | $S^{14}$ | $S^{15}$ |
+
+The first is Toda's relation from the section before. For the other two Toda names the sphere himself [@Toda2003, p. 3]. We read all three off our tables, following each element from sphere to sphere.
+
 ## The families, and their conditions on $p$
 
 The families $\alpha$, $\beta$, $\gamma$ lie on the lines 1, 2 and 3. Whether a class survives to give a stable element depends on $p$.
@@ -102,6 +123,49 @@ At $p=3$ the $\beta_t$ should come every 16 stems: 10, 26, 42, 58, 74, 90. All b
 The condition comes from a finite complex with four cells, $V(1)$. Its homotopy contains a class $v_2$. For $p\ge5$ it has a multiplication, so multiplying by $v_2$ is a self-map, whose $t$-th power gives $\beta_t$. At 3 there is no such multiplication
 [@Ravenel2003, pp. 178–180]. But a self-map plays the part of the ninth power [@Ravenel2003, Theorem 5.5.3]. It gives $t\equiv0,1,2,5,6$ modulo 9. The case $t\equiv3$, and that $t\equiv4,7,8$ fail, are separate results
 [@BelmontShimomura2022, p. 2]. More on periods is in [the chromatic picture](/notes/the-chromatic-picture/).
+
+## Brackets that count
+
+All products $\alpha_s\alpha_t$ with $s+t\le p^2$ are zero [@Toda1959, Proposition 4.17 i), p. 323]. But [Toda brackets](/notes/toda-brackets/) of these elements are not zero, and they remember the indices. Choose $\alpha_1$, and then each $\alpha_t$ in $\langle\alpha_{t-1},p,\alpha_1\rangle$. Then [@Toda1959, Propositions 4.16 and 4.17, pp. 322–324]
+$$
+\langle\alpha_s,p,\alpha_t\rangle=\alpha_{s+t},\qquad
+\langle\alpha_t,\alpha_s,p\rangle=\frac{t}{s+t}\,\alpha_{s+t}\ \text{ modulo } p .
+$$
+The first holds for $s+t\le p^2$; if $\{s,t\}=\{1,p^2-p-1\}$, the bracket is $\alpha_{s+t}$ only up to multiples of $\alpha_1\beta_1^{p-1}$. The second holds for $s+t<p^2$ if $p$ does not divide $s+t$. The fraction is a number modulo $p$. For $p=5$:
+
+| Bracket | Stem | $\frac{t}{s+t}$ | Value modulo 5 |
+|---|---|---|---|
+| $\langle\alpha_1,\alpha_1,5\rangle$ | 15 | $\frac12$ | $3\alpha_2$ |
+| $\langle\alpha_1,\alpha_2,5\rangle$ | 23 | $\frac13$ | $2\alpha_3$ |
+| $\langle\alpha_2,\alpha_1,5\rangle$ | 23 | $\frac23$ | $4\alpha_3$ |
+| $\langle\alpha_1,\alpha_3,5\rangle$ | 31 | $\frac14$ | $4\alpha_4$ |
+| $\langle\alpha_2,\alpha_2,5\rangle$ | 31 | $\frac12$ | $3\alpha_4$ |
+| $\langle\alpha_3,\alpha_1,5\rangle$ | 31 | $\frac34$ | $2\alpha_4$ |
+
+**Where the fraction comes from.** The Jacobi identity for brackets, with $\alpha_t$, $\alpha_s$ and $p$, reads
+$$
+\langle\alpha_t,\alpha_s,p\rangle+\langle\alpha_s,\alpha_t,p\rangle=\langle\alpha_s,p,\alpha_t\rangle=\alpha_{s+t},
+$$
+because both $\alpha$ lie in odd stems. For $s=t$ this alone gives $\frac12\alpha_{2t}$. In general the two fractions $\frac t{s+t}$ and $\frac s{s+t}$ add up to 1, as they must. (This check is ours; Toda's proof is an induction on $s$.)
+
+**If $p$ divides the sum,** the fraction has no meaning, and the bracket reaches further. Let $s+t=rp$ with $r<p$. There is an element $\alpha'_{rp}$ of order $p^2$ with $p\alpha'_{rp}=\alpha_{rp}$, and $\langle\alpha_t,\alpha_s,p\rangle$ contains $\frac tr\alpha'_{rp}$. The first case is $p=3$ in [stem 11](/classical-stable/stem/11/): the bracket $\langle\alpha_1,\alpha_2,3\rangle$ contains a generator of the $\mathbb{Z}/9$, although all three of its entries are killed by 3.
+
+At $p=3$ there is one more, $\langle\alpha_1,\alpha_1,\alpha_1\rangle=\beta_1$ in [stem 10](/classical-stable/stem/10/). Toda defines $\beta_1$ on $S^5$ by this bracket [@Toda1962, Lemma 13.8, p. 180]. So the first element outside the image of J is made from the first one inside.
+
+## Modulo 3, multiplication is not associative
+
+The homotopy groups modulo $p$ are those of the Moore spectrum $\mathbb{S}/p$, the cofibre of multiplication by $p$. For odd $p$ they have a product, like the stable stems, and a map $\delta$ that lowers the stem by 1: it sends a class modulo $p$ to the element of order $p$ on which it sits. For $p\ge5$ the product is associative. For $p=3$ it is not [@Toda1968PJA, Theorem 6, p. 202]:
+$$
+x(yz)-(xy)z=\pm\alpha_1\,\delta(x)\,\delta(y)\,\delta(z).
+$$
+
+So the first 3-torsion in the stable stems is the obstruction. An example with numbers: take $x$ and $y$ in stem 11 with $\delta(x)=\delta(y)=\beta_1$, and $z$ in stem 27 with $\delta(z)=\beta_2$. The two ways to multiply differ by
+$$
+\pm\alpha_1\beta_1^2\beta_2
+$$
+in stem $11+11+27=49=3+20+26$. This product generates the 3-primary part of [stem 49](/classical-stable/stem/49/) and is not divisible by 3, so it is not zero modulo 3 either.
+
+The theorem covers all odd $q$ in place of 3. The product modulo $q$ is associative exactly if 3 does not divide $q$ or 9 does: so modulo 9 it is associative again. ("Exactly" uses the same example, for $q$ divisible by 3 and not by 9; Toda states it for $q=3$.)
 
 ## Easier for longer
 
