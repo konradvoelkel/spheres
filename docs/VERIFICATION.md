@@ -440,3 +440,10 @@ Page images unless "text layer" is said. No proof was checked.
 - **The rules from Ext to the stems** (`research/stems-procedure.md` §5, `research/tau-extensions.md` §4, `research/tau-multiples.md` §1, §6, §7, §9): read by a second instance of Claude. None was refuted; a hypothesis missing in the text of one (B1!) was in the program. The new §10 of `tau-multiples.md` has had no second reader.
 - **Stems 95, 96, 105, 106 at 2** (`research/stem-bounds.md` §6). Isaksen–Wang–Xu, Lemmas 5.35, 5.83 and the proof of Lemma 6.17; Lin–Wang–Xu's tables for the sphere and the cofibres of 2, η, ν and σ; arXiv 2412.10879v2, Fact 7.13 and Lemma 7.14, from the extracted text. The bounds are conclusions of ours.
   A second instance of Claude read the argument with readers of its own for the tables and found no fault; one multiplication by ν rests on our program alone.
+
+2026-12-26, the atlas `classical_spectra` (ko, ku, tmf, the $K(1)$-local sphere). Statements only; no proof was checked. All pages rendered:
+
+- **Bruner–Rognes**, authors' preliminary version, pp. 2, 114, 121, 131, 132, 333, 337–341 (Table 9.4 complete), 432, 435, 436, 501, 575, 579, 587, 592, 595. The published book was not compared. **Our step:** the integral groups of $tmf$, put together from the parts at 2 and 3; that the unit map to $tmf$ is one-to-one in low degrees, by comparing orders.
+- **Behrens–Mahowald–Quigley**, arXiv 2011.08956v4, Theorem 1.2 (p. 4). **Bousfield 1979**, pp. 262, 263, 267–269. **Ravenel 1984**, pp. 391–393. **Barthel–Beaudry**, arXiv 1901.09004v2, pp. 33, 34.
+  **Our step:** from Bousfield's connective $j$ to the $K(1)$-local sphere in the rules `unit_k1_*_onto`.
+- **Compared** (`tests/test_classical_spectra.py`): the ranks for $tmf$ with the dimensions of modular forms in all 192 degrees; the orders for the $K(1)$-local sphere with the fibre sequence of $\psi^r-1$, degrees −18 to 191; the images of the unit maps with the stable stems. No contradiction.

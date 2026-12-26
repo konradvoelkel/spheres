@@ -2061,4 +2061,244 @@ theorem r_stems_adams_8_11.s26_w16 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_8_11.s26_w16
 
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s14_w3  sha256:a4b52bf4003f53f0
+/-- Atlas table cell `r_stems_adams_8_11.s14_w3`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: (Z/8)^2 + (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s14_w3 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 14 3).sections ≃+ (ZMod 8 × ZMod 8) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s14_w3
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s14_w4  sha256:d6f073d8eb1a8f81
+/-- Atlas table cell `r_stems_adams_8_11.s14_w4`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: Z/8 + (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s14_w4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 14 4).sections ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s14_w4
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s15_w4  sha256:8e4611cc8e51be4b
+/-- Atlas table cell `r_stems_adams_8_11.s15_w4`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: Z/64 + Z/8 + Z/4 + (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s15_w4 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 15 4).sections ≃+ ZMod 64 × ZMod 8 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s15_w4
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s15_w5  sha256:c799899ab0085170
+/-- Atlas table cell `r_stems_adams_8_11.s15_w5`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: Z/4 + (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s15_w5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 15 5).sections ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s15_w5
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s15_w7  sha256:e1c51d241fa6780b
+/-- Atlas table cell `r_stems_adams_8_11.s15_w7`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s15_w7 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 15 7).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s15_w7
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s16_w5  sha256:d7b0e4a8c7fa24e5
+/-- Atlas table cell `r_stems_adams_8_11.s16_w5`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: (Z/8)^2 + (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s16_w5 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 16 5).sections ≃+ (ZMod 8 × ZMod 8) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s16_w5
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s16_w6  sha256:1f8a9fb98cbda2a8
+/-- Atlas table cell `r_stems_adams_8_11.s16_w6`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: (Z/4)^2 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s16_w6 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 16 6).sections ≃+ (ZMod 4 × ZMod 4) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s16_w6
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s16_w7  sha256:3b9c79846c81b9ba
+/-- Atlas table cell `r_stems_adams_8_11.s16_w7`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: (Z/2)^8; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s16_w7 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 16 7).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s16_w7
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s16_w8  sha256:7d2129ff1701d754
+/-- Atlas table cell `r_stems_adams_8_11.s16_w8`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: (Z/2)^7; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s16_w8 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 16 8).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s16_w8
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s17_w6  sha256:fc39ceaed85b3f3f
+/-- Atlas table cell `r_stems_adams_8_11.s17_w6`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: (Z/8)^2 + Z/4 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s17_w6 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 17 6).sections ≃+ (ZMod 8 × ZMod 8) × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s17_w6
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s17_w7  sha256:3b2c3e6ef982494a
+/-- Atlas table cell `r_stems_adams_8_11.s17_w7`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: Z/8 + Z/4 + (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s17_w7 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 17 7).sections ≃+ ZMod 8 × ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s17_w7
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s17_w8  sha256:c9983444505ce9a4
+/-- Atlas table cell `r_stems_adams_8_11.s17_w8`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: (Z/2)^12; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s17_w8 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 17 8).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s17_w8
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s18_w7  sha256:108a860c1871d6d6
+/-- Atlas table cell `r_stems_adams_8_11.s18_w7`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: (Z/8)^2 + (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s18_w7 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 18 7).sections ≃+ (ZMod 8 × ZMod 8) × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s18_w7
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s18_w8  sha256:3d78cc00711905c1
+/-- Atlas table cell `r_stems_adams_8_11.s18_w8`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: (Z/8)^2 + Z/4 + (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s18_w8 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 18 8).sections ≃+ (ZMod 8 × ZMod 8) × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s18_w8
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s19_w8  sha256:27d527e20165f443
+/-- Atlas table cell `r_stems_adams_8_11.s19_w8`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: (Z/8)^3 + (Z/2)^4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s19_w8 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 19 8).sections ≃+ (ZMod 8 × ZMod 8 × ZMod 8) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s19_w8
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s19_w9  sha256:04d89f435f3147a2
+/-- Atlas table cell `r_stems_adams_8_11.s19_w9`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: Z/8 + Z/4 + (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s19_w9 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 19 9).sections ≃+ ZMod 8 × ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s19_w9
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s20_w10  sha256:333fdcead9bf0d9c
+/-- Atlas table cell `r_stems_adams_8_11.s20_w10`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: Z/8 + Z/4 + (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s20_w10 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 20 10).sections ≃+ ZMod 8 × ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s20_w10
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s20_w9  sha256:1a2ceb06eef6a2cd
+/-- Atlas table cell `r_stems_adams_8_11.s20_w9`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: (Z/8)^2 + (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s20_w9 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 20 9).sections ≃+ (ZMod 8 × ZMod 8) × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s20_w9
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s21_w10  sha256:915a9a521eafb33a
+/-- Atlas table cell `r_stems_adams_8_11.s21_w10`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: (Z/8)^2 + Z/4 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s21_w10 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 21 10).sections ≃+ (ZMod 8 × ZMod 8) × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s21_w10
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s21_w11  sha256:0b34b854583eec6e
+/-- Atlas table cell `r_stems_adams_8_11.s21_w11`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: Z/8 + (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s21_w11 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 21 11).sections ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s21_w11
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s21_w12  sha256:b710258e0d90b368
+/-- Atlas table cell `r_stems_adams_8_11.s21_w12`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s21_w12 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 21 12).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s21_w12
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s22_w11  sha256:2bd83a50d8933c16
+/-- Atlas table cell `r_stems_adams_8_11.s22_w11`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: (Z/8)^2 + (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s22_w11 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 22 11).sections ≃+ (ZMod 8 × ZMod 8) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s22_w11
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s22_w12  sha256:b298946d5fe945be
+/-- Atlas table cell `r_stems_adams_8_11.s22_w12`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: Z/4 + (Z/2)^4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s22_w12 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 22 12).sections ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s22_w12
+
+-- ATLAS-STUB-BEGIN: r_stems_adams_8_11.s23_w12  sha256:45ad006a40aea9a0
+/-- Atlas table cell `r_stems_adams_8_11.s23_w12`: Stable stems 14–26 over ℝ, Milnor–Witt degrees 8 to 11.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: Z/32 + Z/8 + (Z/4)^2 + (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_8_11/). -/
+theorem r_stems_adams_8_11.s23_w12 (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 23 12).sections ≃+ ZMod 32 × ZMod 8 × (ZMod 4 × ZMod 4) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: r_stems_adams_8_11.s23_w12
+
 end AtlasOfSpheres.MotivicStable

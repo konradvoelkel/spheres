@@ -294,7 +294,7 @@ Needs Konrad:
 - [ ] Pages for the steps of a computation (`research/ext-and-spectra-plan.md` §5). In: Ext classical, over $\mathbb{C}$ and over $\mathbb{R}$.
   Open: P6 (differentials and extensions over $\mathbb{C}$ to stem 22), what is left of P7 ($\mathbb{R}$), P8 ($BP_*BP$) and P9 ($C_2$). In Lean over $\mathbb{C}$:
   the weight grading of the statement (it is the ungraded module), and the products $h_i\cdot$ in Lean.
-- [ ] The spectra $ko$, $ku$, $tmf$, the $K(1)$-local sphere as one row per prime, $kgl$ and $kq$ (SPEC §13.40; `research/ext-and-spectra-plan.md` §7, W5 to W8): nothing is built. Elements over ℂ and in the stems 61 to 90: §6 there, W9 and W10.
+- [ ] The motivic spectra $kgl$ and $kq$ with their covers (SPEC §13.40; `research/ext-and-spectra-plan.md` §7, W7 and W8), for which sources are missing; whether to build with open cells waits for Konrad, as do rows or pages for the covers of $KQ$ (K3) and the $v_1$-periodic part on the page of a stem. Elements over ℂ and in the stems 61 to 90: §6 there, W9 and W10.
 - [ ] Ext in Lean beyond t ≤ 30 (over ℂ, classical, modulo τ): the fast check (`MotivicBitCheck.lean`) stops at 30 because it encodes ξ₁ to ξ₄ only. Next: a fifth variable, rows by weight and
   only modulo τ, one proof per degree; from t = 34 on `pairCheck` must allow units with a higher power of τ. The plan and the measurements are in `research/verified-programs.md` §7.
 - [ ] Bounds for the stems 91 to 176 (`research/stem-bounds.md`): products of known families as further lower bounds. The arguments of §6 there, for the stems 94 to 96, 102, 103, 105 and 106, are not refereed; in stem 105 the multiplication by ν on the homotopy of $C\tau$ in stem 95 rests on one program.
@@ -327,7 +327,7 @@ Needs Konrad:
 - [ ] What falls if a source falls: for each work the cells that rest on it, through rules and maps too.
 - [ ] A page of the atlas's own mistakes, linked from `/corrections/`.
 - [ ] The étale atlas into the classical one: 300 of its 332 values were the classical ones carried over by completion (2026-12-23).
-- [ ] Marks "seen by $KO$" and "seen by $tmf$" on the stable stems (after W5 of `research/ext-and-spectra-plan.md`); K, KQ and KW of the atlas's bases as one table; $\Theta_n$ from the stems, the image of $J$ and the Kervaire invariant.
+- [ ] Marks "seen by $KO$" and "seen by $tmf$" on the stable stems (the unit maps are in `classical_spectra`); K, KQ and KW of the atlas's bases as one table; $\Theta_n$ from the stems, the image of $J$ and the Kervaire invariant.
 - [ ] Delete the section on check times in `web/content/about.md` (lines 54 to 58: "about five minutes", "about 570 tests"): it is out of date, `research/fast-ci.md` has the measured times.
 
 ### Code
