@@ -1,14 +1,8 @@
 # TODO
 
-Open tasks only. Finished work goes to `CHANGELOG.md`. The order of work is `DEVELOPMENT_PLAN.md` §2:
-M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public, DOI); the sections below follow it.
-
-## Every release (tag `vMAJOR.MINOR.PATCH`)
-
-- [ ] Version in `pyproject.toml` (then `uv lock`), `package.json` (then `npm install --package-lock-only`),
-  `lean/lakefile.toml` and `CITATION.cff` (with `date-released`); an entry in `web/content/news.md`, in readers' terms; a line in
-  `DEVELOPMENT_PLAN.md` §1; the full check and the Lean build; tag, push, deploy.
-- [ ] After the push also `site/deploy-app.sh`, when `service/`, `scripts/atlas/`, `scripts/leads/` or the lockfile changed (its dry run shows it).
+Open tasks only. Finished work goes to `CHANGELOG.md`, decisions to `docs/DECISIONS.md`; the steps of a release are in
+`docs/MAINTENANCE.md`. The sections follow the order of work: M10 (the site), M12 (submissions), M13 (data, as much as
+possible), M14 (`v1.0.0`, DOI).
 
 ## M10 — Ready to show
 
@@ -20,7 +14,8 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 - [ ] Preview images with the drawings (Konrad, 2026-12-23, for later): `web/og.mjs` draws a section's card with the area's drawing at full
   strength behind its name, for the ten areas of `web/lib/backdrops.mjs` and for Maps, whose drawing is still to be moved there; `/ext/` has no
   card of its own yet. The atlases keep their grids as cards. `--check` then has to notice a changed drawing too, and References and Ext change
-  with the data: draw those from a fixed excerpt, or accept a redraw. Plan: `research/visual-identity.md` §3.
+  with the data: draw those from a fixed excerpt, or accept a redraw. The drawings were seen in Chromium on all ten pages, in
+  Playwright's Firefox and WebKit on four, not on a Mac or an iPad.
 - [ ] The grid map (SPEC §13.28), what is left: draw only the cells in view; the current view in the address. The
   static HTML table of the default view (in the atlas page since M10's page size, each value also as plain text)
   moves to its own page `/<atlas>/table/`, linked from the map, for readers without JavaScript and for language
@@ -38,7 +33,7 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 - [ ] Extracted text: a superscript over a subscript (`.katex.ktx .ss`, 7,769 on 404 pages, e.g. $\pi^s_{21}$ in tables) still reads in pieces,
   since its `sup` and `sub` are blocks; `writing-mode: vertical-lr` on `.ss` joins the text but moved glyphs by up to 23 px (tried 2026-12-21).
   The single marks (`u.tx`) read whole since 2026-12-21. The 480 formulas KaTeX renders read about three times.
-- [ ] `/open/` for language models (`research/open-problems-review-2026-12-22.md` §3, items 5–7): a Markdown twin linked
+- [ ] `/open/` for language models: a Markdown twin linked
   from the page and `llms.txt`; `/open/classical-unstable/` (1.15 MB) split by sphere or stem range; titles of
   `open_unknown` entries that state a theorem renamed to name the group (data, Konrad's call).
 - [ ] Working notes in public text, what is left (task and decision numbers, file hashes, unlinked item ids): out of the data's notes or
@@ -78,7 +73,9 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 
 ## M12 — Submissions
 
-- [ ] Write path on the staging site, switched on 2026-12-06 (server TODO B57): the live checks (submit,
+Done when readers can suggest a value and report a mistake, a moderator accepts it, and it reaches the site without a terminal.
+
+- [ ] Write path on the staging site, switched on 2026-12-06: the live checks (submit,
   `/mod` login, a test submission and a report of a mistake rejected), then the Playwright smoke
   against the live origin (no real test draft: Konrad, 2026-12-21, no longer needed). Konrad, later (2026-12-21): review the new privacy text and Impressum line (Claude API paragraph:
   Anthropic's DPA/SCC wording).
@@ -89,17 +86,18 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 - [ ] Later (Konrad, 2026-12-06: "we can later split keys, not now"): split the site build out of the unit that
   holds the deploy key (a malicious package in the locked set could push to the repo during a build); needs a
   change in `service/publish.py` and the role. Once the repository takes pull requests, before the first outside
-  code pull request is merged: a merge runs its scripts and lockfiles in that unit (`research/archive/going-public.md` §1).
+  code pull request is merged: a merge runs its scripts and lockfiles in that unit. Until then no
+  outside change to `scripts/`, `web/`, `service/`, `site/`, `.github/`, `pyproject.toml` or a lockfile is merged without reading every line.
 - [ ] CAPTCHA or similar for submissions once spam appears (Konrad: "at some point, not now").
 - [ ] Comments on statements beyond the doubt resolution (admin-only for now, SPEC §14.3).
 
 ## M13 — Data, Lean, and the rest
 
-Also the work that runs alongside the milestones (M9, Lean, efforts).
+Done when the data work Konrad can think of is done. Also here: what runs alongside (Lean, efforts, code).
 
-### Faster CI (`research/fast-ci.md` §10)
+### Faster CI (`research/fast-ci.md` §4)
 
-- [ ] Look at the first nightly run (due about 02:23 UTC): it alone builds and checks everything from scratch; its time into §10.
+- [ ] Look at the first nightly run (due about 02:23 UTC): it alone builds and checks everything from scratch; its time into §1.
 - [ ] After a week of fast, green CI: the light hook, with `site/deploy.sh` refusing a commit whose run is not green (Konrad decides).
 - [ ] If Lean pushes stay above 5 minutes: toolchain, TauCeti and mathlib side by side in place of lean-action.
 
@@ -111,6 +109,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   `weekly.bot_login` set to the machine user's login. Then the server role's change for the ledger (`ledger.db` into its
   own directory and group; the split itself is live), the first real weekly run only on Konrad's word
   (about $3.50), then `spheres_leads_pr: true`.
+- [ ] Four open decisions on Lean statements (`research/lean-plan.md` §2): 23 (the name `complete`), 26 (the form of the statement on
+  $\pi_1(\mathbb{P}^1)$), 27 (locators of `pi_1_0_of_s_2_1`), 31 (the characteristic map over ℂ and ℍ).
 - [ ] Lean statements that say less than their item (`research/lean-weaker-statements.md`): whether the page gets a note such as
   "the Lean statement is weaker than the text" (field `lean.weaker`, with a test), and then the faithful statements that need no new notion
   ($\theta_5$, the 2-primary parts, the image of $J$).
@@ -121,16 +121,15 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Problem statuses from C-25/D-18, as entered unless Konrad says otherwise: `morel_rational_witt_cohomology_conjecture` is `proved` on DFJK's word (Morel's form uses Nisnevich cohomology of $S$, theirs Zariski cohomology of $S_\mathbb{Q}$; not compared); `smooth_models_of_motivic_spheres` is `partly` as of ADF v3 (2015), later work on their Conjecture 2.3.3 not searched. DFJK's introduction (p. 9) prints the Adams weight as $(n)$, Corollary 6.2 as $(i)$: an erratum entry only if wanted.
 
 - [ ] Lean, unstable C₂ (`Equivariant.lean`, `RepSphereSmash.lean`, `EquivariantSmash.lean`, `EquivariantHomotopy.lean`,
-  `EquivariantSuspension.lean`, `EquivariantStable.lean`, `EquivariantFixedPoints.lean`, SPEC §5.1): that `C2StablePi` does not depend on the start of its sequence, and
+  `EquivariantSuspension.lean`, `EquivariantStable.lean`, `EquivariantFixedPoints.lean`, SPEC §5.1.2): that `C2StablePi` does not depend on the start of its sequence, and
   that `c2Stab` is a homomorphism for `a > b` and does not depend on the term it goes through; the underlying map of the stable stems:
   both suspensions are compared with TauCeti's up to coordinate permutations (`EquivariantUnderlying.lean`), what is open is
   the sign suspension for `b = 0` (`S^{0σ} = S⁰`, smashing with the south pole), that the two permutations act by `±1`
   on the stable stems, and with that a cocone of the underlying maps on the `ρ`-suspensions, up to signs. For the fixed-point map `c2StableFixedPoints`: that it commutes with `c2Stab` and the unstable
   `c2FixedPoints` (the same two identities, through `c2SuspensionIter` and `c2SignSuspensionIter`), and the proofs of
   `fixed_points_split`, `fixed_points_onto_2w` and `fixed_points_split_2w`.
-- [ ] Lean, refactoring towards mathlib (`research/lean-refactoring.md`; the clean-up K1–K8 is done): Konrad decides its
-  §7.2 (one orientation of the realization maps; changes signs), §7.3 (`GW_1`), §7.5 (the redesign of §4.8), and when a file
-  of `research/lean-upstream.md` goes upstream (with the licence of its header). Small things left:
+- [ ] Lean, refactoring towards mathlib (`research/lean-plan.md` §3.3, §3.7). Konrad decides when a file of
+  `research/lean-upstream.md` goes upstream. Small things left:
   - `essentiallySmall_homologicalComplex` (`GrothendieckWittSheaf.lean`), `isDistinguishedAt_of_dvd`, `prime_coe`: TauCeti has
     them, in modules that are not built in our copy of its package. The first switch is compiled, one import for about 50 lines.
   - `DualSteenrod` (`Theory/Steenrod/`): TauCeti has the same bialgebra as `MilnorHopfAlgebra (ZMod 2) 2`, with an antipode; replace ours
@@ -139,22 +138,18 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   - Casts along equal degrees exist several times: `SpherePi.castHom`, `castHom₂`, `SpherePi.cast` and `spherePiCast`; `C2Pi.cast` and
     `C2Pi.castHom`; `sphereCast` and `sphereCongr`. One multiplicative homomorphism each would do (definitions change).
   - `stablePiSequence` next to the sphere spectrum's `piSequence` (equal by `rfl`).
-- [ ] Lean, motivic sheaves (`SmoothNisnevich.lean`, SPEC §5.1): that `Sm/k` of finite type gives the same sheaves.
+- [ ] Lean, motivic sheaves (`SmoothNisnevich.lean`, SPEC §5.1.4): that `Sm/k` of finite type gives the same sheaves.
 - [ ] Lean, behind $\mathbf{KQ}$ (`HermitianKSpectrum.lean`): the four steps of its header that identify it with the spectrum of
   the literature. The first to try: the space of the contractible complexes is contractible.
 - [ ] Lean, behind the effective cover (`EffectiveCover.lean`): that $E\to E^{lf}$ is a $\pi_{*,*}$-isomorphism, and that
   $f_0E\to E^{lf}$ is one on $\pi_{s,w}$ for $w\ge0$.
-- [ ] Lean, behind `EtaPeriodicPi` (`EtaMotivic.lean`, SPEC §5.1, the thirtieth part): that `η` is the Hopf map (the map `η` on
+- [ ] Lean, behind `EtaPeriodicPi` (`EtaMotivic.lean`, SPEC §5.1.6): that `η` is the Hopf map (the map `η` on
   `StablePi` and the agreement of the two colimits are proved, `EtaPeriodicComparison.lean`).
 - [ ] Lean, "rationally 0" done properly (Konrad, 2026-12-19): for now a sheaf of groups is "rationally 0" when every section is locally of
-  finite order (decision 36 of `research/lean-track-plan.md`), and the cells of sheaves of pointed sets have no statement. Later a real
+  finite order (decision 36 of `research/lean-plan.md`), and the cells of sheaves of pointed sets have no statement. Later a real
   rationalization of sheaves of nilpotent groups and of pointed sets (mathlib has no localization of nilpotent groups), with the present
   reading as a lemma about it.
-- [ ] Lean, after milestone 3 (`research/archive/lean-milestone-3-work-packages.md`; 3.2–3.5 are built). Comparisons that are Props, neither proved nor assumed: `GW00EqGWSm`, `GW1Comparison`. 3.6 (negative degrees) is later.
-- [ ] Lean, the map rule `abh_p1_freudenthal_iso` has no statement since π_{a,b} has levels (SPEC §5.1): its range
-  reaches a = b, a sheaf of sets. The set level is a definition now; what is missing is the stabilization on it (a
-  map of sheaves of sets into the underlying sets of `StablePi`, and the same on the group level `a = b + 1`), or a
-  statement on the abelian part of the range only.
+- [ ] Lean, on hermitian K-theory: the comparisons `GW00EqGWSm` and `GW1Comparison` are Props, neither proved nor assumed; the comparison in negative degrees is later (`research/lean-k-theory-sheaves.md` §3).
 - [ ] Lean, motivic homotopy theory (`MotivicHomotopy.lean`, `MotivicHomotopySet.lean`, `MotivicPoint.lean`, SPEC
   §5.1): `π_{a,b}` is a definition at all three levels (`a ≥ b` sets, `a ≥ b + 1` groups, `a ≥ b + 2` abelian), and
   the set level is the underlying sheaf of sets of the group level.
@@ -167,25 +162,23 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   the base point of the set level (a sheaf of pointed sets);
   for the point (`MotivicPoint.lean`: the presheaves for `a ≥ b + 1` are trivial and the abelian sheaf is zero): the
   degrees `a = b` (that homotopic maps agree on `π₀`, and the end of the long exact sequence of the homotopy fibre),
-  and that its sheaves of groups and of sets are trivial as sheaves; then a first value that is not trivial (for
-  example `π_{0,0}` or `π_{1,1}` of `𝔾_m`).
+  and that its sheaves of groups and of sets are trivial as sheaves.
   What the definition rests on and is not formalized: the weak equivalences and the model structure (Nisnevich-local,
   then `𝔸¹`-local; that `R X` is a fibrant replacement and `[S^s ∧ V₊, X] = π_s(R X(V))`), the homotopy category
   (mathlib's localization; the ∞-category by TauCeti's localization of quasicategories; the stable one is defined,
   see the next item), that the homotopy fibre of
   `Z(𝔾_m × −) ⟶ Z` is the derived `𝔾_m`-loops (behind the kernel formula; the splitting of its long exact sequence is
-  proved, SPEC §5.1, the ninth part), that the maps over all of the site have the same injective objects as the
+  proved, `MotivicLoopsPi.lean`), that the maps over all of the site have the same injective objects as the
   small set of representatives, and that the sheaves on `SmFtSite` (finite type) and on all of `Sm/k` agree (cover
   density).
-- [ ] Lean, behind the realizations (`RealizationMaps.lean`, `StableRealization.lean`, `StableC2Realization.lean`, SPEC §5.1,
-  the thirty-first and thirty-second part): that they are the maps of a realization functor on the homotopy categories,
+- [ ] Lean, behind the realizations (`RealizationMaps.lean`, `StableRealization.lean`, `StableC2Realization.lean`, SPEC §5.1.9): that they are the maps of a realization functor on the homotopy categories,
   with the signs; their naturality; that the stable ones commute with the stabilizations (the complex one up to a sign).
 - [ ] Lean, behind the `ℓ`-completed spheres (`BousfieldKan.lean`): that the completion is a Kan complex, and the
   cosimplicial identities of the resolution (the definition does not use them).
   For the real `stab_motivic` (`MotivicStabilization.lean`): that the simplicial and the `𝔾_m`-suspension commute,
   so that the stabilization does not depend on the sphere `S^{2M,M}` it goes through; a map out of the group level
   `a = b + 1`.
-- [ ] Lean, behind the definition of the stable motivic homotopy sheaf `StablePi` (SPEC §5.1, the seventh part;
+- [ ] Lean, behind the definition of the stable motivic homotopy sheaf `StablePi` (SPEC §5.1.6;
   `MotivicStable.lean`, the colimit of `π_{s+2n, w+n}(S^{2n,n})` along the suspension maps). Not formalized: that
   the colimit does not depend on the start; for `SH(S)` (`MotivicSpectrum.lean`, the localization of the spectra at
   the `π_{*,*}`-isomorphisms): small hom-sets, its structure (triangulated, monoidal, `Σ^{s,w}`) and
@@ -195,10 +188,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   injective objects as those over the representatives (isomorphic squares give isomorphic generators), and the left
   Kan extension of a generating map along `𝔾_m × −` is the generating map over `𝔾_m × U`; together they say that the
   `J` closed under `𝔾_m × −` has the same injective objects as the generating maps.
-- [ ] Lean gaps (`research/archive/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 65 motivic items without a statement; the packages
-  M5–M9 in `research/lean-next-steps.md` §3 are open, and of M4 the items that wait for `cd k ≤ 2` and for the rational Adams eigenspaces of K-theory.
-- [ ] Lean, first proofs after v0.5.0 (`research/lean-next-steps.md`; E1–E5 and Freudenthal's theorem are done):
-  Blakers–Massey (§5), the smash powers of `𝔾ₘ` and the simplicial circle (§6, V4, V5).
+- [ ] Lean, the items without a statement and the open proofs, in an order and with the routes: `research/lean-plan.md` §3.
 
 ### Data
 
@@ -232,6 +222,10 @@ the atlas, not an item here.
   stems 31–80 have their note since 2026-12-08.
 - [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at 3 from stem 46 on (Toda 2003, Theorems 5.4 to 6.4), and at 2 in stem 33 from $S^{10}$ on, where the groups are not known;
   the stable stems from 61 on (the data of Isaksen, Wang and Xu reach stem 95), and 30 to 60 by our own computation; which combinations of $\kappa_1$, $\{q\}$ and $\eta_5$ the elements $\overline{\nu\bar\kappa}$ and $\bar{\bar\sigma}$ of Miyauchi and Mukai are (stem 32); the motivic stems.
+- [ ] Hornbostel's question on motivic nilpotence (Question 2.1; `/open/`): does the motivic Kahn–Priddy theorem of Balderrama (arXiv 2604.12679) bear on it? His way asks for an unstable one.
+- [ ] Voevodsky's Conjecture 9 (slices of the sphere): does a paper state it over bases beyond Levine's fields? Bachmann–Hopkins (arXiv 2611.02320v1, Theorems 7.2 and 7.3, p. 57) has the input of his proof over any scheme; Emming (arXiv 2608.04877) recovers it over ℂ, 2-complete and cellular. No paper that says it was found on 2026-12-22.
+- [ ] Check the suspected misprints on the local list (`research/literature/suspected-misprints.md`, not in git) on the page; enter what holds as errata.
+- [ ] Optional: compare the $d_2$ of the data set Zenodo 8021736 (`d2.csv`) with our own differentials; so far only the number of classes it leaves is used.
 - [ ] Bendersky–Davis 1992 (2-primary $v_1$-periodic homotopy of $\operatorname{SU}(n)$): only Theorem 1.1 was looked at, nothing entered. The atlas has no place for $v_1$-periodic groups; they could stand as an essay, or as a check of the 2-primary groups of $\operatorname{SU}(n)$.
 - [ ] Harris 1961, (1) to (3): the odd parts of $\pi_i(\operatorname{SO}(2m+1))$ where the atlas has only $\operatorname{Sp}(m)$ or the reverse. As a map rule this needs a base for the groups away from 2.
 - [ ] Over ℝ (SPEC §13.58). Open: the stable groups over ℝ in coweights 8 to 11 from stem 14 on (no $C_2$-equivariant values are known to us there). Tried 2026-12-26: in none of the stems 14 to 25 is the group forced by the degrees of the classes alone. It needs the Adams $d_2$ and $d_3$ of
@@ -277,9 +271,8 @@ Citing and data (LMFDB, Belmans):
   rename only with a note in the data's changelog, since readers of the JSON may rely on it.
 
 Lean and AI provers:
-- [ ] The stable J-homomorphism $\pi_i(\operatorname{SO})\to\pi^s_i$ in Lean (the two rules `j_so_injective`, `j_so_surjective`): the map out of
-  the colimit `SOStablePi i` needs `jHom (n+1)` after the inclusion `SO(n) → SO(n+1)` equal to `jHom n` followed by the suspension,
-  up to a sign that Konrad would have to choose (`research/lean-refactoring.md` §7.2); the statements are Adams' theorems.
+- [ ] The stable J-homomorphism: it is defined in Lean (`stableJHom`, `Theory/Groups/JStableHom.lean`), but the generator does not know it.
+  Connect it, and the rules `j_so_injective` and `j_so_surjective` get statements (their proofs are Adams' theorems).
 - [ ] `/lean/statements.json` with all statements.
 - [ ] Open problems with two stated alternatives (stems 70, 71, 82–87) as Lean statements.
 
@@ -288,7 +281,7 @@ Mathematics (to read before entering):
   second reading of the charts and of the order $8$ of the corrected $\rho\eta_4$.
 
 Needs Konrad:
-- [ ] The groups acting on spheres, what is left (SPEC §13.34; `research/new-atlases-plan.md` §3.6). In: $\operatorname{SO}(n)$ to degree 29 at 2 (Yang et al.; integrally to 25),
+- [ ] The groups acting on spheres, what is left (SPEC §13.34). In: $\operatorname{SO}(n)$ to degree 29 at 2 (Yang et al.; integrally to 25),
   SU(3), SU(4), Sp(2) to degree 27 integrally and to 36 at 2. Open: (1) $\pi_{29}(\operatorname{SO}(n))$ for $7\leq n\leq14$ is open in the source; $\pi_{28}(\operatorname{SO}(11))$ is one of two
   groups (entry `yang_2026_so_28_n11`). (2) The $3$-component of $\pi_{29}(\operatorname{SO}(n))$ for $7\leq n\leq12$: by Harris it comes from
   $\pi_{29}(\operatorname{Sp}(m))$, $m=3,4,5$; for $m=3,4$ it is a quotient of $\pi_{29}(\operatorname{Sp}(2);3)=\mathbb{Z}/9$, for $m=5$ of order $1$ or $3$, for $m=6$ it is $0$. Davis's formula for the $v_1$-periodic groups of $\operatorname{SU}(n)$ (Proc. London Math. Soc. 1991; no copy, so from memory) would give $\mathbb{Z}/9$, $\mathbb{Z}/9$ and $0$. (4) No table at hand
@@ -298,25 +291,23 @@ Needs Konrad:
   everything of $F_4$ above 23 at 2 and at primes $\geq5$ above 33, integral groups of $E_6$ above 22 (the 2-primary parts stop there), of $E_7$, $E_8$ above the first ones (they need the components at 5 and 7, where neither group is quasi $p$-regular: Mimura's Handbook chapter,
   p. 973, has only the splittings there), the table of Kachi–Mimura prints 0 for $\pi_{11}(E_6:3)$,
   $\pi_{15}(E_6:3)$, entered as $\mathbb{Z}_3$ (erratum `kachi_mimura_1999_e6_degrees_11_15`; no finite summand, by the atlas's own argument from $E_6\simeq_{(3)}F_4\times B_2(9,17)$); $\pi_{26}(E_7:3)$ is "9 or 3" in the paper.
-  Lean: all five groups are defined (`ExceptionalGroups.lean`), proved are only the groups of $G_2$ and $F_4$ in degrees 1 to 5, with the fibre sequence $\operatorname{SU}(3)\to G_2\to S^6$ and the action of $F_4$ on $\mathbb{OP}^2$ (that the stabilizer is $\operatorname{Spin}(9)$ is not proved); for $E_7$ and $E_8$ the identities behind the definitions (Yokota's Lemma 4.1.1, the Jacobi identity of $\mathfrak{e}_8^{\mathbb{C}}$) are checked only numerically (`lean/numerics/yokota_check.py`); open are these identities in Lean and the four maps
+  Lean: all five groups are defined (`ExceptionalGroups.lean`), proved are only the groups of $G_2$ and $F_4$ in degrees 1 to 5, with the fibre sequence $\operatorname{SU}(3)\to G_2\to S^6$ and the action of $F_4$ on $\mathbb{OP}^2$ (that the stabilizer is $\operatorname{Spin}(9)$ is not proved); for $E_7$ and $E_8$ the identities behind the definitions (Yokota's Lemma 4.1.1, the Jacobi identity of $\mathfrak{e}_8^{\mathbb{C}}$) are proved, some further facts only checked numerically (`research/lean-plan.md` §2, D9). Not all of these maps are stated or proved yet
   ($G_2\to S^6$, $\operatorname{SU}(3)\to G_2$, $G_2\to\operatorname{SO}(7)$, $\operatorname{Spin}(9)\to F_4$).
-- [ ] The motivic groups (G7), what stays open after the atlases of SPEC §13.54 and §13.56: the maps behind the first unstable sheaves of $\operatorname{Spin}_n$: $\GWsh^0_m\to\mathbf{I}^m$ or $\KMW_m/2$ for odd $n$ (Wendt suspects $0$), and into $\KMW_m\oplus\KMW_{m+1}$ for even $n$; in Lean, $F_4$ to $E_8$, the stable groups and the maps (`research/motivic-groups.md` §6);
+- [ ] The motivic groups (G7), what stays open after the atlases of SPEC §13.54 and §13.56: the maps behind the first unstable sheaves of $\operatorname{Spin}_n$: $\GWsh^0_m\to\mathbf{I}^m$ or $\KMW_m/2$ for odd $n$ (Wendt suspects $0$), and into $\KMW_m\oplus\KMW_{m+1}$ for even $n$; in Lean, $F_4$ to $E_8$, the stable groups and the maps (`research/motivic-groups.md` §4);
   the misprint in Proposition 3.15 of Asok–Fasel (1204.4538v3), once the journal version is compared. On the $C_2$ floor (§13.57): the stable $\operatorname{Sp}$ and $\operatorname{Spin}$ in positive weight, $\pi_{1+2\sigma}$ of the exceptional groups, both without a source; in Lean, $\operatorname{Spin}(n)$, the exceptional groups and the maps.
   J from $\operatorname{SO}(n)$ is from memory, not to be entered.
-- [ ] Pages for the steps of a computation (`research/ext-pages-plan.md`, with a proposed change of the specification): Ext classical, over
-  $\mathbb{C}$, $\mathbb{R}$, $C_2$ and over $BP_*BP$, then differentials and extensions. All decided 2026-12-21 (D5 in `research/interim-plan.md` §8, question 14: ℝ first, once its data is found outside charts).
-  Open: P6 (differentials and extensions to stem 22), then P7–P9. In Lean over $\mathbb{C}$:
+- [ ] Pages for the steps of a computation (`research/ext-and-spectra-plan.md` §5). In: Ext classical, over $\mathbb{C}$ and over $\mathbb{R}$.
+  Open: P6 (differentials and extensions over $\mathbb{C}$ to stem 22), what is left of P7 ($\mathbb{R}$), P8 ($BP_*BP$) and P9 ($C_2$). In Lean over $\mathbb{C}$:
   the weight grading of the statement (it is the ungraded module), and the products $h_i\cdot$ in Lean.
+- [ ] The spectra $ko$, $ku$, $tmf$, the $K(1)$-local sphere as one row per prime, $kgl$ and $kq$ (SPEC §13.40; `research/ext-and-spectra-plan.md` §7, W5 to W8): nothing is built. Elements over ℂ and in the stems 61 to 90: §6 there, W9 and W10.
 - [ ] Ext in Lean beyond t ≤ 30 (over ℂ, classical, modulo τ): the fast check (`MotivicBitCheck.lean`) stops at 30 because it encodes ξ₁ to ξ₄ only. Next: a fifth variable, rows by weight and
   only modulo τ, one proof per degree; from t = 34 on `pairCheck` must allow units with a higher power of τ. The plan and the measurements are in `research/verified-programs.md` §7.
 - [ ] Bounds for the stems 91 to 176 (`research/stem-bounds.md`; tmf is in): the next step towards groups, for instance lower bounds from the Hurewicz image of tmf (Behrens–Mahowald–Quigley 2020) in the stems 128 to 176.
 - [ ] The stems 94 to 127 one by one, from the data set of Lin, Wang and Xu (ranges: `/ext/large/#ranges`): what is open in stem 93 are three questions on multiplication by 2; in 94, 98, 101,
-  104, 105 and 123 one factor 2 of the order, each one differential (`research/stems-beyond-90.md`, "One open factor 2"). Settle them, and for the 3-primary part beyond stem 106 (upper bounds to stem 158: `research/odd-primes.md` §3, shown on `/ext/odd/3/`). The tables of `/ext/odd/` are from runs of at most 4 minutes; the runs of an hour and 32 GB per prime are to be done when the machine is free. Open there for Konrad (§4): the bounds as cells, Table A3.5 to stem 1000 as entries, two entries for `/dissent/`, publishing `oddnov`.
+  104, 105 and 123 one factor 2 of the order, each one differential (`research/stems-beyond-90.md`, "One open factor 2"). Settle them, and for the 3-primary part beyond stem 106 (upper bounds to stem 158: `research/odd-primes.md` §3, shown on `/ext/odd/3/`). The tables of `/ext/odd/` are from runs of up to 11 minutes (`data/ext/README.md`); the runs of an hour and 32 GB per prime are to be done when the machine is free. Open there for Konrad (§4): the bounds as cells, Table A3.5 to stem 1000 as entries, two entries for `/corrections/`, publishing `oddnov`.
 - [ ] From Ext to the stems by rules (`research/stems-procedure.md` §7, rows 3 to 5): the full Leibniz rule with all classical $d_2$ (needs a longer product table, a run to ask for), differentials from hidden extensions in $C\tau$,
   extensions as facts that rule E reads (`research/tau-extensions.md` §7), what the extensions beyond stem 90 say about the stems. The arguments there and rule F (§5) need a reader, and rule F a source over $\mathbb{C}$ for $2\theta_4=0$.
 - [ ] Later (Konrad, 2026-12-24): a general engine for several spectra, `research/several-spectra-plan.md`; first read arXiv 2412.10876. When to begin is in its §2.
-- [ ] Parked (Konrad, 2026-12-16: not now): a page on the K(1)-local sphere and the $v_1$-periodic part of each stem,
-  `research/k1-local-page.md`.
 - [ ] Lean: `fixed_points_split` ($s>2w$) by the section $F(t,u,v)=f(t,u)\wedge f(t,v)$, additive because $t$ is shared (sharing more coordinates gives
   the smaller weights; needed at one stage past Freudenthal's range only), and `fixed_points_onto_2w` by $f\wedge f$ in the same file. To build:
   $S^n\wedge S^n$ with the swap as $S^{2n,n}$, and the degree of the diagonal on fixed points.
@@ -328,8 +319,27 @@ Needs Konrad:
   `default_target` change, but it breaks existing `/motivic-unstable/#cell=` links and smoke tests that assume S^{3,2}.
   Konrad, 2026-12-21: not now.
 
+### Ideas, undecided (study of 2026-12-23)
+
+- [ ] A stem's page answers "why": links to the notes about the stem, and one line for each other theory (ℂ, ℝ, $C_2$). The generators are in.
+- [ ] A measured error rate: draw 100 shown values at random; a second reader sees only the cell and the locator; publish the sample and the rate on `/about/`.
+- [ ] A search box that understands `pi_23(S^9)` and "20-stem"; a message for a cell address that cannot be read.
+- [ ] `/data/cells.json`: a field for "recent preprint, proofs not checked" and one for "proved in Lean"; `factors` and `order` for finitely generated groups; one flat CSV.
+- [ ] `v1.0.0` as a promise: addresses and cell names stay, a changed value leaves a dated trace, the data files of each release can be downloaded. This would not need the DOI; Konrad decides what the number means.
+- [ ] A field `covers` on a citation (the ranges are in prose now), so that a cell shows the one locator that applies.
+- [ ] The filter by technique: one label per table, or drop the filter. On 2026-12-23, 996 of 7,653 values of the classical unstable atlas had a label and none of the 1,918 of the group atlases.
+- [ ] A page that compares the orders of the stems with OEIS A048648: 81 of 83 agree; it differs at 70 and 71, where it has the table that Burklund, Isaksen and Xu call incorrect (erratum `iwx_2023_stems_70_71`).
+- [ ] What falls if a source falls: for each work the cells that rest on it, through rules and maps too.
+- [ ] A page of the atlas's own mistakes, linked from `/corrections/`.
+- [ ] The étale atlas into the classical one: 300 of its 332 values were the classical ones carried over by completion (2026-12-23).
+- [ ] Marks "seen by $KO$" and "seen by $tmf$" on the stable stems (after W5 of `research/ext-and-spectra-plan.md`); K, KQ and KW of the atlas's bases as one table; $\Theta_n$ from the stems, the image of $J$ and the Kervaire invariant.
+- [ ] Delete the section on check times in `web/content/about.md` (lines 54 to 58: "about five minutes", "about 570 tests"): it is out of date, `research/fast-ci.md` has the measured times.
+
 ### Code
 
+- [ ] The instructions of the Claude draft (`service/drafting.py`) name six collections where `scripts/atlas/contrib.py` accepts nine, and promise the
+  complete dataset where an excerpt follows. After the change `site/deploy-app.sh`.
+- [ ] The old specification said that a `proved` entry may not be `conditional_on` a `conjecture`; no check does this. Build it or drop the wish.
 - [ ] Sphere stories (second step): a Lean statement for "S⁷ ≃ the unit octonions" (and S³ ≃ unit quaternions, S¹ ≃ unit
   complex numbers) as a `formalization_target`; more stories (S⁶: almost complex structure from the octonions, Borel–Serre, and the open question
   of a complex structure, no source in the library yet; S⁵ = SU(3)/SU(2); S⁹ and others only with a source worth
@@ -349,18 +359,18 @@ Needs Konrad:
   (minimal resolutions, Ext, computer-found differentials) and which on deduction alone, and which programs could
   produce certificates for them; then a page beside `/lean/`.
 
-- [ ] Lean, PaperLib reused without depending on it (efforts `paperlib_*`, `research/archive/lean-paperlib-comparison.md`):
+- [ ] Lean, PaperLib reused without depending on it (efforts `paperlib_*`):
   mirror its `adamsDenom` to kernel-check the values of `adamsM` (`Core.lean`) for $s=4,\dots,22$ (mathlib only,
   Apache-2.0 attribution).
   Each definition is read for fidelity before it is mirrored (PaperLib is
   machine-generated).
-- [ ] Lean upstream (Konrad, 2026-12-10, `DEVELOPMENT_PLAN.md`): offer `Equivariant.lean`, `RepSphereSmash.lean`,
+- [ ] Lean upstream (Konrad, 2026-12-10): offer `Equivariant.lean`, `RepSphereSmash.lean`,
   `EquivariantSmash.lean`, `EquivariantHomotopy.lean`, `EquivariantSuspension.lean` and `EquivariantStable.lean` to TauCeti, later to mathlib; first their conventions (file layout, naming, `module`, docs) and whether the based
   equivariant mapping space belongs in `Topology/Homotopy/Equivariant`.
-- [ ] Lean on TauCeti (SPEC §5.4, `research/archive/lean-tauceti-comparison.md` §3c): move the nightly tag when TauCeti's
+- [ ] Lean on TauCeti (SPEC §5.4): move the nightly tag when TauCeti's
   HomotopySpheres roadmap lands the stems 1–6 (9.1–9.4) or the seventh stem (9A.1), and prove the matching cells. If it lands Freudenthal (3A.4), compare with `Freudenthal.lean` and keep one proof.
-- [ ] `scripts/tauceti_survey.py` sees GitHub's pull requests only; let it read the commits between two tags too (`research/tauceti-plan.md` §7.4).
-- [ ] Lean, the formalized Stacks project (`research/archive/lean-stacks-comparison.md` §1): not a dependency; re-check when
+- [ ] `scripts/tauceti_survey.py` sees GitHub's pull requests only; let it read the commits between two tags too (`research/lean-plan.md` §6).
+- [ ] Lean, the formalized Stacks project: not a dependency; re-check when
   it publishes tags and an olean cache, or shares a mathlib commit with a TauCeti tag.
 - [ ] Lean: mathlib asks for the `module` keyword in importing files (warning only); adopt when stubs need `public` exports.
 
@@ -370,7 +380,9 @@ Needs Konrad:
 
 ## M14 — `v1.0.0`, with a DOI (after M13)
 
-- [ ] Konrad: the GitHub settings still missing on 2026-12-16 (`research/archive/going-public.md` §2.6): a ruleset on `main` (no force push, no
+Done when the repository is linked to Zenodo, the tag is out and the release is announced.
+
+- [ ] Konrad: the GitHub settings still missing on 2026-12-16: a ruleset on `main` (no force push, no
   deletion; no required checks), push protection for secrets, approval of fork workflows, SHA pinning for actions, the label `data`
   that the "Data" issue template sets, more topics. On already: secret scanning, Dependabot's security updates, private vulnerability reporting.
 - [ ] Konrad: the announcement (where, when).

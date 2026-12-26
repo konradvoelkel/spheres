@@ -17,8 +17,8 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The motivic spaces (`Theory/Motivic`) and the `C₂`-spaces (`Theory/Stable/C2/C2Fibrant.lean`) are
 simplicial presheaves on an essentially small category, made fibrant by the small object argument
-for a small set `J` of maps. What the two have in common is this file (decision 37 of the plan of
-the Lean track: one frame, two instances).
+for a small set `J` of maps. What the two have in common is this file (decision 37 of
+`research/lean-plan.md`: one frame, two instances).
 
 A frame (`SPshFrame C`) on a category `C` consists of
 

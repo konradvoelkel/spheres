@@ -1,109 +1,215 @@
 # The Lean side of the Atlas of Spheres
 
 A Lean 4 statement for every item of the atlas that can be stated, on definitions from mathlib and TauCeti or built on them here, and
-the proofs that exist. No statement rests on an axiom of our own. How many statements there are and how many are proved is in
-[`STATUS.md`](../STATUS.md); what each definition says, and what about it is *not* proved, is in [`SPEC.md`](../SPEC.md) §5.1; what comes
-next is in [`research/lean-next-steps.md`](../research/lean-next-steps.md).
+the proofs that exist. No statement rests on an axiom of our own. A statement without a proof ends in `sorry`; that is the normal state of most of
+them.
+
+| Where | What |
+|---|---|
+| [`STATUS.md`](../STATUS.md) | how many statements there are, how many are proved |
+| [`SPEC.md`](../SPEC.md) §5 | what each definition says, and what about it is *not* proved (§5.1); how a statement is read off the data (§5.7) |
+| [`STYLE.md`](STYLE.md) | how the files are written; read it before you write one |
+| [`research/lean-plan.md`](../research/lean-plan.md) | the direction, the decisions that hold, the open work, the traps |
+| the catalogue at the end of this file | every file written by hand, with one line on what it contains |
+
+## What is generated and what is not
+
+`scripts/sync_lean_stubs.py` writes the statements from `data/atlas.yaml`: one folder per atlas, and `Maps.lean` for the maps between the atlases.
+The folders are `ClassicalUnstable/`, `ClassicalStable/`, `Etale/`; `ClassicalSU/`, `ClassicalSO/`, `ClassicalSp/`, `Exceptional/`; `C2Unstable/`, `C2Stable/`,
+`C2SU/`, `C2Sp/`; `Unstable/` (motivic), `MotivicStable/`, `EtaPeriodic/`; `MotivicSL/`, `MotivicSp/`, `MotivicSpin/`, `MotivicExceptional/`. It also writes the
+list of their imports in `AtlasOfSpheres.lean`.
+
+In these files a statement stands between `ATLAS-STUB-BEGIN` and `ATLAS-STUB-END`. The docstring and the statement above the line `ATLAS-PROOF` belong to the generator: do not edit
+them. The proof below that line belongs to people and survives the next run. Everything else in `AtlasOfSpheres/` is written by hand.
+
+## Build
+
+Needed: [elan](https://github.com/leanprover/elan) (it installs the pinned Lean) and 11 to 14 GB for `lean/.lake`, in each checkout. In `lean/`:
 
 ```bash
 lake exe cache get && lake build
 ```
 
-mathlib comes from its cache, TauCeti is built from source (a few minutes). The pins are `lean-toolchain` and `lakefile.toml` (SPEC §5.4).
+mathlib comes from its cache. TauCeti is built from source the first time: 20 to 30 minutes on a fast machine, about an hour on GitHub. Later builds only
+rebuild what changed. The output of a full build can reach several GB, so do not keep it whole.
 
-How the files are written is in [`STYLE.md`](STYLE.md): read it before a package. `ArgumentExport.lean` (run by `scripts/argument_page.py`)
-follows the proof of a proved statement through our declarations and writes what the page of its argument is made from; `scripts/lean_debt.py`
-lists what the files on those ways still owe to the style. `AxiomAudit.lean` (run by `scripts/sync_lean_stubs.py --status-from-lean`) prints the
-axioms of every statement and companion as `#print axioms` would, in one walk with one cache (`AtlasOfSpheres/AxiomWalk.lean`,
-which `ArgumentExport.lean` uses for the axioms of its roots too): since Lean `v4.38.0-rc1` one `#print axioms` per
-statement took about 45 minutes, this takes under a minute.
+## Prove one statement
 
-## Generated files
+1. **Choose.** Search a generated file for `sorry`, for example `AtlasOfSpheres/ClassicalUnstable/Families.lean`, or take a target from the page `/lean/` of the site.
+   `research/lean-plan.md` §1 says what is out of reach and which areas wait for TauCeti.
+2. **Look for what exists**: the catalogue below, then TauCeti and mathlib (`grep` in `.lake/packages/`).
+3. **Prove it in `Theory/`**, in the folder of the subject, as general as the proof allows (`STYLE.md` §1). A new file gets a line in the catalogue
+   (`tests/test_lean_readme.py`). A module can import only modules (see "Modules" below).
+4. **Make it visible to the statement.** A generated file imports only the file of its atlas in `Interface/`, so import your file there.
+5. **Replace the `sorry`** below `ATLAS-PROOF` by a line or two that applies your theorem. The statement stays as it is: no new hypothesis, no changed definition.
+6. **Build** your file alone, then the generated one:
 
-`scripts/sync_lean_stubs.py` writes the statements from `data/atlas.yaml`, one folder per atlas: `Unstable/`, `MotivicStable/`,
-`EtaPeriodic/`, `ClassicalUnstable/`, `ClassicalStable/`, `C2Unstable/`, `C2Stable/`, `Etale/`, and `Maps.lean` for the maps. Do not edit a statement
-there. Below the line `ATLAS-PROOF` the file belongs to people: a proof written there survives the next run.
+   ```bash
+   lake build AtlasOfSpheres.ClassicalUnstable.Families
+   ```
 
-## Working in parallel
+7. **Record it**, from the top of the repository. This adds the key to `lean/proved.txt`:
 
-Several branches prove statements at the same time (the lanes), and one branch takes them in (the trunk, kept by the integrator). Five things
-follow from the proofs. Who writes which decides whether the branches merge without conflicts:
+   ```bash
+   uv run python scripts/lean_bookkeeping.py --lane
+   ```
 
-| What | Written by | How |
+8. **Check.** With the Lean build this includes the audit: a listed statement must be proved on the three standard axioms, and a proved one must be listed.
+
+   ```bash
+   LANE=1 LEAN=1 ./check.sh
+   ```
+
+9. **Read the page of its argument**, which is made from the docstrings (`STYLE.md` §8), and commit the Lean files with `lean/proved.txt`. What
+   happens to the counts and the graph is in "Working in parallel".
+
+If the statement itself is wrong or says too little, the generator (`scripts/atlas/lean.py`, `lean_terms.py`) or the data has to change; then
+
+```bash
+uv run python scripts/sync_lean_stubs.py --generate
+```
+
+A statement whose proof is not `sorry` is left alone unless you add `--force-statement`. One person at a time edits the generator. A new notion comes first as a Lean definition,
+then as a term of the generator, with the statement and the tests.
+
+**The programs.** `AxiomAudit.lean`, run by `scripts/sync_lean_stubs.py --status-from-lean`, prints the axioms of every statement and companion as `#print axioms` would, in one
+walk with one cache (`AtlasOfSpheres/AxiomWalk.lean`): under a minute, where one `#print axioms` per statement takes about 45 since Lean `v4.38.0-rc1`.
+`ArgumentExport.lean`, run by `scripts/argument_page.py`, follows a proof through our declarations and writes what the page of its argument is made from. `scripts/lean_debt.py` lists what
+the files on those paths still owe to the style; the areas in its `CLEAN` must owe nothing. `numerics/yokota_check.py` tests formulas of the exceptional groups numerically; no check runs
+it.
+
+## Raising the pin
+
+Three things are pinned together: TauCeti by a nightly tag `main-YYYY-MM-DD` in `lakefile.toml`; mathlib through TauCeti's manifest, never by itself; Lean in `lean-toolchain`, the version
+TauCeti uses. `lake-manifest.json` holds the exact commits (`SPEC.md` §5.4). Nothing forces a raise. Do it for something TauCeti has now, by hand, in a commit
+of its own, and plan a day. What broke in earlier raises is in `research/lean-plan.md` §5.
+
+These steps are put together from the configuration and the three raises of December 2026; they were **not run** in this form.
+
+1. Start on a new branch from a clean tree with a green build. Check the space: a second `.lake` needs 11 to 14 GB.
+
+   ```bash
+   df -h . && git switch -c raise-tauceti
+   ```
+
+2. Choose a tag from TauCeti's list and write it into `rev` in `lakefile.toml`.
+
+   ```bash
+   git ls-remote --tags https://github.com/TauCetiProject/TauCeti 'main-*' | tail
+   ```
+
+3. In `lean/`, update the manifest and compare the toolchains. If they differ, copy TauCeti's file over ours and repeat the update.
+
+   ```bash
+   lake update TauCeti
+   ```
+
+   ```bash
+   diff lean-toolchain .lake/packages/TauCeti/lean-toolchain
+   ```
+
+4. Fetch mathlib and build. TauCeti is compiled from source, then our files. TauCeti's own program for fetching its build is **not** used: it runs remote code that is not pinned.
+
+   ```bash
+   lake exe cache get
+   ```
+
+   ```bash
+   lake build 2>&1 | grep -E "^error|Build completed" | cut -c1-300 | head -100
+   ```
+
+5. Repair file by file with `lake build <module>`. "Incompatible header" is an `.olean` of the old toolchain; the same command repairs it. No generated statement may change. Look for
+   declarations that TauCeti has now and drop ours; note the search in `research/lean-upstream.md`.
+6. From the top of the repository, rewrite the licences (it reads the packages in `lean/.lake`), and check everything:
+
+   ```bash
+   uv run python scripts/third_party.py
+   ```
+
+   ```bash
+   LEAN=1 ./check.sh
+   ```
+
+7. The number of statements and of proofs must be as before. Commit `lakefile.toml`, `lean-toolchain`, `lake-manifest.json`, `THIRD_PARTY_NOTICES.md` and the repaired files; write the changelog
+   entry; add what broke to `research/lean-plan.md` §5.
+8. After the push, the Lean job of CI builds TauCeti once (57 minutes on 2026-12-21; its limit is 120) and keeps it. Its caches are keyed by the manifest and the toolchain, and
+   the inputs of `scripts/lean_key.py` change, so nothing there has to be edited.
+
+**Back.** Before the commit, in `lean/`:
+
+```bash
+git restore lakefile.toml lean-toolchain lake-manifest.json AtlasOfSpheres && lake exe cache get && lake build
+```
+
+The restore also throws away your repairs. The old TauCeti is then built again. After the commit: `git revert` it, then the last two commands. To
+avoid the second build, raise the pin in a checkout of its own and keep the old one until the new one is green.
+
+## Keeping the counts and the graph up to date
+
+### Working in parallel
+
+Branches that prove statements at the same time must merge without conflicts. So a branch beside others (the programs call it a *lane*, `LANE=1`) records only its own proofs; everything
+that counts them is written once, on the trunk, after the merge.
+
+| What | Written | How |
 |---|---|---|
-| `lean/proved.txt`: the keys of the proved statements, one per line, sorted | the lane that proves the statement | `scripts/lean_bookkeeping.py --lane`, or the line by hand. Git merges the file by union (`.gitattributes`) |
-| `web/content/lean-history.json`: the graph on `/news/` and `/progress/` | the integrator | `scripts/lean_bookkeeping.py` |
-| The counts of statements and proofs in prose (`README.md`, `STATUS.md`, `research/lean-next-steps.md`, `research/lean-track-plan.md`) | the integrator | the same command. A number stands between `<!--n:NAME-->` and `<!--/n-->`, a table between `<!-- numbers:NAME:begin -->` and `<!-- numbers:NAME:end -->`; do not edit them by hand |
-| `CHANGELOG.md` | the integrator | by hand |
-| `web/assets/og/`: the preview images, which show the marks "proved in Lean" | the integrator | `node web/og.mjs` after a site build (the check builds the site) |
+| `lean/proved.txt`: the keys of the proved statements, one per line, sorted | on the branch | `scripts/lean_bookkeeping.py --lane`, or the line by hand. Git merges the file by union (`.gitattributes`) |
+| `web/content/lean-history.json`: the graph on `/news/` and `/progress/` | on the trunk | `scripts/lean_bookkeeping.py` |
+| the counts of statements and proofs in the prose of `README.md` and `STATUS.md` | on the trunk | the same command |
+| `web/assets/og/`: the preview images, which show the marks "proved in Lean" | on the trunk | `node web/og.mjs` after a site build |
+| `CHANGELOG.md` | on the trunk | by hand |
 
-**A lane**, after a proof below `ATLAS-PROOF`:
+**On the branch:** steps 7 and 8 above. With `LANE=1` the check does not compare the graph, the counts in prose and the preview images; everything else it does. CI checks a pull request
+this way. A branch that proves nothing new needs neither command.
+
+**On the trunk**, after a merge:
 
 ```bash
-uv run python scripts/lean_bookkeeping.py --lane
+uv run python scripts/lean_bookkeeping.py --what "the label of the new point"
+```
+
+It sorts `lean/proved.txt`, brings the last point of the graph up to the number of proofs (a new one for today, or today's changed) and rewrites the counts. A label has
+at most 24 characters; a second one on the same day is added if both fit; without `--what` a new point has none. Then draw the preview images; the first command is needed only if
+there is no built site:
+
+```bash
+PRECOMPRESS=0 site/build.sh
 ```
 
 ```bash
-LANE=1 LEAN=1 ./check.sh
+node web/og.mjs
 ```
 
-The first command adds the key to `lean/proved.txt`. With `LANE=1` the check does not compare the graph, the numbers in prose and the preview images
-with the Lean files; everything else is checked: the list against the Lean files (`tests/test_lean_bookkeeping.py`), and after the build against the audit
-(a listed statement must be proved on the three standard axioms, and a proved one must be listed). The lane commits its Lean files and
-`lean/proved.txt`, and nothing of the other four rows; what the changelog should say goes into its hand-over note. A lane that proves nothing new
-needs neither command, and its check passes with or without `LANE=1`.
+Commit it all with the changelog entry and run `LEAN=1 ./check.sh`. Without `LANE=1` the check fails until this is done (`tests/test_lean_bookkeeping.py`,
+`tests/test_lean_history.py`, `tests/test_status_numbers.py`); the pre-push hook and CI on `main` run it so.
 
-**The integrator**, after merging a lane into the trunk:
+- **A number in prose** stands between `<!--n:NAME-->` and `<!--/n-->`, a table between `<!-- numbers:NAME:begin -->` and `<!-- numbers:NAME:end -->`. Do not edit them by hand. `uv run python
+  scripts/status_numbers.py --names` lists the names; without an option the program writes the values. The files are listed in its `PROSE`.
+- **The block of `STATUS.md`** between `<!-- status-numbers:begin -->` and `<!-- status-numbers:end -->` belongs to whoever changes the data or the generator; every check compares it.
+  `uv run python scripts/status_numbers.py --lane` writes the block alone.
+- **The marks on the site**, its counts of proofs and the preview images come from `lean/proved.txt`, never from the untracked `build/lean-audit.json`. The audit only checks the list: the
+  Lean build fails when they disagree, and the site build says so when it is given a stale audit.
 
-```bash
-uv run python scripts/lean_bookkeeping.py --what "the label of the new point of the graph"
-```
-
-```bash
-LEAN=1 ./check.sh
-```
-
-The first command sorts `lean/proved.txt` (a merge by union can leave two new lines out of order), brings the last line of the graph up to the
-number of proofs (a new line for today, or today's line changed, the label added after the one it has if both fit in 24 characters; a
-label is a few words, at most 24 characters; without `--what` a new point has no label) and writes the numbers in prose anew. Then `node web/og.mjs` redraws the preview images (it reads the site the check built; run
-`PRECOMPRESS=0 site/build.sh` first if there is none), and they are committed with the rest.
-The changelog entry is written by hand. The check without `LANE=1` fails as long as the command has not run: `tests/test_lean_bookkeeping.py`,
-`tests/test_lean_history.py` and `tests/test_status_numbers.py` compare all of it with the Lean files. The pre-push hook runs this full check, and
-so does CI on a push to `main`; a pull request is checked as a lane.
-
-The marks "proved in Lean" on the site, its counts of proofs and the preview images come from `lean/proved.txt`, never from the untracked
-`build/lean-audit.json` (2026-12-19: a build without that file, or with a stale one, drew another site, and the image check failed). The audit
-only checks the list: the Lean build fails when they disagree, and the site build says so when a stale audit is handed to it.
-
-To use a number in prose: `uv run python scripts/status_numbers.py --names` lists the names with their values; write
-`<!--n:lean.proved-->0<!--/n-->` and run `uv run python scripts/status_numbers.py`. The block of `STATUS.md` between
-`<!-- status-numbers:begin -->` and `<!-- status-numbers:end -->` (the data in numbers) is not the integrator's alone: whoever changes the data
-or the generator regenerates it, and every check compares it (`uv run python scripts/status_numbers.py --lane` writes the block and leaves the
-prose alone).
-
-The generator (`scripts/sync_lean_stubs.py`, `scripts/atlas/`) has one editor as well. A lane that needs a new term in a statement writes the Lean
-definition and says in its hand-over note how the term should read; the editor of the generator writes the term, the statement and the tests.
-
-## Files written by hand
+## The files written by hand
 
 In `AtlasOfSpheres/`. The titles are those of the files. `tests/test_lean_readme.py` fails when a file is missing here or stands under the wrong folder.
 
-**Modules (since 2026-12-20, the spike S0 of `research/lean-superstructure.md`; the rest follows from the bottom up, decision 2 of
-2026-12-21).** Besides `ForMathlib/` and `ForTauCeti/`, 54 files are Lean `module`s with TauCeti's header (`module`, `public import`,
-`@[expose] public section`): all of `Theory/Equivariant/`, `TauCeti.lean`, `Classical/{SphereReflection, ProjectivePlane, Freudenthal,
-LoopCup, FirstStem}`, `Foundations/{FlipFirst, CubeCompression, CubeExtension, CubeLifting, FibreHomology, SimplyConnectedCW,
-ConnectedMapHomology}`, `Simplicial/{MappingPath, SingularPath}`. A changed proof in a module does not rebuild the modules that import it.
-Two rules follow: **a module cannot import a file that is not a module**, so a new import in one of these files must be a module too; and a
-proof in a module sees a definition of TauCeti or mathlib only if it is exposed, so such proofs use the definition's lemmas, not `rfl`
-through it (where TauCeti states a universal property but does not expose the construction, build the cocone and its `IsColimit` from
-the stated property, as `TauCeti.lean` does for the stable stem). No file uses `import all`. The other files, the generated ones among
-them, are not modules yet.
+**Modules.** Part of the library consists of Lean `module`s with TauCeti's header (`module`, `public import`, `@[expose] public section`): all of `ForMathlib/` and `ForTauCeti/`;
+`TauCeti.lean`; of `Theory/`: `Equivariant/` except `EquivariantGroups` and `EquivariantGroupsValues`; `Classical/{SphereReflection, ProjectivePlane, Freudenthal, LoopCup, FirstStem,
+AdamsFiltration}`; `Foundations/{FlipFirst, CubeCompression, CubeExtension, CubeLifting, FibreHomology, SimplyConnectedCW, ConnectedMapHomology}`; `Simplicial/{MappingPath, SingularPath}`. That
+is 55 files besides the 55 in `ForMathlib/` and `ForTauCeti/` (2026-12-26; `grep -rlx module AtlasOfSpheres`). The other files, the generated ones among them, are to follow from
+the bottom up. A changed proof in a module does not rebuild the modules that import it. Two rules follow:
+
+- **a module cannot import a file that is not a module**, so a new import in one of these files must be a module too;
+- a proof in a module sees through a definition of TauCeti or mathlib only if it is marked `@[expose]`. Use the definition's lemmas, not `rfl` through it. Where
+  TauCeti states a universal property but does not expose the construction, build the cocone and its `IsColimit` from the stated property, as `TauCeti.lean` does for the
+  stable stem. No file uses `import all`.
 
 ### At the top and in `Interface/`: the notions of the statements
 
 What the generated statements are written with. `Interface/` has one file per atlas, and a generated file imports only its own, so that work on one
 atlas does not rebuild the statements of the others: `Values.lean` (the groups and functions that values denote), `Classical.lean` (with the étale
-atlas), `Groups.lean`, `Equivariant.lean`, `Motivic.lean`, `Maps.lean`. `Core.lean` imports them all; start there.
+atlas), `Groups.lean`, `Equivariant.lean`, `EquivariantGroups.lean`, `Motivic.lean`, `MotivicGroups.lean`, `Maps.lean`. `Core.lean` imports them all but `EquivariantGroups.lean` and `MotivicGroups.lean`; start there.
 
 | File | What it is |
 |---|---|
@@ -113,11 +219,11 @@ atlas), `Groups.lean`, `Equivariant.lean`, `Motivic.lean`, `Maps.lean`. `Core.le
 | `FieldHypotheses.lean` | Hypotheses on the base field |
 | `AxiomWalk.lean` | A tool, not mathematics: the walk of `#print axioms` with one cache for many declarations, used by `AxiomAudit.lean` and `ArgumentExport.lean` |
 
-The theories are in `Theory/`, one folder per area. A folder has one owner when several sessions work at once (`research/lean-track-plan.md`).
+The theories are in `Theory/`, one folder per area.
 
 ### `Theory/Foundations/`: Cubes and fibrations
 
-Maps of cubes relative to their boundary (extension, lifting, compression, subdivision), squares that are cartesian up to a degree, lifting in fibres. Used by the classical and the equivariant files. `CartesianUpTo.lean`, `CartesianFibres.lean`, `SerreFiveLemma.lean` and `CubeSubdivision.lean` are not used by Freudenthal's theorem; they are meant for the theorem of Blakers and Massey (`research/lean-next-steps.md` §5).
+Maps of cubes relative to their boundary (extension, lifting, compression, subdivision), squares that are cartesian up to a degree, lifting in fibres. Used by the classical and the equivariant files. `CartesianUpTo.lean`, `CartesianFibres.lean`, `SerreFiveLemma.lean` and `CubeSubdivision.lean` are not used by Freudenthal's theorem; they are meant for the theorem of Blakers and Massey (`research/lean-plan.md` §3.4).
 
 | File | What it is |
 |---|---|
@@ -129,8 +235,8 @@ Maps of cubes relative to their boundary (extension, lifting, compression, subdi
 | `FibreHomology.lean` | The first homology group of the fibres of a Serre fibration over a simply connected base; the comparison of the skeletal filtrations of total space and base relative to any skeleton |
 | `FibreLifting.lean` | A map `Sᵐ⁺³ → Y` which is zero on homology lifts along an `(m+2)`-connected map `X → Y`, for `Y` simply connected |
 | `CartesianUpTo.lean` | Squares that are cartesian up to a degree, and gluing them over an open cover |
-| `CartesianFibres.lean` | A square that is cartesian up to degree `m + 1` over contractible homotopy fibres of `f` makes `f'` `m`-connected (the gluing step of Rezk's proofs, in the form F5/F8 need); fillers of cube boundaries in contractible spaces |
-| `SerreFiveLemma.lean` | A finite five lemma: a map of Serre fibrations over a weak equivalence of bases whose maps of fibres are `m`-connected is `m`-connected; since the pin `main-2026-12-17` a case of TauCeti's `isNConnected_of_commSq`, kept under its name; first half of the converse of F2 |
+| `CartesianFibres.lean` | A square that is cartesian up to degree `m + 1` over contractible homotopy fibres of `f` makes `f'` `m`-connected (the gluing step of Rezk's proofs, in the form that Freudenthal's theorem and Blakers–Massey need); fillers of cube boundaries in contractible spaces |
+| `SerreFiveLemma.lean` | A finite five lemma: a map of Serre fibrations over a weak equivalence of bases whose maps of fibres are `m`-connected is `m`-connected; since the pin `main-2026-12-17` a case of TauCeti's `isNConnected_of_commSq`, kept under its name |
 | `CubeSubdivision.lean` | Subdividing a cube into small cubes, filled one after the other |
 | `SerreGysin.lean` | The Serre spectral sequence over a CW complex converges strongly in every degree; read in the coordinates of the Gysin sequence, it gives for a Serre fibration whose `E²` lives in the rows `0` and `d` the exact sequence `E²_{m+1,0} → E²_{m-d,d} → H_m(E) → E²_{m,0} → E²_{m-d-1,d}` (identified with homology in `SerreGysinHomology.lean`) |
 | `SerreGysinHomology.lean` | The same sequence in homology: for a Serre fibration over a CW complex with `H_n(K; H_q(F)) = 0` for `q ∉ {0, d}`, the exact sequence `H_{m+1}(K; H_0 F) → H_{m-d}(K; H_d F) → H_m(E) → H_m(K; H_0 F) → H_{m-d-1}(K; H_d F)` for `m ≥ d + 1` (local coefficients; trivialising them is C3.3) |
@@ -282,7 +388,7 @@ From motivic spaces to spaces and to `C₂`-spaces: complex points, singular com
 
 ### `Theory/Simplicial/`: Pointed simplicial sets, loops and mapping objects
 
-Simplicial sets and pointed simplicial sets with nothing motivic, equivariant or stable in them (S1 of `research/lean-superstructure.md`, 2026-12-20):
+Simplicial sets and pointed simplicial sets with nothing motivic, equivariant or stable in them:
 the pointed circle, paths and loops, mapping objects in a category over simplicial sets, the singular simplicial set of a path space, and the
 Bousfield–Kan completion. Every other folder may import this one; it imports none of them.
 
@@ -303,7 +409,7 @@ Bousfield–Kan completion. Every other folder may import this one; it imports n
 
 ### `Theory/Presheaf/`: The frame of fibrant simplicial presheaves
 
-What the motivic spaces and the $C_2$-spaces have in common (decision 37 of `research/lean-track-plan.md`): simplicial presheaves on a category
+What the motivic spaces and the $C_2$-spaces have in common (decision 37 of `research/lean-plan.md`): simplicial presheaves on a category
 with small representatives, made fibrant by the small object argument for a small set of maps closed under a shift. `motivicFrame` and
 `C2SPsh.frame` are its two instances.
 
@@ -331,7 +437,7 @@ motivic spectrum by its universal property, `η`, the effective covers.
 | `MotivicSpectrumHomotopy.lean` | Deprecated names of the cylinder layer of `SH(S)` (`MotSpectrumOn.Homotopy`, `Homotopy.toSH_map_eq`, `cylinderOf`, …); homotopic maps of motivic spectra are equal in `SH(S)` by `SequentialSpectrum.StableFrame.Homotopy.toStable_map_eq` for `MotSpectrumOn.stableFrame` |
 | `MotivicCompletion.lean` | **The completed motivic sphere, by its universal property**: the general completion of a stable frame (`ForMathlib/CategoryTheory/SequentialSpectrumCompletion.lean`) for `MotSpectrumOn.stableFrame`, and the motivic properties of objects of `SH(S)`: `η` acts invertibly (`SH.IsEtaPeriodic`), or `ℓ` or `η` does (`SH.isCompleteAtPrimeEta_iff`: complete for both). `SphereCompletionAt k P`, with the cases `SphereCompletion k ℓ`, `SphereCompletionAtEta k`, `SphereCompletionAtPrimeEta k ℓ`, and the homotopy sheaf `CompletedStablePi k C s w`. No construction: that a completion exists is not proved |
 | `StableEta.lean` | **`η` on the homotopy sheaves of a motivic spectrum**, `π_{s,w}(E) ⟶ π_{s+1,w+1}(E)`: on the terms of the colimit the suspension followed by the unstable `η` of `EtaMotivic.lean` (`MotSpectrumOn.stablePiEta`, `ι_stablePiEtaApp`), natural in the spectrum, and on `SH(S)` (`SH.stablePiEta`); `SH.IsEtaPeriodic`: `η` acts invertibly. That `η` is the multiplication by the Hopf map is not formalized |
-| `EtaPeriodicComparison.lean` | **The two `η`-periodic homotopy sheaves of the sphere agree**: `SH.etaColimPi E s w`, the colimit `colim_j π_{s+j,w+j}(E)` along `η` for an object of `SH(S)`, and `etaPeriodicPiToEtaColimPi`, the map from lane M's `etaPeriodicPi` (the diagonal of unstable sheaves) to it, is an isomorphism (`isIso_etaPeriodicPiToEtaColimPi`), by cofinality of the diagonal in the double sequence of suspensions and unstable `η`s (`MotSpectrumOn.etaDouble`, for every spectrum; `colimitDiagUncurryIso`, for every filtered category) |
+| `EtaPeriodicComparison.lean` | **The two `η`-periodic homotopy sheaves of the sphere agree**: `SH.etaColimPi E s w`, the colimit `colim_j π_{s+j,w+j}(E)` along `η` for an object of `SH(S)`, and `etaPeriodicPiToEtaColimPi`, the map from `etaPeriodicPi` (the diagonal of unstable sheaves) to it, is an isomorphism (`isIso_etaPeriodicPiToEtaColimPi`), by cofinality of the diagonal in the double sequence of suspensions and unstable `η`s (`MotSpectrumOn.etaDouble`, for every spectrum; `colimitDiagUncurryIso`, for every filtered category) |
 | `SpectrumColimits.lean` | Colimits of motivic spectra and free spectra |
 
 ### `Theory/Stable/C2/`: $C_2$-spaces and $C_2$-spectra
@@ -351,6 +457,8 @@ $C_2$-spaces as presheaves on the orbit category, $C_2$-spectra and `SH(C₂)`, 
 | `C2Homotopy.lean` | `π^{C₂}_{n+1,0}(X)`: the homotopy groups of the fixed points of the fibrant replacement of a `C₂`-space, a functor to groups (`C2Space.piFixed`); the other bidegrees need the `σ`-loops, not yet here |
 
 ### `Theory/Motivic/`: Motivic spaces and homotopy sheaves
+
+V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 
 | File | What it is |
 |---|---|
@@ -423,7 +531,7 @@ $C_2$-spaces as presheaves on the orbit category, $C_2$-spectra and `SH(C₂)`, 
 
 ### `Theory/Morel/`: Morel's unramified sheaves on all morphisms
 
-`Morel/` imports `MilnorWitt/`, never the other way (S1 of `research/lean-superstructure.md`): the five files on the Milnor–Witt side that
+`Morel/` imports `MilnorWitt/`, never the other way: the five files on the Milnor–Witt side that
 use Morel's axioms (`SmKTheory`, `MilnorWittExactSequence`, `MilnorWittFiltration`, `MilnorExactSequenceHA`, `MilnorWittB4`) are here.
 
 | File | What it is |
@@ -495,7 +603,7 @@ use Morel's axioms (`SmKTheory`, `MilnorWittExactSequence`, `MilnorWittFiltratio
 
 ### `Theory/Steenrod/`: Ext over the Steenrod algebra
 
-No statement of the atlas uses these files: a pilot (`research/new-atlases-plan.md` §4) for proving a computed table. The result is
+No statement of the atlas uses these files: a pilot for proving a computed table. The result is
 `finrank_extA_cmot` in `MotivicBitExtMore.lean`.
 
 | File | What it is |

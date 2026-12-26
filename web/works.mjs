@@ -5,6 +5,7 @@ import { citedIds } from "./lib/essay-cite.mjs";
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { logOfChecks } from "./lib/log-of-checks.mjs";
 import { usesText, worksUsed } from "./lib/works.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -12,7 +13,7 @@ const at = process.argv.indexOf("--bundle");
 const bundle = JSON.parse(readFileSync(at > 0 ? process.argv[at + 1] : join(ROOT, "build/atlas-bundle.json"), "utf8"));
 const dir = join(ROOT, "web/content/essays");
 const essays = Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith(".md")).map((f) => [f.replace(/\.md$/, ""), readFileSync(join(dir, f), "utf8")]));
-const rows = worksUsed({ bundle, essays, log: readFileSync(join(ROOT, "docs/VERIFICATION.md"), "utf8") });
+const rows = worksUsed({ bundle, essays, log: logOfChecks(ROOT) });
 
 if (process.argv.includes("--summary")) {
   const count = (key) => {

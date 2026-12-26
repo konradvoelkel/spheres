@@ -921,7 +921,7 @@ test("sphere selector: next to the heading, names every sphere, keeps the view",
 });
 
 // "Comes early": it starts on the first screen, 812 px high on the phone and 800 px on the desktop. The limit was 700 px until 2026-12-23; the fonts of
-// GitHub's runner are wider, and there 706 to 744 px failed seven times with nothing wrong (research/fast-ci.md §3).
+// GitHub's runner are wider, and there 706 to 744 px failed seven times with nothing wrong (research/fast-ci.md §2).
 const FIRST_SCREEN = 780;
 
 test("phone width: the console folds, the grid comes early, the drawer head stays", async ({ browser }) => {
@@ -2099,7 +2099,7 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
       ? `all ${checks.length} citation checks were made by Claude`
       : `${claudes} of the ${checks.length} citation checks were made by Claude`,
   );
-  // /data/ (research/archive/data-api.md): the cells of the same build, one file for all atlases and one per atlas
+  // /data/ (SPEC §13.26): the cells of the same build, one file for all atlases and one per atlas
   await expect(page.locator('nav[aria-label="Pages: About"] a[href="/data/"]')).toHaveText("Data");
   const cells = await (await request.get("/data/cells.json")).json();
   expect(cells.commit).toBe(data.commit);
@@ -2140,7 +2140,7 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   expect(w.errors).toEqual([]);
 });
 
-// ---------- the pull-request path and the Lean sources (research/archive/going-public.md) ----------
+// ---------- the pull-request path and the Lean sources (docs/DECISIONS.md) ----------
 // The repository is public since 2026-12-08: site/site.env sets PUBLIC_REPO, so /contribute/ and About offer pull
 // requests and every Lean statement links its source. A second tree built with PUBLIC_REPO empty links nothing.
 const REPO_URL = "https://github.com/konradvoelkel/spheres";

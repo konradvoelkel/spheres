@@ -1,6 +1,6 @@
 # Reading memo: sources for the spectra atlases (W5–W8)
 
-Written 2026-12-21 for `research/elements-spectra-ext-plan.md` §4 and §7 (W5–W8). This is a memo, not data: nothing here has
+Written 2026-12-21 for `research/ext-and-spectra-plan.md` §7 (W5–W8). This is a memo, not data: nothing here has
 entered `data/atlas.yaml`. Library files are named as in Konrad's library (paths in `CLAUDE.local.md`).
 
 **How to read this memo.** Every statement carries one of these marks:

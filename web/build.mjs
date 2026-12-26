@@ -2,7 +2,7 @@
 //   node web/build.mjs [--bundle build/atlas-bundle.json] [--out dist] [--env site/site.env]
 // Fails on: KaTeX errors (strict), unfilled placeholders, escaped tags, broken internal links,
 // unexpected scripts, missing env keys; for search: invalid JSON-LD, duplicate titles, descriptions outside
-// 50–170 characters, canonicals to non-canonical pages, a sitemap that is not exactly the indexable pages.
+// 50–160 characters, canonicals to non-canonical pages, a sitemap that is not exactly the indexable pages.
 //
 // The code is in web/site/: each module reads the bundle and the modules above it in this list, never one below.
 //   config, bundle                    the arguments and site.env; the data and its indexes

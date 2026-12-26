@@ -21,6 +21,7 @@ To look up a group, use the website. This repository holds the data, the program
 | read or use the Lean proofs | [the list on the site](https://spheres.konradvoelkel.com/lean/), and [`lean/README.md`](lean/README.md) for the files |
 | report a mistake or send a source | [the form on the site](https://spheres.konradvoelkel.com/contribute/), no account needed, or an [issue](https://github.com/konradvoelkel/spheres/issues) |
 | change the data or the code | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| keep the site running, or take it over | [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md) |
 | cite the atlas | [How to cite](#how-to-cite), below |
 
 ## How it is built
@@ -63,7 +64,7 @@ For readers:
 | File | What it holds |
 |---|---|
 | [`STATUS.md`](STATUS.md) | What exists, what is checked, what is not; numbers generated from the data. |
-| [`docs/VERIFICATION.md`](docs/VERIFICATION.md) | How an item becomes `citation_checked`, and the log of what was read. |
+| [`docs/VERIFICATION.md`](docs/VERIFICATION.md) | How an item becomes `citation_checked`, and the log of what was read; the older days are in [`docs/verification/`](docs/verification/). |
 | [`CHANGELOG.md`](CHANGELOG.md) | Dated, important changes. |
 | [`CITATION.cff`](CITATION.cff) | How to cite the atlas. |
 | [`LICENSE`](LICENSE), [`LICENSE-DATA.md`](LICENSE-DATA.md), [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) | The licences of the code, of the data, texts and pictures, and of the dependencies. |
@@ -74,15 +75,18 @@ For contributors:
 |---|---|
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute data or code as a pull request, and the rules for data. |
 | [`lean/README.md`](lean/README.md) | The Lean side: what is generated, what is written by hand, file by file. |
+| [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md) | Release, deploy, go back, raise the pinned versions, recover; the kinds of accounts and keys. |
+| [`data/ext/README.md`](data/ext/README.md) | How each table of Ext and of the stems was made. |
 | [`SECURITY.md`](SECURITY.md) | What the site exposes; how to report a problem. |
 
-The project's working papers, long and written for those who work on it:
+The project's working papers:
 
 | File | What it holds |
 |---|---|
-| [`SPEC.md`](SPEC.md) | The specification: conventions, data model, the family of atlases, write path, Lean. |
-| [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), [`TODO.md`](TODO.md) | Decisions and milestones as they stand; open tasks. |
-| [`research/`](research/) | Open plans and proposals; each says at its top what is decided. `research/archive/` has those that are done or decided. |
+| [`SPEC.md`](SPEC.md) | The rules as they hold: conventions, data model, the family of atlases, write path, Lean. |
+| [`docs/DECISIONS.md`](docs/DECISIONS.md) | Who decided what, when and why. |
+| [`TODO.md`](TODO.md) | Open tasks. |
+| [`research/`](research/README.md) | The proofs behind the values computed here, and open plans; its README lists them. |
 | [`research/literature/README.md`](research/literature/README.md) | Runbook of the literature campaign (`scripts/lit.py`). |
 
 ## Contributing

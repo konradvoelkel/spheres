@@ -5,6 +5,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- **The documents put in order, so that people can maintain the atlas without an assistant.** New: `docs/MAINTENANCE.md` (release, deploy, go back, raise the pins, recover), `data/ext/README.md` (how each computed table was made),
+  `docs/DECISIONS.md` (in place of `DEVELOPMENT_PLAN.md`), `research/README.md` (a line for each note). `SPEC.md` says only what holds now, with its section numbers unchanged. The log of checks has a file for each day in
+  `docs/verification/`. Finished notes are deleted; git has them, for example `git show 506d09df:research/lean-track-plan.md`; nine plans for Lean are now one, `research/lean-plan.md`.
 - **Eighteen essays, and the [notes page](https://spheres.konradvoelkel.com/notes/) rearranged**: on weights, $\tau$, how to read an Ext chart, the maps between the atlases, $\eta$, Toda brackets, the odd primes, the exceptional groups and more.
   The history comes first, then three suggested ways in and the essays in four groups. What was read for them: `docs/VERIFICATION.md`.
 - **Five new entries on the [Corrections page](https://spheres.konradvoelkel.com/corrections/)**: misprints in Ravenel 1984 and 2003, Isaksen's *Stable stems* and Lin–Wang–Xu 2024, and the group $\pi_{23}(E_8)$ in Mimura–Toda 1991. No value of the atlas changes.
@@ -478,7 +481,7 @@ No new proof: 157 as before, 3,455 statements. No statement changed.
   48 declarations are longer than about 55 lines (60 before).
 - **Hygiene.** Most `set_option backward.isDefEq.respectTransparency.types false` had one cause, sites built from `@Smooth` and `@Flat`
   with unfolded types; with the folded `smoothMorphisms` and `flatMorphisms` 5 are left of 27.
-- **The superstructure** ([`research/lean-superstructure.md`](research/lean-superstructure.md), plans only): folders by subject, the
+- **The superstructure** (`research/lean-superstructure.md`, plans only): folders by subject, the
   bottleneck of the interface files, one general form for each construction that exists several times (stabilizations, the stable frame of
   $SH(S)$ and $SH(C_2)$, cylinders, block embeddings, fibre sequences), and stability (Freudenthal for $n$-connected Kan complexes) as the
   one foundation that the completions, K2's realization rules and G2 wait on.

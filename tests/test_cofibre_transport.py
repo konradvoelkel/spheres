@@ -1,7 +1,7 @@
 """The pieces of `scripts/cofibre_transport.py` that can be checked without the large tables.
 
 The blind test against Isaksen, Wang and Xu is not run here: it needs `data/ext/motivic-c-large.csv.gz` and the
-tables of `algnov`, which are local. `private/cofibre-transport-2026-12-22/REPORT.md` records its result.
+tables of `algnov`, which are not in the repository. `research/stems-beyond-90.md` §5 has its result.
 """
 
 from collections.abc import Sequence

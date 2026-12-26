@@ -69,7 +69,7 @@ where `R X` is motivically fibrant (`SPsh.IsMotivicFibrant`, the right lifting p
 and `X ⟶ R X` is a retract of a transfinite composition of pushouts of coproducts of maps in `J`.
 
 Everything from `J` on is the general frame of fibrant simplicial presheaves
-(`Theory/Presheaf/SPshFrame.lean`, decision 37 of the plan of the Lean track), with the motivic data
+(`Theory/Presheaf/SPshFrame.lean`, decision 37 of `research/lean-plan.md`), with the motivic data
 (`motivicFrame`): the representatives, the generating maps over them and the shift along
 `𝔾ₘ × -`; the names here are kept and are the frame's.
 
@@ -370,7 +370,7 @@ end SPsh
 /-! ## The motivic frame
 
 The general frame of fibrant simplicial presheaves (`Theory/Presheaf/SPshFrame.lean`, decision 37
-of the plan of the Lean track) with the motivic data: the representatives `SmFtSite.Sk S`, the
+of `research/lean-plan.md`) with the motivic data: the representatives `SmFtSite.Sk S`, the
 generating maps `SPsh.gen` over them, and the shift `Y ↦ Y(𝔾ₘ × -)`. `J`, the small object
 argument, the fibrant replacement and the fibrant presheaves below are the frame's. -/
 

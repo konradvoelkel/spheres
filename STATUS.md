@@ -47,7 +47,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 
 | Part | What it is | Checked by |
 |---|---|---|
-| `SPEC.md` v0.3 | the specification: conventions (§1), data model (§2), the family of atlases (§13), write path (§14), contracts and Lean (§15) | Konrad's decisions, dated in the text |
+| `SPEC.md` | the rules as they hold: conventions (§1), data model (§2), the family of atlases (§13), write path (§14), contracts and Lean (§15) | the decisions in `docs/DECISIONS.md` |
 | `data/atlas.yaml`, `schema/atlas.schema.json` | the single source of truth, schema 2 | the validator; `scripts/fmt_atlas.py --check` |
 | `scripts/validate_atlas.py`, `scripts/atlas/` | schema, references, index sanity, status logic, cell consistency, cross-atlas comparison (W065 and the localized comparisons), values as terms, a typed domain with contracts | `tests/test_codes.py` (one mutation per finding code), the other `tests/test_*.py`; the real atlas is clean with `--strict` |
 | `scripts/build_browser_data.py` | the bundle: cells per atlas and page, transport along isomorphisms and completions, links between atlases, the coefficients' structured form | Python tests on the bundle and the transport |
@@ -60,7 +60,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | `scripts/frontier.py` | the unknown cells ranked for a literature search | `tests/test_frontier.py` |
 | `scripts/find_leads.py`, `scripts/leads_pr.py`, `scripts/leads_gate.py` (shared code in `scripts/leads/`) | the leads pipeline (`research/leads-pipeline.md`): daily leads from arXiv, OpenAlex and GitHub without AI (live); a weekly pull request drafted and reviewed by Claude, and its merge gate (off) | `tests/test_leads.py`, `tests/test_leads_pr.py` (replayed answers, fake Claude, fake GitHub) |
 | `scripts/apply_contribution.py` | applies a contribution file to `data/atlas.yaml` | `tests/test_service.py`, fixture `tests/fixtures/contribution_ok.yaml` |
-| `site/` | build, quick check, deploy (`DEPLOY_MODE=rebuild`: the server's publisher builds `origin/main`; `files` uploaded the static tree before the write path), delivery of the service code (`deploy-app.sh`) | `./check.sh` (CI and pre-push hook); live smoke after each deploy |
+| `site/` | build, deploy (the server's publisher builds `origin/main`), delivery of the service code (`deploy-app.sh`); how: `docs/MAINTENANCE.md` | `./check.sh` (CI and pre-push hook); live smoke after each deploy |
 
 ## What is live
 
@@ -82,7 +82,7 @@ and C (Claude drafts and reviews a pull request) are off (`research/leads-pipeli
   - <!--n:lean.proved.classical_unstable-->58<!--/n--> classical unstable: $\pi_i(S^n)=0$ for $i<n$, $\pi_n(S^n)\cong\mathbb{Z}$ for every $n\geq1$, the circle,
     $\pi_3(S^2)\cong\mathbb{Z}$, the Hopf isomorphism $\pi_i(S^2)\cong\pi_i(S^3)$, and Freudenthal's suspension theorem (`Freudenthal.lean`:
     bijective below the edge of the stable range, onto at the edge, and for $n$ even also one step past it, `FreudenthalEven.lean`), bijective at the edge for $S^1$, $S^3$, $S^7$, and
-    $\pi_i(S^4)\cong\pi_{i-1}(S^3)\oplus\pi_i(S^7)$, $\pi_i(S^8)\cong\pi_{i-1}(S^7)\oplus\pi_i(S^{15})$ (`HopfSplitting.lean`), and $\pi_{n+1}(S^n)\cong\mathbb{Z}/2$ for $n\geq3$ (`FirstStem.lean`); <!--n:lean.proved.classical_stable-->5<!--/n--> classical stable: $\pi^s_1\cong\mathbb{Z}/2$, $\pi^s_k=0$ for $k<0$,
+    $\pi_i(S^4)\cong\pi_{i-1}(S^3)\oplus\pi_i(S^7)$, $\pi_i(S^8)\cong\pi_{i-1}(S^7)\oplus\pi_i(S^{15})$ (`HopfSplitting.lean`), and $\pi_{n+1}(S^n)\cong\mathbb{Z}/2$, $\pi_{n+2}(S^n)\cong\mathbb{Z}/2$ for $n\geq3$ (`FirstStem.lean`, `SecondStemValue.lean`); <!--n:lean.proved.classical_stable-->5<!--/n--> classical stable: $\pi^s_1\cong\mathbb{Z}/2$, $\pi^s_2\cong\mathbb{Z}/2$, $\pi^s_k=0$ for $k<0$,
     $\pi^s_0\cong\mathbb{Z}$ and its rational version;
   - <!--n:lean.proved.groups-->60<!--/n--> about the groups acting on spheres (`ClassicalGroupsValues.lean`, `ClassicalStableGroups.lean`, `SpinFive.lean`, `SpinCover.lean`, `BottMap.lean`, `RealificationSix.lean`, `G2LowHomotopy.lean`, `G2PiFive.lean`): the stable range of the stabilization, $\pi_i(\operatorname{SO}(n))$ as a direct sum for $n=2,4,8$,
     $\operatorname{SU}(2)\to S^3$ and $\operatorname{Sp}(1)\to S^3$, and values in degrees 1 to 4; the covering $\operatorname{Sp}(2)\to\operatorname{SO}(5)$
@@ -107,11 +107,11 @@ and C (Claude drafts and reviews a pull request) are off (`research/leads-pipeli
   (`MotivicCompletion.lean`); that a completion exists is not proved in Lean, and none of these statements is proved.
 - Also in Lean, but not a statement of the atlas: the dimension of $\operatorname{Ext}^{s,t}(\mathbb{F}_2,\mathbb{F}_2)$ over the Steenrod algebra for
   $t\le30$, over $\mathbb{C}$ and modulo τ in the same range (`MotivicBitExtMore.lean`, `MotivicBitExt.lean`, from the output of `cmot`), from a resolution found by a program and checked by the kernel, on the three standard axioms.
-- What the definitions rest on (SPEC §5.1 in detail, the open comparisons in `TODO.md` M13):
+- What the definitions rest on (SPEC §5.1 in detail, the open comparisons in `TODO.md`):
 
   | Area | Defined here | Proved about it | Not proved |
   |---|---|---|---|
-  | Classical | mathlib's and TauCeti's groups, stems and suspension | the <!--n:lean.proved.classical-->63<!--/n--> statements above | the values in positive stems, except for the circle and $\pi_3(S^2)$ |
+  | Classical | mathlib's and TauCeti's groups, stems and suspension | the <!--n:lean.proved.classical-->63<!--/n--> statements above | the values in positive stems, except for the circle, $\pi_3(S^2)$ and the stems 1 and 2 |
   | $C_2$-equivariant | groups of representation spheres, stable stems, suspensions, fixed points | the groups are the homotopy classes $[S^{a,b},S^{p,q}]^{C_2}_*$; the fixed points commute with the suspensions | that the stable stems do not depend on the start of their sequence; the splittings |
   | Motivic homotopy | sheaves on $\mathrm{Sm}/k$, spaces, fibrant replacement, $\pi_{a,b}$, spectra, $\pi_{s,w}$, the $\eta$-periodic sphere | the point has trivial homotopy; the homotopy sheaves of $\mathbb{G}_m$; the suspension maps are the adjoint ones | that they are the sheaves of the literature (no model structure in Lean) |
   | Milnor and Milnor–Witt K-theory | `KM`, `KMW`, `GW`, `WittSheaf`, on flat and on all morphisms (Morel's unramified sheaves) | the sections over the field; Morel's axioms over a perfect field; in degrees $\le0$ the rings of forms, for $2$ invertible | the Gersten statement that compares them with the sheaf of symbols |

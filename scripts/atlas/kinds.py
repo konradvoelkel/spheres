@@ -627,7 +627,6 @@ MAPS: dict[
     ),
 }
 
-MAP_KINDS = sorted({k for k, _ in MAPS})
 # the maps that exist for single groups only
 SINGLE_GROUPS = frozenset(RANKS) | {
     ("evaluation", "motivic_exceptional"),

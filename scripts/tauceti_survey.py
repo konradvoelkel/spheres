@@ -2,9 +2,9 @@
 
 Reads, with the GitHub CLI (`gh`, read-only), the pull requests of TauCeti and of TauCetiRoadmap, keeps those
 that touch the subjects of the atlas (by roadmap label, or by a keyword in the title) and writes a report in
-Markdown. `research/tauceti-plan.md` §7.4 is the first such survey (2026-12-21) and says why it is repeated
-before every wave of upstream work: TauCeti merges about 600 pull requests a day, so a search for duplicates is
-stale within days.
+Markdown. Run it before every step towards TauCeti (`research/lean-plan.md` §6): TauCeti merges about 600 pull
+requests a day, so a search for duplicates is stale within days. It does not see what TauCeti merges from its
+own Forgejo server; for that read `git log` between two tags.
 
 What is read:
 

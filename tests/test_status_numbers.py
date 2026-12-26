@@ -124,12 +124,6 @@ def test_the_prose_carries_its_numbers_in_markers() -> None:
         "lean.proved.motivic",
         "lean.completed.statements",
     } <= marked["STATUS.md"]
-    assert {"lean.statements", "lean.proved", "lean.missing.motivic"} <= marked[
-        "research/lean-next-steps.md"
-    ]
-    assert {"lean-by-atlas", "lean.missing", "lean.unproved"} <= marked[
-        "research/lean-track-plan.md"
-    ]
     for names in marked.values():
         assert names <= set(NUMBERS) | set(TABLES)
     # the sentence of README.md and the line of STATUS.md name the count of proofs only through its marker

@@ -3,7 +3,7 @@
 > **Plan, revised 2026-12-22 (night).** Decided by Konrad: three stages with files between them (§2), and that the revised plan is handed out as
 > jobs (§5). Open for him: §6. Changed against the version of the same evening: the join of the two bases is done (§1); `algnov` does have
 > products, by the $h_i$; it reads the stored resolution of `cmot`, not only a table; the top cell of the cofibre says something about the sphere
-> too (§4). The reports behind this note are local (`private/*-2026-12-22/`); what they settled is repeated here.
+> too (§4). The rules of the step to the sphere, with their proofs, are in `research/tau-multiples.md` §9.
 
 How sure each statement is: **measured** = run on this machine on 2026-12-22; **read** = read at the locator given; **standard** = a known theorem
 whose locator is still to be looked up; **ours** = an argument of this plan, checked by nobody.
@@ -58,7 +58,7 @@ $S^{0,-1}\xrightarrow{\tau}S^{0,0}\xrightarrow{i}C\tau\xrightarrow{p}S^{1,-1}$. 
 - **Bottom cell** (naturality). Let $x$ survive to $E_r$ of the sphere, and let $\bar x=i_*x$ have $d_r(\bar x)\neq0$. Then $d_{r'}(x)\neq0$ for some
   $r'\leq r$. If $r'=r$, then $i_*d_r(x)=d_r(\bar x)$ on $E_r(C\tau)$. If $r'<r$, then $i_*d_{r'}(x)=0$ on $E_{r'}(C\tau)$: the target is divisible by τ
   up to targets of shorter differentials of $C\tau$.
-- **Top cell** (read: Ravenel, *Complex Cobordism*, 2nd ed., Theorem 2.3.4, p. 54). $p$ raises the filtration by one and commutes with the differentials, so $d_r(y)=z$ gives
+- **Top cell** (read: Ravenel, *Complex Cobordism*, 2nd ed., Theorem 2.3.4, p. 54, for ordinary spectra; we know no source that states it over $\mathbb C$, see the top of `research/tau-multiples.md`). $p$ raises the filtration by one and commutes with the differentials, so $d_r(y)=z$ gives
   $d_r(p_*y)=p_*z$ on $E_r$ of the sphere, which can be zero there.
 
 Not forced: the length $r'$; the target modulo τ; hidden τ-extensions; and what the literature settles by Toda brackets and ad hoc arguments. The step

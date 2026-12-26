@@ -3,11 +3,11 @@
 # (role spheres); this script only delivers. Every real run needs Konrad's
 # go-ahead. Two modes (DEPLOY_MODE in site/deploy.local.env):
 #
-#   files    (until the write path is live) upload the tree built by site/build.sh to the docroot.
+#   files    (only while the write path is switched off on the server) upload the tree built by site/build.sh to the docroot.
 #            It does not build: what ships is exactly the tree that was checked. The server has no
 #            /api then, and its CSP forbids fetch and forms, so the tree must be built without the
 #            write path: SPHERES_WRITE=0 site/build.sh (./check.sh builds with it, for its tests).
-#   rebuild  (once service/publish.py runs on the server, SPEC §14.5) the publisher is the docroot's
+#   rebuild  (the normal case: service/publish.py runs on the server, SPEC §14.5) the publisher is the docroot's
 #            only writer, so no upload can roll back an accepted contribution. This mode needs HEAD
 #            to be origin/main (pushed, so checked by the pre-push hook), uploads build/lean-audit.json
 #            to the incoming directory and touches incoming/rebuild; the publisher builds origin/main
@@ -18,8 +18,6 @@
 #   VPS_WWW        /srv/spheres/www                       (files)
 #   VPS_INCOMING   /srv/spheres/incoming                  (rebuild)
 #   SPHERES_OUT    the built tree, default dist/          (files)
-#   DEPLOY_BEFORE_PUSH=1  (files mode) deploy committed data that is not pushed yet, after site/quick-check.sh;
-#                the push, with the full check of the pre-push hook, follows right after
 #   DRY_RUN=1    show what rsync would do, upload nothing. Any other non-empty value is refused:
 #                DRY_RUN=0 would still be a dry run (PLAYBOOK §3.10). The real run: env -u DRY_RUN site/deploy.sh
 set -euo pipefail
@@ -74,14 +72,8 @@ if [ -z "${SPHERES_OUT-}" ]; then
     exit 1
   fi
   if ! git diff --quiet origin/main -- ../data; then
-    # DEPLOY_BEFORE_PUSH=1 (Konrad, 2026-12-06: deploy first, push afterwards): only for committed data, and only
-    # while no publisher rebuilds origin/main (files mode); the push with its full check must follow at once.
-    if [ "${DEPLOY_BEFORE_PUSH-}" = 1 ] && git diff --quiet HEAD -- ../data; then
-      echo "deploy.sh: data/ is committed but not pushed (DEPLOY_BEFORE_PUSH=1); push right after this deploy" >&2
-    else
-      echo "deploy.sh: data/ differs from origin/main; commit and push first, or the server's next rebuild drops it" >&2
-      exit 1
-    fi
+    echo "deploy.sh: data/ differs from origin/main; commit and push first, or the server's next rebuild drops it" >&2
+    exit 1
   fi
 fi
 # What ships is what was built from HEAD, committed: the pages carry the commit the build saw.
