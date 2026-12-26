@@ -46,7 +46,9 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`history-lens.md`](history-lens.md) | the history essay: its point of view and what it leaves out |
 | [`morava-ideas.md`](morava-ideas.md) | ideas for the atlas from the works of Jack Morava; 1 to 4 are built, 5 to 8 undecided |
 | [`morava-bibliography.md`](morava-bibliography.md) | the works of Jack Morava, with what was obtained and read |
-| [`mahowald-ideas.md`](mahowald-ideas.md) | ideas for the atlas from the works of Mark Mahowald; undecided |
+| [`adams-ideas.md`](adams-ideas.md) | ideas for the atlas from the works of J. F. Adams; undecided |
+| [`adams-bibliography.md`](adams-bibliography.md) | the works of J. F. Adams, with what was obtained and read |
+| [`mahowald-ideas.md`](mahowald-ideas.md) | ideas for the atlas from the works of Mark Mahowald; 1 to 4 are built, 5 to 9 undecided |
 | [`mahowald-bibliography.md`](mahowald-bibliography.md) | the works of Mark Mahowald, with what was obtained and read |
 | [`snaith-ideas.md`](snaith-ideas.md) | ideas for the atlas from the works of Victor Snaith; 1 to 4 are built, 5 to 8 undecided |
 | [`snaith-bibliography.md`](snaith-bibliography.md) | the works of Victor Snaith, with what was obtained and read |
