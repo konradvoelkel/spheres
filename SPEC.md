@@ -1886,7 +1886,7 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 ### 13.53 The unstable groups: generators
 
 - **Sources**: `data/README.md`.
-- **`left_out`.** Where the group, and with it the choice of generators, is not known to us, the element table names the cell (a stem `k` with its spheres `n`; 11 cells at 3, in the stems 76, 77 and 79). Such a cell has no elements (**E106**), and the page of the sphere names these stems.
+- **`left_out`.** Where the group, and with it the choice of generators, is not known to us, the element table names the cell (a stem `k` with its spheres `n`; at 3, 9 cells in the stems 76, 77 and 79, and in the stems 80 to 92 the spheres below the stable range). Such a cell has no elements (**E106**), and the page of the sphere names these stems.
 - **Fields.** `suspends_to` is the suspension: an element, an integer times one, a sum of these, or `0` (**E100** for an unknown name, **E101** if it does not lie one sphere up). An element that is itself a sum has its name in parentheses. `hopf_invariant` is what the source states, up to
   sign; one that it does not state is left empty, not computed.
 - **Read, then checked.** No program of ours computes unstable groups, so the source is the base here, unlike in §13.52. The check is the exact sequence of $E$, $H$ and $\Delta$ at 2: the suspensions determine the order of $\pi_{n+k+1}(S^{2n+1})$ for every $n$, and this has to be the order in the
@@ -1895,10 +1895,12 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 - **Two names for one element.** The unstable tables end in stable elements with the names of their sources. To stem 28 each is matched with a generator of §13.52: an equal one is an alias; one that agrees only up to other elements stands in the field `called`, `{name, up_to}`, and
   the page of the sphere writes ≡. The build stops at a name below stem 30 that is not matched. In the stems 30 to 32 all are matched. For $\overline{\nu\bar\kappa}$ and $\bar{\bar\sigma}$ in stem 32 this is an
   argument of ours, up to elements of higher filtration: they come from $S^{10}$ and $S^{14}$, and the lambda algebra bounds the Adams filtration of what comes from there, so the first is detected by $q$ and the second by $d_1$. The leading words agree with it: $q$ begins with $\lambda_9$ times $h_2g$ and $d_1$ with $\lambda_{13}$ times $c_1$, as the Hopf invariants $\nu_{19}\bar\kappa_{22}$ and $\bar\sigma_{27}$ in the source suggest (`tests/test_stem_32_names.py`). The $\eta_4$ of Miyauchi and Mukai lies in stem 32 and is called $\eta_5$ on the pages, since our $\eta_4$ lies in stem 16.
+- **At 3 after the stem 79**, where Toda's tables end, the generators are our conclusion from two theorems: for $k<2n$ the group of an odd sphere $S^n$ is stable at 3 (Toda 2003, (2.1.7)), and an even sphere splits. So the table for the stems 80 to 92 has the spheres $S^n$ with $2n>k$, $n$ odd, or
+  $2(n-1)>k$, $n$ even; the test compares its range with this condition.
 - **Choices.** Several suspensions in the later stems are known only up to other elements; the note of the element says up to which. $\eta^{*\prime}$ and $\eta^*_{16}$ are chosen in their brackets so that no summand $\sigma\mu$ appears in their suspensions.
 - **One value of our own.** $E(\eta_2\varepsilon')=0$: Toda leaves it open up to $\eta_3^2\mu_5$, and the note of the element has our argument.
 - **Site.** The page of a sphere lists its generators: order, suspension, stable image, Hopf invariant. The page of a stem says on which sphere an element with a stated Hopf invariant appears, also where the stable group is 0. The drawer has the line "Generators".
-- **Not there**: at 2 stem 33 from $S^{10}$ on and the stems after it; at 3 the stems after 79 and the cells of `left_out`; at 5 to 19 those after 42.
+- **Not there**: at 2 stem 33 from $S^{10}$ on and the stems after it; at 3 the stems after 92 and the cells of `left_out`; at 5 to 19 those after 42.
 
 ### 13.54 The split groups as motivic spaces
 
