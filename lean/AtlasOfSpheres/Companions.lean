@@ -89,8 +89,8 @@ theorem gw_real : Nonempty (WittGrothendieckRing ℝ ≃+ ℤ × ℤ) := by
 /-! ## Milnor K-theory of finite fields -/
 
 /-- *`K₂ᴹ(𝔽_q) = 0`*, and `Kₙᴹ(𝔽_q) = 0` for every n ≥ 2, over every finite field (Steinberg;
-Milnor, Cor. 9.13): TauCeti's `MilnorK.finiteField_vanishing`. Over a finite field this is the Milnor part
-of Morel's π₋ₙ,₋ₙ(𝟙) ≅ Kₙᴹᵂ; the Witt part `Iⁿ(𝔽_q)` also vanishes for n ≥ 2, but that is not stated
+Milnor, Cor. 9.13): TauCeti's `MilnorK.finiteField_vanishing`. Over a finite field this is the
+Milnor part of Morel's π₋ₙ,₋ₙ(𝟙) ≅ Kₙᴹᵂ; the Witt part `Iⁿ(𝔽_q)` also vanishes for n ≥ 2, but that is not stated
 here.
 Companion of: `morel_stable_zero_line`, `morel_stable_zero_line_sheaf` -/
 theorem milnorK_finite (F : Type*) [Field F] [Finite F] (n : ℕ) (hn : 2 ≤ n) :
