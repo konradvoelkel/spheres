@@ -301,6 +301,12 @@ assumes characteristic 0 separately, as do the atlas's statements (`[CharZero k]
 def ContainsQuadClosedSubfield (k : Type u) [Field k] : Prop :=
   ∃ K : Subfield k, ∀ x : K, IsSquare x
 
+/-- `k` contains an algebraically closed subfield. In characteristic `0` this says that `k` contains
+an algebraic closure of `ℚ`, the hypothesis of the atlas's own values of `SL_n` in weight `n + 2`
+(`research/motivic-groups-next-weight.md`). A real definition. -/
+def ContainsAlgClosedSubfield (k : Type u) [Field k] : Prop :=
+  ∃ K : Subfield k, IsAlgClosed K
+
 /-! `GWtilde k`, the group that the statements about `[ℙ¹, ℙ¹]_{𝔸¹,*}` name, is a real definition
 since 2026-12-14 (`AtlasOfSpheres/Theory/MilnorWitt/GWtilde.lean`): the fibre product `GW(k) ×_{kˣ/kˣ²} kˣ` over
 the discriminant, for a field `k`. -/
