@@ -1,12 +1,13 @@
 # The style of the Lean files
 
-Read this before each package. The rules are those of `research/lean-track-plan.md` §3; here each has an example from our
-own files that keeps it and one that breaks it (lines as of 2026-12-18). The aim is one sentence of Konrad's: a human can
-follow a plain-text argument that is generated from beautiful Lean code. The argument is generated from the docstrings
-and the statements (§8), so most rules below are rules about what a reader of that page sees.
+Read this before you write a file. When a proof counts as done, and other rules of work, are in `research/lean-plan.md`
+§4. Each rule here has an example from our own files that keeps it and one that breaks it (lines as of 2026-12-18). The
+aim is one sentence of Konrad's: a human can follow a plain-text argument that is generated from beautiful Lean code. The
+argument is generated from the docstrings and the statements (§8), so most rules below are rules about what a reader of
+that page sees.
 
-The rules hold for new code at once. Old code is brought up to them file by file, by the lane that owns the file; what
-each file owes is listed by `scripts/lean_debt.py` (§8).
+The rules hold for new code at once. Old code is brought up to them file by file; what each file owes is
+listed by `scripts/lean_debt.py` (§8).
 
 ## 1. Generality: a lemma is stated where its proof lives
 
@@ -89,8 +90,8 @@ Such a group is $`\mathbb{Z}/2` (`nonempty_addEquiv_zmod_two`). -/
 
 Breaks it: the same theorem at `v0.7.0` said only ``/-- **`π₄(S³) ≅ ℤ/2`.** -/``, and its page read "Proof from 7, 71,
 123, 124, 125". `Theory/Equivariant/EquivariantSignRow.lean` has no module docstring, and its first theorem
-(`sphereCongr_apply_coord`, line 9) has no docstring; 629 of the 1,712 declarations that the proved statements use have
-none.
+(`sphereCongr_apply_coord`, line 9) has no docstring; on 2026-12-18, 629 of the 1,712
+declarations that the proved statements used had none.
 
 ## 4. A proof has at most about 50 lines
 
@@ -146,7 +147,7 @@ our declarations and stops at mathlib and TauCeti; `scripts/argument_page.py` wr
 uv run python scripts/argument_page.py AtlasOfSpheres.ClassicalUnstable.serre_stem_1
 ```
 
-A package is done when the page of each statement it proved was read from top to bottom and can be followed, and no
+A proof is done when the page of its statement was read from top to bottom and can be followed, and no
 declaration on it is without a sentence. What the files on the proof paths owe to this page, area by area (the second
 command runs mathlib's linters over every file on the paths, a few minutes the first time; it keeps its results by file):
 

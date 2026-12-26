@@ -205,3 +205,62 @@ $h_0,\dots,h_3$, $c_0$, $c_1$, $d_0$, $n$, $\tau g$, $h_2g$, $Ph_1$, $Ph_2$, $Pc
 2. $d_3(Q_2)$: that $Q_2$ is not a permanent cycle follows from a hidden ν-extension (`research/hidden-extensions.md` §3; its §4 has two more rules, E and K, after which 1071 classes are open, and 906 after its §5; the 14 verdicts of the table in §7 that were taken back in §4 are proved there again); the length of its differential is open. It maps to a zero group of tmf. A small complex may decide it; that needs the differentials of the complex smashed with $C\tau$, so `algnov` for modules (§6 has it).
 3. Factors that are not permanent cycles, by the full Leibniz rule: $e_0$, $f_0$, $i$, $j$, $k$, $h_4$, $h_5$, … (§7 uses only permanent ones).
 4. A reading of §1, §6 and §7 by someone else.
+
+## 9. The rules of the transport from $C\tau$ to the sphere
+
+What `scripts/cofibre_transport.py` uses, beside rules H, D and C above, M and P (§6, §7), E and K (`research/hidden-extensions.md`) and F (`research/stems-procedure.md`). The arguments are short and ours; nobody has refereed them. They use the
+geometric boundary theorem over $\mathbb C$, see the caveat at the top of this note.
+
+**Degrees.** A class has (stem, Adams filtration, weight) $(n,f,w)$, and $d_r$ goes from $(n,f,w)$ to $(n-1,f+r,w)$. The bottom cell $i$ keeps $(n,f,w)$. The top cell induces the connecting map $\delta$ on Ext, from
+$(n,f,w)$ to $(n-1,f+1,w+1)$. Both were compared with the tables (2026-12-22): $i$ in all 20,986 rows; $\delta$ in all 4,001 rows, where the generator $g$ of τ-order $t$ that the table names stands for $\tau^{t-1}g$, so that its weight is shifted by $t$.
+
+**Exactness.** From the long exact sequence of Ext, $\ker i=\operatorname{im}\tau$ and $\operatorname{im}\delta=\ker\tau$.
+
+**The boundary theorem.** Ravenel, *Complex Cobordism*, 2nd ed., Theorem 2.3.4, p. 54 (read), for $W\to X\to Y\xrightarrow{h}\Sigma W$ with $E_*(h)=0$: (b) there are maps $\delta_r$ of the pages with $\delta_rd_r=d_r\delta_r$, $\delta_2$ being the connecting
+homomorphism; (c) $\delta_\infty$ is a *filtered* form of $\pi_*(h)$, so between the last page and homotopy the filtration may jump. The rules use (b) only. Its hypothesis holds here because τ is injective on the homology $\mathbb F_2[\tau]$ of a point.
+
+"Dies" means: is not a permanent cycle. "Survives" means: is a permanent cycle; it may still be hit.
+
+| Rule | Statement | Reason |
+|---|---|---|
+| B1 | $i(x)$ supports a $d_r$ in $C\tau$ ⇒ $x$ dies | naturality of $i$ |
+| B1* | B1, and no $d_q$ with $q<r$ is possible ⇒ the page is $r$ | the earlier targets are zero |
+| B1! | B1*, and the target has exactly one preimage under $i$ ⇒ $d_r(x)$ is that preimage | $i$ is injective there |
+| B2 | $i(x)$ is a *proved* permanent cycle, and no possible target lies in $\ker i$ plus what $i$ sends to targets of shorter differentials ⇒ $x$ survives | naturality and exactness |
+| T0 | $x=\delta(y)$, $y$ a *proved* permanent cycle of $C\tau$ ⇒ $x$ survives | the boundary theorem (b) |
+| T1, T3 | below | the same |
+| Z | every degree that a differential out of $x$ could reach is zero ⇒ $x$ survives | the table of Ext |
+| L | $h_i$ ($i\le3$) times a permanent cycle is one | Leibniz rule |
+| tau | τ times a permanent cycle is one | $d_r$ is linear over τ |
+
+A `?` or `-` after a rule in the ledger marks a class that stays open there. The span of the listed differentials is used, not only the listed pairs, and $d_r(x)=d_r(x+p)$ for a permanent cycle $p$. Rule L is not used backwards: if $h_ix$ dies, $x$ need not have the same page, and a target of $x$ may be killed by $h_i$.
+
+**T1 and T3: the top cell at the target.** Let $x$ survive to $E_r$ and $x=\delta(z)$; such a $z$ exists exactly when $\tau x=0$. Let $R(z)$ be the first page on which $z$ supports a nonzero differential, ∞ if there is none.
+
+- T1: $d_r(x)=0$ for every $r<R(z)$. For $R(z)=\infty$ this is T0.
+- T3: if $R=R(z)$ is finite, $x$ survives to $E_R$ and $\delta(d_Rz)\neq0$ on $E_R$ of the sphere, then $d_R(x)=\delta(d_Rz)$, so $x$ dies.
+
+*Proof.* For $r<R(z)$ the class $z$ lives on $E_r$ and $d_r(z)=0$, so $d_r(x)=d_r(\delta z)=\delta(d_rz)=0$. For $r=R$ the same identity gives $d_R(x)=\delta(d_Rz)$. Whether this is zero on $E_R$ of the sphere is a question of its own. ∎
+
+*The lift is not unique.* Two lifts differ by some $i(u)$, and $\delta(d_r(z+i(u)))=\delta(d_rz)$ because $\delta i=0$. So the value in T3 does not depend on the lift, but $R(z)$ does: for each page, one lift with $d_r=0$ is enough, and all lifts have to be looked at.
+
+**What has to be proved before a rule may speak.** Each line was once a fault of the program, and most were found by the blind test.
+
+1. A row "no differential" of a table of $C\tau$ that was followed to page 14 is not a permanent cycle. B2, T0 and T1 need the proof (`zero_through = all`, below).
+2. A degree outside the computed range is unknown, not zero.
+3. A free generator has multiples by all powers of τ, also in weights below those that a table lists.
+4. A statement about a sum of two classes says nothing about each of them. For $\ker i$ too, sums have to be tested, not only basis elements.
+5. A forced differential over $\mathbb C$ whose target is τ-torsion says nothing classically.
+6. A count needs its unit: generators, or generators with all their τ-multiples.
+
+**When all $d_r$ vanish on a class of $C\tau$** (`zero_through = all`; `scripts/cmot_basis.py` and `NOTE.md` of `algnov`). The last computed page is 14.
+
+1. In every degree that a longer differential could reach, nothing is left on $E_{15}$.
+2. The set contains the targets of differentials and is closed under sums and under $h_0,\dots,h_3$.
+3. Division: let $a$ be a power of one of $h_0,\dots,h_3$, and let all $d_q$ vanish on $ax$. Suppose $r>14$ is the first page with $d_r(x)\neq0$, represented by $v\neq0$ on $E_{15}$. Then $av$ lies in the span of targets of $d_q$ with $14<q<r$. If the
+   classes that could support those are already in the set, $av=0$. So if multiplication by $a$ is injective on $E_{15}$ there, $v=0$, a contradiction. Injectivity on $E_2$ would not be enough; the program tests $E_{15}$.
+
+   One step is not argued in that note: the program takes $r\le n$, $n$ the stem, as a bound for the length of a differential.
+
+**Checks** (measured 2026-12-22 and 2026-12-23, stems to 113). Two readers for two independent formats of the input give the same differential for all 192 classes for which both name one, in the stems to 45. T3 reaches 67 classes; the bottom cell had decided all of them, with the same page and the same
+target. T1 gave 14 new permanent cycles and narrowed 255 classes. The published differentials, compared by ranks in each bidegree (`scripts/cofibre_published.py`), contradict no verdict in 392 bidegrees.

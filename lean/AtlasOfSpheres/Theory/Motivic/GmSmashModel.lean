@@ -12,7 +12,7 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 `q`-tuples of units of `U` none of which is `1` on all of `U`, and the base point
 (`GmSmash.lean`); a tuple whose entries are `1` on different components of `U` is not the base
 point, though its restrictions to the components are. The local model `Q_q` takes the tuples
-component by component (V4, step 1; the route is in the hand-over note of lane M):
+component by component (V4, step 1; the route is in `research/lean-plan.md` §3.6):
 
 over a smooth `k`-scheme `V` of finite type, a section is represented by a *clopen part `live` of
 `V` and a `q`-tuple of units of `V` none of which is locally `1` on `live`* (`GmSmashRep`); two

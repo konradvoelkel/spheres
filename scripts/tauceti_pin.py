@@ -1,7 +1,7 @@
 """What a newer TauCeti means for us: the commits between two of its tags, read against our Lean library.
 
 `scripts/tauceti_survey.py` reads GitHub's pull requests. About 40 % of TauCeti's commits come from its own server and
-have none (`research/tauceti-plan.md` §7.4), so this program reads the git history itself, in a clone that is already
+have none (`research/lean-plan.md` §6), so this program reads the git history itself, in a clone that is already
 there (by default the one in `lean/.lake/packages/TauCeti`, whose tags it fetches). It writes a report in Markdown:
 
 - the move of the Lean toolchain and of mathlib, if there is one;

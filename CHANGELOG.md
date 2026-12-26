@@ -5,13 +5,26 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- **The documents put in order, so that people can maintain the atlas without an assistant.** New: `docs/MAINTENANCE.md` (release, deploy, go back, raise the pins, recover), `data/ext/README.md` (how each computed table was made),
+  `docs/DECISIONS.md` (in place of `DEVELOPMENT_PLAN.md`), `research/README.md` (a line for each note). `SPEC.md` says only what holds now, with its section numbers unchanged. The log of checks has a file for each day in
+  `docs/verification/`. Finished notes are deleted; git has them, for example `git show 506d09df:research/lean-track-plan.md`; nine plans for Lean are now one, `research/lean-plan.md`.
 - **Eighteen essays, and the [notes page](https://spheres.konradvoelkel.com/notes/) rearranged**: on weights, $\tau$, how to read an Ext chart, the maps between the atlases, $\eta$, Toda brackets, the odd primes, the exceptional groups and more.
   The history comes first, then three suggested ways in and the essays in four groups. What was read for them: `docs/VERIFICATION.md`.
 - **Five new entries on the [Corrections page](https://spheres.konradvoelkel.com/corrections/)**: misprints in Ravenel 1984 and 2003, Isaksen's *Stable stems* and Lin–Wang–Xu 2024, and the group $\pi_{23}(E_8)$ in Mimura–Toda 1991. No value of the atlas changes.
-- Two more entries on the Corrections page: a gap in the proof of Theorem C of Davies 2026, in stem 129, and a misprinted weight in Isaksen–Wang–Xu 2023. No value of the atlas changes.
+- Four more entries on the Corrections page: a gap in the proof of Theorem C of Davies 2026, in stem 129, and three misprinted degrees in Isaksen–Wang–Xu 2023. No value of the atlas changes.
+- A link to a cell far out in a large grid shows the answer first and draws the rest of the grid afterwards: on a slow processor after 6 seconds instead of 12.
+- **Faults and additions found while writing the essays.** Where dimension 126 of the Kervaire problem is called settled, the site now says that it rests on a preprint whose proofs we did not check. Voevodsky's conjecture on the slices of the
+  sphere holds integrally over all fields, by Röndigs–Spitzweck–Østvær and a recent preprint of Bachmann and Hopkins; the last step is ours. New: eleven integral groups of $E_7$ and $E_8$ (Mimura–Toda 1991), a splitting of the
+  realization in $\pi_{9,6}(\mathbb{A}^2\smallsetminus0)$, and proofs of two cases of what Bredon announced, from groups of Araki and Iriye. No value of the atlas changes.
 - **Corrected: false equations between names on the Ext pages**, for example "h₁²d₀ = h₀⁴h₁h₄" in stem 16, where the right-hand side is 0. Two names are now equated only where both are exactly that class (`web/lib/ext.mjs`).
 - **Lean: our docstrings are in Verso**, Lean's own markup, as mathlib's since 2026-12-18. Comments only: no statement and no proof changed. The generator of the statements writes Verso too, and escapes the free text of the data, since
   Verso can run code. The rules: `lean/STYLE.md` §3.
+- **Stable stems beyond 127, generators, and more unstable groups.** The ranges for the 2-primary stable stems after Lin, Wang and Xu now go to stem 173 (before: 127); twelve of the upper bounds fall by a factor 2. Toda's generators at 3 go to stem 45 (650 more),
+  and four of the names of Miyauchi and Mukai in the stems 30 to 32 are matched with ours. New groups: 15 near the stable range, in the stems 38, 46, 54, 70 and 78, and 32 at the prime 3 in the stems 76 and 77. Belmont and Isaksen's tables of Ext over $\mathbb{R}$ are
+  complete but for one missing row (a misprint).
+- From the preprints: 144-periodic families of elements of order 3 in 31 classes of stems (Davies; Carrick and Davies), and elements of arbitrarily large order in the $C_2$-equivariant stems, with Adams differentials of every length (Kong, Ma, Xu, Zhang).
+- **Site: easier for screen readers and on phones.** Every table has a name (925 of 1,624 had none), the lines that open on the map pages are headings of the page's outline, a phone draws a corner of the large grid first and blocks
+  less than half as long, and the structured data name version, date, keywords and the files with their sizes, with a catalogue on `/data/`.
 - **The large Ext table over $\mathbb{C}$ reaches stem + filtration 267** ([`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/), before: 240): 258,413 classes, complete over $\mathbb{C}$ to stem 133 and classically to stem 177. The upper bounds for the 2-primary stable stems
   now go to stem 176 (before: 158), and 37 of the 68 older ones fall. What the table was compared with, and how far: `docs/VERIFICATION.md`; the bounds: `research/stem-bounds.md`.
 - **The homotopy groups of $F_4$ in degrees 1 to 5 proved in Lean**: $\pi_3=\mathbb{Z}$, the other four $0$, eleven cells. Down a chain of stabilizers from $F_4$ to $G_2$, whose orbits have no homotopy up to degree 6; on the way, $F_4$ acts
@@ -473,7 +486,7 @@ No new proof: 157 as before, 3,455 statements. No statement changed.
   48 declarations are longer than about 55 lines (60 before).
 - **Hygiene.** Most `set_option backward.isDefEq.respectTransparency.types false` had one cause, sites built from `@Smooth` and `@Flat`
   with unfolded types; with the folded `smoothMorphisms` and `flatMorphisms` 5 are left of 27.
-- **The superstructure** ([`research/lean-superstructure.md`](research/lean-superstructure.md), plans only): folders by subject, the
+- **The superstructure** (`research/lean-superstructure.md`, plans only): folders by subject, the
   bottleneck of the interface files, one general form for each construction that exists several times (stabilizations, the stable frame of
   $SH(S)$ and $SH(C_2)$, cylinders, block embeddings, fibre sequences), and stability (Freudenthal for $n$-connected Kan complexes) as the
   one foundation that the completions, K2's realization rules and G2 wait on.

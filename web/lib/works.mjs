@@ -45,7 +45,7 @@ export const readingOf = (r) =>
 export const isLetter = (r) => r.venue === "personal communication";
 
 /**
- * The rows, from the oldest work to the newest. `essays` is {slug: Markdown}; `log` the text of docs/VERIFICATION.md.
+ * The rows, from the oldest work to the newest. `essays` is {slug: Markdown}; `log` the text of the log of checks (log-of-checks.mjs).
  * uses: how many items of each kind cite the work; original, secondHand: citations marked so; logged: whether the log
  * of checks names it. A work that nothing cites has no uses.
  */

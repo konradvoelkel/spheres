@@ -430,7 +430,7 @@ page(EXT.motivic.path, {
         : "") +
       '<a href="/data/ext/stem-bounds-2.json" download>the bounds [JSON]</a></p>\n' +
       `<h2 id="ranges">The stems ${[...RANGES.keys()][0]} to ${[...RANGES.keys()].at(-1)} by the dataset of Lin, Wang and Xu</h2>` +
-      "<p>Their machine proofs decide most differentials of the sphere in this range, far more than the program above " +
+      "<p>Their machine proofs decide most differentials of the sphere in this range, far more than the program above. The table ends where theirs is no longer complete " +
       '(<a href="https://doi.org/10.5281/zenodo.14272279">Zenodo 14272279</a>, <a href="https://arxiv.org/abs/2412.10876">arXiv 2412.10876</a>). ' +
       "Counting what their table leaves gives a range for the order of the 2-primary part. The count is the atlas’s: the upper end takes every undecided class as " +
       "surviving, the lower end lets every undecided differential hit a class where it can. In every stem up to 90 where the atlas has the group, the order lies in this range. " +
@@ -544,7 +544,7 @@ page("/ext/", {
     `d₂(h<sub>j</sub>) = h₀h<sub>j−1</sub>² ≠ 0 (${cite("BurklundXu2023", "Theorems 1.1 and 1.2, pp. 1–2")}). So h₄ in stem 15 is the first class of ` +
     "filtration 1 that stands for no element. The squares h<sub>j</sub>² belong in the same way to the " +
     '<a href="/open/solved/#problem-kervaire_invariant_problem">Kervaire invariant one problem</a>: they survive for j ≤ 6, and not for j ≥ 7 ' +
-    `(${cite("BurklundXu2023", "Theorems 1.4 and 1.5, p. 2")}; for h₆², ${cite("LinWangXu2024", "Theorem 1.4")}).</p>\n` +
+    `(${cite("BurklundXu2023", "Theorems 1.4 and 1.5, p. 2")}; for h₆², ${cite("LinWangXu2024", "Theorem 1.4")}, a recent preprint whose proofs were not checked here).</p>\n` +
     '<h2 id="bound">The bound as a check</h2><p>The build compares every 2-primary value of the stable atlases with the number of ' +
     `classes left, in the stems 1 to ${LARGE.complete_to_stem.classical} (over ℂ 1 to ${LARGE.complete_to_stem.C}), and fails if a group is too large.</p>\n` +
     '<p>The <a href="/tools/#our-program">atlas’s own program</a> and <a href="/tools/others/">others that compute such ' +

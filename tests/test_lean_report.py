@@ -174,7 +174,7 @@ def test_statements_name_their_item() -> None:
         assert ("cell" in s) == (s["kind"] == "table")
         assert ("doc" in s) != (s["kind"] == "table")
     # the classical atlases are stated on mathlib's and TauCeti's definitions only, the
-    # stabilization included (`stabClassical`, SPEC §5.4); maps into other atlases are not
+    # stabilization included (`stabClassical`, SPEC §5.1.1); maps into other atlases are not
     cl = [
         s
         for s in REP["statements"]

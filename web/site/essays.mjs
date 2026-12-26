@@ -139,7 +139,7 @@ export const ESSAYS = [
     description:
       "Complex and real points, fixed points, stabilization and completion applied to η, and what each kind of map proves " +
       "about a cell of the atlas.",
-    notes: ["bredon_fixed_and_underlying_images"],
+    notes: ["bredon_fixed_and_underlying_images", "bredon_two_cases_from_araki_iriye"],
   },
   {
     slug: "the-base-field",

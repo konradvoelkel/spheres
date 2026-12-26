@@ -30,13 +30,50 @@ function moved() {
   if (to) location.replace(to[1] + location.hash);
   return Boolean(to);
 }
+// The lines that open (web/site/frame.mjs foldRow) are <details> in the page, and work without JavaScript. Screen readers
+// drop a heading inside a <summary> from the outline of the page, so here a line becomes a heading with a button in it, and
+// its text is hidden "until found": the browser's search and a link to it still reach it (Modern Web Guidance, accordion).
+const rows = [];
+for (const d of document.querySelectorAll("details[data-fold]"))
+  rows.push({ isOpen: () => d.open, set: (on) => (d.open = on), changed: (f) => d.addEventListener("toggle", f) });
+for (const d of document.querySelectorAll("details.row")) {
+  const [summary, body] = d.children;
+  const heading = summary.firstElementChild;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.append(...heading.childNodes);
+  button.setAttribute("aria-controls", body.id);
+  heading.append(button);
+  const head = document.createElement("div");
+  head.className = "row-head";
+  head.append(...summary.childNodes);
+  const row = document.createElement("div");
+  row.className = "row";
+  const heard = [];
+  const isOpen = () => button.getAttribute("aria-expanded") === "true";
+  const set = (on) => {
+    button.setAttribute("aria-expanded", String(on));
+    row.classList.toggle("open", on);
+    if (on) body.removeAttribute("hidden");
+    else body.setAttribute("hidden", "until-found");
+    for (const f of heard) f();
+  };
+  set(d.open);
+  row.append(head, body);
+  d.replaceWith(row);
+  head.addEventListener("click", () => set(!isOpen()));
+  body.addEventListener("beforematch", () => set(true));
+  body.openLine = () => !isOpen() && (set(true), true);
+  rows.push({ isOpen, set, changed: (f) => heard.push(f) });
+}
+
 // Every page (this is the one script each page loads): a link to a collapsed <details>, such as a statement on
 // /lean/#lean-<rule>, opens it and its enclosing ones, so that the target is visible (Konrad, 2026-12-07).
 function openTarget() {
   if (moved()) return;
   const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (!t) return;
-  let opened = false;
+  let opened = Boolean(t.closest(".row > .in")?.openLine?.());
   for (let d = t.closest("details"); d; d = d.parentElement?.closest("details") ?? null) {
     if (!d.open) {
       d.open = true;
@@ -49,28 +86,27 @@ openTarget();
 addEventListener("hashchange", openTarget);
 
 // Pages whose items are lines that open (web/site/frame.mjs foldRow): "Open all" opens every line, and all are open on paper.
-const rows = [...document.querySelectorAll("details.row, details[data-fold]")];
 const all = document.querySelector("button[data-fold-all]");
 if (all) {
   all.parentElement.hidden = false;
   // The label alone says what a press does, and it follows lines opened one by one (Modern Web Guidance, accordion: it
   // was both "Close all" and pressed, and stayed "Open all" when every line had been opened by hand).
-  const allOpen = () => rows.every((d) => d.open);
+  const allOpen = () => rows.every((r) => r.isOpen());
   const label = () => (all.textContent = allOpen() ? "Close all" : "Open all");
   all.addEventListener("click", () => {
     const open = !allOpen();
-    for (const d of rows) d.open = open;
+    for (const r of rows) r.set(open);
     label();
   });
-  for (const d of rows) d.addEventListener("toggle", label);
+  for (const r of rows) r.changed(label);
 }
 let closed = [];
 addEventListener("beforeprint", () => {
-  closed = rows.filter((d) => !d.open);
-  for (const d of closed) d.open = true;
+  closed = rows.filter((r) => !r.isOpen());
+  for (const r of closed) r.set(true);
 });
 addEventListener("afterprint", () => {
-  for (const d of closed) d.open = false;
+  for (const r of closed) r.set(false);
   closed = [];
 });
 
