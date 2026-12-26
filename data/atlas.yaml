@@ -35947,6 +35947,112 @@ element_tables:
       - {name: '[\iota_4,\iota_4]\alpha_{1,19}(7)', target: {n: 4}, source: {i: 42}, order: 19, basis: true, suspends_to: '0'}
       - {name: '[\iota_6,\iota_6]\alpha_{1,19}(11)', target: {n: 6}, source: {i: 46}, order: 19, basis: true, suspends_to: '0'}
       - {name: '[\iota_8,\iota_8]\alpha_{1,19}(15)', target: {n: 8}, source: {i: 50}, order: 19, basis: true, suspends_to: '0'}
+  - id: c_motivic_elements_to_20
+    atlas: motivic_stable
+    title: Generators of the $\mathbb{C}$-motivic stable stems 0 to 20
+    base: {id: C}
+    localization: {kind: completion, at: 2, note: 'the 2-complete motivic stable homotopy ring over $\mathbb{C}$ (Isaksen, §1.7 (7))'}
+    status: proved
+    statement: >-
+      **Generators of the 2-completed groups, not of the integral ones.** Generators of $\pi_{s,w}$ of the 2-completed motivic sphere over $\mathbb{C}$ for $0\leq s\leq20$ and every weight. Each generator stands once, in the highest weight
+      in which it exists. In the lower weights stand its multiples by $\tau\in\pi_{0,-1}$: if $x$ realizes to one of our generators of the classical stem, then $\tau^kx$ is a generator of the same order for every $k\geq0$. The other cases are
+      $\tau\eta^3=4\nu$, $\tau\eta^2\mu_9=4\zeta_{11}$, $\tau\eta^2\eta_4=4\nu_4$, $\tau\eta^2\mu_{17}=4\zeta_{19}$ and $\tau\{h_2e_0\}=2\bar\kappa$, where the multiple is no new generator, and the elements that realize to $0$, which $\tau$ kills:
+      $\eta^k$ for $k\geq4$, $\eta^k\varepsilon$ for $k\geq2$, and $\eta^k\mu_9$, $\eta^k\rho_{15}$, $\eta^k\mu_{17}$ for $k\geq3$. The names with one letter are those of Isaksen and of Isaksen, Wang and Xu. A name with a class of filtration $f$ is fixed only
+      up to elements of higher filtration; where $w\leq\frac12s+1$ we take the element that realizes to the classical one named.
+
+      The orders, the realizations and the multiples by $\tau$ are our conclusions, not read in a source. If $w\leq\frac12s+1$ and $s>0$, realization is an isomorphism onto the 2-completed classical stem (Gheorghe–Isaksen, Theorem 4.5), so the classical
+      generators give those of $\pi_{s,w}$, and an equation $\tau x=y$ with $y$ in this range can be read after realization; for instance $\eta^2\varepsilon=0$, and $\eta^3\rho=4\nu\rho=0$, since $\nu\rho$ has filtration at least 5 and so order at most $2$. If $\tau x=0$, then $\tau\eta x=0$. In higher weights the classes come from
+      the Adams spectral sequence: Ext with $d_2(h_4)=h_0h_3^2$, $d_2(e_0)=h_1^2d_0$, $d_2(f_0)=h_0^2e_0$, $d_3(h_0h_4)=h_0d_0$ and their multiples. No extension by $2$ can hide there: a product with $\eta$ has order $2$, as have $\nu^3$ and $\nu\kappa$, for $2\nu^2=2\kappa=0$.
+      The element $2\bar\sigma$ is $0$ or $\eta^2\mu_{17}$, and $\eta\cdot2\bar\sigma=0$ while $\eta^3\mu_{17}\neq0$, so it is $0$. In the same way $x=\{h_2e_0\}$ has $2x=\nu^2\kappa$, not $\nu^2\kappa+\eta^3\mu_{17}$, and $4x=0$.
+    citations:
+      - {ref: Isaksen2019StableStems, locator: 'Table 1 (v2, p. 95) and §1.7, remark (3) (v2, p. 8)', role: original, note: 'names, degrees and classes of τ, η, ν, σ, ε, μ₉, μ₁₇, ζ₁₁, ζ₁₉, κ, ρ₁₅, η₄, ν₄, σ̄, κ̄; the choice of η₄'}
+      - {ref: Isaksen2019StableStems, locator: 'Tables 8 and 20 (v2, pp. 99, 115)', note: 'the Adams differentials d₂ and d₃ up to stem 20'}
+      - {ref: Isaksen2019StableStems, locator: 'Tables 25, 27, 29, 31 and 34 (v2, pp. 120–124)', note: 'hidden extensions by τ, 2, η and ν: up to stem 19 only ηρ₁₅ in {Pc₀}; ν³ + η²σ = ηε in (9,6)'}
+      - {ref: IsaksenWangXu2023, locator: '§8, Table 1 (v3, p. 97)', role: confirmation, note: 'the same names, degrees and classes; ζ and ν₄ are not in this table'}
+      - {ref: GheorgheIsaksen2016, locator: 'Theorem 4.5 (v1, p. 6)', note: 'multiplication by τ and realization are isomorphisms for w ≤ s/2 + 1, s > 0'}
+      - {ref: GheorgheIsaksen2016, locator: 'Theorem 4.8 (v1, p. 6) and Proposition 2.4(3) (v1, p. 4)', note: 'the multiples by powers of η that stay nonzero: those of 1, ε, μ₉, ρ₁₅ and μ₁₇'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the rows of the tables named and Theorems 4.5 and 4.8 read on page images. The orders and the multiples by τ are ours; tests/test_c_motivic_elements.py compares them, cell by cell, with the classes that the differentials leave, with the values of the atlas and with the classical generators'}
+    added: '2026-12-26'
+    ext: iwx-motivic-c-e2-2
+    elements:
+      - {name: '\iota', source: {s: 0, w: 0}, order: infinite, basis: true, realizes_to: '\iota', note: 'the identity'}
+      - {name: '\tau', source: {s: 0, w: -1}, order: infinite, filtration: 0, realizes_to: '\iota', note: 'the multiple $\tau\iota$; $\tau$ exists only after completion'}
+      - {name: '\eta', source: {s: 1, w: 1}, order: 2, basis: true, filtration: 1, detected_by: {class: 'h1'}, realizes_to: '\eta'}
+      - {name: '\eta^2', source: {s: 2, w: 2}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h1^2'}, realizes_to: '\eta^2'}
+      - {name: '\eta^3', source: {s: 3, w: 3}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h1^3'}, realizes_to: '4\nu'}
+      - {name: '\nu', source: {s: 3, w: 2}, order: 8, basis: true, filtration: 1, detected_by: {class: 'h2'}, realizes_to: '\nu'}
+      - {name: '4\nu', source: {s: 3, w: 2}, order: 2, filtration: 3, realizes_to: '4\nu', note: 'detected by $h_0^2h_2=\tau h_1^3$'}
+      - {name: '\eta^4', source: {s: 4, w: 4}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h1^4'}, realizes_to: '0'}
+      - {name: '\eta^5', source: {s: 5, w: 5}, order: 2, basis: true, filtration: 5, realizes_to: '0'}
+      - {name: '\eta^6', source: {s: 6, w: 6}, order: 2, basis: true, filtration: 6, realizes_to: '0'}
+      - {name: '\nu^2', source: {s: 6, w: 4}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h2^2'}, realizes_to: '\nu^2'}
+      - {name: '\eta^7', source: {s: 7, w: 7}, order: 2, basis: true, filtration: 7, realizes_to: '0'}
+      - {name: '\sigma', source: {s: 7, w: 4}, order: 16, basis: true, filtration: 1, detected_by: {class: 'h3'}, realizes_to: '\sigma'}
+      - {name: '\eta^8', source: {s: 8, w: 8}, order: 2, basis: true, filtration: 8, realizes_to: '0'}
+      - {name: '\eta\sigma', source: {s: 8, w: 5}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h1 h3'}, realizes_to: '\eta\sigma'}
+      - {name: '\varepsilon', aliases: ['\epsilon'], source: {s: 8, w: 5}, order: 2, basis: true, filtration: 3, detected_by: {class: 'c0'}, realizes_to: '\varepsilon'}
+      - {name: '\eta^9', source: {s: 9, w: 9}, order: 2, basis: true, filtration: 9, realizes_to: '0'}
+      - {name: '\nu^3', source: {s: 9, w: 6}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h1^2 h3'}, realizes_to: '\nu^3'}
+      - {name: '\eta^2\sigma', aliases: ['\nu^3+\eta\varepsilon'], source: {s: 9, w: 6}, order: 2, filtration: 3, detected_by: {class: 'h1^2 h3'}, realizes_to: '\nu^3+\eta\varepsilon'}
+      - {name: '\eta\varepsilon', source: {s: 9, w: 6}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h1 c0'}, realizes_to: '\eta\varepsilon'}
+      - {name: '\mu_9', source: {s: 9, w: 5}, order: 2, basis: true, filtration: 5, detected_by: {class: 'P h1'}, realizes_to: '\mu'}
+      - {name: '\eta^{10}', source: {s: 10, w: 10}, order: 2, basis: true, filtration: 10, realizes_to: '0'}
+      - {name: '\eta^2\varepsilon', source: {s: 10, w: 7}, order: 2, basis: true, filtration: 5, realizes_to: '0'}
+      - {name: '\eta\mu_9', source: {s: 10, w: 6}, order: 2, basis: true, filtration: 6, detected_by: {class: 'P h1^2'}, realizes_to: '\eta\mu'}
+      - {name: '\eta^{11}', source: {s: 11, w: 11}, order: 2, basis: true, filtration: 11, realizes_to: '0'}
+      - {name: '\eta^3\varepsilon', source: {s: 11, w: 8}, order: 2, basis: true, filtration: 6, realizes_to: '0'}
+      - {name: '\eta^2\mu_9', source: {s: 11, w: 7}, order: 2, basis: true, filtration: 7, detected_by: {class: 'P h1^3'}, realizes_to: '4\zeta'}
+      - {name: '\zeta_{11}', source: {s: 11, w: 6}, order: 8, basis: true, filtration: 5, detected_by: {class: 'P h2'}, realizes_to: '\zeta'}
+      - {name: '\eta^{12}', source: {s: 12, w: 12}, order: 2, basis: true, filtration: 12, realizes_to: '0'}
+      - {name: '\eta^4\varepsilon', source: {s: 12, w: 9}, order: 2, basis: true, filtration: 7, realizes_to: '0'}
+      - {name: '\eta^3\mu_9', source: {s: 12, w: 8}, order: 2, basis: true, filtration: 8, realizes_to: '0'}
+      - {name: '\eta^{13}', source: {s: 13, w: 13}, order: 2, basis: true, filtration: 13, realizes_to: '0'}
+      - {name: '\eta^5\varepsilon', source: {s: 13, w: 10}, order: 2, basis: true, filtration: 8, realizes_to: '0'}
+      - {name: '\eta^4\mu_9', source: {s: 13, w: 9}, order: 2, basis: true, filtration: 9, realizes_to: '0'}
+      - {name: '\eta^{14}', source: {s: 14, w: 14}, order: 2, basis: true, filtration: 14, realizes_to: '0'}
+      - {name: '\eta^6\varepsilon', source: {s: 14, w: 11}, order: 2, basis: true, filtration: 9, realizes_to: '0'}
+      - {name: '\eta^5\mu_9', source: {s: 14, w: 10}, order: 2, basis: true, filtration: 10, realizes_to: '0'}
+      - {name: '\sigma^2', source: {s: 14, w: 8}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h3^2'}, realizes_to: '\sigma^2'}
+      - {name: '\kappa', source: {s: 14, w: 8}, order: 2, basis: true, filtration: 4, detected_by: {class: 'd0'}, realizes_to: '\kappa'}
+      - {name: '\eta^{15}', source: {s: 15, w: 15}, order: 2, basis: true, filtration: 15, realizes_to: '0'}
+      - {name: '\eta^7\varepsilon', source: {s: 15, w: 12}, order: 2, basis: true, filtration: 10, realizes_to: '0'}
+      - {name: '\eta^6\mu_9', source: {s: 15, w: 11}, order: 2, basis: true, filtration: 11, realizes_to: '0'}
+      - {name: '\eta\kappa', source: {s: 15, w: 9}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 d0'}, realizes_to: '\eta\kappa'}
+      - {name: '\rho_{15}', source: {s: 15, w: 8}, order: 32, basis: true, filtration: 4, detected_by: {class: 'h0^3 h4'}, realizes_to: '\rho'}
+      - {name: '\eta^{16}', source: {s: 16, w: 16}, order: 2, basis: true, filtration: 16, realizes_to: '0'}
+      - {name: '\eta^8\varepsilon', source: {s: 16, w: 13}, order: 2, basis: true, filtration: 11, realizes_to: '0'}
+      - {name: '\eta^7\mu_9', source: {s: 16, w: 12}, order: 2, basis: true, filtration: 12, realizes_to: '0'}
+      - {name: '\eta_4', source: {s: 16, w: 9}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h1 h4'}, realizes_to: '\eta^*', note: 'the element of $\{h_1h_4\}$ with $\eta^3\eta_4=0$; the other one, $\eta_4+\eta\rho_{15}$, has all multiples by powers of $\eta$ nonzero'}
+      - {name: '\eta\rho_{15}', source: {s: 16, w: 9}, order: 2, basis: true, filtration: 7, detected_by: {class: 'P c0'}, realizes_to: '\eta\rho'}
+      - {name: '\eta^{17}', source: {s: 17, w: 17}, order: 2, basis: true, filtration: 17, realizes_to: '0'}
+      - {name: '\eta^9\varepsilon', source: {s: 17, w: 14}, order: 2, basis: true, filtration: 12, realizes_to: '0'}
+      - {name: '\eta^8\mu_9', source: {s: 17, w: 13}, order: 2, basis: true, filtration: 13, realizes_to: '0'}
+      - {name: '\eta^2\rho_{15}', source: {s: 17, w: 10}, order: 2, basis: true, filtration: 8, detected_by: {class: 'P h1 c0'}, realizes_to: '\eta^2\rho'}
+      - {name: '\eta\eta_4', source: {s: 17, w: 10}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h1^2 h4'}, realizes_to: '\eta\eta^*'}
+      - {name: '\nu\kappa', source: {s: 17, w: 10}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h0 e0'}, realizes_to: '\nu\kappa'}
+      - {name: '\mu_{17}', source: {s: 17, w: 9}, order: 2, basis: true, filtration: 9, detected_by: {class: 'P^2 h1'}, realizes_to: '\bar\mu'}
+      - {name: '\eta^{18}', source: {s: 18, w: 18}, order: 2, basis: true, filtration: 18, realizes_to: '0'}
+      - {name: '\eta^{10}\varepsilon', source: {s: 18, w: 15}, order: 2, basis: true, filtration: 13, realizes_to: '0'}
+      - {name: '\eta^9\mu_9', source: {s: 18, w: 14}, order: 2, basis: true, filtration: 14, realizes_to: '0'}
+      - {name: '\eta^3\rho_{15}', source: {s: 18, w: 11}, order: 2, basis: true, filtration: 9, realizes_to: '0'}
+      - {name: '\eta^2\eta_4', source: {s: 18, w: 11}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h1^3 h4'}, realizes_to: '4\nu^*'}
+      - {name: '\nu_4', source: {s: 18, w: 10}, order: 8, basis: true, filtration: 2, detected_by: {class: 'h2 h4'}, realizes_to: '\nu^*', note: 'Isaksen defines $\nu_4$ as $\langle2\sigma,\sigma,\nu\rangle$; ours agrees with it up to elements of higher filtration'}
+      - {name: '\eta\mu_{17}', source: {s: 18, w: 10}, order: 2, basis: true, filtration: 10, detected_by: {class: 'P^2 h1^2'}, realizes_to: '\eta\bar\mu'}
+      - {name: '\eta^{19}', source: {s: 19, w: 19}, order: 2, basis: true, filtration: 19, realizes_to: '0'}
+      - {name: '\eta^{11}\varepsilon', source: {s: 19, w: 16}, order: 2, basis: true, filtration: 14, realizes_to: '0'}
+      - {name: '\eta^{10}\mu_9', source: {s: 19, w: 15}, order: 2, basis: true, filtration: 15, realizes_to: '0'}
+      - {name: '\eta^4\rho_{15}', source: {s: 19, w: 12}, order: 2, basis: true, filtration: 10, realizes_to: '0'}
+      - {name: '\eta^2\mu_{17}', source: {s: 19, w: 11}, order: 2, basis: true, filtration: 11, detected_by: {class: 'P^2 h1^3'}, realizes_to: '4\bar\zeta'}
+      - {name: '\bar\sigma', source: {s: 19, w: 11}, order: 2, basis: true, filtration: 3, detected_by: {class: 'c1'}, realizes_to: '\bar\sigma'}
+      - {name: '\zeta_{19}', source: {s: 19, w: 10}, order: 8, basis: true, filtration: 9, detected_by: {class: 'P^2 h2'}, realizes_to: '\bar\zeta'}
+      - {name: '\eta^{20}', source: {s: 20, w: 20}, order: 2, basis: true, filtration: 20, realizes_to: '0'}
+      - {name: '\eta^{12}\varepsilon', source: {s: 20, w: 17}, order: 2, basis: true, filtration: 15, realizes_to: '0'}
+      - {name: '\eta^{11}\mu_9', source: {s: 20, w: 16}, order: 2, basis: true, filtration: 16, realizes_to: '0'}
+      - {name: '\eta^5\rho_{15}', source: {s: 20, w: 13}, order: 2, basis: true, filtration: 11, realizes_to: '0'}
+      - {name: '\eta^3\mu_{17}', source: {s: 20, w: 12}, order: 2, basis: true, filtration: 12, realizes_to: '0'}
+      - {name: '\{h_2e_0\}', source: {s: 20, w: 12}, order: 4, basis: true, filtration: 5, detected_by: {class: 'h2 e0'}, realizes_to: '2\bar\kappa', note: 'no source we read names it; an element with $\tau x=2\bar\kappa$ and $2x=\nu^2\kappa$'}
+      - {name: '\nu^2\kappa', source: {s: 20, w: 12}, order: 2, filtration: 6, detected_by: {class: 'h0 h2 e0'}, realizes_to: '4\bar\kappa'}
+      - {name: '\bar\kappa', source: {s: 20, w: 11}, order: 8, basis: true, filtration: 4, detected_by: {class: 't g'}, realizes_to: '\bar\kappa'}
 real_forms:
   - id: exceptional_real_forms
     title: The non-compact real forms of $G_2$, $F_4$, $E_6$, $E_7$ and $E_8$
@@ -36522,6 +36628,45 @@ relations:
       - {ref: Toda1962, locator: 'p. 189, ''relations in secondary compositions'''}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
     added: '2026-12-23'
+  - id: c_motivic_product_tau_times_eta_3
+    atlas: motivic_stable
+    title: '$\tau\cdot \eta^3=4\nu$'
+    base: {id: C}
+    kind: product
+    of: ['\tau', '\eta^3']
+    equals: '4\nu'
+    status: proved
+    statement: 'In the 2-completed groups over $\mathbb{C}$.'
+    citations:
+      - {ref: Isaksen2019StableStems, locator: 'proof of Lemma 4.2.17 (v2, p. 58)'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: c_motivic_product_eta_3_times_eta_4
+    atlas: motivic_stable
+    title: '$\eta^3\cdot \eta_4=0$'
+    base: {id: C}
+    kind: product
+    of: ['\eta^3', '\eta_4']
+    equals: '0'
+    status: proved
+    statement: 'In the 2-completed groups over $\mathbb{C}$. This is the choice of $\eta_4$ among the two elements of $\{h_1h_4\}$.'
+    citations:
+      - {ref: Isaksen2019StableStems, locator: 'Table 1 (v2, p. 95) and §1.7, remark (3) (v2, p. 8)'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page images'}
+    added: '2026-12-26'
+  - id: c_motivic_product_eta_times_eta_sigma
+    atlas: motivic_stable
+    title: '$\eta\cdot \eta\sigma=\nu^3+\eta\varepsilon$'
+    base: {id: C}
+    kind: product
+    of: ['\eta', '\eta\sigma']
+    equals: '\nu^3+\eta\varepsilon'
+    status: proved
+    statement: 'In the 2-completed groups over $\mathbb{C}$.'
+    citations:
+      - {ref: Isaksen2019StableStems, locator: 'Table 34 (v2, p. 124)', note: 'printed as ν³ + η²σ = ηε, after Toda'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable

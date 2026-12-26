@@ -76,9 +76,9 @@ A trap in the published data: the classical $E_2$ file of Isaksen–Wang–Xu li
 
 ## 6. Open: elements
 
-In: the stable stems 0 to 60, and the unstable groups at 2 and at odd primes as SPEC §13.52 and §13.53 say.
+In: the stable stems 0 to 60, the stems 0 to 20 over ℂ with their complex realization (SPEC §13.39), and the unstable groups at 2 and at odd primes as SPEC §13.52 and §13.53 say.
 
-- **W9.** Elements over ℂ, first the stems 0 to 20, from Isaksen's *Stable stems*, and complex realization on elements.
+- **W9.** Elements over ℂ from stem 21 on, from Isaksen's *Stable stems* and Isaksen–Wang–Xu; from stem 22 on there are hidden extensions by τ, and from stem 40 on classes killed by $\tau^2$ and not by τ. The site does not show the generators over ℂ yet.
 - **W10.** The stems 61 to 90 with their hidden extensions, after Isaksen–Wang–Xu.
 - **Relations of Oguchi.** Oguchi 1964 (`Oguchi1964`), §2 and Table I, proves relations among Toda's 2-primary generators of $\pi_{n+k}(S^n)$, $10\leq k\leq19$, that are not in Toda's book. They were transcribed once from the page images. Before any
   enters, the decorations of the Greek letters in (2.17) and (2.20) have to be read again.

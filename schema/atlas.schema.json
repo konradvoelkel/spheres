@@ -3537,6 +3537,11 @@
                 "minLength": 1,
                 "description": "classical_unstable: the suspension of this element, '0', or an element of the atlas, an integer times one, or a sum of these (E100, E101); a name that is a sum stands in parentheses."
               },
+              "realizes_to": {
+                "type": "string",
+                "minLength": 1,
+                "description": "motivic_stable: the complex realization of this element, written like `suspends_to`: '0', or a combination of elements of classical_stable (E100, E101). If a basis element realizes to a basis element, its multiples by powers of tau belong to the bases of the lower weights (E098)."
+              },
               "hopf_invariant": {
                 "type": "string",
                 "minLength": 1,
