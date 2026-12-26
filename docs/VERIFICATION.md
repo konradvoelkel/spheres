@@ -475,3 +475,9 @@ checked again by a second reader:
   That $\Delta^3h_2c_1$ is not hit is `research/stem-bounds.md` §6. The $d_3$ in the cofibre of η was followed in the proof table back to a $d_3$ of the sphere, not computed again.
 - **Not entered:** stem 86. Its argument needs that the class $\Delta^2t\cdot\bar h_1$ at (86, 15) survives in the Adams spectral sequence of the Moore spectrum; the full
   dataset leaves the differential $d_4$ on the generator at (87, 11) undetermined.
+
+## Log, 2026-12-26 (Claude: Theorem C of Davies 2026 in stem 129)
+
+- `davies_2026_corollary_4_4_gap`: now says that Theorem C fails at stem 129, by our own computation; Konrad approved the wording on 2026-12-26. Read: Belmont–Shimomura (2109.01059v2), Table 1 (p. 7) and Lemma 3.4 with
+  its proof (p. 8), text layer. **Our own step**, unrefereed: nothing of filtration at least 4 survives in stem 129 at the prime 3 (`research/stems-push.md` §7). Weakest input: $\pi_{96}$ has no 3-primary part (Ravenel,
+  Table A3.4), through the proof of Lemma 3.4.
