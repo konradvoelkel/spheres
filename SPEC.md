@@ -1994,9 +1994,11 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
   that of the class over ℂ to which a generator reduces (the data of Isaksen, Wang and Xu), two names where the degree has two classes. Closer to the end of the resolution (45) long bars are cut off; runs to 50 and 56 agree with 45 in the stored range. A test compares the free generators with the classical Ext
   (Dugger–Isaksen, Theorem 4.1).
 - **Stable groups over ℝ**: `r_stems_by_realization` and `r_stems_12_13_by_realization`, the 2-completed $C_2$-equivariant groups carried over by `bgi_iso`; `conclusion: atlas`. A test compares their orders with Ext: equal in coweights 4, 5 and 8 to 12, at most that in 6 and 7, where Adams differentials are known.
-- **Products, differentials, groups.** `scripts/ext_motivic_r_products.py` computes all products in Ext over ℝ by chain maps of the resolution, exactly; only the choice of the class behind a printed name stays free. `scripts/ext_motivic_r_adams.py` (about two minutes;
-  `data/ext/motivic-r-adams-2.json`) finds the maps that satisfy the Leibniz rule, a space of dimension 10 for $d_2$ and 7 for $d_3$; the printed values single out one of each, and all rows of Tables 12 and 13 agree with it. $E_4=E_\infty$ gives the orders. For the groups it uses $2=h+\rho\eta$ and
-  reads Tables 14 to 16 as complete; every choice they leave for twice a class is run through. A group is entered if all choices agree (`r_stems_adams_8_11`), else its order (`r_stems_adams_8_11_orders`). Blind test: the 95 known groups in Milnor–Witt degrees 4 to 11.
+- **Products, differentials, groups.** `scripts/ext_motivic_r_products.py` computes all products in Ext over ℝ by chain maps of the resolution, exactly; only the choice of the class behind a printed name stays free. `scripts/ext_motivic_r_adams.py` (two to four minutes;
+  `data/ext/motivic-r-adams-2.json`) finds the maps that satisfy the Leibniz rule, a space of dimension 10 for $d_2$ and 7 for $d_3$; the printed values single out one of each, and all rows of Tables 12 and 13 agree with it. $E_4=E_\infty$ gives the orders.
+- **From the last page to the groups**: `scripts/ext_motivic_r_groups.py`, an argument of ours that nobody has refereed; its docstring has the rules with their proofs. It reads Tables 14 to 16 as complete, chooses no lifts, and bounds the subgroups $2^nM$ and $M[2^n]$ of each group $M$. The file lists
+  the groups that stay possible; a group is entered if it is the only one (`r_stems_adams_8_11`, 46 cells). Three arguments apply to single cells of degree 11, one of them with $C_2$-equivariant K-theory. Blind test: of the 95 known groups in Milnor–Witt degrees 4 to 11 none is excluded, and 92 are
+  the only possibility.
 
 ### 13.59 The real forms of the groups
 
