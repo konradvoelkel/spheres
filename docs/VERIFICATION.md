@@ -240,7 +240,7 @@ All on page images of the journal versions.
 Four families, `msl_third_unstable_wm1_*` (the cases $n\equiv0,1,3\pmod8$ stand in the statements of the families for $n\equiv4,5,7$). The values are ours, and so is the lemma they use (over a field that contains $\overline{\mathbb{Q}}$, $H^{i,j}(F;\mathbb{Z})$ is divisible for $i<j$). The proof is `research/motivic-groups-next-weight.md` §5 and §6, gone through step by step in another session of Claude, which found no error in the values and supplied missing steps; the first session has gone through these.
 
 - **Read for this**: Jannsen, *Weights in arithmetic geometry* (1003.0927v1), §2 (pp. 3–4), a survey that cites Deligne, whose papers we did not open; Weibel, *The K-book*, Chapter VI (2012), 4.3.1 and 4.3.2; Röndigs–Spitzweck–Østvær (2103.17116v1), Lemma 3.19 (p. 29). The others as in the next log.
-- **Tests**: one contraction gives the values of weight $n+1$. Over $\mathbb{C}$ the torsion $\pi_{2n+1}(\operatorname{SU}(n))$ is an input. The congruences were checked for $4\leq n<400$. The four Lean statements (with `sorry`) were type-checked against an older build of the library (Lean 4.38.0-rc1), not in a full build. Neither test sees the summand $\mathbb{Z}/2$, or whether $\KM_1/(n+1)!$ and $\KM_1/2$ split off.
+- **Tests**: one contraction gives the values of weight $n+1$. Over $\mathbb{C}$ the torsion $\pi_{2n+1}(\operatorname{SU}(n))$ is an input. The congruences were checked for $4\leq n<400$. The four Lean statements (with `sorry`) compile in the full Lean build. Neither test sees the summand $\mathbb{Z}/2$, or whether $\KM_1/(n+1)!$ and $\KM_1/2$ split off.
 
 ## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n in weight n+1; SPEC §13.60)
 
