@@ -13,7 +13,12 @@ from atlas.checks_elements import combination
 from atlas.loader import load_plain
 
 ROOT = Path(__file__).resolve().parent.parent
-LAST = {3: 79, 5: 42, 7: 42, 11: 42, 13: 42, 17: 42, 19: 42}
+LAST = {3: 92, 5: 42, 7: 42, 11: 42, 13: 42, 17: 42, 19: 42}
+# read in Ravenel's Table A3.4, as the table of the stable stems 62 to 92 leaves these two out
+STABLE_85_86 = {
+    85: [("\\alpha_1\\beta_{6/3}", 3), ("\\beta_1x_{75}", 3)],
+    86: [("\\beta_{6/2}", 3)],
+}
 Groups = dict[tuple[int, int, int], dict[str, dict[str, Any]]]
 # the stems of the stable classes in Toda's names P(Q^m(x)) and P(\\bar Q^m(x))
 STEMS = {
@@ -109,7 +114,7 @@ def at(p: int, plain: str) -> list[int]:
 
 @pytest.mark.parametrize(
     ("p", "cells"),
-    [(3, 1390), (5, 300), (7, 300), (11, 300), (13, 300), (17, 300), (19, 300)],
+    [(3, 1450), (5, 300), (7, 300), (11, 300), (13, 300), (17, 300), (19, 300)],
 )
 def test_orders_are_the_values(
     data: dict[str, Any],
@@ -252,6 +257,9 @@ def test_stable_groups(data: dict[str, Any], groups: Groups) -> None:
                 ):
                     stable[p, e["source"]["k"]].append((e["name"], e["order"]))
     renamed = {(75, "\\mu"): "x_{75}"}  # Toda's name; our mu lies in stem 9
+    for k, gens in STABLE_85_86.items():
+        assert (3, k) not in stable
+        stable[3, k] = gens
     top = max(k for _, k in stable)
     for p in LAST:
         for k in range(1, min(LAST[p], top) + 1):
@@ -264,3 +272,24 @@ def test_stable_groups(data: dict[str, Any], groups: Groups) -> None:
                 if "[" not in x
             ]
             assert sorted(got) == sorted(stable[p, k]), (p, k)
+
+
+def test_stable_range_after_the_stem_79(
+    groups: Groups, left_out: set[tuple[int, int, int]]
+) -> None:
+    """From stem 80 on the table has the groups that Toda's (2.1.7) makes stable, k < 2(p-1)m - 2 on S^{2m-1}, and those of
+    the even spheres one above; it leaves out all the others. On odd spheres the generators are then the stable ones."""
+    for k in range(80, LAST[3] + 1):
+        for n in range(2, k + 3):
+            m = (n + 1) // 2 if n % 2 else n // 2
+            assert (k < 4 * m - 2) == ((3, n, k) not in left_out), (n, k)
+            if n % 2 and (3, n, k) not in left_out:
+                top = groups.get((3, k + 2, k), {})
+                assert {
+                    x.replace(f"({n})", ""): e["order"]
+                    for x, e in groups.get((3, n, k), {}).items()
+                } == {
+                    x.replace(f"({k + 2})", ""): e["order"]
+                    for x, e in top.items()
+                    if "[" not in x
+                }, (n, k)
