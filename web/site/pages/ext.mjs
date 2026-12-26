@@ -95,10 +95,10 @@ const checks = (c) =>
   (c ? "this is" : "this is, at τ = 1,") +
   ` the part of <a href="${LARGE.path}">the large table</a> up to stem ${LAST_STEM}, where it has every class. No chart was copied. ` +
   `It agrees with published data ${c ? `(${zenodo(6987157, "Isaksen–Wang–Xu")})` : `(${zenodo(8021736, "Beauvais-Feisthauer–Chatham–Chua")})`}, and up to stem + filtration 60 with ` +
-  `${REPO ? `<a href="${REPO}/blob/${B.version.commit}/scripts/ext_motivic.py">a second program of the atlas</a>` : "a second program of the atlas"}, ` +
+  `${REPO ? `<a href="${REPO}/blob/${B.version.commit}/scripts/tables/ext_motivic.py">a second program of the atlas</a>` : "a second program of the atlas"}, ` +
   `whose tables are <a href="/data/ext/classical-2.json" download>classical-2.json</a> and <a href="/data/ext/motivic-c-2.json" download>motivic-c-2.json</a>.</p>` +
   `<h2 id="names">The names</h2><p>They are those of ${zenodo(6987157, "Isaksen–Wang–Xu")}, whose chart over ℂ has the same classes. ` +
-  `${REPO ? `<a href="${REPO}/blob/${B.version.commit}/scripts/ext_names.py">A program</a>` : "A program"} finds which class has which name, from the degree, the ` +
+  `${REPO ? `<a href="${REPO}/blob/${B.version.commit}/scripts/tables/ext_names.py">A program</a>` : "A program"} finds which class has which name, from the degree, the ` +
   "torsion and the products with h₀, h₁, h₂. Where several classes share a place a name can belong to more than one of them: f₀ in stem 18, " +
   "for example, is as good a name for f₀ + h₀²h₂h₄. So there a name means the class only up to " +
   (c ? "multiples of τ and classes killed by a smaller power of τ" : "classes that over ℂ have a larger weight") +
@@ -405,11 +405,11 @@ page(EXT.motivic.path, {
       `every bound, by at most a factor ${powerOf2(Math.max(...[...BOUND_WITHOUT_TMF].map(([k, b]) => b - LARGE.stems.get(k).bound)))}.</li></ul>` +
       "<p>As a test the program was run with the known d₃ only up to stem 0, 30, 40, 60, 75 and 80. Up to stem 90 it never found a differential " +
       `that the published tables do not have. From stem 91 on nothing it found contradicts the dataset of Lin, Wang and Xu (${zenodo(14272279, "Zenodo 14272279")}): ` +
-      "d₂ has the same rank in every place where they have it. d₃ has it in 1,235 of the 1,236 places where both decide it (in 348 it is not zero). In the last place, in stem 173, they list a d₃ whose target is already hit by a d₂ of the " +
+      "d₂ has the same rank in every place where they have it. d₃ has it in 1,259 of the 1,260 places where both decide it (in 358 it is not zero). In the last place, in stem 173, they list a d₃ whose target is already hit by a d₂ of the " +
       `${zenodo(8021736, "published table")}, which is undecided in theirs. And nowhere does the program find more differentials than their data allow. Their data end at stem + filtration 261 ` +
       '(<a href="https://arxiv.org/abs/2412.10876">arXiv 2412.10876</a>). No person has refereed the argument yet.</p>' +
       "<p>The table of <code>algnov</code> has all 2,436 differentials of the published machine table, each from the same place with the same length, and its E₂ is " +
-      "what the table over ℂ predicts in all 42,195 degrees up to stem 180 that this table reaches. This compares numbers in each degree, not names of classes. The method is the one of the " +
+      "what the table over ℂ predicts in all 42,293 degrees up to stem 180 that this table reaches. This compares numbers in each degree, not names of classes. The method is the one of the " +
       "published table, Guozhen Wang’s, and no person has reviewed the program.</p>" +
       "<p>What some of the bounds rest on. This list and the table below it are about the bounds without tmf, the column <code>bound</code> of the file; the pages show " +
       "<code>bound_with_tmf</code>.</p><ul>" +
@@ -442,7 +442,7 @@ page(EXT.motivic.path, {
       "</tbody></table></div><p>" +
       (REPO
         ? `<a href="${REPO}/blob/${B.version.commit}/research/stem-bounds.md">The argument</a> · ` +
-          `<a href="${REPO}/blob/${B.version.commit}/scripts/ext_bounds.py">the program</a> · `
+          `<a href="${REPO}/blob/${B.version.commit}/scripts/tables/ext_bounds.py">the program</a> · `
         : "") +
       '<a href="/data/ext/stem-bounds-2.json" download>the bounds [JSON]</a></p>\n' +
       `<h2 id="ranges">The stems ${[...RANGES.keys()][0]} to ${[...RANGES.keys()].at(-1)} by the dataset of Lin, Wang and Xu</h2>` +

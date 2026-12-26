@@ -1,4 +1,4 @@
-"""The local PDF library (scripts/pdf_library.py): synthetic files, no PDF reader and no real paper."""
+"""The local PDF library (scripts/literature/pdf_library.py): synthetic files, no PDF reader and no real paper."""
 
 from __future__ import annotations
 
@@ -6,9 +6,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-import pdf_library
 import pytest
-from literature import shelf
+from literature import pdf_library, shelf
 from ruamel.yaml import YAML
 
 PREPRINT = {

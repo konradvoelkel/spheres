@@ -1,4 +1,4 @@
-"""The temporary reading list on /contribute/ (scripts/reading_list.py) exports bibliographic data only."""
+"""The temporary reading list on /contribute/ (scripts/literature/reading_list.py) exports bibliographic data only."""
 
 import json
 import sys
@@ -9,7 +9,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import reading_list  # noqa: E402
+from literature import reading_list  # noqa: E402
 from literature.campaign import Campaign  # noqa: E402
 
 ATLAS = "entries: []\nreferences:\n  - id: Known2001\n    title: A work already in the atlas\n"

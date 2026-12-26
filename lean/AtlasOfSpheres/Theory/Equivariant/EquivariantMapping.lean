@@ -1,6 +1,7 @@
 module
 
 public import AtlasOfSpheres.Theory.Simplicial.SingularPath
+public import TauCeti.Topology.CompactOpen
 
 /-!
 # Spaces of equivariant maps
@@ -32,26 +33,6 @@ namespace AtlasOfSpheres
 
 variable {H : Type*} {A B C K G : Type u} [TopologicalSpace A] [TopologicalSpace B]
   [TopologicalSpace C] [TopologicalSpace K] [TopologicalSpace G]
-
-/-- Restriction along a homotopy `Φ : I × B ⟶ A` is jointly continuous in the map and the time, for
-the compact-open topologies on all spaces. -/
-lemma continuous_comp_curry (Φ : C(I × B, A)) :
-    Continuous fun q : C(A, K) × I ↦ (q.1.comp Φ).curry q.2 := by
-  rw [ContinuousMap.continuous_compactOpen]
-  intro L hL U hU
-  rw [isOpen_iff_mem_nhds]
-  rintro ⟨f, t⟩ h
-  have hn : IsOpen ((f.comp Φ) ⁻¹' U) := hU.preimage (f.comp Φ).continuous
-  obtain ⟨u, v, hu, hv, htu, hLv, huv⟩ := generalized_tube_lemma (isCompact_singleton (x := t))
-    hL hn (by rintro ⟨_, b⟩ ⟨rfl, hb⟩; exact h hb)
-  obtain ⟨N, hN, hNu, hNc⟩ := local_compact_nhds (hu.mem_nhds (htu rfl))
-  have hc : IsCompact (Φ '' (N ×ˢ L)) := (hNc.prod hL).image Φ.continuous
-  have hf : {g : C(A, K) | Set.MapsTo g (Φ '' (N ×ˢ L)) U} ∈ 𝓝 f := by
-    refine (ContinuousMap.isOpen_setOfPred_mapsTo hc hU).mem_nhds ?_
-    rintro _ ⟨⟨s, b⟩, ⟨hs, hb⟩, rfl⟩
-    exact huv ⟨hNu hs, hLv hb⟩
-  filter_upwards [prod_mem_nhds hf hN] with q hq b hb
-  exact hq.1 ⟨(q.2, b), ⟨hq.2, hb⟩, rfl⟩
 
 /-- The continuous maps that commute with the given self-maps. -/
 def EqMaps (α : H → C(A, A)) (κ : H → C(K, K)) : Type u :=
@@ -100,7 +81,8 @@ def precompHomotopy (Φ : C(I × B, A)) (hΦ : ∀ t h b, Φ (t, β h b) = α h 
       continuous_toFun := (f.1.comp Φ).curry.continuous.subtype_mk _ }
   continuous_toFun := by
     have h₂ : Continuous fun q : EqMaps α κ × I ↦ (q.1.1.comp Φ).curry q.2 :=
-      (continuous_comp_curry Φ).comp (continuous_subtypeVal.prodMap continuous_id)
+      (ContinuousMap.continuous_comp_curry Φ).comp
+        (continuous_swap.comp (continuous_subtypeVal.prodMap continuous_id))
     exact ContinuousMap.continuous_of_continuous_uncurry _ (h₂.subtype_mk _)
 
 /-- Along an equivariant homotopy `Φ`, the restriction of `f` at time `t` takes `b` to

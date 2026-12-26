@@ -1,0 +1,237 @@
+// The Ext pages, and the stems and spheres with their generators.
+import { test, expect } from "@playwright/test";
+import { watch } from "./common.mjs";
+
+test("the Ext pages: a class of the chart leads to its line, τ = 1 to the other page, a stem to its classes", async ({
+  page,
+  baseURL,
+}) => {
+  const w = watch(page, baseURL);
+  await page.goto("/ext/classical/");
+  await page.locator('svg.ext-chart a[href="#c-14-4"]').click();
+  await expect(page).toHaveURL(/#c-14-4$/);
+  await expect(page.locator("#c-14-4")).toBeInViewport();
+  await expect(page.locator("#c-14-4 b")).toHaveText("d₀");
+  await page.locator("#c-14-4 a").click();
+  await expect(page).toHaveURL(/\/ext\/motivic-c\/#c-14-4-8$/);
+  await expect(page.locator("#c-14-4-8 b")).toHaveText("d₀");
+  await expect(page.locator("#gaps + p + div tbody tr")).toHaveCount(6);
+  await page.goto("/ext/classical/");
+  await expect(page.locator("svg.ext-chart")).toHaveCount(3);
+  await page.locator('svg.ext-chart a[href="#c-62-2"]').click();
+  await expect(page.locator("#c-62-2 b")).toHaveText("h₅²");
+  await page.goto("/classical-stable/stem/14/");
+  await expect(page.locator("#adams + p")).toContainText("5 classes");
+  await expect(page.locator("#adams + p")).toContainText("at most 2⁵ elements. It has 2²");
+  for (const path of ["/ext/", "/ext/classical/", "/ext/motivic-c/"]) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0);
+  }
+  const data = await (await page.request.get("/data/ext/classical-2.json")).json();
+  expect(data.rows.length).toBe(360);
+  // who computed a table, and what of it Lean has checked: 14 + 4 is in the range, stem 46 not
+  const both = ["computation by the atlas", "Lean-verified computation by the atlas"];
+  for (const [path, inside] of [
+    ["/ext/classical/", "#c-14-4"],
+    ["/ext/motivic-c/", "#c-14-4-8"],
+    ["/ext/mod-tau/", "#c-14-3-8"],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator(".computed-line .badge"), path).toHaveText(both);
+    await expect(page.locator(".computed-line").nth(1)).toContainText("stem + filtration ≤ 30");
+    await expect(page.locator(`${inside} .lean-mark`)).toHaveCount(1);
+    await expect(page.locator("#stem-46 + td .lean-mark")).toHaveCount(0);
+  }
+  for (const path of ["/ext/mod-tau/higher/", "/ext/mod-tau/2/", "/ext/odd/", "/ext/odd/3/"]) {
+    await page.goto(path);
+    await expect(page.locator(".computed-line .badge"), path).toHaveText(["computation by the atlas"]);
+    await expect(page.locator("li .lean-mark"), path).toHaveCount(0);
+  }
+  await page.locator(".computed-line .badge").click();
+  await expect(page).toHaveURL(/\/ext\/#labels$/);
+  expect(w.errors).toEqual([]);
+});
+
+test("the cofibre of τ: every differential of the chart is in the table, and a class leads to the page over ℂ", async ({
+  page,
+  baseURL,
+}) => {
+  const w = watch(page, baseURL);
+  await page.goto("/ext/mod-tau/");
+  await expect(page.locator("svg.ext-chart")).toHaveCount(3);
+  await page.locator('svg.ext-chart a[href="#c-15-1-8"]').click();
+  await expect(page.locator("#c-15-1-8")).toContainText("d₂ = h₀h₃²");
+  await expect(page.locator("#c-14-3-8")).toContainText("hit by d₂ of h₄");
+  await expect(page.locator("#c-5-3-3 .bar")).toHaveText("h₁⁴");
+  await page.locator("#c-5-3-3 a").click();
+  await expect(page).toHaveURL(/\/ext\/motivic-c\/#c-4-4-4$/);
+  // the small complexes: v₁ on the cofibre of 2, and from its class to the one on the top cell
+  await page.goto("/ext/mod-tau/2/");
+  await expect(page.locator("#c-2-1-1 b")).toHaveText("h₁[1]");
+  await page.locator('#c-19-4-10 a[href^="/ext/"]').click();
+  await expect(page).toHaveURL(/\/ext\/mod-tau\/#c-18-4-10$/);
+  await expect(page.locator("#c-18-4-10")).toContainText("d₂ = h₀²e₀");
+  // the stems 61 to 95: what is not settled is said, and a differential to stem 60 leads to the other page
+  await page.goto("/ext/mod-tau/2/higher/");
+  await expect(page.locator("#c-95-4-49")).toContainText("d₂ to d₁₄ vanish");
+  await page.locator('#stem-61 + td a[href^="/ext/mod-tau/2/#c-60-"]').first().click();
+  await expect(page).toHaveURL(/\/ext\/mod-tau\/2\/#c-60-/);
+  await expect(page.locator("li:target")).toContainText("hit by");
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of ["", "2/", "eta/", "nu/", "higher/", "2/higher/", "eta/higher/", "nu/higher/"]) {
+    await page.goto(`/ext/mod-tau/${path}`);
+    await expect(page.locator("svg.ext-chart")).toHaveCount(3);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0);
+    // every link to a line, on the same page or the one for the sphere, has its target
+    const ids = await page.locator("main [id]").evaluateAll((es) => es.map((e) => e.id));
+    const links = await page
+      .locator('main a[href^="#"], main svg a')
+      .evaluateAll((es) => es.map((e) => e.getAttribute("href").slice(1)));
+    expect(
+      links.filter((x) => !ids.includes(x)),
+      path,
+    ).toEqual([]);
+  }
+  expect(w.errors).toEqual([]);
+});
+
+test("the odd primes: one page per prime, and every link to a class has its line", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/ext/odd/");
+  await expect(page.locator("tbody").first().locator("tr")).toHaveCount(8);
+  await page.locator('tbody a[href="/ext/odd/3/"]').click();
+  await expect(page.locator("svg.ext-chart")).toHaveCount(1);
+  await expect(page.locator("#c-10-2 th")).toHaveText("β₁");
+  await expect(page.locator("#stem-34 + td + td")).toHaveText("1");
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const p of [3, 5, 7, 11, 13, 17, 19, 23]) {
+    await page.goto(`/ext/odd/${p}/`);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), String(p)).toBeLessThanOrEqual(0);
+    const ids = await page.locator("main [id]").evaluateAll((es) => es.map((e) => e.id));
+    const links = await page.locator('main a[href^="#"]').evaluateAll((es) => es.map((e) => e.getAttribute("href").slice(1)));
+    expect(links.filter((x) => !ids.includes(x)), String(p)).toEqual([]);
+  }
+  expect(w.errors).toEqual([]);
+});
+
+test("over ℝ: ten printed tables, with the power of ρ written, and no scrolling sideways on a phone", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/ext/motivic-r/");
+  await expect(page.locator("main table")).toHaveCount(10);
+  await expect(page.locator("#table-12 ~ .tablewrap").first().locator("tbody tr")).toHaveCount(10);
+  await expect(page.locator('main nav.subnav [aria-current="page"]')).toHaveText("Over ℝ");
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  expect(w.errors).toEqual([]);
+});
+
+test("Ext over ℝ: a chart for each coweight, and every circle leads to its class", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/ext/motivic-r/classes/");
+  await expect(page.locator("main svg.ext-chart[viewBox]")).toHaveCount(13);
+  const hrefs = await page.locator(".ext-chart a").evaluateAll((as) => as.map((a) => a.getAttribute("href").slice(1)));
+  const ids = new Set(await page.locator("main [id]").evaluateAll((es) => es.map((e) => e.id)));
+  expect(hrefs.length).toBeGreaterThan(300);
+  expect(hrefs.filter((x) => !ids.has(x))).toEqual([]);
+  await expect(page.locator('main nav.subnav [aria-current="page"]')).toHaveText("Over ℝ: classes");
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  expect(w.errors).toEqual([]);
+});
+
+test("the explainer: its numbers are the large table's, and the pages it serves link it", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/ext/explainer/");
+  await expect(page.locator("h1")).toHaveText("What a spectral sequence is, in plain words");
+  await expect(page.locator('main nav.subnav [aria-current="page"]')).toHaveText("In plain words");
+  // the worked stem: the same three numbers the large table shows for it
+  const bound = page.locator("#bound + p");
+  const large = await (await page.request.get("/data/ext/large-2.json")).json();
+  const stems = await (await page.request.get("/data/ext/stem-bounds-2.json")).json();
+  const [, e2, e3] = large.rows.find(([k]) => k === 126);
+  const [, , , b] = stems.rows.find(([k]) => k === 126);
+  await expect(bound).toContainText(`${e2} classes`);
+  await expect(bound).toContainText(`leave ${e3} of them`);
+  await expect(bound).toContainText(`leave ${b}`);
+  await expect(bound).toContainText("not known");
+  // the honest section: one small range of cmot is checked in Lean, and no claim beyond it
+  await expect(page.locator("#layers ~ ol li").nth(1)).toContainText("certificate");
+  await expect(page.locator("main")).toContainText("Beyond that range, and for products, differentials and algnov, nothing is.");
+  await expect(page.locator("main")).toContainText("they say nothing about the program elsewhere");
+  await expect(page.locator("main")).toContainText("they prove no stable stem.");
+  // the four pages that carry readers here
+  for (const [path, sel] of [
+    ["/ext/", "main p.lede"],
+    ["/tools/", "main p.lede"],
+    ["/lean/", "main p.lede"],
+    ["/classical-stable/stem/126/", "#adams + p"],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator(`${sel} a[href^="/ext/explainer/"]`), path).toHaveCount(1);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/ext/explainer/");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  expect(w.errors).toEqual([]);
+});
+
+test("the first unknown stable stem: the question as heading, the answers, and links to it", async ({
+  page,
+  baseURL,
+}) => {
+  const w = watch(page, baseURL);
+  await page.goto("/first-unknown-stable-stem/");
+  await expect(page.locator("h1")).toHaveText("What is the first unknown stable stem?");
+  await expect(page.locator("main p.lede")).toContainText("By the standard published table it is stem 84");
+  await expect(page.locator("#stem-84 + p")).toContainText("(ℤ/2)⁵ ⊕ (ℤ/3)²");
+  const stems = await (await page.request.get("/data/ext/stem-bounds-2.json")).json();
+  await expect(page.locator("#edge + p")).toContainText("From stem 95 on the atlas mostly has only bounds");
+  expect(stems.rows[0][0]).toBe(91);
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  for (const path of ["/classical-stable/", "/classical-stable/stem/85/", "/open/"]) {
+    await page.goto(path);
+    await expect(page.locator('main a[href="/first-unknown-stable-stem/"]'), path).toHaveCount(1);
+  }
+  expect(w.errors).toEqual([]);
+});
+
+test("the page of a stable stem to 60 names its generators and products (SPEC §13.52)", async ({ page }) => {
+  await page.goto("/classical-stable/stem/20/");
+  const rows = page.locator("table.elements tbody tr");
+  await expect(rows).toHaveCount(2);
+  await expect(rows.first().locator("td").first()).toHaveText("8");
+  await rows.first().locator("a").first().click();
+  await expect(page).toHaveURL(/\/ext\/classical\/#/);
+  await expect(page.locator(":target")).toHaveCount(1);
+  await page.goto("/classical-stable/stem/4/"); // zero: nothing to name
+  await expect(page.locator("#generators")).toHaveCount(0);
+  await page.goto("/classical-stable/stem/61/"); // beyond the table
+  await expect(page.locator("#generators")).toHaveCount(0);
+});
+
+test("the drawer gives the order of the 2-primary part on the integral base too (SPEC §2.3.2)", async ({ page }) => {
+  const dd = page.locator("#drawer dt", { hasText: /^Known$/ }).locator("xpath=following-sibling::dd[1]");
+  await page.goto("/classical-unstable/#cell=8_46"); // after Baer; the integral base has the 5-primary part only
+  await expect(dd).toContainText("2-primary torsion of order between");
+  await expect(dd.locator('a[href*="baer_orders_stems_33_50"]')).toBeVisible();
+  await page.goto("/classical-unstable/?base=two_primary#cell=8_46");
+  await expect(dd).toContainText("2-primary torsion of order between");
+  await expect(dd).toHaveCount(1); // once, on its own base
+  await page.goto("/classical-unstable/#cell=8_15"); // a whole group: nothing to add
+  await expect(page.locator("#drawer")).toBeVisible();
+  await expect(dd).toHaveCount(0);
+});
+
+test("the page of a sphere names Toda's generators at 2, and so does the drawer (SPEC §13.53)", async ({ page }) => {
+  await page.goto("/classical-unstable/s/7/");
+  const row = page.locator("table.elements tbody tr").filter({ has: page.locator('a[href="#pi-14"]') });
+  await expect(row.locator("td").nth(1)).toHaveText("8"); // sigma' has order 8
+  await row.locator('a[href*="/stem/7/"]').first().click(); // at 2; the generator at 3 links there too
+  await expect(page.locator("#generators")).toBeVisible();
+  await page.goto("/classical-unstable/s/35/"); // no table of generators reaches it
+  await expect(page.locator("#generators")).toHaveCount(0);
+  await page.goto("/classical-unstable/#cell=7_14");
+  await expect(page.getByText("at the prime 2:")).toBeVisible();
+});

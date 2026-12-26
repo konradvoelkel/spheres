@@ -22,4 +22,15 @@ theorem mexc_g2_pi2_weight_4 (k : Type*) [Field k] [PerfectField k] [Infinite k]
   sorry
 -- ATLAS-STUB-END: mexc_g2_pi2_weight_4
 
+-- ATLAS-STUB-BEGIN: mexc_g2_pi2_weight_1_rondigs  sha256:31d088da3feb2a9c
+/-- Atlas `mexc_g2_pi2_weight_1_rondigs`: $`\pi_{3,1}(G_2)` with $`\mathbf{S}_4=\KM_4/6`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Value: `K^M_3/3`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/e/mexc_g2_pi2_weight_1_rondigs/). -/
+theorem mexc_g2_pi2_weight_1_rondigs (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) :
+    AbSheaf.Iso (UnstablePi k (MotG2 k) 3 1) (AbSheaf.modN (KMSm k 3) 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_g2_pi2_weight_1_rondigs
+
 end AtlasOfSpheres.MotivicExceptional

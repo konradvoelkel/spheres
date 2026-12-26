@@ -1,4 +1,4 @@
-"""`scripts/ext_pages.py` on small made-up pages: the program itself needs published data that are not in the repository."""
+"""`scripts/tables/ext_pages.py` on small made-up pages: the program itself needs published data that are not in the repository."""
 
 from __future__ import annotations
 

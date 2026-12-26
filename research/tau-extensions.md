@@ -1,6 +1,6 @@
 # Hidden extensions across τ, and the ledger with proof trees
 
-> 2026-12-24. **Built and tested blind:** proof trees (`scripts/proof_trace.py`, `scripts/replay_proofs.py`), linearity over τ as a product in rule P, and `scripts/tau_extensions.py`.
+> 2026-12-24. **Built and tested blind:** proof trees (`scripts/stems/proof_trace.py`, `scripts/stems/replay_proofs.py`), linearity over τ as a product in rule P, and `scripts/stems/tau_extensions.py`.
 > The arguments of §2 to §4 are ours and nobody has refereed them. No value of the atlas changes; the results beyond stem 90 are in §6 only. What is open is in §7.
 
 This is the first of the two ways of `stems-procedure.md` §8, chosen by Konrad on 2026-12-24. The second, a general engine for several spectra, is a plan for later: `several-spectra-plan.md`.
@@ -92,6 +92,7 @@ These are extensions over ℂ. Whether one of them changes the order or the shap
 
 ## 7. Limits and what is open
 
+- The program reads the proof trees of the old ledger, which is no longer the reference (`several-spectra-plan.md` §9); it is to be moved to the engine.
 - **The premises of an extension that the count forces are not complete** (a second reader, 2026-12-25): the facts that prove the other candidates to be zero are used but not listed, so such an extension cannot be replayed from its premises alone.
 - **Why 34 of 65 are missing.** A single open class in a degree is a joker in the count. Found are 15 of 22 hidden τ extensions to stem 59, 11 of 28 from 60 to 80, 5 of 15 from 81 to 90. More differentials (next steps 3 and 4 of `stems-procedure.md` §7) help directly.
 - The count uses dimensions only. The maps by 2, η, ν commute with all three maps and could exclude pairings. Not built.
@@ -103,7 +104,7 @@ These are extensions over ℂ. Whether one of them changes the order or the shap
 
 ```bash
 # the ledger, options as in stems-procedure.md §10; then, with the same options
-uv run python scripts/replay_proofs.py --facts DIR/facts.csv --jobs 6 ...          # under two minutes
-uv run python scripts/tau_extensions.py --facts DIR/facts.csv --out OUT ...        # under a minute
+uv run python scripts/stems/replay_proofs.py --facts DIR/facts.csv --jobs 6 ...          # under two minutes
+uv run python scripts/stems/tau_extensions.py --facts DIR/facts.csv --out OUT ...        # under a minute
 uv run pytest tests/test_proof_trace.py tests/test_tau_extensions.py
 ```

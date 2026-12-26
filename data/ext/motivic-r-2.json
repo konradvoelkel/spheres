@@ -1,6 +1,6 @@
 {
  "kind": "rho-Bockstein differentials from Ext over C to Ext over R at the prime 2, by degree",
- "program": "scripts/ext_motivic_r.py",
+ "program": "scripts/tables/ext_motivic_r.py",
  "stem_plus_filtration_of_the_target_to": 45,
  "coweight_to": 13,
  "generators": 488,

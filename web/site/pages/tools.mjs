@@ -98,10 +98,10 @@ const COST =
     ([time, t]) =>
       `<li><strong>${time}</strong> to stem + filtration about ${t}: stem ${classicalTo(t)}, over ℂ stem ${t / 2}</li>`,
   ).join("") +
-  `</ul><p>This is a rough extrapolation, and in practice it takes longer. The one run that went further, in parts to ${LARGE.tmax}, would take about 29 hours by this rule, and it took about 60: ` +
-  "with restarts, beside other programs, and up to 231 with an older version that needed more than an hour up to 202. The last part, from 252 to 267, took 31 hours in place of 18. 64 GB of RAM get in the way: " +
+  `</ul><p>This is a rough extrapolation, and in practice it takes longer. The one run that went further, in parts to ${LARGE.tmax}, would take about 33 hours by this rule, and it took about 70: ` +
+  "with restarts, beside other programs, and up to 231 with an older version that needed more than an hour up to 202. The last part, from 252 on, took 41 hours in place of 22. 64 GB of RAM get in the way: " +
   "from about 250 on the program has to read its stored results from the disk, which is slower. And its own data reached 49 GB for a short time, with four degrees at once, in the degrees 264 to 267. " +
-  "So beyond that it has to work on fewer degrees at once, which is slower too. The 24 GB of the graphics card last longer. Beyond 280 the program itself would need a change. The graphics card is busy only " +
+  "So 268 and 269 were computed two at once, with a peak of 38 GB, which is slower too. The 24 GB of the graphics card last longer. Beyond 280 the program itself would need a change. The graphics card is busy only " +
   "about a third of the time.</p>" +
   `<details><summary>The numbers</summary><div class="tablewrap"><table class="pg-numbers"><thead><tr><th scope="col" rowspan="2">Stem</th><th scope="col" rowspan="2">Stem + filtration</th>` +
   `${RUNS.map((r) => `<th scope="colgroup" colspan="3">${r.name}, set to ${r.target}</th>`).join("")}<th scope="colgroup" colspan="${SHORT.length}">Set to 151 (without the GPU: 120)</th></tr><tr>` +
@@ -133,7 +133,7 @@ const OURS =
   '<a href="/ext/#method">How Ext is computed</a> in general is explained on the Ext page.</p>' +
   `<p>On one computer (8 processor cores, an RTX 4090) it takes about ${Math.round(SHORT[3][1][degree.indexOf(132)])} seconds up to stem + filtration 132, the range of the machine ` +
   `table of Isaksen, Wang and Xu, about ${Math.round(T16[last] / 60)} minutes up to ${degree[last]}. The large table comes from a run in parts to ${LARGE.tmax}: about nine hours to 231, ` +
-  `with pauses and with an older, slower version, and about 50 more hours from there on. The program stores its state, so a longer run goes on from a ` +
+  `with pauses and with an older, slower version, and about 60 more hours from there on. The program stores its state, so a longer run goes on from a ` +
   `shorter one. <a href="${LARGE.path}#sources">What was checked</a> is said with the table.</p>` +
   `<p><a href="${SPEED}">What it costs and why it is fast</a>: the measured times and memory for each stem, how far it would get, and the five steps ` +
   "that save the time.</p>\n" +
