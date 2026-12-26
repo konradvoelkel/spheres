@@ -2176,7 +2176,7 @@ vocabularies:
         - {ref: BrunerRognes2021, locator: '§9.3 and Proposition 9.21 (p. 333)', note: 'q₀: tmf → ko, 2-localized or 2-completed; B ↦ B, C ↦ −AB, and B_k, C_k, D_k, M ↦ 0'}
       verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26'}
     - id: unit_k1_2
-      label: Unit map to the $K(1)$-local sphere at $p=2$
+      label: Unit map to $L_{K(1)}\mathbb{S}$, $p=2$
       kind: unit_k1_2
       from: classical_stable
       to: classical_spectra
@@ -2189,7 +2189,7 @@ vocabularies:
         - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
       verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26'}
     - id: unit_k1_3
-      label: Unit map to the $K(1)$-local sphere at $p=3$
+      label: Unit map to $L_{K(1)}\mathbb{S}$, $p=3$
       kind: unit_k1_3
       from: classical_stable
       to: classical_spectra
@@ -2202,7 +2202,7 @@ vocabularies:
         - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
       verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26'}
     - id: unit_k1_5
-      label: Unit map to the $K(1)$-local sphere at $p=5$
+      label: Unit map to $L_{K(1)}\mathbb{S}$, $p=5$
       kind: unit_k1_5
       from: classical_stable
       to: classical_spectra
@@ -2215,7 +2215,7 @@ vocabularies:
         - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
       verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26'}
     - id: unit_k1_7
-      label: Unit map to the $K(1)$-local sphere at $p=7$
+      label: Unit map to $L_{K(1)}\mathbb{S}$, $p=7$
       kind: unit_k1_7
       from: classical_stable
       to: classical_spectra
@@ -8726,7 +8726,7 @@ rules:
     added: '2026-12-26'
   - id: k1_odd_zero
     atlas: classical_spectra
-    title: '$\pi_k(L_{K(1)}\mathbb{S})=0$ at an odd prime $p$ outside the degrees $0$ and $2(p-1)j-1$'
+    title: 'Zero groups of $L_{K(1)}\mathbb{S}$ at the odd primes'
     kind: vanishing
     where: e >= 103 and k != 0 and (k + 1) % (2 * (e - 101)) != 0
     base: {id: integral}
@@ -11287,12 +11287,12 @@ map_rules:
   - id: unit_k1_2_onto
     title: 'The unit map to the $K(1)$-local sphere at $p=2$ is split onto in degrees $k\geq2$'
     map: unit_k1_2
-    where: k >= 2
+    where: k >= 2 and (k % 8 <= 3 or k % 8 == 7)
     property: split_surjective
     base: {id: integral}
     status: proved
     statement: >-
-      For $k\geq2$ the map $\pi^s_k\to\pi_k(L_{K(1)}\mathbb{S})$ at $p=2$ is onto and has a section. The groups $\pi_k(L_{K(1)}\mathbb{S})$ are so the $v_1$-periodic part of the stable stem at $2$: the image of $J$ and, for $k\equiv1,2\pmod8$, the elements $\mu_k$ and $\eta\mu_{k-1}$.
+      For $k\geq2$ the map $\pi^s_k\to\pi_k(L_{K(1)}\mathbb{S})$ at $p=2$ is onto and has a section. The groups $\pi_k(L_{K(1)}\mathbb{S})$ are so the $v_1$-periodic part of the stable stem at $2$: the image of $J$ and, for $k\equiv1,2\pmod8$, the elements $\mu_k$ and $\eta\mu_{k-1}$. The rule lists the degrees in which the target is not $0$.
     citations:
       - {ref: Bousfield1979, locator: 'Proof of Proposition 4.2 and Theorem 4.3 (p. 268), with the triangles on p. 267', note: 'e: S → j_(p) is a splittable epimorphism on π_m for m > 0; S → J̃_(p) is the localization at K-theory with coefficients ℤ_(p)'}
       - {ref: BrunerRognes2021, locator: 'Lemma 11.46 (p. 435) and Theorem 11.47 (p. 436)', role: confirmation, note: 'the same groups for the connective image-of-J spectrum j, and S → j onto with an additive section'}
@@ -11326,12 +11326,12 @@ map_rules:
   - id: unit_k1_3_onto
     title: 'The unit map to the $K(1)$-local sphere at $p=3$ is split onto in positive degrees'
     map: unit_k1_3
-    where: k >= 1
+    where: k >= 1 and (k + 1) % 4 == 0
     property: split_surjective
     base: {id: integral}
     status: proved
     statement: >-
-      For $k\geq1$ the map $\pi^s_k\to\pi_k(L_{K(1)}\mathbb{S})$ at $p=3$ is onto and has a section: its restriction to the $p$-primary part of the image of $J$ is an isomorphism.
+      For $k\geq1$ the map $\pi^s_k\to\pi_k(L_{K(1)}\mathbb{S})$ at $p=3$ is onto and has a section: its restriction to the $p$-primary part of the image of $J$ is an isomorphism. The rule lists the degrees in which the target is not $0$.
     citations:
       - {ref: Bousfield1979, locator: 'Proof of Proposition 4.2 and Theorem 4.3 (p. 268), with the triangles on p. 267', note: 'e: S → j_(p) is a splittable epimorphism on π_m for m > 0; S → J̃_(p) is the localization at K-theory with coefficients ℤ_(p)'}
       - {ref: Ravenel1984, locator: 'Theorem 8.10(c) (p. 391)', role: confirmation, note: 'the positive-dimensional part of π_*L₁S⁰ is the isomorphic image of the image of J'}
@@ -11365,12 +11365,12 @@ map_rules:
   - id: unit_k1_5_onto
     title: 'The unit map to the $K(1)$-local sphere at $p=5$ is split onto in positive degrees'
     map: unit_k1_5
-    where: k >= 1
+    where: k >= 1 and (k + 1) % 8 == 0
     property: split_surjective
     base: {id: integral}
     status: proved
     statement: >-
-      For $k\geq1$ the map $\pi^s_k\to\pi_k(L_{K(1)}\mathbb{S})$ at $p=5$ is onto and has a section: its restriction to the $p$-primary part of the image of $J$ is an isomorphism.
+      For $k\geq1$ the map $\pi^s_k\to\pi_k(L_{K(1)}\mathbb{S})$ at $p=5$ is onto and has a section: its restriction to the $p$-primary part of the image of $J$ is an isomorphism. The rule lists the degrees in which the target is not $0$.
     citations:
       - {ref: Bousfield1979, locator: 'Proof of Proposition 4.2 and Theorem 4.3 (p. 268), with the triangles on p. 267', note: 'e: S → j_(p) is a splittable epimorphism on π_m for m > 0; S → J̃_(p) is the localization at K-theory with coefficients ℤ_(p)'}
       - {ref: Ravenel1984, locator: 'Theorem 8.10(c) (p. 391)', role: confirmation, note: 'the positive-dimensional part of π_*L₁S⁰ is the isomorphic image of the image of J'}
@@ -11404,12 +11404,12 @@ map_rules:
   - id: unit_k1_7_onto
     title: 'The unit map to the $K(1)$-local sphere at $p=7$ is split onto in positive degrees'
     map: unit_k1_7
-    where: k >= 1
+    where: k >= 1 and (k + 1) % 12 == 0
     property: split_surjective
     base: {id: integral}
     status: proved
     statement: >-
-      For $k\geq1$ the map $\pi^s_k\to\pi_k(L_{K(1)}\mathbb{S})$ at $p=7$ is onto and has a section: its restriction to the $p$-primary part of the image of $J$ is an isomorphism.
+      For $k\geq1$ the map $\pi^s_k\to\pi_k(L_{K(1)}\mathbb{S})$ at $p=7$ is onto and has a section: its restriction to the $p$-primary part of the image of $J$ is an isomorphism. The rule lists the degrees in which the target is not $0$.
     citations:
       - {ref: Bousfield1979, locator: 'Proof of Proposition 4.2 and Theorem 4.3 (p. 268), with the triangles on p. 267', note: 'e: S → j_(p) is a splittable epimorphism on π_m for m > 0; S → J̃_(p) is the localization at K-theory with coefficients ℤ_(p)'}
       - {ref: Ravenel1984, locator: 'Theorem 8.10(c) (p. 391)', role: confirmation, note: 'the positive-dimensional part of π_*L₁S⁰ is the isomorphic image of the image of J'}

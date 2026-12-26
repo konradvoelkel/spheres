@@ -846,6 +846,7 @@ test("drawer: value and source, then the other atlases grouped by atlas, then st
     "C₂-equivariant, stable",
     "Rotation groups",
     "Classical, unstable",
+    "Classical spectra",
   ]);
   const more = d.locator("section.links > details.more").first();
   await expect(more.locator("> summary")).toContainText(/^\+\d+ more \((\d+ with )?nothing recorded about the map\)$/); // counts grow with the data; some links may have a recorded map
@@ -2285,7 +2286,7 @@ test("item page: the other atlases in a few lines, about a quarter of the page's
   const html = await (await request.get("/classical-stable/e/classical_stable_pi_61/")).text();
   const body = html.slice(html.indexOf("<body"));
   const sec = html.slice(html.indexOf("<h2>In the other atlases</h2>"), html.indexOf('<h2 id="lean">'));
-  expect(extractedWords(sec) / extractedWords(body)).toBeLessThan(0.31); // 0.25 until the window of the stable atlas grew to 67, 0.27 until that of the unstable one grew to S^90
+  expect(extractedWords(sec) / extractedWords(body)).toBeLessThan(0.36); // 0.25 until the window of the stable atlas grew to 67, 0.27 until that of the unstable one grew to S^90, 0.31 until the seven unit maps to other spectra, folded away where nothing is recorded
   expect(sec.match(/for p = /g)?.length).toBe(3); // three lines name the primes, once each
   expect(sec).toContain(">2</a>, <a ");
   expect(sec).toMatch(/<details class="more"><summary>And \d+ links about whose map nothing is recorded<\/summary>/);
