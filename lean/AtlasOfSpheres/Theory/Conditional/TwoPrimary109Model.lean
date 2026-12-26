@@ -23,60 +23,69 @@ variable {G P : Type} [AddCommGroup G] [AddCommGroup P]
 
 section In
 
-/-- The graded group of a filtration, in the stem $`n` only. -/
-def gradedInX (n : ℤ) (F : FiniteFiltration G) (x : ℤ × ℤ) : AddCommGrpCat.{0} :=
-  if x.1 = n then (FilteredObject.gr x.2).obj (filteredObject F) else AddCommGrpCat.of PUnit
+/-- The graded group of a filtration in the stem $`n`, and in the other stems the groups $`Y`, by
+default zero. -/
+def gradedInX (n : ℤ) (F : FiniteFiltration G)
+    (Y : ℤ × ℤ → AddCommGrpCat.{0} := fun _ ↦ AddCommGrpCat.of PUnit)
+    (x : ℤ × ℤ) : AddCommGrpCat.{0} :=
+  if x.1 = n then (FilteredObject.gr x.2).obj (filteredObject F) else Y x
 
 /-- The same as a spectral sequence without differentials. -/
-def gradedIn (n : ℤ) (F : FiniteFiltration G) : StemSpectralSequence := constant (gradedInX n F)
+def gradedIn (n : ℤ) (F : FiniteFiltration G)
+    (Y : ℤ × ℤ → AddCommGrpCat.{0} := fun _ ↦ AddCommGrpCat.of PUnit) :
+    StemSpectralSequence := constant (gradedInX n F Y)
+
+variable {Y : ℤ × ℤ → AddCommGrpCat.{0}}
 
 lemma gradedInX_eq {n : ℤ} (F : FiniteFiltration G) {x : ℤ × ℤ} (h : x.1 = n) :
-    gradedInX n F x = (FilteredObject.gr x.2).obj (filteredObject F) := ite_eq_left h
+    gradedInX n F Y x = (FilteredObject.gr x.2).obj (filteredObject F) := ite_eq_left h
 
 lemma card_gradedInX {n : ℤ} (F : FiniteFiltration G) {x : ℤ × ℤ} (h : x.1 ≠ n) :
-    Nat.card (gradedInX n F x) = 1 := by
+    Nat.card (gradedInX n F (x := x)) = 1 := by
   rw [gradedInX, ite_eq_right h]
   exact Nat.card_unique (α := PUnit)
 
 /-- The projection to the stem $`n`, at one position. -/
-def toInX (n : ℤ) (F : FiniteFiltration G) (x : ℤ × ℤ) :
-    (FilteredObject.gr x.2).obj (filteredObject F) ⟶ gradedInX n F x :=
+def toInX (n : ℤ) (F : FiniteFiltration G) (Y : ℤ × ℤ → AddCommGrpCat.{0}) (x : ℤ × ℤ) :
+    (FilteredObject.gr x.2).obj (filteredObject F) ⟶ gradedInX n F Y x :=
   if h : x.1 = n then eqToHom (gradedInX_eq F h).symm else 0
 
 /-- The inclusion of the stem $`n`, at one position. -/
-def ofInX (n : ℤ) (F : FiniteFiltration G) (x : ℤ × ℤ) :
-    gradedInX n F x ⟶ (FilteredObject.gr x.2).obj (filteredObject F) :=
+def ofInX (n : ℤ) (F : FiniteFiltration G) (Y : ℤ × ℤ → AddCommGrpCat.{0}) (x : ℤ × ℤ) :
+    gradedInX n F Y x ⟶ (FilteredObject.gr x.2).obj (filteredObject F) :=
   if h : x.1 = n then eqToHom (gradedInX_eq F h) else 0
 
 lemma toInX_eq {n : ℤ} (F : FiniteFiltration G) {x : ℤ × ℤ} (h : x.1 = n) :
-    toInX n F x = eqToHom (gradedInX_eq F h).symm := dite_eq_left h
+    toInX n F Y x = eqToHom (gradedInX_eq F h).symm := dite_eq_left h
 
 lemma ofInX_eq {n : ℤ} (F : FiniteFiltration G) {x : ℤ × ℤ} (h : x.1 = n) :
-    ofInX n F x = eqToHom (gradedInX_eq F h) := dite_eq_left h
+    ofInX n F Y x = eqToHom (gradedInX_eq F h) := dite_eq_left h
 
 /-- The projection to the stem $`n`. -/
-def toIn (n : ℤ) (F : FiniteFiltration G) : graded F ⟶ gradedIn n F := constantMap (toInX n F)
+def toIn (n : ℤ) (F : FiniteFiltration G) (Y : ℤ × ℤ → AddCommGrpCat.{0}) :
+    graded F ⟶ gradedIn n F Y := constantMap (toInX n F Y)
 
 /-- The inclusion of the stem $`n`. -/
-def ofIn (n : ℤ) (F : FiniteFiltration G) : gradedIn n F ⟶ graded F := constantMap (ofInX n F)
+def ofIn (n : ℤ) (F : FiniteFiltration G) (Y : ℤ × ℤ → AddCommGrpCat.{0}) :
+    gradedIn n F Y ⟶ graded F := constantMap (ofInX n F Y)
 
 variable {n : ℤ} {F : FiniteFiltration G}
 
-lemma isIso_ofIn {x : ℤ × ℤ} (h : x.1 = n) : IsIso ((ofIn n F).limitPageMap x) := by
-  have h1 := SpectralSequence.Hom.limitPageMap_comp_limitPageIsoPageX_hom (ofIn n F) x 2 le_rfl
+lemma isIso_ofIn {x : ℤ × ℤ} (h : x.1 = n) : IsIso ((ofIn n F Y).limitPageMap x) := by
+  have h1 := SpectralSequence.Hom.limitPageMap_comp_limitPageIsoPageX_hom (ofIn n F Y) x 2 le_rfl
     (stabilisesAt_constant _ x) (stabilisesAt_constant _ x)
-  have h2 : IsIso (((ofIn n F).hom 2 le_rfl).f x) := by
-    change IsIso (ofInX n F x)
+  have h2 : IsIso (((ofIn n F Y).hom 2 le_rfl).f x) := by
+    change IsIso (ofInX n F Y x)
     rw [ofInX_eq F h]
     infer_instance
   exact IsIso.of_isIso_fac_right (h1.trans rfl)
 
 lemma toIn_ofIn {x : ℤ × ℤ} (h : x.1 = n) :
-    (toIn n F).limitPageMap x ≫ (ofIn n F).limitPageMap x = 𝟙 _ := by
-  have h1 := SpectralSequence.Hom.limitPageMap_comp_limitPageIsoPageX_hom (toIn n F ≫ ofIn n F) x 2
-    le_rfl (stabilisesAt_constant _ x) (stabilisesAt_constant _ x)
-  have h2 : ((toIn n F ≫ ofIn n F).hom 2 le_rfl).f x = 𝟙 _ := by
-    change toInX n F x ≫ ofInX n F x = 𝟙 _
+    (toIn n F Y).limitPageMap x ≫ (ofIn n F Y).limitPageMap x = 𝟙 _ := by
+  have h1 := SpectralSequence.Hom.limitPageMap_comp_limitPageIsoPageX_hom
+    (toIn n F Y ≫ ofIn n F Y) x 2 le_rfl (stabilisesAt_constant _ x) (stabilisesAt_constant _ x)
+  have h2 : ((toIn n F Y ≫ ofIn n F Y).hom 2 le_rfl).f x = 𝟙 _ := by
+    change toInX n F Y x ≫ ofInX n F Y x = 𝟙 _
     rw [toInX_eq F h, ofInX_eq F h, eqToHom_trans, eqToHom_refl]
   rw [h2] at h1
   rw [← SpectralSequence.limitPageMap_comp]
@@ -86,26 +95,29 @@ variable (n F)
 
 /-- *The group with this filtration is a limit*, with its graded group in the stem $`n` only. -/
 def realizeIn (N : StemSpectralSequence) {b : ℤ} (hb : 2 ≤ b)
-    (hN : ∀ x, Nat.card (N.group b x) = 1) : ConvergingStem n where
-  E := N.add (gradedIn n F)
+    (hN : ∀ x, Nat.card (N.group b x) = 1)
+    (Y : ℤ × ℤ → AddCommGrpCat.{0} := fun _ ↦ AddCommGrpCat.of PUnit) : ConvergingStem n where
+  E := N.add (gradedIn n F Y)
   H _ := filteredObject F
   V :=
     { hasLimitPageAt := fun _ _ ↦ inferInstance
       comparison := fun x hx ↦
-        have := isIso_sndHom N (gradedIn n F) hb hN x
-        have := isIso_ofIn (F := F) (neg_inj.1 (Set.mem_singleton_iff.1 hx))
-        asIso ((sndHom N (gradedIn n F)).limitPageMap x) ≪≫ asIso ((ofIn n F).limitPageMap x) ≪≫
+        have := isIso_sndHom N (gradedIn n F Y) hb hN x
+        have := isIso_ofIn (Y := Y) (F := F) (neg_inj.1 (Set.mem_singleton_iff.1 hx))
+        asIso ((sndHom N (gradedIn n F Y)).limitPageMap x) ≪≫ asIso ((ofIn n F Y).limitPageMap x) ≪≫
           (graded F).limitPageIsoPageX x 2 le_rfl (stabilisesAt_constant _ x)
       isZero_gr := fun _ hm s h ↦ (h ⟨(n, s), rfl, (Set.mem_singleton_iff.1 hm).symm⟩).elim }
 
 /-- The map from the graded group alone. -/
 def intoIn (N : StemSpectralSequence) {b : ℤ} (hb : 2 ≤ b)
-    (hN : ∀ x, Nat.card (N.group b x) = 1) : realizeOnly n F ⟶ realizeIn n F N hb hN where
-  f := sndHom none (graded F) ≫ toIn n F ≫ inrHom N (gradedIn n F)
+    (hN : ∀ x, Nat.card (N.group b x) = 1)
+    (Y : ℤ × ℤ → AddCommGrpCat.{0} := fun _ ↦ AddCommGrpCat.of PUnit) :
+    realizeOnly n F ⟶ realizeIn n F N hb hN Y where
+  f := sndHom none (graded F) ≫ toIn n F Y ≫ inrHom N (gradedIn n F Y)
   h _ := 𝟙 _
   comm x hx := by
-    have h3 : (sndHom none (graded F) ≫ toIn n F ≫ inrHom N (gradedIn n F)).limitPageMap x ≫
-        (sndHom N (gradedIn n F)).limitPageMap x ≫ (ofIn n F).limitPageMap x =
+    have h3 : (sndHom none (graded F) ≫ toIn n F Y ≫ inrHom N (gradedIn n F Y)).limitPageMap x ≫
+        (sndHom N (gradedIn n F Y)).limitPageMap x ≫ (ofIn n F Y).limitPageMap x =
           (sndHom none (graded F)).limitPageMap x := by
       rw [← Category.assoc, ← SpectralSequence.limitPageMap_comp, Category.assoc, Category.assoc,
         inrHom_sndHom, Category.comp_id, SpectralSequence.limitPageMap_comp, Category.assoc,
@@ -119,10 +131,10 @@ def intoIn (N : StemSpectralSequence) {b : ℤ} (hb : 2 ≤ b)
 variable {n F} {N : StemSpectralSequence} {b : ℤ} {hb : 2 ≤ b}
   {hN : ∀ x, Nat.card (N.group b x) = 1}
 
-lemma step_realizeIn (s : ℤ) : step (realizeIn n F N hb hN) (-n) s = F.stage s :=
+lemma step_realizeIn (s : ℤ) : step (realizeIn n F N hb hN Y) (-n) s = F.stage s :=
   step_realize (n := n) (hb := le_rfl) (hN := card_none 2 le_rfl) s
 
-lemma isFinite_realizeIn : (realizeIn n F N hb hN).IsFinite where
+lemma isFinite_realizeIn : (realizeIn n F N hb hN Y).IsFinite where
   zero := (step_realizeIn 0).trans F.stage_zero
   exists_eq_bot := by
     obtain ⟨M, hM⟩ := F.exists_stage_eq_bot
@@ -130,16 +142,16 @@ lemma isFinite_realizeIn : (realizeIn n F N hb hN).IsFinite where
 
 /-- A class from the graded group that detects something of higher filtration is zero. -/
 lemma eq_zero_of_detects_intoIn {t : ℤ} {a : ((realizeOnly n F).E.page 2 le_rfl).X (n, t)} {p : G}
-    (h : DetectsAt (X := realizeIn n F N hb hN) t (onPageTwo (intoIn n F N hb hN) t a) p)
+    (h : DetectsAt (X := realizeIn n F N hb hN Y) t (onPageTwo (intoIn n F N hb hN Y) t a) p)
     (hp : p ∈ F.stage (t + 1)) : a = 0 := by
   obtain ⟨p', -, hp'⟩ := exists_detects_realizeOnly t a
-  have h1 : DetectsAt (X := realizeIn n F N hb hN) t (onPageTwo (intoIn n F N hb hN) t a) p' :=
-    hp'.map (intoIn n F N hb hN)
-  have h2 : DetectsAt (X := realizeIn n F N hb hN) t 0 (p' - p) := by
+  have h1 : DetectsAt (X := realizeIn n F N hb hN Y) t (onPageTwo (intoIn n F N hb hN Y) t a) p' :=
+    hp'.map (intoIn n F N hb hN Y)
+  have h2 : DetectsAt (X := realizeIn n F N hb hN Y) t 0 (p' - p) := by
     have := Detects.sub h1 h
     rwa [sub_self] at this
   have h3 := (step_realizeIn (hN := hN) (t + 1)).le
-    ((Detects.mem_next_iff (X := realizeIn n F N hb hN) (x := (n, t)) h2).2 (zero_mem _))
+    ((Detects.mem_next_iff (X := realizeIn n F N hb hN Y) (x := (n, t)) h2).2 (zero_mem _))
   refine eq_zero_of_detects_realizeOnly hp' ?_
   exact (congrArg (· ∈ F.stage (t + 1)) (sub_add_cancel (G := G) p' p)).mp (add_mem h3 hp)
 
@@ -149,17 +161,18 @@ def modelLiftRows {D : FiniteFiltration P} (i : P →+ G) (hi : ∀ s, ∀ y ∈
     (L : List (ℤ × ℤ)) (t : ℕ) (hcard : targets L t ≠ 0 → Nat.card (F.Gr t) = 2 ^ targets L t)
     (h0 : targets L t ≠ 0 →
       ∀ p ∈ F.stage t, ∃ y ∈ D.stage t, p - i y ∈ F.stage (t + 1)) :
-    MapRows (modelHom (N := none) n le_rfl (card_none 2 le_rfl) i hi ≫ intoIn n F N hb hN) L t where
-  R := if targets L t = 0 then ⊥ else (onPageTwo (intoIn n F N hb hN) t).range
+    MapRows (modelHom (N := none) n le_rfl (card_none 2 le_rfl) i hi ≫
+      intoIn n F N hb hN Y) L t where
+  R := if targets L t = 0 then ⊥ else (onPageTwo (intoIn n F N hb hN Y) t).range
   card_R := by
     split_ifs with h
     · rw [h, pow_zero, AddSubgroup.card_bot]
     · rw [← hcard h, ← card_realizeOnly (n := n) (t : ℤ)]
       refine (Nat.card_congr (AddMonoidHom.ofInjective
         ((injective_iff_map_eq_zero _).2 fun a ha ↦ ?_)).toEquiv).symm
-      refine eq_zero_of_detects_intoIn (hb := hb) (hN := hN) (p := 0) ?_ (zero_mem _)
+      refine eq_zero_of_detects_intoIn (hb := hb) (hN := hN) (Y := Y) (p := 0) ?_ (zero_mem _)
       rw [ha]
-      exact Detects.zero_of_mem_next (X := realizeIn n F N hb hN) (x := (n, (t : ℤ)))
+      exact Detects.zero_of_mem_next (X := realizeIn n F N hb hN Y) (x := (n, (t : ℤ)))
         (Set.mem_singleton _) (zero_mem _)
   J := ⊥
   J_eq_bot _ := rfl
@@ -177,20 +190,21 @@ def modelLiftRows {D : FiniteFiltration P} (i : P →+ G) (hi : ∀ s, ∀ y ∈
         hc.map (modelHom (N := none) n le_rfl (card_none 2 le_rfl) i hi)
       have h2 := sub_eq_zero.1 (eq_zero_of_detects_realizeOnly (Detects.sub ha h1) hpy)
       refine ⟨c, mem_permanentCycles hc, (AddSubgroup.mem_bot).2 (sub_eq_zero.2 ?_)⟩
-      exact congrArg (onPageTwo (intoIn n F N hb hN) t) h2
+      exact congrArg (onPageTwo (intoIn n F N hb hN Y) t) h2
   jump b hb' := ⟨0, by
     rw [(AddSubgroup.mem_bot).1 hb', map_zero]
-    exact Detects.zero_of_mem_next (X := realizeIn n F N hb hN) (x := (n, (t : ℤ)))
+    exact Detects.zero_of_mem_next (X := realizeIn n F N hb hN Y) (x := (n, (t : ℤ)))
       (Set.mem_singleton _) (zero_mem _)⟩
   not_hit b hb' hb0 := by
     split_ifs at hb' with h
     · exact (AddSubgroup.mem_bot).1 hb'
     · obtain ⟨a, rfl⟩ := hb'
       obtain ⟨p, -, ha⟩ := exists_detects_realizeOnly (t : ℤ) a
-      have h1 : DetectsAt (X := realizeIn n F N hb hN) t (onPageTwo (intoIn n F N hb hN) t a) p :=
-        ha.map (intoIn n F N hb hN)
+      have h1 : DetectsAt (X := realizeIn n F N hb hN Y) t
+          (onPageTwo (intoIn n F N hb hN Y) t a) p :=
+        ha.map (intoIn n F N hb hN Y)
       have h2 := (step_realizeIn (hN := hN) (t + 1 : ℤ)).le
-        ((Detects.mem_next_iff (X := realizeIn n F N hb hN) (x := (n, (t : ℤ))) h1).2 hb0)
+        ((Detects.mem_next_iff (X := realizeIn n F N hb hN Y) (x := (n, (t : ℤ))) h1).2 hb0)
       rw [eq_zero_of_detects_realizeOnly ha h2, map_zero]
 
 end In
@@ -310,7 +324,7 @@ lemma hasRows_sphere109 : HasRows sphere109.E 109 rows109 := by
       rfl
   have h4 : HasRows (gradedIn 109 filtration109) 109 (rows109.filter (·.2 = .permanent)) :=
     ⟨fun s ↦ (congrArg (fun A : AddCommGrpCat.{0} ↦ Nat.card A)
-        (gradedInX_eq filtration109 (x := (109, s)) rfl)).trans (h3.card_two s),
+        (gradedInX_eq (Y := fun _ ↦ AddCommGrpCat.of PUnit) filtration109 (x := (109, s)) rfl)).trans (h3.card_two s),
       fun r hr s ↦ (card_range_constant _ hr _ _).trans
         ((card_range_constant _ hr _ _).symm.trans (h3.card_out r hr s)),
       fun r hr s ↦ (card_range_constant _ hr _ _).trans
@@ -411,7 +425,7 @@ lemma exists_killed_sub_mem {t : ℤ} (ht : t ≤ 12) (p : Model109)
 /-- *The hypotheses for the stem $`109` at $`2` do not contradict each other.* -/
 theorem exists_model_stem109Two : Nonempty (Stem109Two Model109) := by
   have hst (s : ℤ) : (filtration (isFinite_realizeIn (n := 109) (F := filtration109)
-      (hN := card_others109) (hb := by lia))).stage s = filtration109.stage s := step_realizeIn s
+      (Y := fun _ ↦ AddCommGrpCat.of PUnit) (hN := card_others109) (hb := by lia))).stage s = filtration109.stage s := step_realizeIn s
   have ht : ∀ t : ℕ, targets lifts109 t ≠ 0 → t = 8 ∨ t = 9 ∨ t = 10 := by
     intro t h
     obtain ⟨x, hx, h1⟩ := List.countP_pos_iff.1 (Nat.pos_of_ne_zero h)
