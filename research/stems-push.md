@@ -78,6 +78,13 @@ Also reduced to one question each (§6): 94, 98, 101, 104, 105, 108. A 3-primary
   (86,15)[0] has level 9000, which does not exclude being hit by an undetermined source (as for the targets of $d_5(D_{11})$ in stem 109).
   $h_4h_6\cdot v_4$ at (87,5) has level 9000, so the $d_{10}$ question is closed. Whether the row (86,14)[1] presupposes the survival is open;
   a worker of the computation round (c1) examines it. Stem 86 stays out of the atlas until then.
+  **c1 (2026-12-26): not decided.** The row (86,14)[1] is conditional on $\Delta^2t\cdot\bar h_1$ not being a boundary (LWX Thm 6.12, Cor. 6.23).
+  Reduction (ours): the class survives iff $\tilde\eta\{\Delta^2t\}=i_*\langle2,\eta,\{\Delta^2t\}\rangle$ has Adams filtration exactly 15 in
+  $\pi_{86}(C2)$, iff $\eta\{\Delta^2x\}\notin2\pi_{86}$; by IWX Thm 7.14 the other case is their open Table 17 entry (86,7,45),
+  $2\{h_1x_{85,6}\}=\eta\{\Delta^2x\}+4\{h_2gh_6\}$. Both outcomes, $(\mathbb{Z}/2)^4\oplus(\mathbb{Z}/8)^2$ and $(\mathbb{Z}/2)^2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^2$,
+  give consistent pages. Leibniz, naturality along every usable LWX map, the engine's assume-and-refute and the weights decide nothing.
+  Next step proposed: our own Ext of $C2\wedge C2$ to stem about 90 with the maps $C2\to C2\wedge C2\to C2$ (LWX's basis file for it is
+  empty), then naturality on $v_{137}$. LWX's data keep $j B_4$ (86,16) alive with a 2-extension onto it, while IWX Lemma 5.78 kills it.
 - **How to read the cofibre-sequence file** (calibrated on stems 0, 1, 3, 7): rows iC = 0: level $r$ small means $x=2y$ with filtration
   jump $r$; level $10000-r$ means $i(x)\ne0$ in $C2$ with jump $r$. Rows iC = 2: small level means $2x=0$; level $10000-r$ means $2x\ne0$
   with jump $r$; `[NULL]` means the target is undetermined. **A row of jump 0 for iC = 0 only states the algebraic image** and does not
