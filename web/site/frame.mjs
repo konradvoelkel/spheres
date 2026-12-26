@@ -323,7 +323,9 @@ function modulesOf(file, seen = new Set()) {
   return seen;
 }
 const modulePreload = (url) => `<link rel="modulepreload" href="${esc(url)}">`;
-const APP_PRELOAD = [...modulesOf("app.js")].map((file) => modulePreload(`/assets/${file}`)).join("");
+const preloads = (files) => files.map((file) => modulePreload(`/assets/${file}`)).join("");
+const PRELOAD = preloads([...modulesOf("download.js")]); // on every page
+const APP_PRELOAD = preloads([...modulesOf("app.js").difference(modulesOf("download.js"))]);
 
 function head(path, name, { title, description, canonical, noindex }, { content, jsonld, script }) {
   // noindex "follow": a page that points on to the one to index (a superseded entry)
@@ -366,6 +368,7 @@ function head(path, name, { title, description, canonical, noindex }, { content,
       '<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">' +
       '<meta name="theme-color" content="#111417" media="(prefers-color-scheme: dark)">',
     '<script src="/assets/theme.js"></script>',
+    PRELOAD,
     script && APP_PRELOAD + (gridData ? modulePreload(`/assets/data/${gridData}`) : ""),
     `${TEXT_PRELOAD}${KATEX_PRELOAD(content)}<link rel="stylesheet" href="/assets/katex/katex.min.css">`,
     '<link rel="stylesheet" href="/assets/style.css">',

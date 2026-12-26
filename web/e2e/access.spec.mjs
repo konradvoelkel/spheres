@@ -1,6 +1,6 @@
 // Phones, the keyboard and screen readers.
 import { test, expect } from "@playwright/test";
-import { watch } from "./common.mjs";
+import { forEachPage, watch } from "./common.mjs";
 
 const PHONE = { viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true };
 
@@ -64,4 +64,117 @@ test("phone: what can be pressed is 24 px high (WCAG 2.2, 2.5.8), links in runni
 test("the shadow at the edge of a wide table is as dark at its first row as in its middle", async ({ page }) => {
   await page.goto("/tables/");
   expect(await page.locator(".tablewrap").first().evaluate((n) => getComputedStyle(n).backgroundImage)).not.toContain("radial");
+});
+
+test("a box that scrolls sideways is a stop for the Tab key, and only while it scrolls", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/tables/");
+  const table = page.locator(".tablewrap").first();
+  await expect(table).toHaveAttribute("tabindex", "0");
+  await expect(table).toHaveAttribute("role", "group");
+  await table.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => table.evaluate((n) => n.scrollLeft)).toBeGreaterThan(0);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(table).not.toHaveAttribute("tabindex");
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/classical-stable/f/hm_kappa_bar_192_periodic/");
+  const boxes = page.locator("main :is(pre, .katex-display, .value)");
+  await expect
+    .poll(() =>
+      boxes.evaluateAll((bs) => bs.filter((b) => b.scrollWidth > b.clientWidth + 1 !== (b.tabIndex === 0)).length),
+    )
+    .toBe(0);
+  expect(await boxes.evaluateAll((bs) => bs.filter((b) => b.tabIndex === 0).length)).toBeGreaterThan(0);
+});
+
+test("a verification badge says what was checked, and when, without a mouse", async ({ page, baseURL }) => {
+  const { errors } = watch(page, baseURL);
+  await page.goto("/classical-unstable/t/toda_unstable_table/");
+  const badge = page.locator("button.badge.citation_checked").first();
+  const says = page.locator("#badge-says");
+  await badge.focus();
+  await page.keyboard.press("Enter");
+  await expect(says).toBeVisible();
+  await expect(says).toHaveText(/^citation checked by claude.* on \d{4}-\d{2}-\d{2}\./);
+  await expect(badge).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
+  await expect(says).toBeHidden();
+  await expect(badge).toBeFocused();
+  await badge.click();
+  await page.mouse.wheel(0, 60); // it moves with its badge
+  await page.waitForTimeout(300);
+  await expect(says).toBeInViewport({ ratio: 1 });
+  await page.locator("h1").click();
+  await expect(says).toBeHidden();
+  // in the drawer Escape closes the text first, then the drawer
+  await page.goto("/classical-stable/#cell=_.3");
+  const drawer = page.locator("#drawer");
+  await drawer.locator("button.badge:visible").first().click();
+  await expect(says).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(says).toBeHidden();
+  await expect(drawer).toBeVisible();
+  // a note's line opens the note; its badge stands once more at the end
+  const note = drawer.locator("details.note").first();
+  await note.locator("summary").click();
+  await expect(note.locator("summary button")).toHaveCount(0);
+  await note.locator("button.badge").click();
+  await expect(says).toHaveText(/checked/);
+  expect(errors).toEqual([]);
+});
+
+test("narrow screen: with the drawer open the Tab key stays off the page under it", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/classical-stable/");
+  await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
+  const cell = page.locator("#grid button.cell").nth(3);
+  await cell.click();
+  const drawer = page.locator("#drawer");
+  await expect(drawer).toBeVisible();
+  const where = () =>
+    page.evaluate(() => {
+      const e = document.activeElement;
+      return e === document.body ? "none" : e.closest("#drawer") ? "drawer" : e.outerHTML.slice(0, 80);
+    });
+  for (const key of ["Shift+Tab", "Shift+Tab", "Shift+Tab", "Tab", "Tab"]) {
+    await page.keyboard.press(key);
+    expect(["none", "drawer"]).toContain(await where());
+  }
+  await page.setViewportSize({ width: 1280, height: 800 }); // beside the grid it covers nothing that matters
+  await expect(page.locator("[inert]")).toHaveCount(0);
+  await page.setViewportSize({ width: 375, height: 800 });
+  await expect(page.locator("header.site")).toHaveAttribute("inert");
+  await page.keyboard.press("Escape");
+  await expect(drawer).toBeHidden();
+  await expect(page.locator("[inert]")).toHaveCount(0);
+  await expect(page.locator("td.selected button")).toBeFocused();
+});
+
+test("no heading skips a level", async ({ request }) => {
+  const map = await (await request.get("/sitemap.xml")).text();
+  const paths = [...map.matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1]);
+  expect(paths.length).toBeGreaterThan(500);
+  const jumps = [];
+  await forEachPage(paths, async (path) => {
+    const html = (await (await request.get(path)).text()).replace(/<template[\s\S]*?<\/template>/g, "");
+    const levels = [...html.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
+    if (levels.some((h, i) => h > (levels[i - 1] ?? 0) + 1)) jumps.push([path, levels.slice(0, 8).join("")]);
+  });
+  expect(jumps).toEqual([]);
+});
+
+test("forced colours: marks, bars and pictures keep their colours, the page shown is marked by a line", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.goto("/progress/");
+  const style = (selector, key) => page.locator(selector).first().evaluate((n, k) => getComputedStyle(n)[k], key);
+  const ground = await style("body", "backgroundColor");
+  expect(await style(".pg-legend i.pg-whole", "backgroundColor")).not.toBe(ground);
+  await page.goto("/classical-unstable/");
+  await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
+  await page.getByRole("button", { name: "Whole grid" }).click();
+  await expect(page.locator(".gridwrap.map.far")).toHaveCount(1);
+  const mark = (status) => style(`.map-key .cell[data-status="${status}"]`, "backgroundColor");
+  expect(await mark("proved")).not.toBe(await mark("open_unknown"));
+  expect(await style('header.site a[aria-current="page"]', "outlineStyle")).toBe("solid");
 });
