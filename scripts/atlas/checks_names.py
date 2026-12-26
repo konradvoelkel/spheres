@@ -8,6 +8,7 @@ from collections.abc import Iterator
 from itertools import pairwise
 from typing import Any
 
+from .expr import ExprError
 from .findings import ITEM_LISTS, Finding, Findings, Path, items
 from .kinds import KINDS, MAPS
 from .model import Atlas, levels_of
@@ -564,20 +565,36 @@ def _conditions(
             )
 
 
+def _integral_rule(A: Atlas, r: dict[str, Any], P: Path) -> Findings:
+    """E095 for a base rule with `integral` (SPEC §13.29)."""
+    try:
+        faults = A.integral_rule_faults(r)
+    except (ExprError, KeyError):
+        return  # an expression that does not compile, or an unknown atlas: reported there
+    for field, why in faults:
+        yield Finding(
+            "E095",
+            f"integral values carried between bases: {why}",
+            (*P, field),
+        )
+
+
 def _base_rule_shape(
     A: Atlas, r: dict[str, Any], atlas: str, P: Path
 ) -> Findings:
     """E095 (SPEC §13.29): `from_base` on a rule of another kind, or a base rule without one, without
-    a completion as its localization, not at sections level, or carrying a base to itself; E010 and
+    a completion as its localization (or `integral` where no source gives integral values: outside the
+    range, on a base of another kind, without a citation), not at sections level, or carrying a base to itself; E010 and
     E024 for its source base as for any base."""
     frm = r.get("from_base")
     if r.get("kind") != "base_change":
-        if frm is not None:
-            yield Finding(
-                "E095",
-                "from_base belongs to a rule of kind base_change",
-                (*P, "from_base"),
-            )
+        for field in ("from_base", "integral"):
+            if r.get(field) is not None:
+                yield Finding(
+                    "E095",
+                    f"{field} belongs to a rule of kind base_change",
+                    (*P, field),
+                )
         return
     if frm is None:
         yield Finding("E095", "a base rule needs from_base", P)
@@ -590,10 +607,13 @@ def _base_rule_shape(
             f"base {frm!r} is not used by atlas {atlas!r}",
             (*P, "from_base"),
         )
-    if (r.get("localization") or {}).get("kind") != "completion":
+    if "integral" in r:
+        yield from _integral_rule(A, r, P)
+    elif (r.get("localization") or {}).get("kind") != "completion":
         yield Finding(
             "E095",
-            "a base rule carries completed values only: localization {kind: completion, at: ℓ}",
+            "a base rule carries completed values: localization {kind: completion, at: ℓ} "
+            "(integral ones only with `integral: true`, where a source gives them)",
             (*P, "localization"),
         )
     if (r.get("level") or "sections") != "sections":

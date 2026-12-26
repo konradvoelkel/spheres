@@ -200,7 +200,7 @@ def m_e097(d: dict[str, Any]) -> None:
 
 
 def m_e095(d: dict[str, Any]) -> None:
-    # a base rule without a completion: integral values are not carried between bases
+    # a base rule without a completion or `integral`: integral values are not carried by omission
     d["rules"].append(
         {
             **d["rules"][0],

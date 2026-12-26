@@ -69,6 +69,16 @@ MOTIVIC_KINDS = {
 # where that base meets it. Elsewhere the two localizations are never identified.
 HKO_REQUIREMENT = {2: "hko_eta_2"}
 HKO_REQUIREMENT_ODD = "hko_eta_odd"
+# Where a base rule may carry integral values (SPEC §13.29), by atlas kind: the properties that the base it
+# reads and every base it writes to must have, and the cells. Gant–Williams (arXiv 2510.10033v3): over an
+# algebraically closed field of characteristic 0 the comparison of π_{s,w}(1) with the product of its
+# p-completions is an isomorphism there (Corollary 3.2), and the completions do not depend on the field (p. 8).
+INTEGRAL_BASE_CHANGE = {
+    "motivic_stable": (
+        frozenset({"alg_closed", "char_0"}),
+        "s >= 1 and w >= -1",
+    ),
+}
 # transport goes along chains of at most this many maps (a guard: the passes stop when nothing new comes)
 MAX_PASSES = 16
 
@@ -1176,14 +1186,87 @@ class Atlas:
 
     # ---- base rules (SPEC §13.29) ---------------------------------------------------------
     def base_rule_ok(self, r: dict[str, Any]) -> bool:
-        """A base rule the model can apply: a completion, sections level, a source base of its atlas
-        other than its target base (E095, E024 otherwise)."""
+        """A base rule the model can apply: a completion, or integral values where a source gives them
+        (`integral_rule_faults`), sections level, a source base of its atlas other than its target base
+        (E095, E024 otherwise)."""
+        carries = (
+            not self.integral_rule_faults(r)
+            if "integral" in r
+            else (r.get("localization") or {}).get("kind") == "completion"
+        )
         return (
-            (r.get("localization") or {}).get("kind") == "completion"
+            carries
             and (r.get("level") or "sections") == "sections"
             and r.get("from_base") in self.atlas_bases(r["atlas"])
             and r["base"].get("id") != r.get("from_base")
         )
+
+    def integral_rule_faults(self, r: dict[str, Any]) -> list[tuple[str, str]]:
+        """What keeps a base rule with `integral` from carrying integral values, as (field, reason);
+        empty where it may: no localization beside it, a source at a locator, bases with the
+        properties and a region within the cells that INTEGRAL_BASE_CHANGE names for its atlas."""
+        allowed = INTEGRAL_BASE_CHANGE.get(self.kind(r["atlas"]))
+        if r.get("integral") is not True or allowed is None:
+            return [("integral", "no integral values are carried here")]
+        props, cells = allowed
+        out: list[tuple[str, str]] = []
+        if r.get("localization"):
+            out.append(("localization", "integral values have no localization"))
+        if not any(
+            c.get("locator") and not c.get("second_hand")
+            for c in r.get("citations") or []
+        ):
+            out.append(
+                ("citations", "a source that was read, at a locator, is needed")
+            )
+        use = r.get("base") or {}
+        for field, bid, requires in (
+            ("from_base", r.get("from_base"), []),
+            ("base", use.get("id"), use.get("requires") or []),
+        ):
+            have = set((self.bases.get(str(bid)) or {}).get("properties", []))
+            # `char_0` is required as the property of that name; other requirements say less than a property
+            have |= {
+                q
+                for q in requires
+                if (self.requirements.get(q) or {}).get("satisfied_by") == [q]
+            }
+            if props - have:
+                lacks = ", ".join(sorted(props - have))
+                out.append((field, f"base {bid!r} is not known to be {lacks}"))
+        if not r.get("where"):
+            out.append(("where", f"the range is needed, within {cells}"))
+            return out
+        coords = KINDS[self.kind(r["atlas"])].coords
+        inside = compile_expr(
+            cells, KINDS[self.kind(r["atlas"])].vanishing_names
+        )
+        for t, s in self.region(r):
+            if not inside(coords(t, s)):
+                at = ", ".join(f"{k}={v}" for k, v in {**t, **s}.items())
+                out.append(("where", f"{at} is outside {cells}"))
+                break
+        return out
+
+    def _same_on_every_base(self, plain: str) -> bool:
+        """Whether a value written in plain notation means the same group over every base: its
+        symbols, if any, name classical groups (`pi^s_9`), never one of the field (`K^M_1`)."""
+        stack: list[T.Term | None] = [self.plain_term(plain)]
+        while stack:
+            x = stack.pop()
+            if x is None or isinstance(x, T.Unknown):
+                return False
+            if isinstance(x, T.Sym):
+                ref = self.cell_ref(x)
+                if ref is None or self.kind(ref[0]) in MOTIVIC_KINDS:
+                    return False
+            elif isinstance(x, T.Sum):
+                stack += list(x.parts)
+            elif isinstance(x, T.Ext):
+                stack += [x.sub, x.quot]
+            elif isinstance(x, T.Quot | T.Pow | T.Compl):
+                stack.append(x.base)
+        return True
 
     def base_rule_targets(self, r: dict[str, Any]) -> list[str]:
         """The bases a base rule carries values to: those of its `base` (with its `requires`), but
@@ -1202,11 +1285,12 @@ class Atlas:
         there: one at the rule's localization; an integral concrete value, completed (`localize_nf`;
         never to an (ℓ,η)-completion); and, for a rule at the (ℓ,η)-complete level on a source base
         where that is the ℓ-completion (`eta_is_plain`, Hu–Kriz–Ormsby), an ℓ-complete value or an
-        integral one completed at ℓ. Groups only: a sections value, or a sheaf value whose evaluation
-        on the source base is concrete. Open values are not read."""
-        atlas, frm, loc = r["atlas"], r["from_base"], r["localization"]
+        integral one completed at ℓ. A rule with `integral` reads integral values only, and of these
+        the ones that name no group of the field (`_same_on_every_base`). Groups only: a sections value,
+        or a sheaf value whose evaluation on the source base is concrete. Open values are not read."""
+        atlas, frm, loc = r["atlas"], r["from_base"], r.get("localization")
         plain_loc = None
-        if loc.get("eta") and self.eta_is_plain(frm, loc.get("at")):
+        if loc and loc.get("eta") and self.eta_is_plain(frm, loc.get("at")):
             plain_loc = {"kind": "completion", "at": loc["at"]}
         levels = ["sections"]
         if self.kind(atlas) in MOTIVIC_KINDS:
@@ -1238,6 +1322,11 @@ class Atlas:
                         "plain": c.plain,
                         "verification": c.verification,
                     }
+                if loc is None and (
+                    c.localization
+                    or not self._same_on_every_base(str(gv["plain"]))
+                ):
+                    continue
                 lv = self.localized_value(gv, loc)
                 if lv is None and plain_loc is not None:
                     lv = self.localized_value(gv, plain_loc)
@@ -1251,7 +1340,7 @@ class Atlas:
         atlas: str,
         key: tuple[Any, ...],
         base: str,
-        loc: dict[str, Any],
+        loc: dict[str, Any] | None,
         requires: list[str],
     ) -> bool:
         """Whether a value at the localization `loc` already holds on `base` at the cell (sections
@@ -1279,7 +1368,7 @@ class Atlas:
             kind = KINDS[self.kind(atlas)]
             where = self.rule_where(r)
             targets = self.base_rule_targets(r)
-            loc = dict(r["localization"])
+            loc = dict(r["localization"]) if r.get("localization") else None
             prop = {
                 "by": r["id"],
                 "status": r["status"],
