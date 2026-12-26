@@ -2,7 +2,8 @@
 // long the cells would be on one line, and cells may break anywhere so that a long URL never widens a table: a column
 // of short words beside one of prose then shrank to a few letters ("spaces (integral)" on four lines). Here each
 // column gets a minimum width from its own content: a short column what it needs for one line, and the rest of the page's
-// width goes where it saves the most lines. The width is written as --cw (rem, style.css) on the cell of the first row;
+// width goes where it saves the most lines. The width is written as --cw (rem, style.css) on the cells of the first row that has one in
+// every column;
 // that is enough, since a column is as wide as the widest minimum in it. Widths are estimates (a system font's real ones
 // are not known here), so nothing may depend on them being exact. Pure; web/build.mjs calls fitTables for every page.
 
@@ -248,24 +249,27 @@ export function columnWidths(table, budget, matrix = false) {
 
 /** Give every table in a `.tablewrap` its column widths. `budget`: the width of the page's text in rem. */
 export function fitTables(html, budget = 69) {
-  return html.replace(/(<div class="tablewrap">\s*)(<table\b[^>]*>)([\s\S]*?<\/table>)/g, (m, wrap, tag, rest) => {
-    const first = new RegExp(ROW.source).exec(rest);
-    if (!first || /colspan=/.test(first[1])) return m;
+  return html.replace(/(<div class="tablewrap(?: [^"]*)?">\s*)(<table\b[^>]*>)([\s\S]*?<\/table>)/g, (m, wrap, tag, rest) => {
     const w = columnWidths(rest, budget, /values-matrix/.test(tag));
+    // the first row with a cell of its own in every column; under a head with cells over several columns a row of the body
+    const rows = [...rest.matchAll(ROW)];
+    const row = rows.find(([, cells]) => !/colspan=/.test(cells) && [...cells.matchAll(CELL)].length === w.length);
+    if (!row) return m;
     let i = 0;
-    const row = first[0].replace(
+    const fitted = row[0].replace(
       CELL,
-      (c, t, attrs) => `<${t}${attrs} style="--cw:${w[i++] ?? 2}">${c.slice(t.length + attrs.length + 2)}`,
+      (c, t, attrs) => `<${t}${attrs} style="--cw:${w[i++]}">${c.slice(t.length + attrs.length + 2)}`,
     );
     const sum = w.reduce((s, x) => s + x, 0);
-    // pin: the first column stays in view where the table scrolls; wide: set smaller on paper
-    const cls = [w[0] <= 9 && w.length > 2 && "pin", sum > 44 && "wide"].filter(Boolean).join(" ");
+    // pin: the first column stays in view where the table scrolls (not under a head of two rows: the second begins with
+    // another column); wide: set smaller on paper
+    const cls = [w[0] <= 9 && w.length > 2 && row === rows[0] && "pin", sum > 44 && "wide"].filter(Boolean).join(" ");
     const open = !cls
       ? tag
       : /class="/.test(tag)
         ? tag.replace(/class="([^"]*)"/, `class="$1 ${cls}"`)
         : tag.replace(/^<table/, `<table class="${cls}"`);
-    return wrap + open + rest.slice(0, first.index) + row + rest.slice(first.index + first[0].length);
+    return wrap + open + rest.slice(0, row.index) + fitted + rest.slice(row.index + row[0].length);
   });
 }
 

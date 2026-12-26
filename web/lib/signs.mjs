@@ -23,6 +23,10 @@ export const familyOf = (aid) =>
  *  split groups over a field, SLₙ, Spₙ, G₂ to E₈ (§13.54), Spinₙ (§13.56), and the compact groups with an involution (§13.57). */
 export const isGroupAtlas = (aid) =>
   /^(classical_(su|so|sp)|exceptional|motivic_(sl|sp|spin|exceptional)|c2_(su|spin|sp|exceptional))$/.test(aid);
+/** The atlases of spectra other than the sphere: ko, ku, tmf and the K(1)-local sphere (SPEC §13.40). Their groups are stable, and so is their sign. */
+export const isSpectra = (aid) => aid.endsWith("_spectra");
+/** The atlases of spheres: these the site counts. */
+export const isSphereAtlas = (aid) => !isGroupAtlas(aid) && !isSpectra(aid);
 export const kindOf = (aid) =>
   isGroupAtlas(aid)
     ? "group"
@@ -30,7 +34,7 @@ export const kindOf = (aid) =>
       ? "eta"
       : aid === "etale"
         ? "dots"
-        : aid.endsWith("_stable")
+        : aid.endsWith("_stable") || isSpectra(aid)
           ? "stable"
           : "unstable";
 // The colours for a file that has no style.css (the concept map as an SVG of its own): those of the light theme.
@@ -82,13 +86,14 @@ export function sprite(html) {
 }
 
 /** The rails over and beside an atlas's heading and console; `name` is the plate on them. Both repeat the heading.
- *  The plate is in capitals, except η, whose capital looks like an H, and the n of SU(n). */
+ *  The plate is in capitals, except η, whose capital looks like an H, the n of SU(n), and ko, ku, tmf: KO, KU and TMF are
+ *  other spectra. */
 export function frame(aid, name, html) {
   const bars = BARS[familyOf(aid)] || [];
   return (
     `<div class="frame" data-kind="${kindOf(aid)}" style="--n:${bars.length}"><div class="rails" aria-hidden="true">` +
     bars.map((t, i) => `<i style="--i:${i};--c:var(--t-${t})"></i>`).join("") +
-    `</div><span class="plate" aria-hidden="true">${name.replace(/η|\(n\)/g, "<span>$&</span>")}</span>\n${html}\n</div>`
+    `</div><span class="plate" aria-hidden="true">${name.replace(/η|\(n\)|ko, ku, tmf,?/g, "<span>$&</span>")}</span>\n${html}\n</div>`
   );
 }
 

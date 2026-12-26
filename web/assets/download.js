@@ -1,3 +1,6 @@
+// What every page loads.
+import { reach } from "./reach.js";
+
 // "Download PDF" (Konrad, 2026-12-07): the browser's print dialog, where "Save as PDF" writes the page in its print
 // layout (style.css, @media print). Without JavaScript the button stays hidden.
 for (const b of document.querySelectorAll("button[data-print]")) {
@@ -84,6 +87,8 @@ function openTarget() {
 }
 openTarget();
 addEventListener("hashchange", openTarget);
+
+reach(document);
 
 // Pages whose items are lines that open (web/site/frame.mjs foldRow): "Open all" opens every line, and all are open on paper.
 const all = document.querySelector("button[data-fold-all]");

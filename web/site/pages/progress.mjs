@@ -16,6 +16,7 @@ page("/progress/", {
     bars: {
       html:
         progressLegend() +
+        '<h2 class="sr-only">Atlas by atlas</h2>' + // the level between the page's heading and the atlases'
         foldAll +
         RECORDS.map((r) => progressOf(r.atlas, { open: r.atlas === "classical_unstable" })).join(""),
     },

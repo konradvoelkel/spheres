@@ -20,6 +20,7 @@ from atlas.kinds import (
 MOT: Any = ({"p": 5, "q": 2}, {"a": 9, "b": 3})
 MOT_AT = {"p": 5, "q": 2, "a": 9, "b": 3, "s": 3, "w": 2, "k": 4, "t": 1}
 STAB: Any = ({}, {"s": 7, "w": 3})
+TMF: Any = ({"e": 3}, {"k": 7})
 CL: Any = ({"n": 4}, {"i": 7})
 SO_INF: Any = ({"n": INFTY}, {"i": 7})
 # π_{7,3} of a split group of size 4: the third contraction of π₄
@@ -82,6 +83,13 @@ CELLS: dict[str, tuple[Any, dict[str, int], dict[str, Any], str, str]] = {
         {"stem": (3, 4)},
         r"(S^{4})^\wedge_\ell",
         r"\pi_{7}((S^{4})^\wedge_\ell)",
+    ),
+    "classical_spectra": (
+        TMF,
+        {"e": 3, "k": 7, "row": 3},
+        {"stem": (7, 3)},
+        r"\mathrm{tmf}",
+        r"\pi_{7}(\mathrm{tmf})",
     ),
     "exceptional": (
         CL,
@@ -167,6 +175,11 @@ EDGES: dict[tuple[str, ...], tuple[list[Any], list[Any]]] = {
     ("exceptional",): (
         [(2, 0), (4, 3), (6, 1), (7, 1), (8, 1)],
         [(1, 3), (3, 3), (5, 3), (9, 3), (2, -1)],
+    ),
+    # by number: ko, ku, tmf, 100 + p for the K(1)-local sphere at p; the degree may be negative
+    ("classical_spectra",): (
+        [(1, 0), (2, 3), (3, -1), (102, -1), (107, 0)],
+        [(0, 1), (4, 1), (100, 1), (111, 1)],
     ),
     # the split groups: any size for SL, even sizes for Sp, the ranks for the exceptional ones
     ("motivic_sl",): (
@@ -261,6 +274,15 @@ IMAGES: dict[tuple[str, str], Any] = {
     ("inclusion", "classical_su"): None,  # SU(3) only
     ("inclusion", "classical_so"): None,  # Spin(9) only
     ("stable_j_homomorphism", "classical_so"): None,  # from n = ∞ only
+    ("unit_ko", "classical_stable"): ({"e": 1}, {"k": 3}),
+    ("unit_ku", "classical_stable"): ({"e": 2}, {"k": 3}),
+    ("unit_tmf", "classical_stable"): ({"e": 3}, {"k": 3}),
+    **{
+        (f"unit_k1_{p}", "classical_stable"): ({"e": 100 + p}, {"k": 3})
+        for p in (2, 3, 5, 7)
+    },
+    ("complexification", "classical_spectra"): None,  # from ko only
+    ("tmf_to_ko", "classical_spectra"): ({"e": 1}, {"k": 7}),
     **{("stabilization", g): ({"n": INFTY}, {"i": 7}) for g in GROUPS},
     # SL₄ and Sp₄ both have the first column in A⁴∖0 = S^{7,4}; Sp₄(ℂ) is homotopy equivalent to Sp(2)
     ("stabilization", "motivic_sl"): ({"n": INFTY}, SPLIT[1]),
@@ -300,6 +322,13 @@ IMAGES: dict[tuple[str, str], Any] = {
 }
 # ... and the cells on which the maps of the groups behave differently
 MORE: list[tuple[str, str, Any, Any]] = [
+    (
+        "complexification",
+        "classical_spectra",
+        ({"e": 1}, {"k": 7}),
+        ({"e": 2}, {"k": 7}),
+    ),
+    ("tmf_to_ko", "classical_spectra", ({"e": 1}, {"k": 7}), None),
     ("covering", "classical_sp", ({"n": 1}, {"i": 7}), ({"n": 3}, {"i": 7})),
     ("covering", "classical_sp", ({"n": 2}, {"i": 7}), ({"n": 5}, {"i": 7})),
     ("covering", "classical_su", ({"n": 3}, {"i": 7}), None),

@@ -12,7 +12,7 @@ import { contribLinks } from "../contribute.mjs";
 import { foldAll, foldRow, page, subnav } from "../frame.mjs";
 import { CONCEPT_MAP, FLOOR_MAP } from "../concept-map.mjs";
 import { exampleHtml } from "../map-examples.mjs";
-import { isGroupAtlas } from "../../lib/signs.mjs";
+import { isSphereAtlas } from "../../lib/signs.mjs";
 import { pageGraph } from "../jsonld.mjs";
 
 const rulesOn = (map) => B.map_rules.filter((r) => r.map === map);
@@ -70,6 +70,22 @@ const GROUPS = [
     ["completion", "eta_periodization"],
   ],
   [
+    "spectra",
+    "From the sphere spectrum to other spectra",
+    "The unit of a ring spectrum sends the stable stems to its homotopy groups. An element whose image is not zero is not zero.",
+    [
+      "unit_ko",
+      "unit_ku",
+      "unit_tmf",
+      "unit_k1_2",
+      "unit_k1_3",
+      "unit_k1_5",
+      "unit_k1_7",
+      "complexification",
+      "tmf_to_ko",
+    ],
+  ],
+  [
     "groups",
     "Between the groups acting on spheres, and to the spheres",
     "Evaluation at a vector, the J-homomorphism, inclusions and coverings. The other real forms of the groups are in a [table](/real-forms/).",
@@ -103,7 +119,8 @@ const ROWS = [
 const floorsSection = () =>
   '<h2 id="floors">Floor by floor</h2><p>Each homotopy theory has a floor, and the same kind of space stands in the same place ' +
   "on each of them. A map from one theory to another goes straight down; on a floor, a group goes to the spheres it acts on, " +
-  "and these to the stable spheres. From the C₂ floor two maps go down: forget the action, or take the fixed points.</p>" +
+  "and these to the stable spheres. From the C₂ floor two maps go down: forget the action, or take the fixed points. On the classical floor the stable spheres " +
+  "map on to the spectra ko, ku and tmf and to the K(1)-local spheres.</p>" +
   "<p>Under a split group stands its group of complex points with complex conjugation, a compact group with an involution, and " +
   `under that the compact group alone.</p>${FLOOR_MAP}`;
 const examplesSection = () =>
@@ -231,13 +248,13 @@ for (const [groupId, group, , ids] of GROUPS)
     const found = rulesOn(m.id);
     const label = metaText(m.label);
     // two atlases of spheres share the words "homotopy groups of spheres"
-    const from = isGroupAtlas(m.from) || isGroupAtlas(m.to) ? homotopyGroups(m.from) : atlasWords(m.from);
+    const from = isSphereAtlas(m.from) && isSphereAtlas(m.to) ? atlasWords(m.from) : homotopyGroups(m.from);
     const title =
       m.from === m.to
         ? `${label}: ${atlasWords(m.from)}`
         : `${label}: ${atlasWords(m.from)} to ${atlasWords(m.to)}`;
     const to =
-      isGroupAtlas(m.from) && isGroupAtlas(m.to)
+      !isSphereAtlas(m.from) && !isSphereAtlas(m.to)
         ? `those of the ${atlasWords(m.to)}`
         : `the ${homotopyGroups(m.to)}`;
     const between = m.from === m.to ? `for the ${from}` : `from the ${from} to ${to}`;

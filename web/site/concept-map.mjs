@@ -80,6 +80,7 @@ const NODES = {
   c2_stable: [C2, STABLE],
   classical_stable: [CL, STABLE],
   eta_periodic: [MOT, ETA],
+  classical_spectra: [CL, ETA],
 };
 // In every box a group and its other forms have the same place; Spin is a covering of SO.
 const GROUP_BOXES = [
@@ -154,6 +155,18 @@ const ARROWS = [
   [down(C2, UNSTABLE, STABLE), [[["stab_c2"], C2 + 10, 409, "start"]]],
   [down(CL, UNSTABLE, STABLE), [[["stab_classical"], CL + 10, 409, "start", "Suspension"]]],
   [down(MOT, STABLE, ETA), [[["eta_periodization"], MOT + 10, 565, "start"]]],
+  [
+    down(CL, STABLE, ETA),
+    [
+      [
+        ["unit_ko", "unit_ku", "unit_tmf", "unit_k1_2", "unit_k1_3", "unit_k1_5", "unit_k1_7"],
+        CL + 10,
+        565,
+        "start",
+        "Unit maps",
+      ],
+    ],
+  ],
   [arc(UNSTABLE, -1), [[["complex_unstable", "real_unstable"], C2, UNSTABLE - 87, "middle", both]]],
   [arc(STABLE, 1), [[["complex_stable", "real_stable"], C2, STABLE + 99, "middle", both]]],
 ];
@@ -162,7 +175,9 @@ const listOf = (id) =>
     ? "/maps/#maps-realization"
     : /^(fixed_points|underlying)_/.test(id)
       ? "/maps/#maps-fixed-points"
-      : "/maps/#maps-groups";
+      : id.startsWith("unit_")
+        ? "/maps/#maps-spectra"
+        : "/maps/#maps-groups";
 const labelHref = (ids) => (ids.length === 1 ? mapUrl(ids[0]) : listOf(ids[0]));
 
 const overview = (standalone) =>
@@ -222,7 +237,7 @@ const FLOORS = [
   ["etale", "ℓ-adic"],
 ];
 const at = (u, v, floor) => [240 + 200 * u + 105 * v, 62 + 200 * floor + 50 * v];
-const [SL, EXC, SP, SO, SPHERES, STABLE_SPHERES, PERIODIC] = [
+const [SL, EXC, SP, SO, SPHERES, STABLE_SPHERES, PERIODIC, SPECTRA] = [
   [0, 0],
   [0, 1],
   [0, 2],
@@ -230,12 +245,13 @@ const [SL, EXC, SP, SO, SPHERES, STABLE_SPHERES, PERIODIC] = [
   [1.75, 1],
   [2.75, 1],
   [3.65, 1],
+  [3.25, 2],
 ];
 const PLACES = [SL, SO, EXC, SP, SPHERES, STABLE_SPHERES];
 const ON_FLOOR = [
   { motivic_sl: SL, motivic_spin: SO, motivic_exceptional: EXC, motivic_sp: SP, motivic_unstable: SPHERES, motivic_stable: STABLE_SPHERES, eta_periodic: PERIODIC }, // prettier-ignore
   { c2_su: SL, c2_spin: SO, c2_exceptional: EXC, c2_sp: SP, c2_unstable: SPHERES, c2_stable: STABLE_SPHERES }, // prettier-ignore
-  { classical_su: SL, exceptional: EXC, classical_sp: SP, classical_so: SO, classical_unstable: SPHERES, classical_stable: STABLE_SPHERES }, // prettier-ignore
+  { classical_su: SL, exceptional: EXC, classical_sp: SP, classical_so: SO, classical_unstable: SPHERES, classical_stable: STABLE_SPHERES, classical_spectra: SPECTRA }, // prettier-ignore
   { etale: SPHERES },
 ];
 const FLOOR_WORDS = {
@@ -247,6 +263,7 @@ const FLOOR_WORDS = {
   classical_unstable: ["Spheres", "unstable"],
   classical_stable: ["Spheres", "stable"],
   etale: ["Spheres", "ℓ-adic"],
+  classical_spectra: ["ko, ku, tmf", "K(1)-local 𝕊"],
 };
 const PLATE = { w: 104, h: 38 };
 /** From the edge of one box on a floor to the edge of another. */
@@ -271,7 +288,15 @@ const LEVEL_LINES = [
     [STABLE_SPHERES, PERIODIC],
   ],
   [1, [SL, SPHERES], [SP, SPHERES], [SPHERES, STABLE_SPHERES]],
-  [2, [SL, SPHERES], [EXC, SPHERES], [SP, SPHERES], [SO, SPHERES], [SPHERES, STABLE_SPHERES]],
+  [
+    2,
+    [SL, SPHERES],
+    [EXC, SPHERES],
+    [SP, SPHERES],
+    [SO, SPHERES],
+    [SPHERES, STABLE_SPHERES],
+    [STABLE_SPHERES, SPECTRA],
+  ],
 ];
 const DROPS = [
   ...PLACES.flatMap((x) => [

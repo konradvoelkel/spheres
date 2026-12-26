@@ -12,12 +12,12 @@ whose locator is still to be looked up; **ours** = an argument of this plan, che
 
 | | Range | Program |
 |---|---|---|
-| Ext over $A_{\mathbb C}$ at 2: weights, τ-torsion orders, products by $h_0,\dots,h_7$ | stem + filtration ≤ 267 (2026-12-25): over $\mathbb C$ complete to stem 133, classically to 177 | `cmot` |
+| Ext over $A_{\mathbb C}$ at 2: weights, τ-torsion orders, products by $h_0,\dots,h_7$ | stem + filtration ≤ 269 (2026-12-26): over $\mathbb C$ complete to stem 134, classically to 178 | `cmot` |
 | Products by any class and threefold Massey products, for the sphere and for $C\tau$, and the maps $i$, $p$ between the two | built; tested to stem + filtration 100 | `cmot_products`, in the fork |
-| Adams differentials of $C\tau$, as ranks | stem ≤ 150 | `algnov` |
+| Adams differentials of $C\tau$, as ranks | stem ≤ 180 | `algnov` |
 | The same between named classes, with products by the $h_i$ | stem ≤ 120, filtration ≤ 40 | `algnov`, not published |
 | The join: an isomorphism between the two programs' $E_2$ of $C\tau$, by a chain map of resolutions | stem + filtration ≤ 160, 18,224 degrees; carried on along the $h_i$, every class through stem 112 is settled, 251 are open in the stems 113 to 120 | `algnov chain-map`, not published |
-| Upper bounds for the 2-primary stems | 91 to 176 | `scripts/ext_bounds.py` |
+| Upper bounds for the 2-primary stems | 91 to 177 | `scripts/tables/ext_bounds.py` |
 
 The 13 published names that did not fit the join are explained. Three rows of the published tables remain, and are on `/dissent/`.
 
@@ -71,11 +71,11 @@ For a bound none of this is needed: a differential out of stem $n$ ends in stem 
 
 Done on 2026-12-22:
 
-- **A.** Stage 1 writes its tables: `cmot_tables` in the fork. Classes, maps and products by the $h_i$ to stem + filtration 232, since 2026-12-23 to 240 and since 2026-12-25 to 267; products by the other classes to 232.
+- **A.** Stage 1 writes its tables: `cmot_tables` in the fork. Classes, maps and products by the $h_i$ to stem + filtration 232, since 2026-12-23 to 240 and since 2026-12-26 to 269; products by the other classes to 232.
 - **B.** Stage 2 writes the differentials of $C\tau$ in the basis of stage 1, through stem 112, and proves for which classes all differentials
   vanish: every one through stem 95, all but one through stem 103.
-- **C.** Stage 3, the transport: `scripts/cofibre_transport.py`, the blind test `scripts/cofibre_blind_test.py`, and the published differentials as a
-  separate layer, `scripts/cofibre_published.py`.
+- **C.** Stage 3, the transport: `scripts/stems/cofibre_transport.py`, the blind test `scripts/stems/cofibre_blind_test.py`, and the published differentials as a
+  separate layer, `scripts/stems/cofibre_published.py`.
 
 **The blind test.** The published differentials of the sphere (Isaksen, Wang, Xu, through stem 90) are no input of C. Of their 461 differentials whose
 source can be named, C forces 386 sources to support one; all 275 targets that can be compared agree. Of their 565 named survivors C forces 253. There
@@ -90,11 +90,11 @@ the rules E and K 1,071 (`research/hidden-extensions.md` §4): 12 in the stems t
 **Stem 91 is settled**, not by our programs but by published tables: `classical_stable_pi_91_lwx`, from the data set of Lin, Wang and Xu and Lemma 5.65 of Isaksen, Wang
 and Xu.
 
-**The stems 92, 97 and the 2-primary parts of 109 and 110** are settled in the same way, the order in 93 and, since 2026-12-26, in 94; for the others up to 173 there is a range (`data/ext/stem-ranges-lwx-2.json`).
+**The stems 92, 97 and the 2-primary parts of 109 and 110** are settled in the same way, and, since 2026-12-26, 93 and 94 (`stems-push.md`); for the others up to 173 there is a range (`data/ext/stem-ranges-lwx-2.json`).
 
 **One open factor 2.** Stem 109 had one and is settled (2026-12-23): $d_5(D_{11})$ is not zero, because it is not zero on the cofibre of τ, in the table of Isaksen, Wang and Xu and
 in ours; so `classical_stable_pi_109_two_primary_lwx`, and at most $2^4$ in stem 108. **Stem 94** had one too and is settled (2026-12-26):
-$h_2g_3$ ($d_{11}$) and $h_1x_{94,8}$ ($d_7$) do not hit $\Delta^3h_2c_1$, so the order is $2^7$. The argument is a comparison with motivic homotopy, ours and unrefereed (`stem-bounds.md` §6); no group is claimed. In the other five the ledger decides nothing. The data set (its version of 2025-02-15 is the latest) leaves
+$h_2g_3$ ($d_{11}$) and $h_1x_{94,8}$ ($d_7$) do not hit $\Delta^3h_2c_1$, so the order is $2^7$. The argument is a comparison with motivic homotopy, ours and unrefereed (`stem-bounds.md` §6); the group is concluded in `stems-push.md` §6. **Stem 105** likewise (2026-12-26): $C_1$ is a permanent cycle, by a lift to the cofibre of σ, so the order is $2^6$; ours and unrefereed (`stem-bounds.md` §6). In the other four the ledger decides nothing. The data set (its version of 2025-02-15 is the latest) leaves
 these questions; names from it. "Or permanent": no other differential is left.
 
 | Stem | Open | What we know |
@@ -102,21 +102,23 @@ these questions; names from it. "Or permanent": no other differential is left.
 | 98 | $d_7$ or $d_8$ on $M_1h_2$ (99,7), or permanent | permanent on $C\tau$; targets in filtration 14 and 15; a longer one, into filtration 50, is excluded by tmf |
 | 101 | $d_9$ on $x_{101,7}$, or permanent; the same question decides one class of stem 100 | target $g\,\Delta^2d_1$; $d_{13}=g^5$ is excluded by tmf |
 | 104 | $d_6$ on $h_0h_3x_{97,7}$ (104,9), or permanent; the target is in stem 103 | the only target: $e_0g\,x_{66,7}$ (103,15); a longer one would go into the image of J |
-| 105 | $d_{12}$ on $C_1$ (106,6), or permanent; the same question decides one class of stem 106 | permanent on $C\tau$; targets in filtration 18; the one in filtration 21 is excluded by tmf, the longer ones by tmf and the image of J |
 | 123 | $d_{12}$ on $x_{123,9}+h_0x_{123,8}$, or permanent; the target is in stem 122 | beyond the tables for $C\tau$; Lin–Wang–Xu study this class in the proof of their theorem on $h_6^2$ |
 
-**Which lengths are left** (2026-12-25). A target must be a permanent cycle that no shorter differential hits. In the data set there are few above each source, all in the table. In the stems 101 and 105 tmf excludes one more: all classes of
+**Which lengths are left** (2026-12-25). A target must be a permanent cycle that no shorter differential hits. In the data set there are few above each source, all in the table. In stem 101 tmf excludes one more, as it did in 105: all classes of
 the source bidegree go to 0 in $\mathrm{Ext}_{A(2)}$, so the value of the differential must go to 0 on that page of tmf; but the classes in (100,20), which is $g^5$, and in (105,21) go to classes of tmf that are never hit. All
-sources go to 0, and so do the targets that are left, so tmf says nothing more. No paper we have read decides one of the five.
+sources go to 0, and so do the targets that are left, so tmf says nothing more. No paper we have read decides one of the four.
+
+**What the method of stem 105 gives for the four** (2026-12-26, ours). *98:* $M_1h_2$ is permanent if some $X\in\langle\theta_4,2,\theta_5\rangle$ in stem 93 has $\eta^2X$ without a component detected by $h_2x_{92,10}$ (95,11); every other component comes from high filtration in the cofibre of ν. In particular $\nu\theta_4\theta_5=0$ would be enough. The condition on $ph_6$ is gone, since that class is permanent.
+*104:* $h_0h_3x_{97,7}$ becomes permanent in the cofibre of η, but we know no product or bracket for the lift, so nothing about its image in stem 102. *101:* $x_{101,7}$ is not known to be permanent in the cofibre of 2, η, ν or σ, so the method does not start. *123:* Lin, Wang and Xu (arXiv 2412.10879v2, Fact 7.13) state only that the class survives to $E_{12}$ and is not hit; what they use is a class in the synthetic sphere modulo $\lambda^9$, which exists either way.
 
 **The stems 94 to 127** (2026-12-26). The range for the exponent of 2 in the order, and the differentials that keep it open. Classes are written with their (stem, filtration) and with the pages on which they could hit a class that is left in the data set; each of them may also be permanent, except where it says something else.
-Two targets of the same filtration are not told apart. In 94 the order is known and the group is not.
+Two targets of the same filtration are not told apart. In 94 the group is known too (`stems-push.md` §6).
 
 | Stem | Exponent | Undetermined classes of the next stem, and what they could do here | Undetermined classes of this stem |
 |---|---|---|---|
 | 94 | 7 | none | none |
-| 95 | 14 to 16 | $p h_6$ (96,5): $d_{11}$, $d_{14}$; $\Delta_1g_2$ (96,8): $d_{3}$, $d_{8}$, $d_{11}$ | none |
-| 96 | 8 to 10 | none | $p h_6$ (96,5): $d_{11}$, $d_{14}$; $\Delta_1g_2$ (96,8): $d_{3}$, $d_{8}$, $d_{11}$ |
+| 95 | 15 to 16 | $\Delta_1g_2$ (96,8): $d_{3}$, $d_{8}$, $d_{11}$ | none |
+| 96 | 9 to 10 | none | $\Delta_1g_2$ (96,8): $d_{3}$, $d_{8}$, $d_{11}$ |
 | 97 | 7 | none | none |
 | 98 | 6 to 7 | $M_1h_2$ (99,7): $d_{7}$, $d_{8}$ | none |
 | 99 | 9 to 13 | $h_0 h_4 c_3$ (100,5): $d_{4}$, $d_{5}$, $d_{6}$, $d_{8}$, $d_{11}$, $d_{13}$; $x h_6$ (100,6): $d_{7}$, $d_{10}$, $d_{12}$; $h_1 x_{99,7}$ (100,8): $d_{10}$; $h_3 x_{93,8}$ (100,9): $d_{9}$ | $M_1h_2$ (99,7): $d_{7}$, $d_{8}$ |
@@ -125,8 +127,8 @@ Two targets of the same filtration are not told apart. In 94 the order is known 
 | 102 | 8 to 9 | $h_3 \Delta_1g_2$ (103,9): $d_{3}$, $d_{4}$, $d_{8}$ | $d_0 x_{88,26}$ (102,30): supports a $d_4$ (the data set has its target as hit) |
 | 103 | 7 to 9 | $h_0 h_3 x_{97,7}$ (104,9): $d_{6}$ | $h_3 \Delta_1g_2$ (103,9): $d_{3}$, $d_{4}$, $d_{8}$ |
 | 104 | 6 to 7 | none | $h_0 h_3 x_{97,7}$ (104,9): $d_{6}$ |
-| 105 | 5 to 6 | $C_1$ (106,6): $d_{12}$ | none |
-| 106 | 3 to 6 | $h_0 h_4 g_3$ (107,6): $d_{6}$, $d_{9}$; $x_{107,7}$ (107,7): $d_{5}$, $d_{8}$; $\Delta h_6g$ (107,9): $d_{6}$ | $C_1$ (106,6): $d_{12}$ |
+| 105 | 6 | none | none |
+| 106 | 4 to 6 | $h_0 h_4 g_3$ (107,6): $d_{6}$, $d_{9}$; $x_{107,7}$ (107,7): $d_{5}$, $d_{8}$; $\Delta h_6g$ (107,9): $d_{6}$ | none |
 | 107 | 6 to 10 | $h_0 x_{108,6}$ (108,7): $d_{4}$, $d_{6}$ | $h_0 h_4 g_3$ (107,6): $d_{6}$, $d_{9}$; $x_{107,7}$ (107,7): $d_{5}$, $d_{8}$; $\Delta h_6g$ (107,9): $d_{6}$ |
 | 108 | 3 to 4 | none | $h_0 x_{108,6}$ (108,7): $d_{4}$, $d_{6}$ |
 | 109 | 6 | none | none |

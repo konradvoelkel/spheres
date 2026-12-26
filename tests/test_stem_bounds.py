@@ -1,4 +1,4 @@
-"""The bounds of `scripts/ext_bounds.py` (research/stem-bounds.md) against the large table. The program itself needs published
+"""The bounds of `scripts/tables/ext_bounds.py` (research/stem-bounds.md) against the large table. The program itself needs published
 data that are not in the repository; its blind tests run with it."""
 
 from __future__ import annotations
@@ -57,16 +57,20 @@ def test_what_single_differentials_carry() -> None:
         for n in [*range(120, 128), *range(130, 135), *range(139, 151)]
         if n not in (122, 145, 146)
     } == {
-        120: 25, 121: 24, 123: 33, 124: 29, 125: 30, 126: 42, 127: 56, 130: 42, 131: 40, 132: 43, 133: 46, 134: 49,
+        120: 25, 121: 24, 123: 33, 124: 28, 125: 29, 126: 42, 127: 56, 130: 42, 131: 40, 132: 43, 133: 46, 134: 49,
         139: 40, 140: 45, 141: 56, 142: 55, 143: 65, 144: 55, 147: 49, 148: 52, 149: 59, 150: 58,
     }  # fmt: skip
-    assert any("algnov-150" in s for s in doc["sources"])
+    assert {n: bound[n] for n in [*range(152, 167), 171, 172, 174, 175, 176, 177]} == {
+        152: 45, 153: 40, 154: 43, 155: 49, 156: 56, 157: 70, 158: 70, 159: 73, 160: 66, 161: 61, 162: 57, 163: 60,
+        164: 62, 165: 72, 166: 81, 171: 74, 172: 79, 174: 89, 175: 85, 176: 73, 177: 66,
+    }  # fmt: skip
+    assert any("algnov-180" in s for s in doc["sources"])
     # the page: "by at most a factor 2^7"
     assert max(r[2] - r[3] for r in doc["rows"]) == 7
 
 
 def test_the_published_ranges() -> None:
-    """`scripts/ext_published_ranges.py`: inside the bounds, and exact where the atlas has entries that say so."""
+    """`scripts/tables/ext_published_ranges.py`: inside the bounds, and exact where the atlas has entries that say so."""
     doc = json.loads(
         (EXT / "stem-ranges-lwx-2.json").read_text(encoding="utf-8")
     )
@@ -84,7 +88,7 @@ def test_the_published_ranges() -> None:
             if not r["tau_torsion"] and 0 < int(r["stem"]) <= 174
         )
     assert top <= 261  # the last stem + filtration of the data set
-    assert exact == {91: 5, 92: 5, 93: 8, 94: 7, 97: 7, 109: 6, 110: 12}
+    assert exact == {91: 5, 92: 5, 93: 8, 94: 7, 97: 7, 105: 6, 109: 6, 110: 12}
 
 
 def test_the_lower_ends_from_j_and_tmf() -> None:
@@ -180,3 +184,34 @@ def test_the_groups_behind_stem_94() -> None:
     assert group(102, 12, 55) == [1, 2]
     assert group(102, 17, 54) == [1, 2]
     assert (101, 15, 0, 57, "3") in table
+
+
+def test_the_weights_behind_stem_105() -> None:
+    """What research/stem-bounds.md, section 6, says about weight 50 in stem 95 and weight 52 in stem 98."""
+    with gzip.open(EXT / "motivic-c-large.csv.gz", "rt") as f:
+        table = [
+            (
+                int(r["stem"]),
+                int(r["filtration"]),
+                int(r["index"]),
+                int(r["weight"]),
+                r["tau_torsion"],
+            )
+            for r in csv.DictReader(f)
+            if r["stem"] in ("95", "98")
+        ]
+
+    def group(stem: int, s: int, weight: int) -> list[tuple[int, bool]]:
+        """The classes with a nonzero multiple in this weight, and whether they are free of tau-torsion."""
+        return [
+            (i, not torsion) for n, t, i, w, torsion in table
+            if (n, t) == (stem, s) and w >= weight and (not torsion or w - weight < int(torsion))
+        ]  # fmt: skip
+
+    assert [len(group(95, s, 50)) for s in range(5, 10)] == [2, 1, 1, 2, 2]
+    assert all(free for s in range(5, 10) for _, free in group(95, s, 50))
+    # below filtration 15 nothing in weight 52 is killed by a power of tau
+    assert all(free for s in range(6, 15) for _, free in group(98, s, 52))
+    assert [len(group(98, s, 52)) for s in range(6, 15)] == [1, 0, 2, 2, 2, 2, 2, 1, 2]  # fmt: skip
+    # classically (98,14) has a third class, x_{98,14}: it lifts to weight 51 only
+    assert (98, 14, 5, 51, "") in table

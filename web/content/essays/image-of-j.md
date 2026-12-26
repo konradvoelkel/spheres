@@ -38,7 +38,8 @@ $$
 a_n=2\cdot\text{denominator of }\frac{B_{2n}}{2n}.
 $$
 
-For $n=5$ one has $B_{10}/10=1/132$ and $a_5=264$.
+For $n=5$ one has $B_{10}/10=1/132$ and $a_5=264$. The same number has a description without Bernoulli numbers: $a_n$ is the largest $m$ such that $a^{2n}\equiv1$ modulo $m$ for all $a$ prime to $m$. The essay
+on the number 24 has [the short proof](/notes/why-24/#the-largest-number-whose-units-square-to-1).
 
 This argument bounds the order from below. The bound from above is harder. Adams proved that $a_n$ is right for odd $n$, and right up to a factor 2 for even $n$
 ([Adams 1966](/refs/#ref-Adams1966), Theorems 1.5 and 1.6). The factor was settled by the Adams conjecture, which [Quillen](/refs/#ref-Quillen1971) (Theorem 1.1) proved in 1971.
@@ -46,7 +47,7 @@ This argument bounds the order from below. The bound from above is harder. Adams
 ## Zeta and $E_8$
 
 By Euler's formula $\zeta(1-2n)=-B_{2n}/2n$, the order $a_n$ is the denominator of $\zeta(1-2n)/2$. The numerators of the same values count exotic spheres, as told in
-[the essay on them](/notes/exotic-spheres/).
+[the essay on them](/notes/exotic-spheres/). The values at $3,5,7,\dots$ appear elsewhere, in the motivic stems over $\mathbb{Z}$: see [the two halves of zeta](/notes/two-halves-of-zeta/).
 
 The number 240 also counts the roots of the lattice $E_8$. The Eisenstein series of weight 4 has constant term $-B_4/8=1/240$. Scaled to constant term 1 it is $1+240q+\cdots$, and this is the theta series of
 $E_8$, whose coefficient at $q$ counts the vectors of norm 2 ([Hopkins 2002](/refs/#ref-Hopkins2002ICM), §5.3 and §6). So both numbers come from $B_4=-1/30$. The atlas knows of no map from one to the other.

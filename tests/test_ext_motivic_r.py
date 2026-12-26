@@ -1,4 +1,4 @@
-"""Ext over R by a minimal resolution (scripts/ext_motivic_r.py), and the printed tables of Belmont-Isaksen against it."""
+"""Ext over R by a minimal resolution (scripts/tables/ext_motivic_r.py), and the printed tables of Belmont-Isaksen against it."""
 
 from __future__ import annotations
 

@@ -76,11 +76,13 @@ def test_the_numbers_add_up() -> None:
         assert total == sum(n(f"lean.{what}.{g}") for g in S.GROUPS)
     assert n("lean.statements") == n("lean.proved") + n("lean.unproved")
     assert NUMBERS["lean.statements"] == f"{n('lean.statements'):,}"
-    # the cells that state only an order; with a quotient beside it there is a Lean statement
+    # the cells and entries that state only an order; with a quotient beside it there is a Lean statement
     orders = sum(
-        set(c["value"].get("bounds") or {}) - {"note"} == {"order"}
-        for t in PLAIN["tables"]
-        for c in t["cells"]
+        set((c.get("value") or {}).get("bounds") or {}) - {"note"} == {"order"}
+        for c in [
+            *(c for t in PLAIN["tables"] for c in t["cells"]),
+            *PLAIN["entries"],
+        ]
     )
     assert n("lean.open") == 6 + orders
     assert 0 < n("lean.completed.items") <= n("lean.completed.statements")

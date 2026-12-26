@@ -1,6 +1,6 @@
 # Hidden extensions that the cofibre of τ forces
 
-> 2026-12-23. Built and tested: `scripts/hidden_extensions.py`, on the groups that `algnov groups` computes. Nothing here is in the atlas. The arguments in §1 and §4 are ours and nobody has refereed them; that
+> 2026-12-23. Built and tested: `scripts/stems/hidden_extensions.py`, on the groups that `algnov groups` computes. Nothing here is in the atlas. The arguments in §1 and §4 are ours and nobody has refereed them; that
 > naturality settles many hidden extensions this way is Isaksen–Wang–Xu's method (arXiv 2001.04511v3, the rows with proof "Cτ" in their Tables 15, 18, 21). Two rules for the ledger follow, E and K (§4), then complete tables and the targets of known deaths (§5). Open: §6.
 
 Everything at the prime 2 over $\mathbb C$, with $S^{0,-1}\xrightarrow{\tau}S\xrightarrow{i}C\tau\xrightarrow{p}S^{1,-1}$. $H=\pi_{*,*}(C\tau)$ is Ext over $BP_*BP$ (Gheorghe–Wang–Xu). `algnov` computes these groups with
@@ -21,7 +21,7 @@ If $h_ix$ is zero, or a sum of targets, the extension is hidden. The program lis
 $\beta=p(a)$ is detected by $z$ and $h\beta=p(h\,a)$ by such a $p(b)$.
 
 *Limits.* The target is one class only if one remains. The published tables ask in addition that no class of higher filtration has an element with a multiple detected by the same target (Isaksen–Wang–Xu, Definition 2.10 (3)); this is not checked. Differentials and permanent cycles of the sphere are taken from
-the ledger of `scripts/cofibre_transport.py` (with the rules of `research/tau-multiples.md`), and depend on those arguments.
+the ledger of `scripts/stems/cofibre_transport.py` (with the rules of `research/tau-multiples.md`), and depend on those arguments.
 
 *Two places in the program that are not strict* (found by a second reader, 2026-12-25; not changed yet). `Sphere.hits` treats two equal known targets as "not complete" in the degree of the target; but the sum of the two sources may
 support a longer differential, whose target lies in a higher filtration, and there nothing is marked. The second reader's run with this corrected gave the same extensions; we have not repeated it. And `read_boundaries` skips a target marked `?`,
@@ -59,7 +59,7 @@ the pages 3, 4, 6 and 9 are left. In print it is $d_3(Q_2)=\tau^2gt$ (Isaksen–
 
 ## 4. Two rules for the ledger
 
-In `scripts/complex_transport.py`, beside the rules M and P of `research/tau-multiples.md`. Rule E needs `--groups`; rule K is always applied.
+In `scripts/stems/complex_transport.py`, beside the rules M and P of `research/tau-multiples.md`. Rule E needs `--groups`; rule K is always applied.
 
 **Rule E.** By §1 an open class is no permanent cycle if nothing can detect its product. It dies on one of the pages that are left; if there is only one, that is the page. And if $x$ is permanent and one class $y$ is left for
 the product, $y$ is a permanent cycle.
@@ -137,7 +137,7 @@ target. This matters because each named target is a permanent cycle (rule D), an
 ```bash
 algnov groups 83 16 60 g83.csv     # built with the feature bits64; about a minute
 python3 scripts/groups_basis.py g83.csv NAMES TABLE.txt VALUES.csv g83-cmot.csv     # in algnov
-uv run python scripts/hidden_extensions.py --groups g83-cmot.csv --cofibre DIR --ledger LEDGER.csv --out OUT.csv
+uv run python scripts/stems/hidden_extensions.py --groups g83-cmot.csv --cofibre DIR --ledger LEDGER.csv --out OUT.csv
 # the ledger with rule E: the options of research/tau-multiples.md, and
-uv run python scripts/complex_transport.py ... --groups g83-cmot.csv --groups-cofibre DIR --out DIR     # about three minutes
+uv run python scripts/stems/complex_transport.py ... --groups g83-cmot.csv --groups-cofibre DIR --out DIR     # about three minutes
 ```

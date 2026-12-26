@@ -12,7 +12,7 @@ The first stable version of the Atlas of Spheres, with a DOI. Until then every r
 
 What v1.0.0 will contain, counted on this build:
 
-- {{atlases}} atlases (motivic unstable and stable, η-periodic, classical unstable and stable, $C_2$-equivariant unstable and stable, étale, and the groups $\operatorname{SU}(n)$, $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$ and the exceptional groups), joined by {{maps}} maps and {{map_rules}} map rules that carry values and constraints across;
+- {{atlases}} atlases (motivic unstable and stable, η-periodic, classical unstable and stable, $C_2$-equivariant unstable and stable, étale; the groups $\operatorname{SU}(n)$, $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$ and the exceptional groups; the spectra ko, ku and tmf and the $K(1)$-local sphere), joined by {{maps}} maps and {{map_rules}} map rules that carry values and constraints across;
 - {{entries}} entries, {{families}} families, {{rules}} rules and {{tables}} source tables with {{table_cells}} cells, each with its sources at a theorem, table or page, its status in the literature and how far the atlas has checked it;
 - the [open problems](/open/), the [Lean statements](/lean/) of the proved results, the [notes](/notes/) on why the numbers are what they are, and the [corrections](/corrections/): misprints and disagreements in the literature, with what the atlas enters;
 - the first [proofs in Lean](/lean/), of classical, $C_2$-equivariant and motivic values and of values of the groups;
@@ -24,7 +24,7 @@ What v1.0.0 will contain, counted on this build:
 
 **Generators.** The pages of the [stable stems](/classical-stable/) 0 to 29 name the generators and say how they multiply. The pages of the spheres $S^2$ to $S^{21}$ name those at the prime 2 up to stem 19, after Toda ([example: $S^3$](/classical-unstable/s/3/#generators)). For 584 unstable groups in the stems 33 to 50 the order of the 2-primary part is now given, exactly or between two bounds, after a preprint by Baer whose proofs were not checked here.
 
-**Our own computations.** Three programs of the atlas, all [public](/tools/), stand behind new tables: [Ext over $\mathbb{C}$](/ext/large/) up to stem + filtration 267, the spectral sequence [modulo $\tau$](/ext/mod-tau/) with all its differentials up to stem 95, and the Adams–Novikov $E_2$ page at [the primes 3 to 23](/ext/odd/). No expert has reviewed these programs; each page says what the tables were compared with. If spectral sequences are new to you, start with [In plain words](/ext/explainer/).
+**Our own computations.** Three programs of the atlas, all [public](/tools/), stand behind new tables: [Ext over $\mathbb{C}$](/ext/large/) up to stem + filtration 269, the spectral sequence [modulo $\tau$](/ext/mod-tau/) with all its differentials up to stem 95, and the Adams–Novikov $E_2$ page at [the primes 3 to 23](/ext/odd/). No expert has reviewed these programs; each page says what the tables were compared with. If spectral sequences are new to you, start with [In plain words](/ext/explainer/).
 
 **Lean.** For stem + filtration up to 30, [Lean](/lean/) has checked the table of Ext, classically, over $\mathbb{C}$ and modulo $\tau$. The group $\pi_5(S^2)\cong\mathbb{Z}/2$ is proved too.
 

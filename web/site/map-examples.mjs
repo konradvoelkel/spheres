@@ -19,6 +19,7 @@ const spin = (n, a, b, base, plain) => ["motivic_spin", { n }, { a, b }, base, p
 const c2g = (atlas, n, i, b, plain) => [atlas, { n }, { a: i + b, b }, "C2", plain];
 const sex = (n, a, b, base, plain) => ["motivic_exceptional", { n }, { a, b }, base, plain];
 const C2 = ["c2_stable", {}, { s: 0, w: 0 }, "C2", "Z + pi^s_0"];
+const spec = (e, k, plain) => ["classical_spectra", { e }, { k }, "integral", plain];
 const DEGREE = ["c2_unstable", { p: 4, q: 2 }, { a: 4, b: 2 }, "C2", "(Z)^2"];
 
 export const EXAMPLES = {
@@ -402,6 +403,62 @@ export const EXAMPLES = {
       "stable range of the symplectic groups starts at once.",
     cells: [ssp(2, 3, 2, "C", "Z"), ssp("inf", 3, 2, "C", "Z")],
     by: ["stab_msp_iso"],
+  },
+  unit_ko: {
+    text:
+      "$\\pi^s_9=(\\mathbb{Z}/2)^3\\to\\pi_9(\\mathrm{ko})=\\mathbb{Z}/2$ is onto, and split: the element $\\mu_9$ of order $2$ goes to the " +
+      "generator $\\eta B$. $\\pi^s_3=\\mathbb{Z}/24$ goes to $\\pi_3(\\mathrm{ko})=0$.",
+    cells: [cs(9, "(Z/2)^3"), spec(1, 9, "Z/2"), cs(3, "Z/24"), spec(1, 3, "0")],
+    by: ["unit_ko_mu"],
+  },
+  unit_ku: {
+    text:
+      "In degree $0$ the map is an isomorphism $\\mathbb{Z}\\to\\mathbb{Z}$. In every other degree it is zero: $\\eta\\in\\pi^s_1$ goes to " +
+      "$\\pi_1(\\mathrm{ku})=0$, and $\\eta^2\\in\\pi^s_2=\\mathbb{Z}/2$ to $0$ in $\\pi_2(\\mathrm{ku})=\\mathbb{Z}$.",
+    cells: [cs(0, "Z"), spec(2, 0, "Z"), spec(2, 1, "0"), cs(2, "Z/2"), spec(2, 2, "Z")],
+    by: ["unit_ku_zero_stem"],
+  },
+  unit_tmf: {
+    text:
+      "$\\pi^s_3=\\mathbb{Z}/24\\to\\pi_3(\\mathrm{tmf})=\\mathbb{Z}/24$ is an isomorphism: $\\mathrm{tmf}$ sees $\\nu$, which $\\mathrm{ko}$ does not. " +
+      "It does not see $\\sigma\\in\\pi^s_7=\\mathbb{Z}/240$, as $\\pi_7(\\mathrm{tmf})=0$. $\\pi^s_{14}=(\\mathbb{Z}/2)^2\\to\\pi_{14}(\\mathrm{tmf})=" +
+      "\\mathbb{Z}/2$ sends $\\kappa$ to the generator.",
+    cells: [cs(3, "Z/24"), spec(3, 3, "Z/24"), cs(7, "Z/240"), spec(3, 7, "0"), cs(14, "(Z/2)^2"), spec(3, 14, "Z/2")],
+    by: ["unit_tmf_low", "unit_tmf_onto_2"],
+  },
+  unit_k1_2: {
+    text: "$\\pi^s_7=\\mathbb{Z}/240\\to\\pi_7(L_{K(1)}\\mathbb{S})=\\mathbb{Z}/16$ is onto: the $2$-primary part of the image of $J$. In stem $6$, $\\nu^2$ goes to $0$: it is not $v_1$-periodic.",
+    cells: [cs(7, "Z/240"), spec(102, 7, "Z/16"), cs(6, "Z/2"), spec(102, 6, "0")],
+    by: ["unit_k1_2_onto"],
+  },
+  unit_k1_3: {
+    text: "$\\pi^s_3=\\mathbb{Z}/24\\to\\pi_3(L_{K(1)}\\mathbb{S})=\\mathbb{Z}/3$ is onto and sends $\\nu$ to a generator. The $3$-primary element $\\beta_1$ in $\\pi^s_{10}=\\mathbb{Z}/6$ goes to $0$.",
+    cells: [cs(3, "Z/24"), spec(103, 3, "Z/3"), cs(10, "Z/6"), spec(103, 10, "0")],
+    by: ["unit_k1_3_onto"],
+  },
+  unit_k1_5: {
+    text: "$\\pi^s_7=\\mathbb{Z}/240\\to\\pi_7(L_{K(1)}\\mathbb{S})=\\mathbb{Z}/5$ is onto. In degree $39$ the group is $\\mathbb{Z}/25$, as $40=8\\cdot5$.",
+    cells: [cs(7, "Z/240"), spec(105, 7, "Z/5"), spec(105, 39, "Z/25")],
+    by: ["unit_k1_5_onto"],
+  },
+  unit_k1_7: {
+    text: "$\\pi^s_{11}=\\mathbb{Z}/504\\to\\pi_{11}(L_{K(1)}\\mathbb{S})=\\mathbb{Z}/7$ is onto. In degree $7$ the target is $0$, as $8$ is not divisible by $12$.",
+    cells: [cs(11, "Z/504"), spec(107, 11, "Z/7"), spec(107, 7, "0")],
+    by: ["unit_k1_7_onto"],
+  },
+  complexification: {
+    text:
+      "$\\pi_4(\\mathrm{ko})=\\mathbb{Z}\\to\\pi_4(\\mathrm{ku})=\\mathbb{Z}$ has image $2\\mathbb{Z}$, and $\\pi_8(\\mathrm{ko})\\to\\pi_8(\\mathrm{ku})$ is an " +
+      "isomorphism. $\\eta\\in\\pi_1(\\mathrm{ko})=\\mathbb{Z}/2$ goes to $0$.",
+    cells: [spec(1, 4, "Z"), spec(2, 4, "Z"), spec(1, 8, "Z"), spec(2, 8, "Z"), spec(1, 1, "Z/2"), spec(2, 1, "0")],
+    by: ["complexification_twice", "complexification_iso"],
+  },
+  tmf_to_ko: {
+    text:
+      "$\\pi_8(\\mathrm{tmf})=\\mathbb{Z}\\oplus\\mathbb{Z}/2\\to\\pi_8(\\mathrm{ko})=\\mathbb{Z}$ sends $B$ to the Bott class and $\\epsilon$ to $0$; at the " +
+      "prime $2$ it is onto. $\\pi_4(\\mathrm{tmf})=0$, so the generator of $\\pi_4(\\mathrm{ko})=\\mathbb{Z}$ is not in the image.",
+    cells: [spec(3, 8, "Z + Z/2"), spec(1, 8, "Z"), spec(3, 4, "0"), spec(1, 4, "Z")],
+    by: ["tmf_to_ko_onto"],
   },
 };
 

@@ -9,6 +9,7 @@ import { el, sayBeside } from "./dom.js";
 import { drawerBody } from "./drawer.js";
 import { cellShows, correspond, counts, layout, parseState, rowName, serializeState, variantFor } from "./grid-core.js";
 import { mountMap } from "./gridmap.js";
+import { reach } from "./reach.js";
 
 const PHONE_PART = [24, 20]; // [last x, last y] of the corner of a large grid that a phone draws first
 const CHOICES = ["base", "level", "axes", "hl", "verif", "coef", "p"];
@@ -38,6 +39,7 @@ class Explorer {
   form = document.getElementById("controls");
   counter = document.getElementById("counter");
   drawer = document.getElementById("drawer");
+  narrow = matchMedia("(max-width: 34rem)"); // the drawer is 30rem wide (05-explorer.css)
   copyLink = this.drawer.querySelector("[data-copy-link]");
   console = document.querySelector("nav.lcars:not(.subnav)");
   // The selected cell (SPEC §13.8): outlined in the grid, kept in the URL (#cell= with its drawer open, #sel= without),
@@ -89,6 +91,7 @@ class Explorer {
       changed();
     });
     drawer.querySelector("[data-close]").addEventListener("click", () => this.closeDrawer());
+    this.narrow.addEventListener("change", () => this.showDrawer());
     if (copyLink) {
       copyLink.hidden = false;
       copyLink.addEventListener("click", async () => {
@@ -214,7 +217,7 @@ class Explorer {
       const { v, full, filled } = cellShows(c, this.st, this.D.fill);
       this.openDrawer(c, v || full, v || full ? null : filled, false);
     } else {
-      this.drawer.hidden = true;
+      this.showDrawer(false);
       this.select(c, false);
       this.showSelected(false);
     }
@@ -248,18 +251,29 @@ class Explorer {
   openDrawer(c, v, filled = null, smooth = true) {
     const { drawer, copyLink } = this;
     if (copyLink) copyLink.textContent = "Copy link";
-    drawer.hidden = false; // before select(): the atlas buttons then carry the open drawer along
+    this.showDrawer(true); // before select(): the atlas buttons then carry the open drawer along
     this.select(c, true);
     drawer.querySelector(".drawer-title").innerHTML = this.D.html[c.title];
     const body = drawer.querySelector("[data-body]");
     body.replaceChildren(...drawerBody(this, c, v, filled));
+    reach(drawer);
     drawer.querySelector("[data-close]").focus();
     this.showSelected(smooth); // clear of the drawer, which lies over the map's right part
   }
 
+  /** On a narrow screen the open drawer covers the page: what lies under it cannot be reached then (Tab went to cells that
+   *  nobody saw). */
+  showDrawer(on = !this.drawer.hidden) {
+    this.drawer.hidden = !on;
+    const covers = on && this.narrow.matches;
+    for (let e = this.drawer; e !== document.body; e = e.parentElement)
+      for (const other of e.parentElement.children)
+        if (other !== e && !other.matches("script, template")) other.inert = covers;
+  }
+
   /** Closing the drawer keeps the selection; Escape once more (or opening another cell) moves it. */
   closeDrawer() {
-    this.drawer.hidden = true;
+    this.showDrawer(false);
     if (!this.sel) return;
     this.setHash(this.selHash(false));
     this.retarget();

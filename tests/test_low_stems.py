@@ -1,4 +1,4 @@
-"""The stable stems to 29 from the atlas's own tables (`data/ext/low-stems-2.json`, scripts/low_stems.py) against what
+"""The stable stems to 29 from the atlas's own tables (`data/ext/low-stems-2.json`, scripts/tables/low_stems.py) against what
 the sources say: the groups, the orders of the named generators, and Toda's products (SPEC §13.52)."""
 
 from __future__ import annotations
@@ -151,6 +151,8 @@ def test_todas_products_agree_with_ours(
     }
     seen = 0
     for r in data["relations"]:
+        if r["atlas"] != "classical_stable":
+            continue
         if r["kind"] != "product" or r["of"][0] not in steps:
             continue
         stem, cls = at[r["of"][1]]

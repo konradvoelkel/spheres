@@ -41,12 +41,12 @@ theorem mspin_first_unstable_witt_extension (k : Type*) [Field k] [PerfectField 
   sorry
 -- ATLAS-STUB-END: mspin_first_unstable_witt_extension
 
--- ATLAS-STUB-BEGIN: mspin_first_unstable_witt_mod_2  sha256:aca7ca8aef751410
-/-- Atlas family `mspin_first_unstable_witt_mod_2`: $`\pi_{m-2}(\operatorname{Spin}_{2m-1})`, $`m\equiv2\pmod4`, in high weight.
+-- ATLAS-STUB-BEGIN: mspin_first_unstable_witt_mod_2  sha256:4cc4392ba0761bcf
+/-- Atlas family `mspin_first_unstable_witt_mod_2`: $`\pi_{m-2}(\operatorname{Spin}_{2m-1})`, $`m` even, in high weight.
 Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
-Value: W/2. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_witt_mod_2/). -/
-theorem mspin_first_unstable_witt_mod_2 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m b : ℤ) (h : m ≥ 6 ∧ m < 1000 ∧ m % 4 = 2 ∧ b ≥ m + 1) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ (m - 2) + b) (h3 : 0 ≤ b) :
-    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((m - 2) + b)) b.toNat) (AbSheaf.modN (WittSheafSm k) 2) := by
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_witt_mod_2/). -/
+theorem mspin_first_unstable_witt_mod_2 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m b : ℤ) (h : m ≥ 6 ∧ m < 1000 ∧ m % 2 = 0 ∧ b ≥ m + 1) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ (m - 2) + b) (h3 : 0 ≤ b) :
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((m - 2) + b)) b.toNat) (ZeroSheaf k) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_first_unstable_witt_mod_2
@@ -150,5 +150,85 @@ theorem mspin_stable_witt_zero (k : Type*) [Field k] [PerfectField k] (hchar : r
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_stable_witt_zero
+
+-- ATLAS-STUB-BEGIN: mspin_first_unstable_weight_m_2_mod_4  sha256:aacbe67c1fed3c18
+/-- Atlas family `mspin_first_unstable_weight_m_2_mod_4`: $`\pi_{m-2}(\operatorname{Spin}_{2m-1})`, $`m` even, weight $`m`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_weight_m_2_mod_4/). -/
+theorem mspin_first_unstable_weight_m_2_mod_4 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m : ℤ) (h : m ≥ 6 ∧ m < 1000 ∧ m % 2 = 0) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ (2 * m) - 2) (h3 : 0 ≤ m) :
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((2 * m) - 2)) m.toNat) (AbSheaf.const k (ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_first_unstable_weight_m_2_mod_4
+
+-- ATLAS-STUB-BEGIN: mspin_7_9_pi4_high  sha256:e8bfad3f2e27ca07
+/-- Atlas family `mspin_7_9_pi4_high`: $`\pi_4` of $`\operatorname{Spin}_7` and $`\operatorname{Spin}_9` is $`0` in weights $`\geq8`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_7_9_pi4_high/). -/
+theorem mspin_7_9_pi4_high (k : Type*) [Field k] [CharZero k] (n b : ℤ) (h : (n = 7 ∨ n = 9) ∧ b ≥ 8) (h1 : 0 ≤ n) (h2 : 0 ≤ 4 + b) (h3 : 0 ≤ b) :
+    AbSheaf.Iso (UnstablePi k (MotSpin k n.toNat) (Int.toNat (4 + b)) b.toNat) (ZeroSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_7_9_pi4_high
+
+-- ATLAS-STUB-BEGIN: mspin_7_9_pi4_weight_7  sha256:854e347c7de8b9a1
+/-- Atlas family `mspin_7_9_pi4_weight_7`: $`\pi_{11,7}` of $`\operatorname{Spin}_7` and $`\operatorname{Spin}_9` is $`\mathbb{Z}/2`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_7_9_pi4_weight_7/). -/
+theorem mspin_7_9_pi4_weight_7 (k : Type*) [Field k] [CharZero k] (n : ℤ) (h : n = 7 ∨ n = 9) (h1 : 0 ≤ n) :
+    AbSheaf.Iso (UnstablePi k (MotSpin k n.toNat) 11 7) (AbSheaf.const k (ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_7_9_pi4_weight_7
+
+-- ATLAS-STUB-BEGIN: mspin_7_pi3_witt  sha256:030a7531aa86938d
+/-- Atlas family `mspin_7_pi3_witt`: $`\pi_3(\operatorname{Spin}_7)` in high weight.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: W + W. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_7_pi3_witt/). -/
+theorem mspin_7_pi3_witt (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (b : ℤ) (h : b ≥ 5) (h1 : 0 ≤ 3 + b) :
+    AbSheaf.Iso (UnstablePi k (MotSpin k 7) (Int.toNat (3 + b)) b.toNat) (AbSheaf.sum (WittSheafSm k) (WittSheafSm k)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_7_pi3_witt
+
+-- ATLAS-STUB-BEGIN: mspin_first_unstable_even_witt_2  sha256:8d478ccad283cfec
+/-- Atlas family `mspin_first_unstable_even_witt_2`: $`\pi_{m-1}(\operatorname{Spin}_{2m})` in high weight, $`m\equiv2\pmod4`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: W + W. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_even_witt_2/). -/
+theorem mspin_first_unstable_even_witt_2 (k : Type*) [Field k] [CharZero k] (m b : ℤ) (h : m ≥ 6 ∧ m < 1000 ∧ m % 4 = 2 ∧ b ≥ m + 3) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (m - 1) + b) (h3 : 0 ≤ b) :
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((m - 1) + b)) b.toNat) (AbSheaf.sum (WittSheafSm k) (WittSheafSm k)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_first_unstable_even_witt_2
+
+-- ATLAS-STUB-BEGIN: mspin_first_unstable_even_z4  sha256:d770ac49689c6e44
+/-- Atlas family `mspin_first_unstable_even_z4`: $`\pi_{2m,m+1}(\operatorname{Spin}_{2m})=\mathbb{Z}/4`, $`m` odd.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_even_z4/). -/
+theorem mspin_first_unstable_even_z4 (k : Type*) [Field k] [CharZero k] (m : ℤ) (h : m ≥ 5 ∧ m < 1000 ∧ m % 2 = 1) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ m + 1) :
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat (2 * m)) (Int.toNat (m + 1))) (AbSheaf.const k (ZMod 4)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_first_unstable_even_z4
+
+-- ATLAS-STUB-BEGIN: mspin_first_unstable_even_zero  sha256:a1cbd508adef4f24
+/-- Atlas family `mspin_first_unstable_even_zero`: $`\pi_{m-1}(\operatorname{Spin}_{2m})=0` in high weight, $`m` odd.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_even_zero/). -/
+theorem mspin_first_unstable_even_zero (k : Type*) [Field k] [CharZero k] (m b : ℤ) (h : m ≥ 5 ∧ m < 1000 ∧ m % 2 = 1 ∧ b ≥ m + 2) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (m - 1) + b) (h3 : 0 ≤ b) :
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((m - 1) + b)) b.toNat) (ZeroSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_first_unstable_even_zero
+
+-- ATLAS-STUB-BEGIN: mspin_first_unstable_weight_m  sha256:293d1b750fdce0c7
+/-- Atlas family `mspin_first_unstable_weight_m`: $`\pi_{m-2}(\operatorname{Spin}_{2m-1})`, $`m\equiv1\pmod4`, weight $`m`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: W . W. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_weight_m/). -/
+theorem mspin_first_unstable_weight_m (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m : ℤ) (h : m ≥ 5 ∧ m < 1000 ∧ m % 4 = 1) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ (2 * m) - 2) (h3 : 0 ≤ m) :
+    AbSheaf.IsExtension (WittSheafSm k) (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((2 * m) - 2)) m.toNat) (WittSheafSm k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_first_unstable_weight_m
 
 end AtlasOfSpheres.MotivicSpin

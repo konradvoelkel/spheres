@@ -415,4 +415,324 @@ theorem sp2_degree_29_integral.n2_i29 :
   sorry
 -- ATLAS-STUB-END: sp2_degree_29_integral.n2_i29
 
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n3_i21  sha256:cdbc423d196cfb2b
+/-- Atlas table cell `lundell_1992_sp.n3_i21`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+theorem lundell_1992_sp.n3_i21 :
+    Nonempty (Additive (CompactSpPi 3 21) ≃+ ZMod 12 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp.n3_i21
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n3_i22  sha256:584772da16658293
+/-- Atlas table cell `lundell_1992_sp.n3_i22`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/332640 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+theorem lundell_1992_sp.n3_i22 :
+    Nonempty (Additive (CompactSpPi 3 22) ≃+ ZMod 332640 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp.n3_i22
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n3_i23  sha256:93afe592560fab20
+/-- Atlas table cell `lundell_1992_sp.n3_i23`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+theorem lundell_1992_sp.n3_i23 :
+    Nonempty (Additive (CompactSpPi 3 23) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp.n3_i23
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n3_i24  sha256:4e8228958e975be0
+/-- Atlas table cell `lundell_1992_sp.n3_i24`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+theorem lundell_1992_sp.n3_i24 :
+    Nonempty (Additive (CompactSpPi 3 24) ≃+ ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp.n3_i24
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n3_i26  sha256:902c69cb6e3e6b90
+/-- Atlas table cell `lundell_1992_sp.n3_i26`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/5765760 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+theorem lundell_1992_sp.n3_i26 :
+    Nonempty (Additive (CompactSpPi 3 26) ≃+ ZMod 5765760 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp.n3_i26
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i25  sha256:cba31ce1afef8fc2
+/-- Atlas table cell `lundell_1992_sp.n4_i25`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/48. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+theorem lundell_1992_sp.n4_i25 :
+    Nonempty (Additive (CompactSpPi 4 25) ≃+ ZMod 48) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp.n4_i25
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i26  sha256:a4d30337e30a09fc
+/-- Atlas table cell `lundell_1992_sp.n4_i26`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/51891840 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+theorem lundell_1992_sp.n4_i26 :
+    Nonempty (Additive (CompactSpPi 4 26) ≃+ ZMod 51891840 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp.n4_i26
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i27  sha256:f78849bccdc0292b
+/-- Atlas table cell `lundell_1992_sp.n4_i27`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+theorem lundell_1992_sp.n4_i27 :
+    Nonempty (Additive (CompactSpPi 4 27) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp.n4_i27
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i28  sha256:9e6b6549afc576bf
+/-- Atlas table cell `lundell_1992_sp.n4_i28`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+theorem lundell_1992_sp.n4_i28 :
+    Nonempty (Additive (CompactSpPi 4 28) ≃+ ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp.n4_i28
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i30  sha256:1d0dc72030f6c611
+/-- Atlas table cell `lundell_1992_sp.n4_i30`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/518918400 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+theorem lundell_1992_sp.n4_i30 :
+    Nonempty (Additive (CompactSpPi 4 30) ≃+ ZMod 518918400 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp.n4_i30
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i29  sha256:4f550ad210dfce1a
+/-- Atlas table cell `lundell_1992_sp.n5_i29`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/4)^2 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+theorem lundell_1992_sp.n5_i29 :
+    Nonempty (Additive (CompactSpPi 5 29) ≃+ (ZMod 4 × ZMod 4) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp.n5_i29
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i30  sha256:39344756e5cb982c
+/-- Atlas table cell `lundell_1992_sp.n5_i30`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/14529715200 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+theorem lundell_1992_sp.n5_i30 :
+    Nonempty (Additive (CompactSpPi 5 30) ≃+ ZMod 14529715200 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp.n5_i30
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i31  sha256:a9f4a8ecd77f40ff
+/-- Atlas table cell `lundell_1992_sp.n5_i31`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+theorem lundell_1992_sp.n5_i31 :
+    Nonempty (Additive (CompactSpPi 5 31) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp.n5_i31
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i32  sha256:96471f8bd74afbe0
+/-- Atlas table cell `lundell_1992_sp.n5_i32`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+theorem lundell_1992_sp.n5_i32 :
+    Nonempty (Additive (CompactSpPi 5 32) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp.n5_i32
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i34  sha256:119bb5e423ee6a8a
+/-- Atlas table cell `lundell_1992_sp.n5_i34`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/8821612800 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+theorem lundell_1992_sp.n5_i34 :
+    Nonempty (Additive (CompactSpPi 5 34) ≃+ ZMod 8821612800 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp.n5_i34
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n6_i33  sha256:b5878d4d1b249799
+/-- Atlas table cell `lundell_1992_sp.n6_i33`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/72. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+theorem lundell_1992_sp.n6_i33 :
+    Nonempty (Additive (CompactSpPi 6 33) ≃+ ZMod 72) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp.n6_i33
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n6_i34  sha256:4a03ee76805bd60c
+/-- Atlas table cell `lundell_1992_sp.n6_i34`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4446092851200 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+theorem lundell_1992_sp.n6_i34 :
+    Nonempty (Additive (CompactSpPi 6 34) ≃+ ZMod 4446092851200 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp.n6_i34
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n6_i35  sha256:2e673171215cb9fe
+/-- Atlas table cell `lundell_1992_sp.n6_i35`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+theorem lundell_1992_sp.n6_i35 :
+    Nonempty (Additive (CompactSpPi 6 35) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp.n6_i35
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n6_i36  sha256:af6943ee1ca879fe
+/-- Atlas table cell `lundell_1992_sp.n6_i36`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+theorem lundell_1992_sp.n6_i36 :
+    Nonempty (Additive (CompactSpPi 6 36) ≃+ ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp.n6_i36
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp_two_primary.n4_i31  sha256:0ff7c78ec39d8e32
+/-- Atlas table cell `lundell_1992_sp_two_primary.n4_i31`: 2-primary parts for $`\operatorname{Sp}(4)` and $`\operatorname{Sp}(5)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp_two_primary/). -/
+theorem lundell_1992_sp_two_primary.n4_i31 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 4 31)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp_two_primary.n4_i31
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp_two_primary.n4_i32  sha256:736d6141c72562b8
+/-- Atlas table cell `lundell_1992_sp_two_primary.n4_i32`: 2-primary parts for $`\operatorname{Sp}(4)` and $`\operatorname{Sp}(5)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp_two_primary/). -/
+theorem lundell_1992_sp_two_primary.n4_i32 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 4 32)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp_two_primary.n4_i32
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp_two_primary.n5_i35  sha256:9be569ca7b520e1a
+/-- Atlas table cell `lundell_1992_sp_two_primary.n5_i35`: 2-primary parts for $`\operatorname{Sp}(4)` and $`\operatorname{Sp}(5)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp_two_primary/). -/
+theorem lundell_1992_sp_two_primary.n5_i35 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 5 35)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp_two_primary.n5_i35
+
+-- ATLAS-STUB-BEGIN: lundell_1992_sp_two_primary.n5_i36  sha256:04febc004b9f79f7
+/-- Atlas table cell `lundell_1992_sp_two_primary.n5_i36`: 2-primary parts for $`\operatorname{Sp}(4)` and $`\operatorname{Sp}(5)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp_two_primary/). -/
+theorem lundell_1992_sp_two_primary.n5_i36 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 5 36)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_sp_two_primary.n5_i36
+
+-- ATLAS-STUB-BEGIN: sp_4n_plus_13_integral.n3_i25  sha256:05a216a63f539263
+/-- Atlas table cell `sp_4n_plus_13_integral.n3_i25`: Five groups of $`\operatorname{Sp}(3)`, $`\operatorname{Sp}(4)`, $`\operatorname{Sp}(5)`, from their parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2688. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_4n_plus_13_integral/). -/
+theorem sp_4n_plus_13_integral.n3_i25 :
+    Nonempty (Additive (CompactSpPi 3 25) ≃+ ZMod 2688) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_4n_plus_13_integral.n3_i25
+
+-- ATLAS-STUB-BEGIN: sp_4n_plus_13_integral.n3_i27  sha256:1dbec728e581087e
+/-- Atlas table cell `sp_4n_plus_13_integral.n3_i27`: Five groups of $`\operatorname{Sp}(3)`, $`\operatorname{Sp}(4)`, $`\operatorname{Sp}(5)`, from their parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_4n_plus_13_integral/). -/
+theorem sp_4n_plus_13_integral.n3_i27 :
+    Nonempty (Additive (CompactSpPi 3 27) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_4n_plus_13_integral.n3_i27
+
+-- ATLAS-STUB-BEGIN: sp_4n_plus_13_integral.n3_i28  sha256:24d92a8f3f3b6cf4
+/-- Atlas table cell `sp_4n_plus_13_integral.n3_i28`: Five groups of $`\operatorname{Sp}(3)`, $`\operatorname{Sp}(4)`, $`\operatorname{Sp}(5)`, from their parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_4n_plus_13_integral/). -/
+theorem sp_4n_plus_13_integral.n3_i28 :
+    Nonempty (Additive (CompactSpPi 3 28) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_4n_plus_13_integral.n3_i28
+
+-- ATLAS-STUB-BEGIN: sp_4n_plus_13_integral.n4_i29  sha256:25cd7a0a6e0a322d
+/-- Atlas table cell `sp_4n_plus_13_integral.n4_i29`: Five groups of $`\operatorname{Sp}(3)`, $`\operatorname{Sp}(4)`, $`\operatorname{Sp}(5)`, from their parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/36 + Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_4n_plus_13_integral/). -/
+theorem sp_4n_plus_13_integral.n4_i29 :
+    Nonempty (Additive (CompactSpPi 4 29) ≃+ ZMod 36 × ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_4n_plus_13_integral.n4_i29
+
+-- ATLAS-STUB-BEGIN: sp_4n_plus_13_integral.n5_i33  sha256:421a6e76697f644a
+/-- Atlas table cell `sp_4n_plus_13_integral.n5_i33`: Five groups of $`\operatorname{Sp}(3)`, $`\operatorname{Sp}(4)`, $`\operatorname{Sp}(5)`, from their parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_4n_plus_13_integral/). -/
+theorem sp_4n_plus_13_integral.n5_i33 :
+    Nonempty (Additive (CompactSpPi 5 33) ≃+ ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_4n_plus_13_integral.n5_i33
+
+-- ATLAS-STUB-BEGIN: sp_4n_plus_15_integral.n4_i31  sha256:16d273c79b600b66
+/-- Atlas table cell `sp_4n_plus_15_integral.n4_i31`: $`\pi_{4n+15}`, $`\pi_{4n+16}` of $`\operatorname{Sp}(4)`, $`\operatorname{Sp}(5)`, from their parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_4n_plus_15_integral/). -/
+theorem sp_4n_plus_15_integral.n4_i31 :
+    Nonempty (Additive (CompactSpPi 4 31) ≃+ ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_4n_plus_15_integral.n4_i31
+
+-- ATLAS-STUB-BEGIN: sp_4n_plus_15_integral.n4_i32  sha256:5eba96e2af68ab2d
+/-- Atlas table cell `sp_4n_plus_15_integral.n4_i32`: $`\pi_{4n+15}`, $`\pi_{4n+16}` of $`\operatorname{Sp}(4)`, $`\operatorname{Sp}(5)`, from their parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_4n_plus_15_integral/). -/
+theorem sp_4n_plus_15_integral.n4_i32 :
+    Nonempty (Additive (CompactSpPi 4 32) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_4n_plus_15_integral.n4_i32
+
+-- ATLAS-STUB-BEGIN: sp_4n_plus_15_integral.n5_i35  sha256:1e2f2b3f349bf5d1
+/-- Atlas table cell `sp_4n_plus_15_integral.n5_i35`: $`\pi_{4n+15}`, $`\pi_{4n+16}` of $`\operatorname{Sp}(4)`, $`\operatorname{Sp}(5)`, from their parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_4n_plus_15_integral/). -/
+theorem sp_4n_plus_15_integral.n5_i35 :
+    Nonempty (Additive (CompactSpPi 5 35) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_4n_plus_15_integral.n5_i35
+
+-- ATLAS-STUB-BEGIN: sp_4n_plus_15_integral.n5_i36  sha256:6a26d59faa0e76eb
+/-- Atlas table cell `sp_4n_plus_15_integral.n5_i36`: $`\pi_{4n+15}`, $`\pi_{4n+16}` of $`\operatorname{Sp}(4)`, $`\operatorname{Sp}(5)`, from their parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_4n_plus_15_integral/). -/
+theorem sp_4n_plus_15_integral.n5_i36 :
+    Nonempty (Additive (CompactSpPi 5 36) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_4n_plus_15_integral.n5_i36
+
 end AtlasOfSpheres.ClassicalSp

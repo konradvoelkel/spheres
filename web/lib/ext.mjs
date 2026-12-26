@@ -14,6 +14,40 @@ export const extName = (s) =>
     .replace(/([A-Za-z])(\d+)/g, (_, a, n) => a + subNum(+n))
     .replace(/ /g, "");
 
+/** A class of the data over ℂ or ℝ, "rho t^2 h1 e0 + rho^4 (f0 or t h1^3 h4)" -> "ρτ²h₁e₀ + ρ⁴(f₀ or τh₁³h₄)": sums of monomials, t for τ. */
+export function classText(s) {
+  const monomial = (m) => {
+    let [rho, tau] = [0, 0];
+    const rest = m.split(" ").filter((x) => {
+      const [, letter, k] = /^(rho|t)(?:\^(\d+))?$/.exec(x) ?? [];
+      if (letter === "rho") rho += +(k ?? 1);
+      if (letter === "t") tau += +(k ?? 1);
+      return !letter;
+    });
+    const power = (x, k) => (k ? x + (k > 1 ? supNum(k) : "") : "");
+    return power("ρ", rho) + power("τ", tau) + extName(rest.join(" ")) || "1";
+  };
+  const either = (x) => x.split(" or ").map(monomial).join(" or ");
+  return s
+    .split(" + ")
+    .map((term) => {
+      const [, before, choice] = /^(.*?) ?\((.*)\)$/.exec(term) ?? [];
+      return choice ? `${before ? monomial(before) : ""}(${either(choice)})` : either(term);
+    })
+    .join(" + ");
+}
+
+/** The group with cyclic summands of the orders 2^e: [5, 1, 1] -> "ℤ/32 ⊕ (ℤ/2)²". */
+export function groupText(exponents) {
+  const count = Map.groupBy(exponents, (e) => e);
+  return (
+    [...count.keys()]
+      .sort((a, b) => b - a)
+      .map((e) => (count.get(e).length > 1 ? `(ℤ/${2 ** e})${supNum(count.get(e).length)}` : `ℤ/${2 ** e}`))
+      .join(" ⊕ ") || "0"
+  );
+}
+
 /** A name taken apart: the powers of h₀, h₁, h₂, the operators P, Δ, M before them, and the rest: "P h0^2 d0" -> P · h₀² · d₀. */
 function factors(name) {
   const e = [0, 0, 0];
@@ -236,7 +270,7 @@ export function classesModTau(data, overC) {
 /** The name of a class, else its place. */
 export const placeOr = (c) => c.label ?? `(${[c.stem, c.f, c.w].filter((x) => x !== null).join(", ")})`;
 
-/** The rows of scripts/mod_tau_tables.py as classes. `through`: d_r = 0 is proved only up to this r, else null. `cells`: stem and weight of the cells; `inf`: in an h₀-tower without end over one. */
+/** The rows of scripts/tables/mod_tau_tables.py as classes. `through`: d_r = 0 is proved only up to this r, else null. `cells`: stem and weight of the cells; `inf`: in an h₀-tower without end over one. */
 function withDifferentials({ rows }, cells) {
   const cs = rows.map(([stem, f, w, , h0, h1, h2, page, target, goesOn, through], i) => ({
     i,
@@ -295,20 +329,22 @@ const bracket = (terms) => (terms.length > 1 || terms[0].includes(" + ") ? `(${t
 /** Does a class live in the weight w? τ lowers the weight by one; a class killed by τᵏ has only k weights. */
 export const inWeight = (c, w) => w <= c.w && (c.kill === null || w > c.w - c.kill);
 
-/** The length of the 2-primary part of a group in plain text, "Z/2 + (Z/4)^2 + Z/504"; null if it is not such a sum. */
-export function twoLength(plain) {
-  if (plain.trim() === "0") return 0;
-  let n = 0;
+/** The exponents of the 2-primary part of a group in plain text, "Z/2 + (Z/4)^2 + Z/504" -> [3, 2, 2, 1]; null if it is not such a sum. */
+export function twoExponents(plain) {
+  if (plain.trim() === "0") return [];
+  const out = [];
   for (const part of plain.split(" + ")) {
     const m = /^\(?Z\/(\d+)\)?(?:\^(\d+))?$/.exec(part.trim());
     if (!m) return null;
     let q = +m[1];
     let e = 0;
     while (q % 2 === 0) [q, e] = [q / 2, e + 1];
-    n += e * +(m[2] || 1);
+    if (e) out.push(...Array(+(m[2] || 1)).fill(e));
   }
-  return n;
+  return out.sort((a, b) => b - a);
 }
+/** Its length: the sum of the exponents, or null. */
+export const twoLength = (plain) => twoExponents(plain)?.reduce((a, b) => a + b, 0) ?? null;
 
 /** How far Lean's kernel has checked Ext, in stem + filtration: over ℂ (`nonempty_extC_table_cmot`, MotivicBitExt.lean), classically and
  *  for the cofibre of τ (`finrank_extA_cmot`, `nonempty_extModτ_cmot`, MotivicBitExtMore.lean), all from one output of `cmot`.

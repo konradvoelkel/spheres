@@ -1,7 +1,7 @@
 // The signs, rails and board of the atlases (web/lib/signs.mjs, SPEC §13.30).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { board, familyOf, frame, kindOf, sign, signBars, sprite } from "../lib/signs.mjs";
+import { board, familyOf, frame, isSphereAtlas, kindOf, sign, signBars, sprite } from "../lib/signs.mjs";
 
 const IDS = [
   "classical_unstable",
@@ -50,6 +50,12 @@ test("the split groups: rings in the three motivic bars", () => {
   assert.equal(kindOf("motivic_unstable"), "unstable");
 });
 
+test("the spectra: the sign of the stable spheres, and not counted among the atlases of spheres", () => {
+  assert.equal(signBars("classical_spectra"), signBars("classical_stable"));
+  assert.ok(IDS.every(isSphereAtlas));
+  for (const id of ["classical_spectra", "classical_su", "motivic_sl"]) assert.ok(!isSphereAtlas(id));
+});
+
 test("a page gets each drawing it uses once, and none it does not use", () => {
   assert.equal(sprite("<p>no atlas here</p>"), "");
   const s = sprite(sign("etale") + sign("c2_stable") + sign("etale"));
@@ -92,5 +98,6 @@ test("the board: rows as they look, arrows only for recorded maps between neighb
 });
 
 test("the plate keeps a small η: its capital reads as H", () => {
+  assert.match(frame("classical_spectra", "ko, ku, tmf · classical", ""), /<span>ko, ku, tmf<\/span> · classical/);
   assert.match(frame("eta_periodic", "Motivic · η inverted", "<h1>x</h1>"), /Motivic · <span>η<\/span> inverted/);
 });

@@ -1,9 +1,9 @@
-# Upper bounds for the 2-primary stable stems 91 to 176, and ranges
+# Upper bounds for the 2-primary stable stems 91 to 177, and ranges
 
 Status (2026-12-22): argument and program written, read by a second reader (a separate Claude agent without the author's assessment), whose
-corrections are in; the change of (D3) to the atlas's own table, and its extension from stem 120 to 150, came after that reading; so did the longer tables (D4), to stem + filtration 240 (2026-12-23) and 267 (2026-12-25), and with the last one the stems 159 to 176. No person has refereed it. On the site at `/ext/large/#bounds`. Program: `scripts/ext_bounds.py`.
+corrections are in; the change of (D3) to the atlas's own table, and its extension from stem 120 to 150 and then to 180 (2026-12-26), came after that reading; so did the longer tables (D4), to stem + filtration 240 (2026-12-23), 267 (2026-12-25) and 269 (2026-12-26), and with the last two the stems 159 to 177. No person has refereed it. On the site at `/ext/large/#bounds`. Program: `scripts/tables/ext_bounds.py`.
 
-**Claim.** For $91\le n\le176$ the 2-primary part of $\pi_n^s$ has at most $2^{b(n)}$ elements, $b(n)$ in `data/ext/stem-bounds-2.json`, provided the
+**Claim.** For $91\le n\le177$ the 2-primary part of $\pi_n^s$ has at most $2^{b(n)}$ elements, $b(n)$ in `data/ext/stem-bounds-2.json`, provided the
 data below are correct.
 
 **Data.** (D1) $\mathrm{Ext}_{\mathcal A}$ at 2, its products and all $d_2$, to stem 200: Beauvais-Feisthauer, Chua, Chatham (Zenodo 8021736).
@@ -11,9 +11,9 @@ data below are correct.
 §1.2) correct two $d_5$ from stem 71 on, which the files still have in the old form; that touches the comparison in §4, not the bounds. (D3) Their algebraic Novikov spectral sequence, i.e. the
 $\mathbb C$-motivic Adams spectral sequence of the cofibre $C\tau$ (Zenodo 6987227): a machine table to stem 120, filtration 40 and weight 61, and a curated one
 to stem 110, which only tests (D4). (D3′) The same spectral sequence by the atlas's own program
-[`algnov`](https://github.com/konradvoelkel/algnov) (`data/algnov-150.csv`), to stem 150 and Adams–Novikov filtration $s\le40$, in every Adams filtration and with the
-$h_1$-towers. The argument uses (D3′), which contains (D3): see §4. (D4) The atlas's $\mathrm{Ext}$ over $\mathbb C$ with weights and $\tau$-torsion, to stem + filtration 267, so classically
-to stem 177. Where a condition below asks for the torsion of a place beyond that range, the program takes it as not satisfied.
+[`algnov`](https://github.com/konradvoelkel/algnov) (`data/algnov-180.csv`), to stem 180 and Adams–Novikov filtration $s\le40$, in every Adams filtration and with the
+$h_1$-towers. The argument uses (D3′), which contains (D3): see §4. (D4) The atlas's $\mathrm{Ext}$ over $\mathbb C$ with weights and $\tau$-torsion, to stem + filtration 269, so classically
+to stem 178. Where a condition below asks for the torsion of a place beyond that range, the program takes it as not satisfied.
 
 **Notation.** $E_r$ is the classical Adams spectral sequence, $\tilde E_r$ the $\mathbb C$-motivic one, 2-completed; $d_r$ lowers the stem by 1, raises the
 filtration by $r$ and keeps the weight; $\tau$ has weight $-1$ and $\tilde E_r[\tau^{-1}]=E_r[\tau^{\pm1}]$. $F^wE_2\subset E_2$ is the image of weight $w$; it decreases with $w$.
@@ -81,8 +81,8 @@ The equations of $\varphi(d_3x)=d_3(\varphi x)$ are used in §2 as well. (D5) Th
 
 Since 2026-12-26 the rank is also taken in the basis of the data set itself (`UnitMap.stopped_in_their_basis`), where the map is given on every class; a rank does not depend on the basis, so the two rings need not be identified. Their table has $d_2$ up to stem + filtration 176; beyond, only $\varphi$ counts. For each bidegree the program takes the larger rank.
 
-It says more in 158 places and lowers all 86 bounds, by 1 to 7. `data/ext/stem-bounds-2.json` keeps both columns; §5 is about the first. The full map gives twelve bounds one less than before: 94, 95, 99 to 102, 110, 111, 115 to 118. Tests: no contradiction with the published differentials to stem 90, with their $d_3$ to stem 0, 60 and 90
-(the rank found rises to 417 of 499); none with Lin–Wang–Xu from stem 91 on (3050 of their 3974 differentials found, see §4). The second is the weaker test, since they use the same table of tmf.
+It says more in 157 places and lowers all 86 bounds, by 1 to 7 (the largest: 173, 88 to 81). `data/ext/stem-bounds-2.json` keeps both columns; §5 is about the first. The full map gives twelve bounds one less than before: 94, 95, 99 to 102, 110, 111, 115 to 118. Tests: no contradiction with the published differentials to stem 90, with their $d_3$ to stem 0, 60 and 90
+(the rank found rises to 417 of 499); none with Lin–Wang–Xu from stem 91 on (3076 of their 3974 differentials found, see §4). The second is the weaker test, since they use the same table of tmf.
 
 ## 4. Tests
 
@@ -95,7 +95,7 @@ These are about the bounds without tmf.
 - (D3′) against (D3): all 2436 differentials of the machine table start in (D3′) from the same tridegree with the same length, 328 of them in the stems 111 to 120.
   Inside the range of (D3), (D3′) has two kinds more: $d_2$ between classes that the machine table omits, and one $d_6$ from $(98,11,53)$, which is in
   their curated file. Every run of the program repeats the first comparison.
-- $E_2$ of (D3′) is what (D4) predicts in all 26997 tridegrees with a class, to stem 150. (D3′) and (D4) come from different programs.
+- $E_2$ of (D3′) is what (D4) predicts in all 42293 tridegrees with a class that (D4) reaches, to stem 180. (D3′) and (D4) come from different programs.
 - *Limits of these two.* `algnov` follows the method by which (D3) was made (Wang's: a minimal resolution, lifted, and the Curtis algorithm), with another lift. The comparison
   is by numbers per tridegree, not by names of classes. No person has reviewed the program.
 - Blind, with (D3′): with the published $d_3$ only to stem 0, 30, 40, 60, 75, 80, the $d_3$ decided beyond, to stem 90, all agree (192, 195, 173, 156, 73, 45 bidegrees), and
@@ -111,6 +111,10 @@ These are about the bounds without tmf.
   the upper ends of `data/ext/stem-ranges-lwx-2.json` in all 37 stems.
 - The same with the table to 267, now to the end of their data, stem + filtration 261 (2026-12-25): $d_2$ is theirs wherever they have it. In 7 bidegrees of the stems 172 to 177 they leave a $d_2$ undetermined that (D1) has. $d_3$ is compared in 1202 bidegrees (320 nonzero) and
   agrees in all but $(173,22)$: they list $d_3(h_1h_4x_{157,20})=h_0^3x_{172,22}$, we have 0. No contradiction: in (D1) a $d_2$ from $(173,23)$ hits that target, and this is one of the seven they leave open. Nowhere more differentials than their data allow; 2922 of the 3974 they list are found.
+- The same with (D3′) to stem 180 (2026-12-26): $d_3$ is compared in 1207 bidegrees (323 nonzero), again all agree but $(173,22)$; 2949 of the 3974 they list are found, nowhere more than their data allow. The six blind tests above give the same numbers.
+- (D3′) to stem 180 in place of 150: the old table is contained in it line by line. By the number of classes, multiplication by $h_1$ is an isomorphism there above $s=35$ in the stems up to 180, so $s\le40$ cuts nothing off.
+- The table to 269 in place of 267 (2026-12-26) contains the old one unchanged, and the published ranks and the data of Lin, Wang and Xu agree with it as before. It lowers the bounds of 124, 125, 163 and 164 by 1, again by the additional equations, and adds stem 177.
+  With it $d_3$ is compared with theirs in 1231 bidegrees (333 nonzero), with the same one exception $(173,22)$; 3011 of the 4050 they list are found, nowhere more than their data allow. A $d_2$ that they leave undetermined and (D1) has: one place more, $(178,83)$.
 - The table to 267 in place of 240 contains the old one unchanged. It lowers 37 of the 68 bounds, up to stem 130 by at most 4 (120), beyond by at most 8 (149, 154, 155), again by the additional equations.
 - The table to 240 in place of 231 (2026-12-23) contains the old one unchanged. It lowers 22 bounds, by the additional equations: 101, 102, 104, 105, 117, 118,
   126, 135 to 137, 139, 143 to 145, 147, 148 by 1; 124, 138, 140 by 2; 125, 142 by 3; 141 by 4.
@@ -119,8 +123,8 @@ These are about the bounds without tmf.
 
 ## 5. What the bounds depend on
 
-- *The published $d_3$ to stem 90 (D2).* They matter for nearly every bound, since the Leibniz rule carries them on. Without any of them (`--seed 0`, 2026-12-25) 84 of the 86 bounds are higher, all but those of 95 and 103:
-  by at most 8 (162: 58 to 66), for instance 94: 17 to 19, 125: 30 to 35, 141: 56 to 61, 158: 81 to 86.
+- *The published $d_3$ to stem 90 (D2).* They matter for nearly every bound, since the Leibniz rule carries them on. Without any of them (`--seed 0`, 2026-12-26) 85 of the 87 bounds are higher, all but those of 95 and 103:
+  by at most 8 (162: 57 to 65), for instance 94: 17 to 19, 125: 29 to 34, 141: 56 to 61, 158: 70 to 75.
 - *What (D3′) adds to (D3) up to stem 120: four differentials of $C\tau$ above filtration 40, where the machine table ends.* With (D3) alone the bounds are 94: 19 (not 17), 95: 31 (29),
   110: 25 (23), 111: 33 (31); all others below 120 are the same.
   - 94 and 95 rest on $d_4$ from $(95,41,48)$ and $(95,42,48)$. Both are published: $d_4(P^6h_0^4Q')=P^{10}h_0d_0$ and
@@ -132,7 +136,7 @@ These are about the bounds without tmf.
 - The differentials beyond stem 110, which no curated chart confirms, matter for the stems 111, 112, 116 and 117 too: with (D3) only to stem 110 the bounds are
   34, 24, 26, 23, with all of (D3) 33, 23, 25, 22. `algnov` finds the same differentials there (52, 51, 39 and 26 start in these four stems), with the limits
   named in §4.
-- *What (D3′) adds in the stems 121 to 150, where (D3) has nothing.* 22 bounds get smaller. Exponents with (D3′) only to stem 120, and with all of it:
+- *What (D3′) adds in the stems 121 to 150, where (D3) has nothing.* 22 bounds get smaller. Exponents (these tables with (D4) to 267) with (D3′) only to stem 120, and with all of it:
 
   | Stem | 120 | 121 | 123 | 124 | 125 | 126 | 127 | 130 | 131 | 132 | 133 |
   |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -150,7 +154,9 @@ These are about the bounds without tmf.
   - 142 and 143 rest in part on the 1-line in stem 143, in the same way (2 each); five classes survive, as $\mathrm{Ext}^{1,144}$ has order $2^5$.
   - 123 to 125 rest on $d_3$ from $(124,7,64)$, $d_4$ from $(125,6,64)$ and $d_3$ from $(126,4,65)$ and $(126,6,65)$. In the sphere, Lin, Wang, Xu list a differential of the
     same length from each of these bidegrees.
-  - The rest, from `algnov` only. Withholding one of these 19 tridegrees raises both bounds of its row by 1:
+  - 158 and 159 rest in part on the 1-line in stem 159, in the same way: without its differentials they are 77 and 80. In $(159,f,80)$ the $h_0$-tower has classes for $50\le f\le80$; `algnov` has $d_2$ for $f\le64$, $d_3$ to 71, $d_4$ to 74, and the
+    last six survive, as $\mathrm{Ext}^{1,160}$ has order $2^6$. Lin, Wang, Xu have a $d_2$ in the sphere to $f=67$ and leave the rest open, from $d_3$ on to $f=72$ and from $d_4$ on for 73 and 74.
+  - The rest, from `algnov` only. Withholding one of these 38 tridegrees raises both bounds of its row by 1:
 
     | Source stem | Bounds | Filtration (weight): differentials |
     |---|---|---|
@@ -165,24 +171,48 @@ These are about the bounds without tmf.
     | 144 | 143, 144 | 4 (74): $d_3$ |
     | 148 | 147, 148 | 17 (76): $d_3$ |
     | 150 | 149, 150 | 11 (76): $d_3$ |
+    | 153 | 152, 153 | 18 (80): $d_3$ |
+    | 155 | 154, 155 | 5, 6 (80): $d_4$ |
+    | 157 | 156, 157 | 5, 6 (81): $d_3$ |
+    | 158 | 157, 158 | 5, 6, 7 (80): $d_3$ |
+    | 159 | 158, 159 | 7 (82): $d_3$ |
+    | 160 | 159, 160 | 17 (84): $d_3$ |
+    | 161 | 160, 161 | 15 (84): $d_3$ |
+    | 163 | 162, 163 | 7 (84): $d_3$ |
+    | 165 | 164, 165 | 3, 4 (84): $d_4$; 5 (85): $d_3$ |
+    | 166 | 165, 166 | 18 (84): $d_4$ |
+    | 172 | 171, 172 | 4 (88): $d_5$ |
+    | 175 | 174, 175 | 83 (88): $d_3$ |
+    | 176 | 175, 176 | 7 (91): $d_3$ |
 
     Found by withholding the differentials in groups and halving the groups that matter (withholding can only raise a bound); each can be checked with
-    `ext_bounds.py --without STEM,FILTRATION,WEIGHT`. Found again with the table to 267 (2026-12-25): of the 21 found with the table to 240, $(132,9,68)$ and $(140,5,72)$ are no longer needed. These 19 suffice: with all other differentials that `algnov` alone has above stem 117 withheld too, except those of the stems 124 to 127 named above,
-    every bound stays. It also stays when all tridegrees above stem 128 are withheld where the table lists no differential; but with both withheld at once the bounds of 141, 142 and 143 rise by 2, 3 and 1.
-    In $(143,67,72)$ the class lies on the 1-line; that it does not survive is known (above), its $d_3$ is not.
+    `ext_bounds.py --without STEM,FILTRATION,WEIGHT`. Found again with the table to 267 (2026-12-25): of the 21 found with the table to 240, $(132,9,68)$ and $(140,5,72)$ are no longer needed. Repeated with (D3′) to stem 180 (2026-12-26): the 19 to stem 150 are the same. And with (D4) to 269: all 38 are the same. These 38 suffice: with all other differentials that `algnov` alone has above stem 117 withheld too, except those of the stems 124 to 127 and of the 1-line in stem 159 named above,
+    every bound stays. It also stays when all tridegrees above stem 128 are withheld where the table lists no differential; but with both withheld at once the bounds of 141, 142 and 143 rise by 2, 3 and 1, and those of 174 and 175 by 1.
+    In $(143,67,72)$ and $(175,83,88)$ the class lies on the 1-line; that it does not survive is known ($\mathrm{Ext}^{1,144}$ and $\mathrm{Ext}^{1,176}$ have order $2^5$), its $d_3$ is not.
+    *In the sphere* (2026-12-26): from the bidegrees of these places Lin, Wang, Xu list a differential of the same length in the sphere (Zenodo 14272279) in 34 of the 38 cases; for $(141,16,73)$ this is the $d_3$. From $(121,7)$ they have two $d_3$. The other three they leave open: $(140,4)$ from $d_3$ on, a class in $(166,18)$ from $d_4$ on, a class in $(172,4)$ from $d_5$ on. This compares places and lengths, not classes.
 - One $d_5$ of $C\tau$ at $(109,5)$, in both of their tables and in (D3′) but not on their classical chart, lowers the stems 108 and 109 by one each.
-- From stem 151 on (D3′) has nothing: these bounds rest on $d_2$ and $d_3$ alone.
-- Not used here: the differentials of the sphere in the dataset of Lin, Wang and Xu. Counted directly they give the ranges on `/ext/large/#ranges` (`scripts/ext_published_ranges.py`), since 2026-12-26 to stem 173, with much smaller upper ends (128: 20 instead of 43; 158: 28 instead of 77). No range lies above a bound.
+- *What (D3′) adds in the stems 151 to 180.* 20 bounds get smaller. Exponents without tmf, with (D4) to 267, with (D3′) only to stem 150, and with all of it:
+
+  | Stem | 152 | 153 | 154 | 155 | 156 | 157 | 158 | 159 | 160 | 161 |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | to 150 | 46 | 41 | 45 | 51 | 58 | 75 | 81 | 82 | 68 | 62 |
+  | to 180 | 45 | 40 | 43 | 49 | 56 | 70 | 70 | 73 | 66 | 61 |
+
+  | Stem | 162 | 163 | 164 | 165 | 166 | 171 | 172 | 174 | 175 | 176 |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | to 150 | 58 | 62 | 66 | 76 | 82 | 75 | 80 | 91 | 88 | 74 |
+  | to 180 | 57 | 61 | 63 | 72 | 81 | 74 | 79 | 89 | 85 | 73 |
+- Not used here: the differentials of the sphere in the dataset of Lin, Wang and Xu. Counted directly they give the ranges on `/ext/large/#ranges` (`scripts/tables/ext_published_ranges.py`), since 2026-12-26 to stem 173, with much smaller upper ends (128: 20 instead of 43; 158: 28 instead of 67). No range lies above a bound.
 - That the spectral sequence of $C\tau$ is the algebraic Novikov spectral sequence, on which (D3′) rests, is published: Gheorghe, Wang and Xu, Theorem 1.17.
 
-**Second reading (2026-12-25), of the 68 bounds from the table to 240; the stems 159 to 176 were not part of it.** A separate reader, given the statement, the data and the sources, looked for a gap or a counterexample and found no wrong bound. Nothing is subtracted twice: for each bidegree the program takes the largest of the three lower bounds, not their sum. A program
+**Second reading (2026-12-25), of the 68 bounds from the table to 240; the stems 159 to 176 and (D3′) beyond stem 150 were not part of it.** A separate reader, given the statement, the data and the sources, looked for a gap or a counterexample and found no wrong bound. Nothing is subtracted twice: for each bidegree the program takes the largest of the three lower bounds, not their sum. A program
 of the reader's own, from the raw files and without any $d_3$, stays at or above the known order in all 88 stems to 90 that were compared, and so does ours with $d_3$ known to stem 0, 30, 45, 60, 75 and 90. No bound lies below the image of J, tmf's part or the lower ends after Lin, Wang and Xu.
 The bounds use neither the rules for hidden extensions nor the ledger nor the geometric boundary theorem. Unrefereed are our own argument (§§2 to 3a) and the tables of `cmot` and `algnov`; without `algnov` 26 bounds would be higher, mostly by 1 to 3, those of 126 and 127 by 38 and 36.
 Not covered: the solver for $d_3$ line by line, `cmot` and `algnov` themselves, the tables of Bruner and Rognes. The twelve bounds that the reader found too high by 1 with the full map to tmf are corrected (§3a).
 
 ## 6. Ranges and lower ends (2026-12-26)
 
-`data/ext/stem-ranges-lwx-2.json` has for each stem from 91 to 173 a range for the exponent of 2 in the order, made by `scripts/ext_published_ranges.py`. In the data set of Lin, Wang and Xu (Zenodo 14272279)
+`data/ext/stem-ranges-lwx-2.json` has for each stem from 91 to 173 a range for the exponent of 2 in the order, made by `scripts/tables/ext_published_ranges.py`. In the data set of Lin, Wang and Xu (Zenodo 14272279)
 a class is permanent and not hit by a known differential, or it is hit, or it supports a known differential, or it is *undetermined* from some page on. Nobody has refereed this section. A second reading by another instance of Claude on 2026-12-26, from the raw tables, found no wrong range and two mistakes of wording, corrected here.
 
 **Upper end.** The permanent and the undetermined classes, less those undetermined ones that must die. Where the data set records a class as hit and gives no source, some undetermined class of
@@ -225,7 +255,7 @@ in (stem − 1, filtration + $r$, $w$). It goes to 0 at $\tau=1$ where the class
 |---|---|---|
 | (94,7), (94,8) | 0 | |
 | (94,9), (94,10) | after $d_2$ of dimension 1 | the class stays nonzero classically, where $d_4$ and $d_5$ are known to be 0 |
-| (94,11) | 0 on $E_3$ | $d_2(\Delta h_1h_3H_1)\ne0$; $h_0^2h_6d_0e_0$ is hit, on $C\tau$ by $h_0h_6l$ |
+| (94,11) | 0 on $E_3$ | $d_2(\Delta h_1h_3H_1)\ne0$ (classically $h_1x_{93,10}$ is permanent in this place; its lift to this weight supports a $d_2$ on $C\tau$); $h_0^2h_6d_0e_0$ is hit, on $C\tau$ by $h_0h_6l$ |
 | (94,12) | 0 on $E_3$ | spanned by $\tau\Delta d_1e_1$ and $h_2x_{91,11}$, free of τ-torsion; one of the two dimensions is hit by a $d_2$, as classically, and $d_2(h_2x_{91,11}+\dots)\ne0$ on $C\tau$ |
 | (94,13) | 0 on $E_4$ | $\tau$ times class 0 supports a $d_2$; class 1 is $h_1h_6\cdot Pc_0d_0=d_3(h_1h_6\cdot\tau d_0e_0)$, from $d_3(\tau d_0e_0)=Pc_0d_0$ and $h_1h_6$ permanent (Isaksen, Wang and Xu, arXiv 2001.04511v3, Table 6, p. 110, and Table 5, p. 109) |
 | (94,14) | $\Delta^2h_1^2g_2$ | its image survives to $E_\infty(C\tau)$ (their data, Zenodo 6987227, under the name $h_1^2x_{92,12}$), while both sources are permanent there |
@@ -236,3 +266,61 @@ So neither class supports a differential up to the page in question, and that on
 *Stem 103.* The lift of $x_{103,7}$ is class 0 of (103,7), of weight 55, permanent on $C\tau$ (by `algnov`, and in the table of Isaksen, Wang and Xu). $d_2$ and $d_3$: the targets are free of τ-torsion, or stay nonzero classically. $d_4$: the group is 0. $d_5$: class 1 of (102,12) supports a $d_2$ on $C\tau$, and the sum of the classes 1 and 2 has an image there that survives.
 $d_6$: $\tau^2$ times class 0 of (102,13) supports a $d_2$, because $d_2$ of class 0 is class 0 of (101,15), killed only by $\tau^3$. $d_7$: at most $\tau$ times class 1 of (102,14), and $\tau$ times that is hit by a $d_2$, so $\tau\tilde x$ survives to $E_8$. From there on in weight 54: class 3 of (102,15) supports a $d_2$; in (102,16) nothing is left after $d_3$;
 in (102,17) $\tau$ times class 1 supports a $d_2$ and class 2 is killed by τ; above filtration 17 the data set has no class of stem 102 that could be hit. So $x_{103,7}$ is a permanent cycle: at least $2^7$ in stem 103, and one class less can be hit in stem 102, where the exponent is 8 or 9.
+
+**Two permanent cycles from the cofibres of 2 and σ** (2026-12-26; ours, unrefereed): $ph_6$ (96,5) and $C_1$ (106,6). So stem 105 has order exactly $2^6$, and the lower ends of the stems 95, 96 and 106 rise by one. All groups are 2-completed, $F^s$ is the Adams filtration, classes have the names of the data set,
+and "its table" means the machine table of the data set for the sphere or for the cofibre $C\alpha$ named, with the maps between them.
+
+*The method.* Let $i:S\to C\alpha$ and $q:C\alpha\to S^{|\alpha|+1}$ be the two maps, $x$ a class of filtration $s$ in stem $n$, and $\hat x\in\pi_nC\alpha$ detected by $i(x)$. If $q(\hat x)=q(y)$ for some $y\in F^{s+1}\pi_nC\alpha$, then $\hat x-y=i(z)$ with $z\in\pi_n$, and $i(z)$ is detected by $i(x)$ too.
+If nothing hits $i(x)$ and the sphere has in filtration at most $s$ of stem $n$ only $x$, then $z$ is detected by $x$, and $x$ is permanent. For a bracket $\langle\alpha,\beta,\gamma\rangle$ and $\hat x=\tilde\beta\gamma$, Moss's theorem wants $\beta\gamma=0$; here it is enough that $\beta\gamma$ comes from high filtration in $C\alpha$. No hypothesis on crossing
+differentials is left: their place is taken by the two conditions on $i(x)$ and on low filtration.
+
+*$ph_6$.* Take $\alpha=2$. Since $2\theta_5=0$, there is $\tilde\theta_5\in\pi_{63}(C2)$ over $\theta_5$, detected by $i(h_6)$: the only class of $\mathrm{Ext}(C2)$ in stem 63 and filtration at most 2. The class $p$ detects $\nu\theta_4$ (Isaksen, Wang and Xu, arXiv 2001.04511v3, proof of Lemma 6.17), so $\hat x=\nu\theta_4\tilde\theta_5$ is detected by $p\cdot i(h_6)=i(ph_6)$, which nothing hits:
+$\mathrm{Ext}(C2)$ is 0 in stem 97 up to filtration 3. Stem 96 of the sphere begins with $ph_6$. Let $w=q(\hat x)=\nu\theta_4\theta_5$; $2w=0$.
+
+- $\theta_4\theta_5$ is detected by $h_0^2g_3$ (92,6) (their Lemma 5.83), and $h_2h_0^2g_3=0$; so $w\in F^8$. In (95,8) and (95,10) nothing survives. In (95,9) only $h_1x_{94,8}$ does, and $\sigma$ times an element detected by it is detected by $h_1h_3x_{94,8}$ (102,10), which is permanent and not hit, while $\sigma w=0$. So $w\in F^{11}$.
+- What survives in stem 95 from filtration 11 on is $h_2x_{92,10}$ and $h_0x_{95,10}$ in 11, $P^3c_0h_6$ and $\Delta h_2^2Mg+h_1M(\Delta^2h_1)$ in 16, $g^3m$ in 19, and the image of J in 43 to 48. By the table of $C2$ each combination of the first five in one filtration is $q$ of a permanent cycle of the same filtration, and so is the top class of the image of J.
+  Subtract these one after the other. What is left has order at most 2 and lies in $F^{43}$, which is cyclic of order 64, so it is 0 or the top class.
+
+So $w=q(y)$ with $y\in F^{11}$, and $ph_6$ is a permanent cycle: $d_{11}$ and $d_{14}$ are zero.
+
+*$C_1$.* Take $\alpha=\sigma$. Let $\tilde\nu\in\pi_{11}(C\sigma)$ lie over $\nu$, detected by the class $h_2[8]$ of (11,1), and let $Y\in\pi_{95}$ be detected by $h_2g_3$, permanent by the paragraph on stem 94. In $\mathrm{Ext}(C\sigma)$ one has $h_2g_3\cdot h_2[8]=i(C_1)$, so $\hat x=\tilde\nu Y$ is detected by $i(C_1)$. Nothing hits it: stem 107 of $C\sigma$ begins in filtration 5; stem 106 of the sphere begins with $C_1$.
+We need $w=q(\hat x)=\nu Y$. As $h_2\cdot h_2g_3=0$, $w\in F^7$, and by its table stem 98 has there $h_2x_{95,7}$ (8), $h_2x_{95,10}$ (11), $x_{98,14}$ and $e_0gA$ (14), $h_0^3h_3x_{91,11}$ (15) and $h_1x_{97,49}$ (50).
+
+(1) *Every element of $\nu\pi_{95}$ comes from $\pi_{98,52}$* of the $\mathbb C$-motivic sphere (stem, weight), that is, has Adams–Novikov filtration at least 6. For $A\in\pi_{95}$ there is a lift in some weight, and it is divisible by τ up to weight 48, because $\pi_{95,w}(C\tau)=\mathrm{Ext}^{2w-95}_{BP_*BP}$ vanishes for $w<48$. $\pi_{95,48}(C\tau)=\mathbb Z/64$ is the
+image of J. Subtract an element $R$ of the image of J; $\nu R=0$, since $\nu R$ comes from $\pi_{98}(SO)=0$. The rest lifts to weight 49. (Above filtration 40, where the published table ends, our Ext has three classes in (95, weight 49): the one in 41 supports a $d_2$, the one in 45 is hit by one, the one in 49 remains.) Multiplication by $\nu$ on $\pi_{95,49}(C\tau)=(\mathbb Z/2)^3$ is zero (computed with two programs, see below), so $\nu$ times the lift is divisible by τ.
+
+(2) *$h_2x_{95,10}$ can be removed.* Let $E$ be detected by $h_1x_{94,8}$ (95,9). We claim that, after subtracting elements of filtration at least 16, $E$ lifts to $\tilde E\in\pi_{95,50}$. As in (1) it lifts to weight 49. The three generators of $\pi_{95,49}(C\tau)$ are detected in the filtrations 7, 16 and 49. The one in 16 is the image of an element detected by $P^3c_0h_6$, permanent over $\mathbb C$ in weight 49
+(Isaksen, Wang and Xu, Lemma 5.35): subtract. The one in 49 goes under $C\tau\to S^{1,-1}$ to an element detected by $h_1^5\cdot P^{11}h_1$ in (94,50), not zero because motivic ko sees it; images of elements of the sphere go to 0, so it does not occur. The one in 7 is the leading part of the image of an element $D$ detected by $\Delta h_1h_3h_6$: if that image lay in filtration 16 only, $D$ less an element detected by $P^3c_0h_6$ would lift to weight 50, which the rest of this paragraph excludes. If it occurred for $E$, then the difference of the two would be detected by
+$\Delta h_1h_3h_6$ and lift to weight 50; but in weight 50 the filtrations up to 7 have only $h_2g_3$, $d_1h_6$, $h_0h_2g_3$, which survive classically in filtration 5 and 6, and $x_{95,7}$, which supports a $d_2$. So the image of $E$ is zero there, and $\tilde E$ exists. In the same way it is detected by $h_1x_{94,8}$: in filtration 8 of weight 50 every class supports a $d_2$.
+On $C\tau$ we computed $\nu$ on $\pi_{95,50}$: an element detected by $h_1x_{94,8}$ goes to one detected in filtration 12. So $\nu\tilde E$ has filtration at most 12 and weight 52. There the $E_\infty$-page has in filtration at most 13 only $h_2d_1h_6$ (6), $h_2x_{95,7}$ (8) and $h_2x_{95,10}$ (11), the first two with images on $C\tau$ in the filtrations 6 and 8. So $\nu E$ is detected by $h_2x_{95,10}$.
+This agrees with the table of $C\nu$, where $h_1x_{94,8}[4]$ supports a $d_3$ to $h_1x_{92,10}(h_1[4])$: the latter is what $h_2x_{95,10}$ becomes there, because $d_2(x_{95,10})=h_1^2x_{92,10}$.
+
+(3) *$w$ is not detected by $h_2x_{95,7}$*, because $w$ goes to 0 in $C\nu$ and that class goes to a permanent cycle in (98,9) that nothing hits. If $w$ is detected by $h_2x_{95,10}$, replace $Y$ by $Y-E$; it is still detected by $h_2g_3$. So $w\in F^{12}$, hence $w\in F^{14}$. By (1) $w$ lifts to weight 52, and the lift is in $F^{14}$ too, since the $E_\infty$-page of weight 52 has below that only the three classes named in (2),
+none killed by a power of τ (for $s\le13$ the $E_2$-page of weight 52 maps isomorphically to the classical one in stem 98, and also in (99,7) and (99,9); no classical $d_2$ enters (98,10) or (98,12), so the two $d_3$ there hold in weight 52 already: the classes killed by a power of τ are zero in this weight, and what dies classically dies in this weight too, $h_0^2mh_6$ from (99,7) and $h_2^2x_{92,10}$ from (99,9)). In (98,14) the classes that lift to weight 52 are, up to what supports a $d_2$, only $e_0gA$: $h_2$ kills them, and $h_2x_{98,14}\ne0$. Every class over $x_{98,14}$, also with $e_0gA$ added, needs the third free class of the place, which has weight 51 and whose product with $h_2$ is free of τ-torsion. **So $x_{98,14}$ does not occur**, neither alone nor in a sum with $e_0gA$.
+
+(4) By the table of $C\sigma$, $e_0gA$ and $h_0^3h_3x_{91,11}$ are $q$ of permanent cycles in (106,14) and (106,15). Subtract; the rest is 0 or detected by $h_1x_{97,49}$, and σ times that is not zero (the class $h_1x_{104,51}$ of the family of the μ), while σ times the rest is 0. So $w=q(y)$ with $y\in F^{14}$, and $C_1$ is a permanent cycle: $d_{12}=0$, and $g^2Mg$ (105,18) survives.
+
+*A second reading.* A second instance of Claude has read both arguments on 2026-12-26, with own readers for the tables and the task to refute them. It found no fault in them; a citation was corrected and the text completed in (2) and (3). It tried the method on the classes to stem 90 that support a known differential while $i(x)$ is permanent in the cofibre of 2, η, ν or σ (173 cases,
+in 131 of them the image under $q$ is known): the method makes none of them permanent. This is not a referee's report.
+
+*A third reading of $C_1$.* The step that excludes $x_{98,14}$ was computed again on the same day by another instance of Claude, from the raw tables and with programs of its own: it holds. The data of Lin, Wang and Xu for $C\sigma$ agree: for $i(C_1)$ in (106,6) they leave the image under $q$ undetermined only from filtration 14 on.
+In the other direction, an argument on the products with $\bar\kappa$, not written up here and not read a second time, says that the order would be $2^5$ exactly if a certain product of $\kappa$ with an element of $\pi_{91}$ were 0. We do not use it. The argument here still rests on the permanence of $h_2g_3$ and $h_1x_{94,8}$ and on the tables.
+
+*What is not in print here:* the permanence of $h_2g_3$ and $h_1x_{94,8}$ (above). The multiplications by ν on $C\tau$ were computed by `algnov groups 98 8 62` (<https://github.com/konradvoelkel/algnov>, about 6 minutes).
+
+*The multiplications by ν on $C\tau$ a second time* (2026-12-26). The published tables of Isaksen, Wang and Xu (Zenodo 6987227) **confirm** the values that the argument uses. In `algNovikov-machine.csv` the column `h2target` is the extension by ν in $\pi_{*,*}(C\tau)$, and an empty cell means that there is none; the table goes to stem 120 and filtration 40.
+
+| Place | Generator there | ν times it, by the published tables | Used in |
+|---|---|---|---|
+| (95,7), weight 49 | `v1^2v2^1v3^1[3-15]` (line 3080), $\Delta h_1h_3h_6$ | none | (1) |
+| (95,16), weight 49 | `v1^12v2^1[3-13]` (line 3110), $P^3h_6c_0$ | none | (1) |
+| (95,9), weight 50 | `v3^4[5-6]` (line 3085), $h_1x_{94,8}$ | `v1^2v2^1v3^3[6-7]` + higher, in (98,12); in `algNovikov-Einfty.csv` (line 971) a hidden extension to the class $h_1^2e_1Q_2$ of (98,12) | (2) |
+
+The third generator of weight 49, in filtration 49, lies above the table. It is $\eta^2$ times a class of stem 93, and $\eta\nu=0$, so ν kills it. More widely, the rank of the multiplication by ν in the machine table is the one of `algnov` in all 285 degrees to stem 95 and Adams–Novikov filtration 8 whose group is elementary abelian (63 of the ranks are not zero).
+Against the curated table to stem 98, of 373 groups only the one in stem 45, filtration 3 has another type. In 318 compared multiplications by ν one image differs, in stem 93, filtration 3, and there the machine table of the same authors agrees with `algnov`.
+
+*What this is worth.* The table was made by another program (Wang's), with other choices of generators, but by the same method, the algebraic Novikov spectral sequence from a minimal resolution. It is data by the authors, not a refereed theorem. So a mistake in one program is excluded for these values, a common mistake of the method is not.
+A route without $C\tau$ was tried and leaves the question **open**: whether $x_{98,14}$ occurs in $\nu Y$ could be read off in $C\nu$ if its image there survived, but in the dataset of Lin, Wang and Xu differentials on three places of stem 99 of $C\nu$, in the filtrations 5, 7 and 9, are undetermined and could hit it. For (2) that dataset has the $d_3$ named there, which agrees.
+
+In
+$\pi_{98,52}(C\tau)=(\mathbb Z/2)^5$, detected in the filtrations 6, 8, 12, 18 and 52, ν times $h_2g_3$, plus anything of higher filtration, lies in the span of those in 12, 18 and 52.

@@ -67,6 +67,18 @@ test("fitTables writes the widths on the first row only, and leaves other tables
   assert.equal(fitTables(`<table class="grid">${body}`), `<table class="grid">${body}`);
 });
 
+test("fitTables: a wrapper with a second class, and a head whose cells span columns", () => {
+  const body = `<thead>${row(["Paper", "Value", "Note"], "th")}</thead><tbody>${row(["Mahowald", "ℤ/2", PROSE])}</tbody></table>`;
+  assert.equal((fitTables(`<div class="tablewrap corr-entries"><table>${body}</div>`).match(/--cw:/g) || []).length, 3);
+  const spans =
+    '<thead><tr><th rowspan="2">Stem</th><th colspan="2">8 cores</th></tr><tr><th>Time</th><th>RAM (CPU)</th></tr></thead>' +
+    `<tbody>${row(["12", "3.4 s", "1.0 GB"])}</tbody></table>`;
+  const h = fitTables(`<div class="tablewrap"><table>${spans}</div>`);
+  assert.match(h, /<td style="--cw:[\d.]+">12<\/td><td style="--cw:[\d.]+">3.4 s</);
+  assert.equal((h.match(/--cw:/g) || []).length, 3);
+  assert.doesNotMatch(h, /pin/);
+});
+
 test("a table is named by the heading above it, unless it has a name", () => {
   const html =
     '<h2 id="a">A</h2><table class="x"><tr></tr></table><h3>B</h3><h3 class="c">C</h3><table><tr></tr></table><table></table>' +

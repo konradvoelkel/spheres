@@ -15,14 +15,14 @@ The only third-party files the site serves:
 
 ## Data kept for tests (not served)
 
-`data/ext/names-c-2.json` has names from the same charts by Isaksen, Wang and Xu (CC BY 4.0), matched by `scripts/ext_names.py`; it is served,
+`data/ext/names-c-2.json` has names from the same charts by Isaksen, Wang and Xu (CC BY 4.0), matched by `scripts/tables/ext_names.py`; it is served,
 and names them. `tests/test_ext_reference.py` compares the atlas's own Ext tables with these published computations. The files in
-`data/ext/` are cut to t ≤ 60 by `scripts/ext_reference.py`, which also says which columns are kept; each file names its
+`data/ext/` are cut to t ≤ 60 by `scripts/tables/ext_reference.py`, which also says which columns are kept; each file names its
 authors, DOI and licence.
 
 | File | Source | Licence |
 |---|---|---|
-| iwx-classical-e2-2.json, iwx-motivic-c-e2-2.json, iwx-classical-einfty-2.json, motivic-r-generators-2.json and motivic-r-adams-2.json (names) | Isaksen, Wang, Xu, *Classical and C-motivic Adams charts*, doi:10.5281/zenodo.6987156 | CC BY 4.0 |
+| iwx-classical-e2-2.json, iwx-motivic-c-e2-2.json, iwx-classical-einfty-2.json, motivic-r-generators-2.json, motivic-r-adams-2.json and motivic-c-adams-2.json (names) | Isaksen, Wang, Xu, *Classical and C-motivic Adams charts*, doi:10.5281/zenodo.6987156 | CC BY 4.0 |
 | lin-classical-e2-rank-2.json | Lin, *Cohomology of the Mod 2 Steenrod algebra*, version t261.2, doi:10.5281/zenodo.7786289 | CC BY 4.0 |
 | bcc-classical-e2-rank-2.json | Beauvais-Feisthauer, Chatham, Chua, *The E2 page of the 2-primary Adams spectral sequence in a large range*, version 1.0.1, doi:10.5281/zenodo.7339847 | CC BY 4.0 |
 
@@ -90,13 +90,13 @@ The statements in `lean/` import mathlib; nothing of it is copied.
 
 | Package | Version | Licence | Repository |
 |---|---|---|---|
-| `TauCeti` | main-2026-12-24 (4cab27443e99) | Apache-2.0 | https://github.com/TauCetiProject/TauCeti |
-| `mathlib` | master (3b556f815b81) | Apache-2.0 | https://github.com/leanprover-community/mathlib4 |
-| `plausible` | main (727982a6e442) | Apache-2.0 | https://github.com/leanprover-community/plausible |
-| `LeanSearchClient` | main (a80446b3b976) | Apache-2.0 | https://github.com/leanprover-community/LeanSearchClient |
-| `importGraph` | main (f056aa77bfb9) | Apache-2.0 | https://github.com/leanprover-community/import-graph |
-| `proofwidgets` | main (1e899575261f) | Apache-2.0 | https://github.com/leanprover-community/ProofWidgets4 |
-| `aesop` | master (f87ccd51e281) | Apache-2.0 | https://github.com/leanprover-community/aesop |
-| `Qq` | master (8fd9207ab2d1) | Apache-2.0 | https://github.com/leanprover-community/quote4 |
-| `batteries` | main (208461cbfb24) | Apache-2.0 | https://github.com/leanprover-community/batteries |
-| `Cli` | v4.38.0-rc2 (176e43373110) | MIT | https://github.com/leanprover/lean4-cli |
+| `TauCeti` | main-2026-12-25 (f4d86a5ada6b) | see repository | https://github.com/TauCetiProject/TauCeti |
+| `mathlib` | master (3b556f815b81) | see repository | https://github.com/leanprover-community/mathlib4 |
+| `plausible` | main (727982a6e442) | see repository | https://github.com/leanprover-community/plausible |
+| `LeanSearchClient` | main (a80446b3b976) | see repository | https://github.com/leanprover-community/LeanSearchClient |
+| `importGraph` | main (f056aa77bfb9) | see repository | https://github.com/leanprover-community/import-graph |
+| `proofwidgets` | main (1e899575261f) | see repository | https://github.com/leanprover-community/ProofWidgets4 |
+| `aesop` | master (f87ccd51e281) | see repository | https://github.com/leanprover-community/aesop |
+| `Qq` | master (8fd9207ab2d1) | see repository | https://github.com/leanprover-community/quote4 |
+| `batteries` | main (208461cbfb24) | see repository | https://github.com/leanprover-community/batteries |
+| `Cli` | v4.38.0-rc2 (176e43373110) | see repository | https://github.com/leanprover/lean4-cli |

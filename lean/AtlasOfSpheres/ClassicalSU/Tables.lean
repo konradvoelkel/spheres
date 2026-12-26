@@ -501,16 +501,6 @@ theorem oguchi_1964_unitary.n11_i21 :
   sorry
 -- ATLAS-STUB-END: oguchi_1964_unitary.n11_i21
 
--- ATLAS-STUB-BEGIN: oguchi_1964_unitary.n11_i22  sha256:73f9b4f6a5364687
-/-- Atlas table cell `oguchi_1964_unitary.n11_i22`: 2-primary components for $`\operatorname{SU}(5)` to $`\operatorname{SU}(11)` (Ôguchi 1964).
-Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/su/t/oguchi_1964_unitary/). -/
-theorem oguchi_1964_unitary.n11_i22 :
-    Nonempty (TensorProduct ℤ (Additive (SUPi 11 22)) ℤ_[2] ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: oguchi_1964_unitary.n11_i22
-
 -- ATLAS-STUB-BEGIN: oguchi_1964_unitary.n5_i14  sha256:d87ef7f105ee80d1
 /-- Atlas table cell `oguchi_1964_unitary.n5_i14`: 2-primary components for $`\operatorname{SU}(5)` to $`\operatorname{SU}(11)` (Ôguchi 1964).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
@@ -1390,5 +1380,245 @@ theorem su4_degree_29_integral.n4_i29 :
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: su4_degree_29_integral.n4_i29
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n10_i27  sha256:b31bce7f89707865
+/-- Atlas table cell `lundell_1992_su.n10_i27`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/240 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n10_i27 :
+    Nonempty (Additive (SUPi 10 27) ≃+ ZMod 240 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n10_i27
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n10_i28  sha256:7ee27587bfd24b45
+/-- Atlas table cell `lundell_1992_su.n10_i28`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/7264857600 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n10_i28 :
+    Nonempty (Additive (SUPi 10 28) ≃+ ZMod 7264857600 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n10_i28
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n10_i29  sha256:0bb62d04e48f2ad3
+/-- Atlas table cell `lundell_1992_su.n10_i29`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/4)^2 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n10_i29 :
+    Nonempty (Additive (SUPi 10 29) ≃+ (ZMod 4 × ZMod 4) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n10_i29
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n11_i29  sha256:c88b3427e37684c6
+/-- Atlas table cell `lundell_1992_su.n11_i29`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n11_i29 :
+    Nonempty (Additive (SUPi 11 29) ≃+ ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n11_i29
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n11_i30  sha256:c90e2d828fa9649d
+/-- Atlas table cell `lundell_1992_su.n11_i30`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/7264857600 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n11_i30 :
+    Nonempty (Additive (SUPi 11 30) ≃+ ZMod 7264857600 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n11_i30
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n12_i31  sha256:76c171d60b17801b
+/-- Atlas table cell `lundell_1992_su.n12_i31`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n12_i31 :
+    Nonempty (Additive (SUPi 12 31) ≃+ ZMod 24 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n12_i31
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n12_i32  sha256:ba4cb3d6fcd055ae
+/-- Atlas table cell `lundell_1992_su.n12_i32`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/87178291200 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n12_i32 :
+    Nonempty (Additive (SUPi 12 32) ≃+ ZMod 87178291200 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n12_i32
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n12_i33  sha256:2058099b522d3f38
+/-- Atlas table cell `lundell_1992_su.n12_i33`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/72 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n12_i33 :
+    Nonempty (Additive (SUPi 12 33) ≃+ ZMod 72 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n12_i33
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n5_i17  sha256:6b0205dc2738c17a
+/-- Atlas table cell `lundell_1992_su.n5_i17`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/20. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n5_i17 :
+    Nonempty (Additive (SUPi 5 17) ≃+ ZMod 20) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n5_i17
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n5_i18  sha256:20c850cbf0d1faf9
+/-- Atlas table cell `lundell_1992_su.n5_i18`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2520. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n5_i18 :
+    Nonempty (Additive (SUPi 5 18) ≃+ ZMod 2520) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n5_i18
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n6_i19  sha256:7254c2c86d22a8d5
+/-- Atlas table cell `lundell_1992_su.n6_i19`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n6_i19 :
+    Nonempty (Additive (SUPi 6 19) ≃+ ZMod 12 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n6_i19
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n6_i20  sha256:11b93b654a36bd6e
+/-- Atlas table cell `lundell_1992_su.n6_i20`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/15120 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n6_i20 :
+    Nonempty (Additive (SUPi 6 20) ≃+ ZMod 15120 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n6_i20
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n6_i21  sha256:dad8971960189d99
+/-- Atlas table cell `lundell_1992_su.n6_i21`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n6_i21 :
+    Nonempty (Additive (SUPi 6 21) ≃+ ZMod 12 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n6_i21
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n7_i21  sha256:4d72df5cc246f09a
+/-- Atlas table cell `lundell_1992_su.n7_i21`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n7_i21 :
+    Nonempty (Additive (SUPi 7 21) ≃+ ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n7_i21
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n7_i22  sha256:263eb8423e912092
+/-- Atlas table cell `lundell_1992_su.n7_i22`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/166320 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n7_i22 :
+    Nonempty (Additive (SUPi 7 22) ≃+ ZMod 166320 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n7_i22
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n7_i23  sha256:facb0485294e45a9
+/-- Atlas table cell `lundell_1992_su.n7_i23`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n7_i23 :
+    Nonempty (Additive (SUPi 7 23) ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n7_i23
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n8_i23  sha256:c0548f2dde76439c
+/-- Atlas table cell `lundell_1992_su.n8_i23`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/16 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n8_i23 :
+    Nonempty (Additive (SUPi 8 23) ≃+ ZMod 16 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n8_i23
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n8_i24  sha256:cf106592cda86dfe
+/-- Atlas table cell `lundell_1992_su.n8_i24`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/1330560 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n8_i24 :
+    Nonempty (Additive (SUPi 8 24) ≃+ ZMod 1330560 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n8_i24
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n9_i25  sha256:6753047bd44b9995
+/-- Atlas table cell `lundell_1992_su.n9_i25`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/48. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n9_i25 :
+    Nonempty (Additive (SUPi 9 25) ≃+ ZMod 48) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n9_i25
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n9_i26  sha256:dfc421004292d7fc
+/-- Atlas table cell `lundell_1992_su.n9_i26`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/103783680. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n9_i26 :
+    Nonempty (Additive (SUPi 9 26) ≃+ ZMod 103783680) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n9_i26
+
+-- ATLAS-STUB-BEGIN: lundell_1992_su.n9_i27  sha256:87490c064c21449e
+/-- Atlas table cell `lundell_1992_su.n9_i27`: $`\pi_{2n+7}` to $`\pi_{2n+9}` of $`\operatorname{SU}(n)` (Lundell 1992).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/120. See [the atlas](https://spheres.konradvoelkel.com/su/t/lundell_1992_su/). -/
+theorem lundell_1992_su.n9_i27 :
+    Nonempty (Additive (SUPi 9 27) ≃+ ZMod 120) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: lundell_1992_su.n9_i27
+
+-- ATLAS-STUB-BEGIN: su_2n_plus_9_from_next.n11_i31  sha256:4f135e07c0276ea6
+/-- Atlas table cell `su_2n_plus_9_from_next.n11_i31`: $`\pi_{2n+9}(\operatorname{SU}(n))` for $`n=5,8,11`, from its primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24. See [the atlas](https://spheres.konradvoelkel.com/su/t/su_2n_plus_9_from_next/). -/
+theorem su_2n_plus_9_from_next.n11_i31 :
+    Nonempty (Additive (SUPi 11 31) ≃+ ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su_2n_plus_9_from_next.n11_i31
+
+-- ATLAS-STUB-BEGIN: su_2n_plus_9_from_next.n5_i19  sha256:d8e44e3d0d08c0ae
+/-- Atlas table cell `su_2n_plus_9_from_next.n5_i19`: $`\pi_{2n+9}(\operatorname{SU}(n))` for $`n=5,8,11`, from its primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6. See [the atlas](https://spheres.konradvoelkel.com/su/t/su_2n_plus_9_from_next/). -/
+theorem su_2n_plus_9_from_next.n5_i19 :
+    Nonempty (Additive (SUPi 5 19) ≃+ ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su_2n_plus_9_from_next.n5_i19
+
+-- ATLAS-STUB-BEGIN: su_2n_plus_9_from_next.n8_i25  sha256:366983e960e09125
+/-- Atlas table cell `su_2n_plus_9_from_next.n8_i25`: $`\pi_{2n+9}(\operatorname{SU}(n))` for $`n=5,8,11`, from its primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/48 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/su/t/su_2n_plus_9_from_next/). -/
+theorem su_2n_plus_9_from_next.n8_i25 :
+    Nonempty (Additive (SUPi 8 25) ≃+ ZMod 48 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su_2n_plus_9_from_next.n8_i25
 
 end AtlasOfSpheres.ClassicalSU

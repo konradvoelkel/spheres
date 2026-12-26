@@ -111,6 +111,16 @@ button.theme:hover {
     padding: 0.2rem 0.45rem;
   }
 }
+/* A phone from 360 px on: the menu in two rows, not three; the space beside its words is what the second row leaves. */
+@media (max-width: 25.9rem) {
+  header.site nav {
+    font-size: 0.875rem;
+    column-gap: 0;
+  }
+  header.site nav a {
+    padding: 0.25rem clamp(0.2rem, (100vw - 20.4rem) / 10, 0.45rem);
+  }
+}
 main {
   max-width: 72rem;
   margin: 0 auto;

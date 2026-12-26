@@ -2,7 +2,7 @@
 
 Grammar: integer constants, names from an allowlist, + - * %, integer division `//` by a positive
 constant, unary -, comparisons (chained), and / or / not, and calls of the functions in FUNCS
-(`adams_m(k)`, `landweber_b(n)`, `two_part(n)`, `factorial(n)`, `gcd24(n)`, `is_prime(n)`) on one argument. Interpreted
+(`adams_m(k)`, `landweber_b(n)`, `two_part(n)`, `factorial(n)`, `gcd24(n)`, `is_prime(n)`) on one argument, `prime_part(p, n)` on two. Interpreted
 node by node; nothing is ever passed to eval().
 """
 
@@ -96,19 +96,33 @@ def gcd24(n: int) -> int:
     return gcd(n, 24)
 
 
+def prime_part(p: int, n: int) -> int:
+    """The largest power of the prime p dividing n, for n of either sign: prime_part(3, -18) = 9 (the K(1)-local
+    sphere, SPEC §13.40)."""
+    if not is_prime(p) or n == 0:
+        raise ExprError(f"prime_part({p}, {n}): a prime and a number not 0")
+    q = 1
+    while n % (q * p) == 0:
+        q *= p
+    return q
+
+
 def is_prime(n: int) -> bool:
     """Whether n is a prime number; False for every n < 2, negative n included, so a family may
     say `is_prime(p) and p >= 5` while its parameters run over negative values too."""
     return n >= 2 and all(n % d for d in range(2, isqrt(n) + 1))
 
 
-FUNCS: dict[str, Callable[[int], int]] = {
+# the number of arguments is 1 but for those in ARITY
+ARITY = {"prime_part": 2}
+FUNCS: dict[str, Callable[..., int]] = {
     "adams_m": adams_m,
     "landweber_b": landweber_b,
     "two_part": two_part,
     "factorial": factorial,
     "gcd24": gcd24,
     "is_prime": is_prime,
+    "prime_part": prime_part,
 }
 
 
@@ -230,13 +244,14 @@ def _check(n: ast.AST, names: frozenset[str], src: str) -> None:
         if not (
             isinstance(n.func, ast.Name)
             and n.func.id in FUNCS
-            and len(n.args) == 1
+            and len(n.args) == ARITY.get(n.func.id, 1)
             and not n.keywords
         ):
             raise ExprError(
-                f"only {', '.join(sorted(FUNCS))} of one argument may be called in {src!r}"
+                f"only {', '.join(sorted(FUNCS))} may be called, each with its number of arguments, in {src!r}"
             )
-        _check(n.args[0], names, src)
+        for arg in n.args:
+            _check(arg, names, src)
     elif isinstance(n, ast.UnaryOp) and isinstance(n.op, (ast.USub, ast.Not)):
         _check(n.operand, names, src)
     elif isinstance(n, ast.BoolOp) and isinstance(n.op, (ast.And, ast.Or)):
@@ -276,8 +291,11 @@ def _closure(n: ast.AST) -> Callable[[Mapping[str, int]], int | bool]:
         assert isinstance(n.func, ast.Name), (
             "_check admits named functions only"
         )
-        fn, arg = FUNCS[n.func.id], _closure(n.args[0])
-        return lambda env: fn(int(arg(env)))
+        fn, args = FUNCS[n.func.id], [_closure(a) for a in n.args]
+        if len(args) == 1:
+            arg = args[0]
+            return lambda env: fn(int(arg(env)))
+        return lambda env: fn(*(int(a(env)) for a in args))
     if isinstance(n, ast.Compare):
         first = _closure(n.left)
         rest = [

@@ -10,6 +10,7 @@ What was decided, when, by whom, and why, as far as it still holds. A decision t
 | 2026-12-04 | A family of atlases (motivic, classical, equivariant, étale; unstable and stable), joined by maps; two roadmaps, for formalization and for open problems | Konrad |
 | 2026-12-17 | The groups stand under a heading of their own, "Groups acting on spheres"; values known only at 2 are entered and marked as completed (SPEC §13.34) | Konrad |
 | 2026-12-21 | Ext, named elements and other spectra are layers beside the groups (`research/ext-and-spectra-plan.md` §4 has the single decisions). Ext over ℝ comes before $BP_*BP$ | Konrad |
+| 2026-12-26 | Our own results on the split groups, with their proofs as notes in `research/`, go into the atlas, marked "concluded here"; no mathematician has read the proofs (SPEC §13.60) | Konrad |
 | 2026-12-24 | The split groups as motivic spaces are atlases of their own, with $\operatorname{Spin}_n$ and not $\operatorname{SO}_n$, which is not $\mathbb A^1$-connected (SPEC §13.54, §13.56) | Konrad |
 | 2026-12-25 | The real forms are a page, not an atlas: they bring no new homotopy | Konrad |
 | 2026-12-05 | The name is "Atlas of Spheres", short "spheres" | Konrad |
@@ -52,6 +53,7 @@ What was decided, when, by whom, and why, as far as it still holds. A decision t
 | 2026-12-16 | "Rails and board" for the signs of the atlases (SPEC §13.30). Long lists are folded; since 2026-12-23 long pages are split, because folding shortens the look and not the loading | Konrad |
 | 2026-12-17 | The console previews no other atlas while hovering: more distracting than useful | Konrad |
 | 2026-12-23 | "Dissent" is called "Corrections"; the atlas says "we" | Konrad |
+| 2026-12-26 | A correction that our own argument settles is marked as concluded by the atlas, not as open: in the end Lean shows what is true | Konrad |
 | 2026-12-23 | One faint drawing for each area of the site, no marks beside headings (SPEC §13.51) | Konrad |
 | 2026-12-07 | The site is public and indexed. Robots of every kind are allowed, except on `/api/` and `/mod/`; `robots.txt` says yes to search, AI input and AI training; sphere pages with nothing beyond the vanishing range are `noindex` | Konrad |
 | 2026-12-04 | The contact address is `mail@spheres.konradvoelkel.com`; its name needs an MX pair of its own in the DNS | Konrad |

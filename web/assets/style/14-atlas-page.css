@@ -91,6 +91,8 @@ details.sphere-pick td a[aria-current="page"] small {
   }
   details.sphere-pick .pick-panel {
     left: 0;
+    /* what stands left of it: the page's edge and the rails of the frame (09) */
+    max-width: calc(100vw - 2rem - var(--span, 0px) - 7px);
   }
 }
 /* The address names a cell the table does not have (explorer.js, sayNoCell). */
@@ -129,6 +131,7 @@ nav.lcars .lc-toggle {
     display: flex;
     gap: 0.5rem;
     align-items: baseline;
+    padding-block: 0.1rem;
   }
   nav.lcars .lc-toggle .lc-cap {
     text-align: left;

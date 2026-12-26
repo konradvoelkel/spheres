@@ -1,5 +1,5 @@
-// /ext/motivic-r/classes/: Ext over ℝ, computed by scripts/ext_motivic_r.py, as charts by coweight and a list of classes (SPEC §13.58).
-import { extChart, extName } from "../../lib/ext.mjs";
+// /ext/motivic-r/classes/: Ext over ℝ, computed by scripts/tables/ext_motivic_r.py, as charts by coweight and a list of classes (SPEC §13.58).
+import { classText, extChart } from "../../lib/ext.mjs";
 import { supNum } from "../../lib/groups.mjs";
 import { esc } from "../../lib/md.mjs";
 import { atlasCanon } from "../group-index.mjs";
@@ -15,11 +15,6 @@ const CUT = 16;
 const TOWER = 4;
 const at = Object.fromEntries(T.columns.map((c, i) => [c, i]));
 const power = (letter, k) => (k ? letter + (k > 1 ? supNum(k) : "") : "");
-/** "t^2 h1 c0" -> "τ²h₁c₀" */
-const written = (name) => {
-  const [, tau, k, rest] = name.match(/^(t(?:\^(\d+))?(?: |$))?(.*)$/);
-  return power("τ", tau ? Number(k ?? 1) : 0) + (rest ? extName(rest) : "");
-};
 const all = T.rows.map((r) => ({
   coweight: r[at.coweight],
   stem: r[at.stem],
@@ -27,7 +22,7 @@ const all = T.rows.map((r) => ({
   w: r[at.stem] - r[at.coweight],
   number: r[at.number],
   killed: r[at.killed_by_rho_to_the],
-  names: r[at.names].map(written),
+  names: r[at.names].map(classText),
   products: [r[at.h0], r[at.h1]],
   id: `r${r[at.coweight]}-${r[at.stem]}-${r[at.f]}${r[at.number] ? `-${r[at.number] + 1}` : ""}`,
 }));
@@ -104,7 +99,7 @@ page(PATH, {
     '<p class="lede">The E₂ page of the Adams spectral sequence of the ℝ-motivic sphere at the prime 2, one chart for each coweight (stem minus weight). ' +
     `It converges to the <a href="${atlasCanon("motivic_stable")}">motivic stable stems</a> over ℝ, completed at 2.</p>\n` +
     computedLine(
-      `<code>scripts/ext_motivic_r.py</code> builds a minimal resolution over the ℝ-motivic Steenrod algebra. The table has all generators in stems 0 to ${T.stems_to} with stem + filtration below ${T.stem_plus_filtration_below} and coweight at most ${T.coweight_to}. ` +
+      `<code>scripts/tables/ext_motivic_r.py</code> builds a minimal resolution over the ℝ-motivic Steenrod algebra. The table has all generators in stems 0 to ${T.stems_to} with stem + filtration below ${T.stem_plus_filtration_below} and coweight at most ${T.coweight_to}. ` +
         "Runs to a larger range give the same table.",
     ) +
     '<h2 id="reading">How to read the charts</h2><p>Ext over ℝ is a module over 𝔽₂[ρ], and ρ lies in stem −1, weight −1 and filtration 0, so it does not change the coweight. A circle is a generator x of this module; its multiples ρx, ρ²x, … lie to its left ' +

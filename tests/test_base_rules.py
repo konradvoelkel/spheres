@@ -1,17 +1,22 @@
 """Completion at ℓ and η, and base rules (SPEC §13.29): a value completed at 2 and η is never a 2-complete one, except
 where a base rule reads a base on which Hu–Kriz–Ormsby make them one; a base rule carries completed values from one
-base of an atlas to others, marked `transport`, with the weaker status and verification and the rule's hypotheses."""
+base of an atlas to others, marked `transport`, with the weaker status and verification and the rule's hypotheses. With
+`integral` it carries integral values, in the range and between the fields for which a source gives them, and E095
+refuses it everywhere else."""
 
 from __future__ import annotations
 
 from typing import Any
 
+import pytest
 from atlas.candidates import Candidate, localization_label, same_localization
+from atlas.checks_maps import DISAGREE
 from atlas.coefficients import localize_nf
+from atlas.compare import compare_values
 from atlas.kinds import cell_key
 from atlas.model import Atlas
 from atlas.terms import NF
-from conftest import CHECKED, ValidateCodes, minimal
+from conftest import CHECKED, ValidateCodes, minimal, real_atlas
 
 T = {"p": 5, "q": 2}
 S = {"a": 7, "b": 3}
@@ -216,3 +221,250 @@ def test_base_rules_under_different_hypotheses() -> None:
     ]
     got = sorted((c.origin_id, tuple(c.hypotheses)) for c in carried(Atlas(d)))
     assert got == [("bc0", ("char_0",)), ("bc2", ("char_ne_2",))]
+
+
+# ---- integral values between algebraically closed fields of characteristic 0 (Gant–Williams) ----
+
+
+def stable() -> dict[str, Any]:
+    """The fixture with a motivic stable atlas over C and over algebraically closed fields."""
+    d = minimal()
+    d["atlases"].append(
+        {
+            "id": "ms",
+            "label": "motivic, stable",
+            "kind": "motivic_stable",
+            "path": "ms",
+            "bases": ["perfect_field", "alg_closed", "C"],
+            "display": {"m_min": -1, "m_max": 6, "w_min": -4, "w_max": 6},
+        }
+    )
+    v = d["vocabularies"]
+    v["requirements"] += [
+        {"id": "char_0", "label": "char 0", "satisfied_by": ["char_0"]},
+        {
+            "id": "level_4",
+            "label": "-1 a sum of four squares",
+            "satisfied_by": ["alg_closed"],
+        },
+        {
+            "id": "char_pos",
+            "label": "char p",
+            "satisfied_by": ["char_odd"],
+        },
+    ]
+    for b in v["bases"]:
+        if b["id"] == "C":
+            b["properties"].append("alg_closed")
+            b["specializes"] = ["alg_closed"]
+    v["bases"].append(
+        {
+            "id": "alg_closed",
+            "label": "k algebraically closed",
+            "symbol": "k",
+            "properties": ["field", "perfect", "alg_closed"],
+            "specializes": ["perfect_field"],
+        }
+    )
+    return d
+
+
+def stem(eid: str, plain: str, s: int, w: int, **kw: Any) -> dict[str, Any]:
+    e = entry(eid, plain, **{"regime": "stable", **kw})
+    del e["target"]
+    return {**e, "atlas": "ms", "source": {"s": s, "w": w}}
+
+
+def integral_rule(**kw: Any) -> dict[str, Any]:
+    r = base_rule(
+        "gw",
+        atlas="ms",
+        base={"id": "alg_closed", "requires": ["char_0"]},
+        where="s >= 1 and w >= -1",
+        integral=True,
+    )
+    del r["localization"]
+    r.update(kw)
+    return {k: v for k, v in r.items() if v is not None}
+
+
+def over_k(d: dict[str, Any]) -> list[Candidate]:
+    return [
+        c
+        for c in Atlas(d).candidates()
+        if c.atlas == "ms" and c.origin == "transport"
+    ]
+
+
+def test_integral_rule_carries_integral_values(
+    validate_codes: ValidateCodes,
+) -> None:
+    d = stable()
+    d["entries"].append(stem("nu", "Z/24", 3, 2, status="announced"))
+    d["rules"].append(integral_rule())
+    assert validate_codes(d) == []
+    (c,) = over_k(d)
+    assert (c.plain, c.localization, c.bases) == ("Z/24", None, ["alg_closed"])
+    assert (c.status, c.root, c.hypotheses) == ("announced", "nu", ["char_0"])
+
+
+def test_integral_rule_never_drops_a_completion_mark() -> None:
+    """A completed value over C stays there: the rule reads integral ones only. A completed rule beside it carries it,
+    with its mark; and from an integral value each rule makes its own."""
+    d = stable()
+    d["entries"].append(stem("two", "Z/8", 3, 2, localization=dict(TWO)))
+    d["rules"].append(integral_rule())
+    assert over_k(d) == []
+    at_two = integral_rule(id="two", integral=None, localization=dict(TWO))
+    d["rules"].append(at_two)
+    (c,) = over_k(d)
+    assert c.plain == "Z/8" and same_localization(c.localization, TWO)
+    d = stable()
+    d["entries"].append(stem("nu", "Z/24", 3, 2))
+    d["rules"] += [at_two, integral_rule()]
+    got = {(c.origin_id, c.plain, c.localization is None) for c in over_k(d)}
+    assert got == {("two", "Z/8", False), ("gw", "Z/24", True)}
+    A = Atlas(d)
+    slot = A.resolve(A.candidates())[
+        ("ms", cell_key({}, {"s": 3, "w": 2}), "sections")
+    ]
+    assert slot["cands"][slot["pick"]["alg_closed"]].origin_id == "gw"
+
+
+def test_integral_rule_reads_its_range_only() -> None:
+    d = stable()
+    d["entries"] += [
+        stem("zero_stem", "Z", 0, 0),
+        stem("weight_m2", "Z/24", 3, -2),
+        stem("minus_one", "Z/5", -1, -1),
+        stem("edge", "Z/2", 1, -1),
+    ]
+    d["rules"].append(integral_rule())
+    assert [c.root for c in over_k(d)] == ["edge"]
+
+
+def test_integral_rule_leaves_out_groups_of_the_field() -> None:
+    """A value written with a group of the field (`K^M_1` of C) is not the same group over another field."""
+    d = stable()
+    d["entries"].append(stem("nu", "Z/24", 3, 2))
+    A = Atlas(d)
+    assert A._same_on_every_base("Z/24 + Z/2")
+    assert not A._same_on_every_base("?")
+    assert not A._same_on_every_base("Z/2 + K^M_1/24")
+
+
+@pytest.mark.parametrize(
+    "wrong",
+    [
+        pytest.param({"where": "s >= 0 and w >= -1"}, id="the 0-stem"),
+        pytest.param({"where": "s >= 1 and w >= -2"}, id="weight -2"),
+        pytest.param({"where": "s >= -1 and w >= -1 and s != 0"}, id="k^x"),
+        pytest.param({"where": None}, id="no range"),
+        pytest.param({"citations": []}, id="no citation"),
+        pytest.param({"citations": [{"ref": "Ref1"}]}, id="no locator"),
+        pytest.param(
+            {
+                "citations": [
+                    {"ref": "Ref1", "locator": "p. 1", "second_hand": True}
+                ]
+            },
+            id="second hand",
+        ),
+        pytest.param({"base": {"id": "alg_closed"}}, id="any characteristic"),
+        pytest.param(
+            {"base": {"id": "alg_closed", "requires": ["char_pos"]}},
+            id="characteristic p",
+        ),
+        pytest.param(
+            {"base": {"id": "perfect_field", "requires": ["char_0"]}},
+            id="not algebraically closed",
+        ),
+        pytest.param(
+            {
+                "base": {
+                    "id": "perfect_field",
+                    "requires": ["char_0", "level_4"],
+                }
+            },
+            id="a requirement weaker than algebraically closed",
+        ),
+        pytest.param({"localization": dict(TWO)}, id="completed as well"),
+        pytest.param({"level": "sheaf"}, id="sheaves"),
+        pytest.param({"integral": None}, id="the mark forgotten"),
+    ],
+)
+def test_integral_rule_is_refused(
+    wrong: dict[str, Any], validate_codes: ValidateCodes
+) -> None:
+    """Outside what the source gives, E095, and the model carries nothing."""
+    d = stable()
+    d["entries"] += [
+        stem("nu", "Z/24", 3, 2),
+        stem("zero_stem", "Z", 0, 0),
+        stem("weight_m2", "Z/24", 3, -2),
+    ]
+    d["rules"].append(integral_rule(**wrong))
+    assert "E095" in validate_codes(d)
+    assert over_k(d) == []
+
+
+def test_integral_is_for_base_rules_of_the_stable_atlas(
+    validate_codes: ValidateCodes,
+) -> None:
+    d = minimal()
+    d["entries"].append(entry("int24", "Z/24"))
+    r = base_rule(integral=True)
+    del r["localization"]
+    d["rules"].append(r)
+    assert "E095" in validate_codes(d)
+    assert carried(Atlas(d)) == []
+    d = minimal()
+    d["rules"][0]["integral"] = True
+    assert "E095" in validate_codes(d)
+
+
+def test_integral_rule_against_the_target_value(
+    validate_codes: ValidateCodes,
+) -> None:
+    """The target's own integral value stays, and a different one is W065."""
+    d = stable()
+    d["entries"] += [
+        stem("nu", "Z/24", 3, 2),
+        stem("own", "Z/12", 3, 2, base="alg_closed"),
+    ]
+    d["rules"].append(integral_rule())
+    assert over_k(d) == []
+    assert "W065" in validate_codes(d)
+
+
+def test_integral_rule_in_the_atlas() -> None:
+    """The rule of the atlas: every value it carries is integral, over algebraically closed fields of characteristic 0,
+    within its range, and completed at 2 it is the 2-complete value carried there."""
+    rid = "gant_williams_alg_closed_char0_from_c"
+    A = real_atlas()
+    cs = A.candidates()
+    got = [c for c in cs if c.origin_id == rid]
+    at_two = {
+        c.key: c for c in cs if c.origin_id == "bbx_alg_closed_char0_from_c"
+    }
+    assert got
+    for c in got:
+        assert c.localization is None and c.hypotheses == ["char_0"]
+        assert c.bases == ["alg_closed"]
+        assert c.source["s"] >= 1 and c.source["w"] >= -1
+        two = at_two.get(c.key)
+        if two is None:
+            continue
+        lv = A.localized_value(
+            {"cand": c, "latex": c.latex, "plain": c.plain}, TWO
+        )
+        if lv is None:
+            continue  # a stem the atlas names without knowing it
+        how = compare_values(
+            A,
+            A.plain_term(str(lv["plain"])),
+            str(lv["plain"]),
+            two.term,
+            two.plain,
+        )
+        assert how not in DISAGREE, (c.source, lv["plain"], two.plain)

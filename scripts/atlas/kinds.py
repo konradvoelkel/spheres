@@ -4,7 +4,7 @@ An atlas in the YAML names its kind; the kind fixes how a cell is indexed. A cel
 (target, source) with integer indices. The target is a sphere, the size of a classical group (SU(n), SO(n),
 Sp(n): the groups that act on spheres, SPEC §13.34; the split SL_n, Sp_n and Spin_n, §13.54, §13.56; SU(n), Spin(n), Sp(n)
 with an involution, §13.57) or the rank of an exceptional
-group (SPEC §13.37); stable kinds have no target (the sphere spectrum).
+group (SPEC §13.37), or the number of a spectrum (SPEC §13.40); stable kinds have no target (the sphere spectrum).
 Maps between atlases (realizations, stabilization, fixed points, completion) transform indices by
 `transform(map_kind, from_kind, to_kind, target, source)`.
 """
@@ -173,6 +173,34 @@ C2_GROUPS: dict[str, str] = {
 WITH_STABLE_ROW = frozenset({*GROUPS, *MOTIVIC_GROUPS, *C2_GROUPS})
 
 
+# the spectra of the atlas `classical_spectra` (SPEC §13.40): number -> (name in LaTeX, heading of the row). The numbers
+# are part of the addresses and stay as they are; the K(1)-local sphere at the prime p has the number 100 + p
+K1_LOCAL = 100
+SPECTRA: dict[int, tuple[str, str]] = {
+    1: (r"\mathrm{ko}", "ko"),
+    2: (r"\mathrm{ku}", "ku"),
+    3: (r"\mathrm{tmf}", "tmf"),
+    **{
+        K1_LOCAL + p: (rf"L_{{K(1)}}\mathbb{{S}}_{{({p})}}", f"K(1), p={p}")
+        for p in (2, 3, 5, 7)
+    },
+}
+_SPECTRUM_ROW = {e: row for row, e in enumerate(SPECTRA, start=1)}
+
+
+def _spectrum_tex(t: Idx) -> str:
+    return SPECTRA.get(t["e"], (r"\mathrm{?}", ""))[0]
+
+
+def complete_at(kind: str, t: Idx) -> int | None:
+    """The prime at which the target of a cell is complete by its definition: the K(1)-local sphere at p. Its groups are
+    ℤ_p-modules, and no value of them is a localized one (SPEC §13.40)."""
+    e = t.get("e")
+    if kind != "classical_spectra" or not isinstance(e, int):
+        return None
+    return e - K1_LOCAL if e in SPECTRA and e > K1_LOCAL else None
+
+
 def _mot_group_coords(t: Idx, s: Idx) -> Idx:
     return {
         "n": t["n"],
@@ -265,6 +293,23 @@ KINDS: dict[str, Kind] = {
             row: EXCEPTIONAL[n] + chr(ord("₀") + n)
             for n, row in _EXCEPTIONAL_ROW.items()
         },
+    ),
+    "classical_spectra": Kind(
+        target=("e",),
+        source=("k",),
+        coords=lambda t, s: {
+            "e": t["e"],
+            "k": s["k"],
+            "row": _SPECTRUM_ROW.get(t["e"], 0),
+        },
+        valid=lambda t, s: t["e"] in SPECTRA,
+        modes={"stem": ("k", "row")},
+        mode_labels={"stem": ("degree k", "spectrum")},
+        paged=False,
+        sphere_tex=_spectrum_tex,
+        group_tex=lambda t, s: f"\\pi_{{{s['k']}}}({_spectrum_tex(t)})",
+        vanishing_names=frozenset({"e", "k"}),
+        row_names={row: SPECTRA[e][1] for e, row in _SPECTRUM_ROW.items()},
     ),
     "motivic_unstable": Kind(
         target=("p", "q"),
@@ -422,6 +467,28 @@ RANKS: dict[tuple[str, str], dict[int, int]] = {
     ("inclusion", "c2_sp"): {1: 3, 2: 5},
 }
 
+# the unit maps from the sphere spectrum, map kind -> the number of the spectrum; and the maps between two spectra,
+# map kind -> their numbers (SPEC §13.40)
+UNITS: dict[str, int] = {
+    "unit_ko": 1,
+    "unit_ku": 2,
+    "unit_tmf": 3,
+    **{f"unit_k1_{e - K1_LOCAL}": e for e in SPECTRA if e > K1_LOCAL},
+}
+RING_MAPS: dict[str, tuple[int, int]] = {
+    "complexification": (1, 2),
+    "tmf_to_ko": (3, 1),
+}
+
+
+def _unit(e: int) -> Callable[[Idx, Idx], tuple[Idx, Idx] | None]:
+    return lambda t, s: ({"e": e}, dict(s))
+
+
+def _ring_map(e: int, f: int) -> Callable[[Idx, Idx], tuple[Idx, Idx] | None]:
+    return lambda t, s: ({"e": f}, dict(s)) if t["e"] == e else None
+
+
 # (map kind, from kind) -> (to kind, transform); the transform gives None where the map does not exist
 MAPS: dict[
     tuple[str, str], tuple[str, Callable[[Idx, Idx], tuple[Idx, Idx] | None]]
@@ -536,6 +603,14 @@ MAPS: dict[
         "exceptional",
         lambda t, s: (dict(t), {"i": s["a"]}),
     ),
+    **{
+        (kind, "classical_stable"): ("classical_spectra", _unit(e))
+        for kind, e in UNITS.items()
+    },
+    **{
+        (kind, "classical_spectra"): ("classical_spectra", _ring_map(e, f))
+        for kind, (e, f) in RING_MAPS.items()
+    },
     ("stable_j_homomorphism", "classical_so"): (
         "classical_stable",
         lambda t, s: ({}, {"k": s["i"]}) if t["n"] == INFTY else None,
@@ -631,6 +706,7 @@ MAPS: dict[
 SINGLE_GROUPS = frozenset(RANKS) | {
     ("evaluation", "motivic_exceptional"),
     ("evaluation", "motivic_spin"),  # from Spin₄ on
+    *((kind, "classical_spectra") for kind in RING_MAPS),
 }
 
 

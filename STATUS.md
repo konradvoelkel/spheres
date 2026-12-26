@@ -11,36 +11,36 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 <!-- status-numbers:begin -->
 | What | Count |
 |---|---|
-| Atlases | 20: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale, classical_su, classical_so, classical_sp, exceptional, c2_su, c2_spin, c2_sp, c2_exceptional, motivic_sl, motivic_sp, motivic_spin, motivic_exceptional |
-| Entries | 108 (proved 84, open_unknown 24) |
-| Families | 238 |
-| Tables | 99, with 4890 values |
-| Rules | 66 |
-| Maps | 61 |
-| Map rules | 95 |
-| References | 305 (4 not yet seen) |
+| Atlases | 21: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale, classical_su, classical_so, classical_sp, exceptional, c2_su, c2_spin, c2_sp, c2_exceptional, motivic_sl, motivic_sp, motivic_spin, motivic_exceptional, classical_spectra |
+| Entries | 127 (proved 102, open_unknown 25) |
+| Families | 308 |
+| Tables | 121, with 5820 values |
+| Rules | 72 |
+| Maps | 70 |
+| Map rules | 119 |
+| References | 331 (4 not yet seen) |
 | Techniques | 33 |
-| Notes | 70 (interpretation 31, beyond 20, numerology 19) |
-| Problems | 22 (proved 9, open 6, partly 6, refuted 1) |
-| Errata | 107 (resolved 104, open 3) |
+| Notes | 84 (numerology 33, interpretation 31, beyond 20) |
+| Problems | 23 (proved 9, partly 7, open 6, refuted 1) |
+| Errata | 123 (resolved 118, open 5) |
 | Efforts | 119 (formalization 97, tool 22; 46 partly unconfirmed) |
 | Formalization targets | 19 |
-| Lean statements | 4633 generated; 104 items without a statement (symbol 25, map 22, c2_group 21, localized 16, exceptional 8, index 6, bound 2, direct_sum 2, qualifier 2); 660 open values, counted as open |
+| Lean statements | 4784 generated; 383 items without a statement (spectrum 229, localized 42, symbol 30, map 26, exceptional 23, c2_group 21, index 6, bound 2, direct_sum 2, qualifier 2); 637 open values, counted as open |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 
 | Section | `citation_checked` | `unverified` |
 |---|---:|---:|
-| Entries | 107 | 1 |
-| Families | 236 | 2 |
-| Tables | 98 | 1 |
-| Rules | 66 | 0 |
-| Map rules | 94 | 1 |
-| Exact sequences | 7 | 0 |
-| Maps | 61 | 0 |
-| Notes | 66 | 4 |
-| Problems | 22 | 0 |
-| Errata | 107 | 0 |
+| Entries | 126 | 1 |
+| Families | 306 | 2 |
+| Tables | 108 | 13 |
+| Rules | 72 | 0 |
+| Map rules | 118 | 1 |
+| Exact sequences | 8 | 0 |
+| Maps | 70 | 0 |
+| Notes | 80 | 4 |
+| Problems | 23 | 0 |
+| Errata | 123 | 0 |
 <!-- status-numbers:end -->
 
 ## What exists
@@ -56,7 +56,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | `efforts`, `formalization_targets` | formalizations and computational tools elsewhere, each checked against its sources on a date; targets for autoformalization; on `/lean/` and `/tools/others/` | `tests/test_efforts.py`, E090 |
 | `service/` | the write path (SPEC §14): public API, moderation with Claude drafts, publisher, local dev runner | `tests/test_service.py` (fake Claude only), Playwright write-path tests against `service.dev`, Caddy in a container in front of `service.mod` |
 | `scripts/lit.py` (its parts in `scripts/literature/`), `research/literature/` | the literature campaign: crawl, triage, read, mechanical checks, proposals; campaign data local and gitignored | `tests/test_lit.py` (offline) |
-| `scripts/pdf_library.py` | keeps a local folder with the PDF of every cited work, its index, and the list of papers at hand that the atlas does not cite; nothing of it is in git | `tests/test_pdf_library.py` |
+| `scripts/literature/pdf_library.py` | keeps a local folder with the PDF of every cited work, its index, and the list of papers at hand that the atlas does not cite; nothing of it is in git | `tests/test_pdf_library.py` |
 | `scripts/frontier.py` | the unknown cells ranked for a literature search | `tests/test_frontier.py` |
 | `scripts/find_leads.py`, `scripts/leads_pr.py`, `scripts/leads_gate.py` (shared code in `scripts/leads/`) | the leads pipeline (`research/leads-pipeline.md`): daily leads from arXiv, OpenAlex and GitHub without AI (live); a weekly pull request drafted and reviewed by Claude, and its merge gate (off) | `tests/test_leads.py`, `tests/test_leads_pr.py` (replayed answers, fake Claude, fake GitHub) |
 | `scripts/apply_contribution.py` | applies a contribution file to `data/atlas.yaml` | `tests/test_service.py`, fixture `tests/fixtures/contribution_ok.yaml` |
@@ -102,12 +102,12 @@ and C (Claude drafts and reviews a pull request) are off (`research/leads-pipeli
     in the whole space, and the boundary map of that fibration is the doubling on $\pi_*(S^p)$ (the free 3-cell of $S^{3\sigma}$ is attached by degree 2);
   - <!--n:lean.proved.motivic-->4<!--/n--> motivic (`MotivicGmValues.lean`), the homotopy sheaves of $S^{1,1}=\mathbb{G}_m$: $\pi_{0,0}=\mathbb{G}_m$, $\pi_{1,1}=\mathbb{Z}$, a point in
     $\pi_{b,b}$ for $b\ge2$, and $0$ off that line.
-- <!--n:lean.completed.statements-->222<!--/n--> of the statements (<!--n:lean.completed.items-->29<!--/n--> items of the stable motivic atlas) are about the sphere completed at a prime. They are stated for every
+- <!--n:lean.completed.statements-->265<!--/n--> of the statements (<!--n:lean.completed.items-->30<!--/n--> items of the stable motivic atlas) are about the sphere completed at a prime. They are stated for every
   completion of the sphere, an object of $\operatorname{SH}(k)$ with the universal property of the localization at $\mathbb{1}/\ell$
   (`MotivicCompletion.lean`); that a completion exists is not proved in Lean, and none of these statements is proved.
 - Also in Lean, but not a statement of the atlas: the dimension of $\operatorname{Ext}^{s,t}(\mathbb{F}_2,\mathbb{F}_2)$ over the Steenrod algebra for
   $t\le30$, over $\mathbb{C}$ and modulo τ in the same range (`MotivicBitExtMore.lean`, `MotivicBitExt.lean`, from the output of `cmot`), from a resolution found by a program and checked by the kernel, on the three standard axioms.
-- What the definitions rest on (SPEC §5.1 in detail, the open comparisons in `TODO.md`):
+- What the definitions rest on (SPEC §5.1 in detail, the open comparisons in `research/lean-plan.md` §3.8):
 
   | Area | Defined here | Proved about it | Not proved |
   |---|---|---|---|

@@ -1,13 +1,14 @@
 // Addresses of items, cells and pages, and links to them.
 import { leanAnchor } from "../lib/lean.mjs";
 import { esc, inline } from "../lib/md.mjs";
-import { isGroupAtlas, sign } from "../lib/signs.mjs";
+import { isGroupAtlas, isSphereAtlas, sign } from "../lib/signs.mjs";
 import {
   atlases,
   B,
   bases,
   cellId,
   entries,
+  ERRATA_BY_ID,
   families,
   LEAN_PAGE,
   mapRules,
@@ -50,7 +51,7 @@ export const pageWord = (aid) => (isGroupAtlas(aid) ? "group" : "sphere");
 /** "classical stable homotopy groups of spheres"; "homotopy groups of the special unitary groups". */
 export const homotopyGroups = (aid, n = 2) => {
   const groups = `homotopy group${n === 1 ? "" : "s"}`;
-  return isGroupAtlas(aid) ? `${groups} of the ${atlasWords(aid)}` : `${atlasWords(aid)} ${groups} of spheres`;
+  return isSphereAtlas(aid) ? `${atlasWords(aid)} ${groups} of spheres` : `${groups} of the ${atlasWords(aid)}`;
 };
 
 export const titleHtml = (it) => inline(it.title, `title of ${it.id}`);
@@ -126,6 +127,18 @@ export const SOLVED_PATH = "/open/solved/";
 export const GROUPS_PATH = "/open/groups/";
 export const isSettled = (p) => p.status === "proved" || p.status === "refuted";
 export const problemUrl = (id) => `${isSettled(PROBLEMS_BY_ID[id]) ? SOLVED_PATH : "/open/"}#problem-${id}`;
+
+/** Where an id written in a text leads: an item, a note, a problem or a correction; null for any other word. */
+export const idUrl = (id) =>
+  kindOf(id)[0]
+    ? itemUrl(id)
+    : NOTES_BY_ID[id]
+      ? noteUrl(id)
+      : PROBLEMS_BY_ID[id]
+        ? problemUrl(id)
+        : ERRATA_BY_ID[id]
+          ? `/corrections/${id}/`
+          : null;
 
 /** A breadcrumb trail from its parts (HTML, the last one the page itself): a list in a labelled nav, the separators drawn by
  *  the stylesheet (Modern Web Guidance, breadcrumbs §1; they were a paragraph with "›" read aloud). */

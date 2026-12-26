@@ -3,9 +3,11 @@ import { join } from "node:path";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { esc } from "../lib/md.mjs";
 import { familyOf, sign, sprite } from "../lib/signs.mjs";
+import { linkIds } from "../lib/item-ids.mjs";
 import { fitTables, nameTables } from "../lib/tables.mjs";
 import { BING, DATA_DIR, ORIGIN, REPO, ROOT, SITE, STAGING, WRITE } from "./config.mjs";
 import { ATLAS_ORDER, atlases, B, RELEASE, VDATE, VERSION } from "./bundle.mjs";
+import { idUrl } from "./links.mjs";
 import { descText, markScripts, plainLabel, untilStable } from "./text.mjs";
 import { pageMeta, pages } from "./output.mjs";
 import { ATLAS_BUTTON } from "./console.mjs";
@@ -223,7 +225,7 @@ export function page(
   const side = sided ? sub.replace('class="lcars subnav"', 'class="lcars subnav side"') : "";
   const nav = markScripts((group ? groupNav(path, group, row) : row) + side);
   // style.css: main is 72rem wide, main.narrow 48rem, each with 1rem on both sides
-  const content = nameTables(fitTables(markScripts(body), narrow ? 45 : 69));
+  const content = nameTables(fitTables(markScripts(linkIds(body, idUrl, path)), narrow ? 45 : 69));
   const main = nav + content + sprite(nav + content);
   // a page below a member of a group (/techniques/<id>/) marks the group's entry too
   const head0 = (group ?? groupOf(`/${top}/`))?.[1][0][0];
@@ -321,7 +323,9 @@ function modulesOf(file, seen = new Set()) {
   return seen;
 }
 const modulePreload = (url) => `<link rel="modulepreload" href="${esc(url)}">`;
-const APP_PRELOAD = [...modulesOf("app.js")].map((file) => modulePreload(`/assets/${file}`)).join("");
+const preloads = (files) => files.map((file) => modulePreload(`/assets/${file}`)).join("");
+const PRELOAD = preloads([...modulesOf("download.js")]); // on every page
+const APP_PRELOAD = preloads([...modulesOf("app.js").difference(modulesOf("download.js"))]);
 
 function head(path, name, { title, description, canonical, noindex }, { content, jsonld, script }) {
   // noindex "follow": a page that points on to the one to index (a superseded entry)
@@ -364,6 +368,7 @@ function head(path, name, { title, description, canonical, noindex }, { content,
       '<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">' +
       '<meta name="theme-color" content="#111417" media="(prefers-color-scheme: dark)">',
     '<script src="/assets/theme.js"></script>',
+    PRELOAD,
     script && APP_PRELOAD + (gridData ? modulePreload(`/assets/data/${gridData}`) : ""),
     `${TEXT_PRELOAD}${KATEX_PRELOAD(content)}<link rel="stylesheet" href="/assets/katex/katex.min.css">`,
     '<link rel="stylesheet" href="/assets/style.css">',

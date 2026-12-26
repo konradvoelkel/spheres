@@ -658,6 +658,7 @@
             "c2_unstable",
             "classical_so",
             "classical_sp",
+            "classical_spectra",
             "classical_stable",
             "classical_su",
             "classical_unstable",
@@ -918,6 +919,7 @@
             "c2_betti",
             "completion",
             "complex_betti",
+            "complexification",
             "covering",
             "eta_periodization",
             "etale",
@@ -928,7 +930,15 @@
             "real_betti",
             "stabilization",
             "stable_j_homomorphism",
-            "underlying"
+            "tmf_to_ko",
+            "underlying",
+            "unit_k1_2",
+            "unit_k1_3",
+            "unit_k1_5",
+            "unit_k1_7",
+            "unit_ko",
+            "unit_ku",
+            "unit_tmf"
           ]
         },
         "from": {
@@ -2032,7 +2042,11 @@
         },
         "from_base": {
           "type": "string",
-          "description": "For kind base_change (SPEC §13.29): the base whose values the rule carries, at its `localization` (a completion), to every base of `base` (with its `requires`) at the cells of `where`, at sections level. The values arrive marked `transport`, with the rule's localization and hypotheses, status and verification the weaker of the value's and the rule's."
+          "description": "For kind base_change (SPEC §13.29): the base whose values the rule carries, at its `localization` (a completion) or, with `integral`, as integral values, to every base of `base` (with its `requires`) at the cells of `where`, at sections level. The values arrive marked `transport`, with the rule's localization and hypotheses, status and verification the weaker of the value's and the rule's."
+        },
+        "integral": {
+          "const": true,
+          "description": "For kind base_change (SPEC §13.29): the rule carries integral values, in place of a `localization`. `where` names the range and `citations` the source, at a locator. The validator (E095) accepts it only where a source gives integral values: in a motivic stable atlas between algebraically closed fields of characteristic 0, for s >= 1 and w >= -1."
         },
         "between": {
           "type": "array",
@@ -3526,6 +3540,11 @@
                 "type": "string",
                 "minLength": 1,
                 "description": "classical_unstable: the suspension of this element, '0', or an element of the atlas, an integer times one, or a sum of these (E100, E101); a name that is a sum stands in parentheses."
+              },
+              "realizes_to": {
+                "type": "string",
+                "minLength": 1,
+                "description": "motivic_stable: the complex realization of this element, written like `suspends_to`: '0', or a combination of elements of classical_stable (E100, E101). If a basis element realizes to a basis element, its multiples by powers of tau belong to the bases of the lower weights (E098)."
               },
               "hopf_invariant": {
                 "type": "string",

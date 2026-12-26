@@ -31,7 +31,7 @@ from families, rules and the maps between the theories, and write the Lean state
 the result, which loads nothing from other servers. `service/` is the form for suggestions, with its moderation and the
 publisher that rebuilds the site.
 
-In Lean 4, on mathlib and TauCeti, there are <!--n:lean.statements-->4,633<!--/n--> statements, and
+In Lean 4, on mathlib and TauCeti, there are <!--n:lean.statements-->4,784<!--/n--> statements, and
 for <!--n:lean.proved-->173<!--/n--> of them there is a proof: <!--n:lean.proved.classical-->63<!--/n--> classical ones,
 among them Freudenthal's suspension theorem, the first stem $\mathbb{Z}/2$ and the splittings of $\pi_i(S^4)$ and
 $\pi_i(S^8)$; <!--n:lean.proved.groups-->60<!--/n--> about the classical groups; <!--n:lean.proved.c2-->42<!--/n--> over
@@ -76,6 +76,8 @@ For contributors:
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute data or code as a pull request, and the rules for data. |
 | [`lean/README.md`](lean/README.md) | The Lean side: what is generated, what is written by hand, file by file. |
 | [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md) | Release, deploy, go back, raise the pinned versions, recover; the kinds of accounts and keys. |
+| [`scripts/README.md`](scripts/README.md) | Which program lies where, and which are needed daily. |
+| [`data/README.md`](data/README.md) | Which works stand behind some of the tables. |
 | [`data/ext/README.md`](data/ext/README.md) | How each table of Ext and of the stems was made. |
 | [`SECURITY.md`](SECURITY.md) | What the site exposes; how to report a problem. |
 

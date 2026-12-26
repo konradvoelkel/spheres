@@ -532,7 +532,7 @@ def cell_links(A: Atlas, edges: list[dict[str, Any]], table: Table) -> Links:
                 x["dir"],
                 x["map"],
                 # into a stable group: the smallest size first
-                x["target"]["n"]
+                x["target"].get("n", 0)
                 if x["target"].get("n") != "inf" and x["atlas"] == aid
                 else 0,
                 x["group_tex"],
@@ -1134,8 +1134,12 @@ def main(argv: list[str] | None = None) -> int:
             "with this end in `display` in the data the build is faster"
         )
     args.out.parent.mkdir(parents=True, exist_ok=True)
+    # On one line: only programs read it, and indented it is almost twice as large.
     args.out.write_text(
-        json.dumps(bundle, ensure_ascii=False, sort_keys=True, indent=1) + "\n",
+        json.dumps(
+            bundle, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        )
+        + "\n",
         encoding="utf-8",
     )
     plain_out = args.plain_out or args.out.with_name("atlas.json")

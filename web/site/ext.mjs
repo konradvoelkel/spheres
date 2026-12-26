@@ -10,10 +10,10 @@ import { GS } from "./bundle.mjs";
 import { BASE_LOC, STEM_CELLS } from "./group-index.mjs";
 
 const load = (name) => JSON.parse(readFileSync(join(ROOT, "data/ext", `${name}.json`), "utf8"));
-/** The large table (scripts/ext_large.py): the classes per stem, where the stem is complete, and the whole table as CSV. */
+/** The large table (scripts/tables/ext_large.py): the classes per stem, where the stem is complete, and the whole table as CSV. */
 const L = load("large-2");
 export const CSV = gunzipSync(readFileSync(join(ROOT, "data/ext", L.table))).toString("utf8");
-/** Its names (scripts/ext_names.py), and the stems with a page: those with names. */
+/** Its names (scripts/tables/ext_names.py), and the stems with a page: those with names. */
 const NAMES = load("names-c-2");
 export const LAST_STEM = NAMES.last_stem;
 const overC = classesOverC(CSV, NAMES.rows, LAST_STEM);
@@ -21,14 +21,18 @@ const classical = atTauOne(overC);
 for (const c of classical) c.over.under = c;
 if (LAST_STEM > Math.min(...Object.values(L.complete_to_stem))) throw new Error("ext: the charts go beyond the complete stems");
 
-/** The odd primes (scripts/odd_prime_tables.py): the Adams–Novikov E₂ term for s ≥ 2. */
+/** The odd primes (scripts/tables/odd_prime_tables.py): the Adams–Novikov E₂ term for s ≥ 2. */
 export const ODD = [3, 5, 7, 11, 13, 17, 19, 23].map((p) => ({ ...load(`adams-novikov-${p}`), path: `/ext/odd/${p}/` }));
 /** The printed tables over ℝ (Belmont–Isaksen). */
 export const REAL = load("motivic-r-belmont-isaksen");
-/** The rho-Bockstein differentials by degree, computed by scripts/ext_motivic_r.py. */
+/** The rho-Bockstein differentials by degree, computed by scripts/tables/ext_motivic_r.py. */
 export const REAL_COMPUTED = load("motivic-r-2");
 /** The generators of Ext over ℝ with names and products, by the same program. */
 export const REAL_CLASSES = load("motivic-r-generators-2");
+/** The Adams differentials over ℝ, the last page and what it says about the groups (scripts/tables/ext_motivic_r_adams.py). */
+export const REAL_ADAMS = load("motivic-r-adams-2");
+/** The printed differentials and hidden extensions over ℂ to stem 22, and what follows (scripts/tables/ext_motivic_c_adams.py). */
+export const C_ADAMS = load("motivic-c-adams-2");
 /** The files under /data/ext/, by the page they belong to. */
 export const EXT_FILES = { "/ext/classical/": "names-c-2.json", "/ext/motivic-c/": "names-c-2.json", "/ext/large/": "large-2.json", "/ext/motivic-r/": "motivic-r-belmont-isaksen.json", "/ext/motivic-r/classes/": "motivic-r-generators-2.json", ...Object.fromEntries(ODD.map((t) => [t.path, `adams-novikov-${t.prime}.json`])), ...Object.fromEntries(
     [["", "2"], ["2/", "cofibre-2"], ["eta/", "cofibre-eta"], ["nu/", "cofibre-nu"]].flatMap(([p, f]) =>
@@ -36,13 +40,13 @@ export const EXT_FILES = { "/ext/classical/": "names-c-2.json", "/ext/motivic-c/
     ),
   ),
 };
-/** Bounds from differentials of every length (scripts/ext_bounds.py, research/stem-bounds.md): the atlas's conclusion. */
+/** Bounds from differentials of every length (scripts/tables/ext_bounds.py, research/stem-bounds.md): the atlas's conclusion. */
 const BOUNDS = load("stem-bounds-2");
 const sharper = new Map(BOUNDS.rows.map(([stem, , , bound]) => [stem, bound]));
 /** The same bounds before tmf is used: what the page says about single differentials is about these. */
 export const BOUND_WITHOUT_TMF = new Map(BOUNDS.rows.map(([stem, , bound]) => [stem, bound]));
 export const BOUND_STEMS = [BOUNDS.rows[0][0], BOUNDS.rows.at(-1)[0]];
-/** Ranges for the order from the data set of Lin, Wang and Xu (scripts/ext_published_ranges.py): stem -> exponents [at least, at most]. */
+/** Ranges for the order from the data set of Lin, Wang and Xu (scripts/tables/ext_published_ranges.py): stem -> exponents [at least, at most]. */
 export const RANGES = new Map(load("stem-ranges-lwx-2").rows.map(([stem, low, high]) => [stem, [low, high]]));
 for (const [stem, [low, high]] of RANGES) if (low > high || high > sharper.get(stem)) throw new Error(`ext: the range of stem ${stem}`);
 /** "exactly 2⁵ elements", "between 2⁶ and 2⁷ elements" or "at most 2⁸ elements" for a stem of RANGES. */
@@ -60,7 +64,7 @@ export const EXT = {
 };
 /** The parts the charts are drawn in: first and last stem. */
 export const PARTS = [0, 1, 2].map((i) => [i * 32, Math.min(LAST_STEM, i * 32 + 31)]);
-/** The cofibre of τ with its differentials (scripts/mod_tau_tables.py). The file has one stem more than the page: what hits the last one. */
+/** The cofibre of τ with its differentials (scripts/tables/mod_tau_tables.py). The file has one stem more than the page: what hits the last one. */
 const T = load("mod-tau-2");
 if (T.last_stem !== LAST_STEM + 1) throw new Error("ext: the table modulo τ does not end one stem after the names");
 /** With that stem, where the classes over ℂ have no published names. */
@@ -104,6 +108,16 @@ export function largeClassical() {
     delete c.r;
   }
   return cs;
+}
+/** What becomes of a class over ℂ on the way to E∞, by `key`: { d: [r, class it goes to] } or { hit: [r, class it comes from] }. */
+export const FATE = new Map();
+{
+  const at = new Map(overC.map((c) => [c.key, c]));
+  for (const [x, r, y] of C_ADAMS.moved) {
+    const [a, b] = [at.get(x.join()), at.get(y.join())];
+    FATE.set(a.key, { d: [r, b] });
+    FATE.set(b.key, { hit: [r, a] });
+  }
 }
 export const inStem = (table, k) => table.classes.filter((c) => c.stem === k);
 
