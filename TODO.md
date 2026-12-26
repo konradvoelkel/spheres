@@ -123,10 +123,8 @@ the atlas, not an item here.
   (2026-12-08) found no further unstable values; tom Dieck II.4 gives none for $p-q\leq1$.
 - [ ] `p_adic_field`: the property `finite_cd_level_4` needs a source at a locator (Lam, or Serre's *Galois
   Cohomology*; neither on arXiv). `cd_le_2` and `nonreal` are in since 2026-12-08.
-- [ ] Numerology (Konrad, 2026-12-06: a "why" for every number in the stable stems): still without one are most
-  2-primary summands outside the image of J and the $\mu$ family from stem 30 on ($\mathbb{Z}/8$ in 44; $\mathbb{Z}/4$ in 34,
-  38, 40, 60; the many $\mathbb{Z}/2$: Adams spectral sequence, tmf where a source says so). The 3-primary classes of
-  stems 31–80 have their note since 2026-12-08.
+- [ ] Numerology (Konrad, 2026-12-06: a "why" for every number in the stable stems), what is left at 2 outside the image of J and the $\mu$ family: a reason beyond the Adams spectral sequence for $\{f_1\}$ (40) and $\{h_1Q_2\}$ (58), for the generators of $\mathbb{Z}/8$
+  in 42 and 44 and of $\mathbb{Z}/16$ in 45, and for the order 4 of $\{h_0^2h_3h_5\}$ (38); from stem 61 on all summands that are neither a bracket $\langle x,2,\theta_5\rangle$, a product with $\theta_5$ or $\eta_6$, nor seen by $\mathrm{tmf}$.
 - [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at 3 from stem 80 on, and at 2 in stem 33 from $S^{10}$ on, where the groups are not known; the stable stems 85, 86 and from 93 on, and 30 to 92 by our own computation; the motivic stems.
 - [ ] Optional: compare the $d_2$ of the data set Zenodo 8021736 (`d2.csv`) with our own differentials; so far only the number of classes it leaves is used.
 - [ ] Bendersky–Davis 1992 (2-primary $v_1$-periodic homotopy of $\operatorname{SU}(n)$): only Theorem 1.1 was looked at, nothing entered. The atlas has no place for $v_1$-periodic groups; they could stand as an essay, or as a check of the 2-primary groups of $\operatorname{SU}(n)$.
