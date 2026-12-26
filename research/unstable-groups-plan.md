@@ -1,6 +1,6 @@
 # Unstable groups from the unstable Adams spectral sequence
 
-> **State:** a plan (2026-12-26). Konrad asked for a prototype of the unstable Adams spectral sequence at 2 for every sphere. Reading showed that the first half of it exists in print, so the plan starts from there. Stages 1 and 2 are done (§7); whether to go on is open.
+> **State:** a plan (2026-12-26). Konrad asked for a prototype of the unstable Adams spectral sequence at 2 for every sphere. Reading showed that the first half of it exists in print, so the plan starts from there. Stages 1 and 2 are done (§7) and the groups they force are in the atlas; whether to go on is open.
 
 ## 1. What exists
 
@@ -17,7 +17,7 @@ So a program of our own for $E_2$ would repeat known work. What the paper does n
 
 ## 2. What is open in the atlas
 
-Cells of `baer_orders_stems_33_50`, counted 2026-12-26. Metastable means $s\le3n-4$.
+Cells of `baer_orders_stems_33_50`, counted 2026-12-26, before the groups of §7 were entered. Metastable means $s\le3n-4$.
 
 | | cells | order known, group not | one factor 2 open | more open |
 |---|---|---|---|---|
@@ -53,7 +53,7 @@ Each ends with a test, and the work can stop there.
 - **Hidden extensions by 2.** $h_0$ in $E_\infty$ gives only the extensions that are seen in filtration one. A list has to allow every hidden one that the filtrations permit. This is where most of the work will be, and it may leave many lists long.
 - **Composition is not symmetric.** Twice a class is composition with 2 on the right, $\alpha\circ2$. On the left, $2\circ\alpha$ differs from it by a Whitehead product with the Hopf invariant of $\alpha$. The convention is to be tested on $\pi_7(S^4)$ and $\pi_{15}(S^8)$.
 - **Naturality of names.** A class of $H\Lambda(n)$ is given by a leading monomial, so only up to classes with smaller ones; compositions must be taken with the published cycle representatives.
-- **Trust.** The differentials are from an unrefereed preprint with machine proofs. They end with $d_8$; that no longer one occurs in the first 50 stems rests there on Davis–Mahowald (1990), whose details the author has not all verified, and on announced work. The orders in the atlas rest on the same. A group from this plan rests on them and must say so (`proofs_unchecked`).
+- **Trust.** The differentials are from an unrefereed preprint with machine proofs. They end with $d_8$; that no longer one occurs in the first 50 stems rests there on Davis–Mahowald (1990), whose details the author has not all verified, and on announced work. The orders in the atlas rest on the same; the 25 groups of §7 do not, they have an argument of their own. A group from this plan rests on them and must say so (`proofs_unchecked`).
 
 ## 6. Not planned
 
@@ -83,6 +83,12 @@ The seven, 2-primary, by $(n,s)$:
 | $(\mathbb{Z}/2)^2$ | $(\mathbb{Z}/2)^3$ | $(\mathbb{Z}/2)^3$ | $(\mathbb{Z}/2)^2$ | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$ | $\mathbb{Z}/8$ |
 
 The first two are the same group, as $\pi_i(S^2)\cong\pi_i(S^3)$. The 18: $(16,44)$, $(17,44)$, $(22,36)$, $(22,37)$, $(23,37)$, $(26,36)$, $(27,36)$, $(29,38)$, $(30,36)$, $(31,43)$, $(31,44)$, $(32,43)$, $(32,44)$, $(33,43)$, $(33,44)$, $(34,43)$, $(35,44)$, $(38,44)$; the script prints the groups.
+
+**In the atlas (Konrad, 2026-12-26):** all 25, as `unstable_last_page_groups_stems_36_45`, concluded here; the argument is in its sketch. A second reader, another instance of Claude with a program of its own, was given 40 cells without the results and found the same 25 (and $(23,36)$, of order 2, which the atlas had).
+
+**No differential after $d_8$** in the 25 places: for degree reasons one is possible in 18 of them, always into the filtrations 17 to 19 of the stem 35 or 21 to 23 of the stem 43. There the page has one class in each filtration, and it suspends to a class of the stable summand $\mathbb{Z}/8$, the image of $J$, which is no boundary.
+
+**Two more within reach,** remarked by the second reader, not worked out: $(15,43)$ is $\mathbb{Z}/8\oplus\mathbb{Z}/2$ or $\mathbb{Z}/16$, and its class of filtration 21 maps to a generator of the stable $\mathbb{Z}/8$; $(3,45)$, the same group as $(2,46)$, is $\mathbb{Z}/4\oplus\mathbb{Z}/2$ or $\mathbb{Z}/8$, and 4 kills the 2-primary part of $\pi_i(S^3)$, $i>3$. In both a longer differential is still to be excluded.
 
 **A taste of stage 3.** The splittings of $\pi_i(S^2)$, $\pi_i(S^4)$ and $\pi_i(S^8)$, tried on all lists, contradict none and settle one more cell, $(2,34)$: it is $\pi_{36}(S^3)$, whose 2-primary part $(\mathbb{Z}/2)^3$ the atlas has. The atlas does not carry it to $S^2$ by itself.
 

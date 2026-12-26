@@ -5,6 +5,8 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **25 more 2-primary groups $\pi_{n+s}(S^n)$ in the stems 36 to 45**, for instance $\pi_{53}(S^9)$: $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$ and $\pi_{59}(S^{15})$: $\mathbb{Z}/8$. Baer (2026) gives their orders and the last page of the unstable Adams spectral sequence; in these places the page allows one group only.
+  This is a conclusion of ours, not refereed, and rests on the data of a preprint. How it was done, and what stays open: `research/unstable-groups-plan.md`.
 - **The Adams spectral sequence over $\mathbb{C}$ to stem 30** (before: 22). [The page](https://spheres.konradvoelkel.com/ext/motivic-c/#differentials) has the published differentials and hidden extensions, the fate of every class and the groups. 19 groups in high weights are new in the atlas, completed at 2, and the generators over $\mathbb{C}$ go to stem 30;
   the drawer of a cell shows them. The step from the tables to the groups is our own argument, not refereed: `research/c-motivic-stems-23-to-30.md`.
 - **Ext over the $C_2$-equivariant Steenrod algebra at 2 has a page, [Over C₂](https://spheres.konradvoelkel.com/ext/c2/)**: the part of the negative cone, computed by us to stem 30 in coweights $-9$ to $13$, with charts, products, the printed tables of Guillou and Isaksen, and the number of classes beside the groups of the atlas. No last page and no groups yet.

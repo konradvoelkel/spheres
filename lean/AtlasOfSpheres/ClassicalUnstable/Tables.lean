@@ -24182,4 +24182,254 @@ theorem toda_2003_3_primary_s17_s18_stem_77.n18_i95 :
   sorry
 -- ATLAS-STUB-END: toda_2003_3_primary_s17_s18_stem_77.n18_i95
 
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n15_i59  sha256:f75506d45fede43b
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n15_i59`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n15_i59 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 15 59)) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n15_i59
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n16_i60  sha256:f2c94d68a4738574
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n16_i60`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n16_i60 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 16 60)) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n16_i60
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n17_i61  sha256:ee16d56cb48dea60
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n17_i61`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n17_i61 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 17 61)) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n17_i61
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n22_i58  sha256:6567fdd293e39037
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n22_i58`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/2 + Z/32; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n22_i58 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 22 58)) ℤ_[2] ≃+ ZMod 2 × ZMod 32) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n22_i58
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n22_i59  sha256:92bf14013b855520
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n22_i59`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n22_i59 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 22 59)) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n22_i59
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n23_i60  sha256:dc3ed0741eb17d15
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n23_i60`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/2 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n23_i60 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 23 60)) ℤ_[2] ≃+ ZMod 2 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n23_i60
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n26_i62  sha256:fcb320171773ae74
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n26_i62`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n26_i62 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 26 62)) ℤ_[2] ≃+ ZMod 2 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n26_i62
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n27_i63  sha256:064c138e6bc24648
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n27_i63`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n27_i63 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 27 63)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n27_i63
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n29_i67  sha256:644fc5f4d93bbc13
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n29_i67`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/2 + Z/4 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n29_i67 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 29 67)) ℤ_[2] ≃+ ZMod 2 × ZMod 4 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n29_i67
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n2_i42  sha256:076fc29e50095b68
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n2_i42`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n2_i42 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 2 42)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n2_i42
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n30_i66  sha256:0d1ace5b2a3c0a57
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n30_i66`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/2 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n30_i66 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 30 66)) ℤ_[2] ≃+ ZMod 2 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n30_i66
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n31_i74  sha256:6855da14726089f0
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n31_i74`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n31_i74 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 31 74)) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n31_i74
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n31_i75  sha256:9407a89634ee86c2
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n31_i75`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n31_i75 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 31 75)) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n31_i75
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n32_i75  sha256:7061d63104d1c15c
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n32_i75`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n32_i75 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 32 75)) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n32_i75
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n32_i76  sha256:e39b2b45fd84d6b2
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n32_i76`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n32_i76 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 32 76)) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n32_i76
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n33_i76  sha256:c994512b41c744f4
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n33_i76`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n33_i76 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 33 76)) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n33_i76
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n33_i77  sha256:ae22ae472bf2babd
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n33_i77`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n33_i77 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 33 77)) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n33_i77
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n34_i77  sha256:81d93b9af818e876
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n34_i77`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n34_i77 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 34 77)) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n34_i77
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n35_i79  sha256:d3504ec883f9312a
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n35_i79`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n35_i79 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 35 79)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n35_i79
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n38_i82  sha256:1d5e483bf1f83f58
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n38_i82`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n38_i82 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 38 82)) ℤ_[2] ≃+ ZMod 8 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n38_i82
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n3_i42  sha256:eeaee5bf44bd66a4
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n3_i42`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n3_i42 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 42)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n3_i42
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n7_i44  sha256:09a910223d675efd
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n7_i44`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n7_i44 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 7 44)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n7_i44
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n7_i52  sha256:a3dfc05c2de0cc42
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n7_i52`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n7_i52 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 7 52)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n7_i52
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n9_i45  sha256:f932db3e07d0ad89
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n9_i45`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n9_i45 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 9 45)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n9_i45
+
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n9_i53  sha256:eaa87189a3852493
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n9_i53`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
+theorem unstable_last_page_groups_stems_36_45.n9_i53 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 9 53)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n9_i53
+
 end AtlasOfSpheres.ClassicalUnstable
