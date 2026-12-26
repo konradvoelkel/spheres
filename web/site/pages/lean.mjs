@@ -393,7 +393,7 @@ page(LEAN_PAGES.statements, {
                 (s.key !== s.item ? ` <code>${esc(s.key)}</code>` : "") +
                 "</td><td>" +
                 esc(plainLabel(atlases[s.atlas]?.label ?? s.atlas)) +
-                `</td><td>${esc(s.reason)}</td></tr>`,
+                `</td><td>${inline(s.reason, s.key)}</td></tr>`,
             )
             .join(""),
       )

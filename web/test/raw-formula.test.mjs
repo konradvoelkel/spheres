@@ -1,0 +1,21 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { inline } from "../lib/md.mjs";
+import { rawFormulas, templateText } from "../lib/raw-formula.mjs";
+
+test("a formula that was not typeset is found in the text and in what a screen reader says", () => {
+  assert.deepEqual(rawFormulas("<p>the element $v_2^{32j}\\bar\\kappa$</p>"), ["the element $v_2^{32j}\\bar\\kappa$"]);
+  assert.equal(rawFormulas("<p>the bound \\mathbb{Z}/2 is none</p>").length, 1);
+  assert.equal(rawFormulas('<a href="/" title="$\\eta$">x</a>').length, 1);
+});
+
+test("typeset formulas, code and BibTeX are not", () => {
+  // a source with ">" in data-tex, one typeset by KaTeX itself, and an identifier with a price beside it
+  assert.deepEqual(rawFormulas(`<p>${inline("$j>4\\cdot3^{n-2}$ and $\\frac{a}{b}>\\text{x}$")}</p>`), []);
+  assert.deepEqual(rawFormulas("<pre>title = {{$\\pi_3$}}</pre><code>\\mathbb{Z}/@{p}</code> costs $5"), []);
+});
+
+test("a family's remark is read with its parameters as letters", () => {
+  assert.equal(templateText("onto $\\pi_{@{r-d+1},@{2*d-1}}$, the @{p}-primary part"), "onto $\\pi_{r-d+1,2d-1}$, the p-primary part");
+  assert.deepEqual(rawFormulas(inline(templateText("as $\\pi_{@{r-d}}\\mathbf{kq}$"))), []);
+});
