@@ -91,7 +91,12 @@ Value = dict[int, list[Basis]]  # by the generator below: the coefficient
 
 
 def differential(
-    s: int, t: int, a: Basis, value: Value, gens: list, n: int | None
+    s: int,
+    t: int,
+    a: Basis,
+    value: Value,
+    gens: list[list[tuple[int, Value]]],
+    n: int | None,
 ) -> int:
     """a times the value of a generator, as a vector in degree t; for s = 0 in the cohomology of P_n, or of the sphere."""
     if s == 0:

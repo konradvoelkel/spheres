@@ -158,7 +158,8 @@ def test_pi_30_embeds_in_the_cyclic_group_of_sp4() -> None:
                 ("classical_unstable", 15, 30),
             )
         )
-        assert sp2 + s11 == sp3 == sp4 - s15
+        assert None not in (sp2, sp3, sp4, s11, s15)
+        assert (sp2 or 0) + (s11 or 0) == sp3 == (sp4 or 0) - (s15 or 0)
     for n in (2, 3, 4):
         parts = g["classical_sp", n, 30]
         assert len({p for p, _ in parts}) == sum(parts.values())
