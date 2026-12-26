@@ -393,3 +393,19 @@ All read on the page images; they were found by the readers of the essays and re
   $\beta_{6+9w/9}$ once; read as $\beta_{6+9w/3}$, and the list of stems is the same without that factor.
   Corrected on the same day, before publication, after a hint from a second reading: the proof of Corollary 4.4 (p. 16) has a gap, and with it Proposition 4.7, which Theorem C needs. The classes 49 and 129 mod 144 rest only on it and are
   taken out (33 classes before, 31 now). 24 follow from Proposition 4.2 (p. 15, proof read), seven from **Carrick–Davies** (arXiv 2410.02564v3), Theorem A (p. 4, rendered).
+
+## Log, 2026-12-26 (Claude, Opus 5.6): faults and additions found while writing the eighteen essays
+
+Page images unless "text layer" is said. No proof was checked.
+
+- **Voevodsky's conjecture on the slices** (`voevodsky_slices_of_the_sphere`). Röndigs–Spitzweck–Østvær, arXiv 1604.00365v2: §2 (p. 4), Definition 2.1 and Remark 2.2 (p. 5), Theorem 2.12 (p. 10): the slices of the $\Lambda$-local sphere for every compatible pair $(S,\Lambda)$. Bachmann–Hopkins, arXiv 2611.02320v1, Theorems 7.2 and 7.3 (p. 57, text layer): $\mathrm{MGL}/(t_1,t_2,\dots)\simeq H\mathbb{Z}$ over every scheme.
+  **Our step:** so $(\operatorname{Spec}F,\mathbb{Z})$ is compatible for every field $F$, and the conjecture holds integrally over fields of characteristic $p$; not refereed, and it rests on a preprint.
+- **Rule `abh_p1_freudenthal_iso`.** Asok–Bachmann–Hopkins, arXiv 2306.04631v3, Remark 6.3.2 and Theorem 6.3.3 (p. 67). The example $\mathbb{Z}\to\GW$ has $q=0$, $m=0$, outside the range $m\leq q-2$: it refutes the rule without this bound, not without $q\geq2$.
+- **Dimension 126.** `LinWangXu2024` has `proofs_unchecked` now (SPEC §13.42); arXiv lists it as a preprint, v2 of February 2025, without a journal (looked up today). Entries say so by themselves; the notes, problems, essays and the Ext page that name dimension 126 as settled say so in words. No status changed.
+- **Ravenel 2003**, p. 143 (author's PDF): Figure 4.4.46, the text after it and Theorem 4.4.47. Two locators in the techniques said p. 144.
+- **`research/spectra-reading.md`.** $\pi_{s,w}KQ=GW^{[-w]}_{s-2w}$, not $[w]$: with $[w]$, $\pi_{2,1}$ would be $GW^{[1]}_0=0$, against $\mu_2(F)$ (Ananyevskiy–Röndigs–Østvær, Proposition 4.4, as read before) and Bachmann's Table 1. The dimensions of Ravenel 1984, Theorem 8.15(c), are 0 and 1 there too.
+- **`afh_alpha1_squared_realization_splits`** (new rule). Asok–Fasel–Hopkins, arXiv 2008.03363v3, Lemma 2.2.10 with its proof (p. 17), Remark 2.1.8 (p. 9, text layer). **Our step:** the splitting at $(9,6)$. Not claimed at $(9,5)$.
+- **`bredon_two_cases_from_araki_iriye`** (new note). Araki–Iriye 1982: (1.5) (p. 4), p. 24, Theorem 8.7 (p. 25), Theorem 9.6 (pp. 27–28), Theorem 11.3 (p. 32). **Our step:** both arguments.
+- **`mimura_toda_1991_e7_e8_low`** (new table, eleven integral groups). Mimura–Toda 1991, pp. 362 and 363. No disagreement with the atlas's components at 2, at 3 and at $p\geq11$. $\pi_{23}(E_8)$ is not entered: the book's value is an erratum of ours.
+- **`read` fields** of Toda 1962, Dugger–Isaksen 2013, Mimura–Toda 1964 and Mimura 1967: extended by what was read for the essays on 2026-12-25; nothing new was read today.
+- **Conventions**, the quick test: $\eta$ alone does not tell (sign, trivial) from (stem, coweight); $\eta_{\mathrm{top}}$ does. Computed from the table on the same page.

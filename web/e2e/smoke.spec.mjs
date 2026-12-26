@@ -2733,9 +2733,15 @@ test("folded pages: short, every line opens by its address, Open all, the sectio
 }) => {
   const w = watch(page, baseURL);
   await page.setViewportSize({ width: 1280, height: 800 });
-  for (const [path, most] of Object.entries({ "/corrections/": 10, "/refs/": 25 })) {
+  // Measured by the entry, since both lists grow (2026-12-26: the Corrections passed a fixed limit of 10 screens).
+  for (const path of ["/corrections/", "/refs/"]) {
     await page.goto(path);
-    expect(await page.evaluate(() => document.documentElement.scrollHeight / innerHeight), path).toBeLessThan(most);
+    const { height, entries } = await page.evaluate(() => ({
+      height: document.documentElement.scrollHeight - 2 * innerHeight,
+      entries: document.querySelectorAll("main tbody tr, main li[id], main .row").length,
+    }));
+    expect(entries, path).toBeGreaterThan(50);
+    expect(height / entries, `${path}: pixels for each entry`).toBeLessThan(80);
   }
   // a map with many rules: each a line that opens
   await page.goto("/maps/c2_stable_realization/");

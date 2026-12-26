@@ -13,6 +13,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - **Five new entries on the [Corrections page](https://spheres.konradvoelkel.com/corrections/)**: misprints in Ravenel 1984 and 2003, Isaksen's *Stable stems* and Lin–Wang–Xu 2024, and the group $\pi_{23}(E_8)$ in Mimura–Toda 1991. No value of the atlas changes.
 - Four more entries on the Corrections page: a gap in the proof of Theorem C of Davies 2026, in stem 129, and three misprinted degrees in Isaksen–Wang–Xu 2023. No value of the atlas changes.
 - A link to a cell far out in a large grid shows the answer first and draws the rest of the grid afterwards: on a slow processor after 6 seconds instead of 12.
+- **Faults and additions found while writing the essays.** Where dimension 126 of the Kervaire problem is called settled, the site now says that it rests on a preprint whose proofs we did not check. Voevodsky's conjecture on the slices of the
+  sphere holds integrally over all fields, by Röndigs–Spitzweck–Østvær and a recent preprint of Bachmann and Hopkins; the last step is ours. New: eleven integral groups of $E_7$ and $E_8$ (Mimura–Toda 1991), a splitting of the
+  realization in $\pi_{9,6}(\mathbb{A}^2\smallsetminus0)$, and proofs of two cases of what Bredon announced, from groups of Araki and Iriye. No value of the atlas changes.
 - **Corrected: false equations between names on the Ext pages**, for example "h₁²d₀ = h₀⁴h₁h₄" in stem 16, where the right-hand side is 0. Two names are now equated only where both are exactly that class (`web/lib/ext.mjs`).
 - **Lean: our docstrings are in Verso**, Lean's own markup, as mathlib's since 2026-12-18. Comments only: no statement and no proof changed. The generator of the statements writes Verso too, and escapes the free text of the data, since
   Verso can run code. The rules: `lean/STYLE.md` §3.

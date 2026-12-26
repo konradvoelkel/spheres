@@ -5161,4 +5161,114 @@ theorem g2_degrees_26_28_integral.n2_i28 :
   sorry
 -- ATLAS-STUB-END: g2_degrees_26_28_integral.n2_i28
 
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n7_i12  sha256:1a18c1e753b43956
+/-- Atlas table cell `mimura_toda_1991_e7_e8_low.n7_i12`: $`E_7` in degrees 12 to 15 and $`E_8` in degrees 16 to 22 (Mimura–Toda 1991).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+theorem mimura_toda_1991_e7_e8_low.n7_i12 :
+    Nonempty (Additive (E7Pi 12) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n7_i12
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n7_i13  sha256:7fffcd1e12ed0bc8
+/-- Atlas table cell `mimura_toda_1991_e7_e8_low.n7_i13`: $`E_7` in degrees 12 to 15 and $`E_8` in degrees 16 to 22 (Mimura–Toda 1991).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+theorem mimura_toda_1991_e7_e8_low.n7_i13 :
+    Nonempty (Additive (E7Pi 13) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n7_i13
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n7_i14  sha256:5c8f5b4e2fe73b40
+/-- Atlas table cell `mimura_toda_1991_e7_e8_low.n7_i14`: $`E_7` in degrees 12 to 15 and $`E_8` in degrees 16 to 22 (Mimura–Toda 1991).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+theorem mimura_toda_1991_e7_e8_low.n7_i14 :
+    Nonempty (Additive (E7Pi 14) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n7_i14
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n7_i15  sha256:c4a1cf13bc4693b3
+/-- Atlas table cell `mimura_toda_1991_e7_e8_low.n7_i15`: $`E_7` in degrees 12 to 15 and $`E_8` in degrees 16 to 22 (Mimura–Toda 1991).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+theorem mimura_toda_1991_e7_e8_low.n7_i15 :
+    Nonempty (Additive (E7Pi 15) ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n7_i15
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i16  sha256:23c19d194cbc9da6
+/-- Atlas table cell `mimura_toda_1991_e7_e8_low.n8_i16`: $`E_7` in degrees 12 to 15 and $`E_8` in degrees 16 to 22 (Mimura–Toda 1991).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+theorem mimura_toda_1991_e7_e8_low.n8_i16 :
+    Nonempty (Additive (E8Pi 16) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n8_i16
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i17  sha256:f7be8e1afee3656b
+/-- Atlas table cell `mimura_toda_1991_e7_e8_low.n8_i17`: $`E_7` in degrees 12 to 15 and $`E_8` in degrees 16 to 22 (Mimura–Toda 1991).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+theorem mimura_toda_1991_e7_e8_low.n8_i17 :
+    Nonempty (Additive (E8Pi 17) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n8_i17
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i18  sha256:3fab95aa037a05f0
+/-- Atlas table cell `mimura_toda_1991_e7_e8_low.n8_i18`: $`E_7` in degrees 12 to 15 and $`E_8` in degrees 16 to 22 (Mimura–Toda 1991).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+theorem mimura_toda_1991_e7_e8_low.n8_i18 :
+    Nonempty (Additive (E8Pi 18) ≃+ ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n8_i18
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i19  sha256:7dbfb52bf0dc20f3
+/-- Atlas table cell `mimura_toda_1991_e7_e8_low.n8_i19`: $`E_7` in degrees 12 to 15 and $`E_8` in degrees 16 to 22 (Mimura–Toda 1991).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+theorem mimura_toda_1991_e7_e8_low.n8_i19 :
+    Nonempty (Additive (E8Pi 19) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n8_i19
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i20  sha256:8b4e12f33d1d5c51
+/-- Atlas table cell `mimura_toda_1991_e7_e8_low.n8_i20`: $`E_7` in degrees 12 to 15 and $`E_8` in degrees 16 to 22 (Mimura–Toda 1991).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+theorem mimura_toda_1991_e7_e8_low.n8_i20 :
+    Nonempty (Additive (E8Pi 20) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n8_i20
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i21  sha256:c12e5b1d1e778a94
+/-- Atlas table cell `mimura_toda_1991_e7_e8_low.n8_i21`: $`E_7` in degrees 12 to 15 and $`E_8` in degrees 16 to 22 (Mimura–Toda 1991).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+theorem mimura_toda_1991_e7_e8_low.n8_i21 :
+    Nonempty (Additive (E8Pi 21) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n8_i21
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i22  sha256:e64d921baaeb88c6
+/-- Atlas table cell `mimura_toda_1991_e7_e8_low.n8_i22`: $`E_7` in degrees 12 to 15 and $`E_8` in degrees 16 to 22 (Mimura–Toda 1991).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+theorem mimura_toda_1991_e7_e8_low.n8_i22 :
+    Nonempty (Additive (E8Pi 22) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n8_i22
+
 end AtlasOfSpheres.Exceptional
