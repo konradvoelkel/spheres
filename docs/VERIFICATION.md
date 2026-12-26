@@ -724,3 +724,8 @@ Each argument of our own named here was read by a second instance of Claude with
 - **The root invariant**. Read: Miller 1990 (`6487a685d4981171`), pp. 211–212. The paper of Jones was not read. The table of the essay is tested against the bound.
 - **The circle transfer** (`image-of-j`). Read on page images: Miller 1982 (`1b75b15b092d34d9`), pp. 438–441, 448. **Ours:** the stems $8k+3$.
 - **The odd edge** (`odd-primes`). Read: Miller 1981, Theorem 8.10, p. 306, on the page image; Harper–Miller 1982 (`2e7f0fe55374c12e`), pp. 319–321. The edge is tested in the eight tables.
+
+## Log, 2026-12-27 (Claude: the stable stems 105 and 106, short lists for 95, 98 and 101)
+
+- **Read by scripts:** the rows of the data set of Lin, Wang and Xu named in the entries, for the sphere and the cofibres of 2, η, ν and σ. **Read in the text layer:** Ravenel 2003, Tables A3.4 and A3.5, pp. 369–370, for stem 105.
+- **Ours, unrefereed:** the group in 105, the $\mathbb{Z}/4$ in 106, the lists, and five ranges (`research/stems-push.md` §§18 to 21). A second instance of Claude built each argument again with a program of its own. For 105 it replaced the last step by a shorter one. The reduction of stem 98 to three differentials holds in one direction only and is used in that direction.

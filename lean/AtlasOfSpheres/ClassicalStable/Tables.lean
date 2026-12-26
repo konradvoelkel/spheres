@@ -813,16 +813,6 @@ theorem adams_image_of_j_stems_91_124.k104 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k104
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k105  sha256:fe1462f793514c76
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k105`: Image of J in the stems 92 to 124 (Adams).
-Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: ? (contains (Z/2)^2). See [the atlas](https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/). -/
-theorem adams_image_of_j_stems_91_124.k105 :
-    ∃ f : ZMod 2 × ZMod 2 →+ StableStem 105, Function.Injective f := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k105
-
 -- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k106  sha256:6366e6d80b867fee
 /-- Atlas table cell `adams_image_of_j_stems_91_124.k106`: Image of J in the stems 92 to 124 (Adams).
 Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).
@@ -1002,16 +992,6 @@ theorem bhhm_coker_j_two_primary_stems_96_122.k104 :
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bhhm_coker_j_two_primary_stems_96_122.k104
-
--- ATLAS-STUB-BEGIN: bhhm_coker_j_two_primary_stems_96_122.k106  sha256:c5200781465f499e
-/-- Atlas table cell `bhhm_coker_j_two_primary_stems_96_122.k106`: 2-primary cokernel of J in the even stems 96 to 122 (Behrens–Hill–Hopkins–Mahowald).
-Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: ? (contains Z/2); completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-stable/t/bhhm_coker_j_two_primary_stems_96_122/). -/
-theorem bhhm_coker_j_two_primary_stems_96_122.k106 :
-    ∃ f : ZMod 2 →+ TensorProduct ℤ (StableStem 106) ℤ_[2], Function.Injective f := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: bhhm_coker_j_two_primary_stems_96_122.k106
 
 -- ATLAS-STUB-BEGIN: bhhm_coker_j_two_primary_stems_96_122.k114  sha256:fd167192bfcbc267
 /-- Atlas table cell `bhhm_coker_j_two_primary_stems_96_122.k114`: 2-primary cokernel of J in the even stems 96 to 122 (Behrens–Hill–Hopkins–Mahowald).
