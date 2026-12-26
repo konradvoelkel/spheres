@@ -6289,7 +6289,7 @@ references:
       reviving Iterated Suspensions I–III for $k\leq45$ and an announcement of Maruyama and Mimura for
       $45<k\leq55$).
     read: >-
-      Read: Sections 4.1 to 4.4, 5.1, 5.3, 6.4 and table 5.6 (rows $k=28$–$34$).
+      Read: Sections 2.1 and 2.2 (pp. 4–10), 4.1 to 4.4, 5.1, 5.3, 6.4 and table 5.6 (rows $k\leq34$).
   - id: Whitehead1942Orthogonal
     type: article
     authors: [George W. Whitehead]
@@ -7087,8 +7087,9 @@ references:
     pages: 217–250
     doi: 10.1215/kjm/1250524818
     read: >-
-      Read: p. 217, which has the table of results; Theorem 4.1 (p. 232), (4.2) and Lemma 4.2 (p. 233); the
-      proofs (§§4–6) were not read.
+      Read: p. 217, which has the table of results; Theorem 4.1 (p. 232), (4.2) and Lemma 4.2 (p. 233);
+      Lemma 2.3 with its proof (p. 220); (5.1), (5.2) and the text between them (p. 239); the other proofs of
+      §§4–6 were not read.
   - id: MimuraToda1970
     type: article
     authors: [Mamoru Mimura, Hirosi Toda]
@@ -35080,6 +35081,38 @@ tables:
     added: '2026-12-25'
     cells:
       - {target: {n: 4}, source: {i: 29}, value: {latex: '\mathbb{Z}/144\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/144 + Z/6 + (Z/2)^3'}}
+  - id: su4_degrees_30_to_36_integral
+    atlas: classical_su
+    title: '$\pi_i(\operatorname{SU}(4))$ for $30\leq i\leq36$, from the primary parts'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      The integral groups $\pi_i(\operatorname{SU}(4))$ for $30\leq i\leq36$. Away from $2$ they are $\pi_i(\operatorname{Sp}(2))\oplus\pi_i(S^5)$, by Harris's splitting: $\operatorname{SU}(4)/\operatorname{Sp}(2)$ is $S^5$. The 2-primary components are Oda's. No source at hand states these integral groups.
+    sketch: >-
+      (1) Harris's theorem holds in every degree and up to 2-primary groups, so it covers all odd primes at once. (2) The odd components of $\pi_i(\operatorname{Sp}(2))$ are those of `sp2_degrees_30_to_36_integral`: $\mathbb{Z}/4095$, $0$, $0$, $\mathbb{Z}/15$, $\mathbb{Z}/255$, $0$, $\mathbb{Z}/3$. (3) The odd components of $\pi_i(S^5)$ are $0$, $\mathbb{Z}/3$, $\mathbb{Z}/3$, $0$, $\mathbb{Z}/3$, $\mathbb{Z}/15\oplus\mathbb{Z}/3$, $\mathbb{Z}/255\oplus\mathbb{Z}/3$. (4) Add the two and Oda's component.
+    techniques: []
+    citations:
+      - {ref: Oda1978, locator: 'the table (p. 77); Theorems 4.1, 5.1 and 6.1 (pp. 82–88)', note: 'the 2-primary components (`oda_1978_su`)'}
+      - {ref: Harris1961, locator: '(1) (p. 407)', role: original, note: 'up to 2-primary groups, π_i(SU(2n)) ≅ π_i(Sp(n)) ⊕ π_i(SU(2n)/Sp(n))'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Oda's table, Harris's statement and the sphere groups were read; putting them together is ours and unrefereed. The same sum gives the atlas's integral groups in degrees $\leq29$.
+    added: '2026-12-26'
+    cells:
+      - {target: {n: 4}, source: {i: 30}, value: {latex: '\mathbb{Z}/65520\oplus(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/65520 + (Z/8)^2 + (Z/2)^4'}}
+      - {target: {n: 4}, source: {i: 31}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/24 + Z/4 + (Z/2)^7'}}
+      - {target: {n: 4}, source: {i: 32}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/24 + Z/8 + (Z/2)^6'}}
+      - {target: {n: 4}, source: {i: 33}, value: {latex: '\mathbb{Z}/120\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/120 + (Z/4)^2 + (Z/2)^5'}}
+      - {target: {n: 4}, source: {i: 34}, value: {latex: '\mathbb{Z}/2040\oplus\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/2040 + Z/24 + (Z/2)^5'}}
+      - {target: {n: 4}, source: {i: 35}, value: {latex: '\mathbb{Z}/120\oplus\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/120 + Z/12 + (Z/2)^3'}}
+      - {target: {n: 4}, source: {i: 36}, value: {latex: '\mathbb{Z}/2040\oplus\mathbb{Z}/12\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/2040 + Z/12 + Z/6 + (Z/2)^5'}}
   - id: oda_1978_sp
     atlas: classical_sp
     title: '2-primary components of $\pi_i(\operatorname{Sp}(2))$, $24\leq i\leq36$ (Oda 1978)'
@@ -35169,6 +35202,49 @@ tables:
     added: '2026-12-25'
     cells:
       - {target: {n: 2}, source: {i: 29}, value: {latex: '\mathbb{Z}/144\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/144 + (Z/2)^3'}}
+  - id: sp2_degrees_30_to_36_integral
+    atlas: classical_sp
+    title: '$\pi_i(\operatorname{Sp}(2))$ for $30\leq i\leq36$, from the primary parts'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      The integral groups $\pi_i(\operatorname{Sp}(2))$ for $30\leq i\leq36$. The 2-primary components are Oda's. The 3-primary components are $\mathbb{Z}/9$, $0$, $0$, $\mathbb{Z}/3$, $\mathbb{Z}/3$, $0$, $\mathbb{Z}/3$, by an argument of ours. At $p\geq5$ the group is $\pi_i(S^3)\oplus\pi_i(S^7)$. No source at hand states these integral groups.
+    sketch: >-
+      Names as in Toda (2003); from (2) on, 3-primary components, and signs are left out. (1) The characteristic class of $S^3\to\operatorname{Sp}(2)\to S^7$ has order $12$, so $\pi_i(\operatorname{Sp}(2))$ is $\pi_i(S^3)\oplus\pi_i(S^7)$ at every $p\geq5$ (Mimura–Toda).
+      (2) Let $\partial\colon\pi_i(S^7)\to\pi_{i-1}(S^3)$ be the boundary map. Then $\partial(E^2\xi)=\alpha_1(3)\circ E\xi=G(\xi)$, with $G$ from Toda's exact sequence $\pi_{i+2}(S^7)\xrightarrow{\Delta}\pi_i(S^5)\xrightarrow{G}\pi_{i+1}(S^3)\xrightarrow{H}\pi_{i+1}(S^7)$, where $\Delta(E^2\xi)=3\xi$. So the image of $\partial$ contains that of $G$.
+      (3) $i=32$: $\pi_{32}$ of $S^3$ and $S^7$ vanish. $i=35$: $\pi_{35}(S^7)=0$, so $G$ maps onto $\pi_{35}(S^3)$, and so does $\partial$. Both groups are $0$.
+      (4) $i=33,34$: $\Delta(\alpha_7(7))=3\alpha_7(5)=0$, so $G$ is one-to-one on $\pi_{32}(S^5)$ and $\partial\colon\pi_{34}(S^7)\to\pi_{33}(S^3)$ is an isomorphism of groups $\mathbb{Z}/3$. With $\pi_{32}(S^3)=\pi_{35}(S^7)=0$ this gives $\pi_{33}(\operatorname{Sp}(2))\cong\pi_{33}(S^7)=\mathbb{Z}/3$ and $\pi_{34}(\operatorname{Sp}(2))\cong\pi_{34}(S^3)=\mathbb{Z}/3$.
+      (5) (Ours.) By (2), localized at $3$, the composite of $E^2\colon S^5\to\Omega^2S^7$ with the looped connecting map $\Omega^2S^7\to\Omega S^3\langle3\rangle$ is, up to a unit, the first map of Toda's fibration $S^5\to\Omega S^3\langle3\rangle\to\Omega S^7$, so its fibre is $\Omega^2S^7$. The fibres of the two maps are Toda's $Q=Q_2^5$ and $\Omega^2$ of the 3-connected cover of $\operatorname{Sp}(2)$. The three fibres give an exact sequence $\pi_j(Q)\xrightarrow{\varphi}\pi_{j+2}(S^7)\to\pi_{j+2}(\operatorname{Sp}(2))\to\pi_{j-1}(Q)\xrightarrow{\varphi}\pi_{j+1}(S^7)$.
+      (6) By Toda's Proposition 2.1, $\pi_j(Q)$ is $\mathbb{Z}/3$ for $j=28,29,34$ and $0$ for $j=33$. For $j=28$ and $34$ it comes from $\alpha_1\beta_1$ and $\alpha_5$ in $\pi_{j+2}(S^{17})$. (Ours.) On such classes $\varphi$ is $\xi\mapsto\theta\circ\xi$, where $\theta\in\pi_{17}(S^7)=\mathbb{Z}/3\{\beta_1(7)\}$ is the image of the generator of $\pi_{15}(Q)$. As $\pi_{17}(\operatorname{Sp}(2))=0$, $\theta=\pm\beta_1(7)$.
+      (7) $i=36$: the group is $\pi_{36}(S^7)=\mathbb{Z}/3\{\alpha_1\beta_2(7)\}$ modulo $\beta_1(7)\alpha_5(17)$. Stably $\beta_1\alpha_5=0$: $\alpha_5=J(x)$ with $x\in\pi_{19}(\operatorname{SO})$, and $x\circ\beta_1\in\pi_{29}(\operatorname{SO})=0$. The group $\pi_{36}(S^7)$ maps one-to-one to the stable stem, so $\beta_1(7)\alpha_5(17)=0$ and the group is $\mathbb{Z}/3$.
+      (8) $i=31$: $\varphi$ is one-to-one on $\pi_{29}(Q)$, as $\pi_{32}(\operatorname{Sp}(2))=0$, and so onto $\pi_{31}(S^7)=\mathbb{Z}/3$. On $\pi_{28}(Q)$ its image is generated by $\beta_1(7)\alpha_1\beta_1(17)$, which is $\pm\alpha_1\beta_1^2(7)\neq0$, since $\pi_{30}(S^7)$ maps one-to-one to the stable stem. So the group is $0$.
+      (9) $i=30$: by (5) and (8) the group contains $\pi_{30}(S^7)=\mathbb{Z}/9\{\alpha_6'(7)\}\oplus\mathbb{Z}/3\{\alpha_1\beta_1^2(7)\}$ modulo the second summand, a $\mathbb{Z}/9$. Its order is $9$: $\partial$ maps $\pi_{30}(S^7)$, of order $27$, onto $\pi_{29}(S^3)$, of order $9$, because $G$ does, with kernel $\Delta(\pi_{30}(S^7))=3\pi_{28}(S^5)$ of order $3$; and by (8) $\partial$ maps $\pi_{31}(S^7)=\mathbb{Z}/3$ one-to-one into $\pi_{30}(S^3)$, of order $9$. So the group is $\mathbb{Z}/9$.
+    techniques: []
+    citations:
+      - {ref: Oda1978, locator: 'the table (p. 77); Theorems 4.1, 5.1 and 6.1 (pp. 82–88)', note: 'the 2-primary components (`oda_1978_sp`)'}
+      - {ref: MimuraToda1964, locator: 'Lemma 2.3 (p. 220) and the statement after (5.1) (p. 239)', note: 'the splitting at every p ≥ 5, in all degrees; (5.2) has the odd components in degrees ≤ 23'}
+      - {ref: Toda2003, locator: '(2.1.3) (p. 4); (2.1.9) (p. 5); Proposition 2.1 (p. 7); Proposition 2.2 and (2.2.6) (p. 8); Theorem 2.4 (p. 10); (5.1.1) (p. 42), Theorems 5.1 (p. 48) and 5.2 (p. 51); table 5.6 (p. 60)', note: 'the sequences of the double suspension and of S³, the groups of Q, and the 3-primary groups of the spheres'}
+      - {ref: Ravenel2003, locator: 'Theorem 1.1.13 and the paragraph after it (p. 5)', note: 'the image of J in stem 19 has order divisible by 3; the 3-primary component of that stem is Z/3'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        The steps at $3$ are ours and unrefereed; a second instance of Claude checked them one by one, with the cited pages. Degrees 32 to 35 need only (2). It found degrees 30 and 31 again without (5): let $\omega\in\pi_7(\operatorname{Sp}(2))$ lie over $3\iota_7$ and $i$ be the inclusion of $S^3$. Then $i_*\{\alpha_1(3),3\iota_6,E\xi\}=\pm\omega\circ E^2\xi$ up to a unit. For $\xi=\alpha_1\beta_1^2(5)$ this is $0$, because $\omega\circ\beta_1(7)\in\pi_{17}(\operatorname{Sp}(2))=0$, but the bracket is not, by its Hopf invariant (Theorem 2.4). So $\partial\neq0$ on $\pi_{31}(S^7)$, and $\omega\circ\alpha_6'(7)$ generates $\pi_{30}(\operatorname{Sp}(2))$.
+        Degree 36 has no second full proof; the unstable Adams $E_2$-term, computed by us from the $\Lambda$-algebra, agrees. With the known groups hidden, the two sequences and the products with $\beta_1(7)$ give the 3-primary order in every degree from 8 to 29 as the atlas has it (`tests/test_sp2_odd_parts.py`).
+    added: '2026-12-26'
+    cells:
+      - {target: {n: 2}, source: {i: 30}, value: {latex: '\mathbb{Z}/65520\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/65520 + Z/8 + (Z/2)^2'}}
+      - {target: {n: 2}, source: {i: 31}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 2}, source: {i: 32}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + (Z/2)^3'}}
+      - {target: {n: 2}, source: {i: 33}, value: {latex: '\mathbb{Z}/120\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/120 + Z/4 + (Z/2)^3'}}
+      - {target: {n: 2}, source: {i: 34}, value: {latex: '\mathbb{Z}/2040\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/2040 + Z/4 + Z/2'}}
+      - {target: {n: 2}, source: {i: 35}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 2}, source: {i: 36}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/12 + (Z/2)^5'}}
   - id: sp3_degree_29_odd_part
     atlas: classical_sp
     title: 'The odd part of $\pi_{29}(\operatorname{Sp}(3))$'
@@ -35196,6 +35272,36 @@ tables:
     added: '2026-12-26'
     cells:
       - {target: {n: 3}, source: {i: 29}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}}
+    localization: {kind: inversion, at: [2], note: 'the components at all odd primes together; the 2-primary component is not stated'}
+  - id: sp3_degrees_30_to_35_odd_part
+    atlas: classical_sp
+    title: 'The odd parts of $\pi_i(\operatorname{Sp}(3))$, $i=30,31,32,35$'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      **The odd components, not the integral groups:** $\pi_i(\operatorname{Sp}(3))\otimes\mathbb{Z}[1/2]$ is $\mathbb{Z}/135135$, $\mathbb{Z}/3$, $0$ and $0$ for $i=30,31,32,35$. No source at hand states them.
+    sketch: >-
+      All groups are tensored with $\mathbb{Z}[1/2]$. (1) $\pi_i(\operatorname{Sp}(2))$ is $\mathbb{Z}/4095$, $0$, $0$, $0$ for $i=30,31,32,35$ (`sp2_degrees_30_to_36_integral`). (2) $i=32,35$: $\pi_i(S^{11})=0$ too, so the group is $0$. (3) $i=30$, from above: $\pi_{30}(S^{11})=\mathbb{Z}/33$, so the order divides $4095\cdot33=135135$. (4) From below: $\pi_{31}(S^{15})=0$, so $\pi_{30}(\operatorname{Sp}(3))$ embeds in $\pi_{30}(\operatorname{Sp}(4))=\mathbb{Z}/2027025$ (`lundell_1992_sp`), with index dividing the order $15$ of $\pi_{30}(S^{15})$. So it is cyclic, of order $135135$. (5) $i=31$: by (3) and (4), $\pi_{30}(\operatorname{Sp}(2))\to\pi_{30}(\operatorname{Sp}(3))$ is one-to-one, so $\pi_{31}(\operatorname{Sp}(3))\cong\pi_{31}(S^{11})=\mathbb{Z}/3$.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)', note: 'the homotopy sequences of the bundles over spheres'}
+      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 13 (pp. 256–257)', note: 'π_30(Sp(4))'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        The argument is ours and unrefereed; the groups it uses were read earlier. In degrees 31 and 32 the groups of $\operatorname{Sp}(4)$ (`sp_4n_plus_15_integral`, also our argument) give the same values by another way, since $\pi_i(S^{15})=0$ away from $2$ for $31\leq i\leq33$. In degrees 33, 34 and 36 the exact sequences leave more than one group.
+    added: '2026-12-26'
+    cells:
+      - {target: {n: 3}, source: {i: 30}, value: {latex: '\mathbb{Z}/135135', plain: 'Z/135135'}}
+      - {target: {n: 3}, source: {i: 31}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 3}, source: {i: 32}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 3}, source: {i: 35}, value: {latex: '0', plain: '0'}}
     localization: {kind: inversion, at: [2], note: 'the components at all odd primes together; the 2-primary component is not stated'}
   - id: yang_2026_so_29
     atlas: classical_so
