@@ -235,6 +235,13 @@ All on page images of the journal versions.
 - **Not opened**: Röndigs, *Remarks on motivic Moore spectra*, which Appendix B cites for $\langle\mathsf{h},\eta,\mathsf{h}\rangle$; Toda for $\langle\eta,\nu,\eta\rangle=\nu^2$.
 - **Tests**: the orders over $\mathbb{C}$ against $\pi_{2n+4}$, $\pi_{2n+5}$ of $\operatorname{SU}(n)$ and $\pi_{4m+5}$, $\pi_{4m+6}$ of $\operatorname{Sp}(m)$; the rule at odd primes for $\operatorname{SL}_4$, $\operatorname{SL}_5$, $\operatorname{SL}_6$, $\operatorname{Sp}_4$; each value contracted against the next weight.
 
+## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n in weight n+1; SPEC §13.60)
+
+Four families, `msl_third_unstable_w0_*` (the cases $n\equiv1,3\pmod8$ stand in the statements of the families for $n\equiv5,7$). The values are ours; the proof is `research/motivic-groups-next-weight.md` §4, gone through step by step in another session of Claude, which found no error in the values and supplied missing steps; the first session has read these.
+
+- **Read for this**: Röndigs–Spitzweck–Østvær (2103.17116v1), Theorems 1.1, 2.32, 2.38 and 5.8 and Remark 5.10 with the text on $\eta_{\mathrm{top}}^2/\eta$ (pp. 39–40). Levine 1989 as in the next log. The comparison with $\operatorname{SU}(n)$ is `sl_unstable_betti_divisible` of the atlas, which rests on preprints.
+- **Tests**: over $\mathbb{C}$ the orders are those of $\pi_{2n+2}(\operatorname{SU}(n))$; for even $n$ the group structure is an input. One contraction gives the values of weight $n+2$. The congruences were checked for $4\leq n<400$. No test sees the layers $\KM_j/m$ with $j\geq1$ or their extensions beyond what the contraction shows.
+
 ## Log, 2026-12-26 (Claude: the third unstable sheaf of Sp_2m in weight 2m+2; SPEC §13.60)
 
 Two families, `msp_third_unstable_even_w0` and `msp_third_unstable_odd_w0`. The values are ours; the proof is `research/motivic-groups-next-weight.md` §3, gone through step by step in another session of Claude. It found no error in the values, supplied missing steps, and settled the outer extension for even $m$ ($(\mathbb{Z}/2)^2$ splits off, $\KM_1/2$ does not); the first session redid that argument.
