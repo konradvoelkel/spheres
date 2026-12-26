@@ -2543,6 +2543,31 @@ vocabularies:
         base (the field, or $\mathbb{Z}$ over $\operatorname{Spec}\mathbb{Z}$): rational motivic
         cohomology $H^{2i-j}(-,\mathbb{Q}(i))$. Used for rationalized values only.
 references:
+  - id: NakaokaToda1954
+    type: article
+    authors: [Minoru Nakaoka, Hirosi Toda]
+    title: On Jacobi identity for Whitehead products
+    year: 1954
+    venue: Journal of the Institute of Polytechnics, Osaka City University, Series A
+    volume: '5'
+    pages: 1–13
+    url: 'https://ocu-omu.repo.nii.ac.jp/record/2007942/files/DB-M-005-00-01.pdf'
+    contains: >-
+      Two proofs of the Jacobi identity for Whitehead products (Theorem (A), p. 1). For even $n$ the product $[\iota_n,[\iota_n,\iota_n]]$ has order dividing $3$ ((3.1), p. 9), and it is not zero unless $n/2$ is a power of $3$ (Corollary (3.10), p. 12).
+    read: >-
+      Read: pp. 9 and 12 in the journal scan; the proofs were not checked.
+  - id: Toda1958II
+    type: article
+    authors: [Hirosi Toda]
+    title: '$p$-primary components of homotopy groups. II. Mod $p$ Hopf invariant'
+    year: 1958
+    venue: Memoirs of the College of Science, University of Kyoto, Series A, Mathematics
+    volume: '31'
+    pages: 143–160
+    contains: >-
+      The mod $p$ Hopf invariant $H_p$ on $\pi_{2pt}(S^{2t+1})$. It is trivial unless $t$ is a power of $p$, and trivial for $t=p^{r+1}$ if it is not for $t=p^r$ (Theorem 2.11, p. 155 f.); so it is trivial for $t=p$ (Corollary 2.12), and $[\iota_6,[\iota_6,\iota_6]]\neq0$ (Corollary 2.13, p. 156).
+    read: >-
+      Read: p. 156 in the journal scan.
   - id: BachmannEngelmannMattis2025
     type: preprint
     authors:
@@ -6639,7 +6664,8 @@ references:
       For an odd prime $p$, Lemma 1 (p. 1103) builds $\alpha_k(3)\in\pi_{2k(p-1)+2}(S^3)$ of order $p$ by toric
       constructions; Theorem 2 (p. 1105) shows that the suspensions $\alpha_k(i)$ are nonzero for every
       $i\geq3$, and Theorem 3 that they are not decomposable. Theorem 1 and its Corollary (pp. 1104–1105) give
-      nonzero $p$-components of $\pi_{2m}(SU(j))$, $\pi_{4n+2}(Sp(j))$ and $\pi_{4n+2}(SO(j))$.
+      nonzero $p$-components of $\pi_{2m}(SU(j))$, $\pi_{4n+2}(Sp(j))$ and $\pi_{4n+2}(SO(j))$. The range
+      given for $SO(j)$ is too large (see the corrections page).
     read: >-
       Read in the PNAS scan, pp. 1102–1105.
   - id: Toda1968PJA
@@ -51359,6 +51385,159 @@ problems:
         known from there only. The proofs were not checked.
     added: '2026-12-26'
 errata:
+  - id: toda_1960_corollary_so
+    kind: error
+    title: 'Toda 1960, Corollary: the $p$-torsion of $\pi_{4n+2}(\operatorname{SO}(j))$ is claimed for too many $j$'
+    statement: >-
+      Let $p$ be odd and $n=\frac{k(p-1)}2+l$ with $k\geq1$ and $0\leq l<\frac{p-1}2$. The Corollary says that the $p$-primary part of $\pi_{4n+2}(\operatorname{SO}(j))$ is not zero for $4l+4\leq j\leq4n+2$. For $p=3$ and $n=1$ this gives elements of order $3$ in
+      $\pi_6(\operatorname{SO}(5))$ and $\pi_6(\operatorname{SO}(6))$. Both groups are zero, because $\operatorname{SO}(5)$ and $\operatorname{SO}(6)$ are covered by $\operatorname{Sp}(2)$ and $\operatorname{SU}(4)$. For $n=2$ it fails as well: $\pi_{10}(\operatorname{SO}(7))=\mathbb{Z}/8$. In general it fails for every odd $j$ from $2n+3$ to $4n+1$: at an odd prime $\operatorname{SO}(2i+1)$ has the homotopy groups of $\operatorname{Sp}(i)$, and $\pi_{4n+2}(\operatorname{Sp}(i))$ has no odd torsion for $i>n$.
+    correction:
+      ref: Toda1960
+      place: 'Corollary to Theorem 1, last sentence (p. 1105)'
+      printed: '$\pi_{4n+2}(SO(j''))$ is not zero for $4n+2\geq j''\geq4l+4$'
+      correct: 'false for odd $j''\geq2n+3$'
+    sources:
+      - {ref: Toda1960, locator: 'Corollary to Theorem 1 (pp. 1104–1105)', says: 'the $p$-primary component of $\pi_{4n+2}(SO(j''))$ is not zero for $4n+2\geq j''\geq4l+4$'}
+      - {ref: MimuraToda1964, locator: 'table on p. 217', says: '$\pi_6(\operatorname{Sp}(2))=0$ and $\pi_6(\operatorname{SU}(4))=0$'}
+    about:
+      - {atlas: classical_so, target: {n: 5}, source: {i: 6}}
+      - {atlas: classical_so, target: {n: 6}, source: {i: 6}}
+    resolution:
+      state: resolved
+      text: >-
+        The two groups settle that the sentence is wrong; the general range is our own argument. The statements on $\operatorname{SU}(j)$ and $\operatorname{Sp}(j)$ in the same place are not touched. The proof uses an isomorphism quoted from Kervaire, which we have not read.
+      by:
+        - {ref: MimuraToda1964, locator: 'table on p. 217'}
+      basis: atlas
+    atlas_choice: 'No value rests on the Corollary: $\pi_6(\operatorname{SO}(5))=\pi_6(\operatorname{SO}(6))=0$.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'pp. 1104 and 1105 read on page images'}
+    added: '2026-12-26'
+  - id: nakaoka_toda_1954_remark_n_6
+    kind: error
+    title: 'Nakaoka–Toda 1954, Remark i): the triple product $[\iota_6,[\iota_6,\iota_6]]$ is not zero'
+    statement: >-
+      The Remark says that $[\iota_n,[\iota_n,\iota_n]]=0$ may be proved for $n=2$ and $n=6$. For $n=2$ this is true. For $n=6$ Toda proved the opposite four years later: if the product vanishes for $n=2t$, it does not vanish for $n=6t$.
+    correction:
+      ref: NakaokaToda1954
+      place: 'Remark i) at the end (p. 12)'
+      printed: '$[\iota_n,[\iota_n,\iota_n]]=0$ for $n=2$ or $6$'
+      correct: 'for $n=2$ only'
+    sources:
+      - {ref: NakaokaToda1954, locator: 'Remark i) (p. 12)', says: 'it may be proved that the product is zero for $n=2$ or $6$'}
+      - {ref: Toda1958II, locator: 'Corollary 2.13 (p. 156)', says: 'in particular $[\iota_6,[\iota_6,\iota_6]]\neq0$'}
+    about:
+      - {atlas: classical_unstable, target: {n: 6}, source: {i: 16}}
+    resolution:
+      state: resolved
+      text: >-
+        Toda's paper of 1958 proves that the product is not zero. It does not mention the Remark.
+      by:
+        - {ref: Toda1958II, locator: 'Corollary 2.13 (p. 156)'}
+      basis: authors
+    atlas_choice: 'No group depends on it. The product lies in the 3-primary part of $\pi_{16}(S^6)$, which is $\mathbb{Z}/9$.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'both pages read on page images; whether the paper of 1958 mentions the Remark was checked on the pages read only'}
+    added: '2026-12-26'
+  - id: toda_1952_suspension_pi_11_s_5
+    kind: error
+    title: 'Toda 1952, *Some relations*, table on p. 78: the suspension $\pi_{11}(S^5)\to\pi_{12}(S^6)$ is an isomorphism'
+    statement: >-
+      The table lists pairs $(n,r)$ for which $E\colon\pi_n(S^r)\to\pi_{n+1}(S^{r+1})$ is not an isomorphism. Its last column is $(8k+3,4k+1)$ for $k=1,2,\dots$ For $k=1$ the suspension is an isomorphism: both groups are $\mathbb{Z}/2$, generated by $\nu_5^2$ and by $\nu_6^2=E(\nu_5^2)$. We did not check $k\geq2$.
+    correction:
+      ref: Toda1952Relations
+      place: '§5, table (p. 78), last column'
+      printed: '$(n,r)=(8k+3,4k+1)$, $k=1,2,\dots$'
+      correct: 'not for $k=1$'
+    sources:
+      - {ref: Toda1952Relations, locator: '§5, table (p. 78)', says: 'the suspension is not isomorphic for $n=8k+3$, $r=4k+1$'}
+      - {ref: Toda1962, locator: 'Proposition 5.11 (p. 46)', says: '$\pi_{n+6}(S^n)$ is generated by $\nu_n^2$, of order $2$, for $n\geq5$ (2-primary part)'}
+    about:
+      - {atlas: classical_unstable, target: {n: 5}, source: {i: 11}}
+      - {atlas: classical_unstable, target: {n: 6}, source: {i: 12}}
+    resolution:
+      state: resolved
+      text: >-
+        Toda's book of 1962 has the two groups with their generators.
+      by:
+        - {ref: Toda1962, locator: 'Proposition 5.11 (p. 46)'}
+      basis: authors
+    atlas_choice: 'The atlas follows the book: $\pi_{11}(S^5)=\pi_{12}(S^6)=\mathbb{Z}/2$.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'p. 78 read on the page image; Proposition 5.11 was read for the table of generators'}
+    added: '2026-12-26'
+  - id: toda_1962_four_indices
+    kind: misprint
+    title: 'Toda 1962: four wrong indices or primes, in Propositions 5.1 and 12.20 and Lemmas 5.14 and 12.10'
+    statement: >-
+      Each of the four is settled by the degrees. The map $\Delta$ goes from $\pi_5(S^5)$ to $\pi_3(S^2)$, where $\eta_2$ lies and $\eta_3$ does not. The element $2E\sigma_8$ lies in $\pi_{16}(S^9)$, and so does $E^2\sigma'$, but $E^2\sigma''$ lies in $\pi_{15}(S^8)$. As $\varepsilon_n\in\pi_{n+8}(S^n)$ and $\rho_n\in\pi_{n+15}(S^n)$, the next factor has the index $n+8$ or $n+15$.
+    correction:
+      ref: Toda1962
+      place: 'Proposition 5.1 (p. 39); Lemma 5.14 (p. 49); Lemma 12.10 (p. 143); Proposition 12.20 i) (p. 161)'
+      printed: '$\Delta(\iota_5)=\pm2\eta_3$; $2E\sigma_8=E^2\sigma''''$; $\varepsilon_n\circ\varepsilon_{n+3}$; $\rho_n\circ\eta_{n+16}$'
+      correct: '$\pm2\eta_2$; $E^2\sigma''$; $\varepsilon_n\circ\varepsilon_{n+8}$; $\rho_n\circ\eta_{n+15}$'
+    sources:
+      - {ref: Toda1962, locator: 'Proposition 5.1 (p. 39)', says: '$\Delta(\iota_5)=\pm2\eta_3$'}
+      - {ref: Toda1962, locator: 'Lemma 5.14 (p. 49)', says: '$2E\sigma_8=E^2\sigma''''$'}
+      - {ref: Toda1962, locator: 'Lemma 12.10 (p. 143)', says: 'writes $\varepsilon_n\circ\varepsilon_{n+3}$'}
+      - {ref: Toda1962, locator: 'Proposition 12.20 i) (p. 161)', says: 'writes $\rho_n\circ\eta_{n+16}$'}
+    about:
+      - {atlas: classical_unstable, target: {n: 2}, source: {i: 3}}
+      - {atlas: classical_unstable, target: {n: 9}, source: {i: 16}}
+    resolution:
+      state: resolved
+      text: >-
+        No other reading makes the degrees fit.
+      by:
+        - {ref: Toda1962, locator: 'Proposition 5.1 (p. 39)'}
+      basis: source
+    atlas_choice: 'The tables of generators have the right forms. No group is affected.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the four pages read on page images of a scan of the reprint; the primes in Lemma 5.14 at 514 dpi'}
+    added: '2026-12-26'
+  - id: mimura_toda_1963_beta_1_squared
+    kind: misprint
+    title: 'Mimura–Toda 1963, (16.16): the 3-primary part of stem 20 is generated by $\beta_1\circ\beta_1$, not $\beta_1\circ\beta_2$'
+    statement: >-
+      Line (16.16) says that $\beta_1\circ\beta_2$ generates the 3-primary part $\mathbb{Z}/3$ of the stable stem 20. The stems of $\beta_1$ and $\beta_2$ are $10$ and $26$, so this product lies in stem 36. In stem 20 it is $\beta_1\circ\beta_1$.
+    correction:
+      ref: MimuraToda1963
+      place: '(16.16) (p. 56)'
+      printed: '$\{\beta_1\circ\beta_2\}$'
+      correct: '$\{\beta_1\circ\beta_1\}$'
+    sources:
+      - {ref: MimuraToda1963, locator: '(16.16) (p. 56)', says: 'the 3-primary component of $G_{20}$ is $\{\beta_1\circ\beta_2\}=Z_3$'}
+      - {ref: Ravenel2003, locator: 'Table A3.4 (p. 369)', says: '$\beta_1^2$ in stem 20 and $\beta_2$ in stem 26'}
+    about:
+      - {atlas: classical_stable, source: {k: 20}}
+    resolution:
+      state: resolved
+      text: >-
+        The degrees settle it, and later tables have $\beta_1^2$.
+      by:
+        - {ref: Ravenel2003, locator: 'Table A3.4 (p. 369)'}
+      basis: other
+    atlas_choice: 'The atlas has $\beta_1^2$ in stem 20. The group is not affected.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'p. 56 read on the page image'}
+    added: '2026-12-26'
+  - id: mimura_toda_1991_cor_6_3_bg2
+    kind: misprint
+    title: 'Mimura–Toda, Topology of Lie groups, Corollary 6.3: the third generator of $H^*(BG_2;\mathbb{Z}/2)$ is $y_7$, not $y_{10}$'
+    statement: >-
+      The Corollary prints $H^*(BG_2;\mathbb{Z}/2)=\mathbb{Z}/2[y_4,y_6,y_{10}]$, and the same sentence defines a class $y_7$ and none of degree 10. The generators come from the classes of degree $3$, $5$ and $6$ of $G_2$, each one degree higher.
+    correction:
+      ref: MimuraToda1991
+      place: 'Ch. VII, Corollary 6.3 (p. 420)'
+      printed: '$\mathbb{Z}_2[y_4,y_6,y_{10}]$'
+      correct: '$\mathbb{Z}_2[y_4,y_6,y_7]$'
+    sources:
+      - {ref: MimuraToda1991, locator: 'Ch. VII, Corollary 6.3 (p. 420)', says: 'prints $y_{10}$ in the ring and defines $y_7$ in the same sentence'}
+    resolution:
+      state: resolved
+      text: >-
+        The sentence itself settles it.
+      by:
+        - {ref: MimuraToda1991, locator: 'Ch. VII, Corollary 6.3 (p. 420)'}
+      basis: source
+    atlas_choice: 'The atlas has no table of these rings.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'p. 420 read on the page image'}
+    added: '2026-12-26'
   - id: adams_1966_bracket_j3_2j3_12
     kind: misprint
     title: 'Adams, J(X) IV, p. 55: the bracket $\langle j_3,2j_3,12\rangle$ is $8j_7$, not $0$'
