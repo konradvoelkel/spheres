@@ -540,6 +540,13 @@ The theorems have hypotheses (printed theorems, rows of tables, steps of ours) t
 | `ThreePrimary.lean` | *Conditional:* the 3-primary parts of the stems 109 and 110 are `(ℤ/3)³` and `(ℤ/3)²`, if the hypotheses `PageInputs`, `ConvergesTo` and `Lifts109` or `Lift110` hold (`threePrimary_stableStem_109`, `threePrimary_stableStem_110`) |
 | `ThreePrimaryModel.lean` | These hypotheses do not contradict each other (`exists_model`), and without `Lift110` they allow `ℤ/9` (`exists_model_zmod_nine`). The model is not the Adams–Novikov spectral sequence |
 | `CofibreImage.lean` | When the image of a class in the cofibre of 2 excludes a hidden 2-extension: if it is not hit there (`not_two_dvd`); that it is not zero in `Ext` is not enough (`exists_two_dvd_of_algebraicImage`), the mistake of the first check of the stem 86 |
+| `ImagesAndLayers.lean` | A lower bound for the order of an image from rows of a table and their reading (`Reading`: a row, and separately that its target is not hit), and groups with two layers: `|G| = p^(n+2k)`, `p²G = 0`, `|pG| = p^k` give `(ℤ/p)^n × (ℤ/p²)^k` |
+| `Rows.lean` | A table of an Adams spectral sequence as a list of rows: filtration, and whether the class is permanent, hit by a `d_r` or supports one (`HasRows`); the orders on all pages and of the limit |
+| `TwoPrimary110.lean` | *Conditional:* the 2-primary part of the stem 110 is `(ℤ/2)⁸ × (ℤ/4)²`, if the 68 rows of Lin, Wang and Xu, two multiplications by 2, ten rows for `S/2` and a detection in tmf hold (`twoPrimary_stableStem_110`) |
+| `Stem110.lean` | *Conditional:* the statement of the atlas entry on the whole stem 110 from the hypotheses at 2 and at 3, finiteness, and that no prime `p ≥ 5` occurs (`stableStem_110`) |
+| `ModelPieces.lean` | Small spectral sequences to build models from: one group, one isomorphism `d_r`, sums |
+| `RowsModel.lean` | Every table of rows has a model (`exists_hasRows`): Lean never notices a wrong row |
+| `TwoPrimary110Model.lean` | The hypotheses of `TwoPrimary110.lean` do not contradict each other (`exists_model_twoPrimary_110`), and without the detection in tmf they allow an element of order 8 (`exists_model_order_eight`) |
 
 ### Prepared for mathlib and TauCeti
 

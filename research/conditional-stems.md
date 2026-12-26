@@ -1,8 +1,8 @@
 # Conditional Lean proofs for stable stems
 
-> 2026-12-26. An exploration with a working example. **Built:** the 3-primary parts of the stems 109 and 110 follow, checked by Lean's kernel, from a list of named hypotheses
-> (`lean/AtlasOfSpheres/Theory/Conditional/`), with a proof that the hypotheses do not contradict each other. No `sorry`, no axiom of ours. **Not built, a proposal:** §6 (how to show it), §7 (what next). Nothing of it is in
-> the atlas, and no stem is proved here. The arguments for the stems are ours and unrefereed; they are in `research/stems-push.md`, on the branch `claude/spectra-engine-9a1a77` when this was written.
+> 2026-12-26. An exploration with a working example. **Built:** the 3-primary parts of the stems 109 and 110, the 2-primary part of 110 and with them the whole stem 110 follow, checked by Lean's kernel, from
+> lists of named hypotheses (`lean/AtlasOfSpheres/Theory/Conditional/`), with proofs that the hypotheses at 2 and at 3 do not contradict each other. No `sorry`, no axiom of ours. **Not built, a proposal:** §6 (how to show it), §7 (what next; in detail in `conditional-stems-plan.md`). Nothing of the Lean part is in
+> the atlas, and no stem is proved here. The stems 85, 93, 109 and 110 are in the atlas as conclusions of ours since then (on that branch), by their arguments. The arguments for the stems are ours and unrefereed; they are in `research/stems-push.md`, on the branch `claude/spectra-engine-9a1a77` when this was written.
 
 ## 1. The answer in short
 
@@ -13,7 +13,8 @@
   trivial reasons (our model). As a statement in Lean, "there is a spectral sequence with all this" thus says the same as the conclusion. What carries the mathematics is the claim, outside Lean, that *the* Adams–Novikov spectral sequence has the properties.
 - **Stem 86.** Not caught by the kernel alone. Caught if the row of the table is written down as what it literally says: then the step to "not divisible by 2" cannot be proved, and Lean has a counterexample. Had the row been written down
   as we misread it, the proof would have been one line and accepted (§5).
-- **Recommendation.** Worth it as a form of bookkeeping for a stem we want to publish; not worth a campaign. Next, if at all: the 2-primary part of 110, whose last step is a real argument (§7). Not 93 yet.
+- **110 at 2** (§10): seven inputs, the rows entered literally. Writing them down found one place where the table says less than our argument used, the class (110,15). The value does not change.
+- **Recommendation.** Worth it as a form of bookkeeping for a stem we want to publish; not worth a campaign for single stems. If it goes on, then with general theorems: `conditional-stems-plan.md`.
 
 ## 2. The shape of a conditional theorem
 
@@ -156,7 +157,7 @@ Judged from this example, the Lean part is small once the inputs are written as 
 
 | Stem | Deduction | Hypotheses | Worth it? |
 |---|---|---|---|
-| 110 at 2 | $(\mathbb Z/2)^8\oplus(\mathbb Z/4)^2$: twelve classes, two multiplications by 2, and one element of $\pi_{110}(\mathrm{tmf})$ | the rows (literal!), exactness for $S/2$, the ring map to tmf, $\bar\kappa\{w\}^2\ne0$ there | **yes**: the last step is an argument, not a count, and the rows are of the kind that misled us |
+| 110 at 2 | $(\mathbb Z/2)^8\oplus(\mathbb Z/4)^2$: twelve classes, two multiplications by 2, and one element of $\pi_{110}(\mathrm{tmf})$ | the rows (literal!), exactness for $S/2$, the ring map to tmf, $\bar\kappa\{w\}^2\ne0$ there | **done**, §10 |
 | 109 at 2 | $(\mathbb Z/2)^4\oplus\mathbb Z/4$: count and one extension | one $d_5$ that is itself derived from the cofibre of τ | only with that derivation, else the main step is a hypothesis |
 | 86 | short | two differentials of $S/2$ that only a program has | no, until the file of Lin–Wang–Xu for $S/2$ is read |
 | 85 | long | a Toda bracket in the cofibre of τ, the geometric boundary theorem, and a mechanism without a known case | no; a referee is needed, not a kernel |
@@ -172,7 +173,7 @@ Judged from this example, the Lean part is small once the inputs are written as 
 | 4 | $2\langle\theta_4,2,\theta_5\rangle=\langle2,\theta_4,2\rangle\theta_5$ | the shuffle in the proof of IWX Prop. 7.16 | read |
 | 5 | $\tau\eta\theta_4\in\langle2,\theta_4,2\rangle$ | IWX Cor. 6.2 | read |
 | 6 | $\theta_4\theta_5=2w$ | IWX Lemma 5.83, which needs $\theta_5\in\langle2,\theta_4,\theta_4,2\rangle$ | read |
-| 7 | $2\theta_5=0$ for *the same* $\theta_5$ | Burklund–Xu, arXiv 2302.11869, citing Wang–Xu 2017, Cor. 1.10 | **the last one not read by anybody here** |
+| 7 | $2\theta_5=0$ for *the same* $\theta_5$ | Burklund–Xu, arXiv 2302.11869, citing Wang–Xu 2017, Cor. 1.10 | read since, on the branch of the push (`stems-push.md` §2) |
 | 8 | an element of the bracket is detected by $h_1g_3$ | IWX Lemma 5.65, the indeterminacy in the cofibre of τ, and our motivic table | the repair of the indeterminacy is ours |
 
 From 4 to 7 the kernel would check $2y=\tau\eta\theta_4\theta_5=\tau\eta\cdot2w=0$: two lines. From 1 to 3 and 8 it would check a filtered group with one $\mathbb Z/16$: nothing new, a variant of `FilteredGroups.lean`. Two remarks:
@@ -180,7 +181,7 @@ From 4 to 7 the kernel would check $2y=\tau\eta\theta_4\theta_5=\tau\eta\cdot2w=
 - **It would make one thing visible**: in 4, 6, 7 and 8 Lean needs one variable $\theta_5$. The question whether all sources mean the same element, today a remark under "residual", becomes a hypothesis with a name.
 - **The brackets can be avoided.** Lean has no Toda brackets for `StableStem` (we found none, and no product on it either; both would have to be defined). The hypothesis can be "some $y$ detected by $h_1g_3$ has $2y=\eta\theta_4\theta_5$". Then the bracket argument is outside Lean, and it is the hard part.
 
-So a conditional proof of 93 now would check the easy half. First someone should read Wang–Xu 2017; that settles more than Lean can.
+So a conditional proof of 93 now would check the easy half.
 
 ## 8. Rules, if this is continued
 
@@ -195,3 +196,52 @@ So a conditional proof of 93 now would check the easy half. First someone should
 - `ConvergesTo` against TauCeti's `SpectralSequence.Convergence`.
 - A review of the inputs in §3.1 by a person; the products of the table were not recomputed for this note.
 - The positive use of X on a known stem.
+- §10: the reading of the two double rows and of the jump row (17) in homotopy is a hypothesis; the page of Bruner–Rognes was not opened again for this note.
+
+## 10. The stem 110 at 2, and the whole stem
+
+`twoPrimary_stableStem_110` in `TwoPrimary110.lean`. LWX is Lin–Wang–Xu, arXiv 2412.10876v2 and the tables of Zenodo 14875701; a script read the rows from the files, and a test compares the list in Lean with the file if it is there.
+
+| | Input (name in Lean) | Kind | Source | Read here |
+|---|---|---|---|---|
+| 1 | the 68 lines of the stem 110, twelve of them permanent (`HasRows`, `rows110`) | table | LWX, `S0_AdamsE2_ss.csv`; the number of classes in each filtration is also that of our own table (test) | yes |
+| 2 | convergence (`ConvergesTo`) | standard | – | – |
+| 3 | two multiplications by 2: filtration $10\to11$ and $18\to22$ (`Doubles`) | table | LWX, `cofseq_S0__C2__S0.csv` | yes |
+| 4 | exactness of $\pi_{110}(S)\xrightarrow2\pi_{110}(S)\xrightarrow i\pi_{110}(S/2)$ (`CofibreRows.exact`) | standard | – | – |
+| 5 | ten rows for $i$ (`imageRows110`, `Reading.row`) | table | the same file | yes |
+| 6 | the targets of these rows are not hit in $S/2$ (`Reading.not_hit`) | table, and a line of ours | LWX, `C2_AdamsE2_ss.csv`: level 9000 at all ten; the only open differential that could come in ends in filtration 20 or higher, the targets are in 18 or lower | yes |
+| 7 | an element of filtration at least 22 is not zero in $\pi_{110}(\mathrm{tmf})$, a group killed by 4 (`TmfDetection`) | print; the filtration is ours | Bruner–Rognes, Prop. 11.83 and Table 9.4: the image of $\bar\kappa\{w\}^2$ is twice a generator of $\mathbb Z/4$; $4+9+9=22$ | no (read for the atlas entry; a worker of the push has a second way by LWX's tmf tables) |
+
+*The deduction.* The order is $2^{12}$ (1, 2). $2\pi=\ker i$ (4) and $|\operatorname{im}i|\ge2^{10}$ (5, 6), so $|2\pi|\le4$; the two doubles are different and not zero (3), so $|2\pi|=4$. Left are $(\mathbb Z/2)^8\oplus(\mathbb Z/4)^2$ and
+$(\mathbb Z/2)^9\oplus\mathbb Z/8$. In the second, the element of filtration 22 is four times another and dies in tmf, against 7.
+
+*What writing it down found.* The atlas's note on this entry says that the ten other classes lift to $S/2$. For the class (110,15) the file does not say so: its row has the source `[NULL]`, and the class of $S/2$ in (111,15) has an open $d_5$.
+The proof uses the ten rows for $i$ instead, which are complete. The sentence can be repaired by hand: twice an element $x$ on (110,15) has filtration above 15, and the only double there that is not zero is $2z$, with $z$ on (110,18). So $2x=0$ or $2(x-z)=0$, and $x-z$ also lies on (110,15). The value is not affected; the
+note of the entry should be reworded.
+
+*Checks.* `exists_model_twoPrimary_110`: the inputs do not contradict each other. `exists_model_order_eight`: without 7 they allow $(\mathbb Z/2)^9\oplus\mathbb Z/8$ in a model with all other inputs. `exists_hasRows`: *every* list of rows has a model, so no
+wrong row can be noticed by a contradiction. Sixteen wrong inputs, run once on copies of the file:
+
+| Change | The proof |
+|---|---|
+| extra permanent row at 12 | breaks |
+| one permanent row less (8) | breaks |
+| (28, hit by d4) read as permanent | breaks |
+| (16, supports d3) read as permanent | breaks |
+| without the row (7, hit by d2) | holds |
+| without the row (34, supports d4) | holds |
+| image row of 15 missing | breaks |
+| image row of 17 missing | breaks |
+| image row of 17 with jump 0 | holds |
+| double from 10 missing | breaks |
+| double from 18 not in 22 | breaks |
+| double from 18, z of any filtration | holds |
+| targets may be hit in S/2 | breaks |
+| no exactness | breaks |
+| tmf: detected element of filtration 18 | breaks |
+| tmf: target not killed by 4 | breaks |
+
+A row that is not permanent does not matter for the count, as the lines "without the row" show; that is as it should be, since only the permanent ones carry the group.
+
+*The whole stem* (`stableStem_110` in `Stem110.lean`): the conclusion is word for word the statement of the entry `classical_stable_pi_110`. Its hypotheses are the seven above, those of §3 for 110, that the group is finite (Serre), and that no element has
+prime order $p\ge5$ (Ravenel, Theorems 1.1.13 and 1.1.14; the second reaches to the dimension $3pq-6$, which is 114 for $p=5$).
