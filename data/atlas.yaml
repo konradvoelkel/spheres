@@ -29333,7 +29333,7 @@ tables:
       - {target: {n: 2}, source: {i: 50}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
   - id: unstable_last_page_groups_stems_36_45
     atlas: classical_unstable
-    title: Twenty-five 2-primary groups in the stems 36 to 45, from the last page
+    title: 2-primary groups from Baer's last page, stems 36 to 45
     base: {id: two_primary}
     level: sections
     group_kind: abelian

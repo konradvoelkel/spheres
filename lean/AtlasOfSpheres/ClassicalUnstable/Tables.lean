@@ -24182,8 +24182,8 @@ theorem toda_2003_3_primary_s17_s18_stem_77.n18_i95 :
   sorry
 -- ATLAS-STUB-END: toda_2003_3_primary_s17_s18_stem_77.n18_i95
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n15_i59  sha256:f75506d45fede43b
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n15_i59`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n15_i59  sha256:52f16bb2a3c7b912
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n15_i59`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n15_i59 :
@@ -24192,8 +24192,8 @@ theorem unstable_last_page_groups_stems_36_45.n15_i59 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n15_i59
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n16_i60  sha256:f2c94d68a4738574
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n16_i60`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n16_i60  sha256:c4f260d27455c6ff
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n16_i60`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n16_i60 :
@@ -24202,8 +24202,8 @@ theorem unstable_last_page_groups_stems_36_45.n16_i60 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n16_i60
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n17_i61  sha256:ee16d56cb48dea60
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n17_i61`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n17_i61  sha256:1d4b1072a704783c
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n17_i61`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n17_i61 :
@@ -24212,8 +24212,8 @@ theorem unstable_last_page_groups_stems_36_45.n17_i61 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n17_i61
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n22_i58  sha256:6567fdd293e39037
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n22_i58`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n22_i58  sha256:145abda6eaf4f231
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n22_i58`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: Z/2 + Z/32; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n22_i58 :
@@ -24222,8 +24222,8 @@ theorem unstable_last_page_groups_stems_36_45.n22_i58 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n22_i58
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n22_i59  sha256:92bf14013b855520
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n22_i59`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n22_i59  sha256:1d0f0f45e02d128b
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n22_i59`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n22_i59 :
@@ -24232,8 +24232,8 @@ theorem unstable_last_page_groups_stems_36_45.n22_i59 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n22_i59
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n23_i60  sha256:dc3ed0741eb17d15
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n23_i60`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n23_i60  sha256:2dc78f9a941cc568
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n23_i60`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: Z/2 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n23_i60 :
@@ -24242,8 +24242,8 @@ theorem unstable_last_page_groups_stems_36_45.n23_i60 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n23_i60
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n26_i62  sha256:fcb320171773ae74
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n26_i62`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n26_i62  sha256:ba54669ad52ce0b2
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n26_i62`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: Z/2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n26_i62 :
@@ -24252,8 +24252,8 @@ theorem unstable_last_page_groups_stems_36_45.n26_i62 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n26_i62
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n27_i63  sha256:064c138e6bc24648
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n27_i63`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n27_i63  sha256:684f2000f67ad7e5
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n27_i63`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n27_i63 :
@@ -24262,8 +24262,8 @@ theorem unstable_last_page_groups_stems_36_45.n27_i63 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n27_i63
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n29_i67  sha256:644fc5f4d93bbc13
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n29_i67`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n29_i67  sha256:7e58b3b5277f44f1
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n29_i67`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: Z/2 + Z/4 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n29_i67 :
@@ -24272,8 +24272,8 @@ theorem unstable_last_page_groups_stems_36_45.n29_i67 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n29_i67
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n2_i42  sha256:076fc29e50095b68
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n2_i42`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n2_i42  sha256:7edd8ade3bac4e6c
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n2_i42`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n2_i42 :
@@ -24282,8 +24282,8 @@ theorem unstable_last_page_groups_stems_36_45.n2_i42 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n2_i42
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n30_i66  sha256:0d1ace5b2a3c0a57
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n30_i66`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n30_i66  sha256:86b8f7fe508b8878
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n30_i66`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: Z/2 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n30_i66 :
@@ -24292,8 +24292,8 @@ theorem unstable_last_page_groups_stems_36_45.n30_i66 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n30_i66
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n31_i74  sha256:6855da14726089f0
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n31_i74`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n31_i74  sha256:0142ea3913b30abf
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n31_i74`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n31_i74 :
@@ -24302,8 +24302,8 @@ theorem unstable_last_page_groups_stems_36_45.n31_i74 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n31_i74
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n31_i75  sha256:9407a89634ee86c2
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n31_i75`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n31_i75  sha256:c93b42262cc734a7
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n31_i75`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n31_i75 :
@@ -24312,8 +24312,8 @@ theorem unstable_last_page_groups_stems_36_45.n31_i75 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n31_i75
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n32_i75  sha256:7061d63104d1c15c
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n32_i75`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n32_i75  sha256:a885a329652af00e
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n32_i75`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n32_i75 :
@@ -24322,8 +24322,8 @@ theorem unstable_last_page_groups_stems_36_45.n32_i75 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n32_i75
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n32_i76  sha256:e39b2b45fd84d6b2
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n32_i76`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n32_i76  sha256:24c858f593620b51
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n32_i76`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n32_i76 :
@@ -24332,8 +24332,8 @@ theorem unstable_last_page_groups_stems_36_45.n32_i76 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n32_i76
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n33_i76  sha256:c994512b41c744f4
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n33_i76`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n33_i76  sha256:db3b0d53f682fcbe
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n33_i76`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n33_i76 :
@@ -24342,8 +24342,8 @@ theorem unstable_last_page_groups_stems_36_45.n33_i76 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n33_i76
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n33_i77  sha256:ae22ae472bf2babd
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n33_i77`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n33_i77  sha256:e78139adf5895562
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n33_i77`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n33_i77 :
@@ -24352,8 +24352,8 @@ theorem unstable_last_page_groups_stems_36_45.n33_i77 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n33_i77
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n34_i77  sha256:81d93b9af818e876
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n34_i77`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n34_i77  sha256:fd9e634f7629ee0f
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n34_i77`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n34_i77 :
@@ -24362,8 +24362,8 @@ theorem unstable_last_page_groups_stems_36_45.n34_i77 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n34_i77
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n35_i79  sha256:d3504ec883f9312a
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n35_i79`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n35_i79  sha256:91e658b2c2a9ffcb
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n35_i79`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: (Z/2)^2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n35_i79 :
@@ -24372,8 +24372,8 @@ theorem unstable_last_page_groups_stems_36_45.n35_i79 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n35_i79
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n38_i82  sha256:1d5e483bf1f83f58
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n38_i82`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n38_i82  sha256:97d950d0d11d5274
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n38_i82`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: Z/8 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n38_i82 :
@@ -24382,8 +24382,8 @@ theorem unstable_last_page_groups_stems_36_45.n38_i82 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n38_i82
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n3_i42  sha256:eeaee5bf44bd66a4
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n3_i42`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n3_i42  sha256:04f81499cf161a72
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n3_i42`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n3_i42 :
@@ -24392,8 +24392,8 @@ theorem unstable_last_page_groups_stems_36_45.n3_i42 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n3_i42
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n7_i44  sha256:09a910223d675efd
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n7_i44`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n7_i44  sha256:cc408ae7fb967031
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n7_i44`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n7_i44 :
@@ -24402,8 +24402,8 @@ theorem unstable_last_page_groups_stems_36_45.n7_i44 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n7_i44
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n7_i52  sha256:a3dfc05c2de0cc42
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n7_i52`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n7_i52  sha256:e93b4a1f73f2d105
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n7_i52`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n7_i52 :
@@ -24412,8 +24412,8 @@ theorem unstable_last_page_groups_stems_36_45.n7_i52 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n7_i52
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n9_i45  sha256:f932db3e07d0ad89
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n9_i45`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n9_i45  sha256:4a5679c15f6b0fc3
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n9_i45`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n9_i45 :
@@ -24422,8 +24422,8 @@ theorem unstable_last_page_groups_stems_36_45.n9_i45 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n9_i45
 
--- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n9_i53  sha256:eaa87189a3852493
-/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n9_i53`: Twenty-five 2-primary groups in the stems 36 to 45, from the last page.
+-- ATLAS-STUB-BEGIN: unstable_last_page_groups_stems_36_45.n9_i53  sha256:d078dc033ad97e67
+/-- Atlas table cell `unstable_last_page_groups_stems_36_45.n9_i53`: 2-primary groups from Baer's last page, stems 36 to 45.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: (Z/2)^3 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_last_page_groups_stems_36_45/). -/
 theorem unstable_last_page_groups_stems_36_45.n9_i53 :
