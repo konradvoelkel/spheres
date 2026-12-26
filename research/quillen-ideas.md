@@ -1,6 +1,6 @@
 # Ideas for the atlas from the works of Daniel Quillen
 
-> 2026-12-26. The eighth of the ten mathematicians Konrad asked for, after Snaith, Mahowald, Adams, Sullivan, Toda, F. Cohen and Haynes Miller. **Nothing here is built yet.** The list of works, with what was obtained and read, is [`quillen-bibliography.md`](quillen-bibliography.md).
+> 2026-12-26. The eighth of the ten mathematicians Konrad asked for, after Snaith, Mahowald, Adams, Sullivan, Toda, F. Cohen and Haynes Miller. **All nine ideas are built** (2026-12-27): 1 and 8 in `the-chromatic-picture` and the history, 2 in `image-of-j`, 3 and 9 in the new essay `permutations`, 4 in `from-unstable-to-stable`, 5 and 7 in `bott-periodicity`, 6 in the history. This note keeps the places and what stays open. The list of works, with what was obtained and read, is [`quillen-bibliography.md`](quillen-bibliography.md).
 
 The atlas already uses the Adams conjecture (1971), formal groups and complex cobordism, the theorem on symmetric groups, and the K-theory of $\mathbb{Z}$. This note looks for what lies beside them. Its main source are Quillen's working notebooks, which the [Clay Mathematics Institute](https://www.claymath.org/online-resources/quillen-notebooks/) offers as scans, with an index by Glenys Luke.
 
@@ -22,7 +22,7 @@ No new value for a homotopy group of a sphere. The gain is one discovery for the
 | 8 | **The formal group law by hand**: the first coefficients in terms of $\mathbb{CP}^1,\mathbb{CP}^2,\mathbb{CP}^3$ | an example in `the-chromatic-picture` | notebook, read; computed again by a helper | none | very small |
 | 9 | **Finite sets make the sphere spectrum**: a model with pairs of finite sets | a paragraph with a drawing, together with 3 | notebook, read | none | small |
 
-**Our recommendation: 1, 2, 3 and 4.** Ideas 5 to 9 are sound but lead a little away from spheres.
+The columns "First step" and "Size" are from before the work.
 
 ## 2. The ideas in detail
 
@@ -65,7 +65,7 @@ The proof for finite fields is a formula: $\pi^s_{4s-1}\to K_{4s-1}(\mathbb{F}_p
 
 The greatest common divisor of the numbers $p^{2s}-1$, over the primes $p$ that do not divide $m_{2s}$, is $m_{2s}$; `why-24` has this in another form. Each order $p^{2s}-1$ comes from Quillen's theorem $K_{2i-1}(\mathbb{F}_q)=\mathbb{Z}/(q^i-1)$, $K_{2i}(\mathbb{F}_q)=0$ (read: Nice 1970, Actes II, p. 51, Theorem 1).
 
-**What became of the open points.** Quillen did not know whether the 2-part is a summand for odd $s$, and suspected that the image of $J$ in the stems $8k$ and $8k+1$, $k>0$, dies. By Rognes and Weibel (2000, Theorem 0.6, p. 4; the text layer read, not the page) the 2-part of $K_{8k+3}(\mathbb{Z})$ is $\mathbb{Z}/2w$ with $w$ the 2-part of $m_{4k+2}$, that is $\mathbb{Z}/16$. The image of $J$ is a $\mathbb{Z}/8$ in it, so it is never a summand. This is the note `k3_of_the_integers` ($\mathbb{Z}/24\subset\mathbb{Z}/48$) for all $k$. The suspicion should follow in the same way from $K_{8k}(\mathbb{Z})$ having no 2-torsion; this needs the place for $\mathbb{Z}$, not yet read.
+**What became of the open points.** All is known. For odd $s$ the 2-part is not a summand (Lee and Szczarba for stem 3, Browder in general), and Waldhausen showed in 1982 that the image of $J$ in the stems $8k$ and $8k+1$, $k>0$, dies, as Quillen suspected (read: Mitchell 1994, Theorem 3.1, p. 182; Weibel, *The K-book*, VI, Remark 2.1.3, p. 7). By Mitchell the map factors through the image of $J$ with the $\mu$ family, so nothing else survives.
 
 History for the same section: in Vancouver in 1974 Quillen reports that $K_3(\mathbb{Z})$ is finite and that Karoubi found at least 48 elements (read: Proceedings I, p. 175). In March 1970 a page headed "$K_*(\mathbb{Z})$?" says that there are no conjectures about these groups (read: nb 1970-6, p. 65).
 
@@ -77,7 +77,7 @@ The theorem that Barratt, Priddy and Quillen found around 1970: the plus constru
 - $\pi^s_2=H_2(A_\infty)=\mathbb{Z}/2$: the double cover $\tilde A_n$ of the alternating group is $\eta^2$.
 - $\pi^s_3=H_3(\tilde A_\infty)=\mathbb{Z}/24$.
 
-**Ours:** the three lines follow from Hurewicz's theorem on the successive covers of the plus construction, as for $K_1,K_2,K_3$ of a ring; Quillen's letter uses the same step, $K_3(\mathbb{Z})=H_3(\operatorname{St}(\mathbb{Z}))$ (p. 53). A finite group shows the 24 at work: $\tilde A_5=\operatorname{SL}_2(\mathbb{F}_5)$ acts freely on $S^3$, so $H_3(\tilde A_5)=\mathbb{Z}/120$, and the quotient is Poincaré's homology sphere. Whether $\mathbb{Z}/120\to\mathbb{Z}/24$ is onto is a question for a printed source, not for memory.
+The printed source is Epa and Ganter, *Platonic and alternating 2-groups* (arXiv 1605.09192), Theorem 5.2, Lemma 5.3 (after Hausmann 1978) and Lemma 5.9 (read): the maps from $\Sigma_n$, $A_n$, $\tilde A_n$ are isomorphisms for $n\geq2$; $n=4,5$ and $n\geq8$; $n=4,8$ and $n\geq11$. The binary tetrahedral group $\tilde A_4$ gives $\nu$. **Ours:** its subgroups of order $h$ give $\frac{24}h\nu$, and Poincaré's homology sphere $S^3/\tilde A_5$ gives $5\nu$.
 
 Not found by the helper: a statement which $\Sigma_n$ sees which stem. nb 1971-11 has a proof that $H_i(\Sigma_n)$ becomes constant, without a range on the pages read.
 
@@ -130,5 +130,6 @@ Read: nb 1972-8, p. 46 (28 September 1972). Objects: pairs $(S^+,S^-)$ of finite
 
 - **Not obtained**, and wanted most: *Rational homotopy theory* (1969), *On the cohomology and K-theory of the general linear groups over a finite field* (1972), *Higher algebraic K-theory. I* (1973), *The mod-$p$ lower central series and the Adams spectral sequence* (1966, with five others), the printed letter to Milnor (1976).
 - Of the notebooks we fetched 25, all from 1968 to 1983, and read only selected pages; handwriting can be misread. Worth fetching next, from Luke's index: the days on $B\Sigma^+$ (5 May 1971), on open problems about the Adams conjecture (24 January 1970) and on the stability of $\Sigma_n$ (February 1975).
-- No misprint in print was found that belongs on the corrections page.
+- No misprint of Quillen's was found that belongs on the corrections page; three in the author's file of Weibel's *K-book* are there now (`weibel_kbook_k_groups_of_z`).
+- The letter to Milnor as printed was not compared with the copy in the notebook; Hausmann's paper of 1978 and Witten's papers were not read.
 - Proofs were not checked, except where it says so.

@@ -187,6 +187,15 @@ export const ESSAYS = [
     notes: [],
   },
   {
+    slug: "permutations",
+    title: "Permutations and the first stems",
+    line: "A transposition is η, two commuting permutations are η², and a group with 24 elements gives ν.",
+    description:
+      "How the theorem of Barratt, Priddy and Quillen gives the stable stems 1, 2 and 3 as homology of the symmetric " +
+      "group, the alternating group and its double cover.",
+    notes: [],
+  },
+  {
     slug: "the-root-invariant",
     title: "The root invariant",
     line: "Projective spaces turn 2 into η, η into ν, ν into σ and σ into σ².",
@@ -325,6 +334,7 @@ export const ESSAY_GROUPS = [
     "Why the groups look as they do",
     [
       "why-24",
+      "permutations",
       "why-quadratic-forms",
       "eta-is-not-nilpotent",
       "what-tau-is",
@@ -378,7 +388,7 @@ export const ESSAY_PATHS = [
 export const HISTORY_CHAPTERS = [
   ["A zero that lasted fourteen years", ["hopf-fibrations"]],
   ["The path space", ["why-24", "from-unstable-to-stable", "braids"]],
-  ["The groups that act", ["image-of-j", "two-halves-of-zeta", "bott-periodicity", "exotic-spheres"]],
+  ["The groups that act", ["image-of-j", "permutations", "two-halves-of-zeta", "bott-periodicity", "exotic-spheres"]],
   ["Tables", ["toda-brackets", "exceptional-groups"]],
   ["One prime at a time", ["odd-primes", "eta-is-not-nilpotent", "exponents"]],
   ["Colours", ["the-chromatic-picture", "the-root-invariant"]],
