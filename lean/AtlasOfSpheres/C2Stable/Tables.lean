@@ -3151,8 +3151,8 @@ theorem c2_stems_adams_8_11.s24_w14 :
   sorry
 -- ATLAS-STUB-END: c2_stems_adams_8_11.s24_w14
 
--- ATLAS-STUB-BEGIN: c2_stems_adams.s14_w15  sha256:20f0297d3cc9e2b8
-/-- Atlas table cell `c2_stems_adams.s14_w15`: $`C_2`-equivariant stable stems 14–22 from the Adams spectral sequence.
+-- ATLAS-STUB-BEGIN: c2_stems_adams.s14_w15  sha256:618932e83aba6742
+/-- Atlas table cell `c2_stems_adams.s14_w15`: $`C_2`-stable stems 14–22 from the Adams spectral sequence.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams/). -/
 theorem c2_stems_adams.s14_w15 :
@@ -3161,8 +3161,8 @@ theorem c2_stems_adams.s14_w15 :
   sorry
 -- ATLAS-STUB-END: c2_stems_adams.s14_w15
 
--- ATLAS-STUB-BEGIN: c2_stems_adams.s15_w15  sha256:bb3848e887e3ff31
-/-- Atlas table cell `c2_stems_adams.s15_w15`: $`C_2`-equivariant stable stems 14–22 from the Adams spectral sequence.
+-- ATLAS-STUB-BEGIN: c2_stems_adams.s15_w15  sha256:dd85d862c703fe47
+/-- Atlas table cell `c2_stems_adams.s15_w15`: $`C_2`-stable stems 14–22 from the Adams spectral sequence.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: `Z_2 + (Z/2)^3`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams/). -/
 theorem c2_stems_adams.s15_w15 :
@@ -3171,8 +3171,8 @@ theorem c2_stems_adams.s15_w15 :
   sorry
 -- ATLAS-STUB-END: c2_stems_adams.s15_w15
 
--- ATLAS-STUB-BEGIN: c2_stems_adams.s15_w16  sha256:b21d8e3b98eb235d
-/-- Atlas table cell `c2_stems_adams.s15_w16`: $`C_2`-equivariant stable stems 14–22 from the Adams spectral sequence.
+-- ATLAS-STUB-BEGIN: c2_stems_adams.s15_w16  sha256:13c67f7a8e0a1e11
+/-- Atlas table cell `c2_stems_adams.s15_w16`: $`C_2`-stable stems 14–22 from the Adams spectral sequence.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/16 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams/). -/
 theorem c2_stems_adams.s15_w16 :
@@ -3181,8 +3181,8 @@ theorem c2_stems_adams.s15_w16 :
   sorry
 -- ATLAS-STUB-END: c2_stems_adams.s15_w16
 
--- ATLAS-STUB-BEGIN: c2_stems_adams.s16_w15  sha256:706a1823b35848ad
-/-- Atlas table cell `c2_stems_adams.s16_w15`: $`C_2`-equivariant stable stems 14–22 from the Adams spectral sequence.
+-- ATLAS-STUB-BEGIN: c2_stems_adams.s16_w15  sha256:449ac2defb4a6f40
+/-- Atlas table cell `c2_stems_adams.s16_w15`: $`C_2`-stable stems 14–22 from the Adams spectral sequence.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams/). -/
 theorem c2_stems_adams.s16_w15 :
@@ -3191,8 +3191,8 @@ theorem c2_stems_adams.s16_w15 :
   sorry
 -- ATLAS-STUB-END: c2_stems_adams.s16_w15
 
--- ATLAS-STUB-BEGIN: c2_stems_adams.s16_w16  sha256:a86c2ad717adf8f5
-/-- Atlas table cell `c2_stems_adams.s16_w16`: $`C_2`-equivariant stable stems 14–22 from the Adams spectral sequence.
+-- ATLAS-STUB-BEGIN: c2_stems_adams.s16_w16  sha256:79e9ca9fbfc8322e
+/-- Atlas table cell `c2_stems_adams.s16_w16`: $`C_2`-stable stems 14–22 from the Adams spectral sequence.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: `Z_2 + (Z/2)^5`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams/). -/
 theorem c2_stems_adams.s16_w16 :
@@ -3201,8 +3201,8 @@ theorem c2_stems_adams.s16_w16 :
   sorry
 -- ATLAS-STUB-END: c2_stems_adams.s16_w16
 
--- ATLAS-STUB-BEGIN: c2_stems_adams.s17_w15  sha256:7b57088c86217f8f
-/-- Atlas table cell `c2_stems_adams.s17_w15`: $`C_2`-equivariant stable stems 14–22 from the Adams spectral sequence.
+-- ATLAS-STUB-BEGIN: c2_stems_adams.s17_w15  sha256:403a9ed2d848232c
+/-- Atlas table cell `c2_stems_adams.s17_w15`: $`C_2`-stable stems 14–22 from the Adams spectral sequence.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/8 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams/). -/
 theorem c2_stems_adams.s17_w15 :
@@ -3211,8 +3211,8 @@ theorem c2_stems_adams.s17_w15 :
   sorry
 -- ATLAS-STUB-END: c2_stems_adams.s17_w15
 
--- ATLAS-STUB-BEGIN: c2_stems_adams.s17_w16  sha256:bee03eb33f119782
-/-- Atlas table cell `c2_stems_adams.s17_w16`: $`C_2`-equivariant stable stems 14–22 from the Adams spectral sequence.
+-- ATLAS-STUB-BEGIN: c2_stems_adams.s17_w16  sha256:b3b356a2b286e373
+/-- Atlas table cell `c2_stems_adams.s17_w16`: $`C_2`-stable stems 14–22 from the Adams spectral sequence.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^9; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams/). -/
 theorem c2_stems_adams.s17_w16 :
@@ -3221,8 +3221,8 @@ theorem c2_stems_adams.s17_w16 :
   sorry
 -- ATLAS-STUB-END: c2_stems_adams.s17_w16
 
--- ATLAS-STUB-BEGIN: c2_stems_adams.s18_w16  sha256:c8edf1d647d434e5
-/-- Atlas table cell `c2_stems_adams.s18_w16`: $`C_2`-equivariant stable stems 14–22 from the Adams spectral sequence.
+-- ATLAS-STUB-BEGIN: c2_stems_adams.s18_w16  sha256:7fd5e19f431a946b
+/-- Atlas table cell `c2_stems_adams.s18_w16`: $`C_2`-stable stems 14–22 from the Adams spectral sequence.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/8)^2 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams/). -/
 theorem c2_stems_adams.s18_w16 :
@@ -3231,8 +3231,8 @@ theorem c2_stems_adams.s18_w16 :
   sorry
 -- ATLAS-STUB-END: c2_stems_adams.s18_w16
 
--- ATLAS-STUB-BEGIN: c2_stems_adams.s19_w15  sha256:f7baa6fd0223f926
-/-- Atlas table cell `c2_stems_adams.s19_w15`: $`C_2`-equivariant stable stems 14–22 from the Adams spectral sequence.
+-- ATLAS-STUB-BEGIN: c2_stems_adams.s19_w15  sha256:90b2d4a53c3ac2be
+/-- Atlas table cell `c2_stems_adams.s19_w15`: $`C_2`-stable stems 14–22 from the Adams spectral sequence.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: Z/8 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams/). -/
 theorem c2_stems_adams.s19_w15 :
@@ -3241,8 +3241,8 @@ theorem c2_stems_adams.s19_w15 :
   sorry
 -- ATLAS-STUB-END: c2_stems_adams.s19_w15
 
--- ATLAS-STUB-BEGIN: c2_stems_adams.s20_w15  sha256:cca7a0d5e26dc9ad
-/-- Atlas table cell `c2_stems_adams.s20_w15`: $`C_2`-equivariant stable stems 14–22 from the Adams spectral sequence.
+-- ATLAS-STUB-BEGIN: c2_stems_adams.s20_w15  sha256:cac9a742b5ea060a
+/-- Atlas table cell `c2_stems_adams.s20_w15`: $`C_2`-stable stems 14–22 from the Adams spectral sequence.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams/). -/
 theorem c2_stems_adams.s20_w15 :
@@ -3251,8 +3251,8 @@ theorem c2_stems_adams.s20_w15 :
   sorry
 -- ATLAS-STUB-END: c2_stems_adams.s20_w15
 
--- ATLAS-STUB-BEGIN: c2_stems_adams.s20_w16  sha256:3c44a78ffbc7d8ff
-/-- Atlas table cell `c2_stems_adams.s20_w16`: $`C_2`-equivariant stable stems 14–22 from the Adams spectral sequence.
+-- ATLAS-STUB-BEGIN: c2_stems_adams.s20_w16  sha256:7a406dab45b81001
+/-- Atlas table cell `c2_stems_adams.s20_w16`: $`C_2`-stable stems 14–22 from the Adams spectral sequence.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/8)^2 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams/). -/
 theorem c2_stems_adams.s20_w16 :
@@ -3261,8 +3261,8 @@ theorem c2_stems_adams.s20_w16 :
   sorry
 -- ATLAS-STUB-END: c2_stems_adams.s20_w16
 
--- ATLAS-STUB-BEGIN: c2_stems_adams.s21_w13  sha256:5bfe5d185129e46f
-/-- Atlas table cell `c2_stems_adams.s21_w13`: $`C_2`-equivariant stable stems 14–22 from the Adams spectral sequence.
+-- ATLAS-STUB-BEGIN: c2_stems_adams.s21_w13  sha256:b2acb9c84d1fb83c
+/-- Atlas table cell `c2_stems_adams.s21_w13`: $`C_2`-stable stems 14–22 from the Adams spectral sequence.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams/). -/
 theorem c2_stems_adams.s21_w13 :
@@ -3271,8 +3271,8 @@ theorem c2_stems_adams.s21_w13 :
   sorry
 -- ATLAS-STUB-END: c2_stems_adams.s21_w13
 
--- ATLAS-STUB-BEGIN: c2_stems_adams.s21_w15  sha256:f916bb39f13fc9d3
-/-- Atlas table cell `c2_stems_adams.s21_w15`: $`C_2`-equivariant stable stems 14–22 from the Adams spectral sequence.
+-- ATLAS-STUB-BEGIN: c2_stems_adams.s21_w15  sha256:b3256ee173a2c9d4
+/-- Atlas table cell `c2_stems_adams.s21_w15`: $`C_2`-stable stems 14–22 from the Adams spectral sequence.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams/). -/
 theorem c2_stems_adams.s21_w15 :
@@ -3281,8 +3281,8 @@ theorem c2_stems_adams.s21_w15 :
   sorry
 -- ATLAS-STUB-END: c2_stems_adams.s21_w15
 
--- ATLAS-STUB-BEGIN: c2_stems_adams.s22_w14  sha256:637f9e9f6dad426b
-/-- Atlas table cell `c2_stems_adams.s22_w14`: $`C_2`-equivariant stable stems 14–22 from the Adams spectral sequence.
+-- ATLAS-STUB-BEGIN: c2_stems_adams.s22_w14  sha256:90bd433415328843
+/-- Atlas table cell `c2_stems_adams.s22_w14`: $`C_2`-stable stems 14–22 from the Adams spectral sequence.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams/). -/
 theorem c2_stems_adams.s22_w14 :
@@ -3291,8 +3291,8 @@ theorem c2_stems_adams.s22_w14 :
   sorry
 -- ATLAS-STUB-END: c2_stems_adams.s22_w14
 
--- ATLAS-STUB-BEGIN: c2_stems_adams.s22_w16  sha256:6c3a88e71b639c40
-/-- Atlas table cell `c2_stems_adams.s22_w16`: $`C_2`-equivariant stable stems 14–22 from the Adams spectral sequence.
+-- ATLAS-STUB-BEGIN: c2_stems_adams.s22_w16  sha256:69449514a5b1c3ae
+/-- Atlas table cell `c2_stems_adams.s22_w16`: $`C_2`-stable stems 14–22 from the Adams spectral sequence.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
 Value: (Z/2)^6; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_adams/). -/
 theorem c2_stems_adams.s22_w16 :

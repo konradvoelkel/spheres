@@ -28959,7 +28959,7 @@ tables:
     localization: {kind: completion, at: 2}
   - id: c2_stems_adams
     atlas: c2_stable
-    title: $C_2$-equivariant stable stems 14–22 from the Adams spectral sequence
+    title: '$C_2$-stable stems 14–22 from the Adams spectral sequence'
     base: {id: C2}
     level: sections
     group_kind: abelian
