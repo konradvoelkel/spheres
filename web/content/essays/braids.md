@@ -36,7 +36,7 @@ $$
 x_1=A_{13}A_{23},\qquad x_2=A_{12}A_{13} .
 $$
 
-The commutator $[x_1,x_2]$ is the Hopf map $\eta$, and if one joins the ends of this braid, one gets the Borromean rings. Cohen and Wu state this and leave it as an exercise [@CohenWu2011, p. 10; also @BerrickCohenWongWu2006, Remark 7.2.3, p. 314]. We did the exercise. Write $\sigma_1$, $\sigma_2$ for the two elementary crossings, with $A_{12}=\sigma_1^2$, $A_{23}=\sigma_2^2$ and $A_{13}=\sigma_2\sigma_1^2\sigma_2^{-1}$. Then
+The commutator $[x_1,x_2]$ is the Hopf map $\eta$, and if one joins the ends of this braid, one gets the Borromean rings. Cohen and Wu state this and leave it as an exercise [@CohenWu2011, p. 10; @BerrickCohenWongWu2006, Remark 7.2.3, p. 314]. We did the exercise. Write $\sigma_1$, $\sigma_2$ for the two elementary crossings, with $A_{12}=\sigma_1^2$, $A_{23}=\sigma_2^2$ and $A_{13}=\sigma_2\sigma_1^2\sigma_2^{-1}$. Then
 
 $$
 x_2x_1x_2^{-1}x_1^{-1}=(\sigma_2^{-1}\sigma_1)^3 .
