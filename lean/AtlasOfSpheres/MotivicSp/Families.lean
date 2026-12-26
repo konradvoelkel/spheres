@@ -151,4 +151,44 @@ theorem msp_second_unstable_zero (k : Type*) [Field k] [CharZero k] (m b : ℤ) 
   sorry
 -- ATLAS-STUB-END: msp_second_unstable_zero
 
+-- ATLAS-STUB-BEGIN: msp_6_third_unstable_high  sha256:366f8db319be22ca
+/-- Atlas family `msp_6_third_unstable_high`: $`\pi_8(\operatorname{Sp}_6)` in high weight.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: W/384. See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/f/msp_6_third_unstable_high/). -/
+theorem msp_6_third_unstable_high (k : Type*) [Field k] [CharZero k] (b : ℤ) (h : b ≥ 11) (h1 : 0 ≤ 8 + b) :
+    AbSheaf.Iso (UnstablePi k (MotSp k 6) (Int.toNat (8 + b)) b.toNat) (AbSheaf.modN (WittSheafSm k) 384) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msp_6_third_unstable_high
+
+-- ATLAS-STUB-BEGIN: msp_third_unstable_even_high  sha256:ed12bce7ee9f2911
+/-- Atlas family `msp_third_unstable_even_high`: $`\pi_{2m+2}(\operatorname{Sp}_{2m})`, $`m` even, in high weight.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: W. See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/f/msp_third_unstable_even_high/). -/
+theorem msp_third_unstable_even_high (k : Type*) [Field k] [CharZero k] (m b : ℤ) (h : m ≥ 2 ∧ m < 498 ∧ m % 2 = 0 ∧ b ≥ (2 * m) + 7) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ ((2 * m) + 2) + b) (h3 : 0 ≤ b) :
+    AbSheaf.Iso (UnstablePi k (MotSp k (Int.toNat (2 * m))) (Int.toNat (((2 * m) + 2) + b)) b.toNat) (WittSheafSm k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msp_third_unstable_even_high
+
+-- ATLAS-STUB-BEGIN: msp_third_unstable_even_nu2  sha256:c5022420ceab0d82
+/-- Atlas family `msp_third_unstable_even_nu2`: $`\pi_{4m+8,2m+6}(\operatorname{Sp}_{2m})`, $`m` even.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: Z/2 + W. See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/f/msp_third_unstable_even_nu2/). -/
+theorem msp_third_unstable_even_nu2 (k : Type*) [Field k] [CharZero k] (m : ℤ) (h : m ≥ 2 ∧ m < 498 ∧ m % 2 = 0) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (4 * m) + 8) (h3 : 0 ≤ (2 * m) + 6) :
+    AbSheaf.Iso (UnstablePi k (MotSp k (Int.toNat (2 * m))) (Int.toNat ((4 * m) + 8)) (Int.toNat ((2 * m) + 6))) (AbSheaf.sum (AbSheaf.const k (ZMod 2)) (WittSheafSm k)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msp_third_unstable_even_nu2
+
+-- ATLAS-STUB-BEGIN: msp_third_unstable_even_w3  sha256:398e569145552955
+/-- Atlas family `msp_third_unstable_even_w3`: $`\pi_{4m+7,2m+5}(\operatorname{Sp}_{2m})`, $`m` even.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_1/2 + W`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/f/msp_third_unstable_even_w3/). -/
+theorem msp_third_unstable_even_w3 (k : Type*) [Field k] [CharZero k] (m : ℤ) (h : m ≥ 2 ∧ m < 498 ∧ m % 2 = 0) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (4 * m) + 7) (h3 : 0 ≤ (2 * m) + 5) :
+    AbSheaf.Iso (UnstablePi k (MotSp k (Int.toNat (2 * m))) (Int.toNat ((4 * m) + 7)) (Int.toNat ((2 * m) + 5))) (AbSheaf.sum (AbSheaf.modN (KMSm k 1) 2) (WittSheafSm k)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msp_third_unstable_even_w3
+
 end AtlasOfSpheres.MotivicSp
