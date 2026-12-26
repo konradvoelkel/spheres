@@ -2301,104 +2301,194 @@ theorem r_stems_adams_8_11.s23_w12 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_8_11.s23_w12
 
--- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_20_high_weights.s10_w7  sha256:8365a762ff90c585
-/-- Atlas table cell `c_motivic_stems_10_to_20_high_weights.s10_w7`: Ten stems over $`\mathbb{C}` between 10 and 20, in high weights.
+-- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_22_high_weights.s10_w7  sha256:381a025be2638531
+/-- Atlas table cell `c_motivic_stems_10_to_22_high_weights.s10_w7`: Stems 10 to 22 over $`\mathbb{C}`, in high weights.
 Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
-Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_20_high_weights/). -/
-theorem c_motivic_stems_10_to_20_high_weights.s10_w7 (S_ℂ : SphereCompletion ℂ 2) :
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_22_high_weights/). -/
+theorem c_motivic_stems_10_to_22_high_weights.s10_w7 (S_ℂ : SphereCompletion ℂ 2) :
     Nonempty ((CompletedStablePi ℂ S_ℂ 10 7).sections ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
--- ATLAS-STUB-END: c_motivic_stems_10_to_20_high_weights.s10_w7
+-- ATLAS-STUB-END: c_motivic_stems_10_to_22_high_weights.s10_w7
 
--- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_20_high_weights.s11_w7  sha256:0aa7ed564d8cc676
-/-- Atlas table cell `c_motivic_stems_10_to_20_high_weights.s11_w7`: Ten stems over $`\mathbb{C}` between 10 and 20, in high weights.
+-- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_22_high_weights.s11_w7  sha256:39323f657c168f33
+/-- Atlas table cell `c_motivic_stems_10_to_22_high_weights.s11_w7`: Stems 10 to 22 over $`\mathbb{C}`, in high weights.
 Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
-Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_20_high_weights/). -/
-theorem c_motivic_stems_10_to_20_high_weights.s11_w7 (S_ℂ : SphereCompletion ℂ 2) :
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_22_high_weights/). -/
+theorem c_motivic_stems_10_to_22_high_weights.s11_w7 (S_ℂ : SphereCompletion ℂ 2) :
     Nonempty ((CompletedStablePi ℂ S_ℂ 11 7).sections ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
--- ATLAS-STUB-END: c_motivic_stems_10_to_20_high_weights.s11_w7
+-- ATLAS-STUB-END: c_motivic_stems_10_to_22_high_weights.s11_w7
 
--- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_20_high_weights.s12_w8  sha256:3bc4ef62059f8407
-/-- Atlas table cell `c_motivic_stems_10_to_20_high_weights.s12_w8`: Ten stems over $`\mathbb{C}` between 10 and 20, in high weights.
+-- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_22_high_weights.s12_w8  sha256:ea4b7308348b745e
+/-- Atlas table cell `c_motivic_stems_10_to_22_high_weights.s12_w8`: Stems 10 to 22 over $`\mathbb{C}`, in high weights.
 Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
-Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_20_high_weights/). -/
-theorem c_motivic_stems_10_to_20_high_weights.s12_w8 (S_ℂ : SphereCompletion ℂ 2) :
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_22_high_weights/). -/
+theorem c_motivic_stems_10_to_22_high_weights.s12_w8 (S_ℂ : SphereCompletion ℂ 2) :
     Nonempty ((CompletedStablePi ℂ S_ℂ 12 8).sections ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
--- ATLAS-STUB-END: c_motivic_stems_10_to_20_high_weights.s12_w8
+-- ATLAS-STUB-END: c_motivic_stems_10_to_22_high_weights.s12_w8
 
--- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_20_high_weights.s15_w9  sha256:66157419ea98dc2c
-/-- Atlas table cell `c_motivic_stems_10_to_20_high_weights.s15_w9`: Ten stems over $`\mathbb{C}` between 10 and 20, in high weights.
+-- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_22_high_weights.s13_w8  sha256:7e811b910d356b76
+/-- Atlas table cell `c_motivic_stems_10_to_22_high_weights.s13_w8`: Stems 10 to 22 over $`\mathbb{C}`, in high weights.
 Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
-Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_20_high_weights/). -/
-theorem c_motivic_stems_10_to_20_high_weights.s15_w9 (S_ℂ : SphereCompletion ℂ 2) :
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_22_high_weights/). -/
+theorem c_motivic_stems_10_to_22_high_weights.s13_w8 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 13 8).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_10_to_22_high_weights.s13_w8
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_22_high_weights.s14_w9  sha256:46b0ecfc6e5a1092
+/-- Atlas table cell `c_motivic_stems_10_to_22_high_weights.s14_w9`: Stems 10 to 22 over $`\mathbb{C}`, in high weights.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_22_high_weights/). -/
+theorem c_motivic_stems_10_to_22_high_weights.s14_w9 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 14 9).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_10_to_22_high_weights.s14_w9
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_22_high_weights.s15_w10  sha256:f9f2105dc97c9cf1
+/-- Atlas table cell `c_motivic_stems_10_to_22_high_weights.s15_w10`: Stems 10 to 22 over $`\mathbb{C}`, in high weights.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_22_high_weights/). -/
+theorem c_motivic_stems_10_to_22_high_weights.s15_w10 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 15 10).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_10_to_22_high_weights.s15_w10
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_22_high_weights.s15_w9  sha256:c1cf902af5fe3cd3
+/-- Atlas table cell `c_motivic_stems_10_to_22_high_weights.s15_w9`: Stems 10 to 22 over $`\mathbb{C}`, in high weights.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_22_high_weights/). -/
+theorem c_motivic_stems_10_to_22_high_weights.s15_w9 (S_ℂ : SphereCompletion ℂ 2) :
     Nonempty ((CompletedStablePi ℂ S_ℂ 15 9).sections ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
--- ATLAS-STUB-END: c_motivic_stems_10_to_20_high_weights.s15_w9
+-- ATLAS-STUB-END: c_motivic_stems_10_to_22_high_weights.s15_w9
 
--- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_20_high_weights.s17_w10  sha256:38cef2284342b294
-/-- Atlas table cell `c_motivic_stems_10_to_20_high_weights.s17_w10`: Ten stems over $`\mathbb{C}` between 10 and 20, in high weights.
+-- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_22_high_weights.s16_w10  sha256:27f45b6459b10be3
+/-- Atlas table cell `c_motivic_stems_10_to_22_high_weights.s16_w10`: Stems 10 to 22 over $`\mathbb{C}`, in high weights.
 Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
-Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_20_high_weights/). -/
-theorem c_motivic_stems_10_to_20_high_weights.s17_w10 (S_ℂ : SphereCompletion ℂ 2) :
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_22_high_weights/). -/
+theorem c_motivic_stems_10_to_22_high_weights.s16_w10 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 16 10).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_10_to_22_high_weights.s16_w10
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_22_high_weights.s17_w10  sha256:fc978a76d14700b1
+/-- Atlas table cell `c_motivic_stems_10_to_22_high_weights.s17_w10`: Stems 10 to 22 over $`\mathbb{C}`, in high weights.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_22_high_weights/). -/
+theorem c_motivic_stems_10_to_22_high_weights.s17_w10 (S_ℂ : SphereCompletion ℂ 2) :
     Nonempty ((CompletedStablePi ℂ S_ℂ 17 10).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
--- ATLAS-STUB-END: c_motivic_stems_10_to_20_high_weights.s17_w10
+-- ATLAS-STUB-END: c_motivic_stems_10_to_22_high_weights.s17_w10
 
--- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_20_high_weights.s18_w11  sha256:146c1ac922117259
-/-- Atlas table cell `c_motivic_stems_10_to_20_high_weights.s18_w11`: Ten stems over $`\mathbb{C}` between 10 and 20, in high weights.
+-- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_22_high_weights.s17_w11  sha256:575bfecbf45e0bd6
+/-- Atlas table cell `c_motivic_stems_10_to_22_high_weights.s17_w11`: Stems 10 to 22 over $`\mathbb{C}`, in high weights.
 Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
-Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_20_high_weights/). -/
-theorem c_motivic_stems_10_to_20_high_weights.s18_w11 (S_ℂ : SphereCompletion ℂ 2) :
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_22_high_weights/). -/
+theorem c_motivic_stems_10_to_22_high_weights.s17_w11 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 17 11).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_10_to_22_high_weights.s17_w11
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_22_high_weights.s18_w11  sha256:bbd328ce7aec5880
+/-- Atlas table cell `c_motivic_stems_10_to_22_high_weights.s18_w11`: Stems 10 to 22 over $`\mathbb{C}`, in high weights.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_22_high_weights/). -/
+theorem c_motivic_stems_10_to_22_high_weights.s18_w11 (S_ℂ : SphereCompletion ℂ 2) :
     Nonempty ((CompletedStablePi ℂ S_ℂ 18 11).sections ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
--- ATLAS-STUB-END: c_motivic_stems_10_to_20_high_weights.s18_w11
+-- ATLAS-STUB-END: c_motivic_stems_10_to_22_high_weights.s18_w11
 
--- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_20_high_weights.s19_w11  sha256:2518f45cf9293eec
-/-- Atlas table cell `c_motivic_stems_10_to_20_high_weights.s19_w11`: Ten stems over $`\mathbb{C}` between 10 and 20, in high weights.
+-- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_22_high_weights.s19_w11  sha256:9c6eb67980cbd9cc
+/-- Atlas table cell `c_motivic_stems_10_to_22_high_weights.s19_w11`: Stems 10 to 22 over $`\mathbb{C}`, in high weights.
 Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
-Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_20_high_weights/). -/
-theorem c_motivic_stems_10_to_20_high_weights.s19_w11 (S_ℂ : SphereCompletion ℂ 2) :
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_22_high_weights/). -/
+theorem c_motivic_stems_10_to_22_high_weights.s19_w11 (S_ℂ : SphereCompletion ℂ 2) :
     Nonempty ((CompletedStablePi ℂ S_ℂ 19 11).sections ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
--- ATLAS-STUB-END: c_motivic_stems_10_to_20_high_weights.s19_w11
+-- ATLAS-STUB-END: c_motivic_stems_10_to_22_high_weights.s19_w11
 
--- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_20_high_weights.s19_w12  sha256:62f71a5d4bfd5c2d
-/-- Atlas table cell `c_motivic_stems_10_to_20_high_weights.s19_w12`: Ten stems over $`\mathbb{C}` between 10 and 20, in high weights.
+-- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_22_high_weights.s19_w12  sha256:83a163f67d5a25af
+/-- Atlas table cell `c_motivic_stems_10_to_22_high_weights.s19_w12`: Stems 10 to 22 over $`\mathbb{C}`, in high weights.
 Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
-Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_20_high_weights/). -/
-theorem c_motivic_stems_10_to_20_high_weights.s19_w12 (S_ℂ : SphereCompletion ℂ 2) :
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_22_high_weights/). -/
+theorem c_motivic_stems_10_to_22_high_weights.s19_w12 (S_ℂ : SphereCompletion ℂ 2) :
     Nonempty ((CompletedStablePi ℂ S_ℂ 19 12).sections ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
--- ATLAS-STUB-END: c_motivic_stems_10_to_20_high_weights.s19_w12
+-- ATLAS-STUB-END: c_motivic_stems_10_to_22_high_weights.s19_w12
 
--- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_20_high_weights.s20_w12  sha256:dfcd1bf443fa33ae
-/-- Atlas table cell `c_motivic_stems_10_to_20_high_weights.s20_w12`: Ten stems over $`\mathbb{C}` between 10 and 20, in high weights.
+-- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_22_high_weights.s20_w12  sha256:518e0509cdcc55be
+/-- Atlas table cell `c_motivic_stems_10_to_22_high_weights.s20_w12`: Stems 10 to 22 over $`\mathbb{C}`, in high weights.
 Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
-Value: Z/4 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_20_high_weights/). -/
-theorem c_motivic_stems_10_to_20_high_weights.s20_w12 (S_ℂ : SphereCompletion ℂ 2) :
+Value: Z/4 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_22_high_weights/). -/
+theorem c_motivic_stems_10_to_22_high_weights.s20_w12 (S_ℂ : SphereCompletion ℂ 2) :
     Nonempty ((CompletedStablePi ℂ S_ℂ 20 12).sections ≃+ ZMod 4 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
--- ATLAS-STUB-END: c_motivic_stems_10_to_20_high_weights.s20_w12
+-- ATLAS-STUB-END: c_motivic_stems_10_to_22_high_weights.s20_w12
 
--- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_20_high_weights.s20_w13  sha256:b7d4b1e5ce0f90c7
-/-- Atlas table cell `c_motivic_stems_10_to_20_high_weights.s20_w13`: Ten stems over $`\mathbb{C}` between 10 and 20, in high weights.
+-- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_22_high_weights.s20_w13  sha256:f857f12bf9dc6910
+/-- Atlas table cell `c_motivic_stems_10_to_22_high_weights.s20_w13`: Stems 10 to 22 over $`\mathbb{C}`, in high weights.
 Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
-Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_20_high_weights/). -/
-theorem c_motivic_stems_10_to_20_high_weights.s20_w13 (S_ℂ : SphereCompletion ℂ 2) :
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_22_high_weights/). -/
+theorem c_motivic_stems_10_to_22_high_weights.s20_w13 (S_ℂ : SphereCompletion ℂ 2) :
     Nonempty ((CompletedStablePi ℂ S_ℂ 20 13).sections ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
--- ATLAS-STUB-END: c_motivic_stems_10_to_20_high_weights.s20_w13
+-- ATLAS-STUB-END: c_motivic_stems_10_to_22_high_weights.s20_w13
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_22_high_weights.s21_w12  sha256:d798ddbcd666ecfd
+/-- Atlas table cell `c_motivic_stems_10_to_22_high_weights.s21_w12`: Stems 10 to 22 over $`\mathbb{C}`, in high weights.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_22_high_weights/). -/
+theorem c_motivic_stems_10_to_22_high_weights.s21_w12 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 21 12).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_10_to_22_high_weights.s21_w12
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_22_high_weights.s21_w13  sha256:6a1720335c46bd42
+/-- Atlas table cell `c_motivic_stems_10_to_22_high_weights.s21_w13`: Stems 10 to 22 over $`\mathbb{C}`, in high weights.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_22_high_weights/). -/
+theorem c_motivic_stems_10_to_22_high_weights.s21_w13 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 21 13).sections ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_10_to_22_high_weights.s21_w13
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_22_high_weights.s22_w13  sha256:b971d1bf524ce8c8
+/-- Atlas table cell `c_motivic_stems_10_to_22_high_weights.s22_w13`: Stems 10 to 22 over $`\mathbb{C}`, in high weights.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_22_high_weights/). -/
+theorem c_motivic_stems_10_to_22_high_weights.s22_w13 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 22 13).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_10_to_22_high_weights.s22_w13
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_10_to_22_high_weights.s22_w14  sha256:c518ee9a30ba9291
+/-- Atlas table cell `c_motivic_stems_10_to_22_high_weights.s22_w14`: Stems 10 to 22 over $`\mathbb{C}`, in high weights.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_10_to_22_high_weights/). -/
+theorem c_motivic_stems_10_to_22_high_weights.s22_w14 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 22 14).sections ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_10_to_22_high_weights.s22_w14
 
 end AtlasOfSpheres.MotivicStable

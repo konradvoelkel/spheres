@@ -115,7 +115,7 @@ the atlas, not an item here.
   run on the GitHub mirror. Konrad to decide whether the kernel-checked comparator statements change the rule of
   2026-12-07.
 - [ ] New literature: until the weekly stage of the leads pipeline runs, go through the daily leads by hand (read up to
-  2026-12-25) and hand what is relevant to the literature campaign.
+  2026-12-26; a candidate: arXiv 2612.23477, Theorem 4.3, computer-aided) and hand what is relevant to the literature campaign.
 - [ ] Baer 2026 (arXiv 2609.23984; SPEC §2.3.2), what is left: the groups behind the orders, where a source gives them (first the joint work with Balderrama, Belmont and Isaksen that the paper announces for the metastable groups).
 - [ ] Toda 2003 at 3, what is left: the groups in the cells $(5,76)$ (a case that he leaves open), $(5,77)$, $(7,76)$ (the extension), $(5,79)$ and $(17,77)$ (table 6.5 and Theorem 6.4 differ); their generators and those of the even spheres that contain them (11 cells, `left_out`).
   $\pi_{117}(S^{39})$, just outside our table, would be $(\mathbb{Z}/3)^2$ at 3.
@@ -130,7 +130,6 @@ the atlas, not an item here.
 - [ ] Bendersky–Davis 1992 (2-primary $v_1$-periodic homotopy of $\operatorname{SU}(n)$): only Theorem 1.1 was looked at, nothing entered. The atlas has no place for $v_1$-periodic groups; they could stand as an essay, or as a check of the 2-primary groups of $\operatorname{SU}(n)$.
 - [ ] Harris 1961, (1) to (3): the odd parts of $\pi_i(\operatorname{SO}(2m+1))$ where the atlas has only $\operatorname{Sp}(m)$ or the reverse. As a map rule this needs a base for the groups away from 2.
 - [ ] Over ℝ (SPEC §13.58). Milnor–Witt degree 11 from stem 25 on needs a longer resolution.
-  `/ext/motivic-r/` does not show the new file yet.
 - [ ] Frontier (`scripts/frontier.py`): the next cells of the list (the atlas-internal gaps of the first 32 are closed,
   2026-12-08; the negative stems over ℂ are in by Gheorghe–Isaksen, `gheorghe_isaksen_negative_stems`).
 - [ ] Stable-range imports (M4): over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær. The range rule
@@ -147,14 +146,13 @@ over finite fields until after v1.0.
 
 ### Research
 
-- [ ] Reading list over all areas (`research/literature/reading-list-2026-12-23.md`, local): what to read further, to read for the first time and to obtain, each with what it would give. Next: the unstable groups
-  of spheres from stem 20 on, with generators; then $\operatorname{Sp}(n)$ and $\operatorname{SU}(n)$; then the tables over ℝ and the C₂-equivariant ones. Its top says what has been read since.
+- [ ] Reading list over all areas (`research/literature/reading-list-2026-12-23.md`, local): what to read further, to read for the first time and to obtain, each with what it would give. Next: the tables over ℝ and
+  the C₂-equivariant ones. Its top says what has been read since.
 - [ ] Hornbostel's question on motivic nilpotence (Question 2.1; `/open/`): does the motivic Kahn–Priddy theorem of Balderrama (arXiv 2604.12679) bear on it? His way asks for an unstable one.
 - [ ] The groups acting on spheres, what is left (SPEC §13.34). In: $\operatorname{SO}(n)$ to degree 29 at 2 (Yang et al.; integrally to 25),
   SU(3), SU(4), Sp(2) to degree 27 integrally and to 36 at 2. Open: (1) $\pi_{29}(\operatorname{SO}(n))$ for $7\leq n\leq14$ is open in the source; $\pi_{28}(\operatorname{SO}(11))$ is one of two
-  groups (entry `yang_2026_so_28_n11`). (2) The $3$-component of $\pi_{29}(\operatorname{SO}(n))$ for $7\leq n\leq12$: by Harris it comes from
-  $\pi_{29}(\operatorname{Sp}(m))$, $m=3,4,5$; for $m=3,4$ it is a quotient of $\pi_{29}(\operatorname{Sp}(2);3)=\mathbb{Z}/9$, for $m=5$ of order $1$ or $3$, for $m=6$ it is $0$. Davis's formula for the $v_1$-periodic groups of $\operatorname{SU}(n)$ (Proc. London Math. Soc. 1991; no copy, so from memory) would give $\mathbb{Z}/9$, $\mathbb{Z}/9$ and $0$. (4) No table at hand
-  for $\operatorname{SU}(n)$, $n\geq5$, and $\operatorname{Sp}(n)$, $n\geq3$, in degrees 24 to 29 beyond the formulas for $\pi_{2n+r}$, $r\leq6$, and $\pi_{4n+r}$, $r\leq8$ (Mimura–Toda, Homotopy groups of symplectic groups, 1964, would give $\operatorname{Sp}(n)$ to degree 23; no copy) (stable ranges: $\operatorname{Sp}(n)$ is stable below $4n+2$; $\operatorname{SU}(n)$ below $2n$). (5) Kachi 1968 (Shinshu), the proofs, Oda 1978 and Furukawa 1978 outside degree 26, the proofs were not read; Mimura–Toda 1970 confirms the components at $p\geq5$ of $G_2$ and $F_4$ (cited); its proof on p. 326 has a false step that does not touch Theorem 4.2 (Dissent `mimura_toda_1970_thm_4_2_spin_step`).
+  groups (entry `yang_2026_so_28_n11`). (2) The $3$-component of $\pi_{29}(\operatorname{SO}(7))$ and $\operatorname{SO}(8)$: by Harris it comes from $\pi_{29}(\operatorname{Sp}(3))$, a quotient of $\pi_{29}(\operatorname{Sp}(2);3)=\mathbb{Z}/9$; for $\operatorname{SO}(9)$ to $\operatorname{SO}(12)$ it is known by Lundell's tables ($\mathbb{Z}/9$, then $0$), but the 2-parts there are open.
+  (4) $\operatorname{SU}(n)$ beyond $\pi_{2n+9}$ and $\operatorname{Sp}(n)$ beyond $\pi_{4n+16}$. (5) Kachi 1968 (Shinshu), the proofs, Oda 1978 and Furukawa 1978 outside degree 26, the proofs were not read; Mimura–Toda 1970 confirms the components at $p\geq5$ of $G_2$ and $F_4$ (cited); its proof on p. 326 has a false step that does not touch Theorem 4.2 (Dissent `mimura_toda_1970_thm_4_2_spin_step`).
 - [ ] The exceptional groups, what is left (SPEC §13.37). In: $G_2$, $F_4$ to degree 23 integrally ($\pi_{22}(F_4)=\mathbb{Z}/27$), the 2-primary parts of $E_6$, $E_7$, $E_8$ to degrees 22, 25, 28 (Kachi 1968),
   the 3-primary parts of $G_2$ to $E_8$ to degrees 36, 34, 34, 33, 36 (Kachi–Mimura 1999, base `three_primary`), the components at the primes $p\geq5$ of $F_4$ and $E_6$ to degrees 33 and 31 (Mimura–Toda 1970, base `p_geq_5`), at the primes $p\geq11$ of $E_7$ and $E_8$ to degrees 41 and 81 (base `p_geq_11`, Konrad, 2026-12-21; $\pi_{74}(E_8)$ left out, erratum `mimura_toda_1970_table_6_e8_degree_74`). Open: the 2-primary parts of $\pi_{24}$, $\pi_{27}$ of $G_2$ (not stated in Yang et al.; degrees 25, 26 and 28 are in),
   everything of $F_4$ above 23 at 2 and at primes $\geq5$ above 33, integral groups of $E_6$ above 22 (the 2-primary parts stop there), of $E_7$, $E_8$ above the first ones (they need the components at 5 and 7, where neither group is quasi $p$-regular: Mimura's Handbook chapter,
@@ -166,7 +164,7 @@ over finite fields until after v1.0.
   the misprint in Proposition 3.15 of Asok–Fasel (1204.4538v3), once the journal version is compared. On the $C_2$ floor (§13.57): the stable $\operatorname{Sp}$ and $\operatorname{Spin}$ in positive weight, $\pi_{1+2\sigma}$ of the exceptional groups, both without a source; in Lean, $\operatorname{Spin}(n)$, the exceptional groups and the maps.
   J from $\operatorname{SO}(n)$ is from memory, not to be entered.
 - [ ] Pages for the steps of a computation (`research/ext-and-spectra-plan.md` §5). In: Ext classical, over $\mathbb{C}$ and over $\mathbb{R}$.
-  Open: P6 (differentials and extensions over $\mathbb{C}$ to stem 22), what is left of P7 ($\mathbb{R}$), P8 ($BP_*BP$) and P9 ($C_2$). In Lean over $\mathbb{C}$:
+  Open: P6 from stem 23 on (hidden extensions by 2 begin there), P8 ($BP_*BP$) and P9 ($C_2$). In Lean over $\mathbb{C}$:
   the weight grading of the statement (it is the ungraded module), and the products $h_i\cdot$ in Lean.
 - [ ] The motivic spectra $kgl$ and $kq$ with their covers (SPEC §13.40; `research/ext-and-spectra-plan.md` §7, W7 and W8), for which sources are missing; whether to build with open cells waits for Konrad, as do rows or pages for the covers of $KQ$ (K3) and the $v_1$-periodic part on the page of a stem. Elements over ℂ and in the stems 61 to 90: §6 there, W9 and W10.
 - [ ] Bounds for the stems 91 to 176 (`research/stem-bounds.md`): products of known families as further lower bounds. The arguments of §6 there, for the stems 94 to 96, 102, 103, 105 and 106, are not refereed; in stem 105 the multiplication by ν on the homotopy of $C\tau$ in stem 95 rests on one program.

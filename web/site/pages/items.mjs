@@ -442,6 +442,13 @@ for (const t of B.tables) {
 
 /** What a base rule does (SPEC §13.29), as HTML: from which base, at which localization, how the values arrive. */
 function baseRuleFacts(r) {
+  if (r.integral)
+    return (
+      `from ${baseLabel(r.from_base)}: each integral value known there in the range above, as an integral group, except ` +
+      "a value written with a group of the field. It goes to the base below, marked ↔, with the weaker status and " +
+      "verification of the value and of this rule and with the rule's hypotheses on the base. Where that base has its " +
+      "own integral value, nothing is carried (the validator compares the two, W065)."
+    );
   const lm = locMark(r.localization);
   const at = r.localization.at;
   const eta = !!r.localization.eta;

@@ -7822,7 +7822,7 @@ rules:
       Beilinson–Soulé conjecture says is $0$; at $s=0$ the source makes no such comparison; in degree $(-1,-1)$ the group is $k^\times$, which depends on $k$. In characteristic $p>0$ the source says nothing.
     sketch: >-
       Corollary 3.2: for $s\neq0$, $w\geq-1$ and $(s,w)\neq(-1,-1)$, $\pi_{s,w}(\mathbb{1}_k)$ is the product of the groups $\pi_{s,w}(\mathbb{1}^\wedge_p)$ over all primes $p$. These are finite $p$-groups, $0$ for $s<2p-3$ (Proposition 3.1),
-      and do not depend on $k$: the paper quotes Röndigs–Østvær's rigidity theorem for this. Putting the two together is the atlas's step.
+      and do not depend on $k$: the paper quotes Röndigs–Østvær's rigidity theorem for this. Putting the two together is the atlas's step: every such field contains $\overline{\mathbb{Q}}$, and for an extension of such fields base change commutes with the maps to the $p$-completions, which are isomorphisms; on the completions it is an isomorphism by rigidity, so it is one on the integral groups. Two fields are compared through $\overline{\mathbb{Q}}$, and the isomorphism depends on its embeddings.
     techniques:
       - {id: adams_novikov_spectral_sequence, role: contributory}
     citations:
@@ -20640,9 +20640,9 @@ tables:
       - {source: {s: 9, w: 5}, value: {latex: '(\mathbb{Z}/2)^3', plain: (Z/2)^3, generators: [latex: '\tau\eta^2\sigma', latex: '\tau\eta\epsilon', latex: '\mu_9']}, note: '2-completed group, not integral; E∞: τh₁²h₃, τh₁c₀, Ph₁'}
       - {source: {s: 10, w: 6}, value: {latex: '\mathbb{Z}/2', plain: Z/2, generators: [latex: '\eta\mu_9']}, note: '2-completed group, not integral (the classical stem 10, Z/6, has 2-part Z/2); E∞: h₁Ph₁'}
     localization: {kind: completion, at: 2, note: 'the $H\mathbb{F}_2$-nilpotent completion, which over $\mathbb{C}$ is the 2-completion (Hu–Kriz–Ormsby, Theorem 1)'}
-  - id: c_motivic_stems_10_to_20_high_weights
+  - id: c_motivic_stems_10_to_22_high_weights
     atlas: motivic_stable
-    title: Ten stems over $\mathbb{C}$ between 10 and 20, in high weights
+    title: Stems 10 to 22 over $\mathbb{C}$, in high weights
     base: {id: C}
     level: sections
     group_kind: abelian
@@ -20650,15 +20650,16 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      $\pi_{s,w}$ of the 2-completed motivic sphere over $\mathbb{C}$ in ten degrees with $w>\frac12s+1$, where the groups are not those of the classical stem. The Adams differentials are in Isaksen's tables; he does not list the groups. That they determine these ten is our conclusion.
+      $\pi_{s,w}$ of the 2-completed motivic sphere over $\mathbb{C}$ in 19 degrees with $w>\frac12s+1$, where the groups are not those of the classical stem. The Adams differentials are in Isaksen's tables; he does not list the groups. That they determine these is our conclusion.
     sketch: >-
-      The differentials $d_2(h_4)=h_0h_3^2$, $d_2(e_0)=h_1^2d_0$, $d_2(f_0)=h_0^2e_0$, $d_3(h_0h_4)=h_0d_0$ and their multiples leave the classes of the generators named. No extension by $2$ can hide: a product with $\eta$ has order $2$, as has $\nu\kappa$, for $2\kappa=0$. The element $2\bar\sigma$ is $0$ or $\eta^2\mu_{17}$, and $\eta\cdot2\bar\sigma=0$ while $\eta^3\mu_{17}\neq0$, so it is $0$. In the stem $20$ the class $h_0h_2e_0$ is not $0$, so $\{h_2e_0\}$ has order $4$.
+      The differentials $d_2(h_4)=h_0h_3^2$, $d_2(e_0)=h_1^2d_0$, $d_2(f_0)=h_0^2e_0$, $d_3(h_0h_4)=h_0d_0$ and their multiples leave the classes of the generators named. No extension by $2$ can hide: a product with $\eta$ has order $2$, as has $\nu\kappa$, for $2\kappa=0$. The element $2\bar\sigma$ is $0$ or $\eta^2\mu_{17}$, and $\eta\cdot2\bar\sigma=0$ while $\eta^3\mu_{17}\neq0$, so it is $0$. In the stem $20$ the class $h_0h_2e_0$ is not $0$, so $\{h_2e_0\}$ has order $4$. In the stems $21$ and $22$ the tables have no hidden extension by $2$; they begin in stem $23$.
     techniques: [{id: motivic_adams_spectral_sequence, role: primary}]
     citations:
       - {ref: Isaksen2019StableStems, locator: 'Tables 8 and 20 (v2, pp. 99, 115)', note: 'the Adams differentials d₂ and d₃ up to stem 20'}
       - {ref: Isaksen2019StableStems, locator: 'Tables 25, 27, 29, 31 and 34 (v2, pp. 120–124)', note: 'hidden extensions by τ, 2, η and ν: up to stem 19 only ηρ₁₅ in {Pc₀}'}
+      - {ref: IsaksenWangXu2023, locator: '§8, Tables 4, 6 and 15 (v3, pp. 101, 110, 125)', note: 'the same differentials; no hidden extension by 2 before stem 23'}
       - {ref: GheorgheIsaksen2016, locator: 'Theorem 4.8 (v1, p. 6)', note: 'the multiples by powers of η that stay nonzero'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the tables read on page images; the groups are ours, compared by a program with the classes that the differentials leave in our table of Ext over $\mathbb{C}$ (tests/test_c_motivic_elements.py). Nobody has refereed them.'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the tables read on page images; the groups are ours, compared by two programs with the classes that the differentials leave in our table of Ext over $\mathbb{C}$ (tests/test_c_motivic_elements.py, tests/test_ext_motivic_c_adams.py). Nobody has refereed them.'}
     added: '2026-12-26'
     cells:
       - {source: {s: 10, w: 7}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^2\varepsilon']}}
@@ -20671,6 +20672,15 @@ tables:
       - {source: {s: 19, w: 12}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^4\rho_{15}']}}
       - {source: {s: 20, w: 12}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2', generators: [latex: '\{h_2e_0\}', latex: '\eta^3\mu_{17}']}}
       - {source: {s: 20, w: 13}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^5\rho_{15}']}}
+      - {source: {s: 13, w: 8}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 14, w: 9}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 15, w: 10}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 16, w: 10}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 17, w: 11}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 21, w: 12}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 21, w: 13}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^4\mu_{17}']}}
+      - {source: {s: 22, w: 13}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 22, w: 14}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^5\mu_{17}']}}
     localization: {kind: completion, at: 2, note: 'the 2-complete motivic stable homotopy ring over $\mathbb{C}$ (Isaksen, §1.7 (7))'}
   - id: dugger_isaksen_r_motivic_mw_stems_0_3
     atlas: motivic_stable
@@ -26712,7 +26722,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        Lundell’s table read as rendered; putting the parts together is ours and unrefereed. His line $k=12$ prints no component at $5$ or $7$ for $n>1$ (erratum `lundell_1992_sp_k12_primes_5_7`). $\pi_{27}$ and $\pi_{28}$ of $\operatorname{SO}(7)$ have no odd torsion by `so_degrees_26_to_29_integral`, itself our argument.
+        Lundell’s table read as rendered; putting the parts together is ours and unrefereed. His line $k=12$ prints no component at $5$ or $7$ for $n>1$ (erratum `lundell_1992_sp_k12_primes_5_7`). $\pi_{27}$ and $\pi_{28}$ of $\operatorname{SO}(7)$ have no odd torsion by `so_degrees_26_to_29_integral`, itself our argument. Directly: at $3$, $\pi_{17}(\operatorname{Sp}(3))$ and $\pi_{28}(\operatorname{Sp}(5))$ vanish, so the generator $\gamma$ of $\pi_{18}(\operatorname{Sp}(4))$ goes to $\pm\alpha_1$ on $S^{15}$, and $\gamma\circ\beta_1$ generates $\pi_{28}(\operatorname{Sp}(4))=\mathbb{Z}/3$ and goes to $\pm\alpha_1\beta_1\neq0$; with $\pi_{27}(\operatorname{Sp}(4))=0$ and $\pi_{29}(S^{15})=0$ at $3$, both groups of $\operatorname{Sp}(3)$ have no 3-torsion. A second instance of Claude found the same odd parts by another way, from K-theory and Bott periodicity (2026-12-26).
     added: '2026-12-26'
     cells:
       - {target: {n: 3}, source: {i: 25}, value: {latex: '\mathbb{Z}/2688', plain: 'Z/2688'}}
@@ -26757,7 +26767,7 @@ tables:
     statement: >-
       $\pi_{31}(\operatorname{Sp}(4))\cong\mathbb{Z}/6\oplus(\mathbb{Z}/2)^2$, $\pi_{32}(\operatorname{Sp}(4))\cong(\mathbb{Z}/2)^4$, $\pi_{35}(\operatorname{Sp}(5))\cong(\mathbb{Z}/2)^2$ and $\pi_{36}(\operatorname{Sp}(5))\cong(\mathbb{Z}/2)^4$. The 2-primary components are Lundell’s (`lundell_1992_sp_two_primary`). He leaves the 3-primary ones open; the odd parts here are our argument.
     sketch: >-
-      All groups at odd primes, in $\operatorname{Sp}(n)\to\operatorname{Sp}(n+1)\to S^{4n+3}$. The stable stems $13$ and $14$ are $\mathbb{Z}/3$, generated by $\alpha_1\beta_1$, and $0$. For $n=4$: $\pi_{31}$ and $\pi_{32}$ of $\operatorname{Sp}(5)$ vanish by Lundell’s lines $k=10,11$, so $\pi_{31}(\operatorname{Sp}(4))\cong\pi_{32}(S^{19})=\mathbb{Z}/3$ and $\pi_{32}(\operatorname{Sp}(4))$ is a quotient of $\pi_{33}(S^{19})=0$. For $n=5$: $\pi_{35}(\operatorname{Sp}(6))=0$, $\pi_{36}(\operatorname{Sp}(6))=\mathbb{Z}/3$ and $\pi_{37}(S^{23})=0$. So both groups of $\operatorname{Sp}(5)$ vanish if $\pi_{36}(\operatorname{Sp}(6))\to\pi_{36}(S^{23})=\mathbb{Z}/3$ is not zero. Since $\pi_{36}(\operatorname{Sp}(7))=0$, the source is generated by $\gamma\circ\beta_1$ with $\gamma$ the boundary of the class of $S^{27}$. This $\gamma$ generates $\pi_{26}(\operatorname{Sp}(6))$, because $\pi_{26}(\operatorname{Sp}(7))=0$, and $\pi_{26}(\operatorname{Sp}(6))\to\pi_{26}(S^{23})$ is onto, because $\pi_{25}(\operatorname{Sp}(5))=0$. So $\gamma$ goes to $\pm\alpha_1$ and $\gamma\circ\beta_1$ to $\pm\alpha_1\beta_1\neq0$.
+      All groups at odd primes, in $\operatorname{Sp}(n)\to\operatorname{Sp}(n+1)\to S^{4n+3}$. The stable stems $13$ and $14$ are $\mathbb{Z}/3$, generated by $\alpha_1\beta_1$, and $0$; for $p\geq5$ both have no $p$-torsion, and by Lundell's lines $k=10,11$ neither have the neighbouring groups. At $3$, for $n=4$: $\pi_{31}$ and $\pi_{32}$ of $\operatorname{Sp}(5)$ vanish by Lundell’s lines $k=10,11$, so $\pi_{31}(\operatorname{Sp}(4))\cong\pi_{32}(S^{19})=\mathbb{Z}/3$ and $\pi_{32}(\operatorname{Sp}(4))$ is a quotient of $\pi_{33}(S^{19})=0$. For $n=5$: $\pi_{35}(\operatorname{Sp}(6))=0$, $\pi_{36}(\operatorname{Sp}(6))=\mathbb{Z}/3$ and $\pi_{37}(S^{23})=0$. So both groups of $\operatorname{Sp}(5)$ vanish if $\pi_{36}(\operatorname{Sp}(6))\to\pi_{36}(S^{23})=\mathbb{Z}/3$ is not zero. Since $\pi_{36}(\operatorname{Sp}(7))=0$, the source is generated by $\gamma\circ\beta_1$ with $\gamma$ the boundary of the class of $S^{27}$. This $\gamma$ generates $\pi_{26}(\operatorname{Sp}(6))$, because $\pi_{26}(\operatorname{Sp}(7))=0$, and $\pi_{26}(\operatorname{Sp}(6))\to\pi_{26}(S^{23})$ is onto, because $\pi_{25}(\operatorname{Sp}(5))=0$. So $\gamma$ goes to $\pm\alpha_1$ and $\gamma\circ\beta_1$ to $\pm\alpha_1\beta_1\neq0$.
     techniques: []
     citations:
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 4, 7, 10, 11, 14, 15 (pp. 256–257)', note: 'the 2-primary components, and the odd parts of the neighbouring groups that the argument uses'}
@@ -26767,7 +26777,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        Lundell’s table read as rendered; the sphere groups are the atlas’s. The argument is ours and unrefereed.
+        Lundell’s table read as rendered; the sphere groups are the atlas’s. The argument is ours and unrefereed. A second instance of Claude checked it step by step and found the same odd parts from K-theory and Bott periodicity (2026-12-26).
     added: '2026-12-26'
     cells:
       - {target: {n: 4}, source: {i: 31}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/6 + (Z/2)^2'}}
