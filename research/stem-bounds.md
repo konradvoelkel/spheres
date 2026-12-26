@@ -285,7 +285,7 @@ So $w=q(y)$ with $y\in F^{11}$, and $ph_6$ is a permanent cycle: $d_{11}$ and $d
 We need $w=q(\hat x)=\nu Y$. As $h_2\cdot h_2g_3=0$, $w\in F^7$, and by its table stem 98 has there $h_2x_{95,7}$ (8), $h_2x_{95,10}$ (11), $x_{98,14}$ and $e_0gA$ (14), $h_0^3h_3x_{91,11}$ (15) and $h_1x_{97,49}$ (50).
 
 (1) *Every element of $\nu\pi_{95}$ comes from $\pi_{98,52}$* of the $\mathbb C$-motivic sphere (stem, weight), that is, has Adams–Novikov filtration at least 6. For $A\in\pi_{95}$ there is a lift in some weight, and it is divisible by τ up to weight 48, because $\pi_{95,w}(C\tau)=\mathrm{Ext}^{2w-95}_{BP_*BP}$ vanishes for $w<48$. $\pi_{95,48}(C\tau)=\mathbb Z/64$ is the
-image of J. Subtract an element $R$ of the image of J; $\nu R=0$, since $\nu R$ comes from $\pi_{98}(SO)=0$. The rest lifts to weight 49. Multiplication by $\nu$ on $\pi_{95,49}(C\tau)=(\mathbb Z/2)^3$ is zero (computed, see below), so $\nu$ times the lift is divisible by τ.
+image of J. Subtract an element $R$ of the image of J; $\nu R=0$, since $\nu R$ comes from $\pi_{98}(SO)=0$. The rest lifts to weight 49. Multiplication by $\nu$ on $\pi_{95,49}(C\tau)=(\mathbb Z/2)^3$ is zero (computed with two programs, see below), so $\nu$ times the lift is divisible by τ.
 
 (2) *$h_2x_{95,10}$ can be removed.* Let $E$ be detected by $h_1x_{94,8}$ (95,9). We claim that, after subtracting elements of filtration at least 16, $E$ lifts to $\tilde E\in\pi_{95,50}$. As in (1) it lifts to weight 49. The three generators of $\pi_{95,49}(C\tau)$ are detected in the filtrations 7, 16 and 49. The one in 16 is the image of an element detected by $P^3c_0h_6$, permanent over $\mathbb C$ in weight 49
 (Isaksen, Wang and Xu, Lemma 5.35): subtract. The one in 49 goes under $C\tau\to S^{1,-1}$ to an element detected by $h_1^5\cdot P^{11}h_1$ in (94,50), not zero because motivic ko sees it; images of elements of the sphere go to 0, so it does not occur. The one in 7 is the leading part of the image of an element $D$ detected by $\Delta h_1h_3h_6$: if that image lay in filtration 16 only, $D$ less an element detected by $P^3c_0h_6$ would lift to weight 50, which the rest of this paragraph excludes. If it occurred for $E$, then the difference of the two would be detected by
@@ -301,5 +301,21 @@ none killed by a power of τ (checked bidegree by bidegree to filtration 13: the
 *A second reading.* A second instance of Claude has read both arguments on 2026-12-26, with own readers for the tables and the task to refute them. It found no fault in them; a citation was corrected and the text completed in (2) and (3). It tried the method on the classes to stem 90 that support a known differential while $i(x)$ is permanent in the cofibre of 2, η, ν or σ (173 cases,
 in 131 of them the image under $q$ is known): the method makes none of them permanent. This is not a referee's report.
 
-*What is not in print here:* the permanence of $h_2g_3$ and $h_1x_{94,8}$ (above), and the multiplications by ν on $C\tau$. These are computed by `algnov groups 98 8 62` (<https://github.com/konradvoelkel/algnov>, about 6 minutes); its groups agree with those of Isaksen, Wang and Xu to stem 80, and nobody has checked them beyond. In
+*What is not in print here:* the permanence of $h_2g_3$ and $h_1x_{94,8}$ (above). The multiplications by ν on $C\tau$ were computed by `algnov groups 98 8 62` (<https://github.com/konradvoelkel/algnov>, about 6 minutes).
+
+*The multiplications by ν on $C\tau$ a second time* (2026-12-26). The published tables of Isaksen, Wang and Xu (Zenodo 6987227) **confirm** the values that the argument uses. In `algNovikov-machine.csv` the column `h2target` is the extension by ν in $\pi_{*,*}(C\tau)$, and an empty cell means that there is none; the table goes to stem 120 and filtration 40.
+
+| Place | Generator there | ν times it, by the published tables | Used in |
+|---|---|---|---|
+| (95,7), weight 49 | `v1^2v2^1v3^1[3-15]` (line 3080), $\Delta h_1h_3h_6$ | none | (1) |
+| (95,16), weight 49 | `v1^12v2^1[3-13]` (line 3110), $P^3h_6c_0$ | none | (1) |
+| (95,9), weight 50 | `v3^4[5-6]` (line 3085), $h_1x_{94,8}$ | `v1^2v2^1v3^3[6-7]` + higher, in (98,12); in `algNovikov-Einfty.csv` (line 971) a hidden extension to the class $h_1^2e_1Q_2$ of (98,12) | (2) |
+
+The third generator of weight 49, in filtration 49, lies above the table. It is $\eta^2$ times a class of stem 93, and $\eta\nu=0$, so ν kills it. More widely, the rank of the multiplication by ν in the machine table is the one of `algnov` in all 285 degrees to stem 95 and Adams–Novikov filtration 8 whose group is elementary abelian (63 of the ranks are not zero).
+Against the curated table to stem 98, of 373 groups only the one in stem 45, filtration 3 has another type. In 318 compared multiplications by ν one image differs, in stem 93, filtration 3, and there the machine table of the same authors agrees with `algnov`.
+
+*What this is worth.* The table was made by another program (Wang's), with other choices of generators, but by the same method, the algebraic Novikov spectral sequence from a minimal resolution. It is data by the authors, not a refereed theorem. So a mistake in one program is excluded for these values, a common mistake of the method is not.
+A route without $C\tau$ was tried and leaves the question **open**: whether $x_{98,14}$ occurs in $\nu Y$ could be read off in $C\nu$ if its image there survived, but in the dataset of Lin, Wang and Xu differentials on three places of stem 99 of $C\nu$, in the filtrations 5, 7 and 9, are undetermined and could hit it. For (2) that dataset has the $d_3$ named there, which agrees.
+
+In
 $\pi_{98,52}(C\tau)=(\mathbb Z/2)^5$, detected in the filtrations 6, 8, 12, 18 and 52, ν times $h_2g_3$, plus anything of higher filtration, lies in the span of those in 12, 18 and 52.

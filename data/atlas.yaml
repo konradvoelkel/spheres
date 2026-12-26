@@ -39861,6 +39861,55 @@ entries:
     lean:
       status: none
     added: '2026-12-23'
+  - id: classical_stable_pi_105_two_primary_order
+    atlas: classical_stable
+    title: 'The order of the 2-primary 105-stem'
+    source:
+      k: 105
+    base:
+      id: two_primary
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    conclusion: atlas
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        order: {p: 2, log_min: 6, log_max: 6}
+        note: 'the order is concluded here and has no referee; the group is not determined'
+    statement: '**2-primary part only, and only its order.** $\pi^s_{105}\otimes\mathbb{Z}_{(2)}$ has order $2^6=64$; the group is not determined. No text read here states this order: it is the atlas''s own conclusion, by an argument nobody outside has refereed. The dataset of Lin, Wang and Xu leaves six classes in this stem, in filtrations 10, 18 (two), 21, 52 and 53, and one differential open: whether $d_{12}(C_1)$, from stem 106 and filtration 6, hits $g^2Mg$ in filtration 18. So the order is $2^5$ or $2^6$. We conclude that $C_1$ is a permanent cycle, so that $g^2Mg$ survives.'
+    sketch: 'Let $Y\in\pi^s_{95}$ be detected by $h_2g_3$; that this class is a permanent cycle is a conclusion of ours, by comparison with motivic homotopy over $\mathbb{C}$. Let $\tilde\nu\in\pi_{11}(C\sigma)$ lie over $\nu$ in the cofibre of $\sigma$. Then $\tilde\nu Y$ is detected by the image of $C_1$, which nothing hits. Its image in $\pi^s_{98}$ under the pinch map is $\nu Y$. After a change of $Y$ by an element detected by $h_1x_{94,8}$ this is also the image of an element of $\pi_{106}(C\sigma)$ of filtration at least 14. The difference of the two comes from the sphere and is detected by $C_1$. That $\nu Y$ can be moved to such a high filtration uses the multiplication by $\nu$ on the homotopy of the cofibre of $\tau$ in stem 95. **Weak points:** the argument is ours and unrefereed; it rests on the permanence of $h_2g_3$ and $h_1x_{94,8}$, our own comparison, and on machine tables for the sphere, $C\sigma$ and $C\nu$, which we read and did not compute again. The multiplication by $\nu$ on the cofibre of $\tau$ was computed twice, by the same method with two programs. The full argument is in `research/stem-bounds.md` §6.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+      - id: cofiber_of_tau
+        role: contributory
+    citations:
+      - ref: LinWangXu2024Dataset
+        locator: 'S0_AdamsE2_ss.csv, stems 105 and 106'
+        note: 'six permanent classes of stem 105 that are not hit, in filtrations 10, 18 (two), 21, 52, 53; the only open differential into the stem is d₁₂ on C₁ (106,6); nothing undetermined out of stem 105'
+      - ref: LinWangXu2024Dataset
+        locator: 'Csigma_AdamsE2_ss.csv, stems 106 and 107; cofseq_S0__Csigma__S0.csv, stem 98; the table for the cofibre of ν, stems 98 and 99'
+        note: 'the image of C₁ in the cofibre of σ is permanent and not hit; the classes of stem 98 that come from the cofibre of σ in the same filtration'
+      - ref: IsaksenWangXu2022AlgebraicNovikovData
+        locator: 'algNovikov-machine.csv, lines 3080, 3085 and 3110; algNovikov-Einfty.csv, lines 970, 971 and 979'
+        note: 'multiplication by ν on the cofibre of τ: zero on the classes of (95,49) in filtrations 7 and 16; h₁x₉₄,₈ in (95,50) goes to filtration 12 of stem 98'
+      - ref: IsaksenWangXu2023
+        locator: 'Lemma 5.35 (v3, p. 42)'
+        note: 'P³h₆c₀ in stem 95 is a permanent cycle over ℂ'
+      - ref: LinWangXu2024Machine
+        locator: '§§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)'
+        note: 'how the tables are read, and what a machine proof consists of'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'The rows of the datasets were read by scripts, Lemma 5.35 of Isaksen–Wang–Xu on the page of arXiv v3. The order is the atlas’s own conclusion: a second instance of Claude read the argument with its own readers for the tables and found no fault; there is no outside referee. The multiplication by ν on the cofibre of τ was first known from the atlas’s program `algnov` alone; the published tables of Isaksen, Wang and Xu, from another program, have the same values'
+    lean:
+      status: none
+    added: '2026-12-26'
   - id: classical_stable_pi_109
     atlas: classical_stable
     title: 'The 109-stem'

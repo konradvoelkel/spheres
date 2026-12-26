@@ -1,9 +1,9 @@
 # Differentials on τ-multiples, and what follows for the stems beyond 90
 
 > 2026-12-23. Built and tested: rule H in `scripts/stems/cofibre_transport.py`, the pages after $E_4$ in `scripts/tables/ext_pages.py`, Ext of three small
-> complexes in `scripts/stems/small_complexes.py`. No value here is in the atlas. The proofs are ours and nobody has refereed them. A second instance of Claude has read §1, §6, §7 and §9 on 2026-12-26: the outcome is in §10. Open: §8.
+> complexes in `scripts/stems/small_complexes.py`. No value here is in the atlas. The proofs are ours and nobody has refereed them. A second instance of Claude has read §1, §6, §7 and §9 on 2026-12-26: the outcome is in §10. A third has read §10 on the same day: the outcome is at its end. Open: §8.
 
-**Two inputs used here for which we know no source over $\mathbb C$** (2026-12-25; an argument of ours for both is in §10 since 2026-12-26, unrefereed). (1) That the map $p$ commutes with the differentials and induces $p_*$ on the associated graded groups is the geometric boundary theorem. We know it in print only
+**Two inputs used here for which we know no source over $\mathbb C$** (an argument of ours for both is in §10, unrefereed; its general ingredients have sources, named there). (1) That the map $p$ commutes with the differentials and induces $p_*$ on the associated graded groups is the geometric boundary theorem. We know it in print only
 for ordinary spectra (Ravenel 2003, Theorem 2.3.4). Its proof uses only Adams resolutions and their cofibres, so it should carry over, but we have not found the motivic case stated. The notes on hidden extensions and on τ use it too. (2) Rule H needs facts about the synthetic sphere of the
 $\mathbb C$-motivic Adams spectral sequence for which we know no source, so its proof is a sketch. The argument of §10 replaces the synthetic sphere by a filtered spectrum, for which only formal properties are needed.
 
@@ -204,7 +204,7 @@ $h_0,\dots,h_3$, $c_0$, $c_1$, $d_0$, $n$, $\tau g$, $h_2g$, $Ph_1$, $Ph_2$, $Pc
    $t=120$ needs a change of `ext_motivic.py`, which stops with an error at 140.
 2. $d_3(Q_2)$: that $Q_2$ is not a permanent cycle follows from a hidden ν-extension (`research/hidden-extensions.md` §3; its §4 has two more rules, E and K, after which 1071 classes are open, and 906 after its §5; the 14 verdicts of the table in §7 that were taken back in §4 are proved there again); the length of its differential is open. It maps to a zero group of tmf. A small complex may decide it; that needs the differentials of the complex smashed with $C\tau$, so `algnov` for modules (§6 has it).
 3. Factors that are not permanent cycles, by the full Leibniz rule: $e_0$, $f_0$, $i$, $j$, $k$, $h_4$, $h_5$, … (§7 uses only permanent ones).
-4. A reading of §1, §6, §7, §9 and §10 by a person who knows the subject. A second instance of Claude has read the first four (§10).
+4. A reading of §1, §6, §7, §9 and §10 by a person who knows the subject. Other instances of Claude have read all five (§10).
 
 ## 9. The rules of the transport from $C\tau$ to the sphere
 
@@ -280,23 +280,31 @@ A second instance of Claude has read §1, §6, §7 and §9 on 2026-12-26, with t
 **Why B1! needs its hypothesis.** A class $i(w)$ can be hit in $C\tau$ before $w$ is hit in the sphere. Example: $d_2(d_0e_0)=h_1^2d_0^2$ and $d_3(\tau d_0e_0)=Pc_0d_0$ in the sphere (the second: Isaksen, *Stable stems*, Table 20, at (31,8,17)), but in
 $C\tau$ the class of $(31,9,17)$ over $h_1^2d_0^2$ has $d_2=i(Pc_0d_0)$. So on $E_3(C\tau)$ the class $i(Pc_0d_0)$ is zero and $Pc_0d_0$ is not zero on $E_3$ of the sphere, and a value read on $E_3(C\tau)$ in this degree would determine $d_3$ only up to $Pc_0d_0$.
 
-**A filtered spectrum in place of the synthetic sphere.** Let $H$ be the motivic spectrum of $\mathbb F_2$ over $\mathbb C$, $\mathbb M=\mathbb F_2[\tau]$ its coefficients and $A$ its dual Steenrod algebra, which is free over $\mathbb M$. Fix a weight $w$. For a finite cellular $X$ let
+**A filtered spectrum in place of the synthetic sphere.** Let $H$ be the motivic spectrum of $\mathbb F_2$ over $\mathbb C$, $\mathbb M=\mathbb F_2[\tau]$ its coefficients and $A$ its dual Steenrod algebra, which is free over $\mathbb M$. Fix a weight $w$. For a finite cell object $X$ over the 2-completed sphere (τ exists only there; smashing with $H$ does not see the completion) let
 $C^s(X)$ be the spectrum of maps from $S^{0,w}$ to $H^{\wedge(s+1)}\wedge X$, a cosimplicial spectrum in $s$, and let $D_k(X)=\operatorname{Tot}(\tau_{\ge k}C^\bullet(X))$, with $\lambda:D_{k+1}(X)\to D_k(X)$.
 
 1. The cofibre of λ is $\operatorname{Tot}$ of the Eilenberg–MacLane spectra of $\pi_kC^\bullet(X)$, so its homotopy in stem $n$ is Ext of $X$ in stem $n$ and filtration $k-n$. The spectral sequence of the filtered spectrum $D(X)$ is the Adams spectral sequence from $E_2$ on, with the pages renumbered by one
-   (Deligne's décalage; known from memory).
-2. Let $X\to Y\to Z$ be a cofibre sequence that is short exact in $H$-homology. As $A$ is free over $\mathbb M$, $\pi_kC^s$ is short exact for all $k$ and $s$. Hence $\tau_{\ge k}C^s$ is a cofibre sequence, and so is $D(X)\to D(Y)\to D(Z)$. On the cofibres of λ its boundary map is the connecting map of Ext, which raises the filtration by one.
+   (Deligne's décalage). Two published statements give this. The tower $\operatorname{Tot}_s$ of the cobar construction is the Adams tower, in any presentable symmetric monoidal stable ∞-category: Mathew, Naumann and Noel, arXiv 1507.06869v2, Proposition 2.14, p. 10. And for a cosimplicial spectrum the
+   spectral sequence of $\operatorname{Tot}(\tau_{\ge k}C^\bullet)$ is the one of the Tot tower with $E_r\cong E_{r+1}$ for $r\ge1$, differentials included: Levine, arXiv 1311.4179v3, Proposition 6.3, p. 34. The same for a filtered object of any stable ∞-category with a t-structure and sequential limits and colimits: Antieau, arXiv 2411.09115v1, Theorem 1.1, p. 2.
+   The abutment: $\pi_kC^s(X)$ is zero for $k$ below a bound that does not depend on $s$, since $A$ and $\mathbb M$ live in stems $\ge0$. So $D_k(X)=\operatorname{Tot}C^\bullet(X)$, the $H$-completion of $X$, for small $k$, and $\lim_kD_k(X)=0$.
+2. Let $X\to Y\to Z$ be a cofibre sequence that is short exact in $H$-homology. As $A$ is free over $\mathbb M$ (Dugger and Isaksen, *The motivic Adams spectral sequence*, Lemma 7.3, p. 20), $\pi_kC^s$ is short exact for all $k$ and $s$. Hence $\tau_{\ge k}C^s$ is a cofibre sequence, and so is $D(X)\to D(Y)\to D(Z)$. On the cofibres of λ its boundary map is the connecting map of Ext, which raises the filtration by one.
 3. This applies to $S^{0,-1}\xrightarrow{\tau}S\to C\tau$, since τ is injective on $\mathbb M$ with quotient $\mathbb F_2$, and to $S\xrightarrow{j}M\xrightarrow{q}$ top cell for the cofibres $M$ of 2, η and ν.
 
-*The boundary theorem.* By 2 and 3 the top cell $p$ is a map of filtered spectra $D(C\tau)\to\Sigma D(S^{0,-1})$. So it commutes with all differentials and is the connecting map on $E_2$. This is statement (b) of Ravenel's theorem over $\mathbb C$. ∎
+*The boundary theorem.* By 2 and 3 the top cell $p$ is a map of filtered spectra $D(C\tau)\to\Sigma D(S^{0,-1})$. So it commutes with all differentials and is the connecting map on $E_2$. This is statement (b) of Ravenel's theorem over $\mathbb C$. Statement (c), on the elements, follows too: if $\alpha\in\pi_n(C\tau)$ is detected by $z$ in filtration $f$, it lifts to $\pi_nD_{n+f}(C\tau)$ with reduction $z$; the image of the lift in $\pi_{n-1}D_{n+f}(S^{0,-1})$
+reduces to the image of $z$ under the connecting map, in filtration $f+1$. So $p(\alpha)$ has filtration at least $f+1$ and is detected there by that class, if it is not hit. ∎
 
 *Rule H.* Read $\pi(D(S))$ for $\pi(\nu S)$ in the proof of §1. It uses the following facts, and no product on $D$.
 
 - $\pi$ of the cofibre of λ is Ext, a class survives to $E_r$ exactly if it lifts to the cofibre of $\lambda^{r-1}$, and the reduction of the boundary of such a lift is a value of $d_r$. This is 1.
-- *Each representative $y$ of $d_r(x)$ in Ext is the reduction of $\partial_{r-1}(\tilde x)$ for some lift $\tilde x$.* If $b=d_q(c)$ in Ext with $q<r$ and $\tilde c$ is a lift of $c$ to the cofibre of $\lambda^{q-1}$ with $\partial_{q-1}(\tilde c)\equiv b$, add $\lambda^{r-q}\tilde c$ to $\tilde x$: the class
-  $x$ stays, the boundary changes by $\partial_{q-1}(\tilde c)$.
-- *$U_2$ can be chosen with $i(U_2)=\partial z$.* Let $P$ be the cofibre of the composite $S^{0,-1}\xrightarrow{\tau}S\to S/\lambda$ (with $D$ left out of the notation). The octahedral axiom for this composite gives $P\to\Sigma S$ with target the next step of the filtration; the one for $S^{0,-1}\to S^{0,-1}/\lambda\xrightarrow{\tau}S/\lambda$ shows
-  that $P$ is the pullback of $C\tau/\lambda$ and $\Sigma S^{0,-1}$ over $\Sigma S^{0,-1}/\lambda$. The pair $(z,Y)$ has equal images there, so it comes from $\pi(P)$, and its image $U_2$ in $\pi(S)$ has $\lambda U_2=\tau Y$ and $i(U_2)=\partial z$ up to sign. Signs vanish in Ext. ∎
+- *Each representative $y$ of $d_r(x)$ in Ext is the reduction of $\partial_{r-1}(\tilde x)$ for some lift $\tilde x$.* Write $D_k/D_{k+r-1}$ for the cofibre of $\lambda^{r-1}$, with $x$ in $\pi(D_k/D_{k+1})$. Two lifts of $x$ differ by an element of $\pi(D_{k+1}/D_{k+r-1})$, and every such element occurs. The reductions of the
+  boundaries of these elements are, by definition, all targets of the $d_q$ with $q<r$ in this degree, sums of several included. So the reductions for all lifts are the whole coset $d_r(x)$.
+- *$U_2$ can be chosen with $\lambda U_2=\tau Y$ and $i(U_2)=\partial z$.* Here $Y$ is an element of $\pi(D(S^{0,-1}))$. Leave $D$ out of the notation and write $S'$ for the next step of the filtration of $S$, so that $S'\xrightarrow{\lambda}S\to S/\lambda$. Let $P$ be the cofibre of the composite $S^{0,-1}\xrightarrow{\tau}S\to S/\lambda$. It is also the composite
+  $S^{0,-1}\to S^{0,-1}/\lambda\xrightarrow{\tau}S/\lambda$, so $P$ is the pullback of $C\tau/\lambda$ and $\Sigma S^{0,-1}$ over $\Sigma S^{0,-1}/\lambda$. The pair $(z,Y)$ has equal images there and comes from some $u\in\pi(P)$. Let $U_2$ be the image of $u$ under $P\to\Sigma S'$. The composite $P\to\Sigma S'\xrightarrow{\lambda}\Sigma S$ is
+  $P\to\Sigma S^{0,-1}\xrightarrow{\tau}\Sigma S$, so $\lambda U_2=\tau Y$. The maps $S\to C\tau$ and $S^{0,-1}\to0$ give a map from the sequence $S^{0,-1}\to S\to S/\lambda$ to $0\to C\tau\to C\tau/\lambda$; on the cofibres of the composites it is $P\to C\tau/\lambda$, $u\mapsto z$, and it commutes with the maps to $\Sigma S'\to\Sigma C\tau'$, so $i(U_2)=\partial z$.
+  Both are compatibilities of one functor, so no sign has to be chosen. ∎
+
+*A printed relative of Rule H.* Ma, arXiv 2309.14650v3, Theorem 2 (p. 5), is a theorem on a fibre sequence $X\to Y\to Z$ of filtered spectra: under a condition on lifts there are classes with $d_\alpha(y)=i_*x$, $d_{\alpha'}(x)=j_*z$ and $d_{\alpha+\alpha'}(p_*y)=z$. For $Y=D(S^{0,-1})$, $Z=D(S)$, $X=\Sigma^{-1}D(C\tau)$, with $\alpha=r-1$ and $\alpha'=s-1$, this is the pattern of Rule H,
+with the same length $r+s-1$. It does not replace our proof: it says that such classes exist, while Rule H starts from a given $z$ and names the value by the sets $W_q$. It also supposes that $\pi_nD_k$ is zero for large $k$, which fails in stem 0 (the powers of $h_0$); one would have to pass to $D_k/D_K$ for a large $K$.
 
 **The length of a differential of $C\tau$.** Claim: Ext of $C\tau$ is zero in stem $m>0$ and filtration $f\ge m+2$. So a $d_r$ from stem $n\ge2$ and filtration $f$ has $f+r\le n$, and in stem 1 the only class is $h_1$, a permanent cycle: $r\le n$ in all cases.
 
@@ -305,3 +313,10 @@ begins in degree 2. So $\operatorname{Ext}_P^s(\mathbb F_2,(Q/q_0)^k)$ begins in
 $m$, is injective for $f\ge m+2$. But $q_0^{-1}Q$ is $\mathbb F_2[q_0^{\pm1}]\otimes P$ as a comodule, so $q_0^{-1}\operatorname{Ext}$ is zero in stems $m>0$. ∎ In the tables of `cmot` (stem + filtration to 232, 242,149 classes in positive stems) even $f\le m$ holds throughout.
 
 **Small cases looked at.** Rule H on $d_0e_0$ (above) and on $e_0g$ (§1). Rules M and P were tried on single classes only (multiples of $h_4$, $e_0$ and $f_0$ below stem 30), not on all; no counterexample. The programs were read for the hypotheses named here and not run again.
+
+**A reading of this section.** Another instance of Claude (not the author of this section) has read it on 2026-12-26, with the task to refute it. This is not a referee's report. No step was refuted; four were incomplete and are completed above: the category in which $X$ lives, the convergence, the second bullet for sums of several shorter differentials, and the two relations
+for $U_2$. The statement on the abutment and statement (c) were missing.
+
+- *Read at the place:* the statements quoted from Levine, from Mathew, Naumann and Noel, from Antieau and from Ma, on the pages named (statements, not the proofs; Levine in the arXiv version, not compared with the printed one), and Lemma 7.3 of Dugger and Isaksen.
+- *Worked by hand:* the indices of $d_2(h_4)=h_0h_3^2$ in $D$ (from step 16 to step 17, target in stem 14 and filtration 3); the example $d_0e_0$ for B1!, whose $d_2$ on $C\tau$ is in the machine table of Isaksen, Wang and Xu at (31,9,17), and whose $d_3$ in the sphere is in *Stable stems*, Table 20; the length of the differentials of $C\tau$, with stem 1 apart.
+- *Without a printed source:* the boundary theorem over $\mathbb C$ in this form and Rule H. Both rest on the arguments of this section.
