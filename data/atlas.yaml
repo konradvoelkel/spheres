@@ -60369,7 +60369,7 @@ errata:
     added: '2026-12-26'
   - id: miller_1981_corollary_4_10
     kind: error
-    title: 'Miller 1981, Corollary 4.10: the range for the Moore spectrum is too large'
+    title: 'Miller 1981, Corollary 4.10: the range is too large'
     statement: >-
       Let $V$ be the mod $p$ Moore spectrum, $p$ odd. The corollary says that $E_\infty(V)=\mathbb{F}_p[q_1]\otimes E[h_{1,0}]$ in all bidegrees with $t-s\leq(p^2-p-1)(s+1)$. For $p=3$ the class $b_{1,0}$ in filtration 2 and stem $10\leq15$ contradicts this.
       It detects the image of $\beta_1\in\pi^s_{10}$, which is not zero because $\beta_1$ is not divisible by 3. The formula has only $q_1^2$ and $q_1h_{1,0}$ in filtration 2, in the stems 8 and 7.
@@ -60414,7 +60414,7 @@ errata:
     added: '2026-12-26'
   - id: dwyer_miller_wilkerson_1992_theorem_1_8
     kind: error
-    title: 'Dwyer–Miller–Wilkerson 1992, Theorem 1.8: how many spaces have cohomology $\mathbb{F}_p[x_{24},x_{48}]$'
+    title: 'Dwyer–Miller–Wilkerson 1992, Theorem 1.8: the number of spaces'
     statement: >-
       The theorem counts, for $p>3$, one space if $p\equiv1$, three if $p\equiv25$, two if $p\equiv13$ or $17$ modulo $48$, and none otherwise. For $p=37$ it gives none. But the monomial group $G(12,1,2)$ has the degrees $12$ and $24$ and is defined over the 12th roots of unity, which $\mathbb{Q}_{37}$ contains.
       For $p\equiv1$ modulo $48$ it gives one, but $\mathbb{Z}/12\times\mathbb{Z}/24$ and $G(12,1,2)$ are two.
@@ -60461,7 +60461,7 @@ errata:
     added: '2026-12-26'
   - id: ravenel_2003_vector_fields_power_of_two
     kind: misprint
-    title: 'Ravenel 2003, before Theorem 1.5.16: which number the power of 2 divides'
+    title: 'Ravenel 2003, before Theorem 1.5.16: $k$, not $k+1$'
     statement: >-
       Theorem 1.5.15 is about vector fields on $S^{k-1}$. The next sentence says that their number depends on the largest power of 2 dividing $k+1$, and then writes $k=2^j(2s+1)$. After Theorem 1.5.16 the $\rho(k)-1$ vector fields are said to live on $S^k$.
     correction:

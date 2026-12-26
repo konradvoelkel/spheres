@@ -59,11 +59,7 @@ So $[\Sigma^k\mathbb{RP}^\infty,S^k]=0$ for every $k\geq1$, and yet the stable g
 Three consequences and neighbours:
 
 - **Torsion never ends.** Serre had asked whether a finite simply connected complex always has infinitely many homotopy groups with $p$-torsion, if it is not trivial at $p$. McGibbon and Neisendorfer derived this from Miller's theorem [@Miller1983SullivanTalk, p. 4]. For spheres one can also see it from [the image of J](/notes/image-of-j/).
-- **Maps that no finite part sees.** For $\mathbb{CP}^\infty$ in place of $\mathbb{RP}^\infty$ the answer is not zero. By a formula of Zabrodsky [@Miller1983SullivanTalk, p. 4] every map $\mathbb{CP}^\infty\to S^m$ is a *phantom*: it can be contracted on each finite skeleton. The formula gives, for every $m\geq2$ (our computation),
-$$
-[\mathbb{CP}^\infty,S^m]=\operatorname{Ext}(\mathbb{Q},\mathbb{Z}),
-$$
-an uncountable group. The reason is Serre's theorem on finiteness. The formula has one factor $\operatorname{Ext}(\mathbb{Q},\pi_{j+1}(S^m))$ for each even $j\geq2$. It vanishes if the group is finite, and just one of these groups is infinite: $\pi_m(S^m)$ for odd $m$, $\pi_{2m-1}(S^m)$ for even $m$.
+- **Maps that no finite part sees.** For $\mathbb{CP}^\infty$ in place of $\mathbb{RP}^\infty$ the answer is not zero. By a formula of Zabrodsky [@Miller1983SullivanTalk, p. 4] every map $\mathbb{CP}^\infty\to S^m$ is a *phantom*: it can be contracted on each finite skeleton. For every $m\geq2$ it gives $[\mathbb{CP}^\infty,S^m]=\operatorname{Ext}(\mathbb{Q},\mathbb{Z})$, an uncountable group (our computation). The reason is Serre's theorem on finiteness. The formula has one factor $\operatorname{Ext}(\mathbb{Q},\pi_{j+1}(S^m))$ for each even $j\geq2$. It vanishes if the group is finite, and just one of these groups is infinite: $\pi_m(S^m)$ for odd $m$, $\pi_{2m-1}(S^m)$ for even $m$.
 - **Real points.** Sullivan came to the question from algebraic geometry: can one find the real points of a variety, up to homotopy and at 2, from the complex points with complex conjugation? See [the essay on $C_2$ and the real numbers](/notes/c2-and-real-motivic/).
 
 ## Its other face

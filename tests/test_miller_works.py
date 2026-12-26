@@ -18,7 +18,7 @@ PRIMES = (3, 5, 7, 11, 13, 17, 19, 23)
 def test_ext_over_c_after_inverting_h1() -> None:
     """Andrews-Miller 2017, Corollary 9.2.2: in filtration >= s/2 + 1 the table has the monomials of the ring, stems 1 to 134."""
     last = 134  # the table is complete to stem + filtration 269, so every class with f <= s is there
-    table: collections.Counter = collections.Counter()
+    table: collections.Counter[tuple[int, int, int]] = collections.Counter()
     with gzip.open(ROOT / "data/ext/motivic-c-large.csv.gz", "rt") as lines:
         for r in csv.DictReader(lines):
             table[int(r["stem"]), int(r["filtration"]), int(r["weight"])] += 1
@@ -28,12 +28,12 @@ def test_ext_over_c_after_inverting_h1() -> None:
         for (s, f, x), c in sorted(mono.items()):
             for k in range(1, (last - s) // a + 1):
                 mono[s + k * a, f + k * b, x + k * w] += c
-    ring: collections.Counter = collections.Counter()
+    ring: collections.Counter[tuple[int, int, int]] = collections.Counter()
     for (s, f, w), c in mono.items():
         for k in range(last - s + 1):
             ring[s + k, f + k, w + k] += c
 
-    def differ(offset: int) -> list:
+    def differ(offset: int) -> list[tuple[int, int, int]]:
         return sorted(
             k
             for k in set(table) | set(ring)
@@ -69,8 +69,9 @@ def test_the_odd_vanishing_line() -> None:
 def test_the_edge_in_the_essay() -> None:
     text = (ESSAYS / "odd-primes.md").read_text()
     for p in (3, 5, 7):
-        row = re.search(rf"\| first stem, \$p={p}\$ \|(.*)\|", text)[1]
-        assert [int(x) for x in row.split("|")] == [
+        row = re.search(rf"\| first stem, \$p={p}\$ \|(.*)\|", text)
+        assert row is not None
+        assert [int(x) for x in row[1].split("|")] == [
             edge(p, s) * (2 * p - 2) - s for s in range(1, 8)
         ]
 
@@ -87,7 +88,7 @@ def test_the_root_invariant_at_least_doubles_the_stem() -> None:
 def rho(n: int) -> int:
     v = (n & -n).bit_length() - 1
     b, c = divmod(v, 4)
-    return 8 * b + 2**c
+    return 8 * b + (1 << c)
 
 
 def test_vector_fields_in_the_essay() -> None:
