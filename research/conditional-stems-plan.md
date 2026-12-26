@@ -1,6 +1,6 @@
 # Plans for further conditional Lean work on the stable stems
 
-> 2026-12-26. A to D are built (Konrad, 2026-12-26); E to I are proposed, and nothing of them is decided. What exists is in `conditional-stems.md`: the stems 109 and 110 at 2, at 3 and as whole groups. Konrad asked for extensive plans.
+> 2026-12-26. A to E are built (Konrad, 2026-12-26), E without its step 2; F to I are proposed, and nothing of them is decided. What exists is in `conditional-stems.md`: the stems 109 and 110 at 2, at 3 and as whole groups. Konrad asked for extensive plans.
 > *Conditional* means: a theorem with named hypotheses that are not proved in Lean. No such theorem proves a stem.
 
 ## 1. The answer in short
@@ -76,7 +76,10 @@ also uses the rows for elements killed by 2 and says "one of these two groups".
 - **With C** the step is a theorem from three rows and two maps; **without C** it is one hypothesis "$d_5(D_{11})\ne0$", and the theorem says little. One target in $S/2$ is also open there (marked C in §2) and needs an argument.
 - **Size.** After C small. **What it gives.** A first conditional theorem with two spectral sequences, and a stem that is in the atlas.
 
-### E. The 3-primary stems 111 to 158
+### E. The 3-primary stems 111 to 158 (built 2026-12-26, without step 2)
+
+**Built** (`conditional-stems.md` §15): one theorem and one table for the stems 109 to 158, instead of one theorem for each. Steps 1 and 3 are done. Step 2 is not: the differentials that follow from others are inputs with a reason, not theorems.
+Step 4 is not done in Lean; the blind test of the ledger to the stem 108 was done outside. What was planned:
 
 - **Goal.** The ledger of the push gives a 3-primary group in every stem from 111 to 158 (129 included since its recheck). A generated conditional theorem for each.
 - **Steps.** (1) `PageInputs` general: a table of orders and a list of differentials, as `HasRows` at 2. (2) The propagation: a differential times a permanent cycle; needs a multiplicative structure, or the products as rows. (3) Extensions:
@@ -129,7 +132,7 @@ As proposed in `conditional-stems.md` §6: one line below the argument, a link t
 |---|---|---|
 | C naturality (built) | – | everything |
 | D 109 at 2 (built) | C | E |
-| E 3-primary | `Rows.lean` for any prime | D |
+| E 3-primary (built, without the products) | – | D |
 | F 94, 93 | a second reader for 94 | everything |
 | G boundary theorem | C, the lists of E | F |
 | H, checker for LWX | C, G; the count of rows first | – |
@@ -146,6 +149,6 @@ The five rules of `conditional-stems.md` §8, and three from the work on 110 at 
 
 ## 6. For Konrad to decide
 
-1. Whether to stop here, or to go on with one of E to H.
+1. Whether to stop here, or to go on with one of F to H, or with the products of E.
 2. The wording for the site (I), before anything is shown.
 3. Whether the inputs should also be read by a person outside; for the seven inputs of 110 at 2 this is perhaps the most useful single question to an expert.
