@@ -236,7 +236,7 @@ export function classesModTau(data, overC) {
 /** The name of a class, else its place. */
 export const placeOr = (c) => c.label ?? `(${[c.stem, c.f, c.w].filter((x) => x !== null).join(", ")})`;
 
-/** The rows of scripts/mod_tau_tables.py as classes. `through`: d_r = 0 is proved only up to this r, else null. `cells`: stem and weight of the cells; `inf`: in an h₀-tower without end over one. */
+/** The rows of scripts/tables/mod_tau_tables.py as classes. `through`: d_r = 0 is proved only up to this r, else null. `cells`: stem and weight of the cells; `inf`: in an h₀-tower without end over one. */
 function withDifferentials({ rows }, cells) {
   const cs = rows.map(([stem, f, w, , h0, h1, h2, page, target, goesOn, through], i) => ({
     i,

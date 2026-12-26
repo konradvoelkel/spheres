@@ -50,7 +50,8 @@ def test_known_cells(records: dict[str, dict[str, Any]]) -> None:
     assert letter(unstable, 32, 5) != "W"  # only at 2 and 3
     stable = records["classical_stable"]
     assert letter(stable, 84) == "W"
-    assert letter(stable, 85) == "t"  # a bound only
+    assert letter(stable, 85) == "W"  # concluded here, 2026-12-26
+    assert letter(stable, 86) == "t"  # a bound only
     assert letter(records["classical_su"], 12, 5) == "W"  # Z/360
     assert letter(records["motivic_stable"], 3, 3) == "W"  # Milnor-Witt
 

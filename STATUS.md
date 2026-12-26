@@ -12,34 +12,34 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | What | Count |
 |---|---|
 | Atlases | 21: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale, classical_su, classical_so, classical_sp, exceptional, c2_su, c2_spin, c2_sp, c2_exceptional, motivic_sl, motivic_sp, motivic_spin, motivic_exceptional, classical_spectra |
-| Entries | 108 (proved 84, open_unknown 24) |
-| Families | 246 |
+| Entries | 113 (proved 89, open_unknown 24) |
+| Families | 247 |
 | Tables | 102, with 5474 values |
 | Rules | 71 |
 | Maps | 70 |
 | Map rules | 114 |
-| References | 307 (4 not yet seen) |
+| References | 312 (4 not yet seen) |
 | Techniques | 33 |
 | Notes | 70 (interpretation 31, beyond 20, numerology 19) |
-| Problems | 22 (proved 9, open 6, partly 6, refuted 1) |
+| Problems | 23 (proved 9, partly 7, open 6, refuted 1) |
 | Errata | 117 (resolved 111, open 6) |
 | Efforts | 119 (formalization 97, tool 22; 46 partly unconfirmed) |
 | Formalization targets | 19 |
-| Lean statements | 4657 generated; 338 items without a statement (spectrum 229, symbol 25, map 22, c2_group 21, localized 21, exceptional 8, index 6, bound 2, direct_sum 2, qualifier 2); 636 open values, counted as open |
+| Lean statements | 4663 generated; 338 items without a statement (spectrum 229, symbol 24, localized 22, map 22, c2_group 21, exceptional 8, index 6, bound 2, direct_sum 2, qualifier 2); 636 open values, counted as open |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 
 | Section | `citation_checked` | `unverified` |
 |---|---:|---:|
-| Entries | 107 | 1 |
-| Families | 244 | 2 |
+| Entries | 112 | 1 |
+| Families | 245 | 2 |
 | Tables | 101 | 1 |
 | Rules | 71 | 0 |
 | Map rules | 113 | 1 |
 | Exact sequences | 8 | 0 |
 | Maps | 70 | 0 |
 | Notes | 66 | 4 |
-| Problems | 22 | 0 |
+| Problems | 23 | 0 |
 | Errata | 117 | 0 |
 <!-- status-numbers:end -->
 
@@ -56,7 +56,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | `efforts`, `formalization_targets` | formalizations and computational tools elsewhere, each checked against its sources on a date; targets for autoformalization; on `/lean/` and `/tools/others/` | `tests/test_efforts.py`, E090 |
 | `service/` | the write path (SPEC §14): public API, moderation with Claude drafts, publisher, local dev runner | `tests/test_service.py` (fake Claude only), Playwright write-path tests against `service.dev`, Caddy in a container in front of `service.mod` |
 | `scripts/lit.py` (its parts in `scripts/literature/`), `research/literature/` | the literature campaign: crawl, triage, read, mechanical checks, proposals; campaign data local and gitignored | `tests/test_lit.py` (offline) |
-| `scripts/pdf_library.py` | keeps a local folder with the PDF of every cited work, its index, and the list of papers at hand that the atlas does not cite; nothing of it is in git | `tests/test_pdf_library.py` |
+| `scripts/literature/pdf_library.py` | keeps a local folder with the PDF of every cited work, its index, and the list of papers at hand that the atlas does not cite; nothing of it is in git | `tests/test_pdf_library.py` |
 | `scripts/frontier.py` | the unknown cells ranked for a literature search | `tests/test_frontier.py` |
 | `scripts/find_leads.py`, `scripts/leads_pr.py`, `scripts/leads_gate.py` (shared code in `scripts/leads/`) | the leads pipeline (`research/leads-pipeline.md`): daily leads from arXiv, OpenAlex and GitHub without AI (live); a weekly pull request drafted and reviewed by Claude, and its merge gate (off) | `tests/test_leads.py`, `tests/test_leads_pr.py` (replayed answers, fake Claude, fake GitHub) |
 | `scripts/apply_contribution.py` | applies a contribution file to `data/atlas.yaml` | `tests/test_service.py`, fixture `tests/fixtures/contribution_ok.yaml` |
@@ -107,7 +107,7 @@ and C (Claude drafts and reviews a pull request) are off (`research/leads-pipeli
   (`MotivicCompletion.lean`); that a completion exists is not proved in Lean, and none of these statements is proved.
 - Also in Lean, but not a statement of the atlas: the dimension of $\operatorname{Ext}^{s,t}(\mathbb{F}_2,\mathbb{F}_2)$ over the Steenrod algebra for
   $t\le30$, over $\mathbb{C}$ and modulo τ in the same range (`MotivicBitExtMore.lean`, `MotivicBitExt.lean`, from the output of `cmot`), from a resolution found by a program and checked by the kernel, on the three standard axioms.
-- What the definitions rest on (SPEC §5.1 in detail, the open comparisons in `TODO.md`):
+- What the definitions rest on (SPEC §5.1 in detail, the open comparisons in `research/lean-plan.md` §3.8):
 
   | Area | Defined here | Proved about it | Not proved |
   |---|---|---|---|

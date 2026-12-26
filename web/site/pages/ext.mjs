@@ -44,6 +44,19 @@ const ALGNOV_ALONE = [
   ["144", "143, 144", "4 (74): d₃"],
   ["148", "147, 148", "17 (76): d₃"],
   ["150", "149, 150", "11 (76): d₃"],
+  ["153", "152, 153", "18 (80): d₃"],
+  ["155", "154, 155", "5, 6 (80): d₄"],
+  ["157", "156, 157", "5, 6 (81): d₃"],
+  ["158", "157, 158", "5, 6, 7 (80): d₃"],
+  ["159", "158, 159", "7 (82): d₃"],
+  ["160", "159, 160", "17 (84): d₃"],
+  ["161", "160, 161", "15 (84): d₃"],
+  ["163", "162, 163", "7 (84): d₃"],
+  ["165", "164, 165", "3, 4 (84): d₄; 5 (85): d₃"],
+  ["166", "165, 166", "18 (84): d₄"],
+  ["172", "171, 172", "4 (88): d₅"],
+  ["175", "174, 175", "83 (88): d₃"],
+  ["176", "175, 176", "7 (91): d₃"],
 ];
 
 export const zenodo = (n, name) => `<a href="https://zenodo.org/records/${n}">${name}</a>`;
@@ -82,10 +95,10 @@ const checks = (c) =>
   (c ? "this is" : "this is, at τ = 1,") +
   ` the part of <a href="${LARGE.path}">the large table</a> up to stem ${LAST_STEM}, where it has every class. No chart was copied. ` +
   `It agrees with published data ${c ? `(${zenodo(6987157, "Isaksen–Wang–Xu")})` : `(${zenodo(8021736, "Beauvais-Feisthauer–Chatham–Chua")})`}, and up to stem + filtration 60 with ` +
-  `${REPO ? `<a href="${REPO}/blob/${B.version.commit}/scripts/ext_motivic.py">a second program of the atlas</a>` : "a second program of the atlas"}, ` +
+  `${REPO ? `<a href="${REPO}/blob/${B.version.commit}/scripts/tables/ext_motivic.py">a second program of the atlas</a>` : "a second program of the atlas"}, ` +
   `whose tables are <a href="/data/ext/classical-2.json" download>classical-2.json</a> and <a href="/data/ext/motivic-c-2.json" download>motivic-c-2.json</a>.</p>` +
   `<h2 id="names">The names</h2><p>They are those of ${zenodo(6987157, "Isaksen–Wang–Xu")}, whose chart over ℂ has the same classes. ` +
-  `${REPO ? `<a href="${REPO}/blob/${B.version.commit}/scripts/ext_names.py">A program</a>` : "A program"} finds which class has which name, from the degree, the ` +
+  `${REPO ? `<a href="${REPO}/blob/${B.version.commit}/scripts/tables/ext_names.py">A program</a>` : "A program"} finds which class has which name, from the degree, the ` +
   "torsion and the products with h₀, h₁, h₂. Where several classes share a place a name can belong to more than one of them: f₀ in stem 18, " +
   "for example, is as good a name for f₀ + h₀²h₂h₄. So there a name means the class only up to " +
   (c ? "multiples of τ and classes killed by a smaller power of τ" : "classes that over ℂ have a larger weight") +
@@ -392,11 +405,11 @@ page(EXT.motivic.path, {
       `every bound, by at most a factor ${powerOf2(Math.max(...[...BOUND_WITHOUT_TMF].map(([k, b]) => b - LARGE.stems.get(k).bound)))}.</li></ul>` +
       "<p>As a test the program was run with the known d₃ only up to stem 0, 30, 40, 60, 75 and 80. Up to stem 90 it never found a differential " +
       `that the published tables do not have. From stem 91 on nothing it found contradicts the dataset of Lin, Wang and Xu (${zenodo(14272279, "Zenodo 14272279")}): ` +
-      "d₂ has the same rank in every place where they have it. d₃ has it in 1,230 of the 1,231 places where both decide it (in 345 it is not zero). In the last place, in stem 173, they list a d₃ whose target is already hit by a d₂ of the " +
+      "d₂ has the same rank in every place where they have it. d₃ has it in 1,235 of the 1,236 places where both decide it (in 348 it is not zero). In the last place, in stem 173, they list a d₃ whose target is already hit by a d₂ of the " +
       `${zenodo(8021736, "published table")}, which is undecided in theirs. And nowhere does the program find more differentials than their data allow. Their data end at stem + filtration 261 ` +
       '(<a href="https://arxiv.org/abs/2412.10876">arXiv 2412.10876</a>). No person has refereed the argument yet.</p>' +
       "<p>The table of <code>algnov</code> has all 2,436 differentials of the published machine table, each from the same place with the same length, and its E₂ is " +
-      "what the table over ℂ predicts in all 26,997 degrees up to stem 150. This compares numbers in each degree, not names of classes. The method is the one of the " +
+      "what the table over ℂ predicts in all 42,195 degrees up to stem 180 that this table reaches. This compares numbers in each degree, not names of classes. The method is the one of the " +
       "published table, Guozhen Wang’s, and no person has reviewed the program.</p>" +
       "<p>What some of the bounds rest on. This list and the table below it are about the bounds without tmf, the column <code>bound</code> of the file; the pages show " +
       "<code>bound_with_tmf</code>.</p><ul>" +
@@ -411,13 +424,16 @@ page(EXT.motivic.path, {
       "<li><strong>126 and 127:</strong> the differentials of the cofibre on the tower of h₀ in stem 127. That all but eight of its 64 classes do not survive is " +
       "a theorem: the group Ext¹ there has order 2⁸. The lengths of the differentials come from <code>algnov</code>; Lin, Wang and Xu have the same ones " +
       "up to filtration 25. Without them the bounds are 2⁸⁰ and 2⁹⁴.</li>" +
-      "<li><strong>120, 121, 130 to 134, 139 to 144 and 147 to 150:</strong> differentials of the cofibre from stems beyond 120, from <code>algnov</code> alone. " +
-      "The atlas knows no published table to compare them with. The next table names them.</li>" +
+      "<li><strong>158 and 159:</strong> in part on the tower of h₀ in stem 159, in the same way; there six of its classes survive, since Ext¹ has order 2⁶. Without the " +
+      "differentials from this tower the bounds are 2⁷⁷ and 2⁸⁰.</li>" +
+      "<li><strong>120, 121, 130 to 134, 139 to 144, 147 to 150, 152 to 166, 171, 172 and 174 to 176:</strong> differentials of the cofibre from stems beyond 120, from <code>algnov</code> alone. " +
+      "The atlas knows no published table of the cofibre to compare them with. The next table names them. From 34 of its 38 places Lin, Wang and Xu have a differential of the same length in the sphere; " +
+      "from stem 121 they have a shorter one, and in three places (stems 140, 166 and 172) theirs is undecided.</li>" +
       "<li><strong>123 to 125:</strong> a d₃ from stem 124, filtration 7, a d₄ from stem 125, filtration 6, and two d₃ from stem 126, filtrations 4 and 6. " +
       "Lin, Wang and Xu have differentials of the same length in the sphere from these places.</li></ul>" +
-      "<p>The 19 places in the cofibre of τ whose differentials come from <code>algnov</code> alone and carry a bound beyond stem 117. Without any one of them the two bounds " +
-      "in its row are higher by a factor 2. No other differential from <code>algnov</code> alone beyond stem 127 is needed. From stem 151 on, where the table " +
-      "of <code>algnov</code> ends, the bounds rest on d₂ and d₃ alone.</p>" +
+      "<p>The 38 places in the cofibre of τ whose differentials come from <code>algnov</code> alone and carry a bound beyond stem 117. Without any one of them the two bounds " +
+      "in its row are higher by a factor 2. No other differential from <code>algnov</code> alone beyond stem 127 is needed, except on the " +
+      "tower in stem 159.</p>" +
       '<div class="tablewrap"><table><thead><tr><th scope="col">From stem</th><th scope="col">Bounds</th>' +
       '<th scope="col">Filtration (weight): differentials</th></tr></thead><tbody>' +
       ALGNOV_ALONE.map(
@@ -426,7 +442,7 @@ page(EXT.motivic.path, {
       "</tbody></table></div><p>" +
       (REPO
         ? `<a href="${REPO}/blob/${B.version.commit}/research/stem-bounds.md">The argument</a> · ` +
-          `<a href="${REPO}/blob/${B.version.commit}/scripts/ext_bounds.py">the program</a> · `
+          `<a href="${REPO}/blob/${B.version.commit}/scripts/tables/ext_bounds.py">the program</a> · `
         : "") +
       '<a href="/data/ext/stem-bounds-2.json" download>the bounds [JSON]</a></p>\n' +
       `<h2 id="ranges">The stems ${[...RANGES.keys()][0]} to ${[...RANGES.keys()].at(-1)} by the dataset of Lin, Wang and Xu</h2>` +

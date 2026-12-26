@@ -139,7 +139,7 @@ page("/ext/explainer/", {
     '(<a href="/about/#how-the-content-is-made-and-checked">how that is done</a>)</td><td>Whether the published proof ' +
     "is right; the atlas reads statements, not proofs</td></tr>" +
     '<tr><th scope="row">A table from the atlas\'s own programs</th><td>Numbers nobody has published: Ext over ℂ up to ' +
-    `stem + filtration ${LARGE.tmax}, and the differentials of Cτ to stem 150. Both agree with every published table ` +
+    `stem + filtration ${LARGE.tmax}, and the differentials of Cτ to stem 180. Both agree with every published table ` +
     "on the whole common range, which is checked in each run</td><td>Nothing on its own. No person has refereed either " +
     "program. On the pages such a table is labelled <a href=\"/ext/#labels\">computation by the atlas</a>, and <em>Lean-verified</em> in the range that Lean has checked. A value that rests only on them may enter the atlas, marked as computed here and not found in the literature: " +
     "weaker than a preprint, better than nothing. So far there is none; what the programs gave appears as bounds that name what they rest on</td></tr>" +

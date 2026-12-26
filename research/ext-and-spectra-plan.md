@@ -33,7 +33,7 @@ No page of their own, because a rule between atlases says it all or an input is 
 
 ## 3. Why the ℂ-motivic resolution is the classical one with weights (ours, tested)
 
-`scripts/ext_motivic.py` rests on this argument.
+`scripts/tables/ext_motivic.py` rests on this argument.
 
 The dual Steenrod algebra over ℂ is the subring $\mathbb{F}_2[\tau][\zeta_i,\tau^{-1}\zeta_i^2]$ of $\mathbb{F}_2[\tau,\tau^{-1}][\zeta_1,\zeta_2,\dots]$ (Dugger–Isaksen, arXiv 0901.1632, §2, read). With τ = 1 it is the classical dual algebra.
 Give $\zeta_i^{2b+e}$, $e\in\{0,1\}$, the weight $b(2^i-1)+e(2^{i-1}-1)$. Then the classical monomials, each with the power of τ that its weight fixes, are a basis over $\mathbb{F}_2[\tau]$. So a map of graded free modules is a classical map that respects the
@@ -42,7 +42,7 @@ that **no exponent of τ is negative**, in the differentials and in the contract
 
 Tested: such a contraction exists for $t\leq60$; at τ = 1 the table is the classical one computed without weights (`tests/`). In Lean the statement for $t\leq30$ is proved from such a certificate (`research/verified-programs.md`).
 
-**Over ℝ this fails**: τ is not central there ($\eta_R(\tau)=\tau+\rho\tau_0$, from memory). So `scripts/ext_motivic_r.py` computes a resolution over $\mathbb{F}_2[\tau,\rho]$ directly, with the motivic Adem relations.
+**Over ℝ this fails**: τ is not central there ($\eta_R(\tau)=\tau+\rho\tau_0$, from memory). So `scripts/tables/ext_motivic_r.py` computes a resolution over $\mathbb{F}_2[\tau,\rho]$ directly, with the motivic Adem relations.
 
 ## 4. Decisions in force
 
@@ -63,7 +63,7 @@ Konrad, 2026-12-21, all as proposed:
 
 ## 5. Open: Ext, differentials, extensions
 
-- **P6, over ℂ.** Differentials and hidden extensions as items, first to stem 22, so that $E_\infty$ and the extensions give exactly the values the atlas has. Classically this is done at 2 by another way: `scripts/low_stems.py` derives the
+- **P6, over ℂ.** Differentials and hidden extensions as items, first to stem 22, so that $E_\infty$ and the extensions give exactly the values the atlas has. Classically this is done at 2 by another way: `scripts/tables/low_stems.py` derives the
   groups to stem 29 (SPEC §13.52).
 - **P7, over ℝ.** Ext, the printed tables of differentials and hidden extensions, and the groups they give in part are in (SPEC §13.58). Open: whether Tables 5, 7 and 8 of Belmont–Isaksen are complete, and the stable groups in coweights 8 to 11 from
   stem 14 on.

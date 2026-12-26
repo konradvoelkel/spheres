@@ -101,7 +101,7 @@ export const GU = atlases.classical_unstable,
 export const EFFORTS = B.efforts || [];
 
 // The literature campaign's leftovers as a download for helpers and their agents (Konrad, 2026-12-07: a data file,
-// not a page, temporary, not part of the data package); written by scripts/reading_list.py, shown only if present.
+// not a page, temporary, not part of the data package); written by scripts/literature/reading_list.py, shown only if present.
 export const READING_LIST_FILE = join(ROOT, "web/contribute/reading-list.json");
 export const READING_LIST = !existsSync(READING_LIST_FILE) ? null : JSON.parse(readFileSync(READING_LIST_FILE, "utf8"));
 

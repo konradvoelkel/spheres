@@ -1,5 +1,5 @@
-"""Products in Ext over R (scripts/ext_motivic_r_products.py), and the groups that the Adams spectral sequence over R forces
-(scripts/ext_motivic_r_adams.py, scripts/ext_motivic_r_groups.py) against the groups that the atlas has from C2."""
+"""Products in Ext over R (scripts/tables/ext_motivic_r_products.py), and the groups that the Adams spectral sequence over R forces
+(scripts/tables/ext_motivic_r_adams.py, scripts/tables/ext_motivic_r_groups.py) against the groups that the atlas has from C2."""
 
 from __future__ import annotations
 

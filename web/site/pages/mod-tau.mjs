@@ -185,7 +185,7 @@ for (const p of PAGES) write(
     '<h2 id="sources">Where the table comes from</h2><p>The atlas computed it with <a href="/tools/#algebraic-novikov">its program <code>algnov</code></a>, by the method of Guozhen Wang: ' +
     "the spectral sequence is isomorphic to the algebraic Novikov spectral sequence, which is algebra " +
     `(${arxiv("1809.09290", "Gheorghe–Wang–Xu", "Theorem 1.17")}). ` +
-    `${file("scripts/mod_tau_tables.py", "A program")} then chose the basis and the names, with the maps from and to <a href="${EXT.motivic.path}">Ext over ℂ</a>, which a second program computed. ` +
+    `${file("scripts/tables/mod_tau_tables.py", "A program")} then chose the basis and the names, with the maps from and to <a href="${EXT.motivic.path}">Ext over ℂ</a>, which a second program computed. ` +
     `Isaksen, Wang and Xu published the first table of this kind (${zenodo(6987227, "Zenodo 6987227")}); ours finds all 2,436 differentials of their machine table. In three rows of their ` +
     'table of names, in the stems 82, 83 and 91, <a href="/corrections/iwx_cofibre_tau_products_82_83_91/">we do not understand the products</a>. ' +
     `${p.first ? "This page shows our result there." : "None of them is in the range of this page."}</p>` +

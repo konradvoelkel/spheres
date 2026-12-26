@@ -32,6 +32,11 @@ main.sided .ext-chart.fits {
   stroke: var(--t-c2);
   stroke-width: 0.6;
 }
+.ext-chart .height {
+  stroke: var(--muted);
+  stroke-width: 0.8;
+  stroke-dasharray: 8 4;
+}
 .ext-chart .tau {
   stroke-dasharray: 3 2;
 }

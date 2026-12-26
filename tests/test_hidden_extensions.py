@@ -1,4 +1,4 @@
-"""scripts/hidden_extensions.py on a part of the tables: known extensions in the stems 20 to 23, and Q_2 in stem 57."""
+"""scripts/stems/hidden_extensions.py on a part of the tables: known extensions in the stems 20 to 23, and Q_2 in stem 57."""
 
 from __future__ import annotations
 

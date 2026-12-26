@@ -2,7 +2,7 @@
 
 For somebody who programs in Lean and wants to continue the library in `lean/`. How to build it, prove a statement and raise the pin is in
 [`lean/README.md`](../lean/README.md); how files are written, in [`lean/STYLE.md`](../lean/STYLE.md); what each definition says and what about it is
-not proved, in `SPEC.md` §5.1; the current counts, in `STATUS.md`. Small open points of single files are in `TODO.md`.
+not proved, in `SPEC.md` §5.1; the current counts, in `STATUS.md`. Small open points of single files are in §3.8.
 
 It replaces nine older notes (`lean-track-plan.md`, `lean-next-steps.md`, `lean-superstructure.md`, `lean-refactoring.md`, `tauceti-plan.md`,
 `interim-plan.md`, `lane-handovers.md`, `lean-wanted-lemmas.md`, `cloud-work-packages.md`) and `tauceti-prs/`; git has them, for example
@@ -148,7 +148,7 @@ record.
 Give each a named `Prop` in one place, with its source and locator, and use it as a hypothesis where a statement needs it: that our $\pi_{a,b}$ is Morel's
 (`R X` is a motivic fibrant replacement); that the stable equivalences of $\mathbb{P}^1$-spectra are the $\pi_{*,*}$-isomorphisms (Jardine, *Motivic symmetric
 spectra*, locator not checked), and the same for $C_2$; that `η` is the Hopf map; Elmendorf's comparison for $C_2$-spaces; that the realization maps come from a
-functor; that completions exist; `GW` in characteristic 2; `GW00EqGWSm` and `GW1Comparison` (they exist as Props). `TODO.md` has the details under "behind …".
+functor; that completions exist; `GW` in characteristic 2; `GW00EqGWSm` and `GW1Comparison` (they exist as Props). §3.8 has the details under "behind …".
 
 ### 3.3 Less to rebase
 
@@ -275,6 +275,100 @@ of the build before stating 1,864 and 5,100 classes.
 - **References**: many files in `Foundations/`, `Classical/`, `Steenrod/` and `ForTauCeti/` have no References section; it needs reading at a locator. The docstring of
   `MotivicSpectrum` should say that the definition is meant for noetherian bases of finite dimension (ours).
 
+### 3.8 Open points of single files
+
+Moved here from `TODO.md` on 2026-12-26. What a definition rests on and what about it is not proved is in `SPEC.md` §5.1.
+
+- Unstable C₂ (`Equivariant.lean`, `RepSphereSmash.lean`, `EquivariantSmash.lean`, `EquivariantHomotopy.lean`,
+  `EquivariantSuspension.lean`, `EquivariantStable.lean`, `EquivariantFixedPoints.lean`, SPEC §5.1.2): that `C2StablePi` does not depend on the start of its sequence, and
+  that `c2Stab` is a homomorphism for `a > b` and does not depend on the term it goes through; the underlying map of the stable stems:
+  both suspensions are compared with TauCeti's up to coordinate permutations (`EquivariantUnderlying.lean`), what is open is
+  the sign suspension for `b = 0` (`S^{0σ} = S⁰`, smashing with the south pole), that the two permutations act by `±1`
+  on the stable stems, and with that a cocone of the underlying maps on the `ρ`-suspensions, up to signs. For the fixed-point map `c2StableFixedPoints`: that it commutes with `c2Stab` and the unstable
+  `c2FixedPoints` (the same two identities, through `c2SuspensionIter` and `c2SignSuspensionIter`), and the proofs of
+  `fixed_points_split`, `fixed_points_onto_2w` and `fixed_points_split_2w`.
+- Refactoring towards mathlib (§3.3, §3.7). Konrad decides when a file of
+  `research/lean-upstream.md` goes upstream. Small things left:
+  - `essentiallySmall_homologicalComplex` (`GrothendieckWittSheaf.lean`), `isDistinguishedAt_of_dvd`, `prime_coe`: TauCeti has
+    them, in modules that are not built in our copy of its package. The first switch is compiled, one import for about 50 lines.
+  - `DualSteenrod` (`Theory/Steenrod/`): TauCeti has the same bialgebra as `MilnorHopfAlgebra (ZMod 2) 2`, with an antipode; replace ours
+    (`research/lean-upstream.md`, "Since the pin of 2026-12-24").
+  - Two names for one theory: `milnorWittTheory n` and `milnorWittResidueTheory.unramifiedTheory n`.
+  - Casts along equal degrees exist several times: `SpherePi.castHom`, `castHom₂`, `SpherePi.cast` and `spherePiCast`; `C2Pi.cast` and
+    `C2Pi.castHom`; `sphereCast` and `sphereCongr`. One multiplicative homomorphism each would do (definitions change).
+  - `stablePiSequence` next to the sphere spectrum's `piSequence` (equal by `rfl`).
+- Motivic sheaves (`SmoothNisnevich.lean`, SPEC §5.1.4): that `Sm/k` of finite type gives the same sheaves.
+- Behind $\mathbf{KQ}$ (`HermitianKSpectrum.lean`): the four steps of its header that identify it with the spectrum of
+  the literature. The first to try: the space of the contractible complexes is contractible.
+- Behind the effective cover (`EffectiveCover.lean`): that $E\to E^{lf}$ is a $\pi_{*,*}$-isomorphism, and that
+  $f_0E\to E^{lf}$ is one on $\pi_{s,w}$ for $w\ge0$.
+- Behind `EtaPeriodicPi` (`EtaMotivic.lean`, SPEC §5.1.6): that `η` is the Hopf map (the map `η` on
+  `StablePi` and the agreement of the two colimits are proved, `EtaPeriodicComparison.lean`).
+- "rationally 0" done properly (Konrad, 2026-12-19): for now a sheaf of groups is "rationally 0" when every section is locally of
+  finite order (decision 36 of `research/lean-plan.md`), and the cells of sheaves of pointed sets have no statement. Later a real
+  rationalization of sheaves of nilpotent groups and of pointed sets (mathlib has no localization of nilpotent groups), with the present
+  reading as a lemma about it.
+- On hermitian K-theory: the comparisons `GW00EqGWSm` and `GW1Comparison` are Props, neither proved nor assumed; the comparison in negative degrees is later (`research/lean-k-theory-sheaves.md` §3).
+- Motivic homotopy theory (`MotivicHomotopy.lean`, `MotivicHomotopySet.lean`, `MotivicPoint.lean`, SPEC
+  §5.1): `π_{a,b}` is a definition at all three levels (`a ≥ b` sets, `a ≥ b + 1` groups, `a ≥ b + 2` abelian), and
+  the set level is the underlying sheaf of sets of the group level.
+  Open, in the order of what a statement needs first:
+  the comparison of the abelian level with the other two (the presheaves of groups are commutative for `a ≥ b + 2`,
+  `isCommPresheaf_motivicPiPresheaf`; the abelian level is still the sheaf of the abelianizations);
+  functoriality of the three sheaf levels of `π_{a,b}` in `X` (the presheaves of groups are functorial,
+  `MotivicNaturality.lean`; the presheaves of sets are not yet), and base change of spaces along `S' ⟶ S` (the
+  spheres are pulled back from `Spec ℤ` by construction, not by a lemma);
+  the base point of the set level (a sheaf of pointed sets);
+  for the point (`MotivicPoint.lean`: the presheaves for `a ≥ b + 1` are trivial and the abelian sheaf is zero): the
+  degrees `a = b` (that homotopic maps agree on `π₀`, and the end of the long exact sequence of the homotopy fibre),
+  and that its sheaves of groups and of sets are trivial as sheaves.
+  What the definition rests on and is not formalized: the weak equivalences and the model structure (Nisnevich-local,
+  then `𝔸¹`-local; that `R X` is a fibrant replacement and `[S^s ∧ V₊, X] = π_s(R X(V))`), the homotopy category
+  (mathlib's localization; the ∞-category by TauCeti's localization of quasicategories; the stable one is defined,
+  see the next item), that the homotopy fibre of
+  `Z(𝔾_m × −) ⟶ Z` is the derived `𝔾_m`-loops (behind the kernel formula; the splitting of its long exact sequence is
+  proved, `MotivicLoopsPi.lean`), that the maps over all of the site have the same injective objects as the
+  small set of representatives, and that the sheaves on `SmFtSite` (finite type) and on all of `Sm/k` agree (cover
+  density).
+- Behind the realizations (`RealizationMaps.lean`, `StableRealization.lean`, `StableC2Realization.lean`, SPEC §5.1.9): that they are the maps of a realization functor on the homotopy categories,
+  with the signs; their naturality; that the stable ones commute with the stabilizations (the complex one up to a sign).
+- Behind the `ℓ`-completed spheres (`BousfieldKan.lean`): that the completion is a Kan complex, and the
+  cosimplicial identities of the resolution (the definition does not use them).
+  For the real `stab_motivic` (`MotivicStabilization.lean`): that the simplicial and the `𝔾_m`-suspension commute,
+  so that the stabilization does not depend on the sphere `S^{2M,M}` it goes through; a map out of the group level
+  `a = b + 1`.
+- Behind the definition of the stable motivic homotopy sheaf `StablePi` (SPEC §5.1.6;
+  `MotivicStable.lean`, the colimit of `π_{s+2n, w+n}(S^{2n,n})` along the suspension maps). Not formalized: that
+  the colimit does not depend on the start; for `SH(S)` (`MotivicSpectrum.lean`, the localization of the spectra at
+  the `π_{*,*}`-isomorphisms): small hom-sets, its structure (triangulated, monoidal, `Σ^{s,w}`) and
+  `π_{s,w}(E) = [Σ^{s,w} 𝟙, E]` in it. To read, not yet checked against a locator: that the stable equivalences of
+  `ℙ¹`-spectra are the `π_{*,*}`-isomorphisms (Jardine, *Motivic symmetric spectra*), which the definition rests on.
+  Not needed for the definition, open as a comparison: the generating maps over all of the site have the same
+  injective objects as those over the representatives (isomorphic squares give isomorphic generators), and the left
+  Kan extension of a generating map along `𝔾_m × −` is the generating map over `𝔾_m × U`; together they say that the
+  `J` closed under `𝔾_m × −` has the same injective objects as the generating maps.
+- The stable J-homomorphism: it is defined in Lean (`stableJHom`, `Theory/Groups/JStableHom.lean`), but the generator does not know it.
+  Connect it, and the rules `j_so_injective` and `j_so_surjective` get statements (their proofs are Adams' theorems).
+- Open problems with two stated alternatives (stems 70, 71, 82–87) as Lean statements.
+- Ext in Lean beyond t ≤ 30 (over ℂ, classical, modulo τ): the fast check (`MotivicBitCheck.lean`) stops at 30 because it encodes ξ₁ to ξ₄ only. Next: a fifth variable, rows by weight and
+  only modulo τ, one proof per degree; from t = 34 on `pairCheck` must allow units with a higher power of τ. The plan and the measurements are in `research/verified-programs.md` §7.
+- `fixed_points_split` ($s>2w$) by the section $F(t,u,v)=f(t,u)\wedge f(t,v)$, additive because $t$ is shared (sharing more coordinates gives
+  the smaller weights; needed at one stage past Freudenthal's range only), and `fixed_points_onto_2w` by $f\wedge f$ in the same file. To build:
+  $S^n\wedge S^n$ with the swap as $S^{2n,n}$, and the degree of the diagonal on fixed points.
+- PaperLib reused without depending on it (efforts `paperlib_*`):
+  mirror its `adamsDenom` to kernel-check the values of `adamsM` (`Core.lean`) for $s=4,\dots,22$ (mathlib only,
+  Apache-2.0 attribution).
+  Each definition is read for fidelity before it is mirrored (PaperLib is
+  machine-generated).
+- Upstream (Konrad, 2026-12-10): offer `Equivariant.lean`, `RepSphereSmash.lean`,
+  `EquivariantSmash.lean`, `EquivariantHomotopy.lean`, `EquivariantSuspension.lean` and `EquivariantStable.lean` to TauCeti, later to mathlib; first their conventions (file layout, naming, `module`, docs) and whether the based
+  equivariant mapping space belongs in `Topology/Homotopy/Equivariant`.
+- TauCeti (SPEC §5.4): move the nightly tag when TauCeti's
+  HomotopySpheres roadmap lands the stems 1–6 (9.1–9.4) or the seventh stem (9A.1), and prove the matching cells. If it lands Freudenthal (3A.4), compare with `Freudenthal.lean` and keep one proof.
+- The formalized Stacks project: not a dependency; re-check when
+  it publishes tags and an olean cache, or shares a mathlib commit with a TauCeti tag.
+- Mathlib asks for the `module` keyword in importing files (warning only); adopt when stubs need `public` exports.
+
 ## 4. Working rules
 
 `STYLE.md` has the rules for a file. Besides them:
@@ -307,6 +401,7 @@ build them one by one the same way.
 | | one `#print axioms` per statement took 45 minutes in all | `lean/AxiomAudit.lean`, one walk with one cache, 34 s |
 | | the CI build of TauCeti hit the limit of 60 minutes and so never saved its cache | the limit is 120 minutes |
 | 2026-12-25, to `main-2026-12-24` (Lean v4.38.0-rc2), one file | an import missing in `ReflectionMap.lean`; `cubeLeftHalf_update` exists in TauCeti | import added, ours dropped |
+| 2026-12-26, to `main-2026-12-25` (mathlib and Lean unchanged), no file | nothing; `continuous_comp_curry` exists in TauCeti, more general | ours dropped |
 
 After a raise, look for what TauCeti now has (`research/lean-upstream.md` records the searches) and drop ours. Names can collide with another meaning:
 our `Action.OrbitCategory` and TauCeti's `CategoryTheory.Shift.OrbitCategory`.
@@ -346,8 +441,12 @@ replies are in. Who plans to work on something says so by an issue in `TauCetiRo
 uv run python scripts/tauceti_survey.py --since YYYY-MM-DD
 ```
 
-The script sees GitHub only. TauCeti also merges from its own Forgejo server (1,942 of the 5,047 commits between the last two pins, marked `Source-PR: forgejo:…`), so
-read `git log` between two tags too.
+That script sees GitHub only. TauCeti also merges from its own Forgejo server (1,942 of 5,047 commits in four days, marked `Source-PR: forgejo:…`; the number in such a
+commit's title is not a GitHub number, so cite the commit). What landed between our pin and the newest nightly, with the imported modules that changed and the new names that we have too:
+
+```bash
+uv run python scripts/tauceti_pin.py
+```
 
 **Parked:** two small prepared changes, `congrEquiv` is functorial, and naturality of the connecting map δ for any map of fibres $\varphi$ with
 $\varphi\circ\iota'=\iota\circ f$ (it waits for TauCeti#59112). Text and patches: `git show 506d09df:research/tauceti-prs/T2.md`, `T3.md`, made against TauCeti `fb8329992a7`. Only as items of roadmaps:

@@ -2,10 +2,10 @@
  "kind": "E_2 and all differentials of the C-motivic Adams spectral sequence of the cofibre of tau at the prime 2",
  "base": "C",
  "prime": 2,
- "script": "scripts/mod_tau_tables.py",
+ "script": "scripts/tables/mod_tau_tables.py",
  "program": "https://github.com/konradvoelkel/algnov",
  "program_run": [
-  "algnov, scripts/cmot_basis.py, commit a9d38f4-dirty",
+  "algnov, scripts/cmot_basis.py, commit 5cd94ef",
   "stems <= 115, Adams-Novikov filtration s = 2*weight - stem <= 40, differentials d_r with r <= 14"
  ],
  "inputs_sha256": {

@@ -4,7 +4,7 @@
  "q": 44,
  "tmax": 965,
  "complete_to_stem": 42418,
- "script": "scripts/odd_prime_tables.py",
+ "script": "scripts/tables/odd_prime_tables.py",
  "program": "https://github.com/konradvoelkel/oddnov",
  "program_run": {"commit": "51a534e", "digits": 53, "threads": 2, "seconds": 354.0, "gigabytes": 1.3},
  "longest_algebraic_differential": 24,

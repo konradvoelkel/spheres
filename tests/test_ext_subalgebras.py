@@ -1,4 +1,4 @@
-"""Ext over the sub-Hopf algebras A(1) and A(2), classical and over C (`scripts/ext_motivic.py`, `data/ext/`).
+"""Ext over the sub-Hopf algebras A(1) and A(2), classical and over C (`scripts/tables/ext_motivic.py`, `data/ext/`).
 
 Each comparison with the literature names its source and locator; each was read there. Degrees are (stem, f) classically
 and (stem, f, w) over C; a product is a list of [row, p], the sum of tau^p times the class of that row.

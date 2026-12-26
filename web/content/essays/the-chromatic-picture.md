@@ -55,11 +55,71 @@ For $p=5$ the summand has a $\mathbb{Z}_5$ in each degree $8k$, and with the cho
 At odd primes the image of J maps isomorphically onto the positive stems of the local sphere [@Chedalavada2026, p. 3; @Ravenel1984, Theorem 8.10(c) and Remark 8.12].
 The $\beta_t$ become zero, and so do all their multiples, since the local groups in the stems $48t-10$ are zero (our own step).
 
-At height 2 the answer is also computed for $p\ge5$ [@Behrens2012SE2, §1], and [it is far more complicated](/notes/beyond_k2_local_sphere/).
+## With rational coefficients
+
+The $\mathbb{Z}_5$ in degree $-1$ is the first case of a theorem. Tensored with $\mathbb{Q}$, the homotopy groups of $L_{K(n)}S$ form an exterior algebra over $\mathbb{Q}_p$ on classes $\zeta_1,\dots,\zeta_n$, with $\zeta_i$ in degree $1-2i$. This holds for every height and every prime. Work of Lazard and Morava
+suggested it in the 1970s; the proof is in a preprint of 2024 by Barthel, Schlank, Stapleton and Weinstein [@BarthelSchlankStapletonWeinstein2024, Theorem A and p. 2].
+
+| Height | Degrees with a $\mathbb{Q}_p$ |
+|---|---|
+| 1 | 0, $-1$ |
+| 2 | 0, $-1$, $-3$, $-4$ |
+| 3 | 0, $-1$, $-3$, $-4$, $-5$, $-6$, $-8$, $-9$ |
+
+All degrees are 0 or negative, where the sphere itself has only the $\mathbb{Z}$ in degree 0. So the new classes say nothing about a single stem. They belong to the gluing, below.
+
+At height 2 the whole answer is also computed for $p\ge5$ [@Behrens2012SE2, §1], and [it is far more complicated](/notes/beyond_k2_local_sphere/).
 
 ## Putting the heights together
 
 Let $L_nS$ be the localization that keeps the heights $0,\dots,n$. The limit of the tower $\dots\to L_2S\to L_1S\to L_0S$ is the $p$-local sphere [@Ravenel1992Orange, Theorem 7.5.7]. Every nonzero class is seen at some finite stage [@Ravenel1992Orange, (8.6.2)].
+
+One step of the tower is a pullback square: $L_nS$ is glued from $L_{K(n)}S$ and $L_{n-1}S$ along $L_{n-1}L_{K(n)}S$. Hopkins's *chromatic splitting conjecture* predicts how. In its weak form the map $L_{n-1}S\to L_{n-1}L_{K(n)}S$, on $p$-complete spheres, is the inclusion of a summand. In its strong form the
+other summands are listed, one for each product of the classes $\zeta_i$ [@BeaudryGoerssHenn2022, Conjectures 1.1.10 and 1.1.11]. At height 2 and odd $p$ [@BarthelBeaudry2020, Theorem 6.7]:
+
+$$
+L_1L_{K(2)}S\simeq L_1(S^0\vee S^{-1})\vee L_0(S^{-3}\vee S^{-4}).
+$$
+
+| Case | Weak form | Strong form |
+|---|---|---|
+| $n=1$; $n=2$, $p$ odd | true | true |
+| $n=2$, $p=2$ | true | false: two more summands, made from $S/2$ |
+| $n\ge3$ | open | open |
+
+The first two rows are in [@BeaudryGoerssHenn2022, pp. 4–6]. For $n\ge3$ the rational part is settled by the theorem of the last section. A preprint of November 2026 proves the weak form after localization at $K(n-1)$, for odd $p$ if $p-1$ does not divide $n-1$
+[@BarthelMannRaySchlankSengerWeinsteinZhou2026, Corollary B]. The dated steps are on [the page of open problems](/open/#problem-chromatic_splitting_conjecture).
+
+Morava counted what the strong form would mean for $L_nS$: how many copies of $\mathbb{Q}/\mathbb{Z}_{(p)}$ its homotopy groups contain [@Morava2014, §2]. *If* it holds up to height $n$, there are $3^{n-1}$, the first of them in degree $-2n$.
+
+| $n$ | Copies of $\mathbb{Q}/\mathbb{Z}_{(p)}$ in $\pi_*L_nS$ |
+|---|---|
+| 1 | 1 in degree $-2$ |
+| 2 | 2 in degree $-4$, 1 in degree $-5$ |
+| 3 | 4 in degree $-6$, 3 in $-7$, 1 in $-9$, 1 in $-10$ |
+
+The sphere has no such groups. This fits: as $n$ grows they move away below, and the limit of the tower does not see them.
+
+## A lowest height for every class
+
+The $E_2$ page of the [Adams–Novikov spectral sequence](/notes/odd-primes/) is itself put together from heights. The *chromatic spectral sequence* has one column for each $n\ge0$, and a class on line $s$ that comes from column $n$ comes from a group $\mathrm{Ext}^{s-n}(M^n)$
+[@Ravenel2003, Proposition 5.1.8]. Here we call $n$ the height of the class. So $n\le s$.
+
+There is also a bound from below. Morava showed that the cohomology of height $n$ stops: if $p-1$ does not divide $n$, then $\mathrm{Ext}^i(M^0_n)=0$ for $i>n^2$ [@Ravenel2003, 5.1.15]. The reason is a group, the automorphisms of a formal group of height $n$, which is a $p$-adic Lie group of dimension $n^2$. The rest is
+our own step. $M^n$ is reached from $M^0_n$ in $n$ steps, and in each the vanishing carries over by a long exact sequence, because every element is killed by a power of the next $v_i$ [@Ravenel2003, 5.1.16]. So column $n$ ends at line $n^2+n$. At odd $p$ the columns 0 and 1 give nothing in positive stems from line 2 on
+[@Ravenel2003, Theorems 5.2.1 and 5.3.5]. Hence:
+
+**The bound.** At an odd prime, a class on line $s\ge2$ in a positive stem has height at least the smallest $n\ge2$ with $n^2+n\ge s$ or $p-1$ dividing $n$.
+
+| Line $s$ | 2 to 6 | 7 to 12 | 13 to 20 | 21 to 30 | from 31 |
+|---|---|---|---|---|---|
+| height at least, $p=5$ | 2 | 3 | 4 | 4 | 4 |
+| height at least, $p=7$ | 2 | 3 | 4 | 5 | 6 |
+
+At $p=5$ more than half of the groups in [our table](/ext/odd/5/#heights) need height 4. In the stems up to 90 above, no class lies above line 5, and the bound is 2. The first class that needs more is $\alpha_1\beta_1^3$ in stem 121, on line 7. Its factors have the heights 1 and 2, but the product has height at least 3. It survives,
+and it is [the 5-primary part of that stem](/classical-stable/stem/121/).
+
+At $p=3$ the bound is 2 on every line, since $p-1=2$. At $p=2$ it says nothing. And it is a statement about algebra, the $E_2$ page; we do not claim that $\alpha_1\beta_1^3$ becomes zero in $L_2S$.
 
 ## The telescope conjecture
 
@@ -84,4 +144,4 @@ By the thick subcategory theorem [@HopkinsSmith1998, Theorem 7] the conjecture h
 
 No entry of the atlas assumes the conjecture.
 
-What is lost is a guarantee: we no longer know that K(2)-local computations find every family of height 2. The height of a class can be defined by telescopes or by the $L_nS$. The two would agree if the conjecture were true [@Ravenel1992Orange, pp. 76–77]; our sources do not say whether they differ on a class of the stems.
+What is lost is a guarantee: we no longer know that K(2)-local computations find every family of height 2. The height of an element of the stems can be defined by telescopes or by the $L_nS$. The two would agree if the conjecture were true [@Ravenel1992Orange, pp. 76–77]; our sources do not say whether they differ on a class of the stems.

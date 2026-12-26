@@ -1,11 +1,11 @@
-"""The atlas's Ext tables against three published computations (scripts/ext_reference.py cuts them to t <= 60).
+"""The atlas's Ext tables against three published computations (scripts/tables/ext_reference.py cuts them to t <= 60).
 
 - Lin (Zenodo 7865526) and Beauvais-Feisthauer-Chatham-Chua (Zenodo 8021736): the dimension of classical Ext in every
   bidegree.
 - Isaksen-Wang-Xu (Zenodo 6987157): every classical class with its h0, h1 and h2 multiplications, and every C-motivic
   class with its weight and tau-torsion, and the rank of h0, h1 and h2 in every C-motivic tri-degree.
 
-All three are computed independently of scripts/ext_motivic.py, so agreement is a check of the program, not of a copy.
+All three are computed independently of scripts/tables/ext_motivic.py, so agreement is a check of the program, not of a copy.
 """
 
 from __future__ import annotations

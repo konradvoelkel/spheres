@@ -225,7 +225,7 @@ def test_stable_images_are_classes_we_compute(
     for r in (dict(zip(d["columns"], r, strict=True)) for r in d["rows"]):
         if r["generator"]:
             towers[r["stem"]].append(r["order"])
-    # the classes do not show 4 nu kappa-bar = eta^3 kappa-bar in stem 23: h2 g has order 8, not 4 (scripts/low_stems.py)
+    # the classes do not show 4 nu kappa-bar = eta^3 kappa-bar in stem 23: h2 g has order 8, not 4 (scripts/tables/low_stems.py)
     assert sorted(towers[23]) == [2, 2, 4, 16]
     towers[23] = [2, 8, 16]
     for k in range(1, min(LAST, d["last_stem"]) + 1):

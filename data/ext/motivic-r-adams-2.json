@@ -1,6 +1,6 @@
 {
  "kind": "the Adams spectral sequence over R at the prime 2: E_infinity and what it says about the 2-completed stable groups",
- "program": "scripts/ext_motivic_r_adams.py",
+ "program": "scripts/tables/ext_motivic_r_adams.py",
  "input": "Belmont and Isaksen, R-motivic stable stems, arXiv 2001.03606v1: Tables 12 and 13 with Theorems 8.6 and 8.13, Tables 14 to 16",
  "names": "those of Isaksen, Wang and Xu (doi:10.5281/zenodo.6987156, CC BY 4.0) for the class over C that a class reduces to, as in motivic-r-generators-2.json",
  "derivations": "the dimension of the space of maps of the degree of d_2, d_3 that satisfy the Leibniz rule",
@@ -16,7 +16,7 @@
   "possible",
   "classes"
  ],
- "groups": "rank_of_rho: of rho on the page, to the stem below, without Table 14; a group is the list of the exponents of its cyclic summands, [3, 1] for Z/8 + Z/2; `possible` has every group that the rules of scripts/ext_motivic_r_groups.py leave, one: the group is forced",
+ "groups": "rank_of_rho: of rho on the page, to the stem below, without Table 14; a group is the list of the exponents of its cyclic summands, [3, 1] for Z/8 + Z/2; `possible` has every group that the rules of scripts/tables/ext_motivic_r_groups.py leave, one: the group is forced",
  "rows": [
   [4,1,0,0,[[]],[]],
   [4,2,0,0,[[]],[]],
