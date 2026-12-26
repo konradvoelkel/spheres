@@ -90,7 +90,7 @@ def test_the_published_ranges() -> None:
         )
     assert top <= 261  # the last stem + filtration of the data set
     assert exact == {
-        91: 5, 92: 5, 93: 8, 94: 7, 95: 16, 96: 10, 97: 7, 98: 6, 102: 9, 105: 6, 108: 3, 109: 6, 110: 12,
+        91: 5, 92: 5, 93: 8, 94: 7, 95: 16, 96: 10, 97: 7, 98: 6, 101: 7, 102: 9, 105: 6, 108: 3, 109: 6, 110: 12,
     }  # fmt: skip
     # the entries that state only an order agree with the count
     atlas = yaml.safe_load(
@@ -101,7 +101,7 @@ def test_the_published_ranges() -> None:
         for e in atlas["entries"]
         if e["id"].endswith("_two_primary_order")
     }
-    assert set(stated) == {95, 96, 98, 105, 108}
+    assert set(stated) == {95, 96, 98, 101, 105, 108}
     for n, o in stated.items():
         assert o == {"p": 2, "log_min": exact[n], "log_max": exact[n]}
 

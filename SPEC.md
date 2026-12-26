@@ -1676,7 +1676,7 @@ sequences:
 $\operatorname{SU}(n)$, $\operatorname{SO}(n)$ and $\operatorname{Sp}(n)$ act transitively on spheres, and the fibration $G(n-1)\to G(n)\to S^{dn-1}$ ($d=1,2,4$ for $\operatorname{SO}$, $\operatorname{SU}$, $\operatorname{Sp}$) ties their
 homotopy to that of the spheres. They stand under the heading "Groups acting on spheres"; the site's counts of "atlases of spheres" do not include them.
 
-- **Kinds** `classical_su`, `classical_so`, `classical_sp`: target $n$ (the size of the matrices), source $i$, the group at the identity. One grid, $n$ against $i$. The windows go as far as the tables: degree 36 for $\operatorname{SU}(n)$, $n\le12$, and $\operatorname{Sp}(n)$, $n\le6$, partly only at 2; degree 29 for $\operatorname{SO}(n)$, $n\le27$ (at 2, $\pi_{28}(\operatorname{SO}(11))$ and $\pi_{29}(\operatorname{SO}(n))$, $7\le n\le14$, are open in the source).
+- **Kinds** `classical_su`, `classical_so`, `classical_sp`: target $n$ (the size of the matrices), source $i$, the group at the identity. One grid, $n$ against $i$. The windows go as far as the tables: degree 36 for $\operatorname{SU}(n)$, $n\le12$, and $\operatorname{Sp}(n)$, $n\le6$, partly only at 2; degree 36 for $\operatorname{SO}(n)$, $n\le37$, above degree 29 only in the rows $i\le n+13$ (at 2, $\pi_{28}(\operatorname{SO}(11))$ and $\pi_{29}(\operatorname{SO}(n))$, $7\le n\le14$, are open in the source).
 - **Stable range.** $\pi_i(G(n))$ is Bott's group for $i<d(n+1)-2$.
 - **Maps.** `evaluation` $A\mapsto Ae$ to $S^{dn-1}$, same $i$; `j_homomorphism` from $\pi_i(\operatorname{SO}(n))$ to $\pi_{i+n}(S^n)$; `covering` for $\operatorname{Sp}(1)\to\operatorname{SO}(3)$,
   $\operatorname{Sp}(2)\to\operatorname{SO}(5)$ and $\operatorname{SU}(4)\to\operatorname{SO}(6)$. A map kind may be defined for some cells only.
@@ -1739,7 +1739,7 @@ The stable groups (the unions over $n$) are a row of the atlases of §13.34, not
 - **The tables**, how they are made, what they hold and how they are checked: `data/ext/README.md`, "What the tables hold".
 - **Programs.** `/tools/#our-program` (`cmot`) and `/tools/#algebraic-novikov` (`algnov`), with the measured cost from `data/ext/cmot-timing.json` and `algnov-timing.json`; the general method is at `/ext/#method`.
 - **Pages.** `/ext/`, `/ext/classical/`, `/ext/motivic-c/`, `/ext/mod-tau/`, `/ext/large/`, `/ext/motivic-r/`, `/ext/c2/`, `/ext/odd/`, and a section on the page of every stem that has a bound. The two charts are drawn from the large table up to stem 95, in three
-  parts, and link each class to its line below; the text says everything the chart shows. Over ℂ an $h_1$-tower of classes killed by τ is an arrow at its first class. The tables to $t\le60$ of `scripts/tables/ext_motivic.py` are an independent check, for E103 and as downloads.
+  parts, and link each class to its line below; the text says everything the chart shows. Over ℂ an $h_1$-tower of classes killed by τ is an arrow at its first class. The classical chart shows Adams's edge as grey steps (`edgeStem`). The tables to $t\le60$ of `scripts/tables/ext_motivic.py` are an independent check, for E103 and as downloads.
 - **What follows from the cofibre of τ.** The rules and their proofs, ours and unrefereed: `research/tau-multiples.md` (differentials on τ-multiples), `research/hidden-extensions.md`, `research/stems-procedure.md`, `research/tau-extensions.md`.
 - **Over ℂ to stem 30** `/ext/motivic-c/` has the whole Adams spectral sequence: the differentials and hidden extensions of two published tables, the fate of every class, and the groups. The page says what is printed and what follows by our computation. The build fails if a
   group differs from the atlas; a value that is only rational does not count. A class can be left in some of its weights only (`stays_partly` in the file). `tests/test_ext_motivic_c_adams.py` compares the orders also with the exact sequence that ties the stems to the homotopy of the cofibre of τ, which another program computes.
@@ -1758,7 +1758,7 @@ The atlas names the elements of its groups: Toda's $\eta_n$, $\nu'$, $\bar\mu$, 
 - **Bases.** Rows marked `basis` are a basis of their cell: the cell is the direct sum of the cyclic groups they generate. Then the orders give the value (**E098**), checked against an integral, concrete value over the table's base, or for a table completed
   at $p$ against the $p$-completion of that value.
 - **Detecting classes.** In a stable atlas (classical, motivic) an element detected by an Ext class sits in that class's stem, filtration and weight (**E099**, also for an Ext table that does not exist).
-- **Names.** Per atlas; one name (or alias) names one cell (**E102**). Two sources may list the same element: both rows stay, and the later source is shown.
+- **Names.** Per atlas; one name (or alias) names one cell (**E102**); in the atlases of Lie groups, one cell per group, as $\operatorname{SU}(3)$ and $\operatorname{SU}(4)$ share names. Two sources may list the same element: both rows stay, and the later source is shown.
 - **Relations** (`relations`): `kind` `product` (`of` two factors, composition or the product in $\pi_*$), `toda_bracket` (`of` three entries; `equals` an element of the bracket, `indeterminacy` in LaTeX) or `hidden_extension` (`of` = (by, from), by an element or
   `2`); `equals` an element or `0`. Each with `status`, `verification` and a locator. **E100** for a name that no element table of the atlas has; **E101** when the degrees do not add up (a bracket lies one stem above the sum; stems in the classical atlases,
   stem and weight in the motivic and $C_2$ stable ones), or a product's filtration is below the sum of its factors'.
@@ -1833,7 +1833,7 @@ conclusions of the atlas (`classical_stable_pi_91_lwx` and the entries after it)
 the list of stems on `/classical-stable/`, the pages of the stems from 84 to 95 and `/open/`.
 
 The ranges for the 2-primary orders of the stems 91 to 173 (`data/ext/stem-ranges-lwx-2.json`, `/ext/large/#ranges`, the pages of the stems) are counted from the published data set of Lin, Wang and Xu by `scripts/tables/ext_published_ranges.py`, with two differentials settled from
-Isaksen–Wang–Xu (stems 92 and 109), permanent cycles from $\theta_6$ and $\eta_7$, and seven permanent cycles and two differentials from arguments of ours that nobody has refereed (stems 94 to 99, 102, 103, 105 to 108); the lower ends come from the image of J and the image in tmf
+Isaksen–Wang–Xu (stems 92 and 109), permanent cycles from $\theta_6$ and $\eta_7$, and eight permanent cycles and two differentials from arguments of ours that nobody has refereed (stems 94 to 103, 105 to 108); the lower ends come from the image of J and the image in tmf
 (`research/stem-bounds.md` §6, `research/stems-push.md` §§11 to 13). A conclusion of the atlas like the bounds of §13.38, and no cells of a table.
 
 ### 13.46 Values and tables computed only here
@@ -1924,7 +1924,11 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
   $2(n-1)>k$, $n$ even; the test compares its range with this condition.
 - **Choices.** Several suspensions in the later stems are known only up to other elements; the note of the element says up to which. $\eta^{*\prime}$ and $\eta^*_{16}$ are chosen in their brackets so that no summand $\sigma\mu$ appears in their suspensions.
 - **One value of our own.** $E(\eta_2\varepsilon')=0$: Toda leaves it open up to $\eta_3^2\mu_5$, and the note of the element has our argument.
-- **Site.** The page of a sphere lists its generators: order, suspension, stable image, Hopf invariant. The page of a stem says on which sphere an element with a stated Hopf invariant appears, also where the stable group is 0. The drawer has the line "Generators".
+- **`boundary` and `composites`**, in `unstable_elements_stems_1_to_7` only: the map $\Delta\colon\pi_{i+2}(S^{2n+1})\to\pi_i(S^n)$ on each generator `of`, and the composite of two elements (`of`, the second one first), each with a `locator` in the first source of the table and up to sign. An element that the tables do
+  not repeat, because its group is stable, is named with the index of its sphere. **E100** for an unknown name, **E101** if the spheres do not fit. `tests/test_unstable_boundary.py` computes that the sequence is exact at every group of the stems 1 to 7: the image of $\Delta$ is the kernel of $E$, and its kernel has the order of the cokernel of $E$ one stem up.
+- **Site.** The page of a sphere lists its generators, and to $S^8$ the values of $\Delta$ and the composites: order, suspension, stable image, Hopf invariant. The page of a stem says on which sphere an element with a stated Hopf invariant appears, also where the stable group is 0. The drawer has the line "Generators".
+- **Lie groups.** `su_elements_to_23` and `sp_2_elements_to_23` list the generators of $\operatorname{SU}(3)$, $\operatorname{SU}(4)$ and $\operatorname{Sp}(2)$ at 2, after Mimura and Toda 1964: $i_*\beta$ from $S^3$ and $[\alpha]$ over $\alpha$ on the base. `tests/test_lie_group_elements.py` computes the kernel and the
+  cokernel of the boundary map in every degree from 8 to 23 and compares names and orders. The drawer and the pages of the two tables of groups show them.
 - **Not there**: at 2 stem 33 from $S^{10}$ on and the stems after it; at 3 the stems after 92 and the cells of `left_out`; at 5 to 19 those after 42.
 
 ### 13.54 The split groups as motivic spaces

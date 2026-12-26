@@ -178,6 +178,15 @@ export const ESSAYS = [
     notes: ["kahn_priddy_stems_from_rp_infinity"],
   },
   {
+    slug: "the-root-invariant",
+    title: "The root invariant",
+    line: "Projective spaces turn 2 into η, η into ν, ν into σ and σ into σ².",
+    description:
+      "Mahowald's root invariant: its definition by Lin's theorem, R(2) by hand, the values on powers of 2 and on the " +
+      "image of J, and what it has to do with height.",
+    notes: [],
+  },
+  {
     slug: "two-halves-of-zeta",
     title: "The two halves of zeta",
     line: "Zeta at negative numbers gives the image of J, zeta at 3, 5, 7, … the rational motivic stems over ℤ.",
@@ -280,6 +289,15 @@ export const ESSAYS = [
       "negative cone, and how values pass.",
     notes: ["segal_c2_weight_zero_splitting", "beyond_c2_a_torsion_period", "c2_stems_modulo_nilpotents"],
   },
+  {
+    slug: "segals-conjecture",
+    title: "Segal's conjecture in the table",
+    line: "The C₂-equivariant stems of weight 0 are the cohomotopy of the infinite projective space.",
+    description:
+      "Segal's Burnside ring conjecture for the group with two elements, Lin's theorem, and how the C₂-equivariant " +
+      "stable stems of weight 0 show it.",
+    notes: [],
+  },
 ];
 /** The essays in groups, for the list on /notes/; every essay stands in exactly one. */
 export const ESSAY_GROUPS = [
@@ -302,6 +320,7 @@ export const ESSAY_GROUPS = [
       "eta-is-not-nilpotent",
       "what-tau-is",
       "c2-and-real-motivic",
+      "segals-conjecture",
       "slices-and-lines",
       "from-unstable-to-stable",
       "two-halves-of-zeta",
@@ -309,7 +328,7 @@ export const ESSAY_GROUPS = [
   ],
   [
     "Classical stems",
-    ["hopf-fibrations", "image-of-j", "toda-brackets", "odd-primes", "exponents", "the-chromatic-picture"],
+    ["hopf-fibrations", "image-of-j", "toda-brackets", "odd-primes", "exponents", "the-chromatic-picture", "the-root-invariant"],
   ],
   [
     "Groups, bundles and manifolds",
@@ -352,9 +371,9 @@ export const HISTORY_CHAPTERS = [
   ["The groups that act", ["image-of-j", "two-halves-of-zeta", "bott-periodicity", "exotic-spheres"]],
   ["Tables", ["toda-brackets", "exceptional-groups"]],
   ["One prime at a time", ["odd-primes", "eta-is-not-nilpotent", "exponents"]],
-  ["Colours", ["the-chromatic-picture"]],
+  ["Colours", ["the-chromatic-picture", "the-root-invariant"]],
   ["The machine", ["reading-an-ext-chart"]],
-  ["An involution enters", ["c2-and-real-motivic"]],
+  ["An involution enters", ["c2-and-real-motivic", "segals-conjecture"]],
   [
     "Spheres over a field",
     [

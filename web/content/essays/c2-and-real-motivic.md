@@ -57,7 +57,7 @@ The second kind appears in the cell $(5,5)$. Over $\mathbb{C}$ the class $\eta^4
 
 **From $C_2$ to $\mathbb{R}$, without completion.** For $w\geq0$ and $s\geq3w-5$ the map is an isomorphism of integral groups [@HellerOrmsby2018, Theorem 1.2]. The atlas uses this for [$\pi_{7,4}$](/motivic-stable/?base=R#cell=_.7.4), which is
 $\mathbb{Z}/480\oplus\mathbb{Z}/12\oplus\mathbb{Z}/4$ [@ArakiIriye1982, Theorem 14.18]. In weight 0 the equivariant groups
-[split](/notes/segal_c2_weight_zero_splitting/) into two copies of $\pi^s_n$ and the stable homotopy of $\mathbb{RP}^\infty$.
+[split](/notes/segal_c2_weight_zero_splitting/) into two copies of $\pi^s_n$ and the stable homotopy of $\mathbb{RP}^\infty$; [Segal's conjecture](/notes/segals-conjecture/) reads the same groups in another way.
 
 **From $\mathbb{R}$ to $C_2$.** Guillou and Isaksen take the motivic result for $2w-s\leq4$ and compute equivariantly only outside [@GuillouIsaksen2024, §1].
 
