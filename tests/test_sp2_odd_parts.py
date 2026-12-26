@@ -106,6 +106,20 @@ def test_the_3_primary_orders_of_sp2() -> None:
     ]
 
 
+def test_degrees_32_to_35_need_only_the_bundle() -> None:
+    """The image of the boundary map contains that of G; from pi_32(S^7) to pi_36(S^7) this leaves one rank. In degree 31 it leaves
+    two."""
+    g, rank = ranks_of_g(), {}
+    for i in range(31, 37):
+        most = min(sphere(7, i, 3), sphere(3, i - 1, 3))
+        rank[i] = set(range(g[i - 2], most + 1))
+    assert rank == {31: {0, 1}, 32: {0}, 33: {0}, 34: {1}, 35: {0}, 36: {1}}
+    for i in range(32, 36):
+        (down,), (up,) = rank[i], rank[i + 1]
+        n = sphere(3, i, 3) - up + sphere(7, i, 3) - down
+        assert n == length(groups()["classical_sp", 2, i], 3), i
+
+
 def test_sp2_is_two_spheres_at_p_geq_5() -> None:
     """Mimura and Toda 1964, p. 239. The atlas has no integral group for S^3 in degrees 35 and 36: there Toda's sequence, exact at
     every odd p, bounds it by the groups of S^(2p-1) and S^(2p+1)."""
