@@ -1,6 +1,6 @@
 # Ideas for the atlas from the works of Frederick R. Cohen
 
-> 2026-12-26. The sixth of the ten mathematicians Konrad asked for, after [`toda-ideas.md`](toda-ideas.md). **Nothing is built yet.** The list of works, with what was obtained and read, is [`cohen-bibliography.md`](cohen-bibliography.md).
+> 2026-12-26. The sixth of the ten mathematicians Konrad asked for, after [`toda-ideas.md`](toda-ideas.md). **All eight ideas were built on 2026-12-26** (essays `braids`, `from-unstable-to-stable`, `exponents`, `odd-primes`; six errata; two problems). What follows is the note as it was written before; where the two differ, the atlas is right. The list of works, with what was obtained and read, is [`cohen-bibliography.md`](cohen-bibliography.md).
 
 The atlas has one theorem of F. Cohen's, with Moore and Neisendorfer: at an odd prime $p$ the sphere $S^{2n+1}$ has exponent $p^n$ (essay `exponents`). This reading looked for what lies beside it.
 
@@ -44,7 +44,7 @@ On an odd sphere, composing with a map of degree 2 sends $\alpha$ to $2\alpha$ p
 - after two loops exactly where $w$ is divisible by 2 (Proposition 1.6(2)), so on $S^1,S^3,S^7,S^{15},S^{31},S^{63}$ and on no sphere whose dimension is not $2^j-1$. This is the Kervaire invariant again. Hence on $S^{15}$, $S^{31}$, $S^{63}$ a map of degree 2 does double every homotopy class.
 - On other spheres many loops are needed, if any number is enough: at least 3 on $S^5$, 7 on $S^9$, 5 on $S^{11}$, 7 on $S^{13}$, 15 on $S^{17}$ (Table 1, p. 2, read in the text layer).
 
-The paper refers to Cohen's course of 1987 for the proof; we do not have it. **What would be new:** the texts name no homotopy class on which the two maps differ. With the generators, Hopf invariants and $\Delta$ in our element tables one can look for the first one on $S^5$. The essay already has the even case, a map of degree $d$ on $S^4$.
+The paper refers to Cohen's course of 1987 for the proof; we do not have it. **Result:** up to stem 32 there is no such class on any odd sphere (essay `from-unstable-to-stable`). The texts name no homotopy class on which the two maps differ. With the generators, Hopf invariants and $\Delta$ in our element tables one can look for the first one on $S^5$. The essay already has the even case, a map of degree $d$ on $S^4$.
 
 ### 2.3 Torsion in Moore spaces (theorem)
 
@@ -98,7 +98,7 @@ The helper reports more in the same texts: a wrong generator in Lemma 23.6 of th
 
 - Why does no element of $\pi_*(S^3)$ at 2 have order more than 4, and at odd $p$ more than $p$? Find reasons in the braid groups. Cohen–Wu 2008, § 8 (helper).
 - Are the two maps of 2.2 homotopic on the degree zero component of $\Omega^{2n+1}S^{2n+1}$ for every $n$? Cohen–Johnson, abstract, "a natural conjecture" (read).
-- Do all finite simply connected complexes with finite rational homotopy have an exponent at every prime? Cohen–Moore–Neisendorfer 1979, pp. 121–122 (helper). It is known as Moore's conjecture, a name that is not in the paper.
+- Do all finite simply connected complexes with finite rational homotopy have an exponent at every prime? Cohen–Moore–Neisendorfer 1979, pp. 121–122 (helper). It is known as Moore's conjecture, a name that is not in the paper. **Found while building:** two preprints of December 2026 refute it (arXiv:2612.21217, 2612.21622).
 - The atlas lists the strong Kervaire invariant problem in stem 126. It is the question whether $[\iota_{127},\iota_{127}]$ is divisible by 2. Selick, *Pacific J. Math.* 108 (1983), Theorem 1.1, p. 432 (helper; the case $p=2$, stem 126).
 
 ## 3. Smaller finds, not proposed
