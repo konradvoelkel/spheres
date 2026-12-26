@@ -673,6 +673,14 @@ The theorems have hypotheses (printed theorems, rows of tables, steps of ours) t
 | `Transfer.lean` | Maps of spectral sequences on later pages: injectivity goes to the next page (`injective_succ`), and a differential is carried from the cofibre of τ to the classical sequence (`Carries.diff_ne_zero`). Tables with one open differential (`HasRowsExcept`) |
 | `TwoPrimary109.lean` | *Conditional:* the open `d₅` of the stem 109 is not zero, from facts over `ℂ` (`OverC.diff_ne_zero`); the 2-primary part is `(ℤ/2)⁴ × ℤ/4` and the whole stem the statement of the atlas entry (`twoPrimary_stableStem_109`, `stableStem_109`) |
 | `TwoPrimary109Model.lean` | The hypotheses at 2 do not contradict each other (`exists_model_stem109Two`), and the table alone allows `d₅ = 0` (`exists_hasRowsExcept_diff_eq_zero`) |
+| `DoublingLemma.lean` | *Conditional:* a class `h₀a` with `d₂(a) = b` is not a permanent cycle, if the only class of `S/2` over `b` is not one (`DoublingStep.eq_zero`), from two steps of the Adams tower with their exactness. A table with such a line can be filled in without knowing the length of the differential (`HasRowsExcept.exists_hasRows`) |
+| `TwoPrimary108.lean` | *Conditional:* the 2-primary part of the stem 108 is `(ℤ/2)³`, the 3-primary part `ℤ/3`, and the whole stem the statement of the atlas entry (`twoPrimary_stableStem_108`, `threePrimary_stableStem_108`, `stableStem_108`) |
+| `TwoPrimary108Model.lean` | The hypotheses at 2 do not contradict each other (`exists_model_stem108Two`), and the table alone allows a permanent class in filtration 7 (`exists_rows108_permanent`) |
+| `RankTable.lean` | A table of orders and differentials for a range of stems, at any prime: what is in no list is zero by degree or by `d ∘ d = 0` (`RankTable.Holds.card_range`), the orders on every page (`RankTable.Holds.card_page`), the group (`RankTable.Holds.nonempty_addEquiv`) |
+| `RankTableCheck.lean` | The same conditions on a table as Boolean functions that the kernel computes fast, with proofs that they suffice |
+| `ThreePrimaryTable.lean` | *Generated* by `scripts/conditional_three.py`: the table at 3 for the stems 108 to 159 |
+| `ThreePrimaryRange.lean` | *Conditional:* the 3-primary parts of the stems 109 to 158, if the table and the inputs on extensions hold (`threePrimary_stem`); part of the table is our own deduction |
+| `ThreePrimaryRangeModel.lean` | These hypotheses do not contradict each other (`exists_model_range`); without the inputs on extensions the stems 110 and 111 could be `ℤ/9` (`exists_model_range_zmod_nine`) |
 
 ### Prepared for mathlib and TauCeti
 

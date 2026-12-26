@@ -14,18 +14,18 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Atlases | 21: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale, classical_su, classical_so, classical_sp, exceptional, c2_su, c2_spin, c2_sp, c2_exceptional, motivic_sl, motivic_sp, motivic_spin, motivic_exceptional, classical_spectra |
 | Entries | 136 (proved 106, open_unknown 30) |
 | Families | 330 |
-| Tables | 129, with 5968 values |
+| Tables | 130, with 5968 values |
 | Rules | 72 |
 | Maps | 70 |
 | Map rules | 119 |
-| References | 348 (4 not yet seen) |
+| References | 371 (4 not yet seen) |
 | Techniques | 33 |
 | Notes | 92 (numerology 41, interpretation 31, beyond 20) |
-| Problems | 23 (proved 9, partly 7, open 6, refuted 1) |
-| Errata | 136 (resolved 131, open 5) |
+| Problems | 25 (proved 9, open 7, partly 7, refuted 2) |
+| Errata | 148 (resolved 143, open 5) |
 | Efforts | 123 (formalization 99, tool 24; 9 partly unconfirmed) |
 | Formalization targets | 19 |
-| Lean statements | 4940 generated; 392 items without a statement (spectrum 229, localized 42, symbol 39, map 26, exceptional 23, c2_group 21, index 6, bound 2, direct_sum 2, qualifier 2); 651 open values, counted as open |
+| Lean statements | 4965 generated; 392 items without a statement (spectrum 229, localized 42, symbol 39, map 26, exceptional 23, c2_group 21, index 6, bound 2, direct_sum 2, qualifier 2); 626 open values, counted as open |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 
@@ -33,14 +33,14 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 |---|---:|---:|
 | Entries | 135 | 1 |
 | Families | 328 | 2 |
-| Tables | 116 | 13 |
+| Tables | 117 | 13 |
 | Rules | 72 | 0 |
 | Map rules | 118 | 1 |
 | Exact sequences | 8 | 0 |
 | Maps | 70 | 0 |
 | Notes | 88 | 4 |
-| Problems | 23 | 0 |
-| Errata | 136 | 0 |
+| Problems | 25 | 0 |
+| Errata | 148 | 0 |
 <!-- status-numbers:end -->
 
 ## What exists

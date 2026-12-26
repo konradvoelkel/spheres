@@ -50,6 +50,18 @@ The last column has another source. Mahowald computed the stable groups of proje
 
 So for example $\pi^{-3}(\mathbb{RP}^\infty)=\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus\mathbb{Z}/8$. And on the other side, $\pi^{C_2}_{n,0}=0$ for $n<0$ is Lin's $\pi^n(\mathbb{RP}^\infty)=0$ for $n>0$. In the equivariant world this zero is obvious, as there are no essential maps from a sphere to a larger one. In the cohomotopy of $\mathbb{RP}^\infty$ it is the hard part.
 
+## Before stabilizing there is nothing
+
+All this is about stable maps. Take $\mathbb{RP}^\infty$ itself and map it to a sphere, or to any finite complex, or take a suspension $\Sigma^k\mathbb{RP}^\infty$ first. Sullivan conjectured that every such map can be contracted. Haynes Miller proved it in 1984: for every finite group $G$ and every connected complex $X$ of finite dimension the space of pointed maps $BG\to X$ is weakly contractible [@Miller1984Sullivan, Theorem A, p. 39].
+
+So $[\Sigma^k\mathbb{RP}^\infty,S^k]=0$ for every $k\geq1$, and yet the stable group $\pi^0(\mathbb{RP}^\infty)$ contains the 2-adic integers. The two statements fit together. A stable class is a compatible family of maps on the finite skeleta $\mathbb{RP}^j$, and each of them needs its own number of suspensions. No number is enough for all.
+
+Three consequences and neighbours:
+
+- **Torsion never ends.** Serre had asked whether a finite simply connected complex always has infinitely many homotopy groups with $p$-torsion, if it is not trivial at $p$. McGibbon and Neisendorfer derived this from Miller's theorem [@Miller1983SullivanTalk, p. 4]. For spheres one can also see it from [the image of J](/notes/image-of-j/).
+- **Maps that no finite part sees.** For $\mathbb{CP}^\infty$ in place of $\mathbb{RP}^\infty$ the answer is not zero. By a formula of Zabrodsky [@Miller1983SullivanTalk, p. 4] every map $\mathbb{CP}^\infty\to S^m$ is a *phantom*: it can be contracted on each finite skeleton. For every $m\geq2$ it gives $[\mathbb{CP}^\infty,S^m]=\operatorname{Ext}(\mathbb{Q},\mathbb{Z})$, an uncountable group (our computation). The reason is Serre's theorem on finiteness. The formula has one factor $\operatorname{Ext}(\mathbb{Q},\pi_{j+1}(S^m))$ for each even $j\geq2$. It vanishes if the group is finite, and just one of these groups is infinite: $\pi_m(S^m)$ for odd $m$, $\pi_{2m-1}(S^m)$ for even $m$.
+- **Real points.** Sullivan came to the question from algebraic geometry: can one find the real points of a variety, up to homotopy and at 2, from the complex points with complex conjugation? See [the essay on $C_2$ and the real numbers](/notes/c2-and-real-motivic/).
+
 ## Its other face
 
 Lin's theorem has a second form: the sphere is the limit of projective spaces that go down for ever. In this form it is the start of [the root invariant](/notes/the-root-invariant/).

@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { blocks, esc, inline, slug, tex } from "../../lib/md.mjs";
 import { citeVars, numbering, workLine } from "../../lib/essay-cite.mjs";
+import { closedBraid } from "../../lib/braid.mjs";
 import { exponentInJ, factorsOfJ, orderOfJ } from "../../lib/image-of-j.mjs";
 import { ROOT } from "../config.mjs";
 import { NOTES_BY_ID, refs } from "../bundle.mjs";
@@ -61,7 +62,15 @@ const ruler = () => {
     "ruler. Drawn from the two rules above.</figcaption></figure>"
   );
 };
+/** The braid of η, (σ₂⁻¹σ₁)³, closed: tests/test_braids.py computes with the same word. */
+const ETA_BRAID = [-2, 1, -2, 1, -2, 1];
+const etaBraid = () =>
+  `<figure class="braid"><div class="tablewrap">${
+    closedBraid(3, ETA_BRAID, "A braid of three strands with six crossings, its ends joined to three rings").svg
+  }</div><figcaption class="legend">The braid of η, with the ends joined. Any two of the three rings can be pulled apart; ` +
+  "all three together cannot. These are the Borromean rings.</figcaption></figure>";
 const vars = {
+  etabraid: { html: etaBraid() },
   orders: { html: ordersTable() },
   ruler: { html: ruler() },
   // the history counts the works it is told through (web/site/works.mjs)

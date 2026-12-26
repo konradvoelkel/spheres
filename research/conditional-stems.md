@@ -1,8 +1,8 @@
 # Conditional Lean proofs for stable stems
 
 > 2026-12-26. An exploration with a working example. **Built:** the 3-primary parts of the stems 109 and 110, the 2-primary part of 110 and with them the whole stem 110 follow, checked by Lean's kernel, from
-> lists of named hypotheses (`lean/AtlasOfSpheres/Theory/Conditional/`), with proofs that the hypotheses at 2 and at 3 do not contradict each other; since then also the 2-primary part of 109 and the whole stem 109 (§13). No `sorry`, no axiom of ours. **Not built, a proposal:** §6 (how to show it), §7 (what next; in detail in `conditional-stems-plan.md`). Nothing of the Lean part is in
-> the atlas, and no stem is proved here. The stems 85, 93, 109 and 110 are in the atlas as conclusions of ours, by their arguments. The arguments for the stems are ours and unrefereed; they are in [`stems-push.md`](stems-push.md).
+> lists of named hypotheses (`lean/AtlasOfSpheres/Theory/Conditional/`), with proofs that the hypotheses at 2 and at 3 do not contradict each other; since then also the whole stems 109 (§13) and 108 (§16). No `sorry`, no axiom of ours. **Not built, a proposal:** §6 (how to show it), §7 (what next; in detail in `conditional-stems-plan.md`). Nothing of the Lean part is in
+> the atlas, and no stem is proved here. The stems 85, 93, 108, 109 and 110 are in the atlas as conclusions of ours, by their arguments. The arguments for the stems are ours and unrefereed; they are in [`stems-push.md`](stems-push.md).
 
 ## 1. The answer in short
 
@@ -17,7 +17,9 @@
 - **All stems with complete rows** (§11): one general theorem reads 70 more stems, and gives the known group in 65 of them. In the other five the rows alone do not decide, and it says only the order.
 - **The reading of rows** (§12): for a row of jump 0 it is now a theorem, from a map of converging spectral sequences. For a row with a jump it stays a hypothesis about homotopy.
 - **109 at 2 and the whole stem** (§13): the one differential that the table leaves open is a theorem, from facts over $\mathbb C$ and in the cofibre of τ. The table alone allows the other answer.
-- **The inputs as cards** ([`conditional-inputs.md`](conditional-inputs.md)): each hypothesis with its source and Lean statement, and what two fresh readers found (§11, §14).
+- **The 3-primary stems 109 to 158** (§15): one theorem and one table for all 50. Lean shows that the table leaves no differential open and gives the groups; the table contains deductions of ours.
+- **The whole stem 108** (§16): two lines that the table leaves open are settled by theorems, one from the table of the stem 109 and one from a lemma of ours on the Adams tower.
+- **The inputs as cards** ([`conditional-inputs.md`](conditional-inputs.md)): each hypothesis with its source and Lean statement, and what four fresh readers found (§11, §14, §15, §16).
 - **Recommendation.** Worth it as a form of bookkeeping for a stem we want to publish; not worth a campaign for single stems. If it goes on, then with general theorems: `conditional-stems-plan.md`.
 
 ## 2. The shape of a conditional theorem
@@ -394,3 +396,92 @@ No Lean statement changed. What it found:
 
 Not checked: the proof of the multiplication from 13 to 15 (the published list of machine proofs names a rule and no details); whether the tables are right; Theorem 4.13 of Gheorghe–Wang–Xu, on which their 8.3 rests. No page was found that states as a theorem that
 a map of spectra gives a map of the Adams sequences; it is immediate from the construction. That the sequences in Lean are the actual ones is said only in comments (§1). The reader is a language model of the same kind as the author.
+
+## 15. The 3-primary stems 109 to 158
+
+`threePrimary_stem` in `ThreePrimaryRange.lean`: for each stem $n$ from 109 to 158 the 3-primary part of $\pi^s_n$ is $\mathbb Z/3^k\oplus(\mathbb Z/3)^m$, with $k$ and $m$ from one list (`plans3`), if the hypotheses below hold. The values are those of the ledger in
+[`stems-push.md`](stems-push.md) §7. No whole stem follows beyond 110, since the 2-primary parts are not known there; the primes from 5 on are not treated.
+
+**The hypotheses.**
+
+| | Hypothesis | Kind | Source |
+|---|---|---|---|
+| 1 | the orders on page 2 at 214 places in the stems 108 to 159, and that all others there are trivial (`Holds.order`) | table | `data/ext/adams-novikov-3.json` (a test compares); filtration 1: Ravenel 5.2.6, p. 160, and 1.1.13, p. 5 |
+| 2 | 89 differentials that are not zero, with ranks (`Holds.rank`) | 77 from print by linearity and our table of products; **12 ours** | each with its reason in [`conditional-three-primary.csv`](conditional-three-primary.csv) |
+| 3 | 22 differentials that are zero, on groups of permanent cycles (`Holds.zero`) | print, table | the same file |
+| 4 | 3 kills page 2 from filtration 2 on, but for three places; filtration 1 and $(141,3)$ are cyclic | table; print | the exponents in the same table; Ravenel 5.2.6 |
+| 5 | convergence | standard | as in §3 |
+| 6 | in 15 stems the classes of a lower filtration are detected by elements killed by 3 (`Extensions.lifts`) | ours, from print | the same file |
+| 7 | in 7 stems a generator of the image of $J$ has the order of its class (`Extensions.split`) | print | Ravenel 5.3.7(a), p. 167 |
+
+In 30 of the 50 stems 6 and 7 ask for nothing.
+
+**What Lean deduces.** All other differentials in the range are zero: the source or the target is gone by then, or the target supports an injective differential and $d\circ d=0$ (`Holds.card_range`). So a list is complete or Lean says that it is not. Then the orders on the last
+page (`Holds.card_page`), and the group (`Holds.nonempty_addEquiv`), at any prime. A later page is a quotient of a subgroup of an earlier one, so "cyclic" and "killed by 3" pass from page 2 to the last page; this gives $\mathbb Z/27$ in the stem 141 with no input on extensions.
+
+**What it does not do.**
+
+- The 89 differentials are inputs. That most of them are products of six printed ones with permanent cycles is said in the file, not proved in Lean; it would need the multiplicative structure. So the long chain of consequences, for which this package was planned, is only half here: Lean does the counting, not the propagation.
+- The twelve lines of ours: six by division (the differential of a multiple is known), three by the product rule with $\beta_{3/3}$, three by a count of ranks. They are at (112,4), (122,2), (123,5), (129,3), (130,2), (130,6), (132,4), (133,3), (140,8), (143,5), (150,10) and (153,7).
+- Many products use classes other than $\alpha_1$ and $\beta_1$. They come from a longer run of `oddnov` that is not in the repository, so the reasons cannot be recomputed from the repository alone.
+- **Stem 129.** A published theorem implies more than our $\mathbb Z/3$ (`stems-push.md` §7). Lean does not decide this: it says that the hypotheses give $\mathbb Z/3$.
+
+**Checks.** *Model:* one spectral sequence has all the properties and converges in all 50 stems to the groups of the theorem, with 6 and 7 (`exists_model_range`); it is not the Adams–Novikov spectral sequence. *Control:* the same one converges to $\mathbb Z/9$ in the stems 110 and
+111 (`exists_model_range_zmod_nine`), so 6 and 7 are needed. *Wrong inputs:* without any one of the 89 or of the 22 differentials the table is not complete (a test tries each). *Against other tables:* the stems 108 to 111 agree with the list typed by hand for §3, and in no
+stem does more survive than the atlas's table allows from the printed differentials alone. The groups were compared once with the report of the ledger: 49 agree, and for 129 the report had left the conflict open. This compares two readings of one ledger; it is no second source.
+
+**The second reading** (2026-12-26). A fresh agent, with the sources and the raw tables and without our notes, read the eight new cards. All eight statements hold, given the products in the table of $E_2$; no Lean statement changed. What it found wrong was in our reasons:
+
+- **(119,5):** the two classes we named, $\beta_{3/2}x_{81}$ and $\alpha_1\beta_1x_{106}$, are proportional, so they did not cover the group. It is $\beta_1$ times $(109,3)$, whose classes have order 3.
+- **(154,2):** we ascribed the order 3 of $\beta_{10}$ to Behrens and Pemmaraju, whose corollary gives only a permanent cycle. It follows from $\alpha_1$: three times the element could only lie in filtration 6, and there $\alpha_1$ is injective into the group at $(157,7)$, which survives.
+- **Six, not eight,** printed differentials are used, and a citation named the wrong paper. In nine lines the list did not say why the rank is exact.
+
+It also solved for all $d_5$ of the range at once, from five printed ones, and found the ranks of the list. *Still open:* the products in $E_2$ come from one program; the zeros at (153,3), (154,2) and (157,3) rest on Wan's preprint of 2026 and on Behrens–Pemmaraju, which nobody here has read in full. The reader is a language model of the same kind as the author.
+
+## 16. The stem 108
+
+`stableStem_108` in `TwoPrimary108.lean`: $(\mathbb Z/2)^3\oplus\mathbb Z/3$, the statement of the atlas entry `classical_stable_pi_108`, if the hypotheses below hold. The argument is that of `stems-push.md` §12 and §15.
+
+**What the table leaves open.** LWX have 53 lines in the stem 108. The class $h_0x_{108,6}$ in filtration 7 is open from $d_4$ on. And of the two classes in filtration 10, which the table calls permanent, the open $d_5$ on $D_{11}$ (§13) hits a combination.
+
+**The hypotheses at 2** (`Stem108Two`):
+
+| | Hypothesis | Kind | Source |
+|---|---|---|---|
+| 1 | page 2 of the stem, and the differentials out of it, but nothing about $d_r$ on filtration 7 for $r\ge4$ (`card_two`, `card_out`, `rest108`) | table | LWX, `S0_AdamsE2_ss.csv` |
+| 2 | the lines of the stem 109 and the facts over $\mathbb C$ (`rows_109`, `overC`) | as in §13 | as in §13 |
+| 3 | the map $S/2\to S^1$, with its rows of jump 0 in the filtrations 6 and 13 (`map`, `lifts108`) | standard; table, **computed again** | LWX, `cofseq_S0__C2__S0.csv`; `scripts/conditional_map.py` |
+| 4 | both classes in filtration 10 come from $S/2$ (`ten`): one row of jump 0, computed again, and one with a jump | table; the jump is about homotopy | the same file |
+| 5 | two steps of the Adams tower with the multiplication by 2: squares and exactness (`DoublingStep`) | standard | Ravenel pp. 42–44, 51 for the tower; the multiplication by 2: below |
+| 6 | how $h_0a$ and $d_2(a)$ are read in the tower (`DoublingStep.reads`, `DoublingStep.lifts`) | **ours**, from standard facts | the proof in `stems-push.md` §12 |
+| 7 | one class of $S/2$ in $(108,8)$, with $d_5\ne0$ (`card_moore`, `diff_moore`) | table, one machine proof | LWX, `C2_AdamsE2_ss.csv`, level 9995 |
+
+At 3: the hypotheses of §3, and that $d_9$ from $(108,4)$ to $(107,13)$ is zero, since the class is the product $\beta_2\beta_{6/3}$ (`D9Zero`). For the whole stem also finiteness and nothing at $p\ge5$.
+
+**What Lean deduces.**
+
+1. *The differentials into the stem 108* are not hypotheses. They are those out of the stem 109 (`rows_agree`, `card_in`), and the open one there is not zero by `OverC.diff_ne_zero`. So one of two classes in filtration 10 is left; which one stays unknown.
+2. *$h_0x_{108,6}$ is not a permanent cycle* (`DoublingStep.eq_zero`). Let $y$ be the boundary of a lift of $a=x_{108,6}$ in the tower. If $h_0a$ detected an element, then $2y=0$; so $y$ would lift to $S/2$, and the class over $d_2(a)$ would be a permanent cycle, against 7. The computation $2y=0$ is in Lean;
+that the classes stand for these elements is 6.
+3. *The length of its differential is not needed* (`HasRowsExcept.exists_hasRows`). `stems-push.md` says $d_4$; the theorem does not use it.
+4. *The order* is $2^3$, from filtrations 6, 10 and 13. *The group:* the image of $S/2$ is what 2 kills, and it reaches every class that is left. In filtration 10 this holds because both classes lift (`FilledRows.classes_eq_top`), whichever combination is hit.
+
+**Models.** `exists_model_stem108Two`: the hypotheses at 2 do not contradict each other; one spectral sequence has the tables of both stems. In it no class at $(108,7)$ is a permanent cycle, so `reads` holds for a trivial reason and the model does not test it.
+`exists_rows108_permanent`: another spectral sequence has the table of the stem 108 and a permanent class in filtration 7. So the table does not decide the order, and 5 to 7 are needed.
+
+**What it does not do.** It gives no evidence for 6 or 7. The atlas's entry names the same weak points: the lemma is ours and unrefereed, and it rests on one machine-proved differential. The Adams tower is not defined in Lean, so `DoublingStep` speaks of some groups and maps with these properties.
+
+**The multiplication by 2 on the tower** (proof by the reader of the cards). Let $j:I\to S$ be the fibre of $S\to H\mathbb F_2$, and $S_s=I^{\wedge s}$, where the maps of the tower remove the last factor. The map 2 is zero in $H\mathbb F_2$, so it lifts to $t:S\to I$. Let $t$ add a factor in front. Then it commutes strictly with the maps of the tower, so it is a map
+of cofibre sequences, and the squares of `DoublingStep` commute. Adding in front and then removing the last factor is multiplication by 2, because the two maps $I\wedge I\to I$ are homotopic: their difference lies in $H^{-1}(I\wedge I;\mathbb F_2)=0$.
+
+**The second reading** (2026-12-26). A fourth fresh agent, with the sources and the raw tables and without our notes, read the nine new cards and the stem 108 in the card on primes from 5 on. None is refuted, and no Lean statement changed. It proved `reads` and `lifts` for itself. What it found:
+
+- **`lifts-108-two` is confirmed in part.** That nothing hits $(108,13)$ does not follow from the table of LWX, which would allow a $d_8$ on $D_{11}$. It needs $d_5(D_{11})\ne0$, a hypothesis of the same theorem; the card says so now.
+- **The places we had named in Ravenel for `tower-step`** did not support it. They are replaced, and the proof is above.
+- **`reads` needs that $h_0x_{108,6}$ is the only class but zero in $(108,7)$.** It is. For another stem this has to be checked.
+- **Two second reasons.** The class of $S/2$ in $(108,8)$ is no permanent cycle also because $h_2$ times it is the image of $x_{111,9,2}$, whose $d_5$ is not zero in the sphere (§12 of `stems-push.md` says the same). And $d_9=0$ at 3 also because its target is gone from page 6 on.
+
+*Still open:* the machine proof of $d_5(x_{111,9,2})=h_2x_{107,13}$ goes through another spectrum and was not traced; the tables themselves were not checked. The reader is a language model of the same kind as the author.
+
+**Wrong inputs** (run once on copies of `TwoPrimary108.lean` and `DoublingLemma.lean`; the unchanged copies pass). The proof breaks without any one of: the lifts of 4; the orders and the differentials of 1; the table of the stem 109; the facts over $\mathbb C$; the step of the tower;
+each of the two facts of 7; each of the two lifts of 3; the zero $d_9$ at 3; and, in the lemma, each square, each exactness and each reading. It also breaks if the class in filtration 7, or both classes in filtration 10, are entered as permanent. As in §13, this shows that our proof uses them all, not that no other proof could do without.

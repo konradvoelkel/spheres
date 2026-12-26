@@ -178,6 +178,15 @@ export const ESSAYS = [
     notes: ["kahn_priddy_stems_from_rp_infinity"],
   },
   {
+    slug: "braids",
+    title: "Braids and the homotopy groups of S²",
+    line: "Every element of πₖ(S²) is a braid that falls apart when a strand is removed. For η it closes to the Borromean rings.",
+    description:
+      "How Brunnian braids on the sphere give the homotopy groups of S², why the Hopf map is the Borromean rings, and how " +
+      "braids build the spectrum of 𝔽₂.",
+    notes: [],
+  },
+  {
     slug: "the-root-invariant",
     title: "The root invariant",
     line: "Projective spaces turn 2 into η, η into ν, ν into σ and σ into σ².",
@@ -323,6 +332,7 @@ export const ESSAY_GROUPS = [
       "segals-conjecture",
       "slices-and-lines",
       "from-unstable-to-stable",
+      "braids",
       "two-halves-of-zeta",
     ],
   ],
@@ -367,7 +377,7 @@ export const ESSAY_PATHS = [
 /** Chapters of the history (their headings) and the essays on the same matter; the links go both ways. */
 export const HISTORY_CHAPTERS = [
   ["A zero that lasted fourteen years", ["hopf-fibrations"]],
-  ["The path space", ["why-24", "from-unstable-to-stable"]],
+  ["The path space", ["why-24", "from-unstable-to-stable", "braids"]],
   ["The groups that act", ["image-of-j", "two-halves-of-zeta", "bott-periodicity", "exotic-spheres"]],
   ["Tables", ["toda-brackets", "exceptional-groups"]],
   ["One prime at a time", ["odd-primes", "eta-is-not-nilpotent", "exponents"]],

@@ -201,6 +201,69 @@ def test_the_rows_of_the_stem_109_are_those_of_the_data_set() -> None:
 COMPLETE = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/CompleteStems.lean"
 
 
+EIGHT = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary108.lean"
+
+
+def rows108() -> list[tuple[int, str]]:
+    """The lines of rest108 and the open one in filtration 7."""
+    text = EIGHT.read_text(encoding="utf-8")
+    block = text[text.index("def rest108") : text.index("def rows108")]
+    rows = re.findall(r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block)
+    return sorted([(int(s), fate) for s, fate in rows] + [(7, "open")])
+
+
+def test_the_rows_of_the_stem_108_count_the_classical_ext() -> None:
+    table = Counter(
+        {
+            s: n
+            for s in range(60)
+            if (n := sum(not torsion for _, torsion in motivic(108, s)))
+        }
+    )
+    assert Counter(s for s, _ in rows108()) == table
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_rows_of_the_stem_108_are_those_of_the_data_set() -> None:
+    """All but two: the d_5 onto one of the two classes of filtration 10, which the data set does not have, and the open line of filtration 7. Then the facts
+    for the lemma."""
+    folder = Path(os.environ["LWX_DIR"])
+
+    def lines(name: str) -> list[dict[str, str]]:
+        raw = (folder / name).read_bytes()
+        text = raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8-sig")
+        return list(csv.DictReader(io.StringIO(text)))
+
+    sphere = lines("S0_AdamsE2_ss.csv")
+    published = []
+    for r in sphere:
+        if r["stem"] != "108":
+            continue
+        level = int(r["level"])
+        if level < 5000:
+            fate = f"hit {level}"
+        elif r["diff"] != "[NULL]":
+            fate = f"supports {10000 - level}"
+        else:
+            fate = "permanent" if level == 9000 else "open"
+        published.append((int(r["s"]), fate))
+        if fate == "open":
+            assert level == 9996  # d_2 and d_3 are zero
+    changed = [(s, "permanent" if s == 10 else f) for s, f in rows108()]
+    assert Counter(changed) == Counter(published)
+    # d_2 of the class 0 of (108,6), and the class of S/2 in (108,8)
+    at = [r for r in sphere if (r["stem"], r["s"]) == ("108", "6")]
+    assert ("0", "0", "9998") in [
+        (r["base"], r["diff"], r["level"]) for r in at
+    ]
+    moore = [
+        (r["diff"], r["level"])
+        for r in lines("C2_AdamsE2_ss.csv")
+        if (r["stem"], r["s"]) == ("108", "8")
+    ]
+    assert moore == [("0", "9995")]
+
+
 def two_part(plain: str) -> Counter[int]:
     """The exponents of the cyclic 2-groups in a value such as (Z/2)^3 + Z/24."""
     out: Counter[int] = Counter()
@@ -288,6 +351,89 @@ def test_the_rows_of_jump_0_are_the_maps_on_ext() -> None:
     subprocess.run([sys.executable, script, os.environ["LWX_DIR"]], check=True)
 
 
+sys.path.insert(0, str(ROOT / "scripts"))
+import conditional_three as three  # noqa: E402
+
+
+def test_the_table_for_the_stems_109_to_158_is_generated() -> None:
+    script = ROOT / "scripts/conditional_three.py"
+    subprocess.run([sys.executable, script], check=True)
+
+
+def test_the_table_for_the_range_agrees_with_the_first_one() -> None:
+    """The stems 108 to 111 are also in ThreePrimary.lean, typed by hand, with four differentials."""
+    table = three.Table()
+    text = LEAN.read_text(encoding="utf-8")
+    block = text[text.index("def tableE2") : text.index("def orderE2")]
+    first = {
+        (int(n), int(s)): int(order)
+        for n, s, order in re.findall(r"\(\((\d+), (\d+)\), (\d+)\)", block)
+        if int(n) >= 108
+    }
+    assert first == {
+        x: 3 ** sum(e) for x, e in table.groups.items() if x[0] <= 111
+    }
+    named = re.findall(r"^  d(\d)_(\d+)_(\d+) : .*?(≠|=) 0", text, re.M | re.S)
+    assert len(named) == 6
+    for r, n, s, sign in named:
+        d = (int(r), int(n), int(s))
+        assert d in (table.ranks if sign == "≠" else table.zeros)
+
+
+def test_the_range_leaves_no_more_than_the_printed_differentials_do() -> None:
+    """The atlas's table counts what the printed differentials and their multiples by alpha_1 and beta_1 leave from filtration 2 on."""
+    data = json.loads((ROOT / "data/ext/adams-novikov-3.json").read_text())
+    bound = {n: left for n, _, left in data["stems"]}
+    table = three.Table()
+    for n in range(three.FIRST, three.LAST + 1):
+        left = sum(
+            table.left(x) for x in table.groups if x[0] == n and x[1] > 1
+        )
+        assert left <= bound[n], n
+
+
+def open_places(table: three.Table) -> int:
+    """How many differentials the table does not decide: the condition Complete of RankTable.lean, written again."""
+
+    def left(r: int, x: three.Place) -> int:
+        gone = sum(
+            k
+            for (t, n, s), k in table.ranks.items()
+            if t < r and x in ((n, s), (n - 1, s + t))
+        )
+        return max(0, sum(table.groups[x]) - gone)
+
+    def known(x: three.Place, y: three.Place) -> bool:
+        r = y[1] - x[1]
+        return (
+            (r, *x) in table.ranks
+            or (r, *x) in table.zeros
+            or left(r, x) == 0
+            or left(r, y) <= table.ranks.get((r, *y), 0)
+        )
+
+    return sum(
+        not known(x, y)
+        for x in table.groups
+        for y in table.groups
+        if x[0] >= three.FIRST and y[0] == x[0] - 1 and y[1] - x[1] >= 2
+    )
+
+
+def test_no_differential_of_the_range_can_be_left_out() -> None:
+    table = three.Table()
+    assert open_places(table) == 0
+    assert (len(table.ranks), len(table.zeros)) == (89, 22)
+    for zero in list(table.zeros):
+        table.zeros.remove(zero)
+        assert open_places(table), zero
+        table.zeros.append(zero)
+    for d, rank in list(table.ranks.items()):
+        del table.ranks[d]
+        assert open_places(table), d
+        table.ranks[d] = rank
+
+
 def test_the_cards_of_the_hypotheses_are_up_to_date() -> None:
     subprocess.run(
         [sys.executable, ROOT / "scripts/conditional_cards.py"], check=True
@@ -305,6 +451,8 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         ("ThreePrimary.lean", "PageInputs"),
         ("Stem110.lean", "OnlyTwoAndThree"),
         ("TwoPrimary109.lean", "OverC"),
+        ("RankTable.lean", "Holds"),
+        ("RankTable.lean", "Extensions"),
     ]:
         body = (folder / file).read_text(encoding="utf-8")
         body = body[body.index(f"structure {structure} ") :].split("\n\n")[0]
@@ -325,6 +473,20 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
     } <= cards
     assert {"CofibreMap", "MapRows", "MapRows.jump"} <= cards
     assert {
+        "RangeInputs.killed",
+        "RangeInputs.cyclic",
+        "RangeInputs.cyclic_141",
+    } <= cards
+    assert {
+        "rest108",
+        "lifts108",
+        "D9Zero",
+        "Stem108Two.ten",
+        "Stem108Two.card_moore",
+        "Stem108Two.diff_moore",
+        "DoublingStep",
+        "DoublingStep.reads",
+        "DoublingStep.lifts",
         "rows109",
         "HasRowsExcept",
         "LiftMap",

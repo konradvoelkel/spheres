@@ -83,6 +83,16 @@ Let $\sigma\in\pi_{7,4}$ be the third Hopf map ($S^{15}\to S^8$ in topology) and
 One can read off what $\eta$ kills. The class $\nu\in\pi_{3,2}$ has $m=1$, so it does not survive, in agreement with $\eta\nu=0$. But $\eta^n\sigma\neq0$ for every $n$. For example, $\eta^4\sigma$ generates the 2-completed group
 $\pi_{11,8}=\mathbb{Z}/2$ of the [motivic stable stems over ℂ](/motivic-stable/). Also $\mu$ is not nilpotent.
 
+One step earlier, on the $E_2$-page of the Adams spectral sequence over $\mathbb{C}$, the picture is larger. There $\eta$ is the class $h_1$, and Guillou and Isaksen found, as Andrews and Miller did again,
+
+$$
+h_1^{-1}\operatorname{Ext}_{\mathbb{C}}=\mathbb{F}_2[h_1^{\pm1},v_1^4,v_2,v_3,v_4,\dots]
+$$
+
+[@AndrewsMiller2017, Corollary 9.2.2, p. 18 of the author's version]. In (stem, filtration, weight) the class $v_1^4$ has degree $(8,4,4)$ and $v_n$ has degree $(2^{n+1}-2,1,2^n-1)$. The differentials $d_2v_{n+1}=v_n^2h_1$ for $n\geq2$ remove almost everything [@AndrewsMiller2017, Theorem 9.4.1, p. 25]. What stays is $v_1^4$, which becomes $\mu$, and $v_2$, which becomes $\sigma$, each up to a power of $h_1$, and the differential on $v_3$ gives $\sigma^2=0$.
+
+Our [table of Ext over $\mathbb{C}$](/ext/motivic-c/) knows nothing of this formula, and one can compare. In the stems 1 to 134 and in every filtration $f\geq\frac12s+1$ the table has as many classes as the ring has monomials, in every weight. Just below this line it no longer fits: the class $h_0h_2$ in stem 3 is killed by $h_1$. The comparison is ours.
+
 Over other fields of characteristic $\neq2$ the Witt ring takes the place of $\mathbb{Z}/2$. [Stem 0](/notes/eta_inverted_sphere/) is $W(k)$. Localized at 2, the stems $4n-1$ and $4n$ with $n\geq1$ are the cokernel and the kernel of $8n$ on
 $W(k)_{(2)}$, and the other positive stems vanish [@BachmannHopkins2020EtaPeriodic, Theorem 8.1]. This is [much like the K(1)-local sphere](/notes/beyond_eta_periodic_stems/).
 

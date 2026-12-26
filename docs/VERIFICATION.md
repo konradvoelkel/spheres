@@ -614,6 +614,15 @@ these values. Each argument is ours and unrefereed, written by one instance of C
 - **A consequence**: $h_3\Delta_1g_2$ is a permanent cycle, so the range in stem 102 is $2^9$ at both ends.
 - The log above, "Not entered: stem 86", is overtaken by this one.
 
+## Log, 2026-12-26 (Claude: the ranges in the stems 116, 119, 120, 127 and 128)
+
+`data/ext/stem-ranges-lwx-2.json`, no entry. Ours and unrefereed; the argument is `research/stems-push.md` §18. Konrad decided on 2026-12-26 that these ranges enter, in stem 120 with the lower end 4.
+
+- **Read by three instances of Claude**, the second and third with the task to refute and with programs of their own: the exclusions by weight, the two permanent classes in stem 128 and the one in 120, the $d_4$ on $d_0x_{107,12}$. The third reading is `research/stems-second-reading-116-128.md`. The lower end $2^4$ in stem 120, from $\bar\kappa^6\ne0$, had its first proof there (§6); one more instance has read it, without checking the table entries again.
+- **Behrens, Hill, Hopkins and Mahowald** (arXiv 1708.06854v4), Proposition 12.1: read before for the table `bhhm_coker_j_two_primary_stems_96_122`, not again.
+- **The data set of Lin, Wang and Xu** (Zenodo 14875701) and, for stem 116, `algNovikov-machine.csv` of Isaksen, Wang and Xu (Zenodo 6987227): read by scripts.
+- **Not confirmed by a published table**: four entries of the atlas's table of the cofibre of τ, named there.
+
 ## Log, 2026-12-26 (Claude: the stems 96, 102 and 108, and the order at 2 in stem 101)
 
 Four new entries with `conclusion: atlas`: `classical_stable_pi_96` and `classical_stable_pi_108`, which supersede the entries for the orders there, `classical_stable_pi_102`, and `classical_stable_pi_101_two_primary_order`. No source states these values. Each argument is ours and unrefereed, written by one instance of Claude
@@ -642,6 +651,7 @@ Each argument of our own named here was read by a second instance of Claude with
   Entered: `unstable_elements_3_primary_stems_80_to_92`, `toda_2003_3_primary_s17_s18_stem_77` with four generators, and the erratum `toda_2003_table_6_5_cell_17_77`; all three our conclusions.
 - **Notes `two_primary_outside_j_36_to_38` to `_79_and_80`**: Isaksen–Wang–Xu v3, Tables 10, 14, 15, 18, 21, 24 and the lemmas cited in chapters 6 and 7; Kochman 1990, pp. 155, 160, 218, 246, 299, 300, 304; Barratt–Jones–Mahowald p. 543; Wang–Xu 2017 v4 pp. 54, 55, 61; Li–Shi–Wang–Xu v2 pp. 2–3; Burklund–Xu v3 pp. 2–3; Bruner–Rognes pp. 339, 499–501, rendered.
   `isaksen_wang_xu_2023_chapter_7_misprints`: arXiv v3, pp. 72, 79, 92 against pp. 123 and 127, rendered; the published version was not compared.
+- **`unstable_last_page_groups_stems_36_45`**: Baer's data set v1.0.0 (Zenodo 22820890, MD5 `1d501100316a642bf522ffec308ee774`), its last page read by `scripts/stems/unstable_groups.py`; arXiv 2609.23984v1, section "Higher differentials", read in the TeX source of the data set. The step to the groups is our own argument, read a second time; the program and the proof chains were not checked.
 - **`baer_orders_narrowed_stems_36_50`**: Baer's twelve ranges read in Tables 2 and 3 of arXiv 2609.23984v1, rendered; the narrowing is our own argument, repeated by `tests/test_baer_counting.py`.
 - **Efforts**: 46 partly unconfirmed records read again on their public pages, 39 settled; open pull requests to mathlib as of that day; two of the four new records unconfirmed (reasons in their notes).
 
@@ -693,3 +703,24 @@ Each argument of our own named here was read by a second instance of Claude with
 - **Products and brackets of stable elements** (23 relations). Read on page images: the places named in the relations; the degrees and the coefficients in the essays are tested (`tests/test_toda_brackets_odd.py`).
 - **First spheres at the prime 3** (`odd-primes`). Read on page images: Toda 1967, pp. 841–842 (a list whose proof is deferred), Toda 2003, p. 3. Compared with our tables of generators, which come from Toda's papers too: all ten classes and all three relations agree (`tests/test_three_primary_births.py`).
 - **The mod 3 Hopf invariant** (`hopf-fibrations`). Read on page images: Toda 1958 II, pp. 146–147 and 155–156; Nakaoka–Toda 1954, pp. 9 and 12. The proofs were read only for Proposition 2.5. **Ours:** which elements the triple products on $S^4$ and $S^6$ are.
+
+## Log, 2026-12-26 (Claude: after works of Frederick R. Cohen)
+
+- **Braids** (`braids`). Read on page images: Cohen–Wu, arXiv math/0409307v1 (`ba60c64c1f84e64a`), p. 10; Cohen–May–Taylor 1981 (`89522e7e42af14fe`), pp. 99, 101, 102, 104; Cohen–Lada–May (`26e48725614cbc2d`), pp. 235, 346–349. In the text layer: Cohen–Wu 2008, arXiv 0904.0783v1 (`7915663480a7ef4b`), pp. 169, 179–184, 187–188. The exact sequence: Berrick–Cohen–Wong–Wu 2006, Theorem 1.2, read with pp. 265–270 and 313–322 in the published version; its proof was not checked. **Ours:** that $[x_2,x_1]=(\sigma_2^{-1}\sigma_1)^3$, computed with Artin's action; the rank 5 of the level 4 subgroup; the count by powers of 2 (`tests/test_braids.py`).
+- **Degree 2 on odd spheres** (`from-unstable-to-stable`). Read: Cohen–Johnson, arXiv math/0509533v1 (`378748258e0b5e4b`), pp. 1–4; on page images Toda 1962, pp. 43, 44, 63, 64, 107; (7.17), p. 70, from earlier notes. **Ours, unrefereed:** doubling up to stem 32. It rests on the generators, suspensions and Hopf invariants of the element tables; Hopf invariants that a source gives only up to other terms matter only where the suspension is injective, or lie in the same case (`tests/test_cohen_tables.py`).
+- **Moore spaces, bundles** (`exponents`). Read: Cohen–Moore–Neisendorfer 1979 (*Torsion*, `f35e469ce70cef3c`), pp. 121–123; Amelotte–Cohen–Luo, arXiv 2111.03944v1 (`40c1a7d868afb148`), pp. 1, 20; F. Cohen–R. Cohen–Kuhn–Neisendorfer 1983 (`c3f2083adf7a652e`), pp. 47–48. **Ours:** the groups left of $\pi_7(S^4)$ in $P^5(d)$. For $P^5(4)$ Amelotte–Cohen–Luo show an element of order at least 8; why it generates a summand was not followed.
+- **$\operatorname{SL}_2(\mathbb{Z})$** (`odd-primes`). Read: Callegaro–Cohen–Salvetti, arXiv 1204.5390v1 (`cfef38c12e2aba37`), pp. 8, 10, 38. The torsion at 5 and 7 was computed again up to degree 40.
+- **Seven errata**: Berrick–Cohen–Wong–Wu, p. 318; the places above, and arXiv 1207.5652v1 (`0117d44a90eb57b4`), p. 7; Cohen's lectures, version of 2013 (`1f94115537f2a1b9`), pp. 62–63. The arguments are ours. No printed version was compared.
+- **Open problems**: Selick 1983 (`7dde3f99768bcc65`), pp. 431–432, on the page image; arXiv 2612.21217v2 (`8d8cf74aaf5ac907`), pp. 1–3, and 2612.21622v1 (`b490a74462a3f26d`), pp. 1–2, in the text layer. No proof was checked.
+
+## Log, 2026-12-26 (Claude: after works of Haynes Miller)
+
+- **Five errata.** Read on page images: Miller 1981, *Relations* (`2f94bf4110a424f1`), pp. 293–295, 301, 306; Dwyer–Miller–Wilkerson 1992 (`acedc1187deff751`), p. 31; Miller 1985, *Stable splittings* (`2f0efb41895fba95`), p. 411; Ravenel 2003, online edition, pp. 30–31. Andrews–Miller, author's version of October 2017 (`d836e5a6fe7e84ef`), p. 18, says that Lemma 6.7 is not correct as stated; what is wrong in it was not examined.
+  **Ours, unrefereed:** the counterexample $b_{1,0}$ to Corollary 4.10; the count of reflection groups in Theorem 1.8. The two groups with octahedral image were found by a computer among the subgroups generated by two or three reflections; the monomial ones are tested (`tests/test_miller_works.py`). No later correction by the authors was looked up, except for Lemma 6.7.
+- **Two older errata** have a second source, handwritten notes of an MIT seminar of 1965 (`9bf685a8c8e46732`), pp. 44, 46, 47 of the scan.
+- **Vector fields** (`from-unstable-to-stable`). Read: Ravenel 2003, Theorems 1.5.15 and 1.5.16, pp. 30–31, on the page image; Miller–Ravenel 1993, typescript, in the text layer. Both report theorems of James, Toda and Adams, whose papers were not read for this. The table is from our tables of generators.
+- **Inverting $h_1$** (`eta-is-not-nilpotent`). Read: Andrews–Miller, Corollary 9.2.2, p. 18, and Theorem 9.4.1, p. 25. The comparison with our table is ours and is tested.
+- **The Sullivan conjecture** (`segals-conjecture`). Read: Miller 1984 (`0c42385e54553248`), pp. 39, 77–78; the typed talk of 1983 (`977a1f514de66a3b`), p. 4, for Zabrodsky's formula and for McGibbon and Neisendorfer, whose papers were not read. **Ours:** $[\mathbb{CP}^\infty,S^m]$.
+- **The root invariant**. Read: Miller 1990 (`6487a685d4981171`), pp. 211–212. The paper of Jones was not read. The table of the essay is tested against the bound.
+- **The circle transfer** (`image-of-j`). Read on page images: Miller 1982 (`1b75b15b092d34d9`), pp. 438–441, 448. **Ours:** the stems $8k+3$.
+- **The odd edge** (`odd-primes`). Read: Miller 1981, Theorem 8.10, p. 306, on the page image; Harper–Miller 1982 (`2e7f0fe55374c12e`), pp. 319–321. The edge is tested in the eight tables.
