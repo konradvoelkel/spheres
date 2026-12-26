@@ -3157,6 +3157,18 @@ references:
     doi: '10.1007/s10240-023-00139-1'
     read: >-
       Read as arXiv v3 (January 2023); page numbers are the printed ones of that version.
+  - id: AndrewsMiller2017
+    type: article
+    authors: [Michael Andrews, Haynes Miller]
+    title: Inverting the Hopf map
+    year: 2017
+    venue: Journal of Topology
+    volume: '10'
+    pages: 1145–1168
+    arxiv: '1710.08018'
+    doi: 10.1112/topo.12034
+    read: >-
+      Read as arXiv v1 (22 Oct 2017), Theorem 8.1; page numbers are those of that version.
   - id: IsaksenWangXu2022AlgebraicNovikovData
     type: misc
     authors: [Daniel C. Isaksen, Guozhen Wang, Zhouli Xu]
@@ -31497,10 +31509,10 @@ tables:
     statement: >-
       For every even $k<140$ except $k=2,4,6,12,56$, the cokernel of $J\colon\pi_kSO\to\pi^s_k$ has a nonzero element
       of Kervaire invariant $0$ (Theorem 1.2), so by Kervaire–Milnor $S^k$ has an exotic smooth structure. In the even
-      stems from 96 to 122 the paper names a 2-primary such element in each stem but 112 (stem 110, with $v_2^{16}\kappa$ detected by tmf, is the entry `classical_stable_pi_110_two_primary_lwx`): in
+      stems from 96 to 122 the paper names a 2-primary such element in each stem but 112 (stem 110, with $v_2^{16}\kappa$ detected by tmf, is the entry `classical_stable_pi_110_two_primary_lwx`; the elements in the stems 96, 98 and 108 stand in the entries for the orders there, `classical_stable_pi_96_two_primary_order` and so on): in
       $(\operatorname{coker}J_{4k})_{(2)}$ (Table 1), in $(\operatorname{coker}J_{8k-2})_{(2)}$ (Table 2), and in the
       stems $8j+2$ Adams's class detected by $P^jh_1^2$ (Proposition 4.2). Each cell holds a subgroup of the 2-primary
-      part that is known to be there; the groups are not determined. In the stems $96,104,120$ the image of $J$, a
+      part that is known to be there; the groups are not determined. In the stems $104,120$ the image of $J$, a
       summand $\mathbb{Z}/2$ (p. 13; Adams), is added to the element named; that sum is the atlas's step. The odd-primary
       elements of the paper's tables in this range are in the atlas's Ravenel tables, except the 3-primary class in
       stem 112 (entry `classical_stable_pi_112_three_primary_coker_j`); stem 126 is the entry
@@ -31531,13 +31543,10 @@ tables:
         $J$ added in the stems $8j$) are the atlas's step. The open status of the groups is the atlas's.
     added: '2026-12-05'
     cells:
-      - {source: {k: 96}, value: {latex: '?', plain: '?', bounds: {contains: ['(\mathbb{Z}/2)^{2}'], note: 'coker J contains η_6{d_1}, detected by h_6h_1d_1 (Table 1, p. 46); with the image of J, a summand Z/2'}}}
-      - {source: {k: 98}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/2'], note: 'coker J contains Adams''s class detected by P^12 h_1², of Kervaire invariant 0 (Proposition 4.2)'}}}
       - {source: {k: 100}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/2'], note: 'coker J contains κ̄^5, nonzero in π_* tmf (Table 1, p. 46)'}}}
       - {source: {k: 102}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/2'], note: 'coker J contains v_2^16 ν², detected by tmf, of Kervaire invariant 0 (Table 2)'}}}
       - {source: {k: 104}, value: {latex: '?', plain: '?', bounds: {contains: ['(\mathbb{Z}/2)^{2}'], note: 'coker J contains v_2^16 ε, detected by tmf (Table 1); with the image of J, a summand Z/2'}}}
       - {source: {k: 106}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/2'], note: 'coker J contains Adams''s class detected by P^13 h_1², of Kervaire invariant 0 (Proposition 4.2)'}}}
-      - {source: {k: 108}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/2'], note: 'coker J contains η_6{g_2}, detected by h_6h_1g_2 (Table 1, p. 46)'}}}
       - {source: {k: 114}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/2'], note: 'coker J contains Adams''s class detected by P^14 h_1², of Kervaire invariant 0 (Proposition 4.2)'}}}
       - {source: {k: 116}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/2'], note: 'coker J contains (v_2^16 κ)ν², detected by tmf (Table 1)'}}}
       - {source: {k: 118}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/2'], note: 'coker J contains (v_2^16 κ)ε, detected by tmf, of Kervaire invariant 0 (Table 2)'}}}
@@ -46375,6 +46384,61 @@ entries:
     lean:
       status: none
     added: '2026-12-04'
+  - id: classical_stable_pi_86
+    atlas: classical_stable
+    title: 'The 86-stem'
+    source:
+      k: 86
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5'
+      plain: '(Z/2)^4 + (Z/8)^2 + Z/3 + Z/5'
+    statement: '$\pi^s_{86}\cong(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5$, of order $2^{10}\cdot15=15360$. No text read here states this group: it is the atlas''s own conclusion, by an argument nobody outside has refereed. Isaksen, Wang and Xu leave two groups at the prime 2, $(\mathbb{Z}/2)^4\oplus(\mathbb{Z}/8)^2$ and $(\mathbb{Z}/2)^2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^2$ (Table 1). What decides is whether $\eta\{\Delta^2x\}$, in filtration 14, is divisible by 2, through a hidden 2-extension from $h_1x_{85,6}$. We conclude that it is not. Over $\mathbb{C}$, twice an element $\alpha$ detected by $\tau h_1x_{85,6}$ lies in $\tau\langle q,\eta,2\rangle$ for some $q$ in stem 84, up to $2\tau\pi_{86,46}$, because the image of $\alpha$ in the cofibre of $\tau$ is a multiple of $\eta$. Here $q$ is 0 or $\bar\kappa\rho$ with $\rho$ in stem 64 detected by $h_2A''$. The bracket $\langle\rho,\eta,2\rangle$ in stem 66, computed in the cofibres of $\tau$ and of $\eta$, has filtration at least 11, so its product with $\bar\kappa$ has filtration at least 15 and is 0. What is left of $2\alpha$ is removed by a change of $\alpha$. The odd part is that of the published survey. **Weak points:** the argument is ours and unrefereed. It needs that $jB_4$ in filtration 16 is hit, which is Lemma 5.78 of Isaksen–Wang–Xu; the dataset of Lin, Wang and Xu leaves that differential open, and without it the order would be $2^{11}$ at 2 and the group open. On eight known cases of the same shape the method gave four right answers, four times none, and no wrong one, but all four say that there is no extension. The full argument is in `research/stems-push.md` §10.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+      - id: cofiber_of_tau
+        role: primary
+    citations:
+      - ref: IsaksenWangXu2023
+        locator: 'Table 1, row 86 (v3, p. 7); Table 17, rows with s = 86 (v3, p. 126)'
+        note: 'the two alternatives at the prime 2, both of order 2¹⁰; the possible hidden 2-extensions'
+      - ref: IsaksenWangXu2023
+        locator: 'Lemma 5.78 (v3, p. 52)'
+        note: 'd₆(τΔh₁H₁) = τMΔh₀²e₀: the class of filtration 16 is hit'
+      - ref: IsaksenWangXu2023
+        locator: 'Theorem 5.68 (v3, p. 50); Lemma 5.76 (v3, p. 52)'
+        note: 'the differentials left open there, and d₁₀(h₂h₆g + h₁²f₂) = 0'
+      - ref: IsaksenWangXu2023
+        locator: 'Theorem 7.14 (v3, p. 68); Lemma 7.47 (v3, p. 74)'
+        note: 'the other 2-extensions of the stem'
+      - ref: IsaksenWangXu2022AlgebraicNovikovData
+        locator: 'algNovikov-machine.csv, stems 61, 64, 66, 85 and 86'
+        note: 'multiplication by η and ν on the cofibre of τ'
+      - ref: LinWangXu2024Dataset
+        locator: 'S0_AdamsE2_ss.csv, stems 86 and 87; Ceta_AdamsE2_ss.csv, stem 66'
+        note: 'the differential d₄ on (87,23) that excludes the class of filtration 22; the permanent class over h₂A′ in the cofibre of η'
+      - ref: LinWangXu2024Machine
+        locator: '§§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)'
+        note: 'how the tables are read, and what a machine proof consists of'
+      - ref: IsaksenWangXu2020PNAS
+        locator: 'Theorem 2.1 and Table 1, row 86 (v1, p. 5)'
+        note: 'the odd-primary part'
+    supersedes: classical_stable_pi_86_iwx
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'The statements of Isaksen–Wang–Xu were read at the locators (text layer of v3), the tables by scripts. The value is the atlas’s own conclusion: a second instance of Claude, asked to refute the argument, repaired three steps and corrected a claim that does not touch the group; there is no outside referee'
+    lean:
+      status: none
+    added: '2026-12-26'
   - id: classical_stable_pi_86_iwx
     atlas: classical_stable
     title: The 86-stem (2-primary part not determined)
@@ -46796,6 +46860,108 @@ entries:
     lean:
       status: none
     added: '2026-12-26'
+  - id: classical_stable_pi_95_two_primary_order
+    atlas: classical_stable
+    title: 'The order of the 2-primary 95-stem'
+    source:
+      k: 95
+    base:
+      id: two_primary
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    conclusion: atlas
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        order: {p: 2, log_min: 16, log_max: 16}
+        note: 'the order is concluded here and has no referee; the group is not determined'
+    statement: '**2-primary part only, and only its order.** $\pi^s_{95}\otimes\mathbb{Z}_{(2)}$ has order $2^{16}=65536$; the group is not determined. No text read here states this order: it is the atlas''s own conclusion, by an argument nobody outside has refereed. The dataset of Lin, Wang and Xu has 14 classes in this stem that are permanent and not hit, six of them the image of $J$, and leaves three questions: whether $h_2g_3$ and $h_1x_{94,8}$ are permanent, and whether a class of stem 96 hits something here, $ph_6$ or $\Delta_1g_2$. We conclude that all four are permanent cycles. So 16 classes are left.'
+    sketch: 'That $h_2g_3$, $h_1x_{94,8}$ and $ph_6$ are permanent is in `research/stem-bounds.md` §6. For $x=\Delta_1g_2$ (96,8), weights over $\mathbb{C}$ show that only $d_3(x)=\tau h_0x_{95,10}$ is possible. Suppose it holds. On the cofibre of $\tau$, multiplication by $\eta$ then forces an element $z$ of stem 97, detected by a class over $h_1x$, whose image has a correction term of filtration 11. So $\eta z$ is detected by $h_2x_{95,10}$ (98,11). The image of that class in the cofibre of $\eta$ is not zero and not hit, but $\eta z$ goes to 0 there: a contradiction. **Weak points:** the argument is ours and unrefereed. That nothing hits the class in the cofibre of $\eta$ rests on one machine-proved row, $d_4=0$ on $x_{99,7}$ there. No known stem tests the last steps of the argument; the two known cases that reach a verdict earlier come out right. If $ph_6$ were not permanent, the order would be $2^{15}$. The full argument is in `research/stems-push.md` §13.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+      - id: cofiber_of_tau
+        role: primary
+    citations:
+      - ref: LinWangXu2024Dataset
+        locator: 'S0_AdamsE2_ss.csv, stems 95 and 96'
+        note: '14 permanent classes of stem 95 that are not hit, in filtrations 5, 6, 7, 11 (two), 16 (two), 19 and 43 to 48; undetermined are h₂g₃ (95,5), h₁x₉₄,₈ (95,9), and from stem 96 ph₆ (96,5) and Δ₁g₂ (96,8)'
+      - ref: LinWangXu2024Dataset
+        locator: 'Ceta_AdamsE2_ss.csv, stems 98 and 99; Table of Proofs, row 2528046'
+        note: 'the image of h₂x₉₅,₁₀ in the cofibre of η is permanent and not hit'
+      - ref: IsaksenWangXu2022AlgebraicNovikovData
+        locator: 'algNovikov-machine.csv, stems 95 to 98, weights 50 to 52'
+        note: 'multiplication by η on the cofibre of τ'
+      - ref: IsaksenWangXu2023
+        locator: 'Lemma 5.83; proof of Lemma 6.17 (v3)'
+        note: 'used for the permanence of ph₆'
+      - ref: LinWangXu2024Machine
+        locator: '§§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)'
+        note: 'how the tables are read, and what a machine proof consists of'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'The rows of the datasets were read by scripts; the lemmas of Isaksen–Wang–Xu in the text layer of v3. The order is the atlas’s own conclusion: a second instance of Claude, asked to refute the argument, found no wrong step and completed three; there is no outside referee. The multiplications by η on the cofibre of τ agree in two programs, the published table and `algnov`'
+    lean:
+      status: none
+    added: '2026-12-26'
+  - id: classical_stable_pi_96_two_primary_order
+    atlas: classical_stable
+    title: 'The order of the 2-primary 96-stem'
+    source:
+      k: 96
+    base:
+      id: two_primary
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    conclusion: atlas
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        order: {p: 2, log_min: 10, log_max: 10}
+        contains: ['(\mathbb{Z}/2)^{2}']
+        note: 'coker J contains η₆{d₁}, detected by h₆h₁d₁; the image of J is a summand Z/2; the order is concluded here and has no referee; the group is not determined'
+    statement: '**2-primary part only, and only its order.** $\pi^s_{96}\otimes\mathbb{Z}_{(2)}$ has order $2^{10}=1024$; the group is not determined. No text read here states this order: it is the atlas''s own conclusion, by an argument nobody outside has refereed. The dataset of Lin, Wang and Xu has eight classes in this stem that are permanent and not hit, nothing from stem 97 can hit one, and two classes are open: $ph_6$ in filtration 5 and $\Delta_1g_2$ in filtration 8. We conclude that both are permanent cycles. So ten classes are left.'
+    sketch: '$ph_6$ is permanent by a lift to the cofibre of 2 (`research/stem-bounds.md` §6). For $\Delta_1g_2$ the only possible differential over $\mathbb{C}$ is $d_3$, onto $\tau h_0x_{95,10}$; if it held, the multiplication by $\eta$ on the cofibre of $\tau$ would give an element $\eta z$ of stem 98 with nonzero image in the cofibre of $\eta$, which is impossible (`research/stems-push.md` §13). **Weak points:** the argument is ours and unrefereed. It uses one machine-proved row in the cofibre of $\eta$ that we could only follow, not prove again ($d_4=0$ on $x_{99,7}$ there). No known stem tests the last steps of the argument. If $ph_6$ were not permanent, the order would be $2^9$.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+      - id: cofiber_of_tau
+        role: primary
+    citations:
+      - ref: LinWangXu2024Dataset
+        locator: 'S0_AdamsE2_ss.csv, stems 96 and 97'
+        note: 'eight permanent classes of stem 96 that are not hit, in filtrations 6, 8, 12, 13, 15, 16, 17 and 47; ph₆ (96,5) and Δ₁g₂ (96,8) undetermined; nothing undetermined out of stem 97'
+      - ref: LinWangXu2024Dataset
+        locator: 'Ceta_AdamsE2_ss.csv, stems 98 and 99; Table of Proofs, row 2528046'
+        note: 'the image of h₂x₉₅,₁₀ in the cofibre of η is permanent and not hit'
+      - ref: IsaksenWangXu2022AlgebraicNovikovData
+        locator: 'algNovikov-machine.csv, stems 95 to 98, weights 50 to 52'
+        note: 'multiplication by η on the cofibre of τ'
+      - ref: IsaksenWangXu2023
+        locator: 'Lemma 5.83; proof of Lemma 6.17 (v3)'
+        note: 'used for the permanence of ph₆'
+      - ref: LinWangXu2024Machine
+        locator: '§§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)'
+        note: 'how the tables are read, and what a machine proof consists of'
+      - ref: BehrensHillHopkinsMahowald2020
+        locator: 'Table 1 (v4, pp. 44 and 46); Section 4 (v4, p. 13)'
+        note: 'η₆{d₁} is not zero in the cokernel of J; the image of J in the stems 8k is Z/2. The sum of the two is our step'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'The rows of the datasets were read by scripts; the lemmas of Isaksen–Wang–Xu in the text layer of v3. The order is the atlas’s own conclusion: a second instance of Claude, asked to refute the argument, found no wrong step and completed three; there is no outside referee'
+    lean:
+      status: none
+    added: '2026-12-26'
   - id: classical_stable_pi_97_lwx
     atlas: classical_stable
     title: 'The 97-stem'
@@ -46842,6 +47008,62 @@ entries:
     lean:
       status: none
     added: '2026-12-23'
+  - id: classical_stable_pi_98_two_primary_order
+    atlas: classical_stable
+    title: 'The order of the 2-primary 98-stem'
+    source:
+      k: 98
+    base:
+      id: two_primary
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    conclusion: atlas
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        order: {p: 2, log_min: 6, log_max: 6}
+        contains: ['\mathbb{Z}/2']
+        note: 'coker J contains Adams''s class detected by P¹²h₁²; the order is concluded here and has no referee; the group is not determined'
+    statement: '**2-primary part only, and only its order.** $\pi^s_{98}\otimes\mathbb{Z}_{(2)}$ has order $2^{6}=64$; the group is not determined. No text read here states this order: it is the atlas''s own conclusion, by an argument nobody outside has refereed. The dataset of Lin, Wang and Xu leaves seven classes in this stem, in filtrations 6, 8, 11, 14 (two), 15 and 50, and one question: whether $M_1h_2$, from stem 99 and filtration 7, hits one of them. We conclude that $d_8(M_1h_2)=h_0^3h_3x_{91,11}$, in filtration 15. So six classes are left.'
+    sketch: 'Over $\mathbb{C}$, let $M$ be detected by $M_1h_2$ in the homotopy of the cofibre of $\tau$. Its multiple $\eta M$ involves the image of $X=h_0^2x_{100,10}$, and $X$ supports a $d_4$ in its weight. This gives elements of stem 98 that $\tau$ kills. The class $h_0^3h_3x_{91,11}=M^2c_0$ detects $\epsilon\theta_{4.5}^2$, if it is not hit. On the cofibre of $\tau$ it is hit, so that element would be divisible by $\tau$, up to a class of filtration 51, which is excluded because $\sigma\mu_9^{10}$ is not zero after inverting $\eta$ (Andrews–Miller). The possible quotients lie in the wrong filtrations. So $M^2c_0$ or $e_0gA$ is hit, and $M_1h_2$ is the only source; the cofibre of 2 excludes $e_0gA$. **Weak points:** the argument is ours and unrefereed. The differential on $X$ comes from the machine-proved classical $d_5(X)=Ph_1M^2$, whose two premises we could not prove again. Two differentials that the dataset leaves open, in the cofibre of $\nu$ and in a complex of three cells, would refute the argument if they came out otherwise. The full argument is in `research/stems-push.md` §11.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+      - id: cofiber_of_tau
+        role: primary
+    citations:
+      - ref: LinWangXu2024Dataset
+        locator: 'S0_AdamsE2_ss.csv, stems 98 and 99'
+        note: 'seven permanent classes of stem 98; the only undetermined differential into the stem is on M₁h₂ (99,7), from d₇ on; nothing undetermined out of stem 98'
+      - ref: LinWangXu2024Dataset
+        locator: 'Table of Proofs, rows 2411536, 1978910 and 293060; 2052743'
+        note: 'd₅(h₀²x₁₀₀,₁₀) = Ph₁M² with its premise in the cofibre of ν; d₇(M₁h₂) = e₀gA excluded in the cofibre of 2'
+      - ref: AndrewsMiller2017
+        locator: 'Theorem 8.1 (v1, p. 15)'
+        note: 'the η-inverted homotopy of the ℂ-motivic sphere is F₂[η^±1, σ, μ₉]/(σ²), so σμ₉¹⁰ is not zero'
+      - ref: IsaksenWangXu2022AlgebraicNovikovData
+        locator: 'algNovikov-machine.csv and algNovikov-Einfty.csv, stems 98 to 100, weights 53 and 54'
+        note: 'the multiple of M by η, and the differential that kills M²c₀ on the cofibre of τ'
+      - ref: IsaksenWangXu2023
+        locator: 'Lemma 5.31 (v3, p. 42); Lemma 7.144 (v3, p. 90)'
+        note: 'M² is a permanent cycle and detects θ₄.₅²'
+      - ref: LinWangXu2024Machine
+        locator: '§§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)'
+        note: 'how the tables are read, and what a machine proof consists of'
+      - ref: BehrensHillHopkinsMahowald2020
+        locator: 'Proposition 4.2 (v4, p. 13)'
+        note: 'the class detected by P¹²h₁² is not zero in the cokernel of J'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'Theorem 8.1 of Andrews–Miller and the lemmas of Isaksen–Wang–Xu were read at the locators (text layer), the rows of the datasets by scripts. The order is the atlas’s own conclusion: a second instance of Claude, asked to refute the argument, repaired two steps and found no contradiction; there is no outside referee'
+    lean:
+      status: none
+    added: '2026-12-26'
   - id: classical_stable_pi_105_two_primary_order
     atlas: classical_stable
     title: 'The order of the 2-primary 105-stem'
@@ -46888,6 +47110,56 @@ entries:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: 'The rows of the datasets were read by scripts, Lemma 5.35 of Isaksen–Wang–Xu on the page of arXiv v3. The order is the atlas’s own conclusion: a second instance of Claude read the argument with its own readers for the tables and found no fault; there is no outside referee. The multiplication by ν on the cofibre of τ was first known from the atlas’s program `algnov` alone; the published tables of Isaksen, Wang and Xu, from another program, have the same values'
+    lean:
+      status: none
+    added: '2026-12-26'
+  - id: classical_stable_pi_108_two_primary_order
+    atlas: classical_stable
+    title: 'The order of the 2-primary 108-stem'
+    source:
+      k: 108
+    base:
+      id: two_primary
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    conclusion: atlas
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        order: {p: 2, log_min: 3, log_max: 3}
+        contains: ['\mathbb{Z}/2']
+        note: 'coker J contains η₆{g₂}, detected by h₆h₁g₂; the order is concluded here and has no referee; the group is not determined'
+    statement: '**2-primary part only, and only its order.** $\pi^s_{108}\otimes\mathbb{Z}_{(2)}$ has order $2^{3}=8$; the group is not determined. No text read here states this order: it is the atlas''s own conclusion, by an argument nobody outside has refereed. The dataset of Lin, Wang and Xu leaves four classes in this stem that are permanent and one that is open, $h_0x_{108,6}$ in filtration 7. One of the four, in filtration 10, is hit from stem 109 (Isaksen, Wang and Xu, on the cofibre of $\tau$). We conclude that $h_0x_{108,6}$ supports a differential. So three classes are left.'
+    sketch: 'Lemma: let $d_2(a)=b$, with $h_0b=0$ and $x=h_0a$. If $x$ is a permanent cycle, then some class over $b$ in the Adams spectral sequence of the cofibre of 2 is one too; for an element on $b$ that $a$ bounds is killed by 2, and lifts. Take $a=x_{108,6}$ and $b=h_0x_{107,7}$. There is only one class $z$ over $b$, and $h_2z$ is the image of $x_{111,9,2}$, which supports $d_5(x_{111,9,2})=h_2x_{107,13}$. So $z$ is not permanent, and neither is $h_0x_{108,6}$. **Weak points:** the argument is ours and unrefereed; it rests on that machine-proved $d_5$, which we did not prove again. A comparison with motivic homotopy over $\mathbb{C}$ gives the same answer in another way, namely $d_4(h_0x_{108,6})=h_0^2\Delta h_6g$. The lemma, applied to all known classes to stem 90, said 134 times that a class dies, each time rightly. The full argument is in `research/stems-push.md` §12.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+      - id: cofiber_of_tau
+        role: contributory
+    citations:
+      - ref: LinWangXu2024Dataset
+        locator: 'S0_AdamsE2_ss.csv, stems 108, 109 and 111; Table of Proofs, row 2419585'
+        note: 'the classes of the stem, in filtrations 6, 10 (two) and 13; h₀x₁₀₈,₆ (108,7) undetermined from d₄ on; d₂(x₁₀₈,₆) = h₀x₁₀₇,₇; d₅(x₁₁₁,₉,₂) = h₂x₁₀₇,₁₃'
+      - ref: LinWangXu2024Dataset
+        locator: 'C2_AdamsE2_ss.csv, stem 108; Table of Proofs, row 2434786'
+        note: 'the one class of (108,8) in the cofibre of 2 supports a d₅'
+      - ref: IsaksenWangXu2022AlgebraicNovikovData
+        locator: 'algNovikov-E2.csv, class DD11 in (109,5)'
+        note: 'd₅ on D₁₁ is not zero on the cofibre of τ, so a class of stem 108 in filtration 10 is hit'
+      - ref: LinWangXu2024Machine
+        locator: '§§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)'
+        note: 'how the tables are read, and what a machine proof consists of'
+      - ref: BehrensHillHopkinsMahowald2020
+        locator: 'Table 1 (v4, pp. 44 and 46)'
+        note: 'η₆{g₂} is not zero in the cokernel of J'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'The rows of the datasets were read by scripts, products in Ext computed again from the relations of the dataset. The order is the atlas’s own conclusion: the lemma was found by a second instance of Claude that had been asked to refute a longer argument, and a third reading went through its proof and the rows; there is no outside referee'
     lean:
       status: none
     added: '2026-12-26'

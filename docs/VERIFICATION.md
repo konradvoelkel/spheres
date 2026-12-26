@@ -579,3 +579,17 @@ checked again by a second reader:
 - `davies_2026_corollary_4_4_gap`: now says that Theorem C fails at stem 129, by our own computation; Konrad approved the wording on 2026-12-26. Read: Belmont–Shimomura (2109.01059v2), Table 1 (p. 7) and Lemma 3.4 with
   its proof (p. 8), text layer. **Our own step**, unrefereed: nothing of filtration at least 4 survives in stem 129 at the prime 3 (`research/stems-push.md` §7). Weakest input: $\pi_{96}$ has no 3-primary part (Ravenel,
   Table A3.4), through the proof of Lemma 3.4.
+
+## Log, 2026-12-26 (Claude: stem 86, and the orders at 2 in the stems 95, 96, 98 and 108)
+
+Five new entries with `conclusion: atlas`: `classical_stable_pi_86`, which supersedes `classical_stable_pi_86_iwx`, and `classical_stable_pi_95_two_primary_order`, `..._96_...`, `..._98_...`, `..._108_...`. No source states
+these values. Each argument is ours and unrefereed, written by one instance of Claude and then read by a second one with programs of its own and the task to refute it; the text in `research/stems-push.md` §§10 to 13 is the version after that. Konrad decided on 2026-12-26 that they enter.
+
+- **Andrews–Miller** (arXiv 1710.08018v1), Theorem 8.1 (p. 15) and the start of its proof, text layer: the η-inverted homotopy of the ℂ-motivic sphere is $\mathbb F_2[\eta^{\pm1},\sigma,\mu_9]/(\sigma^2)$. Used in stem 98 for $\sigma\mu_9^{10}\ne0$ in stem 97, weight 54. The journal version was not compared.
+- **Isaksen–Wang–Xu** (arXiv 2001.04511v3), text layer: Lemma 5.31 (p. 42), Theorem 5.68 (p. 50), Lemmas 5.76 and 5.78 with their proofs (p. 52), Theorem 7.14 (p. 68), Lemma 7.47 (p. 74), Lemma 7.144 (p. 90). In the proof of Lemma 5.78 the condition of Moss's theorem on crossing differentials is not discussed.
+- **Lin–Wang–Xu**, arXiv 2412.10879v2, Theorem 6.1 with Remark 6.5 (pp. 31–32), text layer: the Generalized Leibniz Rule with its conditions on crossings. As printed it does not cover the row 2411536 of their Table of Proofs; `research/stems-push.md` §11 closes this.
+- **The dataset** (Zenodo 14875701) and the tables of the cofibre of τ (Zenodo 6987227): read by scripts, for the sphere, the cofibres of 2, η and ν, and the proof rows named in the entries. The multiplications by η on the cofibre of τ in stems 95 to 98 agree with `algnov groups 98 8 62`.
+- **Our own steps**: all of §§10 to 13. The weakest input of each is named there: Lemma 5.78 for 86, the row 2528046 for 95 and 96, the premises of the row 2411536 for 98, the row 2419585 for 108. The blind test for 95 and 96 is thin.
+- **Behrens–Hill–Hopkins–Mahowald**: the cells for 96, 98 and 108 of `bhhm_coker_j_two_primary_stems_96_122` moved into the new entries, as subgroups that are contained; read on 2026-12-05, not again.
+- **A consequence**: $h_3\Delta_1g_2$ is a permanent cycle, so the range in stem 102 is $2^9$ at both ends. No entry states this.
+- The log above, "Not entered: stem 86", is overtaken by this one.

@@ -1023,16 +1023,6 @@ theorem bhhm_coker_j_two_primary_stems_96_122.k106 :
   sorry
 -- ATLAS-STUB-END: bhhm_coker_j_two_primary_stems_96_122.k106
 
--- ATLAS-STUB-BEGIN: bhhm_coker_j_two_primary_stems_96_122.k108  sha256:6cc2145b0672db54
-/-- Atlas table cell `bhhm_coker_j_two_primary_stems_96_122.k108`: 2-primary cokernel of J in the even stems 96 to 122 (Behrens–Hill–Hopkins–Mahowald).
-Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: ? (contains Z/2); completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-stable/t/bhhm_coker_j_two_primary_stems_96_122/). -/
-theorem bhhm_coker_j_two_primary_stems_96_122.k108 :
-    ∃ f : ZMod 2 →+ TensorProduct ℤ (StableStem 108) ℤ_[2], Function.Injective f := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: bhhm_coker_j_two_primary_stems_96_122.k108
-
 -- ATLAS-STUB-BEGIN: bhhm_coker_j_two_primary_stems_96_122.k114  sha256:fd167192bfcbc267
 /-- Atlas table cell `bhhm_coker_j_two_primary_stems_96_122.k114`: 2-primary cokernel of J in the even stems 96 to 122 (Behrens–Hill–Hopkins–Mahowald).
 Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
@@ -1082,26 +1072,6 @@ theorem bhhm_coker_j_two_primary_stems_96_122.k122 :
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bhhm_coker_j_two_primary_stems_96_122.k122
-
--- ATLAS-STUB-BEGIN: bhhm_coker_j_two_primary_stems_96_122.k96  sha256:ee4abc025e12b97c
-/-- Atlas table cell `bhhm_coker_j_two_primary_stems_96_122.k96`: 2-primary cokernel of J in the even stems 96 to 122 (Behrens–Hill–Hopkins–Mahowald).
-Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: ? (contains (Z/2)^2); completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-stable/t/bhhm_coker_j_two_primary_stems_96_122/). -/
-theorem bhhm_coker_j_two_primary_stems_96_122.k96 :
-    ∃ f : ZMod 2 × ZMod 2 →+ TensorProduct ℤ (StableStem 96) ℤ_[2], Function.Injective f := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: bhhm_coker_j_two_primary_stems_96_122.k96
-
--- ATLAS-STUB-BEGIN: bhhm_coker_j_two_primary_stems_96_122.k98  sha256:2decbbd9b5c5ed70
-/-- Atlas table cell `bhhm_coker_j_two_primary_stems_96_122.k98`: 2-primary cokernel of J in the even stems 96 to 122 (Behrens–Hill–Hopkins–Mahowald).
-Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: ? (contains Z/2); completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-stable/t/bhhm_coker_j_two_primary_stems_96_122/). -/
-theorem bhhm_coker_j_two_primary_stems_96_122.k98 :
-    ∃ f : ZMod 2 →+ TensorProduct ℤ (StableStem 98) ℤ_[2], Function.Injective f := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: bhhm_coker_j_two_primary_stems_96_122.k98
 
 -- ATLAS-STUB-BEGIN: kochman_stable_stems_46_59_two_primary.k46  sha256:91a77b7556df19a8
 /-- Atlas table cell `kochman_stable_stems_46_59_two_primary.k46`: 2-primary stable stems 46 to 59, after Kochman.
