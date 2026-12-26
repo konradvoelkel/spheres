@@ -1226,8 +1226,10 @@ def _unexpressible(t: T.Term) -> Unexpressible:
 
 def _extension(t: T.Ext, ctx: Ctx, read: Callable[[T.Term, Ctx], str]) -> str:
     """The variable that stands for an extension inside a value; `iso` binds it."""
+    # The ends first: one that is an extension itself takes its name before this one does.
+    sub, quot = read(t.sub, ctx), read(t.quot, ctx)
     x = f"X{len(ctx.exts) + 1}"
-    ctx.exts.append((x, read(t.sub, ctx), read(t.quot, ctx)))
+    ctx.exts.append((x, sub, quot))
     return x
 
 

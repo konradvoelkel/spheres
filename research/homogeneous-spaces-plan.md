@@ -36,7 +36,8 @@ SL_∞/SL_n and Sp_∞/Sp_{2n} have one sphere as a cell in every, or every seco
 
 - **Done**: π_{2m+2}(Sp_{2m}) for m ≥ 2 in weights ≥ 2m+3, and π_{n+1}(SL_n) for n ≥ 4 in weights ≥ n+3, the lowest weights over fields with a quadratically closed subfield: [`motivic-groups-metastable.md`](motivic-groups-metastable.md), in the atlas (SPEC §13.60).
 - **Done, one weight further**: SL_n in weights n+2 to n and Sp_{2m} in weight 2m+2, over fields with an algebraically closed subfield: [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md).
-- **Next**: Sp_{2m} in weights ≤ 2m+1, SL_n in weights ≤ n−1; then Spin_n, whose cells are the quadrics.
+- **Done, lower weights**: π_n(SL_n) in weights n to n−2 and π_{n+1}(SL_n) in weights n−1 and n−2; π_{2m+1}(Sp_{2m}) in weights 2m+3 to 2m−1 and π_{2m+2}(Sp_{2m}) in weights 2m+1 to 2m−1: [`motivic-groups-lower-weights.md`](motivic-groups-lower-weights.md).
+- **Next**: the weights below these (§6 of that note), then Spin_n, whose cells are the quadrics.
 - **Ends** where the 3-stem is needed, and for small n where the spheres are not stable.
 
 ## 4. Programme 2: the rank-one spaces and the exceptional ladder
