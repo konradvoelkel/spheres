@@ -49732,7 +49732,7 @@ notes:
       - {ref: BarrattJonesMahowald1984, locator: 'proof of Lemma 3.5 (p. 543)', note: '⟨8σ, 2, θ₄⟩ meets {h₀³h₃h₅}, and σ times that set is ρ₁₅θ₄'}
       - {ref: WangXu2017, locator: 'proof of Lemma 12.7 (v4, p. 61)', note: 'ρ₁₅θ₄ = 8θ₄.₅, detected by h₀²h₅d₀'}
       - {ref: IsaksenWangXu2022AdamsData, locator: 'Adams-classical-Einfty.csv', note: 'the classes that survive, with their products and hidden extensions'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program, where it is cited. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py.'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program, where it is cited. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. A second reading by Claude on 2026-12-26 went over the note and its locators.'}
   - id: two_primary_outside_j_39_and_40
     kind: numerology
     title: 'Stems 39 and 40 at the prime 2 — why $\mathbb{Z}/4$ in stem 40'
@@ -49749,7 +49749,7 @@ notes:
       - {ref: IsaksenWangXu2023, locator: 'Table 15 (v3, p. 125)', note: 'the hidden extension by 2 on g²'}
       - {ref: Kochman1990, locator: '[6.14] (p. 155); Appendix 2 (p. 299) and Appendix 3 (p. 304)', note: 'the bracket of A[40,1]; the names of the elements'}
       - {ref: BrunerRognes2021, locator: 'Table 9.4 (p. 339) and Proposition 11.83 (p. 499)', note: '[u] ↦ η₁κ; κ̄² generates ℤ/4'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program, where it is cited. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Bruner and Rognes write $h_3d_1$ for the class $h_1e_1$ of the table of generators; it is the only surviving class in its stem and filtration.'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program, where it is cited. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Bruner and Rognes write $h_3d_1$ for the class $h_1e_1$ of the table of generators; it is the only surviving class in its stem and filtration. A second reading by Claude on 2026-12-26 went over the note and its locators.'}
   - id: two_primary_outside_j_41_to_43
     kind: numerology
     title: 'Stems 41 to 43 at the prime 2 — why $\mathbb{Z}/8$ in stem 42'
@@ -49767,7 +49767,7 @@ notes:
       - {ref: BrunerRognes2021, locator: 'Theorem 11.61 (11) (p. 461); Theorem 11.80 (p. 493)', note: 'η·ημ = 4ζ; [[Ph₂h₅]] ↦ 0'}
       - {ref: Kochman1990, locator: '[6.19] (p. 160); Appendix 2 (p. 300)', note: 'the bracket of C[42]; the names of the elements'}
       - {ref: BrunerRognes2021, locator: 'Table 9.4 (p. 339) and Proposition 11.83 (p. 499)', note: 'degrees 41 and 42'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program, where it is cited. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. The equation $4x=\eta\mu_9\eta_5$ is put together from two products of the source; the comparison with stem 11 is ours. The element $x$ is the one that Bruner and Rognes choose, in the kernel of the map to tmf.'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program, where it is cited. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. The equation $4x=\eta\mu_9\eta_5$ is put together from two products of the source; the comparison with stem 11 is ours. The element $x$ is the one that Bruner and Rognes choose, in the kernel of the map to tmf. A second reading by Claude on 2026-12-26 went over the note and its locators.'}
   - id: two_primary_outside_j_44
     kind: numerology
     title: 'Stem 44 at the prime 2 — why $\mathbb{Z}/8$'
@@ -49781,12 +49781,12 @@ notes:
       - {ref: BrunerRognes2021, locator: 'Theorem 11.61 (20) (p. 461); Table 9.4 (p. 338); Theorem 11.80 (p. 493)', note: 'ν·νκ = 4κ̄; κ̄ generates ℤ/8 in tmf; κ̄₂ ↦ 0'}
       - {ref: LiShiWangXu2017, locator: 'Theorem 1.2 and Definition 1.4 (v2, pp. 2–3)', note: 'the family κ̄_k, its image in the fixed points of real bordism, and that κ̄₃ does not exist'}
       - {ref: Kochman1990, locator: '[7.8] (p. 218); Appendix 2 (p. 300)', note: 'the bracket of C[44]; the names of the elements'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program, where it is cited. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. The comparison with stem 20 is ours.'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program, where it is cited. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. The comparison with stem 20 is ours. A second reading by Claude on 2026-12-26 went over the note and its locators.'}
   - id: two_primary_outside_j_45_and_46
     kind: numerology
     title: 'Stems 45 and 46 at the prime 2 — why $\mathbb{Z}/16$ in stem 45'
     text: >-
-      Stem 45, $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^3$: $\theta_{4.5}$ generates the $\mathbb{Z}/16$. Its class $h_3^2h_5=h_4^3$ is the last one of the family $h_j^3$ that survives, after $\nu^3$ for $j=2$ and $\sigma^3$ for $j=3$: for every $j\geq5$ it supports a differential. We know no bracket that gives $\theta_{4.5}$ itself. The page shows $2\theta_{4.5}$; $4\theta_{4.5}$ is a hidden extension, detected by $h_0h_5d_0$, and $8\theta_{4.5}$ is detected by $h_0^2h_5d_0$. So the order is 16 because $8\theta_{4.5}=\rho_{15}\theta_4$ is not zero, for a suitable choice of $\theta_{4.5}$; it is also $\nu$ times an element of $\{Ph_2h_5\}$ in stem 42. The set $\{h_5d_0\}$ meets $\langle2,\theta_4,\kappa\rangle$, and $2\theta_{4.5}-\{h_5d_0\}$ has order 2. The other two are $\eta\bar\kappa_2$ and $\{\Delta h_1g\}$, whose image $\eta_1\bar\kappa$ in $\mathrm{tmf}$ is not zero.
+      Stem 45, $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^3$: $\theta_{4.5}$ generates the $\mathbb{Z}/16$. Its class $h_3^2h_5=h_4^3$ is the last one of the family $h_j^3$ that survives, after $\nu^3$ for $j=2$ and $\sigma^3$ for $j=3$: for every $j\geq5$ it supports a differential. We know no bracket that gives $\theta_{4.5}$ itself. The page shows $2\theta_{4.5}$; $4\theta_{4.5}$ is a hidden extension, detected by $h_0h_5d_0$, and $8\theta_{4.5}$ is detected by $h_0^2h_5d_0$. So the order is 16: $8\theta_{4.5}=\rho_{15}\theta_4$ is not zero, and twice it is, since $2\theta_4=0$. This product is also $\nu$ times an element of $\{Ph_2h_5\}$ in stem 42. The set $\{h_5d_0\}$ meets $\langle2,\theta_4,\kappa\rangle$, and $2\theta_{4.5}-\{h_5d_0\}$ has order 2. The other two are $\eta\bar\kappa_2$ and $\{\Delta h_1g\}$, whose image $\eta_1\bar\kappa$ in $\mathrm{tmf}$ is not zero.
       Stem 46, $(\mathbb{Z}/2)^4$: all are products. $\eta\{h_5d_0\}$ lies in the class that also detects $\eta_4\theta_4$; $\{B_1\}$ contains $\eta\theta_{4.5}$; $\{N\}$ contains $\eta^2\bar\kappa_2$; $\{d_0l\}$ contains $\eta\{\Delta h_1g\}$, whose image in $\mathrm{tmf}$ is not zero.
     about:
       - {atlas: classical_stable, source: {k: 45}}
@@ -49795,11 +49795,11 @@ notes:
       - {ref: IsaksenWangXu2023, locator: '§2.1.2 (v3, p. 15); Tables 18 and 24 (pp. 127, 134)', note: '4θ₄.₅ is detected by h₀h₅d₀; the hidden extensions by η and η₄'}
       - {ref: Isaksen2019StableStems, locator: 'Table 23 (v2, p. 118) and Lemma 4.2.91 (p. 71)', note: 'ρ₁₅θ₄ ∈ {h₀²h₅d₀}'}
       - {ref: BurklundXu2023, locator: 'Theorems 1.9 to 1.11 and the text before Conjecture 1.8 (v3, pp. 2–3)', note: 'h_j³ survives for j ≤ 4 and supports d₄ for j ≥ 5'}
-      - {ref: WangXu2017, locator: 'proof of Lemma 12.7 (v4, p. 61)', note: 'ρ₁₅θ₄ = 8θ₄.₅, where θ₄.₅ maps to zero in tmf'}
+      - {ref: WangXu2017, locator: 'proof of Lemma 12.7 (v4, p. 61)', note: 'ρ₁₅θ₄ = 8θ₄.₅'}
       - {ref: Kochman1990, locator: 'Theorem 6.3.8 (p. 160)', note: '8D[45] = νC[42]'}
       - {ref: Isaksen2019StableStems, locator: 'Table 19 (v2, p. 114)', note: '⟨2, θ₄, κ⟩ intersects {h₅d₀}'}
       - {ref: BrunerRognes2021, locator: 'Table 9.4 (p. 339) and Proposition 11.83 (p. 499)', note: '{w} ↦ η₁κ̄, η{w} ↦ ηη₁κ̄'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program, where it is cited. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Bruner and Rognes write $w$ for $\Delta h_1g$; it is the only surviving class in its stem and filtration. Isaksen, Wang and Xu write $Mh_1$ for $B_1$ and $\Delta h_2c_1$ for $N$, in the same degrees. The element of order 2 is that of the table of generators.'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program, where it is cited. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Bruner and Rognes write $w$ for $\Delta h_1g$; it is the only surviving class in its stem and filtration. Isaksen, Wang and Xu write $Mh_1$ for $B_1$ and $\Delta h_2c_1$ for $N$, in the same degrees. The element of order 2 is that of the table of generators. A second reading by Claude on 2026-12-26 went over the note and its locators.'}
   - id: two_primary_outside_j_47_to_49
     kind: numerology
     title: 'Stems 47 to 49 at the prime 2 — two groups $\mathbb{Z}/4$'
@@ -49887,7 +49887,7 @@ notes:
       - {ref: IsaksenWangXu2023, locator: 'Tables 15 and 24 (v3, pp. 125, 134)', note: 'the hidden extension by 2 on g³; κθ₄.₅ is detected by Md₀, the class B₂₁'}
       - {ref: BrunerRognes2021, locator: 'Theorem 11.61 (40) (p. 463)', note: 'η·[u] = 2κ̄²'}
       - {ref: IsaksenWangXu2022AdamsData, locator: 'Adams-classical-Einfty.csv', note: 'the classes that survive, with their products and hidden extensions'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program, where it is cited. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. The equation for $2\bar\kappa^3$ is ours, from the relation in stem 40. The class $B_{21}$ is $Md_0$ by stem and filtration.'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program, where it is cited. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. The equation for $2\bar\kappa^3$ is ours, from the relation in stem 40. The class $B_{21}$ is $Md_0$ by stem and filtration. A second reading by Claude on 2026-12-26 went over the note and its locators.'}
   - id: two_primary_outside_j_61_to_63
     kind: numerology
     title: 'Stems 61 to 63 at the prime 2 — around $\theta_5$'
@@ -49904,7 +49904,7 @@ notes:
       - {ref: IsaksenWangXu2023, locator: 'Table 10 (v3, p. 117); Remarks 7.104 and 7.106 (pp. 83–84)', note: 'the brackets of Δe₁ + C₀ and h₁H₁'}
       - {ref: IsaksenWangXu2023, locator: 'Lemma 7.19 (v3, p. 69)', note: '2x is not zero'}
       - {ref: IsaksenWangXu2022AdamsData, locator: 'Adams-classical-Einfty.csv', note: 'the classes that survive, with their products and hidden extensions'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Isaksen, Wang and Xu work over ℂ; we use their products and brackets after inverting $\tau$. They write $\Delta e_1+C_0$ for $E_1+C_0$. The bracket of $\{h_5n\}$ is also what Moss''s theorem gives from $d_2(h_5)=h_0h_4^2$. The groups of Kochman''s book in stems 62 and 63 were corrected later; we take only this bracket from it.'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Isaksen, Wang and Xu work over ℂ; we use their products and brackets after inverting $\tau$. They write $\Delta e_1+C_0$ for $E_1+C_0$. The bracket of $\{h_5n\}$ is also what Moss''s theorem gives from $d_2(h_5)=h_0h_4^2$. The groups of Kochman''s book in stems 62 and 63 were corrected later; we take only this bracket from it. A second reading by Claude on 2026-12-26 went over the note and its locators.'}
   - id: two_primary_outside_j_64_and_65
     kind: numerology
     title: 'Stems 64 and 65 at the prime 2 — products with $\theta_{4.5}$'
@@ -49921,13 +49921,13 @@ notes:
       - {ref: IsaksenWangXu2023, locator: 'Lemma 7.103 (v3, p. 83)', note: '2κ̄θ₄.₅ is divisible by ν'}
       - {ref: BrunerRognes2021, locator: 'Table 9.4 (p. 339) and Propositions 11.83, 11.86 and 11.87 (pp. 499–500)', note: 'the images η₁κ̄² and ν₂κ'}
       - {ref: IsaksenWangXu2022AdamsData, locator: 'Adams-classical-Einfty.csv', note: 'the classes that survive, with their products and hidden extensions'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Isaksen, Wang and Xu work over ℂ; we use their products and brackets after inverting $\tau$. They write $Mg$ for $B_{23}$, in the same degree.'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Isaksen, Wang and Xu work over ℂ; we use their products and brackets after inverting $\tau$. They write $Mg$ for $B_{23}$, in the same degree. A second reading by Claude on 2026-12-26 went over the note and its locators.'}
   - id: two_primary_outside_j_66_to_68
     kind: numerology
     title: 'Stems 66 to 68 at the prime 2 — why $\mathbb{Z}/8$ in stem 66'
     text: >-
       These are the 2-primary summands outside the image of J and the elements $\mu$.
-      Stem 66, $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^5$: the $\mathbb{Z}/8$ is generated by an element $x$ of $\{B_5+D_2'\}$. It has order 8 because $4x$ lies in the class with $\eta^2\{q_1\}$ and is not zero. For $x$ itself we know only the Adams spectral sequence as a reason. $\{r_1\}$ contains the fourfold bracket $\langle\eta^2,\theta_4,\eta^2,\theta_4\rangle$. The others are $\eta^2\eta_6$; $\nu\{X_2\}$; $\eta\{B_{23}\}$, in the class with $\eta\bar\kappa\theta_{4.5}$; and $\{d_0e_0m\}$, which contains $\eta\bar\kappa\{\Delta h_1g\}$, whose image in $\mathrm{tmf}$ is not zero.
+      Stem 66, $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^5$: the $\mathbb{Z}/8$ is generated by an element $x$ of $\{B_5+D_2'\}$. It has order 8 because $4x$ lies in the class with $\eta^2\{q_1\}$ and is not zero. For $x$ itself we know only the Adams spectral sequence as a reason. $\{r_1\}$ meets the fourfold bracket $\langle\eta^2,\theta_4,\eta^2,\theta_4\rangle$. The others are $\eta^2\eta_6$; $\nu\{X_2\}$; $\eta\{B_{23}\}$, in the class with $\eta\bar\kappa\theta_{4.5}$; and $\{d_0e_0m\}$, which contains $\eta\bar\kappa\{\Delta h_1g\}$, whose image in $\mathrm{tmf}$ is not zero.
       Stem 67, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$: $\nu\{h_2D_3\}$ and $\nu\{h_2A'\}$ are products. For $\{Q_3\}$, which generates the $\mathbb{Z}/4$, and for $\{C_{11}\}$ we know only the Adams spectral sequence as a reason.
       Stem 68, $(\mathbb{Z}/2)^3$: $\eta\{Q_3\}$ lies in the class that also detects $\nu^2\theta_5$; $\{h_3A'\}$ contains the bracket $\langle\sigma,\kappa,\eta\theta_{4.5}\rangle$; and $\nu\{Ph_5j\}$ is a product whose image in $\mathrm{tmf}$ is not zero.
     about:
@@ -49939,14 +49939,14 @@ notes:
       - {ref: IsaksenWangXu2023, locator: 'Table 21 (v3, p. 131); proof of Lemma 7.142 (p. 90)', note: 'ν²θ₅ is detected by h₁Q₃; ηκ̄θ₄.₅ by Mh₁g'}
       - {ref: BrunerRognes2021, locator: 'Table 9.4 (p. 339) and Propositions 11.83, 11.86 and 11.87 (pp. 499–500)', note: 'the images ηη₁κ̄² and νν₂κ'}
       - {ref: IsaksenWangXu2022AdamsData, locator: 'Adams-classical-Einfty.csv', note: 'the classes that survive, with their products and hidden extensions'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Isaksen, Wang and Xu work over ℂ; we use their products and brackets after inverting $\tau$. They write $\Delta_1h_3^2$ for $r_1$, in the same degree.'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Isaksen, Wang and Xu work over ℂ; we use their products and brackets after inverting $\tau$. They write $\Delta_1h_3^2$ for $r_1$, in the same degree. A second reading by Claude on 2026-12-26 went over the note and its locators.'}
   - id: two_primary_outside_j_69_and_70
     kind: numerology
     title: 'Stems 69 and 70 at the prime 2 — products and brackets with $\theta_5$'
     text: >-
       These are the 2-primary summands outside the image of J and the elements $\mu$.
       Stem 69, $(\mathbb{Z}/2)^4$: $\{h_2^2h_6\}$ contains the bracket $\langle\nu^2,2,\theta_5\rangle$; $\{p'\}$ contains $\sigma\theta_5$; $\{h_3(E_1+C_0)\}$ contains $\sigma\{E_1+C_0\}$ and $\eta\{h_3A'\}$; and $\{h_2B_5+h_2D_2'\}$ contains $\nu\{B_5+D_2'\}$.
-      Stem 70, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$: $\nu\{Q_3\}$ generates the $\mathbb{Z}/4$, and twice this element lies in the class that also detects $(\eta\sigma+\varepsilon)\theta_5$, which is not zero. $\{h_0^3h_3h_6\}$ contains the bracket $\langle8\sigma,2,\theta_5\rangle$, and $\{h_1D_3'\}$ the bracket $\langle\eta,\nu,\bar\kappa\theta_{4.5}\rangle$. The products are $\eta\{p'\}$, with $\eta\sigma\theta_5$; $\{h_1h_3H_1\}$, with $\sigma\{h_1H_1\}$; and $\nu\{C_{11}\}$. For $\{\Delta^2 h_1^2g\}$ the image $\eta_1^2\bar\kappa$ in $\mathrm{tmf}$ is not zero.
+      Stem 70, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$: $\nu\{Q_3\}$ generates the $\mathbb{Z}/4$, and twice this element lies in the class that also detects $(\eta\sigma+\varepsilon)\theta_5$, which is not zero. $\{h_0^3h_3h_6\}$ meets the bracket $\langle8\sigma,2,\theta_5\rangle$, and $\{h_1D_3'\}$ the bracket $\langle\eta,\nu,\bar\kappa\theta_{4.5}\rangle$. The products are $\eta\{p'\}$, with $\eta\sigma\theta_5$; $\{h_1h_3H_1\}$, with $\sigma\{h_1H_1\}$; and $\nu\{C_{11}\}$. For $\{\Delta^2 h_1^2g\}$ the image $\eta_1^2\bar\kappa$ in $\mathrm{tmf}$ is not zero.
     about:
       - {atlas: classical_stable, source: {k: 69}}
       - {atlas: classical_stable, source: {k: 70}}
@@ -49956,15 +49956,15 @@ notes:
       - {ref: IsaksenWangXu2023, locator: 'Lemmas 7.151 and 7.152 (v3, p. 92)', note: '(ησ + ε)θ₅ as a multiple of ν'}
       - {ref: BrunerRognes2021, locator: 'Table 9.4 (p. 339) and Propositions 11.83, 11.86 and 11.87 (pp. 499–500)', note: 'the image η₁²κ̄'}
       - {ref: IsaksenWangXu2022AdamsData, locator: 'Adams-classical-Einfty.csv', note: 'the classes that survive, with their products and hidden extensions'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Isaksen, Wang and Xu work over ℂ; we use their products and brackets after inverting $\tau$. They write $Q_3+n_1$ for the class $Q_3$ of the table of generators, by stem and filtration. Lemma 7.152 writes $(\eta\sigma+\varepsilon)\theta_5$ as $\nu$ times an element of $\{h_0Q_3+h_0n_1\}$, the class of $2\{Q_3\}$; whether that element is itself divisible by 2 we did not decide.'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Isaksen, Wang and Xu work over ℂ; we use their products and brackets after inverting $\tau$. They write $Q_3+n_1$ for the class $Q_3$ of the table of generators, by stem and filtration. Lemma 7.152 writes $(\eta\sigma+\varepsilon)\theta_5$ as $\nu$ times an element of $\{h_0Q_3+h_0n_1\}$, the class of $2\{Q_3\}$; whether that element is itself divisible by 2 we did not decide. A second reading by Claude on 2026-12-26 went over the note and its locators.'}
   - id: two_primary_outside_j_71_to_73
     kind: numerology
     title: 'Stems 71 to 73 at the prime 2 — why $\mathbb{Z}/8$ in stem 71'
     text: >-
       These are the 2-primary summands outside the image of J and the elements $\mu$.
       Stem 71, $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$: an element $x$ of $\{\Delta^2 h_2g\}$ has order 8 because $4x$ lies in the class of $\eta\{\Delta^2 h_1^2g\}$, as $4\nu=\eta^3$ in stem 3. $\{h_6c_0\}$ contains the bracket $\langle\varepsilon,2,\theta_5\rangle$, of order 4 because its double $\eta\varepsilon\theta_5$ is not zero. Products: $\{h_1h_3h_6\}$ contains $\sigma\eta_6$, $\{\Delta h_2g_2\}$ contains $\eta\{h_1h_3H_1\}$, and $\{d_0Q_2\}$ contains $\eta\{h_1D_3'\}$. For $x$ itself and for $\{l_1\}$ and $\{\Delta^2 h_4c_0\}$ we know only the Adams spectral sequence as a reason.
-      Stem 72, $(\mathbb{Z}/2)^7$: the brackets $\langle\mu_9,2,\theta_5\rangle$ in $\{Ph_1h_6\}$, $\langle\sigma^2,2,\{T\},\bar\kappa\rangle$ in $\{h_4Q_2\}$ and $\langle\bar\kappa\theta_{4.5},2\nu,\nu\rangle$ in $\{h_0d_0D_2\}$; and the products $\eta\{h_1h_3h_6\}$ with $\eta\sigma\eta_6$, $\eta\{h_6c_0\}$ with $\varepsilon\eta_6$, $\eta\{\Delta^2 h_4c_0\}$, and $\bar\kappa^2\{q\}$ in $\{e_0gm\}$.
-      Stem 73, $(\mathbb{Z}/2)^5$: all are products. Beside $\eta\{Ph_1h_6\}$, $\{h_2^2Q_3\}$ contains $\nu^2\{Q_3\}$ and $\eta\varepsilon\eta_6$, which is $\zeta_{11}\theta_5$; $\{h_0h_4D_2\}$ contains $\eta\varepsilon\eta_6+\nu^2y$ for some $y$ in $\{Q_3\}$; $\{Md_0^2\}$ contains $\kappa^2\theta_{4.5}$; and $\{\Delta h_1d_0e_0^2\}$ contains $\eta\bar\kappa^2\{q\}$.
+      Stem 72, $(\mathbb{Z}/2)^7$: the sets $\{Ph_1h_6\}$, $\{h_4Q_2\}$ and $\{h_0d_0D_2\}$ meet the brackets $\langle\mu_9,2,\theta_5\rangle$, $\langle\sigma^2,2,\{T\},\bar\kappa\rangle$ and $\langle\bar\kappa\theta_{4.5},2\nu,\nu\rangle$; the others are the products $\eta\{h_1h_3h_6\}$ with $\eta\sigma\eta_6$, $\eta\{h_6c_0\}$ with $\varepsilon\eta_6$, $\eta\{\Delta^2 h_4c_0\}$, and $\bar\kappa^2\{q\}$ in $\{e_0gm\}$.
+      Stem 73, $(\mathbb{Z}/2)^5$: all are products or sums of products. Beside $\eta\{Ph_1h_6\}$, $\{h_2^2Q_3\}$ contains $\nu^2\{Q_3\}$ and $\eta\varepsilon\eta_6$, which is $\zeta_{11}\theta_5$; $\{h_0h_4D_2\}$ contains $\eta\varepsilon\eta_6+\nu^2y$ for some $y$ in $\{Q_3\}$; $\{Md_0^2\}$ contains $\kappa^2\theta_{4.5}$; and $\{\Delta h_1d_0e_0^2\}$ contains $\eta\bar\kappa^2\{q\}$.
     about:
       - {atlas: classical_stable, source: {k: 71}}
       - {atlas: classical_stable, source: {k: 72}}
@@ -49974,8 +49974,9 @@ notes:
       - {ref: IsaksenWangXu2023, locator: 'Lemma 7.27 (v3, p. 71); Table 18 (p. 127)', note: '2⟨ε, 2, θ₅⟩; the hidden extensions by η'}
       - {ref: IsaksenWangXu2023, locator: 'Lemmas 7.34 and 7.74 (v3, pp. 72, 78–79)', note: 'ηεη₆, θ₅ζ₁₁ and the classes h₀h₄D₂ and h₂²Q₃'}
       - {ref: IsaksenWangXu2023, locator: 'Table 24 (v3, p. 134)', note: 'κθ₄.₅ is detected by Md₀'}
+      - {ref: IsaksenWangXu2023, locator: 'Table 14, rows (52, 10, 29) and (72, 14, 41) (v3, p. 123)', note: 'κ̄{q} and κ̄²{q} are detected by e₀m and e₀gm'}
       - {ref: IsaksenWangXu2022AdamsData, locator: 'Adams-classical-Einfty.csv', note: 'the classes that survive, with their products and hidden extensions'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Isaksen, Wang and Xu work over ℂ; we use their products and brackets after inverting $\tau$. They write $h_4Q_2+h_3^2D_2$ for $h_4Q_2$ and $\{t\}$ for $\{T\}$. The products $\sigma\eta_6$, $\varepsilon\eta_6$, $\bar\kappa^2\{q\}$ and $\kappa^2\theta_{4.5}$ are read off products of surviving classes, $h_3\cdot h_1h_6$, $c_0\cdot h_1h_6$, $g\cdot e_0m$ and $d_0\cdot Md_0$. The sum in $\{h_0h_4D_2\}$ is what the two lemmas give together.'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Isaksen, Wang and Xu work over ℂ; we use their products and brackets after inverting $\tau$. They write $h_4Q_2+h_3^2D_2$ for $h_4Q_2$ and $\{t\}$ for $\{T\}$. The products $\sigma\eta_6$, $\varepsilon\eta_6$ and $\kappa^2\theta_{4.5}$ are read off products of surviving classes, $h_3\cdot h_1h_6$, $c_0\cdot h_1h_6$ and $d_0\cdot Md_0$; $\bar\kappa^2\{q\}$ is read off Table 14, where $\Delta h_1h_3$ is the class of $\{q\}$. The sum in $\{h_0h_4D_2\}$ is what the two lemmas give together. A second reading by Claude on 2026-12-26 went over the note and its locators.'}
   - id: two_primary_outside_j_74_to_76
     kind: numerology
     title: 'Stems 74 to 76 at the prime 2 — why three $\mathbb{Z}/4$ in stem 74'
@@ -49994,14 +49995,14 @@ notes:
       - {ref: IsaksenWangXu2023, locator: 'Lemma 7.77 (v3, p. 79)', note: 'κ₁κ̄₂ is divisible by η'}
       - {ref: IsaksenWangXu2023, locator: 'proof of Lemma 7.39 (v3, p. 73); Table 24 (p. 134)', note: '2x and σ²θ₅'}
       - {ref: IsaksenWangXu2022AdamsData, locator: 'Adams-classical-Einfty.csv', note: 'the classes that survive, with their products and hidden extensions'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Isaksen, Wang and Xu work over ℂ; we use their products and brackets after inverting $\tau$. They write $h_3(Q_3+n_1)$ for $h_3n_1$ and $h_0h_4A$ for $h_0^2x_{76,6}$. That $e_0^2g^2$ is the class of $\kappa\bar\kappa^3$ follows from $e_0^2=d_0g$. The comparison with stem 11 is ours.'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Isaksen, Wang and Xu work over ℂ; we use their products and brackets after inverting $\tau$. They write $h_3(Q_3+n_1)$ for $h_3n_1$ and $h_0h_4A$ for $h_0^2x_{76,6}$. That $e_0^2g^2$ is the class of $\kappa\bar\kappa^3$ follows from $e_0^2=d_0g$. The comparison with stem 11 is ours. A second reading by Claude on 2026-12-26 went over the note and its locators.'}
   - id: two_primary_outside_j_77_and_78
     kind: numerology
     title: 'Stems 77 and 78 at the prime 2 — three groups $\mathbb{Z}/4$'
     text: >-
       These are the 2-primary summands outside the image of J and the elements $\mu$.
       Stem 77, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$: $\{h_3^2h_6\}$ and $\{h_6d_0\}$ contain the brackets $\langle\sigma^2,2,\theta_5\rangle$ and $\langle\kappa,2,\theta_5\rangle$, and $\{M\Delta h_1h_3\}$ contains the product $\{q\}\theta_{4.5}$. For $\{h_1h_4D_3\}$, which generates the $\mathbb{Z}/4$, for $\{h_1x_{76,6}\}$ and for $\{m_1\}$ we know only the Adams spectral sequence as a reason. There is a hint: $\rho_{15}\theta_5$ is not zero, and it lies either in $\{m_1\}$ or in the class of $2\{h_1h_4D_3\}$; Isaksen, Wang and Xu leave open which.
-      Stem 78, $(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^3$: three are products, $\eta\{h_6d_0\}$, $\eta\{h_1x_{76,6}\}$ and $\eta\{h_1h_4D_3\}$ in $\{x_{78,9}\}$. One $\mathbb{Z}/4$ is generated by an element of $\{e_0A'\}$, a set that meets the bracket $\langle\eta,2,\{x_{76,9}\}\rangle$; its double is $\langle2,\eta,2\rangle\{x_{76,9}\}=\eta^2\{x_{76,9}\}$, which is not zero. For $\{h_0^6h_4h_6\}$, which generates the other, we know only the Adams spectral sequence as a reason.
+      Stem 78, $(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^3$: three are products, $\eta\{h_6d_0\}$, $\eta\{h_1x_{76,6}\}$ and, in $\{x_{78,9}\}$, $\eta$ times a suitable element of $\{h_1h_4D_3\}$. One $\mathbb{Z}/4$ is generated by an element of $\{e_0A'\}$, a set that meets the bracket $\langle\eta,2,\{x_{76,9}\}\rangle$; its double is $\langle2,\eta,2\rangle\{x_{76,9}\}=\eta^2\{x_{76,9}\}$, which is not zero. For $\{h_0^6h_4h_6\}$, which generates the other, we know only the Adams spectral sequence as a reason.
     about:
       - {atlas: classical_stable, source: {k: 77}}
       - {atlas: classical_stable, source: {k: 78}}
@@ -50010,14 +50011,14 @@ notes:
       - {ref: IsaksenWangXu2023, locator: 'Lemma 7.143 (v3, p. 90); Lemma 7.147 (p. 91)', note: '{q}θ₄.₅ is detected by MΔh₁h₃; the place of ρ₁₅θ₅'}
       - {ref: IsaksenWangXu2023, locator: 'Lemma 7.37 (v3, p. 72); Tables 15 and 18 (pp. 125, 128)', note: 'the double of {e₀A′}; the hidden extensions'}
       - {ref: IsaksenWangXu2022AdamsData, locator: 'Adams-classical-Einfty.csv', note: 'the classes that survive, with their products and hidden extensions'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Isaksen, Wang and Xu work over ℂ; we use their products and brackets after inverting $\tau$. They write $\{\Delta h_1h_3\}$ for $\{q\}$. Lemma 7.37 shows that the bracket is the element whose double is $\eta^2\{x_{76,9}\}$ and that $e_0A''$ is the only class left for it.'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Isaksen, Wang and Xu work over ℂ; we use their products and brackets after inverting $\tau$. They write $\{\Delta h_1h_3\}$ for $\{q\}$. Lemma 7.37 shows that the bracket is the element whose double is $\eta^2\{x_{76,9}\}$ and that $e_0A''$ is the only class left for it. A second reading by Claude on 2026-12-26 went over the note and its locators.'}
   - id: two_primary_outside_j_79_and_80
     kind: numerology
     title: 'Stems 79 and 80 at the prime 2 — mostly products'
     text: >-
       These are the 2-primary summands outside the image of J and the elements $\mu$.
-      Stem 79, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$: $\{h_1h_4h_6\}$ contains the bracket $\langle\eta_4,2,\theta_5\rangle$. The products are $\rho_{15}\eta_6$ in $\{Ph_6c_0\}$, $\eta\{x_{78,9}\}$, $\eta\{h_0^6h_4h_6\}$ in $\{x_{79,11}\}$, and $\kappa\bar\kappa\theta_{4.5}$ in $\{Me_0^2\}$. The $\mathbb{Z}/4$ is generated by an element $x$ of $\{h_2x_{76,6}\}$; $2x$ is not zero and lies in the class of $\nu\{h_4A\}$, which is also the bracket $\langle\{h_1x_{76,6}\},2,\eta\rangle$. For $x$ itself and for $\{\Delta^2 n\}$ we know only the Adams spectral sequence as a reason.
-      Stem 80, $(\mathbb{Z}/2)^8$: $\{P^2h_1h_6\}$ contains the bracket $\langle\mu_{17},2,\theta_5\rangle$. Six are products: $\eta\{h_1h_4h_6\}$, $\nu\{h_6d_0\}$, $\eta\{Ph_6c_0\}$, $\nu\{h_3^2h_6\}$ in $\{h_1x_1\}$, $\nu\{h_1x_{76,6}\}$ in $\{h_2x_{77,8}\}$, and $\bar\kappa^4$ in $\{g^4\}$, whose image in $\mathrm{tmf}$ is not zero. For $\{x_{80,12}\}$ we know only the Adams spectral sequence as a reason.
+      Stem 79, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$: $\{h_1h_4h_6\}$ contains the bracket $\langle\eta_4,2,\theta_5\rangle$. The products are $\rho_{15}\eta_6$ in $\{Ph_6c_0\}$, $\eta\{x_{78,9}\}$, $\eta\{h_0^6h_4h_6\}$ in $\{x_{79,11}\}$, and $\kappa\bar\kappa\theta_{4.5}$ in $\{Me_0^2\}$. The $\mathbb{Z}/4$ is generated by an element $x$ of $\{h_2x_{76,6}\}$; $2x$ is not zero and lies in the class of $\nu\{h_4A\}$, which also detects the bracket $\langle\{h_1x_{76,6}\},2,\eta\rangle$. For $x$ itself and for $\{\Delta^2 n\}$ we know only the Adams spectral sequence as a reason.
+      Stem 80, $(\mathbb{Z}/2)^8$: $\{P^2h_1h_6\}$ meets the bracket $\langle\mu_{17},2,\theta_5\rangle$. Six are products: $\eta\{h_1h_4h_6\}$, $\nu\{h_6d_0\}$, $\eta\{Ph_6c_0\}$, $\nu$ times a suitable element of $\{h_3^2h_6\}$ in $\{h_1x_1\}$, $\nu\{h_1x_{76,6}\}$ in $\{h_2x_{77,8}\}$, and $\bar\kappa^4$ in $\{g^4\}$, whose image in $\mathrm{tmf}$ is not zero. For $\{x_{80,12}\}$ we know only the Adams spectral sequence as a reason.
     about:
       - {atlas: classical_stable, source: {k: 79}}
       - {atlas: classical_stable, source: {k: 80}}
@@ -50027,7 +50028,7 @@ notes:
       - {ref: IsaksenWangXu2023, locator: 'Lemma 7.120 (v3, p. 86); Table 21 (p. 132)', note: 'the hidden extensions by ν'}
       - {ref: BrunerRognes2021, locator: 'Table 9.4 (p. 339) and Propositions 11.83, 11.86 and 11.87 (pp. 499–500)', note: 'the image κ̄⁴'}
       - {ref: IsaksenWangXu2022AdamsData, locator: 'Adams-classical-Einfty.csv', note: 'the classes that survive, with their products and hidden extensions'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Isaksen, Wang and Xu work over ℂ; we use their products and brackets after inverting $\tau$. They write $\Delta B_6$ for $x_{79,11}$ and $c_1A''$ for $h_2x_{77,8}$, in the same degrees. The product $\kappa\bar\kappa\theta_{4.5}$ is read off $d_0\cdot Mg=Me_0^2$.'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the file of the last page read by a program. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Isaksen, Wang and Xu work over ℂ; we use their products and brackets after inverting $\tau$. They write $\Delta B_6$ for $x_{79,11}$ and $c_1A''$ for $h_2x_{77,8}$, in the same degrees. The product $\kappa\bar\kappa\theta_{4.5}$ is read off $d_0\cdot Mg=Me_0^2$. A second reading by Claude on 2026-12-26 went over the note and its locators.'}
   - id: two_primary_theta_5_brackets
     kind: numerology
     title: 'Stems 64 to 88 at the prime 2 — brackets $\langle x,2,\theta_5\rangle$'
@@ -53139,6 +53140,41 @@ errata:
       date: '2026-12-26'
       note: >-
         Read in arXiv v3: the misprinted row on the page image, the other rows in the text layer. The published version was not compared.
+    added: '2026-12-26'
+  - id: isaksen_wang_xu_2023_chapter_7_misprints
+    kind: misprint
+    title: 'Isaksen–Wang–Xu 2023, chapter 7: three misprints in the proofs of Lemmas 7.35, 7.74 and 7.151'
+    statement: >-
+      The proof of Lemma 7.74 speaks twice of $h_0d_0D_2$ as the target of the hidden $\tau$ extension on $h_1^2h_6c_0$ in stem $73$. That class lies in stem $72$; the target is $h_0h_4D_2$, as Table 14 and
+      the proof of Lemma 7.34 say. The proof of Lemma 7.35 ends with $h_3(\tau Q_1+\tau n_1)$ as the only possible source; the lemma itself has $h_3(\tau Q_3+\tau n_1)$. The proof of Lemma 7.151 takes a hidden
+      $\eta$ extension from $h_2^2h_6$ to $\tau h_0h_2Q_3$ from Table 10, the table of Toda brackets; it stands in Table 18.
+    correction:
+      ref: IsaksenWangXu2023
+      place: 'Proofs of Lemma 7.35 (arXiv v3, p. 72), Lemma 7.74 (p. 79, twice) and Lemma 7.151 (p. 92, first sentence)'
+      printed: '7.35: $h_3(\tau Q_1+\tau n_1)$; 7.74: $h_0d_0D_2$; 7.151: Table 10'
+      correct: '7.35: $h_3(\tau Q_3+\tau n_1)$; 7.74: $h_0h_4D_2$; 7.151: Table 18'
+    sources:
+      - {ref: IsaksenWangXu2023, locator: 'Lemma 7.35 and its proof (v3, p. 72)', says: '$h_3(\tau Q_3+\tau n_1)$ in the lemma, $h_3(\tau Q_1+\tau n_1)$ in the proof'}
+      - {ref: IsaksenWangXu2023, locator: 'Proof of Lemma 7.74 (v3, p. 79)', says: 'a hidden $\tau$ extension from $h_1^2h_6c_0$ to $h_0d_0D_2$'}
+      - {ref: IsaksenWangXu2023, locator: 'Table 14 (v3, p. 123)', says: '$h_1^2h_6c_0$ to $h_0h_4D_2$ in $(73,6,39)$; $h_0d_0D_2$ is a target in stem $72$'}
+      - {ref: IsaksenWangXu2023, locator: 'Proof of Lemma 7.151 (v3, p. 92); Table 18 (v3, p. 127)', says: 'the proof names Table 10; the extension is in Table 18, in $(69,3,36)$'}
+    about:
+      - {atlas: classical_stable, source: {k: 69}}
+      - {atlas: classical_stable, source: {k: 73}}
+      - {atlas: classical_stable, source: {k: 74}}
+    resolution:
+      state: resolved
+      text: Settled by the lemmas and tables of the same paper. No result is affected.
+      by:
+        - {ref: IsaksenWangXu2023, locator: 'Lemma 7.35 (v3, p. 72); Table 14 (p. 123); Table 18 (p. 127)'}
+      basis: source
+    atlas_choice: 'None: no value of the atlas depends on the misprints.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        All places read in arXiv v3 as rendered, and once more in a second reading by Claude. The published version was not compared.
     added: '2026-12-26'
   - id: davies_2026_corollary_4_4_gap
     kind: gap
