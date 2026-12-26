@@ -13,7 +13,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 |---|---|
 | [`motivic-groups-proofs.md`](motivic-groups-proofs.md) | the proofs of our values for the split groups as motivic spaces |
 | [`motivic-groups-odd-primes.md`](motivic-groups-odd-primes.md) | the same away from small primes: a rule that reads the values off the degrees of the group |
-| [`stem-bounds.md`](stem-bounds.md) | upper bounds for the 2-primary stable stems 91 to 176 |
+| [`stem-bounds.md`](stem-bounds.md) | upper bounds for the 2-primary stable stems 91 to 177 |
 | [`stems-beyond-90.md`](stems-beyond-90.md) | the plan of the computation beyond stem 90, and which factor of 2 is open in which stem |
 | [`stems-procedure.md`](stems-procedure.md) | from Ext to the stems: which arguments are rules that a program can apply |
 | [`stems-push.md`](stems-push.md) | a push for new stems (2026-12-26): 85, 93, 94, 109, 110 concluded here, 86 reduced to one extension; the full LWX data and how to read them |
