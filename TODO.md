@@ -125,8 +125,6 @@ the atlas, not an item here.
 - [ ] Stable-range imports (M4): over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær. The range rule
   (`abh_p1_freudenthal_iso`) holds in characteristic 0; over 𝔽_q ABH hold only after inverting the characteristic
   (Remark 2), for which there is no rule yet.
-- [ ] Mahowald 1967, Table 4.1 at $k=15$, $n\equiv8$ (`gi_bi_two_extension_stem_15_coweight_7`, open): only our argument (`research/c2-stem-15-8.md` §4; the order 64 is in Balderrama's table) speaks against the printed group.
-  A published source or a proof in Lean would settle it.
 
 Not doing (decided 2026-12-08): ℂ-motivic stems read off Isaksen–Wang–Xu's charts, and the $C_2$-stable rows $w=15,16$
 read off Guillou–Isaksen's charts (the atlas transcribes tables; it does not read charts); a value for
@@ -152,6 +150,7 @@ over finite fields until after v1.0.
   $\pi_{15}(E_6:3)$, entered as $\mathbb{Z}_3$ (erratum `kachi_mimura_1999_e6_degrees_11_15`; no finite summand, by the atlas's own argument from $E_6\simeq_{(3)}F_4\times B_2(9,17)$); $\pi_{26}(E_7:3)$ is "9 or 3" in the paper.
   Lean: all five groups are defined (`ExceptionalGroups.lean`), proved are only the groups of $G_2$ and $F_4$ in degrees 1 to 5, with the fibre sequence $\operatorname{SU}(3)\to G_2\to S^6$ and the action of $F_4$ on $\mathbb{OP}^2$ (that the stabilizer is $\operatorname{Spin}(9)$ is not proved); for $E_7$ and $E_8$ the identities behind the definitions (Yokota's Lemma 4.1.1, the Jacobi identity of $\mathfrak{e}_8^{\mathbb{C}}$) are proved, some further facts only checked numerically (`research/lean-plan.md` §2, D9). Not all of these maps are stated or proved yet
   ($G_2\to S^6$, $\operatorname{SU}(3)\to G_2$, $G_2\to\operatorname{SO}(7)$, $\operatorname{Spin}(9)\to F_4$).
+- [ ] Homogeneous spaces (`research/homogeneous-spaces-plan.md`): programme 1 goes on with the lower weights of `research/motivic-groups-metastable.md` §6, then $\operatorname{Spin}_n$. Programmes 2 to 4 are not begun.
 - [ ] The motivic groups (G7), what stays open after the atlases of SPEC §13.54 and §13.56: the maps behind the first unstable sheaves of $\operatorname{Spin}_n$: $\GWsh^0_m\to\mathbf{I}^m$ or $\KM_m/2$ for odd $n$ (Wendt suspects $0$; it is $0$ for even $m\geq6$ in weights $b\geq m$ and for odd $m$ in weights $b\geq1$; for $m=8$ in weight $0$ it is not), and into $\KMW_m\oplus\KMW_{m+1}$ for even $n$; in Lean, $F_4$ to $E_8$, the stable groups and the maps (`research/motivic-groups.md` §4);
   the misprint in Proposition 3.15 of Asok–Fasel (1204.4538v3), once the journal version is compared. On the $C_2$ floor (§13.57): the stable $\operatorname{Sp}$ and $\operatorname{Spin}$ in positive weight, $\pi_{1+2\sigma}$ of the exceptional groups, both without a source; in Lean, $\operatorname{Spin}(n)$, the exceptional groups and the maps.
   J from $\operatorname{SO}(n)$ is from memory, not to be entered. After our own values (§13.60): a form in the schema for a value known by its layers and for a splitting with localized summands; $\pi_4$ of $S^{3,2}$ and $G_2$ at the prime 3, for which there is an argument that needs a second reader; a source for the

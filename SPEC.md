@@ -1285,7 +1285,7 @@ The collection `errata` holds misprints, mistakes and disagreements in the liter
 - **States**: `resolution: {state, basis?, text, by?}`, `by` a list of `{ref, locator}`. `open`: it is not settled who is right, or what was meant. `resolved`:
   `by` names what settles it and `basis` on whose word: `authors` (a later text by the authors or some of them), `other` (another source),
   `source` (another line of the paper itself) or `atlas` (our own argument, which no source read states). Page and drawer
-  show the basis in place of "resolved". `gi_bi_two_extension_stem_15_coweight_7` stays `open` although we have an argument, under the name of the author whose table it disputes (Mahowald 1967).
+  show the basis in place of "resolved". What our own argument settles is `resolved` with basis `atlas`, also against a published table or theorem; the text says that nobody has refereed it and names what is left. Lean has the last word. An entry stays `open` where we have no argument, or one that covers only a part.
 - **`unclear`** is a passage the atlas could not settle by reading it at its locator on the page image: a probable
   misprint whose correction is not certain, a statement with two readings, an index or convention that cannot be translated with
   confidence, a step that could not be followed. One source is enough; `atlas_choice` says what is entered meanwhile, often the cautious reading or nothing. It
@@ -1966,7 +1966,8 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 ### 13.60 Our own values for the split groups
 
 - **What they are.** Many values of `motivic_sl`, `motivic_sp`, `motivic_spin` and `motivic_exceptional` beyond the first unstable sheaf, and $\pi_3(S^{3,2})$ in weights 4 to 6, are stated by no source. They have `conclusion: atlas` (§13.43) and a verification note that says what was read and who
-  went through the argument: another session of Claude, no mathematician. The proofs are public: `research/motivic-groups-proofs.md`, and `research/motivic-groups-odd-primes.md` for the values away from small primes.
+  went through the argument: another session of Claude, no mathematician. The proofs are public: `research/motivic-groups-proofs.md`, `research/motivic-groups-metastable.md` for the third unstable sheaf of $\operatorname{SL}_n$ and $\operatorname{Sp}_{2m}$, and `research/motivic-groups-odd-primes.md` for the values away from small primes.
+- **Constants.** Where a constant class of $K_j(\mathbb{Q})/2$ in an extension or a relation is not determined, the value is stated only for fields that contain a quadratically closed subfield (`contains_quad_closed`).
 - **Level.** `citation_checked` if every cited statement was read at its locator. The tables `*_away_from_*` are `unverified`, because their proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.
 - **Preprints as inputs** are named in the citations: most values in characteristic $0$ rest on Asok–Bachmann–Hopkins, the tables over nonreal fields on Bachmann–Hopkins, the comparison with $\pi_a(\operatorname{SU}(n))$ on Bachmann–Engelmann–Mattis.
 - **Away from small primes.** The tables are the output of `scripts/odd_prime_rule.py`, which reads the layers off the degrees of the group; `tests/test_odd_prime_rule.py` compares them. A cell with an integral value over the same bases has no row in them. The symbols `Hsheaf`, `Hsheaf3`, `Hsheaf5`,

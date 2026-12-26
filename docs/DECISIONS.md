@@ -53,6 +53,7 @@ What was decided, when, by whom, and why, as far as it still holds. A decision t
 | 2026-12-16 | "Rails and board" for the signs of the atlases (SPEC §13.30). Long lists are folded; since 2026-12-23 long pages are split, because folding shortens the look and not the loading | Konrad |
 | 2026-12-17 | The console previews no other atlas while hovering: more distracting than useful | Konrad |
 | 2026-12-23 | "Dissent" is called "Corrections"; the atlas says "we" | Konrad |
+| 2026-12-26 | A correction that our own argument settles is marked as concluded by the atlas, not as open: in the end Lean shows what is true | Konrad |
 | 2026-12-23 | One faint drawing for each area of the site, no marks beside headings (SPEC §13.51) | Konrad |
 | 2026-12-07 | The site is public and indexed. Robots of every kind are allowed, except on `/api/` and `/mod/`; `robots.txt` says yes to search, AI input and AI training; sphere pages with nothing beyond the vanishing range are `noindex` | Konrad |
 | 2026-12-04 | The contact address is `mail@spheres.konradvoelkel.com`; its name needs an MX pair of its own in the DNS | Konrad |
