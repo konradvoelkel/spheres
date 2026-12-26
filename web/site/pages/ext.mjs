@@ -488,11 +488,11 @@ page(EXT.motivic.path, {
       `every bound, by at most a factor ${powerOf2(Math.max(...[...BOUND_WITHOUT_TMF].map(([k, b]) => b - LARGE.stems.get(k).bound)))}.</li></ul>` +
       "<p>As a test the program was run with the known d₃ only up to stem 0, 30, 40, 60, 75 and 80. Up to stem 90 it never found a differential " +
       `that the published tables do not have. From stem 91 on nothing it found contradicts the dataset of Lin, Wang and Xu (${zenodo(14272279, "Zenodo 14272279")}): ` +
-      "d₂ has the same rank in every place where they have it. d₃ has it in 1,235 of the 1,236 places where both decide it (in 348 it is not zero). In the last place, in stem 173, they list a d₃ whose target is already hit by a d₂ of the " +
+      "d₂ has the same rank in every place where they have it. d₃ has it in 1,259 of the 1,260 places where both decide it (in 358 it is not zero). In the last place, in stem 173, they list a d₃ whose target is already hit by a d₂ of the " +
       `${zenodo(8021736, "published table")}, which is undecided in theirs. And nowhere does the program find more differentials than their data allow. Their data end at stem + filtration 261 ` +
       '(<a href="https://arxiv.org/abs/2412.10876">arXiv 2412.10876</a>). No person has refereed the argument yet.</p>' +
       "<p>The table of <code>algnov</code> has all 2,436 differentials of the published machine table, each from the same place with the same length, and its E₂ is " +
-      "what the table over ℂ predicts in all 42,195 degrees up to stem 180 that this table reaches. This compares numbers in each degree, not names of classes. The method is the one of the " +
+      "what the table over ℂ predicts in all 42,293 degrees up to stem 180 that this table reaches. This compares numbers in each degree, not names of classes. The method is the one of the " +
       "published table, Guozhen Wang’s, and no person has reviewed the program.</p>" +
       "<p>What some of the bounds rest on. This list and the table below it are about the bounds without tmf, the column <code>bound</code> of the file; the pages show " +
       "<code>bound_with_tmf</code>.</p><ul>" +
