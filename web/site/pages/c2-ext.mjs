@@ -135,7 +135,7 @@ for (const cell of A.pages.flatMap((p) => p.cells)) {
       .filter((x) => x.status !== "open_unknown" && (x.localization?.kind ?? "completion") === "completion")
       .map((x) => x.root ?? x.origin_id);
     if (from.some((id) => id.includes("iriye"))) origins.iriye += 1;
-    else if (from.some((id) => id.startsWith("r_stems_"))) origins.real += 1;
+    else if (from.some((id) => id.startsWith("r_stems_") || id === "c2_stems_adams_8_11")) origins.real += 1;
     else if (from.every((id) => id === "gi_c2_stable_stems")) origins.charts += 1;
     else if (from.every((id) => id.startsWith("c2_stable_pi_"))) origins.single += 1;
     else throw new Error(`ext: where does the C₂-equivariant group in (${s}, ${w}) come from: ${from.join(", ")}?`);

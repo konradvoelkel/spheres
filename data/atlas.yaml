@@ -54028,7 +54028,7 @@ notes:
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered; the files read by a program. The orders are compared with the groups of the atlas in tests/test_two_primary_notes.py. Isaksen, Wang and Xu work over ℂ; we use their products and brackets after inverting $\tau$. They write $\tau Q_3+\tau n_1$ for the class $Q_3$ of the table of generators and $h_5^2g$ for $h_2x_1$, which are equal. A second reading by Claude on 2026-12-26 went over the note and its locators.'}
   - id: two_primary_outside_j_83_and_84
     kind: numerology
-    title: 'Stems 83 and 84 at the prime 2 — $\{h_6g\}$ and products'
+    title: 'Stems 83 and 84 at the prime 2 — the class $h_6g$ and products'
     text: >-
       These are the 2-primary summands of the stems 83 and 84 outside the image of J and the elements $\mu$.
       Stem 83, $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^3$: Burklund, Isaksen and Xu construct an element $x$ of $\{h_6g\}$. As $\bar\kappa\theta_5$ is not zero, there is no bracket $\langle\bar\kappa,\theta_5,2\rangle$; in its place they compose two maps $S^{83}\to X\to S^0$ through a complex $X$ with six cells. The class of $2x$ also detects the bracket $\langle\eta_6\kappa,\eta,\nu\rangle$, and that of $4x$ the product $\nu^2\{h_6d_0\}$, which is not zero, as $4\bar\kappa=\nu^2\kappa$ in stem 20. The others are products: $\nu\{h_2x_{77,8}\}$, in the class with $\bar\kappa\{h_1H_1\}$; $\bar\kappa\{X_2\}$ in $\{\Delta j_1\}$; and $\nu\{x_{80,12}\}$.
