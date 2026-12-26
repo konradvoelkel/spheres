@@ -1,6 +1,6 @@
 # From Ext to the stems: which arguments are rules, and one procedure for them
 
-> 2026-12-23. **Built and tested blind:** rule F, products in the cofibres of 2, η and ν (§5; `scripts/stems/duality_transport.py`, option `--duality`). It is ours and nobody has refereed it.
+> 2026-12-23. **Built and tested blind:** rule F, products in the cofibres of 2, η and ν (§5; `scripts/stems/duality_transport.py`, option `--duality`). It is ours and nobody has refereed it. A second instance of Claude has read §5 on 2026-12-26 and found no fault; $2\theta_4=0$ has a source over $\mathbb C$ since then.
 > **Decided** (Konrad, 2026-12-24, §8): the ledger is extended now, a general engine is planned for later (`several-spectra-plan.md`). **Built since:** proof trees and hidden extensions across τ (`tau-extensions.md`, with the newer numbers).
 > **Proposed:** the rest of §4 and of §7. No value of the atlas
 > changes through this note, and none of our programs' values beyond stem 90 is entered anywhere.
@@ -162,7 +162,7 @@ Adams spectral sequence has these properties, *then* this class is a permanent c
 
 ## 5. Rule F: products in the cofibres of 2, η and ν
 
-*Ours, unrefereed.* Code: `scripts/stems/duality_transport.py`; tests: `tests/test_duality_transport.py`.
+*Ours, unrefereed; read a second time by an instance of Claude on 2026-12-26, with the outcome that F1 and F2 hold as stated.* Code: `scripts/stems/duality_transport.py`; tests: `tests/test_duality_transport.py`.
 
 **Why this one.** Of the 129 named permanent cycles that the ledger did not reach or reached only up to a sum, about 50 are products $h_6a$. IWX prove them one by one with $\langle\alpha,2,\theta_5\rangle$, 18 of the 37 rows of their Table 5; rule P cannot
 see them, since $h_6$ supports a $d_2$. No other single missing rule covers so many, and the tables were there.
@@ -178,10 +178,12 @@ see them, since $h_6$ supports a $d_2$. No other single missing rule covers so m
 Ext of the sphere, and $\langle j(y),w\rangle=y\,q(w)$, because $q$ is dual to $j$. So $\langle j(y),z\rangle=ya$, which gives F1. For F2 let $w\in\mathrm{Ext}(M)$ represent $d_r(z)$. Then $q(w)$ represents $d_r(a)$, and as nothing
 shorter hits its degree, $q(w)=t$ in Ext. Hence $d_r(ya)=\langle j(y),w\rangle=y\,q(w)=yt$. ∎
 
+*The case $r=2$ is the Leibniz rule:* $d_2(j(y))=0$ means $d_2(y)=hu$, and then $d_2(ya)=hua+y\,d_2(a)=y\,d_2(a)$, as $ha=0$.
+
 There is **no condition on crossing differentials**; it is inside the assumption that $j(y)$ and $z$ survive.
 
 **Where $j(y)$ survives though $y$ does not.** $d_2(h_{j+1})=h_0h_j^2$ is zero in $\mathrm{Ext}(S/2)$. *If $j\ge3$ and $2\theta_j=0$, then $j(h_{j+1})$ is a permanent cycle of $S/2$:* there is $x\in\pi(S/2)$ with $q(x)=\theta_j$. Its filtration is at most 2. It
-is not 2, for a class $z$ there would have $q(z)=h_j^2$, so $h_0h_j^2=0$ in Ext, which is false for $j\ge3$. In filtration at most 1 the only class of this stem is $j(h_{j+1})$. ∎
+is not 2, for a class $z$ there would have $q(z)=h_j^2$, so $h_0h_j^2=0$ in Ext, which is false for $j\ge3$. In filtration at most 1 the only class of this stem and weight is $j(h_{j+1})$. ∎ (That $q(z)=h_j^2$ holds in Ext and not only on $E_\infty$: a differential into filtration 2 would start in filtration 0, where this stem is zero.)
 
 With this F1 for $y=h_6$ says: $h_6a$ is a permanent cycle if $h_0a=0$ and *one lift* of $a$ to $S/2$ is permanent. Then an element α of order 2 is detected by $a$; the converse can fail, as the lift of α to $\pi(S/2)$ may have lower filtration. The bracket needs such an α too, and Moss's theorem besides that there
 are no crossing differentials.
@@ -190,7 +192,8 @@ are no crossing differentials.
 
 - `--duality own` (letter F): from the tables of $M/\tau$ alone, as in rule M: the reduction survives, and no class killed by the reduction could be the target.
 - `--duality orders` (letter O): besides, for $h_4,h_5,h_6$, the published $2\sigma^2=0$, $2\theta_4=0$, $2\theta_5=0$ (for the last IWX, proof of Lemma 7.24, cite Xu, *The strong Kervaire invariant problem in dimension 62*; the first follows from graded
-  commutativity, the second is classical, both from memory). The classical relations suffice over $\mathbb C$: $\pi_{s,w}(C\tau)=\mathrm{Ext}_{BP_*BP}^{2w-s,2w}$ is zero for $2w<s$ and for $2w=s\ne0$, so $\tau:\pi_{n,w+1}\to\pi_{n,w}$ is an isomorphism for $2w\le n$, $n>0$, and in
+  commutativity). *$2\theta_4=0$ over $\mathbb C$:* IWX, proof of Theorem 7.1 (p. 66), state that $h_4^2$ is the only element of the $E_\infty$-page of the sphere in stem 30 and weight 16; $2\theta_4$ lies there in filtration at least 3, so it is zero. Isaksen, *Stable stems* (arXiv 1407.8418v2), uses "$2\theta_4$ is zero" in the
+  proofs of Lemmas 4.2.19 and 4.2.29 without a reference; the page agrees with his Tables 20 and 21 ($d_3(r)$, $d_3(h_0^3h_5)$, $d_4(\tau^2d_0e_0+h_0^7h_5)$). Independently of this, the classical relations suffice over $\mathbb C$: $\pi_{s,w}(C\tau)=\mathrm{Ext}_{BP_*BP}^{2w-s,2w}$ is zero for $2w<s$ and for $2w=s\ne0$, so $\tau:\pi_{n,w+1}\to\pi_{n,w}$ is an isomorphism for $2w\le n$, $n>0$, and in
   stem $n=2^{j+1}-2$ the group of weight $2^j$, that of $\theta_j$, is the classical one. Verdicts that use this name `orders` among the inputs. The program stops if a table denies one of the three.
 
 Here $y$ or $a$ is one of the 30 factors of the product table; $z$ is taken for every coset of lifts that is possible, and the shortest life counts.

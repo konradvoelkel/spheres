@@ -6,10 +6,10 @@ test("home opens on the classical unstable atlas and lists every atlas", async (
   const w = watch(page, baseURL);
   await page.goto("/");
   await expect(page.locator("h1")).toHaveText("Homotopy groups of spheres: tables in 8 atlases");
-  await expect(page.locator("nav.lcars a[data-atlas]")).toHaveCount(20);
+  await expect(page.locator("nav.lcars a[data-atlas]")).toHaveCount(21);
   await expect(page.locator('nav.lcars a[aria-current="page"]')).toHaveAttribute("data-atlas", "classical_unstable");
   await expect(page.locator("#grid button.cell").first()).toBeVisible();
-  await expect(page.locator(".cards.atlases .card")).toHaveCount(20);
+  await expect(page.locator(".cards.atlases .card")).toHaveCount(21);
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
 });
@@ -268,6 +268,7 @@ test("drawer: value and source, then the other atlases grouped by atlas, then st
     "C₂-equivariant, stable",
     "Rotation groups",
     "Classical, unstable",
+    "Classical spectra",
   ]);
   const more = d.locator("section.links > details.more").first();
   await expect(more.locator("> summary")).toContainText(/^\+\d+ more \((\d+ with )?nothing recorded about the map\)$/); // counts grow with the data; some links may have a recorded map

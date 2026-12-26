@@ -255,7 +255,7 @@ in (stem − 1, filtration + $r$, $w$). It goes to 0 at $\tau=1$ where the class
 |---|---|---|
 | (94,7), (94,8) | 0 | |
 | (94,9), (94,10) | after $d_2$ of dimension 1 | the class stays nonzero classically, where $d_4$ and $d_5$ are known to be 0 |
-| (94,11) | 0 on $E_3$ | $d_2(\Delta h_1h_3H_1)\ne0$; $h_0^2h_6d_0e_0$ is hit, on $C\tau$ by $h_0h_6l$ |
+| (94,11) | 0 on $E_3$ | $d_2(\Delta h_1h_3H_1)\ne0$ (classically $h_1x_{93,10}$ is permanent in this place; its lift to this weight supports a $d_2$ on $C\tau$); $h_0^2h_6d_0e_0$ is hit, on $C\tau$ by $h_0h_6l$ |
 | (94,12) | 0 on $E_3$ | spanned by $\tau\Delta d_1e_1$ and $h_2x_{91,11}$, free of τ-torsion; one of the two dimensions is hit by a $d_2$, as classically, and $d_2(h_2x_{91,11}+\dots)\ne0$ on $C\tau$ |
 | (94,13) | 0 on $E_4$ | $\tau$ times class 0 supports a $d_2$; class 1 is $h_1h_6\cdot Pc_0d_0=d_3(h_1h_6\cdot\tau d_0e_0)$, from $d_3(\tau d_0e_0)=Pc_0d_0$ and $h_1h_6$ permanent (Isaksen, Wang and Xu, arXiv 2001.04511v3, Table 6, p. 110, and Table 5, p. 109) |
 | (94,14) | $\Delta^2h_1^2g_2$ | its image survives to $E_\infty(C\tau)$ (their data, Zenodo 6987227, under the name $h_1^2x_{92,12}$), while both sources are permanent there |
@@ -266,3 +266,61 @@ So neither class supports a differential up to the page in question, and that on
 *Stem 103.* The lift of $x_{103,7}$ is class 0 of (103,7), of weight 55, permanent on $C\tau$ (by `algnov`, and in the table of Isaksen, Wang and Xu). $d_2$ and $d_3$: the targets are free of τ-torsion, or stay nonzero classically. $d_4$: the group is 0. $d_5$: class 1 of (102,12) supports a $d_2$ on $C\tau$, and the sum of the classes 1 and 2 has an image there that survives.
 $d_6$: $\tau^2$ times class 0 of (102,13) supports a $d_2$, because $d_2$ of class 0 is class 0 of (101,15), killed only by $\tau^3$. $d_7$: at most $\tau$ times class 1 of (102,14), and $\tau$ times that is hit by a $d_2$, so $\tau\tilde x$ survives to $E_8$. From there on in weight 54: class 3 of (102,15) supports a $d_2$; in (102,16) nothing is left after $d_3$;
 in (102,17) $\tau$ times class 1 supports a $d_2$ and class 2 is killed by τ; above filtration 17 the data set has no class of stem 102 that could be hit. So $x_{103,7}$ is a permanent cycle: at least $2^7$ in stem 103, and one class less can be hit in stem 102, where the exponent is 8 or 9.
+
+**Two permanent cycles from the cofibres of 2 and σ** (2026-12-26; ours, unrefereed): $ph_6$ (96,5) and $C_1$ (106,6). So stem 105 has order exactly $2^6$, and the lower ends of the stems 95, 96 and 106 rise by one. All groups are 2-completed, $F^s$ is the Adams filtration, classes have the names of the data set,
+and "its table" means the machine table of the data set for the sphere or for the cofibre $C\alpha$ named, with the maps between them.
+
+*The method.* Let $i:S\to C\alpha$ and $q:C\alpha\to S^{|\alpha|+1}$ be the two maps, $x$ a class of filtration $s$ in stem $n$, and $\hat x\in\pi_nC\alpha$ detected by $i(x)$. If $q(\hat x)=q(y)$ for some $y\in F^{s+1}\pi_nC\alpha$, then $\hat x-y=i(z)$ with $z\in\pi_n$, and $i(z)$ is detected by $i(x)$ too.
+If nothing hits $i(x)$ and the sphere has in filtration at most $s$ of stem $n$ only $x$, then $z$ is detected by $x$, and $x$ is permanent. For a bracket $\langle\alpha,\beta,\gamma\rangle$ and $\hat x=\tilde\beta\gamma$, Moss's theorem wants $\beta\gamma=0$; here it is enough that $\beta\gamma$ comes from high filtration in $C\alpha$. No hypothesis on crossing
+differentials is left: their place is taken by the two conditions on $i(x)$ and on low filtration.
+
+*$ph_6$.* Take $\alpha=2$. Since $2\theta_5=0$, there is $\tilde\theta_5\in\pi_{63}(C2)$ over $\theta_5$, detected by $i(h_6)$: the only class of $\mathrm{Ext}(C2)$ in stem 63 and filtration at most 2. The class $p$ detects $\nu\theta_4$ (Isaksen, Wang and Xu, arXiv 2001.04511v3, proof of Lemma 6.17), so $\hat x=\nu\theta_4\tilde\theta_5$ is detected by $p\cdot i(h_6)=i(ph_6)$, which nothing hits:
+$\mathrm{Ext}(C2)$ is 0 in stem 97 up to filtration 3. Stem 96 of the sphere begins with $ph_6$. Let $w=q(\hat x)=\nu\theta_4\theta_5$; $2w=0$.
+
+- $\theta_4\theta_5$ is detected by $h_0^2g_3$ (92,6) (their Lemma 5.83), and $h_2h_0^2g_3=0$; so $w\in F^8$. In (95,8) and (95,10) nothing survives. In (95,9) only $h_1x_{94,8}$ does, and $\sigma$ times an element detected by it is detected by $h_1h_3x_{94,8}$ (102,10), which is permanent and not hit, while $\sigma w=0$. So $w\in F^{11}$.
+- What survives in stem 95 from filtration 11 on is $h_2x_{92,10}$ and $h_0x_{95,10}$ in 11, $P^3c_0h_6$ and $\Delta h_2^2Mg+h_1M(\Delta^2h_1)$ in 16, $g^3m$ in 19, and the image of J in 43 to 48. By the table of $C2$ each combination of the first five in one filtration is $q$ of a permanent cycle of the same filtration, and so is the top class of the image of J.
+  Subtract these one after the other. What is left has order at most 2 and lies in $F^{43}$, which is cyclic of order 64, so it is 0 or the top class.
+
+So $w=q(y)$ with $y\in F^{11}$, and $ph_6$ is a permanent cycle: $d_{11}$ and $d_{14}$ are zero.
+
+*$C_1$.* Take $\alpha=\sigma$. Let $\tilde\nu\in\pi_{11}(C\sigma)$ lie over $\nu$, detected by the class $h_2[8]$ of (11,1), and let $Y\in\pi_{95}$ be detected by $h_2g_3$, permanent by the paragraph on stem 94. In $\mathrm{Ext}(C\sigma)$ one has $h_2g_3\cdot h_2[8]=i(C_1)$, so $\hat x=\tilde\nu Y$ is detected by $i(C_1)$. Nothing hits it: stem 107 of $C\sigma$ begins in filtration 5; stem 106 of the sphere begins with $C_1$.
+We need $w=q(\hat x)=\nu Y$. As $h_2\cdot h_2g_3=0$, $w\in F^7$, and by its table stem 98 has there $h_2x_{95,7}$ (8), $h_2x_{95,10}$ (11), $x_{98,14}$ and $e_0gA$ (14), $h_0^3h_3x_{91,11}$ (15) and $h_1x_{97,49}$ (50).
+
+(1) *Every element of $\nu\pi_{95}$ comes from $\pi_{98,52}$* of the $\mathbb C$-motivic sphere (stem, weight), that is, has Adams–Novikov filtration at least 6. For $A\in\pi_{95}$ there is a lift in some weight, and it is divisible by τ up to weight 48, because $\pi_{95,w}(C\tau)=\mathrm{Ext}^{2w-95}_{BP_*BP}$ vanishes for $w<48$. $\pi_{95,48}(C\tau)=\mathbb Z/64$ is the
+image of J. Subtract an element $R$ of the image of J; $\nu R=0$, since $\nu R$ comes from $\pi_{98}(SO)=0$. The rest lifts to weight 49. (Above filtration 40, where the published table ends, our Ext has three classes in (95, weight 49): the one in 41 supports a $d_2$, the one in 45 is hit by one, the one in 49 remains.) Multiplication by $\nu$ on $\pi_{95,49}(C\tau)=(\mathbb Z/2)^3$ is zero (computed with two programs, see below), so $\nu$ times the lift is divisible by τ.
+
+(2) *$h_2x_{95,10}$ can be removed.* Let $E$ be detected by $h_1x_{94,8}$ (95,9). We claim that, after subtracting elements of filtration at least 16, $E$ lifts to $\tilde E\in\pi_{95,50}$. As in (1) it lifts to weight 49. The three generators of $\pi_{95,49}(C\tau)$ are detected in the filtrations 7, 16 and 49. The one in 16 is the image of an element detected by $P^3c_0h_6$, permanent over $\mathbb C$ in weight 49
+(Isaksen, Wang and Xu, Lemma 5.35): subtract. The one in 49 goes under $C\tau\to S^{1,-1}$ to an element detected by $h_1^5\cdot P^{11}h_1$ in (94,50), not zero because motivic ko sees it; images of elements of the sphere go to 0, so it does not occur. The one in 7 is the leading part of the image of an element $D$ detected by $\Delta h_1h_3h_6$: if that image lay in filtration 16 only, $D$ less an element detected by $P^3c_0h_6$ would lift to weight 50, which the rest of this paragraph excludes. If it occurred for $E$, then the difference of the two would be detected by
+$\Delta h_1h_3h_6$ and lift to weight 50; but in weight 50 the filtrations up to 7 have only $h_2g_3$, $d_1h_6$, $h_0h_2g_3$, which survive classically in filtration 5 and 6, and $x_{95,7}$, which supports a $d_2$. So the image of $E$ is zero there, and $\tilde E$ exists. In the same way it is detected by $h_1x_{94,8}$: in filtration 8 of weight 50 every class supports a $d_2$.
+On $C\tau$ we computed $\nu$ on $\pi_{95,50}$: an element detected by $h_1x_{94,8}$ goes to one detected in filtration 12. So $\nu\tilde E$ has filtration at most 12 and weight 52. There the $E_\infty$-page has in filtration at most 13 only $h_2d_1h_6$ (6), $h_2x_{95,7}$ (8) and $h_2x_{95,10}$ (11), the first two with images on $C\tau$ in the filtrations 6 and 8. So $\nu E$ is detected by $h_2x_{95,10}$.
+This agrees with the table of $C\nu$, where $h_1x_{94,8}[4]$ supports a $d_3$ to $h_1x_{92,10}(h_1[4])$: the latter is what $h_2x_{95,10}$ becomes there, because $d_2(x_{95,10})=h_1^2x_{92,10}$.
+
+(3) *$w$ is not detected by $h_2x_{95,7}$*, because $w$ goes to 0 in $C\nu$ and that class goes to a permanent cycle in (98,9) that nothing hits. If $w$ is detected by $h_2x_{95,10}$, replace $Y$ by $Y-E$; it is still detected by $h_2g_3$. So $w\in F^{12}$, hence $w\in F^{14}$. By (1) $w$ lifts to weight 52, and the lift is in $F^{14}$ too, since the $E_\infty$-page of weight 52 has below that only the three classes named in (2),
+none killed by a power of τ (for $s\le13$ the $E_2$-page of weight 52 maps isomorphically to the classical one in stem 98, and also in (99,7) and (99,9); no classical $d_2$ enters (98,10) or (98,12), so the two $d_3$ there hold in weight 52 already: the classes killed by a power of τ are zero in this weight, and what dies classically dies in this weight too, $h_0^2mh_6$ from (99,7) and $h_2^2x_{92,10}$ from (99,9)). In (98,14) the classes that lift to weight 52 are, up to what supports a $d_2$, only $e_0gA$: $h_2$ kills them, and $h_2x_{98,14}\ne0$. Every class over $x_{98,14}$, also with $e_0gA$ added, needs the third free class of the place, which has weight 51 and whose product with $h_2$ is free of τ-torsion. **So $x_{98,14}$ does not occur**, neither alone nor in a sum with $e_0gA$.
+
+(4) By the table of $C\sigma$, $e_0gA$ and $h_0^3h_3x_{91,11}$ are $q$ of permanent cycles in (106,14) and (106,15). Subtract; the rest is 0 or detected by $h_1x_{97,49}$, and σ times that is not zero (the class $h_1x_{104,51}$ of the family of the μ), while σ times the rest is 0. So $w=q(y)$ with $y\in F^{14}$, and $C_1$ is a permanent cycle: $d_{12}=0$, and $g^2Mg$ (105,18) survives.
+
+*A second reading.* A second instance of Claude has read both arguments on 2026-12-26, with own readers for the tables and the task to refute them. It found no fault in them; a citation was corrected and the text completed in (2) and (3). It tried the method on the classes to stem 90 that support a known differential while $i(x)$ is permanent in the cofibre of 2, η, ν or σ (173 cases,
+in 131 of them the image under $q$ is known): the method makes none of them permanent. This is not a referee's report.
+
+*A third reading of $C_1$.* The step that excludes $x_{98,14}$ was computed again on the same day by another instance of Claude, from the raw tables and with programs of its own: it holds. The data of Lin, Wang and Xu for $C\sigma$ agree: for $i(C_1)$ in (106,6) they leave the image under $q$ undetermined only from filtration 14 on.
+In the other direction, an argument on the products with $\bar\kappa$, not written up here and not read a second time, says that the order would be $2^5$ exactly if a certain product of $\kappa$ with an element of $\pi_{91}$ were 0. We do not use it. The argument here still rests on the permanence of $h_2g_3$ and $h_1x_{94,8}$ and on the tables.
+
+*What is not in print here:* the permanence of $h_2g_3$ and $h_1x_{94,8}$ (above). The multiplications by ν on $C\tau$ were computed by `algnov groups 98 8 62` (<https://github.com/konradvoelkel/algnov>, about 6 minutes).
+
+*The multiplications by ν on $C\tau$ a second time* (2026-12-26). The published tables of Isaksen, Wang and Xu (Zenodo 6987227) **confirm** the values that the argument uses. In `algNovikov-machine.csv` the column `h2target` is the extension by ν in $\pi_{*,*}(C\tau)$, and an empty cell means that there is none; the table goes to stem 120 and filtration 40.
+
+| Place | Generator there | ν times it, by the published tables | Used in |
+|---|---|---|---|
+| (95,7), weight 49 | `v1^2v2^1v3^1[3-15]` (line 3080), $\Delta h_1h_3h_6$ | none | (1) |
+| (95,16), weight 49 | `v1^12v2^1[3-13]` (line 3110), $P^3h_6c_0$ | none | (1) |
+| (95,9), weight 50 | `v3^4[5-6]` (line 3085), $h_1x_{94,8}$ | `v1^2v2^1v3^3[6-7]` + higher, in (98,12); in `algNovikov-Einfty.csv` (line 971) a hidden extension to the class $h_1^2e_1Q_2$ of (98,12) | (2) |
+
+The third generator of weight 49, in filtration 49, lies above the table. It is $\eta^2$ times a class of stem 93, and $\eta\nu=0$, so ν kills it. More widely, the rank of the multiplication by ν in the machine table is the one of `algnov` in all 285 degrees to stem 95 and Adams–Novikov filtration 8 whose group is elementary abelian (63 of the ranks are not zero).
+Against the curated table to stem 98, of 373 groups only the one in stem 45, filtration 3 has another type. In 318 compared multiplications by ν one image differs, in stem 93, filtration 3, and there the machine table of the same authors agrees with `algnov`.
+
+*What this is worth.* The table was made by another program (Wang's), with other choices of generators, but by the same method, the algebraic Novikov spectral sequence from a minimal resolution. It is data by the authors, not a refereed theorem. So a mistake in one program is excluded for these values, a common mistake of the method is not.
+A route without $C\tau$ was tried and leaves the question **open**: whether $x_{98,14}$ occurs in $\nu Y$ could be read off in $C\nu$ if its image there survived, but in the dataset of Lin, Wang and Xu differentials on three places of stem 99 of $C\nu$, in the filtrations 5, 7 and 9, are undetermined and could hit it. For (2) that dataset has the $d_3$ named there, which agrees.
+
+In
+$\pi_{98,52}(C\tau)=(\mathbb Z/2)^5$, detected in the filtrations 6, 8, 12, 18 and 52, ν times $h_2g_3$, plus anything of higher filtration, lies in the span of those in 12, 18 and 52.

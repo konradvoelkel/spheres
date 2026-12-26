@@ -202,6 +202,8 @@ class Rule(Item):
     summands: tuple[tuple[str, Template, Template], ...] = ()
     # kind base_change: the base whose values the rule carries to `base` (SPEC §13.29)
     from_base: str | None = None
+    # kind base_change: the values are carried as integral ones, not completed (SPEC §13.29)
+    integral: bool = False
 
     def __post_init__(self) -> None:
         super().__post_init__()
@@ -212,11 +214,15 @@ class Rule(Item):
         _inv(
             self.kind != "base_change"
             or (
-                self.localization is not None
-                and self.localization.get("kind") == "completion"
-                and self.level == "sections"
+                self.level == "sections"
+                and (self.localization or {}).get("kind")
+                == (None if self.integral else "completion")
             ),
-            f"{self.id}: a base rule carries completed groups at sections level (E095)",
+            f"{self.id}: a base rule carries completed groups, or integral ones with `integral`, at sections level (E095)",
+        )
+        _inv(
+            not self.integral or self.kind == "base_change",
+            f"{self.id}: integral belongs to kind base_change",
         )
         _inv(
             (self.kind == "exponent") == (self.exponent is not None),
@@ -590,6 +596,7 @@ def _rule(r: Mapping[str, Any]) -> Rule:
             for x in r.get("summands") or []
         ),
         from_base=r.get("from_base"),
+        integral=bool(r.get("integral")),
     )
 
 

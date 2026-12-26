@@ -113,6 +113,27 @@ def test_the_stable_groups_are_ext() -> None:
     assert not any(sum(dims[k]) for k in (4, 5, 10, 12, 13))
 
 
+def leading(n: int, s: int, k: int) -> list[Word]:
+    """The largest word of the smallest representative, for each class of a basis of H^s(Lambda(n)) in stem k."""
+    rows, out = boundaries(n, s, k), []
+    for c in cycles(n, s, k):
+        if v := reduce(c, rows):
+            rows[max(v)] = v
+            out.append(max(v))
+    return out
+
+
+def test_the_hopf_invariants_agree() -> None:
+    """A second way to the same names. The word of d1 begins with 13, that of q with 9, so d1 is born on S^14 and q on S^10, and
+    what follows is c1 on S^27 and h2 g on S^19. Miyauchi and Mukai give the Hopf invariants sigma-bar_27 and
+    nu_19 kappa-bar_22, which these classes detect."""
+    assert leading(27, 3, 19) == [(5, 7, 7)]
+    assert leading(19, 5, 23) == [(3, 6, 6, 5, 3)]
+    assert leading(STABLE, 4, 32) == [(13, 5, 7, 7)]
+    assert leading(STABLE, 6, 32) == [(9, 3, 6, 6, 5, 3)]
+    assert ranks(13, 4, 32)[1] == 0
+
+
 def test_stem_32() -> None:
     """From S^14 nothing of filtration 1 to 3, so its elements have stable filtration at least 4. From S^10 nothing of filtration
     1 to 3 either, and filtration 4 goes to 0, so its elements have stable filtration at least 5."""

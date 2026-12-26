@@ -38,7 +38,8 @@ $$
 a_n=2\cdot\text{denominator of }\frac{B_{2n}}{2n}.
 $$
 
-For $n=5$ one has $B_{10}/10=1/132$ and $a_5=264$.
+For $n=5$ one has $B_{10}/10=1/132$ and $a_5=264$. The same number has a description without Bernoulli numbers: $a_n$ is the largest $m$ such that $a^{2n}\equiv1$ modulo $m$ for all $a$ prime to $m$. The essay
+on the number 24 has [the short proof](/notes/why-24/#the-largest-number-whose-units-square-to-1).
 
 This argument bounds the order from below. The bound from above is harder. Adams proved that $a_n$ is right for odd $n$, and right up to a factor 2 for even $n$
 ([Adams 1966](/refs/#ref-Adams1966), Theorems 1.5 and 1.6). The factor was settled by the Adams conjecture, which [Quillen](/refs/#ref-Quillen1971) (Theorem 1.1) proved in 1971.

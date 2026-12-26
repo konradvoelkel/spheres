@@ -17,6 +17,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`stems-beyond-90.md`](stems-beyond-90.md) | the plan of the computation beyond stem 90, and which factor of 2 is open in which stem |
 | [`stems-procedure.md`](stems-procedure.md) | from Ext to the stems: which arguments are rules that a program can apply |
 | [`stems-push.md`](stems-push.md) | a push for new stems (2026-12-26): 85, 93, 94, 109, 110 concluded here, 86 reduced to one extension; the full LWX data and how to read them |
+| [`c2-stem-15-8.md`](c2-stem-15-8.md) | the proof for the $C_2$-equivariant stem (15,8), and what it says about a row of Mahowald's table of 1967 |
 | [`tau-multiples.md`](tau-multiples.md) | differentials on τ-multiples; §9 has the proofs of the step to the sphere |
 | [`tau-extensions.md`](tau-extensions.md) | hidden extensions across τ; the ledger of arguments with proof trees |
 | [`hidden-extensions.md`](hidden-extensions.md) | hidden extensions that the cofibre of τ forces |
@@ -47,6 +48,8 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`morava-bibliography.md`](morava-bibliography.md) | the works of Jack Morava, with what was obtained and read |
 | [`mahowald-ideas.md`](mahowald-ideas.md) | ideas for the atlas from the works of Mark Mahowald; undecided |
 | [`mahowald-bibliography.md`](mahowald-bibliography.md) | the works of Mark Mahowald, with what was obtained and read |
+| [`snaith-ideas.md`](snaith-ideas.md) | ideas for the atlas from the works of Victor Snaith; 1 to 4 are built, 5 to 8 undecided |
+| [`snaith-bibliography.md`](snaith-bibliography.md) | the works of Victor Snaith, with what was obtained and read |
 | [`site-wishes.md`](site-wishes.md) | wishes for the site that nobody misses, to strike or take up |
 | [`visualization-ideas.md`](visualization-ideas.md) | interactive pictures, undecided |
 | [`llm-benchmark.md`](llm-benchmark.md) | the atlas as a benchmark for language models, a proposal |

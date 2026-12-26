@@ -1,7 +1,7 @@
 # Ext, spectra and elements: what is decided and what is open
 
-The atlas records groups. Beside them it has three things that explain the groups: tables of **Ext** (the $E_2$ pages), named **elements** with their relations, and, planned, atlases of a few other
-**spectra** ($ko$, $ku$, $tmf$, the $K(1)$-local sphere, $kgl$, $kq$). The rules are in `SPEC.md` §13.38 (the steps of a computation), §13.39 (elements) and §13.40 (spectra). This note keeps the reasons and the open work.
+The atlas records groups. Beside them it has three things that explain the groups: tables of **Ext** (the $E_2$ pages), named **elements** with their relations, and an atlas of a few other
+**spectra** ($ko$, $ku$, $tmf$, the $K(1)$-local sphere; $kgl$ and $kq$ are planned). The rules are in `SPEC.md` §13.38 (the steps of a computation), §13.39 (elements) and §13.40 (spectra). This note keeps the reasons and the open work.
 The numbers W, P, K and D are cited elsewhere. "Read" means read at the locator given; "from memory" has to be looked up before it enters the data; "ours" is an argument without a source.
 
 ## 1. Four layers
@@ -63,10 +63,11 @@ Konrad, 2026-12-21, all as proposed:
 
 ## 5. Open: Ext, differentials, extensions
 
-- **P6, over ℂ.** Differentials and hidden extensions as items, first to stem 22, so that $E_\infty$ and the extensions give exactly the values the atlas has. Classically this is done at 2 by another way: `scripts/tables/low_stems.py` derives the
+- **P6, over ℂ.** Differentials and hidden extensions to stem 22 are on `/ext/motivic-c/`, and give the values the atlas has (SPEC §13.38). Open: the stems from 23 on, where the first hidden extensions by 2 start, with the same two sources; the hidden extensions as items with
+  relations between elements over ℂ; the groups in stems 10 to 22 that the last page gives and the atlas lacks. Classically this is done at 2 by another way: `scripts/tables/low_stems.py` derives the
   groups to stem 29 (SPEC §13.52).
-- **P7, over ℝ.** Ext, the printed tables of differentials and hidden extensions, and the groups they give in part are in (SPEC §13.58). Open: whether Tables 5, 7 and 8 of Belmont–Isaksen are complete, and the stable groups in coweights 8 to 11 from
-  stem 14 on.
+- **P7, over ℝ.** Ext, the printed tables of differentials and hidden extensions, and the groups they give in part are in (SPEC §13.58). Open: whether Tables 5, 7 and 8 of Belmont–Isaksen are complete, and the
+  groups in coweights 9 and 11 where two stay possible.
 - **P8, over $BP_*BP$ at 2.** The Adams spectral sequence of the cofibre of τ is on `/ext/mod-tau/`. Not built: the exact sequence of §2 as a check of the atlas's stems over ℂ (SPEC §13.33).
 - **P9, over $C_2$.** The negative cone after Guillou–Isaksen, with the splitting of §2 as a rule.
 - **Restriction** from $A$ to $A(1)$ and $A(2)$ as a check on the names on both sides. The tables of both are there.
@@ -76,9 +77,9 @@ A trap in the published data: the classical $E_2$ file of Isaksen–Wang–Xu li
 
 ## 6. Open: elements
 
-In: the stable stems 0 to 60, and the unstable groups at 2 and at odd primes as SPEC §13.52 and §13.53 say.
+In: the stable stems 0 to 60, the stems 0 to 20 over ℂ with their complex realization (SPEC §13.39), and the unstable groups at 2 and at odd primes as SPEC §13.52 and §13.53 say.
 
-- **W9.** Elements over ℂ, first the stems 0 to 20, from Isaksen's *Stable stems*, and complex realization on elements.
+- **W9.** Elements over ℂ from stem 21 on, from Isaksen's *Stable stems* and Isaksen–Wang–Xu; from stem 22 on there are hidden extensions by τ, and from stem 40 on classes killed by $\tau^2$ and not by τ. The site does not show the generators over ℂ yet.
 - **W10.** The stems 61 to 90 with their hidden extensions, after Isaksen–Wang–Xu.
 - **Relations of Oguchi.** Oguchi 1964 (`Oguchi1964`), §2 and Table I, proves relations among Toda's 2-primary generators of $\pi_{n+k}(S^n)$, $10\leq k\leq19$, that are not in Toda's book. They were transcribed once from the page images. Before any
   enters, the decorations of the Greek letters in (2.17) and (2.20) have to be read again.
@@ -86,12 +87,15 @@ In: the stable stems 0 to 60, and the unstable groups at 2 and at odd primes as 
 
 ## 7. Open: spectra
 
-Nothing is built. What was read, with locators, is in `research/spectra-reading.md`.
+What holds for the atlas that is built, `classical_spectra` with ko, ku, tmf and the $K(1)$-local sphere at 2, 3, 5 and 7, is in `SPEC.md` §13.40. What was read, with locators, is in `research/spectra-reading.md`.
 
-- **W5.** `classical_spectra` with rows $ko$, $ku$, $tmf$, and the unit maps on groups as map rules. The unit map is what makes them useful here: an element of a stem with a non-zero image is not zero. The build may derive such a constraint, never a value.
-- **W6.** The $K(1)$-local sphere, one row per prime, with the map from the sphere; it shows which part of a stem is $v_1$-periodic (the image of $J$ and the μ family). Keep $L_{K(1)}S$ apart from $L_{E(1)}S$: they differ by the completion and in the
-  degrees near $-2$. Undecided: whether the page of a stem names its $v_1$-periodic part.
-- **W7.** `motivic_kgl` and `motivic_kq` over fields. Their values are symbols of the base ($K$-groups, Grothendieck–Witt and Witt groups), concrete over ℂ, ℝ and finite fields.
-- **W8.** The covers. Those of $KGL$ are shifts of $kgl$, so a rule. The very effective covers of $KQ$ come in three kinds up to periodicity, $\tilde f_{n+4}\simeq\Sigma^{8,4}\tilde f_n$ and $\tilde f_3=\tilde f_4$: $kq$,
+- **W6, what is left.** Undecided: whether the page of a stem names its $v_1$-periodic part, the target of the unit map to the $K(1)$-local sphere.
+- **W7.** `motivic_kgl` and `motivic_kq` over fields. Their values are symbols of the base ($K$-groups, Grothendieck–Witt and Witt groups), concrete over ℂ, ℝ and finite fields. What the sources read so far give (`research/spectra-reading.md` §4 and §5):
+  - *kgl, with a source*: $\pi_{s,w}=K_{s-2w}(k)$ for $w\geq0$ and $0$ for $s<w$; over $\mathbb{F}_q$ the groups of Quillen; over ℂ and ℝ only completed or with finite coefficients.
+  - *kgl, missing*: weights $w<0$ with $s\geq w$, that is, half of the grid.
+  - *kq, with a source*: $0$ for $s<w$, the 0-line, the 1-line up to one extension; over ℂ, completed at 2, the whole ring (Belmont–Isaksen–Kong); over $\mathbb{F}_q$ with $q\equiv1\bmod4$ the even weights (Morris).
+  - *kq, missing*: a source for $\pi_{s,w}=GW^{[-w]}_{s-2w}$ in weights $w\geq0$, which would give the symbols; ℝ, where only charts were found; $q\equiv3\bmod4$, where Kylling's computation is about the effective cover and leaves the convergence open.
+  - *To decide*: whether to build with these gaps shown as open cells, and whether ℂ and ℝ show completed groups under the integral symbol of a general field.
+- **W8.** The covers. Those of $KGL$ are shifts of $kgl$, $f_qKGL\simeq\Sigma^{2q,q}kgl$ (from Bachmann, arXiv 1610.01346v3, Lemma 8), so a rule of `motivic_kgl`, and it waits for that atlas. The very effective covers of $KQ$ come in three kinds up to periodicity, $\tilde f_{n+4}\simeq\Sigma^{8,4}\tilde f_n$ and $\tilde f_3=\tilde f_4$: $kq$,
   $\tilde f_1KQ$ and $\Sigma^{4,2}ksp$ (Bachmann, arXiv 1610.01346v3, Thm 16; Morris, arXiv 2506.16672v3, §3.2; both read). Proposal K3: rows for $kq$ and $ksp$, $\tilde f_1KQ$ open with a reason (no computation of it was found), and the rule.
 - **Later:** $kR$, $ko_{C_2}$ and their like beside the $C_2$-equivariant stems.

@@ -17,13 +17,13 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
   const cards = page.locator(".cards.lean-summary .card");
   await expect(cards).toHaveCount(3);
   // proved first, then what is stated but not proved, and the counts add up to every statement
-  await expect(cards.nth(0).locator("h3")).toHaveText(/^\d+ formally proved with Lean$/);
-  await expect(cards.nth(1).locator("h3")).toHaveText(/^\d+ formalized with Lean, not proved yet$/);
-  await expect(cards.nth(2).locator("h3")).toHaveText(/^\d+ statement not formalized here$/);
+  await expect(cards.nth(0).locator("h2")).toHaveText(/^\d+ formally proved with Lean$/);
+  await expect(cards.nth(1).locator("h2")).toHaveText(/^\d+ formalized with Lean, not proved yet$/);
+  await expect(cards.nth(2).locator("h2")).toHaveText(/^\d+ statement not formalized here$/);
   // every card is a link to where its statements are listed (Konrad, 2026-12-07)
-  const hrefs = await cards.locator("h3 > a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  const hrefs = await cards.locator("h2 > a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
   expect(hrefs).toEqual(["#proved", "/lean/statements/", "/lean/statements/#skipped"]);
-  await cards.nth(0).locator("h3 > a").click();
+  await cards.nth(0).locator("h2 > a").click();
   await expect(page).toHaveURL(/#proved$/);
   await expect(page.locator("#proved")).toHaveText("Proved in Lean");
   // the catalogue on pages of its own (SPEC §13.50); an old address of each kind still arrives

@@ -12,7 +12,7 @@ The first stable version of the Atlas of Spheres, with a DOI. Until then every r
 
 What v1.0.0 will contain, counted on this build:
 
-- {{atlases}} atlases (motivic unstable and stable, η-periodic, classical unstable and stable, $C_2$-equivariant unstable and stable, étale, and the groups $\operatorname{SU}(n)$, $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$ and the exceptional groups), joined by {{maps}} maps and {{map_rules}} map rules that carry values and constraints across;
+- {{atlases}} atlases (motivic unstable and stable, η-periodic, classical unstable and stable, $C_2$-equivariant unstable and stable, étale; the groups $\operatorname{SU}(n)$, $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$ and the exceptional groups; the spectra ko, ku and tmf and the $K(1)$-local sphere), joined by {{maps}} maps and {{map_rules}} map rules that carry values and constraints across;
 - {{entries}} entries, {{families}} families, {{rules}} rules and {{tables}} source tables with {{table_cells}} cells, each with its sources at a theorem, table or page, its status in the literature and how far the atlas has checked it;
 - the [open problems](/open/), the [Lean statements](/lean/) of the proved results, the [notes](/notes/) on why the numbers are what they are, and the [corrections](/corrections/): misprints and disagreements in the literature, with what the atlas enters;
 - the first [proofs in Lean](/lean/), of classical, $C_2$-equivariant and motivic values and of values of the groups;

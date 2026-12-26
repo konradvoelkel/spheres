@@ -73,6 +73,10 @@ select:focus-visible {
   outline: 3px solid var(--brand);
   outline-offset: 2px;
 }
+/* a line that opens: at least 24 px high, in small print too */
+:where(summary) {
+  padding-block: 0.1rem;
+}
 code,
 pre {
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;

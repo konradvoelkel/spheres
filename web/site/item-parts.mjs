@@ -1,6 +1,7 @@
 // Parts of an item page: value, bounds, base, related items.
 import { esc, inline, tex } from "../lib/md.mjs";
 import { boundsLine, orderText } from "../assets/grid-core.js";
+import { templateText } from "../lib/raw-formula.mjs";
 import { B, bases, V } from "./bundle.mjs";
 import { metaText } from "./text.mjs";
 import { atlasWords, baseLabel, itemLink } from "./links.mjs";
@@ -22,12 +23,13 @@ export function valueBlock(it, rendered, inAnswer = false) {
   if (v.generators?.length)
     out +=
       "<p>Generators: " +
-      v.generators.map((g) => tex(g.latex, false, it.id) + (g.note ? ` (${esc(g.note)})` : "")).join(", ") +
+      v.generators.map((g) => tex(g.latex, false, it.id) + (g.note ? ` (${inline(g.note, it.id)})` : "")).join(", ") +
       "</p>";
   if (v.bounds && !inAnswer) out += `<p>Known: ${boundsHtml(v.bounds, it.id)}</p>`;
   return out;
 }
-/** "contains ℤ/24; surjects onto ℤ/2 — note" for a value's bounds; a family's templates are shown as written. */
+/** "contains ℤ/24; surjects onto ℤ/2 — note" for a value's bounds; a family's templates are shown as written, its note with
+ *  the parameters as letters. */
 export function boundsHtml(b, where, template = false, extra = []) {
   const f = (x) => (template ? `<code>${esc(x)}</code>` : tex(x, false, where));
   return boundsLine(
@@ -38,7 +40,7 @@ export function boundsHtml(b, where, template = false, extra = []) {
       ...(b.surjects_onto || []).map((x) => `surjects onto ${f(x)}`),
       ...(b.order ? [inline(orderText(b.order), where)] : []),
     ],
-    b.note ? (template ? esc(b.note) : inline(b.note, where)) : null,
+    b.note ? inline(template ? templateText(b.note) : b.note, where) : null,
     b.note,
   );
 }

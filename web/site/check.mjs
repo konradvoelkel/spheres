@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { texCount, texStats } from "../lib/md.mjs";
+import { rawFormulas } from "../lib/raw-formula.mjs";
 import { ORIGIN, OUT, ROOT, SITE, STAGING } from "./config.mjs";
 import { B } from "./bundle.mjs";
 import { descText, untilStable } from "./text.mjs";
@@ -107,6 +108,7 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
   const text = untilStable(untilStable(html, /<(script|style|pre|code|textarea)\b[\s\S]*?<\/\1>/g), /<[^>]+>/g);
   const raw = text.match(/(?<=(.{0,40}))\]\((?:https?:|\/|#)[^)\s]*\)/);
   if (raw) problems.push(`${relative(OUT, f)}: a link in Markdown stayed text: ${raw[1]}${raw[0]}`);
+  for (const formula of rawFormulas(html)) problems.push(`${relative(OUT, f)}: a formula stayed TeX: ${formula}`);
   // in the head: a chart in the page has <title> elements of its own, the names of its points (/ext/)
   if (
     (html.split("</head>")[0].match(/<title>/g) || []).length !== 1 ||
@@ -115,6 +117,11 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
     problems.push(`${relative(OUT, f)}: not one title and one description`);
   if (/\son[a-z]+=/i.test(html.replace(/<script type="application\/json"[\s\S]*?<\/script>/g, "")))
     problems.push(`${relative(OUT, f)}: inline event handler`);
+}
+// what the drawer says of a value is HTML, its formulas typeset
+for (const [name, text] of DATA) {
+  const note = /"note":"(?:[^"\\]|\\.)*?\$(?:[^"\\]|\\.)*/.exec(text.replace(/ data-tex=\\"(?:[^"\\]|\\\\)*\\"/g, ""));
+  if (note) problems.push(`assets/data/${name}: a note's formula stayed TeX: ${note[0].slice(0, 120)}`);
 }
 // Search: every indexable page has a title of its own and a description of a useful length; canonicals point to
 // pages that are their own canonical; the sitemap lists exactly the indexable pages; staging hides everything.

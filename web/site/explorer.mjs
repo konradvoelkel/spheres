@@ -255,8 +255,7 @@ export function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
     '<div class="explorer">',
     `${emptyNote(a)}<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its ` +
       "source.</p>",
-    `<div class="gridwrap"><table id="grid" class="grid" data-src="${src}">` +
-      `${staticGrid(a, D, st)}</table></div>`,
+    `<div class="gridwrap"><table id="grid" class="grid" data-src="${src}">` + `${staticGrid(a, D, st)}</table></div>`,
     `${afterGrid}<p id="counter" aria-live="polite"></p>`,
     filters(a, st),
     LEGEND,
@@ -266,7 +265,7 @@ export function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
     DRAWER,
     `<script type="application/json" id="cite-data">${citeData(a, pg)}</script>`,
     items.map(itemTemplate).join("\n"),
-    notes.map((id) => (PROBLEMS_BY_ID[id] ? problemTemplate(id) : noteTemplate(id))).join("\n"),
+    notes.map((id) => (PROBLEMS_BY_ID[id] ? problemTemplate(id) : noteTemplate(id, home))).join("\n"),
     errata.map(erratumTemplate).join("\n"),
   ].join("\n");
 }

@@ -599,7 +599,7 @@ test("phones, the concept map, open problems first, the start cell, new notes, a
   expect(await svg.text()).toContain('<svg xmlns="http://www.w3.org/2000/svg"');
   // every atlas has a box on both pictures; the floors stand on /maps/ only, and as a file (SPEC §13.55)
   for (const picture of ["figure.concept-map", "figure.floor-map"])
-    await expect(page.locator(`${picture} svg a.cm-node`)).toHaveCount(20);
+    await expect(page.locator(`${picture} svg a.cm-node`)).toHaveCount(21);
   await expect(page.locator("figure.floor-map svg")).toContainText("with involution");
   for (const href of await page.locator("figure.concept-map a.cm-lab").evaluateAll((as) => as.map((a) => a.getAttribute("href"))))
     if (href.startsWith("/maps/#")) await expect(page.locator(href.slice("/maps/".length))).toHaveCount(1);
@@ -849,7 +849,7 @@ test("notes and maps: a page each, linked from a line; old addresses arrive", as
   await page.setViewportSize({ width: 1280, height: 800 });
   for (const [path, line, most] of [
     ["/notes/", (id) => id, 10],
-    ["/maps/", (id) => `map-${id}`, 10],
+    ["/maps/", (id) => `map-${id}`, 11],
   ]) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollHeight / innerHeight), path).toBeLessThan(most);
@@ -985,6 +985,31 @@ test("a recent preprint whose proofs were not checked is named under the answer 
   expect(await html("/exceptional/t/g2_degree_25/")).not.toContain(line);
   expect(await html("/refs/")).toContain("recent preprint, proofs not checked here");
   expect(await html("/maps/complex_unstable/")).toContain(line);
+});
+
+test("the spectra: a row for each under a heading of their own, the unit map in the drawer, not counted with the spheres", async ({
+  page,
+  baseURL,
+}) => {
+  const w = watch(page, baseURL);
+  await page.goto("/classical-spectra/#cell=3_20");
+  await expect(page.locator("h1")).toHaveText("Table of homotopy groups of the classical spectra");
+  const row = page.locator(".lc-row", { hasText: "Spectra" });
+  await expect(row.locator('a[data-atlas="classical_spectra"]')).toHaveAttribute("aria-current", "page");
+  await expect(page.locator("#grid th[scope=row]").filter({ hasText: /^(ko|ku|tmf)$/ })).toHaveCount(3);
+  await expect(page.locator("#drawer")).toContainText("Unit map to tmf");
+  await expect(page.locator("#drawer")).toContainText("From tmf to ko");
+  // the K(1)-local sphere: a row per prime, and a complete group without the mark of a completion
+  await expect(page.locator("#grid th[scope=row]").filter({ hasText: /^K\(1\), p=[2357]$/ })).toHaveCount(4);
+  await page.goto("/classical-spectra/#cell=102_-1");
+  await expect(page.locator("#drawer")).toContainText("spaces (integral)");
+  // the table of the 2-completed groups: one row, the spectrum
+  await page.goto("/classical-spectra/t/tmf_two_primary/");
+  await expect(page.locator("table.values-matrix tbody th")).toHaveText("tmf");
+  await page.goto("/maps/unit_tmf/");
+  await expect(page.locator("main")).toContainText("Classical spectra");
+  expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
 });
 
 test("the exceptional groups: rows headed by the groups' names, tables laid out by group and degree", async ({

@@ -1,5 +1,5 @@
 """Products in Ext over R (scripts/tables/ext_motivic_r_products.py), and the groups that the Adams spectral sequence over R forces
-(scripts/tables/ext_motivic_r_adams.py) against the groups that the atlas has from C2."""
+(scripts/tables/ext_motivic_r_adams.py, scripts/tables/ext_motivic_r_groups.py) against the groups that the atlas has from C2."""
 
 from __future__ import annotations
 
@@ -9,7 +9,6 @@ import sys
 from functools import cache
 from itertools import combinations
 from pathlib import Path
-from typing import Any
 
 import pytest
 
@@ -18,6 +17,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import ext_motivic_r as R  # noqa: E402
 import ext_motivic_r_adams as A  # noqa: E402
+import ext_motivic_r_groups as G  # noqa: E402
 import ext_motivic_r_products as P  # noqa: E402
 
 DOC = json.loads(A.FILE.read_text())
@@ -47,22 +47,70 @@ def atlas_groups(names: tuple[str, ...]) -> dict[tuple[int, int], list[int]]:
     return out
 
 
+# stem, filtration, weight; P is the operator
+GENERATOR = {
+    "rho": (-1, 0, -1),
+    "t": (0, 0, -1),
+    "P": (8, 4, 4),
+    "h0": (0, 1, 0),
+    "h1": (1, 1, 1),
+    "h2": (3, 1, 2),
+    "h3": (7, 1, 4),
+    "h4": (15, 1, 8),
+    "c0": (8, 3, 5),
+    "c1": (19, 3, 11),
+    "d0": (14, 4, 8),
+    "e0": (17, 4, 10),
+    "f0": (18, 4, 10),
+    "g": (20, 4, 12),
+    "i": (23, 7, 12),
+    "j": (26, 7, 14),
+    "k": (29, 7, 16),
+}
+
+
+def degrees_of(text: str) -> set[tuple[int, ...]]:
+    """The degrees of the monomials of a name such as `rho^4 (f0 or t h1^3 h4) + t e0`."""
+    out = set()
+    for front, inner, plain in re.findall(
+        r"([^()+]*)\(([^()]*)\)|([^()+]+)", text.replace(" + ", "+")
+    ):
+        for monomial in inner.split(" or ") if inner else [plain]:
+            total = [0, 0, 0]
+            for factor in (front + " " + monomial).split():
+                name, _, power = factor.partition("^")
+                for i, x in enumerate(GENERATOR[name]):
+                    total[i] += x * int(power or 1)
+            out.add(tuple(total))
+    return out
+
+
+def test_the_differentials_have_the_right_degrees() -> None:
+    """The class lies in its place, the value one stem back and r filtrations up, in the same weight."""
+    column = {c: i for i, c in enumerate(DOC["differential_columns"])}
+    for row in DOC["differentials"]:
+        r, c, s, f = (
+            row[column[x]] for x in ("page", "coweight", "stem", "filtration")
+        )
+        assert degrees_of(row[column["class"]]) == {(s, f, s - c)}, row
+        assert degrees_of(row[column["value"]]) == {(s - 1, f + r, s - c)}, row
+    assert {r[0] for r in DOC["differentials"]} == {2, 3}
+
+
 BLIND = ("r_stems_by_realization", "r_stems_12_13_by_realization")
 
 
 def test_the_known_groups_come_out() -> None:
-    """The blind test: in every cell that the atlas has from C2, the group without further extensions is the known one, and it is among the possible."""
+    """The blind test: in every cell that the atlas has from C2, the known group is among the possible ones; in 92 of 95 it is the only one."""
     known = {k: v for k, v in atlas_groups(BLIND).items() if k in ROWS}
     known[7, 15] = [6, 3, 3, 1, 1]  # motivic_stable_pi_15_8_r
     assert len(known) == 95
-    forced = 0
     for cell, group in known.items():
-        order, _, plain, possible, _ = ROWS[cell]
+        order, _, possible, _ = ROWS[cell]
         assert order == sum(group), cell
-        assert plain == group, cell
-        assert not possible or group in possible, cell
-        forced += possible == [group]
-    assert forced == 71
+        assert group in possible, cell
+    several = {cell for cell in known if len(ROWS[cell][2]) > 1}
+    assert several == {(7, 12), (7, 13), (7, 14)}
 
 
 def test_the_orders_fit_the_stems_over_c() -> None:
@@ -85,11 +133,11 @@ def test_the_orders_fit_the_stems_over_c() -> None:
             assert coker + ker == log, (c, s)
 
 
-def test_the_group_of_a_presentation() -> None:
-    assert A.group([0, 0]) == (1, 1)
-    assert A.group([0b10, 0]) == (2,)
-    assert A.group([0b110, 0, 0]) == (2, 1)
-    assert A.group([0b010, 0b100, 0]) == (3,)
+def test_the_classical_stems_of_rule_6() -> None:
+    """Their orders against E_infinity in `low-stems-2.json`; coweight 11 also uses that the group is cyclic."""
+    low = json.loads((ROOT / "data" / "ext" / "low-stems-2.json").read_text())
+    for stem, group in G.CLASSICAL.items():
+        assert sum(group) == sum(r[0] == stem for r in low["rows"]), stem
 
 
 @pytest.fixture(scope="module")
@@ -135,25 +183,18 @@ def test_printed_relations(small: P.Algebra) -> None:
     assert d == (7, 9, 3)
 
 
+def test_the_class_of_tau_eta(small: P.Algebra) -> None:
+    """Rule 8 takes the first class of this degree: the one that rho^2 kills."""
+    adams = A.Adams(small)
+    v, d = adams.read("th1")
+    assert (d, v) == G.TAU_ETA
+    assert adams.read("r^2 th1")[0] == 0
+    assert adams.read("r^4 h2")[0]
+
+
 def test_the_groups_that_the_atlas_enters() -> None:
-    """`r_stems_adams_8_11` has the groups with one possibility, `r_stems_adams_8_11_orders` orders where there are several or too many."""
-    text = (ROOT / "data" / "atlas.yaml").read_text()
-    item = "".join(
-        text.split(f"  - id: {name}\n")[1].split("\n  - id: ")[0]
-        for name in ("r_stems_adams_8_11", "r_stems_adams_8_11_orders")
-    )
-    cells: dict[tuple[int, int], Any] = {}
-    for s, w, rest in re.findall(
-        r"source: \{s: (-?\d+), w: (-?\d+)\},? *\n? *value: (.*)", item
-    ):
-        cells[int(s) - int(w), int(s)] = rest
-    assert len(cells) == 46
-    for cell, rest in cells.items():
-        order, _, _, possible, _ = ROWS[cell]
-        if "log_min" in rest:
-            assert len(possible) != 1
-            assert f"log_min: {order}, log_max: {order}" in rest
-        else:
-            plain = re.search(r"plain: ([^}]*)\}", rest)
-            assert plain
-            assert possible == [exponents(plain[1])]
+    """`r_stems_adams_8_11` has the cells of the coweights 8 to 11 from stem 14 on, each with one possibility."""
+    cells = atlas_groups(("r_stems_adams_8_11",))
+    assert set(cells) == {x for x in ROWS if x[0] >= 8 and x[1] >= 14}
+    for cell, group in cells.items():
+        assert ROWS[cell][2] == [group], cell

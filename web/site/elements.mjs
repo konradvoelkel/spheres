@@ -71,6 +71,22 @@ export function generatorsLine(k) {
   return `${list}. <a href="${stemUrl(k)}#generators">What they are</a>`;
 }
 
+// The generators over ℂ (`realizes_to`): a row stands in the highest weight of its element, and its multiples by τ belong
+// to the lower weights if it realizes to a classical basis element.
+const OVER_C = (B.element_tables || []).filter((t) => t.atlas === "motivic_stable" && t.base.id === "C");
+const CLASSICAL_BASIS = new Set(TABLES.flatMap((t) => t.elements.filter((e) => e.basis).map((e) => e.name)));
+const tauTimes = (k, name) => (k ? (name === "\\iota" ? "" : `\\,${name}`).replace(/^/, k === 1 ? "\\tau" : `\\tau^{${k}}`) : name);
+
+/** One line for the drawer: the generators of a stem over ℂ in one weight. */
+export function motivicLine(s, w) {
+  const mine = OVER_C.flatMap((t) => t.elements).filter(
+    (e) => e.basis && e.source.s === s && (e.source.w === w || (e.source.w > w && CLASSICAL_BASIS.has(e.realizes_to))),
+  );
+  if (!mine.length) return "";
+  const list = mine.map((e) => tex(tauTimes(e.source.w - w, e.name)) + (e.order === "infinite" ? "" : ` (order ${e.order})`));
+  return `${list.join(", ")}, for the group completed at 2`;
+}
+
 // The unstable groups at 2 and at the odd primes to 19 (SPEC §13.53): Toda's generators with the element each suspends to.
 const primeOf = (t) => (t.base.id === "two_primary" ? 2 : t.localization?.at);
 const UNSTABLE = (B.element_tables || []).filter((t) => t.atlas === "classical_unstable" && primeOf(t));

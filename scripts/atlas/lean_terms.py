@@ -188,6 +188,7 @@ FOLDER = {
     "classical_so": "ClassicalSO",
     "classical_sp": "ClassicalSp",
     "exceptional": "Exceptional",
+    "classical_spectra": "ClassicalSpectra",
     "motivic_sl": "MotivicSL",
     "motivic_sp": "MotivicSp",
     "motivic_spin": "MotivicSpin",
@@ -306,6 +307,7 @@ SKIP_CATEGORIES: dict[str, str] = {
     "exceptional": "an exceptional group has no Lean definition",
     "c2_group": "the compact groups with an involution have no Lean definition",
     "spin": "the split spin groups have no Lean definition",
+    "spectrum": "the spectra ko, ku, tmf and the K(1)-local sphere have no Lean definition",
     "other": "other",
 }
 
@@ -672,6 +674,11 @@ def _split_exceptional(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     return _unstable_pi(k, f"MotG2 {k}", s, ctx)
 
 
+def _no_spectrum(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+    """π_k of a spectrum other than the sphere, which has no Lean definition yet (SPEC §13.40)."""
+    raise Unexpressible("this spectrum has no Lean definition", "spectrum")
+
+
 def _no_c2_group(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     """π^{C₂}_{i+bσ} of Spin(n) or an exceptional group with its involution, which is no C₂-space in Lean yet."""
     raise Unexpressible(
@@ -838,6 +845,7 @@ GROUP_CELLS: dict[str, Cell] = {
     "c2_sp": _c2_group("C2SpPi"),
     "c2_spin": _no_c2_group,
     "c2_exceptional": _no_c2_group,
+    "classical_spectra": _no_spectrum,
 }
 
 
@@ -1108,7 +1116,9 @@ def _bound(latex: str, ctx: Ctx, read: Callable[[T.Term, Ctx], str]) -> str:
     try:
         t = T.parse(plain, ctx.voc)
     except T.TermError as ex:
-        raise Unexpressible(f"the bound {latex} is not a term", "bound") from ex
+        raise Unexpressible(
+            f"the bound `{latex}` is not a term", "bound"
+        ) from ex
     return _without_extension(t, ctx, read)
 
 

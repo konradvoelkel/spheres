@@ -58,30 +58,20 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 
 ### Faults
 
-- [ ] Working notes in public text, what is left (task and decision numbers, file hashes, unlinked item ids): out of the data's notes or
-  rephrased, and into the pattern of `tests/test_public_notes.py`.
-- [ ] Raw `$...$` in the remark after a value with several summands ("contains … — the element $v_2^{32j}\bar\kappa$ …") on about 40 pages of families.
-- [ ] Phone: the menu takes three rows; the edge shadow of a wide table is invisible at the top of a long one (a radial gradient), no keyboard access
-  (`tabindex`); targets 1–3 px under 24 px.
 - [ ] Server repo (role `spheres`), not here: `immutable` with a year's max-age for the font files, a redirect for `//about/` (answers 200), HSTS
   `includeSubDomains`, `security.txt`.
-- [ ] Narrow table columns on a phone still break words ("Moti/vic, unst/able" in `/maps/`' "From → to", `/lean/`'s
-  atlas column, item pages' "Cells shown"): shorter labels or a stacked layout below 40rem.
 
 ### Accessibility (Google's Modern Web Guidance at `64a6d70`, read 2026-12-21; the quick fixes are in)
 
-- [ ] Verification badges say what was read, and when, only in `title` (html §5): 916 on `/`, 345 on `/lean/`; out of reach for keyboard,
-  touch and most screen readers. A toggletip (button and popover), or the same text in the drawer.
 - [ ] Grid map on touch: `touch-action: none` on a box up to 75 % of the viewport, so a swipe there never scrolls the page; a trade with
   panning (accessibility §5).
-- [ ] Drawer on phones: probably Shift+Tab reaches grid cells hidden behind it (not tested); `inert` on the covered map, or a `<dialog>` on
-  narrow screens (html §6).
 - [ ] Trusted Types (security): `require-trusted-types-for 'script'` with one policy for the few `innerHTML` sinks (`dom.js`, `cells.js`,
   `explorer.js`, `progress.js`), and a report endpoint; in the server repo and here.
-- [ ] Smaller: heading jumps h1 → h3 on `/lean/` and `/progress/`; the global `*` reset (`02-base.css`); a px breakpoint
-  (`17-logo-and-formulas.css`); `pre` and `.katex-display` scroll without `tabindex`; the zoomed-out map shows status by colour alone and no
-  `forced-colors` rule exists (likely blank in Windows High Contrast, untested); five font preloads on grid pages (two or three advised); a
-  screen-reader test of the hidden TeX marks (`u.tx`, `font-size: 0`).
+- [ ] Smaller: the global `*` reset (`02-base.css`); a px breakpoint (`17-logo-and-formulas.css`); the zoomed-out map shows status by
+  colour alone (its key says which); five font preloads on grid pages (two or three advised); the labels of the concept map are 10 px high to
+  the finger on a phone.
+- [ ] A test with a real screen reader and a real phone: the badges' texts (`reach.js`), the open drawer, the hidden TeX marks (`u.tx`,
+  `font-size: 0`), Windows' high contrast (so far only Chromium's emulation).
 
 ## M12 — Submissions
 
@@ -115,7 +105,7 @@ the atlas, not an item here.
   run on the GitHub mirror. Konrad to decide whether the kernel-checked comparator statements change the rule of
   2026-12-07.
 - [ ] New literature: until the weekly stage of the leads pipeline runs, go through the daily leads by hand (read up to
-  2026-12-25) and hand what is relevant to the literature campaign.
+  2026-12-26; a candidate: arXiv 2612.23477, Theorem 4.3, computer-aided) and hand what is relevant to the literature campaign.
 - [ ] Baer 2026 (arXiv 2609.23984; SPEC §2.3.2), what is left: the groups behind the orders, where a source gives them (first the joint work with Balderrama, Belmont and Isaksen that the paper announces for the metastable groups).
 - [ ] Toda 2003 at 3, what is left: the groups in the cells $(5,76)$ (a case that he leaves open), $(5,77)$, $(7,76)$ (the extension), $(5,79)$ and $(17,77)$ (table 6.5 and Theorem 6.4 differ); their generators and those of the even spheres that contain them (11 cells, `left_out`).
   $\pi_{117}(S^{39})$, just outside our table, would be $(\mathbb{Z}/3)^2$ at 3.
@@ -123,28 +113,19 @@ the atlas, not an item here.
   (2026-12-08) found no further unstable values; tom Dieck II.4 gives none for $p-q\leq1$.
 - [ ] `p_adic_field`: the property `finite_cd_level_4` needs a source at a locator (Lam, or Serre's *Galois
   Cohomology*; neither on arXiv). `cd_le_2` and `nonreal` are in since 2026-12-08.
-- [ ] Numerology (Konrad, 2026-12-06: a "why" for every number in the stable stems): still without one are most
-  2-primary summands outside the image of J and the $\mu$ family from stem 30 on ($\mathbb{Z}/8$ in 44; $\mathbb{Z}/4$ in 34,
-  38, 40, 60; the many $\mathbb{Z}/2$: Adams spectral sequence, tmf where a source says so). The 3-primary classes of
-  stems 31–80 have their note since 2026-12-08.
-- [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at 3 from stem 80 on, and at 2 in stem 33 from $S^{10}$ on, where the groups are not known; the stable stems 85, 86 and from 93 on, and 30 to 92 by our own computation; the motivic stems.
-  The argument for the two names in stem 32 (`tests/test_stem_32_names.py`) needs a second reading.
-- [ ] Check the suspected misprints on the local list (`research/literature/suspected-misprints.md`, not in git) on the page; enter what holds as errata.
+- [ ] Numerology (Konrad, 2026-12-06: a "why" for every number in the stable stems), what is left at 2 outside the image of J and the $\mu$ family: a reason beyond the Adams spectral sequence for $\{f_1\}$ (40) and $\{h_1Q_2\}$ (58), for the generators of $\mathbb{Z}/8$
+  in 42 and 44 and of $\mathbb{Z}/16$ in 45, and for the order 4 of $\{h_0^2h_3h_5\}$ (38); from stem 61 on all summands that are neither a bracket $\langle x,2,\theta_5\rangle$, a product with $\theta_5$ or $\eta_6$, nor seen by $\mathrm{tmf}$.
+- [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at 3 from stem 80 on, and at 2 in stem 33 from $S^{10}$ on, where the groups are not known; the stable stems 85, 86 and from 93 on, and 30 to 92 by our own computation; the motivic stems over ℂ from stem 21 on, and over ℝ.
 - [ ] Optional: compare the $d_2$ of the data set Zenodo 8021736 (`d2.csv`) with our own differentials; so far only the number of classes it leaves is used.
 - [ ] Bendersky–Davis 1992 (2-primary $v_1$-periodic homotopy of $\operatorname{SU}(n)$): only Theorem 1.1 was looked at, nothing entered. The atlas has no place for $v_1$-periodic groups; they could stand as an essay, or as a check of the 2-primary groups of $\operatorname{SU}(n)$.
 - [ ] Harris 1961, (1) to (3): the odd parts of $\pi_i(\operatorname{SO}(2m+1))$ where the atlas has only $\operatorname{Sp}(m)$ or the reverse. As a map rule this needs a base for the groups away from 2.
-- [ ] Over ℝ (SPEC §13.58). Open: the groups of the 24 cells of `r_stems_adams_8_11_orders` (Milnor–Witt degrees 8 to 11, stems 14 to 23), of which only the order is known; which extensions by 2 are possible is in `data/ext/motivic-r-adams-2.json`. Degree 11 from stem 25 on needs a longer resolution.
-  `/ext/motivic-r/` does not show the new file yet.
-- [ ] Gant–Williams (2510.10033, Corollary 3.2 and p. 8): the integral motivic stems with $s\geq1$, $w\geq-1$ are the same over every algebraically closed field of characteristic $0$. A base rule carries completed
-  values only (E095); let it carry integral ones where a source says so.
+- [ ] Over ℝ (SPEC §13.58). Milnor–Witt degree 11 from stem 25 on needs a longer resolution.
 - [ ] Frontier (`scripts/frontier.py`): the next cells of the list (the atlas-internal gaps of the first 32 are closed,
   2026-12-08; the negative stems over ℂ are in by Gheorghe–Isaksen, `gheorghe_isaksen_negative_stems`).
 - [ ] Stable-range imports (M4): over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær. The range rule
   (`abh_p1_freudenthal_iso`) holds in characteristic 0; over 𝔽_q ABH hold only after inverting the characteristic
   (Remark 2), for which there is no rule yet.
-- [ ] `c2_stable_pi_15_8`: a locator for the Bott class of $8+8\sigma$ in $C_2$-equivariant KO-theory and $\psi^3$ on it, and a
-  second reading of the charts and of the order $8$ of the corrected $\rho\eta_4$.
-- [ ] Mahowald 1967, Table 4.1 at $k=15$, $n\equiv8$ (`gi_bi_two_extension_stem_15_coweight_7`, open): only the atlas's argument speaks against the printed group.
+- [ ] Mahowald 1967, Table 4.1 at $k=15$, $n\equiv8$ (`gi_bi_two_extension_stem_15_coweight_7`, open): only our argument (`research/c2-stem-15-8.md` §4; the order 64 is in Balderrama's table) speaks against the printed group.
   A published source or a proof in Lean would settle it.
 
 Not doing (decided 2026-12-08): ℂ-motivic stems read off Isaksen–Wang–Xu's charts, and the $C_2$-stable rows $w=15,16$
@@ -155,14 +136,13 @@ over finite fields until after v1.0.
 
 ### Research
 
-- [ ] Reading list over all areas (`research/literature/reading-list-2026-12-23.md`, local): what to read further, to read for the first time and to obtain, each with what it would give. Next: the unstable groups
-  of spheres from stem 20 on, with generators; then $\operatorname{Sp}(n)$ and $\operatorname{SU}(n)$; then the tables over ℝ and the C₂-equivariant ones. Its top says what has been read since.
+- [ ] Reading list over all areas (`research/literature/reading-list-2026-12-23.md`, local): what to read further, to read for the first time and to obtain, each with what it would give. Next: the tables over ℝ and
+  the C₂-equivariant ones. Its top says what has been read since.
 - [ ] Hornbostel's question on motivic nilpotence (Question 2.1; `/open/`): does the motivic Kahn–Priddy theorem of Balderrama (arXiv 2604.12679) bear on it? His way asks for an unstable one.
 - [ ] The groups acting on spheres, what is left (SPEC §13.34). In: $\operatorname{SO}(n)$ to degree 29 at 2 (Yang et al.; integrally to 25),
   SU(3), SU(4), Sp(2) to degree 27 integrally and to 36 at 2. Open: (1) $\pi_{29}(\operatorname{SO}(n))$ for $7\leq n\leq14$ is open in the source; $\pi_{28}(\operatorname{SO}(11))$ is one of two
-  groups (entry `yang_2026_so_28_n11`). (2) The $3$-component of $\pi_{29}(\operatorname{SO}(n))$ for $7\leq n\leq12$: by Harris it comes from
-  $\pi_{29}(\operatorname{Sp}(m))$, $m=3,4,5$; for $m=3,4$ it is a quotient of $\pi_{29}(\operatorname{Sp}(2);3)=\mathbb{Z}/9$, for $m=5$ of order $1$ or $3$, for $m=6$ it is $0$. Davis's formula for the $v_1$-periodic groups of $\operatorname{SU}(n)$ (Proc. London Math. Soc. 1991; no copy, so from memory) would give $\mathbb{Z}/9$, $\mathbb{Z}/9$ and $0$. (4) No table at hand
-  for $\operatorname{SU}(n)$, $n\geq5$, and $\operatorname{Sp}(n)$, $n\geq3$, in degrees 24 to 29 beyond the formulas for $\pi_{2n+r}$, $r\leq6$, and $\pi_{4n+r}$, $r\leq8$ (Mimura–Toda, Homotopy groups of symplectic groups, 1964, would give $\operatorname{Sp}(n)$ to degree 23; no copy) (stable ranges: $\operatorname{Sp}(n)$ is stable below $4n+2$; $\operatorname{SU}(n)$ below $2n$). (5) Kachi 1968 (Shinshu), the proofs, Oda 1978 and Furukawa 1978 outside degree 26, the proofs were not read; Mimura–Toda 1970 confirms the components at $p\geq5$ of $G_2$ and $F_4$ (cited); its proof on p. 326 has a false step that does not touch Theorem 4.2 (Dissent `mimura_toda_1970_thm_4_2_spin_step`).
+  groups (entry `yang_2026_so_28_n11`). (2) The $3$-component of $\pi_{29}(\operatorname{SO}(7))$ and $\operatorname{SO}(8)$: by Harris it comes from $\pi_{29}(\operatorname{Sp}(3))$, a quotient of $\pi_{29}(\operatorname{Sp}(2);3)=\mathbb{Z}/9$; for $\operatorname{SO}(9)$ to $\operatorname{SO}(12)$ it is known by Lundell's tables ($\mathbb{Z}/9$, then $0$), but the 2-parts there are open.
+  (4) $\operatorname{SU}(n)$ beyond $\pi_{2n+9}$ and $\operatorname{Sp}(n)$ beyond $\pi_{4n+16}$. (5) Kachi 1968 (Shinshu), the proofs, Oda 1978 and Furukawa 1978 outside degree 26, the proofs were not read; Mimura–Toda 1970 confirms the components at $p\geq5$ of $G_2$ and $F_4$ (cited); its proof on p. 326 has a false step that does not touch Theorem 4.2 (Dissent `mimura_toda_1970_thm_4_2_spin_step`).
 - [ ] The exceptional groups, what is left (SPEC §13.37). In: $G_2$, $F_4$ to degree 23 integrally ($\pi_{22}(F_4)=\mathbb{Z}/27$), the 2-primary parts of $E_6$, $E_7$, $E_8$ to degrees 22, 25, 28 (Kachi 1968),
   the 3-primary parts of $G_2$ to $E_8$ to degrees 36, 34, 34, 33, 36 (Kachi–Mimura 1999, base `three_primary`), the components at the primes $p\geq5$ of $F_4$ and $E_6$ to degrees 33 and 31 (Mimura–Toda 1970, base `p_geq_5`), at the primes $p\geq11$ of $E_7$ and $E_8$ to degrees 41 and 81 (base `p_geq_11`, Konrad, 2026-12-21; $\pi_{74}(E_8)$ left out, erratum `mimura_toda_1970_table_6_e8_degree_74`). Open: the 2-primary parts of $\pi_{24}$, $\pi_{27}$ of $G_2$ (not stated in Yang et al.; degrees 25, 26 and 28 are in),
   everything of $F_4$ above 23 at 2 and at primes $\geq5$ above 33, integral groups of $E_6$ above 22 (the 2-primary parts stop there), of $E_7$, $E_8$ above the first ones (they need the components at 5 and 7, where neither group is quasi $p$-regular: Mimura's Handbook chapter,
@@ -175,15 +155,15 @@ over finite fields until after v1.0.
   J from $\operatorname{SO}(n)$ is from memory, not to be entered. After our own values (§13.60): a form in the schema for a value known by its layers and for a splitting with localized summands; $\pi_4$ of $S^{3,2}$ and $G_2$ at the prime 3, for which there is an argument that needs a second reader; a source for the
   Adem relations of the motivic Steenrod algebra at odd primes, so that the tables away from small primes can be `citation_checked`.
 - [ ] Pages for the steps of a computation (`research/ext-and-spectra-plan.md` §5). In: Ext classical, over $\mathbb{C}$ and over $\mathbb{R}$.
-  Open: P6 (differentials and extensions over $\mathbb{C}$ to stem 22), what is left of P7 ($\mathbb{R}$), P8 ($BP_*BP$) and P9 ($C_2$). In Lean over $\mathbb{C}$:
+  Open: P6 from stem 23 on (hidden extensions by 2 begin there), P8 ($BP_*BP$) and P9 ($C_2$). In Lean over $\mathbb{C}$:
   the weight grading of the statement (it is the ungraded module), and the products $h_i\cdot$ in Lean.
-- [ ] The spectra $ko$, $ku$, $tmf$, the $K(1)$-local sphere as one row per prime, $kgl$ and $kq$ (SPEC §13.40; `research/ext-and-spectra-plan.md` §7, W5 to W8): nothing is built. Elements over ℂ and in the stems 61 to 90: §6 there, W9 and W10.
-- [ ] Bounds for the stems 91 to 177 (`research/stem-bounds.md`): products of known families as further lower bounds. The argument for the stems 94 and 103 (§6 there) is not refereed.
+- [ ] The motivic spectra $kgl$ and $kq$ with their covers (SPEC §13.40; `research/ext-and-spectra-plan.md` §7, W7 and W8), for which sources are missing; whether to build with open cells waits for Konrad, as do rows or pages for the covers of $KQ$ (K3) and the $v_1$-periodic part on the page of a stem. Elements over ℂ and in the stems 61 to 90: §6 there, W9 and W10.
+- [ ] Bounds for the stems 91 to 177 (`research/stem-bounds.md`): products of known families as further lower bounds. The arguments of §6 there, for the stems 94 to 96, 102, 103, 105 and 106, are read by other instances of Claude only, not refereed.
 - [ ] The stems 95 to 127 one by one, from the data set of Lin, Wang and Xu (ranges: `/ext/large/#ranges`): in 98, 101,
-  104, 105 and 123 one factor 2 of the order, each one differential (`research/stems-beyond-90.md`, "One open factor 2"). Settle them, and for the 3-primary part beyond stem 106 (upper bounds to stem 158: `research/odd-primes.md` §3, shown on `/ext/odd/3/`). The tables of `/ext/odd/` are from runs of up to 11 minutes (`data/ext/README.md`); the runs of an hour and 32 GB per prime are to be done when the machine is free. Open there for Konrad (§4): the bounds as cells, Table A3.5 to stem 1000 as entries, two entries for `/corrections/`, publishing `oddnov`.
-- [ ] The push for new stems, `research/stems-push.md`: 85, 93, 94, 109 and 110 are in the atlas as concluded here (ours, unrefereed). Open: stem 86, is $\nu^2\{\Delta^2d_1\}$ divisible by 2 (§5); 98 and 105 conditional on one hidden extension each (§6); 101, 104, 108 (§6); stem 273 at 3 (§7).
+  104 and 123 one factor 2 of the order, each one differential (`research/stems-beyond-90.md`, "One open factor 2"). Settle them, and for the 3-primary part beyond stem 106 (upper bounds to stem 158: `research/odd-primes.md` §3, shown on `/ext/odd/3/`). The tables of `/ext/odd/` are from runs of up to 11 minutes (`data/ext/README.md`); the runs of an hour and 32 GB per prime are to be done when the machine is free. Open there for Konrad (§4): the bounds as cells, Table A3.5 to stem 1000 as entries, two entries for `/corrections/`, publishing `oddnov`.
+- [ ] The push for new stems, `research/stems-push.md`: 85, 93, 94, 109 and 110 are in the atlas as concluded here (ours, unrefereed). Open: stem 86, is $\nu^2\{\Delta^2d_1\}$ divisible by 2 (§5); 98 conditional on one hidden extension (§6; `stems-beyond-90.md`), 105 with its order known and not the group; 101, 104, 108 (§6); stem 273 at 3 (§7).
 - [ ] From Ext to the stems by rules (`research/stems-procedure.md` §7, rows 3 to 5): the full Leibniz rule with all classical $d_2$ (needs a longer product table, a run to ask for), differentials from hidden extensions in $C\tau$,
-  extensions as facts that rule E reads (`research/tau-extensions.md` §7), what the extensions beyond stem 90 say about the stems. The arguments there and rule F (§5) need a reader, and rule F a source over $\mathbb{C}$ for $2\theta_4=0$.
+  extensions as facts that rule E reads (`research/tau-extensions.md` §7), what the extensions beyond stem 90 say about the stems. The arguments have been read by a second instance of Claude, not by a person who knows the subject.
 - [ ] The general engine for several spectra (`research/several-spectra-plan.md`): stages 0 to 3 built, the engine is the reference; of stage 4 the cofibre of σ is computed and left out of the standard run for now (§12). The rest waits for Konrad.
 
 ### Lean
@@ -226,7 +206,7 @@ over finite fields until after v1.0.
 - [ ] What falls if a source falls: for each work the cells that rest on it, through rules and maps too.
 - [ ] A page of the atlas's own mistakes, linked from `/corrections/`.
 - [ ] The étale atlas into the classical one: 300 of its 332 values were the classical ones carried over by completion (2026-12-23).
-- [ ] Marks "seen by $KO$" and "seen by $tmf$" on the stable stems (after W5 of `research/ext-and-spectra-plan.md`); K, KQ and KW of the atlas's bases as one table; $\Theta_n$ from the stems, the image of $J$ and the Kervaire invariant.
+- [ ] Marks "seen by $KO$" and "seen by $tmf$" on the stable stems (the unit maps are in `classical_spectra`); K, KQ and KW of the atlas's bases as one table; $\Theta_n$ from the stems, the image of $J$ and the Kervaire invariant.
 
 ### The proof paper (paused)
 

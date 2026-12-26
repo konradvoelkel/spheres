@@ -15,7 +15,7 @@ test("the Ext pages: a class of the chart leads to its line, τ = 1 to the other
   await page.locator("#c-14-4 a").click();
   await expect(page).toHaveURL(/\/ext\/motivic-c\/#c-14-4-8$/);
   await expect(page.locator("#c-14-4-8 b")).toHaveText("d₀");
-  await expect(page.locator("#gaps + p + div tbody tr")).toHaveCount(6);
+  await expect(page.locator("#gaps + p + div tbody tr")).toHaveCount(19);
   await page.goto("/ext/classical/");
   await expect(page.locator("svg.ext-chart")).toHaveCount(3);
   await page.locator('svg.ext-chart a[href="#c-62-2"]').click();
@@ -50,6 +50,25 @@ test("the Ext pages: a class of the chart leads to its line, τ = 1 to the other
   }
   await page.locator(".computed-line .badge").click();
   await expect(page).toHaveURL(/\/ext\/#labels$/);
+  expect(w.errors).toEqual([]);
+});
+
+test("over ℂ to stem 22: differentials, hidden extensions, and the groups they give", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/ext/motivic-c/");
+  await expect(page.locator("svg.ext-chart .d2")).toHaveCount(1); // in the chart to stem 22 alone
+  await expect(page.locator("svg.ext-chart .d3")).toHaveCount(1);
+  await expect(page.locator("#printed-differentials ~ .tablewrap").first().locator("tbody tr")).toHaveCount(5);
+  await expect(page.locator("#hidden ~ .tablewrap").first().locator("tbody tr")).toHaveCount(7);
+  await page.locator("#printed-differentials ~ .tablewrap").first().getByRole("link", { name: "h₄", exact: true }).click();
+  await expect(page.locator("#c-15-1-8")).toBeInViewport();
+  await expect(page.locator("#c-15-1-8")).toContainText("d₂ = h₀h₃²");
+  await expect(page.locator("#c-14-5-8")).toContainText("hit by d₃ of h₀h₄");
+  await expect(page.locator("#c-14-4-8")).toContainText("survives");
+  await expect(page.locator("#c-26-7-14")).not.toContainText("survives"); // beyond stem 22 nothing is said
+  await expect(page.locator("#e-infinity ~ .tablewrap").first().locator("tbody tr").nth(14)).toContainText("w ≤ 8: ℤ/32 ⊕ ℤ/2");
+  const data = await (await page.request.get("/data/ext/motivic-c-adams-2.json")).json();
+  expect(data.differentials.length).toBe(5);
   expect(w.errors).toEqual([]);
 });
 
@@ -115,10 +134,19 @@ test("the odd primes: one page per prime, and every link to a class has its line
   expect(w.errors).toEqual([]);
 });
 
-test("over ℝ: ten printed tables, with the power of ρ written, and no scrolling sideways on a phone", async ({ page, baseURL }) => {
+test("over ℝ: ten printed tables and what follows from them, with the power of ρ written, and no scrolling sideways on a phone", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/ext/motivic-r/");
-  await expect(page.locator("main table")).toHaveCount(10);
+  // ten printed ones, d₂ and d₃ on all classes, the groups, and the last page in the coweights 4 to 11
+  await expect(page.locator("main table")).toHaveCount(21);
+  await expect(page.locator("#groups + p")).toContainText("our own argument, and nobody has refereed it");
+  const group = page.locator('main td a[href$="cell=_.18.10"]');
+  await expect(group).toHaveText("ℤ/8 ⊕ ℤ/2"); // coweight 8, as in the item r_stems_adams_8_11
+  await expect(page.locator("#d2 + div tbody tr").filter({ hasText: "(15, 1, 8)" }).locator("td").first()).toHaveText("h₀h₃²");
+  await page.locator("#d2 + div tbody a").first().click();
+  await expect(page).toHaveURL(/\/ext\/motivic-r\/classes\/#r7-14-3$/);
+  await expect(page.locator(":target")).toHaveCount(1);
+  await page.goto("/ext/motivic-r/");
   await expect(page.locator("#table-12 ~ .tablewrap").first().locator("tbody tr")).toHaveCount(10);
   await expect(page.locator('main nav.subnav [aria-current="page"]')).toHaveText("Over ℝ");
   await page.setViewportSize({ width: 390, height: 844 });

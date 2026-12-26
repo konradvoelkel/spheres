@@ -1,7 +1,7 @@
 # Hidden extensions across τ, and the ledger with proof trees
 
 > 2026-12-24. **Built and tested blind:** proof trees (`scripts/stems/proof_trace.py`, `scripts/stems/replay_proofs.py`), linearity over τ as a product in rule P, and `scripts/stems/tau_extensions.py`.
-> The arguments of §2 to §4 are ours and nobody has refereed them. No value of the atlas changes; the results beyond stem 90 are in §6 only. What is open is in §7.
+> The arguments of §2 to §4 are ours and nobody has refereed them. A second instance of Claude has read §4 on 2026-12-26: exactness, S1 and S2 hold; three conditions are now stated more exactly. No value of the atlas changes; the results beyond stem 90 are in §6 only. What is open is in §7.
 
 This is the first of the two ways of `stems-procedure.md` §8, chosen by Konrad on 2026-12-24. The second, a general engine for several spectra, is a plan for later: `several-spectra-plan.md`.
 IWX = Isaksen–Wang–Xu, arXiv 2001.04511v3.
@@ -46,13 +46,14 @@ The sequence $\pi_{n,w+1}(S)\xrightarrow{\tau}\pi_{n,w}(S)\xrightarrow{i}\pi_{n,
 
 **Statement.** On $E_\infty$ the three maps form a complex. Put $Z=\ker\tau/\mathrm{im}\,p$, $Y=\ker i/\mathrm{im}\,\tau$, $C=\ker p/\mathrm{im}\,i$. These left-overs cancel in pairs: $Z$ with $Y$ in the same stem, $Y$ with $C$ in the same stem, $C$ with
 $Z$ one stem lower, and always to a filtration strictly higher than on $E_\infty$. A pair $a\in Z$, $b\in Y$ says: some α detected by $a$ has τα detected by $b$.
+The count sees dimensions only: if a left-over has dimension greater than one, a pair says this for *some* nonzero $a$ or $b$ in it, and the program names classes only where both have dimension one.
 
 **Proof.** An exact sequence is an acyclic complex. Filter it (shift the filtration of the source of $p$ by one). Its spectral sequence starts with $E_0=E_\infty$ of the Adams spectral sequences and $d_0$ = the three maps. $E_1$ is
 $Z\oplus Y\oplus C$, and as the filtration is finite and the complex acyclic, everything cancels through the $d_k$ with $k\ge1$. A nonzero $d_k$ from $a$ to $b$ means that a lift α of $a$ goes to filtration $k$ higher, with the class of $b$ modulo what earlier
 $d_j$ hit; the part of filtration equal to that of $b$ can be removed by a change of α in the higher filtration. ∎
 
 **What the program does.** It writes down all left-overs of one weight and looks at all ways to pair them. A pair that occurs in every way is forced. A degree where the ledger or the table of $C\tau$ is open may take or give any number. If there is no way at all,
-that is a contradiction. The value holds for *every* α detected by $a$ if τ takes no class between the filtrations of $a$ and $b$ to a filtration up to that of $b$, and the program notes whether that is proved.
+that is a contradiction. The value holds for *every* α detected by $a$ if τ takes no class of filtration greater than that of $a$ and at most that of $b$ to a filtration up to that of $b$, and the program notes whether that is proved. The filtration of $b$ itself has to be included: if $c$ lies there and $\tau c\ne0$ on $E_\infty$, then α plus an element detected by $c$ goes to $b+\tau c$.
 
 **A trap.** Let $x$ and $y$ both support a $d_3$ with the same value. Then $x+y$ lives longer. So "$x$ is open on page 3 only" does not mean that no differential from its degree is longer. The first version missed this and reported
 a contradiction at (30,12), where $d_4(\tau^2d_0e_0+h_0^7h_5)=P^2d_0$. There is a test for it.
@@ -62,7 +63,7 @@ a contradiction at (30,12), where $d_4(\tau^2d_0e_0+h_0^7h_5)=P^2d_0$. There is 
 Let $m$ and $f$ be two of τ, 2, η, ν, σ. Below, "$a$ goes to $b$ by $m$" means: $m\alpha$ is detected by $b$ for *every* α detected by $a$. For a product that is not zero on $E_\infty$ this always holds.
 
 - **S1.** If $a$ goes to $b$ by $m$ and to $z$ by $f$, and $z$ goes to $y$ by $m$, then $f\beta$ is detected by $y$ for some β detected by $b$. *Proof:* β = $m\alpha$; $f\alpha$ is detected by $z$, so $f\beta=m(f\alpha)$ is detected by $y$. ∎ It holds for every β if no class lies
-  above $b$ in a filtration from which $f$ could reach that of $y$.
+  above $b$ in a filtration from which $f$ could reach that of $y$ or a lower one. The signs in $mf=\pm fm$ do not change what detects an element.
 - **S2.** If $a$ goes to $b$ by $m$ and $b$ to $c$ by $f$, then $f\alpha\ne0$ for every α detected by $a$. *Proof:* $m(f\alpha)=f(m\alpha)$ is detected by $c$. ∎ The class $w$ of $f\alpha$ is one for which $m$ does not lead elsewhere than to $c$. If no class is left, that is a contradiction.
 
 *Example for S1:* η takes $\tau h_1g$ to $c_0d_0$ (through $C\tau$) and τ takes $c_0d_0$ to $Pd_0$ (exactness). So η takes $\tau^2h_1g$ to $Pd_0$, IWX Table 18 at (21,5,11).

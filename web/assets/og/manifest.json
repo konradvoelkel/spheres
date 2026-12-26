@@ -79,9 +79,13 @@
   "path": "/exceptional/",
   "inputs": "d0466f65b3407e2e"
  },
+ "atlas-classical-spectra": {
+  "path": "/classical-spectra/",
+  "inputs": "86ba7674d87ecd34"
+ },
  "section-maps": {
   "path": "/maps/",
-  "inputs": "428a24c5726e1bf0"
+  "inputs": "dc6f5f0f482e1956"
  },
  "section-open": {
   "path": "/open/",
@@ -101,7 +105,7 @@
  },
  "section-tables": {
   "path": "/tables/",
-  "inputs": "1a94ef44dee56add"
+  "inputs": "1e439d3966d5672f"
  },
  "section-notes": {
   "path": "/notes/",

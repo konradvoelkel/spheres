@@ -88,7 +88,7 @@ def test_the_published_ranges() -> None:
             if not r["tau_torsion"] and 0 < int(r["stem"]) <= 174
         )
     assert top <= 261  # the last stem + filtration of the data set
-    assert exact == {91: 5, 92: 5, 93: 8, 94: 7, 97: 7, 109: 6, 110: 12}
+    assert exact == {91: 5, 92: 5, 93: 8, 94: 7, 97: 7, 105: 6, 109: 6, 110: 12}
 
 
 def test_the_lower_ends_from_j_and_tmf() -> None:
@@ -184,3 +184,34 @@ def test_the_groups_behind_stem_94() -> None:
     assert group(102, 12, 55) == [1, 2]
     assert group(102, 17, 54) == [1, 2]
     assert (101, 15, 0, 57, "3") in table
+
+
+def test_the_weights_behind_stem_105() -> None:
+    """What research/stem-bounds.md, section 6, says about weight 50 in stem 95 and weight 52 in stem 98."""
+    with gzip.open(EXT / "motivic-c-large.csv.gz", "rt") as f:
+        table = [
+            (
+                int(r["stem"]),
+                int(r["filtration"]),
+                int(r["index"]),
+                int(r["weight"]),
+                r["tau_torsion"],
+            )
+            for r in csv.DictReader(f)
+            if r["stem"] in ("95", "98")
+        ]
+
+    def group(stem: int, s: int, weight: int) -> list[tuple[int, bool]]:
+        """The classes with a nonzero multiple in this weight, and whether they are free of tau-torsion."""
+        return [
+            (i, not torsion) for n, t, i, w, torsion in table
+            if (n, t) == (stem, s) and w >= weight and (not torsion or w - weight < int(torsion))
+        ]  # fmt: skip
+
+    assert [len(group(95, s, 50)) for s in range(5, 10)] == [2, 1, 1, 2, 2]
+    assert all(free for s in range(5, 10) for _, free in group(95, s, 50))
+    # below filtration 15 nothing in weight 52 is killed by a power of tau
+    assert all(free for s in range(6, 15) for _, free in group(98, s, 52))
+    assert [len(group(98, s, 52)) for s in range(6, 15)] == [1, 0, 2, 2, 2, 2, 2, 1, 2]  # fmt: skip
+    # classically (98,14) has a third class, x_{98,14}: it lifts to weight 51 only
+    assert (98, 14, 5, 51, "") in table

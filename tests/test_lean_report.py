@@ -104,13 +104,17 @@ def test_needs_closes_over_signatures_and_instances() -> None:
     )  # a definition, not AbSheaf.IsExtension
 
 
-# the cells that state only the order of a group (`bounds.order`, SPEC §2.3.2): open in Lean. A cell with a quotient
+# the cells and entries that state only the order of a group (`bounds.order`, SPEC §2.3.2): open in Lean. A cell with a quotient
 # beside the order has a statement and is not open
 ORDER_CELLS = [
     (t["id"], c["value"]["bounds"])
     for t in PLAIN["tables"]
     for c in t["cells"]
     if "order" in (c["value"].get("bounds") or {})
+] + [
+    (e["id"], e["value"]["bounds"])
+    for e in PLAIN["entries"]
+    if "order" in ((e.get("value") or {}).get("bounds") or {})
 ]
 ONLY_ORDER = [i for i, b in ORDER_CELLS if set(b) <= {"order", "note"}]
 ORDERS = {s["key"] for s in REP["open"] if s["item"] in ONLY_ORDER}
@@ -119,7 +123,7 @@ ORDERS = {s["key"] for s in REP["open"] if s["item"] in ONLY_ORDER}
 def test_every_order_is_an_open_value() -> None:
     assert set(ONLY_ORDER) == {
         "baer_orders_stems_33_50",
-        "r_stems_adams_8_11_orders",
+        "classical_stable_pi_105_two_primary_order",
     }
     assert len(ORDERS) == len(ONLY_ORDER)
     # no cell has a quotient beside the order since 2026-12-26; one that has is stated

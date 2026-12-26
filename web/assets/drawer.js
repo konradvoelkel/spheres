@@ -132,7 +132,7 @@ function valueRows(view, facts, v, notesJump, order) {
   else facts.row("Source", sourceOf(D, v) + (v.via ? ` (via ${titleOf(D, v.via)})` : ""));
   facts.row("Notes", notesJump);
   if (v.hw) facts.row("How", ...howWords(D, v));
-  else if (v.note) facts.row("How", v.note);
+  else if (v.note) facts.html("How", v.note);
   if (v.gn) facts.html("Generators", v.gn);
   facts.row("Lean", ...leanWords(D, v));
   if (v.ct) facts.html("Sources of this cell", v.ct);
