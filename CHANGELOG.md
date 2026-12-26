@@ -5,6 +5,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- **Four stable stems concluded here:** $\pi^s_{85}$, $\pi^s_{93}$, $\pi^s_{109}$ and $\pi^s_{110}$ as whole groups, by our own arguments from published tables and our own computations, unrefereed and marked as such (`research/stems-push.md`). Stem 86 is argued too but waits for one differential in the Moore spectrum.
 - Three new atlases: the split groups **$\operatorname{SL}_n$**, **$\operatorname{Sp}_n$** and **$G_2$ to $E_8$** as motivic spaces, after Asok–Fasel, Morel–Sawant and Asok–Hoyois–Wendt. In the stable range the
   sheaves are algebraic K-theory, one degree further an extension; of $F_4$ to $E_8$ only $\pi_0$ and $\pi_1$ are known to us. Maps lead to the compact groups and to the motivic spheres. In Lean the spaces of
   $\operatorname{SL}_n$, $\operatorname{Sp}_n$ and $G_2$ are defined, no value is proved (`SPEC.md` §13.54, `research/motivic-groups.md`).

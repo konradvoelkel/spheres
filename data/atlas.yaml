@@ -28208,6 +28208,55 @@ entries:
     lean:
       status: none
     added: '2026-12-15'
+  - id: classical_stable_pi_85
+    atlas: classical_stable
+    title: 'The 85-stem'
+    source:
+      k: 85
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}'
+      plain: '(Z/2)^5 + (Z/4)^2 + (Z/3)^2'
+    statement: '$\pi^s_{85}\cong(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}$. No text read here states this group: it is the atlas''s own conclusion, by an argument nobody outside has refereed. The published sources leave two groups at the prime 2, $(\mathbb{Z}/2)^5\oplus(\mathbb{Z}/4)^2$ and $(\mathbb{Z}/2)^7\oplus\mathbb{Z}/4$, decided by one hidden 2-extension, from $h_1f_2$ in filtration 5 to $h_2h_4Q_3$ (Isaksen–Wang–Xu, Table 17; undetermined in the dataset of Lin, Wang and Xu). We conclude that it holds. Over $\mathbb{C}$, the proof of Lemma 5.26 of Isaksen–Wang–Xu together with the differential $d_9$ on the class $x_{85,6}+h_0^3c_3$ in the dataset of Lin, Wang and Xu forces the class $h_1f_2$ of weight 45 to die; the element in question is detected by $\tau h_1f_2$, of weight 44, and its image in the cofibre of $\tau$ by $h_0^3c_3$. In motivic Ext, $h_0\cdot h_0^3c_3=\tau^2h_2h_4Q_3$. A Toda bracket, the geometric boundary theorem for the cofibre sequence of $\tau$ on the Moore spectrum (whose Ext in the degree $(86,6,44)$ holds only multiples of $\tau$), and the fact that $\tau\,i(h_2h_4Q_3)$ is a permanent cycle that is not hit there carry the extension to the sphere; Betti realization gives the classical one. The odd part is that of both sources. **Weak points:** the argument is ours and unrefereed; it takes the Toda bracket of Lemma 5.26 from print and the $d_9$ from the machine-proved dataset; the two analogous known cases (stems 66 and 86) do not meet its hypothesis, so the mechanism has not been tested on a known case.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+      - id: cofiber_of_tau
+        role: primary
+    citations:
+      - ref: IsaksenWangXu2023
+        locator: 'Table 1, row 85 (v3, p. 7); Table 17, rows with s = 85 (v3, p. 126)'
+        note: 'the alternatives at the prime 2; the possible hidden 2-extension on h_1f_2'
+      - ref: IsaksenWangXu2023
+        locator: 'Lemma 5.26 and its proof, Remark 5.27 (v3)'
+        note: 'the Toda bracket in the cofibre of τ; the lemma labels its class (85,6,45), the weight is 44'
+      - ref: IsaksenWangXu2023
+        locator: 'Table 9, row (85, 6, 44) (v3, p. 115)'
+        note: 'the differential d_9 left undecided there'
+      - ref: LinWangXu2024Dataset
+        locator: 'S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stem 85; Table of Proofs, rows 2670051 and 2670052'
+        note: 'd_9 on (85,6) is not zero; nine surviving classes; the extension on the class of filtration 5 is undetermined'
+      - ref: LinWangXu2024Machine
+        locator: '§§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)'
+        note: 'how the tables are read, and what a machine proof consists of'
+      - ref: IsaksenWangXu2020PNAS
+        locator: 'Theorem 2.1 and Table 1, row 85 (v1, p. 5)'
+        note: 'the odd-primary part'
+    supersedes: classical_stable_pi_85_iwx
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-26'
+      note: 'The cited statements were read at the locators during the push for new stems of 2026-12-26 (Lemma 5.26 and its proof in the text layer of v3), the dataset by scripts. The value is the atlas’s own conclusion: one derivation, rebuilt step by step by a second reader, with no outside referee'
+    lean:
+      status: none
+    added: '2026-12-26'
   - id: classical_stable_pi_85_iwx
     atlas: classical_stable
     title: The 85-stem (2-primary part not determined)
@@ -28535,6 +28584,55 @@ entries:
     lean:
       status: none
     added: '2026-12-23'
+  - id: classical_stable_pi_93
+    atlas: classical_stable
+    title: 'The 93-stem'
+    source:
+      k: 93
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7'
+      plain: 'Z/16 + (Z/2)^4 + Z/9 + Z/5 + Z/7'
+    statement: '$\pi^s_{93}\cong\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7$. No text read here states this group: it is the atlas''s own conclusion, by an argument nobody outside has refereed. At the prime 2 the dataset of Lin, Wang and Xu leaves no differential open, and eight classes survive, in filtrations 5, 10, 11, 13 (three), 14 and 15; one class of filtration 13 starts a $\mathbb{Z}/8$ through 14 and 15. Burklund, Isaksen and Xu show a hidden 2-extension from $h_0^4\Delta h_2^2h_6$ in filtration 11 to that class, which makes it $\mathbb{Z}/16$. The classes of filtration 10, 13 and 13 have order 2 in the dataset. For the class $h_1g_3$ of filtration 5 we take $x\in\langle\theta_4,2,\theta_5\rangle$, with $\theta_5\in\langle2,\theta_4,\theta_4,2\rangle$ (Wang–Xu). By the shuffle of Isaksen–Wang–Xu (Proposition 7.16 with Corollary 6.2), $2x=\langle2,\theta_4,2\rangle\theta_5=\eta\theta_4\theta_5$, and $\theta_4\theta_5$ is divisible by 2 (their Lemma 5.83), so $2x=0$. That $x$ is detected by $h_1g_3$ follows from their Lemma 5.65, which bounds its filtration by 6, and from the motivic groups over $\mathbb{C}$ (the atlas''s table), where only $\tau h_1g_3$ survives in filtration at most 6. So there are five cyclic summands. The atlas''s groups of the cofibre of $\tau$ exclude $\mathbb{Z}/32$ as well. The odd part is Ravenel''s. **Weak points:** the argument is ours and unrefereed; the step from Lemma 5.65 to the detection of $x$ uses the indeterminacy of a bracket in the cofibre of $\tau$, handled by the atlas''s own computation.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+      - id: cofiber_of_tau
+        role: contributory
+    citations:
+      - ref: LinWangXu2024Dataset
+        locator: 'S0_AdamsE2_ss.csv, stems 93 and 94; cofseq_S0__C2__S0.csv, stem 93'
+        note: 'eight permanent classes that are not hit, nothing undetermined; multiplication by 2: 13 → 14 → 15; the classes of filtration 10, 13 and 13 have order 2'
+      - ref: BurklundIsaksenXu2024
+        locator: 'Proposition 3.29 and Remark 3.30 (arXiv v1, p. 20)'
+        note: 'the hidden 2-extension from h_0^4Δh_2^2h_6 (93,11) to P^2h_6d_0 (93,13)'
+      - ref: WangXu2017
+        locator: 'Corollary 1.10 and its proof (arXiv v4, pp. 3–4)'
+        note: 'θ_5 lies in the strictly defined bracket ⟨2, θ_4, θ_4, 2⟩'
+      - ref: IsaksenWangXu2023
+        locator: 'Proposition 7.16, Corollary 6.2, Lemmas 5.65 and 5.83 (v3)'
+        note: 'the shuffle, the bracket ⟨2, θ_4, 2⟩ = ηθ_4, the bracket in the cofibre of τ detected by h_0^3h_4^2h_6, θ_4θ_5 divisible by 2'
+      - ref: LinWangXu2024Machine
+        locator: '§§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)'
+        note: 'how the tables are read, and what a machine proof consists of'
+      - ref: Ravenel2003
+        locator: 'Table A3.4, stem 93; Table A3.5; Theorem 1.1.14 (p. 5)'
+        note: 'Z/9 at 3, α₁β₂ at 5, α₁β₁ at 7; nothing at p ≥ 11'
+    supersedes: classical_stable_pi_93_lwx
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-26'
+      note: 'The cited statements were read at the locators during the push for new stems of 2026-12-26 (Wang–Xu, Corollary 1.10, in the text layer of arXiv v4), the dataset by scripts. The value is the atlas’s own conclusion: two derivations by different readers with their own code, with no outside referee. The motivic groups are from the atlas’s table `motivic-c-large`, the groups of the cofibre of τ from the atlas’s program `algnov`'
+    lean:
+      status: none
+    added: '2026-12-26'
   - id: classical_stable_pi_93_lwx
     atlas: classical_stable
     title: 'The 93-stem (order known)'
@@ -28624,6 +28722,48 @@ entries:
     lean:
       status: none
     added: '2026-12-23'
+  - id: classical_stable_pi_109
+    atlas: classical_stable
+    title: 'The 109-stem'
+    source:
+      k: 109
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/3)^{3}'
+      plain: '(Z/2)^4 + Z/4 + (Z/3)^3'
+    statement: '$\pi^s_{109}\cong(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/3)^{3}$, of order $2^6\cdot3^3$. No text read here states this group: it is the atlas''s own conclusion, by an argument nobody outside has refereed. The 2-primary part is the atlas''s conclusion from the dataset of Lin, Wang and Xu (entry for the 2-primary stem). At the prime 3, in the Adams–Novikov spectral sequence: the $E_2$ term in stems 105 to 113 is the atlas''s table, checked against the independent data of Belmont and Wang. With the printed differentials $d_5(\beta_4)=\alpha_1\beta_1^2\beta_{3/3}$, $d_5(x_{57})=\beta_1^3\beta_2$, $d_5(x_{96})=\beta_1^2x_{75}$ and $d_9(\alpha_1\beta_4)=\beta_1^6$ and the permanent cycles of Belmont and Shimomura, $E_\infty$ has three classes, two in filtration 3 and one in filtration 7. There is no hidden extension: $\alpha_1$ times a 3-torsion element detected by $\beta_{9/9}+c\beta_7$, and an element built from the class $\alpha_1v_1v_2^7$ on the generalized Moore spectrum $S/(3,v_1^2)$ (Belmont–Shimomura, Lemma 5.6) have order 3 and independent images. So $(\mathbb{Z}/3)^3$. There is nothing at primes $p\ge5$. **Weak points:** the argument is ours and unrefereed; the three derivations made all use the same printed differentials at the prime 3.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+      - id: adams_novikov_spectral_sequence
+        role: primary
+    citations:
+      - ref: LinWangXu2024Dataset
+        locator: 'S0_AdamsE2_ss.csv, stems 108 to 110; cofseq_S0__C2__S0.csv, stem 109'
+        note: 'the 2-primary part, as in the entry for the 2-primary stem'
+      - ref: BelmontShimomura2022
+        locator: 'Table 1; Lemmas 3.4, 4.3 and 5.6; Theorem 5.1 and its proof (arXiv v2)'
+        note: 'the differentials d_5(β_4), d_5(x_57), d_9(α_1β_4) (Table 1, from Ravenel), d_5(x_96) (Lemma 3.4); β_{9/8} and the classes j_2(α_1v_1v_2^7) are permanent'
+      - ref: Ravenel2003
+        locator: 'Table A3.4, stems 105 to 111; Theorem 7.5.3'
+        note: 'the permanent cycles α_1, β_1, β_2, β_5 and x_106 = β_{9/9} + cβ_7, 3-torsion'
+      - ref: Ravenel2003
+        locator: 'Theorems 1.1.13 and 1.1.14 (p. 5)'
+        note: 'nothing at p ≥ 5 in this stem'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-26'
+      note: 'The cited statements were read at the locators during the push for new stems of 2026-12-26, the datasets by scripts. The value is the atlas’s own conclusion: derived three times by different readers, the $E_2$ facts at 3 on the atlas’s table `adams-novikov-3` and on Belmont–Wang’s data, with no outside referee'
+    lean:
+      status: none
+    added: '2026-12-26'
   - id: classical_stable_pi_109_two_primary_lwx
     atlas: classical_stable
     title: 'The 2-primary 109-stem'
@@ -28667,6 +28807,48 @@ entries:
     lean:
       status: none
     added: '2026-12-23'
+  - id: classical_stable_pi_110
+    atlas: classical_stable
+    title: 'The 110-stem'
+    source:
+      k: 110
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\mathbb{Z}/2)^{8}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}'
+      plain: '(Z/2)^8 + (Z/4)^2 + (Z/3)^2'
+    statement: '$\pi^s_{110}\cong(\mathbb{Z}/2)^{8}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}$, of order $2^{12}\cdot3^2$. No text read here states this group: it is the atlas''s own conclusion, by an argument nobody outside has refereed. The 2-primary part is the atlas''s conclusion from the dataset of Lin, Wang and Xu (entry for the 2-primary stem). At the prime 3, in the Adams–Novikov spectral sequence, with the same inputs as for stem 109: the classes of filtration 2 ($\beta_{9/8}$) and 6 ($\beta_1\beta_2\beta_5$) survive; the class of filtration 14 supports a $d_5$ and the one of filtration 22, $\beta_1^{11}$, is zero after $d_9(\alpha_1\beta_4)=\beta_1^6$. There is no extension: $\beta_{9/8}$ is the image of a permanent class on the Moore spectrum $S/3$ (Belmont–Shimomura, Lemma 4.3), so the element it detects is killed by 3, while an element of order 3 in $\mathbb{Z}/9$ would have filtration 6. So $(\mathbb{Z}/3)^2$. There is nothing at primes $p\ge5$. **Weak points:** the argument is ours and unrefereed; the derivations made all use the same printed differentials at the prime 3.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+      - id: adams_novikov_spectral_sequence
+        role: primary
+    citations:
+      - ref: LinWangXu2024Dataset
+        locator: 'S0_AdamsE2_ss.csv, stems 110 and 111; cofseq_S0__C2__S0.csv, stem 110'
+        note: 'the 2-primary part, as in the entry for the 2-primary stem'
+      - ref: BelmontShimomura2022
+        locator: 'Table 1; Lemmas 3.4 and 4.3; Theorem 5.1 (arXiv v2)'
+        note: 'the differentials d_5(β_4), d_5(x_57), d_9(α_1β_4), d_5(x_96); β_{9/8} = j_8(v_2^9) is the image of a permanent class on S/3'
+      - ref: Ravenel2003
+        locator: 'Table A3.4, stems 105 to 111; Theorems 1.1.13 and 1.1.14 (p. 5)'
+        note: 'the permanent cycles α_1, β_1, β_2, β_5; nothing at p ≥ 5'
+      - ref: BrunerRognes2021
+        locator: 'Proposition 11.83 and its proof (p. 499); Table 9.4, row n = 110 (p. 340)'
+        note: 'the step with tmf at the prime 2, as in the entry for the 2-primary stem'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-26'
+      note: 'The cited statements were read at the locators during the push for new stems of 2026-12-26, the datasets by scripts. The value is the atlas’s own conclusion: derived three times by different readers, the $E_2$ facts at 3 on the atlas’s table `adams-novikov-3` and on Belmont–Wang’s data, with no outside referee'
+    lean:
+      status: none
+    added: '2026-12-26'
   - id: classical_stable_pi_110_three_primary_beta_9_8
     atlas: classical_stable
     title: The 3-primary 110-stem is nonzero

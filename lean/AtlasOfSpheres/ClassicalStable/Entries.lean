@@ -517,4 +517,48 @@ theorem classical_stable_pi_109_two_primary_lwx :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_109_two_primary_lwx
 
+-- ATLAS-STUB-BEGIN: classical_stable_pi_109  sha256:0b78032daf44c450
+/-- Atlas `classical_stable_pi_109`: The 109-stem.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/4 + (Z/3)^3.
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_109/ -/
+theorem classical_stable_pi_109 :
+    Nonempty (StableStem 109 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × (ZMod 3 × ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_109
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_110  sha256:2cf8e55ebdde5ef8
+/-- Atlas `classical_stable_pi_110`: The 110-stem.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^8 + (Z/4)^2 + (Z/3)^2.
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_110/ -/
+theorem classical_stable_pi_110 :
+    Nonempty (StableStem 110 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_110
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_85  sha256:39e5326f73eea16d
+/-- Atlas `classical_stable_pi_85`: The 85-stem.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + (Z/4)^2 + (Z/3)^2.
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_85/ -/
+theorem classical_stable_pi_85 :
+    Nonempty (StableStem 85 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_85
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_93  sha256:66c6a07aa3f749e2
+/-- Atlas `classical_stable_pi_93`: The 93-stem.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/16 + (Z/2)^4 + Z/9 + Z/5 + Z/7.
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_93/ -/
+theorem classical_stable_pi_93 :
+    Nonempty (StableStem 93 ≃+ ZMod 16 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 9 × ZMod 5 × ZMod 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_93
+
 end AtlasOfSpheres.ClassicalStable

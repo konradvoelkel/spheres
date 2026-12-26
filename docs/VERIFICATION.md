@@ -5150,3 +5150,23 @@ Read in the text layer; journal versions were not compared. No source was found 
   from the connectivity of representation spheres. The degrees $0$ and $1$ in small weights, from the cells of $S^{i+b\sigma}$.
 - **Compared.** The exact sequence $\pi_{i+b}(G)\to\pi^{C_2}_{i+b\sigma}\to\pi^{C_2}_{i+(b-1)\sigma}\to\pi_{i+b-1}(G)$ in the 451 cells where all four groups are in the atlas: ranks and zeros are consistent. The first version of `c2su_stable_zero` had a wrong condition, and `c2exc_pi1` held in too
   many weights; both were found by reading the tables, before the commit.
+
+## Log, 2026-12-26 (Claude, the stems 85, 93, 109 and 110; the push for new stems, `research/stems-push.md`)
+
+Four new entries with `conclusion: atlas`: `classical_stable_pi_85`, `classical_stable_pi_93`, `classical_stable_pi_109`, `classical_stable_pi_110`. No source states these
+groups; each is the atlas's own argument, unrefereed, written up in `research/stems-push.md` §2 to §4. Konrad decided on 2026-12-26 that such results enter as
+"concluded here". The cited statements were read at their locators by the readers of the push (background workers of one session, each with its own scripts), and
+checked again by a second reader:
+
+- Isaksen–Wang–Xu (2001.04511v3): Table 1, rows 85 and 93; Table 9, row (85, 6, 44); Table 17; Lemma 5.26 with its proof and Remark 5.27 (the lemma labels its class
+  (85, 6, 45); the weight is 44, a misprint); Lemma 5.65; Lemma 5.83; Corollary 6.2; Proposition 7.16. Text layer, with the page images for the tables.
+- Burklund–Isaksen–Xu (2408.00987v1): Proposition 3.29 and Remark 3.30 (p. 20).
+- Wang–Xu (1601.02184v4): Corollary 1.10 and its proof (pp. 3–4): $\theta_5$ lies in the strictly defined bracket $\langle2,\theta_4,\theta_4,2\rangle$, by Moss's theorem.
+  Read on 2026-12-26 in the text layer of the arXiv version; the Annals version was not compared.
+- Belmont–Shimomura (2109.01059v2): Table 1, Lemmas 3.4, 4.3 and 5.6, Theorem 5.1 with its proof.
+- Lin–Wang–Xu, the dataset: read by scripts from the archive logged on 2026-12-15; on 2026-12-26 the full record was fetched from the Zenodo API (record 14875701, the
+  latest version of 14272279, checksums as given there); the files read before are byte-identical.
+- **Our own steps.** All four arguments (§2 to §4 of the note). The $E_2$ terms at 3 from the atlas's table `adams-novikov-3`, checked against Belmont–Wang's data. The
+  motivic groups from `motivic-c-large`, the groups of the cofibre of τ from `algnov`.
+- **Not entered:** stem 86. Its argument needs that the class $\Delta^2t\cdot\bar h_1$ at (86, 15) survives in the Adams spectral sequence of the Moore spectrum; the full
+  dataset leaves the differential $d_4$ on the generator at (87, 11) undetermined.

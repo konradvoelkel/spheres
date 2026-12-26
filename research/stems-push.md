@@ -1,7 +1,8 @@
 # A push for new stable stems (2026-12-26)
 
-**State:** done; nothing of it is in the atlas. Five whole groups are argued, each by our own unrefereed argument on printed sources,
-the tables of Lin–Wang–Xu (LWX) and Isaksen–Wang–Xu (IWX), and our own tables. Entering them waits for Konrad. The detailed reports,
+**State:** done. Five whole groups are argued, each by our own unrefereed argument on printed sources, the tables of Lin–Wang–Xu (LWX)
+and Isaksen–Wang–Xu (IWX), and our own tables. Konrad decided on 2026-12-26 that they enter as "concluded here"; 85, 93, 109 and 110 are
+in the atlas since then. 86 is not: the full LWX data leave its deciding differential open (§5). The detailed reports,
 code and runs are local (shared notes of the push, and `caches/stems-push/` on the larger disk), not in the repository.
 
 Konrad asked (2026-12-26) for ten routes worked in parallel, then five, then two, then one merge, with the goal of at least one stable
@@ -35,8 +36,8 @@ Also reduced to one question each (§6): 94, 98, 101, 104, 105, 108. A 3-primary
 - The other classes of filtration 10, 13, 13 have order 2 in LWX (rows iC = 2 of `cofseq_S0__C2__S0.csv`). $\mathbb{Z}/32$ is also excluded
   by our groups of $C\tau$ (`algnov`, to stem 100): $\pi_{93,48}(C\tau)/\tau=\mathbb{Z}/2\oplus\mathbb{Z}/16$.
 - Odd part: the atlas entry (Ravenel, citation checked).
-- **Residual:** that the $\theta_5$ of IWX Lemma 5.65 is the element of the bracket $\langle2,\theta_4,\theta_4,2\rangle$
-  (Burklund–Xu, arXiv 2302.11869, citing Wang–Xu 2017, Cor. 1.10; the latter is not on disk). Every element of that bracket has order 2,
+- **The θ₅ point** (closed 2026-12-26): Wang–Xu, arXiv 1601.02184v4, Cor. 1.10 (pp. 3–4): θ₅ lies in the strictly defined bracket
+  $\langle2,\theta_4,\theta_4,2\rangle$ (Moss's theorem on $\langle h_0,h_4^2,h_4^2,h_0\rangle=h_5^2$). Every element of that bracket has order 2,
   since $\pi_{62}$ at 2 is $(\mathbb{Z}/2)^4$ (LWX).
 
 ## 3. Stems 109 and 110
@@ -60,13 +61,23 @@ Also reduced to one question each (§6): 94, 98, 101, 104, 105, 108. A 3-primary
 - Consequence: IWX Table 23 at (85,5,44): $\nu\alpha$ is detected by $h_1x_{87,7}+\tau^2g_2^2$.
 - **Weak points:** the bracket of Lemma 5.26 is taken from print; the two analogous known cases (stems 66, 86) do not meet the hypothesis,
   so the mechanism has no positive blind test.
+- **Blind test (worker c3, 2026-12-26; ours, computed):** the mechanism stated as a rule with checkable hypotheses (a hidden value $c$ in $C\tau$
+  with $h_0c=\tau^ky$, $k\ge1$; the lift to $C2/\tau$; $\tau^{k-1}i(y)$ permanent and not hit in the motivic spectral sequence of $C2$; $\tau^ky\ne0$
+  in $E_\infty$). A complete search to stem 90 finds four places where it could fire: (66,8,35), (85,5,44), (86,12,47), (90,18,49). In 66 and 86
+  the condition on $C2$ fails (a $d_3$ derived from our $C2/\tau$ tables), in 90 the target is a boundary; so the rule is silent there, as the
+  known groups require. No case refutes it, but only 85 meets all hypotheses: there is still no positive test. Lemma 5.26 is used correctly.
+  IWX print the weight 45 also in Table 6 (p. 112).
 
 ## 5. Stem 86
 - One extension is open: $2\{h_1x_{85,6}\}$ (row `2,86,7,0,[NULL],9997` of the LWX cofibre-sequence file).
 - LWX's machine row (86,14)[1] (a hidden $i$-extension of jump 1 into $C2$) closes it, which gives the first group of IWX Table 1.
   The only killers of the class in $C2$ that this needs to survive: $d_4$ on the lift of $g\,x_{66,7}$ at (87,11), and $d_{10}$ on
   $h_4h_6v_4$ at (87,5). LWX's $C2$ table chooses $d_4=0$; $d_4\ne0$ would give $(\mathbb{Z}/2)^2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^2$.
-  LWX's `C2_AdamsE2_ss.csv` (Zenodo 14272279, not on disk) would settle it.
+  **Update 2026-12-26, with the full LWX data:** `C2_AdamsE2_ss.csv` does not settle it. The generator at (87,11)[0] (the lift of $g\,x_{66,7}$)
+  has level 9996 with target `[NULL]` (survives to $E_4$, fate undetermined), and the proof table has for it only rows with $r=2,3$; the class
+  (86,15)[0] has level 9000, which does not exclude being hit by an undetermined source (as for the targets of $d_5(D_{11})$ in stem 109).
+  $h_4h_6\cdot v_4$ at (87,5) has level 9000, so the $d_{10}$ question is closed. Whether the row (86,14)[1] presupposes the survival is open;
+  a worker of the computation round (c1) examines it. Stem 86 stays out of the atlas until then.
 - **How to read the cofibre-sequence file** (calibrated on stems 0, 1, 3, 7): rows iC = 0: level $r$ small means $x=2y$ with filtration
   jump $r$; level $10000-r$ means $i(x)\ne0$ in $C2$ with jump $r$. Rows iC = 2: small level means $2x=0$; level $10000-r$ means $2x\ne0$
   with jump $r$; `[NULL]` means the target is undetermined. **A row of jump 0 for iC = 0 only states the algebraic image** and does not
@@ -83,6 +94,12 @@ Also reduced to one question each (§6): 94, 98, 101, 104, 105, 108. A 3-primary
 | 105 | $2^5$ or $2^6$ | $d_{12}(C_1)=g^2Mg$? |
 | 108 | $2^3$ or $2^4$ | $d_4(h_0x_{108,6})=h_0^2\Delta h_6g$? (= motivic $d_3(x_{108,7})=\tau h_1g_2H_1$) |
 
+**Stem 94 (worker c5, 2026-12-26; ours, unrefereed, not yet checked by a second reader):** $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$ at 2, without
+deciding $y_{94,10}$ (the reduction above is sufficient, not necessary). The element $D$ on $\Delta^3h_2c_1$ maps to 0 in $C\eta$ (LWX's $d_3$
+there, proof rows 1252527–1252531), so $D=\eta z$; the $\eta$-rows force $D=\eta^2u$ with $u$ on $x_{92,12}$ and $2u=0$; then
+$\eta^2u=\langle2,\eta,2\rangle u=2\langle\eta,2,u\rangle$. Blind test: ten cases to stem 96, no contradiction. The weakest point is $D\ne0$ (the order
+$2^7$, below). The row `0,94,16,0,0,10000` of the cofibre file states only an algebraic image (§5).
+
 The order $2^7$ in 94 rests on $d_2(95.10.2)=\tau\cdot94.12.1$ over $\mathbb{C}$ (LWX, our `cmot` and `algnov` tables), with a second
 derivation by a hidden τ-extension. Long differentials into the image of J in 104, 105, 108 are excluded via Bruner–Rognes
 (arXiv 2105.02601v3, Remarks 1.3, 1.4, quoting Davis–Mahowald; not read).
@@ -95,6 +112,14 @@ derivation by a hidden τ-extension. Long differentials into the image of J in 1
   $\beta_{\ldots,i+2}=3\beta_{\ldots,i+1}$, where $3\beta_{\ldots,i+2}=\beta_{\ldots,i+1}$ holds; at stem 130 $\beta_1\beta_{9/3,2}=-\beta_4\beta_{6/3}$
   and his own detections give an image $\pm\beta\Delta^5\ne0$ in TMF/τ, so Cor. 4.4 fails there. One step of ours (the death of (129,11)) is
   not yet rechecked. Ours, unrefereed; it concerns a published paper, so it needs care before anyone says it.
+- **Rechecked (worker c4, 2026-12-26; ours, computed with its own readers on `oddnov` and on Belmont–Wang's data, 536 products agree):**
+  the 3-primary part of $\pi_{129}$ is $\mathbb{Z}/3$, generated by $\alpha_1\beta_{9/4}$; $E_\infty(129,s)=0$ for $s\ge4$. Chain 2 holds
+  ($E_2(129,11)$ has rank 2; it needs only $d_5(x_{96})$ from Belmont–Shimomura Lemma 3.4, p. 8). For chain 1 the product
+  $\beta_1\beta_{9/3,2}=-\beta_4\beta_{6/3}$ had to be computed: $E_2(140,4)$ has rank 2 (noted by the mother session), and the argument by
+  filtration alone does not show the product is nonzero. So Davies' Theorem C (1.3) at $t=s=w=0$ is **false**, not only unproved; the
+  same reversed sentence stands in Carrick–Davies 2410.02564v3, Prop. 3.34 (p. 29), whose statement is unaffected. Only stems
+  $\equiv130\pmod{144}$ can be affected; stem 273 is open (it needs an `oddnov` run to about $t\le80$). The weakest input is $\pi_{96}=0$ at 3
+  (Ravenel, Table A3.4, read in a transcription).
 - The atlas's table `adams-novikov-3.json` has bounds from a run with products by $\beta_2,\beta_5,\beta_{6/3}$, which the file does not describe.
 
 ## 8. What failed
@@ -102,6 +127,7 @@ Toda brackets by search (0 of 7 known cases found); a new complex for one class 
 differential (it excludes 17 targets); the assume-and-refute layer on the engine (works, blind test clean; settles a few motivic classes
 below 90, nothing in 91 to 96); the cofibre of σ (§12 of `several-spectra-plan.md`).
 
-## 9. To fetch (Konrad decides)
-LWX's full Zenodo record 14272279 (above all `C2_AdamsE2_ss.csv`, the η- and ν-products and the proof rows); Wang–Xu 2017 (Annals, the
-61-stem); Davis–Mahowald on the image of J; Carrick–Davies (Hurewicz image of $j_2$).
+## 9. Fetched (2026-12-26)
+LWX's full record (Zenodo API, record 14875701 = latest version of 14272279; `kervaire_csv.rar`, `proofs_csv.rar`, `instructions.pdf`, md5
+as listed) and the papers Wang–Xu 1601.02184, Carrick–Davies 2410.02564 and 2506.20507, Davis–Mahowald 1989, on the larger disk under
+`caches/stems-push/` (not in the repository). A computation round of five workers (c1 to c5: §5, §6, §4, §7 and stem 94) runs on them.

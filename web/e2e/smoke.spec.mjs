@@ -631,7 +631,8 @@ test(
     // 167 → 168: the 91-stem has an entry, and its Lean page's title names the stem and the atlas like the others
     // 168 → 170: the 92-stem (71 characters, group and all) and the 2-primary part of the 110-stem
     // 170 → 171: the 2-primary part of the 109-stem
-    expect(titles.filter((t) => t.length > 70).length, "titles over 70 characters").toBeLessThan(171);
+    // 171 → 174: with the four whole stems concluded here on 2026-12-26 (85, 93, 109, 110)
+    expect(titles.filter((t) => t.length > 70).length, "titles over 70 characters").toBeLessThan(174);
     expect(Math.max(...titles.map((t) => t.length))).toBeLessThanOrEqual(135);
     expect(new Set(titles).size).toBe(titles.length);
     // the heading of an item page keeps the whole title, never cut
