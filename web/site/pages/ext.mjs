@@ -440,7 +440,7 @@ page(EXT.motivic.path, {
       `Where both ends agree the order is known; <a href="${itemUrl("classical_stable_pi_91_lwx")}">stem 91</a>, <a href="${itemUrl("classical_stable_pi_92_lwx")}">stem 92</a>, ` +
       `<a href="${itemUrl("classical_stable_pi_93_lwx")}">stem 93</a>, <a href="${itemUrl("classical_stable_pi_97_lwx")}">stem 97</a>, ` +
       `<a href="${itemUrl("classical_stable_pi_109_two_primary_lwx")}">stem 109</a> and ` +
-      `<a href="${itemUrl("classical_stable_pi_110_two_primary_lwx")}">stem 110</a> have entries of their own. For stems 91 and 92 a lemma of Isaksen, Wang and Xu is used too, for 108 and 109 one differential of their table for the cofibre of τ. The order in stem 94, and a factor 2 or 4 at the ends for 95, 102 and 103, rest on an argument of ours that nobody has refereed.</p>` +
+      `<a href="${itemUrl("classical_stable_pi_110_two_primary_lwx")}">stem 110</a> have entries of their own. For stems 91 and 92 a lemma of Isaksen, Wang and Xu is used too, for 108 and 109 one differential of their table for the cofibre of τ. The orders in stems 94 and 105, and a factor of 2 to 8 at the ends for 95, 96, 102, 103 and 106, rest on arguments of ours that nobody has refereed.</p>` +
       '<div class="tablewrap"><table><thead><tr><th scope="col">Stem</th><th scope="col">Order of the 2-primary part</th>' +
       '<th scope="col">Bound of the program above</th></tr></thead><tbody>' +
       [...RANGES.keys()]
