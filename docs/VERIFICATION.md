@@ -703,3 +703,8 @@ Each argument of our own named here was read by a second instance of Claude with
 - Adams $d_2$ against Zenodo 8021736, stems 1 to 112 (`scripts/tables/ext_d2_compare.py`): 898 bidegrees equal, 0 different, 154 compatible in part, 186 not decided by us.
 - OEIS A048648, revision 48 with its b-file (`tests/test_stem_orders_oeis.py`): 81 of 83 orders agree; 70 and 71 are twice ours. The b-file is partly made from the same sources, so this is not an independent check.
 - Efforts: the nine partly unconfirmed records read again, eight settled; open pull requests and roadmap files as of that day.
+
+## Log, 2026-12-26 (Claude: unstable groups over C₂, and two papers)
+
+- `c2_unstable_split_groups`, `c2_unstable_projective_groups`, two rules and one family. Read as rendered: Bredon 1968, pp. 286–289 (p. 291 as text); Toda 1962, pp. 31, 39–50 (Propositions 5.1 to 5.15). **The splittings are our own argument**, unrefereed (`research/c2-unstable-splitting.md`). A second instance of Claude derived them again and recomputed all 284 cells with a program of its own.
+- Guillou–Hill–Isaksen–Ravenel, arXiv 1708.09568v2, pp. 33–38, as rendered: `beyond_ko_c2_homotopy_ring`, `ghir_2020_remark_11_27_order`. Belmont–Isaksen–Kong, arXiv 2204.05937v1, pp. 4–5, as rendered: `c2_v1_periodic_stems`. Balderrama, arXiv 2103.13895v3, Table 1 (p. 22), as rendered. The published versions were not compared.

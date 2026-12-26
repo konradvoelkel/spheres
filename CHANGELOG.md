@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Unstable $C_2$-equivariant groups**: 284 new cells $\pi^{C_2}_{a,b}(S^{p,q})$, for few sign coordinates in the source ($b\leq q$) or a target with trivial action ($b=3,4$). They split into classical homotopy groups and maps out of suspended projective planes. The argument is ours, not refereed (`research/c2-unstable-splitting.md`); it agrees with the 113 cells known before.
 - **The groups of $\operatorname{Sp}(2)$ and $\operatorname{SU}(4)$ in degrees 30 to 36 are known integrally** ([`/sp/`](https://spheres.konradvoelkel.com/sp/), [`/su/`](https://spheres.konradvoelkel.com/su/)): the odd parts are added to Oda's 2-primary ones. With them come the odd parts of $\pi_i(\operatorname{Sp}(3))$ for $i=30,31,32,35$. The argument at 3 is ours, not refereed.
 - **At the prime 3, the last nine open groups of the stems up to 79**, with generators: $\pi_{81}(S^5)$ is $\mathbb{Z}/9\oplus\mathbb{Z}/3$, $\pi_{82}(S^5)$ is $\mathbb{Z}/3$, $\pi_{83}(S^7)$ is $(\mathbb{Z}/3)^3$, $\pi_{84}(S^5)$ is $(\mathbb{Z}/3)^2$, and five even spheres follow. Toda's report of 2003 leaves two cases open, and in one place its table and its theorem differ.
   Our own arguments, not refereed, decide for his table, and a correction says so.
