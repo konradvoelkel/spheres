@@ -8,6 +8,7 @@ import {
   bases,
   cellId,
   entries,
+  ERRATA_BY_ID,
   families,
   LEAN_PAGE,
   mapRules,
@@ -126,6 +127,18 @@ export const SOLVED_PATH = "/open/solved/";
 export const GROUPS_PATH = "/open/groups/";
 export const isSettled = (p) => p.status === "proved" || p.status === "refuted";
 export const problemUrl = (id) => `${isSettled(PROBLEMS_BY_ID[id]) ? SOLVED_PATH : "/open/"}#problem-${id}`;
+
+/** Where an id written in a text leads: an item, a note, a problem or a correction; null for any other word. */
+export const idUrl = (id) =>
+  kindOf(id)[0]
+    ? itemUrl(id)
+    : NOTES_BY_ID[id]
+      ? noteUrl(id)
+      : PROBLEMS_BY_ID[id]
+        ? problemUrl(id)
+        : ERRATA_BY_ID[id]
+          ? `/corrections/${id}/`
+          : null;
 
 /** A breadcrumb trail from its parts (HTML, the last one the page itself): a list in a labelled nav, the separators drawn by
  *  the stylesheet (Modern Web Guidance, breadcrumbs §1; they were a paragraph with "›" read aloud). */

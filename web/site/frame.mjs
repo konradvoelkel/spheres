@@ -3,9 +3,11 @@ import { join } from "node:path";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { esc } from "../lib/md.mjs";
 import { familyOf, sign, sprite } from "../lib/signs.mjs";
+import { linkIds } from "../lib/item-ids.mjs";
 import { fitTables, nameTables } from "../lib/tables.mjs";
 import { BING, DATA_DIR, ORIGIN, REPO, ROOT, SITE, STAGING, WRITE } from "./config.mjs";
 import { ATLAS_ORDER, atlases, B, RELEASE, VDATE, VERSION } from "./bundle.mjs";
+import { idUrl } from "./links.mjs";
 import { descText, markScripts, plainLabel, untilStable } from "./text.mjs";
 import { pageMeta, pages } from "./output.mjs";
 import { ATLAS_BUTTON } from "./console.mjs";
@@ -223,7 +225,7 @@ export function page(
   const side = sided ? sub.replace('class="lcars subnav"', 'class="lcars subnav side"') : "";
   const nav = markScripts((group ? groupNav(path, group, row) : row) + side);
   // style.css: main is 72rem wide, main.narrow 48rem, each with 1rem on both sides
-  const content = nameTables(fitTables(markScripts(body), narrow ? 45 : 69));
+  const content = nameTables(fitTables(markScripts(linkIds(body, idUrl, path)), narrow ? 45 : 69));
   const main = nav + content + sprite(nav + content);
   // a page below a member of a group (/techniques/<id>/) marks the group's entry too
   const head0 = (group ?? groupOf(`/${top}/`))?.[1][0][0];
