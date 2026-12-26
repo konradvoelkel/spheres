@@ -95,12 +95,15 @@ function notesJump(notes) {
 }
 
 /** What another base says of the order of the torsion (c.od), on the default base, unless the whole group is shown there:
- *  the 2-primary orders after Baer stand on the 2-primary base (SPEC §2.3.2). With its source, as HTML. */
+ *  the 2-primary orders after Baer stand on the 2-primary base (SPEC §2.3.2). With its sources, as HTML. */
 function orderElsewhere({ D, st }, c, v) {
-  const [text, by, own] = c.od?.[st.level] || [];
-  if (!text || st.base !== parseState("", D).base || (v && !v.lz && v.st !== "open_unknown")) return null;
-  const it = D.items[by];
-  return `${text} (${it?.url ? `<a href="${esc(it.url)}">${esc(it.title)}</a>` : esc(titleOf(D, by))}${own ? "; concluded here" : ""})`;
+  const orders = c.od?.[st.level] || [];
+  if (!orders.length || st.base !== parseState("", D).base || (v && !v.lz && v.st !== "open_unknown")) return null;
+  const link = (by) => {
+    const it = D.items[by];
+    return it?.url ? `<a href="${esc(it.url)}">${esc(it.title)}</a>` : esc(titleOf(D, by));
+  };
+  return orders.map(([text, by, own]) => `${text} (${link(by)}${own ? "; concluded here" : ""})`).join("; ");
 }
 
 function valueRows(view, facts, v, notesJump, order) {

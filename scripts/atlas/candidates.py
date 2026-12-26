@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
 from typing import Any
@@ -151,6 +152,12 @@ class Candidate:
 def valueless(c: Candidate) -> bool:
     """An open item that gives no value, only "?" (perhaps with bounds)."""
     return c.plain.strip() == "?"
+
+
+def order_width(c: Candidate) -> float:
+    """How wide a range an open value gives for the order (SPEC §2.3.2): 0 where the order is known, infinite without one."""
+    order = (c.bounds or {}).get("order") or {}
+    return float(order.get("log_max", math.inf) - order.get("log_min", 0))
 
 
 def incomplete(c: Candidate) -> bool:

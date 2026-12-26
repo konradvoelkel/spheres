@@ -310,6 +310,9 @@ $\pi_{n+s}(S^n)$, $s\leq50$). An open value may say so in `value.bounds.order`:
 - **Shown** in "Known": "2-primary torsion of order $2^8$", "of order between $2^6$ and $2^8$", in the drawer and on the pages of the cell, the item and the
   table. The cell stays open and shows "?". The cells file carries it as `bounds.order`. An order stated on the $p$-primary base stands in the drawer on
   the default base too, with its source, unless the whole group is shown there.
+- **Two orders on one cell.** An order that the atlas concludes may stand beside the range of a source that it narrows (no E060). The cell shows
+  the narrower range; the wider one stays under "All values here" and in "Known" on the default base. A range that we narrow by an argument of
+  our own is an item of its own with `conclusion: atlas`, and the source's table keeps the source's range (`tests/test_baer_counting.py`).
 - **Transport** along an isomorphism keeps it, like the other bounds. **Wild guesses** keep to it (§6.3).
 - **Lean.** No statement: an item that says only an order is open there, like one with only a note.
 
@@ -361,7 +364,7 @@ The first is shown, the others stay listed in the drawer ("All values here"). A 
 not hide a group derived elsewhere, and stays shown beside the value (Konrad, 2026-12-06).
 
 **Contradictions.** Two explicit values on one cell, level, base and localization are an error unless one `supersedes` the other or
-exactly one is announced (E060). Errors too: an explicit value or a family against a vanishing rule (E061) or against a family on whether
+exactly one is announced (E060), or one is an order we conclude that narrows the range of the other (§2.3.2). Errors too: an explicit value or a family against a vanishing rule (E061) or against a family on whether
 the group is zero (E062). An explicit value that differs from a family's is W063, cells joined by a proved isomorphism that differ are W065,
 values that cannot be compared W066. A bound stays beside a value and contradicts it only where a check says so (E094, E104).
 
