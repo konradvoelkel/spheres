@@ -88,6 +88,7 @@ REQUIRE = {
     "cd_le_2": "(hcd2 : IsLowDimensional k)",
     "char_pos": "(hcharp : ringChar k ≠ 0)",
     "contains_quad_closed": "(hqc : ContainsQuadClosedSubfield k)",
+    "contains_alg_closed": "(hac : ContainsAlgClosedSubfield k)",
     # the residue characteristic of a finite extension of ℚ_p is p
     "residue_char_odd": "(hp2 : p ≠ 2)",
     # q, the size of the residue field (of F_q, or of a p-adic field with p odd), is 1 or 3 mod 4 exactly when −1 is
