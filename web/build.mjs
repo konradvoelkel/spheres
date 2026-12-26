@@ -27,6 +27,7 @@ import "./site/pages/mod-tau.mjs";
 import "./site/pages/odd.mjs";
 import "./site/pages/real.mjs";
 import "./site/pages/real-ext.mjs";
+import "./site/pages/c2-ext.mjs";
 import "./site/pages/explainer.mjs";
 import "./site/pages/first-unknown.mjs";
 import "./site/pages/open.mjs";

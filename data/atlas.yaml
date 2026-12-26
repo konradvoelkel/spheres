@@ -51980,6 +51980,30 @@ errata:
       The table on [Over ℝ](/ext/motivic-r/) shows the rows as printed; the missing one is named here.
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image of arXiv 2001.03606v1 (Table 8) and in its text layer (Lemma 8.11); the journal version not seen'}
     added: '2026-12-26'
+  - id: guillou_isaksen_table_11_3_p_h1
+    kind: misprint
+    title: 'Guillou–Isaksen, Table 11.3: the target of $d_2$ in $(30,15,8)$'
+    statement: >-
+      Table 11.3 lists Adams $d_2$ differentials on the part of the negative cone in $\mathrm{Ext}_{C_2}$. The row $(30,15,8)$ prints the target of $\frac{Q}{\rho^5}P^2h_1^8$ as $\rho h_1^3e_0+\frac{Q}{\rho}h_1^{11}c_0$. The target must lie in stem $29$, filtration $17$ and coweight $7$. But $\rho h_1^3e_0$ lies in stem $19$, filtration $7$, and $\frac{Q}{\rho}h_1^{11}c_0$ in stem $21$, filtration $13$.
+    correction:
+      ref: GuillouIsaksen2024
+      place: 'Table 11.3, row $(30,15,8)$ (arXiv v1, p. 48)'
+      printed: '$\rho h_1^3e_0+\frac{Q}{\rho}h_1^{11}c_0$'
+      correct: '$\rho h_1^{13}e_0+\frac{Q}{\rho}Ph_1^{11}c_0$'
+    sources:
+      - {ref: GuillouIsaksen2024, locator: 'Table 11.3 (v1, p. 48)', says: '$(30,15,8)$: source $\frac{Q}{\rho^5}P^2h_1^8$, target $\rho h_1^3e_0+\frac{Q}{\rho}h_1^{11}c_0$'}
+      - {ref: GuillouIsaksen2024, locator: 'Table 8.3 (v1, p. 30)', says: 'after $h_1$ is inverted, $d_2(\frac{Q}{\rho^6}v_1^8)=v_3+\frac{Q}{\rho^2}v_1^4v_2$'}
+    resolution:
+      state: resolved
+      text: >-
+        The degrees ask for $h_1^{13}e_0$ and for a factor $P$, which has stem $8$ and filtration $4$. Table 8.3 of the same paper has this factor too, as $v_1^4$, in the $h_1$-periodic form of the same differential.
+      by:
+        - {ref: GuillouIsaksen2024, locator: 'Table 8.3 (v1, p. 30)'}
+      basis: source
+    atlas_choice: >-
+      The table on [Over C₂](/ext/c2/) shows the row as printed, with the corrected target beside it.
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the pages of arXiv 2404.14627v1; a journal version not seen'}
+    added: '2026-12-26'
   - id: mimura_1965_misprints
     kind: misprint
     title: 'Mimura 1965, §§7 and 8: six misprinted formulas'

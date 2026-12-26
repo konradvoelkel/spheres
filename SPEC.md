@@ -1709,13 +1709,13 @@ The stable groups (the unions over $n$) are a row of the atlases of §13.34, not
   `research/ext-and-spectra-plan.md`; how each table was made: `data/ext/README.md`.
 - **Ext table.** One item per table: base, prime, range, program, sources, verification. Its classes are in a generated file in `data/ext/`, each with degree $(s,f,w)$, the power of τ that kills it, name and products. Outside the range nothing is claimed.
   Ext over the sub-Hopf algebras $A(1)$ and $A(2)$, classical and over ℂ, are tables of the same kind: the $E_2$ pages of ko, tmf and their motivic forms (§13.40).
-- **Bases.** Classical, ℂ, the cofibre of τ, ℝ (§13.58) and the odd primes (§13.47). ℝ comes before $BP_*BP$ (Konrad, 2026-12-21).
+- **Bases.** Classical, ℂ, the cofibre of τ, ℝ and $C_2$ (§13.58) and the odd primes (§13.47). ℝ comes before $BP_*BP$ (Konrad, 2026-12-21).
 - **Maps.** τ = 1 from ℂ to classical; the copy of the classical table in $s+f=2w$; the restriction from $A$ to $A(1)$ and $A(2)$. The build checks each on the whole common range.
 - **Bound.** At the prime 2 the order of a stem is at most 2 to the number of its classes, where the spectral sequence converges (cited). A value that is larger is an error (**E103**). The bound is shown on cells without a value and used only in the stems
   a table has completely (`complete_to_stem` in the file). E103 takes its numbers from the large table: classically the classes left after d₂, from stem 91 on the bounds below; over ℂ all classes in the weight.
 - **The tables**, how they are made, what they hold and how they are checked: `data/ext/README.md`, "What the tables hold".
 - **Programs.** `/tools/#our-program` (`cmot`) and `/tools/#algebraic-novikov` (`algnov`), with the measured cost from `data/ext/cmot-timing.json` and `algnov-timing.json`; the general method is at `/ext/#method`.
-- **Pages.** `/ext/`, `/ext/classical/`, `/ext/motivic-c/`, `/ext/mod-tau/`, `/ext/large/`, `/ext/motivic-r/`, `/ext/odd/`, and a section on the page of every stem that has a bound. The two charts are drawn from the large table up to stem 95, in three
+- **Pages.** `/ext/`, `/ext/classical/`, `/ext/motivic-c/`, `/ext/mod-tau/`, `/ext/large/`, `/ext/motivic-r/`, `/ext/c2/`, `/ext/odd/`, and a section on the page of every stem that has a bound. The two charts are drawn from the large table up to stem 95, in three
   parts, and link each class to its line below; the text says everything the chart shows. Over ℂ an $h_1$-tower of classes killed by τ is an arrow at its first class. The tables to $t\le60$ of `scripts/tables/ext_motivic.py` are an independent check, for E103 and as downloads.
 - **What follows from the cofibre of τ.** The rules and their proofs, ours and unrefereed: `research/tau-multiples.md` (differentials on τ-multiples), `research/hidden-extensions.md`, `research/stems-procedure.md`, `research/tau-extensions.md`.
 - **Over ℂ to stem 22** `/ext/motivic-c/` has the whole Adams spectral sequence: the differentials and hidden extensions of two published tables, the fate of every class, and the groups. The page says what is printed and what follows by our computation. The build fails if a
@@ -1946,11 +1946,13 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 - **Maps.** `c2_betti` from the split groups, `underlying` to the compact ones, `fixed_points`, `evaluation` to `c2_unstable`, `stabilization`, and `inclusion` for the exceptional isomorphisms.
 - **Lean**: `lean/README.md`, "The groups in Lean".
 
-### 13.58 Ext over ℝ
+### 13.58 Ext over ℝ and over $C_2$
 
 - **The tables**, how they are made, what they hold and how they are checked: `data/ext/README.md`, "What the tables hold".
 - **`/ext/motivic-r/`** has the printed tables, the differentials $d_2$ and $d_3$ on all generators in stems 0 to 30, the last page, and the groups it leaves possible. It says that the step from the last page to the groups is our own argument, which nobody has refereed.
 - **Stable groups over ℝ**: `r_stems_by_realization` and `r_stems_12_13_by_realization`, the 2-completed $C_2$-equivariant groups carried over by `bgi_iso`; `conclusion: atlas`. A test compares their orders with Ext: equal in coweights 4, 5 and 8 to 12, at most that in 6 and 7, where Adams differentials are known.
+- **`/ext/c2/`** has Ext over the $C_2$-equivariant Steenrod algebra as the direct sum of Ext over ℝ and the part of the negative cone, a sum of modules over Ext over ℝ without a connecting map (Guillou–Hill–Isaksen–Ravenel, arXiv 1708.09568v2, Prop. 2.2). The part of the negative cone is our computation; the printed
+  tables of Guillou–Isaksen stand beside it, marked as theirs. No chart is read off, and Adams differentials appear only as printed. The build counts the classes of both parts in each stem and coweight and fails if a finite 2-completed or integral group of `c2_stable` is larger than they allow.
 
 ### 13.59 The real forms of the groups
 

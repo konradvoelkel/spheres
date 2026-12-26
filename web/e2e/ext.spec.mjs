@@ -168,6 +168,25 @@ test("Ext over ℝ: a chart for each coweight, and every circle leads to its cla
   expect(w.errors).toEqual([]);
 });
 
+test("Ext over C₂: charts and lists of the negative cone, the counts link the groups, the printed tables", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/ext/c2/");
+  await expect(page.locator("main svg.ext-chart[viewBox]")).toHaveCount(22);
+  const hrefs = await page.locator(".ext-chart a").evaluateAll((as) => as.map((a) => a.getAttribute("href").slice(1)));
+  const ids = new Set(await page.locator("main [id]").evaluateAll((es) => es.map((e) => e.id)));
+  expect(hrefs.length).toBeGreaterThan(700);
+  expect(hrefs.filter((x) => !ids.has(x))).toEqual([]);
+  await expect(page.locator('main nav.subnav [aria-current="page"]')).toHaveText("Over C₂");
+  await expect(page.locator('[id="table-9.1"] ~ .tablewrap').first().locator("tbody tr")).toHaveCount(28);
+  // stem 15 in coweight 1: twelve classes of the negative cone, none over ℝ, and a link to the cell of the atlas
+  const cell = page.locator("#counts-negative + .tablewrap tbody tr").nth(15).locator("td").last();
+  await expect(cell).toHaveText("0 + 12");
+  await expect(cell.locator("a")).toHaveAttribute("href", /#cell=/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  expect(w.errors).toEqual([]);
+});
+
 test("the explainer: its numbers are the large table's, and the pages it serves link it", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/ext/explainer/");

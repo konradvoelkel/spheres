@@ -69,7 +69,7 @@ Konrad, 2026-12-21, all as proposed:
 - **P7, over ℝ.** Ext, the printed tables of differentials and hidden extensions, and the groups they give in part are in (SPEC §13.58). Open: whether Tables 5, 7 and 8 of Belmont–Isaksen are complete, and the
   groups in coweights 9 and 11 where two stay possible.
 - **P8, over $BP_*BP$ at 2.** The Adams spectral sequence of the cofibre of τ is on `/ext/mod-tau/`. Not built: the exact sequence of §2 as a check of the atlas's stems over ℂ (SPEC §13.33).
-- **P9, over $C_2$.** The negative cone after Guillou–Isaksen, with the splitting of §2 as a rule.
+- **P9, over $C_2$.** Ext with the negative cone is on `/ext/c2/` (SPEC §13.58). Open: the Adams differentials on all classes by the Leibniz rule, as over ℝ, and from them the last page and the groups.
 - **Restriction** from $A$ to $A(1)$ and $A(2)$ as a check on the names on both sides. The tables of both are there.
 - **Unstable, later.** The Λ-algebra gives an unstable $E_2$ page for each $S^n$, with an algebraic EHP sequence and the classical page as the limit (from memory). It would fit the sequences of SPEC §13.33.
 
