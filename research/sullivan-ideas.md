@@ -1,6 +1,6 @@
 # Ideas for the atlas from the works of Dennis Sullivan
 
-> 2026-12-26. The fourth of the ten mathematicians Konrad asked for, after [`snaith-ideas.md`](snaith-ideas.md), [`mahowald-ideas.md`](mahowald-ideas.md) and [`adams-ideas.md`](adams-ideas.md). Nothing here is built yet. The list of works, with what was obtained and read, is
+> 2026-12-26. The fourth of the ten mathematicians Konrad asked for, after [`snaith-ideas.md`](snaith-ideas.md), [`mahowald-ideas.md`](mahowald-ideas.md) and [`adams-ideas.md`](adams-ideas.md). **Built on 2026-12-26 (Konrad): 1 to 5; 6 to 8 are undecided.** The list of works, with what was obtained and read, is
 > [`sullivan-bibliography.md`](sullivan-bibliography.md).
 
 The atlas names Sullivan once, for a proof of the Adams conjecture. The works that matter here are those on topology, mostly from 1965 to 1977; the later ones on dynamics, hyperbolic geometry and fluids were not fetched.
@@ -48,7 +48,7 @@ Both descriptions were computed and agree for all even $n\leq20$. The number $a_
 
 Finitely many $k$ give the bound $a_n$. The same few lines prove the theorem. A check: $H^2(\operatorname{SL}_2(\mathbb{Z});\mathbb{Z})=\mathbb{Z}/12$, and 12 divides 24.
 
-**Why it fits.** `why-24` explains 24 as the largest $m$ for which all units square to 1. This is a place where a reader can watch the same number at work on lattices, by multiplication by $k$ on a torus. **Open for us:** the exact order of $e_n$; not looked up.
+**Why it fits.** `why-24` explains 24 as the largest $m$ for which all units square to 1. This is a place where a reader can watch the same number at work on lattices, by multiplication by $k$ on a torus. For $n=2$ the order is 12, not 24. **Open for us:** the exact order for larger $n$; one quick search found nothing.
 
 ### 2.2 The homotopy groups of G/O, G/PL and PL/O (theorem)
 

@@ -12,6 +12,28 @@ $p$-torsion of $S^3$ is a $\mathbb{Z}/p$ in $\pi_{2p}(S^3)$ [@Ravenel2003, Corol
 Serre proved that the stem is the same on every sphere from $S^3$ on: for $n\ge3$ the $p$-primary torsion of $\pi_{n+k}(S^n)$ is zero for $0<k<2p-3$ and cyclic, not zero, for $k=2p-3$ [@Serre1951, Ch. V, Proposition 5]. [A note](/notes/serre_odd_primes_even_and_odd_spheres/)
 compares the odd torsion of other spheres with that of $S^3$. From here on all stems are stable.
 
+## Odd spheres that are loop spaces
+
+At the prime 2 only $S^1$, $S^3$ and $S^7$ have a multiplication, and of these only $S^1$ and $S^3$ are loop spaces. This is where [Hopf invariant one](/notes/hopf-fibrations/) stops. At an odd prime the list never ends. Complete the spheres at $p$; then [@Sullivan2005Geometric, p. 103]
+
+$$
+S^{2n-1}\text{ is a loop space}\iff n\text{ divides }p-1 .
+$$
+
+| Sphere | is a loop space at the odd primes | the first ones |
+|---|---|---|
+| $S^3$ | all | 3, 5, 7, 11 |
+| $S^5$ | $p\equiv1$ modulo 3 | 7, 13, 19, 31 |
+| $S^7$ | $p\equiv1$ modulo 4 | 5, 13, 17, 29 |
+| $S^9$ | $p\equiv1$ modulo 5 | 11, 31, 41, 61 |
+| $S^{11}$ | $p\equiv1$ modulo 6 | 7, 13, 19, 31 |
+| $S^{13}$ | $p\equiv1$ modulo 7 | 29, 43, 71, 113 |
+
+The construction is short [@Sullivan2005Geometric, pp. 104–105]. If $n$ divides $p-1$, the $p$-adic integers contain the $n$-th roots of unity. These act on the space $K(\mathbb{Z}_p,2)$, the completion of $\mathbb{CP}^\infty$, whose cohomology modulo $p$ is a polynomial ring on a class $x$ of degree 2. The invariants are the polynomials in $x^n$. Since $n$ is prime to $p$, the completed quotient $B$ has
+exactly these as its cohomology: a polynomial ring on one class of degree $2n$. So its loop space has the homology of $S^{2n-1}$, and is this sphere. For $n=2$, $B$ is the completion of $\mathbb{HP}^\infty$.
+
+The homotopy groups move by one: the $p$-parts of $\pi_i(S^{2n-1})$ are those of $\pi_{i+1}(B)$, a space made from $\mathbb{CP}^\infty$ and a finite cyclic group. That no other $n$ works needs operations in cohomology, and for the last step the ones that Adams used for Hopf invariant one, at an odd prime.
+
 ## The page for $p=3$
 
 The [Adams–Novikov spectral sequence](/techniques/adams_novikov_spectral_sequence/) starts from groups $E_2^{s,t}$ that algebra can compute. A class in $E_2^{s,t}$ lies in stem $t-s$, and $s$ is its line. They vanish unless $q$ divides $t$.

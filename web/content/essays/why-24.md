@@ -57,6 +57,26 @@ By the theorem of von Staudt and Clausen the same powers of primes make up the d
 
 This describes the number; it does not prove that the group has this order. The link is K-theory: the Adams operation $\psi^a$ multiplies $\pi_{2n}(\mathrm{KU})$ by $a^n$, and $w_n$ is the largest number that divides $a^n-1$ for every $a$ prime to it.
 
+## The same number on lattices
+
+Dennis Sullivan met the numbers $w_n$ in a question on vector bundles ([Sullivan 1975](/refs/#ref-Sullivan1975Euler)). Let $n$ be even, and let $\gamma$ be a real vector bundle of rank $n$ over a finite complex $K$ that contains a bundle of lattices: in each fibre a copy of $\mathbb{Z}^n$, glued by matrices in $\operatorname{SL}_n(\mathbb{Z})$. Then the Euler class $e\in H^n(K;\mathbb{Z})$ of $\gamma$ has finite order, and
+
+$$
+w_n\,e=0 .
+$$
+
+The finite order is Sullivan's theorem. The bound with $w_n$ is stated there in a remark, without a proof. Here is one; it is ours, and nobody has refereed it.
+
+Divide each fibre by its lattice. The result is a bundle of tori $E\to K$ with a zero section $s$. Let $z\in H^n(E;\mathbb{Z})$ be the class dual to the zero section, so that $s^*z=e$. Multiplication by a number $k\ge2$ in every fibre is a covering map $k\colon E\to E$ with $k^n$ sheets.
+
+1. It keeps the zero section fixed. So its transfer $k_*$ satisfies $k_*z=z$, and $s^*k^*=s^*$.
+2. For a covering with $k^n$ sheets, $k_*k^*=k^n$. In the spectral sequence of $E\to K$ the map $k^*$ multiplies the part that comes from $H^q$ of the fibre by $k^q$. So $k^*$ becomes invertible when $k$ is inverted, and then $k^*k_*=k^n$ as well.
+3. Hence $k^*z=k^*k_*z=k^nz$ after $k$ is inverted. Apply $s^*$: there $e=k^ne$, which means $k^N(k^n-1)\,e=0$ for some $N$.
+
+This holds for every $k$, and $w_n$ is the highest common factor of these numbers.
+
+For $n=2$ the bound is not sharp: the universal class generates $H^2(\operatorname{SL}_2(\mathbb{Z});\mathbb{Z})\cong\mathbb{Z}/12$, so $12e=0$ already. For larger $n$ we do not know the exact order.
+
 ## The factors 8 and 3
 
 The prime 3 appears here for the first time. Serre showed that the $p$-primary part of $\pi^s_k$ vanishes for $k<2p-3$ and is cyclic and nonzero for $k=2p-3$

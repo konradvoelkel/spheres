@@ -7363,6 +7363,46 @@ references:
     doi: 10.1112/S0024611504015163
     read: >-
       Read as arXiv v1: p. 2 only.
+  - id: Sullivan1975Euler
+    type: article
+    authors: [Dennis Sullivan]
+    title: La classe d'Euler réelle d'un fibré vectoriel à groupe structural $\operatorname{SL}_n(\mathbb{Z})$ est nulle
+    year: 1975
+    venue: Comptes rendus de l'Académie des sciences, Série A (Paris)
+    volume: '281'
+    pages: 17–18
+    url: https://www.math.stonybrook.edu/~dennis/publications/PDF/DS-pub-0026.pdf
+    read: >-
+      Read in full.
+  - id: Sullivan1974Genetics
+    type: article
+    authors: [Dennis Sullivan]
+    title: Genetics of homotopy theory and the Adams conjecture
+    year: 1974
+    venue: Annals of Mathematics (2)
+    volume: '100'
+    pages: 1–79
+    doi: 10.2307/1970841
+    read: >-
+      Read: p. 24.
+  - id: Sullivan1996Triangulating
+    type: article
+    authors: [Dennis Sullivan]
+    title: Triangulating and smoothing homotopy equivalences and homeomorphisms. Geometric Topology Seminar Notes
+    year: 1996
+    venue: 'in: The Hauptvermutung Book, K-Monographs in Mathematics 1, Kluwer (notes of 1967)'
+    pages: 69–103
+    read: >-
+      Read: pp. 70 and 98.
+  - id: Sullivan2005Geometric
+    type: book
+    authors: [Dennis Sullivan]
+    title: 'Geometric topology: localization, periodicity and Galois symmetry. The 1970 MIT notes, edited by Andrew Ranicki'
+    year: 2005
+    venue: K-Monographs in Mathematics 8, Springer
+    url: https://www.math.stonybrook.edu/~dennis/publications/PDF/DS-pub-0121.pdf
+    read: >-
+      Read: pp. 34, 103–105 and 232.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
