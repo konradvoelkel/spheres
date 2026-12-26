@@ -246,12 +246,37 @@ def _realizations(A: Atlas, d: dict[str, Any], index: Index) -> Findings:
                     )
                 elif names[name][0][1] != ((el.get("source") or {}).get("s"),):
                     yield Finding("E101", f"{name!r} lies in another stem", P)
-            if "tau_torsion" in el and el.get("realizes_to") != ZERO:
-                yield Finding(
-                    "E101",
-                    f"a power of tau kills {el.get('name')!r}, so it realizes to 0",
+            if "tau_torsion" in el:
+                yield from _tau_torsion(
+                    _realized_in(A, tb.get("atlas")),
+                    el,
                     (*P[:-1], "tau_torsion"),
                 )
+
+
+def _tau_torsion(to: str, el: dict[str, Any], P: tuple[Any, ...]) -> Findings:
+    """E101 for a `tau_torsion` that cannot be: the element is in no basis, there is no realization, it realizes to
+    something else than 0, or its last multiple that is not 0 lies where realization is injective, w <= s/2 + 1."""
+    name = repr(el.get("name"))
+    at = el.get("source") or {}
+    if not el.get("basis"):
+        yield Finding("E101", f"tau_torsion of {name}: no basis element", P)
+    if not to or "s" not in at or "w" not in at:
+        yield Finding(
+            "E101", f"tau_torsion of {name}: the atlas has no realization", P
+        )
+        return
+    if el.get("realizes_to") != ZERO:
+        yield Finding(
+            "E101", f"a power of tau kills {name}, so it realizes to 0", P
+        )
+    last = at["w"] - el["tau_torsion"] + 1
+    if 2 * (last - 1) <= at["s"]:
+        yield Finding(
+            "E101",
+            f"tau_torsion of {name}: the multiple in weight {last} is not 0, but realizes to 0 where realization is injective",
+            P,
+        )
 
 
 def _tau_multiples(

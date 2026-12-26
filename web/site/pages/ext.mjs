@@ -338,13 +338,13 @@ const spectralSequence = (() => {
     '<p class="legend">As <a href="#chart">above</a>, with the differentials, which go one stem back: d₂ up by two (orange), d₃ up by three (blue, dashed), d₄ up by four (black, dotted). Of a class with several, on its multiples by τ, the first is drawn. Where an h₁-tower starts at both ends, the multiples have the same differential. ' +
     "Hidden extensions are not drawn.</p>" +
     `<h3 id="printed-differentials">The differentials</h3><p>From ${sources("d2")}, ${sources("d3")}, and ${sources("d4")}. On all other generators in these stems d₂, d₃ and d₄ are zero ` +
-    `(${cite("IsaksenWangXu2023", "Theorems 5.1, 5.7 and 5.37 (v3, pp. 35, 36 and 43)")}), and the first d₅ comes from stem 56 (Theorem 5.58 and Table 8, pp. 47 and 115). The rest follows, since d<sub>r</sub> commutes with τ, h₀, h₁ and h₂: ` +
+    `(${cite("IsaksenWangXu2023", "Theorems 5.1, 5.7 and 5.37 (v3, pp. 35, 36 and 43)")}), and the later ones start beyond these stems: the first d₅ in stem 56 (Theorem 5.58 and Table 8, pp. 47 and 115), the first d<sub>r</sub> with r ≥ 6 in stem 68 (Theorem 5.68 and Table 9, pp. 50 and 115). The rest follows, since d<sub>r</sub> commutes with τ, h₀, h₁ and h₂: ` +
     'd₃(h₀²h₄) = h₀²d₀, for example. The differentials from stem 31 are here because they end in stem 30. <a href="#stems">The list</a> has the fate of every class.</p>' +
     head("Page", "Differential") +
     C_ADAMS.differentials.map(([r, s, f, w, name, x, value, y]) => row([s, f, w], dr(r), name.split(" + ").map((n, i) => matched(n, x[i])).join(" + "), matched(value, y))).join("") +
     "</tbody></table></div>" +
     '<h3 id="hidden">The hidden extensions</h3><p>A product of two elements can be nonzero although the product of their classes is zero on the last page; then its class has a higher filtration. ' +
-    `By τ: ${sources("tau")}. By 2: ${sources("2")}. By η: ${sources("eta")}. By ν: ${sources("nu")}. There are no others by τ, 2, η or ν from these stems ` +
+    `By τ: ${sources("tau")}. By 2: ${sources("2")}. By η: ${sources("eta")}. By ν: ${sources("nu")}. Up to multiples by τ, there are no others by τ, 2, η or ν from these stems ` +
     `(${cite("Isaksen2019StableStems", "Propositions 4.1.8, 4.1.14, 4.1.19 and 4.1.24 (v2, pp. 51–54)")}). In these stems the two sources agree.</p>` +
     head("By", "Goes to") +
     C_ADAMS.hidden_extensions.map(([by, s, f, w, name, x, target, y]) => row([s, f, w], BY[by], matched(name, x), matched(target, y))).join("") +

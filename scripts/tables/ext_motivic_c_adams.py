@@ -7,8 +7,8 @@ classes of our Ext table, and the pages E_3, E_4 and E_5 = E_infinity that follo
 **From the sources**, read on the printed pages: the generators of E_2 with d_2, d_3 and d_4 on the generators
 of E_3 and E_4, and the hidden extensions by tau, 2,
 eta and nu, from Isaksen, Wang and Xu (arXiv 2001.04511v3, chapter 8) and from Isaksen, Stable stems (arXiv 1407.8418v2, chapter 7). The two agree
-in this range. They say that the lists are complete: Theorems 5.1, 5.7, 5.37 and 5.58 of the first for the differentials (a generator that is
-not listed has d_r = 0; the first d_5 comes from stem 56), Propositions 4.1.8, 4.1.14, 4.1.19 and 4.1.24 of the second for the extensions by tau, 2, eta and nu to stem 59, with a few
+in this range. They say that the lists are complete: Theorems 5.1, 5.7, 5.37, 5.58 and 5.68 of the first for the differentials (a generator that is
+not listed has d_r = 0; the first d_5 comes from stem 56, the first later one from stem 68), Propositions 4.1.8, 4.1.14, 4.1.19 and 4.1.24 of the second for the extensions by tau, 2, eta and nu to stem 59, with a few
 possible exceptions from stem 48 on.
 
 **Computed here**, from `motivic-c-large.csv.gz`:
@@ -19,7 +19,7 @@ possible exceptions from stem 48 on.
    those of the sources, or follow by the Leibniz rule for the products in `PRODUCTS`. The program stops at a class that is neither, and if the
    values contradict each other. A value may hold only below some weight: tau h_1 d_0^2 is hit, h_1 d_0^2 is not.
 3. *Groups.* On E_infinity, in a stem and a weight, multiplication by 2 is h_0 and the hidden extensions by 2. Where neither is there on a
-   class, an element of it has order 2 (`c_motivic_stems_23_to_30_high_weights` in the atlas has the argument), so the cyclic summands on
+   class, an element of it has order 2 (`research/c-motivic-stems-23-to-30.md`, step 6), so the cyclic summands on
    E_infinity are those of the group. `tests/test_ext_motivic_c_adams.py` compares them with the atlas, and the orders
    with the homotopy of the cofibre of tau.
 """

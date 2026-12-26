@@ -289,3 +289,29 @@ def test_the_multiples_of_an_element_that_realizes_to_0(
     found = list(_bases_against_values(A, {**d, "element_tables": rest}))
     assert [f.code for f in found] == ["E098"]
     assert "17" in found[0].message
+
+
+def test_a_wrong_tau_torsion_is_found(data: dict[str, Any]) -> None:
+    from atlas.checks_elements import _realized_in, _tau_torsion
+    from atlas.model import Atlas
+
+    table = next(t for t in data["element_tables"] if t["id"] == TABLES[1])
+    row = next(e for e in table["elements"] if "tau_torsion" in e)
+    A = Atlas(data)
+    to = _realized_in(A, "motivic_stable")
+    assert to == "classical_stable"
+    assert _realized_in(A, "classical_stable") == ""
+
+    def messages(to: str, **kw: Any) -> list[str]:
+        found = list(_tau_torsion(to, {**row, **kw}, ()))
+        assert all(f.code == "E101" for f in found)
+        return [f.message for f in found]
+
+    assert messages(to) == []
+    assert len(messages(to, basis=False)) == 1
+    assert "no basis" in messages(to, basis=False)[0]
+    assert "no realization" in messages("")[0]
+    assert "realizes to 0" in messages(to, realizes_to="\\kappa")[0]
+    # in stem 29 realization is injective in the weights up to 15: the multiple in weight 16 may be one that is not 0
+    assert messages(to, tau_torsion=3) == []
+    assert "weight 15" in messages(to, tau_torsion=4)[0]
