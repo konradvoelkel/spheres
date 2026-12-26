@@ -214,7 +214,9 @@ test("the first unknown stable stem: the question as heading, the answers, and l
   await expect(page.locator("main p.lede")).toContainText("By the standard published table it is stem 84");
   await expect(page.locator("#stem-84 + p")).toContainText("(ℤ/2)⁵ ⊕ (ℤ/3)²");
   const stems = await (await page.request.get("/data/ext/stem-bounds-2.json")).json();
-  await expect(page.locator("#edge + p")).toContainText("From stem 95 on the atlas mostly has only bounds");
+  await expect(page.locator("main p.lede")).toContainText("With our own unrefereed conclusions it is stem 95");
+  await expect(page.locator("#edge + p")).toContainText("From stem 95 on the atlas mostly has only orders and bounds");
+  await expect(page.locator("#edge + p")).toContainText("has exactly 2¹⁶ elements");
   expect(stems.rows[0][0]).toBe(91);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
