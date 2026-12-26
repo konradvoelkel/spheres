@@ -63,10 +63,11 @@ Konrad, 2026-12-21, all as proposed:
 
 ## 5. Open: Ext, differentials, extensions
 
-- **P6, over ℂ.** Differentials and hidden extensions as items, first to stem 22, so that $E_\infty$ and the extensions give exactly the values the atlas has. Classically this is done at 2 by another way: `scripts/tables/low_stems.py` derives the
+- **P6, over ℂ.** Differentials and hidden extensions to stem 22 are on `/ext/motivic-c/`, and give the values the atlas has (SPEC §13.38). Open: the stems from 23 on, where the first hidden extensions by 2 start, with the same two sources; the hidden extensions as items with
+  relations between elements over ℂ; the groups in stems 10 to 22 that the last page gives and the atlas lacks. Classically this is done at 2 by another way: `scripts/tables/low_stems.py` derives the
   groups to stem 29 (SPEC §13.52).
-- **P7, over ℝ.** Ext, the printed tables of differentials and hidden extensions, and the groups they give in part are in (SPEC §13.58). Open: whether Tables 5, 7 and 8 of Belmont–Isaksen are complete, and the stable groups in coweights 8 to 11 from
-  stem 14 on.
+- **P7, over ℝ.** Ext, the printed tables of differentials and hidden extensions, and the groups they give in part are in (SPEC §13.58). Open: whether Tables 5, 7 and 8 of Belmont–Isaksen are complete, and the
+  groups in coweights 9 and 11 where two stay possible.
 - **P8, over $BP_*BP$ at 2.** The Adams spectral sequence of the cofibre of τ is on `/ext/mod-tau/`. Not built: the exact sequence of §2 as a check of the atlas's stems over ℂ (SPEC §13.33).
 - **P9, over $C_2$.** The negative cone after Guillou–Isaksen, with the splitting of §2 as a rule.
 - **Restriction** from $A$ to $A(1)$ and $A(2)$ as a check on the names on both sides. The tables of both are there.

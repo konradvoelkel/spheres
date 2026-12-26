@@ -1,15 +1,17 @@
 // /ext/: how the groups are computed. The E₂ pages of the Adams spectral sequence at 2, classical and over ℂ (SPEC §13.38).
-import { dotChart, extChart, inWeight, LEAN_TO, leanVerified, TOWER } from "../../lib/ext.mjs";
+import { classText, dotChart, extChart, groupText, inWeight, LEAN_TO, leanVerified, TOWER, twoExponents } from "../../lib/ext.mjs";
 import { esc } from "../../lib/md.mjs";
-import { supNum } from "../../lib/groups.mjs";
+import { cellValues, subNum, supNum } from "../../lib/groups.mjs";
 import { COMPUTED_BADGE, LEAN_COMPUTED_BADGE } from "../badges.mjs";
 import { atlases, B, refs } from "../bundle.mjs";
 import { REPO } from "../config.mjs";
 import {
   BOUND_STEMS,
   BOUND_WITHOUT_TMF,
+  C_ADAMS,
   className,
   EXT,
+  FATE,
   inStem,
   LARGE,
   LAST_STEM,
@@ -73,7 +75,7 @@ const pi = (k) => `π<sub>${k}</sub><sup>s</sup>`;
 
 const NOT_GROUPS =
   "<p>These are Ext groups, not homotopy groups. A class can be hit by a differential or support one, and then it says " +
-  'nothing about the stem; the atlas has a chart of the differentials for <a href="/ext/mod-tau/">the cofibre of τ</a>, not yet for the sphere. So the number of classes is an upper bound: ' +
+  `nothing about the stem; the differentials are here for <a href="/ext/motivic-c/#differentials">the sphere over ℂ to stem ${C_ADAMS.last_stem}</a> and for <a href="/ext/mod-tau/">the cofibre of τ</a>. So the number of classes is an upper bound: ` +
   "n classes in a stem allow a 2-primary part of at most 2ⁿ elements.</p>";
 const LEGEND = (c) =>
   `<p class="legend">Across: the stem. Up: the Adams filtration. Lines: multiplication by h₀ (upright), h₁ (one stem on, ` +
@@ -172,6 +174,16 @@ export const SUB = (path) =>
 export const crumbs = (name) => crumbsNav('<a href="/ext/">How the groups are computed</a>', name);
 const torsion = (c) => (c.kill === null ? "" : `τ${c.kill > 1 ? supNum(c.kill) : ""}-torsion`);
 
+/** What a differential does with a class over ℂ, as far as the differentials are known here. */
+const linkedClass = (x) => (x.tower === 2 ? className(x) : `<a href="#${x.id}">${className(x)}</a>`);
+const dr = (r) => `d${subNum(r)}`;
+function fateOf(x) {
+  const { d, hit } = FATE.get(x.key) ?? {};
+  if (d) return ` · <strong>${dr(d[0])}</strong> = ${linkedClass(d[1])}`;
+  if (x.stem > C_ADAMS.last_stem) return "";
+  return hit ? ` · hit by <strong>${dr(hit[0])}</strong> of ${linkedClass(hit[1])}` : " · survives";
+}
+
 /** One stem's classes as a list; each has the anchor its circle links, and links the same class on the other page. */
 const classList = (cs, c) =>
   `<ul class="ext-classes">${cs
@@ -181,9 +193,10 @@ const classList = (cs, c) =>
       const facts = [`filtration ${x.f}`, c && `weight ${x.w}`, c && torsion(x), x.tower && "start of an h₁-tower"]
         .filter(Boolean)
         .join(", ");
+      const fate = c ? fateOf(x) : "";
       return (
         `<li id="${x.id}"><b>${className(x)}</b>${x.also && !c ? ` = ${esc(x.also)}` : ""} ` +
-        `<span class="legend">${facts}${leanVerified(x) ? ` · ${LEAN_MARK}` : ""}${to ? ` · <a href="${to}">${c ? "at τ = 1" : "over ℂ"}</a>` : ""}</span></li>`
+        `<span class="legend">${facts}${leanVerified(x) ? ` · ${LEAN_MARK}` : ""}${to ? ` · <a href="${to}">${c ? "at τ = 1" : "over ℂ"}</a>` : ""}</span>${fate}</li>`
       );
     })
     .join("")}</ul>`;
@@ -260,18 +273,87 @@ page(EXT.classical.path, {
 
 // ---------- over ℂ ----------
 const GM = atlases.motivic_stable;
-const shownOverC = new Map(); // the cells with a value
+const shownOverC = new Map(); // the cells with a value, integral or completed at 2; a rational 0 says nothing here
 for (const pg of GM?.pages || [])
-  for (const c of pg.cells)
-    if (c.view?.sections?.C && c.view.sections.C.plain.trim() !== "?")
-      shownOverC.set(`${c.source.s},${c.source.w}`, c.view.sections.C);
-/** The cells over ℂ the atlas has no integral value for, in the first stems: what the number of classes allows. */
+  for (const c of pg.cells) {
+    const v = cellValues(c, ["C"]).find((v) => ["Z", "completion:2"].includes(v.key) && v.x.plain.trim() !== "?");
+    if (v) shownOverC.set(`${c.source.s},${c.source.w}`, v.x);
+  }
+/** The cells over ℂ the atlas has no such value for, in the first stems: what the number of classes allows. */
 const GAP_STEMS = 30;
 const gaps = [];
 for (let s = 1; s <= GAP_STEMS; s++)
   for (let w = GM.display.w_min; w <= GM.display.w_max; w++)
     if (s - w >= GM.display.m_min && s - w <= GM.display.m_max && !shownOverC.has(`${s},${w}`))
       gaps.push({ s, w, cs: inStem(EXT.motivic, s).filter((c) => inWeight(c, w)) });
+
+/** The differentials and hidden extensions to stem 22, and the groups that follow. Printed: `differentials`, `hidden_extensions`. */
+const toStem22 = (() => {
+  const last = C_ADAMS.last_stem;
+  const at = new Map(EXT.motivic.classes.map((c) => [c.key, c]));
+  const exponents = new Map(C_ADAMS.rows);
+  const inCell = (s, w) => exponents.get(s).find(([high, low]) => w <= high && (low === null || w >= low))?.[2] ?? [];
+  let same = 0;
+  for (const [cell, view] of shownOverC) {
+    const [s, w] = cell.split(",").map(Number);
+    const theirs = s >= 1 && s <= last ? twoExponents(view.plain) : null;
+    if (!theirs) continue;
+    if (theirs.join() !== inCell(s, w).join()) throw new Error(`ext: E∞ over ℂ gives another group than the atlas in stem ${s}, weight ${w}`);
+    same++;
+  }
+  for (const g of gaps) if (g.s <= last) g.group = groupText(inCell(g.s, g.w));
+  const LOCATED = ["IsaksenWangXu2023", "Isaksen2019StableStems"];
+  const sources = (kind) => LOCATED.map((id) => cite(id, C_ADAMS.locators[kind][id])).join("; ");
+  /** A printed name, which leads to our class; the two differ by a relation or a power of τ. */
+  const matched = (name, key) => {
+    const c = at.get(key.join());
+    return c.tower === 2 ? esc(classText(name)) : `<a href="#${c.id}">${esc(classText(name))}</a>`;
+  };
+  const row = (place, lead, from, to) => `<tr><td>${lead}</td><th scope="row">${from}</th><td>${to}</td><td>(${place.join(", ")})</td></tr>`;
+  const head = (lead, to) =>
+    `<div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">${lead}</th><th scope="col">Class</th><th scope="col">${to}</th><th scope="col">Stem, filtration, weight</th></tr></thead><tbody>`;
+  const BY = { tau: "τ", eta: "η", nu: "ν" };
+  // the chart of these stems alone: the parts of the whole chart have no differentials, so that none seems to be missing in the later stems
+  const drawn = EXT.motivic.classes.map((c) => {
+    const d = FATE.get(c.key)?.d;
+    return d ? { ...c, d: [d[0], d[1].i] } : c;
+  });
+  const weights = (high, low) => (low === null ? `w ≤ ${high}` : low === high ? `w = ${high}` : `${low} ≤ w ≤ ${high}`);
+  const survivors = (s) => inStem(EXT.motivic, s).filter((c) => c.tower < 2 && !FATE.has(c.key));
+  return (
+    `<h2 id="differentials">Differentials and hidden extensions to stem ${last}</h2>` +
+    "<p>In these stems the whole Adams spectral sequence is known. From the sources are the two tables below, with the names as printed. " +
+    "Computed by us are the classes the names stand for, the differentials on all other classes, and the last page.</p>" +
+    extChart(drawn, 0, last) +
+    '<p class="legend">As <a href="#chart">above</a>, with the differentials, which go one stem back: d₂ up by two (orange), d₃ up by three (blue, dashed). Where an h₁-tower starts at both ends, the multiples have the same differential. ' +
+    "Hidden extensions are not drawn.</p>" +
+    `<h3 id="printed-differentials">The differentials</h3><p>From ${sources("d2")}, and ${sources("d3")}. On all other generators in these stems d₂ and d₃ are zero ` +
+    `(${cite("IsaksenWangXu2023", "Theorems 5.1 and 5.7 (v3, pp. 35–36)")}), and the first d₄ comes from stem 31 (Theorem 5.37 and Table 7, pp. 43 and 113). The rest follows, since d<sub>r</sub> commutes with τ, h₀, h₁ and h₂: ` +
+    'd₃(h₀²h₄) = h₀²d₀, for example. <a href="#stems">The list</a> has the fate of every class.</p>' +
+    head("Page", "Differential") +
+    C_ADAMS.differentials.map(([r, s, f, w, name, x, value, y]) => row([s, f, w], dr(r), matched(name, x), matched(value, y))).join("") +
+    "</tbody></table></div>" +
+    '<h3 id="hidden">The hidden extensions</h3><p>A product of two elements can be nonzero although the product of their classes is zero on the last page; then its class has a higher filtration. ' +
+    `By τ: ${sources("tau")}. By η: ${sources("eta")}. By ν: ${sources("nu")}. There are no others by τ, 2, η or ν from these stems ` +
+    `(${cite("Isaksen2019StableStems", "Propositions 4.1.8, 4.1.14, 4.1.19 and 4.1.24 (v2, pp. 51–54)")}); the first by 2 start in stem 23 (${cite("IsaksenWangXu2023", "§8, Table 15 (v3, p. 125)")}).</p>` +
+    head("By", "Goes to") +
+    C_ADAMS.hidden_extensions.map(([by, s, f, w, name, x, target, y]) => row([s, f, w], BY[by], matched(name, x), matched(target, y))).join("") +
+    "</tbody></table></div>" +
+    "<p>Every name lies in the stem, filtration and weight of its class; a test checks this. In each of these places but one there is a single class, so the name can mean no other. The exception is f₀, which could also be f₀ + τh₁³h₄; d₂ is the same on both. " +
+    "The class h₀²g is h₀h₂e₀ in our table, since h₀g = h₂e₀.</p>" +
+    '<h3 id="e-infinity">The last page and the groups</h3><p>As no extension by 2 is hidden here, multiplication by h₀ on the last page gives the groups over ℂ, completed at 2. ' +
+    `They agree with the atlas in all ${same} cells of these stems in which it shows a finite group over ℂ; the build checks this. In stem 0 the tower stands for ℤ₂.</p>` +
+    '<div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">Stem</th><th scope="col">Classes that survive</th><th scope="col">Groups by weight, else 0</th></tr></thead><tbody>' +
+    C_ADAMS.rows
+      .map(
+        ([s, gs]) =>
+          `<tr><th scope="row"><a href="#stem-${s}">${s}</a></th><td>${survivors(s).map(linkedClass).join(", ") || "only multiples in h₁-towers"}</td>` +
+          `<td>${gs.map(([high, low, g]) => `${weights(high, low)}: ${groupText(g)}`).join("<br>")}</td></tr>`,
+      )
+      .join("") +
+    '</tbody></table></div><p>Download: <a href="/data/ext/motivic-c-adams-2.json" download>motivic-c-adams-2.json</a>.</p>\n'
+  );
+})();
 
 const C_TITLE = "The Adams E₂ page over ℂ at 2: motivic classes and chart";
 const C_DESC =
@@ -303,18 +385,19 @@ page(EXT.motivic.path, {
     "Setting τ = 1 kills the classes with torsion and turns the free ones into the " +
     `<a href="${EXT.classical.path}">classical page</a>. The classes with s + f = 2w are a second copy of the classical page, ` +
     `with degrees doubled (${cite("IsaksenWangXu2023", "Theorem 2.13")}).</p>` +
-    `${charts(EXT.motivic, true)}\n` +
+    `<p>To stem ${C_ADAMS.last_stem} this page also has <a href="#differentials">the differentials, the hidden extensions and the groups that follow</a>.</p>` +
+    `${charts(EXT.motivic, true)}\n${toStem22}` +
     (gaps.length
-      ? '<h2 id="gaps">Cells without an integral value</h2><p>In the stems 1 to ' +
-        `${GAP_STEMS} the atlas has no integral value over ℂ for these ${gaps.length} cells. The classes there bound the group, ` +
-        "completed at 2:</p>" +
+      ? '<h2 id="gaps">Cells without a value</h2><p>In the stems 1 to ' +
+        `${GAP_STEMS} the atlas has no value over ℂ, integral or completed at 2, for these ${gaps.length} cells. The classes there bound the group, ` +
+        `completed at 2; to stem ${C_ADAMS.last_stem} the last page gives it:</p>` +
         '<div class="tablewrap"><table><thead><tr><th scope="col">Group</th><th scope="col">Classes</th>' +
-        `<th scope="col">Order at most</th></tr></thead><tbody>${gaps
+        `<th scope="col">Order at most</th><th scope="col">By the last page</th></tr></thead><tbody>${gaps
           .map(
-            ({ s, w, cs }) =>
+            ({ s, w, cs, group }) =>
               `<tr><th scope="row"><a href="${cellUrl(GM.id, null, {}, { s, w })}">π<sub>${s},${w}</sub></a></th><td>` +
               `${cs.map((c) => `${w < c.w ? `τ${c.w - w > 1 ? supNum(c.w - w) : ""}·` : ""}${c.tower < 2 ? `<a href="#${c.id}">${className(c)}</a>` : className(c)}`).join(", ") || "none"}` +
-              `</td><td>${powerOf2(cs.length)}</td></tr>`,
+              `</td><td>${powerOf2(cs.length)}</td><td>${group ?? "beyond stem 22"}</td></tr>`,
           )
           .join("")}</tbody></table></div>`
       : "") +
@@ -519,11 +602,11 @@ page("/ext/", {
     `with charts and names; <a href="/ext/motivic-r/classes/">over ℝ</a> to stem 30; <a href="${LARGE.path}">the whole table</a>, up to stem + filtration ${LARGE.tmax}, to download. ` +
     '<a href="/ext/odd/">At the odd primes 3 to 23</a>: the E₂ page of the Adams–Novikov spectral sequence</td></tr>' +
     '<tr><th scope="row">2. Differentials</th><td>Which classes cancel each other; what is left is the E<sub>∞</sub> page</td>' +
-    `<td>for the sphere only what they leave at most in a stem, in <a href="${LARGE.path}#stems">the large table</a>; all of them for ` +
-    `<a href="${MOD_TAU.path}">the cofibre of τ</a> and three small complexes over it, to stem ${MOD_TAU.last}; <a href="/ext/motivic-r/">over ℝ</a> the published ones, to stem − weight 12</td></tr>` +
+    `<td><a href="${EXT.motivic.path}#differentials">Over ℂ</a> to stem ${C_ADAMS.last_stem}; beyond, for the sphere, only what they leave at most in a stem, in <a href="${LARGE.path}#stems">the large table</a>; all of them for ` +
+    `<a href="${MOD_TAU.path}">the cofibre of τ</a> and three small complexes over it, to stem ${MOD_TAU.last}; <a href="/ext/motivic-r/#adams">over ℝ</a> the published ones, to stem − weight 12, and those that follow</td></tr>` +
     '<tr><th scope="row">3. Extensions</th><td>How the classes left in a stem form a group: ℤ/4 or ℤ/2 ⊕ ℤ/2</td>' +
     `<td>to stem 28, with the generators on the page of each stem; in <a href="${stemUrl(23)}#generators">stem 23</a> one is hidden from the classes. ` +
-    'Beyond that they are contained in the groups, which come from the literature; there is no table of them yet. <a href="/ext/motivic-r/#adams">Over ℝ</a> the hidden ones by ρ, h and η that are published</td></tr>' +
+    'Beyond that they are contained in the groups, which come from the literature; there is no table of them yet. <a href="/ext/motivic-c/#hidden">Over ℂ</a> the hidden ones by 2, η, ν and τ to stem 22; <a href="/ext/motivic-r/#adams">over ℝ</a> the hidden ones by ρ, h and η that are published</td></tr>' +
     '<tr><th scope="row">4. Groups</th><td>The stable homotopy groups</td>' +
     `<td><a href="${atlasCanon("classical_stable")}">Classical stable</a>, <a href="${atlasCanon(GM.id)}">motivic stable</a></td></tr>` +
     "</tbody></table></div>\n" +

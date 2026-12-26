@@ -1,5 +1,5 @@
 // /ext/motivic-r/classes/: Ext over ℝ, computed by scripts/tables/ext_motivic_r.py, as charts by coweight and a list of classes (SPEC §13.58).
-import { extChart, extName } from "../../lib/ext.mjs";
+import { classText, extChart } from "../../lib/ext.mjs";
 import { supNum } from "../../lib/groups.mjs";
 import { esc } from "../../lib/md.mjs";
 import { atlasCanon } from "../group-index.mjs";
@@ -15,11 +15,6 @@ const CUT = 16;
 const TOWER = 4;
 const at = Object.fromEntries(T.columns.map((c, i) => [c, i]));
 const power = (letter, k) => (k ? letter + (k > 1 ? supNum(k) : "") : "");
-/** "t^2 h1 c0" -> "τ²h₁c₀" */
-const written = (name) => {
-  const [, tau, k, rest] = name.match(/^(t(?:\^(\d+))?(?: |$))?(.*)$/);
-  return power("τ", tau ? Number(k ?? 1) : 0) + (rest ? extName(rest) : "");
-};
 const all = T.rows.map((r) => ({
   coweight: r[at.coweight],
   stem: r[at.stem],
@@ -27,7 +22,7 @@ const all = T.rows.map((r) => ({
   w: r[at.stem] - r[at.coweight],
   number: r[at.number],
   killed: r[at.killed_by_rho_to_the],
-  names: r[at.names].map(written),
+  names: r[at.names].map(classText),
   products: [r[at.h0], r[at.h1]],
   id: `r${r[at.coweight]}-${r[at.stem]}-${r[at.f]}${r[at.number] ? `-${r[at.number] + 1}` : ""}`,
 }));

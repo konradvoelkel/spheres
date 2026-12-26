@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { curves } from "../lib/curves.mjs";
 import { gunzipSync } from "node:zlib";
-import { atTauOne, classesModTau, classesOverC, extChart, extName, inWeight, LEAN_TO, leanVerified, nameOf, twoLength } from "../lib/ext.mjs";
+import { atTauOne, classesModTau, classesOverC, classText, extChart, extName, groupText, inWeight, LEAN_TO, leanVerified, nameOf, twoExponents, twoLength } from "../lib/ext.mjs";
 import { heightBands, lowestHeight, oddChart, oddClasses, oddName } from "../lib/odd.mjs";
 
 const file = (n) => readFileSync(new URL(`../../data/ext/${n}`, import.meta.url));
@@ -240,4 +240,29 @@ test("the odd primes: the least height of a class, from its filtration", () => {
   const five = oddClasses(load("adams-novikov-5")).filter((c) => lowestHeight(5, c.s) > 2);
   const first = five.reduce((a, b) => (b.stem < a.stem ? b : a));
   assert.deepEqual([first.stem, first.s, first.name], [121, 7, "α₁β₁³"]);
+});
+
+test("classes and groups as text", () => {
+  assert.equal(classText("rho^4 (f0 or t h1^3 h4)"), "ρ⁴(f₀ or τh₁³h₄)");
+  assert.equal(classText("t^2 h0 e0 + rho t^2 h1 e0"), "τ²h₀e₀ + ρτ²h₁e₀");
+  assert.equal(classText("t t h1 g"), "τ²h₁g");
+  assert.equal(classText("t^2 P h1^2"), "τ²Ph₁²");
+  assert.equal(groupText([5, 1, 1]), "ℤ/32 ⊕ (ℤ/2)²");
+  assert.equal(groupText([]), "0");
+  assert.deepEqual(twoExponents("Z/2 + (Z/4)^2 + Z/504"), [3, 2, 2, 1]);
+  assert.equal(twoExponents("Z_2"), null);
+});
+
+test("over ℂ to stem 22 the file of the differentials and the classes of the page fit", () => {
+  const data = load("motivic-c-adams-2");
+  const byKey = new Map(motivic.map((c) => [c.key, c]));
+  for (const [r, s, f, w, name, x, value, y] of data.differentials) {
+    const [a, b] = [byKey.get(x.join()), byKey.get(y.join())];
+    assert.deepEqual([a.stem, a.f, a.w, b.stem, b.f, b.w], [s, f, w, s - 1, f + r, w]);
+    assert.deepEqual([a.label, b.label], [classText(name), classText(value)]);
+  }
+  for (const [x, r, y] of data.moved) {
+    const [a, b] = [byKey.get(x.join()), byKey.get(y.join())];
+    assert.deepEqual([a.stem - 1, a.f + r, a.w], [b.stem, b.f, b.w]);
+  }
 });
