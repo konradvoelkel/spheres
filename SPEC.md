@@ -1410,9 +1410,10 @@ The end goal is the whole atlas checked in Lean. The atlas records what exists e
   No complex or real embedding: no realization evaluates there.
 - **Odd residue characteristic** is a requirement of the items, `residue_char_odd`, satisfied by no property. As with `q_1_mod_4` over $\mathbb{F}_q$,
   such an item applies to `p_adic_field` itself and to no other base.
-- **Requirements** `cd_le_2` and `nonreal` are satisfied by `p_adic`. Sources: Ormsby–Østvær name local fields among the low-dimensional
-  fields (arXiv 1310.2970v2, abstract), and low-dimensional fields of characteristic $\neq2$ are nonreal (their Theorem 6.2). `finite_cd_level_4` is not given: that $-1$
-  is a sum of four squares in $F$ is true but not stated in a source read for the atlas.
+- **Requirements** `cd_le_2`, `nonreal` and `finite_cd_level_4` are satisfied by `p_adic`. Sources: Ormsby–Østvær name local fields among the
+  low-dimensional fields, those with $\operatorname{cd}\leq2$ (arXiv 1310.2970v2, abstract), and low-dimensional fields of characteristic $\neq2$ are nonreal (their Theorem 6.2).
+  Every quadratic form of dimension $\geq5$ over $F$ is isotropic (Scharlau, *Quadratic and Hermitian Forms*, Chapter 6, Theorem 4.2, p. 217). The atlas's step: applied to
+  $\langle1,1,1,1,1\rangle$ it gives $-1$ as a sum of four squares.
 - **Values** (Ormsby 2011) depend on the residue field ($\nu_2(q-1)$ and similar), so they enter as bounds or opaque symbols, 2-complete (§13.11; $\operatorname{cd}_2(F[i])$ is
   finite, so the $H\mathbb{F}_2$-nilpotent completion is the 2-completion).
 
