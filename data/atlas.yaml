@@ -343,6 +343,7 @@ vocabularies:
     - {id: finite_cd_level_4, label: '$\operatorname{cd} k<\infty$ and $-1$ a sum of four squares in $k$', satisfied_by: [alg_closed]}
     - {id: char_ne_3, label: '$\operatorname{char} k \neq 3$', satisfied_by: [char_0]}
     - {id: contains_quad_closed, label: '$k$ contains a quadratically closed subfield', satisfied_by: [alg_closed]}
+    - {id: contains_alg_closed, label: '$k$ contains an algebraically closed subfield', satisfied_by: [alg_closed]}
     - {id: char_pos, label: '$\operatorname{char} k = p > 0$', satisfied_by: [finite, char_odd, char_2]}
     - {id: cd_le_2, label: '$k$ low-dimensional ($\operatorname{cd} k\leq2$)', satisfied_by: [alg_closed, finite, p_adic]}
     - {id: q_1_mod_4, label: '$q\equiv1\pmod4$', satisfied_by: [q_1_mod_4]}
@@ -5468,10 +5469,42 @@ references:
     title: Differentials of arbitrary length in the $C_2$-equivariant and $\mathbb{R}$-motivic Adams spectral sequences
     year: 2026
     arxiv: '2612.32689'
+    contains: >-
+      The image of the $C_2$-equivariant stems in the homotopy of $ko_{C_2}$ in every degree (Theorem 1.1), elements of arbitrarily large finite order, and differentials of every length in the $C_2$-equivariant and $\mathbb{R}$-motivic Adams spectral sequences.
     notation: >-
       Everything is 2-complete. $\pi^{C_2}_{s,w}$ is graded by stem $s$ and weight $w$, that is $(s-w)+w\sigma$, as in the atlas.
     read: >-
-      Read as arXiv v1 (20 Dec 2026), the statements in §1 (pp. 1–4 and 7), pp. 4 and 7 as rendered; the proofs were not checked.
+      Read as arXiv v1 (20 Dec 2026), pp. 1–9 and 11–22, pp. 3, 4, 7 and 11–22 as rendered: Theorem 1.1 with its proof in §§3–4. The proof takes families of elements from another preprint of 2026 (arXiv 2610.19606) as given.
+    proofs_unchecked: true
+  - id: Quigley2021RealMahowald
+    type: article
+    authors: [J. D. Quigley]
+    title: Real motivic and $C_2$-equivariant Mahowald invariants
+    year: 2021
+    venue: Journal of Topology
+    volume: '14'
+    pages: '369–418'
+    arxiv: '1904.12996'
+    doi: '10.1112/topo.12185'
+    contains: >-
+      Two $v_1$-periodic families of nonzero classes in the $\mathbb{R}$-motivic and $C_2$-equivariant stems, and the Mahowald invariants of the powers of $2+\rho\eta$.
+    notation: >-
+      Its $\pi^{\mathbb{R}}_{s,w}(S^{0,0})$ and $\pi^{C_2}_{s,w}(S^{0,0})$ are graded by stem and weight, as in the atlas.
+    read: >-
+      Read as arXiv v2, pp. 22–36. The published version was not compared.
+  - id: GalazGarcia2026Exotic
+    type: preprint
+    authors: [Fernando Galaz-García]
+    title: Exotic spheres with positive sectional curvature
+    year: 2026
+    arxiv: '2612.23477'
+    contains: >-
+      Elements of $\pi_{33+144t}(S^{23})$ of 3-power order whose stable classes are detected by $\beta_{9t+1}$ (Theorem 4.3 and the proof of Theorem A), and that the product of the stable class with $\beta_1^3$ is not zero (Lemma 8.2). The proof of Theorem 4.3 uses computer calculations.
+    notation: >-
+      $\widetilde\beta_{9t+1}\in\pi^s_{144t+10}$ is an element detected by $\beta_{9t+1}$ in the Adams–Novikov spectral sequence; for $t=0$ it is $\beta_1$.
+    read: >-
+      Read as arXiv v1 (15 Dec 2026, the only version): pp. 1–6, 22–24, 29–31, 44–45, 50–55, 67–69 and 72. The programs were not run.
+    proofs_unchecked: true
   - id: CarrickDavies2026Nonvanishing
     type: article
     authors: [Christian Carrick, Jack Morgan Davies]
@@ -7265,7 +7298,7 @@ references:
     volume: '145'
     url: https://sites.math.rutgers.edu/~weibel/Kbook.html
     read: >-
-      Read in the author's file of Chapter IV (dated 17 August 2012): pp. 12, 13, 51 and 52. The printed book was not compared.
+      Read in the author's file of Chapter IV (dated 17 August 2012): pp. 12, 13, 51 and 52; of Chapter VI (dated 18 September 2012): pp. 15, 16, 23 and 24. The printed book was not compared.
   - id: Dupont2024MixedTate
     type: preprint
     authors: [Clément Dupont]
@@ -14351,7 +14384,7 @@ families:
         sub: (\KM_2/2\oplus\KM_1/@{gcd24(n+4)//2})
         quotient: \mathbb{Z}/@{factorial(n+2)*gcd24(n)//48}
         split: unknown
-    statement: 'For $n\equiv0\pmod4$: an extension of $\mathbb{Z}/T$, $T=(n+2)!\,(24,n)/48$, by $\KM_2/2\oplus\KM_1/\tfrac{(24,n+4)}2$. Here $k$ has characteristic $0$ and contains a quadratically closed subfield.'
+    statement: 'For $n\equiv0\pmod4$: an extension of $\mathbb{Z}/T$, $T=(n+2)!\,(24,n)/48$, by $\KM_2/2\oplus\KM_1/\tfrac{(24,n+4)}2$. Here $k$ has characteristic $0$ and contains a quadratically closed subfield. If $k$ contains an algebraically closed subfield, the extension by $\mathbb{Z}/T$ splits, as sheaves of abelian groups (`research/motivic-groups-next-weight.md`).'
     sketch: '$\operatorname{SL}/\operatorname{SL}_n$ has the cells $\mathbb{A}^{n+1+j}\smallsetminus0$. In this degree the first four matter, through the second, first and zeroth stable stem and the maps $\eta$, $a\nu$ between them; the stable sheaves $\mathbf{K}^{\mathrm{Q}}$ of $\operatorname{SL}$ do the rest. The proof: `research/motivic-groups-metastable.md`.'
     techniques:
       - id: p1_freudenthal
@@ -14407,7 +14440,7 @@ families:
         sub: (\KM_2/2\mathbin{.}\KM_1/@{gcd24(n+1)})
         quotient: \mathbb{Z}/@{factorial(n+2)*gcd24(n+3)//24}
         split: unknown
-    statement: 'For $n\geq5$, $n\equiv1\pmod4$: an extension of $\mathbb{Z}/T$, $T=(n+2)!\,(24,n+3)/24$, by an extension of $\KM_1/(24,n+1)$ by $\KM_2/2$, which does not split: with $\tilde\nu$ a lift of $\nu$ from the second cell, $\tilde\nu\eta=\nu^2\neq0$. It is $\mathbf{I}/\mathbf{I}^3\oplus\KM_1/(3,n+1)$. Here $k$ has characteristic $0$ and contains a quadratically closed subfield.'
+    statement: 'For $n\geq5$, $n\equiv1\pmod4$: an extension of $\mathbb{Z}/T$, $T=(n+2)!\,(24,n+3)/24$, by an extension of $\KM_1/(24,n+1)$ by $\KM_2/2$, which does not split: with $\tilde\nu$ a lift of $\nu$ from the second cell, $\tilde\nu\eta=\nu^2\neq0$. It is $\mathbf{I}/\mathbf{I}^3\oplus\KM_1/(3,n+1)$. Here $k$ has characteristic $0$ and contains a quadratically closed subfield. If $k$ contains an algebraically closed subfield, the extension by $\mathbb{Z}/T$ splits, as sheaves of abelian groups (`research/motivic-groups-next-weight.md`).'
     sketch: '$\operatorname{SL}/\operatorname{SL}_n$ has the cells $\mathbb{A}^{n+1+j}\smallsetminus0$. In this degree the first four matter, through the second, first and zeroth stable stem and the maps $\eta$, $a\nu$ between them; the stable sheaves $\mathbf{K}^{\mathrm{Q}}$ of $\operatorname{SL}$ do the rest. The proof: `research/motivic-groups-metastable.md`.'
     techniques:
       - id: p1_freudenthal
@@ -14460,7 +14493,7 @@ families:
     value:
       latex: \mathbb{Z}/@{factorial(n+2)*gcd24(n)//48}
       plain: Z/@{factorial(n+2)*gcd24(n)//48}
-    statement: 'For $n\geq6$, $n\equiv2\pmod4$: an extension of $\mathbb{Z}/T$, $T=(n+2)!\,(24,n)/48$, by $\KM_1/\tfrac{(24,n+4)}2$, which is $0$ if $3\nmid n+4$. The family states this case. Here $k$ has characteristic $0$.'
+    statement: 'For $n\geq6$, $n\equiv2\pmod4$: an extension of $\mathbb{Z}/T$, $T=(n+2)!\,(24,n)/48$, by $\KM_1/\tfrac{(24,n+4)}2$, which is $0$ if $3\nmid n+4$. The family states this case. Here $k$ has characteristic $0$. If $k$ contains an algebraically closed subfield, the extension by $\mathbb{Z}/T$ splits, as sheaves of abelian groups (`research/motivic-groups-next-weight.md`).'
     sketch: '$\operatorname{SL}/\operatorname{SL}_n$ has the cells $\mathbb{A}^{n+1+j}\smallsetminus0$. In this degree the first four matter, through the second, first and zeroth stable stem and the maps $\eta$, $a\nu$ between them; the stable sheaves $\mathbf{K}^{\mathrm{Q}}$ of $\operatorname{SL}$ do the rest. The proof: `research/motivic-groups-metastable.md`.'
     techniques:
       - id: p1_freudenthal
@@ -14514,7 +14547,7 @@ families:
         sub: \KM_1/@{gcd24(n+1)}
         quotient: \mathbb{Z}/@{factorial(n+2)*gcd24(n+3)//24}
         split: unknown
-    statement: 'For $n\geq7$, $n\equiv3\pmod4$: an extension of $\mathbb{Z}/T$, $T=(n+2)!\,(24,n+3)/24$, by $\KM_1/(24,n+1)$. Here $k$ has characteristic $0$.'
+    statement: 'For $n\geq7$, $n\equiv3\pmod4$: an extension of $\mathbb{Z}/T$, $T=(n+2)!\,(24,n+3)/24$, by $\KM_1/(24,n+1)$. Here $k$ has characteristic $0$. If $k$ contains an algebraically closed subfield, the extension by $\mathbb{Z}/T$ splits, as sheaves of abelian groups (`research/motivic-groups-next-weight.md`).'
     sketch: '$\operatorname{SL}/\operatorname{SL}_n$ has the cells $\mathbb{A}^{n+1+j}\smallsetminus0$. In this degree the first four matter, through the second, first and zeroth stable stem and the maps $\eta$, $a\nu$ between them; the stable sheaves $\mathbf{K}^{\mathrm{Q}}$ of $\operatorname{SL}$ do the rest. The proof: `research/motivic-groups-metastable.md`.'
     techniques:
       - id: p1_freudenthal
@@ -14543,6 +14576,263 @@ families:
       date: '2026-12-26'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-metastable.md`.'
     added: '2026-12-26'
+
+  - id: msl_third_unstable_w1_0_mod_4
+    atlas: motivic_sl
+    title: $\pi_{2n+3,n+2}(\operatorname{SL}_n)$, $n\equiv0\pmod4$
+    params:
+      - n
+    where: n >= 4 and n < 998 and n % 4 == 0
+    target:
+      n: n
+    source:
+      a: 2*n + 3
+      b: n + 2
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_3/2\oplus\KM_2/@{gcd24(n+4)//2}\oplus\KM_1/@{factorial(n+2)*gcd24(n)//48}\oplus\mu_{@{gcd24(n)}}'
+      plain: 'K^M_3/2 + K^M_2/@{gcd24(n+4)//2} + K^M_1/@{factorial(n+2)*gcd24(n)//48} + mu_@{gcd24(n)}'
+    statement: 'For $n\equiv0\pmod4$: $\KM_3/2\oplus\KM_2/\tfrac{(24,n+4)}2\oplus\KM_1/T\oplus\mu_{(24,n)}$, $T=(n+2)!\,(24,n)/48$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: '$\operatorname{SL}/\operatorname{SL}_n$ has the cells $\mathbb{A}^{n+1+j}\smallsetminus0$. The class $\gamma$ that generates the part $\mathbb{Z}$ one weight higher gives the products $\gamma[x]$; they and the lower stems of the first two cells make up $\pi_{n+2}(\operatorname{SL}/\operatorname{SL}_n)$, and $\mathbf{K}^{\mathrm{Q}}_1$ acts by $\gamma[x^T]$. The part $\KM_1/T$ splits off exactly if $\gamma\eta=0$. The proof: `research/motivic-groups-next-weight.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: Theorem 6.3.3 (v3)
+        note: the fibre of X → QX for X in O(S^(p,q)); a preprint
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 1.2 and the paragraph after it (v1, p. 4)
+        note: the second stable stem over a field of characteristic 0
+      - ref: AsokFasel2014Spheres
+        locator: Lemma 3.5 (v3, p. 14)
+        note: the attaching maps η and 0
+      - ref: Adams1966
+        locator: §7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)
+        note: the e-invariant on the 3-stem
+      - ref: AsokFasel2014Spheres
+        locator: Corollary 3.11 and Theorem 3.14 (v3, pp. 17, 20)
+        note: Suslin’s map
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Remark 5.10 (v1, pp. 39–40)
+        note: complex realization is an isomorphism on π_{6,4}; that ⟨η,ν,η⟩ = ν² in topology is from Toda, not opened
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)
+        note: the 1-stem in weights 0 and −1 is generated by ν and η_top
+      - ref: Weibel2013KBook
+        locator: Chapter VI, Theorem 4.1 (p. 16 of the chapter)
+        note: motivic and étale cohomology agree in degrees up to the weight; read in the version of 2012 on the author’s page
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through in another, which found an error in one case, corrected since; no mathematician has read it. The proof: `research/motivic-groups-next-weight.md`.'
+    added: '2026-12-26'
+
+  - id: msl_third_unstable_w1_2_mod_4
+    atlas: motivic_sl
+    title: $\pi_{2n+3,n+2}(\operatorname{SL}_n)$, $n\equiv2\pmod4$
+    params:
+      - n
+    where: n >= 6 and n < 998 and n % 4 == 2 and n % 3 != 2
+    target:
+      n: n
+    source:
+      a: 2*n + 3
+      b: n + 2
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_1/@{factorial(n+2)*gcd24(n)//48}\oplus\mu_{@{gcd24(n)}}'
+      plain: 'K^M_1/@{factorial(n+2)*gcd24(n)//48} + mu_@{gcd24(n)}'
+    statement: 'For $n\geq6$, $n\equiv2\pmod4$: $\KM_2/\tfrac{(24,n+4)}2\oplus\KM_1/T\oplus\mu_{(24,n)}$, $T=(n+2)!\,(24,n)/48$. The first summand is $0$ if $3\nmid n+4$; the family states this case. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: '$\operatorname{SL}/\operatorname{SL}_n$ has the cells $\mathbb{A}^{n+1+j}\smallsetminus0$. The class $\gamma$ that generates the part $\mathbb{Z}$ one weight higher gives the products $\gamma[x]$; they and the lower stems of the first two cells make up $\pi_{n+2}(\operatorname{SL}/\operatorname{SL}_n)$, and $\mathbf{K}^{\mathrm{Q}}_1$ acts by $\gamma[x^T]$. The part $\KM_1/T$ splits off exactly if $\gamma\eta=0$. The proof: `research/motivic-groups-next-weight.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: Theorem 6.3.3 (v3)
+        note: the fibre of X → QX for X in O(S^(p,q)); a preprint
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 1.2 and the paragraph after it (v1, p. 4)
+        note: the second stable stem over a field of characteristic 0
+      - ref: AsokFasel2014Spheres
+        locator: Lemma 3.5 (v3, p. 14)
+        note: the attaching maps η and 0
+      - ref: Adams1966
+        locator: §7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)
+        note: the e-invariant on the 3-stem
+      - ref: AsokFasel2014Spheres
+        locator: Corollary 3.11 and Theorem 3.14 (v3, pp. 17, 20)
+        note: Suslin’s map
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Remark 5.10 (v1, pp. 39–40)
+        note: complex realization is an isomorphism on π_{6,4}; that ⟨η,ν,η⟩ = ν² in topology is from Toda, not opened
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)
+        note: the 1-stem in weights 0 and −1 is generated by ν and η_top
+      - ref: Weibel2013KBook
+        locator: Chapter VI, Theorem 4.1 (p. 16 of the chapter)
+        note: motivic and étale cohomology agree in degrees up to the weight; read in the version of 2012 on the author’s page
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through in another, which found an error in one case, corrected since; no mathematician has read it. The proof: `research/motivic-groups-next-weight.md`.'
+    added: '2026-12-26'
+
+  - id: msl_third_unstable_w1_5_mod_8
+    atlas: motivic_sl
+    title: $\pi_{2n+3,n+2}(\operatorname{SL}_n)$, $n\equiv5\pmod8$
+    params:
+      - n
+    where: n >= 5 and n < 998 and n % 8 == 5
+    target:
+      n: n
+    source:
+      a: 2*n + 3
+      b: n + 2
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '((\KM_3/2\mathbin{.}\KM_2/@{gcd24(n+1)})\oplus\mu_{@{gcd24(n+3)//2}})\mathbin{.}\KM_1/@{factorial(n+2)*gcd24(n+3)//24}'
+      plain: '(K^M_3/2 . K^M_2/@{gcd24(n+1)} + mu_@{gcd24(n+3)//2}) . K^M_1/@{factorial(n+2)*gcd24(n+3)//24}'
+      extension:
+        sub: '(\KM_3/2\mathbin{.}\KM_2/@{gcd24(n+1)})\oplus\mu_{@{gcd24(n+3)//2}}'
+        quotient: '\KM_1/@{factorial(n+2)*gcd24(n+3)//24}'
+        split: 'no'
+    statement: 'For $n\equiv5\pmod8$: $\mu_{(24,n+3)/2}$, which is a direct summand, and the layers $\KM_3/2$, $\KM_2/(24,n+1)$, $\KM_1/T$ from the bottom, $T=(n+2)!\,(24,n+3)/24$. Neither of the two extensions splits. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $n\equiv1\pmod8$, $n\geq9$, outside the table, the layers are the same and $\KM_1/T$ splits off.'
+    sketch: '$\operatorname{SL}/\operatorname{SL}_n$ has the cells $\mathbb{A}^{n+1+j}\smallsetminus0$. The class $\gamma$ that generates the part $\mathbb{Z}$ one weight higher gives the products $\gamma[x]$; they and the lower stems of the first two cells make up $\pi_{n+2}(\operatorname{SL}/\operatorname{SL}_n)$, and $\mathbf{K}^{\mathrm{Q}}_1$ acts by $\gamma[x^T]$. The part $\KM_1/T$ splits off exactly if $\gamma\eta=0$. The proof: `research/motivic-groups-next-weight.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: Theorem 6.3.3 (v3)
+        note: the fibre of X → QX for X in O(S^(p,q)); a preprint
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 1.2 and the paragraph after it (v1, p. 4)
+        note: the second stable stem over a field of characteristic 0
+      - ref: AsokFasel2014Spheres
+        locator: Lemma 3.5 (v3, p. 14)
+        note: the attaching maps η and 0
+      - ref: Adams1966
+        locator: §7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)
+        note: the e-invariant on the 3-stem
+      - ref: AsokFasel2014Spheres
+        locator: Corollary 3.11 and Theorem 3.14 (v3, pp. 17, 20)
+        note: Suslin’s map
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Remark 5.10 (v1, pp. 39–40)
+        note: complex realization is an isomorphism on π_{6,4}; that ⟨η,ν,η⟩ = ν² in topology is from Toda, not opened
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)
+        note: the 1-stem in weights 0 and −1 is generated by ν and η_top
+      - ref: Weibel2013KBook
+        locator: Chapter VI, Theorem 4.1 (p. 16 of the chapter)
+        note: motivic and étale cohomology agree in degrees up to the weight; read in the version of 2012 on the author’s page
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through in another, which found an error in one case, corrected since; no mathematician has read it. The proof: `research/motivic-groups-next-weight.md`.'
+    added: '2026-12-26'
+
+  - id: msl_third_unstable_w1_7_mod_8
+    atlas: motivic_sl
+    title: $\pi_{2n+3,n+2}(\operatorname{SL}_n)$, $n\equiv7\pmod8$
+    params:
+      - n
+    where: n >= 7 and n < 998 and n % 8 == 7 and n % 3 != 0
+    target:
+      n: n
+    source:
+      a: 2*n + 3
+      b: n + 2
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_2/@{gcd24(n+1)}\mathbin{.}\KM_1/@{factorial(n+2)*gcd24(n+3)//24}'
+      plain: 'K^M_2/@{gcd24(n+1)} . K^M_1/@{factorial(n+2)*gcd24(n+3)//24}'
+      extension:
+        sub: '\KM_2/@{gcd24(n+1)}'
+        quotient: '\KM_1/@{factorial(n+2)*gcd24(n+3)//24}'
+        split: 'no'
+    statement: 'For $n\equiv7\pmod8$: an extension of $\KM_1/T$, $T=(n+2)!\,(24,n+3)/24$, by $\KM_2/(24,n+1)$ that does not split, and the direct summand $\mu_{(3,n)}$. The family states it for $3\nmid n$, where that summand is $0$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $n\equiv3\pmod8$, $n\geq11$, outside the table, the layers are the same and the extension splits.'
+    sketch: '$\operatorname{SL}/\operatorname{SL}_n$ has the cells $\mathbb{A}^{n+1+j}\smallsetminus0$. The class $\gamma$ that generates the part $\mathbb{Z}$ one weight higher gives the products $\gamma[x]$; they and the lower stems of the first two cells make up $\pi_{n+2}(\operatorname{SL}/\operatorname{SL}_n)$, and $\mathbf{K}^{\mathrm{Q}}_1$ acts by $\gamma[x^T]$. The part $\KM_1/T$ splits off exactly if $\gamma\eta=0$. The proof: `research/motivic-groups-next-weight.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: Theorem 6.3.3 (v3)
+        note: the fibre of X → QX for X in O(S^(p,q)); a preprint
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 1.2 and the paragraph after it (v1, p. 4)
+        note: the second stable stem over a field of characteristic 0
+      - ref: AsokFasel2014Spheres
+        locator: Lemma 3.5 (v3, p. 14)
+        note: the attaching maps η and 0
+      - ref: Adams1966
+        locator: §7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)
+        note: the e-invariant on the 3-stem
+      - ref: AsokFasel2014Spheres
+        locator: Corollary 3.11 and Theorem 3.14 (v3, pp. 17, 20)
+        note: Suslin’s map
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Remark 5.10 (v1, pp. 39–40)
+        note: complex realization is an isomorphism on π_{6,4}; that ⟨η,ν,η⟩ = ν² in topology is from Toda, not opened
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)
+        note: the 1-stem in weights 0 and −1 is generated by ν and η_top
+      - ref: Weibel2013KBook
+        locator: Chapter VI, Theorem 4.1 (p. 16 of the chapter)
+        note: motivic and étale cohomology agree in degrees up to the weight; read in the version of 2012 on the author’s page
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through in another, which found an error in one case, corrected since; no mathematician has read it. The proof: `research/motivic-groups-next-weight.md`.'
+    added: '2026-12-26'
+
   - id: msp_third_unstable_even_high
     atlas: motivic_sp
     title: $\pi_{2m+2}(\operatorname{Sp}_{2m})$, $m$ even, in high weight
@@ -18531,6 +18821,43 @@ families:
         (not read). The agreement with the atlas's cells (all nonzero for $S^2$ and $S^3$ wherever a group or a primary
         part is recorded, up to $\pi_{45}(S^3)$) is the atlas's check; the open status of the groups is the atlas's.
     added: '2026-12-05'
+  - id: galaz_garcia_144_periodic_z3_s23
+    atlas: classical_unstable
+    title: '144-periodic elements of order 3 on $S^n$, $n\geq23$'
+    params: [n, m, j]
+    where: >-
+      n >= 23 and j >= 0 and (m == 10 or m == 20 or m == 30 or m == 40)
+    target: {n: n}
+    source: {i: n + m + 144*j}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/3']
+        note: 'from an element whose stable class is $\beta_1^k\widetilde\beta_{9j+1}$ (Galaz-García; computer-aided, unrefereed preprint)'
+    statement: >-
+      For $n\geq23$, $j\geq0$ and $m\in\{10,20,30,40\}$, $\pi_{n+m+144j}(S^n)$ contains an element of order $3$. For $m=10$, $n=23$ there is an element $x_j\in\pi_{33+144j}(S^{23})$ of 3-power order whose stable class $\widetilde\beta_{9j+1}$ is detected by $\beta_{9j+1}$; for the other groups we take its suspensions and its products with $\beta_1$, $\beta_1^2$, $\beta_1^3$. The stable products are known in more stems (`davies_144_periodic_3_primary`); new is that for $j\geq1$ they come from a sphere of fixed dimension. That proof uses computer calculations and is not refereed. For $j=0$ these are $\beta_1$, …, $\beta_1^4$, and nothing from the paper is needed.
+    sketch: >-
+      1. (Galaz-García, Theorem 4.3) A stable map $\Sigma^{161}V(1)\to S^{23}$ comes, localized at 3, from a map of spaces. The obstruction lies in $\pi_{144}$ of a spectrum and has Adams filtration at least 9; no class of filtration at least 9 survives. 2. (Corollary 8.1, proof of Theorem A) Composing with a $v_2^9$-self-map and with $v_2\in\pi_{16}V(1)$ gives $x_j$ for $j\geq1$; for $j=0$ the class is $\beta_1$. 3. (Lemma 8.2) $\beta_1^3\widetilde\beta_{9j+1}\neq0$, seen in $\mathrm{tmf}$ at 3. 4. (Ours) So $\beta_1^k\widetilde\beta_{9j+1}\neq0$ for $k\leq3$. The class $\beta_1$ exists on every sphere of dimension at least 5, so the products and the suspensions of $x_j$ exist on $S^n$, $n\geq23$. All of them have a nonzero stable class and 3-power order, so a multiple of each has order 3.
+    techniques:
+      - {id: goodwillie_tower, role: primary}
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: GalazGarcia2026Exotic, locator: 'Theorem 4.3 (v1, p. 30), proof in §7 (pp. 51–53)', note: 'the stable map f: Σ^{161}V(1) → S^{23} comes, at 3, from a map of spaces'}
+      - {ref: GalazGarcia2026Exotic, locator: 'Corollary 8.1 (v1, p. 53), Lemma 8.2 (pp. 53–54), proof of Theorem A (p. 54)', note: 'the elements x_t of π_{33+144t}(S^{23}) and the nonzero products'}
+      - {ref: GalazGarcia2026Exotic, locator: 'Appendix B (v1, pp. 67–69)', note: 'the computer calculations'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read as rendered: Theorem 4.3 and its proof in §7, the end of the proof that the obstruction has filtration at least 9 (pp. 50–51), Corollary 8.1, Lemma 8.2, the proof of Theorem A and Appendix B. Not read: §§5–6 in full and Appendices A, C and D, on which the proof rests; Lemma 8.2 rests on Appendix D. We did not run the programs. The computer step: the Adams $E_2$-terms of $V(1)$ and of $V(1)\wedge L(1)_{23}$ with some products, and one unstable calculation, called (D): for $n=161$, $s=9$ the unstable and the stable $E_2$-term for maps into $S^{23}$ are two-dimensional and the suspension map has rank 2. Two programs without common code (one in Rust, one in SageMath) agree; a separate checker certifies the stable calculations, each in a declared range ($t\leq168$, $s\leq22$ for $V(1)\wedge L(1)_{23}$), but not (D). The paper is not refereed and says that AI tools were used. The counting of differentials in §7.3 was followed. For $j=0$ the groups known in the atlas, all $n$ for $m\leq30$ and $n\geq41$ for $m=40$, contain $\mathbb{Z}/3$.
+    added: '2026-12-26'
   - id: imw_s2_s3_contains_z3
     atlas: classical_unstable
     title: '$\mathbb{Z}/3$ in $\pi_i(S^2)$ and $\pi_i(S^3)$ for $i\equiv1\bmod 4$, $i\geq9$ (Ivanov–Mikhailov–Wu)'
@@ -18795,6 +19122,250 @@ families:
         τ = (0, −1), h₀ = (0, 0), h₃ = (7, 4), anchored by v₁⁴η ∈ π_{9,5} on p. 3. Reading (2, η)-completion as
         2-completion on this base is the atlas's (Hu–Kriz–Ormsby).
     added: '2026-12-05'
+    localization: {kind: completion, at: 2}
+  - id: kmxz_ko_image_z2_c2
+    atlas: c2_stable
+    title: '$\mathbb{Z}/2$ in the image of the $C_2$-equivariant stems in $ko_{C_2}$'
+    params: [s, w]
+    where: >-
+      s >= 1 and (((s - w) % 4 == 1 and (s % 8 == 0 or s % 8 == 2)) or ((s - w) % 4 == 2 and (s % 8 == 1 or s % 8 == 3)))
+    source: {s: s, w: w}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        surjects_onto: ['\mathbb{Z}/2']
+        note: 'the image in the homotopy of $ko_{C_2}$ (Kong–Ma–Xu–Zhang)'
+    statement: >-
+      **2-completed.** If the coweight $s-w$ is $\equiv1$ mod $4$ and $s\equiv0,2$ mod $8$, or $s-w\equiv2$ mod $4$ and $s\equiv1,3$ mod $8$, and $s\geq1$, the image of $\pi^{C_2}_{s,w}$ in $\pi_{s,w}ko_{C_2}$ is $\mathbb{Z}/2$. The groups themselves are not determined. For the coweights $s-w\equiv3$ mod $4$ see the note `c2_stems_elements_of_large_order`.
+    sketch: >-
+      Here $s\neq0$ and $s\neq w$, so the integral group $\pi^{C_2}_{s,w}$ is finite. It maps onto its 2-completion, and so onto the image too.
+    techniques:
+      - {id: adams_spectral_sequence, role: contributory}
+    citations:
+      - {ref: KongMaXuZhang2026, locator: 'Theorem 1.1 (v1, p. 4)', note: 'the image of the C₂-equivariant stems in the homotopy of ko_{C₂}'}
+      - {ref: KongMaXuZhang2026, locator: 'Proposition 3.3 with Table 4 (v1, pp. 14–15); Proposition 3.4 with Table 5 (pp. 16–17)', note: 'the coweights ≡ 1 and ≡ 2 mod 4'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Theorem 1.1, both propositions and both tables read as rendered. The lower bound shown here does not depend on this preprint or on the one it builds on: `research/c2-lower-bounds-ko.md` has a proof of our own, unrefereed, read by two Claude readers. That the image is not larger rests on the preprint, which is not refereed and takes families of elements from a second one that we did not check. Compared with every cell of the atlas in which the image is not zero and the group is known, over $C_2$ and, through realization, over $\mathbb{R}$: no group is too small. That the integral group maps onto the image is our step.
+    added: '2026-12-26'
+    localization: {kind: completion, at: 2}
+  - id: kmxz_ko_image_z2_r
+    atlas: motivic_stable
+    title: '$\mathbb{Z}/2$ as a quotient of stems over $\mathbb{R}$, from $ko_{C_2}$'
+    params: [s, w]
+    where: >-
+      2*w - s < 5 and s >= 1 and (((s - w) % 4 == 1 and (s % 8 == 0 or s % 8 == 2)) or ((s - w) % 4 == 2 and (s % 8 == 1 or s % 8 == 3)))
+    source: {s: s, w: w}
+    base: {id: R}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    conclusion: atlas
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        surjects_onto: ['\mathbb{Z}/2']
+        note: 'the image in the homotopy of $ko_{C_2}$, by $C_2$-realization; 2-completed'
+    statement: >-
+      **2-completed.** If the coweight $s-w$ is $\equiv1$ mod $4$ and $s\equiv0,2$ mod $8$, or $s-w\equiv2$ mod $4$ and $s\equiv1,3$ mod $8$, and $s\geq1$, $2w-s<5$, then $\hat\pi_{s,w}$ over $\mathbb{R}$ maps onto $\mathbb{Z}/2$. This group is the image of the $C_2$-equivariant stem in $\pi_{s,w}ko_{C_2}$ (Kong, Ma, Xu and Zhang), and in this range realization is an isomorphism from the stem over $\mathbb{R}$ to the $C_2$-equivariant one. The groups themselves are not determined.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: contributory}
+    citations:
+      - {ref: KongMaXuZhang2026, locator: 'Theorem 1.1 (v1, p. 4)', note: 'the image of the C₂-equivariant stems in the homotopy of ko_{C₂}'}
+      - {ref: KongMaXuZhang2026, locator: 'Proposition 3.3 with Table 4 (v1, pp. 14–15); Proposition 3.4 with Table 5 (pp. 16–17)', note: 'the coweights ≡ 1 and ≡ 2 mod 4'}
+      - {ref: BelmontGuillouIsaksen2020, locator: 'Theorem 1.1(1) (v1, p. 2)', note: 'realization is an isomorphism for 2w − s < 5, (s,w) ≠ (0,2)'}
+      - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574)', note: 'over R the completion at 2 and η of the sphere is its 2-completion'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Theorem 1.1, both propositions and both tables read as rendered. The lower bound shown here does not depend on this preprint or on the one it builds on: `research/c2-lower-bounds-ko.md` has a proof of our own, unrefereed, read by two Claude readers. That the image is not larger rests on the preprint, which is not refereed and takes families of elements from a second one that we did not check. Compared with every cell of the atlas in which the image is not zero and the group is known, over $C_2$ and, through realization, over $\mathbb{R}$: no group is too small. The step from $C_2$ to $\mathbb{R}$ is ours.
+    added: '2026-12-26'
+    localization: {kind: completion, at: 2}
+  - id: kmxz_ko_image_z2_squared_c2
+    atlas: c2_stable
+    title: '$(\mathbb{Z}/2)^2$ in the image of the $C_2$-equivariant stems in $ko_{C_2}$'
+    params: [s, w]
+    where: >-
+      s >= 1 and (((s - w) % 4 == 1 and s % 8 == 1) or ((s - w) % 4 == 2 and s % 8 == 2))
+    source: {s: s, w: w}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        surjects_onto: ['(\mathbb{Z}/2)^{2}']
+        note: 'the image in the homotopy of $ko_{C_2}$ (Kong–Ma–Xu–Zhang)'
+    statement: >-
+      **2-completed.** If $s-w\equiv1$ mod $4$ and $s\equiv1$ mod $8$, or $s-w\equiv2$ mod $4$ and $s\equiv2$ mod $8$, and $s\geq1$, the image of $\pi^{C_2}_{s,w}$ in $\pi_{s,w}ko_{C_2}$ is $(\mathbb{Z}/2)^2$. The groups themselves are not determined. For the coweights $s-w\equiv3$ mod $4$ see the note `c2_stems_elements_of_large_order`.
+    sketch: >-
+      Here $s\neq0$ and $s\neq w$, so the integral group $\pi^{C_2}_{s,w}$ is finite. It maps onto its 2-completion, and so onto the image too.
+    techniques:
+      - {id: adams_spectral_sequence, role: contributory}
+    citations:
+      - {ref: KongMaXuZhang2026, locator: 'Theorem 1.1 (v1, p. 4)', note: 'the image of the C₂-equivariant stems in the homotopy of ko_{C₂}'}
+      - {ref: KongMaXuZhang2026, locator: 'Proposition 3.3 with Table 4 (v1, pp. 14–15); Proposition 3.4 with Table 5 (pp. 16–17)', note: 'the coweights ≡ 1 and ≡ 2 mod 4'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Theorem 1.1, both propositions and both tables read as rendered. The lower bound shown here does not depend on this preprint or on the one it builds on: `research/c2-lower-bounds-ko.md` has a proof of our own, unrefereed, read by two Claude readers. That the image is not larger rests on the preprint, which is not refereed and takes families of elements from a second one that we did not check. Compared with every cell of the atlas in which the image is not zero and the group is known, over $C_2$ and, through realization, over $\mathbb{R}$: no group is too small. That the integral group maps onto the image is our step.
+    added: '2026-12-26'
+    localization: {kind: completion, at: 2}
+  - id: kmxz_ko_image_z2_squared_r
+    atlas: motivic_stable
+    title: '$(\mathbb{Z}/2)^2$ as a quotient of stems over $\mathbb{R}$, from $ko_{C_2}$'
+    params: [s, w]
+    where: >-
+      2*w - s < 5 and s >= 1 and (((s - w) % 4 == 1 and s % 8 == 1) or ((s - w) % 4 == 2 and s % 8 == 2))
+    source: {s: s, w: w}
+    base: {id: R}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    conclusion: atlas
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        surjects_onto: ['(\mathbb{Z}/2)^{2}']
+        note: 'the image in the homotopy of $ko_{C_2}$, by $C_2$-realization; 2-completed'
+    statement: >-
+      **2-completed.** If $s-w\equiv1$ mod $4$ and $s\equiv1$ mod $8$, or $s-w\equiv2$ mod $4$ and $s\equiv2$ mod $8$, and $s\geq1$, $2w-s<5$, then $\hat\pi_{s,w}$ over $\mathbb{R}$ maps onto $(\mathbb{Z}/2)^2$. This group is the image of the $C_2$-equivariant stem in $\pi_{s,w}ko_{C_2}$ (Kong, Ma, Xu and Zhang), and in this range realization is an isomorphism from the stem over $\mathbb{R}$ to the $C_2$-equivariant one. The groups themselves are not determined.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: contributory}
+    citations:
+      - {ref: KongMaXuZhang2026, locator: 'Theorem 1.1 (v1, p. 4)', note: 'the image of the C₂-equivariant stems in the homotopy of ko_{C₂}'}
+      - {ref: KongMaXuZhang2026, locator: 'Proposition 3.3 with Table 4 (v1, pp. 14–15); Proposition 3.4 with Table 5 (pp. 16–17)', note: 'the coweights ≡ 1 and ≡ 2 mod 4'}
+      - {ref: BelmontGuillouIsaksen2020, locator: 'Theorem 1.1(1) (v1, p. 2)', note: 'realization is an isomorphism for 2w − s < 5, (s,w) ≠ (0,2)'}
+      - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574)', note: 'over R the completion at 2 and η of the sphere is its 2-completion'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Theorem 1.1, both propositions and both tables read as rendered. The lower bound shown here does not depend on this preprint or on the one it builds on: `research/c2-lower-bounds-ko.md` has a proof of our own, unrefereed, read by two Claude readers. That the image is not larger rests on the preprint, which is not refereed and takes families of elements from a second one that we did not check. Compared with every cell of the atlas in which the image is not zero and the group is known, over $C_2$ and, through realization, over $\mathbb{R}$: no group is too small. The step from $C_2$ to $\mathbb{R}$ is ours.
+    added: '2026-12-26'
+    localization: {kind: completion, at: 2}
+  - id: quigley_v1_periodic_tau_eta2_r
+    atlas: motivic_stable
+    title: '$v_1^{4i}\tau\eta^2$ is nonzero over $\mathbb{R}$'
+    params: [i]
+    where: >-
+      i >= 1
+    source: {s: 8*i + 2, w: 4*i + 1}
+    base: {id: R}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        nonzero: true
+        note: 'nonzero: contains the class $v_1^{4i}\tau\eta^2$ (Quigley); 2-completed'
+    statement: >-
+      **2-completed.** For every $i\geq0$ the class $v_1^{4i}\tau\eta^2\in\hat\pi_{8i+2,4i+1}$ over $\mathbb{R}$, detected by $P^i\tau h_1^2$, is nonzero: over $\mathbb{C}$ it becomes the class of the same name. The groups themselves are not determined. The family starts at $i=1$; for $i=0$ the group is known.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+      - {id: rho_bockstein_spectral_sequence, role: contributory}
+    citations:
+      - {ref: Quigley2021RealMahowald, locator: 'Proposition 5.5 and its proof (v2, pp. 23–24); Definition 5.6 (p. 24)', note: 'P^i τh₁^j, j = 2, 3, survives in the Adams spectral sequence over R'}
+      - {ref: Quigley2019Mahowald, locator: 'Theorem 4.5 (2) (v2, p. 13)', note: 'the same over every field of characteristic 0; by the same author, so not an independent source'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        The statements and the proof read as rendered, pp. 23–24. The bidegree is ours, from $P=(8,4)$, $h_1=(1,1)$, $\tau=(0,-1)$ in (stem, weight); it agrees with the tridegree $(8i+j,4i+j,4i+j-1)$ in the proof of Proposition 5.5. Independently: `research/c2-lower-bounds-ko.md`, §3 (ours, unrefereed), constructs an element of this group over $C_2$, and by realization over $\mathbb{R}$, whose underlying class is $\eta\mu_{8i+1}\neq0$; that it is the class named here is not shown. For $i=1$ the known 2-completed group over $\mathbb{R}$ is not zero.
+    added: '2026-12-26'
+    localization: {kind: completion, at: 2}
+  - id: quigley_v1_periodic_tau_eta3_r
+    atlas: motivic_stable
+    title: '$v_1^{4i}\tau\eta^3$ is nonzero over $\mathbb{R}$'
+    params: [i]
+    where: >-
+      i >= 1
+    source: {s: 8*i + 3, w: 4*i + 2}
+    base: {id: R}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        nonzero: true
+        note: 'nonzero: contains the class $v_1^{4i}\tau\eta^3$ (Quigley); 2-completed'
+    statement: >-
+      **2-completed.** For every $i\geq0$ the class $v_1^{4i}\tau\eta^3\in\hat\pi_{8i+3,4i+2}$ over $\mathbb{R}$, detected by $P^i\tau h_1^3$, is nonzero: over $\mathbb{C}$ it becomes the class of the same name. The groups themselves are not determined. The family starts at $i=1$; for $i=0$ the group is known.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+      - {id: rho_bockstein_spectral_sequence, role: contributory}
+    citations:
+      - {ref: Quigley2021RealMahowald, locator: 'Proposition 5.5 and its proof (v2, pp. 23–24); Definition 5.6 (p. 24)', note: 'P^i τh₁^j, j = 2, 3, survives in the Adams spectral sequence over R'}
+      - {ref: Quigley2019Mahowald, locator: 'Theorem 4.5 (2) (v2, p. 13)', note: 'the same over every field of characteristic 0; by the same author, so not an independent source'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        The statements and the proof read as rendered, pp. 23–24. The bidegree is ours, from $P=(8,4)$, $h_1=(1,1)$, $\tau=(0,-1)$ in (stem, weight); it agrees with the tridegree $(8i+j,4i+j,4i+j-1)$ in the proof of Proposition 5.5. Independently: `research/c2-lower-bounds-ko.md`, §3 (ours, unrefereed), constructs an element of this group over $C_2$, and by realization over $\mathbb{R}$, whose underlying class is $\eta^2\mu_{8i+1}\neq0$; that it is the class named here is not shown. For $i=1$ the known 2-completed group over $\mathbb{R}$ is not zero.
+    added: '2026-12-26'
+    localization: {kind: completion, at: 2}
+  - id: quigley_v1_periodic_tau_eta3_c2
+    atlas: c2_stable
+    title: '$v_1^{4i}\tau\eta^3$ is nonzero over $C_2$'
+    params: [i]
+    where: >-
+      i >= 1
+    source: {s: 8*i + 3, w: 4*i + 2}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        nonzero: true
+        note: 'nonzero: contains the class $v_1^{4i}\tau\eta^3$ (Quigley)'
+    statement: >-
+      **2-completed.** For every $i\geq0$ there is a nonzero class $v_1^{4i}\tau\eta^3\in\pi^{C_2}_{8i+3,4i+2}$, the realization of the class of the same name over $\mathbb{R}$. Its underlying map is the classical nonzero class $v_1^{4i}\eta^3\in\pi^s_{8i+3}$, which is in the image of $J$. The groups themselves are not determined. The family starts at $i=1$; for $i=0$ the group is known.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+      - {id: rho_bockstein_spectral_sequence, role: contributory}
+    citations:
+      - {ref: Quigley2021RealMahowald, locator: 'Proposition 5.5 and its proof (v2, pp. 23–24); Definition 5.6 (p. 24)', note: 'P^i τh₁^j, j = 2, 3, survives in the Adams spectral sequence over R'}
+      - {ref: Quigley2021RealMahowald, locator: 'Definition 5.7 and Corollary 5.8 (v2, p. 24)', note: 'the classes over C₂ and why they are nonzero'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        The statements and the proof read as rendered, pp. 23–24. The bidegree is ours, from $P=(8,4)$, $h_1=(1,1)$, $\tau=(0,-1)$ in (stem, weight); it agrees with the tridegree $(8i+j,4i+j,4i+j-1)$ in the proof of Proposition 5.5. Independently: `research/c2-lower-bounds-ko.md`, §3 (ours, unrefereed), constructs an element of this group over $C_2$, whose underlying class is $\eta^2\mu_{8i+1}\neq0$; that it is the class named here is not shown. For $i=1$ the known 2-completed group over $\mathbb{R}$ is not zero. The group is finite, since $s\neq0$ and $s\neq w$, so the integral group is not zero either (our step).
+    added: '2026-12-26'
     localization: {kind: completion, at: 2}
   - id: davies_144_periodic_3_primary
     atlas: classical_stable
@@ -26772,7 +27343,7 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      $\pi_{s,w}$ of the 2-completed motivic sphere over $\mathbb{C}$ in 19 degrees with $w>\frac12s+1$, where the groups are not those of the classical stem. The Adams differentials are in Isaksen's tables; he does not list the groups. That they determine these is our conclusion.
+      $\pi_{s,w}$ of the 2-completed motivic sphere over $\mathbb{C}$ in 19 degrees with $w>\frac12s+1$, where realization need not be an isomorphism. The Adams differentials are in Isaksen's tables; he does not list the groups. That they determine these is our conclusion.
     sketch: >-
       The differentials $d_2(h_4)=h_0h_3^2$, $d_2(e_0)=h_1^2d_0$, $d_2(f_0)=h_0^2e_0$, $d_3(h_0h_4)=h_0d_0$ and their multiples leave the classes of the generators named. No extension by $2$ can hide: a product with $\eta$ has order $2$, as has $\nu\kappa$, for $2\kappa=0$. The element $2\bar\sigma$ is $0$ or $\eta^2\mu_{17}$, and $\eta\cdot2\bar\sigma=0$ while $\eta^3\mu_{17}\neq0$, so it is $0$. In the stem $20$ the class $h_0h_2e_0$ is not $0$, so $\{h_2e_0\}$ has order $4$. In the stems $21$ and $22$ the tables have no hidden extension by $2$; they begin in stem $23$.
     techniques: [{id: motivic_adams_spectral_sequence, role: primary}]
@@ -26799,10 +27370,54 @@ tables:
       - {source: {s: 15, w: 10}, value: {latex: '0', plain: '0'}}
       - {source: {s: 16, w: 10}, value: {latex: '0', plain: '0'}}
       - {source: {s: 17, w: 11}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 21, w: 12}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 21, w: 12}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\sigma^3', latex: '\eta\bar\kappa']}}
       - {source: {s: 21, w: 13}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^4\mu_{17}']}}
-      - {source: {s: 22, w: 13}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 22, w: 13}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\nu\bar\sigma', latex: '\eta^2\bar\kappa']}}
       - {source: {s: 22, w: 14}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^5\mu_{17}']}}
+    localization: {kind: completion, at: 2, note: 'the 2-complete motivic stable homotopy ring over $\mathbb{C}$ (Isaksen, §1.7 (7))'}
+  - id: c_motivic_stems_23_to_30_high_weights
+    atlas: motivic_stable
+    title: Stems 23 to 30 over $\mathbb{C}$, in high weights
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\pi_{s,w}$ of the 2-completed motivic sphere over $\mathbb{C}$ in 19 degrees with $w>\frac12s+1$, where realization need not be an isomorphism. The Adams differentials and the hidden extensions are in the tables of Isaksen and of Isaksen, Wang and Xu; they do not list the groups. That the tables determine these is our conclusion, and nobody has refereed it. Here $\{h_2g\}$ is the element $x$ with $\tau x=\nu\bar\kappa$, and $\{h_1h_3g\}$ the element $y$ with $\tau y=\kappa^2$ and $\eta^2y=0$.
+    sketch: >-
+      (1) The printed differentials and their multiples by $\tau$, $h_0$, $h_1$, $h_2$ leave the classes that detect the generators named and, in stem 23, their multiples by $2$, and no others in these degrees; so the order of each group is known. (2) In stem 23 extensions by $2$ are hidden from $h_0h_2g$ to $h_1c_0d_0$ and from $\tau h_0h_2g$ to $Ph_1d_0$. So in the degree $(23,14)$ the classes $h_2g$, $h_0h_2g$, $h_1c_0d_0$ give $\mathbb{Z}/8$; in $(23,13)$ the classes $\tau h_2g$, $\tau h_0h_2g$, $Ph_1d_0$ give $\mathbb{Z}/8$ and $h_4c_0$, which detects $\sigma\eta_4$ of order $2$, a second summand. (3) In the other degrees each class detects one generator named, and these have order $2$: a group with one class has order $2$; products with $\eta$, $\nu^2$ or $\kappa$ are killed by $2$; and $2\{h_1h_3g\}$ is $0$ or $\eta^5\rho_{23}$, but $\eta$ kills it and $\eta^6\rho_{23}\neq0$. So the groups are sums of $\mathbb{Z}/2$, one for each class.
+    techniques: [{id: motivic_adams_spectral_sequence, role: primary}]
+    citations:
+      - {ref: IsaksenWangXu2023, locator: '§8, Tables 4, 6 and 7 (v3, pp. 101, 110, 113)', note: 'the Adams differentials d₂, d₃ and d₄ from the stems up to 31'}
+      - {ref: IsaksenWangXu2023, locator: 'Theorems 5.1, 5.7, 5.37, 5.58 and 5.68 with Tables 8 and 9 (v3, pp. 35, 36, 43, 47, 50, 115)', note: 'on the generators not listed the differentials are zero; the first d₅ comes from stem 56, the first later one from stem 68'}
+      - {ref: IsaksenWangXu2023, locator: '§8, Table 15 (v3, p. 125)', note: 'the hidden extensions by 2; those in stem 23 are the only ones before stem 40'}
+      - {ref: IsaksenWangXu2023, locator: 'Theorem 7.14 with Table 17 (v3, pp. 68, 126)', note: 'the possible hidden extensions by 2 that are not decided: none before stem 59'}
+      - {ref: Isaksen2019StableStems, locator: 'Tables 8, 20 and 21 (v2, pp. 99, 115, 116)', role: confirmation, note: 'the same differentials; Δh₂² is called r'}
+      - {ref: Isaksen2019StableStems, locator: 'Proposition 4.1.14 with Table 27 (v2, pp. 52, 121); Lemma 4.2.17 (v2, pp. 57–58)', note: 'the hidden extensions by 2, and that there are no others to stem 59 but for two possible ones, in the stems 51 and 59'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the tables and theorems read on the rendered pages. The groups are ours; they are what the differentials and extensions leave of our table of Ext over $\mathbb{C}$, and their orders fit the exact sequence with the homotopy of the cofibre of $\tau$, which another program computed (tests/test_ext_motivic_c_adams.py). The numbered argument is in research/c-motivic-stems-23-to-30.md; a second Claude reading computed the groups before it read the argument, and they agree'}
+    added: '2026-12-26'
+    cells:
+      - {source: {s: 23, w: 14}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8', generators: [latex: '\{h_2g\}']}}
+      - {source: {s: 23, w: 13}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2', generators: [latex: '\nu\bar\kappa', latex: '\sigma\eta_4']}}
+      - {source: {s: 24, w: 15}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 24, w: 14}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta\sigma\eta_4']}}
+      - {source: {s: 25, w: 16}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 25, w: 15}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^2\sigma\eta_4']}}
+      - {source: {s: 25, w: 14}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^2\rho_{23}']}}
+      - {source: {s: 26, w: 16}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\nu\{h_2g\}']}}
+      - {source: {s: 26, w: 15}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\nu^2\bar\kappa', latex: '\eta^3\rho_{23}']}}
+      - {source: {s: 27, w: 17}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 27, w: 16}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^4\rho_{23}']}}
+      - {source: {s: 27, w: 15}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^2\mu_{25}']}}
+      - {source: {s: 28, w: 17}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\{h_1h_3g\}', latex: '\eta^5\rho_{23}']}}
+      - {source: {s: 28, w: 16}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\kappa^2', latex: '\eta^3\mu_{25}']}}
+      - {source: {s: 29, w: 18}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\nu^2\{h_2g\}', latex: '\eta^6\rho_{23}']}}
+      - {source: {s: 29, w: 17}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\eta\kappa^2', latex: '\eta^4\mu_{25}']}}
+      - {source: {s: 29, w: 16}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 30, w: 18}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^5\mu_{25}']}}
+      - {source: {s: 30, w: 17}, value: {latex: '0', plain: '0'}}
     localization: {kind: completion, at: 2, note: 'the 2-complete motivic stable homotopy ring over $\mathbb{C}$ (Isaksen, §1.7 (7))'}
   - id: dugger_isaksen_r_motivic_mw_stems_0_3
     atlas: motivic_stable
@@ -43628,6 +44243,114 @@ element_tables:
       - {name: '\{h_2e_0\}', source: {s: 20, w: 12}, order: 4, basis: true, filtration: 5, detected_by: {class: 'h2 e0'}, realizes_to: '2\bar\kappa', note: 'no source we read names it; an element with $\tau x=2\bar\kappa$ and $2x=\nu^2\kappa$'}
       - {name: '\nu^2\kappa', source: {s: 20, w: 12}, order: 2, filtration: 6, detected_by: {class: 'h0 h2 e0'}, realizes_to: '4\bar\kappa'}
       - {name: '\bar\kappa', source: {s: 20, w: 11}, order: 8, basis: true, filtration: 4, detected_by: {class: 't g'}, realizes_to: '\bar\kappa'}
+  - id: c_motivic_elements_21_to_30
+    atlas: motivic_stable
+    title: Generators of the $\mathbb{C}$-motivic stable stems 21 to 30
+    base: {id: C}
+    localization: {kind: completion, at: 2, note: 'the 2-complete motivic stable homotopy ring over $\mathbb{C}$ (Isaksen, §1.7 (7))'}
+    status: proved
+    statement: >-
+      **Generators of the 2-completed groups, not of the integral ones.** The table `c_motivic_elements_to_20` continued to the stems $21\leq s\leq30$, with the same rule: each generator stands once, in the highest weight in which it exists, and in the lower weights stand its multiples by $\tau$, if it realizes to one of our generators of the classical stem. Four multiples
+      by $\tau$ are not seen on the last page of the Adams spectral sequence, where $\tau$ kills the class: $\tau\eta^2\bar\kappa$ is detected by $Pd_0$, $\tau\cdot4\{h_2g\}=4\nu\bar\kappa$ by $Ph_1d_0$, $\tau\{h_1h_3g\}=\kappa^2$ and $\tau\nu^2\{h_2g\}=\eta\kappa^2$. The element $\nu^2\{h_2g\}$ is the only one here that realizes to $0$ while $\tau$ does not kill it; $\tau^2$ does. Also $\tau\eta^2\mu_{25}=4\zeta_{27}$. All
+      other elements that realize to $0$ are killed by $\tau$.
+
+      The names $\{h_2g\}$ and $\{h_1h_3g\}$ are ours, after the classes. The orders, the realizations, the multiples by $\tau$ and the equations between elements are our conclusions, not read in a source, and nobody has refereed them. For $w\leq\frac12s+1$ realization is an isomorphism onto the 2-completed classical stem (Gheorghe–Isaksen, Theorem 4.5), so the classical
+      generators give those of $\pi_{s,w}$, and an element of such a degree is $0$ if it realizes to $0$; this gives $\tau\eta^3\rho_{23}=0$ and $\tau\eta^3\mu_{25}=0$, as $\eta^3=4\nu$ and the classical stems 26 and 28 have no element of order $4$. Also $\tau\eta^2\sigma\eta_4=0$, as the group in the degree $(25,14)$ is generated by $\eta^2\rho_{23}$, and $\eta$ kills the first ($\tau\eta^3\sigma\eta_4=4\nu\sigma\eta_4=0$) but not the second; and $\tau^2\nu^2\{h_2g\}=0$, as the group in the degree $(29,16)$ is $0$. In higher weights the classes come from the table
+      `c_motivic_stems_23_to_30_high_weights`. The multiples of $\rho_{23}$ and $\mu_{25}$ by powers of $\eta$ are never zero, so an element that a power of $\eta$ kills is none of them; this gives $2\{h_1h_3g\}=0$, and the equations $\tau\{h_1h_3g\}=\kappa^2$ and $\eta\{h_1h_3g\}=\nu^2\{h_2g\}$ exactly and not only up to higher filtration:
+      both sides are detected by the same class, and $\eta^2$ kills both, since $\eta\nu=0$ and $\eta^2\kappa=0$ (the group in the degree $(16,10)$ is $0$). So $\nu^3\bar\kappa=\nu^2\tau\{h_2g\}=\tau\eta\{h_1h_3g\}=\eta\kappa^2$.
+    citations:
+      - {ref: Isaksen2019StableStems, locator: 'Table 1 (v2, p. 95)', role: original, note: 'names, degrees and classes of κ̄, ρ₂₃, η₄, σ̄, θ₄ and of the families μ and ζ'}
+      - {ref: IsaksenWangXu2023, locator: '§8, Tables 1, 4, 6 and 7 (v3, pp. 97, 101, 110, 113)', note: 'the same names, and the differentials'}
+      - {ref: IsaksenWangXu2023, locator: '§8, Tables 14, 15, 18 and 21 (v3, pp. 123, 125, 127, 131)', note: 'the hidden extensions by τ, 2, η and ν'}
+      - {ref: Isaksen2019StableStems, locator: 'Tables 25, 27, 29 and 31 (v2, pp. 120–122); Lemma 4.2.16 (v2, p. 57)', role: confirmation, note: 'the same hidden extensions; ση₄ is detected by h₄c₀'}
+      - {ref: GheorgheIsaksen2016, locator: 'Theorem 4.5 (v1, p. 6)', note: 'multiplication by τ and realization are isomorphisms for w ≤ s/2 + 1, s > 0'}
+      - {ref: GheorgheIsaksen2016, locator: 'Theorem 4.8 (v1, p. 6)', note: 'above the line w = 3s/5 + 1 multiplication by η is an isomorphism'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the rows of the tables named and Theorems 4.5 and 4.8 read on the rendered pages. The rest is ours; tests/test_c_motivic_elements.py compares it, cell by cell, with the last page of the Adams spectral sequence, with the values of the atlas and with the classical generators. The numbered argument is in research/c-motivic-stems-23-to-30.md; a second Claude reading found the same rows'}
+    added: '2026-12-26'
+    ext: iwx-motivic-c-e2-2
+    elements:
+      - {name: '\eta^{21}', source: {s: 21, w: 21}, order: 2, basis: true, filtration: 21, realizes_to: '0'}
+      - {name: '\eta^{13}\varepsilon', source: {s: 21, w: 18}, order: 2, basis: true, filtration: 16, realizes_to: '0'}
+      - {name: '\eta^{12}\mu_9', source: {s: 21, w: 17}, order: 2, basis: true, filtration: 17, realizes_to: '0'}
+      - {name: '\eta^6\rho_{15}', source: {s: 21, w: 14}, order: 2, basis: true, filtration: 12, realizes_to: '0'}
+      - {name: '\eta^4\mu_{17}', source: {s: 21, w: 13}, order: 2, basis: true, filtration: 13, realizes_to: '0'}
+      - {name: '\sigma^3', source: {s: 21, w: 12}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h2^2 h4'}, realizes_to: '\sigma^3'}
+      - {name: '\eta\bar\kappa', source: {s: 21, w: 12}, order: 2, basis: true, filtration: 5, detected_by: {class: 't h1 g'}, realizes_to: '\eta\bar\kappa'}
+      - {name: '\eta^{22}', source: {s: 22, w: 22}, order: 2, basis: true, filtration: 22, realizes_to: '0'}
+      - {name: '\eta^{14}\varepsilon', source: {s: 22, w: 19}, order: 2, basis: true, filtration: 17, realizes_to: '0'}
+      - {name: '\eta^{13}\mu_9', source: {s: 22, w: 18}, order: 2, basis: true, filtration: 18, realizes_to: '0'}
+      - {name: '\eta^7\rho_{15}', source: {s: 22, w: 15}, order: 2, basis: true, filtration: 13, realizes_to: '0'}
+      - {name: '\eta^5\mu_{17}', source: {s: 22, w: 14}, order: 2, basis: true, filtration: 14, realizes_to: '0'}
+      - {name: '\nu\bar\sigma', source: {s: 22, w: 13}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h2 c1'}, realizes_to: '\nu\bar\sigma'}
+      - {name: '\eta^2\bar\kappa', aliases: ['\varepsilon\kappa'], source: {s: 22, w: 13}, order: 2, basis: true, filtration: 7, detected_by: {class: 'c0 d0'}, realizes_to: '\eta^2\bar\kappa', note: 'detected by $c_0d_0$, a class that $\tau$ kills; its multiple $\tau\eta^2\bar\kappa$ is not zero and is detected by $Pd_0$'}
+      - {name: '\eta^{23}', source: {s: 23, w: 23}, order: 2, basis: true, filtration: 23, realizes_to: '0'}
+      - {name: '\eta^{15}\varepsilon', source: {s: 23, w: 20}, order: 2, basis: true, filtration: 18, realizes_to: '0'}
+      - {name: '\eta^{14}\mu_9', source: {s: 23, w: 19}, order: 2, basis: true, filtration: 19, realizes_to: '0'}
+      - {name: '\eta^8\rho_{15}', source: {s: 23, w: 16}, order: 2, basis: true, filtration: 14, realizes_to: '0'}
+      - {name: '\eta^6\mu_{17}', source: {s: 23, w: 15}, order: 2, basis: true, filtration: 15, realizes_to: '0'}
+      - {name: '\{h_2g\}', source: {s: 23, w: 14}, order: 8, basis: true, filtration: 5, detected_by: {class: 'h2 g'}, realizes_to: '\nu\bar\kappa', note: 'the element $x$ with $\tau x=\nu\bar\kappa$; there is one, as $\tau$ is injective on this group'}
+      - {name: '4\{h_2g\}', aliases: ['\eta^3\bar\kappa'], source: {s: 23, w: 14}, order: 2, filtration: 8, realizes_to: '4\nu\bar\kappa', note: 'detected by $h_1c_0d_0$'}
+      - {name: '\nu\bar\kappa', source: {s: 23, w: 13}, order: 8, filtration: 5, realizes_to: '\nu\bar\kappa', note: 'the multiple $\tau\{h_2g\}$'}
+      - {name: '\sigma\eta_4', source: {s: 23, w: 13}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h4 c0'}, realizes_to: '\eta^*\sigma'}
+      - {name: '\rho_{23}', source: {s: 23, w: 12}, order: 16, basis: true, filtration: 9, detected_by: {class: 'h0^2 i'}, realizes_to: '\rho_{23}', note: 'Isaksen, Wang and Xu take an element detected by $h_0^2i+\tau Ph_1d_0$; up to higher filtration the two differ by $4\tau\nu\bar\kappa$'}
+      - {name: '\eta^{24}', source: {s: 24, w: 24}, order: 2, basis: true, filtration: 24, realizes_to: '0'}
+      - {name: '\eta^{16}\varepsilon', source: {s: 24, w: 21}, order: 2, basis: true, filtration: 19, realizes_to: '0'}
+      - {name: '\eta^{15}\mu_9', source: {s: 24, w: 20}, order: 2, basis: true, filtration: 20, realizes_to: '0'}
+      - {name: '\eta^9\rho_{15}', source: {s: 24, w: 17}, order: 2, basis: true, filtration: 15, realizes_to: '0'}
+      - {name: '\eta^7\mu_{17}', source: {s: 24, w: 16}, order: 2, basis: true, filtration: 16, realizes_to: '0'}
+      - {name: '\eta\sigma\eta_4', source: {s: 24, w: 14}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 h4 c0'}, realizes_to: '\eta\eta^*\sigma'}
+      - {name: '\eta\rho_{23}', source: {s: 24, w: 13}, order: 2, basis: true, filtration: 11, detected_by: {class: 'P^2 c0'}, realizes_to: '\eta\rho_{23}'}
+      - {name: '\eta^{25}', source: {s: 25, w: 25}, order: 2, basis: true, filtration: 25, realizes_to: '0'}
+      - {name: '\eta^{17}\varepsilon', source: {s: 25, w: 22}, order: 2, basis: true, filtration: 20, realizes_to: '0'}
+      - {name: '\eta^{16}\mu_9', source: {s: 25, w: 21}, order: 2, basis: true, filtration: 21, realizes_to: '0'}
+      - {name: '\eta^{10}\rho_{15}', source: {s: 25, w: 18}, order: 2, basis: true, filtration: 16, realizes_to: '0'}
+      - {name: '\eta^8\mu_{17}', source: {s: 25, w: 17}, order: 2, basis: true, filtration: 17, realizes_to: '0'}
+      - {name: '\eta^2\sigma\eta_4', aliases: ['\nu^2\bar\sigma'], source: {s: 25, w: 15}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h1^2 h4 c0'}, realizes_to: '0'}
+      - {name: '\eta^2\rho_{23}', source: {s: 25, w: 14}, order: 2, basis: true, filtration: 12, detected_by: {class: 'P^2 h1 c0'}, realizes_to: '\eta^2\rho_{23}'}
+      - {name: '\mu_{25}', source: {s: 25, w: 13}, order: 2, basis: true, filtration: 13, detected_by: {class: 'P^3 h1'}, realizes_to: '\mu_{25}'}
+      - {name: '\eta^{26}', source: {s: 26, w: 26}, order: 2, basis: true, filtration: 26, realizes_to: '0'}
+      - {name: '\eta^{18}\varepsilon', source: {s: 26, w: 23}, order: 2, basis: true, filtration: 21, realizes_to: '0'}
+      - {name: '\eta^{17}\mu_9', source: {s: 26, w: 22}, order: 2, basis: true, filtration: 22, realizes_to: '0'}
+      - {name: '\eta^{11}\rho_{15}', source: {s: 26, w: 19}, order: 2, basis: true, filtration: 17, realizes_to: '0'}
+      - {name: '\eta^9\mu_{17}', source: {s: 26, w: 18}, order: 2, basis: true, filtration: 18, realizes_to: '0'}
+      - {name: '\nu\{h_2g\}', source: {s: 26, w: 16}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h2^2 g'}, realizes_to: '\nu^2\bar\kappa'}
+      - {name: '\eta^3\rho_{23}', source: {s: 26, w: 15}, order: 2, basis: true, filtration: 13, realizes_to: '0'}
+      - {name: '\nu^2\bar\kappa', source: {s: 26, w: 15}, order: 2, filtration: 6, realizes_to: '\nu^2\bar\kappa', note: 'the multiple $\tau\nu\{h_2g\}$'}
+      - {name: '\eta\mu_{25}', source: {s: 26, w: 14}, order: 2, basis: true, filtration: 14, detected_by: {class: 'P^3 h1^2'}, realizes_to: '\eta\mu_{25}'}
+      - {name: '\eta^{27}', source: {s: 27, w: 27}, order: 2, basis: true, filtration: 27, realizes_to: '0'}
+      - {name: '\eta^{19}\varepsilon', source: {s: 27, w: 24}, order: 2, basis: true, filtration: 22, realizes_to: '0'}
+      - {name: '\eta^{18}\mu_9', source: {s: 27, w: 23}, order: 2, basis: true, filtration: 23, realizes_to: '0'}
+      - {name: '\eta^{12}\rho_{15}', source: {s: 27, w: 20}, order: 2, basis: true, filtration: 18, realizes_to: '0'}
+      - {name: '\eta^{10}\mu_{17}', source: {s: 27, w: 19}, order: 2, basis: true, filtration: 19, realizes_to: '0'}
+      - {name: '\eta^4\rho_{23}', source: {s: 27, w: 16}, order: 2, basis: true, filtration: 14, realizes_to: '0'}
+      - {name: '\eta^2\mu_{25}', source: {s: 27, w: 15}, order: 2, basis: true, filtration: 15, detected_by: {class: 'P^3 h1^3'}, realizes_to: '4\zeta_{27}'}
+      - {name: '\zeta_{27}', source: {s: 27, w: 14}, order: 8, basis: true, filtration: 13, detected_by: {class: 'P^3 h2'}, realizes_to: '\zeta_{27}'}
+      - {name: '\eta^{28}', source: {s: 28, w: 28}, order: 2, basis: true, filtration: 28, realizes_to: '0'}
+      - {name: '\eta^{20}\varepsilon', source: {s: 28, w: 25}, order: 2, basis: true, filtration: 23, realizes_to: '0'}
+      - {name: '\eta^{19}\mu_9', source: {s: 28, w: 24}, order: 2, basis: true, filtration: 24, realizes_to: '0'}
+      - {name: '\eta^{13}\rho_{15}', source: {s: 28, w: 21}, order: 2, basis: true, filtration: 19, realizes_to: '0'}
+      - {name: '\eta^{11}\mu_{17}', source: {s: 28, w: 20}, order: 2, basis: true, filtration: 20, realizes_to: '0'}
+      - {name: '\eta^5\rho_{23}', source: {s: 28, w: 17}, order: 2, basis: true, filtration: 15, realizes_to: '0'}
+      - {name: '\{h_1h_3g\}', source: {s: 28, w: 17}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h1 h3 g'}, realizes_to: '\kappa^2', note: 'the element $y$ detected by $h_1h_3g$ with $\eta^2y=0$; the other one, $y+\eta^5\rho_{23}$, has all multiples by powers of $\eta$ nonzero. Then $\tau y=\kappa^2$'}
+      - {name: '\eta^3\mu_{25}', source: {s: 28, w: 16}, order: 2, basis: true, filtration: 16, realizes_to: '0'}
+      - {name: '\kappa^2', source: {s: 28, w: 16}, order: 2, filtration: 8, detected_by: {class: 'd0^2'}, realizes_to: '\kappa^2', note: 'the multiple $\tau\{h_1h_3g\}$'}
+      - {name: '\eta^{29}', source: {s: 29, w: 29}, order: 2, basis: true, filtration: 29, realizes_to: '0'}
+      - {name: '\eta^{21}\varepsilon', source: {s: 29, w: 26}, order: 2, basis: true, filtration: 24, realizes_to: '0'}
+      - {name: '\eta^{20}\mu_9', source: {s: 29, w: 25}, order: 2, basis: true, filtration: 25, realizes_to: '0'}
+      - {name: '\eta^{14}\rho_{15}', source: {s: 29, w: 22}, order: 2, basis: true, filtration: 20, realizes_to: '0'}
+      - {name: '\eta^{12}\mu_{17}', source: {s: 29, w: 21}, order: 2, basis: true, filtration: 21, realizes_to: '0'}
+      - {name: '\eta^6\rho_{23}', source: {s: 29, w: 18}, order: 2, basis: true, filtration: 16, realizes_to: '0'}
+      - {name: '\nu^2\{h_2g\}', aliases: ['\eta\{h_1h_3g\}'], source: {s: 29, w: 18}, order: 2, basis: true, filtration: 7, detected_by: {class: 'h1^2 h3 g'}, realizes_to: '0', tau_torsion: 2, note: 'realizes to $0$, but $\tau\nu^2\{h_2g\}=\eta\kappa^2$ is not zero; $\tau^2$ kills it'}
+      - {name: '\eta^4\mu_{25}', source: {s: 29, w: 17}, order: 2, basis: true, filtration: 17, realizes_to: '0'}
+      - {name: '\eta\kappa^2', aliases: ['\nu^3\bar\kappa'], source: {s: 29, w: 17}, order: 2, filtration: 9, detected_by: {class: 'h1 d0^2'}, realizes_to: '0', note: 'the multiple $\tau\nu^2\{h_2g\}$'}
+      - {name: '\eta^{30}', source: {s: 30, w: 30}, order: 2, basis: true, filtration: 30, realizes_to: '0'}
+      - {name: '\eta^{22}\varepsilon', source: {s: 30, w: 27}, order: 2, basis: true, filtration: 25, realizes_to: '0'}
+      - {name: '\eta^{21}\mu_9', source: {s: 30, w: 26}, order: 2, basis: true, filtration: 26, realizes_to: '0'}
+      - {name: '\eta^{15}\rho_{15}', source: {s: 30, w: 23}, order: 2, basis: true, filtration: 21, realizes_to: '0'}
+      - {name: '\eta^{13}\mu_{17}', source: {s: 30, w: 22}, order: 2, basis: true, filtration: 22, realizes_to: '0'}
+      - {name: '\eta^7\rho_{23}', source: {s: 30, w: 19}, order: 2, basis: true, filtration: 17, realizes_to: '0'}
+      - {name: '\eta^5\mu_{25}', source: {s: 30, w: 18}, order: 2, basis: true, filtration: 18, realizes_to: '0'}
+      - {name: '\theta_4', source: {s: 30, w: 16}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h4^2'}, realizes_to: '\theta_4'}
 real_forms:
   - id: exceptional_real_forms
     title: The non-compact real forms of $G_2$, $F_4$, $E_6$, $E_7$ and $E_8$
@@ -44241,6 +44964,62 @@ relations:
     citations:
       - {ref: Isaksen2019StableStems, locator: 'Table 34 (v2, p. 124)', note: 'printed as ν³ + η²σ = ηε, after Toda'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: c_motivic_product_tau_times_h1h3g
+    atlas: motivic_stable
+    title: '$\tau\cdot \{h_1h_3g\}=\kappa^2$'
+    base: {id: C}
+    kind: product
+    of: ['\tau', '\{h_1h_3g\}']
+    equals: '\kappa^2'
+    status: proved
+    statement: 'In the 2-completed groups over $\mathbb{C}$. The sources give the classes: a hidden extension by $\tau$ from $h_1h_3g$ to $d_0^2$. The equation is ours: $\tau\{h_1h_3g\}-\kappa^2$ has higher filtration, so it is $0$ or $\eta^3\mu_{25}$; $\eta^2$ kills it, and $\eta^5\mu_{25}\neq0$. The numbered argument is in research/c-motivic-stems-23-to-30.md.'
+    citations:
+      - {ref: IsaksenWangXu2023, locator: '§8, Table 14 (v3, p. 123)', note: 'from h₁h₃g to d₀²'}
+      - {ref: Isaksen2019StableStems, locator: 'Table 25 (v2, p. 120)', role: confirmation}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the rows read on the rendered pages; the step from the classes to the elements is ours'}
+    added: '2026-12-26'
+  - id: c_motivic_product_eta_times_eta_2_bar_kappa
+    atlas: motivic_stable
+    title: '$\eta\cdot \eta^2\bar\kappa=4\{h_2g\}$'
+    base: {id: C}
+    kind: product
+    of: ['\eta', '\eta^2\bar\kappa']
+    equals: '4\{h_2g\}'
+    status: proved
+    statement: 'In the 2-completed groups over $\mathbb{C}$. The sources give the classes: a hidden extension by $2$ from $h_0h_2g$ to $h_1c_0d_0$, and one by $\eta$ from $\tau h_1g$ to $c_0d_0$. Both sides are detected by $h_1c_0d_0$, and no class of higher filtration is left in this degree. The numbered argument is in research/c-motivic-stems-23-to-30.md.'
+    citations:
+      - {ref: IsaksenWangXu2023, locator: '§8, Tables 15 and 18 (v3, pp. 125, 127)', note: 'from h₀h₂g to h₁c₀d₀ by 2, from τh₁g to c₀d₀ by η'}
+      - {ref: Isaksen2019StableStems, locator: 'Tables 27 and 29 (v2, p. 121)', role: confirmation}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the rows read on the rendered pages; that they give the equation is ours'}
+    added: '2026-12-26'
+  - id: c_motivic_product_nu_times_nu_bar_sigma
+    atlas: motivic_stable
+    title: '$\nu\cdot \nu\bar\sigma=\eta^2\sigma\eta_4$'
+    base: {id: C}
+    kind: product
+    of: ['\nu', '\nu\bar\sigma']
+    equals: '\eta^2\sigma\eta_4'
+    status: proved
+    statement: 'In the 2-completed groups over $\mathbb{C}$. Both sides are detected by $h_1^2h_4c_0$, and the group in this degree is $\mathbb{Z}/2$. Realization sends both to $0$. The numbered argument is in research/c-motivic-stems-23-to-30.md.'
+    citations:
+      - {ref: IsaksenWangXu2023, locator: '§8, Table 21 (v3, p. 131)', note: 'from h₂c₁ to h₁²h₄c₀'}
+      - {ref: Isaksen2019StableStems, locator: 'Table 31 (v2, p. 122)', role: confirmation}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the rows read on the rendered pages; exact because the group is ℤ/2'}
+    added: '2026-12-26'
+  - id: c_motivic_product_nu_times_nu_2_bar_kappa
+    atlas: motivic_stable
+    title: '$\nu\cdot \nu^2\bar\kappa=\eta\kappa^2$'
+    base: {id: C}
+    kind: product
+    of: ['\nu', '\nu^2\bar\kappa']
+    equals: '\eta\kappa^2'
+    status: proved
+    statement: 'In the 2-completed groups over $\mathbb{C}$. The sources give the classes: a hidden extension by $\nu$ from $\tau h_2^2g$ to $h_1d_0^2$. The equation is ours: with $\nu\bar\kappa=\tau\{h_2g\}$, $\nu^2\{h_2g\}=\eta\{h_1h_3g\}$ and $\tau\{h_1h_3g\}=\kappa^2$ it is $\nu^3\bar\kappa=\tau\nu^2\{h_2g\}=\tau\eta\{h_1h_3g\}=\eta\kappa^2$. The numbered argument is in research/c-motivic-stems-23-to-30.md.'
+    citations:
+      - {ref: IsaksenWangXu2023, locator: '§8, Table 21 (v3, p. 131)', note: 'from τh₂²g to h₁d₀²'}
+      - {ref: Isaksen2019StableStems, locator: 'Table 31 (v2, p. 122)', role: confirmation}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the rows read on the rendered pages; the step from the classes to the elements is ours'}
     added: '2026-12-26'
 entries:
   - id: gm_pi_0_0
@@ -50812,7 +51591,7 @@ notes:
     kind: numerology
     title: 'Stems 30 to 32 at the prime 2 — $\theta_4$, $\eta_5$ and brackets'
     text: >-
-      These are the 2-primary summands outside the image of J and Adams's elements $\mu$.
+      These are the 2-primary summands of the stems 30 to 32 outside the image of J and Adams's elements $\mu$.
       Stem 30, $\mathbb{Z}/2$: the element $\theta_4=\langle\sigma^2,2,\sigma^2,2\rangle$ of Kervaire invariant one.
       Stem 31, $(\mathbb{Z}/2)^2$: $\eta\theta_4$, and $\{n\}$, which contains an element of the Toda bracket $\langle\nu,\sigma,\bar\kappa\rangle$.
       Stem 32, $(\mathbb{Z}/2)^3$: $\eta_5$ lies in $\langle\eta,2,\theta_4\rangle$ and belongs to Mahowald's family (note `eta_j_family`); $\kappa_1$ is detected by the class $d_1$, as is the bracket $\langle\eta,\sigma^2,\eta,\sigma^2\rangle$; and $\{q\}$ is seen by $\mathrm{tmf}$, where its image $\varepsilon_1$ is not zero.
@@ -50868,7 +51647,7 @@ notes:
     kind: numerology
     title: 'Stems 39 and 40 at the prime 2 — why $\mathbb{Z}/4$ in stem 40'
     text: >-
-      These are the 2-primary summands outside the image of J.
+      These are the 2-primary summands of the stems 39 and 40 outside the image of J.
       Stem 39, $(\mathbb{Z}/2)^5$: $\sigma\eta_5$ in $\{h_1h_3h_5\}$; $\sigma\kappa_1$ in $\{h_1e_1\}$; $\nu\{T\}=\bar\sigma\bar\kappa$; $\{h_5c_0\}$, which contains $\langle\varepsilon,2,\theta_4\rangle$; and $\{u\}$, whose image $\eta_1\kappa$ in $\mathrm{tmf}$ is not zero.
       Stem 40, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$: the $\mathbb{Z}/4$ is generated by $\bar\kappa^2$. Its image in $\mathrm{tmf}$ has order 4, so its order is at least 4, and $2\bar\kappa^2=\eta\{u\}$, an extension that the Adams spectral sequence hides. Two of the $\mathbb{Z}/2$ are products, $\eta\{h_1h_3h_5\}=\eta\sigma\eta_5$ and $\eta\{h_5c_0\}=\varepsilon\eta_5$. The set $\{Ph_1h_5\}$ contains $\langle\theta_4,2,\mu_9\rangle$. $\{f_1\}$ comes from a relation: since $\sigma\cdot\eta\theta_4=\nu\cdot\nu\kappa_1$ in stem 38, and $\eta$ annihilates both $\eta\theta_4$ and $\nu\kappa_1$, there is a matrix Toda bracket $\langle\eta,(\eta\theta_4,\nu\kappa_1),(\sigma,\nu)^T\rangle$, and Kochman finds his generator in it.
     about:
@@ -51040,7 +51819,7 @@ notes:
     kind: numerology
     title: 'Stems 64 and 65 at the prime 2 — products with $\theta_{4.5}$'
     text: >-
-      These are the 2-primary summands outside the image of J and the elements $\mu$.
+      These are the 2-primary summands of the stems 64 and 65 outside the image of J and the elements $\mu$.
       Stem 64, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$: $\eta_6$, in the bracket $\langle\eta,2,\theta_5\rangle$, generates the $\mathbb{Z}/4$, since $2\eta_6=\eta^2\theta_5$ is not zero. $\{h_2A'\}$ contains the bracket $\langle\nu,\eta,\kappa\theta_{4.5}\rangle$. $\{h_3Q_2\}$ contains $\eta$ times an element of $\{h_1H_1\}$, and $\eta\{X_2\}$ is a product too. For $\{h_2D_3\}$ and $\{q_1\}$ we know only the Adams spectral sequence as a reason.
       Stem 65, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^7$: $\{B_{23}\}$ contains $\bar\kappa\theta_{4.5}$. Its order is 4 because $2\bar\kappa$ lies in $\langle\nu,\eta,\eta\kappa\rangle$, and so $2\bar\kappa\theta_{4.5}=\nu\langle\eta,\eta\kappa,\theta_{4.5}\rangle$, which is not zero. Five more are products: $\eta\eta_6$, $\nu\theta_5$, $\nu\{h_5n\}$, $\eta\{h_3Q_2\}$ and $\eta\{q_1\}$. The last two are $\{\Delta h_1g^2\}$, which contains $\bar\kappa\{\Delta h_1g\}$, and $\{Ph_5j\}$; for both the image in $\mathrm{tmf}$ is not zero.
     about:
@@ -51057,7 +51836,7 @@ notes:
     kind: numerology
     title: 'Stems 66 to 68 at the prime 2 — why $\mathbb{Z}/8$ in stem 66'
     text: >-
-      These are the 2-primary summands outside the image of J and the elements $\mu$.
+      These are the 2-primary summands of the stems 66 to 68 outside the image of J and the elements $\mu$.
       Stem 66, $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^5$: the $\mathbb{Z}/8$ is generated by an element $x$ of $\{B_5+D_2'\}$. It has order 8 because $4x$ lies in the class with $\eta^2\{q_1\}$ and is not zero. For $x$ itself we know only the Adams spectral sequence as a reason. $\{r_1\}$ meets the fourfold bracket $\langle\eta^2,\theta_4,\eta^2,\theta_4\rangle$. The others are $\eta^2\eta_6$; $\nu\{X_2\}$; $\eta\{B_{23}\}$, in the class with $\eta\bar\kappa\theta_{4.5}$; and $\{d_0e_0m\}$, which contains $\eta\bar\kappa\{\Delta h_1g\}$, whose image in $\mathrm{tmf}$ is not zero.
       Stem 67, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$: $\nu\{h_2D_3\}$ and $\nu\{h_2A'\}$ are products. For $\{Q_3\}$, which generates the $\mathbb{Z}/4$, and for $\{C_{11}\}$ we know only the Adams spectral sequence as a reason.
       Stem 68, $(\mathbb{Z}/2)^3$: $\eta\{Q_3\}$ lies in the class that also detects $\nu^2\theta_5$; $\{h_3A'\}$ contains the bracket $\langle\sigma,\kappa,\eta\theta_{4.5}\rangle$; and $\nu\{Ph_5j\}$ is a product whose image in $\mathrm{tmf}$ is not zero.
@@ -51075,7 +51854,7 @@ notes:
     kind: numerology
     title: 'Stems 69 and 70 at the prime 2 — products and brackets with $\theta_5$'
     text: >-
-      These are the 2-primary summands outside the image of J and the elements $\mu$.
+      These are the 2-primary summands of the stems 69 and 70 outside the image of J and the elements $\mu$.
       Stem 69, $(\mathbb{Z}/2)^4$: $\{h_2^2h_6\}$ contains the bracket $\langle\nu^2,2,\theta_5\rangle$; $\{p'\}$ contains $\sigma\theta_5$; $\{h_3(E_1+C_0)\}$ contains $\sigma\{E_1+C_0\}$ and $\eta\{h_3A'\}$; and $\{h_2B_5+h_2D_2'\}$ contains $\nu\{B_5+D_2'\}$.
       Stem 70, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$: $\nu\{Q_3\}$ generates the $\mathbb{Z}/4$, and twice this element lies in the class that also detects $(\eta\sigma+\varepsilon)\theta_5$, which is not zero. $\{h_0^3h_3h_6\}$ meets the bracket $\langle8\sigma,2,\theta_5\rangle$, and $\{h_1D_3'\}$ the bracket $\langle\eta,\nu,\bar\kappa\theta_{4.5}\rangle$. The products are $\eta\{p'\}$, with $\eta\sigma\theta_5$; $\{h_1h_3H_1\}$, with $\sigma\{h_1H_1\}$; and $\nu\{C_{11}\}$. For $\{\Delta^2 h_1^2g\}$ the image $\eta_1^2\bar\kappa$ in $\mathrm{tmf}$ is not zero.
     about:
@@ -51092,7 +51871,7 @@ notes:
     kind: numerology
     title: 'Stems 71 to 73 at the prime 2 — why $\mathbb{Z}/8$ in stem 71'
     text: >-
-      These are the 2-primary summands outside the image of J and the elements $\mu$.
+      These are the 2-primary summands of the stems 71 to 73 outside the image of J and the elements $\mu$.
       Stem 71, $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$: an element $x$ of $\{\Delta^2 h_2g\}$ has order 8 because $4x$ lies in the class of $\eta\{\Delta^2 h_1^2g\}$, as $4\nu=\eta^3$ in stem 3. $\{h_6c_0\}$ contains the bracket $\langle\varepsilon,2,\theta_5\rangle$, of order 4 because its double $\eta\varepsilon\theta_5$ is not zero. Products: $\{h_1h_3h_6\}$ contains $\sigma\eta_6$, $\{\Delta h_2g_2\}$ contains $\eta\{h_1h_3H_1\}$, and $\{d_0Q_2\}$ contains $\eta\{h_1D_3'\}$. For $x$ itself and for $\{l_1\}$ and $\{\Delta^2 h_4c_0\}$ we know only the Adams spectral sequence as a reason.
       Stem 72, $(\mathbb{Z}/2)^7$: the sets $\{Ph_1h_6\}$, $\{h_4Q_2\}$ and $\{h_0d_0D_2\}$ meet the brackets $\langle\mu_9,2,\theta_5\rangle$, $\langle\sigma^2,2,\{T\},\bar\kappa\rangle$ and $\langle\bar\kappa\theta_{4.5},2\nu,\nu\rangle$; the others are the products $\eta\{h_1h_3h_6\}$ with $\eta\sigma\eta_6$, $\eta\{h_6c_0\}$ with $\varepsilon\eta_6$, $\eta\{\Delta^2 h_4c_0\}$, and $\bar\kappa^2\{q\}$ in $\{e_0gm\}$.
       Stem 73, $(\mathbb{Z}/2)^5$: all are products or sums of products. Beside $\eta\{Ph_1h_6\}$, $\{h_2^2Q_3\}$ contains $\nu^2\{Q_3\}$ and $\eta\varepsilon\eta_6$, which is $\zeta_{11}\theta_5$; $\{h_0h_4D_2\}$ contains $\eta\varepsilon\eta_6+\nu^2y$ for some $y$ in $\{Q_3\}$; $\{Md_0^2\}$ contains $\kappa^2\theta_{4.5}$; and $\{\Delta h_1d_0e_0^2\}$ contains $\eta\bar\kappa^2\{q\}$.
@@ -51112,7 +51891,7 @@ notes:
     kind: numerology
     title: 'Stems 74 to 76 at the prime 2 — why three $\mathbb{Z}/4$ in stem 74'
     text: >-
-      These are the 2-primary summands outside the image of J and the elements $\mu$.
+      These are the 2-primary summands of the stems 74 to 76 outside the image of J and the elements $\mu$.
       Stem 74, $(\mathbb{Z}/4)^3$: each has its own relation. $\{h_3n_1\}$ contains $\sigma\{Q_3\}$; twice an element of this set is $\theta_4\bar\kappa_2=\langle\bar\kappa_2,\sigma^2,2,\sigma^2\rangle2$, since $\theta_4=\langle\sigma^2,2,\sigma^2,2\rangle$. $\{\Delta^2 h_2^2g\}$ contains $\nu\{\Delta^2 h_2g\}$; twice it lies in the class of $\kappa\bar\kappa^3$. For $x$ in $\{Ph_0h_2h_6\}$, $2x$ lies in the class with $\eta^2\{Ph_1h_6\}$, as $4\zeta_{11}=\eta^2\mu_9$ in stem 11; for $x$ itself we know only the Adams spectral sequence as a reason.
       Stem 75, $\mathbb{Z}/2$: $\{h_0h_3d_2\}$ meets the bracket $\langle\sigma^2,\eta,\sigma^2,\bar\kappa_2\rangle$. It is not zero because $\eta$ times it is $\kappa_1\bar\kappa_2$, from $\kappa_1=\langle\eta,\sigma^2,\eta,\sigma^2\rangle$.
       Stem 76, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$: $\{d_1g_2\}$ contains $\kappa_1\bar\kappa_2$. The $\mathbb{Z}/4$ is generated by an element $x$ of $\{h_4A\}$, and $2x$ is $\sigma^2\theta_5$ or $\sigma^2\theta_5+\kappa_1\bar\kappa_2$; Isaksen, Wang and Xu leave open which. For $x$ itself and for $\{x_{76,9}\}$ we know only the Adams spectral sequence as a reason.
@@ -51131,7 +51910,7 @@ notes:
     kind: numerology
     title: 'Stems 77 and 78 at the prime 2 — three groups $\mathbb{Z}/4$'
     text: >-
-      These are the 2-primary summands outside the image of J and the elements $\mu$.
+      These are the 2-primary summands of the stems 77 and 78 outside the image of J and the elements $\mu$.
       Stem 77, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$: $\{h_3^2h_6\}$ and $\{h_6d_0\}$ contain the brackets $\langle\sigma^2,2,\theta_5\rangle$ and $\langle\kappa,2,\theta_5\rangle$, and $\{M\Delta h_1h_3\}$ contains the product $\{q\}\theta_{4.5}$. For $\{h_1h_4D_3\}$, which generates the $\mathbb{Z}/4$, for $\{h_1x_{76,6}\}$ and for $\{m_1\}$ we know only the Adams spectral sequence as a reason. There is a hint: $\rho_{15}\theta_5$ is not zero, and it lies either in $\{m_1\}$ or in the class of $2\{h_1h_4D_3\}$; Isaksen, Wang and Xu leave open which.
       Stem 78, $(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^3$: three are products, $\eta\{h_6d_0\}$, $\eta\{h_1x_{76,6}\}$ and, in $\{x_{78,9}\}$, $\eta$ times a suitable element of $\{h_1h_4D_3\}$. One $\mathbb{Z}/4$ is generated by an element of $\{e_0A'\}$, a set that meets the bracket $\langle\eta,2,\{x_{76,9}\}\rangle$; its double is $\langle2,\eta,2\rangle\{x_{76,9}\}=\eta^2\{x_{76,9}\}$, which is not zero. For $\{h_0^6h_4h_6\}$, which generates the other, we know only the Adams spectral sequence as a reason.
     about:
@@ -51147,7 +51926,7 @@ notes:
     kind: numerology
     title: 'Stems 79 and 80 at the prime 2 — mostly products'
     text: >-
-      These are the 2-primary summands outside the image of J and the elements $\mu$.
+      These are the 2-primary summands of the stems 79 and 80 outside the image of J and the elements $\mu$.
       Stem 79, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$: $\{h_1h_4h_6\}$ contains the bracket $\langle\eta_4,2,\theta_5\rangle$. The products are $\rho_{15}\eta_6$ in $\{Ph_6c_0\}$, $\eta\{x_{78,9}\}$, $\eta\{h_0^6h_4h_6\}$ in $\{x_{79,11}\}$, and $\kappa\bar\kappa\theta_{4.5}$ in $\{Me_0^2\}$. The $\mathbb{Z}/4$ is generated by an element $x$ of $\{h_2x_{76,6}\}$; $2x$ is not zero and lies in the class of $\nu\{h_4A\}$, which also detects the bracket $\langle\{h_1x_{76,6}\},2,\eta\rangle$. For $x$ itself and for $\{\Delta^2 n\}$ we know only the Adams spectral sequence as a reason.
       Stem 80, $(\mathbb{Z}/2)^8$: $\{P^2h_1h_6\}$ meets the bracket $\langle\mu_{17},2,\theta_5\rangle$. Six are products: $\eta\{h_1h_4h_6\}$, $\nu\{h_6d_0\}$, $\eta\{Ph_6c_0\}$, $\nu$ times a suitable element of $\{h_3^2h_6\}$ in $\{h_1x_1\}$, $\nu\{h_1x_{76,6}\}$ in $\{h_2x_{77,8}\}$, and $\bar\kappa^4$ in $\{g^4\}$, whose image in $\mathrm{tmf}$ is not zero. For $\{x_{80,12}\}$ we know only the Adams spectral sequence as a reason.
     about:

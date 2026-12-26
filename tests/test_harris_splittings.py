@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
+from collections.abc import Callable
 from functools import cache
 
 from conftest import real_table
@@ -146,7 +147,7 @@ def test_su_odd_and_su_even_differ_as_sp() -> None:
 
 
 # (atlas, the sphere S^d under the group with index n, the largest n)
-BUNDLES = [
+BUNDLES: list[tuple[str, Callable[[int], int], int]] = [
     ("classical_su", lambda n: 2 * n - 1, 12),
     ("classical_so", lambda n: n - 1, 27),
     ("classical_sp", lambda n: 4 * n - 1, 6),

@@ -109,7 +109,7 @@ where the base alone does not give a requirement: with the mark † and the hypo
 | `l_adic` | $\ell$-completed | the étale atlas (§15.2) |
 
 Requirements: `perfect`, `infinite`, `char_ne_2`, `char_ne_3`, `char_0`, `char_pos`, `nonreal`, `finite_cd_level_4`, `cd_le_2`,
-`contains_quad_closed`, `q_1_mod_4`, `q_3_mod_4`, `residue_char_odd`, `hko_eta_2`; their exact meaning is the `label` in the data. A
+`contains_quad_closed`, `contains_alg_closed`, `q_1_mod_4`, `q_3_mod_4`, `residue_char_odd`, `hko_eta_2`; their exact meaning is the `label` in the data. A
 base's optional `characteristic` (0, a prime, or `{at_least: n}`) is used by the coefficients view (§13.15).
 
 Most unstable cells over `Spec_Z` are open or empty. That is an honest answer, and the site shows it.
@@ -1741,8 +1741,9 @@ The stable groups (the unions over $n$) are a row of the atlases of §13.34, not
 - **Pages.** `/ext/`, `/ext/classical/`, `/ext/motivic-c/`, `/ext/mod-tau/`, `/ext/large/`, `/ext/motivic-r/`, `/ext/c2/`, `/ext/odd/`, and a section on the page of every stem that has a bound. The two charts are drawn from the large table up to stem 95, in three
   parts, and link each class to its line below; the text says everything the chart shows. Over ℂ an $h_1$-tower of classes killed by τ is an arrow at its first class. The tables to $t\le60$ of `scripts/tables/ext_motivic.py` are an independent check, for E103 and as downloads.
 - **What follows from the cofibre of τ.** The rules and their proofs, ours and unrefereed: `research/tau-multiples.md` (differentials on τ-multiples), `research/hidden-extensions.md`, `research/stems-procedure.md`, `research/tau-extensions.md`.
-- **Over ℂ to stem 22** `/ext/motivic-c/` has the whole Adams spectral sequence: the differentials and hidden extensions of two published tables, the fate of every class, and the groups. The page says what is printed and what follows by our computation. The build fails if a
-  group differs from the atlas; a value that is only rational does not count.
+- **Over ℂ to stem 30** `/ext/motivic-c/` has the whole Adams spectral sequence: the differentials and hidden extensions of two published tables, the fate of every class, and the groups. The page says what is printed and what follows by our computation. The build fails if a
+  group differs from the atlas; a value that is only rational does not count. A class can be left in some of its weights only (`stays_partly` in the file). `tests/test_ext_motivic_c_adams.py` compares the orders also with the exact sequence that ties the stems to the homotopy of the cofibre of τ, which another program computes.
+  Where the atlas has no other value, these groups are entered, completed at 2, as conclusions of the atlas.
 - **Differentials and extensions** of the sphere that enter the atlas are items with `status`, `verification` and a locator; a hidden extension is a relation (§13.39).
 - **Wording.** "Proved in Lean" on an Ext table speaks about Ext, not about homotopy groups; the page says so.
 - **Charts.** Tables are transcribed, charts are not read. Where a source has charts only, look first for the data behind them.
@@ -1762,9 +1763,9 @@ The atlas names the elements of its groups: Toda's $\eta_n$, $\nu'$, $\bar\mu$, 
   `2`); `equals` an element or `0`. Each with `status`, `verification` and a locator. **E100** for a name that no element table of the atlas has; **E101** when the degrees do not add up (a bracket lies one stem above the sum; stems in the classical atlases,
   stem and weight in the motivic and $C_2$ stable ones), or a product's filtration is below the sum of its factors'.
 - **Realization and τ.** In `motivic_stable`, `realizes_to` is the complex realization of an element: `0`, or a combination of elements of `classical_stable`, written like `suspends_to` (**E100**, **E101**). An element over ℂ has one row, in the highest weight in which it exists. If a basis element
-  realizes to a basis element, its multiples $\tau^kx$ belong to the bases of the lower weights; if it realizes to a multiple of one or to `0`, they do not. **E098** compares the bases, these multiples included, in every weight of the window with the cell's integral value and with its values
-  completed at the same prime. Table: `c_motivic_elements_to_20`, stems 0 to 20, completed at 2; `tests/test_c_motivic_elements.py` compares it also with the classes that the Adams differentials leave, in the cells without a value too.
-- **Site**: §13.52 and §13.53. Not there: elements over ℂ, pages of elements and of relations per atlas, a file of elements in `/data/` beside the cells.
+  realizes to a basis element, its multiples $\tau^kx$ belong to the bases of the lower weights; if it realizes to a multiple of one or to `0`, they do not. The exception is an element that realizes to `0` although τ does not kill it: `tau_torsion` is the least $k$ with $\tau^kx=0$, and the multiples below it belong to the bases too. **E101** if the row is no basis element, if the element does not realize to `0`, if the atlas has no realization, or if $\tau^{k-1}x$ lies in a weight $\leq\frac12s+1$, where realization is injective. The rule for elements that realize to a multiple or to `0` holds to stem 30, where the test below compares every weight with the last page; it is no theorem. If $x$ realizes to $2z$ and $z$ first exists two or more weights lower, $\tau x$ is a basis element in between; if $x$ realizes to `0`, $\tau x$ can be a multiple of another generator. So beyond stem 30 each such row needs its multiples by τ determined, and the test extended. **E098** compares the bases, these multiples included, in every weight of the window with the cell's integral value and with its values
+  completed at the same prime. Tables: `c_motivic_elements_to_20` and `c_motivic_elements_21_to_30`, completed at 2; `tests/test_c_motivic_elements.py` compares them also with the last page of the Adams spectral sequence and its hidden extensions by 2 and τ, in every weight.
+- **Site**: §13.52 and §13.53. The drawer of a cell over ℂ names its generators, completed at 2. Not there: pages of elements and of relations per atlas, a file of elements in `/data/` beside the cells.
 
 ### 13.40 Spectra
 
@@ -1994,8 +1995,8 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 ### 13.60 Our own values for the split groups
 
 - **What they are.** Many values of `motivic_sl`, `motivic_sp`, `motivic_spin` and `motivic_exceptional` beyond the first unstable sheaf, and $\pi_3(S^{3,2})$ in weights 4 to 6, are stated by no source. They have `conclusion: atlas` (§13.43) and a verification note that says what was read and who
-  went through the argument: another session of Claude, no mathematician. The proofs are public: `research/motivic-groups-proofs.md`, `research/motivic-groups-metastable.md` for the third unstable sheaf of $\operatorname{SL}_n$ and $\operatorname{Sp}_{2m}$, and `research/motivic-groups-odd-primes.md` for the values away from small primes.
-- **Constants.** Where a constant class of $K_j(\mathbb{Q})/2$ in an extension or a relation is not determined, the value is stated only for fields that contain a quadratically closed subfield (`contains_quad_closed`).
+  went through the argument: another session of Claude, no mathematician. The proofs are public: `research/motivic-groups-proofs.md`, `research/motivic-groups-metastable.md` and `research/motivic-groups-next-weight.md` for the third unstable sheaf of $\operatorname{SL}_n$ and $\operatorname{Sp}_{2m}$, and `research/motivic-groups-odd-primes.md` for the values away from small primes.
+- **Constants.** Where a constant class of $K_j(\mathbb{Q})/2$ in an extension or a relation is not determined, the value is stated only for fields that contain a quadratically closed subfield (`contains_quad_closed`), or an algebraically closed one (`contains_alg_closed`) where constants at the prime $3$ or roots of unity matter too.
 - **Level.** `citation_checked` if every cited statement was read at its locator. The tables `*_away_from_*` are `unverified`, because their proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.
 - **Preprints as inputs** are named in the citations: most values in characteristic $0$ rest on Asok–Bachmann–Hopkins, the tables over nonreal fields on Bachmann–Hopkins, the comparison with $\pi_a(\operatorname{SU}(n))$ on Bachmann–Engelmann–Mattis.
 - **Away from small primes.** The tables are the output of `scripts/odd_prime_rule.py`, which reads the layers off the degrees of the group; `tests/test_odd_prime_rule.py` compares them. A cell with an integral value over the same bases has no row in them. The symbols `Hsheaf`, `Hsheaf3`, `Hsheaf5`,

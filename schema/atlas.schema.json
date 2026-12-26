@@ -3546,6 +3546,11 @@
                 "minLength": 1,
                 "description": "motivic_stable: the complex realization of this element, written like `suspends_to`: '0', or a combination of elements of classical_stable (E100, E101). If a basis element realizes to a basis element, its multiples by powers of tau belong to the bases of the lower weights (E098)."
               },
+              "tau_torsion": {
+                "type": "integer",
+                "minimum": 2,
+                "description": "motivic_stable: for a basis element x that realizes to '0', the least k with tau^k x = 0, where it is not 1. The multiples by tau^j with j < k belong to the bases of the lower weights (E098). E101: only on a basis element, in an atlas with a realization, and with tau^(k-1) x above the weight s/2 + 1."
+              },
               "hopf_invariant": {
                 "type": "string",
                 "minLength": 1,

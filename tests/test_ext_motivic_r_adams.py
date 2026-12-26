@@ -97,6 +97,35 @@ def test_the_differentials_have_the_right_degrees() -> None:
     assert {r[0] for r in DOC["differentials"]} == {2, 3}
 
 
+def test_nothing_is_cut_off() -> None:
+    """Which torsion classes of Ext the bounds of the program leave out, in the cells of the groups and in those that a differential joins to them. A bar
+    from y to rho^r x is a summand of Ext in the stems of y to that of x, one filtration above y."""
+    text = (ROOT / "data" / "ext" / "motivic-r-2.json").read_text()
+    bars = [
+        (s - w - 1, s, s - 1 + r, f + 1)
+        for s, f, w, r, _ in json.loads(text)["rows"]
+    ]
+
+    def classes(c: int, s: int) -> set[tuple[int, int]]:
+        """Stem and filtration of the generators."""
+        return {(t, f) for d, low, t, f in bars if d == c and low <= s <= t}
+
+    def lost(c: int, s: int) -> set[tuple[int, int]]:
+        return {
+            (t, f) for t, f in classes(c, s) if t + f > A.TOTAL or f > A.LAST
+        }
+
+    assert max(f for x in ROWS for _, f in classes(*x)) == 13
+    assert not any(lost(*x) for x in ROWS)
+    # a differential into one of the cells comes from filtration <= 11
+    for c, s in ROWS:
+        assert all(f > 11 for _, f in lost(c + 1, s + 1)), (c, s)
+    # a differential out of one of the cells
+    out = {(c, s) for c, s in ROWS if s > 1 and lost(c - 1, s - 1)}
+    assert out == {(8, 22), (8, 23), (8, 24)}
+    assert not any(classes(*x) for x in out)
+
+
 BLIND = ("r_stems_by_realization", "r_stems_12_13_by_realization")
 
 
