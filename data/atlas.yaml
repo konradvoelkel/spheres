@@ -186,6 +186,14 @@ atlases:
     bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, char2_field, Spec_Z]
     display: {n_min: 2, n_max: 8, i_min: 0, i_max: 4, b_min: 0, b_max: 6}
     default_target: {n: 2}
+  - id: classical_spectra
+    label: Classical spectra
+    kind: classical_spectra
+    path: classical-spectra
+    description: >-
+      Homotopy groups of the connective spectra $\mathrm{ko}$ and $\mathrm{ku}$ (real and complex $K$-theory) and $\mathrm{tmf}$ (topological modular forms); one row per spectrum. Each receives the unit map from the sphere spectrum, $\pi^s_k\to\pi_k(E)$.
+    bases: [integral, two_primary, three_primary]
+    display: {k_min: -4, k_max: 191}
 vocabularies:
   bases:
     - id: perfect_field
@@ -2107,6 +2115,66 @@ vocabularies:
         $\pi_{a,b}(\operatorname{Sp}_n)\to\pi_{a,b}(\operatorname{Sp})$, induced by the inclusion into $\operatorname{Sp}=\bigcup_n\operatorname{Sp}_n$, the page $n=\infty$.
       citations: [{ref: AsokFasel2014Duke, locator: 'Corollary 2.4 and the paragraph after it (v5, pp. 6–7)'}]
       verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: unit_ko
+      label: Unit map to $\mathrm{ko}$
+      kind: unit_ko
+      from: classical_stable
+      to: classical_spectra
+      requires_property: null
+      to_base: integral
+      description: >-
+        $\pi^s_k\to\pi_k(\mathrm{ko})$, induced by the unit $\mathbb{S}\to\mathrm{ko}$ of the ring spectrum; Adams''s $d$-invariant.
+      citations:
+        - {ref: BrunerRognes2021, locator: '§11.3.2 and Theorem 11.40 (p. 432)', note: 'd is non-zero only for n = 0, 8k + 1, 8k + 2; classes of order 2 with d-invariants ηB^k and η²B^k'}
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26'}
+    - id: unit_ku
+      label: Unit map to $\mathrm{ku}$
+      kind: unit_ku
+      from: classical_stable
+      to: classical_spectra
+      requires_property: null
+      to_base: integral
+      description: >-
+        $\pi^s_k\to\pi_k(\mathrm{ku})$, induced by the unit $\mathbb{S}\to\mathrm{ku}$ of the ring spectrum.
+      citations:
+        - {ref: BrunerRognes2021, locator: 'Example 2.33 (p. 121)', note: 'π_*(ku) = ℤ[u] integrally, u in degree 2'}
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26'}
+    - id: unit_tmf
+      label: Unit map to $\mathrm{tmf}$
+      kind: unit_tmf
+      from: classical_stable
+      to: classical_spectra
+      requires_property: null
+      to_base: integral
+      description: >-
+        $\pi^s_k\to\pi_k(\mathrm{tmf})$, induced by the unit $\mathbb{S}\to\mathrm{tmf}$ of the ring spectrum; also called the $\mathrm{tmf}$-Hurewicz homomorphism.
+      citations:
+        - {ref: BrunerRognes2021, locator: 'Introduction (p. 2)', note: 'the unit map S → Tmf factors through tmf'}
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26'}
+    - id: complexification
+      label: Complexification
+      kind: complexification
+      from: classical_spectra
+      to: classical_spectra
+      requires_property: null
+      to_base: integral
+      description: >-
+        $c\colon\pi_k(\mathrm{ko})\to\pi_k(\mathrm{ku})$, induced by $V\mapsto V\otimes_{\mathbb{R}}\mathbb{C}$.
+      citations:
+        - {ref: BrunerRognes2021, locator: 'Example 3.15 (p. 131)', note: 'the cofibre sequence Σko → ko → ku → Σ²ko; η ↦ 0, A ↦ 2v₁², B ↦ v₁⁴'}
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26'}
+    - id: tmf_to_ko
+      label: From $\mathrm{tmf}$ to $\mathrm{ko}$
+      kind: tmf_to_ko
+      from: classical_spectra
+      to: classical_spectra
+      requires_property: null
+      to_base: integral
+      description: >-
+        $q_0\colon\pi_k(\mathrm{tmf})\to\pi_k(\mathrm{ko})$, induced by a map of ring spectra that sends the modular form $c_4$ to the Bott class and $\Delta$ to $0$. The source has it after localization or completion at $2$.
+      citations:
+        - {ref: BrunerRognes2021, locator: '§9.3 and Proposition 9.21 (p. 333)', note: 'q₀: tmf → ko, 2-localized or 2-completed; B ↦ B, C ↦ −AB, and B_k, C_k, D_k, M ↦ 0'}
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26'}
   sheaves:
     - id: KMW
       latex: \KMW_{#}
@@ -5009,9 +5077,11 @@ references:
     venue: American Mathematical Society (Mathematical Surveys and Monographs)
     volume: '253'
     doi: 10.1090/surv/253
+    contains: >-
+      $\pi_*(\mathrm{tmf})$ at the primes 2 (Theorems 9.26 and 9.27 with Table 9.4, pp. 337–341) and 3 (Lemmas 13.16 and 13.17, Theorem 13.18, p. 587), with products and with the image of the Hurewicz homomorphism (Theorem 11.89, p. 501; Theorem 13.32, p. 595); the homotopy rings of $\mathrm{ko}$ and $\mathrm{ku}$ (§2.6, pp. 114–121) and of the image-of-$J$ spectrum (Lemma 11.46, p. 435).
     read: >-
       Read in the preliminary version that the authors make available with the permission of the AMS; the page
-      numbers are those printed in that version.
+      numbers are those printed in that version. Read: the statements and tables named here. The proofs were not checked.
   - id: CulverQuigley2020kq
     type: article
     authors:
@@ -8513,6 +8583,65 @@ rules:
       note: >-
         Read on the page image of p. 218; the formula as in `su_2n_plus_3_odd`.
     added: '2026-12-17'
+  - id: spectra_connective
+    atlas: classical_spectra
+    title: '$\mathrm{ko}$, $\mathrm{ku}$ and $\mathrm{tmf}$ are connective'
+    kind: vanishing
+    where: e <= 3 and k < 0
+    base: {id: integral}
+    status: proved
+    statement: >-
+      The homotopy groups of $\mathrm{ko}$, $\mathrm{ku}$ and $\mathrm{tmf}$ vanish in negative degrees: they are the connective covers of $\mathrm{KO}$, $\mathrm{KU}$ and $\mathrm{Tmf}$.
+    techniques: []
+    citations:
+      - {ref: BrunerRognes2021, locator: 'Example 2.30 (p. 114)', note: 'π_*(ko) = ℤ[η, A, B]/(2η, η³, ηA, A² − 4B), before 2-completion; η, A, B in degrees 1, 4, 8'}
+      - {ref: BrunerRognes2021, locator: 'Example 2.33 (p. 121)', note: 'π_*(ku) = ℤ[u] integrally, u in degree 2'}
+      - {ref: BrunerRognes2021, locator: 'Introduction (p. 2)', note: 'the connective cover tmf → Tmf'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    added: '2026-12-26'
+  - id: ko_zero
+    atlas: classical_spectra
+    title: '$\pi_k(\mathrm{ko})=0$ for $k\equiv3,5,6,7\pmod8$'
+    kind: vanishing
+    where: e == 1 and k >= 0 and (k % 8 == 3 or k % 8 >= 5)
+    base: {id: integral}
+    status: proved
+    statement: >-
+      $\pi_k(\mathrm{ko})=0$ for $k\geq0$ and $k\equiv3,5,6,7\pmod8$: the ring $\mathbb{Z}[\eta,A,B]/(2\eta,\eta^3,\eta A,A^2-4B)$ has no monomials in these degrees.
+    techniques: []
+    citations:
+      - {ref: BrunerRognes2021, locator: 'Example 2.30 (p. 114)', note: 'π_*(ko) = ℤ[η, A, B]/(2η, η³, ηA, A² − 4B), before 2-completion; η, A, B in degrees 1, 4, 8'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    added: '2026-12-26'
+  - id: ku_zero
+    atlas: classical_spectra
+    title: '$\pi_k(\mathrm{ku})=0$ for odd $k$'
+    kind: vanishing
+    where: e == 2 and k >= 0 and k % 2 == 1
+    base: {id: integral}
+    status: proved
+    statement: >-
+      $\pi_k(\mathrm{ku})=0$ for odd $k$, since $\pi_*(\mathrm{ku})=\mathbb{Z}[u]$ with $u$ in degree $2$.
+    techniques: []
+    citations:
+      - {ref: BrunerRognes2021, locator: 'Example 2.33 (p. 121)', note: 'π_*(ku) = ℤ[u] integrally, u in degree 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    added: '2026-12-26'
 map_rules:
   - id: bousfield_kan_completion
     title: $\ell$-completion of spheres is $-\otimes\mathbb{Z}_\ell$ on homotopy
@@ -10818,6 +10947,221 @@ map_rules:
       note: >-
         Read with its proof in arXiv v1, p. 29; the first half of the proof is left to the reader there.
     added: '2026-12-24'
+  - id: unit_ko_low
+    title: 'The unit map to $\mathrm{ko}$ is an isomorphism in degrees $0$ to $2$'
+    map: unit_ko
+    where: k >= 0 and k <= 2
+    property: iso
+    base: {id: integral}
+    status: proved
+    statement: >-
+      $\pi^s_k\to\pi_k(\mathrm{ko})$ is an isomorphism for $k=0,1,2$: it sends $1$, $\eta$, $\eta^2$ to the generators.
+    citations:
+      - {ref: BrunerRognes2021, locator: 'Example 2.30 (p. 114)', note: 'π_*(ko) = ℤ[η, A, B]/(2η, η³, ηA, A² − 4B), before 2-completion; η, A, B in degrees 1, 4, 8'}
+      - {ref: BrunerRognes2021, locator: '§11.3.2 and Theorem 11.40 (p. 432)', note: 'd is non-zero only for n = 0, 8k + 1, 8k + 2; classes of order 2 with d-invariants ηB^k and η²B^k'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages of the authors' preliminary version, whose page numbers are cited. That the source is $\mathbb{Z}$, $\mathbb{Z}/2$, $\mathbb{Z}/2$ is in the atlas of stable stems.
+    added: '2026-12-26'
+  - id: unit_ko_mu
+    title: 'The unit map to $\mathrm{ko}$ is split onto in degrees $1$ and $2$ mod $8$ (Adams)'
+    map: unit_ko
+    where: k >= 1 and (k % 8 == 1 or k % 8 == 2)
+    property: split_surjective
+    base: {id: integral}
+    status: proved
+    statement: >-
+      For $k=8j+1$ and $k=8j+2$ there are elements $\mu_{8j+1}$ and $\eta\mu_{8j+1}$ of order $2$ in $\pi^s_k$ which map to the generators $\eta B^j$ and $\eta^2B^j$. So $\pi^s_k\to\pi_k(\mathrm{ko})\cong\mathbb{Z}/2$ is split onto. In all other positive degrees the map is zero, as the source is finite and the target is $\mathbb{Z}$ or $0$.
+    citations:
+      - {ref: BrunerRognes2021, locator: '§11.3.2 and Theorem 11.40 (p. 432)', note: 'd is non-zero only for n = 0, 8k + 1, 8k + 2; classes of order 2 with d-invariants ηB^k and η²B^k'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    added: '2026-12-26'
+  - id: unit_ku_zero_stem
+    title: 'The unit map to $\mathrm{ku}$ in degree $0$'
+    map: unit_ku
+    where: k == 0
+    property: iso
+    base: {id: integral}
+    status: proved
+    statement: >-
+      $\pi^s_0\to\pi_0(\mathrm{ku})$ is an isomorphism, as a unital ring homomorphism $\mathbb{Z}\to\mathbb{Z}$. In positive degrees the map is zero, as the source is finite and $\pi_k(\mathrm{ku})$ is $\mathbb{Z}$ or $0$.
+    citations:
+      - {ref: BrunerRognes2021, locator: 'Example 2.33 (p. 121)', note: 'π_*(ku) = ℤ[u] integrally, u in degree 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    added: '2026-12-26'
+  - id: unit_tmf_low
+    title: 'The unit map to $\mathrm{tmf}$ is an isomorphism in degrees $0$ to $6$'
+    map: unit_tmf
+    where: k >= 0 and k <= 6
+    property: iso
+    base: {id: integral}
+    status: proved
+    statement: >-
+      $\pi^s_k\to\pi_k(\mathrm{tmf})$ is an isomorphism for $0\leq k\leq6$. At the prime $2$ the map is onto in these degrees; at the prime $3$ the unit map is $7$-connected. In degree $0$ both groups are $\mathbb{Z}$, and in degrees $1$ to $6$ both are finite of the same order, $2,2,24,1,1,2$, so onto implies one-to-one.
+    citations:
+      - {ref: BehrensMahowaldQuigley2020, locator: 'Theorem 1.2 (v4, p. 4)', note: 'the 2-primary Hurewicz image of tmf'}
+      - {ref: BrunerRognes2021, locator: 'Lemma 13.5 (p. 579)', note: '3-locally the unit map S → tmf is 7-connected'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages of the authors' preliminary version, whose page numbers are cited. The comparison of the orders is ours; there is no torsion at $p\geq5$ in these degrees on either side.
+    added: '2026-12-26'
+  - id: unit_tmf_onto_2
+    title: 'Where the unit map to $\mathrm{tmf}$ is onto at the prime $2$'
+    map: unit_tmf
+    where: k == 9 or k == 10 or k == 14 or k == 15 or k == 17 or k == 18 or k == 21 or k == 22 or k == 35 or k == 39 or k == 45 or k == 46 or k == 53 or k == 54 or k == 59 or k == 70 or k == 85 or k == 102 or k == 110 or k == 111 or k == 117 or k == 118 or k == 125 or k == 131 or k == 135 or k == 142 or k == 149 or k == 150 or k == 155
+    property: surjective
+    base: {id: integral}
+    status: proved
+    statement: >-
+      After completion at $2$, the image of $\pi^s_*\to\pi_*(\mathrm{tmf})$ is generated by all elements of degree at most $3$, by $\eta B^j$ and $\eta^2B^j$, and by all $B$-power torsion except that in degrees $24j+3$ (Behrens–Mahowald–Quigley, who write $c_4$ for $B$). The rule lists the degrees $7\leq k<192$ in which this is the whole group, and the group is not $0$.
+    citations:
+      - {ref: BehrensMahowaldQuigley2020, locator: 'Theorem 1.2 (v4, p. 4)', note: 'the 2-primary Hurewicz image of tmf'}
+      - {ref: BrunerRognes2021, locator: 'Theorem 11.89 (p. 501)', role: confirmation, note: 'the same image for n ≤ 101 and n = 125'}
+      - {ref: BrunerRognes2021, locator: 'Theorem 9.26 (p. 337) with Table 9.4 (pp. 338–341)', note: 'the groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Theorem 1.2 read on the rendered page of arXiv 2011.08956v4. Read on the rendered pages of the authors' preliminary version, whose page numbers are cited. The degrees are found from the theorem and the groups of `tmf_two_primary` by a program.
+    added: '2026-12-26'
+    localization: {kind: completion, at: 2}
+  - id: unit_tmf_onto_3
+    title: 'Where the unit map to $\mathrm{tmf}$ is onto at the prime $3$'
+    map: unit_tmf
+    where: k == 10 or k == 13 or k == 30 or k == 37 or k == 82 or k == 85 or k == 102 or k == 109
+    property: surjective
+    base: {id: integral}
+    status: proved
+    statement: >-
+      After completion at $3$, the image of $\pi^s_k\to\pi_k(\mathrm{tmf})$ for $k<154$ is all of the group in degrees $0$ and $3$ and the torsion in the degrees not congruent to $3$ modulo $24$. The rule lists the degrees $7\leq k<154$ in which this is the whole group, and the group is not $0$.
+    citations:
+      - {ref: BrunerRognes2021, locator: 'Theorem 13.32 (p. 595)', note: 'the 3-primary Hurewicz image; complete for n < 154'}
+      - {ref: BrunerRognes2021, locator: 'Theorem 13.25(1) (p. 592)', note: 'Θ is the torsion in degrees not congruent to 3 modulo 24'}
+      - {ref: BrunerRognes2021, locator: 'Lemmas 13.16, 13.17 and Theorem 13.18 (p. 587)', note: 'the groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages of the authors' preliminary version, whose page numbers are cited. The degrees are found from the theorem and the groups of `tmf_three_primary` by a program.
+    added: '2026-12-26'
+    localization: {kind: completion, at: 3}
+  - id: unit_tmf_nonzero
+    title: 'Degrees in which the unit map to $\mathrm{tmf}$ is not zero'
+    map: unit_tmf
+    where: k >= 7 and k < 192 and (k % 8 == 1 or k % 8 == 2 or k == 8 or k == 13 or k == 14 or k == 15 or k == 20 or k == 21 or k == 22 or k == 28 or k == 30 or k == 32 or k == 35 or k == 37 or k == 39 or k == 40 or k == 45 or k == 46 or k == 52 or k == 53 or k == 54 or k == 59 or k == 60 or k == 68 or k == 70 or k == 80 or k == 85 or k == 92 or k == 100 or k == 102 or k == 104 or k == 109 or k == 110 or k == 111 or k == 112 or k == 116 or k == 117 or k == 118 or k == 124 or k == 125 or k == 128 or k == 131 or k == 135 or k == 136 or k == 142 or k == 148 or k == 149 or k == 150 or k == 155 or k == 156 or k == 164)
+    property: nonzero
+    base: {id: integral}
+    status: proved
+    statement: >-
+      In these degrees $7\leq k<192$ the image of $\pi^s_k\to\pi_k(\mathrm{tmf})$ at the prime $2$ or $3$ is not zero (`unit_tmf_onto_2`, `unit_tmf_onto_3`). For $k\equiv1,2\pmod8$ it contains $\eta B^j$ or $\eta^2B^j$; in the others it contains torsion which is annihilated by a power of $B$. So $\pi^s_k\neq0$ in all these degrees.
+    citations:
+      - {ref: BehrensMahowaldQuigley2020, locator: 'Theorem 1.2 (v4, p. 4)', note: 'the 2-primary Hurewicz image of tmf'}
+      - {ref: BrunerRognes2021, locator: 'Theorem 13.32 (p. 595)', note: 'the 3-primary Hurewicz image; complete for n < 154'}
+      - {ref: BrunerRognes2021, locator: 'Theorem 13.25(1) (p. 592)', note: 'Θ is the torsion in degrees not congruent to 3 modulo 24'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Theorem 1.2 read on the rendered page of arXiv 2011.08956v4. Read on the rendered pages of the authors' preliminary version, whose page numbers are cited. The degrees are found from the theorems and the groups by a program; at the prime 3 only degrees below 154 are used.
+    added: '2026-12-26'
+  - id: complexification_iso
+    title: '$\pi_{8j}(\mathrm{ko})\to\pi_{8j}(\mathrm{ku})$ is an isomorphism'
+    map: complexification
+    where: k >= 0 and k % 8 == 0
+    property: iso
+    base: {id: integral}
+    status: proved
+    statement: >-
+      Complexification sends $B^j$ to $\pm u^{4j}$ in degree $8j$. In the exact sequence of $\Sigma\mathrm{ko}\to\mathrm{ko}\to\mathrm{ku}$ the neighbours $\pi_{8j-1}(\mathrm{ko})$ and $\pi_{8j-2}(\mathrm{ko})$ vanish. In odd degrees and in degrees $8j+2$ and $8j+6$ the map is zero, as the source is a torsion group or $0$ and the target is $\mathbb{Z}$ or $0$.
+    citations:
+      - {ref: BrunerRognes2021, locator: 'Example 3.15 (p. 131)', note: 'the cofibre sequence Σko → ko → ku → Σ²ko; η ↦ 0, A ↦ 2v₁², B ↦ v₁⁴'}
+      - {ref: BrunerRognes2021, locator: 'Example 2.30 (p. 114)', note: 'π_*(ko) = ℤ[η, A, B]/(2η, η³, ηA, A² − 4B), before 2-completion; η, A, B in degrees 1, 4, 8'}
+      - {ref: BrunerRognes2021, locator: 'Example 2.33 (p. 121)', note: 'π_*(ku) = ℤ[u] integrally, u in degree 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages of the authors' preliminary version, whose page numbers are cited. The book gives the images 2-locally; the integral statement follows from the exact sequence.
+    added: '2026-12-26'
+  - id: complexification_injective
+    title: '$\pi_{8j+4}(\mathrm{ko})\to\pi_{8j+4}(\mathrm{ku})$ is one-to-one'
+    map: complexification
+    where: k >= 0 and k % 8 == 4
+    property: injective
+    base: {id: integral}
+    status: proved
+    statement: >-
+      Complexification sends $AB^j$ to $\pm2u^{4j+2}$: the kernel is $\eta\pi_{8j+3}(\mathrm{ko})=0$.
+    citations:
+      - {ref: BrunerRognes2021, locator: 'Example 3.15 (p. 131)', note: 'the cofibre sequence Σko → ko → ku → Σ²ko; η ↦ 0, A ↦ 2v₁², B ↦ v₁⁴'}
+      - {ref: BrunerRognes2021, locator: 'Example 2.30 (p. 114)', note: 'π_*(ko) = ℤ[η, A, B]/(2η, η³, ηA, A² − 4B), before 2-completion; η, A, B in degrees 1, 4, 8'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    added: '2026-12-26'
+  - id: complexification_twice
+    title: 'The image of $\pi_{8j+4}(\mathrm{ko})$ in $\pi_{8j+4}(\mathrm{ku})$ has index $2$'
+    map: complexification
+    where: k >= 0 and k % 8 == 4
+    property: image_in
+    base: {id: integral}
+    status: proved
+    statement: >-
+      The image of $\pi_{8j+4}(\mathrm{ko})\cong\mathbb{Z}$ in $\pi_{8j+4}(\mathrm{ku})\cong\mathbb{Z}$ is $2\mathbb{Z}$: the cokernel is the kernel of $\eta$ on $\pi_{8j+2}(\mathrm{ko})\cong\mathbb{Z}/2$, which is everything because $\eta^3=0$.
+    citations:
+      - {ref: BrunerRognes2021, locator: 'Example 3.15 (p. 131)', note: 'the cofibre sequence Σko → ko → ku → Σ²ko; η ↦ 0, A ↦ 2v₁², B ↦ v₁⁴'}
+      - {ref: BrunerRognes2021, locator: 'Example 2.30 (p. 114)', note: 'π_*(ko) = ℤ[η, A, B]/(2η, η³, ηA, A² − 4B), before 2-completion; η, A, B in degrees 1, 4, 8'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    added: '2026-12-26'
+    image_in: {multiple: 2}
+  - id: tmf_to_ko_onto
+    title: '$\pi_k(\mathrm{tmf})\to\pi_k(\mathrm{ko})$ is onto at the prime $2$ except in degree $4$'
+    map: tmf_to_ko
+    where: k >= 0 and k != 4
+    property: surjective
+    base: {id: integral}
+    status: proved
+    statement: >-
+      After completion at $2$ the ring homomorphism $\pi_*(\mathrm{tmf})\to\pi_*(\mathrm{ko})$ sends $\eta$ to $\eta$, $B$ to $B$ and $C$ to $-AB$. So $B^j$, $\eta B^j$, $\eta^2B^j$ and, for $j\geq1$, $AB^j$ are in the image, and these generate $\pi_*(\mathrm{ko})$ except in degree $4$. There $\pi_4(\mathrm{tmf})=0$, and the generator $A$ of $\pi_4(\mathrm{ko})$ is not in the image.
+    citations:
+      - {ref: BrunerRognes2021, locator: '§9.3 and Proposition 9.21 (p. 333)', note: 'q₀: tmf → ko, 2-localized or 2-completed; B ↦ B, C ↦ −AB, and B_k, C_k, D_k, M ↦ 0'}
+      - {ref: BrunerRognes2021, locator: 'Example 2.30 (p. 114)', note: 'π_*(ko) = ℤ[η, A, B]/(2η, η³, ηA, A² − 4B), before 2-completion; η, A, B in degrees 1, 4, 8'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    added: '2026-12-26'
+    localization: {kind: completion, at: 2}
 sequences:
   - id: james_ehp_odd
     title: James's EHP sequence for odd spheres
@@ -10990,6 +11334,29 @@ sequences:
       note: >-
         Read on the page images.
     added: '2026-12-17'
+  - id: ko_ku_wood
+    title: '$\eta$ and complexification: from $\mathrm{ko}$ to $\mathrm{ku}$'
+    params: [k]
+    where: k >= -1
+    terms:
+      - {atlas: classical_spectra, target: {e: 1}, source: {k: k - 1}, map: \eta}
+      - {atlas: classical_spectra, target: {e: 1}, source: {k: k}, map: c_*}
+      - {atlas: classical_spectra, target: {e: 2}, source: {k: k}, map: \partial}
+    shift: {k: -1}
+    base: {id: integral}
+    status: proved
+    statement: >-
+      The homotopy sequence of the cofibre sequence $\Sigma\mathrm{ko}\to\mathrm{ko}\to\mathrm{ku}\to\Sigma^2\mathrm{ko}$ is exact: the first map is multiplication by $\eta$, the second is complexification.
+    techniques: []
+    citations:
+      - {ref: BrunerRognes2021, locator: 'Example 3.15 (p. 131)', note: 'the cofibre sequence Σko → ko → ku → Σ²ko; η ↦ 0, A ↦ 2v₁², B ↦ v₁⁴'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    added: '2026-12-26'
 families:
   - id: etale_s1_aspherical
     atlas: etale
@@ -18761,6 +19128,81 @@ families:
       note: >-
         Read in the arXiv version named, in the text layer. The source states it for the split $\operatorname{SO}(n)$; our step: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is a double covering, so it is an isomorphism on $\pi_i$ for $i\geq2$.
     added: '2026-12-24'
+  - id: ko_z
+    atlas: classical_spectra
+    title: '$\pi_k(\mathrm{ko})\cong\mathbb{Z}$ for $k\equiv0,4\pmod8$'
+    params: [k]
+    where: k >= 0 and k % 4 == 0
+    target: {e: 1}
+    source: {k: k}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}', plain: 'Z'}
+    statement: >-
+      $\pi_{8j}(\mathrm{ko})$ is generated by $B^j$ and $\pi_{8j+4}(\mathrm{ko})$ by $AB^j$, where $A^2=4B$.
+    techniques: []
+    citations:
+      - {ref: BrunerRognes2021, locator: 'Example 2.30 (p. 114)', note: 'π_*(ko) = ℤ[η, A, B]/(2η, η³, ηA, A² − 4B), before 2-completion; η, A, B in degrees 1, 4, 8'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    added: '2026-12-26'
+  - id: ko_z2
+    atlas: classical_spectra
+    title: '$\pi_k(\mathrm{ko})\cong\mathbb{Z}/2$ for $k\equiv1,2\pmod8$'
+    params: [k]
+    where: k >= 0 and (k % 8 == 1 or k % 8 == 2)
+    target: {e: 1}
+    source: {k: k}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+    statement: >-
+      $\pi_{8j+1}(\mathrm{ko})$ is generated by $\eta B^j$ and $\pi_{8j+2}(\mathrm{ko})$ by $\eta^2B^j$.
+    techniques: []
+    citations:
+      - {ref: BrunerRognes2021, locator: 'Example 2.30 (p. 114)', note: 'π_*(ko) = ℤ[η, A, B]/(2η, η³, ηA, A² − 4B), before 2-completion; η, A, B in degrees 1, 4, 8'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    added: '2026-12-26'
+  - id: ku_z
+    atlas: classical_spectra
+    title: '$\pi_k(\mathrm{ku})\cong\mathbb{Z}$ for even $k$'
+    params: [k]
+    where: k >= 0 and k % 2 == 0
+    target: {e: 2}
+    source: {k: k}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}', plain: 'Z'}
+    statement: >-
+      $\pi_{2j}(\mathrm{ku})$ is generated by $u^j$, where $u$ is the Bott class in degree $2$.
+    techniques: []
+    citations:
+      - {ref: BrunerRognes2021, locator: 'Example 2.33 (p. 121)', note: 'π_*(ku) = ℤ[u] integrally, u in degree 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    added: '2026-12-26'
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
@@ -27131,6 +27573,652 @@ tables:
       - {target: {n: 25}, source: {i: 29}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
       - {target: {n: 26}, source: {i: 29}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
       - {target: {n: 27}, source: {i: 29}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+  - id: tmf_integral
+    atlas: classical_spectra
+    title: '$\pi_k(\mathrm{tmf})$ for $k<192$, from its primary parts'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      The integral groups, put together from the groups at the primes $2$ (`tmf_two_primary`) and $3$ (`tmf_three_primary`). Every $\pi_k(\mathrm{tmf})$ is finitely generated, and after inverting $6$ the groups are $\mathbb{Z}[1/6][c_4,c_6]$, with $c_4$ in degree $8$ and $c_6$ in degree $12$, so there is no torsion at the primes $p\geq5$. The book states the parts and we put them together.
+    techniques: []
+    citations:
+      - {ref: BrunerRognes2021, locator: 'Introduction (p. 2)', note: 'each π_n(tmf) is finitely generated'}
+      - {ref: BrunerRognes2021, locator: 'Chapter 13, first paragraph (p. 575)', note: 'π_*(tmf)[1/6] ≅ ℤ[1/6][c₄, c₆]'}
+      - {ref: BrunerRognes2021, locator: 'Theorem 9.26 (p. 337) with Table 9.4 (pp. 338–341)', note: 'the prime 2'}
+      - {ref: BrunerRognes2021, locator: 'Lemmas 13.16, 13.17 and Theorem 13.18 (p. 587)', note: 'the prime 3'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages of the authors' preliminary version, whose page numbers are cited. A finitely generated group is determined by its rank and its $p$-primary torsion. The rank is found three times, at $2$, at $3$ and from $c_4$ and $c_6$, and the three agree in every degree.
+    added: '2026-12-26'
+    cells:
+      - {target: {e: 3}, source: {k: 0}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {e: 3}, source: {k: 1}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 2}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 3}, value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}}
+      - {target: {e: 3}, source: {k: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 6}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 8}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {e: 3}, source: {k: 9}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {e: 3}, source: {k: 10}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {e: 3}, source: {k: 11}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 12}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {e: 3}, source: {k: 13}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {e: 3}, source: {k: 14}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 15}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 16}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {e: 3}, source: {k: 17}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {e: 3}, source: {k: 18}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 19}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 20}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/24', plain: 'Z + Z/24'}}
+      - {target: {e: 3}, source: {k: 21}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 22}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 23}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 24}, value: {latex: '\mathbb{Z}^{2}', plain: '(Z)^2'}}
+      - {target: {e: 3}, source: {k: 25}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {e: 3}, source: {k: 26}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {e: 3}, source: {k: 27}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}
+      - {target: {e: 3}, source: {k: 28}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {e: 3}, source: {k: 29}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 30}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {e: 3}, source: {k: 31}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 32}, value: {latex: '\mathbb{Z}^{2}\oplus\mathbb{Z}/2', plain: '(Z)^2 + Z/2'}}
+      - {target: {e: 3}, source: {k: 33}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {e: 3}, source: {k: 34}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {e: 3}, source: {k: 35}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 36}, value: {latex: '\mathbb{Z}^{2}', plain: '(Z)^2'}}
+      - {target: {e: 3}, source: {k: 37}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {e: 3}, source: {k: 38}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 39}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 40}, value: {latex: '\mathbb{Z}^{2}\oplus\mathbb{Z}/12', plain: '(Z)^2 + Z/12'}}
+      - {target: {e: 3}, source: {k: 41}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {e: 3}, source: {k: 42}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {e: 3}, source: {k: 43}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 44}, value: {latex: '\mathbb{Z}^{2}', plain: '(Z)^2'}}
+      - {target: {e: 3}, source: {k: 45}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 46}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 47}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 48}, value: {latex: '\mathbb{Z}^{3}', plain: '(Z)^3'}}
+      - {target: {e: 3}, source: {k: 49}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {e: 3}, source: {k: 50}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {e: 3}, source: {k: 51}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {e: 3}, source: {k: 52}, value: {latex: '\mathbb{Z}^{2}\oplus\mathbb{Z}/2', plain: '(Z)^2 + Z/2'}}
+      - {target: {e: 3}, source: {k: 53}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 54}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {e: 3}, source: {k: 55}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 56}, value: {latex: '\mathbb{Z}^{3}', plain: '(Z)^3'}}
+      - {target: {e: 3}, source: {k: 57}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {e: 3}, source: {k: 58}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {e: 3}, source: {k: 59}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 60}, value: {latex: '\mathbb{Z}^{3}\oplus\mathbb{Z}/4', plain: '(Z)^3 + Z/4'}}
+      - {target: {e: 3}, source: {k: 61}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 62}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 63}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 64}, value: {latex: '\mathbb{Z}^{3}', plain: '(Z)^3'}}
+      - {target: {e: 3}, source: {k: 65}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {e: 3}, source: {k: 66}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {e: 3}, source: {k: 67}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 68}, value: {latex: '\mathbb{Z}^{3}\oplus\mathbb{Z}/2', plain: '(Z)^3 + Z/2'}}
+      - {target: {e: 3}, source: {k: 69}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 70}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 71}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 72}, value: {latex: '\mathbb{Z}^{4}', plain: '(Z)^4'}}
+      - {target: {e: 3}, source: {k: 73}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {e: 3}, source: {k: 74}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {e: 3}, source: {k: 75}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {e: 3}, source: {k: 76}, value: {latex: '\mathbb{Z}^{3}', plain: '(Z)^3'}}
+      - {target: {e: 3}, source: {k: 77}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 78}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 79}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 80}, value: {latex: '\mathbb{Z}^{4}\oplus\mathbb{Z}/2', plain: '(Z)^4 + Z/2'}}
+      - {target: {e: 3}, source: {k: 81}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {e: 3}, source: {k: 82}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/6 + (Z/2)^3'}}
+      - {target: {e: 3}, source: {k: 83}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 84}, value: {latex: '\mathbb{Z}^{4}', plain: '(Z)^4'}}
+      - {target: {e: 3}, source: {k: 85}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {e: 3}, source: {k: 86}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 87}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 88}, value: {latex: '\mathbb{Z}^{4}', plain: '(Z)^4'}}
+      - {target: {e: 3}, source: {k: 89}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {e: 3}, source: {k: 90}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {e: 3}, source: {k: 91}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 92}, value: {latex: '\mathbb{Z}^{4}\oplus\mathbb{Z}/3', plain: '(Z)^4 + Z/3'}}
+      - {target: {e: 3}, source: {k: 93}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 94}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 95}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 96}, value: {latex: '\mathbb{Z}^{5}', plain: '(Z)^5'}}
+      - {target: {e: 3}, source: {k: 97}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {e: 3}, source: {k: 98}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {e: 3}, source: {k: 99}, value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}}
+      - {target: {e: 3}, source: {k: 100}, value: {latex: '\mathbb{Z}^{4}\oplus\mathbb{Z}/2', plain: '(Z)^4 + Z/2'}}
+      - {target: {e: 3}, source: {k: 101}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 102}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {e: 3}, source: {k: 103}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 104}, value: {latex: '\mathbb{Z}^{5}\oplus\mathbb{Z}/2', plain: '(Z)^5 + Z/2'}}
+      - {target: {e: 3}, source: {k: 105}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {target: {e: 3}, source: {k: 106}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {e: 3}, source: {k: 107}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 108}, value: {latex: '\mathbb{Z}^{5}', plain: '(Z)^5'}}
+      - {target: {e: 3}, source: {k: 109}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {e: 3}, source: {k: 110}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {e: 3}, source: {k: 111}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 112}, value: {latex: '\mathbb{Z}^{5}\oplus\mathbb{Z}/3', plain: '(Z)^5 + Z/3'}}
+      - {target: {e: 3}, source: {k: 113}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {e: 3}, source: {k: 114}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {e: 3}, source: {k: 115}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 116}, value: {latex: '\mathbb{Z}^{5}\oplus\mathbb{Z}/4', plain: '(Z)^5 + Z/4'}}
+      - {target: {e: 3}, source: {k: 117}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 118}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 119}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 120}, value: {latex: '\mathbb{Z}^{6}', plain: '(Z)^6'}}
+      - {target: {e: 3}, source: {k: 121}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {e: 3}, source: {k: 122}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {e: 3}, source: {k: 123}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {e: 3}, source: {k: 124}, value: {latex: '\mathbb{Z}^{5}\oplus\mathbb{Z}/2', plain: '(Z)^5 + Z/2'}}
+      - {target: {e: 3}, source: {k: 125}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 126}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 127}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 128}, value: {latex: '\mathbb{Z}^{6}\oplus\mathbb{Z}/2', plain: '(Z)^6 + Z/2'}}
+      - {target: {e: 3}, source: {k: 129}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {target: {e: 3}, source: {k: 130}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/4 + (Z/2)^6'}}
+      - {target: {e: 3}, source: {k: 131}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 132}, value: {latex: '\mathbb{Z}^{6}', plain: '(Z)^6'}}
+      - {target: {e: 3}, source: {k: 133}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 134}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 135}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 136}, value: {latex: '\mathbb{Z}^{6}\oplus\mathbb{Z}/2', plain: '(Z)^6 + Z/2'}}
+      - {target: {e: 3}, source: {k: 137}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {target: {e: 3}, source: {k: 138}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {target: {e: 3}, source: {k: 139}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 140}, value: {latex: '\mathbb{Z}^{6}', plain: '(Z)^6'}}
+      - {target: {e: 3}, source: {k: 141}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 142}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 143}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 144}, value: {latex: '\mathbb{Z}^{7}', plain: '(Z)^7'}}
+      - {target: {e: 3}, source: {k: 145}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {e: 3}, source: {k: 146}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {e: 3}, source: {k: 147}, value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}}
+      - {target: {e: 3}, source: {k: 148}, value: {latex: '\mathbb{Z}^{6}\oplus\mathbb{Z}/2', plain: '(Z)^6 + Z/2'}}
+      - {target: {e: 3}, source: {k: 149}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 150}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {e: 3}, source: {k: 151}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 152}, value: {latex: '\mathbb{Z}^{7}', plain: '(Z)^7'}}
+      - {target: {e: 3}, source: {k: 153}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8'}}
+      - {target: {e: 3}, source: {k: 154}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/6 + (Z/2)^6'}}
+      - {target: {e: 3}, source: {k: 155}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {e: 3}, source: {k: 156}, value: {latex: '\mathbb{Z}^{7}\oplus\mathbb{Z}/2', plain: '(Z)^7 + Z/2'}}
+      - {target: {e: 3}, source: {k: 157}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {e: 3}, source: {k: 158}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 159}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 160}, value: {latex: '\mathbb{Z}^{7}', plain: '(Z)^7'}}
+      - {target: {e: 3}, source: {k: 161}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8'}}
+      - {target: {e: 3}, source: {k: 162}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8'}}
+      - {target: {e: 3}, source: {k: 163}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 164}, value: {latex: '\mathbb{Z}^{7}\oplus\mathbb{Z}/6', plain: '(Z)^7 + Z/6'}}
+      - {target: {e: 3}, source: {k: 165}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 166}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 167}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 168}, value: {latex: '\mathbb{Z}^{8}', plain: '(Z)^8'}}
+      - {target: {e: 3}, source: {k: 169}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {target: {e: 3}, source: {k: 170}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {target: {e: 3}, source: {k: 171}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {e: 3}, source: {k: 172}, value: {latex: '\mathbb{Z}^{7}', plain: '(Z)^7'}}
+      - {target: {e: 3}, source: {k: 173}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 174}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {e: 3}, source: {k: 175}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 176}, value: {latex: '\mathbb{Z}^{8}', plain: '(Z)^8'}}
+      - {target: {e: 3}, source: {k: 177}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8'}}
+      - {target: {e: 3}, source: {k: 178}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8'}}
+      - {target: {e: 3}, source: {k: 179}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 180}, value: {latex: '\mathbb{Z}^{8}', plain: '(Z)^8'}}
+      - {target: {e: 3}, source: {k: 181}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {e: 3}, source: {k: 182}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 183}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 184}, value: {latex: '\mathbb{Z}^{8}\oplus\mathbb{Z}/3', plain: '(Z)^8 + Z/3'}}
+      - {target: {e: 3}, source: {k: 185}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8'}}
+      - {target: {e: 3}, source: {k: 186}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8'}}
+      - {target: {e: 3}, source: {k: 187}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 188}, value: {latex: '\mathbb{Z}^{8}', plain: '(Z)^8'}}
+      - {target: {e: 3}, source: {k: 189}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 190}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 191}, value: {latex: '0', plain: '0'}}
+  - id: tmf_two_primary
+    atlas: classical_spectra
+    title: '$\pi_k(\mathrm{tmf})$ at the prime $2$ for $k<192$ (Bruner–Rognes)'
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    statement: >-
+      **The groups of the 2-completed spectrum, not the integral ones.** In degrees $0\leq k<192$ the group is the sum of the $B$-power torsion, listed in Table 9.4, and of the summands $ko[0],\dots,ko[7]$ of Theorem 9.26; the extension is split. The theorem says that the $B$-power torsion lies in degrees $3$ to $164$, so a degree which the table leaves out has none. Multiplication by $M$, of degree $192$, repeats all groups (Theorem 9.27): $\pi_*(\mathrm{tmf})=N_*\otimes\mathbb{Z}[M]$, where $N_*$ is the $\mathbb{Z}[B]$-submodule generated in these degrees. The names of the generators are those of the book; $B$, $C$, $D_j$ lie in degrees $8$, $12$, $24j$, and $B_j$, $C_j$ in $8+24j$, $12+24j$.
+    techniques: []
+    citations:
+      - {ref: BrunerRognes2021, locator: 'Definition 9.25 and Theorem 9.26 (p. 337)', note: 'the split extension, the eight ℤ[B]-modules ko[k], and the range 3 ≤ * ≤ 164 of the B-power torsion'}
+      - {ref: BrunerRognes2021, locator: 'Table 9.4 (pp. 338–341)', note: 'the B-power torsion with generators, for 0 ≤ n < 192'}
+      - {ref: BrunerRognes2021, locator: 'Theorem 9.27 (p. 338)', note: 'the periodicity by M'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages of the authors' preliminary version, whose page numbers are cited. The groups are written out from the theorem and the table by a program, which adds the towers under $B$. In every degree the rank was compared with the dimension of the space of modular forms of weight $k/2$, and with the rank found at the prime 3.
+    added: '2026-12-26'
+    cells:
+      - {target: {e: 3}, source: {k: 0}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2', generators: [latex: '1']}}
+      - {target: {e: 3}, source: {k: 1}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta']}}
+      - {target: {e: 3}, source: {k: 2}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^2']}}
+      - {target: {e: 3}, source: {k: 3}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8', generators: [latex: '\nu']}}
+      - {target: {e: 3}, source: {k: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 6}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\nu^2']}}
+      - {target: {e: 3}, source: {k: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 8}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/2', plain: 'Z_2 + Z/2', generators: [latex: 'B', latex: '\epsilon']}}
+      - {target: {e: 3}, source: {k: 9}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\eta B', latex: '\eta\epsilon']}}
+      - {target: {e: 3}, source: {k: 10}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^2B']}}
+      - {target: {e: 3}, source: {k: 11}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 12}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2', generators: [latex: 'C']}}
+      - {target: {e: 3}, source: {k: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 14}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\kappa']}}
+      - {target: {e: 3}, source: {k: 15}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta\kappa']}}
+      - {target: {e: 3}, source: {k: 16}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2', generators: [latex: 'B^{2}']}}
+      - {target: {e: 3}, source: {k: 17}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\eta B^{2}', latex: '\nu\kappa']}}
+      - {target: {e: 3}, source: {k: 18}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^2B^{2}']}}
+      - {target: {e: 3}, source: {k: 19}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 20}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/8', plain: 'Z_2 + Z/8', generators: [latex: 'CB', latex: '\bar\kappa']}}
+      - {target: {e: 3}, source: {k: 21}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta\bar\kappa']}}
+      - {target: {e: 3}, source: {k: 22}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^2\bar\kappa']}}
+      - {target: {e: 3}, source: {k: 23}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 24}, value: {latex: '(\mathbb{Z}_{2})^{2}', plain: '(Z_2)^2', generators: [latex: 'B^{3}', latex: 'D_1']}}
+      - {target: {e: 3}, source: {k: 25}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\eta B^{3}', latex: '\eta_1']}}
+      - {target: {e: 3}, source: {k: 26}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\eta^2B^{3}', latex: '\eta\eta_1']}}
+      - {target: {e: 3}, source: {k: 27}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4', generators: [latex: '\nu_1']}}
+      - {target: {e: 3}, source: {k: 28}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/2', plain: 'Z_2 + Z/2', generators: [latex: 'CB^{2}', latex: '\eta\nu_1']}}
+      - {target: {e: 3}, source: {k: 29}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 30}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 31}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 32}, value: {latex: '(\mathbb{Z}_{2})^{2}\oplus\mathbb{Z}/2', plain: '(Z_2)^2 + Z/2', generators: [latex: 'B^{4}', latex: 'B_1', latex: '\epsilon_1']}}
+      - {target: {e: 3}, source: {k: 33}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3', generators: [latex: '\eta B^{4}', latex: '\eta_1B', latex: '\eta\epsilon_1']}}
+      - {target: {e: 3}, source: {k: 34}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3', generators: [latex: '\eta^2B^{4}', latex: '\eta\eta_1B', latex: '\kappa\bar\kappa']}}
+      - {target: {e: 3}, source: {k: 35}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta\kappa\bar\kappa']}}
+      - {target: {e: 3}, source: {k: 36}, value: {latex: '(\mathbb{Z}_{2})^{2}', plain: '(Z_2)^2', generators: [latex: 'CB^{3}', latex: 'C_1']}}
+      - {target: {e: 3}, source: {k: 37}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 38}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 39}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta_1\kappa']}}
+      - {target: {e: 3}, source: {k: 40}, value: {latex: '(\mathbb{Z}_{2})^{2}\oplus\mathbb{Z}/4', plain: '(Z_2)^2 + Z/4', generators: [latex: 'B^{5}', latex: 'B_1B', latex: '\bar\kappa^2']}}
+      - {target: {e: 3}, source: {k: 41}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3', generators: [latex: '\eta B^{5}', latex: '\eta_1B^{2}', latex: '\eta\bar\kappa^2']}}
+      - {target: {e: 3}, source: {k: 42}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3', generators: [latex: '\eta^2B^{5}', latex: '\eta\eta_1B^{2}', latex: '\eta^2\bar\kappa^2']}}
+      - {target: {e: 3}, source: {k: 43}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 44}, value: {latex: '(\mathbb{Z}_{2})^{2}', plain: '(Z_2)^2', generators: [latex: 'CB^{4}', latex: 'C_1B']}}
+      - {target: {e: 3}, source: {k: 45}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta_1\bar\kappa']}}
+      - {target: {e: 3}, source: {k: 46}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta\eta_1\bar\kappa']}}
+      - {target: {e: 3}, source: {k: 47}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 48}, value: {latex: '(\mathbb{Z}_{2})^{3}', plain: '(Z_2)^3', generators: [latex: 'B^{6}', latex: 'B_1B^{2}', latex: 'D_2']}}
+      - {target: {e: 3}, source: {k: 49}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\eta B^{6}', latex: '\eta_1B^{3}']}}
+      - {target: {e: 3}, source: {k: 50}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3', generators: [latex: '\eta^2B^{6}', latex: '\eta\eta_1B^{3}', latex: '\eta_1^2']}}
+      - {target: {e: 3}, source: {k: 51}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8', generators: [latex: '\nu_2']}}
+      - {target: {e: 3}, source: {k: 52}, value: {latex: '(\mathbb{Z}_{2})^{2}\oplus\mathbb{Z}/2', plain: '(Z_2)^2 + Z/2', generators: [latex: 'CB^{5}', latex: 'C_1B^{2}', latex: '\eta\nu_2']}}
+      - {target: {e: 3}, source: {k: 53}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^2\nu_2']}}
+      - {target: {e: 3}, source: {k: 54}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4', generators: [latex: '\nu\nu_2']}}
+      - {target: {e: 3}, source: {k: 55}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 56}, value: {latex: '(\mathbb{Z}_{2})^{3}', plain: '(Z_2)^3', generators: [latex: 'B^{7}', latex: 'B_1B^{3}', latex: 'B_2']}}
+      - {target: {e: 3}, source: {k: 57}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4', generators: [latex: '\eta B^{7}', latex: '\eta_1B^{4}', latex: '\eta B_2', latex: '\nu^2\nu_2']}}
+      - {target: {e: 3}, source: {k: 58}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3', generators: [latex: '\eta^2B^{7}', latex: '\eta\eta_1B^{4}', latex: '\eta_1^2B']}}
+      - {target: {e: 3}, source: {k: 59}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\nu_2B']}}
+      - {target: {e: 3}, source: {k: 60}, value: {latex: '(\mathbb{Z}_{2})^{3}\oplus\mathbb{Z}/4', plain: '(Z_2)^3 + Z/4', generators: [latex: 'CB^{6}', latex: 'C_1B^{3}', latex: 'C_2', latex: '\bar\kappa^3']}}
+      - {target: {e: 3}, source: {k: 61}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 62}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 63}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 64}, value: {latex: '(\mathbb{Z}_{2})^{3}', plain: '(Z_2)^3', generators: [latex: 'B^{8}', latex: 'B_1B^{4}', latex: 'B_2B']}}
+      - {target: {e: 3}, source: {k: 65}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5', generators: [latex: '\eta B^{8}', latex: '\eta_1B^{5}', latex: '\eta B_2B', latex: '\eta_1\bar\kappa^2', latex: '\nu_2\kappa']}}
+      - {target: {e: 3}, source: {k: 66}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4', generators: [latex: '\eta^2B^{8}', latex: '\eta\eta_1B^{5}', latex: '\eta_1^2B^{2}', latex: '\eta\nu_2\kappa']}}
+      - {target: {e: 3}, source: {k: 67}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 68}, value: {latex: '(\mathbb{Z}_{2})^{3}\oplus\mathbb{Z}/2', plain: '(Z_2)^3 + Z/2', generators: [latex: 'CB^{7}', latex: 'C_1B^{4}', latex: 'C_2B', latex: '\nu\nu_2\kappa']}}
+      - {target: {e: 3}, source: {k: 69}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 70}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta_1^2\bar\kappa']}}
+      - {target: {e: 3}, source: {k: 71}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 72}, value: {latex: '(\mathbb{Z}_{2})^{4}', plain: '(Z_2)^4', generators: [latex: 'B^{9}', latex: 'B_1B^{5}', latex: 'B_2B^{2}', latex: 'D_3']}}
+      - {target: {e: 3}, source: {k: 73}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3', generators: [latex: '\eta B^{9}', latex: '\eta_1B^{6}', latex: '\eta B_2B^{2}']}}
+      - {target: {e: 3}, source: {k: 74}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3', generators: [latex: '\eta^2B^{9}', latex: '\eta\eta_1B^{6}', latex: '\eta_1^2B^{3}']}}
+      - {target: {e: 3}, source: {k: 75}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta_1^3']}}
+      - {target: {e: 3}, source: {k: 76}, value: {latex: '(\mathbb{Z}_{2})^{3}', plain: '(Z_2)^3', generators: [latex: 'CB^{8}', latex: 'C_1B^{5}', latex: 'C_2B^{2}']}}
+      - {target: {e: 3}, source: {k: 77}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 78}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 79}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 80}, value: {latex: '(\mathbb{Z}_{2})^{4}\oplus\mathbb{Z}/2', plain: '(Z_2)^4 + Z/2', generators: [latex: 'B^{10}', latex: 'B_1B^{6}', latex: 'B_2B^{3}', latex: 'B_3', latex: '\bar\kappa^4']}}
+      - {target: {e: 3}, source: {k: 81}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4', generators: [latex: '\eta B^{10}', latex: '\eta_1B^{7}', latex: '\eta B_2B^{3}', latex: '\eta B_3']}}
+      - {target: {e: 3}, source: {k: 82}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4', generators: [latex: '\eta^2B^{10}', latex: '\eta\eta_1B^{7}', latex: '\eta_1^2B^{4}', latex: '\eta^2B_3']}}
+      - {target: {e: 3}, source: {k: 83}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 84}, value: {latex: '(\mathbb{Z}_{2})^{4}', plain: '(Z_2)^4', generators: [latex: 'CB^{9}', latex: 'C_1B^{6}', latex: 'C_2B^{3}', latex: 'C_3']}}
+      - {target: {e: 3}, source: {k: 85}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta_1\bar\kappa^3']}}
+      - {target: {e: 3}, source: {k: 86}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 87}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 88}, value: {latex: '(\mathbb{Z}_{2})^{4}', plain: '(Z_2)^4', generators: [latex: 'B^{11}', latex: 'B_1B^{7}', latex: 'B_2B^{4}', latex: 'B_3B']}}
+      - {target: {e: 3}, source: {k: 89}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4', generators: [latex: '\eta B^{11}', latex: '\eta_1B^{8}', latex: '\eta B_2B^{4}', latex: '\eta B_3B']}}
+      - {target: {e: 3}, source: {k: 90}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5', generators: [latex: '\eta^2B^{11}', latex: '\eta\eta_1B^{8}', latex: '\eta_1^2B^{5}', latex: '\eta^2B_3B', latex: '\eta_1^2\bar\kappa^2']}}
+      - {target: {e: 3}, source: {k: 91}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 92}, value: {latex: '(\mathbb{Z}_{2})^{4}', plain: '(Z_2)^4', generators: [latex: 'CB^{10}', latex: 'C_1B^{7}', latex: 'C_2B^{4}', latex: 'C_3B']}}
+      - {target: {e: 3}, source: {k: 93}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 94}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 95}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 96}, value: {latex: '(\mathbb{Z}_{2})^{5}', plain: '(Z_2)^5', generators: [latex: 'B^{12}', latex: 'B_1B^{8}', latex: 'B_2B^{5}', latex: 'B_3B^{2}', latex: 'D_4']}}
+      - {target: {e: 3}, source: {k: 97}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5', generators: [latex: '\eta B^{12}', latex: '\eta_1B^{9}', latex: '\eta B_2B^{5}', latex: '\eta B_3B^{2}', latex: '\eta_4']}}
+      - {target: {e: 3}, source: {k: 98}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5', generators: [latex: '\eta^2B^{12}', latex: '\eta\eta_1B^{9}', latex: '\eta_1^2B^{6}', latex: '\eta^2B_3B^{2}', latex: '\eta\eta_4']}}
+      - {target: {e: 3}, source: {k: 99}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8', generators: [latex: '\nu_4']}}
+      - {target: {e: 3}, source: {k: 100}, value: {latex: '(\mathbb{Z}_{2})^{4}\oplus\mathbb{Z}/2', plain: '(Z_2)^4 + Z/2', generators: [latex: 'CB^{11}', latex: 'C_1B^{8}', latex: 'C_2B^{5}', latex: 'C_3B^{2}', latex: '\eta\nu_4']}}
+      - {target: {e: 3}, source: {k: 101}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 102}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\nu\nu_4']}}
+      - {target: {e: 3}, source: {k: 103}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 104}, value: {latex: '(\mathbb{Z}_{2})^{5}\oplus\mathbb{Z}/2', plain: '(Z_2)^5 + Z/2', generators: [latex: 'B^{13}', latex: 'B_1B^{9}', latex: 'B_2B^{6}', latex: 'B_3B^{3}', latex: 'B_4', latex: '\epsilon_4']}}
+      - {target: {e: 3}, source: {k: 105}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7', generators: [latex: '\eta B^{13}', latex: '\eta_1B^{10}', latex: '\eta B_2B^{6}', latex: '\eta B_3B^{3}', latex: '\eta_4B', latex: '\eta\epsilon_4', latex: '\eta_1\bar\kappa^4']}}
+      - {target: {e: 3}, source: {k: 106}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5', generators: [latex: '\eta^2B^{13}', latex: '\eta\eta_1B^{10}', latex: '\eta_1^2B^{7}', latex: '\eta^2B_3B^{3}', latex: '\eta\eta_4B']}}
+      - {target: {e: 3}, source: {k: 107}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 108}, value: {latex: '(\mathbb{Z}_{2})^{5}', plain: '(Z_2)^5', generators: [latex: 'CB^{12}', latex: 'C_1B^{9}', latex: 'C_2B^{6}', latex: 'C_3B^{3}', latex: 'C_4']}}
+      - {target: {e: 3}, source: {k: 109}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 110}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4', generators: [latex: '\kappa_4']}}
+      - {target: {e: 3}, source: {k: 111}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta\kappa_4']}}
+      - {target: {e: 3}, source: {k: 112}, value: {latex: '(\mathbb{Z}_{2})^{5}', plain: '(Z_2)^5', generators: [latex: 'B^{14}', latex: 'B_1B^{10}', latex: 'B_2B^{7}', latex: 'B_3B^{4}', latex: 'B_4B']}}
+      - {target: {e: 3}, source: {k: 113}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6', generators: [latex: '\eta B^{14}', latex: '\eta_1B^{11}', latex: '\eta B_2B^{7}', latex: '\eta B_3B^{4}', latex: '\eta_4B^{2}', latex: '\nu\kappa_4']}}
+      - {target: {e: 3}, source: {k: 114}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5', generators: [latex: '\eta^2B^{14}', latex: '\eta\eta_1B^{11}', latex: '\eta_1^2B^{8}', latex: '\eta^2B_3B^{4}', latex: '\eta\eta_4B^{2}']}}
+      - {target: {e: 3}, source: {k: 115}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 116}, value: {latex: '(\mathbb{Z}_{2})^{5}\oplus\mathbb{Z}/4', plain: '(Z_2)^5 + Z/4', generators: [latex: 'CB^{13}', latex: 'C_1B^{10}', latex: 'C_2B^{7}', latex: 'C_3B^{4}', latex: 'C_4B', latex: '\bar\kappa D_4']}}
+      - {target: {e: 3}, source: {k: 117}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta_4\bar\kappa']}}
+      - {target: {e: 3}, source: {k: 118}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta\eta_4\bar\kappa']}}
+      - {target: {e: 3}, source: {k: 119}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 120}, value: {latex: '(\mathbb{Z}_{2})^{6}', plain: '(Z_2)^6', generators: [latex: 'B^{15}', latex: 'B_1B^{11}', latex: 'B_2B^{8}', latex: 'B_3B^{5}', latex: 'B_4B^{2}', latex: 'D_5']}}
+      - {target: {e: 3}, source: {k: 121}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5', generators: [latex: '\eta B^{15}', latex: '\eta_1B^{12}', latex: '\eta B_2B^{8}', latex: '\eta B_3B^{5}', latex: '\eta_4B^{3}']}}
+      - {target: {e: 3}, source: {k: 122}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6', generators: [latex: '\eta^2B^{15}', latex: '\eta\eta_1B^{12}', latex: '\eta_1^2B^{9}', latex: '\eta^2B_3B^{5}', latex: '\eta\eta_4B^{3}', latex: '\eta_1\eta_4']}}
+      - {target: {e: 3}, source: {k: 123}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4', generators: [latex: '\nu_5']}}
+      - {target: {e: 3}, source: {k: 124}, value: {latex: '(\mathbb{Z}_{2})^{5}\oplus\mathbb{Z}/2', plain: '(Z_2)^5 + Z/2', generators: [latex: 'CB^{14}', latex: 'C_1B^{11}', latex: 'C_2B^{8}', latex: 'C_3B^{5}', latex: 'C_4B^{2}', latex: '\eta\nu_5']}}
+      - {target: {e: 3}, source: {k: 125}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^2\nu_5']}}
+      - {target: {e: 3}, source: {k: 126}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 127}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 128}, value: {latex: '(\mathbb{Z}_{2})^{6}\oplus\mathbb{Z}/2', plain: '(Z_2)^6 + Z/2', generators: [latex: 'B^{16}', latex: 'B_1B^{12}', latex: 'B_2B^{9}', latex: 'B_3B^{6}', latex: 'B_4B^{3}', latex: 'B_5', latex: '\epsilon_5']}}
+      - {target: {e: 3}, source: {k: 129}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7', generators: [latex: '\eta B^{16}', latex: '\eta_1B^{13}', latex: '\eta B_2B^{9}', latex: '\eta B_3B^{6}', latex: '\eta_4B^{4}', latex: '\eta B_5', latex: '\eta\epsilon_5']}}
+      - {target: {e: 3}, source: {k: 130}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/4 + (Z/2)^6', generators: [latex: '\kappa_4\bar\kappa', latex: '\eta^2B^{16}', latex: '\eta\eta_1B^{13}', latex: '\eta_1^2B^{10}', latex: '\eta^2B_3B^{6}', latex: '\eta\eta_4B^{4}', latex: '\eta_1\eta_4B']}}
+      - {target: {e: 3}, source: {k: 131}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta\kappa_4\bar\kappa']}}
+      - {target: {e: 3}, source: {k: 132}, value: {latex: '(\mathbb{Z}_{2})^{6}', plain: '(Z_2)^6', generators: [latex: 'CB^{15}', latex: 'C_1B^{12}', latex: 'C_2B^{9}', latex: 'C_3B^{6}', latex: 'C_4B^{3}', latex: 'C_5']}}
+      - {target: {e: 3}, source: {k: 133}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 134}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 135}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta_1\kappa_4']}}
+      - {target: {e: 3}, source: {k: 136}, value: {latex: '(\mathbb{Z}_{2})^{6}\oplus\mathbb{Z}/2', plain: '(Z_2)^6 + Z/2', generators: [latex: 'B^{17}', latex: 'B_1B^{13}', latex: 'B_2B^{10}', latex: 'B_3B^{7}', latex: 'B_4B^{4}', latex: 'B_5B', latex: '\eta\eta_1\kappa_4']}}
+      - {target: {e: 3}, source: {k: 137}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7', generators: [latex: '\eta B^{17}', latex: '\eta_1B^{14}', latex: '\eta B_2B^{10}', latex: '\eta B_3B^{7}', latex: '\eta_4B^{5}', latex: '\eta B_5B', latex: '\nu_5\kappa']}}
+      - {target: {e: 3}, source: {k: 138}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7', generators: [latex: '\eta^2B^{17}', latex: '\eta\eta_1B^{14}', latex: '\eta_1^2B^{11}', latex: '\eta^2B_3B^{7}', latex: '\eta\eta_4B^{5}', latex: '\eta_1\eta_4B^{2}', latex: '\eta\nu_5\kappa']}}
+      - {target: {e: 3}, source: {k: 139}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 140}, value: {latex: '(\mathbb{Z}_{2})^{6}', plain: '(Z_2)^6', generators: [latex: 'CB^{16}', latex: 'C_1B^{13}', latex: 'C_2B^{10}', latex: 'C_3B^{7}', latex: 'C_4B^{4}', latex: 'C_5B']}}
+      - {target: {e: 3}, source: {k: 141}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 142}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\epsilon_5\kappa']}}
+      - {target: {e: 3}, source: {k: 143}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 144}, value: {latex: '(\mathbb{Z}_{2})^{7}', plain: '(Z_2)^7', generators: [latex: 'B^{18}', latex: 'B_1B^{14}', latex: 'B_2B^{11}', latex: 'B_3B^{8}', latex: 'B_4B^{5}', latex: 'B_5B^{2}', latex: 'D_6']}}
+      - {target: {e: 3}, source: {k: 145}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6', generators: [latex: '\eta B^{18}', latex: '\eta_1B^{15}', latex: '\eta B_2B^{11}', latex: '\eta B_3B^{8}', latex: '\eta_4B^{6}', latex: '\eta B_5B^{2}']}}
+      - {target: {e: 3}, source: {k: 146}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6', generators: [latex: '\eta^2B^{18}', latex: '\eta\eta_1B^{15}', latex: '\eta_1^2B^{12}', latex: '\eta^2B_3B^{8}', latex: '\eta\eta_4B^{6}', latex: '\eta_1\eta_4B^{3}']}}
+      - {target: {e: 3}, source: {k: 147}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8', generators: [latex: '\nu_6']}}
+      - {target: {e: 3}, source: {k: 148}, value: {latex: '(\mathbb{Z}_{2})^{6}\oplus\mathbb{Z}/2', plain: '(Z_2)^6 + Z/2', generators: [latex: 'CB^{17}', latex: 'C_1B^{14}', latex: 'C_2B^{11}', latex: 'C_3B^{8}', latex: 'C_4B^{5}', latex: 'C_5B^{2}', latex: '\eta\nu_6']}}
+      - {target: {e: 3}, source: {k: 149}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^2\nu_6']}}
+      - {target: {e: 3}, source: {k: 150}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8', generators: [latex: '\nu\nu_6']}}
+      - {target: {e: 3}, source: {k: 151}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 152}, value: {latex: '(\mathbb{Z}_{2})^{7}', plain: '(Z_2)^7', generators: [latex: 'B^{19}', latex: 'B_1B^{15}', latex: 'B_2B^{12}', latex: 'B_3B^{9}', latex: 'B_4B^{6}', latex: 'B_5B^{3}', latex: 'B_6']}}
+      - {target: {e: 3}, source: {k: 153}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8', generators: [latex: '\eta B^{19}', latex: '\eta_1B^{16}', latex: '\eta B_2B^{12}', latex: '\eta B_3B^{9}', latex: '\eta_4B^{7}', latex: '\eta B_5B^{3}', latex: '\eta B_6', latex: '\nu^2\nu_6']}}
+      - {target: {e: 3}, source: {k: 154}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7', generators: [latex: '\eta^2B^{19}', latex: '\eta\eta_1B^{16}', latex: '\eta_1^2B^{13}', latex: '\eta^2B_3B^{9}', latex: '\eta\eta_4B^{7}', latex: '\eta_1\eta_4B^{4}', latex: '\eta^2B_6']}}
+      - {target: {e: 3}, source: {k: 155}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\nu_6B']}}
+      - {target: {e: 3}, source: {k: 156}, value: {latex: '(\mathbb{Z}_{2})^{7}\oplus\mathbb{Z}/2', plain: '(Z_2)^7 + Z/2', generators: [latex: 'CB^{18}', latex: 'C_1B^{15}', latex: 'C_2B^{12}', latex: 'C_3B^{9}', latex: 'C_4B^{6}', latex: 'C_5B^{3}', latex: 'C_6', latex: '\eta\nu_6B']}}
+      - {target: {e: 3}, source: {k: 157}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 158}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 159}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 160}, value: {latex: '(\mathbb{Z}_{2})^{7}', plain: '(Z_2)^7', generators: [latex: 'B^{20}', latex: 'B_1B^{16}', latex: 'B_2B^{13}', latex: 'B_3B^{10}', latex: 'B_4B^{7}', latex: 'B_5B^{4}', latex: 'B_6B']}}
+      - {target: {e: 3}, source: {k: 161}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8', generators: [latex: '\eta B^{20}', latex: '\eta_1B^{17}', latex: '\eta B_2B^{13}', latex: '\eta B_3B^{10}', latex: '\eta_4B^{8}', latex: '\eta B_5B^{4}', latex: '\eta B_6B', latex: '\nu_6\kappa']}}
+      - {target: {e: 3}, source: {k: 162}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8', generators: [latex: '\eta^2B^{20}', latex: '\eta\eta_1B^{17}', latex: '\eta_1^2B^{14}', latex: '\eta^2B_3B^{10}', latex: '\eta\eta_4B^{8}', latex: '\eta_1\eta_4B^{5}', latex: '\eta^2B_6B', latex: '\eta\nu_6\kappa']}}
+      - {target: {e: 3}, source: {k: 163}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 164}, value: {latex: '(\mathbb{Z}_{2})^{7}\oplus\mathbb{Z}/2', plain: '(Z_2)^7 + Z/2', generators: [latex: 'CB^{19}', latex: 'C_1B^{16}', latex: 'C_2B^{13}', latex: 'C_3B^{10}', latex: 'C_4B^{7}', latex: 'C_5B^{4}', latex: 'C_6B', latex: '\nu\nu_6\kappa']}}
+      - {target: {e: 3}, source: {k: 165}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 166}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 167}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 168}, value: {latex: '(\mathbb{Z}_{2})^{8}', plain: '(Z_2)^8', generators: [latex: 'B^{21}', latex: 'B_1B^{17}', latex: 'B_2B^{14}', latex: 'B_3B^{11}', latex: 'B_4B^{8}', latex: 'B_5B^{5}', latex: 'B_6B^{2}', latex: 'D_7']}}
+      - {target: {e: 3}, source: {k: 169}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7', generators: [latex: '\eta B^{21}', latex: '\eta_1B^{18}', latex: '\eta B_2B^{14}', latex: '\eta B_3B^{11}', latex: '\eta_4B^{9}', latex: '\eta B_5B^{5}', latex: '\eta B_6B^{2}']}}
+      - {target: {e: 3}, source: {k: 170}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7', generators: [latex: '\eta^2B^{21}', latex: '\eta\eta_1B^{18}', latex: '\eta_1^2B^{15}', latex: '\eta^2B_3B^{11}', latex: '\eta\eta_4B^{9}', latex: '\eta_1\eta_4B^{6}', latex: '\eta^2B_6B^{2}']}}
+      - {target: {e: 3}, source: {k: 171}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 172}, value: {latex: '(\mathbb{Z}_{2})^{7}', plain: '(Z_2)^7', generators: [latex: 'CB^{20}', latex: 'C_1B^{17}', latex: 'C_2B^{14}', latex: 'C_3B^{11}', latex: 'C_4B^{8}', latex: 'C_5B^{5}', latex: 'C_6B^{2}']}}
+      - {target: {e: 3}, source: {k: 173}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 174}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 175}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 176}, value: {latex: '(\mathbb{Z}_{2})^{8}', plain: '(Z_2)^8', generators: [latex: 'B^{22}', latex: 'B_1B^{18}', latex: 'B_2B^{15}', latex: 'B_3B^{12}', latex: 'B_4B^{9}', latex: 'B_5B^{6}', latex: 'B_6B^{3}', latex: 'B_7']}}
+      - {target: {e: 3}, source: {k: 177}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8', generators: [latex: '\eta B^{22}', latex: '\eta_1B^{19}', latex: '\eta B_2B^{15}', latex: '\eta B_3B^{12}', latex: '\eta_4B^{10}', latex: '\eta B_5B^{6}', latex: '\eta B_6B^{3}', latex: '\eta B_7']}}
+      - {target: {e: 3}, source: {k: 178}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8', generators: [latex: '\eta^2B^{22}', latex: '\eta\eta_1B^{19}', latex: '\eta_1^2B^{16}', latex: '\eta^2B_3B^{12}', latex: '\eta\eta_4B^{10}', latex: '\eta_1\eta_4B^{7}', latex: '\eta^2B_6B^{3}', latex: '\eta^2B_7']}}
+      - {target: {e: 3}, source: {k: 179}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 180}, value: {latex: '(\mathbb{Z}_{2})^{8}', plain: '(Z_2)^8', generators: [latex: 'CB^{21}', latex: 'C_1B^{18}', latex: 'C_2B^{15}', latex: 'C_3B^{12}', latex: 'C_4B^{9}', latex: 'C_5B^{6}', latex: 'C_6B^{3}', latex: 'C_7']}}
+      - {target: {e: 3}, source: {k: 181}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 182}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 183}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 184}, value: {latex: '(\mathbb{Z}_{2})^{8}', plain: '(Z_2)^8', generators: [latex: 'B^{23}', latex: 'B_1B^{19}', latex: 'B_2B^{16}', latex: 'B_3B^{13}', latex: 'B_4B^{10}', latex: 'B_5B^{7}', latex: 'B_6B^{4}', latex: 'B_7B']}}
+      - {target: {e: 3}, source: {k: 185}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8', generators: [latex: '\eta B^{23}', latex: '\eta_1B^{20}', latex: '\eta B_2B^{16}', latex: '\eta B_3B^{13}', latex: '\eta_4B^{11}', latex: '\eta B_5B^{7}', latex: '\eta B_6B^{4}', latex: '\eta B_7B']}}
+      - {target: {e: 3}, source: {k: 186}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8', generators: [latex: '\eta^2B^{23}', latex: '\eta\eta_1B^{20}', latex: '\eta_1^2B^{17}', latex: '\eta^2B_3B^{13}', latex: '\eta\eta_4B^{11}', latex: '\eta_1\eta_4B^{8}', latex: '\eta^2B_6B^{4}', latex: '\eta^2B_7B']}}
+      - {target: {e: 3}, source: {k: 187}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 188}, value: {latex: '(\mathbb{Z}_{2})^{8}', plain: '(Z_2)^8', generators: [latex: 'CB^{22}', latex: 'C_1B^{19}', latex: 'C_2B^{16}', latex: 'C_3B^{13}', latex: 'C_4B^{10}', latex: 'C_5B^{7}', latex: 'C_6B^{4}', latex: 'C_7B']}}
+      - {target: {e: 3}, source: {k: 189}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 190}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 191}, value: {latex: '0', plain: '0'}}
+  - id: tmf_three_primary
+    atlas: classical_spectra
+    title: '$\pi_k(\mathrm{tmf})$ at the prime $3$ for $k<192$ (Bruner–Rognes)'
+    base: {id: three_primary}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    statement: >-
+      **The groups of the 3-completed spectrum, not the integral ones.** $\pi_*(\mathrm{tmf})=N_*\otimes\mathbb{Z}[H]$ with $H$ in degree $72$, where $N_*$ is generated over $\mathbb{Z}[B]$ in degrees below $72$ and is the split sum of its torsion, eight groups $\mathbb{Z}/3$ in degrees $3,10,13,20,27,30,37,40$, and of the free modules $ko[0]$, $ko[1]$, $ko[2]$. The table is written out through the degree at which the period at the prime 2 ends. The classes $B$, $C$, $D_j$, $B_j$, $C_j$, $\nu_1$ are those chosen at the prime 3.
+    techniques: []
+    citations:
+      - {ref: BrunerRognes2021, locator: 'Lemma 13.16 and Lemma 13.17 (p. 587)', note: 'the periodicity by H; the 3-power torsion Γ₃N_*'}
+      - {ref: BrunerRognes2021, locator: 'Theorem 13.18 (p. 587)', note: 'the split extension and the free modules ko[0], ko[1], ko[2]'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages of the authors' preliminary version, whose page numbers are cited. The groups are written out by a program. In every degree the rank was compared with the dimension of the space of modular forms of weight $k/2$, and with the rank found at the prime 2.
+    added: '2026-12-26'
+    cells:
+      - {target: {e: 3}, source: {k: 0}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3', generators: [latex: '1']}}
+      - {target: {e: 3}, source: {k: 1}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 3}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3', generators: [latex: '\nu']}}
+      - {target: {e: 3}, source: {k: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 8}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3', generators: [latex: 'B']}}
+      - {target: {e: 3}, source: {k: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 10}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3', generators: [latex: '\beta']}}
+      - {target: {e: 3}, source: {k: 11}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 12}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3', generators: [latex: 'C']}}
+      - {target: {e: 3}, source: {k: 13}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3', generators: [latex: '\nu\beta']}}
+      - {target: {e: 3}, source: {k: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 15}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 16}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3', generators: [latex: 'B^{2}']}}
+      - {target: {e: 3}, source: {k: 17}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 18}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 19}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 20}, value: {latex: '\mathbb{Z}_{3}\oplus\mathbb{Z}/3', plain: 'Z_3 + Z/3', generators: [latex: 'CB', latex: '\beta^2']}}
+      - {target: {e: 3}, source: {k: 21}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 22}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 23}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 24}, value: {latex: '(\mathbb{Z}_{3})^{2}', plain: '(Z_3)^2', generators: [latex: 'B^{3}', latex: 'D_1']}}
+      - {target: {e: 3}, source: {k: 25}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 26}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 27}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3', generators: [latex: '\nu_1']}}
+      - {target: {e: 3}, source: {k: 28}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3', generators: [latex: 'CB^{2}']}}
+      - {target: {e: 3}, source: {k: 29}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 30}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3', generators: [latex: '\beta^3']}}
+      - {target: {e: 3}, source: {k: 31}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 32}, value: {latex: '(\mathbb{Z}_{3})^{2}', plain: '(Z_3)^2', generators: [latex: 'B^{4}', latex: 'B_1']}}
+      - {target: {e: 3}, source: {k: 33}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 34}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 35}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 36}, value: {latex: '(\mathbb{Z}_{3})^{2}', plain: '(Z_3)^2', generators: [latex: 'CB^{3}', latex: 'C_1']}}
+      - {target: {e: 3}, source: {k: 37}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3', generators: [latex: '\nu_1\beta']}}
+      - {target: {e: 3}, source: {k: 38}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 39}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 40}, value: {latex: '(\mathbb{Z}_{3})^{2}\oplus\mathbb{Z}/3', plain: '(Z_3)^2 + Z/3', generators: [latex: 'B^{5}', latex: 'B_1B', latex: '\beta^4']}}
+      - {target: {e: 3}, source: {k: 41}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 42}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 43}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 44}, value: {latex: '(\mathbb{Z}_{3})^{2}', plain: '(Z_3)^2', generators: [latex: 'CB^{4}', latex: 'C_1B']}}
+      - {target: {e: 3}, source: {k: 45}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 46}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 47}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 48}, value: {latex: '(\mathbb{Z}_{3})^{3}', plain: '(Z_3)^3', generators: [latex: 'B^{6}', latex: 'B_1B^{2}', latex: 'D_2']}}
+      - {target: {e: 3}, source: {k: 49}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 50}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 51}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 52}, value: {latex: '(\mathbb{Z}_{3})^{2}', plain: '(Z_3)^2', generators: [latex: 'CB^{5}', latex: 'C_1B^{2}']}}
+      - {target: {e: 3}, source: {k: 53}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 54}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 55}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 56}, value: {latex: '(\mathbb{Z}_{3})^{3}', plain: '(Z_3)^3', generators: [latex: 'B^{7}', latex: 'B_1B^{3}', latex: 'B_2']}}
+      - {target: {e: 3}, source: {k: 57}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 58}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 59}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 60}, value: {latex: '(\mathbb{Z}_{3})^{3}', plain: '(Z_3)^3', generators: [latex: 'CB^{6}', latex: 'C_1B^{3}', latex: 'C_2']}}
+      - {target: {e: 3}, source: {k: 61}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 62}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 63}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 64}, value: {latex: '(\mathbb{Z}_{3})^{3}', plain: '(Z_3)^3', generators: [latex: 'B^{8}', latex: 'B_1B^{4}', latex: 'B_2B']}}
+      - {target: {e: 3}, source: {k: 65}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 66}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 67}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 68}, value: {latex: '(\mathbb{Z}_{3})^{3}', plain: '(Z_3)^3', generators: [latex: 'CB^{7}', latex: 'C_1B^{4}', latex: 'C_2B']}}
+      - {target: {e: 3}, source: {k: 69}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 70}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 71}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 72}, value: {latex: '(\mathbb{Z}_{3})^{4}', plain: '(Z_3)^4', generators: [latex: 'B^{9}', latex: 'B_1B^{5}', latex: 'B_2B^{2}', latex: 'H']}}
+      - {target: {e: 3}, source: {k: 73}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 74}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 75}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3', generators: [latex: '\nu H']}}
+      - {target: {e: 3}, source: {k: 76}, value: {latex: '(\mathbb{Z}_{3})^{3}', plain: '(Z_3)^3', generators: [latex: 'CB^{8}', latex: 'C_1B^{5}', latex: 'C_2B^{2}']}}
+      - {target: {e: 3}, source: {k: 77}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 78}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 79}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 80}, value: {latex: '(\mathbb{Z}_{3})^{4}', plain: '(Z_3)^4', generators: [latex: 'B^{10}', latex: 'B_1B^{6}', latex: 'B_2B^{3}', latex: 'BH']}}
+      - {target: {e: 3}, source: {k: 81}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 82}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3', generators: [latex: '\beta H']}}
+      - {target: {e: 3}, source: {k: 83}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 84}, value: {latex: '(\mathbb{Z}_{3})^{4}', plain: '(Z_3)^4', generators: [latex: 'CB^{9}', latex: 'C_1B^{6}', latex: 'C_2B^{3}', latex: 'CH']}}
+      - {target: {e: 3}, source: {k: 85}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3', generators: [latex: '\nu\beta H']}}
+      - {target: {e: 3}, source: {k: 86}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 87}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 88}, value: {latex: '(\mathbb{Z}_{3})^{4}', plain: '(Z_3)^4', generators: [latex: 'B^{11}', latex: 'B_1B^{7}', latex: 'B_2B^{4}', latex: 'B^{2}H']}}
+      - {target: {e: 3}, source: {k: 89}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 90}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 91}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 92}, value: {latex: '(\mathbb{Z}_{3})^{4}\oplus\mathbb{Z}/3', plain: '(Z_3)^4 + Z/3', generators: [latex: 'CB^{10}', latex: 'C_1B^{7}', latex: 'C_2B^{4}', latex: 'CBH', latex: '\beta^2H']}}
+      - {target: {e: 3}, source: {k: 93}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 94}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 95}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 96}, value: {latex: '(\mathbb{Z}_{3})^{5}', plain: '(Z_3)^5', generators: [latex: 'B^{12}', latex: 'B_1B^{8}', latex: 'B_2B^{5}', latex: 'B^{3}H', latex: 'D_1H']}}
+      - {target: {e: 3}, source: {k: 97}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 98}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 99}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3', generators: [latex: '\nu_1H']}}
+      - {target: {e: 3}, source: {k: 100}, value: {latex: '(\mathbb{Z}_{3})^{4}', plain: '(Z_3)^4', generators: [latex: 'CB^{11}', latex: 'C_1B^{8}', latex: 'C_2B^{5}', latex: 'CB^{2}H']}}
+      - {target: {e: 3}, source: {k: 101}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 102}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3', generators: [latex: '\beta^3H']}}
+      - {target: {e: 3}, source: {k: 103}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 104}, value: {latex: '(\mathbb{Z}_{3})^{5}', plain: '(Z_3)^5', generators: [latex: 'B^{13}', latex: 'B_1B^{9}', latex: 'B_2B^{6}', latex: 'B^{4}H', latex: 'B_1H']}}
+      - {target: {e: 3}, source: {k: 105}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 106}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 107}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 108}, value: {latex: '(\mathbb{Z}_{3})^{5}', plain: '(Z_3)^5', generators: [latex: 'CB^{12}', latex: 'C_1B^{9}', latex: 'C_2B^{6}', latex: 'CB^{3}H', latex: 'C_1H']}}
+      - {target: {e: 3}, source: {k: 109}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3', generators: [latex: '\nu_1\beta H']}}
+      - {target: {e: 3}, source: {k: 110}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 111}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 112}, value: {latex: '(\mathbb{Z}_{3})^{5}\oplus\mathbb{Z}/3', plain: '(Z_3)^5 + Z/3', generators: [latex: 'B^{14}', latex: 'B_1B^{10}', latex: 'B_2B^{7}', latex: 'B^{5}H', latex: 'B_1BH', latex: '\beta^4H']}}
+      - {target: {e: 3}, source: {k: 113}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 114}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 115}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 116}, value: {latex: '(\mathbb{Z}_{3})^{5}', plain: '(Z_3)^5', generators: [latex: 'CB^{13}', latex: 'C_1B^{10}', latex: 'C_2B^{7}', latex: 'CB^{4}H', latex: 'C_1BH']}}
+      - {target: {e: 3}, source: {k: 117}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 118}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 119}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 120}, value: {latex: '(\mathbb{Z}_{3})^{6}', plain: '(Z_3)^6', generators: [latex: 'B^{15}', latex: 'B_1B^{11}', latex: 'B_2B^{8}', latex: 'B^{6}H', latex: 'B_1B^{2}H', latex: 'D_2H']}}
+      - {target: {e: 3}, source: {k: 121}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 122}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 123}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 124}, value: {latex: '(\mathbb{Z}_{3})^{5}', plain: '(Z_3)^5', generators: [latex: 'CB^{14}', latex: 'C_1B^{11}', latex: 'C_2B^{8}', latex: 'CB^{5}H', latex: 'C_1B^{2}H']}}
+      - {target: {e: 3}, source: {k: 125}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 126}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 127}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 128}, value: {latex: '(\mathbb{Z}_{3})^{6}', plain: '(Z_3)^6', generators: [latex: 'B^{16}', latex: 'B_1B^{12}', latex: 'B_2B^{9}', latex: 'B^{7}H', latex: 'B_1B^{3}H', latex: 'B_2H']}}
+      - {target: {e: 3}, source: {k: 129}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 130}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 131}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 132}, value: {latex: '(\mathbb{Z}_{3})^{6}', plain: '(Z_3)^6', generators: [latex: 'CB^{15}', latex: 'C_1B^{12}', latex: 'C_2B^{9}', latex: 'CB^{6}H', latex: 'C_1B^{3}H', latex: 'C_2H']}}
+      - {target: {e: 3}, source: {k: 133}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 134}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 135}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 136}, value: {latex: '(\mathbb{Z}_{3})^{6}', plain: '(Z_3)^6', generators: [latex: 'B^{17}', latex: 'B_1B^{13}', latex: 'B_2B^{10}', latex: 'B^{8}H', latex: 'B_1B^{4}H', latex: 'B_2BH']}}
+      - {target: {e: 3}, source: {k: 137}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 138}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 139}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 140}, value: {latex: '(\mathbb{Z}_{3})^{6}', plain: '(Z_3)^6', generators: [latex: 'CB^{16}', latex: 'C_1B^{13}', latex: 'C_2B^{10}', latex: 'CB^{7}H', latex: 'C_1B^{4}H', latex: 'C_2BH']}}
+      - {target: {e: 3}, source: {k: 141}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 142}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 143}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 144}, value: {latex: '(\mathbb{Z}_{3})^{7}', plain: '(Z_3)^7', generators: [latex: 'B^{18}', latex: 'B_1B^{14}', latex: 'B_2B^{11}', latex: 'B^{9}H', latex: 'B_1B^{5}H', latex: 'B_2B^{2}H', latex: 'H^{2}']}}
+      - {target: {e: 3}, source: {k: 145}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 146}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 147}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3', generators: [latex: '\nu H^{2}']}}
+      - {target: {e: 3}, source: {k: 148}, value: {latex: '(\mathbb{Z}_{3})^{6}', plain: '(Z_3)^6', generators: [latex: 'CB^{17}', latex: 'C_1B^{14}', latex: 'C_2B^{11}', latex: 'CB^{8}H', latex: 'C_1B^{5}H', latex: 'C_2B^{2}H']}}
+      - {target: {e: 3}, source: {k: 149}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 150}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 151}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 152}, value: {latex: '(\mathbb{Z}_{3})^{7}', plain: '(Z_3)^7', generators: [latex: 'B^{19}', latex: 'B_1B^{15}', latex: 'B_2B^{12}', latex: 'B^{10}H', latex: 'B_1B^{6}H', latex: 'B_2B^{3}H', latex: 'BH^{2}']}}
+      - {target: {e: 3}, source: {k: 153}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 154}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3', generators: [latex: '\beta H^{2}']}}
+      - {target: {e: 3}, source: {k: 155}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 156}, value: {latex: '(\mathbb{Z}_{3})^{7}', plain: '(Z_3)^7', generators: [latex: 'CB^{18}', latex: 'C_1B^{15}', latex: 'C_2B^{12}', latex: 'CB^{9}H', latex: 'C_1B^{6}H', latex: 'C_2B^{3}H', latex: 'CH^{2}']}}
+      - {target: {e: 3}, source: {k: 157}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3', generators: [latex: '\nu\beta H^{2}']}}
+      - {target: {e: 3}, source: {k: 158}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 159}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 160}, value: {latex: '(\mathbb{Z}_{3})^{7}', plain: '(Z_3)^7', generators: [latex: 'B^{20}', latex: 'B_1B^{16}', latex: 'B_2B^{13}', latex: 'B^{11}H', latex: 'B_1B^{7}H', latex: 'B_2B^{4}H', latex: 'B^{2}H^{2}']}}
+      - {target: {e: 3}, source: {k: 161}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 162}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 163}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 164}, value: {latex: '(\mathbb{Z}_{3})^{7}\oplus\mathbb{Z}/3', plain: '(Z_3)^7 + Z/3', generators: [latex: 'CB^{19}', latex: 'C_1B^{16}', latex: 'C_2B^{13}', latex: 'CB^{10}H', latex: 'C_1B^{7}H', latex: 'C_2B^{4}H', latex: 'CBH^{2}', latex: '\beta^2H^{2}']}}
+      - {target: {e: 3}, source: {k: 165}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 166}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 167}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 168}, value: {latex: '(\mathbb{Z}_{3})^{8}', plain: '(Z_3)^8', generators: [latex: 'B^{21}', latex: 'B_1B^{17}', latex: 'B_2B^{14}', latex: 'B^{12}H', latex: 'B_1B^{8}H', latex: 'B_2B^{5}H', latex: 'B^{3}H^{2}', latex: 'D_1H^{2}']}}
+      - {target: {e: 3}, source: {k: 169}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 170}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 171}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3', generators: [latex: '\nu_1H^{2}']}}
+      - {target: {e: 3}, source: {k: 172}, value: {latex: '(\mathbb{Z}_{3})^{7}', plain: '(Z_3)^7', generators: [latex: 'CB^{20}', latex: 'C_1B^{17}', latex: 'C_2B^{14}', latex: 'CB^{11}H', latex: 'C_1B^{8}H', latex: 'C_2B^{5}H', latex: 'CB^{2}H^{2}']}}
+      - {target: {e: 3}, source: {k: 173}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 174}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3', generators: [latex: '\beta^3H^{2}']}}
+      - {target: {e: 3}, source: {k: 175}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 176}, value: {latex: '(\mathbb{Z}_{3})^{8}', plain: '(Z_3)^8', generators: [latex: 'B^{22}', latex: 'B_1B^{18}', latex: 'B_2B^{15}', latex: 'B^{13}H', latex: 'B_1B^{9}H', latex: 'B_2B^{6}H', latex: 'B^{4}H^{2}', latex: 'B_1H^{2}']}}
+      - {target: {e: 3}, source: {k: 177}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 178}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 179}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 180}, value: {latex: '(\mathbb{Z}_{3})^{8}', plain: '(Z_3)^8', generators: [latex: 'CB^{21}', latex: 'C_1B^{18}', latex: 'C_2B^{15}', latex: 'CB^{12}H', latex: 'C_1B^{9}H', latex: 'C_2B^{6}H', latex: 'CB^{3}H^{2}', latex: 'C_1H^{2}']}}
+      - {target: {e: 3}, source: {k: 181}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3', generators: [latex: '\nu_1\beta H^{2}']}}
+      - {target: {e: 3}, source: {k: 182}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 183}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 184}, value: {latex: '(\mathbb{Z}_{3})^{8}\oplus\mathbb{Z}/3', plain: '(Z_3)^8 + Z/3', generators: [latex: 'B^{23}', latex: 'B_1B^{19}', latex: 'B_2B^{16}', latex: 'B^{14}H', latex: 'B_1B^{10}H', latex: 'B_2B^{7}H', latex: 'B^{5}H^{2}', latex: 'B_1BH^{2}', latex: '\beta^4H^{2}']}}
+      - {target: {e: 3}, source: {k: 185}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 186}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 187}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 188}, value: {latex: '(\mathbb{Z}_{3})^{8}', plain: '(Z_3)^8', generators: [latex: 'CB^{22}', latex: 'C_1B^{19}', latex: 'C_2B^{16}', latex: 'CB^{13}H', latex: 'C_1B^{10}H', latex: 'C_2B^{7}H', latex: 'CB^{4}H^{2}', latex: 'C_1BH^{2}']}}
+      - {target: {e: 3}, source: {k: 189}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 190}, value: {latex: '0', plain: '0'}}
+      - {target: {e: 3}, source: {k: 191}, value: {latex: '0', plain: '0'}}
 element_tables:
   - id: stable_elements_to_20
     atlas: classical_stable

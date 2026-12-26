@@ -86,9 +86,8 @@ In: the stable stems 0 to 60, and the unstable groups at 2 and at odd primes as 
 
 ## 7. Open: spectra
 
-Nothing is built. What was read, with locators, is in `research/spectra-reading.md`.
+What holds for the atlas that is built, `classical_spectra` with ko, ku and tmf, is in `SPEC.md` §13.40. What was read, with locators, is in `research/spectra-reading.md`.
 
-- **W5.** `classical_spectra` with rows $ko$, $ku$, $tmf$, and the unit maps on groups as map rules. The unit map is what makes them useful here: an element of a stem with a non-zero image is not zero. The build may derive such a constraint, never a value.
 - **W6.** The $K(1)$-local sphere, one row per prime, with the map from the sphere; it shows which part of a stem is $v_1$-periodic (the image of $J$ and the μ family). Keep $L_{K(1)}S$ apart from $L_{E(1)}S$: they differ by the completion and in the
   degrees near $-2$. Undecided: whether the page of a stem names its $v_1$-periodic part.
 - **W7.** `motivic_kgl` and `motivic_kq` over fields. Their values are symbols of the base ($K$-groups, Grothendieck–Witt and Witt groups), concrete over ℂ, ℝ and finite fields.

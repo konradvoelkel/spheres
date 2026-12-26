@@ -256,13 +256,14 @@ found counts. For an atlas of groups with a stable row they may also be $\infty$
 
 **The expression language** (`scripts/atlas/expr.py`) serves `where`, indices and the templates `@{expr}`. Expressions are parsed with
 Python's `ast` against a whitelist, never evaluated with `eval`: integers; names; `+`, `-`, `*`, `%`, unary `-`; `//` by a positive
-constant; comparisons, also chained; `and`, `or`, `not`; and these functions of one argument:
+constant; comparisons, also chained; `and`, `or`, `not`; and these functions, `prime_part` of two arguments and the others of one:
 
 | function | value | in Lean (§15.5) |
 |---|---|---|
 | `adams_m(k)` | Adams' $m(2s)$ for the stem $k=4s-1$, the denominator of $B_{2s}/4s$ (24, 240, 504, 480, 264 for $k=3,7,11,15,19$; J(X) IV); an error for other $k$ | `adamsM k` |
 | `landweber_b(n)` | Landweber's $b_n$ (Ann. of Math. 89, 1969, §2): with $a_n=2^{\theta(n)}$, $\theta(n)=\#\{0<k<n: k\equiv0,1,2,4 \bmod 8\}$, it is $2a_n$, or $4a_n$ for $4\mid n$ | none |
 | `two_part(n)` | the largest power of 2 dividing $n$ | `twoPart n` |
+| `prime_part(p, n)` | the largest power of $p$ dividing $n$, for $n\neq0$ | none |
 | `is_prime(n)` | false below 2 | `Nat.Prime (Int.toNat n)` |
 | `factorial(n)` | $n!$, for $0\le n\le1000$ | `factorialZ n` |
 | `gcd24(n)` | $\gcd(n,24)$ | `gcd24 n` |
@@ -877,7 +878,7 @@ be read without JavaScript, few pinned dependencies.
 ### 6.3 Grid explorer
 
 - **The console** (Konrad, 2026-12-04): rows of rounded buttons above every explorer. *Atlas*: links, on a board with the signs of the atlases (§13.30).
-  *Groups*: the atlases of the groups acting on spheres. *Base*, *Coeff.* (ℤ · ℚ · ℤ₍ₚ₎ · ∧ₚ · [1/char] and the prime $p$, §13.15) and *Show* (sections or
+  *Groups*: the atlases of the groups acting on spheres. *Spectra* (§13.40). *Base*, *Coeff.* (ℤ · ℚ · ℤ₍ₚ₎ · ∧ₚ · [1/char] and the prime $p$, §13.15) and *Show* (sections or
   sheaves): the current choice is filled. Hovering or focusing a button previews its view in the grid, clicking keeps it. A row with one choice is
   disabled. The default level is **sections** wherever an atlas has both. On a phone the console folds to one line.
 - **Filters**, folded under the grid: the axes (§1.3); status, with "proved" in three parts: `lean` (proved in Lean here), `literature` (proved in the
@@ -1046,6 +1047,7 @@ The subsections stand in the order in which the features were added; code and no
 | `exceptional` (§13.37) | $\pi_i(G)$ for $G_2$, $F_4$, $E_6$, $E_7$, $E_8$ | rank $n$ of the group, degree $i$ | integral, 2-primary, 3-primary, primes $\ge5$, primes $\ge11$ |
 | `motivic_sl`, `motivic_sp`, `motivic_spin`, `motivic_exceptional` (§13.54, §13.56) | $\pi_{a,b}(G)$ for the split groups | size $n$ of the matrices or rank, $(a,b)$ as for spheres | as `motivic_unstable` |
 | `c2_su`, `c2_spin`, `c2_sp`, `c2_exceptional` (§13.57) | $\pi^{C_2}_{i+b\sigma}(G)$ for the compact groups with the involution of the split form | size or rank $n$ of the compact group, $(a,b)$ as for spheres | $C_2$ |
+| `classical_spectra` (§13.40) | $\pi_k(E)$ for ko, ku, tmf | number $e$ of the spectrum, degree $k$ | integral, 2-primary, 3-primary |
 
 An atlas is a record under `atlases` in `data/atlas.yaml`: its bases, its window (`display`), its default target and base. Its *kind* in
 `scripts/atlas/kinds.py` gives the index names, the coordinates of the grid and the condition for a valid cell. Every entry, table,
@@ -1056,7 +1058,8 @@ family and rule names its atlas (`atlas: <id>`).
 A map (`vocabularies.maps`) has a `kind`, `from` and `to` (atlases), optionally the property its source base needs (`requires_property`) or
 the list of source bases on which it exists (`bases`), and the base it lands on (`to_base`). Its index transformation belongs to the kind and stands in `kinds.py`. The kinds:
 `complex_betti`, `real_betti`, `c2_betti`, `etale`, `completion`, `underlying`, `fixed_points` (geometric for spheres), `stabilization`,
-`eta_periodization`, `evaluation`, `j_homomorphism`, `stable_j_homomorphism`, `covering`, `inclusion`. An implication links two cells of two
+`eta_periodization`, `evaluation`, `j_homomorphism`, `stable_j_homomorphism`, `covering`, `inclusion`; for the spectra the unit maps, `complexification` and
+`tmf_to_ko` (§13.40). An implication links two cells of two
 atlases.
 
 ### 13.3 Constraints and possible values
@@ -1757,14 +1760,15 @@ The atlas names the elements of its groups: Toda's $\eta_n$, $\nu'$, $\bar\mu$, 
 
 ### 13.40 Spectra
 
-Decided (Konrad, 2026-12-21), nothing built. Plan: `research/ext-and-spectra-plan.md`.
+The atlases of spectra other than the sphere stand under a heading of their own, "Spectra" (Konrad, 2026-12-21). They are not counted among the atlases of spheres. Plan: `research/ext-and-spectra-plan.md` §7; what was read: `research/spectra-reading.md`.
 
-- **Atlases under a heading "Spectra"**, not counted among the atlases of spheres: `classical_spectra` with rows ko, ku and tmf, and the $K(1)$-local sphere as one row per prime; `motivic_kgl` and `motivic_kq` over fields, their values symbols of the base
-  ($K$-groups, Grothendieck–Witt and Witt groups), concrete over ℂ, ℝ and finite fields.
-- **Covers.** The effective covers of KGL are shifts of kgl, so a rule. For KQ the very effective covers come in three kinds up to $(8,4)$-periodicity (kq, $\tilde f_1\mathrm{KQ}$, $\Sigma^{4,2}\mathrm{ksp}$; `research/spectra-reading.md` §5); rows or
-  pages is open (K3).
-- **Maps.** The unit maps from the sphere, ko → ku, tmf → ko, kq → kgl, realizations, covers; each a map rule with a source.
-- **Sources.** tmf from the tables of Bruner–Rognes (2021), not from charts (§13.38).
+- **`classical_spectra`**: $\pi_k(E)$, one row per spectrum: ko, ku, tmf. The target index `e` is the number of the spectrum in `kinds.SPECTRA` (1 ko, 2 ku, 3 tmf). The numbers are part of the addresses and stay as they are. The window is $-4\leq k\leq191$, one period of tmf at the prime 2.
+- **ko and ku** are integral families over all degrees $k\geq0$, and rules for the zeros.
+- **tmf** is the connective spectrum. It has three tables. `tmf_two_primary` and `tmf_three_primary` are the groups of the completed spectra, written out from the theorems and the table of the $B$-power torsion of Bruner–Rognes, never from a chart, with the generators under the names of the book. `tmf_integral` puts the two together and is marked as concluded here (§13.43): the groups are finitely generated and have no torsion at $p\geq5$. `tests/test_classical_spectra.py` compares the ranks with the dimensions of the spaces of modular forms, the parts with the sum, and the torsion with its self-duality.
+- **Maps.** One map kind per unit map (`unit_ko`, `unit_ku`, `unit_tmf`), because a map kind has one target per atlas; `complexification` (ko → ku) and `tmf_to_ko` stay within the atlas and are defined on one row. Every map rule has a source. The rules of a unit map say where it is an isomorphism, onto, split onto or not zero. The last gives a constraint, that the stem is not zero there, and never a value.
+- **Lean.** These spectra have no definition in Lean, so their items have no statement (category `spectrum`).
+- **The site.** The console has a row "Spectra" under the groups; the sign is that of the stable spheres. Names of rows are in small letters everywhere, since KO, KU and TMF are other spectra. `signs.isSphereAtlas` says which atlases the site counts as atlases of spheres.
+- **Not built.** The $K(1)$-local sphere as one row per prime; `motivic_kgl` and `motivic_kq` over fields, their values symbols of the base ($K$-groups, Grothendieck–Witt and Witt groups), concrete over ℂ, ℝ and finite fields; the covers: those of KGL are shifts of kgl, so a rule; for KQ rows or pages is open (K3).
 
 ### 13.41 Primes inverted: the bases `p_geq_5` and `p_geq_11`
 

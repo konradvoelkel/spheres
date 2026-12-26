@@ -14,7 +14,7 @@ from .candidates import same_localization
 from .checks_names import outside, unknown
 from .expr import ExprError, compile_expr
 from .findings import ITEM_LISTS, Finding, Findings, Path, items
-from .kinds import KINDS, Kind
+from .kinds import KINDS, Kind, complete_at
 from .model import (
     LOCALIZABLE_PROPS,
     MOTIVIC_KINDS,
@@ -452,21 +452,25 @@ def _localized_values(
     completed_at = {loc["at"]} if loc.get("kind") == "completion" else set()
     rational = loc.get("kind") == "rationalization"
     inverted = T.inverted_primes(loc)
-    values: list[tuple[Any, Path]] = []
+    values: list[tuple[Any, Any, Path]] = []
     if key in ("entries", "families"):
-        values.append((it.get("value"), (*P, "value")))
+        values.append((it.get("value"), it.get("target"), (*P, "value")))
     values += [
-        (c.get("value"), (*P, "cells", j, "value"))
+        (c.get("value"), c.get("target"), (*P, "cells", j, "value"))
         for j, c in items(it, "cells")
     ]
-    for value, VP in values:
+    kind = A.kind(it.get("atlas", ""))
+    for value, target, VP in values:
         if not isinstance(value, dict) or "sheaf" in value:
             continue
         t = A.value_term(value)
         if t is None:
             continue
         parts = list(T.subterms(t))
+        # a target that is complete at p by its definition (SPEC §13.40) allows ℤ_p like an item completed at p
+        own = complete_at(kind, target or {})
         padic = {x.p for x in parts if isinstance(x, T.PAdic)} - completed_at
+        padic.discard(own or 0)
         if padic:
             p = min(padic)
             yield Finding(

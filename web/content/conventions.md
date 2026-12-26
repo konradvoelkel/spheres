@@ -50,6 +50,10 @@ Two papers can write the same symbol for different groups. Asok and Fasel's $\pi
 
 A quick test: the Hopf map $\eta$ lies in $\pi_{1,1}(\mathbb{1})$ here. Where a paper puts it in $\pi_{0,1}$, $\pi_{\alpha}$ or $\pi_{0+(1)}$, the first index is the simplicial degree. One element does not settle every case: the pairs (sign, trivial) and (stem, coweight) both put $\eta$ in $(1,0)$. Then look for the classical Hopf map $\eta_{\mathrm{top}}$, which lies in $\pi_{1,0}(\mathbb{1})$ here: it is in $(0,1)$ in the first and in $(1,1)$ in the second. If the numbering is linear, the two places determine it ([more](/notes/what-a-weight-is/)).
 
+## Spectra
+
+$\pi_k(E)$ for the connective spectra $\mathrm{ko}$, $\mathrm{ku}$ and $\mathrm{tmf}$; one row per spectrum, columns the degree $k$. $\mathrm{ko}$ and $\mathrm{ku}$ are the connective covers of real and complex $K$-theory, $\mathrm{tmf}$ is the connective cover of $\mathrm{Tmf}$; the periodic spectra $\mathrm{KO}$, $\mathrm{KU}$ and $\mathrm{TMF}$ are not in the atlas. The generators of $\pi_*(\mathrm{tmf})$ have the names of [Bruner–Rognes](/refs/#ref-BrunerRognes2021): $B$ in degree $8$ is the class that others write $c_4$. On the bases 2-primary and 3-primary the groups are those of the completed spectrum.
+
 ## Étale spheres
 
 $\pi_i((S^n)^\wedge_\ell)$, the homotopy of the $\ell$-completed sphere; over a separably closed field of characteristic $\neq\ell$ this is what the étale realization of $S^{p,q}$ gives, with $n=p$. Galois weights over finite fields are not recorded yet. The values are those of the classical atlas, completed: $\pi_i((S^n)^\wedge_\ell)\cong\pi_i(S^n)\otimes\mathbb{Z}_\ell$ (Bousfield–Kan), so $\mathbb{Z}$ becomes $\mathbb{Z}_\ell$ and $\mathbb{Z}/n$ becomes $(\mathbb{Z}/n)^\wedge_\ell$, which is the $\ell$-primary part of $\mathbb{Z}/n$; $\ell$ stays a parameter.

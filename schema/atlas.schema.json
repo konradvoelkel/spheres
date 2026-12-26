@@ -658,6 +658,7 @@
             "c2_unstable",
             "classical_so",
             "classical_sp",
+            "classical_spectra",
             "classical_stable",
             "classical_su",
             "classical_unstable",
@@ -918,6 +919,7 @@
             "c2_betti",
             "completion",
             "complex_betti",
+            "complexification",
             "covering",
             "eta_periodization",
             "etale",
@@ -928,7 +930,11 @@
             "real_betti",
             "stabilization",
             "stable_j_homomorphism",
-            "underlying"
+            "tmf_to_ko",
+            "underlying",
+            "unit_ko",
+            "unit_ku",
+            "unit_tmf"
           ]
         },
         "from": {
