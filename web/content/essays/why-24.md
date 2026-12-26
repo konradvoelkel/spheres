@@ -37,6 +37,26 @@ give 24.
 This argument works in every stem $4n-1$. It is the subject of the essay on [the image of J](/notes/image-of-j/). By Euler's formula $\zeta(1-2n)=-B_{2n}/2n$ one can also say that 24 is the denominator of
 $\zeta(-1)/2=-1/24$.
 
+## The largest number whose units square to 1
+
+The number 24 has a property that one can check by hand: if $a$ has no common factor with 24, then $a^2\equiv1$ modulo 24. For example $5^2=25$, $7^2=49$ and $11^2=121$. And 24 is the largest number with this property. The complete list is 1, 2, 3, 4, 6, 8, 12, 24, the divisors of 24.
+
+This is the first case of a rule. For even $n$ let $w_n$ be the largest $m$ such that $a^n\equiv1$ modulo $m$ for all $a$ prime to $m$.
+
+| $n$ | 2 | 4 | 6 | 8 | 10 | 12 | 14 |
+|---|---|---|---|---|---|---|---|
+| $w_n$ | 24 | 240 | 504 | 480 | 264 | 65520 | 24 |
+| stem $2n-1$ | 3 | 7 | 11 | 15 | 19 | 23 | 27 |
+
+The number $w_n$ is the order of the [image of J](/notes/image-of-j/) in the stem $2n-1$. The definition is known from the K-theory of number rings ([Snaith 2005](/refs/#ref-Snaith2005RelativeK0), p. 2 of the preprint), and the proof is elementary:
+
+- **An odd prime $p$.** The units modulo $p^r$ form a cyclic group of order $p^{r-1}(p-1)$. So $a^n\equiv1$ holds for all of them exactly if $p-1$ divides $n$ and $p^{r-1}$ divides $n$. If $p-1$ divides $n$, then $w_n$ contains $p$ once more often than $n$ does; otherwise it does not contain $p$.
+- **The prime 2.** For $r\geq3$ the largest order of a unit modulo $2^r$ is $2^{r-2}$. So $w_n$ contains 2 two times more often than $n$ does.
+
+By the theorem of von Staudt and Clausen the same powers of primes make up the denominator of $B_n/2n$. For $n=2$ the primes with $p-1$ dividing $2$ are 2 and 3, and $w_2=2^3\cdot3$.
+
+This describes the number; it does not prove that the group has this order. The link is K-theory: the Adams operation $\psi^a$ multiplies $\pi_{2n}(\mathrm{KU})$ by $a^n$, and $w_n$ is the largest number that divides $a^n-1$ for every $a$ prime to it.
+
 ## The factors 8 and 3
 
 The prime 3 appears here for the first time. Serre showed that the $p$-primary part of $\pi^s_k$ vanishes for $k<2p-3$ and is cyclic and nonzero for $k=2p-3$

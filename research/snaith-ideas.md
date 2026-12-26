@@ -1,7 +1,8 @@
 # Ideas for the atlas from the works of Victor Snaith
 
 > 2026-12-26. Konrad asked to go through the works of ten mathematicians one after another, in the manner of [`morava-ideas.md`](morava-ideas.md); this is the first of the ten.
-> Nothing here is built, and nothing is decided. The list of works, with what was obtained and read, is [`snaith-bibliography.md`](snaith-bibliography.md).
+> **Konrad chose ideas 1 to 4 the same day, and they are built**, as sections of the essays `hopf-fibrations`, `kervaire-invariant-one`, `why-24` and `bott-periodicity`. Where §2 speaks of them as still to do, it is superseded; what was read for them is in
+> `docs/VERIFICATION.md`, with the matrix of 2.1 in a corrected normalisation. The rest is undecided. The list of works, with what was obtained and read, is [`snaith-bibliography.md`](snaith-bibliography.md).
 
 Victor Percy Snaith, 1944–2021. The stable splitting of $\Omega^n\Sigma^nX$ and the construction of K-theory from the stable homotopy of $\mathbb{CP}^\infty$ carry Snaith's name. The later work is mostly number theory
 (Galois modules, explicit Brauer induction), with a return to the Kervaire invariant after 2000.

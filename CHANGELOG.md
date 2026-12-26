@@ -5,6 +5,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- **Four new sections in the essays, after works of Victor Snaith**: a short proof that only $S^1$, $S^3$ and $S^7$ have maps of Hopf invariant one ([Hopf fibrations](https://spheres.konradvoelkel.com/notes/hopf-fibrations/)), the [Kervaire invariant](https://spheres.konradvoelkel.com/notes/kervaire-invariant-one/) seen by K-theory with a manifold
+  in dimension 30, [24](https://spheres.konradvoelkel.com/notes/why-24/) as the largest number whose units square to 1, and K-theory built from projective space ([Bott periodicity](https://spheres.konradvoelkel.com/notes/bott-periodicity/)). No value of the atlas changes.
 - **Smaller upper bounds for 20 of the 2-primary stable stems 152 to 176**, for example $2^{67}$ instead of $2^{77}$ in stem 158 and $2^{71}$ instead of $2^{79}$ in stem 159 ([`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/#bounds)); no bound rises. The table of
   [`algnov`](https://github.com/konradvoelkel/algnov) goes to stem 180 now (before: 150). For its differentials beyond stem 120 we know no published table to compare with. What was checked: `research/stem-bounds.md` §4.
 - **118 more unstable groups, of which only the order was known**: 57 just before the stable range in the stems 35 to 87 (after Thomeier, 1966), among them the three next to the Kervaire class in stem 62, and 61 at the prime 3 in the stems 58 to 78

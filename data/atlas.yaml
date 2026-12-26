@@ -6929,6 +6929,56 @@ references:
     arxiv: '2404.03770'
     read: >-
       Read as arXiv v2 (28 December 2024): pp. 19–22. A survey; Borel's theorems are cited there, not proved.
+  - id: Snaith1979
+    type: article
+    authors: [Victor P. Snaith]
+    title: Algebraic cobordism and K-theory
+    year: 1979
+    venue: Memoirs of the American Mathematical Society
+    volume: '221'
+    pages: 1–152
+    doi: 10.1090/memo/0221
+    contains: >-
+      The stable homotopy of $\mathbb{CP}^\infty$ with the Bott class inverted is periodic complex K-theory (Theorem 9.1.1).
+    read: >-
+      Read: pp. 26, 27, 79 and 142. The proofs were not read.
+  - id: Snaith2009
+    type: book
+    authors: [Victor P. Snaith]
+    title: Stable homotopy around the Arf–Kervaire invariant
+    year: 2009
+    venue: Progress in Mathematics, Birkhäuser
+    volume: '273'
+    doi: 10.1007/978-3-7643-9904-7
+    contains: >-
+      A short proof of Hopf invariant one by K-homology of $\mathbb{RP}^n$ (Theorem 6.3.2), and the Kervaire invariant as a
+      Hurewicz image in $ju_*(\mathbb{RP}^\infty)$ (Theorem 7.2.2).
+    read: >-
+      Read: pp. 20, 30, 31, 43–46, 122–124, 129–131 and 148. The proof of Theorem 7.2.2 was not read.
+  - id: GepnerSnaith2009
+    type: article
+    authors: [David Gepner, Victor Snaith]
+    title: On the motivic spectra representing algebraic cobordism and algebraic K-theory
+    year: 2009
+    venue: Documenta Mathematica
+    volume: '14'
+    pages: 359–396
+    arxiv: '0712.2817'
+    doi: 10.4171/dm/276
+    read: >-
+      Read as arXiv v3: pp. 1–3, 16 and 23; page numbers and numbering are those of that version. The proofs were not read.
+  - id: Snaith2005RelativeK0
+    type: article
+    authors: [Victor Snaith]
+    title: Relative $K_0$, annihilators, Fitting ideals and Stickelberger phenomena
+    year: 2005
+    venue: Proceedings of the London Mathematical Society (3)
+    volume: '90'
+    pages: 545–590
+    arxiv: math/0203293
+    doi: 10.1112/S0024611504015163
+    read: >-
+      Read as arXiv v1: p. 2 only.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable

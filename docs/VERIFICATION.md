@@ -453,3 +453,12 @@ Page images unless "text layer" is said. No proof was checked.
 - **Dupont** (arXiv 2404.03770v2), pp. 19–20 on the page images: Theorem 5.1 (the regulator and $\zeta_F(n)$), (26), (29): over a number field $K_{2n-i}\otimes\mathbb{Q}$ has a piece of weight $n$ only for $i=1$. Used with **Déglise–Fasel–Khan–Jin**, Corollary 6.2 (read 2026-12-05), for
   `dfjk_rational_stems_spec_z` (now $\mathbb{Q}$ in $(s,w)=(-1,-n)$, $n\ge3$ odd) and the new `dfjk_rational_stems_spec_z_zero`. The steps that are ours are named in the entries. Borel's papers were not read.
 - **Deligne–Goncharov** (arXiv math/0302267v2), (2.1.3), text layer; **Ravenel 2003**, Theorems 5.2.6 and 5.3.7, text layer; **Morava** (arXiv math/0306151v3, §4.2; arXiv 0908.3124v1, §1), text layer: only for the essay `two-halves-of-zeta`.
+
+## Log, 2026-12-26 (Claude, Opus 5.6): four sections after Snaith
+
+- **Snaith 2009** (scan), on the page images: Theorem 1.5.6 (p. 20), Theorems 1.8.6 and Corollary 1.8.8 (p. 31), §2.3 with Lemma 2.3.2 and Proposition 2.3.4 (pp. 44–46), Propositions 6.1.7 and 6.1.10 (pp. 122–124), Theorem 6.3.2 (pp. 129–130), Theorem 7.2.2 (p. 148); by OCR: §1.8.5 (p. 30),
+  Proposition 2.2.7 (p. 43). The proof of Theorem 7.2.2 was not read, nor Knapp's.
+- **The matrix in `hopf-fibrations` is ours.** In $\mathrm{KU}_n(\mathbb{RP}^n)$, $n=2t+1$, at the prime 2, $\psi^k$ is $k^{t+1}$ on the torsion, because $\psi^k$ is the identity on $K^0(\mathbb{RP}^{2t})$ for odd $k$. In $\mathrm{KU}_n(\mathbb{RP}^{n+1})\cong\mathbb{Z}/2^{t+1}=\langle y'\rangle$ one has $y=2y'$
+  and $x=-vy'$ with $v$ odd, which gives $2c\equiv v(1-k^{t+1})$ modulo $2^{t+1}$. A program confirmed $\psi^k\psi^l=\psi^{kl}$ for $t\le8$ and odd $k,l<40$, and that for $t\le12$ a fixed class exists exactly if $k^{t+1}\equiv1$ modulo $2^{t+1}$. The normalisation printed in the book fails the first test; its condition on $k$ is the same.
+- **Snaith 1979**, page images: Table 6.2 (p. 26), Theorems 9.1.1 and 9.1.2 (p. 79), Problem 3 (p. 142). **Gepner–Snaith** (arXiv 0712.2817v3), page images: p. 2, Corollary 3.10 (p. 16), Theorem 4.17 (p. 23); p. 1 in the text layer. No proof was checked. That no such description of KO or KQ is known to us rests on two short searches.
+- **Snaith 2005** (arXiv math/0203293v1), p. 2, page image: the definition of $w_{n+1}(\mathbb{Q})$. The proof in `why-24` is the standard one, written by us; a program compared $w_n$ with the denominator of $B_n/2n$ for all even $n\le30$ and found no $m$ between 25 and 3000 whose units all square to 1.

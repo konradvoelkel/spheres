@@ -42,6 +42,37 @@ There are two choices of $\theta_3$. In each of the six dimensions (for 126, giv
 
 The attributions for $j\geq4$ are those of Lin, Wang and Xu [@LinWangXu2024, proof of Corollary 1.5]. The first three come from the Hopf maps: $h_1$, $h_2$ and $h_3$ survive, so their squares do [@Miller2010Bourbaki, §1.3]. By Adams's theorem on Hopf invariant one no $h_j$ with $j\geq4$ survives [@Miller2010Bourbaki, §1.2], so from there on $h_j^2$ needs an argument of its own. In stem 30 it is the only one of the 13 classes that is left at the end. There $\theta_4$ is unique at the prime 2.
 
+## The invariant seen by K-theory
+
+Complex K-theory and its Adams operations do not see the classes $\theta_j$ on the sphere itself. On $\mathbb{RP}^\infty$ they do. By the theorem of [Kahn and Priddy](/notes/kahn_priddy_stems_from_rp_infinity/) an element of $\pi^s_n$ of order a power of 2 is the image of some stable map $\Theta\colon S^n\to\mathbb{RP}^\infty$. Let $n=2^{j+1}-2$ with $j\geq1$, and let $ju$ be the fibre of
+$\psi^3-1$ on 2-adic connective K-theory. Then
+
+$$
+\Theta_*(\iota)\in ju_n(\mathbb{RP}^\infty)\cong\mathbb{Z}/2^{j+2}
+$$
+
+is nonzero if and only if the element has Kervaire invariant one [@Snaith2009, §1.8.5 and Theorem 7.2.2, p. 148]. In any case twice this image is zero. So it is either 0 or $2^{j+1}$, the only element of order 2.
+
+| $n$ | 2 | 6 | 14 | 30 | 62 | 126 |
+|---|---|---|---|---|---|---|
+| $ju_n(\mathbb{RP}^\infty)$ | $\mathbb{Z}/8$ | $\mathbb{Z}/16$ | $\mathbb{Z}/32$ | $\mathbb{Z}/64$ | $\mathbb{Z}/128$ | $\mathbb{Z}/256$ |
+| image of a $\theta_j$ | 4 | 8 | 16 | 32 | 64 | 128 |
+
+In stem 14, for example, a lift of $\sigma^2$ or of $\sigma^2+\kappa$ goes to 16, and a lift of $\kappa$ goes to 0. Barratt, Jones and Mahowald conjectured this. According to Snaith the first complete proof is Knapp's, of 1997; we have read only the statement, not a proof. It does not decide which $\theta_j$ exist.
+
+## A manifold in dimension 30
+
+In the dimensions 2, 6 and 14 the products $S^1\times S^1$, $S^3\times S^3$ and $S^7\times S^7$ have framings of invariant one. In dimension 30 there is no such product, but there is a construction that needs only a surface and $\mathbb{RP}^7$ [@Snaith2009, §2.3, pp. 44–46].
+
+- Let the dihedral group $D_8$ of order 8 permute four things, as the symmetries of a square permute its corners.
+- Take the surface $M=\mathbb{RP}^2\mathbin{\#}(S^1\times S^1)$ and a certain principal $D_8$-bundle $X\to M$.
+- Put four copies of $\mathbb{RP}^7$ over each point of $M$ and let $D_8$ permute them: $N=X\times_{D_8}(\mathbb{RP}^7)^4$.
+
+This is a closed manifold of dimension $2+4\cdot7=30$. It can be framed: $\mathbb{RP}^7$ is parallelizable, and the twist that comes from permuting the factors cancels against the tangent bundle of $M$ [@Snaith2009, Lemma 2.3.2]. The four tautological line bundles together form a vector bundle $E$ of rank 4 on $N$.
+
+The pair $(N,E)$ has a Kervaire invariant, and it is one [@Snaith2009, Proposition 2.3.4]. From such a pair one gets a framed 30-manifold of invariant one [@Snaith2009, Proposition 2.2.7]. That manifold is made from $N$ and $E$; the theorem does not say that $N$ itself has invariant one. The idea of such products goes back to Milgram and to Jones, who
+used $S^7$ in place of $\mathbb{RP}^7$ [@Snaith2009, pp. 31 and 45].
+
 ## Why it stops
 
 Hill, Hopkins and Ravenel proved that $h_j^2$ does not survive for $j\geq7$ [@HillHopkinsRavenel2016, Theorem 1.1]. They construct a multiplicative cohomology theory $\Omega$ with three properties [@HillHopkinsRavenel2016, Theorems 1.6–1.8]:
