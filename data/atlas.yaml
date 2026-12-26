@@ -5121,6 +5121,19 @@ references:
       Everything is 2-complete. $\pi^{C_2}_{s,w}$ is graded by stem $s$ and weight $w$, that is $(s-w)+w\sigma$, as in the atlas.
     read: >-
       Read as arXiv v1 (20 Dec 2026), the statements in §1 (pp. 1–4 and 7), pp. 4 and 7 as rendered; the proofs were not checked.
+  - id: CarrickDavies2026Nonvanishing
+    type: article
+    authors: [Christian Carrick, Jack Morgan Davies]
+    title: Nonvanishing of products in $v_2$-periodic families at the prime 3
+    year: 2026
+    venue: Advances in Mathematics
+    volume: '502'
+    pages: '111183'
+    arxiv: '2410.02564'
+    notation: >-
+      $\mathrm{j}^2$ is a connective height 2 analogue of the image-of-$J$ spectrum at 3; $x_{81}^{(t)}$ is a family of degrees $81+144t$ that starts with $\langle\alpha_1,\alpha_1,\beta_5\rangle$.
+    read: >-
+      Read as arXiv v3, Theorem A (p. 4). The proofs were not checked.
   - id: Davies2026BetaOne
     type: preprint
     authors: [Jack Morgan Davies]
@@ -5130,7 +5143,7 @@ references:
     notation: >-
       Everything is 3-local. $\beta_{i/j}$ lies in the stem $16i-4j-2$; a family $\beta_{i+9s/j}$, $s\geq0$, runs through the stems of its first member plus $144s$.
     read: >-
-      Read as arXiv v2 (16 Nov 2026), the statements in §1 (pp. 2–3), as rendered. The proofs were not checked.
+      Read as arXiv v2 (16 Nov 2026), the statements in §1 (pp. 2–3), and pp. 15–18 with the proofs of §4.
   - id: CarrickDavies2025
     type: preprint
     authors: [Christian Carrick, Jack Morgan Davies]
@@ -14584,7 +14597,7 @@ families:
     title: 144-periodic families of elements of order 3
     params: [m, j]
     where: >-
-      j >= 0 and (m == 10 or m == 20 or m == 26 or m == 29 or m == 30 or m == 36 or m == 37 or m == 39 or m == 40 or m == 46 or m == 47 or m == 49 or m == 50 or m == 74 or m == 81 or m == 82 or m == 84 or m == 91 or m == 92 or m == 94 or m == 101 or m == 102 or m == 108 or m == 109 or m == 111 or m == 112 or m == 118 or m == 119 or m == 122 or m == 129 or m == 156 or m == 163 or m == 166)
+      j >= 0 and (m == 10 or m == 20 or m == 26 or m == 29 or m == 30 or m == 36 or m == 37 or m == 39 or m == 40 or m == 46 or m == 47 or m == 50 or m == 74 or m == 81 or m == 82 or m == 84 or m == 91 or m == 92 or m == 94 or m == 101 or m == 102 or m == 108 or m == 109 or m == 111 or m == 112 or m == 118 or m == 119 or m == 122 or m == 156 or m == 163 or m == 166)
     source: {k: m + 144*j}
     base: {id: integral}
     level: sections
@@ -14596,22 +14609,23 @@ families:
       plain: '?'
       bounds:
         contains: ['\mathbb{Z}/3']
-        note: 'an element of order 3: a nonzero product of members of the divided β-family (Davies, Theorems A and C)'
+        note: 'an element of order 3: a nonzero product of members of the divided β-family (Davies; Carrick–Davies)'
     statement: >-
-      For $m\in\{10,20,26,29,30,36,37,39,40,46,47,49,50,74,81,82,84,91,92,94,101,102,108,109,111,112,118,119,122,129,156,163,166\}$ and every $j\geq0$, $\pi^s_{m+144j}$ contains an element of order $3$. It is a product in the 3-primary divided $\beta$-family: up to five factors from $\beta_{1+9s}$ (stem 10) and $\beta_{6+9s/3}$ (stem 82), or up to two of them times $\beta_{2+9t}$ (26) or $\beta_{5+9t}$ (74), or some of them times $\alpha_1\beta_{2+9t}$ (29), $[\alpha_1\beta_{3+9t/3}]$ (37), $x_{81}$ (81) or $[\alpha_1\beta_{7+9t}]$ (109). The groups themselves are not determined.
+      For $m\in\{10,20,26,29,30,36,37,39,40,46,47,50,74,81,82,84,91,92,94,101,102,108,109,111,112,118,119,122,156,163,166\}$ and every $j\geq0$, $\pi^s_{m+144j}$ contains an element of order $3$. It is a product in the 3-primary divided $\beta$-family: up to five factors from $\beta_{1+9s}$ (stem 10) and $\beta_{6+9s/3}$ (stem 82), or up to two of them times $\beta_{2+9t}$ (26) or $\beta_{5+9t}$ (74), at most one times $\alpha_1\beta_{2+9t}$ (29), $[\alpha_1\beta_{3+9t/3}]$ (37) or $[\alpha_1\beta_{7+9t}]$ (109), or up to three $\beta_1$, or one $\beta_{6/3}$, times $x_{81}$ (81). The groups themselves are not determined. The classes $49$ and $129$ mod $144$, which Theorem C of Davies would add, are left out: we see gaps in the proof of the corollary they rest on.
     sketch: >-
-      Davies detects the products in the equalizer $J^2$ of an Adams operation and the identity on $\mathrm{TMF}$ at $3$, with a modified Adams–Novikov spectral sequence of synthetic spectra. The list of stems is the atlas's: all sums of the degrees that Theorems A and C allow, since a factor of a nonzero product is not zero. At 3 the image of J meets only the stems $\equiv3$ mod $4$.
+      Davies detects the products in the equalizer $J^2$ of an Adams operation and the identity on $\mathrm{TMF}$ at $3$, with a modified Adams–Novikov spectral sequence of synthetic spectra. 24 of the 31 classes follow from Proposition 4.2 there, which does not use Corollary 4.4. The other seven ($29$, $39$, $81$, $91$, $101$, $111$, $163$) are in the image of $\pi_*\mathbf{S}$ in $\pi_*\mathrm{j}^2$ (Carrick–Davies, Theorem A). The list of stems is the atlas's: all sums of the degrees that these statements allow, since a factor of a nonzero product is not zero. At 3 the image of J meets only the stems $\equiv3$ mod $4$.
     techniques:
       - {id: adams_novikov_spectral_sequence, role: contributory}
     citations:
-      - {ref: Davies2026BetaOne, locator: 'Theorem A and Table 1 (v2, p. 2)', note: 'products of β_{1+9s} with β_{2+9t}, α_1β_{2+9t} and [α_1β_{3/3}]'}
-      - {ref: Davies2026BetaOne, locator: 'Theorem C (v2, p. 3)', note: 'the products that vanish in J² and TMF and not in the sphere'}
+      - {ref: Davies2026BetaOne, locator: 'Table 1 (v2, p. 2)', note: 'the families and their degrees mod 144'}
+      - {ref: Davies2026BetaOne, locator: 'Proposition 4.2 (v2, p. 15)', note: 'products that are τ-torsion free, so not zero in the sphere; 24 of the 31 classes'}
+      - {ref: CarrickDavies2026Nonvanishing, locator: 'Theorem A, (1.5) (arXiv v3, p. 4)', note: 'α_1β_1^jβ_{2+9t} for j ≤ 1, β_1^k x_{81}^{(t)} for k ≤ 3 and β_{6/3}x_{81}^{(t)}; the other seven classes'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        Both theorems and the table read as rendered. The stems were computed by a script from them. The families start at $j=0$ because the theorems allow every index $s,t\geq0$. Checked against the known stems of the atlas. That a nonzero 3-local class gives an element of order 3 is our step (the stems are finite).
+        The statements and the table read as rendered, and the proof of Proposition 4.2. The stems were computed by a script from them. The families start at $j=0$ because the statements allow every index $s,t\geq0$. Checked against the known stems of the atlas. That a nonzero 3-local class gives an element of order 3 is our step (the stems are finite). $49$ and $129$ rest only on Proposition 4.7, whose proof uses Corollary 4.4. For $129$ its reduction to $i=0$ uses $3\beta_{3^ns/j,i+2}=\beta_{3^ns/j,i+1}$ the wrong way round. For $49$ only $i=0$ occurs, but the proof of Proposition 4.3 for $j>3^{n-1}$ does not convince us: adding $9N$ to the exponent $3^ns$ does not raise its divisibility by 3. This matters first for $\beta_{27/23}$ in stem 338.
     added: '2026-12-26'
   - id: cd_192_periodic_order_8
     atlas: classical_stable
