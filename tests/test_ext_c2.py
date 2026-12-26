@@ -197,9 +197,7 @@ def test_the_families_of_hidden_extensions() -> None:
         (x,) = terms(source)
         for d in range(c, DOC["coweights"][0] - 1, -step):
             assert any(
-                k == x.rho
-                for r in ROWS[s - x.rho, f, d]
-                for _, _, k in r[7]
+                k == x.rho for r in ROWS[s - x.rho, f, d] for _, _, k in r[7]
             ), (s, f, d)
 
 
@@ -290,25 +288,29 @@ def counts() -> dict[tuple[int, int], tuple[int | None, int | None]]:
 def test_the_groups_of_the_atlas_have_at_most_the_order_of_ext() -> None:
     """Every finite C2-equivariant stable stem of the atlas in the range, integral or completed at 2: at most one factor 2 for each class."""
     A, cells = real_atlas(), real_table()
-    seen, equal = 0, 0
-    for aid, key, level in cells:
+    resolver = cell_resolver(A, cells, "C2")
+    lengths: dict[tuple[int, int], set[int]] = defaultdict(set)
+    for (aid, _, level), slot in cells.items():
         if A.kind(aid) != "c2_stable" or level != "sections":
             continue
-        value = A.group_value(cells, aid, key, "C2")
-        if not value or not (c := value["cand"]):
-            continue
-        s, w = c.source["s"], c.source["w"]
-        over_r, cone = counts().get((s, s - w), (None, None))
-        loc = c.localization
-        if (loc and loc.get("kind") != "completion") or None in (over_r, cone):
-            continue
-        term = A.plain_term(str(value["plain"]))
-        nf = term and T.normalize(term, A.voc, cell_resolver(A, cells, "C2"))
-        n = checks_ext.two_length(nf) if isinstance(nf, T.NF) else None
-        if n is None:
-            continue
+        for c in slot["cands"]:
+            s, w = c.source["s"], c.source["w"]
+            loc = c.localization
+            if (
+                None in counts().get((s, s - w), (None, None))
+                or (loc and loc.get("kind") != "completion")
+                or c.status == "open_unknown"
+            ):
+                continue
+            term = A.plain_term(str(c.plain)) if c.plain else None
+            nf = term and T.normalize(term, A.voc, resolver)
+            n = checks_ext.two_length(nf) if isinstance(nf, T.NF) else None
+            if n is not None:
+                lengths[s, s - w].add(n)
+    equal = 0
+    for at, ns in lengths.items():
+        over_r, cone = counts()[at]
         assert over_r is not None and cone is not None
-        assert n <= over_r + cone, (s, w, value["plain"])
-        seen += 1
-        equal += n == over_r + cone
-    assert seen >= 200 and equal >= 150
+        assert len(ns) == 1 and max(ns) <= over_r + cone, (at, ns)
+        equal += ns == {over_r + cone}
+    assert len(lengths) >= 200 and equal >= 150

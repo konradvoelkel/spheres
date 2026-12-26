@@ -123,7 +123,7 @@ for (const cell of A.pages.flatMap((p) => p.cells)) {
   const bound = counted.get(`${s},${s - w}`);
   if (!bound || bound.includes(null)) continue;
   for (const v of cellValues(cell, ["C2"], BASE_LOC)) {
-    if (v.x.status !== "proved" || (v.key !== "Z" && v.key !== "completion:2")) continue;
+    if (!["proved", "announced"].includes(v.x.status) || (v.key !== "Z" && v.key !== "completion:2")) continue;
     const n = groupLength(v.x.plain);
     if (n === null) continue;
     if (n > bound[0] + bound[1]) throw new Error(`ext: the C₂-equivariant group in (${s}, ${w}) is larger than Ext allows`);
@@ -179,7 +179,7 @@ const printed = (t) => {
 const [low, high] = [COWEIGHTS[0], COWEIGHTS.at(-1)];
 const endless = all.filter((c) => c.length === null);
 const title = "C₂-equivariant Ext at the prime 2: the negative cone";
-const description = `Ext over the C₂-equivariant Steenrod algebra at 2: Ext over ℝ plus the part of the negative cone, computed to stem ${T.stems_to}, with charts, products and printed differentials.`;
+const description = `C₂-equivariant Ext at 2: Ext over ℝ plus the part of the negative cone, computed to stem ${T.stems_to}, with charts, products and printed tables.`;
 page(PATH, {
   sided: true,
   above: SUB(PATH),
@@ -205,7 +205,7 @@ page(PATH, {
     '<h2 id="parts">The two parts</h2><p>The C₂-equivariant cohomology of a point is 𝔽₂[τ, ρ], as over ℝ, plus the negative cone NC. This has one class γ/(ρʲτᵏ) for each j ≥ 0 and k ≥ 1, in stem j and coweight −1 − k. ' +
     "Multiplication by ρ or τ lowers j or k, and gives 0 when that is no longer possible.</p>" +
     `<p><strong>Ext over C₂ is the direct sum of Ext over ℝ and Ext<sub>NC</sub>, and no connecting map is needed.</strong> The sum is one of modules over Ext over ℝ, not only of vector spaces, and even one of algebras, where the product of two classes of Ext<sub>NC</sub> is 0 ` +
-    `(${arxiv("1708.09568", "Guillou–Hill–Isaksen–Ravenel")}, Proposition 2.2, pp. 7–8; ${read("§4, p. 12")}). The reason is that the cohomology of a point splits already as a module over the Steenrod algebra. One can see that from the degrees: ` +
+    `(${arxiv("1708.09568", "Guillou–Hill–Isaksen–Ravenel", "Proposition 2.2, pp. 7–8 of version 2")}; ${read("§4, p. 12")}). The reason is that the cohomology of a point splits already as a module over the Steenrod algebra. One can see that from the degrees: ` +
     "an operation of positive degree lowers the coweight of the coefficients, which is at least 0 on the first part and at most −2 on the second, and it cannot lead from the first part to the second, because they lie on different sides of stem 0.</p>" +
     `<p>The Adams spectral sequence does not split. Some differentials and extensions lead from one part to the other (${read("§8, p. 30")}); Table 11.3 <a href="#table-11.3">below</a> has examples.</p>\n` +
     '<h2 id="reading">How to read the charts</h2><p>Every class of Ext<sub>NC</sub> is killed by a power of ρ. A circle is a class x with ρx = 0. To its right in the same row, where the chart leaves them out, lie the classes x/ρ, x/ρ², … as far as they exist: ρ has stem −1, so x/ρʲ is j stems further on. ' +
