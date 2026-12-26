@@ -5,6 +5,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- **The large Ext table goes on to stem + filtration 269** (before: 267): 268,488 classes, complete to stem 178 classically and to stem 134 over $\mathbb{C}$. With it there is a first upper bound for the 2-primary stable stem 177, $2^{59}$, and the bounds of the stems 124, 125, 163 and 164
+  are smaller by a factor 2 ([`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/)).
 - **Smaller upper bounds for 20 of the 2-primary stable stems 152 to 176**, for example $2^{67}$ instead of $2^{77}$ in stem 158 and $2^{71}$ instead of $2^{79}$ in stem 159 ([`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/#bounds)); no bound rises. The table of
   [`algnov`](https://github.com/konradvoelkel/algnov) goes to stem 180 now (before: 150). For its differentials beyond stem 120 we know no published table to compare with. What was checked: `research/stem-bounds.md` §4.
 - **118 more unstable groups, of which only the order was known**: 57 just before the stable range in the stems 35 to 87 (after Thomeier, 1966), among them the three next to the Kervaire class in stem 62, and 61 at the prime 3 in the stems 58 to 78

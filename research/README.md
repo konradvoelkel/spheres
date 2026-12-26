@@ -11,7 +11,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 
 | Note | What it holds |
 |---|---|
-| [`stem-bounds.md`](stem-bounds.md) | upper bounds for the 2-primary stable stems 91 to 176 |
+| [`stem-bounds.md`](stem-bounds.md) | upper bounds for the 2-primary stable stems 91 to 177 |
 | [`stems-beyond-90.md`](stems-beyond-90.md) | the plan of the computation beyond stem 90, and which factor of 2 is open in which stem |
 | [`stems-procedure.md`](stems-procedure.md) | from Ext to the stems: which arguments are rules that a program can apply |
 | [`tau-multiples.md`](tau-multiples.md) | differentials on τ-multiples; §9 has the proofs of the step to the sphere |

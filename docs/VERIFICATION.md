@@ -404,6 +404,15 @@ All read on the page images; they were found by the readers of the essays and re
 - Which differentials of `algnov` alone the bounds rest on was searched again: 38 places and two towers on the 1-line (`research/stem-bounds.md` §5). From 34 of the 38 Lin, Wang and Xu have a differential of the same length in the sphere.
 - *Not covered:* nobody has read the new bounds a second time, and no person has reviewed `algnov`.
 
+## Log, 2026-12-26 (Claude, the large Ext table to stem + filtration 269)
+
+- **The table** `motivic-c-large.csv.gz`: 268,488 classes, by `cmot` at `bc1744f507`. It contains the table to 267 unchanged. At τ = 1 the number of classes is the published one (Zenodo 8021736) in all 35,968 bidegrees of the stems 1 to 256, and that of Lin, Wang and Xu to stem + filtration 261.
+  The checks of the tables of the sphere and of $C\tau$ against each other (exactness, the maps $i$ and $p$ with the products by the $h_i$) found nothing wrong.
+- *Not compared:* over ℂ there is no published table beyond stem + filtration 132 that we know.
+- **The bounds** (`stem-bounds-2.json`), computed again: 124, 125, 163 and 164 lower by 1, none higher, stem 177 new. Blind with the published $d_3$ to stem 0, 30, 40, 60, 75 and 80: nothing wrong, nothing too many. Against Lin, Wang and Xu: no contradiction, the one difference is still (173,22).
+  The search for what the bounds rest on gives the same places of `algnov` as with the table to 267 (`research/stem-bounds.md` §5).
+- *Not covered:* nobody has read the bound for stem 177 or the four lower ones a second time.
+
 ## Log, 2026-12-26 (Claude, Opus 5.6): faults and additions found while writing the eighteen essays
 
 Page images unless "text layer" is said. No proof was checked.

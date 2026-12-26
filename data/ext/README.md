@@ -30,7 +30,7 @@ Three programs in Rust, each in a public repository with a README on its use and
 
 | Files | Program and commit | Then here | Cost of the run |
 |---|---|---|---|
-| `motivic-c-large.csv.gz`, `large-2` | `cmot`, `bc1744f507`, to stem + filtration 267; `cmot_table.py` of the same repository turns its output into a table | `ext_large.py TABLE.csv --tmax 267 --commit bc1744f507 --reference DIR`, DIR = Zenodo 8021736 | about 60 hours in several parts, up to 49 GB of memory and a graphics card. To 205: 35 minutes, 7.5 GB |
+| `motivic-c-large.csv.gz`, `large-2` | `cmot`, `bc1744f507`, to stem + filtration 269; `cmot_table.py` of the same repository turns its output into a table | `ext_large.py TABLE.csv --tmax 269 --commit bc1744f507 --reference DIR`, DIR = Zenodo 8021736 | about 70 hours in several parts, up to 49 GB of memory and a graphics card. To 205: 35 minutes, 7.5 GB |
 | `mod-tau-2` | `algnov` to stem 115, s ≤ 40, r ≤ 14, then its `scripts/cmot_basis.py` and `cmot_maps.py`; commit `a9d38f4-dirty` | `mod_tau_tables.py TABLES MAPS COFIBRES` | to stem 120: 2.5 minutes, 2.6 GB (3.2 GB with names) |
 | `mod-tau-cofibre-2`, `-eta`, `-nu` | the same, then `scripts/cofibre_tables.py`; commit `5d42756` | the same command | not recorded |
 | `adams-novikov-3` to `-23` | `oddnov` through its `scripts/far.py`, `stems.py`; commit `51a534e` for p = 3, 5, 11, 17, 19, 23 and `fea9dff` for 7, 13 | `odd_prime_tables.py RUNS` | 2 to 12 minutes, 1 to 4 GB; `program_run` in each file |
