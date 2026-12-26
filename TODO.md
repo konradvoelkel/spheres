@@ -368,6 +368,7 @@ Needs Konrad:
   equivariant mapping space belongs in `Topology/Homotopy/Equivariant`.
 - [ ] Lean on TauCeti (SPEC §5.4): move the nightly tag when TauCeti's
   HomotopySpheres roadmap lands the stems 1–6 (9.1–9.4) or the seventh stem (9A.1), and prove the matching cells. If it lands Freudenthal (3A.4), compare with `Freudenthal.lean` and keep one proof.
+- [ ] For later (Konrad, 2026-12-26): a daily run of `scripts/tauceti_pin.py` that only reports what is new in TauCeti. Until then it is run on request.
 - [ ] Lean, the formalized Stacks project: not a dependency; re-check when
   it publishes tags and an olean cache, or shares a mathlib commit with a TauCeti tag.
 - [ ] Lean: mathlib asks for the `module` keyword in importing files (warning only); adopt when stubs need `public` exports.
