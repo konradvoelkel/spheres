@@ -323,18 +323,18 @@ page("/lean/", {
     ["entry", "table", "family", "rule", "map_rule"].map((k) => `<td>${LS.by_kind[k] || ""}</td>`).join("") +
     `<td>${LS.skipped}</td></tr></tbody></table></div>\n` +
     '<div class="cards lean-summary">\n' +
-    `<div class="card"><h3><a href="#proved"><span class="num">${nProvedLean}</span> formally proved with Lean</a>` +
-    "</h3><p>" +
+    `<div class="card"><h2><a href="#proved"><span class="num">${nProvedLean}</span> formally proved with Lean</a>` +
+    "</h2><p>" +
     (LN.audited
       ? 'every one listed below, and as a file: <a href="/lean-proved.json" download><code>lean-proved.json</code></a>'
       : "this build has no audit of the proofs") +
     "</p></div>\n" +
-    `<div class="card"><h3><a href="${LEAN_PAGES.statements}"><span class="num">${LS.statements - nProvedLean}</span> formalized ` +
-    "with Lean, not proved yet</a></h3><p>" +
+    `<div class="card"><h2><a href="${LEAN_PAGES.statements}"><span class="num">${LS.statements - nProvedLean}</span> formalized ` +
+    "with Lean, not proved yet</a></h2><p>" +
     (nProvedLean ? `of ${LS.statements} statements ` : "") +
     `in ${LS.files} files under <code>lean/AtlasOfSpheres/</code>; the proof is still <code>sorry</code></p></div>\n` +
-    `<div class="card"><h3><a href="${LEAN_PAGES.statements}#skipped"><span class="num">${LS.skipped}</span> statement not formalized ` +
-    `here</a></h3><p><a href="${LEAN_PAGES.statements}#skipped">` +
+    `<div class="card"><h2><a href="${LEAN_PAGES.statements}#skipped"><span class="num">${LS.skipped}</span> statement not formalized ` +
+    `here</a></h2><p><a href="${LEAN_PAGES.statements}#skipped">` +
     Object.entries(LS.skipped_by_category)
       .map(([c, n]) => `${n} ${esc(LN.categories[c].replace(/ \(.*\)$/, ""))}`)
       .join("; ") +
