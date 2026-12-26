@@ -281,6 +281,7 @@ test("the sections beside the long pages", async ({ browser, baseURL }, testInfo
     "/ext/odd/3/",
     "/ext/motivic-r/",
     "/ext/motivic-r/classes/",
+    "/ext/c2/",
     "/ext/mod-tau/",
     "/real-forms/",
   ]) {

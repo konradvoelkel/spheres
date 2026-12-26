@@ -31,10 +31,13 @@ export const REAL_COMPUTED = load("motivic-r-2");
 export const REAL_CLASSES = load("motivic-r-generators-2");
 /** The Adams differentials over ℝ, the last page and what it says about the groups (scripts/tables/ext_motivic_r_adams.py). */
 export const REAL_ADAMS = load("motivic-r-adams-2");
+/** The part of the negative cone in Ext over C₂ (scripts/tables/ext_c2.py), and the printed tables of Guillou and Isaksen about it. */
+export const C2_CONE = load("c2-2");
+export const C2_PRINTED = load("c2-guillou-isaksen");
 /** The printed differentials and hidden extensions over ℂ to its `last_stem`, and what follows (scripts/tables/ext_motivic_c_adams.py). */
 export const C_ADAMS = load("motivic-c-adams-2");
 /** The files under /data/ext/, by the page they belong to. */
-export const EXT_FILES = { "/ext/classical/": "names-c-2.json", "/ext/motivic-c/": "names-c-2.json", "/ext/large/": "large-2.json", "/ext/motivic-r/": "motivic-r-belmont-isaksen.json", "/ext/motivic-r/classes/": "motivic-r-generators-2.json", ...Object.fromEntries(ODD.map((t) => [t.path, `adams-novikov-${t.prime}.json`])), ...Object.fromEntries(
+export const EXT_FILES = { "/ext/classical/": "names-c-2.json", "/ext/motivic-c/": "names-c-2.json", "/ext/large/": "large-2.json", "/ext/motivic-r/": "motivic-r-belmont-isaksen.json", "/ext/motivic-r/classes/": "motivic-r-generators-2.json", "/ext/c2/": "c2-2.json", ...Object.fromEntries(ODD.map((t) => [t.path, `adams-novikov-${t.prime}.json`])), ...Object.fromEntries(
     [["", "2"], ["2/", "cofibre-2"], ["eta/", "cofibre-eta"], ["nu/", "cofibre-nu"]].flatMap(([p, f]) =>
       ["", "higher/"].map((h) => [`/ext/mod-tau/${p}${h}`, `mod-tau-${f}.json`]),
     ),

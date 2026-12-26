@@ -134,6 +134,7 @@ export const SUB = (path) =>
         ["/ext/motivic-c/", "Over ℂ", "", null, path === "/ext/motivic-c/"],
         ["/ext/motivic-r/", "Over ℝ", "", null, path === "/ext/motivic-r/"],
         ["/ext/motivic-r/classes/", "Over ℝ: classes", "", null, path === "/ext/motivic-r/classes/"],
+        ["/ext/c2/", "Over C₂", "", null, path === "/ext/c2/"],
         ["/ext/mod-tau/", "Modulo τ", "", null, path.startsWith(MOD_TAU.path)],
         ["/ext/large/", "Table and bounds", "", null, path === "/ext/large/"],
         ["/ext/odd/", "Odd primes", "", null, path.startsWith("/ext/odd/")],
@@ -613,7 +614,7 @@ page("/ext/", {
     '<th scope="col">In the atlas</th></tr></thead><tbody>' +
     '<tr><th scope="row">1. Ext</th><td>The E₂ page of the Adams spectral sequence: a finite computation in every degree</td>' +
     `<td><a href="${EXT.classical.path}">Classical</a> and <a href="${EXT.motivic.path}">over ℂ</a> to stem ${LAST_STEM}, ` +
-    `with charts and names; <a href="/ext/motivic-r/classes/">over ℝ</a> to stem 30; <a href="${LARGE.path}">the whole table</a>, up to stem + filtration ${LARGE.tmax}, to download. ` +
+    `with charts and names; <a href="/ext/motivic-r/classes/">over ℝ</a> and <a href="/ext/c2/">over C₂</a> to stem 30; <a href="${LARGE.path}">the whole table</a>, up to stem + filtration ${LARGE.tmax}, to download. ` +
     '<a href="/ext/odd/">At the odd primes 3 to 23</a>: the E₂ page of the Adams–Novikov spectral sequence</td></tr>' +
     '<tr><th scope="row">2. Differentials</th><td>Which classes cancel each other; what is left is the E<sub>∞</sub> page</td>' +
     `<td><a href="${EXT.motivic.path}#differentials">Over ℂ</a> to stem ${C_ADAMS.last_stem}; beyond, for the sphere, only what they leave at most in a stem, in <a href="${LARGE.path}#stems">the large table</a>; all of them for ` +
