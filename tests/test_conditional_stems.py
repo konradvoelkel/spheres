@@ -2,6 +2,7 @@
 atlas's table of the Adams-Novikov E_2 term, with the image of J on line 1; at 2 the rows of Lin, Wang and Xu."""
 
 import csv
+import functools
 import gzip
 import io
 import json
@@ -104,6 +105,99 @@ def test_the_rows_of_the_stem_110_are_those_of_the_data_set() -> None:
     assert rows110() == published
 
 
+NINE = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary109.lean"
+
+
+def rows109() -> list[tuple[int, str]]:
+    text = NINE.read_text(encoding="utf-8")
+    block = text[text.index("def rows109") : text.index("structure OverC")]
+    return [
+        (int(s), fate)
+        for s, fate in re.findall(
+            r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block
+        )
+    ]
+
+
+@functools.cache
+def motivic_table() -> dict[tuple[int, int], list[tuple[int, int]]]:
+    out: dict[tuple[int, int], list[tuple[int, int]]] = defaultdict(list)
+    with gzip.open(ROOT / "data/ext/motivic-c-large.csv.gz", "rt") as f:
+        for r in csv.DictReader(f):
+            if r["stem"] in ("108", "109"):
+                out[int(r["stem"]), int(r["filtration"])].append(
+                    (int(r["weight"]), int(r["tau_torsion"] or 0))
+                )
+    return out
+
+
+def motivic(stem: int, filtration: int) -> list[tuple[int, int]]:
+    """The classes over C at one position: weight, and the power of tau that kills it (0: none)."""
+    return motivic_table().get((stem, filtration), [])
+
+
+def test_the_rows_of_the_stem_109_count_the_classical_ext() -> None:
+    table = Counter(
+        {
+            s: n
+            for s in range(60)
+            if (n := sum(not torsion for _, torsion in motivic(109, s)))
+        }
+    )
+    assert Counter(s for s, _ in rows109()) == table
+
+
+def test_the_facts_over_c_for_the_stem_109() -> None:
+    """The fields of OverC on page 2 in weight 57, but for the differential: tau lowers the weight by 1, and a class of weight w is there in weight 57 as its
+    multiple by tau^(w - 57)."""
+
+    def order(stem: int, filtration: int, weight: int) -> int:
+        return sum(
+            w >= weight and (not t or w - weight < t)
+            for w, t in motivic(stem, filtration)
+        )
+
+    assert order(109, 5, 57) == 1  # card_M
+    assert order(108, 8, 57) == 0  # card_M_108_8
+    for place in [(109, 5), (108, 7), (108, 9), (108, 10)]:  # rho_injective
+        assert all(not t for _, t in motivic(*place))
+    assert order(109, 5, 58) == 0  # q_injective: no multiple of tau
+    # card_T: the cokernel of tau here, and its kernel on (108, 6) in weight 58
+    assert all(w - t != 57 for w, t in motivic(108, 6) if t)
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_rows_of_the_stem_109_are_those_of_the_data_set() -> None:
+    """The one open line is that of filtration 5, with d_2 = d_3 = d_4 = 0, and nothing open comes from the stem 110."""
+    raw = (Path(os.environ["LWX_DIR"]) / "S0_AdamsE2_ss.csv").read_bytes()
+    text = raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8-sig")
+    lines = list(csv.DictReader(io.StringIO(text)))
+    published, open_lines = [], []
+    for r in lines:
+        level = int(r["level"])
+        if r["stem"] == "109":
+            fate = (
+                "permanent"
+                if level == 9000
+                else f"hit {level}"
+                if level < 5000
+                else f"supports {10000 - level}"
+            )
+            published.append((int(r["s"]), fate))
+        if (
+            r["stem"] in ("109", "110")
+            and r["diff"] == "[NULL]"
+            and level > 5000
+            and level != 9000
+        ):
+            open_lines.append((r["stem"], r["s"], level))
+    assert rows109() == published
+    assert open_lines == [("109", "5", 9995)]
+    at_9 = [r for r in lines if (r["stem"], r["s"]) == ("108", "9")]
+    assert [r["level"] for r in at_9] == ["9998"]  # diff_108
+    assert at_9[0]["diff"] != "[NULL]"
+
+
 COMPLETE = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/CompleteStems.lean"
 
 
@@ -189,7 +283,7 @@ def test_the_complete_stems_are_generated() -> None:
 
 
 @pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
-def test_the_rows_of_jump_0_are_the_map_on_ext() -> None:
+def test_the_rows_of_jump_0_are_the_maps_on_ext() -> None:
     script = ROOT / "scripts/conditional_map.py"
     subprocess.run([sys.executable, script, os.environ["LWX_DIR"]], check=True)
 
@@ -210,6 +304,7 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
     for file, structure in [
         ("ThreePrimary.lean", "PageInputs"),
         ("Stem110.lean", "OnlyTwoAndThree"),
+        ("TwoPrimary109.lean", "OverC"),
     ]:
         body = (folder / file).read_text(encoding="utf-8")
         body = body[body.index(f"structure {structure} ") :].split("\n\n")[0]
@@ -229,3 +324,11 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         "Reading.not_hit",
     } <= cards
     assert {"CofibreMap", "MapRows", "MapRows.jump"} <= cards
+    assert {
+        "rows109",
+        "HasRowsExcept",
+        "LiftMap",
+        "lifts109",
+        "Stem109Two.diff_108",
+        "Stem109Two.tower",
+    } <= cards

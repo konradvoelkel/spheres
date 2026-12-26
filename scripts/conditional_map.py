@@ -5,20 +5,25 @@
 FOLDER holds the files of conditional_stems.py and S0_ and C2_AdamsE2_basis.csv and _relations.csv. In the conditional theorems a row of jump 0 says that
 the target is the image of the class on page 2 (`MapRows.row` in lean/AtlasOfSpheres/Theory/Conditional/MapOfStems.lean). The data set has no table of this map.
 It sends a class to its product with the bottom cell of S/2, and the relations (a Groebner basis) bring that into the basis. For the stems with complete rows:
-a row of jump 0 has this image as its target, and for a row with a jump the image is zero or hit."""
+a row of jump 0 has this image as its target, and for a row with a jump the image is zero or hit.
+
+For the stem 109 (TwoPrimary109.lean) the same for the map S/2 -> S^1 onto the top cell: it sends the bottom cell to zero and a generator with the name x[1] to x. This
+takes the names of the generators in the data set for granted."""
 
 import argparse
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from conditional_stems import LAST, Data, Stem, rank, read
+from conditional_stems import LAST, PERMANENT, Data, Stem, by_stem, rank, read
 
 Monomial = tuple[
     tuple[tuple[int, int], ...], int
 ]  # powers of generators; the cell of S/2
 Relation = tuple[Monomial, list[Monomial]]
 BOTTOM = 0
+LIFTS_109 = 4  # the length of lifts109 in TwoPrimary109.lean
+NO_CELL = -1  # a class of the sphere: no relation of S/2 applies
 
 
 def monomial(text: str, *, module: bool) -> Monomial:
@@ -127,15 +132,75 @@ def compare(folder: Path) -> tuple[Counter[str], list[str]]:
     return count, wrong
 
 
+def lifts(folder: Path, n: int, last: int) -> tuple[int, list[str]]:
+    """The rows of jump 0 for S/2 -> S^1 into the stem n, up to the filtration `last`: their number, and what is not as expected."""
+    data, reduction = Data(folder), Reduction(folder)
+    ids = {
+        r["name"].strip("()"): int(r["id"])
+        for r in read(folder / "S0_AdamsE2_generators.csv")
+    }
+    under = {
+        int(r["id"]): ids.get(r["name"].removesuffix("[1])").strip("()"))
+        for r in read(folder / "C2_AdamsE2_generators.csv")
+    }
+    sphere = basis(folder / "S0_AdamsE2_basis.csv", module=False)
+    moore = basis(folder / "C2_AdamsE2_basis.csv", module=True)
+    cof = read(folder / "cofseq_S0__C2__S0.csv")
+    rows = [
+        x
+        for x in by_stem([r for r in cof if r["iC"] == "1"])[n + 1]
+        if x.level == 10000 and x.s <= last
+    ]
+    wrong = []
+    for x in rows:
+        terms = []
+        for b in x.base:
+            powers, cell = moore[n + 1, x.s][b]
+            if cell == BOTTOM:
+                continue
+            top = under[cell]
+            assert top is not None, "a generator without a name x[1]"
+            m = Counter(dict(powers)) + Counter({top: 1})
+            terms.append((tuple(sorted(m.items())), NO_CELL))
+        number = {m: k for k, (m, _) in sphere[n, x.s].items()}
+        image = frozenset(number[m] for m, _ in reduction.normal_form(terms))
+        there = [y for y in data.sphere[n] if y.s == x.s]
+        permanent = [y.base for y in there if y.level == PERMANENT]
+        source = [
+            y.base
+            for y in data.moore[n + 1]
+            if y.s == x.s and (y.level == PERMANENT or y.level < 5000)
+        ]
+        if image != x.diff:
+            wrong.append(f"filtration {x.s}: image {sorted(image)}")
+        if any(y.level < 5000 for y in there):
+            wrong.append(f"filtration {x.s}: a class there is hit")
+        if rank([*permanent, image]) != rank(permanent):
+            wrong.append(f"filtration {x.s}: the target is not permanent")
+        if rank([*source, x.base]) != rank(source):
+            wrong.append(f"filtration {x.s}: the source is not permanent")
+    for t in {x.s for x in rows}:
+        targets = [x.diff or frozenset() for x in rows if x.s == t]
+        if rank(targets) != len(targets):
+            wrong.append(f"filtration {t}: the targets are not independent")
+    return len(rows), wrong
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("folder", type=Path)
-    count, wrong = compare(ap.parse_args().folder)
+    folder = ap.parse_args().folder
+    count, wrong = compare(folder)
     print(
         f"{count['jump 0']} rows of jump 0, {count['jump']} with a jump, {len(wrong)} do not agree"
     )
     print("\n".join(wrong))
-    return 1 if wrong else 0
+    number, bad = lifts(folder, 109, 10)
+    print(
+        f"stem 109: {number} rows of jump 0 for S/2 -> S^1 up to filtration 10, {len(bad)} remarks"
+    )
+    print("\n".join(bad))
+    return 1 if wrong or bad or number != LIFTS_109 else 0
 
 
 if __name__ == "__main__":

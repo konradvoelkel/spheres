@@ -664,6 +664,9 @@ The theorems have hypotheses (printed theorems, rows of tables, steps of ours) t
 | `MapModel.lean` | These hypotheses do not contradict each other, for every table in chains that begin at the rows for `S → S/2` (`StemTable.exists_map_model`) |
 | `TwoPrimary110Map.lean` | *Conditional:* the stem 110 on this basis (`twoPrimary_stableStem_110_of_map`, `stableStem_110_of_map`), with a model of the hypotheses at 2 |
 | `CompleteStems.lean` | *Conditional, generated* by `scripts/conditional_stems.py`: 70 stems up to 89 with complete rows; the group in 65 of them, the order in 5. The groups are those of the atlas (a test compares) |
+| `Transfer.lean` | Maps of spectral sequences on later pages: injectivity goes to the next page (`injective_succ`), and a differential is carried from the cofibre of τ to the classical sequence (`Carries.diff_ne_zero`). Tables with one open differential (`HasRowsExcept`) |
+| `TwoPrimary109.lean` | *Conditional:* the open `d₅` of the stem 109 is not zero, from facts over `ℂ` (`OverC.diff_ne_zero`); the 2-primary part is `(ℤ/2)⁴ × ℤ/4` and the whole stem the statement of the atlas entry (`twoPrimary_stableStem_109`, `stableStem_109`) |
+| `TwoPrimary109Model.lean` | The hypotheses at 2 do not contradict each other (`exists_model_stem109Two`), and the table alone allows `d₅ = 0` (`exists_hasRowsExcept_diff_eq_zero`) |
 
 ### Prepared for mathlib and TauCeti
 

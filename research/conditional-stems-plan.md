@@ -1,6 +1,6 @@
 # Plans for further conditional Lean work on the stable stems
 
-> 2026-12-26. A, B and C are built (Konrad, 2026-12-26); D to I are proposed, and nothing of them is decided. What exists is in `conditional-stems.md`: the stems 109 at 3 and 110 at 3, at 2 and as a whole group. Konrad asked for extensive plans.
+> 2026-12-26. A to D are built (Konrad, 2026-12-26); E to I are proposed, and nothing of them is decided. What exists is in `conditional-stems.md`: the stems 109 and 110 at 2, at 3 and as whole groups. Konrad asked for extensive plans.
 > *Conditional* means: a theorem with named hypotheses that are not proved in Lean. No such theorem proves a stem.
 
 ## 1. The answer in short
@@ -66,7 +66,9 @@ also uses the rows for elements killed by 2 and says "one of these two groups".
 - **Size.** Unknown: it depends on how well TauCeti's filtered objects meet our subgroups. Step 1 decides it. **Stop** if step 1 needs more than a few hundred lines; then prove the lemma for `ConvergesTo` alone.
 - **What it gives.** The stem 86 mistake could no longer enter by a misreading of a jump-0 row, because the row would have only one form.
 
-### D. 109 at 2, and with it the whole stem 109
+### D. 109 at 2, and with it the whole stem 109 (built 2026-12-26)
+
+*Result:* `conditional-stems.md` §13. The $d_5$ is a theorem from facts over $\mathbb C$ and in the cofibre of τ. The open target in $S/2$ is avoided: the proof uses the map from $S/2$ to the top cell. The plan was:
 
 - **Goal.** $(\mathbb Z/2)^4\oplus\mathbb Z/4$, then the statement of the atlas entry `classical_stable_pi_109` (at 3 it is done).
 - **The argument.** The rows leave one differential open, $d_5(D_{11})$. It is not zero because its image in the cofibre of τ is not (Isaksen–Wang–Xu's algebraic Novikov row `DD11`; Gheorghe–Wang–Xu for the identification; the motivic and
@@ -126,13 +128,13 @@ As proposed in `conditional-stems.md` §6: one line below the argument, a link t
 | Step | Needs | May run beside |
 |---|---|---|
 | C naturality (built) | – | everything |
-| D 109 at 2 | C | E |
+| D 109 at 2 (built) | C | E |
 | E 3-primary | `Rows.lean` for any prime | D |
 | F 94, 93 | a second reader for 94 | everything |
 | G boundary theorem | C, the lists of E | F |
 | H, checker for LWX | C, G; the count of rows first | – |
 
-After D there is a natural end: two whole stems, all complete stems, a review of the inputs, and reading rules that are theorems. I would then decide again.
+D is done, and here is a natural end: two whole stems, all complete stems, a review of the inputs, and reading rules that are theorems. What comes next has to be decided again.
 
 ## 5. Rules for all packages
 
@@ -144,6 +146,6 @@ The five rules of `conditional-stems.md` §8, and three from the work on 110 at 
 
 ## 6. For Konrad to decide
 
-1. Whether to go on with D, the test of C on a new stem.
+1. Whether to stop here, or to go on with one of E to H.
 2. The wording for the site (I), before anything is shown.
 3. Whether the inputs should also be read by a person outside; for the seven inputs of 110 at 2 this is perhaps the most useful single question to an expert.

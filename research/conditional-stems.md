@@ -1,7 +1,7 @@
 # Conditional Lean proofs for stable stems
 
 > 2026-12-26. An exploration with a working example. **Built:** the 3-primary parts of the stems 109 and 110, the 2-primary part of 110 and with them the whole stem 110 follow, checked by Lean's kernel, from
-> lists of named hypotheses (`lean/AtlasOfSpheres/Theory/Conditional/`), with proofs that the hypotheses at 2 and at 3 do not contradict each other. No `sorry`, no axiom of ours. **Not built, a proposal:** §6 (how to show it), §7 (what next; in detail in `conditional-stems-plan.md`). Nothing of the Lean part is in
+> lists of named hypotheses (`lean/AtlasOfSpheres/Theory/Conditional/`), with proofs that the hypotheses at 2 and at 3 do not contradict each other; since then also the 2-primary part of 109 and the whole stem 109 (§13). No `sorry`, no axiom of ours. **Not built, a proposal:** §6 (how to show it), §7 (what next; in detail in `conditional-stems-plan.md`). Nothing of the Lean part is in
 > the atlas, and no stem is proved here. The stems 85, 93, 109 and 110 are in the atlas as conclusions of ours since then (on that branch), by their arguments. The arguments for the stems are ours and unrefereed; they are in `research/stems-push.md`, on the branch `claude/spectra-engine-9a1a77` when this was written.
 
 ## 1. The answer in short
@@ -16,6 +16,7 @@
 - **110 at 2** (§10): seven inputs, the rows entered literally. Writing them down found one place where the table says less than our argument used, the class (110,15). The value does not change.
 - **All stems with complete rows** (§11): one general theorem reads 70 more stems, and gives the known group in 65 of them. In the other five the rows alone do not decide, and it says only the order.
 - **The reading of rows** (§12): for a row of jump 0 it is now a theorem, from a map of converging spectral sequences. For a row with a jump it stays a hypothesis about homotopy.
+- **109 at 2 and the whole stem** (§13): the one differential that the table leaves open is a theorem, from facts over $\mathbb C$ and in the cofibre of τ. The table alone allows the other answer.
 - **The inputs as cards** ([`conditional-inputs.md`](conditional-inputs.md)): each hypothesis with its source and Lean statement, and what a fresh reader found.
 - **Recommendation.** Worth it as a form of bookkeeping for a stem we want to publish; not worth a campaign for single stems. If it goes on, then with general theorems: `conditional-stems-plan.md`.
 
@@ -161,7 +162,7 @@ Judged from this example, the Lean part is small once the inputs are written as 
 | Stem | Deduction | Hypotheses | Worth it? |
 |---|---|---|---|
 | 110 at 2 | $(\mathbb Z/2)^8\oplus(\mathbb Z/4)^2$: twelve classes, two multiplications by 2, and one element of $\pi_{110}(\mathrm{tmf})$ | the rows (literal!), exactness for $S/2$, the ring map to tmf, $\bar\kappa\{w\}^2\ne0$ there | **done**, §10 |
-| 109 at 2 | $(\mathbb Z/2)^4\oplus\mathbb Z/4$: count and one extension | one $d_5$ that is itself derived from the cofibre of τ | only with that derivation, else the main step is a hypothesis |
+| 109 at 2 | $(\mathbb Z/2)^4\oplus\mathbb Z/4$: count and one extension | one $d_5$ that is itself derived from the cofibre of τ | **done** with that derivation, §13 |
 | 86 | short | two differentials of $S/2$ that only a program has | no, until the file of Lin–Wang–Xu for $S/2$ is read |
 | 85 | long | a Toda bracket in the cofibre of τ, the geometric boundary theorem, and a mechanism without a known case | no; a referee is needed, not a kernel |
 | 93 | below | below | not yet |
@@ -198,7 +199,7 @@ So a conditional proof of 93 now would check the easy half.
 
 - A review of the inputs in §3.1 by a person; the products of the table were not recomputed for this note.
 - The positive use of X on a known stem.
-- §10, §12: the reading of the double rows and of the rows with a jump in homotopy is a hypothesis.
+- §10, §12, §13: the reading of the double rows and of the rows with a jump in homotopy is a hypothesis.
 
 ## 10. The stem 110 at 2, and the whole stem
 
@@ -337,3 +338,45 @@ exactly $i_*(a)$. In the 21 rows with a jump $i_*(a)$ is zero or hit, as it must
 The last field is not needed by a proof. It forbids entering a row of jump 0 under `jump`, that is as a statement about homotopy.
 
 **What stays open.** The cards for the three new hypotheses (`moore-map`, `map-rows`, `map-rows-jump`) have not been read by a second reader. The multiplications by 2 could in principle be read in the same way, from the row for a map of degree 0 that raises the filtration; not looked into.
+
+## 13. The stem 109 at 2, and the whole stem
+
+`twoPrimary_stableStem_109` and `stableStem_109` in `TwoPrimary109.lean`: $(\mathbb Z/2)^4\oplus\mathbb Z/4$ at 2, and with §3 the statement of the atlas entry `classical_stable_pi_109`. IWX is Isaksen–Wang–Xu, arXiv 2001.04511v3 and the tables of Zenodo 6987227.
+
+**What is different here.** The table of LWX leaves one differential of the stem open: $d_5$ on the class $D_{11}$ in filtration 5. Our argument says that it is not zero. In Lean this is a theorem (`OverC.diff_ne_zero`), not a hypothesis.
+
+**The hypotheses at 2** (`Stem109Two`):
+
+| | Hypothesis | Kind | Source |
+|---|---|---|---|
+| 1 | the 67 lines of the stem, but nothing about $d_r$ on filtration 5 for $r\ge5$ (`HasRowsExcept`, `rows109`) | table | LWX, `S0_AdamsE2_ss.csv` |
+| 2 | the $d_2$ out of $(108,9)$ is injective (`diff_108`) | table | the same file |
+| 3 | maps of spectral sequences $E\leftarrow M\to T$: from the sphere over $\mathbb C$ in weight 57 to the classical sequence, and to the cofibre of τ (`OverC.ρ`, `OverC.q`) | standard | IWX §1.1.2 (p. 3) |
+| 4 | over $\mathbb C$, page 2, weight 57: order 2 at $(109,5)$, zero at $(108,8)$; no τ-torsion at $(109,5)$, $(108,7)$, $(108,9)$, $(108,10)$; no multiple of τ at $(109,5)$ | table | ours, `data/ext/motivic-c-large.csv.gz` (a test compares) |
+| 5 | in the cofibre of τ: order 2 at $(109,5)$, and $d_5\ne0$ there (`OverC.card_T`, `OverC.diff_T`) | table; print for its meaning | IWX, `algNovikov-E2.csv`, line 4748; that this is the Adams spectral sequence of the cofibre is a theorem of Gheorghe–Wang–Xu, quoted in IWX (pp. 3, 25), proof not read here |
+| 6 | the map $S/2\to S^1$ and exactness (`LiftMap`) | standard | no source looked up |
+| 7 | its four rows of jump 0, in the filtrations 8, 9, 10, 10 (`lifts109`) | table, **and computed again** | LWX, `cofseq_S0__C2__S0.csv`; `scripts/conditional_map.py` |
+| 8 | one multiplication by 2, from filtration 13 to 15 (`tower`) | table, about homotopy | the same file |
+
+The whole stem needs also the hypotheses of §3 for 109 at 3, finiteness, and that no prime $p\ge5$ occurs.
+
+**The deduction of $d_5(D_{11})\ne0$.**
+
+1. $D_{11}$ reaches page 5 over $\mathbb C$: $d_2$ is zero because $M\to E$ is injective at $(108,7)$ and the classical $d_2$ is zero; $d_3$ has the target zero; the target of $d_4$ is gone after page 2, by hypothesis 2.
+2. $M\to E$ stays injective at $(109,5)$ and $(108,10)$ up to page 5, because classically nothing hits these places before (`injective_succ`). The same for $M\to T$ at $(109,5)$.
+3. So $M$ and $T$ have the same group of order 2 there on page 5. The $d_5$ of $T$ is not zero, so that of $M$ is not, and by injectivity at $(108,10)$ that of $E$ is not.
+
+**The group.** The order is $2^6$. The image of $S/2$ is the subgroup of the elements killed by 2; it has four classes by 7, and contains $F^{15}$, of order 2. So it has at least $2^5$ elements, and $|2\pi|\le2$. The multiplication 8 is not zero, which leaves
+$(\mathbb Z/2)^4\oplus\mathbb Z/4$.
+
+**Why not the rows for $S\to S/2$, as for 110.** In $S/2$ the class in $(110,5)$ has an open $d_4$, which could hit one of the targets. In the map to the top cell the targets are in the sphere, where nothing open can hit them. A choice of the route with complete rows, as rule 8 of the plan says.
+
+**Models.** `exists_model_stem109Two`: the hypotheses at 2 do not contradict each other. `exists_hasRowsExcept_diff_eq_zero`: there is a spectral sequence with the table in which $d_5(D_{11})=0$. So the table does not decide it, and 3 to 5 are needed. Neither is the Adams spectral sequence.
+
+**The rows against the relations.** The images of the four lifts on page 2, computed from the relations of LWX, are the named targets; they are independent and nothing in their filtrations is hit. This takes the names of the generators of $S/2$ in the data set for granted (a generator $x[1]$ goes to $x$).
+
+**Wrong inputs** (run once on copies of `TwoPrimary109.lean`). The proof breaks without any one of: each of the orders in 4 and 5; injectivity at each of the four places; no multiple of τ; the $d_5$ of $T$; hypothesis 2; each direction of the exactness; one of the four lifts; the multiplication by 2.
+So it uses all of them. That it breaks does not show that no other proof could do without.
+
+**What stays open.** The 16 new cards have not been read by a second reader. The atlas's own program for the cofibre of τ is said to find the same $d_5$; not checked again here, and the committed table `mod-tau-2.json` ends below this stem. The argument stays ours and unrefereed; what Lean adds is that it has no gap between these
+hypotheses and the group.

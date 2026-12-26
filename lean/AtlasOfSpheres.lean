@@ -73,6 +73,9 @@ import AtlasOfSpheres.Theory.Conditional.MapOfStems
 import AtlasOfSpheres.Theory.Conditional.MapModel
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary110Map
 import AtlasOfSpheres.Theory.Conditional.CompleteStems
+import AtlasOfSpheres.Theory.Conditional.Transfer
+import AtlasOfSpheres.Theory.Conditional.TwoPrimary109
+import AtlasOfSpheres.Theory.Conditional.TwoPrimary109Model
 import AtlasOfSpheres.Theory.Steenrod.MotivicBitCheck
 import AtlasOfSpheres.Theory.Steenrod.MotivicBitData
 import AtlasOfSpheres.Theory.Steenrod.MotivicBitExt
