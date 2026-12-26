@@ -5,7 +5,8 @@ import { gzipSync } from "node:zlib";
 import { blocks, esc, inline } from "../../lib/md.mjs";
 import { DATA_DIR, env, ORIGIN, REPO, ROOT, WRITE } from "../config.mjs";
 import { ATLAS_ORDER, atlases, B, bases, LIT_NUMBERS, LN, RELEASE, V, VDATE, VERSION } from "../bundle.mjs";
-import { fmtN } from "../text.mjs";
+import { fmtN, sizeText } from "../text.mjs";
+import { dataCatalog, pageGraph } from "../jsonld.mjs";
 import { atlasPath, atlasTag } from "../links.mjs";
 import { byModel, leanProved } from "../badges.mjs";
 import { defaultBase } from "../console.mjs";
@@ -121,12 +122,11 @@ textVars.signs_table = {
       .join("") +
     "</tbody></table></div>",
 };
-// /data/ (research/archive/data-api.md, Konrad 2026-12-07): the cells files written by scripts/export_cells.py beside the
+// /data/ (SPEC §13.26, Konrad 2026-12-07): the cells files written by scripts/export_cells.py beside the
 // bundle, one with every atlas and one per atlas, listed with their counts and sizes; copied into dist/data/ below.
 const CELL_FILES = ["cells.json", ...ATLAS_ORDER.map((id) => `${atlases[id].path}-cells.json`)];
 for (const f of CELL_FILES)
   if (!existsSync(join(DATA_DIR, f))) throw new Error(`build/data/${f} is missing: run scripts/build_browser_data.py`);
-const sizeText = (n) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} kB`);
 const fileRow = (href, what, cells, values, buf) =>
   `<tr><td><a href="${href}"><code>${esc(href.replace("/data/", ""))}</code></a></td><td>${what}</td><td>${cells}` +
   `</td><td>${values}</td>` +
@@ -166,6 +166,8 @@ const writeOnly = (src) =>
   src.replace(/\{\{([#^])(write|repo)\}\}([\s\S]*?)\{\{\/\2\}\}/g, (_m, k, flag, text) =>
     (k === "#") === FLAGS[flag] ? text : "",
   );
+// /data/ is the catalogue of the datasets: the whole atlas and one per theory.
+const withCatalog = (graph) => ({ "@graph": [...graph["@graph"], dataCatalog()] });
 for (const [slug, title, desc] of [
   [
     "data",
@@ -211,5 +213,6 @@ for (const [slug, title, desc] of [
     body: blocks(writeOnly(readFileSync(join(ROOT, "web/content", `${slug}.md`), "utf8")), slug, textVars),
     ...(["about", "conventions", "data", "news"].includes(slug) ? { sided: true, text: true } : { narrow: true }),
     script: slug === "about",
+    ...(slug === "data" ? { ld: withCatalog(pageGraph({ path: "/data/", title, description: desc, trail: [["Data", null]] })) } : {}),
   });
 }

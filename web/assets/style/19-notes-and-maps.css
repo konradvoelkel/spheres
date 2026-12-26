@@ -122,6 +122,12 @@
 .cite {
   white-space: nowrap;
 }
+/* a citation with a long locator is wider than a phone */
+@media (max-width: 40rem) {
+  .cite {
+    white-space: normal;
+  }
+}
 ol.essay-refs {
   padding-left: 2.2rem;
   font-size: 0.92rem;
@@ -137,4 +143,9 @@ ol.essay-refs li:target {
   ol.essay-refs li {
     break-inside: avoid;
   }
+}
+/* The line at the end of a chapter of the history that leads to the essays on it. */
+.chapter-essays {
+  border-left: 3px solid var(--line);
+  padding-left: 0.8rem;
 }

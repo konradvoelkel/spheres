@@ -10,7 +10,7 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 Pointed spaces in the frame of `SPshFrame.lean` are presheaves of pointed simplicial sets,
 `Cᵒᵖ ⥤ PointedSSet`: the motivic spaces `MotSpaceFtOn S` and the `C₂`-spaces `C2Space`. This file
-is what the two have in common (decision 37 of the plan of the Lean track).
+is what the two have in common (decision 37 of `research/lean-plan.md`).
 
 ## Main definitions and results
 

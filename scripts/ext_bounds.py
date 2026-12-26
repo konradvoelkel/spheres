@@ -673,11 +673,15 @@ class Bounds:
             self.s[k] = max(c, self.r2[k] + self.r3[k])
         self.add_up()
 
-    def use_tmf(self, unit: Any) -> int:
+    def use_tmf(self, unit: Any, folder: Path) -> int:
         """What must map to a class of tmf with a differential does not survive either (`tmf_map.UnitMap`); the number of places where that says more."""
         more = 0
+        full = unit.stopped_in_their_basis(folder)
         for k, v in self.s.items():
             s = unit.stopped(k)
+            if full.get(k, 0) > self.dim[k]:
+                raise ArithmeticError(f"more classes stopped at {k} than exist")
+            s = max(s, full.get(k, 0))
             if s > v:
                 self.s[k] = s
                 more += 1
@@ -831,7 +835,7 @@ def main() -> None:
         t = Bounds(
             a.reference, a.seed, a.algnov, without=a.without, extra=third
         )
-        print("with tmf: more in", t.use_tmf(third.unit), "places")
+        print("with tmf: more in", t.use_tmf(third.unit, a.tmf), "places")
         report(t, a.lwx)
         out = [[*r, t.bound[r[0]]] for r in out]
         print(" ".join(f"{n}:{x}/{y}" for n, _, x, y in out))

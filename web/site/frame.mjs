@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { esc } from "../lib/md.mjs";
 import { familyOf, sign, sprite } from "../lib/signs.mjs";
-import { fitTables } from "../lib/tables.mjs";
+import { fitTables, nameTables } from "../lib/tables.mjs";
 import { BING, DATA_DIR, ORIGIN, REPO, ROOT, SITE, STAGING, WRITE } from "./config.mjs";
 import { ATLAS_ORDER, atlases, B, RELEASE, VDATE, VERSION } from "./bundle.mjs";
 import { descText, markScripts, plainLabel, untilStable } from "./text.mjs";
@@ -144,6 +144,7 @@ export function subnav(label, rows) {
  * An item of a long list as one line that opens (Konrad, 2026-12-16; SPEC §13.31): its heading, with `tags` beside it, and
  * the rest on demand. The id sits on the hidden part: a link to it opens the line in every browser without JavaScript
  * (an id in the <summary> would not). title and tags hold no links: a link in a <summary> navigates instead of opening.
+ * Screen readers drop a heading inside a <summary>, so download.js turns the line into a heading with a button.
  */
 export const foldRow = ({ id, title, body, tags = "", h = "h3", open = false }) =>
   `<details class="row"${open ? " open" : ""}><summary><${h}>${title}</${h}>${tags ? `<span class="tags">${tags}</span>` : ""}</summary>` +
@@ -222,7 +223,7 @@ export function page(
   const side = sided ? sub.replace('class="lcars subnav"', 'class="lcars subnav side"') : "";
   const nav = markScripts((group ? groupNav(path, group, row) : row) + side);
   // style.css: main is 72rem wide, main.narrow 48rem, each with 1rem on both sides
-  const content = fitTables(markScripts(body), narrow ? 45 : 69);
+  const content = nameTables(fitTables(markScripts(body), narrow ? 45 : 69));
   const main = nav + content + sprite(nav + content);
   // a page below a member of a group (/techniques/<id>/) marks the group's entry too
   const head0 = (group ?? groupOf(`/${top}/`))?.[1][0][0];

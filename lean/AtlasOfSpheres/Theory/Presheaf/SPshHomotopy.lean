@@ -32,7 +32,7 @@ groups of iterated loop objects homotopy invariant.
   `Δ[1]₊ ∧ A ⟶ W` of pointed simplicial sets is a path `A ⟶ Fun(Δ[1], W)` constant at the base
   point, and back. With them `PtHomotopy.π_map_eq`: pointed-homotopic maps agree on the homotopy
   groups (`SSet.KanComplex.π_map_eq_of_path`), and `PtHomotopy.ofPath`.
-* `SPshFrame.exists_path_of_comp_eq` (lane M's `SPsh.exists_path_of_comp_eq` for any frame with
+* `SPshFrame.exists_path_of_comp_eq` (`SPsh.exists_path_of_comp_eq` for any frame with
   `CotensorData`) and `SPshFrame.nonempty_ptHomotopy_of_comp_eq`: two maps from the fibrant
   replacement `R X` to a fibrant pointed space that agree on `X` are pointed homotopic.
 

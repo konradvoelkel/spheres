@@ -140,10 +140,10 @@ nav.lcars.subnav .lc:active span + span {
   scroll-margin-top: 4.5rem;
 }
 /* Items of a long list, each a line that opens (web/site/frame.mjs foldRow). */
-details.row {
+.row {
   border-bottom: 1px solid var(--line);
 }
-details.row > summary {
+:is(details.row > summary, .row-head) {
   cursor: pointer;
   display: grid;
   grid-template-columns: 1rem minmax(0, 1fr) auto;
@@ -155,27 +155,27 @@ details.row > summary {
 details.row > summary::-webkit-details-marker {
   display: none;
 }
-details.row > summary::before {
+:is(details.row > summary, .row-head)::before {
   content: "▸";
   color: var(--brand);
 }
-details.row[open] > summary::before {
+:is(details.row[open] > summary, .row.open > .row-head)::before {
   content: "▾";
 }
-details.row > summary:hover {
+:is(details.row > summary, .row-head):hover {
   background: var(--brand-ground);
 }
-details.row > summary:focus-visible {
+:is(details.row > summary, .row-head):focus-visible {
   outline: 3px solid var(--brand);
   outline-offset: -2px;
 }
-details.row > summary > :first-child {
+:is(details.row > summary, .row-head) > :first-child {
   font-size: 1rem;
   font-weight: 500;
   margin: 0;
   line-height: 1.4;
 }
-details.row[open] > summary > :is(h3, h4) {
+:is(details.row[open] > summary, .row.open > .row-head) > :is(h3, h4) {
   font-weight: 700;
 }
 .tags {
@@ -184,15 +184,26 @@ details.row[open] > summary > :is(h3, h4) {
   font-weight: 400;
   text-align: right;
 }
-details.row > .in {
+.row > .in {
   padding: 0 0.2rem 0.9rem 1.7rem;
   max-width: 54rem;
   scroll-margin-top: 4.5rem;
 }
-details.row > .in > :first-child {
+.row > .in[hidden] {
+  padding: 0; /* hidden until found: its box stays */
+}
+.row-head button {
+  all: unset;
+  cursor: pointer;
+}
+.row-head:has(button:focus-visible) {
+  outline: 3px solid var(--brand);
+  outline-offset: -2px;
+}
+.row > .in > :first-child {
   margin-top: 0.2rem;
 }
-details.row > .in h5 {
+.row > .in h5 {
   margin: 0.6rem 0 0.2rem;
   font-size: 0.95rem;
 }
@@ -265,14 +276,14 @@ main.sided.text > :is(p, ul, ol, dl, blockquote, details) {
   cursor: pointer;
 }
 @media (max-width: 48rem) {
-  details.row > summary {
+  :is(details.row > summary, .row-head) {
     grid-template-columns: 1rem minmax(0, 1fr);
   }
-  details.row > summary .tags {
+  :is(details.row > summary, .row-head) .tags {
     grid-column: 2;
     text-align: left;
   }
-  details.row > .in {
+  .row > .in {
     padding-left: 1.5rem;
   }
 }

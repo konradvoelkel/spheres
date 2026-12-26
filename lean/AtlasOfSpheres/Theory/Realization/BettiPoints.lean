@@ -10,9 +10,10 @@ import Mathlib.AlgebraicTopology.SingularSet
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-The first step of the Betti realization `SH(ℝ) ⥤ SH(C₂)` (decision 38 (a) of the plan of the Lean
-track): the functor on the smooth real schemes of finite type from which the realization of
-simplicial presheaves is the left Kan extension. A smooth `ℝ`-scheme `U` goes to the complex points
+The first step of the Betti realization `SH(ℝ) ⥤ SH(C₂)` (decision 38 (a) of
+`research/lean-plan.md`): the functor on the smooth real schemes of finite type from which the
+realization of simplicial presheaves is the left Kan extension. A smooth
+`ℝ`-scheme `U` goes to the complex points
 `U(ℂ)` with complex conjugation, a topological `C₂`-space (`bettiPoints`); its singular complex
 is a simplicial `C₂`-set, and its system of fixed points (`fixedPointsSSet`,
 `ForMathlib/CategoryTheory/Action/FixedPoints.lean`) is a presheaf of simplicial sets on the orbit
@@ -41,7 +42,7 @@ by conjugation (`bettiGenTrivEquiv`).
 
 The left Kan extension to simplicial presheaves, its right adjoint and its compatibility with
 products are in `BettiRealization.lean`; the rest of the route (`𝔾ₘ ↦ S^σ`, spectra, the descent
-to `SH`) follows the design note of lane K.
+to `SH`) is in `research/lean-plan.md` §3.6.
 That the points fixed by conjugation are the real points `U(ℝ)` is not stated.
 
 ## Generality

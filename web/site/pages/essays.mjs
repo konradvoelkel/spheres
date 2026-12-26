@@ -1,12 +1,12 @@
 // /notes/<slug>/: the essays, texts in web/content/essays/.
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { blocks, esc, inline, tex } from "../../lib/md.mjs";
+import { blocks, esc, inline, slug, tex } from "../../lib/md.mjs";
 import { citeVars, numbering, workLine } from "../../lib/essay-cite.mjs";
 import { exponentInJ, factorsOfJ, orderOfJ } from "../../lib/image-of-j.mjs";
 import { ROOT } from "../config.mjs";
 import { NOTES_BY_ID, refs } from "../bundle.mjs";
-import { ESSAYS, essayUrl } from "../essays.mjs";
+import { ESSAYS, HISTORY, HISTORY_CHAPTERS, essayUrl, nextInGroup } from "../essays.mjs";
 import { stemUrl } from "../group-index.mjs";
 import { crumbsNav, noteUrl, refUrl } from "../links.mjs";
 import { refLinks } from "../sources.mjs";
@@ -128,10 +128,33 @@ const sourcesOf = (md, where) => {
   );
 };
 
-ESSAYS.forEach((e, i) => {
+const link = (e) => `<a href="${essayUrl(e)}">${esc(e.title)}</a>`;
+/** The history with a line at the end of each chapter that leads to the essays on the same matter. */
+const withEssays = (html) =>
+  HISTORY_CHAPTERS.reduce((s, [label, es]) => {
+    const at = s.indexOf(`<h2 id="${slug(label)}">`);
+    if (at < 0) throw new Error(`the history has no chapter "${label}"`);
+    const end = s.indexOf("<h2 ", at + 1);
+    if (end < 0) throw new Error(`the history: nothing follows the chapter "${label}"`);
+    return (
+      `${s.slice(0, end)}<p class="chapter-essays">${es.length > 1 ? "Essays" : "Essay"} on this: ` +
+      `${es.map(link).join(" · ")}</p>\n${s.slice(end)}`
+    );
+  }, html);
+const inHistory = (e) => {
+  const [label] = HISTORY_CHAPTERS.find(([, es]) => es.includes(e)) || [];
+  return label
+    ? `\n<p>In the <a href="${essayUrl(HISTORY)}">history</a>: <a href="${essayUrl(HISTORY)}#${slug(label)}">${esc(label)}</a>.</p>`
+    : "";
+};
+const nextLine = (e) => {
+  const next = nextInGroup(e);
+  return next ? `Next in “${esc(next[0])}”: ${link(next[1])}. ` : "";
+};
+
+ESSAYS.forEach((e) => {
   const path = essayUrl(e);
   const md = readFileSync(join(ROOT, "web/content/essays", `${e.slug}.md`), "utf8");
-  const others = ESSAYS.filter((x) => x !== e);
   const records = { ...refs, ...extraWorks(e.slug) };
   const numbers = numbering(md, records, `essay ${e.slug}`);
   const cited = citeVars(md, numbers);
@@ -155,11 +178,11 @@ ESSAYS.forEach((e, i) => {
       crumbsNav('<a href="/notes/">Notes</a>', esc(e.title)) +
       `\n<h1>${esc(e.title)}</h1>\n` +
       (e.author ? `<p class="byline">By ${esc(e.author)}</p>\n` : "") +
-      blocks(text, `essay ${e.slug}`, { ...vars, ...cited.vars }) +
+      (e === HISTORY ? withEssays : String)(blocks(text, `essay ${e.slug}`, { ...vars, ...cited.vars })) +
       (numbers.size ? references(numbers, records) : "") +
       sourcesOf(md, `essay ${e.slug}`) +
       (e.notes.length ? shortNotes(e) : "") +
-      `\n<p>${i + 1 < ESSAYS.length ? `Next: <a href="${essayUrl(ESSAYS[i + 1])}">${esc(ESSAYS[i + 1].title)}</a>. ` : ""}` +
-      `All essays: ${others.map((x) => `<a href="${essayUrl(x)}">${esc(x.title)}</a>`).join(" · ")}</p>`,
+      inHistory(e) +
+      `\n<p>${nextLine(e)}<a href="/notes/#essays">All ${ESSAYS.length} essays</a></p>`,
   });
 });

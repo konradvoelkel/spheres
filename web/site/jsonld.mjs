@@ -1,7 +1,9 @@
 // Structured data (schema.org): breadcrumbs, web pages, the atlases as datasets.
-import { env, ORIGIN, SITE } from "./config.mjs";
-import { descText } from "./text.mjs";
-import { atlases, B } from "./bundle.mjs";
+import { existsSync, statSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { BUNDLE, DATA_DIR, env, ORIGIN, SITE } from "./config.mjs";
+import { descText, plainLabel, sizeText } from "./text.mjs";
+import { ATLAS_ORDER, atlases, B, RELEASE, VDATE, VERSION } from "./bundle.mjs";
 import { atlasCanon, atlasDesc, atlasHead } from "./group-index.mjs";
 
 export const jsonLd = (data) =>
@@ -55,6 +57,23 @@ export const atlasDatasetRef = (aid) =>
     `${ORIGIN}${atlasCanon(aid)}`,
     atlasDesc(atlases[aid]),
   );
+/** Version and date of the data: the release or the commit it was built from. */
+export const datasetVersion = (modified = VDATE) => ({
+  version: RELEASE || VERSION,
+  ...(modified ? { dateModified: modified } : {}),
+});
+/** A file of the site as a DataDownload with its name and size; null where there is no such file. */
+export function download(href, name) {
+  const file = href.startsWith("/data/") ? join(DATA_DIR, href.slice(6)) : join(dirname(BUNDLE), href.slice(1));
+  if (!existsSync(file)) return null;
+  return {
+    "@type": "DataDownload",
+    name: descText(name),
+    encodingFormat: "application/json",
+    contentUrl: ORIGIN + href,
+    contentSize: sizeText(statSync(file).size),
+  };
+}
 /** The graph of a page that is not an item: a WebPage (author, licence, the site and the atlas's Dataset it belongs to, what
  *  it is `about` with its plain-text spellings) next to its breadcrumbs. */
 export const pageGraph = ({ path, title, description, atlas, trail, about = null, parts = [], modified = null, author = null }) => ({
@@ -79,10 +98,21 @@ export const pageGraph = ({ path, title, description, atlas, trail, about = null
  *  The same node sits in the home page's hasPart; the author is referenced by @id (the home page defines it). */
 export const atlasDataset = (a) => ({
   ...atlasDatasetRef(a.id),
+  ...datasetVersion(),
+  keywords: ["homotopy groups", plainLabel(a.label)],
   isAccessibleForFree: true,
   inLanguage: "en",
   isPartOf: siteDatasetRef(),
-  distribution: [
-    { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${ORIGIN}/data/${a.path}-cells.json` },
-  ],
+  distribution: [download(`/data/${a.path}-cells.json`, `${atlasHead(a.id)}: every cell with its values and sources`)],
+});
+/** The atlas's datasets as a DataCatalog, for /data/. */
+export const dataCatalog = () => ({
+  "@type": "DataCatalog",
+  "@id": `${ORIGIN}/data/#catalog`,
+  name: `${SITE}: data`,
+  url: `${ORIGIN}/data/`,
+  description: SITE_DATASET_DESC,
+  creator: creatorsRef(),
+  license: CC_BY,
+  dataset: [siteDatasetRef(), ...ATLAS_ORDER.map(atlasDatasetRef)],
 });

@@ -7,7 +7,7 @@ import AtlasOfSpheres.ForMathlib.CategoryTheory.SequentialSpectrumCompletion
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-The `C₂` half of the completion at a prime `p` (K2 of the plan of the Lean track), in `SH(C₂)`
+The `C₂` half of the completion at a prime `p` (`research/lean-plan.md` §3.1), in `SH(C₂)`
 (`C2HomotopyData.lean`), in the same form as the motivic completion of `MotivicCompletion.lean`:
 the reflection to the orthogonal of a property of objects
 (`ForMathlib/CategoryTheory/Localization/Completion.lean`), here of "`p` acts invertibly on all
@@ -47,8 +47,8 @@ class is closed under suspensions. Not formalized.
 *Not here: the realization of a completed sphere.* The atlas compares the stems of the completed
 motivic sphere over `ℝ` with those of the completed `C₂`-equivariant sphere along Betti realization.
 The realization of this library (`StableC2Realization.lean`) is a map of the stems of the sphere
-itself, into the topological groups of lane E; there is no functor `SH(ℝ) ⥤ SH(C₂)` that a completed
-sphere could be sent along, and no completion on the topological side.
+itself, into the topological groups (`C2StablePi`); there is no functor `SH(ℝ) ⥤ SH(C₂)` that a
+completed sphere could be sent along, and no completion on the topological side.
 
 ## Generality
 

@@ -1,4 +1,4 @@
-"""What the Lean track holds, for the site's /lean/ page and the item pages (SPEC §5.4).
+"""What the Lean track holds, for the site's /lean/ page and the item pages (SPEC §5.5).
 
 Computed by the same code that writes the stubs (`lean.inventory`): every statement with its item,
 file and the placeholders it needs, every item without a statement with the reason (`skipped`; an

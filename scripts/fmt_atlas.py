@@ -256,7 +256,7 @@ def main(argv: list[str] | None = None) -> int:
     text = args.atlas.read_text(encoding="utf-8")
     new, problems = render(text)
     for p in problems:
-        print(f"{args.atlas}: E090 {p}", file=sys.stderr)
+        print(f"{args.atlas}: {p}", file=sys.stderr)
     if args.check:
         if new != text:
             diff = difflib.unified_diff(

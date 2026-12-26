@@ -14,8 +14,8 @@ of representation spheres is the smash of the underlying spheres, its new coordi
 (`repToSphere_smash`, with the order `stepIndex`). `PSph.toSphere_reindex`: reindexing and then
 identifying is identifying by the composite order.
 
-Split from `Theory/Realization/StableEval.lean` (S1 of `research/lean-superstructure.md`), so that the
-equivariant files that use only these orders do not import the realizations.
+Split from `Theory/Realization/StableEval.lean`, so that the equivariant files that use only these
+orders do not import the realizations (`research/lean-plan.md` §2, folders).
 
 ## Generality
 

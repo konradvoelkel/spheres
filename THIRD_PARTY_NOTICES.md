@@ -22,7 +22,7 @@ authors, DOI and licence.
 
 | File | Source | Licence |
 |---|---|---|
-| iwx-classical-e2-2.json, iwx-motivic-c-e2-2.json, iwx-classical-einfty-2.json, motivic-r-generators-2.json (names) | Isaksen, Wang, Xu, *Classical and C-motivic Adams charts*, doi:10.5281/zenodo.6987156 | CC BY 4.0 |
+| iwx-classical-e2-2.json, iwx-motivic-c-e2-2.json, iwx-classical-einfty-2.json, motivic-r-generators-2.json and motivic-r-adams-2.json (names) | Isaksen, Wang, Xu, *Classical and C-motivic Adams charts*, doi:10.5281/zenodo.6987156 | CC BY 4.0 |
 | lin-classical-e2-rank-2.json | Lin, *Cohomology of the Mod 2 Steenrod algebra*, version t261.2, doi:10.5281/zenodo.7786289 | CC BY 4.0 |
 | bcc-classical-e2-rank-2.json | Beauvais-Feisthauer, Chatham, Chua, *The E2 page of the 2-primary Adams spectral sequence in a large range*, version 1.0.1, doi:10.5281/zenodo.7339847 | CC BY 4.0 |
 

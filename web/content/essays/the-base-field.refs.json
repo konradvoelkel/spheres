@@ -1,0 +1,34 @@
+[
+  {
+    "id": "Milnor1970KQuadratic",
+    "authors": ["John Milnor"],
+    "title": "Algebraic K-theory and quadratic forms",
+    "year": 1970,
+    "venue": "Inventiones mathematicae",
+    "volume": "9",
+    "pages": "318–344",
+    "doi": "10.1007/BF01425486",
+    "read": "Read: §1, pp. 319–321 (Examples 1.5 to 1.7)."
+  },
+  {
+    "id": "Milnor1971KTheory",
+    "authors": ["John Milnor"],
+    "title": "Introduction to Algebraic K-Theory",
+    "year": 1971,
+    "venue": "Annals of Mathematics Studies, Princeton University Press",
+    "volume": "72",
+    "read": "Read: §11, pp. 101–102 (Theorem 11.6, due to Tate, and its proof up to Lemma 11.7)."
+  },
+  {
+    "id": "OrmsbyOstvaer2013",
+    "authors": ["Kyle M. Ormsby", "Paul Arne Østvær"],
+    "title": "Motivic Brown–Peterson invariants of the rationals",
+    "year": 2013,
+    "venue": "Geometry & Topology",
+    "volume": "17",
+    "pages": "1671–1706",
+    "arxiv": "1208.5007",
+    "doi": "10.2140/gt.2013.17.1671",
+    "read": "Read: arXiv v2, the introduction in part, Definitions 4.4 and 4.5 (p. 21), Theorem 5.1 (statement) and Proposition 5.3 (p. 22)."
+  }
+]

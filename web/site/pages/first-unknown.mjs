@@ -25,7 +25,7 @@ const gaps = [...STEM_CELLS.keys()].filter((k) => group(k) === null).sort((a, b)
 const noBound = LARGE.complete_to_stem.classical + 1;
 const lastRange = [...RANGES.keys()].at(-1);
 const exact = (k) => RANGES.get(k)[0] === RANGES.get(k)[1];
-if (gaps.slice(0, 4).join() !== "85,86,93,94" || !exact(93) || exact(94) || LARGE.stems.has(noBound))
+if (gaps.slice(0, 4).join() !== "85,86,93,94" || !exact(93) || !exact(94) || exact(95) || LARGE.stems.has(noBound))
   throw new Error(`first-unknown: the first gaps are now ${gaps.slice(0, 4)}; rewrite the page`);
 
 const TITLE = "What is the first unknown stable stem?";
@@ -81,11 +81,10 @@ page(PATH, {
     "</tbody></table></div>\n" +
     '<h2 id="edge">Past the edge of the map: stem 94, then stem ' +
     `${noBound}</h2>\n` +
-    `<p><strong>From stem 94 on the atlas mostly has only bounds.</strong> The 2-primary part of ${pi(94)} has ${rangeText(94)}. Up to stem ${lastRange} the dataset gives ` +
+    `<p><strong>From stem 94 on the atlas mostly has only bounds.</strong> The 2-primary part of ${pi(94)} has ${rangeText(94)}, by an argument of ours that nobody has refereed; the group is not known. Up to stem ${lastRange} the dataset gives ` +
     `<a href="${LARGE.path}#ranges">such a range for every order</a>, and in a few stems, like <a href="${itemUrl("classical_stable_pi_97_lwx")}">stem 97</a>, the group. ` +
     `From stem ${lastRange + 1} on there is only <a href="${LARGE.path}#bounds">an upper bound</a>, concluded here: count the ` +
-    "classes on the E₂ page of the Adams spectral sequence and take away those that known differentials remove. The same dataset lists longer differentials there too; " +
-    "we have not used them.</p>\n" +
+    "classes on the E₂ page of the Adams spectral sequence and take away those that known differentials remove.</p>\n" +
     `<p><strong>From stem ${noBound} on the atlas has not even a bound.</strong> Its table of the E₂ page is complete to stem ${noBound - 1}. This edge is one of ` +
     `computing time, not of mathematics: <a href="/tools/speed/#cost">a longer run</a> would move it. What remains true in every stem k > 0 is that the group is ` +
     "finite, as Serre proved.</p>\n" +

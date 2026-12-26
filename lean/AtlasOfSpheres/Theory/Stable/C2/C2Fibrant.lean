@@ -12,7 +12,7 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The first step towards the homotopy groups of `C₂`-spaces (`C2Spectrum.lean`): a fibrant
 replacement functor, by the small object argument. It is the general frame of fibrant simplicial
-presheaves (`Theory/Presheaf/SPshFrame.lean`, decision 37 of the plan of the Lean track) with the
+presheaves (`Theory/Presheaf/SPshFrame.lean`, decision 37 of `research/lean-plan.md`) with the
 `C₂` data (`C2SPsh.frame`), as `motivicFrame` is the motivic one; here without localizing maps.
 
 ## Main definitions and results

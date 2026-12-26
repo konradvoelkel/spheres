@@ -4,7 +4,7 @@ Over C the dual Steenrod algebra is the subring F2[tau][xi_i, tau^-1 xi_i^2] of 
 (Dugger-Isaksen, arXiv 0901.1632, section 2). Give xi_i^(2b+e), e in {0, 1}, the weight b(2^i - 1) + e(2^(i-1) - 1).
 Then a map of free modules is a classical map that respects the weights, and the power of tau at each place is a
 difference of weights: the structure constants are the classical ones times a power of tau, and that power is never
-negative (`research/ext-pages-plan.md` section 3). So a minimal resolution over F2[tau] is computed with the classical
+negative (`research/ext-and-spectra-plan.md` section 3). So a minimal resolution over F2[tau] is computed with the classical
 monomial basis of `ext_certificate.py`, and Ext is the cohomology of the complex of free F2[tau]-modules `Hom(C_*, F2[tau])`,
 whose differential has the entries tau^k. This is a one-parameter persistence problem; its bars are the classes.
 

@@ -43,7 +43,7 @@ The site is more careful about what it claims. A value that no source states, bu
 In [Lean](/lean/), 157 statements are proved (130 in v0.7.0), among them $\pi_5(S^3)\neq 0$, which closes the second stem $\pi_{n+2}(S^n)$, and
 $\pi_1$ to $\pi_5$ of $G_2$. The Freudenthal rule and the realization rule of the quadrics are stated on their whole ranges. The Lean code was
 worked on by five sessions at once and then went through a quality round: nearly every declaration now says its mathematics in a sentence,
-and the next steps towards mathlib are planned (`research/lean-superstructure.md` in the repository).
+and the next steps towards mathlib are planned (now in `research/lean-plan.md` in the repository).
 
 ## v0.7.0 — 18 December 2026, a preview
 
