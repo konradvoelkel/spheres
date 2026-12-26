@@ -709,6 +709,13 @@ def m_e105(d: dict[str, Any]) -> None:
     ]
 
 
+def m_e106(d: dict[str, Any]) -> None:
+    table = element_table(d)["element_tables"][0]
+    e = table["elements"][0]
+    n, i = e["target"]["n"], e["source"]["i"]
+    table["left_out"] = [{"k": i - n, "n": [n]}]
+
+
 CASES: dict[str, Callable[[dict[str, Any]], str | None]] = {
     name[2:].upper(): fn
     for name, fn in list(globals().items())

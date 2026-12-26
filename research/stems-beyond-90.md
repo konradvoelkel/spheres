@@ -90,30 +90,68 @@ the rules E and K 1,071 (`research/hidden-extensions.md` §4): 12 in the stems t
 **Stem 91 is settled**, not by our programs but by published tables: `classical_stable_pi_91_lwx`, from the data set of Lin, Wang and Xu and Lemma 5.65 of Isaksen, Wang
 and Xu.
 
-**The stems 92, 97 and the 2-primary parts of 109 and 110** are settled in the same way, the order in 93; for the others up to 173 there is a range (`data/ext/stem-ranges-lwx-2.json`).
+**The stems 92, 97 and the 2-primary parts of 109 and 110** are settled in the same way, the order in 93 and, since 2026-12-26, in 94; for the others up to 173 there is a range (`data/ext/stem-ranges-lwx-2.json`).
 
 **One open factor 2.** Stem 109 had one and is settled (2026-12-23): $d_5(D_{11})$ is not zero, because it is not zero on the cofibre of τ, in the table of Isaksen, Wang and Xu and
-in ours; so `classical_stable_pi_109_two_primary_lwx`, and at most $2^4$ in stem 108. In the other six the ledger decides nothing. The data set (its version of 2025-02-15 is the latest) leaves
-these questions; names from it:
+in ours; so `classical_stable_pi_109_two_primary_lwx`, and at most $2^4$ in stem 108. **Stem 94** had one too and is settled (2026-12-26):
+$h_2g_3$ ($d_{11}$) and $h_1x_{94,8}$ ($d_7$) do not hit $\Delta^3h_2c_1$, so the order is $2^7$. The argument is a comparison with motivic homotopy, ours and unrefereed (`stem-bounds.md` §6); no group is claimed. In the other five the ledger decides nothing. The data set (its version of 2025-02-15 is the latest) leaves
+these questions; names from it. "Or permanent": no other differential is left.
 
 | Stem | Open | What we know |
 |---|---|---|
-| 94 | does $h_2g_3$ ($d_{11}$) or $h_1x_{94,8}$ ($d_7$) hit $\Delta^3h_2c_1$? | over $\mathbb C$ it would be a $d_9$ or $d_5$ to the τ-torsion class $\Delta^2h_1^2g_2$; on $C\tau$ that class of the top cell has $d_3=\Delta^3h_2c_1$ |
-| 98 | $d_7$ or $d_8$ on $M_1h_2$ (99,7) | permanent on $C\tau$; targets in filtration 14, 15 |
-| 101 | $d_9$ on $x_{101,7}$ | target $g\,\Delta^2d_1$; $d_{13}=g^5$ is excluded by tmf |
-| 104 | $d_6$ on $h_0h_3x_{97,7}$ (104,9) | the only target: $e_0g\,x_{66,7}$ (103,15) |
-| 105 | $d_{12}$ on $C_1$ (106,6) | permanent on $C\tau$; targets in filtration 18; the one in filtration 21 is excluded by tmf |
-| 123 | $d_{12}$ on $x_{123,9}+h_0x_{123,8}$ | beyond the tables for $C\tau$; Lin–Wang–Xu study this class in the proof of their theorem on $h_6^2$ |
+| 98 | $d_7$ or $d_8$ on $M_1h_2$ (99,7), or permanent | permanent on $C\tau$; targets in filtration 14 and 15; a longer one, into filtration 50, is excluded by tmf |
+| 101 | $d_9$ on $x_{101,7}$, or permanent; the same question decides one class of stem 100 | target $g\,\Delta^2d_1$; $d_{13}=g^5$ is excluded by tmf |
+| 104 | $d_6$ on $h_0h_3x_{97,7}$ (104,9), or permanent; the target is in stem 103 | the only target: $e_0g\,x_{66,7}$ (103,15); a longer one would go into the image of J |
+| 105 | $d_{12}$ on $C_1$ (106,6), or permanent; the same question decides one class of stem 106 | permanent on $C\tau$; targets in filtration 18; the one in filtration 21 is excluded by tmf, the longer ones by tmf and the image of J |
+| 123 | $d_{12}$ on $x_{123,9}+h_0x_{123,8}$, or permanent; the target is in stem 122 | beyond the tables for $C\tau$; Lin–Wang–Xu study this class in the proof of their theorem on $h_6^2$ |
 
 **Which lengths are left** (2026-12-25). A target must be a permanent cycle that no shorter differential hits. In the data set there are few above each source, all in the table. In the stems 101 and 105 tmf excludes one more: all classes of
-the source bidegree go to 0 in $\mathrm{Ext}_{A(2)}$, so the value of the differential must go to 0 on that page of tmf; but the classes in (100,20), which is $g^5$, and in (105,21) go to classes of tmf that are never hit. All seven
-sources go to 0, and so do the targets that are left, so tmf says nothing more. None of the six factors is settled.
+the source bidegree go to 0 in $\mathrm{Ext}_{A(2)}$, so the value of the differential must go to 0 on that page of tmf; but the classes in (100,20), which is $g^5$, and in (105,21) go to classes of tmf that are never hit. All
+sources go to 0, and so do the targets that are left, so tmf says nothing more. No paper we have read decides one of the five.
 
-The weight alone does not exclude the case of 94: a class can support a shorter differential to a τ-torsion class over $\mathbb C$ while its τ-multiple hits a class of smaller weight.
+**The stems 94 to 127** (2026-12-26). The range for the exponent of 2 in the order, and the differentials that keep it open. Classes are written with their (stem, filtration) and with the pages on which they could hit a class that is left in the data set; each of them may also be permanent, except where it says something else.
+Two targets of the same filtration are not told apart. In 94 the order is known and the group is not.
+
+| Stem | Exponent | Undetermined classes of the next stem, and what they could do here | Undetermined classes of this stem |
+|---|---|---|---|
+| 94 | 7 | none | none |
+| 95 | 14 to 16 | $p h_6$ (96,5): $d_{11}$, $d_{14}$; $\Delta_1g_2$ (96,8): $d_{3}$, $d_{8}$, $d_{11}$ | none |
+| 96 | 8 to 10 | none | $p h_6$ (96,5): $d_{11}$, $d_{14}$; $\Delta_1g_2$ (96,8): $d_{3}$, $d_{8}$, $d_{11}$ |
+| 97 | 7 | none | none |
+| 98 | 6 to 7 | $M_1h_2$ (99,7): $d_{7}$, $d_{8}$ | none |
+| 99 | 9 to 13 | $h_0 h_4 c_3$ (100,5): $d_{4}$, $d_{5}$, $d_{6}$, $d_{8}$, $d_{11}$, $d_{13}$; $x h_6$ (100,6): $d_{7}$, $d_{10}$, $d_{12}$; $h_1 x_{99,7}$ (100,8): $d_{10}$; $h_3 x_{93,8}$ (100,9): $d_{9}$ | $M_1h_2$ (99,7): $d_{7}$, $d_{8}$ |
+| 100 | 4 to 9 | $x_{101,7}$ (101,7): $d_{9}$ | $h_0 h_4 c_3$ (100,5): $d_{4}$, $d_{5}$, $d_{6}$, $d_{8}$, $d_{11}$, $d_{13}$; $x h_6$ (100,6): $d_{7}$, $d_{10}$, $d_{12}$; $h_1 x_{99,7}$ (100,8): $d_{10}$; $h_3 x_{93,8}$ (100,9): $d_{9}$ |
+| 101 | 6 to 7 | $d_0 x_{88,26}$ (102,30): supports a $d_4$ (the data set has its target as hit) | $x_{101,7}$ (101,7): $d_{9}$ |
+| 102 | 8 to 9 | $h_3 \Delta_1g_2$ (103,9): $d_{3}$, $d_{4}$, $d_{8}$ | $d_0 x_{88,26}$ (102,30): supports a $d_4$ (the data set has its target as hit) |
+| 103 | 7 to 9 | $h_0 h_3 x_{97,7}$ (104,9): $d_{6}$ | $h_3 \Delta_1g_2$ (103,9): $d_{3}$, $d_{4}$, $d_{8}$ |
+| 104 | 6 to 7 | none | $h_0 h_3 x_{97,7}$ (104,9): $d_{6}$ |
+| 105 | 5 to 6 | $C_1$ (106,6): $d_{12}$ | none |
+| 106 | 3 to 6 | $h_0 h_4 g_3$ (107,6): $d_{6}$, $d_{9}$; $x_{107,7}$ (107,7): $d_{5}$, $d_{8}$; $\Delta h_6g$ (107,9): $d_{6}$ | $C_1$ (106,6): $d_{12}$ |
+| 107 | 6 to 10 | $h_0 x_{108,6}$ (108,7): $d_{4}$, $d_{6}$ | $h_0 h_4 g_3$ (107,6): $d_{6}$, $d_{9}$; $x_{107,7}$ (107,7): $d_{5}$, $d_{8}$; $\Delta h_6g$ (107,9): $d_{6}$ |
+| 108 | 3 to 4 | none | $h_0 x_{108,6}$ (108,7): $d_{4}$, $d_{6}$ |
+| 109 | 6 | none | none |
+| 110 | 12 | none | none |
+| 111 | 14 to 16 | $x_{112,8}$ (112,8): $d_{8}$, $d_{9}$, $d_{11}$; $x_{112,10}$ (112,10): $d_{6}$, $d_{7}$, $d_{9}$ | none |
+| 112 | 7 to 10 | $x_{113,10}$ (113,10): $d_{6}$, $d_{8}$ | $x_{112,8}$ (112,8): $d_{8}$, $d_{9}$, $d_{11}$; $x_{112,10}$ (112,10): $d_{6}$, $d_{7}$, $d_{9}$ |
+| 113 | 7 to 11 | $x_{114,6}$ (114,6): $d_{5}$, $d_{11}$, $d_{12}$, $d_{13}$, $d_{14}$; $h_1 x_{113,9}$ (114,10): $d_{8}$, $d_{9}$, $d_{10}$; $x_{114,12}$ (114,12): $d_{5}$, $d_{6}$, $d_{7}$, $d_{8}$ | $x_{113,10}$ (113,10): $d_{6}$, $d_{8}$ |
+| 114 | 6 to 11 | $D_1 h_6$ (115,6): $d_{4}$, $d_{6}$, $d_{8}$, $d_{10}$, $d_{11}$, $d_{13}$, $d_{14}$; $h_2 x_{112,7}$ (115,8): $d_{6}$, $d_{8}$, $d_{9}$, $d_{11}$, $d_{12}$ | $x_{114,6}$ (114,6): $d_{5}$, $d_{11}$, $d_{12}$, $d_{13}$, $d_{14}$; $h_1 x_{113,9}$ (114,10): $d_{8}$, $d_{9}$, $d_{10}$; $x_{114,12}$ (114,12): $d_{5}$, $d_{6}$, $d_{7}$, $d_{8}$ |
+| 115 | 12 to 14 | none | $D_1 h_6$ (115,6): $d_{4}$, $d_{6}$, $d_{8}$, $d_{10}$, $d_{11}$, $d_{13}$, $d_{14}$; $h_2 x_{112,7}$ (115,8): $d_{6}$, $d_{8}$, $d_{9}$, $d_{11}$, $d_{12}$ |
+| 116 | 7 to 9 | $h_2 x_{114,6}$ (117,7): $d_{10}$, $d_{13}$, $d_{14}$; $x_{117,10}$ (117,10): $d_{7}$, $d_{10}$, $d_{11}$ | none |
+| 117 | 4 to 10 | $x_{118,10}$ (118,10): $d_{7}$, $d_{9}$, $d_{32}$; $x_{118,11}$ (118,11): $d_{6}$, $d_{8}$, $d_{31}$; $h_1 x_{117,11}$ (118,12): $d_{5}$, $d_{7}$, $d_{30}$; $d_0 x_{104,34}$ (118,38): $d_{4}$ | $h_2 x_{114,6}$ (117,7): $d_{10}$, $d_{13}$, $d_{14}$; $x_{117,10}$ (117,10): $d_{7}$, $d_{10}$, $d_{11}$ |
+| 118 | 5 to 13 | $x_{119,10}$ (119,10): $d_{4}$, $d_{5}$, $d_{6}$, $d_{8}$, $d_{9}$, $d_{10}$, $d_{12}$, $d_{28}$; $h_0^2 x_{119,11}$ (119,13): $d_{5}$, $d_{6}$, $d_{7}$, $d_{9}$, $d_{25}$; $g x_{99,9}$ (119,13): $d_{5}$, $d_{6}$, $d_{7}$, $d_{9}$, $d_{25}$; $h_1 x_{118,12}$ (119,13): $d_{5}$, $d_{6}$, $d_{7}$, $d_{9}$, $d_{25}$ | $x_{118,10}$ (118,10): $d_{7}$, $d_{9}$, $d_{32}$; $x_{118,11}$ (118,11): $d_{6}$, $d_{8}$, $d_{31}$; $h_1 x_{117,11}$ (118,12): $d_{5}$, $d_{7}$, $d_{30}$; $d_0 x_{104,34}$ (118,38): $d_{4}$ |
+| 119 | 7 to 14 | $x_{120,12}$ (120,12): $d_{5}$, $d_{8}$, $d_{10}$, $d_{11}$; $x_{120,14}$ (120,14): $d_{6}$, $d_{8}$, $d_{9}$; $h_4 x_{105,15} + h_3^2 x_{106,14}$ (120,16): $d_{7}$ | $x_{119,10}$ (119,10): $d_{4}$, $d_{5}$, $d_{6}$, $d_{8}$, $d_{9}$, $d_{10}$, $d_{12}$, $d_{28}$; $h_0^2 x_{119,11}$ (119,13): $d_{5}$, $d_{6}$, $d_{7}$, $d_{9}$, $d_{25}$; $g x_{99,9}$ (119,13): $d_{5}$, $d_{6}$, $d_{7}$, $d_{9}$, $d_{25}$; $h_1 x_{118,12}$ (119,13): $d_{5}$, $d_{6}$, $d_{7}$, $d_{9}$, $d_{25}$ |
+| 120 | 2 to 8 | $h_1 x_{120,11}$ (121,12): $d_{8}$, $d_{9}$, $d_{12}$; $h_0^2 x_{121,11}$ (121,13): $d_{7}$, $d_{8}$, $d_{11}$; $x_{121,14}$ (121,14): $d_{6}$, $d_{7}$, $d_{10}$; $h_1 x_{120,14}$ (121,15): $d_{6}$, $d_{9}$; $h_4 x_{106,14}$ (121,15): $d_{5}$, $d_{6}$, $d_{9}$; $d_0 x_{107,12}$ (121,16): $d_{4}$, $d_{5}$, $d_{8}$ | $x_{120,12}$ (120,12): $d_{5}$, $d_{8}$, $d_{10}$, $d_{11}$; $x_{120,14}$ (120,14): $d_{6}$, $d_{8}$, $d_{9}$; $h_4 x_{105,15} + h_3^2 x_{106,14}$ (120,16): $d_{7}$ |
+| 121 | 3 to 10 | $h_1 x_{121,7}$ (122,8): $d_{6}$, $d_{7}$, $d_{8}$, $d_{9}$ | $h_1 x_{120,11}$ (121,12): $d_{8}$, $d_{9}$, $d_{12}$; $h_0^2 x_{121,11}$ (121,13): $d_{7}$, $d_{8}$, $d_{11}$; $x_{121,14}$ (121,14): $d_{6}$, $d_{7}$, $d_{10}$; $h_1 x_{120,14}$ (121,15): $d_{6}$, $d_{9}$; $h_4 x_{106,14}$ (121,15): $d_{5}$, $d_{6}$, $d_{9}$; $d_0 x_{107,12}$ (121,16): $d_{4}$, $d_{5}$, $d_{8}$ |
+| 122 | 5 to 7 | $x_{123,9} + h_0 x_{123,8}$ (123,9): $d_{12}$ | $h_1 x_{121,7}$ (122,8): $d_{6}$, $d_{7}$, $d_{8}$, $d_{9}$ |
+| 123 | 5 to 6 | none | $x_{123,9} + h_0 x_{123,8}$ (123,9): $d_{12}$ |
+| 124 | 5 to 7 | $h_5 x_{94,8}$ (125,9): $d_{7}$, $d_{10}$, $d_{14}$; $h_0^2 x_{125,9,2}$ (125,11): $d_{5}$, $d_{8}$, $d_{12}$ | none |
+| 125 | 1 to 6 | $x_{126,6}$ (126,6): $d_{3}$, $d_{5}$, $d_{8}$, $d_{19}$; $h_1 h_6 [H_1]$ (126,7): $d_{18}$; $h_6 (C'+X_2)$ (126,8): $d_{17}$; $x_{126,8,4} + x_{126,8}$ (126,8): $d_{6}$, $d_{17}$; $x_{126,17}$ (126,17): $d_{8}$; $x_{126,18} + e_0 x_{109,14,2}$ (126,18): $d_{7}$; $x_{126,21}$ (126,21): $d_{4}$ | $h_5 x_{94,8}$ (125,9): $d_{7}$, $d_{10}$, $d_{14}$; $h_0^2 x_{125,9,2}$ (125,11): $d_{5}$, $d_{8}$, $d_{12}$ |
+| 126 | 2 to 10 | $x_{127,6}$ (127,6): $d_{4}$, $d_{5}$, $d_{11}$, $d_{12}$, $d_{15}$; $h_1 x_{126,6}$ (127,7): $d_{10}$, $d_{11}$, $d_{14}$; $x_{127,7,2} + x_{127,7}$ (127,7): $d_{3}$, $d_{4}$, $d_{10}$, $d_{11}$, $d_{14}$; $h_2 x_{124,7}$ (127,8): $d_{9}$, $d_{10}$, $d_{13}$ | $x_{126,6}$ (126,6): $d_{3}$, $d_{5}$, $d_{8}$, $d_{19}$; $h_1 h_6 [H_1]$ (126,7): $d_{18}$; $h_6 (C'+X_2)$ (126,8): $d_{17}$; $x_{126,8,4} + x_{126,8}$ (126,8): $d_{6}$, $d_{17}$; $x_{126,17}$ (126,17): $d_{8}$; $x_{126,18} + e_0 x_{109,14,2}$ (126,18): $d_{7}$; $x_{126,21}$ (126,21): $d_{4}$ |
+| 127 | 13 to 24 | $h_2 x_{125,5} + h_0 x_{128,5}$ (128,6): $d_{5}$, $d_{9}$, $d_{10}$, $d_{12}$, $d_{13}$, $d_{15}$; $x_{128,6,2}$ (128,6): $d_{5}$, $d_{9}$, $d_{10}$, $d_{12}$, $d_{13}$, $d_{15}$; $h_0^2 x_{128,5}$ (128,7): $d_{9}$, $d_{11}$, $d_{12}$, $d_{14}$; $h_2 h_6 [H_1]$ (128,7): $d_{9}$, $d_{11}$, $d_{12}$, $d_{14}$; $h_0 h_3 D_2 h_6$ (128,9): $d_{9}$, $d_{10}$, $d_{12}$; $h_0 x_{128,10,2}$ (128,11): $d_{7}$, $d_{8}$, $d_{10}$; $h_5 x_{97,10}$ (128,11): $d_{7}$, $d_{8}$, $d_{10}$; $[H_1] x_{66,7}$ (128,12): $d_{6}$, $d_{7}$, $d_{9}$; $x_{128,12}$ (128,12): $d_{6}$, $d_{7}$, $d_{9}$ | $x_{127,6}$ (127,6): $d_{4}$, $d_{5}$, $d_{11}$, $d_{12}$, $d_{15}$; $h_1 x_{126,6}$ (127,7): $d_{10}$, $d_{11}$, $d_{14}$; $x_{127,7,2} + x_{127,7}$ (127,7): $d_{3}$, $d_{4}$, $d_{10}$, $d_{11}$, $d_{14}$; $h_2 x_{124,7}$ (127,8): $d_{9}$, $d_{10}$, $d_{13}$ |
 
 Later, in this order, and not started: the ledger decides which are worth it.
 
-1. Lower bounds: the image of $J$, the known families, products. Upper and lower bound together fix the order of a group.
+1. Lower bounds from products of known families; the image of $J$ and the image in tmf are in use since 2026-12-26 (`stem-bounds.md` §6). Upper and lower bound together fix the order of a group.
 2. Moss's theorem: checking its hypothesis on crossing differentials for a given Massey product, from the ledger of C.
 3. Hidden extensions, which stand between the order of a group and the group.
 4. Longer runs of `cmot` or `algnov`, or the prime 3.

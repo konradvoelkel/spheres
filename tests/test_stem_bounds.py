@@ -8,6 +8,16 @@ import gzip
 import json
 from pathlib import Path
 
+from ext_published_ranges import (
+    STATED,
+    TMF_TORSION,
+    Seen,
+    adams_summand,
+    direct,
+    image_of_j,
+    ranges,
+)
+
 EXT = Path(__file__).resolve().parent.parent / "data" / "ext"
 
 
@@ -74,4 +84,99 @@ def test_the_published_ranges() -> None:
             if not r["tau_torsion"] and 0 < int(r["stem"]) <= 174
         )
     assert top <= 261  # the last stem + filtration of the data set
-    assert exact == {91: 5, 92: 5, 93: 8, 97: 7, 109: 6, 110: 12}
+    assert exact == {91: 5, 92: 5, 93: 8, 94: 7, 97: 7, 109: 6, 110: 12}
+
+
+def test_the_lower_ends_from_j_and_tmf() -> None:
+    """The order of the summand of Adams times the part of tmf below a stem never exceeds the known order (research/stem-bounds.md, section 6)."""
+    known = json.loads(
+        (
+            EXT.parent.parent / "tests/fixtures/two_primary_orders_1_90.json"
+        ).read_text()
+    )
+    exact = 0
+    for stem, order in known.items():
+        if int(stem) >= 7:
+            assert direct(int(stem)) <= order
+            exact += direct(int(stem)) == order
+    assert exact == 20
+    assert [adams_summand(n) for n in (7, 8, 9, 10, 11, 15, 63)] == [
+        4, 1, 2, 1, 3, 5, 7,
+    ]  # fmt: skip
+    assert set(TMF_TORSION) <= set(range(6, 165))
+    assert all(n % 24 != 3 for n in TMF_TORSION)
+    doc = json.loads(
+        (EXT / "stem-ranges-lwx-2.json").read_text(encoding="utf-8")
+    )
+    assert doc["j_and_tmf"] == [[n, direct(n)] for n in range(91, 177)]
+    low = {n: a for n, a, _ in doc["rows"]}
+    assert all(low[n] >= max(direct(n), STATED.get(n, 0)) for n in low)
+
+
+def row(
+    stem: int, s: int, level: int, diff: str, base: str = "0"
+) -> dict[str, str]:
+    return {
+        "stem": str(stem), "s": str(s), "level": str(level), "diff": diff, "base": base,
+    }  # fmt: skip
+
+
+def test_the_count_of_a_range() -> None:
+    """Made-up tables: an undetermined class can hit one class; not one that tmf or the image of J sees; and one of them must die."""
+    null = "[NULL]"
+    table = [
+        row(20, 9, 9000, null),
+        row(20, 12, 9000, null),
+        row(21, 5, 9997, null),
+    ]
+    assert ranges(table)[20] == (1, 2)
+    assert ranges(table)[21] == (0, 1)
+    both = Seen({(20, 9): 1, (20, 12): 1}, j=False)
+    assert ranges(table, seen=both)[20] == (2, 2)
+    # nothing left to hit: the class of stem 21 is permanent
+    assert ranges(table, seen=both)[21] == (1, 1)
+    assert ranges(table, seen=Seen({(20, 9): 1}, j=False))[20] == (1, 2)
+    # recorded as hit on page 4, without a source: the undetermined class of stem 21 dies on it
+    lost = [*table, row(20, 8, 4, null)]
+    assert ranges(lost)[20] == (2, 2)
+    assert ranges(lost)[21] == (0, 0)
+    # the image of J in stem 15: filtrations 4 to 8
+    assert image_of_j(15) == [4, 5, 6, 7, 8]
+    j = [row(15, s, 9000, null) for s in range(4, 9)] + [row(16, 1, 9998, null)]
+    assert ranges(j)[15][0] == 4
+    assert ranges(j, seen=Seen())[15][0] == 5
+
+
+def test_the_groups_behind_stem_94() -> None:
+    """What research/stem-bounds.md, section 6, says about the places of weight 50 in stem 94 and of the weights 55 and 54 in stem 102."""
+    with gzip.open(EXT / "motivic-c-large.csv.gz", "rt") as f:
+        table = [
+            (
+                int(r["stem"]),
+                int(r["filtration"]),
+                int(r["index"]),
+                int(r["weight"]),
+                r["tau_torsion"],
+            )
+            for r in csv.DictReader(f)
+            if r["stem"] in ("94", "95", "101", "102", "103")
+        ]
+
+    def group(stem: int, s: int, weight: int) -> list[int]:
+        """The classes whose multiple by a power of tau is a nonzero element of this weight."""
+        return [
+            i for n, t, i, w, torsion in table
+            if (n, t) == (stem, s) and w >= weight and (not torsion or w - weight < int(torsion))
+        ]  # fmt: skip
+
+    assert [group(94, s, 50) for s in (7, 8, 15, 16)] == [[], [], [], []]
+    assert group(94, 13, 50) == [0, 1]
+    assert group(94, 14, 50) == [2]
+    assert group(94, 16, 49) == [2]
+    assert group(95, 5, 50) == [0, 1]
+    assert group(95, 9, 50) == [0, 1]
+    assert group(103, 7, 55) == [0, 1]
+    assert group(102, 11, 55) == []
+    assert group(102, 12, 55) == [1, 2]
+    assert group(102, 17, 54) == [1, 2]
+    assert (101, 15, 0, 57, "3") in table
