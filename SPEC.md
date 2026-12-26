@@ -1909,6 +1909,7 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 - **The stable range is ours in one step.** The source states it for $\operatorname{SO}(n)$; the covering carries it over from degree $2$ on, and the contractions are applied to it (§13.43).
 - **The first unstable sheaf.** For odd $n=2m-1\geq9$, after Wendt: an extension of $\GWsh^0_{m-1}$ by a cokernel $\mathbf{D}_m$ whose defining map the source does not compute. For even $n=2m\geq10$, by our own argument: an extension of $\GWsh^0_m$ by a quotient $\mathbf{D}'_m$ of
   $\KMW_m\oplus\KMW_{m+1}$, the first sheaf of $\operatorname{Spin}_{2m+2}/\operatorname{Spin}_{2m}$. $\mathbf{D}$ and $\mathbf{D}'$ are our names.
+  For $m$ even $\mathbf{D}_m$ is a quotient of $\KM_m/2$, not of $\KMW_m/2$ as the source prints (`wendt_2018_proposition_a_3_even`); for even $m\geq6$ the group is $\mathbb{Z}/2$ in weight $m$ and $0$ above.
 - **Maps.** `complex_betti` to `classical_so` (through the covering), `evaluation` $\operatorname{Spin}_n\to Q_{n-1}$ for $n\geq4$, `stabilization`, `inclusion` of $G_2$ in $\operatorname{Spin}_7$, `c2_betti`.
 - **Lean**: `lean/README.md`, "The groups in Lean".
 
@@ -1938,6 +1939,16 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 - **The sum** over the factors is integral where every factor is known integrally; else the parts at 2 and 3 are shown as far as every factor has them. $\pi_1$ follows from the circles and the finite quotient; this step is ours.
 - **Compared at every build**: the groups of the split exceptional forms with weight 0 of `c2_exceptional`, where both are known. The build fails if they differ.
 - **Links** from the pages of the compact groups and of the groups with an involution, and from `/maps/`. No entry in the menu.
+
+### 13.60 Our own values for the split groups
+
+- **What they are.** Many values of `motivic_sl`, `motivic_sp`, `motivic_spin` and `motivic_exceptional` beyond the first unstable sheaf, and $\pi_3(S^{3,2})$ in weights 4 to 6, are stated by no source. They have `conclusion: atlas` (§13.43) and a verification note that says what was read and who
+  went through the argument: another session of Claude, no mathematician. The proofs are public: `research/motivic-groups-proofs.md`, and `research/motivic-groups-odd-primes.md` for the values away from small primes.
+- **Level.** `citation_checked` if every cited statement was read at its locator. The tables `*_away_from_*` are `unverified`, because their proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.
+- **Preprints as inputs** are named in the citations: most values in characteristic $0$ rest on Asok–Bachmann–Hopkins, the tables over nonreal fields on Bachmann–Hopkins, the comparison with $\pi_a(\operatorname{SU}(n))$ on Bachmann–Engelmann–Mattis.
+- **Away from small primes.** The tables are the output of `scripts/odd_prime_rule.py`, which reads the layers off the degrees of the group; `tests/test_odd_prime_rule.py` compares them. A cell with an integral value over the same bases has no row in them. The symbols `Hsheaf`, `Hsheaf3`, `Hsheaf5`,
+  `Hsheaf7` are the sheaves of motivic cohomology, integral and with coefficients.
+- **Not in the data**, since the schema has no form for them: a value known only by its layers, a splitting of a space after inverting primes. Both are in the notes.
 
 ---
 

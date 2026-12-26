@@ -286,7 +286,7 @@ function tableAnswer(t, matrix) {
     : isGroupAtlas(t.atlas)
       ? `, for ${listed(byRow(cs).map(groupName))}, in ${span(
           "degree i",
-          cs.map((c) => c.source.i),
+          cs.map((c) => c.source.i ?? c.source.a - c.source.b), // the split groups are indexed by (a, b), i = a − b
         )}`
       : sk.length === 1 && tk.length === 1
         ? `, for ${span(
