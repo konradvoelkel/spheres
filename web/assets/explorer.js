@@ -10,6 +10,7 @@ import { drawerBody } from "./drawer.js";
 import { cellShows, correspond, counts, layout, parseState, rowName, serializeState, variantFor } from "./grid-core.js";
 import { mountMap } from "./gridmap.js";
 
+const PHONE_PART = [24, 20]; // [last x, last y] of the corner of a large grid that a phone draws first
 const CHOICES = ["base", "level", "axes", "hl", "verif", "coef", "p"];
 
 const pressed = (btn, on) => btn.setAttribute("aria-pressed", String(on));
@@ -47,7 +48,10 @@ class Explorer {
   from = null;
   // A large grid is drawn up to D.first ([last x, last y]) and the rest when the reader gets there (grow): laying out
   // all of the unstable classical atlas takes more than a second (2026-12-25).
-  whole = false;
+  // On a phone a corner comes before that: laying out 2,600 cells took it two seconds more (2026-12-26). `parts` are the
+  // limits in turn, null for no limit; `part` is where the grid stands.
+  parts = [null];
+  part = 0;
   drawn = { xs: [], ys: [] };
   tds = new Map(); // a cell of the data -> its td
 
@@ -55,7 +59,8 @@ class Explorer {
   constructor(table, D) {
     Object.assign(this, { table, D });
     this.map = mountMap(table.closest(".gridwrap"), table, this.drawer); // zoom and pan: the grid's box becomes a map
-    this.whole = !D.first;
+    const phone = matchMedia("(max-width: 48rem)").matches;
+    if (D.first) this.parts = [...(phone ? [D.first.map((last, i) => Math.min(last, PHONE_PART[i]))] : []), D.first, null];
     this.map.grow = () => this.grow();
     this.st = parseState(location.search, D);
   }
@@ -166,7 +171,7 @@ class Explorer {
     this.sel = c;
     this.sayNoCell(null);
     this.setHash(this.selHash(open));
-    if (!this.tds.has(c)) this.grow();
+    while (!this.tds.has(c) && this.grow());
     this.markSelected();
     this.retarget();
   }
@@ -254,7 +259,7 @@ class Explorer {
     const [, yLabel] = D.modeLabels[s.axes];
     this.drawn = { xs: [], ys: [] };
     this.tds.clear();
-    if (sel && D.first && !this.inFirst(...sel.xy[s.axes])) this.whole = true;
+    if (sel) while (!this.inPart(...sel.xy[s.axes])) this.part++;
     table.replaceChildren(this.caption(s));
     table
       .createTHead()
@@ -267,8 +272,13 @@ class Explorer {
     this.map.refresh();
   }
 
-  inFirst(x, y) {
-    const [lastX, lastY] = this.D.first;
+  get whole() {
+    return !this.parts[this.part];
+  }
+
+  /** Is a place in the part of the grid that is drawn? */
+  inPart(x, y) {
+    const [lastX, lastY] = this.parts[this.part] ?? [Infinity, Infinity];
     return x <= lastX && y <= lastY;
   }
 
@@ -278,8 +288,8 @@ class Explorer {
     const { D, table, st: s, drawn } = this;
     const all = layout(D.cells, s.axes, D.ranges);
     const [, yLabel] = D.modeLabels[s.axes];
-    const xs = this.whole ? all.xs : all.xs.filter((x) => this.inFirst(x, all.ys.at(-1)));
-    const ys = this.whole ? all.ys : all.ys.filter((y) => this.inFirst(all.xs[0], y));
+    const xs = this.whole ? all.xs : all.xs.filter((x) => this.inPart(x, all.ys.at(-1)));
+    const ys = this.whole ? all.ys : all.ys.filter((y) => this.inPart(all.xs[0], y));
     const newXs = xs.slice(drawn.xs.length);
     const newYs = ys.slice(0, ys.length - drawn.ys.length);
     const add = (row, y, columns) => {
@@ -296,10 +306,10 @@ class Explorer {
     this.drawn = { xs, ys };
   }
 
-  /** Draw the rest of a large grid. Returns whether there was any. */
+  /** Draw the next part of a large grid. Returns whether there was any. */
   grow() {
     if (this.whole) return false;
-    this.whole = true;
+    this.part++;
     this.fill();
     this.table.caption.replaceWith(this.caption(this.st));
     this.map.grown();
@@ -357,7 +367,7 @@ class Explorer {
         `over ${D.baseLabels[s.base]}${coefficients}. `,
       this.whole
         ? ""
-        : `Drawn up to ${xName} = ${D.first[0]} and ${yName} = ${D.first[1]} so far; “Whole grid”, or moving past the edge, ` +
+        : `Drawn up to ${xName} = ${this.parts[this.part][0]} and ${yName} = ${this.parts[this.part][1]} so far; “Whole grid”, or moving past the edge, ` +
             "adds the rest. ",
       el("a", { href: "/conventions/" }, "Indexing conventions"),
       ".",

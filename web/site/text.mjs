@@ -221,6 +221,7 @@ export const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
+export const sizeText = (n) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} kB`);
 export const fmtN = (n) => n.toLocaleString("en");
 
 export const lcFirst = (t) => t.replace(/^(The|A|An) /, (m) => m.toLowerCase());

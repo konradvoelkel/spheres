@@ -136,4 +136,14 @@ theorem adams_image_of_j_summand (s : ℤ) (h : s ≥ 4 ∧ s ≤ 22) :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_summand
 
+-- ATLAS-STUB-BEGIN: davies_144_periodic_3_primary  sha256:044efa513e39f688
+/-- Atlas family `davies_144_periodic_3_primary`: 144-periodic families of elements of order 3.
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/3). See https://spheres.konradvoelkel.com/classical-stable/f/davies_144_periodic_3_primary/ -/
+theorem davies_144_periodic_3_primary (m j : ℤ) (h : j ≥ 0 ∧ (m = 10 ∨ m = 20 ∨ m = 26 ∨ m = 29 ∨ m = 30 ∨ m = 36 ∨ m = 37 ∨ m = 39 ∨ m = 40 ∨ m = 46 ∨ m = 47 ∨ m = 49 ∨ m = 50 ∨ m = 74 ∨ m = 81 ∨ m = 82 ∨ m = 84 ∨ m = 91 ∨ m = 92 ∨ m = 94 ∨ m = 101 ∨ m = 102 ∨ m = 108 ∨ m = 109 ∨ m = 111 ∨ m = 112 ∨ m = 118 ∨ m = 119 ∨ m = 122 ∨ m = 129 ∨ m = 156 ∨ m = 163 ∨ m = 166)) :
+    ∃ f : ZMod 3 →+ StableStem (m + (144 * j)), Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: davies_144_periodic_3_primary
+
 end AtlasOfSpheres.ClassicalStable

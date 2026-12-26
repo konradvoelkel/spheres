@@ -5111,6 +5111,26 @@ references:
       (copyright page). Chapter IV §6 (pp. 211–224) treats homotopy groups of classical groups and spheres.
     read: >-
       Read in the AMS edition; page numbers are the printed ones.
+  - id: KongMaXuZhang2026
+    type: preprint
+    authors: [Hana Jia Kong, Sihao Ma, Zhouli Xu, Shangjie Zhang]
+    title: Differentials of arbitrary length in the $C_2$-equivariant and $\mathbb{R}$-motivic Adams spectral sequences
+    year: 2026
+    arxiv: '2612.32689'
+    notation: >-
+      Everything is 2-complete. $\pi^{C_2}_{s,w}$ is graded by stem $s$ and weight $w$, that is $(s-w)+w\sigma$, as in the atlas.
+    read: >-
+      Read as arXiv v1 (20 Dec 2026), the statements in §1 (pp. 1–4 and 7), pp. 4 and 7 as rendered; the proofs were not checked.
+  - id: Davies2026BetaOne
+    type: preprint
+    authors: [Jack Morgan Davies]
+    title: Revisiting the $\beta_1$-action on the 3-primary stable homotopy groups of spheres
+    year: 2026
+    arxiv: '2511.02324'
+    notation: >-
+      Everything is 3-local. $\beta_{i/j}$ lies in the stem $16i-4j-2$; a family $\beta_{i+9s/j}$, $s\geq0$, runs through the stems of its first member plus $144s$.
+    read: >-
+      Read as arXiv v2 (16 Nov 2026), the statements in §1 (pp. 2–3), as rendered. The proofs were not checked.
   - id: CarrickDavies2025
     type: preprint
     authors: [Christian Carrick, Jack Morgan Davies]
@@ -14559,6 +14579,40 @@ families:
         2-completion on this base is the atlas's (Hu–Kriz–Ormsby).
     added: '2026-12-05'
     localization: {kind: completion, at: 2}
+  - id: davies_144_periodic_3_primary
+    atlas: classical_stable
+    title: 144-periodic families of elements of order 3
+    params: [m, j]
+    where: >-
+      j >= 0 and (m == 10 or m == 20 or m == 26 or m == 29 or m == 30 or m == 36 or m == 37 or m == 39 or m == 40 or m == 46 or m == 47 or m == 49 or m == 50 or m == 74 or m == 81 or m == 82 or m == 84 or m == 91 or m == 92 or m == 94 or m == 101 or m == 102 or m == 108 or m == 109 or m == 111 or m == 112 or m == 118 or m == 119 or m == 122 or m == 129 or m == 156 or m == 163 or m == 166)
+    source: {k: m + 144*j}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/3']
+        note: 'an element of order 3: a nonzero product of members of the divided β-family (Davies, Theorems A and C)'
+    statement: >-
+      For $m\in\{10,20,26,29,30,36,37,39,40,46,47,49,50,74,81,82,84,91,92,94,101,102,108,109,111,112,118,119,122,129,156,163,166\}$ and every $j\geq0$, $\pi^s_{m+144j}$ contains an element of order $3$. It is a product in the 3-primary divided $\beta$-family: up to five factors from $\beta_{1+9s}$ (stem 10) and $\beta_{6+9s/3}$ (stem 82), or up to two of them times $\beta_{2+9t}$ (26) or $\beta_{5+9t}$ (74), or some of them times $\alpha_1\beta_{2+9t}$ (29), $[\alpha_1\beta_{3+9t/3}]$ (37), $x_{81}$ (81) or $[\alpha_1\beta_{7+9t}]$ (109). The groups themselves are not determined.
+    sketch: >-
+      Davies detects the products in the equalizer $J^2$ of an Adams operation and the identity on $\mathrm{TMF}$ at $3$, with a modified Adams–Novikov spectral sequence of synthetic spectra. The list of stems is the atlas's: all sums of the degrees that Theorems A and C allow, since a factor of a nonzero product is not zero. At 3 the image of J meets only the stems $\equiv3$ mod $4$.
+    techniques:
+      - {id: adams_novikov_spectral_sequence, role: contributory}
+    citations:
+      - {ref: Davies2026BetaOne, locator: 'Theorem A and Table 1 (v2, p. 2)', note: 'products of β_{1+9s} with β_{2+9t}, α_1β_{2+9t} and [α_1β_{3/3}]'}
+      - {ref: Davies2026BetaOne, locator: 'Theorem C (v2, p. 3)', note: 'the products that vanish in J² and TMF and not in the sphere'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Both theorems and the table read as rendered. The stems were computed by a script from them. The families start at $j=0$ because the theorems allow every index $s,t\geq0$. Checked against the known stems of the atlas. That a nonzero 3-local class gives an element of order 3 is our step (the stems are finite).
+    added: '2026-12-26'
   - id: cd_192_periodic_order_8
     atlas: classical_stable
     title: 192-periodic families of elements of order 8 that vanish in TMF (stems 23, 71, 170 mod 192)
@@ -36723,6 +36777,22 @@ notes:
         Read on the publisher's scan. James's and Mahowald's results and the conjecture are as Selick states them (p. 97), not
         read in their sources. The printed exponent $(3/2)n+\epsilon$ is not an integer for odd $n$; the note uses it only for
         even $n$. The maxima 4, 8, 8, 16 are the atlas's arithmetic on its own tables (stems at most 33), not a theorem.
+  - id: c2_stems_elements_of_large_order
+    kind: beyond
+    title: Elements of large order in the $C_2$-equivariant stems
+    text: >-
+      In the $C_2$-equivariant stable stems of negative Milnor–Witt degree there are elements of arbitrarily large finite order that the real $K$-theory $ko_{C_2}$ sees. Kong, Ma, Xu and Zhang show: for $n\geq3$, $k\geq0$ and $s\geq\psi(2^n)$ there is an element of order at least $2^{n+1}$ in $\pi^{C_2}_{s,w}$ with $w=s+2^n(2k+1)+1$, for the sphere completed at 2. Here $\psi(2^{c+4d})=2^c+8d$, $0\leq c\leq3$, is the Radon–Hurwitz number of the vector fields on spheres. The smallest case is order at least $16$ in $\pi^{C_2}_{8,17}$. They determine the whole image of $\pi^{C_2}_{*,*}$ in $\pi_{*,*}ko_{C_2}$. The first classes that are not in it support differentials whose length grows with $n$: the $C_2$-equivariant Adams spectral sequence, and the $\mathbb{R}$-motivic one, have nonzero differentials of every length $r\geq2$ from every filtration $f\geq1$. Over $\mathbb{C}$, and classically, no differential from filtration 1 is longer than $d_2$.
+    about:
+      - {atlas: c2_stable, source: {s: 8, w: 17}}
+    citations:
+      - {ref: KongMaXuZhang2026, locator: 'Theorem 1.1 (v1, p. 4) and Corollary 1.2 (p. 7)', note: 'the image in $ko_{C_2}$ and the elements of large order'}
+      - {ref: KongMaXuZhang2026, locator: 'Theorem A (p. 1), Theorem B (p. 2), the remarks on filtration 1 (p. 3)', note: 'the differentials of every length'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Theorem 1.1 and Corollary 1.2 read as rendered, Theorems A and B in the text layer of arXiv v1. An unrefereed preprint; the proofs not checked.
   - id: stable_stem_exponent_upper_bounds
     kind: numerology
     title: How large can the order of an element of a stable stem be?
@@ -38991,7 +39061,7 @@ errata:
     added: '2026-12-25'
   - id: belmont_isaksen_table_8_missing_row
     kind: misprint
-    title: 'Belmont–Isaksen, Table 8: the row $(21,5,11)$, $h_1\cdot\tau^2h_1g=\rho\,\tau h_2^2e_0$, is missing'
+    title: 'Belmont–Isaksen, Table 8: the row $(21,5,11)$, $h_1\cdot\tau^2h_1g=\rho\tau h_2^2e_0$, is missing'
     statement: >-
       Table 8 is to list all indecomposable hidden $h_1$-extensions in the $\rho$-Bockstein spectral sequence through coweight $12$ (Proposition 7.10). It has no row at $(21,5,11)$, coweight $10$. But the proof of Lemma 8.11 of the same paper takes from "Table 8" that $h_1\cdot\tau^2h_1g=\rho\,\tau h_2^2\cdot e_0$, a hidden extension from this degree.
     correction:

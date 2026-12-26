@@ -28,13 +28,13 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 
 ### Search and phone (SEO audit of 2026-12-16, 80/100; local reports in `private/`)
 
-- [ ] Structured data of tables and atlases: version, dates, keywords, a DataDownload with name and size; a DataCatalog on `/data/`. After the
-  deploy: "Validate fix" in Search Console for the Dataset error (357 pages without `description`, Konrad).
+- [ ] After the deploy: "Validate fix" in Search Console for the Dataset error (357 pages without `description`, Konrad).
 - [ ] Search Console: 543 of 674 pages indexed on 2026-12-16, 39 of 127 stems; look again about 2026-12-30. Konrad, after the next deploy: "Request
   indexing" for the classical spheres S¹ to S⁵ and stems 1, 2, 7, 8, 10.
-- [ ] Speed on the phone: `/` and `/classical-unstable/` (TBT 870–1,860 ms; `measure()` in `gridmap.js` forces a layout, the 6.5 MB data module,
-  20,000 elements), `/open/classical-unstable/` (34,000 elements): `content-visibility`, the module in bands, the grid in chunks. Worked: TBT
-  under 200 ms. The home page repeats 97 % of `/classical-unstable/`: a window of the grid there would do (Konrad decides).
+- [ ] Speed on the phone, the rest: `/` and `/classical-unstable/` block for about 0.6 s (a four times slowed processor; 1.3–1.5 s before the grid
+  started with a corner, 2026-12-26), `/open/classical-unstable/` 0.2–0.3 s. What is left is the first layout of the table in the page and of the
+  corner that replaces it, and the 6.5 MB data module (bands). Worked: TBT under 200 ms. The home page repeats 97 % of `/classical-unstable/`: a
+  window of the grid there would do (Konrad decides).
 - [ ] Extracted text: a superscript over a subscript (`.katex.ktx .ss`, 7,769 on 404 pages, e.g. $\pi^s_{21}$ in tables) still reads in pieces,
   since its `sup` and `sub` are blocks; `writing-mode: vertical-lr` on `.ss` joins the text but moved glyphs by up to 23 px (tried 2026-12-21).
   The single marks (`u.tx`) read whole since 2026-12-21. The 480 formulas KaTeX renders read about three times.
@@ -63,11 +63,6 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 
 ### Accessibility (Google's Modern Web Guidance at `64a6d70`, read 2026-12-21; the quick fixes are in)
 
-- [ ] Headings inside `<summary>` (accessibility, accordion): those of `foldRow` (`frame.mjs`), 7 on `/maps/`, 62 on the pages of the maps, the
-  rest on `/refs/` and `/dissent/`; JAWS and TalkBack drop them from the outline. `<h3><button aria-expanded>` with the body `hidden="until-found"`, `<details>`
-  kept without JavaScript.
-- [ ] Tables without a name (accessibility §Tables): 349 of 844 on 316 pages (20 of 21 on `/lean/`); `aria-labelledby` to the heading above,
-  in the shared table builders.
 - [ ] Verification badges say what was read, and when, only in `title` (html §5): 916 on `/`, 345 on `/lean/`; out of reach for keyboard,
   touch and most screen readers. A toggletip (button and popover), or the same text in the drawer.
 - [ ] Grid map on touch: `touch-action: none` on a box up to 75 % of the viewport, so a swipe there never scrolls the page; a trade with
@@ -217,7 +212,7 @@ the atlas, not an item here.
   run on the GitHub mirror. Konrad to decide whether the kernel-checked comparator statements change the rule of
   2026-12-07.
 - [ ] New literature: until the weekly stage of the leads pipeline runs, go through the daily leads by hand (read up to
-  2026-12-25) and hand what is relevant to the literature campaign. To read next: 2612.32689 (Hurewicz image of $ko_{C_2}$).
+  2026-12-25) and hand what is relevant to the literature campaign.
 - [ ] Baer 2026 (arXiv 2609.23984; SPEC §2.3.2), what is left: the 127 groups for $n\geq36$ (the window reaches them since 2026-12-25; 83 of them have a value from Thomeier, with the same order); the groups behind the orders, where a source gives them
   (first the joint work with Balderrama, Belmont and Isaksen that the paper announces for the metastable groups).
 - [ ] Near-stable groups after Thomeier (`thomeier_near_stable_orders_38_87`), what is left: the groups behind the 51 orders. For $r\equiv3$ and $7$ mod 8 his theorems give them where $[\nu_{r-2},\iota_{r-2}]$ is not divisible by 2; a source for that condition has to be read.
