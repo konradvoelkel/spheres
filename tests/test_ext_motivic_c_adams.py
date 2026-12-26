@@ -178,9 +178,17 @@ def test_a_hidden_extension_by_2_is_counted_in_every_weight(
     ]
 
 
+# the items that enter groups from this last page: compared too, but no confirmation of it
+OURS = {
+    "c_motivic_stems_10_to_22_high_weights",
+    "c_motivic_stems_23_to_30_high_weights",
+}
+
+
 def test_e_infinity_gives_the_groups_of_the_atlas() -> None:
     """The group over C that the atlas shows in each cell of the stems 1 to 30, integral or completed at 2: its 2-primary part is the one of the
-    file. The values come from the classical stems, from vanishing and from papers, not from this file."""
+    file. The values come from the classical stems, from vanishing and from papers, not from this file; those of `OURS`
+    are not counted."""
     A, cells = real_atlas(), real_table()
     seen, skipped = {}, []
     for aid, key, level in cells:
@@ -202,7 +210,8 @@ def test_e_infinity_gives_the_groups_of_the_atlas() -> None:
             skipped.append((cell, value["plain"]))
             continue
         assert exponents(nf) == given(*cell), (cell, c.origin_id)
-        seen[cell] = nf
+        if c.origin_id not in OURS:
+            seen[cell] = nf
     assert not skipped
     assert {s for s, _ in seen} == set(range(1, C.LAST + 1))
     assert len(seen) >= 350

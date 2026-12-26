@@ -25,6 +25,7 @@ import {
   RANGES,
   rangeText,
 } from "../ext.mjs";
+import { ownValue } from "../grid-data.mjs";
 import { atlasCanon, stemUrl } from "../group-index.mjs";
 import { cellUrl, crumbsNav, itemUrl, shortRef } from "../links.mjs";
 import { pageGraph } from "../jsonld.mjs";
@@ -286,7 +287,7 @@ const shownOverC = new Map(); // the cells with a value, integral or completed a
 for (const pg of GM?.pages || [])
   for (const c of pg.cells) {
     const v = cellValues(c, ["C"]).find((v) => ["Z", "completion:2"].includes(v.key) && v.x.plain.trim() !== "?");
-    if (v) shownOverC.set(`${c.source.s},${c.source.w}`, v.x);
+    if (v) shownOverC.set(`${c.source.s},${c.source.w}`, v);
   }
 /** The cells over ℂ the atlas has no such value for, in the first stems: what the number of classes allows. */
 const GAP_STEMS = 40;
@@ -305,10 +306,10 @@ const spectralSequence = (() => {
   let same = 0;
   for (const [cell, view] of shownOverC) {
     const [s, w] = cell.split(",").map(Number);
-    const theirs = s >= 1 && s <= last ? twoExponents(view.plain) : null;
+    const theirs = s >= 1 && s <= last ? twoExponents(view.x.plain) : null;
     if (!theirs) continue;
     if (theirs.join() !== inCell(s, w).join()) throw new Error(`ext: E∞ over ℂ gives another group than the atlas in stem ${s}, weight ${w}`);
-    same++;
+    if (!ownValue(view.cand)) same++; // what the atlas concludes from this page confirms nothing
   }
   for (const g of gaps) if (g.s <= last) g.group = groupText(inCell(g.s, g.w));
   const LOCATED = ["IsaksenWangXu2023", "Isaksen2019StableStems"];
@@ -352,7 +353,8 @@ const spectralSequence = (() => {
     "The class h₀²g is h₀h₂e₀ in our table, since h₀g = h₂e₀, and h₀h₂²g is h₁³h₄c₀. The class Δh₂² is called r in the older source.</p>" +
     '<h3 id="e-infinity">The last page and the groups</h3><p>Multiplication by h₀ on the last page and the hidden extensions by 2, which are in stem 23 only, give the groups over ℂ, completed at 2. ' +
     "This step is our own, and nobody has refereed it. " +
-    `They agree with the atlas in all ${same} cells of these stems in which it shows a finite group over ℂ; the build checks this. In stem 0 the tower stands for ℤ₂.</p>` +
+    `They agree with the atlas in all ${same} cells of these stems in which it shows a finite group over ℂ that is not its own conclusion; the build checks this. ` +
+    `The orders also fit the exact sequence that ties them to the groups of <a href="${MOD_TAU.path}">the cofibre of τ</a>, which another program computed. In stem 0 the tower stands for ℤ₂.</p>` +
     '<div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">Stem</th><th scope="col">Classes that survive</th><th scope="col">Groups by weight, else 0</th></tr></thead><tbody>' +
     C_ADAMS.rows
       .map(
