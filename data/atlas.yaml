@@ -1168,26 +1168,29 @@ vocabularies:
       description: >-
         The Adams–Novikov type spectral sequence of the 2-local sphere built from connective real K-theory $bo$; it
         determines the $v_1$-periodic part of the 2-primary stable stems.
-      references: [Mahowald1981bo]
+      references: [Mahowald1981bo, Mahowald1984bo]
       summary:
         text: >-
           Mahowald's bo-resolution is an Adams-type spectral sequence built from connective real K-theory $bo$ instead of mod
           2 cohomology; its key input is a splitting of $bo\wedge bo$ into Thom spectra. In filtration 0 its $E_\infty$-term is
           $\mathbb{Z}$ in stem 0 and $\mathbb{Z}/2$ in stems $\equiv1,2\pmod 8$; in filtration 1 it is cyclic of order $2^{\rho(k)}$
           in stem $4k-1$ ($2^{\rho(k)-1}$ the power of 2 in $4k$) and $\mathbb{Z}/2$ in stems $\equiv0,1\pmod 8$. Higher filtrations
-          vanish above a line of slope $1/5$, so these are the only $v_1$-periodic classes.
+          vanish above a line of slope $1/5$, and the only $v_1$-periodic classes are those of filtrations 0 and 1. An addendum of
+          1984 corrects the main theorem in the higher filtrations and completes the proof of the vanishing line.
         citations:
           - {ref: Mahowald1981bo, locator: Theorem 1.1 (pp. 365–366)}
           - {ref: Mahowald1981bo, locator: 'Theorem 2.4 (p. 367): bo ∧ bo splits'}
           - {ref: Mahowald1981bo, locator: 'Theorem 6.3 (p. 382): the only v₁-periodic elements'}
+          - {ref: Mahowald1984bo, locator: '§1 (c′) (p. 118), §2 (Theorem 6.3 again, pp. 118–119) and Theorem 3 (p. 119)'}
         verification:
           level: citation_checked
-          by: claude-opus-5-5
-          date: '2026-12-04'
+          by: claude-opus-5-6
+          date: '2026-12-26'
           note: >-
-            Written by Claude from the cited passages, read 2026-12-04 on the page images of the journal version. The slope
-            $1/5$ rewrites Theorem 1.1(c), $E_\infty^{s,t}=0$ for $6s>t+12$, in the coordinates (stem $t-s$, filtration $s$);
-            that rewriting is the atlas's.
+            Written by Claude from the cited passages of 1981, read 2026-12-04 on the page images of the journal version, and of
+            the addendum, read 2026-12-26. The slope $1/5$ rewrites the corrected bound, $E_\infty^{s,t}=0$ for $6s>t+14$
+            (addendum, Theorem 3; the paper of 1981 has $6s>t+12$), in the coordinates (stem $t-s$, filtration $s$); that
+            rewriting is the atlas's.
       example:
         text: >-
           Read the 2-primary stable stems 7, 8 and 9 off the theorem. Stem 7: $4k=8$, so $\rho=4$ and filtration 1 gives $\mathbb{Z}/16$, all of the 2-part of $\pi_7^s=\mathbb{Z}/240$. Stem 8: filtration 1 gives one $\mathbb{Z}/2$; the group is $(\mathbb{Z}/2)^2$, so one more class lies in higher filtration. Stem 9: filtrations 0 and 1 give a $\mathbb{Z}/2$ each; the group is $(\mathbb{Z}/2)^3$, so again one class is left. These two leftover classes are not $v_1$-periodic.
@@ -4838,6 +4841,18 @@ references:
       All spectra are localized at 2.
     read: >-
       Read in the journal version (PDF from Mathematical Sciences Publishers), pp. 365–367 and §6 (pp. 381–383).
+  - id: Mahowald1984bo
+    type: article
+    authors: [Mark Mahowald]
+    title: 'An addendum to: "bo-resolutions"'
+    year: 1984
+    venue: Pacific Journal of Mathematics
+    volume: '111'
+    pages: 117–123
+    doi: 10.2140/pjm.1984.111.117
+    contains: >-
+      Corrects part (c) of Theorem 1.1 of the paper of 1981: beyond filtration 1 the $E_\infty$-term consists of classes of
+      Adams filtration 0 or 1, and vanishes for $6s>t+14$. Shows that the applications of the paper still follow.
   - id: Mahowald1982
     type: article
     authors: [Mark Mahowald]

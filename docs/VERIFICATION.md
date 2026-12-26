@@ -511,3 +511,9 @@ checked again by a second reader:
 - `davies_2026_corollary_4_4_gap`: now says that Theorem C fails at stem 129, by our own computation; Konrad approved the wording on 2026-12-26. Read: Belmont–Shimomura (2109.01059v2), Table 1 (p. 7) and Lemma 3.4 with
   its proof (p. 8), text layer. **Our own step**, unrefereed: nothing of filtration at least 4 survives in stem 129 at the prime 3 (`research/stems-push.md` §7). Weakest input: $\pi_{96}$ has no 3-primary part (Ravenel,
   Table A3.4), through the proof of Lemma 3.4.
+
+## Log, 2026-12-26 (Claude: the addendum to Mahowald's bo-resolutions)
+
+- Technique `bo_resolution`: its note quoted the bound $6s>t+12$ of Mahowald's Theorem 1.1(c) of 1981. The addendum (Pacific J. Math. 111, 1984, PDF from Mathematical Sciences Publishers; p. 118 on the
+  page image, pp. 117–119 in the text layer) corrects part (c): for $s>1$ classes of Adams filtration 0 or 1, and $E_\infty^{s,t}=0$ for $6s>t+14$ (Theorem 3, p. 119). Theorem 6.3 is proved again there
+  (pp. 118–119). The slope $1/5$ and the statement on $v_1$-periodic classes stay. The proof of the vanishing line (pp. 119–123) was not checked.

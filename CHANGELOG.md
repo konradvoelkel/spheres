@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Correction: the bo-resolution.** The note on the vanishing line quoted a bound of 1981 that Mahowald corrected in an addendum of 1984. The box now cites the addendum; what it says about the stable stems does not change.
 - **The large Ext table goes on to stem + filtration 269** (before: 267): 268,488 classes, complete to stem 178 classically and to stem 134 over $\mathbb{C}$. With it there is a first upper bound for the 2-primary stable stem 177, $2^{59}$, and the bounds of the stems 124, 125, 163 and 164
   are smaller by a factor 2 ([`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/)).
 - **New values for the split groups as motivic spaces, by proofs of our own.** In characteristic $0$, 120 of the 654 open cells of $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$, $\operatorname{Spin}_n$, $G_2$ to $E_8$ and $S^{3,2}$ get a value, and 221 more a value away from some small primes:
