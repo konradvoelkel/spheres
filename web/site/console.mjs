@@ -1,5 +1,5 @@
 // The console: LCARS-inspired button rows above every explorer (Konrad, 2026-12-04).
-import { board, isGroupAtlas, sign } from "../lib/signs.mjs";
+import { board, isGroupAtlas, isSpectra, isSphereAtlas, sign } from "../lib/signs.mjs";
 import { esc } from "../lib/md.mjs";
 import { contradiction, factsOf, fgOfTex, guessOf } from "../lib/guess.mjs";
 import { ATLAS_ORDER, atlases, B, bases, CELL_OF, cellId, V } from "./bundle.mjs";
@@ -27,6 +27,7 @@ export const ATLAS_BUTTON = {
   c2_spin: ["Spin(n)", "C₂"],
   c2_sp: ["Sp(n)", "C₂"],
   c2_exceptional: ["G₂ to E₈", "C₂"],
+  classical_spectra: ["ko, ku, tmf, K(1)", "classical"],
 };
 
 // The groups in three rows, one for each theory: split, with an involution, compact; Spin stands above SO(n). [column, row]; on a
@@ -89,7 +90,7 @@ export function consoleBar(a) {
     );
   };
   const atl = board(
-    ATLAS_ORDER.filter((id) => !isGroupAtlas(id)),
+    ATLAS_ORDER.filter(isSphereAtlas),
     button,
     V.maps.map((m) => ({ from: m.from, to: m.to, label: esc(plainLabel(m.label)) })),
   );
@@ -124,6 +125,11 @@ export function consoleBar(a) {
       .map((id, i) => [id, GROUP_PLACE[id] ?? [i + 1, 4]])
       .sort(([, [c1, r1]], [, [c2, r2]]) => r1 - r2 || c1 - c2)
       .map(([id, [col, row]]) => button(id, `--col:${col};--row:${row}`))
+      .join("")}</div></div>\n` +
+    '<div class="lc-row lc-atlases lc-spectra"><span class="lc-cap">Spectra</span>' +
+    `<div class="lc-pairs" role="group" aria-label="Spectra">` +
+    `${ATLAS_ORDER.filter(isSpectra)
+      .map((id, i) => button(id, `--col:${i + 1};--row:1`))
       .join("")}</div></div>\n` +
     '<div class="lc-row" data-js><span class="lc-cap">Base</span>' +
     `<div class="lc-btns" role="group" aria-label="Base">${bs}</div></div>\n` +

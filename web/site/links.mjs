@@ -1,7 +1,7 @@
 // Addresses of items, cells and pages, and links to them.
 import { leanAnchor } from "../lib/lean.mjs";
 import { esc, inline } from "../lib/md.mjs";
-import { isGroupAtlas, sign } from "../lib/signs.mjs";
+import { isGroupAtlas, isSphereAtlas, sign } from "../lib/signs.mjs";
 import {
   atlases,
   B,
@@ -50,7 +50,7 @@ export const pageWord = (aid) => (isGroupAtlas(aid) ? "group" : "sphere");
 /** "classical stable homotopy groups of spheres"; "homotopy groups of the special unitary groups". */
 export const homotopyGroups = (aid, n = 2) => {
   const groups = `homotopy group${n === 1 ? "" : "s"}`;
-  return isGroupAtlas(aid) ? `${groups} of the ${atlasWords(aid)}` : `${atlasWords(aid)} ${groups} of spheres`;
+  return isSphereAtlas(aid) ? `${atlasWords(aid)} ${groups} of spheres` : `${groups} of the ${atlasWords(aid)}`;
 };
 
 export const titleHtml = (it) => inline(it.title, `title of ${it.id}`);

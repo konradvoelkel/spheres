@@ -1,7 +1,7 @@
 # Ext, spectra and elements: what is decided and what is open
 
-The atlas records groups. Beside them it has three things that explain the groups: tables of **Ext** (the $E_2$ pages), named **elements** with their relations, and, planned, atlases of a few other
-**spectra** ($ko$, $ku$, $tmf$, the $K(1)$-local sphere, $kgl$, $kq$). The rules are in `SPEC.md` §13.38 (the steps of a computation), §13.39 (elements) and §13.40 (spectra). This note keeps the reasons and the open work.
+The atlas records groups. Beside them it has three things that explain the groups: tables of **Ext** (the $E_2$ pages), named **elements** with their relations, and an atlas of a few other
+**spectra** ($ko$, $ku$, $tmf$, the $K(1)$-local sphere; $kgl$ and $kq$ are planned). The rules are in `SPEC.md` §13.38 (the steps of a computation), §13.39 (elements) and §13.40 (spectra). This note keeps the reasons and the open work.
 The numbers W, P, K and D are cited elsewhere. "Read" means read at the locator given; "from memory" has to be looked up before it enters the data; "ours" is an argument without a source.
 
 ## 1. Four layers
@@ -86,12 +86,15 @@ In: the stable stems 0 to 60, and the unstable groups at 2 and at odd primes as 
 
 ## 7. Open: spectra
 
-Nothing is built. What was read, with locators, is in `research/spectra-reading.md`.
+What holds for the atlas that is built, `classical_spectra` with ko, ku, tmf and the $K(1)$-local sphere at 2, 3, 5 and 7, is in `SPEC.md` §13.40. What was read, with locators, is in `research/spectra-reading.md`.
 
-- **W5.** `classical_spectra` with rows $ko$, $ku$, $tmf$, and the unit maps on groups as map rules. The unit map is what makes them useful here: an element of a stem with a non-zero image is not zero. The build may derive such a constraint, never a value.
-- **W6.** The $K(1)$-local sphere, one row per prime, with the map from the sphere; it shows which part of a stem is $v_1$-periodic (the image of $J$ and the μ family). Keep $L_{K(1)}S$ apart from $L_{E(1)}S$: they differ by the completion and in the
-  degrees near $-2$. Undecided: whether the page of a stem names its $v_1$-periodic part.
-- **W7.** `motivic_kgl` and `motivic_kq` over fields. Their values are symbols of the base ($K$-groups, Grothendieck–Witt and Witt groups), concrete over ℂ, ℝ and finite fields.
-- **W8.** The covers. Those of $KGL$ are shifts of $kgl$, so a rule. The very effective covers of $KQ$ come in three kinds up to periodicity, $\tilde f_{n+4}\simeq\Sigma^{8,4}\tilde f_n$ and $\tilde f_3=\tilde f_4$: $kq$,
+- **W6, what is left.** Undecided: whether the page of a stem names its $v_1$-periodic part, the target of the unit map to the $K(1)$-local sphere.
+- **W7.** `motivic_kgl` and `motivic_kq` over fields. Their values are symbols of the base ($K$-groups, Grothendieck–Witt and Witt groups), concrete over ℂ, ℝ and finite fields. What the sources read so far give (`research/spectra-reading.md` §4 and §5):
+  - *kgl, with a source*: $\pi_{s,w}=K_{s-2w}(k)$ for $w\geq0$ and $0$ for $s<w$; over $\mathbb{F}_q$ the groups of Quillen; over ℂ and ℝ only completed or with finite coefficients.
+  - *kgl, missing*: weights $w<0$ with $s\geq w$, that is, half of the grid.
+  - *kq, with a source*: $0$ for $s<w$, the 0-line, the 1-line up to one extension; over ℂ, completed at 2, the whole ring (Belmont–Isaksen–Kong); over $\mathbb{F}_q$ with $q\equiv1\bmod4$ the even weights (Morris).
+  - *kq, missing*: a source for $\pi_{s,w}=GW^{[-w]}_{s-2w}$ in weights $w\geq0$, which would give the symbols; ℝ, where only charts were found; $q\equiv3\bmod4$, where Kylling's computation is about the effective cover and leaves the convergence open.
+  - *To decide*: whether to build with these gaps shown as open cells, and whether ℂ and ℝ show completed groups under the integral symbol of a general field.
+- **W8.** The covers. Those of $KGL$ are shifts of $kgl$, $f_qKGL\simeq\Sigma^{2q,q}kgl$ (from Bachmann, arXiv 1610.01346v3, Lemma 8), so a rule of `motivic_kgl`, and it waits for that atlas. The very effective covers of $KQ$ come in three kinds up to periodicity, $\tilde f_{n+4}\simeq\Sigma^{8,4}\tilde f_n$ and $\tilde f_3=\tilde f_4$: $kq$,
   $\tilde f_1KQ$ and $\Sigma^{4,2}ksp$ (Bachmann, arXiv 1610.01346v3, Thm 16; Morris, arXiv 2506.16672v3, §3.2; both read). Proposal K3: rows for $kq$ and $ksp$, $\tilde f_1KQ$ open with a reason (no computation of it was found), and the rule.
 - **Later:** $kR$, $ko_{C_2}$ and their like beside the $C_2$-equivariant stems.

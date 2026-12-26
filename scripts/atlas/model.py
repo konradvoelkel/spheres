@@ -43,6 +43,7 @@ from .kinds import (
     EXCEPTIONAL,
     INFTY,
     KINDS,
+    SPECTRA,
     WITH_STABLE_ROW,
     Idx,
     cell_key,
@@ -509,6 +510,10 @@ class Atlas:
                 ]
             case "classical_stable":
                 return [({}, {"k": k}) for k in span("k")]
+            case "classical_spectra":
+                return [
+                    ({"e": e}, {"k": k}) for e in SPECTRA for k in span("k")
+                ]
             case "eta_periodic":
                 return [({}, {"m": m}) for m in span("m")]
         return []

@@ -532,7 +532,7 @@ def cell_links(A: Atlas, edges: list[dict[str, Any]], table: Table) -> Links:
                 x["dir"],
                 x["map"],
                 # into a stable group: the smallest size first
-                x["target"]["n"]
+                x["target"].get("n", 0)
                 if x["target"].get("n") != "inf" and x["atlas"] == aid
                 else 0,
                 x["group_tex"],

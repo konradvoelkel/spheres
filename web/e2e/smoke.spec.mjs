@@ -23,10 +23,10 @@ test("home opens on the classical unstable atlas and lists every atlas", async (
   const w = watch(page, baseURL);
   await page.goto("/");
   await expect(page.locator("h1")).toHaveText("Homotopy groups of spheres: tables in 8 atlases");
-  await expect(page.locator("nav.lcars a[data-atlas]")).toHaveCount(20);
+  await expect(page.locator("nav.lcars a[data-atlas]")).toHaveCount(21);
   await expect(page.locator('nav.lcars a[aria-current="page"]')).toHaveAttribute("data-atlas", "classical_unstable");
   await expect(page.locator("#grid button.cell").first()).toBeVisible();
-  await expect(page.locator(".cards.atlases .card")).toHaveCount(20);
+  await expect(page.locator(".cards.atlases .card")).toHaveCount(21);
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
 });
@@ -572,7 +572,7 @@ test("schema.org: the dataset with its parts and publisher, the author's ORCID, 
   expect(ds.datePublished).toBe("2026-12-06");
   expect(ds.publisher["@id"]).toMatch(/#author$/);
   expect(ds.measurementTechnique.join(" ")).toMatch(/literature.*cited statement.*Lean/s);
-  expect(ds.hasPart.length).toBe(20);
+  expect(ds.hasPart.length).toBe(21);
   for (const part of ds.hasPart) {
     expect(part["@type"]).toBe("Dataset");
     const file = await request.get(new URL(part.distribution[0].contentUrl).pathname);
@@ -846,6 +846,7 @@ test("drawer: value and source, then the other atlases grouped by atlas, then st
     "C₂-equivariant, stable",
     "Rotation groups",
     "Classical, unstable",
+    "Classical spectra",
   ]);
   const more = d.locator("section.links > details.more").first();
   await expect(more.locator("> summary")).toContainText(/^\+\d+ more \((\d+ with )?nothing recorded about the map\)$/); // counts grow with the data; some links may have a recorded map
@@ -1933,7 +1934,7 @@ test("phones, the concept map, open problems first, the start cell, new notes, a
   expect(await svg.text()).toContain('<svg xmlns="http://www.w3.org/2000/svg"');
   // every atlas has a box on both pictures; the floors stand on /maps/ only, and as a file (SPEC §13.55)
   for (const picture of ["figure.concept-map", "figure.floor-map"])
-    await expect(page.locator(`${picture} svg a.cm-node`)).toHaveCount(20);
+    await expect(page.locator(`${picture} svg a.cm-node`)).toHaveCount(21);
   await expect(page.locator("figure.floor-map svg")).toContainText("with involution");
   for (const href of await page.locator("figure.concept-map a.cm-lab").evaluateAll((as) => as.map((a) => a.getAttribute("href"))))
     if (href.startsWith("/maps/#")) await expect(page.locator(href.slice("/maps/".length))).toHaveCount(1);
@@ -2285,7 +2286,7 @@ test("item page: the other atlases in a few lines, about a quarter of the page's
   const html = await (await request.get("/classical-stable/e/classical_stable_pi_61/")).text();
   const body = html.slice(html.indexOf("<body"));
   const sec = html.slice(html.indexOf("<h2>In the other atlases</h2>"), html.indexOf('<h2 id="lean">'));
-  expect(extractedWords(sec) / extractedWords(body)).toBeLessThan(0.31); // 0.25 until the window of the stable atlas grew to 67, 0.27 until that of the unstable one grew to S^90
+  expect(extractedWords(sec) / extractedWords(body)).toBeLessThan(0.36); // 0.25 until the window of the stable atlas grew to 67, 0.27 until that of the unstable one grew to S^90, 0.31 until the seven unit maps to other spectra, folded away where nothing is recorded
   expect(sec.match(/for p = /g)?.length).toBe(3); // three lines name the primes, once each
   expect(sec).toContain(">2</a>, <a ");
   expect(sec).toMatch(/<details class="more"><summary>And \d+ links about whose map nothing is recorded<\/summary>/);
@@ -2788,7 +2789,7 @@ test("notes and maps: a page each, linked from a line; old addresses arrive", as
   await page.setViewportSize({ width: 1280, height: 800 });
   for (const [path, line, most] of [
     ["/notes/", (id) => id, 10],
-    ["/maps/", (id) => `map-${id}`, 10],
+    ["/maps/", (id) => `map-${id}`, 11],
   ]) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollHeight / innerHeight), path).toBeLessThan(most);
@@ -3098,6 +3099,31 @@ test("a recent preprint whose proofs were not checked is named under the answer 
   expect(await html("/exceptional/t/g2_degree_25/")).not.toContain(line);
   expect(await html("/refs/")).toContain("recent preprint, proofs not checked here");
   expect(await html("/maps/complex_unstable/")).toContain(line);
+});
+
+test("the spectra: a row for each under a heading of their own, the unit map in the drawer, not counted with the spheres", async ({
+  page,
+  baseURL,
+}) => {
+  const w = watch(page, baseURL);
+  await page.goto("/classical-spectra/#cell=3_20");
+  await expect(page.locator("h1")).toHaveText("Table of homotopy groups of the classical spectra");
+  const row = page.locator(".lc-row", { hasText: "Spectra" });
+  await expect(row.locator('a[data-atlas="classical_spectra"]')).toHaveAttribute("aria-current", "page");
+  await expect(page.locator("#grid th[scope=row]").filter({ hasText: /^(ko|ku|tmf)$/ })).toHaveCount(3);
+  await expect(page.locator("#drawer")).toContainText("Unit map to tmf");
+  await expect(page.locator("#drawer")).toContainText("From tmf to ko");
+  // the K(1)-local sphere: a row per prime, and a complete group without the mark of a completion
+  await expect(page.locator("#grid th[scope=row]").filter({ hasText: /^K\(1\), p=[2357]$/ })).toHaveCount(4);
+  await page.goto("/classical-spectra/#cell=102_-1");
+  await expect(page.locator("#drawer")).toContainText("spaces (integral)");
+  // the table of the 2-completed groups: one row, the spectrum
+  await page.goto("/classical-spectra/t/tmf_two_primary/");
+  await expect(page.locator("table.values-matrix tbody th")).toHaveText("tmf");
+  await page.goto("/maps/unit_tmf/");
+  await expect(page.locator("main")).toContainText("Classical spectra");
+  expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
 });
 
 test("the exceptional groups: rows headed by the groups' names, tables laid out by group and degree", async ({
