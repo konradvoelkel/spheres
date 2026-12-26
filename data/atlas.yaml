@@ -5468,10 +5468,42 @@ references:
     title: Differentials of arbitrary length in the $C_2$-equivariant and $\mathbb{R}$-motivic Adams spectral sequences
     year: 2026
     arxiv: '2612.32689'
+    contains: >-
+      The image of the $C_2$-equivariant stems in the homotopy of $ko_{C_2}$ in every degree (Theorem 1.1), elements of arbitrarily large finite order, and differentials of every length in the $C_2$-equivariant and $\mathbb{R}$-motivic Adams spectral sequences.
     notation: >-
       Everything is 2-complete. $\pi^{C_2}_{s,w}$ is graded by stem $s$ and weight $w$, that is $(s-w)+w\sigma$, as in the atlas.
     read: >-
-      Read as arXiv v1 (20 Dec 2026), the statements in §1 (pp. 1–4 and 7), pp. 4 and 7 as rendered; the proofs were not checked.
+      Read as arXiv v1 (20 Dec 2026), pp. 1–9 and 11–22, pp. 3, 4, 7 and 11–22 as rendered: Theorem 1.1 with its proof in §§3–4. The proof takes families of elements from another preprint of 2026 (arXiv 2610.19606) as given.
+    proofs_unchecked: true
+  - id: Quigley2021RealMahowald
+    type: article
+    authors: [J. D. Quigley]
+    title: Real motivic and $C_2$-equivariant Mahowald invariants
+    year: 2021
+    venue: Journal of Topology
+    volume: '14'
+    pages: '369–418'
+    arxiv: '1904.12996'
+    doi: '10.1112/topo.12185'
+    contains: >-
+      Two $v_1$-periodic families of nonzero classes in the $\mathbb{R}$-motivic and $C_2$-equivariant stems, and the Mahowald invariants of the powers of $2+\rho\eta$.
+    notation: >-
+      Its $\pi^{\mathbb{R}}_{s,w}(S^{0,0})$ and $\pi^{C_2}_{s,w}(S^{0,0})$ are graded by stem and weight, as in the atlas.
+    read: >-
+      Read as arXiv v2, pp. 22–36. The published version was not compared.
+  - id: GalazGarcia2026Exotic
+    type: preprint
+    authors: [Fernando Galaz-García]
+    title: Exotic spheres with positive sectional curvature
+    year: 2026
+    arxiv: '2612.23477'
+    contains: >-
+      Elements of $\pi_{33+144t}(S^{23})$ of 3-power order whose stable classes are detected by $\beta_{9t+1}$ (Theorem 4.3 and the proof of Theorem A), and that the product of the stable class with $\beta_1^3$ is not zero (Lemma 8.2). The proof of Theorem 4.3 uses computer calculations.
+    notation: >-
+      $\widetilde\beta_{9t+1}\in\pi^s_{144t+10}$ is an element detected by $\beta_{9t+1}$ in the Adams–Novikov spectral sequence; for $t=0$ it is $\beta_1$.
+    read: >-
+      Read as arXiv v1 (15 Dec 2026, the only version): pp. 1–6, 22–24, 29–31, 44–45, 50–55, 67–69 and 72. The programs were not run.
+    proofs_unchecked: true
   - id: CarrickDavies2026Nonvanishing
     type: article
     authors: [Christian Carrick, Jack Morgan Davies]
@@ -18531,6 +18563,43 @@ families:
         (not read). The agreement with the atlas's cells (all nonzero for $S^2$ and $S^3$ wherever a group or a primary
         part is recorded, up to $\pi_{45}(S^3)$) is the atlas's check; the open status of the groups is the atlas's.
     added: '2026-12-05'
+  - id: galaz_garcia_144_periodic_z3_s23
+    atlas: classical_unstable
+    title: '144-periodic elements of order 3 on $S^n$, $n\geq23$'
+    params: [n, m, j]
+    where: >-
+      n >= 23 and j >= 0 and (m == 10 or m == 20 or m == 30 or m == 40)
+    target: {n: n}
+    source: {i: n + m + 144*j}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/3']
+        note: 'from an element whose stable class is $\beta_1^k\widetilde\beta_{9j+1}$ (Galaz-García; computer-aided, unrefereed preprint)'
+    statement: >-
+      For $n\geq23$, $j\geq0$ and $m\in\{10,20,30,40\}$, $\pi_{n+m+144j}(S^n)$ contains an element of order $3$. For $m=10$, $n=23$ there is an element $x_j\in\pi_{33+144j}(S^{23})$ of 3-power order whose stable class $\widetilde\beta_{9j+1}$ is detected by $\beta_{9j+1}$; for the other groups we take its suspensions and its products with $\beta_1$, $\beta_1^2$, $\beta_1^3$. The stable products are known in more stems (`davies_144_periodic_3_primary`); new is that for $j\geq1$ they come from a sphere of fixed dimension. That proof uses computer calculations and is not refereed. For $j=0$ these are $\beta_1$, …, $\beta_1^4$, and nothing from the paper is needed.
+    sketch: >-
+      1. (Galaz-García, Theorem 4.3) A stable map $\Sigma^{161}V(1)\to S^{23}$ comes, localized at 3, from a map of spaces. The obstruction lies in $\pi_{144}$ of a spectrum and has Adams filtration at least 9; no class of filtration at least 9 survives. 2. (Corollary 8.1, proof of Theorem A) Composing with a $v_2^9$-self-map and with $v_2\in\pi_{16}V(1)$ gives $x_j$ for $j\geq1$; for $j=0$ the class is $\beta_1$. 3. (Lemma 8.2) $\beta_1^3\widetilde\beta_{9j+1}\neq0$, seen in $\mathrm{tmf}$ at 3. 4. (Ours) So $\beta_1^k\widetilde\beta_{9j+1}\neq0$ for $k\leq3$. The class $\beta_1$ exists on every sphere of dimension at least 5, so the products and the suspensions of $x_j$ exist on $S^n$, $n\geq23$. All of them have a nonzero stable class and 3-power order, so a multiple of each has order 3.
+    techniques:
+      - {id: goodwillie_tower, role: primary}
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: GalazGarcia2026Exotic, locator: 'Theorem 4.3 (v1, p. 30), proof in §7 (pp. 51–53)', note: 'the stable map f: Σ^{161}V(1) → S^{23} comes, at 3, from a map of spaces'}
+      - {ref: GalazGarcia2026Exotic, locator: 'Corollary 8.1 (v1, p. 53), Lemma 8.2 (pp. 53–54), proof of Theorem A (p. 54)', note: 'the elements x_t of π_{33+144t}(S^{23}) and the nonzero products'}
+      - {ref: GalazGarcia2026Exotic, locator: 'Appendix B (v1, pp. 67–69)', note: 'the computer calculations'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read as rendered: Theorem 4.3 and its proof in §7, the end of the proof that the obstruction has filtration at least 9 (pp. 50–51), Corollary 8.1, Lemma 8.2, the proof of Theorem A and Appendix B. Not read: §§5–6 in full and Appendices A, C and D, on which the proof rests; Lemma 8.2 rests on Appendix D. We did not run the programs. The computer step: the Adams $E_2$-terms of $V(1)$ and of $V(1)\wedge L(1)_{23}$ with some products, and one unstable calculation, called (D): for $n=161$, $s=9$ the unstable and the stable $E_2$-term for maps into $S^{23}$ are two-dimensional and the suspension map has rank 2. Two programs without common code (one in Rust, one in SageMath) agree; a separate checker certifies the stable calculations, each in a declared range ($t\leq168$, $s\leq22$ for $V(1)\wedge L(1)_{23}$), but not (D). The paper is not refereed and says that AI tools were used. The counting of differentials in §7.3 was followed. For $j=0$ the groups known in the atlas, all $n$ for $m\leq30$ and $n\geq41$ for $m=40$, contain $\mathbb{Z}/3$.
+    added: '2026-12-26'
   - id: imw_s2_s3_contains_z3
     atlas: classical_unstable
     title: '$\mathbb{Z}/3$ in $\pi_i(S^2)$ and $\pi_i(S^3)$ for $i\equiv1\bmod 4$, $i\geq9$ (Ivanov–Mikhailov–Wu)'
@@ -18795,6 +18864,250 @@ families:
         τ = (0, −1), h₀ = (0, 0), h₃ = (7, 4), anchored by v₁⁴η ∈ π_{9,5} on p. 3. Reading (2, η)-completion as
         2-completion on this base is the atlas's (Hu–Kriz–Ormsby).
     added: '2026-12-05'
+    localization: {kind: completion, at: 2}
+  - id: kmxz_ko_image_z2_c2
+    atlas: c2_stable
+    title: '$\mathbb{Z}/2$ in the image of the $C_2$-equivariant stems in $ko_{C_2}$'
+    params: [s, w]
+    where: >-
+      s >= 1 and (((s - w) % 4 == 1 and (s % 8 == 0 or s % 8 == 2)) or ((s - w) % 4 == 2 and (s % 8 == 1 or s % 8 == 3)))
+    source: {s: s, w: w}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        surjects_onto: ['\mathbb{Z}/2']
+        note: 'the image in the homotopy of $ko_{C_2}$ (Kong–Ma–Xu–Zhang)'
+    statement: >-
+      **2-completed.** If the coweight $s-w$ is $\equiv1$ mod $4$ and $s\equiv0,2$ mod $8$, or $s-w\equiv2$ mod $4$ and $s\equiv1,3$ mod $8$, and $s\geq1$, the image of $\pi^{C_2}_{s,w}$ in $\pi_{s,w}ko_{C_2}$ is $\mathbb{Z}/2$. The groups themselves are not determined. For the coweights $s-w\equiv3$ mod $4$ see the note `c2_stems_elements_of_large_order`.
+    sketch: >-
+      Here $s\neq0$ and $s\neq w$, so the integral group $\pi^{C_2}_{s,w}$ is finite. It maps onto its 2-completion, and so onto the image too.
+    techniques:
+      - {id: adams_spectral_sequence, role: contributory}
+    citations:
+      - {ref: KongMaXuZhang2026, locator: 'Theorem 1.1 (v1, p. 4)', note: 'the image of the C₂-equivariant stems in the homotopy of ko_{C₂}'}
+      - {ref: KongMaXuZhang2026, locator: 'Proposition 3.3 with Table 4 (v1, pp. 14–15); Proposition 3.4 with Table 5 (pp. 16–17)', note: 'the coweights ≡ 1 and ≡ 2 mod 4'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Theorem 1.1, both propositions and both tables read as rendered. The lower bound shown here does not depend on this preprint or on the one it builds on: `research/c2-lower-bounds-ko.md` has a proof of our own, unrefereed, read by two Claude readers. That the image is not larger rests on the preprint, which is not refereed and takes families of elements from a second one that we did not check. Compared with every cell of the atlas in which the image is not zero and the group is known, over $C_2$ and, through realization, over $\mathbb{R}$: no group is too small. That the integral group maps onto the image is our step.
+    added: '2026-12-26'
+    localization: {kind: completion, at: 2}
+  - id: kmxz_ko_image_z2_r
+    atlas: motivic_stable
+    title: '$\mathbb{Z}/2$ as a quotient of stems over $\mathbb{R}$, from $ko_{C_2}$'
+    params: [s, w]
+    where: >-
+      2*w - s < 5 and s >= 1 and (((s - w) % 4 == 1 and (s % 8 == 0 or s % 8 == 2)) or ((s - w) % 4 == 2 and (s % 8 == 1 or s % 8 == 3)))
+    source: {s: s, w: w}
+    base: {id: R}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    conclusion: atlas
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        surjects_onto: ['\mathbb{Z}/2']
+        note: 'the image in the homotopy of $ko_{C_2}$, by $C_2$-realization; 2-completed'
+    statement: >-
+      **2-completed.** If the coweight $s-w$ is $\equiv1$ mod $4$ and $s\equiv0,2$ mod $8$, or $s-w\equiv2$ mod $4$ and $s\equiv1,3$ mod $8$, and $s\geq1$, $2w-s<5$, then $\hat\pi_{s,w}$ over $\mathbb{R}$ maps onto $\mathbb{Z}/2$. This group is the image of the $C_2$-equivariant stem in $\pi_{s,w}ko_{C_2}$ (Kong, Ma, Xu and Zhang), and in this range realization is an isomorphism from the stem over $\mathbb{R}$ to the $C_2$-equivariant one. The groups themselves are not determined.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: contributory}
+    citations:
+      - {ref: KongMaXuZhang2026, locator: 'Theorem 1.1 (v1, p. 4)', note: 'the image of the C₂-equivariant stems in the homotopy of ko_{C₂}'}
+      - {ref: KongMaXuZhang2026, locator: 'Proposition 3.3 with Table 4 (v1, pp. 14–15); Proposition 3.4 with Table 5 (pp. 16–17)', note: 'the coweights ≡ 1 and ≡ 2 mod 4'}
+      - {ref: BelmontGuillouIsaksen2020, locator: 'Theorem 1.1(1) (v1, p. 2)', note: 'realization is an isomorphism for 2w − s < 5, (s,w) ≠ (0,2)'}
+      - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574)', note: 'over R the completion at 2 and η of the sphere is its 2-completion'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Theorem 1.1, both propositions and both tables read as rendered. The lower bound shown here does not depend on this preprint or on the one it builds on: `research/c2-lower-bounds-ko.md` has a proof of our own, unrefereed, read by two Claude readers. That the image is not larger rests on the preprint, which is not refereed and takes families of elements from a second one that we did not check. Compared with every cell of the atlas in which the image is not zero and the group is known, over $C_2$ and, through realization, over $\mathbb{R}$: no group is too small. The step from $C_2$ to $\mathbb{R}$ is ours.
+    added: '2026-12-26'
+    localization: {kind: completion, at: 2}
+  - id: kmxz_ko_image_z2_squared_c2
+    atlas: c2_stable
+    title: '$(\mathbb{Z}/2)^2$ in the image of the $C_2$-equivariant stems in $ko_{C_2}$'
+    params: [s, w]
+    where: >-
+      s >= 1 and (((s - w) % 4 == 1 and s % 8 == 1) or ((s - w) % 4 == 2 and s % 8 == 2))
+    source: {s: s, w: w}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        surjects_onto: ['(\mathbb{Z}/2)^{2}']
+        note: 'the image in the homotopy of $ko_{C_2}$ (Kong–Ma–Xu–Zhang)'
+    statement: >-
+      **2-completed.** If $s-w\equiv1$ mod $4$ and $s\equiv1$ mod $8$, or $s-w\equiv2$ mod $4$ and $s\equiv2$ mod $8$, and $s\geq1$, the image of $\pi^{C_2}_{s,w}$ in $\pi_{s,w}ko_{C_2}$ is $(\mathbb{Z}/2)^2$. The groups themselves are not determined. For the coweights $s-w\equiv3$ mod $4$ see the note `c2_stems_elements_of_large_order`.
+    sketch: >-
+      Here $s\neq0$ and $s\neq w$, so the integral group $\pi^{C_2}_{s,w}$ is finite. It maps onto its 2-completion, and so onto the image too.
+    techniques:
+      - {id: adams_spectral_sequence, role: contributory}
+    citations:
+      - {ref: KongMaXuZhang2026, locator: 'Theorem 1.1 (v1, p. 4)', note: 'the image of the C₂-equivariant stems in the homotopy of ko_{C₂}'}
+      - {ref: KongMaXuZhang2026, locator: 'Proposition 3.3 with Table 4 (v1, pp. 14–15); Proposition 3.4 with Table 5 (pp. 16–17)', note: 'the coweights ≡ 1 and ≡ 2 mod 4'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Theorem 1.1, both propositions and both tables read as rendered. The lower bound shown here does not depend on this preprint or on the one it builds on: `research/c2-lower-bounds-ko.md` has a proof of our own, unrefereed, read by two Claude readers. That the image is not larger rests on the preprint, which is not refereed and takes families of elements from a second one that we did not check. Compared with every cell of the atlas in which the image is not zero and the group is known, over $C_2$ and, through realization, over $\mathbb{R}$: no group is too small. That the integral group maps onto the image is our step.
+    added: '2026-12-26'
+    localization: {kind: completion, at: 2}
+  - id: kmxz_ko_image_z2_squared_r
+    atlas: motivic_stable
+    title: '$(\mathbb{Z}/2)^2$ as a quotient of stems over $\mathbb{R}$, from $ko_{C_2}$'
+    params: [s, w]
+    where: >-
+      2*w - s < 5 and s >= 1 and (((s - w) % 4 == 1 and s % 8 == 1) or ((s - w) % 4 == 2 and s % 8 == 2))
+    source: {s: s, w: w}
+    base: {id: R}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    conclusion: atlas
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        surjects_onto: ['(\mathbb{Z}/2)^{2}']
+        note: 'the image in the homotopy of $ko_{C_2}$, by $C_2$-realization; 2-completed'
+    statement: >-
+      **2-completed.** If $s-w\equiv1$ mod $4$ and $s\equiv1$ mod $8$, or $s-w\equiv2$ mod $4$ and $s\equiv2$ mod $8$, and $s\geq1$, $2w-s<5$, then $\hat\pi_{s,w}$ over $\mathbb{R}$ maps onto $(\mathbb{Z}/2)^2$. This group is the image of the $C_2$-equivariant stem in $\pi_{s,w}ko_{C_2}$ (Kong, Ma, Xu and Zhang), and in this range realization is an isomorphism from the stem over $\mathbb{R}$ to the $C_2$-equivariant one. The groups themselves are not determined.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: contributory}
+    citations:
+      - {ref: KongMaXuZhang2026, locator: 'Theorem 1.1 (v1, p. 4)', note: 'the image of the C₂-equivariant stems in the homotopy of ko_{C₂}'}
+      - {ref: KongMaXuZhang2026, locator: 'Proposition 3.3 with Table 4 (v1, pp. 14–15); Proposition 3.4 with Table 5 (pp. 16–17)', note: 'the coweights ≡ 1 and ≡ 2 mod 4'}
+      - {ref: BelmontGuillouIsaksen2020, locator: 'Theorem 1.1(1) (v1, p. 2)', note: 'realization is an isomorphism for 2w − s < 5, (s,w) ≠ (0,2)'}
+      - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574)', note: 'over R the completion at 2 and η of the sphere is its 2-completion'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Theorem 1.1, both propositions and both tables read as rendered. The lower bound shown here does not depend on this preprint or on the one it builds on: `research/c2-lower-bounds-ko.md` has a proof of our own, unrefereed, read by two Claude readers. That the image is not larger rests on the preprint, which is not refereed and takes families of elements from a second one that we did not check. Compared with every cell of the atlas in which the image is not zero and the group is known, over $C_2$ and, through realization, over $\mathbb{R}$: no group is too small. The step from $C_2$ to $\mathbb{R}$ is ours.
+    added: '2026-12-26'
+    localization: {kind: completion, at: 2}
+  - id: quigley_v1_periodic_tau_eta2_r
+    atlas: motivic_stable
+    title: '$v_1^{4i}\tau\eta^2$ is nonzero over $\mathbb{R}$'
+    params: [i]
+    where: >-
+      i >= 1
+    source: {s: 8*i + 2, w: 4*i + 1}
+    base: {id: R}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        nonzero: true
+        note: 'nonzero: contains the class $v_1^{4i}\tau\eta^2$ (Quigley); 2-completed'
+    statement: >-
+      **2-completed.** For every $i\geq0$ the class $v_1^{4i}\tau\eta^2\in\hat\pi_{8i+2,4i+1}$ over $\mathbb{R}$, detected by $P^i\tau h_1^2$, is nonzero: over $\mathbb{C}$ it becomes the class of the same name. The groups themselves are not determined. The family starts at $i=1$; for $i=0$ the group is known.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+      - {id: rho_bockstein_spectral_sequence, role: contributory}
+    citations:
+      - {ref: Quigley2021RealMahowald, locator: 'Proposition 5.5 and its proof (v2, pp. 23–24); Definition 5.6 (p. 24)', note: 'P^i τh₁^j, j = 2, 3, survives in the Adams spectral sequence over R'}
+      - {ref: Quigley2019Mahowald, locator: 'Theorem 4.5 (2) (v2, p. 13)', note: 'the same over every field of characteristic 0; by the same author, so not an independent source'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        The statements and the proof read as rendered, pp. 23–24. The bidegree is ours, from $P=(8,4)$, $h_1=(1,1)$, $\tau=(0,-1)$ in (stem, weight); it agrees with the tridegree $(8i+j,4i+j,4i+j-1)$ in the proof of Proposition 5.5. Independently: `research/c2-lower-bounds-ko.md`, §3 (ours, unrefereed), constructs an element of this group over $C_2$, and by realization over $\mathbb{R}$, whose underlying class is $\eta\mu_{8i+1}\neq0$; that it is the class named here is not shown. For $i=1$ the known 2-completed group over $\mathbb{R}$ is not zero.
+    added: '2026-12-26'
+    localization: {kind: completion, at: 2}
+  - id: quigley_v1_periodic_tau_eta3_r
+    atlas: motivic_stable
+    title: '$v_1^{4i}\tau\eta^3$ is nonzero over $\mathbb{R}$'
+    params: [i]
+    where: >-
+      i >= 1
+    source: {s: 8*i + 3, w: 4*i + 2}
+    base: {id: R}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        nonzero: true
+        note: 'nonzero: contains the class $v_1^{4i}\tau\eta^3$ (Quigley); 2-completed'
+    statement: >-
+      **2-completed.** For every $i\geq0$ the class $v_1^{4i}\tau\eta^3\in\hat\pi_{8i+3,4i+2}$ over $\mathbb{R}$, detected by $P^i\tau h_1^3$, is nonzero: over $\mathbb{C}$ it becomes the class of the same name. The groups themselves are not determined. The family starts at $i=1$; for $i=0$ the group is known.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+      - {id: rho_bockstein_spectral_sequence, role: contributory}
+    citations:
+      - {ref: Quigley2021RealMahowald, locator: 'Proposition 5.5 and its proof (v2, pp. 23–24); Definition 5.6 (p. 24)', note: 'P^i τh₁^j, j = 2, 3, survives in the Adams spectral sequence over R'}
+      - {ref: Quigley2019Mahowald, locator: 'Theorem 4.5 (2) (v2, p. 13)', note: 'the same over every field of characteristic 0; by the same author, so not an independent source'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        The statements and the proof read as rendered, pp. 23–24. The bidegree is ours, from $P=(8,4)$, $h_1=(1,1)$, $\tau=(0,-1)$ in (stem, weight); it agrees with the tridegree $(8i+j,4i+j,4i+j-1)$ in the proof of Proposition 5.5. Independently: `research/c2-lower-bounds-ko.md`, §3 (ours, unrefereed), constructs an element of this group over $C_2$, and by realization over $\mathbb{R}$, whose underlying class is $\eta^2\mu_{8i+1}\neq0$; that it is the class named here is not shown. For $i=1$ the known 2-completed group over $\mathbb{R}$ is not zero.
+    added: '2026-12-26'
+    localization: {kind: completion, at: 2}
+  - id: quigley_v1_periodic_tau_eta3_c2
+    atlas: c2_stable
+    title: '$v_1^{4i}\tau\eta^3$ is nonzero over $C_2$'
+    params: [i]
+    where: >-
+      i >= 1
+    source: {s: 8*i + 3, w: 4*i + 2}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        nonzero: true
+        note: 'nonzero: contains the class $v_1^{4i}\tau\eta^3$ (Quigley)'
+    statement: >-
+      **2-completed.** For every $i\geq0$ there is a nonzero class $v_1^{4i}\tau\eta^3\in\pi^{C_2}_{8i+3,4i+2}$, the realization of the class of the same name over $\mathbb{R}$. Its underlying map is the classical nonzero class $v_1^{4i}\eta^3\in\pi^s_{8i+3}$, which is in the image of $J$. The groups themselves are not determined. The family starts at $i=1$; for $i=0$ the group is known.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+      - {id: rho_bockstein_spectral_sequence, role: contributory}
+    citations:
+      - {ref: Quigley2021RealMahowald, locator: 'Proposition 5.5 and its proof (v2, pp. 23–24); Definition 5.6 (p. 24)', note: 'P^i τh₁^j, j = 2, 3, survives in the Adams spectral sequence over R'}
+      - {ref: Quigley2021RealMahowald, locator: 'Definition 5.7 and Corollary 5.8 (v2, p. 24)', note: 'the classes over C₂ and why they are nonzero'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        The statements and the proof read as rendered, pp. 23–24. The bidegree is ours, from $P=(8,4)$, $h_1=(1,1)$, $\tau=(0,-1)$ in (stem, weight); it agrees with the tridegree $(8i+j,4i+j,4i+j-1)$ in the proof of Proposition 5.5. Independently: `research/c2-lower-bounds-ko.md`, §3 (ours, unrefereed), constructs an element of this group over $C_2$, whose underlying class is $\eta^2\mu_{8i+1}\neq0$; that it is the class named here is not shown. For $i=1$ the known 2-completed group over $\mathbb{R}$ is not zero. The group is finite, since $s\neq0$ and $s\neq w$, so the integral group is not zero either (our step).
+    added: '2026-12-26'
     localization: {kind: completion, at: 2}
   - id: davies_144_periodic_3_primary
     atlas: classical_stable
