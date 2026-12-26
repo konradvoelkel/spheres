@@ -76,6 +76,10 @@ also uses the rows for elements killed by 2 and says "one of these two groups".
 - **With C** the step is a theorem from three rows and two maps; **without C** it is one hypothesis "$d_5(D_{11})\ne0$", and the theorem says little. One target in $S/2$ is also open there (marked C in §2) and needs an argument.
 - **Size.** After C small. **What it gives.** A first conditional theorem with two spectral sequences, and a stem that is in the atlas.
 
+### D′. 108 at 2 and at 3, and with it the whole stem 108 (built 2026-12-26)
+
+*Result:* `conditional-stems.md` §16. Not planned here before; it uses the table and the $d_5$ of D, and a lemma on classes $h_0a$ that is now a theorem from steps of the Adams tower.
+
 ### E. The 3-primary stems 111 to 158 (built 2026-12-26, without step 2)
 
 **Built** (`conditional-stems.md` §15): one theorem and one table for the stems 109 to 158, instead of one theorem for each. Steps 1 and 3 are done. Step 2 is not: the differentials that follow from others are inputs with a reason, not theorems.
@@ -132,12 +136,13 @@ As proposed in `conditional-stems.md` §6: one line below the argument, a link t
 |---|---|---|
 | C naturality (built) | – | everything |
 | D 109 at 2 (built) | C | E |
+| D′ 108, whole (built) | D | F |
 | E 3-primary (built, without the products) | – | D |
 | F 94, 93 | a second reader for 94 | everything |
 | G boundary theorem | C, the lists of E | F |
 | H, checker for LWX | C, G; the count of rows first | – |
 
-D is done, and here is a natural end: two whole stems, all complete stems, a review of the inputs, and reading rules that are theorems. What comes next has to be decided again.
+D is done, and here is a natural end: three whole stems, all complete stems, a review of the inputs, and reading rules that are theorems. What comes next has to be decided again.
 
 ## 5. Rules for all packages
 

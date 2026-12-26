@@ -261,11 +261,13 @@ end Stem108Two
 
 /-! ## The prime 3 -/
 
-/-- *The stem $`108` at $`3` on all late pages*: $`3` in filtration $`4`. The hypothesis `h9` is
-new: the class $`\beta_2\beta_{6/3}` in filtration $`4` is a permanent cycle, so its $`d_9` is
-zero. -/
+/-- (P3) *Print.* The class $`\beta_2\beta_{6/3}` in filtration $`4` is a product of permanent cycles,
+so its $`d_9` is zero. The table alone would allow a $`d_9` onto $`(107, 13)`. -/
+def D9Zero (E : StemSpectralSequence) : Prop := E.diff 9 (108, 4) (107, 13) = 0
+
+/-- *The stem $`108` at $`3` on all late pages*: $`3` in filtration $`4`. -/
 theorem PageInputs.card_page_108 {E : StemSpectralSequence} (h : PageInputs E)
-    (h9 : E.diff 9 (108, 4) (107, 13) = 0) {r s : ℤ} (hr : 2 ≤ r) (h6 : 6 ≤ r) :
+    (h9 : D9Zero E) {r s : ℤ} (hr : 2 ≤ r) (h6 : 6 ≤ r) :
     Nat.card (E.group r (108, s)) = if s = 4 then 3 else 1 := by
   have hz : ∀ {n s : ℤ}, 107 ≤ n → n ≤ 111 → orderE2 (n, s) = 1 →
       Nat.card (E.group 2 (n, s)) = 1 := fun h1 h2 h3 ↦ (h.order_E2 _ _ h1 h2).trans h3
@@ -305,7 +307,7 @@ theorem PageInputs.card_page_108 {E : StemSpectralSequence} (h : PageInputs E)
 
 /-- *The 3-primary part*, for any group to which $`E` converges: $`\mathbb{Z}/3`. -/
 theorem nonempty_addEquiv_108 {E : StemSpectralSequence} {G : Type*} [AddCommGroup G]
-    (h : PageInputs E) (h9 : E.diff 9 (108, 4) (107, 13) = 0) (C : ConvergesTo E 108 G) :
+    (h : PageInputs E) (h9 : D9Zero E) (C : ConvergesTo E 108 G) :
     Nonempty (G ≃+ ZMod 3) := by
   have hg : ∀ s, Nat.card (C.Gr s) = if s = 4 then 3 else 1 := fun s ↦
     C.card_gr (r₁ := 6) fun r hr h6 ↦ h.card_page_108 h9 hr h6
@@ -328,7 +330,7 @@ theorem twoPrimary_stableStem_108 (H : Stem108Two (TwoPrimaryStem 108)) :
 /-- *Conditional: the 3-primary part of $`\pi^s_{108}` is $`\mathbb{Z}/3`*, if a spectral sequence
 with the properties `PageInputs` and one more converges to it. -/
 theorem threePrimary_stableStem_108 {E : StemSpectralSequence} (h : PageInputs E)
-    (h9 : E.diff 9 (108, 4) (107, 13) = 0) (C : ConvergesTo E 108 (ThreePrimaryStem 108)) :
+    (h9 : D9Zero E) (C : ConvergesTo E 108 (ThreePrimaryStem 108)) :
     Nonempty (ThreePrimaryStem 108 ≃+ ZMod 3) := nonempty_addEquiv_108 h h9 C
 
 /-- *Conditional: the stem $`108` is $`(\mathbb{Z}/2)^3 \oplus \mathbb{Z}/3`*, the statement of the
@@ -336,7 +338,7 @@ atlas, if the hypotheses at $`2` and at $`3` hold and no other prime occurs. Non
 in Lean. -/
 theorem stableStem_108 (h₀ : OnlyTwoAndThree (StableStem 108))
     (H : Stem108Two (TwoPrimaryStem 108))
-    {E₃ : StemSpectralSequence} (h₃ : PageInputs E₃) (h9 : E₃.diff 9 (108, 4) (107, 13) = 0)
+    {E₃ : StemSpectralSequence} (h₃ : PageInputs E₃) (h9 : D9Zero E₃)
     (C₃ : ConvergesTo E₃ 108 (ThreePrimaryStem 108)) :
     Nonempty (StableStem 108 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
   obtain ⟨e⟩ := nonempty_addEquiv_prod_primaryComponent h₀

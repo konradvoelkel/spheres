@@ -7,7 +7,7 @@ the target is the image of the class on page 2 (`MapRows.row` in lean/AtlasOfSph
 It sends a class to its product with the bottom cell of S/2, and the relations (a Groebner basis) bring that into the basis. For the stems with complete rows:
 a row of jump 0 has this image as its target, and for a row with a jump the image is zero or hit.
 
-For the stem 109 (TwoPrimary109.lean) the same for the map S/2 -> S^1 onto the top cell: it sends the bottom cell to zero and a generator with the name x[1] to x. This
+For the stems 108 and 109 (TwoPrimary108.lean, TwoPrimary109.lean) the same for the map S/2 -> S^1 onto the top cell: it sends the bottom cell to zero and a generator with the name x[1] to x. This
 takes the names of the generators in the data set for granted."""
 
 import argparse
@@ -22,7 +22,8 @@ Monomial = tuple[
 ]  # powers of generators; the cell of S/2
 Relation = tuple[Monomial, list[Monomial]]
 BOTTOM = 0
-LIFTS_109 = 4  # the length of lifts109 in TwoPrimary109.lean
+# stem: the last filtration looked at, and the number of rows of jump 0 up to it (108: two in lifts108 and one of filtration 10)
+LIFTS = {108: (13, 3), 109: (10, 4)}
 NO_CELL = -1  # a class of the sphere: no relation of S/2 applies
 
 
@@ -195,12 +196,15 @@ def main() -> int:
         f"{count['jump 0']} rows of jump 0, {count['jump']} with a jump, {len(wrong)} do not agree"
     )
     print("\n".join(wrong))
-    number, bad = lifts(folder, 109, 10)
-    print(
-        f"stem 109: {number} rows of jump 0 for S/2 -> S^1 up to filtration 10, {len(bad)} remarks"
-    )
-    print("\n".join(bad))
-    return 1 if wrong or bad or number != LIFTS_109 else 0
+    failed = bool(wrong)
+    for n, (last, expected) in LIFTS.items():
+        number, bad = lifts(folder, n, last)
+        print(
+            f"stem {n}: {number} rows of jump 0 for S/2 -> S^1 up to filtration {last}, {len(bad)} remarks"
+        )
+        print("\n".join(bad))
+        failed |= bool(bad) or number != expected
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

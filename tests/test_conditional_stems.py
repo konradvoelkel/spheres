@@ -201,6 +201,69 @@ def test_the_rows_of_the_stem_109_are_those_of_the_data_set() -> None:
 COMPLETE = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/CompleteStems.lean"
 
 
+EIGHT = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary108.lean"
+
+
+def rows108() -> list[tuple[int, str]]:
+    """The lines of rest108 and the open one in filtration 7."""
+    text = EIGHT.read_text(encoding="utf-8")
+    block = text[text.index("def rest108") : text.index("def rows108")]
+    rows = re.findall(r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block)
+    return sorted([(int(s), fate) for s, fate in rows] + [(7, "open")])
+
+
+def test_the_rows_of_the_stem_108_count_the_classical_ext() -> None:
+    table = Counter(
+        {
+            s: n
+            for s in range(60)
+            if (n := sum(not torsion for _, torsion in motivic(108, s)))
+        }
+    )
+    assert Counter(s for s, _ in rows108()) == table
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_rows_of_the_stem_108_are_those_of_the_data_set() -> None:
+    """All but two: the d_5 onto one of the two classes of filtration 10, which the data set does not have, and the open line of filtration 7. Then the facts
+    for the lemma."""
+    folder = Path(os.environ["LWX_DIR"])
+
+    def lines(name: str) -> list[dict[str, str]]:
+        raw = (folder / name).read_bytes()
+        text = raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8-sig")
+        return list(csv.DictReader(io.StringIO(text)))
+
+    sphere = lines("S0_AdamsE2_ss.csv")
+    published = []
+    for r in sphere:
+        if r["stem"] != "108":
+            continue
+        level = int(r["level"])
+        if level < 5000:
+            fate = f"hit {level}"
+        elif r["diff"] != "[NULL]":
+            fate = f"supports {10000 - level}"
+        else:
+            fate = "permanent" if level == 9000 else "open"
+        published.append((int(r["s"]), fate))
+        if fate == "open":
+            assert level == 9996  # d_2 and d_3 are zero
+    changed = [(s, "permanent" if s == 10 else f) for s, f in rows108()]
+    assert Counter(changed) == Counter(published)
+    # d_2 of the class 0 of (108,6), and the class of S/2 in (108,8)
+    at = [r for r in sphere if (r["stem"], r["s"]) == ("108", "6")]
+    assert ("0", "0", "9998") in [
+        (r["base"], r["diff"], r["level"]) for r in at
+    ]
+    moore = [
+        (r["diff"], r["level"])
+        for r in lines("C2_AdamsE2_ss.csv")
+        if (r["stem"], r["s"]) == ("108", "8")
+    ]
+    assert moore == [("0", "9995")]
+
+
 def two_part(plain: str) -> Counter[int]:
     """The exponents of the cyclic 2-groups in a value such as (Z/2)^3 + Z/24."""
     out: Counter[int] = Counter()
@@ -415,6 +478,15 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         "RangeInputs.cyclic_141",
     } <= cards
     assert {
+        "rest108",
+        "lifts108",
+        "D9Zero",
+        "Stem108Two.ten",
+        "Stem108Two.card_moore",
+        "Stem108Two.diff_moore",
+        "DoublingStep",
+        "DoublingStep.reads",
+        "DoublingStep.lifts",
         "rows109",
         "HasRowsExcept",
         "LiftMap",

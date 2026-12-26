@@ -1,8 +1,8 @@
 # Conditional Lean proofs for stable stems
 
 > 2026-12-26. An exploration with a working example. **Built:** the 3-primary parts of the stems 109 and 110, the 2-primary part of 110 and with them the whole stem 110 follow, checked by Lean's kernel, from
-> lists of named hypotheses (`lean/AtlasOfSpheres/Theory/Conditional/`), with proofs that the hypotheses at 2 and at 3 do not contradict each other; since then also the 2-primary part of 109 and the whole stem 109 (§13). No `sorry`, no axiom of ours. **Not built, a proposal:** §6 (how to show it), §7 (what next; in detail in `conditional-stems-plan.md`). Nothing of the Lean part is in
-> the atlas, and no stem is proved here. The stems 85, 93, 109 and 110 are in the atlas as conclusions of ours, by their arguments. The arguments for the stems are ours and unrefereed; they are in [`stems-push.md`](stems-push.md).
+> lists of named hypotheses (`lean/AtlasOfSpheres/Theory/Conditional/`), with proofs that the hypotheses at 2 and at 3 do not contradict each other; since then also the whole stems 109 (§13) and 108 (§16). No `sorry`, no axiom of ours. **Not built, a proposal:** §6 (how to show it), §7 (what next; in detail in `conditional-stems-plan.md`). Nothing of the Lean part is in
+> the atlas, and no stem is proved here. The stems 85, 93, 108, 109 and 110 are in the atlas as conclusions of ours, by their arguments. The arguments for the stems are ours and unrefereed; they are in [`stems-push.md`](stems-push.md).
 
 ## 1. The answer in short
 
@@ -18,6 +18,7 @@
 - **The reading of rows** (§12): for a row of jump 0 it is now a theorem, from a map of converging spectral sequences. For a row with a jump it stays a hypothesis about homotopy.
 - **109 at 2 and the whole stem** (§13): the one differential that the table leaves open is a theorem, from facts over $\mathbb C$ and in the cofibre of τ. The table alone allows the other answer.
 - **The 3-primary stems 109 to 158** (§15): one theorem and one table for all 50. Lean shows that the table leaves no differential open and gives the groups; the table contains deductions of ours.
+- **The whole stem 108** (§16): two lines that the table leaves open are settled by theorems, one from the table of the stem 109 and one from a lemma of ours on the Adams tower.
 - **The inputs as cards** ([`conditional-inputs.md`](conditional-inputs.md)): each hypothesis with its source and Lean statement, and what three fresh readers found (§11, §14, §15).
 - **Recommendation.** Worth it as a form of bookkeeping for a stem we want to publish; not worth a campaign for single stems. If it goes on, then with general theorems: `conditional-stems-plan.md`.
 
@@ -436,3 +437,40 @@ stem does more survive than the atlas's table allows from the printed differenti
 - **Six, not eight,** printed differentials are used, and a citation named the wrong paper. In nine lines the list did not say why the rank is exact.
 
 It also solved for all $d_5$ of the range at once, from five printed ones, and found the ranks of the list. *Still open:* the products in $E_2$ come from one program; the zeros at (153,3), (154,2) and (157,3) rest on Wan's preprint of 2026 and on Behrens–Pemmaraju, which nobody here has read in full. The reader is a language model of the same kind as the author.
+
+## 16. The stem 108
+
+`stableStem_108` in `TwoPrimary108.lean`: $(\mathbb Z/2)^3\oplus\mathbb Z/3$, the statement of the atlas entry `classical_stable_pi_108`, if the hypotheses below hold. The argument is that of `stems-push.md` §12 and §15.
+
+**What the table leaves open.** LWX have 53 lines in the stem 108. The class $h_0x_{108,6}$ in filtration 7 is open from $d_4$ on. And of the two classes in filtration 10, which the table calls permanent, the open $d_5$ on $D_{11}$ (§13) hits a combination.
+
+**The hypotheses at 2** (`Stem108Two`):
+
+| | Hypothesis | Kind | Source |
+|---|---|---|---|
+| 1 | page 2 of the stem, and the differentials out of it, but nothing about $d_r$ on filtration 7 for $r\ge4$ (`card_two`, `card_out`, `rest108`) | table | LWX, `S0_AdamsE2_ss.csv` |
+| 2 | the lines of the stem 109 and the facts over $\mathbb C$ (`rows_109`, `overC`) | as in §13 | as in §13 |
+| 3 | the map $S/2\to S^1$, with its rows of jump 0 in the filtrations 6 and 13 (`map`, `lifts108`) | standard; table, **computed again** | LWX, `cofseq_S0__C2__S0.csv`; `scripts/conditional_map.py` |
+| 4 | both classes in filtration 10 come from $S/2$ (`ten`): one row of jump 0, computed again, and one with a jump | table; the jump is about homotopy | the same file |
+| 5 | two steps of the Adams tower with the multiplication by 2: squares and exactness (`DoublingStep`) | standard | no page read for it |
+| 6 | how $h_0a$ and $d_2(a)$ are read in the tower (`DoublingStep.reads`, `DoublingStep.lifts`) | **ours**, from standard facts | the proof in `stems-push.md` §12 |
+| 7 | one class of $S/2$ in $(108,8)$, with $d_5\ne0$ (`card_moore`, `diff_moore`) | table, one machine proof | LWX, `C2_AdamsE2_ss.csv`, level 9995 |
+
+At 3: the hypotheses of §3, and that $d_9$ from $(108,4)$ to $(107,13)$ is zero, since the class is the product $\beta_2\beta_{6/3}$ (`D9Zero`). For the whole stem also finiteness and nothing at $p\ge5$.
+
+**What Lean deduces.**
+
+1. *The differentials into the stem 108* are not hypotheses. They are those out of the stem 109 (`rows_agree`, `card_in`), and the open one there is not zero by `OverC.diff_ne_zero`. So one of two classes in filtration 10 is left; which one stays unknown.
+2. *$h_0x_{108,6}$ is not a permanent cycle* (`DoublingStep.eq_zero`). Let $y$ be the boundary of a lift of $a=x_{108,6}$ in the tower. If $h_0a$ detected an element, then $2y=0$; so $y$ would lift to $S/2$, and the class over $d_2(a)$ would be a permanent cycle, against 7. The computation $2y=0$ is in Lean;
+that the classes stand for these elements is 6.
+3. *The length of its differential is not needed* (`HasRowsExcept.exists_hasRows`). `stems-push.md` says $d_4$; the theorem does not use it.
+4. *The order* is $2^3$, from filtrations 6, 10 and 13. *The group:* the image of $S/2$ is what 2 kills, and it reaches every class that is left. In filtration 10 this holds because both classes lift (`FilledRows.classes_eq_top`), whichever combination is hit.
+
+**Models.** `exists_model_stem108Two`: the hypotheses at 2 do not contradict each other; one spectral sequence has the tables of both stems. In it no class at $(108,7)$ is a permanent cycle, so `reads` holds for a trivial reason and the model does not test it.
+`exists_rows108_permanent`: another spectral sequence has the table of the stem 108 and a permanent class in filtration 7. So the table does not decide the order, and 5 to 7 are needed.
+
+**What it does not do.** It gives no evidence for 6 or 7. The atlas's entry names the same weak points: the lemma is ours and unrefereed, and it rests on one machine-proved differential. The Adams tower is not defined in Lean, so `DoublingStep` speaks of some groups and maps with these properties.
+The nine new cards have not been read by a fresh reader yet, nor has our addition of the stem 108 to the card on primes from 5 on.
+
+**Wrong inputs** (run once on copies of `TwoPrimary108.lean` and `DoublingLemma.lean`; the unchanged copies pass). The proof breaks without any one of: the lifts of 4; the orders and the differentials of 1; the table of the stem 109; the facts over $\mathbb C$; the step of the tower;
+each of the two facts of 7; each of the two lifts of 3; the zero $d_9$ at 3; and, in the lemma, each square, each exactness and each reading. It also breaks if the class in filtration 7, or both classes in filtration 10, are entered as permanent. As in §13, this shows that our proof uses them all, not that no other proof could do without.

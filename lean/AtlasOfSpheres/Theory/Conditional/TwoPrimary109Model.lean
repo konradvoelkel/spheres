@@ -240,7 +240,8 @@ lemma injective_inlHom (E E' : StemSpectralSequence) {r : ℤ} (hr : 2 ≤ r) (x
       (biprod.fst : E.page r hr ⊞ E'.page r hr ⟶ _).f x = 𝟙 _ := by
     rw [← HomologicalComplex.comp_f, biprod.inl_fst, HomologicalComplex.id_f]
   exact Function.LeftInverse.injective
-    (g := ((biprod.fst : E.page r hr ⊞ E'.page r hr ⟶ _).f x).hom) fun a ↦ ConcreteCategory.congr_hom h a
+    (g := ((biprod.fst : E.page r hr ⊞ E'.page r hr ⟶ _).f x).hom) fun a ↦
+      ConcreteCategory.congr_hom h a
 
 end Inclusion
 
@@ -324,7 +325,8 @@ lemma hasRows_sphere109 : HasRows sphere109.E 109 rows109 := by
       rfl
   have h4 : HasRows (gradedIn 109 filtration109) 109 (rows109.filter (·.2 = .permanent)) :=
     ⟨fun s ↦ (congrArg (fun A : AddCommGrpCat.{0} ↦ Nat.card A)
-        (gradedInX_eq (Y := fun _ ↦ AddCommGrpCat.of PUnit) filtration109 (x := (109, s)) rfl)).trans (h3.card_two s),
+        (gradedInX_eq (Y := fun _ ↦ AddCommGrpCat.of PUnit) filtration109 (x := (109, s)) rfl)).trans
+          (h3.card_two s),
       fun r hr s ↦ (card_range_constant _ hr _ _).trans
         ((card_range_constant _ hr _ _).symm.trans (h3.card_out r hr s)),
       fun r hr s ↦ (card_range_constant _ hr _ _).trans
@@ -425,7 +427,8 @@ lemma exists_killed_sub_mem {t : ℤ} (ht : t ≤ 12) (p : Model109)
 /-- *The hypotheses for the stem $`109` at $`2` do not contradict each other.* -/
 theorem exists_model_stem109Two : Nonempty (Stem109Two Model109) := by
   have hst (s : ℤ) : (filtration (isFinite_realizeIn (n := 109) (F := filtration109)
-      (Y := fun _ ↦ AddCommGrpCat.of PUnit) (hN := card_others109) (hb := by lia))).stage s = filtration109.stage s := step_realizeIn s
+      (Y := fun _ ↦ AddCommGrpCat.of PUnit) (hN := card_others109) (hb := by lia))).stage s =
+        filtration109.stage s := step_realizeIn s
   have ht : ∀ t : ℕ, targets lifts109 t ≠ 0 → t = 8 ∨ t = 9 ∨ t = 10 := by
     intro t h
     obtain ⟨x, hx, h1⟩ := List.countP_pos_iff.1 (Nat.pos_of_ne_zero h)
