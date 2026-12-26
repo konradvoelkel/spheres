@@ -49,6 +49,34 @@ $K_1(k)=k^\times$, and all groups in negative degrees are $0$.
 
 The [table of the stable group $\operatorname{SL}$](/motivic-sl/s/inf/) shows this. Its row of weight 0 contains the sheaves of K-groups $\mathbf{K}_2,\mathbf{K}_3,\ldots$, no two of them equal: $\mathbf{K}_n$ becomes $\mathbb{Z}$ after $n$ [contractions](/techniques/contractions/), and $0$ after one more. On the line $\pi_{2i+1,i+1}$, $i\geq1$, every cell is $\mathbb{Z}$, as in the odd degrees of $\operatorname{SU}$.
 
+## K-theory out of the projective space
+
+Periodicity can also be used the other way round, to build K-theory from a single space. A line bundle on $X$ is a map from $X$ to $\mathbb{CP}^\infty$, and the tensor product of line bundles makes $\Sigma^\infty_+\mathbb{CP}^\infty$ a ring spectrum. Let $\beta$ be the generator of $\pi_2(\mathbb{CP}^\infty)$, the class of the line
+$\mathbb{CP}^1$. Snaith's theorem says that inverting this one class gives all of K-theory:
+
+$$
+\Sigma^\infty_+\mathbb{CP}^\infty[\beta^{-1}]\simeq\mathrm{KU}
+$$
+
+[@Snaith1979, Theorem 9.1.1, p. 79; @GepnerSnaith2009, §1.1]. So complex K-theory is what is left of the stable homotopy of $\mathbb{CP}^\infty$ once $\beta$ has an inverse. A great deal is lost on the way: $\pi^s_*(\mathbb{CP}^\infty)$ has much torsion, and $\pi_*(\mathrm{KU})$ has none. Every torsion class is killed by a power
+of $\beta$ [@Snaith1979, Theorem 9.1.2, p. 79]. The first ones, at the prime 2, are in the following table [@Snaith1979, Table 6.2, p. 26].
+
+| Degree $j$ | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|
+| $\pi^s_j(\mathbb{CP}^\infty)$, odd torsion left out | $\mathbb{Z}$ | $0$ | $\mathbb{Z}$ | $\mathbb{Z}/2$ | $\mathbb{Z}$ | $\mathbb{Z}/2$ | $\mathbb{Z}\oplus\mathbb{Z}/2$ | $\mathbb{Z}/8$ | $\mathbb{Z}$ |
+| $\pi_j(\mathrm{KU})$ | $\mathbb{Z}$ | $0$ | $\mathbb{Z}$ | $0$ | $\mathbb{Z}$ | $0$ | $\mathbb{Z}$ | $0$ | $\mathbb{Z}$ |
+
+The same construction works in algebraic geometry. Gepner and Snaith prove it over every noetherian base scheme of finite Krull dimension, with $\beta$ the class of $\mathbb{P}^1$ in bidegree $(2,1)$:
+
+$$
+\Sigma^\infty_+\mathbb{P}^\infty[\beta^{-1}]\simeq\mathrm{KGL}
+$$
+
+[@GepnerSnaith2009, Theorem 4.17, and p. 2 for the base]. If the base is not regular, $\mathrm{KGL}$ stands for the homotopy invariant version of K-theory. Over $\mathbb{C}$, complex points turn this equivalence into the one above. With the spaces $BU$ and $BGL$ in place of $\mathbb{CP}^\infty$ and $\mathbb{P}^\infty$ one gets the periodic
+versions of cobordism, $\mathrm{MU}$ and $\mathrm{MGL}$ [@GepnerSnaith2009, §1.1 and Corollary 3.10].
+
+We know of no such description of $\mathrm{KO}$ or $\mathrm{KQ}$. In 1979 Snaith asked whether $\mathrm{KO}$ comes from $\mathbb{HP}^\infty$ in a similar way [@Snaith1979, Problem 3, p. 142].
+
 ## KQ: the period (8,4), read off a table
 
 The counterpart of $\mathrm{KO}$ is $\mathrm{KQ}$, the K-theory of [quadratic forms](/notes/why-quadratic-forms/). For it

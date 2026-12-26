@@ -27,6 +27,46 @@ The modern definition uses cup products. Attach a $2n$-cell to $S^n$ along $f\co
 Adams proved that a map $S^{2n-1}\to S^n$ of Hopf invariant one exists only for $n=2,4,8$ ([Adams 1960](/refs/#ref-Adams1960)). It follows that $S^0,S^1,S^3,S^7$ are the only spheres that are H-spaces, and that the bundles in the table are the only fibre
 bundles in which fibre, total space and base are all spheres ([Hatcher 2002](/refs/#ref-Hatcher2002), §3.C and §4.B). For even $n$ a map of Hopf invariant two always exists, namely the Whitehead square of the identity.
 
+## A proof with a 2×2 matrix
+
+Adams's first proof is long. K-theory gives a short one, and the following version is Snaith's ([Snaith 2009](/refs/#ref-Snaith2009), Theorem 6.3.2, pp. 129–130). It answers the same question on the fibre sphere: a map $S^{2n+1}\to S^{n+1}$ of Hopf invariant one
+exists exactly if the Whitehead square $[\iota_n,\iota_n]$ is zero ([G. W. Whitehead 1946](/refs/#ref-Whitehead1946Products), Theorem 3.12). For $n=1,3,7$ it is zero, because $S^n$ is an H-space. For even $n$ it has Hopf invariant $\pm2$, so it is not zero. Let $n=2t+1\geq3$.
+
+**The square lives on a projective space.** The map $[\iota_n,\iota_n]\colon S^{2n-1}\to S^n$ takes the same value on a point and on its mirror image under an involution whose quotient is $\Sigma^n\mathbb{RP}^{n-1}$. So it factors through that quotient. By theorems that go back to Kahn, Priddy and
+Snaith, nothing is lost at the prime 2: if the square is zero, then the double cover $S^{n-1}\to\mathbb{RP}^{n-1}$ is stably zero at 2. This cover attaches the top cell of $\mathbb{RP}^n$. So stably and at 2 the top cell comes off,
+
+$$
+\mathbb{RP}^n\simeq\mathbb{RP}^{n-1}\vee S^n .
+$$
+
+**K-theory sees whether it comes off.** The group $\mathrm{KU}_n(\mathbb{RP}^n)$ at the prime 2 has a generator $x$ of infinite order, which goes to the generator of the top cell, and a generator $y$ of order $2^t$, which comes from $\mathbb{RP}^{n-1}$ ([Snaith 2009](/refs/#ref-Snaith2009), Proposition 6.1.7).
+For odd $k$, and for a suitable $y$, the Adams operation $\psi^k$ acts on $y$ and $x$ by the matrix
+
+$$
+\psi^k=\begin{pmatrix}k^{t+1}&c\\0&1\end{pmatrix},\qquad c=\frac{1-k^{t+1}}{2}\ \text{ modulo }2^t .
+$$
+
+If the top cell comes off, the sphere $S^n$ contributes a class $x+uy$ that $\psi^k$ leaves fixed. This means $c+u(k^{t+1}-1)\equiv0$ modulo $2^t$. Multiply by 2:
+
+$$
+(k^{t+1}-1)\,(2u-1)\equiv0\pmod{2^{t+1}} .
+$$
+
+The second factor is odd. So $2^{t+1}$ divides $k^{t+1}-1$ for every odd $k$.
+
+**Arithmetic.** Take $k=3$ and write $m=t+1$. The power of 2 in $3^m-1$ is $2$ for odd $m$, and $4$ times the power of 2 in $m$ for even $m$.
+
+| $m$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| $n=2m-1$ | 1 | 3 | 5 | 7 | 9 | 11 | 13 | 15 |
+| $3^m-1$ | 2 | 8 | 26 | 80 | 242 | 728 | 2186 | 6560 |
+| power of 2 in it | $2$ | $2^3$ | $2$ | $2^4$ | $2$ | $2^3$ | $2$ | $2^5$ |
+| divisible by $2^m$? | yes | yes | no | yes | no | no | no | no |
+
+From $m=5$ on, $2^m$ is larger than $4m$, so there is no further "yes". What is left is $n=1,3,7$, the spheres $S^1$, $S^3$ and $S^7$. The number 80 for $S^7$ is the last accident of this kind.
+
+(The matrix is ours. The book, Proposition 6.1.10, prints it in another normalisation, with 1 in place of $k^{t+1}$ and another power of $k$ in $c$. Both lead to the same condition on $k$.)
+
 ## What they do to the table
 
 The bundles have long exact sequences, and these split. For $m=2,4,8$ and $i\ge1$
