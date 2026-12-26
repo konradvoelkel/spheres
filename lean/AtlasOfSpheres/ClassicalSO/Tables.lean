@@ -4311,4 +4311,94 @@ theorem so_degrees_26_to_29_integral.n9_i28 :
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n9_i28
 
+-- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n10_i29  sha256:b2229ccf0a54bf2c
+/-- Atlas table cell `so_degrees_28_29_odd_part.n10_i29`: Odd parts of $`\pi_{29}(\operatorname{SO}(n))`, $`7\leq n\leq14`, and of $`\pi_{28}(\operatorname{SO}(11))`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/9 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_28_29_odd_part/). -/
+theorem so_degrees_28_29_odd_part.n10_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 10 29)) (Localization.Away (2 : ℤ)) ≃+ ZMod 9 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_28_29_odd_part.n10_i29
+
+-- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n11_i28  sha256:d36a61065ebb599b
+/-- Atlas table cell `so_degrees_28_29_odd_part.n11_i28`: Odd parts of $`\pi_{29}(\operatorname{SO}(n))`, $`7\leq n\leq14`, and of $`\pi_{28}(\operatorname{SO}(11))`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_28_29_odd_part/). -/
+theorem so_degrees_28_29_odd_part.n11_i28 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 11 28)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_28_29_odd_part.n11_i28
+
+-- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n11_i29  sha256:e7d07ad676f87df5
+/-- Atlas table cell `so_degrees_28_29_odd_part.n11_i29`: Odd parts of $`\pi_{29}(\operatorname{SO}(n))`, $`7\leq n\leq14`, and of $`\pi_{28}(\operatorname{SO}(11))`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_28_29_odd_part/). -/
+theorem so_degrees_28_29_odd_part.n11_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 11 29)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_28_29_odd_part.n11_i29
+
+-- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n12_i29  sha256:0fcdc0c23ae28c6b
+/-- Atlas table cell `so_degrees_28_29_odd_part.n12_i29`: Odd parts of $`\pi_{29}(\operatorname{SO}(n))`, $`7\leq n\leq14`, and of $`\pi_{28}(\operatorname{SO}(11))`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_28_29_odd_part/). -/
+theorem so_degrees_28_29_odd_part.n12_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 12 29)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_28_29_odd_part.n12_i29
+
+-- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n13_i29  sha256:ce9376a042e6412a
+/-- Atlas table cell `so_degrees_28_29_odd_part.n13_i29`: Odd parts of $`\pi_{29}(\operatorname{SO}(n))`, $`7\leq n\leq14`, and of $`\pi_{28}(\operatorname{SO}(11))`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_28_29_odd_part/). -/
+theorem so_degrees_28_29_odd_part.n13_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 13 29)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_28_29_odd_part.n13_i29
+
+-- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n14_i29  sha256:cb3d0d3ddd754c83
+/-- Atlas table cell `so_degrees_28_29_odd_part.n14_i29`: Odd parts of $`\pi_{29}(\operatorname{SO}(n))`, $`7\leq n\leq14`, and of $`\pi_{28}(\operatorname{SO}(11))`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_28_29_odd_part/). -/
+theorem so_degrees_28_29_odd_part.n14_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 14 29)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_28_29_odd_part.n14_i29
+
+-- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n7_i29  sha256:6de3146751c7f2b2
+/-- Atlas table cell `so_degrees_28_29_odd_part.n7_i29`: Odd parts of $`\pi_{29}(\operatorname{SO}(n))`, $`7\leq n\leq14`, and of $`\pi_{28}(\operatorname{SO}(11))`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/9; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_28_29_odd_part/). -/
+theorem so_degrees_28_29_odd_part.n7_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 7 29)) (Localization.Away (2 : ℤ)) ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_28_29_odd_part.n7_i29
+
+-- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n8_i29  sha256:b3e92ccd4b90f2db
+/-- Atlas table cell `so_degrees_28_29_odd_part.n8_i29`: Odd parts of $`\pi_{29}(\operatorname{SO}(n))`, $`7\leq n\leq14`, and of $`\pi_{28}(\operatorname{SO}(11))`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/9)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_28_29_odd_part/). -/
+theorem so_degrees_28_29_odd_part.n8_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 8 29)) (Localization.Away (2 : ℤ)) ≃+ ZMod 9 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_28_29_odd_part.n8_i29
+
+-- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n9_i29  sha256:8765ef54bdc6bf5c
+/-- Atlas table cell `so_degrees_28_29_odd_part.n9_i29`: Odd parts of $`\pi_{29}(\operatorname{SO}(n))`, $`7\leq n\leq14`, and of $`\pi_{28}(\operatorname{SO}(11))`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/9; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_28_29_odd_part/). -/
+theorem so_degrees_28_29_odd_part.n9_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 9 29)) (Localization.Away (2 : ℤ)) ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_28_29_odd_part.n9_i29
+
 end AtlasOfSpheres.ClassicalSO

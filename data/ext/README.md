@@ -1,6 +1,6 @@
 # The tables of Ext and of the stems: where each comes from
 
-38 files: computed by the atlas, cut from published data, or copied from papers. **None is edited by hand.** The programs' docstrings say what a table means; the fields at the top of each JSON file name its program, its range and its sources. Most files have a test in `tests/`.
+40 files: computed by the atlas, cut from published data, or copied from papers. **None is edited by hand.** The programs' docstrings say what a table means; the fields at the top of each JSON file name its program, its range and its sources. Most files have a test in `tests/`.
 How the tables are used: `SPEC.md` §13.38 and after.
 
 The site does not need any of the programs below: it reads these files. They matter only if a table is to be extended or checked.
@@ -13,6 +13,7 @@ The site does not need any of the programs below: it reads these files. They mat
 |---|---|---|
 | `classical-2`, `classical-A1-2`, `classical-A2-2`, `motivic-c-2`, `motivic-c-A1-2`, `motivic-c-A2-2` | `ext_motivic.py` | about a minute for `--check` |
 | `motivic-r-2`, `motivic-r-generators-2` | `ext_motivic_r.py` | half a minute for `--check` |
+| `c2-2` | `ext_c2.py`, on the resolution of `ext_motivic_r.py` | three minutes, 0.3 GB |
 | `motivic-r-adams-2` | `ext_motivic_r_adams.py --write`, with the products of `ext_motivic_r_products.py` and the rules of `ext_motivic_r_groups.py`; the printed values it uses are in the first script | two to four minutes |
 | `motivic-c-adams-2` | `ext_motivic_c_adams.py --write`; the printed values it uses are in the script | a second |
 | `low-stems-2` | `low_stems.py` (without `--write`; it writes by default) | reads `motivic-c-large.csv.gz`, `mod-tau-2`, `names-c-2` |
@@ -68,6 +69,7 @@ Download the record from Zenodo by hand and unpack it into a folder. All are und
 |---|---|
 | `stable-stems-table8` | Isaksen, *Stable stems*, arXiv 1407.8418v2, Table 8, from the text layer of the PDF |
 | `motivic-r-belmont-isaksen` | Belmont and Isaksen, arXiv 2001.03606v1; one misprint corrected, listed in the file |
+| `c2-guillou-isaksen` | Guillou and Isaksen, arXiv 2404.14627v1, Tables 9.1, 10.1, 10.2, 11.3 and 11.4, as printed; typed from the pages |
 
 ## The same programs elsewhere
 
@@ -88,9 +90,10 @@ The pages that show them, and the rules for what a page may say: `SPEC.md`, in t
   differential goes from one class to one class, each class a sum of images $x$ and lifts $\bar x$ of classes over ℂ, the $h_1$-towers after their first class left out. `/ext/mod-tau/2/`, `/eta/` and `/nu/` do the same for the cofibres of 2, η and ν modulo τ
   (`mod-tau-cofibre-*.json`), whose classes are named by the classes of the cofibre of τ on the two cells, $x[0]$ and $x[n]$. Each has two pages, stems 0 to 60 and 61 to 95 (`higher/`): the published names end at 95. Where only $d_r=0$ for $r\le14$ is proved, the file
   (`zero_through`) and the page say so: one class in stem 95 modulo 2, and one in stem 96 of the cofibre of τ.
-- **The Adams spectral sequence over ℂ to stem 22**, `/ext/motivic-c/#differentials`: `scripts/tables/ext_motivic_c_adams.py` holds the printed $d_2$, $d_3$ and hidden extensions by τ, 2, η and ν of Isaksen–Wang–Xu (arXiv 2001.04511v3, §8) and of Isaksen, *Stable stems*, each with its
+- **The Adams spectral sequence over ℂ to stem 30**, `/ext/motivic-c/#differentials`: `scripts/tables/ext_motivic_c_adams.py` holds the printed $d_2$, $d_3$, $d_4$ and hidden extensions by τ, 2, η and ν of Isaksen–Wang–Xu (arXiv 2001.04511v3, §8) and of Isaksen, *Stable stems*, each with its
   locator, matches the names with our classes by stem, filtration and weight, continues the differentials by the products with τ, $h_0,h_1,h_2$, and writes the last page and the groups (`data/ext/motivic-c-adams-2.json`). Only $f_0$ has a second class in its place, with the same $d_2$.
-  `tests/test_ext_motivic_c_adams.py` checks the degrees and compares the groups with every group over ℂ that the atlas has in stems 1 to 22; the build does the same with the cells it shows.
+  `tests/test_ext_motivic_c_adams.py` checks the degrees and compares the groups with every group over ℂ that the atlas has in stems 1 to 30; the build does the same with the cells it shows. It also compares the orders, in the stems 2 to 30 and all weights, with
+  the exact sequence of the cofibre of τ and `mod-tau-2.json`.
 - **Names.** `scripts/tables/ext_names.py` matches the classes with the published chart data of Isaksen–Wang–Xu: all identifications that respect degree, torsion and the products with $h_0,h_1,h_2$. A class gets a name (or a sum of names) if all of them agree on it, up to
   multiples of τ and classes killed by a smaller power of τ (`data/ext/names-c-2.json`); else a product that is exactly that class; else none, and its place stands for it.
 
@@ -125,6 +128,14 @@ The pages that show them, and the rules for what a page may say: `SPEC.md`, in t
 - **Products, differentials, groups.** `scripts/tables/ext_motivic_r_products.py` computes all products in Ext over ℝ by chain maps of the resolution, exactly; only the choice of the class behind a printed name stays free. `scripts/tables/ext_motivic_r_adams.py` (two to four minutes;
   `data/ext/motivic-r-adams-2.json`) finds the maps that satisfy the Leibniz rule, a space of dimension 10 for $d_2$ and 7 for $d_3$; the printed values single out one of each, and all rows of Tables 12 and 13 agree with it. $E_4=E_\infty$ gives the orders.
   The file has the differentials on the generators in stems 0 to 30 (`differentials`) and, for each group, the classes of the last page.
-- **From the last page to the groups over ℝ**: `scripts/tables/ext_motivic_r_groups.py`, an argument of ours that nobody has refereed; its docstring has the rules with their proofs. It reads Tables 14 to 16 as complete, chooses no lifts, and bounds the subgroups $2^nM$ and $M[2^n]$ of each group $M$.
+- **From the last page to the groups over ℝ**: `scripts/tables/ext_motivic_r_groups.py`, an argument of ours that nobody has refereed; the numbered proofs are in [`research/ext-r-groups.md`](../../research/ext-r-groups.md). It reads Table 14 as complete, uses single rows of Tables 15 and 16, chooses no lifts, and bounds the subgroups $2^nM$ and $M[2^n]$ of each group $M$.
   The file lists the groups that stay possible; a group is entered if it is the only one (`r_stems_adams_8_11`, 46 cells). Three arguments apply to single cells of degree 11, one of them with $C_2$-equivariant K-theory. Blind test: of the 95 known groups in Milnor–Witt degrees 4 to 11 none is excluded, and 92 are
   the only possibility.
+
+### Ext over $C_2$ (SPEC §13.58)
+
+- **The part of the negative cone**, `/ext/c2/`, file `data/ext/c2-2.json`: `scripts/tables/ext_c2.py` applies $\operatorname{Hom}(-,NC)$ to the minimal resolution over the ℝ-motivic Steenrod algebra to stem + filtration 60; its docstring has the argument in five steps. A row is a class $x$ with
+  $\rho x=0$ in stems 0 to 30 and coweights −9 to 13, with the number $r$ of its quotients $x,x/\rho,\dots,x/\rho^{r-1}$, the target of $d_r(x/\rho^r)$, and the products with $h_0$ and $h_1$. `counts` has the number of classes over ℝ and of the negative cone in each stem to 25 and coweight to 12.
+- **The printed tables**, `data/ext/c2-guillou-isaksen.json`: Bockstein differentials, hidden $h_0$- and $h_1$-extensions, Adams $d_2$ and $d_3$ on the negative cone. `tests/test_ext_c2.py` checks their degrees, which found the misprint `guillou_isaksen_table_11_3_p_h1`, and finds every row of Tables 9.1, 10.1 and 10.2 and
+  every class of Tables 11.3 and 11.4 in our table.
+- **Other checks** in the same test: the first page of the ρ-Bockstein spectral sequence against `motivic-c-2.json`; in coweights below −1 the ρ-torsion over ℝ; the orders of the finite groups in `c2_stable`. `EXT_FULL=1` makes the whole file again. A second program, written separately by another instance of Claude (squares over ℝ from the classical ones, on Borel cohomology), gave the same dimensions and the same ranks of ρ, $h_0$ and $h_1$ in the whole range; it is not in this repository.

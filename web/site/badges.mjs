@@ -1,5 +1,6 @@
 // The marks beside a statement: status in the literature, verification here, proved in Lean.
 import { esc } from "../lib/md.mjs";
+import { boundNoun, orderText } from "../assets/grid-core.js";
 import { atlases, BOUND_ONLY, LEAN_BY } from "./bundle.mjs";
 import { plainMath } from "./text.mjs";
 import { leanHref } from "./links.mjs";
@@ -95,6 +96,29 @@ export const statusBadge = (s, own = false) =>
       '&quot;proved in Lean&quot;.">proved in the literature</span>'
     : `<span class="badge ${s}">${STATUS_LABEL[s]}</span>`;
 
+/** What an open item settles all the same (SPEC §2.3.3): "order", "order bounds" or "bound"; "" for none. */
+export function settledNoun(it) {
+  if (it.status !== "open_unknown") return "";
+  const bounds = [it.value, ...(it.cells || []).map((c) => c.value)].map((v) => v?.bounds).filter(Boolean);
+  return boundNoun(
+    bounds.filter((b) => b.order).map((b) => orderText(b.order)),
+    bounds.some((b) => b.contains?.length || b.surjects_onto?.length || b.nonzero),
+  );
+}
+/** The same in words: "order concluded here", "bound proved"; "" for none. */
+export const settledWords = (it, own = isOwn(it)) =>
+  settledNoun(it) && `${settledNoun(it)} ${own ? "concluded here" : "proved"}`;
+const GROUP_OPEN = '<span class="badge open_unknown" title="The group itself is not determined.">group open</span>';
+/** The status of an item or a value; for an open group with a settled bound, two badges: the group is open, the bound is not. */
+export const groupBadges = (it, own = isOwn(it)) => {
+  const words = settledWords(it, own);
+  if (!words) return statusBadge(it.status, own);
+  const title = own
+    ? "No source we read states this. We conclude it from the results cited; the page of the result gives the argument."
+    : "What the statement says about the group is proved in the cited sources.";
+  return `${GROUP_OPEN} <span class="badge ${own ? "own" : "bound"}" title="${title}">${words}</span>`;
+};
+
 // Tables that the atlas's own programs computed (Konrad, 2026-12-23; SPEC §13.46). Both lead to what they mean.
 export const COMPUTED_BADGE =
   '<a class="badge computed" href="/ext/#labels" title="One of our own programs computed this. No person has reviewed the ' +
@@ -107,7 +131,7 @@ export const itemBadge = (it) =>
   BOUND_ONLY.has(it.id)
     ? '<span class="badge bound" title="A bound on the group, not the group itself; the cells it is about take ' +
       'their value from other sources.">bound only</span>'
-    : statusBadge(it.status, isOwn(it));
+    : groupBadges(it);
 // Who set the level (UX review 2026-12-06): so far every check was Claude's, and the badge says so.
 export const byModel = (v) => !!v && v.level !== "unverified" && /^claude/i.test(v.by || "");
 

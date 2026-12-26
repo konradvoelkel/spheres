@@ -108,7 +108,7 @@ def series(notes: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     ]
 
 
-def test_the_stems_30_to_60_are_complete(
+def test_the_stems_30_to_80_are_complete(
     notes: dict[str, dict[str, Any]],
     ours: dict[int, dict[str, int]],
     groups: dict[int, Counter[int]],
@@ -121,14 +121,14 @@ def test_the_stems_30_to_60_are_complete(
         assert sorted([*here, *empty]) == about(n), n["id"]
         stems += about(n)
         for k in empty:
-            assert not ours[k], k
+            assert not ours.get(k), k
         for k, (group, text) in here.items():
             want = Counter(ours[k].values())
             assert orders(group, GROUP) == want, k
             assert want <= groups[k], k
             for name in ours[k]:
                 assert name in text, (k, name)
-    assert sorted(stems) == list(range(30, 61))
+    assert sorted(stems) == list(range(30, 81))
 
 
 def test_no_other_group_is_named(
@@ -176,9 +176,10 @@ def test_what_tmf_sees(
         "generates $\\mathbb{Z}/4$" in parts(notes[f"{BY_STEM}54_to_57"])[54][1]
     )
     assert 4 in tmf[54]
-    # Bruner and Rognes, Table 9.4: the degrees from 30 to 60 in which the torsion has a lift
+    # Bruner and Rognes, Table 9.4: the degrees from 30 to 80 in which the torsion has a lift
     assert seen | {32, 54} == {
-        *(32, 33, 34, 35, 39, 40, 41, 42, 45, 46, 52, 53, 54, 57, 59, 60)
+        *(32, 33, 34, 35, 39, 40, 41, 42, 45, 46, 52, 53, 54, 57, 59, 60),
+        *(65, 66, 68, 70, 80),
     }
     assert 8 in tmf[20]
     assert not tmf[44]

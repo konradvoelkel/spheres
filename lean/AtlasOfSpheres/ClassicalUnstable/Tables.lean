@@ -24162,4 +24162,24 @@ theorem toda_2003_3_primary_stems_58_79.n9_i87 :
   sorry
 -- ATLAS-STUB-END: toda_2003_3_primary_stems_58_79.n9_i87
 
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_s17_s18_stem_77.n17_i94  sha256:6d4a27265399e063
+/-- Atlas table cell `toda_2003_3_primary_s17_s18_stem_77.n17_i94`: 3-primary groups of $`S^{17}` and $`S^{18}` in stem 77.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_s17_s18_stem_77/). -/
+theorem toda_2003_3_primary_s17_s18_stem_77.n17_i94 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 17 94)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_s17_s18_stem_77.n17_i94
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_s17_s18_stem_77.n18_i95  sha256:8c44b92d0a1c89f8
+/-- Atlas table cell `toda_2003_3_primary_s17_s18_stem_77.n18_i95`: 3-primary groups of $`S^{17}` and $`S^{18}` in stem 77.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_s17_s18_stem_77/). -/
+theorem toda_2003_3_primary_s17_s18_stem_77.n18_i95 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 18 95)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_s17_s18_stem_77.n18_i95
+
 end AtlasOfSpheres.ClassicalUnstable

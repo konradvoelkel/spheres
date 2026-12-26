@@ -8,6 +8,7 @@ import gzip
 import json
 from pathlib import Path
 
+import yaml
 from ext_published_ranges import (
     STATED,
     TMF_TORSION,
@@ -88,7 +89,21 @@ def test_the_published_ranges() -> None:
             if not r["tau_torsion"] and 0 < int(r["stem"]) <= 174
         )
     assert top <= 261  # the last stem + filtration of the data set
-    assert exact == {91: 5, 92: 5, 93: 8, 94: 7, 97: 7, 105: 6, 109: 6, 110: 12}
+    assert exact == {
+        91: 5, 92: 5, 93: 8, 94: 7, 95: 16, 96: 10, 97: 7, 98: 6, 102: 9, 105: 6, 108: 3, 109: 6, 110: 12,
+    }  # fmt: skip
+    # the entries that state only an order agree with the count
+    atlas = yaml.safe_load(
+        (EXT.parent / "atlas.yaml").read_text(encoding="utf-8")
+    )
+    stated = {
+        e["source"]["k"]: e["value"]["bounds"]["order"]
+        for e in atlas["entries"]
+        if e["id"].endswith("_two_primary_order")
+    }
+    assert set(stated) == {95, 96, 98, 105, 108}
+    for n, o in stated.items():
+        assert o == {"p": 2, "log_min": exact[n], "log_max": exact[n]}
 
 
 def test_the_lower_ends_from_j_and_tmf() -> None:

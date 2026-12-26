@@ -35,6 +35,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FILE = ROOT / "data" / "ext" / "motivic-r-2.json"
 GENERATORS = ROOT / "data" / "ext" / "motivic-r-generators-2.json"
 OVER_C = ROOT / "data" / "ext" / "iwx-motivic-c-e2-2.json"
+OURS_OVER_C = ROOT / "data" / "ext" / "motivic-c-2.json"
 LAST_STEM = 30
 EDGE = 5
 TOP = 45
@@ -511,22 +512,61 @@ class Basis:
 def names_over_c() -> dict[tuple[int, int], list[tuple[int, int, str]]]:
     """By stem and filtration: the weight, the power of tau that kills it (0: none) and the name of each generator over C.
 
-    The published file stops an h_0- or h_1-tower at a class marked `loc`; it is continued here."""
+    The published file stops an h_0- or h_1-tower at a class marked `loc`; it is continued here. A power of tau can kill a multiple by h_1 of a class
+    that no power kills, as with h_1^2 c_0. So the torsion of a class that is added comes from our own table over C."""
     d = json.loads(OVER_C.read_text(encoding="utf-8"))
-    out = defaultdict(list)
+    ours = json.loads(OURS_OVER_C.read_text(encoding="utf-8"))
+    kills: dict[tuple[int, int, int], list[int]] = defaultdict(list)
+    for s, f, w, kill, *_ in ours["rows"]:
+        kills[s, f, w].append(kill or 0)
+    out: dict[tuple[int, int], list[tuple[int, int, str]]] = defaultdict(list)
+    towers = []  # by filtration: the place of a class to add, its name, and the tower it is in
+    torsion: list[int] = []  # of the last class of each tower
     for row in d["rows"]:
         r = dict(zip(d["columns"], row, strict=True))
         s, f, w, name = r["stem"], r["f"], r["w"], r["name"]
         out[s, f].append((w, r["tautorsion"], name))
+        if r["tautorsion"] in kills[s, f, w]:
+            kills[s, f, w].remove(r["tautorsion"])
         for step, periodic in (
             (0, r["h0"] == "loc" or r["h0_tau"] == "loc"),
             (1, r["h1_periodic"]),
         ):
-            for k in range(1, TOP if periodic else 0):
-                more = times_h(name, step, k)
-                out[s + step * k, f + k].append(
-                    (w + step * k, r["tautorsion"], more)
+            if periodic:
+                torsion.append(r["tautorsion"])
+                towers += [
+                    (
+                        f + k,
+                        s + step * k,
+                        w + step * k,
+                        times_h(name, step, k),
+                        len(torsion) - 1,
+                    )
+                    for k in range(1, TOP)
+                ]
+    places = defaultdict(list)
+    for f, s, w, name, n in sorted(towers):
+        places[f, s, w].append((name, n))
+    for (f, s, w), added in places.items():
+        if s + f <= ours["tmax"]:
+            # a multiple is killed by the power of tau that kills the class before it, or by a smaller one
+            added.sort(key=lambda a: torsion[a[1]] or TOP)
+            left = sorted(kills[s, f, w], key=lambda k: k or TOP)
+            before = [torsion[n] or TOP for _, n in added]
+            if len(left) != len(added) or any(
+                (k or TOP) > b for k, b in zip(left, before, strict=True)
+            ):
+                raise ValueError(f"no class over C in {(s, f, w)} for {added}")
+            if any(
+                a == b and k != m
+                for a, b, k, m in zip(
+                    before, before[1:], left, left[1:], strict=False
                 )
+            ):
+                raise ValueError(f"which class of {added} is torsion?")
+            for (_, n), k in zip(added, left, strict=True):
+                torsion[n] = k
+        out[s, f] += [(w, torsion[n], name) for name, n in added]
     return out
 
 

@@ -441,4 +441,44 @@ theorem dfjk_rational_stems_spec_z_zero (m w : ℤ) (h : m ≥ 1 ∧ w ≤ -1 �
   sorry
 -- ATLAS-STUB-END: dfjk_rational_stems_spec_z_zero
 
+-- ATLAS-STUB-BEGIN: kmxz_ko_image_z2_r  sha256:28a281dd11db6562
+/-- Atlas family `kmxz_ko_image_z2_r`: A quotient $`\mathbb{Z}/2` over $`\mathbb{R}`, from $`ko_{C_2}`.
+Status `open_unknown`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: ? (surjects onto Z/2); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/kmxz_ko_image_z2_r/). -/
+theorem kmxz_ko_image_z2_r (s w : ℤ) (h : (2 * w) - s < 5 ∧ s ≥ 1 ∧ (((s - w) % 4 = 1 ∧ (s % 8 = 0 ∨ s % 8 = 2)) ∨ ((s - w) % 4 = 2 ∧ (s % 8 = 1 ∨ s % 8 = 3)))) (S_ℝ : SphereCompletion ℝ 2) :
+    ∃ f : (CompletedStablePi ℝ S_ℝ s w).sections →+ ZMod 2, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kmxz_ko_image_z2_r
+
+-- ATLAS-STUB-BEGIN: kmxz_ko_image_z2_squared_r  sha256:6344a367cb874960
+/-- Atlas family `kmxz_ko_image_z2_squared_r`: A quotient $`(\mathbb{Z}/2)^2` over $`\mathbb{R}`, from $`ko_{C_2}`.
+Status `open_unknown`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: ? (surjects onto (Z/2)^2); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/kmxz_ko_image_z2_squared_r/). -/
+theorem kmxz_ko_image_z2_squared_r (s w : ℤ) (h : (2 * w) - s < 5 ∧ s ≥ 1 ∧ (((s - w) % 4 = 1 ∧ s % 8 = 1) ∨ ((s - w) % 4 = 2 ∧ s % 8 = 2))) (S_ℝ : SphereCompletion ℝ 2) :
+    ∃ f : (CompletedStablePi ℝ S_ℝ s w).sections →+ ZMod 2 × ZMod 2, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kmxz_ko_image_z2_squared_r
+
+-- ATLAS-STUB-BEGIN: quigley_v1_periodic_tau_eta2_r  sha256:c7fb03f934792097
+/-- Atlas family `quigley_v1_periodic_tau_eta2_r`: $`v_1^{4i}\tau\eta^2` is nonzero over $`\mathbb{R}`.
+Status `open_unknown`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: ? (nonzero); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/quigley_v1_periodic_tau_eta2_r/). -/
+theorem quigley_v1_periodic_tau_eta2_r (i : ℤ) (h : i ≥ 1) (S_ℝ : SphereCompletion ℝ 2) :
+    Nontrivial ((CompletedStablePi ℝ S_ℝ ((8 * i) + 2) ((4 * i) + 1)).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: quigley_v1_periodic_tau_eta2_r
+
+-- ATLAS-STUB-BEGIN: quigley_v1_periodic_tau_eta3_r  sha256:5ca7a7a4ca3a55e2
+/-- Atlas family `quigley_v1_periodic_tau_eta3_r`: $`v_1^{4i}\tau\eta^3` is nonzero over $`\mathbb{R}`.
+Status `open_unknown`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: ? (nonzero); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/quigley_v1_periodic_tau_eta3_r/). -/
+theorem quigley_v1_periodic_tau_eta3_r (i : ℤ) (h : i ≥ 1) (S_ℝ : SphereCompletion ℝ 2) :
+    Nontrivial ((CompletedStablePi ℝ S_ℝ ((8 * i) + 3) ((4 * i) + 2)).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: quigley_v1_periodic_tau_eta3_r
+
 end AtlasOfSpheres.MotivicStable

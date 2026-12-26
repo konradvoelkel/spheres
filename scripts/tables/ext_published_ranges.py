@@ -15,8 +15,8 @@ Lower end, the larger of two. Counted: the classes of level 9000, less those tha
 next stem can hit: each at most one, at filtration s + r or above. A class that the image of J or tmf sees is never hit
 (`Seen`), and an undetermined class for which no target is left is permanent (`without_target`). Direct: the image of J, Adams's elements mu, and the image of the kernel of the e-invariant in tmf (`direct`).
 Lemma 5.65 of Isaksen, Wang and Xu (arXiv 2001.04511v3) settles the one that is open from stem 92: d_5(g_3) = h_6 d_0^2.
-Their table for the cofibre of tau (Zenodo 6987227) settles d_5(D_11) from stem 109: it is not zero. `PERMANENT` has
-the classes that are permanent cycles for other reasons.
+Their table for the cofibre of tau (Zenodo 6987227) settles d_5(D_11) from stem 109: it is not zero. `SETTLED` has these and
+two more differentials, `PERMANENT` the classes that are permanent cycles for other reasons.
 
 Test, in every run: the known 2-primary order lies in the range in each stem from 1 to 90 for which the atlas has the
 group, and neither lower end alone exceeds it."""
@@ -32,9 +32,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data/ext/stem-ranges-lwx-2.json"
 FIRST, LAST = 91, 173
-# Classes whose first undetermined differential is not zero: Lemma 5.65 for d_5(g_3), and for d_5(D_11) the entry
-# `classical_stable_pi_109_two_primary_lwx`.
-SETTLED = {(92, 4), (109, 5)}
+# Classes of which the one differential d_r that is not zero is known, with its r: Lemma 5.65 for d_5(g_3); for d_5(D_11) the entry
+# `classical_stable_pi_109_two_primary_lwx`; for d_8(M_1 h_2) and d_4(h_0 x_{108,6}) research/stems-push.md, sections 11 and 12, ours.
+SETTLED = {(92, 4): 5, (109, 5): 5, (99, 7): 8, (108, 7): 4}
 # Undetermined in the data set, but permanent cycles; (stem, filtration, number in the basis of the data set).
 # research/stem-bounds.md, section 6.
 PERMANENT = {
@@ -45,6 +45,9 @@ PERMANENT = {
     # by lifts to the cofibres of 2 and of sigma, arguments of ours: p h_6, C_1
     (96, 5, "0"),
     (106, 6, "0"),
+    # research/stems-push.md, section 13, ours: Delta_1 g_2, and so its product with h_3
+    (96, 8, "0"),
+    (103, 9, "0"),
     # theta_6 exists (Lin, Wang and Xu, arXiv 2412.10876v2, Theorem 1.1): h_6^2, and times h_1, h_3, h_1 h_3, c_0
     (126, 2, "0"),
     (127, 3, "0"),
@@ -226,8 +229,9 @@ def ranges(
         sources = sorted(undecided[stem + 1], key=lambda x: -sum(x))
         for s, d in sources:
             if lemma and (stem + 1, s) in SETTLED:
-                assert s + d in left
-                left.remove(s + d)
+                target = s + SETTLED[stem + 1, s]
+                assert target >= s + d and target in left
+                left.remove(target)
                 settled += 1
         free = [
             x for x in sources if not (lemma and (stem + 1, x[0]) in SETTLED)
@@ -279,7 +283,7 @@ def main() -> None:
                 "zenodo:14272279",
                 "arxiv:2001.04511v3, Lemma 5.65",
                 "zenodo:6987227, d_5(DD11)",
-                "research/stem-bounds.md, section 6 (five permanent cycles; unrefereed)",
+                "research/stem-bounds.md, section 6, and research/stems-push.md, sections 11 to 13 (seven permanent cycles and two differentials; unrefereed)",
                 "Bruner-Rognes, Table 9.4 and Theorem 11.89",
                 "arxiv:2011.08956v4, Theorem 1.2",
                 "arxiv:2105.02601v3, Remarks 1.3 and 1.4",

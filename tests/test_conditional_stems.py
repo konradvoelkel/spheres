@@ -1,0 +1,334 @@
+"""The tables in the conditional theorems on the stems 109 and 110 (lean/AtlasOfSpheres/Theory/Conditional/): at 3 the
+atlas's table of the Adams-Novikov E_2 term, with the image of J on line 1; at 2 the rows of Lin, Wang and Xu."""
+
+import csv
+import functools
+import gzip
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+LEAN = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/ThreePrimary.lean"
+STEMS = range(107, 112)
+
+
+def image_of_j(stem: int) -> int:
+    """The order of the 3-primary image of J: 3 times the 3-part of k in the stem 4k - 1, else 1."""
+    if stem % 4 != 3:
+        return 1
+    k, order = (stem + 1) // 4, 3
+    while k % 3 == 0:
+        k, order = k // 3, 3 * order
+    return order
+
+
+def test_the_lean_table_is_the_table_of_the_atlas() -> None:
+    text = LEAN.read_text(encoding="utf-8")
+    block = text[text.index("def tableE2") : text.index("def orderE2")]
+    lean = {
+        (int(n), int(s)): int(order)
+        for n, s, order in re.findall(r"\(\((\d+), (\d+)\), (\d+)\)", block)
+    }
+    data = json.loads((ROOT / "data/ext/adams-novikov-3.json").read_text())
+    q = data["q"]
+    assert data["complete_to_stem"] >= max(STEMS)
+    table = {
+        (q * t - s, s): 3 ** sum(exponents)
+        for s, t, exponents in data["groups"]
+        if q * t - s in STEMS
+    }
+    table |= {(n, 1): image_of_j(n) for n in STEMS if image_of_j(n) > 1}
+    assert lean == table
+    assert len(lean) == 16
+
+
+TWO = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary110.lean"
+
+
+def rows110() -> list[tuple[int, str]]:
+    """The rows of the stem 110 in the Lean file: filtration and fate."""
+    text = TWO.read_text(encoding="utf-8")
+    block = text[text.index("def rows110") : text.index("lemma alive_two")]
+    return [
+        (int(s), fate)
+        for s, fate in re.findall(
+            r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block
+        )
+    ]
+
+
+def test_the_rows_of_the_stem_110_count_the_classical_ext() -> None:
+    """One row for each class of the atlas's own table of Ext at tau = 1."""
+    with gzip.open(ROOT / "data/ext/motivic-c-large.csv.gz", "rt") as f:
+        table = Counter(
+            int(r["filtration"])
+            for r in csv.DictReader(f)
+            if r["stem"] == "110" and not r["tau_torsion"]
+        )
+    assert Counter(s for s, _ in rows110()) == table
+
+
+def test_twelve_rows_of_the_stem_110_are_permanent() -> None:
+    ranges = json.loads((ROOT / "data/ext/stem-ranges-lwx-2.json").read_text())
+    n = sum(fate == "permanent" for _, fate in rows110())
+    assert [110, n, n] in ranges["rows"]
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_rows_of_the_stem_110_are_those_of_the_data_set() -> None:
+    """Row by row against Zenodo 14875701, S0_AdamsE2_ss.csv in LWX_DIR."""
+    path = Path(os.environ["LWX_DIR"]) / "S0_AdamsE2_ss.csv"
+    raw = path.read_bytes()
+    text = raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8-sig")
+
+    def fate(level: int) -> str:
+        if level == 9000:
+            return "permanent"
+        if level < 5000:
+            return f"hit {level}"
+        return f"supports {10000 - level}"
+
+    published = [
+        (int(r["s"]), fate(int(r["level"])))
+        for r in csv.DictReader(io.StringIO(text))
+        if r["stem"] == "110"
+    ]
+    assert rows110() == published
+
+
+NINE = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary109.lean"
+
+
+def rows109() -> list[tuple[int, str]]:
+    text = NINE.read_text(encoding="utf-8")
+    block = text[text.index("def rows109") : text.index("structure OverC")]
+    return [
+        (int(s), fate)
+        for s, fate in re.findall(
+            r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block
+        )
+    ]
+
+
+@functools.cache
+def motivic_table() -> dict[tuple[int, int], list[tuple[int, int]]]:
+    out: dict[tuple[int, int], list[tuple[int, int]]] = defaultdict(list)
+    with gzip.open(ROOT / "data/ext/motivic-c-large.csv.gz", "rt") as f:
+        for r in csv.DictReader(f):
+            if r["stem"] in ("108", "109"):
+                out[int(r["stem"]), int(r["filtration"])].append(
+                    (int(r["weight"]), int(r["tau_torsion"] or 0))
+                )
+    return out
+
+
+def motivic(stem: int, filtration: int) -> list[tuple[int, int]]:
+    """The classes over C at one position: weight, and the power of tau that kills it (0: none)."""
+    return motivic_table().get((stem, filtration), [])
+
+
+def test_the_rows_of_the_stem_109_count_the_classical_ext() -> None:
+    table = Counter(
+        {
+            s: n
+            for s in range(60)
+            if (n := sum(not torsion for _, torsion in motivic(109, s)))
+        }
+    )
+    assert Counter(s for s, _ in rows109()) == table
+
+
+def test_the_facts_over_c_for_the_stem_109() -> None:
+    """The fields of OverC on page 2 in weight 57, but for the differential: tau lowers the weight by 1, and a class of weight w is there in weight 57 as its
+    multiple by tau^(w - 57)."""
+
+    def order(stem: int, filtration: int, weight: int) -> int:
+        return sum(
+            w >= weight and (not t or w - weight < t)
+            for w, t in motivic(stem, filtration)
+        )
+
+    assert order(109, 5, 57) == 1  # card_M
+    assert order(108, 8, 57) == 0  # card_M_108_8
+    for place in [(109, 5), (108, 7), (108, 9), (108, 10)]:  # rho_injective
+        assert all(not t for _, t in motivic(*place))
+    assert order(109, 5, 58) == 0  # q_injective: no multiple of tau
+    # card_T: the cokernel of tau here, and its kernel on (108, 6) in weight 58
+    assert all(w - t != 57 for w, t in motivic(108, 6) if t)
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_rows_of_the_stem_109_are_those_of_the_data_set() -> None:
+    """The one open line is that of filtration 5, with d_2 = d_3 = d_4 = 0, and nothing open comes from the stem 110."""
+    raw = (Path(os.environ["LWX_DIR"]) / "S0_AdamsE2_ss.csv").read_bytes()
+    text = raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8-sig")
+    lines = list(csv.DictReader(io.StringIO(text)))
+    published, open_lines = [], []
+    for r in lines:
+        level = int(r["level"])
+        if r["stem"] == "109":
+            fate = (
+                "permanent"
+                if level == 9000
+                else f"hit {level}"
+                if level < 5000
+                else f"supports {10000 - level}"
+            )
+            published.append((int(r["s"]), fate))
+        if (
+            r["stem"] in ("109", "110")
+            and r["diff"] == "[NULL]"
+            and level > 5000
+            and level != 9000
+        ):
+            open_lines.append((r["stem"], r["s"], level))
+    assert rows109() == published
+    assert open_lines == [("109", "5", 9995)]
+    at_9 = [r for r in lines if (r["stem"], r["s"]) == ("108", "9")]
+    assert [r["level"] for r in at_9] == ["9998"]  # diff_108
+    assert at_9[0]["diff"] != "[NULL]"
+
+
+COMPLETE = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/CompleteStems.lean"
+
+
+def two_part(plain: str) -> Counter[int]:
+    """The exponents of the cyclic 2-groups in a value such as (Z/2)^3 + Z/24."""
+    out: Counter[int] = Counter()
+    for order, power in re.findall(r"\(?Z/(\d+)\)?(?:\^(\d+))?", plain):
+        n = int(order)
+        exponent = (n & -n).bit_length() - 1
+        if exponent:
+            out[exponent] += int(power or 1)
+    return out
+
+
+def atlas_two_parts() -> dict[int, list[Counter[int]]]:
+    """The 2-parts of the integral stable stems 1 to 90 that the atlas has as whole groups."""
+    atlas = yaml.load(
+        (ROOT / "data/atlas.yaml").read_text(), Loader=yaml.CSafeLoader
+    )
+    out: dict[int, list[Counter[int]]] = {}
+    for item in atlas["tables"] + atlas["entries"]:
+        if (
+            item.get("atlas") != "classical_stable"
+            or "three_primary" in item["id"]
+        ):
+            continue
+        for cell in item.get("cells") or [item]:
+            n = (cell.get("source") or {}).get("k")
+            plain = (cell.get("value") or {}).get("plain")
+            if (
+                isinstance(n, int)
+                and 0 < n <= 90
+                and plain
+                and "?" not in plain
+            ):
+                out.setdefault(n, []).append(two_part(plain))
+    return out
+
+
+def test_the_reader_gives_the_known_groups() -> None:
+    """The conclusions of the conditional theorems are the groups of the atlas, whose sources are others."""
+    text = COMPLETE.read_text(encoding="utf-8")
+    known = atlas_two_parts()
+    groups = re.findall(
+        r"Nonempty \(TwoPrimaryStem (\d+) ≃\+ \(Fin (\d+) → ZMod 2\)(?: × ZMod (\d+))?\)",
+        text,
+    )
+    assert len(groups) == 65
+    for n, r, top in groups:
+        found = Counter({1: int(r)}) + Counter(
+            {int(top).bit_length() - 1: 1} if top else {}
+        )
+        assert found in known[int(n)], n
+    orders = re.findall(r"Nat.card \(TwoPrimaryStem (\d+)\) = 2 \^ (\d+)", text)
+    assert [n for n, _ in orders] == ["45", "47", "51", "74", "81"]
+    for n, order in orders:
+        assert int(order) in [
+            sum(e * m for e, m in g.items()) for g in known[int(n)]
+        ], n
+
+
+def test_the_rows_of_the_complete_stems_count_the_classical_ext() -> None:
+    with gzip.open(ROOT / "data/ext/motivic-c-large.csv.gz", "rt") as f:
+        table: dict[int, Counter[int]] = defaultdict(Counter)
+        for r in csv.DictReader(f):
+            if not r["tau_torsion"]:
+                table[int(r["stem"])][int(r["filtration"])] += 1
+    found = re.findall(
+        r"stem := (\d+)\n  rows := (.*?)\n  image", COMPLETE.read_text(), re.S
+    )
+    assert len(found) == 70
+    for n, rows in found:
+        assert (
+            Counter(int(s) for s in re.findall(r"\((\d+), \.", rows))
+            == table[int(n)]
+        ), n
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_complete_stems_are_generated() -> None:
+    script = ROOT / "scripts/conditional_stems.py"
+    subprocess.run([sys.executable, script, os.environ["LWX_DIR"]], check=True)
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_rows_of_jump_0_are_the_maps_on_ext() -> None:
+    script = ROOT / "scripts/conditional_map.py"
+    subprocess.run([sys.executable, script, os.environ["LWX_DIR"]], check=True)
+
+
+def test_the_cards_of_the_hypotheses_are_up_to_date() -> None:
+    subprocess.run(
+        [sys.executable, ROOT / "scripts/conditional_cards.py"], check=True
+    )
+
+
+def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
+    """The fields of the structures that are hypotheses, and the two statements on extensions."""
+    folder = ROOT / "lean/AtlasOfSpheres/Theory/Conditional"
+    text = (ROOT / "research/conditional-inputs.yaml").read_text(
+        encoding="utf-8"
+    )
+    cards = {r["lean"].split("#")[1] for r in yaml.safe_load(text)["inputs"]}
+    for file, structure in [
+        ("ThreePrimary.lean", "PageInputs"),
+        ("Stem110.lean", "OnlyTwoAndThree"),
+        ("TwoPrimary109.lean", "OverC"),
+    ]:
+        body = (folder / file).read_text(encoding="utf-8")
+        body = body[body.index(f"structure {structure} ") :].split("\n\n")[0]
+        fields = set(re.findall(r"^  (\w+) :", body, re.M))
+        assert fields and {f"{structure}.{f}" for f in fields} <= cards
+    assert {
+        "Lift110",
+        "Lifts109",
+        "Doubles",
+        "TmfDetection",
+        "HasRows",
+    } <= cards
+    assert {
+        "ConvergesTo",
+        "Tower",
+        "CofibreRows.exact",
+        "Reading.not_hit",
+    } <= cards
+    assert {"CofibreMap", "MapRows", "MapRows.jump"} <= cards
+    assert {
+        "rows109",
+        "HasRowsExcept",
+        "LiftMap",
+        "lifts109",
+        "Stem109Two.diff_108",
+        "Stem109Two.tower",
+    } <= cards

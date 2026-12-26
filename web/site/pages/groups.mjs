@@ -30,7 +30,7 @@ import {
   titleHtml,
 } from "../links.mjs";
 import { REPO } from "../config.mjs";
-import { itemBadge, statusBadge, statusPhrase, verifBadge } from "../badges.mjs";
+import { groupBadges, itemBadge, statusPhrase, verifBadge } from "../badges.mjs";
 import { citeInline, citeRole, locatorHtml, SRC_SKIP } from "../sources.mjs";
 import { locMark } from "../console.mjs";
 import { noteBody, sameIdx, whyHtml } from "../notes.mjs";
@@ -123,7 +123,7 @@ function groupStatusHtml(a, c, v) {
     it?.verification?.level === v.x.verification ? { ...it.verification, note: "" } : { level: v.x.verification };
   const lq = leanOf(a, c, v.cand).lq;
   return (
-    `${statusBadge(v.x.status, ownValue(v.cand))} ${verifBadge(vf)}` +
+    `${groupBadges({ status: v.x.status, value: v.cand }, ownValue(v.cand))} ${verifBadge(vf)}` +
     (lq
       ? ` <a class="badge lean_proved" href="${leanHref(v.cand.origin_id, lq)}" title="This value's own Lean ` +
         'statement is proved, with no sorry and no axiom of its own.">proved in Lean</a>'
@@ -577,7 +577,7 @@ for (const [k, c] of STEM_CELLS) {
         .map((j) => `<a href="${stemUrl(j)}">π<sub>${j}</sub><sup>s</sup></a>`)
         .join(" · ") +
       ` · <a href="${atlasPath(a.id)}#by-stem">all stems</a>` +
-      `${k >= 84 && k <= 94 ? ' · <a href="/first-unknown-stable-stem/">the first unknown stem</a>' : ""}</p>`,
+      `${k >= 84 && k <= 95 ? ' · <a href="/first-unknown-stable-stem/">the first unknown stem</a>' : ""}</p>`,
   });
   groupPageCounts.stem++;
   if (thin) groupPageCounts.noindex++;

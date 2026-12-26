@@ -2,7 +2,8 @@
 
 **State:** done. Six whole groups are argued, each by our own unrefereed argument on printed sources, the tables of Lin–Wang–Xu (LWX)
 and Isaksen–Wang–Xu (IWX), and our own tables. Konrad decided on 2026-12-26 that they enter as "concluded here"; 85, 93, 94, 109 and 110 are
-in the atlas since then. 86 is not: the full LWX data leave its deciding differential open (§5). The detailed reports,
+in the atlas since then. A later round the same day settled the group in 86 (§10) and the 2-primary orders in 95, 96, 98 and 108 (§§11 to 13), again ours and unrefereed;
+Konrad decided on 2026-12-26 that these enter too. The detailed reports,
 code and runs are local (shared notes of the push, and `caches/stems-push/` on the larger disk), not in the repository.
 
 Konrad asked (2026-12-26) for ten routes worked in parallel, then five, then two, then one merge, with the goal of at least one stable
@@ -17,13 +18,13 @@ stem nobody has settled. Workers were background agents of one session (the app 
 | 110 | $(\mathbb{Z}/2)^8\oplus(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/3)^2$ | §3 | two further workers |
 | 85 | $(\mathbb{Z}/2)^5\oplus(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/3)^2$ | §4 | a second worker; no blind test of the mechanism |
 | 94 | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5\oplus(\mathbb{Z}/3)^2$ | §6 | a second worker, own readers; the order also by another session |
-| 86 | $(\mathbb{Z}/2)^4\oplus(\mathbb{Z}/8)^2\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5$ | §5 | one LWX row; one differential in $C2$ to confirm |
+| 86 | $(\mathbb{Z}/2)^4\oplus(\mathbb{Z}/8)^2\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5$ | §10 | a second worker, own readers; it repaired three steps |
 
 Nothing at $p\ge5$ beyond what the table shows. In 85 and 86 the published sources (IWX v3, Table 1) leave two groups each; 93 had its order
 ($2^8\cdot3^2\cdot5\cdot7$) and an open extension; 109 and 110 had their 2-primary parts in the atlas (our conclusions from LWX) and no
 3-primary group in print.
 
-Also reduced to one question each (§6): 98, 101, 104, 108; the order in stem 105 is settled ($2^6$, `stem-bounds.md` §6, ours). A 3-primary table for 111 to 158 and a gap in a 2025 paper at stem 129 (§7).
+Only the order at 2: 95 ($2^{16}$), 96 ($2^{10}$), 98 ($2^6$), 108 ($2^3$), §§11 to 13. Still reduced to one question each (§6): 101, 104; the order in stem 105 is settled ($2^6$, `stem-bounds.md` §6, ours). A 3-primary table for 111 to 158 and a gap in a 2025 paper at stem 129 (§7).
 
 ## 2. Stem 93
 - 2-primary: LWX leave no differential open; eight classes survive (filtrations 5, 10, 11, 13 three times, 14, 15).
@@ -69,7 +70,9 @@ Also reduced to one question each (§6): 98, 101, 104, 108; the order in stem 10
   known groups require. No case refutes it, but only 85 meets all hypotheses: there is still no positive test. Lemma 5.26 is used correctly.
   IWX print the weight 45 also in Table 6 (p. 112).
 
-## 5. Stem 86
+## 5. Stem 86: what was tried first
+The group is argued in §10; what stands here is the way to it, and how to read the data.
+
 - One extension is open: $2\{h_1x_{85,6}\}$ (row `2,86,7,0,[NULL],9997` of the LWX cofibre-sequence file).
 - LWX's machine row (86,14)[1] (a hidden $i$-extension of jump 1 into $C2$) closes it, which gives the first group of IWX Table 1.
   The only killers of the class in $C2$ that this needs to survive: $d_4$ on the lift of $g\,x_{66,7}$ at (87,11), and $d_{10}$ on
@@ -103,11 +106,11 @@ Also reduced to one question each (§6): 98, 101, 104, 108; the order in stem 10
 | Stem | 2-primary | The question |
 |---|---|---|
 | 94 | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$ (published range of the order $2^6$–$2^7$) | settled below; whether $y_{94,10}$ (= $e_5\in\mathrm{Ext}^{6,100}_{BP_*BP}$) is a permanent cycle stays open and is not needed |
-| 98 | $2^6$ or $2^7$ | $M_1h_2$: permanent, $d_7$ to $e_0gA$, or $d_8$ to $h_0^3h_3x_{91,11}$ |
+| 98 | $2^6$ | settled: $d_8(M_1h_2)=h_0^3h_3x_{91,11}$ (§11, ours, unrefereed); the group is open |
 | 101 | $2^6$ or $2^7$ | $d_9(x_{101,7})=g\Delta^2d_1$? zero if $g^2\Delta^2d_1$ (120,20) survives to $E_9$ |
 | 104 | $2^6$ or $2^7$ | $d_6(h_0h_3x_{97,7})=e_0g\,x_{66,7}$? |
 | 105 | $2^6$ | settled: $d_{12}(C_1)=0$ (`stem-bounds.md` §6, ours, unrefereed); the group is open |
-| 108 | $2^3$ or $2^4$ | $d_4(h_0x_{108,6})=h_0^2\Delta h_6g$? (= motivic $d_3(x_{108,7})=\tau h_1g_2H_1$) |
+| 108 | $2^3$ | settled: $d_4(h_0x_{108,6})=h_0^2\Delta h_6g$ (§12, ours, unrefereed); the group is open |
 
 **Stem 94 (worker c5, 2026-12-26; ours, unrefereed; in the atlas as `classical_stable_pi_94`):** $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$ at 2, without
 deciding $y_{94,10}$ (the reduction above is sufficient, not necessary). The element $D$ on $\Delta^3h_2c_1$ maps to 0 in $C\eta$ (LWX's $d_3$
@@ -130,7 +133,7 @@ with LWX in every bidegree checked; IWX Table 3 and Adams' symmetric products re
 differentials of the table undetermined. Results, all conditional:
 - 105: $C_1=\langle h_3,h_2,h_2g_3\rangle$ with zero indeterminacy, so by Moss $C_1$ is permanent and the order is $2^6$, if $h_2g_3$ is permanent
   (follows if $\Delta^3h_2c_1$ survives, w3) and some $Y$ detected by $h_2g_3$ has $\nu Y=0$ (open: hidden ν-extensions onto $e_0gA$ or $h_0^3h_3x_{91,11}$).
-- 98: $\langle h_2,h_1,h_1^2g_3\rangle=M_1h_2$ modulo $th_6$, zero indeterminacy, so $M_1h_2$ is permanent and the order is $2^7$, if $ph_6$ (96,5)
+- 98 (the condition fails, by §11): $\langle h_2,h_1,h_1^2g_3\rangle=M_1h_2$ modulo $th_6$, zero indeterminacy, so $M_1h_2$ is permanent and the order is $2^7$, if $ph_6$ (96,5)
   supports no differential (LWX leave $d_{11}$, $d_{14}$ open) and $\eta C=0$ for some $C$ detected by $h_1^2g_3$.
 - 108: $h_0x_{108,6}=\langle h_1,h_0,C_1\rangle$, but the determined $d_4(h_4g_3)$ crosses $h_0C_1$, so Moss does not apply. 101, 104: nothing.
 
@@ -174,3 +177,84 @@ from the relations: the monomials (class of the sphere times generator) that no 
 class of the sphere. Up to stem + filtration 110 this gives the published basis of $C2$ (1133 bidegrees) and $C\nu$ (1529) with the same order; for $C2\wedge C2$
 the dimensions fit its table of differentials in all 1551 bidegrees to 112, for CW_2_A_eta in all 2441 to 134. In $C2\wedge C2$ the image of the generator at
 (87,11) has an open $d_4$ too, so naturality into it does not decide stem 86.
+
+## 10. Stem 86: the group (2026-12-26; ours, unrefereed)
+
+**Claim.** The 2-primary part is $(\mathbb{Z}/2)^4\oplus(\mathbb{Z}/8)^2$; so the first of the two groups of §5. Written by one instance of Claude, repaired by a second one whose task was to refute it; the
+text below is the repaired version. The order $2^{10}$ and all other extensions are those of Isaksen–Wang–Xu (IWX, arXiv 2001.04511v3).
+
+*Notation for §§10 to 13.* $S$ is the 2-complete $\mathbb C$-motivic sphere, $\pi_{n,w}$ stem and weight, $i:S\to C\tau$ and $p:C\tau\to S^{1,-1}$ the maps of the cofibre of τ, $F^s$ the Adams filtration. "Our tables" are `data/ext/motivic-c-large.csv.gz` and the
+tables of $C\tau$ from `algnov`; products in $\pi_{*,*}(C\tau)$ are those of `algNovikov-machine.csv` (Zenodo 6987227), where they were needed compared with `algnov groups 98 8 62`. A class $n.s.k$ is class $k$ in stem $n$, filtration $s$ of our table.
+
+Let $\alpha\in\pi_{86,45}$ be detected by $\tau h_1x_{85,6}$ and $\beta=\eta\{\Delta^2x\}$ (filtration 14). The question is whether $\beta$ is divisible by 2.
+
+1. *$2\alpha$ is a multiple of a bracket.* $F^7\pi_{86,45}(C\tau)$ lies in $\eta\,\pi_{85,44}(C\tau)$ (computed). Write $i(\alpha)=\eta\xi$, $q=p(\xi)\in\pi_{84,45}$. Then $\tau q=0$ and $\eta q=0$. The classes of $\pi_{84,45}$ below filtration 11 that live in this weight, $\tau h_2c_1H_1$ and $Px_{76,6}$,
+   are free of τ-torsion, so $q\in F^{11}$. By juggling, $2\alpha\in\langle\tau,q,\eta\rangle2=\tau\langle q,\eta,2\rangle$, up to $2\tau\pi_{86,46}$.
+2. *$q=0$ or $q=\bar\kappa\rho$*, where $\rho\in\pi_{64,34}$ is detected by $h_2A'$ and $\eta\rho=0$. In $F^{11}\pi_{84,45}$ there are only $\tau h_2gA'$, $P^2h_1^5h_6$ and $M\Delta h_1d_0$; the last two do not occur, because η does not kill them (for $M\Delta h_1d_0$ by IWX, Theorem 5.68(1) with Lemma 5.76).
+   $\pi_{63,35}=0$, so ρ can be chosen with $i(\rho)=\nu A'$. Then $i(\eta\rho)=0$, so $\eta\rho$ is 0 or detected by $\tau B_{23}$, $\tau h_2B_{22}$ or a class of (65,13). The first two are excluded by $\nu\eta=0$, since $h_2\cdot h_2B_{22}=h_0h_2B_{23}$ and $h_2\cdot\tau B_{23}$ survive in these weights; the third by the
+   table of $C\eta$ of Lin–Wang–Xu (LWX), where a class over $h_2A'$ in (66,7) is permanent.
+3. *$\langle\rho,\eta,2\rangle$ is small.* Let θ be an element. $i(\theta)\in\langle A'\nu,\eta,2\rangle$, which contains $A'\langle\nu,\eta,2\rangle=0$, as $\pi_{5,3}=0$, and has no indeterminacy; so $\theta=\tau\theta'$. In $C\eta$, with $\tilde\rho$ over ρ and $\tilde2\in\pi_2(C\eta)$ over 2, the image of θ is $2\tilde\rho-\tilde2\rho$, of filtration at least 9.
+   So θ is not detected by $\Delta_1h_3^2$ or $h_0x_{66,7}$, whose images in $C\eta$ survive. Of weight at least 36 there remain $\tau h_1B_{23}$ (11) and $\tau^2d_0e_0m$ (15): classically $\theta\in F^{11}$.
+4. *$\bar\kappa\theta=0$ classically*, because it lies in $F^{15}\pi_{86}=0$. For this two classes must die. $d_0x_{72,18}$ (86,22): $h_1$ times it is (87,23)[0], on which LWX have a $d_4$ that is not 0; so $d_4(d_0x_{72,18})\ne0$. $jB_4$ (86,16): **IWX, Lemma 5.78**, $d_6(\tau\Delta h_1H_1)=\tau M\Delta h_0^2e_0$.
+5. *Conclusion.* So $2\alpha\in2\tau\pi_{86,46}$, which is generated by $2\delta$ with δ detected by $h_2h_6g$ (or by $h_2h_6g+h_1^2f_2$, if $h_1^2f_2$ does not survive in weight 46); $2\alpha=2k\delta$ with $k$ even, and $\alpha'=\alpha-k\delta$ has order 2. The generators have the orders 2 ($h_4h_6c_0$; IWX, Lemma 7.47), 2 ($h_1^2f_2$),
+   8 (δ), 2 ($\alpha'$), 8 ($h_0^3h_6i$), 2 (β), with product $2^{10}$: the sum is direct.
+
+*What it does not say.* $\alpha'$ is detected by $h_1x_{85,6}$ or by $h_1x_{85,6}+h_0h_2h_6g$. The second possible target in IWX's Table 17, $Ph_1h_6d_0$, stays open for the element on $h_1x_{85,6}$ itself; the group does not depend on it.
+
+*Weak points.* (a) Lemma 5.78. LWX leave its differential open, and the crossing condition of Moss's theorem is not discussed in its proof. Without it the order would be $2^{11}$ and the group open. (b) The blind test on eight known cases of this shape to stem 87 gave four right answers, four without an answer and none wrong; all four right ones say that there is
+no extension, so the method has not yet found one that exists. (c) LWX's tables fit both groups.
+
+## 11. Stem 98: the order $2^6$ (2026-12-26; ours, unrefereed)
+
+**Claim.** $d_8(M_1h_2)=h_0^3h_3x_{91,11}$ (99,7) → (98,15). LWX leave 7 permanent classes in stem 98 and only $M_1h_2$ open; so the order is $2^6$. Read by a second instance with the task to refute it, which repaired steps 4 and 5.
+
+Let $X=h_0^2x_{100,10}$ (100,12) in weight 54, and $M\in\pi_{99,53}(C\tau)$ detected by $M_1h_2$.
+
+1. *$\eta M$ contains $i(X)$*: the machine table; and independently `algnov`'s table of $C\eta$ modulo τ, where the lift of $M$ to the top cell, in (101,7), has a $d_5$ to the image of $X$.
+2. *$X$ of weight 54 supports a $d_4$, onto $M^2h_1c_0$* (99,16). LWX have $d_5(X)=Ph_1M^2$ (99,17) classically (proof row 2411536). In weight 54 the group (99,17) is 0, so if $d_2$, $d_3$, $d_4$ of $X$ were 0 there, so would $d_5$ be, also classically. The $d_2$ and $d_3$ are 0. The printed Generalized Leibniz Rule (arXiv 2412.10879v2, Theorem 6.1)
+   does not cover the row, because $h_2x_{96,15}$ crosses; this crossing has weight 52 and would give a classical $d_4$ that is not there.
+3. *If $W\in\pi_{100,54}(C\tau)$ is detected by $i(X)$, alone or with $i(100.12.1)$, then $p(W)$ is detected by 99.14.0* $=h_1^5h_6d_0e_0$: otherwise $p(W)\in F^{17}$, and $W$ would lift to the sphere modulo the 17th stage of the Adams tower, against step 2.
+4. So $\eta p(M)=p(\eta M)$ is detected by 99.14.0, and $p(M)\ne0$ lies in filtration 7 to 13 of $\pi_{98,54}$, where only 98.10.0 $=D_1h_3^2d_1$ and 98.13.0 $=h_1^4h_6d_0e_0$ live. With the classes $N$ and $K$ of filtration 9 and 10 in $\pi_{99,53}(C\tau)$ one finds elements in the image of $p$ on both.
+5. $M^2$ detects $\theta_{4.5}^2$ (IWX, Lemmas 5.31 and 7.144), so $h_0^3h_3x_{91,11}=M^2c_0$ is permanent, detecting $b=\epsilon\theta_{4.5}^2\in\pi_{98,53}$ if it is not hit. In $C\tau$ it is hit, by a $d_5$ on $h_2^2x_{93,8}$ (two tables). So $i(b)$ is 0 or the class of filtration 51. That one goes under $p$ to $\sigma\mu_9^{10}\in\pi_{97,54}$, which is not 0 by
+   **Andrews–Miller, arXiv 1710.08018v1, Theorem 8.1** (p. 15): $\pi_{*,*}(\eta^{-1}S)=\mathbb F_2[\eta^{\pm1},\sigma,\mu_9]/(\sigma^2)$. As $pi=0$, $i(b)=0$ and $b=\tau c$. After subtraction of elements that τ kills (step 4), $c$ is detected by 98.14.1, and then τc by $e_0gA$ in filtration 14, or has filtration at least 16. Both contradict filtration 15.
+6. So $M^2c_0$ or $e_0gA$ is hit. LWX leave only $M_1h_2$ as a source: one class dies in either case. That $d_7(M_1h_2)=e_0gA$ does not occur is LWX's row 2052743, from the cofibre of 2; so it is the $d_8$.
+
+*Weak points.* (a) The two machine rows behind $d_5(X)$: $d_3(h_0x_{97,10})$ and $d_3$ on (100,14)[0] in $C\nu$ (proof rows 293060 and 1978910). (b) The blind tests of single steps gave few firm answers, all right.
+*What would refute it:* $x_{101,8}[0]$ permanent or with another differential than $d_4$ onto $X[0]$ in the complex CW_eta_nu; or $d_6(x_{99,9}[0])\ne M^2c_0[0]$ in $C\nu$. LWX leave both open.
+
+## 12. Stem 108: the order $2^3$ (2026-12-26; ours, unrefereed)
+
+**Claim.** $h_0x_{108,6}$ (108,7) is not a permanent cycle. LWX leave four permanent classes in stem 108, one of which $D_{11}$ (109,5) kills (IWX's table of $C\tau$), and only $h_0x_{108,6}$ open. So the order is $2^3$.
+
+**Lemma.** Let $a\in\mathrm{Ext}(S)$ have $d_2(a)=b$, with $h_0b=0$, and let $x=h_0a$. If $x$ is a permanent cycle, then some class $z\in\mathrm{Ext}(C2)$ over $b$ is a permanent cycle.
+
+*Proof.* Let $S_k$ be the Adams tower and $s$ the filtration of $a$. Lift $a$ to $\tilde a\in\pi(S_s/S_{s+2})$ with boundary $y\in\pi(S_{s+2})$ detected by $b$. Multiplication by 2 factors through $m:S_k\to S_{k+1}$. So $m(\tilde a)\in\pi(S_{s+1}/S_{s+3})$ is detected by $x$ and has the boundary $m(y)\in\pi(S_{s+3})$. If $\xi\in\pi(S_{s+1})$ is detected by $x$, then
+(after a change of ξ by a boundary) $m(\tilde a)-\xi$ comes from $h\in\pi(S_{s+2}/S_{s+3})$. So $m(y)$ is the boundary of $h$, and its image $2y$ in $\pi(S_{s+2})$ is 0. Hence $y$ lifts to $\pi(C2\wedge S_{s+2})$, and the lift is detected by a class over $b$. ∎
+
+*Application.* $a=x_{108,6}$ has $d_2(a)=h_0x_{107,7}=b$ (LWX), $h_0b=0$. $\mathrm{Ext}(C2)$ in (108,8) has dimension 1, so $z$ is unique. In $\mathrm{Ext}(C2)$ one has $h_2z=i(x_{111,9,2})$. In the sphere $d_5(x_{111,9,2})=h_2x_{107,13}$ (LWX, proof row 2419585), and the image of this target in $C2$ is not hit earlier. So $h_2z$ is not permanent, and
+neither is $z$; LWX also have $d_5(z)$ directly (row 2434786). By the lemma $h_0x_{108,6}$ is not permanent. That the differential is $d_4$ onto $h_0^2\Delta h_6g$ (107,11) follows over $\mathbb C$, where a second, longer argument through $C\tau$ gives the same.
+
+*Tests.* The lemma for 2, η, ν and σ on all classes to stem 90: 334 cases in which $x$ is permanent, and never a contradiction; 134 in which it says that $x$ dies, all right. To stem 126 it contradicts no row of LWX, and $h_0x_{108,6}$ is the only class open there that it decides. About 550 further cases were not evaluated. LWX's own rules are close to the lemma, so
+the agreement is less independent than it looks.
+
+*Weak point.* The machine row $d_5(x_{111,9,2})=h_2x_{107,13}$. *What would refute it:* $d_3(h_3x_{99,7}[2])=0$ in $C\eta$, which LWX leave open.
+
+## 13. Stems 95 and 96: the orders $2^{16}$ and $2^{10}$ (2026-12-26; ours, unrefereed)
+
+**Claim.** $x=\Delta_1g_2$ (96,8) is a permanent cycle. With $h_2g_3$, $h_1x_{94,8}$ and $ph_6$ (`stem-bounds.md` §6) nothing is open any more in these stems: 16 classes in stem 95, 6 of them the image of J, and 10 in stem 96. Read by a second instance with the task to refute it.
+
+LWX leave $d_3$ into (95,11), $d_8$ into (95,16) and $d_{11}$ into (95,19). Let $A=h_2x_{92,10}$ and $B=h_0x_{95,10}$ in (95,11); $\hat x\in\pi_{96,50}(C\tau)$ detected by $i(x)$.
+
+1. *If $d_3(x)=0$, then $x$ is permanent.* $p(\hat x)$ has weight 51. In filtration 11 it cannot be on $A$, $B$ or $A+B$, since τ times it would have to be hit. In 12 to 19 there is nothing permanent of this weight that survives: 95.12.0 and 95.14.1 are hit; τ·95.16.1 is classically $\Delta h_2^2Mg$, which supports a $d_4$; $\tau^5g^3m$ supports a $d_4$ over $\mathbb C$, from $d_4$ on $g^2m$. So $p(\hat x)\in F^{20}$. The only possible crossing, 96.6.0, has
+   no target. So $d_8$ and $d_{11}$ are 0. As $h_2x$ is permanent and $h_2A\ne0$ survives to $E_3$, $d_3(x)$ is 0 or $\tau B$.
+2. *Assume $d_3(x)=\tau B$.* Then $b=p(\hat x)$ is detected by $B$, and $\eta\,i(b)\ne0$ in filtration exactly 13: in `algnov`'s table of $C\eta$ modulo τ a $d_3$ says that η times an element on $i(B)$ is this class; the σ-products of the machine table say the same.
+3. $h_1x$ is permanent in weight 51; let $z$ be detected by its τ-free part 97.9.1. Then $i(z)=\eta\hat x+\delta G+h$ with $\delta\in\{0,1\}$, $G$ the class of filtration 11 in $\pi_{97,51}(C\tau)$ and $h$ in filtration 51. Apply $i\circ p$: $0=\eta\,i(b)+\delta\,ip(G)$ up to filtration 51. So $\delta=1$.
+4. In $\pi_{98,52}(C\tau)$ the element $\eta^2\hat x$ is 0 up to filtration 52, and $\eta G$ has filtration 12 (both tables, for every choice of $\hat x$ and $G$). So $i(\eta z)$ has filtration exactly 12.
+5. Therefore $\eta z$, up to τ times an element on 98.10.1, is detected by τ·98.11.1, classically $h_2x_{95,10}$: nothing else of weight 52 in filtration 9 to 12 survives, and in $F^{13}$ the image would have higher filtration.
+6. The image of $h_2x_{95,10}$ in $\mathrm{Ext}(C\eta)$ is not 0, and nothing hits it. So $\eta z$ has a nonzero image in $\pi_{98}(C\eta)$, but the composite $S\xrightarrow{\eta}S\to C\eta$ is 0. Contradiction; so $d_3(x)=0$.
+
+*A consequence.* $h_3\Delta_1g_2$ (103,9) is a product of permanent cycles. It was the only open class that could hit something in stem 102, so the order there is $2^9$, and the lower end in stem 103 rises to $2^8$. `scripts/tables/ext_published_ranges.py` counts with it.
+
+*Weak points.* (a) In step 6 the critical source is $x_{99,7}[0]$ in (99,7) of $C\eta$. That its $d_4$ does not hit $h_2x_{95,10}$ is a machine row of LWX (2528046, with 207627 and 2467966 behind it); equivalently, η times an element detected by $d_0gh_6$ is not detected by $h_2x_{95,10}$. We followed the rows and found no fault, but have no proof of our own.
+(b) The permanence of 97.9.1 over $\mathbb C$ is from our engine. (c) The blind test is thin: two known cases right, none wrong, the others without an answer, and no known case to stem 90 reaches a verdict through the steps 4 to 6. (d) If $ph_6$ were not permanent, the orders would be $2^{15}$ and $2^9$.
+*What would refute it:* a $d_3$ on $i(\Delta_1g_2)$ in $C\nu$ or $C\sigma$, or on $h_3\Delta_1g_2$ in the sphere. LWX leave these open.

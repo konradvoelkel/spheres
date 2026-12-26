@@ -28,6 +28,7 @@ from .candidates import (
     covers,
     incomplete,
     loc_rank,
+    order_width,
     passed,
     rank_on,
     ranked,
@@ -858,6 +859,7 @@ class Atlas:
                     ORIGIN_RANK[c.origin],
                     1 if c.status == "announced" else 0,
                     min(c.specificity.values(), default=99),
+                    order_width(c),  # the narrower of two orders is shown
                     c.origin_id,
                 )
             )

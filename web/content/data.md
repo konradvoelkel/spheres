@@ -32,6 +32,8 @@ At the odd primes p = 3, 5, 7, 11, 13, 17, 19 and 23 the files are `/data/ext/ad
 
 The tables of Belmont and Isaksen over ℝ ([Over ℝ](/ext/motivic-r/)) are in [motivic-r-belmont-isaksen.json](/data/ext/motivic-r-belmont-isaksen.json): per table its number in the paper, the locator, `columns`, and rows with stem, filtration, weight, the class and its target in TeX. The factor ρʳ of a Bockstein differential is left out there, as in print. [motivic-r-2.json](/data/ext/motivic-r-2.json) has the Bockstein differentials that our own program finds, without names: stem, filtration and weight of the source, the length r, and how many there are. [motivic-r-generators-2.json](/data/ext/motivic-r-generators-2.json) has the generators of Ext over ℝ ([classes and charts](/ext/motivic-r/classes/)): coweight, stem, filtration, the power of ρ that kills the generator, the names of the class over ℂ, and the products with h₀ and h₁ as sums of [stem, number, power of ρ].
 
+The part of the negative cone in Ext over C₂ ([Over C₂](/ext/c2/)) is in [c2-2.json](/data/ext/c2-2.json), with the number of classes in each stem and coweight; the tables of Guillou and Isaksen about it are in [c2-guillou-isaksen.json](/data/ext/c2-guillou-isaksen.json). Their fields say what the columns mean.
+
 ## The results and the sources
 
 [atlas.json](/atlas.json) is the atlas as it is written: its entries, families, rules, source tables, map rules, references, notes and open problems, under the ids the cells files use for `origin`, `root` and `sources`. Its schema: [atlas.schema.json](/atlas.schema.json). The works cited are also in one BibTeX file, [spheres.bib](/data/spheres.bib). The Lean targets, with their statements: [/lean/targets.json](/lean/targets.json).
