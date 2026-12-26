@@ -4,6 +4,7 @@ Exponents e of the order 2^e of the 2-primary part. A sum adds them; A -> B -> C
 A -> B -> C exact at B, e(A) >= e(B) - e(C).
 """
 
+import re
 from pathlib import Path
 
 from atlas.candidates import ranked
@@ -38,6 +39,13 @@ def test_the_twelve_narrowed_orders() -> None:
         }
 
     e |= orders("baer_orders_stems_33_50")
+    # the groups read off Baer's last page: their orders are his
+    for c in tables["unstable_last_page_groups_stems_36_45"]["cells"]:
+        log = sum(
+            int(m[2] or 1) * int(m[1]).bit_length() - int(m[2] or 1)
+            for m in re.finditer(r"Z/(\d+)\)?(?:\^(\d+))?", c["value"]["plain"])
+        )
+        e[c["target"]["n"], c["source"]["i"]] = (log, log)
 
     def total(*keys: tuple[int, int]) -> Range:
         return sum(e[k][0] for k in keys), sum(e[k][1] for k in keys)

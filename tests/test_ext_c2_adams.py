@@ -101,8 +101,9 @@ def test_the_classical_stems_in_coweight_0() -> None:
     ker(rho) and of rho T come from the sequence in coweight 1."""
 
     def kernel(s: int) -> int:
-        return CLASSICAL[s - 1] - (
-            ROWS[s, 1]["log2_order"] - ROWS[s + 1, 1]["rank_of_rho"]
+        return int(
+            CLASSICAL[s - 1]
+            - (ROWS[s, 1]["log2_order"] - ROWS[s + 1, 1]["rank_of_rho"])
         )
 
     for s in range(6, 17):
