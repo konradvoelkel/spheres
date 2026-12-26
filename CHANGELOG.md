@@ -5,6 +5,15 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- **118 more unstable groups, of which only the order was known**: 57 just before the stable range in the stems 35 to 87 (after Thomeier, 1966), among them the three next to the Kervaire class in stem 62, and 61 at the prime 3 in the stems 58 to 78
+  (after Toda, 2003). 70 of them are conclusions of ours that nobody has refereed, and say so. And 52 more orders at 2, for spheres from $S^{36}$ on, after Baer (2026).
+- **Names for 3122 more generators.** At the prime 3 the unstable stems 46 to 79 after Toda (2003), except for 11 groups that the pages name; the stable stems 62 to 84 and 87 to 92 from the published $E_\infty$-page of Isaksen, Wang and Xu, corrected by the
+  computations of Lin, Wang and Xu. In stem 32 the last two names of Miyauchi and Mukai are matched with ours, by an argument of our own.
+- **Stable stems over ℝ**: 22 groups and 24 orders in the stems 14 to 26 of Milnor–Witt degrees 8 to 11, where the atlas had nothing. Our program now computes all products in Ext over ℝ and, with the published differentials and extensions of Belmont and Isaksen, the
+  last page of the Adams spectral sequence. It reproduces the 95 groups known before.
+- **Stable stems beyond 90, at the prime 2.** The order in stem 94 is $2^7$, by an argument of ours that nobody has refereed. For 48 of the stems 91 to 173 the range is narrower: the image of J, what $tmf$ sees, $\theta_6$ and $\eta_7$ now count at the lower end.
+  `research/stems-beyond-90.md` lists for every stem from 94 to 127 which differentials are open.
+- The 144-periodic families of elements of order 3 now cover 35 classes of stems (31 before), with Carrick and Davies as the source for the new ones; in the stems ≡ 3 mod 4 they lie outside the image of J.
 - **The documents put in order, so that people can maintain the atlas without an assistant.** New: `docs/MAINTENANCE.md` (release, deploy, go back, raise the pins, recover), `data/ext/README.md` (how each computed table was made),
   `docs/DECISIONS.md` (in place of `DEVELOPMENT_PLAN.md`), `research/README.md` (a line for each note). `SPEC.md` says only what holds now, with its section numbers unchanged. The log of checks has a file for each day in
   `docs/verification/`. Finished notes are deleted; git has them, for example `git show 506d09df:research/lean-track-plan.md`; nine plans for Lean are now one, `research/lean-plan.md`.

@@ -13,7 +13,7 @@ from atlas.checks_elements import combination
 from atlas.loader import load_plain
 
 ROOT = Path(__file__).resolve().parent.parent
-LAST = {3: 45, 5: 42, 7: 42, 11: 42, 13: 42, 17: 42, 19: 42}
+LAST = {3: 79, 5: 42, 7: 42, 11: 42, 13: 42, 17: 42, 19: 42}
 Groups = dict[tuple[int, int, int], dict[str, dict[str, Any]]]
 # the stems of the stable classes in Toda's names P(Q^m(x)) and P(\\bar Q^m(x))
 STEMS = {
@@ -27,7 +27,30 @@ STEMS = {
     "\\beta_1^3": 30,
     "\\beta_1\\beta_2": 36,
     "\\varepsilon'": 37,
+    "\\varepsilon_1": 38,
+    "\\alpha_2": 7,
+    "\\alpha_1\\beta_1\\beta_2": 39,
+    "\\beta_1^4": 40,
+    "\\varepsilon_2": 42,
+    "\\varphi": 45,
+    "\\alpha_1\\varepsilon_2": 45,
+    "\\beta_1^2\\beta_2": 46,
+    "\\beta_1\\varepsilon'": 47,
+    "\\alpha_1\\beta_1^2\\beta_2": 49,
+    "\\beta_1^5": 50,
+    "\\beta_2^2": 52,
+    "\\alpha_1\\beta_2^2": 55,
+    "\\beta_1^3\\beta_2": 56,
+    "\\beta_1^2\\varepsilon'": 57,
+    "\\alpha_1\\beta_1^3\\beta_2": 59,
+    "\\beta_1\\beta_2^2": 62,
+    "\\alpha_1\\beta_1\\beta_2^2": 65,
+    "\\lambda": 68,
+    "\\beta_1^2\\beta_2^2": 72,
+    "\\mu": 75,
+    "\\alpha_1\\beta_1^2\\beta_2^2": 75,
 }
+CLASS = r"(\\bar )?Q\^\{(\d+)\}\(((?:[^()])+)\)"
 
 
 @pytest.fixture(scope="module")
@@ -49,6 +72,17 @@ def groups(data: dict[str, Any]) -> Groups:
             g[e["name"]] = e
     assert {p for p, _, _ in out} == set(LAST)
     return out
+
+
+@pytest.fixture(scope="module")
+def left_out(data: dict[str, Any]) -> set[tuple[int, int, int]]:
+    """The groups that the tables of generators say they do not list, as (p, n, k)."""
+    return {
+        (t["localization"]["at"], n, row["k"])
+        for t in data["element_tables"]
+        for row in t.get("left_out") or []
+        for n in row["n"]
+    }
 
 
 def orders(g: dict[str, dict[str, Any]]) -> list[int]:
@@ -75,10 +109,14 @@ def at(p: int, plain: str) -> list[int]:
 
 @pytest.mark.parametrize(
     ("p", "cells"),
-    [(3, 600), (5, 300), (7, 300), (11, 300), (13, 300), (17, 300), (19, 300)],
+    [(3, 1390), (5, 300), (7, 300), (11, 300), (13, 300), (17, 300), (19, 300)],
 )
 def test_orders_are_the_values(
-    data: dict[str, Any], groups: Groups, p: int, cells: int
+    data: dict[str, Any],
+    groups: Groups,
+    left_out: set[tuple[int, int, int]],
+    p: int,
+    cells: int,
 ) -> None:
     """Every concrete value of the atlas, integral or completed at p; an infinite summand alone is not listed from 5 on."""
     seen = set()
@@ -101,6 +139,9 @@ def test_orders_are_the_values(
             k = c["source"]["i"] - n
             if not (1 <= k <= LAST[p] and 2 <= n <= k + 2):
                 continue
+            if (p, n, k) in left_out or c["value"]["plain"] == "?":
+                assert (p, n, k) in left_out and (p, n, k) not in groups
+                continue
             want = at(p, c["value"]["plain"])
             got = orders(groups.get((p, n, k), {}))
             if p > 3 and want == [0]:
@@ -110,7 +151,9 @@ def test_orders_are_the_values(
     assert len(seen) >= cells, len(seen)
 
 
-def test_suspensions(groups: Groups) -> None:
+def test_suspensions(
+    groups: Groups, left_out: set[tuple[int, int, int]]
+) -> None:
     """On an even sphere the suspensions from the odd sphere below split off, and the Whitehead products die; a multiple
     respects the orders; the double suspension is onto the stable group from the first sphere on where the orders allow it."""
     for p in LAST:
@@ -122,7 +165,7 @@ def test_suspensions(groups: Groups) -> None:
                 continue
             for x, e in g.items():
                 if "suspends_to" not in e:
-                    assert n == k + 2, x
+                    assert n == k + 2 or (p, n + 1, k) in left_out, x
                     continue
                 for c, up in combination(e["suspends_to"], names):
                     assert up in groups[p, n + 1, k], x
@@ -135,11 +178,15 @@ def test_suspensions(groups: Groups) -> None:
                     assert e["suspends_to"] == "0", x
 
 
-def test_even_spheres(groups: Groups) -> None:
+def test_even_spheres(
+    groups: Groups, left_out: set[tuple[int, int, int]]
+) -> None:
     """pi_i(S^2m) is pi_{i-1}(S^{2m-1}) plus pi_i(S^{4m-1}), the second by the Whitehead product."""
     for p, last in LAST.items():
         for k in range(1, last + 1):
             for m in range(1, k // 2 + 2):
+                if (p, 2 * m, k) in left_out:
+                    continue
                 here = groups.get((p, 2 * m, k), {})
                 below = groups.get((p, 2 * m - 1, k), {}) if m > 1 else {}
                 k1 = k - 2 * m + 1
@@ -150,20 +197,46 @@ def test_even_spheres(groups: Groups) -> None:
                 assert orders(here) == sorted(orders(below) + other), (p, m, k)
 
 
-def test_names_with_p_have_their_degree(groups: Groups) -> None:
+def test_names_with_p_have_their_degree(
+    groups: Groups, left_out: set[tuple[int, int, int]]
+) -> None:
     """P is defined on Q_2^{2m-1}, where Q^m(x) has degree 6m-3+|x| and its partner one more, and E^2 P = 0."""
     seen = 0
     for (_, n, k), g in groups.items():
         for x, e in g.items():
-            if m := re.fullmatch(r"P\((\\bar )?Q\^\{(\d+)\}\((.+)\)\)", x):
+            if m := re.fullmatch(rf"P\({CLASS}\)", x):
                 bar, i, xi = m[1], int(m[2]), m[3]
                 assert n == 2 * i - 1, x
                 assert n + k == 6 * i - (2 if bar else 3) + STEMS[xi], x
-                assert (
-                    groups[3, n + 1, k][e["suspends_to"]]["suspends_to"] == "0"
-                )
+                if (3, n + 1, k) not in left_out:
+                    up = groups[3, n + 1, k][e["suspends_to"]]
+                    assert up["suspends_to"] == "0", x
                 seen += 1
-    assert seen >= 30
+    assert seen >= 130
+
+
+def test_classes_in_the_notes_have_their_degree(groups: Groups) -> None:
+    """Where a note gives the Hopf invariant of an element, or the class it comes from under P, the degrees fit; and
+    every generator of the stems 46 to 79 that is not of the unstable alpha family starts and ends as in Toda's diagrams."""
+    hopf = images = 0
+    for (p, n, k), g in groups.items():
+        for x, e in g.items():
+            note = e.get("note") or ""
+            for m in re.finditer(rf"\$H\((.+?)\)={CLASS}\$", note):
+                assert (p, m[1]) == (3, x), x
+                i, bar = int(m[3]), bool(m[2])
+                assert n == 2 * i + 1, x
+                assert n + k - 3 == 6 * i - 3 + bar + STEMS[m[4]], x
+                hopf += 1
+            if "double suspension of" in note:
+                continue
+            for m in re.finditer(rf"P\({CLASS}\)", note):
+                i, bar = int(m[2]), bool(m[1])
+                assert n == 2 * i - 1, x
+                assert n + k == 6 * i - 3 + bar + STEMS[m[3]], x
+                images += 1
+    assert hopf >= 55
+    assert images >= 10
 
 
 def test_stable_groups(data: dict[str, Any], groups: Groups) -> None:
@@ -178,11 +251,15 @@ def test_stable_groups(data: dict[str, Any], groups: Groups) -> None:
                     and (p := next((q for q in LAST if e["order"] % q == 0), 0))
                 ):
                     stable[p, e["source"]["k"]].append((e["name"], e["order"]))
+    renamed = {(75, "\\mu"): "x_{75}"}  # Toda's name; our mu lies in stem 9
     top = max(k for _, k in stable)
     for p in LAST:
         for k in range(1, min(LAST[p], top) + 1):
             got = [
-                (re.sub(r"\(\d+\)", "", x), e["order"])
+                (
+                    renamed.get((k, y := re.sub(r"\(\d+\)", "", x)), y),
+                    e["order"],
+                )
                 for x, e in groups.get((p, k + 2, k), {}).items()
                 if "[" not in x
             ]

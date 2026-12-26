@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "ext"
 TOP = 60
 STEMS = 60  # the stems whose classes are counted beyond t = TOP
+EINFTY = 95  # the last stem of the E_infinity page (Isaksen, Wang and Xu claim it complete to stem 90)
 
 IWX = {
     "authors": "Daniel C. Isaksen, Guozhen Wang, Zhouli Xu",
@@ -53,7 +54,7 @@ def _changes(what: str) -> str:
 
 
 def iwx_einfty(src: Path) -> dict[str, Any]:
-    """The classical E_infinity page in the stems 30 to STEMS; `scripts/low_stems.py` has our own for the stems before."""
+    """The classical E_infinity page in the stems 30 to EINFTY; `scripts/low_stems.py` has our own for the stems before."""
     with (src / "Adams-classical-Einfty.csv").open(
         newline="", encoding="utf-8"
     ) as fh:
@@ -69,12 +70,12 @@ def iwx_einfty(src: Path) -> dict[str, Any]:
                 ),
             ]
             for r in csv.DictReader(fh)
-            if 30 <= int(r["stem"]) <= STEMS
+            if 30 <= int(r["stem"]) <= EINFTY
         ]
     return {
         **IWX,
         "file": "Adams-classical-Einfty.csv",
-        "changes": f"cut to the stems 30 to {STEMS}; columns stem, Adams filtration, name, and info and target of the extensions by h0, h1 "
+        "changes": f"cut to the stems 30 to {EINFTY}; columns stem, Adams filtration, name, and info and target of the extensions by h0, h1 "
         "and h2 (info h: hidden, p: not known)",
         "columns": [
             "stem",

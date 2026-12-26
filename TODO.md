@@ -203,11 +203,9 @@ the atlas, not an item here.
   2026-12-07.
 - [ ] New literature: until the weekly stage of the leads pipeline runs, go through the daily leads by hand (read up to
   2026-12-25) and hand what is relevant to the literature campaign.
-- [ ] Baer 2026 (arXiv 2609.23984; SPEC §2.3.2), what is left: the 127 groups for $n\geq36$ (the window reaches them since 2026-12-25; 83 of them have a value from Thomeier, with the same order); the groups behind the orders, where a source gives them
-  (first the joint work with Balderrama, Belmont and Isaksen that the paper announces for the metastable groups).
-- [ ] Near-stable groups after Thomeier (`thomeier_near_stable_orders_38_87`), what is left: the groups behind the 51 orders. For $r\equiv3$ and $7$ mod 8 his theorems give them where $[\nu_{r-2},\iota_{r-2}]$ is not divisible by 2; a source for that condition has to be read.
-- [ ] Toda 2003 at 3, what is left: the extensions behind the 61 orders in `toda_2003_3_primary_orders_58_78`; four groups in the stems 76 and 77 ($S^5$ depends on a case
-  that he leaves open, on $S^7$ the extension is open); the cells $(5,79)$ and $(17,77)$, where table 6.5 and Theorem 6.4 differ.
+- [ ] Baer 2026 (arXiv 2609.23984; SPEC §2.3.2), what is left: the groups behind the orders, where a source gives them (first the joint work with Balderrama, Belmont and Isaksen that the paper announces for the metastable groups).
+- [ ] Toda 2003 at 3, what is left: the groups in the cells $(5,76)$ (a case that he leaves open), $(5,77)$, $(7,76)$ (the extension), $(5,79)$ and $(17,77)$ (table 6.5 and Theorem 6.4 differ); their generators and those of the even spheres that contain them (11 cells, `left_out`).
+  $\pi_{117}(S^{39})$, just outside our table, would be $(\mathbb{Z}/3)^2$ at 3.
 - [ ] $C_2$-unstable atlas, beyond the equivariant degree (in since 2026-12-08): low stems. An arXiv search
   (2026-12-08) found no further unstable values; tom Dieck II.4 gives none for $p-q\leq1$.
 - [ ] Explicit rational stems over Spec ℤ (proposal C-25): DFJK Cor. 6.2 with Borel 1974 and Soulé 1979 gives
@@ -220,15 +218,15 @@ the atlas, not an item here.
   2-primary summands outside the image of J and the $\mu$ family from stem 30 on ($\mathbb{Z}/8$ in 44; $\mathbb{Z}/4$ in 34,
   38, 40, 60; the many $\mathbb{Z}/2$: Adams spectral sequence, tmf where a source says so). The 3-primary classes of
   stems 31–80 have their note since 2026-12-08.
-- [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at 3 from stem 46 on (Toda 2003, Theorems 5.4 to 6.4), and at 2 in stem 33 from $S^{10}$ on, where the groups are not known;
-  the stable stems from 61 on (the data of Isaksen, Wang and Xu reach stem 95), and 30 to 60 by our own computation; which combinations of $\kappa_1$, $\{q\}$ and $\eta_5$ the elements $\overline{\nu\bar\kappa}$ and $\bar{\bar\sigma}$ of Miyauchi and Mukai are (stem 32); the motivic stems.
+- [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at 3 from stem 80 on, and at 2 in stem 33 from $S^{10}$ on, where the groups are not known; the stable stems 85, 86 and from 93 on, and 30 to 92 by our own computation; the motivic stems.
+  The argument for the two names in stem 32 (`tests/test_stem_32_names.py`) needs a second reading.
 - [ ] Hornbostel's question on motivic nilpotence (Question 2.1; `/open/`): does the motivic Kahn–Priddy theorem of Balderrama (arXiv 2604.12679) bear on it? His way asks for an unstable one.
 - [ ] Check the suspected misprints on the local list (`research/literature/suspected-misprints.md`, not in git) on the page; enter what holds as errata.
 - [ ] Optional: compare the $d_2$ of the data set Zenodo 8021736 (`d2.csv`) with our own differentials; so far only the number of classes it leaves is used.
 - [ ] Bendersky–Davis 1992 (2-primary $v_1$-periodic homotopy of $\operatorname{SU}(n)$): only Theorem 1.1 was looked at, nothing entered. The atlas has no place for $v_1$-periodic groups; they could stand as an essay, or as a check of the 2-primary groups of $\operatorname{SU}(n)$.
 - [ ] Harris 1961, (1) to (3): the odd parts of $\pi_i(\operatorname{SO}(2m+1))$ where the atlas has only $\operatorname{Sp}(m)$ or the reverse. As a map rule this needs a base for the groups away from 2.
-- [ ] Over ℝ (SPEC §13.58). Open: the stable groups over ℝ in coweights 8 to 11 from stem 14 on (no $C_2$-equivariant values are known to us there). Tried 2026-12-26: in none of the stems 14 to 25 is the group forced by the degrees of the classes alone. It needs the Adams $d_2$ and $d_3$ of
-  Tables 12 and 13 on all of Ext, so products in Ext over ℝ beyond those with $h_0$ and $h_1$, then Tables 14 to 16.
+- [ ] Over ℝ (SPEC §13.58). Open: the groups of the 24 cells of `r_stems_adams_8_11_orders` (Milnor–Witt degrees 8 to 11, stems 14 to 23), of which only the order is known; which extensions by 2 are possible is in `data/ext/motivic-r-adams-2.json`. Degree 11 from stem 25 on needs a longer resolution.
+  `/ext/motivic-r/` does not show the new file yet.
 - [ ] Gant–Williams (2510.10033, Corollary 3.2 and p. 8): the integral motivic stems with $s\geq1$, $w\geq-1$ are the same over every algebraically closed field of characteristic $0$. A base rule carries completed
   values only (E095); let it carry integral ones where a source says so.
 - [ ] Frontier (`scripts/frontier.py`): the next cells of the list (the atlas-internal gaps of the first 32 are closed,
@@ -301,9 +299,9 @@ Needs Konrad:
 - [ ] The spectra $ko$, $ku$, $tmf$, the $K(1)$-local sphere as one row per prime, $kgl$ and $kq$ (SPEC §13.40; `research/ext-and-spectra-plan.md` §7, W5 to W8): nothing is built. Elements over ℂ and in the stems 61 to 90: §6 there, W9 and W10.
 - [ ] Ext in Lean beyond t ≤ 30 (over ℂ, classical, modulo τ): the fast check (`MotivicBitCheck.lean`) stops at 30 because it encodes ξ₁ to ξ₄ only. Next: a fifth variable, rows by weight and
   only modulo τ, one proof per degree; from t = 34 on `pairCheck` must allow units with a higher power of τ. The plan and the measurements are in `research/verified-programs.md` §7.
-- [ ] Bounds for the stems 91 to 176 (`research/stem-bounds.md`; tmf is in): the next step towards groups, for instance lower bounds from the Hurewicz image of tmf (Behrens–Mahowald–Quigley 2020) in the stems 128 to 176.
-- [ ] The stems 94 to 127 one by one, from the data set of Lin, Wang and Xu (ranges: `/ext/large/#ranges`): what is open in stem 93 are three questions on multiplication by 2; in 94, 98, 101,
-  104, 105 and 123 one factor 2 of the order, each one differential (`research/stems-beyond-90.md`, "One open factor 2"). Settle them, and for the 3-primary part beyond stem 106 (upper bounds to stem 158: `research/odd-primes.md` §3, shown on `/ext/odd/3/`). The tables of `/ext/odd/` are from runs of up to 11 minutes (`data/ext/README.md`); the runs of an hour and 32 GB per prime are to be done when the machine is free. Open there for Konrad (§4): the bounds as cells, Table A3.5 to stem 1000 as entries, two entries for `/corrections/`, publishing `oddnov`.
+- [ ] Bounds for the stems 91 to 176 (`research/stem-bounds.md`): products of known families as further lower bounds. The argument for the stems 94 and 103 (§6 there) is not refereed.
+- [ ] The stems 94 to 127 one by one, from the data set of Lin, Wang and Xu (ranges: `/ext/large/#ranges`): what is open in stem 93 are three questions on multiplication by 2; in 98, 101,
+  104, 105 and 123 one factor 2 of the order, each one differential, and in 94 the group (its order is known) (`research/stems-beyond-90.md`, "One open factor 2"). Settle them, and for the 3-primary part beyond stem 106 (upper bounds to stem 158: `research/odd-primes.md` §3, shown on `/ext/odd/3/`). The tables of `/ext/odd/` are from runs of up to 11 minutes (`data/ext/README.md`); the runs of an hour and 32 GB per prime are to be done when the machine is free. Open there for Konrad (§4): the bounds as cells, Table A3.5 to stem 1000 as entries, two entries for `/corrections/`, publishing `oddnov`.
 - [ ] From Ext to the stems by rules (`research/stems-procedure.md` §7, rows 3 to 5): the full Leibniz rule with all classical $d_2$ (needs a longer product table, a run to ask for), differentials from hidden extensions in $C\tau$,
   extensions as facts that rule E reads (`research/tau-extensions.md` §7), what the extensions beyond stem 90 say about the stems. The arguments there and rule F (§5) need a reader, and rule F a source over $\mathbb{C}$ for $2\theta_4=0$.
 - [ ] Later (Konrad, 2026-12-24): a general engine for several spectra, `research/several-spectra-plan.md`; first read arXiv 2412.10876. When to begin is in its §2.

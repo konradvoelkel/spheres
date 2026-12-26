@@ -185,3 +185,17 @@ def test_a_hidden_extension_by_two(validate_codes: ValidateCodes) -> None:
     )
     relation(d, kind="hidden_extension", of=["2", "\\nu"], equals="2\\nu")
     assert validate_codes(d) == []
+
+
+def test_a_cell_left_out_has_no_elements(validate_codes: ValidateCodes) -> None:
+    """`left_out` says that the group or its generators are not known (SPEC §13.53)."""
+    d = element_table(minimal())
+    table = d["element_tables"][0]
+    n, i = (
+        table["elements"][0][x][y]
+        for x, y in (("target", "n"), ("source", "i"))
+    )
+    table["left_out"] = [{"k": 40, "n": [n]}]
+    assert "E106" not in validate_codes(d)
+    table["left_out"] = [{"k": i - n, "n": [n]}]
+    assert "E106" in validate_codes(d)

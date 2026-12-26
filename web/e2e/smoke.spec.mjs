@@ -3031,6 +3031,21 @@ test("an accepted submission links what it became: an effort, a tool, a problem,
   }
 });
 
+test("the address of a table that another replaced leads there, with the cell (SPEC §13.50)", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  for (const [old, now, cell] of [
+    ["thomeier_near_stable_orders_38_87", "near_stable_groups_stems_35_87", ""],
+    ["toda_2003_3_primary_orders_58_78", "toda_2003_3_primary_stems_58_79", "#cell-11_73"],
+    ["toda_2003_3_primary_orders_58_78", "toda_2003_3_primary_stems_58_79", "lean/"],
+  ]) {
+    await page.goto(`/classical-unstable/t/${old}/${cell}`);
+    await expect(page).toHaveURL(`${baseURL}/classical-unstable/t/${now}/${cell}`);
+    if (cell.startsWith("#")) await expect(page.locator(cell)).toBeInViewport();
+  }
+  expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
+});
+
 test("references, open groups and running times on pages of their own; the old addresses arrive (SPEC §13.50)", async ({
   page,
   baseURL,

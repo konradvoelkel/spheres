@@ -409,3 +409,20 @@ Page images unless "text layer" is said. No proof was checked.
 - **`mimura_toda_1991_e7_e8_low`** (new table, eleven integral groups). Mimura–Toda 1991, pp. 362 and 363. No disagreement with the atlas's components at 2, at 3 and at $p\geq11$. $\pi_{23}(E_8)$ is not entered: the book's value is an erratum of ours.
 - **`read` fields** of Toda 1962, Dugger–Isaksen 2013, Mimura–Toda 1964 and Mimura 1967: extended by what was read for the essays on 2026-12-25; nothing new was read today.
 - **Conventions**, the quick test: $\eta$ alone does not tell (sign, trivial) from (stem, coweight); $\eta_{\mathrm{top}}$ does. Computed from the table on the same page.
+
+2026-12-26, five tasks on values (elements of order 3, stems beyond 90, generators, unstable groups, stable groups over ℝ):
+
+- **`davies_144_periodic_3_primary`.** Carrick–Davies, arXiv 2410.02564v3, Theorems A and B (pp. 4–5), Proposition 3.6 (pp. 18–19), proof of Corollary 3.31 (p. 29), rendered; Belmont–Shimomura, arXiv 2109.01059v2, Theorem 6.5 (p. 20), rendered. Four more classes: 13, 23, 85, 95 mod 144.
+  For 95 the printed proofs leave a step out, which we supply. **Our step:** that the elements in the stems ≡ 3 mod 4 are not in the image of J.
+- **Ranges of `stem-ranges-lwx-2.json`.** Behrens–Mahowald–Quigley, Theorem 1.2 (arXiv v4, p. 4); Bruner–Rognes, Table 9.4 and the proof of Theorem 11.89 (preliminary version, pp. 338–341, 502), and arXiv 2105.02601v3, Remarks 1.3 and 1.4; Behrens–Hill–Hopkins–Mahowald, Table 1 and
+  Proposition 12.1 (arXiv v4, pp. 44, 46); Isaksen–Wang–Xu, Tables 5 and 6 (arXiv v3, pp. 109, 110). The ranges are conclusions of ours. A second reading computed all 83 again from the published data; the lower ends were tested against the 88 known orders to stem 90.
+- **Toda 2003** (scan, sha256 `43f6d32f0313`), pp. 7, 35–46, 55–74, rendered: Theorems 4.2, 4.3, 5.4, 6.1 to 6.4, (6.1.1), tables 5.6 and 6.5. Entered: 2915 generators in three tables, 61 groups in `toda_2003_3_primary_stems_58_79`, and the erratum `toda_2003_labels_of_classes`.
+  All 790 values of the atlas in these stems agree with the generators. **Our step:** the lifts of order 3 in the stems 58, 62, 66, 70, 74 and 78.
+- **Thompson 1990**, Theorem 1.3 (p. 537) and (3.4) to (3.8) (p. 552), rendered: the summand of the unstable alpha family in the stems 58 and 70.
+- **`stable_elements_62_to_92`.** Isaksen–Wang–Xu, `Adams-classical-Einfty.csv`, stems 61 to 95, read by a program; Lin–Wang–Xu, `S0_AdamsE2_ss.csv`, for each of the seven classes left out; Ravenel, second edition online (sha256 `f3a092a9ba02c5df`), Tables A3.4 and A3.5 (pp. 369–370), rendered.
+- **Names in stem 32.** Miyauchi–Mukai 2017 (sha256 `46ebb68741842bbb`), Theorem 1.1 (pp. 320–321), and Ravenel 3.3.1 to 3.3.6 (pp. 77–78, text layer). The matching is our conclusion, not refereed.
+- **`near_stable_groups_stems_35_87`.** Thomeier 1966 (sha256 `bc9c5e91ef2ca31c`), pp. 227–228, 231–233, 243–247, page images; the proofs were not checked. Ravenel, Theorem 3.3.5 and (3.3.6) (pp. 77–78), Theorem 3.4.1 (p. 86), rendered; Theorem 1.2.12 (p. 9), text layer. 57 groups, our conclusion.
+  A second reading, with a program of its own for the lambda algebra, found no wrong group; two steps of the argument were completed after it.
+- **Baer**, arXiv 2609.23984v1, Tables 4 and 5 (pp. 16–17), page images: 52 orders for $n\geq36$; 75 others agree with the groups of the atlas.
+- **`r_stems_adams_8_11`, `r_stems_adams_8_11_orders`.** Belmont–Isaksen, arXiv 2001.03606v1, Tables 11 to 16 (pp. 34–35), rendered; Theorems 8.6, 8.13, 9.3, 9.8, Proposition 9.1, Remark 2.2 and Corollary 3.8 for their statements; p. 2 and p. 22 for the completeness of Tables 14 to 16. The published
+  version was not compared. The groups and orders are conclusions of ours, compared with 95 known groups.
