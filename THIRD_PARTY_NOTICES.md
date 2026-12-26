@@ -90,7 +90,7 @@ The statements in `lean/` import mathlib; nothing of it is copied.
 
 | Package | Version | Licence | Repository |
 |---|---|---|---|
-| `TauCeti` | main-2026-12-24 (4cab27443e99) | Apache-2.0 | https://github.com/TauCetiProject/TauCeti |
+| `TauCeti` | main-2026-12-25 (f4d86a5ada6b) | Apache-2.0 | https://github.com/TauCetiProject/TauCeti |
 | `mathlib` | master (3b556f815b81) | Apache-2.0 | https://github.com/leanprover-community/mathlib4 |
 | `plausible` | main (727982a6e442) | Apache-2.0 | https://github.com/leanprover-community/plausible |
 | `LeanSearchClient` | main (a80446b3b976) | Apache-2.0 | https://github.com/leanprover-community/LeanSearchClient |

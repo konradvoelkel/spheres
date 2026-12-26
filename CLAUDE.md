@@ -137,6 +137,12 @@ saved lists again):
 uv run python scripts/tauceti_survey.py --since 2026-12-14
 ```
 
+What a newer TauCeti nightly means for our library (report in `build/tauceti-survey/`, before the pin in `lean/lakefile.toml` moves):
+
+```bash
+uv run python scripts/tauceti_pin.py
+```
+
 Apply a contribution file (dry run shows the diff; `--write` changes `data/atlas.yaml`):
 
 ```bash
