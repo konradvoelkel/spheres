@@ -235,6 +235,13 @@ All on page images of the journal versions.
 - **Not opened**: Röndigs, *Remarks on motivic Moore spectra*, which Appendix B cites for $\langle\mathsf{h},\eta,\mathsf{h}\rangle$; Toda for $\langle\eta,\nu,\eta\rangle=\nu^2$.
 - **Tests**: the orders over $\mathbb{C}$ against $\pi_{2n+4}$, $\pi_{2n+5}$ of $\operatorname{SU}(n)$ and $\pi_{4m+5}$, $\pi_{4m+6}$ of $\operatorname{Sp}(m)$; the rule at odd primes for $\operatorname{SL}_4$, $\operatorname{SL}_5$, $\operatorname{SL}_6$, $\operatorname{Sp}_4$; each value contracted against the next weight.
 
+## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n in weight n; SPEC §13.60)
+
+Four families, `msl_third_unstable_wm1_*` (the cases $n\equiv0,1,3\pmod8$ stand in the statements of the families for $n\equiv4,5,7$). The values are ours, and so is the lemma they use (over a field that contains $\overline{\mathbb{Q}}$, $H^{i,j}(F;\mathbb{Z})$ is divisible for $i<j$). The proof is `research/motivic-groups-next-weight.md` §5 and §6, gone through step by step in another session of Claude, which found no error in the values and supplied missing steps; the first session has gone through these.
+
+- **Read for this**: Jannsen, *Weights in arithmetic geometry* (1003.0927v1), §2 (pp. 3–4), a survey that cites Deligne, whose papers we did not open; Weibel, *The K-book*, Chapter VI (2012), 4.3.1 and 4.3.2; Röndigs–Spitzweck–Østvær (2103.17116v1), Lemma 3.19 (p. 29). The others as in the next log.
+- **Tests**: one contraction gives the values of weight $n+1$. Over $\mathbb{C}$ the torsion $\pi_{2n+1}(\operatorname{SU}(n))$ is an input. The congruences were checked for $4\leq n<400$. The four Lean statements (with `sorry`) were type-checked against an older build of the library (Lean 4.38.0-rc1), not in a full build. Neither test sees the summand $\mathbb{Z}/2$, or whether $\KM_1/(n+1)!$ and $\KM_1/2$ split off.
+
 ## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n in weight n+1; SPEC §13.60)
 
 Four families, `msl_third_unstable_w0_*` (the cases $n\equiv1,3\pmod8$ stand in the statements of the families for $n\equiv5,7$). The values are ours; the proof is `research/motivic-groups-next-weight.md` §4, gone through step by step in another session of Claude, which found no error in the values and supplied missing steps; the first session has read these.
