@@ -164,6 +164,12 @@ over finite fields until after v1.0.
   for stem 96 a proof of $d_8(x_{97,7}[0])=x_{96,15}[0]$ in the cofibre of 2 that does not use the cofibre of τ (§17); for stem 101 a second proof of $d_4(z)$ (§14, weak point a).
 - [ ] From Ext to the stems by rules (`research/stems-procedure.md` §7, rows 3 to 5): the full Leibniz rule with all classical $d_2$ (needs a longer product table, a run to ask for), differentials from hidden extensions in $C\tau$,
   extensions as facts that rule E reads (`research/tau-extensions.md` §7), what the extensions beyond stem 90 say about the stems. The arguments have been read by a second instance of Claude, not by a person who knows the subject.
+- [ ] Unstable groups in the stems 33 to 50 (`research/unstable-groups-plan.md`): from the published orders to the groups, 122 of them outside the metastable range. Stages 1 and 2 are done; the 25 groups they force are in (`unstable_last_page_groups_stems_36_45`). Open: whether stage 3 is worth it, two more cells that need one argument more ($\pi_{58}(S^{15})$, $\pi_{48}(S^3)$; §7), and carrying the 2-primary $\pi_{36}(S^3)$ over to $S^2$.
+- [ ] More spectral sequence computations, for later (Konrad, 2026-12-26), by what they would give; every long run is to be asked for:
+  1. *mmf over ℂ*: Ext over $A(2)$ and the map to it from the sphere, for the differentials and extensions that Isaksen, Wang and Xu get by comparison with mmf (`research/stems-procedure.md` §2, row 5; `research/several-spectra-plan.md` §4, stage 5). Small runs.
+  2. *A longer product table over ℂ*, for the full Leibniz rule (the item above on rules). The program exists, one long run.
+  3. *Ext over ℝ* beyond stem + filtration 45, for Milnor–Witt degree 11 from stem 25 on (the item on ℝ above). Probably needs `cmot` over ℝ instead of the Python script.
+  4. *The prime 3* from stem 261 to about 400: `oddnov`, about an hour and up to 32 GB (`research/odd-primes.md`). $E_2$ only; the differentials are the bottleneck.
 - [ ] The general engine for several spectra (`research/several-spectra-plan.md`): stages 0 to 3 built, the engine is the reference; of stage 4 the cofibre of σ is computed and left out of the standard run for now (§12). The rest waits for Konrad.
 
 ### Lean
