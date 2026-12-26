@@ -16,7 +16,8 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`stem-bounds.md`](stem-bounds.md) | upper bounds for the 2-primary stable stems 91 to 177 |
 | [`stems-beyond-90.md`](stems-beyond-90.md) | the plan of the computation beyond stem 90, and which factor of 2 is open in which stem |
 | [`stems-procedure.md`](stems-procedure.md) | from Ext to the stems: which arguments are rules that a program can apply |
-| [`stems-push.md`](stems-push.md) | a push for new stems (2026-12-26): 85, 86, 93, 94, 96, 102, 108, 109, 110 concluded here, and the orders at 2 in 95, 98 and 101; the full LWX data and how to read them |
+| [`stems-push.md`](stems-push.md) | a push for new stems (2026-12-26): 85, 86, 93, 94, 96, 102, 108, 109, 110 concluded here, the orders at 2 in 95, 98 and 101, and narrower ranges in 116, 119, 120, 127 and 128; the full LWX data and how to read them |
+| [`stems-second-reading-116-128.md`](stems-second-reading-116-128.md) | a second reading of narrower ranges for the stems 116, 119, 120, 127 and 128: the weight rule with its proof, the verdicts, the weak points |
 | [`c2-stem-15-8.md`](c2-stem-15-8.md) | the proof for the $C_2$-equivariant stem (15,8), and what it says about a row of Mahowald's table of 1967 |
 | [`c-motivic-stems-23-to-30.md`](c-motivic-stems-23-to-30.md) | the $\mathbb{C}$-motivic stems 23 to 30 at 2: from the published differentials and hidden extensions to 19 groups, their generators and four equations, as numbered steps |
 | [`ext-r-groups.md`](ext-r-groups.md) | from the last page of the Adams spectral sequence over ℝ to the groups: numbered proofs, verdicts, tests, fourteen groups by hand |
@@ -48,6 +49,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`ext-and-spectra-plan.md`](ext-and-spectra-plan.md) | Ext, named elements and other spectra: decisions, reasons, what is open |
 | [`spectra-reading.md`](spectra-reading.md) | what was read for the atlases of spectra, with locators |
 | [`several-spectra-plan.md`](several-spectra-plan.md) | the general engine for several spectra: stages 0 to 3 built and the reference, the cofibre of σ measured (§12) |
+| [`unstable-groups-plan.md`](unstable-groups-plan.md) | from the published orders of the unstable groups in the stems 33 to 50 to the groups: stages, the lists of possible groups, 25 forced ones (in the atlas) |
 | [`motivic-groups.md`](motivic-groups.md) | the split groups as motivic spaces: why these, why no value over $\operatorname{Spec}\mathbb{Z}$; open values |
 | [`homogeneous-spaces-plan.md`](homogeneous-spaces-plan.md) | homogeneous and spherical spaces, from Stiefel varieties to affine Grassmannians: four programmes, with the literature |
 | [`motivic-groups-metastable.md`](motivic-groups-metastable.md) | programme 1: one more sheaf of $\operatorname{Sp}_{2m}$ and $\operatorname{SL}_n$ in high weights |

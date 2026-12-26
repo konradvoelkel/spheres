@@ -600,6 +600,15 @@ these values. Each argument is ours and unrefereed, written by one instance of C
 - **A consequence**: $h_3\Delta_1g_2$ is a permanent cycle, so the range in stem 102 is $2^9$ at both ends.
 - The log above, "Not entered: stem 86", is overtaken by this one.
 
+## Log, 2026-12-26 (Claude: the ranges in the stems 116, 119, 120, 127 and 128)
+
+`data/ext/stem-ranges-lwx-2.json`, no entry. Ours and unrefereed; the argument is `research/stems-push.md` §18. Konrad decided on 2026-12-26 that these ranges enter, in stem 120 with the lower end 4.
+
+- **Read by three instances of Claude**, the second and third with the task to refute and with programs of their own: the exclusions by weight, the two permanent classes in stem 128 and the one in 120, the $d_4$ on $d_0x_{107,12}$. The third reading is `research/stems-second-reading-116-128.md`. The lower end $2^4$ in stem 120, from $\bar\kappa^6\ne0$, had its first proof there (§6); one more instance has read it, without checking the table entries again.
+- **Behrens, Hill, Hopkins and Mahowald** (arXiv 1708.06854v4), Proposition 12.1: read before for the table `bhhm_coker_j_two_primary_stems_96_122`, not again.
+- **The data set of Lin, Wang and Xu** (Zenodo 14875701) and, for stem 116, `algNovikov-machine.csv` of Isaksen, Wang and Xu (Zenodo 6987227): read by scripts.
+- **Not confirmed by a published table**: four entries of the atlas's table of the cofibre of τ, named there.
+
 ## Log, 2026-12-26 (Claude: the stems 96, 102 and 108, and the order at 2 in stem 101)
 
 Four new entries with `conclusion: atlas`: `classical_stable_pi_96` and `classical_stable_pi_108`, which supersede the entries for the orders there, `classical_stable_pi_102`, and `classical_stable_pi_101_two_primary_order`. No source states these values. Each argument is ours and unrefereed, written by one instance of Claude
@@ -628,6 +637,7 @@ Each argument of our own named here was read by a second instance of Claude with
   Entered: `unstable_elements_3_primary_stems_80_to_92`, `toda_2003_3_primary_s17_s18_stem_77` with four generators, and the erratum `toda_2003_table_6_5_cell_17_77`; all three our conclusions.
 - **Notes `two_primary_outside_j_36_to_38` to `_79_and_80`**: Isaksen–Wang–Xu v3, Tables 10, 14, 15, 18, 21, 24 and the lemmas cited in chapters 6 and 7; Kochman 1990, pp. 155, 160, 218, 246, 299, 300, 304; Barratt–Jones–Mahowald p. 543; Wang–Xu 2017 v4 pp. 54, 55, 61; Li–Shi–Wang–Xu v2 pp. 2–3; Burklund–Xu v3 pp. 2–3; Bruner–Rognes pp. 339, 499–501, rendered.
   `isaksen_wang_xu_2023_chapter_7_misprints`: arXiv v3, pp. 72, 79, 92 against pp. 123 and 127, rendered; the published version was not compared.
+- **`unstable_last_page_groups_stems_36_45`**: Baer's data set v1.0.0 (Zenodo 22820890, MD5 `1d501100316a642bf522ffec308ee774`), its last page read by `scripts/stems/unstable_groups.py`; arXiv 2609.23984v1, section "Higher differentials", read in the TeX source of the data set. The step to the groups is our own argument, read a second time; the program and the proof chains were not checked.
 - **`baer_orders_narrowed_stems_36_50`**: Baer's twelve ranges read in Tables 2 and 3 of arXiv 2609.23984v1, rendered; the narrowing is our own argument, repeated by `tests/test_baer_counting.py`.
 - **Efforts**: 46 partly unconfirmed records read again on their public pages, 39 settled; open pull requests to mathlib as of that day; two of the four new records unconfirmed (reasons in their notes).
 
