@@ -13,8 +13,8 @@ Belmont and Isaksen (arXiv 2001.03606v1), and what it forces about the stable gr
 What is out of reach: the classes with stem + filtration above 39 or filtration above 16 are left out (they span an ideal that the differentials
 respect). In the coweights 8 to 11 these are powers of h_1 times few classes, and no group in the cells listed in `CELLS` sees them.
 
-    uv run python scripts/ext_motivic_r_adams.py --write    # data/ext/motivic-r-adams-2.json, about five minutes
-    uv run python scripts/ext_motivic_r_adams.py --check
+    uv run python scripts/tables/ext_motivic_r_adams.py --write    # data/ext/motivic-r-adams-2.json, about five minutes
+    uv run python scripts/tables/ext_motivic_r_adams.py --check
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ from typing import Any
 import ext_motivic_r as R
 import ext_motivic_r_products as P
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 FILE = ROOT / "data" / "ext" / "motivic-r-adams-2.json"
 TOTAL, LAST, COWEIGHT = 39, 16, 12
 LIMIT = 12  # with more open bits than this the choices are not run through
@@ -891,7 +891,7 @@ def table() -> dict[str, Any]:
             rows.append([c, s, order, rank, plain, types, classes])
     return {
         "kind": "the Adams spectral sequence over R at the prime 2: E_infinity and what it says about the 2-completed stable groups",
-        "program": "scripts/ext_motivic_r_adams.py",
+        "program": "scripts/tables/ext_motivic_r_adams.py",
         "input": "Belmont and Isaksen, R-motivic stable stems, arXiv 2001.03606v1: Tables 12 and 13 with Theorems 8.6 and 8.13, Tables 14 to 16",
         "names": "those of Isaksen, Wang and Xu (doi:10.5281/zenodo.6987156, CC BY 4.0) for the class over C that a class reduces to, as in motivic-r-generators-2.json",
         "derivations": "the dimension of the space of maps of the degree of d_2, d_3 that satisfy the Leibniz rule",

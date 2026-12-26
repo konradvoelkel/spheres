@@ -1,4 +1,4 @@
-"""The large Ext table over C (`scripts/ext_large.py`, SPEC §13.38) against the atlas's own table and against itself."""
+"""The large Ext table over C (`scripts/tables/ext_large.py`, SPEC §13.38) against the atlas's own table and against itself."""
 
 from __future__ import annotations
 

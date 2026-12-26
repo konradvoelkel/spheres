@@ -19794,7 +19794,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-25'
       note: >-
-        The isomorphism and the $C_2$-equivariant groups were read; the step from one to the other is ours. An independent check: our computation of Ext over $\mathbb{R}$ (`scripts/ext_motivic_r.py`) has exactly the order of these groups in degrees $s-w=4$, $5$ and $8$ to $12$, and no smaller one in degrees $6$ and $7$, where Adams differentials are known; the comparison is for Adams filtration at most 12. Read a second time on 2026-12-25 by a separate reader, who found no wrong value (docs/VERIFICATION.md).
+        The isomorphism and the $C_2$-equivariant groups were read; the step from one to the other is ours. An independent check: our computation of Ext over $\mathbb{R}$ (`scripts/tables/ext_motivic_r.py`) has exactly the order of these groups in degrees $s-w=4$, $5$ and $8$ to $12$, and no smaller one in degrees $6$ and $7$, where Adams differentials are known; the comparison is for Adams filtration at most 12. Read a second time on 2026-12-25 by a separate reader, who found no wrong value (docs/VERIFICATION.md).
     added: '2026-12-25'
     cells:
       - {source: {s: 4, w: 1}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
@@ -19982,7 +19982,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        Tables 11 to 16 were read as printed, the theorems and proofs of §§8 and 9 for their statements only. The groups are the atlas's conclusion by `scripts/ext_motivic_r_adams.py`; nobody has refereed it. It takes Tables 14 to 16 as complete to degree $11$: the introduction (p. 2) says that all extensions by $\rho$, $h$ and $\eta$ are considered exhaustively, §9 opens by saying that it analyzes all of them through coweight 11 (p. 22), and the proof of Theorem 9.8 excludes further extensions by $\eta$ in all cases in this range; only the wording of that theorem calls its table some of them. A second instance of Claude read the argument from the last page to the groups (2026-12-26) and found no gap. The published version was not compared. The same program gives the known group in all cells where the atlas has one from $C_2$ (Milnor–Witt degrees $4$ to $11$, stems to $18$), and the orders fit those of the classical stems through Corollary 3.8 of the paper (`tests/test_ext_motivic_r_adams.py`).
+        Tables 11 to 16 were read as printed, the theorems and proofs of §§8 and 9 for their statements only. The groups are the atlas's conclusion by `scripts/tables/ext_motivic_r_adams.py`; nobody has refereed it. It takes Tables 14 to 16 as complete to degree $11$: the introduction (p. 2) says that all extensions by $\rho$, $h$ and $\eta$ are considered exhaustively, §9 opens by saying that it analyzes all of them through coweight 11 (p. 22), and the proof of Theorem 9.8 excludes further extensions by $\eta$ in all cases in this range; only the wording of that theorem calls its table some of them. A second instance of Claude read the argument from the last page to the groups (2026-12-26) and found no gap. The published version was not compared. The same program gives the known group in all cells where the atlas has one from $C_2$ (Milnor–Witt degrees $4$ to $11$, stems to $18$), and the orders fit those of the classical stems through Corollary 3.8 of the paper (`tests/test_ext_motivic_r_adams.py`).
     added: '2026-12-26'
     cells:
       - {source: {s: 14, w: 6}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
@@ -20033,7 +20033,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        The tables were read as printed. The orders are the atlas's conclusion by `scripts/ext_motivic_r_adams.py`; nobody has refereed it. The published version was not compared. The same program gives the known group in all cells where the atlas has one from $C_2$ (Milnor–Witt degrees $4$ to $11$, stems to $18$), and the orders fit those of the classical stems through Corollary 3.8 of the paper (`tests/test_ext_motivic_r_adams.py`).
+        The tables were read as printed. The orders are the atlas's conclusion by `scripts/tables/ext_motivic_r_adams.py`; nobody has refereed it. The published version was not compared. The same program gives the known group in all cells where the atlas has one from $C_2$ (Milnor–Witt degrees $4$ to $11$, stems to $18$), and the orders fit those of the classical stems through Corollary 3.8 of the paper (`tests/test_ext_motivic_r_adams.py`).
     added: '2026-12-26'
     cells:
       - {source: {s: 15, w: 7}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
@@ -27139,7 +27139,7 @@ element_tables:
     status: proved
     statement: >-
       Generators of $\pi^s_k$ for $k\leq20$. At the prime 2 the class that detects each, its filtration and the number of classes above it are computed by the atlas
-      (`scripts/low_stems.py`); the names are Toda's, for stem 20 Ravenel's. A name with a class of filtration $f$ is fixed only up to elements of higher filtration. In stem 8
+      (`scripts/tables/low_stems.py`); the names are Toda's, for stem 20 Ravenel's. A name with a class of filtration $f$ is fixed only up to elements of higher filtration. In stem 8
       Toda's generators are $\bar\nu$ and $\varepsilon$; here $\eta\sigma=\bar\nu+\varepsilon$ stands in for $\bar\nu$. At odd primes $\alpha_{i,p}$ is Toda's name, without $p$ for $p=3$.
     citations:
       - {ref: Toda1962, locator: 'Ch. XIV, table of generators, p. 189', role: original, note: 'names and orders for k ≤ 19'}
@@ -27206,7 +27206,7 @@ element_tables:
     status: proved
     statement: >-
       Generators of $\pi^s_k$ for $21\leq k\leq29$. At the prime 2 the class that detects each, its filtration and the number of classes above it are computed by the atlas
-      (`scripts/low_stems.py`); in stem 29 nothing is left at 2, by one differential that the atlas's ledger decides (SPEC §13.52). The names are those of Ravenel and of Isaksen, Wang and Xu. A name with a class of filtration $f$ is fixed
+      (`scripts/tables/low_stems.py`); in stem 29 nothing is left at 2, by one differential that the atlas's ledger decides (SPEC §13.52). The names are those of Ravenel and of Isaksen, Wang and Xu. A name with a class of filtration $f$ is fixed
       only up to elements of higher filtration. In stem 23 the column over $\nu\bar\kappa$ has two classes and the order is 8: a hidden extension. At odd primes the generators of the image of J
       continue Toda's names from the stems to 19. The unstable tables use the names of Mimura, Mori and Oda ($\bar\rho$, $\phi$, $\delta$, $\mu_3$, $\zeta_3$); each generator says which of them it is, and up to what.
     citations:

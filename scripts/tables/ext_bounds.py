@@ -1,6 +1,6 @@
 """Upper bounds for the 2-primary stable stems from published differentials (research/stem-bounds.md has the argument).
 
-    uv run python scripts/ext_bounds.py --reference DIR --algnov FILE [--seed 90] [--without STEM,FILTRATION,WEIGHT ...] [--tmf DIR] [--lwx DIR] [--write]
+    uv run python scripts/tables/ext_bounds.py --reference DIR --algnov FILE [--seed 90] [--without STEM,FILTRATION,WEIGHT ...] [--tmf DIR] [--lwx DIR] [--write]
 
 DIR holds the unpacked data sets 8021736 (Ext, products, d_2; Beauvais-Feisthauer, Chua, Chatham), 6987157 (Adams charts) and 6987227 (algebraic
 Novikov; both Isaksen, Wang, Xu) of Zenodo. FILE is data/algnov-150.csv of github.com/konradvoelkel/algnov: the algebraic Novikov spectral sequence by
@@ -24,7 +24,7 @@ from typing import Any
 
 from ext_published_ranges import read as read_lwx
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 TABLE = ROOT / "data/ext/motivic-c-large.csv.gz"
 OUT = ROOT / "data/ext/stem-bounds-2.json"
 SUMMARY = json.loads((ROOT / "data/ext/large-2.json").read_text())

@@ -1,4 +1,4 @@
-"""The bounds of `scripts/ext_bounds.py` (research/stem-bounds.md) against the large table. The program itself needs published
+"""The bounds of `scripts/tables/ext_bounds.py` (research/stem-bounds.md) against the large table. The program itself needs published
 data that are not in the repository; its blind tests run with it."""
 
 from __future__ import annotations
@@ -66,7 +66,7 @@ def test_what_single_differentials_carry() -> None:
 
 
 def test_the_published_ranges() -> None:
-    """`scripts/ext_published_ranges.py`: inside the bounds, and exact where the atlas has entries that say so."""
+    """`scripts/tables/ext_published_ranges.py`: inside the bounds, and exact where the atlas has entries that say so."""
     doc = json.loads(
         (EXT / "stem-ranges-lwx-2.json").read_text(encoding="utf-8")
     )

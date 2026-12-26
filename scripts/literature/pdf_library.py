@@ -2,8 +2,8 @@
 """A local folder with one PDF (or DjVu) per work cited in data/atlas.yaml, an index of it, and a list of the papers
 on this machine that the atlas does not use.
 
-    uv run python scripts/pdf_library.py FOLDER            # dry run: what would change
-    uv run python scripts/pdf_library.py FOLDER --write    # copy new files, write the index and the list
+    uv run python scripts/literature/pdf_library.py FOLDER            # dry run: what would change
+    uv run python scripts/literature/pdf_library.py FOLDER --write    # copy new files, write the index and the list
 
 The files are copyrighted and the index names local paths: the folder stays outside every git checkout (the program
 refuses one inside) and is never published. Files are only ever copied into it; the places they come from are read,
@@ -36,7 +36,9 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from ruamel.yaml import YAML
 
 from literature.names import norm_arxiv, title_key
 from literature.shelf import (
@@ -51,9 +53,8 @@ from literature.shelf import (
     suggestions,
     version_read,
 )
-from ruamel.yaml import YAML
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 ATLAS = ROOT / "data" / "atlas.yaml"
 
 # What a paper on the atlas's subjects says on its first pages, with a weight.
@@ -369,7 +370,7 @@ def index_page(rows: list[dict[str, Any]], day: str) -> str:
         "",
         f"{day}, from `data/atlas.yaml`: {len(rows)} works, {len(have)} with a file here, {len(none)} without.",
         (
-            "Written by `scripts/pdf_library.py`; edit `choices.yaml`, not this page. Copyrighted files and local paths:"
+            "Written by `scripts/literature/pdf_library.py`; edit `choices.yaml`, not this page. Copyrighted files and local paths:"
             " do not publish, do not add to git."
         ),
         "",
@@ -423,7 +424,7 @@ def others_page(rows: list[dict[str, Any]], day: str) -> str:
     out = [
         "# Papers here that the atlas does not cite",
         "",
-        f"{day}. Copies of one work are counted once. Written by `scripts/pdf_library.py`; edit `judgements.yaml`.",
+        f"{day}. Copies of one work are counted once. Written by `scripts/literature/pdf_library.py`; edit `judgements.yaml`.",
         "",
         "| Group | Works |",
         "|---|---|",

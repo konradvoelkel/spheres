@@ -1,6 +1,6 @@
 """Hidden extensions by 2, eta and nu in the C-motivic stable stems at 2 that the cofibre of tau forces.
 
-    uv run python scripts/hidden_extensions.py --groups G.csv --cofibre DIR --ledger LEDGER.csv [--out OUT.csv]
+    uv run python scripts/stems/hidden_extensions.py --groups G.csv --cofibre DIR --ledger LEDGER.csv [--out OUT.csv]
 
 G.csv is written by `algnov groups` and its `groups_basis.py`: the homotopy groups of the cofibre with their filtration and
 the multiplications. DIR has maps.csv (the maps i and p on Ext) and differentials.csv of the cofibre, LEDGER.csv is that of
@@ -27,7 +27,7 @@ from proof_trace import Ids, Ledger, fresh, note, reads
 if TYPE_CHECKING:
     from cofibre_transport import Elt, Verdict
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 
 type Degree = tuple[int, int, int]  # stem, Adams filtration, weight
 type Element = frozenset[

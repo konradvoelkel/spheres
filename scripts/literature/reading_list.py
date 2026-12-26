@@ -10,7 +10,7 @@ Only bibliographic data and the one-line reason are exported. Never exported: th
 own papers (depth 0), the depth, how a paper was found, findings, notes. Works already handled (their lead used,
 their arXiv id or title already an atlas reference) are left out.
 
-    LIT_DIR=/path/to/main/checkout/research/literature uv run python scripts/reading_list.py
+    LIT_DIR=/path/to/main/checkout/research/literature uv run python scripts/literature/reading_list.py
 
 writes ``web/contribute/reading-list.json``; the build copies it to ``/contribute/reading-list.json`` when it exists.
 """
@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from literature.campaign import LIT, Campaign, today  # noqa: E402
 from literature.leads import held_back  # noqa: E402

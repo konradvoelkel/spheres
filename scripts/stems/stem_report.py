@@ -1,9 +1,9 @@
 """One stem of the sphere, class by class: which classes the published bound leaves, and what could still happen to them.
 
-    uv run python scripts/stem_report.py --ledger LEDGER.csv --stem 91 --reference REF --algnov algnov-150.csv \\
+    uv run python scripts/stems/stem_report.py --ledger LEDGER.csv --stem 91 --reference REF --algnov algnov-150.csv \\
         [--cofibre DIR] [--lwx S0_AdamsE2_ss.csv] [--closing NOTE.md] --out REPORT.md
 
-The ledger is that of `scripts/cofibre_transport.py`. The reduction to the bound is `scripts/ext_bounds.py`, run here and
+The ledger is that of `scripts/stems/cofibre_transport.py`. The reduction to the bound is `scripts/tables/ext_bounds.py`, run here and
 split by filtration; REF and algnov-150.csv are its inputs. --cofibre lets the report work out the pages left for a
 tau-multiple that the ledger does not list. --lwx is the sphere's table in the data set of Lin, Wang and Xu (Zenodo
 14272279); it is compared with our d_2 and d_3 before anything is read from it. --closing is written by hand.
@@ -20,11 +20,15 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import sys
 from collections import Counter, defaultdict
 from collections.abc import Callable
 from pathlib import Path
 
 import cofibre_transport as ct
+
+sys.path.insert(1, str(Path(__file__).resolve().parents[1] / "tables"))
+
 import ext_bounds as eb
 
 type Row = dict[str, str]
@@ -145,7 +149,7 @@ def reduction(
     add("## From Ext to the bound\n")
     add(
         "Published data: the classical Ext and its d_2 (Zenodo 8021736) and the d_3 of Isaksen, Wang and Xu (6987157), "
-        "with the weights of our Ext over C, as `scripts/ext_bounds.py` combines them. Run again here.\n"
+        "with the weights of our Ext over C, as `scripts/tables/ext_bounds.py` combines them. Run again here.\n"
     )
     add(
         "| filtration | Ext | d_2 out | d_2 in | after d_2 | d_3 out | d_3 in | longer | left |"

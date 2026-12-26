@@ -1,6 +1,6 @@
 """The Adams-Novikov E_2 terms of the sphere at the odd primes 3 to 23, as the site shows them (`/ext/odd/`).
 
-    uv run python scripts/odd_prime_tables.py RUNS [--check]
+    uv run python scripts/tables/odd_prime_tables.py RUNS [--check]
 
 RUNS is a folder with the output of the atlas's program `oddnov` for each prime P: `P.txt` (the table), `P-stems.txt` (what the
 published differentials leave in each stem, from its `scripts/stems.py`), `P-seeds.txt` (these differentials with their sources; for
@@ -28,7 +28,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "ext"
 PRIMES = (3, 5, 7, 11, 13, 17, 19, 23)
 PROGRAM = "https://github.com/konradvoelkel/oddnov"
@@ -208,7 +208,7 @@ def table(folder: Path, p: int) -> dict[str, Any]:
         "tmax": top,
         # a class of a larger degree t lies on a line s <= top_s + 2, for beta_1 raises s by 2 and t by p
         "complete_to_stem": q * (top + 1) - top_s - 3,
-        "script": "scripts/odd_prime_tables.py",
+        "script": "scripts/tables/odd_prime_tables.py",
         "program": PROGRAM,
         "program_run": {
             "commit": (

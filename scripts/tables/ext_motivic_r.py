@@ -17,8 +17,8 @@ A bar is found when stem + filtration of y is at most the bound TOP; none below 
 The generators of Ext as an F2[rho]-module (`generators`) are written with the names that Isaksen, Wang and Xu give the classes over C which they
 reduce to modulo rho. A name fixes a generator up to multiples of rho; where two classes over C share the degree, both names are given.
 
-    uv run python scripts/ext_motivic_r.py --write    # data/ext/motivic-r-2.json and data/ext/motivic-r-generators-2.json
-    uv run python scripts/ext_motivic_r.py --check    # the stored files are what the program writes
+    uv run python scripts/tables/ext_motivic_r.py --write    # data/ext/motivic-r-2.json and data/ext/motivic-r-generators-2.json
+    uv run python scripts/tables/ext_motivic_r.py --check    # the stored files are what the program writes
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ from functools import cache
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 FILE = ROOT / "data" / "ext" / "motivic-r-2.json"
 GENERATORS = ROOT / "data" / "ext" / "motivic-r-generators-2.json"
 OVER_C = ROOT / "data" / "ext" / "iwx-motivic-c-e2-2.json"
@@ -586,7 +586,7 @@ def generators(top: int, coweight: int) -> dict[str, Any]:
                 )
     return {
         "kind": "generators of Ext over R at the prime 2 as a module over F2[rho], with their products by h_0 and h_1",
-        "program": "scripts/ext_motivic_r.py",
+        "program": "scripts/tables/ext_motivic_r.py",
         "names": "those of Isaksen, Wang and Xu (doi:10.5281/zenodo.6987156, CC BY 4.0) for the class over C that a generator reduces to, t for tau; two names where two "
         "classes over C have the degree",
         "stems_to": LAST_STEM,
@@ -619,7 +619,7 @@ def table(top: int, coweight: int) -> dict[str, Any]:
                     count[s, f, s - c, r] += 1
     return {
         "kind": "rho-Bockstein differentials from Ext over C to Ext over R at the prime 2, by degree",
-        "program": "scripts/ext_motivic_r.py",
+        "program": "scripts/tables/ext_motivic_r.py",
         "stem_plus_filtration_of_the_target_to": top,
         "coweight_to": coweight,
         "generators": sum(len(s) for s in stages),

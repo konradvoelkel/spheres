@@ -1,6 +1,6 @@
 """Names for the classes of the large Ext table over C (SPEC §13.38), from the published chart data of Isaksen, Wang and Xu.
 
-    uv run python scripts/ext_names.py --reference DIR [--last 96]
+    uv run python scripts/tables/ext_names.py --reference DIR [--last 96]
 
 DIR holds the unpacked files of Zenodo 6987157. Their names belong to a basis of their own. Both tables have the same classes in every
 tridegree with the same torsion; the script looks for all identifications that respect the products with h_0, h_1, h_2, as linear
@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 from itertools import product
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent.parent / "data" / "ext"
+DATA = Path(__file__).resolve().parents[2] / "data" / "ext"
 OUT = DATA / "names-c-2.json"
 SHIFT = ((0, 0), (1, 1), (3, 2))  # stem and weight of h_0, h_1, h_2
 FREE = 99  # the torsion of a free class, above every power of tau
@@ -319,7 +319,7 @@ def main() -> None:
         "record": "https://zenodo.org/records/6987157",
         "license": "CC-BY-4.0",
         "file": "Adams-motivic-E2.csv",
-        "changes": "the names of the classes of motivic-c-large.csv.gz, found by scripts/ext_names.py from degree, torsion and the products "
+        "changes": "the names of the classes of motivic-c-large.csv.gz, found by scripts/tables/ext_names.py from degree, torsion and the products "
         "with h_0, h_1, h_2; up to multiples of tau and classes killed by a smaller power of tau",
         "last_stem": a.last - 1,
         "columns": ["stem", "filtration", "index", "name"],

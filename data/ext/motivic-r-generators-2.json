@@ -1,6 +1,6 @@
 {
  "kind": "generators of Ext over R at the prime 2 as a module over F2[rho], with their products by h_0 and h_1",
- "program": "scripts/ext_motivic_r.py",
+ "program": "scripts/tables/ext_motivic_r.py",
  "names": "those of Isaksen, Wang and Xu (doi:10.5281/zenodo.6987156, CC BY 4.0) for the class over C that a generator reduces to, t for tau; two names where two classes over C have the degree",
  "stems_to": 30,
  "stem_plus_filtration_below": 40,

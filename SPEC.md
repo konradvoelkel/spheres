@@ -934,10 +934,11 @@ target's own value.
 ## 7. Repository layout
 
 ```text
-data/atlas.yaml        the data; data/ext/: the large Ext tables, README.md: how each was made
+data/atlas.yaml        the data; README.md: the sources behind some tables; data/ext/: the large Ext tables, README.md: how each was made
 schema/                the JSON schema of the data
 scripts/               Python: validate_atlas, fmt_atlas, build_browser_data, sync_lean_stubs, apply_contribution, …
   atlas/               the library: loader, checks, findings, kinds, expr, terms, domain, model, candidates, lean*, contrib
+  tables/, stems/      the programs that write data/ext/; the arguments on the stable stems (scripts/README.md)
   leads/, literature/  the search for new papers; the tools of the literature campaign (its data are not in git)
 service/               the write path (§14): web, mod, publish, store, drafting; dev and fake_claude for local use
 web/                   the site's generator: build.mjs, site/ (pages in site/pages/), lib/ (pure helpers), content/ (texts)
@@ -1704,7 +1705,7 @@ The stable groups (the unions over $n$) are a row of the atlases of §13.34, not
 - **The tables**, how they are made, what they hold and how they are checked: `data/ext/README.md`, "What the tables hold".
 - **Programs.** `/tools/#our-program` (`cmot`) and `/tools/#algebraic-novikov` (`algnov`), with the measured cost from `data/ext/cmot-timing.json` and `algnov-timing.json`; the general method is at `/ext/#method`.
 - **Pages.** `/ext/`, `/ext/classical/`, `/ext/motivic-c/`, `/ext/mod-tau/`, `/ext/large/`, `/ext/motivic-r/`, `/ext/odd/`, and a section on the page of every stem that has a bound. The two charts are drawn from the large table up to stem 95, in three
-  parts, and link each class to its line below; the text says everything the chart shows. Over ℂ an $h_1$-tower of classes killed by τ is an arrow at its first class. The tables to $t\le60$ of `scripts/ext_motivic.py` are an independent check, for E103 and as downloads.
+  parts, and link each class to its line below; the text says everything the chart shows. Over ℂ an $h_1$-tower of classes killed by τ is an arrow at its first class. The tables to $t\le60$ of `scripts/tables/ext_motivic.py` are an independent check, for E103 and as downloads.
 - **What follows from the cofibre of τ.** The rules and their proofs, ours and unrefereed: `research/tau-multiples.md` (differentials on τ-multiples), `research/hidden-extensions.md`, `research/stems-procedure.md`, `research/tau-extensions.md`.
 - **Differentials and extensions** of the sphere that enter the atlas are items with `status`, `verification` and a locator; a hidden extension is a relation (§13.39).
 - **Wording.** "Proved in Lean" on an Ext table speaks about Ext, not about homotopy groups; the page says so.
@@ -1787,7 +1788,7 @@ These bases hold all primes $p\geq5$ (or $\geq11$) at once, so that the tables o
 conclusions of the atlas (`classical_stable_pi_91_lwx` and the entries after it), and the first stem with only a bound and without one. The build fails when the data no longer agree with the stems the prose names. Linked from
 the list of stems on `/classical-stable/`, the pages of the stems from 84 to 94 and `/open/`.
 
-The ranges for the 2-primary orders of the stems 91 to 173 (`data/ext/stem-ranges-lwx-2.json`, `/ext/large/#ranges`, the pages of the stems) are counted from the published data set of Lin, Wang and Xu by `scripts/ext_published_ranges.py`, with two differentials settled from
+The ranges for the 2-primary orders of the stems 91 to 173 (`data/ext/stem-ranges-lwx-2.json`, `/ext/large/#ranges`, the pages of the stems) are counted from the published data set of Lin, Wang and Xu by `scripts/tables/ext_published_ranges.py`, with two differentials settled from
 Isaksen–Wang–Xu (stems 92 and 109), permanent cycles from $\theta_6$ and $\eta_7$, and three from a comparison of ours that nobody has refereed (stems 94, 95, 102 and 103); the lower ends come from the image of J and the image in tmf
 (`research/stem-bounds.md` §6). A conclusion of the atlas like the bounds of §13.38, and no cells of a table.
 

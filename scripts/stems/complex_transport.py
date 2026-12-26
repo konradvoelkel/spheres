@@ -1,6 +1,6 @@
 """Rule M: differentials of the sphere from the cofibres of 2, eta and nu modulo tau.
 
-    uv run python scripts/complex_transport.py --cofibre DIR --complexes DIR [--products DIR [--duality own|orders]] [--groups FILE --groups-cofibre DIR] [--classical FILE] [--out DIR]
+    uv run python scripts/stems/complex_transport.py --cofibre DIR --complexes DIR [--products DIR [--duality own|orders]] [--groups FILE --groups-cofibre DIR] [--classical FILE] [--out DIR]
 
 The ledger of `cofibre_transport.py` with one more rule. --complexes has a folder for each of C2, Ceta, Cnu as written by
 `scripts/cofibre_tables.py` of algnov; --products adds rule P (`product_transport.py`), and one of the two is enough; the other arguments are those of `cofibre_transport.py`. --duality adds rule F, products

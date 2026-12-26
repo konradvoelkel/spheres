@@ -1,6 +1,6 @@
 """Check the proof trees of a ledger: every fact is derived again from its recorded premises, and from nothing else.
 
-    uv run python scripts/replay_proofs.py --facts DIR/facts.csv [the options of the run that wrote it] [--jobs N] [--every K]
+    uv run python scripts/stems/replay_proofs.py --facts DIR/facts.csv [the options of the run that wrote it] [--jobs N] [--every K]
 
 facts.csv is written by `complex_transport.py --out DIR` (`proof_trace.py`). For each fact that rests on others the program makes a ledger in
 which only its premises are known and every other class is open, applies the one rule, and asks for the same conclusion or a stronger one.

@@ -17,6 +17,7 @@ from types import SimpleNamespace
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(1, str(Path(__file__).resolve().parent / "tables"))
 
 from ext_certificate import lean
 from ext_motivic import WeightedResolution, weight

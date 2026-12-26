@@ -1,6 +1,6 @@
 """Ext of the cofibres of 2, eta and nu, over C and classically, from the products with h_0, h_1 and h_2.
 
-    uv run python scripts/small_complexes.py [--max-stem 112] [--machine DIR] [--out DIR]
+    uv run python scripts/stems/small_complexes.py [--max-stem 112] [--machine DIR] [--out DIR]
 
 For the cofibre C of a map of filtration one, detected by h, the long exact sequence of Ext splits into
 

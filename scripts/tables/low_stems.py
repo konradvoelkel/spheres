@@ -1,6 +1,6 @@
 """The 2-primary stable stems 1 to 29 from the atlas's own tables, no source read (SPEC §13.52).
 
-    uv run python scripts/low_stems.py [--check]
+    uv run python scripts/tables/low_stems.py [--check]
 
 Input: Ext over A_C with weights, tau-torsion and products (`data/ext/motivic-c-large.csv.gz`), the differentials of the
 cofibre of tau (`data/ext/mod-tau-2.json`), and the names of the classes (`data/ext/names-c-2.json`, a convention: they
@@ -30,7 +30,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-EXT = Path(__file__).resolve().parent.parent / "data" / "ext"
+EXT = Path(__file__).resolve().parents[2] / "data" / "ext"
 OUT = EXT / "low-stems-2.json"
 LAST = 29
 # What these tables do not see, with the ledger that does (`cofibre_transport.py`, rule C; research/tau-multiples.md): d_3 at (30, 6) is not
@@ -228,7 +228,7 @@ def build() -> dict[str, Any]:
         )
     return {
         "kind": f"E_infinity of the classical Adams spectral sequence of the sphere at the prime 2, stems 1 to {LAST}",
-        "script": "scripts/low_stems.py",
+        "script": "scripts/tables/low_stems.py",
         "inputs": [
             "motivic-c-large.csv.gz",
             "mod-tau-2.json",
@@ -284,7 +284,9 @@ def main() -> None:
     new = text(build())
     if ap.parse_args().check:
         if not OUT.is_file() or OUT.read_text(encoding="utf-8") != new:
-            sys.exit(f"{OUT.name} is out of date: run scripts/low_stems.py")
+            sys.exit(
+                f"{OUT.name} is out of date: run scripts/tables/low_stems.py"
+            )
         return
     OUT.write_text(new, encoding="utf-8")
     print(f"{OUT.name}: {new.count(chr(10))} lines")

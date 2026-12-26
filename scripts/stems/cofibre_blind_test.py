@@ -1,6 +1,6 @@
-"""The blind test of `scripts/cofibre_transport.py` against Isaksen, Wang and Xu.
+"""The blind test of `scripts/stems/cofibre_transport.py` against Isaksen, Wang and Xu.
 
-    uv run python scripts/cofibre_blind_test.py --cofibre DIR --reference DIR [--max-stem 90]
+    uv run python scripts/stems/cofibre_blind_test.py --cofibre DIR --reference DIR [--max-stem 90]
 
 The published C-motivic Adams differentials of the sphere (Zenodo 6987157, `Adams-motivic-E*.csv`) are **not** an
 input to `cofibre_transport.py`; here they are read for the first time, to see whether anything the transport calls
@@ -187,7 +187,7 @@ def compare_multiples(
     The names are those of `data/ext/names-c-2.json`, right up to tau-multiples and classes that a smaller power of tau
     kills; so a target counts as the same if it differs from theirs by such classes only.
     """
-    root = Path(__file__).resolve().parent.parent / "data/ext"
+    root = Path(__file__).resolve().parents[2] / "data/ext"
     table = read_table(root / "motivic-c-large.csv.gz")
     names = {
         (n, f, name): (n, f, i)

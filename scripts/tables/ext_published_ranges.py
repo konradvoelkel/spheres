@@ -1,6 +1,6 @@
 """Ranges for the orders of the 2-primary stable stems 91 to 173 from the data set of Lin, Wang and Xu (Zenodo 14272279).
 
-    uv run python scripts/ext_published_ranges.py FOLDER [--write]
+    uv run python scripts/tables/ext_published_ranges.py FOLDER [--write]
 
 FOLDER holds S0_AdamsE2_ss.csv of that data set. There a class of level 9000 is a permanent cycle that no known
 differential hits; a level 10000 - r with an empty `diff` is a class whose d_r and later differentials are undetermined. The paper (arXiv
@@ -29,7 +29,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data/ext/stem-ranges-lwx-2.json"
 FIRST, LAST = 91, 173
 # Classes whose first undetermined differential is not zero: Lemma 5.65 for d_5(g_3), and for d_5(D_11) the entry

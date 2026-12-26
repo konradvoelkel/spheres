@@ -1,6 +1,6 @@
 """Hidden extensions by tau from the exact sequence of the cofibre of tau, and what they force for 2, eta, nu and sigma.
 
-    uv run python scripts/tau_extensions.py --facts DIR/facts.csv --out OUT [the options of the run that wrote it]
+    uv run python scripts/stems/tau_extensions.py --facts DIR/facts.csv --out OUT [the options of the run that wrote it]
 
 The facts are those of `complex_transport.py --out DIR`. OUT gets exactness.csv (hidden values of tau, i and p), extensions.csv (hidden
 extensions) and conflicts.csv. The column `premises` has the numbers of the facts that were used. The proofs are ours and nobody has

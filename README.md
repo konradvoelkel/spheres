@@ -76,6 +76,8 @@ For contributors:
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute data or code as a pull request, and the rules for data. |
 | [`lean/README.md`](lean/README.md) | The Lean side: what is generated, what is written by hand, file by file. |
 | [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md) | Release, deploy, go back, raise the pinned versions, recover; the kinds of accounts and keys. |
+| [`scripts/README.md`](scripts/README.md) | Which program lies where, and which are needed daily. |
+| [`data/README.md`](data/README.md) | Which works stand behind some of the tables. |
 | [`data/ext/README.md`](data/ext/README.md) | How each table of Ext and of the stems was made. |
 | [`SECURITY.md`](SECURITY.md) | What the site exposes; how to report a problem. |
 

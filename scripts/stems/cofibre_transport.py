@@ -1,6 +1,6 @@
 """Stage 3 of `research/stems-beyond-90.md`: from the cofibre of tau to the sphere.
 
-    uv run python scripts/cofibre_transport.py --cofibre DIR [--max-stem 112] [--out DIR]
+    uv run python scripts/stems/cofibre_transport.py --cofibre DIR [--max-stem 112] [--out DIR]
 
 DIR holds the three tables of stage 2 (`algnov`, folder `out/n120`): `differentials.csv`, the Adams differentials of
 the cofibre of tau between named classes; `bottom-cell-full.csv`, the map i from Ext over the C-motivic Steenrod
@@ -32,7 +32,7 @@ from typing import Protocol
 import proof_trace
 from proof_trace import Ledger, Span, fresh, ids_of, note
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 TABLE = ROOT / "data/ext/motivic-c-large.csv.gz"
 
 # A class of Ext over A_C is a cyclic F2[tau]-summand; its F2-basis elements are tau^j times its generator.
@@ -65,7 +65,7 @@ LEDGER_COLUMNS = [
 # What a verdict rests on, by the rule that reached it. `ext` is the atlas's own Ext over A_C
 # (`data/ext/motivic-c-large.csv.gz`); `algnov` is the cofibre's differentials and permanence from the
 # algebraic Novikov computation; `maps` are the two cell maps. The published charts are not an input to the
-# ledger at all -- `scripts/cofibre_published.py` is a separate program -- so no line here says `published`.
+# ledger at all -- `scripts/stems/cofibre_published.py` is a separate program -- so no line here says `published`.
 #
 # This matters for one question in particular: `data/ext/stem-bounds-2.json` is itself built from the same
 # algnov data, so a line resting on `algnov` is **not** independent of that bound, and agreement between the

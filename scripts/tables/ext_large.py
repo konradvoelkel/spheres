@@ -1,6 +1,6 @@
 """The large Ext table over C (SPEC §13.38): from the output of the atlas's fork of sseq to `data/ext/`.
 
-    uv run python scripts/ext_large.py TABLE.csv --tmax 267 --commit bc1744f507 --reference DIR
+    uv run python scripts/tables/ext_large.py TABLE.csv --tmax 267 --commit bc1744f507 --reference DIR
 
 TABLE.csv is written by `cmot_table.py` of https://github.com/konradvoelkel/sseq (ext/examples), or put together from `sphere.csv` and
 `products-sphere.csv` of its `cmot_tables`, which hold the same (checked for the table to 240). DIR holds the
@@ -22,7 +22,7 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "data" / "ext"
+OUT = Path(__file__).resolve().parents[2] / "data" / "ext"
 TABLE = OUT / "motivic-c-large.csv.gz"
 SUMMARY = OUT / "large-2.json"
 

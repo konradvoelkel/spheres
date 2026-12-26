@@ -1,13 +1,13 @@
 """Reference tables of Ext over the Steenrod algebra at 2, cut from published data files, for comparison.
 
-The atlas computes its Ext tables itself (scripts/ext_motivic.py); these files are what others computed, kept to the
+The atlas computes its Ext tables itself (scripts/tables/ext_motivic.py); these files are what others computed, kept to the
 same range so that tests/test_ext_reference.py can compare the two class by class. Each output file names its source,
 its licence (CC BY 4.0 for all of them) and what was changed: only rows with t = stem + f <= TOP are kept, and only
 the columns the comparison reads.
 
 The inputs are downloaded by hand from Zenodo into a directory of their own (they are not in the repository):
 
-    uv run python scripts/ext_reference.py DIR
+    uv run python scripts/tables/ext_reference.py DIR
 
 where DIR has the subdirectories 6987157 (Isaksen-Wang-Xu, Adams charts), 7865526 (Lin, S0_AdamsE2_csv.zip) and
 8021736 (Beauvais-Feisthauer-Chatham-Chua, rank.csv). A missing subdirectory is skipped with a message.
@@ -23,7 +23,7 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "ext"
 TOP = 60
 STEMS = 60  # the stems whose classes are counted beyond t = TOP
@@ -54,7 +54,7 @@ def _changes(what: str) -> str:
 
 
 def iwx_einfty(src: Path) -> dict[str, Any]:
-    """The classical E_infinity page in the stems 30 to EINFTY; `scripts/low_stems.py` has our own for the stems before."""
+    """The classical E_infinity page in the stems 30 to EINFTY; `scripts/tables/low_stems.py` has our own for the stems before."""
     with (src / "Adams-classical-Einfty.csv").open(
         newline="", encoding="utf-8"
     ) as fh:

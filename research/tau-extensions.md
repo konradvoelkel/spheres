@@ -1,6 +1,6 @@
 # Hidden extensions across τ, and the ledger with proof trees
 
-> 2026-12-24. **Built and tested blind:** proof trees (`scripts/proof_trace.py`, `scripts/replay_proofs.py`), linearity over τ as a product in rule P, and `scripts/tau_extensions.py`.
+> 2026-12-24. **Built and tested blind:** proof trees (`scripts/stems/proof_trace.py`, `scripts/stems/replay_proofs.py`), linearity over τ as a product in rule P, and `scripts/stems/tau_extensions.py`.
 > The arguments of §2 to §4 are ours and nobody has refereed them. No value of the atlas changes; the results beyond stem 90 are in §6 only. What is open is in §7.
 
 This is the first of the two ways of `stems-procedure.md` §8, chosen by Konrad on 2026-12-24. The second, a general engine for several spectra, is a plan for later: `several-spectra-plan.md`.
@@ -103,7 +103,7 @@ These are extensions over ℂ. Whether one of them changes the order or the shap
 
 ```bash
 # the ledger, options as in stems-procedure.md §10; then, with the same options
-uv run python scripts/replay_proofs.py --facts DIR/facts.csv --jobs 6 ...          # under two minutes
-uv run python scripts/tau_extensions.py --facts DIR/facts.csv --out OUT ...        # under a minute
+uv run python scripts/stems/replay_proofs.py --facts DIR/facts.csv --jobs 6 ...          # under two minutes
+uv run python scripts/stems/tau_extensions.py --facts DIR/facts.csv --out OUT ...        # under a minute
 uv run pytest tests/test_proof_trace.py tests/test_tau_extensions.py
 ```

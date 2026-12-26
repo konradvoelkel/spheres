@@ -1,8 +1,8 @@
 """The pages after E_4 of the classical Adams spectral sequence at 2, by the Leibniz rule, and the bounds that follow.
 
-    uv run python scripts/ext_pages.py --reference DIR --algnov FILE [--seed 90] [--lwx S0_AdamsE2_ss.csv] [--out FILE]
+    uv run python scripts/tables/ext_pages.py --reference DIR --algnov FILE [--seed 90] [--lwx S0_AdamsE2_ss.csv] [--out FILE]
 
-`scripts/ext_bounds.py` finds d_3 to stem 153 from weights, the cofibre of tau and the Leibniz rule. This goes on page by
+`scripts/tables/ext_bounds.py` finds d_3 to stem 153 from weights, the cofibre of tau and the Leibniz rule. This goes on page by
 page. E_(r+1) is computed in each bidegree where the d_r out of it and into it are known; elsewhere it is *unknown*, and no
 equation uses it. On each page the entries of d_r are unknowns over F_2, with these equations:
 

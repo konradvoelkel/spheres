@@ -1,13 +1,13 @@
-"""The published differentials as a layer over the ledger of `scripts/cofibre_transport.py`.
+"""The published differentials as a layer over the ledger of `scripts/stems/cofibre_transport.py`.
 
-    uv run python scripts/cofibre_published.py --ledger LEDGER.csv --reference DIR [--from-stem 91] [--to-stem 112]
+    uv run python scripts/stems/cofibre_published.py --ledger LEDGER.csv --reference DIR [--from-stem 91] [--to-stem 112]
 
-Off by default and never read by `scripts/cofibre_blind_test.py`: the transport itself sees none of this, so the
+Off by default and never read by `scripts/stems/cofibre_blind_test.py`: the transport itself sees none of this, so the
 blind test stays a test. Konrad agreed to the input on 2026-12-22 ("Add them").
 
 **Data.** (D1) Ext over the Steenrod algebra at 2 with all its d_2, to stem 200: Beauvais-Feisthauer, Chua and
 Chatham, Zenodo 8021736, `rank.csv` and `d2.csv`. (D2) The classical d_3 of Isaksen, Wang and Xu, Zenodo 6987157,
-`Adams-classical-E3.csv`, complete to stem 90. These are the sets `scripts/ext_bounds.py` uses; the argument and
+`Adams-classical-E3.csv`, complete to stem 90. These are the sets `scripts/tables/ext_bounds.py` uses; the argument and
 the caveats are in `research/stem-bounds.md` (D1, D2). Nothing from a preprint or a machine search is added here.
 
 **These are classical**, so they are compared with the ledger's classical column only: inverting tau turns this
@@ -32,7 +32,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 TABLE = ROOT / "data/ext/motivic-c-large.csv.gz"
 BOUNDS = ROOT / "data/ext/stem-bounds-2.json"
 
@@ -63,7 +63,7 @@ def rank_f2(vectors: list[int]) -> int:
 def parse_vector(cell: str) -> int:
     """(D1) writes a target as a list of coefficients, not of indices: `[0]` is zero, `[1, 0]` the first basis
     element. Read as indices it turns every zero differential into a nonzero one, which the test against the
-    known orders of the stems catches at once. Same reading as `scripts/ext_bounds.py`'s `vector`.
+    known orders of the stems catches at once. Same reading as `scripts/tables/ext_bounds.py`'s `vector`.
     """
     return sum(int(x) << i for i, x in enumerate(re.findall(r"\d", cell)))
 

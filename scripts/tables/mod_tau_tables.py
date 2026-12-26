@@ -1,7 +1,7 @@
 """The Adams spectral sequences of the cofibres of tau, and of 2, eta and nu modulo tau, over C, with their differentials, as the site
 shows them (`/ext/mod-tau/`).
 
-    uv run python scripts/mod_tau_tables.py TABLES MAPS COFIBRES [--last 96] [--check]
+    uv run python scripts/tables/mod_tau_tables.py TABLES MAPS COFIBRES [--last 96] [--check]
 
 TABLES is a folder that `scripts/cmot_basis.py` of the atlas's program algnov (https://github.com/konradvoelkel/algnov) wrote:
 E_2 with its products and all d_r in the basis of `cmot`; MAPS the `maps.csv` of its `scripts/cmot_maps.py`: the maps i: S -> S/tau and
@@ -43,7 +43,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "ext"
 SPHERE = "mod-tau-2.json"
 # the file, the folder of algnov, the name, and the stem and weight of the top cell
@@ -526,7 +526,7 @@ def write(
         "base": "C",
         "prime": 2,
         **more,
-        "script": "scripts/mod_tau_tables.py",
+        "script": "scripts/tables/mod_tau_tables.py",
         "program": "https://github.com/konradvoelkel/algnov",
         "program_run": about.read_text().splitlines()[:2],
         "inputs_sha256": {
