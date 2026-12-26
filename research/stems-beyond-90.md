@@ -90,28 +90,27 @@ the rules E and K 1,071 (`research/hidden-extensions.md` §4): 12 in the stems t
 **Stem 91 is settled**, not by our programs but by published tables: `classical_stable_pi_91_lwx`, from the data set of Lin, Wang and Xu and Lemma 5.65 of Isaksen, Wang
 and Xu.
 
-**The stems 92, 97 and the 2-primary parts of 109 and 110** are settled in the same way, and, since 2026-12-26, the groups in 86, 93 and 94 (`stems-push.md`); for the others up to 173 there is a range (`data/ext/stem-ranges-lwx-2.json`).
+**The stems 92, 97 and the 2-primary parts of 109 and 110** are settled in the same way, and, since 2026-12-26, the groups in 86, 93, 94, 96, 102 and 108 (`stems-push.md`); for the others up to 173 there is a range (`data/ext/stem-ranges-lwx-2.json`).
 
 **One open factor 2.** Stem 109 had one and is settled (2026-12-23): $d_5(D_{11})$ is not zero, because it is not zero on the cofibre of τ, in the table of Isaksen, Wang and Xu and
 in ours; so `classical_stable_pi_109_two_primary_lwx`, and at most $2^4$ in stem 108. **Stem 94** had one too and is settled (2026-12-26):
-$h_2g_3$ ($d_{11}$) and $h_1x_{94,8}$ ($d_7$) do not hit $\Delta^3h_2c_1$, so the order is $2^7$. The argument is a comparison with motivic homotopy, ours and unrefereed (`stem-bounds.md` §6); the group is concluded in `stems-push.md` §6. **Stem 105** likewise (2026-12-26): $C_1$ is a permanent cycle, by a lift to the cofibre of σ, so the order is $2^6$; ours and unrefereed (`stem-bounds.md` §6). **The stems 95, 96, 98, 102 and 108** too (2026-12-26): $\Delta_1g_2$ is a permanent cycle, $d_8(M_1h_2)$ and $d_4(h_0x_{108,6})$ are not zero; ours and unrefereed (`stems-push.md` §§11 to 13). In the other three the ledger decides nothing. The data set (its version of 2025-02-15 is the latest) leaves
+$h_2g_3$ ($d_{11}$) and $h_1x_{94,8}$ ($d_7$) do not hit $\Delta^3h_2c_1$, so the order is $2^7$. The argument is a comparison with motivic homotopy, ours and unrefereed (`stem-bounds.md` §6); the group is concluded in `stems-push.md` §6. **Stem 105** likewise (2026-12-26): $C_1$ is a permanent cycle, by a lift to the cofibre of σ, so the order is $2^6$; ours and unrefereed (`stem-bounds.md` §6). **The stems 95, 96, 98, 102 and 108** too (2026-12-26): $\Delta_1g_2$ is a permanent cycle, $d_8(M_1h_2)$ and $d_4(h_0x_{108,6})$ are not zero; ours and unrefereed (`stems-push.md` §§11 to 13); the groups in 96, 102 and 108 are concluded there too (§§15 to 17). **Stem 101** as well: $x_{101,7}$ is a permanent cycle, so the order is $2^7$ (§14 there, ours and unrefereed). In the other two the ledger decides nothing. The data set (its version of 2025-02-15 is the latest) leaves
 these questions; names from it. "Or permanent": no other differential is left.
 
 | Stem | Open | What we know |
 |---|---|---|
-| 101 | $d_9$ on $x_{101,7}$, or permanent; the same question decides one class of stem 100 | target $g\,\Delta^2d_1$; $d_{13}=g^5$ is excluded by tmf |
 | 104 | $d_6$ on $h_0h_3x_{97,7}$ (104,9), or permanent; the target is in stem 103 | the only target: $e_0g\,x_{66,7}$ (103,15); a longer one would go into the image of J |
 | 123 | $d_{12}$ on $x_{123,9}+h_0x_{123,8}$, or permanent; the target is in stem 122 | beyond the tables for $C\tau$; Lin–Wang–Xu study this class in the proof of their theorem on $h_6^2$ |
 
 **Which lengths are left** (2026-12-25). A target must be a permanent cycle that no shorter differential hits. In the data set there are few above each source, all in the table. In stem 101 tmf excludes one more, as it did in 105: all classes of
 the source bidegree go to 0 in $\mathrm{Ext}_{A(2)}$, so the value of the differential must go to 0 on that page of tmf; but the classes in (100,20), which is $g^5$, and in (105,21) go to classes of tmf that are never hit. All
-sources go to 0, and so do the targets that are left, so tmf says nothing more. No paper we have read decides one of the three.
+sources go to 0, and so do the targets that are left, so tmf says nothing more. No paper we have read decides one of the two that are left.
 
-**What the method of stem 105 gives for the three** (2026-12-26, ours).
-*104:* $h_0h_3x_{97,7}$ becomes permanent in the cofibre of η, but we know no product or bracket for the lift, so nothing about its image in stem 102. *101:* $x_{101,7}$ is not known to be permanent in the cofibre of 2, η, ν or σ, so the method does not start. *123:* Lin, Wang and Xu (arXiv 2412.10879v2, Fact 7.13) state only that the class survives to $E_{12}$ and is not hit; what they use is a class in the synthetic sphere modulo $\lambda^9$, which exists either way.
+**What the method of stem 105 gives** (2026-12-26, ours).
+*104:* $h_0h_3x_{97,7}$ becomes permanent in the cofibre of η, but we know no product or bracket for the lift, so nothing about its image in stem 102. *101:* the method does not start, because $x_{101,7}$ is not known to be permanent in the cofibre of 2, η, ν or σ; what settles it is the class $D_{11}$ of stem 109 (`stems-push.md` §14). *123:* Lin, Wang and Xu (arXiv 2412.10879v2, Fact 7.13) state only that the class survives to $E_{12}$ and is not hit; what they use is a class in the synthetic sphere modulo $\lambda^9$, which exists either way.
 
 **The stems 94 to 127** (2026-12-26). The range for the exponent of 2 in the order, and the differentials that keep it open. Classes are written with their (stem, filtration) and with the pages on which they could hit a class that is left in the data set; each of them may also be permanent, except where it says something else.
-Two targets of the same filtration are not told apart. In 94 the group is known too (`stems-push.md` §6).
+Two targets of the same filtration are not told apart. In 94, 96, 102 and 108 the group is concluded too (`stems-push.md` §§6, 15 to 17).
 
 | Stem | Exponent | Undetermined classes of the next stem, and what they could do here | Undetermined classes of this stem |
 |---|---|---|---|
@@ -121,8 +120,8 @@ Two targets of the same filtration are not told apart. In 94 the group is known 
 | 97 | 7 | none | none |
 | 98 | 6 | none | none |
 | 99 | 9 to 12 | $h_0 h_4 c_3$ (100,5): $d_{4}$, $d_{5}$, $d_{6}$, $d_{8}$, $d_{11}$, $d_{13}$; $x h_6$ (100,6): $d_{7}$, $d_{10}$, $d_{12}$; $h_1 x_{99,7}$ (100,8): $d_{10}$; $h_3 x_{93,8}$ (100,9): $d_{9}$ | $M_1h_2$ (99,7): supports a $d_8$ |
-| 100 | 4 to 9 | $x_{101,7}$ (101,7): $d_{9}$ | $h_0 h_4 c_3$ (100,5): $d_{4}$, $d_{5}$, $d_{6}$, $d_{8}$, $d_{11}$, $d_{13}$; $x h_6$ (100,6): $d_{7}$, $d_{10}$, $d_{12}$; $h_1 x_{99,7}$ (100,8): $d_{10}$; $h_3 x_{93,8}$ (100,9): $d_{9}$ |
-| 101 | 6 to 7 | $d_0 x_{88,26}$ (102,30): supports a $d_4$ (the data set has its target as hit) | $x_{101,7}$ (101,7): $d_{9}$ |
+| 100 | 5 to 9 | none | $h_0 h_4 c_3$ (100,5): $d_{4}$, $d_{5}$, $d_{6}$, $d_{8}$, $d_{11}$, $d_{13}$; $x h_6$ (100,6): $d_{7}$, $d_{10}$, $d_{12}$; $h_1 x_{99,7}$ (100,8): $d_{10}$; $h_3 x_{93,8}$ (100,9): $d_{9}$ |
+| 101 | 7 | $d_0 x_{88,26}$ (102,30): supports a $d_4$ (the data set has its target as hit) | none |
 | 102 | 9 | none | $d_0 x_{88,26}$ (102,30): supports a $d_4$ (the data set has its target as hit) |
 | 103 | 8 to 9 | $h_0 h_3 x_{97,7}$ (104,9): $d_{6}$ | none |
 | 104 | 6 to 7 | none | $h_0 h_3 x_{97,7}$ (104,9): $d_{6}$ |

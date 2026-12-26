@@ -1833,7 +1833,7 @@ conclusions of the atlas (`classical_stable_pi_91_lwx` and the entries after it)
 the list of stems on `/classical-stable/`, the pages of the stems from 84 to 95 and `/open/`.
 
 The ranges for the 2-primary orders of the stems 91 to 173 (`data/ext/stem-ranges-lwx-2.json`, `/ext/large/#ranges`, the pages of the stems) are counted from the published data set of Lin, Wang and Xu by `scripts/tables/ext_published_ranges.py`, with two differentials settled from
-Isaksen–Wang–Xu (stems 92 and 109), permanent cycles from $\theta_6$ and $\eta_7$, and seven permanent cycles and two differentials from arguments of ours that nobody has refereed (stems 94 to 99, 102, 103, 105 to 108); the lower ends come from the image of J and the image in tmf
+Isaksen–Wang–Xu (stems 92 and 109), permanent cycles from $\theta_6$ and $\eta_7$, and eight permanent cycles and two differentials from arguments of ours that nobody has refereed (stems 94 to 103, 105 to 108); the lower ends come from the image of J and the image in tmf
 (`research/stem-bounds.md` §6, `research/stems-push.md` §§11 to 13). A conclusion of the atlas like the bounds of §13.38, and no cells of a table.
 
 ### 13.46 Values and tables computed only here

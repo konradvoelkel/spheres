@@ -953,16 +953,6 @@ theorem adams_image_of_j_stems_91_124.k95 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k95
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k96  sha256:08e0558cb27d25f1
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k96`: Image of J in the stems 92 to 124 (Adams).
-Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: ? (contains Z/2). See [the atlas](https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/). -/
-theorem adams_image_of_j_stems_91_124.k96 :
-    ∃ f : ZMod 2 →+ StableStem 96, Function.Injective f := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k96
-
 -- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k98  sha256:911788634ae41509
 /-- Atlas table cell `adams_image_of_j_stems_91_124.k98`: Image of J in the stems 92 to 124 (Adams).
 Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).

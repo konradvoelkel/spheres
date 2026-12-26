@@ -30905,7 +30905,7 @@ tables:
       - {source: {k: 59}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}, note: '2-primary component. Kochman: A[59,1], A[59,2], Z/8 β₇; IWX: 2² and 8'}
   - id: integral_unstable_stems_23_24
     atlas: classical_unstable
-    title: Integral unstable groups in the 23- and 24-stems, from their primary parts
+    title: Integral unstable groups in the 23- and 24-stems, from primary parts
     base: {id: integral}
     level: sections
     group_kind: abelian
@@ -30983,7 +30983,7 @@ tables:
       - {target: {n: 25}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
   - id: integral_unstable_stems_25_31
     atlas: classical_unstable
-    title: Integral unstable groups in the 25- to 31-stems, from their primary parts
+    title: Integral unstable groups in the 25- to 31-stems, from primary parts
     base: {id: integral}
     level: sections
     group_kind: abelian
@@ -31913,7 +31913,7 @@ tables:
     regime: stable
     status: open_unknown
     statement: >-
-      For $92\le k\le124$ the groups $\pi^s_k$ are not determined; Adams (J(X) IV, §1) gives direct summands. (Stem 91, where the summand is cyclic of order $m(46)=1128$, has an entry of its own, `classical_stable_pi_91_lwx`; so has stem 97, `classical_stable_pi_97_lwx`.) For $k\equiv0\pmod
+      For $92\le k\le124$ the groups $\pi^s_k$ are not determined; Adams (J(X) IV, §1) gives direct summands. (Stem 91, where the summand is cyclic of order $m(46)=1128$, has an entry of its own, `classical_stable_pi_91_lwx`; so have stem 96, `classical_stable_pi_96`, and stem 97, `classical_stable_pi_97_lwx`.) For $k\equiv0\pmod
       8$ the image of the stable $J$-homomorphism is a summand $\mathbb{Z}/2$; for $k\equiv1$ the image of $J$ and the element
       $\mu_k$ span a summand $(\mathbb{Z}/2)^2$; for $k\equiv2$, $\mu_k$ spans a summand $\mathbb{Z}/2$. For $k=4s-1$ the
       image of $J$ is cyclic: of order $m(2s)$, the denominator of $B_{2s}/4s$, and a direct summand when $k\equiv3\pmod
@@ -31987,15 +31987,6 @@ tables:
             note: >-
               the image of J is cyclic of order m(48) = 4455360 or twice that, and e′_R maps π^S_95 onto Z/4455360 (Theorem
               1.6); its odd part is a direct summand
-      - source:
-          k: 96
-        value:
-          latex: '?'
-          plain: '?'
-          bounds:
-            contains:
-              - \mathbb{Z}/2
-            note: 'a direct summand: the image of J (Theorem 1.1)'
       - source:
           k: 98
         value:
@@ -49405,6 +49396,56 @@ entries:
     lean:
       status: none
     added: '2026-12-26'
+  - id: classical_stable_pi_96
+    atlas: classical_stable
+    title: 'The 96-stem'
+    source:
+      k: 96
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{3}'
+      plain: 'Z/8 + (Z/4)^2 + (Z/2)^3'
+    statement: '$\pi^s_{96}\cong\mathbb{Z}/8\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{3}$, of order $2^{10}=1024$; there is no odd torsion. No text read here states this group: it is the atlas''s own conclusion, by an argument nobody outside has refereed. **The $\mathbb{Z}/8$ rests on one computed value. Without it three groups would remain possible:** this one, $(\mathbb{Z}/4)^{3}\oplus(\mathbb{Z}/2)^{4}$ and $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}$. The value: in the homotopy of the cofibre of $\tau$, twice an element detected by $\Delta_1g_2$ is detected by $x_{96,15}$. The machine tables of Isaksen, Wang and Xu have it, and so has the atlas''s own program; we have no direct proof in classical homotopy.'
+    sketch: 'Let $\delta$ be detected by $\Delta_1g_2$ in filtration 8. It lifts to $\mathbb{C}$-motivic homotopy in weight 50, where filtrations 9 to 16 hold no $\tau$-torsion, so the computed value passes to classical homotopy: $4\delta\ne0$, in filtration 16. The number of summands is 6, by a count in the cofibre of 2: 13 permanent classes in stem 97, and $\pi^s_{97}$ has seven summands. Twice an element on $ph_6$ is $\eta\alpha_6$ with $\alpha_6\in\langle\kappa_1,2,\theta_5\rangle$, up to filtration 13, and twice one in filtration 12 lies in filtration 13; so $4\pi^s_{96}$ has order 2. With the order $2^{10}$ this is the group. **Weak points:** the computed value above; the order, which is itself our unrefereed conclusion (entry `classical_stable_pi_96_two_primary_order`). The passage from the cofibre of $\tau$ gave 26 right answers and no wrong one for multiplications by $\eta$, $\nu$ and $\sigma$ up to stem 90, but no known case tests it for the factor 2, which is used here. The full argument is in `research/stems-push.md` §17.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+      - id: cofiber_of_tau
+        role: primary
+    citations:
+      - ref: IsaksenWangXu2022AlgebraicNovikovData
+        locator: 'algNovikov-machine.csv and algNovikov-Einfty.csv, stem 96, weight 50'
+        note: 'twice the class at (96,8,50) is the one at (96,15,50), and twice that the one at (96,16,50)'
+      - ref: LinWangXu2024Dataset
+        locator: 'S0_AdamsE2_ss.csv, stems 96 and 97; C2_AdamsE2_ss.csv, stem 97; cofseq_S0__C2__S0.csv, stem 96'
+        note: 'the classes of the stem; 13 permanent classes of the cofibre of 2, and x₉₇,₇ on the bottom cell undetermined'
+      - ref: IsaksenWangXu2023
+        locator: 'Table 5, row (95,5,50) (v3, p. 109)'
+        note: 'h₆d₁ detects ⟨κ₁, 2, θ₅⟩'
+      - ref: LinWangXu2024Machine
+        locator: '§§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)'
+        note: 'how the tables are read, and what a machine proof consists of'
+      - ref: Ravenel2003
+        locator: 'Tables A3.4 and A3.5 (pp. 369–370); Theorems 1.1.13 and 1.1.14 (p. 5)'
+        note: 'nothing at odd primes in stem 96'
+      - ref: Adams1966
+        locator: 'Theorem 1.1 (p. 21)'
+        note: 'the image of J in stem 96, a direct summand Z/2'
+    supersedes: classical_stable_pi_96_two_primary_order
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'The tables of Ravenel and of Isaksen–Wang–Xu were read at the locators (text layer), the rows of the datasets by scripts. The group is the atlas’s own conclusion: a second instance of Claude, asked to refute the argument, found gaps in two steps and closed them; there is no outside referee'
+    lean:
+      status: none
+    added: '2026-12-26'
   - id: classical_stable_pi_96_two_primary_order
     atlas: classical_stable
     title: 'The order of the 2-primary 96-stem'
@@ -49560,6 +49601,98 @@ entries:
     lean:
       status: none
     added: '2026-12-26'
+  - id: classical_stable_pi_101_two_primary_order
+    atlas: classical_stable
+    title: 'The order of the 2-primary 101-stem'
+    source:
+      k: 101
+    base:
+      id: two_primary
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    conclusion: atlas
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        order: {p: 2, log_min: 7, log_max: 7}
+        note: 'the order is concluded here and has no referee; the group is not determined'
+    statement: '**2-primary part only, and only its order.** $\pi^s_{101}\otimes\mathbb{Z}_{(2)}$ has order $2^{7}=128$; the group is not determined. No text read here states this order: it is the atlas''s own conclusion, by an argument nobody outside has refereed. The dataset of Lin, Wang and Xu has six classes in this stem that are permanent and not hit, and one that is open, $x_{101,7}$ in filtration 7, with a possible $d_9$. We conclude that it is a permanent cycle. So seven classes are left.'
+    sketch: 'The class $D_{11}$ in stem 109 is not a permanent cycle, but its image in the cofibre of $\sigma$ is one. So the element that it detects there goes to a nonzero element of stem 101 that $\sigma$ kills. The other classes of stem 101 come from permanent classes of the cofibre of $\sigma$ and can be subtracted, but for one, whose multiple by $h_3$ survives. What is left is detected by $x_{101,7}$. **Weak points:** the argument is ours and unrefereed. That the image of $D_{11}$ is permanent rests on one machine-proved differential in a complex of four cells, of which we have no second proof. The method named the right class in 24 known cases up to stem 90, was silent in 26 and never wrong, under the condition that nothing survives in lower filtration, which holds here. The full argument is in `research/stems-push.md` §14.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+      - id: cofiber_of_tau
+        role: contributory
+    citations:
+      - ref: LinWangXu2024Dataset
+        locator: 'S0_AdamsE2_ss.csv, stems 100 to 102 and 109'
+        note: 'six permanent classes of stem 101, in filtrations 7, 9 (two), 11, 14 and 15; x₁₀₁,₇ undetermined from d₉ on; D₁₁ (109,5) undetermined from d₅ on'
+      - ref: LinWangXu2024Dataset
+        locator: 'Csigma_AdamsE2_ss.csv, stem 109; Table of Proofs, rows 2412585 and 2655791'
+        note: 'the image of D₁₁ in the cofibre of σ is a permanent cycle'
+      - ref: IsaksenWangXu2022AlgebraicNovikovData
+        locator: 'algNovikov-E2.csv, class DD11 in (109,5)'
+        note: 'd₅ on D₁₁ is not zero on the cofibre of τ'
+      - ref: LinWangXu2024Machine
+        locator: '§§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)'
+        note: 'how the tables are read, and what a machine proof consists of'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'The rows of the datasets were read by scripts. The order is the atlas’s own conclusion: a second instance of Claude, asked to refute the argument, found no wrong step and computed the value that had been taken from a quotation; there is no outside referee'
+    lean:
+      status: none
+    added: '2026-12-26'
+  - id: classical_stable_pi_102
+    atlas: classical_stable
+    title: 'The 102-stem'
+    source:
+      k: 102
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}\oplus(\mathbb{Z}/3)^{2}'
+      plain: 'Z/4 + (Z/2)^7 + (Z/3)^2'
+    statement: '$\pi^s_{102}\cong\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}\oplus(\mathbb{Z}/3)^{2}$, of order $2^{9}\cdot3^2=4608$. No text read here states this group: it is the atlas''s own conclusion, by an argument nobody outside has refereed. At the prime 2 the dataset of Lin, Wang and Xu leaves nine classes that are permanent and not hit, and undetermined differentials from two classes of stem 103, $x_{103,7}$ and $h_3\Delta_1g_2$; we conclude that both are permanent cycles, so the order is $2^9$. The summand $\mathbb{Z}/4$ is generated by $\sigma\beta$, where $\beta$ in stem 95 is detected by $h_1x_{94,8}$. The 3-primary part is generated by $\beta_1^2\beta_{6/3}$ and $\beta_1x_{92}$.'
+    sketch: 'In the cofibre of 2 the lift of $h_1x_{94,8}$ supports a $d_3$, which says that $2\beta$ is detected by $h_0x_{95,10}$. So $2\sigma\beta$ is detected by $h_0h_3x_{95,10}$ in filtration 12, which is not hit, and $4\sigma\beta=0$ by filtration. All other classes detect elements of order 2: six by lifts to the cofibre of 2, the two of filtration 13 because twice such an element, times $\nu$, would have filtration exactly 18 and also at least 19 in stem 105. **Weak points:** the argument is ours and unrefereed. It needs that $h_1x_{94,8}$, $x_{103,7}$ and $\Delta_1g_2$ are permanent cycles, all three by arguments of ours (`research/stem-bounds.md` §6, `research/stems-push.md` §13). A differential onto the class of filtration 12 would refute it. The full argument is in `research/stems-push.md` §16.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+      - id: cofiber_of_tau
+        role: contributory
+    citations:
+      - ref: LinWangXu2024Dataset
+        locator: 'S0_AdamsE2_ss.csv, stems 102, 103 and 105'
+        note: 'nine permanent classes of stem 102 that are not hit, in filtrations 6, 8 (two), 10 (two), 12, 13 (two) and 17; x₁₀₃,₇ (103,7) and h₃Δ₁g₂ (103,9) undetermined; nothing in stem 105 survives in filtrations 14 to 17'
+      - ref: LinWangXu2024Dataset
+        locator: 'C2_AdamsE2_ss.csv, stems 96 and 103; cofseq_S0__C2__S0.csv, stem 102'
+        note: 'd₃ on the lift of h₁x₉₄,₈; the permanent lifts'
+      - ref: LinWangXu2024Machine
+        locator: '§§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)'
+        note: 'how the tables are read, and what a machine proof consists of'
+      - ref: Ravenel2003
+        locator: 'Table A3.4 (p. 369), stem 102'
+        note: 'β₁²β₆/₃ and β₁x₉₂, of order 3'
+      - ref: Ravenel2003
+        locator: 'Theorems 1.1.13 and 1.1.14 (p. 5); Table A3.5 (p. 370)'
+        note: 'nothing at p ≥ 5 in this stem, and no image of J at odd primes'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'Ravenel’s tables were read at the locators (text layer), the rows of the datasets by scripts. The group is the atlas’s own conclusion: a second instance of Claude, asked to refute the argument, replaced one step by a shorter one and found no contradiction; there is no outside referee'
+    lean:
+      status: none
+    added: '2026-12-26'
   - id: classical_stable_pi_105_two_primary_order
     atlas: classical_stable
     title: 'The order of the 2-primary 105-stem'
@@ -49606,6 +49739,51 @@ entries:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: 'The rows of the datasets were read by scripts, Lemma 5.35 of Isaksen–Wang–Xu on the page of arXiv v3. The order is the atlas’s own conclusion: a second instance of Claude read the argument with its own readers for the tables and found no fault; there is no outside referee. The multiplication by ν on the cofibre of τ was first known from the atlas’s program `algnov` alone; the published tables of Isaksen, Wang and Xu, from another program, have the same values'
+    lean:
+      status: none
+    added: '2026-12-26'
+  - id: classical_stable_pi_108
+    atlas: classical_stable
+    title: 'The 108-stem'
+    source:
+      k: 108
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/3'
+      plain: '(Z/2)^3 + Z/3'
+    statement: '$\pi^s_{108}\cong(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/3$, of order $24$. No text read here states this group: it is the atlas''s own conclusion, by an argument nobody outside has refereed. Three classes are left at the prime 2 (entry `classical_stable_pi_108_two_primary_order`), in filtrations 6, 10 and 13. Each of them detects an element of order 2, because it lifts to a permanent cycle in the Adams spectral sequence of the cofibre of 2; such elements generate the group. The 3-primary part is generated by $\beta_2\beta_{6/3}$.'
+    sketch: 'The lifts are at (109,6), (109,9) or (109,10), and (109,13) in the dataset of Lin, Wang and Xu. In filtration 10 there are two classes, and a differential on $D_{11}$ kills a combination of them; both have a permanent lift, so it does not matter which. **Weak points:** the argument is ours and unrefereed. It inherits the order $2^3$, which rests on one machine-proved differential, $d_5(x_{111,9,2})=h_2x_{107,13}$, that we did not prove again. At the prime 3 the stem lies beyond Ravenel''s Theorem 7.5.3, which ends at 106; his table lists it, and the atlas''s own table of the Adams–Novikov spectral sequence leaves the same order. The full argument is in `research/stems-push.md` §§12 and 15.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+    citations:
+      - ref: LinWangXu2024Dataset
+        locator: 'S0_AdamsE2_ss.csv, stems 108 and 109; C2_AdamsE2_ss.csv, stem 109'
+        note: 'the classes of the stem; the permanent lifts at (109,6), (109,9), (109,10) and (109,13)'
+      - ref: IsaksenWangXu2022AlgebraicNovikovData
+        locator: 'algNovikov-E2.csv, class DD11 in (109,5)'
+        note: 'd₅ on D₁₁ is not zero on the cofibre of τ, so a class of stem 108 in filtration 10 is hit'
+      - ref: LinWangXu2024Machine
+        locator: '§§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)'
+        note: 'how the tables are read, and what a machine proof consists of'
+      - ref: Ravenel2003
+        locator: 'Table A3.4 (p. 369), stem 108; Theorem 7.5.3 (pp. 278–279)'
+        note: 'β₂β₆/₃, of order 3; the theorem itself ends at stem 106'
+      - ref: Ravenel2003
+        locator: 'Theorems 1.1.13 and 1.1.14 (p. 5); Table A3.5 (p. 370)'
+        note: 'nothing at p ≥ 5 in this stem, and no image of J at odd primes'
+    supersedes: classical_stable_pi_108_two_primary_order
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: 'Ravenel’s tables were read at the locators (text layer), the rows of the datasets by scripts. The group is the atlas’s own conclusion: a second instance of Claude, asked to refute the argument, found it right; there is no outside referee'
     lean:
       status: none
     added: '2026-12-26'
