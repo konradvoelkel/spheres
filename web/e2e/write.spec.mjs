@@ -63,7 +63,8 @@ test("add information: prefilled from a cell, submitted, listed without its desc
   await page.click('button[type="submit"]');
   await expect(page.locator("h1")).toHaveText("Thank you");
   await page.goto("/submissions/");
-  const sub = page.locator("ol.submissions > li").first();
+  // by its text: another test may submit at the same moment, and the newest stands first
+  const sub = page.locator("ol.submissions > li", { hasText: "Toda, Composition methods" }).first();
   await expect(sub).toContainText("Toda, Composition methods");
   await expect(sub).toContainText("pending");
   await expect(sub).not.toContainText("e2e: the classical group");
@@ -97,7 +98,7 @@ test("report a mistake: from a result's page and from a cell, without a referenc
   await page.click('button[type="submit"]'); // no reference
   await expect(page.locator("h1")).toHaveText("Thank you");
   await page.goto("/submissions/");
-  const sub = page.locator("ol.submissions > li").first();
+  const sub = page.locator("ol.submissions > li", { hasText: "a mistake in the atlas" }).first();
   await expect(sub).toContainText("a mistake in the atlas");
   await expect(sub).not.toContainText("e2e: the base is wrong");
   await page.goto("/mod/");

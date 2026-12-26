@@ -69,7 +69,7 @@ const generator = (r) => {
   return n !== null && known.has([c, s, f, n].join()) ? `<a href="/ext/motivic-r/classes/#r${c}-${s}-${f}${n ? `-${n + 1}` : ""}">${text}</a>` : text;
 };
 const differentialTable = (page) =>
-  `<h4 id="d${page}">d<sub>${page}</sub></h4><div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">Class</th><th scope="col">Differential</th><th scope="col">Stem, filtration, weight</th></tr></thead><tbody>` +
+  `<h3 id="d${page}">d<sub>${page}</sub></h3><div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">Class</th><th scope="col">Differential</th><th scope="col">Stem, filtration, weight</th></tr></thead><tbody>` +
   ADAMS.differentials
     .filter((r) => r[DCOL.page] === page)
     .map(

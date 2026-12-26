@@ -7976,7 +7976,7 @@ rules:
     localization: {kind: completion, at: 2}
   - id: gant_williams_alg_closed_char0_from_c
     atlas: motivic_stable
-    title: The integral stems over algebraically closed fields of characteristic $0$
+    title: Integral stems over algebraically closed fields
     kind: base_change
     where: s >= 1 and w >= -1
     from_base: C

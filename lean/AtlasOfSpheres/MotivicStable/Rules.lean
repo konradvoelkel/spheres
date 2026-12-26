@@ -141,8 +141,8 @@ theorem mvw_rational_weight_minus_one_vanishing (k : Type*) [Field k] [PerfectFi
   sorry
 -- ATLAS-STUB-END: mvw_rational_weight_minus_one_vanishing
 
--- ATLAS-STUB-BEGIN: gant_williams_alg_closed_char0_from_c  sha256:cd167de5965201fb
-/-- Atlas base change rule `gant_williams_alg_closed_char0_from_c`: The integral stems over algebraically closed fields of characteristic $`0`.
+-- ATLAS-STUB-BEGIN: gant_williams_alg_closed_char0_from_c  sha256:290a27e77ecbede8
+/-- Atlas base change rule `gant_williams_alg_closed_char0_from_c`: Integral stems over algebraically closed fields.
 Status `proved`; verification `citation_checked`; base algebraically closed field $`k` (requires: `char_0`).
 Value: isomorphic cells. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/r/gant_williams_alg_closed_char0_from_c/). -/
 theorem gant_williams_alg_closed_char0_from_c (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] (s w : ℤ) (h : s ≥ 1 ∧ w ≥ -1) :
