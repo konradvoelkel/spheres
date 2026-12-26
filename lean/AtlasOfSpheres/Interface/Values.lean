@@ -95,7 +95,8 @@ noncomputable def twoPart (m : ℤ) : ℕ := 2 ^ padicValInt 2 m
 atlas uses it only for `n ≥ 0`; for negative `n` the value means nothing. -/
 def factorialZ (n : ℤ) : ℕ := n.toNat.factorial
 
-/-- `gcd(n, 24)` (`gcd24` in `scripts/atlas/expr.py`), the order of `π₂ₙ₊₃(SU(n))` for even `n ≥ 4`. -/
+/-- `gcd(n, 24)` (`gcd24` in `scripts/atlas/expr.py`), the order of `π₂ₙ₊₃(SU(n))` for even `n ≥ 4`.
+-/
 def gcd24 (n : ℤ) : ℕ := Int.gcd n 24
 
 end AtlasOfSpheres

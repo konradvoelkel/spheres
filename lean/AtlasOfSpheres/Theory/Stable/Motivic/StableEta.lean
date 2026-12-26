@@ -32,12 +32,12 @@ natural in the spectrum, so it descends to `SH(S)` (`MotSpectrumOn.SH.stablePiEt
 
 * `MotSpectrumOn.stablePiEta s w`: the natural transformation `η : π_{s,w} ⟶ π_{s+1,w+1}` of
   functors on spectra.
-* `MotSpectrumOn.ι_stablePiEtaApp`: **on the `n`-th term of the sequence, `η` is the suspension
-  followed by the unstable `η`**, as a map to the term `k + n` of the sequence of `π_{s+1,w+1}`.
+* `MotSpectrumOn.ι_stablePiEtaApp`: *on the `n`-th term of the sequence, `η` is the suspension
+  followed by the unstable `η`*, as a map to the term `k + n` of the sequence of `π_{s+1,w+1}`.
 * `MotSpectrumOn.SH.stablePiEta s w`: the same natural transformation on `SH(S)`, and
   `MotSpectrumOn.SH.stablePiEta_app_toSH`: on a spectrum it is the map above.
-* `MotSpectrumOn.SH.IsEtaPeriodic`: **`η` acts invertibly on all homotopy sheaves of an object of
-  `SH(S)`**.
+* `MotSpectrumOn.SH.IsEtaPeriodic`: *`η` acts invertibly on all homotopy sheaves of an object of
+  `SH(S)`*.
 
 ## What is and is not proved
 
@@ -109,7 +109,7 @@ def etaStep (E : MotSpectrumOn S) (N m w n : ℕ) :
   motivicSuspension (E.σ (N + n)) (m + n) (w + n) ≫
     motivicEta (E.obj (N + n + 1)) (Nat.le_add_left 1 (m + n)) (w + n)
 
-/-- **Suspension followed by `η` commutes with the suspension maps**, because the unstable `η`
+/-- *Suspension followed by `η` commutes with the suspension maps*, because the unstable `η`
 does (`motivicSuspension_motivicEta`). -/
 theorem etaStep_motivicSuspension (E : MotSpectrumOn S) (N m w n : ℕ) :
     E.etaStep N m w n ≫ motivicSuspension (E.σ (N + n + 1)) (m + n + 1) (w + n + 2) =
@@ -167,7 +167,7 @@ lemma etaSeqApp_app (E : MotSpectrumOn S) (n : ℕ) :
         (by omega) (by omega) (by omega) :=
   rfl
 
-/-- **Suspension followed by `η`, as a map of the sequences of homotopy presheaves**, natural in
+/-- *Suspension followed by `η`, as a map of the sequences of homotopy presheaves*, natural in
 the spectrum. -/
 def etaSeq : piSequenceFunctor (S := S) N m w ⟶
     piSequenceFunctor N' m' w' ⋙ (Functor.whiskeringLeft ℕ ℕ _).obj (shiftBy k) where
@@ -207,7 +207,7 @@ lemma stablePiWeight_add_two (s w : ℤ) :
     stablePiWeight s w + 2 = stablePiWeight (s + 1) (w + 1) + etaShift s w := by
   unfold etaShift stablePiWeight stablePiStart; omega
 
-/-- **Multiplication by `η` on the homotopy sheaves of a spectrum**, `π_{s,w}(E) ⟶ π_{s+1,w+1}(E)`:
+/-- *Multiplication by `η` on the homotopy sheaves of a spectrum*, `π_{s,w}(E) ⟶ π_{s+1,w+1}(E)`:
 the map of colimits induced by the suspension followed by the unstable `η` on the terms
 (`etaSeq`). -/
 def stablePiEtaApp (E : MotSpectrumOn S) (s w : ℤ) : E.stablePi s w ⟶ E.stablePi (s + 1) (w + 1) :=
@@ -216,7 +216,7 @@ def stablePiEtaApp (E : MotSpectrumOn S) (s w : ℤ) : E.stablePi s w ⟶ E.stab
     colimit.pre (E.piSequence (stablePiStart (s + 1) (w + 1)) (stablePiDegree (s + 1) (w + 1))
       (stablePiWeight (s + 1) (w + 1)) ⋙ abSheafifyFunctor S) (shiftBy (etaShift s w))
 
-/-- **On the `n`-th term of the sequence, `η` is the suspension followed by the unstable `η`**, a
+/-- *On the `n`-th term of the sequence, `η` is the suspension followed by the unstable `η`*, a
 map to the term `etaShift s w + n` of the sequence of `π_{s+1,w+1}(E)`. -/
 theorem ι_stablePiEtaApp (E : MotSpectrumOn S) (s w : ℤ) (n : ℕ) :
     stablePi.ι E s w n ≫ E.stablePiEtaApp s w =
@@ -235,7 +235,7 @@ lemma ι_stablePiFunctor_map {E F : MotSpectrumOn S} (f : E ⟶ F) (s w : ℤ) (
         (stablePiDegree s w + n) (stablePiWeight s w + n)) ≫ stablePi.ι F s w n :=
   ι_colimMap _ n
 
-/-- **Multiplication by `η`, as a natural transformation** `π_{s,w} ⟶ π_{s+1,w+1}` of functors on
+/-- *Multiplication by `η`, as a natural transformation* `π_{s,w} ⟶ π_{s+1,w+1}` of functors on
 the spectra. -/
 def stablePiEta (s w : ℤ) : stablePiFunctor (S := S) s w ⟶ stablePiFunctor (s + 1) (w + 1) where
   app E := E.stablePiEtaApp s w
@@ -267,7 +267,7 @@ instance (s w : ℤ) : Localization.Lifting (toSH S) (piIsomorphisms S) (stableP
 
 namespace SH
 
-/-- **Multiplication by `η` on `SH(S)`**: the natural transformation
+/-- *Multiplication by `η` on `SH(S)`*: the natural transformation
 `η : π_{s,w} ⟶ π_{s+1,w+1}` of the homotopy sheaves, induced by the one on spectra
 (`MotSpectrumOn.stablePiEta`). -/
 def stablePiEta (s w : ℤ) : stablePi (S := S) s w ⟶ stablePi (s + 1) (w + 1) :=
@@ -283,7 +283,7 @@ lemma stablePiEta_app_toSH (s w : ℤ) (E : MotSpectrumOn S) :
   Localization.liftNatTrans_app (toSH S) (piIsomorphisms S) (stablePiFunctor s w)
     (stablePiFunctor (s + 1) (w + 1)) _ _ (MotSpectrumOn.stablePiEta s w) E
 
-/-- **`η` acts invertibly on all homotopy sheaves of `Z`**: the maps
+/-- *`η` acts invertibly on all homotopy sheaves of `Z`*: the maps
 `η : π_{s,w}(Z) ⟶ π_{s+1,w+1}(Z)` are isomorphisms for all `s`, `w`. A property of the objects of
 `SH(S)`. It is meant to be the class of the `η`-periodic objects of the literature, the ones with
 `Z/η = 0` (not formalized: there is no cofibre in our `SH(S)`, and the map `η` here is the

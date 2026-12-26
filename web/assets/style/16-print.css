@@ -4,16 +4,16 @@
     content-visibility: visible;
     block-size: auto;
   } /* Chromium, without JavaScript; else download.js opens them */
-  details.row > summary {
+  :is(details.row > summary, .row-head) {
     break-after: avoid;
     grid-template-columns: minmax(0, 1fr) auto;
     padding: 0.2rem 0 0;
   }
-  details.row > .in {
+  .row > .in {
     padding: 0 0 0.5rem 1rem;
     max-width: none;
   }
-  details.row > summary::before,
+  :is(details.row > summary, .row-head)::before,
   .fold-all {
     display: none !important;
   }
@@ -24,7 +24,7 @@
   .skip,
   #filters,
   #drawer,
-  button:not(.cell),
+  button:not(.cell, .row-head button),
   .nojs,
   details.sphere-pick,
   .newhere {

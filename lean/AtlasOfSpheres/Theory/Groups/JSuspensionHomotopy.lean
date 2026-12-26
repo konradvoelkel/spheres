@@ -32,7 +32,7 @@ section Transport
 
 variable {N X : Type*} [Fintype N] [TopologicalSpace X]
 
-/-- **Transport along a continuous family.** If `F` is a family of cube maps whose boundary sits at
+/-- *Transport along a continuous family.* If `F` is a family of cube maps whose boundary sits at
 the start of the paths `G`, all ending at `z₀`, then transporting the member at time `0` along its
 path gives the same class as transporting the member at time `1` along its path. The homotopy is
 TauCeti's `collar` of the family. -/
@@ -92,7 +92,7 @@ noncomputable def translatePath₂ (j : N) : C(GenLoop N X x × I, GenLoop N X x
 
 end Families
 
-/-- **`J` of homotopic families agree**: along a homotopy `H` from `R₀` to `R₁`, the base loop
+/-- *`J` of homotopic families agree*: along a homotopy `H` from `R₀` to `R₁`, the base loop
 `H(s, 1)` moves, and the whole construction moves with it
 (`homotopyGroupTransport_eq_of_family`). -/
 theorem familyJ_eq_of_homotopy {l k m : ℕ} (hk : 0 < k)
@@ -127,7 +127,7 @@ theorem familyJ_eq_of_homotopy {l k m : ℕ} (hk : 0 < k)
   · change translatePath j (H (1, 1)) t = translatePath j (R₁ 1) t
     rw [H.apply_one]
 
-/-- **`J` is natural in the group**: `J` of a family `R` on the image of `a` under a map of groups
+/-- *`J` is natural in the group*: `J` of a family `R` on the image of `a` under a map of groups
 `φ` is `J` of the family `R ∘ φ` on `a`. -/
 theorem familyJ_map {l l' k m : ℕ} (hk : 0 < k)
     (R : C(SO l', GenLoop (Fin k) (Sphere k) (Sphere.pt k))) (φ : C(SO l, SO l')) (hφ : φ 1 = 1)
@@ -153,7 +153,7 @@ noncomputable def conjMap {n : ℕ} (P : SO n) : C(SO n, SO n) where
   toFun A := P * A * P⁻¹
   continuous_toFun := by fun_prop
 
-/-- **Conjugation acts trivially on the homotopy groups of `SO(n)`**: `SO(n)` is path-connected,
+/-- *Conjugation acts trivially on the homotopy groups of `SO(n)`*: `SO(n)` is path-connected,
 so conjugation by `P` is homotopic to the identity relative to `1`. -/
 theorem map_conjMap {n m : ℕ} (P : SO n) (a : SOPi n (m + 1)) :
     HomotopyGroup.map (conjMap P) (by simp [conjMap]) a = a := by
@@ -168,7 +168,7 @@ theorem map_conjMap {n m : ℕ} (P : SO n) (a : SOPi n (m + 1)) :
   induction a using Quotient.inductionOn with
   | h α => rfl
 
-/-! ### Homogeneous coordinates and the radial maps of TauCeti -/
+/-! ## Homogeneous coordinates and the radial maps of TauCeti -/
 
 section Geometry
 
@@ -191,7 +191,7 @@ theorem finitePoint_smul {v : Fin n → ℝ} {b : ℝ} (h : 0 < v ⬝ᵥ v + b ^
   · simp only [finitePoint, PiLp.toLp_apply, Fin.snoc_castSucc, hd, Pi.smul_apply, smul_eq_mul]
     field_simp
 
-/-- **TauCeti's `closedBallToSphere` in homogeneous coordinates**: `x ↦ (x : √(1 - ‖x‖²))`. -/
+/-- *TauCeti's `closedBallToSphere` in homogeneous coordinates*: `x ↦ (x : √(1 - ‖x‖²))`. -/
 theorem closedBallToSphere_eq_finitePoint (x : closedBall (0 : EuclideanSpace ℝ (Fin n)) 1)
     (h : 0 < WithLp.ofLp (x : EuclideanSpace ℝ (Fin n)) ⬝ᵥ
       WithLp.ofLp (x : EuclideanSpace ℝ (Fin n)) +
@@ -260,7 +260,7 @@ theorem diskHomeomorphCube_symm_eq (y : Fin n → I) :
     rw [Homeomorph.symm_apply_apply]
     rfl
 
-/-! ### The block embedding `A ↦ diag(A, 1)` -/
+/-! ## The block embedding `A ↦ diag(A, 1)` -/
 
 /-- The sign `(-1)ⁿ` that makes the cyclic shift a rotation. -/
 def shiftSign (n : ℕ) : ℝ := (-1) ^ n
@@ -332,7 +332,7 @@ theorem blockLast_mulVec (A : SO n) (v : Fin n → ℝ) (r : ℝ) :
 
 end Geometry
 
-/-! ### The suspended family is homotopic to the family one dimension up -/
+/-! ## The suspended family is homotopic to the family one dimension up -/
 
 section Suspension
 
@@ -576,7 +576,7 @@ noncomputable def suspLine : C((I × SO n) × (Fin (n + 1) → I), Sphere (n + 1
       (((continuous_const.sub hs).mul hB).add (hs.mul (continuous_bump.comp continuous_snd))) _
 
 variable (n) in
-/-- **The suspension of `A ↦ A · qₙ` is homotopic to `A ↦ diag(A, 1) · qₙ₊₁`.** -/
+/-- *The suspension of `A ↦ A · qₙ` is homotopic to `A ↦ diag(A, 1) · qₙ₊₁`.* -/
 noncomputable def suspHomotopy [NeZero n] :
     ((suspLoop n).comp (rotateLoop n)).Homotopy ((rotateLoop (n + 1)).comp (blockLast n)) where
   toFun q := ⟨(suspLine n).curry q, fun u hu ↦ by
@@ -612,7 +612,7 @@ theorem familyJ_suspLoop [NeZero n] (m : ℕ) (a : SOPi n (m + 1)) :
   exact ((map_comp_apply (conjMap (shiftSO n)⁻¹) (by simp [conjMap]) (soBlock n)
     (specialUnitaryBlock_one ℝ n) a).symm.trans (map_conjMap _ _) :)
 
-/-- **The suspension commutes with `J`**: `E ∘ Jₙ = Jₙ₊₁ ∘ (A ↦ diag(1, A))`, up to the
+/-- *The suspension commutes with `J`*: `E ∘ Jₙ = Jₙ₊₁ ∘ (A ↦ diag(1, A))`, up to the
 identifications of the indices, with no sign. -/
 theorem sphereSuspensionHom_jHomSucc_eq (n m : ℕ) [NeZero n] (hn : 0 < n) (a : SOPi n (m + 1)) :
     sphereSuspensionHom n (m + n)

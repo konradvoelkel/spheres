@@ -45,7 +45,7 @@ export const STAGING = env.STAGING === "1";
 // no "Add information", no "Report a mistake", and the two pages say the write path opens soon.
 if (!["", "0", "1"].includes(process.env.SPHERES_WRITE ?? "")) throw new Error("SPHERES_WRITE must be 0 or 1");
 export const WRITE = process.env.SPHERES_WRITE !== "0";
-// The public repository (research/archive/going-public.md): empty while it is private, and then no page links it. Set, the
+// The public repository (docs/DECISIONS.md): empty while it is private, and then no page links it. Set, the
 // site offers pull requests beside the form: a section on /contribute/ (with the write path off too) and on About.
 export const REPO = (env.PUBLIC_REPO ?? "").replace(/\/$/, "");
 if (REPO && !/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(REPO))

@@ -22,12 +22,12 @@ trivial action, `(z, f) ↦ (y ↦ sX (f y, z))` are the meridians `Z × Map_*(Y
 Both suspensions are maps on `C2Pi p q a b = π_{a-b}(Map_*(S^{bσ}, S^{p,q})^{C₂})`, so homomorphisms
 for `a > b` with the group law of `π_{a-b}`:
 
-* the **trivial suspension** `c2Suspension : π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b}(S^{p+1,q})` (for
+* the *trivial suspension* `c2Suspension : π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b}(S^{p+1,q})` (for
   `q ≤ p`, `b ≤ a`) sends a generalized loop `γ` to `(t, s) ↦ (y ↦ [γ t y, κ s])` on `I^{a-b+1}`,
   with `κ : I → S¹` TauCeti's cube map and `[x, z]` the smash map `S^{p,q} × S¹ → S^{p+1,q}`, which
   puts the new trivial coordinate after the old ones (`extLoop_meridian_apply`); the suspension
   coordinate is the last cube coordinate;
-* the **sign suspension** `c2SignSuspension : π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b+1}(S^{p+1,q+1})`
+* the *sign suspension* `c2SignSuspension : π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b+1}(S^{p+1,q+1})`
   applies `f ↦ f ∧ id_{S^σ}` to every point of a generalized loop, through
   `S^{bσ} ∧ S^σ = S^{(b+1)σ}` and `S^{p,q} ∧ S^σ = S^{p+1,q+1}`.
 
@@ -114,7 +114,7 @@ theorem smashRight_mem (f : BasedEquivariantMaps G Y y₀ X x₀) :
       g • smashRightUncurried hX hY (f, sY (y, z))
     rw [← hY.map_smul, smashRightUncurried_apply, smashRightUncurried_apply, f.2.2, hX.map_smul]
 
-/-- **Smashing with `id_Z`**: the based `G`-map `f : Y → X` goes to `f ∧ id_Z : Y ∧ Z → X ∧ Z`,
+/-- *Smashing with `id_Z`*: the based `G`-map `f : Y → X` goes to `f ∧ id_Z : Y ∧ Z → X ∧ Z`,
 read through the smash maps `sY` and `sX` (`smashRight_apply`); continuous in `f`. -/
 noncomputable def smashRight :
     C(BasedEquivariantMaps G Y y₀ X x₀, BasedEquivariantMaps G W w₀ X' x₀') :=
@@ -156,7 +156,7 @@ theorem meridian_mem (p : Z × BasedEquivariantMaps G Y y₀ X x₀) :
   · change sX (p.2.1 (g • y), p.1) = g • sX (p.2.1 y, p.1)
     rw [p.2.2.2, ← hX.map_smul, hZ]
 
-/-- **The meridians** `Z × Map_*(Y, X)^G → Map_*(Y, X')^G`, `(z, f) ↦ (y ↦ sX (f y, z))`, for `Z`
+/-- *The meridians* `Z × Map_*(Y, X)^G → Map_*(Y, X')^G`, `(z, f) ↦ (y ↦ sX (f y, z))`, for `Z`
 with the trivial action; with `Z = S¹` they suspend generalized loops, `(t, s) ↦ [γ t, s]`. -/
 noncomputable def meridian :
     C(Z × BasedEquivariantMaps G Y y₀ X x₀, BasedEquivariantMaps G Y y₀ X' x₀') :=
@@ -229,7 +229,7 @@ theorem isSmash_signSmash (p q : ℕ) :
       (signSmash p q) :=
   (RepSphere.isSmash (p - q) q 0 1).trans _ (RepSphere.congr_pt _ _) (RepSphere.congr_smul _ _)
 
-/-- **The trivial suspension** `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b}(S^{p+1,q})` (for `q ≤ p`,
+/-- *The trivial suspension* `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b}(S^{p+1,q})` (for `q ≤ p`,
 `b ≤ a`): a generalized loop `γ` goes to `(t, s) ↦ [γ t, s]`, its exterior product with TauCeti's
 cube map `I → S¹` along the meridians of `S^{p,q} ∧ S¹ = S^{p+1,q}`, the suspension coordinate
 last. -/
@@ -261,7 +261,7 @@ theorem coe_c2SuspensionHom (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a) [NeZer
     simp only [c2SuspensionHom, c2Suspension, MonoidHom.coe_comp, MulEquiv.coe_toMonoidHom,
       Function.comp_apply, coe_extHom, HomotopyGroup.congrMulEquiv_apply]
 
-/-- **The sign suspension** `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b+1}(S^{p+1,q+1})`: smashing with
+/-- *The sign suspension* `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b+1}(S^{p+1,q+1})`: smashing with
 `id_{S^σ}`, `f ↦ f ∧ id : S^{bσ} ∧ S^σ → S^{p,q} ∧ S^σ`, on the mapping spaces (`smashRight_apply`),
 with `S^{bσ} ∧ S^σ = S^{(b+1)σ}` and `S^{p,q} ∧ S^σ = S^{p+1,q+1}`. -/
 noncomputable def c2SignSuspension (p q a b : ℕ) :

@@ -15,17 +15,17 @@ pullback square (`gmSmashModel.isPullback`). V4, step 1, second half (the sheaf 
 
 The proof works with points and germs and uses four facts.
 
-* **Open maps pull the locus back exactly** (`mem_oneLocus_of_isOpenMap`): along an open map to a
+* *Open maps pull the locus back exactly* (`mem_oneLocus_of_isOpenMap`): along an open map to a
   reduced scheme, where the pullback of `g` is locally `1`, `g` is locally `1` at the image. So the
   live part of a pulled-back section is the preimage of the live part (`GmSmashRep.pull_live`) for
   the four maps of a distinguished square (open immersions and étale maps are open).
-* **Sets glue along a distinguished square** (`SmFtSite.DistSquare.exists_glue_set`): `j` and `p`
+* *Sets glue along a distinguished square* (`SmFtSite.DistSquare.exists_glue_set`): `j` and `p`
   together hit every point, `p` is injective over the complement of `U` (TauCeti's
   `isIso_pullback_snd`), and points of `U ×_X V` exist over every pair with the same image. A set
   whose two preimages are open is open, so clopens glue to clopens.
-* **Units glue** (`SmFtSite.DistSquare.exists_unit_glue`): `𝔾ₘ` is representable
+* *Units glue* (`SmFtSite.DistSquare.exists_unit_glue`): `𝔾ₘ` is representable
   (`isPullback_pointsFt`).
-* **A unit can be made `1` off a clopen** (`exists_isPiecewise`): the sheaf property of the
+* *A unit can be made `1` off a clopen* (`exists_isPiecewise`): the sheaf property of the
   structure sheaf for the cover by the clopen and its complement.
 
 Gluing two sections: their live parts agree over `U ×_X V`, so they glue to a clopen; their entries,
@@ -53,7 +53,7 @@ open scoped Classical
 
 variable {X Y : Scheme.{u}}
 
-/-- **Along an open map to a reduced scheme the locus pulls back exactly**: where the pullback of
+/-- *Along an open map to a reduced scheme the locus pulls back exactly*: where the pullback of
 `g` is locally `1`, `g` is locally `1` at the image. -/
 lemma mem_oneLocus_of_isOpenMap [IsReduced X] (f : Y ⟶ X) (hf : IsOpenMap f) (g : Γ(X, ⊤))
     {y : Y} (hy : y ∈ oneLocus (f.appTop g)) : f y ∈ oneLocus g := by
@@ -83,7 +83,7 @@ lemma mem_unitLocus_mul_inv_of_germ_eq {a b : Γ(X, ⊤)ˣ} {x : X}
   rw [Units.val_mul, map_mul, h, ← map_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one,
     map_one]
 
-/-- **A function that is `a` on a clopen `L` and `b` off it**: the structure sheaf glues along the
+/-- *A function that is `a` on a clopen `L` and `b` off it*: the structure sheaf glues along the
 cover by `L` and its complement. -/
 lemma exists_piecewise (L : Set X) (hL : IsClopen L) (a b : Γ(X, ⊤)) :
     ∃ c : Γ(X, ⊤), ∀ x, X.presheaf.germ ⊤ x trivial c =
@@ -126,7 +126,7 @@ def IsPiecewise (L : Set X) (t c : Γ(X, ⊤)ˣ) : Prop :=
   ∀ x, X.presheaf.germ ⊤ x trivial (c : Γ(X, ⊤)) =
     if x ∈ L then X.presheaf.germ ⊤ x trivial (t : Γ(X, ⊤)) else 1
 
-/-- **A unit that is `t` on a clopen `L` and `1` off it.** -/
+/-- *A unit that is `t` on a clopen `L` and `1` off it.* -/
 lemma exists_isPiecewise (L : Set X) (hL : IsClopen L) (t : Γ(X, ⊤)ˣ) :
     ∃ c : Γ(X, ⊤)ˣ, IsPiecewise L t c := by
   obtain ⟨c, hc⟩ := exists_piecewise L hL t 1
@@ -153,7 +153,7 @@ lemma mem_unitLocus_iff (h : IsPiecewise L t c) {x : X} (hx : x ∈ L) :
     x ∈ unitLocus c ↔ x ∈ unitLocus t := by
   simp only [mem_oneLocus, h.germ_of_mem hx]
 
-/-- **Pulling back**: the pullback is the pullback of `t` on the preimage of `L`. -/
+/-- *Pulling back*: the pullback is the pullback of `t` on the preimage of `L`. -/
 lemma pull (h : IsPiecewise L t c) (f : Y ⟶ X) :
     IsPiecewise (f ⁻¹' L) (unitsMap f t) (unitsMap f c) := fun y ↦ by
   have hc := Scheme.Hom.germ_stalkMap_apply f ⊤ y trivial (c : Γ(X, ⊤))
@@ -166,7 +166,7 @@ lemma pull (h : IsPiecewise L t c) (f : Y ⟶ X) :
   · rw [map_one] at hc
     exact hc.symm
 
-/-- **Two piecewise units with the same germs on the pieces are equal.** -/
+/-- *Two piecewise units with the same germs on the pieces are equal.* -/
 lemma eq {L' : Set X} {t' c' : Γ(X, ⊤)ˣ} (h : IsPiecewise L t c) (h' : IsPiecewise L' t' c')
     (hL : L = L') (ht : ∀ x ∈ L, X.presheaf.germ ⊤ x trivial (t : Γ(X, ⊤)) =
       X.presheaf.germ ⊤ x trivial (t' : Γ(X, ⊤))) : c = c' :=
@@ -187,14 +187,14 @@ namespace SmFtSite.DistSquare
 
 variable {S : Scheme.{u}} (D : SmFtSite.DistSquare S)
 
-/-- **`j` and `p` together hit every point.** -/
+/-- *`j` and `p` together hit every point.* -/
 lemma jointly_surjective (x : D.X.obj.left) : (∃ u, D.Q.j u = x) ∨ ∃ v, D.Q.p v = x := by
   by_cases hx : x ∈ Set.range D.Q.j
   · exact Or.inl hx
   · obtain ⟨v, hv, -⟩ := D.Q.exists_isIso_residueFieldMap_p x hx
     exact Or.inr ⟨v, hv⟩
 
-/-- **`p` is injective over the complement of `U`.** -/
+/-- *`p` is injective over the complement of `U`.* -/
 lemma p_injective_off {v v' : D.Q.V} (h : D.Q.p v = D.Q.p v')
     (hv : D.Q.p v ∉ Set.range D.Q.j) : v = v' := by
   let I := Scheme.IdealSheafData.vanishingIdeal D.Q.j.opensRange.compl
@@ -215,7 +215,7 @@ lemma exists_pullback_point {u : D.Q.U} {v : D.Q.V} (h : D.Q.j u = D.Q.p v) :
     ∃ w, pullback.fst D.Q.j D.Q.p w = u ∧ pullback.snd D.Q.j D.Q.p w = v :=
   Scheme.Pullback.exists_preimage_pullback u v h
 
-/-- **A set is determined by its two preimages.** -/
+/-- *A set is determined by its two preimages.* -/
 lemma set_ext {Z Z' : Set D.X.obj.left} (h₁ : D.Q.j ⁻¹' Z = D.Q.j ⁻¹' Z')
     (h₂ : D.Q.p ⁻¹' Z = D.Q.p ⁻¹' Z') : Z = Z' := by
   ext x
@@ -223,7 +223,7 @@ lemma set_ext {Z Z' : Set D.X.obj.left} (h₁ : D.Q.j ⁻¹' Z = D.Q.j ⁻¹' Z'
   · exact Set.ext_iff.1 h₁ u
   · exact Set.ext_iff.1 h₂ v
 
-/-- **A set whose two preimages are open is open.** -/
+/-- *A set whose two preimages are open is open.* -/
 lemma isOpen_of_preimage {Z : Set D.X.obj.left} (h₁ : IsOpen (D.Q.j ⁻¹' Z))
     (h₂ : IsOpen (D.Q.p ⁻¹' Z)) : IsOpen Z := by
   have : Z = D.Q.j '' (D.Q.j ⁻¹' Z) ∪ D.Q.p '' (D.Q.p ⁻¹' Z) := by
@@ -238,13 +238,13 @@ lemma isOpen_of_preimage {Z : Set D.X.obj.left} (h₁ : IsOpen (D.Q.j ⁻¹' Z))
   rw [this]
   exact (D.Q.j.isOpenMap _ h₁).union (D.Q.p.isOpenMap _ h₂)
 
-/-- **A set whose two preimages are clopen is clopen.** -/
+/-- *A set whose two preimages are clopen is clopen.* -/
 lemma isClopen_of_preimage {Z : Set D.X.obj.left} (h₁ : IsClopen (D.Q.j ⁻¹' Z))
     (h₂ : IsClopen (D.Q.p ⁻¹' Z)) : IsClopen Z :=
   ⟨isOpen_compl_iff.1 (D.isOpen_of_preimage h₁.compl.isOpen h₂.compl.isOpen),
     D.isOpen_of_preimage h₁.isOpen h₂.isOpen⟩
 
-/-- **Sets glue along a distinguished square**: two sets with the same preimage in `U ×_X V` are
+/-- *Sets glue along a distinguished square*: two sets with the same preimage in `U ×_X V` are
 the preimages of one set. -/
 lemma exists_glue_set (A : Set D.Q.U) (B : Set D.Q.V)
     (h : pullback.fst D.Q.j D.Q.p ⁻¹' A = pullback.snd D.Q.j D.Q.p ⁻¹' B) :
@@ -272,7 +272,7 @@ lemma p_left : D.p.hom.left = D.Q.p := rfl
 lemma wu_left : D.wu.hom.left = pullback.fst D.Q.j D.Q.p := rfl
 lemma wv_left : D.wv.hom.left = pullback.snd D.Q.j D.Q.p := rfl
 
-/-- **Units glue along a distinguished square**: `𝔾ₘ` is representable. -/
+/-- *Units glue along a distinguished square*: `𝔾ₘ` is representable. -/
 lemma exists_unit_glue (s : Γ(D.U.scheme, ⊤)ˣ) (t : Γ(D.V.scheme, ⊤)ˣ)
     (h : unitsMap D.wu.hom.left s = unitsMap D.wv.hom.left t) :
     ∃ x : Γ(D.X.scheme, ⊤)ˣ, unitsMap D.j.hom.left x = s ∧ unitsMap D.p.hom.left x = t := by
@@ -297,7 +297,7 @@ local notation "𝒮" => Spec (CommRingCat.of k)
 
 namespace GmSmashRep
 
-/-- **Along an open map, the live part of the pullback is the preimage of the live part.** -/
+/-- *Along an open map, the live part of the pullback is the preimage of the live part.* -/
 lemma pull_live {V W : SmFtSite 𝒮} (f : W ⟶ V) (hf : IsOpenMap f.hom.left)
     (a : GmSmashRep k q V) : (pull f a).live = f.hom.left ⁻¹' a.live := by
   refine Set.Subset.antisymm (fun x hx ↦ hx.1) fun x hx ↦ ⟨hx, fun hx' ↦ ?_⟩
@@ -311,7 +311,7 @@ namespace gmSmashModel
 lemma map_mk {V W : (SmFtSite 𝒮)ᵒᵖ} (f : V ⟶ W) (a : GmSmashRep k q V.unop) :
     (gmSmashModel k q).map f ⟦a⟧ = ⟦GmSmashRep.pull f.unop a⟧ := rfl
 
-/-- **`Q_q` is a point on the empty scheme.** -/
+/-- *`Q_q` is a point on the empty scheme.* -/
 theorem isTerminal_of_isEmpty (V : SmFtSite 𝒮) (hV : IsEmpty V.obj.left) :
     Nonempty (IsTerminal ((gmSmashModel k q).obj (op V))) := by
   have : Unique ((gmSmashModel k q).obj (op V)) :=
@@ -321,7 +321,7 @@ theorem isTerminal_of_isEmpty (V : SmFtSite 𝒮) (hV : IsEmpty V.obj.left) :
           fun _ x _ ↦ isEmptyElim x⟩ }
   exact ⟨(Types.isTerminalEquivUnique _).symm this⟩
 
-/-- **`Q_q` sends elementary distinguished squares to pullback squares.** -/
+/-- *`Q_q` sends elementary distinguished squares to pullback squares.* -/
 theorem isPullback (D : SmFtSite.DistSquare 𝒮) :
     IsPullback ((gmSmashModel k q).map D.j.op) ((gmSmashModel k q).map D.p.op)
       ((gmSmashModel k q).map D.wu.op) ((gmSmashModel k q).map D.wv.op) := by

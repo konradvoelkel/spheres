@@ -1,0 +1,35 @@
+This text collects the facts of the Atlas of Spheres with their proofs. It is a reference, not an introduction: the
+order is that of the mathematics, every statement uses only earlier ones, and a reader who wants one statement can read
+it alone. It is written with a formalizer in mind, human or machine.
+
+\section*{What stands under each statement}
+
+Under every statement there is a line in small print. It gives the label of the statement in the dependency graph
+(\texttt{paper/graph/} in the repository of the atlas), how far the statement is proved here, where it comes from, the
+name of its proof in Lean if there is one, the facts of the atlas it covers, and the sources with the place in each.
+There are five states.
+\begin{description}
+\item[Complete proof.] Every step is written down here. A step may quote another numbered statement; if that
+  statement is only cited, the proof rests on the cited source at exactly that point.
+\item[Proof sketch.] The idea of a proof and a reference. A sketch is not a proof, and nothing is claimed for it.
+\item[Cited without proof.] The statement as the source has it, with its place in the source.
+\item[Computed.] Found by our programs. The input, the algorithm and the output are named. Nobody has refereed it.
+\item[Missing.] We have an argument or a source, and it is not written out here; the line says what is missing.
+\end{description}
+There are three origins: \emph{background}, a named result of a textbook, isolated as a numbered \emph{input};
+\emph{known from the literature}; and \emph{concluded by the atlas}, which means that we drew the conclusion ourselves
+from cited results, that no source we have read states it, and that nobody has refereed it.
+
+\section*{The order}
+
+Part I fixes the notation and isolates the textbook results that everything else quotes. Part II has the spheres: first
+what holds in general, then what holds at one prime or rationally, then the tables. Part III has the compact Lie groups;
+they come after the spheres because their homotopy groups are computed from fibrations over spheres, and before the
+stable image of $J$, which compares the two. Part IV adds an involution: maps are built on the fixed points first and
+then on free cells, so everything reduces to Parts II and III. Part V is motivic; there the first theorems are Morel's,
+and the calculus of contractions replaces that of suspensions. Part VI has what we computed ourselves; it uses the
+other parts and nothing uses it.
+
+\section*{In numbers}
+
+\noindent{\small\input{generated/counts}}

@@ -46,7 +46,7 @@ private lemma π_map_congr {n : ℕ} {X Y : SSet.{0}} {x : X _⦋0⦌} {y : Y _�
   subst h
   rfl
 
-/-- **`π^{C₂}_{n+1,0}(X)`**: the homotopy group `π_{n+1}` of the fixed points of the fibrant
+/-- *`π^{C₂}_{n+1,0}(X)`*: the homotopy group `π_{n+1}` of the fixed points of the fibrant
 replacement, at the base point, as a functor of the pointed `C₂`-space. -/
 def piFixed (n : ℕ) : C2Space ⥤ GrpCat.{0} where
   obj X := GrpCat.of (SSet.KanComplex.π (n + 1)

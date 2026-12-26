@@ -1,6 +1,9 @@
 import Lean
 import AtlasOfSpheres.AxiomWalk
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The axioms of many declarations at once
 

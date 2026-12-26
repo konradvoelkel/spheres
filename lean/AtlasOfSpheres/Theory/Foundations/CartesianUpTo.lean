@@ -8,7 +8,7 @@ import TauCeti.Topology.Homotopy.MappingPath.LiftingFunction
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti, no `sorry`, no axioms beyond the standard three.
 
-A commutative square from `f' : X' → Y'` to `f : X → Y` is *cartesian up to degree `n`*
+A commutative square from `f' : X' → Y'` to `f : X → Y` is _cartesian up to degree `n`_
 (`IsCartesianUpTo`) if it has Hatcher's lifting property for cubes of the dimensions `1, …, n`. The
 main result is Hatcher's Proposition 4K.1 for `p : X → Y` and `Y = U ∪ V` with `U`, `V` open: if the
 two squares from the part of `p` over `U ∩ V` to the parts over `U` and over `V` are cartesian up to
@@ -55,8 +55,8 @@ that lifts to `X`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 4.K, Proposition 4K.1.
-* C. Rezk, *Proof of the Blakers–Massey theorem*, 2015.
+* A. Hatcher, _Algebraic Topology_, Section 4.K, Proposition 4K.1.
+* C. Rezk, _Proof of the Blakers–Massey theorem_, 2015.
 -/
 
 open Set Topology unitInterval TauCeti
@@ -115,7 +115,7 @@ theorem pathsInInclusion_mem (w : MappingPathSpace (p.restrictPreimage W)) :
 theorem pathsInInclusion_restrict (w : pathsIn p W) :
     pathsInInclusion p W (pathsInRestrict W w) = w.1 := rfl
 
-/-- **Relative lifting to mapping-path spaces, inside `W`.** A cube in `W` lifts to points of the
+/-- *Relative lifting to mapping-path spaces, inside `W`.* A cube in `W` lifts to points of the
 mapping-path space whose paths stay in `W`, with a prescribed lift on the bottom and the sides. -/
 theorem exists_lift_pathsIn {N : Type} [Finite N] (φ : C(I × (N → I), Y)) (hφ : ∀ x, φ x ∈ W)
     {ψ : I × (N → I) → MappingPathSpace p} (hψ : ContinuousOn ψ (openBox N))
@@ -144,7 +144,7 @@ section Square
 variable {X : Type u} {Y : Type v} {X' : Type u'} {Y' : Type v'} [TopologicalSpace X]
   [TopologicalSpace Y] [TopologicalSpace X'] [TopologicalSpace Y']
 
-/-- **Cartesian up to degree `n`.** Let `b ∘ f' = f ∘ a` be a commutative square, with `f' : X' →
+/-- *Cartesian up to degree `n`.* Let `b ∘ f' = f ∘ a` be a commutative square, with `f' : X' →
 Y'` on the left and `f : X → Y` on the right. A point of `MappingPathSpace f` is a point of `X` with
 a path in `Y` from its image to the endpoint of the path.
 
@@ -201,7 +201,7 @@ theorem IsCartesianUpTo.refl (f : C(X, Y)) (n : ℕ) :
   exact ((h₂ _ (mem_cylinderExtensionDomain_of_mem z.2)).trans (hψ₀ _)).trans
     ((hψψ' z).trans (hid _))
 
-/-- **Degree `0` of the comparison of homotopy fibres.** In a square that is cartesian up to degree
+/-- *Degree `0` of the comparison of homotopy fibres.* In a square that is cartesian up to degree
 `1`, each point of the homotopy fibre of `f` over `b y'` is joined, inside this fibre, to the image
 of a point of the homotopy fibre of `f'` over `y'`. In particular the second fibre is nonempty if
 the first one is. -/
@@ -310,7 +310,7 @@ theorem IsCartesianUpTo.of_relLift {n : ℕ} (H : ∀ i < n, RelLift p S univ (F
       ⟨pathsInInclusion p S (ψ' z), pathsInInclusion_mem _⟩ := Subtype.ext h
   exact congrArg (pathsInRestrict S) h'
 
-/-- **Filling one cell.** A cube that lies in `U` or in `V` gets a lift with a prescribed value on
+/-- *Filling one cell.* A cube that lies in `U` or in `V` gets a lift with a prescribed value on
 the bottom and the sides. If the cube, or its top face, lies in `W = U` or `W = V`, then the paths
 of the lift stay in `W` there, as soon as this holds for the prescribed values. -/
 theorem exists_lift_cell {U V : Set Y} {N : Type} [Finite N] (hU : RelLift p (U ∩ V) U N)
@@ -373,7 +373,7 @@ structure IsPartialLift (p : C(X, Y)) (U V : Set Y) (φ : C(I × (N → I), Y)) 
   mem_pathsIn : ∀ W, W = U ∨ W = V → ∀ a, gridCell M a ⊆ φ ⁻¹' W →
     ∀ x ∈ D, x ∈ gridCell M a → ψ x ∈ pathsIn p W
 
-/-- **One more prism.** A partial lift extends over a prism that meets its domain in the bottom and
+/-- *One more prism.* A partial lift extends over a prism that meets its domain in the bottom and
 the sides. -/
 theorem IsPartialLift.exists_union [Finite N] {φ : C(I × (N → I), Y)} {M : ℕ}
     {D : Set (I × (N → I))} {ψ : I × (N → I) → MappingPathSpace p} (H : IsPartialLift p U V φ M D ψ)
@@ -433,7 +433,7 @@ theorem IsPartialLift.exists_union [Finite N] {φ : C(I × (N → I), Y)} {M : �
     · rw [htop' hxa hx']
       exact h₄ W hW (fun z ↦ hb (h (htop z))) _
 
-/-- **Filling the prisms one after the other.** A partial lift on the bottom and the sides extends
+/-- *Filling the prisms one after the other.* A partial lift on the bottom and the sides extends
 over the union with any finite set of prisms that contains, with each prism, all earlier ones in the
 order of `gridKey`: by induction on the set, adding its last prism with
 `IsPartialLift.exists_union`. -/
@@ -477,7 +477,7 @@ theorem IsPartialLift.exists_biUnion [Fintype N]
     refine ⟨ψ₂, ?_, fun x hx ↦ (h₂' x (.inl hx)).trans (h₁' x hx)⟩
     rwa [Finset.set_biUnion_insert, union_left_comm]
 
-/-- **Subdivision.** A map of a cube to `Y = U ∪ V` lifts to the mapping-path space of `p`, with a
+/-- *Subdivision.* A map of a cube to `Y = U ∪ V` lifts to the mapping-path space of `p`, with a
 prescribed lift on the bottom and the sides whose paths stay in `U` and in `V` as soon as they end
 there (for instance constant paths). If the top face goes to `U`, the paths stay in `U` there, and
 similarly for `V`. Subdivide the cube so finely that each cell goes to `U` or to `V`
@@ -725,7 +725,7 @@ theorem exists_lift_of_contracting [Finite N] (G : C(I × (I × (N → I)), Y))
   · rw [hΨχ _ (.inl rfl), hχΛ]
     exact hΛU _
 
-/-- **The condition for `U ⊆ Y`.** First the prescribed paths are contracted, by homotopy extension;
+/-- *The condition for `U ⊆ Y`.* First the prescribed paths are contracted, by homotopy extension;
 then the cube is subdivided; then the contraction is undone, by relative homotopy lifting. -/
 theorem relLift_of_cover [Finite N] (hUo : IsOpen U) (hVo : IsOpen V) (hUV : U ∪ V = univ)
     (hU : ∀ N' : Type, Finite N' → Nat.card N' ≤ Nat.card N → RelLift p (U ∩ V) U N')
@@ -747,7 +747,7 @@ theorem relLift_of_cover [Finite N] (hUo : IsOpen U) (hVo : IsOpen V) (hUV : U �
     (h₃ U (.inl rfl) fun z ↦ hG₁ 1 z)
   exact ⟨Ψ, fun x ↦ (h₄ x).trans (hG₀ x), h₅, fun _ ↦ mem_pathsIn_univ _, h₆⟩
 
-/-- **Gluing over an open cover** (Hatcher, Proposition 4K.1). Let `Y = U ∪ V` with `U` and `V`
+/-- *Gluing over an open cover* (Hatcher, Proposition 4K.1). Let `Y = U ∪ V` with `U` and `V`
 open, and `p : X → Y` continuous. If the squares of `p⁻¹(U ∩ V) ⊆ p⁻¹(U)` over `U ∩ V ⊆ U` and of
 `p⁻¹(U ∩ V) ⊆ p⁻¹(V)` over `U ∩ V ⊆ V` are cartesian up to degree `n`, then so is the square of
 `p⁻¹(U) ⊆ X` over `U ⊆ Y`. -/
@@ -765,7 +765,7 @@ theorem IsCartesianUpTo.of_isOpen_cover {n : ℕ} (hUo : IsOpen U) (hVo : IsOpen
     (fun _ _ h ↦ hU.relLift _ (by simpa using h.trans_lt (by simpa using hi)))
     fun _ _ h ↦ hV.relLift _ (by simpa using h.trans_lt (by simpa using hi))
 
-/-- **Gluing over an open cover**, the conclusion for `V`. -/
+/-- *Gluing over an open cover*, the conclusion for `V`. -/
 theorem IsCartesianUpTo.of_isOpen_cover' {n : ℕ} (hUo : IsOpen U) (hVo : IsOpen V)
     (hUV : U ∪ V = univ)
     (hU : IsCartesianUpTo (f' := p.restrictPreimage (U ∩ V)) (f := p.restrictPreimage U)

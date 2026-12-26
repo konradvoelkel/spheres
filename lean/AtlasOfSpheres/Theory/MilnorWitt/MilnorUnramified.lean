@@ -8,12 +8,12 @@ import TauCeti.RingTheory.MilnorK.Ramification
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-The data (D1) to (D3) of Morel's unramified sheaves (*`𝔸¹`-algebraic topology over a field*, §1.1)
+The data (D1) to (D3) of Morel's unramified sheaves (_`𝔸¹`-algebraic topology over a field_, §1.1)
 for Milnor K-theory, with the axioms that the sheaf on the flat morphisms needs. The sections over
 schemes and the sheaf are those of `UnramifiedSheaf.lean` for the theory `milnorTheory n`; `KM` is
 defined by it in `MilnorKM.lean`.
 
-**At a valuation.** For a field `F` with a `ℤᵐ⁰`-valued valuation `v`, `milnorUnramified v n` is the
+*At a valuation.* For a field `F` with a `ℤᵐ⁰`-valued valuation `v`, `milnorUnramified v n` is the
 subgroup of `K^M_n(F)` of the classes with residue zero at `v` (TauCeti's `Valuation.milnorResidue`,
 which does not depend on the uniformizer): Morel's `S(𝒪_v) ⊂ S(F)`. Proved:
 
@@ -35,7 +35,7 @@ which does not depend on the uniformizer): Morel's `S(𝒪_v) ⊂ S(F)`. Proved:
   residue fields is injective (`mem_milnorUnramified_of_degreeMap_algebraMap_mem`), the case of a
   Nisnevich neighbourhood (the second half of (A1)).
 
-**On schemes.** `milnorTheory n : UnramifiedTheory` collects this. `(milnorTheory n).sections X` is
+*On schemes.* `milnorTheory n : UnramifiedTheory` collects this. `(milnorTheory n).sections X` is
 the group of the families of classes in `K^M_n(κ(η))`, `η` over the generic points of the components
 of `X`, with residue zero at every point below whose local ring is a discrete valuation ring
 (`mem_sections_milnorTheory_iff`): on a smooth scheme over a field Morel's product over the
@@ -61,7 +61,7 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-! ### Unramified classes at a valuation -/
+/-! ## Unramified classes at a valuation -/
 
 /-- A bijective ring homomorphism induces an injection on Milnor K-theory. -/
 theorem MilnorK.map_injective_of_bijective {R S : Type*} [CommRing R] [CommRing S]
@@ -76,7 +76,7 @@ section Field
 
 variable {F : Type*} [Field F] (v : Valuation F ℤᵐ⁰)
 
-/-- **The classes of `K^M_n(F)` unramified at `v`**: those with residue zero. Morel's
+/-- *The classes of `K^M_n(F)` unramified at `v`*: those with residue zero. Morel's
 `S(𝒪_v) ⊂ S(F)` for Milnor K-theory. If `v` has no element of order one, every class is
 unramified. -/
 def milnorUnramified (n : ℕ) : AddSubgroup (MilnorK.degree F n) where
@@ -95,14 +95,14 @@ theorem mem_milnorUnramified_iff (t : Fˣ) (ht : v.ord (t : F) = 1) {n : ℕ}
 theorem milnorUnramified_zero : milnorUnramified v 0 = ⊤ :=
   eq_top_iff.2 fun α _ t ht ↦ v.milnorResidue_of_mem_degree_zero t ht α.2
 
-/-- **In degree `1` the unramified classes are the units of the valuation ring**: `{f}` is
+/-- *In degree `1` the unramified classes are the units of the valuation ring*: `{f}` is
 unramified exactly when `f` has order zero. -/
 theorem degreeOneEquiv_mem_milnorUnramified_iff (t : Fˣ) (ht : v.ord (t : F) = 1) (f : Fˣ) :
     MilnorK.degreeOneEquiv (Additive.ofMul f) ∈ milnorUnramified v 1 ↔ v.ord (f : F) = 0 := by
   rw [mem_milnorUnramified_iff v t ht, MilnorK.coe_degreeOneEquiv, toMul_ofMul,
     v.milnorResidue_ofUnit t ht, Int.cast_eq_zero]
 
-/-- **On unramified classes the specialization does not depend on the uniformizer**, so Morel's
+/-- *On unramified classes the specialization does not depend on the uniformizer*, so Morel's
 `s_v : S(𝒪_v) → S(κ(v))` is well defined for Milnor K-theory. On all of `K^M_n(F)` it does depend
 on it (`Valuation.milnorSpecialization_eq_sub_milnorResidue_mul`). -/
 theorem milnorSpecialization_eq_of_mem_milnorUnramified (t t' : Fˣ) (ht : v.ord (t : F) = 1)
@@ -136,7 +136,7 @@ theorem degreeMap_algebraMap_mem_milnorUnramified {E : Type*} [Field E] [Algebra
   rw [MilnorK.coe_degreeMap, v.milnorResidue_map_algebraMap w t ht s hs h, hα t ht, map_zero,
     smul_zero]
 
-/-- **The specialization of classes that come from a ring of integral elements** is the map to
+/-- *The specialization of classes that come from a ring of integral elements* is the map to
 the residue field: `λ_t` sends the image of `K^M_*(R)` by reduction, whatever `t`. -/
 theorem milnorSpecialization_map_of_forall_le_one {R : Type*} [CommRing R] (φ : R →+* F)
     (h : ∀ r, v (φ r) ≤ 1) (t : Fˣ) (ht : v.ord (t : F) = 1) (x : MilnorK R) :
@@ -156,7 +156,7 @@ theorem milnorSpecialization_map_of_forall_le_one {R : Type*} [CommRing R] (φ :
 
 end Field
 
-/-! ### Extensions of valuations -/
+/-! ## Extensions of valuations -/
 
 section Extension
 
@@ -171,7 +171,7 @@ theorem degreeMap_algebraMap_mem_milnorUnramified_of_hasExtension (t : Fˣ)
   degreeMap_algebraMap_mem_milnorUnramified v w t ht
     (Valuation.ord_algebraMap_eq_mul_ord v w t ht) hα
 
-/-- **Specialization commutes with extensions** (Morel's axiom (A3)(i) for Milnor K-theory), for
+/-- *Specialization commutes with extensions* (Morel's axiom (A3)(i) for Milnor K-theory), for
 every ramification index. -/
 theorem milnorSpecialization_map_algebraMap_of_mem_milnorUnramified (t : Fˣ)
     (ht : v.ord (t : F) = 1) {n : ℕ} (s : Eˣ) (hs : w.ord (s : E) = 1)
@@ -181,7 +181,7 @@ theorem milnorSpecialization_map_algebraMap_of_mem_milnorUnramified (t : Fˣ)
         (ResidueField w.valuationSubring)) (v.milnorSpecialization t ht α) := by
   rw [v.milnorSpecialization_map_algebraMap w t ht s hs, hα t ht, map_zero, zero_mul, add_zero]
 
-/-- **Unramified classes descend along an extension of index one** whose map on the Milnor
+/-- *Unramified classes descend along an extension of index one* whose map on the Milnor
 K-theory of the residue fields is injective, for instance one with the same residue field: the
 case of a Nisnevich neighbourhood, the second half of Morel's axiom (A1). -/
 theorem mem_milnorUnramified_of_degreeMap_algebraMap_mem (t : Fˣ) (ht : v.ord (t : F) = 1)
@@ -201,9 +201,9 @@ theorem mem_milnorUnramified_of_degreeMap_algebraMap_mem (t : Fˣ) (ht : v.ord (
 
 end Extension
 
-/-! ### The theory -/
+/-! ## The theory -/
 
-/-- **Milnor K-theory in degree `n` as a theory of unramified classes**: the groups `K^M_n(F)` with
+/-- *Milnor K-theory in degree `n` as a theory of unramified classes*: the groups `K^M_n(F)` with
 the classes of residue zero. -/
 def milnorTheory (n : ℕ) : UnramifiedTheory.{u} where
   obj F := AddCommGrpCat.of (MilnorK.degree F n)
@@ -220,14 +220,14 @@ def milnorTheory (n : ℕ) : UnramifiedTheory.{u} where
     exact mem_milnorUnramified_of_degreeMap_algebraMap_mem v w t ht hw
       (MilnorK.map_injective_of_bijective _ hbij) hα
 
-/-! ### Sections and symbols -/
+/-! ## Sections and symbols -/
 
 section Sections
 
 variable (X : Scheme.{u}) (n : ℕ)
 
 variable {X n} in
-/-- **The unramified sections of Milnor K-theory**, written out: the families of classes of
+/-- *The unramified sections of Milnor K-theory*, written out: the families of classes of
 `K^M_n` at the generic points of the components with residue zero (TauCeti's `milnorResidue`) at
 every point below one of them whose local ring is a discrete valuation ring. -/
 theorem mem_sections_milnorTheory_iff
@@ -243,7 +243,7 @@ theorem sections_milnorTheory_zero : (milnorTheory 0).sections X = ⊤ :=
   eq_top_iff.2 fun α _ η _ hy h hne ↦
     (milnorUnramified_zero (generizationValuation hy h hne)).ge (AddSubgroup.mem_top (α η))
 
-/-- **Symbols of global units are unramified sections.** -/
+/-- *Symbols of global units are unramified sections.* -/
 def symbolToSections : MilnorK.degree Γ(X, ⊤) n →+ (milnorTheory n).sections X where
   toFun α := ⟨fun η ↦ MilnorK.degreeMap (X.Γevaluation η).hom n α, fun η y hy h hne ↦ by
     refine degreeMap_mem_milnorUnramified _ _ (fun u ↦ ?_) α
@@ -278,7 +278,7 @@ theorem sectionsMap_symbolToSections {Y : Scheme.{u}} (f : X ⟶ Y)
   rw [← LinearMap.comp_apply, ← MilnorK.degreeMap_comp, ← h, MilnorK.degreeMap_comp,
     LinearMap.comp_apply]
 
-/-- **The comparison from the symbols**, as a map of presheaves on the smooth schemes with flat
+/-- *The comparison from the symbols*, as a map of presheaves on the smooth schemes with flat
 morphisms. -/
 def milnorSymbolsToUnramified (k : Type u) [Field k] (n : ℕ) :
     (SmFlat.toScheme (Spec (CommRingCat.of k))).op ⋙ Scheme.Γ ⋙ milnorKDegree n ⟶

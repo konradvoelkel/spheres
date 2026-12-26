@@ -13,7 +13,7 @@ namespace AtlasOfSpheres.ExtCheck
 open scoped TensorProduct
 open DualSteenrod Finsupp
 
-/-! ### Sums modulo 2 -/
+/-! ## Sums modulo 2 -/
 
 /-- The sum of a function over a list of places. -/
 def sumOn {B : Type*} [AddCommGroup B] (f : ℕ × ℕ → B) (l : Places) : B := (l.map f).sum
@@ -85,7 +85,7 @@ theorem mem_toggle {x y : ℕ × ℕ} {l : Places} (h : y ∈ toggle x l) : y = 
       · exact .inr (.inl h)
       · exact (ih h).imp_right .inr
 
-/-! ### Monomials as numbers -/
+/-! ## Monomials as numbers -/
 
 /-- The number of a monomial in `ξ₁, …, ξ₄`. -/
 def code (m : ℕ →₀ ℕ) : ℕ := 2 ^ m 0 * 3 ^ m 1 * 5 ^ m 2 * 7 ^ m 3
@@ -211,7 +211,7 @@ theorem φ_var {n : ℕ} (hn : n ≤ 4) : φ (var n) = ξ n := by
   | zero => exact φ_one
   | succ n => rw [φ, expo_var (by omega), mono_single, pow_one]
 
-/-! ### Coproducts -/
+/-! ## Coproducts -/
 
 /-- A sum of tensors of monomials. -/
 def GoodL (l : Places) : Prop := ∀ p ∈ l, Good p.1 ∧ Good p.2
@@ -279,7 +279,7 @@ def Spec (k t : ℕ) (p : ℕ × Places) : Prop :=
   ∃ m : ℕ →₀ ℕ, (∀ i, m i ≠ 0 → 4 - k ≤ i ∧ i < 4) ∧ Finsupp.weight wt m = t ∧ p.1 = code m ∧
     GoodL p.2 ∧ sem p.2 = comulAlg (mono m)
 
-/-- **The table is correct.** Every entry of `table k t` is a monomial of degree `t` in the last `k`
+/-- *The table is correct.* Every entry of `table k t` is a monomial of degree `t` in the last `k`
 of the variables `ξ₁, …, ξ₄`, with a list that stands for its coproduct. -/
 theorem table_spec (k : ℕ) (hk : k ≤ 4) : ∀ t, ∀ p ∈ table k t, Spec k t p := by
   induction k with
@@ -315,7 +315,7 @@ theorem table_spec (k : ℕ) (hk : k ≤ 4) : ∀ t, ∀ p ∈ table k t, Spec k
     · rw [code_add, code_single (by omega), ← e, hc]
     · rw [g2, hs, mono_add, map_mul, mono_single, ← e, map_pow]
 
-/-- **The table is complete.** Every monomial of degree `t` in the last `k` of the variables
+/-- *The table is complete.* Every monomial of degree `t` in the last `k` of the variables
 `ξ₁, …, ξ₄` has an entry in `table k t`. -/
 theorem exists_mem_table (k : ℕ) (hk : k ≤ 4) : ∀ t, ∀ m : ℕ →₀ ℕ,
     (∀ i, m i ≠ 0 → 4 - k ≤ i ∧ i < 4) → Finsupp.weight wt m = t →

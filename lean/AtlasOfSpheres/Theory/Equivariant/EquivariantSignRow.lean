@@ -14,14 +14,14 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 * `c2Underlying_smul`: on the underlying sphere of `S^{p,1}` the generator of `C₂` is the
   reflection `flipFirst` in one coordinate, of determinant `-1` (`det_flipFirst`).
-* `c2UnderlyingHom_signFiberMap`: **the underlying class of the image of `γ ∈ π_p(Sᵖ)` under the
-  inclusion of the fibre `π_{p-1}(Ω S^{p,1}) → π^{C₂}_{p,1}(S^{p,1})` is the square of `γ`.** It is
+* `c2UnderlyingHom_signFiberMap`: *the underlying class of the image of `γ ∈ π_p(Sᵖ)` under the
+  inclusion of the fibre `π_{p-1}(Ω S^{p,1}) → π^{C₂}_{p,1}(S^{p,1})` is the square of `γ`.* It is
   `[Γ] · (τ_* [Γ])⁻¹` (`underlying_signFiberMap`), and a reflection of `Sᵖ` acts on `π_p(Sᵖ)` by
   the inverse (`SphereReflection.lean`).
 * `c2FixedPoints_eq_one_iff`: exactness at `π^{C₂}_{p,1}(S^{p,1})`: a class has trivial fixed-point
   class exactly if it comes from the fibre; `evalSouth_succ_eq_one_iff` is the same for
   `S^{(b+1)σ}` and any `X` that is connected enough.
-* `c2_row_one`: **`π^{C₂}_{p,1}(S^{p,1}) ≅ ℤ × ℤ` for `p ≥ 4`.** The sequence
+* `c2_row_one`: *`π^{C₂}_{p,1}(S^{p,1}) ≅ ℤ × ℤ` for `p ≥ 4`.* The sequence
   `0 → π_p(Sᵖ) → π^{C₂}_{p,1}(S^{p,1}) → π_{p-1}(S^{p-1}) → 0` is exact: the first map is injective
   because its composition with the underlying map is the square on `π_p(Sᵖ) ≅ ℤ`
   (`injective_of_infinite_order`, `spherePi_sq_eq_one`), the second is onto
@@ -102,7 +102,7 @@ theorem c2Underlying_smul (p : ℕ) (hp : 1 ≤ p) (x : RepSphere (p - 1) 1) :
 
 section Algebra
 
-/-- **A split extension of `ℤ` by `ℤ`.** -/
+/-- *A split extension of `ℤ` by `ℤ`.* -/
 theorem nonempty_addEquiv_prod_int {G A B : Type*} [AddCommGroup G] [AddCommGroup A]
     [AddCommGroup B] (eA : A ≃+ ℤ) (eB : B ≃+ ℤ) (i : A →+ G) (φ : G →+ B)
     (hi : Function.Injective i) (hφ : Function.Surjective φ)
@@ -137,7 +137,7 @@ theorem nonempty_addEquiv_prod_int {G A B : Type*} [AddCommGroup G] [AddCommGrou
       exact ⟨(a, φ g), by change i a + (eB (φ g)) • g0 = g; rw [ha]; abel⟩
   exact ⟨(AddEquiv.ofBijective f hf).symm.trans (eA.prodCongr eB)⟩
 
-/-- **Injectivity from one element of infinite order.** If `A ≅ ℤ` and the image of `i : A → G`
+/-- *Injectivity from one element of infinite order.* If `A ≅ ℤ` and the image of `i : A → G`
 contains an element of infinite order, then `i` is injective (a nonzero kernel would leave a finite
 quotient of `ℤ`). -/
 theorem injective_of_infinite_order {G A : Type*} [AddCommGroup G] [AddCommGroup A]
@@ -228,7 +228,7 @@ end Degree
 
 section Kernel
 
-/-- **Exactness at `π_N(M_1)`**, for `S^{p,1}`: an element has trivial fixed-point class exactly
+/-- *Exactness at `π_N(M_1)`*, for `S^{p,1}`: an element has trivial fixed-point class exactly
 when it comes from `π_N(Ω X)`. -/
 theorem c2FixedPoints_eq_one_iff (p : ℕ) (hp : 1 ≤ p) [NeZero (p - 1)] (a : C2Pi p 1 p 1) :
     c2FixedPointsHom p 1 p 1 a = 1 ↔
@@ -282,7 +282,7 @@ theorem spherePi_sq_eq_one (n : ℕ) (g : SpherePi (n + 2) (n + 2)) (h : g ^ 2 =
   have := e.injective (this.trans (map_zero e).symm)
   exact Additive.ofMul.injective this
 
-/-- **`π^{C₂}_{p,1}(S^{p,1}) ≅ ℤ × ℤ`** for `p ≥ 4`. -/
+/-- *`π^{C₂}_{p,1}(S^{p,1}) ≅ ℤ × ℤ`* for `p ≥ 4`. -/
 theorem c2_row_one (m : ℕ) [NeZero (m + 2 + 2 - 1)] :
     Nonempty (Additive (C2Pi (m + 2 + 2) 1 (m + 2 + 2) 1) ≃+ ℤ × ℤ) := by
   haveI : Nontrivial (Fin (m + 2 + 2 - 1)) := ⟨⟨0, ⟨1, by omega⟩, by simp [Fin.ext_iff]⟩⟩
@@ -321,7 +321,7 @@ section GeneralKernel
 
 variable {X : Type*} [TopologicalSpace X] [MulAction C₂ X] [ContinuousConstSMul C₂ X] {x₀ : X}
 
-/-- **Exactness at `π_n(M_{b+1})` for the fixed-point map, in every degree `b`.** If
+/-- *Exactness at `π_n(M_{b+1})` for the fixed-point map, in every degree `b`.* If
 `π_j(X) = 0` for `j < n + 1 + b` (or `b = 0`), a class of `π_n(M_{b+1})` has trivial image under
 evaluation at the south pole exactly when it comes from `π_n(Ω^{b+1} X)`. -/
 theorem evalSouth_succ_eq_one_iff {n b : ℕ} (hx₀ : x₀ ∈ fixedPoints C₂ X)

@@ -27,8 +27,8 @@ the first to the flat morphisms and maps it to the second.
   Nisnevich covering sieve contains a Nisnevich covering family, whose members are étale.
 * `AbSheaf.restrictFlat k : AbSheaf k ⥤ FlatAbSheaf k`, the restriction of a sheaf to the flat
   morphisms (`isSheaf_flatToSm_op_comp`).
-* `kmSymbolsToKM k n : (AbSheaf.restrictFlat k).obj (KMSymbols k n) ⟶ KM k n`, **the
-  comparison**: the only map of sheaves that sends the class of a symbol of global units to its
+* `kmSymbolsToKM k n : (AbSheaf.restrictFlat k).obj (KMSymbols k n) ⟶ KM k n`, *the
+  comparison*: the only map of sheaves that sends the class of a symbol of global units to its
   unramified class (`symbolsToRestricted_comp_kmSymbolsToKM`, `kmSymbolsToKM_unique`).
 * `SymbolsLocallyBijective k n`, the statement of the Gersten theorem in the form needed (a
   `Prop`; not proved, not assumed), and `isIso_kmSymbolsToKM_iff`: the comparison is an
@@ -48,7 +48,7 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-! ### Extension along a locally bijective map -/
+/-! ## Extension along a locally bijective map -/
 
 section Extension
 
@@ -74,7 +74,7 @@ theorem app_eq_of_app_eq [Presheaf.IsLocallyInjective J f] {Y : Cᵒᵖ} (a b : 
   exact congrArg _ hg
 
 include hH in
-/-- **Extension on sections.** For a locally bijective `f : P ⟶ Q`, a map `ψ` from `P` to a sheaf
+/-- *Extension on sections.* For a locally bijective `f : P ⟶ Q`, a map `ψ` from `P` to a sheaf
 `H` and a section `s` of `Q`, there is exactly one section `t` of `H` with `t|_Y = ψ(a)` whenever
 `s|_Y = f(a)`. -/
 theorem existsUnique_section [Presheaf.IsLocallyInjective J f] [Presheaf.IsLocallySurjective J f]
@@ -120,7 +120,7 @@ theorem eq_sectionExtension {X : C} (s : Q.obj (op X)) (t : H.obj (op X)) (T : S
   obtain ⟨a, ha, hta⟩ := h g hg
   exact hta.trans (map_sectionExtension J f hH ψ s g a ha).symm
 
-/-- **The extension of a map to a sheaf along a locally bijective map.** -/
+/-- *The extension of a map to a sheaf along a locally bijective map.* -/
 def extension : Q ⟶ H where
   app X := AddCommGrpCat.ofHom (AddMonoidHom.mk' (fun s ↦ sectionExtension J f hH ψ s)
     fun s s' ↦ by
@@ -164,7 +164,7 @@ theorem extension_unique (φ : Q ⟶ H) (hφ : f ≫ φ = ψ) : φ = extension J
 
 end Extension
 
-/-! ### Sheafification on the smooth site is locally bijective -/
+/-! ## Sheafification on the smooth site is locally bijective -/
 
 section LocallyBijective
 
@@ -186,7 +186,7 @@ instance : (smNisnevichTopology S).WEqualsLocallyBijective A :=
 
 end LocallyBijective
 
-/-! ### From the flat morphisms to all morphisms -/
+/-! ## From the flat morphisms to all morphisms -/
 
 section FlatToSm
 
@@ -227,7 +227,7 @@ theorem exists_covering_family {X : SmSite S} {T : Sieve X}
   rw [e]
   exact T.downward_closed hh l'
 
-/-- **Cover lifting**: a Nisnevich covering sieve of smooth schemes contains a Nisnevich covering
+/-- *Cover lifting*: a Nisnevich covering sieve of smooth schemes contains a Nisnevich covering
 family, whose members are étale, hence flat. -/
 instance : (flatToSm S).IsCocontinuous (smFlatNisnevichTopology S) (smNisnevichTopology S) where
   cover_lift {X T} hT := by
@@ -257,8 +257,8 @@ theorem exists_lift_flatToSm_pullbackObj {A B X : SmFlat S} (f : A ⟶ X) (g : B
   · ext
     exact pullback.lift_snd _ _ _
 
-/-- **The restriction of a Nisnevich sheaf on smooth schemes to the flat morphisms is a
-sheaf.** -/
+/-- *The restriction of a Nisnevich sheaf on smooth schemes to the flat morphisms is a
+sheaf.* -/
 theorem isSheaf_flatToSm_op_comp (G : AbSheafOn S) :
     Presheaf.IsSheaf (smFlatNisnevichTopology S) ((flatToSm S).op ⋙ G.obj) := by
   intro E
@@ -281,13 +281,13 @@ theorem isSheaf_flatToSm_op_comp (G : AbSheafOn S) :
 
 end FlatToSm
 
-/-! ### The comparison from the sheaf of symbols -/
+/-! ## The comparison from the sheaf of symbols -/
 
 section Comparison
 
 variable (k : Type u) [Field k]
 
-/-- **Restriction to the flat morphisms**: a Nisnevich sheaf on the smooth `k`-schemes with all
+/-- *Restriction to the flat morphisms*: a Nisnevich sheaf on the smooth `k`-schemes with all
 morphisms is a Nisnevich sheaf on the smooth `k`-schemes with the flat morphisms. -/
 def AbSheaf.restrictFlat : AbSheaf k ⥤ FlatAbSheaf k where
   obj G := ⟨(flatToSm _).op ⋙ G.obj, isSheaf_flatToSm_op_comp G⟩
@@ -326,7 +326,7 @@ def symbolsToKM :
       (KM k n).obj :=
   milnorSymbolsToUnramified k n
 
-/-- **The comparison from the sheaf of symbols to `KM`**, on the smooth `k`-schemes with flat
+/-- *The comparison from the sheaf of symbols to `KM`*, on the smooth `k`-schemes with flat
 morphisms: the only map of sheaves that sends the class of a symbol of global units to its
 unramified class. -/
 def kmSymbolsToKM : (AbSheaf.restrictFlat k).obj (KMSymbols k n) ⟶ KM k n :=
@@ -342,15 +342,15 @@ theorem kmSymbolsToKM_unique (φ : (AbSheaf.restrictFlat k).obj (KMSymbols k n) 
     (hφ : symbolsToRestricted k n ≫ φ.hom = symbolsToKM k n) : φ = kmSymbolsToKM k n :=
   ObjectProperty.hom_ext _ (extension_unique _ _ _ _ _ hφ)
 
-/-- **The statement of the Gersten theorem in the form the comparison needs** (a `Prop`, not
+/-- *The statement of the Gersten theorem in the form the comparison needs* (a `Prop`, not
 proved and not assumed here): the symbols of global units map locally bijectively to the
 unramified classes, for the Nisnevich topology on the smooth `k`-schemes with flat morphisms.
 Locally injective: a class of `K^M_n(Γ(U))` that vanishes in the function fields vanishes on a
 Nisnevich covering of `U`. Locally surjective: an unramified class is, on a Nisnevich covering,
 the class of symbols of units.
 
-Over an infinite field this is the content of Kerz, *The Gersten conjecture for Milnor
-K-theory* (Invent. Math. 175, 2009): Theorem 1.3 (for a regular connected semi-local ring `A`
+Over an infinite field this is the content of Kerz, _The Gersten conjecture for Milnor
+K-theory_ (Invent. Math. 175, 2009): Theorem 1.3 (for a regular connected semi-local ring `A`
 containing a field, with all residue fields infinite, `K^M_n(A) → K^M_n(Frac A)` is injective)
 and the exactness of the Gersten complex stated in its introduction. The statements were read,
 the proofs not; the passage from the local rings to coverings is not written out. Over `𝔽₂` it
@@ -361,8 +361,8 @@ def SymbolsLocallyBijective : Prop :=
     Presheaf.IsLocallySurjective (smFlatNisnevichTopology (Spec (CommRingCat.of k)))
       (symbolsToKM k n)
 
-/-- **The comparison is an isomorphism exactly when the symbols map locally bijectively to the
-unramified classes.** -/
+/-- *The comparison is an isomorphism exactly when the symbols map locally bijectively to the
+unramified classes.* -/
 theorem isIso_kmSymbolsToKM_iff : IsIso (kmSymbolsToKM k n) ↔ SymbolsLocallyBijective k n := by
   constructor
   · intro h

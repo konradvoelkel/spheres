@@ -1,0 +1,17 @@
+# The arguments of our own research notes that the paper has to cover: name, then where it stands.
+stem-bounds: research/stem-bounds.md §1, the bound for the stems 91 to 158
+stem-bounds-d3: research/stem-bounds.md §2, the differential d_3
+stem-bounds-longer: research/stem-bounds.md §3, differentials of every length
+transport-rule-h: research/tau-multiples.md §1, rule H, differentials on τ-multiples
+transport-targets: research/tau-multiples.md §5, targets and classical differentials
+transport-rule-m: research/tau-multiples.md §6, rule M, the cofibres of 2, η and ν modulo τ
+transport-rule-p: research/tau-multiples.md §7, rule P, products by permanent cycles
+transport-rule-f: research/stems-procedure.md §5, rule F, products in the cofibres of 2, η and ν
+hidden-bottom: research/hidden-extensions.md §1, hidden extensions forced by the bottom cell
+hidden-rules-e-k: research/hidden-extensions.md §4, rules E and K
+hidden-targets: research/hidden-extensions.md §5, targets of known deaths
+tau-exactness: research/tau-extensions.md §4, hidden extensions across τ from exactness
+tau-squares: research/tau-extensions.md §4, hidden extensions across τ from squares
+odd-primes-tables: research/odd-primes.md §2 and §6, the Adams–Novikov E_2 page at the primes 3 to 23
+odd-primes-bounds: research/odd-primes.md §3, upper bounds for the 3-primary part to stem 158
+ext-tables: research/ext-pages-plan.md, the Ext tables of cmot and algnov

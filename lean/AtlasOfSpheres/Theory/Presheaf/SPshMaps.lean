@@ -140,7 +140,7 @@ lemma toMapsFromBoundary_naturality {Z W : Cᵒᵖ ⥤ PointedSSet.{u}} (φ : Z 
     φ ≫ toMapsFromBoundary W = toMapsFromBoundary Z ≫ (mapsFrom C PtSSet.boundaryInterval).map φ :=
   NatTrans.ext (funext fun V ↦ PtSSet.toEnds.naturality (φ.app V))
 
-/-- **The homotopy fibre of a map of pointed spaces** `f : Z ⟶ W`: over `V`, a point `z` of
+/-- *The homotopy fibre of a map of pointed spaces* `f : Z ⟶ W`: over `V`, a point `z` of
 `Z(V)` with a path in `W(V)` from `f z` to the base point. -/
 def homotopyFiber {Z W : Cᵒᵖ ⥤ PointedSSet.{u}} (f : Z ⟶ W) : Cᵒᵖ ⥤ PointedSSet.{u} :=
   pullback ((mapsFromPre PtSSet.boundaryIntervalι).app W) (f ≫ toMapsFromBoundary W)
@@ -310,7 +310,7 @@ theorem rlp_homotopyFiberπ {Z W : Cᵒᵖ ⥤ PointedSSet.{u}} (f : Z ⟶ W)
     (rlp_mapsFromPre D PtSSet.boundaryIntervalι W hW)
 
 include D in
-/-- **The homotopy fibre of a map of fibrant pointed spaces is fibrant.** -/
+/-- *The homotopy fibre of a map of fibrant pointed spaces is fibrant.* -/
 theorem isFibrant_homotopyFiber {Z W : Cᵒᵖ ⥤ PointedSSet.{u}} (f : Z ⟶ W)
     (hZ : F.IsFibrant ((forget C).obj Z)) (hW : F.IsFibrant ((forget C).obj W)) :
     F.IsFibrant ((forget C).obj (homotopyFiber f)) :=

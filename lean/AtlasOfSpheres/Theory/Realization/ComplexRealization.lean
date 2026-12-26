@@ -156,7 +156,7 @@ lemma circUnit_pt : circUnit (RepSphere.pt 0 1) = 1 :=
 lemma unitCirc_one : unitCirc 1 = RepSphere.pt 0 1 := by
   rw [← circUnit_pt, unitCirc_circUnit]
 
-/-- **Complex conjugation is the action of `C₂` on the circle**: `conj (circUnit x) = circUnit
+/-- *Complex conjugation is the action of `C₂` on the circle*: `conj (circUnit x) = circUnit
 (-x)`. -/
 lemma conj_circUnit (x : RepSphere 0 1) :
     (starRingEnd ℂ) (circUnit x : ℂ) = (circUnit ((-1 : C₂) • x) : ℂ) := by

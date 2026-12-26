@@ -26,8 +26,7 @@ Hausdorff for separated `X`, locally compact for `X` locally of finite type over
   outside `U` has exactly one preimage in `V`.
 * `exists_homotopyEquiv_points`, `SmFtSite.DistSquare.exists_homotopyEquiv_points`: for a
   distinguished square of the site the projection of the double mapping cylinder of
-  `U(K) ⟵ W(K) ⟶ V(K)` to `X(K)` is a homotopy equivalence (`K = ℝ, ℂ`;
-  `research/archive/lean-milestone-4-work-packages.md`, package 4.3).
+  `U(K) ⟵ W(K) ⟶ V(K)` to `X(K)` is a homotopy equivalence (`K = ℝ, ℂ`).
 
 ## Generality
 
@@ -154,7 +153,7 @@ theorem existsUnique_lift_of_distinguishedSquare (Q : ElementaryDistinguishedSqu
     rw [← Category.assoc, ← this, pullback.lift_fst]
 
 open TauCeti.AlgebraicGeometry.Scheme in
-/-- **Nisnevich descent on points, the geometric statement**: for an elementary distinguished square
+/-- *Nisnevich descent on points, the geometric statement*: for an elementary distinguished square
 over a separated scheme `X` of finite type over a locally compact field `K` such as `ℝ` or `ℂ`, with
 `V` separated, the projection of the double mapping cylinder of `U(K) ⟵ W(K) ⟶ V(K)` to `X(K)` is a
 homotopy equivalence. `U(K)` is taken as an open subset of `X(K)`, and `W(K)` as its preimage in

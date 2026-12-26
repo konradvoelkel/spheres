@@ -25,7 +25,7 @@ namespace AtlasOfSpheres
 
 variable {E B C : Type*} [TopologicalSpace E] [TopologicalSpace B] [TopologicalSpace C]
 
-/-- `f : E → B` **lifts `n`-cubes relative to their boundary**. -/
+/-- `f : E → B` *lifts `n`-cubes relative to their boundary*. -/
 def CubeLifting (n : ℕ) (f : C(E, B)) : Prop :=
   ∀ (β : C(Cube.boundary (Fin n), E)) (α : C(I^(Fin n), B)), (∀ y, f (β y) = α y) →
     ∃ γ : C(I^(Fin n), E), (∀ y : Cube.boundary (Fin n), γ y = β y) ∧ ∀ t, f (γ t) = α t

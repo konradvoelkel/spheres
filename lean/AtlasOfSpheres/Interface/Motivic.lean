@@ -84,7 +84,7 @@ noncomputable def UnstablePiGrp (k : Type u) [CommRing k] (X : MotSpace k) (a b 
 noncomputable def GrpSheaf.toSet {k : Type u} [CommRing k] (F : GrpSheaf k) : SetSheaf k :=
   grpSheafToSet F
 
-/-- **The set level is the underlying sheaf of sets of the group level**, for `a ≥ b + 1`
+/-- *The set level is the underlying sheaf of sets of the group level*, for `a ≥ b + 1`
 (`motivicPiGrpToSetIso`). -/
 theorem unstablePiGrp_toSet_iso (k : Type u) [CommRing k] (X : MotSpace k) (a b : ℕ)
     (h : b + 1 ≤ a) : SetSheaf.Iso (UnstablePiGrp k X a b).toSet (UnstablePiSet k X a b) :=
@@ -99,22 +99,22 @@ noncomputable def UnstablePi (k : Type u) [CommRing k] (X : MotSpace k) (a b : �
     (_h : b + 2 ≤ a := by omega) : AbSheaf k :=
   motivicPiAb X (a - b - 1) b
 
-/-- **A free strongly $\mathbb{A}^1$-invariant sheaf of groups on $\mathbb{G}_m$**, the atlas's
-symbol $\mathbf{F}^{\mathbb{A}^1}(1)$: a strongly $\mathbb{A}^1$-invariant Nisnevich sheaf of groups
-`obj` on the smooth `k`-schemes with a map `unit` from the sheaf of units, pointed by the unit $1$,
-through which every pointed map from $\mathbb{G}_m$ to a strongly $\mathbb{A}^1$-invariant sheaf
-of groups factors by exactly one homomorphism (`FreeStronglyA1Invariant`,
-`AtlasOfSpheres/Theory/Motivic/StronglyA1Invariant.lean`).
+/-- *A free strongly $`\mathbb{A}^1`-invariant sheaf of groups on $`\mathbb{G}_m`*, the atlas's
+symbol $`\mathbf{F}^{\mathbb{A}^1}(1)`: a strongly $`\mathbb{A}^1`-invariant Nisnevich sheaf of
+groups `obj` on the smooth `k`-schemes with a map `unit` from the sheaf of units, pointed by the
+unit $`1`, through which every pointed map from $`\mathbb{G}_m` to a strongly
+$`\mathbb{A}^1`-invariant sheaf of groups factors by exactly one homomorphism
+(`FreeStronglyA1Invariant`, `AtlasOfSpheres/Theory/Motivic/StronglyA1Invariant.lean`).
 
-Morel's $\mathbf{F}^{\mathbb{A}^1}(1)$ is $\pi_1^{\mathbb{A}^1}(\Sigma\mathbb{G}_m)$, which has this
-property by his Lemma 6.23 (manuscript, p. 219); the structure is the property, not his sheaf. Any
-two terms have isomorphic sheaves of groups (`FreeStronglyA1Invariant.exists_iso`). That a term
+Morel's $`\mathbf{F}^{\mathbb{A}^1}(1)` is $`\pi_1^{\mathbb{A}^1}(\Sigma\mathbb{G}_m)`, which has
+this property by his Lemma 6.23 (manuscript, p. 219); the structure is the property, not his sheaf.
+Any two terms have isomorphic sheaves of groups (`FreeStronglyA1Invariant.exists_iso`). That a term
 exists is not proved: a statement of the atlas says "there is one whose sheaf of groups is …" and
 so has the existence as a part of what is to be proved. Such a statement gives an isomorphism of
-sheaves of groups and no more: it does not name Morel's map $\theta : \mathbb{G}_m \to
-\pi_1^{\mathbb{A}^1}(\Sigma\mathbb{G}_m)$ or say that it is the universal one, and as long as
+sheaves of groups and no more: it does not name Morel's map $`\theta : \mathbb{G}_m \to
+\pi_1^{\mathbb{A}^1}(\Sigma\mathbb{G}_m)` or say that it is the universal one, and as long as
 `IsStronglyA1Invariant` is not shown to pass to isomorphic sheaves of groups, it does not give in
-Lean that the homotopy sheaf itself is strongly $\mathbb{A}^1$-invariant. The base point is `0`
+Lean that the homotopy sheaf itself is strongly $`\mathbb{A}^1`-invariant. The base point is `0`
 because the sheaf of units is written additively. A real definition since 2026-12-18. -/
 abbrev FA1Gm (k : Type u) [CommRing k] : Type (u + 1) :=
   FreeStronglyA1Invariant (S := AlgebraicGeometry.Spec (CommRingCat.of k)) (GmSheaf k).toSet
@@ -164,7 +164,7 @@ real definition since 2026-12-10. -/
 noncomputable def StablePi (k : Type u) [CommRing k] (s w : ℤ) : AbSheaf k :=
   motivicStablePi (AlgebraicGeometry.Spec (CommRingCat.of k)) s w
 
-/-- **The stabilization** `π_{a,b}(S^{p,q})(k) → π_{a-p,b-q}(𝟙)(k)` on the sections over `Spec k`,
+/-- *The stabilization* `π_{a,b}(S^{p,q})(k) → π_{a-p,b-q}(𝟙)(k)` on the sections over `Spec k`,
 the atlas map `stab_motivic`, for `a ≥ b + 2` (the abelian level) and `q ≤ p`:
 `motivicStabilization` (`AtlasOfSpheres/Theory/Motivic/MotivicStabilization.lean`) suspends by `S¹` and by `𝔾ₘ` to
 a sphere `S^{2M,M}` and includes its term into the colimit `StablePi`. A real definition since
@@ -176,7 +176,7 @@ noncomputable def motivicStab (k : Type u) [CommRing k] (p q a b : ℕ) (s w : �
   motivicStabilizationSections (AlgebraicGeometry.Spec (CommRingCat.of k)) (p - q) q (a - b - 1) b
     s w (by omega) hw
 
-/-- **The stabilization out of the sheaf of sets** `π_{a,b}(S^{p,q})(k) → π_{a-p,b-q}(𝟙)(k)` on the
+/-- *The stabilization out of the sheaf of sets* `π_{a,b}(S^{p,q})(k) → π_{a-p,b-q}(𝟙)(k)` on the
 sections over `Spec k`, the atlas map `stab_motivic` for every `a ≥ b` (`q ≤ p`), a function:
 `motivicStabilizationSet` (`AtlasOfSpheres/Theory/Motivic/MotivicStabilizationSet.lean`). For
 `a = b` it suspends once by `S¹` on the sets (through the exchange of the loops with the derived
@@ -200,7 +200,7 @@ sheaf of the spectrum `𝟙[η⁻¹]` of `SH(k)`; that file has the list. A real
 noncomputable def EtaPeriodicPi (k : Type u) [CommRing k] (m : ℤ) : AbSheaf k :=
   etaPeriodicPi (AlgebraicGeometry.Spec (CommRingCat.of k)) m
 
-/-- **Multiplication by `η` on a completed sphere**, `π_{s,w}(𝟙^∧) → π_{s+1,w+1}(𝟙^∧)` on the sections
+/-- *Multiplication by `η` on a completed sphere*, `π_{s,w}(𝟙^∧) → π_{s+1,w+1}(𝟙^∧)` on the sections
 over `Spec k`: the natural transformation `SH.stablePiEta` (`AtlasOfSpheres/Theory/Stable/Motivic/StableEta.lean`)
 at the completion `C` (`SphereCompletionAt`, `AtlasOfSpheres/Theory/Stable/Motivic/MotivicCompletion.lean`). A
 real definition since 2026-12-20. -/
@@ -280,8 +280,8 @@ def FiniteCdLevelFour (k : Type u) [Field k] : Prop :=
 
 /-- `k` is low-dimensional: `cd k ≤ 2`, where `cd k` is TauCeti's `cohomologicalDimension` of the
 absolute Galois group of `k`, the supremum over all primes `p` of the `p`-cohomological dimension
-(the vanishing of `Hⁱ(G, M)` for `i > n` and `p`-primary torsion `M`, as in Serre, *Galois
-cohomology*, I §3.1).
+(the vanishing of `Hⁱ(G, M)` for `i > n` and `p`-primary torsion `M`, as in Serre, _Galois
+cohomology_, I §3.1).
 
 The hypothesis of Ormsby–Østvær, arXiv 1310.2970v2, Definition 1.1 (p. 3): "A field `k` is
 low-dimensional if `cd k ≤ 2`", with Serre's book (I §3, II §2) as the reference for `cd`. The

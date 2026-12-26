@@ -17,12 +17,12 @@ representation `ρ = 1 + σ` are cofinal among them, so it is the colimit of the
 along the `ρ`-suspension `f ↦ f ∧ id_{S^ρ}` (`c2RhoSuspensionHom`, the trivial suspension
 followed by the sign suspension of `EquivariantSuspension.lean`), with `A - P = s`, `B - Q = w`
 (`C2StablePi`). The indexing is Dugger–Isaksen's: `S^{p,q}` has `p - q` trivial and `q` sign
-coordinates, and `π_{s,w} = [S^{s,w}, S^{0,0}]` (Dugger–Isaksen, *Low-dimensional Milnor–Witt
-stems over ℝ*, §1.2). The start `(P, Q, A, B)` is chosen so that every term is a group with
+coordinates, and `π_{s,w} = [S^{s,w}, S^{0,0}]` (Dugger–Isaksen, _Low-dimensional Milnor–Witt
+stems over ℝ_, §1.2). The start `(P, Q, A, B)` is chosen so that every term is a group with
 `A - B ≥ 2`, hence abelian; dropping finitely many terms does not change a colimit. The colimit is
 taken in `AddCommGrpCat`, as for the classical stable stems `StableStem` (`TauCeti.lean`).
 
-The **stabilization** `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a-p,b-q}` (`c2Stab`) suspends `k` times
+The *stabilization* `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a-p,b-q}` (`c2Stab`) suspends `k` times
 trivially and then `l` times by the sign, landing in a term of the sequence, and maps to the
 colimit; it is a function, since `π^{C₂}_{a,a}(S^{p,q})` is only a pointed set. The order of the
 suspension coordinates is a convention: another order changes the map by an automorphism (a
@@ -34,9 +34,9 @@ later term), that `c2Stab` is a homomorphism for `a > b`, and the fixed-point an
 
 ## References
 
-* S. Araki, K. Iriye, *Equivariant stable homotopy groups of spheres with involutions. I*,
+* S. Araki, K. Iriye, _Equivariant stable homotopy groups of spheres with involutions. I_,
   Osaka J. Math. 19 (1982).
-* D. Dugger, D. C. Isaksen, *Low-dimensional Milnor–Witt stems over ℝ*, Ann. K-Theory 2 (2017),
+* D. Dugger, D. C. Isaksen, _Low-dimensional Milnor–Witt stems over ℝ_, Ann. K-Theory 2 (2017),
   §1.2.
 -/
 
@@ -52,7 +52,7 @@ noncomputable def C2Pi.castHom {p q a b p' q' a' b' : ℕ} [NeZero (a - b)] [NeZ
   subst hp hq ha hb
   exact MonoidHom.id _
 
-/-- **The `ρ`-suspension** `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+2,b+1}(S^{p+2,q+1})`,
+/-- *The `ρ`-suspension* `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+2,b+1}(S^{p+2,q+1})`,
 `f ↦ f ∧ id_{S^ρ}` with `S^ρ = S¹ ∧ S^σ`: the trivial suspension followed by the sign suspension. -/
 noncomputable def c2RhoSuspensionHom (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a) [NeZero (a - b)]
     [NeZero (a + 2 - (b + 1))] : C2Pi p q a b →* C2Pi (p + 2) (q + 1) (a + 2) (b + 1) :=
@@ -123,7 +123,7 @@ noncomputable def c2StableColimit (s w : ℤ) : AddCommGrpCat.{0} :=
     (c2StableStart s w).2.2.1 (c2StableStart s w).2.2.2 (c2StableStart_le s w)
     (c2StableStart_two_le s w))
 
-/-- **The `C₂`-equivariant stable stem** `π^{C₂}_{s,w} = colim_V [S^{s,w} ∧ S^V, S^V]^{C₂}_*`, for
+/-- *The `C₂`-equivariant stable stem* `π^{C₂}_{s,w} = colim_V [S^{s,w} ∧ S^V, S^V]^{C₂}_*`, for
 all integers `s`, `w`: the colimit of `π^{C₂}_{A+2n,B+n}(S^{P+2n,Q+n})` under the `ρ`-suspension,
 with `A - P = s`, `B - Q = w` (`c2StableStart_stem`). -/
 abbrev C2StablePi (s w : ℤ) : Type := c2StableColimit s w
@@ -171,7 +171,7 @@ theorem c2Stab_indices (p q a b : ℕ) (s w : ℤ) (hq : q ≤ p) (hs : (a : ℤ
   simp only [c2StableStart, c2StabIndex]
   omega
 
-/-- **The stabilization** `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{s,w}` for `s = a - p`, `w = b - q`
+/-- *The stabilization* `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{s,w}` for `s = a - p`, `w = b - q`
 (`q ≤ p`, `b ≤ a`): suspend `k` times trivially and `l` times by the sign, to
 `π^{C₂}_{A+2n,B+n}(S^{P+2n,Q+n})` with `n = p + q`, the `n`-th term of the sequence of
 `C2StablePi s w`, and include it into the colimit. -/

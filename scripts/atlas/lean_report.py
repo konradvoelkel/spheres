@@ -1,4 +1,4 @@
-"""What the Lean track holds, for the site's /lean/ page and the item pages (SPEC §5.4).
+"""What the Lean track holds, for the site's /lean/ page and the item pages (SPEC §5.5).
 
 Computed by the same code that writes the stubs (`lean.inventory`): every statement with its item,
 file and the placeholders it needs, every item without a statement with the reason (`skipped`; an
@@ -231,7 +231,7 @@ _COMPANION_OF = re.compile(
 
 def companions(text: str) -> list[dict[str, Any]]:
     """The theorems of the non-generated `Companions.lean` (SPEC §5.6), in file order: each with the
-    atlas items its doc string's `Companion of: id, id` line names, its text without that line,
+    atlas items its doc string's line "Companion of: `id`, `id`" names, its text without that line,
     and the file's other declarations it uses (as text, closed under their own code)."""
     decls = adapter_decls(text)
     helpers = {
@@ -255,7 +255,9 @@ def companions(text: str) -> list[dict[str, Any]]:
                 "decl": f"{COMPANION_NS}.{name}",
                 "line": d["line"],
                 "items": [
-                    i.strip() for i in m.group("ids").split(",") if i.strip()
+                    i.strip(" `")
+                    for i in m.group("ids").split(",")
+                    if i.strip()
                 ],
                 "text": body,
                 "uses": [

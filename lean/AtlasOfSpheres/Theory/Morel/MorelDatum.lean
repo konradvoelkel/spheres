@@ -9,31 +9,31 @@ import Mathlib.FieldTheory.RatFunc.AsPolynomial
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-The data of Morel's §1.3 (*`𝔸¹`-algebraic topology over a field*, manuscript, pp. 46–48): a
+The data of Morel's §1.3 (_`𝔸¹`-algebraic topology over a field_, manuscript, pp. 46–48): a
 functor `M_*` from fields to `ℤ`-graded abelian groups with an action `⟨u⟩` of the units, trivial
 on squares, a product `[u] : M_n → M_{n+1}`, and for a discrete valuation `v` and an element `π` of
 order one an epimorphism `∂_v^π : M_{n+1}(F) → M_n(κ(v))`; and the axioms (B0) to (B3).
 
 * `ResidueTheory`: the data and the axioms.
-* `ResidueTheory.unramifiedTheory n`: **Lemma 1.36**, `M_n` with the classes of residue zero is an
+* `ResidueTheory.unramifiedTheory n`: *Lemma 1.36*, `M_n` with the classes of residue zero is an
   `UnramifiedTheory`.
-* `ResidueTheory.specialization_eq_of_mem`: **Lemma 1.37**, on the unramified classes
+* `ResidueTheory.specialization_eq_of_mem`: *Lemma 1.37*, on the unramified classes
   `s_v^π α = ∂_v^π([π]α)` does not depend on `π`.
 
 The instances, Milnor–Witt and Milnor K-theory, are in `MorelDatumInstances.lean`.
 
-**The sign in (B2).** The manuscript prints `∂_v^π([u]α) = [ū] ∂_v^π(α)` for a unit `u`. Its own
+*The sign in (B2).* The manuscript prints `∂_v^π([u]α) = [ū] ∂_v^π(α)` for a unit `u`. Its own
 residue (Theorem 2.15, `∂([π][u₂]⋯[uₙ]) = [ū₂]⋯[ūₙ]`) satisfies instead
 `∂_v^π([u]α) = -⟨-1⟩ [ū] ∂_v^π(α)` (Proposition 2.17 (2), p. 70), and the printed form together
 with the later axiom (HA) (ii), `∂_{(T)}([T]α) = α` for constant `α`, would give `[u] = -⟨-1⟩ [u]`.
 The structure takes the formula of Proposition 2.17 (`residue_bracket`). With it `s_v^π` is the
 usual specialization.
 
-**(B1)** is stated for a family of valuations in which every unit has order zero almost always
+*(B1)* is stated for a family of valuations in which every unit has order zero almost always
 (the form of TauCeti's `finite_setOf_milnorResidue_ne_zero`). This asks more than Morel, who
 takes the height one primes of a smooth domain; it is not used here.
 
-**Constant classes.** An `UnramifiedTheory` also asks that a class from a field on which `v` is
+*Constant classes.* An `UnramifiedTheory` also asks that a class from a field on which `v` is
 trivial is unramified at `v` (part of Morel's (A3) (ii), which he obtains in Lemma 1.38 with the
 axiom (HA)). Here it is deduced from (B3) alone (`residue_map_eq_zero_of_trivial`), by an argument
 of mine: for the `T`-adic valuation on `K(T)` and the endomorphism `T ↦ T²`, of ramification
@@ -47,7 +47,7 @@ a field with a valuation trivial on `K` receives `K(T)`, `T ↦ π`, with index 
 
 ## References
 
-Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: §1.3, pp. 46–48; Lemma 1.36 and Lemma
+Morel, _`𝔸¹`-algebraic topology over a field_, manuscript: §1.3, pp. 46–48; Lemma 1.36 and Lemma
 1.37; Theorem 2.15 and Proposition 2.17 (2), p. 70. The page of Lemmas 1.36 and 1.37 is not recorded
 here, so without a locator.
 -/
@@ -65,7 +65,7 @@ namespace AtlasOfSpheres
 
 /-! ### The data and the axioms -/
 
-/-- **Morel's graded data with residues** (§1.3: the data (D4) and the axioms (B0) to (B3)):
+/-- *Morel's graded data with residues* (§1.3: the data (D4) and the axioms (B0) to (B3)):
 a functor from fields to `ℤ`-graded abelian groups with `⟨u⟩`, `[u]` and residues. The degrees
 of `bracket` and `residue` are given by two indices with a proof of `m + 1 = n`, so that no
 transport between degrees is needed. -/
@@ -136,7 +136,7 @@ section Order
 
 variable {F : Type*} [Field F] (v : Valuation F ℤᵐ⁰)
 
-/-- **The order of `p(t)`**, for a polynomial `p` over a field on which `v` is trivial and `t` of
+/-- *The order of `p(t)`*, for a polynomial `p` over a field on which `v` is trivial and `t` of
 positive order `e`: it is `e` times the order of vanishing of `p` at `0`. -/
 theorem ord_eval₂_of_trivial {K : Type*} [Field K] (φ : K →+* F)
     (hφ : ∀ a : Kˣ, v.ord (φ a) = 0) {t : F} {e : ℤ} (ht : v.ord t = e) (he : 0 < e)
@@ -367,7 +367,7 @@ theorem act_neg_one_act_neg_one {F : Type u} [Field F] {n : ℤ} (x : T.obj F n)
     T.act (-1 : Fˣ) (T.act (-1) x) = x := by
   rw [← T.act_mul, T.act_mul_self]
 
-/-- **(B3) for a homomorphism of fields that multiplies the orders by `e > 0`**, with the map of
+/-- *(B3) for a homomorphism of fields that multiplies the orders by `e > 0`*, with the map of
 the residue fields it induces. -/
 theorem residue_map {F E : Type u} [Field F] [Field E] (f : F →+* E) (v : Valuation F ℤᵐ⁰)
     (w : Valuation E ℤᵐ⁰) (t : Fˣ) (ht : v.ord (t : F) = 1) (s : Eˣ) (hs : w.ord (s : E) = 1)
@@ -394,7 +394,7 @@ theorem residue_map {F E : Type u} [Field F] [Field E] (f : F →+* E) (v : Valu
     rw [he'] at hB
     exact hB
 
-/-- **(B3) with ramification index one**, the uniformizer going to the uniformizer. -/
+/-- *(B3) with ramification index one*, the uniformizer going to the uniformizer. -/
 theorem residue_map_of_ord_eq {F E : Type u} [Field F] [Field E] (f : F →+* E)
     (v : Valuation F ℤᵐ⁰) (w : Valuation E ℤᵐ⁰) (t : Fˣ) (ht : v.ord (t : F) = 1) (s : Eˣ)
     (hs : w.ord (s : E) = 1) (hts : (s : E) = f t) (hord : ∀ r : F, w.ord (f r) = v.ord r)
@@ -425,7 +425,7 @@ theorem residue_eq_act_residue {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰
   rw [T.map_id_apply, Finset.sum_range_one, pow_zero, T.act_one, e, T.map_id_apply] at h1
   exact h1
 
-/-- **The classes of `M_n(F)` unramified at `v`**: those with residue zero. -/
+/-- *The classes of `M_n(F)` unramified at `v`*: those with residue zero. -/
 def unramified {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (n : ℤ) : AddSubgroup (T.obj F n) where
   carrier := {α | ∀ (t : Fˣ) (ht : v.ord (t : F) = 1),
     T.residue v t ht (sub_add_cancel n 1) α = 0}
@@ -447,7 +447,7 @@ theorem mem_unramified_iff_residue_eq_zero {F : Type u} [Field F] (v : Valuation
   obtain rfl : m = n - 1 := by omega
   exact T.mem_unramified_iff v t ht α
 
-/-- **Unramified classes descend** along a map that preserves the orders and is onto on residue
+/-- *Unramified classes descend* along a map that preserves the orders and is onto on residue
 fields. -/
 theorem mem_unramified_of_map {F E : Type u} [Field F] [Field E] (f : F →+* E)
     (v : Valuation F ℤᵐ⁰) (w : Valuation E ℤᵐ⁰) (t : Fˣ) (ht : v.ord (t : F) = 1)
@@ -465,7 +465,7 @@ theorem mem_unramified_of_map {F E : Type u} [Field F] [Field E] (f : F →+* E)
   exact (T.mem_unramified_iff v t ht α).2
     (T.map_injective_of_bijective κf ⟨κf.injective, hκf⟩ _ (hα.trans (map_zero _).symm))
 
-/-- **The residue of a class from a field on which the valuation is trivial is zero.** -/
+/-- *The residue of a class from a field on which the valuation is trivial is zero.* -/
 theorem residue_map_eq_zero_of_trivial {K F : Type u} [Field K] [Field F] (φ : K →+* F)
     (v : Valuation F ℤᵐ⁰) (hφ : ∀ a : Kˣ, v.ord (φ a) = 0) (t : Fˣ) (ht : v.ord (t : F) = 1)
     {m n : ℤ} (h : m + 1 = n) (x : T.obj K n) : T.residue v t ht h (T.map φ n x) = 0 := by
@@ -504,7 +504,7 @@ theorem residue_map_eq_zero_of_trivial {K F : Type u} [Field K] [Field F] (φ : 
   rw [T.map_map, ratFuncEval_comp_C, hy, map_zero, map_zero] at h1
   simpa using h1
 
-/-- **Lemma 1.36**: each degree of the data is a theory of unramified classes. -/
+/-- *Lemma 1.36*: each degree of the data is a theory of unramified classes. -/
 abbrev unramifiedTheory (n : ℤ) : UnramifiedTheory.{u} where
   obj F := T.obj F n
   map φ := T.map φ n
@@ -526,7 +526,7 @@ abbrev unramifiedTheory (n : ℤ) : UnramifiedTheory.{u} where
       T.act_one, Valuation.unitPartResidue_self, T.act_one] at h
     exact T.map_injective_of_bijective _ hbij _ (h.trans (map_zero _).symm)
 
-/-- **The specialization** `s_v^π α = ∂_v^π([π]α)`. -/
+/-- *The specialization* `s_v^π α = ∂_v^π([π]α)`. -/
 def specialization {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (t : Fˣ) (ht : v.ord (t : F) = 1)
     (n : ℤ) : T.obj F n →+ T.obj (IsLocalRing.ResidueField v.valuationSubring) n :=
   (T.residue v t ht rfl).comp (T.bracket rfl t)
@@ -537,7 +537,7 @@ theorem specialization_apply {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) 
     T.specialization v t ht n α = T.residue v t ht rfl (T.bracket rfl t α) :=
   rfl
 
-/-- **Lemma 1.37**: on the unramified classes the specialization does not depend on the element
+/-- *Lemma 1.37*: on the unramified classes the specialization does not depend on the element
 of order one. -/
 theorem specialization_eq_of_mem {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (t s : Fˣ)
     (ht : v.ord (t : F) = 1) (hs : v.ord (s : F) = 1) {n : ℤ} {α : T.obj F n}

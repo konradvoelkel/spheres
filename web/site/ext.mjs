@@ -23,8 +23,14 @@ if (LAST_STEM > Math.min(...Object.values(L.complete_to_stem))) throw new Error(
 
 /** The odd primes (scripts/odd_prime_tables.py): the Adams–Novikov E₂ term for s ≥ 2. */
 export const ODD = [3, 5, 7, 11, 13, 17, 19, 23].map((p) => ({ ...load(`adams-novikov-${p}`), path: `/ext/odd/${p}/` }));
+/** The printed tables over ℝ (Belmont–Isaksen). */
+export const REAL = load("motivic-r-belmont-isaksen");
+/** The rho-Bockstein differentials by degree, computed by scripts/ext_motivic_r.py. */
+export const REAL_COMPUTED = load("motivic-r-2");
+/** The generators of Ext over ℝ with names and products, by the same program. */
+export const REAL_CLASSES = load("motivic-r-generators-2");
 /** The files under /data/ext/, by the page they belong to. */
-export const EXT_FILES = { "/ext/classical/": "names-c-2.json", "/ext/motivic-c/": "names-c-2.json", "/ext/large/": "large-2.json", ...Object.fromEntries(ODD.map((t) => [t.path, `adams-novikov-${t.prime}.json`])), ...Object.fromEntries(
+export const EXT_FILES = { "/ext/classical/": "names-c-2.json", "/ext/motivic-c/": "names-c-2.json", "/ext/large/": "large-2.json", "/ext/motivic-r/": "motivic-r-belmont-isaksen.json", "/ext/motivic-r/classes/": "motivic-r-generators-2.json", ...Object.fromEntries(ODD.map((t) => [t.path, `adams-novikov-${t.prime}.json`])), ...Object.fromEntries(
     [["", "2"], ["2/", "cofibre-2"], ["eta/", "cofibre-eta"], ["nu/", "cofibre-nu"]].flatMap(([p, f]) =>
       ["", "higher/"].map((h) => [`/ext/mod-tau/${p}${h}`, `mod-tau-${f}.json`]),
     ),
@@ -32,7 +38,9 @@ export const EXT_FILES = { "/ext/classical/": "names-c-2.json", "/ext/motivic-c/
 };
 /** Bounds from differentials of every length (scripts/ext_bounds.py, research/stem-bounds.md): the atlas's conclusion. */
 const BOUNDS = load("stem-bounds-2");
-const sharper = new Map(BOUNDS.rows.map(([stem, , bound]) => [stem, bound]));
+const sharper = new Map(BOUNDS.rows.map(([stem, , , bound]) => [stem, bound]));
+/** The same bounds before tmf is used: what the page says about single differentials is about these. */
+export const BOUND_WITHOUT_TMF = new Map(BOUNDS.rows.map(([stem, , bound]) => [stem, bound]));
 export const BOUND_STEMS = [BOUNDS.rows[0][0], BOUNDS.rows.at(-1)[0]];
 /** Ranges for the order from the data set of Lin, Wang and Xu (scripts/ext_published_ranges.py): stem -> exponents [at least, at most]. */
 export const RANGES = new Map(load("stem-ranges-lwx-2").rows.map(([stem, low, high]) => [stem, [low, high]]));

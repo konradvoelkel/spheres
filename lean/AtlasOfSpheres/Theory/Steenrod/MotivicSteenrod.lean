@@ -133,7 +133,7 @@ noncomputable def motivicSubalgebra : Subalgebra F2τ DualSteenrodDualτ where
       · simp [h]
       · simp [h]
 
-/-- **The C-motivic Steenrod algebra at `2`**, over `𝔽₂[τ]`. -/
+/-- *The C-motivic Steenrod algebra at `2`*, over `𝔽₂[τ]`. -/
 def MotivicSteenrod : Type := motivicSubalgebra
 
 
@@ -323,7 +323,7 @@ theorem aug_eq_zero {p : ℤ} (hp : p ≠ 0) {a : MotivicSteenrod} (ha : a ∈ d
   mem_deg.1 ha 0 (by simpa using hp.symm)
 
 
-/-! ### The module `𝔽₂[τ]` -/
+/-! ## The module `𝔽₂[τ]` -/
 
 /-- The module `𝔽₂[τ]`, on which elements of nonzero degree act as `0`. -/
 def Fτ : Type := F2τ
@@ -385,7 +385,7 @@ theorem pointC_piece {q : ℤ} (hq : q ≠ 0) : pointC.grading.piece q = ⊥ := 
   change piecesFτ q = ⊥
   simp [piecesFτ, hq]
 
-/-! ### Basis elements -/
+/-! ## Basis elements -/
 
 open Classical in
 /-- The element with the scaled coordinate `1` at `ξ^r` and `0` elsewhere. -/

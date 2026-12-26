@@ -37,7 +37,11 @@ const citeData = (a, pg) =>
 
 /** The grid of the default view, for readers without JavaScript. */
 function staticGrid(a, D, st) {
-  const { xs, ys, at } = layout(D.cells, st.axes, D.ranges);
+  const all = layout(D.cells, st.axes, D.ranges);
+  const end = D.first; // a large grid: only its first part (grid-data.mjs)
+  const { at } = all;
+  const xs = end ? all.xs.filter((x) => x <= end[0]) : all.xs;
+  const ys = end ? all.ys.filter((y) => y <= end[1]) : all.ys;
   const [xl, yl] = a.mode_labels[st.axes];
   const rows = ys.map(
     (y) =>
@@ -46,7 +50,7 @@ function staticGrid(a, D, st) {
   return (
     `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${st.level === "sheaf" ? "Sheaves" : "Groups"} ` +
     `over ${esc(D.baseLabels[st.base])}. <a href="#databox-${a.id}">What the tables cover</a>; ` +
-    '<a href="/conventions/">indexing conventions</a>.</caption>\n' +
+    `<a href="/conventions/">indexing conventions</a>.${end ? ` Without JavaScript this table ends at S³⁵ and stem 73; the pages by sphere have the rest.` : ""}</caption>\n` +
     `<thead><tr><th scope="col"></th>${xs.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead>` +
     `<tbody>${rows.join("\n")}</tbody>`
   );

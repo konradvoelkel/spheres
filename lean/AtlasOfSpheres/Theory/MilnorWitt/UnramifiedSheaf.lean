@@ -6,7 +6,7 @@ import AtlasOfSpheres.Theory.MilnorWitt.SmFlatSite
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Morel's Proposition 1.8 (*`𝔸¹`-algebraic topology over a field*, §1.1) for any theory of
+Morel's Proposition 1.8 (_`𝔸¹`-algebraic topology over a field_, §1.1) for any theory of
 unramified classes, not only for Milnor K-theory: `UnramifiedTheory` is a functor from fields to
 abelian groups with a subgroup of unramified classes for every valuation with values in `ℤ`, and
 three properties (classes from a field on which the valuation is trivial are unramified;
@@ -31,7 +31,7 @@ The lemmas on schemes and valuations are in `CodimOnePoints.lean`, the site in `
 Used for Milnor K-theory (`MilnorUnramified.lean`, `MilnorKM.lean`) and Milnor–Witt K-theory
 (`MilnorWittSheaf.lean`).
 
-**The sheaf condition.** A section over `X` is determined by its restrictions to a Nisnevich
+*The sheaf condition.* A section over `X` is determined by its restrictions to a Nisnevich
 covering, because every generic point of `X` has a point over it with the same residue field
 (`sections_ext_of_isNisnevichCovering`). Sections over the members that agree on the fibre products
 glue (`exists_sections_of_isNisnevichCovering`): the class at a generic point is read off at a
@@ -56,7 +56,7 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-- **A theory of unramified classes**: a functor from fields to abelian groups with, for every
+/-- *A theory of unramified classes*: a functor from fields to abelian groups with, for every
 valuation with values in `ℤ`, a subgroup of unramified classes, such that
 
 * classes from a field on which the valuation is trivial are unramified,
@@ -65,7 +65,7 @@ valuation with values in `ℤ`, a subgroup of unramified classes, such that
   field.
 
 These are the parts of Morel's axioms for an unramified datum that involve flat morphisms only
-(*`𝔸¹`-algebraic topology over a field*, §1.1, (D1), (D2), (A1), (A2) in part); they are what his
+(_`𝔸¹`-algebraic topology over a field_, §1.1, (D1), (D2), (A1), (A2) in part); they are what his
 Proposition 1.8 uses. -/
 structure UnramifiedTheory : Type (u + 1) where
   /-- The group of a field. -/
@@ -114,13 +114,13 @@ theorem map_bijective {F E : Type u} [Field F] [Field E] (φ : F →+* E)
       e.toRingHom_comp_symm_toRingHom, T.map_id_apply]
   exact ⟨Function.LeftInverse.injective h₁, Function.RightInverse.surjective h₂⟩
 
-/-! ### Pullback at one point -/
+/-! ## Pullback at one point -/
 
 section Generization
 
 variable {X Y : Scheme.{u}} {η y : X} (hy : IsDVRPoint X y) (h : η ⤳ y) (hne : η ≠ y)
 
-/-- **Pullback of unramified classes, at one point**: the pullback along the map of residue
+/-- *Pullback of unramified classes, at one point*: the pullback along the map of residue
 fields is unramified at `y` if `y` and `η` have the same image, or if the image of `y` has a
 discrete valuation ring at which the class is unramified. -/
 theorem map_residueFieldMap_mem (f : X ⟶ Y) {α : T.obj (Y.residueField (f η))}
@@ -141,13 +141,13 @@ theorem map_residueFieldMap_mem (f : X ⟶ Y) {α : T.obj (Y.residueField (f η)
 
 end Generization
 
-/-! ### Sections on a scheme -/
+/-! ## Sections on a scheme -/
 
 section Sections
 
 variable (X : Scheme.{u})
 
-/-- **The unramified sections over a scheme**: the families of classes of the residue fields of
+/-- *The unramified sections over a scheme*: the families of classes of the residue fields of
 the generic points of the irreducible components, unramified at every point below one of them
 whose local ring is a discrete valuation ring. On a smooth scheme over a field this is Morel's
 product over the components. -/
@@ -160,7 +160,7 @@ def sections : AddSubgroup (∀ η : MinimalPoint X, T.obj (X.residueField η)) 
 
 variable {X Y Z : Scheme.{u}}
 
-/-- **The restriction of unramified sections** along a morphism that keeps the points of
+/-- *The restriction of unramified sections* along a morphism that keeps the points of
 codimension at most one. -/
 def sectionsMap (f : X ⟶ Y) (hf : KeepsCodimLEOnePoints f) : T.sections Y →+ T.sections X where
   toFun α := ⟨fun η ↦ T.map (f.residueFieldMap η).hom (α.1 ⟨f η, hf.minimal η η.2⟩),
@@ -200,9 +200,9 @@ theorem sectionsMap_comp {f : X ⟶ Y} {g : Y ⟶ Z} (hf : KeepsCodimLEOnePoints
 
 end Sections
 
-/-! ### The presheaf on smooth schemes with flat morphisms -/
+/-! ## The presheaf on smooth schemes with flat morphisms -/
 
-/-- **The presheaf of unramified sections** on the smooth schemes over a field, with the flat
+/-- *The presheaf of unramified sections* on the smooth schemes over a field, with the flat
 morphisms. -/
 def presheaf (k : Type u) [Field k] :
     (SmFlat (Spec (CommRingCat.of k)))ᵒᵖ ⥤ AddCommGrpCat.{u} where
@@ -217,13 +217,13 @@ def presheaf (k : Type u) [Field k] :
     exact T.sectionsMap_comp (SmFlat.keepsCodimLEOnePoints k g.unop)
       (SmFlat.keepsCodimLEOnePoints k f.unop) α
 
-/-! ### Descent along an étale neighbourhood -/
+/-! ## Descent along an étale neighbourhood -/
 
 section Etale
 
 variable {U X : Scheme.{u}} (f : U ⟶ X) [Etale f]
 
-/-- **Unramified classes descend along an étale neighbourhood with the same residue field**: at a
+/-- *Unramified classes descend along an étale neighbourhood with the same residue field*: at a
 point `y'` whose residue field is that of its image, a class over `κ(f η')` whose pullback is
 unramified at `y'` is unramified at `f y'`. The second half of Morel's axiom (A1). -/
 theorem mem_unramified_of_etale {η' y' : U} (hy' : IsDVRPoint U y') (h' : η' ⤳ y')
@@ -260,7 +260,7 @@ theorem mem_unramified_of_etale {η' y' : U} (hy' : IsDVRPoint U y') (h' : η' �
 
 end Etale
 
-/-! ### Separatedness and gluing over a Nisnevich covering -/
+/-! ## Separatedness and gluing over a Nisnevich covering -/
 
 section Covering
 
@@ -308,7 +308,7 @@ variable {f} (hf : IsNisnevichCovering f)
 include hf
 
 omit [∀ i (u : U i), IsRegularLocalRing ((U i).presheaf.stalk u)] in
-/-- **The unramified sections are separated for Nisnevich coverings** of schemes with regular
+/-- *The unramified sections are separated for Nisnevich coverings* of schemes with regular
 local rings. -/
 theorem sections_ext_of_isNisnevichCovering {α β : T.sections X}
     (h : ∀ i (hi : KeepsCodimLEOnePoints (f i)),
@@ -324,7 +324,7 @@ theorem sections_ext_of_isNisnevichCovering {α β : T.sections X}
   exact (T.map_bijective _
     (ConcreteCategory.bijective_of_isIso ((f i).residueFieldMap ξ))).1 key
 
-/-- **The unramified sections glue over Nisnevich coverings** of schemes with regular local
+/-- *The unramified sections glue over Nisnevich coverings* of schemes with regular local
 rings (Morel's Proposition 1.8). -/
 theorem exists_sections_of_isNisnevichCovering (s : ∀ i, T.sections (U i))
     (hs : ∀ i j (h₁ : KeepsCodimLEOnePoints (pullback.fst (f i) (f j)))
@@ -366,12 +366,12 @@ theorem exists_sections_of_isNisnevichCovering (s : ∀ i, T.sections (U i))
 
 end Covering
 
-/-! ### The sheaf -/
+/-! ## The sheaf -/
 
 variable (k : Type u) [Field k]
 
-/-- **The unramified sections form a Nisnevich sheaf on the smooth schemes over a field with the
-flat morphisms** (Morel's Proposition 1.8). -/
+/-- *The unramified sections form a Nisnevich sheaf on the smooth schemes over a field with the
+flat morphisms* (Morel's Proposition 1.8). -/
 theorem isSheaf_presheaf :
     Presheaf.IsSheaf (smFlatNisnevichTopology (Spec (CommRingCat.of k))) (T.presheaf k) := by
   intro E
@@ -391,12 +391,12 @@ theorem isSheaf_presheaf :
   exact ⟨α, fun i ↦ hα i (SmFlat.keepsCodimLEOnePoints k (f i)), fun β hβ ↦
     T.sections_ext_of_isNisnevichCovering hf fun i hi ↦ (hβ i).trans (hα i hi).symm⟩
 
-/-- **The unramified sheaf of a theory** on the smooth schemes over a field with the flat
+/-- *The unramified sheaf of a theory* on the smooth schemes over a field with the flat
 morphisms. -/
 def sheaf : FlatAbSheaf k :=
   ⟨T.presheaf k, T.isSheaf_presheaf k⟩
 
-/-! ### Maps of theories -/
+/-! ## Maps of theories -/
 
 section Maps
 
@@ -411,7 +411,7 @@ def sectionsHom (e : ∀ (F : Type u) [Field F], T.obj F →+ T'.obj F)
   map_zero' := Subtype.ext (funext fun _ ↦ map_zero _)
   map_add' _ _ := Subtype.ext (funext fun _ ↦ map_add _ _ _)
 
-/-- **The map of sheaves of a map of theories**: maps of the groups of fields, natural in the
+/-- *The map of sheaves of a map of theories*: maps of the groups of fields, natural in the
 field, that preserve unramified classes. -/
 def sheafHom (e : ∀ (F : Type u) [Field F], T.obj F →+ T'.obj F)
     (hmap : ∀ {F E : Type u} [Field F] [Field E] (φ : F →+* E) (x : T.obj F),
@@ -423,7 +423,7 @@ def sheafHom (e : ∀ (F : Type u) [Field F], T.obj F →+ T'.obj F)
       naturality := fun _ _ _ ↦ AddCommGrpCat.hom_ext (AddMonoidHom.ext fun _ ↦
         Subtype.ext (funext fun _ ↦ hmap _ _)) }
 
-/-- **Two theories with the same classes, maps and unramified classes have the same sheaf.** -/
+/-- *Two theories with the same classes, maps and unramified classes have the same sheaf.* -/
 def sheafCongr (e : ∀ (F : Type u) [Field F], T.obj F ≃+ T'.obj F)
     (hmap : ∀ {F E : Type u} [Field F] [Field E] (φ : F →+* E) (x : T.obj F),
       e E (T.map φ x) = T'.map φ (e F x))
@@ -444,7 +444,7 @@ def sheafCongr (e : ∀ (F : Type u) [Field F], T.obj F ≃+ T'.obj F)
 
 end Maps
 
-/-! ### The sections over the base field -/
+/-! ## The sections over the base field -/
 
 /-- The residue field of the point of `Spec k` is `k`. -/
 def residueFieldSpecEquiv :
@@ -482,7 +482,7 @@ def sectionsSpecEquiv : T.sections (Spec (CommRingCat.of k)) ≃+ T.obj k where
     rw [uniqueElim_default, T.map_map, RingEquiv.symm_toRingHom_comp_toRingHom, T.map_id_apply]
   map_add' α β := map_add _ _ _
 
-/-- **The sections of the unramified sheaf over `Spec k` are the group of the field `k`.** -/
+/-- *The sections of the unramified sheaf over `Spec k` are the group of the field `k`.* -/
 def sectionsEquiv : (T.sheaf k).sections ≃+ T.obj k :=
   T.sectionsSpecEquiv k
 

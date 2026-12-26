@@ -65,7 +65,7 @@ theorem sum_getD_eq_count (l : List ℕ) (t : ℕ) :
 
 namespace ExtCertificate
 
-/-- **Ext from a checked certificate**: the dimension of `Ext^{s,t}` is the number of generators of
+/-- *Ext from a checked certificate*: the dimension of `Ext^{s,t}` is the number of generators of
 degree `t` in `Cₛ`. -/
 theorem finrank_ext {c : ExtCertificate} (hc : c.check = true) (s : ℕ) {t : ℕ} (ht : t ≤ c.top) :
     Module.finrank (ZMod 2) (ExtA s t) = (c.degs s).count t := by
@@ -94,7 +94,7 @@ def extPlaces : List (ℕ × ℕ) :=
     (4, 13), (4, 18), (4, 19), (5, 14), (5, 16), (5, 19), (5, 20), (5, 20), (6, 16), (6, 17),
     (6, 20), (7, 18)]
 
-/-- **`Ext^{s,t}(𝔽₂, 𝔽₂)` over the Steenrod algebra for `t ≤ 20` and all `s`**: its dimension is `1`
+/-- *`Ext^{s,t}(𝔽₂, 𝔽₂)` over the Steenrod algebra for `t ≤ 20` and all `s`*: its dimension is `1`
 for `s = t` (the powers of `h₀`), and for `s ≠ t` the number of times `(s, t)` is in `extPlaces`:
 `2` at `(5, 20)`, `1` at the other places of the list, and `0` elsewhere. -/
 theorem finrank_extA (s t : ℕ) (ht : t ≤ 20) : Module.finrank (ZMod 2) (ExtA s t) =

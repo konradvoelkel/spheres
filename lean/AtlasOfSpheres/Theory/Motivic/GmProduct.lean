@@ -24,7 +24,7 @@ namespace AtlasOfSpheres
 
 variable {S : Scheme.{u}}
 
-/-! ### Objects and morphisms of the site -/
+/-! ## Objects and morphisms of the site -/
 
 /-- An object of the site is smooth over the base. -/
 instance (X : SmFtSite S) : Smooth X.obj.hom := X.obj.prop
@@ -43,7 +43,7 @@ def SmFtSite.homMk {S : Scheme.{u}} {U V : SmFtSite S} (g : U.obj.left ⟶ V.obj
     (w : g ≫ V.obj.hom = U.obj.hom := by cat_disch) : U ⟶ V :=
   ObjectProperty.homMk (MorphismProperty.Over.homMk g w)
 
-/-! ### The functor `𝔾ₘ × -` on the site -/
+/-! ## The functor `𝔾ₘ × -` on the site -/
 
 variable (S) in
 /-- `𝔾ₘ` is affine over its base. -/

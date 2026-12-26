@@ -6,7 +6,7 @@ import AtlasOfSpheres.Theory.Morel.MorelSpecializationDatum
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-The first step of Morel's Lemma 1.12 (*`𝔸¹`-algebraic topology over a field*, manuscript,
+The first step of Morel's Lemma 1.12 (_`𝔸¹`-algebraic topology over a field_, manuscript,
 p. 26) for any `SpecializationTheory`: the sections of its unramified sheaf have values at the
 points of codimension one.
 
@@ -34,7 +34,7 @@ K-theory (`MorelSheafSm.lean`).
 
 ## References
 
-Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: Lemma 1.12, p. 26. The phrasing with
+Morel, _`𝔸¹`-algebraic topology over a field_, manuscript: Lemma 1.12, p. 26. The phrasing with
 points of a scheme is ours.
 -/
 
@@ -73,7 +73,7 @@ theorem pointReduction_stalk (b : X.presheaf.stalk y) :
     pointReduction hy h hne (stalkToValuationSubring hy h hne b) = X.residue y b :=
   valuationResidueFieldEquiv_residue hy h hne b
 
-/-- **The specialization at `y`** of the classes of `M(κ(η))` unramified at `y`, with values in
+/-- *The specialization at `y`* of the classes of `M(κ(η))` unramified at `y`, with values in
 `M(κ(y))`. -/
 def specializationAt :
     S.unramified (generizationValuation hy h hne) →+ S.obj (X.residueField y) :=
@@ -81,8 +81,8 @@ def specializationAt :
 
 variable {Y : Scheme.{u}} (f : X ⟶ Y)
 
-/-- **Specialization commutes with pullback, discrete valuation ring over discrete valuation
-ring** ((A3) (i) at points of schemes). -/
+/-- *Specialization commutes with pullback, discrete valuation ring over discrete valuation
+ring* ((A3) (i) at points of schemes). -/
 theorem specializationAt_map_residueFieldMap (hy' : IsDVRPoint Y (f y)) (hne' : f η ≠ f y)
     {α : S.obj (Y.residueField (f η))}
     (hα : α ∈ S.unramified (generizationValuation hy' (f.base.hom.map_specializes h) hne'))
@@ -103,7 +103,7 @@ theorem specializationAt_map_residueFieldMap (hy' : IsDVRPoint Y (f y)) (hne' : 
   rw [pointReduction_stalk, pointReduction_stalk]
   exact congr($(Scheme.residue_residueFieldMap f y).hom b).symm
 
-/-- **Specialization of a class from the residue field of the image**, where `y` and `η` have the
+/-- *Specialization of a class from the residue field of the image*, where `y` and `η` have the
 same image: it is the pullback along `κ(f y) → κ(y)` ((A3) (ii) at points of schemes). -/
 theorem specializationAt_map_residueFieldMap_of_eq (e : f η = f y)
     (α : S.obj (Y.residueField (f η)))
@@ -155,7 +155,7 @@ theorem specializationAt_sectionAt_eq {y : X} (hy : IsDVRPoint X y) (η η' : Mi
   obtain rfl : η = η' := Subtype.ext (hy.generization_unique h hne h' hne')
   rfl
 
-/-- **The specialization of a section at a point with a discrete valuation ring.** -/
+/-- *The specialization of a section at a point with a discrete valuation ring.* -/
 def specializeAtPoint (y : X) (hy : IsDVRPoint X y) :
     S.sections X →+ S.obj (X.residueField y) :=
   (S.specializationAt hy hy.exists_generization.choose_spec.2.1
@@ -171,7 +171,7 @@ theorem specializeAtPoint_apply {y : X} (hy : IsDVRPoint X y) (η : MinimalPoint
     hy.exists_generization.choose_spec.2.1 hy.exists_generization.choose_spec.2.2 h hne α
 
 open Classical in
-/-- **The value of a section at a point of codimension at most one**: the member of the family
+/-- *The value of a section at a point of codimension at most one*: the member of the family
 at a generic point, the specialization at a point with a discrete valuation ring. -/
 def valueAt (y : X) (hy : Order.coheight y = 0 ∨ IsDVRPoint X y) :
     S.sections X →+ S.obj (X.residueField y) :=
@@ -199,7 +199,7 @@ theorem map_residueFieldCongr_apply (α : S.sections Y) {a b : Y} (e : a = b)
   subst e
   exact S.toUnramifiedTheory.map_id_apply (α.val ⟨a, ha⟩)
 
-/-- **The value at a point commutes with the restriction** along a morphism that keeps the points
+/-- *The value at a point commutes with the restriction* along a morphism that keeps the points
 of codimension at most one. -/
 theorem valueAt_sectionsMap (f : X ⟶ Y) (hf : KeepsCodimLEOnePoints f) (y : X)
     (hy : Order.coheight y = 0 ∨ IsDVRPoint X y)

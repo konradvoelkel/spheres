@@ -14,7 +14,7 @@ which is live where no entry is locally `1`.
   `gmSmashVertex_eq_point_iff`); `gmSmashToModel_vertex`, `gmSmashToModel_point`.
 * `gmSmashToModel_naturality`, and `gmSmashToModelNat`: a map of presheaves of sets on `SmFt/k`
   from the vertices of `𝔾ₘ^{∧q}` to `Q_q`.
-* `gmSmashToModel_bijective`: **over a connected smooth `k`-scheme the map is a bijection.** There
+* `gmSmashToModel_bijective`: *over a connected smooth `k`-scheme the map is a bijection.* There
   the locus of a unit is clopen, so empty or everything, and everything only for the unit `1`; a
   section of `Q_q` is the base point or live everywhere.
 
@@ -74,7 +74,7 @@ lemma gmSmashVertex_normal {V : SmFtSite 𝒮} (v : GmSmashVertices q V) :
     · exact .inr ⟨t, fun i hi ↦ h ⟨i, hi⟩, rfl⟩
 
 open Classical in
-/-- **The comparison map** `𝔾ₘ^{∧q} → Q_q` on vertices: the class of a tuple goes to the section of
+/-- *The comparison map* `𝔾ₘ^{∧q} → Q_q` on vertices: the class of a tuple goes to the section of
 its units, the base point to the base point. -/
 def gmSmashToModel {V : SmFtSite 𝒮} (v : GmSmashVertices q V) : (gmSmashModel k q).obj (op V) :=
   if h : ∃ t, v = gmSmashVertex 𝒮 q t then
@@ -89,7 +89,7 @@ lemma ofUnits_gmPointsEquiv_of_eq_one {V : SmFtSite 𝒮} {t : Fin q → _}
   obtain ⟨i, hi⟩ := h
   exact gmSmashModel.ofUnits_eq_point_of_eq_one _ (i := i) ((gmPointsEquiv_eq_one_iff _).2 hi)
 
-/-- **The class of a tuple goes to the section of its units.** -/
+/-- *The class of a tuple goes to the section of its units.* -/
 lemma gmSmashToModel_vertex {V : SmFtSite 𝒮} (t : Fin q → ((SmFtSite.toSm 𝒮).obj V ⟶ gmSm 𝒮)) :
     gmSmashToModel (k := k) (gmSmashVertex 𝒮 q t) =
       gmSmashModel.ofUnits (V := op V) fun i ↦ gmPointsEquiv V (t i) := by
@@ -101,7 +101,7 @@ lemma gmSmashToModel_vertex {V : SmFtSite 𝒮} (t : Fin q → ((SmFtSite.toSm �
     rw [ofUnits_gmPointsEquiv_of_eq_one h₁, ofUnits_gmPointsEquiv_of_eq_one h₂]
   · rw [← gmSmashVertex_injective (fun i hi ↦ h₁ ⟨i, hi⟩) he]
 
-/-- **The base point goes to the base point.** -/
+/-- *The base point goes to the base point.* -/
 lemma gmSmashToModel_point (V : SmFtSite 𝒮) :
     gmSmashToModel (k := k) (basepoint 𝒮 (gmSmashPow 𝒮 q) (op ((SmFtSite.toSm 𝒮).obj V))) =
       gmSmashModel.point (op V) := by
@@ -114,7 +114,7 @@ lemma gmSmashToModel_point (V : SmFtSite 𝒮) :
   · rw [gmSmashToModel]
     exact dite_eq_right_iff.2 fun h' ↦ absurd h' h
 
-/-- **The comparison map commutes with pulling back.** -/
+/-- *The comparison map commutes with pulling back.* -/
 theorem gmSmashToModel_naturality {V W : SmFtSite 𝒮} (f : W ⟶ V) (v : GmSmashVertices q V) :
     gmSmashToModel (k := k) (((gmSmashPow 𝒮 q).map ((SmFtSite.toSm 𝒮).map f).op).right.app _ v) =
       (gmSmashModel k q).map f.op (gmSmashToModel v) := by
@@ -126,7 +126,7 @@ theorem gmSmashToModel_naturality {V W : SmFtSite 𝒮} (f : W ⟶ V) (v : GmSma
     exact congrArg _ (funext fun i ↦ gmPointsEquiv_naturality f (t i))
 
 variable (k q) in
-/-- **The comparison map as a map of presheaves of sets** on `SmFt/k`, from the vertices of
+/-- *The comparison map as a map of presheaves of sets* on `SmFt/k`, from the vertices of
 `𝔾ₘ^{∧q}` to `Q_q`. -/
 def gmSmashToModelNat :
     gmSmashFt 𝒮 q ⋙ Under.forget _ ⋙ (evaluation _ _).obj (op ⦋0⦌) ⟶ gmSmashModel k q where
@@ -187,7 +187,7 @@ lemma ofUnits_ne_point {V : SmFtSite 𝒮} [ConnectedSpace V.scheme]
     exact hx
   exact hx'
 
-/-- **Over a connected smooth `k`-scheme, the comparison map `𝔾ₘ^{∧q} → Q_q` is a bijection.** -/
+/-- *Over a connected smooth `k`-scheme, the comparison map `𝔾ₘ^{∧q} → Q_q` is a bijection.* -/
 theorem gmSmashToModel_bijective {V : SmFtSite 𝒮} [ConnectedSpace V.scheme] :
     Function.Bijective (gmSmashToModel (k := k) (q := q) (V := V)) := by
   have hne (t : Fin q → ((SmFtSite.toSm 𝒮).obj V ⟶ gmSm 𝒮))

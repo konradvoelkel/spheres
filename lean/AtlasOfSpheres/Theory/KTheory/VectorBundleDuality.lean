@@ -67,7 +67,7 @@ instance dualFunctor_additive : (dualFunctor (X := X)).Additive where
 
 end VectorBundles
 
-/-- **The duality of vector bundles**: `E ↦ 𝓗om(E, 𝒪_X)`, with the evaluation map to the double
+/-- *The duality of vector bundles*: `E ↦ 𝓗om(E, 𝒪_X)`, with the evaluation map to the double
 dual. -/
 noncomputable def vectorBundleDuality (X : Scheme.{u}) :
     DualityData (FiniteLocallyFreeSheaf X) where
@@ -90,7 +90,7 @@ theorem doubleDualMap_pullbackDualIso {X Y : Scheme.{u}} (f : X ⟶ Y)
   rw [← Scheme.Modules.pullback_η]
   exact ((Scheme.Modules.pullback f).map_doubleDualMap_comp_ihomComparison_app E.obj).symm
 
-/-- **Pullback of vector bundles commutes with the duality.** -/
+/-- *Pullback of vector bundles commutes with the duality.* -/
 noncomputable def vectorBundleDualityPullback {X Y : Scheme.{u}} (f : X ⟶ Y) :
     DualityData.Hom (vectorBundleDuality Y) (vectorBundleDuality X) where
   F := FiniteLocallyFreeSheaf.pullback f

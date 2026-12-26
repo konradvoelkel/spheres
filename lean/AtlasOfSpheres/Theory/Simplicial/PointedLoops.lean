@@ -33,7 +33,7 @@ noncomputable section
 namespace AtlasOfSpheres
 namespace CircleAux
 
-/-! ### Families of maps from the circle `Δ[1]/∂Δ[1]` -/
+/-! ## Families of maps from the circle `Δ[1]/∂Δ[1]` -/
 
 /-- The map `∂Δ[1] ⟶ Δ[0]`. -/
 abbrev boundaryOneToPt : (∂Δ[1] : SSet.{u}) ⟶ Δ[0] := SSet.stdSimplex.isTerminalObj₀.from _
@@ -186,7 +186,7 @@ lemma loopToFiber_loopFiberι :
   rw [← pre_circleQuotient_pathsι]
   exact SSet.fiber.lift_ι_assoc _ _ _ _ _
 
-/-- **Based maps from the circle `Δ[1]/∂Δ[1]` are the fibre of the path fibration.** -/
+/-- *Based maps from the circle `Δ[1]/∂Δ[1]` are the fibre of the path fibration.* -/
 lemma loopToFiber_fiberToLoop :
     loopToFiber K circleQuotient boundaryIntervalι_circleQuotient ≫ fiberToLoop K = 𝟙 _ := by
   rw [← cancel_mono (circleι K), Category.assoc, fiberToLoop_circleι, Category.id_comp]
@@ -202,7 +202,7 @@ lemma fiberToLoop_loopToFiber :
 
 variable [SSet.KanComplex K.right]
 
-/-- **`π_{n+1}(Map_*(S¹, K)) ≃ π_{n+2}(K)`** for the circle `S¹ = Δ[1]/∂Δ[1]` and a Kan complex
+/-- *`π_{n+1}(Map_*(S¹, K)) ≃ π_{n+2}(K)`* for the circle `S¹ = Δ[1]/∂Δ[1]` and a Kan complex
 `K`: the map `loopPi` is bijective. -/
 theorem loopPi_circle_bijective (n : ℕ) :
     Function.Bijective (loopPi K circleQuotient boundaryIntervalι_circleQuotient n) :=

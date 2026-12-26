@@ -1,0 +1,366 @@
+[
+  {
+    "id": "May1999History",
+    "authors": ["J. Peter May"],
+    "title": "Stable algebraic topology, 1945–1966",
+    "year": 1999,
+    "venue": "in: I. M. James (ed.), History of Topology, Elsevier",
+    "pages": "665–723",
+    "doi": "10.1016/B978-044482375-5/50025-0",
+    "read": "Read as the preprint of 1998 (60 pages), all of it; page numbers are the preprint's."
+  },
+  {
+    "id": "Adams1990Toda",
+    "authors": ["J. Frank Adams"],
+    "title": "Talk on Toda's work",
+    "year": 1990,
+    "venue": "in: Homotopy Theory and Related Topics, Lecture Notes in Mathematics, Springer",
+    "pages": "7–14",
+    "doi": "10.1007/BFb0083689",
+    "read": "Read in full. The talk opened the conference at Kinosaki in August 1988."
+  },
+  {
+    "id": "James1990Adams",
+    "authors": ["Ioan M. James"],
+    "title": "John Frank Adams, 5 November 1930 – 7 January 1989",
+    "year": 1990,
+    "venue": "Biographical Memoirs of Fellows of the Royal Society",
+    "pages": "1–16",
+    "doi": "10.1098/rsbm.1990.0021",
+    "read": "Read: pp. 4–12."
+  },
+  {
+    "id": "HillHopkinsRavenel2009Intro",
+    "authors": ["Michael A. Hill", "Michael J. Hopkins", "Douglas C. Ravenel"],
+    "title": "The Arf–Kervaire problem in algebraic topology: an introduction",
+    "year": 2010,
+    "venue": "Current Developments in Mathematics 2009, International Press",
+    "pages": "23–58",
+    "doi": "10.4310/CDM.2009.v2009.n1.a2",
+    "read": "Read as the authors' file (29 pages); page numbers are that file's."
+  },
+  {
+    "id": "Ravenel2009KervairePage",
+    "authors": ["Douglas C. Ravenel"],
+    "title": "A solution to the Arf–Kervaire invariant problem",
+    "year": 2009,
+    "venue": "web page",
+    "url": "https://www.sas.rochester.edu/mth/sites/doug-ravenel/kervaire.html",
+    "read": "A web page of one of the authors, created 30 April 2009; read on 25 December 2026."
+  },
+  {
+    "id": "Pontrjagin1936Oslo",
+    "authors": ["Lev S. Pontrjagin"],
+    "title": "Sur les transformations des sphères en sphères",
+    "year": 1937,
+    "venue": "Comptes rendus du Congrès international des mathématiciens, Oslo 1936, Tome II, A. W. Brøggers Boktrykkeri",
+    "pages": "140",
+    "read": "Read: the page, as an image of the scan of the International Mathematical Union."
+  },
+  {
+    "id": "Eckmann1952Review",
+    "authors": ["Beno Eckmann"],
+    "title": "Review of L. S. Pontryagin, Homotopy classification of the mappings of an $(n+2)$-dimensional sphere on an $n$-dimensional one, Doklady Akad. Nauk SSSR 70 (1950), 957–959",
+    "year": 1952,
+    "venue": "Mathematical Reviews 13, 57b (MR0042121)",
+    "read": "Read: the review. Pontrjagin's note itself was not seen."
+  },
+  {
+    "id": "GuillouMarin1986",
+    "authors": ["Lucien Guillou", "Alexis Marin (eds.)"],
+    "title": "À la recherche de la topologie perdue",
+    "year": 1986,
+    "venue": "Progress in Mathematics 62, Birkhäuser",
+    "read": "Read: the introduction, the list of Rokhlin's works, the French translation by S. Ochanine of Rokhlin's fourth note (Doklady Akad. Nauk SSSR 84 (1952), 221–224) on pp. 17–21, and the commentary on p. 25. Rokhlin's notes of 1951 were not seen."
+  },
+  {
+    "id": "RaussenSkau2003Serre",
+    "authors": ["Martin Raussen", "Christian Skau"],
+    "title": "Interview with Jean-Pierre Serre",
+    "year": 2003,
+    "venue": "Newsletter of the European Mathematical Society",
+    "volume": "49",
+    "pages": "from p. 18",
+    "read": "Read: the interview, held in Oslo on 2 June 2003."
+  },
+  {
+    "id": "Hilton1972Hopf",
+    "authors": ["Peter J. Hilton"],
+    "title": "Heinz Hopf",
+    "year": 1972,
+    "venue": "Bulletin of the London Mathematical Society",
+    "volume": "4",
+    "pages": "202–217",
+    "doi": "10.1112/blms/4.2.202",
+    "read": "Read: pp. 203–206."
+  },
+  {
+    "id": "Milnor2011FortySix",
+    "authors": ["John Milnor"],
+    "title": "Differential topology forty-six years later",
+    "year": 2011,
+    "venue": "Notices of the American Mathematical Society",
+    "volume": "58, no. 6",
+    "pages": "from p. 804",
+    "read": "Read: the first six pages."
+  },
+  {
+    "id": "Morel2006ICM",
+    "authors": ["Fabien Morel"],
+    "title": "$\\mathbb{A}^1$-algebraic topology",
+    "year": 2006,
+    "venue": "Proceedings of the International Congress of Mathematicians, Madrid 2006, vol. II, European Mathematical Society",
+    "pages": "from p. 1035",
+    "read": "Read: pp. 1035–1036 and 1045."
+  },
+  {
+    "id": "LjungstromMortberg2023",
+    "authors": ["Axel Ljungström", "Anders Mörtberg"],
+    "title": "Formalising and computing the fourth homotopy group of the 3-sphere in Cubical Agda",
+    "year": 2023,
+    "arxiv": "2302.00151",
+    "read": "Read: abstract and introduction of version 4. A preprint; a shorter version was presented at LICS 2023."
+  },
+  {
+    "id": "HoTTBook2013",
+    "authors": ["The Univalent Foundations Program"],
+    "title": "Homotopy Type Theory: Univalent Foundations of Mathematics",
+    "year": 2013,
+    "venue": "Institute for Advanced Study, Princeton",
+    "arxiv": "1308.0729",
+    "url": "https://homotopytypetheory.org/book/",
+    "read": "Read: the introduction and the notes to Chapter 8."
+  },
+  {
+    "id": "Novikov1967",
+    "authors": ["Sergei P. Novikov"],
+    "title": "The methods of algebraic topology from the viewpoint of cobordism theory",
+    "year": 1967,
+    "venue": "Izvestiya Akad. Nauk SSSR, Ser. Mat.",
+    "volume": "31",
+    "pages": "855–951",
+    "read": "Read: the introduction, in a retyped English translation; page numbers are that file's."
+  },
+  {
+    "id": "Quillen1969",
+    "authors": ["Daniel Quillen"],
+    "title": "On the formal group laws of unoriented and complex cobordism theory",
+    "year": 1969,
+    "venue": "Bulletin of the American Mathematical Society",
+    "volume": "75",
+    "pages": "1293–1298",
+    "read": "Read: the first page, in the reprint in Topological Library, Part 1 (World Scientific, 2007), pp. 285–291."
+  },
+  {
+    "id": "Adams1974Blue",
+    "authors": ["J. Frank Adams"],
+    "title": "Stable Homotopy and Generalised Homology",
+    "year": 1974,
+    "venue": "Chicago Lectures in Mathematics, The University of Chicago Press",
+    "read": "Read: the preface and the openings of the three parts."
+  },
+  {
+    "id": "Zahler1972",
+    "authors": ["Raphael Zahler"],
+    "title": "The Adams–Novikov spectral sequence for the spheres",
+    "year": 1972,
+    "venue": "Annals of Mathematics",
+    "volume": "96",
+    "pages": "480–504",
+    "read": "Read: the introduction."
+  },
+  {
+    "id": "Ravenel1992Orange",
+    "authors": ["Douglas C. Ravenel"],
+    "title": "Nilpotence and Periodicity in Stable Homotopy Theory",
+    "year": 1992,
+    "venue": "Annals of Mathematics Studies 128, Princeton University Press",
+    "read": "Read as the author's file of the book: preface, introduction, and the places cited; page numbers are that file's."
+  },
+  {
+    "id": "DevinatzHopkinsSmith1988",
+    "authors": ["Ethan S. Devinatz", "Michael J. Hopkins", "Jeffrey H. Smith"],
+    "title": "Nilpotence and stable homotopy theory I",
+    "year": 1988,
+    "venue": "Annals of Mathematics",
+    "volume": "128",
+    "pages": "207–241",
+    "doi": "10.2307/1971440",
+    "read": "Read as a scan: the introduction, §1 and the last page."
+  },
+  {
+    "id": "HopkinsSmith1998",
+    "authors": ["Michael J. Hopkins", "Jeffrey H. Smith"],
+    "title": "Nilpotence and stable homotopy theory II",
+    "year": 1998,
+    "venue": "Annals of Mathematics",
+    "volume": "148",
+    "pages": "1–49",
+    "read": "Read as a scan: the introduction and the last page."
+  },
+  {
+    "id": "GoerssHennMahowaldRezk2005",
+    "authors": ["Paul Goerss", "Hans-Werner Henn", "Mark Mahowald", "Charles Rezk"],
+    "title": "A resolution of the $K(2)$-local sphere at the prime 3",
+    "year": 2005,
+    "venue": "Annals of Mathematics",
+    "volume": "162",
+    "pages": "777–822",
+    "arxiv": "0706.2175",
+    "read": "Read: abstract and pp. 777–778."
+  },
+  {
+    "id": "Peterson2019",
+    "authors": ["Eric Peterson"],
+    "title": "Formal Geometry and Bordism Operations",
+    "year": 2019,
+    "venue": "Cambridge University Press",
+    "doi": "10.1017/9781108552165",
+    "read": "Read as a draft before publication: Appendix B.1, “Historical retrospective”, by Michael Hopkins (pp. 347–350 of the draft)."
+  },
+  {
+    "id": "RavenelTelescopePage",
+    "authors": ["Douglas C. Ravenel"],
+    "title": "A solution to the telescope conjecture, June 2023",
+    "year": 2023,
+    "venue": "web page",
+    "url": "https://www.sas.rochester.edu/mth/sites/doug-ravenel/telescope.html",
+    "read": "A web page, created 24 October 2023; read on 25 December 2026."
+  },
+  {
+    "id": "Quillen1967",
+    "authors": ["Daniel G. Quillen"],
+    "title": "Homotopical Algebra",
+    "year": 1967,
+    "venue": "Lecture Notes in Mathematics 43, Springer",
+    "read": "Read: the introduction and the introduction to Chapter I."
+  },
+  {
+    "id": "Hovey1999",
+    "authors": ["Mark Hovey"],
+    "title": "Model Categories",
+    "year": 1999,
+    "venue": "Mathematical Surveys and Monographs 63, American Mathematical Society",
+    "doi": "10.1090/surv/063",
+    "read": "Read as the author's file: the preface."
+  },
+  {
+    "id": "EKMM1997",
+    "authors": ["Anthony D. Elmendorf", "Igor Kriz", "Michael A. Mandell", "J. Peter May"],
+    "title": "Rings, Modules, and Algebras in Stable Homotopy Theory",
+    "year": 1997,
+    "venue": "Mathematical Surveys and Monographs 47, American Mathematical Society",
+    "read": "Read: the introduction."
+  },
+  {
+    "id": "HoveyShipleySmith2000",
+    "authors": ["Mark Hovey", "Brooke Shipley", "Jeff Smith"],
+    "title": "Symmetric spectra",
+    "year": 2000,
+    "venue": "Journal of the American Mathematical Society",
+    "volume": "13",
+    "pages": "149–208",
+    "arxiv": "math/9801077",
+    "doi": "10.1090/S0894-0347-99-00320-3",
+    "read": "Read as arXiv v2 (1998): the introduction."
+  },
+  {
+    "id": "MMSS2001",
+    "authors": ["Michael A. Mandell", "J. Peter May", "Stefan Schwede", "Brooke Shipley"],
+    "title": "Model categories of diagram spectra",
+    "year": 2001,
+    "venue": "Proceedings of the London Mathematical Society (3)",
+    "volume": "82",
+    "pages": "441–512",
+    "doi": "10.1112/S0024611501012692",
+    "read": "Read as the preprint of 30 December 1999: abstract and introduction."
+  },
+  {
+    "id": "MacLaneMoerdijk1992",
+    "authors": ["Saunders Mac Lane", "Ieke Moerdijk"],
+    "title": "Sheaves in Geometry and Logic: A First Introduction to Topos Theory",
+    "year": 1992,
+    "venue": "Universitext, Springer",
+    "read": "Read: the prologue."
+  },
+  {
+    "id": "Jardine1987",
+    "authors": ["John F. Jardine"],
+    "title": "Simplicial presheaves",
+    "year": 1987,
+    "venue": "Journal of Pure and Applied Algebra",
+    "volume": "47",
+    "pages": "35–87",
+    "read": "Read: the introduction."
+  },
+  {
+    "id": "MorelVoevodsky1999",
+    "authors": ["Fabien Morel", "Vladimir Voevodsky"],
+    "title": "$\\mathbb{A}^1$-homotopy theory of schemes",
+    "year": 1999,
+    "venue": "Publications Mathématiques de l'IHÉS",
+    "volume": "90",
+    "pages": "45–143",
+    "read": "Read: pp. 45–49, 94 and the references."
+  },
+  {
+    "id": "LurieHTT",
+    "authors": ["Jacob Lurie"],
+    "title": "Higher Topos Theory",
+    "year": 2009,
+    "venue": "Annals of Mathematics Studies, Princeton University Press",
+    "arxiv": "math/0608040",
+    "doi": "10.1515/9781400830558",
+    "read": "Read as arXiv v4 (2008): the introduction and §1.1; page numbers are that file's."
+  },
+  {
+    "id": "LurieHA",
+    "authors": ["Jacob Lurie"],
+    "title": "Higher Algebra",
+    "year": 2017,
+    "venue": "manuscript",
+    "url": "https://www.math.ias.edu/~lurie/papers/HA.pdf",
+    "read": "Read: pp. 1–30 of the version of 18 September 2017. Not printed."
+  },
+  {
+    "id": "Pstragowski2023",
+    "authors": ["Piotr Pstrągowski"],
+    "title": "Synthetic spectra and the cellular motivic category",
+    "year": 2023,
+    "venue": "Inventiones Mathematicae",
+    "volume": "232",
+    "pages": "553–681",
+    "arxiv": "1803.01804",
+    "doi": "10.1007/s00222-022-01173-2",
+    "read": "Read as arXiv v3 (2022): abstract and §1."
+  },
+  {
+    "id": "Voevodsky2006",
+    "authors": ["Vladimir Voevodsky"],
+    "title": "A very short note on homotopy λ-calculus",
+    "year": 2006,
+    "venue": "note",
+    "read": "Read: the note, seven pages, dated 2 October 2006. Not printed."
+  },
+  {
+    "id": "AwodeyWarren2009",
+    "authors": ["Steve Awodey", "Michael A. Warren"],
+    "title": "Homotopy theoretic models of identity types",
+    "year": 2009,
+    "venue": "Mathematical Proceedings of the Cambridge Philosophical Society",
+    "volume": "146",
+    "pages": "45–55",
+    "arxiv": "0709.0248",
+    "doi": "10.1017/S0305004108001783",
+    "read": "Read as arXiv v1 (2007): the introduction."
+  },
+  {
+    "id": "Pontrjagin2007SmoothManifolds",
+    "authors": ["Lev S. Pontryagin"],
+    "title": "Smooth manifolds and their applications in homotopy theory",
+    "year": 2007,
+    "venue": "in: S. P. Novikov and I. A. Taimanov (eds.), Topological Library, Part 1: Cobordisms and Their Applications, World Scientific",
+    "pages": "1–130",
+    "read": "Read: the introduction; the whole text was searched for a mention of the error. A translation of the Russian edition of 1976; the monograph first appeared in 1955."
+  }
+]

@@ -13,7 +13,7 @@ Two kinds of generated text; everything around them is prose and stays as it is.
    leads bot does so in its pull request), and `--check` always checks it.
 2. The numbers in prose (`PROSE`): a number inside a sentence is written `<!--n:NAME-->130<!--/n-->`, a table
    between `<!-- numbers:NAME:begin -->` and `<!-- numbers:NAME:end -->`. They count the Lean statements and
-   the proofs. They are written by the integrator only (`scripts/lean_bookkeeping.py`, `lean/README.md`,
+   the proofs. They are written on the trunk only (`scripts/lean_bookkeeping.py`, `lean/README.md`,
    "Working in parallel"): a branch that proves a statement leaves them alone, and its check runs with
    `LANE=1`, which skips them (`--lane`).
 
@@ -45,12 +45,7 @@ LEAN = ROOT / "lean"
 BEGIN = "<!-- status-numbers:begin -->"
 END = "<!-- status-numbers:end -->"
 # The files whose prose holds generated numbers (kind 2 above), relative to the repository.
-PROSE = (
-    "README.md",
-    "STATUS.md",
-    "research/lean-next-steps.md",
-    "research/lean-track-plan.md",
-)
+PROSE = ("README.md", "STATUS.md")
 INLINE = re.compile(r"<!--n:(?P<name>[A-Za-z0-9_.]+)-->[^<]*<!--/n-->")
 TABLE = re.compile(
     r"<!-- numbers:(?P<name>[A-Za-z0-9_.-]+):begin -->\n.*?<!-- numbers:(?P=name):end -->",
@@ -372,7 +367,7 @@ def prose(
 
 def lane() -> bool:
     """Whether this run is a lane's (`LANE=1`): a branch that leaves the numbers in prose and the history to the
-    integrator (`lean/README.md`, "Working in parallel")."""
+    trunk (`lean/README.md`, "Working in parallel")."""
     return os.environ.get("LANE", "") == "1"
 
 

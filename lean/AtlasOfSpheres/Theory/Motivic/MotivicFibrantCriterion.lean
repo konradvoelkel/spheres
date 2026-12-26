@@ -61,7 +61,7 @@ abbrev constAdj : const S ⊣ (lim : SPsh S ⥤ SSet.{u}) := constLimAdj
 /-- The simplicial set of maps `A ⟶ W`. -/
 abbrev maps (W : SPsh S) : (SPsh S)ᵒᵖ ⥤ SSet.{u} := mapObj lim W
 
-/-! ### Maps out of a representable presheaf -/
+/-! ## Maps out of a representable presheaf -/
 
 variable (W : SPsh S)
 
@@ -140,7 +140,7 @@ lemma map_repIso_hom {U V : SmFtSite S} (f : U ⟶ V) :
   rw [comp_repIso_hom, ← Category.id_comp ((maps W).map _), MapObj.homEquiv_map, repEquiv_map]
   rfl
 
-/-! ### The mapping cylinder -/
+/-! ## The mapping cylinder -/
 
 /-- The cylinder in the mapping cylinder. -/
 def mapCylInl {A B : SPsh S} (s : A ⟶ B) : cyl A ⟶ mapCyl s := pushout.inl _ _
@@ -267,7 +267,7 @@ theorem hasLiftingProperty_mapCylι [IsWeakHomotopyEquivalence ((maps W).map s.o
   (MapObj.hasLiftingProperty_iff (constAdj S) (mapCylι s) (SSet.boundary.{u} n).ι).2
     (rlp_map_mapCylι s _ (MorphismProperty.monomorphisms.infer_property _))
 
-/-! ### The empty presheaf and the homotopy pushout of a square -/
+/-! ## The empty presheaf and the homotopy pushout of a square -/
 
 /-- `Map(∅, W)` is a point. -/
 def isTerminalMapInitial : IsTerminal ((maps W).obj (op (⊥_ SPsh S))) := by
@@ -277,7 +277,7 @@ def isTerminalMapInitial : IsTerminal ((maps W).obj (op (⊥_ SPsh S))) := by
       ((ihom.adjunction ((const S).obj K)).homEquiv (⊥_ SPsh S) W)).unique
   exact IsTerminal.ofUnique _
 
-/-- **Descent of `W` for a distinguished square `D`**: an object `M` with the universal property of
+/-- *Descent of `W` for a distinguished square `D`*: an object `M` with the universal property of
 the homotopy pullback `W(U) ×_{W(U ×_X V)} W(U ×_X V)^{Δ[1]} ×_{W(U ×_X V)} W(V)`, and a weak
 homotopy equivalence `W(X) ⟶ M` with the restrictions to `U` and `V` and the constant path as its
 components. -/
@@ -487,7 +487,7 @@ theorem SquareDescent.isWeakHomotopyEquivalence (h : SquareDescent W D) :
 
 end Square
 
-/-! ### The criterion -/
+/-! ## The criterion -/
 
 omit [KanComplex ((maps W).obj (op A))] [KanComplex ((maps W).obj (op B))] in
 /-- For a presheaf of Kan complexes, `Map(y U, W) ≅ W(U)` is a Kan complex. -/

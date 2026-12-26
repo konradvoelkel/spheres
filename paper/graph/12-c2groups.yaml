@@ -1,0 +1,123 @@
+title: Groups with an involution
+part: Equivariant homotopy for the group of order two
+reason: The compact groups with the involution of the split form; it needs the fixed point theorems of this 
+  part and the homotopy of the compact groups.
+nodes:
+  - label: c2g:def
+    kind: definition
+    title: The groups with their involutions
+    state: complete
+    origin: background
+  - label: inp:keurentjes
+    kind: input
+    title: The fixed points
+    state: cited
+    origin: literature
+    sources:
+      - [Keurentjes2003, 'Appendix C.1, the table (v3, p. 46)']
+  - label: inp:split-real
+    kind: input
+    title: Fundamental groups
+    state: cited
+    origin: literature
+    sources:
+      - [MorelSawant2023Cellular, 'Remark 16 (v3, pp. 8–9)']
+  - label: c2g:weight-zero
+    kind: theorem
+    title: Weight zero
+    state: complete
+    origin: literature
+    atlas: [c2spin_3_4_weight_0, c2spin_7_weight_0, c2spin_8_weight_0, c2spin_9_weight_0, c2spin_10_weight_0, 
+          c2spin_11_weight_0, c2spin_12_weight_0, c2spin_stable_weight_0, c2exc_g2_weight_0, c2exc_f4_weight_0,
+      c2exc_e6_weight_0, c2exc_e7_weight_0, c2exc_e8_weight_0, c2sp_fixed_iso]
+    uses: [inp:covering, inp:product, lie:rank-one, lie:covers, lie:so4-so8, c2:fixed-iso, inp:keurentjes]
+  - label: c2g:fixed
+    kind: theorem
+    title: The fixed point map in low degrees
+    state: complete
+    origin: literature
+    atlas: [c2su_fixed_iso, c2su_fixed_onto]
+    uses: [c2:cells, c2:extension, c2g:def, inp:split-real]
+  - label: c2g:low
+    kind: theorem
+    title: Low degrees
+    state: complete
+    origin: atlas
+    atlas: [c2su_pi1, c2spin_pi1, c2sp_pi1, c2exc_pi1, c2su_connected, c2spin_connected, c2sp_connected, 
+          c2exc_connected]
+    uses: [c2g:def, inp:split-real, c2g:fixed]
+  - label: inp:tomdieck
+    kind: input
+    title: Equivalences in a range
+    state: cited
+    origin: literature
+    sources:
+      - [tomDieck1987, 'II (2.5), applied relative to the base point, with the definitions before it; (2.6) is the
+            form without base points (pp. 106–107)']
+  - label: c2g:stable
+    kind: theorem
+    title: Stable ranges
+    state: complete
+    origin: literature
+    atlas: [stab_c2su_iso, stab_c2su_edge, stab_c2sp_iso, stab_c2sp_edge]
+    uses: [lie:stable-range, c2g:def, inp:tomdieck]
+  - label: c2g:stable-spin
+    kind: theorem
+    title: The stable range of the spin groups
+    state: complete
+    origin: literature
+    atlas: [stab_c2spin_iso, stab_c2spin_edge]
+    uses: [lie:stable-range, c2g:def, inp:split-real, inp:tomdieck]
+  - label: c2g:low-rank
+    kind: theorem
+    title: Coincidences in low rank
+    state: complete
+    origin: literature
+    atlas: [eval_c2su_iso, eval_c2sp_iso]
+    uses: [lie:rank-one, c2g:def]
+  - label: inp:kr
+    kind: input
+    title: The stable unitary group with conjugation
+    state: cited
+    origin: literature
+    sources:
+      - [GritschacherHausmann2018, 'Theorem 1.1, n = 1 (v2, p. 1), Remark 2.5 (p. 6)']
+      - [Greenlees2017Four, '§3: Lemma 3.1, Corollary 3.3, Lemma 3.4, Corollary 3.5 and the text around them (v3,
+            pp. 10–13)']
+  - label: c2g:su-stable
+    kind: theorem
+    title: The stable groups of SU(n) with conjugation
+    state: complete
+    origin: atlas
+    atlas: [c2su_stable_z, c2su_stable_z2, c2su_stable_zero]
+    uses: [sph:circle, c2:cofibre, c2g:stable, inp:kr]
+  - label: at:c2spin-4-splitting
+    kind: theorem
+    title: $\operatorname{Spin}(4)$ is $\operatorname{SU}(2)\times\operatorname{SU}(2)$, with involution
+    state: cited
+    origin: literature
+    atlas: [c2spin_4_splitting]
+    text: atlas
+  - label: at:c2spin-8-splitting
+    kind: theorem
+    title: $\operatorname{Spin}(8)$ is $\operatorname{Spin}(7)\times S^{3+4\sigma}$
+    state: cited
+    origin: literature
+    atlas: [c2spin_8_splitting]
+    text: atlas
+  - label: at:c2su-in-c2spin-iso
+    kind: theorem
+    title: $\operatorname{SU}(2)=\operatorname{Spin}(3)$, $\operatorname{SU}(4)=\operatorname{Spin}(6)$, with 
+      involution
+    state: cited
+    origin: literature
+    atlas: [c2su_in_c2spin_iso]
+    text: atlas
+  - label: at:c2sp-in-c2spin-iso
+    kind: theorem
+    title: $\operatorname{Sp}(1)=\operatorname{Spin}(3)$, $\operatorname{Sp}(2)=\operatorname{Spin}(5)$, with 
+      involution
+    state: cited
+    origin: literature
+    atlas: [c2sp_in_c2spin_iso]
+    text: atlas

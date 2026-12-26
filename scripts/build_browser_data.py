@@ -889,6 +889,7 @@ def build(
         "tables": [table_record(A, tb) for tb in A.tables.values()],
         "entries": entries,
         "element_tables": plain.get("element_tables") or [],
+        "real_forms": plain.get("real_forms") or [],
         "relations": plain.get("relations") or [],
         "notes": plain.get("notes") or [],
         "sphere_links": sphere_links(A),
@@ -1019,7 +1020,7 @@ def write_data_files(
     plain: dict[str, Any],
     goals: list[dict[str, Any]],
 ) -> None:
-    """The cells as data (/data/, research/archive/data-api.md): every atlas in one file and one file per atlas; and
+    """The cells as data (/data/, SPEC §13.26): every atlas in one file and one file per atlas; and
     each page's raw data, /data/<page path>.json (scripts/export_pages.py). Old files go first."""
     out.mkdir(parents=True, exist_ok=True)
     for old in out.rglob("*.json"):

@@ -178,7 +178,7 @@ theorem rightD_sq (k : ℕ) (a : DualSteenrod) : rightD k (a ^ 2) = 0 := by
 /-- `A_*` is a domain, as a polynomial ring over `𝔽₂`. -/
 instance : IsDomain DualSteenrod := inferInstanceAs (IsDomain (MvPolynomial ℕ (ZMod 2)))
 
-/-! ### Primitive elements -/
+/-! ## Primitive elements -/
 
 /-- The coproduct of the coalgebra structure is `comulAlg`. -/
 theorem comul_eq (a : DualSteenrod) : Coalgebra.comul (R := ZMod 2) a = comulAlg a := rfl
@@ -343,7 +343,7 @@ theorem mem_span_of_deg_le (n : ℕ) : ∀ x : DualSteenrod, IsPrimitiveElem (ZM
     rw [← sub_add_cancel x (coeffξ 0 x • ξ 1), hy]
     exact add_mem hsq (Submodule.smul_mem _ _ (Submodule.subset_span ⟨0, by simp⟩))
 
-/-- **The primitive elements of `A_*` are the sums of the `ξ₁^(2ⁱ)`.** -/
+/-- *The primitive elements of `A_*` are the sums of the `ξ₁^(2ⁱ)`.* -/
 theorem isPrimitiveElem_iff {x : DualSteenrod} : IsPrimitiveElem (ZMod 2) x ↔
     x ∈ Submodule.span (ZMod 2) (Set.range fun i : ℕ ↦ ξ 1 ^ 2 ^ i) := by
   refine ⟨fun h ↦ mem_span_of_deg_le _ x h le_rfl, fun h ↦ ?_⟩

@@ -1,9 +1,11 @@
-"""Ranges for the orders of the 2-primary stable stems 91 to 127 from the data set of Lin, Wang and Xu (Zenodo 14272279).
+"""Ranges for the orders of the 2-primary stable stems 91 to 173 from the data set of Lin, Wang and Xu (Zenodo 14272279).
 
     uv run python scripts/ext_published_ranges.py FOLDER [--write]
 
 FOLDER holds S0_AdamsE2_ss.csv of that data set. There a class of level 9000 is a permanent cycle that no known
-differential hits; a level 10000 - r with an empty `diff` is a class whose d_r and later differentials are undetermined.
+differential hits; a level 10000 - r with an empty `diff` is a class whose d_r and later differentials are undetermined. The paper (arXiv
+2412.10876v2, sections 2.1, 3.1 and 4) names no last stem: each row has a machine proof, the table goes to stem + filtration
+261. That is all of the E_2-page up to stem 174 (the stems 175 and 176 have classes in filtration 88 and 87), and the range of a stem needs the stem after it: so 173 is the last.
 
 Upper end: the classes of level 9000 and the undetermined ones of the stem. Lower end: the classes of level 9000, less
 those that the undetermined differentials from the next stem can hit: each at most one, at filtration s + r or above.
@@ -21,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/ext/stem-ranges-lwx-2.json"
-FIRST, LAST = 91, 127
+FIRST, LAST = 91, 173
 # Classes whose first undetermined differential is not zero: Lemma 5.65 for d_5(g_3), and for d_5(D_11) the entry
 # `classical_stable_pi_109_two_primary_lwx`.
 SETTLED = {(92, 4), (109, 5)}

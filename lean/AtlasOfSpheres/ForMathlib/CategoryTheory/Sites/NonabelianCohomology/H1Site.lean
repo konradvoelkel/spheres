@@ -24,13 +24,13 @@ as a TODO. This file takes that colimit at an object `X` of a site `(C, J)`:
 * `PresheafOfGroups.H1At J G X` is the set of pairs of a covering sieve and a cocycle on it, two
   pairs being identified if the cocycles are cohomologous on a covering sieve contained in both.
 
-For a sheaf of groups `G` this is the set $H^1(X; G)$ of isomorphism classes of `G`-torsors over
-`X` (for $H^1$ Čech cohomology computes cohomology on every site). That comparison is not
+For a sheaf of groups `G` this is the set $`H^1(X; G)` of isomorphism classes of `G`-torsors over
+`X` (for $`H^1` Čech cohomology computes cohomology on every site). That comparison is not
 formalized. Mathlib has no torsors under a sheaf of groups. TauCeti has them
 (`CategoryTheory.Sheaf.Torsor G`, with the pointed set `CategoryTheory.Sheaf.NonabelianH1 G` of
 their isomorphism classes, the restriction `Torsor.overMapPullback` along a map of the site and the
 map `NonabelianH1.map` of a homomorphism of sheaves of groups), so for a sheaf of groups
-$H^1(X; G)$ can also be defined without cocycles, as `NonabelianH1` of the restriction of `G` to
+$`H^1(X; G)` can also be defined without cocycles, as `NonabelianH1` of the restriction of `G` to
 `Over X`. This file does not use TauCeti and does not compare the two.
 
 ## Main definitions
@@ -186,7 +186,7 @@ lemma Rel.pullback {c c' : LocalCocycle J G X} (hc : c.Rel c') (f : X' ⟶ X) :
 
 end LocalCocycle
 
-/-- The first cohomology $H^1(X; G)$ of a presheaf of groups at an object `X` of a site: cocycles
+/-- The first cohomology $`H^1(X; G)` of a presheaf of groups at an object `X` of a site: cocycles
 on covering sieves of `X`, up to being cohomologous on a smaller covering sieve. A pointed set. -/
 def H1At (J : GrothendieckTopology C) (G : Cᵒᵖ ⥤ GrpCat.{w}) (X : C) : Type _ :=
   Quot (LocalCocycle.Rel (J := J) (G := G) (X := X))
@@ -205,7 +205,7 @@ lemma mk_eq_mk_iff (c c' : LocalCocycle J G X) : mk c = mk c' ↔ c.Rel c' :=
 instance : One (H1At J G X) where
   one := mk ⟨⊤, J.top_mem X, 1⟩
 
-/-- The map $H^1(X; G) \to H^1(X'; G)$ of a map `f : X' ⟶ X`. -/
+/-- The map $`H^1(X; G) \to H^1(X'; G)` of a map `f : X' ⟶ X`. -/
 def pullback (f : X' ⟶ X) : H1At J G X → H1At J G X' :=
   Quot.map (fun c ↦ c.pullback f) fun _ _ h ↦ h.pullback f
 
@@ -214,7 +214,7 @@ def pullback (f : X' ⟶ X) : H1At J G X → H1At J G X' :=
 lemma pullback_mk (f : X' ⟶ X) (c : LocalCocycle J G X) :
     pullback f (mk c) = mk (c.pullback f) := rfl
 
-/-- **If all the groups `G(T)` are trivial, $H^1(X; G)$ is a point.** -/
+/-- *If all the groups `G(T)` are trivial, $`H^1(X; G)` is a point.* -/
 theorem subsingleton (J : GrothendieckTopology C) (G : Cᵒᵖ ⥤ GrpCat.{w}) (X : C)
     [∀ T : Cᵒᵖ, Subsingleton (G.obj T)] : Subsingleton (H1At J G X) where
   allEq := by

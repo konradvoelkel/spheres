@@ -30,8 +30,8 @@ one half of an isomorphism in a concrete category: if the maps are injective (su
 * `CategoryTheory.Functor.map_mem_of_map_succ_mem`: if the successor maps of `F` from `m` on lie in
   a class of morphisms that is closed under composition and contains the identities, so does every
   map `F j ⟶ F j'` with `m ≤ j`.
-* `CategoryTheory.Functor.isIso_ι_of_isIso_map_succ`: **if the successor maps are isomorphisms from
-  `m` on, the map from `F m` to the colimit is an isomorphism**; `colimitIsoOfIsIsoMapSucc` is the
+* `CategoryTheory.Functor.isIso_ι_of_isIso_map_succ`: *if the successor maps are isomorphisms from
+  `m` on, the map from `F m` to the colimit is an isomorphism*; `colimitIsoOfIsIsoMapSucc` is the
   isomorphism.
 * `CategoryTheory.Functor.injective_ι_of_injective_map`, `surjective_ι_of_surjective_map`: if
   every map of `F` out of `m` is injective (surjective), so is the map from `F m` to the colimit,
@@ -124,7 +124,7 @@ section Colimit
 
 variable [IsFiltered J] {F : J ⥤ C} {m : J}
 
-/-- **The colimit of a sequence that is constant from `m` on is its term `m`**: if the successor
+/-- *The colimit of a sequence that is constant from `m` on is its term `m`*: if the successor
 maps of `F` are isomorphisms from `m` on, the map from `F m` to a colimit of `F` is an
 isomorphism. -/
 theorem isIso_ι_of_isIso_map_succ {c : Cocone F} (hc : IsColimit c)
@@ -186,8 +186,8 @@ theorem isEventuallyConstantFrom_ofSequence (h : ∀ n, m ≤ n → IsIso (f n))
     have := h j hj
     exact (ofSequence_map_homOfLE_succ f j).symm ▸ this
 
-/-- **The colimit of a sequence of maps `f n : X n ⟶ X (n + 1)` that are isomorphisms for `n ≥ m`
-is `X m`**: the map from `X m` to a colimit is an isomorphism. -/
+/-- *The colimit of a sequence of maps `f n : X n ⟶ X (n + 1)` that are isomorphisms for `n ≥ m`
+is `X m`*: the map from `X m` to a colimit is an isomorphism. -/
 theorem isIso_ι_ofSequence {c : Cocone (ofSequence f)} (hc : IsColimit c)
     (h : ∀ n, m ≤ n → IsIso (f n)) : IsIso (c.ι.app m) :=
   (isEventuallyConstantFrom_ofSequence f h).isIso_ι_of_isColimit hc

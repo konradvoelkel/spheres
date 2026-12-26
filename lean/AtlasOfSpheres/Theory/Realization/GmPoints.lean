@@ -172,7 +172,7 @@ lemma continuous_gmCoord_symm : Continuous (gmCoord (k := k) (K := K)).symm := b
   exact (continuous_map _ _).comp ((Homeomorph.continuous _).comp
     (PointTopology.continuous_iff.2 continuous_laurentHom))
 
-/-- **The points of `𝔾ₘ` are the units, as a topological space.** -/
+/-- *The points of `𝔾ₘ` are the units, as a topological space.* -/
 def gmHomeo : GmPts k K ≃ₜ Kˣ where
   toEquiv := gmCoord
   continuous_toFun := Units.isEmbedding_val₀.continuous_iff.2 continuous_gmCoord_val
@@ -191,7 +191,7 @@ lemma gmCoord_conjPt (x : GmPts k K) : (gmCoord (conjPt c x) : K) = c.c (gmCoord
 
 end Field
 
-/-! ### The unit and the loops -/
+/-! ## The unit and the loops -/
 
 section Loops
 

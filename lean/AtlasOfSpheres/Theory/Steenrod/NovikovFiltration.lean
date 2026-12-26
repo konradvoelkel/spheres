@@ -59,7 +59,7 @@ theorem monomial_mem (p : R) (J : σ →₀ ℕ) (a : R) : monomial J a ∈ idea
   exact Ideal.mul_mem_left _ _ (Ideal.prod_mem_prod fun i _ ↦
     Ideal.pow_mem_pow (Ideal.subset_span (Or.inr ⟨i, rfl⟩)) _)
 
-/-- **`Iᵏ = A ∩ pᵏ L`.** -/
+/-- *`Iᵏ = A ∩ pᵏ L`.* -/
 theorem mem_pow_iff {p : R} (hp : p ∈ nonZeroDivisors R) (k : ℕ) (x : MvPolynomial σ R) :
     x ∈ idealI p ^ k ↔ C (p ^ k) ∣ incl p x := by
   constructor
@@ -87,7 +87,7 @@ theorem mem_pow_iff {p : R} (hp : p ∈ nonZeroDivisors R) (k : ℕ) (x : MvPoly
       exact Ideal.mul_mem_mul (Ideal.pow_mem_pow (Ideal.subset_span (Or.inl rfl)) _)
         (monomial_mem p J b)
 
-/-- **`R` digits determine the differentials of length `≤ R`.** If two additive maps on `L` agree
+/-- *`R` digits determine the differentials of length `≤ R`.* If two additive maps on `L` agree
 modulo `pʳ`, and `y ∈ Iᵏ` has images in `A` under both, then these agree modulo `Iᵏ⁺ʳ`. -/
 theorem sub_mem_of_congr {p : R} (hp : p ∈ nonZeroDivisors R) {r k : ℕ}
     (f g : MvPolynomial σ R →ₗ[R] MvPolynomial σ R) (h : ∀ z, C (p ^ r) ∣ f z - g z)
@@ -98,7 +98,7 @@ theorem sub_mem_of_congr {p : R} (hp : p ∈ nonZeroDivisors R) {r k : ℕ}
   rw [hz, C_mul', map_smul, map_smul, ← smul_sub, ← C_mul', pow_add, C_mul]
   exact mul_dvd_mul_left _ (h z)
 
-/-- **`D' D = 0` if and only if `d' d = 0`**, for `D = L ⊗ d`. -/
+/-- *`D' D = 0` if and only if `d' d = 0`*, for `D = L ⊗ d`. -/
 theorem lTensor_comp_eq_zero_iff {M N P : Type*} [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
     [Module R M] [Module R N] [Module R P] (d : M →ₗ[R] N) (d' : N →ₗ[R] P) :
     (d'.lTensor (MvPolynomial σ R)) ∘ₗ (d.lTensor (MvPolynomial σ R)) = 0 ↔ d' ∘ₗ d = 0 := by

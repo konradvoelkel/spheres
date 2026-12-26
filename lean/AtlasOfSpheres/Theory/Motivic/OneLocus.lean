@@ -15,7 +15,7 @@ is `1`, that is, where `g` is `1` on a neighbourhood. It is open (`isOpen_oneLoc
 preimage of the locus of `g` under a morphism (`preimage_oneLocus_subset`), and the loci of `a` and
 `b` meet inside that of `a * b` (`oneLocus_inter_subset_mul`).
 
-**When the stalks are domains** and `X` is locally noetherian, the locus is also closed
+*When the stalks are domains* and `X` is locally noetherian, the locus is also closed
 (`isClosed_oneLocus`): its points are those of the irreducible components on which `g` is `1`.
 The irreducible components are then open (TauCeti), and a function on a reduced scheme that is `1`
 on a nonempty open subset of an irreducible open set is `1` on all of it. This holds for every
@@ -36,7 +36,7 @@ namespace AtlasOfSpheres
 
 variable {X Y : Scheme.{u}}
 
-/-- **The locus where `g` is locally `1`**: the points where its germ is `1`. -/
+/-- *The locus where `g` is locally `1`*: the points where its germ is `1`. -/
 def oneLocus (g : Γ(X, ⊤)) : Set X := {x | X.presheaf.germ ⊤ x trivial g = 1}
 
 lemma mem_oneLocus {g : Γ(X, ⊤)} {x : X} :
@@ -51,7 +51,7 @@ lemma oneLocus_inter_subset_mul (a b : Γ(X, ⊤)) : oneLocus a ∩ oneLocus b �
   fun x ⟨ha, hb⟩ ↦ by
     rw [mem_oneLocus, map_mul, ha, hb, one_mul]
 
-/-- **The locus is open.** -/
+/-- *The locus is open.* -/
 lemma isOpen_oneLocus (g : Γ(X, ⊤)) : IsOpen (oneLocus g) := by
   rw [isOpen_iff_forall_mem_open]
   intro x hx
@@ -60,7 +60,7 @@ lemma isOpen_oneLocus (g : Γ(X, ⊤)) : IsOpen (oneLocus g) := by
   refine ⟨W, fun y hy ↦ ?_, W.isOpen, hxW⟩
   rw [mem_oneLocus, ← X.presheaf.germ_res_apply i₁ y hy, e, X.presheaf.germ_res_apply, map_one]
 
-/-- **Pulling back**: where `g` is locally `1`, so is its pullback. -/
+/-- *Pulling back*: where `g` is locally `1`, so is its pullback. -/
 lemma preimage_oneLocus_subset (f : Y ⟶ X) (g : Γ(X, ⊤)) :
     f ⁻¹' oneLocus g ⊆ oneLocus (f.appTop g) := fun y hy ↦ by
   have := Scheme.Hom.germ_stalkMap_apply f ⊤ y trivial g
@@ -68,7 +68,7 @@ lemma preimage_oneLocus_subset (f : Y ⟶ X) (g : Γ(X, ⊤)) :
   rw [hy', map_one] at this
   exact this.symm
 
-/-- **With domain stalks, the locus is closed**: on the irreducible component of a point outside it,
+/-- *With domain stalks, the locus is closed*: on the irreducible component of a point outside it,
 `g` is nowhere locally `1`. -/
 theorem isClosed_oneLocus [IsLocallyNoetherian X] [∀ x : X, IsDomain (X.presheaf.stalk x)]
     (g : Γ(X, ⊤)) : IsClosed (oneLocus g) := by
@@ -104,7 +104,7 @@ lemma isDomain_stalk_of_smooth (k : Type u) [Field k] (f : X ⟶ Spec (.of k)) [
   have := isRegularLocalRing_stalk_of_smooth f x
   IsRegularLocalRing.isDomain
 
-/-- **On a scheme smooth over a field the locus is clopen.** -/
+/-- *On a scheme smooth over a field the locus is clopen.* -/
 theorem isClopen_oneLocus_of_smooth (k : Type u) [Field k] (f : X ⟶ Spec (.of k)) [Smooth f]
     (g : Γ(X, ⊤)) : IsClopen (oneLocus g) :=
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f

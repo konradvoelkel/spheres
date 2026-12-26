@@ -28,8 +28,8 @@ section RelativeHomeomorphism
 
 variable {n : ℕ}
 
-/-- **A relative homeomorphism `(Iⁿ, ∂Iⁿ) → (Sⁿ, *)` is TauCeti's collapse up to a
-self-homeomorphism of the sphere.** -/
+/-- *A relative homeomorphism `(Iⁿ, ∂Iⁿ) → (Sⁿ, *)` is TauCeti's collapse up to a
+self-homeomorphism of the sphere.* -/
 theorem exists_homeomorph_of_relHomeo [NeZero n] (Λ : C(I^(Fin n), Sphere n))
     (h0 : ∀ t, Λ t = Sphere.pt n ↔ t ∈ Cube.boundary (Fin n))
     (hinj : ∀ t t', Λ t = Λ t' → Λ t ≠ Sphere.pt n → t = t')
@@ -172,7 +172,7 @@ lemma loopEquiv_idLoop (x : RepSphere (p - q) q) :
 
 variable [NeZero (p - q)] [NeZero p]
 
-/-- **The underlying class of the identity is the class of `idSphereCube`.** -/
+/-- *The underlying class of the identity is the class of `idSphereCube`.* -/
 theorem c2UnderlyingHom_idLoop :
     c2UnderlyingHom p q p q hq hq (⟦idLoop p q⟧ : C2Pi p q p q) =
       (⟦⟨⟨idSphereCube p q hq, continuous_idSphereCube p q hq⟩,
@@ -187,7 +187,7 @@ theorem c2UnderlyingHom_idLoop :
   erw [(isSmashMap_cubeSmashMap (p - q) q).ofMap_apply]
   rfl
 
-/-- **The underlying class of the identity of `S^{p,q}` has infinite order in `π_p(S^p)`.** -/
+/-- *The underlying class of the identity of `S^{p,q}` has infinite order in `π_p(S^p)`.* -/
 theorem c2UnderlyingHom_idLoop_orderOf :
     orderOf (c2UnderlyingHom p q p q hq hq (⟦idLoop p q⟧ : C2Pi p q p q)) = 0 := by
   rw [c2UnderlyingHom_idLoop]
@@ -398,7 +398,7 @@ theorem spherePi_flip_inv (p : ℕ) [NeZero p] (hp : 2 ≤ p) (a : SpherePi p p)
   exact spherePi_map_unitSphereMap_eq_inv n (flipFirst (n + 2)).toLinearIsometry
     (det_flipFirst (n + 2)) (flipFirst_pt _ (by omega)) a
 
-/-- **Exactness of the fixed-point map**, `π^{C₂}_{p,b+1}(S^{p,b+1})`. -/
+/-- *Exactness of the fixed-point map*, `π^{C₂}_{p,b+1}(S^{p,b+1})`. -/
 theorem c2FixedPointsHom_eq_one_iff_gen (P b : ℕ) (hPb : b + 1 + 1 ≤ P) [NeZero (P - (b + 1))]
     (a : C2Pi P (b + 1) P (b + 1)) :
     c2FixedPointsHom P (b + 1) P (b + 1) a = 1 ↔
@@ -411,7 +411,7 @@ theorem c2FixedPointsHom_eq_one_iff_gen (P b : ℕ) (hPb : b + 1 + 1 ≤ P) [NeZ
   rw [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MulEquiv.map_eq_one_iff]
   rfl
 
-/-- **`π^{C₂}_{p,q}(S^{p,q}) ≅ ℤ × ℤ`** for `q ≥ 2` and `p - q ≥ 2`. -/
+/-- *`π^{C₂}_{p,q}(S^{p,q}) ≅ ℤ × ℤ`* for `q ≥ 2` and `p - q ≥ 2`. -/
 theorem c2_degree_main (P b : ℕ) (hb : 1 ≤ b) (hPb : b + 1 + 2 ≤ P) :
     haveI : NeZero (P - (b + 1)) := ⟨by omega⟩
     Nonempty (Additive (C2Pi P (b + 1) P (b + 1)) ≃+ ℤ × ℤ) := by

@@ -41,7 +41,8 @@ abelian level (`motivicPiAb`, the sheaf of the abelianizations) is not compared;
 commutative already is proved in `EtaMotivic.lean`. Functoriality in `X` at the set level and the
 suspension by `𝔾ₘ` are in `MotivicSuspensionSet.lean`, the simplicial suspension in degree `0` in
 `MotivicSuspensionSetZero.lean`, and the stabilization on the set level in
-`MotivicStabilizationSet.lean`; the realization is not defined on the set level.
+`MotivicStabilizationSet.lean`; the complex realization on the set level is in
+`ComplexRealizationSet.lean`.
 -/
 
 universe u
@@ -92,7 +93,7 @@ instance gmLoopSpace_isFibrant : ∀ (w : ℕ) (Z : MotSpaceFtOn S) [Z.IsFibrant
   | 0, _, h => h
   | w + 1, Z, _ => gmLoopSpace_isFibrant w (gmHomotopyFiber Z)
 
-/-- **The homotopy groups of the derived `𝔾ₘ`-loops are the `𝔾ₘ`-loops of the homotopy groups**:
+/-- *The homotopy groups of the derived `𝔾ₘ`-loops are the `𝔾ₘ`-loops of the homotopy groups*:
 `π_{m+1}(Ω_{𝔾ₘ}^w Z) ≅ gmLoopsIter w (π_{m+1} Z)`, the iterated kernels of the restrictions along the
 unit sections, for a fibrant pointed space `Z` (`gmFiberPiMap`, `w` times). -/
 def gmLoopSpacePiIso : ∀ (w : ℕ) (Z : MotSpaceFtOn S) [Z.IsFibrant] (m : ℕ),
@@ -123,7 +124,7 @@ end MotSpaceFtOn
 def setSheafify (P : (SmFtSite S)ᵒᵖ ⥤ Type u) : Sheaf (smNisnevichTopology S) (Type u) :=
   (nisSheafify S (Type u)).obj P
 
-/-- **The motivic homotopy sheaf `π_{n+w, w}(X)`, as a Nisnevich sheaf of sets**, for every
+/-- *The motivic homotopy sheaf `π_{n+w, w}(X)`, as a Nisnevich sheaf of sets*, for every
 `n ≥ 0`: the sheaf of `V ↦ π_n((Ω_{𝔾ₘ}^w R X)(V))`. For `n = 0` this is the sheaf of the connected
 components of the `w`-fold `𝔾ₘ`-loops of the fibrant replacement (`SSet.KanComplex.π.zeroEquiv`). -/
 def motivicPiSet (X : MotSpaceFtOn S) (n w : ℕ) : Sheaf (smNisnevichTopology S) (Type u) :=
@@ -146,7 +147,7 @@ def toAddGrpForgetIso : GrpCat.toAddGrp ⋙ forget AddGrpCat.{u} ≅ forget GrpC
     ext a
     rfl
 
-/-- **Sheafification commutes with the underlying sets**: the underlying sheaf of sets of the
+/-- *Sheafification commutes with the underlying sets*: the underlying sheaf of sets of the
 sheaf of groups of a presheaf of groups is the sheaf of sets of its underlying presheaf. -/
 def grpSheafifyToSetIso (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) :
     grpSheafToSet (grpSheafify P) ≅ setSheafify (P ⋙ forget GrpCat.{u}) :=
@@ -169,7 +170,7 @@ def grpSheafifyToSetIso (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) :
     Functor.isoWhiskerLeft (AffSmSite.toSmFt S).op (Functor.isoWhiskerLeft P toAddGrpForgetIso)
   i₁ ≪≫ E₂.inv.mapIso (i₂ ≪≫ i₃ ≪≫ (presheafToSheaf J (Type u)).mapIso i₄)
 
-/-- **The set level is the underlying sheaf of sets of the group level**: for `n ≥ 1` the sheaf of
+/-- *The set level is the underlying sheaf of sets of the group level*: for `n ≥ 1` the sheaf of
 sets `π_{n+w, w}(X)` defined through the derived `𝔾ₘ`-loops is the underlying sheaf of sets of the
 sheaf of groups `motivicPiGrp`, which is defined through the kernel formula. -/
 def motivicPiGrpToSetIso (X : MotSpaceFtOn S) (n w : ℕ) :

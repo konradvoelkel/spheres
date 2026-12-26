@@ -11,17 +11,17 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 irreducible polynomial over `κ(v)`, and `A = O[T]_q` the local ring of `𝔸¹_O` at the closed point
 `Q` of the special fibre (`q = ker (pointRed v Q)`; the residue field of `Q` may be inseparable
 over `κ(v)`). `A` is any localization of `O[T]` at `q` inside `F(T)`. For a `ResidueTheory` with
-(HA) and (B4) (Morel, *`𝔸¹`-algebraic topology over a field*, manuscript, pp. 52 and 54):
+(HA) and (B4) (Morel, _`𝔸¹`-algebraic topology over a field_, manuscript, pp. 52 and 54):
 
 * `valuation_of_heightOnePoint`: the points of codimension one of `Spec A` are `v[T]` and the
   points of the generic fibre through `Q`; `exists_heightOnePoint_gauss`,
   `exists_heightOnePoint_of_meets` show that all of these occur.
-* `affineLine_H2Equiv`: **Corollary 1.40**, `H²_Q(𝔸¹_O; M_n) ≅ M_{n-2}(κ(Q))`.
-* `affineLine_surjective_residueSumAway`: **Lemma 1.43 for `A`**: the map (1.7) is onto for every
-  point `y₀` of codimension one whose divisor is a discrete valuation ring **and is unramified over
-  `O`** (unless `y₀` is the special fibre itself).
+* `affineLine_H2Equiv`: *Corollary 1.40*, `H²_Q(𝔸¹_O; M_n) ≅ M_{n-2}(κ(Q))`.
+* `affineLine_surjective_residueSumAway`: *Lemma 1.43 for `A`*: the map (1.7) is onto for every
+  point `y₀` of codimension one whose divisor is a discrete valuation ring *and is unramified over
+  `O`* (unless `y₀` is the special fibre itself).
 
-**The condition on `y₀`.** The manuscript states Lemma 1.43 for every smooth `y₀`, and its proof
+*The condition on `y₀`.* The manuscript states Lemma 1.43 for every smooth `y₀`, and its proof
 (p. 54) quotes (B4) (ii), which asks that `ϖ` stay a uniformizer of the divisor. A smooth divisor
 may be ramified over `O` (`T² - ϖ`), and then (B4) (ii) says nothing. The condition
 `maximalIdeal (A ⧸ p₀) = (ϖ)` is therefore part of the statement here; the choice of the
@@ -35,7 +35,7 @@ map to `F(T)` over `gaussEv`.
 
 ## References
 
-Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: Corollary 1.40 and Lemma 1.43, pp. 52 and
+Morel, _`𝔸¹`-algebraic topology over a field_, manuscript: Corollary 1.40 and Lemma 1.43, pp. 52 and
 54. The page of each further result is not recorded here, so without a locator.
 -/
 
@@ -272,7 +272,7 @@ theorem exists_meets_of_uniformizer_notMem (y : HeightOnePoint A)
   exact y.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ hlt (isUnit_algebraMap_of_not_dvd Q A hd))
 
 include hu hev in
-/-- **The points of codimension one of `Spec O[T]_q`**: the special fibre, with the valuation
+/-- *The points of codimension one of `Spec O[T]_q`*: the special fibre, with the valuation
 `v[T]`, and points of the generic fibre through `Q`. -/
 theorem valuation_of_heightOnePoint (y : HeightOnePoint A) :
     (algebraMap v.valuationSubring[X] A (C ϖ) ∈ y.asIdeal ∧ y.valuation (RatFunc F) = u) ∨
@@ -292,7 +292,7 @@ theorem valuation_of_heightOnePoint (y : HeightOnePoint A) :
     exact (gauss_valuation_algebraMap hϖ hu Q A hev x).2
   · exact Or.inr ⟨hmem, exists_meets_of_uniformizer_notMem hϖ Q A hev y hmem⟩
 
-/-! #### All these points occur -/
+/-! ### All these points occur -/
 
 omit hϖ Q [IsLocalization.AtPrime A (affinePointIdeal Q)] in
 /-- A point of codimension one is determined by its valuation. -/
@@ -355,11 +355,11 @@ theorem exists_heightOnePoint_of_meets {Pm : MonicIrreducible F} (h : Meets Q Pm
       Pm'.property.2.not_isUnit
         (isUnit_of_dvd_unit h' (isUnit_C.2 (leading_ne_zero hP hprim).isUnit))
 
-/-! #### The condition on the divisor -/
+/-! ### The condition on the divisor -/
 
 omit [IsNoetherianRing A] in
 include hev in
-/-- **A divisor through `Q` with uniformizer `ϖ` is unramified at `Q`**: `Q` is a simple zero of
+/-- *A divisor through `Q` with uniformizer `ϖ` is unramified at `Q`*: `Q` is a simple zero of
 its equation modulo `ϖ`. -/
 theorem exists_resPoly_eq_mul_of_unramified (y : HeightOnePoint A)
     [IsDiscreteValuationRing (A ⧸ y.asIdeal)]
@@ -476,7 +476,7 @@ theorem exists_residues_away (y₀ : HeightOnePoint A) {m n : ℤ} (h₁ : m + 1
   rwa [neg_sub] at this
 
 include hev in
-/-- The case of **Lemma 1.43** in which `y₀` is the special fibre: this is (HA). -/
+/-- The case of *Lemma 1.43* in which `y₀` is the special fibre: this is (HA). -/
 theorem affineLine_surjective_residueSumAway_gauss (hHA : T.HA) (y₀ : HeightOnePoint A)
     (hy₀ : algebraMap v.valuationSubring[X] A (C ϖ) ∈ y₀.asIdeal) (n : ℤ) :
     Function.Surjective (T.residueSumAway (RatFunc F) y₀ n) := by
@@ -497,7 +497,7 @@ theorem affineLine_surjective_residueSumAway_gauss (hHA : T.HA) (y₀ : HeightOn
   · exact absurd hy₀ h0
 
 include hev in
-/-- **Morel's Lemma 1.43 for `A = O[T]_q`**: the map (1.7) is onto for every point `y₀` of
+/-- *Morel's Lemma 1.43 for `A = O[T]_q`*: the map (1.7) is onto for every point `y₀` of
 codimension one whose divisor is a discrete valuation ring with uniformizer `ϖ`, or which is the
 special fibre `ϖ = 0` itself. -/
 theorem affineLine_surjective_residueSumAway (hHA : T.HA) (hB : T.B4) (y₀ : HeightOnePoint A)
@@ -561,7 +561,7 @@ variable (hHA : T.HA) (hB : T.B4) {k m n : ℤ} (h₁ : m + 1 = n) (h₂ : k + 1
 
 omit [IsNoetherianRing A] in
 include hev in
-/-- **The boundary `H¹_y → M_{n-2}(κ(Q))`**: it is `∂_Q ∘ ∂_{v[T]}` on the special fibre and
+/-- *The boundary `H¹_y → M_{n-2}(κ(Q))`*: it is `∂_Q ∘ ∂_{v[T]}` on the special fibre and
 `-∂_Q^{ϖ,P} ∘ ∂_P` at a point `P` of the generic fibre. -/
 theorem exists_boundary_H1 (y : HeightOnePoint A) :
     ∃ φ : T.H1 (RatFunc F) y n →+
@@ -587,7 +587,7 @@ theorem exists_boundary_H1 (y : HeightOnePoint A) :
       rfl
 
 include hev hB in
-/-- **The sum of the boundaries vanishes on the residues of a class of `F(T)`** (diagram (1.3)). -/
+/-- *The sum of the boundaries vanishes on the residues of a class of `F(T)`* (diagram (1.3)). -/
 theorem sum_boundary_residueSum [DecidableEq (HeightOnePoint A)]
     {φ : ∀ y : HeightOnePoint A, T.H1 (RatFunc F) y n →+
       T.obj (IsLocalRing.ResidueField Q.valuation.valuationSubring) k}
@@ -691,7 +691,7 @@ theorem exists_sub_residueSum_eq_single [DecidableEq (HeightOnePoint A)] {yG : H
     rw [DFinsupp.single_eq_of_ne hy, residueSum_apply, h, sub_self]
 
 include hev in
-/-- **Morel's Corollary 1.40**: `H²_Q(𝔸¹_O; M_n) ≅ M_{n-2}(κ(Q))`. The class of an element of
+/-- *Morel's Corollary 1.40*: `H²_Q(𝔸¹_O; M_n) ≅ M_{n-2}(κ(Q))`. The class of an element of
 `H¹` of the special fibre goes to `∂_Q ∘ ∂_{v[T]}`, that of an element of `H¹` of the point `P`
 to `-∂_Q^{ϖ,P} ∘ ∂_P`. -/
 theorem affineLine_H2Equiv (hHA : T.HA) (hB : T.B4) {u : Valuation (RatFunc F) ℤᵐ⁰}

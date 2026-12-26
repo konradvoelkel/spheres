@@ -98,6 +98,27 @@ def dimension(m: Multiplication, deg: Trideg) -> int | None:
     )
 
 
+def weights(m: Multiplication, k: Bideg) -> range:
+    """The weights to list over the bidegree k of the cofibre: above them all is zero, below them the dimension no longer changes.
+
+    Below them every torsion class is gone, on both cells, in the source of h on the bottom cell and in its target from the top cell.
+    """
+    ext, (n, f) = m.ext, k
+    cells = ((k, 0), ((n - m.stem - 1, f), m.weight))
+    around = (((n - m.stem, f - 1), m.weight), ((n - 1, f + 1), 0))
+    tops = [
+        ext.weight[g] + w
+        for at, w in cells
+        for g in ext.by_bidegree.get(at, ())
+    ]
+    lows = [
+        ext.weight[g] + w - (ext.torsion[g] or 0)
+        for at, w in cells + around
+        for g in ext.by_bidegree.get(at, ())
+    ]
+    return range(min(lows), max(tops) + 1) if tops else range(0)
+
+
 def classical_dimension(m: Multiplication, k: Bideg) -> int | None:
     n, f = k
     top = n - m.stem - 1, f
@@ -128,15 +149,14 @@ def main() -> None:
     a = ap.parse_args()
     ext = ct.read_ext(ct.TABLE, a.max_stem, 10**6)
     differ = False
-    for name, (h, stem, weight, theirs) in COMPLEXES.items():
+    for name, (h, stem, _, theirs) in COMPLEXES.items():
         m = Multiplication(ext, h)
         rows: list[tuple[int, int, int, int]] = []
         missing = 0
         degrees: set[Trideg] = set()
-        for (n, f), gens in ext.by_bidegree.items():
-            low = min(ext.weight[g] for g in gens) - 1
-            for w in {w for g in gens for w in range(low, ext.weight[g] + 1)}:
-                degrees |= {(n, f, w), (n + stem + 1, f, w + weight)}
+        for n, f in ext.by_bidegree:
+            for k in ((n, f), (n + stem + 1, f)):
+                degrees |= {(*k, w) for w in weights(m, k)}
         for deg in sorted(degrees):
             if deg[0] > a.max_stem:
                 continue

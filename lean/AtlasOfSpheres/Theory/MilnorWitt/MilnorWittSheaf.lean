@@ -32,7 +32,7 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-! ### Milnor–Witt K-theory as a theory of unramified classes -/
+/-! ## Milnor–Witt K-theory as a theory of unramified classes -/
 
 /-- A bijective ring homomorphism induces an injection on Milnor–Witt K-theory. -/
 theorem MilnorWittK.map_injective_of_bijective {R S : Type*} [CommRing R] [CommRing S]
@@ -43,7 +43,7 @@ theorem MilnorWittK.map_injective_of_bijective {R S : Type*} [CommRing R] [CommR
     e.symm_toRingHom_comp_toRingHom, MilnorWittK.map_id]
   rfl
 
-/-- **Milnor–Witt K-theory in degree `n` as a theory of unramified classes**: the groups
+/-- *Milnor–Witt K-theory in degree `n` as a theory of unramified classes*: the groups
 `K^{MW}_n(F)` with the classes of residue zero. -/
 def milnorWittTheory (n : ℤ) : UnramifiedTheory.{u} where
   obj F := AddCommGrpCat.of (MilnorWittK.degree F n)
@@ -62,12 +62,12 @@ def milnorWittTheory (n : ℤ) : UnramifiedTheory.{u} where
 
 variable (k : Type u) [Field k]
 
-/-- **Unramified Milnor–Witt K-theory** `𝐊^{MW}_n` of a field `k`, for every integer `n`: Morel's
+/-- *Unramified Milnor–Witt K-theory* `𝐊^{MW}_n` of a field `k`, for every integer `n`: Morel's
 unramified sheaf on the smooth `k`-schemes with the flat morphisms. A real definition. -/
 def KMW (n : ℤ) : FlatAbSheaf k :=
   (milnorWittTheory n).sheaf k
 
-/-- **The sections of `KMW` over `Spec k` are the Milnor–Witt K-group** `K^{MW}_n(k)`. -/
+/-- *The sections of `KMW` over `Spec k` are the Milnor–Witt K-group* `K^{MW}_n(k)`. -/
 def KMW.sectionsEquiv (n : ℤ) : (KMW k n).sections ≃+ MilnorWittK.degree k n :=
   show ((milnorWittTheory n).sheaf k).sections ≃+ (milnorWittTheory n).obj k from
     (milnorWittTheory n).sectionsEquiv k

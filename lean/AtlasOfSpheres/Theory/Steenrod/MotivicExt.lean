@@ -41,7 +41,7 @@ theorem is about the groups only. -/
 def extCTorsionPlaces : List (ℕ × ℕ) :=
   [(4, 8), (5, 10), (5, 15), (6, 12), (7, 14), (8, 16)]
 
-/-- **`Extˢ,ᵗ` over the ℂ-motivic Steenrod algebra for `t ≤ 16` and all `s`**: `𝔽₂[τ]` at the
+/-- *`Extˢ,ᵗ` over the ℂ-motivic Steenrod algebra for `t ≤ 16` and all `s`*: `𝔽₂[τ]` at the
 places of `extCPlaces`, `𝔽₂[τ]/τ` at those of `extCTorsionPlaces`, and `0` elsewhere. -/
 theorem nonempty_extC_table (s t : ℕ) (ht : t ≤ 16) : Nonempty (ExtC s t ≃ₗ[F2τ]
     (Fin (if (s, t) ∈ extCPlaces then 1 else 0) → F2τ) ×
@@ -92,14 +92,14 @@ theorem nonempty_extC_torsion (s t : ℕ) (h : (s, t) ∈ extCTorsionPlaces) :
   rw [ite_eq_right (h1 _ h).2, ite_eq_left h] at e
   exact ⟨(e.trans LinearEquiv.uniqueProd).trans (LinearEquiv.funUnique (Fin 1) F2τ _)⟩
 
-/-- **`Extˢ,ᵗ` over ℂ for `t ≤ 16` is free, except at the places of `extCTorsionPlaces`**. -/
+/-- *`Extˢ,ᵗ` over ℂ for `t ≤ 16` is free, except at the places of `extCTorsionPlaces`*. -/
 theorem free_extC (s t : ℕ) (ht : t ≤ 16) (h : (s, t) ∉ extCTorsionPlaces) :
     Module.Free F2τ (ExtC s t) := by
   obtain ⟨e⟩ := nonempty_extC_table s t ht
   rw [ite_eq_right h] at e
   exact Module.Free.of_equiv (e.trans LinearEquiv.prodUnique).symm
 
-/-- **`Ext⁴,⁸ ≅ 𝔽₂[τ]/τ`**: the class `h₁⁴`, killed by `τ`. -/
+/-- *`Ext⁴,⁸ ≅ 𝔽₂[τ]/τ`*: the class `h₁⁴`, killed by `τ`. -/
 theorem nonempty_extC_four_eight :
     Nonempty (ExtC 4 8 ≃ₗ[F2τ] (F2τ ⧸ (Ideal.span {τ} : Ideal F2τ))) :=
   nonempty_extC_torsion 4 8 (by decide)

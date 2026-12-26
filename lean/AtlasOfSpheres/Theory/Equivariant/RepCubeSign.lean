@@ -88,7 +88,7 @@ lemma repCube_inr (b : ℕ) (s : Fin b → I) (j : Fin 1) :
   rw [Homeomorph.apply_symm_apply, cubeToSphere_apply]
   exact closedBallToSphere_apply_last _
 
-/-- **The cube map of `S^{bσ}` is equivariant** for the reversal of all coordinates. -/
+/-- *The cube map of `S^{bσ}` is equivariant* for the reversal of all coordinates. -/
 theorem repCube_symm (b : ℕ) (s : Fin b → I) :
     repCube b (fun i ↦ σ (s i)) = (-1 : C₂) • repCube b s := by
   ext k
@@ -121,7 +121,7 @@ lemma exists_repCube_eq (b : ℕ) (y : RepSphere 0 b) (hy : y ≠ RepSphere.pt 0
   obtain ⟨s, hs⟩ := exists_cubeToSphere_eq_of_ne h
   exact ⟨s, (Homeomorph.symm_apply_eq _).2 hs⟩
 
-/-! ### Maps out of the sign sphere -/
+/-! ## Maps out of the sign sphere -/
 
 /-- The cube with a further point for the base point covers `S^{bσ}`, also for `b = 0`. -/
 def repCubePlus (b : ℕ) : (Fin b → I) ⊕ PUnit.{1} → RepSphere 0 b :=

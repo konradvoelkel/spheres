@@ -40,7 +40,7 @@ The orbit category of `C₂`, as in `C2Fibrant.lean`.
 
 ## References
 
-* L. G. Lewis, J. P. May and M. Steinberger, *Equivariant Stable Homotopy Theory*, LNM 1213,
+* L. G. Lewis, J. P. May and M. Steinberger, _Equivariant Stable Homotopy Theory_, LNM 1213,
   Springer, 1986 (the sign representation sphere and its cofibre sequence).
 -/
 
@@ -57,7 +57,7 @@ def freeOrbitSnd : tensorLeft freeOrbit ⟶ 𝟭 C2SPsh where
   app Y := CartesianMonoidalCategory.snd freeOrbit Y
   naturality _ _ f := CartesianMonoidalCategory.whiskerLeft_snd freeOrbit f
 
-/-- **Restriction along `y(C₂/e) ⟶ *`**: `Y ⟶ Y^{y(C₂/e)}`, the adjoint of the projection
+/-- *Restriction along `y(C₂/e) ⟶ *`*: `Y ⟶ Y^{y(C₂/e)}`, the adjoint of the projection
 `y(C₂/e) × Y ⟶ Y`. -/
 def toFreeShift : 𝟭 C2SPsh ⟶ freeShift :=
   ihom.coev freeOrbit ≫ Functor.whiskerRight freeOrbitSnd (ihom freeOrbit)
@@ -90,7 +90,7 @@ lemma toFreeShift_naturality {Z Z' : C2Space} (φ : Z ⟶ Z') :
   ext V : 3
   exact congrArg (fun t ↦ t.app V) (C2SPsh.toFreeShift.naturality (forget.map φ)).symm
 
-/-- **`Ω^σ Z`**, the `σ`-loops of a pointed `C₂`-space: the homotopy fibre of the restriction
+/-- *`Ω^σ Z`*, the `σ`-loops of a pointed `C₂`-space: the homotopy fibre of the restriction
 `Z ⟶ Z^{y(C₂/e)}` along `y(C₂/e) ⟶ *`. -/
 def sigmaLoops (Z : C2Space) : C2Space := SPshFrame.homotopyFiber (toFreeShift Z)
 
@@ -107,7 +107,7 @@ theorem rlp_sigmaLoopsπ {Z : C2Space} (hZ : C2SPsh.IsFibrant (forget.obj Z)) :
     C2SPsh.J.rlp (forget.map (sigmaLoopsπ Z)) :=
   SPshFrame.rlp_homotopyFiberπ C2SPsh.cotensorData (toFreeShift Z) (isFibrant_freeShift hZ)
 
-/-- **`Ω^σ Z` is fibrant when `Z` is.** -/
+/-- *`Ω^σ Z` is fibrant when `Z` is.* -/
 theorem isFibrant_sigmaLoops {Z : C2Space} (hZ : C2SPsh.IsFibrant (forget.obj Z)) :
     C2SPsh.IsFibrant (forget.obj (sigmaLoops Z)) :=
   SPshFrame.isFibrant_homotopyFiber C2SPsh.cotensorData (toFreeShift Z) hZ

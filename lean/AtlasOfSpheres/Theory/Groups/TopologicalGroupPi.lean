@@ -43,7 +43,7 @@ atlas uses the case of a topological group (`G₂`, `F₄`, `E₆`, `E₇`, `E�
 
 ## References
 
-* B. Eckmann, P. Hilton, *Group-like structures in general categories I*, Math. Ann. 145 (1962):
+* B. Eckmann, P. Hilton, _Group-like structures in general categories I_, Math. Ann. 145 (1962):
   not read; the argument is mathlib's `EckmannHilton.commGroup`.
 -/
 
@@ -140,7 +140,7 @@ theorem isUnital_homotopyGroupPointwiseMul :
     rintro ⟨f⟩
     exact Quotient.sound (genLoopMul_const_homotopic f)
 
-/-- **The homotopy groups of an H-space at its unit are commutative**, the fundamental group
+/-- *The homotopy groups of an H-space at its unit are commutative*, the fundamental group
 included: the pointwise product of loops is a second product with the same unit, and it distributes
 over the concatenation (Eckmann–Hilton). -/
 @[reducible]

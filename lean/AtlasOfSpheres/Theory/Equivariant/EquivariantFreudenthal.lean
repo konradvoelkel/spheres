@@ -16,7 +16,7 @@ proves the atlas statements `c2_freudenthal_iso` and `c2_freudenthal_edge` (`Map
 stabilization `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a-p,b-q}` is bijective in the stable range and onto
 at its edge.
 
-**The trivial suspension** `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b}(S^{p+1,q})`
+*The trivial suspension* `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b}(S^{p+1,q})`
 (`bijective_c2Suspension`, `surjective_c2Suspension`; the bound `a - b ≤ p - 2` is not needed for
 it). Through the loop-space shift it is the map induced on `π_{a-b}` by
 `Map_*(S^{bσ}, S^{p,q})^{C₂} → Ω Map_*(S^{bσ}, S^{p+1,q})^{C₂}`, `f ↦ (s ↦ f ∧ κ(s))`
@@ -27,7 +27,7 @@ points it is `(2(p - q) - 1)`-connected (`isNConnected_trivLoopMaps_zero`: there
 the suspension of `S^{p-q}`, `c2FixedPoints_c2Suspension`). The free cells of `S^{bσ}` are then
 added one by one (`EquivariantCompression.lean`).
 
-**The sign suspension** `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b+1}(S^{p+1,q+1})`
+*The sign suspension* `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b+1}(S^{p+1,q+1})`
 (`bijective_c2SignSuspension`, `surjective_c2SignSuspension`; of the bound
 `a - b ≤ 2(p - q) - 2` only `q < p` is used). It is induced by `f ↦ f ∧ id_{S^σ}`, which is the map induced by the
 adjoint `S^{p,q} → Ω^σ S^{p+1,q+1}` of the smash map, a map of `C₂`-spaces for the conjugation
@@ -41,8 +41,8 @@ map of `S^{p+1,q+1}` is bijective below `p`, so it is `(p - 1)`-connected
 
 The sources of the atlas statements `c2_freudenthal_iso` and `c2_freudenthal_edge`:
 
-* T. tom Dieck, *Transformation Groups*, de Gruyter 1987, II (2.6) and (2.8)–(2.10).
-* J. P. May et al., *Equivariant homotopy and cohomology theory*, CBMS 91 (1996),
+* T. tom Dieck, _Transformation Groups_, de Gruyter 1987, II (2.6) and (2.8)–(2.10).
+* J. P. May et al., _Equivariant homotopy and cohomology theory_, CBMS 91 (1996),
   Theorem IX.1.4.
 -/
 
@@ -108,7 +108,7 @@ theorem signLoopsHomeomorph_signMapsMap (b : ℕ)
     erw [signLoopsHomeomorph_apply, signMapsMap_apply, loopMap_apply, loopMap_apply,
       meridian_apply]
 
-/-- **The trivial suspension is the loop map on the maps**, through the loop-space shift. -/
+/-- *The trivial suspension is the loop map on the maps*, through the loop-space shift. -/
 theorem c2Suspension_eq (a b : ℕ) (hb : b ≤ a) (x : C2Pi p q a b) :
     c2Suspension p q a b hq hb x =
       HomotopyGroup.congrEquiv (finSumFinEquiv.trans (finCongr (by omega : a - b + 1 = a + 1 - b)))
@@ -134,7 +134,7 @@ theorem c2Suspension_eq_comp (a b : ℕ) (hb : b ≤ a) :
         HomotopyGroup.map (trivLoopMaps p q hq b) (trivLoopMaps_const p q hq b) :=
   funext fun x ↦ c2Suspension_eq p q hq a b hb x
 
-/-- **On the fixed points the loop map is `(2(p - q) - 1)`-connected**: there the trivial
+/-- *On the fixed points the loop map is `(2(p - q) - 1)`-connected*: there the trivial
 suspension is the suspension of `S^{p-q}`. -/
 theorem isNConnected_trivLoopMaps_zero (h : 1 ≤ p - q) :
     (trivLoopMaps p q hq 0).IsNConnected (2 * (p - q) - 1) := by
@@ -191,7 +191,7 @@ theorem isNConnected_trivLoopMaps_zero (h : 1 ≤ p - q) :
     rw [c2Suspension_eq_comp] at h1
     exact (Equiv.comp_surjective _ _).1 h1
 
-/-- **The loop map on the based `C₂`-maps out of `S^{bσ}` compresses `n`-cubes** for
+/-- *The loop map on the based `C₂`-maps out of `S^{bσ}` compresses `n`-cubes* for
 `n ≤ 2(p - q) - 1` and `n + b ≤ 2p - 1`. -/
 theorem cubeCompression_trivLoopMaps {n b : ℕ} (h₁ : n + 1 ≤ 2 * (p - q))
     (h₂ : n + b + 1 ≤ 2 * p) : CubeCompression n (trivLoopMaps p q hq b) := by
@@ -208,7 +208,7 @@ theorem cubeCompression_trivLoopMaps {n b : ℕ} (h₁ : n + 1 ≤ 2 * (p - q))
       ((signLoopsHomeomorph _ b).symm_apply_eq.2
         (signLoopsHomeomorph_signMapsMap p q hq b f).symm).symm
 
-/-- **The trivial suspension is bijective in the stable range.** -/
+/-- *The trivial suspension is bijective in the stable range.* -/
 theorem bijective_c2Suspension {a b : ℕ} (hb : b ≤ a) (h : C2StableRange p q a b) :
     Function.Bijective (c2Suspension p q a b hq hb) := by
   unfold C2StableRange at h
@@ -217,7 +217,7 @@ theorem bijective_c2Suspension {a b : ℕ} (hb : b ≤ a) (h : C2StableRange p q
     ((cubeCompression_trivLoopMaps p q hq (by omega) (by omega)).bijective_map
       (cubeCompression_trivLoopMaps p q hq (by omega) (by omega)) _)
 
-/-- **The trivial suspension is onto up to the edge of the stable range.** -/
+/-- *The trivial suspension is onto up to the edge of the stable range.* -/
 theorem surjective_c2Suspension {a b : ℕ} (hb : b ≤ a) (h : C2EdgeRange p q a b) :
     Function.Surjective (c2Suspension p q a b hq hb) := by
   unfold C2EdgeRange at h
@@ -242,7 +242,7 @@ abbrev SignLoops : Type :=
 def signLoopMap : C(RepSphere (p - q) q, SignLoops p q) :=
   conjAdjoint _ _ (isSmash_signSmash p q)
 
-/-- **On the fixed points the sign suspension is `(p - 1)`-connected**: there it does not change
+/-- *On the fixed points the sign suspension is `(p - 1)`-connected*: there it does not change
 the fixed points, and the fixed-point map of `S^{p+1,q+1}` is bijective below `p`. -/
 theorem isNConnected_smashRight_zero (hq : q ≤ p) (h : 1 ≤ p - q) :
     (smashRight (isSmash_signSmash p q) (RepSphere.isSmash 0 0 0 1)).IsNConnected (p - 1) := by
@@ -281,7 +281,7 @@ theorem isNConnected_smashRight_zero (hq : q ≤ p) (h : 1 ≤ p - q) :
   · exact (Equiv.comp_surjective _ (HomotopyGroup.congrEquiv
       (finCongr (by omega : m + 1 - 0 = m + 1 + 1 - (0 + 1))))).1 (hbij m hm).2
 
-/-- **Smashing with `S^σ` compresses `n`-cubes of based `C₂`-maps out of `S^{bσ}`** for
+/-- *Smashing with `S^σ` compresses `n`-cubes of based `C₂`-maps out of `S^{bσ}`* for
 `n ≤ p - 1` and `n + b ≤ 2p - 1`. -/
 theorem cubeCompression_smashRight (hq : q ≤ p) (h : 1 ≤ p - q) {n b : ℕ} (h₁ : n + 1 ≤ p)
     (h₂ : n + b + 1 ≤ 2 * p) :
@@ -304,7 +304,7 @@ theorem cubeCompression_smashRight (hq : q ≤ p) (h : 1 ≤ p - q) {n b : ℕ} 
         (signConjHomeomorph_signMapsMap _ _ (isSmash_signSmash p q)
           (RepSphere.isSmash 0 b 0 1) f).symm).symm
 
-/-- **The sign suspension is bijective in the stable range.** -/
+/-- *The sign suspension is bijective in the stable range.* -/
 theorem bijective_c2SignSuspension (hq : q ≤ p) {a b : ℕ} (hb : b ≤ a)
     (h : C2StableRange p q a b) : Function.Bijective (c2SignSuspension p q a b) := by
   unfold C2StableRange at h
@@ -312,7 +312,7 @@ theorem bijective_c2SignSuspension (hq : q ≤ p) {a b : ℕ} (hb : b ≤ a)
     ((cubeCompression_smashRight p q hq (by omega) (by omega) (by omega)).bijective_map
       (cubeCompression_smashRight p q hq (by omega) (by omega) (by omega)) _)
 
-/-- **The sign suspension is onto up to the edge of the stable range.** -/
+/-- *The sign suspension is onto up to the edge of the stable range.* -/
 theorem surjective_c2SignSuspension (hq : q ≤ p) {a b : ℕ} (hb : b ≤ a)
     (h : C2EdgeRange p q a b) : Function.Surjective (c2SignSuspension p q a b) := by
   unfold C2EdgeRange at h
@@ -323,7 +323,7 @@ end Sign
 
 /-! ## The stable range -/
 
-/-- **The equivariant suspension theorem for `C₂` and the representation spheres**: both
+/-- *The equivariant suspension theorem for `C₂` and the representation spheres*: both
 suspensions are bijective in the stable range. -/
 theorem c2SuspensionsBijective : C2SuspensionsBijective where
   trivial p q _ _ hq hb h := bijective_c2Suspension p q hq hb h

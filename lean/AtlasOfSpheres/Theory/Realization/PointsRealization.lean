@@ -281,8 +281,8 @@ def sqModel : EqCylinderModel (fun _ : Unit ↦ conjC (K := K) c (Q.j ≫ fX))
     congrArg (DoubleCyl.cyl · t) (Subtype.ext (map_conjPt c (pullback.snd Q.j Q.p) rfl w))
   right_act _ _ := rfl
 
-/-- **The double mapping cylinder of the points of a distinguished square is equivariantly homotopy
-equivalent to the points of `X`**, by `DoubleCyl.exists_homotopyEquiv` applied to the square of
+/-- *The double mapping cylinder of the points of a distinguished square is equivariantly homotopy
+equivalent to the points of `X`*, by `DoubleCyl.exists_homotopyEquiv` applied to the square of
 points, whose involution is the conjugation. -/
 theorem isEqHomotopyEquiv_square [CompleteSpace K] [LocallyCompactSpace K]
     [SecondCountableTopology K] [CompactSpace X] [X.IsSeparated] [LocallyOfFiniteType fX]
@@ -313,8 +313,8 @@ def pointsT (k K : Type u) [CommRing k] [NontriviallyNormedField K] [Algebra k K
   map_comp f g := TopCat.ext fun x ↦ (map_map f.hom.left g.hom.left
     (MorphismProperty.Over.w f.hom) (MorphismProperty.Over.w g.hom) x).symm
 
-/-- **The points functor, with the involution induced from the coefficients, is a realization
-functor.** -/
+/-- *The points functor, with the involution induced from the coefficients, is a realization
+functor.* -/
 def pointsRealization [CompleteSpace K] [LocallyCompactSpace K] [SecondCountableTopology K] :
     Realization (Spec (.of k)) Unit where
   T := pointsT k K
@@ -365,13 +365,13 @@ def Conj.complex : Conj ℝ ℂ where
   c_c := Complex.conj_conj
   c_smul t x := by simp [Complex.real_smul]
 
-/-- **The complex points of complex schemes are a realization functor.** -/
+/-- *The complex points of complex schemes are a realization functor.* -/
 abbrev complexRealization : Realization (Spec (.of ℂ)) Unit := pointsRealization (.refl ℂ ℂ)
 
-/-- **The real points of real schemes are a realization functor.** -/
+/-- *The real points of real schemes are a realization functor.* -/
 abbrev realRealization : Realization (Spec (.of ℝ)) Unit := pointsRealization (.refl ℝ ℝ)
 
-/-- **The complex points of real schemes with complex conjugation are a realization functor.** -/
+/-- *The complex points of real schemes with complex conjugation are a realization functor.* -/
 abbrev c2Realization : Realization (Spec (.of ℝ)) Unit := pointsRealization .complex
 
 end AtlasOfSpheres

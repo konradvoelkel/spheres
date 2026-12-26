@@ -100,7 +100,7 @@ local notation "L" => ConjMaps hpt (ConjMaps.const_mem_fixedPoints hpt hx₀)
 local notation "cL" => ConjMaps.const hpt (ConjMaps.const_mem_fixedPoints hpt hx₀)
 local notation "hL" => ConjMaps.const_mem_fixedPoints hpt (ConjMaps.const_mem_fixedPoints hpt hx₀)
 
-/-- **The based `C₂`-maps `S^{3σ} → X` are the based `C₂`-maps `S^σ → Ω^σ Ω^σ X`.** -/
+/-- *The based `C₂`-maps `S^{3σ} → X` are the based `C₂`-maps `S^σ → Ω^σ Ω^σ X`.* -/
 def signMapsThreeHomeomorph : SignMaps L cL 1 ≃ₜ SignMaps X x₀ 3 :=
   (signConjHomeomorph hpt hW (isSmash 0 1 0 1)).trans
     (signConjHomeomorph hpt hx₀ (isSmash 0 2 0 1))
@@ -139,7 +139,7 @@ def trivLoopMulEquiv (M : Type*) [Fintype M] [DecidableEq M] [Nonempty M] (b k :
 local notation "hX" =>
   (pt_mem_fixedPoints : pt (p - 0) 0 ∈ fixedPoints C₂ (RepSphere (p - 0) 0))
 
-/-- **`π^{C₂}_{p+1,3}(S^{p,0}) ≅ ℤ/2` for `p ≥ 4`**: it is `π_{p+1}(Sᵖ)`, since `2` kills that group
+/-- *`π^{C₂}_{p+1,3}(S^{p,0}) ≅ ℤ/2` for `p ≥ 4`*: it is `π_{p+1}(Sᵖ)`, since `2` kills that group
 and is injective on `π_p(Sᵖ)`. -/
 theorem c2Pi_zero_three_succ (hp : 4 ≤ p) [NeZero (p + 1 - 3)] :
     Nonempty (Additive (C2Pi p 0 (p + 1) 3) ≃+ ZMod 2) := by

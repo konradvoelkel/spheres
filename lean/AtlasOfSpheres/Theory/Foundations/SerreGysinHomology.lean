@@ -9,17 +9,17 @@ sequence and of its abutment. This file names these objects: the abutment is the
 of the total space, and the second page is the homology of the base with coefficients in the local
 system of the homology of the fibres.
 
-* **The abutment** (`AtlasOfSpheres.Gysin.serreGysinAbutmentXIso`). In degree `-m`, the abutment of
+* *The abutment* (`AtlasOfSpheres.Gysin.serreGysinAbutmentXIso`). In degree `-m`, the abutment of
   `AtlasOfSpheres.Gysin.serreGysinSpectralSequence` is `H_m(E; R)`
   (`TauCeti.chainFiltrationAbutmentIso`).
-* **The second page** (`AtlasOfSpheres.Gysin.serreGysinPageTwoXIsoTwistedHomology`). For a Serre
+* *The second page* (`AtlasOfSpheres.Gysin.serreGysinPageTwoXIsoTwistedHomology`). For a Serre
   fibration `p : E → B` and a CW complex `K ⊆ B` containing a path component, the object at
   `(-n - d, d - q)` of the page `2` is `H_n(K; H_q(F))`
   (`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology`).
-* **The rows** (`AtlasOfSpheres.Gysin.serreGysinRowIso`). If `H_n(K; H_q(F))` vanishes for
+* *The rows* (`AtlasOfSpheres.Gysin.serreGysinRowIso`). If `H_n(K; H_q(F))` vanishes for
   `q ∉ {0, d}`, the page `d + 1` is the page `2` on the two rows
   (`CategoryTheory.SpectralSequence.pageXIsoPageTwoOfTwoRowsApart`).
-* **The exact sequence** (`AtlasOfSpheres.Gysin.serreGysin_exact_twistedHomology`). Then, for
+* *The exact sequence* (`AtlasOfSpheres.Gysin.serreGysin_exact_twistedHomology`). Then, for
   `m ≥ d + 1` and `p` with values in `K`, the sequence
   `H_{m+1}(K; H_0(F)) ⟶ H_{m-d}(K; H_d(F)) ⟶ H_m(E) ⟶ H_m(K; H_0(F)) ⟶ H_{m-d-1}(K; H_d(F))`
   is exact, the outer maps being the differential `d^{d+1}`
@@ -33,9 +33,9 @@ three items are stated there.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Example 5.C (the Gysin sequence).
 -/
 
@@ -53,7 +53,7 @@ section Abutment
 variable {E B : _root_.TopCat.{u}} [T2Space B] (K : Set B) [CWComplex K] (p : E ⟶ B)
   (R : Type u) [Ring R]
 
-/-- **The abutment is the homology of the total space.** In degree `k = -m`, the abutment of
+/-- *The abutment is the homology of the total space.* In degree `k = -m`, the abutment of
 `serreGysinSpectralSequence` is the singular homology `H_m(E; R)`
 (`TauCeti.chainFiltrationAbutmentIso`). -/
 noncomputable def serreGysinAbutmentXIso (d k : ℤ) (m : ℕ) (hk : k = -m) :
@@ -73,7 +73,7 @@ variable {E B : Type} [TopologicalSpace E] [TopologicalSpace B] [T2Space B] {b :
   (τ : ∀ (n : ℕ) (j : cell K n), MoorePathBetween B b (map n j 0)) (hC : pathComponent b ⊆ K)
   {p : C(E, B)} (hp : serreFibrations (TopCat.ofHom p))
 
-/-- **The second page is homology with local coefficients.** For a Serre fibration `p` and a CW
+/-- *The second page is homology with local coefficients.* For a Serre fibration `p` and a CW
 complex `K` containing the path component of `b`, the object at `(-n - d, d - q)` of the page `2`
 of `serreGysinSpectralSequence` is `H_n(K; H_q(F))`, the homology of `K` with coefficients in the
 local system of the homology of the fibres of `p`
@@ -89,7 +89,7 @@ noncomputable def serreGysinPageTwoXIsoTwistedHomology (d : ℤ) (n q : ℕ) :
 
 variable {K R hp} in
 include τ hC in
-/-- **Vanishing of the Serre spectral sequence from homology with local coefficients.** If
+/-- *Vanishing of the Serre spectral sequence from homology with local coefficients.* If
 `H_n(K; H_q(F))` vanishes, so does the classical `E²_{n,q}`, the object at `ab` with
 `ab.2 = n - 1` and `ab.1 + ab.2 = -(q + n)` on the page `3` of the Serre spectral sequence. -/
 theorem isZero_serreSpectralSequence_page_three_X_of_twistedHomology {d : ℤ}
@@ -102,7 +102,7 @@ theorem isZero_serreSpectralSequence_page_three_X_of_twistedHomology {d : ℤ}
 
 variable {K R hp} in
 include τ hC in
-/-- **Two rows in homology with local coefficients.** If `H_n(K; H_q(F))` vanishes for all `n` and
+/-- *Two rows in homology with local coefficients.* If `H_n(K; H_q(F))` vanishes for all `n` and
 all `q ∉ {0, d}`, the page `2` of `serreGysinSpectralSequence` vanishes outside the rows `0`
 and `d`. -/
 theorem isZero_serreGysin_page_two_X_of_twistedHomology {d : ℤ}
@@ -134,7 +134,7 @@ lemma isZero_twistedHomology_int
       (serreFiberLocalSystemOn (B := TopCat.of B) K R hp q) n) :=
   hT n q (by exact_mod_cast h₀) (by exact_mod_cast hq)
 
-/-- **The two rows of the page `d + 1`.** If `H_n(K; H_q(F))` vanishes for `q ∉ {0, d}`, the
+/-- *The two rows of the page `d + 1`.* If `H_n(K; H_q(F))` vanishes for `q ∉ {0, d}`, the
 object at `(-n - d, d - q)` of the page `d + 1` of `serreGysinSpectralSequence`, for `q = 0` or
 `q = d`, is `H_n(K; H_q(F))`: no differential of the pages `2, …, d` starts or ends there. -/
 noncomputable def serreGysinRowIso (n q : ℕ) (hq : q = 0 ∨ q = d) :
@@ -146,7 +146,7 @@ noncomputable def serreGysinRowIso (n q : ℕ) (hq : q = 0 ∨ q = d) :
         (isZero_twistedHomology_int K R hp hT)) _ (by dsimp only; lia) ≪≫
     serreGysinPageTwoXIsoTwistedHomology K R τ hC hp d n q
 
-/-- **The differential `d^{d+1}` between the two rows.** The differential
+/-- *The differential `d^{d+1}` between the two rows.* The differential
 `H_{n'}(K; H_0(F)) ⟶ H_n(K; H_d(F))`, `n' = n + d + 1`, of the page `d + 1` of the Serre spectral
 sequence, read through `serreGysinRowIso`. -/
 noncomputable def serreGysinDifferential (n n' : ℕ) (_ : n' = n + d + 1) :
@@ -159,7 +159,7 @@ noncomputable def serreGysinDifferential (n n' : ℕ) (_ : n' = n + d + 1) :
 
 variable (hpK : range p ⊆ K)
 
-/-- **The edge map to the homology of the total space.** The composite
+/-- *The edge map to the homology of the total space.* The composite
 `H_n(K; H_d(F)) ≅ E_{d+1}^{-m,0} ⟶ H_m(E)`, `m = n + d`, of `serreGysinRowIso` and
 `CategoryTheory.SpectralSequence.Convergence.twoRowsApartToAbutment`. -/
 noncomputable def serreGysinToHomology (n m : ℕ) (h : n + d = m) :
@@ -179,7 +179,7 @@ noncomputable def serreGysinToHomology (n m : ℕ) (h : n + d = m) :
     (serreGysinAbutmentXIso K (TopCat.ofHom p) R d (-(m : ℤ) - 1 + 1) m (by lia)).hom
   exact g
 
-/-- **The edge map from the homology of the total space.** The composite
+/-- *The edge map from the homology of the total space.* The composite
 `H_m(E) ⟶ E_{d+1}^{-m-d,d} ≅ H_m(K; H_0(F))` of
 `CategoryTheory.SpectralSequence.Convergence.twoRowsApartFromAbutment` and `serreGysinRowIso`. -/
 noncomputable def serreGysinFromHomology (m : ℕ) :
@@ -201,7 +201,7 @@ noncomputable def serreGysinFromHomology (m : ℕ) :
     f ≫ e.hom ≫ (serreGysinRowIso K R τ hC hp hd hT m 0 (Or.inl rfl)).hom
   exact g
 
-/-- **The exact sequence of a Serre fibration with two rows `d` apart, in homology.** Let
+/-- *The exact sequence of a Serre fibration with two rows `d` apart, in homology.* Let
 `p : E → B` be a Serre fibration with values in a CW complex `K ⊆ B` that contains the path
 component of `b`, and `d ≥ 1` such that `H_n(K; H_q(F))` vanishes for `q ∉ {0, d}`. Then for
 `m ≥ d + 1` the sequence

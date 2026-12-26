@@ -10,27 +10,27 @@ A third sheaf of Milnor K-theory, between the sheaf of symbols `KMSymbols` (`Mil
 and the unramified classes (`MilnorUnramified.lean`). It is not `KM` and not its definition:
 `KM` is Morel's unramified sheaf (`MilnorKM.lean`).
 
-**The presheaf.** `milnorVanishing X n` is the subgroup of `K^M_n(Γ(X, 𝒪_X))` of the classes whose
+*The presheaf.* `milnorVanishing X n` is the subgroup of `K^M_n(Γ(X, 𝒪_X))` of the classes whose
 image in `K^M_n` of the residue field of every point of `X` is zero, and
 `milnorPointwisePresheaf n` is the quotient `X ↦ K^M_n(Γ(X, 𝒪_X)) / milnorVanishing X n`. It is a
 presheaf on all schemes and all morphisms, closed immersions included, with nothing to prove beyond
 the naturality of evaluation at a point (`degreeMap_appTop_mem_milnorVanishing`): a morphism sends a
 point to a point and pulls back along the map of residue fields.
 
-**The sheaf.** `KMPointwise k n` is its Nisnevich sheafification on the smooth schemes over `k`,
+*The sheaf.* `KMPointwise k n` is its Nisnevich sheafification on the smooth schemes over `k`,
 and `kmSymbolsToPointwise k n : KMSymbols k n ⟶ KMPointwise k n`, the sheafified projection, is an
 epimorphism of sheaves (`epi_kmSymbolsToPointwise`).
 
-**To the unramified classes.** A class that vanishes at every point vanishes at the generic points,
+*To the unramified classes.* A class that vanishes at every point vanishes at the generic points,
 so the map from the symbols to the unramified sections factors as
 `pointwiseToUnramified X n : K^M_n(Γ(X, 𝒪_X)) / milnorVanishing X n →+ (milnorTheory n).sections X`,
 compatibly with the restrictions (`sectionsMap_pointwiseToUnramified`).
 
-**Over `𝔽₂`.** The symbol `{a, a}` of a unit vanishes at every point of a scheme whose residue
+*Over `𝔽₂`.* The symbol `{a, a}` of a unit vanishes at every point of a scheme whose residue
 fields have characteristic `2` (`ofUnit_mul_self_mem_milnorVanishing`), so the class that makes
 `KMSymbols` the wrong sheaf over `𝔽₂` is zero here.
 
-**The step of the induction.** For a ring `R` mapping to the valuation ring of a discrete valuation
+*The step of the induction.* For a ring `R` mapping to the valuation ring of a discrete valuation
 `v` on a field `F`, the reduction `K^M_*(R) → K^M_*(κ(v))` is the map to `K^M_*(F)` followed by the
 specialization (`map_residue_comp_eq_milnorSpecialization_comp`), so a class that is zero in
 `K^M_*(F)` is zero in `K^M_*(κ(v))` (`map_residue_comp_eq_zero`).
@@ -39,7 +39,7 @@ Not formalized, and the reason to keep this sheaf: on a regular local ring `A` w
 field `F`, a class of `K^M_n(A)` that is zero in `K^M_n(F)` is zero in `K^M_n` of every residue
 field (by induction on the dimension, with the step above at a regular parameter), so the quotient
 is the image of `K^M_n(A)` in `K^M_n(F)`; and for `A` containing a field that image is the group of
-unramified classes (Kerz, *Milnor K-theory of local rings with finite residue fields*, Theorem 13
+unramified classes (Kerz, _Milnor K-theory of local rings with finite residue fields_, Theorem 13
 and Proposition 10 (8)). With both, `pointwiseToUnramified` is an isomorphism on the local rings of
 smooth schemes over any field.
 -/
@@ -53,13 +53,13 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-! ### Classes that vanish at every point -/
+/-! ## Classes that vanish at every point -/
 
 section Vanishing
 
 variable (X : Scheme.{u}) (n : ℕ)
 
-/-- **The classes of `K^M_n(Γ(X, 𝒪_X))` that vanish at every point**: those with image zero in
+/-- *The classes of `K^M_n(Γ(X, 𝒪_X))` that vanish at every point*: those with image zero in
 `K^M_n` of the residue field of each point of `X`. -/
 def milnorVanishing : AddSubgroup (MilnorK.degree Γ(X, ⊤) n) :=
   ⨅ x : X, (MilnorK.degreeMap (X.Γevaluation x).hom n).toAddMonoidHom.ker
@@ -85,9 +85,9 @@ theorem degreeMap_appTop_mem_milnorVanishing {Y : Scheme.{u}} (f : X ⟶ Y)
 
 end Vanishing
 
-/-! ### The presheaf on all schemes -/
+/-! ## The presheaf on all schemes -/
 
-/-- **Milnor symbols up to pointwise vanishing**: the presheaf
+/-- *Milnor symbols up to pointwise vanishing*: the presheaf
 `X ↦ K^M_n(Γ(X, 𝒪_X)) / (classes that vanish at every point of X)` on all schemes, functorial
 for every morphism. -/
 def milnorPointwisePresheaf (n : ℕ) : Scheme.{u}ᵒᵖ ⥤ AddCommGrpCat.{u} where
@@ -108,13 +108,13 @@ def milnorSymbolsToPointwise (n : ℕ) :
   app X := AddCommGrpCat.ofHom (QuotientAddGroup.mk' (milnorVanishing X.unop n))
   naturality _ _ _ := rfl
 
-/-! ### The sheaf on smooth schemes -/
+/-! ## The sheaf on smooth schemes -/
 
 /-- The presheaf on the smooth schemes over `S`. -/
 def milnorPointwisePresheafOn (S : Scheme.{u}) (n : ℕ) : (SmSite S)ᵒᵖ ⥤ AddCommGrpCat.{u} :=
   (SmSite.toScheme S).op ⋙ milnorPointwisePresheaf n
 
-/-- **The Nisnevich sheaf of Milnor symbols up to pointwise vanishing** on the smooth schemes
+/-- *The Nisnevich sheaf of Milnor symbols up to pointwise vanishing* on the smooth schemes
 over `S`. -/
 def KMPointwiseOn (S : Scheme.{u}) (n : ℕ) : AbSheafOn S :=
   (presheafToSheaf _ _).obj (milnorPointwisePresheafOn S n)
@@ -135,7 +135,7 @@ instance epi_milnorSymbolsToPointwiseOn (S : Scheme.{u}) (n : ℕ) :
       (QuotientAddGroup.mk'_surjective (milnorVanishing ((SmSite.toScheme S).obj X.unop) n))
   NatTrans.epi_of_epi_app _
 
-/-- **The comparison from the sheaf of symbols**: the sheafified projection. -/
+/-- *The comparison from the sheaf of symbols*: the sheafified projection. -/
 def kmSymbolsToPointwise (k : Type u) [CommRing k] (n : ℕ) : KMSymbols k n ⟶ KMPointwise k n :=
   (presheafToSheaf _ _).map (milnorSymbolsToPointwiseOn (Spec (CommRingCat.of k)) n)
 
@@ -147,9 +147,9 @@ instance epi_kmSymbolsToPointwise (k : Type u) [CommRing k] (n : ℕ) :
   exact Functor.map_epi (presheafToSheaf _ _)
     (milnorSymbolsToPointwiseOn (Spec (CommRingCat.of k)) n)
 
-/-! ### To the unramified classes -/
+/-! ## To the unramified classes -/
 
-/-- **From the symbols up to pointwise vanishing to the unramified sections**: a class that
+/-- *From the symbols up to pointwise vanishing to the unramified sections*: a class that
 vanishes at every point vanishes at the generic points. On a regular local ring containing a field
 it is an isomorphism by Kerz's theorems (not formalized). -/
 def pointwiseToUnramified (X : Scheme.{u}) (n : ℕ) :
@@ -171,7 +171,7 @@ theorem sectionsMap_pointwiseToUnramified {X Y : Scheme.{u}} (f : X ⟶ Y)
   induction α using QuotientAddGroup.induction_on with
   | H α => exact sectionsMap_symbolToSections n f hf α
 
-/-! ### From the field to the residue field, at a discrete valuation -/
+/-! ## From the field to the residue field, at a discrete valuation -/
 
 section Specialization
 
@@ -179,7 +179,7 @@ open scoped WithZero
 
 variable {F : Type*} [Field F] (v : Valuation F ℤᵐ⁰) (t : Fˣ) (ht : v.ord (t : F) = 1)
 
-/-- **Reduction is specialization on a ring inside the valuation ring.** For a ring `R` mapping to
+/-- *Reduction is specialization on a ring inside the valuation ring.* For a ring `R` mapping to
 the valuation ring of `v`, the map `K^M_*(R) → K^M_*(κ(v))` of the reduction is the map to
 `K^M_*(F)` followed by the specialization at any uniformizer. -/
 theorem map_residue_comp_eq_milnorSpecialization_comp {R : Type*} [CommRing R]
@@ -189,7 +189,7 @@ theorem map_residue_comp_eq_milnorSpecialization_comp {R : Type*} [CommRing R]
   RingHom.ext fun x ↦ (milnorSpecialization_map_of_forall_le_one v
     (v.valuationSubring.subtype.comp φ) (fun r ↦ (φ r).2) t ht x).symm
 
-/-- **A class that vanishes in the field vanishes in the residue field.** -/
+/-- *A class that vanishes in the field vanishes in the residue field.* -/
 theorem map_residue_comp_eq_zero (t : Fˣ) (ht : v.ord (t : F) = 1) {R : Type*} [CommRing R]
     (φ : R →+* v.valuationSubring) {x : MilnorK R}
     (hx : MilnorK.map (v.valuationSubring.subtype.comp φ) x = 0) :
@@ -198,9 +198,9 @@ theorem map_residue_comp_eq_zero (t : Fˣ) (ht : v.ord (t : F) = 1) {R : Type*} 
 
 end Specialization
 
-/-! ### Over `𝔽₂` -/
+/-! ## Over `𝔽₂` -/
 
-/-- **The symbol `{a, a}` of a unit vanishes at every point** of a scheme whose residue fields have
+/-- *The symbol `{a, a}` of a unit vanishes at every point* of a scheme whose residue fields have
 characteristic `2`, although it need not be zero in `K^M_2` of the ring
 (`milnorK_ofUnit_mul_self_ne_zero`): the obstruction of `MilnorSymbols.lean` dies in the
 quotient. -/

@@ -100,7 +100,7 @@ end tw
 
 variable (s : R)
 
-/-- **The complex `[𝒪 —s→ 𝒪] ⊗ E`**, with `𝒪` in the degrees `-1` and `0`: the cone of the
+/-- *The complex `[𝒪 —s→ 𝒪] ⊗ E`*, with `𝒪` in the degrees `-1` and `0`: the cone of the
 multiplication by `s`. Reducible for instances, so that `rw` and `simp` see its objects and
 differentials. -/
 @[implicit_reducible]
@@ -136,7 +136,7 @@ theorem coneMap_f {E F : CochainComplex (BasedFree R) ℤ} (f : E ⟶ F) (n : �
     (coneMap s f).f n = blk (f.f (n + 1)) 0 0 (f.f n) :=
   rfl
 
-/-- **`[𝒪 —s→ 𝒪] ⊗ -`** as a functor. -/
+/-- *`[𝒪 —s→ 𝒪] ⊗ -`* as a functor. -/
 def coneFunctor : CochainComplex (BasedFree R) ℤ ⥤ CochainComplex (BasedFree R) ℤ where
   obj := cone s
   map := coneMap s
@@ -157,7 +157,7 @@ instance : (coneFunctor s).Additive where
     change blk _ _ _ _ = _
     congr 1 <;> simp
 
-/-! ### Homotopies -/
+/-! ## Homotopies -/
 
 /-- The cone of a homotopy. -/
 def coneHomotopy {E F : CochainComplex (BasedFree R) ℤ} {f g : E ⟶ F} (h : Homotopy f g) :
@@ -184,7 +184,7 @@ def coneHomotopy {E F : CochainComplex (BasedFree R) ℤ} {f g : E ⟶ F} (h : H
       coneMap_f, blk_add, hc, hc']
     congr 1 <;> simp [hz]
 
-/-- **The cone of a unit is contractible.** -/
+/-- *The cone of a unit is contractible.* -/
 theorem isContractible_cone_of_isUnit (hs : IsUnit s) (E : CochainComplex (BasedFree R) ℤ) :
     IsContractible (cone s E) := by
   obtain ⟨t, ht⟩ := hs.exists_right_inv
@@ -203,7 +203,7 @@ theorem isContractible_cone_of_isUnit (hs : IsUnit s) (E : CochainComplex (Based
       rw [tw_comp E (by omega), tw_self]
     congr 1 <;> simp [smul_smul, ht, mul_comm t s, h₁, h₂]
 
-/-- **The cone of a contractible complex is contractible.** -/
+/-- *The cone of a contractible complex is contractible.* -/
 theorem isContractible_cone {E : CochainComplex (BasedFree R) ℤ} (hE : IsContractible E) :
     IsContractible (cone s E) := by
   obtain ⟨h⟩ := hE
@@ -233,7 +233,7 @@ theorem homotopyEquivalences_cone {E F : CochainComplex (BasedFree R) ℤ} {f : 
   obtain ⟨e, rfl⟩ := hf
   exact ⟨coneHomotopyEquiv s e, rfl⟩
 
-/-! ### The form of degree one -/
+/-! ## The form of degree one -/
 
 variable (j : ℤ)
 
@@ -396,7 +396,7 @@ theorem swapHom_dual (E : CochainComplex (BasedFree R) ℤ) (n : ℤ) :
   rw [swapHom, tw_dual, tw_dual]
   rfl
 
-/-- **The interchange is compatible with the canonical maps into the double duals**: the square
+/-- *The interchange is compatible with the canonical maps into the double duals*: the square
 that makes `[𝒪 —s→ 𝒪] ⊗ -` a form functor commutes. -/
 theorem swap_compat (E : CochainComplex (BasedFree R) ℤ) :
     ((duality R).can (j + 1) (cone s E)).hom ≫ (duality R).dualMap (j + 1) (swapIso s j E).hom =
@@ -432,7 +432,7 @@ theorem swap_compat (E : CochainComplex (BasedFree R) ℤ) :
     Linear.comp_units_smul, Linear.units_smul_comp, e₁, e₂, e₃, e₄, smul_smul, smul_smul, ← sign₁,
     sign₂, mul_comm (-(j + 1) - p).negOnePow, mul_comm p.negOnePow]
 
-/-- **The form functor `[𝒪 —s→ 𝒪] ⊗ -`**, from the shift `j` to the shift `j + 1`. -/
+/-- *The form functor `[𝒪 —s→ 𝒪] ⊗ -`*, from the shift `j` to the shift `j + 1`. -/
 noncomputable def bottHom :
     DualityData.Hom ((duality R).shifted j) ((duality R).shifted (j + 1)) where
   F := coneFunctor s

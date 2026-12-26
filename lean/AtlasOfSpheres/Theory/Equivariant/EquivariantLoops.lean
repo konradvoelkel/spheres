@@ -121,7 +121,7 @@ noncomputable def signLoopsCoeval (b : ℕ) :
       (y := fun w ↦ w.1.2) (by fun_prop)⟩
     fun w s hs ↦ congrArg (fun f : SignMaps X' x₀' b ↦ f.1 w.2) (w.1.2 s hs)
 
-/-- **Loops of maps are maps into loops**: the based `C₂`-maps `S^{bσ} → Ωᴷ X'` are the
+/-- *Loops of maps are maps into loops*: the based `C₂`-maps `S^{bσ} → Ωᴷ X'` are the
 generalized loops of the based `C₂`-maps `S^{bσ} → X'`. -/
 noncomputable def signLoopsHomeomorph (b : ℕ) :
     SignMaps (FixedLoops hx₀' K) (FixedLoops.const hx₀' K) b ≃ₜ

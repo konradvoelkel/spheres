@@ -18,15 +18,15 @@ The two tools come from earlier files: `Ω^{cσ} X` is the space `Ω^c X` of `c`
 `π_M(Ω^{cσ} X)` by `z ↦ z^{(-1)^c}` (`map_tauMap_conjSphere`, `EquivariantLoopFixed.lean`). In
 words that Lean does not have: `-1` has the degree `(-1)^c` on `S^{cσ}`.
 
-* `signFiberMapHom_conjSphere`: **the kernel of the map from the fibre.** In the fibre sequence
+* `signFiberMapHom_conjSphere`: *the kernel of the map from the fibre.* In the fibre sequence
   `Ω Ω^σ Ω^{cσ} X → Map_*(S^σ, Ω^σ Ω^{cσ} X)^{C₂} → (Ω^σ Ω^{cσ} X)^{C₂}`, whose three terms are
   `Ω^{2+c} X → M_{2+c} → M_{1+c}`: if `π_M(M_{1+c})` and `π_{M+1}(M_c)` are trivial, the first map
   is onto on `π_M` and its kernel are the `((-1)^c - 1)`-th powers. So it is injective for even
   `c`, and its kernel are the squares for odd `c`.
-* `c2Pi_zero_self_of_even`, `c2Pi_zero_self_of_odd`: **`π^{C₂}_{p,b}(S^{p,0})` is `ℤ` for even
-  `b ≥ 2` and `ℤ/2` for odd `b ≥ 3`**, for `p > b`; `c2Pi_zero_three_self` is the case `b = 3`.
-* `c2StablePi_zero_of_even`, `c2StablePi_zero_of_odd`: **the stable stems `π^{C₂}_{0,w}` are `ℤ`
-  for even `w ≥ 2` and `ℤ/2` for odd `w ≥ 3`**; the atlas cells `π^{C₂}_{0,2}` and
+* `c2Pi_zero_self_of_even`, `c2Pi_zero_self_of_odd`: *`π^{C₂}_{p,b}(S^{p,0})` is `ℤ` for even
+  `b ≥ 2` and `ℤ/2` for odd `b ≥ 3`*, for `p > b`; `c2Pi_zero_three_self` is the case `b = 3`.
+* `c2StablePi_zero_of_even`, `c2StablePi_zero_of_odd`: *the stable stems `π^{C₂}_{0,w}` are `ℤ`
+  for even `w ≥ 2` and `ℤ/2` for odd `w ≥ 3`*; the atlas cells `π^{C₂}_{0,2}` and
   `π^{C₂}_{0,3}` are the cases `c2StablePi_zero_two` and `c2StablePi_zero_three`.
 * `c2StablePi_zero_rat_of_even`, `c2StablePi_zero_rat_of_odd`: rationally they are `ℚ` for even
   `w ≥ 2` and `0` for odd `w ≥ 1`. These are the parts of positive weight of the atlas families
@@ -93,7 +93,7 @@ local notation "L" => ConjMaps hpt hW
 local notation "cL" => ConjMaps.const hpt hW
 local notation "hL" => ConjMaps.const_mem_fixedPoints hpt hW
 
-/-- **The based `C₂`-maps `S^{(2+c)σ} → X` are the based `C₂`-maps `S^σ → Ω^σ Ω^{cσ} X`**: the
+/-- *The based `C₂`-maps `S^{(2+c)σ} → X` are the based `C₂`-maps `S^σ → Ω^σ Ω^{cσ} X`*: the
 adjunction for `S^σ ∧ S^σ = S^{2σ}` and then for `S^{2σ} ∧ S^{cσ} = S^{(2+c)σ}`. -/
 def signMapsAddTwoHomeomorph : SignMaps L cL 1 ≃ₜ SignMaps X x₀ (2 + c) :=
   (signConjHomeomorph hpt hW (isSmash 0 1 0 1)).trans
@@ -107,7 +107,7 @@ lemma signMapsAddTwoHomeomorph_const :
     (signConjHomeomorph_const hW hpt (isSmash 0 1 0 1))).trans
     (signConjHomeomorph_const hx₀ hS (isSmash 0 2 0 c))
 
-/-- **The fixed points of `Ω^σ Ω^{cσ} X` are the based `C₂`-maps `S^{(1+c)σ} → X`**: they are the
+/-- *The fixed points of `Ω^σ Ω^{cσ} X` are the based `C₂`-maps `S^{(1+c)σ} → X`*: they are the
 based `C₂`-maps `S^σ → Ω^{cσ} X` (`conjSouthHomeomorph`), and `S^σ ∧ S^{cσ} = S^{(1+c)σ}`. -/
 def signMapsAddOneHomeomorph : SignMaps L cL 0 ≃ₜ SignMaps X x₀ (1 + c) :=
   (conjSouthHomeomorph hpt hW).trans (signConjHomeomorph hS hx₀ (isSmash 0 1 0 c))
@@ -122,8 +122,8 @@ lemma signMapsAddOneHomeomorph_const :
 variable (htriv : ∀ (g : C₂) (z : X), g • z = z) {M : Type*}
 
 include htriv in
-/-- **The map `π_{M+2+c}(X) → π_M(M_{2+c})` from the fibre is onto, and its kernel are the
-`((-1)^c - 1)`-th powers**, if `C₂` acts trivially on `X` and `π_M(M_{1+c})` and `π_{M+1}(M_c)` are
+/-- *The map `π_{M+2+c}(X) → π_M(M_{2+c})` from the fibre is onto, and its kernel are the
+`((-1)^c - 1)`-th powers*, if `C₂` acts trivially on `X` and `π_M(M_{1+c})` and `π_{M+1}(M_c)` are
 trivial. The map is `π_M(Ω Ω^σ Ω^{cσ} X) → π_M(Map_*(S^σ, Ω^σ Ω^{cσ} X)^{C₂})`. (In words that
 Lean does not have: the top cell of `S^{(2+c)σ}/C₂` is attached with a degree that is `0` for even
 `c` and `±2` for odd `c`; the powers above are the multiples of `-(1 + (-1)^{c+1})`.)
@@ -167,8 +167,8 @@ local notation "cL" => ConjMaps.const hpt hW
 local notation "hL" => ConjMaps.const_mem_fixedPoints hpt hW
 
 variable (M) in
-/-- **`π_M(Map_*(S^{bσ}, Sᵖ)^{C₂})` is trivial for an index type `M` with fewer than `p - b`
-elements**: the form of `c2_unstable_vanishing` for a trivial action and any index type. Proof:
+/-- *`π_M(Map_*(S^{bσ}, Sᵖ)^{C₂})` is trivial for an index type `M` with fewer than `p - b`
+elements*: the form of `c2_unstable_vanishing` for a trivial action and any index type. Proof:
 the fixed-point map to `π_{|M|}(Sᵖ) = 0` is bijective in this range. -/
 theorem subsingleton_signMaps_of_lt (b : ℕ) (h : Fintype.card M + b < p) :
     Subsingleton (HomotopyGroup M (SignMaps (RepSphere (p - 0) 0) (pt (p - 0) 0) b)
@@ -193,7 +193,7 @@ def trivLoopLoopConjMulEquiv (k : ℕ) [NeZero k] (hk : Fintype.card M + (2 + c)
       (trivLoopMulEquiv p ((M ⊕ Fin (0 + 1)) ⊕ Fin 1) c k
         (by simp only [Fintype.card_sum, Fintype.card_fin]; omega)))
 
-/-- **`π_M(Map_*(S^{(2+c)σ}, Sᵖ)^{C₂}) ≅ ℤ` for even `c`** and an index type `M` with
+/-- *`π_M(Map_*(S^{(2+c)σ}, Sᵖ)^{C₂}) ≅ ℤ` for even `c`* and an index type `M` with
 `p - (2 + c) ≥ 1` elements. Proof: by `signFiberMapHom_conjSphere` the map from
 `π_M(Ω^{2+c} Sᵖ) = π_p(Sᵖ) ≅ ℤ` is onto, and its kernel are the `0`-th powers, so it is
 bijective; the two groups that have to vanish are `π^{C₂}_{p-1,1+c}(S^{p,0})` and
@@ -217,7 +217,7 @@ theorem nonempty_addEquiv_signMaps_add_two_of_even (hc : Even c)
       (MulEquiv.ofBijective _ ⟨hinj, hsurj⟩).symm).trans
         (trivLoopLoopConjMulEquiv p c M p hM)).toAdditive).trans e⟩
 
-/-- **`π_M(Map_*(S^{(2+c)σ}, Sᵖ)^{C₂}) ≅ ℤ/2` for odd `c`** and an index type `M` with
+/-- *`π_M(Map_*(S^{(2+c)σ}, Sᵖ)^{C₂}) ≅ ℤ/2` for odd `c`* and an index type `M` with
 `p - (2 + c) ≥ 1` elements. Proof: by `signFiberMapHom_conjSphere` the map from
 `π_M(Ω^{2+c} Sᵖ) = π_p(Sᵖ) ≅ ℤ` is onto, and its kernel are the `(-2)`-th powers, that is the
 squares; the quotient of `ℤ` by the doubles is `ℤ/2`. -/
@@ -244,14 +244,14 @@ theorem nonempty_addEquiv_signMaps_add_two_of_odd (hc : Odd c)
   exact ⟨(HomotopyGroup.homeomorphMulEquivOfEq (signMapsAddTwoHomeomorph hX c)
     (signMapsAddTwoHomeomorph_const hX c)).symm.toAdditive.trans e2⟩
 
-/-- **`π^{C₂}_{p,b}(S^{p,0}) ≅ ℤ` for even `b ≥ 2` and `p > b`.** -/
+/-- *`π^{C₂}_{p,b}(S^{p,0}) ≅ ℤ` for even `b ≥ 2` and `p > b`.* -/
 theorem c2Pi_zero_self_of_even (b : ℕ) (hb : 2 ≤ b) (he : Even b) (hp : b < p) [NeZero (p - b)] :
     Nonempty (Additive (C2Pi p 0 p b) ≃+ ℤ) := by
   obtain ⟨c, rfl⟩ : ∃ c, b = 2 + c := ⟨b - 2, by omega⟩
   exact nonempty_addEquiv_signMaps_add_two_of_even p c (M := Fin (p - (2 + c)))
     ((Nat.even_add.1 he).1 even_two) (by simp only [Fintype.card_fin]; omega)
 
-/-- **`π^{C₂}_{p,b}(S^{p,0}) ≅ ℤ/2` for odd `b ≥ 3` and `p > b`.** -/
+/-- *`π^{C₂}_{p,b}(S^{p,0}) ≅ ℤ/2` for odd `b ≥ 3` and `p > b`.* -/
 theorem c2Pi_zero_self_of_odd (b : ℕ) (hb : 3 ≤ b) (ho : Odd b) (hp : b < p) [NeZero (p - b)] :
     Nonempty (Additive (C2Pi p 0 p b) ≃+ ZMod 2) := by
   obtain ⟨c, rfl⟩ : ∃ c, b = 2 + c := ⟨b - 2, by omega⟩
@@ -260,7 +260,7 @@ theorem c2Pi_zero_self_of_odd (b : ℕ) (hb : 3 ≤ b) (ho : Odd b) (hp : b < p)
         · exact absurd (even_two.add h) (Nat.not_even_iff_odd.2 ho)
         · exact h) (by simp only [Fintype.card_fin]; omega)
 
-/-- **`π^{C₂}_{p,3}(S^{p,0}) ≅ ℤ/2` for `p ≥ 4`**: the case `b = 3` of `c2Pi_zero_self_of_odd`. -/
+/-- *`π^{C₂}_{p,3}(S^{p,0}) ≅ ℤ/2` for `p ≥ 4`*: the case `b = 3` of `c2Pi_zero_self_of_odd`. -/
 theorem c2Pi_zero_three_self (hp : 4 ≤ p) [NeZero (p - 3)] :
     Nonempty (Additive (C2Pi p 0 p 3) ≃+ ZMod 2) :=
   c2Pi_zero_self_of_odd p 3 le_rfl ⟨1, rfl⟩ (by omega)
@@ -269,7 +269,7 @@ end Sphere
 
 /-! ## The stable stems of stem `0` and positive weight -/
 
-/-- **`π^{C₂}_{0,w} ≅ ℤ` for even `w ≥ 2`.** Proof: `π^{C₂}_{w+1,w}(S^{w+1,0})` is in the stable
+/-- *`π^{C₂}_{0,w} ≅ ℤ` for even `w ≥ 2`.* Proof: `π^{C₂}_{w+1,w}(S^{w+1,0})` is in the stable
 range. -/
 theorem c2StablePi_zero_of_even (w : ℕ) (hw : 2 ≤ w) (he : Even w) :
     Nonempty (C2StablePi 0 w ≃+ ℤ) := by
@@ -279,7 +279,7 @@ theorem c2StablePi_zero_of_even (w : ℕ) (hw : 2 ≤ w) (he : Even w) :
     (w := w) (Nat.zero_le _) (by omega) (by simp) (by simp) ⟨by omega, by omega, by omega⟩
   exact ⟨e'.symm.trans e⟩
 
-/-- **`π^{C₂}_{0,w} ≅ ℤ/2` for odd `w ≥ 3`.** Proof: `π^{C₂}_{w+1,w}(S^{w+1,0})` is in the stable
+/-- *`π^{C₂}_{0,w} ≅ ℤ/2` for odd `w ≥ 3`.* Proof: `π^{C₂}_{w+1,w}(S^{w+1,0})` is in the stable
 range. -/
 theorem c2StablePi_zero_of_odd (w : ℕ) (hw : 3 ≤ w) (ho : Odd w) :
     Nonempty (C2StablePi 0 w ≃+ ZMod 2) := by
@@ -289,11 +289,11 @@ theorem c2StablePi_zero_of_odd (w : ℕ) (hw : 3 ≤ w) (ho : Odd w) :
     (w := w) (Nat.zero_le _) (by omega) (by simp) (by simp) ⟨by omega, by omega, by omega⟩
   exact ⟨e'.symm.trans e⟩
 
-/-- **`π^{C₂}_{0,2} ≅ ℤ`**: the case `w = 2` of `c2StablePi_zero_of_even`. -/
+/-- *`π^{C₂}_{0,2} ≅ ℤ`*: the case `w = 2` of `c2StablePi_zero_of_even`. -/
 theorem c2StablePi_zero_two : Nonempty (C2StablePi 0 2 ≃+ ℤ) :=
   c2StablePi_zero_of_even 2 le_rfl even_two
 
-/-- **`π^{C₂}_{0,3} ≅ ℤ/2`**: the case `w = 3` of `c2StablePi_zero_of_odd`. -/
+/-- *`π^{C₂}_{0,3} ≅ ℤ/2`*: the case `w = 3` of `c2StablePi_zero_of_odd`. -/
 theorem c2StablePi_zero_three : Nonempty (C2StablePi 0 3 ≃+ ZMod 2) :=
   c2StablePi_zero_of_odd 3 le_rfl ⟨1, rfl⟩
 
@@ -308,7 +308,7 @@ lemma subsingleton_tensorProduct_rat_of_add_self {A : Type*} [AddCommGroup A]
     rw [TensorProduct.add_tmul, ← TensorProduct.tmul_add, add_halves]
   rw [hq, h, TensorProduct.zero_tmul]
 
-/-- **Rationally `π^{C₂}_{0,w}` is `ℚ` for even `w ≥ 2`**: the part of positive weight of the
+/-- *Rationally `π^{C₂}_{0,w}` is `ℚ` for even `w ≥ 2`*: the part of positive weight of the
 atlas family `greenlees_quigley_rational_c2_stem_zero_even`. -/
 theorem c2StablePi_zero_rat_of_even (w : ℕ) (hw : 2 ≤ w) (he : Even w) :
     Nonempty (TensorProduct ℤ (C2StablePi 0 w) ℚ ≃+ ℚ) := by
@@ -316,7 +316,7 @@ theorem c2StablePi_zero_rat_of_even (w : ℕ) (hw : 2 ≤ w) (he : Even w) :
   exact ⟨((TensorProduct.congr e.toIntLinearEquiv (LinearEquiv.refl ℤ ℚ)).trans
     (TensorProduct.lid ℤ ℚ)).toAddEquiv⟩
 
-/-- **Rationally `π^{C₂}_{0,w}` vanishes for odd `w ≥ 1`**: the part of positive weight of the
+/-- *Rationally `π^{C₂}_{0,w}` vanishes for odd `w ≥ 1`*: the part of positive weight of the
 atlas family `greenlees_quigley_rational_c2_stem_zero_odd`. Proof: the group is trivial for
 `w = 1` and `ℤ/2` for `w ≥ 3`, so `2` kills it. -/
 theorem c2StablePi_zero_rat_of_odd (w : ℕ) (ho : Odd w) :

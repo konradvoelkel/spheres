@@ -17,8 +17,8 @@ TauCeti, no `sorry`, no axioms beyond the standard three.
   projective stalks have projective stalks (descending induction; a direct summand of a projective
   module is projective), so `acyclic_map_pullback`: pullback keeps such a complex acyclic, the
   sequences of its cycles splitting on stalks.
-* `vectorBundleQuasiIso_pullback`: **pullback along any morphism of schemes preserves
-  quasi-isomorphisms of bounded complexes of vector bundles** (apply the above to the mapping cone).
+* `vectorBundleQuasiIso_pullback`: *pullback along any morphism of schemes preserves
+  quasi-isomorphisms of bounded complexes of vector bundles* (apply the above to the mapping cone).
 -/
 
 open CategoryTheory Limits
@@ -31,7 +31,7 @@ section Cone
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-/-- **A map of cochain complexes is a quasi-isomorphism iff its mapping cone is acyclic.** -/
+/-- *A map of cochain complexes is a quasi-isomorphism iff its mapping cone is acyclic.* -/
 theorem quasiIso_iff_acyclic_mappingCone {K L : CochainComplex C ℤ} (φ : K ⟶ L) :
     QuasiIso φ ↔ (CochainComplex.mappingCone φ).Acyclic := by
   have h₁ := (HomotopyCategory.subcategoryAcyclic C).trW_iff_of_distinguished _
@@ -60,7 +60,7 @@ noncomputable def cyclesSequence (n : ℤ) : ShortComplex C :=
     rw [← cancel_mono (K.iCycles (n + 1)), Category.assoc, HomologicalComplex.toCycles_i,
       HomologicalComplex.iCycles_d, zero_comp])
 
-/-- **The sequences of the cycles of an acyclic complex are short exact.** -/
+/-- *The sequences of the cycles of an acyclic complex are short exact.* -/
 theorem shortExact_cyclesSequence (hK : K.Acyclic) (n : ℤ) : (cyclesSequence K n).ShortExact := by
   have hepi : Epi (K.toCycles n (n + 1)) := epi_toCycles_of_exactAt K n (n + 1) rfl (hK (n + 1))
   refine { exact := ?_, mono_f := inferInstanceAs (Mono (K.iCycles n)), epi_g := hepi }
@@ -78,7 +78,7 @@ theorem shortExact_cyclesSequence (hK : K.Acyclic) (n : ℤ) : (cyclesSequence K
 variable {D : Type u'} [Category.{v'} D] [Abelian D] (F : C ⥤ D) [F.Additive]
   [F.PreservesEpimorphisms]
 
-/-- **A functor preserving epimorphisms keeps an acyclic complex acyclic** when it keeps the
+/-- *A functor preserving epimorphisms keeps an acyclic complex acyclic* when it keeps the
 sequences `Zⁿ ↣ Eⁿ ↠ Zⁿ⁺¹` of its cycles short exact. -/
 theorem acyclic_map_of_shortExact_cycles (hK : K.Acyclic)
     (hF : ∀ n, ((cyclesSequence K n).map F).ShortExact) :
@@ -135,8 +135,8 @@ theorem hasProjectiveStalks_of_isZero {M : Y.Modules} (h : IsZero M) : HasProjec
       this
     infer_instance
 
-/-- **The cycles of a bounded above acyclic complex whose terms have projective stalks have
-projective stalks**, by descending induction. -/
+/-- *The cycles of a bounded above acyclic complex whose terms have projective stalks have
+projective stalks*, by descending induction. -/
 theorem hasProjectiveStalks_cycles (K : CochainComplex Y.Modules ℤ) (hK : K.Acyclic)
     (hb : ∃ b : ℤ, ∀ n, b < n → IsZero (K.X n)) (hX : ∀ n, HasProjectiveStalks (K.X n)) (n : ℤ) :
     HasProjectiveStalks (K.cycles n) := by
@@ -156,7 +156,7 @@ theorem hasProjectiveStalks_cycles (K : CochainComplex Y.Modules ℤ) (hK : K.Ac
     · exact top n h
     · exact step n (ih (n + 1) (by omega))
 
-/-- **Pullback keeps a bounded above acyclic complex with projective stalks acyclic**, along every
+/-- *Pullback keeps a bounded above acyclic complex with projective stalks acyclic*, along every
 morphism of schemes. -/
 theorem acyclic_map_pullback (f : X ⟶ Y) (K : CochainComplex Y.Modules ℤ) (hK : K.Acyclic)
     (hb : ∃ b : ℤ, ∀ n, b < n → IsZero (K.X n)) (hX : ∀ n, HasProjectiveStalks (K.X n)) :
@@ -217,7 +217,7 @@ noncomputable def pullbackComplexIso (f : X ⟶ Y) (K : CochainComplex (FiniteLo
   ((Functor.mapHomologicalComplexCompIso e (ComplexShape.up ℤ)) ≪≫
     (Functor.mapHomologicalComplexCompIso (Iso.refl _) (ComplexShape.up ℤ)).symm).app K
 
-/-- **Pullback preserves quasi-isomorphisms of bounded complexes of vector bundles**, along every
+/-- *Pullback preserves quasi-isomorphisms of bounded complexes of vector bundles*, along every
 morphism of schemes. -/
 theorem vectorBundleQuasiIso_pullback (f : X ⟶ Y)
     {E F : CochainComplex (FiniteLocallyFreeSheaf Y) ℤ}

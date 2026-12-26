@@ -57,9 +57,9 @@ replacement (`MotSpaceFtOn.suspensionLift`), and does not depend on the choice
 
 ## References
 
-* F. Morel, *𝔸¹-algebraic topology over a field*, LNM 2052 (2012), §6.
-* F. Morel, V. Voevodsky, *𝔸¹-homotopy theory of schemes*, Publ. Math. IHÉS 90 (1999).
-* J. F. Jardine, *Motivic symmetric spectra*, Doc. Math. 5 (2000).
+* F. Morel, _𝔸¹-algebraic topology over a field_, LNM 2052 (2012), §6.
+* F. Morel, V. Voevodsky, _𝔸¹-homotopy theory of schemes_, Publ. Math. IHÉS 90 (1999).
+* J. F. Jardine, _Motivic symmetric spectra_, Doc. Math. 5 (2000).
 -/
 
 universe u
@@ -135,7 +135,7 @@ lemma one_le_stablePiDegree (s w : ℤ) : 1 ≤ stablePiDegree s w := by
   unfold stablePiDegree stablePiStart; omega
 
 variable (S) in
-/-- **The stable motivic homotopy sheaf of the sphere** `π_{s,w}(𝟙) = colim_n
+/-- *The stable motivic homotopy sheaf of the sphere* `π_{s,w}(𝟙) = colim_n
 π_{s+2n,w+n}(S^{2n,n})` over `S`, for all integers `s`, `w`: the colimit, in the Nisnevich sheaves
 of abelian groups on `Sm/S`, of the sheaves `π_{s+2n,w+n}(S^{2n,n})` (`n ≥ N`, `stablePiStart`)
 along the `ℙ¹`-suspension. The file's header says what this rests on. -/

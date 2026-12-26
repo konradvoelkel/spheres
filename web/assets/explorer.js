@@ -10,6 +10,7 @@ import { drawerBody } from "./drawer.js";
 import { cellShows, correspond, counts, layout, parseState, rowName, serializeState, variantFor } from "./grid-core.js";
 import { mountMap } from "./gridmap.js";
 
+const PHONE_PART = [24, 20]; // [last x, last y] of the corner of a large grid that a phone draws first
 const CHOICES = ["base", "level", "axes", "hl", "verif", "coef", "p"];
 
 const pressed = (btn, on) => btn.setAttribute("aria-pressed", String(on));
@@ -45,11 +46,22 @@ class Explorer {
   // URL: the explorer stores nothing in the browser (SPEC §13.8, privacy page).
   sel = null;
   from = null;
+  // A large grid is drawn up to D.first ([last x, last y]) and the rest when the reader gets there (grow): laying out
+  // all of the unstable classical atlas takes more than a second (2026-12-25).
+  // On a phone a corner comes before that: laying out 2,600 cells took it two seconds more (2026-12-26). `parts` are the
+  // limits in turn, null for no limit; `part` is where the grid stands.
+  parts = [null];
+  part = 0;
+  drawn = { xs: [], ys: [] };
+  tds = new Map(); // a cell of the data -> its td
 
   /** D: the data of this grid. */
   constructor(table, D) {
     Object.assign(this, { table, D });
     this.map = mountMap(table.closest(".gridwrap"), table, this.drawer); // zoom and pan: the grid's box becomes a map
+    const phone = matchMedia("(max-width: 48rem)").matches;
+    if (D.first) this.parts = [...(phone ? [D.first.map((last, i) => Math.min(last, PHONE_PART[i]))] : []), D.first, null];
+    this.map.grow = () => this.grow();
     this.st = parseState(location.search, D);
   }
 
@@ -159,14 +171,30 @@ class Explorer {
     this.sel = c;
     this.sayNoCell(null);
     this.setHash(this.selHash(open));
-    this.render();
+    this.markSelected();
     this.retarget();
+  }
+
+  /** Bring the selected cell into view. If it is not drawn yet, the browser first shows what stands (the drawer with the
+   *  answer), then the rest of the grid is drawn: on a slow processor that takes ten seconds (2026-12-26). */
+  showSelected(smooth) {
+    const c = this.sel;
+    const show = () => this.map.show(this.table.querySelector("td.selected"), smooth);
+    if (this.tds.has(c) || this.whole) return show();
+    requestAnimationFrame(() =>
+      setTimeout(() => {
+        if (this.sel !== c) return;
+        while (!this.tds.has(c) && this.grow());
+        this.markSelected();
+        show();
+      }),
+    );
   }
 
   unselect() {
     this.sel = this.from = null;
     this.setHash("");
-    this.render();
+    this.markSelected();
     this.retarget();
   }
 
@@ -184,13 +212,12 @@ class Explorer {
     if (m[1] === "cell") {
       // the value the cell shows (outside the ℚ view not a rationalized one where another exists), else the cell's
       const { v, full, filled } = cellShows(c, this.st, this.D.fill);
-      this.openDrawer(c, v || full, v || full ? null : filled);
+      this.openDrawer(c, v || full, v || full ? null : filled, false);
     } else {
       this.drawer.hidden = true;
       this.select(c, false);
+      this.showSelected(false);
     }
-    // bring the outlined cell into view on the map
-    this.map.show(this.table.querySelector("td.selected"), false);
   }
 
   /** An address that names no cell of this table (a mistyped or outdated link) says so above the grid. */
@@ -218,16 +245,16 @@ class Explorer {
     this.openDrawer(c, v, filled);
   }
 
-  openDrawer(c, v, filled = null) {
+  openDrawer(c, v, filled = null, smooth = true) {
     const { drawer, copyLink } = this;
     if (copyLink) copyLink.textContent = "Copy link";
     drawer.hidden = false; // before select(): the atlas buttons then carry the open drawer along
     this.select(c, true);
-    this.map.show(this.table.querySelector("td.selected")); // clear of the drawer, which lies over the map's right part
     drawer.querySelector(".drawer-title").innerHTML = this.D.html[c.title];
     const body = drawer.querySelector("[data-body]");
     body.replaceChildren(...drawerBody(this, c, v, filled));
     drawer.querySelector("[data-close]").focus();
+    this.showSelected(smooth); // clear of the drawer, which lies over the map's right part
   }
 
   /** Closing the drawer keeps the selection; Escape once more (or opening another cell) moves it. */
@@ -242,26 +269,83 @@ class Explorer {
   // ---------- the grid ----------
   render() {
     const { D, table, sel, st: s } = this;
-    const { xs, ys, at } = layout(D.cells, s.axes, D.ranges);
     const [xName, yName] = D.modes[s.axes];
-    const [xLabel, yLabel] = D.modeLabels[s.axes];
-    const [sx, sy] = sel ? sel.xy[s.axes] : [];
-    table.replaceChildren(this.caption(s, xLabel, yLabel));
-    const colHead = (text, on) => el("th", { scope: "col", className: on ? "selected" : null }, text);
+    const [, yLabel] = D.modeLabels[s.axes];
+    this.drawn = { xs: [], ys: [] };
+    this.tds.clear();
+    if (sel) while (!this.inPart(...sel.xy[s.axes])) this.part++;
+    table.replaceChildren(this.caption(s));
     table
       .createTHead()
       .insertRow()
-      .append(colHead(yLabel ? `${yName} \\ ${xName}` : xName), ...xs.map((x) => colHead(String(x), x === sx)));
-    const body = table.createTBody();
-    for (const y of ys) {
-      const row = body.insertRow();
-      row.append(
-        el("th", { scope: "row", className: y === sy ? "selected" : null }, yLabel ? rowName(y, D.rowNames) : ""),
-      );
-      for (const x of xs) this.fillCell(row.insertCell(), at.get(`${x},${y}`), s);
-    }
+      .append(el("th", { scope: "col" }, yLabel ? `${yName} \\ ${xName}` : xName));
+    table.createTBody();
+    this.fill();
+    this.markSelected(false);
     this.counter.textContent = this.countWords(s);
     this.map.refresh();
+  }
+
+  get whole() {
+    return !this.parts[this.part];
+  }
+
+  /** Is a place in the part of the grid that is drawn? */
+  inPart(x, y) {
+    const [lastX, lastY] = this.parts[this.part] ?? [Infinity, Infinity];
+    return x <= lastX && y <= lastY;
+  }
+
+  /** Add the columns and rows that are to be drawn and are not yet: columns at the right, rows (the largest index
+   *  first) at the top. What stands already stays as it is, with its focus. */
+  fill() {
+    const { D, table, st: s, drawn } = this;
+    const all = layout(D.cells, s.axes, D.ranges);
+    const [, yLabel] = D.modeLabels[s.axes];
+    const xs = this.whole ? all.xs : all.xs.filter((x) => this.inPart(x, all.ys.at(-1)));
+    const ys = this.whole ? all.ys : all.ys.filter((y) => this.inPart(all.xs[0], y));
+    const newXs = xs.slice(drawn.xs.length);
+    const newYs = ys.slice(0, ys.length - drawn.ys.length);
+    const add = (row, y, columns) => {
+      for (const x of columns) this.fillCell(row.insertCell(), all.at.get(`${x},${y}`), s);
+    };
+    const body = table.tBodies[0];
+    table.tHead.rows[0].append(...newXs.map((x) => el("th", { scope: "col" }, String(x))));
+    [...body.rows].forEach((row, i) => add(row, drawn.ys[i], newXs));
+    newYs.forEach((y, i) => {
+      const row = body.insertRow(i);
+      row.append(el("th", { scope: "row" }, yLabel ? rowName(y, D.rowNames) : ""));
+      add(row, y, xs);
+    });
+    this.drawn = { xs, ys };
+  }
+
+  /** Draw the next part of a large grid. Returns whether there was any. */
+  grow() {
+    if (this.whole) return false;
+    this.part++;
+    this.fill();
+    this.table.caption.replaceWith(this.caption(this.st));
+    this.map.grown();
+    return true;
+  }
+
+  /** Outline the selected cell and its row and column numbers, without drawing the grid anew. */
+  markSelected(measure = true) {
+    const { table, sel, drawn } = this;
+    for (const e of table.querySelectorAll(".selected")) e.classList.remove("selected");
+    table.querySelector("button[aria-current]")?.removeAttribute("aria-current");
+    const td = this.tds.get(sel);
+    if (td) {
+      const [x, y] = sel.xy[this.st.axes];
+      td.classList.add("selected");
+      td.querySelector("button")?.setAttribute("aria-current", "true");
+      table.tHead.rows[0].cells[drawn.xs.indexOf(x) + 1].classList.add("selected");
+      table.tBodies[0].rows[drawn.ys.indexOf(y)].cells[0].classList.add("selected");
+    }
+    if (!measure) return;
+    this.map.measure();
+    this.map.draw();
   }
 
   fillCell(td, c, s) {
@@ -271,7 +355,7 @@ class Explorer {
       return;
     }
     if (c.id === D.start) td.dataset.start = "";
-    if (c === this.sel) td.classList.add("selected");
+    this.tds.set(c, td);
     const { full, v, filled } = cellShows(c, s, D.fill);
     if (filled) td.append(filledButton(this, c, filled, s));
     else if (v) td.append(cellButton(this, c, v, s));
@@ -281,7 +365,10 @@ class Explorer {
     }
   }
 
-  caption(s, xLabel, yLabel) {
+  caption(s) {
+    const { D } = this;
+    const [xLabel, yLabel] = D.modeLabels[s.axes];
+    const [xName, yName] = D.modes[s.axes];
     const coefficients =
       s.coef === "Z"
         ? ""
@@ -291,7 +378,11 @@ class Explorer {
       "caption",
       null,
       `Columns: ${xLabel}${yLabel ? `; rows: ${yLabel}` : ""}. Showing ${s.level === "sheaf" ? "sheaves" : "groups"} ` +
-        `over ${this.D.baseLabels[s.base]}${coefficients}. `,
+        `over ${D.baseLabels[s.base]}${coefficients}. `,
+      this.whole
+        ? ""
+        : `Drawn up to ${xName} = ${this.parts[this.part][0]} and ${yName} = ${this.parts[this.part][1]} so far; “Whole grid”, or moving past the edge, ` +
+            "adds the rest. ",
       el("a", { href: "/conventions/" }, "Indexing conventions"),
       ".",
     );

@@ -6,7 +6,7 @@ import AtlasOfSpheres.Theory.Groups.ExceptionalFreudenthal
 The identities of the complex Albert algebra `𝔍 = H₃(𝕆) ⊗ ℂ` that the Jacobi identity of `𝔢₈^ℂ`
 (`ExceptionalGroups.lean`) needs beyond the symmetry of `(X × Y, Z)`:
 
-* `albertCross_albertCross_self`, **the adjoint identity** `(X × X) × (X × X) = det X · X`. It is
+* `albertCross_albertCross_self`, *the adjoint identity* `(X × X) × (X × X) = det X · X`. It is
   derived from TauCeti's cubic equation `X³ = T(X) X² − S(X) X + det X · 1` and the associativity of
   the trace form: `X × X = X² − T(X) X + S(X) 1`, then `X² ∘ X² = X ∘ X³`
   (`mul_self_mul_mul_self`), then the square of `X × X` by the cubic equation;
@@ -42,9 +42,9 @@ proved through the positive definite Hermitian form and so is special to `ℂ`.
 
 ## References
 
-* I. Yokota, *Exceptional Lie groups*, arXiv:0902.0431v1, §2.1 (`X × Y`, the determinant), §3.4
+* I. Yokota, _Exceptional Lie groups_, arXiv:0902.0431v1, §2.1 (`X × Y`, the determinant), §3.4
   (`A ∨ B`, Lemma 3.4.1).
-* K. McCrimmon, *A Taste of Jordan Algebras*, Springer (2004), on cubic norm structures and the
+* K. McCrimmon, _A Taste of Jordan Algebras_, Springer (2004), on cubic norm structures and the
   adjoint identity `(X#)# = N(X) X`.
 -/
 
@@ -124,7 +124,7 @@ theorem spur_albertCross_self (X : J) : spur (albertCross X X) = trace X * det X
     map_smul, map_smul, trace_mul_self_eq, trace_one, smul_eq_mul, smul_eq_mul, smul_eq_mul] at h
   linear_combination (2⁻¹ : ℂ) * h
 
-/-- **The adjoint identity** `(X × X) × (X × X) = det X · X`. -/
+/-- *The adjoint identity* `(X × X) × (X × X) = det X · X`. -/
 theorem albertCross_albertCross_self (X : J) :
     albertCross (albertCross X X) (albertCross X X) = det X • X := by
   rw [albertCross_self (albertCross X X), albertCross_self_mul_albertCross_self,
@@ -136,7 +136,7 @@ theorem det_eq_albertForm (X : J) : det X = 3⁻¹ * albertForm X (albertCross X
   rw [albertForm_albertCross_self]
   ring
 
-/-- **The adjoint identity, fully polarized**:
+/-- *The adjoint identity, fully polarized*:
 `(A × B) × (C × D) + (A × C) × (B × D) + (A × D) × (B × C)
   = ¼ ((B, C × D) A + (A, C × D) B + (A, B × D) C + (A, B × C) D)`. -/
 theorem albertCross_albertCross_polar (A B C D : J) :
@@ -202,7 +202,7 @@ theorem eq_zero_of_albertHermitian_self_eq_zero {X : J} (h : albertHermitian X X
 theorem albertForm_zero_left (Y : J) : albertForm 0 Y = 0 := by
   rw [albertForm, zero_mul, map_zero]
 
-/-- **The trace form `(X, Y) = T(X ∘ Y)` is nondegenerate**: pair with the complex conjugate `τX`,
+/-- *The trace form `(X, Y) = T(X ∘ Y)` is nondegenerate*: pair with the complex conjugate `τX`,
 which gives the positive definite Hermitian form. -/
 theorem eq_zero_of_albertForm {X : J} (h : ∀ Y, albertForm X Y = 0) : X = 0 :=
   eq_zero_of_albertHermitian_self_eq_zero (by
@@ -251,7 +251,7 @@ private theorem pent_swap (C A B D E : J) : pent C A B D E = pent C D E A B := b
 
 /-! ### `A ∨ B` lies in `𝔢₆^ℂ` -/
 
-/-- **`A ∨ B` is a derivation of the cubic form**: `((A ∨ B) X, Y × Z) + (X, (A ∨ B) Y × Z)
+/-- *`A ∨ B` is a derivation of the cubic form*: `((A ∨ B) X, Y × Z) + (X, (A ∨ B) Y × Z)
 + (X, Y × (A ∨ B) Z) = 0`. It is the trace form of `B` with the polarized adjoint identity
 (`albertCross_albertCross_polar`). -/
 theorem albertVee_derivation (A B X Y Z : J) :
@@ -297,7 +297,7 @@ theorem albertVee_def (A B X : J) : albertVee A B X =
     ((2⁻¹ : ℂ) * albertForm B X) • A + ((6⁻¹ : ℂ) * albertForm A B) • X
       - (2 : ℂ) • albertCross B (albertCross A X) := rfl
 
-/-- **`A ∨ B` acts on cross products through its transpose**:
+/-- *`A ∨ B` acts on cross products through its transpose*:
 `(A ∨ B) X × Y + X × (A ∨ B) Y + (B ∨ A)(X × Y) = 0`, the derivation property in vector form. -/
 theorem albertVee_albertCross_add (A B X Y : J) :
     albertCross (albertVee A B X) Y + albertCross X (albertVee A B Y)
@@ -314,7 +314,7 @@ theorem albertVee_albertCross (A B X Y : J) :
       + albertCross X (albertVee B A Y)) :=
   eq_neg_of_add_eq_zero_right (albertVee_albertCross_add B A X Y)
 
-/-- **The commutator of two `∨`**: `[A ∨ B, X ∨ W] = ((A ∨ B) X) ∨ W − X ∨ ((B ∨ A) W)`, applied to
+/-- *The commutator of two `∨`*: `[A ∨ B, X ∨ W] = ((A ∨ B) X) ∨ W − X ∨ ((B ∨ A) W)`, applied to
 `U`. It follows from the vector form of the derivation property and the transpose alone. -/
 theorem albertVee_albertVee (A B X W U : J) :
     albertVee A B (albertVee X W U) - albertVee X W (albertVee A B U) =

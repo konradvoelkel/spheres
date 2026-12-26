@@ -33,8 +33,8 @@ the strict sense, `(L.obj X ⟶ L.obj E) ≃ (X ⟶ E)` (`Localization.homEquivO
 
 * `Localization.LocalPresentation W E G`: the data above, a presheaf `G`, the natural surjection
   `π`, and the two conditions.
-* `Localization.homEquivOfLocal`, `Localization.homEquivOfLocal_symm_π`: **the bijection
-  `(L.obj X ⟶ L.obj E) ≃ G X`, which sends `L.map f` to `π f`.**
+* `Localization.homEquivOfLocal`, `Localization.homEquivOfLocal_symm_π`: *the bijection
+  `(L.obj X ⟶ L.obj E) ≃ G X`, which sends `L.map f` to `π f`.*
 * `Localization.homEquivOfIsLocal`: for an object `E` such that every morphism of `W` induces a
   bijection on the morphisms into `E`, `(L.obj X ⟶ L.obj E) ≃ (X ⟶ E)`, inverse to `L.map`.
 
@@ -46,7 +46,7 @@ construction, whose morphisms live one universe up).
 
 ## References
 
-* D. G. Quillen, *Homotopical algebra*, Lecture Notes in Mathematics 43 (1967), I.1, Theorem 1
+* D. G. Quillen, _Homotopical algebra_, Lecture Notes in Mathematics 43 (1967), I.1, Theorem 1
   (the fundamental lemma for a model category). Not read for this file, so without a finer
   locator; the statement here is the part of it that does not need a model structure.
 -/
@@ -64,7 +64,7 @@ namespace Localization
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{w} D]
 
 variable (W : MorphismProperty C) (E : C) in
-/-- **A presentation of the morphisms into `E` that `W` cannot see**: a presheaf `G` with a
+/-- *A presentation of the morphisms into `E` that `W` cannot see*: a presheaf `G` with a
 natural surjection `π : (X ⟶ E) → G X`, such that every morphism of `W` induces a bijection on
 `G`, and morphisms with the same image in `G` become equal in every localization at `W`. For
 homotopy classes of maps into a fibrant object the last condition says that homotopic maps
@@ -87,11 +87,11 @@ namespace LocalPresentation
 variable {W : MorphismProperty C} {E : C} (P : LocalPresentation W E)
 variable (L : C ⥤ D) [L.IsLocalization W]
 
-/-- $G$ inverts $W^{op}$. -/
+/-- $`G` inverts $`W^{op}`. -/
 lemma isInvertedBy : W.op.IsInvertedBy P.G := fun _ _ w hw ↦
   (isIso_iff_bijective _).2 (P.bijective w.unop hw)
 
-/-- Morphisms with the same image in $G$ have the same image under every localization $L$. -/
+/-- Morphisms with the same image in $`G` have the same image under every localization $`L`. -/
 lemma map_eq' {X : C} (f g : X ⟶ E) (h : P.π.app (op X) f = P.π.app (op X) g) :
     L.map f = L.map g := by
   let e := compUniqFunctor W.Q L W
@@ -108,16 +108,16 @@ noncomputable def fac : L.op ⋙ P.lift L ≅ P.G := Localization.fac P.G P.isIn
 noncomputable def unit : (P.lift L).obj (op (L.obj E)) :=
   (P.fac L).inv.app (op E) (P.π.app (op E) (𝟙 E))
 
-/-- The class of the identity, back in $G(E)$. -/
+/-- The class of the identity, back in $`G(E)`. -/
 lemma fac_hom_unit : (P.fac L).hom.app (op E) (P.unit L) = P.π.app (op E) (𝟙 E) := by
   simp [unit]
 
-/-- The map $(L X \to L E) \to G(X)$: evaluate the descended presheaf on the class of the
+/-- The map $`(L X \to L E) \to G(X)`: evaluate the descended presheaf on the class of the
 identity. -/
 noncomputable def toG (X : C) (φ : L.obj X ⟶ L.obj E) : P.G.obj (op X) :=
   (P.fac L).hom.app (op X) ((P.lift L).map φ.op (P.unit L))
 
-/-- $L f \mapsto \pi f$. -/
+/-- $`L f \mapsto \pi f`. -/
 lemma toG_map {X : C} (f : X ⟶ E) : P.toG L X (L.map f) = P.π.app (op X) f := by
   have h₁ : (P.fac L).hom.app (op X) ((P.lift L).map (L.map f).op (P.unit L)) =
       P.G.map f.op ((P.fac L).hom.app (op E) (P.unit L)) :=
@@ -126,11 +126,11 @@ lemma toG_map {X : C} (f : X ⟶ E) : P.toG L X (L.map f) = P.π.app (op X) f :=
     simpa using (P.π.naturality_apply f.op (𝟙 E)).symm
   rw [toG, h₁, fac_hom_unit, h₃]
 
-/-- $G(X) \to (L X \to L E)$, by a choice of a preimage under $\pi$. -/
+/-- $`G(X) \to (L X \to L E)`, by a choice of a preimage under $`\pi`. -/
 noncomputable def ofG (X : C) (g : P.G.obj (op X)) : L.obj X ⟶ L.obj E :=
   L.map (P.surjective (op X) g).choose
 
-/-- $\pi f \mapsto L f$. -/
+/-- $`\pi f \mapsto L f`. -/
 lemma ofG_π {X : C} (f : X ⟶ E) : P.ofG L X (P.π.app (op X) f) = L.map f :=
   P.map_eq' L _ _ (P.surjective (op X) _).choose_spec
 
@@ -155,7 +155,7 @@ noncomputable def ofGNatTrans' :
     P.lift L ⋙ uliftFunctor.{w} ⟶ yoneda.obj (L.obj E) ⋙ uliftFunctor.{v} :=
   (fullyFaithfulWhiskeringLeft L.op W.op _).preimage (P.ofGNatTrans L)
 
-/-- On the image of $L$, the descended transformation is $g \mapsto$ `ofG (fac.hom g)`. -/
+/-- On the image of $`L`, the descended transformation is $`g \mapsto` `ofG (fac.hom g)`. -/
 lemma ofGNatTrans'_app (X : C) (g : (P.lift L).obj (op (L.obj X))) :
     ((P.ofGNatTrans' L).app (op (L.obj X)) (ULift.up g)).down =
       P.ofG L X ((P.fac L).hom.app (op X) g) := by
@@ -175,7 +175,7 @@ end LocalPresentation
 
 variable {W : MorphismProperty C} {E : C}
 
-/-- **The morphisms into `E` in the localization are the classes of `G`**: for a presentation
+/-- *The morphisms into `E` in the localization are the classes of `G`*: for a presentation
 `P` of the morphisms into `E` that `W` cannot see, `L` induces a bijection
 `(L.obj X ⟶ L.obj E) ≃ G X`, which sends `L.map f` to `π f`.
 
@@ -194,13 +194,13 @@ noncomputable def homEquivOfLocal (P : LocalPresentation W E) (L : C ⥤ D) [L.I
     obtain ⟨f, rfl⟩ := P.surjective (op X) g
     rw [P.ofG_π, P.toG_map]
 
-/-- $L f \mapsto \pi f$. -/
+/-- $`L f \mapsto \pi f`. -/
 @[simp]
 lemma homEquivOfLocal_map (P : LocalPresentation W E) (L : C ⥤ D) [L.IsLocalization W]
     {X : C} (f : X ⟶ E) : homEquivOfLocal P L X (L.map f) = P.π.app (op X) f :=
   P.toG_map L f
 
-/-- $\pi f \mapsto L f$. -/
+/-- $`\pi f \mapsto L f`. -/
 @[simp]
 lemma homEquivOfLocal_symm_π (P : LocalPresentation W E) (L : C ⥤ D) [L.IsLocalization W]
     {X : C} (f : X ⟶ E) : (homEquivOfLocal P L X).symm (P.π.app (op X) f) = L.map f :=
@@ -220,7 +220,7 @@ def LocalPresentation.ofIsLocal
     simp only [NatTrans.id_app, types_id_apply] at h
     rw [h]
 
-/-- **The morphisms in the localization into a local object**: if every morphism of `W` induces a
+/-- *The morphisms in the localization into a local object*: if every morphism of `W` induces a
 bijection on the morphisms into `E`, then `L.map : (X ⟶ E) → (L.obj X ⟶ L.obj E)` is a
 bijection.
 
@@ -230,7 +230,7 @@ noncomputable def homEquivOfIsLocal (L : C ⥤ D) [L.IsLocalization W]
     (X : C) : (L.obj X ⟶ L.obj E) ≃ (X ⟶ E) :=
   homEquivOfLocal (LocalPresentation.ofIsLocal W E hE) L X
 
-/-- $L f \mapsto f$. -/
+/-- $`L f \mapsto f`. -/
 @[simp]
 lemma homEquivOfIsLocal_symm_apply (L : C ⥤ D) [L.IsLocalization W]
     (hE : ∀ ⦃X X' : C⦄ (w : X ⟶ X'), W w → Function.Bijective fun g : X' ⟶ E ↦ w ≫ g)

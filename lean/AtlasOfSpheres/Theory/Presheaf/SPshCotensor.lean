@@ -52,8 +52,8 @@ and `C` limits of its shape in simplicial sets.
 
 ## References
 
-* P. Gabriel and M. Zisman, *Calculus of Fractions and Homotopy Theory*, Springer, 1967, IV.2.
-* P. S. Hirschhorn, *Model Categories and Their Localizations*, AMS, 2003, 4.2.1.
+* P. Gabriel and M. Zisman, _Calculus of Fractions and Homotopy Theory_, Springer, 1967, IV.2.
+* P. S. Hirschhorn, _Model Categories and Their Localizations_, AMS, 2003, 4.2.1.
 -/
 
 universe w u
@@ -250,7 +250,7 @@ lemma hasLiftingProperty_pushoutProduct_cotensor {A' B' X Y : Cᵒᵖ ⥤ SSet.{
 /-! ### The theorem for a frame -/
 
 open MonoidalCategory.Arrow in
-/-- **What the cotensor theorem needs to know about a frame**: every generating map is a horn at a
+/-- *What the cotensor theorem needs to know about a frame*: every generating map is a horn at a
 representative or a pushout product `c □ const (∂Δ[n] ⟶ Δ[n])` of one of a set of maps `c`, with
 all `n`; and the shift is compatible with the corner maps of cotensors. -/
 structure CotensorData (F : SPshFrame C) where
@@ -321,7 +321,7 @@ lemma hasLiftingProperty_genShift_cotensor (g : F.Gen) (k : ℕ) :
     exact D.shift_lift (F.genShift g k) p i sq fun sq' ↦ ih (F.rlp_shift hp) i sq'
 
 include D in
-/-- **The cotensor theorem**: for `p : X ⟶ Y` with the right lifting property against `J` and a
+/-- *The cotensor theorem*: for `p : X ⟶ Y` with the right lifting property against `J` and a
 monomorphism `i : K ⟶ L` of simplicial sets, the corner map `X ^ L ⟶ X ^ K ×_{Y ^ K} Y ^ L` has
 the right lifting property against `J`. -/
 theorem rlp_cotensor_π {X Y : Cᵒᵖ ⥤ SSet.{u}} {p : X ⟶ Y} (hp : F.J.rlp p)

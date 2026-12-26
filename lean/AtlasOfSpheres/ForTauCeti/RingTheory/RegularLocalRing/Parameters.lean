@@ -33,7 +33,7 @@ open IsLocalRing
 
 namespace TauCeti
 
-/-- **A regular system of parameters** of a local ring: `n = dim A` elements that generate the
+/-- *A regular system of parameters* of a local ring: `n = dim A` elements that generate the
 maximal ideal. -/
 structure IsRegularParameters {A : Type*} [CommRing A] [IsLocalRing A] {n : ℕ} (x : Fin n → A) :
     Prop where
@@ -153,7 +153,7 @@ theorem apply_ne_zero (i : Fin (n + 1)) : x i ≠ 0 := fun h ↦ by
   rw [Pi.single_eq_same] at h1
   exact (maximalIdeal.isMaximal A).ne_top ((Ideal.eq_top_iff_one _).2 h1)
 
-/-- **The other parameters are a regular system of `A' = A ⧸ (x 0)`**, for any model `f` of the
+/-- *The other parameters are a regular system of `A' = A ⧸ (x 0)`*, for any model `f` of the
 quotient. -/
 theorem tail {A' : Type*} [CommRing A'] [IsLocalRing A'] (f : A →+* A')
     (hf : Function.Surjective f) (hker : RingHom.ker f = Ideal.span {x 0}) :
@@ -210,7 +210,7 @@ end Succ
 
 end IsRegularParameters
 
-/-- **A parameter in front**: if `A ⧸ (π)` is regular with regular system `y`, and `x i.succ`
+/-- *A parameter in front*: if `A ⧸ (π)` is regular with regular system `y`, and `x i.succ`
 lifts `y i`, then `(π, x 1, …)` is a regular system of `A`. -/
 theorem IsRegularParameters.of_quotient {A A' : Type*} [CommRing A] [IsDomain A] [IsLocalRing A]
     [IsNoetherianRing A] [CommRing A'] [IsLocalRing A'] {n : ℕ} (f : A →+* A')

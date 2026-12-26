@@ -28,7 +28,7 @@ points of `f_j` (in a CW model: the characteristic maps of the `(m+2)`-cells, re
 boundary of `τ_j` is a cycle `y_j` of degree `m + 1` of the Moore loops `Ω_b X`
 (`TauCeti.MoorePathPullback.boundaryLoopCycle`).
 
-The **homology suspension** `s : H_{q+m+1}(Ω_b X) ⟶ H_{q+m+2}(X, b)` is the inverse of the
+The *homology suspension* `s : H_{q+m+1}(Ω_b X) ⟶ H_{q+m+2}(X, b)` is the inverse of the
 connecting isomorphism of the pair `(P_b X, Ω_b X)`, followed by the end point
 (`TauCeti.MoorePathFrom.cubicalHomologySuspension`). This file reduces the computation of its
 kernel to one statement about the pair `(P_b X, Ω_b X)`: if every class of
@@ -107,11 +107,11 @@ isomorphisms `H(P_w W, Ω_w W) ≅ H(P_b X, Ω_b X)` and `H(W, w) ≅ H(X, b)`
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter IV.
-* H.-C. Wang, *The homology groups of the fibre bundles over a sphere*, Duke Math. J. 16 (1949),
+* H.-C. Wang, _The homology groups of the fibre bundles over a sphere_, Duke Math. J. 16 (1949),
   33–38.
-* R. Bott, H. Samelson, *On the Pontryagin product in spaces of paths*, Comment. Math. Helv. 27
+* R. Bott, H. Samelson, _On the Pontryagin product in spaces of paths_, Comment. Math. Helv. 27
   (1953), 320–337.
 -/
 
@@ -142,7 +142,7 @@ def boundaryLoopProducts (q : ℕ) :
       (q + (m + 1))).hom (NormalizedCubicalChain.mulCycles k z
         (MoorePathPullback.boundaryLoopCycle (hf j) (τ j) (h₀ j) (h₁ j) k)))
 
-/-- **The Wang map of each cube lands in the span of the boundary loop products**: it is
+/-- *The Wang map of each cube lands in the span of the boundary loop products*: it is
 `[z] ↦ (-1)^q [z · y_j]` (`TauCeti.MoorePathPullback.wangMap_homologyπ`). -/
 theorem wangMap_mem_boundaryLoopProducts (j : J) (q : ℕ)
     (x : ((normalizedCubicalChainComplex k).obj (TopCat.of (MooreLoopSpace X b))).homology q) :
@@ -153,7 +153,7 @@ theorem wangMap_mem_boundaryLoopProducts (j : J) (q : ℕ)
   rw [MoorePathPullback.wangMap_homologyπ]
   exact Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_iUnion.2 ⟨j, z, rfl⟩))
 
-/-- **The kernel of the homology suspension is spanned by the boundary loop products**, given
+/-- *The kernel of the homology suspension is spanned by the boundary loop products*, given
 that the classes of `H_{q+m+2}(P_b X, Ω_b X)` killed by the end point come from the pullbacks of the
 path fibration over the cubes. Proof: lift `ξ` through the connecting isomorphism; the lift is
 killed by the end point, so it is a sum of classes from the cubes, and the connecting morphism
@@ -235,7 +235,7 @@ theorem totalToOuter_comp_outerEndpoint :
         TopPair.ofSubsetMap (𝟙 (TopCat.of X)) (mapsTo_id_singleton X b A hbA) :=
   TopPair.hom_ext_of_fst _ rfl
 
-/-- **Exactness of a triple at the total pair, in cubical homology**: a class of `Hₙ(X, B)` killed
+/-- *Exactness of a triple at the total pair, in cubical homology*: a class of `Hₙ(X, B)` killed
 by `Hₙ(X, B) ⟶ Hₙ(X, A)` comes from `Hₙ(A, B)`. From the singular sequence of the triple and the
 naturality of the comparison of cubical with singular homology. -/
 theorem exists_homologyMap_innerToTotal_eq (T : TopTriple.{0}) (n : ℕ)
@@ -256,7 +256,7 @@ theorem exists_homologyMap_innerToTotal_eq (T : TopTriple.{0}) (n : ℕ)
   dsimp only at hy
   rw [hy, ← ModuleCat.comp_apply, Iso.inv_hom_id, ModuleCat.id_apply]
 
-/-- **The classes killed by the end point come from the paths ending in `A`**: if
+/-- *The classes killed by the end point come from the paths ending in `A`*: if
 `Hₙ(P_b X, P_b X|_A) ⟶ Hₙ(X, A)` is injective, a class of `Hₙ(P_b X, Ω_b X)` that the end point
 sends to zero in `Hₙ(X, b)` lies in every submodule containing the image of
 `Hₙ(P_b X|_A, Ω_b X)`. -/
@@ -288,7 +288,7 @@ end Triple
 
 variable (A : Set X) (hbA : b ∈ A)
 
-/-- **The kernel of the homology suspension from two facts about the path fibration.** Let
+/-- *The kernel of the homology suspension from two facts about the path fibration.* Let
 `A ∋ b` be a subset of `X` (in a CW model: the `(m + 2)`-skeleton). Suppose that in degree
 `q + m + 2`
 
@@ -316,7 +316,7 @@ end Cubes
 
 /-! ### The cells of the first dimension -/
 
-/-- **Every element of a coproduct of modules lies in the span of the images of the summands.** If
+/-- *Every element of a coproduct of modules lies in the span of the images of the summands.* If
 the maps `g i : Mᵢ ⟶ N` exhibit `N` as a coproduct, the quotient of `N` by the span of their images
 is killed by every `g i`, hence zero. -/
 theorem mem_span_range_of_isColimit {k : Type*} [Ring k] {ι : Type*} {M : ι → ModuleCat k}
@@ -430,7 +430,7 @@ theorem toPathFromLoopPair_eq (j : cell C (m + 1 + 1)) :
 
 variable (k : Type) [CommRing k]
 
-/-- **The classes of `(P_b X|_{X^{(m+2)}}, Ω_b X)` come from the cubes of the cells**: in every
+/-- *The classes of `(P_b X|_{X^{(m+2)}}, Ω_b X)` come from the cubes of the cells*: in every
 degree, the image of `H(P_b X|_{X^{(m+2)}}, Ω_b X)` in `H(P_b X, Ω_b X)` lies in the span of the
 images of the homology of the pullbacks over the characteristic cubes of the `(m + 2)`-cells,
 relative to their boundaries. From TauCeti's computation of the skeletal filtration of a Serre
@@ -485,7 +485,7 @@ theorem homologyMap_innerToTotal_mem_span (n : ℕ)
   rw [toPathFromLoopPair_eq hskel j]
   exact key₂
 
-/-- **The kernel of the homology suspension over the cells of the first dimension.** Let `X` be a
+/-- *The kernel of the homology suspension over the cells of the first dimension.* Let `X` be a
 CW complex relative to `D` whose `(m + 1)`-skeleton is the point `b`, with characteristic cubes
 `f_j` of its `(m + 2)`-cells and cubes of Moore paths `τ_j` from `b` to the points of `f_j`
 (boundary loops `y_j`). If the end point
@@ -555,7 +555,7 @@ theorem outerEndpoint_comp_baseToPreimage :
 
 variable (k : Type) [CommRing k]
 
-/-- **Above the cells of dimension `m + 2`, the end point is injective** on
+/-- *Above the cells of dimension `m + 2`, the end point is injective* on
 `H_{q+m+2}(P_b X, P_b X|_{X^{(m+2)}}) ⟶ H_{q+m+2}(X, X^{(m+2)})` for `q ≤ m + 1`, if the fibres of
 the end point are path-connected with no homology in the degrees `1, …, m`. From the comparison of
 the skeletal filtrations (`AtlasOfSpheres.FibreHomology.isIso_complex_of_lt`). -/
@@ -616,7 +616,7 @@ def loopFibreHomotopyEquiv {x : X} (γ : MoorePathBetween X b x) :
       (TopCat.ofHom (MoorePathFrom.endpoint X b) ⁻¹' {x} : Set (MoorePathFrom X b)) :=
   (MoorePathBetween.loopAppendHomotopyEquiv γ).trans (fibreHomeomorph b x).toHomotopyEquiv
 
-/-- **The fibre conditions.** If `X` is `(m + 1)`-connected at `b` (`πₖ(X, b)` trivial for
+/-- *The fibre conditions.* If `X` is `(m + 1)`-connected at `b` (`πₖ(X, b)` trivial for
 `k ≤ m + 1`), every fibre of the end point `P_b X → X` is path-connected and has no homology in
 the degrees `1, …, m`: it is homotopy equivalent to `Ω_b X`, whose homotopy groups are those of `X`
 shifted by one (`TauCeti.MooreLoopSpace.subsingleton_homotopyGroup_iff`), and Hurewicz's theorem
@@ -645,7 +645,7 @@ end Fibres
 
 /-! ### The connectivity of a CW complex with a trivial skeleton -/
 
-/-- **A CW complex whose `(m + 1)`-skeleton is a point `b` is `(m + 1)`-connected** (Hatcher,
+/-- *A CW complex whose `(m + 1)`-skeleton is a point `b` is `(m + 1)`-connected* (Hatcher,
 Corollary 4.12): `πₖ({b}) ⟶ πₖ(X)` is onto for `k ≤ m + 1`
 (`TauCeti.surjective_homotopyGroupMap_skeletonLT`). -/
 theorem subsingleton_homotopyGroup_of_skeletonLT_eq {X : Type} [TopologicalSpace X] [T2Space X]
@@ -662,8 +662,8 @@ theorem subsingleton_homotopyGroup_of_skeletonLT_eq {X : Type} [TopologicalSpace
 
 /-! ### A CW complex with its first cells in dimension `m + 2` -/
 
-/-- **The hypothesis of `mem_boundaryLoopProducts_of_cubicalHomologySuspension_eq_zero` for a CW
-complex** whose `(m + 1)`-skeleton is `b`: in degree `q + m + 2`, `q ≤ m + 1`, every class of
+/-- *The hypothesis of `mem_boundaryLoopProducts_of_cubicalHomologySuspension_eq_zero` for a CW
+complex* whose `(m + 1)`-skeleton is `b`: in degree `q + m + 2`, `q ≤ m + 1`, every class of
 `H(P_b X, Ω_b X)` that the end point kills lies in the span of the classes from the pullbacks over
 the characteristic cubes of the `(m + 2)`-cells. -/
 theorem mem_span_of_relCWComplex {X : Type} [TopologicalSpace X] [T2Space X]
@@ -682,7 +682,7 @@ theorem mem_span_of_relCWComplex {X : Type} [TopologicalSpace X] [T2Space X]
     (injective_outerEndpoint (mem_skel hskel) k (fun x ↦ (fibre_conditions hX x k).1)
       (fun x ↦ (fibre_conditions hX x k).2) q hq) x hx
 
-/-- **The kernel of the homology suspension of a CW complex (Serre).** Let `X` be a CW complex
+/-- *The kernel of the homology suspension of a CW complex (Serre).* Let `X` be a CW complex
 relative to `D` whose `(m + 1)`-skeleton is the point `b`, with characteristic cubes `f_j` of its
 `(m + 2)`-cells, cubes of Moore paths `τ_j` from `b` to the points of `f_j`, and boundary loops
 `y_j`. Then for `q ≤ m + 1`, every class
@@ -776,8 +776,8 @@ theorem toPathFromLoopPair_comp_loopPairMap (j : J) :
         MoorePathPullback.toPathFromLoopPair (fun d hd ↦ (congrArg φ (hf j d hd)).trans hφ) :=
   TopPair.hom_ext_of_fst _ rfl
 
-/-- **The hypothesis of `mem_boundaryLoopProducts_of_cubicalHomologySuspension_eq_zero` passes
-along a weak homotopy equivalence** `φ : W → X`: if the classes of `Hₙ(P_w W, Ω_w W)` killed by
+/-- *The hypothesis of `mem_boundaryLoopProducts_of_cubicalHomologySuspension_eq_zero` passes
+along a weak homotopy equivalence* `φ : W → X`: if the classes of `Hₙ(P_w W, Ω_w W)` killed by
 the end point lie in the span of the classes from the pullbacks over cubes `f_j` of `W`, the same
 holds in `X` for the cubes `φ ∘ f_j`. -/
 theorem mem_span_of_isWeakHomotopyEquivalence (he : φ.IsWeakHomotopyEquivalence) (k : Type)
@@ -813,7 +813,7 @@ end Transfer
 
 /-! ### An `(m + 1)`-connected space -/
 
-/-- **The kernel of the homology suspension of an `(m + 1)`-connected space (Serre).** Let `X` be
+/-- *The kernel of the homology suspension of an `(m + 1)`-connected space (Serre).* Let `X` be
 `(m + 1)`-connected at `b` (`πₖ(X, b)` trivial for `k ≤ m + 1`). There are cubes
 `f_j : I^{m+2} → X` sending the boundary to `b`, with cubes of Moore paths `τ_j` from `b` to the
 points of `f_j` (boundary loops `y_j`), such that for `q ≤ m + 1` every class `ξ` of

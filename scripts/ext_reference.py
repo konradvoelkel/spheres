@@ -52,8 +52,49 @@ def _changes(what: str) -> str:
     return f"cut to t = stem + f <= {TOP}; {what}"
 
 
+def iwx_einfty(src: Path) -> dict[str, Any]:
+    """The classical E_infinity page in the stems 30 to STEMS; `scripts/low_stems.py` has our own for the stems before."""
+    with (src / "Adams-classical-Einfty.csv").open(
+        newline="", encoding="utf-8"
+    ) as fh:
+        rows = [
+            [
+                int(r["stem"]),
+                int(r["Adams filtration"]),
+                " ".join(r["name"].split()),
+                *(
+                    " ".join(r[f"{h}{x}"].split())
+                    for h in ("h0", "h1", "h2")
+                    for x in ("info", "target")
+                ),
+            ]
+            for r in csv.DictReader(fh)
+            if 30 <= int(r["stem"]) <= STEMS
+        ]
+    return {
+        **IWX,
+        "file": "Adams-classical-Einfty.csv",
+        "changes": f"cut to the stems 30 to {STEMS}; columns stem, Adams filtration, name, and info and target of the extensions by h0, h1 "
+        "and h2 (info h: hidden, p: not known)",
+        "columns": [
+            "stem",
+            "f",
+            "name",
+            "h0info",
+            "h0",
+            "h1info",
+            "h1",
+            "h2info",
+            "h2",
+        ],
+        "rows": rows,
+    }
+
+
 def iwx(src: Path) -> list[tuple[str, dict[str, Any]]]:
-    out: list[tuple[str, dict[str, Any]]] = []
+    out: list[tuple[str, dict[str, Any]]] = [
+        ("iwx-classical-einfty-2.json", iwx_einfty(src))
+    ]
     classical = []
     with (src / "Adams-classical-E2.csv").open(
         newline="", encoding="utf-8"

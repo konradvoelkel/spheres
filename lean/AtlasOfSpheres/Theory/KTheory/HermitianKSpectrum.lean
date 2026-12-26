@@ -88,7 +88,7 @@ theorem kqPtMap_comp (j : ℤ) {R R' R'' : CommRingCat.{u}} {p q r : SimplexCate
   rw [Functor.map_comp]
   exact congrArg (((freeGW j).obj _).map η) h₂.symm
 
-/-- **`R ↦ GW^{[j]}(R[Δ^•])`** modulo the contractible complexes, a functor to the simplicial
+/-- *`R ↦ GW^{[j]}(R[Δ^•])`* modulo the contractible complexes, a functor to the simplicial
 pointed sets. -/
 def kqSimplicial (j : ℤ) : CommRingCat.{u} ⥤ SimplicialObject Pointed.{u} where
   obj R :=
@@ -267,7 +267,7 @@ theorem kqStructureApp_apply (j : ℤ) (U : (SmFtSite S)ᵒᵖ) {n : SimplexCate
 -- Without this option `rw [bottPt_natural]` below fails: the simplices of the interval, an
 -- object of `Under`, are those of `Δ[1]` only by unfolding a type.
 set_option backward.isDefEq.respectTransparency.types false in
-/-- **The structure map `(S¹ ∧ 𝒢𝒲^{[j]}) ∧ 𝔾ₘ ⟶ 𝒢𝒲^{[j+1]}`**, the product with the Bott element. -/
+/-- *The structure map `(S¹ ∧ 𝒢𝒲^{[j]}) ∧ 𝔾ₘ ⟶ 𝒢𝒲^{[j+1]}`*, the product with the Bott element. -/
 def kqStructure (j : ℤ) : (circle S ⊗ kqSpace S j) ⊗ gm S ⟶ kqSpace S (j + 1) where
   app U := kqStructureApp S j U
   naturality U V f := by
@@ -290,7 +290,7 @@ def kqStructure (j : ℤ) : (circle S ⊗ kqSpace S j) ⊗ gm S ⟶ kqSpace S (j
       (congrArg (((kqSpace S (j + 1)).map f).right.app n) e₃.symm))))
     rfl
 
-/-- **The hermitian K-theory spectrum `𝐊𝐐`** over `S`. -/
+/-- *The hermitian K-theory spectrum `𝐊𝐐`* over `S`. -/
 def KQ : MotSpectrumOn S where
   obj n := kqSpace S n
   σ n := kqStructure S n

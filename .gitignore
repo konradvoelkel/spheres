@@ -26,3 +26,7 @@ research/literature/*
 # Local to this machine: paths, and the server notes (patches and go-live steps; they go to the server repo).
 CLAUDE.local.md
 docs/server/
+
+# The paper: built from the graph, the chapters and the atlas (scripts/paper.py build)
+paper/generated/
+paper/out/

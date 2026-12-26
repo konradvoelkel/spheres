@@ -310,7 +310,7 @@ theorem continuous_vec : Continuous fun p : LSph V × LSph V' => vec p.1 p.2 := 
       (abs_of_nonneg (dep_nonneg p.2)).le
 
 variable (V V') in
-/-- **The smash map** `S(V ⊕ ℝ) × S(V' ⊕ ℝ) → S(V ⊕ V' ⊕ ℝ)`, `(x, y) ↦ s⁻¹ (s x, s y)`. -/
+/-- *The smash map* `S(V ⊕ ℝ) × S(V' ⊕ ℝ) → S(V ⊕ V' ⊕ ℝ)`, `(x, y) ↦ s⁻¹ (s x, s y)`. -/
 noncomputable def smash : C(LSph V × LSph V', LSph (WithLp 2 (V × V'))) where
   toFun p := ⟨vec p.1 p.2, vec_mem p.1 p.2⟩
   continuous_toFun := continuous_vec.subtype_mk _
@@ -611,7 +611,7 @@ noncomputable def prodRep (ρ : G →* (V ≃ₗᵢ[ℝ] V)) (ρ' : G →* (V' �
     apply WithLp.ofLp_injective
     ext <;> simp [LinearIsometryEquiv.coe_mul]
 
-/-- **The representation sphere `S^V`** of an orthogonal representation `ρ` of `G` on `V`: the unit
+/-- *The representation sphere `S^V`* of an orthogonal representation `ρ` of `G` on `V`: the unit
 sphere of `V ⊕ ℝ` with `G` acting by `ρ ⊕ 1`, the one-point compactification of `V`. -/
 abbrev OnePointSphere (ρ : G →* (V ≃ₗᵢ[ℝ] V)) : Type _ :=
   RepSph (plusOne ρ)
@@ -650,7 +650,7 @@ theorem toLSph_smul (g : G) (x : OnePointSphere ρ) :
   rfl
 
 variable (ρ ρ') in
-/-- **The smash map** `S^V × S^{V'} → S^{V ⊕ V'}`, a `G`-map (`smash_smul`) that collapses exactly
+/-- *The smash map* `S^V × S^{V'} → S^{V ⊕ V'}`, a `G`-map (`smash_smul`) that collapses exactly
 the wedge and is a bijection off it (`isSmash`). -/
 noncomputable def smash :
     C(OnePointSphere ρ × OnePointSphere ρ', OnePointSphere (prodRep ρ ρ')) :=
@@ -677,7 +677,7 @@ theorem smash_smul (g : G) (x : OnePointSphere ρ) (y : OnePointSphere ρ') :
   rfl
 
 variable (ρ ρ') in
-/-- **`S^V ∧ S^{V'} → S^{V ⊕ V'}` is a smash map of `G`-spaces**, for every group `G`. -/
+/-- *`S^V ∧ S^{V'} → S^{V ⊕ V'}` is a smash map of `G`-spaces*, for every group `G`. -/
 theorem isSmash : IsSmash G (pt ρ) (pt ρ') (pt (prodRep ρ ρ')) (smash ρ ρ') where
   surjective z := by
     obtain ⟨⟨a, b⟩, hab⟩ := LSph.smash_surjective (toLSph (prodRep ρ ρ') z)
@@ -715,7 +715,7 @@ noncomputable abbrev smashPair : TopPair :=
   TopPair.ofSubset (X := TopCat.of (OnePointSphere ρ × OnePointSphere ρ'))
     {p | p.1 = pt ρ ∨ p.2 = pt ρ'}
 
-/-- **`S^V ∧ S^{V'} ≅ S^{V ⊕ V'}`** for finite-dimensional orthogonal representations of any group:
+/-- *`S^V ∧ S^{V'} ≅ S^{V ⊕ V'}`* for finite-dimensional orthogonal representations of any group:
 the smash product, TauCeti's pointed quotient by the wedge, is homeomorphic to the representation
 sphere of `V ⊕ V'` by the map the smash map induces. -/
 noncomputable def smashHomeomorph :

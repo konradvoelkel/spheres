@@ -13,7 +13,7 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 Let `C₂` act trivially on `X` and write `M_b = Map_*(S^{bσ}, X)^{C₂}`. The fibre sequence
 `Ω⁴X → M_4 → M_3` of `EquivariantFibration.lean` gives an exact sequence
 
-$$\pi_N(\Omega^4 X) \xrightarrow{\ i_4\ } \pi_N(M_4) \xrightarrow{\ r\ } \pi_N(M_3),$$
+$$`\pi_N(\Omega^4 X) \xrightarrow{\ i_4\ } \pi_N(M_4) \xrightarrow{\ r\ } \pi_N(M_3),`
 
 and the question is whether it splits. The lift `Λ` of `EquivariantHopfLift.lean` answers it:
 `r ∘ Λ` is the map `i₃ : π_N(Ω³X) → π_N(M_3)` induced by the inclusion of the fibre one step
@@ -22,12 +22,12 @@ lower, and the classes `Λ(a)` have order at most two. In Lean `i₃` and `i₄`
 
 ## Main results
 
-* `exists_section_signRestrictHom_three`: **if `i₃` is surjective and every element of its kernel
-  is a square, then `r` has a section** (a homomorphism `t` with `r ∘ t = id`).
+* `exists_section_signRestrictHom_three`: *if `i₃` is surjective and every element of its kernel
+  is a square, then `r` has a section* (a homomorphism `t` with `r ∘ t = id`).
 * `injective_signFiberMapHom_three`: if `i₃` is surjective one degree higher, then `i₄` is
   injective.
 * `nonempty_mulEquiv_signMaps_four`: under the three hypotheses, and for an index type `N` with
-  at least two elements, **`π_N(M_4) ≅ π_N(M_3) × π_N(Ω⁴X)`**;
+  at least two elements, *`π_N(M_4) ≅ π_N(M_3) × π_N(Ω⁴X)`*;
   `nonempty_mulEquiv_signMaps_four_ker` without the third hypothesis, with the kernel of `r` as
   the second factor.
 * The same four statements for the weight `2k + 2` with odd `k`, that is for `4, 8, 12, …`, of
@@ -84,7 +84,7 @@ lemma signRestrictHom_apply (b : ℕ)
     (a : EquivariantHomotopyGroup C₂ (RepSphere 0 (b + 1)) (pt 0 (b + 1)) X x₀ N hx₀) :
     signRestrictHom (N := N) hx₀ b a = HomotopyGroup.map (restrictEquator b) rfl a := rfl
 
-/-- **Exactness of groups at `π_N(M_{b+1})`**: the sequence
+/-- *Exactness of groups at `π_N(M_{b+1})`*: the sequence
 `π_N(Ω^{b+1}X) → π_N(M_{b+1}) → π_N(M_b)` is exact. -/
 theorem mulExact_signFiberMapHom_signRestrictHom (b : ℕ) :
     Function.MulExact (signFiberMapHom (N := N) hx₀ b) (signRestrictHom (N := N) hx₀ b) :=
@@ -99,9 +99,9 @@ theorem signRestrictHom_hopfLiftHom (k : ℕ)
   DFunLike.congr_fun (mapHom_restrictEquator_comp_hopfLiftHom htriv k) a
 
 omit [Finite N] in
-/-- **For odd `k`, the restriction `π_N(M_{2k+2}) → π_N(M_{2k+1})` has a section, if the inclusion
+/-- *For odd `k`, the restriction `π_N(M_{2k+2}) → π_N(M_{2k+1})` has a section, if the inclusion
 `i : π_N(Ω^{2k+1}X) → π_N(M_{2k+1})` of the fibre is surjective and every element of its kernel
-is a square.** Proof: the lift `Λ` satisfies `r ∘ Λ = i` (`signRestrictHom_hopfLiftHom`) and
+is a square.* Proof: the lift `Λ` satisfies `r ∘ Λ = i` (`signRestrictHom_hopfLiftHom`) and
 `Λ(c · c) = Λ(c)² = 1` (`hopfLiftHom_mul_self`), so `Λ` vanishes on the kernel of `i` and
 descends along the surjection `i` to a homomorphism `t` with `t ∘ i = Λ`; then `r ∘ t ∘ i = i`,
 and `i` is surjective. -/
@@ -122,8 +122,8 @@ theorem exists_section_signRestrictHom_of_odd {k : ℕ} (hk : Odd k)
     rw [MonoidHom.liftOfRightInverse_comp_apply]
     exact signRestrictHom_hopfLiftHom htriv k a
 
-/-- **The inclusion of the fibre `π_N(Ω^{2k+2}X) → π_N(M_{2k+2})` is injective, if
-`i : π_{N+1}(Ω^{2k+1}X) → π_{N+1}(M_{2k+1})` is surjective**, for every `k`. Proof: then the
+/-- *The inclusion of the fibre `π_N(Ω^{2k+2}X) → π_N(M_{2k+2})` is injective, if
+`i : π_{N+1}(Ω^{2k+1}X) → π_{N+1}(M_{2k+1})` is surjective*, for every `k`. Proof: then the
 restriction `π_{N+1}(M_{2k+2}) → π_{N+1}(M_{2k+1})` is surjective, since `i = r ∘ Λ`
 (`signRestrictHom_hopfLiftHom`), and a surjective projection makes the inclusion of the fibre
 injective one degree down (`TauCeti.IsFiberSequence.injective_map_incl_of_surjective_map_proj`). -/
@@ -138,8 +138,8 @@ theorem injective_signFiberMapHom_two_mul_add_one (k : ℕ)
   exact ⟨hopfLiftHom htriv k a, signRestrictHom_hopfLiftHom htriv k a⟩
 
 omit [Finite N] in
-/-- **`r : π_N(M_4) → π_N(M_3)` has a section, if `i₃ = signFiberMapHom … 2` is surjective and
-every element of its kernel is a square**: the case `k = 1` of
+/-- *`r : π_N(M_4) → π_N(M_3)` has a section, if `i₃ = signFiberMapHom … 2` is surjective and
+every element of its kernel is a square*: the case `k = 1` of
 `exists_section_signRestrictHom_of_odd`. -/
 theorem exists_section_signRestrictHom_three
     (hsurj : Function.Surjective (signFiberMapHom (N := N) (fun g ↦ htriv g x₀) 2))
@@ -149,8 +149,8 @@ theorem exists_section_signRestrictHom_three
       ∀ c, signRestrictHom (N := N) (fun g ↦ htriv g x₀) 3 (t c) = c :=
   exists_section_signRestrictHom_of_odd htriv odd_one hsurj hker
 
-/-- **`i₄ = signFiberMapHom … 3 : π_N(Ω⁴X) → π_N(M_4)` is injective, if
-`i₃ : π_{N+1}(Ω³X) → π_{N+1}(M_3)` is surjective**: the case `k = 1` of
+/-- *`i₄ = signFiberMapHom … 3 : π_N(Ω⁴X) → π_N(M_4)` is injective, if
+`i₃ : π_{N+1}(Ω³X) → π_{N+1}(M_3)` is surjective*: the case `k = 1` of
 `injective_signFiberMapHom_two_mul_add_one`. -/
 theorem injective_signFiberMapHom_three
     (hsurj' : Function.Surjective (signFiberMapHom (N := Option N) (fun g ↦ htriv g x₀) 2)) :
@@ -160,8 +160,8 @@ theorem injective_signFiberMapHom_three
 variable [Nontrivial N]
 
 omit [Finite N] in
-/-- **For odd `k`, `π_N(M_{2k+2}) ≅ π_N(M_{2k+1}) × \ker(r)`, if `i` is surjective with only
-squares in its kernel**, for an index type `N` with at least two elements. Proof: `r` has a
+/-- *For odd `k`, `π_N(M_{2k+2}) ≅ π_N(M_{2k+1}) × \ker(r)`, if `i` is surjective with only
+squares in its kernel*, for an index type `N` with at least two elements. Proof: `r` has a
 section (`exists_section_signRestrictHom_of_odd`), and `π_N(M_{2k+2})` is commutative. -/
 theorem nonempty_mulEquiv_signMaps_of_odd_ker {k : ℕ} (hk : Odd k)
     (hsurj : Function.Surjective (signFiberMapHom (N := N) (fun g ↦ htriv g x₀) (2 * k)))
@@ -178,7 +178,7 @@ theorem nonempty_mulEquiv_signMaps_of_odd_ker {k : ℕ} (hk : Odd k)
     (fun y ↦ ⟨fun h ↦ ⟨⟨y, h⟩, rfl⟩, by rintro ⟨k, rfl⟩; exact k.2⟩)
     ⟨fun a b h ↦ by simpa only [Function.comp_apply, ht] using h, fun c ↦ ⟨c, ht c⟩⟩)⟩
 
-/-- **For odd `k` the extension splits: `π_N(M_{2k+2}) ≅ π_N(M_{2k+1}) × π_N(Ω^{2k+2}X)`**, if
+/-- *For odd `k` the extension splits: `π_N(M_{2k+2}) ≅ π_N(M_{2k+1}) × π_N(Ω^{2k+2}X)`*, if
 `i : π_N(Ω^{2k+1}X) → π_N(M_{2k+1})` is surjective with only squares in its kernel, and
 surjective also one degree higher; `N` has at least two elements. Proof: `r` has a section
 (`exists_section_signRestrictHom_of_odd`), the next inclusion of the fibre is injective
@@ -203,7 +203,7 @@ theorem nonempty_mulEquiv_signMaps_of_odd {k : ℕ} (hk : Odd k)
     ⟨fun a b h ↦ by simpa only [Function.comp_apply, ht] using h, fun c ↦ ⟨c, ht c⟩⟩)⟩
 
 omit [Finite N] in
-/-- **`π_N(M_4) ≅ π_N(M_3) × \ker(r)`, if `i₃` is surjective with only squares in its kernel**:
+/-- *`π_N(M_4) ≅ π_N(M_3) × \ker(r)`, if `i₃` is surjective with only squares in its kernel*:
 the case `k = 1` of `nonempty_mulEquiv_signMaps_of_odd_ker`. -/
 theorem nonempty_mulEquiv_signMaps_four_ker
     (hsurj : Function.Surjective (signFiberMapHom (N := N) (fun g ↦ htriv g x₀) 2))
@@ -213,7 +213,7 @@ theorem nonempty_mulEquiv_signMaps_four_ker
       EquivariantHomotopyGroup C₂ (RepSphere 0 4) (pt 0 4) X x₀ N (fun g ↦ htriv g x₀)) :=
   nonempty_mulEquiv_signMaps_of_odd_ker htriv odd_one hsurj hker
 
-/-- **The extension splits: `π_N(M_4) ≅ π_N(M_3) × π_N(Ω⁴X)`**, if `i₃ : π_N(Ω³X) → π_N(M_3)` is
+/-- *The extension splits: `π_N(M_4) ≅ π_N(M_3) × π_N(Ω⁴X)`*, if `i₃ : π_N(Ω³X) → π_N(M_3)` is
 surjective with only squares in its kernel, and surjective also one degree higher: the case
 `k = 1` of `nonempty_mulEquiv_signMaps_of_odd`. -/
 theorem nonempty_mulEquiv_signMaps_four

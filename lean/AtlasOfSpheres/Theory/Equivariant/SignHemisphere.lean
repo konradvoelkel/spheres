@@ -190,7 +190,7 @@ theorem equator_southPole : equator (southPole m n) = southPole m (n + 1) := by
     · rw [equator_castSucc]; simp [southPole]
   · rw [equator_inr]; simp [southPole]
 
-/-! ### The upper hemisphere as a cube -/
+/-! ## The upper hemisphere as a cube -/
 
 section Hemisphere
 

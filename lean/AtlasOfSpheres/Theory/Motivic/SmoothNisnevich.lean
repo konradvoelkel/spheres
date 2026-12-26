@@ -230,7 +230,7 @@ instance : ((AffSmSite.toSm S).sheafPushforwardContinuous A
     (AffSmSite.nisnevichTopology S) (smNisnevichTopology S)).IsEquivalence :=
   Functor.isEquivalence_of_isOneHypercoverDense.{u} _ _ _ _
 
-/-- **Sheafification on the Nisnevich site of smooth schemes.** -/
+/-- *Sheafification on the Nisnevich site of smooth schemes.* -/
 instance hasSheafify_smNisnevichTopology : HasSheafify (smNisnevichTopology S) A :=
   Functor.IsDenseSubsite.hasSheafify_of_isEquivalence
     (AffSmSite.nisnevichTopology S) (smNisnevichTopology S) (AffSmSite.toSm S)
@@ -284,7 +284,7 @@ def IsExtension (F G H : AbSheaf k) : Prop :=
 
 end AbSheaf
 
-/-! ### Sheaves of sets and of groups
+/-! ## Sheaves of sets and of groups
 
 The homotopy sheaves `π_{a,b}` of a motivic space are sheaves of groups for `a ≥ b + 1` and abelian
 only for `a ≥ b + 2`; for `a = b` they are sheaves of (pointed) sets. The atlas states them at these

@@ -12,8 +12,8 @@ construction for the stable frame `C2Spectrum.stableFrame` (`C2HomotopyData.lean
 * the homotopies: `C2Spectrum.stableFrame.Homotopy f f'`
   (`SequentialSpectrum.StableFrame.Homotopy`), with `SequentialSpectrum.Homotopy.ptHomotopy` (a
   pointed homotopy on every level, `Theory/Presheaf/SPshStableFrame.lean`) and
-  `SequentialSpectrum.StableFrame.Homotopy.toStable_map_eq` (**homotopic maps are equal in
-  `SH(C₂)`**);
+  `SequentialSpectrum.StableFrame.Homotopy.toStable_map_eq` (*homotopic maps are equal in
+  `SH(C₂)`*);
 * the cylinder: `C2Spectrum.stableFrame.cylinder E`, on the interval
   `SPshFrame.cylinderInterval C2Orbit`;
 * pointed-homotopic maps have pointed-homotopic fibrant replacements

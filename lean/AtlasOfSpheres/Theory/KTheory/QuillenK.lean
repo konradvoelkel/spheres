@@ -37,8 +37,8 @@ Not here:
 * any computation of a K-group, and every theorem of higher K-theory (additivity, resolution,
   dévissage, localization).
 
-The definition `K_n(E) = π_{n+1}(BQ(E), 0)` and Theorem 1 are Quillen's (*Higher algebraic
-K-theory: I*, Lecture Notes in Mathematics 341, 1973, §2); the paper was not reread for this
+The definition `K_n(E) = π_{n+1}(BQ(E), 0)` and Theorem 1 are Quillen's (_Higher algebraic
+K-theory: I_, Lecture Notes in Mathematics 341, 1973, §2); the paper was not reread for this
 file, the references are those of TauCeti's `QConstruction` file and my memory of the paper.
 -/
 
@@ -143,8 +143,8 @@ open ExactStructure
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasBinaryBiproducts C]
 
-/-- **Quillen's K-groups** of an exact category: `K_n(E) = π_{n+1}(BQ(E), [0])`, written
-additively (Quillen, *Higher algebraic K-theory: I*, §2). A group for every `n`, abelian for
+/-- *Quillen's K-groups* of an exact category: `K_n(E) = π_{n+1}(BQ(E), [0])`, written
+additively (Quillen, _Higher algebraic K-theory: I_, §2). A group for every `n`, abelian for
 `n ≥ 1`. -/
 def QuillenK (E : ExactStructure C) (n : ℕ) : Type _ :=
   Additive (π_ (n + 1) (classifyingSpace E.QConstruction) (vertex (QConstruction.mk E 0)))
@@ -237,8 +237,8 @@ noncomputable def QuillenK.mapEquiv {G : D ⥤ C} [G.Additive] (hF : E.IsConflat
     exact DFunLike.congr_fun h x
   map_add' := map_add _
 
-/-- **Quillen's Theorem 1 as a statement**: `K_0(E) = π_1(BQ(E))` is the Grothendieck group
-of `E` (*Higher algebraic K-theory I*, §2, Theorem 1). Neither proved nor assumed here; only
+/-- *Quillen's Theorem 1 as a statement*: `K_0(E) = π_1(BQ(E))` is the Grothendieck group
+of `E` (_Higher algebraic K-theory I_, §2, Theorem 1). Neither proved nor assumed here; only
 the existence of an isomorphism is stated, not Quillen's map. -/
 def QuillenK.ZeroIsGrothendieckGroup (E : ExactStructure C) [EssentiallySmall.{w} C] : Prop :=
   Nonempty (QuillenK E 0 ≃+ ExactK0.{w} E)

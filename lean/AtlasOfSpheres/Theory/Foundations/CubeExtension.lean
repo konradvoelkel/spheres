@@ -48,7 +48,7 @@ theorem nullhomotopic_of_subsingleton_pi {j : ℕ} [NeZero j]
   · simp [γ', f]
   · simp [γ', c]
 
-/-- **Maps out of the boundary of a cube extend**: if `π_j(X, x) = 0` for all `j < k` and all `x`,
+/-- *Maps out of the boundary of a cube extend*: if `π_j(X, x) = 0` for all `j < k` and all `x`,
 and `X` is not empty, every map `∂Iᵏ → X` extends to `Iᵏ`. -/
 theorem exists_extension_cubeBoundary {k : ℕ} [Nonempty X]
     (h : ∀ j, j < k → ∀ x : X, Subsingleton (π_ j X x)) (g : C(Cube.boundary (Fin k), X)) :

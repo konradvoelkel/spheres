@@ -133,7 +133,7 @@ def SmallLocIndex.toSmallGenIndex : SmallLocIndex S → ℕ → SmallGenIndex S
   | .affineLine U, n => .affineLine U n
 
 variable (S) in
-/-- **The motivic frame for the cotensor theorem**: the generating maps are the horns and the
+/-- *The motivic frame for the cotensor theorem*: the generating maps are the horns and the
 pushout products of the mapping cylinder inclusions of the localizing maps with the boundary
 inclusions, and the shift along `𝔾ₘ × -` commutes with cotensors on the nose. -/
 def motivicCotensorData : SPshFrame.CotensorData (motivicFrame S) where

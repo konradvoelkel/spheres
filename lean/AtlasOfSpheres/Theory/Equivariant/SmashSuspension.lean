@@ -100,7 +100,7 @@ structure Over (c : PSph U) (s : I) : Prop where
   sign (u : U) : 0 ≤ (c : EuclideanSpace ℝ (Option U)) (some u) * (2 * (s : ℝ) - 1)
   pole_iff : c = pole U ↔ s = 0 ∨ s = 1
 
-/-- **The smash product with a circle is nowhere antipodal to TauCeti's suspension map.** -/
+/-- *The smash product with a circle is nowhere antipodal to TauCeti's suspension map.* -/
 theorem smash_ne_neg [NeZero k] (β : J ≃ Fin k) (x : PSph J) {c : PSph U} {s : I} (h : Over c s) :
     (toSphere (sucIndex U β) (smash J U (x, c)) : EuclideanSpace ℝ (Fin (k + 1 + 1))) ≠
       -(sphereSuspensionMap k (toSphere β x, s) : EuclideanSpace ℝ (Fin (k + 1 + 1))) := by
@@ -133,7 +133,7 @@ theorem smash_ne_neg [NeZero k] (β : J ≃ Fin k) (x : PSph J) {c : PSph U} {s 
       Cube.snoc_mem_boundary_iff, h.pole_iff, ← toSphere_eq_iff β, ← hy,
       cubeToSphere_eq_sphereNorthPole_iff]
 
-/-- **Smashing a class with a circle, the new coordinates last, is TauCeti's suspension.** -/
+/-- *Smashing a class with a circle, the new coordinates last, is TauCeti's suspension.* -/
 theorem mk_eq_sphereSuspensionHom [NeZero k] {m : ℕ} (β : J ≃ Fin k) (κ : I → PSph U)
     (hκ : ∀ s, Over (κ s) s) (γ : GenLoop (Fin (m + 1)) (Sphere k) (Sphere.pt k))
     (Q : GenLoop (Fin (m + 2)) (Sphere (k + 1)) (Sphere.pt (k + 1)))

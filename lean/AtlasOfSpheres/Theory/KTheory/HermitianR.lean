@@ -218,7 +218,7 @@ def funDualEta (A : Arr P ⥤ C) :
       (δ.D.rightOp ⋙ δ.D).mapIso (A.mapIso (eqToIso (Arr.rev_rev σ hσ hσσ x))))
     fun f ↦ funDualEtaApp_naturality σ hσ hσσ δ A f
 
-/-- **The duality on `Arr P ⥤ C`**, `(A^*)_{p,q} = (A_{σ q, σ p})^*`. -/
+/-- *The duality on `Arr P ⥤ C`*, `(A^*)_{p,q} = (A_{σ q, σ p})^*`. -/
 def funDuality : DualityData (Arr P ⥤ C) where
   D := funDual σ hσ δ
   η := NatIso.ofComponents (funDualEta σ hσ hσσ δ) fun {A B} f ↦ by
@@ -236,7 +236,7 @@ section R
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] (𝓔 : FormCategory C)
 
-/-- **`R_n 𝓔`** as a form category: the flags on `n̄`, the duality `(A^*)_{p,q} = (A_{q',p'})^*`,
+/-- *`R_n 𝓔`* as a form category: the flags on `n̄`, the duality `(A^*)_{p,q} = (A_{q',p'})^*`,
 the pointwise weak equivalences and conflations. -/
 def hermitianRForm (n : ℕ) : FormCategory (Arr (Dbl n) ⥤ C) where
   obj := IsFlag 𝓔
@@ -266,7 +266,7 @@ abbrev SymmCat : Type _ :=
 
 variable [𝓕.w.IsMultiplicative]
 
-/-- **The category `(w𝓕)_h`** (Schlichting, arXiv:1209.0848v3, §1.9 and §4.2): symmetric spaces
+/-- *The category `(w𝓕)_h`* (Schlichting, arXiv:1209.0848v3, §1.9 and §4.2): symmetric spaces
 and isometric weak equivalences. -/
 instance : Category (𝓕.SymmCat) where
   Hom p q := 𝓕.Isometry p q
@@ -304,7 +304,7 @@ def hermitianRPrecomp {n m : ℕ} (θ : Fin (n + 1) →o Fin (m + 1)) :
     ext x
     exact NatTrans.congr_app f.isom _⟩
 
-/-- **The simplicial category `[n] ↦ (wR_n 𝓔)_h`.** -/
+/-- *The simplicial category `[n] ↦ (wR_n 𝓔)_h`.* -/
 def hermitianR : SimplexCategoryᵒᵖ ⥤ Cat where
   obj n := Cat.of (hermitianRForm 𝓔 n.unop.len).SymmCat
   map θ := (hermitianRPrecomp 𝓔 θ.unop.toOrderHom).toCatHom
@@ -317,7 +317,7 @@ def hermitianRForgetApp (n : ℕ) : (hermitianRForm 𝓔 n).SymmCat ⥤ flagCat 
   map f := ⟨ObjectProperty.homMk (Functor.whiskerLeft (Arr.mapFunctor (Dbl.incl n)) f.hom),
     fun x ↦ f.w _⟩
 
-/-- **The map (4.1)** `(wR• 𝓔)_h ⟶ wS• 𝓔` of simplicial categories. -/
+/-- *The map (4.1)* `(wR• 𝓔)_h ⟶ wS• 𝓔` of simplicial categories. -/
 def hermitianRForget : hermitianR 𝓔 ⟶ waldhausenS 𝓔 where
   app n := (hermitianRForgetApp 𝓔 n.unop.len).toCatHom
   naturality _ _ _ := rfl

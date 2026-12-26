@@ -9,7 +9,7 @@ import TauCeti.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Morel's axiom (B4) (*`𝔸¹`-algebraic topology over a field*, manuscript, p. 50), in the form of
+Morel's axiom (B4) (_`𝔸¹`-algebraic topology over a field_, manuscript, p. 50), in the form of
 Theorem 2.27 (p. 77). `v` is a discrete valuation of `F` with uniformizer `ϖ`, `O` its valuation
 ring, `κ` its residue field, `P ∈ O[T]` a primitive irreducible polynomial (here: `P ≠ 0` mod `ϖ`
 and `P` is a constant times the monic irreducible `Pm ∈ F[T]`), `Q ∈ κ[T]` monic irreducible.
@@ -30,7 +30,7 @@ valuation ring, `ev ϖ` of order one, and an embedding `ι` of the residue field
 `K` that sends `ev a` to `red a`. (B4) is stated for every such `(u, ι)`; `exists_isLift` shows
 that they exist.
 
-This file **states** (B4) (`ResidueTheory.B4`). It is proved for Milnor–Witt and Milnor
+This file *states* (B4) (`ResidueTheory.B4`). It is proved for Milnor–Witt and Milnor
 K-theory in `MilnorWittB4.lean`.
 
 ## Generality
@@ -42,7 +42,7 @@ K-theory.
 
 ## References
 
-Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: axiom (B4), p. 50; Theorem 2.27, p. 77;
+Morel, _`𝔸¹`-algebraic topology over a field_, manuscript: axiom (B4), p. 50; Theorem 2.27, p. 77;
 diagram (1.3). The notion `IsLift` and the proofs are ours.
 -/
 
@@ -63,7 +63,7 @@ section Lift
 
 variable {R L K : Type*} [CommRing R] [Field L] [Field K]
 
-/-- The valuation `u` of `L` and the embedding `ι` of its residue field into `K` **lift** the two
+/-- The valuation `u` of `L` and the embedding `ι` of its residue field into `K` *lift* the two
 maps `ev : R → L` and `red : R → K`: `ev` lands in the valuation ring, `ev ϖ` has order one, and
 `ι (ev a mod u) = red a`. -/
 structure IsLift (ev : R →+* L) (red : R →+* K) (ϖ : R) (u : Valuation L ℤᵐ⁰)
@@ -202,7 +202,7 @@ theorem ringHom_ext {M : Type*} [Field M]
 
 end IsLift
 
-/-- **Lifts over a discrete valuation ring** `A` with fraction field `L`: the valuation of `A`,
+/-- *Lifts over a discrete valuation ring* `A` with fraction field `L`: the valuation of `A`,
 and its residue field mapped to `K` by `φ`. -/
 theorem exists_isLift_of_isDiscreteValuationRing {A : Type*} [CommRing A] [IsDomain A]
     [IsDiscreteValuationRing A] [Algebra A L] [IsFractionRing A L] (φ : A →+* K) [IsLocalHom φ]
@@ -273,7 +273,7 @@ theorem exists_isLift_of_isFractionRing [IsDomain R] [IsNoetherianRing R] [Algeb
   have h := exists_isLift_of_isDiscreteValuationRing (L := L) φ (algebraMap R A) hm
   rwa [← IsScalarTower.algebraMap_eq, IsLocalization.lift_comp] at h
 
-/-- **Lifts exist**: for `R` noetherian, `L` the fraction field of `ev R`, and `ker red` generated
+/-- *Lifts exist*: for `R` noetherian, `L` the fraction field of `ev R`, and `ker red` generated
 by `ϖ` after localizing at it. The valuation ring is that localization. -/
 theorem exists_isLift [IsNoetherianRing R] (ev : R →+* L) (red : R →+* K) (ϖ : R)
     (hker : ∀ a, ev a = 0 → red a = 0) (hϖ : ev ϖ ≠ 0) (hϖred : red ϖ = 0)
@@ -433,7 +433,7 @@ theorem pointEv_ne_zero_of_natDegree_lt {Pm : MonicIrreducible F} {G : v.valuati
   Pm.not_dvd_of_natDegree_lt ((map_ne_zero_iff _ (fracPoly_injective v)).2 hG)
     (natDegree_map_le.trans_lt h) ((Pm.residueHom_eq_zero_iff _).1 h0)
 
-/-- **Gauss's lemma** over `O`: `P` with `P ≠ 0` mod `ϖ` divides `a` in `O[T]` if `d a = P b`. -/
+/-- *Gauss's lemma* over `O`: `P` with `P ≠ 0` mod `ϖ` divides `a` in `O[T]` if `d a = P b`. -/
 theorem dvd_of_C_mul_eq {P a b : v.valuationSubring[X]} (hP : resPoly v P ≠ 0)
     {d : v.valuationSubring} (hd : d ≠ 0) (h : C d * a = P * b) : P ∣ a := by
   have := isDiscreteValuationRing_of_ord_eq_one v hϖ
@@ -482,7 +482,7 @@ theorem hfrac_gauss (r : RatFunc F) : ∃ a b : v.valuationSubring[X],
         map_mul (algebraMap F[X] (RatFunc F)) _ r.denom, mul_div_mul_left _ _ hc,
         RatFunc.num_div_denom]
 
-/-- **The valuation `v[T]`** of `F(T)`, with its residue field in `κ(T)`: it exists. -/
+/-- *The valuation `v[T]`* of `F(T)`, with its residue field in `κ(T)`: it exists. -/
 theorem exists_isLift_gauss : ∃ (u : Valuation (RatFunc F) ℤᵐ⁰)
     (ι : IsLocalRing.ResidueField u.valuationSubring →+*
       RatFunc (IsLocalRing.ResidueField v.valuationSubring)),
@@ -555,7 +555,7 @@ theorem ord_gaussEv_primitive : Pm.valuation.ord (gaussEv v P) = 1 := by
     (Pm.valuation.ne_zero_iff.2 (show algebraMap F[X] (RatFunc F) Pm.val ≠ 0 from Pm.unit.ne_zero)),
     h0, h1, zero_add]
 
-/-- **The kernel of `O[T] → F[T]/P` is `(P)`.** -/
+/-- *The kernel of `O[T] → F[T]/P` is `(P)`.* -/
 theorem dvd_of_pointEv_eq_zero {a : v.valuationSubring[X]} (ha : pointEv v Pm a = 0) : P ∣ a := by
   change Pm.residueHom (fracPoly v a) = 0 at ha
   obtain ⟨h, hh⟩ := (Pm.residueHom_eq_zero_iff _).1 ha
@@ -621,7 +621,7 @@ theorem hmax_point (a : v.valuationSubring[X]) (ha : pointRed v Q a = 0) :
     rwa [map_sub, map_mul, map_mul, map_mul, pointEv_primitive hP, mul_zero,
       sub_zero] at this
 
-/-- **The point `Q` of the divisor of `P`**, a simple zero of `P` mod `ϖ`: the local ring
+/-- *The point `Q` of the divisor of `P`*, a simple zero of `P` mod `ϖ`: the local ring
 `(O[T]/P)_Q` is a discrete valuation ring with uniformizer `ϖ`, fraction field `F[T]/P` and residue
 field `κ[T]/Q`. -/
 theorem exists_isLift_point : ∃
@@ -659,7 +659,7 @@ namespace ResidueTheory
 
 variable (T : ResidueTheory.{u}) {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰)
 
-/-- **`∂_Q ∘ ∂_{v[T]}`** on the classes of `F(T)`: the residue at `v[T]` (given by a lift `(u, ι)`,
+/-- *`∂_Q ∘ ∂_{v[T]}`* on the classes of `F(T)`: the residue at `v[T]` (given by a lift `(u, ι)`,
 uniformizer `ϖ`), followed by the residue at the closed point `Q` of `κ(T)`. -/
 def gaussBoundary {ϖ : v.valuationSubring} {u : Valuation (RatFunc F) ℤᵐ⁰}
     {ι : IsLocalRing.ResidueField u.valuationSubring →+*
@@ -671,7 +671,7 @@ def gaussBoundary {ϖ : v.valuationSubring} {u : Valuation (RatFunc F) ℤᵐ⁰
   (T.residue Q.valuation Q.unit Q.ord_unit h₂).comp
     ((T.map ι m).comp (T.residue u hu.uniformizer hu.ord_uniformizer h₁))
 
-/-- **Morel's axiom (B4)** for the valuation `v` (Theorem 2.27): see the head of the file. -/
+/-- *Morel's axiom (B4)* for the valuation `v` (Theorem 2.27): see the head of the file. -/
 structure B4At : Prop where
   /-- (i): `∂_Q^{ϖ,P} = 0` if `Q` does not divide `P` mod `ϖ`. -/
   boundary_eq_zero : ∀ (ϖ : v.valuationSubring) (P : v.valuationSubring[X])
@@ -707,7 +707,7 @@ structure B4At : Prop where
       -T.act (-a) (T.map ιw k (T.residue w hw.uniformizer hw.ord_uniformizer h₂
         (T.residue Pm.valuation p hp h₁ x)))
 
-/-- **Morel's axiom (B4)**: for every discrete valuation of every field. -/
+/-- *Morel's axiom (B4)*: for every discrete valuation of every field. -/
 def B4 : Prop := ∀ (F : Type u) [Field F] (v : Valuation F ℤᵐ⁰), T.B4At v
 
 end ResidueTheory

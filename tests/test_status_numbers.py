@@ -76,8 +76,9 @@ def test_the_numbers_add_up() -> None:
         assert total == sum(n(f"lean.{what}.{g}") for g in S.GROUPS)
     assert n("lean.statements") == n("lean.proved") + n("lean.unproved")
     assert NUMBERS["lean.statements"] == f"{n('lean.statements'):,}"
+    # the cells that state only an order; with a quotient beside it there is a Lean statement
     orders = sum(
-        "order" in (c["value"].get("bounds") or {})
+        set(c["value"].get("bounds") or {}) - {"note"} == {"order"}
         for t in PLAIN["tables"]
         for c in t["cells"]
     )
@@ -123,12 +124,6 @@ def test_the_prose_carries_its_numbers_in_markers() -> None:
         "lean.proved.motivic",
         "lean.completed.statements",
     } <= marked["STATUS.md"]
-    assert {"lean.statements", "lean.proved", "lean.missing.motivic"} <= marked[
-        "research/lean-next-steps.md"
-    ]
-    assert {"lean-by-atlas", "lean.missing", "lean.unproved"} <= marked[
-        "research/lean-track-plan.md"
-    ]
     for names in marked.values():
         assert names <= set(NUMBERS) | set(TABLES)
     # the sentence of README.md and the line of STATUS.md name the count of proofs only through its marker

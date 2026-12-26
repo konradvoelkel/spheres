@@ -139,7 +139,7 @@ instance isLocalSite_affNisnevichTopology : (AffSmSite.nisnevichTopology (Spec R
 
 end
 
-/-! ### Sections over the base -/
+/-! ## Sections over the base -/
 
 section Local
 
@@ -200,7 +200,7 @@ def affSheafifySectionsIso :
     fun f ↦ NatTrans.congr_app (toSheafify_naturality (AffSmSite.nisnevichTopology (Spec R)) f)
       _).symm
 
-/-- **The sections over `Spec R` of `abSheafify P` are the abelianization of `P(Spec R)`**,
+/-- *The sections over `Spec R` of `abSheafify P` are the abelianization of `P(Spec R)`*,
 naturally in `P`. -/
 def abSheafifySectionsIso : abSheafifyFunctor (Spec R) ⋙ baseSections R AddCommGrpCat.{u} ≅
     (evaluation _ _).obj (op (ftBase R)) ⋙ GrpCat.abelianize ⋙ CommGrpCat.toAddCommGrp :=
@@ -208,7 +208,7 @@ def abSheafifySectionsIso : abSheafifyFunctor (Spec R) ⋙ baseSections R AddCom
     (Functor.whiskeringRight _ _ _).obj (GrpCat.abelianize ⋙ CommGrpCat.toAddCommGrp))
     (affSheafifySectionsIso R (A := AddCommGrpCat.{u}))
 
-/-- **The sections over `Spec R` of `grpSheafify P` are `P(Spec R)`.** -/
+/-- *The sections over `Spec R` of `grpSheafify P` are `P(Spec R)`.* -/
 def grpSheafifySectionsIso (P : (SmFtSite (Spec R))ᵒᵖ ⥤ GrpCat.{u}) :
     (baseSections R AddGrpCat.{u}).obj (grpSheafify P) ≅
       GrpCat.toAddGrp.obj (P.obj (op (ftBase R))) :=

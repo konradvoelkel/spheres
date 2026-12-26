@@ -48,7 +48,7 @@ abbrev hopfContinuousMap (n : ℕ) :
     C(sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1, QuaternionicProjectiveSpace n) :=
   ⟨mk n, continuous_mk n⟩
 
-/-- **The quaternionic Hopf fibration is a fibre sequence.** The orbit map `q ↦ v q` of the unit
+/-- *The quaternionic Hopf fibration is a fibre sequence.* The orbit map `q ↦ v q` of the unit
 quaternions and the projection to `HPⁿ` form a fibre sequence `S³ → S⁴ⁿ⁺³ → HPⁿ` over `[v]`. -/
 theorem isFiberSequence_hopf :
     IsFiberSequence (hopfOrbitMap v) (hopfContinuousMap n) (mk n v) :=

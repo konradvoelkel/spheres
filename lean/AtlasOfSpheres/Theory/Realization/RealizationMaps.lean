@@ -34,19 +34,19 @@ A realization map identifies the realization of a motivic sphere with a sphere, 
 on the target. The unstable maps of this file and the stable maps (`StableRealization.lean`,
 `StableC2Realization.lean`) use the same identifications, all through `Realization.spherePi`:
 
-1. *A simplicial class of `π_{n+1}`, on the cube `I^{n+1}`*: by `q ∘ ρ`, with
+1. _A simplicial class of `π_{n+1}`, on the cube `I^{n+1}`_: by `q ∘ ρ`, with
    `q : I^{n+1} → Δ^{n+1}` TauCeti's quotient map and `ρ t = (1 - tₙ, …, 1 - t₀)` the reversal of
    the cube (`TopCat.toSSetPiMulEquivHomotopyGroupReverse`, in `Realization.piGrpToFix`).
-2. *The `w`-fold loops, on the cube `I^w`*: by TauCeti's cube map `I^w → S^w = S^{wσ}` (`repCube`,
+2. _The `w`-fold loops, on the cube `I^w`_: by TauCeti's cube map `I^w → S^w = S^{wσ}` (`repCube`,
    in `cubeVal`).
-3. *The order of the coordinates of the cube `I^{n+1} × I^w`.* Unstable: the simplicial
+3. _The order of the coordinates of the cube `I^{n+1} × I^w`._ Unstable: the simplicial
    coordinates, then the loop coordinates (`blockIndex`). Stable: this order at the first term of
    the sequence, and each `ℙ¹`-suspension adds its two coordinates at the end (`cubeOrder`).
-4. *The homeomorphism `S^{d+qσ} ≅ S^{d+q}`.* Unstable: the sign coordinates, then the trivial ones
+4. _The homeomorphism `S^{d+qσ} ≅ S^{d+q}`._ Unstable: the sign coordinates, then the trivial ones
    (`repToSphere (blockIndex _)`, which is `RepSphere.underlyingHomeomorph` by
    `repToSphere_blockIndex`). Stable: this order at the first term, new coordinates at the end
    (`sphereOrder`).
-5. *`C₂`: the fixed points of the loops as based equivariant maps*: by the exponential law
+5. _`C₂`: the fixed points of the loops as based equivariant maps_: by the exponential law
    `toBased`; in the stable terms it is followed by the identification of the spheres along an
    equality of their indices (`toBasedIdx`).
 
@@ -142,7 +142,7 @@ end Base
 
 open Realization EqSpace
 
-/-- **Complex realization** on the homotopy presheaves over `ℂ`: a class of
+/-- *Complex realization* on the homotopy presheaves over `ℂ`: a class of
 `π_{n+1+w,w}(S^{d+q,q})(ℂ)` goes to the class in `π_{n+1+w}(S^{d+q})` of its map on complex points,
 read on the cube `I^{n+1} × I^w` along TauCeti's cube map `I^w ⟶ S^w`, the `w` loops in
 `𝔾ₘ(ℂ) = ℂˣ` running around the circle. The coordinates of the cube and of the sphere are in the
@@ -153,7 +153,7 @@ def complexPiHom (d q n w : ℕ) {i k : ℕ} (hi : n + 1 + w = i + 1) (hk : q + 
   sphereVal complexGmSphere (basePt (.refl ℂ ℂ)) (basePt_fixed _) d q n w (blockIndex hi)
     (blockIndex hk)
 
-/-- **`C₂`-equivariant realization** on the homotopy presheaves over `ℝ`: a class of
+/-- *`C₂`-equivariant realization* on the homotopy presheaves over `ℝ`: a class of
 `π_{n+1+w,w}(S^{d+q,q})(ℝ)` goes to the class of its map on complex points, with complex conjugation
 as the action of `C₂`. -/
 def c2PiHom (d q n w : ℕ) :
@@ -177,7 +177,7 @@ def spherePiCast {m m' i j : ℕ} [NeZero i] [NeZero j] (hm : m = m') (h : i = j
     SpherePi m i →* SpherePi m' j := by
   subst hm; exact (HomotopyGroup.castMulEquiv h).toMonoidHom
 
-/-- **Complex realization** `π_{a,b}(S^{p,q})(ℂ) ⟶ π_a(S^p)`, the atlas map `complex_unstable`, for
+/-- *Complex realization* `π_{a,b}(S^{p,q})(ℂ) ⟶ π_a(S^p)`, the atlas map `complex_unstable`, for
 `a ≥ b + 2` (the abelian level) and `q ≤ p`. A class is represented by a map of motivic spaces; it
 goes to the map it induces on complex points, where the simplicial circle goes to the circle by
 TauCeti's cube map and `𝔾ₘ(ℂ) = ℂˣ` to the circle by `z ↦ z/|z|`. It is `complexPiHom` for
@@ -202,7 +202,7 @@ def realPiHom (d q n w : ℕ) :
     (HomotopyGroup.mapHom (BasedEquivariantMaps.evalFixed (RepSphere.southPole 0 w)
       RepSphere.southPole_mem_fixedPoints) rfl)).comp (c2PiHom d q n w)
 
-/-- **Real realization** `π_{a,b}(S^{p,q})(ℝ) ⟶ π_{a-b}(S^{p-q})`, the atlas map `real_unstable`,
+/-- *Real realization* `π_{a,b}(S^{p,q})(ℝ) ⟶ π_{a-b}(S^{p-q})`, the atlas map `real_unstable`,
 for `a ≥ b + 2` (the abelian level). It is defined as `C₂`-equivariant realization followed by the
 passage to the fixed points: the real points are the fixed points of complex conjugation on the
 complex points. -/
@@ -213,7 +213,7 @@ def realUnstable (p q a b m i : ℕ) (hm : p - q = m) (hi : a - b = i) (hb : b +
   abSectionsHom (.of ℝ) _ (spherePi_comm (by omega))
     ((spherePiCast (i := a - b - 1 + 1) hm (by omega)).comp (realPiHom (p - q) q (a - b - 1) b))
 
-/-- **Real realization** `π_{a,b}(S^{p,q})(ℝ) ⟶ π_{a-b}(S^{p-q})` on the sheaves of groups, for
+/-- *Real realization* `π_{a,b}(S^{p,q})(ℝ) ⟶ π_{a-b}(S^{p-q})` on the sheaves of groups, for
 `a ≥ b + 1`. A homomorphism in degree `a - b = 1` too, with no appeal to the commutativity of the
 target. The atlas states the map for `q + 1 ≤ p` (`motivicRealGrp`); the definition does not need
 it. -/

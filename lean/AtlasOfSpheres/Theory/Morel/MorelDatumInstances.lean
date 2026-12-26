@@ -9,7 +9,7 @@ import TauCeti.RingTheory.MilnorK.TotalResidue
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-The two instances of `ResidueTheory` (Morel, *`𝔸¹`-algebraic topology over a field*, §1.3 and
+The two instances of `ResidueTheory` (Morel, _`𝔸¹`-algebraic topology over a field_, §1.3 and
 §2): all of (B0) to (B3), and the surjectivity of the residues.
 
 * `milnorWittResidueTheory`. Its residue is `morelResidue`, the sign involution
@@ -32,7 +32,7 @@ and an element `t` of order one.
 
 ## References
 
-Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: §1.3 and §2; Theorem 2.15 and Proposition
+Morel, _`𝔸¹`-algebraic topology over a field_, manuscript: §1.3 and §2; Theorem 2.15 and Proposition
 2.17. The page of each further result is not recorded here, so without a locator.
 -/
 
@@ -120,7 +120,7 @@ open MilnorWittK
 
 variable {F : Type*} [Field F] (v : Valuation F ℤᵐ⁰) (t : Fˣ) (ht : v.ord (t : F) = 1)
 
-/-- **Morel's residue** of Milnor–Witt K-theory, with `∂([π][u₂]⋯[uₙ]) = [ū₂]⋯[ūₙ]`
+/-- *Morel's residue* of Milnor–Witt K-theory, with `∂([π][u₂]⋯[uₙ]) = [ū₂]⋯[ūₙ]`
 (Theorem 2.15): the sign involution of `milnorWittResidue`. -/
 def morelResidue : MilnorWittK F →+ MilnorWittK (IsLocalRing.ResidueField v.valuationSubring) :=
   (twist : MilnorWittK _ →+* _).toAddMonoidHom.comp (milnorWittResidue v t ht)
@@ -183,7 +183,7 @@ theorem morelResidue_form_mul_of_ord_eq_zero {u : Fˣ} (hu : v.ord (u : F) = 0)
   rw [morelResidue_apply, morelResidue_apply, milnorWittResidue_apply, milnorWittResidue_apply,
     map_mul, milnorWittTheta_form_of_ord_eq_zero v t ht hu, SerreExt.C_mul, map_mul, twist_form]
 
-/-- **The residue along an extension of valuations** of ramification index `e` (Morel, Lemma 2.19):
+/-- *The residue along an extension of valuations* of ramification index `e` (Morel, Lemma 2.19):
 `∂(x|E) = e_ε ⟨ū⟩ ∂(x)`, where `u` is the unit part of the uniformizer of `F` in `E`. -/
 theorem morelResidue_map_algebraMap {E : Type*} [Field E] [Algebra F E] (w : Valuation E ℤᵐ⁰)
     [v.HasExtension w] (s : Eˣ) (hs : w.ord (s : E) = 1) (x : MilnorWittK F) :
@@ -250,7 +250,7 @@ theorem exists_finset_milnorWittResidue_eq_zero (x : MilnorWittK F) :
 end MilnorWitt
 
 open MilnorWittK in
-/-- **Milnor–Witt K-theory as data with residues** (Morel, Theorem 2.15, Lemma 2.19 and
+/-- *Milnor–Witt K-theory as data with residues* (Morel, Theorem 2.15, Lemma 2.19 and
 Proposition 2.17). -/
 def milnorWittResidueTheory : ResidueTheory.{u} where
   obj F _ n := AddCommGrpCat.of (degree F n)
@@ -323,7 +323,7 @@ def milnorWittResidueTheory : ResidueTheory.{u} where
     rw [← form_neg_one_pow]
     rfl
 
-/-- **The unramified classes are those of `MilnorWittSheaf.lean`.** -/
+/-- *The unramified classes are those of `MilnorWittSheaf.lean`.* -/
 theorem milnorWittResidueTheory_mem_unramified_iff {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰)
     {n : ℤ} (α : MilnorWittK.degree F n) :
     (show milnorWittResidueTheory.obj F n from α) ∈ milnorWittResidueTheory.unramified v n ↔
@@ -331,7 +331,7 @@ theorem milnorWittResidueTheory_mem_unramified_iff {F : Type u} [Field F] (v : V
   refine forall_congr' fun t ↦ forall_congr' fun ht ↦ ?_
   exact (Subtype.ext_iff.trans (morelResidue_eq_zero_iff v t ht _))
 
-/-- **The specialization of an unramified class** `∂([π]α)` is `milnorWittSpecialization`. -/
+/-- *The specialization of an unramified class* `∂([π]α)` is `milnorWittSpecialization`. -/
 theorem coe_milnorWittResidueTheory_specialization {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰)
     (t : Fˣ) (ht : v.ord (t : F) = 1) {n : ℤ} (α : MilnorWittK.degree F n)
     (hα : α ∈ milnorWittUnramified v n) :
@@ -436,7 +436,7 @@ theorem milnorResidue_ofUnit_mul_of_ord_eq_zero {a : Fˣ} (ha : v.ord (a : F) = 
 end Milnor
 
 open MilnorK in
-/-- **Milnor K-theory as data with residues**, with `⟨u⟩ = 1`. -/
+/-- *Milnor K-theory as data with residues*, with `⟨u⟩ = 1`. -/
 def milnorResidueTheory : ResidueTheory.{u} where
   obj F _ n := AddCommGrpCat.of (milnorDegree F n)
   map φ n := AddCommGrpCat.Hom.hom (AddCommGrpCat.ofHom
@@ -517,7 +517,7 @@ def milnorResidueTheory : ResidueTheory.{u} where
         (fun r ↦ he ▸ Valuation.ord_algebraMap_eq_mul_ord v w t ht r), map_zsmul, natCast_zsmul,
       smul_comm]
 
-/-- **The unramified classes are those of `MilnorUnramified.lean`**, in the degrees `n ≥ 0`. -/
+/-- *The unramified classes are those of `MilnorUnramified.lean`*, in the degrees `n ≥ 0`. -/
 theorem milnorResidueTheory_mem_unramified_iff {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰)
     {n : ℕ} (α : MilnorK.degree F n) :
     (show milnorResidueTheory.obj F n from
@@ -529,7 +529,7 @@ theorem milnorResidueTheory_mem_unramified_iff {F : Type u} [Field F] (v : Valua
   rw [← Units.smul_def]
   exact smul_eq_zero_iff_eq _
 
-/-- **The specialization of an unramified class** `∂([π]α)` is TauCeti's `milnorSpecialization`. -/
+/-- *The specialization of an unramified class* `∂([π]α)` is TauCeti's `milnorSpecialization`. -/
 theorem coe_milnorResidueTheory_specialization {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰)
     (t : Fˣ) (ht : v.ord (t : F) = 1) {n : ℕ} (α : MilnorK.degree F n)
     (hα : α ∈ milnorUnramified v n) :

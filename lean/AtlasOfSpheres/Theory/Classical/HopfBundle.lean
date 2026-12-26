@@ -107,7 +107,7 @@ lemma continuous_hopf (s : ℝ) (hs : s ^ 2 = 1) : Continuous (m.hopf s hs) := b
     have h₂ := continuous_snd_val (V := V) (F := V)
     fun_prop
 
-/-! ### The chart away from a pole -/
+/-! ## The chart away from a pole -/
 
 section Chart
 
@@ -186,7 +186,7 @@ lemma fst_ne_zero_iff (p : Total V) :
     ← sq_eq_zero_iff (a := ‖p.val.fst‖)]
   constructor <;> intro h' <;> linarith
 
-/-- **The chart.** Where `1 + s t ≠ 0`, the direction of the first component trivializes the Hopf
+/-- *The chart.* Where `1 + s t ≠ 0`, the direction of the first component trivializes the Hopf
 map. -/
 def chart (e : Total V) (e' : sphere (0 : V) 1) :
     Bundle.Trivialization (sphere (0 : V) 1) (m.hopf s hs) where
@@ -290,7 +290,7 @@ def swap : Total V ≃ₜ Total V where
   continuous_invFun := ((WithLp.prod_continuous_toLp 2 V V).comp
     (continuous_snd_val.prodMk continuous_fst_val)).subtype_mk _
 
-/-- **The Hopf map of a normed multiplication is locally trivial.** -/
+/-- *The Hopf map of a normed multiplication is locally trivial.* -/
 theorem exists_trivialization [FiniteDimensional ℝ V] [Nontrivial V] (q : Base V) :
     ∃ e : Bundle.Trivialization (sphere (0 : V) 1) (m.hopf 1 (one_pow 2)), q ∈ e.baseSet := by
   obtain ⟨e'⟩ := (NormedSpace.sphere_nonempty (x := (0 : V)) (r := 1)).2 zero_le_one |>.coe_sort
@@ -311,7 +311,7 @@ theorem exists_trivialization [FiniteDimensional ℝ V] [Nontrivial V] (q : Base
 def hopfHom : TopCat.of (Total V) ⟶ TopCat.of (Base V) :=
   TopCat.ofHom ⟨m.hopf 1 (one_pow 2), m.continuous_hopf 1 (one_pow 2)⟩
 
-/-- **The Hopf map of a normed multiplication is a Serre fibration.** -/
+/-- *The Hopf map of a normed multiplication is a Serre fibration.* -/
 theorem mem_serreFibrations_hopf [FiniteDimensional ℝ V] [Nontrivial V] :
     TopCat.serreFibrations m.hopfHom :=
   TopCat.mem_serreFibrations_of_exists_trivialization m.exists_trivialization

@@ -96,7 +96,7 @@ theorem exists_retraction_stalk {Y : Scheme.{u}} {S : ShortComplex Y.Modules} (h
       r ∘ₗ PresheafOfModules.stalkMapCommRing (S := Y.sheaf.obj) x S.f.val = LinearMap.id :=
   exists_retraction_stalk_of_projective hS (hasProjectiveStalks_of_isFiniteLocallyFree h₃) x
 
-/-- **Pullback of an extension by a module with projective stalks is exact**, along every
+/-- *Pullback of an extension by a module with projective stalks is exact*, along every
 morphism of schemes. -/
 theorem shortExact_map_pullback_of_projective {X Y : Scheme.{u}} (f : X ⟶ Y)
     {S : ShortComplex Y.Modules} (hS : S.ShortExact) (h₃ : HasProjectiveStalks S.X₃) :
@@ -137,7 +137,7 @@ theorem shortExact_map_pullback_of_projective {X Y : Scheme.{u}} (f : X ⟶ Y)
       mono_f := hmono
       epi_g := inferInstanceAs (Epi ((Scheme.Modules.pullback f).map S.g)) }
 
-/-- **Pullback of an extension of vector bundles is exact**, along every morphism of schemes. -/
+/-- *Pullback of an extension of vector bundles is exact*, along every morphism of schemes. -/
 theorem shortExact_map_pullback {X Y : Scheme.{u}} (f : X ⟶ Y) {S : ShortComplex Y.Modules}
     (hS : S.ShortExact) (h₃ : Scheme.Modules.isFiniteLocallyFree Y S.X₃) :
     (S.map (Scheme.Modules.pullback f)).ShortExact :=
@@ -161,7 +161,7 @@ theorem isConflationExact_vectorBundlePullback {X Y : Scheme.{u}} (f : X ⟶ Y) 
       ((S.map (Scheme.Modules.isFiniteLocallyFree Y).ι).map (Scheme.Modules.pullback f))
     exact shortExact_map_pullback f hS S.X₃.property
 
-/-- **The K-groups of a scheme**: Quillen's `K_n` of the exact category of vector bundles. -/
+/-- *The K-groups of a scheme*: Quillen's `K_n` of the exact category of vector bundles. -/
 def VectorBundleK (n : ℕ) (X : Scheme.{u}) : Type (u + 1) :=
   QuillenK (vectorBundleExactStructure X) n
 
@@ -193,7 +193,7 @@ theorem VectorBundleK.map_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) 
     (isConflationExact_vectorBundlePullback (f ≫ g))
     (FiniteLocallyFreeSheaf.pullbackComp f g) n).symm.trans (QuillenK.map_comp _ _ n)
 
-/-- **`K_{n+1}` as a presheaf of abelian groups on all schemes.** -/
+/-- *`K_{n+1}` as a presheaf of abelian groups on all schemes.* -/
 noncomputable def VectorBundleK.presheaf (n : ℕ) : Scheme.{u}ᵒᵖ ⥤ AddCommGrpCat.{u + 1} where
   obj X := AddCommGrpCat.of (VectorBundleK (n + 1) X.unop)
   map f := AddCommGrpCat.ofHom (VectorBundleK.map f.unop (n + 1))

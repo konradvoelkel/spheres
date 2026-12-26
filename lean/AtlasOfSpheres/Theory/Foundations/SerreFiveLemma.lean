@@ -29,7 +29,7 @@ open TauCeti TauCeti.TopCat
 
 variable {E B E' B' : TopCat.{u}} {p : E ⟶ B} {p' : E' ⟶ B'} {f : E ⟶ E'} {g : B ⟶ B'}
 
-/-- **A finite five lemma for Serre fibrations.** For a commutative square `f ≫ p' = p ≫ g` of
+/-- *A finite five lemma for Serre fibrations.* For a commutative square `f ≫ p' = p ≫ g` of
 Serre fibrations with `g` a weak homotopy equivalence of the bases, if the map of fibres
 `p⁻¹(b) → p'⁻¹(g b)` is `m`-connected for every `b : B`, then `f` is `m`-connected. -/
 theorem isNConnected_of_commSq {m : ℕ} (hp : serreFibrations p) (hp' : serreFibrations p')

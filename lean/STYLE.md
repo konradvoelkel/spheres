@@ -1,12 +1,13 @@
 # The style of the Lean files
 
-Read this before each package. The rules are those of `research/lean-track-plan.md` §3; here each has an example from our
-own files that keeps it and one that breaks it (lines as of 2026-12-18). The aim is one sentence of Konrad's: a human can
-follow a plain-text argument that is generated from beautiful Lean code. The argument is generated from the docstrings
-and the statements (§8), so most rules below are rules about what a reader of that page sees.
+Read this before you write a file. When a proof counts as done, and other rules of work, are in `research/lean-plan.md`
+§4. Each rule here has an example from our own files that keeps it and one that breaks it (lines as of 2026-12-18). The
+aim is one sentence of Konrad's: a human can follow a plain-text argument that is generated from beautiful Lean code. The
+argument is generated from the docstrings and the statements (§8), so most rules below are rules about what a reader of
+that page sees.
 
-The rules hold for new code at once. Old code is brought up to them file by file, by the lane that owns the file; what
-each file owes is listed by `scripts/lean_debt.py` (§8).
+The rules hold for new code at once. Old code is brought up to them file by file; what each file owes is
+listed by `scripts/lean_debt.py` (§8).
 
 ## 1. Generality: a lemma is stated where its proof lives
 
@@ -64,26 +65,33 @@ route, the main definitions, the main results, the paragraph Generality (§1) an
 - **A lemma**: the sentence that would stand at that step of a written proof. One line.
 - **A definition**: what the object is, in the words of the mathematics, and what Lean's printer loses: the ambient
   space of a sphere, the base point, the indexing (`n = m + 2`), the sign or the order of a convention.
-- Mathematics is written in LaTeX between dollars (`$\pi_4(S^3) \cong \mathbb{Z}/2$`), a Lean name in backticks. A
-  theorem of mathlib or TauCeti that carries a step is named or marked "(TauCeti)".
+- Docstrings are written in Verso, Lean's own markup, as in mathlib (since 2026-12-26; `doc.verso` in `lakefile.toml`).
+  Mathematics is LaTeX in a code span after a dollar (``$`\pi_4(S^3) \cong \mathbb{Z}/2` ``; displayed: two dollars),
+  bold is `*x*`, italics `_x_`; a literal `*`, `_`, `[`, `]`, `{` or `}` outside code and formulas gets a backslash; a
+  heading is at most one level below the one before it; a table stands between two lines of three backticks. The build
+  fails on a mistake in the markup, but not on Markdown that Verso reads as something else (`$x$`, `**x**`):
+  `tests/test_lean_docstrings.py` finds that.
+- A Lean name or term stands in backticks without a role, as in mathlib. A file offered to TauCeti needs the roles of
+  its guide (`docs/verso-docstrings.md` there). A theorem of mathlib or TauCeti that carries a step is named or marked
+  "(TauCeti)".
 - Not in a docstring: the Lean statement read aloud, the tactics, the history of the file.
 
 Keeps it, `FirstStem.spherePi_three_four` (`FirstStem.lean:403`):
 
 ```lean
-/-- **$\pi_4(S^3) \cong \mathbb{Z}/2$.**
+/-- *$`\pi_4(S^3) \cong \mathbb{Z}/2`.*
 
-Proof: the suspension $E \colon \pi_3(S^2) \to \pi_4(S^3)$ is onto (the edge of Freudenthal's
-theorem, `Freudenthal.surjective_sphereSuspensionHom`) and $\pi_3(S^2) \cong \mathbb{Z}$
-(`spherePi_two_three`), so $\pi_4(S^3)$ is a quotient of $\mathbb{Z}$. It is not zero
+Proof: the suspension $`E \colon \pi_3(S^2) \to \pi_4(S^3)` is onto (the edge of Freudenthal's
+theorem, `Freudenthal.surjective_sphereSuspensionHom`) and $`\pi_3(S^2) \cong \mathbb{Z}`
+(`spherePi_two_three`), so $`\pi_4(S^3)` is a quotient of $`\mathbb{Z}`. It is not zero
 (`not_subsingleton_pi_four`), and each of its elements has order two (`mul_self_eq_one_pi_four`).
-Such a group is $\mathbb{Z}/2$ (`nonempty_addEquiv_zmod_two`). -/
+Such a group is $`\mathbb{Z}/2` (`nonempty_addEquiv_zmod_two`). -/
 ```
 
 Breaks it: the same theorem at `v0.7.0` said only ``/-- **`π₄(S³) ≅ ℤ/2`.** -/``, and its page read "Proof from 7, 71,
 123, 124, 125". `Theory/Equivariant/EquivariantSignRow.lean` has no module docstring, and its first theorem
-(`sphereCongr_apply_coord`, line 9) has no docstring; 629 of the 1,712 declarations that the proved statements use have
-none.
+(`sphereCongr_apply_coord`, line 9) has no docstring; on 2026-12-18, 629 of the 1,712
+declarations that the proved statements used had none.
 
 ## 4. A proof has at most about 50 lines
 
@@ -139,7 +147,7 @@ our declarations and stops at mathlib and TauCeti; `scripts/argument_page.py` wr
 uv run python scripts/argument_page.py AtlasOfSpheres.ClassicalUnstable.serre_stem_1
 ```
 
-A package is done when the page of each statement it proved was read from top to bottom and can be followed, and no
+A proof is done when the page of its statement was read from top to bottom and can be followed, and no
 declaration on it is without a sentence. What the files on the proof paths owe to this page, area by area (the second
 command runs mathlib's linters over every file on the paths, a few minutes the first time; it keeps its results by file):
 

@@ -141,7 +141,7 @@ theorem comul_mono_mem (m : ℕ →₀ ℕ) : comulAlg (mono m) ∈ grTensor (Fi
     | zero => simpa using grTensor_one
     | succ k ih => rw [pow_succ, add_one_mul]; exact grTensor_mul ih (comulξ_mem _)
 
-/-- **The coproduct preserves the degree.** -/
+/-- *The coproduct preserves the degree.* -/
 theorem comulAlg_mem {d : ℕ} {x : DualSteenrod} (hx : x ∈ gr d) : comulAlg x ∈ grTensor d := by
   rw [gr_eq_span] at hx
   induction hx using Submodule.span_induction with

@@ -98,7 +98,9 @@ Settled by this, as far as the inputs hold:
 
 - Stems 124 and 158: the 3-primary part is 0. Stems 135 and 155: it is the image of $J$ alone.
 - Stem 114: the bound is 3 and $\beta_{9/7}\ne0$ is there (entry `classical_stable_pi_114_three_primary_beta_9_7`), so the 3-primary part is $\mathbb Z/3$.
-- Stems 101, 107, 108: orders $3^2$; $3$ beside the image of $J$, $\mathbb Z/81$; $3$.
+- Stems 101, 107, 108: orders $3^2$; $3$ beside the image of $J$, $\mathbb Z/81$; $3$. For 107 see §2. That nothing more dies in the other two (added 2026-12-25; it rests on the published differentials of our table):
+  in stem 101 both classes have $s=7$. Stem 102 has classes in $s=6$ and 14 only, so nothing hits them. In stem 100 the class in $s=12$ supports a $d_5$ and is no target, and the one in $s=20$, $\beta_1^{10}$, is gone after $d_9$, while a differential
+  from $s=7$ to it would be a $d_{13}$. In stem 108 the class has $s=4$, and a source in stem 109 would have $s<0$. In stem 107 the class in $s=13$ supports a $d_5$, and the one in $s=17$ is hit by a $d_5$.
 
 ## 4. Proposal (1 and 2 are built, for all primes to 23; 3 to 6 wait for Konrad)
 

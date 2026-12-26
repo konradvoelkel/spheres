@@ -273,7 +273,7 @@ noncomputable def extend (h𝒜 : ∀ p < 0, 𝒜 p = ⊥) : GradedProjectiveRes
   exact_d_π := R.exact_aug h𝒜
   exact_d_d s := R.exact_D h𝒜 s
 
-/-! ### Ext -/
+/-! ## Ext -/
 
 section Ext
 
@@ -327,7 +327,7 @@ theorem complex_d_comp (h𝒜 : ∀ p < 0, 𝒜 p = ⊥)
 variable [HasExt.{0} (GradedModuleCat.{0} 𝒜)]
 
 open Abelian in
-/-- **`Extˢ(M, Y)` from a complex known up to degree `N`.** Here `Y` lives in one degree `t ≤ N`,
+/-- *`Extˢ(M, Y)` from a complex known up to degree `N`.* Here `Y` lives in one degree `t ≤ N`,
 and the differentials of the given complex vanish into `Y`. -/
 noncomputable def extEquiv (h𝒜 : ∀ p < 0, 𝒜 p = ⊥)
     (hmin : ∀ s (f : free 𝒜 (R.deg s) ⟶ Y), R.d s ≫ f = 0) :

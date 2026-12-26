@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The bookkeeping of the Lean proofs: what a lane writes, and what the integrator writes after a merge.
+"""The bookkeeping of the Lean proofs: what a branch beside others (a lane) writes, and what is written on the trunk after a merge.
 
     uv run python scripts/lean_bookkeeping.py --lane          # a lane, after a new proof: lean/proved.txt
-    uv run python scripts/lean_bookkeeping.py                 # the integrator, after a merge: everything below
+    uv run python scripts/lean_bookkeeping.py                 # on the trunk, after a merge: everything below
     uv run python scripts/lean_bookkeeping.py --what "LABEL"  # the same, with the label of the new point of the graph
     uv run python scripts/lean_bookkeeping.py --check         # exit 1 if any of it is stale
 
@@ -14,7 +14,7 @@ Three things follow from the proofs in the Lean files (`lean/README.md`, "Workin
 2. `web/content/lean-history.json`, the graph on /news/ and /progress/ (`scripts/lean_history.py`).
 3. The counts of statements and proofs in prose (`scripts/status_numbers.py`).
 
-2 and 3 are written by the integrator only. With `LANE=1` in the environment (a lane's `./check.sh`) or
+2 and 3 are written on the trunk only. With `LANE=1` in the environment (a lane's `./check.sh`) or
 `--lane`, `--check` looks at 1 alone, so a lane's check passes after a new proof without touching them; without,
 it fails until this script has run, which is how the trunk notices that it was forgotten. `CHANGELOG.md` is
 written by hand.
@@ -107,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
                 + (
                     " --lane"
                     if args.lane
-                    else " (the integrator, after a merge; a lane checks with LANE=1)"
+                    else " (on the trunk, after a merge; a lane checks with LANE=1)"
                 ),
                 file=sys.stderr,
             )

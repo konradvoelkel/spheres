@@ -8,22 +8,22 @@ import AtlasOfSpheres.Theory.MilnorWitt.MilnorComparison
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Morel's Lemma 1.12 (*`𝔸¹`-algebraic topology over a field*, manuscript, pp. 26–29) over a perfect
+Morel's Lemma 1.12 (_`𝔸¹`-algebraic topology over a field_, manuscript, pp. 26–29) over a perfect
 field `k`: the unramified sheaf of an `UnramifiedDatum` on the smooth `k`-schemes with flat
 morphisms (`UnramifiedTheory.sheaf`) extends to all morphisms.
 
-* `UnramifiedDatum.value x : M(X) → M(κ(x))`, the value of a section at **any** point `x`: the
+* `UnramifiedDatum.value x : M(X) → M(κ(x))`, the value of a section at *any* point `x`: the
   restriction of its member at the generic point below `x` along a flag of smooth divisors of
   `Spec 𝒪_{X,x}` (`MorelRestriction.lean`).
 * `UnramifiedDatum.smMap f : M(X) → M(Y)` for every morphism `f : Y → X` of smooth `k`-schemes:
   at a generic point `ζ` of `Y`, the value at `f ζ` mapped into `κ(ζ)`.
 * `value_smMap`: `value y (f^* α) = f^*(value (f y) α)`, whence functoriality.
-* **`UnramifiedDatum.sheafSm : AbSheaf k`** and
-  **`restrictFlatSheafSmIso : AbSheaf.restrictFlat k (sheafSm) ≅ sheaf k`**.
+* *`UnramifiedDatum.sheafSm : AbSheaf k`* and
+  *`restrictFlatSheafSmIso : AbSheaf.restrictFlat k (sheafSm) ≅ sheaf k`*.
 * `value_eq_specializeAtPoint`: at a point whose local ring is a discrete valuation ring the value
   is the specialization `s_v` (the property by which Morel's Lemma 1.12 characterizes the sheaf).
 
-**Where this differs from the manuscript.** Morel defines `s(i)` for a closed immersion by gluing
+*Where this differs from the manuscript.* Morel defines `s(i)` for a closed immersion by gluing
 flags over an open covering (p. 28) and `s(f) = s(Γ_f) ∘ s(pr)` through the graph. Here both are
 given at the generic points of the source, so nothing has to be glued and the schemes need not be
 separated; the graph is used for local rings only (`MorelPullback.lean`). This reorganization is
@@ -38,7 +38,7 @@ The local rings of a smooth `k`-scheme (first section) are for any field `k`. Th
 
 ## References
 
-Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: Lemma 1.12, pp. 26–29.
+Morel, _`𝔸¹`-algebraic topology over a field_, manuscript: Lemma 1.12, pp. 26–29.
 -/
 
 universe u
@@ -213,7 +213,7 @@ theorem isFractionRing_residueField_of_coheight_eq_zero {η : X.left} (hη : Ord
     AlgEquiv.ofCommutes (RingEquiv.ofBijective _ hres) fun _ ↦ rfl
   exact IsLocalization.isLocalization_of_algEquiv (nonZeroDivisors (X.left.presheaf.stalk x)) e
 
-/-- **A point of codimension one of `𝒪_{X,x}` is a point of `X`** below the generic point, with
+/-- *A point of codimension one of `𝒪_{X,x}` is a point of `X`* below the generic point, with
 the same valuation. -/
 theorem exists_isDVRPoint_valuation {η : X.left} (hη : Order.coheight η = 0) (h : η ⤳ x)
     [Algebra (X.left.presheaf.stalk x) (X.left.residueField η)]
@@ -283,7 +283,7 @@ theorem sections_mem_unramifiedOn (α : S.sections X.left) {x : X.left}
 
 variable [PerfectField k]
 
-/-- **The value of a section at any point**, computed with a generic point below it: the
+/-- *The value of a section at any point*, computed with a generic point below it: the
 restriction along a flag of smooth divisors of the local ring. -/
 def valueFrom (x : X.left) (η : MinimalPoint X.left) (h : (η : X.left) ⤳ x) :
     S.sections X.left →+ S.obj (X.left.residueField x) :=
@@ -295,7 +295,7 @@ def valueFrom (x : X.left) (η : MinimalPoint X.left) (h : (η : X.left) ⤳ x) 
       η).comp (S.sections X.left).subtype).codRestrict _ fun α ↦
         S.sections_mem_unramifiedOn α η h rfl)
 
-/-- **The value of a section at a point.** -/
+/-- *The value of a section at a point.* -/
 def value (x : X.left) : S.sections X.left →+ S.obj (X.left.residueField x) :=
   S.valueFrom x (genericBelow X x) (genericBelow_specializes X x)
 
@@ -329,7 +329,7 @@ theorem value_of_coheight_eq_zero {x : X.left} (hx : Order.coheight x = 0)
     (α : S.sections X.left) : S.value x α = α.val ⟨x, hx⟩ :=
   S.value_minimalPoint ⟨x, hx⟩ α
 
-/-- **At a point with a discrete valuation ring the value is the specialization** `s_v`, the
+/-- *At a point with a discrete valuation ring the value is the specialization* `s_v`, the
 property by which Morel's Lemma 1.12 characterizes the restriction. -/
 theorem value_eq_specializeAtPoint {x : X.left} (hx : IsDVRPoint X.left x)
     (α : S.sections X.left) : S.value x α = S.specializeAtPoint x hx α := by
@@ -392,8 +392,8 @@ def smFamily : S.sections X.left →+
   AddMonoidHom.pi fun ζ ↦
     (S.map (f.left.residueFieldMap ζ).hom).comp (S.value (f.left ζ))
 
-/-- **The member of `f^* α` at the generic point below `y` is the pullback of `α` along the map of
-local rings** at `y`. -/
+/-- *The member of `f^* α` at the generic point below `y` is the pullback of `α` along the map of
+local rings* at `y`. -/
 theorem smFamily_eq_pullback (y : Y.left) (ζ : MinimalPoint Y.left) (h : (ζ : Y.left) ⤳ y)
     [Algebra (Y.left.presheaf.stalk y) (Y.left.residueField ζ)]
     [IsFractionRing (Y.left.presheaf.stalk y) (Y.left.residueField ζ)]
@@ -467,7 +467,7 @@ theorem smFamily_mem (α : S.sections X.left) : S.smFamily f α ∈ S.sections Y
   rw [hval]
   exact (S.mem_unramifiedOn_iff _).1 (S.pullback_mem _ _ _ _) z
 
-/-- **The restriction of sections along any morphism of smooth `k`-schemes** (Morel's `s(f)`). -/
+/-- *The restriction of sections along any morphism of smooth `k`-schemes* (Morel's `s(f)`). -/
 def smMap : S.sections X.left →+ S.sections Y.left :=
   (S.smFamily f).codRestrict _ (S.smFamily_mem f)
 
@@ -476,7 +476,7 @@ theorem smMap_apply (α : S.sections X.left) (ζ : MinimalPoint Y.left) :
     (S.smMap f α).val ζ = S.map (f.left.residueFieldMap ζ).hom (S.value (f.left ζ) α) :=
   rfl
 
-/-- **The value of `f^* α` at `y` is the value of `α` at `f y`**, mapped into `κ(y)`. -/
+/-- *The value of `f^* α` at `y` is the value of `α` at `f y`*, mapped into `κ(y)`. -/
 theorem value_smMap (y : Y.left) (α : S.sections X.left) :
     S.value y (S.smMap f α) = S.map (f.left.residueFieldMap y).hom (S.value (f.left y) α) := by
   set ζ := genericBelow Y y
@@ -530,7 +530,7 @@ theorem smMap_eq_sectionsMap (hf : KeepsCodimLEOnePoints f.left) (α : S.section
 
 /-! ### The sheaf -/
 
-/-- **The presheaf of unramified sections** on the smooth `k`-schemes with all morphisms. -/
+/-- *The presheaf of unramified sections* on the smooth `k`-schemes with all morphisms. -/
 def smPresheaf : (SmSite (Spec (CommRingCat.of k)))ᵒᵖ ⥤ AddCommGrpCat.{u} where
   obj X := AddCommGrpCat.of (S.sections X.unop.left)
   map f := AddCommGrpCat.ofHom (S.smMap f.unop)
@@ -587,7 +587,7 @@ private theorem smPresheaf_hom_ext {E : AddCommGrpCat.{u}} {X Z : SmSite (Spec (
     ext
     exact pullback.condition)
 
-/-- **The presheaf on all morphisms is a Nisnevich sheaf**: the members of a Nisnevich covering
+/-- *The presheaf on all morphisms is a Nisnevich sheaf*: the members of a Nisnevich covering
 are étale, so the sheaf condition is that of the flat presheaf. -/
 theorem isSheaf_smPresheaf :
     Presheaf.IsSheaf (smNisnevichTopology (Spec (CommRingCat.of k))) S.smPresheaf := by
@@ -617,12 +617,12 @@ theorem isSheaf_smPresheaf :
     rw [op_comp, S.smPresheaf.map_comp, reassoc_of% h2]
     rfl
 
-/-- **Morel's unramified sheaf of an unramified datum on all morphisms** of smooth schemes over a
+/-- *Morel's unramified sheaf of an unramified datum on all morphisms* of smooth schemes over a
 perfect field (Lemma 1.12). -/
 def sheafSm : AbSheaf k :=
   ⟨S.smPresheaf, S.isSheaf_smPresheaf⟩
 
-/-- **Its restriction to the flat morphisms is the unramified sheaf** of the theory. -/
+/-- *Its restriction to the flat morphisms is the unramified sheaf* of the theory. -/
 def restrictFlatSheafSmIso : (AbSheaf.restrictFlat k).obj S.sheafSm ≅ S.sheaf k where
   hom := ObjectProperty.homMk S.flatPresheafIso.hom
   inv := ObjectProperty.homMk S.flatPresheafIso.inv

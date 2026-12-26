@@ -1,0 +1,144 @@
+title: Our computations and rules
+part: Computations of our own
+reason: Everything here is ours and refereed by nobody. It comes last because it uses the published tables of 
+  the stable stems and the motivic groups over the complex numbers, and nothing else uses it.
+nodes:
+  - label: com:setting
+    kind: definition
+    title: The setting
+    state: complete
+    origin: background
+  - label: inp:special-fibre
+    kind: input
+    title: The cofibre of the element tau
+    state: cited
+    origin: literature
+    sources:
+      - [GheorgheWangXu2021, 'Theorem 1.17 and Theorem 1.18 (v3, §1.3)']
+  - label: inp:boundary
+    kind: input
+    title: The boundary map of a cofibre sequence
+    state: cited
+    origin: literature
+    sources:
+      - [Ravenel2003, 'Theorem 2.3.4 with its proof (Ch. 2, §3)']
+  - label: com:ext-les
+    kind: lemma
+    title: Exact sequences of Ext groups
+    state: complete
+    origin: literature
+    uses: [inp:boundary]
+  - label: com:ext
+    kind: theorem
+    title: Tables of Ext
+    state: computed
+    origin: atlas
+    notes: [ext-tables]
+    uses: [inp:special-fibre, com:ext-les]
+  - label: com:bound
+    kind: theorem
+    title: Upper bounds for the stems 91 to 158
+    state: computed
+    origin: atlas
+    notes: [stem-bounds, stem-bounds-d3, stem-bounds-longer]
+    uses: [com:ext]
+  - label: com:bottom
+    kind: proposition
+    title: Hidden extensions forced by the cofibre of the element tau
+    state: complete
+    origin: atlas
+    notes: [hidden-bottom]
+    uses: [com:ext-les]
+  - label: com:rule-h
+    kind: proposition
+    title: Differentials on multiples of tau
+    state: sketch
+    origin: atlas
+    notes: [transport-rule-h]
+    gap: the facts about the synthetic sphere that the argument uses are not isolated and located
+  - label: com:targets
+    kind: proposition
+    title: Targets and classical differentials
+    state: complete
+    origin: atlas
+    notes: [transport-targets]
+    uses: [com:setting]
+  - label: com:rule-m
+    kind: proposition
+    title: The cofibres of 2 and of the first two Hopf maps modulo tau
+    state: complete
+    origin: atlas
+    notes: [transport-rule-m]
+    uses: [com:ext-les]
+  - label: com:rule-p
+    kind: proposition
+    title: Products by permanent cycles
+    state: complete
+    origin: atlas
+    notes: [transport-rule-p]
+  - label: com:rule-f
+    kind: proposition
+    title: Products in three cofibres
+    state: complete
+    origin: atlas
+    notes: [transport-rule-f]
+  - label: com:kervaire
+    kind: proposition
+    title: Multiples of the classes h of the next stem
+    state: complete
+    origin: atlas
+    uses: [com:setting, com:ext-les, com:rule-f]
+  - label: com:rules-e-k
+    kind: proposition
+    title: Two rules for the ledger
+    state: complete
+    origin: atlas
+    notes: [hidden-rules-e-k, hidden-targets]
+    uses: [com:bottom, com:targets]
+  - label: com:tau
+    kind: proposition
+    title: Hidden extensions by tau
+    state: complete
+    origin: atlas
+    notes: [tau-exactness, tau-squares]
+    uses: [com:setting, com:ext-les]
+  - label: com:odd
+    kind: theorem
+    title: The odd primes
+    state: computed
+    origin: atlas
+    notes: [odd-primes-tables, odd-primes-bounds]
+  - label: inp:machine-tables
+    kind: input
+    title: Six stems in published tables
+    state: cited
+    origin: literature
+    sources:
+      - [LinWangXu2024Dataset, 'S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stems 84, 91, 92, 97, 109, 110']
+      - [LinWangXu2024Machine, '§§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)']
+      - [IsaksenWangXu2023, 'Lemma 5.65 and its proof (v3, pp. 49–50)']
+      - [IsaksenWangXu2022AlgebraicNovikovData, 'algNovikov-E2.csv, line 4748']
+  - label: inp:odd-parts
+    kind: input
+    title: The odd torsion of four stems
+    state: cited
+    origin: literature
+    sources:
+      - [IsaksenWangXu2020PNAS, 'Theorem 2.1 and Table 1, row 84 (v1, p. 5)']
+      - [Ravenel2003, Tables A3.4 and A3.5; Theorems 1.1.13 and 1.1.14 (p. 5)]
+  - label: com:stems-from-tables
+    kind: theorem
+    title: Six stable stems read from published tables
+    state: complete
+    origin: atlas
+    atlas: [classical_stable_pi_84_lwx, classical_stable_pi_91_lwx, classical_stable_pi_92_lwx, 
+          classical_stable_pi_97_lwx, classical_stable_pi_109_two_primary_lwx, 
+          classical_stable_pi_110_two_primary_lwx]
+    uses: [com:ext, inp:machine-tables, inp:odd-parts]
+  - label: com:toda-65
+    kind: theorem
+    title: A group of the 9-sphere at the prime 3
+    state: sketch
+    origin: atlas
+    atlas: [toda_pi_65_s_9_three_primary]
+    gap: that the image of the double suspension is no larger is read from the lists of Toda, not derived

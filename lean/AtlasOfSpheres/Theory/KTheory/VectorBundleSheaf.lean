@@ -98,7 +98,7 @@ theorem eq_zero_of_pullback_eq_zero {X : Scheme.{u}} {M N : X.Modules} (g : M �
 -- reached only by unfolding a type. The common cause of the other options of this kind (`@Smooth`
 -- as a `MorphismProperty`, see `smoothMorphisms`) does not apply here.
 set_option backward.isDefEq.respectTransparency.types false in
-/-- **A bundle is a subobject of the product of its trivializations.** -/
+/-- *A bundle is a subobject of the product of its trivializations.* -/
 theorem exists_mono_trivializationProduct {X : Scheme.{u}} (M : X.Modules)
     (hM : Scheme.Modules.isFiniteLocallyFree X M) :
     ∃ (d : TrivializationData X) (m : M ⟶ trivializationProduct d), Mono m := by
@@ -124,7 +124,7 @@ theorem exists_mono_trivializationProduct {X : Scheme.{u}} (M : X.Modules)
     rw [h, (adj x).homEquiv_unit, Functor.map_zero, comp_zero]
   exact (cancel_mono (φ' x).hom).1 (by rw [h₂, zero_comp])
 
-/-- **The vector bundles on a scheme form an essentially small category.** -/
+/-- *The vector bundles on a scheme form an essentially small category.* -/
 instance essentiallySmall_vectorBundles (X : Scheme.{u}) :
     EssentiallySmall.{u} (FiniteLocallyFreeSheaf X) := by
   refine (essentiallySmall_iff _).2 ⟨?_, inferInstance⟩
@@ -207,7 +207,7 @@ instance small_vectorBundleK (n : ℕ) (X : Scheme.{u}) : Small.{u} (VectorBundl
 
 /-! ## The presheaf and the sheaf -/
 
-/-- **`X ↦ K_{n+1}(X)` as a presheaf of abelian groups in the universe of the schemes.** -/
+/-- *`X ↦ K_{n+1}(X)` as a presheaf of abelian groups in the universe of the schemes.* -/
 noncomputable def vectorBundleKPresheaf (n : ℕ) : Scheme.{u}ᵒᵖ ⥤ AddCommGrpCat.{u} where
   obj X := AddCommGrpCat.of (Shrink.{u} (VectorBundleK (n + 1) X.unop))
   map {X Y} f := AddCommGrpCat.ofHom
@@ -229,7 +229,7 @@ noncomputable def vectorBundleKPresheafObjEquiv (n : ℕ) (X : Scheme.{u}) :
 noncomputable def smFtFunctions (S : Scheme.{u}) : (SmFtSite S)ᵒᵖ ⥤ CommRingCat.{u} :=
   (SmFtSite.toSm S ⋙ SmSite.toScheme S).op ⋙ Scheme.Γ
 
-/-- **The sheaf `𝐊^Q_{n+1}`**: the Nisnevich sheaf on the smooth `S`-schemes of Quillen's
+/-- *The sheaf `𝐊^Q_{n+1}`*: the Nisnevich sheaf on the smooth `S`-schemes of Quillen's
 `K_{n+1}` of vector bundles. -/
 noncomputable def vectorBundleKSheaf (S : Scheme.{u}) (n : ℕ) : AbSheafOn S :=
   (presheafToSheaf (smNisnevichTopology S) AddCommGrpCat.{u}).obj

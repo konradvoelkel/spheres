@@ -30,12 +30,12 @@ namespace AtlasOfSpheres
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
 
-/-- **A linear isometry of determinant $-1$ acts on the top homotopy group of the sphere by
-inversion.** Let $S$ be the unit sphere of a real inner product space of dimension $n + 3$ and
-$f$ a linear isometry of $E$ with $\det f = -1$ that fixes the point $y$ of $S$; then
-$f_* a = a^{-1}$ on $\pi_{n+2}(S, y)$.
+/-- *A linear isometry of determinant $`-1` acts on the top homotopy group of the sphere by
+inversion.* Let $`S` be the unit sphere of a real inner product space of dimension $`n + 3` and
+$`f` a linear isometry of $`E` with $`\det f = -1` that fixes the point $`y` of $`S`; then
+$`f_* a = a^{-1}` on $`\pi_{n+2}(S, y)`.
 
-Proof: the case $\det f = -1$ of `TauCeti.homotopyGroupMap_unitSphereMap`, by which $f$ acts by
+Proof: the case $`\det f = -1` of `TauCeti.homotopyGroupMap_unitSphereMap`, by which $`f` acts by
 the sign of its determinant. -/
 theorem homotopyGroupMap_unitSphereMap_eq_inv (hE : finrank ℝ E = n + 3) (f : E →ₗᵢ[ℝ] E)
     (hdet : LinearMap.det f.toLinearMap = -1) {y : sphere (0 : E) 1}
@@ -44,8 +44,8 @@ theorem homotopyGroupMap_unitSphereMap_eq_inv (hE : finrank ℝ E = n + 3) (f : 
       C(sphere (0 : E) 1, sphere (0 : E) 1)) hy a = a⁻¹ :=
   (homotopyGroupMap_unitSphereMap hE f hy a).trans (by simp [hdet])
 
-/-- The same for the spheres of the atlas: a linear isometry of $\mathbb{R}^{n+3}$ of determinant
-$-1$ that fixes the base point acts on $\pi_{n+2}(S^{n+2})$ by inversion. -/
+/-- The same for the spheres of the atlas: a linear isometry of $`\mathbb{R}^{n+3}` of determinant
+$`-1` that fixes the base point acts on $`\pi_{n+2}(S^{n+2})` by inversion. -/
 theorem spherePi_map_unitSphereMap_eq_inv (n : ℕ)
     (f : EuclideanSpace ℝ (Fin (n + 3)) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (n + 3)))
     (hdet : LinearMap.det f.toLinearMap = -1)

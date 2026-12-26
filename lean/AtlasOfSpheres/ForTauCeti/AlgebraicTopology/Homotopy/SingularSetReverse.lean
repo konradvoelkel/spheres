@@ -56,8 +56,8 @@ namespace TopCat
 
 variable (X : TopCat.{u}) (x : X) (n : ℕ)
 
-/-- **The simplicial homotopy groups of the singular simplicial set of `X` are the homotopy groups
-of `X`, as groups and in every positive degree**: a pointed simplex `Δⁿ⁺¹ → X` goes to the class of
+/-- *The simplicial homotopy groups of the singular simplicial set of `X` are the homotopy groups
+of `X`, as groups and in every positive degree*: a pointed simplex `Δⁿ⁺¹ → X` goes to the class of
 the generalized loop `t ↦ σ (q (1 - tₙ, …, 1 - t₀))`, with `q : Iⁿ⁺¹ → Δⁿ⁺¹` TauCeti's quotient
 map. -/
 def toSSetPiMulEquivHomotopyGroupReverse :

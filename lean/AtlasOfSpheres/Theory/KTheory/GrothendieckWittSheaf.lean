@@ -62,7 +62,7 @@ noncomputable def RepComplexData.complex (k : RepComplexData C c) : HomologicalC
   shape := k.2.1
   d_comp_d' := k.2.2
 
-/-- **Complexes over an essentially small category form an essentially small category.** -/
+/-- *Complexes over an essentially small category form an essentially small category.* -/
 theorem essentiallySmall_homologicalComplex [Small.{w} ι] [EssentiallySmall.{w} C] :
     EssentiallySmall.{w} (HomologicalComplex C c) := by
   refine (essentiallySmall_iff _).2 ⟨?_, inferInstance⟩
@@ -131,12 +131,12 @@ theorem exists_repClass (N : AddSubgroup (FreeAddCommGroup 𝓔.SymmetricSpace))
   rw [repClass, dite_eq_left hq]
   exact ((QuotientAddGroup.eq_iff_sub_mem).2 (hN (𝓔.restrictIso_mem p _))).symm
 
-/-- **`GW₀` of an essentially small category is small.** -/
+/-- *`GW₀` of an essentially small category is small.* -/
 theorem small_GW0 : Small.{w} 𝓔.GW0 :=
   small_quotient_freeAddCommGroup _ (𝓔.repClass _) (𝓔.exists_repClass _
     (fun _ h ↦ AddSubgroup.subset_closure (Or.inl h)))
 
-/-- **`W₀` of an essentially small category is small.** -/
+/-- *`W₀` of an essentially small category is small.* -/
 theorem small_W0 : Small.{w} 𝓔.W0 :=
   small_quotient_freeAddCommGroup _ (𝓔.repClass _) (𝓔.exists_repClass _
     (fun _ h ↦ AddSubgroup.subset_closure (Or.inl h)))
@@ -185,27 +185,27 @@ instance (j : ℤ) (X : Scheme.{u}ᵒᵖ) : Small.{u} ((gw0ShiftedPresheaf j).ob
 instance (j : ℤ) (X : Scheme.{u}ᵒᵖ) : Small.{u} ((wShiftedPresheaf j).obj X) :=
   small_WShifted X.unop j
 
-/-- **`X ↦ GW^{[j]}_0(X)`** as a presheaf in `AddCommGrpCat.{u}`. -/
+/-- *`X ↦ GW^{[j]}_0(X)`* as a presheaf in `AddCommGrpCat.{u}`. -/
 noncomputable def gw0ShiftedPresheafSmall (j : ℤ) : Scheme.{u}ᵒᵖ ⥤ AddCommGrpCat.{u} :=
   shrinkPresheaf (gw0ShiftedPresheaf j)
 
-/-- **`X ↦ W^{[j]}(X)`** as a presheaf in `AddCommGrpCat.{u}`. -/
+/-- *`X ↦ W^{[j]}(X)`* as a presheaf in `AddCommGrpCat.{u}`. -/
 noncomputable def wShiftedPresheafSmall (j : ℤ) : Scheme.{u}ᵒᵖ ⥤ AddCommGrpCat.{u} :=
   shrinkPresheaf (wShiftedPresheaf j)
 
-/-- **The sheaf `𝐆𝐖^{[j]}_0`**: the Nisnevich sheaf on the smooth `S`-schemes associated to
+/-- *The sheaf `𝐆𝐖^{[j]}_0`*: the Nisnevich sheaf on the smooth `S`-schemes associated to
 `X ↦ GW^{[j]}_0(X)`. -/
 noncomputable def gw0ShiftedSheaf (S : Scheme.{u}) (j : ℤ) : AbSheafOn S :=
   (presheafToSheaf (smNisnevichTopology S) AddCommGrpCat.{u}).obj
     ((SmSite.toScheme S).op ⋙ gw0ShiftedPresheafSmall j)
 
-/-- **The sheaf `𝐖^{[j]}`**: the Nisnevich sheaf on the smooth `S`-schemes associated to
+/-- *The sheaf `𝐖^{[j]}`*: the Nisnevich sheaf on the smooth `S`-schemes associated to
 `X ↦ W^{[j]}(X)`. -/
 noncomputable def wShiftedSheaf (S : Scheme.{u}) (j : ℤ) : AbSheafOn S :=
   (presheafToSheaf (smNisnevichTopology S) AddCommGrpCat.{u}).obj
     ((SmSite.toScheme S).op ⋙ wShiftedPresheafSmall j)
 
-/-- **`𝐆𝐖^j_n` for `n ≤ 0`**: the sheaf of `GW^{[j]}_0` for `n = 0`, of `W^{[j - n]}` for
+/-- *`𝐆𝐖^j_n` for `n ≤ 0`*: the sheaf of `GW^{[j]}_0` for `n = 0`, of `W^{[j - n]}` for
 `n < 0`. For `n < 0` this is a definition, not Schlichting's negative hermitian K-theory; the two
 agree on regular schemes with `2` invertible by his Proposition 6.3 (arXiv:1209.0848v3), which is
 not formalized here. For `n > 0` the value is not meaningful (it is the sheaf for `n = 0`); the
@@ -221,7 +221,7 @@ theorem gwSheafNonpos_of_neg (S : Scheme.{u}) (j : ℤ) {n : ℤ} (hn : n < 0) :
     gwSheafNonpos S j n = wShiftedSheaf S (j - n) := by
   simp [gwSheafNonpos, hn]
 
-/-- **The test of the definition, as a statement** (neither proved nor assumed): over a perfect
+/-- *The test of the definition, as a statement* (neither proved nor assumed): over a perfect
 field `k` of characteristic not `2`, the sheaf `𝐆𝐖^0_0` of the Grothendieck–Witt groups of symmetric
 bounded complexes of vector bundles is the sheaf `GWSm k` (`K^{MW}_0`, Morel). -/
 def GW00EqGWSm : Prop :=

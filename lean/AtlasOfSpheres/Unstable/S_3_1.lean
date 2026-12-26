@@ -11,22 +11,22 @@ namespace AtlasOfSpheres.Unstable
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: abh_pi_5_2_of_s_3_1_c  sha256:2e412917bb4d0193
-/-- Atlas `abh_pi_5_2_of_s_3_1_c`: $\pi_{5,2}(S^2_s\wedge\mathbb{G}_m)$ over $\mathbb{C}$.
-Status proved; verification citation_checked; base \mathbb{C} (requires: none).
+-- ATLAS-STUB-BEGIN: abh_pi_5_2_of_s_3_1_c  sha256:818b3e170ef20b29
+/-- Atlas `abh_pi_5_2_of_s_3_1_c`: $`\pi_{5,2}(S^2_s\wedge\mathbb{G}_m)` over $`\mathbb{C}`.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
 Value: Z/2.
-See https://spheres.konradvoelkel.com/motivic-unstable/e/abh_pi_5_2_of_s_3_1_c/ -/
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/abh_pi_5_2_of_s_3_1_c/). -/
 theorem abh_pi_5_2_of_s_3_1_c :
     Nonempty ((UnstablePi ℂ (MotSphere ℂ 3 1) 5 2).sections ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: abh_pi_5_2_of_s_3_1_c
 
--- ATLAS-STUB-BEGIN: abh_pi_6_3_of_s_3_1_c  sha256:8868c32bf097df1c
-/-- Atlas `abh_pi_6_3_of_s_3_1_c`: $\pi_{6,3}(S^2_s\wedge\mathbb{G}_m)$ over $\mathbb{C}$.
-Status proved; verification citation_checked; base \mathbb{C} (requires: none).
+-- ATLAS-STUB-BEGIN: abh_pi_6_3_of_s_3_1_c  sha256:61885ed553592568
+/-- Atlas `abh_pi_6_3_of_s_3_1_c`: $`\pi_{6,3}(S^2_s\wedge\mathbb{G}_m)` over $`\mathbb{C}`.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
 Value: Z/12.
-See https://spheres.konradvoelkel.com/motivic-unstable/e/abh_pi_6_3_of_s_3_1_c/ -/
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/abh_pi_6_3_of_s_3_1_c/). -/
 theorem abh_pi_6_3_of_s_3_1_c :
     Nonempty ((UnstablePi ℂ (MotSphere ℂ 3 1) 6 3).sections ≃+ ZMod 12) := by
 -- ATLAS-PROOF (human-owned below this line)

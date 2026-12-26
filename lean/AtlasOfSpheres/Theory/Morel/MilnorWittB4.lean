@@ -9,8 +9,8 @@ import AtlasOfSpheres.Theory.MilnorWitt.MilnorWittToMilnor
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-`milnorWittResidueTheory.B4` is **Morel's Theorem 2.27** (*`𝔸¹`-algebraic topology over a
-field*, manuscript, p. 77) for every discrete valuation of every field, in every characteristic;
+`milnorWittResidueTheory.B4` is *Morel's Theorem 2.27* (_`𝔸¹`-algebraic topology over a
+field_, manuscript, p. 77) for every discrete valuation of every field, in every characteristic;
 `milnorResidueTheory.B4` follows from it through `K^{MW}_* → K^M_*`, the quotient by `η`
 (Lemma 2.32 and Example 2.33, p. 84). Both are theorems; the property is `ResidueTheory.B4` of
 `MorelB4.lean`.
@@ -35,9 +35,9 @@ namespace AtlasOfSpheres
 
 namespace MilnorWittK
 
-/-! ### Symbols at `v[T]` -/
+/-! ## Symbols at `v[T]` -/
 
-/-- **The specialization at a lift** sends the symbol of `ev a` to the symbol of `red a`. -/
+/-- *The specialization at a lift* sends the symbol of `ev a` to the symbol of `red a`. -/
 theorem map_milnorWittSpecialization_sym_of_isLift {R L K : Type*} [CommRing R] [Field L] [Field K]
     {ev : R →+* L} {red : R →+* K} {ϖ : R} {u : Valuation L ℤᵐ⁰}
     {ι : IsLocalRing.ResidueField u.valuationSubring →+* K} (h : IsLift ev red ϖ u ι)
@@ -124,7 +124,7 @@ theorem map_specialization_mem_symSubring {d : ℕ}
 
 end GaussUnits
 
-/-! ### The computation of `∂_Q ∘ ∂_{v[T]}` -/
+/-! ## The computation of `∂_Q ∘ ∂_{v[T]}` -/
 
 section Boundary
 
@@ -374,7 +374,7 @@ private theorem closure_insert_pointUnits (hcase : ¬ Q.1 ∣ resPoly v P ∨
   rw [Set.mem_insert_iff, or_comm]
   exact or_congr Iff.rfl ⟨fun h ↦ h ▸ hπ', fun h ↦ Units.ext (h.trans hπ'.symm)⟩
 
-/-- **The computation of Theorem 2.27.** A map `Ψ` that has the values of `∂_Q ∘ ∂_{v[T]}` on the
+/-- *The computation of Theorem 2.27.* A map `Ψ` that has the values of `∂_Q ∘ ∂_{v[T]}` on the
 classes `[P] b` and `[P] [ϖ] b`, `b` symbols of low degree, computes it on every class whose
 residues vanish away from `P`. -/
 theorem mwBoundary_eq_apply (hcase : ¬ Q.1 ∣ resPoly v P ∨
@@ -436,7 +436,7 @@ theorem mwBoundary_eq_apply (hcase : ¬ Q.1 ∣ resPoly v P ∨
 
 end Boundary
 
-/-! ### The induction -/
+/-! ## The induction -/
 
 section Theorem
 
@@ -596,7 +596,7 @@ private theorem eps_mem_units :
   eps_mem_symSubring (by
     rw [Set.mem_ofPred_eq, Units.val_neg, Q.valuation.ord_neg, Units.val_one, Q.valuation.ord_one])
 
-/-- **Theorem 2.27 (i)**, for the points of degree less than `d`. -/
+/-- *Theorem 2.27 (i)*, for the points of degree less than `d`. -/
 theorem vanishesBelow (d : ℕ) : VanishesBelow Q hu d := by
   induction d using Nat.strong_induction_on with
   | _ d ih =>
@@ -630,14 +630,14 @@ variable {P : v.valuationSubring[X]} {Pm : MonicIrreducible F} {c : F}
 
 include hP hprim
 
-/-- **Theorem 2.27 (i)**: `∂_Q ∘ ∂_{v[T]}` vanishes on the classes supported at `P` if `Q` does
+/-- *Theorem 2.27 (i)*: `∂_Q ∘ ∂_{v[T]}` vanishes on the classes supported at `P` if `Q` does
 not divide `P` mod `ϖ`. -/
 theorem mwBoundary_eq_zero (hQP : ¬ Q.1 ∣ resPoly v P) (x : MilnorWittK (RatFunc F))
     (hx : ∀ R : MonicIrreducible F, R ≠ Pm → morelResidue R.valuation R.unit R.ord_unit x = 0) :
     mwBoundary hu Q x = 0 :=
   vanishesBelow hϖ hu Q (P.natDegree + 1) Pm ⟨P, c, hP, hprim, Nat.lt_succ_self _, hQP⟩ x hx
 
-/-- **Theorem 2.27 (ii)**: if `P = Q R` mod `ϖ` with `Q ∤ R`, then on the classes supported at
+/-- *Theorem 2.27 (ii)*: if `P = Q R` mod `ϖ` with `Q ∤ R`, then on the classes supported at
 `P`, `∂_Q ∘ ∂_{v[T]} = -⟨-R̄⟩ ∂_Q^ϖ ∘ ∂_P`. -/
 theorem mwBoundary_eq_neg {R : (IsLocalRing.ResidueField v.valuationSubring)[X]}
     (hPQ : resPoly v P = Q.1 * R) (hQR : ¬ Q.1 ∣ R)
@@ -693,7 +693,7 @@ end Theorem
 
 end MilnorWittK
 
-/-! ### The axiom -/
+/-! ## The axiom -/
 
 open MilnorWittK
 
@@ -716,13 +716,13 @@ private theorem milnorWittResidueTheory.b4At {F : Type u} [Field F] (v : Valuati
     exact mwBoundary_eq_neg hϖ hu Q hP hprim hPQ hQR hw a ha p hp hpP _ fun P' hP' ↦
       congrArg Subtype.val (hx P' hP')
 
-/-- **Morel's Theorem 2.27**: Milnor–Witt K-theory satisfies axiom (B4), for every discrete
+/-- *Morel's Theorem 2.27*: Milnor–Witt K-theory satisfies axiom (B4), for every discrete
 valuation of every field. -/
 theorem milnorWittResidueTheory.B4 : milnorWittResidueTheory.{u}.B4 :=
   ResidueTheory.B4_of_infinite _ milnorWittResidueTheory.HA fun _ _ v _ ↦
     milnorWittResidueTheory.b4At v
 
-/-! ### Milnor K-theory -/
+/-! ## Milnor K-theory -/
 
 /-- Milnor K-theory satisfies axiom (B4): it is the quotient of `K^{MW}_*` by `η` (Morel,
 Lemma 2.32 and Example 2.33). -/

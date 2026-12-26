@@ -52,7 +52,7 @@ namespace MotSpaceFtOn
 
 open SPsh PtSSet
 
-/-! ### Extensions to the fibrant replacement -/
+/-! ## Extensions to the fibrant replacement -/
 
 /-- The map `X ⟶ R X` to the fibrant replacement, a map of pointed spaces. -/
 def toFibrantReplacement (X : MotSpaceFtOn S) : X ⟶ X.fibrantReplacement :=
@@ -79,7 +79,7 @@ lemma toFibrantReplacement_lift (X W : MotSpaceFtOn S)
     X.toFibrantReplacement ≫ fibrantReplacementLift X W hW τ = τ :=
   (motivicFrame S).toPointedFibrantReplacement_lift X W hW τ
 
-/-! ### The tautological section of `𝔾ₘ` -/
+/-! ## The tautological section of `𝔾ₘ` -/
 
 variable (S) in
 /-- `𝔾ₘ`, pointed at `1`, on the smooth schemes of finite type. -/
@@ -106,7 +106,7 @@ lemma gmTaut_gmRestrict : gmTaut S ≫ gmRestrict (gm S) = 0 := by
   refine (ofVertex_comp _ _).trans ((congrArg ofVertex ?_).trans (ofVertex_point _))
   exact MorphismProperty.Over.Hom.ext (gmSec_fst V.unop.str)
 
-/-! ### The adjoint of a map `A ∧ 𝔾ₘ ⟶ Z` -/
+/-! ## The adjoint of a map `A ∧ 𝔾ₘ ⟶ Z` -/
 
 /-- Restriction along the projection `𝔾ₘ × V ⟶ V`. -/
 def gmPull (A : MotSpaceFtOn S) : A ⟶ (gmShift S).obj A :=
@@ -150,7 +150,7 @@ lemma gmAdjoint_gmRestrict {A Z : MotSpaceFtOn S} (σ : A ⊗ gm S ⟶ Z) :
     ((Category.assoc _ _ _).symm.trans ((congrArg (· ≫ σ.app V) h3).trans zero_comp))).trans ?_
   exact (congrArg (fun m ↦ (gmPull A).app V ≫ m) comp_zero).trans comp_zero
 
-/-! ### The map to `Ω^{2,1}` and its extension to the fibrant replacement -/
+/-! ## The map to `Ω^{2,1}` and its extension to the fibrant replacement -/
 
 /-- The adjoint of a map `K ∧ E ⟶ F` from the smash product with a constant pointed simplicial
 set: `E ⟶ Map_*(K, F)`, objectwise by TauCeti's adjunction (the frame's `SPshFrame.curryConst`). -/

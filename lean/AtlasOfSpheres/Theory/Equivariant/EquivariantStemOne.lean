@@ -17,20 +17,20 @@ reduced to one statement, `C2StemOneIsTorsion (2k+1)`, which is not proved here.
 
 ## Main results
 
-* `C2StemOneIsTorsion w`: **the hypothesis**, that the stable stem `π^{C₂}_{1,w}` is a torsion
+* `C2StemOneIsTorsion w`: *the hypothesis*, that the stable stem `π^{C₂}_{1,w}` is a torsion
   group. A definition, not an axiom: the theorems below take it as an argument.
 * `c2StemOneIsTorsion_three`: it holds for `w = 3`, as `π^{C₂}_{1,3} ≅ ℤ/2`.
 * `surjective_signFiberMapHom_sphere_self` and `exists_mul_self_of_signFiberMapHom_sphere_self`:
   the hypotheses `hsurj` and `hker`, for an index type with `p - 2k - 1` elements and `k ≥ 1`:
   `i : π_p(Sᵖ) → π^{C₂}_{p,2k+1}(S^{p,0})` is onto, and its kernel are the squares.
 * `surjective_signFiberMapHom_sphere_succ`: the third hypothesis `hsurj'`, one degree higher,
-  **if `π^{C₂}_{1,2k+1}` is a torsion group**.
-* `c2Pi_zero_succ_of_odd`: **`π^{C₂}_{p+1,2k+2}(S^{p,0}) ≅ ℤ/2 × ℤ/2` for odd `k` and
-  `p ≥ 2k + 3`, if `π^{C₂}_{1,2k+1}` is a torsion group**; and `c2StablePi_one_of_odd`: **the
-  stable stem `π^{C₂}_{1,2k+2} ≅ ℤ/2 × ℤ/2` under the same hypothesis**.
-* Weight `4`, where the hypothesis holds: `c2Pi_zero_four_succ`, **`π^{C₂}_{p+1,4}(S^{p,0}) ≅
-  ℤ/2 × ℤ/2` for `p ≥ 5`**, and `c2StablePi_one_four`, **the stable stem
-  `π^{C₂}_{1,4} ≅ ℤ/2 × ℤ/2`** (Araki–Iriye write `π^S_{4,-3}`): the cohomotopy group
+  *if `π^{C₂}_{1,2k+1}` is a torsion group*.
+* `c2Pi_zero_succ_of_odd`: *`π^{C₂}_{p+1,2k+2}(S^{p,0}) ≅ ℤ/2 × ℤ/2` for odd `k` and
+  `p ≥ 2k + 3`, if `π^{C₂}_{1,2k+1}` is a torsion group*; and `c2StablePi_one_of_odd`: *the
+  stable stem `π^{C₂}_{1,2k+2} ≅ ℤ/2 × ℤ/2` under the same hypothesis*.
+* Weight `4`, where the hypothesis holds: `c2Pi_zero_four_succ`, *`π^{C₂}_{p+1,4}(S^{p,0}) ≅
+  ℤ/2 × ℤ/2` for `p ≥ 5`*, and `c2StablePi_one_four`, *the stable stem
+  `π^{C₂}_{1,4} ≅ ℤ/2 × ℤ/2`* (Araki–Iriye write `π^S_{4,-3}`): the cohomotopy group
   `[Σ^{p-2} RP³, Sᵖ]`, an extension of `π^{C₂}_{0,3} = ℤ/2` by `π_{p+1}(Sᵖ) = ℤ/2`, which splits.
 * `c2Pi_zero_four_add_two` and `c2StablePi_two_four`: one degree higher the extension splits as
   well: `π^{C₂}_{2,4} ≅ ℤ/2 × K`, where `K` is the image of `π_{p+2}(Sᵖ)`.
@@ -78,7 +78,7 @@ open RepSphere
 
 /-! ## The hypothesis -/
 
-/-- **The stable stem `π^{C₂}_{1,w}` is a torsion group**: every element has finite order. The one
+/-- *The stable stem `π^{C₂}_{1,w}` is a torsion group*: every element has finite order. The one
 hypothesis of `c2StablePi_one_of_odd`; proved here for `w = 3` only. -/
 def C2StemOneIsTorsion (w : ℤ) : Prop :=
   IsAddTorsion (C2StablePi 1 w)
@@ -92,8 +92,8 @@ theorem c2StemOneIsTorsion_three : C2StemOneIsTorsion 3 := by
 /-! ## Algebra -/
 
 /-- A homomorphism from a group isomorphic to `ℤ` onto a group isomorphic to `ℤ/2` has only
-squares in its kernel. Proof: read in `ℤ` and `ℤ/2` it is $n \mapsto n \cdot F(1)$ with
-$F(1) = 1$, as it is surjective; so the kernel is the even numbers. -/
+squares in its kernel. Proof: read in `ℤ` and `ℤ/2` it is $`n \mapsto n \cdot F(1)` with
+$`F(1) = 1`, as it is surjective; so the kernel is the even numbers. -/
 theorem exists_mul_self_of_map_eq_one {G H : Type*} [Group G] [Group H] (f : G →* H)
     (hf : Function.Surjective f) (e : Additive G ≃+ ℤ) (e' : Additive H ≃+ ZMod 2) (g : G)
     (hg : f g = 1) : ∃ c, g = c * c := by
@@ -178,7 +178,7 @@ theorem nonempty_addEquiv_signMaps_two_mul (hk : 1 ≤ k) (hM : Fintype.card M +
     exact nonempty_addEquiv_signMaps_add_two_of_even p (2 * k - 2) ⟨k - 1, by omega⟩ (by omega)
   exact key _ (by omega)
 
-/-- **`hsurj` for the sphere: `π_p(Sᵖ) → π^{C₂}_{p,2k+1}(S^{p,0})` is onto**, for an index type
+/-- *`hsurj` for the sphere: `π_p(Sᵖ) → π^{C₂}_{p,2k+1}(S^{p,0})` is onto*, for an index type
 `M` with `p - 2k - 1` elements. Proof: the next group of the exact sequence is
 `π^{C₂}_{p-1,2k}(S^{p,0}) = 0`. -/
 theorem surjective_signFiberMapHom_sphere_self (hM : Fintype.card M + (2 * k + 1) = p) :
@@ -186,8 +186,8 @@ theorem surjective_signFiberMapHom_sphere_self (hM : Fintype.card M + (2 * k + 1
   (isFiberSequence_restrictEquator hX (2 * k)).surjective_map_incl (signFiberIncl_const hX (2 * k))
     (subsingleton_signMaps_of_lt p M (2 * k) (by omega))
 
-/-- **`hker` for the sphere: the kernel of `π_p(Sᵖ) → π^{C₂}_{p,2k+1}(S^{p,0})` are the
-squares**, for `k ≥ 1` and an index type `M` with `p - 2k - 1` elements. Proof: the map goes from
+/-- *`hker` for the sphere: the kernel of `π_p(Sᵖ) → π^{C₂}_{p,2k+1}(S^{p,0})` are the
+squares*, for `k ≥ 1` and an index type `M` with `p - 2k - 1` elements. Proof: the map goes from
 a group isomorphic to `ℤ` onto a group isomorphic to `ℤ/2`. -/
 theorem exists_mul_self_of_signFiberMapHom_sphere_self (hk : 1 ≤ k)
     (hM : Fintype.card M + (2 * k + 1) = p) (a)
@@ -199,8 +199,8 @@ theorem exists_mul_self_of_signFiberMapHom_sphere_self (hk : 1 ≤ k)
   exact exists_mul_self_of_map_eq_one _ (surjective_signFiberMapHom_sphere_self p k hM)
     ((trivLoopMulEquiv p M (2 * k + 1) p hM).toAdditive.trans e0) eT a ha
 
-/-- **`hsurj'` for the sphere, from the torsion hypothesis:
-`π_{p+1}(Sᵖ) → π^{C₂}_{p+1,2k+1}(S^{p,0})` is onto if `π^{C₂}_{1,2k+1}` is a torsion group**, for
+/-- *`hsurj'` for the sphere, from the torsion hypothesis:
+`π_{p+1}(Sᵖ) → π^{C₂}_{p+1,2k+1}(S^{p,0})` is onto if `π^{C₂}_{1,2k+1}` is a torsion group*, for
 `k ≥ 1`, `p ≥ 3` and an index type `M` with `p - 2k` elements. Proof: the restriction goes to
 `π^{C₂}_{p,2k}(S^{p,0}) ≅ ℤ` and kills every element of finite order; exactness. -/
 theorem surjective_signFiberMapHom_sphere_succ (hk : 1 ≤ k) (hp : 3 ≤ p)
@@ -223,7 +223,7 @@ theorem surjective_signFiberMapHom_sphere_succ (hk : 1 ≤ k) (hp : 3 ≤ p)
     (eq_one_of_isOfFinOrder_of_addEquiv_int e2
       (MonoidHom.isOfFinOrder (signRestrictHom (N := M) hX (2 * k)) hc))
 
-/-- **`π^{C₂}_{p+1,2k+2}(S^{p,0}) ≅ ℤ/2 × ℤ/2`** for odd `k`, an index type `M` with
+/-- *`π^{C₂}_{p+1,2k+2}(S^{p,0}) ≅ ℤ/2 × ℤ/2`* for odd `k`, an index type `M` with
 `p - 2k - 1 ≥ 2` elements, and if `π^{C₂}_{1,2k+1}` is a torsion group. Proof: the general
 splitting `nonempty_mulEquiv_signMaps_of_odd` gives `π^{C₂}_{p,2k+1}(S^{p,0}) × π_{p+1}(Sᵖ)`, and
 both factors are `ℤ/2`; its three hypotheses are the three lemmas above. -/
@@ -245,8 +245,8 @@ theorem nonempty_addEquiv_signMaps_of_odd_succ [Nontrivial M] {k : ℕ} (hk : Od
   exact ⟨(E.symm.toAdditive.trans (AddEquiv.prodAdditive _ _)).trans (eT.prodCongr eL)⟩
 
 omit [Fintype M] [DecidableEq M] [Nonempty M] in
-/-- **`π^{C₂}_{p+1,2k+2}(S^{p,0}) ≅ ℤ/2 × ℤ/2` for odd `k` and `p ≥ 2k + 3`, if `π^{C₂}_{1,2k+1}` is
-a torsion group.** -/
+/-- *`π^{C₂}_{p+1,2k+2}(S^{p,0}) ≅ ℤ/2 × ℤ/2` for odd `k` and `p ≥ 2k + 3`, if `π^{C₂}_{1,2k+1}` is
+a torsion group.* -/
 theorem c2Pi_zero_succ_of_odd {k : ℕ} (hk : Odd k) (hp : 2 * k + 3 ≤ p)
     (hT : C2StemOneIsTorsion (2 * k + 1)) [NeZero (p + 1 - (2 * k + 1 + 1))] :
     Nonempty (Additive (C2Pi p 0 (p + 1) (2 * k + 1 + 1)) ≃+ ZMod 2 × ZMod 2) :=
@@ -259,7 +259,7 @@ end Sphere
 
 /-! ## The stable stems -/
 
-/-- **`π^{C₂}_{1,2k+2} ≅ ℤ/2 × ℤ/2` for odd `k`, if `π^{C₂}_{1,2k+1}` is a torsion group**: the
+/-- *`π^{C₂}_{1,2k+2} ≅ ℤ/2 × ℤ/2` for odd `k`, if `π^{C₂}_{1,2k+1}` is a torsion group*: the
 group `π^{C₂}_{2k+4,2k+2}(S^{2k+3,0})` lies in the stable range. For `k = 1` the hypothesis is
 `c2StemOneIsTorsion_three`, and the theorem is `c2StablePi_one_four`. -/
 theorem c2StablePi_one_of_odd {k : ℕ} (hk : Odd k) (hT : C2StemOneIsTorsion (2 * k + 1)) :
@@ -290,7 +290,7 @@ theorem nonempty_addEquiv_signMaps_three_succ (hp : 4 ≤ p) (hM : Fintype.card 
   obtain ⟨e⟩ := c2Pi_zero_three_succ p hp
   exact ⟨(HomotopyGroup.congrMulEquiv (Fintype.equivFinOfCardEq hM)).toAdditive.trans e⟩
 
-/-- **`π^{C₂}_{p+2,4}(S^{p,0}) ≅ ℤ/2 × K`**, for `p ≥ 4` and an index type `M` with `p - 2 ≥ 2`
+/-- *`π^{C₂}_{p+2,4}(S^{p,0}) ≅ ℤ/2 × K`*, for `p ≥ 4` and an index type `M` with `p - 2 ≥ 2`
 elements, where `K` is the kernel of the restriction to `π^{C₂}_{p+1,3}(S^{p,0})`, the image of
 `π_{p+2}(Sᵖ)`. Proof: the general splitting `nonempty_mulEquiv_signMaps_four_ker`; its hypothesis
 `hsurj` is `surjective_signFiberMapHom_sphere_succ` for `k = 1` (with
@@ -317,7 +317,7 @@ theorem nonempty_addEquiv_signMaps_four_add_two [Nontrivial M] (hp : 4 ≤ p)
   exact ⟨(E.symm.toAdditive.trans (AddEquiv.prodAdditive _ _)).trans
     (e3.prodCongr (AddEquiv.refl _))⟩
 
-/-- **`π^{C₂}_{p+1,4}(S^{p,0}) ≅ ℤ/2 × ℤ/2` for `p ≥ 5`**: the case `k = 1` of
+/-- *`π^{C₂}_{p+1,4}(S^{p,0}) ≅ ℤ/2 × ℤ/2` for `p ≥ 5`*: the case `k = 1` of
 `c2Pi_zero_succ_of_odd`, whose hypothesis holds here (`c2StemOneIsTorsion_three`). -/
 theorem c2Pi_zero_four_succ (hp : 5 ≤ p) [NeZero (p + 1 - 4)] :
     Nonempty (Additive (C2Pi p 0 (p + 1) 4) ≃+ ZMod 2 × ZMod 2) :=
@@ -325,7 +325,7 @@ theorem c2Pi_zero_four_succ (hp : 5 ≤ p) [NeZero (p + 1 - 4)] :
   c2Pi_zero_succ_of_odd p odd_one hp c2StemOneIsTorsion_three
 
 omit [Fintype M] [DecidableEq M] [Nonempty M] in
-/-- **`π^{C₂}_{p+2,4}(S^{p,0}) ≅ ℤ/2 × K` for `p ≥ 4`**, with `K` the kernel of the restriction
+/-- *`π^{C₂}_{p+2,4}(S^{p,0}) ≅ ℤ/2 × K` for `p ≥ 4`*, with `K` the kernel of the restriction
 to `π^{C₂}_{p+1,3}(S^{p,0})`. -/
 theorem c2Pi_zero_four_add_two (hp : 4 ≤ p) [NeZero (p + 2 - 4)] :
     Nonempty (Additive (C2Pi p 0 (p + 2) 4) ≃+
@@ -337,7 +337,7 @@ theorem c2Pi_zero_four_add_two (hp : 4 ≤ p) [NeZero (p + 2 - 4)] :
 
 end Four
 
-/-- **`π^{C₂}_{1,4} ≅ ℤ/2 × ℤ/2`**: the group `π^{C₂}_{6,4}(S^{5,0})` lies in the stable range
+/-- *`π^{C₂}_{1,4} ≅ ℤ/2 × ℤ/2`*: the group `π^{C₂}_{6,4}(S^{5,0})` lies in the stable range
 of the equivariant suspension theorem (`c2Pi_zero_four_succ`, `c2Pi_addEquiv_c2StablePi`); the
 case `k = 1` of `c2StablePi_one_of_odd`. -/
 theorem c2StablePi_one_four : Nonempty (C2StablePi 1 4 ≃+ ZMod 2 × ZMod 2) := by
@@ -346,7 +346,7 @@ theorem c2StablePi_one_four : Nonempty (C2StablePi 1 4 ≃+ ZMod 2 × ZMod 2) :=
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) ⟨by norm_num, by norm_num, by norm_num⟩
   exact ⟨e'.symm.trans e⟩
 
-/-- **`π^{C₂}_{2,4} ≅ ℤ/2 × K`**, where `K` is the kernel of the restriction
+/-- *`π^{C₂}_{2,4} ≅ ℤ/2 × K`*, where `K` is the kernel of the restriction
 `π^{C₂}_{6,4}(S^{4,0}) → π^{C₂}_{5,3}(S^{4,0})`, the image of `π_6(S⁴)`
 (`c2Pi_zero_four_add_two`, `c2Pi_addEquiv_c2StablePi`). Not yet the value `ℤ/2 × ℤ/2` of the
 atlas: that needs `π_{p+2}(Sᵖ) ≅ ℤ/2` and that `π_6(S⁴)` injects. -/

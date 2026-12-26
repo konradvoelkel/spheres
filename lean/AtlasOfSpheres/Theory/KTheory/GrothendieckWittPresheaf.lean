@@ -215,7 +215,7 @@ theorem mapSpace_sub_mem_of_iso (Φ Ψ : FormFunctor 𝓔 𝓔') (e : DualityDat
   simp only [Category.assoc]
 
 omit [𝓔.w.RespectsIso] [𝓔.w.ContainsIdentities] [𝓔.obj.IsClosedUnderIsomorphisms] in
-/-- **Isomorphic exact form functors induce the same map of Grothendieck–Witt groups.** -/
+/-- *Isomorphic exact form functors induce the same map of Grothendieck–Witt groups.* -/
 theorem mapGW0_eq_of_iso (Φ Ψ : FormFunctor 𝓔 𝓔') (e : DualityData.Hom.Iso Φ.G Ψ.G) :
     Φ.mapGW0 hD = Ψ.mapGW0 hD := by
   ext p
@@ -224,7 +224,7 @@ theorem mapGW0_eq_of_iso (Φ Ψ : FormFunctor 𝓔 𝓔') (e : DualityData.Hom.I
     (Or.inl (Φ.mapSpace_sub_mem_of_iso hD Ψ e p)))).symm
 
 omit [𝓔.w.RespectsIso] [𝓔.w.ContainsIdentities] [𝓔.obj.IsClosedUnderIsomorphisms] in
-/-- **Isomorphic exact form functors induce the same map of Witt groups.** -/
+/-- *Isomorphic exact form functors induce the same map of Witt groups.* -/
 theorem mapW0_eq_of_iso (Φ Ψ : FormFunctor 𝓔 𝓔') (e : DualityData.Hom.Iso Φ.G Ψ.G) :
     Φ.mapW0 hD = Ψ.mapW0 hD := by
   ext p
@@ -269,7 +269,7 @@ noncomputable def vectorBundleDualityPullbackCompIso {X Y Z : Scheme.{u}} (f : X
 
 variable {X Y Z : Scheme.{u}}
 
-/-- **`GW^{[j]}_0` respects the identity.** -/
+/-- *`GW^{[j]}_0` respects the identity.* -/
 theorem GW0Shifted.map_id (X : Scheme.{u}) (j : ℤ) :
     GW0Shifted.map (𝟙 X) j = AddMonoidHom.id _ := by
   rw [GW0Shifted.map, FormCategory.FormFunctor.mapGW0_eq_of_iso _ _ (FormCategory.FormFunctor.id _)
@@ -277,7 +277,7 @@ theorem GW0Shifted.map_id (X : Scheme.{u}) (j : ℤ) :
       (DualityData.Hom.shiftedIdIso _ j)),
     FormCategory.FormFunctor.mapGW0_id]
 
-/-- **`W^{[j]}` respects the identity.** -/
+/-- *`W^{[j]}` respects the identity.* -/
 theorem WShifted.map_id (X : Scheme.{u}) (j : ℤ) :
     WShifted.map (𝟙 X) j = AddMonoidHom.id _ := by
   rw [WShifted.map, FormCategory.FormFunctor.mapW0_eq_of_iso _ _ (FormCategory.FormFunctor.id _)
@@ -285,7 +285,7 @@ theorem WShifted.map_id (X : Scheme.{u}) (j : ℤ) :
       (DualityData.Hom.shiftedIdIso _ j)),
     FormCategory.FormFunctor.mapW0_id]
 
-/-- **`GW^{[j]}_0` respects composites.** -/
+/-- *`GW^{[j]}_0` respects composites.* -/
 theorem GW0Shifted.map_comp (f : X ⟶ Y) (g : Y ⟶ Z) (j : ℤ) :
     GW0Shifted.map (f ≫ g) j = (GW0Shifted.map f j).comp (GW0Shifted.map g j) := by
   rw [GW0Shifted.map, FormCategory.FormFunctor.mapGW0_eq_of_iso _ _
@@ -295,7 +295,7 @@ theorem GW0Shifted.map_comp (f : X ⟶ Y) (g : Y ⟶ Z) (j : ℤ) :
     FormCategory.FormFunctor.mapGW0_comp (sPerf_isDualClosed Z j) (sPerf_isDualClosed Y j)]
   rfl
 
-/-- **`W^{[j]}` respects composites.** -/
+/-- *`W^{[j]}` respects composites.* -/
 theorem WShifted.map_comp (f : X ⟶ Y) (g : Y ⟶ Z) (j : ℤ) :
     WShifted.map (f ≫ g) j = (WShifted.map f j).comp (WShifted.map g j) := by
   rw [WShifted.map, FormCategory.FormFunctor.mapW0_eq_of_iso _ _
@@ -305,7 +305,7 @@ theorem WShifted.map_comp (f : X ⟶ Y) (g : Y ⟶ Z) (j : ℤ) :
     FormCategory.FormFunctor.mapW0_comp (sPerf_isDualClosed Z j) (sPerf_isDualClosed Y j)]
   rfl
 
-/-- **`X ↦ GW^{[j]}_0(X)`**, a presheaf of abelian groups on all schemes, in the universe one up
+/-- *`X ↦ GW^{[j]}_0(X)`*, a presheaf of abelian groups on all schemes, in the universe one up
 (its smallness is not proved here). -/
 noncomputable def gw0ShiftedPresheaf (j : ℤ) : Scheme.{u}ᵒᵖ ⥤ AddCommGrpCat.{u + 1} where
   obj X := AddCommGrpCat.of (GW0Shifted X.unop j)
@@ -317,7 +317,7 @@ noncomputable def gw0ShiftedPresheaf (j : ℤ) : Scheme.{u}ᵒᵖ ⥤ AddCommGrp
     ext x
     simp [GW0Shifted.map_comp]
 
-/-- **`X ↦ W^{[j]}(X)`**, a presheaf of abelian groups on all schemes, in the universe one up. -/
+/-- *`X ↦ W^{[j]}(X)`*, a presheaf of abelian groups on all schemes, in the universe one up. -/
 noncomputable def wShiftedPresheaf (j : ℤ) : Scheme.{u}ᵒᵖ ⥤ AddCommGrpCat.{u + 1} where
   obj X := AddCommGrpCat.of (WShifted X.unop j)
   map f := AddCommGrpCat.ofHom (WShifted.map f.unop j)

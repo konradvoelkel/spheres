@@ -104,18 +104,30 @@ def test_needs_closes_over_signatures_and_instances() -> None:
     )  # a definition, not AbSheaf.IsExtension
 
 
-# the cells that state only the order of a group (`bounds.order`, SPEC §2.3.2): open in Lean, all in one table
-ORDERS = {
-    s["key"] for s in REP["open"] if s["item"] == "baer_orders_stems_33_50"
-}
+# the cells that state only the order of a group (`bounds.order`, SPEC §2.3.2): open in Lean. A cell with a quotient
+# beside the order has a statement and is not open
+ORDER_CELLS = [
+    (t["id"], c["value"]["bounds"])
+    for t in PLAIN["tables"]
+    for c in t["cells"]
+    if "order" in (c["value"].get("bounds") or {})
+]
+ONLY_ORDER = [i for i, b in ORDER_CELLS if set(b) <= {"order", "note"}]
+ORDERS = {s["key"] for s in REP["open"] if s["item"] in ONLY_ORDER}
 
 
 def test_every_order_is_an_open_value() -> None:
-    (t,) = [t for t in PLAIN["tables"] if t["id"] == "baer_orders_stems_33_50"]
-    assert all(
-        set(c["value"]["bounds"]) - {"note"} == {"order"} for c in t["cells"]
-    )
-    assert len(ORDERS) == len(t["cells"])
+    assert set(ONLY_ORDER) == {
+        "baer_orders_stems_33_50",
+        "thomeier_near_stable_orders_38_87",
+    }
+    assert len(ORDERS) == len(ONLY_ORDER)
+    # the others are stated, by their quotient
+    stated = {s["item"] for s in REP["statements"]}
+    assert {i for i, _ in ORDER_CELLS} - set(ONLY_ORDER) == {
+        "toda_2003_3_primary_orders_58_78"
+    }
+    assert "toda_2003_3_primary_orders_58_78" in stated
 
 
 def test_report_counts_agree_with_the_generator() -> None:
@@ -162,7 +174,7 @@ def test_statements_name_their_item() -> None:
         assert ("cell" in s) == (s["kind"] == "table")
         assert ("doc" in s) != (s["kind"] == "table")
     # the classical atlases are stated on mathlib's and TauCeti's definitions only, the
-    # stabilization included (`stabClassical`, SPEC §5.4); maps into other atlases are not
+    # stabilization included (`stabClassical`, SPEC §5.1.1); maps into other atlases are not
     cl = [
         s
         for s in REP["statements"]
@@ -423,7 +435,7 @@ def test_companions_name_atlas_items_and_are_audited(tmp_path: Path) -> None:
     assert gw["items"] == ["motivic_stable_pi_0_0_r", "morel_stable_zero_line"]
     assert gw["decl"] == "AtlasOfSpheres.Companions.gw_real"
     assert "Companion of" not in gw["text"] and gw["text"].startswith(
-        "/-- **GW(ℝ)"
+        "/-- *GW(ℝ)"
     )
     assert re.search(r"\(Sylvester\).*-/\ntheorem gw_real", gw["text"], re.S)
     assert [u["name"] for u in gw["uses"]] == ["gwNegOne", "gwRealOfInt"]
@@ -456,8 +468,8 @@ def test_companions_name_atlas_items_and_are_audited(tmp_path: Path) -> None:
     f = tmp_path / "lean" / R.COMPANIONS
     f.write_text(
         f.read_text(encoding="utf-8").replace(
-            "Companion of: motivic_stable_pi_0_0_r,",
-            "Companion of: no_such_item,",
+            "Companion of: `motivic_stable_pi_0_0_r`,",
+            "Companion of: `no_such_item`,",
         ),
         encoding="utf-8",
     )

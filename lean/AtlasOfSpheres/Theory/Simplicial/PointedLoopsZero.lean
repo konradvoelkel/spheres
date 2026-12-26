@@ -165,7 +165,7 @@ def loopPiZero :
 
 end Loops
 
-/-- **`π_0(Map_*(S¹, K)) → π_1(K)` is bijective** for a pointed Kan complex `K`. -/
+/-- *`π_0(Map_*(S¹, K)) → π_1(K)` is bijective* for a pointed Kan complex `K`. -/
 theorem loopPiZero_circle_bijective :
     Function.Bijective (loopPiZero K circleQuotient boundaryIntervalι_circleQuotient) :=
   (π_map_bijective_of_inverse (evZeroAt K).right (toEnds.app K).right
@@ -202,7 +202,7 @@ lemma δIsoZero_symm_natural (y : π 0 (loopFiber K) (loopFiberPoint K)) :
 
 variable {C : PointedSSet.{u}} (q : interval ⟶ C) (hq : boundaryIntervalι ≫ q = 0)
 
-/-- **The map `π_0(Map_*(C, K)) → π_1(K)` is natural in `K`.** -/
+/-- *The map `π_0(Map_*(C, K)) → π_1(K)` is natural in `K`.* -/
 theorem loopPiZero_natural
     (a : π 0 ((PointedSSet.ihom C).obj K).right (((PointedSSet.ihom C).obj K).point (op ⦋0⦌))) :
     loopPiZero K' q hq (π.map ((PointedSSet.ihom C).map f).right

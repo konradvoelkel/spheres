@@ -27,8 +27,8 @@ definitionally `RepSph (signRep m n)`, with the same action and base point (`Rep
 
 ## References
 
-* T. tom Dieck, *Transformation groups*, de Gruyter, 1987, Chapter II.
-* J. P. May et al., *Equivariant homotopy and cohomology theory*, CBMS 91, 1996, Chapter IX.
+* T. tom Dieck, _Transformation groups_, de Gruyter, 1987, Chapter II.
+* J. P. May et al., _Equivariant homotopy and cohomology theory_, CBMS 91, 1996, Chapter IX.
 -/
 
 @[expose] public section
@@ -202,8 +202,8 @@ variable {W' : Type*} [NormedAddCommGroup W'] [InnerProductSpace ℝ W']
 
 variable (ρ ρ') in
 
-/-- An equivariant linear isometry `W ≃ W'` gives a homeomorphism `RepSph ρ ≃ₜ RepSph ρ'`, equivariant
-by `RepSph.congr_smul`. -/
+/-- An equivariant linear isometry `W ≃ W'` gives a homeomorphism `RepSph ρ ≃ₜ RepSph ρ'`,
+equivariant by `RepSph.congr_smul`. -/
 noncomputable def congr (φ : W ≃ₗᵢ[ℝ] W') : RepSph ρ ≃ₜ RepSph ρ' :=
   (homeomorphSphere ρ).trans ((φ.toHomeomorph.subtype fun x => by simp).trans
     (homeomorphSphere ρ').symm)

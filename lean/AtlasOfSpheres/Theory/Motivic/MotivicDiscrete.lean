@@ -28,7 +28,7 @@ namespace AtlasOfSpheres
 
 variable {S : Scheme.{u}}
 
-/-! ### `𝔾ₘ × -` on distinguished squares and affine lines -/
+/-! ## `𝔾ₘ × -` on distinguished squares and affine lines -/
 
 section Schemes
 
@@ -297,7 +297,7 @@ theorem IsLocalDiscrete.rlp_genGm (i : SmallGenIndex S) (k : ℕ) :
     rw [e]
     infer_instance
 
-/-- **A local discrete presheaf is motivically fibrant.** -/
+/-- *A local discrete presheaf is motivically fibrant.* -/
 theorem IsLocalDiscrete.isMotivicFibrant {W : SPsh S} (h : IsLocalDiscrete W) :
     IsMotivicFibrant W := by
   rintro _ _ _ ⟨i, k⟩

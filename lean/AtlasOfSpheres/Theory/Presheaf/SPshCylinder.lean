@@ -14,8 +14,8 @@ motivic spectra (`Theory/Stable/Motivic/MotivicSpectrumHomotopy.lean`) and the `
 
 * `SPshFrame.exists_path_of_path`: two maps to a fibrant presheaf whose restrictions along a
   `J`-cofibration are joined by a path are joined by a path extending it (for any frame with
-  `CotensorData`); `SPshFrame.nonempty_ptHomotopy_of_ptHomotopy`: **a pointed homotopy on `X`
-  extends to the fibrant replacement `R X`**, between maps `R X ⟶ W` to a fibrant pointed space.
+  `CotensorData`); `SPshFrame.nonempty_ptHomotopy_of_ptHomotopy`: *a pointed homotopy on `X`
+  extends to the fibrant replacement `R X`*, between maps `R X ⟶ W` to a fibrant pointed space.
   It generalizes `SPshFrame.nonempty_ptHomotopy_of_comp_eq` (`SPshHomotopy.lean`), the case of
   the constant homotopy.
 * `SPshFrame.cylinderContraction`: `max : Δ[1]₊ ∧ Δ[1]₊ ⟶ Δ[1]₊` is a pointed homotopy from the
@@ -29,7 +29,7 @@ with `CotensorData`, `C` essentially small.
 
 ## References
 
-* P. G. Goerss and J. F. Jardine, *Simplicial Homotopy Theory*, Progress in Mathematics 174,
+* P. G. Goerss and J. F. Jardine, _Simplicial Homotopy Theory_, Progress in Mathematics 174,
   Birkhäuser, 1999, §II.3 (simplicial model categories, homotopies through a cylinder). Not read
   for this file; the arguments are the standard ones.
 -/
@@ -111,7 +111,7 @@ def pathOfHomotopyNat {A W : Cᵒᵖ ⥤ PointedSSet.{u}} (H : cylinder ⊗ A �
   app V := pathOfHomotopy (H.app V)
   naturality _ _ f := pathOfHomotopy_natural _ _ _ _ (H.naturality f)
 
-/-- **A pointed homotopy on `X` extends to the fibrant replacement**: maps `R X ⟶ W` to a
+/-- *A pointed homotopy on `X` extends to the fibrant replacement*: maps `R X ⟶ W` to a
 fibrant pointed space whose restrictions to `X` are pointed homotopic are pointed homotopic. -/
 theorem nonempty_ptHomotopy_of_ptHomotopy [MonoidalClosed (Cᵒᵖ ⥤ SSet.{u})]
     [HasLimitsOfShape Cᵒᵖ SSet.{u}] [EssentiallySmall.{u} C] {F : SPshFrame C}
@@ -227,7 +227,7 @@ lemma cylinderι_cylinderCollapseNat (j : Fin 2) :
   exact CategoryTheory.Functor.map_id _ _
 
 variable (C) in
-/-- **The cylinder contracts to an end**: `max` is a pointed homotopy from the collapse followed by
+/-- *The cylinder contracts to an end*: `max` is a pointed homotopy from the collapse followed by
 the end `δ 0` to the identity of `Δ[1]₊`. -/
 def cylinderContraction :
     PtHomotopy C (cylinderCollapseNat ≫ cylinderι 0) (𝟙 (cylinder : Cᵒᵖ ⥤ PointedSSet.{u})) where

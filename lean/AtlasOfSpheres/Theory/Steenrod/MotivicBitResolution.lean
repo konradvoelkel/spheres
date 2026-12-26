@@ -297,7 +297,7 @@ theorem exists_row {s t k : ℕ} (hs : s ≤ c.gens.length + 1) (ht : t ≤ c.to
   rw [dgr_toCert, Nat.ble_eq_true_of_le hle, Bool.cond_true, List.mem_map]
   exact ⟨_, hl, by rw [hP.key_eq, code_efun]⟩
 
-/-! ### Rows -/
+/-! ## Rows -/
 
 omit h in
 /-- The sum over the bits of `dense`. -/
@@ -349,7 +349,7 @@ theorem sumOn_row {B : Type*} [AddCommGroup B] (f : ℕ × ℕ → B) {s j : ℕ
     rw [List.sum_map_add, ih fun p hp ↦ hi p (List.mem_cons_of_mem _ hp), sum_map_range',
       Finset.sum_ite_eq, ite_eq_left (Finset.mem_range.2 (hi q List.mem_cons_self))]
 
-/-- **The rows of the certificate are the rows of the differentials.** -/
+/-- *The rows of the certificate are the rows of the differentials.* -/
 theorem sumOn_matrix {B : Type*} [AddCommGroup B] [Module (ZMod 2) B] (f : ℕ × ℕ → B) {s t k : ℕ}
     (hs : s ≤ c.gens.length) (ht : t ≤ c.top) (hk : k < get c.dims s t) {l : Places}
     (hr : (c.key s t k, l) ∈ c.toCert.base.matrix s t) :
@@ -417,7 +417,7 @@ theorem sumOn_matrix {B : Type*} [AddCommGroup B] [Module (ZMod 2) B] (f : ℕ �
   · simp only [hb2, ite_false]
     rw [ite_eq_right (mt hiff.2 hb2)]
 
-/-! ### The contraction -/
+/-! ## The contraction -/
 
 open Classical in
 /-- The contraction of the certificate. -/
@@ -544,7 +544,7 @@ theorem rowsAt {s t : ℕ} (hs : s < c.gens.length) (ht : t ≤ c.top) : c.toCer
         (hR₀ b (lt_of_testBit_field hb)), ← h3]
     abel
 
-/-- **The fast check is sound.** -/
+/-- *The fast check is sound.* -/
 theorem valid_of_check : c.toCert.Valid := by
   have hlen (s i : ℕ) (hi : i < (c.gen s).length) : s < c.gens.length := by
     by_contra hs

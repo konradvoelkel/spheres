@@ -1,15 +1,19 @@
 // /notes/<slug>/: the essays, texts in web/content/essays/.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { blocks, esc, inline, tex } from "../../lib/md.mjs";
+import { blocks, esc, inline, slug, tex } from "../../lib/md.mjs";
+import { citeVars, numbering, workLine } from "../../lib/essay-cite.mjs";
 import { exponentInJ, factorsOfJ, orderOfJ } from "../../lib/image-of-j.mjs";
 import { ROOT } from "../config.mjs";
-import { NOTES_BY_ID } from "../bundle.mjs";
-import { ESSAYS, essayUrl } from "../essays.mjs";
+import { NOTES_BY_ID, refs } from "../bundle.mjs";
+import { ESSAYS, HISTORY, HISTORY_CHAPTERS, essayUrl, nextInGroup } from "../essays.mjs";
 import { stemUrl } from "../group-index.mjs";
-import { crumbsNav, noteUrl } from "../links.mjs";
+import { crumbsNav, noteUrl, refUrl } from "../links.mjs";
+import { refLinks } from "../sources.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
+import { PROVED } from "../lean-report.mjs";
+import { WORKS } from "../works.mjs";
 
 const stemLink = (k) => (stemUrl(k) ? `<a href="${stemUrl(k)}">${k}</a>` : String(k));
 /** The orders of the image of J in the stems 3 to 47, with their factors. */
@@ -57,11 +61,104 @@ const ruler = () => {
     "ruler. Drawn from the two rules above.</figcaption></figure>"
   );
 };
-const vars = { orders: { html: ordersTable() }, ruler: { html: ruler() } };
+const vars = {
+  orders: { html: ordersTable() },
+  ruler: { html: ruler() },
+  // the history counts the works it is told through (web/site/works.mjs)
+  works: WORKS.length,
+  first: WORKS[0].year,
+  last: WORKS.at(-1).year,
+  gap: WORKS.filter((w) => w.year >= 1980 && w.year < 2000).length,
+  proved: PROVED[0].statements.length,
+};
+const shortNotes = (e) =>
+  '\n<h2 id="notes">The short notes on this subject</h2><p>Written by Claude, like the notes it is drawn from. Each note has ' +
+  "its sources with page or theorem, and says whether they were checked.</p><ul>" +
+  e.notes.map((id) => `<li><a href="${noteUrl(id)}">${inline(NOTES_BY_ID[id].title, id)}</a></li>`).join("") +
+  "</ul>";
 
-ESSAYS.forEach((e, i) => {
+/** The works an essay cites beside the atlas's own: web/content/essays/<slug>.refs.json, if there is one. */
+const extraWorks = (slug) => {
+  const file = join(ROOT, "web/content/essays", `${slug}.refs.json`);
+  if (!existsSync(file)) return {};
+  const list = JSON.parse(readFileSync(file, "utf8"));
+  for (const r of list) {
+    if (refs[r.id]) throw new Error(`${slug}.refs.json: ${r.id} is a reference of the atlas already`);
+    for (const f of ["id", "authors", "title", "year", "read"])
+      if (!r[f] || (f === "authors" && !r.authors.length)) throw new Error(`${slug}.refs.json: ${r.id} lacks ${f}`);
+  }
+  return Object.fromEntries(list.map((r) => [r.id, { ...r, extra: true }]));
+};
+/** The list of the works an essay cites with [@Id], numbered as in the text. */
+const references = (numbers, records) =>
+  '\n<h2 id="references">References</h2>\n<p class="legend">A work with “record” is a source of the atlas, and its record says ' +
+  "what we read of it. A work marked ∘ is cited for this text only: no value of the atlas rests on it, and the line says " +
+  'what was read.</p>\n<ol class="essay-refs">' +
+  [...numbers.keys()]
+    .map((id) => {
+      const r = records[id];
+      const links = [r.extra ? "" : `<a href="${refUrl(id)}">record</a>`, refLinks(r)].filter(Boolean).join(" · ");
+      return (
+        `<li id="ref-${esc(id)}">${r.extra ? "∘ " : ""}${workLine(r)}${links ? ` ${links}.` : ""}` +
+        `${r.extra ? ` <span class="legend">${inline(r.read, id)}</span>` : ""}</li>`
+      );
+    })
+    .join("") +
+  "</ol>";
+
+/** The works an essay links to, in the order of the text: authors, title, where it appeared, and where to find it. */
+const sourcesOf = (md, where) => {
+  const ids = [...new Set([...md.matchAll(/\/refs\/#ref-([A-Za-z0-9_]+)/g)].map((m) => m[1]))];
+  if (!ids.length) return "";
+  return (
+    '\n<h2 id="sources">Sources</h2><ol class="cites">' +
+    ids
+      .map((id) => {
+        const r = refs[id];
+        if (!r) throw new Error(`${where}: there is no reference ${id}`);
+        const at = `${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}`;
+        const links = refLinks(r);
+        return (
+          `<li>${esc(r.authors.join(", "))}, <a href="/refs/#ref-${esc(id)}"><em>${inline(r.title, id)}</em></a>${at}, ${r.year}.` +
+          `${links ? ` ${links}` : ""}${r.proofs_unchecked ? ' <span class="legend">Recent preprint; its proofs were not checked here.</span>' : ""}</li>`
+        );
+      })
+      .join("") +
+    "</ol>"
+  );
+};
+
+const link = (e) => `<a href="${essayUrl(e)}">${esc(e.title)}</a>`;
+/** The history with a line at the end of each chapter that leads to the essays on the same matter. */
+const withEssays = (html) =>
+  HISTORY_CHAPTERS.reduce((s, [label, es]) => {
+    const at = s.indexOf(`<h2 id="${slug(label)}">`);
+    if (at < 0) throw new Error(`the history has no chapter "${label}"`);
+    const end = s.indexOf("<h2 ", at + 1);
+    if (end < 0) throw new Error(`the history: nothing follows the chapter "${label}"`);
+    return (
+      `${s.slice(0, end)}<p class="chapter-essays">${es.length > 1 ? "Essays" : "Essay"} on this: ` +
+      `${es.map(link).join(" · ")}</p>\n${s.slice(end)}`
+    );
+  }, html);
+const inHistory = (e) => {
+  const [label] = HISTORY_CHAPTERS.find(([, es]) => es.includes(e)) || [];
+  return label
+    ? `\n<p>In the <a href="${essayUrl(HISTORY)}">history</a>: <a href="${essayUrl(HISTORY)}#${slug(label)}">${esc(label)}</a>.</p>`
+    : "";
+};
+const nextLine = (e) => {
+  const next = nextInGroup(e);
+  return next ? `Next in “${esc(next[0])}”: ${link(next[1])}. ` : "";
+};
+
+ESSAYS.forEach((e) => {
   const path = essayUrl(e);
-  const others = ESSAYS.filter((x) => x !== e);
+  const md = readFileSync(join(ROOT, "web/content/essays", `${e.slug}.md`), "utf8");
+  const records = { ...refs, ...extraWorks(e.slug) };
+  const numbers = numbering(md, records, `essay ${e.slug}`);
+  const cited = citeVars(md, numbers);
+  const { text } = cited;
   page(path, {
     title: e.title,
     description: e.description,
@@ -71,6 +168,7 @@ ESSAYS.forEach((e, i) => {
       path,
       title: e.title,
       description: e.description,
+      ...(e.author ? { author: { "@type": "SoftwareApplication", name: e.author } } : {}),
       trail: [
         ["Notes", "/notes/"],
         [e.title, null],
@@ -79,11 +177,12 @@ ESSAYS.forEach((e, i) => {
     body:
       crumbsNav('<a href="/notes/">Notes</a>', esc(e.title)) +
       `\n<h1>${esc(e.title)}</h1>\n` +
-      blocks(readFileSync(join(ROOT, "web/content/essays", `${e.slug}.md`), "utf8"), `essay ${e.slug}`, vars) +
-      '\n<h2 id="notes">The short notes on this subject</h2><p>Written by Claude, like the notes it is drawn from. Each note has ' +
-      "its sources with page or theorem, and says whether they were checked.</p><ul>" +
-      e.notes.map((id) => `<li><a href="${noteUrl(id)}">${inline(NOTES_BY_ID[id].title, id)}</a></li>`).join("") +
-      `</ul>\n<p>${i + 1 < ESSAYS.length ? `Next: <a href="${essayUrl(ESSAYS[i + 1])}">${esc(ESSAYS[i + 1].title)}</a>. ` : ""}` +
-      `All essays: ${others.map((x) => `<a href="${essayUrl(x)}">${esc(x.title)}</a>`).join(" · ")}</p>`,
+      (e.author ? `<p class="byline">By ${esc(e.author)}</p>\n` : "") +
+      (e === HISTORY ? withEssays : String)(blocks(text, `essay ${e.slug}`, { ...vars, ...cited.vars })) +
+      (numbers.size ? references(numbers, records) : "") +
+      sourcesOf(md, `essay ${e.slug}`) +
+      (e.notes.length ? shortNotes(e) : "") +
+      inHistory(e) +
+      `\n<p>${nextLine(e)}<a href="/notes/#essays">All ${ESSAYS.length} essays</a></p>`,
   });
 });

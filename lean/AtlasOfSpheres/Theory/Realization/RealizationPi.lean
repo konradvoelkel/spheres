@@ -63,7 +63,7 @@ def loopIter (n : ℕ) : (w : ℕ) → (K : EqSpace.{u}) →
   | 0, _ => 𝟙 _
   | w + 1, K => gmLoopsIterMap w (loopStep l K n) ≫ loopIter n w (K.loops ε)
 
-/-- **The map of the motivic homotopy presheaves** `π_{n+1+w,w}(X) ⟶ π_{n+1} Map(T(-), Ω^w K)`
+/-- *The map of the motivic homotopy presheaves* `π_{n+1+w,w}(X) ⟶ π_{n+1} Map(T(-), Ω^w K)`
 that a map of pointed spaces `X ⟶ Map(T(-), K)` induces. -/
 def piMap {X : MotSpaceFtOn S} {K : EqSpace.{u}} (f : X ⟶ R.space K) (n w : ℕ) :
     motivicPiPresheaf X n w ⟶ piGrp (R.space ((EqSpace.loopsIter ε w) K)) n :=
@@ -89,7 +89,7 @@ def evalFix (K : EqSpace.{u}) {U : SmFtSite S} (x : R.T.obj U) (hx : R.actOn U (
     exact (continuous_eval_const _).comp continuous_subtypeVal⟩
 
 variable (R) in
-/-- **The homotopy groups of `Map(T(U), K)` go to those of the fixed points of `K`**, by evaluation
+/-- *The homotopy groups of `Map(T(U), K)` go to those of the fixed points of `K`*, by evaluation
 at a fixed point of `T(U)`: a homomorphism in every degree. The simplicial homotopy groups are read
 on the cube by `TopCat.toSSetPiMulEquivHomotopyGroupReverse`, TauCeti's comparison followed by the
 reversal of the cube; every realization map of the atlas, unstable or stable, goes through this one

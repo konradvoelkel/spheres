@@ -34,8 +34,8 @@ map `σ : E ∧ 𝔾ₘ ⟶ E'` the extension `R E ⟶ hofib (R E'(𝔾ₘ × -)
   functorialities respect identities and composition.
 * `MotSpaceFtOn.gmLoopSpacePiIso_natural`: the isomorphism
   `π_{m+1}(Ω_{𝔾ₘ}^w Z) ≅ gmLoopsIter w (π_{m+1} Z)` is natural in the fibrant space `Z`.
-* `MotSpaceFtOn.gmSuspensionSet_succ`: **in positive degree the suspension of this file is the
-  suspension of the presheaves of groups** (`MotSpaceFtOn.gmSuspension`,
+* `MotSpaceFtOn.gmSuspensionSet_succ`: *in positive degree the suspension of this file is the
+  suspension of the presheaves of groups* (`MotSpaceFtOn.gmSuspension`,
   `MotivicStabilization.lean`) on the underlying sets, along
   `MotSpaceFtOn.motivicPiPresheafForgetIso`.
 
@@ -140,7 +140,7 @@ lemma motivicPiSetPresheafMap_comp {X Y Z : MotSpaceFtOn S} (f : X ⟶ Y) (g : Y
 
 /-! ### The suspension by `𝔾ₘ` -/
 
-/-- **The `𝔾ₘ`-suspension map `π_{n+w,w}(E) ⟶ π_{n+w+1,w+1}(E')`** of a map `σ : E ∧ 𝔾ₘ ⟶ E'`, on
+/-- *The `𝔾ₘ`-suspension map `π_{n+w,w}(E) ⟶ π_{n+w+1,w+1}(E')`* of a map `σ : E ∧ 𝔾ₘ ⟶ E'`, on
 the presheaves of sets, for every `n ≥ 0`: the map that the extension
 `R E ⟶ hofib (R E'(𝔾ₘ × -) ⟶ R E')` of the adjoint of `σ` induces on `π_n` of the `w`-fold derived
 `𝔾ₘ`-loops. -/
@@ -168,7 +168,7 @@ lemma gmLoopSpacePiIso_hom_gmSuspension {E E' : MotSpaceFtOn S} (σ : E ⊗ gm S
       gmLoopsIterMap w (gmFiberPiMap E'.fibrantReplacement n)
   rw [gmLoopsIterMap_comp, reassoc_of% gmLoopSpacePiIso_natural w (gmSuspensionLift σ) n]
 
-/-- **In positive degree the `𝔾ₘ`-suspension on the sets is the one on the groups**: along the
+/-- *In positive degree the `𝔾ₘ`-suspension on the sets is the one on the groups*: along the
 identification of the underlying presheaf of sets of `π_{n+1+w,w}` (`motivicPiPresheafForgetIso`),
 `gmSuspension σ n w` is `gmSuspensionSet σ (n + 1) w`.
 
@@ -214,7 +214,7 @@ lemma motivicPiSetMap_comp {X Y Z : MotSpaceFtOn S} (f : X ⟶ Y) (g : Y ⟶ Z) 
     ((nisSheafify S (Type u)).map_comp _ _)
 
 variable (S) in
-/-- **The `𝔾ₘ`-suspension of the spheres on the homotopy sheaves of sets**:
+/-- *The `𝔾ₘ`-suspension of the spheres on the homotopy sheaves of sets*:
 `π_{n+w,w}(S^{d+q,q}) ⟶ π_{n+w+1,w+1}(S^{d+q+1,q+1})`, for every `n ≥ 0`. -/
 def sphereGmSuspensionSet (d q n w : ℕ) :
     motivicPiSet (motSphereFt S d q) n w ⟶ motivicPiSet (motSphereFt S d (q + 1)) n (w + 1) :=

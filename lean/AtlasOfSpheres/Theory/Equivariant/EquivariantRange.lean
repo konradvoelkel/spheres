@@ -27,7 +27,7 @@ These prove the atlas statements `c2_fixed_points_trivial_source`,
 
 ## References
 
-* S. Araki, K. Iriye, *Equivariant stable homotopy groups of spheres with involutions. I*,
+* S. Araki, K. Iriye, _Equivariant stable homotopy groups of spheres with involutions. I_,
   Osaka J. Math. 19 (1982), Proposition 7.0 (the stable statement, proved there by connectivity).
 -/
 
@@ -273,7 +273,7 @@ theorem ι_eq_zero_of_suspendsToOne
 
 end Colimit
 
-/-- **Geometric fixed points in negative stems**: `π^{C₂}_{s,w} → π^s_{s-w}` is bijective for
+/-- *Geometric fixed points in negative stems*: `π^{C₂}_{s,w} → π^s_{s-w}` is bijective for
 `s < 0`, since it is so on every term of the stabilizing sequence. -/
 theorem c2StableFixedPoints_bijective {s w : ℤ} (hs : s < 0) :
     Function.Bijective (c2StableFixedPoints s w) := by

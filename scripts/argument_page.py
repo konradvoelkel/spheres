@@ -410,8 +410,8 @@ def atlas_doc(doc: str | None) -> AtlasDoc | None:
 # ---- docstrings as HTML -----------------------------------------------------------------------------------------
 
 _INLINE = re.compile(
-    r"(?P<display>\$\$.+?\$\$)|(?P<math>\$[^$\n]+?\$)|(?P<code>`[^`\n]+`)"
-    r"|(?P<bold>\*\*[^*\n]+?\*\*)|(?P<link>\[[^\]\n]+\]\([^)\s]+\))|(?P<url>https?://[^\s<>)]+[^\s<>).,;])",
+    r"(?P<escape>\\[!-/:-@\[-`{-~])|(?P<display>\$\$.+?\$\$)|(?P<math>\$[^$\n]+?\$)|(?P<code>`[^`\n]+`)"
+    r"|(?P<bold>\*\*[^*\n]+?\*\*)|(?P<em>(?<!\w)\*[^*\s][^*\n]*\*)|(?P<link>\[[^\]\n]+\]\([^)\s]+\))|(?P<url>https?://[^\s<>)]+[^\s<>).,;])",
     re.S,
 )
 # a Lean name in backticks stays in the code font; anything else in backticks is mathematics in Unicode
@@ -423,7 +423,7 @@ _MATH_TOKEN = "\x00M{}\x00"
 
 @dataclass
 class Markup:
-    """Docstrings (the Markdown that mathlib's docstrings use) to HTML. Formulas are collected and rendered in one go
+    """Docstrings, in the Markdown that Lean makes of Verso, to HTML. Formulas are collected and rendered in one go
     (`finish`); a name in backticks that is a step of the page becomes a link to it."""
 
     anchors: dict[str, str] = field(default_factory=dict)
@@ -440,7 +440,9 @@ class Markup:
             out.append(html.escape(text[at : m.start()], quote=False))
             at = m.end()
             s = m.group(0)
-            if m.lastgroup == "display":
+            if m.lastgroup == "escape":
+                out.append(html.escape(s[1], quote=False))
+            elif m.lastgroup == "display":
                 out.append(self._math(s[2:-2].strip(), True))
             elif m.lastgroup == "math":
                 out.append(self._math(s[1:-1], False))
@@ -453,6 +455,8 @@ class Markup:
                 )
             elif m.lastgroup == "bold":
                 out.append(f"<strong>{self.inline(s[2:-2])}</strong>")
+            elif m.lastgroup == "em":
+                out.append(f"<em>{self.inline(s[1:-1])}</em>")
             elif m.lastgroup == "link":
                 txt, url = s[1:-1].split("](", 1)
                 out.append(
@@ -464,10 +468,14 @@ class Markup:
         return "".join(out)
 
     def block(self, text: str, shift: int = 2) -> str:
-        """Paragraphs, bullet lists and headings (a heading `#` becomes `<h{1 + shift}>`)."""
+        """Paragraphs, bullet lists, code blocks and headings (a heading `#` becomes `<h{1 + shift}>`)."""
         out = []
         for para in re.split(r"\n\s*\n", text.strip()):
             lines = para.split("\n")
+            if len(lines) > 1 and lines[0] == lines[-1] == "```":
+                code = html.escape("\n".join(lines[1:-1]), quote=False)
+                out.append(f"<pre>{code}</pre>")
+                continue
             h = _HEADING.match(lines[0])
             if h is not None:
                 level = min(6, len(h.group(1)) + shift)

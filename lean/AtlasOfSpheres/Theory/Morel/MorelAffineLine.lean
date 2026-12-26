@@ -8,7 +8,7 @@ import Mathlib.Algebra.Polynomial.Eval.Irreducible
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Morel, *`𝔸¹`-algebraic topology over a field*, manuscript, pp. 50–52, for a `ResidueTheory` with
+Morel, _`𝔸¹`-algebraic topology over a field_, manuscript, pp. 50–52, for a `ResidueTheory` with
 (HA) and (B4). `v` is a discrete valuation of `F` with uniformizer `ϖ` and valuation ring `O`,
 `(u, ι)` a lift for the valuation `v[T]` of `F(T)` (`exists_isLift_gauss`), `Q` a monic irreducible
 polynomial over `κ(v)`: a closed point of the special fibre of `𝔸¹_O`.
@@ -18,7 +18,7 @@ polynomial over `κ(v)`: a closed point of the special fibre of `𝔸¹_O`.
 * `Meets Q P`: `Q` lies on the closure of the point `P` of the generic fibre.
   `pointBoundary_eq_zero` and `pointBoundary_surjective` are what (B4) (i) and (ii) give.
 * `exists_forall_residue_eq`: the exactness of (1.4).
-* `exists_forall_residue_eq_of_meets`: **Lemma 1.39**.
+* `exists_forall_residue_eq_of_meets`: *Lemma 1.39*.
 
 The local ring of `𝔸¹_O` at `Q`, Corollary 1.40 and Lemma 1.43 are in `MorelAffineLocal.lean`.
 
@@ -30,7 +30,7 @@ valuation `v` of any field `F` with a uniformizer `ϖ`.
 
 ## References
 
-Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: the diagram (1.3), the sequence (1.4) and
+Morel, _`𝔸¹`-algebraic topology over a field_, manuscript: the diagram (1.3), the sequence (1.4) and
 Lemma 1.39, pp. 50–52. The page of each further result is not recorded here, so without a locator.
 -/
 
@@ -64,7 +64,7 @@ theorem valuation_injective :
   rw [← h]
   exact (P.valuation_algebraMap_lt_one_iff _).2 dvd_rfl
 
-/-- **The points of the line are its valuations**: a valuation of `F(T)` that is integral on `F[T]`,
+/-- *The points of the line are its valuations*: a valuation of `F(T)` that is integral on `F[T]`,
 smaller than one on some polynomial `f ≠ 0`, and takes the order one is the valuation of a monic
 irreducible polynomial. -/
 theorem exists_eq_valuation {ν : Valuation (RatFunc F) ℤᵐ⁰}
@@ -132,7 +132,7 @@ theorem exists_primitive (Pm : MonicIrreducible F) :
   rw [C_mul, mul_assoc, ← ha, ← mul_assoc, h1, one_mul]
 
 omit hϖ in
-/-- **`Q` lies on the closure of the point `Pm`**: `Q` divides the reduction of a primitive
+/-- *`Q` lies on the closure of the point `Pm`*: `Q` divides the reduction of a primitive
 equation of `Pm`. -/
 def Meets (Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring))
     (Pm : MonicIrreducible F) : Prop :=
@@ -159,7 +159,7 @@ theorem exists_monic_lift (Q : MonicIrreducible (IsLocalRing.ResidueField v.valu
   obtain ⟨G, hG, -, hm⟩ := lifts_and_natDegree_eq_and_monic h Q.property.1
   exact ⟨G, hm, hG⟩
 
-/-- **A point of the generic fibre through `Q` that is unramified there**: the equation is a
+/-- *A point of the generic fibre through `Q` that is unramified there*: the equation is a
 monic lift of `Q`. -/
 theorem exists_point_over (Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring)) :
     ∃ (Pm : MonicIrreducible F) (P : v.valuationSubring[X]),
@@ -302,7 +302,7 @@ theorem gaussBoundary_eq_zero_of_residue {x : T.obj (RatFunc F) n}
   obtain ⟨a, rfl⟩ := hHA.exact F h₁ x hx
   exact T.gaussBoundary_C hϖ hu Q h₁ h₂ a
 
-/-- **Morel's `∂_Q^{ϖ,P}`** (diagram (1.3)): `∂_Q ∘ ∂_{v[T]}` of a class of `F(T)` with the given
+/-- *Morel's `∂_Q^{ϖ,P}`* (diagram (1.3)): `∂_Q ∘ ∂_{v[T]}` of a class of `F(T)` with the given
 residue at `P` and none at the other points of the generic fibre. -/
 def pointBoundary (Pm : MonicIrreducible F) :
     T.obj (IsLocalRing.ResidueField Pm.valuation.valuationSubring) m →+
@@ -356,7 +356,7 @@ theorem pointBoundarySum_single (Pm : MonicIrreducible F)
       T.pointBoundary hϖ hu Q h₁ h₂ hHA Pm y :=
   DFinsupp.sumAddHom_single _ _ _
 
-/-- **The diagram (1.3) commutes**: `∂_Q ∘ ∂_{v[T]} = Σ_P ∂_Q^{ϖ,P} ∘ ∂_P`. -/
+/-- *The diagram (1.3) commutes*: `∂_Q ∘ ∂_{v[T]} = Σ_P ∂_Q^{ϖ,P} ∘ ∂_P`. -/
 theorem gaussBoundary_eq_sum (r : Π₀ P : MonicIrreducible F,
       T.obj (IsLocalRing.ResidueField P.valuation.valuationSubring) m)
     (x : T.obj (RatFunc F) n)
@@ -379,7 +379,7 @@ theorem gaussBoundary_eq_sum (r : Π₀ P : MonicIrreducible F,
     rw [map_add, T.pointBoundarySum_single, h, ← ha,
       T.pointBoundary_residue hϖ hu Q h₁ h₂ hHA Pm ha']
 
-/-- **(B4) (i)**: `∂_Q^{ϖ,P} = 0` if `Q` is not on the closure of `P`. -/
+/-- *(B4) (i)*: `∂_Q^{ϖ,P} = 0` if `Q` is not on the closure of `P`. -/
 theorem pointBoundary_eq_zero (hB : T.B4) {Pm : MonicIrreducible F} (h : ¬ Meets Q Pm) :
     T.pointBoundary hϖ hu Q h₁ h₂ hHA Pm = 0 := by
   obtain ⟨P, c, hP, hprim⟩ := exists_primitive hϖ Pm
@@ -404,7 +404,7 @@ theorem pointBoundary_residue_of_meets (hB : T.B4) (Pm : MonicIrreducible F)
   · rw [← hxr, hx P hm hP, map_zero]
   · rw [T.pointBoundary_eq_zero hϖ hu Q h₁ h₂ hHA hB hm, AddMonoidHom.zero_apply]
 
-/-- **(B4) (ii), injectivity**: let `Q` be a simple zero modulo `ϖ` of the monic equation `P` of
+/-- *(B4) (ii), injectivity*: let `Q` be a simple zero modulo `ϖ` of the monic equation `P` of
 `Pm`. A class of `F[T]/P` in the kernel of `∂_Q^{ϖ,P}` has no residue at the point `Q` of the
 divisor of `P`. -/
 theorem residue_eq_zero_of_pointBoundary_eq_zero (hB : T.B4) {Pm : MonicIrreducible F}
@@ -427,7 +427,7 @@ theorem residue_eq_zero_of_pointBoundary_eq_zero (hB : T.B4) {Pm : MonicIrreduci
   have h := congrArg (T.act (-Units.mk0 _ hR)⁻¹) hy
   rwa [← T.act_mul, inv_mul_cancel, T.act_one, map_zero, ← map_zero (T.map ιw k)] at h
 
-/-- **(B4) (ii)**: `∂_Q^{ϖ,P}` is onto if `Q` is a simple zero of the equation of `P` modulo
+/-- *(B4) (ii)*: `∂_Q^{ϖ,P}` is onto if `Q` is a simple zero of the equation of `P` modulo
 `ϖ`. -/
 theorem pointBoundary_surjective (hB : T.B4) {Pm : MonicIrreducible F}
     {P : v.valuationSubring[X]} {c : F} (hP : fracPoly v P = C c * Pm.val)
@@ -463,7 +463,7 @@ theorem pointBoundary_surjective (hB : T.B4) {Pm : MonicIrreducible F}
 
 /-! ### The exact sequence (1.4) and Lemma 1.39 -/
 
-/-- **The exactness of (1.4)**: a class of `κ(v)(T)` and residues on the generic fibre with
+/-- *The exactness of (1.4)*: a class of `κ(v)(T)` and residues on the generic fibre with
 `∂_Q z = Σ_P ∂_Q^{ϖ,P} r_P` for every `Q` come from one class of `F(T)`. -/
 theorem exists_forall_residue_eq
     (z : T.obj (RatFunc (IsLocalRing.ResidueField v.valuationSubring)) m)
@@ -525,7 +525,7 @@ theorem finite_setOf_residue_ne_pointBoundarySum (hB : T.B4)
     T.pointBoundarySum_eq_zero hϖ hu Q h₁ h₂ hHA hB fun P hPr hm ↦
       hc.2 (Set.mem_biUnion (DFinsupp.mem_support_iff.2 hPr) hm), sub_zero]
 
-/-- **Lemma 1.39**: at a closed point `Q` of the special fibre only the points of the generic
+/-- *Lemma 1.39*: at a closed point `Q` of the special fibre only the points of the generic
 fibre through `Q` matter. Residues `r` at those points and a class `z` of `κ(v)(T)` with
 `∂_Q z = Σ_P ∂_Q^{ϖ,P} r_P` come from a class of `F(T)`. -/
 theorem exists_forall_residue_eq_of_meets (hB : T.B4)

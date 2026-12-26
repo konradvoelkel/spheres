@@ -69,7 +69,7 @@ theorem c2SignSuspensionIter_mul (p q a b : ℕ) [NeZero (a - b)] (l : ℕ) (x y
     rw [ih, ← coe_c2SignSuspensionHom, map_mul, coe_c2SignSuspensionHom]
     rfl
 
-/-- **The stabilization is additive.** -/
+/-- *The stabilization is additive.* -/
 theorem c2Stab_mul {p q a b : ℕ} {s w : ℤ} [NeZero (a - b)] (hq : q ≤ p) (hb : b ≤ a)
     (hs : (a : ℤ) - p = s) (hw : (b : ℤ) - q = w) (x y : C2Pi p q a b) :
     c2Stab p q a b s w hq hb hs hw (x * y) =

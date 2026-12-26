@@ -9,8 +9,8 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The end of the first milestone: Morel's unramified sheaves `K^{MW}_n` and `K^M_n` on the smooth
-`k`-schemes with **all** morphisms, over a perfect field `k`, from (A4) or (B5)
-(*`𝔸¹`-algebraic topology over a field*, manuscript: Theorem 1.46 with Lemma 1.12; §2.2).
+`k`-schemes with *all* morphisms, over a perfect field `k`, from (A4) or (B5)
+(_`𝔸¹`-algebraic topology over a field_, manuscript: Theorem 1.46 with Lemma 1.12; §2.2).
 
 * `KMWSmOfA4 k n h`, `KMSmOfA4 k n h`: from the axiom (A4) over `k` alone.
 * `KMWSm' k n h5`, `KMSm' k n h5`: from the axiom (B5) over `k` (`B5 k`) alone, which gives (A4)
@@ -38,9 +38,9 @@ namespace AtlasOfSpheres
 
 variable (k : Type u) [Field k] [PerfectField k] (n : ℤ)
 
-/-! ### Milnor–Witt K-theory -/
+/-! ## Milnor–Witt K-theory -/
 
-/-- **`K^{MW}_n` on all morphisms of smooth `k`-schemes**, from the axiom (A4) over `k`
+/-- *`K^{MW}_n` on all morphisms of smooth `k`-schemes*, from the axiom (A4) over `k`
 (Lemma 1.12). -/
 def KMWSmOfA4 (h : (milnorWittSpecializationTheory.{u} n).A4 k) : AbSheaf k :=
   UnramifiedDatum.sheafSm (k := k) ⟨milnorWittSpecializationTheory n, h⟩
@@ -53,18 +53,18 @@ def restrictFlatKMWSmOfA4Iso (h : (milnorWittSpecializationTheory.{u} n).A4 k) :
       (fun F _ ↦ AddEquiv.refl (MilnorWittK.degree F n)) (fun _ _ ↦ rfl)
       fun v x ↦ milnorWittResidueTheory_mem_unramified_iff v x
 
-/-- **`K^{MW}_n` on all morphisms of smooth `k`-schemes**, as a function of the axiom (B5). -/
+/-- *`K^{MW}_n` on all morphisms of smooth `k`-schemes*, as a function of the axiom (B5). -/
 def KMWSm' (h5 : milnorWittResidueTheory.{u}.B5 k) : AbSheaf k :=
   KMWSmOfA4 k n <| milnorWittResidueTheory.a4_of_B5 n
     (milnorWittResidueTheory_specializationCommutes n)
     (milnorWittResidueTheory.specializationOfConstants_of_HA milnorWittResidueTheory.HA n) h5
 
-/-- **On the flat morphisms `KMWSm'` is the sheaf `KMW k n`** the atlas uses over a field. -/
+/-- *On the flat morphisms `KMWSm'` is the sheaf `KMW k n`* the atlas uses over a field. -/
 def restrictFlatKMWSm'Iso (h5 : milnorWittResidueTheory.{u}.B5 k) :
     (AbSheaf.restrictFlat k).obj (KMWSm' k n h5) ≅ KMW k n :=
   restrictFlatKMWSmOfA4Iso k n _
 
-/-! ### Milnor K-theory -/
+/-! ## Milnor K-theory -/
 
 /-- The symbols of global units as sections of Milnor K-theory with its specializations:
 `symbolToSections` with the groups in integer degrees. -/
@@ -74,7 +74,7 @@ def milnorSymbolSection (X : Scheme.{u}) (m : ℕ) (a : MilnorK.degree Γ(X, ⊤
     fun η y hy h hne ↦ (milnorResidueTheory_mem_unramified_iff _ _).2
       ((symbolToSections X m a).property η y hy h hne)⟩
 
-/-- **The value of a symbol is the symbol of the values**: on the classes of global units the
+/-- *The value of a symbol is the symbol of the values*: on the classes of global units the
 value at a point of codimension at most one is the evaluation at the point. -/
 theorem valueAt_milnorSymbolSection {X : Scheme.{u}} {m : ℕ} (y : X)
     (hy : Order.coheight y = 0 ∨ IsDVRPoint X y) (a : MilnorK.degree Γ(X, ⊤) m) :
@@ -146,7 +146,7 @@ def milnorSheafIsoKM :
         hom_inv_id := ObjectProperty.hom_ext _ i.hom_inv_id
         inv_hom_id := ObjectProperty.hom_ext _ i.inv_hom_id }
 
-/-- **`K^M_n` on all morphisms of smooth `k`-schemes**, from the axiom (A4) over `k`
+/-- *`K^M_n` on all morphisms of smooth `k`-schemes*, from the axiom (A4) over `k`
 (Lemma 1.12). -/
 def KMSmOfA4 (h : (milnorSpecializationTheory.{u} n).A4 k) : AbSheaf k :=
   UnramifiedDatum.sheafSm (k := k) ⟨milnorSpecializationTheory n, h⟩
@@ -157,13 +157,13 @@ def restrictFlatKMSmOfA4Iso (h : (milnorSpecializationTheory.{u} n).A4 k) :
   UnramifiedDatum.restrictFlatSheafSmIso (k := k) ⟨milnorSpecializationTheory n, h⟩ ≪≫
     milnorSheafIsoKM k n
 
-/-- **`K^M_n` on all morphisms of smooth `k`-schemes**, as a function of the axiom (B5). -/
+/-- *`K^M_n` on all morphisms of smooth `k`-schemes*, as a function of the axiom (B5). -/
 def KMSm' (h5 : milnorResidueTheory.{u}.B5 k) : AbSheaf k :=
   KMSmOfA4 k n <| milnorResidueTheory.a4_of_B5 n
     (milnorResidueTheory_specializationCommutes n)
     (milnorResidueTheory.specializationOfConstants_of_HA milnorResidueTheory.HA n) h5
 
-/-- **On the flat morphisms `KMSm'` is the sheaf `KM k n`** the atlas uses over a field. -/
+/-- *On the flat morphisms `KMSm'` is the sheaf `KM k n`* the atlas uses over a field. -/
 def restrictFlatKMSm'Iso (h5 : milnorResidueTheory.{u}.B5 k) :
     (AbSheaf.restrictFlat k).obj (KMSm' k n h5) ≅ KM k n :=
   restrictFlatKMSmOfA4Iso k n _

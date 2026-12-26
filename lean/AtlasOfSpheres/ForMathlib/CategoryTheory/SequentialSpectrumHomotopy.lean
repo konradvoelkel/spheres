@@ -124,7 +124,7 @@ def piSequenceFunctor (N m w : ℕ) : SequentialSpectrum T ⥤ ℕ ⥤ A where
 
 variable [HasColimitsOfShape ℕ B]
 
-/-- **The stable homotopy object `π_{s,w}(E) = colim_n π_{m+n,w'+n}(E_{N+n})` of a spectrum**,
+/-- *The stable homotopy object `π_{s,w}(E) = colim_n π_{m+n,w'+n}(E_{N+n})` of a spectrum*,
 with `N`, `m`, `w'` the values of `start`, `degree`, `weight` at `(s, w)`: the colimit of the
 sequence after `L`. -/
 def stablePi (E : SequentialSpectrum T) (s w : ℤ) : B :=
@@ -136,7 +136,7 @@ def stablePi.ι (E : SequentialSpectrum T) (s w : ℤ) (n : ℕ) :
       D.stablePi E s w :=
   colimit.ι (D.piSequence E (D.start s w) (D.degree s w) (D.weight s w) ⋙ D.L) n
 
-/-- **`π_{s,w}` as a functor on spectra.** -/
+/-- *`π_{s,w}` as a functor on spectra.* -/
 def stablePiFunctor (s w : ℤ) : SequentialSpectrum T ⥤ B :=
   D.piSequenceFunctor (D.start s w) (D.degree s w) (D.weight s w) ⋙
     (Functor.whiskeringRight ℕ _ _).obj D.L ⋙ colim
@@ -160,7 +160,7 @@ lemma piIsomorphisms_isInvertedBy (s w : ℤ) :
     D.piIsomorphisms.IsInvertedBy (D.stablePiFunctor s w) :=
   fun _ _ _ hf ↦ hf s w
 
-/-- **The stable homotopy category**: the localization of the spectra at the
+/-- *The stable homotopy category*: the localization of the spectra at the
 `π_{*,*}`-isomorphisms. -/
 def StableCategory := D.piIsomorphisms.Localization
 
@@ -175,7 +175,7 @@ def toStable : SequentialSpectrum T ⥤ D.StableCategory := D.piIsomorphisms.Q
 instance : D.toStable.IsLocalization D.piIsomorphisms :=
   inferInstanceAs (D.piIsomorphisms.Q.IsLocalization D.piIsomorphisms)
 
-/-- **The stable homotopy object `π_{s,w}` on the stable homotopy category.** -/
+/-- *The stable homotopy object `π_{s,w}` on the stable homotopy category.* -/
 def stablePiLocalized (s w : ℤ) : D.StableCategory ⥤ B :=
   Localization.Construction.lift (D.stablePiFunctor s w) (D.piIsomorphisms_isInvertedBy s w)
 

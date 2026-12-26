@@ -21,7 +21,7 @@ The classical atlases need no placeholder. Their groups are real definitions, in
 `AtlasOfSpheres/TauCeti.lean`: mathlib's homotopy groups of the unit sphere (`SpherePi`), TauCeti's
 stable stems (`StableStem`, a colimit along TauCeti's suspension homomorphisms) and the
 stabilization between them (`stabClassical`), so their statements can be proved outright, and
-those that TauCeti already proves are (SPEC §5.4). The groups that values denote (SPEC §15.5) are
+those that TauCeti already proves are (SPEC §5.1.1). The groups that values denote (SPEC §15.5) are
 real definitions too: `ℤ`, `ZMod n`, products, `Unit`, `ModN` (`A ⊗ ℤ/n` as `A/nA`),
 `IsExtension`, and for the étale atlas the `ℓ`-adic integers `ℤ_[ℓ]` and
 `TensorProduct ℤ A ℤ_[ℓ]` (the completion `A^∧_ℓ` of a finitely generated `A`). A classical value
@@ -33,10 +33,9 @@ Segal (Equivariant stable homotopy theory, 1971, Proposition 5 and what follows)
 
 Some of these notions have counterparts in Google DeepMind's PaperLib (`formal-papers`, commit
 `91adefe`, on Lean and mathlib `v4.36.0`, this project's pin until 2026-12-07), recorded as the
-`efforts` `paperlib_*` in `data/atlas.yaml` and compared in
-`research/archive/lean-paperlib-comparison.md`. The atlas does not depend on PaperLib (Konrad,
-2026-12-06): it cites it, and may mirror a definition here once that definition has been read for
-fidelity, because PaperLib is machine-generated.
+`efforts` `paperlib_*` in `data/atlas.yaml`. The atlas does not depend on PaperLib (Konrad,
+2026-12-06; `research/lean-plan.md` §2): it cites it, and may mirror a definition here once
+that definition has been read for fidelity, because PaperLib is machine-generated.
 
 Since 2026-12-18 the notions are in one file per atlas, in `Interface/`: `Values.lean` (the groups and
 functions that values denote), `Classical.lean` (with the étale atlas), `Groups.lean`,

@@ -30,8 +30,8 @@ Degree `5` only, as the cells are stated. The reductions to `S³` hold in every 
 
 ## References
 
-* M. Kervaire, *Some nonstable homotopy groups of Lie groups*, Illinois J. Math. 4 (1960), and
-  M. Mimura, H. Toda, *Homotopy groups of SU(3), SU(4) and Sp(2)*, J. Math. Kyoto Univ. 3 (1964):
+* M. Kervaire, _Some nonstable homotopy groups of Lie groups_, Illinois J. Math. 4 (1960), and
+  M. Mimura, H. Toda, _Homotopy groups of SU(3), SU(4) and Sp(2)_, J. Math. Kyoto Univ. 3 (1964):
   the values, cited by the atlas (not read for this file).
 -/
 
@@ -42,28 +42,28 @@ lemma spherePi_three_five_of (h : ¬ Subsingleton (SpherePi 3 5)) :
     Nonempty (Additive (SpherePi 3 5) ≃+ ZMod 2) :=
   SecondStem.nonempty_spherePi_three_five_addEquiv_zmod_two_iff.2 h
 
-/-- **`π₅(SO(3)) ≅ ℤ/2`, given `π₅(S³) ≠ 0`.** -/
+/-- *`π₅(SO(3)) ≅ ℤ/2`, given `π₅(S³) ≠ 0`.* -/
 theorem soPi_three_five_of (h : ¬ Subsingleton (SpherePi 3 5)) :
     Nonempty (Additive (SOPi 3 5) ≃+ ZMod 2) := by
   obtain ⟨e⟩ := soPi_three (i := 5) (by norm_num)
   obtain ⟨f⟩ := spherePi_three_five_of h
   exact ⟨e.trans f⟩
 
-/-- **`π₅(SO(4)) ≅ ℤ/2 × ℤ/2`, given `π₅(S³) ≠ 0`.** -/
+/-- *`π₅(SO(4)) ≅ ℤ/2 × ℤ/2`, given `π₅(S³) ≠ 0`.* -/
 theorem soPi_four_five_of (h : ¬ Subsingleton (SpherePi 3 5)) :
     Nonempty (Additive (SOPi 4 5) ≃+ ZMod 2 × ZMod 2) := by
   obtain ⟨e⟩ := soPi_four (i := 5) (by norm_num)
   obtain ⟨f⟩ := spherePi_three_five_of h
   exact ⟨e.trans (AddEquiv.prodCongr f f)⟩
 
-/-- **`π₅(Sp(2)) ≅ ℤ/2`, given `π₅(S³) ≠ 0`.** -/
+/-- *`π₅(Sp(2)) ≅ ℤ/2`, given `π₅(S³) ≠ 0`.* -/
 theorem spPi_two_five_of (h : ¬ Subsingleton (SpherePi 3 5)) :
     Nonempty (Additive (CompactSpPi 2 5) ≃+ ZMod 2) := by
   obtain ⟨e⟩ := spPi_low (n := 2) (i := 5) (by norm_num) le_rfl
   obtain ⟨f⟩ := spherePi_three_five_of h
   exact ⟨e.trans f⟩
 
-/-- **`π₅(SO(5)) ≅ ℤ/2`, given `π₅(S³) ≠ 0`**, through the double cover `Sp(2) → SO(5)`. -/
+/-- *`π₅(SO(5)) ≅ ℤ/2`, given `π₅(S³) ≠ 0`*, through the double cover `Sp(2) → SO(5)`. -/
 theorem soPi_five_five_of (h : ¬ Subsingleton (SpherePi 3 5)) :
     Nonempty (Additive (SOPi 5 5) ≃+ ZMod 2) := by
   obtain ⟨e⟩ := spPi_two_five_of h

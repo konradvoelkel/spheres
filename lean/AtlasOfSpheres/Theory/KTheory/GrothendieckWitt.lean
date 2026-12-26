@@ -9,8 +9,8 @@ import AtlasOfSpheres.Theory.KTheory.VectorBundleQuasiIso
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti, no `sorry`, no axioms beyond the standard three.
 
-Source: M. Schlichting, *Hermitian K-theory, derived equivalences and Karoubi's fundamental
-theorem*, arXiv:1209.0848v3, Definition 1.39, pp. 25–26 (read 2026-12-15).
+Source: M. Schlichting, _Hermitian K-theory, derived equivalences and Karoubi's fundamental
+theorem_, arXiv:1209.0848v3, Definition 1.39, pp. 25–26 (read 2026-12-15).
 
 * `FormCategory`: the data of an exact category with weak equivalences and duality, inside an
   ambient additive category: the objects (`obj`), the duality, the weak equivalences and the
@@ -55,7 +55,7 @@ instance dualFunctor_additive : (δ.dualFunctor j).Additive where
       δ.D.map (f.unop.f (-j - n)).op + δ.D.map (g.unop.f (-j - n)).op
     rw [unop_add, HomologicalComplex.add_f_apply, op_add, δ.D.map_add]
 
-/-- **The shifted duality** `E ↦ [E, 𝟙[j]]` of cochain complexes, with `can`. -/
+/-- *The shifted duality* `E ↦ [E, 𝟙[j]]` of cochain complexes, with `can`. -/
 noncomputable def shifted : DualityData (CochainComplex C ℤ) where
   D := δ.dualFunctor j
   η := NatIso.ofComponents (δ.can j) fun f ↦ δ.can_naturality j f
@@ -180,11 +180,11 @@ def relations₃' : Set (FreeAddCommGroup 𝓔.SymmetricSpace) :=
   {r | ∃ (M : 𝓔.SymmetricConflation) (A : 𝓔.SymmetricSpace), A.1 = M.middle ∧
     r = FreeAddCommGroup.of A}
 
-/-- **The Grothendieck–Witt group** `GW₀` (Schlichting, arXiv:1209.0848v3, Definition 1.39). -/
+/-- *The Grothendieck–Witt group* `GW₀` (Schlichting, arXiv:1209.0848v3, Definition 1.39). -/
 abbrev GW0 : Type (max u v) :=
   FreeAddCommGroup 𝓔.SymmetricSpace ⧸ AddSubgroup.closure (𝓔.relations₁₂ ∪ 𝓔.relations₃)
 
-/-- **The Witt group** `W₀` (Schlichting, arXiv:1209.0848v3, Definition 1.39). -/
+/-- *The Witt group* `W₀` (Schlichting, arXiv:1209.0848v3, Definition 1.39). -/
 abbrev W0 : Type (max u v) :=
   FreeAddCommGroup 𝓔.SymmetricSpace ⧸ AddSubgroup.closure (𝓔.relations₁₂ ∪ 𝓔.relations₃')
 
@@ -205,7 +205,7 @@ def IsDegreewiseSplit {C : Type*} [Category C] [Preadditive C]
     (S : ShortComplex (CochainComplex C ℤ)) : Prop :=
   ∀ n, Nonempty (S.map (HomologicalComplex.eval C (ComplexShape.up ℤ) n)).Splitting
 
-/-- **`sPerf(X)` with the shifted duality `[-, 𝒪_X[j]]`** (Schlichting, arXiv:1209.0848v3, §9.1,
+/-- *`sPerf(X)` with the shifted duality `[-, 𝒪_X[j]]`* (Schlichting, arXiv:1209.0848v3, §9.1,
 p. 77): bounded complexes of vector bundles, quasi-isomorphisms, degreewise split conflations. -/
 noncomputable def sPerf (j : ℤ) : FormCategory (CochainComplex (FiniteLocallyFreeSheaf X) ℤ) where
   obj := IsBoundedComplex
@@ -221,11 +221,11 @@ def DualPreservesQuasiIso (X : Scheme.{u}) (j : ℤ) : Prop :=
     IsBoundedComplex F → vectorBundleQuasiIso X φ →
       vectorBundleQuasiIso X (((vectorBundleDuality X).shifted j).D.map φ.op)
 
-/-- **`GW^{[j]}_0(X)`**, the Grothendieck–Witt group of `sPerf(X)` with the duality shifted by
+/-- *`GW^{[j]}_0(X)`*, the Grothendieck–Witt group of `sPerf(X)` with the duality shifted by
 `j`. -/
 abbrev GW0Shifted (j : ℤ) : Type (u + 1) := (sPerf X j).GW0
 
-/-- **`W^{[j]}(X)`**, the Witt group of `sPerf(X)` with the duality shifted by `j`. -/
+/-- *`W^{[j]}(X)`*, the Witt group of `sPerf(X)` with the duality shifted by `j`. -/
 abbrev WShifted (j : ℤ) : Type (u + 1) := (sPerf X j).W0
 
 end sPerf

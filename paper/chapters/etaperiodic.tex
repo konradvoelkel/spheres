@@ -1,0 +1,65 @@
+\begin{node}{inp:bachmann-hopkins}
+Let $k$ be a field of characteristic different from $2$, $\W$ the sheaf of Witt rings, and $\pi_m(\mathbb1[\eta^{-1}])$ the homotopy sheaf of the $\eta$-periodic motivic sphere in Milnor--Witt stem $m$. Then
+\[\pi_m(\mathbb1[\eta^{-1}])\cong\begin{cases}\W&m=0,\\
+\W[\tfrac12]\otimes\pi^s_m\oplus\coker(8n\colon\W_{(2)}\to\W_{(2)})&m=4n-1>0,\\
+\W[\tfrac12]\otimes\pi^s_m\oplus\ker(8n\colon\W_{(2)}\to\W_{(2)})&m=4n>0,\\
+\W[\tfrac12]\otimes\pi^s_m&\text{otherwise.}\end{cases}\]
+\end{node}
+\begin{nodesketch}
+Stem $0$ is Morel's computation: $\pi_0(\mathbb1)_*\cong\KMW_*$, and inverting $\eta$ gives $\W[\eta^{\pm1}]$. With $2$ inverted, the $\eta$-periodic sphere is determined by the real points of the base (Bachmann), which gives $\W[1/2]\otimes\pi^s_*$. Localized at $2$, the main
+theorem of the source is a fibre sequence $\mathbb1[\eta^{-1}]_{(2)}\to\mathrm{kw}_{(2)}\to\Sigma^4\mathrm{kw}_{(2)}$ with $\pi_{4n}\mathrm{kw}=\W$ for $n\ge0$ and all other groups $0$. On $\pi_{4n}$ the map is multiplication by $9^n-1$ up to a unit, which has
+the $2$-adic valuation of $8n$. The kernel lies in stem $4n$ and the cokernel in stem $4n-1$.
+\end{nodesketch}
+
+\begin{node}{eta:nonreal}
+Let $F$ be a field of characteristic different from $2$ in which $-1$ is a sum of squares. Then $2^NW(F)=0$ for some $N$. So $W(F)[1/2]=0$.
+\end{node}
+\begin{nodeproof}
+Write $\varphi_n$ for the form $\langle1,\dots,1\rangle$ of rank $2^n$, and $D_n\subset F^\times$ for the set of its nonzero values, the nonzero sums of $2^n$ squares.
+\begin{steps}
+\item \emph{For $c\in D_n$ there is a $2^n\times2^n$ matrix $T$ with $TT^t=T^tT=c$.} For $n=0$, $c=x^2$, $T=(x)$. Let $n\ge1$ and $c=a+b$ with $a$, $b$ sums of $2^{n-1}$ squares. One of them is not $0$, say $a$. By induction there is $A$ with
+$AA^t=A^tA=a$, and $B$ with $BB^t=B^tB=b$ (take $B=0$ if $b=0$; if $b\ne0$ use induction). Put $C=-a^{-1}A^tB^tA$ and $T=\begin{pmatrix}A&B\\C&A^t\end{pmatrix}$. Then $AA^t+BB^t=c$;
+$AC^t+BA=-a^{-1}AA^tBA+BA=0$; $CC^t+A^tA=a^{-2}A^tB^tAA^tBA+a=a^{-1}A^tB^tBA+a=b+a=c$. So $TT^t=c$, and as $c\ne0$ also $T^tT=c$.
+\item So $c\varphi_n\cong\varphi_n$ for $c\in D_n$: the matrix $T$ is an isometry up to the factor $c$.
+\item \emph{If $\varphi_n$ is isotropic, then $2^n=0$ in $W(F)$.} $\varphi_0$ is not isotropic. Let $n\ge1$. If $\varphi_{n-1}$ is isotropic, use induction. Otherwise there are vectors $x,y$, not both $0$, with $\varphi_{n-1}(x)+\varphi_{n-1}(y)=0$;
+since $\varphi_{n-1}$ is anisotropic, both values $c$, $-c$ are nonzero and lie in $D_{n-1}$. By (2), $\varphi_{n-1}\cong c\varphi_{n-1}$ and $\varphi_{n-1}\cong-c\varphi_{n-1}$. So $\varphi_{n-1}\cong-\varphi_{n-1}$, and $\varphi_n=2\varphi_{n-1}=0$ in $W(F)$.
+\item If $-1$ is a sum of $s$ squares and $2^N>s$, then $\varphi_N$ is isotropic. So $2^N=0$ in the ring $W(F)$.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{eta:general}
+Let $k$ be a field of characteristic different from $2$ and write $\nu_2$ for the $2$-adic valuation.
+\begin{enumerate}
+\item $\pi_m(\mathbb1[\eta^{-1}])=0$ for $m<0$, and $\pi_0(\mathbb1[\eta^{-1}])\cong\W$, with sections $W(k)$ over $k$.
+\item For $n\ge1$, $\pi_{4n-1}(\mathbb1[\eta^{-1}])\cong\W[\frac12]\otimes\pi^s_{4n-1}\oplus\W/2^{\nu_2(8n)}$.
+\item For $n\ge1$, $\pi_{4n}(\mathbb1[\eta^{-1}])\cong\W[\frac12]\otimes\pi^s_{4n}\oplus\W[2^{\nu_2(8n)}]$, where the last summand is the subsheaf of elements annihilated by $2^{\nu_2(8n)}$.
+\item For $m>0$, $m\equiv1,2$ modulo $4$, $\pi_m(\mathbb1[\eta^{-1}])\cong\W[\frac12]\otimes\pi^s_m$. This has no $2$-torsion and is $0$ after localization at $2$; it is $0$ if $-1$ is a sum of squares in $k$.
+\end{enumerate}
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item (a) is \nref{inp:bachmann-hopkins} with $\pi^s_m=0$ for $m<0$ (\nref{sph:stable-negative}).
+\item Write $8n=2^\nu u$ with $u$ odd, $\nu=\nu_2(8n)$. $u$ is invertible on $\W_{(2)}$. So kernel and cokernel of $8n$ on $\W_{(2)}$ are those of $2^\nu$. They are the localizations at $2$ of the kernel and cokernel of $2^\nu$ on $\W$
+(\nref{alg:flat}), and these are annihilated by $2^\nu$, so localization does not change them. This gives (b) and (c).
+\item (d): $\pi^s_m$ is finite for $m>0$ (\nref{fin:rational-stable}), so $\W[\frac12]\otimes\pi^s_m$ is $\W\otimes$ the part of $\pi^s_m$ of odd order. Multiplication by $2$ is bijective on it and an odd number annihilates it; so it is $0$ after localization at $2$.
+\item Let $-1$ be a sum of squares in $k$. Every field $F\supseteq k$ has this property, so $W(F)[\frac12]=0$ by \nref{eta:nonreal}. $\W$ is unramified: the sections over an irreducible smooth scheme inject into the value at its function field. So $\W[\frac12]=0$.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{eta:complex}
+Let $m\ge1$. Over $\C$ the group of sections $\pi_m(\mathbb1[\eta^{-1}])(\C)$ is $\Z/2$ for $m\equiv0,3$ modulo $4$, and $0$ for $m\equiv1,2$ modulo $4$. For $m=0$ it is $\Z/2$.
+\end{node}
+\begin{nodeproof}
+Every quadratic form over $\C$ is a sum of forms $\langle1\rangle$, and $\langle1,1\rangle=\langle1,-1\rangle$ is hyperbolic. So $W(\C)=\Z/2$, given by the rank modulo $2$. Sections over a field are a stalk of a Nisnevich sheaf, so they commute with cokernels, kernels and tensor products
+with a group. By \nref{eta:general}, $W(\C)[\frac12]=0$, and $\Z/2$ modulo $2^{\nu_2(8n)}$, and the elements of $\Z/2$ annihilated by it, are $\Z/2$, as $\nu_2(8n)\ge3$.
+\end{nodeproof}
+
+\begin{node}{eta:real}
+Let $n\ge1$. Over $\R$, $\pi_{4n-1}(\mathbb1[\eta^{-1}])(\R)\cong\pi^s_{4n-1}[\frac12]\oplus\Z/2^{\nu_2(8n)}$, and $\pi_m(\mathbb1[\eta^{-1}])(\R)\cong\pi^s_m[\frac12]$ for $m>0$, $m\not\equiv3$ modulo $4$.
+\end{node}
+\begin{nodeproof}
+By Sylvester's law of inertia the signature is an isomorphism $W(\R)\to\Z$. Take sections over $\R$ in \nref{eta:general}, as in the proof of \nref{eta:complex}: $W(\R)[\frac12]\otimes\pi^s_m=\pi^s_m[\frac12]$, $W(\R)/2^\nu=\Z/2^\nu$, and $\Z$ has no torsion, so the kernel in
+the stems $4n$ is $0$.
+\end{nodeproof}
+
+\generated{at:gheorghe-isaksen-eta-local}

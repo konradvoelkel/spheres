@@ -66,7 +66,11 @@ export const atlasTag = (aid, id = aid) => `<span class="tag">${sign(aid)}${inli
 
 export const openAnchor = (aid, id) => `cell-${aid}-${id}`;
 // The open cells of one atlas have a page of their own (2026-12-07: all of them on /open/ passed the 2 MB a page may have).
-export const openPath = (aid) => `/open${atlasPath(aid)}`;
+// Those of the unstable classical atlas, up to S⁹⁰ since 2026-12-25, are two pages: from the sphere S^OPEN_SPLIT[aid] on they are on
+// the second, OPEN_REST. A cell without a target asks for the first page.
+export const OPEN_SPLIT = { classical_unstable: 25 };
+export const OPEN_REST = "larger-spheres/";
+export const openPath = (aid, target) => `/open${atlasPath(aid)}${target?.n >= OPEN_SPLIT[aid] ? OPEN_REST : ""}`;
 
 export function kindOf(id) {
   if (entries[id]) return ["entry", entries[id]];

@@ -9,8 +9,8 @@ import Mathlib.RingTheory.TensorProduct.Free
 # The dual Steenrod algebra at the prime 2
 
 `A_* = 𝔽₂[ξ₁, ξ₂, …]`, `|ξₙ| = 2ⁿ - 1`, with Milnor's coproduct
-`Δ ξₙ = ∑ᵢ ξₙ₋ᵢ^(2ⁱ) ⊗ ξᵢ` (`ξ₀ = 1`), as a bialgebra over `𝔽₂` (Milnor, *The Steenrod algebra and
-its dual*, 1958). It is defined by these formulas, not as the dual of the algebra of stable
+`Δ ξₙ = ∑ᵢ ξₙ₋ᵢ^(2ⁱ) ⊗ ξᵢ` (`ξ₀ = 1`), as a bialgebra over `𝔽₂` (Milnor, _The Steenrod algebra and
+its dual_, 1958). It is defined by these formulas, not as the dual of the algebra of stable
 operations; that the two agree is Milnor's theorem, which is not used and not claimed.
 
 Coassociativity is checked on the generators, where it is
@@ -105,7 +105,7 @@ instance : Nontrivial (DualSteenrod ⊗[ZMod 2] DualSteenrod) :=
   ((Algebra.TensorProduct.lmul' (S := ZMod 2) (ZMod 2)).comp
     (Algebra.TensorProduct.map counitAlg counitAlg)).toRingHom.domain_nontrivial
 
-/-- **Coassociativity**: `(Δ ⊗ 1) Δ = (1 ⊗ Δ) Δ`, checked on the generators by the Frobenius. -/
+/-- *Coassociativity*: `(Δ ⊗ 1) Δ = (1 ⊗ Δ) Δ`, checked on the generators by the Frobenius. -/
 theorem comul_coassoc : (Algebra.TensorProduct.assoc (ZMod 2) (ZMod 2) (ZMod 2)
     DualSteenrod DualSteenrod DualSteenrod).toAlgHom.comp
       ((Algebra.TensorProduct.map comulAlg (.id (ZMod 2) DualSteenrod)).comp comulAlg) =

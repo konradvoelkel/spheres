@@ -41,7 +41,7 @@ extension of the `2`-torsion of `π_{M+2}(X)` by `π_{M+3}(X)` modulo squares, n
 
 ## References
 
-* T. tom Dieck, *Transformation Groups*, de Gruyter 1987, II.3 (obstruction theory for one free
+* T. tom Dieck, _Transformation Groups_, de Gruyter 1987, II.3 (obstruction theory for one free
   cell); the cell structure of `S^{3σ}/C₂`, the suspension of the real projective plane.
 -/
 
@@ -69,7 +69,7 @@ lemma ConjMaps.const_mem_fixedPoints :
     ConjMaps.const hz₀ hx₀' ∈ fixedPoints C₂ (ConjMaps hz₀ hx₀') := fun u ↦
   ConjMaps.ext fun _ ↦ hx₀' u
 
-/-- **The fixed points of the based maps are the based `C₂`-maps.** -/
+/-- *The fixed points of the based maps are the based `C₂`-maps.* -/
 def conjFixedHomeomorph :
     fixedPoints C₂ (ConjMaps hz₀ hx₀') ≃ₜ BasedEquivariantMaps C₂ Z z₀ X' x₀' where
   toFun f := ⟨f.1.map, f.1.map_base, fun g z ↦ by
@@ -86,7 +86,7 @@ def conjFixedHomeomorph :
   continuous_invFun := Continuous.subtype_mk
     (Continuous.subtype_mk (p := fun f : C(Z, X') ↦ f z₀ = x₀') continuous_subtypeVal _) _
 
-/-- **The based `C₂`-maps `S⁰ → Map_*(Z, X')` are the based `C₂`-maps `Z → X'`**: the value at the
+/-- *The based `C₂`-maps `S⁰ → Map_*(Z, X')` are the based `C₂`-maps `Z → X'`*: the value at the
 south pole. -/
 def conjSouthHomeomorph :
     SignMaps (ConjMaps hz₀ hx₀') (ConjMaps.const hz₀ hx₀') 0 ≃ₜ
@@ -173,7 +173,7 @@ lemma loopLoopMulEquiv_apply [DecidableEq N] [Nonempty N]
   rw [loopLoopMulEquiv, loopLoopEquiv, MulEquiv.trans_apply, Equiv.trans_apply,
     signLoopMulEquiv_apply, HomotopyGroup.loopSpaceMulEquiv_apply]
 
-/-- **The boundary map over the fixed points of `Ω^σ W` is the inverse of the underlying map.** The
+/-- *The boundary map over the fixed points of `Ω^σ W` is the inverse of the underlying map.* The
 boundary of a class `[α]` of `π_{N+1}((Ω^σ W)^{C₂})` is, after the two loop-space shifts, the
 inverse of the underlying class of `α` read as a cube of based `C₂`-maps `S^σ → W`: the boundary
 map is the inclusion of the fixed points with one coordinate reversed (`signBoundary_zero_mk`),
@@ -222,7 +222,7 @@ theorem loopLoopEquiv_signBoundary [Finite N] [DecidableEq N]
   erw [GenLoop.map_apply]
   rfl
 
-/-- **The boundary map on the image of the fibre of the fixed points.** Let `a` be a class of
+/-- *The boundary map on the image of the fibre of the fixed points.* Let `a` be a class of
 `π_{N+1}((Ω^σ W)^{C₂})` that, read in `π_{N+1}(Map_*(S^σ, W)^{C₂})`, is the image of a class `g`
 of `π_{N+1}(Ω W)` under the inclusion of the fibre. Then the boundary of `a` is, after the
 loop-space shifts, the inverse of `Γ · (τ Γ)⁻¹` for the class `Γ` of `g` in `π_{N+2}(W)` and the
@@ -251,7 +251,7 @@ theorem loopLoopMulEquiv_signBoundary_of_signFiberMap [Finite N] [DecidableEq N]
   rw [HomotopyGroup.loopSpaceMulEquiv_mk]
   rfl
 
-/-- **The kernel of the fibre map over `Ω^σ W`, from the action of `C₂` on `π_*(W)`.** Let the
+/-- *The kernel of the fibre map over `Ω^σ W`, from the action of `C₂` on `π_*(W)`.* Let the
 generator of `C₂` act on `π_{N+2}(W)` by `z ↦ z^ε`, and let `π_{N+1}(Ω W) → π_{N+1}(Map_*(S^σ,
 W)^{C₂})` be onto. Then a class `h` of `π_N(Ω Ω^σ W)` dies in `π_N(Map_*(S^σ, Ω^σ W)^{C₂})` exactly
 if it is an `(ε - 1)`-th power: by exactness the kernel is the image of the boundary map, every
@@ -306,8 +306,8 @@ local notation "hS" => pt_mem_fixedPoints (m := 0) (n := c)
 variable [ContinuousConstSMul C₂ X] (htriv : ∀ (g : C₂) (z : X), g • z = z) {M : Type*}
 
 include htriv in
-/-- **For a trivial action on `X`, the generator of `C₂` acts on `π_M(Ω^{cσ} X)` by
-`z ↦ z^{(-1)^c}`.** (In words that Lean does not have: `-1` has the degree `(-1)^c` on `S^{cσ}`.)
+/-- *For a trivial action on `X`, the generator of `C₂` acts on `π_M(Ω^{cσ} X)` by
+`z ↦ z^{(-1)^c}`.* (In words that Lean does not have: `-1` has the degree `(-1)^c` on `S^{cσ}`.)
 Proof: the generator sends a based map `f` on `S^{cσ}` to
 `y ↦ f(-y)`; the cube map turns the flip `s_i ↦ 1 - s_i` of all coordinates into `-1`
 (`repCube_symm`), so on the loops `Ω^c X` the generator is the flip of all `c` coordinates, which
@@ -346,7 +346,7 @@ variable {X : Type u} [TopologicalSpace X] [MulAction C₂ X] [ContinuousConstSM
 local notation "hpt" => pt_mem_fixedPoints (m := 0) (n := 1)
 
 include htriv in
-/-- **For a trivial action on `X`, `π_M(Ω(Ω^σ X)) → π_M(Map_*(S^σ, Ω^σ X)^{C₂})` is bijective**:
+/-- *For a trivial action on `X`, `π_M(Ω(Ω^σ X)) → π_M(Map_*(S^σ, Ω^σ X)^{C₂})` is bijective*:
 the fixed points of `Ω^σ X` are the based `C₂`-maps `S^σ → X`, a contractible space. -/
 theorem bijective_signFiberMap_signLoop [Finite M] [DecidableEq M] [Nonempty M] :
     Function.Bijective
@@ -364,7 +364,7 @@ local notation "cL" => ConjMaps.const hpt (ConjMaps.const_mem_fixedPoints hpt hx
 local notation "hL" => ConjMaps.const_mem_fixedPoints hpt (ConjMaps.const_mem_fixedPoints hpt hx₀)
 
 include htriv in
-/-- **The boundary map over the fixed points of `Ω^σ Ω^σ X` is a square.** For a trivial action on
+/-- *The boundary map over the fixed points of `Ω^σ Ω^σ X` is a square.* For a trivial action on
 `X`, the boundary map `π_{M+1}((Ω^σ Ω^σ X)^{C₂}) → π_M(Ω Ω^σ Ω^σ X)` is `a ↦ φ a · φ a` for a
 bijection `φ`: the fixed points are the based `C₂`-maps `S^σ → Ω^σ X`, their homotopy groups are
 those of `Ω Ω^σ X`, the inclusion into `Ω^σ Ω^σ X` is the underlying map `x ↦ x · (τ x)⁻¹`, and `τ`
@@ -412,8 +412,8 @@ theorem nonempty_equiv_signMaps_loopLoop [Finite M] [DecidableEq M] [Nonempty M]
       (HomotopyGroup.loopSpaceEquiv.trans (signLoopEquiv hx₀)))⟩
 
 include htriv in
-/-- **`π_{M+1}(Map_*(S^σ, Ω^σ Ω^σ X)^{C₂})` if `π_{M+4}(X)` is killed by `2` and `π_{M+3}(X)` has
-no `2`-torsion**: the map from `π_{M+1}(Ω Ω^σ Ω^σ X)`, that is from `π_{M+4}(X)`, is bijective. -/
+/-- *`π_{M+1}(Map_*(S^σ, Ω^σ Ω^σ X)^{C₂})` if `π_{M+4}(X)` is killed by `2` and `π_{M+3}(X)` has
+no `2`-torsion*: the map from `π_{M+1}(Ω Ω^σ Ω^σ X)`, that is from `π_{M+4}(X)`, is bijective. -/
 theorem bijective_signFiberMap_loopLoop {M' : Type*} [Finite M'] [DecidableEq M'] [Nonempty M']
     (h2 : ∀ g : HomotopyGroup (Option M') (Ω^ (Fin (0 + 1)) L cL) GenLoop.const, g * g = 1)
     (hinj : ∀ g : HomotopyGroup M' (Ω^ (Fin (0 + 1)) L cL) GenLoop.const, g * g = 1 → g = 1) :

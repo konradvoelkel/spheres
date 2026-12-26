@@ -12,10 +12,10 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 * `laurentIso A f : Spec A[T;T⁻¹] ≅ 𝔾ₘ × Spec A`, for an affine scheme over the base `S`, with the
   unit section as the evaluation at `T = 1` (`laurent_gmSec`) and base change as the map of Laurent
   polynomial rings (`laurent_gmMap`).
-* `exists_unitsMap_gmMap_eq_zpow`: **an invertible function on `𝔾ₘ × Spec A` that is `1` on the unit
-  section is locally on `Spec A` a power of the coordinate**, for a reduced ring `A`.
-* `eq_one_of_unitsMap_gmSec`: **an invertible function on `𝔾ₘ × 𝔾ₘ × Spec A` that is `1` on both
-  unit sections is `1`**, for a reduced ring `A`.
+* `exists_unitsMap_gmMap_eq_zpow`: *an invertible function on `𝔾ₘ × Spec A` that is `1` on the unit
+  section is locally on `Spec A` a power of the coordinate*, for a reduced ring `A`.
+* `eq_one_of_unitsMap_gmSec`: *an invertible function on `𝔾ₘ × 𝔾ₘ × Spec A` that is `1` on both
+  unit sections is `1`*, for a reduced ring `A`.
 * `eq_one_of_unitsMap_zero`: an invertible function on `𝔸¹ × X` that is `1` on the zero section is
   `1`, for a reduced scheme `X`: the units are `𝔸¹`-invariant.
 -/
@@ -31,7 +31,7 @@ namespace AtlasOfSpheres
 
 variable {S : Scheme.{u}}
 
-/-! ### Morphisms to an affine scheme -/
+/-! ## Morphisms to an affine scheme -/
 
 section SpecHom
 
@@ -61,7 +61,7 @@ lemma toRing_injective {f g : X ⟶ Spec A} (h : toRing f = toRing g) : f = g :=
 
 end SpecHom
 
-/-! ### The chart of `𝔾ₘ × Spec A` by Laurent polynomials -/
+/-! ## The chart of `𝔾ₘ × Spec A` by Laurent polynomials -/
 
 variable (S) in
 /-- The coordinate of `𝔾_{m,S}`. -/
@@ -240,7 +240,7 @@ lemma laurent_gmMap {A B : CommRingCat.{u}} (φ : A ⟶ B) (f : Spec A ⟶ S) (g
       exact congrArg _ (Units.ext (mapHom_T φ.hom 1))
   · rw [Category.assoc, laurentIso_snd, Category.assoc, gmMap_snd, laurentIso_snd_assoc, h]
 
-/-! ### Units -/
+/-! ## Units -/
 
 /-- Pulling back invertible functions along a morphism of schemes. -/
 abbrev unitsMap {X Y : Scheme.{u}} (g : X ⟶ Y) : Γ(Y, ⊤)ˣ →* Γ(X, ⊤)ˣ :=
@@ -303,8 +303,8 @@ lemma gmTautUnit_zpow_injective [Nontrivial A] {n m : ℤ}
   rw [ite_eq_right (Ne.symm hne)] at c
   exact one_ne_zero c
 
-/-- **An invertible function on `𝔾ₘ × Spec A` with value `1` on the unit section is locally a power
-of the coordinate**, for a reduced ring `A`: there are `aₙ` in `A` without common zero such that
+/-- *An invertible function on `𝔾ₘ × Spec A` with value `1` on the unit section is locally a power
+of the coordinate*, for a reduced ring `A`: there are `aₙ` in `A` without common zero such that
 it is the `n`-th power where `aₙ` is invertible. -/
 theorem exists_unitsMap_gmMap_eq_zpow [IsReduced A] (v : Γ(pullback (gmScheme S).hom f, ⊤)ˣ)
     (h : unitsMap (gmSec f) v = 1) :
@@ -330,7 +330,7 @@ theorem exists_unitsMap_gmMap_eq_zpow [IsReduced A] (v : Γ(pullback (gmScheme S
     ← laurent_gmMap φ f g w, unitsMap_comp, ← hF, unitsMap_unitsSpec, ← map_zpow]
   exact div_eq_one.2 (congrArg _ h₂)
 
-/-- **An invertible function on `𝔾ₘ × 𝔾ₘ × Spec A` with value `1` on both unit sections is `1`**,
+/-- *An invertible function on `𝔾ₘ × 𝔾ₘ × Spec A` with value `1` on both unit sections is `1`*,
 for a reduced ring `A`. -/
 theorem eq_one_of_unitsMap_gmSec [IsReduced A]
     (v : Γ(pullback (gmScheme S).hom (pullback.snd (gmScheme S).hom f ≫ f), ⊤)ˣ)
@@ -373,7 +373,7 @@ theorem eq_one_of_unitsMap_gmSec [IsReduced A]
   have e : F = 1 := Units.ext (eq_one_of_isUnit_of_evalOne F.isUnit e₁ e₂)
   rw [← hF, e, map_one]
 
-/-! ### The affine line -/
+/-! ## The affine line -/
 
 /-- An invertible function on `𝔸¹ × Spec A` with value `1` on the zero section is `1`, for a reduced
 ring `A`. -/
@@ -412,7 +412,7 @@ lemma eq_one_of_unitsMap_zero_spec [IsReduced A] (n : Type u)
   have e₃ : F = 1 := Units.ext (by rw [hF', e₂, map_one]; rfl)
   rw [e₃, map_one]
 
-/-- **An invertible function on `𝔸¹ × X` with value `1` on the zero section is `1`**, for a reduced
+/-- *An invertible function on `𝔸¹ × X` with value `1` on the zero section is `1`*, for a reduced
 scheme `X`. -/
 theorem eq_one_of_unitsMap_zero {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X] (n : Type u)
     (v : Γ(𝔸(n; X), ⊤)ˣ)

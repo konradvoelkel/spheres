@@ -8,7 +8,7 @@ import Mathlib.RingTheory.Localization.Basic
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Kerz, *Milnor K-theory of local rings with finite residue fields* (J. Algebraic Geom. 19, 2010),
+Kerz, _Milnor K-theory of local rings with finite residue fields_ (J. Algebraic Geom. 19, 2010),
 following Gabber: for a ring `A` let `A(t₁, …, t_m)` be the polynomial ring localized at the
 polynomials whose coefficients generate the unit ideal (before his Lemma 8), and
 
@@ -24,7 +24,7 @@ its own object, not the definition of `KM`, which is Morel's unramified sheaf (`
   `improvedMilnorKFunctor n`; `milnorKToImproved A n : K^M_n(A) → K̂^M_n(A)`, natural.
 * `KMImproved k n : AbSheaf k`: the Nisnevich sheafification of `U ↦ K̂^M_n(Γ(U, 𝒪_U))` on the
   smooth `k`-schemes with all morphisms; `kmSymbolsToImproved k n : KMSymbols k n ⟶ KMImproved k n`.
-* `ImprovedIsUnramified k n`: **the comparison with `KM` as a statement**, a `Prop` that is neither
+* `ImprovedIsUnramified k n`: *the comparison with `KM` as a statement*, a `Prop` that is neither
   proved nor assumed.
 
 Where the definition departs from the source, and what is not proved. Kerz takes the kernel for
@@ -48,7 +48,7 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-! ### The rings `A(t₁, …, t_m)` -/
+/-! ## The rings `A(t₁, …, t_m)` -/
 
 section Rings
 
@@ -111,7 +111,7 @@ theorem rename_mem_unitContent (e : σ → τ) (he : Function.Injective e) {f : 
   exact ⟨d.mapDomain e, MvPolynomial.coeff_rename_mapDomain e he f d⟩
 
 variable (σ A) in
-/-- **The ring `A(t_i, i ∈ σ)`**: the polynomial ring localized at the polynomials whose
+/-- *The ring `A(t_i, i ∈ σ)`*: the polynomial ring localized at the polynomials whose
 coefficients generate the unit ideal (Kerz 2010, before Lemma 8). -/
 abbrev RatRing : Type _ := Localization (unitContent σ A)
 
@@ -172,7 +172,7 @@ end RatRing
 
 end Rings
 
-/-! ### Improved Milnor K-theory -/
+/-! ## Improved Milnor K-theory -/
 
 section Improved
 
@@ -191,7 +191,7 @@ theorem ratIncl_comp_const (i : Fin 2) :
     (ratIncl A i).comp (RatRing.const (Fin 1) A) = RatRing.const (Fin 2) A :=
   RatRing.rename_comp_const _ _
 
-/-- **Improved Milnor K-theory** `K̂^M_n(A)` of a commutative ring (Gabber; Kerz 2010): the classes
+/-- *Improved Milnor K-theory* `K̂^M_n(A)` of a commutative ring (Gabber; Kerz 2010): the classes
 of `K^M_n(A(t))` with the same image in `K^M_n(A(t₁, t₂))` under `t ↦ t₁` and `t ↦ t₂`. -/
 def improvedMilnorK : Submodule ℤ (MilnorK.degree (RatRing (Fin 1) A) n) :=
   LinearMap.ker (MilnorK.degreeMap (ratIncl A 0) n - MilnorK.degreeMap (ratIncl A 1) n)
@@ -274,9 +274,9 @@ def milnorKToImprovedNatTrans : milnorKDegree n ⟶ improvedMilnorKFunctor n whe
 
 end Improved
 
-/-! ### The sheaf -/
+/-! ## The sheaf -/
 
-/-- **The presheaf of improved Milnor K-theory** `U ↦ K̂^M_n(Γ(U, 𝒪_U))` on smooth `S`-schemes. -/
+/-- *The presheaf of improved Milnor K-theory* `U ↦ K̂^M_n(Γ(U, 𝒪_U))` on smooth `S`-schemes. -/
 def improvedMilnorPresheaf (S : Scheme.{u}) (n : ℕ) : (SmSite S)ᵒᵖ ⥤ AddCommGrpCat.{u} :=
   (SmSite.toScheme S).op ⋙ Scheme.Γ ⋙ improvedMilnorKFunctor n
 
@@ -285,7 +285,7 @@ def improvedMilnorPresheaf (S : Scheme.{u}) (n : ℕ) : (SmSite S)ᵒᵖ ⥤ Add
 def KMImprovedOn (S : Scheme.{u}) (n : ℕ) : AbSheafOn S :=
   (presheafToSheaf _ _).obj (improvedMilnorPresheaf S n)
 
-/-- **The sheaf of improved Milnor K-theory** on the smooth `k`-schemes with all morphisms. -/
+/-- *The sheaf of improved Milnor K-theory* on the smooth `k`-schemes with all morphisms. -/
 def KMImproved (k : Type u) [CommRing k] (n : ℕ) : AbSheaf k :=
   KMImprovedOn (Spec (CommRingCat.of k)) n
 
@@ -294,16 +294,16 @@ def milnorSymbolsToImproved (S : Scheme.{u}) (n : ℕ) :
     milnorSymbolsPresheaf S n ⟶ improvedMilnorPresheaf S n :=
   Functor.whiskerLeft ((SmSite.toScheme S).op ⋙ Scheme.Γ) (milnorKToImprovedNatTrans n)
 
-/-- **The map from the sheaf of symbols to the sheaf of improved Milnor K-theory.** -/
+/-- *The map from the sheaf of symbols to the sheaf of improved Milnor K-theory.* -/
 def kmSymbolsToImproved (k : Type u) [CommRing k] (n : ℕ) : KMSymbols k n ⟶ KMImproved k n :=
   (presheafToSheaf _ _).map (milnorSymbolsToImproved (Spec (CommRingCat.of k)) n)
 
-/-- **The comparison of improved Milnor K-theory with `KM`, as a statement** (a `Prop`, not
+/-- *The comparison of improved Milnor K-theory with `KM`, as a statement* (a `Prop`, not
 proved and not assumed here): restricted to the flat morphisms, the sheaf of improved Milnor
 K-theory is isomorphic to Morel's unramified sheaf `KM`, compatibly with the maps from the sheaf
 of symbols.
 
-The source is Kerz, *Milnor K-theory of local rings with finite residue fields* (J. Algebraic
+The source is Kerz, _Milnor K-theory of local rings with finite residue fields_ (J. Algebraic
 Geom. 19, 2010), Proposition 10 (8): for a regular equicharacteristic local ring `A` with
 fraction field `F` the Gersten complex `0 → K̂^M_n(A) → K^M_n(F) → ⨁ K^M_{n-1}(k(x)) → ⋯` is
 exact; with (4), `K^M_n(F) = K̂^M_n(F)`, this identifies `K̂^M_n(A)` with the unramified classes.

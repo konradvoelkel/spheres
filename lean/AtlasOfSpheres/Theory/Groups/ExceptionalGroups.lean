@@ -112,7 +112,7 @@ topological field (`linearAutModuleTopology`); the atlas uses them for `G₂` an
 
 ## References
 
-* I. Yokota, *Exceptional Lie groups*, arXiv:0902.0431v1: §2.1 (the determinant
+* I. Yokota, _Exceptional Lie groups_, arXiv:0902.0431v1: §2.1 (the determinant
   `det X = ξ₁ξ₂ξ₃ + 2 Re(x₁x₂x₃) − Σ ξᵢ xᵢ x̄ᵢ` and `(X, Y) = tr(X ∘ Y)`), §2.13 (the Hermitian form
   `⟨X, Y⟩ = (τX, Y)`), §3.1, Definition (`E₆`), Theorem 3.1.1 (compact), Theorem 3.9.1 (the centre)
   and Theorem 3.9.2 (simply connected of type `E₆`); §2.1 (`X × Y`), §3.4 with Lemma 3.4.1
@@ -159,7 +159,7 @@ one induced from the units of the continuous linear maps. -/
 noncomputable def linearAutTopology : TopologicalSpace H :=
   .induced (linearEquivToUnits.comp H.subtype) inferInstance
 
-/-- With the topology of the units of $E \to_L E$, a group of linear automorphisms of $E$ is a
+/-- With the topology of the units of $`E \to_L E`, a group of linear automorphisms of $`E` is a
 topological group. -/
 theorem isTopologicalGroup_linearAut : @IsTopologicalGroup H (linearAutTopology H) _ :=
   letI := linearAutTopology H
@@ -236,37 +236,37 @@ def G2 : Type := automorphismGroup ℝ DivisionOctonionReal
 /-- The compact group `F₄`: the automorphisms of the compact Albert algebra `H₃(𝕆)`. -/
 def F4 : Type := automorphismGroup ℝ (CompactAlbertAlgebra ℝ)
 
-/-- $G_2$ is a group under composition. -/
+/-- $`G_2` is a group under composition. -/
 noncomputable instance : Group G2 :=
   inferInstanceAs (Group (automorphismGroup ℝ DivisionOctonionReal))
 
-/-- $G_2$ carries the topology of the units of the continuous linear maps of $\mathbb{O}$. -/
+/-- $`G_2` carries the topology of the units of the continuous linear maps of $`\mathbb{O}`. -/
 noncomputable instance : TopologicalSpace G2 :=
   linearAutTopology (E := DivisionOctonionReal) (automorphismGroup ℝ DivisionOctonionReal)
 
-/-- $G_2$ is a topological group. -/
+/-- $`G_2` is a topological group. -/
 instance : IsTopologicalGroup G2 :=
   isTopologicalGroup_linearAut (E := DivisionOctonionReal)
     (automorphismGroup ℝ DivisionOctonionReal)
 
-/-- $G_2$ is Hausdorff. -/
+/-- $`G_2` is Hausdorff. -/
 instance : T2Space G2 :=
   t2Space_linearAut (E := DivisionOctonionReal) (automorphismGroup ℝ DivisionOctonionReal)
 
-/-- $F_4$ is a group under composition. -/
+/-- $`F_4` is a group under composition. -/
 noncomputable instance : Group F4 :=
   inferInstanceAs (Group (automorphismGroup ℝ (CompactAlbertAlgebra ℝ)))
 
-/-- $F_4$ carries the topology of the units of the continuous linear maps of the Albert algebra. -/
+/-- $`F_4` carries the topology of the units of the continuous linear maps of the Albert algebra. -/
 noncomputable instance : TopologicalSpace F4 :=
   linearAutTopology (E := CompactAlbertAlgebra ℝ) (automorphismGroup ℝ (CompactAlbertAlgebra ℝ))
 
-/-- $F_4$ is a topological group. -/
+/-- $`F_4` is a topological group. -/
 instance : IsTopologicalGroup F4 :=
   isTopologicalGroup_linearAut (E := CompactAlbertAlgebra ℝ)
     (automorphismGroup ℝ (CompactAlbertAlgebra ℝ))
 
-/-- $F_4$ is Hausdorff. -/
+/-- $`F_4` is Hausdorff. -/
 instance : T2Space F4 :=
   t2Space_linearAut (E := CompactAlbertAlgebra ℝ) (automorphismGroup ℝ (CompactAlbertAlgebra ℝ))
 
@@ -300,7 +300,7 @@ noncomputable def octonionNormSq (x : CayleyDickson ℍ[ℂ]) : ℝ :=
     Complex.normSq x.fst.imK + Complex.normSq x.snd.re + Complex.normSq x.snd.imI +
     Complex.normSq x.snd.imJ + Complex.normSq x.snd.imK
 
-/-- **The Hermitian form of `H₃(𝕆) ⊗ ℂ` is positive definite**: `⟨X, X⟩` is the sum of the squares
+/-- *The Hermitian form of `H₃(𝕆) ⊗ ℂ` is positive definite*: `⟨X, X⟩` is the sum of the squares
 of the absolute values of the coefficients, the off-diagonal ones twice. -/
 theorem albertHermitian_self (X : CompactAlbertAlgebra ℂ) :
     albertHermitian X X =
@@ -364,16 +364,16 @@ theorem neg_notMem_e6Subgroup :
 /-- The compact, simply connected group `E₆`. -/
 def E6 : Type := e6Subgroup
 
-/-- $E_6$ is a group under composition. -/
+/-- $`E_6` is a group under composition. -/
 noncomputable instance : Group E6 := inferInstanceAs (Group e6Subgroup)
 
-/-- $E_6$ carries the module topology of the endomorphisms of the complex Albert algebra. -/
+/-- $`E_6` carries the module topology of the endomorphisms of the complex Albert algebra. -/
 noncomputable instance : TopologicalSpace E6 := linearAutModuleTopology ℂ e6Subgroup
 
-/-- $E_6$ is a topological group. -/
+/-- $`E_6` is a topological group. -/
 instance : IsTopologicalGroup E6 := isTopologicalGroup_linearAutModule ℂ e6Subgroup
 
-/-- $E_6$ is Hausdorff. -/
+/-- $`E_6` is Hausdorff. -/
 instance : T2Space E6 := t2Space_linearAutModule ℂ e6Subgroup
 
 /-- `πᵢ(E₆)` at the identity. -/
@@ -426,7 +426,7 @@ noncomputable def freudenthalNu (P Q : FreudenthalSpace) : ℂ :=
   8⁻¹ * (albertForm P.1 Q.2.1 + albertForm Q.1 P.2.1
     - 3 * (P.2.2.1 * Q.2.2.2 + Q.2.2.1 * P.2.2.2))
 
-/-- **Freudenthal's cross product** `P × Q`, an endomorphism of Freudenthal's space, applied to `R`:
+/-- *Freudenthal's cross product* `P × Q`, an endomorphism of Freudenthal's space, applied to `R`:
 for `P = (X, Y, ξ, η)`, `Q = (Z, W, ζ, ω)` it is `Φ(φ, A, B, ν)` with `φ = −½ (X ∨ W + Z ∨ Y)` and
 `A`, `B`, `ν` as above, where
 `Φ(φ, A, B, ν)(U, V, a, b) = (φU − ⅓νU + 2 B × V + bA, 2 A × U − ᵗφV + ⅓νV + aB, (A, V) + νa,
@@ -692,7 +692,7 @@ theorem freudenthalHermitian_lambda (P Q : FreudenthalSpace) :
     albertHermitian_smul_right, map_neg, map_one]
   ring
 
-/-- **`λ` is an element of `E₇`** (Yokota, Lemma 4.3.3). -/
+/-- *`λ` is an element of `E₇`* (Yokota, Lemma 4.3.3). -/
 theorem freudenthalLambda_mem_e7Subgroup : freudenthalLambda ∈ e7Subgroup :=
   ⟨freudenthalLambda_cross, freudenthalHermitian_lambda⟩
 
@@ -704,16 +704,16 @@ theorem freudenthalLambda_freudenthalLambda (P : FreudenthalSpace) :
 /-- The compact, simply connected group `E₇`. -/
 def E7 : Type := e7Subgroup
 
-/-- $E_7$ is a group under composition. -/
+/-- $`E_7` is a group under composition. -/
 noncomputable instance : Group E7 := inferInstanceAs (Group e7Subgroup)
 
-/-- $E_7$ carries the module topology of the endomorphisms of $\mathfrak{P}$. -/
+/-- $`E_7` carries the module topology of the endomorphisms of $`\mathfrak{P}`. -/
 noncomputable instance : TopologicalSpace E7 := linearAutModuleTopology ℂ e7Subgroup
 
-/-- $E_7$ is a topological group. -/
+/-- $`E_7` is a topological group. -/
 instance : IsTopologicalGroup E7 := isTopologicalGroup_linearAutModule ℂ e7Subgroup
 
-/-- $E_7$ is Hausdorff. -/
+/-- $`E_7` is Hausdorff. -/
 instance : T2Space E7 := t2Space_linearAutModule ℂ e7Subgroup
 
 /-- `πᵢ(E₇)` at the identity. -/
@@ -779,12 +779,12 @@ theorem commutator_mem_e7Algebra {Φ Ψ : Module.End ℂ FreudenthalSpace} (hΦ 
 
 -- The type of the complex Albert algebra depends on the instances `Zero ℂ`, `One ℂ`, `Neg ℂ`, which
 -- the instance search does not unify inside a unification problem; so the two instances are given.
-/-- $\mathfrak{e}_7^{\mathbb{C}}$ is an additive group, as a subspace of the endomorphisms of
-$\mathfrak{P}$. -/
+/-- $`\mathfrak{e}_7^{\mathbb{C}}` is an additive group, as a subspace of the endomorphisms of
+$`\mathfrak{P}`. -/
 noncomputable instance : AddCommGroup e7Algebra :=
   @Submodule.addCommGroup ℂ (Module.End ℂ FreudenthalSpace) _ inferInstance _ e7Algebra
 
-/-- $\mathfrak{e}_7^{\mathbb{C}}$ is finite-dimensional. -/
+/-- $`\mathfrak{e}_7^{\mathbb{C}}` is finite-dimensional. -/
 instance : FiniteDimensional ℂ e7Algebra :=
   @FiniteDimensional.finiteDimensional_submodule ℂ (Module.End ℂ FreudenthalSpace) _ inferInstance _
     inferInstance e7Algebra
@@ -792,7 +792,7 @@ instance : FiniteDimensional ℂ e7Algebra :=
 /-- The vector space `𝔢₈^ℂ = 𝔢₇^ℂ ⊕ 𝔓 ⊕ 𝔓 ⊕ ℂ ⊕ ℂ ⊕ ℂ`, of dimension `133 + 56 + 56 + 3 = 248`. -/
 abbrev E8Space : Type := e7Algebra × FreudenthalSpace × FreudenthalSpace × ℂ × ℂ × ℂ
 
-/-- **The Lie bracket of `𝔢₈^ℂ`**. -/
+/-- *The Lie bracket of `𝔢₈^ℂ`*. -/
 noncomputable def e8Bracket : E8Space → E8Space → E8Space
   | (Φ₁, P₁, Q₁, r₁, s₁, t₁), (Φ₂, P₂, Q₂, r₂, s₂, t₂) =>
     ((⟨Φ₁.val * Φ₂.val - Φ₂.val * Φ₁.val,
@@ -859,7 +859,7 @@ noncomputable def kappaConj (Φ : Module.End ℂ FreudenthalSpace) :
   map_smul' c P := by
     rw [freudenthalKappa_smul, map_smul, freudenthalKappa_smul, Complex.conj_conj, RingHom.id_apply]
 
-/-- **The Hermitian form of `𝔢₈^ℂ`**, `⟨R₁, R₂⟩ = −(1/15) B₈(τλ̃R₁, R₂)` for the Killing form `B₈`:
+/-- *The Hermitian form of `𝔢₈^ℂ`*, `⟨R₁, R₂⟩ = −(1/15) B₈(τλ̃R₁, R₂)` for the Killing form `B₈`:
 `⟨R₁, R₂⟩ = ⅓ tr(τλ Φ₁ τλ Φ₂) + ⟨P₁, P₂⟩ + ⟨Q₁, Q₂⟩ + 8 r̄₁ r₂ + 4 s̄₁ s₂ + 4 t̄₁ t₂`. -/
 noncomputable def e8Hermitian : E8Space → E8Space → ℂ
   | (Φ₁, P₁, Q₁, r₁, s₁, t₁), (Φ₂, P₂, Q₂, r₂, s₂, t₂) =>
@@ -917,20 +917,20 @@ theorem eq_one_of_smul_mem_e8Subgroup {ω : ℂˣ} (h : LinearEquiv.smulOfUnit �
   · exact absurd h4 hω
   · exact sub_eq_zero.1 h4
 
-/-- **The compact, simply connected Lie group `E₈`**: the `ℂ`-linear automorphisms of the Lie
+/-- *The compact, simply connected Lie group `E₈`*: the `ℂ`-linear automorphisms of the Lie
 algebra `𝔢₈^ℂ` that preserve its Hermitian form. -/
 def E8 : Type := e8Subgroup
 
-/-- $E_8$ is a group under composition. -/
+/-- $`E_8` is a group under composition. -/
 noncomputable instance : Group E8 := inferInstanceAs (Group e8Subgroup)
 
-/-- $E_8$ carries the module topology of the endomorphisms of $\mathfrak{e}_8^{\mathbb{C}}$. -/
+/-- $`E_8` carries the module topology of the endomorphisms of $`\mathfrak{e}_8^{\mathbb{C}}`. -/
 noncomputable instance : TopologicalSpace E8 := linearAutModuleTopology ℂ e8Subgroup
 
-/-- $E_8$ is a topological group. -/
+/-- $`E_8` is a topological group. -/
 instance : IsTopologicalGroup E8 := isTopologicalGroup_linearAutModule ℂ e8Subgroup
 
-/-- $E_8$ is Hausdorff. -/
+/-- $`E_8` is Hausdorff. -/
 instance : T2Space E8 := t2Space_linearAutModule ℂ e8Subgroup
 
 /-- The homotopy groups of `E₈` at the identity. -/

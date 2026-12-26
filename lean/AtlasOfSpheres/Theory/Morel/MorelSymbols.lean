@@ -11,7 +11,7 @@ What the two K-theories add to (HA) and (B4) for the axiom (B5):
 
 * `ResidueTheory.Substitution` for both: the entries of a symbol may be changed by principal units
   without changing the residue.
-* **Purity** for a discrete valuation `v` of a field: a class with residue zero is a sum of symbols
+* *Purity* for a discrete valuation `v` of a field: a class with residue zero is a sum of symbols
   of units (`exists_mem_closure_of_residue_eq_zero`). The proof presents the K-theory of the
   residue field by the symbols of units modulo those of principal units; the arrangement is mine.
 
@@ -24,7 +24,7 @@ atlas uses. Everything after it is about any discrete valuation `v` of any field
 ## References
 
 The identities of `SymbolRing` are those of Milnor K-theory and of Milnor–Witt K-theory as in
-Morel's manuscript (*`𝔸¹`-algebraic topology over a field*); not read for this file, so without a
+Morel's manuscript (_`𝔸¹`-algebraic topology over a field_); not read for this file, so without a
 locator. The purity argument is ours.
 -/
 
@@ -252,7 +252,7 @@ theorem s_mul_s_mem_of_mul_add_eq_one {w c : Kˣ} (hc : v.ord (c : K) = 0)
   rw [Units.val_inv_eq_inv_val, Valuation.ord_inv, hc, neg_zero]
 
 include ht in
-/-- **The symbol of the uniformizer against a principal unit** is a class of units. Write
+/-- *The symbol of the uniformizer against a principal unit* is a class of units. Write
 `w = 1 - t c`. If `c` is not a unit, split `1 - t` off `w`, whose symbol `[t]` kills. -/
 theorem s_mul_s_mem (w : Kˣ) (hw : v ((w : K) - 1) < 1) : R.s t * R.s w ∈ R.unitRing v := by
   have ht0 : (t : K) ≠ 0 := t.ne_zero

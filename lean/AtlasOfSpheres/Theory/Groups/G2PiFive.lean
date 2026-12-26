@@ -36,7 +36,7 @@ automorphisms.
 
 ## References
 
-* M. Mimura, *The homotopy groups of Lie groups of low rank*, J. Math. Kyoto Univ. 6 (1967),
+* M. Mimura, _The homotopy groups of Lie groups of low rank_, J. Math. Kyoto Univ. 6 (1967),
   131–176: `π₅(G₂) = 0` is in its table (not read for this file; the atlas cites it). The proof
   here, through the comparison with `SO(6) → SO(7) → S⁶`, was written for this file.
 -/
@@ -182,11 +182,11 @@ theorem joined_one_G2 (g : G2) : Joined g 1 := by
   obtain ⟨U, hU⟩ := isNConnected_SU3_toG2.exists_joined g
   exact hU.symm.trans (SU3.toG2Map_one ▸ (joined_one_SU 3 U).map SU3.toG2Map.continuous)
 
-/-- $G_2$ is path-connected: each element is joined to $1$ (`joined_one_G2`). -/
+/-- $`G_2` is path-connected: each element is joined to $`1` (`joined_one_G2`). -/
 instance : PathConnectedSpace G2 :=
   ⟨⟨1⟩, fun g h ↦ (joined_one_G2 g).trans (joined_one_G2 h).symm⟩
 
-/-- **The matrix of an element of `G₂` has determinant `1`.**
+/-- *The matrix of an element of `G₂` has determinant `1`.*
 
 Proof: the determinant of an orthogonal matrix is `±1`, so the set where it is `1` is open and
 closed; it contains `1`, and `G₂` is connected. -/
@@ -206,7 +206,7 @@ theorem G2.det_toMatrix7 (g : G2) : g.toMatrix7.det = 1 := by
     rw [show k.toMatrix7.det = 0 from hk, mul_zero] at this
     exact absurd this zero_ne_one
 
-/-- **`G₂ → SO(7)`**: an element of `G₂` acting on `Im 𝕆 ≅ ℝ⁷`. -/
+/-- *`G₂ → SO(7)`*: an element of `G₂` acting on `Im 𝕆 ≅ ℝ⁷`. -/
 def G2.toSO7 (g : G2) : SO 7 :=
   ⟨g.toMatrix7, mem_specialUnitaryGroup_iff.2 ⟨g.toMatrix7_mem_unitaryGroup, g.det_toMatrix7⟩⟩
 
@@ -254,7 +254,7 @@ lemma SU3.toSO7_mem_range (U : SU 3) :
     show SU3.toG2 U • imOctonionSphereBase = imOctonionSphereBase from SU3.toG2_mem_stabilizer U,
     imOctCoords_base]
 
-/-- **`SU(3) → SO(6)`**: the restriction of `G₂ → SO(7)` to the stabilizers. -/
+/-- *`SU(3) → SO(6)`*: the restriction of `G₂ → SO(7)` to the stabilizers. -/
 def SU3.toSO6 : C(SU 3, SO 6) :=
   ⟨fun U ↦ (Matrix.specialUnitaryOneBlockSuccEquivRange ℝ 6).symm
       ⟨G2.toSO7 (SU3.toG2Map U), SU3.toSO7_mem_range U⟩,
@@ -277,7 +277,7 @@ lemma SU3.toSO6_one : SU3.toSO6 1 = 1 :=
 
 /-! ## The boundary -/
 
-/-- **The boundary `π₆(S⁶) → π₅(SU(3))` of `SU(3) → G₂ → S⁶` is onto.**
+/-- *The boundary `π₆(S⁶) → π₅(SU(3))` of `SU(3) → G₂ → S⁶` is onto.*
 
 Proof: naturality for the map of fibre sequences to `SO(6) → SO(7) → S⁶`: the boundary of the
 lower row is onto (`π₅(SO(7)) = 0`), the map of the bases is bijective, so `π₅(SU(3)) → π₅(SO(6))`
@@ -332,7 +332,7 @@ theorem surjective_boundaryOf_SU3_G2 :
   obtain ⟨a, rfl⟩ := hbase.2 a'
   exact ⟨a, hψi ((nat a).symm.trans ha')⟩
 
-/-- **`π₅(G₂) = 0`.**
+/-- *`π₅(G₂) = 0`.*
 
 Proof: `π₅(SU(3)) → π₅(G₂)` is onto (`isNConnected_SU3_toG2`), and it is zero because every
 class of `π₅(SU(3))` is a boundary (`surjective_boundaryOf_SU3_G2`). -/

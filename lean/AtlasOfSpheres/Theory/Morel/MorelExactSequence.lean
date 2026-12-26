@@ -6,12 +6,12 @@ import AtlasOfSpheres.Theory.Morel.MorelDatum
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Morel's axiom (HA) (*`𝔸¹`-algebraic topology over a field*, manuscript, p. 49) for a
+Morel's axiom (HA) (_`𝔸¹`-algebraic topology over a field_, manuscript, p. 49) for a
 `ResidueTheory` `M`: for every field `F` the sequence
 `0 → M_n(F) → M_n(F(T)) → ⊕_P M_{n-1}(F[T]/P) → 0` is exact, `P` over the monic irreducible
 polynomials, and `∂_{(T)}([T]α) = α`.
 
-This file only **states** it, as the property `ResidueTheory.HA`; it is neither proved nor assumed
+This file only *states* it, as the property `ResidueTheory.HA`; it is neither proved nor assumed
 here. The residue field of the `P`-adic valuation stands for `F[T]/P`. That the composite of the
 two maps is zero is not part of the statement: it holds in every `ResidueTheory`
 (`residue_map_eq_zero_of_trivial`). That the residues of a class vanish for all but finitely many
@@ -25,7 +25,7 @@ the valuation of a monic irreducible polynomial, hold over any field `F`.
 
 ## References
 
-Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: axiom (HA), p. 49.
+Morel, _`𝔸¹`-algebraic topology over a field_, manuscript: axiom (HA), p. 49.
 -/
 
 universe u
@@ -94,7 +94,7 @@ namespace ResidueTheory
 
 variable (T : ResidueTheory.{u})
 
-/-- **Morel's axiom (HA)**: Milnor's exact sequence for `F(T)`, for every field `F`. The
+/-- *Morel's axiom (HA)*: Milnor's exact sequence for `F(T)`, for every field `F`. The
 injectivity of `M_n(F) → M_n(F(T))` follows from (HA) (ii) and is the theorem `HA.injective`. -/
 structure HA : Prop where
   /-- A class with no residue at any monic irreducible polynomial comes from `F`. -/

@@ -49,7 +49,7 @@ noncomputable section
 
 namespace TauCeti
 
-/-! ### The local ring of affine space at the origin -/
+/-! ## The local ring of affine space at the origin -/
 
 /-- The ideal of the origin in `κ[T₁, …, T_d]`: the polynomials without constant term. -/
 abbrev originIdeal (κ : Type u) [CommRing κ] (d : ℕ) : Ideal (MvPolynomial (Fin d) κ) :=
@@ -80,7 +80,7 @@ theorem originIdeal_eq_span (κ : Type u) [CommRing κ] (d : ℕ) :
     obtain ⟨i, -, hi⟩ := h 0 (MvPolynomial.mem_support_iff.2 h0)
     exact hi rfl
 
-/-! ### Coordinates at the origin -/
+/-! ## Coordinates at the origin -/
 
 section Coordinates
 
@@ -110,7 +110,7 @@ theorem isUnit_aeval_of_notMem_originIdeal (hx : ∀ i, x i ∈ maximalIdeal S)
   exact (maximalIdeal.isMaximal S).ne_top
     (Ideal.eq_top_of_isUnit_mem _ this ((isUnit_iff_ne_zero.2 hp).map _))
 
-/-- **The coordinate map** `κ[T₁, …, T_d]_(T) → S`, `Tᵢ ↦ xᵢ`, for `xᵢ` in the maximal ideal. -/
+/-- *The coordinate map* `κ[T₁, …, T_d]_(T) → S`, `Tᵢ ↦ xᵢ`, for `xᵢ` in the maximal ideal. -/
 def coordinateMap (hx : ∀ i, x i ∈ maximalIdeal S) : OriginLocalRing κ d →ₐ[κ] S :=
   IsLocalization.liftAlgHom (M := (originIdeal κ d).primeCompl) (f := MvPolynomial.aeval x)
     (isUnit_aeval_of_notMem_originIdeal x hx)
@@ -199,7 +199,7 @@ section RegularCoordinates
 variable {κ S : Type u} [Field κ] [CommRing S] [IsRegularLocalRing S] [Algebra κ S] {d : ℕ}
   (x : Fin d → S)
 
-/-- **A regular system of parameters is a system of étale coordinates.** Let `S` be a regular local
+/-- *A regular system of parameters is a system of étale coordinates.* Let `S` be a regular local
 ring, essentially of finite type over a field `κ` that maps isomorphically to its residue field.
 Then `S` is formally étale over `κ[T₁, …, T_d]` by `Tᵢ ↦ xᵢ`. -/
 theorem formallyEtale_aeval_of_isRegularParameters
@@ -270,8 +270,8 @@ theorem formallyEtale_aeval_of_isRegularParameters
   have : Algebra.FormallySmooth P S := ⟨inferInstance, inferInstance⟩
   exact Algebra.FormallyEtale.of_formallyUnramified_and_formallySmooth (R := P) (A := S)
 
-/-- **The coordinate map `κ[T₁, …, T_d]_(T) → S` at a regular system of parameters is essentially
-étale**: it is formally étale and essentially of finite type. -/
+/-- *The coordinate map `κ[T₁, …, T_d]_(T) → S` at a regular system of parameters is essentially
+étale*: it is formally étale and essentially of finite type. -/
 theorem formallyEtale_of_isRegularParameters [Algebra.EssFiniteType κ S]
     (hres : Function.Bijective (algebraMap κ (ResidueField S))) (hx : IsRegularParameters x) :
     (coordinateMap (κ := κ) x hx.mem_maximalIdeal).toRingHom.FormallyEtale ∧
@@ -292,7 +292,7 @@ theorem formallyEtale_of_isRegularParameters [Algebra.EssFiniteType κ S]
 
 end RegularCoordinates
 
-/-! ### An étale extension with a coefficient field -/
+/-! ## An étale extension with a coefficient field -/
 
 /-- A separably generated residue field has a subfield `k₀(basis)`, over which it is separable,
 that lifts to the local ring. -/
@@ -340,8 +340,8 @@ theorem exists_lift_adjoin (k₀ : Type v) (A : Type u) [Field k₀] [CommRing A
   change residue A (l (ε.symm b)) = (ε (ε.symm b) : ResidueField A) at this
   rwa [ε.apply_symm_apply] at this
 
-/-- **An essentially étale local extension of `A` with the same residue field that contains a copy
-of it.** -/
+/-- *An essentially étale local extension of `A` with the same residue field that contains a copy
+of it.* -/
 structure CoefficientExtension (k₀ : Type v) (A : Type u) [Field k₀] [CommRing A] [IsLocalRing A]
     [Algebra k₀ A] where
   /-- The local ring `A'`. -/
@@ -428,7 +428,7 @@ theorem nonempty_coefficientExtension_of_section (k₀ : Type v) (A : Type u) [F
   rw [← hsec]
   exact hres _ _ (heσ _)
 
-/-- **The extension exists**, if the residue field of `A` is separably generated over `k₀`. -/
+/-- *The extension exists*, if the residue field of `A` is separably generated over `k₀`. -/
 theorem nonempty_coefficientExtension (k₀ : Type v) (A : Type u) [Field k₀] [CommRing A]
     [IsLocalRing A] [Algebra k₀ A] [Algebra.EssFiniteType k₀ A]
     [Algebra.IsSeparablyGenerated k₀ (ResidueField A)] :
@@ -552,7 +552,7 @@ theorem formallySmooth [Algebra.EssFiniteType k₀ A]
   have := C.formallySmooth_residueField
   exact .comp k₀ (ResidueField A) C.ring
 
-/-- **The coordinate map is essentially étale**: formally étale and essentially of finite type. -/
+/-- *The coordinate map is essentially étale*: formally étale and essentially of finite type. -/
 theorem formallyEtale_coordinates [Algebra.EssFiniteType k₀ A] {d : ℕ}
     {x : Fin d → A} (hx : IsRegularParameters x) :
     (C.coordinates hx).toRingHom.FormallyEtale ∧ (C.coordinates hx).toRingHom.EssFiniteType := by

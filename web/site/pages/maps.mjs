@@ -72,7 +72,7 @@ const GROUPS = [
   [
     "groups",
     "Between the groups acting on spheres, and to the spheres",
-    "Evaluation at a vector, the J-homomorphism, inclusions and coverings.",
+    "Evaluation at a vector, the J-homomorphism, inclusions and coverings. The other real forms of the groups are in a [table](/real-forms/).",
     [],
   ],
 ];

@@ -40,7 +40,7 @@ theorem sumOn_C (f : ℕ × ℕ → ZMod 2) (l : Places) :
   | nil => simp
   | cons p l ih => rw [sumOn_cons, sumOn_cons, ih, map_add]
 
-/-- **The certificate at `τ = 1`** describes a resolution over the classical Steenrod algebra. -/
+/-- *The certificate at `τ = 1`* describes a resolution over the classical Steenrod algebra. -/
 theorem Valid.tauOne (hc : c.Valid) : c.base.Valid where
   top_lt := hc.top_lt
   degs_zero := hc.degs_zero
@@ -129,7 +129,7 @@ theorem homEquivOne_diff (hc : c.base.Valid) (h : c.pairCheck = true) (s t : ℕ
       simp
       rfl
 
-/-- **The classical `Extˢ⁺¹,ᵗ` from the pairs**: its dimension is the number of generators in no
+/-- *The classical `Extˢ⁺¹,ᵗ` from the pairs*: its dimension is the number of generators in no
 pair. -/
 theorem Valid.finrank_extA_succ (hc : c.Valid) (h : c.pairCheck = true) {s t : ℕ}
     (ht : t ≤ c.base.top) :

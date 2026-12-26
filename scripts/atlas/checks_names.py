@@ -61,6 +61,7 @@ def check_ids(d: dict[str, Any]) -> Findings:
         "problems",
         "errata",
         "element_tables",
+        "real_forms",
         "relations",
     ):
         for i, it in items(d, key):

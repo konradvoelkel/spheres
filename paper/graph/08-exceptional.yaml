@@ -1,0 +1,381 @@
+title: Tables for the groups, and what we conclude from them
+part: Compact Lie groups
+reason: The tables of the literature come first, as cited statements; then the groups that no source states, 
+  with our arguments from the tables. The exceptional groups need the unitary groups and the spheres.
+nodes:
+  - label: at:su-2n-plus-3-zero
+    kind: theorem
+    title: $\pi_{2n+3}(\operatorname{SU}(n))=0$ for $n\equiv7,11\pmod{12}$
+    state: cited
+    origin: literature
+    atlas: [su_2n_plus_3_zero]
+    text: atlas
+  - label: at:su-2n-plus-2-even
+    kind: theorem
+    title: $\pi_{2n+2}(\operatorname{SU}(n))$ for even $n$
+    state: cited
+    origin: literature
+    atlas: [su_2n_plus_2_even]
+    text: atlas
+  - label: at:su-2n-plus-2-odd
+    kind: theorem
+    title: $\pi_{2n+2}(\operatorname{SU}(n))$ for odd $n$
+    state: cited
+    origin: literature
+    atlas: [su_2n_plus_2_odd]
+    text: atlas
+  - label: at:su-2n-plus-3-even
+    kind: theorem
+    title: $\pi_{2n+3}(\operatorname{SU}(n))$ for even $n$
+    state: cited
+    origin: literature
+    atlas: [su_2n_plus_3_even]
+    text: atlas
+  - label: at:su-2n-plus-3-odd
+    kind: theorem
+    title: $\pi_{2n+3}(\operatorname{SU}(n))$ for odd $n$
+    state: cited
+    origin: literature
+    atlas: [su_2n_plus_3_odd]
+    text: atlas
+  - label: at:mimura-toda-1964-su
+    kind: theorem
+    title: $\operatorname{SU}(3)$ and $\operatorname{SU}(4)$ up to degree 23 (Mimura–Toda 1964)
+    state: cited
+    origin: literature
+    atlas: [mimura_toda_1964_su]
+    text: atlas
+  - label: at:oguchi-1964-unitary
+    kind: theorem
+    title: 2-primary components for $\operatorname{SU}(5)$ to $\operatorname{SU}(11)$ (Ôguchi 1964)
+    state: cited
+    origin: literature
+    atlas: [oguchi_1964_unitary]
+    text: atlas
+  - label: at:furukawa-1978-su
+    kind: theorem
+    title: $\operatorname{SU}(3)$ and $\operatorname{SU}(4)$ in degrees 24 to 27 (Furukawa 1978)
+    state: cited
+    origin: literature
+    atlas: [furukawa_1978_su]
+    text: atlas
+  - label: at:oda-1978-su
+    kind: theorem
+    title: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978)
+    state: cited
+    origin: literature
+    atlas: [oda_1978_su]
+    text: atlas
+  - label: at:mimura-toda-1964-sp
+    kind: theorem
+    title: $\operatorname{Sp}(2)$ up to degree 23 (Mimura–Toda 1964)
+    state: cited
+    origin: literature
+    atlas: [mimura_toda_1964_sp]
+    text: atlas
+  - label: at:furukawa-1978-sp
+    kind: theorem
+    title: $\operatorname{Sp}(2)$ in degrees 24 to 27 (Furukawa 1978)
+    state: cited
+    origin: literature
+    atlas: [furukawa_1978_sp]
+    text: atlas
+  - label: at:oda-1978-sp
+    kind: theorem
+    title: 2-primary components of $\pi_i(\operatorname{Sp}(2))$, $24\leq i\leq36$ (Oda 1978)
+    state: cited
+    origin: literature
+    atlas: [oda_1978_sp]
+    text: atlas
+  - label: at:kervaire-1960-so
+    kind: theorem
+    title: $\pi_{n+r}(\operatorname{SO}(n))$ for $-1\leq r\leq4$ (Kervaire 1960)
+    state: cited
+    origin: literature
+    atlas: [kervaire_1960_so]
+    text: atlas
+  - label: at:mimura-1967-so
+    kind: theorem
+    title: $\operatorname{SO}(7)$ and $\operatorname{SO}(9)$ up to degree 23 (Mimura 1967)
+    state: cited
+    origin: literature
+    atlas: [mimura_1967_so]
+    text: atlas
+  - label: at:kachi-mukai-1999-so
+    kind: theorem
+    title: $\pi_{16}$, $\pi_{17}$ and $\pi_{18}$ of $\operatorname{SO}(n)$ (Kachi–Mukai 1999)
+    state: cited
+    origin: literature
+    atlas: [kachi_mukai_1999_so]
+    text: atlas
+  - label: at:kachi-mukai-2000-so
+    kind: theorem
+    title: $\pi_{19}$ and $\pi_{20}$ of $\operatorname{SO}(n)$ (Kachi–Mukai 2000)
+    state: cited
+    origin: literature
+    atlas: [kachi_mukai_2000_so]
+    text: atlas
+  - label: at:yang-2026-so-23
+    kind: theorem
+    title: 2-primary components of $\pi_{23}(\operatorname{SO}(n))$ (Yang et al. 2026)
+    state: cited
+    origin: literature
+    atlas: [yang_2026_so_23]
+    text: atlas
+  - label: at:yang-2026-so-23-integral
+    kind: theorem
+    title: $\pi_{23}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026)
+    state: cited
+    origin: literature
+    atlas: [yang_2026_so_23_integral]
+    text: atlas
+  - label: at:yang-2026-so-24
+    kind: theorem
+    title: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026)
+    state: cited
+    origin: literature
+    atlas: [yang_2026_so_24]
+    text: atlas
+  - label: at:yang-2026-so-25
+    kind: theorem
+    title: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026)
+    state: cited
+    origin: literature
+    atlas: [yang_2026_so_25]
+    text: atlas
+  - label: at:yang-2026-so-26
+    kind: theorem
+    title: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026)
+    state: cited
+    origin: literature
+    atlas: [yang_2026_so_26]
+    text: atlas
+  - label: at:yang-2026-so-27
+    kind: theorem
+    title: 2-primary components of $\pi_{27}(\operatorname{SO}(n))$ (Yang et al. 2026)
+    state: cited
+    origin: literature
+    atlas: [yang_2026_so_27]
+    text: atlas
+  - label: at:yang-2026-so-28
+    kind: theorem
+    title: 2-primary components of $\pi_{28}(\operatorname{SO}(n))$ (Yang et al. 2026)
+    state: cited
+    origin: literature
+    atlas: [yang_2026_so_28]
+    text: atlas
+  - label: at:yang-2026-so-29
+    kind: theorem
+    title: 2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026)
+    state: cited
+    origin: literature
+    atlas: [yang_2026_so_29]
+    text: atlas
+  - label: at:mimura-1967-exceptional
+    kind: theorem
+    title: $\pi_i(G_2)$ for $i\leq22$ and $\pi_i(F_4)$ for $i\leq21$ (Mimura 1967)
+    state: cited
+    origin: literature
+    atlas: [mimura_1967_exceptional]
+    text: atlas
+  - label: at:g2-degree-23
+    kind: theorem
+    title: $\pi_{23}(G_2)$ (Miyauchi–Mukai–Ohara 2018)
+    state: cited
+    origin: literature
+    atlas: [g2_degree_23]
+    text: atlas
+  - label: at:mimura-1967-f4-22
+    kind: theorem
+    title: $\pi_{22}(F_4)$ is $\mathbb{Z}/9$ or $\mathbb{Z}/27$ (Mimura 1967)
+    state: cited
+    origin: literature
+    atlas: [mimura_1967_f4_22]
+    text: atlas
+  - label: at:yang-2026-g2
+    kind: theorem
+    title: 2-primary components of $\pi_i(G_2)$ for $i=25,26,28$ (Yang et al. 2026)
+    state: cited
+    origin: literature
+    atlas: [yang_2026_g2]
+    text: atlas
+  - label: at:kachi-1968-e678-two-primary
+    kind: theorem
+    title: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968)
+    state: cited
+    origin: literature
+    atlas: [kachi_1968_e678_two_primary]
+    text: atlas
+  - label: at:bott-samelson-e678-low
+    kind: theorem
+    title: The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson)
+    state: cited
+    origin: literature
+    atlas: [bott_samelson_e678_low]
+    text: atlas
+  - label: at:kachi-mimura-1999-f4-22
+    kind: theorem
+    title: $\pi_{22}(F_4)$ (Kachi–Mimura 1999 with Mimura 1967)
+    state: cited
+    origin: literature
+    atlas: [kachi_mimura_1999_f4_22]
+    text: atlas
+  - label: at:kachi-mimura-1999-three-primary
+    kind: theorem
+    title: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999)
+    state: cited
+    origin: literature
+    atlas: [kachi_mimura_1999_three_primary]
+    text: atlas
+  - label: at:mimura-toda-1970-p-geq-5
+    kind: theorem
+    title: Components at the primes $p\geq5$ of $F_4$ and $E_6$ (Mimura–Toda 1970)
+    state: cited
+    origin: literature
+    atlas: [mimura_toda_1970_p_geq_5]
+    text: atlas
+  - label: at:mimura-toda-1970-p-geq-11
+    kind: theorem
+    title: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970)
+    state: cited
+    origin: literature
+    atlas: [mimura_toda_1970_p_geq_11]
+    text: atlas
+  - label: exc:sequences
+    kind: theorem
+    title: The bundles of the exceptional groups
+    state: complete
+    origin: literature
+    atlas: [g2_fibration, spin7_g2_fibration]
+    uses: [inp:les, inp:covering]
+  - label: exc:f4-spin9
+    kind: theorem
+    title: Spin(9) in the exceptional group of rank four
+    state: complete
+    origin: literature
+    atlas: [spin9_f4_iso]
+    uses: [inp:les, inp:cellular]
+  - label: exc:g2-spin7
+    kind: theorem
+    title: The group of rank two at the primes other than 3
+    state: cited
+    origin: literature
+    atlas: [g2_spin7_injective_at_2]
+    text: atlas
+  - label: exc:so14
+    kind: theorem
+    title: Degree 14 of three special orthogonal groups
+    state: complete
+    origin: atlas
+    atlas: [so_degree_14]
+    uses: [alg:orders, at:toda-1962-unstable-tables, lie:fibrations, at:kervaire-1960-so, at:mimura-1967-so]
+  - label: exc:so15
+    kind: theorem
+    title: Degree 15 of SO(10)
+    state: complete
+    origin: atlas
+    atlas: [so_degree_15]
+    uses: [alg:torsion-image, at:toda-1962-unstable-tables, lie:fibrations, at:kervaire-1960-so, 
+          at:mimura-1967-so, exc:so14]
+  - label: inp:harris
+    kind: input
+    title: The orthogonal groups at odd primes
+    state: cited
+    origin: literature
+    sources:
+      - [YangHiratoLeeMiyauchiMukaiOhara2026, '(7.25), (7.26) (v4, p. 65)']
+  - label: inp:hkm
+    kind: input
+    title: The 2-primary parts in the degrees 21 and 22
+    state: cited
+    origin: literature
+    sources:
+      - [HiratoKachiMukai2006, Theorems 0.1 and 0.2 (pp. 2–3)]
+  - label: exc:so21-22
+    kind: theorem
+    title: The rotation groups in the degrees 21 and 22
+    state: complete
+    origin: atlas
+    atlas: [hirato_kachi_mukai_2006_so]
+    uses: [alg:primary, sph:freudenthal, at:toda-unstable-table, at:toda-1962-unstable-tables, 
+          at:toda-stable-stems, inp:serre-finite, lie:fibrations, lie:bott-range, lie:sp-4n2, 
+          at:mimura-1967-so, inp:harris, inp:hkm]
+  - label: inp:toda-p
+    kind: input
+    title: Toda on the p-primary parts
+    state: cited
+    origin: literature
+    sources:
+      - [Toda1962, 'Theorem 13.4 (p. 176), (13.6)′ (p. 177), Proposition 13.6 (p. 179)']
+  - label: inp:mt-p
+    kind: input
+    title: Decompositions of the exceptional groups at a prime
+    state: cited
+    origin: literature
+    sources:
+      - [MimuraToda1970, '§2, (2.1)–(2.3) (p. 322), Theorem 3.2 (p. 324), Table 1 and Lemma 4.3 (p. 328), p. 330,
+            Theorem 4.5 (p. 334)']
+  - label: exc:g2-25
+    kind: theorem
+    title: Degree 25 of the group of rank two
+    state: complete
+    origin: atlas
+    atlas: [g2_degree_25]
+    uses: [alg:primary, fin:rational-unstable, fin:first-p-torsion, at:yang-2026-g2, 
+          at:kachi-mimura-1999-three-primary, inp:toda-p, inp:mt-p]
+  - label: exc:sp-su-28
+    kind: theorem
+    title: Sp(2) and SU(4) in degree 28
+    state: complete
+    origin: atlas
+    atlas: [sp2_degree_28_integral, su4_degree_28_integral]
+    uses: [alg:flat, alg:primary, at:mimura-1965-stems-21-22, fin:integral-from-parts, lie:fibrations, 
+          lie:covers, at:oda-1978-su, at:furukawa-1978-sp, at:oda-1978-sp]
+  - label: exc:so26-29
+    kind: theorem
+    title: The rotation groups in the degrees 26 to 29
+    state: complete
+    origin: atlas
+    atlas: [so_degrees_26_to_29_integral]
+    uses: [sph:freudenthal, at:toda-1962-unstable-tables, at:mimura-toda-1963-stem-20, 
+          at:mimura-1965-stems-21-22, at:toda-stable-stems, inp:serre-finite, lie:fibrations, lie:bott-range, 
+          lie:sp-4n2, at:furukawa-1978-sp, at:yang-2026-so-25, at:yang-2026-so-26, at:yang-2026-so-27, 
+          at:yang-2026-so-28, at:yang-2026-so-29, inp:harris, exc:sp-su-28]
+  - label: exc:g2-26-28
+    kind: theorem
+    title: The group of type G_2 in the degrees 26 and 28
+    state: complete
+    origin: atlas
+    atlas: [g2_degrees_26_28_integral]
+    uses: [alg:primary, at:toda-1962-unstable-tables, at:mimura-toda-1963-stem-20, at:mimura-1965-stems-21-22, 
+          at:yang-2026-g2, at:kachi-mimura-1999-three-primary, exc:sequences, exc:g2-25, exc:so26-29]
+  - label: inp:mimura-f4
+    kind: input
+    title: The sequence for the exceptional group of rank four
+    state: cited
+    origin: literature
+    sources:
+      - [Mimura1967, 'the table on p. 132; (3.4)–(3.6), (3.11) (pp. 145–149); Proposition 4.1 (pp. 149–150); Theorem
+            6.1 (p. 160); (8.1)′, (8.3), (8.5) (pp. 170–171)']
+  - label: inp:toda-64
+    kind: input
+    title: A relation of Toda
+    state: cited
+    origin: literature
+    sources:
+      - [Toda1962, 'Lemma 6.4 (p. 54), Theorem 12.17 (p. 155)']
+  - label: exc:f4-23
+    kind: theorem
+    title: Degree 23 of the group of rank four
+    state: complete
+    origin: atlas
+    atlas: [f4_degree_23]
+    uses: [at:g2-degree-23, inp:mimura-f4, inp:toda-64]
+  - label: exc:e6
+    kind: theorem
+    title: The group of type E_6 in the degrees 10 to 22
+    state: complete
+    origin: atlas
+    atlas: [e6_integral_from_primary_parts]
+    uses: [alg:primary, fin:first-p-torsion, at:kachi-1968-e678-two-primary, 
+          at:kachi-mimura-1999-three-primary, at:mimura-toda-1970-p-geq-5, inp:mt-p]

@@ -51,7 +51,7 @@ def homotopyOfMap {K L : CochainComplex C ℤ} {f g : K ⟶ L}
     exact hc)
 
 include hF in
-/-- **A fully faithful additive functor reflects homotopy equivalences.** -/
+/-- *A fully faithful additive functor reflects homotopy equivalences.* -/
 theorem homotopyEquivalences_of_fullyFaithful {K L : CochainComplex C ℤ} (f : K ⟶ L)
     (h : IsIso ((HomotopyCategory.quotient D (ComplexShape.up ℤ)).map
       ((F.mapHomologicalComplex _).map f))) :
@@ -106,7 +106,7 @@ theorem isZero_of_forall_affine (M : X.Modules) (h : ∀ (U : X.Opens) (hU : IsA
   rw [← e]
   exact (M.restrictAppIso hU.fromSpec _).symm.addCommGroupIsoToAddEquiv.injective.subsingleton
 
-/-- **A complex of modules is acyclic if its pullbacks to all affine opens are.** -/
+/-- *A complex of modules is acyclic if its pullbacks to all affine opens are.* -/
 theorem acyclic_of_forall_affine (K : CochainComplex X.Modules ℤ)
     (h : ∀ (U : X.Opens) (hU : IsAffineOpen U),
       (((Scheme.Modules.pullback hU.fromSpec).mapHomologicalComplex
@@ -124,7 +124,7 @@ theorem acyclic_of_forall_affine (K : CochainComplex X.Modules ℤ)
     (ShortComplex.exact_iff_isZero_homology _).1 (h U hU n)
   exact hz.of_iso ((K.sc n).mapHomologyIso (Scheme.Modules.pullback hU.fromSpec)).symm
 
-/-- **Being a quasi-isomorphism of complexes of vector bundles is local for affine opens.** -/
+/-- *Being a quasi-isomorphism of complexes of vector bundles is local for affine opens.* -/
 theorem vectorBundleQuasiIso_of_forall_affine {E F : CochainComplex (FiniteLocallyFreeSheaf X) ℤ}
     (φ : E ⟶ F) (h : ∀ (U : X.Opens) (hU : IsAffineOpen U), vectorBundleQuasiIso (Spec Γ(X, U))
       (((FiniteLocallyFreeSheaf.pullback hU.fromSpec).mapHomologicalComplex
@@ -203,8 +203,8 @@ theorem isKProjective_bundleSections {E : CochainComplex (FiniteLocallyFreeSheaf
       (FiniteLocallyFreeSheaf.finite_projective_moduleSpecΓ (E.X n)).2
   exact CochainComplex.isKProjective_of_projective _ b
 
-/-- **Over `Spec R` a quasi-isomorphism of bounded complexes of vector bundles is a homotopy
-equivalence.** -/
+/-- *Over `Spec R` a quasi-isomorphism of bounded complexes of vector bundles is a homotopy
+equivalence.* -/
 theorem homotopyEquivalences_of_vectorBundleQuasiIso
     {E F : CochainComplex (FiniteLocallyFreeSheaf (Spec R)) ℤ} (hE : IsBoundedComplex E)
     (hF : IsBoundedComplex F) {φ : E ⟶ F} (hφ : vectorBundleQuasiIso (Spec R) φ) :
@@ -250,8 +250,8 @@ theorem DualityData.Hom.dualIso_naturality {C : Type u} [Category.{v} C] [Preadd
   ext n : 1
   exact G.φX_naturality (φ.f (-j - n))
 
-/-- **The shifted dual of a quasi-isomorphism of bounded complexes of vector bundles is a
-quasi-isomorphism**, on every scheme: the axiom of Schlichting, arXiv:1209.0848v3, Definition 1.37,
+/-- *The shifted dual of a quasi-isomorphism of bounded complexes of vector bundles is a
+quasi-isomorphism*, on every scheme: the axiom of Schlichting, arXiv:1209.0848v3, Definition 1.37,
 for `sPerf X j`. -/
 theorem dualPreservesQuasiIso (X : Scheme.{u}) (j : ℤ) : DualPreservesQuasiIso X j := by
   intro E F φ hE hF hφ

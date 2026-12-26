@@ -72,15 +72,15 @@ theorem isZero_homology_of_subsingleton [Nonempty X] {n : ℕ}
   exact (isZero_singularHomologyFunctor_of_contractibleSpace (ModuleCat.of ℤ ℤ)
     (TopCat.of PUnit.{1}) h0).of_iso (asIso ((H ℤ q).map (TopCat.ofHom c)))
 
-/-- **The step in the proof of Freudenthal's theorem.** Let $f \colon X \to Y$ be a map to a simply
-connected space and $n = m + 2 \geq 2$. If $f$ is $n$-connected (bijective on $\pi_k$ for $k < n$
-and onto on $\pi_n$, at every base point), injective on $H_n(-; \mathbb{Z})$ and onto on
-$H_{n+1}(-; \mathbb{Z})$, then $f$ is $(n + 1)$-connected.
+/-- *The step in the proof of Freudenthal's theorem.* Let $`f \colon X \to Y` be a map to a simply
+connected space and $`n = m + 2 \geq 2`. If $`f` is $`n`-connected (bijective on $`\pi_k` for
+$`k < n` and onto on $`\pi_n`, at every base point), injective on $`H_n(-; \mathbb{Z})` and onto on
+$`H_{n+1}(-; \mathbb{Z})`, then $`f` is $`(n + 1)`-connected.
 
-Proof: replace $f$ by the fibration $p$ of its mapping path space; $f$ is $n$-connected exactly when
-the fibres $F$ of $p$ have $\pi_k(F) = 0$ for $k < n$ (TauCeti). Such a fibre has no homology in the
-degrees $1, \dots, n - 1$ (`isZero_homology_of_subsingleton`), so $H_n(F) = 0$ by
-`FibreHomology.isZero_fibre`, and $\pi_n(F) = 0$ by Hurewicz's theorem (TauCeti). -/
+Proof: replace $`f` by the fibration $`p` of its mapping path space; $`f` is $`n`-connected exactly
+when the fibres $`F` of $`p` have $`\pi_k(F) = 0` for $`k < n` (TauCeti). Such a fibre has no
+homology in the degrees $`1, \dots, n - 1` (`isZero_homology_of_subsingleton`), so $`H_n(F) = 0` by
+`FibreHomology.isZero_fibre`, and $`\pi_n(F) = 0` by Hurewicz's theorem (TauCeti). -/
 theorem isNConnected_succ [SimplyConnectedSpace Y] {f : C(X, Y)} {m : ℕ}
     (hf : f.IsNConnected (m + 2)) (h₁ : Mono ((H ℤ (m + 2)).map (TopCat.ofHom f)))
     (h₂ : Epi ((H ℤ (m + 3)).map (TopCat.ofHom f))) : f.IsNConnected (m + 3) := by

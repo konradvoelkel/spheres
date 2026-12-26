@@ -15,7 +15,7 @@ adds the structure the atlas's statements and their proofs use.
 
 ## Paths of based `G`-maps are based `G`-homotopies
 
-Two based `G`-maps `f, g : W → X` are **`G`-homotopic** (`EquivariantHomotopic`) if there is a
+Two based `G`-maps `f, g : W → X` are *`G`-homotopic* (`EquivariantHomotopic`) if there is a
 homotopy `H : I × W → X` from `f` to `g` through based `G`-maps; the classes are
 `[W, X]^G_*` (`EquivariantHomotopyClasses`). For `W` locally compact, a path in the space of based
 `G`-maps (compact-open topology) is such a homotopy and conversely, by currying
@@ -27,7 +27,7 @@ homotopy `H : I × W → X` from `f` to `g` through based `G`-maps; the classes 
 ## The group law is the pinch
 
 The product of `π_N`, mathlib's concatenation of generalized loops along a cube coordinate `i`
-(`GenLoop.transAt`), becomes under the exponential law the **pinch sum along `i`**
+(`GenLoop.transAt`), becomes under the exponential law the *pinch sum along `i`*
 (`IsSmashMap.pinchAt`): for `W = Sᴺ ∧ Y` read through the smash map `Ψ`, the map `f + g` is `f`
 on the half `tᵢ ≤ 1/2`, stretched, and `g` on the other half (`IsSmashMap.pinchAt_apply`). This is
 the usual group structure of `[ΣW', X]^G_*` by pinching a suspension coordinate, the coordinate
@@ -46,7 +46,7 @@ concatenation, as every exterior product `(t, s) ↦ μ (κ s, γ t)` of a gener
 `π_N(Map_*(Y, X)^G) →* π_{N+M}(X)` (`underlyingHom`). Under the exponential law it is the
 based `G`-map `f : W → X` restricted along `(t, s) ↦ Ψ (t, κ s)`
 (`IsSmashMap.underlyingLoop_eq`). For `Y = S^{bσ}` and `κ` TauCeti's cube map `Iᵇ → Sᵇ = S^{bσ}`,
-reindexed to `Iᵃ` and read in `Sᵖ`, this is the **underlying map**
+reindexed to `Iᵃ` and read in `Sᵖ`, this is the *underlying map*
 `π^{C₂}_{a,b}(S^{p,q}) → πₐ(Sᵖ)` (`c2Underlying`, a homomorphism `c2UnderlyingHom` for `a > b`).
 It is the forgetful map for the identification `Iᵃ/∂Iᵃ ≅ S^{a,b}` that the cube smash map and
 TauCeti's cube maps give; another identification of the underlying spheres changes it by the
@@ -54,9 +54,9 @@ degree of a self-map of `Sᵃ`, a sign.
 
 ## References
 
-* T. tom Dieck, *Transformation groups*, de Gruyter, 1987, Chapter II.1 (equivariant homotopy).
-* J. P. May et al., *Equivariant homotopy and cohomology theory*, CBMS 91, 1996, Chapter I.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter III (the group
+* T. tom Dieck, _Transformation groups_, de Gruyter, 1987, Chapter II.1 (equivariant homotopy).
+* J. P. May et al., _Equivariant homotopy and cohomology theory_, CBMS 91, 1996, Chapter I.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter III (the group
   structure of `[ΣA, X]_*` by pinching).
 -/
 
@@ -97,7 +97,7 @@ def EquivariantHomotopyClasses.mk (f : BasedEquivariantMaps G W w₀ X x₀) :
     EquivariantHomotopyClasses G W w₀ X x₀ :=
   Quotient.mk _ f
 
-/-- **Paths of based `G`-maps are based `G`-homotopies**: for `W` locally compact, two based
+/-- *Paths of based `G`-maps are based `G`-homotopies*: for `W` locally compact, two based
 `G`-maps lie in the same path component of the space of based `G`-maps (compact-open topology)
 exactly when they are `G`-homotopic. -/
 theorem joined_iff_equivariantHomotopic [LocallyCompactSpace W]
@@ -146,7 +146,7 @@ namespace IsSmashMap
 
 include hΨ
 
-/-- The **pinch sum** of based `G`-maps `f, g : W → X` along the cube coordinate `i` of
+/-- The *pinch sum* of based `G`-maps `f, g : W → X` along the cube coordinate `i` of
 `W = Sᴺ ∧ Y`: `f` on the half `tᵢ ≤ 1/2`, `g` on the other (`pinchAt_apply`). -/
 noncomputable def pinchAt (i : N) (f g : BasedEquivariantMaps G W w₀ X x₀) :
     BasedEquivariantMaps G W w₀ X x₀ :=
@@ -168,7 +168,7 @@ theorem pinchAt_apply (i : N) (f g : BasedEquivariantMaps G W w₀ X x₀) (t : 
   rw [GenLoop.transAt, GenLoop.coe_copy]
   split_ifs <;> exact hΨ.ofMap_apply _ _ _
 
-/-- **The group law of `π_N(Map_*(Y, X)^G)` is the pinch**: transported along the exponential law,
+/-- *The group law of `π_N(Map_*(Y, X)^G)` is the pinch*: transported along the exponential law,
 the product of the classes of `f` and `g` is the class of the pinch sum of `g` and `f` along any
 cube coordinate `i` (mathlib's order: `⟦p⟧ * ⟦q⟧ = ⟦transAt i q p⟧`). -/
 theorem equivZerothHomotopy_symm_mul [Nonempty N] (i : N)
@@ -193,7 +193,7 @@ variable {Z M M' : Type*} [TopologicalSpace Z] [TopologicalSpace M] [Topological
   (μ : C(Z × M, M')) (hμ₁ : ∀ m, μ (z₀, m) = m₀') (hμ₂ : ∀ z, μ (z, m₀) = m₀')
   (κ : C(I^K, Z)) (hκ : ∀ s ∈ Cube.boundary K, κ s = z₀)
 
-/-- The **exterior product** of a generalized loop `γ : Iᴺ → M` with a map `κ : Iᴷ → Z` that sends
+/-- The *exterior product* of a generalized loop `γ : Iᴺ → M` with a map `κ : Iᴷ → Z` that sends
 `∂Iᴷ` to `z₀`, along a pairing `μ : Z × M → M'` that is based in each variable: the generalized loop
 `(t, s) ↦ μ (κ s, γ t)` on `Iᴺ⁺ᴷ`. -/
 def extLoop (γ : GenLoop N M m₀) : GenLoop (N ⊕ K) M' m₀' :=
@@ -318,7 +318,7 @@ def evalMap : C(Y × BasedEquivariantMaps G Y y₀ X x₀, X) :=
   ⟨fun p => p.2.1 p.1, continuous_eval.comp ((continuous_subtypeVal.comp continuous_snd).prodMk
     continuous_fst)⟩
 
-/-- The **underlying generalized loop** of a generalized loop `γ` of based `G`-maps `Y → X`, for a
+/-- The *underlying generalized loop* of a generalized loop `γ` of based `G`-maps `Y → X`, for a
 map `κ : Iᴹ → Y` that collapses `∂Iᴹ` to the base point: `(t, s) ↦ γ t (κ s)` on `Iᴺ⁺ᴹ`, forgetting
 the action. It is the exterior product of `γ` with `κ` along evaluation. -/
 def underlyingLoop (γ : EquivLoop G Y X y₀ x₀ N hx₀) : GenLoop (N ⊕ M) X x₀ :=
@@ -372,7 +372,7 @@ noncomputable def c2PiEquivClasses (p q a b : ℕ) :
       (RepSphere (p - q) q) (RepSphere.pt (p - q) q) :=
   (c2PiEquiv p q a b).trans (zerothHomotopyEquivClasses _ _ _ _ _)
 
-/-- **The group law of `C2Pi` is the pinch on `[S^{a,b}, S^{p,q}]^{C₂}_*`**, along any of the
+/-- *The group law of `C2Pi` is the pinch on `[S^{a,b}, S^{p,q}]^{C₂}_*`*, along any of the
 `a - b` trivial coordinates `i` of `S^{a,b} = (I^{a-b}/∂) ∧ S^{bσ}` (mathlib's order: the product
 of the classes of `f` and `g` is the class of the pinch sum of `g` and `f`). -/
 theorem c2PiEquivClasses_symm_mul (p q a b : ℕ) [NeZero (a - b)] (i : Fin (a - b))
@@ -412,7 +412,7 @@ directions of `πₐ` (for `b ≤ a`). -/
 def c2UnderlyingIndex (a b : ℕ) (hb : b ≤ a) : Fin (a - b) ⊕ Fin b ≃ Fin a :=
   finSumFinEquiv.trans (finCongr (Nat.sub_add_cancel hb))
 
-/-- **The underlying map `π^{C₂}_{a,b}(S^{p,q}) → πₐ(Sᵖ)`**, forgetting the action (for `q ≤ p`,
+/-- *The underlying map `π^{C₂}_{a,b}(S^{p,q}) → πₐ(Sᵖ)`*, forgetting the action (for `q ≤ p`,
 `b ≤ a`): the class of `γ` goes to the class of `(t, s) ↦ γ t (κ s)` on `I^{a-b} × Iᵇ = Iᵃ`, with
 `κ` TauCeti's cube map `Iᵇ → Sᵇ = S^{bσ}`, read in `Sᵖ`. -/
 noncomputable def c2Underlying (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a) :

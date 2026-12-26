@@ -1,4 +1,4 @@
-"""Toda's generators of the unstable groups in stems 1 to 19 at the prime 2 (`unstable_elements_stems_…`), against the
+"""Generators of the unstable groups in stems 1 to 32, and 33 to S^9, at the prime 2 (`unstable_elements_stem…`), against the
 exact sequence of suspension, Hopf invariant and Delta, the atlas's values, and the stable stems we compute (SPEC §13.53)."""
 
 from __future__ import annotations
@@ -14,7 +14,16 @@ from atlas.checks_elements import combination
 from atlas.loader import load_plain
 
 ROOT = Path(__file__).resolve().parent.parent
-LAST = 19
+LAST = 32
+VALUES = (
+    "toda_unstable_table",
+    "toda_1962_unstable_tables",
+    "mimura_toda_stem_20",
+    "mimura_stems_21_22",
+    "mimura_mori_oda_stems_23_24",
+    "oda_stems_25_31",
+    "miyauchi_mukai_stem_32",
+)
 Group = list[
     tuple[str, int]
 ]  # name and order of each generator, 0 for infinite
@@ -30,7 +39,7 @@ def data() -> dict[str, Any]:
 def rows(data: dict[str, Any]) -> dict[str, dict[str, Any]]:
     out: dict[str, dict[str, Any]] = {}
     for t in data["element_tables"]:
-        if t["id"].startswith("unstable_elements_stems_"):
+        if t["id"].startswith("unstable_elements_stem"):
             out |= {e["name"]: e for e in t["elements"]}
     return out
 
@@ -158,15 +167,34 @@ def test_suspensions_fit_the_exact_sequence(
     assert seen > 60
 
 
+def test_stem_33_on_low_spheres(
+    data: dict[str, Any], rows: dict[str, dict[str, Any]]
+) -> None:
+    """Stem 33 is known to S^9: the same sequence, and the orders of `stem_33_low_spheres`."""
+    for n in range(2, 9):
+        _, coker = kernel_and_cokernel(rows, n, 33)
+        ker, _ = kernel_and_cokernel(rows, n, 32)
+        middle = group(rows, 2 * n + 1, 33 - n)
+        assert coker[0] == ker[0] == 0
+        assert size([o for _, o in middle], len(middle)) == (
+            0,
+            coker[1] * ker[1],
+        ), n
+    table = next(t for t in data["tables"] if t["id"] == "stem_33_low_spheres")
+    for c in table["cells"]:
+        n = c["target"]["n"]
+        want = []
+        for part in c["value"]["plain"].split("+"):
+            m = re.fullmatch(r"\(?Z/(\d+)\)?(?:\^(\d+))?", part.strip())
+            assert m, c["value"]
+            want += [int(m[1])] * int(m[2] or 1)
+        assert sorted(o for _, o in group(rows, n, 33)) == sorted(want), n
+
+
 def test_orders_are_the_two_primary_values(
     data: dict[str, Any], rows: dict[str, dict[str, Any]]
 ) -> None:
-    cells = [
-        c
-        for t in data["tables"]
-        if t["id"] in ("toda_unstable_table", "toda_1962_unstable_tables")
-        for c in t["cells"]
-    ]
+    cells = [c for t in data["tables"] if t["id"] in VALUES for c in t["cells"]]
     seen = set()
     for c in cells:
         n, k = c["target"]["n"], c["source"]["i"] - c["target"]["n"]
@@ -174,7 +202,7 @@ def test_orders_are_the_two_primary_values(
             continue
         want = []
         for part in c["value"]["plain"].replace("⊕", "+").split("+"):
-            m = re.fullmatch(r"\(?Z(?:/(\d+))?\)?(?:\^(\d+))?", part.strip())
+            m = re.fullmatch(r"\(?Z(?:/(\d+)|_2)?\)?(?:\^(\d+))?", part.strip())
             if part.strip() == "0":
                 continue
             assert m, c["value"]
@@ -197,7 +225,10 @@ def test_stable_images_are_classes_we_compute(
     for r in (dict(zip(d["columns"], r, strict=True)) for r in d["rows"]):
         if r["generator"]:
             towers[r["stem"]].append(r["order"])
-    for k in range(1, LAST + 1):
+    # the classes do not show 4 nu kappa-bar = eta^3 kappa-bar in stem 23: h2 g has order 8, not 4 (scripts/low_stems.py)
+    assert sorted(towers[23]) == [2, 2, 4, 16]
+    towers[23] = [2, 8, 16]
+    for k in range(1, min(LAST, d["last_stem"]) + 1):
         assert sorted(o for _, o in group(rows, k + 2, k)) == sorted(towers[k])
 
 
@@ -233,6 +264,12 @@ def test_suspension_is_a_homomorphism_of_compositions(
     names = {w: n for n in rows if (w := word(n))}
     seen = 0
     for w, name in names.items():
+        at = rows[name]["target"]["n"]
+        if (
+            "suspends_to" not in rows[name]
+            and rows[name]["source"]["i"] > 2 * at - 2
+        ):
+            continue  # stem 33 on S^9: the suspension is left out
         for cut in range(1, len(w)):
             a, b = names.get(w[:cut]), w[cut:]
             if (

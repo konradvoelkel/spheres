@@ -16,7 +16,7 @@ namespace AtlasOfSpheres.ExtCertificate
 open DualSteenrod ExtCheck SteenrodAlgebra TauCeti TauCeti.GradedModuleCat CategoryTheory
 open scoped TensorProduct DirectSum
 
-/-! ### Lists -/
+/-! ## Lists -/
 
 /-- An entry that `look` finds is in the list. -/
 theorem mem_of_look {q : ℕ × ℕ} {M : List ((ℕ × ℕ) × Places)} {l : Places}
@@ -44,7 +44,7 @@ theorem sumOn_contract {B : Type*} [AddCommGroup B] (f : ℕ × ℕ → B) (i S 
     · have h' : Nat.beq p.2 S = false := Bool.eq_false_iff.2 (by simpa using h)
       simp [contract, h, h', ih]
 
-/-! ### Values in free modules -/
+/-! ## Values in free modules -/
 
 section Free
 
@@ -136,7 +136,7 @@ def dgr (s i : ℕ) : ℕ := (c.degs s).getD i 0
 /-- The degrees of the generators, as a family. -/
 def fam (s : ℕ) (i : Fin (c.num s)) : ℤ := c.dgr s i
 
-/-! ### What the check says -/
+/-! ## What the check says -/
 
 /-- The places of a list of rows. -/
 abbrev keys (L : List ((ℕ × ℕ) × Places)) : Places := L.map Prod.fst
@@ -257,7 +257,7 @@ theorem Valid.exists_term {s i : ℕ} (hi : i < c.num (s + 1)) {q : ℕ × ℕ} 
   rw [← hpq, hp1, expo_code fun j hj ↦ (hm j hj).2]
   exact ⟨good_code fun j hj ↦ (hm j hj).2, by omega⟩
 
-/-! ### The complex -/
+/-! ## The complex -/
 
 /-- The value `d eᵢ`. -/
 noncomputable def dgen (c : ExtCertificate) (s i : ℕ) : free deg (c.fam s) :=
@@ -343,7 +343,7 @@ theorem Valid.exists_mem_matrix {s t : ℕ} (ht : t ≤ c.top) (j : Fin (c.num s
   simp only [this, Bool.cond_true, List.mem_map]
   exact ⟨_, hl, rfl⟩
 
-/-! ### Exactness -/
+/-! ## Exactness -/
 
 /-- Two elements of a free module with the same values of all coordinates on all monomials are
 equal. -/
@@ -359,7 +359,7 @@ theorem coeff_eq_zero {s : ℕ} {t : ℕ} {x : free deg (c.fam s)}
   omega
 
 include hc in
-/-- **Exactness.** An element of `Cₛ` of degree `t ≤ top` on which the rows of the outgoing
+/-- *Exactness.* An element of `Cₛ` of degree `t ≤ top` on which the rows of the outgoing
 differential vanish is a boundary. -/
 theorem Valid.exact {s t : ℕ} (ht : t ≤ c.top) {x : free deg (c.fam s)}
     (hx : x ∈ (free deg (c.fam s)).grading.piece t) (h0 : ∀ r ∈ c.matrixOut s t, ev x r.2 = 0) :
@@ -418,7 +418,7 @@ theorem Valid.exact {s t : ℕ} (ht : t ≤ c.top) {x : free deg (c.fam s)}
   exact (CharTwo.add_eq_zero.1 key).symm
 
 include hc in
-/-- **`d ∘ d = 0`.** The coordinates of `d (d eᵢ)` are sums of the matrix that cancel in pairs. -/
+/-- *`d ∘ d = 0`.* The coordinates of `d (d eᵢ)` are sums of the matrix that cancel in pairs. -/
 theorem Valid.diff_diff (s : ℕ) : hc.diff (s + 1) ≫ hc.diff s = 0 := by
   refine free_hom_ext fun i ↦ ?_
   have hi := i.2
@@ -451,7 +451,7 @@ theorem Valid.diff_diff (s : ℕ) : hc.diff (s + 1) ≫ hc.diff s = 0 := by
   rw [hv' g, e]
   simp [at', expo_code hn]
 
-/-! ### The differentials vanish into modules in one degree -/
+/-! ## The differentials vanish into modules in one degree -/
 
 include hc in
 /-- Every map from `Cₛ` into a module concentrated in one degree is killed by the differential:
@@ -476,7 +476,7 @@ theorem Valid.diff_comp (hmin : c.Minimal) {Y : GradedModuleCat.{0} deg} {t : �
   have h := positive_smul_top_eq_bot_of_concentrated Y t hY
   exact (Submodule.mem_bot (ZMod 2)).1 (h ▸ Submodule.smul_mem_smul hpos Submodule.mem_top)
 
-/-! ### The resolution -/
+/-! ## The resolution -/
 
 include hc in
 /-- The generators of `C₀` have degree `0`. -/
@@ -544,7 +544,7 @@ theorem eq_zero_of_neg {s : ℕ} {t : ℤ} (ht : t < 0) {x : free deg (c.fam s)}
   rw [deg_eq_bot (by unfold fam; omega)] at h
   exact h
 
-/-- **The resolution of `𝔽₂` that the certificate describes.** -/
+/-- *The resolution of `𝔽₂` that the certificate describes.* -/
 noncomputable def Valid.resolution : TruncatedResolution deg point c.top where
   I s := Fin (c.num s)
   deg s := c.fam s

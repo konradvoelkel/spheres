@@ -45,7 +45,7 @@ namespace AtlasOfSpheres
 
 namespace PtSSet
 
-/-! ### The boundary of the interval as a `0`-sphere -/
+/-! ## The boundary of the interval as a `0`-sphere -/
 
 /-- The boundary of the interval is a `0`-sphere: the vertex `0` goes to the vertex of the unit
 `S⁰` that is not the base point. -/
@@ -54,7 +54,7 @@ def boundaryIntervalToUnit : boundaryInterval.{u} ⟶ 𝟙_ PointedSSet.{u} :=
     ((𝟙_ PointedSSet.{u}).point _))
     ((SSet.boundary.ι_descOne _ _ 0).trans (PointedSSet.hom_eq_const _).symm)
 
-/-! ### Zero maps -/
+/-! ## Zero maps -/
 
 /-- The smash product of a zero map with a map is zero. -/
 lemma zero_tensorHom {X X' Y Y' : PointedSSet.{u}} (a : Y ⟶ Y') :
@@ -122,7 +122,7 @@ def δIso (n : ℕ) :
       π (n + 1) (loopFiber K) (loopFiberPoint K) :=
   SSet.KanComplex.δEquiv (pathMap K).right (pathMap_app_point K) n
 
-/-! ### Evaluation at the vertex `0` -/
+/-! ## Evaluation at the vertex `0` -/
 
 /-- A constant map is its vertex on vertices. -/
 lemma const_app_zero {X Y : SSet.{u}} (y : Y _⦋0⦌) (a : X _⦋0⦌) :
@@ -196,7 +196,7 @@ lemma evZero_toEnds : evZero.{u} ≫ toEnds = 𝟙 _ := by
 /-- Evaluation at the vertex `0`, for one pointed simplicial set. -/
 def evZeroAt : ends K ⟶ K := evZero.app K
 
-/-! ### Loops and the fibre of the path fibration -/
+/-! ## Loops and the fibre of the path fibration -/
 
 section Loops
 
@@ -235,7 +235,7 @@ def loopPi (n : ℕ) :
 
 end Loops
 
-/-! ### Naturality -/
+/-! ## Naturality -/
 
 section Natural
 

@@ -34,7 +34,7 @@ the first statement, a cartesian monoidal one for the second.
 
 ## References
 
-* M. Kashiwara, P. Schapira, *Categories and Sheaves*, Springer, 2006, Proposition 2.6.3 (every
+* M. Kashiwara, P. Schapira, _Categories and Sheaves_, Springer, 2006, Proposition 2.6.3 (every
   presheaf is a colimit of representables, as in mathlib's `denseAtUliftYoneda`).
 -/
 
@@ -48,8 +48,8 @@ namespace CategoryTheory.Presheaf
 
 variable {C : Type u} [SmallCategory C] {E : Type*} [Category.{v} E]
 
-/-- **A natural transformation between colimit-preserving functors out of presheaves is an
-isomorphism if it is one at the representables.** -/
+/-- *A natural transformation between colimit-preserving functors out of presheaves is an
+isomorphism if it is one at the representables.* -/
 theorem isIso_of_isIso_app_uliftYoneda {F G : (Cᵒᵖ ⥤ Type u) ⥤ E}
     [PreservesColimitsOfSize.{u, u} F] [PreservesColimitsOfSize.{u, u} G] (α : F ⟶ G)
     (h : ∀ c, IsIso (α.app (uliftYoneda.{u}.obj c))) : IsIso α := by
@@ -74,8 +74,8 @@ def prodComparisonNatTransRight {D : Type*} [Category D] [CartesianMonoidalCateg
 variable [∀ Y : E, PreservesColimitsOfSize.{u, u} (tensorLeft Y)]
   [∀ Y : E, PreservesColimitsOfSize.{u, u} (tensorRight Y)]
 
-/-- **A colimit-preserving functor out of presheaves preserves binary products if it does so on
-representables**, provided that the products with a fixed object preserve colimits in the
+/-- *A colimit-preserving functor out of presheaves preserves binary products if it does so on
+representables*, provided that the products with a fixed object preserve colimits in the
 target. -/
 theorem isIso_prodComparison_of_uliftYoneda (L : (Cᵒᵖ ⥤ Type u) ⥤ E)
     [PreservesColimitsOfSize.{u, u} L]

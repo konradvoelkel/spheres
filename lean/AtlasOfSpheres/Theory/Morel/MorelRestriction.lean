@@ -7,8 +7,8 @@ import TauCeti.RingTheory.RegularLocalRing.Quotient
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Morel's restriction `s(i)` along a closed immersion of smooth schemes of any codimension (*`𝔸¹`-
-algebraic topology over a field*, manuscript, p. 26 and p. 28, the proof of Lemma 1.12) for local
+Morel's restriction `s(i)` along a closed immersion of smooth schemes of any codimension (_`𝔸¹`-
+algebraic topology over a field_, manuscript, p. 26 and p. 28, the proof of Lemma 1.12) for local
 rings, over a perfect field `k` (Morel's base field is perfect).
 
 For a surjection `f : A →+* B` of regular local rings essentially of finite type over `k` and a
@@ -18,8 +18,8 @@ along a flag of smooth divisors of the local ring of `A` at `ker f`, down to its
 point, instead of gluing flags over an open covering as Morel does, is ours.
 
 * `restrictAlong_comp_step`: the first divisor of a flag may be split off.
-* **`restrictAlong_mem`**: the restriction lies in `M(B)` (from (A4) (i), one divisor at a time).
-* **`restrictAlong_comp`**: restrictions compose.
+* *`restrictAlong_mem`*: the restriction lies in `M(B)` (from (A4) (i), one divisor at a time).
+* *`restrictAlong_comp`*: restrictions compose.
 
 ## Generality
 
@@ -28,7 +28,7 @@ finite type over `k`, and any `UnramifiedDatum` over `k`.
 
 ## References
 
-Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: the restriction `s(i)`, p. 26 and p. 28,
+Morel, _`𝔸¹`-algebraic topology over a field_, manuscript: the restriction `s(i)`, p. 26 and p. 28,
 the proof of Lemma 1.12; Lemma 1.13.
 -/
 
@@ -70,7 +70,7 @@ theorem localization_ringHom_apply_eq {R S T : Type*} [CommRing R] [CommRing S] 
 
 /-! ### Transport along an isomorphism -/
 
-/-- **Unramified classes of a ring go to unramified classes along an isomorphism.** -/
+/-- *Unramified classes of a ring go to unramified classes along an isomorphism.* -/
 theorem UnramifiedTheory.map_mem_unramifiedOn (T : UnramifiedTheory.{u}) {A B F K : Type u}
     [CommRing A] [IsRegularLocalRing A] [IsDomain A] [CommRing B] [IsRegularLocalRing B]
     [IsDomain B] [Field F] [Algebra A F] [IsFractionRing A F] [Field K] [Algebra B K]
@@ -122,7 +122,7 @@ variable {A B : Type u} [CommRing A] [IsRegularLocalRing A] [IsDomain A] [Algebr
   (hf : Function.Surjective f) (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F]
   (K : Type u) [Field K] [Algebra B K] [IsFractionRing B K]
 
-/-- **The restriction along a surjection** `f : A → B` of regular local rings,
+/-- *The restriction along a surjection* `f : A → B` of regular local rings,
 `M(A) → M(Frac B)`: the restriction along a flag of smooth divisors of the local ring of `A` at
 `ker f`, down to its residue field (Morel's `s(i)`, Lemma 1.12, at the generic point). -/
 def restrictAlong : S.unramifiedOn A F →+ S.obj K :=
@@ -140,7 +140,7 @@ def restrictAlong : S.unramifiedOn A F →+ S.obj K :=
     (AddSubgroup.inclusion fun _ h ↦
       mem_unramifiedOn_localization S.toUnramifiedTheory (RingHom.ker f) _ h)
 
-/-- **The restriction may be computed with any model** `C` of the local ring of `A` at `ker f` and
+/-- *The restriction may be computed with any model* `C` of the local ring of `A` at `ker f` and
 any regular system of parameters of it. -/
 theorem restrictAlong_eq {C : Type u} [CommRing C] [IsDomain C] [IsRegularLocalRing C]
     [Algebra k C] [Algebra.EssFiniteType k C] [Algebra A C] [Algebra C F] [IsScalarTower A C F]
@@ -183,7 +183,7 @@ theorem restrictAlong_eq {C : Type u} [CommRing C] [IsDomain C] [IsRegularLocalR
     rw [e.commutes, hχf, hχ'.choose_spec.2]
   · exact S.toUnramifiedTheory.map_id_apply _
 
-/-- **The restriction to a residue field** `χ : A → K` is the flag of `A`. -/
+/-- *The restriction to a residue field* `χ : A → K` is the flag of `A`. -/
 theorem restrictAlong_field (χ : A →+* K) (hχ : Function.Surjective χ) {n : ℕ} (x : Fin n → A)
     (hx : IsRegularParameters x) (α : S.unramifiedOn A F) :
     S.restrictAlong χ hχ F K α = S.flag x hx F χ hχ α := by
@@ -276,7 +276,7 @@ theorem restrictAlong_comp_equiv {A B C : Type u} [CommRing A] [IsRegularLocalRi
 /-! ### Splitting off the first divisor -/
 
 omit [PerfectField k] in
-/-- **The restriction to a divisor may be computed in a local ring of `A`**: `C` a local ring of
+/-- *The restriction to a divisor may be computed in a local ring of `A`*: `C` a local ring of
 `A` whose points include the divisor, `C'` the local ring of the divisor. -/
 theorem restrict_localization {A A' C C' F K : Type u} [CommRing A] [IsDomain A] [CommRing A']
     [CommRing C] [IsDomain C] [CommRing C'] [Field F] [Algebra A F] [IsFractionRing A F]
@@ -300,7 +300,7 @@ variable {A A' B : Type u} [CommRing A] [IsRegularLocalRing A] [IsDomain A] [Alg
   (F F' K : Type u) [Field F] [Algebra A F] [IsFractionRing A F] [Field F'] [Algebra A' F']
   [IsFractionRing A' F'] [Field K] [Algebra B K] [IsFractionRing B K]
 
-/-- **The first divisor of a flag may be split off**: restriction along `A → A ⧸ (π) → B` is the
+/-- *The first divisor of a flag may be split off*: restriction along `A → A ⧸ (π) → B` is the
 step to `A ⧸ (π)` followed by the restriction along `A ⧸ (π) → B`. -/
 theorem restrictAlong_comp_step (f₀ : A →+* A') (hf₀ : Function.Surjective f₀) {π : A}
     (hker : RingHom.ker f₀ = Ideal.span {π}) (hπ : π ≠ 0) (h : A' →+* B)
@@ -363,8 +363,8 @@ end Comp
 
 section Induction
 
-/-- **(A4) (i) in every codimension: the restriction of a class of `M(A)` along a surjection
-`A → B` of regular local rings lies in `M(B)`.** -/
+/-- *(A4) (i) in every codimension: the restriction of a class of `M(A)` along a surjection
+`A → B` of regular local rings lies in `M(B)`.* -/
 theorem restrictAlong_mem {A B F K : Type u} [CommRing A] [IsRegularLocalRing A] [IsDomain A]
     [Algebra k A] [Algebra.EssFiniteType k A] [CommRing B] [IsRegularLocalRing B] [IsDomain B]
     (f : A →+* B) (hf : Function.Surjective f) [Field F] [Algebra A F] [IsFractionRing A F]
@@ -394,7 +394,7 @@ theorem restrictAlong_mem {A B F K : Type u} [CommRing A] [IsRegularLocalRing A]
     rw [key]
     exact ih m hm h hh _ y hy
 
-/-- **Restrictions compose.** -/
+/-- *Restrictions compose.* -/
 theorem restrictAlong_comp {A B C F F' K : Type u} [CommRing A] [IsRegularLocalRing A]
     [IsDomain A] [Algebra k A] [Algebra.EssFiniteType k A] [CommRing B] [IsRegularLocalRing B]
     [IsDomain B] [Algebra k B] [Algebra.EssFiniteType k B] [CommRing C] [IsDomain C]

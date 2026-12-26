@@ -11,7 +11,7 @@ import TauCeti.AlgebraicTopology.Homotopy.SingularSet
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti, no `sorry`, no axioms beyond the standard three.
 
-Source: A. K. Bousfield, D. M. Kan, *Homotopy Limits, Completions and Localizations*, Lecture Notes
+Source: A. K. Bousfield, D. M. Kan, _Homotopy Limits, Completions and Localizations_, Lecture Notes
 in Mathematics 304 (1972), Chapter I; "space" there means simplicial set.
 
 ## Main definitions
@@ -46,7 +46,7 @@ the singular simplicial sets of spheres.
 
 ## References
 
-* A. K. Bousfield, D. M. Kan, *Homotopy Limits, Completions and Localizations*, Lecture Notes in
+* A. K. Bousfield, D. M. Kan, _Homotopy Limits, Completions and Localizations_, Lecture Notes in
   Mathematics 304 (1972), Ch. I: 2.1 (p. 14), 3.3 (p. 19), 4.1 and 4.2 (pp. 20–21), as cited
   above.
 -/
@@ -153,7 +153,7 @@ end AffineCombination
 variable (R)
 
 open AffineCombination in
-/-- **The triple `{R, φ, ψ}`** of Bousfield and Kan (Ch. I, 2.1, p. 14) in one simplicial degree:
+/-- *The triple `{R, φ, ψ}`* of Bousfield and Kan (Ch. I, 2.1, p. 14) in one simplicial degree:
 affine combinations, as a monad on sets. -/
 noncomputable def affineMonad : CategoryTheory.Monad (Type u) where
   obj X := AffineCombination R X
@@ -168,7 +168,7 @@ noncomputable def affineMonad : CategoryTheory.Monad (Type u) where
   left_unit _ := types_hom_ext fun f ↦ join_single f
   right_unit _ := types_hom_ext fun f ↦ join_map_single f
 
-/-- **The triple `{R, φ, ψ}` on simplicial sets** (Bousfield–Kan, Ch. I, 2.1, p. 14). -/
+/-- *The triple `{R, φ, ψ}` on simplicial sets* (Bousfield–Kan, Ch. I, 2.1, p. 14). -/
 noncomputable def freeAffineMonad : CategoryTheory.Monad SSet.{u} where
   toFunctor := (Functor.whiskeringRight _ _ _).obj (affineMonad R).toFunctor
   η := { app := fun X ↦ { app := fun n ↦ (affineMonad R).η.app (X.obj n)
@@ -274,7 +274,7 @@ def CosimplicialMap.precomp {K K' : SSet.{u}} (g : K' ⟶ K) (φ : CosimplicialM
   codegeneracy_comm k i := by
     rw [← whisker_exchange_assoc, φ.codegeneracy_comm, Category.assoc]
 
-/-- **The total space of the cosimplicial resolution** (Bousfield–Kan, Ch. I, 3.3, p. 19): its
+/-- *The total space of the cosimplicial resolution* (Bousfield–Kan, Ch. I, 3.3, p. 19): its
 `q`-simplices are the cosimplicial maps `Δ × Δ[q] ⟶ TX`. -/
 def totalSpace : SSet.{u} where
   obj q := CosimplicialMap T X (SSet.stdSimplex.obj q.unop)
@@ -315,7 +315,7 @@ def toTotalSpace : X ⟶ totalSpace T X where
 
 end Tot
 
-/-- **The Bousfield–Kan `R`-completion `R_∞ X`** of a simplicial set (Ch. I, 4.2, p. 21). -/
+/-- *The Bousfield–Kan `R`-completion `R_∞ X`* of a simplicial set (Ch. I, 4.2, p. 21). -/
 noncomputable def completion (R : Type u) [CommRing R] (X : SSet.{u}) : SSet.{u} :=
   totalSpace (freeAffineMonad R) X
 
@@ -365,12 +365,12 @@ noncomputable def completedSpherePoint (ℓ n : ℕ) : SSet.toTop.obj (completed
   realizationPoint ((toCompletion (ZMod ℓ) (TopCat.toSSet.obj (TopCat.of (Sphere n)))).app _
     (TopCat.toSSetObj₀Equiv.symm (Sphere.pt n)))
 
-/-- **The homotopy groups of the `ℓ`-completed spheres** `πᵢ((Sⁿ)^∧_ℓ)`, for the completion of
+/-- *The homotopy groups of the `ℓ`-completed spheres* `πᵢ((Sⁿ)^∧_ℓ)`, for the completion of
 Bousfield and Kan with `R = ℤ/ℓ`; multiplicatively written, like `SpherePi`. -/
 abbrev CompletedSpherePi (ℓ n i : ℕ) : Type :=
   HomotopyGroup.Pi i (SSet.toTop.obj (completedSphere ℓ n)) (completedSpherePoint ℓ n)
 
-/-- **The `ℓ`-completion on homotopy groups**, `πᵢ(Sⁿ) ⟶ πᵢ((Sⁿ)^∧_ℓ)` for `i ≥ 1`, induced by the
+/-- *The `ℓ`-completion on homotopy groups*, `πᵢ(Sⁿ) ⟶ πᵢ((Sⁿ)^∧_ℓ)` for `i ≥ 1`, induced by the
 natural map `φ : Sⁿ ⟶ (Sⁿ)^∧_ℓ`. -/
 noncomputable def completionHom (ℓ n : ℕ) : (i : ℕ) → [NeZero i] →
     (SpherePi n i →* CompletedSpherePi ℓ n i)

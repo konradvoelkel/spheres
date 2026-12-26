@@ -8,7 +8,7 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 `milnorResidueTheory.HA`: the data with residues of Milnor K-theory satisfy Morel's axiom (HA)
-(*`𝔸¹`-algebraic topology over a field*, manuscript, p. 49). It is obtained from Milnor–Witt
+(_`𝔸¹`-algebraic topology over a field_, manuscript, p. 49). It is obtained from Milnor–Witt
 K-theory (`milnorWittResidueTheory.HA`, Morel's Theorem 2.24), of which Milnor K-theory is the
 quotient by `η`.
 
@@ -32,7 +32,7 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-- **(HA) passes to the quotient by an operator** `e` of degree `-1` that commutes with the
+/-- *(HA) passes to the quotient by an operator* `e` of degree `-1` that commutes with the
 residues: `f` is a surjective morphism of theories with kernel the image of `e`. -/
 theorem ResidueTheory.HA.of_surjective {T T' : ResidueTheory.{u}} (hHA : T.HA)
     (f : ∀ (F : Type u) [Field F] (n : ℤ), T.obj F n →+ T'.obj F n)
@@ -84,7 +84,7 @@ theorem ResidueTheory.HA.of_surjective {T T' : ResidueTheory.{u}} (hHA : T.HA)
     · rw [h0, map_zero]
     · exact hy' P
 
-/-! ### From Milnor–Witt to Milnor K-theory -/
+/-! ## From Milnor–Witt to Milnor K-theory -/
 
 /-- The residue commutes with the multiplication by `η`. -/
 theorem morelResidue_eta_mul {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (t : Fˣ)
@@ -142,7 +142,7 @@ theorem toMilnor_morelResidue {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰)
     have h0 : y = 0 := by rw [e, AddSubgroup.mem_bot.1 key, smul_zero]
     rw [h0, map_zero, smul_zero]
 
-/-- **Morel's axiom (HA) for Milnor K-theory**: Milnor's exact sequence for `F(T)`, in every
+/-- *Morel's axiom (HA) for Milnor K-theory*: Milnor's exact sequence for `F(T)`, in every
 integer degree, with `∂_(T)([T]α) = α`. -/
 theorem milnorResidueTheory.HA : milnorResidueTheory.{u}.HA := by
   refine ResidueTheory.HA.of_surjective milnorWittResidueTheory.HA

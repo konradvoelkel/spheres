@@ -11,66 +11,66 @@ namespace AtlasOfSpheres.Unstable
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: pi_3_2_of_s_3_2_sections  sha256:f4d149fff7a034e9
-/-- Atlas `pi_3_2_of_s_3_2_sections`: $\mathbb{A}^1$-Brouwer degree of $\mathbb{A}^2\smallsetminus0$.
-Status proved; verification citation_checked; base perfect field k (requires: none).
-Value: GW. Missing mathlib notions: grothendieck_witt_ring, a1_homotopy_category, brouwer_degree.
-See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_3_2_of_s_3_2_sections/ -/
+-- ATLAS-STUB-BEGIN: pi_3_2_of_s_3_2_sections  sha256:29a1ba09bf7ec242
+/-- Atlas `pi_3_2_of_s_3_2_sections`: $`\mathbb{A}^1`-Brouwer degree of $`\mathbb{A}^2\smallsetminus0`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
+Value: GW. Missing mathlib notions: `grothendieck_witt_ring`, `a1_homotopy_category`, `brouwer_degree`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/pi_3_2_of_s_3_2_sections/). -/
 theorem pi_3_2_of_s_3_2_sections (k : Type*) [Field k] [PerfectField k] :
     Nonempty ((UnstablePiGrp k (MotSphere k 3 2) 3 2).sections ≃+ (GW k).sections) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: pi_3_2_of_s_3_2_sections
 
--- ATLAS-STUB-BEGIN: pi_5_3_of_s_3_2_c  sha256:ef5c7ad3d78ade8c
-/-- Atlas `pi_5_3_of_s_3_2_c`: $\pi_{5,3}(\mathbb{A}^2\smallsetminus0)$ over $\mathbb{C}$.
-Status proved; verification citation_checked; base \mathbb{C} (requires: none).
-Value: Z/2. Missing mathlib notions: a1_homotopy_sheaf, complex_realization.
-See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_5_3_of_s_3_2_c/ -/
+-- ATLAS-STUB-BEGIN: pi_5_3_of_s_3_2_c  sha256:dd1e5f954a54a8c8
+/-- Atlas `pi_5_3_of_s_3_2_c`: $`\pi_{5,3}(\mathbb{A}^2\smallsetminus0)` over $`\mathbb{C}`.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: Z/2. Missing mathlib notions: `a1_homotopy_sheaf`, `complex_realization`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/pi_5_3_of_s_3_2_c/). -/
 theorem pi_5_3_of_s_3_2_c :
     Nonempty ((UnstablePi ℂ (MotSphere ℂ 3 2) 5 3).sections ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: pi_5_3_of_s_3_2_c
 
--- ATLAS-STUB-BEGIN: pi_6_4_of_s_3_2_c  sha256:9913ca77e9138c0c
-/-- Atlas `pi_6_4_of_s_3_2_c`: $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$ over $\mathbb{C}$.
-Status proved; verification citation_checked; base \mathbb{C} (requires: none).
-Value: Z/12. Missing mathlib notions: a1_homotopy_sheaf, complex_realization.
-See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_6_4_of_s_3_2_c/ -/
+-- ATLAS-STUB-BEGIN: pi_6_4_of_s_3_2_c  sha256:79ea3ce2df2343c8
+/-- Atlas `pi_6_4_of_s_3_2_c`: $`\pi_{6,4}(\mathbb{A}^2\smallsetminus0)` over $`\mathbb{C}`.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: Z/12. Missing mathlib notions: `a1_homotopy_sheaf`, `complex_realization`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/pi_6_4_of_s_3_2_c/). -/
 theorem pi_6_4_of_s_3_2_c :
     Nonempty ((UnstablePi ℂ (MotSphere ℂ 3 2) 6 4).sections ≃+ ZMod 12) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: pi_6_4_of_s_3_2_c
 
--- ATLAS-STUB-BEGIN: pi_2_0_of_s_3_2  sha256:9dd3d6477f0c61d3
-/-- Atlas `pi_2_0_of_s_3_2`: $\pi_2$ of $\mathbb{A}^2\smallsetminus0$ (equivalently of $\mathrm{SL}_2$).
-Status proved; verification citation_checked; base perfect field k (requires: char_ne_2).
-Value: T'_4 . KSp_3.
-See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_2_0_of_s_3_2/ -/
+-- ATLAS-STUB-BEGIN: pi_2_0_of_s_3_2  sha256:a8c9e5acb3288216
+/-- Atlas `pi_2_0_of_s_3_2`: $`\pi_2` of $`\mathbb{A}^2\smallsetminus0` (equivalently of $`\mathrm{SL}_2`).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `T'_4 . KSp_3`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/pi_2_0_of_s_3_2/). -/
 theorem pi_2_0_of_s_3_2 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) :
     AbSheaf.IsExtension (TprimeSheaf k 4) (UnstablePi k (MotSphere k 3 2) 2 0) (KSpSheaf k 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: pi_2_0_of_s_3_2
 
--- ATLAS-STUB-BEGIN: spec_z_pi_2_2_of_s_3_2  sha256:0df3b10a0b2ea346
-/-- Atlas `spec_z_pi_2_2_of_s_3_2`: Connectivity of $\mathbb{A}^2\smallsetminus0$ over $\operatorname{Spec}\mathbb{Z}$.
-Status proved; verification citation_checked; base \operatorname{Spec}\mathbb{Z} (requires: none).
+-- ATLAS-STUB-BEGIN: spec_z_pi_2_2_of_s_3_2  sha256:2325f24ec1c870be
+/-- Atlas `spec_z_pi_2_2_of_s_3_2`: Connectivity of $`\mathbb{A}^2\smallsetminus0` over $`\operatorname{Spec}\mathbb{Z}`.
+Status `proved`; verification `citation_checked`; base $`\operatorname{Spec}\mathbb{Z}` (requires: none).
 Value: 0.
-See https://spheres.konradvoelkel.com/motivic-unstable/e/spec_z_pi_2_2_of_s_3_2/ -/
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/spec_z_pi_2_2_of_s_3_2/). -/
 theorem spec_z_pi_2_2_of_s_3_2 :
     SetSheaf.Iso (UnstablePiSet ℤ (MotSphere ℤ 3 2) 2 2) (AbSheaf.toSet (ZeroSheaf ℤ)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: spec_z_pi_2_2_of_s_3_2
 
--- ATLAS-STUB-BEGIN: pi_6_4_of_s_3_2_three_part  sha256:cdf29c3ee7a85722
-/-- Atlas `pi_6_4_of_s_3_2_three_part`: The 3-part of $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$ over nonreal fields.
-Status proved; verification citation_checked; base perfect field k (requires: char_ne_2, nonreal).
-Value: Z/3; completed at 3, in the narrow reading: cell and value are tensored with ℤ_[3], stated only for a value that is a finite 3-group, so the statement is the 3-primary part, not a completion of the sheaf (decision 32 (a)).
-See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_6_4_of_s_3_2_three_part/ -/
+-- ATLAS-STUB-BEGIN: pi_6_4_of_s_3_2_three_part  sha256:adbd6a013c9e9f2b
+/-- Atlas `pi_6_4_of_s_3_2_three_part`: The 3-part of $`\pi_{6,4}(\mathbb{A}^2\smallsetminus0)` over nonreal fields.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`, nonreal).
+Value: Z/3; completed at 3, in the narrow reading: cell and value are tensored with `ℤ_[3]`, stated only for a value that is a finite 3-group, so the statement is the 3-primary part, not a completion of the sheaf (decision 32 (a)).
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/pi_6_4_of_s_3_2_three_part/). -/
 theorem pi_6_4_of_s_3_2_three_part (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (hnonreal : ¬ IsFormallyReal k) :
     AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSphere k 3 2) 6 4) ℤ_[3]) (AbSheaf.tensor (AbSheaf.const k (ZMod 3)) ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)

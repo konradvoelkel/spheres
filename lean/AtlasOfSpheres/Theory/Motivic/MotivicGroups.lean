@@ -19,14 +19,14 @@ built in.
 * `g2Functor`: `R ↦ Aut(𝕆_R)`, the automorphisms of the split octonions over `R` (TauCeti's Zorn
   vector matrices). A homomorphism `R ⟶ A` acts by extension of scalars
   (`octonionAutMap`, characterized by `octonionAutMap_map`).
-* `spTwoIso`: **`Sp₂ = SL₂`**, as functors, hence as motivic spaces (`spTwoSpaceIso`).
+* `spTwoIso`: *`Sp₂ = SL₂`*, as functors, hence as motivic spaces (`spTwoSpaceIso`).
 
 ## What is not proved
 
 * That these functors are smooth affine group schemes over `ℤ`, split and semisimple. TauCeti has
   this for the coordinate Hopf algebras of `SLₙ` and `Sp₂ₙ` over every commutative ring (smooth
   and semisimple); the comparison with the functors here is not made. For `Aut(𝕆)` it is quoted in
-  [AHW19, Theorem 2.2.1] from Conrad's *Non-split reductive groups over ℤ*.
+  \[AHW19, Theorem 2.2.1\] from Conrad's _Non-split reductive groups over ℤ_.
 * That `U ↦ G(Γ(U, 𝒪_U))` is the presheaf represented by `G`: the adjunction of `Γ` and `Spec`.
 * Any homotopy sheaf.
 
@@ -38,8 +38,8 @@ connected Chevalley groups of all types (`TauCeti.DynkinType.chevalleyGroup`), w
 
 ## References
 
-* [AHW19] A. Asok, M. Hoyois, M. Wendt, *Generically split octonion algebras and
-  `𝔸¹`-homotopy theory*, arXiv:1704.03657v1, Theorems 2.2.1 and 2.2.2: over every commutative ring
+* \[AHW19\] A. Asok, M. Hoyois, M. Wendt, _Generically split octonion algebras and
+  `𝔸¹`-homotopy theory_, arXiv:1704.03657v1, Theorems 2.2.1 and 2.2.2: over every commutative ring
   the automorphisms of the split octonion algebra are the Chevalley group of type `G₂`.
 -/
 
@@ -103,7 +103,7 @@ def spTwoEquiv (R : Type u) [CommRing R] :
   right_inv M := Subtype.ext ((matrixTwoEquiv R).apply_symm_apply M.1)
   map_mul' M N := Subtype.ext (map_mul (matrixTwoEquiv R) M.1 N.1)
 
-/-- **`Sp₂ = SL₂`**, naturally in the ring. -/
+/-- *`Sp₂ = SL₂`*, naturally in the ring. -/
 def spTwoIso : spFunctor.{u} (Fin 1) ≅ slFunctor.{u} (Fin 2) :=
   NatIso.ofComponents (fun R ↦ (spTwoEquiv R).toGrpIso) fun _ ↦ rfl
 
@@ -175,7 +175,7 @@ def octonionExtendEquiv (g : Octonion R ≃ₗ[R] Octonion R) : Octonion A ≃�
     (by rw [← octonionExtend_comp, LinearEquiv.comp_symm, octonionExtend_id])
     (by rw [← octonionExtend_comp, LinearEquiv.symm_comp, octonionExtend_id])
 
-/-- **An automorphism of the split octonions over `R` extends to one over `A`**, along a ring
+/-- *An automorphism of the split octonions over `R` extends to one over `A`*, along a ring
 homomorphism `R →+* A`; this is a homomorphism of groups. -/
 def octonionAutMap : OctonionAut R →* OctonionAut A where
   toFun g := ⟨octonionExtendEquiv f g.1, mem_automorphismGroup_iff_map_mul.2
@@ -199,7 +199,7 @@ lemma eq_octonionAutMap {g : OctonionAut R} {h : OctonionAut A}
 
 end BaseChange
 
-/-- **The split group of type `G₂`**, `R ↦ Aut(𝕆_R)`. -/
+/-- *The split group of type `G₂`*, `R ↦ Aut(𝕆_R)`. -/
 def g2Functor : CommRingCat.{u} ⥤ GrpCat.{u} where
   obj R := GrpCat.of (OctonionAut R)
   map f := GrpCat.ofHom (octonionAutMap f.hom)

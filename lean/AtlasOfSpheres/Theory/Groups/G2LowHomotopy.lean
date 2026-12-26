@@ -16,7 +16,8 @@ for `1 ≤ i ≤ 4`. With the groups of `SU(3)` this gives `π₁(G₂) = π₂(
 * `isNConnected_SU3_toG2`: the inclusion `SU(3) → G₂` is `5`-connected.
 * `nonempty_g2Pi_addEquiv_suPi`: `πᵢ(G₂) ≅ πᵢ(SU(3))` for `1 ≤ i ≤ 4`.
 * `g2Pi_one`, `g2Pi_two`, `g2Pi_three`, `g2Pi_four`: the values.
-* `nonempty_tensor_padic_of_int`, `nonempty_tensor_padic_of_unit`: completing `ℤ` and `0` at `p`.
+* `nonempty_tensor_padic_of_int`, `nonempty_tensor_padic_of_unit`: completing `ℤ` and `0` at `p`,
+  from `nonempty_tensor_of_int` and `nonempty_tensor_of_unit` for any ring.
 
 ## Generality
 
@@ -27,7 +28,7 @@ surjectivity would need the boundary map computed.
 
 ## References
 
-* M. Mimura, *The homotopy groups of Lie groups of low rank*, J. Math. Kyoto Univ. 6 (1967),
+* M. Mimura, _The homotopy groups of Lie groups of low rank_, J. Math. Kyoto Univ. 6 (1967),
   131–176: the values for `G₂` in its table (not read for this file; the atlas cites it).
 -/
 
@@ -43,7 +44,7 @@ noncomputable abbrev SU3.toG2Map : C(SU 3, G2) :=
 lemma finrank_imaginary_octonion : Module.finrank ℝ (CayleyDickson.imaginary ℝ) = 6 + 1 :=
   CayleyDickson.finrank_imaginary ℝ
 
-/-- **The inclusion `SU(3) → G₂` is `5`-connected.**
+/-- *The inclusion `SU(3) → G₂` is `5`-connected.*
 
 Proof: it is the fibre inclusion of `SU(3) → G₂ → S⁶`, and `πₖ(S⁶) = 0` for `k < 6`. -/
 theorem isNConnected_SU3_toG2 : SU3.toG2Map.IsNConnected 5 :=
@@ -55,7 +56,7 @@ theorem isNConnected_SU3_toG2 : SU3.toG2Map.IsNConnected 5 :=
 lemma SU3.toG2Map_one : SU3.toG2Map 1 = 1 :=
   congrArg Subtype.val (map_one SU3.toG2Stab)
 
-/-- **`πᵢ(G₂) ≅ πᵢ(SU(3))` for `1 ≤ i ≤ 4`**, by the inclusion of the stabilizer. -/
+/-- *`πᵢ(G₂) ≅ πᵢ(SU(3))` for `1 ≤ i ≤ 4`*, by the inclusion of the stabilizer. -/
 theorem nonempty_g2Pi_addEquiv_suPi {i : ℕ} [NeZero i] (hi : i ≤ 4) :
     Nonempty (Additive (G2Pi i) ≃+ Additive (SUPi 3 i)) :=
   ⟨(homotopyGroupEquivOfIsNConnected isNConnected_SU3_toG2 SU3.toG2Map_one i
@@ -102,23 +103,33 @@ theorem g2Pi_four : Nonempty (Additive (G2Pi 4) ≃+ Unit) := by
   obtain ⟨e'⟩ := suPi_four (n := 3) le_rfl
   exact ⟨e.trans e'⟩
 
-/-- Completing at `p` a group isomorphic to `ℤ` gives `ℤ_[p]`. -/
-theorem nonempty_tensor_padic_of_int {G : Type*} [AddCommGroup G] (p : ℕ) [Fact p.Prime]
-    (h : Nonempty (G ≃+ ℤ)) : Nonempty (TensorProduct ℤ G ℤ_[p] ≃+ ℤ_[p]) := by
+/-- Tensoring a group isomorphic to `ℤ` with a ring `R` gives `R`. -/
+theorem nonempty_tensor_of_int {G : Type*} [AddCommGroup G] (R : Type*) [CommRing R]
+    (h : Nonempty (G ≃+ ℤ)) : Nonempty (TensorProduct ℤ G R ≃+ R) := by
   obtain ⟨e⟩ := h
-  exact ⟨(TensorProduct.congr e.toIntLinearEquiv (LinearEquiv.refl ℤ ℤ_[p]) ≪≫ₗ
-    TensorProduct.lid ℤ ℤ_[p]).toAddEquiv⟩
+  exact ⟨(TensorProduct.congr e.toIntLinearEquiv (LinearEquiv.refl ℤ R) ≪≫ₗ
+    TensorProduct.lid ℤ R).toAddEquiv⟩
 
-/-- Completing at `p` the group `0` gives `0`. -/
-theorem nonempty_tensor_padic_of_unit {G : Type*} [AddCommGroup G] (p : ℕ) [Fact p.Prime]
-    (h : Nonempty (G ≃+ Unit)) : Nonempty (TensorProduct ℤ G ℤ_[p] ≃+ Unit) := by
+/-- Tensoring the group `0` with a ring gives `0`. -/
+theorem nonempty_tensor_of_unit {G : Type*} [AddCommGroup G] (R : Type*) [CommRing R]
+    (h : Nonempty (G ≃+ Unit)) : Nonempty (TensorProduct ℤ G R ≃+ Unit) := by
   obtain ⟨e⟩ := h
   have : Subsingleton G := e.toEquiv.subsingleton
-  have h0 (x : TensorProduct ℤ G ℤ_[p]) : x = 0 := by
+  have h0 (x : TensorProduct ℤ G R) : x = 0 := by
     induction x using TensorProduct.inductionOn with
     | tmul a b => rw [Subsingleton.elim a 0, TensorProduct.zero_tmul]
     | add a b ha hb => rw [ha, hb, add_zero]
-  have : Subsingleton (TensorProduct ℤ G ℤ_[p]) := ⟨fun x y ↦ (h0 x).trans (h0 y).symm⟩
+  have : Subsingleton (TensorProduct ℤ G R) := ⟨fun x y ↦ (h0 x).trans (h0 y).symm⟩
   exact ⟨addEquivUnitOfSubsingleton _⟩
+
+/-- Completing at `p` a group isomorphic to `ℤ` gives `ℤ_[p]`. -/
+theorem nonempty_tensor_padic_of_int {G : Type*} [AddCommGroup G] (p : ℕ) [Fact p.Prime]
+    (h : Nonempty (G ≃+ ℤ)) : Nonempty (TensorProduct ℤ G ℤ_[p] ≃+ ℤ_[p]) :=
+  nonempty_tensor_of_int ℤ_[p] h
+
+/-- Completing at `p` the group `0` gives `0`. -/
+theorem nonempty_tensor_padic_of_unit {G : Type*} [AddCommGroup G] (p : ℕ) [Fact p.Prime]
+    (h : Nonempty (G ≃+ Unit)) : Nonempty (TensorProduct ℤ G ℤ_[p] ≃+ Unit) :=
+  nonempty_tensor_of_unit ℤ_[p] h
 
 end AtlasOfSpheres

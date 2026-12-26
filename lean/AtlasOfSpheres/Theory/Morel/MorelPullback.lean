@@ -9,7 +9,7 @@ import Mathlib.RingTheory.Smooth.Local
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-The functoriality of Morel's Lemma 1.12 (*`𝔸¹`-algebraic topology over a field*, manuscript,
+The functoriality of Morel's Lemma 1.12 (_`𝔸¹`-algebraic topology over a field_, manuscript,
 pp. 28–29) for local rings, over a perfect field `k`. Morel writes a morphism `f` as a closed
 immersion (its graph) followed by a smooth projection, `s(f) = s(Γ_f) ∘ s(pr)`; we do the same for
 a local homomorphism `φ : A → B` of regular local rings essentially of finite type over `k`, with
@@ -36,7 +36,7 @@ defined for any `k`-algebra `A` and any regular local `k`-algebra `B`.
 
 ## References
 
-Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: Lemma 1.12, pp. 28–29.
+Morel, _`𝔸¹`-algebraic topology over a field_, manuscript: Lemma 1.12, pp. 28–29.
 -/
 
 universe u
@@ -168,7 +168,7 @@ theorem flag_map_zero {A C : Type u} [CommRing A] [IsDomain A] [IsRegularLocalRi
     rw [he, hφF, ← he]
     exact congrArg (fun c ↦ algebraMap C E (φ c)) (e.symm_apply_apply a).symm
 
-/-- **The flag commutes with a homomorphism that carries parameters to parameters**: if `φ x` are
+/-- *The flag commutes with a homomorphism that carries parameters to parameters*: if `φ x` are
 the first members of a regular system `z` of `C`, the flag of `z` of a class pulled back from `A`
 is the flag of `x`, mapped along the map of the residue fields. -/
 theorem flag_map {d : ℕ} : ∀ {A C : Type u} [CommRing A] [IsDomain A] [IsRegularLocalRing A]
@@ -234,8 +234,8 @@ end UnramifiedDatum
 
 /-! ### Flat local homomorphisms with regular closed fibre -/
 
-/-- **The closed fibre of a formally smooth local homomorphism essentially of finite type is
-regular.** -/
+/-- *The closed fibre of a formally smooth local homomorphism essentially of finite type is
+regular.* -/
 theorem isRegularLocalRing_closedFibre (A C : Type u) [CommRing A] [IsLocalRing A] [CommRing C]
     [IsLocalRing C] [Algebra A C] [IsLocalHom (algebraMap A C)] [Algebra.FormallySmooth A C]
     [Algebra.EssFiniteType A C] :
@@ -270,7 +270,7 @@ private theorem range_append {α : Type*} {m n : ℕ} (x : Fin m → α) (y : Fi
   rw [← Set.Sum.elim_range, ← Fin.append_comp_sumElim]
   exact (finSumFinEquiv.surjective.range_comp _).symm
 
-/-- **Parameters of a flat local ring over a regular local ring with regular closed fibre**: a
+/-- *Parameters of a flat local ring over a regular local ring with regular closed fibre*: a
 regular system of `A` is part of one of `C`, the first members. -/
 theorem exists_parameters_of_flat {A C : Type u} [CommRing A] [IsRegularLocalRing A] [CommRing C]
     [IsRegularLocalRing C] [Algebra A C] [Module.Flat A C] [IsLocalHom (algebraMap A C)]
@@ -317,8 +317,8 @@ namespace UnramifiedDatum
 
 variable {k : Type u} [Field k] [PerfectField k] (S : UnramifiedDatum k)
 
-/-- **Restriction to the residue field commutes with a flat local homomorphism with regular closed
-fibre**, in particular with a formally smooth one. -/
+/-- *Restriction to the residue field commutes with a flat local homomorphism with regular closed
+fibre*, in particular with a formally smooth one. -/
 theorem restrictAlong_flat {A C : Type u} [CommRing A] [IsRegularLocalRing A] [IsDomain A]
     [Algebra k A] [Algebra.EssFiniteType k A] [CommRing C] [IsRegularLocalRing C] [IsDomain C]
     [Algebra k C] [Algebra.EssFiniteType k C] [Algebra A C] [Module.Flat A C]
@@ -467,7 +467,7 @@ def graphClass : S.unramifiedOn A F →+
 
 variable (K : Type u) [Field K] [Algebra B K] [IsFractionRing B K]
 
-/-- **The pullback of unramified classes along a local homomorphism** `φ : A → B`, with values in
+/-- *The pullback of unramified classes along a local homomorphism* `φ : A → B`, with values in
 `M(Frac B)`: the pullback to the local ring of the graph, followed by the restriction to
 `Spec B` (Morel's `s(φ) = s(Γ) ∘ s(pr)`). -/
 def pullback : S.unramifiedOn A F →+ S.obj K :=
@@ -479,7 +479,7 @@ theorem pullback_mem (α : S.unramifiedOn A F) : S.pullback φ F K α ∈ S.unra
   S.restrictAlong_mem (graphMap φ) (graphMap_surjective φ) (F := FractionRing (GraphRing φ))
     (K := K) (S.graphClass φ F α)
 
-/-- **Functoriality at the closed points**: the restriction of the pullback to the residue field
+/-- *Functoriality at the closed points*: the restriction of the pullback to the residue field
 of `B` is the restriction of `α` to the residue field of `A`, mapped along the map of the residue
 fields. -/
 theorem restrictAlong_pullback {K₀ L : Type u} [Field K₀] [Field L] (χ : A →+* K₀)
@@ -496,7 +496,7 @@ theorem restrictAlong_pullback {K₀ L : Type u} [Field K₀] [Field L] (χ : A 
     rfl
   rw [RingHom.comp_apply, graphMap_algebraMap_left, hj]
 
-/-- **The pullback is the value of `α` at the point `ker φ`**, mapped into the fraction field of
+/-- *The pullback is the value of `α` at the point `ker φ`*, mapped into the fraction field of
 `B`. Here `A'` is the local ring of `A` at `ker φ`, `χ` the map onto its residue field and `j` the
 map from there to `Frac B`. -/
 theorem pullback_eq_map_restrictAlong (p : Ideal A) [p.IsPrime]

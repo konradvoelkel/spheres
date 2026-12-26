@@ -65,7 +65,7 @@ def _large() -> tuple[
         over_c.setdefault(int(r["stem"]), []).append((int(r["weight"]), k))
     return (
         {r[0]: r[2] for r in d["rows"]}
-        | {r[0]: r[2] for r in _table("stem-bounds-2")["rows"]},
+        | {r[0]: r[3] for r in _table("stem-bounds-2")["rows"]},
         d["complete_to_stem"]["C"],
         over_c,
     )

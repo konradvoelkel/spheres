@@ -1,0 +1,154 @@
+\begin{node}{inp:serre-finite}
+Let $n\ge1$. $\pi_i(S^n)$ is finitely generated for all $i\ge1$. It is finite for $i>n$, except that for even $n$ the group
+$\pi_{2n-1}(S^n)$ is the direct sum of $\Z$ and a finite group.
+\end{node}
+\begin{nodesketch}
+\emph{Finite generation}: $S^n$ is simply connected for $n\ge2$ with finitely generated homology; killing the homotopy groups one after
+the other and Hurewicz modulo the class of finitely generated groups give the claim. \emph{Odd $n\ge3$}: $H^*(K(\Z,n);\Q)$ is an exterior
+algebra on one class of degree $n$, so $S^n\to K(\Z,n)$ is an isomorphism on rational cohomology; its fibre has finite homology groups
+in positive degrees and so finite homotopy groups. \emph{Even $n$}: the unit tangent bundle $W_{2n-1}$ of $S^n$ has the rational homology of
+$S^{2n-1}$, so its homotopy groups are those of $S^{2n-1}$ up to finite groups, and the fibration $S^{n-1}\to W_{2n-1}\to S^n$, whose fibre
+is an odd sphere, compares them with those of $S^n$.
+\end{nodesketch}
+
+\begin{node}{fin:rational-unstable}
+Let $n\ge1$ and $i\ge1$. Then $\pi_i(S^n)\otimes\Q\cong\Q$ if $i=n$, or if $n$ is even and $i=2n-1$; otherwise $\pi_i(S^n)\otimes\Q=0$.
+\end{node}
+\begin{nodeproof}
+For $i<n$ the group is $0$ (\nref{sph:vanishing}), for $i=n$ it is $\Z$ (\nref{sph:degree}). For $i>n$ it is finite, or for $n$ even and
+$i=2n-1$ the sum of $\Z$ and a finite group (\nref{inp:serre-finite}). A finite group becomes $0$ and $\Z$ becomes $\Q$ after $\otimes\Q$
+(\nref{alg:flat}).
+\end{nodeproof}
+
+\begin{node}{fin:rational-stable}
+$\pi^s_0\otimes\Q\cong\Q$, and $\pi^s_k$ is finite, so $\pi^s_k\otimes\Q=0$, for every $k\ne0$.
+\end{node}
+\begin{nodeproof}
+For $k<0$, $\pi^s_k=0$ by \nref{sph:stable-negative}. For $k\ge0$ choose an odd $n\ge k+2$. Then $\pi^s_k\cong\pi_{n+k}(S^n)$
+(\nref{sph:stable-def}), and this is $\Z$ for $k=0$ (\nref{sph:degree}) and finite for $k>0$ by \nref{inp:serre-finite}, as $n$ is odd.
+\end{nodeproof}
+
+\begin{node}{fin:ehp-odd}
+Let $n\ge1$ be odd. There is an exact sequence, for $i\ge1$,
+\[\cdots\to\pi_i(S^n)\xrightarrow{E}\pi_{i+1}(S^{n+1})\xrightarrow{H}\pi_{i+1}(S^{2n+1})\xrightarrow{P}\pi_{i-1}(S^n)\xrightarrow{E}\cdots.\]
+\end{node}
+\begin{nodesketch}
+$\pi_i(\Omega S^{n+1},S^n)$ is the next group after $E$, for the unit $S^n\to\Omega S^{n+1}\simeq J(S^n)$. James's combinatorial extension of
+$J_2(S^n)\to J_2(S^n)/S^n=S^{2n}$ is a map $J(S^n)\to J(S^{2n})\simeq\Omega S^{2n+1}$ that is trivial on $S^n$. For odd $n$ the cohomology ring
+of $J(S^n)$ is $H^*(S^n)\otimes H^*(J(S^{2n}))$ (\src{Hatcher2002}, Proposition 3.22), and with the Serre spectral sequence the homotopy
+fibre of the map has the homology of $S^n$. So $S^n\to J(S^n)\to J(S^{2n})$ is a fibration up to homotopy.
+\end{nodesketch}
+
+\begin{node}{fin:ehp-two}
+Let $n\ge1$. Localized at $2$ (and also after $\otimes\Z_2$) there is an exact sequence, for $i\geq1$,
+\[\cdots\to\pi_i(S^n)\xrightarrow{E}\pi_{i+1}(S^{n+1})\xrightarrow{H}\pi_{i+1}(S^{2n+1})\xrightarrow{P}\pi_{i-1}(S^n)\to\cdots.\]
+\end{node}
+\begin{nodesketch}
+For odd $n$ this is the localization of the integral sequence. For even $n$ James's map $J(S^n)\to J(S^{2n})$ sends a generator of
+$H^{2mn}(J(S^{2n}))$ to $(2m)!/(2^mm!)$ times a generator of $H^{2mn}(J(S^n))$, because both rings are divided power algebras. This number is
+odd, so at $2$ the homotopy fibre still has the homology of $S^n$. The passage from $\Z_{(2)}$ to $\Z_2$ is
+\later{alg:flat}.
+\end{nodesketch}
+
+\begin{node}{fin:odd-splitting}
+Let $n\ge2$ be even. There is $w\in\pi_{2n-1}(S^n)$ such that for every odd prime $p$ and every $i\ge2$ the homomorphism
+$(\alpha,\beta)\mapsto E\alpha+w\circ\beta$ is an isomorphism
+\[\pi_{i-1}(S^{n-1})_{(p)}\oplus\pi_i(S^{2n-1})_{(p)}\cong\pi_i(S^n)_{(p)}.\]
+\end{node}
+\begin{nodeproof}
+For $n=2$ take $w=\eta$; the map is an isomorphism even before localization, by \nref{sph:hopf-splitting}. Let $n\ge4$, and put
+$G=\Omega S^n$, realized as a topological group $G$ with a weak equivalence $G\simeq\Omega S^n$ that respects the products up to homotopy (Kan's loop group; maps from loop spaces to $G$ are taken through it), with unit map $e\colon S^{n-1}\to G$. All homology is with
+coefficients $R=\Z_{(p)}$.
+\begin{steps}
+\item By \nref{inp:james}(c), $H_*(G)$ is the tensor algebra on $x=e_*[S^{n-1}]$, that is, the polynomial ring $R[x]$ as a ring, with $x$
+in the odd degree $n-1$. Likewise $H_*(\Omega S^{2n-1})=R[y]$ with $y$ in degree $2n-2$, the image of $[S^{2n-2}]$ under the unit $e'$.
+\item Let $c\colon S^{n-1}\times S^{n-1}\to G$, $c(u,v)=e(u)e(v)e(u)^{-1}e(v)^{-1}$. We compute $c_*([S^{n-1}]\times[S^{n-1}])$. The map $c$ is
+the composite of the two diagonals, a permutation of factors, inversion $\chi$ on the last two factors, and multiplication. The class
+$s=[S^{n-1}]$ is primitive, so its diagonal is $s\otimes1+1\otimes s$, and $\chi_*x=-x$. So the result is the sum of four terms, according to
+whether the first $s$ goes to the first or the third factor, and the second $s$ to the second or the fourth:
+\[x\cdot x,\qquad x\cdot(-x),\qquad(-1)^{(n-1)^2}x\cdot(-x),\qquad(-x)(-x).\]
+The sign in the third term comes from interchanging the two classes of odd degree $n-1$. The sum is $x^2-x^2+x^2+x^2=2x^2$.
+\item $c$ is null-homotopic on $S^{n-1}\vee S^{n-1}$, where it is $e(u)e(u)^{-1}$ or $e(v)e(v)^{-1}$. By the homotopy extension property $c$ is
+homotopic to a map that factors through $S^{n-1}\times S^{n-1}\to S^{n-1}\wedge S^{n-1}=S^{2n-2}$. Let $w'\colon S^{2n-2}\to G$ be the second factor
+and $w\in\pi_{2n-1}(S^n)$ the class adjoint to it. Since $S^{n-1}\times S^{n-1}\to S^{2n-2}$ has degree $1$, $w'_*[S^{2n-2}]=2x^2$.
+\item The adjoint relation says $w'=\Omega w\circ e'$, so $(\Omega w)_*y=2x^2$, and since $\Omega w$ is compatible with the composition of
+loops, $(\Omega w)_*y^k=2^kx^{2k}$.
+\item Let $f\colon S^{n-1}\times\Omega S^{2n-1}\to G$, $f(u,\omega)=e(u)\cdot\Omega w(\omega)$. The homology of the source is free over $R$ with
+basis $1\times y^k$, $s\times y^k$ for $k\ge0$, by the Künneth theorem. $f_*$ sends these to $2^kx^{2k}$ and $2^kx^{2k+1}$. As $2$ is a
+unit in $R$, $f_*$ is an isomorphism.
+\item As $n\ge4$, $\pi_1$ of source and target of $f$ vanish, and $\pi_2(G)=\pi_3(S^n)=0$; all homology groups are finitely generated. So
+\nref{inp:whitehead}(b) shows that $f$ induces isomorphisms on $\pi_{i-1}(-)_{(p)}$ for all $i\ge2$. With \nref{inp:product},
+$\pi_{i-1}(S^{n-1}\times\Omega S^{2n-1})=\pi_{i-1}(S^{n-1})\oplus\pi_i(S^{2n-1})$. Multiplication in $G$ induces the addition on homotopy
+groups, so $f_*(\alpha,\beta)$ is adjoint to $E\alpha+w\circ\beta$.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{fin:first-p-torsion}
+Let $p$ be an odd prime and $n\ge3$ odd. The $p$-primary part of $\pi_i(S^n)$ is $0$ for $n<i<n+2p-3$, $\Z/p$ for $i=n+2p-3$, and $0$ for
+$n+2p-3<i<n+4p-6$. The $p$-primary parts of $\pi_{4p-3}(S^3)$ and $\pi_{4p-2}(S^3)$ are $\Z/p$.
+\end{node}
+\begin{nodesketch}
+The first statement for $n=3$ is read off from the cohomology of the space that is obtained from $S^3$ by killing $\pi_3$: modulo $p$ its first
+class has degree $2p$. For larger $n$ one compares $\pi_i(S^n)$ and $\pi_{i+2}(S^{n+2})$ at $p$. The rest uses the space
+$S^{2p}\cup_pe^{2p+1}$ (Propositions 7 to 9 in the same chapter of the source).
+\end{nodesketch}
+
+\begin{node}{fin:selick}
+Let $p$ be an odd prime and $i>3$. Every element of the $p$-primary part of $\pi_i(S^3)$ has order $1$ or $p$.
+\end{node}
+\begin{nodesketch}
+Let $S^3\langle3\rangle$ be the $3$-connected cover of $S^3$ and $S^{2p+1}\{p\}$ the homotopy fibre of a map of degree $p$ on $S^{2p+1}$.
+Selick shows that, localized at $p$, a loop space of $S^3\langle3\rangle$ is a retract of a loop space of $S^{2p+1}\{p\}$. So
+$\pi_i(S^3)_{(p)}$, $i>3$, is a direct summand of a homotopy group of $S^{2p+1}$ with coefficients $\Z/p$, and for odd $p$ these groups are
+annihilated by $p$.
+\end{nodesketch}
+
+\begin{node}{fin:integral-from-parts}
+Let $23\le k\le31$ and $3\le n\le k+1$. Then $\pi_{n+k}(S^n)\cong\Z^r\oplus\bigoplus_pT_p$, where $r=1$ if $n$ is even and $k=n-1$, and $r=0$
+otherwise, and
+\begin{enumerate}
+\item $T_2$ is the $2$-primary part in the table \atlasid{mimura\_mori\_oda\_1975\_stems\_23\_24} for $k\le24$ and
+\atlasid{oda\_stems\_25\_31} for $k\ge25$;
+\item for odd $n$ and odd $p$, $T_p$ is the $p$-primary part in the tables of Toda for $p\le19$, and $0$ for $p>19$;
+\item for even $n$ and odd $p$, $T_p$ is the direct sum of the $p$-primary parts of $\pi_{n+k-1}(S^{n-1})$ and $\pi_{n+k}(S^{2n-1})$.
+\end{enumerate}
+The groups that come out are the tables \atlasid{integral\_unstable\_stems\_23\_24} and \atlasid{integral\_unstable\_stems\_25\_31}.
+\end{node}
+\begin{nodeproof}
+\begin{steps}
+\item The group is finitely generated and its rank is $r$ by \nref{inp:serre-finite}. So \nref{alg:primary} gives the decomposition with $T_p$ the
+$p$-primary part.
+\item (a) quotes \nref{at:mimura-mori-oda-1975-stems-23-24} and \nref{at:oda-stems-25-31}.
+\item For odd $n$, (b) quotes \nref{at:toda-1966-3-primary-stems-20-32}, \nref{at:toda-1966-5-primary-stems-20-42},
+\nref{at:toda-1966-7-primary-stems-20-42}, \nref{at:toda-1966-11-primary-stems-20-42}, \nref{at:toda-1966-13-primary-stems-20-42},
+\nref{at:toda-1966-17-primary-stems-20-42} and \nref{at:toda-1966-19-primary-stems-20-42}. For $p\ge23$ we have $2p-3\ge43>k$, so the
+$p$-primary part of $\pi_{n+k}(S^n)$ is $0$ by \nref{fin:first-p-torsion}.
+\item (c) is \nref{fin:odd-splitting}, since the $p$-primary part of a finitely generated group is the torsion subgroup of its localization
+(\nref{alg:primary}). In the first summand the stem is $k$, on the odd sphere $S^{n-1}$; in the second it is $k+1-n<k$, on $S^{2n-1}$, and
+the group is read off from the tables of that stem, or, for the stems below $23$, from \nref{at:toda-unstable-table},
+\nref{at:toda-1962-unstable-tables}, \nref{at:mimura-toda-1963-stem-20} and \nref{at:mimura-1965-stems-21-22}, and where the group is stable (\nref{sph:freudenthal}) from \nref{at:toda-stable-stems}. For $k=n-1$ the second group is
+$\pi_{2n-1}(S^{2n-1})\cong\Z$ (\nref{sph:degree}), without torsion.\qedhere
+\end{steps}
+\end{nodeproof}
+
+\begin{node}{inp:bousfield-kan}
+Let $\ell$ be a prime and $X$ a connected nilpotent space with finitely generated abelian homotopy groups. The Bousfield--Kan completion
+$X^\wedge_\ell=(\Z/\ell)_\infty X$ is connected and nilpotent, and $\pi_i(X^\wedge_\ell)\cong\pi_i(X)\otimes\Z_\ell$ for all $i\ge1$.
+\end{node}
+
+\begin{node}{fin:completion}
+Let $n\ge1$, $i\geq1$ and let $\ell$ be a prime. Then $\pi_i((S^n)^\wedge_\ell)\cong\pi_i(S^n)\otimes\Z_\ell$. So a summand $\Z$ of $\pi_i(S^n)$
+contributes $\Z_\ell$, a summand $\Z/\ell^j$ contributes $\Z/\ell^j$, and a summand $\Z/q^j$ with a prime $q\ne\ell$ contributes $0$.
+\end{node}
+\begin{nodeproof}
+$S^n$ is connected; it is nilpotent, for $n\ge2$ because it is simply connected and for $n=1$ because $\pi_1(S^1)=\Z$ is abelian and the higher
+homotopy groups vanish (\nref{sph:circle}). Its homotopy groups are finitely generated abelian groups (\nref{inp:serre-finite}). So
+\nref{inp:bousfield-kan} applies, and \nref{alg:flat}(b) gives the contributions of the summands.
+\end{nodeproof}
+
+\begin{node}{fin:etale-circle}
+$\pi_1((S^1)^\wedge_\ell)\cong\Z_\ell$ and $\pi_i((S^1)^\wedge_\ell)=0$ for $i\ge2$, for every prime $\ell$.
+\end{node}
+\begin{nodeproof}
+Put $n=1$ in \nref{fin:completion} and use \nref{sph:circle}.
+\end{nodeproof}

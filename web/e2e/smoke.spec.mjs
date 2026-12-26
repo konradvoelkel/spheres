@@ -135,7 +135,7 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   // /maps/: "proved" is the literature's, and the Lean link says how far Lean is (Konrad, 2026-12-07)
   await page.goto("/maps/#rule-heller_ormsby_iso"); // the address until 2026-12-23: forwarded to its map's page (SPEC §13.50)
   await expect(page).toHaveURL(/\/maps\/c2_stable_realization\/#rule-heller_ormsby_iso$/);
-  const ho = page.locator('details.row:has(> [id="rule-heller_ormsby_iso"])');
+  const ho = page.locator('.row:has(> [id="rule-heller_ormsby_iso"])');
   await expect(ho.locator(".badge.proved")).toHaveText("proved in the literature");
   await expect(ho).toContainText("Lean statement (proof not yet formalized)");
   // a link to a collapsed statement on /lean/ opens it; its summary is text, not a link
@@ -171,11 +171,11 @@ test("a cell link opens its drawer with the links to other atlases", async ({ pa
 
 test("a copied value says in words where it comes from; a map shows its strongest statement", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
-  await page.goto("/c2-stable/#cell=_.8.0");
+  await page.goto("/motivic-stable/?base=R#cell=_.11.2");
   const d = page.locator("#drawer");
   const how = d.locator("dt", { hasText: /^How$/ }).locator("xpath=following-sibling::dd[1]");
   await expect(how).toContainText(/^Copied from .* along C₂-realization\. The map is an isomorphism there: /);
-  await expect(how.locator("a").first()).toHaveAttribute("href", /^\/motivic-stable\/.*#cell=_\.8\.0$/);
+  await expect(how.locator("a").first()).toHaveAttribute("href", /^\/c2-stable\/.*#cell=_\.11\.2$/);
   await expect(d.locator("dl")).not.toContainText("c2_stable_realization"); // names, not ids
   await page.goto("/classical-unstable/#cell=3_6");
   const li = d.locator("section.links li li").filter({ has: page.locator('a[href*="/motivic-unstable/s/3-2/"][href*="6.4"]') });
@@ -224,7 +224,7 @@ test("the drawer of stem 19 explains 264, and links the note's page", async ({ p
   expect(w.errors).toEqual([]);
 });
 
-test("a stem says why: its notes and essays; the five essays, also on a phone", async ({ page, baseURL }) => {
+test("a stem says why: its notes and essays; the essays, also on a phone", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/classical-stable/stem/3/");
   const why = page.locator("#why + ul.why");
@@ -235,10 +235,28 @@ test("a stem says why: its notes and essays; the five essays, also on a phone", 
   await page.goto("/classical-stable/stem/126/");
   await expect(page.locator('ul.why a[href="/notes/kervaire_invariant_one/"]')).toBeVisible();
   await page.goto("/notes/");
-  const essays = await page.locator("#essays ~ ul a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-  expect(essays.length).toBe(5);
+  const essays = await page.locator("ul.essay-group a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  expect(essays.length).toBe(24); // and the history, which stands above the groups
+  await expect(page.locator('#essays ~ p a[href="/notes/history/"]')).toBeVisible();
+  await expect(page.locator("ul.essay-paths li")).toHaveCount(3);
+  essays.push("/notes/history/");
+  // a chapter of the history leads to its essays, and the essay back to the chapter
+  await page.goto("/notes/history/");
+  await page.locator('main .chapter-essays a[href="/notes/toda-brackets/"]').click();
+  await page.locator('main a[href="/notes/history/#tables"]').click();
+  await expect(page.locator("h2#tables")).toBeInViewport();
+  // the history links the table of all works; both fill in their counts
+  await page.goto("/notes/history/");
+  // its author, and a citation that leads to its line in the list of references
+  await expect(page.locator("main .byline")).toHaveText("By Claude");
+  await page.locator('main .cite a[href="#ref-Pontrjagin1936Oslo"]').first().click();
+  await expect(page.locator("ol.essay-refs li#ref-Pontrjagin1936Oslo")).toBeInViewport();
+  await expect(page.locator('ol.essay-refs li#ref-Serre1951 a[href="/refs/Serre1951/"]')).toHaveText("record");
+  await page.locator('main p a[href="/notes/history/works/"]').first().click();
+  await expect(page.locator("h1")).toHaveText("The works the atlas uses, by year");
+  await expect(page.locator('main td a[href="/refs/Serre1951/"]')).toHaveCount(1);
   await page.setViewportSize({ width: 375, height: 812 });
-  for (const path of [...essays, "/classical-stable/stem/3/"]) {
+  for (const path of [...essays, "/notes/history/works/", "/classical-stable/stem/3/"]) {
     await page.goto(path);
     expect([path, await page.evaluate(() => document.documentElement.scrollWidth)]).toEqual([path, 375]);
   }
@@ -477,7 +495,7 @@ test("bounds: one statement per row, and Toda's bounds at single primes as one g
   await expect(dd("All values here").locator("li", { hasText: /^contains Z\/19 — / })).toHaveCount(1);
   // π_n(S^n) = Z on a sphere above S^8 comes from the classical degree theorem, not from Morel via a map (audit A1)
   await page.goto("/classical-unstable/s/10/");
-  await expect(page.locator("tr#pi-10")).toContainText("Hatcher 2002, Corollary 4.25");
+  await expect(page.locator("tr#pi-10")).toContainText("Hopf 1931, Introduction, p. 638");
   await expect(page.locator("tr#pi-10")).not.toContainText("carried along");
   expect(w.errors).toEqual([]);
 });
@@ -904,7 +922,7 @@ test("sphere selector: next to the heading, names every sphere, keeps the view",
 });
 
 // "Comes early": it starts on the first screen, 812 px high on the phone and 800 px on the desktop. The limit was 700 px until 2026-12-23; the fonts of
-// GitHub's runner are wider, and there 706 to 744 px failed seven times with nothing wrong (research/fast-ci.md §3).
+// GitHub's runner are wider, and there 706 to 744 px failed seven times with nothing wrong (research/fast-ci.md §2).
 const FIRST_SCREEN = 780;
 
 test("phone width: the console folds, the grid comes early, the drawer head stays", async ({ browser }) => {
@@ -929,6 +947,22 @@ test("phone width: the console folds, the grid comes early, the drawer head stay
   });
   await expect(d.locator("[data-close]")).toBeInViewport();
   await ctx.close();
+});
+
+test("the page stays where it is when the rest of a large grid is drawn", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/classical-unstable/");
+  await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
+  // the top edge of the map above the window: then the browser holds on to a cell, and new rows come in above it
+  await page.locator(".gridwrap.map").evaluate((n) => scrollTo(0, n.getBoundingClientRect().top + scrollY + 200));
+  const top = () => page.evaluate(() => Math.round(scrollY));
+  const rows = () => page.locator("#grid tbody tr").count();
+  const [place, before] = [await top(), await rows()];
+  await page.getByRole("button", { name: "Show the whole grid" }).evaluate((n) => n.click());
+  await expect.poll(rows).toBeGreaterThan(before);
+  await page.waitForTimeout(500); // the browser moves the page with its next layout
+  expect(Math.abs((await top()) - place)).toBeLessThan(5);
+  expect(w.errors).toEqual([]);
 });
 
 test(
@@ -969,8 +1003,14 @@ test(
     // Ctrl + wheel zooms in about the pointer
     await page.mouse.move(b.x + 200, b.y + 120);
     await page.keyboard.down("Control");
+    await page.evaluate(() => {
+      window.wheeled = 0;
+      addEventListener("wheel", (e) => (window.wheeled += e.deltaY), { passive: true });
+    });
     for (let i = 0; i < 8; i++) await page.mouse.wheel(0, -120);
     await page.keyboard.up("Control");
+    // all of it has arrived (the browser may join events): a late one would stop the flight that the key 0 starts below
+    await expect.poll(() => page.evaluate(() => window.wheeled)).toBe(-960);
     await expect(map).not.toHaveClass(/\bfar\b/);
     // keys on the focused map: 0 shows the whole grid, + zooms in
     await map.focus();
@@ -1439,7 +1479,10 @@ test("the sections beside the long pages", async ({ browser, baseURL }, testInfo
     "/ext/large/",
     "/ext/odd/",
     "/ext/odd/3/",
+    "/ext/motivic-r/",
+    "/ext/motivic-r/classes/",
     "/ext/mod-tau/",
+    "/real-forms/",
   ]) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(path);
@@ -1470,6 +1513,112 @@ test("the sections beside the long pages", async ({ browser, baseURL }, testInfo
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
   await ctx.close();
+});
+
+test("the real forms: 17 exceptional ones, with the homotopy groups of the maximal compact subgroup", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/real-forms/");
+  await expect(page.locator("#exceptional ~ .tablewrap").first().locator("tbody tr")).toHaveCount(17);
+  // E8(8) has K = Spin(16)/(Z/2): pi_1 = Z/2, pi_7 = Z, pi_15 = Z + Z
+  const e8 = page.locator("#type-8 + .tablewrap tbody tr");
+  await expect(e8).toHaveCount(23);
+  for (const [i, tex] of [[1, "Z/2"], [7, "Z"], [15, "Z^2"]])
+    expect((await e8.nth(i - 1).locator("td").nth(1).innerText()).replace(/\s/g, "")).toBe(tex);
+  await page.goto("/exceptional/");
+  await expect(page.locator('#real-forms ~ p a[href="/real-forms/"]').first()).toBeVisible();
+  expect(w.errors).toEqual([]);
+});
+
+test("a large grid is drawn in two steps; the rest comes past the edge, with the whole grid, or for a linked cell", async ({
+  page,
+  baseURL,
+}) => {
+  const w = watch(page, baseURL);
+  const rows = page.locator("#grid tbody tr");
+  const cell = page.locator('#grid button.cell[aria-label^="i = 36, n = 35:"]');
+  const open = async (hash = "") => {
+    await page.goto("about:blank");
+    await page.goto(`/classical-unstable/${hash}`);
+    await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
+  };
+  await open("#cell=2_3");
+  await expect(rows).toHaveCount(35);
+  await expect(page.locator("#grid caption")).toContainText("Drawn up to k = 73 and n = 35 so far");
+  await expect(page.locator("#grid td.selected")).toHaveCount(1);
+  // a cell in the first part, at its edge; then past the edge: the rest is drawn and the cell only moves with the pan
+  await open("#sel=35_36");
+  await expect(rows).toHaveCount(35);
+  const map = page.locator(".gridwrap.map");
+  const top = async () => (await cell.boundingBox()).y - (await map.boundingBox()).y; // focus may scroll the page
+  const before = await top();
+  await map.focus();
+  await page.keyboard.press("ArrowUp");
+  await expect(rows).toHaveCount(90);
+  await expect(page.locator("#grid thead th")).toHaveCount(92);
+  await expect(page.locator("#grid caption")).not.toContainText("Drawn up to");
+  await expect.poll(async () => Math.round((await top()) - before)).toBe(80);
+  await expect(page.locator("#grid td.selected button")).toHaveAttribute("aria-label", /^i = 36, n = 35:/);
+  await expect(page.locator(".map-rows span.selected")).toHaveText("35");
+  await open();
+  await page.getByRole("button", { name: "Show the whole grid" }).click();
+  await expect(rows).toHaveCount(90);
+  await open("#cell=60_119");
+  await expect(rows).toHaveCount(90);
+  await map.scrollIntoViewIfNeeded();
+  await expect(page.locator("#grid td.selected")).toBeInViewport();
+  expect(w.errors).toEqual([]);
+});
+
+test("on a phone a large grid starts with a corner and grows in two steps", async ({ browser, baseURL }) => {
+  const ctx = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 }, hasTouch: true });
+  const page = await ctx.newPage();
+  const rows = page.locator("#grid tbody tr");
+  await page.goto("/classical-unstable/");
+  await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
+  await expect(rows).toHaveCount(20);
+  await expect(page.locator("#grid caption")).toContainText("Drawn up to k = 24 and n = 20 so far");
+  await page.locator(".gridwrap.map").scrollIntoViewIfNeeded();
+  await expect(page.locator("#grid td[data-start]")).toBeInViewport();
+  // past the right edge: the part a wide screen starts with; the button draws all of it
+  await page.locator(".gridwrap.map").focus();
+  for (let i = 0; i < 40 && (await rows.count()) === 20; i++) await page.keyboard.press("ArrowRight");
+  await expect(rows).toHaveCount(35);
+  await page.getByRole("button", { name: "Show the whole grid" }).click();
+  await expect(rows).toHaveCount(90);
+  // a linked cell outside the corner is drawn and in view
+  await page.goto("about:blank");
+  await page.goto("/classical-unstable/#sel=35_36");
+  await expect(rows).toHaveCount(35);
+  await expect(page.locator("#grid td.selected")).toBeInViewport();
+  await ctx.close();
+});
+
+test("open cells of the larger spheres: on a second page, where the drawer leads", async ({ page }) => {
+  // The address of a cell far out draws the whole grid: 3 seconds here, more than 15 on a busy or slow machine (CI, 2026-12-26).
+  test.setTimeout(75_000);
+  await page.addInitScript(() => {
+    new MutationObserver(() => {
+      if (window.gridAtDrawer === undefined && document.querySelector('#drawer a[href^="/open/"]'))
+        window.gridAtDrawer = document.querySelectorAll("#grid td.selected").length;
+    }).observe(document, { subtree: true, childList: true });
+  });
+  await page.goto("/classical-unstable/#cell=36_91");
+  await expect(page.locator('#drawer a[href^="/open/"]').first()).toHaveAttribute(
+    "href",
+    "/open/classical-unstable/larger-spheres/#cell-classical_unstable-36_91",
+    { timeout: 45_000 },
+  );
+  // the drawer with the answer first, then the rest of the grid, with the cell inside the map's box
+  expect(await page.evaluate(() => window.gridAtDrawer)).toBe(0);
+  await expect(page.locator("#grid td.selected")).toHaveCount(1, { timeout: 45_000 });
+  const inside = () =>
+    page.evaluate(() => {
+      const [cell, map] = ["#grid td.selected", ".gridwrap"].map((q) => document.querySelector(q).getBoundingClientRect());
+      return cell.left >= map.left && cell.right <= map.right && cell.top >= map.top && cell.bottom <= map.bottom;
+    });
+  await expect.poll(inside, { timeout: 45_000 }).toBe(true);
+  await page.goto("/open/classical-unstable/larger-spheres/");
+  await expect(page.locator('tr[id="cell-classical_unstable-36_91"]')).toHaveCount(1);
 });
 
 test("Techniques under Notes, where to start; wild guesses beside the open cells", async ({ browser, baseURL }) => {
@@ -1951,7 +2100,7 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
       ? `all ${checks.length} citation checks were made by Claude`
       : `${claudes} of the ${checks.length} citation checks were made by Claude`,
   );
-  // /data/ (research/archive/data-api.md): the cells of the same build, one file for all atlases and one per atlas
+  // /data/ (SPEC §13.26): the cells of the same build, one file for all atlases and one per atlas
   await expect(page.locator('nav[aria-label="Pages: About"] a[href="/data/"]')).toHaveText("Data");
   const cells = await (await request.get("/data/cells.json")).json();
   expect(cells.commit).toBe(data.commit);
@@ -1992,7 +2141,7 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   expect(w.errors).toEqual([]);
 });
 
-// ---------- the pull-request path and the Lean sources (research/archive/going-public.md) ----------
+// ---------- the pull-request path and the Lean sources (docs/DECISIONS.md) ----------
 // The repository is public since 2026-12-08: site/site.env sets PUBLIC_REPO, so /contribute/ and About offer pull
 // requests and every Lean statement links its source. A second tree built with PUBLIC_REPO empty links nothing.
 const REPO_URL = "https://github.com/konradvoelkel/spheres";
@@ -2137,8 +2286,8 @@ test("item page: the other atlases in a few lines, about a quarter of the page's
   const html = await (await request.get("/classical-stable/e/classical_stable_pi_61/")).text();
   const body = html.slice(html.indexOf("<body"));
   const sec = html.slice(html.indexOf("<h2>In the other atlases</h2>"), html.indexOf('<h2 id="lean">'));
-  expect(extractedWords(sec) / extractedWords(body)).toBeLessThan(0.27); // 0.25 until the window of the stable atlas grew to 67
-  expect(sec.match(/for p = /g)?.length).toBe(2); // two lines name the primes, once each
+  expect(extractedWords(sec) / extractedWords(body)).toBeLessThan(0.31); // 0.25 until the window of the stable atlas grew to 67, 0.27 until that of the unstable one grew to S^90
+  expect(sec.match(/for p = /g)?.length).toBe(3); // three lines name the primes, once each
   expect(sec).toContain(">2</a>, <a ");
   expect(sec).toMatch(/<details class="more"><summary>And \d+ links about whose map nothing is recorded<\/summary>/);
   expect(sec).toContain("π₆₂(S¹)"); // every cell is still named, as text
@@ -2585,24 +2734,40 @@ test("folded pages: short, every line opens by its address, Open all, the sectio
 }) => {
   const w = watch(page, baseURL);
   await page.setViewportSize({ width: 1280, height: 800 });
-  for (const [path, most] of Object.entries({ "/corrections/": 10, "/refs/": 25 })) {
+  // Measured by the entry, since both lists grow (2026-12-26: the Corrections passed a fixed limit of 10 screens).
+  for (const path of ["/corrections/", "/refs/"]) {
     await page.goto(path);
-    expect(await page.evaluate(() => document.documentElement.scrollHeight / innerHeight), path).toBeLessThan(most);
+    const { height, entries } = await page.evaluate(() => ({
+      height: document.documentElement.scrollHeight - 2 * innerHeight,
+      entries: document.querySelectorAll("main tbody tr, main li[id], main .row").length,
+    }));
+    expect(entries, path).toBeGreaterThan(50);
+    expect(height / entries, `${path}: pixels for each entry`).toBeLessThan(80);
   }
   // a map with many rules: each a line that opens
   await page.goto("/maps/c2_stable_realization/");
-  const rows = page.locator("details.row");
+  const rows = page.locator(".row");
+  // the title of a line is a heading of the page's outline, with the button that opens it inside (accessibility, accordion)
+  const first = rows.first();
+  const button = first.getByRole("heading").first().getByRole("button");
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+  await expect(first.locator("> .in")).toBeHidden();
+  await button.press("Enter");
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+  await expect(first.locator("> .in")).toBeVisible();
+  await first.locator("> .row-head").click({ position: { x: 5, y: 12 } });
+  await expect(button).toHaveAttribute("aria-expanded", "false");
   const n = await rows.count();
   expect(n).toBeGreaterThan(3);
-  await expect(page.locator("details.row[open]")).toHaveCount(0);
-  await expect(page.locator("details.row > summary a, details.row > summary button")).toHaveCount(0); // a click on a line always opens it
+  await expect(page.locator(".row.open")).toHaveCount(0);
+  await expect(page.locator(".row-head a, details.row")).toHaveCount(0); // a click on a line always opens it
   expect(
     await rows.evaluateAll((ds) => ds.filter((d) => !d.children[1].id || !d.children[1].textContent.trim()).length),
   ).toBe(0);
   await page.getByRole("button", { name: "Open all" }).click();
-  await expect(page.locator("details.row[open]")).toHaveCount(n);
+  await expect(page.locator(".row.open")).toHaveCount(n);
   await page.getByRole("button", { name: "Close all" }).click();
-  await expect(page.locator("details.row[open]")).toHaveCount(0);
+  await expect(page.locator(".row.open")).toHaveCount(0);
   // the list of sections stays beside the page and marks where one is
   await page.goto("/maps/#maps-realization");
   const sub = page.locator("main.sided > nav.side");
@@ -2644,7 +2809,7 @@ test("notes and maps: a page each, linked from a line; old addresses arrive", as
   await page.locator("#map-stab_classical > a").click();
   await expect(page).toHaveURL(/\/maps\/stab_classical\/$/);
   await expect(page.locator(".map-example")).toHaveCount(1);
-  await expect(page.locator("details.row > #rule-freudenthal_edge")).toHaveCount(1);
+  await expect(page.locator(".row > #rule-freudenthal_edge")).toHaveCount(1);
   for (const [id, map] of [
     ["rule-heller_ormsby_iso", "c2_stable_realization"],
     ["rules-stab_su", "stab_su"],
@@ -3044,7 +3209,7 @@ test("the Ext pages: a class of the chart leads to its line, τ = 1 to the other
   await page.locator("#c-14-4 a").click();
   await expect(page).toHaveURL(/\/ext\/motivic-c\/#c-14-4-8$/);
   await expect(page.locator("#c-14-4-8 b")).toHaveText("d₀");
-  await expect(page.locator("#gaps + p + div tbody tr")).toHaveCount(7);
+  await expect(page.locator("#gaps + p + div tbody tr")).toHaveCount(6);
   await page.goto("/ext/classical/");
   await expect(page.locator("svg.ext-chart")).toHaveCount(3);
   await page.locator('svg.ext-chart a[href="#c-62-2"]').click();
@@ -3144,6 +3309,31 @@ test("the odd primes: one page per prime, and every link to a class has its line
   expect(w.errors).toEqual([]);
 });
 
+test("over ℝ: ten printed tables, with the power of ρ written, and no scrolling sideways on a phone", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/ext/motivic-r/");
+  await expect(page.locator("main table")).toHaveCount(10);
+  await expect(page.locator("#table-12 ~ .tablewrap").first().locator("tbody tr")).toHaveCount(10);
+  await expect(page.locator('main nav.subnav [aria-current="page"]')).toHaveText("Over ℝ");
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  expect(w.errors).toEqual([]);
+});
+
+test("Ext over ℝ: a chart for each coweight, and every circle leads to its class", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/ext/motivic-r/classes/");
+  await expect(page.locator("main svg.ext-chart[viewBox]")).toHaveCount(13);
+  const hrefs = await page.locator(".ext-chart a").evaluateAll((as) => as.map((a) => a.getAttribute("href").slice(1)));
+  const ids = new Set(await page.locator("main [id]").evaluateAll((es) => es.map((e) => e.id)));
+  expect(hrefs.length).toBeGreaterThan(300);
+  expect(hrefs.filter((x) => !ids.has(x))).toEqual([]);
+  await expect(page.locator('main nav.subnav [aria-current="page"]')).toHaveText("Over ℝ: classes");
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  expect(w.errors).toEqual([]);
+});
+
 test("the explainer: its numbers are the large table's, and the pages it serves link it", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/ext/explainer/");
@@ -3154,7 +3344,7 @@ test("the explainer: its numbers are the large table's, and the pages it serves 
   const large = await (await page.request.get("/data/ext/large-2.json")).json();
   const stems = await (await page.request.get("/data/ext/stem-bounds-2.json")).json();
   const [, e2, e3] = large.rows.find(([k]) => k === 126);
-  const [, , b] = stems.rows.find(([k]) => k === 126);
+  const [, , , b] = stems.rows.find(([k]) => k === 126);
   await expect(bound).toContainText(`${e2} classes`);
   await expect(bound).toContainText(`leave ${e3} of them`);
   await expect(bound).toContainText(`leave ${b}`);
@@ -3201,7 +3391,7 @@ test("the first unknown stable stem: the question as heading, the answers, and l
   expect(w.errors).toEqual([]);
 });
 
-test("the page of a stable stem to 29 names its generators and products (SPEC §13.52)", async ({ page }) => {
+test("the page of a stable stem to 60 names its generators and products (SPEC §13.52)", async ({ page }) => {
   await page.goto("/classical-stable/stem/20/");
   const rows = page.locator("table.elements tbody tr");
   await expect(rows).toHaveCount(2);
@@ -3211,7 +3401,7 @@ test("the page of a stable stem to 29 names its generators and products (SPEC §
   await expect(page.locator(":target")).toHaveCount(1);
   await page.goto("/classical-stable/stem/4/"); // zero: nothing to name
   await expect(page.locator("#generators")).toHaveCount(0);
-  await page.goto("/classical-stable/stem/30/"); // beyond the table
+  await page.goto("/classical-stable/stem/61/"); // beyond the table
   await expect(page.locator("#generators")).toHaveCount(0);
 });
 
@@ -3245,9 +3435,9 @@ test("the page of a sphere names Toda's generators at 2, and so does the drawer 
   await page.goto("/classical-unstable/s/7/");
   const row = page.locator("table.elements tbody tr").filter({ has: page.locator('a[href="#pi-14"]') });
   await expect(row.locator("td").nth(1)).toHaveText("8"); // sigma' has order 8
-  await row.locator('a[href*="/stem/7/"]').click();
+  await row.locator('a[href*="/stem/7/"]').first().click(); // at 2; the generator at 3 links there too
   await expect(page.locator("#generators")).toBeVisible();
-  await page.goto("/classical-unstable/s/22/"); // stable in this range: nothing of its own
+  await page.goto("/classical-unstable/s/35/"); // no table of generators reaches it
   await expect(page.locator("#generators")).toHaveCount(0);
   await page.goto("/classical-unstable/#cell=7_14");
   await expect(page.getByText("at the prime 2:")).toBeVisible();

@@ -10,9 +10,8 @@ item of a motivic atlas with the characteristic inverted, or rationalized, tenso
 `Localization.Away (ringExpChar k : ℤ)`, or with `ℚ`: `TensorProduct ℤ G A` on the level of sections,
 `AbSheaf.tensor F A` (`LocalizedSheaves.lean`) on the level of sheaves, and `Unit` or the zero sheaf for the
 value 0 (`TENSOR_KINDS`). An item of the motivic unstable atlas completed at a prime p is read narrowly
-(`TORSION_PART_KINDS`, decision 32 (a) of `research/lean-track-plan.md`, Konrad, 2026-12-19): cell and value tensored with `ℤ_[p]`, and only for
-a value that is a finite p-group. Any other localized item (a motivic stable one completed at a prime on the level of
-groups, unstable C₂, étale; a rule that is not a vanishing rule) has no statement. An open value with bounds states them (`contains A`: an injection A → G; `surjects_onto A`: a
+(`TORSION_PART_KINDS`, decision 32 (a) of `research/lean-plan.md`, Konrad, 2026-12-19): cell and value tensored with `ℤ_[p]`, and only for
+a value that is a finite p-group. What else a localized item states, and what has no statement: SPEC §5.7. An open value with bounds states them (`contains A`: an injection A → G; `surjects_onto A`: a
 surjection G → A; `nonzero`: `Nontrivial G`), and a value known up to one end of an extension that end (`A . ?`
 as `contains A`, `? . B` as `surjects_onto B`). At sheaf level the same with `ZSheaf`, `AbSheaf.const`, `AbSheaf.sum`, ...,
 real definitions on the Nisnevich site of smooth schemes since 2026-12-10 (`SmoothNisnevich.lean`).
@@ -24,7 +23,7 @@ compared with `AbSheaf.toGrp` and `AbSheaf.toSet` of the value) and `StablePi` (
 `π_ i (Sⁿ)` (`SpherePi`), the classical stable atlas TauCeti's stable stems (`StableStem`), the unstable C₂ atlas
 `C2Pi` (`Equivariant.lean`: `Additive (C2Pi p q a b)` with `[NeZero (a - b)]`, and `Subsingleton (C2Pi p q a b)`
 for the value 0, which holds for a = b too), the stable C₂ atlas `C2StablePi` (`EquivariantStable.lean`, the
-colimit under the ρ-suspension), the others their placeholders.
+colimit under the ρ-suspension), the others the definitions of their file in `Interface/`.
 
 A slot over `ℕ` takes `Int.toNat e` with the hypothesis `0 ≤ e`. Of the functions of the expression language,
 `is_prime(n)` is `Nat.Prime (Int.toNat n)` and `adams_m(k)` is `adamsM k` (`Core.lean`, a natural number, so a
@@ -154,7 +153,7 @@ LOCALIZED_KINDS = REAL_KINDS | {"c2_stable", "exceptional"}
 TENSOR_KINDS = frozenset({"motivic_stable", "motivic_unstable", "eta_periodic"})
 # Of these, the atlases whose items completed at a prime p are stated as `F ⊗ ℤ_[p]` too, and only for a value
 # that is a finite p-group (`_iso_tensor`): the narrow reading of "completed at p" on an unstable sheaf, decided by
-# Konrad (decision 32 (a) of research/lean-track-plan.md, 2026-12-19); a completion of sheaves may later replace it,
+# Konrad (decision 32 (a) of research/lean-plan.md, 2026-12-19); a completion of sheaves may later replace it,
 # with this reading as a lemma. The statement then says that `F ⊗ ℤ_(p)` is the
 # value (ℤ_(p) → ℤ_p is faithfully flat), which is the p-primary part of F if F is torsion. It is not a statement
 # about a p-completion of F: `F ⊗ ℤ_p` is that only for finitely generated F, and the sheaves are not.
@@ -649,7 +648,7 @@ def _unstable_pi(k: str, space: str, s: Indices, ctx: Ctx) -> tuple[str, bool]:
 
 
 def _split_group(name: str) -> Callable[[Indices, Indices, Ctx], Any]:
-    """π_{a,b} of SLₙ or of the symplectic group of matrices of size n (Interface/MotivicGroups.lean)."""
+    """π_{a,b} of SLₙ, of the symplectic group of matrices of size n or of Spinₙ (Interface/MotivicGroups.lean)."""
 
     def group(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
         k = need_field(ctx, "the motivic atlas")
@@ -673,15 +672,10 @@ def _split_exceptional(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     return _unstable_pi(k, f"MotG2 {k}", s, ctx)
 
 
-def _split_spin(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
-    """π_{a,b} of the split Spin_n, which has no motivic space in Lean yet."""
-    raise Unexpressible("the split spin groups have no Lean definition", "spin")
-
-
-def _c2_group(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
-    """π^{C₂}_{i+bσ} of a compact group with its split involution, which is no C₂-space in Lean yet."""
+def _no_c2_group(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+    """π^{C₂}_{i+bσ} of Spin(n) or an exceptional group with its involution, which is no C₂-space in Lean yet."""
     raise Unexpressible(
-        "the compact groups with an involution have no Lean definition",
+        "this compact group with an involution has no Lean definition",
         "c2_group",
     )
 
@@ -793,6 +787,31 @@ def _c2_unstable(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     return f"Additive ({c2_set(t, s, ctx)})", False
 
 
+def _c2_group(name: str) -> Cell:
+    """π^{C₂}_{a,b} of SU(n) or Sp(n) with the split involution (`EquivariantGroups.lean`), like `_c2_unstable`."""
+
+    def group(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+        if t["n"] == INFTY:
+            raise Unexpressible(
+                "the stable group with an involution has no Lean definition",
+                "index",
+            )
+        a, b = s["a"], s["b"]
+        lhs = f"Additive ({name} {nexpr(t['n'], ctx)} {nexpr(a, ctx)} {nexpr(b, ctx)})"
+        if isinstance(a, int) and isinstance(b, int):
+            if a - b < 1:
+                raise Unexpressible(
+                    "π^{C₂}_{a,a} is only a pointed set in Lean, not a group",
+                    "index",
+                )
+            return lhs, a - b >= 2
+        ctx.c2_inst = f"[NeZero ({nexpr(a, ctx)} - {nexpr(b, ctx)})]"
+        ctx.inst(ctx.c2_inst)
+        return lhs, False
+
+    return group
+
+
 def _c2_stable(_: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     return f"C2StablePi {zexpr(s['s'])} {zexpr(s['w'])}", True
 
@@ -804,7 +823,7 @@ SHEAF_CELLS: dict[str, Cell] = {
     "eta_periodic": _eta_periodic,
     "motivic_sl": _split_group("MotSL"),
     "motivic_sp": _split_group("MotSp"),
-    "motivic_spin": _split_spin,
+    "motivic_spin": _split_group("MotSpin"),
     "motivic_exceptional": _split_exceptional,
 }
 GROUP_CELLS: dict[str, Cell] = {
@@ -815,7 +834,10 @@ GROUP_CELLS: dict[str, Cell] = {
     "etale": _etale,
     **{kind: _classical_group(name) for kind, name in GROUP_PI.items()},
     "exceptional": _exceptional,
-    **dict.fromkeys(C2_GROUP_KINDS, _c2_group),
+    "c2_su": _c2_group("C2SUPi"),
+    "c2_sp": _c2_group("C2SpPi"),
+    "c2_spin": _no_c2_group,
+    "c2_exceptional": _no_c2_group,
 }
 
 
@@ -828,7 +850,7 @@ def c2_set(t: Indices, s: Indices, ctx: Ctx) -> str:
     )
 
 
-C2_GROUP = re.compile(r"Additive \((C2Pi .+)\)")
+C2_GROUP = re.compile(r"Additive \((C2(?:|SU|Sp)Pi .+)\)")
 
 
 def quantify(

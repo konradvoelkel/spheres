@@ -19,17 +19,17 @@ two composites
 
 are the same map (`RealSix.soBlock_rotSO_spBlock`). The first is onto on `π₄` (two block embeddings
 in their range of connectivity and a covering); the second passes through `π₄(SU(3)) = 0`
-(`BottMap.lean`). So **`π₄(SO(6)) = 0`** (`RealSix.subsingleton_soPi_six_four`), and `π₄(SO(n)) = 0`
+(`BottMap.lean`). So *`π₄(SO(6)) = 0`* (`RealSix.subsingleton_soPi_six_four`), and `π₄(SO(n)) = 0`
 for `n ≥ 6` by the stabilization (`soPi_degree_four`).
 
 One degree up, the first composite is still onto `π₅(SO(5))` and the second passes through the zero
 map `π₅(SU(2)) → π₅(SU(3))`, so `π₅(SO(5)) → π₅(SO(6))` is zero (`RealSix.map_soBlock_five`). By the
 exact sequence of `SO(5) → SO(6) → S⁵` (TauCeti), `π₅(SO(6))` is the kernel of
-`π₅(S⁵) → π₄(SO(5)) ≅ ℤ/2`: **`π₅(SO(6)) ≅ ℤ`** (`RealSix.nonempty_soPi_six_five`).
+`π₅(S⁵) → π₄(SO(5)) ≅ ℤ/2`: *`π₅(SO(6)) ≅ ℤ`* (`RealSix.nonempty_soPi_six_five`).
 
 ## References
 
-* M. Mimura, H. Toda, *Topology of Lie groups, I and II*, AMS 1991, Ch. IV, §6 (the groups of low
+* M. Mimura, H. Toda, _Topology of Lie groups, I and II_, AMS 1991, Ch. IV, §6 (the groups of low
   rank and their homotopy groups in low degrees).
 -/
 
@@ -51,7 +51,7 @@ def toReal (z : Fin 3 → ℂ) : Fin 6 → ℝ :=
 /-- `ℝ⁶ → ℂ³`. -/
 def toComplex (x : Fin 6 → ℝ) : Fin 3 → ℂ := ![⟨x 0, x 1⟩, ⟨x 2, x 3⟩, ⟨x 4, x 5⟩]
 
-/-- $\mathbb{R}^6 \to \mathbb{C}^3 \to \mathbb{R}^6$ is the identity. -/
+/-- $`\mathbb{R}^6 \to \mathbb{C}^3 \to \mathbb{R}^6` is the identity. -/
 theorem toReal_toComplex (x : Fin 6 → ℝ) : toReal (toComplex x) = x := by
   ext i; fin_cases i <;> rfl
 
@@ -63,11 +63,11 @@ theorem toReal_add (z w : Fin 3 → ℂ) : toReal (z + w) = toReal z + toReal w 
 theorem toReal_smul (c : ℝ) (z : Fin 3 → ℂ) : toReal ((c : ℂ) • z) = c • toReal z := by
   ext i; fin_cases i <;> simp [toReal]
 
-/-- $\mathbb{R}^6 \to \mathbb{C}^3$ is additive. -/
+/-- $`\mathbb{R}^6 \to \mathbb{C}^3` is additive. -/
 theorem toComplex_add (x y : Fin 6 → ℝ) : toComplex (x + y) = toComplex x + toComplex y := by
   ext i; fin_cases i <;> (apply Complex.ext <;> simp [toComplex])
 
-/-- $\mathbb{R}^6 \to \mathbb{C}^3$ commutes with real scalars. -/
+/-- $`\mathbb{R}^6 \to \mathbb{C}^3` commutes with real scalars. -/
 theorem toComplex_smul (c : ℝ) (x : Fin 6 → ℝ) : toComplex (c • x) = (c : ℂ) • toComplex x := by
   ext i; fin_cases i <;> (apply Complex.ext <;> simp [toComplex])
 
@@ -83,7 +83,7 @@ def realLin (A : Matrix (Fin 3) (Fin 3) ℂ) : (Fin 6 → ℝ) →ₗ[ℝ] (Fin 
   map_add' x y := by rw [toComplex_add, mulVec_add, toReal_add]
   map_smul' c x := by rw [toComplex_smul, mulVec_smul, toReal_smul]; rfl
 
-/-- A complex matrix acts on $\mathbb{R}^6 = \mathbb{C}^3$ as it acts on $\mathbb{C}^3$. -/
+/-- A complex matrix acts on $`\mathbb{R}^6 = \mathbb{C}^3` as it acts on $`\mathbb{C}^3`. -/
 theorem realLin_apply (A : Matrix (Fin 3) (Fin 3) ℂ) (x : Fin 6 → ℝ) :
     realLin A x = toReal (A *ᵥ toComplex x) := rfl
 
@@ -97,7 +97,7 @@ theorem dotProduct_realLin {A : Matrix (Fin 3) (Fin 3) ℂ} (hA : star A * A = 1
 def real (A : Matrix (Fin 3) (Fin 3) ℂ) : Matrix (Fin 6) (Fin 6) ℝ :=
   LinearMap.toMatrix' (realLin A)
 
-/-- The realification of $A$ acts on $\mathbb{R}^6$ as $A$ acts on $\mathbb{C}^3$. -/
+/-- The realification of $`A` acts on $`\mathbb{R}^6` as $`A` acts on $`\mathbb{C}^3`. -/
 theorem real_mulVec (A : Matrix (Fin 3) (Fin 3) ℂ) (x : Fin 6 → ℝ) :
     real A *ᵥ x = toReal (A *ᵥ toComplex x) :=
   LinearMap.toMatrix'_mulVec _ _
@@ -121,8 +121,8 @@ theorem real_mem_orthogonalGroup {A : Matrix (Fin 3) (Fin 3) ℂ} (hA : star A *
   rw [real_mulVec, real_mulVec, ← realLin_apply, ← realLin_apply]
   linarith [dotProduct_comm (realLin A y) (realLin A x), dotProduct_comm y x]
 
-/-- Column $b$ of the realification of $A$ is the image under $A$ of the basis vector $e_b$ of
-$\mathbb{R}^6$. -/
+/-- Column $`b` of the realification of $`A` is the image under $`A` of the basis vector $`e_b` of
+$`\mathbb{R}^6`. -/
 theorem real_apply (A : Matrix (Fin 3) (Fin 3) ℂ) (a b : Fin 6) :
     real A a b = toReal (A *ᵥ toComplex (Pi.single b 1)) a := by
   have : real A a b = (real A *ᵥ Pi.single b 1) a := by simp
@@ -142,7 +142,7 @@ theorem continuous_real : Continuous real := by
       (Continuous.matrix_mulVec continuous_id continuous_const))
   exact h.congr fun A ↦ (real_apply A a b).symm
 
-/-- A matrix $A$ of $\mathrm{SU}(3)$ has $A^* A = 1$. -/
+/-- A matrix $`A` of $`\mathrm{SU}(3)` has $`A^* A = 1`. -/
 theorem star_mul_self_su (A : SU 3) : star A.val * A.val = 1 :=
   Matrix.mem_unitaryGroup_iff'.1 (Matrix.mem_specialUnitaryGroup_iff.1 A.property).1
 
@@ -170,13 +170,13 @@ theorem det_real (A : SU 3) : (real A.val).det = 1 := by
   rw [hB] at this
   norm_num at this
 
-/-- **The realification `SU(3) → SO(6)`.** -/
+/-- *The realification `SU(3) → SO(6)`.* -/
 def realSO : C(SU 3, SO 6) where
   toFun A := ⟨real A.val, Matrix.mem_specialOrthogonalGroup_iff.2
     ⟨real_mem_orthogonalGroup (star_mul_self_su A), det_real A⟩⟩
   continuous_toFun := (continuous_real.comp continuous_subtypeVal).subtype_mk _
 
-/-- The realification $\mathrm{SU}(3) \to \mathrm{SO}(6)$ sends $1$ to $1$. -/
+/-- The realification $`\mathrm{SU}(3) \to \mathrm{SO}(6)` sends $`1` to $`1`. -/
 theorem realSO_one : realSO 1 = 1 := Subtype.ext real_one
 
 /-! ## `Sp(1) → SU(2)` and the square -/
@@ -185,7 +185,7 @@ theorem realSO_one : realSO 1 = 1 := Subtype.ext real_one
 def psiMat (a : ℍ[ℝ]) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![⟨a.re, -a.imI⟩, ⟨a.imJ, -a.imK⟩; ⟨-a.imJ, -a.imK⟩, ⟨a.re, a.imI⟩]
 
-/-- The entry of a matrix of $\mathrm{Sp}(1)$ is a unit quaternion. -/
+/-- The entry of a matrix of $`\mathrm{Sp}(1)` is a unit quaternion. -/
 theorem normSq_entry (A : CompactSp 1) :
     (A.val 0 0).re * (A.val 0 0).re + (A.val 0 0).imI * (A.val 0 0).imI + (A.val 0 0).imJ *
         (A.val 0 0).imJ +
@@ -196,7 +196,7 @@ theorem normSq_entry (A : CompactSp 1) :
   simp [Matrix.mul_apply] at h'
   linarith
 
-/-- For a unit quaternion $a$, the matrix of $q \mapsto q \bar a$ lies in $\mathrm{SU}(2)$. -/
+/-- For a unit quaternion $`a`, the matrix of $`q \mapsto q \bar a` lies in $`\mathrm{SU}(2)`. -/
 theorem psiMat_mem (A : CompactSp 1) : psiMat (A.val 0 0) ∈ specialUnitaryGroup (Fin 2) ℂ := by
   have h := normSq_entry A
   refine Matrix.mem_specialUnitaryGroup_iff.2 ⟨Matrix.mem_unitaryGroup_iff.2 ?_, ?_⟩
@@ -226,13 +226,13 @@ def psi : C(CompactSp 1, SU 2) where
     · exact hmk.comp (hj.neg.prodMk hk.neg)
     · exact hmk.comp (hre.prodMk hi)
 
-/-- The inclusion $\mathrm{SO}(5) \to \mathrm{SO}(6)$ is $S \mapsto \mathrm{diag}(1, S)$. -/
+/-- The inclusion $`\mathrm{SO}(5) \to \mathrm{SO}(6)` is $`S \mapsto \mathrm{diag}(1, S)`. -/
 theorem coe_soBlock_five (S : SO 5) :
     ((soBlock 5 S : SO 6) : Matrix (Fin 6) (Fin 6) ℝ) = cornerBlockSucc 1 S.val := by
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
 
-/-- $\mathrm{diag}(1, R)$ fixes the first coordinate and acts by $R$ on the others. -/
+/-- $`\mathrm{diag}(1, R)` fixes the first coordinate and acts by $`R` on the others. -/
 theorem cornerBlockSucc_mulVec (R : Matrix (Fin 5) (Fin 5) ℝ) (x : Fin 6 → ℝ) :
     cornerBlockSucc 1 R *ᵥ x = Fin.cons (x 0) (R *ᵥ Fin.tail x) := by
   ext i
@@ -240,7 +240,7 @@ theorem cornerBlockSucc_mulVec (R : Matrix (Fin 5) (Fin 5) ℝ) (x : Fin 6 → �
   · simp [mulVec, dotProduct, Fin.sum_univ_succ]
   · simp [mulVec, dotProduct, Fin.sum_univ_succ, Fin.tail]
 
-/-- The inclusion $\mathrm{Sp}(1) \to \mathrm{Sp}(2)$ is $A \mapsto \mathrm{diag}(1, A)$. -/
+/-- The inclusion $`\mathrm{Sp}(1) \to \mathrm{Sp}(2)` is $`A \mapsto \mathrm{diag}(1, A)`. -/
 theorem coe_spBlock_one (A : CompactSp 1) :
     ((spBlock 1 A).val : M2) = !![1, 0; 0, A.val 0 0] := by
   refine Matrix.ext fun i j ↦ ?_
@@ -263,7 +263,7 @@ theorem coord_conj (a : ℍ[ℝ]) (v : Fin 5 → ℝ) :
   simp only [coord, h00, h01]
   simp
 
-/-- **The square**: `Sp(1) → Sp(2) → SO(5) → SO(6)` is `Sp(1) → SU(2) → SU(3) → SO(6)`. -/
+/-- *The square*: `Sp(1) → Sp(2) → SO(5) → SO(6)` is `Sp(1) → SU(2) → SU(3) → SO(6)`. -/
 theorem soBlock_rotSO_spBlock (A : CompactSp 1) :
     soBlock 5 (rotSO (spBlock 1 A)) = realSO (suBlock 2 (psi A)) := by
   refine Subtype.ext (Matrix.mulVec_injective (funext fun x ↦ ?_))
@@ -277,7 +277,7 @@ theorem soBlock_rotSO_spBlock (A : CompactSp 1) :
 
 /-! ## `π₄(SO(6)) = 0` -/
 
-/-- $\mathrm{Sp}(1) \to \mathrm{SU}(2)$ sends $1$ to $1$. -/
+/-- $`\mathrm{Sp}(1) \to \mathrm{SU}(2)` sends $`1` to $`1`. -/
 theorem psi_one : psi 1 = 1 := by
   refine Subtype.ext ?_
   change psiMat ((1 : Matrix (Fin 1) (Fin 1) ℍ[ℝ]) 0 0) = 1
@@ -295,7 +295,7 @@ theorem map_soBlock_rotSO_spBlock (N : Type) (d : HomotopyGroup N (CompactSp 1) 
     HomotopyGroup.map_comp_apply]
   exact HomotopyGroup.map_congr (ContinuousMap.ext soBlock_rotSO_spBlock) _ _ _
 
-/-- **`π₄(SO(6)) = 0`.** Every class comes from `π₄(Sp(1))` along `Sp(1) → Sp(2) → SO(5) → SO(6)`,
+/-- *`π₄(SO(6)) = 0`.* Every class comes from `π₄(Sp(1))` along `Sp(1) → Sp(2) → SO(5) → SO(6)`,
 and this composite is `Sp(1) → SU(2) → SU(3) → SO(6)`, which passes through `π₄(SU(3)) = 0`. -/
 theorem subsingleton_soPi_six_four : Subsingleton (SOPi 6 4) := by
   suffices h : ∀ a : SOPi 6 4, a = 1 from ⟨fun a b ↦ (h a).trans (h b).symm⟩
@@ -316,7 +316,7 @@ theorem subsingleton_soPi_six_four : Subsingleton (SOPi 6 4) := by
 
 /-! ## `π₅(SO(6)) ≅ ℤ` -/
 
-/-- **`π₅(SO(5)) → π₅(SO(6))` is zero**: it passes through `π₅(SU(2)) → π₅(SU(3))`. -/
+/-- *`π₅(SO(5)) → π₅(SO(6))` is zero*: it passes through `π₅(SU(2)) → π₅(SU(3))`. -/
 theorem map_soBlock_five (b : SOPi 5 5) :
     HomotopyGroup.map (N := Fin 5) (soBlock 5) (soBlock_one 5) b = 1 := by
   have key' : ∀ y (h : spBlock 1 1 = y),
@@ -336,7 +336,7 @@ theorem mul_self_soPi_five_four (b : SOPi 5 4) : b * b = 1 := by
     rw [map_add]; exact CharTwo.add_self_eq_zero _
   exact (e.trans e').injective (h.trans (map_zero _).symm)
 
-/-- **`π₅(SO(6)) ≅ ℤ`.** In the exact sequence of `SO(5) → SO(6) → S⁵` the map from `π₅(SO(5))` is
+/-- *`π₅(SO(6)) ≅ ℤ`.* In the exact sequence of `SO(5) → SO(6) → S⁵` the map from `π₅(SO(5))` is
 zero (`map_soBlock_five`), so `π₅(SO(6))` embeds in `π₅(S⁵) ≅ ℤ`; the image is the kernel of the
 boundary map to `π₄(SO(5))`, in which every element has order two (`mul_self_soPi_five_four`), so
 it contains every square (`BottMap.nonempty_addEquiv_int_of_isFiberSequence`). -/

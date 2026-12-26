@@ -165,7 +165,7 @@ abbrev extend (f : X ⟶ R.space K) : X.fibrantReplacement ⟶ R.space K :=
 lemma toFibrantReplacement_extend : X.toFibrantReplacement ≫ extend f = f :=
   toFibrantReplacement_lift _ _ _ _
 
-/-- **The simplicial suspension under a realization functor** is the suspension map of the pairing
+/-- *The simplicial suspension under a realization functor* is the suspension map of the pairing
 with the circle. -/
 theorem circleSuspension_piMap {C : TopCat.{u}} {c₀ : C} (P : Pairing C c₀ K K') (κ : C(I, C))
     (h₀ : κ 0 = c₀) (h₁ : κ 1 = c₀) (ς : circle S ⊗ X ⟶ X')
@@ -196,7 +196,7 @@ theorem circleSuspension_piMap {C : TopCat.{u}} {c₀ : C} (P : Pairing C c₀ K
   refine (Category.assoc _ _ _).trans (Eq.trans ?_ (Category.assoc _ _ _).symm)
   exact congrArg (_ ≫ ·) (gmLoopsIterMap_pairPi_loopIter l κ h₀ h₁ n w P)
 
-/-- **The `𝔾ₘ`-suspension under a realization functor**: a map to the loops of the target. -/
+/-- *The `𝔾ₘ`-suspension under a realization functor*: a map to the loops of the target. -/
 theorem gmSuspension_piMap {A : TopCat.{u}} (Φ : Family A K (K'.loops ε)) (a : A)
     (ς : X ⊗ gm S ⟶ X')
     (h : gmHomotopyFiberLift (gmAdjoint (ς ≫ f')) (gmAdjoint_gmRestrict _) ≫ fibreToLoops l K' =
@@ -264,8 +264,8 @@ lemma piGrpToFix_spaceMap {A : TopCat.{u}} (Φ : Family A K K') (a : A) (n : ℕ
   exact (HomotopyGroup.map_comp_apply (Φ.fix.comp ⟨fun k ↦ (a, k), by fun_prop⟩)
     (Φ.fix_pt a) (R.evalFix K x hx).hom rfl _).symm
 
-/-- **The suspension map of a pairing, evaluated at a fixed point, is the product with the loop in
-the last coordinate of the cube**: for a pairing `P : C × K → K'` and a loop `κ` in `C`, a class
+/-- *The suspension map of a pairing, evaluated at a fixed point, is the product with the loop in
+the last coordinate of the cube*: for a pairing `P : C × K → K'` and a loop `κ` in `C`, a class
 `[γ]` of `π_{n+1}` goes to the class of `(t, s) ↦ P (κ s, γ t)` in `π_{n+2}`. No sign and no
 reversed loop appear, because `piGrpToFix` reads the simplicial classes on the reversed cube. -/
 theorem piGrpToFix_pairPi {C : TopCat.{u}} {c₀ : C} (P : Pairing C c₀ K K') (κ : C(I, C))

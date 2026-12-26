@@ -20,7 +20,7 @@ theorem beq_false {m : ℕ} (h : m ≠ 0) : Nat.beq m 0 = false := by
   | zero => exact absurd rfl h
   | succ m => rfl
 
-/-! ### Sums over bits -/
+/-! ## Sums over bits -/
 
 section bsum
 
@@ -217,7 +217,7 @@ theorem sum_bits {B : Type*} [AddCommGroup B] (g : ℕ → B) (m : ℕ) :
   | nil => rfl
   | cons a l ih => by_cases h : m.testBit a = true <;> simp [h, ih]
 
-/-! ### Monomials -/
+/-! ## Monomials -/
 
 /-- The degree of a monomial. -/
 def edeg : Exps → ℕ
@@ -304,7 +304,7 @@ theorem exps_inj {u p u' p' : ℕ} (h : sdeg p ≤ u) (h' : sdeg p' ≤ u')
   simp only [exps, Prod.mk.injEq] at e
   omega
 
-/-! ### Coproducts -/
+/-! ## Coproducts -/
 
 /-- The degree of the second factor of a bit of a coproduct. -/
 def vd (b : ℕ) : ℕ := b / 165 % 31
@@ -369,7 +369,7 @@ theorem exps_add {p u : ℕ} (h : sdeg p ≤ u) (r : Exps) (hu : u + edeg r ≤ 
     simp only [edeg, Prod.mk.injEq, and_true]
     omega
 
-/-- **A shift multiplies with a tensor of monomials.** -/
+/-- *A shift multiplies with a tensor of monomials.* -/
 theorem tens_shift {n b : ℕ} (hb : OkBit n b) (x : Exps × Exps)
     (hn : n + (edeg x.1 + edeg x.2) ≤ 30) : OkBit (n + (edeg x.1 + edeg x.2)) (b + shiftOf x) ∧
       tens (n + (edeg x.1 + edeg x.2)) (b + shiftOf x) =
@@ -431,7 +431,7 @@ theorem mulPow_spec {w : ℕ} (l : List (Exps × Exps)) (hl : ∀ x ∈ l, edeg 
     rw [Nat.mul_succ, ← Nat.add_assoc]
     exact ⟨h3, h4⟩
 
-/-- **`cop e` is the coproduct of the monomial `e`.** -/
+/-- *`cop e` is the coproduct of the monomial `e`.* -/
 theorem cop_spec {e : Exps} (he : edeg e ≤ 30) : Ok (edeg e) (cop e) ∧
     bsum (tens (edeg e)) (cop e) = comulAlg (φ (ecode e)) := by
   obtain ⟨a, b, c, d⟩ := e

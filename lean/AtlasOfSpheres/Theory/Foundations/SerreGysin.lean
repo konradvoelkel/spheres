@@ -17,24 +17,24 @@ This file reads it in the coordinates in which two rows `d` apart give the Gysin
 (`CategoryTheory.SpectralSequence.Convergence.twoRowsApart_exact`), and proves that it converges
 there in every degree.
 
-* **Convergence** (`AtlasOfSpheres.Gysin.serreStrongConvergence`). With no hypothesis on `p` and no
+* *Convergence* (`AtlasOfSpheres.Gysin.serreStrongConvergence`). With no hypothesis on `p` and no
   finiteness of `K`, the Serre spectral sequence converges strongly in every degree to the
   homology of `E`, filtered by the images of the homology of the preimages of the skeleta. This is
   Weibel's Classical Convergence Theorem for the filtration of the singular chains
   (`CochainComplex.filtrationStrongConvergenceOfBoundedBelow`): the stage `-1` is the chains of
   the empty set, and every singular chain lies in the chains of the preimage of a finite skeleton.
-* **The coordinates** (`AtlasOfSpheres.Gysin.gysinEquiv`). For an integer `d`, the classical
+* *The coordinates* (`AtlasOfSpheres.Gysin.gysinEquiv`). For an integer `d`, the classical
   `E^r_{n,q}` sits at `(-n - d, d - q)` on the page `r` of
   `AtlasOfSpheres.Gysin.serreGysinSpectralSequence`, a cohomological spectral sequence from the
   page `2` (`AtlasOfSpheres.Gysin.serreGysinPageTwoXIso`): the fibre rows `q = d` and `q = 0`
   become the rows `0` and `d`, the differential `d^{d+1} : E_{n,0} ⟶ E_{n-d-1,d}` runs from the
   row `d` to the row `0`, and the total degree is minus the homological degree.
-* **Convergence in these coordinates** (`AtlasOfSpheres.Gysin.serreGysinConvergence`). The
+* *Convergence in these coordinates* (`AtlasOfSpheres.Gysin.serreGysinConvergence`). The
   reindexing keeps the convergence (`CategoryTheory.SpectralSequence.Convergence.reindex`) with a
   filtration degree `2P + Q + d + 1` at `(P, Q)`; renumbering the filtration of the abutment in
   degree `N` by `N + d + 1` (`CategoryTheory.SpectralSequence.Convergence.shiftFil`) turns it into
   the standard cohomological one.
-* **The exact sequence** (`AtlasOfSpheres.Gysin.serreGysin_exact`). If the classical `E²_{n,q}`
+* *The exact sequence* (`AtlasOfSpheres.Gysin.serreGysin_exact`). If the classical `E²_{n,q}`
   vanishes for `q ∉ {0, d}`, the sequence of `twoRowsApart_exact` is exact. In classical degrees,
   with `m = -(N + 1)`, it is `E_{m+1,0} ⟶ E_{m-d,d} ⟶ H_m(E) ⟶ E_{m,0} ⟶ E_{m-d-1,d}`, the
   outer maps being `d^{d+1}`. `AtlasOfSpheres/Theory/Foundations/SerreGysinHomology.lean`
@@ -42,11 +42,11 @@ there in every degree.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
-* C. A. Weibel, *An introduction to homological algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An introduction to homological algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, Theorem 5.5.1.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Example 5.C (the Gysin sequence).
 -/
 
@@ -58,7 +58,7 @@ namespace AtlasOfSpheres.Gysin
 
 /-! ### The coordinates -/
 
-/-- **The coordinates of the Gysin sequence.** The bijection `(P, Q) ↦ (2P + Q + d + 1, -P - d - 1)`
+/-- *The coordinates of the Gysin sequence.* The bijection `(P, Q) ↦ (2P + Q + d + 1, -P - d - 1)`
 of `ℤ × ℤ`. It carries the position `(-n - d, d - q)` to the position `(-2n - q + 1, n - 1)` of
 the classical `E_{n,q}` in the native indexing of the spectral sequence of a filtered complex; for
 `d = 0` it is TauCeti's `CochainComplex.decreasingFiltrationBidegreeEquiv`. -/
@@ -90,7 +90,7 @@ variable {E B : _root_.TopCat.{u}} [T2Space B] (K : Set B) [Topology.CWComplex K
 
 /-! ### Convergence -/
 
-/-- **Strong convergence of the Serre spectral sequence in every degree.** For any map `p : E ⟶ B`
+/-- *Strong convergence of the Serre spectral sequence in every degree.* For any map `p : E ⟶ B`
 with values in a CW complex `K`, with no finiteness or dimension bound on `K`, the spectral
 sequence of the filtration of `E` by the preimages of the skeleta converges strongly in every
 degree to the filtered abutment, the homology of `E` (`TauCeti.chainFiltrationAbutmentIso`)
@@ -114,7 +114,7 @@ noncomputable def serreStrongConvergence (hpK : range p ⊆ K) :
 
 /-! ### The Serre spectral sequence in the coordinates of the Gysin sequence -/
 
-/-- **The Serre spectral sequence in the coordinates of the Gysin sequence.** The Serre spectral
+/-- *The Serre spectral sequence in the coordinates of the Gysin sequence.* The Serre spectral
 sequence of `p` over the CW complex `K` reindexed along `gysinEquiv d` and a shift of the pages by
 `1`: a cohomological spectral sequence from the page `2` whose object at `(-n - d, d - q)` on the
 page `r` is the classical `E^r_{n,q}`. -/
@@ -130,7 +130,7 @@ noncomputable def serreGysinPageXIso (d r : ℤ) (hr : 2 ≤ r) (pq ab : ℤ × 
       ((serreSpectralSequence K p R).page (r + 1)).X ab :=
   SpectralSequence.reindexPageXIso _ _ _ _ _ r (r + 1) hr rfl pq ab h
 
-/-- **The second page in the coordinates of the Gysin sequence.** The object at `(-n - d, d - q)`
+/-- *The second page in the coordinates of the Gysin sequence.* The object at `(-n - d, d - q)`
 on the page `2` of `serreGysinSpectralSequence` is the classical `E²_{n,q}`, the object at
 `(a, b)` with `b = n - 1` and `a + b = -(q + n)` on the page `3` of the Serre spectral sequence.
 For a Serre fibration and natural `n` and `q`, this is the homology `H_n(B; H_q(F))` with local
@@ -147,7 +147,7 @@ graded piece at `(P, N - P)` is the classical `F_s / F_{s-1}` with `s = -P - d`.
 noncomputable def serreGysinAbutment (d N : ℤ) : FilteredObject (ModuleCat.{u} R) ℤᵒᵖ :=
   ((serreSpectralObject K p R).filteredAbutment N).shiftFil (N + d + 1)
 
-/-- **Convergence of the Serre spectral sequence in the coordinates of the Gysin sequence.** With
+/-- *Convergence of the Serre spectral sequence in the coordinates of the Gysin sequence.* With
 the standard cohomological bidegree assignment `(P, Q) ↦ (P, P + Q)`, the spectral sequence
 `serreGysinSpectralSequence` converges in every degree to `serreGysinAbutment`. -/
 noncomputable def serreGysinConvergence (hpK : range p ⊆ K) (d : ℤ) :
@@ -164,7 +164,7 @@ noncomputable def serreGysinConvergence (hpK : range p ⊆ K) (d : ℤ) :
 /-! ### Two rows `d` apart -/
 
 variable {p} in
-/-- **Vanishing outside two rows.** If the classical `E²_{n,q}` of the Serre spectral sequence of a
+/-- *Vanishing outside two rows.* If the classical `E²_{n,q}` of the Serre spectral sequence of a
 Serre fibration vanishes for all natural `n` and `q ∉ {0, d}`, the page `2` of
 `serreGysinSpectralSequence` vanishes outside the rows `0` and `d`. Negative `n` or `q` need no
 hypothesis: there the Serre spectral sequence vanishes from its first page on
@@ -192,7 +192,7 @@ theorem isZero_serreGysin_page_two_X (hp : serreFibrations p) (d : ℤ)
     (by simp only [hab, gysinEquiv_apply]; lia)
 
 variable {p} in
-/-- **The exact sequence of a Serre fibration with two rows `d` apart.** Let `p : E ⟶ B` be a Serre
+/-- *The exact sequence of a Serre fibration with two rows `d` apart.* Let `p : E ⟶ B` be a Serre
 fibration with values in a CW complex `K`, and `d ≥ 1`, such that the classical `E²_{n,q}` of its
 Serre spectral sequence vanishes for `q ∉ {0, d}`. Then in the coordinates of
 `serreGysinSpectralSequence`, for every `N`, the sequence

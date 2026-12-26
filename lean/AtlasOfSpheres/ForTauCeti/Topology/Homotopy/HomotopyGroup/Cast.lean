@@ -95,7 +95,7 @@ lemma castEquiv_const (h : m = n) :
     castEquiv h (⟦GenLoop.const⟧ : π_ m X x) = ⟦GenLoop.const⟧ :=
   congrEquiv_const _
 
-/-- **A based map commutes with the casts.** -/
+/-- *A based map commutes with the casts.* -/
 lemma map_castEquiv (f : C(X, Y)) (hf : f x = y) (h : m = n) (a : π_ m X x) :
     map f hf (castEquiv h a) = castEquiv h (map f hf a) :=
   map_congrEquiv f hf _ a

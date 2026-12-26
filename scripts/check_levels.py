@@ -1,4 +1,4 @@
-"""The CI guard for pull requests (research/archive/going-public.md §1, point 2): no item's `verification.level` rises.
+"""The CI guard for pull requests (docs/DECISIONS.md, 2026-12-07): no item's `verification.level` rises.
 
 A pull request may add data and correct it, but `citation_checked` is set only in a commit of the atlas's own, after
 the cited statement was read at its locator and logged in docs/VERIFICATION.md (CLAUDE.md, "The one rule"). So this

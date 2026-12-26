@@ -110,7 +110,7 @@ def motivicSuspension {E E' : MotSpaceFtOn S} (σ : (circle S ⊗ E) ⊗ gm S �
     motivicPiPresheaf E n w ⟶ motivicPiPresheaf E' (n + 1) (w + 1) :=
   gmLoopsIterMap w (suspensionPiMap σ n)
 
-/-- **`π_{n+1+w, w}(Ω^{2,1} Z) ≅ π_{n+2+(w+1), w+1}(Z)`** for a fibrant pointed space `Z`, on the
+/-- *`π_{n+1+w, w}(Ω^{2,1} Z) ≅ π_{n+2+(w+1), w+1}(Z)`* for a fibrant pointed space `Z`, on the
 presheaves of groups: the `w`-fold `𝔾ₘ`-loops of
 `π_{n+1}(Ω^{2,1} Z) ≅ ker (π_{n+2} Z(𝔾ₘ × -) ⟶ π_{n+2} Z)`. -/
 def loopsP1PiIso (Z : MotSpaceFtOn S) [Z.IsFibrant] (n w : ℕ) :
@@ -118,8 +118,8 @@ def loopsP1PiIso (Z : MotSpaceFtOn S) [Z.IsFibrant] (n w : ℕ) :
   @asIso _ _ _ _ (gmLoopsIterMap w (loopsP1PiMap Z n))
     (@isIso_gmLoopsIterMap _ w _ _ (loopsP1PiMap Z n) inferInstance)
 
-/-- **The suspension map is the map of `π_{n+1+w, w}` that `R E ⟶ Ω^{2,1} R E'` induces, followed
-by the isomorphism `π_{n+1+w, w}(Ω^{2,1} R E') ≅ π_{n+2+(w+1), w+1}(R E')`.** -/
+/-- *The suspension map is the map of `π_{n+1+w, w}` that `R E ⟶ Ω^{2,1} R E'` induces, followed
+by the isomorphism `π_{n+1+w, w}(Ω^{2,1} R E') ≅ π_{n+2+(w+1), w+1}(R E')`.* -/
 theorem motivicSuspension_eq_comp_loopsP1PiIso {E E' : MotSpaceFtOn S}
     (σ : (circle S ⊗ E) ⊗ gm S ⟶ E') (n w : ℕ) :
     motivicSuspension σ n w = gmLoopsIterMap w (piGrpMap (suspensionLift σ) n) ≫

@@ -82,7 +82,7 @@ def steenrodSubalgebra : Subalgebra (ZMod 2) DualSteenrodDual where
     rw [Algebra.algebraMap_eq_smul_one, WithConv.ofConv_smul, LinearMap.smul_apply, one_apply,
       counitAlg_eq_zero hm.ne' hx, smul_zero]⟩
 
-/-- **The Steenrod algebra at `2`.** -/
+/-- *The Steenrod algebra at `2`.* -/
 def SteenrodAlgebra : Type := steenrodSubalgebra
 
 namespace SteenrodAlgebra
@@ -240,7 +240,7 @@ noncomputable def aug : SteenrodAlgebra →ₐ[ZMod 2] ZMod 2 :=
 theorem aug_eq_zero {p : ℤ} (hp : p ≠ 0) {a : SteenrodAlgebra} (ha : a ∈ deg p) : aug a = 0 :=
   mem_deg.1 ha 0 (by simpa using hp.symm)
 
-/-! ### The module `𝔽₂` -/
+/-! ## The module `𝔽₂` -/
 
 /-- The module `𝔽₂`, on which elements of nonzero degree act as `0`. -/
 def F2 : Type := ZMod 2

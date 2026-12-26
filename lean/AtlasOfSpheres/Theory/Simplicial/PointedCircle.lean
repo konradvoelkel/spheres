@@ -30,7 +30,7 @@ namespace AtlasOfSpheres
 
 namespace PtSSet
 
-/-! ### The interval, its boundary, the circle -/
+/-! ## The interval, its boundary, the circle -/
 
 /-- The interval `Δ[1]`, pointed at the vertex `1`. -/
 def interval : PointedSSet.{u} := Under.mk (SSet.stdSimplex.δ 0 : Δ[0] ⟶ Δ[1])

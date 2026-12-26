@@ -8,7 +8,7 @@ import Mathlib.AlgebraicGeometry.Sites.Proetale
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-* **The forgetful functor `Sm/S ⥤ Sch/S` is continuous** for the Nisnevich topologies (an instance):
+* *The forgetful functor `Sm/S ⥤ Sch/S` is continuous* for the Nisnevich topologies (an instance):
   a Nisnevich sheaf on all `S`-schemes restricts to a Nisnevich sheaf on the smooth ones. `Sm/S`
   does not have all pullbacks, but those along the members of a covering are enough
   (`MorphismProperty.isContinuous_comap_forget_of_le`).
@@ -17,7 +17,7 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 * `GmSheaf k`: the case `S = Spec k`, the atlas's `𝔾ₘ`; `GmSheaf.sectionsEquiv`: its sections over
   `Spec k` are `kˣ`.
 * `GmSheafified k`: the definition of `GmSheaf k` until 2026-12-16, the sheafification of the same
-  presheaf. `gmSheafIsoSheafified`: **the two are isomorphic**, by the sheafification map
+  presheaf. `gmSheafIsoSheafified`: *the two are isomorphic*, by the sheafification map
   (`toSheafify_gmSheafIsoSheafified`). So the atlas statements about `𝔾ₘ` mean the same as before
   (`gmSheafifiedSectionsEquiv`, `setSheafIso_gmSheaf_iff`).
 -/
@@ -33,7 +33,7 @@ namespace AtlasOfSpheres
 
 variable {S : Scheme.{u}}
 
-/-- **The inclusion `Sm/S ⥤ Sch/S` is continuous**: a Nisnevich sheaf on all `S`-schemes restricts
+/-- *The inclusion `Sm/S ⥤ Sch/S` is continuous*: a Nisnevich sheaf on all `S`-schemes restricts
 to one on the smooth `S`-schemes. -/
 instance : (MorphismProperty.Over.forget smoothMorphisms ⊤ S).IsContinuous (smNisnevichTopology S)
     (nisnevichTopology.over S) := by
@@ -65,7 +65,7 @@ def GmSheaf.sectionsEquiv : (GmSheaf k).sections ≃+ Additive kˣ :=
   (Units.mapEquiv
     (Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv.toMulEquiv).toAdditive
 
-/-! ### The sheafified presheaf -/
+/-! ## The sheafified presheaf -/
 
 /-- The presheaf of units on `Sm/k`, sheafified: the definition of `GmSheaf k` until 2026-12-16. -/
 def GmSheafified : AbSheaf k :=
@@ -73,7 +73,7 @@ def GmSheafified : AbSheaf k :=
     ((MorphismProperty.Over.forget smoothMorphisms ⊤ _).op ⋙
       (Scheme.Gm (Spec (CommRingCat.of k))).obj)
 
-/-- **`𝔾ₘ` is its sheafification**: the presheaf of units is a sheaf already. -/
+/-- *`𝔾ₘ` is its sheafification*: the presheaf of units is a sheaf already. -/
 def gmSheafIsoSheafified : GmSheaf k ≅ GmSheafified k :=
   sheafificationIso (GmSheaf k)
 

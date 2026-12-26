@@ -7,17 +7,17 @@ import AtlasOfSpheres.Theory.Classical.Freudenthal
 
 The atlas has two rules for `J : πᵢ(SO(n)) → πᵢ₊ₙ(Sⁿ)` (`jHom`) with `n ≥ i + 2`:
 `j_stable_injective` (one-to-one for `i ≡ 0, 1 mod 8`) and `j_stable_surjective` (onto for
-`i = 1, 3, 7, 11`). Both are Adams' theorems on the stable `J : πᵢ(SO) → πˢᵢ` (*On the groups
-J(X) IV*, Topology 5 (1966), Theorems 1.1, 1.3, 1.5, 1.6), carried to `SO(n)` by the stable range.
+`i = 1, 3, 7, 11`). Both are Adams' theorems on the stable `J : πᵢ(SO) → πˢᵢ` (_On the groups
+J(X) IV_, Topology 5 (1966), Theorems 1.1, 1.3, 1.5, 1.6), carried to `SO(n)` by the stable range.
 
 This file proves the carrying, and states the two theorems it rests on as named hypotheses:
 
-* `StableJ`: **`J` is stable** (G. W. Whitehead): there is a homomorphism `πᵢ(SO) → πˢᵢ` through
+* `StableJ`: *`J` is stable* (G. W. Whitehead): there is a homomorphism `πᵢ(SO) → πˢᵢ` through
   which `J` on `SO(n)` factors, up to sign, for `n ≥ i + 2`. It is constructed in
   `Theory/Groups/JStableHom.lean` (`JSuspension.stableJ`, with the sign `+1`), from the homotopy
   of `Theory/Groups/JSuspensionHomotopy.lean`; it stays a structure here so that this file does
   not depend on that construction.
-* `AdamsImageOfJ`: **Adams' theorem** on the image of the stable `J`, in the two forms of the rules.
+* `AdamsImageOfJ`: *Adams' theorem* on the image of the stable `J`, in the two forms of the rules.
 
 What is proved: in the stable range both stabilizations are bijective, `πᵢ(SO(n)) → πᵢ(SO)`
 (`stabSO_bijective`) and `πᵢ₊ₙ(Sⁿ) → πˢᵢ` (Freudenthal, `bijective_stabClassical`), so `J` on
@@ -27,14 +27,14 @@ What is proved: in the stable range both stabilizations are bijective, `πᵢ(SO
 
 ## References
 
-* J. F. Adams, *On the groups J(X) IV*, Topology 5 (1966), 21–71, §1.
-* G. W. Whitehead, *On the homotopy groups of spheres and rotation groups*, Ann. of Math. 43
+* J. F. Adams, _On the groups J(X) IV_, Topology 5 (1966), 21–71, §1.
+* G. W. Whitehead, _On the homotopy groups of spheres and rotation groups_, Ann. of Math. 43
   (1942), 634–640.
 -/
 
 namespace AtlasOfSpheres
 
-/-- **The stable `J`-homomorphism**, a named hypothesis (G. W. Whitehead): a homomorphism
+/-- *The stable `J`-homomorphism*, a named hypothesis (G. W. Whitehead): a homomorphism
 `πᵢ(SO) → πˢᵢ` through which `J : πᵢ(SO(n)) → πᵢ₊ₙ(Sⁿ)`, followed by the stabilization, factors up
 to sign for every `n ≥ i + 2`. -/
 structure StableJ where
@@ -44,7 +44,7 @@ structure StableJ where
   factor : ∀ (n i d : ℕ) [NeZero i] [NeZero d] (hn : 0 < n) (h : d = i + n), i + 2 ≤ n →
     ∃ ε : ℤˣ, ∀ a, stabClassical n d i (jHom n i d hn h a) = (ε : ℤ) • toHom i (stabSO n i a)
 
-/-- **Adams' theorem on the image of `J`**, a named hypothesis: the stable `J` is one-to-one in the
+/-- *Adams' theorem on the image of `J`*, a named hypothesis: the stable `J` is one-to-one in the
 degrees `i ≡ 0, 1 mod 8` (Adams, Theorems 1.1 and 1.3; `πᵢ(SO) = ℤ/2` there, by Bott) and onto
 in the degrees `1, 3, 7, 11` (Theorems 1.5, 1.6: its image has the order of the stem there). -/
 structure AdamsImageOfJ (J : StableJ) : Prop where
@@ -73,7 +73,7 @@ theorem bijective_stabClassical_of_stable {n i d : ℕ} [NeZero d] (h : d = i + 
     (hi : i + 2 ≤ n) : Function.Bijective (stabClassical n d i) :=
   Freudenthal.bijective_stabClassical (by omega) (by omega)
 
-/-- **In the stable range `J` on `SO(n)` is one-to-one exactly when the stable `J` is.** -/
+/-- *In the stable range `J` on `SO(n)` is one-to-one exactly when the stable `J` is.* -/
 theorem injective_jHom_iff {n i d : ℕ} [NeZero i] [NeZero d] (hn : 0 < n) (h : d = i + n)
     (hi : i + 2 ≤ n) :
     Function.Injective (jHom n i d hn h) ↔ Function.Injective (J.toHom i) := by
@@ -82,7 +82,7 @@ theorem injective_jHom_iff {n i d : ℕ} [NeZero i] [NeZero d] (hn : 0 < n) (h :
     (bijective_units_smul ε).injective.of_comp_iff,
     Function.Injective.of_comp_iff' _ (stabSO_bijective n i (by omega))]
 
-/-- **In the stable range `J` on `SO(n)` is onto exactly when the stable `J` is.** -/
+/-- *In the stable range `J` on `SO(n)` is onto exactly when the stable `J` is.* -/
 theorem surjective_jHom_iff {n i d : ℕ} [NeZero i] [NeZero d] (hn : 0 < n) (h : d = i + n)
     (hi : i + 2 ≤ n) :
     Function.Surjective (jHom n i d hn h) ↔ Function.Surjective (J.toHom i) := by

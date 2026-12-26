@@ -38,6 +38,10 @@ c2_trivial_target_sign_row
 c2_trivial_target_two_sign_row
 c2_unstable_sign_target_vanishing
 c2_unstable_vanishing
+c2sp_connected
+c2sp_pi1
+c2su_connected
+c2su_pi1
 classical_degree
 classical_hopf_iso
 classical_stable_vanishing
@@ -56,6 +60,9 @@ hopf_splitting_s4_s8
 kachi_mimura_1999_three_primary.n2_i3
 kachi_mimura_1999_three_primary.n2_i4
 kachi_mimura_1999_three_primary.n2_i5
+kachi_mimura_1999_three_primary.n4_i3
+kachi_mimura_1999_three_primary.n4_i4
+kachi_mimura_1999_three_primary.n4_i5
 kervaire_1960_so.n3_i2
 kervaire_1960_so.n3_i3
 kervaire_1960_so.n3_i4
@@ -71,6 +78,11 @@ mimura_1967_exceptional.n2_i2
 mimura_1967_exceptional.n2_i3
 mimura_1967_exceptional.n2_i4
 mimura_1967_exceptional.n2_i5
+mimura_1967_exceptional.n4_i1
+mimura_1967_exceptional.n4_i2
+mimura_1967_exceptional.n4_i3
+mimura_1967_exceptional.n4_i4
+mimura_1967_exceptional.n4_i5
 mimura_1967_so.n7_i2
 mimura_1967_so.n7_i3
 mimura_1967_so.n7_i4
@@ -88,6 +100,9 @@ mimura_toda_1964_su.n3_i5
 mimura_toda_1964_su.n4_i3
 mimura_toda_1964_su.n4_i4
 mimura_toda_1964_su.n4_i5
+mimura_toda_1970_p_geq_5.n4_i3
+mimura_toda_1970_p_geq_5.n4_i4
+mimura_toda_1970_p_geq_5.n4_i5
 pi_i_s1_vanishing
 serre_rational_stable_q
 serre_stem_1

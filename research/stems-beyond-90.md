@@ -3,7 +3,7 @@
 > **Plan, revised 2026-12-22 (night).** Decided by Konrad: three stages with files between them (§2), and that the revised plan is handed out as
 > jobs (§5). Open for him: §6. Changed against the version of the same evening: the join of the two bases is done (§1); `algnov` does have
 > products, by the $h_i$; it reads the stored resolution of `cmot`, not only a table; the top cell of the cofibre says something about the sphere
-> too (§4). The reports behind this note are local (`private/*-2026-12-22/`); what they settled is repeated here.
+> too (§4). The rules of the step to the sphere, with their proofs, are in `research/tau-multiples.md` §9.
 
 How sure each statement is: **measured** = run on this machine on 2026-12-22; **read** = read at the locator given; **standard** = a known theorem
 whose locator is still to be looked up; **ours** = an argument of this plan, checked by nobody.
@@ -12,12 +12,12 @@ whose locator is still to be looked up; **ours** = an argument of this plan, che
 
 | | Range | Program |
 |---|---|---|
-| Ext over $A_{\mathbb C}$ at 2: weights, τ-torsion orders, products by $h_0,\dots,h_7$ | stem + filtration ≤ 240: over $\mathbb C$ complete to stem 120, classically to 159 | `cmot` |
+| Ext over $A_{\mathbb C}$ at 2: weights, τ-torsion orders, products by $h_0,\dots,h_7$ | stem + filtration ≤ 267 (2026-12-25): over $\mathbb C$ complete to stem 133, classically to 177 | `cmot` |
 | Products by any class and threefold Massey products, for the sphere and for $C\tau$, and the maps $i$, $p$ between the two | built; tested to stem + filtration 100 | `cmot_products`, in the fork |
 | Adams differentials of $C\tau$, as ranks | stem ≤ 150 | `algnov` |
 | The same between named classes, with products by the $h_i$ | stem ≤ 120, filtration ≤ 40 | `algnov`, not published |
 | The join: an isomorphism between the two programs' $E_2$ of $C\tau$, by a chain map of resolutions | stem + filtration ≤ 160, 18,224 degrees; carried on along the $h_i$, every class through stem 112 is settled, 251 are open in the stems 113 to 120 | `algnov chain-map`, not published |
-| Upper bounds for the 2-primary stems | 91 to 158 | `scripts/ext_bounds.py` |
+| Upper bounds for the 2-primary stems | 91 to 176 | `scripts/ext_bounds.py` |
 
 The 13 published names that did not fit the join are explained. Three rows of the published tables remain, and are on `/dissent/`.
 
@@ -58,7 +58,7 @@ $S^{0,-1}\xrightarrow{\tau}S^{0,0}\xrightarrow{i}C\tau\xrightarrow{p}S^{1,-1}$. 
 - **Bottom cell** (naturality). Let $x$ survive to $E_r$ of the sphere, and let $\bar x=i_*x$ have $d_r(\bar x)\neq0$. Then $d_{r'}(x)\neq0$ for some
   $r'\leq r$. If $r'=r$, then $i_*d_r(x)=d_r(\bar x)$ on $E_r(C\tau)$. If $r'<r$, then $i_*d_{r'}(x)=0$ on $E_{r'}(C\tau)$: the target is divisible by τ
   up to targets of shorter differentials of $C\tau$.
-- **Top cell** (read: Ravenel, *Complex Cobordism*, 2nd ed., Theorem 2.3.4, p. 54). $p$ raises the filtration by one and commutes with the differentials, so $d_r(y)=z$ gives
+- **Top cell** (read: Ravenel, *Complex Cobordism*, 2nd ed., Theorem 2.3.4, p. 54, for ordinary spectra; we know no source that states it over $\mathbb C$, see the top of `research/tau-multiples.md`). $p$ raises the filtration by one and commutes with the differentials, so $d_r(y)=z$ gives
   $d_r(p_*y)=p_*z$ on $E_r$ of the sphere, which can be zero there.
 
 Not forced: the length $r'$; the target modulo τ; hidden τ-extensions; and what the literature settles by Toda brackets and ad hoc arguments. The step
@@ -71,7 +71,7 @@ For a bound none of this is needed: a differential out of stem $n$ ends in stem 
 
 Done on 2026-12-22:
 
-- **A.** Stage 1 writes its tables: `cmot_tables` in the fork. Classes, maps and products by the $h_i$ to stem + filtration 232, since 2026-12-23 to 240; products by the other classes to 232.
+- **A.** Stage 1 writes its tables: `cmot_tables` in the fork. Classes, maps and products by the $h_i$ to stem + filtration 232, since 2026-12-23 to 240 and since 2026-12-25 to 267; products by the other classes to 232.
 - **B.** Stage 2 writes the differentials of $C\tau$ in the basis of stage 1, through stem 112, and proves for which classes all differentials
   vanish: every one through stem 95, all but one through stem 103.
 - **C.** Stage 3, the transport: `scripts/cofibre_transport.py`, the blind test `scripts/cofibre_blind_test.py`, and the published differentials as a
@@ -90,7 +90,7 @@ the rules E and K 1,071 (`research/hidden-extensions.md` §4): 12 in the stems t
 **Stem 91 is settled**, not by our programs but by published tables: `classical_stable_pi_91_lwx`, from the data set of Lin, Wang and Xu and Lemma 5.65 of Isaksen, Wang
 and Xu.
 
-**The stems 92, 97 and the 2-primary parts of 109 and 110** are settled in the same way, the order in 93; for the others up to 127 there is a range (`data/ext/stem-ranges-lwx-2.json`).
+**The stems 92, 97 and the 2-primary parts of 109 and 110** are settled in the same way, the order in 93; for the others up to 173 there is a range (`data/ext/stem-ranges-lwx-2.json`).
 
 **One open factor 2.** Stem 109 had one and is settled (2026-12-23): $d_5(D_{11})$ is not zero, because it is not zero on the cofibre of τ, in the table of Isaksen, Wang and Xu and
 in ours; so `classical_stable_pi_109_two_primary_lwx`, and at most $2^4$ in stem 108. In the other six the ledger decides nothing. The data set (its version of 2025-02-15 is the latest) leaves
@@ -99,11 +99,15 @@ these questions; names from it:
 | Stem | Open | What we know |
 |---|---|---|
 | 94 | does $h_2g_3$ ($d_{11}$) or $h_1x_{94,8}$ ($d_7$) hit $\Delta^3h_2c_1$? | over $\mathbb C$ it would be a $d_9$ or $d_5$ to the τ-torsion class $\Delta^2h_1^2g_2$; on $C\tau$ that class of the top cell has $d_3=\Delta^3h_2c_1$ |
-| 98 | $d_7$ or a later one on $M_1h_2$ (99,7) | permanent on $C\tau$; targets in filtration 14, 15 |
-| 101 | $d_9$ or $d_{13}$ on $x_{101,7}$ | targets $g\,\Delta^2d_1$ and $g^5$ |
-| 104 | $d_6$ or a later one on $h_0h_3x_{97,7}$ (104,9) | first target $e_0g\,x_{66,7}$ (103,15) |
-| 105 | $d_{12}$ or a later one on $C_1$ (106,6) | permanent on $C\tau$; first targets in filtration 18 |
-| 123 | $d_{12}$ or a later one on $x_{123,9}+h_0x_{123,8}$ | beyond the tables for $C\tau$; Lin–Wang–Xu study this class in the proof of their theorem on $h_6^2$ |
+| 98 | $d_7$ or $d_8$ on $M_1h_2$ (99,7) | permanent on $C\tau$; targets in filtration 14, 15 |
+| 101 | $d_9$ on $x_{101,7}$ | target $g\,\Delta^2d_1$; $d_{13}=g^5$ is excluded by tmf |
+| 104 | $d_6$ on $h_0h_3x_{97,7}$ (104,9) | the only target: $e_0g\,x_{66,7}$ (103,15) |
+| 105 | $d_{12}$ on $C_1$ (106,6) | permanent on $C\tau$; targets in filtration 18; the one in filtration 21 is excluded by tmf |
+| 123 | $d_{12}$ on $x_{123,9}+h_0x_{123,8}$ | beyond the tables for $C\tau$; Lin–Wang–Xu study this class in the proof of their theorem on $h_6^2$ |
+
+**Which lengths are left** (2026-12-25). A target must be a permanent cycle that no shorter differential hits. In the data set there are few above each source, all in the table. In the stems 101 and 105 tmf excludes one more: all classes of
+the source bidegree go to 0 in $\mathrm{Ext}_{A(2)}$, so the value of the differential must go to 0 on that page of tmf; but the classes in (100,20), which is $g^5$, and in (105,21) go to classes of tmf that are never hit. All seven
+sources go to 0, and so do the targets that are left, so tmf says nothing more. None of the six factors is settled.
 
 The weight alone does not exclude the case of 94: a class can support a shorter differential to a τ-torsion class over $\mathbb C$ while its τ-multiple hits a class of smaller weight.
 

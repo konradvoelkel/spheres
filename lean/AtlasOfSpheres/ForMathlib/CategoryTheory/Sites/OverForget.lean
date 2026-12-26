@@ -73,7 +73,7 @@ end Pullback
 variable (K : Precoverage C) [K.IsStableUnderBaseChange] [K.HasPullbacks]
   [P.IsStableUnderComposition] [P.IsStableUnderBaseChange]
 
-/-- **The forgetful functor `P.Over ⊤ S ⥤ Over S` is continuous** for the topologies that a
+/-- *The forgetful functor `P.Over ⊤ S ⥤ Over S` is continuous* for the topologies that a
 precoverage `K` with members in `P` induces. -/
 theorem isContinuous_comap_forget_of_le (H : K ≤ P.precoverage) :
     (Over.forget P ⊤ S).IsContinuous

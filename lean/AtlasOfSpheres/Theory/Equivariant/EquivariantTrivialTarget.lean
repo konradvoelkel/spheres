@@ -212,7 +212,7 @@ theorem signContraction_one (htriv : ∀ (g : C₂) (z : X), g • z = z) (f : S
   rw [unitInterval.symm_one, pullPt_zero]
   exact f.2.1
 
-/-- **For a trivial action on `X`, `Map_*(S^σ, X)^{C₂}` is contractible.** -/
+/-- *For a trivial action on `X`, `Map_*(S^σ, X)^{C₂}` is contractible.* -/
 theorem contractibleSpace_signMaps_one (htriv : ∀ (g : C₂) (z : X), g • z = z) :
     ContractibleSpace (SignMaps X x₀ 1) := by
   rw [contractible_iff_id_nullhomotopic]
@@ -248,7 +248,7 @@ omit [Finite N] in
 /-- The homomorphism `signFiberMapHom` is the map `signFiberMap`. -/
 lemma coe_signFiberMapHom : ⇑(signFiberMapHom (N := N) hx₀ b) = signFiberMap hx₀ b := rfl
 
-/-- **`π_N(Ω^{b+1} X) → π_N(M_{b+1})` is bijective if `π_N(M_b)` and `π_{N+1}(M_b)` vanish**:
+/-- *`π_N(Ω^{b+1} X) → π_N(M_{b+1})` is bijective if `π_N(M_b)` and `π_{N+1}(M_b)` vanish*:
 exactness at both ends of the fibre sequence `isFiberSequence_restrictEquator`. -/
 theorem bijective_signFiberMap_of_subsingleton
     [Subsingleton (EquivariantHomotopyGroup C₂ (RepSphere 0 b) (pt 0 b) X x₀ N hx₀)]

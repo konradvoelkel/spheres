@@ -5,22 +5,39 @@ import { supNum } from "../../lib/groups.mjs";
 import { COMPUTED_BADGE, LEAN_COMPUTED_BADGE } from "../badges.mjs";
 import { atlases, B, refs } from "../bundle.mjs";
 import { REPO } from "../config.mjs";
-import { BOUND_STEMS, className, EXT, inStem, LARGE, LAST_STEM, largeClassical, MOD_TAU, ODD, PARTS, powerOf2, SMALL, stemLength, RANGES, rangeText } from "../ext.mjs";
+import {
+  BOUND_STEMS,
+  BOUND_WITHOUT_TMF,
+  className,
+  EXT,
+  inStem,
+  LARGE,
+  LAST_STEM,
+  largeClassical,
+  MOD_TAU,
+  ODD,
+  PARTS,
+  powerOf2,
+  SMALL,
+  stemLength,
+  RANGES,
+  rangeText,
+} from "../ext.mjs";
 import { atlasCanon, stemUrl } from "../group-index.mjs";
 import { cellUrl, crumbsNav, itemUrl, shortRef } from "../links.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { page, subnav } from "../frame.mjs";
 
 export const cite = (id, locator) => `<a href="/refs/#ref-${id}">${esc(shortRef(refs[id]))}</a>, ${locator}`;
-export const arxiv = (id, name, locator) => `<a href="https://arxiv.org/abs/${id}">${name}, arXiv ${id}</a>, ${locator}`;
+export const arxiv = (id, name, locator) =>
+  `<a href="https://arxiv.org/abs/${id}">${name}, arXiv ${id}</a>, ${locator}`;
 /** The differentials of the cofibre of τ from `algnov` alone behind a bound beyond stem 117 (research/stem-bounds.md §5). */
 const ALGNOV_ALONE = [
   ["121", "120, 121", "7 (62): d₄"],
   ["131", "130, 131", "9 (68): d₃"],
-  ["132", "131, 132", "9 (68): two d₂ and a d₃"],
   ["133", "132, 133", "5 (69): d₃"],
   ["134", "133, 134", "18 (68): d₃"],
-  ["140", "139, 140", "4, 5, 18 (72): d₃"],
+  ["140", "139, 140", "4, 18 (72): d₃"],
   ["141", "140, 141", "16, 17, 18 (72): d₃; 16 (73): d₂ and d₃; 18 (73): d₂"],
   ["142", "141, 142", "4, 5, 6 (72), 4 (73): d₃"],
   ["143", "142, 143", "67 (72): d₃"],
@@ -43,7 +60,7 @@ const pi = (k) => `π<sub>${k}</sub><sup>s</sup>`;
 
 const NOT_GROUPS =
   "<p>These are Ext groups, not homotopy groups. A class can be hit by a differential or support one, and then it says " +
-  "nothing about the stem; the atlas has a chart of the differentials for <a href=\"/ext/mod-tau/\">the cofibre of τ</a>, not yet for the sphere. So the number of classes is an upper bound: " +
+  'nothing about the stem; the atlas has a chart of the differentials for <a href="/ext/mod-tau/">the cofibre of τ</a>, not yet for the sphere. So the number of classes is an upper bound: ' +
   "n classes in a stem allow a 2-primary part of at most 2ⁿ elements.</p>";
 const LEGEND = (c) =>
   `<p class="legend">Across: the stem. Up: the Adams filtration. Lines: multiplication by h₀ (upright), h₁ (one stem on, ` +
@@ -72,7 +89,7 @@ const checks = (c) =>
   "torsion and the products with h₀, h₁, h₂. Where several classes share a place a name can belong to more than one of them: f₀ in stem 18, " +
   "for example, is as good a name for f₀ + h₀²h₂h₄. So there a name means the class only up to " +
   (c ? "multiples of τ and classes killed by a smaller power of τ" : "classes that over ℂ have a larger weight") +
-  `. A name written with several factors is a product, one with + a sum. ${unnamed(c)} The names go back to several authors; for the generators in low stems see ` +
+  `. A name written with several factors is a product, one with + a sum. An equals sign between two names stands only where both are exactly that class. ${unnamed(c)} The names go back to several authors; for the generators in low stems see ` +
   `${cite("Isaksen2019StableStems", "Table 8")}. Download: <a href="/data/ext/names-c-2.json" download>names-c-2.json</a>.</p>` +
   '<h2 id="theory">What it rests on</h2>' +
   (c
@@ -99,6 +116,8 @@ export const SUB = (path) =>
         ["/ext/", "Overview", "", null, path === "/ext/"],
         ["/ext/classical/", "Classical", "", null, path === "/ext/classical/"],
         ["/ext/motivic-c/", "Over ℂ", "", null, path === "/ext/motivic-c/"],
+        ["/ext/motivic-r/", "Over ℝ", "", null, path === "/ext/motivic-r/"],
+        ["/ext/motivic-r/classes/", "Over ℝ: classes", "", null, path === "/ext/motivic-r/classes/"],
         ["/ext/mod-tau/", "Modulo τ", "", null, path.startsWith(MOD_TAU.path)],
         ["/ext/large/", "Table and bounds", "", null, path === "/ext/large/"],
         ["/ext/odd/", "Odd primes", "", null, path.startsWith("/ext/odd/")],
@@ -108,7 +127,13 @@ export const SUB = (path) =>
     [
       "Spectra",
       path.startsWith(MOD_TAU.path)
-        ? [[MOD_TAU.path, "Sphere"], ...SMALL.map((x) => [x.path, `Cofibre of ${x.name}`])].map(([to, text]) => [to, text, "", null, path.replace("higher/", "") === to])
+        ? [[MOD_TAU.path, "Sphere"], ...SMALL.map((x) => [x.path, `Cofibre of ${x.name}`])].map(([to, text]) => [
+            to,
+            text,
+            "",
+            null,
+            path.replace("higher/", "") === to,
+          ])
         : [],
     ],
     [
@@ -118,7 +143,16 @@ export const SUB = (path) =>
     [
       "Stems",
       path.startsWith(MOD_TAU.path)
-        ? [["", "0 to 60"], ["higher/", `61 to ${MOD_TAU.last}`]].map(([h, text]) => [path.replace("higher/", "") + h, text, "", null, path.endsWith("higher/") === (h !== "")])
+        ? [
+            ["", "0 to 60"],
+            ["higher/", `61 to ${MOD_TAU.last}`],
+          ].map(([h, text]) => [
+            path.replace("higher/", "") + h,
+            text,
+            "",
+            null,
+            path.endsWith("higher/") === (h !== ""),
+          ])
         : [],
     ],
   ]);
@@ -131,7 +165,9 @@ const classList = (cs, c) =>
     .map((x) => {
       const other = c ? x.under : x.over;
       const to = other ? `${c ? EXT.classical.path : EXT.motivic.path}#${other.id}` : "";
-      const facts = [`filtration ${x.f}`, c && `weight ${x.w}`, c && torsion(x), x.tower && "start of an h₁-tower"].filter(Boolean).join(", ");
+      const facts = [`filtration ${x.f}`, c && `weight ${x.w}`, c && torsion(x), x.tower && "start of an h₁-tower"]
+        .filter(Boolean)
+        .join(", ");
       return (
         `<li id="${x.id}"><b>${className(x)}</b>${x.also && !c ? ` = ${esc(x.also)}` : ""} ` +
         `<span class="legend">${facts}${leanVerified(x) ? ` · ${LEAN_MARK}` : ""}${to ? ` · <a href="${to}">${c ? "at τ = 1" : "over ℂ"}</a>` : ""}</span></li>`
@@ -145,7 +181,9 @@ const stemRange = (table) => Array.from({ length: LAST_STEM + 1 }, (_, k) => k).
 const orderCell = (k) => {
   const n = stemLength(k);
   if (n !== null) return powerOf2(n);
-  return RANGES.has(k) ? `<a href="${LARGE.path}#ranges">${rangeText(k).replace(" elements", "")}</a>` : "not known here";
+  return RANGES.has(k)
+    ? `<a href="${LARGE.path}#ranges">${rangeText(k).replace(" elements", "")}</a>`
+    : "not known here";
 };
 
 // ---------- classical ----------
@@ -164,9 +202,7 @@ function classicalRow(k) {
     `<td>${orderCell(k)}</td><td>${gone === null ? "" : gone || "none"}</td></tr>`
   );
 }
-const EMPTY = Array.from({ length: LAST_STEM }, (_, i) => i + 1).filter(
-  (k) => !inStem(EXT.classical, k).length,
-);
+const EMPTY = Array.from({ length: LAST_STEM }, (_, i) => i + 1).filter((k) => !inStem(EXT.classical, k).length);
 const compared = Array.from({ length: LAST_STEM }, (_, i) => i + 1).filter((k) => stemLength(k) !== null);
 const sharp = compared.filter((k) => stemLength(k) === inStem(EXT.classical, k).length);
 for (const k of compared)
@@ -350,15 +386,20 @@ page(EXT.motivic.path, {
       "<li><strong>Every length.</strong> A class that supports a differential in the motivic cofibre of τ does not survive in the sphere " +
       `either, if no class killed by a power of τ interferes. The differentials there were computed by machine and published (${zenodo(6987227, "Isaksen–Wang–Xu")}), ` +
       'and again, with more of them, by <a href="/tools/#algebraic-novikov">the atlas’s program <code>algnov</code></a>, whose table is used here; ' +
-      "the table over ℂ on this page says where nothing interferes.</li></ul>" +
+      "the table over ℂ on this page says where nothing interferes.</li>" +
+      "<li><strong>tmf.</strong> The sphere maps to the spectrum of topological modular forms. A class that goes to a class with a differential there does not " +
+      `survive in the sphere either. The map and the differentials of tmf were published by Lin, Wang and Xu (${zenodo(14272279, "Zenodo 14272279")}). This lowers ` +
+      `every bound, by at most a factor ${powerOf2(Math.max(...[...BOUND_WITHOUT_TMF].map(([k, b]) => b - LARGE.stems.get(k).bound)))}.</li></ul>` +
       "<p>As a test the program was run with the known d₃ only up to stem 0, 30, 40, 60, 75 and 80. Up to stem 90 it never found a differential " +
-      `that the published tables do not have. In the stems 91 to 127 nothing it found contradicts the dataset of Lin, Wang and Xu (${zenodo(14272279, "Zenodo 14272279")}): ` +
-      "d₂ has the same rank in every place, d₃ has it in all 328 places where both decide it (in 106 it is not zero), and nowhere does the program find more differentials than their " +
-      'data allow (<a href="https://arxiv.org/abs/2412.10876">arXiv 2412.10876</a>). No person has refereed the argument yet.</p>' +
+      `that the published tables do not have. From stem 91 on nothing it found contradicts the dataset of Lin, Wang and Xu (${zenodo(14272279, "Zenodo 14272279")}): ` +
+      "d₂ has the same rank in every place where they have it. d₃ has it in 1,230 of the 1,231 places where both decide it (in 345 it is not zero). In the last place, in stem 173, they list a d₃ whose target is already hit by a d₂ of the " +
+      `${zenodo(8021736, "published table")}, which is undecided in theirs. And nowhere does the program find more differentials than their data allow. Their data end at stem + filtration 261 ` +
+      '(<a href="https://arxiv.org/abs/2412.10876">arXiv 2412.10876</a>). No person has refereed the argument yet.</p>' +
       "<p>The table of <code>algnov</code> has all 2,436 differentials of the published machine table, each from the same place with the same length, and its E₂ is " +
-      "what the table over ℂ predicts in all 26,985 degrees up to stem 150. This compares numbers in each degree, not names of classes. The method is the one of the " +
+      "what the table over ℂ predicts in all 26,997 degrees up to stem 150. This compares numbers in each degree, not names of classes. The method is the one of the " +
       "published table, Guozhen Wang’s, and no person has reviewed the program.</p>" +
-      "<p>What some of the bounds rest on:</p><ul>" +
+      "<p>What some of the bounds rest on. This list and the table below it are about the bounds without tmf, the column <code>bound</code> of the file; the pages show " +
+      "<code>bound_with_tmf</code>.</p><ul>" +
       "<li><strong>94 and 95:</strong> two d₄ from stem 95, in filtrations 41 and 42. Isaksen, Wang and Xu published them, for the cofibre " +
       `(${zenodo(6987227, "Zenodo 6987227")}) and for the sphere (${zenodo(6987157, "Zenodo 6987157")}); only their machine table stops at filtration 40.</li>` +
       "<li><strong>110 and 111:</strong> two d₃ of the cofibre from stem 111, in filtrations 50 and 51. They come from <code>algnov</code> alone, and nobody has confirmed " +
@@ -374,12 +415,14 @@ page(EXT.motivic.path, {
       "The atlas knows no published table to compare them with. The next table names them.</li>" +
       "<li><strong>123 to 125:</strong> a d₃ from stem 124, filtration 7, a d₄ from stem 125, filtration 6, and two d₃ from stem 126, filtrations 4 and 6. " +
       "Lin, Wang and Xu have differentials of the same length in the sphere from these places.</li></ul>" +
-      "<p>The 21 places in the cofibre of τ whose differentials come from <code>algnov</code> alone and carry a bound beyond stem 117. Without any one of them the two bounds " +
-      "in its row are higher by a factor 2. No other place beyond stem 127 is needed. From stem 151 on, where the table " +
+      "<p>The 19 places in the cofibre of τ whose differentials come from <code>algnov</code> alone and carry a bound beyond stem 117. Without any one of them the two bounds " +
+      "in its row are higher by a factor 2. No other differential from <code>algnov</code> alone beyond stem 127 is needed. From stem 151 on, where the table " +
       "of <code>algnov</code> ends, the bounds rest on d₂ and d₃ alone.</p>" +
       '<div class="tablewrap"><table><thead><tr><th scope="col">From stem</th><th scope="col">Bounds</th>' +
       '<th scope="col">Filtration (weight): differentials</th></tr></thead><tbody>' +
-      ALGNOV_ALONE.map(([stem, bounds, places]) => `<tr><td>${stem}</td><td>${bounds}</td><td>${places}</td></tr>`).join("") +
+      ALGNOV_ALONE.map(
+        ([stem, bounds, places]) => `<tr><td>${stem}</td><td>${bounds}</td><td>${places}</td></tr>`,
+      ).join("") +
       "</tbody></table></div><p>" +
       (REPO
         ? `<a href="${REPO}/blob/${B.version.commit}/research/stem-bounds.md">The argument</a> · ` +
@@ -387,7 +430,7 @@ page(EXT.motivic.path, {
         : "") +
       '<a href="/data/ext/stem-bounds-2.json" download>the bounds [JSON]</a></p>\n' +
       `<h2 id="ranges">The stems ${[...RANGES.keys()][0]} to ${[...RANGES.keys()].at(-1)} by the dataset of Lin, Wang and Xu</h2>` +
-      "<p>Their machine proofs decide most differentials of the sphere in this range, far more than the program above " +
+      "<p>Their machine proofs decide most differentials of the sphere in this range, far more than the program above. The table ends where theirs is no longer complete " +
       '(<a href="https://doi.org/10.5281/zenodo.14272279">Zenodo 14272279</a>, <a href="https://arxiv.org/abs/2412.10876">arXiv 2412.10876</a>). ' +
       "Counting what their table leaves gives a range for the order of the 2-primary part. The count is the atlas’s: the upper end takes every undecided class as " +
       "surviving, the lower end lets every undecided differential hit a class where it can. In every stem up to 90 where the atlas has the group, the order lies in this range. " +
@@ -398,14 +441,17 @@ page(EXT.motivic.path, {
       '<div class="tablewrap"><table><thead><tr><th scope="col">Stem</th><th scope="col">Order of the 2-primary part</th>' +
       '<th scope="col">Bound of the program above</th></tr></thead><tbody>' +
       [...RANGES.keys()]
-        .map((k) => `<tr><td><a href="${stemUrl(k)}">${k}</a></td><td>${rangeText(k).replace(" elements", "")}</td><td>${powerOf2(LARGE.stems.get(k).bound)}</td></tr>`)
+        .map(
+          (k) =>
+            `<tr><td><a href="${stemUrl(k)}">${k}</a></td><td>${rangeText(k).replace(" elements", "")}</td><td>${powerOf2(LARGE.stems.get(k).bound)}</td></tr>`,
+        )
         .join("") +
       '</tbody></table></div><p><a href="/data/ext/stem-ranges-lwx-2.json" download>The ranges [JSON]</a>, as exponents of 2</p>\n' +
       '<h2 id="sources">Where the table comes from</h2><p>Computed for the atlas with <a href="/tools/#our-program">its own ' +
       "program</a>, a part of its fork of sseq. The Tools page says how it works, what is new in it and whose work it builds on; " +
       `<a href="/ext/#method">the method</a> in general is on the overview. The table was made by <a href="${LARGE.program}">this ` +
       "version</a>.</p><p>What was checked: at τ = 1 the number of classes agrees in every place with the published classical " +
-      `table (${zenodo(8021736, "Beauvais-Feisthauer–Chatham–Chua")}). Over ℂ the table agrees up to stem + filtration 132 with ` +
+      `table (${zenodo(8021736, "Beauvais-Feisthauer–Chatham–Chua")}) up to stem 256, and up to stem + filtration 261 with that of Lin, Wang and Xu. Over ℂ the table agrees up to stem + filtration 132 with ` +
       `${zenodo(6987157, "Isaksen–Wang–Xu")}, the products with h₀ to h₃ included. Beyond that the atlas knows no published table over ℂ. ` +
       "There the classes with s + f = 2w form a copy of the classical page with degrees doubled, as they must " +
       `(${cite("IsaksenWangXu2023", "Theorem 2.13")}), and the program itself checks d² = 0 and exactness as it runs. Lean has checked ` +
@@ -445,20 +491,20 @@ page("/ext/", {
   body:
     "<h1>How the groups are computed</h1>\n" +
     '<p class="lede">The atlases give the groups. Behind a stable group at the prime 2 stands a computation in four steps, and ' +
-    'these pages show the first. What a spectral sequence is, and why a page of it gives a bound and not a group, is on ' +
+    "these pages show the first. What a spectral sequence is, and why a page of it gives a bound and not a group, is on " +
     '<a href="/ext/explainer/">In plain words</a>.</p>\n' +
     '<div class="tablewrap"><table><thead><tr><th scope="col">Step</th><th scope="col">What it is</th>' +
     '<th scope="col">In the atlas</th></tr></thead><tbody>' +
     '<tr><th scope="row">1. Ext</th><td>The E₂ page of the Adams spectral sequence: a finite computation in every degree</td>' +
     `<td><a href="${EXT.classical.path}">Classical</a> and <a href="${EXT.motivic.path}">over ℂ</a> to stem ${LAST_STEM}, ` +
-    `with charts and names; <a href="${LARGE.path}">the whole table</a>, up to stem + filtration ${LARGE.tmax}, to download. ` +
+    `with charts and names; <a href="/ext/motivic-r/classes/">over ℝ</a> to stem 30; <a href="${LARGE.path}">the whole table</a>, up to stem + filtration ${LARGE.tmax}, to download. ` +
     '<a href="/ext/odd/">At the odd primes 3 to 23</a>: the E₂ page of the Adams–Novikov spectral sequence</td></tr>' +
     '<tr><th scope="row">2. Differentials</th><td>Which classes cancel each other; what is left is the E<sub>∞</sub> page</td>' +
     `<td>for the sphere only what they leave at most in a stem, in <a href="${LARGE.path}#stems">the large table</a>; all of them for ` +
-    `<a href="${MOD_TAU.path}">the cofibre of τ</a> and three small complexes over it, to stem ${MOD_TAU.last}</td></tr>` +
+    `<a href="${MOD_TAU.path}">the cofibre of τ</a> and three small complexes over it, to stem ${MOD_TAU.last}; <a href="/ext/motivic-r/">over ℝ</a> the published ones, to stem − weight 12</td></tr>` +
     '<tr><th scope="row">3. Extensions</th><td>How the classes left in a stem form a group: ℤ/4 or ℤ/2 ⊕ ℤ/2</td>' +
     `<td>to stem 28, with the generators on the page of each stem; in <a href="${stemUrl(23)}#generators">stem 23</a> one is hidden from the classes. ` +
-    'Beyond that they are contained in the groups, which come from the literature; there is no table of them yet</td></tr>' +
+    'Beyond that they are contained in the groups, which come from the literature; there is no table of them yet. <a href="/ext/motivic-r/#adams">Over ℝ</a> the hidden ones by ρ, h and η that are published</td></tr>' +
     '<tr><th scope="row">4. Groups</th><td>The stable homotopy groups</td>' +
     `<td><a href="${atlasCanon("classical_stable")}">Classical stable</a>, <a href="${atlasCanon(GM.id)}">motivic stable</a></td></tr>` +
     "</tbody></table></div>\n" +
@@ -498,7 +544,7 @@ page("/ext/", {
     `d₂(h<sub>j</sub>) = h₀h<sub>j−1</sub>² ≠ 0 (${cite("BurklundXu2023", "Theorems 1.1 and 1.2, pp. 1–2")}). So h₄ in stem 15 is the first class of ` +
     "filtration 1 that stands for no element. The squares h<sub>j</sub>² belong in the same way to the " +
     '<a href="/open/solved/#problem-kervaire_invariant_problem">Kervaire invariant one problem</a>: they survive for j ≤ 6, and not for j ≥ 7 ' +
-    `(${cite("BurklundXu2023", "Theorems 1.4 and 1.5, p. 2")}; for h₆², ${cite("LinWangXu2024", "Theorem 1.4")}).</p>\n` +
+    `(${cite("BurklundXu2023", "Theorems 1.4 and 1.5, p. 2")}; for h₆², ${cite("LinWangXu2024", "Theorem 1.4")}, a recent preprint whose proofs were not checked here).</p>\n` +
     '<h2 id="bound">The bound as a check</h2><p>The build compares every 2-primary value of the stable atlases with the number of ' +
     `classes left, in the stems 1 to ${LARGE.complete_to_stem.classical} (over ℂ 1 to ${LARGE.complete_to_stem.C}), and fails if a group is too large.</p>\n` +
     '<p>The <a href="/tools/#our-program">atlas’s own program</a> and <a href="/tools/others/">others that compute such ' +

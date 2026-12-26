@@ -50,7 +50,7 @@ theorem isZero_flag_zero {𝓔 : FormCategory C} (A : Arr (Fin (0 + 1)) ⥤ C) (
     rw [h]
     exact hA.zero 0
 
-/-- **Every object of `wS₀ 𝓔` is terminal.** -/
+/-- *Every object of `wS₀ 𝓔` is terminal.* -/
 theorem nonempty_isTerminal_waldhausenS_zero (𝓔 : FormCategory C) [𝓔.w.IsMultiplicative]
     [𝓔.w.RespectsIso] (A : flagCat 𝓔 (Fin (0 + 1))) : Nonempty (IsTerminal A) := by
   have hA := isZero_flag_zero A.obj.obj A.obj.property
@@ -156,7 +156,7 @@ theorem mapSqPi_comp (Φ : FormFunctor 𝓔 𝓔') (Ψ : FormFunctor 𝓔' 𝓔'
         ZeroSpace.isometry _ (Ψ.isZero_mapHermitianR hD' hc' y) z)
   exact (congrArg _ (ZeroSpace.hom_eq _ _ _)).trans (h₂.trans h₁.symm)
 
-/-- **The map `GW_{n+1}(𝓔) → GW_{n+1}(𝓔')`** of an exact form functor, on `π_{n+1}` of the
+/-- *The map `GW_{n+1}(𝓔) → GW_{n+1}(𝓔')`* of an exact form functor, on `π_{n+1}` of the
 Grothendieck–Witt spaces. -/
 noncomputable def mapGWGroup (Φ : FormFunctor 𝓔 𝓔') (hD : 𝓔.IsDualClosed) (hc : 𝓔.ConfDualClosed)
     (x : 𝓔.ZeroSpace) (y : 𝓔'.ZeroSpace) (n : ℕ) :
@@ -200,7 +200,7 @@ theorem locallySmall_flagCat (P : Type) [Preorder P] : LocallySmall.{w} (flagCat
   hom_small A B := small_of_injective (β := ∀ x, A.obj.obj.obj x ⟶ B.obj.obj.obj x)
     (f := fun f ↦ f.1.hom.app) fun _ _ h ↦ flagCat_hom_ext fun x ↦ congrFun h x
 
-/-- **The groups `GW_{n+1}` of an essentially small form category are small.** -/
+/-- *The groups `GW_{n+1}` of an essentially small form category are small.* -/
 theorem small_GWGroup (hD : 𝓔.IsDualClosed) (hc : 𝓔.ConfDualClosed) (hi : 𝓔.ConfIsoClosed)
     (x : 𝓔.ZeroSpace) (n : ℕ) : Small.{w} (GWGroup 𝓔 x.1 (n + 1)) := by
   let e := equivSmallModel.{w} C
@@ -252,7 +252,7 @@ section sPerf
 
 open AlgebraicGeometry TauCeti TauCeti.AlgebraicGeometry
 
-/-- **`GW^{[j]}_{n+2}(X)`**: the homotopy group `π_{n+2}` of the Grothendieck–Witt space of
+/-- *`GW^{[j]}_{n+2}(X)`*: the homotopy group `π_{n+2}` of the Grothendieck–Witt space of
 `sPerf(X)` with the duality `[-, 𝒪_X[j]]` (Schlichting, arXiv:1209.0848v3, §4.4 and §9.1). -/
 def GWShifted (X : Scheme.{u}) (j : ℤ) (n : ℕ) : Type (u + 1) :=
   GWGroup (sPerf X j) (sPerfZero X j).1 (n + 2)
@@ -262,7 +262,7 @@ noncomputable instance (X : Scheme.{u}) (j : ℤ) (n : ℕ) : AddCommGroup (GWSh
 
 variable {X Y Z : Scheme.{u}}
 
-/-- **The pullback `GW^{[j]}_{n+2}(Y) ⟶ GW^{[j]}_{n+2}(X)`.** -/
+/-- *The pullback `GW^{[j]}_{n+2}(Y) ⟶ GW^{[j]}_{n+2}(X)`.* -/
 noncomputable def GWShifted.map (f : X ⟶ Y) (j : ℤ) (n : ℕ) : GWShifted Y j n →+ GWShifted X j n :=
   (sPerfPullback f j).mapGWGroup (sPerf_isDualClosed Y j) (sPerf_confDualClosed Y j) _ _ (n + 1)
 
@@ -282,7 +282,7 @@ theorem GWShifted.map_comp (f : X ⟶ Y) (g : Y ⟶ Z) (j : ℤ) (n : ℕ) :
     (FormCategory.FormFunctor.mapGWGroup_comp _ _ _ _ (sPerf_isDualClosed Y j)
       (sPerf_confDualClosed Y j) _ (sPerfZero Y j) _ (n + 1))
 
-/-- **`X ↦ GW^{[j]}_{n+2}(X)`**, a presheaf of abelian groups on all schemes, one universe up. -/
+/-- *`X ↦ GW^{[j]}_{n+2}(X)`*, a presheaf of abelian groups on all schemes, one universe up. -/
 noncomputable def gwShiftedPresheaf (j : ℤ) (n : ℕ) : Scheme.{u}ᵒᵖ ⥤ AddCommGrpCat.{u + 1} where
   obj X := AddCommGrpCat.of (GWShifted X.unop j n)
   map f := AddCommGrpCat.ofHom (GWShifted.map f.unop j n)
@@ -301,13 +301,13 @@ instance (j : ℤ) (n : ℕ) (X : Scheme.{u}ᵒᵖ) : Small.{u} ((gwShiftedPresh
   small_GWShifted X.unop j n
 
 -- As in `SmoothNisnevich.lean`: needed for the category instance of `SmSite S`.
-/-- **The sheaf `𝐆𝐖^{[j]}_{n+2}`**: the Nisnevich sheaf on the smooth `S`-schemes associated to
+/-- *The sheaf `𝐆𝐖^{[j]}_{n+2}`*: the Nisnevich sheaf on the smooth `S`-schemes associated to
 `X ↦ GW^{[j]}_{n+2}(X)`. -/
 noncomputable def gwShiftedSheaf (S : Scheme.{u}) (j : ℤ) (n : ℕ) : AbSheafOn S :=
   (presheafToSheaf (smNisnevichTopology S) AddCommGrpCat.{u}).obj
     ((SmSite.toScheme S).op ⋙ shrinkPresheaf (gwShiftedPresheaf j n))
 
-/-- **The sheaf `𝐆𝐖^j_n`**, for all integers `j`, `n`: the Nisnevich sheaf on
+/-- *The sheaf `𝐆𝐖^j_n`*, for all integers `j`, `n`: the Nisnevich sheaf on
 the smooth `S`-schemes of
 
 * `π_n` of the Grothendieck–Witt space of `sPerf` with the duality `[-, 𝒪[j]]`, for `n ≥ 2`

@@ -12,9 +12,9 @@ public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 /-!
 # Smashing a sequential spectrum with an object, and homotopies through an interval
 
-Let `T` be an endofunctor of a monoidal category `M` with a *left strength*, maps
+Let `T` be an endofunctor of a monoidal category `M` with a _left strength_, maps
 `T (K ⊗ X) ⟶ K ⊗ T X` natural in `K` and the unitor for `K = 𝟙_ M`. Then a sequential spectrum `E`
-for `T` can be smashed with an object `K` levelwise, `(K ⊗ E)_n = K ⊗ E_n`. An *interval* `I` in
+for `T` can be smashed with an object `K` levelwise, `(K ⊗ E)_n = K ⊗ E_n`. An _interval_ `I` in
 `M` (two points `𝟙_ M ⟶ I` with a common retraction) gives the cylinder `I ⊗ E` of a spectrum,
 with its two ends and its projection. If `p ≫ i₀` acts as the identity on the homotopy objects of
 a homotopy data `D`, this is a `HomotopyData.Cylinder`. Maps joined by a homotopy `I ⊗ E ⟶ F` are
@@ -38,13 +38,13 @@ library, by `ℙ¹ = S¹ ∧ 𝔾ₘ` and by `S^ρ = S¹ ∧ S^σ`, are of this 
 
 ## Main results
 
-* `SequentialSpectrum.Homotopy.toStable_map_eq`: **maps joined by a homotopy are equal in the
-  stable homotopy category**, if `(q ≫ i₀) ⊗ X` is the identity on the homotopy objects for every
+* `SequentialSpectrum.Homotopy.toStable_map_eq`: *maps joined by a homotopy are equal in the
+  stable homotopy category*, if `(q ≫ i₀) ⊗ X` is the identity on the homotopy objects for every
   level `X`.
 
 ## References
 
-* D. G. Quillen, *Homotopical algebra*, Lecture Notes in Mathematics 43, Springer, 1967, §I.1
+* D. G. Quillen, _Homotopical algebra_, Lecture Notes in Mathematics 43, Springer, 1967, §I.1
   (cylinder objects and left homotopies). Not read for this file; the argument is the standard
   one.
 
@@ -67,7 +67,7 @@ section Strength
 
 variable {M : Type u} [Category.{v} M] [MonoidalCategory M]
 
-/-- A **left strength** of an endofunctor `T` of a monoidal category: maps
+/-- A *left strength* of an endofunctor `T` of a monoidal category: maps
 `T (K ⊗ X) ⟶ K ⊗ T X`, natural in `K`, and the unitor for `K = 𝟙_ M`. -/
 structure LeftStrength (T : M ⥤ M) where
   /-- The map moving `K` out of `T`. -/
@@ -97,7 +97,7 @@ lemma smashStrength_unit (c g X : M) :
   simp only [smashStrength, braiding_tensorUnit_right]
   monoidal
 
-/-- **The left strength of `X ↦ (c ⊗ X) ⊗ g`** in a braided monoidal category, by the braiding
+/-- *The left strength of `X ↦ (c ⊗ X) ⊗ g`* in a braided monoidal category, by the braiding
 of `c` and `K`. -/
 def braidedStrength (c g : M) : LeftStrength (tensorLeft c ⋙ tensorRight g) where
   app := smashStrength c g
@@ -108,7 +108,7 @@ end Strength
 
 variable {M : Type u} [Category.{v} M] [MonoidalCategory M] {T : M ⥤ M} (st : LeftStrength T)
 
-/-- **The smash product `K ⊗ E` of an object and a spectrum**, levelwise: `(K ⊗ E)_n = K ⊗ E_n`,
+/-- *The smash product `K ⊗ E` of an object and a spectrum*, levelwise: `(K ⊗ E)_n = K ⊗ E_n`,
 with the structure maps of `E` after moving `K` out of `T`. -/
 def smashLeft (K : M) (E : SequentialSpectrum T) : SequentialSpectrum T where
   obj n := K ⊗ E.obj n
@@ -154,7 +154,7 @@ lemma smashLeftUnitorInv_hom (E : SequentialSpectrum T) :
     smashLeftUnitorInv st E ≫ smashLeftUnitorHom st E = 𝟙 E :=
   hom_ext fun n ↦ (λ_ (E.obj n)).inv_hom_id
 
-/-- An **interval** in a monoidal category: an object `I` with two points `𝟙_ M ⟶ I` and a common
+/-- An *interval* in a monoidal category: an object `I` with two points `𝟙_ M ⟶ I` and a common
 retraction `I ⟶ 𝟙_ M`. -/
 structure Interval (M : Type u) [Category.{v} M] [MonoidalCategory M] where
   /-- The interval. -/
@@ -195,7 +195,7 @@ namespace HomotopyData
 
 variable {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B] (D : HomotopyData T A B)
 
-/-- **The cylinder `I ⊗ E` of a spectrum** as a `HomotopyData.Cylinder`, when `(q ≫ ι 0) ⊗ E_n`
+/-- *The cylinder `I ⊗ E` of a spectrum* as a `HomotopyData.Cylinder`, when `(q ≫ ι 0) ⊗ E_n`
 is the identity on the homotopy objects of every level. -/
 def cylinderOfInterval (I : Interval M) (E : SequentialSpectrum T)
     (hπ : ∀ n m w, (D.π m w).map ((I.q ≫ I.ι 0) ▷ E.obj n) = 𝟙 _) : D.Cylinder E where
@@ -210,7 +210,7 @@ def cylinderOfInterval (I : Interval M) (E : SequentialSpectrum T)
 
 end HomotopyData
 
-/-- A **homotopy** between maps `f f' : E ⟶ F` of spectra through an interval `I`: a map
+/-- A *homotopy* between maps `f f' : E ⟶ F` of spectra through an interval `I`: a map
 `I ⊗ E ⟶ F` that is `f` at the end `ι 0` and `f'` at the end `ι 1`. -/
 structure Homotopy (I : Interval M) {E F : SequentialSpectrum T} (f f' : E ⟶ F) where
   /-- The homotopy. -/
@@ -235,7 +235,7 @@ lemma ι₁_app (P : Homotopy st I f f') (n : ℕ) :
 variable {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B]
   [Limits.HasColimitsOfShape ℕ B]
 
-/-- **Maps joined by a homotopy are equal in the stable homotopy category**, if `(q ≫ ι 0) ⊗ X`
+/-- *Maps joined by a homotopy are equal in the stable homotopy category*, if `(q ≫ ι 0) ⊗ X`
 is the identity on the homotopy objects for every level `X` of `E`.
 
 Proof: the cylinder `I ⊗ E` is a `HomotopyData.Cylinder` (`cylinderOfInterval`), and `f`, `f'` are

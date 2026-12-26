@@ -26,7 +26,7 @@ topological group is abelian, but not as an instance.
 ## Main results
 
 * `stablePi_ι_bijective_of_isNConnected`, `stablePi_ι_surjective_of_isNConnected`:
-  **stabilization**. If `B j` is `m`-connected whenever `m + 2 ≤ d (j + 1)`, then
+  *stabilization*. If `B j` is `m`-connected whenever `m + 2 ≤ d (j + 1)`, then
   `πᵢ(G n) → πᵢ(G ∞)` is bijective for `i + 3 ≤ d (n + 1)` and onto for `i + 2 ≤ d (n + 1)`.
 * `unitaryStab_bijective`, `unitaryStab_surjective`, `specialUnitaryStab_bijective`,
   `specialUnitaryStab_surjective`: this for the classical groups over `K`, with `d` the real
@@ -47,7 +47,7 @@ because the colimit is taken in `GrpCat.{0}`.
 
 ## References
 
-* M. Mimura, H. Toda, *Topology of Lie groups, I and II*, AMS 1991, Ch. IV, (6.11) and (6.12)
+* M. Mimura, H. Toda, _Topology of Lie groups, I and II_, AMS 1991, Ch. IV, (6.11) and (6.12)
   (p. 216): `πₖ(G(n)) → πₖ(G)` is bijective for `k < d(n + 1) - 2`, `d = 1, 2, 4`.
   Read for the atlas (`docs/VERIFICATION.md`), not again for this file.
 -/
@@ -122,7 +122,7 @@ theorem stepPi_surjective {i : ℕ} [NeZero i] {j m : ℕ} (hf : (B j).IsNConnec
     intro y h; subst h; exact hf.surjective i hi 1
   exact key 1 (hB j)
 
-/-- **Stabilization, the isomorphism.** If `B j : G j → G (j + 1)` is `m`-connected whenever
+/-- *Stabilization, the isomorphism.* If `B j : G j → G (j + 1)` is `m`-connected whenever
 `m + 2 ≤ d (j + 1)`, as the fibre inclusions of sphere bundles over `S^{d(j+1)-1}` are, then
 `πᵢ(G n) → πᵢ(G ∞)` is bijective for `i + 3 ≤ d (n + 1)`.
 
@@ -136,7 +136,7 @@ theorem stablePi_ι_bijective_of_isNConnected {i n d : ℕ} [NeZero i]
     have := Nat.mul_le_mul_right d (show n + 1 ≤ j + 1 by omega)
     omega)) (Nat.lt_succ_self i)
 
-/-- **Stabilization, the epimorphism.** If `B j : G j → G (j + 1)` is `m`-connected whenever
+/-- *Stabilization, the epimorphism.* If `B j : G j → G (j + 1)` is `m`-connected whenever
 `m + 2 ≤ d (j + 1)`, then `πᵢ(G n) → πᵢ(G ∞)` is onto for `i + 2 ≤ d (n + 1)`.
 
 Proof: `B n` is `i`-connected, so onto on `πᵢ` (`stepPi_surjective`); for `j > n` the map `B j` is
@@ -174,14 +174,14 @@ def unitaryStab (n i : ℕ) [NeZero i] :
 
 variable [FiniteDimensional ℝ K]
 
-/-- **`πᵢ(U(n)) → πᵢ(U(∞))` over `K` is bijective for `i + 3 ≤ d (n + 1)`**, `d` the real
+/-- *`πᵢ(U(n)) → πᵢ(U(∞))` over `K` is bijective for `i + 3 ≤ d (n + 1)`*, `d` the real
 dimension of `K`. -/
 theorem unitaryStab_bijective (n i : ℕ) [NeZero i] (h : i + 3 ≤ (n + 1) * Module.finrank ℝ K) :
     Function.Bijective (unitaryStab K n i) :=
   stablePi_ι_bijective_of_isNConnected (hB := unitaryBlock_one K)
     (fun j _ hm ↦ isNConnected_unitaryBlock K j hm) h
 
-/-- **`πᵢ(U(n)) → πᵢ(U(∞))` over `K` is onto for `i + 2 ≤ d (n + 1)`**, `d` the real dimension of
+/-- *`πᵢ(U(n)) → πᵢ(U(∞))` over `K` is onto for `i + 2 ≤ d (n + 1)`*, `d` the real dimension of
 `K`. -/
 theorem unitaryStab_surjective (n i : ℕ) [NeZero i] (h : i + 2 ≤ (n + 1) * Module.finrank ℝ K) :
     Function.Surjective (unitaryStab K n i) :=
@@ -209,14 +209,14 @@ def specialUnitaryStab (n i : ℕ) [NeZero i] :
 
 variable [FiniteDimensional ℝ K]
 
-/-- **`πᵢ(SU(n)) → πᵢ(SU(∞))` over `K` is bijective for `i + 3 ≤ d (n + 1)`**, `d` the real
+/-- *`πᵢ(SU(n)) → πᵢ(SU(∞))` over `K` is bijective for `i + 3 ≤ d (n + 1)`*, `d` the real
 dimension of `K`. -/
 theorem specialUnitaryStab_bijective (n i : ℕ) [NeZero i]
     (h : i + 3 ≤ (n + 1) * Module.finrank ℝ K) : Function.Bijective (specialUnitaryStab K n i) :=
   stablePi_ι_bijective_of_isNConnected (hB := specialUnitaryBlock_one K)
     (fun j _ hm ↦ isNConnected_specialUnitaryBlock K j hm) h
 
-/-- **`πᵢ(SU(n)) → πᵢ(SU(∞))` over `K` is onto for `i + 2 ≤ d (n + 1)`**, `d` the real dimension
+/-- *`πᵢ(SU(n)) → πᵢ(SU(∞))` over `K` is onto for `i + 2 ≤ d (n + 1)`*, `d` the real dimension
 of `K`. -/
 theorem specialUnitaryStab_surjective (n i : ℕ) [NeZero i]
     (h : i + 2 ≤ (n + 1) * Module.finrank ℝ K) : Function.Surjective (specialUnitaryStab K n i) :=

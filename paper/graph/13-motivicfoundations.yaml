@@ -1,0 +1,69 @@
+title: Motivic spaces and contractions
+part: Motivic homotopy
+reason: The theorems of Morel that everything in this part quotes, and the calculus of contractions, which 
+  turns one computed sheaf into a whole row of values.
+nodes:
+  - label: mot:spaces
+    kind: definition
+    title: Motivic spaces and spheres
+    state: complete
+    origin: background
+  - label: mot:contraction
+    kind: definition
+    title: Contraction
+    state: complete
+    origin: background
+  - label: mot:kmw
+    kind: definition
+    title: Milnor–Witt K-theory
+    state: complete
+    origin: background
+  - label: inp:morel-contraction
+    kind: input
+    title: Homotopy sheaves and contraction
+    state: cited
+    origin: literature
+    sources:
+      - [Morel2012, 'ms Theorem 5.13; Theorem 9 of the Introduction, proved as ms Theorem 5.1 and Corollary 5.2']
+  - label: inp:contraction-kmw
+    kind: input
+    title: Contractions of the K-theory sheaves
+    state: cited
+    origin: literature
+    sources:
+      - [Morel2012, ms Lemma 1.48]
+      - [AsokFasel2014Spheres, 'Lemma 2.7 and Proposition 2.9 (v3, p. 9)']
+  - label: mot:exact
+    kind: lemma
+    title: Contraction is exact
+    state: cited
+    origin: literature
+    sources:
+      - [Morel2012, ms Lemma 6.33 and its use]
+  - label: mot:constant
+    kind: lemma
+    title: Contraction of a constant sheaf
+    state: complete
+    origin: literature
+  - label: inp:morel-connectivity
+    kind: input
+    title: Connectivity
+    state: sketch
+    origin: literature
+    sources:
+      - [Morel2012, ms Theorem 5.38]
+    uses: [inp:morel-contraction]
+  - label: inp:morel-sphere
+    kind: input
+    title: The first homotopy sheaf of a sphere
+    state: sketch
+    origin: literature
+    sources:
+      - [Morel2012, 'ms Theorem 5.40, Remarks 5.41 and 5.42']
+    uses: [inp:morel-connectivity]
+  - label: mot:covering
+    kind: proposition
+    title: Torsors and higher homotopy sheaves
+    state: complete
+    origin: literature
+    uses: [mot:contraction]

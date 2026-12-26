@@ -49,13 +49,13 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-! ### Discrete pointed simplicial sets -/
+/-! ## Discrete pointed simplicial sets -/
 
 /-- A pointed type as a discrete (constant) pointed simplicial set. -/
 def discretePointedSSet : Pointed.{u} ⥤ TauCeti.PointedSSet.{u} :=
   Functor.const SimplexCategoryᵒᵖ ⋙ TauCeti.PointedSSet.fromSimplicialPointed
 
-/-! ### Spaces -/
+/-! ## Spaces -/
 
 /-- Pointed spaces over `S`: pointed simplicial presheaves on `Sm/S`. -/
 abbrev MotSpaceOn (S : Scheme.{u}) : Type (u + 1) :=
@@ -84,7 +84,7 @@ def pointedYoneda (G : SmSite S) (e : smBase S ⟶ G) : (SmSite S)ᵒᵖ ⥤ Poi
 def MotSpaceOn.const (S : Scheme.{u}) (K : TauCeti.PointedSSet.{u}) : MotSpaceOn S :=
   (Functor.const _).obj K
 
-/-! ### The multiplicative group -/
+/-! ## The multiplicative group -/
 
 /-- `ULift ℤ` has no additive torsion, as `ℤ`. -/
 instance : IsAddTorsionFree (ULift.{u} ℤ) :=
@@ -118,7 +118,7 @@ def gmSmashPow (S : Scheme.{u}) : ℕ → MotSpaceOn S
 def motSphereOn (S : Scheme.{u}) (p q : ℕ) : MotSpaceOn S :=
   MotSpaceOn.const S (PtSSet.sphere (p - q)) ⊗ gmSmashPow S q
 
-/-! ### Spaces on smooth schemes of finite type -/
+/-! ## Spaces on smooth schemes of finite type -/
 
 /-- Pointed spaces on the essentially small site `SmFtSite S` of smooth `S`-schemes with
 quasi-compact and separated total space (for `S = Spec k`: smooth, separated and of finite type,

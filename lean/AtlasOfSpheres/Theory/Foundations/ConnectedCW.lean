@@ -275,7 +275,7 @@ theorem bijective_map [T2Space Z]
       rintro a rfl b h; exact ⟨injective_stage f z c k h, surjective_stage_succ f z c hs k h⟩
     exact this (c + k + 3 - (c + 2)) (by omega) _
 
-/-- **The map to `X` is a weak homotopy equivalence**, if `f` is bijective on `πⱼ` for
+/-- *The map to `X` is a weak homotopy equivalence*, if `f` is bijective on `πⱼ` for
 `1 ≤ j ≤ c` and onto on `π_{c+1}`. -/
 theorem map_isWeakHomotopyEquivalence [T2Space Z] [PathConnectedSpace Z] [PathConnectedSpace X]
     (hb : ∀ j < c, Function.Bijective (HomotopyGroup.map (N := Fin (j + 1)) (x := z) f.hom rfl))

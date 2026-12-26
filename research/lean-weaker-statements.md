@@ -25,6 +25,7 @@ the list: there the text often names generators too, but the statement gives the
 | `mrw_beta_family_nonzero`, `mrw_alpha1_beta_products_nonzero` | $\beta_t$, $\alpha_1\beta_s$; that $p$ does not divide $\beta_t$ | Toda's construction of $\beta_t$ by self-maps of cofibres; products |
 | `toda_1960_alpha_p3` to `_p37` (11) | $\alpha_j(n)$, a suspension of an element born on $S^3$ | "is a suspension from $S^3$" can be said with `sphereSuspensionHom`; $\alpha_j$ itself needs Toda brackets |
 | `adams_image_of_j_summand`; the 21 cells of `adams_image_of_j_stems_91_124` | that the subgroup is the image of $J$, and a direct summand (four cells give an injection and a surjection, not one splitting the other) | both can be said now, with `JSuspension.stableJHom`; for the $\mu_k$ in the table only the summand |
+| `c2su_stable_z`, `c2su_stable_z2` | the cells with $i=0$ ($a=b$), where Lean has only a pointed set and the statement assumes $a-b\geq1$ | the group structure from the multiplication of $\operatorname{SU}(n)$ |
 | `bbq_192_periodic_not_tmf_detected`, `bbq_192_periodic_tmf_detected_simple_torsion`, `cd_192_periodic_order_{2,4,8}`, `hm_kappa_bar_192_periodic` | the image in $\pi_*\mathit{tmf}$; the periodicity | $\mathit{tmf}$ and its unit map |
 | `bq_192_periodic_simple_eta_torsion` | $\eta x=0$; the image in $\pi_*\mathit{tmf}$ | products in the stable stems; $\mathit{tmf}$ |
 | `andrews_eta_4_c`; `andrews_w1_periodic_*_c` (6) | $\eta_4$, $P^n(\nu)$ and the others | the motivic Adams–Novikov spectral sequence; self-maps |

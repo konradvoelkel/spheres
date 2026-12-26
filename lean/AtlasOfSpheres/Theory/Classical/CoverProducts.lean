@@ -45,7 +45,7 @@ open TauCeti AlgebraicTopology HomotopyGroup
 
 namespace AtlasOfSpheres.CoverProducts
 
-/-! ### Extending maps over projective spaces -/
+/-! ## Extending maps over projective spaces -/
 
 section Extension
 
@@ -92,7 +92,7 @@ theorem nullhomotopic_of_subsingleton_pi {X : Type} [TopologicalSpace X] {m : �
   rw [← hab]
   exact ((g.comp a).nullhomotopic_of_subsingleton_homotopyGroup (h _)).comp_left b
 
-/-- **Every map `CPⁿ → X` extends over `CPⁿ⁺¹` when `π₂ₙ₊₁(X)` vanishes**: `CPⁿ⁺¹` is `CPⁿ` with
+/-- *Every map `CPⁿ → X` extends over `CPⁿ⁺¹` when `π₂ₙ₊₁(X)` vanishes*: `CPⁿ⁺¹` is `CPⁿ` with
 one cell of dimension `2n + 2` attached (TauCeti), and a map extends over a cell when its
 restriction to the boundary sphere is null-homotopic (`nullhomotopic_of_subsingleton_pi`). This
 is `ProjectivePlane.exists_extension` for every `n`. -/
@@ -134,7 +134,7 @@ theorem exists_extension {X : Type} [TopologicalSpace X] (n : ℕ)
 
 end Extension
 
-/-! ### Homotopy groups -/
+/-! ## Homotopy groups -/
 
 section HomotopyGroups
 
@@ -144,7 +144,7 @@ theorem subsingleton_of_joined {X : Type*} [TopologicalSpace X] [PathConnectedSp
     Subsingleton (HomotopyGroup (Fin k) X y) :=
   (homotopyGroupEquivOfPath (PathConnectedSpace.somePath x y)).symm.subsingleton
 
-/-- **`π_k(CP³)` vanishes for `k ≠ 2`**, at every point: `CP³` is simply connected, and for
+/-- *`π_k(CP³)` vanishes for `k ≠ 2`*, at every point: `CP³` is simply connected, and for
 `3 ≤ k ≤ 6` the Hopf fibration identifies `π_k(CP³)` with `π_{k-1}(S¹) = 0` (TauCeti). -/
 theorem subsingleton_pi_projective (k : ℕ) (hk : k ≠ 2) (hk' : k ≤ 6)
     (x : ComplexProjectiveSpace 3) : Subsingleton (HomotopyGroup (Fin k) _ x) := by
@@ -160,7 +160,7 @@ theorem subsingleton_pi_projective (k : ℕ) (hk : k ≠ 2) (hk' : k ≤ 6)
 
 end HomotopyGroups
 
-/-! ### The loops on `K(ℤ, 3)` -/
+/-! ## The loops on `K(ℤ, 3)` -/
 
 section Loops
 
@@ -176,7 +176,7 @@ instance pathConnectedSpace_L : PathConnectedSpace L :=
   (MooreLoopSpace.pathConnectedSpace_iff_subsingleton_pi1 (j pole)).2
     (SuspensionKernel.subsingleton_homotopyGroup_of_skeletonLT_eq skeletonLT_three 1 (by omega))
 
-/-- **`π_k(L) = π_{k+1}(K)` vanishes for `k ≠ 2`**, at every point. -/
+/-- *`π_k(L) = π_{k+1}(K)` vanishes for `k ≠ 2`*, at every point. -/
 theorem subsingleton_pi_L (k : ℕ) (hk : k ≠ 2) (y : L) :
     Subsingleton (HomotopyGroup (Fin k) L y) := by
   refine subsingleton_of_joined 1 y ?_
@@ -193,7 +193,7 @@ theorem subsingleton_pi_L (k : ℕ) (hk : k ≠ 2) (y : L) :
 abbrev loopJ : C(MooreLoopSpace (S3 : Type) pole, L) :=
   (MooreLoopSpace.map j.hom rfl).toContinuousMap
 
-/-- **The loop map of `S³ → K` is `3`-connected**: `S³ → K` is `4`-connected (TauCeti), loop maps
+/-- *The loop map of `S³ → K` is `3`-connected*: `S³ → K` is `4`-connected (TauCeti), loop maps
 lower connectivity by one, and Moore loops are weakly equivalent to loops. -/
 theorem isNConnected_loopJ : loopJ.IsNConnected 3 := by
   have hj : j.hom.IsNConnected 4 := isNConnected_killHomotopyGroupsIncl 4 S3 pole
@@ -207,7 +207,7 @@ theorem isNConnected_loopJ : loopJ.IsNConnected 3 := by
 /-- The map `g : S² → L`: the suspension `S² → ΩS³` followed by the loop map of `S³ → K`. -/
 abbrev g : C(Sphere 2, L) := loopJ.comp (LoopCup.mooreSuspension 2)
 
-/-- **`g : S² → L` is `3`-connected**: the suspension is (Freudenthal) and so is the loop map. -/
+/-- *`g : S² → L` is `3`-connected*: the suspension is (Freudenthal) and so is the loop map. -/
 theorem isNConnected_g : g.IsNConnected 3 :=
   isNConnected_loopJ.comp (LoopCup.isNConnected_mooreSuspension 0 (j := 1) le_rfl)
 
@@ -224,7 +224,7 @@ def phi₂ : C(ComplexProjectiveSpace 2, L) :=
   (exists_extension 1 (subsingleton_pi_L 3 (by omega))
     (g.comp ComplexProjectiveSpace.homeomorphSphere2.toContinuousMap)).choose
 
-/-- **The map `φ : CP³ → L`**, extending `g` on `CP¹ ≅ S²`. -/
+/-- *The map `φ : CP³ → L`*, extending `g` on `CP¹ ≅ S²`. -/
 def phi : C(ComplexProjectiveSpace 3, L) :=
   (exists_extension 2 (subsingleton_pi_L 5 (by omega)) phi₂).choose
 
@@ -242,7 +242,7 @@ theorem phi_comp_incl₁₃ :
     (exists_extension 1 (subsingleton_pi_L 3 (by omega)) _).choose_spec
   rw [← ContinuousMap.comp_assoc, h₃, h₂]
 
-/-- **`φ : CP³ → L` is `6`-connected.** Away from degree two both sides have no homotopy in the
+/-- *`φ : CP³ → L` is `6`-connected.* Away from degree two both sides have no homotopy in the
 range (`subsingleton_pi_projective`, `subsingleton_pi_L`). In degree two, `φ` restricted to `CP¹`
 is `g` up to a homeomorphism, and both `g` and `CP¹ → CP³` are bijective on `π₂`. -/
 theorem isNConnected_phi : phi.IsNConnected 6 := by
@@ -290,7 +290,7 @@ theorem isNConnected_phi₂' : (phi.comp (ComplexProjectiveSpace.inclusion 2)).I
 
 end Loops
 
-/-! ### Homology and cohomology of the loops -/
+/-! ## Homology and cohomology of the loops -/
 
 section Classes
 
@@ -318,7 +318,7 @@ theorem sigma₂_ne_zero : sigma₂ ≠ 0 := by
   rw [h₁, map_zero] at h₂
   exact zero_ne_one h₂
 
-/-- **`H₂(L; 𝔽₂)` is spanned by `g_*[S²]`.** -/
+/-- *`H₂(L; 𝔽₂)` is spanned by `g_*[S²]`.* -/
 theorem eq_smul_sigma₂ (ξ : Hom' (ZMod 2) (1 + 1) (TopCat.of L)) :
     ∃ c : ZMod 2, ξ = c • sigma₂ := by
   have := isIso_gT_two
@@ -327,7 +327,7 @@ theorem eq_smul_sigma₂ (ξ : Hom' (ZMod 2) (1 + 1) (TopCat.of L)) :
   obtain ⟨c, rfl⟩ := exists_eq_smul_singularHomologyTopCatSphereGenerator (ZMod 2) 1 w
   exact ⟨c, map_smul _ c _⟩
 
-/-- **`H₆(L; 𝔽₂)` is spanned by one class**: `φ : CP³ → L` is `6`-connected, so it is onto in
+/-- *`H₆(L; 𝔽₂)` is spanned by one class*: `φ : CP³ → L` is `6`-connected, so it is onto in
 `H₆`, and `H₆(CP³; 𝔽₂) ≅ 𝔽₂` (TauCeti). -/
 theorem exists_eq_smul_six :
     ∃ v : Hom' (ZMod 2) 6 (TopCat.of L), ∀ ξ : Hom' (ZMod 2) 6 (TopCat.of L),
@@ -369,7 +369,7 @@ theorem exists_valueOnSigma_ne_zero :
   rw [valueOnSigma, hx]
   exact hf
 
-/-- **`x ⌣ x ≠ 0` for a class `x ∈ H²(L; 𝔽₂)` with `x(g_*[S²]) ≠ 0`**: `φ` restricted to `CP²` is
+/-- *`x ⌣ x ≠ 0` for a class `x ∈ H²(L; 𝔽₂)` with `x(g_*[S²]) ≠ 0`*: `φ` restricted to `CP²` is
 `5`-connected, so it pulls `x` back to a nonzero class of `H²(CP²; 𝔽₂)`, whose square is not zero
 (`ProjectivePlane.singularCup_self_ne_zero`). -/
 theorem cup_self_ne_zero (x : ProjectivePlane.Coh (ZMod 2) (TopCat.of L) (1 + 1))
@@ -399,7 +399,7 @@ where
 
 end Classes
 
-/-! ### The cube on a product with the sphere -/
+/-! ## The cube on a product with the sphere -/
 
 section Cube
 
@@ -413,7 +413,7 @@ abbrev slantPair (x : X.singularCohomology (𝟙_ (ModuleCat.{0} (ZMod 2))) (ZMo
     0
     (TopCat.singularCohomologyMap ρ (0 + (1 + 1)) x)
 
-/-- **The cube on a product with `S²`, modulo two.** For `ρ : S² × Y → X`, a class `x` of
+/-- *The cube on a product with `S²`, modulo two.* For `ρ : S² × Y → X`, a class `x` of
 degree two on `X` with `ρ^* x = pr₂^* b + pr₁^* θ ⌣ pr₂^* c` (`slantPair`), and a class `z` of
 degree four on a path-connected `Y`:
 `⟨(x ⌣ x) ⌣ x, ρ_*([S²] × z)⟩ = c(y₀) ⟨(b ⌣ b) ⌣ 1, z⟩`.
@@ -493,7 +493,7 @@ theorem kronecker_cube [PathConnectedSpace Y] (y₀ : Y)
 
 end Cube
 
-/-! ### The two components of `x` on `S² × L` -/
+/-! ## The two components of `x` on `S² × L` -/
 
 section Specialize
 
@@ -502,7 +502,7 @@ open CoverModel LoopCup
 /-- `ρ : S² × L → L`, `(s, z) ↦ z · g(s)`. -/
 abbrev ρL : TopCat.sphere.{0} (1 + 1) ⊗ TopCat.of L ⟶ TopCat.of L := mulBy gT
 
-/-- **The slice component of `ρ^* x` is `x`**: it is the pull-back of `x` along
+/-- *The slice component of `ρ^* x` is `x`*: it is the pull-back of `x` along
 `z ↦ z · g(s₀)`, which is homotopic to the identity since `L` is path connected; over a field
 a class is determined by its values (Kronecker), and homotopic maps agree on homology. -/
 theorem slantPair_fst (x : ProjectivePlane.Coh (ZMod 2) (TopCat.of L) (0 + (1 + 1))) :
@@ -535,7 +535,7 @@ theorem slantPair_fst (x : ProjectivePlane.Coh (ZMod 2) (TopCat.of L) (0 + (1 + 
   rw [TopCat.singularKronecker_naturality]
   rw [hH, Category.id_comp]
 
-/-- **The slant component of `ρ^* x` is the constant `x(g_*[S²])`**: its value at the unit loop
+/-- *The slant component of `ρ^* x` is the constant `x(g_*[S²])`*: its value at the unit loop
 is the value of `ρ^* x` on `[S²] × [1] = (s ↦ (s, 1))_*[S²]`, and `ρ(s, 1) = g(s)`. -/
 theorem eval_slantPair_snd (x : ProjectivePlane.Coh (ZMod 2) (TopCat.of L) (0 + (1 + 1))) :
     singularCohomologyZeroEval (1 : L) (slantPair ρL x).2 = valueOnSigma x := by
@@ -588,7 +588,7 @@ theorem eval_slantPair_snd (x : ProjectivePlane.Coh (ZMod 2) (TopCat.of L) (0 + 
     rw [← ConcreteCategory.comp_apply, ← CategoryTheory.Functor.map_comp, hg]
   rw [hk, ConcreteCategory.comp_apply, hm]
 
-/-- **A product with `g_*[S²]` that is not zero**: there is `ζ ∈ H₄(L; 𝔽₂)` with
+/-- *A product with `g_*[S²]` that is not zero*: there is `ζ ∈ H₄(L; 𝔽₂)` with
 `ζ · g_*[S²] ≠ 0`. Take `x ∈ H²(L; 𝔽₂)` with `x(g_*[S²]) ≠ 0` and `ζ` with `(x ⌣ x)(ζ) ≠ 0`
 (`cup_self_ne_zero`); then `(x ⌣ x ⌣ x)(ζ · g_*[S²]) = x(g_*[S²]) (x ⌣ x)(ζ) ≠ 0`
 (`kronecker_cube`, `slantPair_fst`, `eval_slantPair_snd`). -/
@@ -632,7 +632,7 @@ theorem exists_pontryaginMul_ne_zero :
 
 end Specialize
 
-/-! ### `π₅(S³) ≠ 0` -/
+/-! ## `π₅(S³) ≠ 0` -/
 
 section Assembly
 
@@ -640,7 +640,7 @@ open CoverModel CoverHomology LoopCup SuspensionKernel
 
 attribute [local instance] CoverModel.s3CWComplex CoverModel.kCWComplex
 
-/-- **`H₃(L; 𝔽₂) = 0`**: `φ : CP³ → L` is an isomorphism on `H₃`, and `CP³` has no odd homology. -/
+/-- *`H₃(L; 𝔽₂) = 0`*: `φ : CP³ → L` is an isomorphism on `H₃`, and `CP³` has no odd homology. -/
 theorem isZero_homology_three : IsZero (Hom' (ZMod 2) 3 (TopCat.of L)) := by
   have : IsIso (((singularHomologyFunctor (ModuleCat.{0} (ZMod 2)) 3).obj
       (𝟙_ (ModuleCat.{0} (ZMod 2)))).map (TopCat.ofHom phi)) :=
@@ -677,7 +677,7 @@ abbrev clsY (c : cell (univ : Set K) (1 + 1 + 1)) : Hom' (ZMod 2) (1 + 1) (TopCa
   (singularCubicalHomologyIso (ZMod 2) (TopCat.of L) (1 + 1)).inv
     (((normalizedCubicalChainComplex (ZMod 2)).obj (TopCat.of L)).homologyπ (1 + 1) (y c))
 
-/-- **Some boundary loop `y_j` is not null-homologous**: the model has no `H₂`, so every class of
+/-- *Some boundary loop `y_j` is not null-homologous*: the model has no `H₂`, so every class of
 `H₂(L; 𝔽₂)` is a sum of products `z · y_j` with `z` of degree zero
 (`CoverHomology.mem_boundaryLoopProducts_of_isZero`); if all `y_j` were null-homologous,
 `H₂(L; 𝔽₂)` would vanish, but `g_*[S²] ≠ 0`. -/
@@ -713,7 +713,7 @@ private theorem smul_aux {M : Type} [AddCommGroup M] [Module (ZMod 2) M] {u w v 
     {a b : ZMod 2} (ha0 : a ≠ 0) (hu : u = b • v) (hw : w = a • v) : u = (b * a⁻¹) • w := by
   rw [hu, hw, smul_smul, mul_assoc, inv_mul_cancel₀ ha0, mul_one]
 
-/-- **The products with the boundary loop span `H₆(L; 𝔽₂)`.** A boundary loop `y_j` which is not
+/-- *The products with the boundary loop span `H₆(L; 𝔽₂)`.* A boundary loop `y_j` which is not
 null-homologous is homologous to `g` (`H₂(L; 𝔽₂)` has one nonzero class), so some product
 `z · y_j` is not zero (`exists_pontryaginMul_ne_zero`), and `H₆(L; 𝔽₂)` is spanned by one class
 (`exists_eq_smul_six`). -/
@@ -756,7 +756,7 @@ theorem productsSix_eq_top : productsSix = ⊤ := by
   rw [hξ]
   exact Submodule.smul_mem _ _ hG
 
-/-- **`π₅(S³) ≠ 0`.** -/
+/-- *`π₅(S³) ≠ 0`.* -/
 theorem not_subsingleton_spherePi_three_five : ¬ Subsingleton (SpherePi 3 5) :=
   not_subsingleton_spherePi_three_five_of isZero_homology_three productsSix_eq_top
 

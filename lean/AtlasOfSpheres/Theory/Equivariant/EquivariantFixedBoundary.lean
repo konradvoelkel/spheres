@@ -62,7 +62,7 @@ variable {Y : Type u} [TopologicalSpace Y] [MulAction C₂ Y] [ContinuousConstSM
 noncomputable abbrev optPt (s : I) (t : I^N) : I^(Option N) :=
   (TauCeti.piOptionEquivProdHomeomorph fun _ : Option N => I).symm (s, t)
 
-/-- **The boundary map of the path fibration over the fixed points.** The boundary of the class of
+/-- *The boundary map of the path fibration over the fixed points.* The boundary of the class of
 a cube `α` in `Map_*(S⁰, Y)^{C₂} = Y^{C₂}` is the class of the cube of loops
 `t ↦ (c ↦ α (1 - c, t))`. -/
 theorem signBoundary_zero_mk [Finite N]

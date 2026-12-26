@@ -79,7 +79,7 @@ theorem loopsPiSetZeroMap_bijective (W : MotSpaceFtOn S) [W.IsFibrant] (V : (SmF
     Function.Bijective ((loopsPiSetZeroMap W).app V) :=
   loopPiZero_circle_bijective (W.obj V)
 
-/-- **The simplicial suspension map `π_{0+w,w}(E) ⟶ π_{1+w,w}(E')`** of a map `σ : S¹ ∧ E ⟶ E'`, on
+/-- *The simplicial suspension map `π_{0+w,w}(E) ⟶ π_{1+w,w}(E')`* of a map `σ : S¹ ∧ E ⟶ E'`, on
 the presheaves of sets: the extension `R E ⟶ Ω R E'` of the adjoint of `σ` on the `w`-fold derived
 `𝔾ₘ`-loops, the exchange `Ω_{𝔾ₘ}^w Ω ⟶ Ω Ω_{𝔾ₘ}^w`, and `π_0(Ω K) ≃ π_1(K)`. -/
 def circleSuspensionSetZero {E E' : MotSpaceFtOn S} (σ : circle S ⊗ E ⟶ E') (w : ℕ) :
@@ -92,7 +92,7 @@ end MotSpaceFtOn
 
 open MotSpaceFtOn
 
-/-- **The simplicial suspension `π_{0+w,w}(E) ⟶ π_{1+w,w}(E')` on the homotopy sheaves of sets**, of
+/-- *The simplicial suspension `π_{0+w,w}(E) ⟶ π_{1+w,w}(E')` on the homotopy sheaves of sets*, of
 a map `σ : S¹ ∧ E ⟶ E'`. -/
 def circleSuspensionSetZeroSheaf {E E' : MotSpaceFtOn S} (σ : circle S ⊗ E ⟶ E') (w : ℕ) :
     motivicPiSet E 0 w ⟶ motivicPiSet E' 1 w :=

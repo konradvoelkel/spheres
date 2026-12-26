@@ -67,7 +67,7 @@ section Functor
 
 variable {C' : Type u} [Category.{v} C'] [Preadditive C']
 
-/-- **An exact form functor** (Schlichting, arXiv:1209.0848v3, §1.10 and Definition 1.37): a
+/-- *An exact form functor* (Schlichting, arXiv:1209.0848v3, §1.10 and Definition 1.37): a
 functor commuting with the dualities, compatibly with `can`, which preserves the objects, the weak
 equivalences between objects and the conflations of objects. -/
 structure FormFunctor (𝓔 : FormCategory C) (𝓔' : FormCategory C') where
@@ -136,7 +136,7 @@ theorem biprodComparison_snd (X Y : C) :
     Φ.biprodComparison X Y ≫ Φ.G.F.map biprod.snd = biprod.snd := by
   ext <;> simp [biprodComparison]
 
-/-- **The image of a form on a biproduct, restricted to the biproduct of the images.** -/
+/-- *The image of a form on a biproduct, restricted to the biproduct of the images.* -/
 theorem restrict_mapForm_biprod {X Y P Q : C} (a : X ⟶ 𝓔.duality.D.obj (op P))
     (b : Y ⟶ 𝓔.duality.D.obj (op Q)) (p : X ⊞ Y ⟶ P) (q : X ⊞ Y ⟶ Q)
     (p' : Φ.G.F.obj X ⊞ Φ.G.F.obj Y ⟶ Φ.G.F.obj P) (q' : Φ.G.F.obj X ⊞ Φ.G.F.obj Y ⟶ Φ.G.F.obj Q)
@@ -272,14 +272,14 @@ theorem mapGen_mem_closure_relations₃' {r} (hr : r ∈ 𝓔.relations₃') :
   exact AddSubgroup.subset_closure
     (Or.inr ⟨Φ.mapConflation hD M, Φ.mapSpace hD A, congrArg Φ.mapForm hA, rfl⟩)
 
-/-- **The map of Grothendieck–Witt groups** induced by an exact form functor. -/
+/-- *The map of Grothendieck–Witt groups* induced by an exact form functor. -/
 noncomputable def mapGW0 : 𝓔.GW0 →+ 𝓔'.GW0 :=
   QuotientAddGroup.map _ _ (Φ.mapGen hD) <| (AddSubgroup.closure_le _).2 fun r hr ↦ by
     rcases hr with hr | hr
     · exact AddSubgroup.closure_mono Set.subset_union_left (Φ.mapGen_mem_closure_relations₁₂ hD hr)
     · exact Φ.mapGen_mem_closure_relations₃ hD hr
 
-/-- **The map of Witt groups** induced by an exact form functor. -/
+/-- *The map of Witt groups* induced by an exact form functor. -/
 noncomputable def mapW0 : 𝓔.W0 →+ 𝓔'.W0 :=
   QuotientAddGroup.map _ _ (Φ.mapGen hD) <| (AddSubgroup.closure_le _).2 fun r hr ↦ by
     rcases hr with hr | hr
@@ -373,7 +373,7 @@ instance (j : ℤ) : (sPerf X j).obj.IsClosedUnderIsomorphisms :=
 
 variable {X} {Y : Scheme.{u}}
 
-/-- **Pullback along `f : X ⟶ Y` as an exact form functor `sPerf(Y) ⟶ sPerf(X)`.** -/
+/-- *Pullback along `f : X ⟶ Y` as an exact form functor `sPerf(Y) ⟶ sPerf(X)`.* -/
 noncomputable def sPerfPullback (f : X ⟶ Y) (j : ℤ) :
     FormCategory.FormFunctor (sPerf Y j) (sPerf X j) where
   G := (vectorBundleDualityPullback f).shifted j
@@ -381,11 +381,11 @@ noncomputable def sPerfPullback (f : X ⟶ Y) (j : ℤ) :
   w _ _ _ hE hF hφ := vectorBundleQuasiIso_pullback f hE hF hφ
   conf _ hS _ _ _ n := ⟨((hS n).some.map (FiniteLocallyFreeSheaf.pullback f))⟩
 
-/-- **The pullback `GW^{[j]}_0(Y) ⟶ GW^{[j]}_0(X)`.** -/
+/-- *The pullback `GW^{[j]}_0(Y) ⟶ GW^{[j]}_0(X)`.* -/
 noncomputable def GW0Shifted.map (f : X ⟶ Y) (j : ℤ) : GW0Shifted Y j →+ GW0Shifted X j :=
   (sPerfPullback f j).mapGW0 (sPerf_isDualClosed Y j)
 
-/-- **The pullback `W^{[j]}(Y) ⟶ W^{[j]}(X)`.** -/
+/-- *The pullback `W^{[j]}(Y) ⟶ W^{[j]}(X)`.* -/
 noncomputable def WShifted.map (f : X ⟶ Y) (j : ℤ) : WShifted Y j →+ WShifted X j :=
   (sPerfPullback f j).mapW0 (sPerf_isDualClosed Y j)
 

@@ -14,9 +14,10 @@ import AtlasOfSpheres.Theory.Simplicial.BousfieldKan
 The groups of the classical atlases are real definitions, in `AtlasOfSpheres/TauCeti.lean`: mathlib's
 homotopy groups of the unit sphere (`SpherePi`), TauCeti's stable stems (`StableStem`) and the
 stabilization between them (`stabClassical`). The Adams filtration of an element of a stable stem, for the
-statement about $\theta_6$, is in `AtlasOfSpheres/Theory/Classical/AdamsFiltration.lean`. This file adds the étale atlas (`EtalePi`,
-`etaleCompletion`) and imports the theorems that the proofs in the generated files of these atlases
-cite (Freudenthal's theorem, the splitting by the Hopf fibrations, the first stem).
+statement about $`\theta_6`, is in `AtlasOfSpheres/Theory/Classical/AdamsFiltration.lean`. This file
+adds the étale atlas (`EtalePi`, `etaleCompletion`) and imports the theorems that the proofs in the
+generated files of these atlases cite (Freudenthal's theorem, the splitting by the Hopf fibrations,
+the first stem).
 -/
 
 namespace AtlasOfSpheres

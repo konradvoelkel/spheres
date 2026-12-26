@@ -195,7 +195,7 @@ noncomputable def sphereMove (x y : sphere (0 : E) 1) :
     sphere (0 : E) 1 ≃ₜ sphere (0 : E) 1 :=
   sphereHomeomorphOfLinearIsometryEquiv (Submodule.reflection (ℝ ∙ ((x : E) - (y : E)))ᗮ)
 
-/-- `sphereMove x y` sends $x$ to $y$. -/
+/-- `sphereMove x y` sends $`x` to $`y`. -/
 theorem sphereMove_apply (x y : sphere (0 : E) 1) :
     sphereMove x y x = y := by
   apply Subtype.ext
