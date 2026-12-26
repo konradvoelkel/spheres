@@ -68,6 +68,8 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`mahowald-bibliography.md`](mahowald-bibliography.md) | the works of Mark Mahowald, with what was obtained and read |
 | [`snaith-ideas.md`](snaith-ideas.md) | ideas for the atlas from the works of Victor Snaith; 1 to 4 are built, 5 to 8 undecided |
 | [`snaith-bibliography.md`](snaith-bibliography.md) | the works of Victor Snaith, with what was obtained and read |
+| [`quillen-ideas.md`](quillen-ideas.md) | ideas for the atlas from the works of Daniel Quillen; none built yet |
+| [`quillen-bibliography.md`](quillen-bibliography.md) | the works of Daniel Quillen, with what was obtained and read |
 | [`site-wishes.md`](site-wishes.md) | wishes for the site that nobody misses, to strike or take up |
 | [`visualization-ideas.md`](visualization-ideas.md) | interactive pictures, undecided |
 | [`llm-benchmark.md`](llm-benchmark.md) | the atlas as a benchmark for language models, a proposal |
