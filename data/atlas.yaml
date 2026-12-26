@@ -6933,7 +6933,7 @@ references:
     doi: '10.1090/memo/0072'
     read: >-
       Read in a scan: Table 4.1 (the 2-primary stable homotopy of stunted projective spaces $P_n$, by $n$ mod
-      16; the rows $k\geq15$ on p. 7) and the remarks on group extensions (p. 51).
+      16; pp. 6–7), its explanation (p. 5) and the remarks on group extensions (pp. 12 and 51).
   - id: GreenleesQuigley2022
     type: article
     authors:
@@ -28293,6 +28293,61 @@ tables:
       - {source: {s: 13, w: 2}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\pi^s_{11}', plain: 'Z/8 + Z/3 + pi^s_11'}}
       - {source: {s: 12, w: 0}, value: {latex: '\pi^s_{12}', plain: 'pi^s_12'}}
       - {source: {s: 13, w: 1}, value: {latex: '\pi^s_{12}', plain: 'pi^s_12'}}
+  - id: c2_stems_adams_8_11
+    atlas: c2_stable
+    title: $C_2$-equivariant stable stems 15–24, coweights 8 to 11
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\hat\pi^{C_2}_{s,w}$, 2-completed, at the 24 places of the window with $8\leq s-w\leq11$, $15\leq s\leq24$ and $2w-s<5$ that no other source of the atlas reaches. The groups are those over $\mathbb{R}$ in `r_stems_adams_8_11`, carried over by realization. That table is our own conclusion, and nobody has refereed it. As the groups over $C_2$ are finite here, each value is the 2-primary part of the integral group.
+    sketch: >-
+      (1) For $2w-s<5$ and $(s,w)\neq(0,2)$ realization is an isomorphism between the targets of the Adams spectral sequences over $\mathbb{R}$ and over $C_2$ (Belmont, Guillou and Isaksen; rule `bgi_iso`). (2) Both targets are homotopy groups of the 2-completed sphere: over $\mathbb{R}$ by Hu, Kriz and Ormsby, over $C_2$ by Lemma 2.9 of Heller and Ormsby. (3) So the 24 groups of `r_stems_adams_8_11` are $\hat\pi^{C_2}_{s,w}$. (4) The groups $\pi^{C_2}_{s,w}$ are finitely generated, and finite for $s\neq0$, $s\neq w$; completing one gives its 2-primary part. Our step is (2) to (4) and the table over $\mathbb{R}$.
+    techniques: []
+    citations:
+      - {ref: BelmontGuillouIsaksen2020, locator: 'Theorem 1.1(1) (v1, p. 2)', note: 'realization is an isomorphism for 2w − s < 5, (s,w) ≠ (0,2); both sides are the targets of the Adams spectral sequences (p. 1)'}
+      - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574)', note: 'over R the target is the 2-completion'}
+      - {ref: HellerOrmsby2014Galois, locator: 'Proposition 2.8 and Lemma 2.9 (v3, p. 9)', note: 'the HZ/2-completion of a connective C₂-spectrum is its 2-completion'}
+      - {ref: BelmontIsaksen2022, locator: 'Theorems 8.6, 8.13, 9.3, 9.8 and Proposition 9.1 with Tables 12 to 16 (v1, pp. 20–23, 34–35)', note: 'the differentials and hidden extensions over R behind the groups; see `r_stems_adams_8_11`'}
+      - {ref: Mahowald1967Metastable, locator: 'Table 4.1, rows k = 15 to 24 (p. 7); p. 12', role: confirmation, note: 'the kernels of the fixed point map; at (21,10) another extension, at (23,12) another order'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Theorem 1.1 and its proof through Proposition 4.2, Heller–Ormsby's p. 9 and Mahowald's pp. 5 to 7 and 12 were read on the rendered pages; Hu, Kriz and Ormsby as in `bgi_iso`. The table over $\mathbb{R}$ was not derived again. An independent check: for $s\geq2w$ the group is the sum of $\pi^s_{s-w}$ and the kernel of the fixed point map (`fixed_points_split`, `fixed_points_split_2w`), which is $\pi_{s-w}$ of the stunted projective space $P_{-w}$. In Mahowald's Table 4.1, which uses neither $\mathbb{R}$ nor $C_2$, nine of the ten groups of this table with $s\geq2w$ come out exactly, and 13 of the 14 that `dugger_isaksen_iso` carries; the two others, $(21,10)$ and $(14,6)$, have the printed order and another extension by $2$. For $s<2w$ the orders fit, except at $(23,12)$, where the printed order does not fit its neighbours (correction `mahowald_1967_table_4_1_three_entries`). The orders also fit the underlying stems. Tests: `tests/test_c2_stems_from_r.py`.
+    added: '2026-12-26'
+    cells:
+      - {source: {s: 15, w: 7}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {source: {s: 16, w: 8}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {source: {s: 17, w: 9}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {source: {s: 18, w: 10}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {source: {s: 19, w: 11}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {source: {s: 20, w: 12}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {source: {s: 17, w: 8}, value: {latex: '(\mathbb{Z}/2)^{12}', plain: '(Z/2)^12'}}
+      - {source: {s: 18, w: 9}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8'}}
+      - {source: {s: 19, w: 10}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/8 + (Z/2)^5'}}
+      - {source: {s: 20, w: 11}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {source: {s: 21, w: 12}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {source: {s: 22, w: 13}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 18, w: 8}, value: {latex: '(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: '(Z/8)^2 + Z/4 + (Z/2)^3'}}
+      - {source: {s: 19, w: 9}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + Z/4 + (Z/2)^2'}}
+      - {source: {s: 20, w: 10}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + Z/4 + (Z/2)^2'}}
+      - {source: {s: 21, w: 11}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + (Z/2)^3'}}
+      - {source: {s: 22, w: 12}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/4 + (Z/2)^4'}}
+      - {source: {s: 23, w: 13}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}}
+      - {source: {s: 24, w: 14}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {source: {s: 20, w: 9}, value: {latex: '(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{3}', plain: '(Z/8)^2 + (Z/2)^3'}}
+      - {source: {s: 21, w: 10}, value: {latex: '(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: '(Z/8)^2 + Z/4 + Z/2'}}
+      - {source: {s: 22, w: 11}, value: {latex: '(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: '(Z/8)^2 + (Z/2)^2'}}
+      - {source: {s: 23, w: 12}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/32 + Z/8 + (Z/4)^2 + (Z/2)^2'}}
+      - {source: {s: 24, w: 13}, value: {latex: '(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/2', plain: '(Z/8)^2 + Z/2'}}
+    localization:
+      kind: completion
+      at: 2
   - id: mimura_toda_stem_20
     atlas: classical_unstable
     title: 2-primary unstable groups in the 20-stem (Mimura–Toda)
@@ -54791,6 +54846,39 @@ errata:
       date: '2026-12-15'
       note: Guillou–Isaksen's tables read on the rendered pages of arXiv 2404.14627v1, Belmont–Isaksen's Tables 9, 14–16 and §1 in arXiv 2001.03606v1 (rendered page 35, Table 9 and §1 through the text layer), on 2026-12-08. The identification of the two groups is the map rule `bgi_iso`. On 2026-12-15 Mahowald's Table 4.1 read on the page image of p. 7; the computation of the atlas was drafted by Claude. On 2026-12-16 (claude-fable-5-2) the group was computed again, without knowledge of the earlier answers and with the e-invariant as a new argument, with the same result; Figure 14.5 (p. 99) and Mahowald's pp. 7 and 61 read on the page images, Belmont–Isaksen's Table 1 in the text layer. A second Claude session went through the e-invariant argument and Figure 14.5. Until 2026-12-23 this entry was named after Guillou–Isaksen and Belmont–Isaksen and marked resolved, then open until 2026-12-26, because only the atlas's own argument speaks against the table. On 2026-12-26 (claude-opus-5-6) the argument was shortened and its $K$-theoretic part given a source, Balderrama's Table 1 and p. 13, read on the rendered pages; proof in `research/c2-stem-15-8.md`, §4. Since 2026-12-26 marked as concluded by the atlas, no longer as open; Konrad decided this for corrections that our own argument settles.
     added: '2026-12-08'
+  - id: mahowald_1967_table_4_1_three_entries
+    kind: disagreement
+    title: 'Mahowald 1967, Table 4.1: one order too large at $k=23$, $n\equiv4$, and two extensions, at $k=14$, $n\equiv10$ and $k=21$, $n\equiv6$ (16)'
+    statement: >-
+      Table 4.1 gives the 2-primary part of $\pi_{n+k}(P_n)$. **(a)** For $k=23$, $n\equiv4$ mod $16$ it prints $\mathbb{Z}/32\oplus(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^3$, of order $2^{12}$. The exact sequences of $S^n\to P_n\to P_{n+1}$ for $n\equiv3$, from $\pi_{13}=0$ upwards, turn the orders of the columns $3$ and $4$ into the ranks of $\pi_{n+1+k}(P_{n+1})\to\pi^s_k$. With the printed orders the rank is $2^3$ for $k=24$, but $\pi^s_{24}$ has only $2^2$ elements at $2$. With $2^{11}$ in place of $2^{12}$ all ranks fit. The atlas has $\mathbb{Z}/32\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^2$ for $\hat\pi^{C_2}_{23,12}$, of order $2^{14}$, and by our argument the fixed point map sends it onto $\mathbb{Z}/8\subset\pi^s_{11}$ (`research/ext-r-groups.md`, rule 6); so the kernel, which is the group of the table, has order $2^{11}$.
+
+
+      **(b)** For $k=14$, $n\equiv10$ and $k=21$, $n\equiv6$ it prints $(\mathbb{Z}/2)^3$ and $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^3$. By our groups at $(14,6)$ and $(21,10)$ they are $\mathbb{Z}/4\oplus\mathbb{Z}/2$ and $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2$, of the same orders: on the last page of the Adams spectral sequence over $\mathbb{R}$ twice the class $\tau^2h_3^2$ is $\tau^2h_0h_3^2$, and twice $\tau^2h_2^2h_4$ is $\rho^2\tau h_4c_0$, neither of them $0$. The memoir warns that not all group extensions are settled, "particularly" in this table.
+    sources:
+      - ref: Mahowald1967Metastable
+        locator: Table 4.1 (pp. 6–7), rows $k=13$ to $24$, columns $3$ and $4$; row $14$, column $10$; row $21$, column $6$
+        says: the printed groups
+      - ref: Mahowald1967Metastable
+        locator: §4 (pp. 5, 12)
+        says: how to read the table; not all group extensions are settled
+    about:
+      - {atlas: c2_stable, source: {s: 14, w: 6}}
+      - {atlas: c2_stable, source: {s: 21, w: 10}}
+      - {atlas: c2_stable, source: {s: 23, w: 12}}
+    resolution:
+      state: resolved
+      text: >-
+        Concluded here. In (a) the printed orders contradict each other, whatever our groups are; that the entry $k=23$ is the wrong one is our conclusion. (b) rests on `r_stems_adams_8_11`, whose argument is ours. Nobody has refereed either.
+      by:
+        - {ref: BelmontIsaksen2022, locator: 'Tables 12 to 16 (v1, pp. 34–35)'}
+      basis: atlas
+    atlas_choice: The atlas keeps its own groups, `c2_stems_adams_8_11` and, at $(14,6)$, `r_stems_adams_8_11`.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: The table read on the rendered pages of a scan. The calculation with the exact sequences is in `tests/test_c2_stems_from_r.py`.
+    added: '2026-12-26'
   - id: iriye_1982_theorem_1_9_x
     kind: misprint
     title: 'Iriye 1982, Theorem 1.9 x): the second index $-32+15$ should be $-32n+15$'
