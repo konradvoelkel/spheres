@@ -5,6 +5,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- **Five stable stems concluded here:** $\pi^s_{85}$, $\pi^s_{93}$, $\pi^s_{94}$, $\pi^s_{109}$ and $\pi^s_{110}$ as whole groups, by our own arguments from published tables and our own computations, unrefereed and marked as such (`research/stems-push.md`). Stem 86 is argued too but waits for one hidden 2-extension.
 - **Smaller upper bounds for 20 of the 2-primary stable stems 152 to 176**, for example $2^{67}$ instead of $2^{77}$ in stem 158 and $2^{71}$ instead of $2^{79}$ in stem 159 ([`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/#bounds)); no bound rises. The table of
   [`algnov`](https://github.com/konradvoelkel/algnov) goes to stem 180 now (before: 150). For its differentials beyond stem 120 we know no published table to compare with. What was checked: `research/stem-bounds.md` §4.
 - **118 more unstable groups, of which only the order was known**: 57 just before the stable range in the stems 35 to 87 (after Thomeier, 1966), among them the three next to the Kervaire class in stem 62, and 61 at the prime 3 in the stems 58 to 78
@@ -13,7 +14,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   computations of Lin, Wang and Xu. In stem 32 the last two names of Miyauchi and Mukai are matched with ours, by an argument of our own.
 - **Stable stems over ℝ**: 22 groups and 24 orders in the stems 14 to 26 of Milnor–Witt degrees 8 to 11, where the atlas had nothing. Our program now computes all products in Ext over ℝ and, with the published differentials and extensions of Belmont and Isaksen, the
   last page of the Adams spectral sequence. It reproduces the 95 groups known before.
-- **Stable stems beyond 90, at the prime 2.** The order in stem 94 is $2^7$, by an argument of ours that nobody has refereed. For 48 of the stems 91 to 173 the range is narrower: the image of J, what $tmf$ sees, $\theta_6$ and $\eta_7$ now count at the lower end.
+- **Stable stems beyond 90, at the prime 2.** The order at 2 in stem 94 is $2^7$, by an argument of ours that nobody has refereed; the group rests on it. For 48 of the stems 91 to 173 the range is narrower: the image of J, what $tmf$ sees, $\theta_6$ and $\eta_7$ now count at the lower end.
   `research/stems-beyond-90.md` lists for every stem from 94 to 127 which differentials are open.
 - The 144-periodic families of elements of order 3 now cover 35 classes of stems (31 before), with Carrick and Davies as the source for the new ones; in the stems ≡ 3 mod 4 they lie outside the image of J.
 - **The documents put in order, so that people can maintain the atlas without an assistant.** New: `docs/MAINTENANCE.md` (release, deploy, go back, raise the pins, recover), `data/ext/README.md` (how each computed table was made),
@@ -46,6 +47,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - **The homotopy groups of $F_4$ in degrees 1 to 5 proved in Lean**: $\pi_3=\mathbb{Z}$, the other four $0$, eleven cells. Down a chain of stabilizers from $F_4$ to $G_2$, whose orbits have no homotopy up to degree 6; on the way, $F_4$ acts
   transitively on the Cayley plane, and the Cayley plane is 7-connected.
 - A second reading of the 131 stable cells over $\mathbb{R}$ carried over from $C_2$ and of the 68 bounds for the stems 91 to 158 that use tmf: no value and no bound changes; sources, wording and one gap in a lemma corrected (`docs/VERIFICATION.md`).
+- **Lean: TauCeti `main-2026-12-25`** (before: `main-2026-12-24`), the same mathlib and Lean; one lemma of ours dropped for TauCeti's more general one, no statement changed. `scripts/tauceti_pin.py` compares two nightlies with our library: the imported modules that changed,
+  new names that we have too, the commits near the atlas (also those from TauCeti's own server, which `tauceti_survey.py` does not see).
 - **Lean: TauCeti `main-2026-12-24`**, mathlib `3b556f8`, Lean `v4.38.0-rc2` (before: `main-2026-12-20`, `59eeb89`, `v4.38.0-rc1`). One file of ours changed: an import added, a lemma dropped for TauCeti's of the same name; no
   statement changed, all 162 proofs stand. mathlib's docstrings are in Verso from here on. TauCeti now has the dual Steenrod algebra too, as a Hopf algebra
   (`research/lean-upstream.md`, "Since the pin of 2026-12-24").

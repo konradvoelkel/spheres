@@ -292,11 +292,12 @@ Needs Konrad:
 - [ ] Ext in Lean beyond t ≤ 30 (over ℂ, classical, modulo τ): the fast check (`MotivicBitCheck.lean`) stops at 30 because it encodes ξ₁ to ξ₄ only. Next: a fifth variable, rows by weight and
   only modulo τ, one proof per degree; from t = 34 on `pairCheck` must allow units with a higher power of τ. The plan and the measurements are in `research/verified-programs.md` §7.
 - [ ] Bounds for the stems 91 to 176 (`research/stem-bounds.md`): products of known families as further lower bounds. The argument for the stems 94 and 103 (§6 there) is not refereed.
-- [ ] The stems 94 to 127 one by one, from the data set of Lin, Wang and Xu (ranges: `/ext/large/#ranges`): what is open in stem 93 are three questions on multiplication by 2; in 98, 101,
-  104, 105 and 123 one factor 2 of the order, each one differential, and in 94 the group (its order is known) (`research/stems-beyond-90.md`, "One open factor 2"). Settle them, and for the 3-primary part beyond stem 106 (upper bounds to stem 158: `research/odd-primes.md` §3, shown on `/ext/odd/3/`). The tables of `/ext/odd/` are from runs of up to 11 minutes (`data/ext/README.md`); the runs of an hour and 32 GB per prime are to be done when the machine is free. Open there for Konrad (§4): the bounds as cells, Table A3.5 to stem 1000 as entries, two entries for `/corrections/`, publishing `oddnov`.
+- [ ] The stems 95 to 127 one by one, from the data set of Lin, Wang and Xu (ranges: `/ext/large/#ranges`): in 98, 101,
+  104, 105 and 123 one factor 2 of the order, each one differential, (`research/stems-beyond-90.md`, "One open factor 2"). Settle them, and for the 3-primary part beyond stem 106 (upper bounds to stem 158: `research/odd-primes.md` §3, shown on `/ext/odd/3/`). The tables of `/ext/odd/` are from runs of up to 11 minutes (`data/ext/README.md`); the runs of an hour and 32 GB per prime are to be done when the machine is free. Open there for Konrad (§4): the bounds as cells, Table A3.5 to stem 1000 as entries, two entries for `/corrections/`, publishing `oddnov`.
+- [ ] The push for new stems, `research/stems-push.md`: 85, 93, 94, 109 and 110 are in the atlas as concluded here (ours, unrefereed). Open: stem 86, is $\nu^2\{\Delta^2d_1\}$ divisible by 2 (§5); 98 and 105 conditional on one hidden extension each (§6); 101, 104, 108 (§6); stem 273 at 3 (§7).
 - [ ] From Ext to the stems by rules (`research/stems-procedure.md` §7, rows 3 to 5): the full Leibniz rule with all classical $d_2$ (needs a longer product table, a run to ask for), differentials from hidden extensions in $C\tau$,
   extensions as facts that rule E reads (`research/tau-extensions.md` §7), what the extensions beyond stem 90 say about the stems. The arguments there and rule F (§5) need a reader, and rule F a source over $\mathbb{C}$ for $2\theta_4=0$.
-- [ ] Later (Konrad, 2026-12-24): a general engine for several spectra, `research/several-spectra-plan.md`; first read arXiv 2412.10876. When to begin is in its §2.
+- [ ] The general engine for several spectra (`research/several-spectra-plan.md`): stages 0 to 3 built, the engine is the reference; of stage 4 the cofibre of σ is computed and left out of the standard run for now (§12). The rest waits for Konrad.
 - [ ] Lean: `fixed_points_split` ($s>2w$) by the section $F(t,u,v)=f(t,u)\wedge f(t,v)$, additive because $t$ is shared (sharing more coordinates gives
   the smaller weights; needed at one stage past Freudenthal's range only), and `fixed_points_onto_2w` by $f\wedge f$ in the same file. To build:
   $S^n\wedge S^n$ with the swap as $S^{2n,n}$, and the degree of the diagonal on fixed points.
@@ -358,7 +359,7 @@ Needs Konrad:
   equivariant mapping space belongs in `Topology/Homotopy/Equivariant`.
 - [ ] Lean on TauCeti (SPEC §5.4): move the nightly tag when TauCeti's
   HomotopySpheres roadmap lands the stems 1–6 (9.1–9.4) or the seventh stem (9A.1), and prove the matching cells. If it lands Freudenthal (3A.4), compare with `Freudenthal.lean` and keep one proof.
-- [ ] `scripts/tauceti_survey.py` sees GitHub's pull requests only; let it read the commits between two tags too (`research/lean-plan.md` §6).
+- [ ] For later (Konrad, 2026-12-26): a daily run of `scripts/tauceti_pin.py` that only reports what is new in TauCeti. Until then it is run on request.
 - [ ] Lean, the formalized Stacks project: not a dependency; re-check when
   it publishes tags and an olean cache, or shares a mathlib commit with a TauCeti tag.
 - [ ] Lean: mathlib asks for the `module` keyword in importing files (warning only); adopt when stubs need `public` exports.

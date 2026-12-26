@@ -453,3 +453,25 @@ Page images unless "text layer" is said. No proof was checked.
 - **Dupont** (arXiv 2404.03770v2), pp. 19–20 on the page images: Theorem 5.1 (the regulator and $\zeta_F(n)$), (26), (29): over a number field $K_{2n-i}\otimes\mathbb{Q}$ has a piece of weight $n$ only for $i=1$. Used with **Déglise–Fasel–Khan–Jin**, Corollary 6.2 (read 2026-12-05), for
   `dfjk_rational_stems_spec_z` (now $\mathbb{Q}$ in $(s,w)=(-1,-n)$, $n\ge3$ odd) and the new `dfjk_rational_stems_spec_z_zero`. The steps that are ours are named in the entries. Borel's papers were not read.
 - **Deligne–Goncharov** (arXiv math/0302267v2), (2.1.3), text layer; **Ravenel 2003**, Theorems 5.2.6 and 5.3.7, text layer; **Morava** (arXiv math/0306151v3, §4.2; arXiv 0908.3124v1, §1), text layer: only for the essay `two-halves-of-zeta`.
+
+## Log, 2026-12-26 (Claude, the stems 85, 93, 94, 109 and 110; the push for new stems, `research/stems-push.md`)
+
+Five new entries with `conclusion: atlas`: `classical_stable_pi_85`, `classical_stable_pi_93`, `classical_stable_pi_94`, `classical_stable_pi_109`, `classical_stable_pi_110`. No source states these
+groups; each is the atlas's own argument, unrefereed, written up in `research/stems-push.md` §2 to §4 and §6. Konrad decided on 2026-12-26 that such results enter as
+"concluded here". The cited statements were read at their locators by the readers of the push (background workers of one session, each with its own scripts), and
+checked again by a second reader:
+
+- Isaksen–Wang–Xu (2001.04511v3): Table 1, rows 85 and 93; Table 9, row (85, 6, 44); Table 17; Lemma 5.26 with its proof and Remark 5.27 (the lemma labels its class
+  (85, 6, 45); the weight is 44, a misprint); Lemma 5.65; Lemma 5.83; Corollary 6.2; Proposition 7.16. Text layer, with the page images for the tables.
+- Burklund–Isaksen–Xu (2408.00987v1): Proposition 3.29 and Remark 3.30 (p. 20).
+- Wang–Xu (1601.02184v4): Corollary 1.10 and its proof (pp. 3–4): $\theta_5$ lies in the strictly defined bracket $\langle2,\theta_4,\theta_4,2\rangle$, by Moss's theorem.
+  Read on 2026-12-26 in the text layer of the arXiv version; the Annals version was not compared.
+- Belmont–Shimomura (2109.01059v2): Table 1, Lemmas 3.4, 4.3 and 5.6, Theorem 5.1 with its proof.
+- Lin–Wang–Xu, the dataset: read by scripts from the archive logged on 2026-12-15; on 2026-12-26 the full record was fetched from the Zenodo API (record 14875701, the
+  latest version of 14272279, checksums as given there); the files read before are byte-identical.
+- **Our own steps.** All five arguments (§2 to §4 and §6 of the note). The $E_2$ terms at 3 from the atlas's table `adams-novikov-3`, checked against Belmont–Wang's data. The
+  motivic groups from `motivic-c-large`, the groups of the cofibre of τ from `algnov`.
+- **Stem 94.** Read for it: the proof of Lemma 6.26 of Isaksen–Wang–Xu (the shuffle), text layer; the dataset's rows for the sphere in the stems 92 to 95 and for the cofibre of η in 94 and 95.
+  That $\Delta^3h_2c_1$ is not hit is `research/stem-bounds.md` §6. The $d_3$ in the cofibre of η was followed in the proof table back to a $d_3$ of the sphere, not computed again.
+- **Not entered:** stem 86. Its argument needs that the class $\Delta^2t\cdot\bar h_1$ at (86, 15) survives in the Adams spectral sequence of the Moore spectrum; the full
+  dataset leaves the differential $d_4$ on the generator at (87, 11) undetermined.

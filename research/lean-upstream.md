@@ -101,7 +101,7 @@ the use of AI is named in the pull request.
 (mathlib of 2026-11-30, TauCeti of 2026-12-06) to 2026-12-20 (TauCeti `main-2026-12-17`, mathlib `b19a33d`). TauCeti grows
 daily: search the current versions again before a pull request. Not every new file is general; the files with nothing to
 offer are listed at the end, with the duplicates of library lemmas found on the way. What the two pins since then mean for our
-files is in "Since the pin of 2026-12-20" and "Since the pin of 2026-12-24".
+files is in "Since the pin of 2026-12-20", "Since the pin of 2026-12-24" and "Since the pin of 2026-12-25".
 
 ## `ForMathlib/`
 
@@ -235,6 +235,19 @@ headers of the new files near the atlas. A duplicate under another name can have
 
 What an open item could use: the James reduced product as a CW complex, the connectivity of its stages and their relative homology
 ([7761895](https://github.com/TauCetiProject/TauCeti/commit/7761895112), [9884e91](https://github.com/TauCetiProject/TauCeti/commit/9884e912a5), [41c8218](https://github.com/TauCetiProject/TauCeti/commit/41c8218308)). They are steps towards `J(Sⁿ) ≃ ΩSⁿ⁺¹` and an EHP sequence, which is still not there.
+
+## Since the pin of 2026-12-25
+
+Read on 2026-12-26 in TauCeti `main-2026-12-25` (rev `f4d86a5`; mathlib and Lean unchanged) with `scripts/tauceti_pin.py`: 2,191 commits, 34 of the
+229 modules we import changed, none deleted or renamed. 85 new names agree with one of ours in the last two components. One is a
+duplicate: `continuous_comp_curry` (`Theory/Equivariant/EquivariantMapping.lean`), which TauCeti has for every locally compact family of maps
+(`ContinuousMap.continuous_comp_curry`, `Topology/CompactOpen.lean`); ours was the case of a homotopy. **Dropped**. What an open item could use:
+
+- the mod $p$ Steenrod algebra at an odd prime with its Adem relations ([366605a](https://github.com/TauCetiProject/TauCeti/commit/366605aa93b)), and finite quotients of the Milnor Hopf
+  algebra ([0ab21d4](https://github.com/TauCetiProject/TauCeti/commit/0ab21d49244));
+- Whitehead's theorem for abelian spaces ([7deb510](https://github.com/TauCetiProject/TauCeti/commit/7deb51067ca));
+- $K_2$ of a finite field is trivial ([41b5440](https://github.com/TauCetiProject/TauCeti/commit/41b54405d11));
+- the group schemes $\operatorname{GPin}(q)$ and $\operatorname{GSpin}(q)$ ([5bafd70](https://github.com/TauCetiProject/TauCeti/commit/5bafd70dcab)).
 
 ## New files with nothing general (2026-12-20)
 
