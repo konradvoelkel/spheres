@@ -27,7 +27,7 @@ export const ATLAS_BUTTON = {
   c2_spin: ["Spin(n)", "C₂"],
   c2_sp: ["Sp(n)", "C₂"],
   c2_exceptional: ["G₂ to E₈", "C₂"],
-  classical_spectra: ["ko, ku, tmf", "classical"],
+  classical_spectra: ["ko, ku, tmf, K(1)", "classical"],
 };
 
 // The groups in three rows, one for each theory: split, with an involution, compact; Spin stands above SO(n). [column, row]; on a

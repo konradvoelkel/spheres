@@ -176,8 +176,11 @@ EDGES: dict[tuple[str, ...], tuple[list[Any], list[Any]]] = {
         [(2, 0), (4, 3), (6, 1), (7, 1), (8, 1)],
         [(1, 3), (3, 3), (5, 3), (9, 3), (2, -1)],
     ),
-    # by number: ko, ku, tmf; the degree may be negative
-    ("classical_spectra",): ([(1, 0), (2, 3), (3, -1)], [(0, 1), (4, 1)]),
+    # by number: ko, ku, tmf, 100 + p for the K(1)-local sphere at p; the degree may be negative
+    ("classical_spectra",): (
+        [(1, 0), (2, 3), (3, -1), (102, -1), (107, 0)],
+        [(0, 1), (4, 1), (100, 1), (111, 1)],
+    ),
     # the split groups: any size for SL, even sizes for Sp, the ranks for the exceptional ones
     ("motivic_sl",): (
         [(1, 0, 0), (2, 1, 1), (INFTY, 3, 0)],
@@ -274,6 +277,10 @@ IMAGES: dict[tuple[str, str], Any] = {
     ("unit_ko", "classical_stable"): ({"e": 1}, {"k": 3}),
     ("unit_ku", "classical_stable"): ({"e": 2}, {"k": 3}),
     ("unit_tmf", "classical_stable"): ({"e": 3}, {"k": 3}),
+    **{
+        (f"unit_k1_{p}", "classical_stable"): ({"e": 100 + p}, {"k": 3})
+        for p in (2, 3, 5, 7)
+    },
     ("complexification", "classical_spectra"): None,  # from ko only
     ("tmf_to_ko", "classical_spectra"): ({"e": 1}, {"k": 7}),
     **{("stabilization", g): ({"n": INFTY}, {"i": 7}) for g in GROUPS},

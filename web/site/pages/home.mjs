@@ -125,7 +125,7 @@ page("/", {
     (LEAN_PROOFS ? `, and ${fmtN(LEAN_PROOFS)} of these statements are proved` : "") +
     ".</p>\n" +
     "<h2>The atlases</h2>\n" +
-    '<p class="lede">Three of them hold the homotopy of the groups acting on spheres, SU(n), SO(n) and Sp(n), and one that of the exceptional groups G₂, F₄, E₆, E₇ and E₈. Four more hold the motivic homotopy of the split groups over a field: SLₙ, Spinₙ, Spₙ and the exceptional ones. Four have the same groups over the complex numbers, with complex conjugation as an action of C₂. The last one has the homotopy of other spectra than the sphere: ko, ku and tmf.</p>\n' +
+    '<p class="lede">Three of them hold the homotopy of the groups acting on spheres, SU(n), SO(n) and Sp(n), and one that of the exceptional groups G₂, F₄, E₆, E₇ and E₈. Four more hold the motivic homotopy of the split groups over a field: SLₙ, Spinₙ, Spₙ and the exceptional ones. Four have the same groups over the complex numbers, with complex conjugation as an action of C₂. The last one has the homotopy of other spectra than the sphere: ko, ku, tmf and the K(1)-local sphere.</p>\n' +
     `${CONCEPT_MAP}\n` +
     '<div class="cards atlases">' +
     ATLAS_ORDER.map((id) => atlases[id])

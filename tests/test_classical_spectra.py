@@ -1,4 +1,4 @@
-"""The homotopy groups of ko, ku and tmf (SPEC §13.40), against the theorems they are written out from.
+"""The homotopy groups of ko, ku, tmf and the K(1)-local sphere (SPEC §13.40), against the theorems they are written out from.
 
 tmf: the free parts at 2, at 3 and integrally against the dimensions of the spaces of modular forms; the torsion at 2 against
 the self-duality of its B-power torsion (Behrens-Mahowald-Quigley, Remark 1.3: centred in dimension 85); the integral
@@ -139,3 +139,76 @@ def test_stable_stems_are_large_enough() -> None:
             assert order(part(tors, p)) % order(there[k][1]) == 0, k
             seen += 1
     assert seen > 20
+
+
+def valuation(p: int, n: int) -> int:
+    v = 0
+    while n % p == 0:
+        n, v = n // p, v + 1
+    return v
+
+
+def k1_local(p: int, k: int) -> tuple[int, int]:
+    """Rank over ℤ_p and order of the torsion of π_k(L_{K(1)}S), from the fibre sequence L_{K(1)}S → KO_p → KO_p with
+    the second map ψ^r - 1: r^(2j) - 1 on π_{4j}, and 0 on the groups of order 2."""
+    r = (
+        3 if p != 3 else 2
+    )  # generates the units of ℤ/p² for p = 3, 5, 7, and ℤ_2^× up to sign
+
+    def kernel_cokernel(n: int) -> tuple[tuple[int, int], tuple[int, int]]:
+        if p == 2 and n % 8 in (1, 2):
+            return (0, 2), (0, 2)
+        if n % 4:
+            return (0, 1), (0, 1)
+        if n == 0:
+            return (1, 1), (1, 1)
+        # r^(-m) - 1 is a unit times r^m - 1
+        return (0, 1), (0, p ** valuation(p, r ** (abs(n) // 2) - 1))
+
+    (rank, tors), (rank1, tors1) = (
+        kernel_cokernel(k)[0],
+        kernel_cokernel(k + 1)[1],
+    )
+    return rank + rank1, tors * tors1
+
+
+@pytest.mark.parametrize("p", [2, 3, 5, 7])
+def test_k1_local_sphere_has_the_orders_of_the_fibre_sequence(p: int) -> None:
+    atlas, table = real_atlas(), real_table()
+    for k in range(-18, 192):
+        v = atlas.group_value(
+            table,
+            "classical_spectra",
+            cell_key({"e": 100 + p}, {"k": k}),
+            "integral",
+        )
+        assert v is not None, k
+        rank, tors = group(v["plain"].replace(f"Z_{p}", "Z"))
+        assert (rank, order(tors)) == k1_local(p, k), k
+
+
+@pytest.mark.parametrize("p", [2, 3, 5, 7])
+def test_stems_are_at_least_the_k1_local_groups(p: int) -> None:
+    """The unit map is split onto in degrees k ≥ 2: every cyclic summand of the target fits into the stem."""
+    atlas, table = real_atlas(), real_table()
+    seen = 0
+    for k in range(2, 91):
+        v = atlas.group_value(
+            table, "classical_stable", cell_key({}, {"k": k}), "integral"
+        )
+        if v is None or not re.fullmatch(r"[Z/0-9 +()^]+", v["plain"]):
+            continue
+        if (v["cand"].localization or {"at": p}).get("at") != p:
+            continue
+        have = part(group(v["plain"])[1], p)
+        want = atlas.group_value(
+            table,
+            "classical_spectra",
+            cell_key({"e": 100 + p}, {"k": k}),
+            "integral",
+        )
+        assert want is not None
+        # the image of J is a direct summand, so its cyclic summands are among those of the stem
+        assert group(want["plain"])[1] <= have, k
+        seen += 1
+    assert seen > 50

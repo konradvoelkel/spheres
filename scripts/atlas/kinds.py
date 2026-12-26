@@ -180,6 +180,10 @@ SPECTRA: dict[int, tuple[str, str]] = {
     1: (r"\mathrm{ko}", "ko"),
     2: (r"\mathrm{ku}", "ku"),
     3: (r"\mathrm{tmf}", "tmf"),
+    **{
+        K1_LOCAL + p: (rf"L_{{K(1)}}\mathbb{{S}}_{{({p})}}", f"K(1), p={p}")
+        for p in (2, 3, 5, 7)
+    },
 }
 _SPECTRUM_ROW = {e: row for row, e in enumerate(SPECTRA, start=1)}
 

@@ -23,7 +23,7 @@ export const familyOf = (aid) =>
  *  split groups over a field, SLₙ, Spₙ, G₂ to E₈ (§13.54), Spinₙ (§13.56), and the compact groups with an involution (§13.57). */
 export const isGroupAtlas = (aid) =>
   /^(classical_(su|so|sp)|exceptional|motivic_(sl|sp|spin|exceptional)|c2_(su|spin|sp|exceptional))$/.test(aid);
-/** The atlases of spectra other than the sphere: ko, ku, tmf (SPEC §13.40). Their groups are stable, and so is their sign. */
+/** The atlases of spectra other than the sphere: ko, ku, tmf and the K(1)-local sphere (SPEC §13.40). Their groups are stable, and so is their sign. */
 export const isSpectra = (aid) => aid.endsWith("_spectra");
 /** The atlases of spheres: these the site counts. */
 export const isSphereAtlas = (aid) => !isGroupAtlas(aid) && !isSpectra(aid);
@@ -93,7 +93,7 @@ export function frame(aid, name, html) {
   return (
     `<div class="frame" data-kind="${kindOf(aid)}" style="--n:${bars.length}"><div class="rails" aria-hidden="true">` +
     bars.map((t, i) => `<i style="--i:${i};--c:var(--t-${t})"></i>`).join("") +
-    `</div><span class="plate" aria-hidden="true">${name.replace(/η|\(n\)|ko, ku, tmf/g, "<span>$&</span>")}</span>\n${html}\n</div>`
+    `</div><span class="plate" aria-hidden="true">${name.replace(/η|\(n\)|ko, ku, tmf,?/g, "<span>$&</span>")}</span>\n${html}\n</div>`
   );
 }
 

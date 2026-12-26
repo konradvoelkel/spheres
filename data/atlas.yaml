@@ -191,9 +191,9 @@ atlases:
     kind: classical_spectra
     path: classical-spectra
     description: >-
-      Homotopy groups of the connective spectra $\mathrm{ko}$ and $\mathrm{ku}$ (real and complex $K$-theory) and $\mathrm{tmf}$ (topological modular forms); one row per spectrum. Each receives the unit map from the sphere spectrum, $\pi^s_k\to\pi_k(E)$.
+      Homotopy groups of the connective spectra $\mathrm{ko}$ and $\mathrm{ku}$ (real and complex $K$-theory) and $\mathrm{tmf}$ (topological modular forms), and of the $K(1)$-local sphere $L_{K(1)}\mathbb{S}$ at the primes $2$, $3$, $5$ and $7$. One row per spectrum. Each receives the unit map from the sphere spectrum, $\pi^s_k\to\pi_k(E)$.
     bases: [integral, two_primary, three_primary]
-    display: {k_min: -4, k_max: 191}
+    display: {k_min: -18, k_max: 191}
 vocabularies:
   bases:
     - id: perfect_field
@@ -2174,6 +2174,58 @@ vocabularies:
         $q_0\colon\pi_k(\mathrm{tmf})\to\pi_k(\mathrm{ko})$, induced by a map of ring spectra that sends the modular form $c_4$ to the Bott class and $\Delta$ to $0$. The source has it after localization or completion at $2$.
       citations:
         - {ref: BrunerRognes2021, locator: '§9.3 and Proposition 9.21 (p. 333)', note: 'q₀: tmf → ko, 2-localized or 2-completed; B ↦ B, C ↦ −AB, and B_k, C_k, D_k, M ↦ 0'}
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26'}
+    - id: unit_k1_2
+      label: Unit map to the $K(1)$-local sphere at $p=2$
+      kind: unit_k1_2
+      from: classical_stable
+      to: classical_spectra
+      requires_property: null
+      to_base: integral
+      description: >-
+        Induced by the localization $\mathbb{S}\to L_{K(1)}\mathbb{S}$ at the first Morava $K$-theory of the prime $2$: $\pi^s_k\to\pi_k(L_{K(1)}\mathbb{S})$. It keeps the $v_1$-periodic part of the stem.
+      citations:
+        - {ref: Bousfield1979, locator: 'Theorem 4.3 (p. 268) and proof of Corollary 4.7 (p. 269)', note: 'the localization of S at K-theory with coefficients ℤ/p is the fibre of a map KO_p → KO_p'}
+        - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26'}
+    - id: unit_k1_3
+      label: Unit map to the $K(1)$-local sphere at $p=3$
+      kind: unit_k1_3
+      from: classical_stable
+      to: classical_spectra
+      requires_property: null
+      to_base: integral
+      description: >-
+        Induced by the localization $\mathbb{S}\to L_{K(1)}\mathbb{S}$ at the first Morava $K$-theory of the prime $3$: $\pi^s_k\to\pi_k(L_{K(1)}\mathbb{S})$. It keeps the $v_1$-periodic part of the stem.
+      citations:
+        - {ref: Bousfield1979, locator: 'Theorem 4.3 (p. 268) and proof of Corollary 4.7 (p. 269)', note: 'the localization of S at K-theory with coefficients ℤ/p is the fibre of a map KO_p → KO_p'}
+        - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26'}
+    - id: unit_k1_5
+      label: Unit map to the $K(1)$-local sphere at $p=5$
+      kind: unit_k1_5
+      from: classical_stable
+      to: classical_spectra
+      requires_property: null
+      to_base: integral
+      description: >-
+        Induced by the localization $\mathbb{S}\to L_{K(1)}\mathbb{S}$ at the first Morava $K$-theory of the prime $5$: $\pi^s_k\to\pi_k(L_{K(1)}\mathbb{S})$. It keeps the $v_1$-periodic part of the stem.
+      citations:
+        - {ref: Bousfield1979, locator: 'Theorem 4.3 (p. 268) and proof of Corollary 4.7 (p. 269)', note: 'the localization of S at K-theory with coefficients ℤ/p is the fibre of a map KO_p → KO_p'}
+        - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26'}
+    - id: unit_k1_7
+      label: Unit map to the $K(1)$-local sphere at $p=7$
+      kind: unit_k1_7
+      from: classical_stable
+      to: classical_spectra
+      requires_property: null
+      to_base: integral
+      description: >-
+        Induced by the localization $\mathbb{S}\to L_{K(1)}\mathbb{S}$ at the first Morava $K$-theory of the prime $7$: $\pi^s_k\to\pi_k(L_{K(1)}\mathbb{S})$. It keeps the $v_1$-periodic part of the stem.
+      citations:
+        - {ref: Bousfield1979, locator: 'Theorem 4.3 (p. 268) and proof of Corollary 4.7 (p. 269)', note: 'the localization of S at K-theory with coefficients ℤ/p is the fibre of a map KO_p → KO_p'}
+        - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
       verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26'}
   sheaves:
     - id: KMW
@@ -4782,10 +4834,10 @@ references:
     pages: 257–281
     doi: 10.1016/0040-9383(79)90018-1
     contains: >-
-      Corollary 4.5 (p. 269): $\mathbb{Z}_{(2)}\otimes\pi_iS_K$ is $\mathbb{Z}/2^v$ for $i\equiv7\pmod8$,
-      $i\neq-1$, where $i+1=q2^{v-1}$ with $q$ odd (credited to Adams–Baird and Ravenel).
+      §4, the localization at complex $K$-theory: the unit map of the sphere is a split epimorphism onto the homotopy of the connective image-of-$J$ spectrum in positive degrees (proof of Proposition 4.2, p. 268); the localization as a fibre (Theorem 4.3, p. 268); the groups $\mathbb{Z}_{(p)}\otimes\pi_iS_K$ for every prime (Corollary 4.5, p. 269, credited to Adams–Baird and Ravenel): for $p=2$ and $i\equiv7\pmod8$,
+      $i\neq-1$, the group is $\mathbb{Z}/2^v$, where $i+1=q2^{v-1}$ with $q$ odd.
     read: >-
-      Read: Corollary 4.5 (p. 269), in the journal version.
+      Read: Propositions 2.5 and 2.11 (pp. 262–263) and pp. 267–269, in the journal version.
   - id: Kylling2015
     type: thesis
     authors: [Jonas Irgens Kylling]
@@ -5242,6 +5294,16 @@ references:
     read: >-
       Read as arXiv v2 (5 Sep 2025, dated 8 September 2025 on p. 1), pp. 1–8 and 21–27; page numbers are those
       of that version.
+  - id: BarthelBeaudry2019
+    type: preprint
+    authors: [Tobias Barthel, Agnès Beaudry]
+    title: Chromatic structures in stable homotopy theory
+    year: 2019
+    arxiv: '1901.09004'
+    contains: >-
+      A survey. §4.3: the homotopy groups of the $K(1)$-local sphere at odd primes and at $2$ (display after (4.12), p. 33), and the comparison with the localization at $E(1)$ (p. 34).
+    read: >-
+      Read as arXiv v2: §4.3, pp. 33–34. The rest was not read.
   - id: BehrensMahowaldQuigley2020
     type: article
     authors: [Mark Behrens, Mark Mahowald, J. D. Quigley]
@@ -8642,6 +8704,47 @@ rules:
       note: >-
         Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
     added: '2026-12-26'
+  - id: k1_two_zero
+    atlas: classical_spectra
+    title: '$\pi_k(L_{K(1)}\mathbb{S})=0$ at $p=2$ for $k\equiv4,5,6\pmod8$'
+    kind: vanishing
+    where: e == 102 and (k % 8 == 4 or k % 8 == 5 or k % 8 == 6)
+    base: {id: integral}
+    status: proved
+    statement: >-
+      At the prime $2$, $\pi_k(L_{K(1)}\mathbb{S})=0$ for $k\equiv4,5,6\pmod8$, in particular for $k=-2$. The localization at $E(1)$ is another spectrum: $\pi_{-2}(L_{E(1)}\mathbb{S})\cong\mathbb{Q}/\mathbb{Z}_{(2)}$, and $\pi_{-1}(L_{E(1)}\mathbb{S})=0$, where $\pi_{-1}(L_{K(1)}\mathbb{S})\cong\mathbb{Z}_2$.
+    techniques: []
+    citations:
+      - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
+      - {ref: Bousfield1979, locator: 'Corollary 4.5 (p. 269)', role: confirmation, note: 'the same finite groups, for the localization at K'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages. Barthel–Beaudry print the list for $L_{K(1)}S^0$ without a proof that the extensions in the degrees $1$ mod $8$ split; Bousfield states the same finite groups for the localization at $K$ and refers to Adams for the proof.
+    added: '2026-12-26'
+  - id: k1_odd_zero
+    atlas: classical_spectra
+    title: '$\pi_k(L_{K(1)}\mathbb{S})=0$ at an odd prime $p$ outside the degrees $0$ and $2(p-1)j-1$'
+    kind: vanishing
+    where: e >= 103 and k != 0 and (k + 1) % (2 * (e - 101)) != 0
+    base: {id: integral}
+    status: proved
+    statement: >-
+      At an odd prime $p$, $\pi_k(L_{K(1)}\mathbb{S})=0$ unless $k=0$ or $k\equiv-1\pmod{2(p-1)}$, in particular for $k=-2$. The localization at $E(1)$ is another spectrum: $\pi_{-2}(L_{E(1)}\mathbb{S})\cong\mathbb{Q}/\mathbb{Z}_{(p)}$, and $\pi_{-1}(L_{E(1)}\mathbb{S})=0$.
+    techniques: []
+    citations:
+      - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
+      - {ref: Bousfield1979, locator: 'Corollary 4.5 (p. 269)', role: confirmation, note: 'the same finite groups, for the localization at K'}
+      - {ref: Ravenel1984, locator: 'Remark 8.12 (p. 392)', role: confirmation, note: 'p odd: π₀ = π₋₁ = ℤ_p, π₋₂ = 0, the other groups as for L₁S⁰'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages.
+    added: '2026-12-26'
 map_rules:
   - id: bousfield_kan_completion
     title: $\ell$-completion of spheres is $-\otimes\mathbb{Z}_\ell$ on homotopy
@@ -11162,6 +11265,162 @@ map_rules:
         Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
     added: '2026-12-26'
     localization: {kind: completion, at: 2}
+  - id: unit_k1_2_low
+    title: 'The unit map to the $K(1)$-local sphere at $p=2$ is one-to-one in degrees $0$ and $1$'
+    map: unit_k1_2
+    where: k == 0 or k == 1
+    property: injective
+    base: {id: integral}
+    status: proved
+    statement: >-
+      In degree $0$ the map is the unit $\mathbb{Z}\to\mathbb{Z}_2\oplus\mathbb{Z}/2$ of a ring in which no multiple of $1$ vanishes. In degree $1$ it is $\mathbb{Z}/2\to(\mathbb{Z}/2)^2$, and $\eta$ maps to an element that is not zero in $\pi_1(\mathrm{KO})$.
+    citations:
+      - {ref: Ravenel1984, locator: 'Theorem 8.15(c) (p. 393)', note: 'one-to-one on the image of J and related elements; the cokernel in degree 1 is ℤ/2'}
+      - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages. Ravenel's theorem is about $L_1S^0$, whose finite groups in degrees other than $-2$ are those of $L_{K(1)}S^0$. For the degrees in which the cokernel lies see `ravenel_1984_8_15_cokernel_dimensions`.
+    added: '2026-12-26'
+  - id: unit_k1_2_onto
+    title: 'The unit map to the $K(1)$-local sphere at $p=2$ is split onto in degrees $k\geq2$'
+    map: unit_k1_2
+    where: k >= 2
+    property: split_surjective
+    base: {id: integral}
+    status: proved
+    statement: >-
+      For $k\geq2$ the map $\pi^s_k\to\pi_k(L_{K(1)}\mathbb{S})$ at $p=2$ is onto and has a section. The groups $\pi_k(L_{K(1)}\mathbb{S})$ are so the $v_1$-periodic part of the stable stem at $2$: the image of $J$ and, for $k\equiv1,2\pmod8$, the elements $\mu_k$ and $\eta\mu_{k-1}$.
+    citations:
+      - {ref: Bousfield1979, locator: 'Proof of Proposition 4.2 and Theorem 4.3 (p. 268), with the triangles on p. 267', note: 'e: S → j_(p) is a splittable epimorphism on π_m for m > 0; S → J̃_(p) is the localization at K-theory with coefficients ℤ_(p)'}
+      - {ref: BrunerRognes2021, locator: 'Lemma 11.46 (p. 435) and Theorem 11.47 (p. 436)', role: confirmation, note: 'the same groups for the connective image-of-J spectrum j, and S → j onto with an additive section'}
+      - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages. The step from Bousfield's $j_{(p)}$ to the $K(1)$-local sphere is ours: $\pi_m(j_{(p)})\to\pi_m(J_{(p)})$ is an isomorphism for $m\geq2$ at $p=2$ and for $m\geq1$ at odd $p$, by the two triangles; the $K(1)$-localization is the $p$-completion of the localization at $K$-theory with coefficients $\mathbb{Z}_{(p)}$ (Propositions 2.5 and 2.11, pp. 262–263), and it does not change the finite groups in positive degrees.
+    added: '2026-12-26'
+  - id: unit_k1_3_zero_stem
+    title: 'The unit map to the $K(1)$-local sphere at $p=3$ in degree $0$'
+    map: unit_k1_3
+    where: k == 0
+    property: injective
+    base: {id: integral}
+    status: proved
+    statement: >-
+      The map is the inclusion $\mathbb{Z}\to\mathbb{Z}_3$, as a unital ring homomorphism.
+    citations:
+      - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
+      - {ref: Ravenel1984, locator: 'Remark 8.12 (p. 392)', role: confirmation, note: 'p odd: π₀ = π₋₁ = ℤ_p, π₋₂ = 0, the other groups as for L₁S⁰'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages.
+    added: '2026-12-26'
+  - id: unit_k1_3_onto
+    title: 'The unit map to the $K(1)$-local sphere at $p=3$ is split onto in positive degrees'
+    map: unit_k1_3
+    where: k >= 1
+    property: split_surjective
+    base: {id: integral}
+    status: proved
+    statement: >-
+      For $k\geq1$ the map $\pi^s_k\to\pi_k(L_{K(1)}\mathbb{S})$ at $p=3$ is onto and has a section: its restriction to the $p$-primary part of the image of $J$ is an isomorphism.
+    citations:
+      - {ref: Bousfield1979, locator: 'Proof of Proposition 4.2 and Theorem 4.3 (p. 268), with the triangles on p. 267', note: 'e: S → j_(p) is a splittable epimorphism on π_m for m > 0; S → J̃_(p) is the localization at K-theory with coefficients ℤ_(p)'}
+      - {ref: Ravenel1984, locator: 'Theorem 8.10(c) (p. 391)', role: confirmation, note: 'the positive-dimensional part of π_*L₁S⁰ is the isomorphic image of the image of J'}
+      - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages. The step from Bousfield's $j_{(p)}$ to the $K(1)$-local sphere is ours: $\pi_m(j_{(p)})\to\pi_m(J_{(p)})$ is an isomorphism for $m\geq2$ at $p=2$ and for $m\geq1$ at odd $p$, by the two triangles; the $K(1)$-localization is the $p$-completion of the localization at $K$-theory with coefficients $\mathbb{Z}_{(p)}$ (Propositions 2.5 and 2.11, pp. 262–263), and it does not change the finite groups in positive degrees.
+    added: '2026-12-26'
+  - id: unit_k1_5_zero_stem
+    title: 'The unit map to the $K(1)$-local sphere at $p=5$ in degree $0$'
+    map: unit_k1_5
+    where: k == 0
+    property: injective
+    base: {id: integral}
+    status: proved
+    statement: >-
+      The map is the inclusion $\mathbb{Z}\to\mathbb{Z}_5$, as a unital ring homomorphism.
+    citations:
+      - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
+      - {ref: Ravenel1984, locator: 'Remark 8.12 (p. 392)', role: confirmation, note: 'p odd: π₀ = π₋₁ = ℤ_p, π₋₂ = 0, the other groups as for L₁S⁰'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages.
+    added: '2026-12-26'
+  - id: unit_k1_5_onto
+    title: 'The unit map to the $K(1)$-local sphere at $p=5$ is split onto in positive degrees'
+    map: unit_k1_5
+    where: k >= 1
+    property: split_surjective
+    base: {id: integral}
+    status: proved
+    statement: >-
+      For $k\geq1$ the map $\pi^s_k\to\pi_k(L_{K(1)}\mathbb{S})$ at $p=5$ is onto and has a section: its restriction to the $p$-primary part of the image of $J$ is an isomorphism.
+    citations:
+      - {ref: Bousfield1979, locator: 'Proof of Proposition 4.2 and Theorem 4.3 (p. 268), with the triangles on p. 267', note: 'e: S → j_(p) is a splittable epimorphism on π_m for m > 0; S → J̃_(p) is the localization at K-theory with coefficients ℤ_(p)'}
+      - {ref: Ravenel1984, locator: 'Theorem 8.10(c) (p. 391)', role: confirmation, note: 'the positive-dimensional part of π_*L₁S⁰ is the isomorphic image of the image of J'}
+      - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages. The step from Bousfield's $j_{(p)}$ to the $K(1)$-local sphere is ours: $\pi_m(j_{(p)})\to\pi_m(J_{(p)})$ is an isomorphism for $m\geq2$ at $p=2$ and for $m\geq1$ at odd $p$, by the two triangles; the $K(1)$-localization is the $p$-completion of the localization at $K$-theory with coefficients $\mathbb{Z}_{(p)}$ (Propositions 2.5 and 2.11, pp. 262–263), and it does not change the finite groups in positive degrees.
+    added: '2026-12-26'
+  - id: unit_k1_7_zero_stem
+    title: 'The unit map to the $K(1)$-local sphere at $p=7$ in degree $0$'
+    map: unit_k1_7
+    where: k == 0
+    property: injective
+    base: {id: integral}
+    status: proved
+    statement: >-
+      The map is the inclusion $\mathbb{Z}\to\mathbb{Z}_7$, as a unital ring homomorphism.
+    citations:
+      - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
+      - {ref: Ravenel1984, locator: 'Remark 8.12 (p. 392)', role: confirmation, note: 'p odd: π₀ = π₋₁ = ℤ_p, π₋₂ = 0, the other groups as for L₁S⁰'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages.
+    added: '2026-12-26'
+  - id: unit_k1_7_onto
+    title: 'The unit map to the $K(1)$-local sphere at $p=7$ is split onto in positive degrees'
+    map: unit_k1_7
+    where: k >= 1
+    property: split_surjective
+    base: {id: integral}
+    status: proved
+    statement: >-
+      For $k\geq1$ the map $\pi^s_k\to\pi_k(L_{K(1)}\mathbb{S})$ at $p=7$ is onto and has a section: its restriction to the $p$-primary part of the image of $J$ is an isomorphism.
+    citations:
+      - {ref: Bousfield1979, locator: 'Proof of Proposition 4.2 and Theorem 4.3 (p. 268), with the triangles on p. 267', note: 'e: S → j_(p) is a splittable epimorphism on π_m for m > 0; S → J̃_(p) is the localization at K-theory with coefficients ℤ_(p)'}
+      - {ref: Ravenel1984, locator: 'Theorem 8.10(c) (p. 391)', role: confirmation, note: 'the positive-dimensional part of π_*L₁S⁰ is the isomorphic image of the image of J'}
+      - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages. The step from Bousfield's $j_{(p)}$ to the $K(1)$-local sphere is ours: $\pi_m(j_{(p)})\to\pi_m(J_{(p)})$ is an isomorphism for $m\geq2$ at $p=2$ and for $m\geq1$ at odd $p$, by the two triangles; the $K(1)$-localization is the $p$-completion of the localization at $K$-theory with coefficients $\mathbb{Z}_{(p)}$ (Propositions 2.5 and 2.11, pp. 262–263), and it does not change the finite groups in positive degrees.
+    added: '2026-12-26'
 sequences:
   - id: james_ehp_odd
     title: James's EHP sequence for odd spheres
@@ -19202,6 +19461,138 @@ families:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    added: '2026-12-26'
+  - id: k1_two_order_two
+    atlas: classical_spectra
+    title: '$\pi_k(L_{K(1)}\mathbb{S})\cong\mathbb{Z}/2$ at $p=2$ for $k\equiv0,2\pmod8$, $k\neq0$'
+    params: [k]
+    where: k != 0 and (k % 8 == 0 or k % 8 == 2)
+    target: {e: 102}
+    source: {k: k}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+    statement: >-
+      At the prime $2$, $\pi_k(L_{K(1)}\mathbb{S})\cong\mathbb{Z}/2$ for $k\equiv0\pmod8$, $k\neq0$, and for $k\equiv2\pmod8$, in positive and in negative degrees.
+    techniques: []
+    citations:
+      - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
+      - {ref: Bousfield1979, locator: 'Corollary 4.5 (p. 269)', role: confirmation, note: 'the same finite groups, for the localization at K'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages. Barthel–Beaudry print the list for $L_{K(1)}S^0$ without a proof that the extensions in the degrees $1$ mod $8$ split; Bousfield states the same finite groups for the localization at $K$ and refers to Adams for the proof.
+    added: '2026-12-26'
+  - id: k1_two_order_four
+    atlas: classical_spectra
+    title: '$\pi_k(L_{K(1)}\mathbb{S})\cong(\mathbb{Z}/2)^2$ at $p=2$ for $k\equiv1\pmod8$'
+    params: [k]
+    where: k % 8 == 1
+    target: {e: 102}
+    source: {k: k}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}
+    statement: >-
+      At the prime $2$, $\pi_k(L_{K(1)}\mathbb{S})\cong(\mathbb{Z}/2)^2$ for $k\equiv1\pmod8$. In positive degrees $k\geq9$ the two summands are the image of $J$ and the element $\mu_k$.
+    techniques: []
+    citations:
+      - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
+      - {ref: Bousfield1979, locator: 'Corollary 4.5 (p. 269)', role: confirmation, note: 'the same finite groups, for the localization at K'}
+      - {ref: BrunerRognes2021, locator: 'Lemma 11.46 (p. 435)', role: confirmation, note: 'the same groups for the connective image-of-J spectrum j in degrees at least 2, with generators'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages. Barthel–Beaudry print the list for $L_{K(1)}S^0$ without a proof that the extensions in the degrees $1$ mod $8$ split; Bousfield states the same finite groups for the localization at $K$ and refers to Adams for the proof.
+    added: '2026-12-26'
+  - id: k1_two_order_eight
+    atlas: classical_spectra
+    title: '$\pi_k(L_{K(1)}\mathbb{S})\cong\mathbb{Z}/8$ at $p=2$ for $k\equiv3\pmod8$'
+    params: [k]
+    where: k % 8 == 3
+    target: {e: 102}
+    source: {k: k}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}
+    statement: >-
+      At the prime $2$, $\pi_k(L_{K(1)}\mathbb{S})\cong\mathbb{Z}/8$ for $k\equiv3\pmod8$, the cokernel of $\psi^3-1$ on $\pi_{k+1}(\mathrm{KO})$.
+    techniques: []
+    citations:
+      - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
+      - {ref: Bousfield1979, locator: 'Corollary 4.5 (p. 269)', role: confirmation, note: 'the same finite groups, for the localization at K'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages. Barthel–Beaudry print the list for $L_{K(1)}S^0$ without a proof that the extensions in the degrees $1$ mod $8$ split; Bousfield states the same finite groups for the localization at $K$ and refers to Adams for the proof.
+    added: '2026-12-26'
+  - id: k1_two_image_of_j
+    atlas: classical_spectra
+    title: '$\pi_{8j-1}(L_{K(1)}\mathbb{S})$ at $p=2$'
+    params: [j]
+    where: j != 0
+    target: {e: '102'}
+    source: {k: '8*j - 1'}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{16*prime_part(2, j)}', plain: 'Z/@{16*prime_part(2, j)}'}
+    statement: >-
+      At the prime $2$, $\pi_{8j-1}(L_{K(1)}\mathbb{S})\cong\mathbb{Z}/2^{\nu_2(j)+4}$ for every integer $j\neq0$, the $2$-primary part of $\mathbb{Z}/16j$.
+    techniques: []
+    citations:
+      - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
+      - {ref: Bousfield1979, locator: 'Corollary 4.5 (p. 269)', role: confirmation, note: 'the same finite groups, for the localization at K'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages. Barthel–Beaudry print the list for $L_{K(1)}S^0$ without a proof that the extensions in the degrees $1$ mod $8$ split; Bousfield states the same finite groups for the localization at $K$ and refers to Adams for the proof.
+    added: '2026-12-26'
+  - id: k1_odd_image_of_j
+    atlas: classical_spectra
+    title: '$\pi_{2(p-1)j-1}(L_{K(1)}\mathbb{S})$ at an odd prime $p$'
+    params: [p, j]
+    where: p >= 3 and is_prime(p) and j != 0
+    target: {e: '100 + p'}
+    source: {k: '2*(p - 1)*j - 1'}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{p*prime_part(p, j)}', plain: 'Z/@{p*prime_part(p, j)}'}
+    statement: >-
+      At an odd prime $p$, $\pi_{2(p-1)j-1}(L_{K(1)}\mathbb{S})\cong\mathbb{Z}/p^{\nu_p(j)+1}$ for every integer $j\neq0$.
+    techniques: []
+    citations:
+      - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
+      - {ref: Bousfield1979, locator: 'Corollary 4.5 (p. 269)', role: confirmation, note: 'the same finite groups, for the localization at K'}
+      - {ref: Ravenel1984, locator: 'Remark 8.12 (p. 392)', role: confirmation, note: 'p odd: π₀ = π₋₁ = ℤ_p, π₋₂ = 0, the other groups as for L₁S⁰'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages. In the statement that Remark 8.12 refers to, Theorem 8.10(b), the exponent is misprinted (`ravenel_1984_8_10_exponent_j`).
     added: '2026-12-26'
 tables:
   - id: toda_unstable_table
@@ -28219,6 +28610,36 @@ tables:
       - {target: {e: 3}, source: {k: 189}, value: {latex: '0', plain: '0'}}
       - {target: {e: 3}, source: {k: 190}, value: {latex: '0', plain: '0'}}
       - {target: {e: 3}, source: {k: 191}, value: {latex: '0', plain: '0'}}
+  - id: k1_free_degrees
+    atlas: classical_spectra
+    title: '$\pi_0$ and $\pi_{-1}$ of the $K(1)$-local sphere'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    statement: >-
+      $\pi_{-1}(L_{K(1)}\mathbb{S})\cong\mathbb{Z}_p$ for every prime $p$, $\pi_0(L_{K(1)}\mathbb{S})\cong\mathbb{Z}_p$ for odd $p$ and $\mathbb{Z}_2\oplus\mathbb{Z}/2$ for $p=2$. These are the only infinite groups. The summand in degree $-1$ comes from the fibre sequence $L_{K(1)}\mathbb{S}\to\mathrm{KO}^\wedge_p\to\mathrm{KO}^\wedge_p$, whose second map $\psi-1$ is zero on $\pi_0$. The groups are $p$-complete because the spectrum is; nothing is completed afterwards.
+    techniques: []
+    citations:
+      - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
+      - {ref: Ravenel1984, locator: 'Remark 8.12 (p. 392)', role: confirmation, note: 'p odd: π₀ = π₋₁ = ℤ_p'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Read on the rendered pages. At $p=2$ the group $\pi_0$ is compared with $\mathbb{Z}_{(2)}\oplus\mathbb{Z}/2$, the group of the localization at $K$ in Bousfield, Corollary 4.5 (p. 269).
+    added: '2026-12-26'
+    cells:
+      - {target: {e: 102}, source: {k: -1}, value: {latex: '\mathbb{Z}_2', plain: 'Z_2'}}
+      - {target: {e: 102}, source: {k: 0}, value: {latex: '\mathbb{Z}_2\oplus\mathbb{Z}/2', plain: 'Z_2 + Z/2'}}
+      - {target: {e: 103}, source: {k: -1}, value: {latex: '\mathbb{Z}_3', plain: 'Z_3'}}
+      - {target: {e: 103}, source: {k: 0}, value: {latex: '\mathbb{Z}_3', plain: 'Z_3'}}
+      - {target: {e: 105}, source: {k: -1}, value: {latex: '\mathbb{Z}_5', plain: 'Z_5'}}
+      - {target: {e: 105}, source: {k: 0}, value: {latex: '\mathbb{Z}_5', plain: 'Z_5'}}
+      - {target: {e: 107}, source: {k: -1}, value: {latex: '\mathbb{Z}_7', plain: 'Z_7'}}
+      - {target: {e: 107}, source: {k: 0}, value: {latex: '\mathbb{Z}_7', plain: 'Z_7'}}
 element_tables:
   - id: stable_elements_to_20
     atlas: classical_stable
@@ -47098,8 +47519,7 @@ errata:
         - {ref: Bousfield1979, locator: 'Corollary 4.5 (p. 269)'}
       basis: other
     atlas_choice: >-
-      No value of the $E(1)$- or $K(1)$-local sphere is in the atlas yet; when the rows of `classical_spectra` come
-      (SPEC §13.40), degree $8s-1$ follows Bousfield.
+      Degree $8s-1$ of the $K(1)$-local sphere at $2$ (`k1_two_image_of_j`) follows Bousfield and Barthel–Beaudry. The $E(1)$-local sphere is not in the atlas.
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -47166,8 +47586,7 @@ errata:
         - {ref: Bousfield1979, locator: 'Corollary 4.5 (p. 269)'}
       basis: other
     atlas_choice: >-
-      No value of the $E(1)$- or $K(1)$-local sphere is in the atlas yet; when the rows of `classical_spectra` come
-      (SPEC §13.40), the odd-primary groups follow Bousfield.
+      The groups of the $K(1)$-local sphere at odd primes (`k1_odd_image_of_j`) follow Bousfield and Barthel–Beaudry. The $E(1)$-local sphere is not in the atlas.
     verification:
       level: citation_checked
       by: claude-opus-5-5

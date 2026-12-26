@@ -426,6 +426,26 @@ export const EXAMPLES = {
     cells: [cs(3, "Z/24"), spec(3, 3, "Z/24"), cs(7, "Z/240"), spec(3, 7, "0"), cs(14, "(Z/2)^2"), spec(3, 14, "Z/2")],
     by: ["unit_tmf_low", "unit_tmf_onto_2"],
   },
+  unit_k1_2: {
+    text: "$\\pi^s_7=\\mathbb{Z}/240\\to\\pi_7(L_{K(1)}\\mathbb{S})=\\mathbb{Z}/16$ is onto: the $2$-primary part of the image of $J$. In stem $6$, $\\nu^2$ goes to $0$: it is not $v_1$-periodic.",
+    cells: [cs(7, "Z/240"), spec(102, 7, "Z/16"), cs(6, "Z/2"), spec(102, 6, "0")],
+    by: ["unit_k1_2_onto"],
+  },
+  unit_k1_3: {
+    text: "$\\pi^s_3=\\mathbb{Z}/24\\to\\pi_3(L_{K(1)}\\mathbb{S})=\\mathbb{Z}/3$ is onto and sends $\\nu$ to a generator. The $3$-primary element $\\beta_1$ in $\\pi^s_{10}=\\mathbb{Z}/6$ goes to $0$.",
+    cells: [cs(3, "Z/24"), spec(103, 3, "Z/3"), cs(10, "Z/6"), spec(103, 10, "0")],
+    by: ["unit_k1_3_onto"],
+  },
+  unit_k1_5: {
+    text: "$\\pi^s_7=\\mathbb{Z}/240\\to\\pi_7(L_{K(1)}\\mathbb{S})=\\mathbb{Z}/5$ is onto. In degree $39$ the group is $\\mathbb{Z}/25$, as $40=8\\cdot5$.",
+    cells: [cs(7, "Z/240"), spec(105, 7, "Z/5"), spec(105, 39, "Z/25")],
+    by: ["unit_k1_5_onto"],
+  },
+  unit_k1_7: {
+    text: "$\\pi^s_{11}=\\mathbb{Z}/504\\to\\pi_{11}(L_{K(1)}\\mathbb{S})=\\mathbb{Z}/7$ is onto. In degree $7$ the target is $0$, as $8$ is not divisible by $12$.",
+    cells: [cs(11, "Z/504"), spec(107, 11, "Z/7"), spec(107, 7, "0")],
+    by: ["unit_k1_7_onto"],
+  },
   complexification: {
     text:
       "$\\pi_4(\\mathrm{ko})=\\mathbb{Z}\\to\\pi_4(\\mathrm{ku})=\\mathbb{Z}$ has image $2\\mathbb{Z}$, and $\\pi_8(\\mathrm{ko})\\to\\pi_8(\\mathrm{ku})$ is an " +

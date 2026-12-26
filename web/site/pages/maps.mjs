@@ -73,7 +73,17 @@ const GROUPS = [
     "spectra",
     "From the sphere spectrum to other spectra",
     "The unit of a ring spectrum sends the stable stems to its homotopy groups. An element whose image is not zero is not zero.",
-    ["unit_ko", "unit_ku", "unit_tmf", "complexification", "tmf_to_ko"],
+    [
+      "unit_ko",
+      "unit_ku",
+      "unit_tmf",
+      "unit_k1_2",
+      "unit_k1_3",
+      "unit_k1_5",
+      "unit_k1_7",
+      "complexification",
+      "tmf_to_ko",
+    ],
   ],
   [
     "groups",
@@ -110,7 +120,7 @@ const floorsSection = () =>
   '<h2 id="floors">Floor by floor</h2><p>Each homotopy theory has a floor, and the same kind of space stands in the same place ' +
   "on each of them. A map from one theory to another goes straight down; on a floor, a group goes to the spheres it acts on, " +
   "and these to the stable spheres. From the C₂ floor two maps go down: forget the action, or take the fixed points. On the classical floor the stable spheres " +
-  "map on to the spectra ko, ku and tmf.</p>" +
+  "map on to the spectra ko, ku and tmf and to the K(1)-local spheres.</p>" +
   "<p>Under a split group stands its group of complex points with complex conjugation, a compact group with an involution, and " +
   `under that the compact group alone.</p>${FLOOR_MAP}`;
 const examplesSection = () =>

@@ -3112,6 +3112,10 @@ test("the spectra: a row for each under a heading of their own, the unit map in 
   await expect(page.locator("#grid th[scope=row]").filter({ hasText: /^(ko|ku|tmf)$/ })).toHaveCount(3);
   await expect(page.locator("#drawer")).toContainText("Unit map to tmf");
   await expect(page.locator("#drawer")).toContainText("From tmf to ko");
+  // the K(1)-local sphere: a row per prime, and a complete group without the mark of a completion
+  await expect(page.locator("#grid th[scope=row]").filter({ hasText: /^K\(1\), p=[2357]$/ })).toHaveCount(4);
+  await page.goto("/classical-spectra/#cell=102_-1");
+  await expect(page.locator("#drawer")).toContainText("spaces (integral)");
   // the table of the 2-completed groups: one row, the spectrum
   await page.goto("/classical-spectra/t/tmf_two_primary/");
   await expect(page.locator("table.values-matrix tbody th")).toHaveText("tmf");

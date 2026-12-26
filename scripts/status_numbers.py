@@ -88,7 +88,7 @@ ATLAS_ROWS = (
     ("c2_sp", "`C₂`: `Sp(n)`"),
     ("c2_exceptional", "`C₂`: exceptional groups"),
     ("etale", "étale"),
-    ("classical_spectra", "spectra: `ko`, `ku`, `tmf`"),
+    ("classical_spectra", "spectra: `ko`, `ku`, `tmf`, `L_{K(1)}S`"),
 )
 LEVELS = ("citation_checked", "unverified")
 # Sections with a `verification` on every item, in the order of the table.

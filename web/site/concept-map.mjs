@@ -155,7 +155,18 @@ const ARROWS = [
   [down(C2, UNSTABLE, STABLE), [[["stab_c2"], C2 + 10, 409, "start"]]],
   [down(CL, UNSTABLE, STABLE), [[["stab_classical"], CL + 10, 409, "start", "Suspension"]]],
   [down(MOT, STABLE, ETA), [[["eta_periodization"], MOT + 10, 565, "start"]]],
-  [down(CL, STABLE, ETA), [[["unit_ko", "unit_ku", "unit_tmf"], CL + 10, 565, "start", "Unit maps"]]],
+  [
+    down(CL, STABLE, ETA),
+    [
+      [
+        ["unit_ko", "unit_ku", "unit_tmf", "unit_k1_2", "unit_k1_3", "unit_k1_5", "unit_k1_7"],
+        CL + 10,
+        565,
+        "start",
+        "Unit maps",
+      ],
+    ],
+  ],
   [arc(UNSTABLE, -1), [[["complex_unstable", "real_unstable"], C2, UNSTABLE - 87, "middle", both]]],
   [arc(STABLE, 1), [[["complex_stable", "real_stable"], C2, STABLE + 99, "middle", both]]],
 ];
@@ -252,7 +263,7 @@ const FLOOR_WORDS = {
   classical_unstable: ["Spheres", "unstable"],
   classical_stable: ["Spheres", "stable"],
   etale: ["Spheres", "ℓ-adic"],
-  classical_spectra: ["ko, ku, tmf", "spectra"],
+  classical_spectra: ["ko, ku, tmf", "K(1)-local 𝕊"],
 };
 const PLATE = { w: 104, h: 38 };
 /** From the edge of one box on a floor to the edge of another. */
