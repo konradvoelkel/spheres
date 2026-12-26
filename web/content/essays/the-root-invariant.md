@@ -91,7 +91,7 @@ Mark Behrens computed the values on the next classes [@Behrens2007Root, Theorem 
 
 The theorem speaks of classes $\bar\alpha_{i/j}$; the translation into $\mu$ and $\zeta$ is ours. Some of the values may have more than one element. The class $\eta_4$ belongs to [Mahowald's infinite family](/notes/eta_j_family/), and $\bar q$ lies in stem 32.
 
-Two patterns can be read off. The stem at least doubles in every row. And doubling a class raises the stem: as long as $\alpha$ is zero in $P_{-N}$, so is $2\alpha$, and therefore $2\alpha$ is never seen before $\alpha$.
+Two rules can be read off. The stem at least doubles in every row. This is a theorem of Jones for all elements, and at every prime there is a similar bound [@Miller1990Jones, (1.5), (1.6) and (1.8), pp. 211–212]. And doubling a class raises the stem: as long as $\alpha$ is zero in $P_{-N}$, so is $2\alpha$, and therefore $2\alpha$ is never seen before $\alpha$.
 
 ## What it is good for
 
