@@ -3974,6 +3974,18 @@ references:
       an unstable analogue at $p=2$ for the simplicial $BC_2$.
     read: >-
       Read as arXiv v1 (14 Apr 2026), pp. 1–4 and 10–12.
+  - id: MattisTubach2025
+    type: preprint
+    authors: [Klaus Mattis, Swann Tubach]
+    title: Nilpotence of η in étale motivic spectra
+    year: 2025
+    arxiv: '2511.09476'
+    contains: >-
+      In étale motivic homotopy theory $\eta$ is weakly nilpotent over every scheme (Theorem A), and Nishida's theorem holds: over an
+      étale locally étale bounded scheme every torsion map $S^{p,q}\to\mathbb{S}$ is weakly nilpotent, and nilpotent if the scheme is
+      étale bounded (Corollary 5.4).
+    read: >-
+      Read as arXiv v2 (9 Dec 2025), pp. 1–2 and 11–13.
   - id: Balderrama2021K1Local
     type: preprint
     authors: [William Balderrama]
@@ -55469,24 +55481,25 @@ problems:
     status: partly
     statement: >-
       Hornbostel asks over which fields $k$ and in which bidegrees every torsion element of $\pi_{*,*}(\mathbb{1}_k)$ is
-      nilpotent, the motivic form of Nishida's theorem (`nilpotence_barratt`). Over $\mathbb{C}$ the answer is no:
-      $\eta\in\pi_{1,1}$ and $\mu_9\in\pi_{9,5}$ are $2$-torsion and not nilpotent; over every field that is not formally
-      real $\eta$ is torsion and not nilpotent. Over $\mathbb{C}$ it holds in weight $0$, by Levine's comparison and Nishida. On the
-      zero line $\pi_{d,d}\cong K^{MW}_{-d}$ Zibrowius settles it: it holds for $d\le0$, and for all $d$ exactly when the
-      field is formally real. An unstable motivic Kahn–Priddy theorem at a prime $p$ would give nilpotence of
-      $p$-power torsion in $\pi_{s,w}$, $s\geq1$; at $p=2$ it fails over fields that are not formally real. Over
-      $\mathbb{R}$ a non-nilpotent $d_1\in\pi_{32,18}$ exists, torsion by unpublished computations of Isaksen. Odd-primary
-      torsion is open in Hornbostel's paper. A stable motivic Kahn–Priddy theorem with $B_{\mathrm{\acute et}}C_p$ (Balderrama 2026)
-      says nothing about nilpotence.
+      nilpotent, as in Nishida's theorem (`nilpotence_barratt`). Over $\mathbb{C}$, $\eta\in\pi_{1,1}$ and $\mu_9\in\pi_{9,5}$ are
+      $2$-torsion and not nilpotent; over $\mathbb{R}$ a torsion class $d_1\in\pi_{32,18}$ is not (unpublished computations of Isaksen). On the line
+      $s=w$ Zibrowius settles it: yes for $s\le0$, and for all $s$ exactly when $k$ is formally real. An unstable motivic
+      Kahn–Priddy theorem at $p$ would give it for $p$-power torsion in stems $s\geq1$; at $p=2$ it fails over fields that are not
+      formally real. Our conclusions, unrefereed (`research/motivic-nilpotence.md`): Balderrama's stable theorem gives it on the line
+      $s=2w>0$ over every field, for torsion prime to the characteristic; over $\mathbb{C}$ it holds for $2w\leq s$; at every odd
+      prime a class $\beta_1$ in $\pi_{2p^2-2p-2,p^2-p}$ over $\mathbb{C}$ is torsion and not nilpotent, and over $\mathbb{R}$ there is
+      such an element too.
     asked: Hornbostel, 2015
     remaining: >-
-      Which bidegrees off the zero line, and over which fields; over $\mathbb{C}$ weight 0 is settled.
+      Over $\mathbb{C}$, which bidegrees with $2w>s$; over other fields, which bidegrees off the lines $s=w$ and $s=2w$.
     history:
       - {date: '2015-11', event: 'stated (Question 2.1)', ref: Hornbostel2017, locator: 'Question 2.1 (v4, p. 5)', note: 'already in v1 of 23 Nov 2015 (p. 3)'}
       - {date: '2015-11', event: 'no over C: η and μ9 are 2-torsion and not nilpotent; yes over C in weight 0', ref: Hornbostel2017, locator: 'Corollary 1.2(i) (v4, p. 2); discussion after Question 2.1 (v4, p. 5); before Theorem 2.8 (v4, p. 9)', note: 'μ9 not nilpotent by Andrews–Miller (Theorem 1.1 there, not read); η not nilpotent by Morel; both in v1'}
+      - {date: '2016-06', event: 'over C, after completion at an odd prime, the groups with w ≤ s/2 + 1 are the classical stems, as at 2 (Gheorghe–Isaksen); β1 in weight p² − p; no word on nilpotence of β1', ref: Stahn2016, locator: 'Propositions 5.6 and 5.9 (v2, pp. 16–17); table in §5.3 (v2, p. 18)', note: 'dated by arXiv v1, which was not compared'}
       - {date: '2017-01', event: 'the unstable motivic Kahn–Priddy theorem at p would give nilpotence of p-power torsion; it fails at p = 2 over fields that are not formally real', ref: Hornbostel2017, locator: 'Definition 2.2 (v4, p. 6); Theorems 2.7 and 2.8 (v4, p. 9)', note: 'v1 states the failure only over C, in other bidegrees (Corollary 2.8 there)'}
       - {date: '2017-01', event: 'over R: a non-nilpotent d1 in π_{32,18}', ref: Hornbostel2017, locator: 'Corollary 2.11 (v4, p. 12); §2 (v4, p. 5)', note: 'rests on unpublished computations of Isaksen in bidegrees (32,18) and (31,18); 4d1 = 0 is also reported from Isaksen'}
       - {date: '2017-01', event: 'answered on the zero line (Zibrowius): yes for d ≤ 0 over perfect fields of characteristic ≠ 2; for all d iff the field is formally real', ref: Hornbostel2017, locator: 'Appendix, Proposition A.1 and the statement before it (v4, p. 18)'}
+      - {date: '2025-11', event: 'in étale motivic homotopy theory yes: over an étale bounded scheme every torsion map S^{p,q} → S is nilpotent', ref: MattisTubach2025, locator: 'Corollary 5.4 (v2, p. 12)', note: 'dated by arXiv v1, which was not compared'}
       - {date: '2026-04', event: 'a stable motivic Kahn–Priddy theorem with the étale classifying space B_ét C_p, over any qcqs base with p invertible; nothing on nilpotence', ref: Balderrama2026KahnPriddy, locator: 'Theorem 1.8 (= 3.1), Corollary 1.9 (= 3.2) and Remark 1.10 (v1, pp. 3–4, 11–12)'}
     about:
       - {atlas: motivic_stable}
@@ -55500,6 +55513,8 @@ problems:
         text layer; v1 (13 pp.) compared in its text layer for Question 2.1, Corollary 1.2 and Corollary 2.8. Andrews–Miller
         and Isaksen's unpublished computations are reported by Hornbostel and were not read. Balderrama arXiv 2604.12679v1 read
         2026-12-22 in the text layer, pp. 1–4 and 10–12.
+        Read as rendered on 2026-12-27: Hornbostel pp. 5 and 9, Balderrama pp. 11–12, Mattis–Tubach p. 12, Stahn pp. 16 and 18.
+        The three conclusions marked as ours are proved in the research note from cited results; no source states them.
     added: '2026-12-05'
   - id: af_lifting_first_p_torsion
     title: Does the first $p$-torsion of $\pi_*(S^3)$ lift to $\mathrm{SL}_2$ over $\mathbb{C}$?
