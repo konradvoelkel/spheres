@@ -1285,7 +1285,7 @@ The collection `errata` holds misprints, mistakes and disagreements in the liter
 - **States**: `resolution: {state, basis?, text, by?}`, `by` a list of `{ref, locator}`. `open`: it is not settled who is right, or what was meant. `resolved`:
   `by` names what settles it and `basis` on whose word: `authors` (a later text by the authors or some of them), `other` (another source),
   `source` (another line of the paper itself) or `atlas` (our own argument, which no source read states). Page and drawer
-  show the basis in place of "resolved". `gi_bi_two_extension_stem_15_coweight_7` stays `open` although we have an argument, under the name of the author whose table it disputes (Mahowald 1967).
+  show the basis in place of "resolved". What our own argument settles is `resolved` with basis `atlas`, also against a published table or theorem; the text says that nobody has refereed it and names what is left. Lean has the last word. An entry stays `open` where we have no argument, or one that covers only a part.
 - **`unclear`** is a passage the atlas could not settle by reading it at its locator on the page image: a probable
   misprint whose correction is not certain, a statement with two readings, an index or convention that cannot be translated with
   confidence, a step that could not be followed. One source is enough; `atlas_choice` says what is entered meanwhile, often the cautious reading or nothing. It

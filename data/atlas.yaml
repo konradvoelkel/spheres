@@ -51474,17 +51474,19 @@ errata:
           s: 15
           w: 8
     resolution:
-      state: open
+      state: resolved
       text: >-
-        Open until a published source gives the group or the argument is proved in Lean. The group in which the order $64$ is seen is published in a
-        preprint (Balderrama); that it bears on Mahowald's table is our conclusion, which no source read here draws.
+        Concluded here: the kernel has an element of order $64$, which the printed group does not have. The group in which the order $64$ is seen is published in a preprint (Balderrama); that it bears on Mahowald's table is our conclusion, which no source read here draws and nobody has refereed. A proof in Lean would be the final word.
+      by:
+        - {ref: Balderrama2021K1Local, locator: 'Table 1, row (8a−1, 4b−1) with a = b = 2 (v3, p. 22); §4.1 (p. 13)'}
+      basis: atlas
     atlas_choice: >-
       The group is entered as `c2_stable_pi_15_8`, and over $\mathbb{R}$ as `motivic_stable_pi_15_8_r`, as the atlas's own conclusion, with the full argument there: $\mathbb{Z}/64\oplus(\mathbb{Z}/8)^2\oplus(\mathbb{Z}/2)^2$, which is the kernel with one more $\mathbb{Z}/8$; `gi_c2_stable_stems`, which transcribes the charts, leaves it out.
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: Guillou–Isaksen's tables read on the rendered pages of arXiv 2404.14627v1, Belmont–Isaksen's Tables 9, 14–16 and §1 in arXiv 2001.03606v1 (rendered page 35, Table 9 and §1 through the text layer), on 2026-12-08. The identification of the two groups is the map rule `bgi_iso`. On 2026-12-15 Mahowald's Table 4.1 read on the page image of p. 7; the computation of the atlas was drafted by Claude. On 2026-12-16 (claude-fable-5-2) the group was computed again, without knowledge of the earlier answers and with the e-invariant as a new argument, with the same result; Figure 14.5 (p. 99) and Mahowald's pp. 7 and 61 read on the page images, Belmont–Isaksen's Table 1 in the text layer. A second Claude session went through the e-invariant argument and Figure 14.5. Until 2026-12-23 this entry was named after Guillou–Isaksen and Belmont–Isaksen and marked resolved; it is open again because only the atlas's own argument speaks against the table. On 2026-12-26 (claude-opus-5-6) the argument was shortened and its $K$-theoretic part given a source, Balderrama's Table 1 and p. 13, read on the rendered pages; proof in `research/c2-stem-15-8.md`, §4.
+      note: Guillou–Isaksen's tables read on the rendered pages of arXiv 2404.14627v1, Belmont–Isaksen's Tables 9, 14–16 and §1 in arXiv 2001.03606v1 (rendered page 35, Table 9 and §1 through the text layer), on 2026-12-08. The identification of the two groups is the map rule `bgi_iso`. On 2026-12-15 Mahowald's Table 4.1 read on the page image of p. 7; the computation of the atlas was drafted by Claude. On 2026-12-16 (claude-fable-5-2) the group was computed again, without knowledge of the earlier answers and with the e-invariant as a new argument, with the same result; Figure 14.5 (p. 99) and Mahowald's pp. 7 and 61 read on the page images, Belmont–Isaksen's Table 1 in the text layer. A second Claude session went through the e-invariant argument and Figure 14.5. Until 2026-12-23 this entry was named after Guillou–Isaksen and Belmont–Isaksen and marked resolved, then open until 2026-12-26, because only the atlas's own argument speaks against the table. On 2026-12-26 (claude-opus-5-6) the argument was shortened and its $K$-theoretic part given a source, Balderrama's Table 1 and p. 13, read on the rendered pages; proof in `research/c2-stem-15-8.md`, §4. Since 2026-12-26 marked as concluded by the atlas, no longer as open; Konrad decided this for corrections that our own argument settles.
     added: '2026-12-08'
   - id: iriye_1982_theorem_1_9_x
     kind: misprint
@@ -52112,9 +52114,13 @@ errata:
       - {ref: BelmontShimomura2022, locator: 'Table 1; Lemma 3.4 with its proof (arXiv v2, pp. 7–8)', says: '$d_5(\beta_4)=\alpha_1\beta_1^2\beta_{3/3}$, $d_5(x_{57})=\beta_1^3\beta_2$ and $d_5(x_{96})=\beta_1^2x_{75}$, the last because $\pi_{96}$ is $0$ at $3$ (Ravenel, Table A3.4)'}
       - {ref: Davies2026BetaOne, locator: 'Proposition 4.7 and its proof (v2, pp. 17–18)', says: 'a $d_5$ killing the products is impossible, as its source maps to zero by Corollary 4.4'}
     resolution:
-      state: open
+      state: resolved
       text: >-
-        By our own computation the two products in stem 129 are 0. Open: the further products of the family (1.3), in the stems $129+144k$ with $k\geq1$, and whether Proposition 4.3 holds for $i=0$ and $j>3^{n-1}$. The author has not been asked.
+        Concluded here: the corollary fails in the stems $130$ and $274$, and Theorem C at stem $129$, by our own computation, which nobody has refereed. A proof in Lean would be the final word. We do not know about the further products of the family (1.3), in the stems $129+144k$ with $k\geq1$, nor whether Proposition 4.3 holds for $i=0$ and $j>3^{n-1}$. The author has not been asked.
+      by:
+        - {ref: BelmontShimomura2022, locator: 'Table 1; Lemma 3.4 with its proof (arXiv v2, pp. 7–8)'}
+        - {ref: MillerRavenelWilson1977, locator: 'Theorem 2.6 (p. 477)'}
+      basis: atlas
     atlas_choice: 'No value of the atlas rests on the corollary.'
     verification:
       level: citation_checked
@@ -52124,7 +52130,7 @@ errata:
         Pages 13–18 of arXiv v2 read, pp. 16 and 17 on the page image. The indices in the stems were counted by a script from Theorem 2.6 of Miller, Ravenel and Wilson. The counterexample is the atlas's own and unrefereed: the group in stem 130 and the product were computed from the published
         tables of Belmont and Wang (github.com/ebelmont/ANSS_data).
         The computation in stem 129 is ours too: the $E_2$ terms and products come from two programs, Wang's as run by Belmont and Wang and the atlas's `oddnov`, which agree on 536 products
-        compared. The product in stem 284, for the failure in stem 274, comes from `oddnov` alone. The weakest input for stem 129 is that $\pi_{96}$ has no 3-primary part, from Ravenel's Table A3.4, on which $d_5(x_{96})\neq0$ rests.
+        compared. The product in stem 284, for the failure in stem 274, comes from `oddnov` alone. The weakest input for stem 129 is that $\pi_{96}$ has no 3-primary part, from Ravenel's Table A3.4, on which $d_5(x_{96})\neq0$ rests. Since 2026-12-26 marked as concluded by the atlas, no longer as open; Konrad decided this for corrections that our own argument settles.
     added: '2026-12-26'
   - id: carrick_davies_2026_proposition_3_34_gap
     kind: gap
@@ -52299,7 +52305,7 @@ errata:
     resolution:
       state: open
       text: >-
-        Open: whether the author has the argument above or another one in mind. The lemma is not in doubt for infinite $k$ if our argument is right; it has not been refereed. The author has not been asked.
+        For infinite $k$ the lemma holds by our argument above, which nobody has refereed. Open: finite $k$, where the generic projection may not exist. The author has not been asked.
     atlas_choice: >-
       Our Lean files prove the first case with the added condition that $\overline{y_0}$ is unramified over $U$, and reach Axiom (A4) for Milnor and Milnor–Witt K-theory by another way, without this lemma. No value of
       the atlas depends on it.
