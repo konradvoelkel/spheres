@@ -115,6 +115,16 @@ $\Delta^2h_1^2g_2$, without a differential, and `algNovikov-Einfty.csv` keeps on
 for $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$ has no known gap (ours, unrefereed; the derivations of $D\ne0$ in r02 and w3 §2.5 were not rebuilt
 by v3 beyond this input). Not in the atlas: entering it waits for Konrad.
 
+**Massey products (worker c2, 2026-12-26; computed and ours):** our own program (`res.cpp` in the work folder of c2: minimal resolution
+over $A$, chain maps, products, threefold Massey products with indeterminacy; to $t\le116$, $s\le7$ in 18 minutes and 0.75 GB; Ext agrees
+with LWX in every bidegree checked; IWX Table 3 and Adams' symmetric products reproduced). LWX's proof table leaves exactly the five
+differentials of the table undetermined. Results, all conditional:
+- 105: $C_1=\langle h_3,h_2,h_2g_3\rangle$ with zero indeterminacy, so by Moss $C_1$ is permanent and the order is $2^6$, if $h_2g_3$ is permanent
+  (follows if $\Delta^3h_2c_1$ survives, w3) and some $Y$ detected by $h_2g_3$ has $\nu Y=0$ (open: hidden ν-extensions onto $e_0gA$ or $h_0^3h_3x_{91,11}$).
+- 98: $\langle h_2,h_1,h_1^2g_3\rangle=M_1h_2$ modulo $th_6$, zero indeterminacy, so $M_1h_2$ is permanent and the order is $2^7$, if $ph_6$ (96,5)
+  supports no differential (LWX leave $d_{11}$, $d_{14}$ open) and $\eta C=0$ for some $C$ detected by $h_1^2g_3$.
+- 108: $h_0x_{108,6}=\langle h_1,h_0,C_1\rangle$, but the determined $d_4(h_4g_3)$ crosses $h_0C_1$, so Moss does not apply. 101, 104: nothing.
+
 The order $2^7$ in 94 rests on $d_2(95.10.2)=\tau\cdot94.12.1$ over $\mathbb{C}$ (LWX, our `cmot` and `algnov` tables), with a second
 derivation by a hidden τ-extension. Long differentials into the image of J in 104, 105, 108 are excluded via Bruner–Rognes
 (arXiv 2105.02601v3, Remarks 1.3, 1.4, quoting Davis–Mahowald; not read).
