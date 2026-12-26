@@ -140,9 +140,7 @@ the atlas, not an item here.
 - [ ] Stable-range imports (M4): over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær. The range rule
   (`abh_p1_freudenthal_iso`) holds in characteristic 0; over 𝔽_q ABH hold only after inverting the characteristic
   (Remark 2), for which there is no rule yet.
-- [ ] `c2_stable_pi_15_8`: a locator for the Bott class of $8+8\sigma$ in $C_2$-equivariant KO-theory and $\psi^3$ on it, and a
-  second reading of the charts and of the order $8$ of the corrected $\rho\eta_4$.
-- [ ] Mahowald 1967, Table 4.1 at $k=15$, $n\equiv8$ (`gi_bi_two_extension_stem_15_coweight_7`, open): only the atlas's argument speaks against the printed group.
+- [ ] Mahowald 1967, Table 4.1 at $k=15$, $n\equiv8$ (`gi_bi_two_extension_stem_15_coweight_7`, open): only our argument (`research/c2-stem-15-8.md` §4; the order 64 is in Balderrama's table) speaks against the printed group.
   A published source or a proof in Lean would settle it.
 
 Not doing (decided 2026-12-08): ℂ-motivic stems read off Isaksen–Wang–Xu's charts, and the $C_2$-stable rows $w=15,16$

@@ -20,6 +20,8 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
   Adams spectral sequence. The step from there to the groups is an argument of ours that nobody has refereed. It excludes none of the 95 groups known before and singles out 92 of them.
 - **Stable stems beyond 90, at the prime 2.** The orders at 2 in the stems 94 and 105 are $2^7$ and $2^6$, by arguments of ours that nobody has refereed; the group in stem 94 rests on the first. For 48 of the stems 91 to 173 the range is narrower: the image of J, what $tmf$ sees, $\theta_6$ and $\eta_7$ now count at the lower end.
   `research/stems-beyond-90.md` lists for every stem from 94 to 127 which differentials are open.
+- **The $C_2$-equivariant stem $\pi_{15,8}$**: the value is unchanged, the argument is complete (`research/c2-stem-15-8.md`, ours, unrefereed). The group of the e-invariant is now taken from Balderrama's computation of the $K(1)$-local $C_2$-equivariant stems, and the
+  hidden extensions are no longer needed. The argument against a row of Mahowald's table of 1967 is shorter; that question stays open.
 - The 144-periodic families of elements of order 3 now cover 35 classes of stems (31 before), with Carrick and Davies as the source for the new ones; in the stems ≡ 3 mod 4 they lie outside the image of J.
 - **The documents put in order, so that people can maintain the atlas without an assistant.** New: `docs/MAINTENANCE.md` (release, deploy, go back, raise the pins, recover), `data/ext/README.md` (how each computed table was made),
   `docs/DECISIONS.md` (in place of `DEVELOPMENT_PLAN.md`), `research/README.md` (a line for each note). `SPEC.md` says only what holds now, with its section numbers unchanged. The log of checks has a file for each day in
