@@ -119,7 +119,8 @@ until_site=0
 wait "${pids[1]}" || until_site=$?
 [ "$until_site" = 0 ] || finish
 start previews previews
-start browser env E2E_NO_REPO=1 npx playwright test
+# four at a time: with one browser per two cores beside pytest and the previews, the largest pages ran into the time limit
+start browser env E2E_NO_REPO=1 npx playwright test --workers=4
 finish
 if [ "${LANE:-}" = 1 ]; then
   echo "check.sh: all green in ${SECONDS} s (LANE=1: the graph of the proofs, the numbers in prose and the preview images were not checked)"
