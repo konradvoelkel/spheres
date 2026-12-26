@@ -78,7 +78,8 @@ def test_the_groups_of_the_atlas() -> None:
 
 
 def test_the_classical_stems() -> None:
-    """The exact sequence (12.1) of Guillou and Isaksen, from the cofibre of rho: 0 -> coker(rho) in (s, c) -> pi_s -> ker(rho) in (s, c - 1) -> 0."""
+    """The exact sequence (12.1) of Guillou and Isaksen, from the cofibre of rho: 0 -> coker(rho) in (s, c) -> pi_s -> ker(rho) in (s, c - 1) -> 0.
+    It does not test the differentials in `decided`, where the changes cancel (research/ext-c2-groups.md, section 5)."""
     for c in range(2, 8):
         for s in range(1, 25):
             here, above, below = (
@@ -93,6 +94,29 @@ def test_the_classical_stems() -> None:
                 - below["rank_of_rho"]
                 == CLASSICAL[s - 1]
             ), (s, c)
+
+
+def test_the_classical_stems_in_coweight_0() -> None:
+    """The same sequence with the torsion T of coweight 0: the fixed point map adds the index of its images to the cokernel of rho. The orders of
+    ker(rho) and of rho T come from the sequence in coweight 1."""
+
+    def kernel(s: int) -> int:
+        return CLASSICAL[s - 1] - (
+            ROWS[s, 1]["log2_order"] - ROWS[s + 1, 1]["rank_of_rho"]
+        )
+
+    for s in range(6, 17):
+        above = ROWS[s + 1, 0]["log2_order"] - kernel(s + 1)
+        below = ROWS[s, -1]["log2_order"] - ROWS[s, -1]["rank_of_rho"]
+        assert above >= 0 and kernel(s) >= 0
+        assert (
+            ROWS[s, 0]["log2_order"]
+            - above
+            + G.landweber(s + 1)
+            - G.landweber(s)
+            + below
+            == CLASSICAL[s - 1]
+        ), s
 
 
 def test_the_image_of_the_fixed_point_map() -> None:

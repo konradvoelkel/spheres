@@ -27938,7 +27938,7 @@ tables:
       - {ref: GuillouIsaksen2024, locator: 'Figure 14.5 (v1, pp. 91–99)', note: 'the E∞-page in coweights −1 to 7, stems ≤ 30; key in §14.5 (p. 64)'}
       - {ref: GuillouIsaksen2024, locator: '§1, p. 3; §1.3, p. 5', note: 'the groups are determined for s ≤ 25 and −1 ≤ c ≤ 7; they "can be read from these charts in the usual way"'}
       - {ref: GuillouIsaksen2024, locator: '§12, p. 52; Theorem 12.6 and Table 12.1 (pp. 54–55)', note: 'h = 2 + ρη, detected by h₀; all hidden ρ-extensions for s < 26, −1 ≤ c ≤ 7'}
-      - {ref: GuillouIsaksen2024, locator: 'Theorem 13.1 and Table 13.1 (p. 57); Theorem 13.11 and Table 13.2 (p. 58)', note: 'all hidden h-extensions (s < 26) and η-extensions (sources s < 25); ρ·h = 0 and h·η = 0'}
+      - {ref: GuillouIsaksen2024, locator: 'Theorem 13.1 and Table 13.1 (p. 57); Theorem 13.11 and Table 13.2 (p. 60)', note: 'all hidden h-extensions (s < 26) and η-extensions (sources s < 25); ρ·h = 0 and h·η = 0'}
       - {ref: GuillouIsaksen2024, locator: '§1, p. 2; §2, pp. 6–7', note: 'everything is 2-completed; indexing by stem and coweight'}
       - {ref: DuggerIsaksen2017, locator: '§1.2 (v1, p. 2)', note: 'the fixed point map π_{s,w} → π_{s−w} is split for s ≥ 2w (Bredon); used for the summands marked in the cell notes'}
     verification:
@@ -28027,7 +28027,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        The theorems and tables were read on the pages for their statements, not their proofs. The groups are the atlas's conclusion by `scripts/tables/ext_c2_adams.py` and `scripts/tables/ext_c2_groups.py`; nobody has refereed it. It takes Tables 12.1, 13.1 and 13.2 as complete, as the theorems state, with one misprint corrected (`guillou_isaksen_table_12_1_c_0`). Of the groups that the atlas has from elsewhere in stems 1 to 25 and coweights −1 to 7, 143 are the only possibility that the argument leaves, 5 are among several, and none is excluded; those in stems 12 and higher mostly rest on the same paper.
+        The theorems and tables were read on the pages for their statements, not their proofs. The groups are the atlas's conclusion by `scripts/tables/ext_c2_adams.py` and `scripts/tables/ext_c2_groups.py`; nobody has refereed it. It takes Tables 12.1, 13.1 and 13.2 as complete, as the theorems state, with one misprint corrected (`guillou_isaksen_table_12_1_c_0`). A second reading, also by Claude, tried to refute the 15 groups and proved them again without these three tables; there $(20,15)$, $(21,15)$ and $(22,16)$ rest on an element of order 2 over $\mathbb{R}$, which is our own argument too (`research/ext-r-groups.md`, step (d)). Of the groups that the atlas has from elsewhere in stems 1 to 25 and coweights −1 to 7, 143 are the only possibility that the argument leaves, 5 are among several, and none is excluded; those in stems 12 and higher mostly rest on the same paper.
     added: '2026-12-26'
     cells:
       - {source: {s: 14, w: 15}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
@@ -54431,7 +54431,7 @@ errata:
     resolution:
       state: resolved
       text: >-
-        The class $h_1^kc_0$ has stem $8+k$, $Q$ adds $1$ and dividing by $\rho^2$ adds $2$, so stem $14$ asks for $k=3$. Table 13.2 agrees: $\rho$ times its target is $\frac{Q}{\rho^2}h_1^4c_0$, which is $h_1$ times the corrected one.
+        The class $h_1^kc_0$ has stem $8+k$, $Q$ adds $1$ and dividing by $\rho^2$ adds $2$, so stem $14$ asks for $k=3$; no other class with $Q$ is in stem $14$ and this filtration. Table 13.2 agrees: $\rho$ times its target is $\frac{Q}{\rho^2}h_1^4c_0$, which is $h_1$ times the corrected one.
       by:
         - {ref: GuillouIsaksen2024, locator: 'Table 13.2 (v1, p. 60)'}
       basis: source
