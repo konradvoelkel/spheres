@@ -5151,6 +5151,13 @@ Read in the text layer; journal versions were not compared. No source was found 
 - **Compared.** The exact sequence $\pi_{i+b}(G)\to\pi^{C_2}_{i+b\sigma}\to\pi^{C_2}_{i+(b-1)\sigma}\to\pi_{i+b-1}(G)$ in the 451 cells where all four groups are in the atlas: ranks and zeros are consistent. The first version of `c2su_stable_zero` had a wrong condition, and `c2exc_pi1` held in too
   many weights; both were found by reading the tables, before the commit.
 
+## Log, 2026-12-26 (Claude, two entries for the Corrections page, found while working on the stems 85 and 129)
+
+- `isaksen_wang_xu_2023_lemma_5_26_weight`: arXiv 2001.04511v3, p. 41 and p. 112 on the page image, Lemma 5.50 (p. 45) and Table 4 (p. 106) in the text layer.
+- `davies_2026_corollary_4_4_gap`: arXiv 2511.02324v2, pp. 2–3 and 13–18, p. 16 on the page image. **Our own step**, unrefereed: Corollary 4.4 fails in stem 130. Computed from the tables of
+  Belmont and Wang: the 2-line there is $\mathbb{Z}/9$, and $\beta_1$ times its generator is $\pm\beta_4\beta_{6/3}$. Not claimed: that the two products in stem 129 vanish. Not examined: the other
+  stems in which the corollary is used.
+
 ## Log, 2026-12-26 (Claude, five entries for the Corrections page)
 
 All read on the page images; they were found by the readers of the essays and read again for the entries.
