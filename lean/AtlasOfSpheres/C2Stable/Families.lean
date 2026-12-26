@@ -72,4 +72,34 @@ theorem segal_rational_c2_finite (s w : ℤ) (h : s ≠ 0 ∧ s ≠ w) :
   sorry
 -- ATLAS-STUB-END: segal_rational_c2_finite
 
+-- ATLAS-STUB-BEGIN: kmxz_ko_image_z2_c2  sha256:b05d59c8cbb0604f
+/-- Atlas family `kmxz_ko_image_z2_c2`: $`\mathbb{Z}/2` in the image of the $`C_2`-equivariant stems in $`ko_{C_2}`.
+Status `open_unknown`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: ? (surjects onto Z/2); completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/f/kmxz_ko_image_z2_c2/). -/
+theorem kmxz_ko_image_z2_c2 (s w : ℤ) (h : s ≥ 1 ∧ (((s - w) % 4 = 1 ∧ (s % 8 = 0 ∨ s % 8 = 2)) ∨ ((s - w) % 4 = 2 ∧ (s % 8 = 1 ∨ s % 8 = 3)))) :
+    ∃ f : TensorProduct ℤ (C2StablePi s w) ℤ_[2] →+ ZMod 2, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kmxz_ko_image_z2_c2
+
+-- ATLAS-STUB-BEGIN: kmxz_ko_image_z2_squared_c2  sha256:c877a69773b66420
+/-- Atlas family `kmxz_ko_image_z2_squared_c2`: $`(\mathbb{Z}/2)^2` in the image of the $`C_2`-equivariant stems in $`ko_{C_2}`.
+Status `open_unknown`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: ? (surjects onto (Z/2)^2); completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/f/kmxz_ko_image_z2_squared_c2/). -/
+theorem kmxz_ko_image_z2_squared_c2 (s w : ℤ) (h : s ≥ 1 ∧ (((s - w) % 4 = 1 ∧ s % 8 = 1) ∨ ((s - w) % 4 = 2 ∧ s % 8 = 2))) :
+    ∃ f : TensorProduct ℤ (C2StablePi s w) ℤ_[2] →+ ZMod 2 × ZMod 2, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kmxz_ko_image_z2_squared_c2
+
+-- ATLAS-STUB-BEGIN: quigley_v1_periodic_tau_eta3_c2  sha256:d3f1bfff3fd4bfa9
+/-- Atlas family `quigley_v1_periodic_tau_eta3_c2`: $`v_1^{4i}\tau\eta^3` is nonzero over $`C_2`.
+Status `open_unknown`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: ? (nonzero); completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/f/quigley_v1_periodic_tau_eta3_c2/). -/
+theorem quigley_v1_periodic_tau_eta3_c2 (i : ℤ) (h : i ≥ 1) :
+    Nontrivial (TensorProduct ℤ (C2StablePi ((8 * i) + 3) ((4 * i) + 2)) ℤ_[2]) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: quigley_v1_periodic_tau_eta3_c2
+
 end AtlasOfSpheres.C2Stable
