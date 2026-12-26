@@ -424,5 +424,19 @@ Page images unless "text layer" is said. No proof was checked.
 - **`near_stable_groups_stems_35_87`.** Thomeier 1966 (sha256 `bc9c5e91ef2ca31c`), pp. 227–228, 231–233, 243–247, page images; the proofs were not checked. Ravenel, Theorem 3.3.5 and (3.3.6) (pp. 77–78), Theorem 3.4.1 (p. 86), rendered; Theorem 1.2.12 (p. 9), text layer. 57 groups, our conclusion.
   A second reading, with a program of its own for the lambda algebra, found no wrong group; two steps of the argument were completed after it.
 - **Baer**, arXiv 2609.23984v1, Tables 4 and 5 (pp. 16–17), page images: 52 orders for $n\geq36$; 75 others agree with the groups of the atlas.
-- **`r_stems_adams_8_11`, `r_stems_adams_8_11_orders`.** Belmont–Isaksen, arXiv 2001.03606v1, Tables 11 to 16 (pp. 34–35), rendered; Theorems 8.6, 8.13, 9.3, 9.8, Proposition 9.1, Remark 2.2 and Corollary 3.8 for their statements; p. 2 and p. 22 for the completeness of Tables 14 to 16. The published
-  version was not compared. The groups and orders are conclusions of ours, compared with 95 known groups.
+- **`r_stems_adams_8_11`.** Belmont–Isaksen, arXiv 2001.03606v1, Tables 10 to 16 (pp. 33–35), rendered; Theorems 8.6, 8.13, 9.3, 9.8, Proposition 9.1, Lemma 9.10, Remark 2.2 and Corollaries 3.5 and 3.8 for their statements; p. 2 and p. 22 for the completeness of Tables 14 to 16. The published version was not
+  compared. The groups are conclusions of ours (`scripts/ext_motivic_r_groups.py`), compared with 95 known groups; the arguments for single cells of degree 11 are not tested by that. A second instance of Claude read the rules with the task to refute them, ran the program again and found no wrong step; gaps in the text were closed.
+  Belmont–Isaksen–Kong, arXiv 2204.05937v1, Figure 17 (p. 39), rendered: the orders of the $v_1$-periodic part in degree 11 agree in the stems 14 to 23.
+
+2026-12-26, second round (suspected misprints, second readings, stem 105):
+
+- **Morel**, manuscript (sha256 `748029293918976f`), pp. 46–47, 53–59, 70, 74–81, and Chapter 2 of the book (`8564ac1eaa3488fa`), pp. 37, 43, 44, 46, rendered: five errata. Chapter 3 of the book was not seen.
+- **Colliot-Thélène–Hoobler–Kahn**, preprint (`c91cb86240562539`), pp. 15, 16, 18, 19, rendered: two errata. The printed volume was not seen.
+- **Thomeier 1966** (`bc9c5e91ef2ca31c`), pp. 227–229, 234, 243–247, with Toda 1962, p. 188, rendered: `thomeier_1966_4_2`. **Our step:** that the two kernels are the same subgroup, so that the proof fails for every $l$.
+- **Ormsby–Röndigs**, arXiv 1906.11670v2, pp. 2, 12, with Ormsby–Röndigs–Østvær, arXiv 1704.04744v1, pp. 3, 12, rendered: one erratum. The hypothesis of `or_eta_periodic_witt` was compared and stays.
+- **Carrick–Davies**, arXiv 2410.02564v3, pp. 24, 25, 29, 30, with Miller–Ravenel–Wilson 1977, p. 477, rendered: one erratum.
+- **Names in stem 32**, second reading: Miyauchi–Mukai 2017, Theorem 1.1 (pp. 320–321), and Ravenel 2003, 3.3.1 to 3.3.7 (pp. 77–78), rendered; the lambda algebra computed again with independent code. The leading words of $d_1$ and $q$ agree with the Hopf invariants in the source. $\sigma\mu_3=\eta\rho_{31}$ holds exactly.
+- **$2\theta_4=0$ over $\mathbb{C}$**: Isaksen–Wang–Xu, arXiv 2001.04511v3, proof of Theorem 7.1 (p. 66).
+- **The rules from Ext to the stems** (`research/stems-procedure.md` §5, `research/tau-extensions.md` §4, `research/tau-multiples.md` §1, §6, §7, §9): read by a second instance of Claude. None was refuted; a hypothesis missing in the text of one (B1!) was in the program. The new §10 of `tau-multiples.md` has had no second reader.
+- **Stems 95, 96, 105, 106 at 2** (`research/stem-bounds.md` §6). Isaksen–Wang–Xu, Lemmas 5.35, 5.83 and the proof of Lemma 6.17; Lin–Wang–Xu's tables for the sphere and the cofibres of 2, η, ν and σ; arXiv 2412.10879v2, Fact 7.13 and Lemma 7.14, from the extracted text. The bounds are conclusions of ours.
+  A second instance of Claude read the argument with readers of its own for the tables and found no fault; one multiplication by ν rests on our program alone.
