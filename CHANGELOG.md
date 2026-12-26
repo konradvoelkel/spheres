@@ -17,6 +17,9 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 - **The documents put in order, so that people can maintain the atlas without an assistant.** New: `docs/MAINTENANCE.md` (release, deploy, go back, raise the pins, recover), `data/ext/README.md` (how each computed table was made),
   `docs/DECISIONS.md` (in place of `DEVELOPMENT_PLAN.md`), `research/README.md` (a line for each note). `SPEC.md` says only what holds now, with its section numbers unchanged. The log of checks has a file for each day in
   `docs/verification/`. Finished notes are deleted; git has them, for example `git show 506d09df:research/lean-track-plan.md`; nine plans for Lean are now one, `research/lean-plan.md`.
+- **Tidied for maintenance, second round.** `scripts/` has folders for what only research needs (`tables/`, `stems/`; `scripts/README.md`), the browser tests are seven files by area, `SPEC.md` §13 is shorter: sources are in `data/README.md`,
+  what the computed tables hold in `data/ext/README.md`, the Lean definitions in `lean/README.md`. `TODO.md` starts with what only Konrad can decide; wishes for the site are in `research/site-wishes.md`. The table of the cofibre of τ
+  was computed again from a committed version of the program and is the same.
 - **Eighteen essays, and the [notes page](https://spheres.konradvoelkel.com/notes/) rearranged**: on weights, $\tau$, how to read an Ext chart, the maps between the atlases, $\eta$, Toda brackets, the odd primes, the exceptional groups and more.
   The history comes first, then three suggested ways in and the essays in four groups. What was read for them: `docs/VERIFICATION.md`.
 - **Five new entries on the [Corrections page](https://spheres.konradvoelkel.com/corrections/)**: misprints in Ravenel 1984 and 2003, Isaksen's *Stable stems* and Lin–Wang–Xu 2024, and the group $\pi_{23}(E_8)$ in Mimura–Toda 1991. No value of the atlas changes.

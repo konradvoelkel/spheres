@@ -3,7 +3,7 @@
 `atlas.yaml` is the one source of the site and of the Lean statements; its format is in [`SPEC.md`](../SPEC.md) §2 and §13, how to change it in
 [`CONTRIBUTING.md`](../CONTRIBUTING.md). `ext/` has the tables of Ext and of the stems ([`ext/README.md`](ext/README.md)).
 
-Every item cites its own sources. This page says, for the tables where it is not obvious, which work stands behind which part.
+Every item cites its own sources. This page says, for the tables where it is not obvious, which work stands behind which part. A bare § is a section of `SPEC.md`.
 
 ## Rationalized values (SPEC §13.20)
 

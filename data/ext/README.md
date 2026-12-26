@@ -73,7 +73,7 @@ Download the record from Zenodo by hand and unpack it into a folder. All are und
 
 ## What the tables hold
 
-The pages that show them, and the rules for what a page may say: `SPEC.md`, in the sections named here.
+The pages that show them, and the rules for what a page may say: `SPEC.md`, in the sections named here. A bare § is a section of it.
 
 ### The steps of a computation (SPEC §13.38)
 

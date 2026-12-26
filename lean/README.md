@@ -649,7 +649,7 @@ No statement of the atlas uses these files: a pilot for proving a computed table
 
 ## The groups in Lean
 
-What the Lean definitions of the atlases of groups are. What about them is not proved: here and in `SPEC.md` §5.1.3.
+What the Lean definitions of the atlases of groups are. What about them is not proved: here and in `SPEC.md` §5.1.3. A bare § is a section of `SPEC.md`.
 
 ### The groups acting on spheres (SPEC §13.34)
 
