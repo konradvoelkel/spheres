@@ -449,11 +449,14 @@ page(EXT.motivic.path, {
       "<p>Their machine proofs decide most differentials of the sphere in this range, far more than the program above. The table ends where theirs is no longer complete " +
       '(<a href="https://doi.org/10.5281/zenodo.14272279">Zenodo 14272279</a>, <a href="https://arxiv.org/abs/2412.10876">arXiv 2412.10876</a>). ' +
       "Counting what their table leaves gives a range for the order of the 2-primary part. The count is the atlas’s: the upper end takes every undecided class as " +
-      "surviving, the lower end lets every undecided differential hit a class where it can. In every stem up to 90 where the atlas has the group, the order lies in this range. " +
+      "surviving unless it must die, the lower end lets every undecided differential hit a class where it can. It cannot hit the image of J or what topological " +
+      `modular forms (tmf) see. Where these two parts together are larger, their order is the lower end (${cite("BrunerRognes2021", "Table 9.4 and Theorem 11.89")}; ` +
+      `${cite("BehrensMahowaldQuigley2020", "Theorem 1.2")}). In stem 120 the element κ̄⁶ counts too (${cite("BehrensHillHopkinsMahowald2020", "Proposition 12.1")}), in stem 126 ` +
+      "the element θ₆ and one more. In every stem up to 90 where the atlas has the group, the order lies in this range. " +
       `Where both ends agree the order is known; <a href="${itemUrl("classical_stable_pi_91_lwx")}">stem 91</a>, <a href="${itemUrl("classical_stable_pi_92_lwx")}">stem 92</a>, ` +
       `<a href="${itemUrl("classical_stable_pi_93_lwx")}">stem 93</a>, <a href="${itemUrl("classical_stable_pi_97_lwx")}">stem 97</a>, ` +
       `<a href="${itemUrl("classical_stable_pi_109_two_primary_lwx")}">stem 109</a> and ` +
-      `<a href="${itemUrl("classical_stable_pi_110_two_primary_lwx")}">stem 110</a> have entries of their own. For stems 91 and 92 a lemma of Isaksen, Wang and Xu is used too, for 108 and 109 one differential of their table for the cofibre of τ.</p>` +
+      `<a href="${itemUrl("classical_stable_pi_110_two_primary_lwx")}">stem 110</a> have entries of their own. For stems 91 and 92 a lemma of Isaksen, Wang and Xu is used too, for 108 and 109 one differential of their table for the cofibre of τ. The order in stem 94, and a factor 2 or 4 at the ends for 95, 102 and 103, rest on an argument of ours that nobody has refereed.</p>` +
       '<div class="tablewrap"><table><thead><tr><th scope="col">Stem</th><th scope="col">Order of the 2-primary part</th>' +
       '<th scope="col">Bound of the program above</th></tr></thead><tbody>' +
       [...RANGES.keys()]
@@ -560,7 +563,7 @@ page("/ext/", {
     `d₂(h<sub>j</sub>) = h₀h<sub>j−1</sub>² ≠ 0 (${cite("BurklundXu2023", "Theorems 1.1 and 1.2, pp. 1–2")}). So h₄ in stem 15 is the first class of ` +
     "filtration 1 that stands for no element. The squares h<sub>j</sub>² belong in the same way to the " +
     '<a href="/open/solved/#problem-kervaire_invariant_problem">Kervaire invariant one problem</a>: they survive for j ≤ 6, and not for j ≥ 7 ' +
-    `(${cite("BurklundXu2023", "Theorems 1.4 and 1.5, p. 2")}; for h₆², ${cite("LinWangXu2024", "Theorem 1.4")}).</p>\n` +
+    `(${cite("BurklundXu2023", "Theorems 1.4 and 1.5, p. 2")}; for h₆², ${cite("LinWangXu2024", "Theorem 1.4")}, a recent preprint whose proofs were not checked here).</p>\n` +
     '<h2 id="bound">The bound as a check</h2><p>The build compares every 2-primary value of the stable atlases with the number of ' +
     `classes left, in the stems 1 to ${LARGE.complete_to_stem.classical} (over ℂ 1 to ${LARGE.complete_to_stem.C}), and fails if a group is too large.</p>\n` +
     '<p>The <a href="/tools/#our-program">atlas’s own program</a> and <a href="/tools/others/">others that compute such ' +

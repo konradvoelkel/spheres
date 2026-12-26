@@ -113,7 +113,7 @@ writeFileSync(
         `/mod/\nSitemap: ${ORIGIN}/sitemap.xml\n`,
 );
 // /llms.txt (llmstxt.org): where programs and agents find the data, rather than scraping the pages
-// (research/archive/data-api.md). It promises /stem/<k>/ for every k of a range: the stems are that range, without a
+// (SPEC §13.26). It promises /stem/<k>/ for every k of a range: the stems are that range, without a
 // gap (checked below).
 export const STEM_KS = [...STEM_PAGE.keys()].sort((x, y) => x - y);
 // the pages that may be indexed (the last may be noindex)

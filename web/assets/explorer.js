@@ -171,9 +171,24 @@ class Explorer {
     this.sel = c;
     this.sayNoCell(null);
     this.setHash(this.selHash(open));
-    while (!this.tds.has(c) && this.grow());
     this.markSelected();
     this.retarget();
+  }
+
+  /** Bring the selected cell into view. If it is not drawn yet, the browser first shows what stands (the drawer with the
+   *  answer), then the rest of the grid is drawn: on a slow processor that takes ten seconds (2026-12-26). */
+  showSelected(smooth) {
+    const c = this.sel;
+    const show = () => this.map.show(this.table.querySelector("td.selected"), smooth);
+    if (this.tds.has(c) || this.whole) return show();
+    requestAnimationFrame(() =>
+      setTimeout(() => {
+        if (this.sel !== c) return;
+        while (!this.tds.has(c) && this.grow());
+        this.markSelected();
+        show();
+      }),
+    );
   }
 
   unselect() {
@@ -197,13 +212,12 @@ class Explorer {
     if (m[1] === "cell") {
       // the value the cell shows (outside the ℚ view not a rationalized one where another exists), else the cell's
       const { v, full, filled } = cellShows(c, this.st, this.D.fill);
-      this.openDrawer(c, v || full, v || full ? null : filled);
+      this.openDrawer(c, v || full, v || full ? null : filled, false);
     } else {
       this.drawer.hidden = true;
       this.select(c, false);
+      this.showSelected(false);
     }
-    // bring the outlined cell into view on the map
-    this.map.show(this.table.querySelector("td.selected"), false);
   }
 
   /** An address that names no cell of this table (a mistyped or outdated link) says so above the grid. */
@@ -231,16 +245,16 @@ class Explorer {
     this.openDrawer(c, v, filled);
   }
 
-  openDrawer(c, v, filled = null) {
+  openDrawer(c, v, filled = null, smooth = true) {
     const { drawer, copyLink } = this;
     if (copyLink) copyLink.textContent = "Copy link";
     drawer.hidden = false; // before select(): the atlas buttons then carry the open drawer along
     this.select(c, true);
-    this.map.show(this.table.querySelector("td.selected")); // clear of the drawer, which lies over the map's right part
     drawer.querySelector(".drawer-title").innerHTML = this.D.html[c.title];
     const body = drawer.querySelector("[data-body]");
     body.replaceChildren(...drawerBody(this, c, v, filled));
     drawer.querySelector("[data-close]").focus();
+    this.showSelected(smooth); // clear of the drawer, which lies over the map's right part
   }
 
   /** Closing the drawer keeps the selection; Escape once more (or opening another cell) moves it. */

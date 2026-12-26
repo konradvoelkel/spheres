@@ -165,7 +165,7 @@ William Browder proved in 1969 that all other examples must have a dimension $2^
 
 On 21 April 2009, at a conference in Edinburgh for Michael Atiyah's eightieth birthday, Hopkins announced that there is an end [@Ravenel2009KervairePage]. From dimension 254 on, no such manifold exists; the paper appeared in 2016 [@HillHopkinsRavenel2016], and Miller explained it to the Séminaire Bourbaki in 2010 [@Miller2010Bourbaki]. Two quiet fields of the earlier chapters did the work. The proof uses a spectrum with an action of the cyclic group of order 8, built from complex cobordism with its conjugation, and it follows a plan that Ravenel had used in 1978 at the primes above 3, with the formal groups of the chromatic chapter [@HillHopkinsRavenel2016, §§1.1, 1.3]. Theory with group actions, where no table had appeared since 1982, had settled a question about ordinary manifolds.
 
-One dimension was left, 126. In December 2024 Lin, Wang and Xu gave the answer: yes [@LinWangXu2024]. The proof rests on the machine's dataset; the last cases near stem 126 are settled by new theorems and by hand. So the list is complete: 2, 6, 14, 30, 62, 126. The authors note that no explicit framed manifold is known for 62 or for 126.
+One dimension was left, 126. In December 2024 Lin, Wang and Xu gave the answer: yes [@LinWangXu2024]. Their paper is a recent preprint, and we did not check its proofs. The proof rests on the machine's dataset; the last cases near stem 126 are settled by new theorems and by hand. With it the list is complete: 2, 6, 14, 30, 62, 126. The authors note that no explicit framed manifold is known for 62 or for 126.
 
 ## What a space is
 

@@ -17,8 +17,8 @@ no `sorry`, no axioms beyond the standard three.
   orthogonal.
 
 Used by the frames of `S³` and `S⁷` (`Theory/Groups/ClassicalGroupsValues.lean`) and the Hopf
-fibrations (`Theory/Classical/HopfSplitting.lean`); split from the first in S1 of
-`research/lean-superstructure.md`, so that the classical spheres do not import the groups.
+fibrations (`Theory/Classical/HopfSplitting.lean`); split from the first, so that
+the classical spheres do not import the groups (`research/lean-plan.md` §2, folders).
 
 ## Generality
 

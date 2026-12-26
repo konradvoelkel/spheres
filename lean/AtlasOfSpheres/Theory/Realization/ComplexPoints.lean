@@ -26,8 +26,7 @@ Hausdorff for separated `X`, locally compact for `X` locally of finite type over
   outside `U` has exactly one preimage in `V`.
 * `exists_homotopyEquiv_points`, `SmFtSite.DistSquare.exists_homotopyEquiv_points`: for a
   distinguished square of the site the projection of the double mapping cylinder of
-  `U(K) ⟵ W(K) ⟶ V(K)` to `X(K)` is a homotopy equivalence (`K = ℝ, ℂ`;
-  `research/archive/lean-milestone-4-work-packages.md`, package 4.3).
+  `U(K) ⟵ W(K) ⟶ V(K)` to `X(K)` is a homotopy equivalence (`K = ℝ, ℂ`).
 
 ## Generality
 

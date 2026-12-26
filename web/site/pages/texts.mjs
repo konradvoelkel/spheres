@@ -122,7 +122,7 @@ textVars.signs_table = {
       .join("") +
     "</tbody></table></div>",
 };
-// /data/ (research/archive/data-api.md, Konrad 2026-12-07): the cells files written by scripts/export_cells.py beside the
+// /data/ (SPEC §13.26, Konrad 2026-12-07): the cells files written by scripts/export_cells.py beside the
 // bundle, one with every atlas and one per atlas, listed with their counts and sizes; copied into dist/data/ below.
 const CELL_FILES = ["cells.json", ...ATLAS_ORDER.map((id) => `${atlases[id].path}-cells.json`)];
 for (const f of CELL_FILES)

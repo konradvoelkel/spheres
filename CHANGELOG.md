@@ -7,10 +7,26 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 - **Smaller upper bounds for 20 of the 2-primary stable stems 152 to 176**, for example $2^{67}$ instead of $2^{77}$ in stem 158 and $2^{71}$ instead of $2^{79}$ in stem 159 ([`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/#bounds)); no bound rises. The table of
   [`algnov`](https://github.com/konradvoelkel/algnov) goes to stem 180 now (before: 150). For its differentials beyond stem 120 we know no published table to compare with. What was checked: `research/stem-bounds.md` §4.
+- **118 more unstable groups, of which only the order was known**: 57 just before the stable range in the stems 35 to 87 (after Thomeier, 1966), among them the three next to the Kervaire class in stem 62, and 61 at the prime 3 in the stems 58 to 78
+  (after Toda, 2003). 70 of them are conclusions of ours that nobody has refereed, and say so. And 52 more orders at 2, for spheres from $S^{36}$ on, after Baer (2026).
+- **Names for 3122 more generators.** At the prime 3 the unstable stems 46 to 79 after Toda (2003), except for 11 groups that the pages name; the stable stems 62 to 84 and 87 to 92 from the published $E_\infty$-page of Isaksen, Wang and Xu, corrected by the
+  computations of Lin, Wang and Xu. In stem 32 the last two names of Miyauchi and Mukai are matched with ours, by an argument of our own.
+- **Stable stems over ℝ**: 22 groups and 24 orders in the stems 14 to 26 of Milnor–Witt degrees 8 to 11, where the atlas had nothing. Our program now computes all products in Ext over ℝ and, with the published differentials and extensions of Belmont and Isaksen, the
+  last page of the Adams spectral sequence. It reproduces the 95 groups known before.
+- **Stable stems beyond 90, at the prime 2.** The order in stem 94 is $2^7$, by an argument of ours that nobody has refereed. For 48 of the stems 91 to 173 the range is narrower: the image of J, what $tmf$ sees, $\theta_6$ and $\eta_7$ now count at the lower end.
+  `research/stems-beyond-90.md` lists for every stem from 94 to 127 which differentials are open.
+- The 144-periodic families of elements of order 3 now cover 35 classes of stems (31 before), with Carrick and Davies as the source for the new ones; in the stems ≡ 3 mod 4 they lie outside the image of J.
+- **The documents put in order, so that people can maintain the atlas without an assistant.** New: `docs/MAINTENANCE.md` (release, deploy, go back, raise the pins, recover), `data/ext/README.md` (how each computed table was made),
+  `docs/DECISIONS.md` (in place of `DEVELOPMENT_PLAN.md`), `research/README.md` (a line for each note). `SPEC.md` says only what holds now, with its section numbers unchanged. The log of checks has a file for each day in
+  `docs/verification/`. Finished notes are deleted; git has them, for example `git show 506d09df:research/lean-track-plan.md`; nine plans for Lean are now one, `research/lean-plan.md`.
 - **Eighteen essays, and the [notes page](https://spheres.konradvoelkel.com/notes/) rearranged**: on weights, $\tau$, how to read an Ext chart, the maps between the atlases, $\eta$, Toda brackets, the odd primes, the exceptional groups and more.
   The history comes first, then three suggested ways in and the essays in four groups. What was read for them: `docs/VERIFICATION.md`.
 - **Five new entries on the [Corrections page](https://spheres.konradvoelkel.com/corrections/)**: misprints in Ravenel 1984 and 2003, Isaksen's *Stable stems* and Lin–Wang–Xu 2024, and the group $\pi_{23}(E_8)$ in Mimura–Toda 1991. No value of the atlas changes.
-- Two more entries on the Corrections page: a gap in the proof of Theorem C of Davies 2026, in stem 129, and a misprinted weight in Isaksen–Wang–Xu 2023. No value of the atlas changes.
+- Four more entries on the Corrections page: a gap in the proof of Theorem C of Davies 2026, in stem 129, and three misprinted degrees in Isaksen–Wang–Xu 2023. No value of the atlas changes.
+- A link to a cell far out in a large grid shows the answer first and draws the rest of the grid afterwards: on a slow processor after 6 seconds instead of 12.
+- **Faults and additions found while writing the essays.** Where dimension 126 of the Kervaire problem is called settled, the site now says that it rests on a preprint whose proofs we did not check. Voevodsky's conjecture on the slices of the
+  sphere holds integrally over all fields, by Röndigs–Spitzweck–Østvær and a recent preprint of Bachmann and Hopkins; the last step is ours. New: eleven integral groups of $E_7$ and $E_8$ (Mimura–Toda 1991), a splitting of the
+  realization in $\pi_{9,6}(\mathbb{A}^2\smallsetminus0)$, and proofs of two cases of what Bredon announced, from groups of Araki and Iriye. No value of the atlas changes.
 - **Corrected: false equations between names on the Ext pages**, for example "h₁²d₀ = h₀⁴h₁h₄" in stem 16, where the right-hand side is 0. Two names are now equated only where both are exactly that class (`web/lib/ext.mjs`).
 - **Lean: our docstrings are in Verso**, Lean's own markup, as mathlib's since 2026-12-18. Comments only: no statement and no proof changed. The generator of the statements writes Verso too, and escapes the free text of the data, since
   Verso can run code. The rules: `lean/STYLE.md` §3.
@@ -479,7 +495,7 @@ No new proof: 157 as before, 3,455 statements. No statement changed.
   48 declarations are longer than about 55 lines (60 before).
 - **Hygiene.** Most `set_option backward.isDefEq.respectTransparency.types false` had one cause, sites built from `@Smooth` and `@Flat`
   with unfolded types; with the folded `smoothMorphisms` and `flatMorphisms` 5 are left of 27.
-- **The superstructure** ([`research/lean-superstructure.md`](research/lean-superstructure.md), plans only): folders by subject, the
+- **The superstructure** (`research/lean-superstructure.md`, plans only): folders by subject, the
   bottleneck of the interface files, one general form for each construction that exists several times (stabilizations, the stable frame of
   $SH(S)$ and $SH(C_2)$, cylinders, block embeddings, fibre sequences), and stability (Freudenthal for $n$-connected Kan complexes) as the
   one foundation that the completions, K2's realization rules and G2 wait on.

@@ -19,7 +19,7 @@ commutative, and no localization of groups is used.
 
 The atlas reads "rationally 0" on a sheaf of groups that need not be abelian (the cells `a = b + 1`
 of the motivic unstable atlas, `π_{a,b}` a sheaf of groups) as `GrpSheaf.IsLocallyTorsion`
-(decision 36 of `research/lean-track-plan.md`, Konrad, 2026-12-19). This is the present reading,
+(decision 36 of `research/lean-plan.md`, Konrad, 2026-12-19). This is the present reading,
 not the definition of a rationalization: a real rationalization of sheaves of nilpotent groups (and
 of sheaves of pointed sets, whose cells `a = b` have no statement) is planned (`TODO.md`), and this
 property is then to become a lemma about it, "`G_ℚ` is trivial". Mathlib has no localization of

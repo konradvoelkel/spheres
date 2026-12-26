@@ -921,7 +921,7 @@ test("sphere selector: next to the heading, names every sphere, keeps the view",
 });
 
 // "Comes early": it starts on the first screen, 812 px high on the phone and 800 px on the desktop. The limit was 700 px until 2026-12-23; the fonts of
-// GitHub's runner are wider, and there 706 to 744 px failed seven times with nothing wrong (research/fast-ci.md §3).
+// GitHub's runner are wider, and there 706 to 744 px failed seven times with nothing wrong (research/fast-ci.md §2).
 const FIRST_SCREEN = 780;
 
 test("phone width: the console folds, the grid comes early, the drawer head stays", async ({ browser }) => {
@@ -1593,11 +1593,29 @@ test("on a phone a large grid starts with a corner and grows in two steps", asyn
 });
 
 test("open cells of the larger spheres: on a second page, where the drawer leads", async ({ page }) => {
+  // The address of a cell far out draws the whole grid: 3 seconds here, more than 15 on a busy or slow machine (CI, 2026-12-26).
+  test.setTimeout(75_000);
+  await page.addInitScript(() => {
+    new MutationObserver(() => {
+      if (window.gridAtDrawer === undefined && document.querySelector('#drawer a[href^="/open/"]'))
+        window.gridAtDrawer = document.querySelectorAll("#grid td.selected").length;
+    }).observe(document, { subtree: true, childList: true });
+  });
   await page.goto("/classical-unstable/#cell=36_91");
   await expect(page.locator('#drawer a[href^="/open/"]').first()).toHaveAttribute(
     "href",
     "/open/classical-unstable/larger-spheres/#cell-classical_unstable-36_91",
+    { timeout: 45_000 },
   );
+  // the drawer with the answer first, then the rest of the grid, with the cell inside the map's box
+  expect(await page.evaluate(() => window.gridAtDrawer)).toBe(0);
+  await expect(page.locator("#grid td.selected")).toHaveCount(1, { timeout: 45_000 });
+  const inside = () =>
+    page.evaluate(() => {
+      const [cell, map] = ["#grid td.selected", ".gridwrap"].map((q) => document.querySelector(q).getBoundingClientRect());
+      return cell.left >= map.left && cell.right <= map.right && cell.top >= map.top && cell.bottom <= map.bottom;
+    });
+  await expect.poll(inside, { timeout: 45_000 }).toBe(true);
   await page.goto("/open/classical-unstable/larger-spheres/");
   await expect(page.locator('tr[id="cell-classical_unstable-36_91"]')).toHaveCount(1);
 });
@@ -2081,7 +2099,7 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
       ? `all ${checks.length} citation checks were made by Claude`
       : `${claudes} of the ${checks.length} citation checks were made by Claude`,
   );
-  // /data/ (research/archive/data-api.md): the cells of the same build, one file for all atlases and one per atlas
+  // /data/ (SPEC §13.26): the cells of the same build, one file for all atlases and one per atlas
   await expect(page.locator('nav[aria-label="Pages: About"] a[href="/data/"]')).toHaveText("Data");
   const cells = await (await request.get("/data/cells.json")).json();
   expect(cells.commit).toBe(data.commit);
@@ -2122,7 +2140,7 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   expect(w.errors).toEqual([]);
 });
 
-// ---------- the pull-request path and the Lean sources (research/archive/going-public.md) ----------
+// ---------- the pull-request path and the Lean sources (docs/DECISIONS.md) ----------
 // The repository is public since 2026-12-08: site/site.env sets PUBLIC_REPO, so /contribute/ and About offer pull
 // requests and every Lean statement links its source. A second tree built with PUBLIC_REPO empty links nothing.
 const REPO_URL = "https://github.com/konradvoelkel/spheres";
@@ -2715,9 +2733,15 @@ test("folded pages: short, every line opens by its address, Open all, the sectio
 }) => {
   const w = watch(page, baseURL);
   await page.setViewportSize({ width: 1280, height: 800 });
-  for (const [path, most] of Object.entries({ "/corrections/": 10, "/refs/": 25 })) {
+  // Measured by the entry, since both lists grow (2026-12-26: the Corrections passed a fixed limit of 10 screens).
+  for (const path of ["/corrections/", "/refs/"]) {
     await page.goto(path);
-    expect(await page.evaluate(() => document.documentElement.scrollHeight / innerHeight), path).toBeLessThan(most);
+    const { height, entries } = await page.evaluate(() => ({
+      height: document.documentElement.scrollHeight - 2 * innerHeight,
+      entries: document.querySelectorAll("main tbody tr, main li[id], main .row").length,
+    }));
+    expect(entries, path).toBeGreaterThan(50);
+    expect(height / entries, `${path}: pixels for each entry`).toBeLessThan(80);
   }
   // a map with many rules: each a line that opens
   await page.goto("/maps/c2_stable_realization/");
@@ -3005,6 +3029,21 @@ test("an accepted submission links what it became: an effort, a tool, a problem,
     const [path, anchor] = url.split("#");
     expect(await (await request.get(path)).text()).toContain(`id="${anchor}"`);
   }
+});
+
+test("the address of a table that another replaced leads there, with the cell (SPEC §13.50)", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  for (const [old, now, cell] of [
+    ["thomeier_near_stable_orders_38_87", "near_stable_groups_stems_35_87", ""],
+    ["toda_2003_3_primary_orders_58_78", "toda_2003_3_primary_stems_58_79", "#cell-11_73"],
+    ["toda_2003_3_primary_orders_58_78", "toda_2003_3_primary_stems_58_79", "lean/"],
+  ]) {
+    await page.goto(`/classical-unstable/t/${old}/${cell}`);
+    await expect(page).toHaveURL(`${baseURL}/classical-unstable/t/${now}/${cell}`);
+    if (cell.startsWith("#")) await expect(page.locator(cell)).toBeInViewport();
+  }
+  expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
 });
 
 test("references, open groups and running times on pages of their own; the old addresses arrive (SPEC §13.50)", async ({

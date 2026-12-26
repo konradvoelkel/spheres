@@ -48,7 +48,7 @@ Two papers can write the same symbol for different groups. Asok and Fasel's $\pi
 | $C_2$: $\pi^{C_2}_{s,c}$ with $c$ the coweight | $\pi^{C_2}_{s,s-c}$ | [Guillou–Isaksen 2024](/refs/#ref-GuillouIsaksen2024) |
 | $C_2$: $\omega_{i,j}$ | $\pi^{C_2}_{i,i-j}$ | [Crabb](/refs/#ref-Crabb1980) |
 
-A quick test: the Hopf map $\eta$ lies in $\pi_{1,1}(\mathbb{1})$ here. Where a paper puts it in $\pi_{0,1}$, $\pi_{\alpha}$ or $\pi_{0+(1)}$, the first index is the simplicial degree.
+A quick test: the Hopf map $\eta$ lies in $\pi_{1,1}(\mathbb{1})$ here. Where a paper puts it in $\pi_{0,1}$, $\pi_{\alpha}$ or $\pi_{0+(1)}$, the first index is the simplicial degree. One element does not settle every case: the pairs (sign, trivial) and (stem, coweight) both put $\eta$ in $(1,0)$. Then look for the classical Hopf map $\eta_{\mathrm{top}}$, which lies in $\pi_{1,0}(\mathbb{1})$ here: it is in $(0,1)$ in the first and in $(1,1)$ in the second. If the numbering is linear, the two places determine it ([more](/notes/what-a-weight-is/)).
 
 ## Étale spheres
 

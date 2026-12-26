@@ -44,9 +44,9 @@ simplicial `π` at `C₂/C₂` of loops and `σ`-loops (`C2Loops.lean`) of a fib
 `S^ρ ∧ X ⟶ Y` (`C2Suspension.lean`), and its naturality from pointed homotopies
 (`C2LoopsHomotopy.lean`).
 
-## Relation to lane E's topological `C₂`-spaces
+## Relation to the topological `C₂`-spaces
 
-The `C₂`-equivariant values of the atlas are proved for lane E's homotopy groups of topological
+The `C₂`-equivariant values of the atlas are proved for the homotopy groups of topological
 representation spheres (`C2Pi`, `C2StablePi`, `Theory/Equivariant/`). That they agree with the
 homotopy groups of the spheres here, by geometric realization of simplicial `C₂`-sets, is a remark,
 not a theorem: nothing in this file relates the two.

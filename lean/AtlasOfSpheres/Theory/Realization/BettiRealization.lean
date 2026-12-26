@@ -10,9 +10,10 @@ import AtlasOfSpheres.ForMathlib.CategoryTheory.Limits.PresheafProdComparison
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-The second step (R2) of the Betti realization `SH(ℝ) ⥤ SH(C₂)` (decision 38 (a) of the plan of
-the Lean track). A simplicial presheaf on the smooth real schemes of finite type is a presheaf of
-sets on `Sm/ℝ × Δ`; its realization is the left Kan extension, along the Yoneda embedding, of
+The second step (R2) of the Betti realization `SH(ℝ) ⥤ SH(C₂)` (decision 38 (a) of
+`research/lean-plan.md`). A simplicial presheaf on the smooth real schemes of finite type is a
+presheaf of sets on `Sm/ℝ × Δ`; its realization is the left Kan extension, along the
+Yoneda embedding, of
 `(U, [n]) ↦ Δ[n] ⊗ A U`, where `A U = Fix(Sing U(ℂ))` is the generator of `BettiPoints.lean`. The
 Kan extension is taken on the small model of the site (`SmFtSite.Sk`), so that the colimits are
 small; the equivalence with presheaves on the site itself is `bettiPresheafEquiv`.
@@ -46,7 +47,7 @@ small; the equivalence with presheaves on the site itself is `bettiPresheafEquiv
 
 Pointed spaces and the smash product (the rest of R3: `Re(X ∧ Y) ≅ Re X ∧ Re Y`,
 `Re(S¹ ∧ X) ≅ S¹ ∧ Re X`), `𝔾ₘ ↦ S^σ` (R4), spectra (R5), the descent to `SH` (R6, a hard theorem:
-Jardine's local Whitehead theorem), in the order of the design note of lane K.
+Jardine's local Whitehead theorem), in this order (`research/lean-plan.md` §3.6).
 
 ## Generality
 

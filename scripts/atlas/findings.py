@@ -87,6 +87,7 @@ CODES: dict[str, str] = {
     "E103": "a stable stem whose 2-primary part is larger than the Ext table allows (SPEC §13.38)",
     "E104": "the order of a cell's p-primary torsion (`bounds.order`) ill-formed, or not allowed by a value or another bound of the cell (SPEC §2.3.2)",
     "E105": "a real form whose numbers do not fit: the dimensions of the group, of K and of the Euclidean factor, or the index in its name (SPEC §13.59)",
+    "E106": "an element of a group that its table says it leaves out (`left_out`, SPEC §13.53)",
     "W086": "map rule `image_in` on a target that is known and is not ℤ",
     "W087": "the history of a problem is not in the order of time",
     "W092": "mathematics outside $…$ in a title (shows as raw TeX where titles are typeset)",

@@ -93,8 +93,21 @@ def _element_tables(A: Atlas, d: dict[str, Any]) -> Findings:
         yield from _citations(A, tb.get("citations"), P)
         yield from _verification(tb, P)
         kind = A.kind(atlas)
+        out = {
+            (n, n + row["k"]): (*P, "left_out", r)
+            for r, row in enumerate(tb.get("left_out") or [])
+            for n in row["n"]
+        }
         for j, el in enumerate(tb.get("elements") or []):
             Q = (*P, "elements", j)
+            cell = (
+                (el.get("target") or {}).get("n"),
+                (el.get("source") or {}).get("i"),
+            )
+            if cell in out:
+                yield Finding(
+                    "E106", f"{el.get('name')!r} is in a group left out", Q
+                )
             yield from _keys(A, atlas, el, Q)
             yield from _citations(A, el.get("citations"), Q)
             yield from _detected(kind, tb, el, Q)

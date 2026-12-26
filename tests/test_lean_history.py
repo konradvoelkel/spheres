@@ -9,7 +9,7 @@ import pytest
 
 
 def test_history_is_current_and_in_order() -> None:
-    """On the trunk the last line is the number of proofs. A lane (LANE=1) leaves the file to the integrator, so
+    """On the trunk the last line is the number of proofs. A lane (LANE=1) leaves the file to the trunk, so
     there only its form is checked (lean/README.md, "Working in parallel")."""
     assert H.main(["--check"]) == 0, (
         "stale: uv run python scripts/lean_bookkeeping.py (a lane: check with LANE=1)"

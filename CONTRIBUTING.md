@@ -87,12 +87,16 @@ matter:
 ```bash
 uv run python scripts/fmt_atlas.py data/atlas.yaml
 uv run python scripts/validate_atlas.py data/atlas.yaml schema/atlas.schema.json --strict
+uv run python scripts/sync_lean_stubs.py --generate   # the Lean statements of new or changed items
+uv run python scripts/status_numbers.py               # the counts in STATUS.md, README.md and other texts
 uv run pytest -q -n auto
 ```
 
+The third and fourth write files that belong in the same commit. Without them CI fails ("Lean stubs in sync") or the tests about the counts do.
+
 CI runs all of it on every pull request; a first-time contributor's run starts once a maintainer approves it.
 
-A pull request does not touch the counts of Lean statements and proofs in prose, the graph of the proofs
+A pull request that adds Lean proofs does not touch the counts of proofs in prose, the graph of the proofs
 (`web/content/lean-history.json`) or `CHANGELOG.md`: the maintainer writes them after the merge. Locally, check
 such a branch with `LANE=1 ./check.sh`, as CI does for a pull request. A pull request that proves a statement in
 Lean adds its key to `lean/proved.txt` (`lean/README.md`, "Working in parallel").

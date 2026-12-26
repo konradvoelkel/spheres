@@ -9,8 +9,8 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The pointed motivic space `𝔾ₘ^{∧q}` is `gmSmashPow S q` (`MotivicSpace.lean`): the objectwise smash
 power of `𝔾ₘ`, a presheaf, not sheafified. This file describes it, as the first step of V4
-(`gm_smash_discrete_vanishing`, `gm_smash_higher_contractions`; the route is in the hand-over note
-of lane M, "Wave 3, fourth package"):
+(`gm_smash_discrete_vanishing`, `gm_smash_higher_contractions`; the route is in
+`research/lean-plan.md` §3.6):
 
 * *Discreteness.* A smash product of discrete pointed simplicial sets is discrete
   (`IsDiscreteSSet.tensor`), and so is the unit `S⁰` (`IsDiscreteSSet.tensorUnit`); hence every

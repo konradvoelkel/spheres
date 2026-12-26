@@ -41,7 +41,8 @@ abelian level (`motivicPiAb`, the sheaf of the abelianizations) is not compared;
 commutative already is proved in `EtaMotivic.lean`. Functoriality in `X` at the set level and the
 suspension by `𝔾ₘ` are in `MotivicSuspensionSet.lean`, the simplicial suspension in degree `0` in
 `MotivicSuspensionSetZero.lean`, and the stabilization on the set level in
-`MotivicStabilizationSet.lean`; the realization is not defined on the set level.
+`MotivicStabilizationSet.lean`; the complex realization on the set level is in
+`ComplexRealizationSet.lean`.
 -/
 
 universe u

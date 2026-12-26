@@ -11,7 +11,7 @@ A statement counts as proved when its proof in the file is not `sorry`. `what`, 
 hand where a step deserves one: a few words, at most `MAX_WHAT` characters (Konrad, 2026-12-19: the graph on /news/ had
 whole sentences in it).
 
-The file is written by the integrator only (`scripts/lean_bookkeeping.py` calls this script; `lean/README.md`,
+The file is written on the trunk only (`scripts/lean_bookkeeping.py` calls this script; `lean/README.md`,
 "Working in parallel"): a branch that proves a statement leaves it alone. With `LANE=1` in the environment, or `--lane`,
 `--check` does not compare the last line with the Lean files, so that such a branch passes its check.
 """

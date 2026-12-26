@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { citedIds } from "../lib/essay-cite.mjs";
+import { logOfChecks } from "../lib/log-of-checks.mjs";
 import { worksUsed } from "../lib/works.mjs";
 import { ROOT } from "./config.mjs";
 import { B } from "./bundle.mjs";
@@ -16,7 +17,7 @@ const essays = Object.fromEntries(
 );
 const history = readFileSync(join(dir, HISTORY), "utf8");
 const told = new Set([...citedIds(history), ...[...history.matchAll(/\/refs\/([A-Za-z0-9]+)\//g)].map(([, id]) => id)]);
-const rows = worksUsed({ bundle: B, essays, log: readFileSync(join(ROOT, "docs/VERIFICATION.md"), "utf8") })
+const rows = worksUsed({ bundle: B, essays, log: logOfChecks(ROOT) })
   .filter((r) => !r.letter)
   .map((r) => ({ ...r, told: told.has(r.id) }));
 
