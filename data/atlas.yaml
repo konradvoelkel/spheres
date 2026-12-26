@@ -33474,7 +33474,7 @@ tables:
       - {target: {n: 11}, source: {i: 31}, value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}}
   - id: su_5_6_degrees_20_to_22_integral
     atlas: classical_su
-    title: '$\operatorname{SU}(5)$ in degrees 20 to 22 and $\pi_{22}(\operatorname{SU}(6))$, from their parts'
+    title: '$\operatorname{SU}(5)$ in degrees 20 to 22 and $\pi_{22}(\operatorname{SU}(6))$'
     base: {id: integral}
     level: sections
     group_kind: abelian
@@ -33509,7 +33509,7 @@ tables:
       - {target: {n: 6}, source: {i: 22}, value: {latex: '\mathbb{Z}/166320\oplus\mathbb{Z}/6', plain: 'Z/166320 + Z/6'}}
   - id: su_7_9_11_odd_part
     atlas: classical_su
-    title: 'Odd parts for $\operatorname{SU}(7)$, $\operatorname{SU}(9)$, $\operatorname{SU}(11)$, by Harris’s splitting'
+    title: 'Odd parts of $\operatorname{SU}(7)$, $\operatorname{SU}(9)$, $\operatorname{SU}(11)$, by Harris'
     base: {id: integral}
     level: sections
     group_kind: abelian
