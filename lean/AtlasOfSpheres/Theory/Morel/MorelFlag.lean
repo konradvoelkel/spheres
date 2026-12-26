@@ -7,7 +7,7 @@ import AtlasOfSpheres.Theory.Morel.MorelDivisor
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Morel's Lemma 1.13 (*`𝔸¹`-algebraic topology over a field*, manuscript, pp. 26–28), for a
+Morel's Lemma 1.13 (_`𝔸¹`-algebraic topology over a field_, manuscript, pp. 26–28), for a
 regular local ring `A` of any dimension `n` that is essentially of finite type over a perfect
 field `k`, and an `UnramifiedDatum` over `k`.
 
@@ -19,7 +19,7 @@ field `k`, and an `UnramifiedDatum` over `k`.
 * `flag_succ`: the first step of the flag may be computed with any model `A → A'` of `A ⧸ (x 0)`.
 * `flag_congr`: the flag commutes with isomorphisms; `map_flag`: with maps of `K`.
 * `flag_eq_of_span`: the flag depends only on the ideals `(x 0, …, x (j-1))`.
-* **`flag_eq_flag`: Lemma 1.13**, the restriction does not depend on the parameters.
+* *`flag_eq_flag`: Lemma 1.13*, the restriction does not depend on the parameters.
 
 The proof is Morel's: (A4) (ii) swaps the first two parameters, hence any two neighbours, hence
 permutes them; a matrix between two systems of parameters is invertible, a unit does not change
@@ -33,7 +33,7 @@ field `k`, any `UnramifiedDatum` over `k`, and any parameters `x` of `A`.
 
 ## References
 
-Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: Lemma 1.13, pp. 26–28.
+Morel, _`𝔸¹`-algebraic topology over a field_, manuscript: Lemma 1.13, pp. 26–28.
 -/
 
 universe u
@@ -99,7 +99,7 @@ theorem map_step {A₁ A₂ A₁' A₂' F₁ F₂ F₁' F₂' : Type u} [CommRin
     e.toRingHom ε.toRingHom hε ε'.toRingHom
     (fun a ↦ (congrArg _ (he a)).trans (hε' _).symm) α₁ α₂ hα.symm).symm
 
-/-- **The restriction along the flag of a regular system of parameters**, `M(A) → M(K)` for
+/-- *The restriction along the flag of a regular system of parameters*, `M(A) → M(K)` for
 `χ : A → K` onto a field: restriction to `x 0 = 0`, then to `x 1 = 0` in it, and so on. -/
 def flag : ∀ {n : ℕ} {A : Type u} [CommRing A] [IsDomain A] [IsRegularLocalRing A] [Algebra k A]
     [Algebra.EssFiniteType k A] (x : Fin n → A), IsRegularParameters x → ∀ (F : Type u) [Field F]
@@ -147,7 +147,7 @@ theorem flag_heq {n : ℕ} {A : Type u} [CommRing A] [IsDomain A] [IsRegularLoca
   subst h
   rfl
 
-/-- **The flag commutes with isomorphisms** of the ring and of the fraction field. -/
+/-- *The flag commutes with isomorphisms* of the ring and of the fraction field. -/
 theorem flag_congr {n : ℕ} : ∀ {A₁ A₂ : Type u} [CommRing A₁] [IsDomain A₁]
     [IsRegularLocalRing A₁] [Algebra k A₁] [Algebra.EssFiniteType k A₁] [CommRing A₂]
     [IsDomain A₂] [IsRegularLocalRing A₂] [Algebra k A₂] [Algebra.EssFiniteType k A₂]
@@ -198,7 +198,7 @@ theorem flag_congr {n : ℕ} : ∀ {A₁ A₂ : Type u} [CommRing A₁] [IsDomai
       exact (Ideal.Quotient.lift_mk _ _ _).trans ((hχ a).trans (Ideal.Quotient.lift_mk _ _ _).symm)
     · exact S.map_step _ _ _ _ _ _ _ _ e e' (fun a ↦ (he' a).symm) ε hε ε' hε' α₁ α₂ hα
 
-/-- **The first step of the flag, with any model** `f : A → A'` of `A ⧸ (x 0)`. -/
+/-- *The first step of the flag, with any model* `f : A → A'` of `A ⧸ (x 0)`. -/
 theorem flag_succ {n : ℕ} {A A' : Type u} [CommRing A] [IsDomain A] [IsRegularLocalRing A]
     [Algebra k A] [Algebra.EssFiniteType k A] [CommRing A'] [IsDomain A'] [IsRegularLocalRing A']
     [Algebra k A'] [Algebra.EssFiniteType k A'] (x : Fin (n + 1) → A) (hx : IsRegularParameters x)
@@ -266,7 +266,7 @@ theorem _root_.AtlasOfSpheres.ker_factor_eq_span {A : Type*} [CommRing A] {I J :
   rw [Ideal.Quotient.factor_ker, hJ, Ideal.map_sup, Ideal.map_quotient_self, bot_sup_eq,
     Ideal.map_span, Set.image_singleton]
 
-/-- **Swapping the first two parameters** does not change the flag: (A4) (ii). -/
+/-- *Swapping the first two parameters* does not change the flag: (A4) (ii). -/
 theorem flag_swap_zero_one {n : ℕ} {A : Type u} [CommRing A] [IsDomain A] [IsRegularLocalRing A]
     [Algebra k A] [Algebra.EssFiniteType k A] (x : Fin (n + 2) → A) (hx : IsRegularParameters x)
     (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F] {K : Type u} [Field K]
@@ -341,7 +341,7 @@ theorem flag_swap_zero_one {n : ℕ} {A : Type u} [CommRing A] [IsDomain A] [IsR
     (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective rfl
     (divisorPoint g₀ hkg₀ hx01) g₀ rfl (divisorPoint g₁ hkg₁ hy01) g₁ rfl rfl α
 
-/-- **Lemma 1.13 without permutations, matrices and `SL_n = E_n`.** -/
+/-- *Lemma 1.13 without permutations, matrices and `SL_n = E_n`.* -/
 private theorem flag_eq_flag_aux {n : ℕ} :
     ∀ {A : Type u} [CommRing A] [IsDomain A] [IsRegularLocalRing A]
     [Algebra k A] [Algebra.EssFiniteType k A] (x y : Fin n → A) (hx : IsRegularParameters x)
@@ -383,8 +383,8 @@ private theorem flag_eq_flag_aux {n : ℕ} :
         S.flag_swap_zero_one w hw, S.flag_swap_zero_one v hv]
       exact head _ _ _ _ (by simp [w1, v1])
 
-/-- **Morel's Lemma 1.13: the restriction along a flag of smooth divisors down to the closed
-point does not depend on the flag.** -/
+/-- *Morel's Lemma 1.13: the restriction along a flag of smooth divisors down to the closed
+point does not depend on the flag.* -/
 theorem flag_eq_flag {n : ℕ} {A : Type u} [CommRing A] [IsDomain A] [IsRegularLocalRing A]
     [Algebra k A] [Algebra.EssFiniteType k A] (F : Type u) [Field F] [Algebra A F]
     [IsFractionRing A F] {K : Type u} [Field K] (χ : A →+* K) (hχ : Function.Surjective χ)

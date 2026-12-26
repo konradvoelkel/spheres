@@ -36,7 +36,7 @@ its consequence (B5).
 
 ## References
 
-Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: (B5), p. 55, proved there by Gabber's
+Morel, _`𝔸¹`-algebraic topology over a field_, manuscript: (B5), p. 55, proved there by Gabber's
 presentation lemma; not read for this file, so without a locator. The power series route is ours.
 -/
 
@@ -156,7 +156,7 @@ theorem aeval_X_pow_ne_zero {P : MvPolynomial (Fin 2) κ} (hP : P ≠ 0) {N : �
     exacts [h0.symm, h1.symm]
   · exact fun h ↦ (h hd).elim
 
-/-- **Lifting along the constant coefficient**: for `S` formally smooth over `R`, a homomorphism
+/-- *Lifting along the constant coefficient*: for `S` formally smooth over `R`, a homomorphism
 `g : S → B` that agrees on `R` with the constant term of `h : R → B⟦X⟧` lifts to `S → B⟦X⟧`
 over `h`. -/
 theorem exists_lift_powerSeries {R S B : Type*} [CommRing R] [CommRing S] [CommRing B]
@@ -302,7 +302,7 @@ end Origin
 
 /-! ### The model -/
 
-/-- **The extension of the coordinate map to `A'`**: a homomorphism `A' → κ⟦t⟧⟦X⟧` that is
+/-- *The extension of the coordinate map to `A'`*: a homomorphism `A' → κ⟦t⟧⟦X⟧` that is
 `T₁ ↦ X`, `T₂ ↦ t + X ^ (N + 1)` on the coordinates and the residue map modulo `(t, X)`. -/
 theorem exists_lift_shearMap {k A : Type u} [Field k] [CommRing A] [IsRegularLocalRing A]
     [Algebra k A] [Algebra.EssFiniteType k A] (C : CoefficientExtension k A) {x : Fin 2 → A}
@@ -355,7 +355,7 @@ theorem exists_powerSeries_equiv_valuationSubring (κ : Type u) [Field κ] :
   rw [← map_ringEquiv_maximalIdeal e]
   exact (IsAdicComplete.congr_ringEquiv (maximalIdeal κ⟦X⟧) e).2 h
 
-/-- **A homomorphism to `κ⟦t⟧⟦X⟧` as a model**: `π ↦ X`, `y ↦ t + X ^ (N + 1)` for generators `π`,
+/-- *A homomorphism to `κ⟦t⟧⟦X⟧` as a model*: `π ↦ X`, `y ↦ t + X ^ (N + 1)` for generators `π`,
 `y` of the maximal ideal, injective and onto on residue fields. -/
 theorem exists_transversalModel_of_powerSeries {A κ : Type u} [CommRing A] [IsLocalRing A]
     [Field κ] {π y : A} (hgen : maximalIdeal A = Ideal.span {π, y}) (f : A →+* κ⟦X⟧⟦X⟧)
@@ -393,7 +393,7 @@ theorem exists_transversalModel_of_powerSeries {A κ : Type u} [CommRing A] [IsL
     refine Eq.trans (PowerSeries.ext fun i ↦ ?_) h
     simp [φ]
 
-/-- **A power series model of `(A, π)`** in which a given `N₀ ≠ 0` does not vanish mod `t`. -/
+/-- *A power series model of `(A, π)`* in which a given `N₀ ≠ 0` does not vanish mod `t`. -/
 theorem exists_transversalModel (k A : Type u) [Field k] [CommRing A] [IsRegularLocalRing A]
     [Algebra k A] [Algebra.EssFiniteType k A]
     [Algebra.IsSeparablyGenerated k (ResidueField A)] (hdim : ringKrullDim A = 2) (π y : A)
@@ -433,7 +433,7 @@ theorem exists_transversalModel (k A : Type u) [Field k] [CommRing A] [IsRegular
 
 namespace ResidueTheory
 
-/-- **(B5) over every field**, from (HA), (B4), substitution and lifting. -/
+/-- *(B5) over every field*, from (HA), (B4), substitution and lifting. -/
 theorem B5_of_substitution (T : ResidueTheory.{u}) (hHA : T.HA) (hB : T.B4)
     (hS : T.Substitution) (hL : T.Lifts) (k : Type u) [Field k] : T.B5 k := by
   intro A F _ _ _ _ _ _ _ _ hdim _
@@ -451,12 +451,12 @@ theorem B5_of_substitution (T : ResidueTheory.{u}) (hHA : T.HA) (hB : T.B4)
 
 end ResidueTheory
 
-/-- **The axiom (B5) for Milnor–Witt K-theory** holds over every field. -/
+/-- *The axiom (B5) for Milnor–Witt K-theory* holds over every field. -/
 theorem milnorWittResidueTheory_B5 (k : Type u) [Field k] : milnorWittResidueTheory.{u}.B5 k :=
   ResidueTheory.B5_of_substitution _ milnorWittResidueTheory.HA milnorWittResidueTheory.B4
     milnorWittResidueTheory_substitution milnorWittResidueTheory_lifts k
 
-/-- **The axiom (B5) for Milnor K-theory** holds over every field. -/
+/-- *The axiom (B5) for Milnor K-theory* holds over every field. -/
 theorem milnorResidueTheory_B5 (k : Type u) [Field k] : milnorResidueTheory.{u}.B5 k :=
   ResidueTheory.B5_of_substitution _ milnorResidueTheory.HA milnorResidueTheory.B4
     milnorResidueTheory_substitution milnorResidueTheory_lifts k

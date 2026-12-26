@@ -53,7 +53,7 @@ lemma subsingleton_homotopyGroup_mooreLoopSpace {c : ℕ}
   · exact (MooreLoopSpace.homotopyGroupMulEquiv b j).toEquiv.subsingleton_congr.2
       (hX (j + 2) (by omega))
 
-/-- **`H₃(Ω_b X; 𝔽₂) ≠ 0`** for a `3`-connected space `X` with `π₄(X) ≅ ℤ/2`: the Hurewicz theorem
+/-- *`H₃(Ω_b X; 𝔽₂) ≠ 0`* for a `3`-connected space `X` with `π₄(X) ≅ ℤ/2`: the Hurewicz theorem
 gives `H₃(Ω_b X; ℤ) ≅ π₃(Ω_b X) ≅ π₄(X) ≅ ℤ/2`, and a nonzero class of a group of order two is not
 twice a class, so its reduction modulo two is not zero
 (`TopCat.ker_singularHomologyReductionModTwo`). -/
@@ -81,7 +81,7 @@ theorem not_isZero_homology_three_loops
   generalize ψ u = t
   fin_cases t <;> decide
 
-/-- **`H₅(Ω_b X; k) = 0` when `H₆(X; k) = 0`**, for a `3`-connected space `X`: the homology
+/-- *`H₅(Ω_b X; k) = 0` when `H₆(X; k) = 0`*, for a `3`-connected space `X`: the homology
 suspension of a class of `H₅(Ω_b X)` lies in `H₆(X, b) ≅ H₆(X) = 0`, so the class is a sum of
 products `z · y_j` with `z` of degree two (`SuspensionKernel.exists_mem_boundaryLoopProducts`),
 and these vanish because `H₂(Ω_b X) = 0`. -/
@@ -142,7 +142,7 @@ noncomputable abbrev cover : TopCat.{0} := nConnectedCover 3 (TopCat.of (Sphere 
 noncomputable abbrev coverPt : cover :=
   nConnectedCoverBasepoint 3 (TopCat.of (Sphere 3)) (Sphere.pt 3)
 
-/-- **`π₅(S³) ≠ 0` if `H₆(S³⟨3⟩; 𝔽₂) = 0`**, for the cover at any base point `x` of `S³`. The
+/-- *`π₅(S³) ≠ 0` if `H₆(S³⟨3⟩; 𝔽₂) = 0`*, for the cover at any base point `x` of `S³`. The
 loops `Ω Y` on `Y = S³⟨3⟩` are `2`-connected, with `H₃(Ω Y; 𝔽₂) ≠ 0`
 (`not_isZero_homology_three_loops`, as `π₄(Y) ≅ π₄(S³) ≅ ℤ/2`) and `H₅(Ω Y; 𝔽₂) = 0`
 (`isZero_homology_five_loops_of_isZero_six`). The first unstable step
@@ -170,7 +170,7 @@ theorem not_subsingleton_spherePi_three_five_of_isZero_at (x : Sphere 3)
     ((nConnectedCoverHomotopyGroupMulEquiv 3 (TopCat.of (Sphere 3)) x 5 (by norm_num)).trans
       (homotopyGroupMulEquivOfPath γ))).toEquiv.subsingleton_congr.2 h
 
-/-- **`π₅(S³) ≠ 0` if `H₆(S³⟨3⟩; 𝔽₂) = 0`**, for the cover at the base point of `S³`
+/-- *`π₅(S³) ≠ 0` if `H₆(S³⟨3⟩; 𝔽₂) = 0`*, for the cover at the base point of `S³`
 (`not_subsingleton_spherePi_three_five_of_isZero_at`). -/
 theorem not_subsingleton_spherePi_three_five_of_isZero (h₆ : IsZero (Hom' (ZMod 2) 6 cover)) :
     ¬ Subsingleton (SpherePi 3 5) :=

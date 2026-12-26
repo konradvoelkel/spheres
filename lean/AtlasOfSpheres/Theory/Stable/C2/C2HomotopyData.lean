@@ -47,10 +47,10 @@ representation sphere `S^{s,w} = S^{(s-w)+wσ}`, the convention of `S^ρ = S^{2,
 
 ## References
 
-* L. G. Lewis, J. P. May and M. Steinberger, *Equivariant Stable Homotopy Theory*, LNM 1213,
+* L. G. Lewis, J. P. May and M. Steinberger, _Equivariant Stable Homotopy Theory_, LNM 1213,
   Springer, 1986.
-* P. Hu and I. Kriz, *Real-oriented homotopy theory and an analogue of the Adams–Novikov spectral
-  sequence*, Topology 40 (2001): the grading `π_{s,w}` by `S^{s,w}`.
+* P. Hu and I. Kriz, _Real-oriented homotopy theory and an analogue of the Adams–Novikov spectral
+  sequence_, Topology 40 (2001): the grading `π_{s,w}` by `S^{s,w}`.
 -/
 
 open CategoryTheory Limits MonoidalCategory TauCeti Opposite Simplicial
@@ -140,7 +140,7 @@ lemma comp_rhoAdjoint {X' X Y : C2Space} (g : X' ⟶ X) (σ : (circle ⊗ X) ⊗
     g ≫ rhoAdjoint σ = rhoAdjoint (rhoSusp.map g ≫ σ) :=
   (SPshFrame.comp_curryConst _ _ _).trans (congrArg _ (comp_sigmaAdjoint _ σ))
 
-/-- **Two extensions are pointed homotopic**: along a square `f ≫ g' = (S^ρ ∧ g) ≫ f'`, the two
+/-- *Two extensions are pointed homotopic*: along a square `f ≫ g' = (S^ρ ∧ g) ≫ f'`, the two
 maps `R X ⟶ Ω Ω^σ R Y'` through `R Y` and through `R X'`. -/
 theorem nonempty_ptHomotopy_suspensionLift {X X' Y Y' : C2Space} {f : rhoSusp.obj X ⟶ Y}
     {f' : rhoSusp.obj X' ⟶ Y'} {g : X ⟶ X'} {g' : Y ⟶ Y'} (h : f ≫ g' = rhoSusp.map g ≫ f') :
@@ -182,7 +182,7 @@ lemma homotopyFiberMap_congr {Z W Z' W' : C2Space} {f : Z ⟶ W} {f' : Z' ⟶ W'
   subst ha hb
   rfl
 
-/-- **`Ω^σ` as a functor** of pointed `C₂`-spaces. -/
+/-- *`Ω^σ` as a functor* of pointed `C₂`-spaces. -/
 def sigmaLoopsFunctor : C2Space ⥤ C2Space where
   obj := sigmaLoops
   map := sigmaLoopsMap
@@ -191,7 +191,7 @@ def sigmaLoopsFunctor : C2Space ⥤ C2Space where
   map_comp φ ψ := (homotopyFiberMap_congr rfl (freeShiftMap_comp φ ψ) _).trans
     (SPshFrame.homotopyFiberMap_comp _ _ _ _ _ _)
 
-/-- **The loop functor of `π_{m+1+w,w}`**, `(Ω Ω^σ)^{min(m,w)}` after the remaining `Ω^σ`s, with
+/-- *The loop functor of `π_{m+1+w,w}`*, `(Ω Ω^σ)^{min(m,w)}` after the remaining `Ω^σ`s, with
 `sortedLoops (m+1) (w+1) = Ω Ω^σ ⋙ sortedLoops m w` by definition. -/
 def sortedLoops : ℕ → ℕ → (C2Space ⥤ C2Space)
   | 0, 0 => 𝟭 _
@@ -251,13 +251,13 @@ lemma piMap_comp (n : ℕ) {Z W V : C2Space} [Z.IsFibrant] [W.IsFibrant] [V.IsFi
   ext a
   exact SSet.KanComplex.π.map_map _ (PointedSSet.app_point _ _) _ (PointedSSet.app_point _ _) a
 
-/-- **Pointed-homotopic maps agree on `π_{n+1}` at `C₂/C₂`.** -/
+/-- *Pointed-homotopic maps agree on `π_{n+1}` at `C₂/C₂`.* -/
 lemma piMap_eq_of_ptHomotopy (n : ℕ) {Z W : C2Space} [Z.IsFibrant] [W.IsFibrant]
     {φ ψ : Z ⟶ W} (P : SPshFrame.PtHomotopy C2Orbit φ ψ) : piMap n φ = piMap n ψ := by
   ext a
   exact SPshFrame.PtHomotopy.π_map_eq P (op fixedOrbit) a
 
-/-- **`π_{n+1}` at `C₂/C₂` after a functor to fibrant spaces**, as a functor to groups. -/
+/-- *`π_{n+1}` at `C₂/C₂` after a functor to fibrant spaces*, as a functor to groups. -/
 def piAfter (n : ℕ) (Φ : C2Space ⥤ C2Space) [∀ X, (Φ.obj X).IsFibrant] :
     C2Space ⥤ GrpCat.{0} where
   obj X := piGroup n (Φ.obj X)
@@ -269,17 +269,17 @@ def piAfter (n : ℕ) (Φ : C2Space ⥤ C2Space) [∀ X, (Φ.obj X).IsFibrant] :
 instance (m w : ℕ) (X : C2Space) : ((fibrantReplacement ⋙ sortedLoops m w).obj X).IsFibrant :=
   inferInstanceAs ((sortedLoops m w).obj (fibrantReplacement.obj X)).IsFibrant
 
-/-- **`π^{C₂}_{m+1+w,w}(X) = π_{(m+1)+wσ}(X)`**: the homotopy group of the fixed points of the
+/-- *`π^{C₂}_{m+1+w,w}(X) = π_{(m+1)+wσ}(X)`*: the homotopy group of the fixed points of the
 sorted loops of the fibrant replacement, as a functor to groups. -/
 def piBigraded (m w : ℕ) : C2Space ⥤ GrpCat.{0} :=
   piAfter (sortedLoopsDegree m w) (fibrantReplacement ⋙ sortedLoops m w)
 
-/-- **The suspension map** `π_{m+1+w,w}(X) ⟶ π_{m+3+w,w+1}(Y)` along a map `S^ρ ∧ X ⟶ Y`. -/
+/-- *The suspension map* `π_{m+1+w,w}(X) ⟶ π_{m+3+w,w+1}(Y)` along a map `S^ρ ∧ X ⟶ Y`. -/
 def piSusp {X Y : C2Space} (f : rhoSusp.obj X ⟶ Y) (m w : ℕ) :
     (piBigraded m w).obj X ⟶ (piBigraded (m + 1) (w + 1)).obj Y :=
   piMap (sortedLoopsDegree m w) ((sortedLoops m w).map (suspensionLift f))
 
-/-- **The suspension map is natural** in the map `S^ρ ∧ X ⟶ Y`. -/
+/-- *The suspension map is natural* in the map `S^ρ ∧ X ⟶ Y`. -/
 theorem piSusp_natural {X X' Y Y' : C2Space} {f : rhoSusp.obj X ⟶ Y}
     {f' : rhoSusp.obj X' ⟶ Y'} {g : X ⟶ X'} {g' : Y ⟶ Y'} (h : f ≫ g' = rhoSusp.map g ≫ f')
     (m w : ℕ) :
@@ -294,7 +294,7 @@ theorem piSusp_natural {X X' Y Y' : C2Space} {f : rhoSusp.obj X ⟶ Y}
   rw [piMap_comp, piMap_comp, ← Functor.map_comp, ← Functor.map_comp]
   exact piMap_eq_of_ptHomotopy _ (ptHomotopySortedLoops m w P)
 
-/-- **Pointed-homotopic maps agree on `π_{m+1+w,w}` at `C₂/C₂`**: their fibrant replacements are
+/-- *Pointed-homotopic maps agree on `π_{m+1+w,w}` at `C₂/C₂`*: their fibrant replacements are
 pointed homotopic (`SPshFrame.nonempty_ptHomotopy_pointedFibrantReplacementMap`), and so are the
 sorted loops of these. -/
 theorem piBigraded_map_eq_of_ptHomotopy {X Y : C2Space} {f f' : X ⟶ Y}
@@ -319,7 +319,7 @@ def piDegree (s w : ℤ) : ℕ := (s - w + piStart s w - 1).toNat
 /-- The weight at the start, `w + N`. -/
 def piWeight (s w : ℤ) : ℕ := (w + piStart s w).toNat
 
-/-- **The homotopy data of `C₂`-spectra** (`SequentialSpectrum.HomotopyData`): the groups
+/-- *The homotopy data of `C₂`-spectra* (`SequentialSpectrum.HomotopyData`): the groups
 `π_{m+1+w,w}` at `C₂/C₂`, the suspension maps along `S^ρ ∧ X ⟶ Y` and their naturality,
 abelianization (written additively) before the colimit, and the indices `piStart`, `piDegree`,
 `piWeight`. -/
@@ -335,12 +335,12 @@ def homotopyData : SequentialSpectrum.HomotopyData rhoSusp GrpCat.{0} AddCommGrp
 /-- The `π_{*,*}`-isomorphisms of `C₂`-spectra. -/
 abbrev piIsomorphisms : MorphismProperty C2Spectrum := homotopyData.piIsomorphisms
 
-/-- **The left strength of the `ρ`-suspension**: `K ∧ -` moves past `S¹` by the braiding
+/-- *The left strength of the `ρ`-suspension*: `K ∧ -` moves past `S¹` by the braiding
 (`SequentialSpectrum.braidedStrength`). -/
 def rhoSuspStrength : SequentialSpectrum.LeftStrength rhoSusp :=
   SequentialSpectrum.braidedStrength circle signSphere
 
-/-- **The stable frame of `C₂`-spectra** (`SequentialSpectrum.StableFrame`): the homotopy data
+/-- *The stable frame of `C₂`-spectra* (`SequentialSpectrum.StableFrame`): the homotopy data
 `homotopyData`, the left strength of the `ρ`-suspension, the cylinder `Δ[1]₊`, and the sphere
 spectrum. Everything below, `SH(C₂)`, its sphere, the homotopies and the completion
 (`C2Completion.lean`), is the general construction for it. -/
@@ -348,7 +348,7 @@ abbrev stableFrame : SequentialSpectrum.StableFrame rhoSusp GrpCat.{0} AddCommGr
   SPshFrame.stableFrame homotopyData rhoSuspStrength
     (fun m w _ _ _ _ P ↦ piBigraded_map_eq_of_ptHomotopy P m w) C2Spectrum.sphere
 
-/-- **The stable homotopy category `SH(C₂)`** of genuine `C₂`-spectra, as the localization of the
+/-- *The stable homotopy category `SH(C₂)`* of genuine `C₂`-spectra, as the localization of the
 `S^ρ`-spectra at the `π_{*,*}`-isomorphisms: the stable homotopy category of the frame
 `stableFrame`. -/
 abbrev SH : Type 1 := stableFrame.StableCategory
@@ -358,7 +358,7 @@ abbrev toSH : C2Spectrum ⥤ SH := stableFrame.toStable
 
 namespace SH
 
-/-- **The homotopy group `π_{s,w} = π_{(s-w)+wσ}` on `SH(C₂)`.** -/
+/-- *The homotopy group `π_{s,w} = π_{(s-w)+wσ}` on `SH(C₂)`.* -/
 abbrev stablePi (s w : ℤ) : SH ⥤ AddCommGrpCat.{0} := stableFrame.stablePiLocalized s w
 
 /-- `π_{s,w}` on `SH(C₂)` restricts to `π_{s,w}` of spectra. -/

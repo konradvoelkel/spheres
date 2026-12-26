@@ -132,7 +132,7 @@ abbrev maps (K : EqSpace.{u}) (U : SmFtSite S) : TopCat.{u} :=
 def mapsPt (K : EqSpace.{u}) (U : SmFtSite S) : R.maps K U :=
   ⟨ContinuousMap.const _ K.pt, fun _ _ ↦ K.act_pt.symm⟩
 
-/-- **The pointed space `U ↦ Sing Map(T(U), K)`**, equivariant maps. -/
+/-- *The pointed space `U ↦ Sing Map(T(U), K)`*, equivariant maps. -/
 def space (K : EqSpace.{u}) : MotSpaceFtOn S where
   obj U := PtSSet.sing (R.maps K U.unop) (R.mapsPt K U.unop)
   map f := PtSSet.singMap (TopCat.ofHom (R.res _ _ f.unop)) rfl
@@ -392,7 +392,7 @@ lemma fibreMap_natural {V V' : (SmFtSite S)ᵒᵖ} (f : V ⟶ V') :
         (TopCat.ofHom (R.res _ _ ((SmFtSite.gmProd S).map f.unop))) :=
   congrArg (fun g ↦ g.right) ((gmHomotopyFiberπ (R.space K)).naturality f)
 
-/-- **The loop of a point of the homotopy fibre**, over one scheme. -/
+/-- *The loop of a point of the homotopy fibre*, over one scheme. -/
 def fibreToLoopsApp : ((gmHomotopyFiber (R.space K)).obj V).right ⟶
     TopCat.toSSet.obj (R.maps (K.loops ε) V.unop) :=
   fibreTop K V ≫ TopCat.toSSet.map (TopCat.ofHom (fibreLoop l K V.unop))
@@ -454,7 +454,7 @@ lemma loops_hom_ext {T : SSet.{u}} {V : (SmFtSite S)ᵒᵖ}
   ext w x
   exact Subtype.ext (ContinuousMap.ext fun t ↦ h n z w x t)
 
-/-- **The loop of a point of the homotopy fibre**: the map of pointed spaces from the homotopy
+/-- *The loop of a point of the homotopy fibre*: the map of pointed spaces from the homotopy
 fibre of `Map(𝔾ₘ × U, K) ⟶ Map(U, K)` to `Map(U, Ω K)`. -/
 def fibreToLoops : gmHomotopyFiber (R.space K) ⟶ R.space (K.loops ε) where
   app V := Under.homMk (fibreToLoopsApp l K V) (by

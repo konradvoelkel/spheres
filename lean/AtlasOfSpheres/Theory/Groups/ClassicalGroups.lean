@@ -44,7 +44,7 @@ its kernel `SU(n)`, for `n ≥ 1`
 
 ## References
 
-* M. Mimura, H. Toda, *Topology of Lie groups, I and II*, AMS 1991, Ch. IV, (6.11) and (6.12)
+* M. Mimura, H. Toda, _Topology of Lie groups, I and II_, AMS 1991, Ch. IV, (6.11) and (6.12)
   (p. 216): the bundles `G(n) → G(n + 1) → S^{d(n+1)-1}` for `d = 1, 2, 4` and the stable range.
   Read for the atlas (`docs/VERIFICATION.md`), not again for this file.
 -/
@@ -92,7 +92,7 @@ lemma coe_unitaryBlock_apply {n : ℕ} (B : unitary (Matrix (Fin n) (Fin n) K)) 
     (unitaryBlock K n B).val = Matrix.cornerBlockSucc 1 B.val :=
   Matrix.coe_unitaryOneBlockSucc B
 
-/-- **`U(n) → U(n + 1)` over `K` is `m`-connected for `m + 2 ≤ d (n + 1)`**, `d` the real
+/-- *`U(n) → U(n + 1)` over `K` is `m`-connected for `m + 2 ≤ d (n + 1)`*, `d` the real
 dimension of `K`: the fibre inclusion of the first column `U(n + 1) → S(Kⁿ⁺¹)`. -/
 theorem isNConnected_unitaryBlock (K : Type*) [NormedDivisionRing K] [StarRing K]
     [NormedAlgebra ℝ K] [StarNormSqClass K] [FiniteDimensional ℝ K] (n : ℕ) {m : ℕ}
@@ -121,7 +121,7 @@ lemma coe_specialUnitaryBlock_apply {n : ℕ} (B : Matrix.specialUnitaryGroup (F
     (specialUnitaryBlock K n B).val = Matrix.cornerBlockSucc 1 B.val :=
   rfl
 
-/-- **`SU(n) → SU(n + 1)` over `K` is `m`-connected for `m + 2 ≤ d (n + 1)`**, `d` the real
+/-- *`SU(n) → SU(n + 1)` over `K` is `m`-connected for `m + 2 ≤ d (n + 1)`*, `d` the real
 dimension of `K`: for `n ≥ 1` the fibre inclusion of the first column `SU(n + 1) → S(Kⁿ⁺¹)`. -/
 theorem isNConnected_specialUnitaryBlock (K : Type*) [NormedField K] [StarRing K]
     [NormedAlgebra ℝ K] [StarNormSqClass K] [FiniteDimensional ℝ K] (n : ℕ) {m : ℕ}

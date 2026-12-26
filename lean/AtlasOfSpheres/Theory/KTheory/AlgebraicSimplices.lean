@@ -22,7 +22,7 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-- **The coordinate ring `R[Δ^p] = R[t₀, …, t_p]/(∑ tᵢ - 1)`** of the algebraic `p`-simplex. -/
+/-- *The coordinate ring `R[Δ^p] = R[t₀, …, t_p]/(∑ tᵢ - 1)`* of the algebraic `p`-simplex. -/
 def AlgSimplex (R : Type u) [CommRing R] (p : ℕ) : Type u :=
   MvPolynomial (Fin (p + 1)) R ⧸ Ideal.span {(∑ i, X i - 1 : MvPolynomial (Fin (p + 1)) R)}
 

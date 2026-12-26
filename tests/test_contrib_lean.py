@@ -94,6 +94,23 @@ def test_doc_comments_stay_closed(text: str) -> None:
         lean.entry_block(dom, entry, {}).doc,
     ]
     for doc in docs:
-        assert doc.count(text.replace("-/", "- /").replace("/-", "/ -")) == 3
+        shown = text.replace("_", "\\_").replace("-/", "- /")
+        assert doc.count(shown.replace("/-", "/ -")) >= 2
         body = doc.removeprefix("/--").removesuffix("-/")
         assert "-/" not in body and "/-" not in body
+
+
+@pytest.mark.parametrize(
+    ("text", "shown"),
+    [
+        ("{lean}`by run_cmd x`", "\\{lean\\}`by run_cmd x`"),
+        ("`a``{lean}`x`", "`a``{lean}`x\\`"),
+        ("a\n%%%\nx := y\n%%%", "a %%% x := y %%%"),
+        ("a\n```lean\nx\n```", "a \\`\\``lean x `\\`\\`"),
+        ("$\\pi_4$ and pi_4", "$`\\pi_4` and pi\\_4"),
+        ("*bold* [x](y)", "\\*bold\\* \\[x\\](y)"),
+    ],
+)
+def test_free_text_is_no_verso_markup(text: str, shown: str) -> None:
+    """The doc comments are Verso, where a role or a metadata block runs Lean code: free text opens neither."""
+    assert lean._doc_text(text) == shown

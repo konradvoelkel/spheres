@@ -1147,8 +1147,9 @@ realization not.
 - **Marker blocks** with an ownership split:
   ```lean
   -- ATLAS-STUB-BEGIN: pi_3_2_of_s_2_1  sha256:<hash of the generated docstring and statement>
-  /-- Atlas ID `pi_3_2_of_s_2_1` · status proved · base perfect field, char ≠ 2
-      Value GW · mathlib targets: grothendieck_witt_ring, a1_homotopy_sheaf -/
+  /-- Atlas `pi_3_2_of_s_2_1`: ….
+  Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+  Value: GW. See [the atlas](…). -/
   theorem pi_3_2_of_s_2_1 (k : Type*) [Field k] [PerfectField k] :
       GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 2 1) 3 2) (AbSheaf.toGrp (GW k)) := by
   -- ATLAS-PROOF (human-owned below this line)

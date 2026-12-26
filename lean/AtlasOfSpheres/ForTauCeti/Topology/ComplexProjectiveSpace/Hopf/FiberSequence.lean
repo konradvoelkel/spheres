@@ -57,7 +57,7 @@ abbrev hopfContinuousMap (n : ℕ) :
     C(sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1, ComplexProjectiveSpace n) :=
   ⟨mk n, continuous_mk n⟩
 
-/-- **The Hopf fibration is a fibre sequence.** The orbit map `u ↦ u • v` of the unit circle and
+/-- *The Hopf fibration is a fibre sequence.* The orbit map `u ↦ u • v` of the unit circle and
 the projection to `CPⁿ` form a fibre sequence `S¹ → S²ⁿ⁺¹ → CPⁿ` over `[v]`. -/
 theorem isFiberSequence_hopf :
     IsFiberSequence (hopfOrbitMap v) (hopfContinuousMap n) (mk n v) :=
@@ -76,7 +76,7 @@ lemma boundaryOf_hopf {M N : Type*} [Finite N] (c : M ≃ Option N)
     (hopfFiberHomeomorph v).symm (fun u ↦ (coe_hopfFiberHomeomorph_apply v u).symm) he' a).trans
     ((TopCat.fibrationBoundaryOfHomeomorph_apply _ _ he' _).trans (hopfBoundary_apply v _).symm)
 
-/-- **`π_k(S²ⁿ⁺¹) ≅ π_k(CPⁿ)` for `k ≥ 3`.** The circle has no homotopy groups above degree one,
+/-- *`π_k(S²ⁿ⁺¹) ≅ π_k(CPⁿ)` for `k ≥ 3`.* The circle has no homotopy groups above degree one,
 so the Hopf map is bijective on `π_{k+3}`. -/
 theorem bijective_map_mk (k : ℕ) :
     Function.Bijective

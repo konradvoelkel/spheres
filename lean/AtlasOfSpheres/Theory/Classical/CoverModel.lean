@@ -52,7 +52,7 @@ variable (n : ℕ) [NeZero n] (X : TopCat.{u}) (x : X) [T2Space X] [CWComplex (u
   (hX : ∀ m, n < m → IsEmpty (cell (univ : Set X) m))
 
 include hX in
-/-- **The skeleta of `killHomotopyGroups n X x` below dimension `n + 1`** are the images of the
+/-- *The skeleta of `killHomotopyGroups n X x` below dimension `n + 1`* are the images of the
 skeleta of `X`: the cells of the tower have dimension greater than `n`, and a cell of `X`, as a cell
 of the colimit, has the characteristic map of `X` followed by the inclusion. -/
 theorem skeletonLT_killHomotopyGroupsCWComplex {k : ℕ} (hk : k ≤ n + 1) :
@@ -116,13 +116,13 @@ def kCWComplex : CWComplex (univ : Set K) := killHomotopyGroupsCWComplex 4 S3 po
 
 attribute [local instance] kCWComplex
 
-/-- **The `2`-skeleton of `K` is the pole.** -/
+/-- *The `2`-skeleton of `K` is the pole.* -/
 theorem skeletonLT_three :
     (skeletonLT (univ : Set K) ((1 + 1 + 1 : ℕ) : ℕ∞) : Set K) = {j pole} := by
   rw [skeletonLT_killHomotopyGroupsCWComplex 4 S3 pole isEmpty_cell (by norm_num),
     skeletonLT_sphereSpaceCWComplex card_fin (by norm_num) (by norm_num), image_singleton]
 
-/-- **The `4`-skeleton of `K` is `S³`.** -/
+/-- *The `4`-skeleton of `K` is `S³`.* -/
 theorem skeletonLT_four :
     (skeletonLT (univ : Set K) ((1 + 1 + 1 + 1 : ℕ) : ℕ∞) : Set K) = range j := by
   rw [skeletonLT_killHomotopyGroupsCWComplex 4 S3 pole isEmpty_cell (by norm_num),
@@ -132,7 +132,7 @@ section Model
 
 open AtlasOfSpheres.SuspensionKernel CategoryTheory Limits MonoidalCategory
 
-/-- **The model of the cover**: the Moore paths in `K` from the pole that end in `S³`. -/
+/-- *The model of the cover*: the Moore paths in `K` from the pole that end in `S³`. -/
 abbrev model : Set (MoorePathFrom K (j pole)) := pathsInto (K : Type) (j pole) (range j)
 
 /-- The model, as the Moore paths between the pole and `S³`. -/
@@ -200,7 +200,7 @@ def unitPathsHomeomorphCover :
     apply Continuous.subtype_mk
     exact (ContinuousMap.continuous_precomp σc).comp (continuous_snd.comp continuous_subtypeVal)
 
-/-- **The model is homotopy equivalent to TauCeti's `3`-connected cover of `S³`** (at the pole):
+/-- *The model is homotopy equivalent to TauCeti's `3`-connected cover of `S³`* (at the pole):
 Moore paths and unit paths with constrained end points are fibre homotopy equivalent
 (`TauCeti.MoorePath.fiberHomotopyEquivPathsBetween`), and reversing a unit path from the pole into
 `S³` gives a point of the cover. -/
@@ -218,7 +218,7 @@ theorem isZero_homology_cover_of_isZero_model (k : Type) [CommRing k] (n : ℕ)
   exact h.of_iso (asIso (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} k) n).obj
     (𝟙_ _)).map (TopCat.ofHom modelHomotopyEquiv.toFun))).symm
 
-/-- **`π₅(S³) ≠ 0` if `H₆(model; 𝔽₂) = 0`**: the model has the homology of TauCeti's cover
+/-- *`π₅(S³) ≠ 0` if `H₆(model; 𝔽₂) = 0`*: the model has the homology of TauCeti's cover
 (`isZero_homology_cover_of_isZero_model`), and
 `CoverOfSphere.not_subsingleton_spherePi_three_five_of_isZero_at` applies at the pole. This is
 the form in which step (a3) is left: `H₆` of the Moore paths in `K` from the pole that end in its

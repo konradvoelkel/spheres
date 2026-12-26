@@ -69,7 +69,7 @@ instance (X : SSet.{u}) : IsIso (fromPoints X) :=
 variable {e : E ⟶ (ihom (Δ[1] : SSet.{u})).obj X} [IsIso e] {e₀ e₁ : E ⟶ X} {f : Y ⟶ X}
   {a : P ⟶ E} {b : P ⟶ Y}
 
-/-- **The mapping path space `P` of `f : Y ⟶ X` fibres over `X`**, by the free end of the path. -/
+/-- *The mapping path space `P` of `f : Y ⟶ X` fibres over `X`*, by the free end of the path. -/
 theorem fibration_mappingPath
     (h₀ : e₀ ≫ toPoints X = e ≫ (pre (stdSimplex.δ 0 : (Δ[0] : SSet.{u}) ⟶ Δ[1])).app X)
     (h₁ : e₁ ≫ toPoints X = e ≫ (pre (stdSimplex.δ 1 : (Δ[0] : SSet.{u}) ⟶ Δ[1])).app X)
@@ -107,7 +107,7 @@ theorem fibration_mappingPath
   · simp [hy]
   · exact hinj (by simpa [h₀] using hH 0)
 
-/-- **The mapping path fibration of a weak homotopy equivalence is a trivial fibration.** -/
+/-- *The mapping path fibration of a weak homotopy equivalence is a trivial fibration.* -/
 theorem rlp_monomorphisms_mappingPath [IsWeakHomotopyEquivalence f]
     (h₀ : e₀ ≫ toPoints X = e ≫ (pre (stdSimplex.δ 0 : (Δ[0] : SSet.{u}) ⟶ Δ[1])).app X)
     (h₁ : e₁ ≫ toPoints X = e ≫ (pre (stdSimplex.δ 1 : (Δ[0] : SSet.{u}) ⟶ Δ[1])).app X)

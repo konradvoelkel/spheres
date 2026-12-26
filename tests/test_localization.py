@@ -204,7 +204,7 @@ def test_lean_states_localized_classical_items() -> None:
         "TensorProduct ℤ (Additive (SpherePi" in b.statement for b in tab2
     )
     assert all(b.statement.count("ℤ_[2]") >= 1 for b in tab2)
-    assert all("completed at 2: the cell is G ⊗ ℤ_[2]" in b.doc for b in tab2)
+    assert all("completed at 2: the cell is `G ⊗ ℤ_[2]`" in b.doc for b in tab2)
 
 
 def test_bundle_carries_the_localization() -> None:

@@ -10,13 +10,15 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - **Five new entries on the [Corrections page](https://spheres.konradvoelkel.com/corrections/)**: misprints in Ravenel 1984 and 2003, Isaksen's *Stable stems* and Lin–Wang–Xu 2024, and the group $\pi_{23}(E_8)$ in Mimura–Toda 1991. No value of the atlas changes.
 - Two more entries on the Corrections page: a gap in the proof of Theorem C of Davies 2026, in stem 129, and a misprinted weight in Isaksen–Wang–Xu 2023. No value of the atlas changes.
 - **Corrected: false equations between names on the Ext pages**, for example "h₁²d₀ = h₀⁴h₁h₄" in stem 16, where the right-hand side is 0. Two names are now equated only where both are exactly that class (`web/lib/ext.mjs`).
+- **Lean: our docstrings are in Verso**, Lean's own markup, as mathlib's since 2026-12-18. Comments only: no statement and no proof changed. The generator of the statements writes Verso too, and escapes the free text of the data, since
+  Verso can run code. The rules: `lean/STYLE.md` §3.
 - **The large Ext table over $\mathbb{C}$ reaches stem + filtration 267** ([`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/), before: 240): 258,413 classes, complete over $\mathbb{C}$ to stem 133 and classically to stem 177. The upper bounds for the 2-primary stable stems
   now go to stem 176 (before: 158), and 37 of the 68 older ones fall. What the table was compared with, and how far: `docs/VERIFICATION.md`; the bounds: `research/stem-bounds.md`.
 - **The homotopy groups of $F_4$ in degrees 1 to 5 proved in Lean**: $\pi_3=\mathbb{Z}$, the other four $0$, eleven cells. Down a chain of stabilizers from $F_4$ to $G_2$, whose orbits have no homotopy up to degree 6; on the way, $F_4$ acts
   transitively on the Cayley plane, and the Cayley plane is 7-connected.
 - A second reading of the 131 stable cells over $\mathbb{R}$ carried over from $C_2$ and of the 68 bounds for the stems 91 to 158 that use tmf: no value and no bound changes; sources, wording and one gap in a lemma corrected (`docs/VERIFICATION.md`).
 - **Lean: TauCeti `main-2026-12-24`**, mathlib `3b556f8`, Lean `v4.38.0-rc2` (before: `main-2026-12-20`, `59eeb89`, `v4.38.0-rc1`). One file of ours changed: an import added, a lemma dropped for TauCeti's of the same name; no
-  statement changed, all 162 proofs stand. mathlib's docstrings are in Verso from here on, so our own conversion can start (`research/interim-plan.md`). TauCeti now has the dual Steenrod algebra too, as a Hopf algebra
+  statement changed, all 162 proofs stand. mathlib's docstrings are in Verso from here on. TauCeti now has the dual Steenrod algebra too, as a Hopf algebra
   (`research/lean-upstream.md`, "Since the pin of 2026-12-24").
 - **First $C_2$-equivariant groups of $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ proved in Lean**: degree 0 in weights up to 2 and degree 1 in weights 0 and 1, from the fixed groups $\operatorname{SO}(n)$ and $\operatorname{U}(n)$.
 - **The groups of Toda's range checked a second way.** The orders of the 2-primary parts of $\pi_{n+k}(S^n)$ for $k\leq19$ agree in all 199 cells with the EHP spectral sequence that Behrens computed independently of Toda; two lines missing in Behrens's table are entered as a

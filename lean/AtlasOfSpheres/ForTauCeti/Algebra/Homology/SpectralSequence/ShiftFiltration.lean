@@ -35,7 +35,7 @@ namespace CategoryTheory.FilteredObject
 
 variable {C : Type*} [Category* C]
 
-/-- **Renumbering a decreasing filtration.** The filtered object with the same underlying object as
+/-- *Renumbering a decreasing filtration.* The filtered object with the same underlying object as
 `F` whose step `p` is the step `p + k` of `F`. -/
 abbrev shiftFil (F : FilteredObject C ℤᵒᵖ) (k : ℤ) : FilteredObject C ℤᵒᵖ where
   X := F.X
@@ -98,7 +98,7 @@ noncomputable def grIsoCokernel (p q : ℤ) (h : p + 1 = q) :
   subst h
   exact Iso.refl _
 
-/-- **The graded pieces of a renumbered filtration.** The graded piece `p` of `F.shiftFil k` is the
+/-- *The graded pieces of a renumbered filtration.* The graded piece `p` of `F.shiftFil k` is the
 graded piece `p + k` of `F`. -/
 noncomputable def shiftFilGrIso (p : ℤ) : (gr p).obj (F.shiftFil k) ≅ (gr (p + k)).obj F :=
   cokernelIsoOfEq (f := (F.shiftFil k).stepMap (homOfLE (Int.le_add_one le_rfl)).op)
@@ -117,7 +117,7 @@ variable {C : Type*} [Category* C] [Abelian C] {κ : Type*} {c : ℤ → Complex
   (hfil : ∀ j, A.fil j = A'.fil j + k (A.deg j))
 
 include hdeg hfil in
-/-- **Weak convergence with a renumbered filtration.** If `E` converges weakly to `H` with respect
+/-- *Weak convergence with a renumbered filtration.* If `E` converges weakly to `H` with respect
 to `A`, and `A'` has the total degrees of `A` and the filtration degrees of `A` lowered by
 `k (A.deg j)`, then `E` converges weakly with respect to `A'` to the abutment whose filtration in
 degree `n` is that of `H n` renumbered by `k n`. -/
@@ -131,7 +131,7 @@ noncomputable def WeakConvergence.shiftFil (V : E.WeakConvergence A I H) :
     ((H n).shiftFilGrIso (k n) s)
 
 include hdeg hfil in
-/-- **Convergence with a renumbered filtration.** The form of `WeakConvergence.shiftFil` for
+/-- *Convergence with a renumbered filtration.* The form of `WeakConvergence.shiftFil` for
 convergence: a renumbered filtration is exhaustive and separated when the filtration is. -/
 noncomputable def Convergence.shiftFil (V : E.Convergence A I H) :
     E.Convergence A' I (fun n ↦ (H n).shiftFil (k n)) where

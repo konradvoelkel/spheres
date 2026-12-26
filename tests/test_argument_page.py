@@ -105,8 +105,8 @@ def export() -> dict[str, Any]:
             GEN,
             30,
             doc="Atlas family `stem`: The stem: $\\pi_4(S^3)\\cong\\mathbb{Z}/2$.\n"
-            "Status proved; verification citation_checked.\n"
-            "Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/f/stem/",
+            "Status `proved`; verification `citation_checked`.\n"
+            "Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/f/stem/). ",
             uses_b=["AtlasOfSpheres.B.main"],
         ),
     ]
@@ -248,6 +248,16 @@ def test_first_sentence_and_atlas_docstring() -> None:
         ad.url == "https://spheres.konradvoelkel.com/classical-unstable/f/stem/"
     )
     assert A.atlas_doc("An ordinary docstring.") is None
+
+
+def test_markup_of_what_lean_makes_of_verso() -> None:
+    mk = A.Markup()
+    assert mk.block("A *title* \\(or `a_b`\\), 2\\*3.") == (
+        "<p>A <em>title</em> (or <code>a_b</code>), 2*3.</p>"
+    )
+    assert mk.block("Text:\n\n```\n| `a` | < |\n|---|---|\n```") == (
+        "<p>Text:</p>\n<pre>| `a` | &lt; |\n|---|---|</pre>"
+    )
 
 
 def test_markup() -> None:

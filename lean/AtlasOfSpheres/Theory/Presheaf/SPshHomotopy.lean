@@ -43,7 +43,7 @@ result needs a frame with `CotensorData` (the cotensor theorem), and `C` essenti
 
 ## References
 
-* P. G. Goerss and J. F. Jardine, *Simplicial Homotopy Theory*, Progress in Mathematics 174,
+* P. G. Goerss and J. F. Jardine, _Simplicial Homotopy Theory_, Progress in Mathematics 174,
   Birkhäuser, 1999, §II.3 (simplicial model categories, homotopies through a cylinder).
 -/
 
@@ -235,7 +235,7 @@ def cylinderι (j : Fin 2) : 𝟙_ (Cᵒᵖ ⥤ PointedSSet.{u}) ⟶ cylinder (C
   (Functor.const Cᵒᵖ).map (PtSSet.ofVertex (some (cylinderVertex j)))
 
 variable (C) in
-/-- A **pointed homotopy** between `h` and `h'`: a map `Δ[1]₊ ∧ A ⟶ W` that is `h` at the vertex
+/-- A *pointed homotopy* between `h` and `h'`: a map `Δ[1]₊ ∧ A ⟶ W` that is `h` at the vertex
 `δ 0` and `h'` at the vertex `δ 1`. -/
 structure PtHomotopy {A W : Cᵒᵖ ⥤ PointedSSet.{u}} (h h' : A ⟶ W) where
   /-- The homotopy. -/
@@ -355,8 +355,8 @@ lemma uncurry_app_point {A W : PointedSSet.{u}} (H : A.right ⟶ (ihom (Δ[1] : 
   exact ConcreteCategory.congr_hom (NatTrans.congr_app e n)
     ((v, SSet.stdSimplex.const 0 0 n) : (Δ[1] : SSet.{u}).obj n × (Δ[0] : SSet.{u}).obj n)
 
-/-- **The pointed homotopy `Δ[1]₊ ∧ A ⟶ W` of a path `A ⟶ Fun(Δ[1], W)` that is constant at the
-base point.** -/
+/-- *The pointed homotopy `Δ[1]₊ ∧ A ⟶ W` of a path `A ⟶ Fun(Δ[1], W)` that is constant at the
+base point.* -/
 def homotopyOfPath {A W : PointedSSet.{u}} (H : A.right ⟶ (ihom (Δ[1] : SSet.{u})).obj W.right)
     (hH : A.hom ≫ H = W.hom ≫ SSet.KanComplex.toPoints W.right ≫
       SSet.KanComplex.constPath W.right) :
@@ -410,7 +410,7 @@ lemma homotopyOfPath_ι {A W : PointedSSet.{u}} (H : A.right ⟶ (ihom (Δ[1] : 
     exact e'
 
 
-/-- **Pointed-homotopic maps agree on homotopy groups**, at each object where the target is a
+/-- *Pointed-homotopic maps agree on homotopy groups*, at each object where the target is a
 Kan complex. -/
 theorem PtHomotopy.π_map_eq {A W : Cᵒᵖ ⥤ PointedSSet.{u}} {h h' : A ⟶ W}
     (P : PtHomotopy C h h') (V : Cᵒᵖ) [SSet.KanComplex (W.obj V).right] {n : ℕ}
@@ -421,7 +421,7 @@ theorem PtHomotopy.π_map_eq {A W : Cᵒᵖ ⥤ PointedSSet.{u}} {h h' : A ⟶ W
     (pathOfHomotopy_pre _ 0 _ (NatTrans.congr_app P.ι₀ V))
     (pathOfHomotopy_pre _ 1 _ (NatTrans.congr_app P.ι₁ V)) _ _ (pathOfHomotopy_app_point _) a
 
-/-- **A path constant at the base point is a pointed homotopy**: a map `A ⟶ W ^ Δ[1]` of the
+/-- *A path constant at the base point is a pointed homotopy*: a map `A ⟶ W ^ Δ[1]` of the
 underlying presheaves, constant at the base point, with ends `h` and `h'`. -/
 def PtHomotopy.ofPath {A W : Cᵒᵖ ⥤ PointedSSet.{u}} {h h' : A ⟶ W}
     (H : (forget C).obj A ⟶ ((cotensor C).obj (op (Δ[1] : SSet.{u}))).obj ((forget C).obj W))
@@ -501,7 +501,7 @@ theorem exists_path_of_comp_eq [MonoidalClosed (Cᵒᵖ ⥤ SSet.{u})] [HasLimit
   exact ⟨sq.lift, hl 0, hl 1, fun V ↦
     (congrArg (fun t ↦ t.app V) sq.fac_left).trans (Category.assoc _ _ _)⟩
 
-/-- **Two extensions to the fibrant replacement are pointed homotopic**: maps `R X ⟶ W` to a
+/-- *Two extensions to the fibrant replacement are pointed homotopic*: maps `R X ⟶ W` to a
 fibrant pointed space that agree on `X`. -/
 theorem nonempty_ptHomotopy_of_comp_eq [MonoidalClosed (Cᵒᵖ ⥤ SSet.{u})]
     [HasLimitsOfShape Cᵒᵖ SSet.{u}] [EssentiallySmall.{u} C] {F : SPshFrame C}

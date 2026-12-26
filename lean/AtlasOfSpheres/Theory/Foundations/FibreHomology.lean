@@ -101,7 +101,7 @@ theorem isIso_relMap_of_triple {s t w : Set B} (hst : s ⊆ t) (htw : t ⊆ w) (
       rwa [TopTriple.singularChainComplexShortComplexMap_τ₁, innerPair_map_tripleMap]
   rwa [TopTriple.singularChainComplexShortComplexMap_τ₂, totalPair_map_tripleMap] at this
 
-/-! ### The cells -/
+/-! ## The cells -/
 
 section Cells
 
@@ -217,7 +217,7 @@ theorem isIso_complex_of_lt (hm : m ≠ 0) (s : ℕ) {k : ℕ} (hk : k < m + s) 
 
 end Cells
 
-/-! ### From the total space and the base to the fibre -/
+/-! ## From the total space and the base to the fibre -/
 
 /-- The four lemma for the subspaces of a map of pairs `(X, A) ⟶ (X', A')`. -/
 theorem mono_homologyMap_snd {P P' : TopPair.{u}} (f : P ⟶ P') (M : ModuleCat.{u} R) (n : ℕ)
@@ -246,7 +246,7 @@ abbrev H (R : Type u) [Ring R] (n : ℕ) : TopCat.{u} ⥤ ModuleCat.{u} R :=
 def preimageUnivIso : TopCat.of (p ⁻¹' univ) ≅ E :=
   TopCat.isoOfHomeo ((Homeomorph.setCongr preimage_univ).trans (Homeomorph.Set.univ E))
 
-/-- Over the whole base, the map of preimages is $p$ itself, up to the two identifications
+/-- Over the whole base, the map of preimages is $`p` itself, up to the two identifications
 `preimageUnivIso`. -/
 lemma preimageMap_univ : p.preimageMap (Category.comp_id p) univ =
     (preimageUnivIso p).hom ≫ p ≫ (preimageUnivIso (𝟙 B)).inv := by
@@ -275,11 +275,11 @@ theorem isZero_fibre_of_relMap {w : B} {m : ℕ} (hm : m ≠ 0)
     (isZero_singularHomologyFunctor_of_contractibleSpace _
       (TopCat.of ((𝟙 B : B ⟶ B) ⁻¹' {w})) hm)
 
-/-- **The first homology group of the fibres**, over a relative CW complex on a point `w` without
+/-- *The first homology group of the fibres*, over a relative CW complex on a point `w` without
 cells of dimension `0` and `1`.
 
-Proof: over such a base $H_{m+1}(E, p^{-1}(w)) \to H_{m+1}(B, w)$ is an isomorphism
-(`isIso_complex`), and then the fibre over $w$ has no homology in degree $m$
+Proof: over such a base $`H_{m+1}(E, p^{-1}(w)) \to H_{m+1}(B, w)` is an isomorphism
+(`isIso_complex`), and then the fibre over $`w` has no homology in degree $`m`
 (`isZero_fibre_of_relMap`). -/
 theorem isZero_fibre_of_cw [T2Space B] {w : B} {D : Set B} [RelCWComplex (univ : Set B) D]
     (hD : D = {w}) (hcell : ∀ k < 2, IsEmpty (cell (univ : Set B) k)) (hp : serreFibrations p)
@@ -295,16 +295,16 @@ theorem isZero_fibre_of_cw [T2Space B] {w : B} {D : Set B} [RelCWComplex (univ :
     (by simp) key
   exact isZero_fibre_of_relMap hm inferInstance h₁ h₂
 
-/-- **The first homology group of the fibres of a Serre fibration over a simply connected base**:
+/-- *The first homology group of the fibres of a Serre fibration over a simply connected base*:
 if the fibres are path-connected without homology in the degrees `1, …, m - 1`, and `p` is injective
 on `Hₘ` and onto on `Hₘ₊₁`, then the fibres have no homology in degree `m` either.
 
-Proof: let $g \colon W \to B$ be the CW approximation of `AtlasOfSpheres.HighCW` over the point
-$b$: a weak homotopy equivalence (`HighCW.map_isWeakHomotopyEquivalence`) from a complex with one
-$0$-cell $w$ over $b$ and no $1$-cells (`HighCW.isEmpty_attachCells`). The pullback $p'$ of $p$
-along $g$ is a Serre fibration with the same fibres, and the same maps on homology up to
+Proof: let $`g \colon W \to B` be the CW approximation of `AtlasOfSpheres.HighCW` over the point
+$`b`: a weak homotopy equivalence (`HighCW.map_isWeakHomotopyEquivalence`) from a complex with one
+$`0`-cell $`w` over $`b` and no $`1`-cells (`HighCW.isEmpty_attachCells`). The pullback $`p'` of
+$`p` along $`g` is a Serre fibration with the same fibres, and the same maps on homology up to
 isomorphisms, because the map of total spaces is a weak homotopy equivalence too (TauCeti). So
-`isZero_fibre_of_cw` applies to $p'$, and its fibre over $w$ is the fibre of $p$ over $b$. -/
+`isZero_fibre_of_cw` applies to $`p'`, and its fibre over $`w` is the fibre of $`p` over $`b`. -/
 theorem isZero_fibre [SimplyConnectedSpace B] (hp : serreFibrations p)
     (hc : ∀ b, PathConnectedSpace (p ⁻¹' {b})) {m : ℕ} (hm : m ≠ 0)
     (hz : ∀ b, ∀ q, q ≠ 0 → q < m → IsZero ((H R q).obj (TopCat.of (p ⁻¹' {b}))))

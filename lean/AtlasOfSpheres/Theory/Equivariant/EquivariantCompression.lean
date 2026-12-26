@@ -25,7 +25,7 @@ doubled equivariantly.
 
 ## References
 
-* T. tom Dieck, *Transformation Groups*, de Gruyter 1987, II (2.6) (the equivariant Whitehead
+* T. tom Dieck, _Transformation Groups_, de Gruyter 1987, II (2.6) (the equivariant Whitehead
   theorem, as the atlas statement `c2_freudenthal_iso` cites it; here only for the cells of
   `S^{bσ}`, by hand).
 -/
@@ -152,7 +152,7 @@ theorem exists_hemisphere_datum {n b : ℕ} (β : C(Cube.boundary (Fin n), SignM
 
 /-! ## One cell -/
 
-/-- **The equator.** If the induced map on the maps out of `S^{bσ}` compresses `n`-cubes, then a
+/-- *The equator.* If the induced map on the maps out of `S^{bσ}` compresses `n`-cubes, then a
 cube `β` of maps out of `S^{(b+1)σ}` whose boundary comes from `α` is homotopic relative to `∂Iⁿ`
 to a cube `G 1` whose restriction to the equator `S^{bσ}` comes from a cube `F₀` that extends the
 restriction of `α`: compress on the equator, and lift the homotopy along the Serre fibration that
@@ -180,7 +180,7 @@ theorem exists_equator_compression [ContinuousConstSMul C₂ X] [ContinuousConst
     fun s t ht ↦ hGβ ⟨(s, t), TauCeti.mem_cylinderExtensionDomain_iff.2 (.inr ht)⟩,
     fun t ↦ (congrFun hG (1, t)).trans (H₀.apply_one t)⟩
 
-/-- **One free cell.** If `e` compresses `(n + b + 1)`-cubes and the induced map on the maps out
+/-- *One free cell.* If `e` compresses `(n + b + 1)`-cubes and the induced map on the maps out
 of `S^{bσ}` compresses `n`-cubes, the induced map on the maps out of `S^{(b+1)σ}` compresses
 `n`-cubes. -/
 theorem cubeCompression_signMapsMap_succ [ContinuousConstSMul C₂ X] [ContinuousConstSMul C₂ Y]
@@ -306,7 +306,7 @@ theorem IsBasedEquivariant.mem_fixedPoints {e : C(X, Y)} (he : IsBasedEquivarian
     (hx₀ : x₀ ∈ fixedPoints C₂ X) : y₀ ∈ fixedPoints C₂ Y := fun u ↦ by
   rw [← he.base, ← he.smul, hx₀ u]
 
-/-- **No free cell.** On the maps out of `S⁰` the induced map is the map on the fixed points. -/
+/-- *No free cell.* On the maps out of `S⁰` the induced map is the map on the fixed points. -/
 theorem cubeCompression_signMapsMap_zero {e : C(X, Y)} (he : IsBasedEquivariant e x₀ y₀)
     (hx₀ : x₀ ∈ fixedPoints C₂ X) {n : ℕ} (h : CubeCompression n (fixedMap he)) :
     CubeCompression n (signMapsMap he 0) :=
@@ -314,7 +314,7 @@ theorem cubeCompression_signMapsMap_zero {e : C(X, Y)} (he : IsBasedEquivariant 
 
 /-! ## All cells -/
 
-/-- **The induced map on the based `C₂`-maps out of `S^{bσ}` compresses `n`-cubes** if the one on
+/-- *The induced map on the based `C₂`-maps out of `S^{bσ}` compresses `n`-cubes* if the one on
 the maps out of `S⁰` does and `e` compresses `(n + j)`-cubes for `1 ≤ j ≤ b`. -/
 theorem cubeCompression_signMapsMap_of_zero [ContinuousConstSMul C₂ X] [ContinuousConstSMul C₂ Y]
     {e : C(X, Y)} (he : IsBasedEquivariant e x₀ y₀) {n : ℕ}
@@ -334,7 +334,7 @@ theorem cubeCompression_signMapsMap [ContinuousConstSMul C₂ X] [ContinuousCons
     CubeCompression n (signMapsMap he b) :=
   cubeCompression_signMapsMap_of_zero he (cubeCompression_signMapsMap_zero he hx₀ hfix) b h
 
-/-- **The equivariant Whitehead theorem for `S^{bσ}`, in a range.** If `e` is `m₁`-connected on the
+/-- *The equivariant Whitehead theorem for `S^{bσ}`, in a range.* If `e` is `m₁`-connected on the
 fixed points and `m₂`-connected on the underlying spaces, the induced map on the based `C₂`-maps out
 of `S^{bσ}` compresses `n`-cubes for `n ≤ m₁` and `n + b ≤ m₂`. -/
 theorem cubeCompression_signMapsMap_of_isNConnected [ContinuousConstSMul C₂ X]

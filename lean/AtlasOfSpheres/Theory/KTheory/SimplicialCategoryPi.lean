@@ -106,7 +106,7 @@ theorem simplicialRealizationMap_comp (α : X ⟶ Y) (β : Y ⟶ Z) :
 
 /-! ## The path of an arrow -/
 
-/-- **The path of an arrow of `X₀`** in the realization. -/
+/-- *The path of an arrow of `X₀`* in the realization. -/
 noncomputable def realizationEdge {c d : X.obj (op ⦋0⦌)} (f : c ⟶ d) :
     Path (simplicialRealization.vertex X c) (simplicialRealization.vertex X d) :=
   ((edge f).map (constRealization X).hom.continuous).cast (constRealization_vertex c).symm
@@ -149,7 +149,7 @@ theorem map_realizationEdge (α : X ⟶ Y) {c d : X.obj (op ⦋0⦌)} (f : c ⟶
 
 /-! ## Simplicial natural transformations -/
 
-/-- **A cell `α ⟶ β`** between maps of simplicial categories: natural transformations
+/-- *A cell `α ⟶ β`* between maps of simplicial categories: natural transformations
 `α_n ⟶ β_n` which commute with the simplicial structure (as arrows of functors, since the sources
 and the targets agree only up to the naturality of `α` and `β`). -/
 structure SimplicialCell (α β : X ⟶ Y) where
@@ -219,7 +219,7 @@ theorem cylinder_app (n : SimplexCategoryᵒᵖ)
     η.cylinder.app n x = (η.app n).nerveHomotopy.h.app n x :=
   (NatTrans.nerveHomotopy_h_app (η.app n) x).symm
 
-/-- **The simplicial homotopy of diagonals** given by a cell. -/
+/-- *The simplicial homotopy of diagonals* given by a cell. -/
 noncomputable def diagHomotopy : SSet.Homotopy (diagNerveMap α) (diagNerveMap β) :=
   SSet.Homotopy.mk' η.cylinder
     (by
@@ -229,7 +229,7 @@ noncomputable def diagHomotopy : SSet.Homotopy (diagNerveMap α) (diagNerveMap �
       ext n x
       exact ConcreteCategory.congr_hom (NatTrans.congr_app (η.app n).nerveHomotopy.h₁ n) x)
 
-/-- **The homotopy of realizations** given by a cell. -/
+/-- *The homotopy of realizations* given by a cell. -/
 noncomputable def homotopy :
     TopCat.Homotopy (simplicialRealizationMap α) (simplicialRealizationMap β) :=
   η.diagHomotopy.toTop
@@ -245,7 +245,7 @@ theorem constDiag_cylinder :
   refine (cylString_congr (η.naturality (toZero n)).symm _ _).trans ?_
   exact (cylString_comp (η.app (op ⦋0⦌)) (Y.map (toZero n)).toFunctor _ x.1).symm
 
-/-- **The homotopy moves the vertex of `c` along the path of `η_0 c`.** -/
+/-- *The homotopy moves the vertex of `c` along the path of `η_0 c`.* -/
 theorem homotopy_vertex (t : I) (c : X.obj (op ⦋0⦌)) :
     η.homotopy (t, simplicialRealization.vertex X c) =
       realizationEdge ((η.app (op ⦋0⦌)).app c) t := by
@@ -281,7 +281,7 @@ section PiMap
 
 variable {N : Type*} [Fintype N] [DecidableEq N] [Nonempty N]
 
-/-- **The map `π_N(|X|, [c]) → π_N(|Y|, [d])`** of a map `α` of simplicial categories and an arrow
+/-- *The map `π_N(|X|, [c]) → π_N(|Y|, [d])`* of a map `α` of simplicial categories and an arrow
 `f : α c ⟶ d` of `Y₀`. -/
 noncomputable def realizationPiMap (α : X ⟶ Y) {c : X.obj (op ⦋0⦌)} {d : Y.obj (op ⦋0⦌)}
     (f : (α.app (op ⦋0⦌)).toFunctor.obj c ⟶ d) :
@@ -327,7 +327,7 @@ theorem realizationPiMap_comp (α : X ⟶ Y) (β : Y ⟶ Z) {c : X.obj (op ⦋0�
   refine congrArg _ (congrArg _ ?_)
   exact HomotopyGroup.map_congr (by rw [simplicialRealizationMap_comp]; rfl) _ _ x
 
-/-- **A cell changes nothing**: `α` and `β` induce the same map, up to the arrow of the cell at the
+/-- *A cell changes nothing*: `α` and `β` induce the same map, up to the arrow of the cell at the
 base point. -/
 theorem realizationPiMap_cell {α β : X ⟶ Y} (η : SimplicialCell α β) {c : X.obj (op ⦋0⦌)}
     {d : Y.obj (op ⦋0⦌)} (f : (β.app (op ⦋0⦌)).toFunctor.obj c ⟶ d) :
@@ -399,7 +399,7 @@ theorem small_range_toTop {S T : SSet.{u'}} (ρ : S ⟶ T)
   obtain ⟨n, x, t, rfl⟩ := SSet.exists_toTopObjMk p
   exact ⟨⟨n, ⟨_, x, rfl⟩, t⟩, (SSet.toTop_map_toTopObjMk ρ x t).symm⟩
 
-/-- **A smallness criterion**: a self-map with levelwise small image whose realization is homotopic
+/-- *A smallness criterion*: a self-map with levelwise small image whose realization is homotopic
 to the identity makes the homotopy groups of the realization small. -/
 theorem small_homotopyGroup_toTop [Finite N] (S : SSet.{u'}) (ρ : S ⟶ S)
     (H : (SSet.toTop.map ρ).hom.Homotopic (ContinuousMap.id _))

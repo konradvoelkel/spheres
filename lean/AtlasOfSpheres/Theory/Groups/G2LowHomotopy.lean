@@ -28,7 +28,7 @@ surjectivity would need the boundary map computed.
 
 ## References
 
-* M. Mimura, *The homotopy groups of Lie groups of low rank*, J. Math. Kyoto Univ. 6 (1967),
+* M. Mimura, _The homotopy groups of Lie groups of low rank_, J. Math. Kyoto Univ. 6 (1967),
   131–176: the values for `G₂` in its table (not read for this file; the atlas cites it).
 -/
 
@@ -44,7 +44,7 @@ noncomputable abbrev SU3.toG2Map : C(SU 3, G2) :=
 lemma finrank_imaginary_octonion : Module.finrank ℝ (CayleyDickson.imaginary ℝ) = 6 + 1 :=
   CayleyDickson.finrank_imaginary ℝ
 
-/-- **The inclusion `SU(3) → G₂` is `5`-connected.**
+/-- *The inclusion `SU(3) → G₂` is `5`-connected.*
 
 Proof: it is the fibre inclusion of `SU(3) → G₂ → S⁶`, and `πₖ(S⁶) = 0` for `k < 6`. -/
 theorem isNConnected_SU3_toG2 : SU3.toG2Map.IsNConnected 5 :=
@@ -56,7 +56,7 @@ theorem isNConnected_SU3_toG2 : SU3.toG2Map.IsNConnected 5 :=
 lemma SU3.toG2Map_one : SU3.toG2Map 1 = 1 :=
   congrArg Subtype.val (map_one SU3.toG2Stab)
 
-/-- **`πᵢ(G₂) ≅ πᵢ(SU(3))` for `1 ≤ i ≤ 4`**, by the inclusion of the stabilizer. -/
+/-- *`πᵢ(G₂) ≅ πᵢ(SU(3))` for `1 ≤ i ≤ 4`*, by the inclusion of the stabilizer. -/
 theorem nonempty_g2Pi_addEquiv_suPi {i : ℕ} [NeZero i] (hi : i ≤ 4) :
     Nonempty (Additive (G2Pi i) ≃+ Additive (SUPi 3 i)) :=
   ⟨(homotopyGroupEquivOfIsNConnected isNConnected_SU3_toG2 SU3.toG2Map_one i

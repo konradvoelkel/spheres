@@ -11,53 +11,53 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.FinFour
 /-!
 # The covering `SU(4) → SO(6)`
 
-The group $SU(4)$ acts on the antisymmetric $4 \times 4$ complex matrices, $\Lambda^2 \mathbb{C}^4$,
-by $Z \mapsto A Z A^{\mathsf T}$. This action preserves the Pfaffian, because $\det A = 1$, and the
-Hermitian form $\operatorname{tr}(Z W^*)$, because $A$ is unitary; so it preserves the real form
-$$V = \{ Z : \tilde Z = -Z^* \}, \qquad
+The group $`SU(4)` acts on the antisymmetric $`4 \times 4` complex matrices,
+$`\Lambda^2 \mathbb{C}^4`, by $`Z \mapsto A Z A^{\mathsf T}`. This action preserves the Pfaffian,
+because $`\det A = 1`, and the Hermitian form $`\operatorname{tr}(Z W^*)`, because $`A` is unitary;
+so it preserves the real form $$`V = \{ Z : \tilde Z = -Z^* \}, \qquad
   Z = \begin{pmatrix} 0 & a & b & c \\ -a & 0 & \bar c & -\bar b \\ -b & -\bar c & 0 & \bar a \\
-    -c & \bar b & -\bar a & 0 \end{pmatrix},$$
-where $\tilde Z$ is the Pfaffian adjugate, $Z \tilde Z = -\operatorname{Pf}(Z)$. On $V \cong
-\mathbb{R}^6$ the Pfaffian is the square of the norm, $Z Z^* = |Z|^2$, so $SU(4)$ acts by
-rotations. This is the map $SU(4) = \operatorname{Spin}(6) \to SO(6)$ of the atlas
+    -c & \bar b & -\bar a & 0 \end{pmatrix},`
+where $`\tilde Z` is the Pfaffian adjugate, $`Z \tilde Z = -\operatorname{Pf}(Z)`. On $`V \cong
+\mathbb{R}^6` the Pfaffian is the square of the norm, $`Z Z^* = |Z|^2`, so $`SU(4)` acts by
+rotations. This is the map $`SU(4) = \operatorname{Spin}(6) \to SO(6)` of the atlas
 (`spin_cover_su`).
 
 ## Main definitions
 
-* `SpinSix.vecMat`: the matrix of $V$ with the six real coordinates $v$.
-* `SpinSix.rot`: the matrix of $Z \mapsto A Z A^{\mathsf T}$ on $V$.
-* `SpinSix.rotSO`: the homomorphism $SU(4) \to SO(6)$.
+* `SpinSix.vecMat`: the matrix of $`V` with the six real coordinates $`v`.
+* `SpinSix.rot`: the matrix of $`Z \mapsto A Z A^{\mathsf T}` on $`V`.
+* `SpinSix.rotSO`: the homomorphism $`SU(4) \to SO(6)`.
 
-* `spinCoverSU`: the homomorphism $\pi_i(SU(4)) \to \pi_i(SO(6))$.
+* `spinCoverSU`: the homomorphism $`\pi_i(SU(4)) \to \pi_i(SO(6))`.
 
 ## Main results
 
-* `SpinSix.vecMat_conjLin`: $A Z A^{\mathsf T}$ is in $V$ for $Z$ in $V$ and $A$ in $SU(4)$.
+* `SpinSix.vecMat_conjLin`: $`A Z A^{\mathsf T}` is in $`V` for $`Z` in $`V` and $`A` in $`SU(4)`.
 * `SpinSix.rot_mem_orthogonalGroup`, `SpinSix.det_rot`: the action is by rotations.
-* `SpinSix.coe_ker_rotSO`: the kernel is $\{\pm 1\}$
+* `SpinSix.coe_ker_rotSO`: the kernel is $`\{\pm 1\}`
   (`SpinSix.eq_one_or_neg_one_of_rot_eq_one`, `SpinSix.rot_neg_one`). A matrix in the kernel
-  has $A Z = Z \bar A$ for every antisymmetric $Z$, so it is a real multiple of the identity.
-* `SpinSix.rot_pairMat`, `SpinSix.exists_rot_eq`: the map is onto. For nonzero $x$, $y$ the
-  matrix $X Y^* / (|x| |y|)$ is in $SU(4)$ and acts as the product of the reflections in the
-  hyperplanes of $x$ and $y$; these products generate $SO(6)$ (TauCeti).
+  has $`A Z = Z \bar A` for every antisymmetric $`Z`, so it is a real multiple of the identity.
+* `SpinSix.rot_pairMat`, `SpinSix.exists_rot_eq`: the map is onto. For nonzero $`x`, $`y` the
+  matrix $`X Y^* / (|x| |y|)` is in $`SU(4)` and acts as the product of the reflections in the
+  hyperplanes of $`x` and $`y`; these products generate $`SO(6)` (TauCeti).
 * `SpinSix.isCoveringMap_rotSO`: so it is a covering map
   (`MonoidHom.isCoveringMap_of_finite_ker`).
-* `spinCoverSU_bijective`: $\pi_i(SU(4)) \cong \pi_i(SO(6))$ for $i \ge 2$, the map rule
+* `spinCoverSU_bijective`: $`\pi_i(SU(4)) \cong \pi_i(SO(6))` for $`i \ge 2`, the map rule
   `spin_cover_su_iso` of the atlas.
 
 ## Generality
 
-The compact form only: the matrices are over $\mathbb{C}$ and the real form is the one on which
+The compact form only: the matrices are over $`\mathbb{C}` and the real form is the one on which
 the Pfaffian is positive definite. Over a field with a polarized quadratic form of dimension six
-TauCeti has $\operatorname{Spin}(Q) \cong SL_4$
+TauCeti has $`\operatorname{Spin}(Q) \cong SL_4`
 (`TauCeti.spinGroupEquivSpecialLinearGroupOfFinrankEqSix`); the form of the compact group has no
-polarization over $\mathbb{R}$, so that statement does not apply here.
+polarization over $`\mathbb{R}`, so that statement does not apply here.
 
 ## References
 
-* M. Mimura, H. Toda, *Topology of Lie groups, I and II*, AMS 1991, Ch. IV, 6.17 (the coverings in
+* M. Mimura, H. Toda, _Topology of Lie groups, I and II_, AMS 1991, Ch. IV, 6.17 (the coverings in
   low rank): read for the atlas (`docs/VERIFICATION.md`), not again for this file. The model on
-  $\Lambda^2 \mathbb{C}^4$ is the classical one and was written down directly.
+  $`\Lambda^2 \mathbb{C}^4` is the classical one and was written down directly.
 -/
 
 open Matrix Complex TauCeti
@@ -96,15 +96,15 @@ lemma star_skew (a b c d e f : ℂ) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [skew, Matrix.star_apply]
 
-/-- **The Pfaffian adjugate**: $Z \tilde Z = -\operatorname{Pf}(Z)$ for an antisymmetric
-$4 \times 4$ matrix $Z$, with $\tilde Z$ the matrix of the complementary entries. -/
+/-- *The Pfaffian adjugate*: $`Z \tilde Z = -\operatorname{Pf}(Z)` for an antisymmetric
+$`4 \times 4` matrix $`Z`, with $`\tilde Z` the matrix of the complementary entries. -/
 theorem skew_mul_adjugate (a b c d e f : ℂ) :
     skew a b c d e f * skew f (-e) d c (-b) a = -(a * f - b * e + c * d) • (1 : M4) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [skew, Matrix.mul_apply, Fin.sum_univ_four] <;> ring
 
-/-- The Pfaffian adjugate on the other side: $\tilde Z Z = -\operatorname{Pf}(Z)$. -/
+/-- The Pfaffian adjugate on the other side: $`\tilde Z Z = -\operatorname{Pf}(Z)`. -/
 theorem adjugate_mul_skew (a b c d e f : ℂ) :
     skew f (-e) d c (-b) a * skew a b c d e f = -(a * f - b * e + c * d) • (1 : M4) := by
   ext i j
@@ -123,8 +123,8 @@ lemma det_skew (a b c d e f : ℂ) : (skew a b c d e f).det = (a * f - b * e + c
   simp [skew]
   ring
 
-/-- **An antisymmetric matrix $Z$ with $Z Z^* = s$ and $\operatorname{Pf}(Z) = s \ne 0$ is in the
-real form**: $Z \tilde Z = -s = -Z Z^*$ and $Z$ is invertible, so $\tilde Z = -Z^*$. -/
+/-- *An antisymmetric matrix $`Z` with $`Z Z^* = s` and $`\operatorname{Pf}(Z) = s \ne 0` is in the
+real form*: $`Z \tilde Z = -s = -Z Z^*` and $`Z` is invertible, so $`\tilde Z = -Z^*`. -/
 theorem adjugate_eq_of_mul_star {a b c d e f : ℂ} {s : ℂ} (hs : s ≠ 0)
     (h1 : skew a b c d e f * star (skew a b c d e f) = s • (1 : M4))
     (h2 : a * f - b * e + c * d = s) : f = conj a ∧ e = -conj b ∧ d = conj c := by
@@ -149,9 +149,9 @@ theorem adjugate_eq_of_mul_star {a b c d e f : ℂ} {s : ℂ} (hs : s ≠ 0)
 
 /-! ## The real form -/
 
-/-- **The matrix of the real form with the six real coordinates `v`**: the antisymmetric matrix
+/-- *The matrix of the real form with the six real coordinates `v`*: the antisymmetric matrix
 with first row `(0, a, b, c)`, `a = v₀ + v₁ i`, `b = v₂ + v₃ i`, `c = v₄ + v₅ i`, and with
-$\tilde Z = -Z^*$. -/
+$`\tilde Z = -Z^*`. -/
 def vecMat (v : Fin 6 → ℝ) : M4 :=
   skew (v 0 + v 1 * I) (v 2 + v 3 * I) (v 4 + v 5 * I) (conj (v 4 + v 5 * I : ℂ))
     (-conj (v 2 + v 3 * I : ℂ)) (conj (v 0 + v 1 * I : ℂ))
@@ -185,8 +185,8 @@ lemma pfaffian_coords (v : Fin 6 → ℝ) :
   push_cast
   ring
 
-/-- **The Clifford relation**: $Z Z^* = |v|^2$ for the matrix $Z$ of the real form with
-coordinates $v$. -/
+/-- *The Clifford relation*: $`Z Z^* = |v|^2` for the matrix $`Z` of the real form with
+coordinates $`v`. -/
 theorem vecMat_mul_star (v : Fin 6 → ℝ) : vecMat v * star (vecMat v) = (v ⬝ᵥ v) • (1 : M4) := by
   have h := skew_mul_adjugate (v 0 + v 1 * I) (v 2 + v 3 * I) (v 4 + v 5 * I)
     (conj (v 4 + v 5 * I : ℂ)) (-conj (v 2 + v 3 * I : ℂ)) (conj (v 0 + v 1 * I : ℂ))
@@ -195,7 +195,7 @@ theorem vecMat_mul_star (v : Fin 6 → ℝ) : vecMat v * star (vecMat v) = (v �
   simp only [map_neg, Complex.conj_conj]
   rw [h, neg_smul, neg_neg, Complex.coe_smul]
 
-/-- The Clifford relation on the other side: $Z^* Z = |v|^2$. -/
+/-- The Clifford relation on the other side: $`Z^* Z = |v|^2`. -/
 theorem star_vecMat_mul (v : Fin 6 → ℝ) : star (vecMat v) * vecMat v = (v ⬝ᵥ v) • (1 : M4) := by
   have h := adjugate_mul_skew (v 0 + v 1 * I) (v 2 + v 3 * I) (v 4 + v 5 * I)
     (conj (v 4 + v 5 * I : ℂ)) (-conj (v 2 + v 3 * I : ℂ)) (conj (v 0 + v 1 * I : ℂ))
@@ -232,8 +232,8 @@ def coordLin : M4 →ₗ[ℝ] (Fin 6 → ℝ) where
 lemma vecMat_apply_self (v : Fin 6 → ℝ) (i : Fin 4) : vecMat v i i = 0 := by
   fin_cases i <;> simp [vecMat, skew]
 
-/-- **An antisymmetric matrix $X$ with $X X^* = s \ne 0$ and $\operatorname{Pf}(X) = s$ is the
-matrix of its coordinates** (`adjugate_eq_of_mul_star`, `vecMat_coord`). -/
+/-- *An antisymmetric matrix $`X` with $`X X^* = s \ne 0` and $`\operatorname{Pf}(X) = s` is the
+matrix of its coordinates* (`adjugate_eq_of_mul_star`, `vecMat_coord`). -/
 theorem vecMat_coord_of_mul_star {X : M4} (hX : Xᵀ = -X) {s : ℂ} (hs : s ≠ 0)
     (h1 : X * star X = s • (1 : M4)) (h2 : X.pfaffian = s) : vecMat (coord X) = X := by
   obtain ⟨hf, he, hd⟩ := adjugate_eq_of_mul_star (a := X 0 1) (b := X 0 2) (c := X 0 3)
@@ -250,21 +250,22 @@ lemma transpose_mul_star_transpose {A : M4} (hA : A ∈ unitary M4) : Aᵀ * sta
       transpose_conjTranspose]
   rw [h, ← transpose_mul, Unitary.star_mul_self_of_mem hA, transpose_one]
 
-/-- The action of a matrix on the antisymmetric matrices, $Z \mapsto A Z A^{\mathsf T}$, in the
+/-- The action of a matrix on the antisymmetric matrices, $`Z \mapsto A Z A^{\mathsf T}`, in the
 coordinates of the real form. -/
 def conjLin (A : M4) : (Fin 6 → ℝ) →ₗ[ℝ] (Fin 6 → ℝ) :=
   coordLin ∘ₗ (LinearMap.mulLeft ℝ A ∘ₗ LinearMap.mulRight ℝ Aᵀ) ∘ₗ vecMatLin
 
-/-- `conjLin A v` is the vector of coordinates of $A Z A^{\mathsf T}$, for $Z$ the matrix of `v`. -/
+/-- `conjLin A v` is the vector of coordinates of $`A Z A^{\mathsf T}`, for $`Z` the matrix of
+`v`. -/
 lemma conjLin_apply (A : M4) (v : Fin 6 → ℝ) :
     conjLin A v = coord (A * (vecMat v * Aᵀ)) := rfl
 
-/-- $A Z A^{\mathsf T}$ is antisymmetric if $Z$ is. -/
+/-- $`A Z A^{\mathsf T}` is antisymmetric if $`Z` is. -/
 lemma transpose_mul_mul_transpose (A : M4) {Z : M4} (hZ : Zᵀ = -Z) :
     (A * (Z * Aᵀ))ᵀ = -(A * (Z * Aᵀ)) := by
   rw [transpose_mul, transpose_mul, transpose_transpose, hZ, mul_assoc, neg_mul, mul_neg]
 
-/-- For unitary $A$ and $W = A Z A^{\mathsf T}$: $W W^* = A (Z Z^*) A^*$. -/
+/-- For unitary $`A` and $`W = A Z A^{\mathsf T}`: $`W W^* = A (Z Z^*) A^*`. -/
 theorem mul_mul_transpose_mul_star {A : M4} (hA : A ∈ unitary M4) (Z : M4) :
     A * (Z * Aᵀ) * star (A * (Z * Aᵀ)) = A * (Z * star Z) * star A := by
   rw [star_mul, star_mul]
@@ -272,17 +273,17 @@ theorem mul_mul_transpose_mul_star {A : M4} (hA : A ∈ unitary M4) (Z : M4) :
       = A * (Z * (Aᵀ * star Aᵀ) * star Z) * star A := by simp only [mul_assoc]
     _ = A * (Z * star Z) * star A := by rw [transpose_mul_star_transpose hA, mul_one]
 
-/-- For unitary $A$ and $Z$ in the real form with coordinates $v$: $W W^* = |v|^2$ for
-$W = A Z A^{\mathsf T}$. -/
+/-- For unitary $`A` and $`Z` in the real form with coordinates $`v`: $`W W^* = |v|^2` for
+$`W = A Z A^{\mathsf T}`. -/
 theorem mul_mul_transpose_mul_star_vecMat {A : M4} (hA : A ∈ unitary M4) (v : Fin 6 → ℝ) :
     A * (vecMat v * Aᵀ) * star (A * (vecMat v * Aᵀ)) = (v ⬝ᵥ v) • (1 : M4) := by
   rw [mul_mul_transpose_mul_star hA, vecMat_mul_star, mul_smul_comm, mul_one, smul_mul_assoc,
     Unitary.mul_star_self_of_mem hA]
 
-/-- **The action of $SU(4)$ preserves the real form**: for $Z$ in the real form,
-$W = A Z A^{\mathsf T}$ is antisymmetric, $W W^* = |v|^2$ because $A$ is unitary
-(`mul_mul_transpose_mul_star_vecMat`), and $\operatorname{Pf}(W) = \det(A) \operatorname{Pf}(Z) =
-|v|^2$ because $\det A = 1$ (TauCeti, `Matrix.pfaffian_mul_mul_transpose`); so $W$ is in the real
+/-- *The action of $`SU(4)` preserves the real form*: for $`Z` in the real form,
+$`W = A Z A^{\mathsf T}` is antisymmetric, $`W W^* = |v|^2` because $`A` is unitary
+(`mul_mul_transpose_mul_star_vecMat`), and $`\operatorname{Pf}(W) = \det(A) \operatorname{Pf}(Z) =
+|v|^2` because $`\det A = 1` (TauCeti, `Matrix.pfaffian_mul_mul_transpose`); so $`W` is in the real
 form (`vecMat_coord_of_mul_star`). -/
 theorem vecMat_conjLin {A : M4} (hA : A ∈ specialUnitaryGroup (Fin 4) ℂ) (v : Fin 6 → ℝ) :
     vecMat (conjLin A v) = A * (vecMat v * Aᵀ) := by
@@ -302,15 +303,15 @@ theorem conjLin_one : conjLin 1 = LinearMap.id := by
   refine LinearMap.ext fun v ↦ ?_
   simp [conjLin_apply, coord_vecMat]
 
-/-- The action is multiplicative: $(AB) Z (AB)^{\mathsf T} = A (B Z B^{\mathsf T}) A^{\mathsf T}$,
-and $B Z B^{\mathsf T}$ is again in the real form (`vecMat_conjLin`). -/
+/-- The action is multiplicative: $`(AB) Z (AB)^{\mathsf T} = A (B Z B^{\mathsf T}) A^{\mathsf T}`,
+and $`B Z B^{\mathsf T}` is again in the real form (`vecMat_conjLin`). -/
 theorem conjLin_mul {A B : M4} (hB : B ∈ specialUnitaryGroup (Fin 4) ℂ) :
     conjLin (A * B) = conjLin A ∘ₗ conjLin B := by
   refine LinearMap.ext fun v ↦ ?_
   rw [LinearMap.comp_apply, conjLin_apply, conjLin_apply, vecMat_conjLin hB]
   simp only [transpose_mul, mul_assoc]
 
-/-- The action of $SU(4)$ preserves the norm: $|w|^2 = W W^* = |v|^2$. -/
+/-- The action of $`SU(4)` preserves the norm: $`|w|^2 = W W^* = |v|^2`. -/
 theorem dotProduct_conjLin {A : M4} (hA : A ∈ specialUnitaryGroup (Fin 4) ℂ) (v : Fin 6 → ℝ) :
     conjLin A v ⬝ᵥ conjLin A v = v ⬝ᵥ v := by
   have h : ((conjLin A v ⬝ᵥ conjLin A v) • (1 : M4)) = (v ⬝ᵥ v) • (1 : M4) := by
@@ -320,8 +321,8 @@ theorem dotProduct_conjLin {A : M4} (hA : A ∈ specialUnitaryGroup (Fin 4) ℂ)
 
 /-! ## The rotation of a matrix of `SU(4)` -/
 
-/-- The matrix of $Z \mapsto A Z A^{\mathsf T}$ on the real form: a rotation of $\mathbb{R}^6$ for
-$A$ in $SU(4)$. -/
+/-- The matrix of $`Z \mapsto A Z A^{\mathsf T}` on the real form: a rotation of $`\mathbb{R}^6` for
+$`A` in $`SU(4)`. -/
 def rot (A : M4) : Matrix (Fin 6) (Fin 6) ℝ := LinearMap.toMatrix' (conjLin A)
 
 /-- The matrix `rot A` acts as `conjLin A`. -/
@@ -343,7 +344,7 @@ lemma rot_eq_of_conjLin {A : M4} {R : Matrix (Fin 6) (Fin 6) ℝ}
     LinearMap.ext fun x ↦ (h x).trans (Matrix.mulVecLin_apply R x).symm
   rw [rot, this, Matrix.toMatrix'_mulVecLin]
 
-/-- The rotation of a matrix of $SU(4)$ is orthogonal: it preserves the norm
+/-- The rotation of a matrix of $`SU(4)` is orthogonal: it preserves the norm
 (`dotProduct_conjLin`), so the inner product. -/
 theorem rot_mem_orthogonalGroup {A : M4} (hA : A ∈ specialUnitaryGroup (Fin 4) ℂ) :
     rot A ∈ Matrix.orthogonalGroup (Fin 6) ℝ := by
@@ -377,8 +378,8 @@ theorem continuous_rot : Continuous rot := by
     (continuous_apply a).comp (continuous_coord.comp h1)
   exact h.congr fun A ↦ (rot_apply A a b).symm
 
-/-- **The rotation of a matrix of $SU(4)$ has determinant one**: the determinant is continuous
-with values $\pm 1$, it is $1$ at the identity, and $SU(4)$ is connected (TauCeti). -/
+/-- *The rotation of a matrix of $`SU(4)` has determinant one*: the determinant is continuous
+with values $`\pm 1`, it is $`1` at the identity, and $`SU(4)` is connected (TauCeti). -/
 theorem det_rot (A : SU 4) : (rot A.val).det = 1 := by
   have hc : Continuous fun B : SU 4 ↦ (rot B.val).det :=
     (continuous_rot.comp continuous_subtypeVal).matrix_det
@@ -401,8 +402,8 @@ theorem det_rot (A : SU 4) : (rot A.val).det = 1 := by
   rw [hB] at this
   norm_num at this
 
-/-- **The homomorphism $SU(4) \to SO(6)$**: the action of $SU(4)$ on the real form of
-$\Lambda^2 \mathbb{C}^4$ by $Z \mapsto A Z A^{\mathsf T}$. This is the map `spin_cover_su` of the
+/-- *The homomorphism $`SU(4) \to SO(6)`*: the action of $`SU(4)` on the real form of
+$`\Lambda^2 \mathbb{C}^4` by $`Z \mapsto A Z A^{\mathsf T}`. This is the map `spin_cover_su` of the
 atlas. -/
 def rotSO : SU 4 →* SO 6 where
   toFun A := ⟨rot A.val,
@@ -410,22 +411,22 @@ def rotSO : SU 4 →* SO 6 where
   map_one' := Subtype.ext rot_one
   map_mul' _ B := Subtype.ext (rot_mul B.property)
 
-/-- $SU(4) \to SO(6)$ is continuous (`continuous_rot`). -/
+/-- $`SU(4) \to SO(6)` is continuous (`continuous_rot`). -/
 theorem continuous_rotSO : Continuous rotSO :=
   (continuous_rot.comp continuous_subtypeVal).subtype_mk _
 
 /-! ## The kernel -/
 
-/-- A unitary matrix $A$ with $A Z A^{\mathsf T} = Z$ has $A Z = Z \bar A$. -/
+/-- A unitary matrix $`A` with $`A Z A^{\mathsf T} = Z` has $`A Z = Z \bar A`. -/
 lemma mul_eq_mul_star_transpose {A : M4} (hA : A ∈ unitary M4) {Z : M4}
     (h : A * (Z * Aᵀ) = Z) : A * Z = Z * star Aᵀ := by
   calc A * Z = A * (Z * (Aᵀ * star Aᵀ)) := by rw [transpose_mul_star_transpose hA, mul_one]
     _ = A * (Z * Aᵀ) * star Aᵀ := by simp only [mul_assoc]
     _ = Z * star Aᵀ := by rw [h]
 
-/-- **A matrix $A$ with $A Z = Z \bar A$ for four antisymmetric matrices $Z$ is a real multiple of
-the identity**: $Z = E_{01} - E_{10}$ and $Z = E_{02} - E_{20}$ give that $A$ is diagonal, and with
-$E_{03} - E_{30}$ and $E_{23} - E_{32}$ that the diagonal entries are equal and real. -/
+/-- *A matrix $`A` with $`A Z = Z \bar A` for four antisymmetric matrices $`Z` is a real multiple of
+the identity*: $`Z = E_{01} - E_{10}` and $`Z = E_{02} - E_{20}` give that $`A` is diagonal, and
+with $`E_{03} - E_{30}` and $`E_{23} - E_{32}` that the diagonal entries are equal and real. -/
 theorem eq_smul_one_of_mul_skew {A : M4}
     (h1 : A * skew 1 0 0 0 0 0 = skew 1 0 0 0 0 0 * star Aᵀ)
     (h2 : A * skew 0 1 0 0 0 0 = skew 0 1 0 0 0 0 * star Aᵀ)
@@ -473,8 +474,8 @@ lemma skew_eq_vecMat_add :
   refine ⟨?_, ?_, ?_, ?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j <;>
     simp [vecMat, skew, Complex.ext_iff, Complex.conj_ofNat] <;> norm_num
 
-/-- **A matrix of $SU(4)$ with trivial rotation is $\pm 1$**: it has $A Z = Z \bar A$ for $Z$ in
-the real form, so for every antisymmetric $Z$, since both sides are complex linear in $Z$; then it
+/-- *A matrix of $`SU(4)` with trivial rotation is $`\pm 1`*: it has $`A Z = Z \bar A` for $`Z` in
+the real form, so for every antisymmetric $`Z`, since both sides are complex linear in $`Z`; then it
 is a real multiple of the identity (`eq_smul_one_of_mul_skew`), and unitary. -/
 theorem eq_one_or_neg_one_of_rot_eq_one {A : M4} (hA : A ∈ specialUnitaryGroup (Fin 4) ℂ)
     (h : rot A = 1) : A = 1 ∨ A = -1 := by
@@ -497,23 +498,23 @@ theorem eq_one_or_neg_one_of_rot_eq_one {A : M4} (hA : A ∈ specialUnitaryGroup
   · exact Or.inl (by rw [h1, one_smul])
   · exact Or.inr (by rw [h1, neg_smul, one_smul])
 
-/-- The matrix $-1$ acts trivially: $(-1) Z (-1)^{\mathsf T} = Z$. -/
+/-- The matrix $`-1` acts trivially: $`(-1) Z (-1)^{\mathsf T} = Z`. -/
 theorem rot_neg_one : rot (-1 : M4) = 1 := by
   refine rot_eq_of_conjLin fun v ↦ ?_
   rw [conjLin_apply, transpose_neg, transpose_one, mul_neg, mul_one, neg_mul, one_mul, neg_neg,
     coord_vecMat, one_mulVec]
 
-/-- **A matrix of $SU(4)$ has trivial rotation exactly if it is $\pm 1$**
+/-- *A matrix of $`SU(4)` has trivial rotation exactly if it is $`\pm 1`*
 (`eq_one_or_neg_one_of_rot_eq_one`, `rot_one`, `rot_neg_one`). -/
 theorem rot_eq_one_iff {A : M4} (hA : A ∈ specialUnitaryGroup (Fin 4) ℂ) :
     rot A = 1 ↔ A = 1 ∨ A = -1 :=
   ⟨eq_one_or_neg_one_of_rot_eq_one hA, by rintro (rfl | rfl); exacts [rot_one, rot_neg_one]⟩
 
-/-- **The kernel of $SU(4) \to SO(6)$ is $\{\pm 1\}$** (`rot_eq_one_iff`). -/
+/-- *The kernel of $`SU(4) \to SO(6)` is $`\{\pm 1\}`* (`rot_eq_one_iff`). -/
 theorem coe_ker_rotSO : (rotSO.ker : Set (SU 4)) = Subtype.val ⁻¹' ({1, -1} : Set M4) :=
   Set.ext fun A ↦ (MonoidHom.mem_ker.trans Subtype.ext_iff).trans (rot_eq_one_iff A.property)
 
-/-- The kernel of $SU(4) \to SO(6)$ is contained in $\{\pm 1\}$ (`coe_ker_rotSO`). -/
+/-- The kernel of $`SU(4) \to SO(6)` is contained in $`\{\pm 1\}` (`coe_ker_rotSO`). -/
 lemma ker_rotSO_subset :
     (rotSO.ker : Set (SU 4)) ⊆ Subtype.val ⁻¹' ({1, -1} : Set M4) := coe_ker_rotSO.subset
 
@@ -536,14 +537,14 @@ lemma coord_smul (r : ℝ) (X : M4) : coord (r • X) = r • coord X := coordLi
 lemma transpose_star_vecMat (v : Fin 6 → ℝ) : (star (vecMat v))ᵀ = -star (vecMat v) := by
   rw [vecMat, star_skew, transpose_neg, transpose_skew]
 
-/-- $|x + z|^2 = |x|^2 + 2 \langle x, z \rangle + |z|^2$. -/
+/-- $`|x + z|^2 = |x|^2 + 2 \langle x, z \rangle + |z|^2`. -/
 lemma dotProduct_add_self (x z : Fin 6 → ℝ) :
     (x + z) ⬝ᵥ (x + z) = x ⬝ᵥ x + 2 * (x ⬝ᵥ z) + z ⬝ᵥ z := by
   rw [add_dotProduct, dotProduct_add, dotProduct_add, dotProduct_comm z x]
   ring
 
-/-- **The polarized Clifford relation** $X Z^* + Z X^* = 2 \langle x, z \rangle$, from
-`vecMat_mul_star` for $x + z$. -/
+/-- *The polarized Clifford relation* $`X Z^* + Z X^* = 2 \langle x, z \rangle`, from
+`vecMat_mul_star` for $`x + z`. -/
 theorem vecMat_mul_star_add (x z : Fin 6 → ℝ) :
     vecMat x * star (vecMat z) + vecMat z * star (vecMat x) = (2 * (x ⬝ᵥ z)) • (1 : M4) := by
   have h := vecMat_mul_star (x + z)
@@ -556,7 +557,7 @@ theorem vecMat_mul_star_add (x z : Fin 6 → ℝ) :
     abel
   exact add_left_cancel (add_right_cancel h')
 
-/-- The polarized Clifford relation on the other side: $X^* Z + Z^* X = 2 \langle x, z \rangle$. -/
+/-- The polarized Clifford relation on the other side: $`X^* Z + Z^* X = 2 \langle x, z \rangle`. -/
 theorem star_vecMat_mul_add (x z : Fin 6 → ℝ) :
     star (vecMat x) * vecMat z + star (vecMat z) * vecMat x = (2 * (x ⬝ᵥ z)) • (1 : M4) := by
   have h := star_vecMat_mul (x + z)
@@ -569,8 +570,8 @@ theorem star_vecMat_mul_add (x z : Fin 6 → ℝ) :
     abel
   exact add_left_cancel (add_right_cancel h')
 
-/-- $Y^* Z Y^* = U^*$ for $u = 2 \langle y, z \rangle y - |y|^2 z$: by the polarized relation
-$Y^* Z = 2 \langle y, z \rangle - Z^* Y$, and $Y Y^* = |y|^2$. -/
+/-- $`Y^* Z Y^* = U^*` for $`u = 2 \langle y, z \rangle y - |y|^2 z`: by the polarized relation
+$`Y^* Z = 2 \langle y, z \rangle - Z^* Y`, and $`Y Y^* = |y|^2`. -/
 theorem star_mul_vecMat_mul_star (y z : Fin 6 → ℝ) :
     star (vecMat y) * (vecMat z * star (vecMat y)) =
       star (vecMat ((2 * (y ⬝ᵥ z)) • y - (y ⬝ᵥ y) • z)) := by
@@ -581,8 +582,8 @@ theorem star_mul_vecMat_mul_star (y z : Fin 6 → ℝ) :
     mul_smul_comm, mul_one, vecMat_sub, vecMat_smul, vecMat_smul, star_sub, star_smul, star_smul,
     star_trivial (2 * (y ⬝ᵥ z)), star_trivial (y ⬝ᵥ y)]
 
-/-- $X U^* X = W$ for $w = 2 \langle x, u \rangle x - |x|^2 u$: by the polarized relation
-$U^* X = 2 \langle x, u \rangle - X^* U$, and $X X^* = |x|^2$. -/
+/-- $`X U^* X = W` for $`w = 2 \langle x, u \rangle x - |x|^2 u`: by the polarized relation
+$`U^* X = 2 \langle x, u \rangle - X^* U`, and $`X X^* = |x|^2`. -/
 theorem vecMat_mul_star_mul_vecMat (x u : Fin 6 → ℝ) :
     vecMat x * (star (vecMat u) * vecMat x) = vecMat ((2 * (x ⬝ᵥ u)) • x - (x ⬝ᵥ x) • u) := by
   have h : star (vecMat u) * vecMat x =
@@ -592,11 +593,11 @@ theorem vecMat_mul_star_mul_vecMat (x u : Fin 6 → ℝ) :
   rw [h, mul_sub, mul_smul_comm, mul_one, ← mul_assoc, vecMat_mul_star, smul_mul_assoc, one_mul,
     vecMat_sub, vecMat_smul, vecMat_smul]
 
-/-- The determinant of a matrix of the real form is $|v|^4$. -/
+/-- The determinant of a matrix of the real form is $`|v|^4`. -/
 lemma det_vecMat (v : Fin 6 → ℝ) : (vecMat v).det = ((v ⬝ᵥ v : ℝ) : ℂ) ^ 2 := by
   rw [vecMat, det_skew, pfaffian_coords]
 
-/-- $(X Y^*)(X Y^*)^* = |x|^2 |y|^2$. -/
+/-- $`(X Y^*)(X Y^*)^* = |x|^2 |y|^2`. -/
 lemma pair_mul_star (x y : Fin 6 → ℝ) :
     vecMat x * star (vecMat y) * star (vecMat x * star (vecMat y)) =
       (((x ⬝ᵥ x) * (y ⬝ᵥ y) : ℝ) : ℂ) • (1 : M4) := by
@@ -604,8 +605,8 @@ lemma pair_mul_star (x y : Fin 6 → ℝ) :
     smul_mul_assoc, one_mul, mul_smul_comm, vecMat_mul_star, smul_smul, mul_comm,
     Complex.coe_smul]
 
-/-- **A multiple $c X Y^*$ with $c$ real and $c^2 |x|^2 |y|^2 = 1$ is in $SU(4)$**: it is unitary
-by the Clifford relation, and its determinant is $c^4 |x|^4 |y|^4$ (`det_vecMat`). -/
+/-- *A multiple $`c X Y^*` with $`c` real and $`c^2 |x|^2 |y|^2 = 1` is in $`SU(4)`*: it is unitary
+by the Clifford relation, and its determinant is $`c^4 |x|^4 |y|^4` (`det_vecMat`). -/
 theorem smul_pair_mem {x y : Fin 6 → ℝ} {c : ℂ} (hc : star c = c)
     (hcc : c * c * (((x ⬝ᵥ x) * (y ⬝ᵥ y) : ℝ) : ℂ) = 1) :
     c • (vecMat x * star (vecMat y)) ∈ specialUnitaryGroup (Fin 4) ℂ := by
@@ -618,8 +619,8 @@ theorem smul_pair_mem {x y : Fin 6 → ℝ} {c : ℂ} (hc : star c = c)
     rw [Complex.ofReal_mul] at hcc
     linear_combination (c * c * ((x ⬝ᵥ x : ℝ) : ℂ) * ((y ⬝ᵥ y : ℝ) : ℂ) + 1) * hcc
 
-/-- The action of $c X Y^*$: $Z \mapsto c^2 W$ with $u = 2 \langle y, z \rangle y - |y|^2 z$ and
-$w = 2 \langle x, u \rangle x - |x|^2 u$, since $(X Y^*)^{\mathsf T} = Y^* X$
+/-- The action of $`c X Y^*`: $`Z \mapsto c^2 W` with $`u = 2 \langle y, z \rangle y - |y|^2 z` and
+$`w = 2 \langle x, u \rangle x - |x|^2 u`, since $`(X Y^*)^{\mathsf T} = Y^* X`
 (`star_mul_vecMat_mul_star`, `vecMat_mul_star_mul_vecMat`). -/
 theorem smul_pair_mul_mul_transpose (x y z : Fin 6 → ℝ) (c : ℂ) :
     c • (vecMat x * star (vecMat y)) * (vecMat z * (c • (vecMat x * star (vecMat y)))ᵀ) =
@@ -633,11 +634,11 @@ theorem smul_pair_mul_mul_transpose (x y z : Fin 6 → ℝ) (c : ℂ) :
   rw [ht, mul_smul_comm, mul_smul_comm, smul_mul_assoc, smul_smul, hm, star_mul_vecMat_mul_star,
     vecMat_mul_star_mul_vecMat]
 
-/-- $|v|^2 \ge 0$. -/
+/-- $`|v|^2 \ge 0`. -/
 lemma dotProduct_self_nonneg' (v : Fin 6 → ℝ) : 0 ≤ v ⬝ᵥ v :=
   Finset.sum_nonneg fun i _ ↦ mul_self_nonneg (v i)
 
-/-- The matrix $X Y^* / (|x| |y|)$ of two nonzero vectors. -/
+/-- The matrix $`X Y^* / (|x| |y|)` of two nonzero vectors. -/
 def pairMat (x y : Fin 6 → ℝ) : M4 :=
   ((Real.sqrt ((x ⬝ᵥ x) * (y ⬝ᵥ y)) : ℝ) : ℂ)⁻¹ • (vecMat x * star (vecMat y))
 
@@ -648,7 +649,7 @@ lemma inv_sqrt_mul_self {x y : Fin 6 → ℝ} :
   rw [← mul_inv, ← Complex.ofReal_mul, Real.mul_self_sqrt
     (mul_nonneg (dotProduct_self_nonneg' x) (dotProduct_self_nonneg' y)), Complex.ofReal_inv]
 
-/-- **$X Y^* / (|x| |y|)$ is in $SU(4)$** for nonzero $x$ and $y$ (`smul_pair_mem`). -/
+/-- *$`X Y^* / (|x| |y|)` is in $`SU(4)`* for nonzero $`x` and $`y` (`smul_pair_mem`). -/
 theorem pairMat_mem {x y : Fin 6 → ℝ} (hx : x ⬝ᵥ x ≠ 0) (hy : y ⬝ᵥ y ≠ 0) :
     pairMat x y ∈ specialUnitaryGroup (Fin 4) ℂ := by
   refine smul_pair_mem ?_ ?_
@@ -656,8 +657,8 @@ theorem pairMat_mem {x y : Fin 6 → ℝ} (hx : x ⬝ᵥ x ≠ 0) (hy : y ⬝ᵥ
   · rw [inv_sqrt_mul_self, ← Complex.ofReal_mul, inv_mul_cancel₀ (mul_ne_zero hx hy),
       Complex.ofReal_one]
 
-/-- **The rotation of $X Y^* / (|x| |y|)$ is the product of the reflections in the hyperplanes of
-$x$ and of $y$** (`smul_pair_mul_mul_transpose`). -/
+/-- *The rotation of $`X Y^* / (|x| |y|)` is the product of the reflections in the hyperplanes of
+$`x` and of $`y`* (`smul_pair_mul_mul_transpose`). -/
 theorem rot_pairMat {x y : Fin 6 → ℝ} (hx : x ⬝ᵥ x ≠ 0) (hy : y ⬝ᵥ y ≠ 0) :
     rot (pairMat x y) =
       reflectionMatrix x (2 / (x ⬝ᵥ x)) * reflectionMatrix y (2 / (y ⬝ᵥ y)) := by
@@ -672,13 +673,13 @@ theorem rot_pairMat {x y : Fin 6 → ℝ} (hx : x ⬝ᵥ x ≠ 0) (hy : y ⬝ᵥ
 
 /-! ## The covering -/
 
-/-- The rotation, as a homomorphism from $SU(4)$ to the matrices. -/
+/-- The rotation, as a homomorphism from $`SU(4)` to the matrices. -/
 def rotHom : SU 4 →* Matrix (Fin 6) (Fin 6) ℝ where
   toFun A := rot A.val
   map_one' := rot_one
   map_mul' _ B := rot_mul B.property
 
-/-- **Every rotation of $\mathbb{R}^6$ is the rotation of a matrix of $SU(4)$**: the rotations
+/-- *Every rotation of $`\mathbb{R}^6` is the rotation of a matrix of $`SU(4)`*: the rotations
 are generated by the products of two reflections (TauCeti), and these are reached
 (`rot_pairMat`). -/
 theorem exists_rot_eq {S : Matrix (Fin 6) (Fin 6) ℝ}
@@ -700,12 +701,12 @@ theorem exists_rot_eq {S : Matrix (Fin 6) (Fin 6) ℝ}
   rw [rot_pairMat hv0 hw0]
   congr 2 <;> simp [toQuadraticForm'_one_apply, div_eq_mul_inv]
 
-/-- $SU(4) \to SO(6)$ is onto (`exists_rot_eq`). -/
+/-- $`SU(4) \to SO(6)` is onto (`exists_rot_eq`). -/
 theorem surjective_rotSO : Function.Surjective rotSO := fun S ↦ by
   obtain ⟨A, hA⟩ := exists_rot_eq S.property
   exact ⟨A, Subtype.ext hA⟩
 
-/-- **$SU(4) \to SO(6)$ is a covering map**: a continuous surjective homomorphism of a compact
+/-- *$`SU(4) \to SO(6)` is a covering map*: a continuous surjective homomorphism of a compact
 group with a finite kernel (`MonoidHom.isCoveringMap_of_finite_ker`). -/
 theorem isCoveringMap_rotSO : IsCoveringMap rotSO :=
   rotSO.isCoveringMap_of_finite_ker continuous_rotSO surjective_rotSO
@@ -715,7 +716,7 @@ end AtlasOfSpheres.SpinSix
 
 namespace AtlasOfSpheres
 
-/-- The map of $\pi_i$ induced by the covering $SU(4) \to SO(6)$, a homomorphism of the additive
+/-- The map of $`\pi_i` induced by the covering $`SU(4) \to SO(6)`, a homomorphism of the additive
 groups. The hypothesis `h` says that `(n, m)` is `(4, 6)`, the one pair of the atlas map
 `spin_cover_su`. -/
 def spinCoverSU (n m i : ℕ) [NeZero i] (h : n = 4 ∧ m = 6) :
@@ -724,8 +725,8 @@ def spinCoverSU (n m i : ℕ) [NeZero i] (h : n = 4 ∧ m = 6) :
   exact (HomotopyGroup.mapHom (N := Fin i) ⟨SpinSix.rotSO, SpinSix.continuous_rotSO⟩
     (map_one SpinSix.rotSO)).toAdditive
 
-/-- **$\pi_i(SU(4)) \cong \pi_i(SO(6))$ for $i \ge 2$**: a covering map induces isomorphisms on
-the higher homotopy groups (TauCeti, `HomotopyGroup.map_bijective`), and $SU(4) \to SO(6)$ is one
+/-- *$`\pi_i(SU(4)) \cong \pi_i(SO(6))` for $`i \ge 2`*: a covering map induces isomorphisms on
+the higher homotopy groups (TauCeti, `HomotopyGroup.map_bijective`), and $`SU(4) \to SO(6)` is one
 (`SpinSix.isCoveringMap_rotSO`). -/
 theorem spinCoverSU_bijective (n m i : ℕ) [NeZero i] (h : n = 4 ∧ m = 6) (hi : 2 ≤ i) :
     Function.Bijective (spinCoverSU n m i h) := by

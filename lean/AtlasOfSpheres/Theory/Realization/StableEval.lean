@@ -46,8 +46,8 @@ variable {S : Scheme.{0}} (ε c : Bool) {d q n w i k : ℕ}
 def fixEval (d q w : ℕ) : C(RepSphere 0 w × ((EqSpace.loopsIter ε w) (rep c d q)).Fix, RepSphere d q) :=
   (sphereEval ε w (rep c d q)).comp ⟨fun x ↦ (x.1, x.2.1), by fun_prop⟩
 
-/-- **A class of the homotopy groups of the `w`-fold loops of `S^{d+qσ}` as a class of the homotopy
-groups of `S^{d+q}`**, for an order of the coordinates of the cube and of the sphere. -/
+/-- *A class of the homotopy groups of the `w`-fold loops of `S^{d+qσ}` as a class of the homotopy
+groups of `S^{d+q}`*, for an order of the coordinates of the cube and of the sphere. -/
 def cubeVal (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i + 1)) (β : Fin q ⊕ Fin d ≃ Fin k) :
     HomotopyGroup (Fin (n + 1)) ((EqSpace.loopsIter ε w) (rep c d q)).Fix ((EqSpace.loopsIter ε w) (rep c d q)).fixPt →*
       SpherePi k (i + 1) :=
@@ -71,7 +71,7 @@ lemma cubeVal_mk (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i + 1)) (β : Fin q ⊕ Fi
   refine (GenLoop.congr_apply _ _ t).trans ?_
   exact sphereEval_repCube ε w (rep c d q) _ _
 
-/-- **The suspension by `S¹` in the last simplicial coordinate is TauCeti's suspension.** -/
+/-- *The suspension by `S¹` in the last simplicial coordinate is TauCeti's suspension.* -/
 theorem cubeVal_circle [NeZero k] (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i + 1))
     (β : Fin q ⊕ Fin d ≃ Fin k)
     (x : HomotopyGroup (Fin (n + 1)) ((EqSpace.loopsIter ε w) (rep c d q)).Fix
@@ -111,7 +111,7 @@ theorem cubeVal_circle [NeZero k] (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i + 1))
   simp only [h₁, h₂, h₃]
   rfl
 
-/-- **The suspension by `S^σ` in the last loop coordinate is TauCeti's suspension.** -/
+/-- *The suspension by `S^σ` in the last loop coordinate is TauCeti's suspension.* -/
 theorem cubeVal_sign [NeZero k] {R : Realization S Unit} {l : R.GmLoop ε} (G : GmSphere l c)
     (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i + 1)) (β : Fin q ⊕ Fin d ≃ Fin k)
     (x : HomotopyGroup (Fin (n + 1)) ((EqSpace.loopsIter ε w) (rep c d q)).Fix

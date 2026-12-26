@@ -36,7 +36,7 @@ abbrev cup (k : Type) [CommRing k] (X : TopCat.{0}) (p q n : ℕ) (h : p + q = n
 
 variable (k : Type) [Field k]
 
-/-- **The square of a nonzero class of `H²(CP²; k)` is nonzero**, by Poincaré duality. -/
+/-- *The square of a nonzero class of `H²(CP²; k)` is nonzero*, by Poincaré duality. -/
 theorem singularCup_self_ne_zero (u : Coh k (TopCat.of (ComplexProjectiveSpace 2)) 2)
     (hu : u ≠ 0) : cup k (TopCat.of (ComplexProjectiveSpace 2)) 2 2 4 rfl u u ≠ 0 := by
   have hd : finrank ℝ (Fin 2 → ℂ) = 4 := by
@@ -101,10 +101,10 @@ theorem nullhomotopic_of_subsingleton_pi_three {X : Type} [TopologicalSpace X]
 
 /-- Every map `CP¹ → X` extends over `CP²` when `π₃(X)` vanishes.
 
-Proof: $\mathbb{CP}^2$ is a CW complex with one cell in each of the dimensions $0$, $2$, $4$, and
-$\mathbb{CP}^1$ is its skeleton below dimension $4$ (TauCeti). A map extends from that skeleton
-when every map from the boundary sphere of a cell of dimension $4$ is null-homotopic (TauCeti),
-which is `nullhomotopic_of_subsingleton_pi_three`. -/
+Proof: $`\mathbb{CP}^2` is a CW complex with one cell in each of the dimensions $`0`, $`2`, $`4`,
+and $`\mathbb{CP}^1` is its skeleton below dimension $`4` (TauCeti). A map extends from that
+skeleton when every map from the boundary sphere of a cell of dimension $`4` is null-homotopic
+(TauCeti), which is `nullhomotopic_of_subsingleton_pi_three`. -/
 theorem exists_extension {X : Type} [TopologicalSpace X]
     (h : ∀ x : X, Subsingleton (HomotopyGroup (Fin 3) X x))
     (f : C(ComplexProjectiveSpace 1, X)) :
@@ -138,12 +138,12 @@ theorem exists_extension {X : Type} [TopologicalSpace X]
   change f (e.symm ⟨ComplexProjectiveSpace.inclusion 1 x, _⟩) = f x
   exact congrArg f (e.symm_apply_apply x)
 
-/-- **A class of square zero restricts to zero on every `CP¹ → X`** when `π₃(X)` vanishes.
+/-- *A class of square zero restricts to zero on every `CP¹ → X`* when `π₃(X)` vanishes.
 
-Proof: extend $f \colon \mathbb{CP}^1 \to X$ to $F \colon \mathbb{CP}^2 \to X$
-(`exists_extension`). The cup product is natural, so $F^* x$ has square zero, and therefore
-$F^* x = 0$ (`singularCup_self_ne_zero`). Then $f^* x$, its restriction to $\mathbb{CP}^1$, is zero
-as well. -/
+Proof: extend $`f \colon \mathbb{CP}^1 \to X` to $`F \colon \mathbb{CP}^2 \to X`
+(`exists_extension`). The cup product is natural, so $`F^* x` has square zero, and therefore
+$`F^* x = 0` (`singularCup_self_ne_zero`). Then $`f^* x`, its restriction to $`\mathbb{CP}^1`, is
+zero as well. -/
 theorem map_eq_zero_of_singularCup_self_eq_zero {X : Type} [TopologicalSpace X]
     (h : ∀ x : X, Subsingleton (HomotopyGroup (Fin 3) X x))
     (x : Coh k (TopCat.of X) 2) (hx : cup k (TopCat.of X) 2 2 4 rfl x x = 0)

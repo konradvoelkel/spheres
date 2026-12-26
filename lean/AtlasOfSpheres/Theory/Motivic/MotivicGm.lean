@@ -31,7 +31,7 @@ namespace AtlasOfSpheres
 
 variable {S : Scheme.{u}}
 
-/-! ### `𝔾ₘ` is local -/
+/-! ## `𝔾ₘ` is local -/
 
 /-- A scheme over `S` that is smooth over the reduced scheme `S` is reduced. -/
 instance [AlgebraicGeometry.IsReduced S] (V : SmFtSite S) :
@@ -73,7 +73,7 @@ def SmFtSite.affineLineZero (U : SmFtSite S) : U ⟶ U.affineLine :=
 lemma SmFtSite.affineLineZero_π (U : SmFtSite S) : U.affineLineZero ≫ U.affineLineπ = 𝟙 U :=
   SmFtSite.hom_ext (AffineSpace.homOfVector_over _ _)
 
-/-- **`𝔾ₘ` is `𝔸¹`-invariant on reduced schemes.** -/
+/-- *`𝔾ₘ` is `𝔸¹`-invariant on reduced schemes.* -/
 lemma isIso_pointsFt_gmSm_affineLine [AlgebraicGeometry.IsReduced S] (U : SmFtSite S) :
     IsIso ((pointsFt (gmSm S)).map U.affineLineπ.op) := by
   rw [isIso_iff_bijective]
@@ -107,7 +107,7 @@ lemma isPullback_const {P Q R T : Type u} {a : P ⟶ Q} {b : P ⟶ R} {c : Q ⟶
       ((Functor.const _).map c) ((Functor.const _).map d) :=
   h.map _
 
-/-- **`𝔾ₘ` is a local discrete space**, over a reduced scheme: descent for distinguished squares,
+/-- *`𝔾ₘ` is a local discrete space*, over a reduced scheme: descent for distinguished squares,
 because it is representable, and `𝔸¹`-invariance. -/
 instance isLocalDiscrete_gm [AlgebraicGeometry.IsReduced S] :
     (MotSpaceFtOn.gm S).IsLocalDiscrete where
@@ -127,7 +127,7 @@ instance isLocalDiscrete_gm [AlgebraicGeometry.IsReduced S] :
         inferInstanceAs (IsIso ((Functor.const SimplexCategoryᵒᵖ).map
           ((pointsFt (gmSm S)).map U.affineLineπ.op))) }
 
-/-! ### The points of `𝔾ₘ` -/
+/-! ## The points of `𝔾ₘ` -/
 
 variable (S) in
 /-- The presheaf of invertible functions on the site of finite type. -/
@@ -163,7 +163,7 @@ def gmVertexIso : MotSpaceFtOn.VertexIso (MotSpaceFtOn.gm S) (unitsFt S) where
     refine (unitsMap_comp V.unop.str (gmE S) (gmFunOn S)).trans ?_
     exact (congrArg (unitsMap V.unop.str) (gmE_unit S)).trans (map_one _)
 
-/-! ### The spheres of weight one -/
+/-! ## The spheres of weight one -/
 
 namespace MotSpaceFtOn
 

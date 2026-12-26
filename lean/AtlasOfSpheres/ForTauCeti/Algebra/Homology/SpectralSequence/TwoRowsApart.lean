@@ -49,9 +49,9 @@ whose fibre has the homology of `S^d` lives in the rows `0` and `d`.
 
 ## References
 
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Example 5.C (the Gysin sequence) and Example 5.D (the Wang sequence).
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter III.
 -/
 
@@ -108,7 +108,7 @@ variable {E : SpectralSequence C (fun r ↦ ComplexShape.up' ((r, 1 - r) : ℤ �
 
 include hd hE
 
-/-- **Degeneration with two rows `d` apart.** If the page `2` of a cohomological spectral sequence
+/-- *Degeneration with two rows `d` apart.* If the page `2` of a cohomological spectral sequence
 vanishes outside the rows `0` and `d ≥ 1`, the spectral sequence degenerates at the page `d + 2`: a
 differential of the page `r ≥ d + 2` changes the row by `r - 1 > d`, so one of its ends lies
 outside the two rows. -/
@@ -122,7 +122,7 @@ lemma degeneratesAt_of_twoRowsApart : E.DegeneratesAt (d + 2) := by
     · exact Or.inl (hE _ (by lia) (by lia))
   · exact HomologicalComplex.shape _ _ _ hrel
 
-/-- **The pages `2, …, d + 1` agree on two rows `d` apart.** If the page `2` of a cohomological
+/-- *The pages `2, …, d + 1` agree on two rows `d` apart.* If the page `2` of a cohomological
 spectral sequence vanishes outside the rows `0` and `d ≥ 1`, then on these rows the page `d + 1` is
 the page `2`: a differential of a page `2 ≤ s ≤ d` at a position of one of the rows has its other
 end strictly between the rows or outside them. -/
@@ -209,7 +209,7 @@ noncomputable def cokernelIsoPageXOfTwoRowsApart :
     V.toWeakConvergence.grIsoPageXOfTwoRowsApart hd hE hn (n + 1 - d) ≪≫
     eqToIso (by rw [sub_sub_cancel])
 
-/-- **The edge map from the bottom row.** In a spectral sequence with two rows `d` apart converging
+/-- *The edge map from the bottom row.* In a spectral sequence with two rows `d` apart converging
 in degree `n + 1`, the composite `E_{d+1}^{n+1,0} ↠ E_{d+2}^{n+1,0} ≅ F^{n+1} H^{n+1} ↪ H^{n+1}`. -/
 noncomputable def twoRowsApartToAbutment : (E.page (d + 1)).X (n + 1, 0) ⟶ (H (n + 1)).X :=
   E.pageXToNextPageX (d + 1) (d + 2) (by lia) (by lia) (pq := (n + 1, 0))
@@ -236,7 +236,7 @@ lemma d_twoRowsApartToAbutment (pq : ℤ × ℤ) :
     (E.page (d + 1)).d pq (n + 1, 0) ≫ V.twoRowsApartToAbutment hd hE hn = 0 := by
   simp [twoRowsApartToAbutment_def]
 
-/-- **The edge map to the top row.** In a spectral sequence with two rows `d` apart converging in
+/-- *The edge map to the top row.* In a spectral sequence with two rows `d` apart converging in
 degree `n + 1`, the composite
 `H^{n+1} ↠ H^{n+1} / F^{n+1} H^{n+1} ≅ E_{d+2}^{n+1-d,d} ↪ E_{d+1}^{n+1-d,d}`. -/
 noncomputable def twoRowsApartFromAbutment :
@@ -311,7 +311,7 @@ lemma twoRowsApart_exact_fromAbutment_d (q : ℤ) (hq : n + 2 = q) :
         (by lia)).eq_of_src _ _)
       (ComplexShape.next_eq' _ (up'_rel_of_eq (p' := q) (q' := 0) (by lia) (by lia))))
 
-/-- **Two rows `d` apart.** In a cohomological spectral sequence whose page `2` vanishes outside
+/-- *Two rows `d` apart.* In a cohomological spectral sequence whose page `2` vanishes outside
 the rows `0` and `d ≥ 1`, converging in degree `n + 1`, the sequence
 `E_{d+1}^{n-d,d} ⟶ E_{d+1}^{n+1,0} ⟶ H^{n+1} ⟶ E_{d+1}^{n+1-d,d} ⟶ E_{d+1}^{n+2,0}`, whose outer
 maps are the differentials `d_{d+1}` and whose middle maps are `twoRowsApartToAbutment` and
@@ -330,7 +330,7 @@ theorem twoRowsApart_exact :
       (ComposableArrows.exact₂_mk _ (V.twoRowsApartFromAbutment_d hd hE hn _)
         (V.twoRowsApart_exact_fromAbutment_d hd hE hn _ rfl)))
 
-/-- **Splicing two rows `d` apart.** In a spectral sequence with two rows `d` apart converging in
+/-- *Splicing two rows `d` apart.* In a spectral sequence with two rows `d` apart converging in
 degrees `n + 1` and `n + 2`, the exact sequences of `twoRowsApart_exact` in these degrees share the
 differential `d_{d+1} : E_{d+1}^{n+1-d,d} ⟶ E_{d+1}^{n+2,0}` and splice into one exact sequence of
 length eight. -/

@@ -13,21 +13,21 @@ import Mathlib.RingTheory.Localization.Away.Basic
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-**The sheaf.** For a scheme `S` and `n : ℕ`, the presheaf of symbols on `Sm/S` is
+*The sheaf.* For a scheme `S` and `n : ℕ`, the presheaf of symbols on `Sm/S` is
 `U ↦ K^M_n(Γ(U, 𝒪_U))`, with TauCeti's Milnor K-theory of a commutative ring (the tensor algebra of
 the units modulo the Steinberg products: the naive Milnor K-theory) and its functoriality in the
 ring (`milnorSymbolsPresheaf`). Its Nisnevich sheafification is `KMSymbolsOn S n`; over a ring `k`,
-`KMSymbols k n`. This is the definition of the Milnor K-sheaf in Kerz, *The Gersten conjecture for
-Milnor K-theory* (Invent. Math. 175, 2009), Definition 2.1, there for the Zariski topology; by his
+`KMSymbols k n`. This is the definition of the Milnor K-sheaf in Kerz, _The Gersten conjecture for
+Milnor K-theory_ (Invent. Math. 175, 2009), Definition 2.1, there for the Zariski topology; by his
 Gersten theorem it is the unramified sheaf of the atlas's sources over an infinite field. It is
-**not** `KM`, which is Morel's unramified sheaf on the smooth schemes with flat morphisms
+*not* `KM`, which is Morel's unramified sheaf on the smooth schemes with flat morphisms
 (`MilnorKM.lean`); the comparison with it is in `MilnorComparison.lean`.
 
 Proved about it: in degree `0` the presheaf is the constant presheaf `ℤ` and the sheaf is `ZSheaf`
 (`kmSymbolsZeroIso`); in degree `1` the presheaf is the presheaf of units and the sheaf is `GmSheaf`
 (`kmSymbolsOneIso`).
 
-**The lemma over `𝔽₂`.** Three statements about rings, no sheaves:
+*The lemma over `𝔽₂`.* Three statements about rings, no sheaves:
 
 * `add_ne_one_of_card_eq_two`: a commutative ring with a homomorphism to a ring of two elements has
   no two units `a`, `b` with `a + b = 1`; so a local ring with residue field `𝔽₂` has none
@@ -42,7 +42,7 @@ Proved about it: in degree `0` the presheaf is the constant presheaf `ℤ` and t
   line without the point `1`, with `a = 1 + t`, the tangent vector at `0` and the function field
   `𝔽₂(t)`.
 
-The failure is in the literature: Kerz, *Milnor K-theory of local rings with finite residue fields*
+The failure is in the literature: Kerz, _Milnor K-theory of local rings with finite residue fields_
 (J. Algebraic Geom. 19, 2010), says in the introduction that the naive Milnor K-theory of local
 rings does not satisfy the Gersten conjecture, with the example `𝔽₂[t]_(t)` in Remark 11, where the
 naive `K^M_2` is not `K_2`. The proofs here are elementary and independent of it.
@@ -63,7 +63,7 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-! ### The sheaf of symbols -/
+/-! ## The sheaf of symbols -/
 
 /-- The degree-`n` Milnor K-group of a commutative ring (TauCeti's naive Milnor K-theory), as a
 functor to abelian groups. -/
@@ -81,11 +81,11 @@ def milnorKDegree (n : ℕ) : CommRingCat.{u} ⥤ AddCommGrpCat.{u} where
 abbrev SmSite.toScheme (S : Scheme.{u}) : SmSite S ⥤ Scheme.{u} :=
   MorphismProperty.Over.forget smoothMorphisms ⊤ S ⋙ Over.forget S
 
-/-- **The presheaf of symbols** `U ↦ K^M_n(Γ(U, 𝒪_U))` on smooth `S`-schemes. -/
+/-- *The presheaf of symbols* `U ↦ K^M_n(Γ(U, 𝒪_U))` on smooth `S`-schemes. -/
 def milnorSymbolsPresheaf (S : Scheme.{u}) (n : ℕ) : (SmSite S)ᵒᵖ ⥤ AddCommGrpCat.{u} :=
   (SmSite.toScheme S).op ⋙ Scheme.Γ ⋙ milnorKDegree n
 
-/-- **The sheaf of symbols** on smooth `S`-schemes: the Nisnevich sheafification of the presheaf
+/-- *The sheaf of symbols* on smooth `S`-schemes: the Nisnevich sheafification of the presheaf
 `U ↦ K^M_n(Γ(U, 𝒪_U))`. -/
 def KMSymbolsOn (S : Scheme.{u}) (n : ℕ) : AbSheafOn S :=
   (presheafToSheaf _ _).obj (milnorSymbolsPresheaf S n)
@@ -144,7 +144,7 @@ def milnorSymbolsPresheafOneIso (S : Scheme.{u}) :
 def kmSymbolsOneIso (k : Type u) [CommRing k] : GmSheaf k ≅ KMSymbols k 1 :=
   gmSheafIsoSheafified k ≪≫ (presheafToSheaf _ _).mapIso (milnorSymbolsPresheafOneIso _)
 
-/-! ### Rings without Steinberg pairs -/
+/-! ## Rings without Steinberg pairs -/
 
 /-- In a ring of two elements every unit is `1`. -/
 theorem Units.val_eq_one_of_card_eq_two {κ : Type*} [CommRing κ] [Nontrivial κ]
@@ -169,7 +169,7 @@ theorem IsLocalRing.add_ne_one_of_card_residueField_eq_two {R : Type*} [CommRing
     (a : R) + b ≠ 1 :=
   add_ne_one_of_card_eq_two (IsLocalRing.residue R) h a b
 
-/-- **Without Steinberg pairs, Milnor K-theory is the tensor algebra of the units.** -/
+/-- *Without Steinberg pairs, Milnor K-theory is the tensor algebra of the units.* -/
 theorem milnorK_mk_bijective {R : Type*} [CommRing R] (h : ∀ a b : Rˣ, (a : R) + b ≠ 1) :
     Function.Bijective (MilnorK.mk (R := R)) := by
   refine ⟨?_, MilnorK.mk_surjective⟩
@@ -185,7 +185,7 @@ theorem milnorK_mk_bijective {R : Type*} [CommRing R] (h : ∀ a b : Rˣ, (a : R
   have ht : g (MilnorK.mk t) = t := congr($key t)
   rw [← hs, ← ht, hst]
 
-/-! ### The symbol `{a, a}` near an `𝔽₂`-point -/
+/-! ## The symbol `{a, a}` near an `𝔽₂`-point -/
 
 /-- The constant part of a dual number over `𝔽₂`, as a ring homomorphism. -/
 def dualNumberFst : DualNumber (ZMod 2) →+* ZMod 2 :=
@@ -213,7 +213,7 @@ theorem dualNumber_add_ne_one (a b : (DualNumber (ZMod 2))ˣ) :
     (a : DualNumber (ZMod 2)) + b ≠ 1 :=
   add_ne_one_of_card_eq_two dualNumberFst (Nat.card_zmod 2) a b
 
-/-- **`{a, a} ≠ 0` near an `𝔽₂`-point.** If `R` has a homomorphism to the dual numbers `𝔽₂[ε]`
+/-- *`{a, a} ≠ 0` near an `𝔽₂`-point.* If `R` has a homomorphism to the dual numbers `𝔽₂[ε]`
 under which the unit `a` has non-zero `ε`-part, then `{a, a} ≠ 0` in the Milnor K-theory of `R`. -/
 theorem milnorK_ofUnit_mul_self_ne_zero {R : Type*} [CommRing R]
     (ψ : R →+* DualNumber (ZMod 2)) (a : Rˣ) (ha : TrivSqZeroExt.snd (ψ a) ≠ 0) :
@@ -230,7 +230,7 @@ theorem milnorK_ofUnit_mul_self_eq_zero {F : Type*} [Field F] [CharP F 2] (a : F
   have h : (-1 : Fˣ) = 1 := Units.ext (by simp [CharTwo.neg_eq])
   rw [MilnorK.ofUnit_mul_ofUnit_self, h, MilnorK.ofUnit_one, mul_zero]
 
-/-- **The naive `K^M_2` does not inject into the generic point near an `𝔽₂`-point.** Let `R` have a
+/-- *The naive `K^M_2` does not inject into the generic point near an `𝔽₂`-point.* Let `R` have a
 homomorphism to the dual numbers `𝔽₂[ε]` under which the unit `a` has non-zero `ε`-part, and a
 homomorphism to a field `F` of characteristic `2`. Then `{a, a}` is a non-zero element of
 `K^M_2(R)` that vanishes in `K^M_2(F)`. -/
@@ -243,7 +243,7 @@ theorem exists_mem_degree_two_ne_zero_map_eq_zero {R F : Type*} [CommRing R] [Fi
       exact milnorK_ofUnit_mul_self_eq_zero _⟩
 
 open Polynomial in
-/-- **The instance on the affine line over `𝔽₂`.** On `R = 𝔽₂[t, (1+t)⁻¹]`, the functions on the
+/-- *The instance on the affine line over `𝔽₂`.* On `R = 𝔽₂[t, (1+t)⁻¹]`, the functions on the
 affine line without the point `1`, the symbol `{1+t, 1+t}` is a non-zero element of `K^M_2(R)` that
 vanishes in `K^M_2` of the function field `𝔽₂(t)`. -/
 theorem exists_symbol_affineLine_ne_zero_map_eq_zero :

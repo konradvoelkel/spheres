@@ -13,8 +13,8 @@ import TauCeti.RingTheory.Smooth.Regular
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Morel's restriction `s(i)` along a closed immersion of codimension one (*`𝔸¹`-algebraic topology
-over a field*, manuscript, p. 26, the proof of Lemma 1.12) for a local ring, and its axiom (A4)
+Morel's restriction `s(i)` along a closed immersion of codimension one (_`𝔸¹`-algebraic topology
+over a field_, manuscript, p. 26, the proof of Lemma 1.12) for a local ring, and its axiom (A4)
 (p. 25) as it is used there and in Lemma 1.13. A smooth divisor of `Spec A` is given by a
 surjection `f : A →+* A'` onto a regular local ring whose kernel is a point `y` of codimension
 one.
@@ -42,7 +42,7 @@ perfect field `k` and a regular local ring `A` that is essentially of finite typ
 
 ## References
 
-Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: the proof of Lemma 1.12, p. 26; the axiom
+Morel, _`𝔸¹`-algebraic topology over a field_, manuscript: the proof of Lemma 1.12, p. 26; the axiom
 (A4), p. 25; Lemma 1.13.
 -/
 
@@ -71,7 +71,7 @@ theorem formallySmooth_of_perfectField (k : Type u) [Field k] [PerfectField k] (
 
 /-! ### Flat local homomorphisms -/
 
-/-- **Unramified classes stay unramified along a flat local homomorphism**: a point of codimension
+/-- *Unramified classes stay unramified along a flat local homomorphism*: a point of codimension
 one of `C` lies over a point of codimension at most one of `A` (going down). -/
 theorem UnramifiedTheory.map_mem_unramifiedOn_of_flat (T : UnramifiedTheory.{u})
     {A C F E : Type u} [CommRing A] [IsRegularLocalRing A] [IsDomain A] [CommRing C]
@@ -123,7 +123,7 @@ namespace UnramifiedDatum
 
 variable {k : Type u} [Field k] (S : UnramifiedDatum k)
 
-/-- **The restriction to a smooth divisor** `M(A) → M(K)`, `K` a fraction field of `A'`: the
+/-- *The restriction to a smooth divisor* `M(A) → M(K)`, `K` a fraction field of `A'`: the
 specialization at the point of the divisor, the value along `A → A' → K`. -/
 def restrict {A : Type u} [CommRing A] [IsDomain A] (y : HeightOnePoint A) (F : Type u) [Field F]
     [Algebra A F] [IsFractionRing A F] {A' : Type u} [CommRing A'] (f : A →+* A')
@@ -132,7 +132,7 @@ def restrict {A : Type u} [CommRing A] [IsDomain A] (y : HeightOnePoint A) (F : 
   S.evalAt y F ((algebraMap A' K).comp f)
     ((RingHom.ker_comp_of_injective f (IsFractionRing.injective A' K)).trans hker)
 
-/-- **The restriction to a smooth divisor is natural** ((A3) (i)): it commutes with a homomorphism
+/-- *The restriction to a smooth divisor is natural* ((A3) (i)): it commutes with a homomorphism
 `e : A₁ → A₂` and compatible maps of the fraction fields of the rings and of the divisors. -/
 theorem restrict_map {A₁ A₂ A₁' A₂' F₁ F₂ K₁ K₂ : Type u} [CommRing A₁] [IsDomain A₁]
     [CommRing A₂] [IsDomain A₂] [CommRing A₁'] [CommRing A₂'] [Field F₁] [Algebra A₁ F₁]
@@ -149,7 +149,7 @@ theorem restrict_map {A₁ A₂ A₁' A₂' F₁ F₂ K₁ K₂ : Type u} [CommR
 
 /-! ### The local ring at a point of the divisor -/
 
-/-- **The local ring at a point of a smooth divisor.** For the divisor `f : A → A'` and a point
+/-- *The local ring at a point of a smooth divisor.* For the divisor `f : A → A'` and a point
 `q` of codimension one of `A'`, the local ring `B` of `A` at the prime below `q` has dimension
 two, the divisor is a point `y₀` of `B`, and `B ⧸ p₀` is the local ring of `A'` at `q`: a discrete
 valuation ring with `K = Frac A'` as fraction field. -/
@@ -282,7 +282,7 @@ theorem specializeAt_localization {A F A' : Type u} [CommRing A] [IsDomain A] [F
     (hαB.trans (S.toUnramifiedTheory.map_id_apply _).symm)
   rw [RingHom.comp_apply, hθ, he, HeightOnePoint.algebraMap_quotient_mk]
 
-/-- **(A4) (i): the restriction to a smooth divisor is unramified on the divisor.** -/
+/-- *(A4) (i): the restriction to a smooth divisor is unramified on the divisor.* -/
 theorem restrict_mem_unramifiedOn (y : HeightOnePoint A) (f : A →+* A')
     (hf : Function.Surjective f) (hker : RingHom.ker f = y.asIdeal) (α : S.unramifiedOn A F) :
     S.restrict y F f hker K α ∈ S.unramifiedOn A' K := by
@@ -359,7 +359,7 @@ theorem exists_isLocalHom_localization {A L : Type*} [CommRing A] [Field L] {g :
   rw [IsLocalization.lift_mk', RingHom.mem_ker.1 ha, zero_mul] at hb
   exact not_isUnit_zero hb
 
-/-- **(A4) (ii): two flags of length two with the same end give the same restriction.** `f₀`, `f₁`
+/-- *(A4) (ii): two flags of length two with the same end give the same restriction.* `f₀`, `f₁`
 are two smooth divisors of `Spec A`, and `g₀`, `g₁` divisors of them that are the same
 `Spec C ⊆ Spec A`. -/
 theorem restrict_restrict_eq {A₀ A₁ C K₀ K₁ L : Type u} [CommRing A₀] [IsDomain A₀]

@@ -14,8 +14,8 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 point, though its restrictions to the components are. The local model `Q_q` takes the tuples
 component by component (V4, step 1; the route is in the hand-over note of lane M):
 
-over a smooth `k`-scheme `V` of finite type, a section is represented by a **clopen part `live` of
-`V` and a `q`-tuple of units of `V` none of which is locally `1` on `live`** (`GmSmashRep`); two
+over a smooth `k`-scheme `V` of finite type, a section is represented by a *clopen part `live` of
+`V` and a `q`-tuple of units of `V` none of which is locally `1` on `live`* (`GmSmashRep`); two
 represent the same section when their live parts agree and their entries agree near the live part
 (`GmSmashRep.Rel`). On a smooth scheme the components are open, and "locally `1`" is the same as
 "`1` on the component" (`OneLocus.lean`), so this is the product over the components of `V` of
@@ -104,7 +104,7 @@ local notation "𝒮" => Spec (CommRingCat.of k)
 lemma isClopen_unitLocus (V : SmFtSite 𝒮) (a : Γ(V.scheme, ⊤)ˣ) : IsClopen (unitLocus a) :=
   isClopen_oneLocus_of_smooth k V.str _
 
-/-- **A representative of a section of `Q_q` over `V`**: a clopen part `live` of `V` and a `q`-tuple
+/-- *A representative of a section of `Q_q` over `V`*: a clopen part `live` of `V` and a `q`-tuple
 of units of `V` none of which is locally `1` on `live`. -/
 @[ext]
 structure GmSmashRep (q : ℕ) (V : SmFtSite 𝒮) where
@@ -145,7 +145,7 @@ def point (V : SmFtSite 𝒮) : GmSmashRep k q V where
   entry _ := 1
   disjoint _ := Set.empty_disjoint _
 
-/-- **Pulling back along `f : W ⟶ V`**: pull back the live part and the entries, and remove the
+/-- *Pulling back along `f : W ⟶ V`*: pull back the live part and the entries, and remove the
 places where some entry has become locally `1`. -/
 def pull {V W : SmFtSite 𝒮} (f : W ⟶ V) (a : GmSmashRep k q V) : GmSmashRep k q W where
   live := f.hom.left ⁻¹' a.live \ ⋃ i, unitLocus (unitsMap f.hom.left (a.entry i))
@@ -190,7 +190,7 @@ lemma pull_comp {U V W : SmFtSite 𝒮} (g : U ⟶ W) (f : W ⟶ V) (a : GmSmash
 end GmSmashRep
 
 variable (k q) in
-/-- **The local model `Q_q` of `𝔾ₘ^{∧q}`**, a presheaf of sets on smooth `k`-schemes of finite
+/-- *The local model `Q_q` of `𝔾ₘ^{∧q}`*, a presheaf of sets on smooth `k`-schemes of finite
 type: the representatives up to `GmSmashRep.Rel`. -/
 def gmSmashModel : (SmFtSite 𝒮)ᵒᵖ ⥤ Type u where
   obj V := Quotient (GmSmashRep.setoid (k := k) (q := q) V.unop)
@@ -209,7 +209,7 @@ namespace gmSmashModel
 /-- The base point of `Q_q` over `V`. -/
 def point (V : (SmFtSite 𝒮)ᵒᵖ) : (gmSmashModel k q).obj V := ⟦GmSmashRep.point V.unop⟧
 
-/-- **Pulling back keeps the base point.** -/
+/-- *Pulling back keeps the base point.* -/
 lemma map_point {V W : (SmFtSite 𝒮)ᵒᵖ} (f : V ⟶ W) :
     (gmSmashModel k q).map f (point V) = point W := by
   show ⟦GmSmashRep.pull f.unop (GmSmashRep.point V.unop)⟧ = ⟦GmSmashRep.point W.unop⟧
@@ -218,14 +218,14 @@ lemma map_point {V W : (SmFtSite 𝒮)ᵒᵖ} (f : V ⟶ W) :
     simp [GmSmashRep.pull, GmSmashRep.point]
   · simp [GmSmashRep.pull, GmSmashRep.point] at hx
 
-/-- **The section of a tuple of units**: live where no entry is locally `1`. -/
+/-- *The section of a tuple of units*: live where no entry is locally `1`. -/
 def ofUnits {V : (SmFtSite 𝒮)ᵒᵖ} (t : Fin q → Γ(V.unop.scheme, ⊤)ˣ) : (gmSmashModel k q).obj V :=
   ⟦{ live := (⋃ i, unitLocus (t i))ᶜ
      isClopen_live := (isClopen_iUnion_of_finite fun _ ↦ isClopen_unitLocus k V.unop _).compl
      entry := t
      disjoint := fun i ↦ Set.disjoint_left.2 fun _ hx h ↦ hx (Set.mem_iUnion.2 ⟨i, h⟩) }⟧
 
-/-- **A tuple with an entry `1` gives the base point.** -/
+/-- *A tuple with an entry `1` gives the base point.* -/
 lemma ofUnits_eq_point_of_eq_one {V : (SmFtSite 𝒮)ᵒᵖ} (t : Fin q → Γ(V.unop.scheme, ⊤)ˣ)
     {i : Fin q} (hi : t i = 1) : ofUnits t = point (k := k) (q := q) V := by
   refine Quotient.sound ⟨?_, fun j x hx ↦ ?_⟩
@@ -234,7 +234,7 @@ lemma ofUnits_eq_point_of_eq_one {V : (SmFtSite 𝒮)ᵒᵖ} (t : Fin q → Γ(V
     trivial
   · exact absurd (Set.mem_iUnion.2 ⟨i, by rw [hi, unitLocus_one]; trivial⟩) hx
 
-/-- **Pulling back commutes with taking the section of a tuple.** -/
+/-- *Pulling back commutes with taking the section of a tuple.* -/
 lemma ofUnits_naturality {V W : (SmFtSite 𝒮)ᵒᵖ} (f : V ⟶ W) (t : Fin q → Γ(V.unop.scheme, ⊤)ˣ) :
     (gmSmashModel k q).map f (ofUnits t) = ofUnits (fun i ↦ unitsMap f.unop.hom.left (t i)) := by
   show ⟦GmSmashRep.pull f.unop _⟧ = ⟦_⟧

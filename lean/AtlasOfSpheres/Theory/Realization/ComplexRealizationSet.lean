@@ -72,7 +72,7 @@ def toSSetπ₀ToZerothHomotopy (X : _root_.TopCat.{u}) :
       (y := Convexity.StdSimplex.map (SimplexCategory.δ (0 : Fin 2)) default)
       (PathConnectedSpace.joined _ _) (X.toSSetObjEquiv _ g).continuous)
 
-/-- **`π_0` of the singular simplicial set of a space is `π_0` of the space**: a vertex goes to its
+/-- *`π_0` of the singular simplicial set of a space is `π_0` of the space*: a vertex goes to its
 path component, as a class of maps of the cube `I^0`. -/
 def toSSetPiZero (X : _root_.TopCat.{u}) (x : X)
     (y : (_root_.TopCat.toSSet.obj X).obj (op (SimplexCategory.mk 0))) :
@@ -90,14 +90,14 @@ open MotSpaceFtOn EqSpace
 
 variable {S : Scheme.{u}} {R : Realization S Unit} {ε : Bool} (l : R.GmLoop ε)
 
-/-- **The `w`-fold derived `𝔾ₘ`-loops of `Map(T(-), K)` go to `Map(T(-), Ω^w K)`**: `fibreToLoops`,
+/-- *The `w`-fold derived `𝔾ₘ`-loops of `Map(T(-), K)` go to `Map(T(-), Ω^w K)`*: `fibreToLoops`,
 `w` times. -/
 def gmLoopSpaceToSpace : (w : ℕ) → (K : EqSpace.{u}) →
     (gmLoopSpace w (R.space K) ⟶ R.space ((EqSpace.loopsIter ε w) K))
   | 0, _ => 𝟙 _
   | w + 1, K => gmLoopSpaceMap w (fibreToLoops l K) ≫ gmLoopSpaceToSpace w (K.loops ε)
 
-/-- **The presheaf behind `π_{w,w}(X)` goes to `π_0` of the fixed points of `Ω^w K`**, for a map
+/-- *The presheaf behind `π_{w,w}(X)` goes to `π_0` of the fixed points of `Ω^w K`*, for a map
 `X ⟶ Map(T(-), K)`, by evaluation at a fixed point of `T(U)`. -/
 def piZeroAt {X : MotSpaceFtOn S} {K : EqSpace.{u}} (f : X ⟶ R.space K) (w : ℕ) {U : SmFtSite S}
     (x : R.T.obj U) (hx : R.actOn U () x = x) :
@@ -139,7 +139,7 @@ def cubeValZero (ε c : Bool) {d q w a k : ℕ} (cb : Fin 0 ⊕ Fin w ≃ Fin a)
         (m₀ := ((EqSpace.loopsIter ε w) (rep c d q)).fixPt)
         (fun y ↦ sphereEval_pt_right ε w (rep c d q) y) (repCube w) (repCube_boundary w)
 
-/-- **Complex realization in degree `0`** on the presheaves over `ℂ`: a class of
+/-- *Complex realization in degree `0`* on the presheaves over `ℂ`: a class of
 `π_{w,w}(S^{d+q,q})(ℂ)` goes to the class in `π_w(S^{d+q})` of its map on complex points. -/
 def complexPiZero (d q w : ℕ) {k : ℕ} (hk : q + d = k) :
     (motivicPiSetPresheaf (motSphereFt (Spec (.of ℂ)) d q) 0 w).obj (op (ftBase (.of ℂ))) →
@@ -166,7 +166,7 @@ def setSheafifySectionsIso (R : CommRingCat.{u}) [HenselianLocalRing R]
     (baseSections R (Type u)).obj (setSheafify P) ≅ P.obj (op (ftBase R)) :=
   (affSheafifySectionsIso R (A := Type u)).app ((AffSmSite.toSmFt (Spec R)).op ⋙ P)
 
-/-- **Complex realization** `π_{a,b}(S^{p,q})(ℂ) → π_a(S^p)` out of the sheaf of sets, the atlas map
+/-- *Complex realization* `π_{a,b}(S^{p,q})(ℂ) → π_a(S^p)` out of the sheaf of sets, the atlas map
 `complex_unstable`, for every `a ≥ b` and `q ≤ p`, a function: the sections over `Spec ℂ` are those
 of the presheaf, and on them `complexPiSet` with `d = p - q`, `m = a - b`, `w = b`. -/
 def complexUnstableSet (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a) [NeZero a] :

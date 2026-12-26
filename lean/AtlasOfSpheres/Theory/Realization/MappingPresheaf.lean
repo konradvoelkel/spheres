@@ -157,7 +157,7 @@ def res {U V : SmFtSite S} (f : U ⟶ V) :
 @[simp] lemma res_apply {U V : SmFtSite S} (f : U ⟶ V) (F : EqMaps (prodAct γ (R.actOn V)) κ)
     (x : G × R.T.obj U) : R.res γ κ f F x = F (x.1, R.T.map f x.2) := rfl
 
-/-- **The mapping presheaf** `U ↦ Sing Map_H(G × T(U), K)`. -/
+/-- *The mapping presheaf* `U ↦ Sing Map_H(G × T(U), K)`. -/
 def mapPresheaf : SPsh S where
   obj U := TopCat.toSSet.obj (TopCat.of (EqMaps (prodAct γ (R.actOn U.unop)) κ))
   map f := TopCat.toSSet.map (TopCat.ofHom (R.res γ κ f.unop))
@@ -208,8 +208,8 @@ abbrev descentPath (D : SmFtSite.DistSquare S) :
     R.descentSpace γ κ D ⟶ pathSpace (R.overlapSpace γ κ D) :=
   TopCat.ofHom ((R.model D).resPath γ κ)
 
-/-- **The homotopy pullback of the mapping presheaf on a distinguished square has the universal
-property of a homotopy pullback**: a map into `W(U)`, a map into `W(V)` and a path between their
+/-- *The homotopy pullback of the mapping presheaf on a distinguished square has the universal
+property of a homotopy pullback*: a map into `W(U)`, a map into `W(V)` and a path between their
 restrictions to the overlap lift to the singular complex of the double-cylinder space. This is the
 lifting property of the topological model (`DistSquareModel.exists_lift`), carried to singular
 complexes by `exists_toSSet_lift`, with the path object `(Sing Y)^{Δ[1]} ≅ Sing(Y^I)`. -/
@@ -267,7 +267,7 @@ theorem squareDescent_hom_ext (D : SmFtSite.DistSquare S) {T : SSet.{u}}
     exact hP
   exact toSSet_hom_ext _ _ _ (fun _ _ h₁ h₂ h₃ ↦ (R.model D).hom_ext h₁ h₂ h₃) hU hV hP'
 
-/-- **Descent of the mapping presheaf for a distinguished square** `D`: the homotopy pullback is
+/-- *Descent of the mapping presheaf for a distinguished square* `D`: the homotopy pullback is
 the singular complex of the space of equivariant maps out of `G × Q`, where `Q` is the double
 mapping cylinder of the topological model of `D`, and the comparison map from the value at `X` is
 the restriction along `Q ⟶ T(X)`, a weak homotopy equivalence since `Q ⟶ T(X)` is an equivariant
@@ -382,7 +382,7 @@ def gmShiftObjIso (U : SmFtSite S) :
     exact h₂
 
 omit [LocallyCompactSpace G] in
-/-- **`Y ↦ Y(𝔾ₘ × -)` of a mapping presheaf is a mapping presheaf.** -/
+/-- *`Y ↦ Y(𝔾ₘ × -)` of a mapping presheaf is a mapping presheaf.* -/
 def gmShiftIso : (SPsh.gmShift S).obj (R.mapPresheaf γ κ) ≅
     R.mapPresheaf (prodAct γ R.actGm) κ :=
   NatIso.ofComponents (fun U ↦ TopCat.toSSet.mapIso (R.gmShiftObjIso γ κ U.unop)) (by
@@ -417,7 +417,7 @@ lemma hasLiftingProperty_of_iso {C : Type*} [Category* C] {A B X X' Y Y' : C} (i
   (HasLiftingProperty.iff_of_arrow_iso_right i
     (Arrow.isoMk e (hY.uniqueUpToIso hY') (hY'.hom_ext _ _) : Arrow.mk p ≅ Arrow.mk p')).2 h
 
-/-- **The mapping presheaf lifts against the generators `𝔾ₘ^{∧k} ∧ i`**, for every space `G` at
+/-- *The mapping presheaf lifts against the generators `𝔾ₘ^{∧k} ∧ i`*, for every space `G` at
 once: by induction on `k`, since `Y ↦ Y(𝔾ₘ × -)` is right adjoint to `𝔾ₘ × -` and turns the
 mapping presheaf for `G` into the one for `G × T(𝔾ₘ)` (`gmShiftIso`). -/
 theorem hasLiftingProperty_genGm (i : SPsh.SmallGenIndex S) (k : ℕ) :
@@ -432,7 +432,7 @@ theorem hasLiftingProperty_genGm (i : SPsh.SmallGenIndex S) (k : ℕ) :
       (terminalIsTerminal.isTerminalObj (SPsh.gmShift S) _) terminalIsTerminal
       (hk (prodAct γ R.actGm))
 
-/-- **The mapping presheaf is motivically fibrant.** -/
+/-- *The mapping presheaf is motivically fibrant.* -/
 theorem isMotivicFibrant_mapPresheaf : SPsh.IsMotivicFibrant (R.mapPresheaf γ κ) := by
   rintro _ _ _ ⟨i, k⟩
   exact R.hasLiftingProperty_genGm κ i k γ

@@ -63,7 +63,7 @@ theorem jHom_succ (n m : ℕ) [NeZero (m + 1 + n)] (hn : 0 < n) (a : Additive (S
   rw [congrMulEquiv_finCongr_self]
   rfl
 
-/-- **The stabilized `J` is compatible with the block embedding**: from
+/-- *The stabilized `J` is compatible with the block embedding*: from
 `sphereSuspensionHom_jHomSucc_eq` and the compatibility of the stabilization with the suspension. -/
 theorem stabClassical_jHom_map (n m : ℕ) [NeZero n] (hn : 2 ≤ n) [NeZero (m + 1 + n)]
     [NeZero (m + 1 + (n + 1))] (a : SOPi n (m + 1)) :
@@ -98,7 +98,7 @@ noncomputable def stabSOEquiv (i : ℕ) [NeZero i] :
     Additive (SOPi (i + 2) i) ≃+ Additive (SOStablePi i) :=
   AddEquiv.ofBijective (stabSO (i + 2) i) (stabSO_bijective (i + 2) i (by omega))
 
-/-- **The stable `J`**, `πᵢ(SO) ≅ πᵢ(SO(i + 2)) → πᵢ₊ᵢ₊₂(Sⁱ⁺²) → πˢᵢ`. -/
+/-- *The stable `J`*, `πᵢ(SO) ≅ πᵢ(SO(i + 2)) → πᵢ₊ᵢ₊₂(Sⁱ⁺²) → πˢᵢ`. -/
 noncomputable def stableJHom (i : ℕ) [NeZero i] : Additive (SOStablePi i) →+ StableStem (i : ℤ) :=
   (stabJ (i + 2) i (by omega)).comp (stabSOEquiv i).symm.toAddMonoidHom
 
@@ -122,7 +122,7 @@ theorem stabJ_eq (i : ℕ) [NeZero i] (n : ℕ) (hi : i + 2 ≤ n) (a : Additive
     have : NeZero (m + 1 + (n + 1)) := neZero_add
     exact (stabClassical_jHom_map n m (by omega) b.toMul).trans (ih b)
 
-/-- **`J` is stable**: the stable `J` exists, and `J` on `SO(n)` factors through it in the stable
+/-- *`J` is stable*: the stable `J` exists, and `J` on `SO(n)` factors through it in the stable
 range, with the sign `+1`. -/
 noncomputable def stableJ : StableJ where
   toHom i _ := stableJHom i

@@ -110,7 +110,7 @@ theorem mwt_single_add {n : ℕ} {f : ℕ →₀ ℕ} (hn : n ∉ f.support) (k 
   have : i ≠ n := fun h ↦ hn' (h ▸ hi)
   simp [Ne.symm this]
 
-/-! ### The part of `A_* ⊗ A_*` of weight at least `w` -/
+/-! ## The part of `A_* ⊗ A_*` of weight at least `w` -/
 
 /-- The span of the terms `a ⊗ c` with `mwt a + mwt c ≥ w`. -/
 noncomputable def wTensor (w : ℕ) : Submodule (ZMod 2) (DualSteenrod ⊗[ZMod 2] DualSteenrod) :=
@@ -151,7 +151,7 @@ theorem wTensor_mul {w w' : ℕ} {u v : DualSteenrod ⊗[ZMod 2] DualSteenrod}
       have := mwt_add_le c c'
       omega
 
-/-! ### The variables -/
+/-! ## The variables -/
 
 /-- `ξ_q ^ k` is a monomial, of weight `mwtξ q k`. -/
 def mwtξ : ℕ → ℕ → ℕ
@@ -172,7 +172,7 @@ theorem tmul_mem_wTensor {w : ℕ} (q r k l : ℕ) (h : w ≤ mwtξ q k + mwtξ 
   rw [ha, hc]
   exact mem_wTensor (by omega)
 
-/-! ### The coproduct of the variables -/
+/-! ## The coproduct of the variables -/
 
 /-- Every term `ξ_i^{2^j} ⊗ ξ_j` of `Δ ξ_{n+1}` has weight at least that of `ξ_{n+1}`. -/
 theorem weight_one (i j n : ℕ) (h : i + j = n + 1) :
@@ -253,7 +253,7 @@ theorem comulξ_sq_mem_w (n : ℕ) : comulξ (n + 1) ^ 2 ∈ wTensor (mwtAt n 2)
   exact sum_mem fun p hp ↦
     tmul_mem_wTensor p.1 p.2 _ _ (weight_two p.1 p.2 n (mem_antidiagonal.1 hp))
 
-/-! ### The coproduct of a monomial -/
+/-! ## The coproduct of a monomial -/
 
 /-- A product of tensors of weights `≥ w` and `≥ w'` has weight `≥ v` for every `v ≤ w + w'`. -/
 theorem wTensor_mul_eq {w w' v : ℕ} {a b : DualSteenrod ⊗[ZMod 2] DualSteenrod}
@@ -274,7 +274,7 @@ theorem comul_single_mem (n k : ℕ) :
     rw [e, map_mul, map_pow, comulAlg_ξ]
     exact wTensor_mul_eq ih (comulξ_sq_mem_w n) (by rw [mwtAt_add_two])
 
-/-- **The coproduct raises the weight.** Every term `a ⊗ c` of `Δ m` has `mwt m ≤ mwt a + mwt c`. -/
+/-- *The coproduct raises the weight.* Every term `a ⊗ c` of `Δ m` has `mwt m ≤ mwt a + mwt c`. -/
 theorem comul_mono_mem_w (m : ℕ →₀ ℕ) : comulAlg (mono m) ∈ wTensor (mwt m) := by
   induction m using Finsupp.induction with
   | zero => simpa [mono_zero] using wTensor_one

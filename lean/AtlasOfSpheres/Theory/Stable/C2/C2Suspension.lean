@@ -35,7 +35,7 @@ The orbit category of `C₂`, as in `C2Fibrant.lean`.
 
 ## References
 
-* L. G. Lewis, J. P. May and M. Steinberger, *Equivariant Stable Homotopy Theory*, LNM 1213,
+* L. G. Lewis, J. P. May and M. Steinberger, _Equivariant Stable Homotopy Theory_, LNM 1213,
   Springer, 1986 (the sign representation sphere).
 -/
 

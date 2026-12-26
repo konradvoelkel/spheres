@@ -166,7 +166,7 @@ theorem PointedFibrant.kanComplex (Z : Cᵒᵖ ⥤ PointedSSet.{u}) [F.PointedFi
 
 variable [EssentiallySmall.{u} C]
 
-/-- **The fibrant replacement of a pointed space**: the fibrant replacement of the underlying
+/-- *The fibrant replacement of a pointed space*: the fibrant replacement of the underlying
 presheaf, pointed by the image of the base point. -/
 def pointedFibrantReplacement (X : Cᵒᵖ ⥤ PointedSSet.{u}) : Cᵒᵖ ⥤ PointedSSet.{u} :=
   ((basePoint X).map (F.toFibrantReplacement.app ((forget C).obj X))).toPointed
@@ -271,7 +271,7 @@ lemma pointedFibrantReplacementMap_comp {X Y Z : Cᵒᵖ ⥤ PointedSSet.{u}} (f
         (F.fibrantReplacement.map_comp _ _))
   exact h
 
-/-- **The fibrant replacement functor of pointed spaces.** -/
+/-- *The fibrant replacement functor of pointed spaces.* -/
 @[simps]
 def pointedFibrantReplacementFunctor : (Cᵒᵖ ⥤ PointedSSet.{u}) ⥤ Cᵒᵖ ⥤ PointedSSet.{u} where
   obj := F.pointedFibrantReplacement

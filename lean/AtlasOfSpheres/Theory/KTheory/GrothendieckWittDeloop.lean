@@ -51,7 +51,7 @@ theorem ZeroSpace.hom_eq (y : 𝓔.ZeroSpace) {p : (hermitianRForm 𝓔 0).SymmC
     (f g : p ⟶ (y.1 : (hermitianRForm 𝓔 0).SymmCat)) : f = g :=
   SymmCat.hom_ext _ (y.2.eq_of_tgt _ _)
 
-/-- **The isometry between two zero spaces.** -/
+/-- *The isometry between two zero spaces.* -/
 noncomputable def ZeroSpace.isometry [𝓔.w.RespectsIso] (p : (hermitianRForm 𝓔 0).SymmCat)
     (hp : IsZero p.1.1)
     (y : 𝓔.ZeroSpace) : p ⟶ (y.1 : (hermitianRForm 𝓔 0).SymmCat) :=
@@ -65,7 +65,7 @@ section Groups
 
 variable (𝓔 : FormCategory C) [𝓔.w.IsMultiplicative]
 
-/-- **`π_{n+1} |(wR• 𝓔)_h|`** at a zero space, written additively. With the once shifted duality
+/-- *`π_{n+1} |(wR• 𝓔)_h|`* at a zero space, written additively. With the once shifted duality
 this is `GW_n` for `n ≥ 1` if `2` is invertible (Schlichting, arXiv:1209.0848v3, Theorem 5.5 and
 Proposition 5.6); here it is a definition. -/
 def GWDeloop (x : 𝓔.ZeroSpace) (n : ℕ) : Type (max u v) :=
@@ -92,7 +92,7 @@ theorem isZero_mapHermitianR (Φ : FormFunctor 𝓔 𝓔') (hD : 𝓔.IsDualClos
     IsZero (((Φ.mapHermitianR hD hc).app (op ⦋0⦌)).toFunctor.obj x.1).1.1 :=
   ((Functor.whiskeringRight (Arr (Dbl 0)) C C').obj Φ.G.F).map_isZero x.2
 
-/-- **The map `π_{n+1} |(wR• 𝓔)_h| → π_{n+1} |(wR• 𝓔')_h|`** of an exact form functor. -/
+/-- *The map `π_{n+1} |(wR• 𝓔)_h| → π_{n+1} |(wR• 𝓔')_h|`* of an exact form functor. -/
 noncomputable def mapDeloop (Φ : FormFunctor 𝓔 𝓔') (hD : 𝓔.IsDualClosed) (hc : 𝓔.ConfDualClosed)
     (x : 𝓔.ZeroSpace) (y : 𝓔'.ZeroSpace) (n : ℕ) : GWDeloop 𝓔 x n →+ GWDeloop 𝓔' y n :=
   MonoidHom.toAdditive (realizationPiMap (Φ.mapHermitianR hD hc)
@@ -124,7 +124,7 @@ def cellOfIso (Φ Ψ : FormFunctor 𝓔 𝓔') (hD : 𝓔.IsDualClosed) (hc : �
   naturality _ := rfl
 
 omit [𝓔.w.RespectsIso] in
-/-- **Isomorphic exact form functors induce the same map.** -/
+/-- *Isomorphic exact form functors induce the same map.* -/
 theorem mapDeloop_eq_of_iso (Φ Ψ : FormFunctor 𝓔 𝓔') (hD : 𝓔.IsDualClosed)
     (hc : 𝓔.ConfDualClosed) (e : DualityData.Hom.Iso Φ.G Ψ.G) (x : 𝓔.ZeroSpace) (y : 𝓔'.ZeroSpace)
     (n : ℕ) : Φ.mapDeloop hD hc x y n = Ψ.mapDeloop hD hc x y n := by
@@ -247,7 +247,7 @@ namespace FormCategory
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] {𝓔 : FormCategory C}
 
-/-- **A functor isomorphic to the identity, as an exact form functor.** -/
+/-- *A functor isomorphic to the identity, as an exact form functor.* -/
 def FormFunctor.ofIso [𝓔.w.RespectsIso] [𝓔.obj.IsClosedUnderIsomorphisms] (hi : 𝓔.ConfIsoClosed)
     {r : C ⥤ C} [r.Additive] (θ : 𝟭 C ≅ r) : FormFunctor 𝓔 𝓔 where
   G := DualityData.Hom.ofIso 𝓔.duality θ
@@ -327,7 +327,7 @@ theorem FormFunctor.small_range_mapHermitianR (Φ : FormFunctor 𝓔 𝓔) (hD :
   exact small_range_comp.{w} (J := Fin (m + 1)) ((Φ.hermitianRFunctor m).mapSymm
       (hermitianRForm_isDualClosed 𝓔 hD hc m))
 
-/-- **The groups `π_{n+1} |(wR• 𝓔)_h|` of an essentially small form category are small.** -/
+/-- *The groups `π_{n+1} |(wR• 𝓔)_h|` of an essentially small form category are small.* -/
 theorem small_GWDeloop (hD : 𝓔.IsDualClosed) (hc : 𝓔.ConfDualClosed) (hi : 𝓔.ConfIsoClosed)
     (x : 𝓔.ZeroSpace) (n : ℕ) : Small.{w} (GWDeloop 𝓔 x n) := by
   let e := equivSmallModel.{w} C

@@ -8,7 +8,7 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 TauCeti, no `sorry`, no axioms beyond the standard three.
 
 `GW_1` is `π_1` of the Grothendieck–Witt space (`GWGroup`), which is not shown to be abelian here.
-By the decision of 2026-12-15 it is **defined** as `π_2` of the next space of Schlichting's
+By the decision of 2026-12-15 it is *defined* as `π_2` of the next space of Schlichting's
 Grothendieck–Witt spectrum, `|(wR• sPerf(X)^{[j+1]})_h|` ((5.1), p. 49 of arXiv:1209.0848v3), an
 abelian group by construction. That the two agree when `2` is invertible is his Theorem 5.5 with
 Proposition 5.6 (pp. 53–54), stated as the `Prop` `GW1Comparison`, neither proved nor assumed.
@@ -58,7 +58,7 @@ instance : (sPerf X j).w.IsMultiplicative :=
 theorem sPerf_confIsoClosed : (sPerf X j).ConfIsoClosed := fun _ _ e hS n ↦
   ⟨(hS n).some.ofIso ((HomologicalComplex.eval _ _ n).mapShortComplex.mapIso e)⟩
 
-/-- **The dual of a degreewise split sequence is degreewise split.** -/
+/-- *The dual of a degreewise split sequence is degreewise split.* -/
 theorem sPerf_confDualClosed : (sPerf X j).ConfDualClosed := fun _ hS n ↦
   ⟨(hS (-j - n)).some.op.map (vectorBundleDuality X).D⟩
 
@@ -75,21 +75,21 @@ theorem isFlag_sPerfZeroFlag : IsFlag (sPerf X j) (sPerfZeroFlag X) where
       (HomologicalComplex.eval _ _ n).map_isZero (isZero_zero _)
     ⟨{ r := 0, s := 0, f_r := h.eq_of_src _ _, s_g := h.eq_of_src _ _, id := h.eq_of_src _ _ }⟩
 
-/-- **The base point of `sPerf(X)^{[j]}`**: the zero form on the zero complex. -/
+/-- *The base point of `sPerf(X)^{[j]}`*: the zero form on the zero complex. -/
 noncomputable def sPerfZero : (sPerf X j).ZeroSpace :=
   FormCategory.ZeroSpace.ofIsZero _ (sPerfZeroFlag X)
     (Functor.isZero _ fun _ ↦ isZero_zero _) (isFlag_sPerfZeroFlag X j)
 
 /-! ## `GW^{[j]}_1` -/
 
-/-- **`GW^{[j]}_1(X)`**, defined as `π_2 |(wR• sPerf(X)^{[j+1]})_h|` (see the header). -/
+/-- *`GW^{[j]}_1(X)`*, defined as `π_2 |(wR• sPerf(X)^{[j+1]})_h|` (see the header). -/
 def GW1Shifted : Type (u + 1) :=
   FormCategory.GWDeloop (sPerf X (j + 1)) (sPerfZero X (j + 1)) 1
 
 noncomputable instance : AddCommGroup (GW1Shifted X j) :=
   inferInstanceAs (AddCommGroup (FormCategory.GWDeloop _ _ (0 + 1)))
 
-/-- **The definition of `GW_1` agrees with `π_1` of the Grothendieck–Witt space**, as a statement
+/-- *The definition of `GW_1` agrees with `π_1` of the Grothendieck–Witt space*, as a statement
 (neither proved nor assumed): for a scheme on which `2` is invertible, `π_1` of the
 Grothendieck–Witt space of `sPerf(X)^{[j]}` is isomorphic to `π_2 |(wR• sPerf(X)^{[j+1]})_h|`
 (Schlichting, arXiv:1209.0848v3, Theorem 5.5 and Proposition 5.6). In particular the former is then
@@ -100,7 +100,7 @@ def GW1Comparison : Prop :=
 
 variable {X} {Y Z : Scheme.{u}}
 
-/-- **The pullback `GW^{[j]}_1(Y) ⟶ GW^{[j]}_1(X)`.** -/
+/-- *The pullback `GW^{[j]}_1(Y) ⟶ GW^{[j]}_1(X)`.* -/
 noncomputable def GW1Shifted.map (f : X ⟶ Y) (j : ℤ) : GW1Shifted Y j →+ GW1Shifted X j :=
   (sPerfPullback f (j + 1)).mapDeloop (sPerf_isDualClosed Y _) (sPerf_confDualClosed Y _) _ _ 1
 
@@ -120,7 +120,7 @@ theorem GW1Shifted.map_comp (f : X ⟶ Y) (g : Y ⟶ Z) (j : ℤ) :
     (FormCategory.FormFunctor.mapDeloop_comp _ _ _ _ (sPerf_isDualClosed Y _)
       (sPerf_confDualClosed Y _) _ (sPerfZero Y (j + 1)) _ 1)
 
-/-- **`X ↦ GW^{[j]}_1(X)`**, a presheaf of abelian groups on all schemes, one universe up. -/
+/-- *`X ↦ GW^{[j]}_1(X)`*, a presheaf of abelian groups on all schemes, one universe up. -/
 noncomputable def gw1ShiftedPresheaf (j : ℤ) : Scheme.{u}ᵒᵖ ⥤ AddCommGrpCat.{u + 1} where
   obj X := AddCommGrpCat.of (GW1Shifted X.unop j)
   map f := AddCommGrpCat.ofHom (GW1Shifted.map f.unop j)
@@ -139,7 +139,7 @@ instance (j : ℤ) (X : Scheme.{u}ᵒᵖ) : Small.{u} ((gw1ShiftedPresheaf j).ob
   small_GW1Shifted X.unop j
 
 -- As in `SmoothNisnevich.lean`: needed for the category instance of `SmSite S`.
-/-- **The sheaf `𝐆𝐖^{[j]}_1`**: the Nisnevich sheaf on the smooth `S`-schemes associated to
+/-- *The sheaf `𝐆𝐖^{[j]}_1`*: the Nisnevich sheaf on the smooth `S`-schemes associated to
 `X ↦ GW^{[j]}_1(X)`. -/
 noncomputable def gw1ShiftedSheaf (S : Scheme.{u}) (j : ℤ) : AbSheafOn S :=
   (presheafToSheaf (smNisnevichTopology S) AddCommGrpCat.{u}).obj

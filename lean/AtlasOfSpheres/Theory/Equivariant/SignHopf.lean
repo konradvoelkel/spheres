@@ -10,14 +10,14 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 Write a point of `S^{(2k+2)σ}`, the unit sphere of `ℝ^{(2k+2)σ} ⊕ ℝ`, as
-`(z₁, …, z_k, w, t)` with $z_l = x_{2l-2} + i x_{2l-1}$, $w = x_{2k} + i x_{2k+1}$ and the trivial
-coordinate $t$. The map
+`(z₁, …, z_k, w, t)` with $`z_l = x_{2l-2} + i x_{2l-1}`, $`w = x_{2k} + i x_{2k+1}` and the trivial
+coordinate $`t`. The map
 
-$$\mathrm{signHopf}\,k\,(z, w, t) = (2wz_1, \dots, 2wz_k,\ 2|w|t,\ 1 - 2|w|^2)$$
+$$`\mathrm{signHopf}\,k\,(z, w, t) = (2wz_1, \dots, 2wz_k,\ 2|w|t,\ 1 - 2|w|^2)`
 
 goes to the unit sphere `S^{2k+1}`, read as the space `S^{(2k+1)σ}` without its action. For
 `k = 1` and `t = 0` it is the Hopf map `S³ → S²`. It does not change under
-$(z, w) \mapsto (-z, -w)$, so it is a map of `C₂`-spaces to `S^{2k+1}` with the trivial action.
+$`(z, w) \mapsto (-z, -w)`, so it is a map of `C₂`-spaces to `S^{2k+1}` with the trivial action.
 Four properties are proved, and `EquivariantHopfLift.lean` uses exactly these:
 
 * it is continuous, sends the base point to the base point (`signHopf_pt`) and is constant on the
@@ -40,7 +40,7 @@ The rotations (`RepSphere.rot`, `RepSphere.rotList`) are defined for every `S^{m
 list of planes of sign coordinates. The map and the first two properties are for every `k`, the
 third for odd `k` only: for even `k` the conjugation negates an odd number of coordinates and is
 not a product of rotations. In fact `signHopf k` is constant on the orbits of the whole circle
-acting by $(\lambda z, \bar\lambda w)$; only the subgroup `C₂ = {±1}` is used, because the
+acting by $`(\lambda z, \bar\lambda w)`; only the subgroup `C₂ = {±1}` is used, because the
 spheres `S^{bσ}` are spheres of `C₂`.
 
 ## References
@@ -86,7 +86,7 @@ lemma sum_sq_rotCoord {i j : Fin n ⊕ Fin (m + 1)} (hij : i ≠ j) (θ : ℝ)
   simp only [rotCoord, ite_true, ite_eq_right hij.symm]
   linear_combination (v i ^ 2 + v j ^ 2) * Real.cos_sq_add_sin_sq θ
 
-/-- **The rotation of `S^{m + nσ}` by the angle `θ` in the plane of the coordinates `i ≠ j`.** -/
+/-- *The rotation of `S^{m + nσ}` by the angle `θ` in the plane of the coordinates `i ≠ j`.* -/
 def rot (i j : Fin n ⊕ Fin (m + 1)) (hij : i ≠ j) (θ : ℝ) (x : RepSphere m n) : RepSphere m n :=
   ofCoord (rotCoord i j θ fun s ↦ (toSphere x : RepSpace m n) s)
     ((sum_sq_rotCoord hij θ _).trans (sum_sq_eq_one x))
@@ -159,7 +159,7 @@ lemma rot_pt (a b : Fin n) (hab : (Sum.inl a : Fin n ⊕ Fin (m + 1)) ≠ Sum.in
   · rw [hj, toSphere_pt_inl, toSphere_pt_inl, mul_zero, mul_zero, add_zero]
   · rfl
 
-/-- **A rotation in a plane of two sign coordinates is a map of `C₂`-spaces.** -/
+/-- *A rotation in a plane of two sign coordinates is a map of `C₂`-spaces.* -/
 theorem rot_neg_one_smul (a b : Fin n) (hab : (Sum.inl a : Fin n ⊕ Fin (m + 1)) ≠ Sum.inl b)
     (θ : ℝ) (x : RepSphere m n) :
     rot (Sum.inl a) (Sum.inl b) hab θ ((-1 : C₂) • x) =
@@ -179,7 +179,7 @@ theorem rot_neg_one_smul (a b : Fin n) (hab : (Sum.inl a : Fin n ⊕ Fin (m + 1)
 /-- A pair of distinct sign coordinates of `S^{m + nσ}`: the plane of a rotation. -/
 abbrev SignPlane (n : ℕ) := {p : Fin n × Fin n // p.1 ≠ p.2}
 
-/-- **The composite of the rotations by the angle `θ` in the planes of the list `L`.** -/
+/-- *The composite of the rotations by the angle `θ` in the planes of the list `L`.* -/
 def rotList (L : List (SignPlane n)) (θ : ℝ) (x : RepSphere m n) : RepSphere m n :=
   L.foldr (fun p y ↦ rot (Sum.inl p.1.1) (Sum.inl p.1.2) (Sum.inl_injective.ne p.2) θ y) x
 
@@ -228,8 +228,8 @@ lemma toSphere_rotList_inr (L : List (SignPlane n)) (θ : ℝ) (x : RepSphere m 
     rw [rotList_cons, toSphere_rot, rotCoord, ite_eq_right Sum.inr_ne_inl,
       ite_eq_right Sum.inr_ne_inl, ih]
 
-/-- **The rotations by `π` in pairwise disjoint planes change the sign of the coordinates of the
-planes**, and of no other coordinate. -/
+/-- *The rotations by `π` in pairwise disjoint planes change the sign of the coordinates of the
+planes*, and of no other coordinate. -/
 lemma toSphere_rotList_pi_inl (L : List (SignPlane n))
     (hL : L.Pairwise fun p q ↦ p.1.1 ≠ q.1.1 ∧ p.1.1 ≠ q.1.2 ∧ p.1.2 ≠ q.1.1 ∧ p.1.2 ≠ q.1.2)
     (x : RepSphere m n) (j : Fin n) :
@@ -417,8 +417,8 @@ lemma continuous_signHopfCoordNat (j : ℕ) :
       exact continuous_const.mul (((continuous_signCoord _).mul (continuous_signCoord _)).add
         ((continuous_signCoord _).mul (continuous_signCoord _)))
 
-/-- **The map `signHopf k : S^{(2k+2)σ} → S^{2k+1}`**:
-$(z_1, \dots, z_k, w, t) \mapsto (2wz_1, \dots, 2wz_k,\ 2|w|t,\ 1 - 2|w|^2)$, with the target read
+/-- *The map `signHopf k : S^{(2k+2)σ} → S^{2k+1}`*:
+$`(z_1, \dots, z_k, w, t) \mapsto (2wz_1, \dots, 2wz_k,\ 2|w|t,\ 1 - 2|w|^2)`, with the target read
 as the space `S^{(2k+1)σ}`. -/
 def signHopf : C(RepSphere 0 (2 * k + 1 + 1), RepSphere 0 (2 * k + 1)) :=
   ⟨fun x ↦ ofCoord (signHopfCoord k x) (sum_sq_signHopfCoord k x),
@@ -442,7 +442,7 @@ lemma signHopf_pt : signHopf k (pt 0 (2 * k + 1 + 1)) = pt 0 (2 * k + 1) := by
   · rw [toSphere_pt_inr]
     simp [signHopfCoord, hopfNormW]
 
-/-- **`signHopf k` is constant on the orbits of `C₂`**: its coordinates are products of two sign
+/-- *`signHopf k` is constant on the orbits of `C₂`*: its coordinates are products of two sign
 coordinates, or depend on their squares only. -/
 @[simp]
 theorem signHopf_neg_one_smul (x : RepSphere 0 (2 * k + 1 + 1)) :
@@ -461,8 +461,8 @@ lemma signHopf_smul (u : C₂) (x : RepSphere 0 (2 * k + 1 + 1)) :
   · rw [one_smul]
   · exact signHopf_neg_one_smul k x
 
-/-- **On the equator, over the upper hemisphere of `S^{(2k+1)σ}`, `signHopf k` is the projection
-to the cube followed by the cube map `I^{2k+1} → S^{2k+1}`.** On the equator `w = h` is the height
+/-- *On the equator, over the upper hemisphere of `S^{(2k+1)σ}`, `signHopf k` is the projection
+to the cube followed by the cube map `I^{2k+1} → S^{2k+1}`.* On the equator `w = h` is the height
 and real, and `(2hz, 2ht, 1 - 2h²)` is the cube map at the point `(z, t)` of the disc, whose
 norm is `√(1 - h²)`. -/
 theorem signHopf_equator (y : RepSphere 0 (2 * k + 1)) (hy : 0 ≤ height y) :
@@ -574,7 +574,7 @@ lemma mem_signHopfTgtPlanes (j : Fin (2 * k + 1)) :
     simp only [Fin.ext_iff]
     omega
 
-/-- **For odd `k`, conjugation of the source conjugates the first coordinates of `signHopf k`**:
+/-- *For odd `k`, conjugation of the source conjugates the first coordinates of `signHopf k`*:
 after the rotations by `π` of the planes `signHopfSrcPlanes` of `S^{(2k+2)σ}` (they change the
 sign of the imaginary parts of the `z_l` and of `w`) and of the planes `signHopfTgtPlanes` of
 `S^{2k+1}` (they change the sign of the coordinates that conjugation keeps), `signHopf k` is
@@ -608,9 +608,9 @@ theorem signHopf_rotList_pi (x : RepSphere 0 (2 * k + 1 + 1)) :
 
 /-! ## The path from `signHopf k` to its composite with the antipodal action -/
 
-/-- **A path of maps `S^{(2k+2)σ} → S^{2k+1}` from `signHopf k` to `signHopf k` followed by the
-action of `-1` on `S^{(2k+1)σ}`**, for odd `k`: at the time `t` it is
-$R_{\pi t} \circ \mathrm{signHopf}\,k \circ c_{\pi t}$, where $c_\theta$ and $R_\theta$ are the
+/-- *A path of maps `S^{(2k+2)σ} → S^{2k+1}` from `signHopf k` to `signHopf k` followed by the
+action of `-1` on `S^{(2k+1)σ}`*, for odd `k`: at the time `t` it is
+$`R_{\pi t} \circ \mathrm{signHopf}\,k \circ c_{\pi t}`, where $`c_\theta` and $`R_\theta` are the
 rotations by `θ` in the planes `signHopfSrcPlanes` and `signHopfTgtPlanes`. -/
 def signHopfPath : C(I × RepSphere 0 (2 * k + 1 + 1), RepSphere 0 (2 * k + 1)) :=
   ⟨fun z ↦ rotList (signHopfTgtPlanes k hk) (Real.pi * z.1)

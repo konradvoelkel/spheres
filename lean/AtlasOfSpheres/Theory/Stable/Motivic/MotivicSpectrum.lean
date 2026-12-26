@@ -33,13 +33,13 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
   `motivicStablePi_eq_stablePi_sphere`: `π_{s,w}(𝟙)` of `MotivicStable.lean` is its homotopy
   sheaf, by definition. The suspension spectrum of a pointed space is
   `SequentialSpectrum.suspension`.
-* `MotSpectrumOn.stablePi.isIso_ι`: **stabilization**, if the suspension maps of the sheaves are
+* `MotSpectrumOn.stablePi.isIso_ι`: *stabilization*, if the suspension maps of the sheaves are
   isomorphisms from a term of the sequence on, that term is `π_{s,w}(E)` (the general statement
   about a sequence that is constant from some index on,
   `ForTauCeti/CategoryTheory/Limits/Constructions/EventuallyConstant.lean`).
 * `MotSpectrumOn.piIsomorphisms S`: the maps of spectra that induce isomorphisms of all
   `π_{s,w}`.
-* `MotSpectrumOn.SH S`: **the stable motivic homotopy category**, defined as the localization of
+* `MotSpectrumOn.SH S`: *the stable motivic homotopy category*, defined as the localization of
   the spectra at the `π_{*,*}`-isomorphisms (mathlib's `MorphismProperty.Localization`; Konrad,
   2026-12-11), with the localization functor `MotSpectrumOn.toSH S`. The homotopy sheaves descend
   to it (`MotSpectrumOn.SH.stablePi s w : SH S ⥤ AbSheafOn S`, `SH.toSH_comp_stablePi`), the
@@ -49,12 +49,12 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 ## What is and is not proved
 
-`SH(S)` is a definition. It inverts the maps that induce isomorphisms of homotopy *sheaves*, while
+`SH(S)` is a definition. It inverts the maps that induce isomorphisms of homotopy _sheaves_, while
 the fibrant spaces here satisfy descent for distinguished squares only. The two fit together over a
 noetherian base of finite dimension, such as a field; over another base this could be a further
 localization (our argument; no source was checked for it). That it is the stable motivic homotopy
 category of the literature rests on the statement that the stable equivalences of `ℙ¹`-spectra are
-the `π_{*,*}`-isomorphisms (Jardine, *Motivic symmetric spectra*; not checked against a locator
+the `π_{*,*}`-isomorphisms (Jardine, _Motivic symmetric spectra_; not checked against a locator
 here, and not formalized: there is no model structure on the spectra), and on what the unstable
 sheaves rest on (`MotivicHomotopy.lean`). Not formalized: that the morphisms of `SH(S)` form small
 sets (they live one universe up), any structure on `SH(S)` (triangulated, monoidal, the suspensions
@@ -67,7 +67,7 @@ finite dimension, as said above.
 
 ## References
 
-None checked at a locator for this file (Jardine's *Motivic symmetric spectra* is named above
+None checked at a locator for this file (Jardine's _Motivic symmetric spectra_ is named above
 without one).
 -/
 
@@ -100,7 +100,7 @@ instance : PreservesColimitsOfSize.{u, u} (suspP1 S) where
     exact inferInstanceAs (PreservesColimitsOfShape J ((evaluation _ _).obj U ⋙ T))
 
 open SPshFrame in
-/-- **Pointed-homotopic maps induce the same maps of the presheaves of motivic homotopy groups**:
+/-- *Pointed-homotopic maps induce the same maps of the presheaves of motivic homotopy groups*:
 their fibrant replacements are pointed homotopic
 (`SPshFrame.nonempty_ptHomotopy_pointedFibrantReplacementMap`). -/
 theorem motivicPiPresheafMap_eq_of_ptHomotopy {X Y : MotSpaceFtOn S} {f f' : X ⟶ Y}
@@ -112,7 +112,7 @@ theorem motivicPiPresheafMap_eq_of_ptHomotopy {X Y : MotSpaceFtOn S} {f f' : X �
     exact Q.π_map_eq V a
   exact congrArg (gmLoopsIterMap w) h
 
-/-- **The left strength of `suspP1 S`**: `K ∧ -` moves past `S¹` by the braiding
+/-- *The left strength of `suspP1 S`*: `K ∧ -` moves past `S¹` by the braiding
 (`SequentialSpectrum.braidedStrength`). -/
 def suspP1Strength : SequentialSpectrum.LeftStrength (suspP1 S) :=
   SequentialSpectrum.braidedStrength (circle S) (gm S)
@@ -138,7 +138,7 @@ def piFunctor (m w : ℕ) : MotSpaceFtOn S ⥤ (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}
   map_comp f g := motivicPiPresheafMap_comp f g m w
 
 variable (S) in
-/-- **The homotopy data of motivic spectra** (`SequentialSpectrum.HomotopyData`,
+/-- *The homotopy data of motivic spectra* (`SequentialSpectrum.HomotopyData`,
 `ForMathlib/CategoryTheory/SequentialSpectrumHomotopy.lean`): the homotopy presheaves
 `π_{m+1+w,w}`, the suspension maps of `MotivicSuspensionMap.lean` and their naturality
 (`MotivicNaturality.lean`), sheafification and abelianization before the colimit, and the
@@ -159,7 +159,7 @@ def homotopyData :
 abbrev piSequence (E : MotSpectrumOn S) (N m w : ℕ) : ℕ ⥤ (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u} :=
   (homotopyData S).piSequence E N m w
 
-/-- **The homotopy sheaf `π_{s,w}(E) = colim_n π_{s+2n,w+n}(E_n)` of a spectrum**, for all
+/-- *The homotopy sheaf `π_{s,w}(E) = colim_n π_{s+2n,w+n}(E_n)` of a spectrum*, for all
 integers `s`, `w`: the colimit, in the Nisnevich sheaves of abelian groups on `Sm/S`, of the
 sheaves `π_{s+2n,w+n}(E_n)` (`n ≥ N`, `stablePiStart`) along the suspension maps. -/
 abbrev stablePi (E : MotSpectrumOn S) (s w : ℤ) : AbSheafOn S :=
@@ -171,7 +171,7 @@ abbrev stablePi.ι (E : MotSpectrumOn S) (s w : ℤ) (n : ℕ) :
       E.stablePi s w :=
   SequentialSpectrum.HomotopyData.stablePi.ι (homotopyData S) E s w n
 
-/-- **Stabilization for a motivic spectrum**: if the suspension maps of the sheaves
+/-- *Stabilization for a motivic spectrum*: if the suspension maps of the sheaves
 `π_{s+2M,w+M}(E_M)` are isomorphisms from the `n`-th term of the sequence on, the `n`-th term is
 `π_{s,w}(E)`: the inclusion into the colimit is an isomorphism
 (`Functor.isIso_ι_of_isIso_map_succ`). -/
@@ -185,7 +185,7 @@ theorem stablePi.isIso_ι (E : MotSpectrumOn S) (s w : ℤ) (n : ℕ)
       ((homotopyData S).piSequence_map_succ E _ _ _ j)).symm ▸ this
 
 variable (S) in
-/-- **The motivic sphere spectrum** `𝟙 = (S^{0,0}, S^{2,1}, S^{4,2}, …)` over `S`, with the
+/-- *The motivic sphere spectrum* `𝟙 = (S^{0,0}, S^{2,1}, S^{4,2}, …)` over `S`, with the
 associativity of the smash product as structure maps. -/
 def sphere : MotSpectrumOn S where
   obj n := motSphereFt S n n
@@ -193,7 +193,7 @@ def sphere : MotSpectrumOn S where
 
 end MotSpectrumOn
 
-/-- **`π_{s,w}(𝟙)` is the homotopy sheaf of the sphere spectrum.** -/
+/-- *`π_{s,w}(𝟙)` is the homotopy sheaf of the sphere spectrum.* -/
 theorem motivicStablePi_eq_stablePi_sphere (s w : ℤ) :
     motivicStablePi S s w = (MotSpectrumOn.sphere S).stablePi s w := rfl
 
@@ -208,7 +208,7 @@ abbrev piSequenceMap {E F : MotSpectrumOn S} (f : E ⟶ F) (N m w : ℕ) :
 abbrev piSequenceFunctor (N m w : ℕ) : MotSpectrumOn S ⥤ ℕ ⥤ (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u} :=
   (homotopyData S).piSequenceFunctor N m w
 
-/-- **`π_{s,w}` as a functor on spectra.** -/
+/-- *`π_{s,w}` as a functor on spectra.* -/
 abbrev stablePiFunctor (s w : ℤ) : MotSpectrumOn S ⥤ AbSheafOn S :=
   (homotopyData S).stablePiFunctor s w
 
@@ -239,7 +239,7 @@ lemma piIsomorphisms_isInvertedBy (s w : ℤ) :
   (homotopyData S).piIsomorphisms_isInvertedBy s w
 
 variable (S) in
-/-- **The stable frame of motivic spectra** (`SequentialSpectrum.StableFrame`): the homotopy data
+/-- *The stable frame of motivic spectra* (`SequentialSpectrum.StableFrame`): the homotopy data
 `homotopyData S`, the left strength of the `ℙ¹`-suspension, the cylinder `Δ[1]₊`, and the sphere
 spectrum. Everything below, `SH(S)`, its sphere, the homotopies
 (`MotivicSpectrumHomotopy.lean`) and the completion (`MotivicCompletion.lean`), is the general
@@ -250,7 +250,7 @@ abbrev stableFrame :
     (fun m w _ _ _ _ P ↦ motivicPiPresheafMap_eq_of_ptHomotopy P m w) (sphere S)
 
 variable (S) in
-/-- **The stable motivic homotopy category `SH(S)`**, as the localization of the
+/-- *The stable motivic homotopy category `SH(S)`*, as the localization of the
 `S¹ ∧ 𝔾ₘ`-spectra at the `π_{*,*}`-isomorphisms: the stable homotopy category of the frame
 `stableFrame S`. -/
 abbrev SH : Type (u + 1) := (stableFrame S).StableCategory
@@ -261,7 +261,7 @@ abbrev toSH : MotSpectrumOn S ⥤ SH S := (stableFrame S).toStable
 
 namespace SH
 
-/-- **The homotopy sheaf `π_{s,w}` on `SH(S)`.** -/
+/-- *The homotopy sheaf `π_{s,w}` on `SH(S)`.* -/
 abbrev stablePi (s w : ℤ) : SH S ⥤ AbSheafOn S := (stableFrame S).stablePiLocalized s w
 
 /-- `π_{s,w}` on `SH(S)` restricts to `π_{s,w}` of spectra. -/
@@ -274,7 +274,7 @@ variable (S) in
 /-- The sphere spectrum, as an object of `SH(S)`. -/
 abbrev sphere : SH S := (stableFrame S).stableSphere
 
-/-- **`π_{s,w}(𝟙)` is the homotopy sheaf of the unit object of `SH(S)`.** -/
+/-- *`π_{s,w}(𝟙)` is the homotopy sheaf of the unit object of `SH(S)`.* -/
 theorem stablePi_sphere (s w : ℤ) : (stablePi s w).obj (sphere S) = motivicStablePi S s w :=
   (stableFrame S).stablePiLocalized_stableSphere s w
 

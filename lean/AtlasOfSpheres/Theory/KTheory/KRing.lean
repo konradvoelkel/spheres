@@ -33,7 +33,7 @@ section Ring
 
 variable (R : Type u) [Ring R]
 
-/-- **Quillen's K-groups of a ring**: `K_n(R) = K_n` of the exact category of finitely generated
+/-- *Quillen's K-groups of a ring*: `K_n(R) = K_n` of the exact category of finitely generated
 projective `R`-modules. -/
 def KRing (n : ℕ) : Type (u + 1) :=
   QuillenK (finiteProjectiveModulesExactStructure R) n

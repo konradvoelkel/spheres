@@ -256,7 +256,7 @@ lemma continuous_inv : Continuous D.inv := by
         (D.continuousOn.continuousAt (D.isOpen_O.mem_nhds (D.N_subset hN)))
     · filter_upwards [D.isOpen_N.mem_nhds hN] with y hy using (D.inv_of_mem_N hy).symm
 
-/-- **The inverse is a section of the projection**: `π (inv x) = x`. -/
+/-- *The inverse is a section of the projection*: `π (inv x) = x`. -/
 lemma proj_inv (x : X) : proj (D.inv x) = x := by
   by_cases hU : x ∈ U
   · rw [inv, dite_eq_left hU]
@@ -484,7 +484,7 @@ end DoubleCyl
 
 /-! ### The homotopy equivalence -/
 
-/-- **A cut-off function**: for a closed set `Z` in an open set `O` of a normal space there is a
+/-- *A cut-off function*: for a closed set `Z` in an open set `O` of a normal space there is a
 continuous function to the interval which is `1` on a neighbourhood of `Z` and `0` off a closed
 subset of `O`. -/
 theorem exists_cutoff {X : Type*} [TopologicalSpace X] [NormalSpace X] {Z O : Set X}
@@ -524,8 +524,8 @@ theorem DoubleCyl.nonempty_datum [ParacompactSpace X] [NormalSpace X] [Nonempty 
     continuous_p := hp.continuous
     locInj := hp.isLocallyInjective }⟩
 
-/-- **The double mapping cylinder of a topological Nisnevich square is homotopy equivalent to the
-base, by the projection**: `U` open in a paracompact normal space `X`, `p : V ⟶ X` a local
+/-- *The double mapping cylinder of a topological Nisnevich square is homotopy equivalent to the
+base, by the projection*: `U` open in a paracompact normal space `X`, `p : V ⟶ X` a local
 homeomorphism from a Hausdorff space with exactly one preimage of each point outside `U`. -/
 theorem DoubleCyl.exists_homotopyEquiv [ParacompactSpace X] [NormalSpace X] [T2Space V]
     {U : Set X} (hU : IsOpen U) {p : V → X} (hp : IsLocalHomeomorph p)

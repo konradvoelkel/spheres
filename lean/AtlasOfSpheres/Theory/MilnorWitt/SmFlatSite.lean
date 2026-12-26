@@ -10,7 +10,7 @@ import Mathlib.CategoryTheory.Sites.Coverage
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-The site of Morel's Proposition 1.8 (*`𝔸¹`-algebraic topology over a field*, §1.1): the smooth
+The site of Morel's Proposition 1.8 (_`𝔸¹`-algebraic topology over a field_, §1.1): the smooth
 schemes over `S` with the flat `S`-morphisms. This category contains Morel's, the smooth schemes
 with the smooth morphisms; it does not contain the closed immersions.
 
@@ -42,7 +42,7 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-! ### The category -/
+/-! ## The category -/
 
 /-- Flat morphisms of schemes, as a `MorphismProperty` (see `smoothMorphisms` for why not
 `@Flat`). -/
@@ -66,7 +66,7 @@ theorem SmFlat.keepsCodimLEOnePoints (k : Type u) [Field k]
   have : Smooth Y.hom := Y.prop
   keepsCodimLEOnePoints_of_flat_of_smooth f.left Y.hom
 
-/-! ### The sheaf condition of a presheaf of abelian groups, on elements -/
+/-! ## The sheaf condition of a presheaf of abelian groups, on elements -/
 
 /-- A presheaf of abelian groups satisfies the sheaf condition for a family of morphisms if
 compatible families of elements glue uniquely. -/
@@ -98,7 +98,7 @@ theorem isSheafFor_coyoneda_of_existsUnique {C : Type*} [Category C]
     exact AddCommGrpCat.hom_ext (AddMonoidHom.ext fun e ↦ huniq e (T'' e) fun i ↦
       ConcreteCategory.congr_hom (show T'' ≫ P.map (π i).op = y i from hT' i) e)
 
-/-! ### The Nisnevich topology on smooth schemes with flat morphisms -/
+/-! ## The Nisnevich topology on smooth schemes with flat morphisms -/
 
 section Topology
 
@@ -132,7 +132,7 @@ theorem SmFlat.pullback_condition {A B X : SmFlat S} (f : A ⟶ X) (g : B ⟶ X)
   exact pullback.condition
 
 variable (S) in
-/-- **The Nisnevich coverage on the smooth `S`-schemes with flat morphisms**: the families whose
+/-- *The Nisnevich coverage on the smooth `S`-schemes with flat morphisms*: the families whose
 underlying morphisms of schemes form a Nisnevich covering. Its members are étale, hence flat, and
 the base change of a covering along a flat morphism is a covering. -/
 def smFlatNisnevichCoverage : Coverage (SmFlat S) where
@@ -163,7 +163,7 @@ theorem isRegularLocalRing_stalk_of_smooth_field {k : Type u} [Field k] {Y : Sch
     IsRegularLocalRing (Y.presheaf.stalk y) :=
   TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth p y
 
-/-! ### Sheaves on the smooth schemes with flat morphisms -/
+/-! ## Sheaves on the smooth schemes with flat morphisms -/
 
 /-- Nisnevich sheaves of abelian groups on the smooth `k`-schemes with the flat morphisms. -/
 abbrev FlatAbSheaf (k : Type u) [Field k] : Type (u + 1) :=
@@ -194,7 +194,7 @@ instance : Unique (zero k).sections := inferInstanceAs (Unique PUnit.{u + 1})
 
 end FlatAbSheaf
 
-/-! ### The spectrum of a field -/
+/-! ## The spectrum of a field -/
 
 section Spec
 

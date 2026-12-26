@@ -15,45 +15,46 @@ public import TauCeti.AlgebraicTopology.Cohomology.Sphere.SelfProduct
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti, no `sorry`, no axioms beyond the standard three.
 
-For a map $\rho \colon S^{d+1} \times Y \to X$ the cup square of a class $x$ of degree $d + 1$ on
-$X$ takes the value $(1 + (-1)^{d+1}) \langle b \smile c, z \rangle$ on
-$\rho_*([S^{d+1}] \times z)$, where $(b, c)$ are the two components of $\rho^* x$. On a
-topological monoid $G$ the Pontryagin product of a class $z$ with a spherical class $g_*[S^{d+1}]$
-is such an image, for $\rho(s, y) = y \cdot g(s)$. So modulo two a cup square vanishes on the
-products with spherical classes, and it is zero when these span the homology. For the loops on a
-sphere they do, which is the input of `FirstStem` ($\pi_4(S^3) \neq 0$) and of `FreudenthalEven`.
+For a map $`\rho \colon S^{d+1} \times Y \to X` the cup square of a class $`x` of degree $`d + 1` on
+$`X` takes the value $`(1 + (-1)^{d+1}) \langle b \smile c, z \rangle` on
+$`\rho_*([S^{d+1}] \times z)`, where $`(b, c)` are the two components of $`\rho^* x`. On a
+topological monoid $`G` the Pontryagin product of a class $`z` with a spherical class
+$`g_*[S^{d+1}]` is such an image, for $`\rho(s, y) = y \cdot g(s)`. So modulo two a cup square
+vanishes on the products with spherical classes, and it is zero when these span the homology. For
+the loops on a sphere they do, which is the input of `FirstStem` ($`\pi_4(S^3) \neq 0`) and of
+`FreudenthalEven`.
 
 ## Main definitions
 
-* `mulBy`: the map $S \times G \to G$, $(s, y) \mapsto y \cdot g(s)$.
-* `sphericalProducts`: the set of Pontryagin products $z \cdot g_*[S^{d+1}]$ in
-  $H_{2(d+1)}(G; k)$.
+* `mulBy`: the map $`S \times G \to G`, $`(s, y) \mapsto y \cdot g(s)`.
+* `sphericalProducts`: the set of Pontryagin products $`z \cdot g_*[S^{d+1}]` in
+  $`H_{2(d+1)}(G; k)`.
 
 ## Main results
 
-* `kronecker_singularCup_self`: the value of $x \smile x$ on $\rho_*([S^{d+1}] \times z)$;
+* `kronecker_singularCup_self`: the value of $`x \smile x` on $`\rho_*([S^{d+1}] \times z)`;
   `kronecker_square` is the case of even degree, `kronecker_singularCup_self_eq_zero` the case
-  $2 = 0$.
+  $`2 = 0`.
 * `homologyπ_mulCycles`: the cubical Pontryagin product of cycles is the singular Pontryagin
   product of their classes.
-* `pontryaginMul_map_right`: $z \cdot g_* c = \pm (\mathrm{mulBy}\ g)_*(c \times z)$.
+* `pontryaginMul_map_right`: $`z \cdot g_* c = \pm (\mathrm{mulBy}\ g)_*(c \times z)`.
 * `singularKronecker_singularCup_self_pontryaginMul`: modulo two a cup square vanishes on a
   Pontryagin product with a spherical class.
 * `singularCup_self_eq_zero_of_span_sphericalProducts`: over a field of characteristic two, cup
-  squares in degree $d + 1$ are zero if the products with spherical classes span
-  $H_{2(d+1)}(G)$.
+  squares in degree $`d + 1` are zero if the products with spherical classes span
+  $`H_{2(d+1)}(G)`.
 * `span_sphericalProducts_mooreLoopSphere` and `singularCup_self_eq_zero`: on the Moore loops of
-  $S^{n+1}$ every class of degree $2n$ is such a product, so the squares of classes of degree $n$
+  $`S^{n+1}` every class of degree $`2n` is such a product, so the squares of classes of degree $`n`
   vanish modulo two.
 
 ## Generality
 
-Everything before the section on spheres holds for every map $S^{d+1} \times Y \to X$,
-respectively every topological monoid, every commutative ring of coefficients and every $d$; the
+Everything before the section on spheres holds for every map $`S^{d+1} \times Y \to X`,
+respectively every topological monoid, every commutative ring of coefficients and every $`d`; the
 vanishing of squares needs a field (the Kronecker pairing has to detect cohomology classes). The
-degrees are written as TauCeti's product formula for $S^{d+1} \times Y$ has them
+degrees are written as TauCeti's product formula for $`S^{d+1} \times Y` has them
 (`0 + (d + 1)`, `0 + 0 + (d + 1) + (d + 1)`). The section on spheres is about the Moore loops on
-$S^{n+1}$. The general statements belong in `ForTauCeti/`; they are here because their proofs
+$`S^{n+1}`. The general statements belong in `ForTauCeti/`; they are here because their proofs
 unfold three definitions of TauCeti that are not exposed to a module (`TopCat.singularCup`,
 `TopCat.singularHomologyCrossBilinear`, `TopCat.singularKronecker`).
 
@@ -80,17 +81,17 @@ section Square
 variable (k : Type) [CommRing k] {X Y : TopCat.{0}} {d : ℕ}
   (ρ : TopCat.sphere.{0} (d + 1) ⊗ Y ⟶ X)
 
-/-- **The square on a product with a sphere.** For $\rho \colon S^{d+1} \times Y \to X$ and a class
-$x$ of degree $d + 1$ on $X$, write $\rho^* x = \mathrm{pr}_2^* b + \mathrm{pr}_1^* \theta
-\smile \mathrm{pr}_2^* c$ with $b \in H^{d+1}(Y)$ and $c \in H^0(Y)$. Then
-$$\langle x \smile x, \rho_*([S^{d+1}] \times z) \rangle = (1 + (-1)^{d+1}) \langle b \smile c,
-z \rangle$$
-for every class $z \in H_{d+1}(Y)$.
+/-- *The square on a product with a sphere.* For $`\rho \colon S^{d+1} \times Y \to X` and a class
+$`x` of degree $`d + 1` on $`X`, write $`\rho^* x = \mathrm{pr}_2^* b + \mathrm{pr}_1^* \theta
+\smile \mathrm{pr}_2^* c` with $`b \in H^{d+1}(Y)` and $`c \in H^0(Y)`. Then
+$$`\langle x \smile x, \rho_*([S^{d+1}] \times z) \rangle = (1 + (-1)^{d+1}) \langle b \smile c,
+z \rangle`
+for every class $`z \in H_{d+1}(Y)`.
 
-Proof: by naturality the left side is $\langle \rho^* x \smile \rho^* x, [S^{d+1}] \times z
-\rangle$, which is the value on $z$ of the second component of $\rho^* x \smile \rho^* x$. By
+Proof: by naturality the left side is $`\langle \rho^* x \smile \rho^* x, [S^{d+1}] \times z
+\rangle`, which is the value on $`z` of the second component of $`\rho^* x \smile \rho^* x`. By
 TauCeti's product formula (`TopCat.singularCohomologySphereProdSlantEquiv_singularCup`) that
-component is $c \smile b + (-1)^{(d+1)^2} b \smile c$, and $c \smile b = b \smile c$ because $c$
+component is $`c \smile b + (-1)^{(d+1)^2} b \smile c`, and $`c \smile b = b \smile c` because $`c`
 has degree zero. -/
 theorem kronecker_singularCup_self
     (x : X.singularCohomology (𝟙_ (ModuleCat.{0} k)) k (𝟙_ (ModuleCat.{0} k)) (0 + (d + 1)))
@@ -142,9 +143,9 @@ theorem kronecker_singularCup_self
     hsign, ← add_smul, map_zsmul]
   rfl
 
-/-- **The square on a product with a sphere, in even degree.** In the situation of
-`kronecker_singularCup_self` with $d + 1$ even, $\langle x \smile x, \rho_*([S^{d+1}] \times z)
-\rangle = 2 \langle b \smile c, z \rangle$. -/
+/-- *The square on a product with a sphere, in even degree.* In the situation of
+`kronecker_singularCup_self` with $`d + 1` even, $`\langle x \smile x, \rho_*([S^{d+1}] \times z)
+\rangle = 2 \langle b \smile c, z \rangle`. -/
 theorem kronecker_square (hd : Even (d + 1))
     (x : X.singularCohomology (𝟙_ (ModuleCat.{0} k)) k (𝟙_ (ModuleCat.{0} k)) (0 + (d + 1)))
     (z : Hom' k (0 + 0 + (d + 1)) Y) :
@@ -163,10 +164,10 @@ theorem kronecker_square (hd : Even (d + 1))
   refine (kronecker_singularCup_self k ρ x z).trans ?_
   rw [hd.neg_one_pow, one_add_one_eq_two, ← Int.cast_smul_eq_zsmul k, Int.cast_ofNat]
 
-/-- **Modulo two the square vanishes on a product with a sphere.** In the situation of
-`kronecker_singularCup_self`, if $2 = 0$ in $k$ then
-$\langle x \smile x, \rho_*([S^{d+1}] \times z) \rangle = 0$: the factor $1 + (-1)^{d+1}$ is $2$
-or $0$. -/
+/-- *Modulo two the square vanishes on a product with a sphere.* In the situation of
+`kronecker_singularCup_self`, if $`2 = 0` in $`k` then
+$`\langle x \smile x, \rho_*([S^{d+1}] \times z) \rangle = 0`: the factor $`1 + (-1)^{d+1}` is $`2`
+or $`0`. -/
 theorem kronecker_singularCup_self_eq_zero (h2 : (2 : k) = 0)
     (x : X.singularCohomology (𝟙_ (ModuleCat.{0} k)) k (𝟙_ (ModuleCat.{0} k)) (0 + (d + 1)))
     (z : Hom' k (0 + 0 + (d + 1)) Y) :
@@ -322,13 +323,13 @@ theorem pontryaginMul_map_right {S : TopCat.{0}} (g : S ⟶ TopCat.of G) {p q n 
   rw [← hv]
   exact (h₅.symm.trans (congrArg (F.map (mulBy g)) h₄.symm))
 
-/-- **A cup square vanishes on a Pontryagin product with a spherical class, modulo two.** For a
-topological monoid $G$, a map $g \colon S^{d+1} \to G$, a class $x$ of degree $d + 1$ with
-coefficients in a ring in which $2 = 0$, and a homology class $z$ of degree $d + 1$:
-$\langle x \smile x, z \cdot g_*[S^{d+1}] \rangle = 0$.
+/-- *A cup square vanishes on a Pontryagin product with a spherical class, modulo two.* For a
+topological monoid $`G`, a map $`g \colon S^{d+1} \to G`, a class $`x` of degree $`d + 1` with
+coefficients in a ring in which $`2 = 0`, and a homology class $`z` of degree $`d + 1`:
+$`\langle x \smile x, z \cdot g_*[S^{d+1}] \rangle = 0`.
 
-Proof: the product is the image of a cross product $[S^{d+1}] \times z$ under
-$(s, y) \mapsto y \cdot g(s)$ (`pontryaginMul_map_right`), and there the square takes the value
+Proof: the product is the image of a cross product $`[S^{d+1}] \times z` under
+$`(s, y) \mapsto y \cdot g(s)` (`pontryaginMul_map_right`), and there the square takes the value
 zero (`kronecker_singularCup_self_eq_zero`). -/
 theorem singularKronecker_singularCup_self_pontryaginMul (h2 : (2 : k) = 0) {d : ℕ}
     (g : TopCat.sphere.{0} (d + 1) ⟶ TopCat.of G)
@@ -345,9 +346,9 @@ theorem singularKronecker_singularCup_self_pontryaginMul (h2 : (2 : k) = 0) {d :
   (congrArg _ (pontryaginMul_map_right k g rfl _ z)).trans
     (kronecker_singularCup_self_eq_zero k (mulBy g) h2 x _)
 
-/-- The Pontryagin products $z \cdot g_*[S^{d+1}]$ of a class $z$ of degree $d + 1$ with the image
-of the fundamental class of $S^{d+1}$ under a map $g \colon S^{d+1} \to G$: the products with a
-spherical class, a subset of $H_{2(d+1)}(G; k)$. -/
+/-- The Pontryagin products $`z \cdot g_*[S^{d+1}]` of a class $`z` of degree $`d + 1` with the
+image of the fundamental class of $`S^{d+1}` under a map $`g \colon S^{d+1} \to G`: the products
+with a spherical class, a subset of $`H_{2(d+1)}(G; k)`. -/
 def sphericalProducts (d : ℕ) : Set (Hom' k (0 + 0 + (d + 1) + (d + 1)) (TopCat.of G)) :=
   Set.range fun p : (TopCat.sphere.{0} (d + 1) ⟶ TopCat.of G) ×
       Hom' k (0 + 0 + (d + 1)) (TopCat.of G) ↦
@@ -355,10 +356,10 @@ def sphericalProducts (d : ℕ) : Set (Hom' k (0 + 0 + (d + 1) + (d + 1)) (TopCa
       p.2 (((singularHomologyFunctor (ModuleCat.{0} k) (d + 1)).obj (𝟙_ _)).map p.1
         (singularHomologyTopCatSphereGenerator k d))
 
-/-- **Cup squares vanish modulo two when the homology is spanned by products with spherical
-classes.** Let $G$ be a topological monoid and $F$ a field of characteristic two. If
-$H_{2(d+1)}(G; F)$ is spanned by the products $z \cdot g_*[S^{d+1}]$, then $x \smile x = 0$ for
-every class $x$ of degree $d + 1$.
+/-- *Cup squares vanish modulo two when the homology is spanned by products with spherical
+classes.* Let $`G` be a topological monoid and $`F` a field of characteristic two. If
+$`H_{2(d+1)}(G; F)` is spanned by the products $`z \cdot g_*[S^{d+1}]`, then $`x \smile x = 0` for
+every class $`x` of degree $`d + 1`.
 
 Proof: over a field a cohomology class is zero when it takes the value zero on every homology class
 (TauCeti: the Kronecker pairing), and on each product the square takes the value zero
@@ -402,7 +403,7 @@ def loopToMoore (n : ℕ) : C(LoopSphere n, MooreLoopSphere n) :=
   (MooreLoopSpace.homotopyEquivPath (pole n)).symm.toFun.comp
     ((sphereMove (Sphere.pt (n + 1)) (pole n)).toContinuousMap.loopMap (sphereMove_apply _ _))
 
-/-- The comparison $\Omega S^{n+1} \to \Omega' S^{n+1}$ is a weak homotopy equivalence: it is a
+/-- The comparison $`\Omega S^{n+1} \to \Omega' S^{n+1}` is a weak homotopy equivalence: it is a
 homeomorphism of loop spaces (the change of the base point by `sphereMove`) followed by the
 homotopy equivalence of the loops with the Moore loops (TauCeti). -/
 lemma isWeakHomotopyEquivalence_loopToMoore (n : ℕ) :
@@ -426,8 +427,8 @@ lemma isWeakHomotopyEquivalence_loopToMoore (n : ℕ) :
 def mooreSuspension (n : ℕ) [NeZero n] : C(Sphere n, MooreLoopSphere n) :=
   (loopToMoore n).comp (suspensionLoop n)
 
-/-- $\sigma \colon S^n \to \Omega' S^{n+1}$ is $(n + j)$-connected for $j \leq n - 1$, where
-$n = m + 2$: this is `Freudenthal.isNConnected_suspensionLoop`, carried along the weak homotopy
+/-- $`\sigma \colon S^n \to \Omega' S^{n+1}` is $`(n + j)`-connected for $`j \leq n - 1`, where
+$`n = m + 2`: this is `Freudenthal.isNConnected_suspensionLoop`, carried along the weak homotopy
 equivalence `loopToMoore`. -/
 lemma isNConnected_mooreSuspension (m : ℕ) {j : ℕ} (hj : j ≤ m + 1) :
     (mooreSuspension (m + 2)).IsNConnected (m + j + 2) :=
@@ -453,7 +454,7 @@ theorem exists_eq_map_mooreSuspension' (m : ℕ)
   obtain ⟨r, rfl⟩ := exists_eq_smul_singularHomologyTopCatSphereGenerator k (m + 1) c
   exact ⟨r, hc.symm⟩
 
-/-- **The homology of `ΩSⁿ⁺¹` is generated by the class of `Sⁿ`**: every class of degree `q + n` is
+/-- *The homology of `ΩSⁿ⁺¹` is generated by the class of `Sⁿ`*: every class of degree `q + n` is
 the product of a class of degree `q` and the image of the fundamental class of `Sⁿ`. -/
 theorem exists_eq_mulBy (m q : ℕ)
     (w : Hom' k (q + (m + 2)) (TopCat.of (MooreLoopSphere (m + 2)))) :
@@ -486,13 +487,13 @@ theorem exists_eq_mulBy (m q : ℕ)
   let z' : ((singularChains k).obj G).homology q := ((-1 : ℤ) ^ ((m + 2) * q)) • z
   exact (LinearMap.map_smul₂ B r γ z').trans ((B γ).map_smul r z').symm
 
-/-- **Every class of $H_{2n}(\Omega' S^{n+1})$ is a product with a spherical class**, $n = m + 2$:
-the products $z \cdot \sigma_*[S^n]$ with the class of the bottom sphere are all of
-$H_{2n}(\Omega' S^{n+1}; k)$.
+/-- *Every class of $`H_{2n}(\Omega' S^{n+1})` is a product with a spherical class*, $`n = m + 2`:
+the products $`z \cdot \sigma_*[S^n]` with the class of the bottom sphere are all of
+$`H_{2n}(\Omega' S^{n+1}; k)`.
 
-Proof: every class is the image of a cross product $[S^n] \times z$ under
-$(s, y) \mapsto y \cdot \sigma(s)$ (`exists_eq_mulBy`), and that image is the Pontryagin product
-$\pm z \cdot \sigma_*[S^n]$ (`pontryaginMul_map_right`). -/
+Proof: every class is the image of a cross product $`[S^n] \times z` under
+$`(s, y) \mapsto y \cdot \sigma(s)` (`exists_eq_mulBy`), and that image is the Pontryagin product
+$`\pm z \cdot \sigma_*[S^n]` (`pontryaginMul_map_right`). -/
 theorem span_sphericalProducts_mooreLoopSphere (m : ℕ) :
     Submodule.span k (sphericalProducts k (G := MooreLoopSphere (m + 2)) (m + 1)) = ⊤ := by
   refine top_unique fun w _ ↦ Submodule.subset_span ?_
@@ -507,10 +508,10 @@ theorem span_sphericalProducts_mooreLoopSphere (m : ℕ) :
       (TopCat.singularHomologyCrossBilinear k _ _ (m + 2) (0 + 0 + (m + 1 + 1)) _ (by omega)
         (singularHomologyTopCatSphereGenerator k (m + 1)) t)) hε)
 
-/-- **The square of a class of degree $n$ on $\Omega' S^{n+1}$ is zero modulo two**, $n = m + 2$,
+/-- *The square of a class of degree $`n` on $`\Omega' S^{n+1}` is zero modulo two*, $`n = m + 2`,
 with coefficients in a field of characteristic two.
 
-Proof: every class of $H_{2n}(\Omega' S^{n+1})$ is a product with a spherical class
+Proof: every class of $`H_{2n}(\Omega' S^{n+1})` is a product with a spherical class
 (`span_sphericalProducts_mooreLoopSphere`), and squares vanish on those
 (`singularCup_self_eq_zero_of_span_sphericalProducts`). -/
 theorem singularCup_self_eq_zero (F : Type) [Field F] (h2 : (2 : F) = 0) (m : ℕ)

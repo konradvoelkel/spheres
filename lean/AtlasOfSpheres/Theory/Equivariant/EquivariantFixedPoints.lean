@@ -16,18 +16,18 @@ the unstable fixed-point map `c2FixedPoints` to `π_{a-b}(S^{p-q})` (`Equivarian
 the classical stabilization `stabClassical` (`TauCeti.lean`). That these maps form a cocone, so
 that they define a map out of the colimit, is the content of this file:
 
-* **The sign suspension does not change the fixed points**
+* *The sign suspension does not change the fixed points*
   (`c2FixedPoints_c2SignSuspension`): the fixed points of `S^σ` are `S⁰`, and in the stereographic
   coordinates of the smash map, `x ↦ x ∧ southPole` is the identity on the trivial coordinates
   (`RepSphere.toSphere_smash_southPole`).
-* **The fixed points of the trivial suspension are TauCeti's suspension of the fixed points**
+* *The fixed points of the trivial suspension are TauCeti's suspension of the fixed points*
   (`c2FixedPoints_c2Suspension`). The two representatives are not the same map: the smash map
   `S^m ∧ S¹ → S^{m+1}` of `RepSphereSmash.lean` is stereographic, TauCeti's suspension map
   `σ : Sⁿ × I → Sⁿ⁺¹` goes through the cube. But coordinate by coordinate they have the same sign
   and they collapse the same points, so they are nowhere antipodal (`fixedPoints_smash_ne_neg`),
   and two maps to a sphere that are nowhere antipodal are homotopic along great arcs, relative to
   where they agree (`sphere_homotopicRel_of_ne_neg`).
-* **The classical stabilization does not see the suspension**
+* *The classical stabilization does not see the suspension*
   (`stabClassical_sphereSuspensionHom`), for spheres of dimension `≥ 2` and degrees `≥ 2`, where
   `stabClassical` is a colimit inclusion.
 
@@ -48,8 +48,8 @@ spectra.
 
 ## References
 
-* G. E. Bredon, *Equivariant stable stems*, Bull. Amer. Math. Soc. 73 (1967).
-* S. Araki, K. Iriye, *Equivariant stable homotopy groups of spheres with involutions. I*,
+* G. E. Bredon, _Equivariant stable stems_, Bull. Amer. Math. Soc. 73 (1967).
+* S. Araki, K. Iriye, _Equivariant stable homotopy groups of spheres with involutions. I_,
   Osaka J. Math. 19 (1982).
 -/
 
@@ -85,7 +85,7 @@ theorem lineMap_ne_zero_of_ne_neg {v w : E} (hv : ‖v‖ = 1) (hw : ‖w‖ = 1
     rw [smul_neg]; convert h1 using 2; norm_num
   exact smul_right_injective E (by norm_num : (1 / 2 : ℝ) ≠ 0) h3
 
-/-- **Great arcs**: between two maps to a unit sphere that are nowhere antipodal, the normalized
+/-- *Great arcs*: between two maps to a unit sphere that are nowhere antipodal, the normalized
 straight line is a homotopy. It is constant where the maps agree, and it commutes with every linear
 isometry that takes the values of both maps at `t` to those at `t'`. -/
 theorem exists_greatArc (f g : C(T, sphere (0 : E) 1)) (h : ∀ t, (f t : E) ≠ -(g t : E)) :
@@ -107,8 +107,8 @@ theorem exists_greatArc (f g : C(T, sphere (0 : E) 1)) (h : ∀ t, (f t : E) ≠
     simp [← ht, ← add_smul, NormedSpace.normalize_eq_self_of_norm_eq_one, norm_eq_of_mem_sphere]
   · simp [NormedSpace.normalize, ← hf, ← hg, ← map_smul, ← map_add]
 
-/-- **Two maps to a unit sphere that are nowhere antipodal are homotopic relative to the set where
-they agree**, along great arcs. -/
+/-- *Two maps to a unit sphere that are nowhere antipodal are homotopic relative to the set where
+they agree*, along great arcs. -/
 theorem sphere_homotopicRel_of_ne_neg (f g : C(T, sphere (0 : E) 1))
     (h : ∀ t, (f t : E) ≠ -(g t : E)) (A : Set T) (hA : ∀ t ∈ A, f t = g t) :
     f.HomotopicRel g A :=
@@ -306,8 +306,8 @@ theorem smash_mem_fixedPoints {m n : ℕ} {x : RepSphere m n}
     RepSphere.smash m n 1 0 (x, c) ∈ fixedPoints C₂ (RepSphere (m + 1) (n + 0)) := fun u ↦ by
   rw [← RepSphere.smash_smul, hx u, RepSphere.smul_eq_self]
 
-/-- **The fixed points of the smash with the circle are nowhere antipodal to TauCeti's
-suspension map**: for a fixed point `x` of `S^{m+nσ}` over the cube point `y` and `s ∈ I`,
+/-- *The fixed points of the smash with the circle are nowhere antipodal to TauCeti's
+suspension map*: for a fixed point `x` of `S^{m+nσ}` over the cube point `y` and `s ∈ I`,
 the fixed point `x ∧ circleCube s` of `S^{(m+1)+nσ}` is not the antipode of the cube point
 `(y, s)` of `S^{m+1}`. -/
 theorem fixedPoints_smash_ne_neg {m n : ℕ} (x : fixedPoints C₂ (RepSphere m n)) (y : I^(Fin m))
@@ -483,7 +483,7 @@ theorem negStableStem_ι_sphereSuspensionHom (d l : ℕ)
   rw [negStableStemSequence, Functor.ofSequence_map_homOfLE_succ] at h
   exact ConcreteCategory.congr_hom h (Additive.ofMul a)
 
-/-- **The stabilization commutes with the suspension**: for `n ≥ 2` and degree `≥ 2`, a class of
+/-- *The stabilization commutes with the suspension*: for `n ≥ 2` and degree `≥ 2`, a class of
 `πₘ₊₂(Sʲ⁺²)` and its suspension in `πₘ₊₃(Sʲ⁺³)` have the same image in the stable stem. -/
 theorem stabClassical_sphereSuspensionHom (j m : ℕ) (k : ℤ) (hk : k = (m : ℤ) - j)
     (y : SpherePi (j + 2) (m + 1 + 1)) :
@@ -599,7 +599,8 @@ def c2FixedLoop (p q a b : ℕ)
       RepSphere.southPole_mem_fixedPoints)
       (BasedEquivariantMaps.evalFixed_const RepSphere.pt_mem_fixedPoints _ _) γ)
 
-/-- The fixed-point loop takes `t` to the fixed-point image of the value of `γ t` at the south pole. -/
+/-- The fixed-point loop takes `t` to the fixed-point image of the value of `γ t` at the south pole.
+-/
 theorem c2FixedLoop_apply (p q a b : ℕ)
     (γ : EquivLoop C₂ (RepSphere 0 b) (RepSphere (p - q) q) (RepSphere.pt 0 b)
       (RepSphere.pt (p - q) q) (Fin (a - b)) RepSphere.pt_mem_fixedPoints) (t : I^(Fin (a - b))) :
@@ -666,7 +667,7 @@ theorem c2SignSuspension_mk (p q a b : ℕ)
     c2SignSuspension p q a b ⟦γ⟧ = ⟦c2SignSuspensionLoop p q a b γ⟧ :=
   HomotopyGroup.congrEquiv_mk _ _
 
-/-- **The sign suspension does not change the fixed points**: `(f ∧ id_{S^σ})^{C₂} = f^{C₂}`. -/
+/-- *The sign suspension does not change the fixed points*: `(f ∧ id_{S^σ})^{C₂} = f^{C₂}`. -/
 theorem c2FixedPoints_c2SignSuspension (p q a b : ℕ) (x : C2Pi p q a b) :
     c2FixedPoints (p + 1) (q + 1) (a + 1) (b + 1) (c2SignSuspension p q a b x) =
       SpherePi.cast (by omega) (by omega) (c2FixedPoints p q a b x) := by
@@ -747,7 +748,7 @@ theorem c2Suspension_mk (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a)
     c2Suspension p q a b hq hb ⟦γ⟧ = ⟦c2SuspensionLoop p q a b hq hb γ⟧ :=
   HomotopyGroup.congrEquiv_mk _ _
 
-/-- **The fixed points of the trivial suspension are TauCeti's suspension of the fixed points**:
+/-- *The fixed points of the trivial suspension are TauCeti's suspension of the fixed points*:
 `(Σf)^{C₂} = Σ(f^{C₂})` in `π_{a-b+1}(S^{p-q+1})`, for `p - q ≥ 1` and `a - b ≥ 1`. The two
 representatives are different maps `I^{m+2} → S^{p-q+1}` (the smash coordinates of `S^{p-q} ∧ S¹`
 against TauCeti's cube coordinates), but nowhere antipodal (`fixedPoints_smash_ne_neg`), hence
@@ -817,7 +818,7 @@ theorem stabClassical_c2FixedPoints_castHom {p q a b p' q' a' b' : ℕ} [NeZero 
   subst hp hq ha hb
   rfl
 
-/-- **The stabilized fixed points do not see the `ρ`-suspension**: for `p - q ≥ 2` and `a - b ≥ 2`,
+/-- *The stabilized fixed points do not see the `ρ`-suspension*: for `p - q ≥ 2` and `a - b ≥ 2`,
 `f` and `f ∧ id_{S^ρ}` have fixed points with the same image in the stable stem
 `π^s_{(a-b)-(p-q)}`. -/
 theorem stabClassical_c2FixedPoints_c2RhoSuspension (p q a b : ℕ) (hq : q + 2 ≤ p) (hb : b + 2 ≤ a)
@@ -904,7 +905,7 @@ theorem c2StableStart_stem_sub (s w : ℤ) :
   have h := c2StableStart_stem s w
   omega
 
-/-- **The fixed-point map of the `C₂`-equivariant stable stems**, `π^{C₂}_{s,w} → π^s_{s-w}`,
+/-- *The fixed-point map of the `C₂`-equivariant stable stems*, `π^{C₂}_{s,w} → π^s_{s-w}`,
 `f ↦ f^{C₂}`: on the `n`-th term `π^{C₂}_{A+2n,B+n}(S^{P+2n,Q+n})` of the stabilizing sequence, the
 fixed-point map `c2FixedPoints` to `π_{A-B+n}(S^{P-Q+n})` followed by the stabilization
 `stabClassical` (`c2StableFixedPoints_ι`, from the term on where `P - Q + n ≥ 2`). These are

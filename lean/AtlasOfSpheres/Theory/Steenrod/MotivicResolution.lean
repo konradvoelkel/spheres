@@ -62,7 +62,7 @@ open ExtCertificate (keys rowsOf mem_of_mem_rowsOf flatMap_rowsOf keys_rowsOf)
 
 open MotivicSteenrod
 
-/-! ### Weights of codes -/
+/-! ## Weights of codes -/
 
 /-- `vpAux p f n` is the exponent of the prime `p` in `n`, capped at `f`. -/
 theorem vpAux_eq {p : ℕ} (hp : p.Prime) (f : ℕ) : ∀ n, n ≠ 0 →
@@ -120,7 +120,7 @@ theorem wcode_eq_mwt {n : ℕ} (hn : Good n) : wcode n = mwt (expo n) := by
 theorem wcode_code {m : ℕ →₀ ℕ} (hm : ∀ i, m i ≠ 0 → i < 4) : wcode (code m) = mwt m := by
   rw [wcode_eq_mwt (good_code hm), expo_code hm]
 
-/-! ### Sums -/
+/-! ## Sums -/
 
 /-- Sums over a list agree if the summands agree on the list. -/
 theorem sumOn_congr {B : Type*} [AddCommGroup B] {f g : ℕ × ℕ → B} {l : Places}
@@ -154,7 +154,7 @@ theorem sum_map_range' {B : Type*} [AddCommMonoid B] (f : ℕ → B) (n : ℕ) :
   | zero => rfl
   | succ n ih => simp [List.range_succ, Finset.sum_range_succ, ih]
 
-/-! ### Values in free modules -/
+/-! ## Values in free modules -/
 
 section Free
 
@@ -245,7 +245,7 @@ theorem sumOn_terms {n : ℕ} {dg : Fin n → ℤ} {m : ℕ →₀ ℕ} {l : Pla
     · have h' : Nat.beq q.1 j = false := Bool.eq_false_iff.2 (by simpa using h)
       simp [h, h', evC]
 
-/-! ### What the check says -/
+/-! ## What the check says -/
 
 /-- What is needed of the matrices at `Cₛ` in degree `t`: a contraction `h` that does not raise the
 weight, and for each row `r` rows `L` of the next matrix at the places of `r` (as a sum modulo 2)
@@ -327,7 +327,7 @@ theorem Valid.exists_term {s i : ℕ} (hi : i < c.base.num (s + 1)) {q : ℕ × 
   rw [← hpq, hp1, expo_code fun j hj ↦ (hm j hj).2]
   exact ⟨good_code fun j hj ↦ (hm j hj).2, by omega⟩
 
-/-! ### The complex -/
+/-! ## The complex -/
 
 /-- The value `d eᵢ`. -/
 noncomputable def dgen (c : ExtCertificateC) (s i : ℕ) : free MotivicSteenrod.deg (c.base.fam s) :=
@@ -418,7 +418,7 @@ theorem Valid.exists_mem_matrix {s t : ℕ} (ht : t ≤ c.base.top) (j : Fin (c.
   simp only [this, Bool.cond_true, List.mem_map]
   exact ⟨_, hl, rfl⟩
 
-/-! ### Exactness -/
+/-! ## Exactness -/
 
 open Classical in
 /-- `a / b`, when `b` divides `a`. -/
@@ -446,7 +446,7 @@ theorem dvd_evC {s : ℕ} {h : ℕ × ℕ → Places} (hh : ∀ q, ∀ p ∈ h q
   sumOn_dvd fun q hq ↦ (pow_dvd_pow τ (hh p q hq)).mul_right _
 
 include hc in
-/-- **Exactness.** An element of `Cₛ` of degree `t ≤ top` on which the rows of the outgoing
+/-- *Exactness.* An element of `Cₛ` of degree `t ≤ top` on which the rows of the outgoing
 differential vanish is a boundary. -/
 theorem Valid.exact {s t : ℕ} (ht : t ≤ c.base.top)
     {x : free MotivicSteenrod.deg (c.base.fam s)}
@@ -519,7 +519,7 @@ theorem Valid.exact {s t : ℕ} (ht : t ≤ c.base.top)
   exact (CharTwo.add_eq_zero.1 key).symm
 
 include hc in
-/-- **`d ∘ d = 0`.** The coordinates of `d (d eᵢ)` are sums of the matrix that cancel in pairs. -/
+/-- *`d ∘ d = 0`.* The coordinates of `d (d eᵢ)` are sums of the matrix that cancel in pairs. -/
 theorem Valid.diff_diff (s : ℕ) : hc.diff (s + 1) ≫ hc.diff s = 0 := by
   refine free_hom_ext fun i ↦ ?_
   have hi := i.2
@@ -554,7 +554,7 @@ theorem Valid.diff_diff (s : ℕ) : hc.diff (s + 1) ≫ hc.diff s = 0 := by
   rw [hv' g, e]
   exact term_eq c _ (s + 1) k hn
 
-/-! ### The resolution -/
+/-! ## The resolution -/
 
 include hc in
 /-- The generators of `C₀` have degree `0`. -/
@@ -631,7 +631,7 @@ theorem eq_zero_of_neg {s : ℕ} {t : ℤ} (ht : t < 0) {x : free MotivicSteenro
   rw [deg_eq_bot (by unfold ExtCertificate.fam; omega)] at h
   exact h
 
-/-- **The resolution of `𝔽₂[τ]` that the certificate describes.** -/
+/-- *The resolution of `𝔽₂[τ]` that the certificate describes.* -/
 noncomputable def Valid.resolution : TruncatedResolution MotivicSteenrod.deg pointC c.base.top where
   I s := Fin (c.base.num s)
   deg s := c.base.fam s

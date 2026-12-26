@@ -214,12 +214,12 @@ end Groups
 
 /-! ## The two sheaves -/
 
-/-- **Asok–Fasel's sheaf `𝐓'_{2n+2}`**, for `n ≥ 1`: the cokernel of
+/-- *Asok–Fasel's sheaf `𝐓'_{2n+2}`*, for `n ≥ 1`: the cokernel of
 `π_{2n+1}(Sp_{2n+2}) ⟶ π_{2n+1}(Sp_{2n+2}/Sp_{2n})` (arXiv:1204.0770, §3, before Lemma 3.1). -/
 def asokFaselTprime (S : Scheme.{u}) (n : ℕ) : AbSheafOn S :=
   cokernel (motivicPiAbMap ((ringSpace S).map (grpToCoset (spInSp (Fin n)))) (2 * n) 0)
 
-/-- **Asok–Fasel's sheaf `𝐅_{2n+1}`**, for `n ≥ 1`: the cokernel of
+/-- *Asok–Fasel's sheaf `𝐅_{2n+1}`*, for `n ≥ 1`: the cokernel of
 `π_{2n}(SL_{2n+1}/Sp_{2n}) ⟶ π_{2n}(SL_{2n+1}/SL_{2n})` (arXiv:1209.5631v4, proof of Theorem
 4.3.1). -/
 def asokFaselF (S : Scheme.{u}) (n : ℕ) : AbSheafOn S :=

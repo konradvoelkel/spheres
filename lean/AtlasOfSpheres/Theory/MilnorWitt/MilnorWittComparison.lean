@@ -10,8 +10,8 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 `kmwToKM k n : KMW k n ⟶ KM k n`, for every integer `n`: the map of sheaves on the smooth
 `k`-schemes with the flat morphisms that is, at every generic point, the map
-`K^{MW}_n → K^M_n` of the residue field with `[a] ↦ {a}` and `η ↦ 0` (Morel, *`𝔸¹`-algebraic
-topology over a field*, Remark 2.2; `MilnorWittToMilnor.lean`). It exists because that map carries
+`K^{MW}_n → K^M_n` of the residue field with `[a] ↦ {a}` and `η ↦ 0` (Morel, _`𝔸¹`-algebraic
+topology over a field_, Remark 2.2; `MilnorWittToMilnor.lean`). It exists because that map carries
 Morel's residue to the residue of Milnor K-theory, so unramified classes go to unramified classes,
 and because it is natural in the field (`UnramifiedTheory.sheafHom`). For `n < 0` it is zero, as
 `KM k n` is.
@@ -40,7 +40,7 @@ namespace AtlasOfSpheres
 
 variable (k : Type u) [Field k]
 
-/-- **The map `𝐊^{MW}_n → 𝐊^M_n` of unramified sheaves**, for every integer `n`: on the generic
+/-- *The map `𝐊^{MW}_n → 𝐊^M_n` of unramified sheaves*, for every integer `n`: on the generic
 points the map `K^{MW}_n → K^M_n` that sends `[a]` to `{a}` and `η` to zero (Morel, Remark 2.2);
 zero for `n < 0`, where `𝐊^M_n` is zero. -/
 def kmwToKM : (n : ℤ) → (KMW k n ⟶ KM k n)
@@ -62,7 +62,7 @@ theorem kmwToKM_app_apply (n : ℕ) (X : SmFlat (Spec (CommRingCat.of k)))
 def FlatAbSheaf.sectionsHom {F G : FlatAbSheaf k} (φ : F ⟶ G) : F.sections →+ G.sections :=
   (φ.hom.app (op (smFlatBase _))).hom
 
-/-- **Over `Spec k` the map of sheaves is the map `K^{MW}_n(k) → K^M_n(k)`.** -/
+/-- *Over `Spec k` the map of sheaves is the map `K^{MW}_n(k) → K^M_n(k)`.* -/
 theorem KM.sectionsEquiv_kmwToKM (n : ℕ) (α : (KMW k (n : ℤ)).sections) :
     KM.sectionsEquiv k n (FlatAbSheaf.sectionsHom k (kmwToKM k (n : ℤ)) α) =
       MilnorWittK.degreeToMilnor k n (KMW.sectionsEquiv k (n : ℤ) α) := by
@@ -70,7 +70,7 @@ theorem KM.sectionsEquiv_kmwToKM (n : ℕ) (α : (KMW k (n : ℤ)).sections) :
     (UnramifiedTheory.residueFieldSpecEquiv k).symm.toRingHom n
     ((show (milnorWittTheory (n : ℤ)).sections (Spec (CommRingCat.of k)) from α).1 default)).symm
 
-/-- **Over `Spec k` the map of sheaves is surjective.** -/
+/-- *Over `Spec k` the map of sheaves is surjective.* -/
 theorem sectionsHom_kmwToKM_surjective (n : ℕ) :
     Function.Surjective (FlatAbSheaf.sectionsHom k (kmwToKM k (n : ℤ))) := by
   intro β
@@ -78,7 +78,7 @@ theorem sectionsHom_kmwToKM_surjective (n : ℕ) :
   refine ⟨(KMW.sectionsEquiv k (n : ℤ)).symm x, (KM.sectionsEquiv k n).injective ?_⟩
   rw [KM.sectionsEquiv_kmwToKM, AddEquiv.apply_symm_apply, hx]
 
-/-- **Over `Spec k` the kernel of the map of sheaves is `η K^{MW}_{n+1}(k)`.** -/
+/-- *Over `Spec k` the kernel of the map of sheaves is `η K^{MW}_{n+1}(k)`.* -/
 theorem sectionsHom_kmwToKM_eq_zero_iff (n : ℕ) (α : (KMW k (n : ℤ)).sections) :
     FlatAbSheaf.sectionsHom k (kmwToKM k (n : ℤ)) α = 0 ↔
       ∃ y ∈ MilnorWittK.degree k ((n : ℤ) + 1),

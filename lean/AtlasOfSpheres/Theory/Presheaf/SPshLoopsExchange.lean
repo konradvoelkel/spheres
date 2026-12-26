@@ -58,7 +58,7 @@ lemma toMapsFromBoundary_mapsFromSwap (L : PointedSSet.{u}) (W : Cᵒᵖ ⥤ Poi
 
 attribute [reassoc] homotopyFiberPath_condition
 
-/-- **The exchange of the loops with a homotopy fibre**:
+/-- *The exchange of the loops with a homotopy fibre*:
 `hofib (Map_*(K, Z) ⟶ Map_*(K, W)) ⟶ Map_*(K, hofib (Z ⟶ W))`, for a map `f : Z ⟶ W` of pointed
 spaces. A point of the source is a point of `Map_*(K, Z)` with a path in `Map_*(K, W)` to the base
 point; the exchange of the two mapping spaces makes the path a based map from `K` to the paths.

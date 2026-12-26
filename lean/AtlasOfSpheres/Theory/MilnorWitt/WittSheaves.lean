@@ -9,8 +9,8 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The atlas's sheaves `𝐆𝐖` and `𝐖` over a field `k`, on the smooth `k`-schemes with the flat
 morphisms: `GW k := KMW k 0` and `WittSheaf k := KMW k (-1)`, the unramified sheaves of
-Milnor–Witt K-theory in degrees `0` and `-1`. This is how Morel has them (*`𝔸¹`-algebraic topology
-over a field*, §2.1, Lemma 2.10: `K^{MW}_0(F) = GW(F)` and `K^{MW}_n(F) = W(F)` for `n < 0`), and
+Milnor–Witt K-theory in degrees `0` and `-1`. This is how Morel has them (_`𝔸¹`-algebraic topology
+over a field_, §2.1, Lemma 2.10: `K^{MW}_0(F) = GW(F)` and `K^{MW}_n(F) = W(F)` for `n < 0`), and
 how the atlas's vocabulary reads `𝐊^{MW}_0` and `𝐊^{MW}_n`, `n < 0`.
 
 For a field in which `2` is invertible the sections over `Spec k` are TauCeti's rings of quadratic
@@ -35,22 +35,22 @@ namespace AtlasOfSpheres
 
 variable (k : Type u) [Field k]
 
-/-- **The Grothendieck–Witt sheaf** `𝐆𝐖` of a field `k`, on the smooth `k`-schemes with the flat
+/-- *The Grothendieck–Witt sheaf* `𝐆𝐖` of a field `k`, on the smooth `k`-schemes with the flat
 morphisms: unramified Milnor–Witt K-theory in degree `0`. A real definition. -/
 def GW : FlatAbSheaf k :=
   KMW k 0
 
-/-- **The Witt sheaf** `𝐖` of a field `k`, on the smooth `k`-schemes with the flat morphisms:
+/-- *The Witt sheaf* `𝐖` of a field `k`, on the smooth `k`-schemes with the flat morphisms:
 unramified Milnor–Witt K-theory in degree `-1`. A real definition. -/
 def WittSheaf : FlatAbSheaf k :=
   KMW k (-1)
 
-/-- **The sections of `GW` over `Spec k` are the Grothendieck–Witt ring** of `k`, if `2` is
+/-- *The sections of `GW` over `Spec k` are the Grothendieck–Witt ring* of `k`, if `2` is
 invertible in `k`. -/
 def GW.sectionsEquiv [Invertible (2 : k)] : (GW k).sections ≃+ WittGrothendieckRing k :=
   (KMW.sectionsEquiv k 0).trans (MilnorWittK.gwEquivDegreeZero k).symm
 
-/-- **The sections of `WittSheaf` over `Spec k` are the Witt ring** of `k`, if `2` is invertible
+/-- *The sections of `WittSheaf` over `Spec k` are the Witt ring* of `k`, if `2` is invertible
 in `k`. -/
 def WittSheaf.sectionsEquiv [Invertible (2 : k)] : (WittSheaf k).sections ≃+ WittRing k :=
   (KMW.sectionsEquiv k (-1)).trans (MilnorWittK.wittEquivDegreeNeg k (-1) (by norm_num)).symm

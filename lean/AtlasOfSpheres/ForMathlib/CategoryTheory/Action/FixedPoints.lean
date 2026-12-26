@@ -43,7 +43,7 @@ Any group `G` in universe `u`.
 
 ## References
 
-* A. D. Elmendorf, *Systems of fixed point sets*, Trans. Amer. Math. Soc. 277 (1983) (not checked
+* A. D. Elmendorf, _Systems of fixed point sets_, Trans. Amer. Math. Soc. 277 (1983) (not checked
   against a locator here, and not formalized).
 -/
 
@@ -57,7 +57,7 @@ namespace CategoryTheory.Action.OrbitCategory
 
 variable (G : Type u) [Group G]
 
-/-- **The fixed points of a `G`-set**: its value at the orbit `G ⧸ H` is the set of `G`-maps
+/-- *The fixed points of a `G`-set*: its value at the orbit `G ⧸ H` is the set of `G`-maps
 `G ⧸ H ⟶ Y`, the `H`-fixed points. -/
 def fixedPoints : Action (Type u) G ⥤ (OrbitCategory G)ᵒᵖ ⥤ Type u :=
   yoneda ⋙ (Functor.whiskeringLeft _ _ _).obj (toAction G).op
@@ -67,7 +67,7 @@ def levels : Action SSet.{u} G ⥤ SimplexCategoryᵒᵖ ⥤ Action (Type u) G :
   (Action.functorCategoryEquivalence _ G).functor ⋙ flipFunctor _ _ _ ⋙
     (Functor.whiskeringRight _ _ _).obj (Action.functorCategoryEquivalence _ G).inverse
 
-/-- **The system of fixed points of a simplicial `G`-set**: its value at `G ⧸ H` is the simplicial
+/-- *The system of fixed points of a simplicial `G`-set*: its value at `G ⧸ H` is the simplicial
 set of `H`-fixed simplices. -/
 def fixedPointsSSet : Action SSet.{u} G ⥤ (OrbitCategory G)ᵒᵖ ⥤ SSet.{u} :=
   levels G ⋙ (Functor.whiskeringRight _ _ _).obj (fixedPoints G) ⋙ flipFunctor _ _ _
@@ -82,7 +82,7 @@ lemma fixedPointsSSet_obj_obj (X : Action SSet.{u} G) (o : OrbitCategory G)
       ((toAction G).obj o ⟶ ((levels G).obj X).obj n) :=
   rfl
 
-/-- **The system of fixed points preserves limits**: at an orbit `o` and in degree `n` it is
+/-- *The system of fixed points preserves limits*: at an orbit `o` and in degree `n` it is
 `X ↦ (o ⟶ Xₙ)`, a corepresentable functor of the `G`-set of `n`-simplices, and limits of
 `G`-sets are computed on the underlying sets. -/
 instance preservesLimits_fixedPointsSSet : PreservesLimits (fixedPointsSSet G) := by
@@ -104,7 +104,7 @@ abbrev free (G : Type u) [Group G] : OrbitCategory G := mk ⊥
 /-- The trivial orbit `G ⧸ ⊤`. -/
 abbrev triv (G : Type u) [Group G] : OrbitCategory G := mk ⊤
 
-/-- **The `G`-maps from the free orbit are the points**: a map is determined by the image of the
+/-- *The `G`-maps from the free orbit are the points*: a map is determined by the image of the
 coset of `1`. -/
 def freeEquiv (Y : Action (Type u) G) : ((toAction G).obj (free G) ⟶ Y) ≃ Y.V where
   toFun f := f.hom (QuotientGroup.mk 1)
@@ -133,7 +133,7 @@ lemma freeEquiv_natural {Y Y' : Action (Type u) G} (φ : Y ⟶ Y')
     (f : (toAction G).obj (free G) ⟶ Y) : freeEquiv Y' (f ≫ φ) = φ.hom (freeEquiv Y f) := by
   rfl
 
-/-- **The `G`-maps from the trivial orbit are the fixed points.** -/
+/-- *The `G`-maps from the trivial orbit are the fixed points.* -/
 def topEquiv (Y : Action (Type u) G) :
     ((toAction G).obj (triv G) ⟶ Y) ≃ {y : Y.V // ∀ g : G, Y.ρ g y = y} where
   toFun f := ⟨f.hom (QuotientGroup.mk 1), fun g ↦ by
@@ -153,8 +153,8 @@ def topEquiv (Y : Action (Type u) G) :
       exact Quotient.sound' ((QuotientGroup.leftRel_apply).2 (Subgroup.mem_top _))
   right_inv y := rfl
 
-/-- **The value at the free orbit of the system of fixed points is the underlying simplicial
-set.** -/
+/-- *The value at the free orbit of the system of fixed points is the underlying simplicial
+set.* -/
 def fixedPointsSSetFree (X : Action SSet.{u} G) :
     ((fixedPointsSSet G).obj X).obj (op (free G)) ≅ X.V :=
   NatIso.ofComponents (fun n ↦ (freeEquiv (((levels G).obj X).obj n)).toIso) fun _ ↦ rfl

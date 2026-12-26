@@ -39,7 +39,7 @@ def funDualComparison (A : Arr P ⥤ C) :
   NatIso.ofComponents (fun x ↦ G.φX (A.obj ((Arr.rev σ hσ).obj x).unop)) fun _ ↦
     G.φX_naturality _
 
-/-- **A morphism of dualities induces one of the dualities of functors out of `Arr P`.** -/
+/-- *A morphism of dualities induces one of the dualities of functors out of `Arr P`.* -/
 def funDual : Hom (funDuality σ hσ hσσ δ) (funDuality σ hσ hσσ δ') where
   F := (Functor.whiskeringRight (Arr P) C C').obj G.F
   φ := NatIso.ofComponents (fun A ↦ funDualComparison σ hσ G A.unop) fun {A B} f ↦ by
@@ -71,7 +71,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] (𝓔 : FormCategory C)
 def ConfDualClosed : Prop :=
   ∀ S : ShortComplex C, 𝓔.conf S → 𝓔.conf (S.op.map 𝓔.duality.D)
 
-/-- **The dual of a flag on `n̄` is a flag.** -/
+/-- *The dual of a flag on `n̄` is a flag.* -/
 theorem hermitianRForm_isDualClosed (hD : 𝓔.IsDualClosed) (hc : 𝓔.ConfDualClosed) (n : ℕ) :
     (hermitianRForm 𝓔 n).IsDualClosed := fun _ hA ↦
   { zero := fun p ↦ 𝓔.duality.D.map_isZero (hA.zero (Dbl.dual p)).op
@@ -118,7 +118,7 @@ theorem isFlag_comp {P : Type*} [Preorder P] {A : Arr P ⥤ C} (hA : IsFlag 𝓔
   obj x := Φ.obj _ (hA.obj x)
   conf _ _ _ hpq hqr := Φ.conf _ (hA.conf hpq hqr) (hA.obj _) (hA.obj _) (hA.obj _)
 
-/-- **The exact form functor `R_n 𝓔 ⟶ R_n 𝓔'`** of an exact form functor. -/
+/-- *The exact form functor `R_n 𝓔 ⟶ R_n 𝓔'`* of an exact form functor. -/
 def hermitianRFunctor (n : ℕ) : FormFunctor (hermitianRForm 𝓔 n) (hermitianRForm 𝓔' n) where
   G := Φ.G.funDual Dbl.dual Dbl.dual_antitone Dbl.dual_dual
   obj _ hA := Φ.isFlag_comp hA

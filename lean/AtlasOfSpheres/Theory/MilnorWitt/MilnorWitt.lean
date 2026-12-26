@@ -13,8 +13,8 @@ import Mathlib.Tactic.Ring
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib
 only, no `sorry`, no axioms beyond the standard three.
 
-The Milnor–Witt K-theory ring `K^{MW}_*(R)` by Morel's presentation (*`𝔸¹`-algebraic topology over
-a field*, Definition 2.1; the numbering of the library copy with SHA-256 `e9b7ffedf4237f64`):
+The Milnor–Witt K-theory ring `K^{MW}_*(R)` by Morel's presentation (_`𝔸¹`-algebraic topology over
+a field_, Definition 2.1; the numbering of the library copy with SHA-256 `e9b7ffedf4237f64`):
 generators `[u]` for the units and `η`, with the relations
 
 1. `[a][b] = 0` for `a + b = 1` (Steinberg),
@@ -53,7 +53,7 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-! ### Serre's extension of a ring by a variable of degree one -/
+/-! ## Serre's extension of a ring by a variable of degree one -/
 
 /-- The data for Serre's extension of a ring `A` by a variable `ξ` of degree one: an endomorphism
 `σ` (`ξ a = σ(a) ξ`) and an element `e` with `ξ ξ = e ξ`. For Milnor K-theory and for Milnor–Witt
@@ -66,7 +66,7 @@ structure SerreDatum (A : Type*) [Ring A] where
   e : A
   e_mul : ∀ x, e * x = σ x * e
 
-/-- **Serre's extension** `A[ξ]` with `ξ a = σ(a) ξ` and `ξ ξ = e ξ`: the pair `(fst, snd)`
+/-- *Serre's extension* `A[ξ]` with `ξ a = σ(a) ξ` and `ξ ξ = e ξ`: the pair `(fst, snd)`
 stands for `fst + snd ξ`. -/
 @[ext]
 structure SerreExt {A : Type*} [Ring A] (D : SerreDatum A) where
@@ -220,7 +220,7 @@ section Lift
 variable {B : Type*} [Ring B] (f : A →+* B) (x : B) (hx : ∀ a, x * f a = f (D.σ a) * x)
   (hxx : x * x = f D.e * x)
 
-/-- **The universal property** of Serre's extension: a ring homomorphism `f` on `A` and an image
+/-- *The universal property* of Serre's extension: a ring homomorphism `f` on `A` and an image
 `x` of `ξ` with `x f(a) = f(σ a) x` and `x x = f(e) x`. -/
 def lift : SerreExt D →+* B where
   toFun y := f y.fst + f y.snd * x
@@ -263,7 +263,7 @@ end SerreExt
 
 open FreeAlgebra
 
-/-! ### The presentation -/
+/-! ## The presentation -/
 
 /-- The generators of Milnor–Witt K-theory: a symbol `[u]` for each unit, and `η`. -/
 inductive MilnorWittGen (R : Type*) [CommRing R] : Type _
@@ -282,7 +282,7 @@ inductive MilnorWittRel :
   | comm (a : Rˣ) : MilnorWittRel (ι ℤ (.sym a) * ι ℤ .eta) (ι ℤ .eta * ι ℤ (.sym a))
   | hyperbolic : MilnorWittRel (ι ℤ .eta * (ι ℤ .eta * ι ℤ (.sym (-1)) + 2)) 0
 
-/-- **The Milnor–Witt K-theory ring** `K^{MW}_*(R)` of a commutative ring. -/
+/-- *The Milnor–Witt K-theory ring* `K^{MW}_*(R)` of a commutative ring. -/
 def MilnorWittK : Type _ := RingQuot (MilnorWittRel R)
 
 namespace MilnorWittK
@@ -313,26 +313,26 @@ def eta : MilnorWittK R := mk (ι ℤ .eta)
 
 local notation "η" => eta _
 
-/-- **The Steinberg relation**: `[a][b] = 0` when `a + b = 1`. -/
+/-- *The Steinberg relation*: `[a][b] = 0` when `a + b = 1`. -/
 theorem sym_mul_sym_of_add_eq_one {a b : Rˣ} (h : (a : R) + b = 1) : sym a * sym b = 0 := by
   have h' : mk (ι ℤ (.sym a) * ι ℤ (.sym b)) = mk 0 :=
     RingQuot.mkAlgHom_rel ℤ (MilnorWittRel.steinberg a b h)
   rwa [map_mul, map_zero] at h'
 
-/-- **The second relation**: `[ab] = [a] + [b] + η[a][b]`. -/
+/-- *The second relation*: `[ab] = [a] + [b] + η[a][b]`. -/
 theorem sym_mul (a b : Rˣ) : sym (a * b) = sym a + sym b + eta R * sym a * sym b := by
   have h' : mk (ι ℤ (.sym (a * b))) = mk (ι ℤ (.sym a) + ι ℤ (.sym b) +
       ι ℤ .eta * ι ℤ (.sym a) * ι ℤ (.sym b)) :=
     RingQuot.mkAlgHom_rel ℤ (MilnorWittRel.mul a b)
   rwa [map_add, map_add, map_mul, map_mul] at h'
 
-/-- **The third relation**: `[a] η = η [a]`. -/
+/-- *The third relation*: `[a] η = η [a]`. -/
 theorem sym_mul_eta (a : Rˣ) : sym a * eta R = eta R * sym a := by
   have h' : mk (ι ℤ (.sym a) * ι ℤ .eta) = mk (ι ℤ .eta * ι ℤ (.sym a)) :=
     RingQuot.mkAlgHom_rel ℤ (MilnorWittRel.comm a)
   rwa [map_mul, map_mul] at h'
 
-/-- **The fourth relation**: `η (η[-1] + 2) = 0`. -/
+/-- *The fourth relation*: `η (η[-1] + 2) = 0`. -/
 theorem eta_mul_hyperbolic : eta R * (eta R * sym (-1) + 2) = 0 := by
   have h' : mk (ι ℤ .eta * (ι ℤ .eta * ι ℤ (.sym (-1)) + 2)) = mk (R := R) 0 :=
     RingQuot.mkAlgHom_rel ℤ MilnorWittRel.hyperbolic
@@ -352,7 +352,7 @@ variable (h₁ : ∀ a b : Rˣ, (a : R) + b = 1 → f a * f b = 0)
   (h₃ : ∀ a : Rˣ, f a * e = e * f a)
   (h₄ : e * (e * f (-1) + 2) = 0)
 
-/-- **The universal property**: a map on the units and a value for `η` that satisfy the four
+/-- *The universal property*: a map on the units and a value for `η` that satisfy the four
 relations define a ring homomorphism. -/
 def lift : MilnorWittK R →+* A :=
   (RingQuot.liftAlgHom ℤ (s := MilnorWittRel R)
@@ -417,7 +417,7 @@ theorem induction_on {P : MilnorWittK R → Prop} (x : MilnorWittK R)
   | mul x y hx hy => simpa using mul _ _ hx hy
   | add x y hx hy => simpa using add _ _ hx hy
 
-/-! ### The forms `⟨a⟩`, the hyperbolic plane `h` and `ε` -/
+/-! ## The forms `⟨a⟩`, the hyperbolic plane `h` and `ε` -/
 
 /-- `⟨a⟩ = 1 + η [a]`. -/
 def form (a : Rˣ) : MilnorWittK R := 1 + eta R * sym a
@@ -557,7 +557,7 @@ theorem eta_mul_eps : eta R * eps R = eta R := by
 theorem hyp_mul_sym_neg_one : (1 + form (-1 : Rˣ)) * sym (-1) = 0 := by
   rw [add_mul, one_mul, form_neg_one_mul_sym_neg_one, add_neg_cancel]
 
-/-! ### Functoriality -/
+/-! ## Functoriality -/
 
 section Map
 
@@ -619,13 +619,13 @@ theorem map_eps {S : Type*} [CommRing S] (f : R →+* S) : map f (eps R) = eps S
 
 end Map
 
-/-! ### The grading -/
+/-! ## The grading -/
 
 /-- The monomials `η^m [u₁] ⋯ [u_r]` of degree `r - m = n`. -/
 def monomials (R : Type*) [CommRing R] (n : ℤ) : Set (MilnorWittK R) :=
   {x | ∃ (m : ℕ) (l : List Rˣ), (l.length : ℤ) - m = n ∧ x = eta R ^ m * (l.map sym).prod}
 
-/-- **The group `K^{MW}_n(R)`**, for every integer `n`: the subgroup of the ring generated by the
+/-- *The group `K^{MW}_n(R)`*, for every integer `n`: the subgroup of the ring generated by the
 monomials `η^m [u₁] ⋯ [u_r]` with `r - m = n`. The relations are homogeneous, so the ring is the
 sum of these subgroups. -/
 def degree (R : Type*) [CommRing R] (n : ℤ) : AddSubgroup (MilnorWittK R) :=
@@ -698,9 +698,9 @@ theorem degreeMap_comp (g : S →+* T) (f : R →+* S) (n : ℤ) :
 
 end Map
 
-/-! ### The sign involution -/
+/-! ## The sign involution -/
 
-/-- **The sign involution** `σ`: the ring endomorphism with `σ[a] = ε[a]` and `σ(η) = η = εη`;
+/-- *The sign involution* `σ`: the ring endomorphism with `σ[a] = ε[a]` and `σ(η) = η = εη`;
 on the classes of degree `n` it is multiplication by `ε^n`. -/
 def twist : MilnorWittK R →+* MilnorWittK R :=
   lift (fun a ↦ eps R * sym a) (eta R)
@@ -744,7 +744,7 @@ theorem twist_twist (x : MilnorWittK R) : twist (twist x) = x := by
       rw [← mul_assoc, eps_mul_eps, one_mul]) (by simp)
   exact congr($this x)
 
-/-! ### Fields: graded commutativity (Morel, Lemma 2.7) -/
+/-! ## Fields: graded commutativity (Morel, Lemma 2.7) -/
 
 section Field
 
@@ -845,7 +845,7 @@ theorem form_inv (a : Fˣ) : form a⁻¹ = form a := by
 theorem form_mul_form_neg (a : Fˣ) : form a * form (-a) = form (-1) := by
   rw [← form_mul, mul_neg, ← neg_one_mul, form_mul, form_mul_self, mul_one]
 
-/-- **Graded commutativity** of the symbols: `[a][b] = ε [b][a]`. -/
+/-- *Graded commutativity* of the symbols: `[a][b] = ε [b][a]`. -/
 theorem sym_mul_sym_comm (a b : Fˣ) : sym a * sym b = eps F * (sym b * sym a) := by
   -- expand `0 = [ab][-ab]`
   have h := sym_mul_sym_neg (a * b)

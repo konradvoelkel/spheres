@@ -34,7 +34,7 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-! ### Category theory used below, in a general category (where `simp` works) -/
+/-! ## Category theory used below, in a general category (where `simp` works) -/
 
 namespace CatAux
 
@@ -144,7 +144,7 @@ variable {S : Scheme.{u}}
 namespace MotSpaceFtOn
 open SPsh PtSSet CatAux
 
-/-! ### Functoriality of the homotopy fibre and of `Ω^{2,1}` -/
+/-! ## Functoriality of the homotopy fibre and of `Ω^{2,1}` -/
 
 /-- The restriction along the unit of `𝔾ₘ` is natural. -/
 lemma gmRestrict_naturality {Z W : MotSpaceFtOn S} (φ : Z ⟶ W) :
@@ -222,7 +222,7 @@ lemma loopsP1Map_comp {Z W U : MotSpaceFtOn S} (φ : Z ⟶ W) (ψ : W ⟶ U) :
     loopsP1Map (φ ≫ ψ) = loopsP1Map φ ≫ loopsP1Map ψ :=
   (congrArg (loops S).map (gmHomotopyFiberMap_comp φ ψ)).trans ((loops S).map_comp _ _)
 
-/-! ### Naturality of the adjoint -/
+/-! ## Naturality of the adjoint -/
 
 /-- The adjoint `A ⟶ Z(𝔾ₘ × -)` of `σ : A ∧ 𝔾ₘ ⟶ Z` is natural in `Z`. -/
 lemma gmAdjoint_comp {A Z W : MotSpaceFtOn S} (σ : A ⊗ gm S ⟶ Z) (φ : Z ⟶ W) :
@@ -262,7 +262,7 @@ theorem comp_loopsP1Adjoint {E' E Z : MotSpaceFtOn S} (f : E' ⟶ E)
     (comp_gmHomotopyFiberLift _ _ (gmAdjoint_gmRestrict σ)).symm)).trans
     (whiskerLeft_comp_curryConst _ f _)
 
-/-! ### The fibrant replacement on maps -/
+/-! ## The fibrant replacement on maps -/
 
 /-- The fibrant replacement of pointed spaces on maps. -/
 def fibrantReplacementMap {X Y : MotSpaceFtOn S} (f : X ⟶ Y) :
@@ -283,7 +283,7 @@ lemma fibrantReplacementMap_comp {X Y Z : MotSpaceFtOn S} (f : X ⟶ Y) (g : Y �
     fibrantReplacementMap (f ≫ g) = fibrantReplacementMap f ≫ fibrantReplacementMap g :=
   (motivicFrame S).pointedFibrantReplacementMap_comp f g
 
-/-! ### Functoriality of the presheaves of homotopy groups -/
+/-! ## Functoriality of the presheaves of homotopy groups -/
 
 /-- The map of homotopy groups of the identity is the identity. -/
 lemma piGrpMap_id (Z : MotSpaceFtOn S) [Z.IsFibrant] (n : ℕ) : piGrpMap (𝟙 Z) n = 𝟙 _ := by
@@ -315,7 +315,7 @@ lemma motivicPiPresheafMap_comp {X Y Z : MotSpaceFtOn S} (f : X ⟶ Y) (g : Y �
     (fibrantReplacementMap_comp f g)).trans (piGrpMap_comp _ _ n))).trans
       (gmLoopsIterMap_comp w _ _)
 
-/-! ### Naturality of `π_{n+1}(Ω^{2,1} Z) ≅ ker (π_{n+2} Z(𝔾ₘ × -) ⟶ π_{n+2} Z)` -/
+/-! ## Naturality of `π_{n+1}(Ω^{2,1} Z) ≅ ker (π_{n+2} Z(𝔾ₘ × -) ⟶ π_{n+2} Z)` -/
 
 /-- The map `π_{n+1}(Map_*(S¹, W)) ⟶ π_{n+2}(W)` is natural in `W`. -/
 lemma loopsPiMap_natural {W W' : MotSpaceFtOn S} [W.IsFibrant] [W'.IsFibrant] (ψ : W ⟶ W')
@@ -341,7 +341,7 @@ theorem loopsP1PiMap_natural {Z W : MotSpaceFtOn S} [Z.IsFibrant] [W.IsFibrant] 
       loopsP1PiMap Z n ≫ gmLoopsMap (piGrpMap φ (n + 1)) :=
   paste_two (loopsPiMap_natural (gmHomotopyFiberMap φ) n) (gmFiberPiMap_natural φ (n + 1))
 
-/-! ### Naturality of the suspension map -/
+/-! ## Naturality of the suspension map -/
 
 variable {E E' F F' : MotSpaceFtOn S} {σ : (circle S ⊗ E) ⊗ gm S ⟶ E'}
   {τ : (circle S ⊗ F) ⊗ gm S ⟶ F'} {f : E ⟶ F} {f' : E' ⟶ F'}
@@ -365,7 +365,7 @@ lemma suspensionPiMap_natural (h : σ ≫ f' = (circle S ◁ f) ▷ gm S ≫ τ)
       ((piGrpMap_eq_of_toFibrantReplacement_comp_eq _ _ (suspensionLift_natural h) n).trans
         (piGrpMap_comp _ _ n)))
 
-/-- **The suspension map is natural**: for maps `f : E ⟶ F`, `f' : E' ⟶ F'` that commute with
+/-- *The suspension map is natural*: for maps `f : E ⟶ F`, `f' : E' ⟶ F'` that commute with
 `σ : (S¹ ∧ E) ∧ 𝔾ₘ ⟶ E'` and `τ : (S¹ ∧ F) ∧ 𝔾ₘ ⟶ F'`. The two extensions to the fibrant
 replacement that the square compares agree on homotopy groups (`MotivicLiftUnique.lean`). -/
 theorem motivicSuspension_natural (h : σ ≫ f' = (circle S ◁ f) ▷ gm S ≫ τ) (n w : ℕ) :

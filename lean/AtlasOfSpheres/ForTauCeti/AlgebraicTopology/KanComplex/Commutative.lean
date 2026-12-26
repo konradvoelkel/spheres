@@ -15,7 +15,7 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.HomotopyGroup
 groups (`SSet.KanComplex.π`) of a Kan complex `X`.
 
 The proof is a direct one with horn fillings, without geometric realization. A tuple `F` of `m + 2`
-pointed `m`-simplices is a *cycle* (`PiComm.Cyc`) if it is the tuple of faces of an
+pointed `m`-simplices is a _cycle_ (`PiComm.Cyc`) if it is the tuple of faces of an
 `(m + 1)`-simplex. For a symmetric matrix `E` of pointed `m`-simplices, indexed by the `m + 3`
 vertices of `Δ[m + 2]`, the rows (without the diagonal) are tuples of this kind, and if all rows
 but one are cycles, so is the last one (`PiComm.fill`). The matrices used here are constant
@@ -131,7 +131,7 @@ theorem fill₅ [KanComplex X] {a₀₁ a₀₂ a₀₃ a₀₄ a₁₂ a₁₃ 
     rw [hs, hrow]
     exact h s fun h' ↦ hj (by rw [hs, h'])
 
-/-! ### The cycles with a product -/
+/-! ## The cycles with a product -/
 
 variable {p q r : X.PtSimplex (k + 2) x}
 
@@ -263,7 +263,7 @@ lemma mul_of_cyc' {u y w : X.PtSimplex (k + 2) x} (h : Cyc (tup y w u .const)) :
 end PiComm
 
 open PiComm in
-/-- **`π_{n+2}` of a Kan complex is commutative.** -/
+/-- *`π_{n+2}` of a Kan complex is commutative.* -/
 protected theorem π.mul_comm' {X : SSet.{u}} [KanComplex X] {x : X _⦋0⦌} {k : ℕ}
     (a b : π (k + 2) X x) : a * b = b * a := by
   induction a with | mk p

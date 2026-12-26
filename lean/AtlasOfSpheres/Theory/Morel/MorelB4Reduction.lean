@@ -6,8 +6,8 @@ import AtlasOfSpheres.Theory.Morel.MorelB4
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Morel proves (B4) for infinite `κ(v)` and refers to his Remark 1.17 for the rest (*`𝔸¹`-algebraic
-topology over a field*, manuscript, p. 78). Here the reduction is written out, for every
+Morel proves (B4) for infinite `κ(v)` and refers to his Remark 1.17 for the rest (_`𝔸¹`-algebraic
+topology over a field_, manuscript, p. 78). Here the reduction is written out, for every
 `ResidueTheory` with (HA) (`ResidueTheory.B4_of_infinite`): replace `F` by `F(S)` with the
 valuation `v[S]`, whose residue field `κ(v)(S)` is infinite. The residues commute with this
 extension by (B3), ramification index one, and `M(κ(Q)) → M(κ(Q)(S))` is injective by (HA). The
@@ -25,7 +25,7 @@ of fields and the residues.
 
 ## References
 
-Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: Remark 1.17 and the proof of (B4), p. 78;
+Morel, _`𝔸¹`-algebraic topology over a field_, manuscript: Remark 1.17 and the proof of (B4), p. 78;
 Lemma 2.32 and Example 2.33, p. 84. The reduction itself is not Morel's.
 -/
 
@@ -235,7 +235,7 @@ theorem residue_ratFuncMap_C_eq_zero {F : Type u} [Field F] {Pm : MonicIrreducib
   · exact T.residue_map_eq_zero_of_trivial (ratFuncMap RatFunc.C) R.valuation
       (fun a ↦ ord_ratFuncMap_eq_zero _ R hR' a.ne_zero) R.unit R.ord_unit h x
 
-/-- **Residues of lifts commute with extensions**: two lifts `(u, ι)`, `(u', ι')` and maps
+/-- *Residues of lifts commute with extensions*: two lifts `(u, ι)`, `(u', ι')` and maps
 `ρ : R → R'`, `f : L → L'`, `g : K → K'` compatible with them. -/
 theorem residue_isLift_map {R R' : Type*} [CommRing R] [CommRing R'] {L L' K K' : Type u}
     [Field L] [Field L'] [Field K] [Field K'] {ev : R →+* L} {red : R →+* K} {ϖ : R}
@@ -402,7 +402,7 @@ private theorem exists_gaussBoundary_map (hHA : T.HA) (hϖ : v.ord (ϖ : F) = 1)
 
 end Reduction
 
-/-- **(B4) reduces to infinite residue fields** (Morel's Remark 1.17 at the level of fields),
+/-- *(B4) reduces to infinite residue fields* (Morel's Remark 1.17 at the level of fields),
 for every theory with (HA). -/
 theorem B4At_of_gauss (hHA : T.HA) {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰)
     (h : ∀ u : Valuation (RatFunc F) ℤᵐ⁰,
@@ -465,7 +465,7 @@ theorem B4At_of_gauss (hHA : T.HA) {F : Type u} [Field F] (v : Valuation F ℤ�
       change -(κQ a) = κQ (-a)
       rw [map_neg])
 
-/-- **(B4) follows from the case of infinite residue fields**, for every theory with (HA). -/
+/-- *(B4) follows from the case of infinite residue fields*, for every theory with (HA). -/
 theorem B4_of_infinite (hHA : T.HA) (h : ∀ (F : Type u) [Field F] (v : Valuation F ℤᵐ⁰),
     Infinite (IsLocalRing.ResidueField v.valuationSubring) → T.B4At v) : T.B4 := fun F _ v ↦
   T.B4At_of_gauss hHA v fun u hu ↦ h (RatFunc F) u hu
@@ -503,7 +503,7 @@ private theorem exists_lift_of_residue_eq_zero {T T' : ResidueTheory.{u}} (hHA :
       P'.ord_unit h₁ c₀
   · rw [map_add, hmap, hc, add_sub_cancel]
 
-/-- **(B4) passes to a quotient theory**: a surjective map of theories with (HA) that commutes
+/-- *(B4) passes to a quotient theory*: a surjective map of theories with (HA) that commutes
 with the maps, the action and the residues. -/
 theorem B4.of_surjective {T T' : ResidueTheory.{u}} (hB : T.B4) (hHA : T.HA) (hHA' : T'.HA)
     (f : ∀ (F : Type u) [Field F] (n : ℤ), T.obj F n →+ T'.obj F n)

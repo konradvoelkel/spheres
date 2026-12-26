@@ -53,7 +53,7 @@ variable (S) in
 def abSheafToSet : AbSheafOn S ⥤ Sheaf (smNisnevichTopology S) (Type u) :=
   sheafCompose (smNisnevichTopology S) (forget AddCommGrpCat.{u})
 
-/-- **Sheafification commutes with the underlying sets**, for presheaves of abelian groups. -/
+/-- *Sheafification commutes with the underlying sets*, for presheaves of abelian groups. -/
 def abSheafifyToSetIso (Q : (SmFtSite S)ᵒᵖ ⥤ AddCommGrpCat.{u}) :
     (abSheafToSet S).obj ((nisSheafify S AddCommGrpCat.{u}).obj Q) ≅
       setSheafify (Q ⋙ forget AddCommGrpCat.{u}) :=
@@ -86,8 +86,8 @@ def abelianizeForget (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) :
     ext g
     rfl
 
-/-- The underlying sheaf of sets of a presheaf of groups to the underlying sheaf of sets of the sheaf
-of its abelianizations. -/
+/-- The underlying sheaf of sets of a presheaf of groups to the underlying sheaf of sets of the
+sheaf of its abelianizations. -/
 def setSheafifyToAb (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) :
     setSheafify (P ⋙ forget GrpCat.{u}) ⟶ (abSheafToSet S).obj (abSheafify P) :=
   (nisSheafify S (Type u)).map (abelianizeForget P) ≫ (abSheafifyToSetIso _).inv
@@ -105,7 +105,7 @@ end MotSpaceFtOn
 open MotSpaceFtOn
 
 variable (S) in
-/-- **The stabilization on the sheaves of sets** `π_{n+b,b}(S^{d+q,q}) ⟶ π_{s,w}(𝟙)`, for every
+/-- *The stabilization on the sheaves of sets* `π_{n+b,b}(S^{d+q,q}) ⟶ π_{s,w}(𝟙)`, for every
 `n ≥ 0`, `s - w = n - d` and `w = b - q`, into the underlying sheaf of sets. For `n = 0` the
 simplicial suspension on the sets first; then `motivicStabilization` on the underlying sets. -/
 def motivicStabilizationSet (d q : ℕ) : ∀ (n b : ℕ) (s w : ℤ) (_ : (n : ℤ) - d = s - w)

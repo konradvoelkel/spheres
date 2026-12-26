@@ -42,7 +42,7 @@ variable (G : Type u) [Group G]
 /-- The `G`-set `G ⧸ H` of the cosets of a subgroup. -/
 abbrev OrbitCategory.orbit (H : Subgroup G) : Action (Type u) G := Action.ofMulAction G (G ⧸ H)
 
-/-- **The orbit category of a group `G`**: an object is a subgroup `H`, standing for the `G`-set
+/-- *The orbit category of a group `G`*: an object is a subgroup `H`, standing for the `G`-set
 `G ⧸ H`, and the morphisms are the maps of `G`-sets. -/
 def OrbitCategory : Type u := InducedCategory (Action (Type u) G) (OrbitCategory.orbit G)
 

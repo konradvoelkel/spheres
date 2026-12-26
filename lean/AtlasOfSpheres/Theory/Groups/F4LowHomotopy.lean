@@ -11,12 +11,14 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 four groups vanish. The proof goes down a chain of stabilizers in `F₄`, each acting transitively
 on a `6`-connected space:
 
+```
 | Group | acts on | orbit of |
 |---|---|---|
 | `F₄` | the Cayley plane `𝕆P²` | `E₀` |
 | the stabilizer of `E₀` | the line `x₀ = 0`, an `S⁸` | `E₁` |
 | the stabilizer of `E₀`, `E₁` | the unit octonions at the place `0`, an `S⁷` | `1` |
 | the stabilizer of `E₀`, `E₁`, `F₀(1)` | the unit octonions at the place `1`, an `S⁷` | `1` |
+```
 
 What is left at the end is `G₂`, acting entry by entry (`f4Stab₄Homeomorph`). The groups in between
 are `Spin(9)`, `Spin(8)` and `Spin(7)`, which the proof does not need to know and does not show.
@@ -35,7 +37,7 @@ The range is that of the chain: the two `S⁷` are `6`-connected and no more. `�
 
 ## References
 
-* M. Mimura, *The homotopy groups of Lie groups of low rank*, J. Math. Kyoto Univ. 6 (1967),
+* M. Mimura, _The homotopy groups of Lie groups of low rank_, J. Math. Kyoto Univ. 6 (1967),
   131–176: the values in its table (not read for this file; the atlas cites it). The proof here
   does not follow a source.
 -/
@@ -587,8 +589,8 @@ lemma f4Entry_star_mul (a b : DivisionOctonionReal) :
       (2⁻¹ : ℝ) • star (f4Entry g a * (g • albF1 b).offDiag 1) := by
   rw [F4.smul_mul', smul_albF0 hg.1.1 a, smul_albF1 hg.1.1 b, albF0_mul_albF1]; rfl
 
-/-- **An element of the last stabilizer acts on the entries `0` and `1` by the same automorphism
-of the octonions.**
+/-- *An element of the last stabilizer acts on the entries `0` and `1` by the same automorphism
+of the octonions.*
 
 Proof: apply it to `F₀(a) ∘ F₁(b)`, whose entry `2` is `½ conj(ab)`, with `a = 1` and with `b =
 1`. -/
@@ -622,7 +624,7 @@ noncomputable def f4ToG2 : G2 :=
 lemma f4ToG2_apply (a : DivisionOctonionReal) :
     (f4ToG2 hg).toLinearEquiv a = (g • albF0 a).offDiag 0 := rfl
 
-/-- **An element of the last stabilizer comes from `G₂`**: a matrix is a combination of `E₀`,
+/-- *An element of the last stabilizer comes from `G₂`*: a matrix is a combination of `E₀`,
 `E₁`, `1`, the entries `0` and `1`, and products of these for the entry `2`. -/
 lemma toF4_f4ToG2 : (f4ToG2 hg).toF4 = g := by
   refine F4.ext_smul fun X ↦ CompactAlbertAlgebra.ext (smul_diag hg.1.1 X).symm ?_
@@ -676,7 +678,7 @@ lemma continuous_G2_iff {T : Type*} [TopologicalSpace T] {s : T → G2} :
   rw [h.continuous_iff, continuous_clm_apply]
   rfl
 
-/-- **What fixes `E₀`, `E₁` and the entries `1` at the places `0` and `1` is `G₂`.** -/
+/-- *What fixes `E₀`, `E₁` and the entries `1` at the places `0` and `1` is `G₂`.* -/
 noncomputable def f4Stab₄Homeomorph : G2 ≃ₜ f4Stab₄ where
   toFun g := ⟨g.toF4, g.toF4_mem⟩
   invFun g := f4ToG2 g.property
@@ -693,7 +695,7 @@ noncomputable def f4Stab₄Homeomorph : G2 ≃ₜ f4Stab₄ where
 
 /-! ## The homotopy groups -/
 
-/-- **`πᵢ(F₄) ≅ πᵢ(G₂)` for `1 ≤ i ≤ 5`.**
+/-- *`πᵢ(F₄) ≅ πᵢ(G₂)` for `1 ≤ i ≤ 5`.*
 
 Proof: go down the chain of stabilizers. The four orbits are `𝕆P²`, `S⁸`, `S⁷` and `S⁷`, all
 `6`-connected, so no step changes `πᵢ` for `i ≤ 5`, and the last stabilizer is `G₂`. -/

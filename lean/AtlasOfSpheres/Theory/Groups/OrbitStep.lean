@@ -30,7 +30,7 @@ open scoped Topology.Homotopy
 variable {G V : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [TopologicalSpace V]
   [MulAction G V] [ContinuousSMul G V]
 
-/-- **One step down a chain of stabilizers.** -/
+/-- *One step down a chain of stabilizers.* -/
 theorem nonempty_pi_inf_stabilizer_mulEquiv (H : Subgroup G) (S : Set V) {x₀ : V} (hx₀ : x₀ ∈ S)
     (hS : ∀ h ∈ H, ∀ v ∈ S, h • v ∈ S) (htrans : ∀ v ∈ S, ∃ h ∈ H, h • x₀ = v)
     (hsec : ∃ U : Set V, IsOpen U ∧ (S ∩ U).Nonempty ∧ ∃ s : V → G, ContinuousOn s (S ∩ U) ∧

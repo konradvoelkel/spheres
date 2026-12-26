@@ -72,7 +72,7 @@ def mapsPair (U : SmFtSite S) : C(R.maps K₁ U × R.maps K₂ U, R.maps K₃ U)
           continuous_snd
     exact μ.continuous.comp (h₁.prodMk h₂)
 
-/-- **The pairing of the spaces `Map(T(-), K)`** under an equivariant pairing that is based in each
+/-- *The pairing of the spaces `Map(T(-), K)`* under an equivariant pairing that is based in each
 variable. -/
 def spaceSmash : R.space K₁ ⊗ R.space K₂ ⟶ R.space K₃ where
   app V := singSmash (R.mapsPair μ ha V.unop)
@@ -227,8 +227,8 @@ namespace PtSSet
 def singVertex (X : TopCat.{u}) (x₀ x : X) : 𝟙_ PointedSSet.{u} ⟶ sing X x₀ :=
   ofVertex (TopCat.toSSetObj₀Equiv.symm x)
 
-/-- **The simplicial sphere `S^d = (Δ[1]/∂Δ[1])^{∧d}` maps to the singular simplicial set of the
-sphere `S^d`**: the simplicial circle by TauCeti's cube map `I ⟶ S¹`, the smash powers by the smash
+/-- *The simplicial sphere `S^d = (Δ[1]/∂Δ[1])^{∧d}` maps to the singular simplicial set of the
+sphere `S^d`*: the simplicial circle by TauCeti's cube map `I ⟶ S¹`, the smash powers by the smash
 maps of the spheres, the new coordinate last. -/
 def sphereTop : (d : ℕ) → (sphere d ⟶ sing (TopCat.of (RepSphere d 0)) (RepSphere.pt d 0))
   | 0 => singVertex _ _ (RepSphere.southPole 0 0)
@@ -301,7 +301,7 @@ def repSmash (d q : ℕ) : R.space (rep c d 0) ⊗ R.space (rep c 0 q) ⟶ R.spa
     (isSmash_sphereSmash d q).apply_left (isSmash_sphereSmash d q).apply_right
     (rep_act_smash c (isSmash_sphereSmash d q))
 
-/-- **The map `S^{d+q,q} ⟶ Map(T(-), S^{d+qσ})`** from the motivic sphere to the equivariant maps
+/-- *The map `S^{d+q,q} ⟶ Map(T(-), S^{d+qσ})`* from the motivic sphere to the equivariant maps
 to the representation sphere. -/
 def sphereMap (d q : ℕ) : motSphereFt S d q ⟶ R.space (rep c d q) :=
   restrictTensor (constSphereMap R c d) (gmPowMap G q) (repSmash R c d q)

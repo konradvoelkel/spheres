@@ -12,7 +12,7 @@ public import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.HomotopyGroup.LoopSpac
 /-!
 # Fibre sequences and their long exact sequence of homotopy groups
 
-A **fibre sequence** `F --i--> E --p--> B` over a point `b` of `B` is a Serre fibration `p`
+A *fibre sequence* `F --i--> E --p--> B` over a point `b` of `B` is a Serre fibration `p`
 together with an embedding `i` of `F` onto the fibre `p⁻¹(b)` (`TauCeti.IsFiberSequence`). For a
 point `f` of `F` with `i f = e`, its homotopy groups form the long exact sequence
 
@@ -108,8 +108,8 @@ stated here.
 The statements are the textbook ones; the proofs are TauCeti's, and no source was read for this
 file. The long exact sequence of a Serre fibration is in
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002 (not read);
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978 (not read).
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002 (not read);
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978 (not read).
 -/
 
 @[expose] public section
@@ -126,7 +126,7 @@ namespace TauCeti
 variable {F : Type v} {E B : Type u} [TopologicalSpace F] [TopologicalSpace E]
   [TopologicalSpace B]
 
-/-- A **fibre sequence** `F --i--> E --p--> B` over the point `b`: the map `p` is a Serre
+/-- A *fibre sequence* `F --i--> E --p--> B` over the point `b`: the map `p` is a Serre
 fibration, and `i` is an embedding of `F` onto the fibre `p⁻¹(b)`. -/
 structure IsFiberSequence (i : C(F, E)) (p : C(E, B)) (b : B) : Prop where
   /-- The projection `p` is a Serre fibration. -/
@@ -179,7 +179,7 @@ lemma fiberHomeomorph_eq (ψ : (_root_.TopCat.ofHom p).fiber b ≃ₜ F)
     Homeomorph.ext fun x ↦ Subtype.ext ((hψ x).symm.trans (S.coe_fiberHomeomorph_symm_apply x).symm)
   rw [← ψ.symm_symm, h, Homeomorph.symm_symm]
 
-/-- **A Serre fibration with a space identified with its fibre is a fibre sequence.** If
+/-- *A Serre fibration with a space identified with its fibre is a fibre sequence.* If
 `ψ : p⁻¹(b) ≃ₜ F` is a homeomorphism and `i : F → E` is its inverse followed by the inclusion of
 the fibre, then `F --i--> E --p--> B` is a fibre sequence. -/
 theorem of_homeomorph {i : C(F, E)} {p : C(E, B)} {b : B}
@@ -202,7 +202,7 @@ section Boundary
 
 variable {M N : Type*} [Finite N] (c : M ≃ Option N) {f : F} {e : E}
 
-/-- The **boundary map** `∂ : π_M(B, b) → π_N(F, f)` of a fibre sequence, for index types with an
+/-- The *boundary map* `∂ : π_M(B, b) → π_N(F, f)` of a fibre sequence, for index types with an
 identification `c : M ≃ Option N`, so that `M` has one element more than `N`: TauCeti's boundary
 map of the Serre fibration `p`, from the cube `I^(Option N)` with its coordinate `none` as the
 direction that is lifted, read in `F` and on the cube `I^M`. -/
@@ -211,7 +211,7 @@ def boundaryOf (f : F) : HomotopyGroup M B b → HomotopyGroup N F f :=
       (S.fiberHomeomorph.apply_symm_apply f) ∘
     HomotopyGroup.congrEquiv c
 
-/-- The **boundary map** `∂ : π_{n+1}(B, b) → π_n(F, f)` of a fibre sequence, in degrees indexed
+/-- The *boundary map* `∂ : π_{n+1}(B, b) → π_n(F, f)` of a fibre sequence, in degrees indexed
 by natural numbers: the coordinate `0` of the cube `I^(Fin (n + 1))` is the direction that is
 lifted. -/
 abbrev boundary (f : F) (n : ℕ) : π_ (n + 1) B b → π_ n F f :=
@@ -224,7 +224,7 @@ lemma boundaryOf_apply (a : HomotopyGroup M B b) :
         (S.fiberHomeomorph.apply_symm_apply f) (HomotopyGroup.congrEquiv c a) :=
   rfl
 
-/-- **The boundary map is TauCeti's, for any identification of the fibre with `F`.** If
+/-- *The boundary map is TauCeti's, for any identification of the fibre with `F`.* If
 `ψ : p⁻¹(b) ≃ₜ F` is a homeomorphism inverse to `i`, then the boundary map of the fibre sequence is
 `TauCeti.TopCat.fibrationBoundaryOfHomeomorph` for `ψ`, after reindexing the cube. -/
 lemma boundaryOf_eq_fibrationBoundaryOfHomeomorph (ψ : (_root_.TopCat.ofHom p).fiber b ≃ₜ F)
@@ -252,7 +252,7 @@ lemma boundaryOf_const :
   (congrArg _ (HomotopyGroup.congrEquiv_const c)).trans
     (TopCat.fibrationBoundaryOfHomeomorph_const _ _ _)
 
-/-- **Another direction of the cube changes the boundary map by a reindexing of `π_M(B, b)`.**
+/-- *Another direction of the cube changes the boundary map by a reindexing of `π_M(B, b)`.*
 For an equivalence `d : M' ≃ M`, the boundary map for `c` after reindexing along `d` is the
 boundary map for `d` followed by `c`. In particular the image of the boundary map and its fibre
 over the base point do not depend on the identification `c`. -/
@@ -262,7 +262,7 @@ theorem boundaryOf_congrEquiv {M' : Type*} (d : M' ≃ M) (a : HomotopyGroup M' 
 
 /-! ### Exactness, as pointed sets -/
 
-/-- **Exactness at `π_N(E, e)`.** A class of the total space comes from the fibre exactly when it
+/-- *Exactness at `π_N(E, e)`.* A class of the total space comes from the fibre exactly when it
 becomes trivial in the base. -/
 theorem mem_range_map_incl_iff (he : i f = e) {a : HomotopyGroup N E e} :
     a ∈ range (HomotopyGroup.map (N := N) i he) ↔
@@ -273,7 +273,7 @@ theorem mem_range_map_incl_iff (he : i f = e) {a : HomotopyGroup N E e} :
 
 variable {c}
 
-/-- **Exactness at `π_M(B, b)`.** A class of the base comes from the total space exactly when
+/-- *Exactness at `π_M(B, b)`.* A class of the base comes from the total space exactly when
 its boundary is trivial. -/
 theorem mem_range_map_proj_iff (he : i f = e) {a : HomotopyGroup M B b} :
     a ∈ range (HomotopyGroup.map (N := M) p (S.proj_eq he)) ↔
@@ -283,7 +283,7 @@ theorem mem_range_map_proj_iff (he : i f = e) {a : HomotopyGroup M B b} :
   exact TopCat.mem_range_homotopyGroupMap_iff_fibrationBoundaryOfHomeomorph_eq
     S.mem_serreFibrations (S.fiberHomeomorph.apply_symm_apply f)
 
-/-- **Exactness at `π_N(F, f)`.** A class of the fibre is a boundary exactly when it becomes
+/-- *Exactness at `π_N(F, f)`.* A class of the fibre is a boundary exactly when it becomes
 trivial in the total space. -/
 theorem mem_range_boundaryOf_iff (he : i f = e) {a : HomotopyGroup N F f} :
     a ∈ range (S.boundaryOf c f) ↔ HomotopyGroup.map i he a = ⟦GenLoop.const⟧ := by
@@ -317,11 +317,11 @@ variable {F' : Type v'} {E' B' : Type u} [TopologicalSpace F'] [TopologicalSpace
   [TopologicalSpace B'] {i' : C(F', E')} {p' : C(E', B')} {b' : B'}
 
 variable (c) in
-/-- **Naturality of the boundary map.** A map of fibre sequences, that is, maps `φ : F → F'`,
+/-- *Naturality of the boundary map.* A map of fibre sequences, that is, maps `φ : F → F'`,
 `g : E → E'` and `h : B → B'` commuting with the inclusions and the projections and with
 `h b = b'`, intertwines the boundary maps with the maps induced by `h` and by `φ`.
 
-Proof: read between the fibres $p^{-1}(b)$ and $p'^{-1}(b')$ themselves (`S.fiberHomeomorph`), `φ`
+Proof: read between the fibres $`p^{-1}(b)` and $`p'^{-1}(b')` themselves (`S.fiberHomeomorph`), `φ`
 is the restriction of `g`, and for a map of Serre fibrations with its restriction to the fibres
 the statement is TauCeti's `TauCeti.TopCat.fibrationBoundary_map_of_eq`. The reindexing of the
 cube commutes with the map induced by `h` (`HomotopyGroup.map_congrEquiv`, TauCeti). -/
@@ -362,7 +362,7 @@ section Group
 
 variable [DecidableEq N] [Nonempty N]
 
-/-- **Exactness of groups at `π_N(E, e)`,** `N` nonempty: the sequence
+/-- *Exactness of groups at `π_N(E, e)`,* `N` nonempty: the sequence
 `π_N(F, f) → π_N(E, e) → π_N(B, b)` is exact. -/
 theorem mulExact_incl_proj (he : i f = e) :
     MulExact (HomotopyGroup.mapHom (N := N) i he)
@@ -418,7 +418,7 @@ lemma boundaryOf_inv (a : HomotopyGroup M B b) :
     S.boundaryOf c f a⁻¹ = (S.boundaryOf c f a)⁻¹ := by
   simpa only [boundaryOfHom_apply] using map_inv (S.boundaryOfHom c f) a
 
-/-- **Exactness of groups at `π_M(B, b)`,** `N` nonempty: the sequence
+/-- *Exactness of groups at `π_M(B, b)`,* `N` nonempty: the sequence
 `π_M(E, e) → π_M(B, b) → π_N(F, f)` is exact. -/
 theorem mulExact_proj_boundaryOf (he : i f = e) :
     MulExact (HomotopyGroup.mapHom (N := M) p (S.proj_eq he)) (S.boundaryOfHom c f) :=
@@ -426,7 +426,7 @@ theorem mulExact_proj_boundaryOf (he : i f = e) :
     rw [boundaryOfHom_apply, ← HomotopyGroup.mk_const_eq_one]
     exact (S.mem_range_map_proj_iff he).symm
 
-/-- **Exactness of groups at `π_N(F, f)`,** `N` nonempty: the sequence
+/-- *Exactness of groups at `π_N(F, f)`,* `N` nonempty: the sequence
 `π_M(B, b) → π_N(F, f) → π_N(E, e)` is exact. -/
 theorem mulExact_boundaryOf_incl (he : i f = e) :
     MulExact (S.boundaryOfHom c f) (HomotopyGroup.mapHom (N := N) i he) := fun a ↦ by
@@ -448,13 +448,13 @@ end Group
 
 /-! ### One trivial group -/
 
-/-- **A trivial `π_N(F)` makes `π_M(E) → π_M(B)` surjective.** -/
+/-- *A trivial `π_N(F)` makes `π_M(E) → π_M(B)` surjective.* -/
 theorem surjective_map_proj_of_equiv (c : M ≃ Option N)
     (he : i f = e) (hF : Subsingleton (HomotopyGroup N F f)) :
     Surjective (HomotopyGroup.map (N := M) p (S.proj_eq he)) := fun _ ↦
   (S.mem_range_map_proj_iff (c := c) he).2 (Subsingleton.elim _ _)
 
-/-- **A trivial `π_N(F)` makes `π_N(E) → π_N(B)` injective,** `N` nonempty. -/
+/-- *A trivial `π_N(F)` makes `π_N(E) → π_N(B)` injective,* `N` nonempty. -/
 theorem injective_map_proj [Nonempty N] (he : i f = e)
     (hF : Subsingleton (HomotopyGroup N F f)) :
     Injective (HomotopyGroup.map (N := N) p (S.proj_eq he)) := by
@@ -462,13 +462,13 @@ theorem injective_map_proj [Nonempty N] (he : i f = e)
   exact (S.mulExact_incl_proj he).injective_of_subsingleton
 
 include S in
-/-- **A trivial `π_N(B)` makes `π_N(F) → π_N(E)` surjective.** -/
+/-- *A trivial `π_N(B)` makes `π_N(F) → π_N(E)` surjective.* -/
 theorem surjective_map_incl (he : i f = e) (hB : Subsingleton (HomotopyGroup N B b)) :
     Surjective (HomotopyGroup.map (N := N) i he) := fun _ ↦
   (S.mem_range_map_incl_iff he).2 (Subsingleton.elim _ _)
 
 include S in
-/-- **A trivial `π_M(B)` makes `π_N(F) → π_N(E)` injective,** `N` nonempty. -/
+/-- *A trivial `π_M(B)` makes `π_N(F) → π_N(E)` injective,* `N` nonempty. -/
 theorem injective_map_incl_of_equiv (c : M ≃ Option N) [Nonempty N] (he : i f = e)
     (hB : Subsingleton (HomotopyGroup M B b)) : Injective (HomotopyGroup.map (N := N) i he) := by
   classical
@@ -476,13 +476,13 @@ theorem injective_map_incl_of_equiv (c : M ≃ Option N) [Nonempty N] (he : i f 
   exact (S.mulExact_boundaryOf_incl (c := c) he).injective_of_subsingleton
 
 variable (c) in
-/-- **A trivial `π_N(E)` makes the boundary map `π_M(B) → π_N(F)` surjective.** -/
+/-- *A trivial `π_N(E)` makes the boundary map `π_M(B) → π_N(F)` surjective.* -/
 theorem surjective_boundaryOf (he : i f = e) (hE : Subsingleton (HomotopyGroup N E e)) :
     Surjective (S.boundaryOf c f) := fun _ ↦
   (S.mem_range_boundaryOf_iff he).2 (Subsingleton.elim _ _)
 
 variable (c) in
-/-- **A trivial `π_M(E)` makes the boundary map `π_M(B) → π_N(F)` injective,** `N` nonempty. -/
+/-- *A trivial `π_M(E)` makes the boundary map `π_M(B) → π_N(F)` injective,* `N` nonempty. -/
 theorem injective_boundaryOf [Nonempty N] (he : i f = e)
     (hE : Subsingleton (HomotopyGroup M E e)) : Injective (S.boundaryOf c f) := by
   classical
@@ -492,7 +492,7 @@ theorem injective_boundaryOf [Nonempty N] (he : i f = e)
 
 /-! ### Two trivial groups -/
 
-/-- **The projection is bijective where the fibre has no homotopy.** If `π_N(F, f)` and
+/-- *The projection is bijective where the fibre has no homotopy.* If `π_N(F, f)` and
 `π_M(F, f)` are trivial, then `p` induces a bijection `π_M(E, e) → π_M(B, b)`. -/
 theorem bijective_map_proj_of_equiv (c : M ≃ Option N) (he : i f = e)
     (hF₀ : Subsingleton (HomotopyGroup N F f)) (hF₁ : Subsingleton (HomotopyGroup M F f)) :
@@ -502,7 +502,7 @@ theorem bijective_map_proj_of_equiv (c : M ≃ Option N) (he : i f = e)
   exact ⟨S.injective_map_proj he hF₁, S.surjective_map_proj_of_equiv c he hF₀⟩
 
 include S in
-/-- **The inclusion of the fibre is bijective where the base has no homotopy,** `N` nonempty. If
+/-- *The inclusion of the fibre is bijective where the base has no homotopy,* `N` nonempty. If
 `π_N(B, b)` and `π_M(B, b)` are trivial, then `i` induces a bijection `π_N(F, f) → π_N(E, e)`. -/
 theorem bijective_map_incl_of_equiv (c : M ≃ Option N) [Nonempty N] (he : i f = e)
     (hB₀ : Subsingleton (HomotopyGroup N B b))
@@ -511,7 +511,7 @@ theorem bijective_map_incl_of_equiv (c : M ≃ Option N) [Nonempty N] (he : i f 
   ⟨S.injective_map_incl_of_equiv c he hB₁, S.surjective_map_incl he hB₀⟩
 
 variable (c) in
-/-- **The boundary map is bijective where the total space has no homotopy,** `N` nonempty. If
+/-- *The boundary map is bijective where the total space has no homotopy,* `N` nonempty. If
 `π_N(E, e)` and `π_M(E, e)` are trivial, then the boundary map `π_M(B, b) → π_N(F, f)` is
 bijective. -/
 theorem bijective_boundaryOf [Nonempty N] (he : i f = e)
@@ -522,14 +522,14 @@ theorem bijective_boundaryOf [Nonempty N] (he : i f = e)
 /-! ### A group between two trivial groups -/
 
 include S in
-/-- **The total space has no more homotopy than the fibre and the base.** If `π_N(F, f)` and
+/-- *The total space has no more homotopy than the fibre and the base.* If `π_N(F, f)` and
 `π_N(B, b)` are trivial, then so is `π_N(E, e)`. -/
 theorem subsingleton_total (he : i f = e) (hF : Subsingleton (HomotopyGroup N F f))
     (hB : Subsingleton (HomotopyGroup N B b)) : Subsingleton (HomotopyGroup N E e) :=
   (S.surjective_map_incl he hB).subsingleton
 
 include S in
-/-- **The fibre has no more homotopy than the total space and the base one degree up.** If
+/-- *The fibre has no more homotopy than the total space and the base one degree up.* If
 `π_N(E, e)` and `π_M(B, b)` are trivial, then so is `π_N(F, f)`. -/
 theorem subsingleton_fiber_of_equiv (c : M ≃ Option N)
     (he : i f = e) (hE : Subsingleton (HomotopyGroup N E e))
@@ -537,7 +537,7 @@ theorem subsingleton_fiber_of_equiv (c : M ≃ Option N)
   (S.surjective_boundaryOf c he hE).subsingleton
 
 include S in
-/-- **The base has no more homotopy than the total space and the fibre one degree down.** If
+/-- *The base has no more homotopy than the total space and the fibre one degree down.* If
 `π_M(E, e)` and `π_N(F, f)` are trivial, then so is `π_M(B, b)`. -/
 theorem subsingleton_base_of_equiv (c : M ≃ Option N)
     (he : i f = e) (hE : Subsingleton (HomotopyGroup M E e))
@@ -553,7 +553,7 @@ theorem map_incl_eq_const_of_surjective_boundaryOf (he : i f = e)
     HomotopyGroup.map i he a = ⟦GenLoop.const⟧ :=
   (S.mem_range_boundaryOf_iff he).1 (h a)
 
-/-- **A surjective boundary map makes the projection injective,** `N` nonempty. If
+/-- *A surjective boundary map makes the projection injective,* `N` nonempty. If
 `π_M(B) → π_N(F)` is surjective, then `π_N(E) → π_N(B)` is injective. -/
 theorem injective_map_proj_of_surjective_boundaryOf [Nonempty N] (he : i f = e)
     (h : Surjective (S.boundaryOf c f)) :
@@ -565,7 +565,7 @@ theorem injective_map_proj_of_surjective_boundaryOf [Nonempty N] (he : i f = e)
   rw [HomotopyGroup.mapHom_apply, S.map_incl_eq_const_of_surjective_boundaryOf he h,
     HomotopyGroup.mk_const_eq_one]
 
-/-- **An injective inclusion of the fibre makes the projection surjective one degree up.** If
+/-- *An injective inclusion of the fibre makes the projection surjective one degree up.* If
 `π_N(F) → π_N(E)` is injective, then `π_M(E) → π_M(B)` is surjective. -/
 theorem surjective_map_proj_of_injective_map_incl_of_equiv (c : M ≃ Option N) (he : i f = e)
     (h : Injective (HomotopyGroup.map (N := N) i he)) :
@@ -573,7 +573,7 @@ theorem surjective_map_proj_of_injective_map_incl_of_equiv (c : M ≃ Option N) 
   (S.mem_range_map_proj_iff (c := c) he).2 (h ((S.map_incl_boundaryOf c he a).trans
     ((HomotopyGroup.map_mk _ _ _).trans (congrArg _ (GenLoop.map_const _ _))).symm))
 
-/-- **A surjective projection makes the inclusion of the fibre injective one degree down,** `N`
+/-- *A surjective projection makes the inclusion of the fibre injective one degree down,* `N`
 nonempty. If `π_M(E) → π_M(B)` is surjective, then `π_N(F) → π_N(E)` is injective.
 
 Proof: by exactness at `π_N(F)` an element of the kernel is a boundary `∂d`; `d` is the image of
@@ -599,29 +599,29 @@ section Nat
 
 variable {f : F} {e : E} {n : ℕ}
 
-/-- **A trivial `π_n(F)` makes `π_{n+1}(E) → π_{n+1}(B)` surjective.** -/
+/-- *A trivial `π_n(F)` makes `π_{n+1}(E) → π_{n+1}(B)` surjective.* -/
 theorem surjective_map_proj (he : i f = e) (hF : Subsingleton (π_ n F f)) :
     Surjective (HomotopyGroup.map (N := Fin (n + 1)) p (S.proj_eq he)) :=
   S.surjective_map_proj_of_equiv (finSuccEquiv n) he hF
 
 include S in
-/-- **A trivial `π_{n+1}(B)` makes `π_n(F) → π_n(E)` injective,** `n ≥ 1`. -/
+/-- *A trivial `π_{n+1}(B)` makes `π_n(F) → π_n(E)` injective,* `n ≥ 1`. -/
 theorem injective_map_incl [NeZero n] (he : i f = e) (hB : Subsingleton (π_ (n + 1) B b)) :
     Injective (HomotopyGroup.map (N := Fin n) i he) :=
   S.injective_map_incl_of_equiv (finSuccEquiv n) he hB
 
-/-- **A trivial `π_n(E)` makes the boundary map `π_{n+1}(B) → π_n(F)` surjective.** -/
+/-- *A trivial `π_n(E)` makes the boundary map `π_{n+1}(B) → π_n(F)` surjective.* -/
 theorem surjective_boundary (he : i f = e) (hE : Subsingleton (π_ n E e)) :
     Surjective (S.boundary f n) :=
   S.surjective_boundaryOf _ he hE
 
-/-- **A trivial `π_{n+1}(E)` makes the boundary map `π_{n+1}(B) → π_n(F)` injective,**
+/-- *A trivial `π_{n+1}(E)` makes the boundary map `π_{n+1}(B) → π_n(F)` injective,*
 `n ≥ 1`. -/
 theorem injective_boundary [NeZero n] (he : i f = e) (hE : Subsingleton (π_ (n + 1) E e)) :
     Injective (S.boundary f n) :=
   S.injective_boundaryOf _ he hE
 
-/-- **The projection is bijective where the fibre has no homotopy.** If `π_n(F, f)` and
+/-- *The projection is bijective where the fibre has no homotopy.* If `π_n(F, f)` and
 `π_{n+1}(F, f)` are trivial, then `p` induces a bijection `π_{n+1}(E, e) → π_{n+1}(B, b)`. -/
 theorem bijective_map_proj (he : i f = e) (hF₀ : Subsingleton (π_ n F f))
     (hF₁ : Subsingleton (π_ (n + 1) F f)) :
@@ -643,7 +643,7 @@ lemma projMulEquiv_apply (he : i f = e) (hF₀ : Subsingleton (π_ n F f))
   rfl
 
 include S in
-/-- **The inclusion of the fibre is bijective where the base has no homotopy,** `n ≥ 1`. If
+/-- *The inclusion of the fibre is bijective where the base has no homotopy,* `n ≥ 1`. If
 `π_n(B, b)` and `π_{n+1}(B, b)` are trivial, then `i` induces a bijection
 `π_n(F, f) → π_n(E, e)`. -/
 theorem bijective_map_incl [NeZero n] (he : i f = e) (hB₀ : Subsingleton (π_ n B b))
@@ -665,7 +665,7 @@ lemma inclMulEquiv_apply [NeZero n] (he : i f = e) (hB₀ : Subsingleton (π_ n 
     S.inclMulEquiv he hB₀ hB₁ a = HomotopyGroup.map i he a :=
   rfl
 
-/-- **The boundary map is bijective where the total space has no homotopy,** `n ≥ 1`. If
+/-- *The boundary map is bijective where the total space has no homotopy,* `n ≥ 1`. If
 `π_n(E, e)` and `π_{n+1}(E, e)` are trivial, then the boundary map `π_{n+1}(B, b) → π_n(F, f)` is
 bijective. -/
 theorem bijective_boundary [NeZero n] (he : i f = e) (hE₀ : Subsingleton (π_ n E e))
@@ -687,27 +687,27 @@ lemma boundaryMulEquiv_apply [NeZero n] (he : i f = e) (hE₀ : Subsingleton (π
   S.boundaryOfHom_apply a
 
 include S in
-/-- **The fibre has no more homotopy than the total space and the base one degree up.** If
+/-- *The fibre has no more homotopy than the total space and the base one degree up.* If
 `π_n(E, e)` and `π_{n+1}(B, b)` are trivial, then so is `π_n(F, f)`. -/
 theorem subsingleton_fiber (he : i f = e) (hE : Subsingleton (π_ n E e))
     (hB : Subsingleton (π_ (n + 1) B b)) : Subsingleton (π_ n F f) :=
   S.subsingleton_fiber_of_equiv (finSuccEquiv n) he hE hB
 
 include S in
-/-- **The base has no more homotopy than the total space and the fibre one degree down.** If
+/-- *The base has no more homotopy than the total space and the fibre one degree down.* If
 `π_{n+1}(E, e)` and `π_n(F, f)` are trivial, then so is `π_{n+1}(B, b)`. -/
 theorem subsingleton_base (he : i f = e) (hE : Subsingleton (π_ (n + 1) E e))
     (hF : Subsingleton (π_ n F f)) : Subsingleton (π_ (n + 1) B b) :=
   S.subsingleton_base_of_equiv (finSuccEquiv n) he hE hF
 
-/-- **An injective inclusion of the fibre makes the projection surjective one degree up.** If
+/-- *An injective inclusion of the fibre makes the projection surjective one degree up.* If
 `π_n(F) → π_n(E)` is injective, then `π_{n+1}(E) → π_{n+1}(B)` is surjective. -/
 theorem surjective_map_proj_of_injective_map_incl (he : i f = e)
     (h : Injective (HomotopyGroup.map (N := Fin n) i he)) :
     Surjective (HomotopyGroup.map (N := Fin (n + 1)) p (S.proj_eq he)) :=
   S.surjective_map_proj_of_injective_map_incl_of_equiv (finSuccEquiv n) he h
 
-/-- **A surjective projection makes the inclusion of the fibre injective one degree down.** If
+/-- *A surjective projection makes the inclusion of the fibre injective one degree down.* If
 `π_{n+1}(E) → π_{n+1}(B)` is surjective, then `π_n(F) → π_n(E)` is injective, `n ≥ 1`. -/
 theorem injective_map_incl_of_surjective_map_proj [NeZero n] (he : i f = e)
     (h : Surjective (HomotopyGroup.map (N := Fin (n + 1)) p (S.proj_eq he))) :
@@ -719,12 +719,12 @@ end Nat
 /-! ### Connectivity -/
 
 include S in
-/-- **The inclusion of the fibre over an `n`-connected base is an `n`-connected map.** If
+/-- *The inclusion of the fibre over an `n`-connected base is an `n`-connected map.* If
 `π_k(B, b)` is trivial for every `k ≤ n` (for `k = 0` this says that `B` is path-connected), then
 `i : F → E` induces bijections on `π_k` for `k < n` and surjections on `π_n`, at every base point,
 and every point of `E` is joined to the fibre.
 
-Proof: `i` is the inclusion of the fibre $p^{-1}(b)$ after the homeomorphism
+Proof: `i` is the inclusion of the fibre $`p^{-1}(b)` after the homeomorphism
 `S.fiberHomeomorph` of `F` with it. The inclusion of the fibre is `n`-connected
 (`TauCeti.TopCat.isNConnected_fiberι_of_mem_serreFibrations`, TauCeti, from the long exact
 sequence), a homeomorphism is a weak homotopy equivalence, and `n`-connected maps compose. -/
@@ -742,7 +742,7 @@ end IsFiberSequence
 
 /-! ### The fibre of a Serre fibration -/
 
-/-- **A Serre fibration and the inclusion of its fibre form a fibre sequence.** -/
+/-- *A Serre fibration and the inclusion of its fibre form a fibre sequence.* -/
 theorem TopCat.isFiberSequence_fiberι {E B : TopCat.{u}} {p : E ⟶ B}
     (hp : TopCat.serreFibrations p) (b : B) :
     IsFiberSequence (p.fiberι b).hom p.hom b where
@@ -772,8 +772,8 @@ lemma TopCat.boundaryOf_fiberι {E B : TopCat.{u}} {p : E ⟶ B} (hp : TopCat.se
 the base point of the fibre and of the total space: the equation `(p.fiberι b).hom e = e.val`,
 which the general forms ask for, is supplied here once. -/
 
-/-- **Exactness at the base, for the fibre of a Serre fibration.** For a point `e` of the fibre
-$p^{-1}(b)$, the sequence $\pi_M(E, e) \to \pi_M(B, b) \to \pi_N(p^{-1}(b), e)$ of groups is
+/-- *Exactness at the base, for the fibre of a Serre fibration.* For a point `e` of the fibre
+$`p^{-1}(b)`, the sequence $`\pi_M(E, e) \to \pi_M(B, b) \to \pi_N(p^{-1}(b), e)` of groups is
 exact. -/
 theorem TopCat.mulExact_proj_boundaryOf_fiberι {E B : TopCat.{u}} {p : E ⟶ B}
     (hp : TopCat.serreFibrations p) {b : B} (e : p.fiber b) {M N : Type*} [Finite N]
@@ -783,8 +783,8 @@ theorem TopCat.mulExact_proj_boundaryOf_fiberι {E B : TopCat.{u}} {p : E ⟶ B}
   (TopCat.isFiberSequence_fiberι hp b).mulExact_proj_boundaryOf
     (_root_.TopCat.Hom.fiberι_apply p b e)
 
-/-- **A surjective boundary map makes the projection of a Serre fibration injective.** If
-$\pi_M(B, b) \to \pi_N(p^{-1}(b), e)$ is surjective, then $\pi_N(E, e) \to \pi_N(B, b)$ is
+/-- *A surjective boundary map makes the projection of a Serre fibration injective.* If
+$`\pi_M(B, b) \to \pi_N(p^{-1}(b), e)` is surjective, then $`\pi_N(E, e) \to \pi_N(B, b)` is
 injective, `N` nonempty. -/
 theorem TopCat.injective_map_proj_of_surjective_boundaryOf_fiberι {E B : TopCat.{u}} {p : E ⟶ B}
     (hp : TopCat.serreFibrations p) {b : B} (e : p.fiber b) {M N : Type*} [Finite N]
@@ -794,9 +794,9 @@ theorem TopCat.injective_map_proj_of_surjective_boundaryOf_fiberι {E B : TopCat
   (TopCat.isFiberSequence_fiberι hp b).injective_map_proj_of_surjective_boundaryOf
     (_root_.TopCat.Hom.fiberι_apply p b e) h
 
-/-- **An injective inclusion of the fibre makes the projection of a Serre fibration surjective
-one degree up.** If $\pi_n(p^{-1}(b), e) \to \pi_n(E, e)$ is injective, then
-$\pi_{n+1}(E, e) \to \pi_{n+1}(B, b)$ is surjective. -/
+/-- *An injective inclusion of the fibre makes the projection of a Serre fibration surjective
+one degree up.* If $`\pi_n(p^{-1}(b), e) \to \pi_n(E, e)` is injective, then
+$`\pi_{n+1}(E, e) \to \pi_{n+1}(B, b)` is surjective. -/
 theorem TopCat.surjective_map_proj_of_injective_map_fiberι {E B : TopCat.{u}} {p : E ⟶ B}
     (hp : TopCat.serreFibrations p) {b : B} (e : p.fiber b) {n : ℕ}
     (h : Injective (HomotopyGroup.map (N := Fin n) (p.fiberι b).hom
@@ -806,7 +806,7 @@ theorem TopCat.surjective_map_proj_of_injective_map_fiberι {E B : TopCat.{u}} {
   (TopCat.isFiberSequence_fiberι hp b).surjective_map_proj_of_injective_map_incl
     (_root_.TopCat.Hom.fiberι_apply p b e) h
 
-/-- **A covering map and the inclusion of its fibre form a fibre sequence.** -/
+/-- *A covering map and the inclusion of its fibre form a fibre sequence.* -/
 theorem TopCat.isFiberSequence_fiberι_of_isCoveringMap {E B : TopCat.{u}} {p : E ⟶ B}
     (hp : IsCoveringMap p) (b : B) : IsFiberSequence (p.fiberι b).hom p.hom b :=
   TopCat.isFiberSequence_fiberι (_root_.IsCoveringMap.mem_serreFibrations hp) b

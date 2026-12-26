@@ -86,7 +86,7 @@ namespace MotSpaceFtOn
 
 open SPsh PtSSet SSet.KanComplex
 
-/-- **Extensions to the fibrant replacement agree on homotopy groups**: two maps from the fibrant
+/-- *Extensions to the fibrant replacement agree on homotopy groups*: two maps from the fibrant
 replacement of `X` to a fibrant pointed space that agree on `X` induce the same map of the
 presheaves of homotopy groups. They are joined by a path that is constant on `X`, so at the base
 point. -/
@@ -118,7 +118,7 @@ theorem suspensionPiMap_eq_of_lift {E E' : MotSpaceFtOn S} (σ : (circle S ⊗ E
     (piGrpMap_eq_of_toFibrantReplacement_comp_eq (suspensionLift σ) l
       ((toFibrantReplacement_suspensionLift σ).trans hl.symm) n)
 
-/-- **The suspension map does not depend on the chosen extension**: `motivicSuspension σ n w` is
+/-- *The suspension map does not depend on the chosen extension*: `motivicSuspension σ n w` is
 computed by any extension `l : R E ⟶ Ω^{2,1} R E'` of the adjoint of `σ` followed by `E' ⟶ R E'`. -/
 theorem motivicSuspension_eq_of_lift {E E' : MotSpaceFtOn S} (σ : (circle S ⊗ E) ⊗ gm S ⟶ E')
     (l : E.fibrantReplacement ⟶ loopsP1 E'.fibrantReplacement)

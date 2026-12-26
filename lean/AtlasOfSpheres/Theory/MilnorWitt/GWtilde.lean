@@ -13,7 +13,7 @@ statements name; that it is `[ℙ¹, ℙ¹]_{𝔸¹,*}` is their content, not pa
 
 Sources, all read for this file:
 
-* Morel, *`𝔸¹`-algebraic topology over a field*, ms Theorem 6.36 (p. 226): a short exact sequence
+* Morel, _`𝔸¹`-algebraic topology over a field_, ms Theorem 6.36 (p. 226): a short exact sequence
   `0 → kˣ/(±1) → [ℙ¹, ℙ¹] → GW(k) → 0` of abelian groups.
 * ms Remark 6.37 (p. 227), attributed to J. Lannes and stated without proof: as a ring,
   `[ℙ¹, ℙ¹]` is the fibre product of `GW(k)` and `ℤ ⊕ kˣ` over `ℤ ⊕ kˣ/2`, the map from `GW(k)`
@@ -62,7 +62,7 @@ private theorem two_nsmul_squareClass (q : SquareClassGroup k) : 2 • q = 0 := 
   rw [← map_nsmul]
   exact (squareClass_eq_zero_iff _).mpr ⟨a.toMul, sq a.toMul⟩
 
-/-! ### The representation
+/-! ## The representation
 
 The abelian group `ℤ × ℤ/2 × U × V`, where `U` stands for `kˣ` and `V`, of exponent `2`, for
 `kˣ/kˣ²`, with the operator `discEta`, standing for `η`, and the operators `discSym a`, standing for
@@ -170,7 +170,7 @@ private theorem discValue_form (a : kˣ) : discValue ι hι s hV (form a) = s (�
 end Lift
 
 variable (k) in
-/-- **The discriminant** `K^{MW}_*(k) → kˣ/kˣ²`, an additive map with `⟨a⟩ ↦ a` (`disc_form`). On
+/-- *The discriminant* `K^{MW}_*(k) → kˣ/kˣ²`, an additive map with `⟨a⟩ ↦ a` (`disc_form`). On
 `K^{MW}_0(k)`, which the forms `⟨a⟩` generate, it is the determinant of a form. -/
 def disc : MilnorWittK k →+ SquareClassGroup k :=
   discValue (U := Additive kˣ) (V := SquareClassGroup k) Additive.ofMul (fun _ _ ↦ rfl)
@@ -184,7 +184,7 @@ end MilnorWittK
 
 open MilnorWittK
 
-/-! ### The group -/
+/-! ## The group -/
 
 variable (k : Type u) [Field k]
 
@@ -194,7 +194,7 @@ def gwTildeSubgroup : AddSubgroup (degree k 0 × Additive kˣ) :=
     (((disc k).comp (degree k 0).subtype).comp (AddMonoidHom.fst _ _))
     ((squareClass k).comp (AddMonoidHom.snd _ _))
 
-/-- **`GW~(k)`**: the fibre product `GW(k) ×_{kˣ/kˣ²} kˣ` of `GW(k) = K^{MW}_0(k)`, by the
+/-- *`GW~(k)`*: the fibre product `GW(k) ×_{kˣ/kˣ²} kˣ` of `GW(k) = K^{MW}_0(k)`, by the
 discriminant, and `kˣ`, by the square class. The group that Morel's Theorem 6.36 and Remark 6.37
 (Lannes) and Cazanave's Theorems 3.23 and 3.24 give for `[ℙ¹, ℙ¹]_{𝔸¹,*}`; see the module
 documentation. A real definition. -/
@@ -278,14 +278,14 @@ theorem range_ofUnit : (ofUnit k).range = (toDegreeZero k).ker := by
       Subtype.ext (Prod.ext rfl (congrArg Additive.ofMul (hw.trans (sq w).symm).symm))⟩
 
 variable (k) in
-/-- **The short exact sequence** `0 → kˣ/(±1) → GW~(k) → GW(k) → 0`, of the shape of Morel's
+/-- *The short exact sequence* `0 → kˣ/(±1) → GW~(k) → GW(k) → 0`, of the shape of Morel's
 Theorem 6.36. -/
 theorem exact :
     Function.Injective (ofUnit k) ∧ Function.Surjective (toDegreeZero k) ∧
       (ofUnit k).range = (toDegreeZero k).ker :=
   ⟨ofUnit_injective, toDegreeZero_surjective, range_ofUnit⟩
 
-/-! ### When every unit is a square -/
+/-! ## When every unit is a square -/
 
 /-- If every unit is a square, `K^{MW}_0(k) ≅ ℤ` by the rank. -/
 private def rankEquivOfIsSquare (h : ∀ a : kˣ, IsSquare a) : degree k 0 ≃+ ℤ :=
@@ -309,7 +309,7 @@ private def rankEquivOfIsSquare (h : ∀ a : kˣ, IsSquare a) : degree k 0 ≃+ 
     right_inv := fun n ↦ map_intCast rank n
     map_add' := fun x y ↦ map_add rank (x : MilnorWittK k) y }
 
-/-- **If every unit of `k` is a square, `GW~(k) ≅ ℤ × kˣ`**, by rank and unit. -/
+/-- *If every unit of `k` is a square, `GW~(k) ≅ ℤ × kˣ`*, by rank and unit. -/
 def equivProdOfIsSquare (h : ∀ a : kˣ, IsSquare a) : GWtilde k ≃+ ℤ × Additive kˣ :=
   have hzero : ∀ q : SquareClassGroup k, q = 0 := fun q ↦ by
     obtain ⟨a, rfl⟩ := squareClass_surjective q

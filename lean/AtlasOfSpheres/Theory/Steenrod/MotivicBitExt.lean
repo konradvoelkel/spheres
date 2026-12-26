@@ -85,7 +85,7 @@ theorem cmotCertificate_card (s t : ℕ) (ht : t ≤ 30) :
       List.count_eq_zero_of_not_mem fun h ↦ hs (by have := h3 _ h; omega)]
     exact ⟨rfl, rfl⟩
 
-/-- **`Extˢ,ᵗ` over the ℂ-motivic Steenrod algebra for `t ≤ 30` and all `s`**: a copy of `𝔽₂[τ]` for
+/-- *`Extˢ,ᵗ` over the ℂ-motivic Steenrod algebra for `t ≤ 30` and all `s`*: a copy of `𝔽₂[τ]` for
 each entry `(s, t)` of `extCPlaces30`, a copy of `𝔽₂[τ]/τ` for each one of `extCTorsionPlaces30`. -/
 theorem nonempty_extC_table_cmot (s t : ℕ) (ht : t ≤ 30) : Nonempty (ExtC s t ≃ₗ[F2τ]
     (Fin (extCPlaces30.count (s, t)) → F2τ) ×

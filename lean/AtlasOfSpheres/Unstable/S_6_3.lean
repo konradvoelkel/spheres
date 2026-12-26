@@ -11,44 +11,44 @@ namespace AtlasOfSpheres.Unstable
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: pi_4_0_of_s_6_3  sha256:4b3f9caf6a7ea4f6
-/-- Atlas `pi_4_0_of_s_6_3`: Stabilization of $\pi_4((\mathbb{P}^1)^{\wedge3})$.
-Status proved; verification citation_checked; base perfect field k (requires: char_ne_2).
-Value: stable pi_{-2,-3}.
-See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_4_0_of_s_6_3/ -/
+-- ATLAS-STUB-BEGIN: pi_4_0_of_s_6_3  sha256:15dbc80c948a86e8
+/-- Atlas `pi_4_0_of_s_6_3`: Stabilization of $`\pi_4((\mathbb{P}^1)^{\wedge3})`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `stable pi_{-2,-3}`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/pi_4_0_of_s_6_3/). -/
 theorem pi_4_0_of_s_6_3 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) :
     AbSheaf.Iso (UnstablePi k (MotSphere k 6 3) 4 0) (StablePi k (-2) (-3)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: pi_4_0_of_s_6_3
 
--- ATLAS-STUB-BEGIN: afw_pi_10_6_of_s_6_3  sha256:5172045f095d642d
-/-- Atlas `afw_pi_10_6_of_s_6_3`: A vanishing sheaf of $(\mathbb{P}^1)^{\wedge3}$.
-Status proved; verification citation_checked; base perfect field k (requires: char_ne_2).
+-- ATLAS-STUB-BEGIN: afw_pi_10_6_of_s_6_3  sha256:c0d339f3a7071e90
+/-- Atlas `afw_pi_10_6_of_s_6_3`: A vanishing sheaf of $`(\mathbb{P}^1)^{\wedge3}`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
 Value: 0.
-See https://spheres.konradvoelkel.com/motivic-unstable/e/afw_pi_10_6_of_s_6_3/ -/
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/afw_pi_10_6_of_s_6_3/). -/
 theorem afw_pi_10_6_of_s_6_3 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) :
     AbSheaf.Iso (UnstablePi k (MotSphere k 6 3) 10 6) (ZeroSheaf k) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: afw_pi_10_6_of_s_6_3
 
--- ATLAS-STUB-BEGIN: afw_pi_4_0_of_s_6_3  sha256:9cfc702039d24ca8
-/-- Atlas `afw_pi_4_0_of_s_6_3`: $\pi_4$ of $(\mathbb{P}^1)^{\wedge3}$.
-Status proved; verification citation_checked; base perfect field k (requires: char_ne_2, char_ne_3).
-Value: K^M_5/24 . GW^3_4.
-See https://spheres.konradvoelkel.com/motivic-unstable/e/afw_pi_4_0_of_s_6_3/ -/
+-- ATLAS-STUB-BEGIN: afw_pi_4_0_of_s_6_3  sha256:a89685734dfc1cae
+/-- Atlas `afw_pi_4_0_of_s_6_3`: $`\pi_4` of $`(\mathbb{P}^1)^{\wedge3}`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`, `char_ne_3`).
+Value: `K^M_5/24 . GW^3_4`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/afw_pi_4_0_of_s_6_3/). -/
 theorem afw_pi_4_0_of_s_6_3 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (hchar3 : ringChar k ≠ 3) :
     AbSheaf.IsExtension (AbSheaf.modN (KMSm k 5) 24) (UnstablePi k (MotSphere k 6 3) 4 0) (GWSheaf k 3 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: afw_pi_4_0_of_s_6_3
 
--- ATLAS-STUB-BEGIN: afw_pi_9_5_of_s_6_3  sha256:0ed0d0b8940988b0
-/-- Atlas `afw_pi_9_5_of_s_6_3`: $\pi_{9,5}$ of $(\mathbb{P}^1)^{\wedge3}$.
-Status proved; verification citation_checked; base perfect field k (requires: char_ne_2, char_ne_3).
+-- ATLAS-STUB-BEGIN: afw_pi_9_5_of_s_6_3  sha256:dd2814d2500a8d87
+/-- Atlas `afw_pi_9_5_of_s_6_3`: $`\pi_{9,5}` of $`(\mathbb{P}^1)^{\wedge3}`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`, `char_ne_3`).
 Value: Z/24.
-See https://spheres.konradvoelkel.com/motivic-unstable/e/afw_pi_9_5_of_s_6_3/ -/
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/afw_pi_9_5_of_s_6_3/). -/
 theorem afw_pi_9_5_of_s_6_3 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (hchar3 : ringChar k ≠ 3) :
     AbSheaf.Iso (UnstablePi k (MotSphere k 6 3) 9 5) (AbSheaf.const k (ZMod 24)) := by
 -- ATLAS-PROOF (human-owned below this line)

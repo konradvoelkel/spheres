@@ -34,8 +34,8 @@ small; the equivalence with presheaves on the site itself is `bettiPresheafEquiv
 ## Main statements
 
 * `bettiRe` preserves colimits (a left adjoint).
-* **`bettiRe` preserves binary products** (`isIso_bettiRe_prodComparison`) **and the terminal
-  object**. The proof: on presheaves of sets on `Sk × Δ` it suffices to test the product
+* *`bettiRe` preserves binary products* (`isIso_bettiRe_prodComparison`) *and the terminal
+  object*. The proof: on presheaves of sets on `Sk × Δ` it suffices to test the product
   comparison on representables (`Presheaf.isIso_prodComparison_of_uliftYoneda`,
   `ForMathlib/CategoryTheory/Limits/PresheafProdComparison.lean`); a product of representables is
   elementary, `y(U, [n]) × y(V, [m]) ≅ y(U × V) ⊠ (Δ[n] × Δ[m])`; and on elementary presheaves the
@@ -55,9 +55,9 @@ realization is for `Spec ℝ` and the `C₂`-spaces of `C2Spectrum.lean` (univer
 
 ## References
 
-* D. Dugger, *Universal homotopy theories*, Adv. Math. 164 (2001), §2 (realizations as left Kan
+* D. Dugger, _Universal homotopy theories_, Adv. Math. 164 (2001), §2 (realizations as left Kan
   extensions along the Yoneda embedding; not checked against a locator here).
-* S. Mac Lane, I. Moerdijk, *Sheaves in Geometry and Logic*, Springer, 1992, I.5 (the Yoneda
+* S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_, Springer, 1992, I.5 (the Yoneda
   extension and its right adjoint, as in mathlib).
 -/
 
@@ -95,7 +95,7 @@ instance (X : Cᵒᵖ ⥤ SSet.{u}) : PreservesColimitsOfSize.{v, v'} (tensorWit
 def simplicialMaps (X : Cᵒᵖ ⥤ SSet.{u}) : (Cᵒᵖ ⥤ SSet.{u}) ⥤ SSet.{u} :=
   Presheaf.restrictedULiftYoneda.{u} (SSet.stdSimplex ⋙ tensorWith X)
 
-/-- **Maps `K ⊗ X ⟶ Y` are maps `K ⟶ Map(X, Y)`.** The tensor with `X` is the left Kan extension
+/-- *Maps `K ⊗ X ⟶ Y` are maps `K ⟶ Map(X, Y)`.* The tensor with `X` is the left Kan extension
 of `[n] ↦ Δ[n] ⊗ X` along the Yoneda embedding, because it preserves colimits. -/
 def simplicialMapsAdjunction (X : Cᵒᵖ ⥤ SSet.{u}) : tensorWith X ⊣ simplicialMaps X :=
   have := Presheaf.isLeftKanExtension_along_uliftYoneda_of_preservesColimits
@@ -121,7 +121,7 @@ def bettiPresheafEquiv : SPsh (Spec (.of ℝ)) ≌ BettiIndexᵒᵖ ⥤ Type :=
   (equivSmallModel.{0} (SmFtSite (Spec (.of ℝ)))).op.congrLeft.trans
     (Functor.currying.trans (prodOpEquiv _ _).symm.congrLeft)
 
-/-- **The Betti realization of simplicial presheaves on `Sm/ℝ`**: the left Kan extension of the
+/-- *The Betti realization of simplicial presheaves on `Sm/ℝ`*: the left Kan extension of the
 generator along the Yoneda embedding of the index category. -/
 def bettiRe : SPsh (Spec (.of ℝ)) ⥤ C2Orbitᵒᵖ ⥤ SSet.{0} :=
   bettiPresheafEquiv.functor ⋙ uliftYoneda.{0}.leftKanExtension bettiGenSm
@@ -130,7 +130,7 @@ def bettiRe : SPsh (Spec (.of ℝ)) ⥤ C2Orbitᵒᵖ ⥤ SSet.{0} :=
 def bettiSing : (C2Orbitᵒᵖ ⥤ SSet.{0}) ⥤ SPsh (Spec (.of ℝ)) :=
   Presheaf.restrictedULiftYoneda.{0} bettiGenSm ⋙ bettiPresheafEquiv.inverse
 
-/-- **The Betti realization is left adjoint to `bettiSing`.** -/
+/-- *The Betti realization is left adjoint to `bettiSing`.* -/
 def bettiAdjunction : bettiRe ⊣ bettiSing :=
   bettiPresheafEquiv.toAdjunction.comp
     (Presheaf.restrictedULiftYonedaAdjunction.{0}
@@ -158,7 +158,7 @@ def bettiGenAtIso (U : SmFtSite (Spec (.of ℝ))) :
         MonoidalCategory.whiskerLeft_id, Category.id_comp]
       exact (whisker_exchange _ _).symm)
 
-/-- **The right adjoint of the realization at `U` is `Map(A U, -)`.** -/
+/-- *The right adjoint of the realization at `U` is `Map(A U, -)`.* -/
 def bettiSingEvalIso (U : SmFtSite (Spec (.of ℝ))) :
     bettiSing ⋙ (evaluation _ _).obj (op U) ≅ simplicialMaps (bettiGen.obj U) :=
   (NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ rfl) :
@@ -167,7 +167,7 @@ def bettiSingEvalIso (U : SmFtSite (Spec (.of ℝ))) :
     Functor.isoWhiskerLeft uliftYoneda.{0}
       ((Functor.whiskeringLeft _ _ _).mapIso (NatIso.op (bettiGenAtIso U).symm))
 
-/-- **The realization of a representable: `Re(F_U K) ≅ K ⊗ A U`**, naturally in the simplicial set
+/-- *The realization of a representable: `Re(F_U K) ≅ K ⊗ A U`*, naturally in the simplicial set
 `K`, where `F_U K = K ⊗ y U` is the left adjoint of evaluation at `U`. Both sides are left adjoints,
 of `Y ↦ (bettiSing Y)(U)` and of `Map(A U, -)`, which agree (`bettiSingEvalIso`). -/
 def bettiReRepIso (U : SmFtSite (Spec (.of ℝ))) :
@@ -185,7 +185,7 @@ abbrev bettiSkEquiv : SmFtSite (Spec (.of ℝ)) ≌ SmFtSite.Sk (Spec (.of ℝ))
 abbrev bettiLan : (BettiIndexᵒᵖ ⥤ Type) ⥤ C2Orbitᵒᵖ ⥤ SSet.{0} :=
   uliftYoneda.{0}.leftKanExtension bettiGenSm
 
-/-- **The elementary presheaf `y W ⊠ K`** on `Sk × Δ`, for an object `W` of the site and a
+/-- *The elementary presheaf `y W ⊠ K`* on `Sk × Δ`, for an object `W` of the site and a
 simplicial set `K`: at `(V, [n])` the pairs of a map `sk V ⟶ W` and an `n`-simplex of `K`. -/
 def bettiExt : SmFtSite (Spec (.of ℝ)) ⥤ SSet.{0} ⥤ BettiIndexᵒᵖ ⥤ Type :=
   yoneda ⋙
@@ -217,7 +217,7 @@ def bettiExtYonedaEquiv (W : SmFtSite (Spec (.of ℝ))) (k : SimplexCategory)
     obtain ⟨⟨a, b⟩⟩ := q
     exact ULift.ext (Prod.ext (Equiv.apply_symm_apply _ a) rfl)
 
-/-- **The elementary presheaf on a simplex is representable**: `y W ⊠ Δ[k] ≅ y (W, [k])`, through
+/-- *The elementary presheaf on a simplex is representable*: `y W ⊠ Δ[k] ≅ y (W, [k])`, through
 the small model, naturally in `W` and `[k]`. -/
 def bettiExtYoneda : Functor.uncurry.obj (bettiExt ⋙ (Functor.whiskeringLeft _ _ _).obj
       SSet.stdSimplex) ≅ bettiSkEquiv.functor.prod (𝟭 _) ⋙ uliftYoneda.{0} :=
@@ -238,7 +238,7 @@ def bettiGenSmIso : bettiSkEquiv.functor.prod (𝟭 _) ⋙ bettiGenSm ≅
   Functor.isoWhiskerRight (NatIso.prod (Functor.isoWhiskerRight bettiSkEquiv.unitIso.symm bettiGen)
     (Iso.refl SSet.stdSimplex)) (Functor.uncurry.obj (tensorBifunctor C2Orbit).flip)
 
-/-- **The realization of the elementary presheaves on simplices**:
+/-- *The realization of the elementary presheaves on simplices*:
 `Re(y W ⊠ Δ[k]) ≅ Δ[k] ⊗ A W`, naturally in `W` and `[k]`. -/
 def bettiExtSimplexIso : Functor.uncurry.obj (bettiExt ⋙ (Functor.whiskeringLeft _ _ _).obj
       SSet.stdSimplex) ⋙ bettiLan ≅
@@ -304,7 +304,7 @@ lemma bettiExtHomAt_naturality {W W' : SmFtSite (Spec (.of ℝ))} (h : W ⟶ W')
     (𝟙 _) _ _ (NatTrans.ext (funext fun k ↦ ?_))
   simpa [bettiExtHomAt_app_simplex] using bettiExtSimplexIsoAt_naturality h k
 
-/-- **The realization of the elementary presheaves**: `Re(y W ⊠ K) ≅ K ⊗ A W`, naturally in the
+/-- *The realization of the elementary presheaves*: `Re(y W ⊠ K) ≅ K ⊗ A W`, naturally in the
 object `W` of the site and the simplicial set `K`. -/
 def bettiExtIso : bettiExt ⋙ (Functor.whiskeringRight _ _ _).obj bettiLan ≅ bettiTensor :=
   NatIso.ofComponents (fun W ↦ asIso (bettiExtHomAt W)) bettiExtHomAt_naturality
@@ -337,7 +337,7 @@ instance (U V : SmFtSite (Spec (.of ℝ))) (K K' : SSet.{0}) :
         (Prod.ext (SmFtSite.hom_ext (pullback.lift_snd _ _ _)) rfl)⟩
 
 open CartesianMonoidalCategory in
-/-- **The generator preserves products**: `A(U × V) ⟶ A U ⊗ A V` is an isomorphism. -/
+/-- *The generator preserves products*: `A(U × V) ⟶ A U ⊗ A V` is an isomorphism. -/
 instance isIso_bettiGen_lift (U V : SmFtSite (Spec (.of ℝ))) :
     IsIso (lift (bettiGen.map (SmFtSite.prodFst U V)) (bettiGen.map (SmFtSite.prodSnd U V))) := by
   have h := (isLimitMapConeBinaryFanEquiv bettiGen _ _)
@@ -477,7 +477,7 @@ instance (X Y : BettiIndexᵒᵖ ⥤ Type) :
     IsIso (CartesianMonoidalCategory.prodComparison bettiLan X Y) :=
   Presheaf.isIso_prodComparison_of_uliftYoneda bettiLan (fun _ _ ↦ inferInstance) X Y
 
-/-- **The Betti realization preserves binary products**: `Re(X × Y) ⟶ Re X × Re Y` is an
+/-- *The Betti realization preserves binary products*: `Re(X × Y) ⟶ Re X × Re Y` is an
 isomorphism for all simplicial presheaves `X`, `Y` on `Sm/ℝ`. -/
 instance isIso_bettiRe_prodComparison (X Y : SPsh (Spec (.of ℝ))) :
     IsIso (CartesianMonoidalCategory.prodComparison bettiRe X Y) := by
@@ -529,13 +529,13 @@ def isTerminalBettiExtBase :
       { default := (h₁.toInhabited.default, h₂.toInhabited.default)
         uniq := fun p ↦ Prod.ext (h₁.uniq p.1) (h₂.uniq p.2) }
 
-/-- **The Betti realization of the point is the point**: `Re(*)` is terminal. -/
+/-- *The Betti realization of the point is the point*: `Re(*)` is terminal. -/
 def isTerminalBettiRe : IsTerminal (bettiRe.obj (𝟙_ (SPsh (Spec (.of ℝ))))) :=
   isTerminalBettiTensorBase.ofIso (((asIso (bettiExtHomAt (ftBase (.of ℝ)))).app _).symm ≪≫
     bettiLan.mapIso (isTerminalBettiExtBase.uniqueUpToIso (IsTerminal.isTerminalObj
       bettiPresheafEquiv.functor _ CartesianMonoidalCategory.isTerminalTensorUnit)))
 
-/-- **The Betti realization preserves the terminal object.** -/
+/-- *The Betti realization preserves the terminal object.* -/
 instance : PreservesLimit (Functor.empty.{0} (SPsh (Spec (.of ℝ)))) bettiRe :=
   preservesLimit_of_preserves_limit_cone CartesianMonoidalCategory.isTerminalTensorUnit
     ((isLimitMapConeEmptyConeEquiv bettiRe _).symm isTerminalBettiRe)

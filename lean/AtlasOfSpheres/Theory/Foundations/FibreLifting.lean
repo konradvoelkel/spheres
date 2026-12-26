@@ -100,7 +100,7 @@ lemma isIso_preimageMapOver_pullback (p : E ⟶ B) (g : B' ⟶ B) (w : B') :
 
 end Over
 
-/-- **The relative Serre theorem in low degrees**: over a simply connected base, with
+/-- *The relative Serre theorem in low degrees*: over a simply connected base, with
 path-connected fibres without homology in the degrees `1, …, m - 1`, the map
 `Hₖ(E, p⁻¹(b)) ⟶ Hₖ(B, b)` is an isomorphism for `k ≤ m + 1`. -/
 theorem isIso_relMap {R : Type u} [Ring R] {E B : TopCat.{u}} {p : E ⟶ B} [SimplyConnectedSpace B]
@@ -234,7 +234,7 @@ lemma injective_map_of_mono_hurewicz {F E : TopCat.{0}} (i : F ⟶ E) {m : ℕ} 
   simp only [HomotopyGroup.hurewicz_map] at h
   exact h
 
-/-- **The case of a Serre fibration.** Let `q : E → Y` be an `(m + 2)`-connected Serre fibration,
+/-- *The case of a Serre fibration.* Let `q : E → Y` be an `(m + 2)`-connected Serre fibration,
 `Y` simply connected. A map `g : Sᵐ⁺³ → Y` that is zero on `Hₘ₊₃` lifts to `E` up to homotopy.
 Pull `q` back along `g`: the fibre of the base change is `(m + 1)`-connected and, as `g` is zero on
 `Hₘ₊₃`, it is injective on `Hₘ₊₂` into the total space (`mono_fibre_pullback`), so by Hurewicz on
@@ -280,7 +280,7 @@ theorem exists_map_eq_of_homology_eq_zero_of_serreFibration {E Y : Type} [Topolo
   exact ⟨HomotopyGroup.map (TopCat.pullbackSnd g' p).hom rfl a',
     h₂.trans (h₃.symm.trans (congrArg _ ha'))⟩
 
-/-- **One step past the edge.** Let `f : X → Y` be `(m + 2)`-connected, `Y` simply connected. A map
+/-- *One step past the edge.* Let `f : X → Y` be `(m + 2)`-connected, `Y` simply connected. A map
 `g : Sᵐ⁺³ → Y` that is zero on `Hₘ₊₃` represents a class in the image of `πₘ₊₃(X)`: replace `f` by
 the endpoint fibration of its mapping-path space and apply
 `exists_map_eq_of_homology_eq_zero_of_serreFibration`. -/

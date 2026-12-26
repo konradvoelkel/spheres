@@ -19,15 +19,15 @@ so this file takes the `ℙ¹`-suspension map apart:
   `σ : E ∧ 𝔾ₘ ⟶ E'`: the map that an extension `R E ⟶ hofib (R E'(𝔾ₘ × -) ⟶ R E')` of the adjoint
   of `σ` induces (`MotSpaceFtOn.gmSuspensionLift`), followed by
   `π_{n+1}(hofib) ≅ ker (π_{n+1} R E'(𝔾ₘ × -) ⟶ π_{n+1} R E')` (`MotSpaceFtOn.gmFiberPiMap`).
-* `MotSpaceFtOn.motivicSuspension_eq_circle_comp_gm`: **the `ℙ¹`-suspension map of
-  `(φ ▷ 𝔾ₘ) ≫ ψ` is the simplicial suspension of `φ` followed by the `𝔾ₘ`-suspension of `ψ`**
+* `MotSpaceFtOn.motivicSuspension_eq_circle_comp_gm`: *the `ℙ¹`-suspension map of
+  `(φ ▷ 𝔾ₘ) ≫ ψ` is the simplicial suspension of `φ` followed by the `𝔾ₘ`-suspension of `ψ`*
   (two extensions to the fibrant replacement agree on homotopy groups, `MotivicLiftUnique.lean`).
   For the spheres: `MotSpaceFtOn.motivicSuspension_sphereStructureMap`, with the structure maps
   `MotSpaceFtOn.sphereCircleMap : S¹ ∧ S^{d+q,q} ⟶ S^{d+1+q,q}` and
   `MotSpaceFtOn.sphereGmMap : S^{d+q,q} ∧ 𝔾ₘ ⟶ S^{d+q+1,q+1}`, both an associativity of the smash
   product.
 * `motivicStabilization S d q n b s w : π_{n+1+b,b}(S^{d+q,q}) ⟶ π_{s,w}(𝟙)` for
-  `s - w = n + 1 - d` and `w = b - q`: **the stabilization**. It suspends `M - d` times by `S¹`,
+  `s - w = n + 1 - d` and `w = b - q`: *the stabilization*. It suspends `M - d` times by `S¹`,
   then `M - q` times by `𝔾ₘ`, to the term `π_{s+2M,w+M}(S^{2M,M})` of the sequence of `π_{s,w}`
   (`M = motivicStabIndex`, at least the start of that sequence, `d` and `q`), sheafifies and
   includes the term into the colimit. `motivicStab` of `Core.lean` is its map on the sections
@@ -117,7 +117,7 @@ lemma toFibrantReplacement_circle_gm_lift {E E'' E' : MotSpaceFtOn S} (φ : circ
   refine (gmHomotopyFiberLift_congr ((whiskerRight_comp_gmAdjoint φ _).symm.trans
     (congrArg gmAdjoint (Category.assoc _ _ _).symm)) _)
 
-/-- **The `ℙ¹`-suspension map is the simplicial suspension followed by the `𝔾ₘ`-suspension.** -/
+/-- *The `ℙ¹`-suspension map is the simplicial suspension followed by the `𝔾ₘ`-suspension.* -/
 theorem motivicSuspension_eq_circle_comp_gm {E E'' E' : MotSpaceFtOn S} (φ : circle S ⊗ E ⟶ E'')
     (ψ : E'' ⊗ gm S ⟶ E') (n w : ℕ) :
     motivicSuspension (φ ▷ gm S ≫ ψ) n w = circleSuspension φ n w ≫ gmSuspension ψ (n + 1) w := by
@@ -164,8 +164,8 @@ lemma sphereStructureMap_eq (d q : ℕ) :
     sphereStructureMap S d q = sphereCircleMap S d q ▷ gm S ≫ sphereGmMap S (d + 1) q :=
   NatTrans.ext (funext fun _ ↦ rfl)
 
-/-- **The maps of the sequence behind `StablePi` are the simplicial suspension followed by the
-`𝔾ₘ`-suspension.** -/
+/-- *The maps of the sequence behind `StablePi` are the simplicial suspension followed by the
+`𝔾ₘ`-suspension.* -/
 theorem motivicSuspension_sphereStructureMap (d q n w : ℕ) :
     motivicSuspension (sphereStructureMap S d q) n w =
       circleSuspension (sphereCircleMap S d q) n w ≫
@@ -214,7 +214,7 @@ theorem motivicStab_indices (d q n b : ℕ) (s w : ℤ) (hs : (n : ℤ) + 1 - d 
   omega
 
 variable (S) in
-/-- **The stabilization on the presheaves of groups**: `π_{n+1+b,b}(S^{d+q,q})` to the term
+/-- *The stabilization on the presheaves of groups*: `π_{n+1+b,b}(S^{d+q,q})` to the term
 `π_{s+2M,w+M}(S^{2M,M})` of the sequence of `π_{s,w}`, for `s - w = n + 1 - d` and `w = b - q`:
 `M - d` simplicial suspensions, then `M - q` suspensions by `𝔾ₘ` (`M = motivicStabIndex`). -/
 def motivicStabPresheaf (d q n b : ℕ) (s w : ℤ) (hs : (n : ℤ) + 1 - d = s - w)
@@ -231,7 +231,7 @@ def motivicStabPresheaf (d q n b : ℕ) (s w : ℤ) (hs : (n : ℤ) + 1 - d = s 
       rw [h1, h2, h3, h4])
 
 variable (S) in
-/-- **The stabilization** `π_{a,b}(S^{p,q}) ⟶ π_{s,w}(𝟙)` of the motivic homotopy sheaves, for
+/-- *The stabilization* `π_{a,b}(S^{p,q}) ⟶ π_{s,w}(𝟙)` of the motivic homotopy sheaves, for
 `d = p - q`, `n = a - b - 1`, `s - w = n + 1 - d` and `w = b - q`: the suspensions of
 `motivicStabPresheaf`, sheafified, followed by the inclusion into the colimit. -/
 def motivicStabilization (d q n b : ℕ) (s w : ℤ) (hs : (n : ℤ) + 1 - d = s - w)

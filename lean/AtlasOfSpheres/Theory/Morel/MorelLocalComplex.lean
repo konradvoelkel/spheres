@@ -6,8 +6,8 @@ import AtlasOfSpheres.Theory.Morel.MorelDatum
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Morel's (1.5), (1.7), the surjectivity of Lemma 1.43 and the axiom (B5) (*`𝔸¹`-algebraic topology
-over a field*, manuscript, pp. 52–55; the groups `H¹_y`, p. 31), phrased with rings: his local
+Morel's (1.5), (1.7), the surjectivity of Lemma 1.43 and the axiom (B5) (_`𝔸¹`-algebraic topology
+over a field_, manuscript, pp. 52–55; the groups `H¹_y`, p. 31), phrased with rings: his local
 smooth `k`-scheme `X` of dimension two is `Spec A` for a regular local ring `A` of dimension two
 that is essentially of finite type and formally smooth over `k`.
 
@@ -22,17 +22,17 @@ that is essentially of finite type and formally smooth over `k`.
   without `y₀`.
 * `ResidueTheory.H1 y F n = M_n(F) / M_n(O_y)`, isomorphic to `M_{n-1}(κ(y))` by a residue
   (`H1Equiv`); `residueSum`, the sum of the residues; `H2`, its cokernel; so
-  `0 → M(A) → M(F) → ⊕_y H¹_y → H² → 0` is exact (**(1.5)**; `ker_residueSum`,
+  `0 → M(A) → M(F) → ⊕_y H¹_y → H² → 0` is exact (*(1.5)*; `ker_residueSum`,
   `exact_residueSum_boundarySum`, `boundarySum_surjective`).
-* `ResidueTheory.residueSumAway y₀`: **(1.7)**, on `M(F)` (its kernel contains `M(A)`).
+* `ResidueTheory.residueSumAway y₀`: *(1.7)*, on `M(F)` (its kernel contains `M(A)`).
 * `ResidueTheory.Lemma143At`, `ResidueTheory.B5At`: the surjectivity of (1.7), and (B5), for one
   ring `A`; `ResidueTheory.Lemma143 k`, `ResidueTheory.B5 k`: for all `A` over `k` as above.
   All four are `Prop`s, neither proved nor assumed here.
 
-**Two points where the statements differ from the manuscript** (p. 55):
+*Two points where the statements differ from the manuscript* (p. 55):
 
 * (B5) says "choose a uniformizing element `π` of `y₀` (in `O_{X,y₀}`)". Here `π` is a generator
-  of the prime ideal of `y₀` **in `A`**. For another element `π' = u π` of order one the residue is
+  of the prime ideal of `y₀` *in `A`*. For another element `π' = u π` of order one the residue is
   multiplied by `⟨ū⟩` with `ū` a non-zero element of `κ(y₀)`, which need not be a unit of
   `O_{y₀,z}`, and `⟨ū⟩` need not preserve the unramified classes. The reading here is mine.
 * `Lemma143 k` and `B5 k` ask only for those `A` whose residue field is formally smooth
@@ -50,7 +50,7 @@ needs them for Milnor–Witt and Milnor K-theory.
 
 ## References
 
-Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: (1.5) and (1.7), pp. 52–55; the groups
+Morel, _`𝔸¹`-algebraic topology over a field_, manuscript: (1.5) and (1.7), pp. 52–55; the groups
 `H¹_y`, p. 31; Lemma 1.43 and the axiom (B5), pp. 54–55. The phrasing with rings is ours.
 -/
 
@@ -67,7 +67,7 @@ namespace AtlasOfSpheres
 
 /-! ### The points of codimension one -/
 
-/-- **A point of codimension one** of `Spec A` with a discrete valuation ring as local ring: a
+/-- *A point of codimension one* of `Spec A` with a discrete valuation ring as local ring: a
 prime `p` of the domain `A` with `A_p` a discrete valuation ring. -/
 structure HeightOnePoint (A : Type*) [CommRing A] [IsDomain A] where
   /-- The prime ideal. -/
@@ -237,7 +237,7 @@ instance : IsDiscreteValuationRing (y.localRing F) :=
 instance : IsFractionRing (y.localRing F) F :=
   Localization.subalgebra.isFractionRing_ofField F _ y.asIdeal.primeCompl_le_nonZeroDivisors
 
-/-- **The valuation of a point of codimension one** on the fraction field, with values in `ℤ`. -/
+/-- *The valuation of a point of codimension one* on the fraction field, with values in `ℤ`. -/
 def valuation : Valuation F ℤᵐ⁰ :=
   (IsDiscreteValuationRing.maximalIdeal (y.localRing F)).valuation F
 
@@ -333,7 +333,7 @@ theorem exists_ord_eq_one : ∃ t : Fˣ, (y.valuation F).ord (t : F) = 1 := by
   change (y.valuation F).ord x = 1
   rw [Valuation.ord_def, valuation, hx, WithZero.log_exp, neg_neg]
 
-/-- **Recognition of the valuation**: a valuation with values in `ℤ` that is integral on `A`, is
+/-- *Recognition of the valuation*: a valuation with values in `ℤ` that is integral on `A`, is
 smaller than one exactly on the prime, and takes the order one, is the valuation of the point. -/
 theorem eq_valuation (w : Valuation F ℤᵐ⁰) (h1 : ∀ a : A, w (algebraMap A F a) ≤ 1)
     (h2 : ∀ a : A, w (algebraMap A F a) < 1 ↔ a ∈ y.asIdeal) (t : Fˣ) (ht : w.ord (t : F) = 1) :
@@ -386,7 +386,7 @@ theorem eq_valuation (w : Valuation F ℤᵐ⁰) (h1 : ∀ a : A, w (algebraMap 
     Valuation.valuation_eq_exp_neg_ord _ ((y.valuation F).ne_zero_iff.2 hx), key x hx, he,
     mul_one]
 
-/-- **A point over a point**: if `z` lies over `y` along `e : A → B`, the valuation of `z` on
+/-- *A point over a point*: if `z` lies over `y` along `e : A → B`, the valuation of `z` on
 `Frac B` extends that of `y` on `Frac A`, whatever the ramification index. -/
 theorem hasExtension {B E : Type*} [CommRing B] [IsDomain B] [Field E] [Algebra B E]
     [IsFractionRing B E] [Algebra F E] (z : HeightOnePoint B) (e : A →+* B)
@@ -475,7 +475,7 @@ theorem algebraMap_quotient_mk (a : A) :
       y.toResidueField F a :=
   rfl
 
-/-- **`κ(y)` is the fraction field of `A ⧸ p`.** -/
+/-- *`κ(y)` is the fraction field of `A ⧸ p`.* -/
 instance : IsFractionRing (A ⧸ y.asIdeal) (y.ResidueField F) := by
   have : FaithfulSMul (A ⧸ y.asIdeal) (y.ResidueField F) := by
     refine (faithfulSMul_iff_algebraMap_injective _ _).2 ((injective_iff_map_eq_zero _).2 ?_)
@@ -505,7 +505,7 @@ instance : Algebra A (y.valuation F).valuationSubring :=
   ((algebraMap A F).codRestrict (y.valuation F).valuationSubring.toSubring
     (y.valuation_algebraMap_le_one F)).toAlgebra
 
-/-- **The valuation ring of `y` is the localization of `A` at `y`.** -/
+/-- *The valuation ring of `y` is the localization of `A` at `y`.* -/
 instance : IsLocalization.AtPrime (y.valuation F).valuationSubring y.asIdeal := by
   let e : y.localRing F ≃ₐ[A] (y.valuation F).valuationSubring :=
     AlgEquiv.ofCommutes
@@ -519,7 +519,7 @@ instance : IsLocalization.AtPrime (y.valuation F).valuationSubring y.asIdeal := 
 
 variable {K : Type*} [Field K] (χ : A →+* K) (hχ : RingHom.ker χ = y.asIdeal)
 
-/-- **The reduction along `χ`**: the extension to `𝒪_y` of a homomorphism `χ : A → K` to a field
+/-- *The reduction along `χ`*: the extension to `𝒪_y` of a homomorphism `χ : A → K` to a field
 with kernel the prime of `y`. -/
 def reduction : (y.valuation F).valuationSubring →+* K :=
   IsLocalization.lift (M := y.asIdeal.primeCompl) (g := χ) fun s ↦
@@ -601,7 +601,7 @@ theorem toResidueField_closed_surjective (B : Type*) [CommRing B] [IsDomain B]
 variable (y₀ : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ y₀.asIdeal)]
   (F : Type*) [Field F] [Algebra A F] [IsFractionRing A F]
 
-/-- **The valuation of `κ(y₀)` at the closed point of the divisor** `Spec A ⧸ p₀`, when `A ⧸ p₀`
+/-- *The valuation of `κ(y₀)` at the closed point of the divisor* `Spec A ⧸ p₀`, when `A ⧸ p₀`
 is a discrete valuation ring; its unramified classes are `M(O_{y₀,z})`. -/
 def closedValuation : Valuation (y₀.ResidueField F) ℤᵐ⁰ :=
   (closed (A ⧸ y₀.asIdeal)).valuation (y₀.ResidueField F)
@@ -612,7 +612,7 @@ def toClosedResidueField :
   ((closed (A ⧸ y₀.asIdeal)).toResidueField (y₀.ResidueField F)).comp
     (Ideal.Quotient.mk y₀.asIdeal)
 
-/-- **The residue field of `A` is the residue field of the closed point of the divisor**, whatever
+/-- *The residue field of `A` is the residue field of the closed point of the divisor*, whatever
 the divisor. -/
 def closedResidueEquiv [IsLocalRing A] :
     IsLocalRing.ResidueField A ≃+*
@@ -638,7 +638,7 @@ variable (S : UnramifiedTheory.{u}) {A : Type*} [CommRing A] [IsDomain A] (F : T
   [Algebra A F] [IsFractionRing A F]
 
 variable (A) in
-/-- **`M(A) = ⋂_y M(O_y)`**: the classes of the fraction field that are unramified at every point
+/-- *`M(A) = ⋂_y M(O_y)`*: the classes of the fraction field that are unramified at every point
 of codimension one of `Spec A`. -/
 def unramifiedOn : AddSubgroup (S.obj F) :=
   ⨅ y : HeightOnePoint A, S.unramified (y.valuation F)
@@ -683,7 +683,7 @@ theorem unramified_eq_ker {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (t 
 variable {A : Type u} [CommRing A] [IsDomain A] (F : Type u) [Field F] [Algebra A F]
   [IsFractionRing A F]
 
-/-- **`H¹_y = M_n(F) / M_n(O_y)`** (p. 31). -/
+/-- *`H¹_y = M_n(F) / M_n(O_y)`* (p. 31). -/
 abbrev H1 (y : HeightOnePoint A) (n : ℤ) : Type u :=
   T.obj F n ⧸ T.unramified (y.valuation F) n
 
@@ -712,7 +712,7 @@ theorem finite_setOf_notMem_unramified {n : ℤ} (x : T.obj F n) :
   exact (T.mem_unramified_iff _ (t y) (ht y) x).2 h
 
 open Classical in
-/-- **The sum of the residues** `M_n(F) → ⊕_y H¹_y`. -/
+/-- *The sum of the residues* `M_n(F) → ⊕_y H¹_y`. -/
 def residueSum (n : ℤ) : T.obj F n →+ Π₀ y : HeightOnePoint A, T.H1 F y n where
   toFun x := DFinsupp.mk (T.finite_setOf_notMem_unramified F x).toFinset
     fun y ↦ QuotientAddGroup.mk x
@@ -744,7 +744,7 @@ theorem residueSum_apply {n : ℤ} (x : T.obj F n) (y : HeightOnePoint A) :
   · rw [Set.Finite.mem_toFinset] at hy
     exact ((QuotientAddGroup.eq_zero_iff x).2 (not_not.1 hy)).symm
 
-/-- **(1.5), at `M(F)`**: the kernel of the sum of the residues is `M(A)`. -/
+/-- *(1.5), at `M(F)`*: the kernel of the sum of the residues is `M(A)`. -/
 theorem ker_residueSum (n : ℤ) :
     (T.residueSum (A := A) F n).ker = (T.unramifiedTheory n).unramifiedOn A F := by
   ext x
@@ -762,7 +762,7 @@ theorem ker_residueSum (n : ℤ) :
     exact (QuotientAddGroup.eq_zero_iff x).2 (h y)
 
 variable (A) in
-/-- **`H²_z`**: the cokernel of the sum of the residues (Definition 1.18 and (1.5)). It is the
+/-- *`H²_z`*: the cokernel of the sum of the residues (Definition 1.18 and (1.5)). It is the
 cohomology of the closed point when `A` is local of dimension two. -/
 abbrev H2 (n : ℤ) : Type u :=
   (Π₀ y : HeightOnePoint A, T.H1 F y n) ⧸ (T.residueSum (A := A) F n).range
@@ -777,12 +777,12 @@ open Classical in
 def boundary (y : HeightOnePoint A) (n : ℤ) : T.H1 F y n →+ T.H2 A F n :=
   (T.boundarySum A F n).comp (DFinsupp.singleAddHom (fun y ↦ T.H1 F y n) y)
 
-/-- **(1.5), at `⊕_y H¹_y`**. -/
+/-- *(1.5), at `⊕_y H¹_y`*. -/
 theorem exact_residueSum_boundarySum (n : ℤ) :
     Function.Exact (T.residueSum (A := A) F n) (T.boundarySum A F n) := fun _ ↦
   QuotientAddGroup.eq_zero_iff _
 
-/-- **(1.5), at `H²_z`**. -/
+/-- *(1.5), at `H²_z`*. -/
 theorem boundarySum_surjective (n : ℤ) : Function.Surjective (T.boundarySum A F n) :=
   QuotientAddGroup.mk'_surjective _
 
@@ -827,7 +827,7 @@ theorem boundary_add_boundary_eq_zero {y₀ y₁ : HeightOnePoint A} (hne : y₀
   exact (T.exact_residueSum_boundarySum F n).apply_apply_eq_zero x
 
 open Classical in
-/-- **(1.7)**: the sum of the residues at the points other than `y₀`, as a map on `M_n(F)`. -/
+/-- *(1.7)*: the sum of the residues at the points other than `y₀`, as a map on `M_n(F)`. -/
 def residueSumAway (y₀ : HeightOnePoint A) (n : ℤ) :
     T.obj F n →+ Π₀ y : {y : HeightOnePoint A // y ≠ y₀}, T.H1 F y.val n :=
   (DFinsupp.subtypeDomainAddMonoidHom (β := fun y : HeightOnePoint A ↦ T.H1 F y n)
@@ -860,15 +860,15 @@ theorem ker_residueSumAway (y₀ : HeightOnePoint A) (n : ℤ) :
 /-! ### The surjectivity of Lemma 1.43, and the axiom (B5) -/
 
 variable (A) in
-/-- **The statement of Lemma 1.43 for one ring** (p. 54): for every point `y₀` whose divisor
+/-- *The statement of Lemma 1.43 for one ring* (p. 54): for every point `y₀` whose divisor
 `A ⧸ p₀` is a discrete valuation ring, the map (1.7) is onto. -/
 def Lemma143At : Prop :=
   ∀ (y₀ : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ y₀.asIdeal)] (n : ℤ),
     Function.Surjective (T.residueSumAway F y₀ n)
 
 variable (A) in
-/-- **The axiom (B5) for one ring** (p. 55): for a point `y₀` whose divisor is a discrete
-valuation ring and a generator `π` of its prime **in `A`**, the residues `∂_{y₀}^π` of the classes
+/-- *The axiom (B5) for one ring* (p. 55): for a point `y₀` whose divisor is a discrete
+valuation ring and a generator `π` of its prime *in `A`*, the residues `∂_{y₀}^π` of the classes
 ramified at most at `y₀` are exactly the classes of `κ(y₀)` unramified at the closed point:
 the kernel of (1.7) is `M_{n-1}(O_{y₀,z})`. -/
 def B5At : Prop :=
@@ -878,14 +878,14 @@ def B5At : Prop :=
         (T.residue (y₀.valuation F) (y₀.unit F π hπ) (y₀.ord_unit F π hπ) h) =
       T.unramified (y₀.closedValuation F) m
 
-/-- **Lemma 1.43 over `k`**: `Lemma143At` for every regular local ring `A` of dimension two that is
+/-- *Lemma 1.43 over `k`*: `Lemma143At` for every regular local ring `A` of dimension two that is
 essentially smooth over `k` and has a residue field separable over `k`. -/
 def Lemma143 (k : Type u) [Field k] : Prop :=
   ∀ (A F : Type u) [CommRing A] [IsRegularLocalRing A] [Algebra k A] [Algebra.EssFiniteType k A]
     [Algebra.FormallySmooth k A] [Field F] [Algebra A F] [IsFractionRing A F],
     ringKrullDim A = 2 → Algebra.FormallySmooth k (IsLocalRing.ResidueField A) → T.Lemma143At A F
 
-/-- **The axiom (B5) over `k`**: `B5At` for the same rings as `Lemma143`. -/
+/-- *The axiom (B5) over `k`*: `B5At` for the same rings as `Lemma143`. -/
 def B5 (k : Type u) [Field k] : Prop :=
   ∀ (A F : Type u) [CommRing A] [IsRegularLocalRing A] [Algebra k A] [Algebra.EssFiniteType k A]
     [Algebra.FormallySmooth k A] [Field F] [Algebra A F] [IsFractionRing A F],

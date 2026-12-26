@@ -42,7 +42,7 @@ coordinates, for a matrix size `n ≥ 1` that need not be written as a successor
 
 ## References
 
-* M. Mimura, H. Toda, *Topology of Lie groups, I and II*, AMS 1991, Ch. IV, (6.11) and (6.12)
+* M. Mimura, H. Toda, _Topology of Lie groups, I and II_, AMS 1991, Ch. IV, (6.11) and (6.12)
   (p. 216): the bundles `G(n) → G(n + 1) → S^{k(n+1)-1}` for `k = 1, 2, 4`.
   Read for the atlas (`docs/VERIFICATION.md`), not again for this file.
 -/
@@ -155,7 +155,7 @@ section Unitary
 variable {K : Type*} [NormedDivisionRing K] [StarRing K] [NormedAlgebra ℝ K] [StarNormSqClass K]
   {n k d : ℕ}
 
-/-- **The evaluation map `U(n) → S^{nk-1}` over `K`**, `A ↦ A e₀`: the first column of a unitary
+/-- *The evaluation map `U(n) → S^{nk-1}` over `K`*, `A ↦ A e₀`: the first column of a unitary
 matrix of size `n ≥ 1`, in the real coordinates. -/
 noncomputable def unitaryEvalMap (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k)) (hn : 0 < n)
     (h : n * k = d + 1) : C(unitary (Matrix (Fin n) (Fin n) K), Sphere d) where
@@ -180,7 +180,7 @@ lemma unitaryEvalMap_one {k' : ℕ} (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fi
   rw [Matrix.one_mulVec, realCoords_single c hc hn h]
   exact (TauCeti.coe_sphereNorthPole d).symm
 
-/-- **`U(1) → S^{k-1}` is bijective**: a unitary matrix of size `1` is a scalar of norm `1`. -/
+/-- *`U(1) → S^{k-1}` is bijective*: a unitary matrix of size `1` is a scalar of norm `1`. -/
 theorem bijective_unitaryEvalMap_one (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k))
     (h : 1 * k = d + 1) : Function.Bijective (unitaryEvalMap (n := 1) c one_pos h) :=
   (sphereCoords c h).bijective.comp (TauCeti.bijective_unitaryFirstColumn_zero K)
@@ -192,7 +192,7 @@ section SpecialUnitary
 variable {K : Type*} [NormedField K] [StarRing K] [NormedAlgebra ℝ K] [StarNormSqClass K]
   {n k d : ℕ}
 
-/-- **The evaluation map `SU(n) → S^{nk-1}` over a commutative `K`**, `A ↦ A e₀`. -/
+/-- *The evaluation map `SU(n) → S^{nk-1}` over a commutative `K`*, `A ↦ A e₀`. -/
 noncomputable def specialUnitaryEvalMap (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k)) (hn : 0 < n)
     (h : n * k = d + 1) : C(Matrix.specialUnitaryGroup (Fin n) K, Sphere d) :=
   (unitaryEvalMap c hn h).comp ⟨Submonoid.inclusion Matrix.specialUnitaryGroup_le_unitaryGroup,
@@ -204,7 +204,7 @@ lemma specialUnitaryEvalMap_one {k' : ℕ} (c : K ≃ₗᵢ[ℝ] EuclideanSpace 
     specialUnitaryEvalMap c hn h 1 = Sphere.pt d :=
   unitaryEvalMap_one c hc hn h
 
-/-- **`SU(2) → S^{2k-1}` is bijective**: `SO(2) ≅ S¹` over `ℝ`, `SU(2) ≅ S³` over `ℂ`. -/
+/-- *`SU(2) → S^{2k-1}` is bijective*: `SO(2) ≅ S¹` over `ℝ`, `SU(2) ≅ S³` over `ℂ`. -/
 theorem bijective_specialUnitaryEvalMap_two (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k))
     (h : 2 * k = d + 1) : Function.Bijective (specialUnitaryEvalMap (n := 2) c two_pos h) :=
   (sphereCoords c h).bijective.comp (TauCeti.bijective_specialUnitaryFirstColumn_one K)

@@ -98,7 +98,7 @@ lemma constPath_pre_δ (j : Fin 2) :
 
 variable {X}
 
-/-- **Homotopic maps agree on homotopy groups**: two maps `g, g' : T ⟶ X` to a Kan complex that are
+/-- *Homotopic maps agree on homotopy groups*: two maps `g, g' : T ⟶ X` to a Kan complex that are
 the two ends of a map `H : T ⟶ Fun(Δ[1], X)` which is a constant path at a vertex `t` induce the
 same map on `π_{n+1}(T, t)`. -/
 theorem π_map_eq_of_path {T : SSet.{u}} [KanComplex X] (g g' : T ⟶ X)
@@ -132,7 +132,7 @@ theorem π_map_eq_of_path {T : SSet.{u}} [KanComplex X] (g g' : T ⟶ X)
     π_map_retract _ _ (toPoints_fromPoints X) rfl hκ b
   rw [← hr (π.map g hg a), ← hr (π.map g' hg' a), e₀, e₁, key]
 
-/-! ### Maps to `Fun(∂Δ[1], X)` -/
+/-! ## Maps to `Fun(∂Δ[1], X)` -/
 
 /-- Uncurrying commutes with precomposition: `uncurry (β ≫ f^*) = (f ▷ T) ≫ uncurry β`. -/
 lemma uncurry_comp_pre_app {A B T : SSet.{u}} (f : A ⟶ B) (β : T ⟶ (ihom B).obj X) :
@@ -165,7 +165,7 @@ lemma boundaryOnePair_pre {T : SSet.{u}} (a b : T ⟶ (ihom (Δ[0] : SSet.{u})).
     boundary.IsCompatible.ι_desc]
   fin_cases j <;> simp
 
-/-! ### Naturality, for the objectwise use on presheaves -/
+/-! ## Naturality, for the objectwise use on presheaves -/
 
 /-- For a commutative square `u ≫ g' = g ≫ φ`, the constant maps `g ≫ toPoints` are natural. -/
 lemma comp_toPoints_natural {T T' X' : SSet.{u}} (u : T ⟶ T') (φ : X ⟶ X') (g : T ⟶ X)

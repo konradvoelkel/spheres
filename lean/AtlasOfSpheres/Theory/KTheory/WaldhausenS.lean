@@ -9,7 +9,7 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 TauCeti, no `sorry`, no axioms beyond the standard three.
 
 For a preorder `P`, `Arr P` is the ordered set of pairs `p ≤ q` (the category `Fun([1], P)`). A
-*flag* of a form category `𝓔` (only its objects, conflations and weak equivalences are used) on
+_flag_ of a form category `𝓔` (only its objects, conflations and weak equivalences are used) on
 `P` is a functor `A : Arr P ⥤ C` with `A_{p,p}` zero, all `A_{p,q}` objects of `𝓔`, and
 `A_{p,q} ↣ A_{p,r} ↠ A_{q,r}` a conflation for `p ≤ q ≤ r` (Schlichting, arXiv:1209.0848v3, §4.1,
 p. 40, after Waldhausen). Flags are stable under precomposition with monotone maps.
@@ -74,7 +74,7 @@ def flagSeq (A : Arr P ⥤ C) {p q r : P} (hpq : p ≤ q) (hqr : q ≤ r)
       rw [Subsingleton.elim (homOfLE _ ≫ homOfLE _) (homOfLE h₁ ≫ homOfLE h₂), A.map_comp]
       rw [hq.eq_of_tgt (A.map (homOfLE h₁)) 0, zero_comp])
 
-/-- **A flag on `P`**: `A_{p,p} = 0`, every `A_{p,q}` an object of `𝓔`, and
+/-- *A flag on `P`*: `A_{p,p} = 0`, every `A_{p,q}` an object of `𝓔`, and
 `A_{p,q} ↣ A_{p,r} ↠ A_{q,r}` a conflation for `p ≤ q ≤ r`. -/
 structure IsFlag (A : Arr P ⥤ C) : Prop where
   zero : ∀ p : P, IsZero (A.obj (Arr.mk p p le_rfl))
@@ -97,7 +97,7 @@ instance [𝓔.w.IsMultiplicative] : (flagW 𝓔 P).IsMultiplicative where
     change 𝓔.w ((f.hom ≫ g.hom).app x)
     exact 𝓔.w.comp_mem _ _ (hf x) (hg x)
 
-/-- **`wS`-type category of flags**: the flags on `P` with the weak equivalences as morphisms. -/
+/-- *`wS`-type category of flags*: the flags on `P` with the weak equivalences as morphisms. -/
 abbrev flagCat (P : Type*) [Preorder P] [𝓔.w.IsMultiplicative] : Type _ :=
   WideSubcategory (flagW 𝓔 P)
 
@@ -110,7 +110,7 @@ theorem IsFlag.precomp {A : Arr Q ⥤ C} (hA : IsFlag 𝓔 A) (g : P →o Q) :
 
 variable [𝓔.w.IsMultiplicative]
 
-/-- **Precomposition with a monotone map**, on the categories of flags and weak equivalences. -/
+/-- *Precomposition with a monotone map*, on the categories of flags and weak equivalences. -/
 def flagPrecomp (g : P →o Q) : flagCat 𝓔 Q ⥤ flagCat 𝓔 P where
   obj A := ⟨⟨Arr.mapFunctor g ⋙ A.obj.obj, A.obj.property.precomp 𝓔 g⟩⟩
   map f := ⟨ObjectProperty.homMk (Functor.whiskerLeft (Arr.mapFunctor g) f.1.hom),
@@ -125,7 +125,7 @@ theorem flagPrecomp_comp (g : P →o Q) (h : Q →o R) :
 
 /-! ## Simplicial categories and their realization -/
 
-/-- **Waldhausen's `wS• 𝓔`**: `[n] ↦` the flags on `{0 < ⋯ < n}` with the weak equivalences. -/
+/-- *Waldhausen's `wS• 𝓔`*: `[n] ↦` the flags on `{0 < ⋯ < n}` with the weak equivalences. -/
 def waldhausenS : SimplexCategoryᵒᵖ ⥤ Cat where
   obj n := Cat.of (flagCat 𝓔 (Fin (n.unop.len + 1)))
   map θ := (flagPrecomp 𝓔 θ.unop.toOrderHom).toCatHom

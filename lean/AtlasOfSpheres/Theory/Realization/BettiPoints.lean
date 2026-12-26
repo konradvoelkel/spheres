@@ -51,7 +51,7 @@ products of the site for any affine base `Spec R`.
 
 ## References
 
-* A. D. Elmendorf, *Systems of fixed point sets*, Trans. Amer. Math. Soc. 277 (1983) (not checked
+* A. D. Elmendorf, _Systems of fixed point sets_, Trans. Amer. Math. Soc. 277 (1983) (not checked
   against a locator here, and not formalized).
 -/
 
@@ -84,7 +84,7 @@ lemma involutionHom_asHom (X : V) (c : X ⟶ X) (hc : c ≫ c = 𝟙 X) (g : C2G
   change (if g = 1 then (1 : End X) else End.of c).asHom = _
   split_ifs <;> rfl
 
-/-- **An object with an involution is an object with an action of `C₂`.** -/
+/-- *An object with an involution is an object with an action of `C₂`.* -/
 def involution (X : V) (c : X ⟶ X) (hc : c ≫ c = 𝟙 X) : Action V C2Group where
   V := X
   ρ := involutionHom X c hc
@@ -94,8 +94,8 @@ lemma involution_ρ (X : V) (c : X ⟶ X) (hc : c ≫ c = 𝟙 X) (g : C2Group) 
     ((involution X c hc).ρ g).asHom = if g = 1 then 𝟙 X else c :=
   involutionHom_asHom X c hc g
 
-/-- **A functor with an involutive natural endomorphism is a functor to objects with an action of
-`C₂`.** -/
+/-- *A functor with an involutive natural endomorphism is a functor to objects with an action of
+`C₂`.* -/
 def involutionFunctor {C : Type*} [Category C] (F : C ⥤ V) (c : F ⟶ F) (hc : c ≫ c = 𝟙 F) :
     C ⥤ Action V C2Group where
   obj U := involution (F.obj U) (c.app U) (congrArg (fun φ ↦ φ.app U) hc)
@@ -117,18 +117,18 @@ lemma c2Realization_act_comp_act :
   ext U x
   exact conjPt_conjPt Conj.complex x
 
-/-- **The Betti points**: a smooth real scheme `U` goes to its complex points `U(ℂ)`, with complex
+/-- *The Betti points*: a smooth real scheme `U` goes to its complex points `U(ℂ)`, with complex
 conjugation as the action of `C₂`. -/
 def bettiPoints : SmFtSite (Spec (.of ℝ)) ⥤ Action TopCat.{0} C2Group :=
   C2Group.involutionFunctor c2Realization.T (c2Realization.act ()) c2Realization_act_comp_act
 
-/-- **The generator of the Betti realization**: `U ↦ Fix(Sing U(ℂ))`, the system of fixed points of
+/-- *The generator of the Betti realization*: `U ↦ Fix(Sing U(ℂ))`, the system of fixed points of
 the singular complex of the complex points with conjugation, a `C₂`-space in the form of
 presheaves on the orbit category. -/
 def bettiGen : SmFtSite (Spec (.of ℝ)) ⥤ C2Orbitᵒᵖ ⥤ SSet.{0} :=
   bettiPoints ⋙ TopCat.toSSet.mapAction C2Group ⋙ fixedPointsSSet C2Group
 
-/-- **At the free orbit, the generator is the singular complex of the complex points.** -/
+/-- *At the free orbit, the generator is the singular complex of the complex points.* -/
 def bettiGenFree (U : SmFtSite (Spec (.of ℝ))) :
     (bettiGen.obj U).obj (op (free C2Group)) ≅ TopCat.toSSet.obj (c2Realization.T.obj U) :=
   fixedPointsSSetFree _
@@ -153,8 +153,8 @@ lemma bettiSimplex_act (U : SmFtSite (Spec (.of ℝ))) (n : SimplexCategoryᵒ�
     rw [hρ]
     rfl
 
-/-- **At the trivial orbit, the `n`-simplices of the generator are the singular simplices of the
-complex points that are fixed by conjugation.** -/
+/-- *At the trivial orbit, the `n`-simplices of the generator are the singular simplices of the
+complex points that are fixed by conjugation.* -/
 def bettiGenTrivEquiv (U : SmFtSite (Spec (.of ℝ))) (n : SimplexCategoryᵒᵖ) :
     ((bettiGen.obj U).obj (op (triv C2Group))).obj n ≃
       {σ : C(StdSimplex ℝ (Fin (n.unop.len + 1)), c2Realization.T.obj U) //
@@ -183,7 +183,7 @@ variable {R : CommRingCat.{0}}
 def isTerminalFtBase (R : CommRingCat.{0}) : IsTerminal (ftBase R) :=
   IsTerminal.isTerminalOfObj (SmFtSite.toSm _) _ (isTerminalSmBase _)
 
-/-- **The product in the site**: the fibre product `U ×_S V` over the affine base `S = Spec R`,
+/-- *The product in the site*: the fibre product `U ×_S V` over the affine base `S = Spec R`,
 smooth, quasi-compact and separated as a base change of `V ⟶ S`. -/
 def prodObj (U V : SmFtSite (Spec R)) : SmFtSite (Spec R) :=
   haveI : CompactSpace ↑(pullback U.str V.str) :=
@@ -212,7 +212,7 @@ def prodLift {W U V : SmFtSite (Spec R)} (f : W ⟶ U) (g : W ⟶ V) : W ⟶ pro
 abbrev prodFan (U V : SmFtSite (Spec R)) : BinaryFan U V :=
   BinaryFan.mk (prodFst U V) (prodSnd U V)
 
-/-- **The fibre product over the base is the product in the site.** -/
+/-- *The fibre product over the base is the product in the site.* -/
 def prodIsLimit (U V : SmFtSite (Spec R)) : IsLimit (prodFan U V) :=
   BinaryFan.isLimitMk (fun s ↦ prodLift s.fst s.snd)
     (fun _ ↦ SmFtSite.hom_ext (pullback.lift_fst _ _ _))
@@ -241,7 +241,7 @@ def TopCat.isLimitBinaryFanOfHomeomorph {X Y P : TopCat.{0}} (f : P ⟶ X) (g : 
       exact Prod.ext ((hf _).trans (ConcreteCategory.congr_hom h₁ x))
         ((hg _).trans (ConcreteCategory.congr_hom h₂ x))))
 
-/-- **The complex points of a product are the product of the complex points.** -/
+/-- *The complex points of a product are the product of the complex points.* -/
 def pointsProdIsLimit (U V : SmFtSite (Spec (.of ℝ))) :
     IsLimit (BinaryFan.mk (c2Realization.T.map (SmFtSite.prodFst U V))
       (c2Realization.T.map (SmFtSite.prodSnd U V))) :=
@@ -256,7 +256,7 @@ instance (U V : SmFtSite (Spec (.of ℝ))) : PreservesLimit (pair U V) bettiPoin
       (isLimitOfReflects (Action.forget _ _)
         ((isLimitMapConeBinaryFanEquiv (Action.forget _ _) _ _).symm (pointsProdIsLimit U V))))
 
-/-- **The Betti points preserve binary products.** -/
+/-- *The Betti points preserve binary products.* -/
 instance : PreservesLimitsOfShape (Discrete WalkingPair) bettiPoints :=
   ⟨fun {K} ↦ preservesLimit_of_iso_diagram _ (diagramIsoPair K).symm⟩
 
@@ -281,13 +281,13 @@ instance : PreservesLimit (Functor.empty.{0} _) bettiPoints :=
 instance : PreservesLimitsOfShape (Discrete PEmpty.{1}) bettiPoints :=
   preservesLimitsOfShape_pempty_of_preservesTerminal _
 
-/-- **The generator preserves binary products**: `A(U × V) ≅ A U × A V`, since the singular
+/-- *The generator preserves binary products*: `A(U × V) ≅ A U × A V`, since the singular
 complex and the system of fixed points preserve limits. -/
 instance : PreservesLimitsOfShape (Discrete WalkingPair) bettiGen :=
   inferInstanceAs (PreservesLimitsOfShape _
     (bettiPoints ⋙ TopCat.toSSet.mapAction C2Group ⋙ fixedPointsSSet C2Group))
 
-/-- **The generator preserves the terminal object**: `A(Spec ℝ)` is a point. -/
+/-- *The generator preserves the terminal object*: `A(Spec ℝ)` is a point. -/
 instance : PreservesLimitsOfShape (Discrete PEmpty.{1}) bettiGen :=
   inferInstanceAs (PreservesLimitsOfShape _
     (bettiPoints ⋙ TopCat.toSSet.mapAction C2Group ⋙ fixedPointsSSet C2Group))

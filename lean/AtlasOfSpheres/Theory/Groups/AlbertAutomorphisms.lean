@@ -13,9 +13,9 @@ matrices over the octonions with the product `X ∘ Y = ½ (XY + YX)` (`F4`, in
 `(a₀, a₁, a₂)`. This file writes down the automorphisms that the computation of `πᵢ(F₄)` needs:
 
 * the cyclic permutation of the coordinates (`F4.shift`);
-* for a unit octonion `z` the *triality element*, which fixes the diagonal and acts on the three
-  entries by $x \mapsto z x$, $x \mapsto x z$ and $x \mapsto \bar z x \bar z$ (`F4.triality`); that
-  this is an automorphism is the three Moufang identities;
+* for a unit octonion `z` the _triality element_, which fixes the diagonal and acts on the three
+  entries by $`x \mapsto z x`, $`x \mapsto x z` and $`x \mapsto \bar z x \bar z` (`F4.triality`);
+  that this is an automorphism is the three Moufang identities;
 * the conjugation by a real rotation of two coordinates (`F4.rot`).
 
 A linear map that preserves squares and the trace is already an automorphism (`F4.ofSq`), so only
@@ -105,7 +105,7 @@ lemma isInducing_F4 : Topology.IsInducing fun g : F4 ↦
     ((linearEquivToUnits g.toLinearEquiv : (Albert →L[ℝ] Albert)ˣ) : Albert →L[ℝ] Albert) :=
   Units.isOpenEmbedding_val.isInducing.comp ⟨rfl⟩
 
-/-- **A map to `F₄` is continuous if it is pointwise**: if each `x ↦ s(x) X` is continuous. -/
+/-- *A map to `F₄` is continuous if it is pointwise*: if each `x ↦ s(x) X` is continuous. -/
 lemma continuousOn_F4_iff {T : Type*} [TopologicalSpace T] {s : T → F4} {U : Set T} :
     ContinuousOn s U ↔ ∀ X : Albert, ContinuousOn (fun t ↦ s t • X) U := by
   rw [isInducing_F4.continuousOn_iff, continuousOn_clm_apply]
@@ -136,7 +136,7 @@ lemma continuous_offDiag (i : Fin 3) : Continuous fun X : Albert ↦ X.offDiag i
     (continuous_snd.comp CompactAlbertAlgebra.continuousLinearEquivProd.continuous)
   exact h.congr fun X ↦ by simp
 
-/-- **A linear map that preserves squares and the trace is in `F₄`.**
+/-- *A linear map that preserves squares and the trace is in `F₄`.*
 
 Proof: it preserves products by polarization, and it is injective because the trace form
 `T(X ∘ X)` is positive definite. -/
@@ -181,7 +181,7 @@ lemma F4.shift_smul (X : Albert) :
 /-! ## Diagonal automorphisms -/
 
 /-- Three linear maps `A₀, A₁, A₂` of the octonions that preserve the norm and satisfy
-$\overline{A_{i+1}(x) A_{i+2}(y)} = A_i(\overline{xy})$ give an element of `F₄`: it fixes the
+$`\overline{A_{i+1}(x) A_{i+2}(y)} = A_i(\overline{xy})` give an element of `F₄`: it fixes the
 diagonal and applies `Aᵢ` to the `i`-th octonion entry. -/
 noncomputable def F4.diagonal (A : Fin 3 → DivisionOctonionReal →ₗ[ℝ] DivisionOctonionReal)
     (hN : ∀ i x, normSq (A i x) = normSq x)
@@ -235,7 +235,7 @@ lemma normSq_of_norm {x : DivisionOctonionReal} (h : ‖x‖ = 1) : normSq x = 1
   rw [← norm_sq_eq_normSq, h, one_pow]
 
 /-- The three maps of the triality of a unit octonion `z`: `x ↦ z x`, `x ↦ x z` and
-$x \mapsto \bar z x \bar z$. -/
+$`x \mapsto \bar z x \bar z`. -/
 noncomputable def trialityMap (z : DivisionOctonionReal) :
     Fin 3 → DivisionOctonionReal →ₗ[ℝ] DivisionOctonionReal :=
   ![LinearMap.mulLeft ℝ z, LinearMap.mulRight ℝ z,
@@ -247,7 +247,7 @@ noncomputable def trialityMap (z : DivisionOctonionReal) :
 /-- The second triality map is the right multiplication by `z`. -/
 @[simp] lemma trialityMap_one (z x) : trialityMap z 1 x = x * z := rfl
 
-/-- The third triality map is $x \mapsto \bar z x \bar z$. -/
+/-- The third triality map is $`x \mapsto \bar z x \bar z`. -/
 @[simp] lemma trialityMap_two (z x) : trialityMap z 2 x = star z * x * star z := rfl
 
 /-- The triality maps of a unit octonion preserve the norm form. -/

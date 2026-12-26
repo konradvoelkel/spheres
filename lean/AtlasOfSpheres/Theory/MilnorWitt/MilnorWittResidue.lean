@@ -8,7 +8,7 @@ import Mathlib.Tactic.LinearCombination
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Morel's residue homomorphism of Milnor–Witt K-theory (*`𝔸¹`-algebraic topology over a field*,
+Morel's residue homomorphism of Milnor–Witt K-theory (_`𝔸¹`-algebraic topology over a field_,
 Theorem 2.15), built by Serre's method as in his Lemma 2.16 (numbering of the library copy with
 SHA-256 `e9b7ffedf4237f64`): for a valuation `v` on a field `F` with values in `ℤ` and an element
 `π` of order one there is a ring homomorphism
@@ -63,7 +63,7 @@ namespace MilnorWittK
 
 variable {R : Type*} [CommRing R]
 
-/-! ### The `ε`-integers -/
+/-! ## The `ε`-integers -/
 
 /-- The forms `⟨a⟩` are central. -/
 theorem form_mem_center (a : Rˣ) : form a ∈ Subring.center (MilnorWittK R) :=
@@ -83,7 +83,7 @@ def qIntZ (n : ℤ) : Subring.center (MilnorWittK R) :=
     ((n % 2 : ℤ) : Subring.center (MilnorWittK R))
 
 variable (R) in
-/-- **The `ε`-integer** `n_ε`: `k h` for `n = 2k` and `k h + 1` for `n = 2k + 1`. For `n ≥ 0`
+/-- *The `ε`-integer* `n_ε`: `k h` for `n = 2k` and `k h + 1` for `n = 2k + 1`. For `n ≥ 0`
 it is Morel's `∑_{i=1}^n ⟨(-1)^{i-1}⟩`, and for `n ≤ 0` his `-⟨-1⟩(-n)_ε`. -/
 def qInt (n : ℤ) : MilnorWittK R := (qIntZ R n : MilnorWittK R)
 
@@ -101,7 +101,7 @@ theorem qIntZ_two_mul_add_one (a : ℤ) :
   have h₂ : (2 * a + 1) % 2 = 1 := by omega
   rw [qIntZ, h₁, h₂, Int.cast_one]
 
-/-- **Addition of `ε`-integers**: `(m+n)_ε = m_ε + n_ε + (⟨-1⟩ - 1) m_ε n_ε`, in the centre. -/
+/-- *Addition of `ε`-integers*: `(m+n)_ε = m_ε + n_ε + (⟨-1⟩ - 1) m_ε n_ε`, in the centre. -/
 theorem qIntZ_add (m n : ℤ) : qIntZ R (m + n) =
     qIntZ R m + qIntZ R n + (formZ (-1) - 1) * qIntZ R m * qIntZ R n := by
   have hq := formZ_neg_one_mul_self (R := R)
@@ -165,7 +165,7 @@ theorem qInt_one : qInt R 1 = 1 := by
 theorem twist_qInt (n : ℤ) : twist (qInt R n) = qInt R n := by
   simp [qInt_eq]
 
-/-- **Addition of `ε`-integers**: `(m+n)_ε = m_ε + n_ε + (⟨-1⟩ - 1) m_ε n_ε`. -/
+/-- *Addition of `ε`-integers*: `(m+n)_ε = m_ε + n_ε + (⟨-1⟩ - 1) m_ε n_ε`. -/
 theorem qInt_add (m n : ℤ) :
     qInt R (m + n) = qInt R m + qInt R n + (form (-1) - 1) * qInt R m * qInt R n :=
   congrArg Subtype.val (qIntZ_add m n)
@@ -178,7 +178,7 @@ theorem qInt_sub_mul_self_mul_sym_neg_one (n : ℤ) :
     congrArg Subtype.val hc
   rw [h, mul_assoc, hyp_mul_sym_neg_one, mul_zero]
 
-/-! ### An identity for `[a][-a]` in Serre's extension -/
+/-! ## An identity for `[a][-a]` in Serre's extension -/
 
 section Field
 
@@ -198,7 +198,7 @@ end Field
 
 end MilnorWittK
 
-/-! ### Serre's map on the units -/
+/-! ## Serre's map on the units -/
 
 section Theta
 
@@ -309,7 +309,7 @@ theorem milnorWittThetaUnit_eq_neg_of_add_eq_one {r s : Fˣ} (h : (r : F) + s = 
   conv_lhs => rw [hs]
   rw [milnorWittThetaUnit_mul, h₃, mul_zero, add_zero, add_zero]
 
-/-- **Serre's map kills the Steinberg elements** (relation 1). -/
+/-- *Serre's map kills the Steinberg elements* (relation 1). -/
 theorem milnorWittThetaUnit_mul_of_add_eq_one {r s : Fˣ} (h : (r : F) + s = 1) :
     milnorWittThetaUnit v t ht r * milnorWittThetaUnit v t ht s = 0 := by
   have h' : (s : F) + r = 1 := by rw [add_comm, h]
@@ -350,9 +350,9 @@ theorem milnorWittThetaUnit_neg_one :
   have h : v.ord ((-1 : Fˣ) : F) = 0 := by rw [Units.val_neg, v.ord_neg, Units.val_one, v.ord_one]
   rw [milnorWittThetaUnit_of_ord_eq_zero v t ht h, v.unitPartResidue_neg, map_one]
 
-/-! ### Serre's map, the residue and the specialization -/
+/-! ## Serre's map, the residue and the specialization -/
 
-/-- **Serre's map** `Θ_π : K^{MW}_*(F) → K^{MW}_*(κ(v))[ξ]` of a valuation `v` and an element
+/-- *Serre's map* `Θ_π : K^{MW}_*(F) → K^{MW}_*(κ(v))[ξ]` of a valuation `v` and an element
 `π` of order one (Morel, Lemma 2.16): the ring homomorphism with `[π^n u] ↦ [ū] + n_ε ⟨ū⟩ ξ` and
 `η ↦ η`. -/
 def milnorWittTheta :
@@ -398,13 +398,13 @@ theorem milnorWittTheta_form_neg_one :
 theorem milnorWittTheta_eps : milnorWittTheta v t ht (eps F) = SerreExt.C (eps _) := by
   rw [eps, eps, map_neg, milnorWittTheta_form_neg_one, map_neg]
 
-/-- **The residue** `∂_v^π : K^{MW}_*(F) → K^{MW}_*(κ(v))` (Morel, Theorem 2.15): the coefficient
+/-- *The residue* `∂_v^π : K^{MW}_*(F) → K^{MW}_*(κ(v))` (Morel, Theorem 2.15): the coefficient
 of `ξ` in Serre's map. It lowers the degree by one, and it depends on `π`. -/
 def milnorWittResidue :
     MilnorWittK F →+ MilnorWittK (IsLocalRing.ResidueField v.valuationSubring) :=
   SerreExt.sndHom.comp (milnorWittTheta v t ht).toAddMonoidHom
 
-/-- **The specialization** `s_v^π : K^{MW}_*(F) → K^{MW}_*(κ(v))`: the other component of Serre's
+/-- *The specialization* `s_v^π : K^{MW}_*(F) → K^{MW}_*(κ(v))`: the other component of Serre's
 map, a ring homomorphism. -/
 def milnorWittSpecialization :
     MilnorWittK F →+* MilnorWittK (IsLocalRing.ResidueField v.valuationSubring) :=
@@ -436,7 +436,7 @@ theorem milnorWittResidue_eta : milnorWittResidue v t ht (eta F) = 0 := by
   rw [milnorWittResidue_apply, milnorWittTheta_eta]
   rfl
 
-/-! ### Generators adapted to a valuation -/
+/-! ## Generators adapted to a valuation -/
 
 include ht in
 /-- Ring homomorphisms out of `K^{MW}_*(F)` are determined by `η`, the symbols of the units of
@@ -460,9 +460,9 @@ theorem milnorWittK_ringHom_ext_of_ord {A : Type*} [Ring A] {φ ψ : MilnorWittK
   rw [v.eq_zpow_mul_unitPart t ht a]
   exact hmul _ _ (hpow _) (hu _ ((v.mem_unitGroup_iff_ord_eq_zero _).1 (v.unitPart t ht a).2))
 
-/-! ### Classes from a subfield on which the valuation is trivial -/
+/-! ## Classes from a subfield on which the valuation is trivial -/
 
-/-- **Classes from a field on which the valuation is trivial have residue zero.** -/
+/-- *Classes from a field on which the valuation is trivial have residue zero.* -/
 theorem milnorWittResidue_map_of_forall_ord_eq_zero {K : Type*} [Field K] (φ : K →+* F)
     (h : ∀ u : Kˣ, v.ord (φ u) = 0) (x : MilnorWittK K) :
     milnorWittResidue v t ht (MilnorWittK.map φ x) = 0 := by
@@ -482,7 +482,7 @@ theorem milnorWittResidue_map_of_forall_ord_eq_zero {K : Type*} [Field K] (φ : 
 
 end Theta
 
-/-! ### Extensions of valuations (Morel, Lemma 2.19) -/
+/-! ## Extensions of valuations (Morel, Lemma 2.19) -/
 
 section Extension
 
@@ -554,7 +554,7 @@ theorem milnorWittTheta_sym_map_mul_self :
     simp
   rw [e, ← map_mul, ← map_mul, sym_mul_self']
 
-/-- **The comparison of Serre's extensions along an extension of valuations**: the map of the
+/-- *The comparison of Serre's extensions along an extension of valuations*: the map of the
 residue fields on the coefficients, and `ξ ↦ Θ_s[π]`. -/
 def milnorWittThetaExtension :
     SerreExt (serreDatum (IsLocalRing.ResidueField v.valuationSubring)) →+*
@@ -594,7 +594,7 @@ theorem milnorWittThetaExtension_X :
       milnorWittTheta w s hs (sym (Units.map (algebraMap F E : F →* E) t)) :=
   SerreExt.lift_X _ _ _ _
 
-/-- **Serre's map along an extension of valuations** (the ring homomorphism behind Morel's
+/-- *Serre's map along an extension of valuations* (the ring homomorphism behind Morel's
 Lemma 2.19): `Θ_s(α|_E) = Ψ(Θ_π(α))`, where `Ψ` is the map of the residue fields on the
 coefficients and sends `ξ` to `Θ_s[π]`. No finiteness and no hypothesis on the ramification. -/
 theorem milnorWittTheta_map_algebraMap (x : MilnorWittK F) :
@@ -612,7 +612,7 @@ theorem milnorWittTheta_map_algebraMap (x : MilnorWittK F) :
   · rw [RingHom.comp_apply, RingHom.comp_apply, map_sym, milnorWittTheta_sym_self,
       milnorWittThetaExtension_X]
 
-/-- **The residue along an extension of valuations** (Morel, Lemma 2.19):
+/-- *The residue along an extension of valuations* (Morel, Lemma 2.19):
 `∂_w^s(α|_E) = (∂_v^π α)|_{κ(w)} · ∂_w^s[π]`, and `∂_w^s[π] = e_ε ⟨ū⟩` for `π = u s^e`. -/
 theorem milnorWittResidue_map_algebraMap (x : MilnorWittK F) :
     milnorWittResidue w s hs (MilnorWittK.map (algebraMap F E) x) =
@@ -632,7 +632,7 @@ open MilnorWittK
 variable {F : Type*} [Field F] (v : Valuation F ℤᵐ⁰) (t t' : Fˣ) (ht : v.ord (t : F) = 1)
   (ht' : v.ord (t' : F) = 1)
 
-/-- **The kernel of the residue does not depend on the element of order one** (the residue itself
+/-- *The kernel of the residue does not depend on the element of order one* (the residue itself
 does; Morel, Remark 2.20). -/
 theorem milnorWittResidue_eq_zero_of_milnorWittResidue_eq_zero {x : MilnorWittK F}
     (h : milnorWittResidue v t ht x = 0) : milnorWittResidue v t' ht' x = 0 := by
@@ -642,7 +642,7 @@ theorem milnorWittResidue_eq_zero_of_milnorWittResidue_eq_zero {x : MilnorWittK 
 
 end Uniformizer
 
-/-! ### Unramified classes -/
+/-! ## Unramified classes -/
 
 section Unramified
 
@@ -650,7 +650,7 @@ open MilnorWittK
 
 variable {F : Type*} [Field F] (v : Valuation F ℤᵐ⁰)
 
-/-- **The classes of `K^{MW}_n(F)` unramified at `v`**: those with residue zero, Morel's
+/-- *The classes of `K^{MW}_n(F)` unramified at `v`*: those with residue zero, Morel's
 `K^{MW}_n(𝒪_v)` (after his Lemma 2.19). If `v` has no element of order one, every class is
 unramified. -/
 def milnorWittUnramified (n : ℤ) : AddSubgroup (MilnorWittK.degree F n) where
@@ -684,7 +684,7 @@ theorem degreeMap_algebraMap_mem_milnorWittUnramified (t : Fˣ) (ht : v.ord (t :
   rw [MilnorWittK.coe_degreeMap, milnorWittResidue_map_algebraMap v w t ht s hs, hα t ht,
     map_zero, zero_mul]
 
-/-- **Unramified classes descend along an extension of index one** whose map on the Milnor–Witt
+/-- *Unramified classes descend along an extension of index one* whose map on the Milnor–Witt
 K-theory of the residue fields is injective, for instance one with the same residue field: the
 case of a Nisnevich neighbourhood. -/
 theorem mem_milnorWittUnramified_of_degreeMap_algebraMap_mem (t : Fˣ) (ht : v.ord (t : F) = 1)

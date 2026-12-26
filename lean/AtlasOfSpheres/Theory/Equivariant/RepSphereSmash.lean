@@ -260,7 +260,7 @@ theorem continuous_vec : Continuous fun p : PSph J × PSph J' => vec p.1 p.2 := 
     · simp [(den_eq_zero hp).2]
 
 variable (J J') in
-/-- **The smash map** `PSph J × PSph J' → PSph (J ⊕ J')`, `(x, y) ↦ s⁻¹ (s x, s y)`. -/
+/-- *The smash map* `PSph J × PSph J' → PSph (J ⊕ J')`, `(x, y) ↦ s⁻¹ (s x, s y)`. -/
 noncomputable def smash : C(PSph J × PSph J', PSph (J ⊕ J')) where
   toFun p := ⟨vec p.1 p.2, vec_mem p.1 p.2⟩
   continuous_toFun := continuous_vec.subtype_mk _
@@ -567,7 +567,7 @@ theorem repSign_smashIndex (m n m' n' : ℕ) (u : C₂) (k : (Fin n ⊕ Fin m) �
 
 variable (m n) in
 variable (m' n' : ℕ) in
-/-- **The smash map** `S^{m+nσ} × S^{m'+n'σ} → S^{(m+m')+(n+n')σ}`, a `C₂`-map (`smash_smul`) that
+/-- *The smash map* `S^{m+nσ} × S^{m'+n'σ} → S^{(m+m')+(n+n')σ}`, a `C₂`-map (`smash_smul`) that
 collapses exactly the wedge (`smash_eq_pt_iff`) and is a bijection off it. -/
 noncomputable def smash : C(RepSphere m n × RepSphere m' n', RepSphere (m + m') (n + n')) :=
   (toPSph (m + m') (n + n')).symm.toContinuousMap.comp <|
@@ -629,7 +629,7 @@ abbrev smashPair : TopPair :=
     {p | p.1 = pt m n ∨ p.2 = pt m' n'}
 
 variable (m n m' n') in
-/-- **`S^{m+nσ} ∧ S^{m'+n'σ} ≅ S^{(m+m')+(n+n')σ}`**: the smash product, TauCeti's pointed quotient
+/-- *`S^{m+nσ} ∧ S^{m'+n'σ} ≅ S^{(m+m')+(n+n')σ}`*: the smash product, TauCeti's pointed quotient
 by the wedge, is homeomorphic to the representation sphere by the map the smash map induces. -/
 noncomputable def smashHomeomorph :
     (smashPair m n m' n').ordinaryPairQuotient ≃ₜ RepSphere (m + m') (n + n') :=
@@ -665,7 +665,7 @@ namespace RepSphere
 variable {m n m' n' : ℕ}
 
 variable (m n) in
-/-- **`S^{m + nσ}` is the representation sphere `S^V`** of the sign representation `m + nσ` on
+/-- *`S^{m + nσ}` is the representation sphere `S^V`* of the sign representation `m + nσ` on
 `V = ℝ^n ⊕ ℝ^m`, by a based `C₂`-homeomorphism (`toOnePoint_pt`, `toOnePoint_smul`). -/
 noncomputable def toOnePoint : RepSphere m n ≃ₜ OnePointSphere (signRepV m n) :=
   (toPSph m n).trans ((PSph.toLSph _).trans (OnePointSphere.toLSph _).symm)
@@ -709,7 +709,7 @@ theorem smashIso_equivariant (u : C₂)
     repSign_smashIndex, Equiv.symm_apply_apply]
   rcases k with k | k <;> simp [prodRep]
 
-/-- **`RepSphere.smash` is the smash map of representation spheres**: in the coordinates of
+/-- *`RepSphere.smash` is the smash map of representation spheres*: in the coordinates of
 `toOnePoint` it is `OnePointSphere.smash` followed by the regrouping `smashIso`. -/
 theorem toLSph_smash (x : RepSphere m n) (y : RepSphere m' n') :
     OnePointSphere.toLSph _ (toOnePoint (m + m') (n + n') (smash m n m' n' (x, y))) =
@@ -725,7 +725,7 @@ namespace RepSphere
 
 variable {m n m' n' : ℕ}
 
-/-- **`S^{m+nσ} × S^{m'+n'σ} → S^{(m+m')+(n+n')σ}` is a smash map of `C₂`-spaces.** -/
+/-- *`S^{m+nσ} × S^{m'+n'σ} → S^{(m+m')+(n+n')σ}` is a smash map of `C₂`-spaces.* -/
 theorem isSmash (m n m' n' : ℕ) :
     IsSmash C₂ (pt m n) (pt m' n') (pt (m + m') (n + n')) (smash m n m' n') where
   surjective := smash_surjective

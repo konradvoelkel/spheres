@@ -42,7 +42,7 @@ small object argument runs in universe `0`.
 
 ## References
 
-* P. S. Hirschhorn, *Model Categories and Their Localizations*, 11.6.1 (the projective model
+* P. S. Hirschhorn, _Model Categories and Their Localizations_, 11.6.1 (the projective model
   structure; not formalized here, only its generating trivial cofibrations are used).
 -/
 
@@ -67,7 +67,7 @@ abbrev freeOrbit : C2SPsh := C2Space.freeOrbit ⋙ C2Space.discrete
 of `Z` at `C₂/H × C₂/e`. -/
 abbrev freeShift : C2SPsh ⥤ C2SPsh := ihom freeOrbit
 
-/-- **The `C₂` frame**: all orbits as representatives, the horns at the representables as
+/-- *The `C₂` frame*: all orbits as representatives, the horns at the representables as
 generating maps, and the shift `Z ↦ Z^{y(C₂/e)}`. -/
 abbrev frame : SPshFrame C2Orbit where
   Sk := C2Orbit
@@ -80,7 +80,7 @@ abbrev frame : SPshFrame C2Orbit where
   shift := freeShift
   shiftAdj := ihom.adjunction freeOrbit
 
-/-- **The generating maps**: the horn inclusions at the representables, and their products with
+/-- *The generating maps*: the horn inclusions at the representables, and their products with
 the powers of the free orbit `y(C₂/e)`. The products are trivial cofibrations of the projective
 model structure, so the injective objects are the same as for the horns alone (not formalized,
 not used); they are there so that `Z ↦ Z^{y(C₂/e)}` keeps fibrant objects fibrant by the
@@ -118,7 +118,7 @@ generating maps are closed under the left adjoint `y(C₂/e) × -`. -/
 theorem rlp_freeShift {X Y : C2SPsh} {p : X ⟶ Y} (hp : J.rlp p) : J.rlp (freeShift.map p) :=
   frame.rlp_shift hp
 
-/-- **`Z^{y(C₂/e)}` is fibrant when `Z` is.** -/
+/-- *`Z^{y(C₂/e)}` is fibrant when `Z` is.* -/
 theorem IsFibrant.freeShift {Z : C2SPsh} (hZ : IsFibrant Z) : IsFibrant (freeShift.obj Z) :=
   SPshFrame.IsFibrant.shift hZ
 
@@ -130,7 +130,7 @@ def freeOrbitPushoutProductIso {K L : SSet.{0}} (i : K ⟶ L) (g : Arrow C2SPsh)
   PushoutProduct.braiding _ _ ≪≫ (PushoutProduct.whiskerLeftIso g _).symm ≪≫
     (tensorLeft freeOrbit).mapArrow.mapIso (PushoutProduct.braiding g _)
 
-/-- **The `C₂` frame for the cotensor theorem**: no maps other than horns, and `y(C₂/e) × -`
+/-- *The `C₂` frame for the cotensor theorem*: no maps other than horns, and `y(C₂/e) × -`
 commutes with the pushout products with constant presheaves, so the shift `Z ↦ Z^{y(C₂/e)}` is
 compatible with the corner maps of cotensors. -/
 def cotensorData : SPshFrame.CotensorData frame where
@@ -152,7 +152,7 @@ def cotensorData : SPshFrame.CotensorData frame where
     exact ((SPshFrame.cotensorAdjunction₂ C2Orbit).hasLiftingProperty_iff _ _).2
       (h (Functor.PullbackObjObj.ofHasPullback _ _ _))
 
-/-- **The path objects of a fibrant `C₂`-presheaf**: for a fibrant `Y` and a monomorphism
+/-- *The path objects of a fibrant `C₂`-presheaf*: for a fibrant `Y` and a monomorphism
 `i : K ⟶ L` of simplicial sets, the restriction `Y ^ L ⟶ Y ^ K` has the right lifting property
 against `J`; for `∂Δ[1] ⟶ Δ[1]` this is the path object `Y ^ Δ[1] ⟶ Y ^ ∂Δ[1]`. -/
 theorem IsFibrant.rlp_cotensor_map {Y : C2SPsh} (hY : IsFibrant Y) {K L : SSet.{0}}
@@ -173,7 +173,7 @@ abbrev IsFibrant (Z : C2Space) : Prop := C2SPsh.frame.PointedFibrant Z
 instance (Z : C2Space) [Z.IsFibrant] (c : C2Orbit) : SSet.KanComplex (Z.obj (op c)).right :=
   SPshFrame.PointedFibrant.kanComplex C2SPsh.frame Z (op c)
 
-/-- **The fibrant replacement functor of pointed `C₂`-spaces**: the frame's, the fibrant
+/-- *The fibrant replacement functor of pointed `C₂`-spaces*: the frame's, the fibrant
 replacement of the underlying presheaf, pointed by the image of the base point. -/
 abbrev fibrantReplacement : C2Space ⥤ C2Space := C2SPsh.frame.pointedFibrantReplacementFunctor
 

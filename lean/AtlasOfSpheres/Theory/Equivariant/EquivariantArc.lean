@@ -56,8 +56,8 @@ lemma toSphere_ne_neg {x y : RepSphere m n}
     · obtain ⟨j, rfl⟩ := β.surjective i
       exact (hc x j).trans ((hn _).trans (congrArg Neg.neg (hc y j).symm))
 
-/-- **An equivariant based self-map of a representation sphere that is nowhere antipodal to the
-identity is homotopic to it through equivariant based maps**: the great arcs. -/
+/-- *An equivariant based self-map of a representation sphere that is nowhere antipodal to the
+identity is homotopic to it through equivariant based maps*: the great arcs. -/
 theorem exists_equivariant_arc (θ : C(RepSphere m n, RepSphere m n))
     (hθ : ∀ (g : C₂) x, θ (g • x) = g • θ x) (hp : θ (pt m n) = pt m n)
     (h : ∀ x, (toSphere (θ x) : RepSpace m n) ≠ -(toSphere x : RepSpace m n)) :
@@ -175,8 +175,8 @@ lemma cubeCompare_ne_neg (w : ℕ) (y : RepSphere 0 (w + 1)) :
     · exact j.elim0
   · exact (cubeSmash_eq_pt_iff w s).trans (repCube_eq_pt_iff (w + 1) s).symm
 
-/-- **The comparison of the collapses is homotopic to the identity through based equivariant
-maps.** -/
+/-- *The comparison of the collapses is homotopic to the identity through based equivariant
+maps.* -/
 theorem exists_cubeCompare_homotopy (w : ℕ) :
     ∃ H : C(I × RepSphere 0 (w + 1), RepSphere 0 (w + 1)),
       (∀ x, H (0, x) = cubeCompare w x) ∧ (∀ x, H (1, x) = x) ∧

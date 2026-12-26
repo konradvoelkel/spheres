@@ -19,8 +19,8 @@ it is an involution of the generalized loops (`GenLoop.reverse`) and of the homo
 * `GenLoop.reverse`: the generalized loop `γ ∘ ρ`.
 * `GenLoop.reverse_transAt`: the reversal of a concatenation along the coordinate `n - 1 - i` is
   the concatenation, in the other order, of the reversals along the coordinate `i`.
-* `HomotopyGroup.reverseMulEquiv`: **the reversal is an isomorphism
-  `π_{n+1}(X, x)ᵐᵒᵖ ≃* π_{n+1}(X, x)`**, in every positive degree and for every space.
+* `HomotopyGroup.reverseMulEquiv`: *the reversal is an isomorphism
+  `π_{n+1}(X, x)ᵐᵒᵖ ≃* π_{n+1}(X, x)`*, in every positive degree and for every space.
 * `HomotopyGroup.reverseMulEquiv_map`: it is natural in based maps.
 
 ## Why it is here
@@ -114,7 +114,7 @@ private lemma update_reverse (t : Fin n → I) (i : Fin n) (a b : I)
   · have hj' : j.rev ≠ i := fun h ↦ hj (by rw [← h, Fin.rev_rev])
     simp [Function.update_of_ne hj, Function.update_of_ne hj']
 
-/-- **The reversal of a concatenation is the concatenation of the reversals in the other order**:
+/-- *The reversal of a concatenation is the concatenation of the reversals in the other order*:
 the first half of the coordinate `n - 1 - i` of the cube is the second half of the coordinate `i`
 of the reversed cube. -/
 theorem reverse_transAt (i : Fin n) (p q : GenLoop (Fin n) X x) :
@@ -168,7 +168,7 @@ lemma reverse_reverse (a : HomotopyGroup (Fin n) X x) : reverse (reverse a) = a 
   induction a using Quotient.inductionOn with | h γ
   exact congrArg (Quotient.mk _) (GenLoop.reverse_reverse γ)
 
-/-- **The reversal turns a product into the product in the other order**: the product concatenates
+/-- *The reversal turns a product into the product in the other order*: the product concatenates
 in one coordinate, and the reversal flips it. -/
 theorem reverse_mul (a b : HomotopyGroup (Fin (n + 1)) X x) :
     reverse (a * b) = reverse b * reverse a := by
@@ -182,8 +182,8 @@ theorem reverse_mul (a b : HomotopyGroup (Fin (n + 1)) X x) :
   exact congrArg (Quotient.mk _) (GenLoop.reverse_transAt 0 q p)
 
 variable (X x n) in
-/-- **The reversal of the cube is an isomorphism from the opposite of a homotopy group to the
-group**, in every positive degree. -/
+/-- *The reversal of the cube is an isomorphism from the opposite of a homotopy group to the
+group*, in every positive degree. -/
 def reverseMulEquiv :
     (HomotopyGroup (Fin (n + 1)) X x)ᵐᵒᵖ ≃* HomotopyGroup (Fin (n + 1)) X x where
   toFun a := reverse a.unop

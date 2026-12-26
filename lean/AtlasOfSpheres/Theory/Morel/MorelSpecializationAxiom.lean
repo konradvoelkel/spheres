@@ -9,7 +9,7 @@ import AtlasOfSpheres.Theory.Morel.MilnorExactSequenceHA
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Morel's Lemma 1.38 (*`𝔸¹`-algebraic topology over a field*, manuscript, pp. 49–50) for the
+Morel's Lemma 1.38 (_`𝔸¹`-algebraic topology over a field_, manuscript, pp. 49–50) for the
 specialization `s_v α = ∂_v^π([π]α)` of the unramified classes.
 
 * `ResidueTheory.specializationOfConstants_of_HA`: (A3) (ii) for every theory with (HA) (ii), by
@@ -17,11 +17,11 @@ specialization `s_v α = ∂_v^π([π]α)` of the unramified classes.
 * `ResidueTheory.unramifiedSpecialization_map_of_ord_eq`: (A3) (i) for every theory, for an
   extension of valuations of ramification index one.
 * `milnorWittResidueTheory_specializationCommutes`, `milnorResidueTheory_specializationCommutes`:
-  (A3) (i) for **every** ramification index, for Milnor–Witt and Milnor K-theory.
+  (A3) (i) for *every* ramification index, for Milnor–Witt and Milnor K-theory.
 * `milnorWittSpecializationTheory n`, `milnorSpecializationTheory n`: the data (D1) to (D3) with
   (A3) of the two theories.
 
-**What is not proved.** (A3) (i) with ramification index greater than one
+*What is not proved.* (A3) (i) with ramification index greater than one
 (`ResidueTheory.SpecializationCommutes`) is not derived here from the axioms of a general
 `ResidueTheory`. (B3) determines the residues of `α|_E`, but applied to `[π]α` it gives only
 `e_ε` times the wanted identity. The manuscript's proof of Lemma 1.38 treats (A3) (ii) and
@@ -44,7 +44,7 @@ namespace ResidueTheory
 
 variable (T : ResidueTheory.{u})
 
-/-- **(A3) (i), ramification index one**: specialization commutes with an extension of discrete
+/-- *(A3) (i), ramification index one*: specialization commutes with an extension of discrete
 valuations under which an element of order one keeps order one. -/
 theorem unramifiedSpecialization_map_of_ord_eq {F E : Type u} [Field F] [Field E] [Algebra F E]
     (v : Valuation F ℤᵐ⁰) (w : Valuation E ℤᵐ⁰) [v.HasExtension w]
@@ -69,7 +69,7 @@ theorem unramifiedSpecialization_map_of_ord_eq {F E : Type u} [Field F] [Field E
     T.act_one, T.act_one] at h
   exact h
 
-/-- **Morel's Lemma 1.38, (A3) (ii)**: for a field `E` inside the valuation ring, `s_v` on the
+/-- *Morel's Lemma 1.38, (A3) (ii)*: for a field `E` inside the valuation ring, `s_v` on the
 classes of `E` is the map of the fields `E → κ(v)`. Only (HA) (ii) is used. -/
 theorem specializationOfConstants_of_HA (hHA : T.HA) (n : ℤ) : T.SpecializationOfConstants n := by
   intro E F _ _ v hv ψ x hx
@@ -93,13 +93,13 @@ theorem specializationOfConstants_of_HA (hHA : T.HA) (n : ℤ) : T.Specializatio
 
 end ResidueTheory
 
-/-! ### Milnor–Witt K-theory -/
+/-! ## Milnor–Witt K-theory -/
 
 section MilnorWitt
 
 open MilnorWittK
 
-/-- **(A3) (i) for Milnor–Witt K-theory**, for every ramification index. -/
+/-- *(A3) (i) for Milnor–Witt K-theory*, for every ramification index. -/
 theorem milnorWittResidueTheory_specializationCommutes (n : ℤ) :
     milnorWittResidueTheory.{u}.SpecializationCommutes n := by
   intro F E _ _ _ v w _ hv hw α hα
@@ -125,7 +125,7 @@ theorem milnorWittResidueTheory_specializationCommutes (n : ℤ) :
   rw [milnorWittTheta_map_algebraMap v w t ht s hs, h, milnorWittThetaExtension_C]
   rfl
 
-/-- **The data (D1) to (D3) with (A3) of Milnor–Witt K-theory** in degree `n`. -/
+/-- *The data (D1) to (D3) with (A3) of Milnor–Witt K-theory* in degree `n`. -/
 def milnorWittSpecializationTheory (n : ℤ) : SpecializationTheory.{u} :=
   milnorWittResidueTheory.specializationTheory n
     (milnorWittResidueTheory_specializationCommutes n)
@@ -133,9 +133,9 @@ def milnorWittSpecializationTheory (n : ℤ) : SpecializationTheory.{u} :=
 
 end MilnorWitt
 
-/-! ### Milnor K-theory -/
+/-! ## Milnor K-theory -/
 
-/-- **(A3) (i) for Milnor K-theory**, for every ramification index. -/
+/-- *(A3) (i) for Milnor K-theory*, for every ramification index. -/
 theorem milnorResidueTheory_specializationCommutes (n : ℤ) :
     milnorResidueTheory.{u}.SpecializationCommutes n := by
   intro F E _ _ _ v w _ hv hw α hα
@@ -168,7 +168,7 @@ theorem milnorResidueTheory_specializationCommutes (n : ℤ) :
       hbv).trans ?_
     exact congrArg (MilnorK.map _) (coe_milnorResidueTheory_specialization v t ht b hbv).symm
 
-/-- **The data (D1) to (D3) with (A3) of Milnor K-theory** in degree `n`. -/
+/-- *The data (D1) to (D3) with (A3) of Milnor K-theory* in degree `n`. -/
 def milnorSpecializationTheory (n : ℤ) : SpecializationTheory.{u} :=
   milnorResidueTheory.specializationTheory n
     (milnorResidueTheory_specializationCommutes n)

@@ -53,7 +53,7 @@ instance instDecidableEqEl : ∀ a : BasisCode, DecidableEq a.El
 
 end BasisCode
 
-/-- **The based free modules of finite rank** over `R`: an object is a code of its basis. -/
+/-- *The based free modules of finite rank* over `R`: an object is a code of its basis. -/
 def BasedFree (_R : Type u) : Type :=
   BasisCode
 
@@ -280,7 +280,7 @@ def dualFunctor (R : Type u) [CommRing R] : (BasedFree R)ᵒᵖ ⥤ BasedFree R 
 instance : (dualFunctor R).Additive where
   map_add := rfl
 
-/-- **The based free modules with the duality `Hom(-, R)`**; the double dual is the identity. -/
+/-- *The based free modules with the duality `Hom(-, R)`*; the double dual is the identity. -/
 def duality (R : Type u) [CommRing R] : DualityData (BasedFree R) where
   D := dualFunctor R
   η := NatIso.ofComponents (fun a ↦ Iso.refl a) fun f ↦ by
@@ -295,7 +295,7 @@ def duality (R : Type u) [CommRing R] : DualityData (BasedFree R) where
 
 variable {R' : Type u} [CommRing R'] {R'' : Type u} [CommRing R'']
 
-/-- **Base change along `φ : R → R'`**: the same basis, `φ` on the entries. -/
+/-- *Base change along `φ : R → R'`*: the same basis, `φ` on the entries. -/
 def baseChange (φ : R →+* R') : BasedFree R ⥤ BasedFree R' where
   obj a := a
   map {a b} f := Matrix.map (show Matrix a.El b.El R from f) φ

@@ -125,7 +125,7 @@ lemma dp_sphereSmash : dp (sphereSmash d q (s, g)) =
 
 end Sphere
 
-/-! ### The two identities -/
+/-! ## The two identities -/
 
 section Frac
 
@@ -205,7 +205,7 @@ end Frac
 
 variable {d q : ℕ}
 
-/-- **`(S^d ∧ S¹) ∧ S^{qσ}` and `(S^d ∧ S^{qσ}) ∧ S¹` have the same map to `S^{(d+1)+qσ}`.** -/
+/-- *`(S^d ∧ S¹) ∧ S^{qσ}` and `(S^d ∧ S^{qσ}) ∧ S¹` have the same map to `S^{(d+1)+qσ}`.* -/
 theorem sphereSmash_smash_circle (s : RepSphere d 0) (c : RepSphere 1 0) (g : RepSphere 0 q) :
     sphereSmash (d + 1) q (smash d 0 1 0 (s, c), g) =
       smash d q 1 0 (sphereSmash d q (s, g), c) := by
@@ -252,7 +252,7 @@ theorem sphereSmash_smash_circle (s : RepSphere d 0) (c : RepSphere 1 0) (g : Re
         coord_iter pA pB pC qA qC, coord_iter pA pC pB qA qB]
       ring
 
-/-- **`S^d ∧ (S^{qσ} ∧ S^σ)` and `(S^d ∧ S^{qσ}) ∧ S^σ` have the same map to `S^{d+(q+1)σ}`.** -/
+/-- *`S^d ∧ (S^{qσ} ∧ S^σ)` and `(S^d ∧ S^{qσ}) ∧ S^σ` have the same map to `S^{d+(q+1)σ}`.* -/
 theorem sphereSmash_smash_sign (s : RepSphere d 0) (g : RepSphere 0 q) (z : RepSphere 0 1) :
     sphereSmash d (q + 1) (s, smash 0 q 0 1 (g, z)) =
       smash d q 0 1 (sphereSmash d q (s, g), z) := by

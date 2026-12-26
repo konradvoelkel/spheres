@@ -322,7 +322,7 @@ def test_localized_items_of_the_classical_and_stable_c2_atlases_are_stated() -> 
         e.statement
         == "Nonempty (TensorProduct ℤ (StableStem 30) ℤ_[2] ≃+ ZMod 2)"
     )
-    assert "completed at 2: the cell is G ⊗ ℤ_[2]" in e.doc
+    assert "completed at 2: the cell is `G ⊗ ℤ_[2]`" in e.doc
     assert by["serre_rational_stable_q"].statement == (
         "Nonempty (TensorProduct ℤ (StableStem k) ℚ ≃+ ℚ)"
     )
@@ -823,7 +823,7 @@ def test_map_rule_docs_and_binders_read_well() -> None:
     assert "(h : n ≥ 1) (h1 : 0 ≤ i)" in b.binders  # not also 1 ≤ n
     assert "completion for completion" not in b.doc
     assert b.doc.startswith(
-        "/-- Atlas map rule `bousfield_kan_completion`: $\\ell$-completion"
+        "/-- Atlas map rule `bousfield_kan_completion`: $`\\ell`-completion"
     )
 
 

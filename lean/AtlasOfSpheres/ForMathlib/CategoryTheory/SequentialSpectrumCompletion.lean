@@ -14,7 +14,7 @@ public import Mathlib.CategoryTheory.Preadditive.Basic
 
 For homotopy data `D` of sequential spectra whose stable homotopy objects lie in a preadditive
 category (`ForMathlib/CategoryTheory/SequentialSpectrumHomotopy.lean`), an object `Z` of the stable
-homotopy category is *local away from `ℓ`* if multiplication by `ℓ` is invertible on all its
+homotopy category is _local away from `ℓ`_ if multiplication by `ℓ` is invertible on all its
 homotopy objects `π_{s,w}(Z)`. The `ℓ`-complete objects and the `ℓ`-completions are then those of
 this property in the sense of `ForMathlib/CategoryTheory/Localization/Completion.lean`: an
 `ℓ`-complete object receives at most one map from every object local away from `ℓ`, and an
@@ -36,8 +36,8 @@ the `P`-complete objects, and its homotopy objects do not depend on the choice.
 * `HomotopyData.IsLocalAway` is closed under isomorphisms.
 * `HomotopyData.isIso_of_isComplete`: an `ℓ`-completion of an `ℓ`-complete object is an
   isomorphism.
-* `StableFrame.completedStablePiIso`: **the homotopy objects of a completed sphere do not depend on
-  the completion**, since two completions are isomorphic under the sphere.
+* `StableFrame.completedStablePiIso`: *the homotopy objects of a completed sphere do not depend on
+  the completion*, since two completions are isomorphic under the sphere.
 
 ## Generality
 
@@ -48,7 +48,7 @@ as far as one exists.
 
 ## References
 
-* A. K. Bousfield, *The localization of spectra with respect to homology*, Topology 18 (1979):
+* A. K. Bousfield, _The localization of spectra with respect to homology_, Topology 18 (1979):
   local objects and the localization at a Moore spectrum. Not read for this file, so without a
   locator; the definitions here are by the universal property only.
 
@@ -72,7 +72,7 @@ namespace HomotopyData
 
 variable (D : HomotopyData T A B)
 
-/-- **`ℓ` acts invertibly on all homotopy objects of `Z`**, a property of the objects of the
+/-- *`ℓ` acts invertibly on all homotopy objects of `Z`*, a property of the objects of the
 stable homotopy category. It is meant to say `Z/ℓ = 0`, that `Z` is acyclic for the Moore spectrum
 `𝟙/ℓ`; that needs cofibres, which are not assumed here. -/
 def IsLocalAway (ℓ : ℕ) : ObjectProperty D.StableCategory :=
@@ -90,11 +90,11 @@ instance (ℓ : ℕ) : (D.IsLocalAway ℓ).IsClosedUnderIsomorphisms where
     rw [h']
     infer_instance
 
-/-- **`E` is `ℓ`-complete**: an object that receives at most one map from every object on whose
+/-- *`E` is `ℓ`-complete*: an object that receives at most one map from every object on whose
 homotopy objects `ℓ` acts invertibly (`ObjectProperty.complete`). -/
 abbrev IsComplete (ℓ : ℕ) (E : D.StableCategory) : Prop := (D.IsLocalAway ℓ).complete E
 
-/-- **`c : X ⟶ E` is an `ℓ`-completion of `X`**: `E` is `ℓ`-complete, and every map from `X` to an
+/-- *`c : X ⟶ E` is an `ℓ`-completion of `X`*: `E` is `ℓ`-complete, and every map from `X` to an
 `ℓ`-complete object factors through `c` in exactly one way (`ObjectProperty.IsCompletion`). -/
 abbrev IsCompletion (ℓ : ℕ) {X E : D.StableCategory} (c : X ⟶ E) : Prop :=
   (D.IsLocalAway ℓ).IsCompletion c
@@ -110,7 +110,7 @@ namespace StableFrame
 
 variable [MonoidalCategory M] (F : StableFrame T A B)
 
-/-- **A completion of the sphere at a property `P` of objects**: an object of the stable homotopy
+/-- *A completion of the sphere at a property `P` of objects*: an object of the stable homotopy
 category with a map from the sphere that is a `P`-completion (`ObjectProperty.Reflection` of the
 sphere to `P.complete`). The type may be empty. -/
 abbrev SphereCompletionAt (P : ObjectProperty F.StableCategory) :=
@@ -118,12 +118,12 @@ abbrev SphereCompletionAt (P : ObjectProperty F.StableCategory) :=
 
 variable {F}
 
-/-- **The homotopy object `π_{s,w}` of a completion of the sphere.** -/
+/-- *The homotopy object `π_{s,w}` of a completion of the sphere.* -/
 def completedStablePi {P : ObjectProperty F.StableCategory} (C : F.SphereCompletionAt P)
     (s w : ℤ) : B :=
   (F.stablePiLocalized s w).obj C.obj
 
-/-- **The homotopy objects of a completed sphere do not depend on the completion**: two
+/-- *The homotopy objects of a completed sphere do not depend on the completion*: two
 completions are isomorphic under the sphere (`ObjectProperty.Reflection.iso`), and `π_{s,w}` is a
 functor on the stable homotopy category. -/
 def completedStablePiIso {P : ObjectProperty F.StableCategory} (C C' : F.SphereCompletionAt P)

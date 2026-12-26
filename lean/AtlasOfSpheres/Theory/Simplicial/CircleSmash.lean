@@ -132,7 +132,7 @@ theorem circleSmashFun_mk (n : SimplexCategoryᵒᵖ) (s : (Δ[1] : SSet.{u}).ob
       F n s x w :=
   circleFun_quotient F hs n s x w
 
-/-- **Maps out of `(S¹ ∧ X) ∧ W`**: a natural family of maps `F(s, x, w)`, for simplices `s` of the
+/-- *Maps out of `(S¹ ∧ X) ∧ W`*: a natural family of maps `F(s, x, w)`, for simplices `s` of the
 interval, `x` of `X` and `w` of `W`, with the base point as value if `s` lies in the boundary of the
 interval or `x` or `w` is the base point. -/
 def circleSmashLift : (circle.{u} ⊗ X) ⊗ W ⟶ Z :=

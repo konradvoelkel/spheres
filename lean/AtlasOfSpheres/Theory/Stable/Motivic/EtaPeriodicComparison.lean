@@ -8,19 +8,19 @@ import Mathlib.CategoryTheory.Filtered.Final
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Two descriptions of the homotopy sheaf `π_m(𝟙[η⁻¹])` of the `η`-periodic motivic sphere, and **a
-proof that they agree**.
+Two descriptions of the homotopy sheaf `π_m(𝟙[η⁻¹])` of the `η`-periodic motivic sphere, and *a
+proof that they agree*.
 
 * `MotSpectrumOn.SH.etaColimPi E s w`: for an object `E` of `SH(S)`, the colimit
   `colim_j π_{s+j,w+j}(E)` along `η` (`MotSpectrumOn.SH.stablePiEta`, `StableEta.lean`).
-* `etaPeriodicPi S m` (`EtaMotivic.lean`): the colimit of the *unstable* sheaves
+* `etaPeriodicPi S m` (`EtaMotivic.lean`): the colimit of the _unstable_ sheaves
   `π_{m+M+1+2j,1+2j}(S^{2M,M})`, `M = N + j`, along the suspension followed by the unstable `η`.
 
 Its `j`-th term is a term of the sequence of `π_{s_j,w_j}(𝟙)` with `w_j = j + 1 - N` and
 `s_j = m + w_j`, and its step is the step of `η` on that sequence (`MotSpectrumOn.etaStepAt`). So
 the inclusions of the terms into `π_{s_j,w_j}(𝟙)` form a cocone, and `etaPeriodicPiToEtaColimPi` is
 the induced map
-$$\pi_m(\mathbb 1[\eta^{-1}]) \longrightarrow \operatorname{colim}_j \pi_{s_0+j,w_0+j}(\mathbb 1).$$
+$$`\pi_m(\mathbb 1[\eta^{-1}]) \longrightarrow \operatorname{colim}_j \pi_{s_0+j,w_0+j}(\mathbb 1).`
 
 ## The route: cofinality
 
@@ -41,9 +41,9 @@ the same sphere `S^{2N,N}`, so
 ## Main definitions and results
 
 * `MotSpectrumOn.stablePi.ιAt`: the inclusion of a term of the sequence of `π_{s,w}(E)` into
-  `π_{s,w}(E)`, given by its three indices; `ιAt_stablePiEtaApp`: **`η` on the term is the
-  suspension followed by the unstable `η`**, at any indices; `ιAt_stablePiEtaApp_motivicEta`:
-  **it is also the unstable `η` alone**, into the term of the same sphere.
+  `π_{s,w}(E)`, given by its three indices; `ιAt_stablePiEtaApp`: *`η` on the term is the
+  suspension followed by the unstable `η`*, at any indices; `ιAt_stablePiEtaApp_motivicEta`:
+  *it is also the unstable `η` alone*, into the term of the same sphere.
 * `MotSpectrumOn.SH.etaSequence`, `MotSpectrumOn.SH.etaColimPi`: the sequence along `η` on
   `SH(S)` and its colimit.
 * `MotSpectrumOn.etaDouble`: the double sequence of suspensions and unstable `η`s of a spectrum;
@@ -52,7 +52,7 @@ the same sphere `S^{2N,N}`, so
   the colimit of the colimits of the rows.
 * `etaPeriodicPiToEtaColimPi S m`, `ι_etaPeriodicPiToEtaColimPi`: the comparison; on the `j`-th
   term it is the inclusion into `π_{s_j,w_j}(𝟙)` followed by the one into the colimit.
-* `isIso_etaPeriodicPiToEtaColimPi`: **the comparison is an isomorphism.**
+* `isIso_etaPeriodicPiToEtaColimPi`: *the comparison is an isomorphism.*
 
 What `η` rests on is inherited (`EtaMotivic.lean`, `StableEta.lean`): that the unstable `η` is
 the multiplication by the Hopf map is not formalized. The isomorphism holds for the maps as they
@@ -113,7 +113,7 @@ lemma stablePi.ιAt_comp_eqToHom (E : MotSpectrumOn S) {s s' w w' : ℤ} (hs : s
   obtain rfl : i = i' := by omega
   rfl
 
-/-- **On a term, `η` is the suspension followed by the unstable `η`**: the term `π_{d+1+v,v}(E_M)`
+/-- *On a term, `η` is the suspension followed by the unstable `η`*: the term `π_{d+1+v,v}(E_M)`
 of the sequence of `π_{s,w}(E)` goes to the term `π_{d+4+v,v+2}(E_{M+1})` of the sequence of
 `π_{s+1,w+1}(E)`.
 
@@ -188,7 +188,7 @@ lemma stablePi.ιAt_motivicSuspension (E : MotSpectrumOn S) (s w : ℤ) {i M d v
       (E.piCast_motivicSuspension hM.symm hd.symm hv.symm)).trans
         ((abSheafifyFunctor S).map_comp _ _))).trans (Category.assoc _ _ _)).symm
 
-/-- **On a term, `η` is the unstable `η`, without a suspension**: the term `π_{d+2+u,u+1}(E_M)` of
+/-- *On a term, `η` is the unstable `η`, without a suspension*: the term `π_{d+2+u,u+1}(E_M)` of
 the sequence of `π_{s,w}(E)` goes to the term `π_{d+3+u,u+2}(E_M)` of the sequence of
 `π_{s+1,w+1}(E)`.
 
@@ -265,7 +265,7 @@ def etaRow (E : MotSpectrumOn S) (M d v q : ℕ) (hd : 1 ≤ d) :
       (v + 1 + (q + 1) + p) (Nat.le_add_right_of_le hd) (by omega) (by omega) (by omega)
       (by omega)
 
-/-- **The double sequence of suspensions and unstable `η`s** of a spectrum, sheafified: row `q`
+/-- *The double sequence of suspensions and unstable `η`s* of a spectrum, sheafified: row `q`
 is the sequence of `π_{a,b}(E_{M+p})`, `b = v + 1 + q + p`, along the suspensions, and the map from
 row `q` to row `q + 1` is the unstable `η`. When the rows have the indices of `π_{s+q,w+q}`, the
 colimit of row `q` is `π_{s+q,w+q}(E)` (`etaDoubleColimToEtaSequence`); the step of its diagonal
@@ -319,7 +319,7 @@ def etaSequence (E : SH S) (s w : ℤ) : ℕ ⥤ AbSheafOn S :=
     (stablePiEta (s + j) (w + j)).app E ≫
       eqToHom (stablePi_obj_succ E s w j)
 
-/-- **`π_{s,w}(E[η⁻¹])`, the colimit `colim_j π_{s+j,w+j}(E)` along `η`**, for an object `E` of
+/-- *`π_{s,w}(E[η⁻¹])`, the colimit `colim_j π_{s+j,w+j}(E)` along `η`*, for an object `E` of
 `SH(S)`. It is meant to be the homotopy sheaf of `E` with `η` inverted (not formalized: there is no
 telescope in our `SH(S)`). -/
 def etaColimPi (E : SH S) (s w : ℤ) : AbSheafOn S :=
@@ -394,8 +394,8 @@ theorem etaDoubleColimToEtaSequence_step (q p : ℕ) :
       (ι_colimit_piSequence_eq E (hM (q + 1)) (hdeg (q + 1)) (hv (q + 1)) p) _ _ _ _ hη _ _ hA
       _ _ hcast
 
-/-- **The colimit of row `q` of the double sequence is `π_{s+q,w+q}(E)`, and the unstable `η`
-between the rows induces `η`**: a map, with identities as components, from the colimits of the
+/-- *The colimit of row `q` of the double sequence is `π_{s+q,w+q}(E)`, and the unstable `η`
+between the rows induces `η`*: a map, with identities as components, from the colimits of the
 rows to the sequence along `η` on `SH(S)`, when the rows have the indices of `π_{s+q,w+q}`. -/
 def etaDoubleColimToEtaSequence :
     E.etaDouble M d v hd ⋙ colim ⟶ SH.etaSequence ((toSH S).obj E) s w :=
@@ -527,8 +527,8 @@ def etaPeriodicCocone :
   ι := NatTrans.ofSequence (etaPeriodicCoconeApp S m) fun j ↦
     (etaPeriodicCoconeApp_succ S m j).trans (Category.comp_id _).symm
 
-/-- **The comparison of the two `η`-periodic homotopy sheaves of the sphere**: the map
-$$\pi_m(\mathbb 1[\eta^{-1}]) \longrightarrow \operatorname{colim}_j \pi_{s_0+j,w_0+j}(\mathbb 1)$$
+/-- *The comparison of the two `η`-periodic homotopy sheaves of the sphere*: the map
+$$`\pi_m(\mathbb 1[\eta^{-1}]) \longrightarrow \operatorname{colim}_j \pi_{s_0+j,w_0+j}(\mathbb 1)`
 from `etaPeriodicPi S m` (the diagonal of unstable sheaves) to the colimit along `η` on `SH(S)`,
 with `w_0 = 1 - N` and `s_0 = m + w_0`. It is an isomorphism
 (`isIso_etaPeriodicPiToEtaColimPi`). -/
@@ -537,8 +537,8 @@ def etaPeriodicPiToEtaColimPi :
       SH.etaColimPi (SH.sphere S) (m + etaPeriodicWeight m) (etaPeriodicWeight m) :=
   colimit.desc _ (etaPeriodicCocone S m)
 
-/-- **On the `j`-th term, the comparison is the inclusion into `π_{s_j,w_j}(𝟙)` followed by the
-inclusion into the colimit along `η`.** -/
+/-- *On the `j`-th term, the comparison is the inclusion into `π_{s_j,w_j}(𝟙)` followed by the
+inclusion into the colimit along `η`.* -/
 lemma ι_etaPeriodicPiToEtaColimPi (j : ℕ) :
     etaPeriodicPi.ι S m j ≫ etaPeriodicPiToEtaColimPi S m = etaPeriodicCoconeApp S m j :=
   colimit.ι_desc _ j
@@ -663,7 +663,7 @@ abbrev etaPeriodicDoubleColimToEtaSequence :=
     (etaPeriodicWeight m) (one_le_etaPeriodicDegree m) (etaPeriodic_stablePiStart m)
     (etaPeriodic_stablePiDegree m) (etaPeriodic_stablePiWeight m)
 
-/-- **The comparison factors through the double sequence**: the sequence of `etaPeriodicPi` is
+/-- *The comparison factors through the double sequence*: the sequence of `etaPeriodicPi` is
 its diagonal (`etaPeriodicToDiag`), the colimit of the diagonal is the colimit of the colimits of
 the rows (`colimitDiagUncurryIso`), and these are the colimit along `η`
 (`etaDoubleColimToEtaSequence`). -/
@@ -694,8 +694,8 @@ theorem etaPeriodicPiToEtaColimPi_eq :
       (Category.assoc _ _ _).trans <| congrArg (_ ≫ ·) ((Category.assoc _ _ _).symm.trans
         ((congrArg (· ≫ _) h1).trans (Category.assoc _ _ _))).symm
 
-/-- **The two `η`-periodic homotopy sheaves of the sphere agree**: the comparison
-$$\pi_m(\mathbb 1[\eta^{-1}]) \longrightarrow \operatorname{colim}_j \pi_{s_0+j,w_0+j}(\mathbb 1)$$
+/-- *The two `η`-periodic homotopy sheaves of the sphere agree*: the comparison
+$$`\pi_m(\mathbb 1[\eta^{-1}]) \longrightarrow \operatorname{colim}_j \pi_{s_0+j,w_0+j}(\mathbb 1)`
 from `etaPeriodicPi S m` to the colimit along `η` on `SH(S)` is an isomorphism, for every base
 scheme and every integer `m`.
 

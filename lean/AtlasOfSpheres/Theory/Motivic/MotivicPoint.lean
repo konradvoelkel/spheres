@@ -66,7 +66,7 @@ lemma pi_stdSimplex_zero_eq_one {n : ℕ} {x : (Δ[0] : SSet.{u}) _⦋0⦌} (a :
   induction a with | mk p
   exact congrArg π.mk (SSet.RelativeMorphism.ext (SSet.stdSimplex.isTerminalObj₀.hom_ext _ _))
 
-/-- **The homotopy groups of the fibrant replacement of the point are trivial**: the identity of
+/-- *The homotopy groups of the fibrant replacement of the point are trivial*: the identity of
 `R pt` and the constant map `R pt ⟶ pt ⟶ R pt` agree on the point, so on homotopy groups. -/
 theorem piGrp_fibrantReplacement_point_eq_one (n : ℕ) (V : (SmFtSite S)ᵒᵖ)
     (a : (piGrp (point S).fibrantReplacement n).obj V) : a = 1 := by
@@ -98,7 +98,7 @@ lemma gmLoops_iterate_eq_one : ∀ (w : ℕ) {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.
   | 0, _, h, V, a => h V a
   | w + 1, _, h, V, a => gmLoops_iterate_eq_one w (gmLoops_eq_one h) V a
 
-/-- **The presheaf behind `π_{n+1+w, w}` of the point is trivial.** -/
+/-- *The presheaf behind `π_{n+1+w, w}` of the point is trivial.* -/
 theorem motivicPiPresheaf_point_eq_one (n w : ℕ) (V : (SmFtSite S)ᵒᵖ)
     (a : (motivicPiPresheaf (MotSpaceFtOn.point S) n w).obj V) : a = 1 :=
   gmLoops_iterate_eq_one w (MotSpaceFtOn.piGrp_fibrantReplacement_point_eq_one n) V a
@@ -134,7 +134,7 @@ theorem isZero_abSheafify {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (h : ∀ V (a 
       (AffSmSite.nisnevichTopology S) (smNisnevichTopology S)).inv
     (Functor.map_isZero (presheafToSheaf _ _) hQ)
 
-/-- **`π_{a,b}` of the point is zero** (the abelian level, `a ≥ b + 2`). -/
+/-- *`π_{a,b}` of the point is zero* (the abelian level, `a ≥ b + 2`). -/
 theorem isZero_motivicPiAb_point (n w : ℕ) : IsZero (motivicPiAb (MotSpaceFtOn.point S) n w) :=
   isZero_abSheafify (motivicPiPresheaf_point_eq_one n w)
 

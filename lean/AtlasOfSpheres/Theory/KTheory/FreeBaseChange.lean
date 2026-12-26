@@ -34,7 +34,7 @@ theorem isContractible_map {C : Type w} {C' : Type w'} [Category.{v} C] [Preaddi
   exact ⟨(Homotopy.ofEq (CategoryTheory.Functor.map_id _ _).symm).trans
     ((F.mapHomotopy h).trans (Homotopy.ofEq (Functor.map_zero _ _ _)))⟩
 
-/-- **Base change of complexes as an exact form functor.** -/
+/-- *Base change of complexes as an exact form functor.* -/
 noncomputable def freeBaseChange (φ : R →+* R') (j : ℤ) :
     FormFunctor (freePerf R j) (freePerf R' j) where
   G := (baseChangeHom φ).shifted j
@@ -86,7 +86,7 @@ theorem isDegreewiseSplit_cone (s : R) (S : ShortComplex (CochainComplex (BasedF
     · simp
     · simpa using σ.id
 
-/-- **The Bott form functor** `[𝒪 —s→ 𝒪] ⊗ -`. -/
+/-- *The Bott form functor* `[𝒪 —s→ 𝒪] ⊗ -`. -/
 noncomputable def bottFunctor (s : R) (j : ℤ) :
     FormFunctor (freePerf R j) (freePerf R (j + 1)) where
   G := bottHom s j

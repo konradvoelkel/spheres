@@ -16,7 +16,7 @@ coordinates first. Here it is compared with TauCeti's suspension `sphereSuspensi
 the new coordinate last, both in the cube and in the sphere. The two orders differ by a permutation
 of coordinates, and the statements keep it (nothing is hidden in a sign).
 
-* **The sign suspension** (`c2Underlying_c2SignSuspension`, for `1 ≤ b`, `1 ≤ p`): the new cube
+* *The sign suspension* (`c2Underlying_c2SignSuspension`, for `1 ≤ b`, `1 ≤ p`): the new cube
   coordinate is the last of the sign ones, hence the last of the cube, as for TauCeti. In the
   sphere the new coordinate is the last of the `q + 1` sign ones, not the last of the `p + 1`:
   `underlying (Σ_σ x) = (permSphere (signPerm p q))_* (Σ (underlying x))`, where `signPerm` moves the
@@ -25,7 +25,7 @@ of coordinates, and the statements keep it (nothing is hidden in a sign).
   `S^{bσ} ∧ S^σ` are not equal but nowhere antipodal, hence homotopic relative to the boundary
   (`repCube_succ_homotopicRel`), and the underlying loop only depends on that class
   (`underlyingLoop_homotopic`).
-* **The trivial suspension** (`c2Underlying_c2Suspension`, for `1 ≤ p`): the new coordinate of the
+* *The trivial suspension* (`c2Underlying_c2Suspension`, for `1 ≤ p`): the new coordinate of the
   sphere is the last trivial one, the last of `S^{p+1}`, as for TauCeti; but in the cube the new
   coordinate stands behind the `a - b` trivial ones and before the `b` sign ones, not last. The
   cube permutation `trivRot` moves it to the end (a transposition of the new coordinate across `b`
@@ -75,7 +75,7 @@ theorem repToSphere_finSumFinEquiv (m n : ℕ) (x : RepSphere m n) :
     rw [h] at this
     exact this.symm
 
-/-- **Smashing with a circle, the new coordinate last, is TauCeti's suspension**, for a loop
+/-- *Smashing with a circle, the new coordinate last, is TauCeti's suspension*, for a loop
 read in ordered coordinates: if `Q` is `(t, s) ↦ γ t ∧ κ s` in the ordered coordinates, and `δ` is
 `γ` in the coordinates `β`, then the class of `Q` is the suspension of the class of `δ`. -/
 theorem underlying_suspension_core {d q a' b' k m : ℕ} [Unique (Fin b' ⊕ Fin a')] [NeZero k]
@@ -195,7 +195,7 @@ theorem signCubeSmash_apply (b : ℕ) (s : I^(Fin (b + 1))) :
       RepSphere.smash 0 b 0 1 (repCube b (Fin.init s), repCube 1 fun _ => s (Fin.last b)) :=
   rfl
 
-/-- **The cube map of `S^{(b+1)σ}` is homotopic to the smash of the cube maps**, relative to the
+/-- *The cube map of `S^{(b+1)σ}` is homotopic to the smash of the cube maps*, relative to the
 boundary of the cube: they are nowhere antipodal (`repCube_succ_ne_neg`). -/
 theorem repCube_succ_homotopicRel (b : ℕ) [NeZero b] :
     (repCube (b + 1)).HomotopicRel (signCubeSmash b) (Cube.boundary (Fin (b + 1))) := by
@@ -226,7 +226,7 @@ variable {G : Type*} [Group G]
   {X : Type*} [TopologicalSpace X] [MulAction G X] {x₀ : X} {hx₀ : x₀ ∈ MulAction.fixedPoints G X}
   {N M : Type*}
 
-/-- **The underlying loop only depends on the homotopy class of `κ`** (relative to `∂Iᴹ`):
+/-- *The underlying loop only depends on the homotopy class of `κ`* (relative to `∂Iᴹ`):
 homotopic cube maps `κ ≃ κ'` that collapse the boundary give homotopic underlying loops. -/
 theorem underlyingLoop_homotopic (κ κ' : C(I^M, Y)) (hκ : ∀ s ∈ Cube.boundary M, κ s = y₀)
     (hκ' : ∀ s ∈ Cube.boundary M, κ' s = y₀) (h : κ.HomotopicRel κ' (Cube.boundary M))
@@ -282,7 +282,7 @@ def signPerm (p q : ℕ) (hq : q ≤ p) : Fin (p + 1) ≃ Fin (p + 1) :=
       ((finSumFinEquiv : Fin (q + 1) ⊕ Fin (p + 1 - (q + 1)) ≃ Fin (q + 1 + (p + 1 - (q + 1)))).trans
         (finCongr (Nat.add_sub_of_le (by omega : q + 1 ≤ p + 1)))))
 
-/-- **The permutation `signPerm`, explicitly**: the `q` sign coordinates stay, the trivial ones
+/-- *The permutation `signPerm`, explicitly*: the `q` sign coordinates stay, the trivial ones
 `q, …, p - 1` move up by one, and the new coordinate `p` (TauCeti's last) goes to `q`. -/
 theorem signPerm_val (p q : ℕ) (hq : q ≤ p) (z : Fin (p + 1)) :
     (signPerm p q hq z : ℕ) =
@@ -464,9 +464,9 @@ theorem c2Underlying_c2SignSuspension (p q m b : ℕ) (hq : q ≤ p) (hb : b ≤
 
 /-! ## The trivial suspension -/
 
-/-- The permutation of the `a + 1` cube coordinates of `π_{a+1}` that moves the suspension coordinate
-from the last of the `a + 1 - b` trivial ones (position `a - b`) to the end, behind the `b` sign
-ones: the coordinates before it stay, those behind it move up by one. -/
+/-- The permutation of the `a + 1` cube coordinates of `π_{a+1}` that moves the suspension
+coordinate from the last of the `a + 1 - b` trivial ones (position `a - b`) to the end, behind the
+`b` sign ones: the coordinates before it stay, those behind it move up by one. -/
 def trivRot (a b : ℕ) : Fin (a + 1) ≃ Fin (a + 1) where
   toFun k := ⟨if k.val < a - b then k.val else if k.val = a - b then a else k.val - 1, by
     split_ifs <;> omega⟩

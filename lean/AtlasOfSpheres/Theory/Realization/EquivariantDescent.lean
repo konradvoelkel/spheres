@@ -232,8 +232,8 @@ end DoubleCyl
 
 variable {X V : Type u} [TopologicalSpace X] [TopologicalSpace V] {U : Set X} {p : V → X}
 
-/-- **The double mapping cylinder of a topological Nisnevich square with an involution is
-equivariantly homotopy equivalent to the base.** -/
+/-- *The double mapping cylinder of a topological Nisnevich square with an involution is
+equivariantly homotopy equivalent to the base.* -/
 theorem DoubleCyl.isEqHomotopyEquiv [ParacompactSpace X] [NormalSpace X] [T2Space V]
     (hU : IsOpen U) (hp : IsLocalHomeomorph p) (hu : ∀ x ∉ U, ∃! v, p v = x)
     (i : DoubleCyl.Involution U p) :

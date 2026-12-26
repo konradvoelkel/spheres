@@ -463,7 +463,7 @@ page(LEAN_PAGES.definitions, {
         COMPS.map(
           (c) =>
             `<tr><th scope="row"><code>${esc(c.name)}</code><br><span class="legend">` +
-            leanDoc(c.text.match(/\*\*([^*]+)\*\*/)?.[1] ?? "", c.name) +
+            leanDoc(c.text.match(/\*((?:`[^`]*`|[^*`])+)\*/)?.[1] ?? "", c.name) +
             `</span></th><td>${esc(proofShort({ ...c, proof: "edited" }))}</td>` +
             "<td>" +
             c.items.map((id) => `<a href="${itemUrl(id)}#${companionAnchor(c.name)}">${esc(id)}</a>`).join(", ") +
