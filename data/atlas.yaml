@@ -9925,7 +9925,7 @@ map_rules:
         is the atlas's, as the sketch says.
     added: '2026-12-04'
   - id: c2_fixed_points_split_below_target
-    title: The fixed point map splits when the target has as many sign coordinates
+    title: The fixed point map splits for $b\leq q$
     map: fixed_points_c2_unstable
     where: b <= q and a - b >= 1
     property: split_surjective
@@ -28387,7 +28387,7 @@ tables:
     conclusion: atlas
     statement: >-
       Cells $\pi^{C_2}_{a,b}(S^{p,q})$ with $1\leq b\leq q\leq4$, written out from the classical groups. Write $k=a-p$ and
-      $M(p,k)=[\Sigma^{p+k-2}\mathbb{RP}^2,S^p]$. The group is $\pi_{a-b}(S^{p-q})$ plus: $\pi_a(S^p)$ for $b=1$; $\pi_a(S^p)\oplus\pi_{a-1}(S^p)$ for $b=2$,
+      $M(p,k)=[\Sigma^{p+k-2}\mathbb{RP}^2,S^p]$. For $a-b\geq2$, or $a-b=1$ and $p-q\neq1$, the group is $\pi_{a-b}(S^{p-q})$ ($0$ for $p=q$) plus: $\pi_a(S^p)$ for $b=1$; $\pi_a(S^p)\oplus\pi_{a-1}(S^p)$ for $b=2$,
       $q$ even; $\pi_{a-2}(S^p)\oplus M(p,k)$ for $b=3$, $q=4$; $\pi_{a-3}(S^p)\oplus\pi_a(S^p)\oplus M(p,k-1)$ for $b=q=4$; and for $q=3$,
       $k\leq p-2$: $M(p,k)$ for $b=2$, $\pi_a(S^p)\oplus M(p,k-1)$ for $b=3$. The first also holds for $p=q=3$, all $k$. Four cells of
       $S^{2,1}$ with $b=2$ come from $S^{3,2}$ through the Hopf map. The table holds the cells of the display window that no other item gives.
@@ -28612,7 +28612,7 @@ tables:
       - {target: {p: 8, q: 4}, source: {a: 12, b: 4}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
   - id: c2_unstable_projective_groups
     atlas: c2_unstable
-    title: Maps from $S^{n+3\sigma}$ and $S^{n+4\sigma}$ into a sphere with trivial action
+    title: Maps from $S^{n+3\sigma}$, $S^{n+4\sigma}$ to a sphere with trivial action
     base: {id: C2}
     level: sections
     group_kind: abelian
@@ -51968,7 +51968,7 @@ notes:
     kind: beyond
     title: The homotopy ring of $ko_{C_2}$
     text: >-
-      Real $K$-theory over $C_2$ is known completely, and the unit $\pi^{C_2}_{*,*}\to\pi_{*,*}ko_{C_2}$ is the first thing one can ask of a class in the
+      The homotopy of connective real $K$-theory over $C_2$ is known, and the unit $\pi^{C_2}_{*,*}\to\pi_{*,*}ko_{C_2}$ is the first thing one can ask of a class in the
       stems. Guillou, Hill, Isaksen and Ravenel give the ring, 2-completed. Its part with $s=w$ is
       $\mathbb{Z}_2[\eta,\rho,\alpha,\beta]$ modulo $\rho(\eta\rho+2)$, $\eta(\eta\rho+2)$, $\rho\alpha-\eta^3$, $\rho^3\beta-\eta\alpha$ and $\alpha^2-4\beta$, with
       $\alpha$ in degree $(4,4)$ and $\beta$ in $(8,8)$. An element $\tau^4$ in degree $(0,-4)$ makes everything periodic, except between the degrees

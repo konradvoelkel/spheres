@@ -147,3 +147,13 @@ def test_mod_2_groups_have_the_orders_of_the_universal_coefficients() -> None:
             quotient = 2 ** sum(1 for n in top if n % 2 == 0)
             torsion = 2 ** sum(1 for n in low if n and n % 2 == 0)
             assert prod(g) == quotient * torsion, (p, k)
+
+
+def test_mod_2_groups_split_over_the_hopf_fibrations() -> None:
+    """Loops on S^4 are S^3 times loops on S^7, and loops on S^8 are S^7 times loops on S^15 (§5.7)."""
+    for k in range(8):
+        for p, top in ((4, c2.mod2(7, k - 3)), (8, [2] if k == 7 else [])):
+            low = c2.mod2(p - 1, k)
+            assert top is not None
+            assert low is not None
+            assert sorted(c2.MOD2[p][k]) == sorted(top + low), (p, k)

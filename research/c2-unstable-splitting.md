@@ -61,13 +61,16 @@ By (O), $\pi^{C_2}_{a,b}(S^{p,0})=[S^{a,b}/G,S^p]$, and $S^{b\sigma}/G$ is the u
 
 6. $M(2,k)\cong M(3,k-1)$ for $k\ge1$, by composition with $\eta_2$: the fibre sequence $S^1\to S^3\to S^2\to\mathbb{CP}^\infty$ applies, and $H^1$ and $H^2$ of $\Sigma^k\mathbb{RP}^2$ with coefficients $\mathbb{Z}$ are $0$ for $k\ge1$.
 
+7. *A check without composites.* Toda's (5.6), $\pi_i(S^4)\cong\pi_i(S^7)\oplus\pi_{i-1}(S^3)$, comes from $\Omega S^4\simeq\Omega S^7\times S^3$, so $M(4,k)\cong M(7,k-3)\oplus M(3,k)$; in the same way $M(8,k)\cong M(15,k-7)\oplus M(7,k)$. The table satisfies both.
+
 ## 6. Three sign coordinates in the target
 
 1. Let $a\le2p-2$, that is $k\le p-2$. The source of $K_b$ is a free $G$-complex of dimension $a$, and the underlying space of the target is $(p-1)$-connected. So $K_b$ is the stable group $\{\Sigma^{n+1}S(b\sigma)_+,S^{(p-q)+q\sigma}\}^G=\{\Sigma^{n+1}(\mathbb{RP}^{b-1})^{-qL},S^{p-q}\}$, with $L$ the tautological bundle.
 2. $4L$ is stably trivial over $\mathbb{RP}^2$. So for $q\equiv3$ mod 4 we may replace $-qL$ by $L-(q+1)$, and the Thom space of $L$ over $\mathbb{RP}^{b-1}$ is $\mathbb{RP}^b$. Hence $K_b=\{\Sigma^{n-q}\mathbb{RP}^b,S^{p-q}\}$.
 3. *$b=2$:* $K_2=M(p,k)$. *$b=3$:* by §3.6, $K_3=\pi_a(S^p)\oplus M(p,k-1)$.
 4. *$p=q=3$, $b=2$, all $k$:* $S^{3\sigma}$ is the group $S^3$ with the involution $x\mapsto x^{-1}$. An element of $K_2$ is a path in $\mathrm{Map}_*(S^{n+1},S^3)$ from a point $m$ to $m^{-1}$. The maps $m\mapsto m^{-1}$ and $m\mapsto m\circ(\text{reflection of }S^{n+1})$ are homotopic, as both are the inverse of the same
-   homotopy-associative multiplication. So $K_2\cong M(3,k)$.
+   homotopy-associative multiplication. So $K_2\cong M(3,k)$ as sets.
+   It is an isomorphism of groups: the reflection uses one coordinate of $S^{n+1}$, and the homotopy already exists between the two inversions of $\Omega S^3$ in that coordinate (the pointwise and the loop product agree up to homotopy there). Apply $\Omega^n$, $n\ge1$, to it: every stage is a map of $n$-fold loop spaces, and the sum in $K_2$ can be taken in one of these $n$ coordinates.
 
 ## 7. The Hopf fibration
 
@@ -79,5 +82,8 @@ By (O), $\pi^{C_2}_{a,b}(S^{p,0})=[S^{a,b}/G,S^p]$, and $S^{b\sigma}/G$ is the u
 
 In the display window of the atlas the formulas apply to 411 cells. 113 of them had a value before: Araki and Iriye's stable groups through the suspension theorem, the equivariant degree, and the cells that the fixed points determine. All 113 agree. The other 298 are new.
 The test also compares the ranks with the rational cohomology of $\mathbb{RP}^{b-1}$, and the orders with the exact sequence $\pi_a(X)\to\pi^{C_2}_{a,b}(X)\to\pi^{C_2}_{a-1,b-1}(X)$ (Bredon's $\alpha$, $\beta$).
+
+A second reader derived the formulas again and wrote a separate program from Toda's generators: it gives the same 284 cells of the two tables. For $b\le q$, $n\le p-2$ and $k\le p-2$ the stable group $\pi^{C_2}_{a-p,b-q}$ is $\pi^s_{n-(p-q)}\oplus K_b$;
+this agrees with the stable table of the atlas in 141 cells, 24 of them new. None of these 24 has a $\mathbb{Z}/4$: those rest on §5. For $S^{4,2}$ and $b\le2$ the groups also fit the $C_2$-Hopf fibration $S^{3,2}\to S^{7,4}\to S^{4,2}$.
 
 Not covered: $b>q\ge1$, where the fixed point map need not be onto; $q=1,3$ outside the range above; $b\ge5$. There the twist and the attaching maps of $S(b\sigma)$ matter.
