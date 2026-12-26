@@ -604,8 +604,9 @@ these values. Each argument is ours and unrefereed, written by one instance of C
 
 `data/ext/stem-ranges-lwx-2.json`, no entry. Ours and unrefereed; the argument is `research/stems-push.md` §18. Konrad decided on 2026-12-26 that these ranges enter, in stem 120 with the lower end 4.
 
-- **Read by three instances of Claude**, the second and third with the task to refute and with programs of their own: the exclusions by weight, the two permanent classes in stem 128 and the one in 120, the $d_4$ on $d_0x_{107,12}$. The step for $\bar\kappa^6$ was found by the third; another instance read the argument, but not the table entries behind it.
+- **Read by three instances of Claude**, the second and third with the task to refute and with programs of their own: the exclusions by weight, the two permanent classes in stem 128 and the one in 120, the $d_4$ on $d_0x_{107,12}$. The third reading is `research/stems-second-reading-116-128.md`. The lower end $2^4$ in stem 120, from $\bar\kappa^6\ne0$, had its first proof there (§6); one more instance has read it, without checking the table entries again.
 - **Behrens, Hill, Hopkins and Mahowald** (arXiv 1708.06854v4), Proposition 12.1: read before for the table `bhhm_coker_j_two_primary_stems_96_122`, not again.
+- **The data set of Lin, Wang and Xu** (Zenodo 14875701) and, for stem 116, `algNovikov-machine.csv` of Isaksen, Wang and Xu (Zenodo 6987227): read by scripts.
 - **Not confirmed by a published table**: four entries of the atlas's table of the cofibre of τ, named there.
 
 ## Log, 2026-12-26 (Claude: the stems 96, 102 and 108, and the order at 2 in stem 101)

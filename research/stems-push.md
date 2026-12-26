@@ -329,7 +329,7 @@ The number of classes of $C2$ in stem 109 agrees: $8=5+3$, with $\pi_{109}=(\mat
 
 ## 18. Narrower ranges in the stems 116, 119, 120, 127 and 128 (2026-12-26; ours, unrefereed)
 
-**Claim.** The exponent of 2 in the order is 8 to 9 in stem 116, 8 to 14 in 119, 4 to 7 in 120, 15 to 24 in 127 and 6 to 20 in 128. A second and a third instance of Claude read the argument with the task to refute it, each with a program of its own; the lower end 4 in stem 120 was found by the third and read by one more.
+**Claim.** The exponent of 2 in the order is 8 to 9 in stem 116, 8 to 14 in 119, 4 to 7 in 120, 15 to 24 in 127 and 6 to 20 in 128. A second and a third instance of Claude read the argument with the task to refute it, each with a program of its own; the reading of the third, with its program: [`stems-second-reading-116-128.md`](stems-second-reading-116-128.md). The lower end 4 in stem 120 had its first proof there and has been read once more, without a new check of the table entries it uses.
 
 **The rule.** Let $F^v\subseteq\mathrm{Ext}$ be the image of $\mathrm{Ext}_{\mathbb C}$ in weight $v$; it grows when $v$ falls. If a classical class $z$ lifts to a class of weight $v$ over $\mathbb C$ that lives to $E_r$, then $d_r(z)\in F^v$ modulo what shorter differentials hit, by naturality.
 If moreover no differential of $C\tau$ shorter than $d_r$ arrives at the target in weight $v$, and the lift is a multiple of τ or $C\tau$ has no $d_r$ on it, then the value over $\mathbb C$ is $\tau y'$, so $d_r(z)\in F^{v+1}$. A target whose weight is exactly $v$ is then excluded.

@@ -16,7 +16,7 @@ next stem can hit: each at most one, at filtration s + r or above. A class that 
 (`Seen`), and an undetermined class for which no target is left is permanent (`without_target`). Direct: the image of J, Adams's elements mu, and the image of the kernel of the e-invariant in tmf (`direct`).
 Lemma 5.65 of Isaksen, Wang and Xu (arXiv 2001.04511v3) settles the one that is open from stem 92: d_5(g_3) = h_6 d_0^2.
 Their table for the cofibre of tau (Zenodo 6987227) settles d_5(D_11) from stem 109: it is not zero. `SETTLED` has these and
-two more differentials, `PERMANENT` the classes that are permanent cycles for other reasons, `NOT_HIT` and `HIT` what we know
+two more differentials, `PERMANENT` and `BY_WEIGHT` the classes that are permanent cycles for other reasons, `NOT_HIT` and `HIT` what we know
 about targets.
 
 Test, in every run: the known 2-primary order lies in the range in each stem from 1 to 90 for which the atlas has the
@@ -51,10 +51,6 @@ PERMANENT = {
     # research/stems-push.md, section 13, ours: Delta_1 g_2, and so its product with h_3
     (96, 8, "0"),
     (103, 9, "0"),
-    # by motivic weights, section 18 there, ours: h_4 x_{105,15} + h_3^2 x_{106,14}, [H_1] x_{66,7}, x_{128,12}
-    (120, 16, "0,1"),
-    (128, 12, "1"),
-    (128, 12, "2"),
     # theta_6 exists (Lin, Wang and Xu, arXiv 2412.10876v2, Theorem 1.1): h_6^2, and times h_1, h_3, h_1 h_3, c_0
     (126, 2, "0"),
     (127, 3, "0"),
@@ -64,6 +60,9 @@ PERMANENT = {
     # eta_7 exists (Mahowald, after Behrens, Hill, Hopkins and Mahowald, arXiv 1708.06854v4, p. 46): h_1 h_7
     (128, 2, "0"),
 }
+# Permanent cycles by the weights over C, research/stems-push.md, section 18, ours: h_4 x_{105,15} + h_3^2 x_{106,14}, [H_1] x_{66,7},
+# x_{128,12}. Apart from PERMANENT, because scripts/stems/weight_rule.py starts from that set and finds these three itself.
+BY_WEIGHT = {(120, 16, "0,1"), (128, 12, "1"), (128, 12, "2")}
 # Permanent cycles that no undetermined differential of the next stem hits: (stem, filtration), one class in each.
 # research/stems-push.md, section 18, ours; (120, 24) is g^6, by kappabar^6 != 0 (Behrens, Hill, Hopkins and Mahowald, Proposition 12.1).
 # The ranges use them for the count in their own stem only, not to conclude that a source without a target is permanent.
@@ -212,7 +211,7 @@ def without_target(
 def ranges(
     rows: list[dict[str, str]], lemma: bool = True, seen: Seen | None = None
 ) -> dict[int, tuple[int, int]]:
-    """The two ends by counting classes; `lemma` turns on SETTLED, PERMANENT, NOT_HIT and HIT, `seen` what the image of J and tmf see."""
+    """The two ends by counting classes; `lemma` turns on SETTLED, PERMANENT, BY_WEIGHT, NOT_HIT and HIT, `seen` what the image of J and tmf see."""
     survive: dict[int, list[int]] = defaultdict(list)
     undecided: dict[int, list[tuple[int, int]]] = defaultdict(list)
     # classes recorded as hit without a source; as many undetermined classes of the next stem die on them
@@ -221,7 +220,7 @@ def ranges(
         stem, s, level = int(r["stem"]), int(r["s"]), int(r["level"])
         if level == 9000 or (
             lemma
-            and (stem, s, r["base"]) in PERMANENT
+            and (stem, s, r["base"]) in PERMANENT | BY_WEIGHT
             and r["diff"] == "[NULL]"
             and 5000 < level < 9999
         ):
