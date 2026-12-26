@@ -1,11 +1,11 @@
 # Differentials on τ-multiples, and what follows for the stems beyond 90
 
 > 2026-12-23. Built and tested: rule H in `scripts/cofibre_transport.py`, the pages after $E_4$ in `scripts/ext_pages.py`, Ext of three small
-> complexes in `scripts/small_complexes.py`. No value here is in the atlas. The proof in §1 is ours and nobody has refereed it. Open: §8.
+> complexes in `scripts/small_complexes.py`. No value here is in the atlas. The proofs are ours and nobody has refereed them. A second instance of Claude has read §1, §6, §7 and §9 on 2026-12-26: the outcome is in §10. Open: §8.
 
-**Two inputs used here without a source over $\mathbb C$** (2026-12-25, from the reading for the proof paper). (1) That the map $p$ commutes with the differentials and induces $p_*$ on the associated graded groups is the geometric boundary theorem. We know it in print only
+**Two inputs used here for which we know no source over $\mathbb C$** (2026-12-25; an argument of ours for both is in §10 since 2026-12-26, unrefereed). (1) That the map $p$ commutes with the differentials and induces $p_*$ on the associated graded groups is the geometric boundary theorem. We know it in print only
 for ordinary spectra (Ravenel 2003, Theorem 2.3.4). Its proof uses only Adams resolutions and their cofibres, so it should carry over, but we have not found the motivic case stated. The notes on hidden extensions and on τ use it too. (2) Rule H needs facts about the synthetic sphere of the
-$\mathbb C$-motivic Adams spectral sequence for which we know no source, so its proof is a sketch. Both gaps should be closed before a new stem rests on these rules.
+$\mathbb C$-motivic Adams spectral sequence for which we know no source, so its proof is a sketch. The argument of §10 replaces the synthetic sphere by a filtered spectrum, for which only formal properties are needed.
 
 ## 1. Rule H
 
@@ -28,8 +28,8 @@ Hence $\partial_{r-1}(\tau\tilde x)=\lambda^{s-1}U$ with $U\equiv w$. As $\lambd
 $\partial v=U$. Its image in $\pi(\nu S/\lambda^{r-1})$ differs from $\tau\tilde x$ by a class with boundary zero, that is by the reduction of a class of
 $\pi(\nu S)$. So $v$ mod λ is $\tau x+c$ with $c$ a permanent cycle, and $d_{r+s-1}(\tau x)=d_{r+s-1}(\tau x+c)=w$. ∎
 
-Two limits. The value $w$ may be zero on $E_{r+s-1}$; the program claims a death only if it can show that no shorter differential hits $w$. And $y$ must be
-known in Ext, not only modulo shorter differentials; the program starts from $r\ge3$ only where none can exist, or from a differential that this statement itself has given: there the proof finds $w$ in Ext.
+Two limits. The value $w$ may be zero on $E_{r+s-1}$; the program claims a death only if it can show that no shorter differential hits $w$. And a representative $y$
+in Ext with $\tau y=0$ must be known, not only a class modulo shorter differentials (any such representative will do, §10); the program starts from $r\ge3$ only where none can exist, or from a differential that this statement itself has given: there the proof finds $w$ in Ext.
 
 **Example.** $d_2(e_0g)=h_1^2e_0^2$. In $C\tau$ the class over $h_1^2e_0^2$ has $d_2=i(c_0d_0^2)$: so $d_3(\tau e_0g)=c_0d_0^2$. The class over $c_0d_0^2$ has
 $d_2=i(Pd_0^2)$: so $d_4(\tau^2e_0g)=Pd_0^2$. Both are as published (Isaksen–Wang–Xu, arXiv 2001.04511v3, after Lemma 5.12: there the second gives the first).
@@ -204,7 +204,7 @@ $h_0,\dots,h_3$, $c_0$, $c_1$, $d_0$, $n$, $\tau g$, $h_2g$, $Ph_1$, $Ph_2$, $Pc
    $t=120$ needs a change of `ext_motivic.py`, which stops with an error at 140.
 2. $d_3(Q_2)$: that $Q_2$ is not a permanent cycle follows from a hidden ν-extension (`research/hidden-extensions.md` §3; its §4 has two more rules, E and K, after which 1071 classes are open, and 906 after its §5; the 14 verdicts of the table in §7 that were taken back in §4 are proved there again); the length of its differential is open. It maps to a zero group of tmf. A small complex may decide it; that needs the differentials of the complex smashed with $C\tau$, so `algnov` for modules (§6 has it).
 3. Factors that are not permanent cycles, by the full Leibniz rule: $e_0$, $f_0$, $i$, $j$, $k$, $h_4$, $h_5$, … (§7 uses only permanent ones).
-4. A reading of §1, §6 and §7 by someone else.
+4. A reading of §1, §6, §7, §9 and §10 by a person who knows the subject. A second instance of Claude has read the first four (§10).
 
 ## 9. The rules of the transport from $C\tau$ to the sphere
 
@@ -225,7 +225,7 @@ homomorphism; (c) $\delta_\infty$ is a *filtered* form of $\pi_*(h)$, so between
 |---|---|---|
 | B1 | $i(x)$ supports a $d_r$ in $C\tau$ ⇒ $x$ dies | naturality of $i$ |
 | B1* | B1, and no $d_q$ with $q<r$ is possible ⇒ the page is $r$ | the earlier targets are zero |
-| B1! | B1*, and the target has exactly one preimage under $i$ ⇒ $d_r(x)$ is that preimage | $i$ is injective there |
+| B1! | B1*, no differential shorter than $d_r$ can hit the target's degree in $C\tau$, and the target has exactly one preimage under $i$ ⇒ $d_r(x)$ is that preimage | $i(d_r(x))$ is the target in Ext, not only on $E_r$ |
 | B2 | $i(x)$ is a *proved* permanent cycle, and no possible target lies in $\ker i$ plus what $i$ sends to targets of shorter differentials ⇒ $x$ survives | naturality and exactness |
 | T0 | $x=\delta(y)$, $y$ a *proved* permanent cycle of $C\tau$ ⇒ $x$ survives | the boundary theorem (b) |
 | T1, T3 | below | the same |
@@ -242,7 +242,7 @@ A `?` or `-` after a rule in the ledger marks a class that stays open there. The
 
 *Proof.* For $r<R(z)$ the class $z$ lives on $E_r$ and $d_r(z)=0$, so $d_r(x)=d_r(\delta z)=\delta(d_rz)=0$. For $r=R$ the same identity gives $d_R(x)=\delta(d_Rz)$. Whether this is zero on $E_R$ of the sphere is a question of its own. ∎
 
-*The lift is not unique.* Two lifts differ by some $i(u)$, and $\delta(d_r(z+i(u)))=\delta(d_rz)$ because $\delta i=0$. So the value in T3 does not depend on the lift, but $R(z)$ does: for each page, one lift with $d_r=0$ is enough, and all lifts have to be looked at.
+*The lift is not unique.* Two lifts differ by some $i(u)$, and if both live on $E_r$, then $\delta(d_r(z+i(u)))=\delta(d_rz)$, because $\delta(d_r(i(u)))=d_r(\delta i(u))=0$; $u$ itself need not live on $E_r$ of the sphere. So the value in T3 does not depend on the lift, but $R(z)$ does: for each page, one lift with $d_r=0$ is enough, and all lifts have to be looked at.
 
 **What has to be proved before a rule may speak.** Each line was once a fault of the program, and most were found by the blind test.
 
@@ -260,7 +260,48 @@ A `?` or `-` after a rule in the ledger marks a class that stays open there. The
 3. Division: let $a$ be a power of one of $h_0,\dots,h_3$, and let all $d_q$ vanish on $ax$. Suppose $r>14$ is the first page with $d_r(x)\neq0$, represented by $v\neq0$ on $E_{15}$. Then $av$ lies in the span of targets of $d_q$ with $14<q<r$. If the
    classes that could support those are already in the set, $av=0$. So if multiplication by $a$ is injective on $E_{15}$ there, $v=0$, a contradiction. Injectivity on $E_2$ would not be enough; the program tests $E_{15}$.
 
-   One step is not argued in that note: the program takes $r\le n$, $n$ the stem, as a bound for the length of a differential.
+   The program takes $r\le n$, $n$ the stem, as a bound for the length of a differential. That note does not argue this; §10 does.
 
 **Checks** (measured 2026-12-22 and 2026-12-23, stems to 113). Two readers for two independent formats of the input give the same differential for all 192 classes for which both name one, in the stems to 45. T3 reaches 67 classes; the bottom cell had decided all of them, with the same page and the same
 target. T1 gave 14 new permanent cycles and narrowed 255 classes. The published differentials, compared by ranks in each bidegree (`scripts/cofibre_published.py`), contradict no verdict in 392 bidegrees.
+
+## 10. A second reading, and two gaps closed
+
+A second instance of Claude has read §1, §6, §7 and §9 on 2026-12-26, with the task to refute them. This is not a referee's report. No rule was refuted. The arguments of this section are its own, and nobody has refereed them.
+
+| Rule | Outcome |
+|---|---|
+| H (§1) | holds; its two inputs are argued below |
+| M (§6), P (§7) | hold as stated |
+| B1, B1*, B2, T0, T1, T3, Z, L, tau (§9) | hold; the reason for the independence of the lift in T3 was incomplete and is corrected |
+| B1! (§9) | a hypothesis was missing in the text; the program had it (`unique_preimage` refuses a degree that may be hit) |
+| `zero_through = all` (§9) | holds; the bound $r\le n$ is argued below |
+
+**Why B1! needs its hypothesis.** A class $i(w)$ can be hit in $C\tau$ before $w$ is hit in the sphere. Example: $d_2(d_0e_0)=h_1^2d_0^2$ and $d_3(\tau d_0e_0)=Pc_0d_0$ in the sphere (the second: Isaksen, *Stable stems*, Table 20, at (31,8,17)), but in
+$C\tau$ the class of $(31,9,17)$ over $h_1^2d_0^2$ has $d_2=i(Pc_0d_0)$. So on $E_3(C\tau)$ the class $i(Pc_0d_0)$ is zero and $Pc_0d_0$ is not zero on $E_3$ of the sphere, and a value read on $E_3(C\tau)$ in this degree would determine $d_3$ only up to $Pc_0d_0$.
+
+**A filtered spectrum in place of the synthetic sphere.** Let $H$ be the motivic spectrum of $\mathbb F_2$ over $\mathbb C$, $\mathbb M=\mathbb F_2[\tau]$ its coefficients and $A$ its dual Steenrod algebra, which is free over $\mathbb M$. Fix a weight $w$. For a finite cellular $X$ let
+$C^s(X)$ be the spectrum of maps from $S^{0,w}$ to $H^{\wedge(s+1)}\wedge X$, a cosimplicial spectrum in $s$, and let $D_k(X)=\operatorname{Tot}(\tau_{\ge k}C^\bullet(X))$, with $\lambda:D_{k+1}(X)\to D_k(X)$.
+
+1. The cofibre of λ is $\operatorname{Tot}$ of the Eilenberg–MacLane spectra of $\pi_kC^\bullet(X)$, so its homotopy in stem $n$ is Ext of $X$ in stem $n$ and filtration $k-n$. The spectral sequence of the filtered spectrum $D(X)$ is the Adams spectral sequence from $E_2$ on, with the pages renumbered by one
+   (Deligne's décalage; known from memory).
+2. Let $X\to Y\to Z$ be a cofibre sequence that is short exact in $H$-homology. As $A$ is free over $\mathbb M$, $\pi_kC^s$ is short exact for all $k$ and $s$. Hence $\tau_{\ge k}C^s$ is a cofibre sequence, and so is $D(X)\to D(Y)\to D(Z)$. On the cofibres of λ its boundary map is the connecting map of Ext, which raises the filtration by one.
+3. This applies to $S^{0,-1}\xrightarrow{\tau}S\to C\tau$, since τ is injective on $\mathbb M$ with quotient $\mathbb F_2$, and to $S\xrightarrow{j}M\xrightarrow{q}$ top cell for the cofibres $M$ of 2, η and ν.
+
+*The boundary theorem.* By 2 and 3 the top cell $p$ is a map of filtered spectra $D(C\tau)\to\Sigma D(S^{0,-1})$. So it commutes with all differentials and is the connecting map on $E_2$. This is statement (b) of Ravenel's theorem over $\mathbb C$. ∎
+
+*Rule H.* Read $\pi(D(S))$ for $\pi(\nu S)$ in the proof of §1. It uses the following facts, and no product on $D$.
+
+- $\pi$ of the cofibre of λ is Ext, a class survives to $E_r$ exactly if it lifts to the cofibre of $\lambda^{r-1}$, and the reduction of the boundary of such a lift is a value of $d_r$. This is 1.
+- *Each representative $y$ of $d_r(x)$ in Ext is the reduction of $\partial_{r-1}(\tilde x)$ for some lift $\tilde x$.* If $b=d_q(c)$ in Ext with $q<r$ and $\tilde c$ is a lift of $c$ to the cofibre of $\lambda^{q-1}$ with $\partial_{q-1}(\tilde c)\equiv b$, add $\lambda^{r-q}\tilde c$ to $\tilde x$: the class
+  $x$ stays, the boundary changes by $\partial_{q-1}(\tilde c)$.
+- *$U_2$ can be chosen with $i(U_2)=\partial z$.* Let $P$ be the cofibre of the composite $S^{0,-1}\xrightarrow{\tau}S\to S/\lambda$ (with $D$ left out of the notation). The octahedral axiom for this composite gives $P\to\Sigma S$ with target the next step of the filtration; the one for $S^{0,-1}\to S^{0,-1}/\lambda\xrightarrow{\tau}S/\lambda$ shows
+  that $P$ is the pullback of $C\tau/\lambda$ and $\Sigma S^{0,-1}$ over $\Sigma S^{0,-1}/\lambda$. The pair $(z,Y)$ has equal images there, so it comes from $\pi(P)$, and its image $U_2$ in $\pi(S)$ has $\lambda U_2=\tau Y$ and $i(U_2)=\partial z$ up to sign. Signs vanish in Ext. ∎
+
+**The length of a differential of $C\tau$.** Claim: Ext of $C\tau$ is zero in stem $m>0$ and filtration $f\ge m+2$. So a $d_r$ from stem $n\ge2$ and filtration $f$ has $f+r\le n$, and in stem 1 the only class is $h_1$, a permanent cycle: $r\le n$ in all cases.
+
+*Proof.* Ext of $C\tau$ is $\operatorname{Ext}_P^{s}(\mathbb F_2,Q^k)$ with $f=s+k$, where $P=\mathbb F_2[\xi_1^2,\xi_2^2,\dots]$ and $Q=\mathbb F_2[q_0,q_1,\dots]$, $q_i$ in internal degree $2^{i+1}-2$. In $Q/q_0$ the part of degree $k$ in the $q_i$ begins in internal degree $2k$, and the reduced part of $P$
+begins in degree 2. So $\operatorname{Ext}_P^s(\mathbb F_2,(Q/q_0)^k)$ begins in internal degree $2s+2k$, that is in stem $s+2k\ge f$: it is zero for $f$ greater than the stem. By the long exact sequence of $0\to Q\xrightarrow{q_0}Q\to Q/q_0\to0$, multiplication by $q_0$, from filtration $f$ to $f+1$ in stem
+$m$, is injective for $f\ge m+2$. But $q_0^{-1}Q$ is $\mathbb F_2[q_0^{\pm1}]\otimes P$ as a comodule, so $q_0^{-1}\operatorname{Ext}$ is zero in stems $m>0$. ∎ In the tables of `cmot` (stem + filtration to 232, 242,149 classes in positive stems) even $f\le m$ holds throughout.
+
+**Small cases looked at.** Rule H on $d_0e_0$ (above) and on $e_0g$ (§1). Rules M and P were tried on single classes only (multiples of $h_4$, $e_0$ and $f_0$ below stem 30), not on all; no counterexample. The programs were read for the hypotheses named here and not run again.
