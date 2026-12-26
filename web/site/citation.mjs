@@ -4,6 +4,7 @@ import { bibText, citeMisc, citePlain } from "../assets/cite.js";
 import { ORIGIN } from "./config.mjs";
 import { B, refs, RELEASE, VDATE, VERSION } from "./bundle.mjs";
 import { itemUrl } from "./links.mjs";
+import { descText, metaText } from "./text.mjs";
 
 // How to cite the atlas, a page or a cell (web/assets/cite.js): author, title, URL and DOI from CITATION.cff (the bundle's
 // `citation`), release and commit of this build. The access date is the build's commit date in the HTML; app.js puts in
@@ -18,10 +19,10 @@ export const citeArgs = (key, title, path) => ({
   date: VDATE,
   accessed: VDATE,
 });
-/** Plain text and BibTeX of a citation, with copy buttons; `id` names the <pre>. */
+/** Plain text (its formulas in Unicode, as in the page's title) and BibTeX of a citation, with copy buttons; `id` names the <pre>. */
 export function citeBlock(id, args, what) {
   return (
-    `<p class="cite-plain" id="${id}-txt" data-accessed="${esc(VDATE)}">${esc(citePlain(CIT, args))}</p>` +
+    `<p class="cite-plain" id="${id}-txt" data-accessed="${esc(VDATE)}">${esc(citePlain(CIT, { ...args, title: descText(metaText(args.title)) }))}</p>` +
     `<pre id="${id}" data-accessed="${esc(VDATE)}">${esc(citeMisc(CIT, args))}</pre>` +
     `<p><button type="button" data-copy="${id}" hidden>Copy BibTeX of ${what}</button> <button type="button" ` +
     `data-copy="${id}-txt" hidden>Copy as text</button></p>`

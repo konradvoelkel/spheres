@@ -265,9 +265,9 @@ function statementsHtml(id, statements, facts) {
 
 function skippedHtml(id, skipped, hasStatements) {
   if (!skipped.length) return [];
-  if (skipped.length === 1 && skipped[0].key === id) return [`<p>No Lean statement: ${esc(skipped[0].reason)}.</p>`];
+  if (skipped.length === 1 && skipped[0].key === id) return [`<p>No Lean statement: ${inline(skipped[0].reason, id)}.</p>`];
   const key = (s) => (s.key === id ? "" : `<code>${esc(s.key)}</code>: `);
-  const reasons = `<ul>${skipped.map((s) => `<li>${key(s)}${esc(s.reason)}</li>`).join("")}</ul>`;
+  const reasons = `<ul>${skipped.map((s) => `<li>${key(s)}${inline(s.reason, id)}</li>`).join("")}</ul>`;
   return [
     `<p>${hasStatements ? `No statement for ${plural(skipped.length, "cell")}:` : "No Lean statement:"}</p>` +
       (skipped.length > 5

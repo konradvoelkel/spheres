@@ -275,7 +275,7 @@ class GridData {
       i: id,
       via: cand.via,
       d: s.derived,
-      ...(copied ? { hw: copied } : cand.note ? { note: cand.note } : {}),
+      ...(copied ? { hw: copied } : cand.note ? { note: inline(cand.note, id) } : {}),
       ...(gens(a.id, c, base) ? { gn: gens(a.id, c, base) } : {}),
       ...leanOf(a, c, cand),
       ...(ownValue(cand) ? { ow: 1 } : {}),

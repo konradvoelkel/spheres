@@ -1116,7 +1116,9 @@ def _bound(latex: str, ctx: Ctx, read: Callable[[T.Term, Ctx], str]) -> str:
     try:
         t = T.parse(plain, ctx.voc)
     except T.TermError as ex:
-        raise Unexpressible(f"the bound {latex} is not a term", "bound") from ex
+        raise Unexpressible(
+            f"the bound `{latex}` is not a term", "bound"
+        ) from ex
     return _without_extension(t, ctx, read)
 
 

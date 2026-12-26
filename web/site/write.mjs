@@ -53,6 +53,7 @@ for (const f of [
   "coef.js",
   "cite.js",
   "download.js",
+  "reach.js",
   "progress.js",
   "progress-core.js",
   "theme.js",

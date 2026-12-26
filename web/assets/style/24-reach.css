@@ -1,0 +1,64 @@
+/* What the keyboard reaches (reach.js), and the colours of a system with high contrast. */
+[tabindex="0"]:is(.tablewrap, pre, .katex-display, .value, .display, .concept-map-wrap, dd, .drawer-title):focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: -3px;
+}
+button.badge {
+  background: none;
+  cursor: pointer;
+  user-select: text;
+}
+button.badge:is(:hover, [aria-expanded="true"]) {
+  background: var(--brand-ground);
+}
+#badge-says {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-width: min(28rem, calc(100vw - 16px));
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
+  font-size: 0.85rem;
+  font-weight: 400;
+  text-align: left;
+  white-space: normal;
+}
+/* High contrast (Windows, forced colours): the system replaces every ground. What a ground alone says keeps its own colours or
+   gets a line; what only fades into the page's ground goes. */
+@media (forced-colors: active) {
+  .tablewrap {
+    background: none;
+  }
+  main svg,
+  .gridwrap.map.far .cell,
+  .map-key .cell,
+  .pg-legend i,
+  .pg-line i {
+    forced-color-adjust: none;
+  }
+  main svg {
+    background: var(--bg);
+    color: var(--ink);
+  }
+  main svg.sg {
+    background: none;
+  }
+  .gridwrap.map.far .cell,
+  .map-key .cell {
+    background-color: var(--bg);
+  }
+  :is(header.site, nav.lcars, .filter) :is([aria-current], [aria-pressed="true"]),
+  .cell.hl {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  table.grid td.selected::after {
+    border-color: Highlight;
+  }
+}

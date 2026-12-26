@@ -48,6 +48,15 @@ h3 {
   line-height: 1.6;
   white-space: nowrap;
 }
+/* one that can be pressed: 24 px high to the finger, not to the eye */
+:is(a, button).badge {
+  position: relative;
+}
+:is(a, button).badge::after {
+  content: "";
+  position: absolute;
+  inset: -3px 0;
+}
 .badge.proved {
   color: var(--proved);
 }
@@ -106,12 +115,16 @@ a.badge.lean_proved:focus-visible {
 /* Long URLs and Lean names may break anywhere, so a table never outgrows its box because of them: its
    scrollbar sits below the last row and nobody sees it in a long table (Konrad, 2026-12-06, /tools/).
    That alone lets a column shrink to one letter, so the build gives every column the width its content needs
-   (web/lib/tables.mjs, layout review 2026-12-16): --cw, in rem, on the cells of the first row. On a wide screen a table
+   (web/lib/tables.mjs, layout review 2026-12-16): --cw, in rem, on the cells of the first full row. On a wide screen a table
    then fits the page; on a phone it scrolls, no column asks for more than 13rem, and a narrow first column and the
    caption stay (pin). */
 .tablewrap td,
 .tablewrap th {
   overflow-wrap: anywhere;
+}
+/* a heading keeps its words whole: the column is as wide as its longest word */
+.tablewrap thead th {
+  overflow-wrap: break-word;
 }
 .tablewrap tr > * {
   min-width: min(var(--cw, 0) * var(--cw-unit, 1rem), var(--cw-max, 100rem));
@@ -145,13 +158,14 @@ a.badge.lean_proved:focus-visible {
   }
 }
 /* Where a table must still scroll (narrow screens), a shadow on the edge with more columns says so on every
-   row, not only at the scrollbar below the last one */
+   row, not only at the scrollbar below the last one; as dark at the first row as in the middle, and light on a dark page */
 .tablewrap {
+  --edge-shadow: color-mix(in srgb, var(--ink) 20%, transparent);
   background:
     linear-gradient(to right, var(--bg) 30%, transparent) left / 2rem 100% no-repeat local,
     linear-gradient(to left, var(--bg) 30%, transparent) right / 2rem 100% no-repeat local,
-    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.18), transparent) left / 0.75rem 100% no-repeat scroll,
-    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.18), transparent) right / 0.75rem 100% no-repeat scroll;
+    linear-gradient(to right, var(--edge-shadow), transparent) left / 0.6rem 100% no-repeat scroll,
+    linear-gradient(to left, var(--edge-shadow), transparent) right / 0.6rem 100% no-repeat scroll;
 }
 table {
   border-collapse: collapse;

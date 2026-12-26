@@ -235,8 +235,11 @@ for (const f of B.families) {
     `source <code>${esc(exprs(f.source))}</code></dd>\n` +
     `<dt>Base</dt><dd>${baseFacts(f)}</dd>` +
     (f.value.bounds
-      ? `<dt>Known on each cell</dt><dd>${boundsHtml(f.value.bounds, f.id, true)} <span class="legend">(@{…} is ` +
-        "evaluated per cell; the drawer shows the result)</span></dd>"
+      ? `<dt>Known on each cell</dt><dd>${boundsHtml(f.value.bounds, f.id, true)}` +
+        (/@\{/.test(JSON.stringify([f.value.bounds.contains, f.value.bounds.surjects_onto]))
+          ? ' <span class="legend">(@{…} is evaluated per cell; the drawer shows the result)</span>'
+          : "") +
+        "</dd>"
       : "") +
     `${verifNote(f)}</dl>\n` +
     `<h2>Statement</h2><p>${inline(f.statement, f.id)}</p>` +
