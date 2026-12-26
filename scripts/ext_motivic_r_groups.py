@@ -1,6 +1,8 @@
 """What the last page of the Adams spectral sequence over R at the prime 2 (`ext_motivic_r_adams.py`) says about the groups. The argument is ours and
-unrefereed. It uses Belmont and Isaksen (arXiv 2001.03606v1): Tables 14 to 16, read as the complete lists of the hidden extensions by rho, h and eta
+unrefereed; a second instance of Claude has read it on 2026-12-26 with the task to refute it, found no wrong step and closed gaps in the text. It uses Belmont and Isaksen (arXiv 2001.03606v1): Tables 14 to 16, read as the complete lists of the hidden extensions by rho, h and eta
 to coweight 11, Remark 2.2, Corollary 3.5, and single rows of Tables 10 and 11. The tables leave out a multiple by rho of a row; `Bounds.hidden` adds it.
+Theorem 9.8 there says that Table 16 lists "some" extensions by eta. It is read as complete because the paper says so of its analysis (pp. 2 and 22) and
+its proof treats the absences; without that, only the cells (9,17) and (10,22) would open, and Lemma 9.10 (no hidden eta on tau c_1) closes them again.
 
 **What is computed.** M is the 2-completed group in a coweight c and stem s, finite, with the Adams filtration F^p; gr of a subgroup is a subspace
 of E_infinity. For each n three subspaces are kept in each cell:
@@ -43,10 +45,12 @@ by 2^n. A lift of v minus a lift of 2-power order of the same class lies in high
  b. The class rho h_3 g in the stem 26 with a lift y. 8 rho^k y = rho^(k+3) eta^3 y, and eta^3 y is in F^8 of the stem 29. In the stem 26 the only
     class in the filtrations 8 to 13 is P^2 h_1^2 c_0. It is not a multiple of rho, as Ext over C has no class of this coweight in the filtration 13
     from the stem 27 on, and no target of Table 14. So rho^3 eta^3 y is in F^14 there, and rho^5 eta^3 y in F^14 of the stem 24, which is 0.
- c. Stem 19, x in <rho, h, y>, y = tau^2 sigma-bar (Table 10), of the class t^3 c_1. Then h x is in <h, rho, h> y, and <h, rho, h> lies in the stem
-    0 of coweight 1, where everything is a multiple of rho. So 2x = rho t with t = eta x + m y, m in the stem 1 of coweight 1, where m becomes a
+ c. Stem 19, x in <rho, h, y>, y = tau^2 sigma-bar (Table 10), of the class t^3 c_1. Here h y = 0 for every lift y: rho h y = 0, and rho is
+    injective on the stem 19 of coweight 10. Then h x is in <h, rho, h> y, and <h, rho, h> lies in the stem 0 of coweight 1, where everything is a
+    multiple of rho (Corollary 3.8: the cokernel of rho is the kernel of a map of Z_2 onto Z_2). So h kills the indeterminacy too. So 2x = rho t with t = eta x + m y, m in the stem 1 of coweight 1, where m becomes a
     multiple of tau eta over C. Over C, t becomes a multiple of eta in the stem 20, and eta pi_19 = 0 classically: else it would contain 4
-    kappa-bar, but nu eta = 0 and 4 nu kappa-bar is not 0. So t = rho t' (Corollary 3.5), and 2x = rho^2 t'. The bound of `image` for rho^2 M leaves
+    kappa-bar, but nu eta = 0 and 4 nu kappa-bar is not 0 (Isaksen, Wang and Xu, arXiv 2001.04511v3, Lemma 6.6). This holds over C in the weight 9 too,
+    whose group of order 8 is mapped injectively to the classical one. So t = rho t' (Corollary 3.5), and 2x = rho^2 t'. The bound of `image` for rho^2 M leaves
     no class in the filtration 5 on which Phi vanishes. The other classes of the filtrations 3 and 4 have lifts of order 2, so this holds for all 2z
     in M.
  d. The same x. Phi is onto (6: rho^18 M is T), and a multiple of a lift of rho^8 h_3 g, in the filtration 5, can be subtracted so that Phi(x) = 0.
@@ -675,6 +679,7 @@ class Bounds:
         assert not any(
             t == (11, 26, 13) for _, t, _ in self.sources["rho"].values()
         )
+        assert self.page.size((11, 26, 5)) == 1  # rho h_3 g
         v = 1
         for s in range(26, 14, -1):
             v = self.act("rho", v, (11, s), 5)
