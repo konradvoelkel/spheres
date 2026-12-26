@@ -88,7 +88,7 @@ atlases:
       Homotopy groups $\pi_i(\operatorname{SO}(n))$ of the rotation groups at the identity; for $i\geq2$ they are those of
       $\operatorname{Spin}(n)$. The row $n=\infty$ is the stable group $\operatorname{SO}=\bigcup_n\operatorname{SO}(n)$.
     bases: [integral, two_primary]
-    display: {n_min: 2, n_max: 27, i_min: 1, i_max: 29}
+    display: {n_min: 2, n_max: 37, i_min: 1, i_max: 36}
   - id: classical_sp
     label: Symplectic groups
     kind: classical_sp
@@ -1177,26 +1177,28 @@ vocabularies:
       description: >-
         The Adams–Novikov type spectral sequence of the 2-local sphere built from connective real K-theory $bo$; it
         determines the $v_1$-periodic part of the 2-primary stable stems.
-      references: [Mahowald1981bo]
+      references: [Mahowald1981bo, Mahowald1984bo]
       summary:
         text: >-
-          Mahowald's bo-resolution is an Adams-type spectral sequence built from connective real K-theory $bo$ instead of mod
-          2 cohomology; its key input is a splitting of $bo\wedge bo$ into Thom spectra. In filtration 0 its $E_\infty$-term is
-          $\mathbb{Z}$ in stem 0 and $\mathbb{Z}/2$ in stems $\equiv1,2\pmod 8$; in filtration 1 it is cyclic of order $2^{\rho(k)}$
-          in stem $4k-1$ ($2^{\rho(k)-1}$ the power of 2 in $4k$) and $\mathbb{Z}/2$ in stems $\equiv0,1\pmod 8$. Higher filtrations
-          vanish above a line of slope $1/5$, so these are the only $v_1$-periodic classes.
+          An Adams-type spectral sequence built from connective real K-theory $bo$ instead of mod 2 cohomology. Its $E_\infty$-term
+          is, in filtration 0, $\mathbb{Z}$ in stem 0 and $\mathbb{Z}/2$ in stems $\equiv1,2\pmod 8$; in filtration 1, cyclic of
+          order $2^{\rho(k)}$ in stem $4k-1$ ($2^{\rho(k)-1}$ the power of 2 in $4k$) and $\mathbb{Z}/2$ in stems
+          $\equiv0,1\pmod 8$. These are the only $v_1$-periodic classes. Higher filtrations vanish above a line of slope $1/5$;
+          an addendum of 1984 corrects the main theorem there and completes the proof.
         citations:
           - {ref: Mahowald1981bo, locator: Theorem 1.1 (pp. 365–366)}
           - {ref: Mahowald1981bo, locator: 'Theorem 2.4 (p. 367): bo ∧ bo splits'}
           - {ref: Mahowald1981bo, locator: 'Theorem 6.3 (p. 382): the only v₁-periodic elements'}
+          - {ref: Mahowald1984bo, locator: '§1 (c′) (p. 118), §2 (Theorem 6.3 again, pp. 118–119) and Theorem 3 (p. 119)'}
         verification:
           level: citation_checked
-          by: claude-opus-5-5
-          date: '2026-12-04'
+          by: claude-opus-5-6
+          date: '2026-12-26'
           note: >-
-            Written by Claude from the cited passages, read 2026-12-04 on the page images of the journal version. The slope
-            $1/5$ rewrites Theorem 1.1(c), $E_\infty^{s,t}=0$ for $6s>t+12$, in the coordinates (stem $t-s$, filtration $s$);
-            that rewriting is the atlas's.
+            Written by Claude from the cited passages of 1981, read 2026-12-04 on the page images of the journal version, and of
+            the addendum, read 2026-12-26. The slope $1/5$ rewrites the corrected bound, $E_\infty^{s,t}=0$ for $6s>t+14$
+            (addendum, Theorem 3; the paper of 1981 has $6s>t+12$), in the coordinates (stem $t-s$, filtration $s$); that
+            rewriting is the atlas's.
       example:
         text: >-
           Read the 2-primary stable stems 7, 8 and 9 off the theorem. Stem 7: $4k=8$, so $\rho=4$ and filtration 1 gives $\mathbb{Z}/16$, all of the 2-part of $\pi_7^s=\mathbb{Z}/240$. Stem 8: filtration 1 gives one $\mathbb{Z}/2$; the group is $(\mathbb{Z}/2)^2$, so one more class lies in higher filtration. Stem 9: filtrations 0 and 1 give a $\mathbb{Z}/2$ each; the group is $(\mathbb{Z}/2)^3$, so again one class is left. These two leftover classes are not $v_1$-periodic.
@@ -2542,6 +2544,31 @@ vocabularies:
         base (the field, or $\mathbb{Z}$ over $\operatorname{Spec}\mathbb{Z}$): rational motivic
         cohomology $H^{2i-j}(-,\mathbb{Q}(i))$. Used for rationalized values only.
 references:
+  - id: NakaokaToda1954
+    type: article
+    authors: [Minoru Nakaoka, Hirosi Toda]
+    title: On Jacobi identity for Whitehead products
+    year: 1954
+    venue: Journal of the Institute of Polytechnics, Osaka City University, Series A
+    volume: '5'
+    pages: 1–13
+    url: 'https://ocu-omu.repo.nii.ac.jp/record/2007942/files/DB-M-005-00-01.pdf'
+    contains: >-
+      Two proofs of the Jacobi identity for Whitehead products (Theorem (A), p. 1). For even $n$ the product $[\iota_n,[\iota_n,\iota_n]]$ has order dividing $3$ ((3.1), p. 9), and it is not zero unless $n/2$ is a power of $3$ (Corollary (3.10), p. 12).
+    read: >-
+      Read: pp. 9 and 12 in the journal scan; the proofs were not checked.
+  - id: Toda1958II
+    type: article
+    authors: [Hirosi Toda]
+    title: '$p$-primary components of homotopy groups. II. Mod $p$ Hopf invariant'
+    year: 1958
+    venue: Memoirs of the College of Science, University of Kyoto, Series A, Mathematics
+    volume: '31'
+    pages: 143–160
+    contains: >-
+      The mod $p$ Hopf invariant $H_p$ on $\pi_{2pt}(S^{2t+1})$. It is trivial unless $t$ is a power of $p$, and trivial for $t=p^{r+1}$ if it is not for $t=p^r$ (Theorem 2.11, p. 155 f.); so it is trivial for $t=p$ (Corollary 2.12), and $[\iota_6,[\iota_6,\iota_6]]\neq0$ (Corollary 2.13, p. 156).
+    read: >-
+      Read: pp. 146–147 and 155–156 in the journal scan.
   - id: BachmannEngelmannMattis2025
     type: preprint
     authors:
@@ -3077,8 +3104,7 @@ references:
       $Z_2+Z_2$" and $k=7,8$ up to the order of the 2-part; Appendix 2 lists the groups of $S^2,\dots,S^6$ in
       stems 1–5 with generators.
     read: >-
-      Read in the journal scan from the Osaka City University repository: the Introduction (p. 43) and Appendix
-      2 (pp. 80–81); Chapters 1–8 were not read.
+      Read in the journal scan from the Osaka City University repository: the Introduction (p. 43), p. 70 ((5.5) to (5.7), the bracket) and Appendix 2 (pp. 80–81); the rest was not read.
   - id: Toda1959
     type: article
     authors: [Hirosi Toda]
@@ -3094,7 +3120,7 @@ references:
     notation: >-
       $G_k$ is the stable stem, $\pi_k(\mathfrak{S};p)$ its $p$-primary component, $p$ odd.
     read: >-
-      Read: pp. 297 and 318–321, in the journal scan.
+      Read: pp. 297, 304–305 and 317–326, in the journal scan.
   - id: Toda1962
     type: book
     authors: [Hirosi Toda]
@@ -5014,6 +5040,18 @@ references:
       All spectra are localized at 2.
     read: >-
       Read in the journal version (PDF from Mathematical Sciences Publishers), pp. 365–367 and §6 (pp. 381–383).
+  - id: Mahowald1984bo
+    type: article
+    authors: [Mark Mahowald]
+    title: 'An addendum to: "bo-resolutions"'
+    year: 1984
+    venue: Pacific Journal of Mathematics
+    volume: '111'
+    pages: 117–123
+    doi: 10.2140/pjm.1984.111.117
+    contains: >-
+      Corrects part (c) of Theorem 1.1 of the paper of 1981: beyond filtration 1 the $E_\infty$-term consists of classes of
+      Adams filtration 0 or 1, and vanishes for $6s>t+14$. Shows that the applications of the paper still follow.
   - id: Mahowald1982
     type: article
     authors: [Mark Mahowald]
@@ -5120,6 +5158,19 @@ references:
       the stable stems.
     read: >-
       Read in a scan of the journal version: pp. 67–68, p. 69 (to Theorem 1.6), and the reference list.
+  - id: Adams1964Lectures
+    type: book
+    authors: [J. F. Adams]
+    title: Stable homotopy theory
+    year: 1964
+    venue: Lecture Notes in Mathematics, Springer (lectures at Berkeley in 1961, notes by A. T. Vasquez)
+    volume: '3'
+    doi: 10.1007/978-3-662-15942-2
+    contains: >-
+      The edge of the Adams $E_2$ page at the prime 2 and the periodicity near it (Lecture 5, pp. 61–62), stated without proof there;
+      a table of differentials (Appendix to Lecture 4, p. 55).
+    read: >-
+      Read in the edition of 1964: pp. 55, 61 and 62. There is an edition of 1969, which we have not seen.
   - id: Adams1966
     type: article
     authors: [J. F. Adams]
@@ -5135,7 +5186,7 @@ references:
     read: >-
       Read in the journal version, pp. 21–22, where §1 states the results on the stable stems $\pi^S_r$:
       Theorems 1.1–1.6 (image of the stable $J$-homomorphism $J:\pi_r(SO)\to\pi^S_r$ and the elements $\mu_r$).
-      Also §7, pp. 41–46, on the $e$-invariants. The proofs of §§8–12 were not read; a correction appeared in Topology 7 (1968), 331 (not read).
+      Also §7, pp. 41–46, on the $e$-invariants, and pp. 53–56 (§11: Toda brackets, the numbers $m(t)$). The proofs of §§8–12 were not read; a correction appeared in Topology 7 (1968), 331 (not read).
   - id: KervaireMilnor1958
     type: incollection
     authors: [John W. Milnor, Michel A. Kervaire]
@@ -6250,7 +6301,7 @@ references:
       Appendix lists $p$-components of $\pi_i(S^{2m+1})$ below $i=2m+2(p+2)(p-1)-3$, computed from Cartan's
       stable results; its part ii) does not match the later tables of Toda.
     read: >-
-      Read in the journal scan (No. 1-2): the title page, Theorem (8.10) with Corollary (8.11) (p. 143) and the
+      Read in the journal scan (No. 1-2): the title page, p. 104, Theorem (8.10) with Corollary (8.11) (p. 143) and the
       Appendix (pp. 144–145).
   - id: Ormsby2010Thesis
     type: thesis
@@ -6280,7 +6331,7 @@ references:
       reviving Iterated Suspensions I–III for $k\leq45$ and an announcement of Maruyama and Mimura for
       $45<k\leq55$).
     read: >-
-      Read: Sections 4.1 to 4.4, 5.1, 5.3, 6.4 and table 5.6 (rows $k=28$–$34$).
+      Read: p. 3, Sections 4.1 to 4.4, 5.1, 5.3, 6.4 and table 5.6 (rows $k=28$–$34$).
   - id: Whitehead1942Orthogonal
     type: article
     authors: [George W. Whitehead]
@@ -6633,6 +6684,17 @@ references:
     read: >-
       Read in the numdam scan: the introduction with Satz I–III and their consequences (pp. 299–302), and the
       date of receipt (p. 314); the rest not read here.
+  - id: Toda1952Relations
+    type: article
+    authors: [Hirosi Toda]
+    title: Some relations in homotopy groups of spheres
+    year: 1952
+    venue: Journal of the Institute of Polytechnics, Osaka City University, Series A
+    volume: '2'
+    pages: 71–80
+    url: https://ocu-omu.repo.nii.ac.jp/record/2007923/files/DB-M-002-02-01.pdf
+    read: >-
+      Read: pp. 76–78.
   - id: Toda1960
     type: article
     authors: [Hirosi Toda]
@@ -6646,7 +6708,8 @@ references:
       For an odd prime $p$, Lemma 1 (p. 1103) builds $\alpha_k(3)\in\pi_{2k(p-1)+2}(S^3)$ of order $p$ by toric
       constructions; Theorem 2 (p. 1105) shows that the suspensions $\alpha_k(i)$ are nonzero for every
       $i\geq3$, and Theorem 3 that they are not decomposable. Theorem 1 and its Corollary (pp. 1104–1105) give
-      nonzero $p$-components of $\pi_{2m}(SU(j))$, $\pi_{4n+2}(Sp(j))$ and $\pi_{4n+2}(SO(j))$.
+      nonzero $p$-components of $\pi_{2m}(SU(j))$, $\pi_{4n+2}(Sp(j))$ and $\pi_{4n+2}(SO(j))$. The range
+      given for $SO(j)$ is too large (see the corrections page).
     read: >-
       Read in the PNAS scan, pp. 1102–1105.
   - id: Toda1968PJA
@@ -6923,6 +6986,18 @@ references:
     mr: MR0105684
     read: >-
       Read: p. 191: the stable $p$-components for $k<2p^2(p-1)-3$, $p$ odd.
+  - id: Mahowald1968On
+    type: article
+    authors:
+      - Mark Mahowald
+    title: On the metastable homotopy of $O(n)$
+    year: 1968
+    venue: Proceedings of the American Mathematical Society
+    volume: '19'
+    pages: 639–641
+    doi: 10.2307/2035853
+    contains: >-
+      A second proof of a theorem of Barratt and Mahowald (Bull. Amer. Math. Soc. 70, 1964): in the metastable range the homotopy of $O(n)$ is the stable group plus that of a Stiefel manifold.
   - id: Mahowald1967Metastable
     type: book
     authors:
@@ -6932,7 +7007,7 @@ references:
     venue: Memoirs of the American Mathematical Society, No. 72
     doi: '10.1090/memo/0072'
     read: >-
-      Read in a scan: Table 4.1 (the 2-primary stable homotopy of stunted projective spaces $P_n$, by $n$ mod
+      Read in a scan: §4 (pp. 5 and 12), Table 4.1 (the 2-primary stable homotopy of stunted projective spaces $P_n$, by $n$ mod
       16; the rows $k\geq15$ on p. 7) and the remarks on group extensions (p. 51).
   - id: GreenleesQuigley2022
     type: article
@@ -7369,6 +7444,46 @@ references:
     doi: 10.1112/S0024611504015163
     read: >-
       Read as arXiv v1: p. 2 only.
+  - id: Sullivan1975Euler
+    type: article
+    authors: [Dennis Sullivan]
+    title: La classe d'Euler réelle d'un fibré vectoriel à groupe structural $\operatorname{SL}_n(\mathbb{Z})$ est nulle
+    year: 1975
+    venue: Comptes rendus de l'Académie des sciences, Série A (Paris)
+    volume: '281'
+    pages: 17–18
+    url: https://www.math.stonybrook.edu/~dennis/publications/PDF/DS-pub-0026.pdf
+    read: >-
+      Read in full.
+  - id: Sullivan1974Genetics
+    type: article
+    authors: [Dennis Sullivan]
+    title: Genetics of homotopy theory and the Adams conjecture
+    year: 1974
+    venue: Annals of Mathematics (2)
+    volume: '100'
+    pages: 1–79
+    doi: 10.2307/1970841
+    read: >-
+      Read: p. 24.
+  - id: Sullivan1996Triangulating
+    type: article
+    authors: [Dennis Sullivan]
+    title: Triangulating and smoothing homotopy equivalences and homeomorphisms. Geometric Topology Seminar Notes
+    year: 1996
+    venue: 'in: The Hauptvermutung Book, K-Monographs in Mathematics 1, Kluwer (notes of 1967)'
+    pages: 69–103
+    read: >-
+      Read: pp. 70 and 98.
+  - id: Sullivan2005Geometric
+    type: book
+    authors: [Dennis Sullivan]
+    title: 'Geometric topology: localization, periodicity and Galois symmetry. The 1970 MIT notes, edited by Andrew Ranicki'
+    year: 2005
+    venue: K-Monographs in Mathematics 8, Springer
+    url: https://www.math.stonybrook.edu/~dennis/publications/PDF/DS-pub-0121.pdf
+    read: >-
+      Read: pp. 34, 103–105 and 232.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -35308,6 +35423,131 @@ tables:
       - {target: {n: 13}, source: {i: 29}, value: {latex: '0', plain: '0'}}
       - {target: {n: 14}, source: {i: 29}, value: {latex: '0', plain: '0'}}
     localization: {kind: inversion, at: [2], note: 'the components at all odd primes together; the 2-primary component is not stated'}
+  - id: mahowald_1967_so_metastable
+    atlas: classical_so
+    title: '$\pi_i(\operatorname{SO}(n))$ in degrees 30 to 36 (Mahowald 1967)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      For $n\geq13$ and $i<2(n-1)$ a theorem of Barratt and Mahowald splits $\pi_i(\operatorname{SO}(n))$ into the stable group and $\pi_{i+1}(V_{2n,n})$, a stable homotopy group of the stunted projective space $P_n=\mathbb{RP}^\infty/\mathbb{RP}^{n-1}$. Mahowald's table gives the 2-primary part of $\pi_{n+k}(P_n)$ by $n$ modulo 16. The cells are $30\leq i\leq36$ and $0\leq i+1-n\leq14$, without the six places where the table has a letter instead of a group. The odd components are ours: no source at hand states these integral groups.
+    sketch: >-
+      At 2: $\pi_i(\operatorname{SO}(n))\cong\pi_i(\operatorname{SO})\oplus\pi_{i+1}(P_n)$. At odd primes, for $n=2m+1$, $\pi_i(\operatorname{SO}(n))\cong\pi_i(\operatorname{Sp}(m))$, which is stable for $i<4m+2$ and so without odd torsion. For $n=2m+2$ there is one more summand, $\pi_i(S^{n-1})$. Its stem $i+1-n$ is at most $n-2$, where suspension is an isomorphism at odd primes; so the summand is the odd part of the stable stem $i+1-n$.
+    techniques: []
+    citations:
+      - {ref: Mahowald1968On, locator: 'Theorem 2 (p. 639)', note: 'the splitting. The page prints $\pi_{q-1}(V_{2n,n})$; the exact sequence of $O(n)\to O(2n)\to V_{2n,n}$ gives $\pi_{q+1}$'}
+      - {ref: Mahowald1967Metastable, locator: '§4 (p. 5) and Table 4.1, rows 0 to 14 (p. 6)', note: 'the groups of $P_n$, and the splitting for $BSO(n)$, there with the right degree'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(7.25), (7.26) (v4, p. 65)', note: 'the odd-primary comparison with Sp(m) and spheres, after Harris 1961'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Both pages read as images; the table was copied twice, independently, with the same result. In the degrees up to 29 the same rows and the same rule give every group of $\operatorname{SO}(n)$, $n\geq13$, that the atlas has from other sources (`tests/test_mahowald_so_table.py`). The proofs were not read. Mahowald warns (p. 12) that not all group extensions in the table are settled. Its rows 15 to 29 and the places with letters are not entered: nothing at hand confirms them.
+    added: '2026-12-26'
+    cells:
+      - {target: {n: 18}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
+      - {target: {n: 19}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 19}, source: {i: 32}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
+      - {target: {n: 20}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 20}, source: {i: 32}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/6 + (Z/2)^2'}}
+      - {target: {n: 20}, source: {i: 33}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + (Z/2)^3'}}
+      - {target: {n: 21}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 21}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 21}, source: {i: 33}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {n: 21}, source: {i: 34}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}}
+      - {target: {n: 22}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/6', plain: 'Z + Z/6'}}
+      - {target: {n: 22}, source: {i: 32}, value: {latex: '\mathbb{Z}/504\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/504 + (Z/2)^3'}}
+      - {target: {n: 22}, source: {i: 33}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {n: 22}, source: {i: 34}, value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}}
+      - {target: {n: 22}, source: {i: 35}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
+      - {target: {n: 23}, source: {i: 30}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/2', plain: 'Z/32 + Z/2'}}
+      - {target: {n: 23}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{3}', plain: 'Z + (Z/2)^3'}}
+      - {target: {n: 23}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 23}, source: {i: 33}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}}
+      - {target: {n: 23}, source: {i: 34}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 23}, source: {i: 35}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 23}, source: {i: 36}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 24}, source: {i: 30}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/480 + Z/8 + Z/2'}}
+      - {target: {n: 24}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{5}', plain: 'Z + (Z/2)^5'}}
+      - {target: {n: 24}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8'}}
+      - {target: {n: 24}, source: {i: 33}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/24 + (Z/2)^3'}}
+      - {target: {n: 24}, source: {i: 34}, value: {latex: '\mathbb{Z}/504\oplus\mathbb{Z}/8', plain: 'Z/504 + Z/8'}}
+      - {target: {n: 24}, source: {i: 35}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 24}, source: {i: 36}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 25}, source: {i: 30}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}}
+      - {target: {n: 25}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{3}', plain: 'Z + (Z/2)^3'}}
+      - {target: {n: 25}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 25}, source: {i: 33}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}}
+      - {target: {n: 25}, source: {i: 34}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 25}, source: {i: 35}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 25}, source: {i: 36}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 26}, source: {i: 30}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
+      - {target: {n: 26}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
+      - {target: {n: 26}, source: {i: 32}, value: {latex: '\mathbb{Z}/240\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/240 + (Z/2)^2'}}
+      - {target: {n: 26}, source: {i: 33}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {n: 26}, source: {i: 34}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 26}, source: {i: 35}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/3', plain: 'Z + Z/3'}}
+      - {target: {n: 26}, source: {i: 36}, value: {latex: '\mathbb{Z}/504', plain: 'Z/504'}}
+      - {target: {n: 27}, source: {i: 30}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
+      - {target: {n: 27}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 27}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 27}, source: {i: 33}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 27}, source: {i: 34}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 27}, source: {i: 35}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
+      - {target: {n: 27}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 28}, source: {i: 30}, value: {latex: '\mathbb{Z}/48\oplus\mathbb{Z}/4', plain: 'Z/48 + Z/4'}}
+      - {target: {n: 28}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 28}, source: {i: 32}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 28}, source: {i: 33}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 28}, source: {i: 34}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/4', plain: 'Z/240 + Z/4'}}
+      - {target: {n: 28}, source: {i: 35}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{4}', plain: 'Z + (Z/2)^4'}}
+      - {target: {n: 28}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 29}, source: {i: 30}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 29}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 29}, source: {i: 32}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 29}, source: {i: 33}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 29}, source: {i: 34}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 29}, source: {i: 35}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
+      - {target: {n: 29}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 30}, source: {i: 30}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 30}, source: {i: 31}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 30}, source: {i: 32}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/12 + Z/2'}}
+      - {target: {n: 30}, source: {i: 33}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 30}, source: {i: 34}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 30}, source: {i: 35}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/4', plain: 'Z + Z/4'}}
+      - {target: {n: 30}, source: {i: 36}, value: {latex: '\mathbb{Z}/240', plain: 'Z/240'}}
+      - {target: {n: 31}, source: {i: 30}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 31}, source: {i: 31}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 31}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 31}, source: {i: 33}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 31}, source: {i: 34}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 31}, source: {i: 35}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 31}, source: {i: 36}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 32}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}', plain: 'Z + Z'}}
+      - {target: {n: 32}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 32}, source: {i: 33}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 32}, source: {i: 34}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8', plain: 'Z/24 + Z/8'}}
+      - {target: {n: 32}, source: {i: 35}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 32}, source: {i: 36}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 33}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 33}, source: {i: 33}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 33}, source: {i: 34}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 33}, source: {i: 35}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 33}, source: {i: 36}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 34}, source: {i: 33}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 34}, source: {i: 34}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 34}, source: {i: 35}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 34}, source: {i: 36}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}
+      - {target: {n: 35}, source: {i: 34}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 35}, source: {i: 35}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 35}, source: {i: 36}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 36}, source: {i: 35}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}', plain: 'Z + Z'}}
+      - {target: {n: 36}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 37}, source: {i: 36}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
   - id: tmf_integral
     atlas: classical_spectra
     title: '$\pi_k(\mathrm{tmf})$ for $k<192$, from its primary parts'
@@ -36005,6 +36245,8 @@ element_tables:
       - {name: '\iota', source: {k: 0}, order: infinite, basis: true, note: 'the identity'}
       - {name: '2\iota', source: {k: 0}, order: infinite}
       - {name: '8\iota', source: {k: 0}, order: infinite}
+      - {name: '3\iota', source: {k: 0}, order: infinite}
+      - {name: '5\iota', source: {k: 0}, order: infinite}
       - {name: '\eta', source: {k: 1}, order: 2, basis: true, filtration: 1, detected_by: {class: 'h1'}, note: 'the Hopf map $S^3\to S^2$, suspended'}
       - {name: '\eta^2', source: {k: 2}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h1^2'}}
       - {name: '\nu', source: {k: 3}, order: 8, basis: true, filtration: 1, detected_by: {class: 'h2'}, note: 'the Hopf map $S^7\to S^4$, suspended, at 2'}
@@ -36027,6 +36269,7 @@ element_tables:
       - {name: '\zeta', source: {k: 11}, order: 8, basis: true, filtration: 5, detected_by: {class: 'P h2'}}
       - {name: '4\zeta', source: {k: 11}, order: 2, filtration: 7, detected_by: {class: 'P h1^3'}}
       - {name: '\alpha_3''', source: {k: 11}, order: 9, basis: true, note: generates the image of J at 3}
+      - {name: '\alpha_3', source: {k: 11}, order: 3, note: '$3\alpha_3''$, for a choice of $\alpha_3''$ (Toda 1959, (4.12))'}
       - {name: '\alpha_{1,7}', source: {k: 11}, order: 7, basis: true, note: generates the image of J at 7}
       - {name: '\alpha_1\beta_1', source: {k: 13}, order: 3, basis: true}
       - {name: '\sigma^2', source: {k: 14}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h3^2'}}
@@ -36081,6 +36324,7 @@ element_tables:
       - {name: '4\nu\bar\kappa', source: {k: 23}, order: 2, filtration: 9, detected_by: {class: 'P h1 d0'}}
       - {name: '\rho_{23}', called: [{name: '\bar\rho', up_to: 'an odd multiple and elements of $\{\nu\bar\kappa,\eta^*\sigma\}$'}], source: {k: 23}, order: 16, basis: true, filtration: 9, detected_by: {class: 'h0^2 i'}, note: 'generates the image of J at 2; in the Toda bracket $\langle\sigma,16,2\rho_{15}\rangle$ (Isaksen–Wang–Xu)'}
       - {name: '\alpha_6''', source: {k: 23}, order: 9, basis: true, note: 'generates the image of J at 3'}
+      - {name: '\alpha_6', source: {k: 23}, order: 3, note: '$3\alpha_6''$, for a choice of $\alpha_6''$ (Toda 1959, (4.12))'}
       - {name: '\alpha_1\beta_1^2', source: {k: 23}, order: 3, basis: true}
       - {name: '\alpha_{3,5}', source: {k: 23}, order: 5, basis: true, note: 'generates the image of J at 5'}
       - {name: '\alpha_{2,7}', source: {k: 23}, order: 7, basis: true, note: 'generates the image of J at 7'}
@@ -36480,12 +36724,39 @@ element_tables:
     statement: >-
       Generators of the 2-primary part of $\pi_{n+k}(S^n)$ for $1\leq k\leq7$ and $2\leq n\leq k+2$, with Toda's names; from $n=k+2$ on suspension is an isomorphism. For each: its order, the element
       it suspends to, and its Hopf invariant where Toda states it, up to sign. An index is the sphere: $\eta_n$ lies in $\pi_{n+1}(S^n)$. $E$ is the suspension and $\alpha\beta$ the composite. Groups that are not listed
-      are zero.
+      are zero. `boundary` has the map $\Delta\colon\pi_{i+2}(S^{2n+1})\to\pi_i(S^n)$ on the generators, up to sign, where neither group is zero and $n$ is not $3$ or $7$: there $\Delta=0$, as the suspension from $S^3$ and $S^7$ is injective. `composites` has the products of generators that have another name.
     citations:
       - {ref: Toda1962, locator: 'Propositions 5.1, 5.3, 5.6, 5.8, 5.9, 5.11 and 5.15 (pp. 39–50)', role: original, note: 'generators and orders'}
       - {ref: Toda1962, locator: '(5.3), (5.5), (5.7)–(5.9), Lemmas 5.4, 5.7, 5.13 and 5.14 (pp. 40–49)', role: original, note: 'suspensions and Hopf invariants'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'pp. 39–46 and 48–50 read on page images. The suspensions fit the exact sequence of E, H and Δ on every sphere in this range, and the orders the values of the atlas (tests/test_unstable_elements.py)'}
     added: '2026-12-23'
+    boundary:
+      - {of: '\iota_5', target: {n: 2}, source: {i: 3}, equals: '2\eta_2', locator: 'Proposition 5.1, p. 39', note: 'printed $\pm2\eta_3$, [a misprint](/corrections/toda_1962_four_indices/)'}
+      - {of: '\eta_5', target: {n: 2}, source: {i: 4}, equals: '0', locator: 'proof of Proposition 5.3, p. 40'}
+      - {of: '\eta_5^2', target: {n: 2}, source: {i: 5}, equals: '0', locator: 'proof of Proposition 5.6, p. 42'}
+      - {of: '\nu_5', target: {n: 2}, source: {i: 6}, equals: '\eta_2\nu''', locator: 'Lemma 5.7, p. 43'}
+      - {of: '\nu_5\eta_8', target: {n: 2}, source: {i: 7}, equals: '\eta_2\nu''\eta_6', locator: 'Lemma 5.7, p. 43, with Proposition 2.5, p. 22'}
+      - {of: '\nu_5\eta_8^2', target: {n: 2}, source: {i: 8}, equals: '\eta_2\nu''\eta_6^2', locator: 'proof of Proposition 5.11, p. 46'}
+      - {of: '\iota_9', target: {n: 4}, source: {i: 7}, equals: '2\nu_4+3E\nu''', locator: '(5.8), p. 43', note: 'the Whitehead product $[\iota_4,\iota_4]=\pm(2\nu_4-E\nu'')$, and $E\nu''$ has order 4'}
+      - {of: '\eta_9', target: {n: 4}, source: {i: 8}, equals: 'E\nu''\eta_7', locator: '(5.11), p. 44'}
+      - {of: '\eta_9^2', target: {n: 4}, source: {i: 9}, equals: 'E\nu''\eta_7^2', locator: 'proof of Proposition 5.9, p. 45'}
+      - {of: '\nu_9', target: {n: 4}, source: {i: 10}, equals: '2\nu_4^2', locator: '(5.13), p. 46'}
+      - {of: '\iota_{11}', target: {n: 5}, source: {i: 9}, equals: '\nu_5\eta_8', locator: '(5.10), p. 44', note: 'the Whitehead product $[\iota_5,\iota_5]$'}
+      - {of: '\eta_{11}', target: {n: 5}, source: {i: 10}, equals: '\nu_5\eta_8^2', locator: 'proof of Proposition 5.9, p. 45'}
+      - {of: '\eta_{11}^2', target: {n: 5}, source: {i: 11}, equals: '0', locator: '(5.13), p. 46'}
+      - {of: '\nu_{11}', target: {n: 5}, source: {i: 12}, equals: '0', locator: 'proof of (5.14), p. 48'}
+      - {of: '\iota_{13}', target: {n: 6}, source: {i: 11}, equals: '\Delta(\iota_{13})', locator: 'Proposition 5.9, p. 44', note: 'the Whitehead product $[\iota_6,\iota_6]$; it has no other name'}
+      - {of: '\eta_{13}', target: {n: 6}, source: {i: 12}, equals: '0', locator: '(5.13), p. 46'}
+      - {of: '\eta_{13}^2', target: {n: 6}, source: {i: 13}, equals: '0', locator: 'proof of (5.14), p. 48'}
+      - {of: '\iota_{17}', target: {n: 8}, source: {i: 15}, equals: '2\sigma_8+7E\sigma''', locator: '(5.16), p. 50', note: 'the Whitehead product $[\iota_8,\iota_8]=\pm(2\sigma_8-E\sigma'')$, and $E\sigma''$ has order 8'}
+    composites:
+      - {of: ['\eta_3', '\eta_4^2'], target: {n: 3}, source: {i: 6}, equals: '2\nu''', locator: '(5.3), p. 40'}
+      - {of: ['\eta_4', '\eta_5^2'], target: {n: 4}, source: {i: 7}, equals: '2E\nu''', locator: '(5.3), p. 40', note: 'the suspension of the line before'}
+      - {of: ['\eta_5', '\eta_6^2'], target: {n: 5}, source: {i: 8}, equals: '4\nu_5', locator: '(5.5), p. 42'}
+      - {of: ['\eta_3', '\nu_4'], target: {n: 3}, source: {i: 7}, equals: '\nu''\eta_6', locator: '(5.9), p. 44'}
+      - {of: ['\eta_4', '\nu_5'], target: {n: 4}, source: {i: 8}, equals: 'E\nu''\eta_7', locator: '(5.9), p. 44', note: 'the suspension of the line before'}
+      - {of: ['\eta_5', '\nu_6'], target: {n: 5}, source: {i: 9}, equals: '0', locator: '(5.9), p. 44', note: 'so also on every later sphere'}
+      - {of: ['\nu_6', '\eta_9'], target: {n: 6}, source: {i: 10}, equals: '0', locator: '(5.9), p. 44', note: 'so also on every later sphere'}
     elements:
       - {name: '\eta_2', target: {n: 2}, source: {i: 3}, order: infinite, basis: true, suspends_to: '\eta_3', hopf_invariant: '\iota_3', note: 'the Hopf map $S^3\to S^2$'}
       - {name: '\eta_3', target: {n: 3}, source: {i: 4}, order: 2, basis: true}
@@ -44146,6 +44417,133 @@ element_tables:
       - {name: '[\iota_4,\iota_4]\alpha_{1,19}(7)', target: {n: 4}, source: {i: 42}, order: 19, basis: true, suspends_to: '0'}
       - {name: '[\iota_6,\iota_6]\alpha_{1,19}(11)', target: {n: 6}, source: {i: 46}, order: 19, basis: true, suspends_to: '0'}
       - {name: '[\iota_8,\iota_8]\alpha_{1,19}(15)', target: {n: 8}, source: {i: 50}, order: 19, basis: true, suspends_to: '0'}
+  - id: su_elements_to_23
+    atlas: classical_su
+    title: 'Generators of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$ to degree 23, at the prime 2'
+    base: {id: integral}
+    localization: {kind: completion, at: 2}
+    status: proved
+    statement: >-
+      Generators of the 2-primary part of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$ for $3\leq i\leq23$, with the names of Mimura and Toda. $i_*$ is the map from
+      $S^3=\operatorname{SU}(2)$. $[\alpha]$ is an element that the projection $\operatorname{SU}(3)\to S^5$, or $\operatorname{SU}(4)\to\operatorname{SU}(4)/\operatorname{SU}(2)=S^5\times S^7$, takes to $\alpha$; in $\operatorname{SU}(4)$ an $\alpha$ from one sphere stands for its pair with $0$. It is fixed only up to the image of $i_*$. The elements of the spheres have Toda's names. Groups that are not listed have no 2-primary part.
+    citations:
+      - {ref: MimuraToda1964, locator: 'Theorem 4.1 and (4.1), pp. 232–233', role: original, note: 'SU(3)'}
+      - {ref: MimuraToda1964, locator: 'Theorem 6.1 and (6.2), pp. 245–246', role: original, note: 'SU(4)'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on page images. The orders are those of the table on p. 217, and with the boundary maps of Proposition 3.2 every group has the right order (tests/test_lie_group_elements.py)'}
+    added: '2026-12-26'
+    elements:
+      - {name: 'i_*\iota_3', target: {n: 3}, source: {i: 3}, order: infinite, basis: true}
+      - {name: '[2\iota_5]', target: {n: 3}, source: {i: 5}, order: infinite, basis: true}
+      - {name: 'i_*\nu''', target: {n: 3}, source: {i: 6}, order: 2, basis: true}
+      - {name: '[2\iota_5]\nu_5', target: {n: 3}, source: {i: 8}, order: 4, basis: true}
+      - {name: '[\nu_5\eta_8^2]', target: {n: 3}, source: {i: 10}, order: 2, basis: true}
+      - {name: '[\nu_5^2]', target: {n: 3}, source: {i: 11}, order: 4, basis: true, note: '$2[\nu_5^2]=i_*\varepsilon_3$ (4.1)'}
+      - {name: '[\sigma'''''']', target: {n: 3}, source: {i: 12}, order: 4, basis: true, note: '$2[\sigma'''''']=i_*\mu_3$ (4.1)'}
+      - {name: 'i_*\varepsilon''', target: {n: 3}, source: {i: 13}, order: 2, basis: true}
+      - {name: '[\nu_5^2]\nu_{11}', target: {n: 3}, source: {i: 14}, order: 4, basis: true, note: 'twice it is $i_*\varepsilon_3\nu_{11}$ (4.1)'}
+      - {name: 'i_*\mu''', target: {n: 3}, source: {i: 14}, order: 2, basis: true}
+      - {name: '[2\iota_5]\nu_5\sigma_8', target: {n: 3}, source: {i: 15}, order: 4, basis: true}
+      - {name: '[2\iota_5]\zeta_5', target: {n: 3}, source: {i: 16}, order: 4, basis: true}
+      - {name: '[\nu_5\bar\nu_8]', target: {n: 3}, source: {i: 16}, order: 2, basis: true}
+      - {name: '[\nu_5^2]\nu_{11}^2', target: {n: 3}, source: {i: 17}, order: 2, basis: true}
+      - {name: '[\nu_5\eta_8\varepsilon_9]', target: {n: 3}, source: {i: 17}, order: 2, basis: true}
+      - {name: 'i_*\bar\varepsilon_3', target: {n: 3}, source: {i: 18}, order: 2, basis: true}
+      - {name: '[\nu_5\eta_8\mu_9]', target: {n: 3}, source: {i: 18}, order: 2, basis: true}
+      - {name: '[\sigma'''''']\sigma_{12}', target: {n: 3}, source: {i: 19}, order: 4, basis: true, note: 'twice it is $i_*\mu_3\sigma_{12}$ (4.1)'}
+      - {name: '[\nu_5\bar\nu_8]\nu_{16}', target: {n: 3}, source: {i: 19}, order: 2, basis: true}
+      - {name: '[\rho^{IV}]', target: {n: 3}, source: {i: 20}, order: 4, basis: true, note: 'twice it is $i_*\bar\mu_3$, up to $i_*\bar\varepsilon''$ (4.1)'}
+      - {name: 'i_*\bar\varepsilon''', target: {n: 3}, source: {i: 20}, order: 2, basis: true}
+      - {name: 'i_*\mu''\sigma_{14}', target: {n: 3}, source: {i: 21}, order: 2, basis: true}
+      - {name: 'i_*\bar\mu''', target: {n: 3}, source: {i: 22}, order: 2, basis: true}
+      - {name: '[2\iota_5]\nu_5\kappa_8', target: {n: 3}, source: {i: 22}, order: 2, basis: true}
+      - {name: '[2\iota_5]\zeta_5\sigma_{16}', target: {n: 3}, source: {i: 23}, order: 4, basis: true}
+      - {name: '[\nu_5\bar\varepsilon_8]', target: {n: 3}, source: {i: 23}, order: 2, basis: true}
+      - {name: 'i_*\iota_3', target: {n: 4}, source: {i: 3}, order: infinite, basis: true, note: 'printed $i_*\varepsilon_3$, a misprint'}
+      - {name: '[2\iota_5]', target: {n: 4}, source: {i: 5}, order: infinite, basis: true}
+      - {name: '[\eta_5^2\oplus6\iota_7]', target: {n: 4}, source: {i: 7}, order: infinite, basis: true}
+      - {name: '[\nu_5\oplus\eta_7]', target: {n: 4}, source: {i: 8}, order: 8, basis: true}
+      - {name: '[\nu_5\oplus\eta_7]\eta_8', target: {n: 4}, source: {i: 9}, order: 2, basis: true}
+      - {name: '[\nu_7]', target: {n: 4}, source: {i: 10}, order: 8, basis: true}
+      - {name: '[\nu_5\eta_8^2]', target: {n: 4}, source: {i: 10}, order: 2, basis: true}
+      - {name: '[\nu_5^2]', target: {n: 4}, source: {i: 11}, order: 4, basis: true, note: '$2[\nu_5^2]=i_*\varepsilon_3$ (6.2)'}
+      - {name: '[\sigma'''''']', target: {n: 4}, source: {i: 12}, order: 4, basis: true, note: '$2[\sigma'''''']=i_*\mu_3$ (6.2)'}
+      - {name: '[\nu_7]\nu_{10}', target: {n: 4}, source: {i: 13}, order: 4, basis: true, note: 'twice it is $i_*\varepsilon''$ (6.2)'}
+      - {name: '[\eta_5\varepsilon_6\oplus\sigma'']', target: {n: 4}, source: {i: 14}, order: 16, basis: true, note: '8 times it is $i_*\mu''$ (6.2)'}
+      - {name: '[\nu_5^2]\nu_{11}', target: {n: 4}, source: {i: 14}, order: 2, basis: true}
+      - {name: '[\nu_5\oplus\eta_7]\sigma_8', target: {n: 4}, source: {i: 15}, order: 8, basis: true}
+      - {name: '[\sigma''\eta_{14}]', target: {n: 4}, source: {i: 15}, order: 2, basis: true}
+      - {name: '[\zeta_5\oplus\mu_7]', target: {n: 4}, source: {i: 16}, order: 8, basis: true, note: 'the paper has $\Delta\zeta_5=\nu''\mu_6$ only up to $\nu''\eta_6\varepsilon_7$ (Proposition 3.2); so the first entry may be $\zeta_5+\nu_5\varepsilon_8$'}
+      - {name: '[\nu_5\bar\nu_8]', target: {n: 4}, source: {i: 16}, order: 2, basis: true}
+      - {name: '[\sigma''\eta_{14}]\eta_{15}', target: {n: 4}, source: {i: 16}, order: 2, basis: true}
+      - {name: '[\nu_7]\nu_{10}^2', target: {n: 4}, source: {i: 16}, order: 2, basis: true}
+      - {name: '[\nu_5\oplus\eta_7]\varepsilon_8', target: {n: 4}, source: {i: 16}, order: 2, basis: true}
+      - {name: '[\nu_7]\sigma_{10}', target: {n: 4}, source: {i: 17}, order: 8, basis: true}
+      - {name: '[\nu_5^2]\nu_{11}^2', target: {n: 4}, source: {i: 17}, order: 2, basis: true}
+      - {name: '[\nu_5\eta_8\varepsilon_9]', target: {n: 4}, source: {i: 17}, order: 2, basis: true}
+      - {name: '[\nu_5\oplus\eta_7]\mu_8', target: {n: 4}, source: {i: 17}, order: 2, basis: true}
+      - {name: '[\zeta_7]', target: {n: 4}, source: {i: 18}, order: 8, basis: true}
+      - {name: '[\nu_5\oplus\eta_7]\sigma_8\nu_{15}', target: {n: 4}, source: {i: 18}, order: 4, basis: true, note: 'twice it is $i_*\bar\varepsilon_3$ ((6.2), where the bar is missing)'}
+      - {name: '[\nu_5\eta_8\mu_9]', target: {n: 4}, source: {i: 18}, order: 2, basis: true}
+      - {name: '[\sigma'''''']\sigma_{12}', target: {n: 4}, source: {i: 19}, order: 4, basis: true, note: 'twice it is $i_*\mu_3\sigma_{12}$ (6.2)'}
+      - {name: '[\nu_5\bar\nu_8]\nu_{16}', target: {n: 4}, source: {i: 19}, order: 2, basis: true}
+      - {name: '[\rho^{IV}]', target: {n: 4}, source: {i: 20}, order: 4, basis: true, note: 'twice it is $i_*\bar\mu_3$ (6.2)'}
+      - {name: '[\nu_7]\sigma_{10}\nu_{17}', target: {n: 4}, source: {i: 20}, order: 2, basis: true}
+      - {name: '[\sigma''\sigma_{14}]', target: {n: 4}, source: {i: 21}, order: 16, basis: true, note: '8 times it is $i_*\mu''\sigma_{14}$ (6.2)'}
+      - {name: '[\eta_5\bar\varepsilon_6\oplus2\kappa_7]', target: {n: 4}, source: {i: 21}, order: 2, basis: true}
+      - {name: '[\rho'''']', target: {n: 4}, source: {i: 22}, order: 16, basis: true, note: '8 times it is $i_*\bar\mu''$ (6.2)'}
+      - {name: '[\nu_5\kappa_8\oplus\bar\varepsilon_7]', target: {n: 4}, source: {i: 22}, order: 4, basis: true}
+      - {name: '[\sigma''\bar\nu_{14}]', target: {n: 4}, source: {i: 22}, order: 2, basis: true}
+      - {name: '[\sigma''\varepsilon_{14}]', target: {n: 4}, source: {i: 22}, order: 2, basis: true}
+      - {name: '[\zeta_5\oplus\mu_7]\sigma_{16}', target: {n: 4}, source: {i: 23}, order: 8, basis: true}
+      - {name: '[\nu_5\bar\varepsilon_8]', target: {n: 4}, source: {i: 23}, order: 2, basis: true}
+      - {name: '[\sigma''\mu_{14}]', target: {n: 4}, source: {i: 23}, order: 2, basis: true}
+      - {name: '[E\zeta'']', target: {n: 4}, source: {i: 23}, order: 2, basis: true}
+      - {name: '[\eta_7\bar\varepsilon_8]', target: {n: 4}, source: {i: 23}, order: 2, basis: true}
+  - id: sp_2_elements_to_23
+    atlas: classical_sp
+    title: 'Generators of $\pi_i(\operatorname{Sp}(2))$ to degree 23, at the prime 2'
+    base: {id: integral}
+    localization: {kind: completion, at: 2}
+    status: proved
+    statement: >-
+      Generators of the 2-primary part of $\pi_i(\operatorname{Sp}(2))$ for $3\leq i\leq23$, with the names of Mimura and Toda. $i_*$ is the map from $S^3=\operatorname{Sp}(1)$, and $[\alpha]$ an element that the projection
+      $\operatorname{Sp}(2)\to S^7$ takes to $\alpha$, fixed only up to the image of $i_*$. The elements of the spheres have Toda's names. Groups that are not listed have no 2-primary part.
+    citations:
+      - {ref: MimuraToda1964, locator: 'Theorem 5.1 and (5.1), pp. 238–239', role: original, note: 'generators and extensions'}
+      - {ref: MimuraToda1964, locator: 'Lemma 5.2, p. 240', role: original, note: 'the generator $i_*\bar\mu_3$ in degree 20'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on page images. The orders are those of the table on p. 217, and with the boundary maps of Proposition 3.2 every group has the right order (tests/test_lie_group_elements.py)'}
+    added: '2026-12-26'
+    elements:
+      - {name: 'i_*\iota_3', target: {n: 2}, source: {i: 3}, order: infinite, basis: true}
+      - {name: 'i_*\eta_3', target: {n: 2}, source: {i: 4}, order: 2, basis: true}
+      - {name: 'i_*\eta_3^2', target: {n: 2}, source: {i: 5}, order: 2, basis: true}
+      - {name: '[12\iota_7]', target: {n: 2}, source: {i: 7}, order: infinite, basis: true}
+      - {name: '[\nu_7]', target: {n: 2}, source: {i: 10}, order: 8, basis: true}
+      - {name: 'i_*\varepsilon_3', target: {n: 2}, source: {i: 11}, order: 2, basis: true}
+      - {name: 'i_*\mu_3', target: {n: 2}, source: {i: 12}, order: 2, basis: true}
+      - {name: 'i_*\eta_3\varepsilon_4', target: {n: 2}, source: {i: 12}, order: 2, basis: true}
+      - {name: '[\nu_7]\nu_{10}', target: {n: 2}, source: {i: 13}, order: 4, basis: true, note: 'twice it is $i_*\varepsilon''$ (5.1)'}
+      - {name: 'i_*\eta_3\mu_4', target: {n: 2}, source: {i: 13}, order: 2, basis: true}
+      - {name: '[2\sigma'']', target: {n: 2}, source: {i: 14}, order: 16, basis: true, note: '$4[2\sigma'']=\pm i_*\mu''$ (5.1)'}
+      - {name: '[\sigma''\eta_{14}]', target: {n: 2}, source: {i: 15}, order: 2, basis: true}
+      - {name: '[\sigma''\eta_{14}]\eta_{15}', target: {n: 2}, source: {i: 16}, order: 2, basis: true}
+      - {name: '[\nu_7]\nu_{10}^2', target: {n: 2}, source: {i: 16}, order: 2, basis: true}
+      - {name: '[\nu_7]\sigma_{10}', target: {n: 2}, source: {i: 17}, order: 8, basis: true}
+      - {name: '[\zeta_7]', target: {n: 2}, source: {i: 18}, order: 8, basis: true}
+      - {name: 'i_*\bar\varepsilon_3', target: {n: 2}, source: {i: 18}, order: 2, basis: true}
+      - {name: 'i_*\mu_3\sigma_{12}', target: {n: 2}, source: {i: 19}, order: 2, basis: true}
+      - {name: 'i_*\eta_3\bar\varepsilon_4', target: {n: 2}, source: {i: 19}, order: 2, basis: true}
+      - {name: '[\nu_7]\sigma_{10}\nu_{17}', target: {n: 2}, source: {i: 20}, order: 2, basis: true}
+      - {name: 'i_*\bar\mu_3', target: {n: 2}, source: {i: 20}, order: 2, basis: true, note: 'left out in Theorem 5.1; from Lemma 5.2 (p. 240)'}
+      - {name: 'i_*\eta_3\mu_4\sigma_{13}', target: {n: 2}, source: {i: 20}, order: 2, basis: true}
+      - {name: '[\sigma''\sigma_{14}]', target: {n: 2}, source: {i: 21}, order: 32, basis: true, note: '8 times it is $\pm i_*\mu''\sigma_{14}$ (5.1)'}
+      - {name: 'i_*\eta_3\bar\mu_4', target: {n: 2}, source: {i: 21}, order: 2, basis: true}
+      - {name: '[\rho'''']', target: {n: 2}, source: {i: 22}, order: 32, basis: true, note: '8 times it is $\pm i_*\bar\mu''$ (5.1)'}
+      - {name: '[\sigma''\bar\nu_{14}]', target: {n: 2}, source: {i: 22}, order: 2, basis: true}
+      - {name: '[\sigma''\varepsilon_{14}]', target: {n: 2}, source: {i: 22}, order: 2, basis: true}
+      - {name: '[\sigma''\mu_{14}]', target: {n: 2}, source: {i: 23}, order: 2, basis: true}
+      - {name: '[E\zeta'']', target: {n: 2}, source: {i: 23}, order: 2, basis: true}
+      - {name: '[\eta_7\bar\varepsilon_8]', target: {n: 2}, source: {i: 23}, order: 2, basis: true}
   - id: c_motivic_elements_to_20
     atlas: motivic_stable
     title: Generators of the $\mathbb{C}$-motivic stable stems 0 to 20
@@ -44405,6 +44803,297 @@ real_forms:
       - {name: '\operatorname{Sp}_{2n}(\mathbb{R})', compact: {atlas: classical_sp, n: n}, subgroup: '\operatorname{U}(n)', factors: [{atlas: classical_su, n: n}], circles: 1, split: true, locator: 'Corollary 4.12 (2) (p. 35); (CI) (p. 147)'}
       - {name: '\operatorname{Sp}(p,q)', compact: {atlas: classical_sp, n: p+q}, subgroup: '\operatorname{Sp}(p)\times\operatorname{Sp}(q)', factors: [{atlas: classical_sp, n: p}, {atlas: classical_sp, n: q}], locator: '(CII) (p. 147)'}
 relations:
+  - id: stable_bracket_alpha_1_3_alpha_1
+    atlas: classical_stable
+    title: '$\langle \alpha_1,3,\alpha_1\rangle=\alpha_2$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\alpha_1', '3\iota', '\alpha_1']
+    equals: '\alpha_2'
+    indeterminacy: '0'
+    status: proved
+    citations:
+      - {ref: Toda1959, locator: 'Proposition 4.16, p. 322'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: stable_bracket_alpha_1_3_alpha_2
+    atlas: classical_stable
+    title: '$\langle \alpha_1,3,\alpha_2\rangle=\alpha_3$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\alpha_1', '3\iota', '\alpha_2']
+    equals: '\alpha_3'
+    indeterminacy: '0'
+    status: proved
+    citations:
+      - {ref: Toda1959, locator: 'Proposition 4.16, p. 322'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: stable_bracket_alpha_2_3_alpha_2
+    atlas: classical_stable
+    title: '$\langle \alpha_2,3,\alpha_2\rangle=\alpha_4$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\alpha_2', '3\iota', '\alpha_2']
+    equals: '\alpha_4'
+    indeterminacy: '0'
+    status: proved
+    citations:
+      - {ref: Toda1959, locator: 'Proposition 4.16, p. 322'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: stable_bracket_alpha_1_3_alpha_4
+    atlas: classical_stable
+    title: '$\langle \alpha_1,3,\alpha_4\rangle=\alpha_5$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\alpha_1', '3\iota', '\alpha_4']
+    equals: '\alpha_5'
+    indeterminacy: '0'
+    status: proved
+    citations:
+      - {ref: Toda1959, locator: 'Proposition 4.16, p. 322'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: stable_bracket_alpha_1_3_alpha_5
+    atlas: classical_stable
+    title: '$\langle \alpha_1,3,\alpha_5\rangle\ni\alpha_6$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\alpha_1', '3\iota', '\alpha_5']
+    equals: '\alpha_6'
+    indeterminacy: '\{\alpha_1\beta_1^2\}'
+    status: proved
+    citations:
+      - {ref: Toda1959, locator: 'Proposition 4.16, p. 322'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: stable_bracket_alpha_1_alpha_2_3
+    atlas: classical_stable
+    title: '$\langle \alpha_1,\alpha_2,3\rangle\ni\alpha_3''$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\alpha_1', '\alpha_2', '3\iota']
+    equals: '\alpha_3'''
+    indeterminacy: '3\pi_{11}'
+    status: proved
+    citations:
+      - {ref: Toda1959, locator: 'Proposition 4.17 ii), pp. 323–324'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: stable_bracket_alpha_1_alpha_1_alpha_1
+    atlas: classical_stable
+    title: '$\langle \alpha_1,\alpha_1,\alpha_1\rangle=\beta_1$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\alpha_1', '\alpha_1', '\alpha_1']
+    equals: '\beta_1'
+    indeterminacy: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Lemma 13.8, p. 180'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image; Toda defines $\beta_1$ by this bracket on $S^5$, and the sign of $\beta_1$ is a choice'}
+    added: '2026-12-26'
+  - id: stable_bracket_alpha_1_5_alpha_1_at_5
+    atlas: classical_stable
+    title: '$\langle \alpha_{1,5},5,\alpha_{1,5}\rangle=\alpha_{2,5}$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\alpha_{1,5}', '5\iota', '\alpha_{1,5}']
+    equals: '\alpha_{2,5}'
+    indeterminacy: '0'
+    status: proved
+    citations:
+      - {ref: Toda1959, locator: 'Proposition 4.16, p. 322'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: stable_bracket_alpha_1_5_alpha_2_at_5
+    atlas: classical_stable
+    title: '$\langle \alpha_{1,5},5,\alpha_{2,5}\rangle=\alpha_{3,5}$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\alpha_{1,5}', '5\iota', '\alpha_{2,5}']
+    equals: '\alpha_{3,5}'
+    indeterminacy: '0'
+    status: proved
+    citations:
+      - {ref: Toda1959, locator: 'Proposition 4.16, p. 322'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: stable_bracket_alpha_1_5_alpha_3_at_5
+    atlas: classical_stable
+    title: '$\langle \alpha_{1,5},5,\alpha_{3,5}\rangle=\alpha_{4,5}$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\alpha_{1,5}', '5\iota', '\alpha_{3,5}']
+    equals: '\alpha_{4,5}'
+    indeterminacy: '0'
+    status: proved
+    citations:
+      - {ref: Toda1959, locator: 'Proposition 4.16, p. 322'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: stable_product_alpha_1_alpha_1
+    atlas: classical_stable
+    title: '$\alpha_1\cdot \alpha_1=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\alpha_1', '\alpha_1']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1959, locator: 'Proposition 4.17 i), p. 323'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: stable_product_alpha_1_alpha_2
+    atlas: classical_stable
+    title: '$\alpha_1\cdot \alpha_2=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\alpha_1', '\alpha_2']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1959, locator: 'Proposition 4.17 i), p. 323'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: stable_product_alpha_2_alpha_2
+    atlas: classical_stable
+    title: '$\alpha_2\cdot \alpha_2=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\alpha_2', '\alpha_2']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1959, locator: 'Proposition 4.17 i), p. 323'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: stable_product_alpha_3_prime_alpha_1
+    atlas: classical_stable
+    title: '$\alpha_3''\cdot \alpha_1=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\alpha_3''', '\alpha_1']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1959, locator: 'Proposition 4.17 i), p. 323'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: stable_product_alpha_1_alpha_4
+    atlas: classical_stable
+    title: '$\alpha_1\cdot \alpha_4=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\alpha_1', '\alpha_4']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1959, locator: 'Proposition 4.17 i), p. 323'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: stable_product_alpha_3_prime_alpha_2
+    atlas: classical_stable
+    title: '$\alpha_3''\cdot \alpha_2=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\alpha_3''', '\alpha_2']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1959, locator: 'Proposition 4.17 i), p. 323'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: stable_product_alpha_1_alpha_1_at_5
+    atlas: classical_stable
+    title: '$\alpha_{1,5}\cdot \alpha_{1,5}=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\alpha_{1,5}', '\alpha_{1,5}']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1959, locator: 'Proposition 4.17 i), p. 323'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: stable_product_alpha_2_beta_1
+    atlas: classical_stable
+    title: '$\alpha_2\cdot \beta_1=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\alpha_2', '\beta_1']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1959, locator: 'Proposition 4.18 i), p. 325'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: stable_bracket_sigma_4nu_2
+    atlas: classical_stable
+    title: '$\langle \sigma,4\nu,2\rangle\ni\zeta$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\sigma', '4\nu', '2\iota']
+    equals: '\zeta'
+    indeterminacy: '2\pi_{11}'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Lemma 9.1, p. 91'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image; Toda writes $\eta^3$, which is $4\nu$'}
+    added: '2026-12-26'
+  - id: stable_bracket_eta_epsilon_eta_2
+    atlas: classical_stable
+    title: '$\langle \eta\varepsilon,\eta,2\rangle\ni\zeta$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\eta\varepsilon', '\eta', '2\iota']
+    equals: '\zeta'
+    indeterminacy: '2\pi_{11}'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Lemma 9.1, p. 91'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: stable_bracket_epsilon_eta_2_2
+    atlas: classical_stable
+    title: '$\langle \varepsilon,\eta^2,2\rangle\ni\zeta$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\varepsilon', '\eta^2', '2\iota']
+    equals: '\zeta'
+    indeterminacy: '2\pi_{11}'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Lemma 9.1, p. 91'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: stable_bracket_eta_eta_epsilon_2
+    atlas: classical_stable
+    title: '$\langle \eta,\eta\varepsilon,2\rangle\ni\zeta$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\eta', '\eta\varepsilon', '2\iota']
+    equals: '\zeta'
+    indeterminacy: '2\pi_{11}'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Lemma 9.1, p. 91'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
+  - id: stable_bracket_eta_2_epsilon_2
+    atlas: classical_stable
+    title: '$\langle \eta^2,\varepsilon,2\rangle\ni\zeta$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\eta^2', '\varepsilon', '2\iota']
+    equals: '\zeta'
+    indeterminacy: '2\pi_{11}'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Lemma 9.1, p. 91'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image'}
+    added: '2026-12-26'
   - id: stable_product_eta_times_eta_2
     atlas: classical_stable
     title: '$\eta\cdot \eta^2=4\nu$'
@@ -53477,6 +54166,252 @@ problems:
         known from there only. The proofs were not checked.
     added: '2026-12-26'
 errata:
+  - id: mimura_toda_1964_generators
+    kind: misprint
+    title: 'Mimura–Toda 1964: a generator of $\pi_{20}(\operatorname{Sp}(2))$ is left out, and four symbols are wrong'
+    statement: >-
+      Theorem 5.1 gives $\pi_{20}(\operatorname{Sp}(2))=(\mathbb{Z}/2)^3$ but lists two generators. By Lemma 5.2 on the next page the third is $i_*\bar\mu_3$. The other four are settled by degrees or orders. In Theorem 6.1 the generator in degree 3 comes from $\iota_3$, as $\varepsilon_3$ lies in degree 11.
+      In the fifth relation of (6.2) both sides lie in degree 18, so the right one is $i_*\bar\varepsilon_3$. In Lemma 5.2 ii) the kernel in degree 10 is all of $\{\nu_7\}=\mathbb{Z}/8$, since $\Delta\nu_7=0$ by Proposition 3.2 and $\pi_{10}(\operatorname{Sp}(2))$ has the 2-part $\mathbb{Z}/8$; and in degree 23 the element is $\sigma'\mu_{14}$.
+    correction:
+      ref: MimuraToda1964
+      place: 'Theorem 5.1, $i=20$ (p. 239); Theorem 6.1, $i=3$ (p. 245); (6.2), fifth relation (p. 246); Lemma 5.2 ii), $i=10$ and $i=23$ (p. 240)'
+      printed: '$[\nu_7]\circ\sigma_{10}\nu_{17}$, $i_*\eta_3\mu_4\sigma_{13}$; $i_*\varepsilon_3$; $i_*\varepsilon_3$; $Z_2$; $\sigma''\mu_4$'
+      correct: 'add $i_*\bar\mu_3$; $i_*\iota_3$; $i_*\bar\varepsilon_3$; $Z_8$; $\sigma''\mu_{14}$'
+    sources:
+      - {ref: MimuraToda1964, locator: 'Theorem 5.1 (p. 239)', says: '$Z_2+Z_2+Z_2$ in degree 20 with two generators'}
+      - {ref: MimuraToda1964, locator: 'Lemma 5.2 (p. 240)', says: 'the cokernel in degree 20 is generated by $\bar\mu_3$ and $\eta_3\mu_4\sigma_{13}$'}
+      - {ref: MimuraToda1964, locator: 'Theorem 6.1 and (6.2) (pp. 245–246)', says: 'prints $i_*\varepsilon_3$ in degree 3 and in degree 18'}
+    about:
+      - {atlas: classical_sp, target: {n: 2}, source: {i: 20}}
+      - {atlas: classical_su, target: {n: 4}, source: {i: 3}}
+      - {atlas: classical_su, target: {n: 4}, source: {i: 18}}
+    resolution:
+      state: resolved
+      text: >-
+        The paper itself settles all five, by its Lemma 5.2, its Proposition 3.2 and the degrees.
+      by:
+        - {ref: MimuraToda1964, locator: 'Lemma 5.2 (p. 240); Proposition 3.2 ii) (p. 227)'}
+      basis: source
+    atlas_choice: 'The table of generators has the corrected names. The groups are not affected.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on page images; the exact sequences were computed again (`tests/test_lie_group_elements.py`)'}
+    added: '2026-12-26'
+  - id: toda_1960_corollary_so
+    kind: error
+    title: 'Toda 1960, Corollary: the $p$-torsion of $\pi_{4n+2}(\operatorname{SO}(j))$ is claimed for too many $j$'
+    statement: >-
+      Let $p$ be odd and $n=\frac{k(p-1)}2+l$ with $k\geq1$ and $0\leq l\leq\frac{p-3}2$. The Corollary says that the $p$-primary part of $\pi_{4n+2}(\operatorname{SO}(j))$ is not zero for $4l+4\leq j\leq4n+2$. For $p=3$ and $n=1$ this gives elements of order $3$ in
+      $\pi_6(\operatorname{SO}(5))$ and $\pi_6(\operatorname{SO}(6))$. Both groups are zero, because $\operatorname{SO}(5)$ and $\operatorname{SO}(6)$ are covered by $\operatorname{Sp}(2)$ and $\operatorname{SU}(4)$. For $n=2$ it fails as well: $\pi_{10}(\operatorname{SO}(7))=\mathbb{Z}/8$. In general it fails for every odd $j$ from $2n+3$ to $4n+1$: at an odd prime $\operatorname{SO}(2i+1)$ has the homotopy groups of $\operatorname{Sp}(i)$, and $\pi_{4n+2}(\operatorname{Sp}(i))$ has no odd torsion for $i>n$.
+    correction:
+      ref: Toda1960
+      place: 'Corollary to Theorem 1, last sentence (p. 1105)'
+      printed: '$\pi_{4n+2}(SO(j''))$ is not zero for $4n+2\geq j''\geq4l+4$'
+      correct: 'false for odd $j''\geq2n+3$'
+    sources:
+      - {ref: Toda1960, locator: 'Corollary to Theorem 1 (pp. 1104–1105)', says: 'the $p$-primary component of $\pi_{4n+2}(SO(j''))$ is not zero for $4n+2\geq j''\geq4l+4$'}
+      - {ref: MimuraToda1964, locator: 'table on p. 217', says: '$\pi_6(\operatorname{Sp}(2))=0$ and $\pi_6(\operatorname{SU}(4))=0$'}
+    about:
+      - {atlas: classical_so, target: {n: 5}, source: {i: 6}}
+      - {atlas: classical_so, target: {n: 6}, source: {i: 6}}
+    resolution:
+      state: resolved
+      text: >-
+        The two groups settle that the sentence is wrong; the general range is our own argument. The statements on $\operatorname{SU}(j)$ and $\operatorname{Sp}(j)$ in the same place are not touched. The proof uses an isomorphism quoted from Kervaire, which we have not read.
+      by:
+        - {ref: MimuraToda1964, locator: 'table on p. 217'}
+      basis: atlas
+    atlas_choice: 'No value rests on the Corollary: $\pi_6(\operatorname{SO}(5))=\pi_6(\operatorname{SO}(6))=0$.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'pp. 1104 and 1105 read on page images'}
+    added: '2026-12-26'
+  - id: nakaoka_toda_1954_remark_n_6
+    kind: error
+    title: 'Nakaoka–Toda 1954, Remark i): the triple product $[\iota_6,[\iota_6,\iota_6]]$ is not zero'
+    statement: >-
+      The Remark says that $[\iota_n,[\iota_n,\iota_n]]=0$ may be proved for $n=2$ and $n=6$. For $n=2$ this is true. For $n=6$ Toda proved the opposite four years later: if the product vanishes for $n=2t$, it does not vanish for $n=6t$.
+    correction:
+      ref: NakaokaToda1954
+      place: 'Remark i) at the end (p. 12)'
+      printed: '$[\iota_n,[\iota_n,\iota_n]]=0$ for $n=2$ or $6$'
+      correct: 'for $n=2$ only'
+    sources:
+      - {ref: NakaokaToda1954, locator: 'Remark i) (p. 12)', says: 'it may be proved that the product is zero for $n=2$ or $6$'}
+      - {ref: Toda1958II, locator: 'Corollary 2.13 (p. 156)', says: 'in particular $[\iota_6,[\iota_6,\iota_6]]\neq0$'}
+    about:
+      - {atlas: classical_unstable, target: {n: 6}, source: {i: 16}}
+    resolution:
+      state: resolved
+      text: >-
+        Toda's paper of 1958 proves that the product is not zero. It does not mention the Remark.
+      by:
+        - {ref: Toda1958II, locator: 'Corollary 2.13 (p. 156)'}
+      basis: authors
+    atlas_choice: 'No group depends on it. The product lies in the 3-primary part of $\pi_{16}(S^6)$, which is $\mathbb{Z}/9$.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'both pages read on page images; whether the paper of 1958 mentions the Remark was checked on the pages read only'}
+    added: '2026-12-26'
+  - id: toda_1952_suspension_pi_11_s_5
+    kind: error
+    title: 'Toda 1952, *Some relations*, table on p. 78: the suspension $\pi_{11}(S^5)\to\pi_{12}(S^6)$ is an isomorphism'
+    statement: >-
+      The table lists pairs $(n,r)$ for which $E\colon\pi_n(S^r)\to\pi_{n+1}(S^{r+1})$ is not an isomorphism. Its last column is $(8k+3,4k+1)$ for $k=1,2,\dots$ For $k=1$ the suspension is an isomorphism: both groups are $\mathbb{Z}/2$, generated by $\nu_5^2$ and by $\nu_6^2=E(\nu_5^2)$. We did not check $k\geq2$.
+    correction:
+      ref: Toda1952Relations
+      place: '§5, table (p. 78), last column'
+      printed: '$(n,r)=(8k+3,4k+1)$, $k=1,2,\dots$'
+      correct: 'not for $k=1$'
+    sources:
+      - {ref: Toda1952Relations, locator: '§5, table (p. 78)', says: 'the suspension is not isomorphic for $n=8k+3$, $r=4k+1$'}
+      - {ref: Toda1962, locator: 'Proposition 5.11 (p. 46)', says: '$\pi_{n+6}(S^n)$ is generated by $\nu_n^2$, of order $2$, for $n\geq5$ (2-primary part)'}
+    about:
+      - {atlas: classical_unstable, target: {n: 5}, source: {i: 11}}
+      - {atlas: classical_unstable, target: {n: 6}, source: {i: 12}}
+    resolution:
+      state: resolved
+      text: >-
+        Toda's book of 1962 has the two groups with their generators.
+      by:
+        - {ref: Toda1962, locator: 'Proposition 5.11 (p. 46)'}
+      basis: authors
+    atlas_choice: 'The atlas follows the book: $\pi_{11}(S^5)=\pi_{12}(S^6)=\mathbb{Z}/2$.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'p. 78 read on the page image; Proposition 5.11 was read for the table of generators'}
+    added: '2026-12-26'
+  - id: toda_1962_four_indices
+    kind: misprint
+    title: 'Toda 1962: four wrong indices or primes, in Propositions 5.1 and 12.20 and Lemmas 5.14 and 12.10'
+    statement: >-
+      Each of the four is settled by the degrees. The map $\Delta$ goes from $\pi_5(S^5)$ to $\pi_3(S^2)$, where $\eta_2$ lies and $\eta_3$ does not. The element $2E\sigma_8$ lies in $\pi_{16}(S^9)$, and so does $E^2\sigma'$, but $E^2\sigma''$ lies in $\pi_{15}(S^8)$. As $\varepsilon_n\in\pi_{n+8}(S^n)$ and $\rho_n\in\pi_{n+15}(S^n)$, the next factor has the index $n+8$ or $n+15$.
+    correction:
+      ref: Toda1962
+      place: 'Proposition 5.1 (p. 39); Lemma 5.14 (p. 49); Lemma 12.10 (p. 143); Proposition 12.20 i) (p. 161)'
+      printed: '$\Delta(\iota_5)=\pm2\eta_3$; $2E\sigma_8=E^2\sigma''''$; $\varepsilon_n\circ\varepsilon_{n+3}$; $\rho_n\circ\eta_{n+16}$'
+      correct: '$\pm2\eta_2$; $E^2\sigma''$; $\varepsilon_n\circ\varepsilon_{n+8}$; $\rho_n\circ\eta_{n+15}$'
+    sources:
+      - {ref: Toda1962, locator: 'Proposition 5.1 (p. 39)', says: '$\Delta(\iota_5)=\pm2\eta_3$'}
+      - {ref: Toda1962, locator: 'Lemma 5.14 (p. 49)', says: '$2E\sigma_8=E^2\sigma''''$'}
+      - {ref: Toda1962, locator: 'Lemma 12.10 (p. 143)', says: 'writes $\varepsilon_n\circ\varepsilon_{n+3}$'}
+      - {ref: Toda1962, locator: 'Proposition 12.20 i) (p. 161)', says: 'writes $\rho_n\circ\eta_{n+16}$'}
+    about:
+      - {atlas: classical_unstable, target: {n: 2}, source: {i: 3}}
+      - {atlas: classical_unstable, target: {n: 9}, source: {i: 16}}
+    resolution:
+      state: resolved
+      text: >-
+        No other reading makes the degrees fit.
+      by:
+        - {ref: Toda1962, locator: 'Proposition 5.1 (p. 39)'}
+      basis: source
+    atlas_choice: 'The tables of generators have the right forms. No group is affected.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the four pages read on page images of a scan of the reprint; the primes in Lemma 5.14 on an enlarged one'}
+    added: '2026-12-26'
+  - id: mimura_toda_1963_beta_1_squared
+    kind: misprint
+    title: 'Mimura–Toda 1963, (16.16): the 3-primary part of stem 20 is generated by $\beta_1\circ\beta_1$, not $\beta_1\circ\beta_2$'
+    statement: >-
+      Line (16.16) says that $\beta_1\circ\beta_2$ generates the 3-primary part $\mathbb{Z}/3$ of the stable stem 20. The stems of $\beta_1$ and $\beta_2$ are $10$ and $26$, so this product lies in stem 36. In stem 20 it is $\beta_1\circ\beta_1$.
+    correction:
+      ref: MimuraToda1963
+      place: '(16.16) (p. 56)'
+      printed: '$\{\beta_1\circ\beta_2\}$'
+      correct: '$\{\beta_1\circ\beta_1\}$'
+    sources:
+      - {ref: MimuraToda1963, locator: '(16.16) (p. 56)', says: 'the 3-primary component of $G_{20}$ is $\{\beta_1\circ\beta_2\}=Z_3$'}
+      - {ref: Ravenel2003, locator: 'Table A3.4 (p. 369)', says: '$\beta_1^2$ in stem 20 and $\beta_2$ in stem 26'}
+    about:
+      - {atlas: classical_stable, source: {k: 20}}
+    resolution:
+      state: resolved
+      text: >-
+        The degrees settle it, and later tables have $\beta_1^2$.
+      by:
+        - {ref: Ravenel2003, locator: 'Table A3.4 (p. 369)'}
+      basis: other
+    atlas_choice: 'The atlas has $\beta_1^2$ in stem 20. The group is not affected.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'p. 56 read on the page image'}
+    added: '2026-12-26'
+  - id: mimura_toda_1991_cor_6_3_bg2
+    kind: misprint
+    title: 'Mimura–Toda, Topology of Lie groups, Corollary 6.3: the third generator of $H^*(BG_2;\mathbb{Z}/2)$ is $y_7$, not $y_{10}$'
+    statement: >-
+      The Corollary prints $H^*(BG_2;\mathbb{Z}/2)=\mathbb{Z}/2[y_4,y_6,y_{10}]$, and the same sentence defines a class $y_7$ and none of degree 10. The generators come from the classes of degree $3$, $5$ and $6$ of $G_2$, each one degree higher.
+    correction:
+      ref: MimuraToda1991
+      place: 'Ch. VII, Corollary 6.3 (p. 420)'
+      printed: '$\mathbb{Z}_2[y_4,y_6,y_{10}]$'
+      correct: '$\mathbb{Z}_2[y_4,y_6,y_7]$'
+    sources:
+      - {ref: MimuraToda1991, locator: 'Ch. VII, Corollary 6.3 (p. 420)', says: 'prints $y_{10}$ in the ring and defines $y_7$ in the same sentence'}
+    resolution:
+      state: resolved
+      text: >-
+        The sentence itself settles it.
+      by:
+        - {ref: MimuraToda1991, locator: 'Ch. VII, Corollary 6.3 (p. 420)'}
+      basis: source
+    atlas_choice: 'The atlas has no table of these rings.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'p. 420 read on the page image'}
+    added: '2026-12-26'
+  - id: adams_1966_bracket_j3_2j3_12
+    kind: misprint
+    title: 'Adams, J(X) IV, p. 55: the bracket $\langle j_3,2j_3,12\rangle$ is $8j_7$, not $0$'
+    statement: >-
+      The first of the examples on Theorem 11.5 prints $\{j_3,2j_3,12\iota\}=0$ modulo $12j_7$. By the theorem itself the bracket is $8j_7$ modulo $12j_7$. At the prime $3$, Corollary 11.6 gives the
+      e-invariant $-12\cdot\frac12\cdot\frac16\cdot\frac1{12}=-\frac1{12}$, while the indeterminacy consists of the multiples of $\frac{12}{240}=\frac1{20}$, which is a 3-adic integer. So the 3-primary part is not zero. At $2$ it is zero.
+    correction:
+      ref: Adams1966
+      place: '§11, Examples on Theorem 11.5, first line (p. 55)'
+      printed: '$\{j_3,2j_3,12\}=0$ mod $12j_7$'
+      correct: '$\{j_3,2j_3,12\}=8j_7$ mod $12j_7$'
+    sources:
+      - {ref: Adams1966, locator: '§11, Examples on Theorem 11.5 (p. 55)', says: '$\{j_3,2j_3,12\}=0$ mod $12j_7$'}
+      - {ref: Adams1966, locator: 'Corollary 11.6 (p. 56)', says: 'at an odd prime $e\{h,g,q\iota\}=-q\frac{b-c}{a-c}e(Sg)e(h)$'}
+      - {ref: Adams1966, locator: 'Example 7.17 (p. 45)', says: '$e(j_3)=\frac1{24}$, $e(j_7)=-\frac1{240}$ for the real invariant'}
+    about:
+      - {atlas: classical_stable, source: {k: 7}}
+    resolution:
+      state: resolved
+      text: >-
+        The value follows from the formula one page later. The other nine examples of the paper agree with the formulas.
+      by:
+        - {ref: Adams1966, locator: 'Corollaries 11.6 and 11.7 (p. 56)'}
+      basis: atlas
+    atlas_choice: 'The essay on the image of $J$ gives $8j_7$. No group of the atlas depends on it.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Pages 45 and 53–56 read on page images of the journal version. The recomputation is ours (`tests/test_image_of_j_brackets.py`). A correction by the author, Topology 7 (1968), p. 331, was not to be had; it may name this line.
+    added: '2026-12-26'
+  - id: adams_1964_lectures_d3_h2h4
+    kind: error
+    title: 'Adams, lectures of 1961, p. 55: three differentials $d_3$ from $h_2h_4$ are zero'
+    statement: >-
+      The table lists $d_3(h_2h_4)=h_2g$, $d_3(h_0h_2h_4)=h_0h_2g$ and $d_3(h_0^2h_2h_4)=h_0^2h_2g$, where $g$ is the class in stem $14$ that is called $d_0$ today. In stem $18$ the $E_2$ page has six classes: $h_2h_4$, $h_0h_2h_4$, $h_0^2h_2h_4$, $f_0$, $h_1e_0$ and
+      $P^2h_1^2$. Without the first three at most $2^3$ elements would be left, but the 2-primary part of $\pi^s_{18}$ is $\mathbb{Z}/8\oplus\mathbb{Z}/2$, with $2^4$ elements.
+    correction:
+      ref: Adams1964Lectures
+      place: 'Appendix to Lecture 4 (p. 55), the last three differentials'
+      printed: '$d_3(h_2h_4)=h_2g$, $d_3(h_0h_2h_4)=h_0h_2g$, $d_3(h_0^2h_2h_4)=h_0^2h_2g$'
+      correct: 'all three are $0$'
+    sources:
+      - {ref: Adams1964Lectures, locator: 'Appendix to Lecture 4 (p. 55)', says: 'lists the three among the known differentials'}
+      - {ref: Toda1962, locator: 'Theorem 14.1 and the table of the stable groups (pp. 189–190)', says: '$\nu^*$ has order $8$ in $\pi^s_{18}$ at the prime $2$'}
+      - {ref: Ravenel2003, locator: 'Theorem 3.4.3(a) (p. 86)', says: '$h_2h_4$ is among the exceptions that can be permanent cycles'}
+    about:
+      - {atlas: classical_stable, source: {k: 18}}
+    resolution:
+      state: resolved
+      text: >-
+        The three classes detect $\nu^*$, $2\nu^*$ and $4\nu^*$. The other three differentials of the list, on $h_4$, $h_0h_4$ and $h_0^2h_4$, are right.
+      by:
+        - {ref: Toda1962, locator: 'Theorem 14.1 and the table of the stable groups (pp. 189–190)'}
+      basis: atlas
+    atlas_choice: 'No value changes: the 2-primary part of $\pi^s_{18}$ is $\mathbb{Z}/8\oplus\mathbb{Z}/2$, as in Toda.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Page 55 read on the page image of the edition of 1964; whether the edition of 1969 repairs it was not seen. The count is ours, from the table of Ext of the atlas.
+    added: '2026-12-26'
   - id: rondigs_2022_theorem_4_8_kernel
     kind: unclear
     title: 'Röndigs, proof of Theorem 4.8: the kernel of multiplication by $2$ into $\KM_4/12$'

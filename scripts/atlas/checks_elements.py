@@ -77,6 +77,7 @@ def check_elements(A: Atlas, d: dict[str, Any]) -> Findings:
     yield from _element_tables(A, d)
     index = yield from _index(A, d)
     yield from _suspensions(A, d, index)
+    yield from _boundaries(A, d, index)
     yield from _realizations(A, d, index)
     yield from _bases_against_values(A, d)
     for i, r in items(d, "relations"):
@@ -171,7 +172,9 @@ def _index(A: Atlas, d: dict[str, Any]) -> Generator[Finding, None, Index]:
                 cell_key(el.get("target") or {}, el.get("source") or {}),
                 _degree(kind, el),
             )
-            for n in _names(el):
+            for name in _names(el):
+                # where degrees do not add (the Lie groups), a name is one per group: SU(3) and SU(4) share names
+                n = name if kind in STEM else f"{name} {el.get('target')}"
                 seen = index[atlas].get(n)
                 if seen is not None and seen[0] != key:
                     yield Finding(
@@ -219,6 +222,87 @@ def _suspensions(A: Atlas, d: dict[str, Any], index: Index) -> Findings:
                     yield Finding(
                         "E101", f"{name!r} does not lie one suspension above", P
                     )
+
+
+INDEX = re.compile(r"_(?:\{(\d+)\}|(\d))")
+
+
+def shifted(name: str, by: int) -> str:
+    """The name on another sphere: every index of '\\nu_5\\eta_8' plus 1 is '\\nu_6\\eta_9'."""
+
+    def one(m: re.Match[str]) -> str:
+        n = int(m[1] or m[2]) + by
+        return f"_{n}" if 0 <= n < 10 else f"_{{{n}}}"
+
+    return INDEX.sub(one, name)
+
+
+def on_sphere(
+    name: str, cells: dict[str, tuple[int, int, bool]]
+) -> tuple[int, int] | None:
+    """(n, i) of an element of pi_i(S^n): iota_n, a row of the tables, or the suspension of a row that is stable already, which the
+    tables do not repeat. `cells` has for each row its n, its i and whether it is stable."""
+    if m := re.fullmatch(r"\\iota_(?:\{(\d+)\}|(\d))", name):
+        n = int(m[1] or m[2])
+        return n, n
+    if name in cells:
+        return cells[name][:2]
+    for by in range(1, 40):
+        row = cells.get(shifted(name, -by))
+        if row and row[2]:
+            return row[0] + by, row[1] + by
+    return None
+
+
+def _boundaries(A: Atlas, d: dict[str, Any], index: Index) -> Findings:
+    """The map Delta and the composites: E100 for an unknown element, E101 when the spheres do not fit."""
+    for i, tb in items(d, "element_tables"):
+        lists = [(f, tb.get(f) or []) for f in ("boundary", "composites")]
+        if not any(rows for _, rows in lists):
+            continue
+        names = index.get(str(tb.get("atlas")), {})
+        cells = {
+            n: (
+                e["target"]["n"],
+                e["source"]["i"],
+                not e.get("suspends_to")
+                and e["target"]["n"] >= e["source"]["i"] - e["target"]["n"] + 2,
+            )
+            for t in d["element_tables"]
+            if (t.get("atlas"), t.get("base"))
+            == (tb.get("atlas"), tb.get("base"))
+            for e in t.get("elements") or []
+            for n in _names(e)
+        }
+        for field, rows in lists:
+            for j, r in enumerate(rows):
+                P = ("element_tables", i, field, j)
+                yield from _keys(A, str(tb["atlas"]), r, P)
+                n, k = r["target"].get("n"), r["source"].get("i")
+                if n is None or k is None:  # E025
+                    continue
+                of = [r["of"]] if field == "boundary" else r["of"]
+                at = [on_sphere(str(x), cells) for x in of]
+                for x, place in zip(of, at, strict=True):
+                    if place is None:
+                        yield Finding("E100", f"no element {x!r}", P)
+                if None not in at:
+                    want = (
+                        [(2 * n + 1, k + 2)]
+                        if field == "boundary"
+                        else [(n, at[1][0]), (at[0][1], k)]  # type: ignore[index]
+                    )
+                    if at != want:
+                        yield Finding(
+                            "E101", f"{of} lies in {at}, not in {want}", P
+                        )
+                for _, name in combination(str(r["equals"]), names):
+                    if name not in names:
+                        yield Finding("E100", f"no element {name!r}", P)
+                    elif names[name][0][0] != cell_key({"n": n}, {"i": k}):
+                        yield Finding(
+                            "E101", f"{name!r} is not in pi_{k}(S^{n})", P
+                        )
 
 
 def _realized_in(A: Atlas, atlas: Any) -> str:

@@ -9,10 +9,11 @@ Another page explains [spectral sequences in plain words](/ext/explainer/).
 - **Lines.** Upright: multiplication by $h_0$. One stem on and one up: by $h_1$. Three stems on and one up, thin: by $h_2$. These classes stand for $2$, $\eta$ and $\nu$. Products with other
   classes, such as $h_3\cdot h_3=h_3^2$, are not drawn.
 - **Two lines of one kind from a circle** mean that the product is a sum.
+- **The grey steps** are [the edge](/ext/classical/#edge): above them there is nothing.
 - **The arrow over stem 0** says that the column goes on without end. It is the 2-completion of $\pi^s_0=\mathbb{Z}$.
 
 The classical chart shows the $E_2$ page only, without differentials. These are drawn on the chart of [the cofibre of $\tau$](/ext/mod-tau/#chart-0), where $d_2$ is orange, $d_3$ blue and dashed, $d_4$ black and dotted: a $d_r$ goes one stem back and $r$ up.
-Its legend explains the other signs. That chart belongs to a different spectrum, and what it says about the sphere needs an argument.
+That chart belongs to a different spectrum, and what it says about the sphere needs an argument.
 
 ## Up to stem 13: count the circles
 

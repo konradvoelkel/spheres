@@ -55,6 +55,14 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`history-lens.md`](history-lens.md) | the history essay: its point of view and what it leaves out |
 | [`morava-ideas.md`](morava-ideas.md) | ideas for the atlas from the works of Jack Morava; 1 to 4 are built, 5 to 8 undecided |
 | [`morava-bibliography.md`](morava-bibliography.md) | the works of Jack Morava, with what was obtained and read |
+| [`adams-ideas.md`](adams-ideas.md) | ideas for the atlas from the works of J. F. Adams; 1 to 5 are built, 6 to 8 undecided |
+| [`adams-bibliography.md`](adams-bibliography.md) | the works of J. F. Adams, with what was obtained and read |
+| [`sullivan-ideas.md`](sullivan-ideas.md) | ideas for the atlas from the works of Dennis Sullivan; 1 to 5 are built, 6 to 8 undecided |
+| [`sullivan-bibliography.md`](sullivan-bibliography.md) | the works of Dennis Sullivan, with what was obtained and read |
+| [`toda-ideas.md`](toda-ideas.md) | ideas for the atlas from the works of Hirosi Toda; all eight built, 1 in the stems 1 to 7 |
+| [`toda-bibliography.md`](toda-bibliography.md) | the works of Hirosi Toda, with what was obtained and read |
+| [`mahowald-ideas.md`](mahowald-ideas.md) | ideas for the atlas from the works of Mark Mahowald; 1 to 4 are built, 5 to 9 undecided |
+| [`mahowald-bibliography.md`](mahowald-bibliography.md) | the works of Mark Mahowald, with what was obtained and read |
 | [`snaith-ideas.md`](snaith-ideas.md) | ideas for the atlas from the works of Victor Snaith; 1 to 4 are built, 5 to 8 undecided |
 | [`snaith-bibliography.md`](snaith-bibliography.md) | the works of Victor Snaith, with what was obtained and read |
 | [`site-wishes.md`](site-wishes.md) | wishes for the site that nobody misses, to strike or take up |

@@ -612,3 +612,48 @@ Each argument of our own named here was read by a second instance of Claude with
   `isaksen_wang_xu_2023_chapter_7_misprints`: arXiv v3, pp. 72, 79, 92 against pp. 123 and 127, rendered; the published version was not compared.
 - **`baer_orders_narrowed_stems_36_50`**: Baer's twelve ranges read in Tables 2 and 3 of arXiv 2609.23984v1, rendered; the narrowing is our own argument, repeated by `tests/test_baer_counting.py`.
 - **Efforts**: 46 partly unconfirmed records read again on their public pages, 39 settled; open pull requests to mathlib as of that day; two of the four new records unconfirmed (reasons in their notes).
+
+## Log, 2026-12-26 (Claude: the addendum to Mahowald's bo-resolutions)
+
+- Technique `bo_resolution`: its note quoted the bound $6s>t+12$ of Mahowald's Theorem 1.1(c) of 1981. The addendum (Pacific J. Math. 111, 1984, PDF from Mathematical Sciences Publishers; p. 118 on the
+  page image, pp. 117–119 in the text layer) corrects part (c): for $s>1$ classes of Adams filtration 0 or 1, and $E_\infty^{s,t}=0$ for $6s>t+14$ (Theorem 3, p. 119). Theorem 6.3 is proved again there
+  (pp. 118–119). The slope $1/5$ and the statement on $v_1$-periodic classes stay. The proof of the vanishing line (pp. 119–123) was not checked.
+
+## Log, 2026-12-26 (Claude: SO(n) in degrees 30 to 36, after Mahowald)
+
+- Table `mahowald_1967_so_metastable`, 99 cells. Read on the page images: Mahowald, *On the metastable homotopy of $O(n)$* (Proc. AMS 19, 1968), p. 639, Theorem 2; *The metastable homotopy of $S^n$* (Memoirs AMS 72, 1967), pp. 5, 6, 7 and 12. The theorem prints
+  $\pi_{q-1}(V_{2n,n})$; the exact sequence gives $\pi_{q+1}$, and so does p. 5 of the memoir, which speaks of $BSO(n)$. In Table 4.1, row 8, column 8, the page has "5²", read as $2^5$; $\pi_{q}(\operatorname{SO}(24))$ in degree 31 rests on it, and the groups of degree up to 29 do not test this place.
+- **Our own steps**, unrefereed: the odd components (sketch of the table), and putting the parts together.
+- **Compared:** `tests/test_mahowald_so_table.py`: the rows 0 to 14 against all groups of $\operatorname{SO}(n)$, $n\geq13$, to degree 29, integral and 2-primary; the validator's exact-sequence checks. Two independent copies of the rows agree.
+- **Not entered:** the rows 15 to 29 and the places with letters (`TODO.md`, the groups acting on spheres).
+
+## Log, 2026-12-26 (Claude: three essays after Mahowald)
+
+- **The root invariant** (new essay). Read: Behrens (Geom. Topol. Monogr. 10, 2007), Theorem 4.1 and Definition 4.2 (p. 9), the values on p. 10, p. 23 and Theorem 11.1 (p. 30) on page images; Mahowald–Ravenel 1987, §8, on page images of the second author's file. Ours: the computation of $R(2)$, the comparison of
+  $R(2^i)$ with the rows 0 to 8 of Mahowald's Table 4.1, and the names $\mu$, $\zeta$ for Behrens's $\bar\alpha_5$, $\bar\alpha_{6/2}$. Mahowald–Ravenel print the bound $m\geq2n+1$; their own example $R(\nu)=\sigma$ has $n=3$, $m=5$. The essay does not use the bound.
+- **Exponents**, section on $\operatorname{Sp}(n)$. Read: Bendersky–Davis–Mahowald 1995, pp. 320 and 321 on page images, p. 369 in the text layer. The comparison with 20 groups is ours (`tests/test_symplectic_v1_periodic.py`).
+- **Kervaire invariant one**, two additions. Read on page images: notes of a talk by Mahowald and Goerss (2010), pp. 8 and 9; Cohen–Jones–Mahowald 1985, pp. 101 and 118. The table of the spheres of origin has no proof in the talk; Crabb–Knapp, named there, was not read.
+
+## Log, 2026-12-26 (Claude: after works of J. F. Adams)
+
+- **Brackets in the image of J** (`image-of-j`). Read on page images: Adams, *On the groups J(X). IV* (Topology 5, 1966), pp. 41, 44, 45 and 53–56. The ten examples recomputed from Theorems 11.1 and 11.5 with Corollaries 11.6 and 11.7 (`tests/test_image_of_j_brackets.py`): nine agree, the first example of Theorem 11.5 does
+  not (`adams_1966_bracket_j3_2j3_12`, ours). The proofs were not read. The correction in Topology 7 (1968), p. 331, was not to be had. That $\langle\nu,8,\nu\rangle=8\sigma$ follows from the formula is our step.
+- **The edge of the chart** (`/ext/classical/#edge`). Read: Adams's lectures of 1961 (Lecture Notes in Mathematics 3, 1964), pp. 55, 61 and 62 on page images, where the edge is stated without proof; Ravenel 2003, Theorem 3.4.5(a) (p. 87), text layer, with a proof that leaves details to the reader. Both forms agree. Compared with the large table in the filtrations 1 to 90 (`tests/test_ext_edge.py`).
+- **Segal's conjecture** (new essay, and a paragraph in the history). Read: Adams 1982, pp. 202–204, and the Bourbaki exposé 645, p. 258, on page images; Carlsson 1984, pp. 189–190, text layer. Ours: which torsion the completion removes, and the comparison of the groups for $n=1,\dots,11$ with column 1 of Mahowald's Table 4.1 (`tests/test_segal_weight_zero.py`).
+- **Two corrections**: `adams_1966_bracket_j3_2j3_12` and `adams_1964_lectures_d3_h2h4`, both concluded by us. The edition of 1969 of the lectures was not seen.
+
+## Log, 2026-12-26 (Claude: after works of Dennis Sullivan)
+
+- **Bundles of lattices** (`why-24`). Read on page images: Sullivan, C. R. Acad. Sci. Paris 281 (1975), pp. 17–18. That the real Euler class vanishes is proved there; $a_ne_n=0$ is a remark without a proof. The proof in the essay is ours and not refereed. That $a_n$ is the denominator of $B_n/2n$ was computed for even $n\leq20$. The order 12 for $n=2$ is the standard fact that the Euler class generates $H^2(\operatorname{SL}_2(\mathbb{Z});\mathbb{Z})$; no source was read for it.
+- **Smooth and piecewise linear structures** (`exotic-spheres`). Read on page images: Sullivan, *Triangulating and smoothing …* (1996 edition of the notes of 1967), p. 70; *Genetics …* (1974), p. 24. The column $\pi_i(G/O)$, $i\leq19$, recomputed from the table of the stems, and the orders of $\Theta_i$ (`tests/test_sullivan_tables.py`).
+- **The primes** (`exotic-spheres`). Read on the page image: *Geometric topology* (2005), p. 232. That the primes are those that divide the orders of $bP_{4k}$, $2\leq k\leq(p-1)/2$, is ours; compared for all odd $p\leq107$.
+- **Loop spaces** (`odd-primes`). Read: *Geometric topology*, pp. 103–104 on page images, p. 105 in the text layer. The table lists the primes $p\equiv1$ modulo $n$.
+- **Maps of degree $d$** (`from-unstable-to-stable`). Read on page images: *Geometric topology*, p. 34; Toda 1962, pp. 42–43 ((5.5) to (5.7), (5.8), Proposition 5.8). The formula for $\nu_4$ is Toda's (*Some relations in homotopy groups of spheres*, 1952, Corollary (4.4), p. 77, read on the page image); the short derivation is ours. It gives Frank's example.
+
+## Log, 2026-12-26 (Claude: after works of Hirosi Toda)
+
+- **Generators for three Lie groups** (`su_elements_to_23`, `sp_2_elements_to_23`). Read on page images: Mimura–Toda 1964, pp. 217, 219, 224, 226–227, 232–235, 238–240, 245–246. The boundary maps of Proposition 3.2 typed in from the page; from them the kernels, cokernels and orders in the degrees 8 to 23 were computed again and agree with every listed generator (`tests/test_lie_group_elements.py`). The relations (4.1), (5.1), (6.2), which decide the extensions, are the paper's; not computed again. Five misprints: `mimura_toda_1964_generators`.
+- **The map $\Delta$ and the composites, stems 1 to 7** (`unstable_elements_stems_1_to_7`). Read on page images: Toda 1962, pp. 38–50. The signs are the paper's $\pm$, dropped. Exactness computed (`tests/test_unstable_boundary.py`).
+- **Products and brackets of stable elements** (23 relations). Read on page images: the places named in the relations; the degrees and the coefficients in the essays are tested (`tests/test_toda_brackets_odd.py`).
+- **First spheres at the prime 3** (`odd-primes`). Read on page images: Toda 1967, pp. 841–842 (a list whose proof is deferred), Toda 2003, p. 3. Compared with our tables of generators, which come from Toda's papers too: all ten classes and all three relations agree (`tests/test_three_primary_births.py`).
+- **The mod 3 Hopf invariant** (`hopf-fibrations`). Read on page images: Toda 1958 II, pp. 146–147 and 155–156; Nakaoka–Toda 1954, pp. 9 and 12. The proofs were read only for Proposition 2.5. **Ours:** which elements the triple products on $S^4$ and $S^6$ are.

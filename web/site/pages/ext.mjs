@@ -1,5 +1,5 @@
 // /ext/: how the groups are computed. The E₂ pages of the Adams spectral sequence at 2, classical and over ℂ (SPEC §13.38).
-import { classText, dotChart, extChart, groupText, inWeight, LEAN_TO, leanVerified, TOWER, twoExponents } from "../../lib/ext.mjs";
+import { classText, dotChart, edgeStem, extChart, groupText, inWeight, LEAN_TO, leanVerified, TOWER, twoExponents } from "../../lib/ext.mjs";
 import { esc } from "../../lib/md.mjs";
 import { cellValues, subNum, supNum } from "../../lib/groups.mjs";
 import { COMPUTED_BADGE, LEAN_COMPUTED_BADGE } from "../badges.mjs";
@@ -85,12 +85,20 @@ const LEGEND = (c) =>
     ? "; dashed where the product is τ or a power of τ times the class. A filled circle generates a free module over " +
       "𝔽₂[τ], an open one is killed by a power of τ. An arrow: every multiple by a power of h₁ is a further class, killed by " +
       "τ; the chart and the table below leave these out"
-    : "") +
+    : ". The grey steps are <a href=\"#edge\">the edge</a>") +
   ". The tower over stem 0 goes on without end. Point at a circle for its name; it leads to its class in the table.</p>";
 /** The chart in its parts, with links to them. */
 const charts = (table, c) =>
   `<h2 id="chart">Chart</h2><p>In ${PARTS.length} parts: ${PARTS.map(([x, y]) => `<a href="#chart-${x}">stems ${x} to ${y}</a>`).join(", ")}.</p>${LEGEND(c)}` +
-  PARTS.map(([x, y]) => `<h3 id="chart-${x}">Stems ${x} to ${y}</h3>${extChart(table.classes, x, y)}`).join("\n");
+  PARTS.map(([x, y]) => `<h3 id="chart-${x}">Stems ${x} to ${y}</h3>${extChart(table.classes, x, y, undefined, c ? null : edgeStem)}`).join("\n");
+
+/** The vanishing line of the classical chart, with what our table says about it (tests/test_ext_edge.py). */
+const EDGE =
+  '<h2 id="edge">The edge</h2><p>Above a certain line, and away from stem 0, the chart is empty. Adams found exactly where: in filtration f the first class ' +
+  "stands in stem 2f − 1 if f leaves the remainder 0 or 1 modulo 4, in stem 2f − 2 for the remainder 2, and in stem 2f − 3 for the remainder 3 " +
+  `(${cite("Adams1964Lectures", "p. 61")}; ${cite("Ravenel2003", "Theorem 3.4.5(a), p. 87")}). Four steps up are eight stems on. This is the period of Bott, and ` +
+  "the classes near the edge repeat with it: they belong to the image of J and the elements μ next to it.</p>" +
+  `<p>In <a href="${LARGE.path}">our large table</a> the edge is where Adams put it, in each of the filtrations 1 to 90.</p>`;
 
 /** Where the tables and the names come from, and what Lean proves. */
 const checks = (c) =>
@@ -112,8 +120,7 @@ const checks = (c) =>
     ? `<p>Ext over ℂ vanishes above a line of slope 1 (${arxiv("1406.7733", "Guillou–Isaksen", "p. 14")}), so the stems shown are complete. ` +
       `Above a line of slope 1/2 every class is a multiple of h₁ (${arxiv("1501.02872", "Guillou–Isaksen", "Theorem 1.1")}). ` +
       `The spectral sequence converges to the stems over ℂ completed at 2 (${cite("DuggerIsaksen2010", "Corollary 7.15")}).</p>`
-    : `<p>Ext vanishes above a line of slope 1/2 (Adams; quoted by ${arxiv("1501.02872", "Guillou–Isaksen", "p. 1")}, where the convergence to ` +
-      "the 2-completed stems is stated too), so the stems shown are complete.</p>") +
+    : `<p>Ext vanishes above <a href="#edge">the edge</a>, a line of slope 1/2, so the stems shown are complete. The convergence to the 2-completed stems is stated by ${arxiv("1501.02872", "Guillou–Isaksen", "p. 1")}.</p>`) +
   "<p>In Lean: " +
   (c
     ? `${leanFile("MotivicBitExt.lean", "Ext over ℂ")} is proved for stem + filtration ≤ ${LEAN_TO}, with the 35 classes there that τ kills.`
@@ -279,7 +286,7 @@ page(EXT.classical.path, {
     '<div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">Stem</th><th scope="col">Classes</th>' +
     '<th scope="col">2-primary order at most</th><th scope="col">Order in the atlas</th>' +
     '<th scope="col">Classes that do not survive</th></tr></thead>' +
-    `<tbody>${stemRange(EXT.classical).map(classicalRow).join("\n")}</tbody></table></div>\n${checks(false)}`,
+    `<tbody>${stemRange(EXT.classical).map(classicalRow).join("\n")}</tbody></table></div>\n${EDGE}\n${checks(false)}`,
 });
 
 // ---------- over ℂ ----------

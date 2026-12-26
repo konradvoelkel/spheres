@@ -73,6 +73,30 @@ This is a closed manifold of dimension $2+4\cdot7=30$. It can be framed: $\mathb
 The pair $(N,E)$ has a Kervaire invariant, and it is one [@Snaith2009, Proposition 2.3.4]. From such a pair one gets a framed 30-manifold of invariant one [@Snaith2009, Proposition 2.2.7]. That manifold is made from $N$ and $E$; the theorem does not say that $N$ itself has invariant one. The idea of such products goes back to Milgram and to Jones, who
 used $S^7$ in place of $\mathbb{RP}^7$ [@Snaith2009, pp. 31 and 45].
 
+## Where the classes are born
+
+Every stable class has a smallest sphere on which it exists, its [sphere of origin](/notes/from-unstable-to-stable/), and there it has a nonzero Hopf invariant, a class of a lower stem. For the $\theta_j$ this Hopf invariant lies in the image of J [@GoerssMahowald2010, p. 9]:
+
+| Class | Stem | Sphere of origin | Hopf invariant | its stem |
+|---|---|---|---|---|
+| $\nu^2$ | 6 | $S^4$ | $\nu$ | 3 |
+| $\sigma^2$ | 14 | $S^8$ | $\sigma$ | 7 |
+| $\theta_4$ | 30 | $S^{23}$ | $\eta\sigma$ | 8 |
+| $\theta_5$ | 62 | $S^{54}$ | $\eta^2\sigma$ | 9 |
+| $\theta_6$ | 126 | $S^{116}$ | $\zeta$ | 11 |
+
+The rows have one rule. Write $j=4a+b$ with $0\leq b\leq3$, let $\varphi(j)=8a+2^b$, and let $\beta_j$ generate the image of J in stem $\varphi(j)-1$. These are the stems in which $\pi_i(\operatorname{SO})$ is not zero. Then $\theta_j$, if it exists, is born on the sphere of dimension $2^{j+1}-\varphi(j)$ and has
+Hopf invariant $\beta_j$.
+
+Mahowald turned this around in 1967 and conjectured a criterion on one unstable sphere. Let $n=2^{j+1}-\varphi(j)-1$. Then $h_j^2$ survives if and only if the Whitehead product
+
+$$
+[\iota_n,\beta_j]
+$$
+
+is zero. According to Goerss and Mahowald, Crabb and Knapp proved it [@GoerssMahowald2010, Conjecture 1.5, p. 8]; we have not read that proof. Together with the theorem of the next section it gives nonzero Whitehead products in infinitely many places, the first with $j=7$ on $S^{239}$. What
+these elements are in other terms was unknown in 2010.
+
 ## Why it stops
 
 Hill, Hopkins and Ravenel proved that $h_j^2$ does not survive for $j\geq7$ [@HillHopkinsRavenel2016, Theorem 1.1]. They construct a multiplicative cohomology theory $\Omega$ with three properties [@HillHopkinsRavenel2016, Theorems 1.6–1.8]:
@@ -82,6 +106,10 @@ Hill, Hopkins and Ravenel proved that $h_j^2$ does not survive for $j\geq7$ [@Hi
 - **Gap:** $\Omega^i(\mathrm{pt})=0$ for $0<i<4$.
 
 The rest is arithmetic. For $j\geq7$ the number $2^{j+1}$ is a multiple of 256, so $2-2^{j+1}\equiv2$ modulo 256, and the image of $\theta_j$ would lie in a group that is zero. For $j=6$ the degree is $2-128=-126\equiv130$, about which the gap says nothing. The first dimension the argument reaches is 254; it leaves 126 open. It does not say which differential $h_j^2$ supports. The [page of the problem](/open/solved/#problem-kervaire_invariant_problem) lists later work.
+
+Something survives for every $j$ all the same. If one asks for less than a framing, namely an oriented manifold immersed in Euclidean space with codimension 2, then there is one of Kervaire invariant one in every dimension $2^{j+1}-2$ with $j\geq1$
+[@CohenJonesMahowald1985, Theorem 1.9, p. 101]. The class $h_j^2$ is then a class for $\mathbb{CP}^\infty$ and not for the sphere. Pushing it back to the sphere shows that $h_2h_j^2$ is an infinite cycle for every $j\geq5$: all its differentials vanish [@CohenJonesMahowald1985, Theorem 4.12, p. 118]. The theorem does not say
+that it gives a nonzero class.
 
 The squares are special here. On the same line, $h_1h_j$ survives for every $j\geq3$ [@Miller2010Bourbaki, §1.3], and gives [Mahowald's infinite family $\eta_j$](/notes/eta_j_family/).
 
