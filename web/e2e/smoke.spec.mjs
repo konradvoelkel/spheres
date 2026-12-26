@@ -236,7 +236,7 @@ test("a stem says why: its notes and essays; the essays, also on a phone", async
   await expect(page.locator('ul.why a[href="/notes/kervaire_invariant_one/"]')).toBeVisible();
   await page.goto("/notes/");
   const essays = await page.locator("ul.essay-group a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-  expect(essays.length).toBe(24); // and the history, which stands above the groups
+  expect(essays.length).toBe(25); // and the history, which stands above the groups
   await expect(page.locator('#essays ~ p a[href="/notes/history/"]')).toBeVisible();
   await expect(page.locator("ul.essay-paths li")).toHaveCount(3);
   essays.push("/notes/history/");
