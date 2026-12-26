@@ -22,7 +22,7 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Techniques | 33 |
 | Notes | 84 (numerology 33, interpretation 31, beyond 20) |
 | Problems | 23 (proved 9, partly 7, open 6, refuted 1) |
-| Errata | 123 (resolved 116, open 7) |
+| Errata | 123 (resolved 118, open 5) |
 | Efforts | 119 (formalization 97, tool 22; 46 partly unconfirmed) |
 | Formalization targets | 19 |
 | Lean statements | 4770 generated; 379 items without a statement (spectrum 229, localized 42, map 26, symbol 26, exceptional 23, c2_group 21, index 6, bound 2, direct_sum 2, qualifier 2); 637 open values, counted as open |

@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Corrections that our own argument settles are marked "concluded here", no longer open**: Mahowald 1967, Table 4.1 (stem 15), and Davies 2026, Corollary 4.4 and Theorem C at stem 129. Nobody has refereed these arguments, and the entries say so. Five entries stay open, because we have no argument or one for a part only.
 - **An atlas of spectra other than the sphere, [`/classical-spectra/`](https://spheres.konradvoelkel.com/classical-spectra/)**: $ko$, $ku$, $tmf$ (at 2, at 3 and integrally, degrees 0 to 191, after Bruner and Rognes) and the $K(1)$-local sphere at 2, 3, 5 and 7, in positive and negative degrees, with
   the unit maps from the stable stems, $ko\to ku$ and $tmf\to ko$. It stands under "Spectra" and is not counted among the atlases of spheres (SPEC §13.40).
 - **Ten new entries on the [Corrections page](https://spheres.konradvoelkel.com/corrections/)**, after reading the pages: Morel's *$\mathbb A^1$-algebraic topology over a field* (the axioms (B1), (B2) and (B5), Lemmas 1.43 and 1.47, slips around Theorem 2.27),
