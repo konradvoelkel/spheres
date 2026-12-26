@@ -226,6 +226,15 @@ All on page images of the journal versions.
   $p=3,\dots,13$: one solution each, the same. The $3$-component of $\pi_{26}(G_2)$ from the same sequences has the order Kachi and Mimura print. Not forced, and left open: the
   $3$-component in degree 29 below $\operatorname{SO}(15)$, and whether that of $\pi_{28}(\operatorname{SU}(3))$ (order 9) is cyclic.
 
+## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n and Sp_2m; SPEC §13.60)
+
+18 families, `msl_third_unstable_*`, `msp_third_unstable_*`, `msp_6_third_unstable_*`. The values are ours; the proof is `research/motivic-groups-metastable.md`, written in one session of Claude and gone through step by step in two others. They found one error in the draft (a direct sum for $n\equiv1\pmod4$ that is a non-split extension), corrected before the entry.
+
+- **Read at the locators, in general not the proofs**, in the arXiv versions: Röndigs–Spitzweck–Østvær (2103.17116v1), Theorems 1.1 and 1.2 with the text after them, Theorem 2.38, Remark 5.10; Asok–Bachmann–Hopkins (2306.04631v3), Theorems 6.3.3 and 7.2.1, Lemma 3.1.19; Röndigs (2103.11831v3), Appendix B.
+  The others as in the next log.
+- **Not opened**: Röndigs, *Remarks on motivic Moore spectra*, which Appendix B cites for $\langle\mathsf{h},\eta,\mathsf{h}\rangle$; Toda for $\langle\eta,\nu,\eta\rangle=\nu^2$.
+- **Tests**: the orders over $\mathbb{C}$ against $\pi_{2n+4}$, $\pi_{2n+5}$ of $\operatorname{SU}(n)$ and $\pi_{4m+5}$, $\pi_{4m+6}$ of $\operatorname{Sp}(m)$; the rule at odd primes for $\operatorname{SL}_4$, $\operatorname{SL}_5$, $\operatorname{SL}_6$, $\operatorname{Sp}_4$; each value contracted against the next weight.
+
 ## Log, 2026-12-26 (Claude: our own values for the split groups; SPEC §13.60)
 
 Statements read at the locators, in general not their proofs. arXiv versions; the published ones were not compared. The values are ours: written in one session, gone through step by step in another. The proofs: `research/motivic-groups-proofs.md`, `research/motivic-groups-odd-primes.md`.

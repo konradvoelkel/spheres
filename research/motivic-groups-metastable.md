@@ -1,6 +1,6 @@
 # One degree further: π_{2m+2}(Sp_{2m}) and π_{n+1}(SL_n) in high weights
 
-Programme 1 of [`homogeneous-spaces-plan.md`](homogeneous-spaces-plan.md). These values are **not in the atlas**.
+Programme 1 of [`homogeneous-spaces-plan.md`](homogeneous-spaces-plan.md). The values are in the atlas (SPEC §13.60).
 
 **Ours, and not refereed.** Written in one session of Claude on 2026-12-26 and gone through step by step by a second one, which found no error and settled the two cases marked (*); the first has read those arguments. No mathematician has read any of it. Notation as in [`motivic-groups-proofs.md`](motivic-groups-proofs.md): π_i(G)_{−b} is the b-fold contraction, K_i = K^M_i, "A . B" has the subsheaf A and the quotient B, k has characteristic 0.
 
@@ -47,9 +47,65 @@ So **π_{n+1}(SL_n)_{−b} = 0 for b ≥ n+6**. For b = n+5 what is left of Z/2�
 - *The Witt part.* W has rank 1 for m even and 0 for m odd. The rule of [`motivic-groups-odd-primes.md`](motivic-groups-odd-primes.md) §4, whose proof is different, says the same for 2 ≤ m ≤ 13. For Sp_4 it gives W ⊕ Z/5 . Z/7 away from 6 in weight 8 and W in weights 9 to 11, as here (Z/1680 = Z/(2R/N)).
 - *SU(n).* π_{2n+6}(SU(n)) has a second summand Z/2 exactly for n ≡ 0, 1 mod 4 (in the atlas). This agrees with §3 in all four classes. It is a test and no proof: these weights are outside the range in which we compare with complex points, for Sp_{2m} too.
 
-## 5. What is open
+## 5. Lower weights
 
-- The extension in weight 2m+4 for m even.
-- π_{n+1}(SL_n) in weights ≤ n+4.
-- Sp_{2m} in weights ≤ 2m+3. There μ_24 enters the 2-stem (w = 1).
-- m = 1, that is π_4(S^{3,2}): the 2-stem of A^4∖0 is not stable (d = 4).
+**Second reading.** A second session of Claude went through this section. It found one error, now corrected (the extension for n ≡ 1 mod 4 in 5.2), and supplied the three steps marked (*) in 5.3; the first session has read these. (Q) means: k contains a quadratically closed subfield. Then every class in K_j/2, j ≥ 1, that comes from Q is 0, −1 is a square and 2 = 0 in W. Constants from Q which we cannot determine occur below; (Q) removes them.
+
+### 5.1 SL_n, n ≥ 4, weight n+4
+
+w = 3. The stable groups are 0, so the value is P = π_{n+2}(SL/SL_n)_{−b}. The cells contribute K_1/2·ν² (cell 0), Z/24·ν (cell 1), W (cell 2); cell 3 gives relations by GW. Cell 2 gives relations by its 1-stem K_1/24·ν ⊕ Z/2·ηη_top. The part ν of it hits a·K_1/2·ν² on cell 0 in both parities.
+
+- *n even* (attaching maps 0, η, 0). W on cell 2 maps isomorphically to cell 1. ηη_top on cell 2 gives 12ν on cell 1 (η²η_top = 12ν). Cell 3 gives ([u]ν², cν), c = (n+1)(3n+4)/2 being the number a of n+1, and (12,c) = (24,n+4)/2.
+- *n odd* (attaching maps η, 0, η). GW on cell 3 maps onto W on cell 2, with kernel Z·h. On the cells 0 and 1 there is ν̃ over ν with 24ν̃ = [v]ν², and h gives the relation 2a'ν̃ = [u]ν², where a' is the number of n+1 and (24,2a') = (24,n+1).
+
+| n mod 4 | π_{n+1}(SL_n) in weight n+4 | |
+|---|---|---|
+| 0 | K_1/2 ⊕ Z/((24,n+4)/2) | (Q) |
+| 1 | K_1/2 ⊕ Z/(24,n+1) | (Q) |
+| 2 | Z/((24,n+4)/2) | a odd |
+| 3 | Z/(24,n+1) | a odd |
+
+### 5.2 SL_n, n ≥ 4, weight n+3
+
+w = 2. π_{n+2}(SL)_{−b} = K^Q_0 = Z, π_{n+1}(SL)_{−b} = K^Q_{−1} = 0, so the value is P/Z. Contributions: K_2/2·ν²; K_1/24·ν ⊕ Z/2·ηη_top; GW; relations by K^MW_1 on cell 3.
+
+- *n even.* On cell 2 the kernel of η: GW → W is Z·h, and h maps to 2aν on cell 0; what is left is Z·Mh with M = 24/(24,n). Below it: η_top on cell 2 gives ηη_top on cell 1, plus aρ²ν² on cell 0, which is 0 or killed already; so ηη_top is no new layer. Next, [x]ηη_top kills 12[x]ν, and cell 3 gives ([u][x]ν², c[x]ν).
+- *n odd.* η: cell 1 → cell 0 maps ηη_top to 12ν and has the kernel K_1/24·ν; its image on 2-stems, η·π_{3,1}, is 0 under (Q), as the part μ_24 has its 2-torsion from the subfield. On cell 2 what is left is GW_N with N = 12/(12,a) = 24/(24,n+3). Cell 3 maps by η onto I ⊂ GW_N, with kernel h·K^MW_1, which gives the relation of 5.1 times [x]. So GW_N/I = N·Z is left.
+
+The generator of K^Q_0 has rank (n+2)! on cell 2 (Suslin). With T = (n+2)!(24,n)/48 for n even and T = (n+2)!(24,n+3)/24 for n odd:
+
+| n mod 4 | π_{n+1}(SL_n) in weight n+3 | |
+|---|---|---|
+| 0 | (K_2/2 ⊕ K_1/((24,n+4)/2)) . Z/T | (Q) |
+| 1 | (K_2/2 . K_1/(24,n+1)) . Z/T, the inner extension not split | (Q) |
+| 2 | K_1/((24,n+4)/2) . Z/T | |
+| 3 | K_1/(24,n+1) . Z/T | |
+
+*The inner extension for n ≡ 1.* Here ν̃η lies in ⟨η,ν,η⟩, which is ν² ≠ 0: so it is topologically (Toda, Lemma 5.12, not opened), complex realization is an isomorphism on π_{6,4} (Röndigs–Spitzweck–Østvær, Remark 5.10), and the indeterminacy is 0. A section of K_1/(24,n+1) would contract to a lift of a generator killed by η; but every lift is an odd multiple of ν̃ plus [c]ν², and times η that is ν², which survives in weight n+5. Under (Q) the extension is I/I³ ⊕ K_1/(3,n+1). For n ≡ 0 the cells 0 and 1 form a wedge and the sum is direct.
+
+Whether the extension by Z/T splits is not decided.
+
+### 5.3 Sp_{2m}, m ≥ 2, weight 2m+3, under (Q)
+
+w = 1. The bottom cell gives π_{3,1}(1) = K_3/2·ν² ⊕ μ_24, where μ_24 injects into π_{3,1}(kq) = K_1. The 1-stem of the top cell, in weight −1, maps to it by aν; the products νz go to 0 in kq, so they lie in K_3/2·ν², and a·νz is 0 for a even. For a odd the image is all of K_3/2·ν². So K_3/2 is left for m even and 0 for m odd.
+
+The top cell gives K' = {y ∈ K^MW_1 : aȳ ∈ 24K_1}, ȳ the class in K_1. *The extension of K' by μ_24*: in kq the attaching map is 0, so P/(K_3/2) embeds into K_1 ⊕ K^MW_1, with image {(z,y) : 24z = aȳ}. For the bracket ⟨1_kq, aν, 24⟩ is a times a generator of π_{4,2}(kq) modulo 24, by the e-invariant (Adams). With g = (24,m+2) and N = 24/g the group {(z,ȳ) : 24z = aȳ} is K_1 ⊕ μ_g, the first summand being t ↦ ((a/g)t, Nt). The bracket fixes z on 24K^MW_1 only; on K' there could be a further homomorphism to μ_24. It is 0 on N·K^MW_1 and on I², and on a class [ζ] with ζ^g = 1 as well (*): over an algebraic closure aν[ζ] = (a/g)ν·(g[ζ]), and the nullhomotopies of g[ζ] and of ν in kq can be interchanged, so [ζ] has a lift with z = 0. So P has the layers K_3/2 (m even), I², K_1 ⊕ μ_g.
+
+*Stable groups.* π_{2m+3}(Sp)_{−b} = GW^{−2m−1}_1: this is GW^1_1 = K^MW_1 for m odd and GW^3_1 = K_1 for m even. A map from K_1 or K^MW_1 to μ_g is 0, since the contraction of μ_g is 0. So the image is determined by its rank on the top cell: t = (R/N)ȳ for m odd, and t = (2R/N)x for m even. The image does not meet the lower layers (*). For m odd: if (R/N)ȳ = 0, then y = [ζ] + i with ζ^R = 1, i ∈ I²; under (Q) the form q is R, and qy = [ζ^R] + R·i = 0. For m even the intersection is the image of a map μ_{2R/N} → K_3/2 defined over Q, which is 0 on odd torsion, and on 2-power torsion because these roots of unity lie in the subfield.
+π_{2m+2}(Sp)_{−b} = GW^{−2m−1}_0 is GW^1_0 = 0 for m odd and GW^3_0 = Z/2 for m even. Its image in π_{2m+2}(Sp/Sp_{2m}) is a constant: the part at ηη_top is 0, because over C the map π_{4m+5}(Sp) → π_{4m+5}(Sp/Sp(m)) is 0 (the order of π_{4m+5}(Sp(m)) is 2g), and the part in K_1/g is 2-torsion from the subfield, so 0. Hence Z/2 lies in the image of π_{2m+2}(Sp_{2m}).
+
+| m | π_{2m+2}(Sp_{2m}) in weight 2m+3 |
+|---|---|
+| odd | I² . (K_1/(R/N) ⊕ μ_g) |
+| even | ((K_3/2 . I²) . (K_1/(2R/N) ⊕ μ_g)) . Z/2 |
+
+### 5.4 Tests
+
+Over C: the orders in 5.1 and 5.2 are those of π_{2n+5}(SU(n)) and π_{2n+4}(SU(n)), and 5.3 gives Z/g for m odd and Z/g . Z/2 for m even, as for π_{4m+5}(Sp(m)). For m even the Z/2 is taken from there, so that is no test. Away from 6, 5.3 gives for Sp_4 the denominators 5 and 7 (1680 = 2R/N), as the rule at odd primes does.
+
+## 6. What is open
+
+- The extension in weight 2m+4 for m even, and those in §5.
+- The constants u, v of §5 without (Q).
+- π_{n+1}(SL_n) in weights ≤ n+2; Sp_{2m} in weights ≤ 2m+2.
+- m = 1, that is π_4(S^{3,2}), and SL_3: there d = 4 and the 2-stem is not stable.
