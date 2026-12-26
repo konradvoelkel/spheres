@@ -1,7 +1,7 @@
 # Upper bounds for the 2-primary stable stems 91 to 176
 
 Status (2026-12-22): argument and program written, read by a second reader (a separate Claude agent without the author's assessment), whose
-corrections are in; the change of (D3) to the atlas's own table, and its extension from stem 120 to 150, came after that reading; so did the longer tables (D4), to stem + filtration 240 (2026-12-23) and 267 (2026-12-25), and with the last one the stems 159 to 176. No person has refereed it. On the site at `/ext/large/#bounds`. Program: `scripts/ext_bounds.py`.
+corrections are in; the change of (D3) to the atlas's own table, and its extension from stem 120 to 150 and then to 180 (2026-12-26), came after that reading; so did the longer tables (D4), to stem + filtration 240 (2026-12-23) and 267 (2026-12-25), and with the last one the stems 159 to 176. No person has refereed it. On the site at `/ext/large/#bounds`. Program: `scripts/ext_bounds.py`.
 
 **Claim.** For $91\le n\le176$ the 2-primary part of $\pi_n^s$ has at most $2^{b(n)}$ elements, $b(n)$ in `data/ext/stem-bounds-2.json`, provided the
 data below are correct.
@@ -11,7 +11,7 @@ data below are correct.
 §1.2) correct two $d_5$ from stem 71 on, which the files still have in the old form; that touches the comparison in §4, not the bounds. (D3) Their algebraic Novikov spectral sequence, i.e. the
 $\mathbb C$-motivic Adams spectral sequence of the cofibre $C\tau$ (Zenodo 6987227): a machine table to stem 120, filtration 40 and weight 61, and a curated one
 to stem 110, which only tests (D4). (D3′) The same spectral sequence by the atlas's own program
-[`algnov`](https://github.com/konradvoelkel/algnov) (`data/algnov-150.csv`), to stem 150 and Adams–Novikov filtration $s\le40$, in every Adams filtration and with the
+[`algnov`](https://github.com/konradvoelkel/algnov) (`data/algnov-180.csv`), to stem 180 and Adams–Novikov filtration $s\le40$, in every Adams filtration and with the
 $h_1$-towers. The argument uses (D3′), which contains (D3): see §4. (D4) The atlas's $\mathrm{Ext}$ over $\mathbb C$ with weights and $\tau$-torsion, to stem + filtration 267, so classically
 to stem 177. Where a condition below asks for the torsion of a place beyond that range, the program takes it as not satisfied.
 
@@ -79,8 +79,8 @@ The unit map $\varphi$ of tmf is a map of spectral sequences, so it takes perman
 classes there that are hit or have no known differential. If a class of tmf is undetermined from $E_q$ on, $Z$ also contains the sources on $E_q$ and later: the sum of the two may be permanent (found by the second reader, below; to stem 178 the table has one such class, in $(177,84)$, and the program allows for it). The permanent cycles in $V$ lie in the kernel of $(d_2,\varphi)\colon V\to E_2^{n-1,f+2}\oplus\mathrm{Ext}_{A(2)}^k/Z$, so $s(k)$ is at least the rank of this map.
 The equations of $\varphi(d_3x)=d_3(\varphi x)$ are used in §2 as well. (D5) The ring $\mathrm{Ext}_{A(2)}$, $\varphi$ on generators and the differentials of tmf: Lin, Wang, Xu (Zenodo 14272279); their differentials of the sphere are not read.
 
-It says more in 147 places and lowers all 86 bounds, by 1 to 7 (the largest: 165, 76 to 69, and 173, 88 to 81). `data/ext/stem-bounds-2.json` keeps both columns; §5 is about the first. Tests: no contradiction with the published differentials to stem 90, with their $d_3$ to stem 0, 60 and 90
-(the rank found rises to 412 of 499); none with Lin–Wang–Xu from stem 91 on (3044 of their 3974 differentials found, see §4). The second is the weaker test, since they use the same table of tmf.
+It says more in 146 places and lowers all 86 bounds, by 1 to 7 (the largest: 173, 88 to 81). `data/ext/stem-bounds-2.json` keeps both columns; §5 is about the first. Tests: no contradiction with the published differentials to stem 90, with their $d_3$ to stem 0, 60 and 90
+(the rank found rises to 412 of 499); none with Lin–Wang–Xu from stem 91 on (3070 of their 3974 differentials found, see §4). The second is the weaker test, since they use the same table of tmf.
 
 ## 4. Tests
 
@@ -93,7 +93,7 @@ These are about the bounds without tmf.
 - (D3′) against (D3): all 2436 differentials of the machine table start in (D3′) from the same tridegree with the same length, 328 of them in the stems 111 to 120.
   Inside the range of (D3), (D3′) has two kinds more: $d_2$ between classes that the machine table omits, and one $d_6$ from $(98,11,53)$, which is in
   their curated file. Every run of the program repeats the first comparison.
-- $E_2$ of (D3′) is what (D4) predicts in all 26997 tridegrees with a class, to stem 150. (D3′) and (D4) come from different programs.
+- $E_2$ of (D3′) is what (D4) predicts in all 42195 tridegrees with a class that (D4) reaches, to stem 180. (D3′) and (D4) come from different programs.
 - *Limits of these two.* `algnov` follows the method by which (D3) was made (Wang's: a minimal resolution, lifted, and the Curtis algorithm), with another lift. The comparison
   is by numbers per tridegree, not by names of classes. No person has reviewed the program.
 - Blind, with (D3′): with the published $d_3$ only to stem 0, 30, 40, 60, 75, 80, the $d_3$ decided beyond, to stem 90, all agree (192, 195, 173, 156, 73, 45 bidegrees), and
@@ -109,6 +109,8 @@ These are about the bounds without tmf.
   the upper ends of `data/ext/stem-ranges-lwx-2.json` in all 37 stems.
 - The same with the table to 267, now to the end of their data, stem + filtration 261 (2026-12-25): $d_2$ is theirs wherever they have it. In 7 bidegrees of the stems 172 to 177 they leave a $d_2$ undetermined that (D1) has. $d_3$ is compared in 1202 bidegrees (320 nonzero) and
   agrees in all but $(173,22)$: they list $d_3(h_1h_4x_{157,20})=h_0^3x_{172,22}$, we have 0. No contradiction: in (D1) a $d_2$ from $(173,23)$ hits that target, and this is one of the seven they leave open. Nowhere more differentials than their data allow; 2922 of the 3974 they list are found.
+- The same with (D3′) to stem 180 (2026-12-26): $d_3$ is compared in 1207 bidegrees (323 nonzero), again all agree but $(173,22)$; 2949 of the 3974 they list are found, nowhere more than their data allow. The six blind tests above give the same numbers.
+- (D3′) to stem 180 in place of 150: the old table is contained in it line by line. By the number of classes, multiplication by $h_1$ is an isomorphism there above $s=35$ in the stems up to 180, so $s\le40$ cuts nothing off.
 - The table to 267 in place of 240 contains the old one unchanged. It lowers 37 of the 68 bounds, up to stem 130 by at most 4 (120), beyond by at most 8 (149, 154, 155), again by the additional equations.
 - The table to 240 in place of 231 (2026-12-23) contains the old one unchanged. It lowers 22 bounds, by the additional equations: 101, 102, 104, 105, 117, 118,
   126, 135 to 137, 139, 143 to 145, 147, 148 by 1; 124, 138, 140 by 2; 125, 142 by 3; 141 by 4.
@@ -117,8 +119,8 @@ These are about the bounds without tmf.
 
 ## 5. What the bounds depend on
 
-- *The published $d_3$ to stem 90 (D2).* They matter for nearly every bound, since the Leibniz rule carries them on. Without any of them (`--seed 0`, 2026-12-25) 84 of the 86 bounds are higher, all but those of 95 and 103:
-  by at most 8 (162: 58 to 66), for instance 94: 17 to 19, 125: 30 to 35, 141: 56 to 61, 158: 81 to 86.
+- *The published $d_3$ to stem 90 (D2).* They matter for nearly every bound, since the Leibniz rule carries them on. Without any of them (`--seed 0`, 2026-12-26) 84 of the 86 bounds are higher, all but those of 95 and 103:
+  by at most 8 (162: 57 to 65), for instance 94: 17 to 19, 125: 30 to 35, 141: 56 to 61, 158: 70 to 75.
 - *What (D3′) adds to (D3) up to stem 120: four differentials of $C\tau$ above filtration 40, where the machine table ends.* With (D3) alone the bounds are 94: 19 (not 17), 95: 31 (29),
   110: 25 (23), 111: 33 (31); all others below 120 are the same.
   - 94 and 95 rest on $d_4$ from $(95,41,48)$ and $(95,42,48)$. Both are published: $d_4(P^6h_0^4Q')=P^{10}h_0d_0$ and
@@ -148,7 +150,9 @@ These are about the bounds without tmf.
   - 142 and 143 rest in part on the 1-line in stem 143, in the same way (2 each); five classes survive, as $\mathrm{Ext}^{1,144}$ has order $2^5$.
   - 123 to 125 rest on $d_3$ from $(124,7,64)$, $d_4$ from $(125,6,64)$ and $d_3$ from $(126,4,65)$ and $(126,6,65)$. In the sphere, Lin, Wang, Xu list a differential of the
     same length from each of these bidegrees.
-  - The rest, from `algnov` only. Withholding one of these 19 tridegrees raises both bounds of its row by 1:
+  - 158 and 159 rest in part on the 1-line in stem 159, in the same way: without its differentials they are 77 and 80. In $(159,f,80)$ the $h_0$-tower has classes for $50\le f\le80$; `algnov` has $d_2$ for $f\le64$, $d_3$ to 71, $d_4$ to 74, and the
+    last six survive, as $\mathrm{Ext}^{1,160}$ has order $2^6$. Lin, Wang, Xu have a $d_2$ in the sphere to $f=67$ and leave the rest open, from $d_3$ on to $f=72$ and from $d_4$ on for 73 and 74.
+  - The rest, from `algnov` only. Withholding one of these 38 tridegrees raises both bounds of its row by 1:
 
     | Source stem | Bounds | Filtration (weight): differentials |
     |---|---|---|
@@ -163,18 +167,42 @@ These are about the bounds without tmf.
     | 144 | 143, 144 | 4 (74): $d_3$ |
     | 148 | 147, 148 | 17 (76): $d_3$ |
     | 150 | 149, 150 | 11 (76): $d_3$ |
+    | 153 | 152, 153 | 18 (80): $d_3$ |
+    | 155 | 154, 155 | 5, 6 (80): $d_4$ |
+    | 157 | 156, 157 | 5, 6 (81): $d_3$ |
+    | 158 | 157, 158 | 5, 6, 7 (80): $d_3$ |
+    | 159 | 158, 159 | 7 (82): $d_3$ |
+    | 160 | 159, 160 | 17 (84): $d_3$ |
+    | 161 | 160, 161 | 15 (84): $d_3$ |
+    | 163 | 162, 163 | 7 (84): $d_3$ |
+    | 165 | 164, 165 | 3, 4 (84): $d_4$; 5 (85): $d_3$ |
+    | 166 | 165, 166 | 18 (84): $d_4$ |
+    | 172 | 171, 172 | 4 (88): $d_5$ |
+    | 175 | 174, 175 | 83 (88): $d_3$ |
+    | 176 | 175, 176 | 7 (91): $d_3$ |
 
     Found by withholding the differentials in groups and halving the groups that matter (withholding can only raise a bound); each can be checked with
-    `ext_bounds.py --without STEM,FILTRATION,WEIGHT`. Found again with the table to 267 (2026-12-25): of the 21 found with the table to 240, $(132,9,68)$ and $(140,5,72)$ are no longer needed. These 19 suffice: with all other differentials that `algnov` alone has above stem 117 withheld too, except those of the stems 124 to 127 named above,
-    every bound stays. It also stays when all tridegrees above stem 128 are withheld where the table lists no differential; but with both withheld at once the bounds of 141, 142 and 143 rise by 2, 3 and 1.
-    In $(143,67,72)$ the class lies on the 1-line; that it does not survive is known (above), its $d_3$ is not.
+    `ext_bounds.py --without STEM,FILTRATION,WEIGHT`. Found again with the table to 267 (2026-12-25): of the 21 found with the table to 240, $(132,9,68)$ and $(140,5,72)$ are no longer needed. Repeated with (D3′) to stem 180 (2026-12-26): the 19 to stem 150 are the same. These 38 suffice: with all other differentials that `algnov` alone has above stem 117 withheld too, except those of the stems 124 to 127 and of the 1-line in stem 159 named above,
+    every bound stays. It also stays when all tridegrees above stem 128 are withheld where the table lists no differential; but with both withheld at once the bounds of 141, 142 and 143 rise by 2, 3 and 1, and those of 174 and 175 by 1.
+    In $(143,67,72)$ and $(175,83,88)$ the class lies on the 1-line; that it does not survive is known ($\mathrm{Ext}^{1,144}$ and $\mathrm{Ext}^{1,176}$ have order $2^5$), its $d_3$ is not.
+    *In the sphere* (2026-12-26): from the bidegrees of these places Lin, Wang, Xu list a differential of the same length in the sphere (Zenodo 14272279) in 34 of the 38 cases; for $(141,16,73)$ this is the $d_3$. From $(121,7)$ they have two $d_3$. The other three they leave open: $(140,4)$ from $d_3$ on, a class in $(166,18)$ from $d_4$ on, a class in $(172,4)$ from $d_5$ on. This compares places and lengths, not classes.
 - One $d_5$ of $C\tau$ at $(109,5)$, in both of their tables and in (D3′) but not on their classical chart, lowers the stems 108 and 109 by one each.
-- From stem 151 on (D3′) has nothing: these bounds rest on $d_2$ and $d_3$ alone.
+- *What (D3′) adds in the stems 151 to 180.* 20 bounds get smaller. Exponents without tmf, with (D3′) only to stem 150, and with all of it:
+
+  | Stem | 152 | 153 | 154 | 155 | 156 | 157 | 158 | 159 | 160 | 161 |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | to 150 | 46 | 41 | 45 | 51 | 58 | 75 | 81 | 82 | 68 | 62 |
+  | to 180 | 45 | 40 | 43 | 49 | 56 | 70 | 70 | 73 | 66 | 61 |
+
+  | Stem | 162 | 163 | 164 | 165 | 166 | 171 | 172 | 174 | 175 | 176 |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | to 150 | 58 | 62 | 66 | 76 | 82 | 75 | 80 | 91 | 88 | 74 |
+  | to 180 | 57 | 61 | 63 | 72 | 81 | 74 | 79 | 89 | 85 | 73 |
 - Not used: the dataset of Lin, Wang and Xu lists 1678 differentials of the sphere in the stems 128 to 159, 636 of them longer than $d_2$. The second reader compared: no bound contradicts them, and $d_3$ agrees wherever both decide. Counting their table directly would
-  give much smaller upper ends (128: 20 instead of 43; 158: 28 instead of 77). We have not checked what the authors claim for these stems.
+  give much smaller upper ends (128: 20 instead of 43; 158: 28 instead of 67). We have not checked what the authors claim for these stems.
 - That the spectral sequence of $C\tau$ is the algebraic Novikov spectral sequence, on which (D3′) rests, is published: Gheorghe, Wang and Xu, Theorem 1.17.
 
-**Second reading (2026-12-25), of the 68 bounds from the table to 240; the stems 159 to 176 were not part of it.** A separate reader, given the statement, the data and the sources, looked for a gap or a counterexample and found no wrong bound. Nothing is subtracted twice: for each bidegree the program takes the largest of the three lower bounds, not their sum. A program
+**Second reading (2026-12-25), of the 68 bounds from the table to 240; the stems 159 to 176 and (D3′) beyond stem 150 were not part of it.** A separate reader, given the statement, the data and the sources, looked for a gap or a counterexample and found no wrong bound. Nothing is subtracted twice: for each bidegree the program takes the largest of the three lower bounds, not their sum. A program
 of the reader's own, from the raw files and without any $d_3$, stays at or above the known order in all 88 stems to 90 that were compared, and so does ours with $d_3$ known to stem 0, 30, 45, 60, 75 and 90. No bound lies below the image of J, tmf's part or the lower ends after Lin, Wang and Xu.
 The bounds use neither the rules for hidden extensions nor the ledger nor the geometric boundary theorem. Unrefereed are our own argument (§§2 to 3a) and the tables of `cmot` and `algnov`; without `algnov` 26 bounds would be higher, mostly by 1 to 3, those of 126 and 127 by 38 and 36.
 Not covered: the solver for $d_3$ line by line, `cmot` and `algnov` themselves, the tables of Bruner and Rognes. With the full map to tmf twelve bounds (94, 95, 99 to 102, 110, 111, 115 to 118) would fall by 1 more.

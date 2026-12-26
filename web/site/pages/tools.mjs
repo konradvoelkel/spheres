@@ -218,15 +218,15 @@ const NOVIKOV =
   "This sequence converges to the E₂-page of the Adams–Novikov spectral sequence. By a theorem of Gheorghe, Wang and Xu " +
   `(${arxiv("1809.09290")}) it is also the ℂ-motivic Adams spectral sequence of the cofibre of τ. Its differentials say much about those of the ` +
   "sphere, and Isaksen, Wang and Xu computed the stable stems to dimension 90 with their help.</p>" +
-  `<p><a href="${ALGNOV}/tree/main/data">Its table</a> goes to stem 150, for Adams–Novikov filtration s ≤ 40, with all differentials ` +
-  "d₂ to d₁₄; the longest it found is a d₁₂. The table has the numbers of classes and differentials in each degree. " +
+  `<p><a href="${ALGNOV}/tree/main/data">Its table</a> goes to stem 180, for Adams–Novikov filtration s ≤ 40, with all differentials ` +
+  "d₂ to d₁₅; the longest it found is a d₁₂. The table has the numbers of classes and differentials in each degree. " +
   "On request the program also writes the classes with names, their products with h₀, h₁, h₂, …, and each differential with its source and target; " +
   `<a href="${ALGNOV}#names-products-and-differentials-between-named-classes">its README</a> says how.</p>` +
   `<p><a href="/ext/large/#bounds">The bounds for the stems ${BOUND_STEMS[0]} to ${BOUND_STEMS[1]}</a> ` +
   "use the table, and many of them from stem 110 on rest on its differentials alone. " +
   "No group in the atlas rests on it.</p>" +
   `<p>On all 16 threads of a Ryzen 7 5700X, without a GPU, stem ${novStems[novLast]} takes ${time(novTime[novLast])} and ${novGib(novRam[novLast])} of RAM ` +
-  `(<a href="${SPEED}#novikov-cost">time and memory for each stem</a>).</p>` +
+  `(<a href="${SPEED}#novikov-cost">time and memory for each stem</a>). The table to stem 180 took three hours and 46 GB, partly beside other programs.</p>` +
   '<h3 id="novikov-idea">How it works</h3><ol>' +
   "<li><strong>A small resolution first.</strong> Modulo the ideal I = (2, v₁, v₂, …), BP<sub>*</sub>BP becomes the dual Steenrod algebra " +
   "with degrees doubled. Over it a minimal resolution to stem 150 has only 1,052 generators.</li>" +
@@ -238,10 +238,10 @@ const NOVIKOV =
   "give exactly the differentials d<sub>r</sub> with r ≤ R.</li>" +
   "<li><strong>Read off the differentials.</strong> The primitives of the resolution, filtered by powers of I, are a complex of free modules. " +
   "The Curtis algorithm reduces it by leading terms, and each pair it finds is a differential.</li></ol>" +
-  '<h3 id="novikov-checks">What was checked</h3><p>To stem 150, E₂ agrees in all 26,997 degrees with what <a href="/ext/large/">the table of Ext ' +
+  '<h3 id="novikov-checks">What was checked</h3><p>To stem 180, E₂ agrees in all 42,195 degrees that can be compared with what <a href="/ext/large/">the table of Ext ' +
   "over ℂ</a> gives, the cokernel and the kernel of τ; the two programs share no code. All 2,436 differentials in the machine table of Isaksen, Wang and " +
   `Xu (<a href="https://doi.org/10.5281/zenodo.6987227">Zenodo 6987227</a>) are found with the same length. That table ends at stem 120 and weight 61, so ` +
-  "from stem 84 on ours has differentials that theirs lacks. To stem 80, for s ≤ 30, the list of differentials is complete; beyond, a d<sub>r</sub> with r > 14 is not excluded. " +
+  "from stem 84 on ours has differentials that theirs lacks. To stem 80, for s ≤ 30, the list of differentials is complete; beyond, a d<sub>r</sub> with r > 15 is not excluded. " +
   "None of this is a proof in Lean, and no expert has reviewed the program.</p>" +
   '<h3 id="novikov-credits">Whose work it is</h3><p>The method is Guozhen Wang’s (<a href="https://doi.org/10.1007/s11401-021-0277-2">Computations of the ' +
   "Adams–Novikov E₂-term</a>, 2021): the filtration works on any resolution, so one can take a minimal one, lift it and apply the Curtis algorithm. " +

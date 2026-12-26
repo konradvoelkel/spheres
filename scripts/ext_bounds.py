@@ -3,7 +3,7 @@
     uv run python scripts/ext_bounds.py --reference DIR --algnov FILE [--seed 90] [--without STEM,FILTRATION,WEIGHT ...] [--tmf DIR] [--lwx DIR] [--write]
 
 DIR holds the unpacked data sets 8021736 (Ext, products, d_2; Beauvais-Feisthauer, Chua, Chatham), 6987157 (Adams charts) and 6987227 (algebraic
-Novikov; both Isaksen, Wang, Xu) of Zenodo. FILE is data/algnov-150.csv of github.com/konradvoelkel/algnov: the algebraic Novikov spectral sequence by
+Novikov; both Isaksen, Wang, Xu) of Zenodo. FILE is data/algnov-180.csv of github.com/konradvoelkel/algnov: the algebraic Novikov spectral sequence by
 the atlas's own program; every run compares it with the published machine table. Without it the published table is used alone. --seed: the published d_3 are used up to this stem; what is derived beyond is compared with the
 published differentials up to stem 90. --without withholds what FILE says about a tridegree of the cofibre
 and shows which bounds rise: so one sees what each rests on. --tmf: the same once more with the unit map of tmf
@@ -40,10 +40,10 @@ FMAX = (
     (LAST + 4) // 2
 )  # no class of the stems 1 to LAST + 1 lies above (Adams: Ext vanishes for 0 < n < 2 f - 3)
 ALGNOV = (
-    "https://github.com/konradvoelkel/algnov/blob/20a36be/data/algnov-150.csv"
+    "https://github.com/konradvoelkel/algnov/blob/5d55f17/data/algnov-180.csv"
 )
 ALGNOV_SHA256 = (
-    "c65b497ef61722a919308a16220c130c70613fee07171e695f8d9adc97c052e8"
+    "52b21375ac8facb26f0dc9f1008e459d5ac6fa79f2053db66f7b187954935cb1"
 )
 
 
@@ -265,7 +265,7 @@ class Bounds:
         self.machine_top = max(q[1] for q in listed if q[0] > 0)
 
     def own_cofibre(self, path: Path) -> None:
-        """The cofibre of tau from the atlas's program instead of the machine table: stems to 150, Adams-Novikov filtration s <= 40, every Adams
+        """The cofibre of tau from the atlas's program instead of the machine table: stems to 180, Adams-Novikov filtration s <= 40, every Adams
         filtration as far as the table over C can check it, h_1-towers included. Its counts per tridegree and length are ranks."""
         if hashlib.sha256(path.read_bytes()).hexdigest() != ALGNOV_SHA256:
             raise SystemExit(f"{path} is not {ALGNOV}")
@@ -282,7 +282,7 @@ class Bounds:
             n, f, w = q
             s = 2 * w - n
             return (
-                0 < n <= 150
+                0 < n <= 180
                 and n + f < TMAX
                 and 0 <= s <= 40
                 and f - s <= max(w, 40)
