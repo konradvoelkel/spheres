@@ -7516,6 +7516,160 @@ references:
     url: https://www.math.stonybrook.edu/~dennis/publications/PDF/DS-pub-0121.pdf
     read: >-
       Read: pp. 34, 103–105 and 232.
+  - id: BerrickCohenWongWu2006
+    type: article
+    authors: [A. J. Berrick, F. R. Cohen, Y. L. Wong, J. Wu]
+    title: Configurations, braids, and homotopy groups
+    year: 2006
+    venue: Journal of the American Mathematical Society
+    volume: '19'
+    pages: 265–326
+    doi: 10.1090/S0894-0347-05-00507-2
+    contains: >-
+      Theorem 1.2: for $n\geq5$ the group $\pi_{n-1}(S^2)$ is the cokernel of the map from the Brunnian braids with $n$ strands of the disk to those of the sphere, and the kernel is the group of Brunnian braids of the sphere with $n+1$ strands. § 7: small numbers of strands, with braids for the powers of $\eta$.
+    read: >-
+      Read: the introduction and pp. 313–322 (§§ 7.2 to 8.5). The proofs in §§ 3 to 6 were not checked.
+  - id: CohenWu2008
+    type: incollection
+    authors: [Frederick R. Cohen, Jie Wu]
+    title: On braid groups and homotopy groups
+    year: 2008
+    venue: Geometry & Topology Monographs
+    volume: '13'
+    pages: 169–193
+    arxiv: '0904.0783'
+    doi: 10.2140/gtm.2008.13.169
+    contains: >-
+      Theorem 6.4: for $k\geq4$ the group $\pi_k(S^2)$ is the cokernel of the map from the Brunnian braids of the plane to those of the sphere, with $k+1$ strands.
+    read: >-
+      Read as arXiv v1, which has the pages of the printed version: pp. 169, 174, 179–184 and 187–188. The proof of Theorem 6.4 is in the paper of Berrick, Cohen, Wong and Wu (2006).
+  - id: CohenWu2011
+    type: article
+    authors: [Frederick R. Cohen, Jie Wu]
+    title: Artin's braid groups, free groups, and the loop space of the 2-sphere
+    year: 2011
+    venue: Quarterly Journal of Mathematics
+    volume: '62'
+    pages: 891–921
+    arxiv: math/0409307
+    doi: 10.1093/qmath/haq010
+    read: >-
+      Read as arXiv v1 (2004), p. 10. The printed version was not compared.
+  - id: CohenJohnson2006
+    type: incollection
+    authors: [Frederick R. Cohen, Inga Johnson]
+    title: On the degree 2 map for a sphere
+    year: 2006
+    venue: 'Recent developments in algebraic topology, Contemporary Mathematics 407, American Mathematical Society'
+    pages: 83–99
+    arxiv: math/0509533
+    read: >-
+      Read as arXiv v1 (2005): pp. 1–4. The proofs were not checked.
+  - id: CohenMayTaylor1981
+    type: article
+    authors: [Frederick R. Cohen, J. Peter May, Laurence R. Taylor]
+    title: $K(\mathbb{Z},0)$ and $K(\mathbb{Z}_2,0)$ as Thom spectra
+    year: 1981
+    venue: Illinois Journal of Mathematics
+    volume: '25'
+    pages: 99–106
+    read: >-
+      Read: pp. 99, 101, 102 and 104.
+  - id: CohenLadaMay1976
+    type: book
+    authors: [Frederick R. Cohen, Thomas J. Lada, J. Peter May]
+    title: The homology of iterated loop spaces
+    year: 1976
+    venue: Lecture Notes in Mathematics
+    volume: '533'
+    doi: 10.1007/bfb0080464
+    read: >-
+      Read of Part III (Cohen, The homology of $\mathcal{C}_{n+1}$-spaces, $n\geq0$): pp. 235 and 346–349.
+  - id: CohenCohenKuhnNeisendorfer1983
+    type: article
+    authors: [Frederick R. Cohen, Ralph L. Cohen, Nicholas J. Kuhn, Joseph A. Neisendorfer]
+    title: Bundles over configuration spaces
+    year: 1983
+    venue: Pacific Journal of Mathematics
+    volume: '104'
+    pages: 47–54
+    doi: 10.2140/pjm.1983.104.47
+    read: >-
+      Read: pp. 47–48.
+  - id: AmelotteCohenLuo2023
+    type: article
+    authors: [Steven Amelotte, Frederick R. Cohen, Yuxin Luo]
+    title: Infinite families of higher torsion in the homotopy groups of Moore spaces
+    year: 2023
+    venue: Algebraic & Geometric Topology
+    volume: '23'
+    pages: 2389–2414
+    arxiv: '2111.03944'
+    doi: 10.2140/agt.2023.23.2389
+    read: >-
+      Read as arXiv v1: pp. 1 and 20. The printed version was not compared.
+  - id: CallegaroCohenSalvetti2013
+    type: article
+    authors: [Filippo Callegaro, Frederick R. Cohen, Mario Salvetti]
+    title: The cohomology of the braid group $B_3$ and of $SL_2(\mathbb{Z})$ with coefficients in a geometric representation
+    year: 2013
+    venue: Quarterly Journal of Mathematics
+    volume: '64'
+    pages: 847–889
+    arxiv: '1204.5390'
+    doi: 10.1093/qmath/hat027
+    read: >-
+      Read as arXiv v1: pp. 8, 10 and 38. The printed version was not compared.
+  - id: CallegaroCohenSalvetti2014
+    type: article
+    authors: [Filippo Callegaro, Frederick R. Cohen, Mario Salvetti]
+    title: Cohomology of braids, principal congruence subgroups and geometric representations
+    year: 2014
+    venue: Quarterly Journal of Mathematics
+    volume: '65'
+    pages: 1165–1177
+    arxiv: '1207.5652'
+    doi: 10.1093/qmath/hat044
+    read: >-
+      Read as arXiv v1: p. 7. The printed version was not compared.
+  - id: Cohen2010ConfigurationSpaces
+    type: incollection
+    authors: [Frederick R. Cohen]
+    title: Introduction to configuration spaces and their applications
+    year: 2010
+    venue: 'Braids. Introductory lectures on braids, configurations and their applications, World Scientific'
+    read: >-
+      Read in the author's version of 26 January 2013: pp. 56 and 61–63. The printed version was not compared.
+  - id: Selick1983
+    type: article
+    authors: [Paul Selick]
+    title: A reformulation of the Arf invariant one mod $p$ problem and applications to atomic spaces
+    year: 1983
+    venue: Pacific Journal of Mathematics
+    volume: '108'
+    pages: 431–450
+    read: >-
+      Read: pp. 431–432.
+  - id: HuangLiWuYang2026
+    type: preprint
+    authors: [Ruizhi Huang, Pengcheng Li, Jie Wu, Juxin Yang]
+    title: Counterexamples to Moore's conjecture at every prime
+    year: 2026
+    arxiv: '2612.21217'
+    contains: >-
+      Theorem 1.1: for every prime $p$ and $r$ large enough, a rationally contractible complex with four cells beside the base point whose homotopy groups contain elements of order $p^a$ for every $a$.
+    read: >-
+      Read as arXiv v2 (15 December 2026): pp. 1–3.
+    proofs_unchecked: true
+  - id: IoninKuzminskiyMikhailovSemidetnov2026
+    type: preprint
+    authors: [Vasily Ionin, Artem Kuzminskiy, Roman Mikhailov, Artem Semidetnov]
+    title: A counterexample to Moore's conjecture
+    year: 2026
+    arxiv: '2612.21622'
+    read: >-
+      Read as arXiv v1 (14 December 2026): pp. 1–2.
+    proofs_unchecked: true
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -54487,9 +54641,11 @@ problems:
       order 2 (the strong Kervaire invariant problem in dimension 126), and is $\theta_5^2=0$ for some $\theta_5$ in stem 62? By a theorem of Barratt, Jones and
       Mahowald, a $\theta_j$ with $2\theta_j=0$ and $\theta_j^2=0$ gives a $\theta_{j+1}$ of order 2. So a yes to the second question
       gives a yes to the first.
+      The first question can be asked on one sphere: it is whether the Whitehead square $[\iota_{127},\iota_{127}]$ is divisible by 2.
     asked: Lin–Wang–Xu, 2024
     remaining: Both questions; a yes to the second gives a yes to the first.
     history:
+      - {date: 1983, event: 'the strong form in stem 2n − 2 is equivalent to the divisibility of [ι_{2n−1}, ι_{2n−1}] by 2; here n = 64', ref: Selick1983, locator: 'Theorem 1.1 (p. 432), for p = 2'}
       - {date: 1983, event: 'a θ_j with 2θ_j = 0 and θ_j² = 0 gives a θ_{j+1} with 2θ_{j+1} = 0', ref: LinWangXu2024, locator: 'the paragraph before Question 1.6 (v2, p. 3)', second_hand: true, note: 'Barratt–Jones–Mahowald, The Kervaire invariant problem'}
       - {date: 2016, event: 'a θ_5 of order 2', ref: LinWangXu2024, locator: 'the paragraph before Question 1.6 (v2, p. 3)', second_hand: true, note: 'Xu, The strong Kervaire invariant problem in dimension 62; another proof by Isaksen–Wang–Xu'}
       - {date: 2024, event: 'θ_6 exists; asked whether one has order 2, and whether some θ_5 has θ_5² = 0', ref: LinWangXu2024, locator: 'Theorem 1.4 (v2, p. 2); Questions 1.6, 1.7 (v2, p. 3)'}
@@ -54526,6 +54682,48 @@ problems:
       note: >-
         The statements read in Beaudry–Goerss–Henn, Conjectures 1.1.10 and 1.1.11 (arXiv v4, pp. 5–6), on the page images; the two preprints on their pages 2 and 3. Hovey's paper of 1995 and the proofs for $n=2$ at odd $p$ are
         known from there only. The proofs were not checked.
+    added: '2026-12-26'
+  - id: moore_conjecture
+    title: Moore's conjecture on exponents
+    status: refuted
+    statement: >-
+      Let $X$ be a finite simply connected complex. The conjecture says that the following are equivalent: only finitely many of the groups $\pi_i(X)$ are infinite; at every prime $p$ some power of $p$ kills the $p$-torsion of all $\pi_i(X)$; this happens at some prime. Spheres have all three
+      properties. By two preprints of December 2026 the first does not imply the second. For every prime $p$ there is a complex with four cells beside the base point, all of whose homotopy groups are finite $p$-groups, with elements of order $p^a$ for every $a$. For $p=3$ it is
+      $P^4(3^r)\wedge\mathbb{HP}^2$ with $r\geq11$, where $P^4(q)=S^3\cup_qe^4$. The proofs were not checked here.
+    asked: John C. Moore, 1977–78
+    history:
+      - {date: 1978, event: 'proposed in the academic year 1977–78', ref: HuangLiWuYang2026, locator: 'Introduction (v2, p. 1)', second_hand: true}
+      - {date: 1979, event: 'asked in print, for complexes with finite rational homotopy', ref: CohenMooreNeisendorfer1979Torsion, locator: 'Introduction (pp. 121–122)', note: 'without the name'}
+      - {date: 1986, event: 'true at all but finitely many primes, for each complex', ref: HuangLiWuYang2026, locator: 'Introduction (v2, p. 2)', second_hand: true, note: 'McGibbon and Wilkerson'}
+      - {date: '2026-12-14', event: 'a counterexample with six cells at the prime 3', ref: IoninKuzminskiyMikhailovSemidetnov2026, locator: 'Theorem 1.1 (v1, p. 1)'}
+      - {date: '2026-12-15', event: 'counterexamples with four cells at every prime', ref: HuangLiWuYang2026, locator: 'Theorem 1.1 (v2, p. 2) and Example 1.3 (p. 3)', note: 'the date is that of the version read'}
+    about: [atlas: classical_unstable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        The statements read in the text layer of both preprints. No proof was checked.
+    added: '2026-12-26'
+  - id: degree_two_and_doubling_after_loops
+    title: Does a map of degree 2, looped often enough, become doubling?
+    status: open
+    statement: >-
+      On $\Omega^{k}S^{2n+1}$ there are two maps: a map of degree 2 of the sphere, looped $k$ times, and the squaring map of the loop space. For $k=2n+1$, on the component of the constant map, are they homotopic? If they are, a map of degree 2 doubles every element of
+      $\pi_i(S^{2n+1})$ for $i>2n+1$.
+      For the homotopy groups our [tables show doubling](/notes/from-unstable-to-stable/#doubling-an-odd-sphere) on every odd sphere up to stem 32.
+    asked: Cohen–Johnson, 2005
+    remaining: >-
+      All spheres except $S^1,S^3,S^7,S^{15},S^{31},S^{63}$, where two loops are enough. We did not search the later literature.
+    history:
+      - {date: 2005, event: 'asked, and called a natural conjecture; lower bounds for the number of loops', ref: CohenJohnson2006, locator: 'abstract and Theorem 1.1 (arXiv v1, p. 1), Table 1 (p. 2), Proposition 1.6 (p. 3)'}
+    about: [atlas: classical_unstable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Pages 1 to 4 of arXiv v1 read. `open` is the state the source gives.
     added: '2026-12-26'
 errata:
   - id: mimura_toda_1964_generators
@@ -59930,6 +60128,160 @@ errata:
       date: '2026-12-26'
       note: >-
         The line read as rendered, enlarged; Proposition 10.8.1 read for the values it lists.
+    added: '2026-12-26'
+  - id: callegaro_cohen_salvetti_2013_product
+    kind: error
+    title: 'Callegaro–Cohen–Salvetti 2013, Thm 8.2: not a product of two spaces'
+    statement: >-
+      For $p>3$ the theorem identifies the $p$-torsion in the cohomology of $E\times_{SL_2(\mathbb{Z})}(\mathbb{CP}^\infty)^2$ with the reduced cohomology of $\Sigma(T_p(2p+3)\times T_p(2p^2-2p+1))$. The cohomology of a product also has terms $\mathrm{Tor}$, and these are missing on the left.
+    correction:
+      ref: CallegaroCohenSalvetti2013
+      place: 'Theorem 8.2 (arXiv v1, p. 38)'
+      printed: 'the reduced cohomology of $\Sigma(T_p(2p+3)\times T_p(2p^2-2p+1))$'
+      correct: 'the part of it that comes from the tensor product of the two cohomologies, without the terms $\mathrm{Tor}$'
+    sources:
+      - {ref: CallegaroCohenSalvetti2013, locator: 'Theorem 8.2 (arXiv v1, p. 38)', says: 'the $p$-torsion is the reduced cohomology of the suspension of the product'}
+    resolution:
+      state: resolved
+      text: >-
+        Our argument, for $p=5$. By Theorems 3.7 and 3.8 of the paper all $5$-torsion on the left lies in odd degrees $2n+1$. On the right $H^{12}(T_5(13))=\mathbb{Z}/5$ and $H^{40}(T_5(41))=\mathbb{Z}/5$ (Theorem 8.1). Their $\mathrm{Tor}$ gives $\mathbb{Z}/5$ in degree $51$ of the product, so in the even degree $52$ of its suspension. Theorem 3.7, on which Theorem 8.2 rests, is not touched.
+      by:
+        - {ref: CallegaroCohenSalvetti2013, locator: 'Theorems 3.7, 3.8 (arXiv v1, pp. 8–9) and 8.1 (p. 38)'}
+      basis: atlas
+    atlas_choice: 'The essay on the odd primes uses Theorems 3.7 and 8.1 only.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'p. 38 read on the page image, Theorem 3.8 in the text layer; the printed version was not compared'}
+    added: '2026-12-26'
+  - id: callegaro_cohen_salvetti_2013_h2_b3
+    kind: error
+    title: 'Callegaro–Cohen–Salvetti 2013, Thm 3.10 a): missing classes at 2'
+    statement: >-
+      The formula gives $H^2(B_3;M_n)_{(2)}$ for the polynomials of degree $n$. For $n=1$ it gives $0$, since its generators have the polynomial degrees $3$ and $2$. But $H^2(B_3;\mathbb{Z}^2)=\mathbb{Z}/2$.
+    correction:
+      ref: CallegaroCohenSalvetti2013
+      place: 'Theorem 3.10 a) (arXiv v1, p. 10)'
+      printed: '$H^2(B_3;M)_{(2)}=(\Gamma_2^+[P_2,Q_2]\oplus\mathbb{Z}[\overline Q_2])/{\sim}$'
+      correct: 'this misses at least $H^2(B_3;M_1)=\mathbb{Z}/2$'
+    sources:
+      - {ref: CallegaroCohenSalvetti2013, locator: 'Theorem 3.10 a) (arXiv v1, p. 10)', says: 'the formula, with $\deg Q_2=4$'}
+    resolution:
+      state: resolved
+      text: >-
+        Our computation: $B_3$ has the presentation $x^2=y^3$ and a two-dimensional classifying space, so $H^2(B_3;M_1)$ is $\mathbb{Z}^2$ modulo the images of $1+x$ and $1+y+y^2$. Here $x^2=y^3=-1$. The matrix $1+x$ has determinant $2$, and $1+y+y^2=2y$. So the quotient is $\mathbb{Z}/2$. We do not give a corrected formula for all $n$.
+      by:
+        - {ref: CallegaroCohenSalvetti2013, locator: 'Remark 3.5 (arXiv v1, p. 8), the action on $M$'}
+      basis: atlas
+    atlas_choice: 'Nothing in the atlas uses this formula.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'p. 10 read in the text layer and on the page image; the printed version was not compared'}
+    added: '2026-12-26'
+  - id: callegaro_cohen_salvetti_2014_rank
+    kind: misprint
+    title: 'Callegaro–Cohen–Salvetti 2014, Prop. 2.10: the rank of $\Gamma(m)$'
+    statement: >-
+      For $m>2$ whose first prime factor $p_1$ is odd, the rank of the free group $\Gamma(m)$ is given as $i(p_1(p_1^2-1)-1)+1$, where $i=|SL_2(\mathbb{Z}/m)|/(p_1(p_1^2-1))$. For $m=3$ this is $24$. The rank of $\Gamma(3)$ is $3$.
+    correction:
+      ref: CallegaroCohenSalvetti2014
+      place: 'Proposition 2.10 (arXiv v1, p. 7)'
+      printed: '$i(p_1(p_1^2-1)-1)+1$'
+      correct: '$i\,p_1(p_1^2-1)/12+1$'
+    sources:
+      - {ref: CallegaroCohenSalvetti2014, locator: 'Proposition 2.10 (arXiv v1, p. 7)', says: 'the formula for $p_1>2$'}
+    resolution:
+      state: resolved
+      text: >-
+        Our argument: $\Gamma(m)$ is free of index $d=|SL_2(\mathbb{Z}/m)|$ in a group of Euler characteristic $-1/12$, so its rank is $d/12+1$. The formula for $p_1=2$, which is $i/2+1$, agrees with this.
+      by:
+        - {ref: CallegaroCohenSalvetti2014, locator: 'Proposition 2.10 (arXiv v1, p. 7), the order of $SL_2(\mathbb{Z}/m)$ and the case $p_1=2$'}
+      basis: atlas
+    atlas_choice: 'Nothing in the atlas uses this rank. For $\Gamma(4)$, which the essay on braids mentions, the formula for $p_1=2$ gives $5$, as it should.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'p. 7 read on the page image; the printed version was not compared'}
+    added: '2026-12-26'
+  - id: cohen_2010_kernel_to_psl2
+    kind: error
+    title: 'Cohen, lectures, Theorem 23.1(1): the kernel is the quaternion group'
+    statement: >-
+      The theorem gives the dihedral group $D_8$ of order $8$ as the kernel. The order is right, but the group is the quaternion group $Q_8$.
+    correction:
+      ref: Cohen2010ConfigurationSpaces
+      place: 'Theorem 23.1(1) (version of 2013, p. 63)'
+      printed: '$1\to D_8\to B_4(S^2)\to PSL_2(\mathbb{Z})\to1$'
+      correct: '$1\to Q_8\to B_4(S^2)\to PSL_2(\mathbb{Z})\to1$'
+    sources:
+      - {ref: Cohen2010ConfigurationSpaces, locator: 'Theorem 23.1(1) (version of 2013, p. 63)', says: 'the kernel is $D_8$, the dihedral group of order $8$'}
+    resolution:
+      state: resolved
+      text: >-
+        Our argument: take four points on the sphere that the three half turns about the coordinate axes permute. The kernel consists of the braids that come from rotating the sphere from one position of the four points to another. It is the preimage in $SU(2)$ of the group of half turns $(\mathbb{Z}/2)^2\subset SO(3)$, because the full rotation of the sphere is not trivial as a braid. This preimage is $Q_8$: every half turn lifts to an element of order $4$.
+      by:
+        - {ref: Cohen2010ConfigurationSpaces, locator: 'the maps $r$ and $\Theta$ before Theorem 23.1 (version of 2013, p. 62)'}
+      basis: atlas
+    atlas_choice: 'The essay on braids uses only part (3) of the theorem, on Brunnian braids.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'p. 63 read on the page image of the version of 2013; the printed version was not compared'}
+    added: '2026-12-26'
+  - id: cohen_johnson_2006_proposition_1_6
+    kind: misprint
+    title: 'Cohen–Johnson 2006, Proposition 1.6(2): the letters for the dimension'
+    statement: >-
+      The sphere is $S^{2n+1}$. Part (a) says that the two maps are homotopic for $n=1,3,7,15,31,63$, and part (b) that they are not when $2k+1$ is not $2^j-1$. As printed, (a) would include $S^{127}$ and leave out $S^1$, while the text on the next page calls the case above $63$ unknown.
+    correction:
+      ref: CohenJohnson2006
+      place: 'Proposition 1.6(2) (arXiv v1, p. 3)'
+      printed: '$n=1,3,7,15,31,63$ in (a), $2k+1$ in (b)'
+      correct: '$2n+1=1,3,7,15,31,63$ in (a), $2n+1$ in (b)'
+    sources:
+      - {ref: CohenJohnson2006, locator: 'Proposition 1.6(2) (arXiv v1, p. 3)', says: 'the list for $n$'}
+    resolution:
+      state: resolved
+      text: >-
+        The paper gives the right list just before and after, for $2n+1$ (pp. 3 and 4).
+      by:
+        - {ref: CohenJohnson2006, locator: 'the lines before Proposition 1.6 (arXiv v1, p. 3) and after it (p. 4)'}
+      basis: atlas
+    atlas_choice: 'The essay on unstable and stable groups uses the corrected statement.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'pp. 3 and 4 read on page images; the printed version was not compared'}
+    added: '2026-12-26'
+  - id: cohen_wu_2008_example_3_3
+    kind: misprint
+    title: 'Cohen–Wu 2008, Example 3.3(3): where the sum stops'
+    statement: >-
+      The image of $y_q$ is a sum of $V_r$ for $r=n-q+2,\dots,n+1$, with $V_r=B_{1,r}+\dots+B_{r-1,r}$. For $q=n=3$ this would have six terms. The example that follows has three.
+    correction:
+      ref: CohenWu2008
+      place: 'Example 3.3(3) (p. 174)'
+      printed: '$V_r=B_{1,r}+B_{2,r}+\cdots+B_{r-1,r}$'
+      correct: '$V_r=B_{1,r}+B_{2,r}+\cdots+B_{n-q+1,r}$'
+    sources:
+      - {ref: CohenWu2008, locator: 'Example 3.3(3) (p. 174)', says: 'the formula for $V_r$'}
+    resolution:
+      state: resolved
+      text: >-
+        With the corrected end of the sum the formula gives the special cases (1), (2) and the last line of (3), which are printed right.
+      by:
+        - {ref: CohenWu2008, locator: 'Example 3.3(1), (2) and the end of (3) (p. 174)'}
+      basis: atlas
+    atlas_choice: 'The essay on braids does not use the formula. Its braids $x_1$, $x_2$ agree with cases (1) and (2).'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'p. 174 read on the page image'}
+    added: '2026-12-26'
+  - id: berrick_cohen_wong_wu_2006_five_strands
+    kind: misprint
+    title: 'Berrick–Cohen–Wong–Wu 2006, § 7.4: the braid of $\eta^2$'
+    statement: >-
+      The word $[[\hat z_0\hat z_1,\hat z_2],[\hat z_0,\hat z_1\hat z_2]]$ is written out in the elementary braids $\delta_i$. The factor $\hat z_0\hat z_1$ appears as $\delta_0^3\delta_1$. This is not a pure braid, while $\hat z_0$ and $\hat z_1$ are.
+    correction:
+      ref: BerrickCohenWongWu2006
+      place: '§ 7.4 (p. 318), the first braid with five strings'
+      printed: '$\delta_0^3\delta_1$'
+      correct: '$\delta_0^3\delta_1^2\delta_0^{-1}$'
+    sources:
+      - {ref: BerrickCohenWongWu2006, locator: '§ 7.4 (p. 318)', says: '$[[\delta_0^3\delta_1,\delta_0\delta_1\delta_2^2\delta_1^{-1}\delta_0^{-1}],[\delta_0^2,\delta_0\delta_1^3\delta_2^2\delta_1^{-1}\delta_0^{-1}]]$'}
+    resolution:
+      state: resolved
+      text: >-
+        The paper has $\beta(\hat z_0)=\delta_0^2$ and $\beta(\hat z_1)=\delta_0\delta_1^2\delta_0^{-1}$. The product is $\delta_0^3\delta_1^2\delta_0^{-1}$. The other three factors agree with these formulas.
+      by:
+        - {ref: BerrickCohenWongWu2006, locator: 'before Proposition 7.2.2 (p. 314)'}
+      basis: atlas
+    atlas_choice: 'The essay on braids uses the second word of the same page, $[[\hat z_0,\hat z_1\hat z_2],[\hat z_0,\hat z_1]]$, whose braid is printed right.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'pp. 314 and 318 read on the page'}
     added: '2026-12-26'
 efforts:
   - id: mathlib_homotopy_group
