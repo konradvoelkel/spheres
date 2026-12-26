@@ -8,6 +8,7 @@ import json
 import re
 from collections import defaultdict
 from collections.abc import Generator
+from dataclasses import replace
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -76,6 +77,7 @@ def check_elements(A: Atlas, d: dict[str, Any]) -> Findings:
     yield from _element_tables(A, d)
     index = yield from _index(A, d)
     yield from _suspensions(A, d, index)
+    yield from _realizations(A, d, index)
     yield from _bases_against_values(A, d)
     for i, r in items(d, "relations"):
         yield from _relation(A, r, index, ("relations", i))
@@ -219,10 +221,82 @@ def _suspensions(A: Atlas, d: dict[str, Any], index: Index) -> Findings:
                     )
 
 
+def _realized_in(A: Atlas, atlas: Any) -> str:
+    """The atlas that complex realization maps this one to; '' for none."""
+    return next(
+        (
+            str(m["to"])
+            for m in A.maps.values()
+            if m["kind"] == "complex_betti" and m["from"] == atlas
+        ),
+        "",
+    )
+
+
+def _realizations(A: Atlas, d: dict[str, Any], index: Index) -> Findings:
+    """The complex realization of an element: E100 for a name the target atlas does not have, E101 for another stem."""
+    for i, tb in items(d, "element_tables"):
+        names = index.get(_realized_in(A, tb.get("atlas")), {})
+        for j, el in enumerate(tb.get("elements") or []):
+            P = ("element_tables", i, "elements", j, "realizes_to")
+            for _, name in combination(str(el.get("realizes_to", ZERO)), names):
+                if name not in names:
+                    yield Finding(
+                        "E100", f"no element {name!r} to realize to", P
+                    )
+                elif names[name][0][1] != ((el.get("source") or {}).get("s"),):
+                    yield Finding("E101", f"{name!r} lies in another stem", P)
+
+
+def _tau_multiples(
+    A: Atlas, d: dict[str, Any], tb: dict[str, Any], el: dict[str, Any]
+) -> list[dict[str, Any]]:
+    """The cells of the window below a basis element x in which tau^k x belongs to the basis too: all of them if x
+    realizes to a basis element, none if it realizes to a multiple of one or to 0 (SPEC §13.39)."""
+    to = _realized_in(A, tb["atlas"])
+    if not to or not any(
+        el.get("realizes_to") in _names(e) and e.get("basis")
+        for t in d["element_tables"]
+        if t.get("atlas") == to
+        for e in t.get("elements") or []
+    ):
+        return []
+    at = el["source"]
+    return [
+        s
+        for _, s in A.window(tb["atlas"])
+        if s["s"] == at["s"] and s["w"] < at["w"]
+    ]
+
+
+def _values(
+    A: Atlas, table: Any, atlas: str, ck: tuple[Any, ...], base: str, loc: Any
+) -> list[T.NF]:
+    """The concrete values an element table is checked against: the cell's integral value and, for a table completed at
+    p, every value completed at the same p."""
+    gvs = [A.group_value(table, atlas, ck, base)]
+    out = [nf for gv in gvs if (nf := _concrete_nf(A, gv)) is not None]
+    if not loc or loc.get("kind") != "completion":
+        return out
+    out = [x for nf in out if (x := T.localize(nf, int(loc["at"]))) is not None]
+    slot = table.get((atlas, ck, "sections")) or {"cands": []}
+    for c in slot["cands"]:
+        at = c.localization or {}
+        if base in c.bases and (at.get("kind"), at.get("at")) == (
+            "completion",
+            loc["at"],
+        ):
+            term = {"cand": replace(c, localization=None), "plain": c.plain}
+            nf = _concrete_nf(A, term)
+            if nf is not None:
+                out.append(nf)
+    return out
+
+
 def _bases_against_values(A: Atlas, d: dict[str, Any]) -> Findings:
     """E098: where an element table says its rows of a cell are a basis (the cell is the direct sum of the cyclic
     groups they generate), their orders give the cell's value. Checked against an integral, concrete value over the
-    table's base; for a table completed at p, against the p-completion of that value."""
+    table's base; for a table completed at p, against the p-completion of that value and the values completed at p."""
     bases: dict[
         tuple[Any, ...], list[tuple[dict[str, Any], tuple[Any, ...]]]
     ] = defaultdict(list)
@@ -230,10 +304,15 @@ def _bases_against_values(A: Atlas, d: dict[str, Any]) -> Findings:
         if tb.get("atlas") not in A.atlases:
             continue
         for j, el in enumerate(tb.get("elements") or []):
-            if el.get("basis"):
+            if not el.get("basis"):
+                continue
+            for source in [
+                el.get("source") or {},
+                *_tau_multiples(A, d, tb, el),
+            ]:
                 key = (
                     tb["atlas"],
-                    cell_key(el.get("target") or {}, el.get("source") or {}),
+                    cell_key(el.get("target") or {}, source),
                     (tb.get("base") or {}).get("id"),
                     json.dumps(tb.get("localization"), sort_keys=True),
                     i,
@@ -243,32 +322,26 @@ def _bases_against_values(A: Atlas, d: dict[str, Any]) -> Findings:
         return
     table = A.resolve(A.candidates())
     for (atlas, ck, base, loc, _table), rows in bases.items():
-        gv = A.group_value(table, atlas, ck, str(base))
-        nf = _concrete_nf(A, gv)
-        if nf is None:
-            continue
         loc_d = json.loads(loc)
-        if loc_d and loc_d.get("kind") == "completion":
-            nf = T.localize(nf, int(loc_d["at"]))
-            if nf is None:
-                continue
         want = _orders_nf(
             [el.get("order") for el, _ in rows],
             loc_d.get("at") if loc_d else None,
         )
         if want is None:
             continue
-        if (want.rank, want.torsion, want.padic) != (
-            nf.rank,
-            nf.torsion,
-            nf.padic,
-        ):
-            names = ", ".join(str(el.get("name")) for el, _ in rows)
-            yield Finding(
-                "E098",
-                f"the basis {names} has orders {T.nf_plain(want)}, the cell's value is {T.nf_plain(nf)}",
-                rows[0][1],
-            )
+        for nf in _values(A, table, atlas, ck, str(base), loc_d):
+            if (want.rank, want.torsion, want.padic) != (
+                nf.rank,
+                nf.torsion,
+                nf.padic,
+            ):
+                names = ", ".join(str(el.get("name")) for el, _ in rows)
+                yield Finding(
+                    "E098",
+                    f"the basis {names} has orders {T.nf_plain(want)}, the value of {ck} is {T.nf_plain(nf)}",
+                    rows[0][1],
+                )
+                break
 
 
 def _orders_nf(orders: list[Any], p: Any) -> T.NF | None:

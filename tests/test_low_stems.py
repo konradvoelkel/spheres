@@ -151,6 +151,8 @@ def test_todas_products_agree_with_ours(
     }
     seen = 0
     for r in data["relations"]:
+        if r["atlas"] != "classical_stable":
+            continue
         if r["kind"] != "product" or r["of"][0] not in steps:
             continue
         stem, cls = at[r["of"][1]]

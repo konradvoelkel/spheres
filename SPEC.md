@@ -1728,6 +1728,9 @@ The atlas names the elements of its groups: Toda's $\eta_n$, $\nu'$, $\bar\mu$, 
 - **Relations** (`relations`): `kind` `product` (`of` two factors, composition or the product in $\pi_*$), `toda_bracket` (`of` three entries; `equals` an element of the bracket, `indeterminacy` in LaTeX) or `hidden_extension` (`of` = (by, from), by an element or
   `2`); `equals` an element or `0`. Each with `status`, `verification` and a locator. **E100** for a name that no element table of the atlas has; **E101** when the degrees do not add up (a bracket lies one stem above the sum; stems in the classical atlases,
   stem and weight in the motivic and $C_2$ stable ones), or a product's filtration is below the sum of its factors'.
+- **Realization and τ.** In `motivic_stable`, `realizes_to` is the complex realization of an element: `0`, or a combination of elements of `classical_stable`, written like `suspends_to` (**E100**, **E101**). An element over ℂ has one row, in the highest weight in which it exists. If a basis element
+  realizes to a basis element, its multiples $\tau^kx$ belong to the bases of the lower weights; if it realizes to a multiple of one or to `0`, they do not. **E098** compares the bases, these multiples included, in every weight of the window with the cell's integral value and with its values
+  completed at the same prime. Table: `c_motivic_elements_to_20`, stems 0 to 20, completed at 2; `tests/test_c_motivic_elements.py` compares it also with the classes that the Adams differentials leave, in the cells without a value too.
 - **Site**: §13.52 and §13.53. Not there: elements over ℂ, pages of elements and of relations per atlas, a file of elements in `/data/` beside the cells.
 
 ### 13.40 Spectra

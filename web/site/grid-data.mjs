@@ -8,7 +8,7 @@ import { inline, tex } from "../lib/md.mjs";
 import { afterText, isOwn, leanProved, propWords } from "./badges.mjs";
 import { atlases, B, bases, CELL_OF, cellId, LEAN_BY, LN, maps, OPEN_IDS, techniques, V } from "./bundle.mjs";
 import { ATLAS_PRIMES, baseChar, defaultBase, fillBases, guessFor, locMark, MAP_RANK } from "./console.mjs";
-import { generatorsLine, unstableLine } from "./elements.mjs";
+import { generatorsLine, motivicLine, unstableLine } from "./elements.mjs";
 import { errataFor } from "./errata.mjs";
 import { groupPages } from "./group-index.mjs";
 import { cellUrl, kindOf, OPEN_SPLIT, openPath, pageUrl, titlePlain } from "./links.mjs";
@@ -24,7 +24,9 @@ const gens = (atlas, c, base) =>
     ? generatorsLine(c.source.k)
     : atlas === "classical_unstable"
       ? unstableLine(c.target.n, c.source.i - c.target.n)
-      : "";
+      : atlas === "motivic_stable" && base === "C"
+        ? motivicLine(c.source.s, c.source.w)
+        : "";
 // The localization's note as HTML (it may hold TeX: "the groups tensored with $\mathbb{Q}$", UX review 2026-12-06).
 const locNote = (loc, where) => (loc.note ? inline(loc.note, where) : null);
 // What the bundle adds to a shown value (build_browser_data.finish, UX review 2026-12-06): the value as the source
