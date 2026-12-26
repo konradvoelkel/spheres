@@ -4311,8 +4311,8 @@ theorem so_degrees_26_to_29_integral.n9_i28 :
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n9_i28
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n18_i31  sha256:82a13588931f7bcc
-/-- Atlas table cell `mahowald_1967_so_metastable.n18_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n18_i31  sha256:87daaed2a960dd1e
+/-- Atlas table cell `mahowald_1967_so_metastable.n18_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n18_i31 :
@@ -4321,8 +4321,8 @@ theorem mahowald_1967_so_metastable.n18_i31 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n18_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n19_i31  sha256:c46c4920ffb6938d
-/-- Atlas table cell `mahowald_1967_so_metastable.n19_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n19_i31  sha256:f5ea1eb4b0bbf1ac
+/-- Atlas table cell `mahowald_1967_so_metastable.n19_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n19_i31 :
@@ -4331,8 +4331,8 @@ theorem mahowald_1967_so_metastable.n19_i31 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n19_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n19_i32  sha256:b66b5e7da8a0fc71
-/-- Atlas table cell `mahowald_1967_so_metastable.n19_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n19_i32  sha256:bccadaa84393549e
+/-- Atlas table cell `mahowald_1967_so_metastable.n19_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n19_i32 :
@@ -4341,8 +4341,8 @@ theorem mahowald_1967_so_metastable.n19_i32 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n19_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n20_i31  sha256:1a939a9050acc439
-/-- Atlas table cell `mahowald_1967_so_metastable.n20_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n20_i31  sha256:69285cf2045d603b
+/-- Atlas table cell `mahowald_1967_so_metastable.n20_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n20_i31 :
@@ -4351,8 +4351,8 @@ theorem mahowald_1967_so_metastable.n20_i31 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n20_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n20_i32  sha256:f75c24bd5f93528c
-/-- Atlas table cell `mahowald_1967_so_metastable.n20_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n20_i32  sha256:033a29fb10da8610
+/-- Atlas table cell `mahowald_1967_so_metastable.n20_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n20_i32 :
@@ -4361,8 +4361,8 @@ theorem mahowald_1967_so_metastable.n20_i32 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n20_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n20_i33  sha256:21d705abec6376f6
-/-- Atlas table cell `mahowald_1967_so_metastable.n20_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n20_i33  sha256:529553e0b6e568dc
+/-- Atlas table cell `mahowald_1967_so_metastable.n20_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n20_i33 :
@@ -4371,8 +4371,8 @@ theorem mahowald_1967_so_metastable.n20_i33 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n20_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n21_i31  sha256:5ac4ea659bbc1ce6
-/-- Atlas table cell `mahowald_1967_so_metastable.n21_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n21_i31  sha256:b6847dc36e9ac142
+/-- Atlas table cell `mahowald_1967_so_metastable.n21_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n21_i31 :
@@ -4381,8 +4381,8 @@ theorem mahowald_1967_so_metastable.n21_i31 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n21_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n21_i32  sha256:a19e70c0d9a8a397
-/-- Atlas table cell `mahowald_1967_so_metastable.n21_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n21_i32  sha256:e09728bbfba3ebf7
+/-- Atlas table cell `mahowald_1967_so_metastable.n21_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n21_i32 :
@@ -4391,8 +4391,8 @@ theorem mahowald_1967_so_metastable.n21_i32 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n21_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n21_i33  sha256:54be53e2f053e88f
-/-- Atlas table cell `mahowald_1967_so_metastable.n21_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n21_i33  sha256:c1b512192499f3f2
+/-- Atlas table cell `mahowald_1967_so_metastable.n21_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n21_i33 :
@@ -4401,8 +4401,8 @@ theorem mahowald_1967_so_metastable.n21_i33 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n21_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n21_i34  sha256:93e5977a4693df38
-/-- Atlas table cell `mahowald_1967_so_metastable.n21_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n21_i34  sha256:bf04353615f81b03
+/-- Atlas table cell `mahowald_1967_so_metastable.n21_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n21_i34 :
@@ -4411,8 +4411,8 @@ theorem mahowald_1967_so_metastable.n21_i34 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n21_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n22_i31  sha256:933608e29bcf374f
-/-- Atlas table cell `mahowald_1967_so_metastable.n22_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n22_i31  sha256:90c33f7410bdd876
+/-- Atlas table cell `mahowald_1967_so_metastable.n22_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + Z/6. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n22_i31 :
@@ -4421,8 +4421,8 @@ theorem mahowald_1967_so_metastable.n22_i31 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n22_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n22_i32  sha256:8f805381ad580161
-/-- Atlas table cell `mahowald_1967_so_metastable.n22_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n22_i32  sha256:d86a5561abd0197c
+/-- Atlas table cell `mahowald_1967_so_metastable.n22_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/504 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n22_i32 :
@@ -4431,8 +4431,8 @@ theorem mahowald_1967_so_metastable.n22_i32 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n22_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n22_i33  sha256:841ae128103e477a
-/-- Atlas table cell `mahowald_1967_so_metastable.n22_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n22_i33  sha256:701c998845331fbe
+/-- Atlas table cell `mahowald_1967_so_metastable.n22_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n22_i33 :
@@ -4441,8 +4441,8 @@ theorem mahowald_1967_so_metastable.n22_i33 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n22_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n22_i34  sha256:e5f71be98a7aafe1
-/-- Atlas table cell `mahowald_1967_so_metastable.n22_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n22_i34  sha256:f0f4d0f233939c59
+/-- Atlas table cell `mahowald_1967_so_metastable.n22_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n22_i34 :
@@ -4451,8 +4451,8 @@ theorem mahowald_1967_so_metastable.n22_i34 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n22_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n22_i35  sha256:7c6ba0b63da1d231
-/-- Atlas table cell `mahowald_1967_so_metastable.n22_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n22_i35  sha256:481a980d89ffa8b1
+/-- Atlas table cell `mahowald_1967_so_metastable.n22_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n22_i35 :
@@ -4461,8 +4461,8 @@ theorem mahowald_1967_so_metastable.n22_i35 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n22_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i30  sha256:d2fba271c1be77f7
-/-- Atlas table cell `mahowald_1967_so_metastable.n23_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i30  sha256:4cd1331926e9545e
+/-- Atlas table cell `mahowald_1967_so_metastable.n23_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/32 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n23_i30 :
@@ -4471,8 +4471,8 @@ theorem mahowald_1967_so_metastable.n23_i30 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n23_i30
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i31  sha256:6081fd8b5b50d6af
-/-- Atlas table cell `mahowald_1967_so_metastable.n23_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i31  sha256:a0401f2b1d0d0729
+/-- Atlas table cell `mahowald_1967_so_metastable.n23_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n23_i31 :
@@ -4481,8 +4481,8 @@ theorem mahowald_1967_so_metastable.n23_i31 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n23_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i32  sha256:25f04aca987913db
-/-- Atlas table cell `mahowald_1967_so_metastable.n23_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i32  sha256:7fae391c2d5126cf
+/-- Atlas table cell `mahowald_1967_so_metastable.n23_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n23_i32 :
@@ -4491,8 +4491,8 @@ theorem mahowald_1967_so_metastable.n23_i32 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n23_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i33  sha256:5fb1b9689d0d985a
-/-- Atlas table cell `mahowald_1967_so_metastable.n23_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i33  sha256:d0e2dfc0a14a9315
+/-- Atlas table cell `mahowald_1967_so_metastable.n23_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n23_i33 :
@@ -4501,8 +4501,8 @@ theorem mahowald_1967_so_metastable.n23_i33 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n23_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i34  sha256:1fcc736f23d705b3
-/-- Atlas table cell `mahowald_1967_so_metastable.n23_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i34  sha256:fbf3098a1fa8e9b7
+/-- Atlas table cell `mahowald_1967_so_metastable.n23_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n23_i34 :
@@ -4511,8 +4511,8 @@ theorem mahowald_1967_so_metastable.n23_i34 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n23_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i35  sha256:8fe378a117d04e9e
-/-- Atlas table cell `mahowald_1967_so_metastable.n23_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i35  sha256:e11cce8e44370e4d
+/-- Atlas table cell `mahowald_1967_so_metastable.n23_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n23_i35 :
@@ -4521,8 +4521,8 @@ theorem mahowald_1967_so_metastable.n23_i35 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n23_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i36  sha256:25c596a4503bd35f
-/-- Atlas table cell `mahowald_1967_so_metastable.n23_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i36  sha256:edbcc55d99fcef09
+/-- Atlas table cell `mahowald_1967_so_metastable.n23_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n23_i36 :
@@ -4531,8 +4531,8 @@ theorem mahowald_1967_so_metastable.n23_i36 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n23_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i30  sha256:9548e3dd2080fa5e
-/-- Atlas table cell `mahowald_1967_so_metastable.n24_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i30  sha256:2fb02b544dd9c52a
+/-- Atlas table cell `mahowald_1967_so_metastable.n24_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/480 + Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n24_i30 :
@@ -4541,8 +4541,8 @@ theorem mahowald_1967_so_metastable.n24_i30 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n24_i30
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i31  sha256:a39054fc3678606f
-/-- Atlas table cell `mahowald_1967_so_metastable.n24_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i31  sha256:fcd03ddd2c6e8781
+/-- Atlas table cell `mahowald_1967_so_metastable.n24_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n24_i31 :
@@ -4551,8 +4551,8 @@ theorem mahowald_1967_so_metastable.n24_i31 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n24_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i32  sha256:cab7cbd38125be3e
-/-- Atlas table cell `mahowald_1967_so_metastable.n24_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i32  sha256:cd58661c8f6c92e0
+/-- Atlas table cell `mahowald_1967_so_metastable.n24_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n24_i32 :
@@ -4561,8 +4561,8 @@ theorem mahowald_1967_so_metastable.n24_i32 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n24_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i33  sha256:1a45362b24cf8995
-/-- Atlas table cell `mahowald_1967_so_metastable.n24_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i33  sha256:7f2317b58823e91a
+/-- Atlas table cell `mahowald_1967_so_metastable.n24_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n24_i33 :
@@ -4571,8 +4571,8 @@ theorem mahowald_1967_so_metastable.n24_i33 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n24_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i34  sha256:82bd8b944e3a8359
-/-- Atlas table cell `mahowald_1967_so_metastable.n24_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i34  sha256:3cff3b80a53acd60
+/-- Atlas table cell `mahowald_1967_so_metastable.n24_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/504 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n24_i34 :
@@ -4581,8 +4581,8 @@ theorem mahowald_1967_so_metastable.n24_i34 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n24_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i35  sha256:518cc10004029fe8
-/-- Atlas table cell `mahowald_1967_so_metastable.n24_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i35  sha256:01fcbb331615aca5
+/-- Atlas table cell `mahowald_1967_so_metastable.n24_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n24_i35 :
@@ -4591,8 +4591,8 @@ theorem mahowald_1967_so_metastable.n24_i35 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n24_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i36  sha256:f4fd64f5dda27652
-/-- Atlas table cell `mahowald_1967_so_metastable.n24_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i36  sha256:92422cdd0bb0bf6e
+/-- Atlas table cell `mahowald_1967_so_metastable.n24_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n24_i36 :
@@ -4601,8 +4601,8 @@ theorem mahowald_1967_so_metastable.n24_i36 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n24_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i30  sha256:f26df52b81d9518e
-/-- Atlas table cell `mahowald_1967_so_metastable.n25_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i30  sha256:3d4fb8808977440a
+/-- Atlas table cell `mahowald_1967_so_metastable.n25_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n25_i30 :
@@ -4611,8 +4611,8 @@ theorem mahowald_1967_so_metastable.n25_i30 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n25_i30
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i31  sha256:7bc0296616b70e83
-/-- Atlas table cell `mahowald_1967_so_metastable.n25_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i31  sha256:f3dbcf1693d9d8b3
+/-- Atlas table cell `mahowald_1967_so_metastable.n25_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n25_i31 :
@@ -4621,8 +4621,8 @@ theorem mahowald_1967_so_metastable.n25_i31 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n25_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i32  sha256:0de2748ec1a9029b
-/-- Atlas table cell `mahowald_1967_so_metastable.n25_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i32  sha256:a96d77b5240e703f
+/-- Atlas table cell `mahowald_1967_so_metastable.n25_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n25_i32 :
@@ -4631,8 +4631,8 @@ theorem mahowald_1967_so_metastable.n25_i32 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n25_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i33  sha256:2518e4d410928144
-/-- Atlas table cell `mahowald_1967_so_metastable.n25_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i33  sha256:16f60cd9fb7c225f
+/-- Atlas table cell `mahowald_1967_so_metastable.n25_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n25_i33 :
@@ -4641,8 +4641,8 @@ theorem mahowald_1967_so_metastable.n25_i33 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n25_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i34  sha256:79d9c9e983d873d0
-/-- Atlas table cell `mahowald_1967_so_metastable.n25_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i34  sha256:0a7f4ecf9ad02d96
+/-- Atlas table cell `mahowald_1967_so_metastable.n25_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n25_i34 :
@@ -4651,8 +4651,8 @@ theorem mahowald_1967_so_metastable.n25_i34 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n25_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i35  sha256:d89dfab517c4c5b7
-/-- Atlas table cell `mahowald_1967_so_metastable.n25_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i35  sha256:3b7618aa1dd2f69e
+/-- Atlas table cell `mahowald_1967_so_metastable.n25_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n25_i35 :
@@ -4661,8 +4661,8 @@ theorem mahowald_1967_so_metastable.n25_i35 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n25_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i36  sha256:ad83a3c355a093d1
-/-- Atlas table cell `mahowald_1967_so_metastable.n25_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i36  sha256:f9bb2d2008079c51
+/-- Atlas table cell `mahowald_1967_so_metastable.n25_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n25_i36 :
@@ -4671,8 +4671,8 @@ theorem mahowald_1967_so_metastable.n25_i36 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n25_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i30  sha256:e5f30b619a9b1c67
-/-- Atlas table cell `mahowald_1967_so_metastable.n26_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i30  sha256:1f068d6858def414
+/-- Atlas table cell `mahowald_1967_so_metastable.n26_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n26_i30 :
@@ -4681,8 +4681,8 @@ theorem mahowald_1967_so_metastable.n26_i30 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n26_i30
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i31  sha256:d77a4084321cae2e
-/-- Atlas table cell `mahowald_1967_so_metastable.n26_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i31  sha256:4024fa6f95511801
+/-- Atlas table cell `mahowald_1967_so_metastable.n26_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n26_i31 :
@@ -4691,8 +4691,8 @@ theorem mahowald_1967_so_metastable.n26_i31 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n26_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i32  sha256:c7b018e8de0895a4
-/-- Atlas table cell `mahowald_1967_so_metastable.n26_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i32  sha256:870c6b38621ce41b
+/-- Atlas table cell `mahowald_1967_so_metastable.n26_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/240 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n26_i32 :
@@ -4701,8 +4701,8 @@ theorem mahowald_1967_so_metastable.n26_i32 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n26_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i33  sha256:a5ad0ef859554541
-/-- Atlas table cell `mahowald_1967_so_metastable.n26_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i33  sha256:9c1ca3b534796e14
+/-- Atlas table cell `mahowald_1967_so_metastable.n26_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n26_i33 :
@@ -4711,8 +4711,8 @@ theorem mahowald_1967_so_metastable.n26_i33 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n26_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i34  sha256:d59815065512a59d
-/-- Atlas table cell `mahowald_1967_so_metastable.n26_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i34  sha256:fa02f6f14ec88419
+/-- Atlas table cell `mahowald_1967_so_metastable.n26_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n26_i34 :
@@ -4721,8 +4721,8 @@ theorem mahowald_1967_so_metastable.n26_i34 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n26_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i35  sha256:cf146d86d0bfbc44
-/-- Atlas table cell `mahowald_1967_so_metastable.n26_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i35  sha256:f318cff9d96d2194
+/-- Atlas table cell `mahowald_1967_so_metastable.n26_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + Z/3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n26_i35 :
@@ -4731,8 +4731,8 @@ theorem mahowald_1967_so_metastable.n26_i35 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n26_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i36  sha256:506d237028605705
-/-- Atlas table cell `mahowald_1967_so_metastable.n26_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i36  sha256:6e20ddc9227d127e
+/-- Atlas table cell `mahowald_1967_so_metastable.n26_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/504. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n26_i36 :
@@ -4741,8 +4741,8 @@ theorem mahowald_1967_so_metastable.n26_i36 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n26_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i30  sha256:507c0d38f6884a48
-/-- Atlas table cell `mahowald_1967_so_metastable.n27_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i30  sha256:c7f62b6f9d9a4a0b
+/-- Atlas table cell `mahowald_1967_so_metastable.n27_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/16. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n27_i30 :
@@ -4751,8 +4751,8 @@ theorem mahowald_1967_so_metastable.n27_i30 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n27_i30
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i31  sha256:f492f4a91e480bc3
-/-- Atlas table cell `mahowald_1967_so_metastable.n27_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i31  sha256:9ed8517a46b309e2
+/-- Atlas table cell `mahowald_1967_so_metastable.n27_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n27_i31 :
@@ -4761,8 +4761,8 @@ theorem mahowald_1967_so_metastable.n27_i31 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n27_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i32  sha256:a8599ff1f7676aaf
-/-- Atlas table cell `mahowald_1967_so_metastable.n27_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i32  sha256:6152259a925f7a71
+/-- Atlas table cell `mahowald_1967_so_metastable.n27_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n27_i32 :
@@ -4771,8 +4771,8 @@ theorem mahowald_1967_so_metastable.n27_i32 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n27_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i33  sha256:50a380fef74a6c40
-/-- Atlas table cell `mahowald_1967_so_metastable.n27_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i33  sha256:9198f98077ff0907
+/-- Atlas table cell `mahowald_1967_so_metastable.n27_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n27_i33 :
@@ -4781,8 +4781,8 @@ theorem mahowald_1967_so_metastable.n27_i33 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n27_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i34  sha256:f79086639ce1613e
-/-- Atlas table cell `mahowald_1967_so_metastable.n27_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i34  sha256:5222eb8910c138a7
+/-- Atlas table cell `mahowald_1967_so_metastable.n27_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n27_i34 :
@@ -4791,8 +4791,8 @@ theorem mahowald_1967_so_metastable.n27_i34 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n27_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i35  sha256:d292aa6c8cc75c05
-/-- Atlas table cell `mahowald_1967_so_metastable.n27_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i35  sha256:815457549d751db4
+/-- Atlas table cell `mahowald_1967_so_metastable.n27_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n27_i35 :
@@ -4801,8 +4801,8 @@ theorem mahowald_1967_so_metastable.n27_i35 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n27_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i36  sha256:0f0d2eec3840151a
-/-- Atlas table cell `mahowald_1967_so_metastable.n27_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i36  sha256:32deaffcdf22730d
+/-- Atlas table cell `mahowald_1967_so_metastable.n27_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n27_i36 :
@@ -4811,8 +4811,8 @@ theorem mahowald_1967_so_metastable.n27_i36 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n27_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i30  sha256:67dc76d591525abb
-/-- Atlas table cell `mahowald_1967_so_metastable.n28_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i30  sha256:604a3c880f76ec18
+/-- Atlas table cell `mahowald_1967_so_metastable.n28_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/48 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n28_i30 :
@@ -4821,8 +4821,8 @@ theorem mahowald_1967_so_metastable.n28_i30 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n28_i30
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i31  sha256:724289582e2fd6d5
-/-- Atlas table cell `mahowald_1967_so_metastable.n28_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i31  sha256:38f78a83936bb4ce
+/-- Atlas table cell `mahowald_1967_so_metastable.n28_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n28_i31 :
@@ -4831,8 +4831,8 @@ theorem mahowald_1967_so_metastable.n28_i31 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n28_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i32  sha256:dacac458e834e058
-/-- Atlas table cell `mahowald_1967_so_metastable.n28_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i32  sha256:4f10fe354faa6f28
+/-- Atlas table cell `mahowald_1967_so_metastable.n28_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n28_i32 :
@@ -4841,8 +4841,8 @@ theorem mahowald_1967_so_metastable.n28_i32 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n28_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i33  sha256:ae11a33ef424acdd
-/-- Atlas table cell `mahowald_1967_so_metastable.n28_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i33  sha256:89e7c96bc9b4a192
+/-- Atlas table cell `mahowald_1967_so_metastable.n28_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n28_i33 :
@@ -4851,8 +4851,8 @@ theorem mahowald_1967_so_metastable.n28_i33 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n28_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i34  sha256:ca74310ec35d51ad
-/-- Atlas table cell `mahowald_1967_so_metastable.n28_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i34  sha256:c1a7c87fbadaf958
+/-- Atlas table cell `mahowald_1967_so_metastable.n28_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/240 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n28_i34 :
@@ -4861,8 +4861,8 @@ theorem mahowald_1967_so_metastable.n28_i34 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n28_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i35  sha256:94550fbc428f95e7
-/-- Atlas table cell `mahowald_1967_so_metastable.n28_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i35  sha256:6fb6f64482b43fc3
+/-- Atlas table cell `mahowald_1967_so_metastable.n28_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n28_i35 :
@@ -4871,8 +4871,8 @@ theorem mahowald_1967_so_metastable.n28_i35 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n28_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i36  sha256:2f42b664e7fa6497
-/-- Atlas table cell `mahowald_1967_so_metastable.n28_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i36  sha256:9ab2e406870b11db
+/-- Atlas table cell `mahowald_1967_so_metastable.n28_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n28_i36 :
@@ -4881,8 +4881,8 @@ theorem mahowald_1967_so_metastable.n28_i36 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n28_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i30  sha256:e1b77d246760b5e7
-/-- Atlas table cell `mahowald_1967_so_metastable.n29_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i30  sha256:a346f9d6381f5039
+/-- Atlas table cell `mahowald_1967_so_metastable.n29_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n29_i30 :
@@ -4891,8 +4891,8 @@ theorem mahowald_1967_so_metastable.n29_i30 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n29_i30
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i31  sha256:f72328e7cd78de30
-/-- Atlas table cell `mahowald_1967_so_metastable.n29_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i31  sha256:5b34034cea193506
+/-- Atlas table cell `mahowald_1967_so_metastable.n29_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n29_i31 :
@@ -4901,8 +4901,8 @@ theorem mahowald_1967_so_metastable.n29_i31 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n29_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i32  sha256:c9fb0e4554c7c59a
-/-- Atlas table cell `mahowald_1967_so_metastable.n29_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i32  sha256:ee8d4559540f1d03
+/-- Atlas table cell `mahowald_1967_so_metastable.n29_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n29_i32 :
@@ -4911,8 +4911,8 @@ theorem mahowald_1967_so_metastable.n29_i32 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n29_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i33  sha256:2c775789e2567d64
-/-- Atlas table cell `mahowald_1967_so_metastable.n29_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i33  sha256:1c0e4d9ce9bb9ebf
+/-- Atlas table cell `mahowald_1967_so_metastable.n29_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n29_i33 :
@@ -4921,8 +4921,8 @@ theorem mahowald_1967_so_metastable.n29_i33 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n29_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i34  sha256:7f4ace67681c935f
-/-- Atlas table cell `mahowald_1967_so_metastable.n29_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i34  sha256:477f94809bdcafde
+/-- Atlas table cell `mahowald_1967_so_metastable.n29_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n29_i34 :
@@ -4931,8 +4931,8 @@ theorem mahowald_1967_so_metastable.n29_i34 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n29_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i35  sha256:cb2fb850cdf4683d
-/-- Atlas table cell `mahowald_1967_so_metastable.n29_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i35  sha256:3a69fe92fc691f5e
+/-- Atlas table cell `mahowald_1967_so_metastable.n29_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n29_i35 :
@@ -4941,8 +4941,8 @@ theorem mahowald_1967_so_metastable.n29_i35 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n29_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i36  sha256:3eba5d65ce378aa5
-/-- Atlas table cell `mahowald_1967_so_metastable.n29_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i36  sha256:f6eb5880f6134ab7
+/-- Atlas table cell `mahowald_1967_so_metastable.n29_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n29_i36 :
@@ -4951,8 +4951,8 @@ theorem mahowald_1967_so_metastable.n29_i36 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n29_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i30  sha256:fceac688ca09ca08
-/-- Atlas table cell `mahowald_1967_so_metastable.n30_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i30  sha256:d856eb43a4b1ce69
+/-- Atlas table cell `mahowald_1967_so_metastable.n30_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n30_i30 :
@@ -4961,8 +4961,8 @@ theorem mahowald_1967_so_metastable.n30_i30 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n30_i30
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i31  sha256:07ad8524dd6e3343
-/-- Atlas table cell `mahowald_1967_so_metastable.n30_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i31  sha256:5dbea97206f829c2
+/-- Atlas table cell `mahowald_1967_so_metastable.n30_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n30_i31 :
@@ -4971,8 +4971,8 @@ theorem mahowald_1967_so_metastable.n30_i31 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n30_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i32  sha256:bcc7ad4c65c9537d
-/-- Atlas table cell `mahowald_1967_so_metastable.n30_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i32  sha256:039839582c1c50b1
+/-- Atlas table cell `mahowald_1967_so_metastable.n30_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n30_i32 :
@@ -4981,8 +4981,8 @@ theorem mahowald_1967_so_metastable.n30_i32 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n30_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i33  sha256:cc0fcf6fef763f12
-/-- Atlas table cell `mahowald_1967_so_metastable.n30_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i33  sha256:5985377685ee462b
+/-- Atlas table cell `mahowald_1967_so_metastable.n30_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n30_i33 :
@@ -4991,8 +4991,8 @@ theorem mahowald_1967_so_metastable.n30_i33 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n30_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i34  sha256:aadaa3023c233c02
-/-- Atlas table cell `mahowald_1967_so_metastable.n30_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i34  sha256:3ca0a3cafa5a30a4
+/-- Atlas table cell `mahowald_1967_so_metastable.n30_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n30_i34 :
@@ -5001,8 +5001,8 @@ theorem mahowald_1967_so_metastable.n30_i34 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n30_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i35  sha256:12722f0772a5ea85
-/-- Atlas table cell `mahowald_1967_so_metastable.n30_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i35  sha256:1dce61dc17feb05a
+/-- Atlas table cell `mahowald_1967_so_metastable.n30_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n30_i35 :
@@ -5011,8 +5011,8 @@ theorem mahowald_1967_so_metastable.n30_i35 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n30_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i36  sha256:2cb3cfce59ab8d86
-/-- Atlas table cell `mahowald_1967_so_metastable.n30_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i36  sha256:fca7947d1cc087d3
+/-- Atlas table cell `mahowald_1967_so_metastable.n30_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/240. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n30_i36 :
@@ -5021,8 +5021,8 @@ theorem mahowald_1967_so_metastable.n30_i36 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n30_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i30  sha256:5ff414d6d66e3e2a
-/-- Atlas table cell `mahowald_1967_so_metastable.n31_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i30  sha256:5d52eadde2ba183b
+/-- Atlas table cell `mahowald_1967_so_metastable.n31_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n31_i30 :
@@ -5031,8 +5031,8 @@ theorem mahowald_1967_so_metastable.n31_i30 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n31_i30
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i31  sha256:22104c2b5f941b2a
-/-- Atlas table cell `mahowald_1967_so_metastable.n31_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i31  sha256:fc94c12b0db27892
+/-- Atlas table cell `mahowald_1967_so_metastable.n31_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n31_i31 :
@@ -5041,8 +5041,8 @@ theorem mahowald_1967_so_metastable.n31_i31 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n31_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i32  sha256:4c35d10db06d8e6d
-/-- Atlas table cell `mahowald_1967_so_metastable.n31_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i32  sha256:e171a22955f0a688
+/-- Atlas table cell `mahowald_1967_so_metastable.n31_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n31_i32 :
@@ -5051,8 +5051,8 @@ theorem mahowald_1967_so_metastable.n31_i32 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n31_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i33  sha256:24a26c47dee86120
-/-- Atlas table cell `mahowald_1967_so_metastable.n31_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i33  sha256:01cf7c03153b85f4
+/-- Atlas table cell `mahowald_1967_so_metastable.n31_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n31_i33 :
@@ -5061,8 +5061,8 @@ theorem mahowald_1967_so_metastable.n31_i33 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n31_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i34  sha256:851b12f09098f1fb
-/-- Atlas table cell `mahowald_1967_so_metastable.n31_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i34  sha256:1aa8d039b3f47800
+/-- Atlas table cell `mahowald_1967_so_metastable.n31_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n31_i34 :
@@ -5071,8 +5071,8 @@ theorem mahowald_1967_so_metastable.n31_i34 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n31_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i35  sha256:ba7bf9d9db540a89
-/-- Atlas table cell `mahowald_1967_so_metastable.n31_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i35  sha256:49c192e47f57db79
+/-- Atlas table cell `mahowald_1967_so_metastable.n31_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n31_i35 :
@@ -5081,8 +5081,8 @@ theorem mahowald_1967_so_metastable.n31_i35 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n31_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i36  sha256:cadb2180e2d48370
-/-- Atlas table cell `mahowald_1967_so_metastable.n31_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i36  sha256:e04312c498cf9354
+/-- Atlas table cell `mahowald_1967_so_metastable.n31_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n31_i36 :
@@ -5091,8 +5091,8 @@ theorem mahowald_1967_so_metastable.n31_i36 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n31_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i31  sha256:30e554fc67f18fbf
-/-- Atlas table cell `mahowald_1967_so_metastable.n32_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i31  sha256:c5936ee343a987b0
+/-- Atlas table cell `mahowald_1967_so_metastable.n32_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n32_i31 :
@@ -5101,8 +5101,8 @@ theorem mahowald_1967_so_metastable.n32_i31 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n32_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i32  sha256:c1b5f0213559a8b5
-/-- Atlas table cell `mahowald_1967_so_metastable.n32_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i32  sha256:bf80a49e54019ecb
+/-- Atlas table cell `mahowald_1967_so_metastable.n32_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n32_i32 :
@@ -5111,8 +5111,8 @@ theorem mahowald_1967_so_metastable.n32_i32 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n32_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i33  sha256:573533686444ad77
-/-- Atlas table cell `mahowald_1967_so_metastable.n32_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i33  sha256:8391b0550ea0d0da
+/-- Atlas table cell `mahowald_1967_so_metastable.n32_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n32_i33 :
@@ -5121,8 +5121,8 @@ theorem mahowald_1967_so_metastable.n32_i33 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n32_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i34  sha256:9b9d8d58ccb8ff9f
-/-- Atlas table cell `mahowald_1967_so_metastable.n32_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i34  sha256:ba4e2f12bdf6d02f
+/-- Atlas table cell `mahowald_1967_so_metastable.n32_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/24 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n32_i34 :
@@ -5131,8 +5131,8 @@ theorem mahowald_1967_so_metastable.n32_i34 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n32_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i35  sha256:f040b68a85f22cad
-/-- Atlas table cell `mahowald_1967_so_metastable.n32_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i35  sha256:8db5bdb3f4370e98
+/-- Atlas table cell `mahowald_1967_so_metastable.n32_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n32_i35 :
@@ -5141,8 +5141,8 @@ theorem mahowald_1967_so_metastable.n32_i35 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n32_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i36  sha256:acf9e683ab6a4e6c
-/-- Atlas table cell `mahowald_1967_so_metastable.n32_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i36  sha256:5aa8becba735a449
+/-- Atlas table cell `mahowald_1967_so_metastable.n32_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n32_i36 :
@@ -5151,8 +5151,8 @@ theorem mahowald_1967_so_metastable.n32_i36 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n32_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n33_i32  sha256:cb012925af6c31ff
-/-- Atlas table cell `mahowald_1967_so_metastable.n33_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n33_i32  sha256:9d26d72eba7831d3
+/-- Atlas table cell `mahowald_1967_so_metastable.n33_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n33_i32 :
@@ -5161,8 +5161,8 @@ theorem mahowald_1967_so_metastable.n33_i32 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n33_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n33_i33  sha256:287e5e13f224b691
-/-- Atlas table cell `mahowald_1967_so_metastable.n33_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n33_i33  sha256:c8f8f3c99570eef9
+/-- Atlas table cell `mahowald_1967_so_metastable.n33_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n33_i33 :
@@ -5171,8 +5171,8 @@ theorem mahowald_1967_so_metastable.n33_i33 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n33_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n33_i34  sha256:b0b2863b149c4ef2
-/-- Atlas table cell `mahowald_1967_so_metastable.n33_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n33_i34  sha256:7f12af58d9208238
+/-- Atlas table cell `mahowald_1967_so_metastable.n33_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n33_i34 :
@@ -5181,8 +5181,8 @@ theorem mahowald_1967_so_metastable.n33_i34 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n33_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n33_i35  sha256:c29b060d83d5c5d4
-/-- Atlas table cell `mahowald_1967_so_metastable.n33_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n33_i35  sha256:4e389df9ccf2ccef
+/-- Atlas table cell `mahowald_1967_so_metastable.n33_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n33_i35 :
@@ -5191,8 +5191,8 @@ theorem mahowald_1967_so_metastable.n33_i35 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n33_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n33_i36  sha256:6dde9c6dcd24e932
-/-- Atlas table cell `mahowald_1967_so_metastable.n33_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n33_i36  sha256:5f8a02cce8c05c40
+/-- Atlas table cell `mahowald_1967_so_metastable.n33_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n33_i36 :
@@ -5201,8 +5201,8 @@ theorem mahowald_1967_so_metastable.n33_i36 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n33_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n34_i33  sha256:260c8fec3a8d0199
-/-- Atlas table cell `mahowald_1967_so_metastable.n34_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n34_i33  sha256:0b781466f863088a
+/-- Atlas table cell `mahowald_1967_so_metastable.n34_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n34_i33 :
@@ -5211,8 +5211,8 @@ theorem mahowald_1967_so_metastable.n34_i33 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n34_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n34_i34  sha256:8f74190c3bc27987
-/-- Atlas table cell `mahowald_1967_so_metastable.n34_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n34_i34  sha256:054f76254765cfec
+/-- Atlas table cell `mahowald_1967_so_metastable.n34_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n34_i34 :
@@ -5221,8 +5221,8 @@ theorem mahowald_1967_so_metastable.n34_i34 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n34_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n34_i35  sha256:95a18f843f40f0ea
-/-- Atlas table cell `mahowald_1967_so_metastable.n34_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n34_i35  sha256:09bd0ab69cf0305f
+/-- Atlas table cell `mahowald_1967_so_metastable.n34_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n34_i35 :
@@ -5231,8 +5231,8 @@ theorem mahowald_1967_so_metastable.n34_i35 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n34_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n34_i36  sha256:d13ffd2e3d129502
-/-- Atlas table cell `mahowald_1967_so_metastable.n34_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n34_i36  sha256:8323740c11d53630
+/-- Atlas table cell `mahowald_1967_so_metastable.n34_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n34_i36 :
@@ -5241,8 +5241,8 @@ theorem mahowald_1967_so_metastable.n34_i36 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n34_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n35_i34  sha256:c76d01843388f86b
-/-- Atlas table cell `mahowald_1967_so_metastable.n35_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n35_i34  sha256:f87db9d094b39efc
+/-- Atlas table cell `mahowald_1967_so_metastable.n35_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n35_i34 :
@@ -5251,8 +5251,8 @@ theorem mahowald_1967_so_metastable.n35_i34 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n35_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n35_i35  sha256:b6ea0661c2a33b17
-/-- Atlas table cell `mahowald_1967_so_metastable.n35_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n35_i35  sha256:063abea6534f286c
+/-- Atlas table cell `mahowald_1967_so_metastable.n35_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n35_i35 :
@@ -5261,8 +5261,8 @@ theorem mahowald_1967_so_metastable.n35_i35 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n35_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n35_i36  sha256:52e636eaf81e3fd4
-/-- Atlas table cell `mahowald_1967_so_metastable.n35_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n35_i36  sha256:0621e059fe3796b9
+/-- Atlas table cell `mahowald_1967_so_metastable.n35_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n35_i36 :
@@ -5271,8 +5271,8 @@ theorem mahowald_1967_so_metastable.n35_i36 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n35_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n36_i35  sha256:6502da9eede762fc
-/-- Atlas table cell `mahowald_1967_so_metastable.n36_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n36_i35  sha256:f81b82160f555357
+/-- Atlas table cell `mahowald_1967_so_metastable.n36_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n36_i35 :
@@ -5281,8 +5281,8 @@ theorem mahowald_1967_so_metastable.n36_i35 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n36_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n36_i36  sha256:9f11e7f102896861
-/-- Atlas table cell `mahowald_1967_so_metastable.n36_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n36_i36  sha256:016f7cb51e2e56fd
+/-- Atlas table cell `mahowald_1967_so_metastable.n36_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n36_i36 :
@@ -5291,8 +5291,8 @@ theorem mahowald_1967_so_metastable.n36_i36 :
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n36_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n37_i36  sha256:8cf6e314a625c912
-/-- Atlas table cell `mahowald_1967_so_metastable.n37_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36, from stunted projective spaces (Mahowald 1967).
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n37_i36  sha256:02fcaf1aea34f198
+/-- Atlas table cell `mahowald_1967_so_metastable.n37_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n37_i36 :

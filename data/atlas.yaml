@@ -33584,7 +33584,7 @@ tables:
       - {target: {n: 27}, source: {i: 29}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
   - id: mahowald_1967_so_metastable
     atlas: classical_so
-    title: '$\pi_i(\operatorname{SO}(n))$ in degrees 30 to 36, from stunted projective spaces (Mahowald 1967)'
+    title: '$\pi_i(\operatorname{SO}(n))$ in degrees 30 to 36 (Mahowald 1967)'
     base: {id: integral}
     level: sections
     group_kind: abelian
