@@ -25955,7 +25955,7 @@ tables:
       - {target: {n: 8}, source: {i: 15}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
   - id: mimura_toda_1991_e7_e8_low
     atlas: exceptional
-    title: '$E_7$ in degrees 12 to 15 and $E_8$ in degrees 16 to 22 (Mimura–Toda 1991)'
+    title: '$E_7$ in degrees 12–15 and $E_8$ in degrees 16–22 (Mimura–Toda 1991)'
     base: {id: integral}
     level: sections
     group_kind: abelian
