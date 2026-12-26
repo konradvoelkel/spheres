@@ -266,7 +266,7 @@ export function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
     DRAWER,
     `<script type="application/json" id="cite-data">${citeData(a, pg)}</script>`,
     items.map(itemTemplate).join("\n"),
-    notes.map((id) => (PROBLEMS_BY_ID[id] ? problemTemplate(id) : noteTemplate(id))).join("\n"),
+    notes.map((id) => (PROBLEMS_BY_ID[id] ? problemTemplate(id) : noteTemplate(id, home))).join("\n"),
     errata.map(erratumTemplate).join("\n"),
   ].join("\n");
 }

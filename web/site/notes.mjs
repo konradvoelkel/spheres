@@ -99,14 +99,18 @@ export function whyHtml(atlas, source) {
 }
 // In the drawer a note shows its title and first sentence; the rest opens on demand (the same notes sit on several
 // cells, k = 3, 7, 11, 15, 19: UX review 2026-12-04). The notes page shows them in full.
-export function noteTemplate(id) {
+// On the home page (`brief`) a long note keeps only its first sentence and the link: in full the notes made half the page.
+const BRIEF_FROM = 1500;
+export function noteTemplate(id, brief = false) {
   const n = NOTES_BY_ID[id];
-  const [first, rest] = splitFirstSentence(n.text);
+  const [first, whole] = splitFirstSentence(n.text);
+  const short = brief && whole.length > BRIEF_FROM;
+  const rest = short ? "" : whole;
   return (
     `<template id="note-${id}" data-kind="${esc(n.kind)}"><details class="note"><summary><strong>` +
     `${inline(n.title, n.id)}</strong> ` +
     `${verifBadge(n.verification)}<span class="note-first">${inline(first, n.id)}</span></summary>` +
-    `${rest ? `<p>${inline(rest, n.id)}</p>` : ""}${essayLink(n.id)}${citeList(n.citations, n.id)}` +
-    `<p><a href="${noteUrl(id)}">The note on a page of its own →</a></p></details></template>`
+    `${rest ? `<p>${inline(rest, n.id)}</p>` : ""}${essayLink(n.id)}${short ? "" : citeList(n.citations, n.id)}` +
+    `<p><a href="${noteUrl(id)}">${short ? "The whole note with its sources, on a page of its own" : "The note on a page of its own"} →</a></p></details></template>`
   );
 }
