@@ -7439,6 +7439,19 @@ references:
     url: https://www.math.stonybrook.edu/~dennis/publications/PDF/DS-pub-0121.pdf
     read: >-
       Read: pp. 34, 103–105 and 232.
+  - id: BerrickCohenWongWu2006
+    type: article
+    authors: [A. J. Berrick, F. R. Cohen, Y. L. Wong, J. Wu]
+    title: Configurations, braids, and homotopy groups
+    year: 2006
+    venue: Journal of the American Mathematical Society
+    volume: '19'
+    pages: 265–326
+    doi: 10.1090/S0894-0347-05-00507-2
+    contains: >-
+      Theorem 1.2: for $n\geq5$ the group $\pi_{n-1}(S^2)$ is the cokernel of the map from the Brunnian braids with $n$ strands of the disk to those of the sphere, and the kernel is the group of Brunnian braids of the sphere with $n+1$ strands. § 7: small numbers of strands, with braids for the powers of $\eta$.
+    read: >-
+      Read: the introduction and pp. 313–322 (§§ 7.2 to 8.5). The proofs in §§ 3 to 6 were not checked.
   - id: CohenWu2008
     type: incollection
     authors: [Frederick R. Cohen, Jie Wu]
@@ -7452,7 +7465,7 @@ references:
     contains: >-
       Theorem 6.4: for $k\geq4$ the group $\pi_k(S^2)$ is the cokernel of the map from the Brunnian braids of the plane to those of the sphere, with $k+1$ strands.
     read: >-
-      Read as arXiv v1, which has the pages of the printed version: pp. 169, 174, 179–184 and 187–188. The proof of Theorem 6.4 is in a paper of Berrick, Cohen, Wong and Wu (2006), which was not read.
+      Read as arXiv v1, which has the pages of the printed version: pp. 169, 174, 179–184 and 187–188. The proof of Theorem 6.4 is in the paper of Berrick, Cohen, Wong and Wu (2006).
   - id: CohenWu2011
     type: article
     authors: [Frederick R. Cohen, Jie Wu]
@@ -57425,6 +57438,28 @@ errata:
       basis: atlas
     atlas_choice: 'The essay on braids does not use the formula. Its braids $x_1$, $x_2$ agree with cases (1) and (2).'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'p. 174 read on the page image'}
+    added: '2026-12-26'
+  - id: berrick_cohen_wong_wu_2006_five_strands
+    kind: misprint
+    title: 'Berrick–Cohen–Wong–Wu 2006, § 7.4: the first factor of the braid of $\eta^2$'
+    statement: >-
+      The word $[[\hat z_0\hat z_1,\hat z_2],[\hat z_0,\hat z_1\hat z_2]]$ is written out in the elementary braids $\delta_i$. The factor $\hat z_0\hat z_1$ appears as $\delta_0^3\delta_1$. This is not a pure braid, while $\hat z_0$ and $\hat z_1$ are.
+    correction:
+      ref: BerrickCohenWongWu2006
+      place: '§ 7.4 (p. 318), the first braid with five strings'
+      printed: '$\delta_0^3\delta_1$'
+      correct: '$\delta_0^3\delta_1^2\delta_0^{-1}$'
+    sources:
+      - {ref: BerrickCohenWongWu2006, locator: '§ 7.4 (p. 318)', says: '$[[\delta_0^3\delta_1,\delta_0\delta_1\delta_2^2\delta_1^{-1}\delta_0^{-1}],[\delta_0^2,\delta_0\delta_1^3\delta_2^2\delta_1^{-1}\delta_0^{-1}]]$'}
+    resolution:
+      state: resolved
+      text: >-
+        The paper has $\beta(\hat z_0)=\delta_0^2$ and $\beta(\hat z_1)=\delta_0\delta_1^2\delta_0^{-1}$. The product is $\delta_0^3\delta_1^2\delta_0^{-1}$. The other three factors agree with these formulas.
+      by:
+        - {ref: BerrickCohenWongWu2006, locator: 'before Proposition 7.2.2 (p. 314)'}
+      basis: atlas
+    atlas_choice: 'The essay on braids uses the second word of the same page, $[[\hat z_0,\hat z_1\hat z_2],[\hat z_0,\hat z_1]]$, whose braid is printed right.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'pp. 314 and 318 read on the page'}
     added: '2026-12-26'
 efforts:
   - id: mathlib_homotopy_group

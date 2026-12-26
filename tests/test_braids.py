@@ -144,3 +144,21 @@ def test_level_four() -> None:
     )
     assert order == prod((2, 24))
     assert 1 + (order // 2) // 6 == 5
+
+
+def test_the_braid_of_eta_squared_needs_all_strands():
+    """[[z0, z1 z2], [z0, z1]] with z0 z1 z2 z3 = 1: each strand taken away leaves the trivial walk; the word itself is not trivial."""
+
+    def times(*ws: Word) -> Word:
+        return reduced(tuple(x for w in ws for x in w))
+
+    def bracket(a: Word, b: Word) -> Word:
+        return times(inverse(a), inverse(b), a, b)
+
+    def eta2(z0: Word, z1: Word, z2: Word) -> Word:
+        return bracket(bracket(z0, times(z1, z2)), bracket(z0, z1))
+
+    a, b, c = (1,), (2,), (3,)
+    assert eta2(a, b, c) != ()
+    assert eta2((), b, c) == eta2(a, (), c) == eta2(a, b, ()) == ()
+    assert eta2(a, b, times(inverse(b), inverse(a))) == ()  # z3 = 1
