@@ -613,6 +613,10 @@ Each argument of our own named here was read by a second instance of Claude with
 - **`baer_orders_narrowed_stems_36_50`**: Baer's twelve ranges read in Tables 2 and 3 of arXiv 2609.23984v1, rendered; the narrowing is our own argument, repeated by `tests/test_baer_counting.py`.
 - **Efforts**: 46 partly unconfirmed records read again on their public pages, 39 settled; open pull requests to mathlib as of that day; two of the four new records unconfirmed (reasons in their notes).
 
+## Log, 2026-12-26 (Claude: a table of Mahowald invariants)
+
+- Erratum `zhang_zhang_2026_table_1_filtrations`. **Zhang–Zhang** (arXiv 2510.05062v2): Table 1, p. 3 on the page image; Definition 2.3 (p. 5) and Proposition 3.1 (p. 9), text layer. **Behrens**, Some root invariants at the prime 2 (arXiv math/0507183v2), §10, p. 29, text layer: $r$ for $Ph_1^2$, $h_0^3h_4^2$ for $Ph_2$. The comparison of filtrations is ours. Not checked: the other rows, and the right entry for $\eta^2\rho_{15}$.
+
 ## Log, 2026-12-26 (Claude: the addendum to Mahowald's bo-resolutions)
 
 - Technique `bo_resolution`: its note quoted the bound $6s>t+12$ of Mahowald's Theorem 1.1(c) of 1981. The addendum (Pacific J. Math. 111, 1984, PDF from Mathematical Sciences Publishers; p. 118 on the

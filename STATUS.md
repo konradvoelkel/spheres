@@ -18,11 +18,11 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Rules | 72 |
 | Maps | 70 |
 | Map rules | 119 |
-| References | 344 (4 not yet seen) |
+| References | 346 (4 not yet seen) |
 | Techniques | 33 |
 | Notes | 92 (numerology 41, interpretation 31, beyond 20) |
 | Problems | 23 (proved 9, partly 7, open 6, refuted 1) |
-| Errata | 135 (resolved 130, open 5) |
+| Errata | 136 (resolved 131, open 5) |
 | Efforts | 123 (formalization 99, tool 24; 9 partly unconfirmed) |
 | Formalization targets | 19 |
 | Lean statements | 4934 generated; 386 items without a statement (spectrum 229, localized 42, symbol 33, map 26, exceptional 23, c2_group 21, index 6, bound 2, direct_sum 2, qualifier 2); 650 open values, counted as open |
@@ -40,7 +40,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | Maps | 70 | 0 |
 | Notes | 88 | 4 |
 | Problems | 23 | 0 |
-| Errata | 135 | 0 |
+| Errata | 136 | 0 |
 <!-- status-numbers:end -->
 
 ## What exists

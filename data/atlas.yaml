@@ -7329,6 +7329,24 @@ references:
       All groups there are 2-primary components.
     read: >-
       Read in a scan: pp. 90–98 and 100–103 (§§5–7, symplectic and unitary groups), Tables II and III (pp. 106–107) and the corrigenda (p. 111).
+  - id: Behrens2007Root
+    type: article
+    authors: [Mark Behrens]
+    title: Some root invariants at the prime 2
+    year: 2007
+    venue: Geometry & Topology Monographs 10
+    pages: 1–40
+    arxiv: math/0507183
+    read: >-
+      Read: §4 (pp. 9–10), the values on powers of 2 (p. 23), pp. 28–30 of §10 on the elements up to stem 11, and Theorem 11.1 (p. 30). The proofs were not read.
+  - id: ZhangZhang2026Mahowald
+    type: preprint
+    authors: [Kaixu Zhang, Dongming Zhang]
+    title: Computations of classical Mahowald invariants at prime 2
+    year: 2026
+    arxiv: '2510.05062'
+    read: >-
+      Read as arXiv v2 (20 Jun 2026): Table 1 (pp. 2–4), Definition 2.3 (p. 5) and the statement of Proposition 3.1 (p. 9). The proofs were not read.
   - id: Yokota2009
     type: preprint
     authors: [Ichiro Yokota]
@@ -36751,10 +36769,10 @@ element_tables:
       - {of: '\iota_{17}', target: {n: 8}, source: {i: 15}, equals: '2\sigma_8+7E\sigma''', locator: '(5.16), p. 50', note: 'the Whitehead product $[\iota_8,\iota_8]=\pm(2\sigma_8-E\sigma'')$, and $E\sigma''$ has order 8'}
     composites:
       - {of: ['\eta_3', '\eta_4^2'], target: {n: 3}, source: {i: 6}, equals: '2\nu''', locator: '(5.3), p. 40'}
-      - {of: ['\eta_4', '\eta_5^2'], target: {n: 4}, source: {i: 7}, equals: '2E\nu''', locator: '(5.3), p. 40', note: 'the suspension of the line before'}
+      - {of: ['\eta_4', '\eta_5^2'], target: {n: 4}, source: {i: 7}, equals: '2E\nu''', locator: '(5.3), p. 40'}
       - {of: ['\eta_5', '\eta_6^2'], target: {n: 5}, source: {i: 8}, equals: '4\nu_5', locator: '(5.5), p. 42'}
       - {of: ['\eta_3', '\nu_4'], target: {n: 3}, source: {i: 7}, equals: '\nu''\eta_6', locator: '(5.9), p. 44'}
-      - {of: ['\eta_4', '\nu_5'], target: {n: 4}, source: {i: 8}, equals: 'E\nu''\eta_7', locator: '(5.9), p. 44', note: 'the suspension of the line before'}
+      - {of: ['\eta_4', '\nu_5'], target: {n: 4}, source: {i: 8}, equals: 'E\nu''\eta_7', locator: '(5.9), p. 44'}
       - {of: ['\eta_5', '\nu_6'], target: {n: 5}, source: {i: 9}, equals: '0', locator: '(5.9), p. 44', note: 'so also on every later sphere'}
       - {of: ['\nu_6', '\eta_9'], target: {n: 6}, source: {i: 10}, equals: '0', locator: '(5.9), p. 44', note: 'so also on every later sphere'}
     elements:
@@ -54347,6 +54365,41 @@ errata:
       basis: source
     atlas_choice: 'The atlas has no table of these rings.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'p. 420 read on the page image'}
+    added: '2026-12-26'
+  - id: zhang_zhang_2026_table_1_filtrations
+    kind: error
+    title: 'Zhang–Zhang, Table 1: three algebraic Mahowald invariants in the wrong filtration'
+    statement: >-
+      The algebraic Mahowald invariant of a class in $\operatorname{Ext}^{s}$ is a coset in $\operatorname{Ext}^{s}$, with the same $s$ (Definition 2.3 of the paper). Three entries of the column $M_{alg}$ in Table 1 have another $s$. The class $Ph_1^2$ has $s=6$, but
+      $d_0^2$ has $s=8$. The class $Ph_2$ has $s=5$, but $h_2^2g$ has $s=6$. The element $\eta^2\rho_{15}$ is detected by $h_1Pc_0$ with $s=8$, but $h_1^2g_2$ has $s=6$. For the first two Behrens gives $r$ and $h_0^3h_4^2$, with $s=6$ and $s=5$. For the third we do not know the right entry.
+    correction:
+      ref: ZhangZhang2026Mahowald
+      place: 'Table 1, column $M_{alg}(\alpha)$, rows $\{Ph_1^2\}$, $\{Ph_2\}$ and $\eta^2\rho_{15}$ (v2, p. 3)'
+      printed: '$d_0^2$; $h_2^2g$; $h_1^2g_2$'
+      correct: '$r$; $h_0^3h_4^2$; the third entry is not known to us'
+    sources:
+      - {ref: ZhangZhang2026Mahowald, locator: 'Definition 2.3 (v2, p. 5)', says: 'the invariant of a class in $\operatorname{Ext}^{s,t}$ lies in $\operatorname{Ext}^{s,t+N-1}$'}
+      - {ref: ZhangZhang2026Mahowald, locator: 'Table 1 (v2, p. 3)', says: '$d_0^2$, $h_2^2g$ and $h_1^2g_2$ in the three rows'}
+      - {ref: Behrens2007Root, locator: '§10 (p. 29)', says: '$r$ is an algebraic root invariant of $Ph_1^2$, and $h_0^3h_4^2$ one of $Ph_2$'}
+    about:
+      - {atlas: classical_stable, source: {k: 10}}
+      - {atlas: classical_stable, source: {k: 11}}
+      - {atlas: classical_stable, source: {k: 17}}
+    resolution:
+      state: resolved
+      text: >-
+        That the three entries cannot stand follows from the filtrations. The values $\kappa^2$ and $\nu^2\bar\kappa$ of the first two rows in homotopy are not affected: they are Behrens's, by another way. The value $\eta^2\bar\kappa_2$ of the third row is taken from its algebraic entry by
+        Proposition 3.1 (p. 9), so it has no proof there at present. We do not say that it is wrong.
+      by:
+        - {ref: Behrens2007Root, locator: '§10 (p. 29)'}
+      basis: atlas
+    atlas_choice: 'No group of the atlas depends on the table.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Page 3 of the preprint read on the page image, Definition 2.3 and Proposition 3.1 in the text layer; Behrens in the text layer of the arXiv version. The filtrations of the classes are the usual ones and agree with our table of Ext. The proofs of both papers were not checked.
     added: '2026-12-26'
   - id: adams_1966_bracket_j3_2j3_12
     kind: misprint
