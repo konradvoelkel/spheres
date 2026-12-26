@@ -2010,6 +2010,16 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 - **Compared at every build**: the groups of the split exceptional forms with weight 0 of `c2_exceptional`, where both are known. The build fails if they differ.
 - **Links** from the pages of the compact groups and of the groups with an involution, and from `/maps/`. No entry in the menu.
 
+### 13.60 Our own values for the split groups
+
+- **What they are.** Many values of `motivic_sl`, `motivic_sp`, `motivic_spin` and `motivic_exceptional` beyond the first unstable sheaf, and $\pi_3(S^{3,2})$ in weights 4 to 6, are stated by no source. They have `conclusion: atlas` (§13.43) and a verification note that says what was read and who
+  went through the argument: another session of Claude, no mathematician. The proofs are public: `research/motivic-groups-proofs.md`, and `research/motivic-groups-odd-primes.md` for the values away from small primes.
+- **Level.** `citation_checked` if every cited statement was read at its locator. The tables `*_away_from_*` are `unverified`, because their proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.
+- **Preprints as inputs** are named in the citations: most values in characteristic $0$ rest on Asok–Bachmann–Hopkins, the tables over nonreal fields on Bachmann–Hopkins, the comparison with $\pi_a(\operatorname{SU}(n))$ on Bachmann–Engelmann–Mattis.
+- **Away from small primes.** The tables are the output of `scripts/odd_prime_rule.py`, which reads the layers off the degrees of the group; `tests/test_odd_prime_rule.py` compares them. A cell with an integral value over the same bases has no row in them. The symbols `Hsheaf`, `Hsheaf3`, `Hsheaf5`,
+  `Hsheaf7` are the sheaves of motivic cohomology, integral and with coefficients.
+- **Not in the data**, since the schema has no form for them: a value known only by its layers, a splitting of a space after inverting primes. Both are in the notes.
+
 ---
 
 ## 14. Contributions and moderation

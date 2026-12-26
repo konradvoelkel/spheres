@@ -5,6 +5,10 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- **New values for the split groups as motivic spaces, by proofs of our own.** In characteristic $0$, 120 of the 654 open cells of $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$, $\operatorname{Spin}_n$, $G_2$ to $E_8$ and $S^{3,2}$ get a value, and 221 more a value away from some small primes:
+  the second unstable sheaf of $\operatorname{SL}_n$ and $\operatorname{Sp}_{2n}$ in high weights, $\pi_2$, $\pi_3$ and $\pi_4$ of $F_4$, $E_6$, $E_7$ and $E_8$ in most weights, and a rule that reads the odd-primary part off the degrees of the group. Nobody outside the project has read the proofs, and many use recent
+  preprints; each value says so. The proofs: `research/motivic-groups-proofs.md`, `research/motivic-groups-odd-primes.md`.
+- **Suslin's conjecture**: $\mathbf{S}_n=\KM_n/(n-1)!$, after Röndigs for $n=4$ and a preprint of Feng, Yang and Yin in general; so $\pi_{n-1}(\operatorname{SL}_n)$ for odd $n$ and $\pi_2(G_2)$ have no undetermined term any more. An unclear step in Röndigs's proof is on the Corrections page.
 - **Correction: $\pi_{m-2}(\operatorname{Spin}_{2m-1})$ for even $m$.** The atlas followed Proposition A.3 of Wendt (2018), whose second sheaf is $\KM_m/2$, not $\KMW_m/2$. In weights above $m$ the group is $0$ (it was given as $\W/2$ for $m\equiv2$ modulo $4$), in weight $m$ it is $\mathbb{Z}/2$, now for every even $m\geq6$.
 - **118 more unstable groups, of which only the order was known**: 57 just before the stable range in the stems 35 to 87 (after Thomeier, 1966), among them the three next to the Kervaire class in stem 62, and 61 at the prime 3 in the stems 58 to 78
   (after Toda, 2003). 70 of them are conclusions of ours that nobody has refereed, and say so. And 52 more orders at 2, for spheres from $S^{36}$ on, after Baer (2026).
