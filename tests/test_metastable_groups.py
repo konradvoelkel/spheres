@@ -1,4 +1,4 @@
-"""`metastable_groups_stems_51_89` and `metastable_stabilization_iso`: the stable group plus K (research/unstable-groups-plan.md §9)."""
+"""`metastable_groups_stems_51_89`, `metastable_groups_stems_69_87` and `metastable_stabilization_iso`: the stable group plus K (research/unstable-groups-plan.md §9)."""
 
 import re
 import sys
@@ -58,7 +58,10 @@ def odd(group: Counter[int]) -> Counter[int]:
 def test_each_group_is_the_stable_one_plus_k() -> None:
     stable = stable_groups()
     checked = 0
-    for cell in TABLES["metastable_groups_stems_51_89"]["cells"]:
+    for cell in (
+        *TABLES["metastable_groups_stems_51_89"]["cells"],
+        *TABLES["metastable_groups_stems_69_87"]["cells"],
+    ):
         n = cell["target"]["n"]
         s = cell["source"]["i"] - n
         if s + 1 - n not in mg.KERNEL:
@@ -69,7 +72,7 @@ def test_each_group_is_the_stable_one_plus_k() -> None:
         got = orders(cell["value"]["plain"])
         assert any(got == g + extra for g in stable[s]), (n, s)
         checked += 1
-    assert checked == 180
+    assert checked == 236
 
 
 def test_k_from_ext_of_projective_spaces() -> None:

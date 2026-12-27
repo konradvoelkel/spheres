@@ -1,4 +1,4 @@
-"""The twelve orders that narrow Baer's, each counted again from the orders in the atlas: eight are in table `baer_orders_narrowed_stems_36_50`, four are orders of groups in `unstable_groups_stems_33_50`.
+"""The twelve orders that narrow Baer's, each counted again from the orders in the atlas: five are in table `baer_orders_narrowed_stems_36_50`, seven are orders of groups in `unstable_groups_stems_33_50`.
 
 Exponents e of the order 2^e of the 2-primary part. A sum adds them; A -> B -> C exact at B gives e(B) <= e(A) + e(C); and for
 A -> B -> C exact at B, e(A) >= e(B) - e(C).
@@ -29,6 +29,9 @@ RANGES = {
     (8, 45): (9, 12),
     (8, 46): (17, 19),
     (21, 70): (5, 6),
+    (2, 52): (5, 6),
+    (4, 53): (11, 12),
+    (20, 69): (6, 7),
 }
 
 
@@ -107,4 +110,4 @@ def test_the_narrower_order_is_the_one_shown() -> None:
             ]
             assert widths[:1] == sorted(widths)[:1]
             seen += len(widths) > 1
-    assert seen >= 8
+    assert seen >= 5

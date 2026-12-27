@@ -2545,6 +2545,15 @@ vocabularies:
         base (the field, or $\mathbb{Z}$ over $\operatorname{Spec}\mathbb{Z}$): rational motivic
         cohomology $H^{2i-j}(-,\mathbb{Q}(i))$. Used for rationalized values only.
 references:
+  - id: MillerPriddy1978
+    type: incollection
+    authors: [Haynes R. Miller, Stewart B. Priddy]
+    title: On $G$ and the stable Adams conjecture
+    year: 1978
+    venue: 'Geometric Applications of Homotopy Theory II, Lecture Notes in Mathematics 658, Springer'
+    pages: 331–348
+    read: >-
+      Read from a scan: pp. 341 and 342 on the page images. The book of Snaith that is cited there for $KO^*(C)=0$ was not read.
   - id: Amelotte2017
     type: preprint
     authors: [Steven Amelotte]
@@ -31417,6 +31426,93 @@ tables:
       - {target: {n: 81}, source: {i: 170}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}}
       - {target: {n: 82}, source: {i: 171}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: '(Z/2)^5 + Z/4'}}
       - {target: {n: 83}, source: {i: 172}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+  - id: metastable_groups_stems_69_87
+    atlas: classical_unstable
+    title: More groups near the stable range, stems 69 to 87
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      The integral groups $\pi_{n+s}(S^n)$ for 56 pairs $(n,s)$ with $69\le s\le87$ and $6\le s-n\le12$. As in `metastable_groups_stems_51_89`, each is at 2 the sum $\pi^s_s\oplus K$, $K$ the part that dies stably. This is our conclusion, and nobody outside has refereed it. In the stems 82 and 84 to 87 the stable group is itself a conclusion of the atlas.
+    sketch: >-
+      Notation and steps (1), (2), (4) and (5) as in `metastable_groups_stems_51_89`. There some stable classes of low filtration could not be lifted to $S^n$ by hand. **The new step.** Let $x\in\pi^s_s$ go to $0$ in the $K(1)$-local sphere, and let $\varphi(x)\in\pi^s_s(P_n)$ be the obstruction to a lift. Then $\varphi(x)$ goes to $0$ in $\pi_sL_{K(1)}P_n$. For $\varphi$ is induced by a map of spaces $QS^0\to QP_n$; $x$ lifts to the fibre $C$ of the unit map from $QS^0$ to the space of the image of $J$; and $KO^*(C)=0$, so every map from $C$ to the infinite loop space of a $K(1)$-local spectrum is null. If $x$ lifts to $S^{n+1}$, then $\varphi(x)$ comes from the bottom cell, as $i_*\beta$ with $\beta\in\pi^s_{s-n}$. For $s-n\le12$ the group $\pi^s_{s-n}$ consists of the image of $J$ with the classes $\mu$ and $\eta\mu$, and of $\nu^2$, $\epsilon$ and $\eta\epsilon$; by $KO_*(P_n)$ most $i_*\beta$ are not $0$ locally, so they are no obstruction to such an $x$. What is left are places where $x$ is a bracket that exists on $S^n$, or where its algebraic Hopf invariant is $0$: the classes $p_1$ (stem 70) and $h_2h_4h_6$ (stem 81). An element of the image of $J$ or a $\mu$ lifts as before. **Larger spheres.** If $\pi_{n+s}(S^n)\to\pi^s_s$ has a section, so it has on every larger sphere: suspend the section. Four of the groups come from this alone.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+      - {id: ehp_spectral_sequence, role: primary}
+      - {id: toda_brackets, role: contributory}
+    citations:
+      - {ref: Mahowald1967Metastable, locator: 'Theorem I (p. 1); Table 4.1 (pp. 6–7)', note: 'the exact sequence; the groups $K$'}
+      - {ref: MillerPriddy1978, locator: '§4, p. 342, diagram (8) and the proof of the Proposition', note: 'the fibre $C$ of the unit map, and $KO^*(C)=0$, stated there with reference to Snaith'}
+      - {ref: IsaksenWangXu2023, locator: 'Table 1 (pp. 6–7), Table 10 and Lemma 6.24', note: 'the stable stems; the classes that detect $\langle\alpha,2,\theta_5\rangle$'}
+      - {ref: LinWangXu2024Dataset, locator: S0_AdamsE2_ss.csv, note: 'the filtrations of the stable classes'}
+      - {ref: Serre1953, locator: 'Ch. IV, Corollaries 1 and 2 to Proposition 5 (p. 282)', note: 'n even, p odd'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The cited statements were read at their locators; the proofs behind them were not checked. That $\varphi$ is a map of spaces rests on the Goodwillie tower of the identity, whose second stage we know to be principal from memory and not from a page read for this. A second reading by another instance of Claude (2026-12-27), with programs of its own, gave a proof of the new step, found 52 of the groups again without the preprint and the periodicity that the first version used, and looked for a counterexample among the known groups; there is none, but few known groups test the step. The other four are due to the second reading and were checked by a program that applies the suspension step to all spheres; it agrees with 272 known groups. A test adds up the stable groups and $K$ again.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 57}, source: {i: 126}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 59}, source: {i: 128}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 60}, source: {i: 129}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/3', plain: '(Z/2)^7 + Z/3'}}
+      - {target: {n: 61}, source: {i: 130}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: '(Z/2)^5 + Z/4'}}
+      - {target: {n: 59}, source: {i: 130}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/27\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19\oplus\mathbb{Z}/37', plain: '(Z/2)^6 + Z/4 + Z/8 + Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37'}}
+      - {target: {n: 60}, source: {i: 131}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/27\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19\oplus\mathbb{Z}/37', plain: '(Z/2)^6 + Z/4 + Z/8 + Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37'}}
+      - {target: {n: 63}, source: {i: 136}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/8', plain: '(Z/2)^8 + Z/8'}}
+      - {target: {n: 64}, source: {i: 137}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^9 + Z/8 + Z/3'}}
+      - {target: {n: 63}, source: {i: 138}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/2 + Z/8 + Z/3 + Z/9'}}
+      - {target: {n: 64}, source: {i: 139}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/2 + Z/8 + Z/3 + Z/9'}}
+      - {target: {n: 65}, source: {i: 140}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/2 + Z/8 + Z/3 + Z/9'}}
+      - {target: {n: 66}, source: {i: 142}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7', plain: '(Z/2)^2 + Z/4 + Z/8 + Z/9 + Z/5 + Z/7'}}
+      - {target: {n: 66}, source: {i: 143}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}}
+      - {target: {n: 67}, source: {i: 144}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4', plain: '(Z/2)^8 + Z/4'}}
+      - {target: {n: 68}, source: {i: 145}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3', plain: '(Z/2)^9 + Z/4 + Z/3'}}
+      - {target: {n: 69}, source: {i: 146}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus(\mathbb{Z}/4)^{2}', plain: '(Z/2)^7 + (Z/4)^2'}}
+      - {target: {n: 66}, source: {i: 144}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/32\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^3 + (Z/4)^2 + Z/32 + (Z/3)^2'}}
+      - {target: {n: 67}, source: {i: 145}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + (Z/4)^2 + Z/32 + Z/3'}}
+      - {target: {n: 68}, source: {i: 146}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/4)^{3}\oplus\mathbb{Z}/64\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7', plain: '(Z/2)^3 + (Z/4)^3 + Z/64 + Z/3 + Z/9 + Z/7'}}
+      - {target: {n: 69}, source: {i: 147}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + (Z/4)^2 + Z/32 + Z/3'}}
+      - {target: {n: 70}, source: {i: 148}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3', plain: '(Z/2)^4 + (Z/4)^2 + Z/32 + Z/3'}}
+      - {target: {n: 67}, source: {i: 146}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11\oplus\mathbb{Z}/41', plain: '(Z/2)^7 + Z/4 + Z/32 + Z/3 + Z/25 + Z/11 + Z/41'}}
+      - {target: {n: 68}, source: {i: 147}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11\oplus\mathbb{Z}/41', plain: '(Z/2)^7 + Z/4 + Z/32 + Z/3 + Z/25 + Z/11 + Z/41'}}
+      - {target: {n: 69}, source: {i: 148}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11\oplus\mathbb{Z}/41', plain: '(Z/2)^7 + Z/4 + Z/32 + Z/3 + Z/25 + Z/11 + Z/41'}}
+      - {target: {n: 70}, source: {i: 149}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11\oplus\mathbb{Z}/41', plain: '(Z/2)^7 + Z/4 + Z/32 + (Z/3)^2 + Z/25 + Z/11 + Z/41'}}
+      - {target: {n: 71}, source: {i: 150}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11\oplus\mathbb{Z}/41', plain: '(Z/2)^9 + Z/4 + Z/32 + Z/3 + Z/25 + Z/11 + Z/41'}}
+      - {target: {n: 72}, source: {i: 151}, value: {latex: '(\mathbb{Z}/2)^{11}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11\oplus\mathbb{Z}/41', plain: '(Z/2)^11 + Z/4 + Z/32 + Z/3 + Z/25 + Z/11 + Z/41'}}
+      - {target: {n: 73}, source: {i: 153}, value: {latex: '(\mathbb{Z}/2)^{13}', plain: '(Z/2)^13'}}
+      - {target: {n: 74}, source: {i: 154}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^10 + Z/16 + Z/3 + Z/5'}}
+      - {target: {n: 73}, source: {i: 154}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^6 + Z/4 + (Z/8)^2 + (Z/3)^2'}}
+      - {target: {n: 74}, source: {i: 155}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^5 + (Z/4)^2 + Z/8 + (Z/3)^2'}}
+      - {target: {n: 70}, source: {i: 152}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/7', plain: '(Z/2)^6 + (Z/8)^2 + (Z/3)^2 + Z/7'}}
+      - {target: {n: 71}, source: {i: 153}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/7', plain: '(Z/2)^6 + (Z/8)^2 + Z/3 + Z/7'}}
+      - {target: {n: 72}, source: {i: 154}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/8)^{3}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9\oplus(\mathbb{Z}/7)^{2}', plain: '(Z/2)^6 + (Z/8)^3 + Z/3 + Z/9 + (Z/7)^2'}}
+      - {target: {n: 73}, source: {i: 155}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/7', plain: '(Z/2)^6 + (Z/8)^2 + Z/3 + Z/7'}}
+      - {target: {n: 74}, source: {i: 156}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/7', plain: '(Z/2)^6 + (Z/8)^2 + Z/3 + Z/7'}}
+      - {target: {n: 71}, source: {i: 154}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/49\oplus\mathbb{Z}/43', plain: '(Z/2)^3 + (Z/8)^2 + Z/9 + Z/5 + Z/49 + Z/43'}}
+      - {target: {n: 72}, source: {i: 155}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/49\oplus\mathbb{Z}/43', plain: '(Z/2)^3 + (Z/8)^2 + Z/9 + Z/5 + Z/49 + Z/43'}}
+      - {target: {n: 73}, source: {i: 156}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/49\oplus\mathbb{Z}/43', plain: '(Z/2)^3 + (Z/8)^2 + Z/9 + Z/5 + Z/49 + Z/43'}}
+      - {target: {n: 74}, source: {i: 157}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/49\oplus\mathbb{Z}/43', plain: '(Z/2)^3 + (Z/8)^2 + Z/3 + Z/9 + Z/5 + Z/49 + Z/43'}}
+      - {target: {n: 74}, source: {i: 158}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7', plain: '(Z/2)^5 + Z/8 + (Z/3)^2 + Z/9 + Z/7'}}
+      - {target: {n: 75}, source: {i: 159}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^7 + (Z/3)^2'}}
+      - {target: {n: 76}, source: {i: 160}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^10 + (Z/3)^2'}}
+      - {target: {n: 74}, source: {i: 159}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^6 + (Z/4)^2 + (Z/3)^2'}}
+      - {target: {n: 75}, source: {i: 160}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^7 + (Z/4)^2 + (Z/3)^2'}}
+      - {target: {n: 76}, source: {i: 161}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{3}', plain: '(Z/2)^8 + (Z/4)^2 + (Z/3)^3'}}
+      - {target: {n: 77}, source: {i: 162}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{3}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^6 + (Z/4)^3 + (Z/3)^2'}}
+      - {target: {n: 74}, source: {i: 160}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5', plain: '(Z/2)^4 + (Z/8)^2 + Z/16 + (Z/3)^2 + Z/5'}}
+      - {target: {n: 75}, source: {i: 161}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^4 + (Z/8)^2 + Z/16 + Z/3 + Z/5'}}
+      - {target: {n: 76}, source: {i: 162}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7', plain: '(Z/2)^4 + Z/4 + (Z/8)^2 + Z/32 + Z/3 + Z/9 + Z/5 + Z/7'}}
+      - {target: {n: 77}, source: {i: 163}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^4 + (Z/8)^2 + Z/16 + Z/3 + Z/5'}}
+      - {target: {n: 78}, source: {i: 164}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^5 + (Z/8)^2 + Z/16 + Z/3 + Z/5'}}
+      - {target: {n: 75}, source: {i: 162}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23', plain: '(Z/2)^6 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23'}}
+      - {target: {n: 76}, source: {i: 163}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23', plain: '(Z/2)^6 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23'}}
+      - {target: {n: 77}, source: {i: 164}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23', plain: '(Z/2)^6 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23'}}
+      - {target: {n: 78}, source: {i: 165}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23', plain: '(Z/2)^6 + Z/4 + Z/16 + (Z/3)^2 + Z/5 + Z/23'}}
   - id: metastable_groups_stems_61_67
     atlas: classical_unstable
     title: Groups near the stable range around θ₅, stems 61 to 67
@@ -31583,7 +31679,7 @@ tables:
       - {target: {n: 7}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
   - id: unstable_groups_stems_33_50
     atlas: classical_unstable
-    title: 2-primary groups from all spheres at once, stems 33 to 50
+    title: 2-primary groups from all spheres, stems 33 to 50
     base: {id: two_primary}
     level: sections
     group_kind: abelian
@@ -31591,9 +31687,9 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      **2-primary components, not the integral groups:** $\pi_{n+s}(S^n)\otimes\mathbb{Z}_{(2)}$ for 217 pairs $(n,s)$ with $33\le s\le50$. The orders are Baer's, except in twelve places where he leaves a range and the exact sequences leave one. His last page of the unstable Adams spectral sequence leaves several groups of that order; the maps between the spheres leave one. This is our conclusion, and nobody outside has refereed it.
+      **2-primary components, not the integral groups:** $\pi_{n+s}(S^n)\otimes\mathbb{Z}_{(2)}$ for 330 pairs $(n,s)$ with $33\le s\le50$. The orders are Baer's, except in 45 places where he leaves a range and the exact sequences leave one. His last page of the unstable Adams spectral sequence leaves several groups of that order; the maps between the spheres leave one. This is our conclusion, and nobody outside has refereed it.
     sketch: >-
-      Notation as in `unstable_last_page_groups_stems_36_45`: $F^f$ is the Adams filtration, and $h_0$ on the last page shows doubling up to higher filtration. What it does not show is whether a class $c$ with $h_0c=0$ has a representative $x$ with $2x=0$. **(1) Carrying representatives.** $E$, $H$, $P$, $y\circ-$ and, for a suspension $z$, $-\circ z$ are homomorphisms, so they carry an element with $2^jx=0$ to another, and a multiple $2^jx$ to a multiple. If the image of the class is not 0 on the last page, it is the class of the image. So a class that is hit by one of order 2 has such a representative, and a class whose image is no class of a double is none either. The start is in the stable groups, in the known unstable groups and in filtrations above which nothing is left. **(2) Orders in the exact sequences** $\pi_{i+1}(S^{2n+1})\to\pi_{i-1}(S^n)\to\pi_i(S^{n+1})\to\pi_i(S^{2n+1})$, and the splittings for $n=2,4,8$. **(3) $S^3$, $S^5$, $S^9$: counting ranks.** $\Omega^2S^5\{2\}\simeq\Omega^2S^3\langle3\rangle\times W_2$ and $\Omega^2S^9\{2\}\simeq BW_2\times W_4$ (Cohen, Cohen–Selick), where $\{2\}$ is the fibre of the squaring map and $W_n$ that of the double suspension of $S^{2n-1}$. The long exact sequences turn orders and ranks of $E^2$ into the number of cyclic summands. No element of $\pi_*(S^3)$ has order 8 (James). **(4) No differential after $d_8$** meets these groups: each that the degrees allow has a source that comes from surviving classes, or a target that stays nonzero under a map to a group of known order. Groups where this fails, and groups that need a kernel which the published differentials do not determine, are left out. More in `research/unstable-groups-plan.md` §10.
+      Notation as in `unstable_last_page_groups_stems_36_45`: $F^f$ is the Adams filtration, and $h_0$ on the last page shows doubling up to higher filtration. What it does not show is whether a class $c$ with $h_0c=0$ has a representative $x$ with $2x=0$. **(1) Carrying representatives.** $E$, $H$, $P$, $y\circ-$ and, for a suspension $z$, $-\circ z$ are homomorphisms, so they carry an element with $2^jx=0$ to another, and a multiple $2^jx$ to a multiple. If the image of the class is not 0 on the last page, it is the class of the image. So a class that is hit by one of order 2 has such a representative, and a class whose image is no class of a double is none either. The start is in the stable groups, in the known unstable groups and in filtrations above which nothing is left. **(2) Orders in the exact sequences** $\pi_{i+1}(S^{2n+1})\to\pi_{i-1}(S^n)\to\pi_i(S^{n+1})\to\pi_i(S^{2n+1})$, and the splittings for $n=2,4,8$. **(3) $S^3$, $S^5$, $S^9$: counting ranks.** $\Omega^2S^5\{2\}\simeq\Omega^2S^3\langle3\rangle\times W_2$ and $\Omega^2S^9\{2\}\simeq BW_2\times W_4$ (Cohen, Cohen–Selick), where $\{2\}$ is the fibre of the squaring map and $W_n$ that of the double suspension of $S^{2n-1}$. The long exact sequences turn orders and ranks of $E^2$ into the number of cyclic summands. No element of $\pi_*(S^3)$ has order 8 (James). **(4) No differential after $d_8$** meets these groups: each that the degrees allow has a source that comes from surviving classes, or a target that stays nonzero under a map to a group of known order. Groups where this fails are left out. In four places the published differentials give only the rank of a kernel; of these only $\pi_{69}(S^{20})$ is in the table, where $E$ onto $\pi_{70}(S^{21})$ decides. **(5) $\pi_{52}(S^3)$.** Its generator of filtration 13 is $\alpha\circ\bar\kappa^2$ with $\alpha\in\pi_{12}(S^3)$ of filtration 5. If it led a double $2y$, then $2y\circ\eta=0$; but $\eta\bar\kappa^2$ is detected in filtration 10, and the product is not 0 on the last page. So the group has exponent 2; those of $S^2$ and $S^4$ follow. **(6) Images of $J$ under $P$.** For $n$ even let $z$ be the element of order 2 in the image of $J$ in $\pi^s_s$, $s\equiv3$ mod 4. For most $n$ and $s$, $P(z)=[\iota_n,\iota_n]\circ z$ is not 0: Mahowald's maps $\Omega^nS^n\to QP^{n-1}$ carry it to an element that $KO_*(P^n)$ with $\psi^3$ detects. The class of $P(z)$ is therefore not hit. This excludes the last differentials that the data leave open at 30 of the groups. More in `research/unstable-groups-plan.md` §10.
     techniques:
       - {id: adams_spectral_sequence, role: primary}
       - {id: ehp_spectral_sequence, role: primary}
@@ -31605,18 +31701,21 @@ tables:
       - {ref: Theriault2008, locator: 'Corollary 1.3 (v1, p. 2)', note: '$E^2HP=2$ on $\Omega^3S^{4n+1}$, due to Richter; used only for $\pi_{48}(S^5)$'}
       - {ref: James1957, locator: 'Corollary 1.22 (p. 80)', note: 'here $n=2$'}
       - {ref: IsaksenWangXu2020PNAS, locator: 'Table 1 (v1, pp. 3–5)', note: 'the stable stems'}
+      - {ref: Mahowald1982, locator: 'the introduction (pp. 65–66)', note: 'the maps to $QP^{n-1}$ and their quotients, there with reference to Snaith and Kuhn; for step (6)'}
+      - {ref: Isaksen2019StableStems, locator: 'Table 24 (v2, p. 120)', note: '$\eta\bar\kappa^2$; for $\pi_{52}(S^3)$'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        The theorems cited were read at the places given. Two programs that were written apart, one for step (1) and one for step (3), found the groups; 145 of the 217 come from both. Two further programs, by readers who tried to refute the first two, found every group again; the five that these programs do not reach were done by hand. The first reader's program, given only the stable stems, reproduces 408 known unstable groups in the stems 1 to 32 and 86 in the stems 33 to 50, none wrong. All of these share Baer's data, which come from a program by the author of an unrefereed preprint; its proofs were not checked, and it was not rerun.
+        The theorems cited were read at the places given. Several programs that were written apart, for steps (1) and (3), found the groups; readers with programs of their own, who tried to refute them, found them again, and the few that no second program reaches were done by hand. The first reader's program, given only the stable stems, reproduces 408 known unstable groups in the stems 1 to 32 and 86 in the stems 33 to 50, none wrong. All of these share Baer's data, from a program by the author of an unrefereed preprint. A further reader computed the Ext groups and the maps again and replayed the proofs of the differentials in these stems: no error that touches an order was found. One differential, entered by hand, stays without a proof; the note of each group that rest on it says so.
     added: '2026-12-27'
     cells:
       - {target: {n: 10}, source: {i: 43}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}, note: 'Baer: order between $2^{4}$ and $2^{5}$; the exact sequences leave $2^{5}$'}
       - {target: {n: 11}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
       - {target: {n: 13}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
       - {target: {n: 14}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/4 + Z/8'}}
+      - {target: {n: 15}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/4 + Z/8'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
       - {target: {n: 17}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/4 + Z/8'}}
       - {target: {n: 18}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/4)^{2}', plain: '(Z/2)^3 + (Z/4)^2'}}
       - {target: {n: 19}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: '(Z/2)^5 + Z/4'}}
@@ -31631,11 +31730,16 @@ tables:
       - {target: {n: 3}, source: {i: 37}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
       - {target: {n: 4}, source: {i: 38}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/4 + Z/8'}}
       - {target: {n: 5}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 6}, source: {i: 40}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^3 + (Z/8)^2'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
+      - {target: {n: 7}, source: {i: 41}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
+      - {target: {n: 8}, source: {i: 42}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^3 + (Z/8)^2'}}
       - {target: {n: 9}, source: {i: 43}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
       - {target: {n: 10}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
       - {target: {n: 11}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
       - {target: {n: 13}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
       - {target: {n: 14}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/4 + Z/8'}}
+      - {target: {n: 15}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
+      - {target: {n: 19}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
       - {target: {n: 21}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
       - {target: {n: 22}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
       - {target: {n: 23}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
@@ -31643,13 +31747,18 @@ tables:
       - {target: {n: 25}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
       - {target: {n: 26}, source: {i: 60}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
       - {target: {n: 27}, source: {i: 61}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/4 + Z/8'}}
+      - {target: {n: 28}, source: {i: 62}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/16', plain: '(Z/2)^3 + (Z/4)^2 + Z/16'}}
       - {target: {n: 29}, source: {i: 63}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/4 + Z/8'}}
       - {target: {n: 2}, source: {i: 37}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
       - {target: {n: 3}, source: {i: 38}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
       - {target: {n: 4}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/4 + Z/8'}}
       - {target: {n: 5}, source: {i: 40}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 9}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
       - {target: {n: 11}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
       - {target: {n: 13}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
+      - {target: {n: 14}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/4 + Z/8'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
+      - {target: {n: 15}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^3 + (Z/8)^2'}, note: 'Baer: order between $2^{7}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
+      - {target: {n: 18}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^2 + Z/4 + (Z/8)^2'}}
       - {target: {n: 22}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
       - {target: {n: 23}, source: {i: 58}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
       - {target: {n: 24}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
@@ -31667,6 +31776,7 @@ tables:
       - {target: {n: 8}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}, note: 'Baer: order between $2^{3}$ and $2^{5}$; the exact sequences leave $2^{4}$'}
       - {target: {n: 12}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
       - {target: {n: 13}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 14}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: '(Z/2)^2 + Z/8 + Z/16'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
       - {target: {n: 17}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
       - {target: {n: 18}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
       - {target: {n: 19}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
@@ -31676,10 +31786,12 @@ tables:
       - {target: {n: 29}, source: {i: 65}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
       - {target: {n: 2}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
       - {target: {n: 3}, source: {i: 40}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 4}, source: {i: 41}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
       - {target: {n: 5}, source: {i: 42}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
       - {target: {n: 6}, source: {i: 43}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
       - {target: {n: 8}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/64', plain: '(Z/2)^5 + Z/64'}, note: 'Baer: order between $2^{9}$ and $2^{12}$; the exact sequences leave $2^{11}$'}
       - {target: {n: 13}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 14}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}, note: 'Baer: order between $2^{4}$ and $2^{5}$; the exact sequences leave $2^{5}$'}
       - {target: {n: 15}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
       - {target: {n: 16}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}}
       - {target: {n: 17}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
@@ -31700,10 +31812,15 @@ tables:
       - {target: {n: 18}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^2 + Z/4 + Z/16'}}
       - {target: {n: 19}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/16', plain: '(Z/2)^2 + Z/16'}}
       - {target: {n: 20}, source: {i: 58}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: 'Z/2 + Z/4 + Z/32'}}
+      - {target: {n: 21}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/16', plain: '(Z/2)^2 + Z/16'}}
+      - {target: {n: 26}, source: {i: 64}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: 'Z/2 + Z/4 + Z/16'}, note: 'Baer: order between $2^{6}$ and $2^{7}$; the exact sequences leave $2^{7}$'}
+      - {target: {n: 27}, source: {i: 65}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: 'Z/2 + Z/4 + Z/16'}, note: 'Baer: order between $2^{6}$ and $2^{7}$; the exact sequences leave $2^{7}$'}
+      - {target: {n: 28}, source: {i: 66}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/32', plain: 'Z/2 + (Z/4)^2 + Z/32'}, note: 'Baer: order between $2^{9}$ and $2^{10}$; the exact sequences leave $2^{10}$'}
       - {target: {n: 4}, source: {i: 43}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}, note: 'Baer: order between $2^{3}$ and $2^{4}$; the exact sequences leave $2^{4}$'}
       - {target: {n: 5}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
       - {target: {n: 6}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/4 + Z/8'}}
       - {target: {n: 7}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/8', plain: '(Z/2)^7 + Z/8'}}
+      - {target: {n: 8}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{15}\oplus\mathbb{Z}/8', plain: '(Z/2)^15 + Z/8'}, note: 'Baer: order between $2^{17}$ and $2^{18}$; the exact sequences leave $2^{18}$'}
       - {target: {n: 9}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/16', plain: '(Z/2)^7 + Z/16'}}
       - {target: {n: 10}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/16\oplus\mathbb{Z}/64', plain: '(Z/2)^4 + Z/16 + Z/64'}}
       - {target: {n: 11}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/16', plain: '(Z/2)^4 + Z/16'}}
@@ -31716,6 +31833,11 @@ tables:
       - {target: {n: 18}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/16', plain: '(Z/2)^3 + Z/16'}}
       - {target: {n: 19}, source: {i: 58}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/16', plain: '(Z/2)^3 + Z/16'}}
       - {target: {n: 20}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^3 + Z/4 + Z/16'}}
+      - {target: {n: 21}, source: {i: 60}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/16', plain: '(Z/2)^4 + Z/16'}}
+      - {target: {n: 23}, source: {i: 62}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/16', plain: '(Z/2)^8 + Z/16'}, note: 'Baer: order between $2^{11}$ and $2^{12}$; the exact sequences leave $2^{12}$'}
+      - {target: {n: 25}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/16', plain: '(Z/2)^8 + Z/16'}}
+      - {target: {n: 27}, source: {i: 66}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/16', plain: '(Z/2)^6 + Z/16'}, note: 'Baer: order between $2^{9}$ and $2^{10}$; the exact sequences leave $2^{10}$'}
+      - {target: {n: 28}, source: {i: 67}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/16', plain: '(Z/2)^6 + Z/16'}, note: 'Baer: order between $2^{9}$ and $2^{10}$; the exact sequences leave $2^{10}$'}
       - {target: {n: 29}, source: {i: 68}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/16', plain: '(Z/2)^6 + Z/16'}}
       - {target: {n: 30}, source: {i: 69}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/16', plain: '(Z/2)^6 + Z/16'}}
       - {target: {n: 31}, source: {i: 70}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/16', plain: '(Z/2)^8 + Z/16'}}
@@ -31726,24 +31848,64 @@ tables:
       - {target: {n: 4}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
       - {target: {n: 5}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
       - {target: {n: 6}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/8', plain: '(Z/2)^7 + Z/8'}, note: 'Baer: order between $2^{9}$ and $2^{10}$; the exact sequences leave $2^{10}$'}
+      - {target: {n: 9}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}', plain: '(Z/2)^6 + (Z/4)^2'}}
+      - {target: {n: 10}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/64', plain: '(Z/2)^2 + (Z/4)^2 + Z/64'}}
+      - {target: {n: 11}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
+      - {target: {n: 12}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}}
+      - {target: {n: 13}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
+      - {target: {n: 14}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/4 + Z/8'}}
+      - {target: {n: 15}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4', plain: '(Z/2)^4 + Z/4'}}
+      - {target: {n: 16}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4', plain: '(Z/2)^6 + Z/4'}}
+      - {target: {n: 17}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4', plain: '(Z/2)^4 + Z/4'}}
+      - {target: {n: 19}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: '(Z/2)^5 + Z/4'}}
+      - {target: {n: 21}, source: {i: 61}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
+      - {target: {n: 26}, source: {i: 66}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/32', plain: '(Z/2)^6 + (Z/4)^2 + Z/32'}}
+      - {target: {n: 27}, source: {i: 67}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}', plain: '(Z/2)^6 + (Z/4)^2'}}
+      - {target: {n: 28}, source: {i: 68}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}}
+      - {target: {n: 29}, source: {i: 69}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}}
+      - {target: {n: 30}, source: {i: 70}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^7 + Z/4 + Z/8'}}
+      - {target: {n: 31}, source: {i: 71}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/4', plain: '(Z/2)^9 + Z/4'}}
+      - {target: {n: 32}, source: {i: 72}, value: {latex: '(\mathbb{Z}/2)^{12}\oplus\mathbb{Z}/4', plain: '(Z/2)^12 + Z/4'}}
+      - {target: {n: 33}, source: {i: 73}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/4', plain: '(Z/2)^9 + Z/4'}}
+      - {target: {n: 34}, source: {i: 74}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^6 + Z/4 + Z/16'}}
+      - {target: {n: 35}, source: {i: 75}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4', plain: '(Z/2)^6 + Z/4'}}
       - {target: {n: 2}, source: {i: 43}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
       - {target: {n: 4}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^7 + Z/4 + Z/8'}}
       - {target: {n: 5}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
       - {target: {n: 6}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4', plain: '(Z/2)^6 + Z/4'}, note: 'Baer: order between $2^{7}$ and $2^{8}$; the exact sequences leave $2^{8}$'}
+      - {target: {n: 11}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 12}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/32', plain: '(Z/2)^6 + Z/32'}, note: 'Baer: order between $2^{10}$ and $2^{11}$; the exact sequences leave $2^{11}$'}
+      - {target: {n: 13}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 14}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}, note: 'Baer: order between $2^{6}$ and $2^{7}$; the exact sequences leave $2^{6}$'}
+      - {target: {n: 15}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 16}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8'}}
+      - {target: {n: 17}, source: {i: 58}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {target: {n: 19}, source: {i: 60}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}}
+      - {target: {n: 21}, source: {i: 62}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/8', plain: '(Z/2)^7 + Z/8'}, note: 'Baer: order between $2^{9}$ and $2^{10}$; the exact sequences leave $2^{10}$'}
+      - {target: {n: 22}, source: {i: 63}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/4 + Z/8'}, note: 'Baer: order between $2^{10}$ and $2^{11}$; the exact sequences leave $2^{11}$'}
+      - {target: {n: 25}, source: {i: 66}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/4 + Z/8'}}
       - {target: {n: 26}, source: {i: 67}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}', plain: '(Z/2)^5 + (Z/4)^2'}}
       - {target: {n: 27}, source: {i: 68}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}}
       - {target: {n: 28}, source: {i: 69}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/8', plain: '(Z/2)^7 + Z/8'}}
       - {target: {n: 29}, source: {i: 70}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
       - {target: {n: 30}, source: {i: 71}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
       - {target: {n: 31}, source: {i: 72}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}}
+      - {target: {n: 32}, source: {i: 73}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/8', plain: '(Z/2)^7 + Z/8'}}
       - {target: {n: 33}, source: {i: 74}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}}
       - {target: {n: 34}, source: {i: 75}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: '(Z/2)^5 + Z/4'}}
       - {target: {n: 35}, source: {i: 76}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
       - {target: {n: 3}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4', plain: '(Z/2)^4 + Z/4'}}
       - {target: {n: 4}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{11}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^11 + Z/4 + Z/8'}}
       - {target: {n: 5}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}}
+      - {target: {n: 9}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/4 + Z/8'}}
       - {target: {n: 13}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}, note: 'Baer: order between $2^{6}$ and $2^{7}$; the exact sequences leave $2^{7}$'}
       - {target: {n: 14}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}, note: 'Baer: order between $2^{7}$ and $2^{8}$; the exact sequences leave $2^{7}$'}
+      - {target: {n: 18}, source: {i: 60}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^2 + (Z/8)^2'}}
+      - {target: {n: 19}, source: {i: 61}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^3 + (Z/8)^2'}}
+      - {target: {n: 21}, source: {i: 63}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^4 + (Z/8)^2'}}
+      - {target: {n: 22}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^3 + Z/4 + (Z/8)^2'}}
+      - {target: {n: 23}, source: {i: 65}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^5 + (Z/8)^2'}, note: 'Baer: order between $2^{10}$ and $2^{11}$; the exact sequences leave $2^{11}$'}
+      - {target: {n: 27}, source: {i: 69}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^4 + (Z/8)^2'}}
       - {target: {n: 29}, source: {i: 71}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^4 + (Z/8)^2'}}
       - {target: {n: 30}, source: {i: 72}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^2 + (Z/8)^2'}}
       - {target: {n: 31}, source: {i: 73}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^2 + (Z/8)^2'}}
@@ -31751,14 +31913,17 @@ tables:
       - {target: {n: 33}, source: {i: 75}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^2 + (Z/8)^2'}}
       - {target: {n: 34}, source: {i: 76}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^2 + (Z/8)^2'}}
       - {target: {n: 35}, source: {i: 77}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^2 + (Z/8)^2'}}
+      - {target: {n: 36}, source: {i: 78}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: '(Z/2)^2 + Z/4 + Z/8 + Z/16'}, note: 'Baer: order between $2^{10}$ and $2^{11}$; the exact sequences leave $2^{11}$'}
       - {target: {n: 37}, source: {i: 79}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^2 + (Z/8)^2'}}
       - {target: {n: 2}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4', plain: '(Z/2)^4 + Z/4'}}
       - {target: {n: 3}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/4)^{2}', plain: '(Z/2)^3 + (Z/4)^2'}}
       - {target: {n: 5}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/4 + Z/8'}}
       - {target: {n: 7}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}}
       - {target: {n: 9}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}}
+      - {target: {n: 13}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}, note: 'Baer: order between $2^{5}$ and $2^{6}$; the exact sequences leave $2^{6}$'}
       - {target: {n: 19}, source: {i: 62}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
       - {target: {n: 21}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
+      - {target: {n: 26}, source: {i: 69}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}', plain: 'Z/4 + (Z/8)^2'}}
       - {target: {n: 30}, source: {i: 73}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
       - {target: {n: 38}, source: {i: 81}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: 'Z/4 + Z/8'}}
       - {target: {n: 2}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/4)^{2}', plain: '(Z/2)^3 + (Z/4)^2'}}
@@ -31777,12 +31942,14 @@ tables:
       - {target: {n: 37}, source: {i: 81}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
       - {target: {n: 2}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
       - {target: {n: 5}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
-      - {target: {n: 8}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: '(Z/2)^6 + Z/8 + Z/16'}}
+      - {target: {n: 8}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: '(Z/2)^6 + Z/8 + Z/16'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
       - {target: {n: 15}, source: {i: 60}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
       - {target: {n: 16}, source: {i: 61}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/16', plain: '(Z/2)^5 + Z/16'}}
       - {target: {n: 17}, source: {i: 62}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/16', plain: '(Z/2)^4 + Z/16'}}
       - {target: {n: 18}, source: {i: 63}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/16', plain: '(Z/2)^5 + Z/16'}}
       - {target: {n: 19}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/16', plain: '(Z/2)^6 + Z/16'}}
+      - {target: {n: 27}, source: {i: 72}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/16)^{2}', plain: '(Z/2)^5 + (Z/16)^2'}}
+      - {target: {n: 28}, source: {i: 73}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/16)^{2}', plain: '(Z/2)^5 + Z/4 + (Z/16)^2'}}
       - {target: {n: 29}, source: {i: 74}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: '(Z/2)^4 + Z/8 + Z/16'}}
       - {target: {n: 30}, source: {i: 75}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^3 + Z/4 + Z/16'}}
       - {target: {n: 31}, source: {i: 76}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/16', plain: '(Z/2)^5 + Z/16'}}
@@ -31796,14 +31963,46 @@ tables:
       - {target: {n: 40}, source: {i: 85}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/16', plain: '(Z/2)^5 + Z/16'}}
       - {target: {n: 4}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/8', plain: '(Z/2)^7 + Z/8'}}
       - {target: {n: 5}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 6}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}, note: 'Baer: order between $2^{4}$ and $2^{5}$; the exact sequences leave $2^{5}$'}
       - {target: {n: 7}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
-      - {target: {n: 8}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: '(Z/2)^8 + Z/8 + Z/16'}}
+      - {target: {n: 8}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: '(Z/2)^8 + Z/8 + Z/16'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
+      - {target: {n: 28}, source: {i: 74}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/64', plain: '(Z/2)^6 + Z/4 + Z/64'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
+      - {target: {n: 29}, source: {i: 75}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/32', plain: '(Z/2)^5 + Z/32'}}
+      - {target: {n: 33}, source: {i: 79}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/32', plain: '(Z/2)^6 + Z/32'}, note: 'Baer: order between $2^{9}$ and $2^{11}$; the exact sequences leave $2^{11}$'}
+      - {target: {n: 34}, source: {i: 80}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/32', plain: '(Z/2)^4 + Z/32'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
+      - {target: {n: 35}, source: {i: 81}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/32', plain: '(Z/2)^4 + Z/32'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
+      - {target: {n: 36}, source: {i: 82}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/64', plain: '(Z/2)^4 + Z/4 + Z/64'}, note: 'Baer: order between $2^{11}$ and $2^{12}$; the exact sequences leave $2^{12}$'}
       - {target: {n: 37}, source: {i: 83}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/32', plain: '(Z/2)^4 + Z/32'}}
+      - {target: {n: 41}, source: {i: 87}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/16', plain: '(Z/2)^5 + Z/16'}}
       - {target: {n: 4}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
       - {target: {n: 5}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}}
+      - {target: {n: 9}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/16', plain: '(Z/2)^4 + (Z/4)^2 + Z/16'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
+      - {target: {n: 22}, source: {i: 69}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/32', plain: '(Z/2)^6 + (Z/4)^2 + Z/32'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
+      - {target: {n: 23}, source: {i: 70}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^8 + Z/4 + Z/32'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
+      - {target: {n: 25}, source: {i: 72}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^8 + Z/4 + Z/32'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
+      - {target: {n: 26}, source: {i: 73}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^5 + Z/4 + Z/32'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
+      - {target: {n: 27}, source: {i: 74}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^4 + Z/4 + Z/32'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
+      - {target: {n: 28}, source: {i: 75}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/32', plain: '(Z/2)^4 + (Z/4)^2 + Z/32'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
+      - {target: {n: 29}, source: {i: 76}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^4 + Z/4 + Z/32'}}
+      - {target: {n: 35}, source: {i: 82}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^4 + Z/4 + Z/32'}, note: 'Baer: order between $2^{10}$ and $2^{11}$; the exact sequences leave $2^{11}$'}
+      - {target: {n: 36}, source: {i: 83}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^4 + Z/4 + Z/32'}, note: 'Baer: order between $2^{10}$ and $2^{11}$; the exact sequences leave $2^{11}$'}
+      - {target: {n: 37}, source: {i: 84}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^4 + Z/4 + Z/32'}}
+      - {target: {n: 38}, source: {i: 85}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^4 + Z/4 + Z/32'}}
+      - {target: {n: 39}, source: {i: 86}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^6 + Z/4 + Z/32'}}
+      - {target: {n: 40}, source: {i: 87}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^8 + Z/4 + Z/32'}, note: 'Baer: order between $2^{14}$ and $2^{15}$; the exact sequences leave $2^{15}$'}
+      - {target: {n: 41}, source: {i: 88}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^6 + Z/4 + Z/32'}}
+      - {target: {n: 42}, source: {i: 89}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^5 + Z/4 + Z/32'}}
       - {target: {n: 3}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
       - {target: {n: 4}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
       - {target: {n: 5}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4', plain: '(Z/2)^4 + Z/4'}, note: 'Baer: order between $2^{5}$ and $2^{6}$; the exact sequences leave $2^{6}$'}
+      - {target: {n: 22}, source: {i: 70}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/4 + Z/8'}}
+      - {target: {n: 23}, source: {i: 71}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}}
+      - {target: {n: 24}, source: {i: 72}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/4', plain: '(Z/2)^9 + Z/4'}}
+      - {target: {n: 25}, source: {i: 73}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}}
+      - {target: {n: 27}, source: {i: 75}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4', plain: '(Z/2)^6 + Z/4'}}
+      - {target: {n: 29}, source: {i: 77}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4', plain: '(Z/2)^8 + Z/4'}}
+      - {target: {n: 30}, source: {i: 78}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^7 + Z/4 + Z/8'}}
+      - {target: {n: 33}, source: {i: 81}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/4', plain: '(Z/2)^10 + Z/4'}}
       - {target: {n: 35}, source: {i: 83}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}', plain: '(Z/2)^6 + (Z/4)^2'}}
       - {target: {n: 36}, source: {i: 84}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4', plain: '(Z/2)^6 + Z/4'}}
       - {target: {n: 37}, source: {i: 85}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4', plain: '(Z/2)^6 + Z/4'}}
@@ -31811,13 +32010,18 @@ tables:
       - {target: {n: 39}, source: {i: 87}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4', plain: '(Z/2)^8 + Z/4'}}
       - {target: {n: 40}, source: {i: 88}, value: {latex: '(\mathbb{Z}/2)^{11}\oplus\mathbb{Z}/4', plain: '(Z/2)^11 + Z/4'}}
       - {target: {n: 41}, source: {i: 89}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4', plain: '(Z/2)^8 + Z/4'}}
+      - {target: {n: 42}, source: {i: 90}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^5 + Z/4 + Z/16'}}
       - {target: {n: 43}, source: {i: 91}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: '(Z/2)^5 + Z/4'}}
       - {target: {n: 2}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 3}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 4}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/8', plain: '(Z/2)^9 + Z/8'}, note: 'Baer: order between $2^{11}$ and $2^{12}$; the exact sequences leave $2^{12}$'}
+      - {target: {n: 20}, source: {i: 69}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4', plain: '(Z/2)^4 + Z/4'}, note: 'Baer: order between $2^{6}$ and $2^{7}$; the exact sequences leave $2^{6}$'}
       - {target: {n: 21}, source: {i: 70}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}, note: 'Baer: order between $2^{5}$ and $2^{6}$; the exact sequences leave $2^{5}$'}
       - {target: {n: 23}, source: {i: 72}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
       - {target: {n: 24}, source: {i: 73}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
       - {target: {n: 25}, source: {i: 74}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
       - {target: {n: 27}, source: {i: 76}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
+      - {target: {n: 29}, source: {i: 78}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/4 + Z/8'}}
       - {target: {n: 30}, source: {i: 79}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + (Z/4)^2 + Z/8'}}
       - {target: {n: 33}, source: {i: 82}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^3 + (Z/8)^2'}}
       - {target: {n: 34}, source: {i: 83}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/4 + Z/8'}}
@@ -31825,10 +32029,17 @@ tables:
       - {target: {n: 39}, source: {i: 88}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
       - {target: {n: 40}, source: {i: 89}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
       - {target: {n: 41}, source: {i: 90}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
+      - {target: {n: 2}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}, note: 'Baer: order between $2^{5}$ and $2^{6}$; the exact sequences leave $2^{6}$'}
       - {target: {n: 3}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/4)^{2}', plain: '(Z/2)^3 + (Z/4)^2'}}
+      - {target: {n: 27}, source: {i: 77}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
+      - {target: {n: 37}, source: {i: 87}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
+      - {target: {n: 38}, source: {i: 88}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
+      - {target: {n: 39}, source: {i: 89}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
+      - {target: {n: 40}, source: {i: 90}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^3 + (Z/8)^2'}}
       - {target: {n: 41}, source: {i: 91}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
       - {target: {n: 42}, source: {i: 92}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
       - {target: {n: 43}, source: {i: 93}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
+      - {target: {n: 44}, source: {i: 94}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^3 + Z/4 + Z/16'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
       - {target: {n: 45}, source: {i: 95}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
   - id: unstable_compared_groups_stems_34_49
     atlas: classical_unstable
@@ -31886,7 +32097,7 @@ tables:
       - {target: {n: 21}, source: {i: 65}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
       - {target: {n: 30}, source: {i: 74}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/32', plain: 'Z/8 + Z/32'}}
       - {target: {n: 34}, source: {i: 78}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
-      - {target: {n: 9}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}}
+      - {target: {n: 9}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
       - {target: {n: 3}, source: {i: 48}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: 'Z/2 + Z/4'}}
       - {target: {n: 2}, source: {i: 48}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: 'Z/2 + Z/4'}}
       - {target: {n: 37}, source: {i: 86}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
@@ -31895,7 +32106,7 @@ tables:
       - {target: {n: 43}, source: {i: 92}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
   - id: baer_orders_narrowed_stems_36_50
     atlas: classical_unstable
-    title: Eight narrower orders of 2-primary groups in the stems 44 to 50
+    title: Five narrower orders of 2-primary groups in the stems 44 to 50
     base: {id: two_primary}
     level: sections
     group_kind: abelian
@@ -31903,7 +32114,7 @@ tables:
     status: open_unknown
     conclusion: atlas
     statement: >-
-      The order of the 2-primary component of eight groups $\pi_{n+s}(S^n)$, $44\le s\le50$, $2\le n\le20$: in five places exactly, in three between two powers of 2. This narrows Baer's ranges (table `baer_orders_stems_33_50`), by the orders of the neighbours. The groups are not determined. No text read here states these orders: they are the atlas's own conclusion, and nobody outside has refereed it.
+      The order of the 2-primary component of five groups $\pi_{n+s}(S^n)$, $44\le s\le50$, $4\le n\le13$: in two places exactly, in three between two powers of 2. This narrows Baer's ranges (table `baer_orders_stems_33_50`), by the orders of the neighbours. The groups are not determined. No text read here states these orders: they are the atlas's own conclusion, and nobody outside has refereed it.
     sketch: >-
       Write $e(n,i)$ for the exponent of the order $2^{e(n,i)}$ of the 2-primary part of $\pi_i(S^n)$. For $n=4,8$ the Hopf fibrations split the group (`hopf_splitting_s4_s8`), so $e(n,i)=e(n-1,i-1)+e(2n-1,i)$; for $n=2$, $\pi_i(S^2)\cong\pi_i(S^3)$. Elsewhere we use James's sequence at 2, $\pi_{i+2}(S^{2n+1})\to\pi_i(S^n)\to\pi_{i+1}(S^{n+1})\to\pi_{i+1}(S^{2n+1})$: at a place $A\to B\to C$ where it is exact, the order of $B$ is at most the product of the orders of $A$ and $C$. The orders of the neighbours are those of Baer and, in the stems 29 to 31, of the atlas. The note of each cell names the sequence and Baer's range.
     techniques:
@@ -31917,16 +32128,13 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        Baer's twelve ranges were read on the pages of arXiv v1 as rendered. The argument is ours and unrefereed: a program ran over all sequences, the twelve results were checked by hand on 2026-12-25, and a test counts them again from the orders in the atlas. They rest on Baer's orders, whose proofs are by computer and were not checked. Four of the twelve are now groups of the atlas (table `unstable_groups_stems_33_50`).
+        Baer's twelve ranges were read on the pages of arXiv v1 as rendered. The argument is ours and unrefereed: a program ran over all sequences, the twelve results were checked by hand on 2026-12-25, and a test counts them again from the orders in the atlas. They rest on Baer's orders, whose proofs are by computer and were not checked. Seven of the twelve are now groups of the atlas (table `unstable_groups_stems_33_50`).
     added: '2026-12-26'
     cells:
       - {target: {n: 4}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 14}, note: 'by counting in the isomorphism with $\pi_{47}(S^3)\oplus\pi_{48}(S^7)$; Baer: between $2^{12}$ and $2^{14}$'}}}
       - {target: {n: 4}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 13}, note: 'by counting in the isomorphism with $\pi_{48}(S^3)\oplus\pi_{49}(S^7)$; Baer: between $2^{12}$ and $2^{13}$'}}}
       - {target: {n: 13}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}, note: 'by counting in the exact sequence $\pi_{61}(S^{13})\to\pi_{62}(S^{14})\to\pi_{62}(S^{27})$; Baer: between $2^{7}$ and $2^{8}$'}}}
-      - {target: {n: 4}, source: {i: 53}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}, note: 'by counting in the isomorphism with $\pi_{52}(S^3)\oplus\pi_{53}(S^7)$; Baer: between $2^{11}$ and $2^{12}$'}}}
       - {target: {n: 6}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 12}, note: 'by counting in the exact sequence $\pi_{54}(S^5)\to\pi_{55}(S^6)\to\pi_{55}(S^{11})$; Baer: between $2^{10}$ and $2^{13}$'}}}
-      - {target: {n: 20}, source: {i: 69}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}, note: 'by counting in the exact sequence $\pi_{71}(S^{41})\to\pi_{69}(S^{20})\to\pi_{70}(S^{21})$; Baer: between $2^{6}$ and $2^{7}$'}}}
-      - {target: {n: 2}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}, note: 'the isomorphic group $\pi_{52}(S^3)$ has order $2^6$ (Baer), and for this one Baer has between $2^{5}$ and $2^{6}$'}}}
       - {target: {n: 4}, source: {i: 54}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 16, log_max: 17}, note: 'by counting in the isomorphism with $\pi_{53}(S^3)\oplus\pi_{54}(S^7)$; Baer: between $2^{14}$ and $2^{17}$'}}}
   - id: baer_orders_stems_33_50
     atlas: classical_unstable
@@ -31937,7 +32145,7 @@ tables:
     regime: unstable
     status: open_unknown
     statement: >-
-      The order of the 2-primary component of $\pi_{n+s}(S^n)$ for $33\le s\le50$ and $2\le n\le45$ below the stable range, exactly or between two powers of 2. The source gives the orders and not the groups. The ranges are the source's own; table `baer_orders_narrowed_stems_36_50` narrows eight of them. Left out are the groups that the atlas has (stem 33 for $n\le9$ and $n\ge28$, those of order 2, table `baer_order_two_stems_36_48`, the 25 that the last page forces, table `unstable_last_page_groups_stems_36_45`, the 217 found from all spheres at once, table `unstable_groups_stems_33_50`, the 32 found by comparing spheres, table `unstable_compared_groups_stems_34_49`, and the last ones before the stable range, tables `thomeier_near_stable_stems_34_89` and `near_stable_groups_stems_35_87`) and those that contain a $\mathbb{Z}$, of which the source gives no order.
+      The order of the 2-primary component of $\pi_{n+s}(S^n)$ for $33\le s\le50$ and $2\le n\le45$ below the stable range, exactly or between two powers of 2. The source gives the orders and not the groups. The ranges are the source's own; table `baer_orders_narrowed_stems_36_50` narrows five of them. Left out are the groups that the atlas has (stem 33 for $n\le9$ and $n\ge28$, those of order 2, table `baer_order_two_stems_36_48`, the 25 that the last page forces, table `unstable_last_page_groups_stems_36_45`, the 217 found from all spheres at once, table `unstable_groups_stems_33_50`, the 32 found by comparing spheres, table `unstable_compared_groups_stems_34_49`, and the last ones before the stable range, tables `thomeier_near_stable_stems_34_89` and `near_stable_groups_stems_35_87`) and those that contain a $\mathbb{Z}$, of which the source gives no order.
     sketch: >-
       A computer proof: a program finds differentials of the unstable Adams spectral sequence from those of the stable one for the sphere and for $S/2$ (Isaksen–Wang–Xu, Lin–Wang–Xu; assumed as published, to stem 80), by the maps of the EHP sequence and the Leibniz rule. Where differentials stay open, the order is known only between two bounds.
     techniques:
@@ -31955,19 +32163,12 @@ tables:
     added: '2026-12-23'
     cells:
       - {target: {n: 12}, source: {i: 45}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 8}}}}
-      - {target: {n: 15}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
       - {target: {n: 16}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 13}}}}
-      - {target: {n: 6}, source: {i: 40}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
-      - {target: {n: 7}, source: {i: 41}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
-      - {target: {n: 8}, source: {i: 42}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
       - {target: {n: 12}, source: {i: 46}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 14}}}}
-      - {target: {n: 15}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
       - {target: {n: 16}, source: {i: 50}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 13}}}}
       - {target: {n: 17}, source: {i: 51}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
       - {target: {n: 18}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
-      - {target: {n: 19}, source: {i: 53}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 20}, source: {i: 54}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 14}}}}
-      - {target: {n: 28}, source: {i: 62}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
       - {target: {n: 30}, source: {i: 64}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 31}, source: {i: 65}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 32}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
@@ -31977,28 +32178,21 @@ tables:
       - {target: {n: 6}, source: {i: 41}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 11}}}}
       - {target: {n: 7}, source: {i: 42}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 6}}}}
       - {target: {n: 8}, source: {i: 43}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
-      - {target: {n: 9}, source: {i: 44}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
       - {target: {n: 10}, source: {i: 45}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
       - {target: {n: 12}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 10}}}}
-      - {target: {n: 14}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
-      - {target: {n: 15}, source: {i: 50}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 9}}}}
       - {target: {n: 16}, source: {i: 51}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 12}}}}
       - {target: {n: 17}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
-      - {target: {n: 18}, source: {i: 53}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
       - {target: {n: 19}, source: {i: 54}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
       - {target: {n: 20}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 11}}}}
       - {target: {n: 21}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
       - {target: {n: 34}, source: {i: 69}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 35}, source: {i: 70}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 6}, source: {i: 42}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 6}}}}
-      - {target: {n: 14}, source: {i: 50}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
       - {target: {n: 15}, source: {i: 51}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 5}}}}
       - {target: {n: 16}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
       - {target: {n: 34}, source: {i: 70}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
       - {target: {n: 35}, source: {i: 71}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 2, log_max: 2}}}}
-      - {target: {n: 4}, source: {i: 41}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 12}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
-      - {target: {n: 14}, source: {i: 51}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 5}}}}
       - {target: {n: 18}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 24}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 33}, source: {i: 70}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
@@ -32012,92 +32206,42 @@ tables:
       - {target: {n: 13}, source: {i: 51}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
       - {target: {n: 14}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
       - {target: {n: 16}, source: {i: 54}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 18, log_max: 18}}}}
-      - {target: {n: 21}, source: {i: 59}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
       - {target: {n: 22}, source: {i: 60}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 8}}}}
       - {target: {n: 23}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 8}}}}
       - {target: {n: 24}, source: {i: 62}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 14}}}}
       - {target: {n: 25}, source: {i: 63}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
-      - {target: {n: 26}, source: {i: 64}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
-      - {target: {n: 27}, source: {i: 65}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
-      - {target: {n: 28}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 10}}}}
-      - {target: {n: 8}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 17, log_max: 18}}}}
-      - {target: {n: 21}, source: {i: 60}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 22}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 11}}}}
-      - {target: {n: 23}, source: {i: 62}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 12}}}}
       - {target: {n: 24}, source: {i: 63}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 14}}}}
-      - {target: {n: 25}, source: {i: 64}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
       - {target: {n: 26}, source: {i: 65}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 12}}}}
-      - {target: {n: 27}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 10}}}}
-      - {target: {n: 28}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 10}}}}
       - {target: {n: 7}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 10}}}}
       - {target: {n: 8}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 17, log_max: 19}}}}
-      - {target: {n: 9}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
-      - {target: {n: 10}, source: {i: 50}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
-      - {target: {n: 11}, source: {i: 51}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
-      - {target: {n: 12}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
-      - {target: {n: 13}, source: {i: 53}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
-      - {target: {n: 14}, source: {i: 54}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
-      - {target: {n: 15}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
-      - {target: {n: 16}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
-      - {target: {n: 17}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
       - {target: {n: 18}, source: {i: 58}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 11}}}}
-      - {target: {n: 19}, source: {i: 59}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 20}, source: {i: 60}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
-      - {target: {n: 21}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
       - {target: {n: 22}, source: {i: 62}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 12}}}}
       - {target: {n: 23}, source: {i: 63}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 12}}}}
       - {target: {n: 24}, source: {i: 64}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 16}}}}
       - {target: {n: 25}, source: {i: 65}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
-      - {target: {n: 26}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 15}}}}
-      - {target: {n: 27}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
-      - {target: {n: 28}, source: {i: 68}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
-      - {target: {n: 29}, source: {i: 69}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
-      - {target: {n: 30}, source: {i: 70}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
-      - {target: {n: 31}, source: {i: 71}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
-      - {target: {n: 32}, source: {i: 72}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 14}}}}
-      - {target: {n: 33}, source: {i: 73}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
-      - {target: {n: 34}, source: {i: 74}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
-      - {target: {n: 35}, source: {i: 75}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 7}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
       - {target: {n: 8}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 16, log_max: 18}}}}
       - {target: {n: 9}, source: {i: 50}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
       - {target: {n: 10}, source: {i: 51}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
-      - {target: {n: 11}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
-      - {target: {n: 12}, source: {i: 53}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 11}}}}
-      - {target: {n: 13}, source: {i: 54}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
-      - {target: {n: 14}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
-      - {target: {n: 15}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
-      - {target: {n: 16}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
-      - {target: {n: 17}, source: {i: 58}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 18}, source: {i: 59}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
-      - {target: {n: 19}, source: {i: 60}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
       - {target: {n: 20}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 10}}}}
-      - {target: {n: 21}, source: {i: 62}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 10}}}}
-      - {target: {n: 22}, source: {i: 63}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 11}}}}
       - {target: {n: 23}, source: {i: 64}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 11}}}}
       - {target: {n: 24}, source: {i: 65}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 15}}}}
-      - {target: {n: 25}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
-      - {target: {n: 32}, source: {i: 73}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
       - {target: {n: 6}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
       - {target: {n: 7}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
       - {target: {n: 8}, source: {i: 50}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 17, log_max: 19}}}}
-      - {target: {n: 9}, source: {i: 51}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
       - {target: {n: 10}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 10}}}}
       - {target: {n: 11}, source: {i: 53}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
       - {target: {n: 12}, source: {i: 54}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 17}}}}
       - {target: {n: 15}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 16}, source: {i: 58}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
       - {target: {n: 17}, source: {i: 59}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
-      - {target: {n: 18}, source: {i: 60}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
-      - {target: {n: 19}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
       - {target: {n: 20}, source: {i: 62}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 16}}}}
-      - {target: {n: 21}, source: {i: 63}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
-      - {target: {n: 22}, source: {i: 64}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
-      - {target: {n: 23}, source: {i: 65}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 11}}}}
       - {target: {n: 24}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 15}}}}
       - {target: {n: 25}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 11}}}}
       - {target: {n: 26}, source: {i: 68}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
-      - {target: {n: 27}, source: {i: 69}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
       - {target: {n: 28}, source: {i: 70}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 16}}}}
       - {target: {n: 4}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 16, log_max: 17}}}}
       - {target: {n: 6}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 14}}}}
@@ -32105,7 +32249,6 @@ tables:
       - {target: {n: 10}, source: {i: 53}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 12}}}}
       - {target: {n: 11}, source: {i: 54}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
       - {target: {n: 12}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 12}}}}
-      - {target: {n: 13}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 6}}}}
       - {target: {n: 14}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 8}}}}
       - {target: {n: 18}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 20}, source: {i: 63}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
@@ -32113,7 +32256,6 @@ tables:
       - {target: {n: 23}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 7}}}}
       - {target: {n: 24}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 10}}}}
       - {target: {n: 25}, source: {i: 68}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
-      - {target: {n: 26}, source: {i: 69}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 27}, source: {i: 70}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 28}, source: {i: 71}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 9}}}}
       - {target: {n: 29}, source: {i: 72}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
@@ -32141,10 +32283,7 @@ tables:
       - {target: {n: 24}, source: {i: 69}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 15}}}}
       - {target: {n: 25}, source: {i: 70}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 14}}}}
       - {target: {n: 26}, source: {i: 71}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 15}}}}
-      - {target: {n: 27}, source: {i: 72}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 13}}}}
-      - {target: {n: 28}, source: {i: 73}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 15}}}}
       - {target: {n: 32}, source: {i: 77}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
-      - {target: {n: 6}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 5}}}}
       - {target: {n: 9}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
       - {target: {n: 10}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 12}}}}
       - {target: {n: 11}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
@@ -32164,18 +32303,12 @@ tables:
       - {target: {n: 25}, source: {i: 71}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 15}}}}
       - {target: {n: 26}, source: {i: 72}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 14}}}}
       - {target: {n: 27}, source: {i: 73}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
-      - {target: {n: 28}, source: {i: 74}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 14}}}}
-      - {target: {n: 29}, source: {i: 75}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
       - {target: {n: 30}, source: {i: 76}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 11}}}}
       - {target: {n: 31}, source: {i: 77}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 11}}}}
       - {target: {n: 32}, source: {i: 78}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 17}}}}
-      - {target: {n: 33}, source: {i: 79}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 11}}}}
-      - {target: {n: 34}, source: {i: 80}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
-      - {target: {n: 35}, source: {i: 81}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
       - {target: {n: 6}, source: {i: 53}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 10}}}}
       - {target: {n: 7}, source: {i: 54}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 10}}}}
       - {target: {n: 8}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 16}}}}
-      - {target: {n: 9}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
       - {target: {n: 10}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 16}}}}
       - {target: {n: 11}, source: {i: 58}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 11}}}}
       - {target: {n: 12}, source: {i: 59}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 12}}}}
@@ -32188,20 +32321,12 @@ tables:
       - {target: {n: 19}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 14}}}}
       - {target: {n: 20}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 15}}}}
       - {target: {n: 21}, source: {i: 68}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 14}}}}
-      - {target: {n: 22}, source: {i: 69}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 15}}}}
-      - {target: {n: 23}, source: {i: 70}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 15}}}}
       - {target: {n: 24}, source: {i: 71}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 16, log_max: 17}}}}
-      - {target: {n: 25}, source: {i: 72}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 15}}}}
-      - {target: {n: 26}, source: {i: 73}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
-      - {target: {n: 27}, source: {i: 74}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
-      - {target: {n: 28}, source: {i: 75}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 13}}}}
-      - {target: {n: 29}, source: {i: 76}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
       - {target: {n: 30}, source: {i: 77}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 13}}}}
       - {target: {n: 31}, source: {i: 78}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 14}}}}
       - {target: {n: 32}, source: {i: 79}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 16}}}}
       - {target: {n: 33}, source: {i: 80}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 14}}}}
       - {target: {n: 34}, source: {i: 81}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 13}}}}
-      - {target: {n: 35}, source: {i: 82}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 11}}}}
       - {target: {n: 6}, source: {i: 54}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 12}}}}
       - {target: {n: 7}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 11}}}}
       - {target: {n: 8}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 16, log_max: 17}}}}
@@ -32218,21 +32343,11 @@ tables:
       - {target: {n: 19}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
       - {target: {n: 20}, source: {i: 68}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 21}, source: {i: 69}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
-      - {target: {n: 22}, source: {i: 70}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
-      - {target: {n: 23}, source: {i: 71}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
-      - {target: {n: 24}, source: {i: 72}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
-      - {target: {n: 25}, source: {i: 73}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
       - {target: {n: 26}, source: {i: 74}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 13}}}}
-      - {target: {n: 27}, source: {i: 75}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 28}, source: {i: 76}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 10}}}}
-      - {target: {n: 29}, source: {i: 77}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
-      - {target: {n: 30}, source: {i: 78}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
       - {target: {n: 31}, source: {i: 79}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 12}}}}
       - {target: {n: 32}, source: {i: 80}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 16}}}}
-      - {target: {n: 33}, source: {i: 81}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
       - {target: {n: 34}, source: {i: 82}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 15}}}}
-      - {target: {n: 3}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
-      - {target: {n: 4}, source: {i: 53}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 12}}}}
       - {target: {n: 5}, source: {i: 54}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 7}}}}
       - {target: {n: 6}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 13}}}}
       - {target: {n: 7}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 8}}}}
@@ -32248,15 +32363,12 @@ tables:
       - {target: {n: 17}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 12}}}}
       - {target: {n: 18}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 10}}}}
       - {target: {n: 19}, source: {i: 68}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
-      - {target: {n: 20}, source: {i: 69}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
       - {target: {n: 22}, source: {i: 71}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 26}, source: {i: 75}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 5}}}}
       - {target: {n: 28}, source: {i: 77}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 8}}}}
-      - {target: {n: 29}, source: {i: 78}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 31}, source: {i: 80}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
       - {target: {n: 32}, source: {i: 81}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 13}}}}
       - {target: {n: 35}, source: {i: 84}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
-      - {target: {n: 2}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 6}}}}
       - {target: {n: 4}, source: {i: 54}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 17}}}}
       - {target: {n: 5}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 8}}}}
       - {target: {n: 6}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 12}}}}
@@ -32280,7 +32392,6 @@ tables:
       - {target: {n: 24}, source: {i: 74}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
       - {target: {n: 25}, source: {i: 75}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
       - {target: {n: 26}, source: {i: 76}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 6}}}}
-      - {target: {n: 27}, source: {i: 77}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 28}, source: {i: 78}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 15}}}}
       - {target: {n: 29}, source: {i: 79}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 30}, source: {i: 80}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
@@ -32289,27 +32400,11 @@ tables:
       - {target: {n: 33}, source: {i: 83}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 9}}}}
       - {target: {n: 34}, source: {i: 84}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
       - {target: {n: 35}, source: {i: 85}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 8}}}}
-      - {target: {n: 36}, source: {i: 78}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 11}}}}
       - {target: {n: 36}, source: {i: 79}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
-      - {target: {n: 36}, source: {i: 82}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 12}}}}
       - {target: {n: 38}, source: {i: 84}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
       - {target: {n: 39}, source: {i: 85}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
       - {target: {n: 40}, source: {i: 86}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 13}}}}
-      - {target: {n: 41}, source: {i: 87}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
-      - {target: {n: 36}, source: {i: 83}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 11}}}}
-      - {target: {n: 37}, source: {i: 84}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
-      - {target: {n: 38}, source: {i: 85}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
-      - {target: {n: 39}, source: {i: 86}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 13}}}}
-      - {target: {n: 40}, source: {i: 87}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 15}}}}
-      - {target: {n: 41}, source: {i: 88}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 13}}}}
-      - {target: {n: 42}, source: {i: 89}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
-      - {target: {n: 42}, source: {i: 90}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
       - {target: {n: 36}, source: {i: 86}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 14}}}}
-      - {target: {n: 37}, source: {i: 87}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
-      - {target: {n: 38}, source: {i: 88}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
-      - {target: {n: 39}, source: {i: 89}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
-      - {target: {n: 40}, source: {i: 90}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
-      - {target: {n: 44}, source: {i: 94}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
   - id: iwx_stable_stems_20_90
     atlas: classical_stable
     title: Stable stems 20 to 90, after Isaksen–Wang–Xu
@@ -33219,7 +33314,7 @@ tables:
       - {target: {n: 32}, source: {i: 63}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/16320\oplus(\mathbb{Z}/2)^{2}', plain: Z + Z/16320 + (Z/2)^2}}
   - id: integral_unstable_stems_33_42
     atlas: classical_unstable
-    title: Integral unstable groups in the 33- to 42-stems, from primary parts
+    title: Integral unstable groups in the 33- to 42-stems
     base: {id: integral}
     level: sections
     group_kind: abelian
@@ -33227,7 +33322,7 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      The integral groups $\pi_{n+k}(S^n)$ for 182 pairs $(n,k)$ with $33\le k\le42$, put together by the atlas from their primary parts: the 2-primary parts of the tables `unstable_groups_stems_33_50`, `unstable_compared_groups_stems_34_49`, `unstable_last_page_groups_stems_36_45`, `baer_order_two_stems_36_48`, `stem_33_low_spheres` and `yang_wu_stem_33_near_stable`, and Toda's $p$-primary parts for odd $p$, for even $n$ through Serre's isomorphism $\pi_{i-1}(S^{n-1})_{(p)}\oplus\pi_i(S^{2n-1})_{(p)}\cong\pi_i(S^n)_{(p)}$. In 170 of them the 2-primary part is a conclusion from the data of an unrefereed preprint, as said there. No source read prints these integral groups.
+      The integral groups $\pi_{n+k}(S^n)$ for 247 pairs $(n,k)$ with $33\le k\le42$, put together by the atlas from their primary parts: the 2-primary parts of the tables `unstable_groups_stems_33_50`, `unstable_compared_groups_stems_34_49`, `unstable_last_page_groups_stems_36_45`, `baer_order_two_stems_36_48`, `stem_33_low_spheres` and `yang_wu_stem_33_near_stable`, and Toda's $p$-primary parts for odd $p$, for even $n$ through Serre's isomorphism $\pi_{i-1}(S^{n-1})_{(p)}\oplus\pi_i(S^{2n-1})_{(p)}\cong\pi_i(S^n)_{(p)}$. In 235 of them the 2-primary part is a conclusion from the data of an unrefereed preprint, as said there. No source read prints these integral groups.
     techniques:
       - {id: ehp_spectral_sequence, role: contributory}
       - {id: adams_spectral_sequence, role: contributory}
@@ -33257,6 +33352,7 @@ tables:
       - {target: {n: 11}, source: {i: 44}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/24 + Z/6 + (Z/2)^3'}}
       - {target: {n: 13}, source: {i: 46}, value: {latex: '\mathbb{Z}/72\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/72 + (Z/2)^5'}}
       - {target: {n: 14}, source: {i: 47}, value: {latex: '\mathbb{Z}/72\oplus\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/72 + Z/12 + (Z/2)^4'}}
+      - {target: {n: 15}, source: {i: 48}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/24 + Z/4 + (Z/2)^4'}}
       - {target: {n: 17}, source: {i: 50}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/8 + Z/4 + (Z/2)^4'}}
       - {target: {n: 18}, source: {i: 51}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{3}', plain: '(Z/4)^2 + (Z/2)^3'}}
       - {target: {n: 19}, source: {i: 52}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/4 + (Z/2)^5'}}
@@ -33276,11 +33372,16 @@ tables:
       - {target: {n: 3}, source: {i: 37}, value: {latex: '\mathbb{Z}/84\oplus\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/84 + Z/6 + Z/2'}}
       - {target: {n: 4}, source: {i: 38}, value: {latex: '\mathbb{Z}/14280\oplus\mathbb{Z}/12\oplus(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/14280 + Z/12 + (Z/6)^2 + (Z/2)^4'}}
       - {target: {n: 5}, source: {i: 39}, value: {latex: '\mathbb{Z}/504\oplus\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/504 + Z/6 + Z/2'}}
+      - {target: {n: 6}, source: {i: 40}, value: {latex: '\mathbb{Z}/504\oplus\mathbb{Z}/24\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/504 + Z/24 + Z/6 + (Z/2)^2'}}
+      - {target: {n: 7}, source: {i: 41}, value: {latex: '\mathbb{Z}/216\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/216 + Z/6 + (Z/2)^2'}}
+      - {target: {n: 8}, source: {i: 42}, value: {latex: '\mathbb{Z}/216\oplus\mathbb{Z}/24\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/216 + Z/24 + Z/6 + (Z/2)^2'}}
       - {target: {n: 9}, source: {i: 43}, value: {latex: '\mathbb{Z}/216\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/216 + (Z/2)^3'}}
       - {target: {n: 10}, source: {i: 44}, value: {latex: '\mathbb{Z}/216\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/216 + (Z/2)^3'}}
       - {target: {n: 11}, source: {i: 45}, value: {latex: '\mathbb{Z}/216\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/216 + (Z/2)^4'}}
       - {target: {n: 13}, source: {i: 47}, value: {latex: '\mathbb{Z}/216\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/216 + (Z/2)^5'}}
       - {target: {n: 14}, source: {i: 48}, value: {latex: '\mathbb{Z}/216\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/216 + Z/4 + (Z/2)^4'}}
+      - {target: {n: 15}, source: {i: 49}, value: {latex: '\mathbb{Z}/72\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/72 + (Z/2)^6'}}
+      - {target: {n: 19}, source: {i: 53}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/8 + (Z/2)^5'}}
       - {target: {n: 21}, source: {i: 55}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/8 + (Z/2)^5'}}
       - {target: {n: 22}, source: {i: 56}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/24 + (Z/2)^3'}}
       - {target: {n: 23}, source: {i: 57}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + (Z/2)^3'}}
@@ -33288,13 +33389,18 @@ tables:
       - {target: {n: 25}, source: {i: 59}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + (Z/2)^3'}}
       - {target: {n: 26}, source: {i: 60}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/8 + (Z/2)^4'}}
       - {target: {n: 27}, source: {i: 61}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + Z/4 + (Z/2)^3'}}
+      - {target: {n: 28}, source: {i: 62}, value: {latex: '\mathbb{Z}/240\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/240 + (Z/4)^2 + (Z/2)^3'}}
       - {target: {n: 29}, source: {i: 63}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + Z/4 + (Z/2)^3'}}
       - {target: {n: 2}, source: {i: 37}, value: {latex: '\mathbb{Z}/84\oplus\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/84 + Z/6 + Z/2'}}
       - {target: {n: 3}, source: {i: 38}, value: {latex: '\mathbb{Z}/1596\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/1596 + (Z/2)^2'}}
       - {target: {n: 4}, source: {i: 39}, value: {latex: '\mathbb{Z}/3192\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/3192 + Z/4 + (Z/2)^5'}}
       - {target: {n: 5}, source: {i: 40}, value: {latex: '\mathbb{Z}/9576\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/9576 + (Z/2)^2'}}
+      - {target: {n: 9}, source: {i: 44}, value: {latex: '\mathbb{Z}/28728\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/28728 + (Z/2)^3'}}
       - {target: {n: 11}, source: {i: 46}, value: {latex: '\mathbb{Z}/28728\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/28728 + (Z/2)^4'}}
       - {target: {n: 13}, source: {i: 48}, value: {latex: '\mathbb{Z}/28728\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/28728 + (Z/2)^5'}}
+      - {target: {n: 14}, source: {i: 49}, value: {latex: '\mathbb{Z}/28728\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/28728 + Z/4 + (Z/2)^3'}}
+      - {target: {n: 15}, source: {i: 50}, value: {latex: '\mathbb{Z}/28728\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/28728 + Z/8 + (Z/2)^3'}}
+      - {target: {n: 18}, source: {i: 53}, value: {latex: '\mathbb{Z}/28728\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/28728 + Z/8 + Z/4 + (Z/2)^2'}}
       - {target: {n: 22}, source: {i: 57}, value: {latex: '\mathbb{Z}/28728\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/28728 + (Z/2)^4'}}
       - {target: {n: 23}, source: {i: 58}, value: {latex: '\mathbb{Z}/28728\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/28728 + (Z/2)^2'}}
       - {target: {n: 24}, source: {i: 59}, value: {latex: '\mathbb{Z}/28728\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/28728 + (Z/2)^2'}}
@@ -33315,6 +33421,7 @@ tables:
       - {target: {n: 11}, source: {i: 47}, value: {latex: '(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: '(Z/6)^2 + (Z/2)^2'}}
       - {target: {n: 12}, source: {i: 48}, value: {latex: '(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{5}', plain: '(Z/6)^2 + (Z/2)^5'}}
       - {target: {n: 13}, source: {i: 49}, value: {latex: '(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: '(Z/6)^2 + (Z/2)^2'}}
+      - {target: {n: 14}, source: {i: 50}, value: {latex: '\mathbb{Z}/65520\oplus\mathbb{Z}/24\oplus(\mathbb{Z}/6)^{2}', plain: 'Z/65520 + Z/24 + (Z/6)^2'}}
       - {target: {n: 17}, source: {i: 53}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/6 + (Z/2)^4'}}
       - {target: {n: 18}, source: {i: 54}, value: {latex: '\mathbb{Z}/264\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/264 + Z/6 + (Z/2)^3'}}
       - {target: {n: 19}, source: {i: 55}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/6 + (Z/2)^5'}}
@@ -33330,6 +33437,7 @@ tables:
       - {target: {n: 30}, source: {i: 66}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/6', plain: 'Z/240 + Z/6'}}
       - {target: {n: 2}, source: {i: 39}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/6 + (Z/2)^2'}}
       - {target: {n: 3}, source: {i: 40}, value: {latex: '\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/6 + Z/2'}}
+      - {target: {n: 4}, source: {i: 41}, value: {latex: '\mathbb{Z}/216\oplus(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/216 + (Z/6)^2 + (Z/2)^3'}}
       - {target: {n: 5}, source: {i: 42}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/6 + (Z/2)^3'}}
       - {target: {n: 6}, source: {i: 43}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/6 + (Z/2)^3'}}
       - {target: {n: 7}, source: {i: 44}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/6 + (Z/2)^2'}}
@@ -33338,6 +33446,7 @@ tables:
       - {target: {n: 10}, source: {i: 47}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/6 + (Z/2)^4'}}
       - {target: {n: 11}, source: {i: 48}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/6 + (Z/2)^3'}}
       - {target: {n: 13}, source: {i: 50}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/6 + (Z/2)^4'}}
+      - {target: {n: 14}, source: {i: 51}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/12 + (Z/2)^3'}}
       - {target: {n: 15}, source: {i: 52}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/24 + (Z/2)^4'}}
       - {target: {n: 16}, source: {i: 53}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/24 + (Z/2)^6'}}
       - {target: {n: 17}, source: {i: 54}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/24 + (Z/2)^4'}}
@@ -33365,6 +33474,10 @@ tables:
       - {target: {n: 18}, source: {i: 56}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/240 + Z/12 + (Z/2)^2'}}
       - {target: {n: 19}, source: {i: 57}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/240 + Z/6 + Z/2'}}
       - {target: {n: 20}, source: {i: 58}, value: {latex: '\mathbb{Z}/5280\oplus\mathbb{Z}/12\oplus\mathbb{Z}/6', plain: 'Z/5280 + Z/12 + Z/6'}}
+      - {target: {n: 21}, source: {i: 59}, value: {latex: '\mathbb{Z}/240\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/240 + (Z/2)^2'}}
+      - {target: {n: 26}, source: {i: 64}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/240 + Z/12 + Z/2'}}
+      - {target: {n: 27}, source: {i: 65}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/240 + Z/4 + Z/2'}}
+      - {target: {n: 28}, source: {i: 66}, value: {latex: '\mathbb{Z}/10080\oplus\mathbb{Z}/12\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/10080 + Z/12 + Z/4 + Z/2'}}
       - {target: {n: 29}, source: {i: 67}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/240 + Z/4 + Z/2'}}
       - {target: {n: 30}, source: {i: 68}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/240 + Z/4 + (Z/2)^2'}}
       - {target: {n: 31}, source: {i: 69}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/240 + Z/4 + (Z/2)^2'}}
@@ -33376,6 +33489,7 @@ tables:
       - {target: {n: 5}, source: {i: 44}, value: {latex: '\mathbb{Z}/1650\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/1650 + Z/6 + (Z/2)^2'}}
       - {target: {n: 6}, source: {i: 45}, value: {latex: '\mathbb{Z}/59400\oplus\mathbb{Z}/12\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/59400 + Z/12 + Z/6 + (Z/2)^4'}}
       - {target: {n: 7}, source: {i: 46}, value: {latex: '\mathbb{Z}/6600\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/6600 + Z/6 + (Z/2)^6'}}
+      - {target: {n: 8}, source: {i: 47}, value: {latex: '\mathbb{Z}/6600\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{14}', plain: 'Z/6600 + Z/6 + (Z/2)^14'}}
       - {target: {n: 9}, source: {i: 48}, value: {latex: '\mathbb{Z}/13200\oplus(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/13200 + (Z/6)^2 + (Z/2)^5'}}
       - {target: {n: 10}, source: {i: 49}, value: {latex: '\mathbb{Z}/52800\oplus\mathbb{Z}/48\oplus(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/52800 + Z/48 + (Z/6)^2 + (Z/2)^2'}}
       - {target: {n: 11}, source: {i: 50}, value: {latex: '\mathbb{Z}/13200\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/13200 + Z/6 + (Z/2)^3'}}
@@ -33388,6 +33502,11 @@ tables:
       - {target: {n: 18}, source: {i: 57}, value: {latex: '\mathbb{Z}/13200\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/13200 + Z/6 + (Z/2)^2'}}
       - {target: {n: 19}, source: {i: 58}, value: {latex: '\mathbb{Z}/13200\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/13200 + Z/6 + (Z/2)^2'}}
       - {target: {n: 20}, source: {i: 59}, value: {latex: '\mathbb{Z}/13200\oplus\mathbb{Z}/12\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/13200 + Z/12 + Z/6 + (Z/2)^2'}}
+      - {target: {n: 21}, source: {i: 60}, value: {latex: '\mathbb{Z}/13200\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/13200 + Z/6 + (Z/2)^3'}}
+      - {target: {n: 23}, source: {i: 62}, value: {latex: '\mathbb{Z}/13200\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/13200 + Z/6 + (Z/2)^7'}}
+      - {target: {n: 25}, source: {i: 64}, value: {latex: '\mathbb{Z}/13200\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/13200 + Z/6 + (Z/2)^7'}}
+      - {target: {n: 27}, source: {i: 66}, value: {latex: '\mathbb{Z}/13200\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/13200 + Z/6 + (Z/2)^5'}}
+      - {target: {n: 28}, source: {i: 67}, value: {latex: '\mathbb{Z}/13200\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/13200 + Z/6 + (Z/2)^5'}}
       - {target: {n: 29}, source: {i: 68}, value: {latex: '\mathbb{Z}/13200\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/13200 + Z/6 + (Z/2)^5'}}
       - {target: {n: 30}, source: {i: 69}, value: {latex: '\mathbb{Z}/13200\oplus(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/13200 + (Z/6)^2 + (Z/2)^4'}}
       - {target: {n: 31}, source: {i: 70}, value: {latex: '\mathbb{Z}/13200\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/13200 + Z/6 + (Z/2)^7'}}
@@ -33399,17 +33518,50 @@ tables:
       - {target: {n: 4}, source: {i: 44}, value: {latex: '(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{4}', plain: '(Z/6)^2 + (Z/2)^4'}}
       - {target: {n: 5}, source: {i: 45}, value: {latex: '(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: '(Z/6)^2 + (Z/2)^2'}}
       - {target: {n: 6}, source: {i: 46}, value: {latex: '\mathbb{Z}/28728\oplus(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/28728 + (Z/6)^2 + (Z/2)^5'}}
+      - {target: {n: 9}, source: {i: 49}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/12 + Z/4 + (Z/2)^6'}}
+      - {target: {n: 10}, source: {i: 50}, value: {latex: '\mathbb{Z}/16320\oplus\mathbb{Z}/12\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/16320 + Z/12 + Z/4 + (Z/2)^2'}}
+      - {target: {n: 11}, source: {i: 51}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/12 + (Z/2)^2'}}
+      - {target: {n: 12}, source: {i: 52}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/12 + Z/6 + (Z/2)^2'}}
+      - {target: {n: 13}, source: {i: 53}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/12 + (Z/2)^2'}}
+      - {target: {n: 14}, source: {i: 54}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + Z/12 + (Z/2)^2'}}
+      - {target: {n: 15}, source: {i: 55}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/12 + Z/6 + (Z/2)^3'}}
+      - {target: {n: 16}, source: {i: 56}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/12 + Z/6 + (Z/2)^5'}}
+      - {target: {n: 17}, source: {i: 57}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/12 + (Z/2)^4'}}
+      - {target: {n: 19}, source: {i: 59}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/12 + (Z/2)^5'}}
+      - {target: {n: 21}, source: {i: 61}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/12 + (Z/2)^7'}}
+      - {target: {n: 26}, source: {i: 66}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/12\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/480 + Z/12 + Z/4 + (Z/2)^6'}}
+      - {target: {n: 27}, source: {i: 67}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/12 + Z/4 + (Z/2)^6'}}
+      - {target: {n: 28}, source: {i: 68}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/12 + Z/6 + (Z/2)^6'}}
+      - {target: {n: 29}, source: {i: 69}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/12 + (Z/2)^7'}}
+      - {target: {n: 30}, source: {i: 70}, value: {latex: '\mathbb{Z}/504\oplus\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/504 + Z/12 + (Z/2)^7'}}
+      - {target: {n: 31}, source: {i: 71}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{9}', plain: 'Z/12 + (Z/2)^9'}}
+      - {target: {n: 32}, source: {i: 72}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{12}', plain: 'Z/12 + (Z/2)^12'}}
+      - {target: {n: 33}, source: {i: 73}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{9}', plain: 'Z/12 + (Z/2)^9'}}
+      - {target: {n: 34}, source: {i: 74}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/240 + Z/12 + (Z/2)^6'}}
+      - {target: {n: 35}, source: {i: 75}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/12 + (Z/2)^6'}}
       - {target: {n: 2}, source: {i: 43}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/6 + (Z/2)^2'}}
       - {target: {n: 3}, source: {i: 44}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/4 + (Z/2)^2'}}
       - {target: {n: 4}, source: {i: 45}, value: {latex: '\mathbb{Z}/600\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/600 + Z/4 + (Z/2)^7'}}
       - {target: {n: 5}, source: {i: 46}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/6 + (Z/2)^5'}}
       - {target: {n: 6}, source: {i: 47}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/12 + (Z/6)^2 + (Z/2)^4'}}
+      - {target: {n: 11}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 12}, source: {i: 53}, value: {latex: '\mathbb{Z}/96\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/96 + (Z/2)^6'}}
+      - {target: {n: 13}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 14}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 15}, source: {i: 56}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/6 + (Z/2)^5'}}
+      - {target: {n: 16}, source: {i: 57}, value: {latex: '(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{6}', plain: '(Z/6)^2 + (Z/2)^6'}}
+      - {target: {n: 17}, source: {i: 58}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {target: {n: 19}, source: {i: 60}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/8 + (Z/2)^6'}}
+      - {target: {n: 21}, source: {i: 62}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/8 + (Z/2)^7'}}
+      - {target: {n: 22}, source: {i: 63}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/24 + Z/4 + (Z/2)^6'}}
+      - {target: {n: 25}, source: {i: 66}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/8 + Z/4 + (Z/2)^6'}}
       - {target: {n: 26}, source: {i: 67}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{5}', plain: '(Z/4)^2 + (Z/2)^5'}}
       - {target: {n: 27}, source: {i: 68}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/4 + (Z/2)^7'}}
       - {target: {n: 28}, source: {i: 69}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/8 + (Z/2)^7'}}
       - {target: {n: 29}, source: {i: 70}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/8 + (Z/2)^5'}}
       - {target: {n: 30}, source: {i: 71}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/8 + (Z/2)^5'}}
       - {target: {n: 31}, source: {i: 72}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/8 + (Z/2)^6'}}
+      - {target: {n: 32}, source: {i: 73}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/24 + (Z/2)^7'}}
       - {target: {n: 33}, source: {i: 74}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/8 + (Z/2)^6'}}
       - {target: {n: 34}, source: {i: 75}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/4 + (Z/2)^5'}}
       - {target: {n: 35}, source: {i: 76}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
@@ -33417,8 +33569,15 @@ tables:
       - {target: {n: 3}, source: {i: 45}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/12 + Z/6 + (Z/2)^3'}}
       - {target: {n: 4}, source: {i: 46}, value: {latex: '\mathbb{Z}/6600\oplus\mathbb{Z}/12\oplus(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{9}', plain: 'Z/6600 + Z/12 + (Z/6)^2 + (Z/2)^9'}}
       - {target: {n: 5}, source: {i: 47}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/24 + (Z/2)^6'}}
+      - {target: {n: 9}, source: {i: 51}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/24 + Z/4 + (Z/2)^5'}}
       - {target: {n: 13}, source: {i: 55}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/24 + Z/6 + (Z/2)^3'}}
       - {target: {n: 14}, source: {i: 56}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + (Z/6)^2 + (Z/2)^2'}}
+      - {target: {n: 18}, source: {i: 60}, value: {latex: '(\mathbb{Z}/24)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: '(Z/24)^2 + (Z/2)^2'}}
+      - {target: {n: 19}, source: {i: 61}, value: {latex: '(\mathbb{Z}/24)^{2}\oplus(\mathbb{Z}/2)^{3}', plain: '(Z/24)^2 + (Z/2)^3'}}
+      - {target: {n: 21}, source: {i: 63}, value: {latex: '(\mathbb{Z}/24)^{2}\oplus(\mathbb{Z}/2)^{4}', plain: '(Z/24)^2 + (Z/2)^4'}}
+      - {target: {n: 22}, source: {i: 64}, value: {latex: '(\mathbb{Z}/24)^{2}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: '(Z/24)^2 + Z/4 + (Z/2)^3'}}
+      - {target: {n: 23}, source: {i: 65}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/24 + Z/8 + (Z/2)^5'}}
+      - {target: {n: 27}, source: {i: 69}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/24 + Z/8 + (Z/2)^4'}}
       - {target: {n: 29}, source: {i: 71}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/24 + Z/8 + (Z/2)^4'}}
       - {target: {n: 30}, source: {i: 72}, value: {latex: '(\mathbb{Z}/24)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: '(Z/24)^2 + (Z/2)^2'}}
       - {target: {n: 31}, source: {i: 73}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + Z/8 + (Z/2)^2'}}
@@ -33426,6 +33585,7 @@ tables:
       - {target: {n: 33}, source: {i: 75}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + Z/8 + (Z/2)^2'}}
       - {target: {n: 34}, source: {i: 76}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + Z/8 + (Z/2)^2'}}
       - {target: {n: 35}, source: {i: 77}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + Z/8 + (Z/2)^2'}}
+      - {target: {n: 36}, source: {i: 78}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/24\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/240 + Z/24 + Z/4 + (Z/2)^2'}}
       - {target: {n: 37}, source: {i: 79}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + Z/8 + (Z/2)^2'}}
   - id: toda_1966_3_primary_stems_20_32
     atlas: classical_unstable
