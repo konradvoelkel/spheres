@@ -54,7 +54,7 @@ So for example $\pi^{-3}(\mathbb{RP}^\infty)=\mathbb{Z}/24\oplus\mathbb{Z}/8\opl
 
 For $C_2$ the map from $A(G)$ to its completion loses nothing. For other groups it can. The Burnside ring of the icosahedral group $A_5$ has [an element $e$ with $e^2=e$](/notes/degrees-with-symmetry/#the-symmetries-of-the-icosahedron) that has degree 0 on all proper subgroups. In particular it has 0 elements, so it lies in the ideal by whose powers one completes. But $e=e^2=e^3=\cdots$ lies in every power. So $e$ becomes 0 in the completion, and in the cohomotopy of $BA_5$ (our small step). It is a stable map between spheres with $A_5$-action that cannot be seen from the space $BA_5$.
 
-The same happens in K-theory, where the counterpart of Segal's conjecture is a theorem of Atiyah: the completed representation ring is the K-theory of $BG$. Segal described in 1968 what is lost. For a finite group it is the characters that vanish on all elements whose order is a power of a prime [@Segal1968Representation, Proposition 3.10, p. 125]. The smallest example is the cyclic group with 6 elements. Let $L$ be its representation on $\mathbb{C}$ by sixth roots of unity. The character of
+The same happens in K-theory, where the counterpart of Segal's conjecture is a theorem of Atiyah: the completed representation ring is the K-theory of $BG$. What is lost is known too, and Segal described it in 1968 for all compact Lie groups. For a finite group it is the characters that vanish on all elements whose order is a power of a prime [@Segal1968Representation, Proposition 3.10, p. 125]. The smallest example is the cyclic group with 6 elements. Let $L$ be its representation on $\mathbb{C}$ by sixth roots of unity. The character of
 
 $$
 (1-L^2)(1-L^3)

@@ -103,15 +103,15 @@ The same construction works at every prime, with the classifying space of the gr
 | $R(\alpha)$ | $\beta_1$ | $\pm\beta_1^2\alpha_1$ | $-\beta_{3/2}$ | $\beta_3$ | $\pm\beta_1^5$ | $\beta_5$ | $\beta_{6/2}$ | $-\beta_6$ |
 | stem | [10](/classical-stable/stem/10/) | [23](/classical-stable/stem/23/) | [38](/classical-stable/stem/38/) | [42](/classical-stable/stem/42/) | [50](/classical-stable/stem/50/) | [74](/classical-stable/stem/74/) | [86](/classical-stable/stem/86/) | [90](/classical-stable/stem/90/) |
 
-Here $3\alpha_{3/2}=\alpha_3$ and $3\alpha_{6/2}=\alpha_6$. One expects $R(\alpha_i)=\pm\beta_i$. For $\alpha_4$ this cannot be, as $\beta_4$ does not exist. But $\beta_2$ does exist, in the stem 26, and still $R(\alpha_2)$ is another class, three stems below. So the root invariant can pass by the class that the algebra proposes.
+Here $3\alpha_{3/2}=\alpha_3$ and $3\alpha_{6/2}=\alpha_6$. One might expect $R(\alpha_i)=\pm\beta_i$. For $\alpha_4$ this cannot be, as $\beta_4$ does not exist. But $\beta_2$ does exist, in the stem 26, and still $R(\alpha_2)$ is another class, three stems below. So the root invariant can pass by the class that the algebra proposes.
 
 One more value holds at every odd prime: $R(\beta_1)=\beta_1^p$ [@Behrens2006Root, Corollary 11.2]. For $p=3$ it goes from the stem 10 to the stem 30.
 
 ## At most three times the stem
 
-The root invariant of an element in stem $n$ lies in stem $2n$ at least. Is there an upper bound? Mahowald and Ravenel conjectured that it never more than triples the stem. This is the same as an older conjecture of Bredon and Löffler: a $C_2$-equivariant map from the sphere of $n$ trivial and $k$ sign directions to $S^0$ restricts to zero on the fixed points, if $k>2n>0$ [@BrunerGreenlees1995, Conjecture 1.3, p. 290]. The bound would be sharp: the values $R(\eta^2)=\nu^2$ and $R(\eta^3)=\nu^3$ in the table above are three times as far out.
+The root invariant of an element in stem $n$ lies in stem $2n$ at least. Is there an upper bound? At the prime 2, Mahowald and Ravenel conjectured that it never more than triples the stem. (At 3 this fails: $\alpha_1$ goes from the stem 3 to the stem 10.) This is the same as an older conjecture of Bredon and Löffler, after completion at 2: a $C_2$-equivariant map from the sphere of $n$ trivial and $k$ sign directions to $S^0$ restricts to zero on the fixed points, if $k>2n>0$ [@BrunerGreenlees1995, Conjecture 1.3, p. 290]. The bound would be sharp: the values $R(\eta^2)=\nu^2$ and $R(\eta^3)=\nu^3$ in the table above are three times as far out.
 
-Bruner and Greenlees tested the algebraic version in Ext on the elements of the stems below 30, by computer. It holds there [@BrunerGreenlees1995, §5, p. 295]. The conjecture is [open](/open/) as far as we know.
+Bruner and Greenlees tested the algebraic version in Ext on the elements of the stems below 30, by computer. It holds there [@BrunerGreenlees1995, §5, p. 294]. The conjecture is [open](/open/) as far as we know.
 
 ## What it is good for
 

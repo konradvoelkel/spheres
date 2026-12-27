@@ -28,7 +28,7 @@ $$
 
 [@BokstedtWaldhausen1987, p. 419]. The Hopf map enters because a trace moves something around a circle, and a circle that turns once is $\eta$.
 
-Now there are two elements of $\pi_nK(\mathbb{S})$ with the same trace: the $1\times1$ matrix $x$ and the class of $\eta x$ that comes from permutations. Their difference has trace 0, so it lies in the second part. Is it zero? Take $x=\eta^2$ and $n=3$, and pass to the integers. The $1\times1$ matrix becomes the number 1, so nothing is left of it. But $\eta x=\eta^3=12\nu$ goes to 24 in $K_3(\mathbb{Z})=\mathbb{Z}/48$, which is not zero. So the difference is not zero, and in fact there is nothing else [@BokstedtWaldhausen1987, Theorem 1.1, Corollary 1.2 and Theorem 1.3, pp. 420–421; the upper bound is quoted there from another paper]:
+Now there are two elements of $\pi_nK(\mathbb{S})$ with the same trace: the $1\times1$ matrix $x$ and the class of $\eta x$ that comes from permutations. Their difference has trace 0, so it lies in the second part. Is it zero? Take $x=\eta^2$ and $n=3$, and pass to the integers. The $1\times1$ matrix becomes the number 1, so nothing is left of it. But $\eta x=\eta^3=12\nu$ goes to 24 in $K_3(\mathbb{Z})=\mathbb{Z}/48$, which is not zero. So the difference is not zero, and in fact there is nothing else [@BokstedtWaldhausen1987, Theorem 1.1, Corollary 1.2 and Theorem 1.3, pp. 420–421] (the upper bound is quoted there from another paper):
 
 $$
 \pi_3K(\mathbb{S})=\mathbb{Z}/24\oplus\mathbb{Z}/2.

@@ -55,7 +55,7 @@ $$
 
 This is our own short proof. The group is the cokernel of $\pi_{2n+5}(\operatorname{SU}(n+3))\to\pi_{2n+5}(W)$, since $\pi_{2n+4}(\operatorname{SU}(n+3))=0$. On $S^{2n+5}$ the first group becomes the multiples of $(n+2)!$, by Bott, and the second the multiples of $U$. It remains to see that $\pi_{2n+5}(W)\to\mathbb{Z}$ is injective. Its kernel could only come from the stem 4 on $S^{2n+1}$, which is zero for $n\geq3$, and from $\eta^2$ on $S^{2n+3}$. The three spheres are glued by $(n+2)\eta$ and $(n+3)\eta$ [@James1976Stiefel, (5.8), p. 38]. One of the two numbers is odd. If it is the first, $\eta^2$ does not lift, because $\eta^3\neq0$. If it is the second, $\eta^2$ is a boundary.
 
-James prints these numbers, after Sigrist; they depend only on $n$ modulo 24 [@James1976Stiefel, Problem 12, p. 153]:
+James prints these numbers, after Sigrist, as $U(n+3,3)$; they depend only on $n$ modulo 24 [@James1976Stiefel, Problem 12, p. 153]:
 
 | $n$ | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|

@@ -162,7 +162,7 @@ $$
 S/2^q\ \text{ for } q\geq\tfrac32(n+1),\qquad S/p^q\ \text{ for } q\geq n+1,\ p\text{ odd},
 $$
 
-so on $S/8$ for $n=1$, on $S/32$ for $n=2$, on $S/64$ for $n=3$. The reason is a picture. Every obstruction to the product can be given a place in the [Adams chart](/notes/reading-an-ext-chart/) of $S/2^q$. For large $q$ all these places lie above the line of slope $1/2$, where the chart is empty [@Burklund2022Moore, Theorem 3.1 and Figure 1, pp. 6–7]. In stable homotopy itself the obstruction groups are not zero; only the row in which the obstruction must appear shows that it vanishes.
+so on $S/8$ for $n=1$, on $S/32$ for $n=2$, on $S/64$ for $n=3$. The reason is a picture. Every obstruction to the product can be given a place in the [Adams chart](/notes/reading-an-ext-chart/) of $S/2^q$. At the prime 2 and for large $q$ all these places lie above a line of slope $1/2$, where a refined (synthetic) version of the chart is empty [@Burklund2022Moore, Theorems 3.1 and 3.2, Lemma 3.3 and Figure 1, pp. 6–8]. In stable homotopy itself the obstruction groups are not zero; only the row in which the obstruction must appear shows that it vanishes.
 
 **With quadratic forms** the question can be asked for more than numbers. In motivic homotopy theory one can divide the sphere by any quadratic form $\alpha$, or by a power of $\eta$. Over a field of characteristic 0 Röndigs found [@Rondigs2019Moore, Theorems 5.3 and 5.4, Lemmas 5.5 and 5.7, pp. 9–11]:
 

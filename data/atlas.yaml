@@ -8320,7 +8320,7 @@ references:
     volume: '4'
     pages: 289–297
     contains: >-
-      The conjecture that the root invariant at most triples the stem, in the form of Bredon and Löffler (Conjecture 1.3, p. 290), and a computer check in Ext below stem 30 (§5, p. 295).
+      The conjecture that the root invariant at most triples the stem, in the form of Bredon and Löffler (Conjecture 1.3, p. 290), and a computer check in Ext below stem 30 (§5, p. 294).
     read: >-
       Read: pp. 289, 290, 294 and 295.
   - id: BauesJibladze2004
@@ -56650,7 +56650,7 @@ problems:
     remaining: >-
       All of it. An algebraic version in Ext holds for the stems below 30 by computer. We found no proof in a search, which was not thorough.
     history:
-      - {date: 1995, event: 'the two forms compared, and the algebraic version checked for stems below 30', ref: BrunerGreenlees1995, locator: 'Conjecture 1.3 and Proposition 2.1 (p. 290), §5 (p. 295)'}
+      - {date: 1995, event: 'the two forms compared, and the algebraic version checked for stems below 30', ref: BrunerGreenlees1995, locator: 'Conjecture 1.3 and Proposition 2.1 (p. 290), §5 (p. 294)'}
     about: [atlas: classical_stable, atlas: c2_stable]
     verification:
       level: citation_checked

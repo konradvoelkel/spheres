@@ -88,10 +88,14 @@ $$
 d\,\mathrm{Sq}^i(x)=\begin{cases}a_v\,\mathrm{Sq}^{i+v}(x)&\text{if }v\leq k,\\0&\text{if }v>k.\end{cases}
 $$
 
-(We leave out a condition for large $v$. If $x$ itself has a differential $d_rx$, there are two more terms, $\mathrm{Sq}^{i+r-1}(d_rx)$ and, for $v=k+1$, $a_v\,x\,d_rx$.) One needs to know the operations. For $c_0$ and $d_0$ they are
+(We leave out a condition for large $v$. If $x$ itself has a differential $d_rx$, there are two more terms, $\mathrm{Sq}^{i+r-1}(d_rx)$ and, for $v=k+1$, $a_v\,x\,d_rx$.) One needs to know the operations. For $c_0$, $d_0$ and $e_0$ they are
 
 $$
-\mathrm{Sq}^3,\dots,\mathrm{Sq}^0(c_0)=c_0^2,\ h_0e_0,\ f_0,\ c_1,\qquad\mathrm{Sq}^4,\dots,\mathrm{Sq}^0(d_0)=d_0^2,\ 0,\ r,\ 0,\ d_1
+\mathrm{Sq}^3,\dots,\mathrm{Sq}^0(c_0)=c_0^2,\ h_0e_0,\ f_0,\ c_1,\qquad\mathrm{Sq}^4,\dots,\mathrm{Sq}^0(d_0)=d_0^2,\ 0,\ r,\ 0,\ d_1,
+$$
+
+$$
+\mathrm{Sq}^4,\dots,\mathrm{Sq}^0(e_0)=e_0^2,\ m,\ t,\ x,\ e_1
 $$
 
 [@BrunerNassauTilson2020, Proposition 4, p. 5; @Bruner1984Differential, Theorem 3.4, p. 273]. Now a few differentials cost one line each. The lines are our own evaluation of the formula:

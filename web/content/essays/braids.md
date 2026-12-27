@@ -58,15 +58,15 @@ $$
 \pi_3(S^2)\cong\frac{R_1\cap R_2\cap R_3}{[R_1,R_2\cap R_3]\,[R_2,R_3\cap R_1]\,[R_3,R_1\cap R_2]}\cong\mathbb{Z},
 $$
 
-with the generator $[x_1,x_2]$ [@BauesMikhailov2008, §4.3, p. 9]. Baues and Mikhailov make the way from maps to words explicit. A map $S^2\to S^2$ of degree $k$ covers each disc $k$ times. Collect the words of the first kind into one element $r$ and those of the second kind into $s$. The element of $\pi_3(S^2)$ that belongs to the map is the commutator $[r,s]$ [@BauesMikhailov2008, (20), p. 10].
+with the generator $[x_1,x_2]$ [@BauesMikhailov2008, §4.3, p. 9]. Baues and Mikhailov make the way from maps to words explicit. A map $S^2\to S^2$ of degree $k$ covers each disc $k$ times. Collect the words of the first kind into one element $r$ and those of the second kind into $s$. The map $\eta$ followed by this map is the commutator $[r,s]$ [@BauesMikhailov2008, (20), p. 10].
 
-This can be worked out by hand (our example). Up to commutators, $r$ is $x_1^k$ and $s$ is $x_2^k$. The denominator consists of commutators of commutators with something, so only the class of $[r,s]$ modulo such elements counts, and there
+This can be worked out by hand (our example). Up to commutators, $r$ is $x_1^k$ and $s$ is $x_2^k$. The denominator lies in the group of the commutators of commutators with something. Modulo that larger group $[x_1,x_2]$ still has infinite order, so we may compute there:
 
 $$
 [x_1^k,x_2^k]=k^2\,[x_1,x_2].
 $$
 
-So composing $\eta$ with a map of degree $k$ multiplies it by $k^2$. That is Hopf's rule of 1931, in one line of algebra. Wu's theorem describes all groups $\pi_n(S^2)$ in this way, with $n-1$ generators, but from $\pi_4$ on nobody can compute the quotient directly.
+So composing $\eta$ with a map of degree $k$ multiplies it by $k^2$. That is Hopf's rule of 1931, in one line of algebra. Wu's theorem describes all groups $\pi_n(S^2)$ in this way, with $n-1$ generators, but from $\pi_4$ on the quotient is very hard to compute directly.
 
 ## The braid of $\eta^2$
 
@@ -118,9 +118,9 @@ The integers arise in a similar way. Over the universal cover of $\Omega^2S^3$ t
 
 A polynomial of degree $n$ without multiple roots has $n$ different complex roots. Walk around in the space of all such polynomials and come back: the roots have moved along a braid and may have changed places. So no continuous rule can put the roots of all polynomials in an order. How many rules does one need, each on an open set of polynomials, so that together they cover all?
 
-At most $n$, for a reason of dimension. This number is also a lower bound for how many case distinctions a program for finding roots must make, as Smale pointed out. Vassiliev showed that for a prime power $n=p^k$ all $n$ rules are needed. Arone showed that fewer than $n$ suffice if $n$ is neither a prime power nor twice a prime power, and also for $n=2p$ with an odd prime $p$ [@Arone2006Roots, Theorems 1.4 and 1.5, p. 3]. So for degree 6 five rules are enough, for degree 5 or 7 one needs them all. The first undecided degree is $18=2\cdot3^2$.
+At most $n$, for a reason of dimension. A program for finding the roots must distinguish at least this many cases, as Smale pointed out. Vassiliev showed that for a prime power $n=p^k$ all $n$ rules are needed. Arone showed that fewer than $n$ suffice if $n$ is neither a prime power nor twice a prime power, and also for $n=2p$ with an odd prime $p$ [@Arone2006Roots, Theorems 1.4 and 1.5, p. 3]. So for degree 6 five rules are enough, for degree 5 or 7 one needs them all. The first undecided degree is $18=2\cdot3^2$.
 
-The proof lives in the homology of the symmetric groups with coefficients in the top homology of the configuration space. These are the same groups that describe [Goodwillie's approximations of a sphere](/notes/from-the-sphere-to-the-integers/). For odd spheres only the steps $p^k$ contribute, and for even spheres the steps $p^k$ and $2p^k$ [@AroneChing2020, Theorem 3.17, p. 16]. This is why prime powers and their doubles appear in a question about polynomials.
+The proof lives in the homology of the symmetric groups with coefficients in the top homology of the configuration space. These are the same groups that describe [Goodwillie's approximations of a sphere](/notes/from-the-sphere-to-the-integers/). At a prime $p$ only the steps $p^k$ contribute for odd spheres, and the steps $p^k$ and $2p^k$ for even spheres [@AroneChing2020, Theorems 3.5 and 3.17, pp. 11 and 16]. This is why prime powers and their doubles appear in a question about polynomials.
 
 ## Cutting a cake fairly
 
