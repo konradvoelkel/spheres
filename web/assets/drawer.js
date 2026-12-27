@@ -73,10 +73,12 @@ class Facts {
 
 /** The page of this cell's sphere or stem: every group with value, status and source (web/site/group-index.mjs). */
 function groupPageLink(D, c) {
-  const url = D.gp && D.gp.urls[c[D.gp.from]?.[D.gp.key]];
+  const n = D.gp && c[D.gp.from]?.[D.gp.key];
+  const url = D.gp && D.gp.urls[n];
   if (!url) return null;
+  // the groups below the dimension, all 0, have one sentence at the top of the sphere's page and no row
   return D.gp.what === "sphere"
-    ? el("a", { href: `${url}#pi-${c.s.i}` }, "every group of this sphere, with its source →")
+    ? el("a", { href: url + (c.s.i >= n ? `#pi-${c.s.i}` : "") }, "every group of this sphere, with its source →")
     : el("a", { href: url }, "this stem on a page of its own →");
 }
 

@@ -1,6 +1,7 @@
 // The explorer: the grid, its map, the console, the drawer, the signs.
 import { test, expect } from "@playwright/test";
-import { FIRST_SCREEN, watch } from "./common.mjs";
+import { existsSync, readFileSync } from "node:fs";
+import { FIRST_SCREEN, LIVE, watch } from "./common.mjs";
 
 test("home opens on the classical unstable atlas and lists every atlas", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
@@ -765,5 +766,51 @@ test("an address of a cell the table does not have says so; a click clears it", 
   await page.goto("/classical-stable/#cell=_.3");
   await expect(page.locator("#drawer")).toBeVisible();
   await expect(page.locator(".no-cell")).toHaveCount(0);
+  expect(w.errors).toEqual([]);
+});
+
+// The panel is written by the browser, so the build cannot check its links. A sample of 145,757 cells, over every page
+// and base, was read this way once (2026-12-27); here some of each atlas's first page.
+test("the panel of a cell: no word of the program, and every link leads somewhere", async ({ page, baseURL }) => {
+  test.skip(LIVE, "reads the built pages from the disk");
+  test.setTimeout(120_000);
+  const w = watch(page, baseURL);
+  const links = new Set();
+  const atlases = JSON.parse(readFileSync("dist/atlas.json", "utf8")).atlases.map((a) => `/${a.path}/`);
+  expect(atlases.length).toBeGreaterThan(10);
+  for (const path of atlases) {
+    await page.goto(path);
+    await expect(page.locator("#grid button.cell").first()).toBeAttached();
+    const { opened, wrong, hrefs } = await page.evaluate(() => {
+      const all = [...document.querySelectorAll("#grid button.cell")];
+      const step = Math.max(1, Math.floor(all.length / 60));
+      const some = all.filter((_, i) => i % step === 0);
+      const drawer = document.querySelector("#drawer");
+      const [wrong, hrefs] = [[], new Set()];
+      for (const cell of some) {
+        cell.click();
+        const text = drawer.cloneNode(true);
+        for (const x of text.querySelectorAll("annotation, code, pre")) x.remove();
+        if (drawer.hidden || /undefined|NaN|\[object|@\{/.test(text.textContent)) wrong.push(cell.getAttribute("aria-label"));
+        for (const a of drawer.querySelectorAll("a")) hrefs.add(a.getAttribute("href"));
+      }
+      return { opened: some.length, wrong, hrefs: [...hrefs] };
+    });
+    expect(opened, path).toBeGreaterThan(20);
+    expect(wrong, path).toEqual([]);
+    for (const h of hrefs) links.add(h);
+  }
+  const pages = new Map();
+  const dead = [...links].filter((h) => {
+    if (/^(https?:|mailto:)/.test(h)) return false;
+    const u = new URL(h, baseURL);
+    const file = `dist${u.pathname}${u.pathname.endsWith("/") ? "index.html" : ""}`;
+    if (!existsSync(file)) return true;
+    if (!u.hash || u.hash.includes("=") || h.startsWith("#")) return false;
+    if (!pages.has(file)) pages.set(file, readFileSync(file, "utf8"));
+    return !pages.get(file).includes(` id="${decodeURIComponent(u.hash.slice(1))}"`);
+  });
+  expect(links.size).toBeGreaterThan(500);
+  expect(dead).toEqual([]);
   expect(w.errors).toEqual([]);
 });
