@@ -137,6 +137,29 @@ def test_the_groups_the_atlas_has() -> None:
     assert checked >= 125, checked
 
 
+def test_the_theorems_of_imanishi_beyond_the_atlas() -> None:
+    """The rules for the beta classes as a prediction: Imanishi 1967, Theorems 1 and 2 at 3, for all n <= 40."""
+    checked = with_beta = 0
+    for atlas, theorem in (("classical_su", su), ("classical_sp", sp)):
+        for n in range(1, 41):
+            first = n if atlas == "classical_su" else 2 * n + 1
+            for i in range(2 * first + 1, 6 * first + 2, 2):
+                es = theorem(3, n, i)
+                if first < 3 or es is None or (atlas, n, i) in groups():
+                    continue
+                m = (i + 1) // 2
+                got = at_3(atlas, n, m)
+                assert got == sorted((e for e in es if e), reverse=True)
+                checked += 1
+                low = first + (m - first) % 2
+                whole = cokernel(relations(low, m))
+                if atlas == "classical_sp" and m % 2 == 0:
+                    whole = []
+                with_beta += got != whole
+    assert checked >= 400, checked
+    assert with_beta >= 40, with_beta
+
+
 def test_the_cells_that_were_open() -> None:
     """SU(5), SU(6) in 31, 35 and Sp(3), Sp(4) in 33, 34; the primes from 5 on are Imanishi's."""
     new: dict[tuple[str, int, int], list[int]] = {

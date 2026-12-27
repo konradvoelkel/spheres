@@ -36433,7 +36433,7 @@ tables:
     sketch: >-
       At $p\geq5$ the groups are Imanishi's. The rest is at $3$. (1) As in `su_6_7_odd_part_by_harris`, $\pi_i(\operatorname{SU}(5))\cong\pi_i(\operatorname{Sp}(2))\oplus\pi_i(X)$ and $\pi_i(\operatorname{SU}(6))\cong\pi_i(\operatorname{Sp}(3))\oplus\pi_i(X)$, where $\pi_i(X)$ is the group of Oka's $B_2(3)$. The groups of $\operatorname{Sp}(2)$ and $\operatorname{Sp}(3)$ are $0$, $\mathbb{Z}/3$ in degree $31$ and $0$, $0$ in degree $35$.
       (2) Oka: $\pi_{31}(X)$ is $\mathbb{Z}/27$ or $\mathbb{Z}/9\oplus\mathbb{Z}/3$, and $\pi_{35}(X)$ is $\mathbb{Z}/3\oplus G$ with $G=\mathbb{Z}/9$ or $(\mathbb{Z}/3)^2$.
-      (3) $\pi_{2m-1}(\operatorname{SU}(n))\cong\pi_{2m}(\operatorname{SU}/\operatorname{SU}(n))$ for $m\geq n$ (Bott), and for $2m<6n+3$ this is the stable group of $T_n=\Sigma\mathbb{CP}^\infty/\mathbb{CP}^{n-1}$ (James, quoted by Imanishi). So $n=6$ covers both degrees.
+      (3) $\pi_{2m-1}(\operatorname{SU}(n))\cong\pi_{2m}(\operatorname{SU}/\operatorname{SU}(n))$ for $m\geq n$ (Bott), and for $2m<6n+3$ this is the stable group of $T_n=\Sigma\mathbb{CP}^\infty/\mathbb{CP}^{n-1}$ (James, quoted by Imanishi, and James periodicity). So $n=6$ covers both degrees.
       (4) Complex conjugation splits $T_n$ at $3$ into $T_n^+$ and $T_n^-$, with the cells of dimension $2j+1$ for $j$ even and $j$ odd. So $\pi_{31}(\operatorname{SU}(6))$ and $\pi_{35}(\operatorname{SU}(6))$ map onto $\pi_{32}^s(T_6^+)$ and $\pi_{36}^s(T_6^+)$.
       (5) Let $j$ be the connective image-of-J theory at $3$, the fibre of $\psi^2-1:\ell\to\Sigma^4\ell$. Up to stem $25$, $\pi_*^s\to j_*$ is onto, with kernel $\beta_1,\alpha_1\beta_1,\beta_1^2,\alpha_1\beta_1^2$ in the stems $10,13,20,23$. Add the cells $13,17,21,\dots$ one by one. In the degrees $31$ and $35$ a class $\beta_1$ occurs, on the cells $21$ and $25$; it goes to $\pm\alpha_1\beta_1\neq0$ on the cell below, since $P^1x^j=jx^{j+2}$ is not zero for $j=8,10$. So the group one degree lower is $0$ at each step, and $\pi_{32}^s(T_6^+)\to j_{32}(T_6^+)$ and $\pi_{36}^s(T_6^+)\to j_{36}(T_6^+)$ are onto (five lemma).
       (6) $j_{2m}(T_n^\pm)$ is the cokernel of $f(w)\mapsto2^mf(w/2)-f(w)$, from the polynomials of degree $\leq m$ with values in $\mathbb{Z}_{(3)}$ at the integers and with the parity of $m$, to those of degree $\leq m-2$, both modulo degree $<n$. Elementary divisors give $j_{32}(T_6^+)=\mathbb{Z}/27$ and $j_{36}(T_6^+)=\mathbb{Z}/9$. (7) So $\pi_{31}(X)\oplus\mathbb{Z}/3$ has an element of order $27$ and $\pi_{35}(X)$ one of order $9$. By (2), $\pi_{31}(X)=\mathbb{Z}/27$ and $\pi_{35}(X)=\mathbb{Z}/9\oplus\mathbb{Z}/3$.
@@ -36447,7 +36447,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        Steps (3) to (6) are ours and unrefereed, and no second reader has checked them yet. $\pi_{31}(\operatorname{Sp}(3))$ is our argument too (`sp3_degrees_30_to_35_odd_part`). The recipe gives the 3-primary groups of $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ in all 125 cells of odd degree up to 35 that the atlas had in the stable range, without a difference (`tests/test_stunted_projective_odd_parts.py`). The $v_1$-periodic groups of $\operatorname{SU}(5)$, computed separately, are $\mathbb{Z}/27$ and $\mathbb{Z}/9$ in these degrees.
+        Steps (3) to (6) are ours and unrefereed. A second instance of Claude derived the four groups on its own, without Oka, before reading the proof, and found the same (2026-12-27). $\pi_{31}(\operatorname{Sp}(3))$ is our argument too (`sp3_degrees_30_to_35_odd_part`). The recipe gives the 3-primary groups in all 125 cells of odd degree up to 35 that the atlas had in the stable range; 18 of them use the rules for the classes $\beta_1$, and none tests the rule for $\alpha_1\beta_1^2$. It also agrees with Imanishi's theorems for $n\leq40$, in 402 more groups, 40 of them with these rules (`tests/test_stunted_projective_odd_parts.py`). The $v_1$-periodic groups of $\operatorname{SU}(5)$, computed separately, are $\mathbb{Z}/27$ and $\mathbb{Z}/9$ in these degrees.
     added: '2026-12-27'
     cells:
       - {target: {n: 5}, source: {i: 31}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}}
@@ -38465,7 +38465,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        The argument is ours and unrefereed, and no second reader has checked it yet. $\pi_{33}(\operatorname{Sp}(3))$ comes out twice, by brackets and by K-theory; $\pi_{33}(\operatorname{Sp}(4))$ rests on K-theory alone. The groups of $\operatorname{Sp}(2)$ and $\pi_{35}(\operatorname{Sp}(4))=0$ are the atlas's, the second our argument (`sp_3_4_degrees_35_36_odd_part`). A check: the largest cyclic summands of $\pi_{34}$ have the order that the formula $\min\nu_p(j!\,S(17,j))$ over $j>2k$ gives, at every odd prime.
+        The argument is ours and unrefereed. A second instance of Claude derived the four groups on its own before reading the proof, and found the same (2026-12-27). $\pi_{33}(\operatorname{Sp}(3))$ comes out twice, by brackets and by K-theory. For $\pi_{33}(\operatorname{Sp}(4))$ the second reader also has the order $9$ from the $E_2$-term of the unstable Adams spectral sequence, given $\pi_{32}(\operatorname{Sp}(4))=0$ and the groups of $S^{11}$; with (3) and $\pi_{33}(S^{15})=0$ this gives $(\mathbb{Z}/3)^2$ again. The groups of $\operatorname{Sp}(2)$ and $\pi_{35}(\operatorname{Sp}(4))=0$ are the atlas's, the second our argument (`sp_3_4_degrees_35_36_odd_part`). A check: the largest cyclic summands of $\pi_{34}$ have the order that the formula $\min\nu_p(j!\,S(17,j))$ over $j>2k$ gives, at every odd prime.
     added: '2026-12-27'
     cells:
       - {target: {n: 3}, source: {i: 33}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
@@ -38773,7 +38773,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        All eight cells rest on our argument for $\operatorname{Sp}(3)$ and $\operatorname{Sp}(4)$, unrefereed and without a second reader so far. The groups of the spheres are the atlas's.
+        All eight cells rest on our argument for $\operatorname{Sp}(3)$ and $\operatorname{Sp}(4)$, unrefereed; a second instance of Claude found the same groups (2026-12-27). The groups of the spheres are the atlas's.
     added: '2026-12-27'
     cells:
       - {target: {n: 7}, source: {i: 33}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
