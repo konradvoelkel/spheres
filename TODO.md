@@ -208,6 +208,12 @@ over finite fields until after v1.0.
 
 - [ ] Resume the draft in `paper/` when Konrad says so; first question: what would make it useful for human readers. What is open is in `paper/README.md`.
 
+## Release 0.11.0 (soon; the tag waits for Konrad)
+
+- [ ] The entry on `/news/` thanks Alon Amit, with Claude (Konrad, 2026-12-27; he agreed). Draft: "Our thanks to Alon Amit, who pointed us to the papers of Thomeier and Toda on the unstable groups. With
+  Claude, he compared our groups with his own data: all 910 of our 3-primary groups up to stem 79, and 265 groups and 57 orders near the stable range in the stems 34 to 89. No difference was found."
+  If his Lean proof of `bernoulli_denominators` is in by then, name it too.
+
 ## M14 — `v1.0.0`, with a DOI (after M13)
 
 Done when the repository is linked to Zenodo, the tag is out and the release is announced.
