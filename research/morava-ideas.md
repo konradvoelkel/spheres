@@ -106,6 +106,7 @@ The rows to $n=3$ are in the paper and agree with our recursion; row 4 is ours. 
 - $n=p=2$: the strong form is false (Beaudry, *Geom. Topol.* 21, 2017). All predicted pieces are there, and some more (Beaudry–Goerss–Henn, *Geom. Topol.* 26, 2022).
 - $n\le2$, odd $p$: true, by long computations.
 - Rationally: true for all heights and primes (arXiv 2402.00960).
+- $n=p=3$, and $p\ge5$ with $p\le n<\sqrt2(p-1)$: the weak form is false (Beaudry–Schlank, hexagon:2610.00138, October 2026; proof found by Claude, verified by the two authors), so the strong form too. For $n=3$, $p\ge5$ a paper by OpenAI claims that the strong form is false; another claims a filtration by the predicted pieces for $p>n+1$. Row 3 of the table above assumes the strong form.
 - From height $h$ to $h-1$: the weak form is true if $(p-1)\nmid(h-1)$, and for $h=2$, $p$ odd, the strong form has a proof without long computations (arXiv 2611.27879v1, 20 November 2026, Corollary B and Theorem C).
 
 We have not settled whether the rational theorem already makes the count in the table unconditional.

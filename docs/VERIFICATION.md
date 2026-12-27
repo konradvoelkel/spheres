@@ -1146,3 +1146,9 @@ Three independent readers went through the 42 new errata, tried to defend each a
 
 - Lundell 1992 (`1bf7c65a8b2f1c57`), pp. 258 and 260, on the page images: $\pi_{14}(\operatorname{SO}(n))$ for $n=10,11,12$ and $\pi_{15}(\operatorname{SO}(10))$ stand there. `so_degree_14`, `so_degree_15` and `su_7_9_11_odd_part` (Imanishi 1967, Theorem 1) are no longer marked as concluded by the atlas.
 - `classical_stable_pi_90_lwx` is marked so now, as its note always said. `classical_stable_pi_101` puts the 2-primary part (ours) and Nakamura's 3-primary part together; no new reading.
+
+## Log, 2026-12-27 (Claude, Opus 5.6): chromatic splitting at heights 3 and more
+
+- **Beaudry–Schlank** (hexagon:2610.00138v1, 5 pp.): read in full, text layer. Theorem 1.1 (p. 2), 2.6 and 2.10. We followed the argument: the lemma on the filtration needs $p-1\nmid n$, which holds in the range because $p-1<n<2(p-1)$; $2(p-1)^2>n^2$ is the bound on $n$; $\beta_1^{16}$ lies in stem 608 and $\beta_1^5$ in stem 50. The inputs from Nave (2010) and
+  Henn–Karamanov–Mahowald (2013) were not read. No conflict with Corollary B of Barthel et al.: at $n=p$ and $n=p=3$ its hypothesis $p-1\nmid n-1$ fails, and at larger $n$ the class is seen at height $p-1$, not $n-1$. Barthel et al. report the disproof and the paper on filtrations as AI-generated, without judging them (Remark 5.1.3).
+- **OpenAI**, github.com/openai/math at `0364b3e0`: *A rational obstruction …* (Theorem 1.1, Corollary 1.2, p. 2), *Filtered chromatic splitting …* (Theorem 1.1, p. 3), *Failure of finite assembly …* (Theorem 1.1, p. 2), *Counterexamples to weak chromatic splitting …* (introduction and the section on the kernels). Statements read, long proofs not checked, no Lean proof there, no review by a person found.
