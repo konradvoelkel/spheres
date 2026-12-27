@@ -73,6 +73,13 @@ The order at 2 and a short list of groups: 95 ($2^{16}$), 98 ($2^6$), §§11, 13
   the condition on $C2$ fails (a $d_3$ derived from our $C2/\tau$ tables), in 90 the target is a boundary; so the rule is silent there, as the
   known groups require. No case refutes it, but only 85 meets all hypotheses: there is still no positive test. Lemma 5.26 is used correctly.
   IWX print the weight 45 also in Table 6 (p. 112).
+- **A consequence that can be tested (2026-12-27; ours and unread, after two suggestions of a reader, submissions 3 and 4).** Write $T=(h_1[1])\cdot f_2$ in
+  $\mathrm{Ext}(C2)$ at (86,5) and $D=x_{84,15}+x_{84,15,2}$. As $h_0\cdot h_0^3c_3=h_2h_4Q_3$ and $d_9(x_{85,6}+h_0^3c_3)=D$, the element on $h_2h_4Q_3$ goes to $D[1]$
+  at (85,15) in $C2$ (the dataset has this jump of 8). If it is $2\{h_1f_2\}$, then $D[1]$ is hit, by $d_{10}(T)$ as far as we see. The map $C2\to C\nu$ of
+  filtration 1 sends $T$ to $h_4^2D_3[0]$ at (91,6), so that class has no $d_9$ in $C\nu$. In the sphere $d_9(h_4^2D_3)=\Delta h_2^2[B_4]$. So in $C\nu$ the class
+  $\Delta h_2^2[B_4][0]$ at (90,15) must be hit earlier: by $d_8$ of $x_{87,7}[4]$ (91,7) or $d_5$ of $\Delta h_1H_1[4]$ (91,10), both open in the dataset.
+  If neither hits it, the hidden 2-extension on $h_1f_2$ still exists (the reader's conditional statement), but its target is not $h_2h_4Q_3$, and our argument has an error.
+  Checked: the rows of the dataset named here. Not checked: the two differentials.
 
 ## 5. Stem 86: what was tried first
 The group is argued in §10; what stands here is the way to it, and how to read the data.
