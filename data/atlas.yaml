@@ -8755,6 +8755,17 @@ references:
     read: >-
       Read: the introduction. The proof was not checked.
     proofs_unchecked: true
+  - id: OpenAI2026Curtis
+    type: preprint
+    authors: [OpenAI]
+    title: The Stable Hurewicz Image of the Sphere at Two
+    year: 2026
+    url: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Stable-Hurewicz-Image-of-the-Sphere-at-Two-September-25-2026/paper.pdf
+    contains: >-
+      Theorem 1.1 (p. 2): Curtis's conjecture. Corollary 1.3 (p. 2): the mod 2 Hurewicz map of $Q_0S^0$ is zero in all positive degrees except 1, 2, 3, 6, 7, 14, 30, 62, 126. Written by a language model; no person signs for the proof.
+    read: >-
+      Read: the introduction, the statement of the key lemma on Dickson algebras, and the last section. The whole proof was not checked.
+    proofs_unchecked: true
   - id: BeaudryEtAl2022ExoticPicard
     type: preprint
     authors: [Agnès Beaudry, Irina Bobkova, Paul G. Goerss, Hans-Werner Henn, Viet-Cuong Pham, Vesna Stojanoska]
@@ -71199,19 +71210,21 @@ problems:
     statement: >-
       The Hurewicz map $\pi^s_n\to H_n(QS^0;\mathbb{F}_2)$, $n>0$, looks at a stable class through the unstable space $QS^0=\operatorname{colim}\Omega^kS^k$. Curtis's conjecture says that only the classes of odd Hopf invariant and those of odd Kervaire invariant are seen.
       Then the seen classes would live in the dimensions 1, 3, 7 and 2, 6, 14, 30, 62, 126 only.
+      A paper of September 2026, written by a language model of OpenAI, claims a proof. We found no review of it by a person and did not check the whole proof, so the problem stays open here.
     asked: Curtis, 1975
     remaining: >-
-      Everything beyond special families. We found partial results in a search, the latest of 2018, and no proof.
+      A check of the claimed proof. Without it, everything beyond special families; the latest partial results we found are of 2018.
     history:
       - {date: 1975, event: 'stated by Curtis', ref: Kuhn2018AdamsFiltration, locator: 'Conjecture 1.15 (arXiv v3, p. 8)', second_hand: true}
       - {date: 2018, event: 'called a famous conjecture, still open', ref: Kuhn2018AdamsFiltration, locator: 'Conjecture 1.15 (arXiv v3, p. 8)'}
+      - {date: '2026-09-25', event: 'claimed: the conjecture is true', ref: OpenAI2026Curtis, locator: 'Theorem 1.1 (p. 2)', note: 'written by a language model; proof not checked'}
     about: [atlas: classical_stable]
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        Kuhn's page read; Curtis's paper was not. The list of dimensions follows from the known cases of the Hopf and the Kervaire invariant; dimension 126 rests on a preprint.
+        Kuhn's page read, and the statement of the claimed proof; Curtis's paper was not. The list of dimensions follows from the known cases of the Hopf and the Kervaire invariant; dimension 126 rests on a preprint.
     added: '2026-12-27'
   - id: kuhn_binary_digits_ext
     title: Does Ext vanish where $t$ has more than $s$ binary digits 1?
