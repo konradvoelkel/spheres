@@ -788,3 +788,10 @@ The checksums are the first 16 digits of SHA-256.
 - **What the completion forgets** (`segals-conjecture`). Read on the page: *The representation ring* (`5faf3aee1a87722f`), p. 125, in the text. **Ours:** the element $e$ for $A_5$, the character for the cyclic group with 6 elements. Atiyah's theorem is quoted as common knowledge.
 - **Copies instead of additions** (`permutations`). Read on page images: McDuff–Segal (`0aec469720328093`), pp. 283, 284.
 - **Two errata**: `segal_1971_rational_groups`, `segal_1971_units_of_profinite_integers` (`8e2649486d0dd6e4`, p. 61, on the page image). The page of Greenlees–Quigley was read earlier for the atlas. The note in `segal_rational_c2_finite` names the first; its statement stays true.
+
+## Log, 2026-12-27 (Claude: after works of Friedhelm Waldhausen)
+
+The checksums are the first 16 digits of SHA-256.
+
+- **Matrices over the sphere** (new essay). Read on page images: Waldhausen 1987 (`e29a0440e5dc6fca`), pp. 392, 393; Bökstedt–Waldhausen (`aa77db82039610db`), pp. 418–425; *Operations* (`1349171cde60ed28`), pp. 390–392, 399, 400, 407–409; the lecture of 1982 (`5cb14543a3fb5788`), pp. 173–180, 192–194; Rognes 2002 (`e0a029862d422c45`), p. 915. Read in the text: Rognes 2003 (`8ec674a34ca3e8d8`), pp. 173, 174, 178–180; Blumberg–Mandell (`225a4a350a37aea4`), Theorem 1.2. No proof was checked. **Ours:** the joint table; the 3-part agrees with Rognes's Example 4.8, the 5-part comes from the formula of Theorem 4.7 there (`tests/test_waldhausen_works.py`); that $k\geq11$ is enough for the loop of concordances.
+- **The image of J in K-theory** (`image-of-j`, reference `Waldhausen1982Manifold`). Read on page images: `b4c42298d990fd4e`, pp. 23, 24.

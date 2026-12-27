@@ -66,7 +66,7 @@ One can see why. Passing from $n$ to $pn$ things now means taking $p$ copies of 
 
 ## From permutations to matrices
 
-A permutation is a matrix with a single 1 in each row and column. Let the 1 be any number $\neq0$ of a field $F$, and one has the *monomial* matrices. How much of the K-theory of $F$ do they give? In degree 1 and 2 everything. In degree 3 what is missing is a group with a geometric origin [@Suslin1990Bloch, Theorem 5.1, p. 194]:
+(If the entries of the matrices are themselves stable maps, one gets [matrices over the sphere](/notes/matrices-over-the-sphere/).) A permutation is a matrix with a single 1 in each row and column. Let the 1 be any number $\neq0$ of a field $F$, and one has the *monomial* matrices. How much of the K-theory of $F$ do they give? In degree 1 and 2 everything. In degree 3 what is missing is a group with a geometric origin [@Suslin1990Bloch, Theorem 5.1, p. 194]:
 
 $$
 K_3(F)/(\text{monomial matrices})\cong B(F)/2c.

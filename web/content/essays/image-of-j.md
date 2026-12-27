@@ -117,7 +117,7 @@ A finite set spans a free abelian group. As the stems are built from [finite set
 
 Here $\mu=\eta$ for $k=0$. All other classes go to zero, because the map factors through the image of J taken together with the $\mu$ [@Mitchell1994LQ, p. 183]. So $K_*(\mathbb{Z})$ sees the regular part of the stems and nothing else.
 
-Two of these lines Quillen could not decide. The letter leaves open if the image of J is a summand in the stems $8k+3$, and suspects that it dies in the stems $8k$ and $8k+1$. Lee and Szczarba (stem 3) and Browder showed the first to be false, and Waldhausen showed in 1982 that the suspicion was right [@Mitchell1994LQ, Theorem 3.1].
+Two of these lines Quillen could not decide. The letter leaves open if the image of J is a summand in the stems $8k+3$, and suspects that it dies in the stems $8k$ and $8k+1$. Lee and Szczarba (stem 3) and Browder showed the first to be false, and Waldhausen showed in 1982 that the suspicion was right [@Waldhausen1982Manifold, Corollary 3.6, p. 23; @Mitchell1994LQ, Theorem 3.1]. The proof goes through [matrices over the sphere](/notes/matrices-over-the-sphere/).
 
 **Finite fields** already see most of it. Quillen had found their K-groups two years before, $K_{2i-1}(\mathbb{F}_q)=\mathbb{Z}/(q^i-1)$ and zero in even degrees $2i>0$ [@Quillen1971Cohomology, Theorem 1, p. 51]. On the stem $4n-1$ the map to $K_{4n-1}(\mathbb{F}_p)=\mathbb{Z}/(p^{2n}-1)$ is, up to sign, the complex e-invariant without its $p$-part [@Quillen1976LetterMilnor, pp. 5–7]. So we can compute how large the image of J remains over each field:
 

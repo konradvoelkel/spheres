@@ -5563,6 +5563,18 @@ references:
       The real dimension $2^h$ of the spin representations of $\operatorname{Spin}(n)$, Table (6.2), and the mod 2 cohomology of $B\operatorname{Spin}(n)$, Theorem 6.5.
     read: >-
       Read: pp. 210–211.
+  - id: Waldhausen1982Manifold
+    type: incollection
+    authors: [Friedhelm Waldhausen]
+    title: Algebraic K-theory of spaces, a manifold approach
+    year: 1982
+    venue: Current Trends in Algebraic Topology, Part 1, CMS Conference Proceedings
+    volume: '2'
+    pages: 141–184
+    contains: >-
+      The image of $J$ in the stems $8k$ and $8k+1$, $k\ge1$, goes to zero in $K_*(\mathbb{Z})$ (Corollary 3.6). For every prime $p$ the cokernel of $\pi_{2p-1}K(\mathbb{S})\to K_{2p-1}(\mathbb{Z})$ has the $p$-part $\mathbb{Z}/p$ (Corollary 3.7).
+    read: >-
+      Read in the author's copy, whose pages are numbered from 1: pp. 23 and 24. Both corollaries assume that a certain factor vanishes, which Waldhausen proved later.
   - id: Mitchell1994LQ
     type: incollection
     authors: [Stephen A. Mitchell]
