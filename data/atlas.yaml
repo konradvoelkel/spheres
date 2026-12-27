@@ -5364,7 +5364,7 @@ references:
     read: >-
       Read in the journal version, pp. 21–22, where §1 states the results on the stable stems $\pi^S_r$:
       Theorems 1.1–1.6 (image of the stable $J$-homomorphism $J:\pi_r(SO)\to\pi^S_r$ and the elements $\mu_r$).
-      Also §7, pp. 41–46, on the $e$-invariants, and pp. 53–56 (§11: Toda brackets, the numbers $m(t)$). The proofs of §§8–12 were not read; a correction appeared in Topology 7 (1968), 331 (not read).
+      Also §7, pp. 41–46, on the $e$-invariants, pp. 53–56 (§11: Toda brackets, the numbers $m(t)$), and pp. 65–69 of §12 (Lemma 12.5 to Proposition 12.17, as rendered). The proofs of §§8–12 were not checked; a correction appeared in Topology 7 (1968), 331 (not read).
   - id: KervaireMilnor1958
     type: incollection
     authors: [John W. Milnor, Michel A. Kervaire]
@@ -19523,20 +19523,20 @@ families:
     citations:
       - {ref: Mahowald1982, locator: 'Theorem 1.6 (p. 68)', note: 'π_{j+n}(S^n) ≠ 0 for all j ≥ n when n ≡ 3, 5 mod 8, n > 3 (2-local throughout the paper)'}
       - {ref: Mahowald1982, locator: 'Theorem 1.5 (p. 68) and the paragraph after Theorem 1.6 (p. 69)', note: 'the derivation of 1.6 from 1.5 and the table after 7.9; the range of 1.5 is too large, see the erratum'}
-      - {ref: Mahowald1982, locator: 'Theorem 7.10 (p. 99); correction (1984), Theorem 8.4 (p. 400)', role: confirmation, note: 'used in our proof'}
-      - {ref: Adams1966, locator: 'Lemma 12.5 to Proposition 12.17 (pp. 66–69)', role: confirmation, note: 'the Adams map and the elements μ, used in our proof'}
+      - {ref: Mahowald1982, locator: 'pp. 65–67 and Theorem 7.10 (p. 99)', role: confirmation, note: 'the Snaith maps to projective spaces, and the images of ν and σ; used in our proof'}
+      - {ref: Adams1966, locator: 'Lemma 12.5 to Proposition 12.17 (pp. 65–69)', role: confirmation, note: 'the Adams map and the elements μ, used in our proof'}
       - {ref: BenderskyDavis1992, locator: 'Proposition 2.2 (pp. 468–469)', role: confirmation, note: 'the orders of the periodic groups, used in our proof'}
-      - {ref: Toda1962, locator: 'Lemma 5.13 (p. 48), Lemma 6.5 (p. 56), Corollary 3.7 (p. 31)', role: confirmation, note: 'σ‴ and μ₃, both of order 2, used in our proof'}
+      - {ref: Toda1962, locator: 'Lemmas 5.13 and 5.14 (pp. 48–49), Lemma 6.5 (p. 56), Corollary 3.7 (p. 31)', role: confirmation, note: 'σ‴ and μ₃, both of order 2, used in our proof'}
       - {ref: IvanovMikhailovWu2016, locator: 'Introduction (v1, p. 1)', role: confirmation, note: 'for S⁵; they also name Mori, Corollary 5.12 (iv), a proof not read here'}
     verification:
       level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-04'
+      by: claude-opus-5-6
+      date: '2026-12-27'
       note: >-
         Read as rendered: Mahowald, pp. 66–70, 98–100 and 106–108, and the correction of 1984, which does not name Theorems 1.5
         and 1.6. The theorem agrees with every group the atlas has on these spheres (all $k\le32$, and the near-stable
-        groups up to $S^{69}$: all nonzero at 2). The second proof is ours, unrefereed, and was gone through by one session
-        only. The open status of the groups is the atlas's.
+        groups up to $S^{83}$: all nonzero at 2). The second proof is ours. A further session read it step by step against the sources and
+        computed the KO-groups it needs in a second way; nobody outside the atlas has refereed it. The open status of the groups is the atlas's.
     added: '2026-12-04'
   - id: bh_eta_periodic_stem_0
     atlas: eta_periodic
