@@ -1463,6 +1463,13 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 94 and 95; the open lines are (95,5), base 1, level 9989, and (95,9), base 0, level 9993'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '553d075097a1'
+      verdict: confirmed
+      read: 'S0_AdamsE2_ss.csv, all lines of the stems 92 to 96 (stem 96 to filtration 10); arXiv 2412.10876v2, Notation 3.5, p. 13; TwoPrimary94.lean, rows94 and card_two, card_out, card_in; Rows.lean, HasRows'
+      note: 'A script compared the 58 rows of the Lean list with the 58 lines of the file: they are equal, with multiplicity. In the stems 93 to 96 every listed differential has as many sources as targets. The only open lines of stem 95 are (95,5)[1] from page 11 on and (95,9)[0] from page 7 on, and exactly these are left out in card_in (s - r = 5 with r >= 11, s - r = 9 with r >= 7). There is no open line in stem 94, so card_out decides nothing silently.'
   - id: five-95
     lean: TwoPrimary94.lean#Stem94Two.five
     used_in: [twoPrimary_stableStem_94]
@@ -1471,6 +1478,13 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (95,5): base 0 of level 9000, base 1 open, level 9989'}
       - {ref: 'this atlas', locator: 'data/ext/motivic-c-large.csv.gz, stem 94; the card h2g3-permanent'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '349b318c839c'
+      verdict: confirmed
+      read: 'S0_AdamsE2_ss.csv, (95,5) and stem 94; S0_AdamsE2_basis.csv, (95,5); data/ext/motivic-c-large.csv.gz, stems 94 and 95; data/ext/mod-tau-2.json, stems 94 and 95 in the weights 50 and 51; the card h2g3-permanent in research/conditional-inputs.md'
+      note: '[0] = d_1 h_6 has level 9000 and [1] = h_2 g_3 is open from page 11 on. Both motivic classes in (95,5) have weight 50. In (94,16) the generators have weights 55, 52 and 49, and the first two are killed by tau, so weight 50 is zero there. Earlier targets of weight 50 with tau-torsion on page 2 are only (94,13)[1] and (94,14)[2]. The second one is not zero and not hit in the cofibre of tau, so no class of the sphere hits it. For the first one the cofibre of tau has a d_2 from the lift in (95,11) onto it, and the d_2 of the weight 51 class in (95,10) is the torsion class (94,12)[2]; this gives a d_3 onto it in the sphere, by the usual zigzag, which I did not prove in detail. After page 11 nothing is left in stem 94 from filtration 17 on. So the statement holds, but it rests on computed tables of this atlas, not on a printed theorem.'
   - id: h1x94-8-95
     lean: TwoPrimary94.lean#Stem94Two.y_mem
     with: [TwoPrimary94.lean#Stem94Two.y_not_mem, TwoPrimary94.lean#Stem94Two.card_95_9]
@@ -1480,6 +1494,13 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (95,9): base 0 open, level 9993; base 1 supports a d_2'}
       - {ref: 'this atlas', locator: 'the cards h1x94-8 and nu-y'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '47a506757439'
+      verdict: confirmed
+      read: 'S0_AdamsE2_ss.csv, (95,9) and stem 96 up to filtration 10; data/ext/motivic-c-large.csv.gz, (94,8), (95,9), (94,13) to (94,16); data/ext/mod-tau-2.json, the same places; the cards h1x94-8 and nu-y in research/conditional-inputs.md; ShiftMap.lean and Detection.lean'
+      note: 'The Lean fields hold; a shorter reason for "not hit" exists. x_{94,8} has weight 49, so h_1 x_{94,8} has weight 50, and the argument of five-95 applies again: the d_7 lands in a zero group, and the two torsion places are excluded as before. Filtration exactly 9 follows from "permanent and not hit". Not hit can be read directly in the table: below filtration 8 the stem 96 has only (96,5)[0], open from page 11 on, and (96,6)[0], permanent, and neither can reach (95,9). So the way over nu y is not needed here. On page 7 the group has order 2: [1] supports a d_2, and [0] has no differential before d_7.'
   - id: double-94
     lean: TwoPrimary94.lean#Stem94Two.double
     used_in: [twoPrimary_stableStem_94]
@@ -1488,6 +1509,13 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 1, stem 95: (4,0), (6,1), (9,0), of level 10000; iC = 2, stem 94: (6,0) level 9990, (10,0) level 9994, (11,0) level 9995, targets [NULL]'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: 'df8fea41ab5c'
+      verdict: confirmed
+      read: 'cofseq_S0__C2__S0.csv, iC = 1 in stem 95 and iC = 2 in stem 94; C2_AdamsE2_ss.csv, stem 95; S0_AdamsE2_ss.csv, stem 94; arXiv 2412.10876v2, (3.3), (3.4), Notation 3.6, pp. 13 and 15; TwoPrimary94.lean, Stem94Two.double and two_nsmul_mem_16'
+      note: 'The column iC = 2 is indexed by the stem of the sphere itself, seen on low stems, so iC = 2 in stem 94 is the product with 2 on stem 94. An open row of level 10000-r says the class lies in Z_{r-1} of the extension spectral sequence. By the definition of these cycles there is an element x'' on the class with 2x'' in filtration s+r; this is about some x'', not every one, and Lean also says only "there is". The jumps are 10 from 6, 6 from 10 and 5 from 11, and each sum is 16. The classes (94,4)[0], (94,6)[1] and (94,9)[1] are images of permanent classes of S/2 with jump 0, so they carry elements killed by 2. The cycles form a subgroup, so the sum of the two classes in filtration 6 is covered. If the class of x is hit or the position is empty, x'' = 0 works. So the statement is right for every x in F^s and every s < 16. The real double may be zero or not; the statement leaves that open.'
   - id: c-eta-94
     lean: TwoPrimary94.lean#Stem94Two.gone_T
     used_in: [twoPrimary_stableStem_94]
@@ -1496,6 +1524,13 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'Ceta_AdamsE2_ss.csv, stem 94, filtrations 16 to 46: no line has the target [NULL]'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '89b419b23338'
+      verdict: confirmed
+      read: 'Ceta_AdamsE2_ss.csv, stems 94, 95 and the open lines of 96; arXiv 2412.10876v2, Notation 3.5, p. 13'
+      note: 'All lines of stem 94 from filtration 16 to 46 are hit or support a differential of length at most 5, and there is no line above 46. The open lines of stem 94 are in the filtrations 5, 7 and 8 only. Stem 95 of C eta has no open line at all, so no unknown d_r from there exists. Even if there were one, it could only make these groups smaller, and they are already trivial.'
   - id: eta-exact-94
     lean: TwoPrimary94.lean#Stem94Two.exact
     with: [TwoPrimary94.lean#Stem94Two.eta_q, TwoPrimary94.lean#Stem94Two.two_eta]
@@ -1504,6 +1539,13 @@ inputs:
     claim: 'The sequence S^1 -> S -> C eta -> S^2 is exact on homotopy: what goes to zero in C eta is a multiple of eta, and eta times an image from the top cell is zero. Also 2 eta = 0.'
     sources:
       - {ref: 'this atlas', locator: 'the long exact sequence of a cofibre sequence'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '80fa47e884a3'
+      verdict: confirmed
+      read: 'TwoPrimary94.lean, the fields exact, eta_q, two_eta, i, q and their types; ShiftMap.lean, ShiftMap; cofseq_S0__Ceta__S0.csv, low stems and stems 92 to 95'
+      note: 'The sequence is pi_93(S) by eta to pi_94(S), then to pi_94(C eta), and pi_95(C eta) to pi_93(S) by eta to pi_94(S). The top cell has dimension 2, so stem 95 of C eta goes to stem 93, and the filtration shift is 0; eta shifts it by 1. All indices in Lean agree. 2 eta = 0 is standard.'
   - id: rows-93
     lean: TwoPrimary94.lean#Stem94Two.gone_93
     used_in: [twoPrimary_stableStem_94]
@@ -1512,6 +1554,13 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stem 93: the lines with target [NULL]; there is no open line in the stems 93 and 94'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: 'e70b76408a8b'
+      verdict: confirmed
+      read: 'S0_AdamsE2_ss.csv, stems 93 and 94, all lines; TwoPrimary94.lean, Stem94Two.gone_93'
+      note: 'The lines with target [NULL] are (5,0), (10,1), (11,1), (13,0), (13,2), (13,3), (14,0) and (15,0), all of level 9000. So the list 5, 10, 11, 13, 14, 15 is right. No line of the stems 93 and 94 is open, and all differentials are much shorter than 200.'
   - id: eta-five-93
     lean: TwoPrimary94.lean#Stem94Two.eta_five
     used_in: [twoPrimary_stableStem_94]
@@ -1520,6 +1569,13 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__Ceta__S0.csv, iC = 2, (93,5), base 0: target (94,6)[1], level 9999; S0_AdamsE2_ss.csv, (94,6), base 1: level 9000'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: 'fed2a9436059'
+      verdict: confirmed
+      read: 'S0_AdamsE2_ss.csv, (93,5), (94,6) and stem 95 up to filtration 5; S0_AdamsE2_basis.csv, (93,5) and (94,6); cofseq_S0__Ceta__S0.csv, iC = 2, (93,5)'
+      note: 'In (93,5) the only nonzero permanent cycle is [0] = h_1 g_3, because [1] supports a d_4 and nothing is hit there. I computed h_1 times it as (94,6)[1] = h_1^2 g_3. That class is of level 9000, and stem 95 has nothing below filtration 5, so it cannot be hit. So eta z is not in F^7, for every z of filtration exactly 5.'
   - id: eta-lines-93
     lean: TwoPrimary94.lean#Stem94Two.lines
     used_in: [twoPrimary_stableStem_94]
@@ -1528,6 +1584,13 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__Ceta__S0.csv, iC = 1, stem 95: (10,0) and (11,0) go to base 1, level 10000; Ceta_AdamsE2_ss.csv: both are of level 9000 (in (95,10) as the sum of base 0 and 2)'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '3d8ff7e91fe6'
+      verdict: confirmed
+      read: 'cofseq_S0__Ceta__S0.csv, iC = 1 and 2, stems 95 and 93; Ceta_AdamsE2_ss.csv and Ceta_AdamsE2_basis.csv, (95,10) and (95,11); S0_AdamsE2_ss.csv, (93,10) and (93,11)'
+      note: 'In (93,10) the permanent cycles are spanned by [1] and nothing is hit. In (93,11) they are spanned by [1] and by [0], which is hit by a d_3. In C eta the classes (95,10)[0] and (95,11)[0] go to these two with jump 0. (95,11)[0] is of level 9000; for (95,10) the lines [0]+[2] and [2] are both of level 9000, so [0] is permanent too. The table gives targets modulo hit classes, and Lean asks for no more.'
   - id: x92-12
     lean: TwoPrimary94.lean#Stem94Two.u_mem
     with: [TwoPrimary94.lean#Stem94Two.gone_92, TwoPrimary94.lean#Stem94Two.detects_c]
@@ -1537,13 +1600,28 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (92,12), base 0: level 9000; the lines of stem 92 from filtration 13 on: none has the target [NULL]'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '3f387759abaa'
+      verdict: confirmed
+      read: 'S0_AdamsE2_ss.csv, stem 92, all lines; S0_AdamsE2_basis.csv, (92,12) and (93,13)'
+      note: '(92,12)[0] = x_{92,12} is of level 9000. From filtration 13 on every line of stem 92 is hit or supports a differential, of length at most 6. The one open line of the stem is (92,4), a source, and does not matter here. I computed h_1 x_{92,12} = (93,13)[2], so detects_c holds if u is chosen on x_{92,12}. The field u_mem alone says only that u lies in F^12; the choice of u is fixed by detects_c together with thirteen.'
   - id: two-g-93
     lean: TwoPrimary94.lean#Stem94Two.detects_g
     used_in: [twoPrimary_stableStem_94]
     kind: print
-    claim: 'Stem 93 has an element, on h_0^4 Delta h_2^2 h_6 in filtration 11, whose double is detected in filtration 13, by P^2 d_0 h_6. A possible error term of the source lies in filtration 19, where the classical stem 93 has nothing.'
+    claim: 'Stem 93 has an element, on h_0^4 Delta h_2^2 h_6 in filtration 11, whose double is detected in filtration 13, by P^2 d_0 h_6. The remark of the source leaves a possible error term M^2 h_2, which is h_0 x_{93,12} in the same filtration; it does no harm, because the card thirteen-93 names the three classes of (93,13) and holds with either class of the double.'
     sources:
       - {ref: 'Burklund, Isaksen, Xu, arXiv 2408.00987v1', locator: 'Proposition 3.29 and Remark 3.30 (pp. 19-20)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '873d9c2d3585'
+      verdict: partly
+      read: 'arXiv 2408.00987v1, Proposition 3.29 with its proof, Remark 3.30 and the proof of Proposition 3.31, pp. 19-20; S0_AdamsE2_ss.csv, (93,11) and (93,13); S0_AdamsE2_generators.csv, basis and relations for M^2; data/ext/motivic-c-large.csv.gz, (90,12) and (93,13)'
+      note: 'The Lean field holds; the card''s sentence on the error term is wrong. The source says there is a motivic and also classical 2 extension from h_0^4 Delta h_2^2 h_6 to P^2 d_0 h_6, so the claim on the double is right. But the possible error term of Remark 3.30, tau^2 M^2 h_2, is not in filtration 19. M^2 is in (90,12), so M^2 h_2 is in (93,13), the same filtration as P^2 d_0 h_6, and the weights agree (50 - 2 = 48). It is not zero classically: I computed h_2 M^2 = (93,13)[3] = h_0 x_{93,12}, of level 9000. So the comparison with the cofibre of tau alone leaves the class of the double open up to [3]. The synthetic proof of the Proposition names P^2 h_6 d_0 itself. The theorem does not suffer in either case: in Lean p is any class that detects 2g, and [3] is the class f, so p, c, f span the same group. The card should say this instead of "filtration 19, where the classical stem 93 has nothing".'
+      after: 'The sentence on the error term is corrected: it lies in filtration 13, and its class is one of the three of the card thirteen-93. The Lean statement did not change.'
   - id: thirteen-93
     lean: TwoPrimary94.lean#Stem94Two.thirteen
     with: [TwoPrimary94.lean#Stem94Two.detects_f]
@@ -1553,6 +1631,13 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (93,13): base 0, 2, 3 of level 9000, base 1 supports a d_6; S0_AdamsE2_basis.csv: the names; cofseq_S0__Ceta__S0.csv, iC = 1, (95,13), base 2: target base 3, level 10000; Ceta_AdamsE2_ss.csv, (95,13), base 2: level 9000'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: 'f4db08df196e'
+      verdict: confirmed
+      read: 'S0_AdamsE2_ss.csv, S0_AdamsE2_basis.csv and _relations.csv, (93,13); cofseq_S0__Ceta__S0.csv, iC = 1, (95,13), and iC = 2, (93,13); Ceta_AdamsE2_ss.csv, (95,13)'
+      note: 'The permanent cycles of (93,13) are spanned by [0] = P^2 d_0 h_6, [2] = h_1 x_{92,12} and [3] = h_0 x_{93,12}; [1] supports a d_6 and nothing is hit. The products are computed. (95,13)[2] of C eta is of level 9000 and goes to [3] with jump 0, so detects_f holds. If 2g is detected by [0] plus any sum of [2] and [3], the three classes still span everything, so the statement holds whichever representative is taken, also with the error term M^2 h_2 = [3]. It would fail only if the class of 2g did not contain [0], and Proposition 3.29 excludes this.'
   - id: h0-lines-93
     lean: TwoPrimary94.lean#Stem94Two.h0_lines
     with: [TwoPrimary94.lean#Stem94Two.t_hom]
@@ -1562,13 +1647,29 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2, (93,13), base 0, and (93,14), base 0: level 9999, target base 0; S0_AdamsE2_ss.csv, (93,14) and (93,15)'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: 'ec084cda98ae'
+      verdict: confirmed
+      read: 'S0_AdamsE2_ss.csv, (93,13), (93,14), (93,15); S0_AdamsE2_basis.csv and _relations.csv; cofseq_S0__C2__S0.csv, iC = 2, (93,13) and (93,14)'
+      note: 'In (93,14) and (93,15) the class [1] is hit by a d_2 and [0] is of level 9000. I computed h_0 (93,13)[0] = (93,14)[0] and h_0 (93,14)[0] = (93,15)[0]. The rows with iC = 2 have level 9999 and target [0], as the card says. So modulo hit classes each permanent cycle is h_0 times a permanent cycle.'
   - id: moore-identity
     lean: TwoPrimary94.lean#Stem94Two.two_W
     used_in: [twoPrimary_stableStem_94]
     kind: print
     claim: 'Twice the identity of S/2 is the composite S/2 -> S^1 -> S^0 -> S/2 with eta in the middle.'
     sources:
-      - {ref: 'Toda, Order of the identity class of a suspension space, Ann. of Math. 78 (1963)', locator: 'the result for the mod 2 Moore space; named from memory, no page was read'}
+      - {ref: 'Beaudry, Goerss, Henn, arXiv 1712.08182v4', locator: 'Lemma 3.1.5 (p. 21), with 2j = 0'}
+      - {ref: 'Toda, Composition methods in homotopy groups of spheres (1962)', locator: 'Corollary 3.7 (p. 51), the form with a Toda bracket'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: 'a84669e18720'
+      verdict: partly
+      read: 'arXiv 1712.08182v4 (Beaudry, Goerss, Henn, Chromatic splitting for the K(2)-local sphere at p = 2), Lemma 3.1.5 with its proof, p. 21; arXiv 1701.04877v1 (Gheorghe, The motivic cofiber of tau), section 5.3, end of p. 31; Toda, Composition methods (1962), Corollary 3.7, p. 51'
+      note: 'The statement is true and a printed place gives it; the place named on the card was not found on this disk. I did not find Toda''s paper of 1963 on this disk and did not read it. Lemma 3.1.5 says: if x in pi_n X has order 2, there is y in pi_{n+1}(X smash S/2) over x with 2y = j(x eta). This gives the Lean statement: for any w take x = r w, then w - y comes from the bottom cell, and 2j = 0, so 2w = j(eta r w). The proof there also has the universal case, that the group pi_1(S/2 smash S/2) is Z/4 with twice a generator equal to iota eta. Gheorghe states that multiplication by 2 on S/2 is not null, with pi_2(S/2) = Z/4, but not the formula. Toda''s Corollary 3.7 is the bracket form: the bracket of 2, alpha, 2 contains alpha eta. The card should name Lemma 3.1.5.'
+      after: 'The card now names the lemma that was read, and Toda''s book for the bracket.'
   - id: moore-extension
     lean: TwoPrimary94.lean#Stem94Two.extend
     with: [TwoPrimary94.lean#Stem94Two.exact_W]
@@ -1577,3 +1678,88 @@ inputs:
     claim: 'Since 2 eta = 0, eta extends over S/2: there is a map e from the suspension of S/2 to S whose composite with the bottom cell is eta. And an element killed by 2 comes from S/2.'
     sources:
       - {ref: 'this atlas', locator: 'the long exact sequence of a cofibre sequence'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '2af915f38c7a'
+      verdict: confirmed
+      read: 'TwoPrimary94.lean, the fields e, extend, exact_W, j, r and the lemma eta_eta_mem_multiples'
+      note: '2 eta = 0 gives a map from the suspension of S/2 to S that is eta on the bottom cell. On homotopy it goes from pi_93(S/2) to pi_94(S), as in Lean, and e(j z) = eta z. An element of pi_92 killed by 2 lifts to pi_93(S/2). Signs do not matter because 2 eta = 0. The choice of the extension is not unique, but one fixed choice is enough.'
+  - id: rows-stem-93
+    lean: TwoPrimary93.lean#rows93
+    with: [TwoPrimary93.lean#Stem93Two.rows]
+    used_in: [twoPrimary_stableStem_93]
+    kind: table
+    claim: 'The Adams spectral sequence of the sphere at 2 has in stem 93 these 47 classes on its page 2, with these fates. Eight are permanent cycles that are not hit. No line of the stems 93 and 94 is open.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 93 and 94'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+  - id: theta-maps-93
+    lean: TwoPrimary93.lean#ThetaBracket.two_W
+    with: [TwoPrimary93.lean#ThetaBracket.extend, TwoPrimary93.lean#ThetaBracket.comm, TwoPrimary93.lean#ThetaBracket.two_eta]
+    used_in: [twoPrimary_stableStem_93]
+    kind: print
+    claim: 'Twice the identity of S/2 is the composite S/2 -> S^1 -> S^0 -> S/2 with eta in the middle. Since 2 theta_4 = 0, theta_4 extends over S/2, and since 2 theta_5 = 0, theta_5 lifts to S/2; the products with theta_4 and eta commute, and 2 eta = 0.'
+    sources:
+      - {ref: 'Beaudry, Goerss, Henn, arXiv 1712.08182v4', locator: 'Lemma 3.1.5 (p. 21), with 2j = 0'}
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Remark 7.11 (2 theta_5 = 0)'}
+      - {ref: 'this atlas', locator: 'the long exact sequence of a cofibre sequence'}
+  - id: theta-mul-93
+    lean: TwoPrimary93.lean#ThetaBracket.theta_mul
+    used_in: [twoPrimary_stableStem_93]
+    kind: print
+    claim: 'theta_4 theta_5 is divisible by 2, for an element theta_5 of the bracket of 2, theta_4, theta_4, 2, which has order 2.'
+    sources:
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Lemma 5.83 with its proof'}
+      - {ref: 'Burklund, Xu, arXiv 2302.11869v3', locator: 'proof of Theorem 7.20: the same theta_5 lies in the bracket and has order 2'}
+  - id: theta-bracket-93
+    lean: TwoPrimary93.lean#Stem93Two.y_not_mem
+    used_in: [twoPrimary_stableStem_93]
+    kind: ours, from print; tables over C
+    claim: 'The product of a lift of theta_5 to S/2 with an extension of theta_4 over S/2, an element of the bracket of theta_4, 2, theta_5, is detected by h_1 g_3: it is not in filtration 6, for one choice of lift and extension. In the cofibre of tau the bracket is detected by h_0^3 h_4^2 h_6 in filtration 6, so over C the element has filtration at most 6, and in weight 48 only tau h_1 g_3 is left there.'
+    sources:
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'proof of Lemma 5.65'}
+      - {ref: 'this atlas', locator: 'data/ext/motivic-c-large.csv.gz, stem 93, weight 48, filtrations up to 6'}
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stem 93: the classes of the filtrations 3, 4, 5 and 6 other than h_1 g_3 support differentials'}
+  - id: moore-exact-93
+    lean: TwoPrimary93.lean#Stem93Two.two_q
+    used_in: [twoPrimary_stableStem_93]
+    kind: standard
+    claim: 'An element of stem 93 that comes from the top cell of S/2 is killed by 2.'
+    sources:
+      - {ref: 'this atlas', locator: 'the long exact sequence of a cofibre sequence'}
+  - id: ten-93
+    lean: TwoPrimary93.lean#Stem93Two.ten
+    used_in: [twoPrimary_stableStem_93]
+    kind: table
+    claim: 'In stem 93 in filtration 10 every permanent cycle is, up to classes that are hit, the image of a permanent cycle of S/2 in stem 94 in the same filtration.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 1, (94,10), base 1: target base 1, level 10000; C2_AdamsE2_ss.csv, (94,10), base 1: level 9000'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: z-93
+    lean: TwoPrimary93.lean#Stem93Two.detects_z
+    with: [TwoPrimary93.lean#Stem93Two.z_mem, TwoPrimary93.lean#Stem93Two.z_not_mem]
+    used_in: [twoPrimary_stableStem_93]
+    kind: print; table
+    claim: 'Stem 93 has an element of filtration exactly 11, on h_0^4 Delta h_2^2 h_6, whose double is detected in filtration 13, by P^2 d_0 h_6, possibly plus h_0 x_{93,12}.'
+    sources:
+      - {ref: 'Burklund, Isaksen, Xu, arXiv 2408.00987v1', locator: 'Proposition 3.29 and Remark 3.30 (pp. 19-20)'}
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (93,11), base 1: level 9000'}
+  - id: h0-tower-93
+    lean: TwoPrimary93.lean#Stem93Two.h0_tower
+    with: [TwoPrimary93.lean#Stem93Two.t_hom]
+    used_in: [twoPrimary_stableStem_93]
+    kind: table (product in Ext)
+    claim: 'h_0^2 times the class of the double is h_0^2 P^2 d_0 h_6 in filtration 15, and is not hit.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2, (93,13), base 0, and (93,14), base 0: level 9999, target base 0; (93,13), base 3, comes from S/2, so its double is zero; S0_AdamsE2_ss.csv, (93,15), base 0: level 9000'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: thirteen-stem-93
+    lean: TwoPrimary93.lean#Stem93Two.thirteen
+    with: [TwoPrimary93.lean#Stem93Two.detects_c, TwoPrimary93.lean#Stem93Two.detects_f]
+    used_in: [twoPrimary_stableStem_93]
+    kind: table
+    claim: 'The permanent cycles of (93,13) are spanned, up to classes that are hit, by the class of the double, by h_1 x_{92,12} and by h_0 x_{93,12}. The last two detect images of elements of S/2.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (93,13): base 0, 2, 3 of level 9000, base 1 supports a d_6; cofseq_S0__C2__S0.csv, iC = 1: (94,13), base 1, goes to base 2 with level 10000, and (94,12), base 1, to base 3 with level 9999; C2_AdamsE2_ss.csv: both are of level 9000'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}

@@ -669,13 +669,84 @@ def test_no_differential_of_the_range_can_be_left_out() -> None:
         table.ranks[d] = rank
 
 
+NINETY_THREE = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary93.lean"
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_facts_for_the_stem_93_are_in_the_data_set() -> None:
+    """The rows and the fields of Stem93Two marked as table (TwoPrimary93.lean)."""
+    folder = Path(os.environ["LWX_DIR"])
+
+    def lines(name: str) -> list[dict[str, str]]:
+        raw = (folder / name).read_bytes()
+        text = raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8-sig")
+        return list(csv.DictReader(io.StringIO(text)))
+
+    def fate(level: int, to: str) -> str:
+        if to == "[NULL]":
+            assert level == 9000  # no open line
+            return "permanent"
+        return f"hit {level}" if level < 5000 else f"supports {10000 - level}"
+
+    text = NINETY_THREE.read_text(encoding="utf-8")
+    block = text[text.index("def rows93") : text.index("/-! ## The element")]
+    ours = re.findall(r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block)
+    sphere = lines("S0_AdamsE2_ss.csv")
+    table = [
+        (int(r["s"]), r["base"], fate(int(r["level"]), r["diff"]))
+        for r in sphere
+        if r["stem"] == "93"
+    ]
+    assert Counter((int(s), f) for s, f in ours) == Counter(
+        (s, f) for s, _, f in table
+    )
+    assert all(
+        fate(int(r["level"]), r["diff"]) for r in sphere if r["stem"] == "94"
+    )
+    assert sorted((s, b) for s, b, f in table if f == "permanent") == [
+        (5, "0"),
+        (10, "1"),
+        (11, "1"),
+        (13, "0"),
+        (13, "2"),
+        (13, "3"),
+        (14, "0"),
+        (15, "0"),
+    ]
+    # ten, detects_c, detects_f: from permanent classes of S/2, by their jump
+    maps = {
+        (r["iC"], int(r["stem"]), int(r["s"]), r["base"]): (
+            r["diff"],
+            int(r["level"]),
+        )
+        for r in lines("cofseq_S0__C2__S0.csv")
+    }
+    moore = {
+        (int(r["s"]), r["base"]): (r["diff"], int(r["level"]))
+        for r in lines("C2_AdamsE2_ss.csv")
+        if r["stem"] == "94"
+    }
+    for s, base, target, level in [
+        (10, "1", "1", 10000),
+        (13, "1", "2", 10000),
+        (12, "1", "3", 9999),
+    ]:
+        assert maps["1", 94, s, base] == (target, level)
+        assert moore[s, base] == ("[NULL]", 9000)
+    # h0_tower
+    assert maps["2", 93, 13, "0"] == maps["2", 93, 14, "0"] == ("0", 9999)
+    # what the table leaves open, and the other hypotheses settle
+    assert maps["2", 93, 5, "0"] == ("[NULL]", 9995)
+    assert maps["2", 93, 11, "1"] == ("[NULL]", 9998)
+
+
 def test_the_cards_of_the_hypotheses_are_up_to_date() -> None:
     subprocess.run(
         [sys.executable, ROOT / "scripts/conditional_cards.py"], check=True
     )
 
 
-# Fields of the structures for the stems 94, 105 and 106 that need no card: spectral sequences, groups,
+# Fields of the structures for the stems 93, 94, 105 and 106 that need no card: spectral sequences, groups,
 # maps and elements that the other fields speak about, and the general facts of the cards
 # `convergence` and `finite` (finite filtrations and pages, one spectral sequence for two stems).
 DATA_FIELDS = set(
@@ -684,7 +755,8 @@ DATA_FIELDS = set(
         """A B C D E K M M' N P R S S' T c e g h i i' j q u y σ ν nuTilde lift double equiv
         E_eq EM_eq raises finite_A finite_B finite_C finite_M finite_M' finite_S finite_S'
         finite_T finite_two finite_106 finite_107 finite_M_106 L U W f p r t x η η' raises_L
-        finite_L finite_N finite_T_94 finite_92 finite_93 finite_95""",
+        finite_L finite_N finite_T_94 finite_92 finite_93 finite_95
+        P Q R θ θ' w x' z bracket""",
     )
 )
 
@@ -743,7 +815,7 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         "Stem109Two.diff_108",
         "Stem109Two.tower",
     } <= cards
-    # the stems 94, 105 and 106: a field with a type of its own is data, the others are statements
+    # the stems 93, 94, 105 and 106: a field with a type of its own is data, the others are statements
     for file, structures in [
         (
             "TwoPrimary105.lean",
@@ -751,6 +823,7 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         ),
         ("TwoPrimary106.lean", ["Stem106Two"]),
         ("TwoPrimary94.lean", ["Stem94Two"]),
+        ("TwoPrimary93.lean", ["ThetaBracket", "Stem93Two"]),
     ]:
         shown = {
             x.split("#")[1]
