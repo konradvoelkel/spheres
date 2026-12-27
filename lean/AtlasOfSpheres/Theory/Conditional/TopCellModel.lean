@@ -37,6 +37,20 @@ structure ChainsFit (T : TopCellTable) (cs : List (List ℤ × ℤ)) : Prop exte
   target : ∀ k, (hk : k < T.doubles.length) →
     (cs.getD 0 ([], 0)).1[k + 1]? = some (T.doubles[k].1 + T.doubles[k].2)
 
+instance (T : TopCellTable) (cs : List (List ℤ × ℤ)) : Decidable (T.ChainsFit cs) :=
+  decidable_of_iff (((∀ c ∈ cs, c.1.Pairwise (· < ·) ∧ (∀ x ∈ c.1, 0 ≤ x) ∧ c.1 ≠ [] ∧ 0 ≤ c.2) ∧
+    (∀ x ∈ otherRows T.rows, x.2.Alive 2) ∧ (∀ x ∈ otherRows T.rows, ¬ x.2.Alive 200) ∧
+    ((T.rows.filter (·.2 = .permanent)).map (·.1)).Perm (cs.map (·.1)).flatten ∧
+    (otherRows T.rows ++ T.rows.filter (·.2 = .permanent)).Perm T.rows) ∧
+    (∀ s ∈ T.lifts, ∀ (c : Fin cs.length) (a : ZMod (2 ^ cs[c].1.length)),
+      2 ^ below cs[c].1 s ∣ a.val → ∃ w : ZMod (2 ^ cs[c].1.length), 2 • w = 0 ∧
+        2 ^ below cs[c].1 (s + 1) ∣ (a - w).val) ∧
+    (∀ k, (hk : k < T.doubles.length) → (cs.getD 0 ([], 0)).1[k]? = some T.doubles[k].1) ∧
+    (∀ k, (hk : k < T.doubles.length) →
+      (cs.getD 0 ([], 0)).1[k + 1]? = some (T.doubles[k].1 + T.doubles[k].2)))
+    ⟨fun ⟨⟨h1, h2, h3, h4, h5⟩, h6, h7, h8⟩ ↦ ⟨⟨h1, h2, h3, h4, h5⟩, h6, h7, h8⟩,
+      fun h ↦ ⟨⟨h.ok, h.alive, h.late, h.perm, h.split⟩, h.coord, h.source, h.target⟩⟩
+
 /-- The hypotheses in a model. -/
 def modelHypotheses {T : TopCellTable} {cs : List (List ℤ × ℤ)} (h : T.ChainsFit cs) :
     T.Hypotheses (Model cs) where
@@ -66,6 +80,16 @@ def modelHypotheses {T : TopCellTable} {cs : List (List ℤ × ℤ)} (h : T.Chai
 /-- *The hypotheses hold in a model.* -/
 theorem exists_model {T : TopCellTable} {cs : List (List ℤ × ℤ)} (h : T.ChainsFit cs) :
     Nonempty (T.Hypotheses (Model cs)) := ⟨modelHypotheses h⟩
+
+/-- *The hypotheses with one more element hold in a model*: the element is a unit vector. -/
+theorem exists_model_plus {T : TopCellTable} {cs : List (List ℤ × ℤ)} (h : T.ChainsFit cs) {t : ℕ}
+    (i : ℕ) (hi : (cs.getD i ([], 0)).1[0]? = some (t : ℤ)) (h2 : 2 • unit cs (i, 0) = 0) :
+    Nonempty (T.HypothesesPlus t (Model cs)) :=
+  ⟨{ toHypotheses := modelHypotheses h
+     u := unit cs (i, 0)
+     u_mem := (h.stage_iff T.stem).2 (unit_mem h.ok hi)
+     u_not_mem := fun h1 ↦ unit_not_mem h.ok hi ((h.stage_iff T.stem).1 h1)
+     two_u := h2 }⟩
 
 end TopCellTable
 

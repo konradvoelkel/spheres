@@ -21,7 +21,9 @@ groups are left.
   not contradict each other. Each model has the first of the two groups.
 
 *In print* the first group is stated in each case, in the table of Isaksen, Wang and Xu. We do not
-know an argument in print that excludes the second one.
+know an argument in print that excludes the second one. That no further hidden extension by $`2` is
+listed there is not enough: they say after their Definition 2.10 that the hidden extensions do not
+determine the multiplication by $`2`, with an element of the stem $`45` as the example.
 
 *The deduction for the stems 74 and 78.* The multiples of $`4` lie in a filtration in which only two
 multiples of $`2` are left, so $`|4G| \leq 2`.
@@ -29,7 +31,7 @@ multiples of $`2` are left, so $`|4G| \leq 2`.
 ## References
 
 * D. C. Isaksen, G. Wang, Z. Xu, _Stable homotopy groups of spheres: from dimension 0 to 90_,
-  arXiv 2001.04511v3, Table 1 and Lemma 5.16.
+  arXiv 2001.04511v3, Table 1, Definition 2.10 and Lemma 5.16.
 * W. Lin, G. Wang, Z. Xu, tables, Zenodo 14875701.
 -/
 
@@ -280,31 +282,8 @@ theorem Stem78Two.nonempty_addEquiv_or {G : Type*} [AddCommGroup G] (H : Stem78T
     have h1 := H.raises 8 _ ((stage_eq hs H.toLifts (by lia : (7 : ℤ) ≤ 8)
       (by decide +kernel)).le hx)
     rwa [nsmul_sub, H.two_q, sub_zero] at h1
-  -- the elements killed by `2`
-  have hker : 2 ^ 5 ≤ Nat.card (killedBy H.S.Group 2) := by
-    have h1 := (filtration H.finite_S).prod_le_card (killedBy H.S.Group 2) (N := 200)
-      (m := fun s ↦ if (s : ℤ) ∈ table78.lifts then 2 ^ table78.rows.count ((s : ℤ), .permanent)
-        else if s = 8 then 2 else 1) fun s _ ↦ ?_
-    · refine le_trans (le_of_eq ?_) h1
-      decide +kernel
-    · split_ifs with h2 h3
-      · exact H.toLifts.card_classes_ge hs h2
-      · subst h3
-        have h4 : (filtration H.finite_S).classes (killedBy H.S.Group 2) (8 : ℕ) ≠ ⊥ := fun h4 ↦ by
-          have h5 : QuotientAddGroup.mk' _ (⟨H.u, H.u_mem⟩ : F 8) ∈
-              (filtration H.finite_S).classes (killedBy H.S.Group 2) (8 : ℕ) :=
-            AddSubgroup.mem_map.2 ⟨⟨H.u, H.u_mem⟩, H.two_u, rfl⟩
-          rw [h4, AddSubgroup.mem_bot] at h5
-          exact H.u_not_mem (AddSubgroup.mem_addSubgroupOf.1
-            ((QuotientAddGroup.eq_zero_iff _).1 h5))
-        have h5 := two_mul_card_le_of_lt (bot_lt_iff_ne_bot.2 h4)
-        rwa [AddSubgroup.card_bot] at h5
-      · exact Nat.card_pos
-  have hle : Nat.card M ≤ 4 := by
-    have h2 : Nat.card (killedBy H.S.Group 2) * Nat.card M = 2 ^ 7 :=
-      (StemSpectralSequence.card_ker_mul_card_range
-        (nsmulAddMonoidHom (α := H.S.Group) 2)).trans hK
-    nlinarith
+  have hle : Nat.card M ≤ 4 := card_multiples_le_of_mem (t := 8) (m := 2) hs (by decide +kernel)
+    H.toLifts (by decide) (by lia) H.u_mem H.u_not_mem H.two_u
   let W := M ⊓ F 10
   have hWM : W < M := lt_of_le_of_ne inf_le_left fun h ↦ H.two_x (h.ge ⟨H.x, rfl⟩).2
   have hW0 : ⊥ < W := by

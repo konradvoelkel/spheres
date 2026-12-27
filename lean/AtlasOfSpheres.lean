@@ -80,6 +80,9 @@ import AtlasOfSpheres.Theory.Conditional.TopCell
 import AtlasOfSpheres.Theory.Conditional.TopCellModel
 import AtlasOfSpheres.Theory.Conditional.TopCellStems
 import AtlasOfSpheres.Theory.Conditional.TopCellStemsLow
+import AtlasOfSpheres.Theory.Conditional.TopCellStemsTo31
+import AtlasOfSpheres.Theory.Conditional.TopCellStemsTo62
+import AtlasOfSpheres.Theory.Conditional.TopCellStemsTo89
 import AtlasOfSpheres.Theory.Conditional.JSummand
 import AtlasOfSpheres.Theory.Conditional.JSummandModel
 import AtlasOfSpheres.Theory.Conditional.JStems

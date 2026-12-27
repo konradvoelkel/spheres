@@ -160,23 +160,57 @@ lemma Lifts.card_classes_ge (H : T.Lifts G) (h : T.Sound) {s : ℤ} (hs : s ∈ 
   · refine (QuotientAddGroup.eq_iff_sub_mem.2 ?_).symm
     exact hx
 
-/-- *At most $`2^m` multiples of $`2`*, for $`m` classes outside the listed filtrations. -/
-theorem card_multiples_le (h : T.Sound) {m : ℕ} (hm : T.permanents = T.lifted + m)
-    (H : T.Lifts G) : Nat.card (multiples H.S.Group 2) ≤ 2 ^ m := by
-  have hf : Finite H.S.Group :=
-    Nat.finite_of_card_ne_zero (by rw [card_eq h H]; positivity)
-  have h1 : 2 ^ T.lifted ≤
-      Nat.card (killedBy H.S.Group 2) := by
-    rw [lifted, ← prod_count h (· ∈ T.lifts)]
-    refine (filtration H.finite_S).prod_le_card _ fun s _ ↦ ?_
-    split_ifs with hs
-    · exact H.card_classes_ge h hs
-    · exact Nat.card_pos
+/-- A bound for the multiples of $`2` from one for the elements killed by $`2`. -/
+lemma card_multiples_le_of_killedBy (h : T.Sound) {l m : ℕ} (hm : T.permanents = l + m)
+    (H : T.Lifts G) (h1 : 2 ^ l ≤ Nat.card (killedBy H.S.Group 2)) :
+    Nat.card (multiples H.S.Group 2) ≤ 2 ^ m := by
   have h2 := StemSpectralSequence.card_ker_mul_card_range (nsmulAddMonoidHom (α := H.S.Group) 2)
   have h3 : Nat.card (killedBy H.S.Group 2) * Nat.card (multiples H.S.Group 2) =
       2 ^ T.permanents := h2.trans (card_eq h H)
   rw [hm, pow_add] at h3
   exact Nat.le_of_mul_le_mul_left ((Nat.mul_le_mul_right _ h1).trans h3.le) (by positivity)
+
+/-- *At most $`2^m` multiples of $`2`*, for $`m` classes outside the listed filtrations. -/
+theorem card_multiples_le (h : T.Sound) {m : ℕ} (hm : T.permanents = T.lifted + m)
+    (H : T.Lifts G) : Nat.card (multiples H.S.Group 2) ≤ 2 ^ m := by
+  have hf : Finite H.S.Group :=
+    Nat.finite_of_card_ne_zero (by rw [card_eq h H]; positivity)
+  refine card_multiples_le_of_killedBy h hm H ?_
+  rw [lifted, ← prod_count h (· ∈ T.lifts)]
+  refine (filtration H.finite_S).prod_le_card _ fun s _ ↦ ?_
+  split_ifs with hs
+  · exact H.card_classes_ge h hs
+  · exact Nat.card_pos
+
+/-- *The same with one more element killed by $`2`*, in a filtration that is not in the list since
+not all of its classes come from the top cell. -/
+theorem card_multiples_le_of_mem (h : T.Sound) {m : ℕ} (hm : T.permanents = T.lifted + 1 + m)
+    (H : T.Lifts G) {t : ℕ} (ht : (t : ℤ) ∉ T.lifts) (ht' : t < 200) {u : H.S.Group}
+    (hu : u ∈ (filtration H.finite_S).stage t) (hu' : u ∉ (filtration H.finite_S).stage (t + 1))
+    (h2 : 2 • u = 0) : Nat.card (multiples H.S.Group 2) ≤ 2 ^ m := by
+  have hf : Finite H.S.Group :=
+    Nat.finite_of_card_ne_zero (by rw [card_eq h H]; positivity)
+  refine card_multiples_le_of_killedBy h hm H ?_
+  have h1 : 2 ^ (T.lifted + 1) = ∏ s ∈ Finset.range 200,
+      ((if (s : ℤ) ∈ T.lifts then 2 ^ T.rows.count ((s : ℤ), .permanent) else 1) *
+        if s = t then 2 else 1) := by
+    rw [Finset.prod_mul_distrib, prod_count h (· ∈ T.lifts), Finset.prod_ite_eq',
+      ite_eq_left (Finset.mem_range.2 ht'), pow_succ, lifted]
+  rw [h1]
+  refine (filtration H.finite_S).prod_le_card _ fun s _ ↦ ?_
+  split_ifs with hs h3 h3
+  · exact absurd (h3 ▸ hs) ht
+  · rw [mul_one]
+    exact H.card_classes_ge h hs
+  · subst h3
+    have : Nontrivial ((filtration H.finite_S).classes (killedBy H.S.Group 2) (s : ℤ)) := by
+      refine ⟨⟨⟨QuotientAddGroup.mk' _ ⟨u, hu⟩, AddSubgroup.mem_map.2 ⟨⟨u, hu⟩, h2, rfl⟩⟩, 0,
+        fun h5 ↦ hu' ?_⟩⟩
+      exact AddSubgroup.mem_addSubgroupOf.1
+        ((QuotientAddGroup.eq_zero_iff _).1 (congrArg Subtype.val h5))
+    rw [one_mul]
+    exact Finite.one_lt_card
+  · exact Nat.card_pos
 
 /-- *The reader for one tower.* With $`h` doubles in one tower and $`r + 1` classes from the top
 cell the group is $`(\mathbb{Z}/2)^r \oplus \mathbb{Z}/2^{h + 1}`. -/
@@ -187,6 +221,30 @@ theorem nonempty_addEquiv_of_isTower (h : T.Fits) (ht : FiniteFiltration.IsTower
   obtain ⟨z, hz⟩ := H.tower.exists_ne_zero ht h0 H.raises
   exact (nonempty_addEquiv_of_tower (by rw [card_eq h.1 H.toLifts, hr])
     (card_multiples_le h.1 h.2 H.toLifts) hz).map
+    H.equiv.symm.trans
+
+/-- *All lists are right, and one more element is known that is killed by $`2`*: in filtration $`t`,
+where only some of the classes come from the top cell. -/
+structure HypothesesPlus (T : TopCellTable) (t : ℕ) (G : Type*) [AddCommGroup G] extends
+    T.Hypotheses G where
+  /-- The element. -/
+  u : S.Group
+  /-- Its filtration. -/
+  u_mem : u ∈ (filtration finite_S).stage t
+  /-- Its filtration is not higher. -/
+  u_not_mem : u ∉ (filtration finite_S).stage (t + 1)
+  /-- *It is killed by $`2`* (table). -/
+  two_u : 2 • u = 0
+
+/-- *The reader for one tower and one more element killed by $`2`.* -/
+theorem nonempty_addEquiv_of_isTower_plus (h : T.Sound) {t : ℕ}
+    (hm : T.permanents = T.lifted + 1 + T.doubles.length) (h1 : (t : ℤ) ∉ T.lifts) (h2 : t < 200)
+    (ht : FiniteFiltration.IsTower T.doubles) (h0 : T.doubles ≠ []) {r : ℕ}
+    (hr : T.permanents = r + T.doubles.length + 1) (H : T.HypothesesPlus t G) :
+    Nonempty (G ≃+ (Fin r → ZMod 2) × ZMod (2 ^ (T.doubles.length + 1))) := by
+  obtain ⟨z, hz⟩ := H.tower.exists_ne_zero ht h0 H.raises
+  exact (nonempty_addEquiv_of_tower (by rw [card_eq h H.toLifts, hr])
+    (card_multiples_le_of_mem h hm H.toLifts h1 h2 H.u_mem H.u_not_mem H.two_u) hz).map
     H.equiv.symm.trans
 
 /-- *The reader without doubles*: the group is $`(\mathbb{Z}/2)^N`. -/
