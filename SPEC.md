@@ -1992,7 +1992,7 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 - **`/ext/c2/`** has Ext over the $C_2$-equivariant Steenrod algebra as the direct sum of Ext over ℝ and the part of the negative cone, a sum of modules over Ext over ℝ without a connecting map (Guillou–Hill–Isaksen–Ravenel, arXiv 1708.09568v2, Prop. 2.2). The part of the negative cone is our computation; the printed
   tables of Guillou–Isaksen stand beside it, marked as theirs. No chart is read off. The build counts the classes of both parts in each stem and coweight and fails if a finite 2-completed or integral group of `c2_stable` is larger than they allow.
 - **The Adams spectral sequence over $C_2$**, on the same page for stems to 25 and coweights −1 to 7: every differential, the number of classes that stay, and the groups that are left (`c2-adams-2`). The page says which two values and which theorems of Guillou–Isaksen go in, and that the step to the groups is our own argument, which nobody has refereed (`research/ext-c2-groups.md`).
-  The build fails if a group of `c2_stable` in this range is not among those that are left. A group is entered only if it is the only one left and the atlas has no value (`c2_stems_adams`, 2-completed, `conclusion: atlas`).
+  The build fails if a group of `c2_stable` in this range is not among those that are left. A group is entered only if it is the only one left and the atlas has no value (`c2_stems_adams`, and `c2_stems_on_cells` where elements on the cells of the stunted projective spectra are needed; 2-completed, `conclusion: atlas`).
 
 ### 13.59 The real forms of the groups
 

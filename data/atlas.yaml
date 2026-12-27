@@ -7608,6 +7608,16 @@ references:
     arxiv: '2611.27879'
     read: >-
       Read as arXiv v1 (20 November 2026): pp. 1–4. The proofs were not checked.
+  - id: BeaudryEtAl2022ExoticPicard
+    type: preprint
+    authors: [Agnès Beaudry, Irina Bobkova, Paul G. Goerss, Hans-Werner Henn, Viet-Cuong Pham, Vesna Stojanoska]
+    title: The exotic $K(2)$-local Picard group at the prime 2
+    year: 2022
+    arxiv: '2212.07858'
+    contains: >-
+      Lemma 11.6 and what stands around it (pp. 54–55): facts on truncated projective spectra $\mathbb{RP}^{n+m}_n$ for all integers $n$, James periodicity, the splitting of $\mathbb{RP}^3$, duality.
+    read: >-
+      Read as arXiv v3 (18 Feb 2026): pp. 54 and 55.
   - id: BeaudryGoerssHenn2022
     type: article
     authors: [Agnès Beaudry, Paul G. Goerss, Hans-Werner Henn]
@@ -29504,7 +29514,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        The theorems and tables were read on the pages for their statements, not their proofs. The groups are the atlas's conclusion by `scripts/tables/ext_c2_adams.py` and `scripts/tables/ext_c2_groups.py`; nobody has refereed it. It takes Tables 12.1, 13.1 and 13.2 as complete, as the theorems state, with one misprint corrected (`guillou_isaksen_table_12_1_c_0`). A second reading, also by Claude, tried to refute the 15 groups and proved them again without these three tables; there $(20,15)$, $(21,15)$ and $(22,16)$ rest on an element of order 2 over $\mathbb{R}$, which is our own argument too (`research/ext-r-groups.md`, step (d)). Of the groups that the atlas has from elsewhere in stems 1 to 25 and coweights −1 to 7, 143 are the only possibility that the argument leaves, 5 are among several, and none is excluded; those in stems 12 and higher mostly rest on the same paper.
+        The theorems and tables were read on the pages for their statements, not their proofs. The groups are the atlas's conclusion by `scripts/tables/ext_c2_adams.py` and `scripts/tables/ext_c2_groups.py`; nobody has refereed it. It takes Tables 12.1, 13.1 and 13.2 as complete, as the theorems state, with one misprint corrected (`guillou_isaksen_table_12_1_c_0`). A second reading, also by Claude, tried to refute the 15 groups and proved them again without these three tables; there $(20,15)$, $(21,15)$ and $(22,16)$ rest on an element of order 2 over $\mathbb{R}$, which is our own argument too (`research/ext-r-groups.md`, step (d)). A later argument proves these three without it (`research/ext-c2-groups.md`, §8 E), and a second reader found no fault in it. Of the groups that the atlas has from elsewhere in stems 1 to 25 and coweights −1 to 7, 143 are the only possibility that the argument leaves, 5 are among several, and none is excluded; those in stems 12 and higher mostly rest on the same paper.
     added: '2026-12-26'
     cells:
       - {source: {s: 14, w: 15}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
@@ -29522,6 +29532,39 @@ tables:
       - {source: {s: 22, w: 16}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
       - {source: {s: 21, w: 13}, value: {latex: '0', plain: '0'}}
       - {source: {s: 22, w: 14}, value: {latex: '0', plain: '0'}}
+    localization: {kind: completion, at: 2}
+  - id: c2_stems_on_cells
+    atlas: c2_stable
+    title: 'Five $C_2$-stable stems, 18 to 23, by stunted projective spectra'
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\hat\pi^{C_2}_{s,w}$ of the 2-completed sphere at $(18,15)$, $(19,16)$, $(21,16)$, $(22,15)$ and $(23,16)$. The last page of the Adams spectral sequence and the printed hidden extensions leave several groups there (`c2_stems_adams`); one is left when elements on the cells of the stunted projective spectrum $P_{-w}$ are used. This is our conclusion.
+    sketch: >-
+      The elements that the fixed point map kills come from $\pi_{s-w}(P_{-w})$, and $\rho$ collapses the lowest cell. For $w=15,16$ the next cells are those of $\mathbb{RP}^6$, whose cell 3 splits off $\mathbb{RP}^3$ and carries a generator $i$ of $\pi_3(P_1)=\mathbb{Z}/8$ with $\eta i=0$ and $4i=\eta^2i_1$. Then $i\nu_4$, an element of $\langle i,\eta,\sigma^2\rangle$ and coextensions of $\nu\nu_4$ and $\bar\sigma$ have order 2, and $4i\bar\kappa=i_1\eta^2\bar\kappa$ is not 0. Multiplication by $\rho$ takes them to transfers, which gives their classes on the last page. In each place we name generators the product of whose orders is the order of the group. The proofs, as numbered steps: `research/ext-c2-groups.md`, §8.
+    techniques: [{id: adams_spectral_sequence, role: primary}]
+    citations:
+      - {ref: GuillouIsaksen2024, locator: 'Theorem 11.7 with Table 11.3 (v1, pp. 46–48); Theorem 11.10 with Table 11.4 (pp. 49–50); Theorem 11.14 (p. 51); Theorem 12.6 with Table 12.1 (pp. 54–55)', note: 'the differentials, so the orders, as in `c2_stems_adams`; one hidden extension by ρ, row (23,8,7) of Table 12.1, used in (23,16)'}
+      - {ref: IsaksenWangXu2023, locator: 'Table 1 (v3, p. 5); Table 10, rows (3,2) and (16,9) (p. 116); Table 15, row (23,6,13) (p. 125); Table 18, row (21,5,11) (p. 127)', note: 'the classical stems; $\langle\eta,2,\eta\rangle$, $\langle\eta,\sigma^2,2\rangle$, $\langle\eta,2,\sigma^2\rangle$; the classes of $4\nu\bar\kappa$ and $\eta^2\bar\kappa$'}
+      - {ref: BeaudryEtAl2022ExoticPicard, locator: 'Lemma 11.6 with its proof (v3, pp. 54–55)', note: 'eight consecutive cells of $P_n$ depend only on $n$ modulo 8, up to suspension; the top cell of $\mathbb{RP}^3$ splits off'}
+      - {ref: Mahowald1967Metastable, locator: 'Table 4.1, rows k = 18, 19, 21, 22, 23, columns 1 and 16 (p. 7); p. 12', role: confirmation, note: 'the groups $\pi_{s-w}(P_{-w})$; ours are their quotients by the image of $\pi_{s-w+1}$. The memoir says that not all extensions are settled in this table'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The tables were read on the pages for their statements, not their proofs. The step to the groups is the atlas's; nobody has refereed it. A second reader, also Claude, derived the five groups before opening the argument, in part with another spectral sequence, and then found no fault in its steps. The proof for $(18,15)$ and $(19,16)$ also uses that the group over $\mathbb{R}$ in $(17,9)$ is killed by 2 (`r_stems_adams_8_11`); the program decides both without it too, from the printed lists of hidden extensions. $(23,16)$ uses one row of Table 12.1. The same rules exclude no group that the atlas has from elsewhere, and at $(17,14)$ they leave only the known one.
+    added: '2026-12-27'
+    cells:
+      - {source: {s: 18, w: 15}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + (Z/2)^3'}}
+      - {source: {s: 19, w: 16}, value: {latex: '(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{4}', plain: '(Z/8)^2 + (Z/2)^4'}}
+      - {source: {s: 21, w: 16}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {source: {s: 22, w: 15}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/16 + Z/8 + (Z/2)^2'}}
+      - {source: {s: 23, w: 16}, value: {latex: '(\mathbb{Z}/16)^{2}\oplus(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{3}', plain: '(Z/16)^2 + (Z/8)^2 + (Z/2)^3'}}
     localization: {kind: completion, at: 2}
   - id: araki_iriye_wide_stems
     atlas: c2_stable

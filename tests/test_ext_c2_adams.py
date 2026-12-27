@@ -77,6 +77,26 @@ def test_the_groups_of_the_atlas() -> None:
     assert compared >= 140 and forced >= 130
 
 
+def test_the_cells() -> None:
+    """research/ext-c2-groups.md, section 8: the orders of the named generators give the order of the last page, and the program leaves the same group.
+    (17,14) was open before; there the atlas has its group from the charts of Guillou and Isaksen."""
+    generators = {
+        (18, 15): [1, 1, 1, 3],
+        (19, 16): [1, 1, 1, 1, 3, 3],
+        (21, 16): [1] * 6,
+        (22, 15): [1, 3, 1, 4],
+        (23, 16): [4, 4, 3, 3, 1, 1, 1],
+        (17, 14): [3, 2, 1],
+        (20, 15): [1] * 4,
+        (21, 15): [1] * 4,
+        (22, 16): [1] * 6,
+    }
+    for (s, w), orders in generators.items():
+        row = ROWS[s, s - w]
+        assert sum(orders) == row["log2_order"], (s, w)
+        assert row["possible"] == [sorted(orders, reverse=True)], (s, w)
+
+
 def test_the_classical_stems() -> None:
     """The exact sequence (12.1) of Guillou and Isaksen, from the cofibre of rho: 0 -> coker(rho) in (s, c) -> pi_s -> ker(rho) in (s, c - 1) -> 0.
     It does not test the differentials in `decided`, where the changes cancel (research/ext-c2-groups.md, section 5)."""
@@ -150,7 +170,14 @@ def test_the_programs_again() -> None:
             for v, _, w in rows:
                 assert v and w and not b.by(by, v, (c, s), f)
     known = groups_of_the_atlas()
-    for off in ("multiples", "subtract", "ideals", "products", "count"):
+    for off in (
+        "multiples",
+        "subtract",
+        "ideals",
+        "products",
+        "count",
+        "cells",
+    ):
         less = G.Bounds(q, frozenset({off}))
         for c, s in less.size:
             for nf in known.get((s, c), ()):
