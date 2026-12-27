@@ -51430,6 +51430,45 @@ entries:
     lean:
       status: none
     added: '2026-12-26'
+  - id: classical_stable_pi_101_two_primary
+    atlas: classical_stable
+    title: 'The 2-primary 101-stem'
+    source:
+      k: 101
+    base:
+      id: two_primary
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\mathbb{Z}/2)^{7}'
+      plain: '(Z/2)^7'
+    statement: '**2-primary part only.** $\pi^s_{101}\otimes\mathbb{Z}_{(2)}\cong(\mathbb{Z}/2)^{7}$, of order $2^7=128$. No text read here states this group: it is the atlas''s own conclusion, by an argument nobody outside has refereed. Seven classes are left at the prime 2 (entry `classical_stable_pi_101_two_primary_order`), in filtrations 7 (two), 9 (two), 11, 14 and 15; the image of $J$ is 0 in this stem. We conclude that no element of the stem is divisible by 2. Nothing is said here about odd primes.'
+    sketch: 'An element that is divisible by 2 goes to 0 in the cofibre of 2. There the classes in filtrations 9 to 14 survive, so only an element detected by $b=h_2x_{98,14}$, in filtration 15, could be divisible by 2; it is, exactly if the image of $b$ is hit. In the dataset of Lin, Wang and Xu two classes could do that: $y=h_3x_{95,7}$ by a $d_7$, and one in filtration 7 by a $d_8$. We compare with a complex of five cells, attached by 2, $\eta$, $\nu$ and $\sigma$. The image of $b$ is not 0 there and is not hit by a shorter differential. The second class goes to one that a $d_2$ hits, so its $d_8$ is 0. For the first, $x_{95,7}$ has $d_5=h_2x_{91,11}$ there. The boundary of a lift of $x_{95,7}$ is $\nu$ times an element, up to a term divisible by the synthetic $\tau^2$; since $\sigma\nu=0$, also synthetically, $\sigma$ times the boundary is $\tau^2$ times an element that is detected by $h_3$ times 0 or a class over $Mg$, and that product is 0. So $d_7(y)=0$. **Weak points:** the argument is ours and unrefereed. It uses machine-proved rows for the cofibre of 2 and the complex of five cells that we did not prove again, above all the $d_5$ on $x_{95,7}$, and the order. A differential onto $h_2x_{98,14}$ in the cofibre of 2 would refute it. The full argument is in `research/stems-push.md` §23.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+    citations:
+      - ref: LinWangXu2024Dataset
+        locator: 'S0_AdamsE2_ss.csv, stem 101; C2_AdamsE2_ss.csv, stems 101 and 102; cofseq_S0__C2__S0.csv, stems 101 and 102'
+        note: 'the classes of the stem and their images; the only open sources for (101,15) are (102,7) from d₈ and (102,8) from d₇'
+      - ref: LinWangXu2024Dataset
+        locator: 'CW_2_eta_nu_sigma_AdamsE2_ss.csv, stems 91, 94, 95, 101 and 102'
+        note: 'd₅ on x₉₅,₇; d₂ on the classes of (94,13) and (94,14) but Mg; the possible sources for (101,15)'
+      - ref: LinWangXu2024Machine
+        locator: '§§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)'
+        note: 'how the tables are read, and what a machine proof consists of'
+    supersedes: classical_stable_pi_101_two_primary_order
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The rows of the datasets were read by scripts. The group is the atlas’s own conclusion: two further instances of Claude, asked to refute the argument, built the main step again, one with a shorter proof, and computed the products with programs of their own; there is no outside referee'
+    lean:
+      status: none
+    added: '2026-12-27'
   - id: classical_stable_pi_101_two_primary_order
     atlas: classical_stable
     title: 'The order of the 2-primary 101-stem'

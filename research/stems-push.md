@@ -28,7 +28,7 @@ Nothing at $p\ge5$ beyond what the table shows. In 85 and 86 the published sourc
 ($2^8\cdot3^2\cdot5\cdot7$) and an open extension; 109 and 110 had their 2-primary parts in the atlas (our conclusions from LWX) and no
 3-primary group in print.
 
-The order at 2 and a short list of groups: 95 ($2^{16}$), 98 ($2^6$), 101 ($2^7$), §§11, 13, 14 and 21. Still reduced to one question (§6): 104. A 3-primary table for 111 to 158 and a gap in a 2025 paper at stem 129 (§7).
+The order at 2 and a short list of groups: 95 ($2^{16}$), 98 ($2^6$), §§11, 13 and 21. The group at 2: 101, §§14 and 23. Still reduced to one question (§6): 104. A 3-primary table for 111 to 158 and a gap in a 2025 paper at stem 129 (§7).
 
 ## 2. Stem 93
 - 2-primary: LWX leave no differential open; eight classes survive (filtrations 5, 10, 11, 13 three times, 14, 15).
@@ -388,7 +388,7 @@ At 2, given the orders of §§11, 13 and 14:
 |---|---|
 | 95 | $\mathbb{Z}/64\oplus(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^6$, $\mathbb{Z}/64\oplus(\mathbb{Z}/4)^3\oplus(\mathbb{Z}/2)^4$, $\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$, $\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^3$ |
 | 98 | $(\mathbb{Z}/2)^6$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$ |
-| 101 | $(\mathbb{Z}/2)^7$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$ |
+| 101 | $(\mathbb{Z}/2)^7$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$; settled in §23: the first |
 
 - **98.** Every other class carries an element of order 2, and $2u\in\{0,e\}$ (§19, step 2). If $d_0gMg$ (99,18) survives, then $\eta e\neq0=2\eta u$, and the group is $(\mathbb{Z}/2)^6$. If $2u=e$, then $d_9(h_3x_{93,8})=d_0gMg$, and one of three differentials onto the bottom cell of the complex CW_sigma_nu_eta is not zero:
   $d_6$ of (100,12)[0], $d_5$ of (100,13)[2,3], $d_4$ of (100,14)[0]. We could not exclude them. The other direction has a gap.
@@ -435,3 +435,22 @@ Without this paragraph the ranges are 3 to 8 in 126 and 16 to 24 in 127.
 
 *Weak points.* (a) Steps 1 and 2 use differentials in $C\tau$: for $D_{11}$ there is the published table of Isaksen, Wang and Xu, for $x_{114,12}$ only ours. (b) The paragraph on 126 and 127 uses our table of $C\tau$ alone. (c) Steps 3 to 5 rest on one machine row of LWX each.
 *Open:* whether $h_1x_{113,9}$ (114,10) is permanent. Only a $d_8$ is left: LWX have no shorter one, and the weights exclude $d_9$ and $d_{10}$. If it is permanent, the exponent is 8 in stem 113 and 7 or 8 in 114.
+
+## 23. Stem 101 at 2: the group $(\mathbb{Z}/2)^7$ (2026-12-27; ours, unrefereed)
+
+**Claim.** $2\pi_{101}=0$ at the prime 2. With the order $2^7$ (§14) and no image of $J$ this is the group. At 3 our table leaves order $3^2$ (`odd-primes.md`); nothing is claimed there.
+
+Let $W$ be LWX's complex CW_2_eta_nu_sigma, with cells in dimensions 0, 1, 3, 7 and 15. $(n,s)[k]$ is class $k$ of their table, $x\langle0\rangle$ the class of $x$ on the bottom cell.
+
+1. **Reduction.** By §21, $2\pi_{101}$ lies in filtration 15, so only an element on $b=h_2x_{98,14}$ (101,15) can be divisible by 2. It is not, if $b\langle0\rangle$ is not hit in $C2$, for then its image there is not 0. LWX leave two sources: $y=h_3x_{95,7}\langle0\rangle$ (102,8)[0] from $d_7$ and $z$ (102,7)[0] from $d_8$. All other classes of stem 102 of filtration at most 13 are permanent or have their differential.
+2. **In $W$**: $y$ goes to $h_3x_{95,7}\langle0\rangle=(102,8)[0]$, $z$ to (102,7)[3], $b$ to $(101,15)[1]\neq0$ (computed from the map files).
+3. **$d_7(y)$ goes to 0 in $W$.** Work with $\mathbb{F}_2$-synthetic $W$-modules. LWX have $d_5(x_{95,7}\langle0\rangle)=h_2x_{91,11}\langle0\rangle=(94,12)[1]$, with $x_{91,11}\langle0\rangle$ permanent. Lift $x_{95,7}\langle0\rangle$ to $W/\tau^4$; its boundary $D$ has filtration 12 and, for a suitable lift, reduces to $h_2x_{91,11}\langle0\rangle$. Let $X$ lift $x_{91,11}\langle0\rangle$. Then $D-\nu X=\tau G$, with $G$ in filtration 13.
+   The only class of (94,13) supports a $d_2$, so $G=\tau G'$; in (94,14) only $[0]=Mg\langle29,4\rangle$ is permanent, so $G'$ reduces to 0 or to it. And $\sigma\nu=0$ synthetically: in stem 10 there is only $h_1Ph_1$, not hit, so nothing is τ-torsion. So the boundary of $\sigma$ times the lift is $\tau^2\sigma G'$, and $\sigma G'$ reduces to 0, since $h_3\cdot(94,14)[0]=0$ (computed).
+   Now $\tau^6\sigma G'=0$, so $\sigma G'$ is the boundary of a class $w$ of (102,8) that lives to $W/\tau^6$, and $w-h_3x_{95,7}\langle0\rangle$ is permanent. Hence $d_7(h_3x_{95,7}\langle0\rangle)$ is the reduction of $\sigma G'$, which is 0.
+4. **Nothing shorter hits (101,15)[1] in $W$.** For $d_2$ to $d_6$ all sources are hit, permanent, or have a shorter differential, but one: $h_6v$, (102,12)[0], with $v=(39,11)[0]$. Its $d_3$ is 0: the boundary of $h_6$ is $2\theta_5$, up to $\tau$ times a multiple of $h_0^2h_5^2$; $v$ lives to $E_8$; $2v=0$ modulo $\tau^2$, as (39,12) and (39,13) are empty; and $h_0^2h_5^2v=0$ (computed). So $b\langle0\rangle$ is not 0 on $E_7$, and $d_7(y)=0$ in $C2$.
+5. **$d_8(z)=0$.** (102,7)[3] is hit by a $d_2$, so $z$ is 0 on $E_3$ of $W$; by steps 3 and 4 $b\langle0\rangle$ is not 0 on $E_8$ of $W$: the other classes of (102,8) are hit or permanent. ∎
+
+**Checked.** Two further instances of Claude read it with the task to refute it. One proved step 3 again without comparing two lifts; the other computed the images and products again and went through the sources of step 4 one by one. LWX's row for (102,11)[2], a source of a $d_4$, names no reason. It is not needed: the class is $h_4D_2$ times the permanent class (29,4)[0], and $d_2$ to $d_4$ vanish on $h_4D_2$.
+
+*Weak points.* (a) The order (§14). (b) The rows of LWX for $W$, above all $d_5(x_{95,7}\langle0\rangle)$ and the $d_2$ on (94,13)[0] and (94,14)[1]; $h_3$ times these two classes is not 0. (c) No known differential tests a step like 3.
+*What would refute it:* a differential onto $h_2x_{98,14}\langle0\rangle$ in $C2$.

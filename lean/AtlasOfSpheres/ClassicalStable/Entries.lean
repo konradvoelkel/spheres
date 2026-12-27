@@ -671,4 +671,15 @@ theorem classical_stable_pi_106_two_primary_bound :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_106_two_primary_bound
 
+-- ATLAS-STUB-BEGIN: classical_stable_pi_101_two_primary  sha256:60366814ae9800f6
+/-- Atlas `classical_stable_pi_101_two_primary`: The 2-primary 101-stem.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^7; completed at 2: the cell is `G ⊗ ℤ_[2]`.
+See [the atlas](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_101_two_primary/). -/
+theorem classical_stable_pi_101_two_primary :
+    Nonempty (TensorProduct ℤ (StableStem 101) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_101_two_primary
+
 end AtlasOfSpheres.ClassicalStable

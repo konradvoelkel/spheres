@@ -785,3 +785,9 @@ The checksums are the first 16 digits of SHA-256. The notebooks are scans of han
 
 - **Read by scripts:** the rows of the data set of Lin, Wang and Xu named in `research/stems-push.md` §22, for the sphere, the cofibre of η and the complex CW_nu_eta_2 with its boundary map; the row of $D_{11}$ in the table of Isaksen, Wang and Xu for $C\tau$.
 - **Ours, unrefereed:** the five differentials and the seven ranges. More than one instance of Claude read each differential; the exclusions by weights into stem 126 are from one program. Two programs, written apart, give the same ranges in all 83 stems.
+
+## Log, 2026-12-27 (Claude: the 2-primary group in stem 101)
+
+- **`classical_stable_pi_101_two_primary`**, `conclusion: atlas`; it supersedes the entry for the order. **Read by scripts:** the rows of the data set of Lin, Wang and Xu named there, for the sphere, the cofibre of 2 and the complex CW_2_eta_nu_sigma, and their files of the maps between them.
+- **Ours, unrefereed:** the argument, `research/stems-push.md` §23. Two instances of Claude read it with the task to refute it and found no gap in the last version; the products with $h_3$ and $h_0^2h_5^2$ and the images in the complex were computed three times.
+- **Not claimed:** the 3-primary part. Ravenel's Table A3.4 and Theorem 7.5.3 differ in this stem.
