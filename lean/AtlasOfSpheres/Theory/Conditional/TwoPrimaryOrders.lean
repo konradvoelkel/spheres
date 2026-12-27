@@ -3,7 +3,7 @@ import AtlasOfSpheres.Theory.Conditional.FiltrationPieces
 import AtlasOfSpheres.Theory.Conditional.RowsModel
 
 /-!
-# Conditional: bounds for the orders of the 2-primary stems 91 to 124
+# Conditional: bounds for the orders of the 2-primary stems 91 to 127
 
 *Conditional.* The hypotheses are not proved in Lean, so nothing here proves an order.
 
@@ -13,13 +13,15 @@ import AtlasOfSpheres.Theory.Conditional.RowsModel
   lines are settled as we conclude.
 * `twoPrimary_stem_order_bounds_capped`: the ranges of `cappedBounds`, if moreover the places for
   the targets are counted.
+* `twoPrimary_stem_order_bounds_narrow`: the ranges of `narrowBounds`, to the stem $`127`, if
+  moreover five open differentials are not zero.
 * `twoPrimary_stem_orders_linked`: the orders of $`99` and $`100` determine each other, and so for
   $`103`, $`106` and $`111` and the stem after it.
 * `CountedRows E n N a o`: the stem $`n` has $`N` classes on the page $`2`, and between $`a` and
   $`a + o` of them support a differential that is not zero.
 * `card_bounds`: the count for one stem.
-* `exists_model_orderBounds`, `exists_model_settledBounds`, `exists_model_cappedBounds`: the
-  hypotheses do not contradict each other.
+* `exists_model_orderBounds`, `exists_model_settledBounds`, `exists_model_cappedBounds`,
+  `exists_model_narrowBounds`: the hypotheses do not contradict each other.
 
 *What is assumed.* Four numbers for each stem from $`91` to $`125`: the stem, the number of its
 lines in the machine table of Lin, Wang and Xu, the number of lines with a known differential, and
@@ -27,7 +29,8 @@ the number of open lines. For the first theorem all are counted in the table; no
 and no other source is used. For the second one $`16` open lines are settled: one by the table
 itself, two by other published sources and thirteen by arguments of ours that nobody outside has
 checked. For the third one the number of open lines that can support a differential is bounded,
-since each needs a target of its own.
+since each needs a target of its own. For the fourth one five more differentials are known, by
+arguments of ours, and the list goes on to the stem $`128`.
 
 *The deduction.* A differential out of the stem $`n + 1` is one into the stem $`n`. So of the $`N`
 classes of the stem $`n` those are left that do not support a differential and are not hit by one
@@ -315,16 +318,21 @@ def cappedBounds : List (ℤ × ℕ × ℕ) :=
 
 lemma boundsFit_cappedBounds : BoundsFit cappedCounts cappedBounds := by decide +kernel
 
+/-- *Settling open lines only adds to the hypothesis*: if each count of `T` has one in `T'` for
+the same stem with a smaller range for the number of differentials, then `T'` implies `T`. -/
+lemma OrderInputs.mono {E : StemSpectralSequence} {T T' : List (ℤ × ℕ × ℕ × ℕ)}
+    (h : OrderInputs E T') (hT : ∀ c ∈ T, ∃ d ∈ T', c.1 = d.1 ∧ c.2.1 = d.2.1 ∧
+      c.2.2.1 ≤ d.2.2.1 ∧ d.2.2.1 + d.2.2.2 ≤ c.2.2.1 + c.2.2.2) : OrderInputs E T := by
+  intro c hc
+  obtain ⟨d, hd, h2, h3, h4, h5⟩ := hT c hc
+  obtain ⟨L, hL, h6, h7, h8, h9⟩ := h d hd
+  rw [h2, h3]
+  exact ⟨L, hL, h6, h7, by lia, by lia⟩
+
 /-- *The caps only add to the hypothesis.* -/
 lemma OrderInputs.of_capped {E : StemSpectralSequence} (h : OrderInputs E cappedCounts) :
-    OrderInputs E settledCounts := by
-  intro c hc
-  have h1 : ∀ c ∈ settledCounts, ∃ d ∈ cappedCounts,
-      c.1 = d.1 ∧ c.2.1 = d.2.1 ∧ c.2.2.1 = d.2.2.1 ∧ d.2.2.2 ≤ c.2.2.2 := by decide +kernel
-  obtain ⟨d, hd, h2, h3, h4, h5⟩ := h1 c hc
-  obtain ⟨L, hL, h6, h7, h8, h9⟩ := h d hd
-  rw [h2, h3, h4]
-  exact ⟨L, hL, h6, h7, h8, by lia⟩
+    OrderInputs E settledCounts :=
+  h.mono (by decide +kernel)
 
 /-- *Conditional*: the ranges of `cappedBounds`, if moreover not more of the open lines support a
 differential than there are places left for the targets. -/
@@ -333,6 +341,48 @@ theorem twoPrimary_stem_order_bounds_capped {E : StemSpectralSequence}
     (C : ConvergesTo E b.1 (TwoPrimaryStem b.1)) :
     ∃ k, Nat.card (TwoPrimaryStem b.1) = 2 ^ k ∧ b.2.1 ≤ k ∧ k ≤ b.2.2 :=
   h.card_bounds boundsFit_cappedBounds hb C
+
+/-- *The counts with caps and the five differentials of 2026-12-27*, to the stem $`128`. As
+`cappedCounts`, but the differentials out of $`(114, 6)`, $`(114, 12)`, $`(115, 6)`, $`(126, 6)`
+and $`(126, 21)` are known, and so is that the open class in $`(125, 9)` is permanent. -/
+def narrowCounts : List (ℤ × ℕ × ℕ × ℕ) :=
+  [(91, 35, 18, 0), (92, 44, 12, 0), (93, 47, 27, 0), (94, 58, 12, 0), (95, 71, 39, 0),
+    (96, 44, 16, 0), (97, 45, 18, 0), (98, 39, 20, 0), (99, 48, 13, 0), (100, 53, 23, 3),
+    (101, 61, 21, 0), (102, 59, 33, 0), (103, 46, 17, 0), (104, 51, 20, 1), (105, 49, 24, 0),
+    (106, 49, 19, 0), (107, 54, 24, 2), (108, 53, 21, 0), (109, 67, 29, 0), (110, 73, 32, 0),
+    (111, 71, 29, 0), (112, 62, 26, 2), (113, 65, 27, 0), (114, 56, 30, 1), (115, 58, 18, 1),
+    (116, 68, 27, 0), (117, 80, 32, 1), (118, 80, 38, 4), (119, 75, 29, 4), (120, 73, 32, 2),
+    (121, 69, 34, 1), (122, 70, 26, 1), (123, 80, 37, 1), (124, 105, 37, 0), (125, 105, 61, 1),
+    (126, 141, 40, 1), (127, 168, 93, 2), (128, 103, 51, 4)]
+
+/-- *The bounds with the five differentials*, to the stem $`127`. -/
+def narrowBounds : List (ℤ × ℕ × ℕ) :=
+  [(91, 5, 5), (92, 5, 5), (93, 8, 8), (94, 7, 7), (95, 16, 16), (96, 10, 10), (97, 7, 7),
+    (98, 6, 6), (99, 9, 12), (100, 6, 9), (101, 7, 7), (102, 9, 9), (103, 8, 9), (104, 6, 7),
+    (105, 6, 6), (106, 4, 6), (107, 7, 9), (108, 3, 3), (109, 6, 6), (110, 12, 12),
+    (111, 14, 16), (112, 7, 9), (113, 7, 8), (114, 6, 8), (115, 12, 13), (116, 8, 9),
+    (117, 5, 10), (118, 5, 13), (119, 8, 14), (120, 4, 7), (121, 7, 9), (122, 5, 7), (123, 5, 6),
+    (124, 6, 7), (125, 2, 4), (126, 5, 8), (127, 18, 24)]
+
+lemma boundsFit_narrowBounds : BoundsFit narrowCounts narrowBounds := by decide +kernel
+
+/-- The stems of the list. -/
+lemma stems_narrowBounds :
+    narrowBounds.map (·.1) = (List.range 37).map fun i ↦ (91 + i : ℤ) := by decide +kernel
+
+/-- *The five differentials only add to the hypothesis.* -/
+lemma OrderInputs.of_narrow {E : StemSpectralSequence} (h : OrderInputs E narrowCounts) :
+    OrderInputs E cappedCounts :=
+  h.mono (by decide +kernel)
+
+/-- *Conditional*: the ranges of `narrowBounds`, if moreover the five differentials are not zero.
+In the stems $`113`, $`114`, $`115` and $`124` they are narrower than those of `cappedBounds`, and
+$`125`, $`126` and $`127` are new. -/
+theorem twoPrimary_stem_order_bounds_narrow {E : StemSpectralSequence}
+    (h : OrderInputs E narrowCounts) {b : ℤ × ℕ × ℕ} (hb : b ∈ narrowBounds)
+    (C : ConvergesTo E b.1 (TwoPrimaryStem b.1)) :
+    ∃ k, Nat.card (TwoPrimaryStem b.1) = 2 ^ k ∧ b.2.1 ≤ k ∧ k ≤ b.2.2 :=
+  h.card_bounds boundsFit_narrowBounds hb C
 
 /-- *The links*: the stem $`n`, and the difference of the exponents of the stems $`n` and
 $`n + 1`. -/
@@ -507,6 +557,11 @@ theorem exists_model_settledBounds : ∃ E, OrderInputs E settledCounts ∧ ∀ 
 
 /-- *The same for the counts with caps.* -/
 theorem exists_model_cappedBounds : ∃ E, OrderInputs E cappedCounts ∧ ∀ c ∈ cappedCounts,
+    ∃ (G : Type) (_ : AddCommGroup G), Nonempty (ConvergesTo E c.1 G) :=
+  ModelFits.exists_model (by decide +kernel)
+
+/-- *The same with the five differentials.* -/
+theorem exists_model_narrowBounds : ∃ E, OrderInputs E narrowCounts ∧ ∀ c ∈ narrowCounts,
     ∃ (G : Type) (_ : AddCommGroup G), Nonempty (ConvergesTo E c.1 G) :=
   ModelFits.exists_model (by decide +kernel)
 

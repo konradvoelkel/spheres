@@ -615,7 +615,7 @@ For the stems with hypotheses of their own we left out one hypothesis at a time 
 
 ## 23. The reading of the new cards
 
-Since 2026-12-27 fresh agents have read all cards, 258, of which 232 are confirmed, 26 confirmed in part and none refuted. Each had the sources and the raw tables. The readers of the stems on which the argument is ours had our notes of the push as well, since those are the source. What is left of the cards that are confirmed in part is in their notes. What the readings changed or left open:
+Since 2026-12-27 fresh agents have read all cards, 259, of which 233 are confirmed, 26 confirmed in part and none refuted. Each had the sources and the raw tables. The readers of the stems on which the argument is ours had our notes of the push as well, since those are the source. What is left of the cards that are confirmed in part is in their notes. What the readings changed or left open:
 
 - **85:** the missing step $4x=0$, with its argument, from one reader; a second one, who had not seen that report, confirmed it and gave the shorter reason in step 1 of §21.
 - **78:** one line of the table for this stem is from print (IWX Lemma 5.16), not from LWX; with the table alone the order would be $2^8$.
@@ -645,9 +645,9 @@ The readers are language models of the same kind as the author. This is no indep
 | 106 | at 2, one of three groups | `TwoPrimary106.lean` |
 | 123 | at 2, one of three groups | `TwoPrimary123.lean` |
 | 124 | at 2, one of five groups; with one hypothesis of ours, one of three | `TwoPrimary124.lean` |
-| 99, 100, 103, 107, 111 to 122, from 125 on | nothing on the group at 2; to 124 bounds for the order (§25); at 3 the stems to 158 (§15) | – |
+| 99, 100, 103, 107, 111 to 122, from 125 on | nothing on the group at 2; to 127 bounds for the order (§25); at 3 the stems to 158 (§15) | – |
 
-## 25. Bounds for the orders to stem 124
+## 25. Bounds for the orders to stem 127
 
 `TwoPrimaryOrders.lean` has a theorem on the order alone, for every stem from 91 to 124. The hypothesis is four counts for each stem to 125, read off the table of LWX: the stem, the number $N$ of its lines, the number $a$ of lines with a known differential, the number $o$ of open lines. No argument of ours is used.
 
@@ -657,33 +657,38 @@ The readers are language models of the same kind as the author. This is no indep
 
 *A third theorem* also bounds how many of the open lines can support a differential, because each needs a target of its own in the stem below. In the stem 100, for example, the open classes of filtration 8 and 9 both need a target of filtration at least 18, and beside the image of $J$ only (99,18) is there; so three of the four differentials at most are not zero.
 
+*A fourth theorem* (`twoPrimary_stem_order_bounds_narrow`) has the five differentials of `stems-push.md` §22 as well, and goes on to the stem 127. All five are arguments of ours. The lower ends in 126 and 127 also need the weights over $\mathbb C$ from our own program, with our own table for the cofibre of $\tau$ (`stems-push.md` §18 and §22); this is the weakest input. Its hypotheses imply those of the third theorem (`OrderInputs.of_narrow`); the first three do not need them and stay as they are.
+
 *Linked orders.* If only the stem $n+1$ has open lines, the same number of differentials enters the orders of $n$ and of $n+1$, and each gives the other. `twoPrimary_stem_orders_linked`: with $2^{k_n}$ for the order, $k_{99}=k_{100}+3$, $k_{103}=k_{104}+2$, $k_{106}=k_{107}-3$ and $k_{111}=k_{112}+7$, under the hypothesis of the second theorem.
 
 The stems without a theorem on the group, and 104, 123 and 124, with the range of $k$:
 
-| Stem | Table only | 16 lines settled | with caps |
-|---|---|---|---|
-| 99 | 8 to 13 | 8 to 12 | 9 to 12 |
-| 100 | 4 to 9 | 5 to 9 | 6 to 9 |
-| 103 | 6 to 9 | 8 to 9 | 8 to 9 |
-| 104 | 6 to 7 | 6 to 7 | 6 to 7 |
-| 107 | 6 to 10 | 6 to 9 | 7 to 9 |
-| 111 | 13 to 16 | 13 to 16 | 14 to 16 |
-| 112 | 6 to 10 | 6 to 9 | 7 to 9 |
-| 113 | 7 to 11 | 7 to 10 | 7 to 10 |
-| 114 | 6 to 11 | 6 to 11 | 6 to 11 |
-| 115 | 12 to 14 | 12 to 14 | 12 to 14 |
-| 116 | 7 to 9 | 7 to 9 | 8 to 9 |
-| 117 | 4 to 10 | 4 to 10 | 5 to 10 |
-| 118 | 5 to 13 | 5 to 13 | 5 to 13 |
-| 119 | 7 to 14 | 8 to 14 | 8 to 14 |
-| 120 | 0 to 8 | 0 to 7 | 4 to 7 |
-| 121 | 3 to 10 | 3 to 9 | 7 to 9 |
-| 122 | 5 to 7 | 5 to 7 | 5 to 7 |
-| 123 | 5 to 6 | 5 to 6 | 5 to 6 |
-| 124 | 5 to 7 | 5 to 7 | 5 to 7 |
+| Stem | Table only | 16 lines settled | with caps | with five differentials |
+|---|---|---|---|---|
+| 99 | 8 to 13 | 8 to 12 | 9 to 12 | 9 to 12 |
+| 100 | 4 to 9 | 5 to 9 | 6 to 9 | 6 to 9 |
+| 103 | 6 to 9 | 8 to 9 | 8 to 9 | 8 to 9 |
+| 104 | 6 to 7 | 6 to 7 | 6 to 7 | 6 to 7 |
+| 107 | 6 to 10 | 6 to 9 | 7 to 9 | 7 to 9 |
+| 111 | 13 to 16 | 13 to 16 | 14 to 16 | 14 to 16 |
+| 112 | 6 to 10 | 6 to 9 | 7 to 9 | 7 to 9 |
+| 113 | 7 to 11 | 7 to 10 | 7 to 10 | 7 to 8 |
+| 114 | 6 to 11 | 6 to 11 | 6 to 11 | 6 to 8 |
+| 115 | 12 to 14 | 12 to 14 | 12 to 14 | 12 to 13 |
+| 116 | 7 to 9 | 7 to 9 | 8 to 9 | 8 to 9 |
+| 117 | 4 to 10 | 4 to 10 | 5 to 10 | 5 to 10 |
+| 118 | 5 to 13 | 5 to 13 | 5 to 13 | 5 to 13 |
+| 119 | 7 to 14 | 8 to 14 | 8 to 14 | 8 to 14 |
+| 120 | 0 to 8 | 0 to 7 | 4 to 7 | 4 to 7 |
+| 121 | 3 to 10 | 3 to 9 | 7 to 9 | 7 to 9 |
+| 122 | 5 to 7 | 5 to 7 | 5 to 7 | 5 to 7 |
+| 123 | 5 to 6 | 5 to 6 | 5 to 6 | 5 to 6 |
+| 124 | 5 to 7 | 5 to 7 | 5 to 7 | 6 to 7 |
+| 125 | – | – | – | 2 to 4 |
+| 126 | – | – | – | 5 to 8 |
+| 127 | – | – | – | 18 to 24 |
 
-- The third column is the range of the atlas (`data/ext/stem-ranges-lwx-2.json`), except in 113, 114, 115 and 124, where the atlas is narrower by the five differentials of `stems-push.md` §22; these are not among the hypotheses here. In 100, 107, 117 and 121 the lower ends 6, 7, 5 and 7 were found here first; the sharper count of `stem-bounds.md` §6, made without knowledge of this one, gives the same.
+- The last column is the range of the atlas (`data/ext/stem-ranges-lwx-2.json`) in all stems from 91 to 127. The third one differs from it only in 113, 114, 115 and 124, by the five differentials. In 100, 107, 117 and 121 the lower ends 6, 7, 5 and 7 were found here first; the sharper count of `stem-bounds.md` §6, made without knowledge of this one, gives the same.
 - In the stems 91 to 98, 101, 102, 105 and 108 to 110 the second theorem gives the order exactly.
-- From 125 on most lower ends of the first list are empty, so the lists stop there.
+- From 125 on most lower ends of the first list are empty, so the first three lists stop there.
 - The models have all open lines permanent, so their orders are the upper ends.
