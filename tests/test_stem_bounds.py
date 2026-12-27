@@ -92,10 +92,10 @@ def test_the_published_ranges() -> None:
     assert exact == {
         91: 5, 92: 5, 93: 8, 94: 7, 95: 16, 96: 10, 97: 7, 98: 6, 101: 7, 102: 9, 105: 6, 108: 3, 109: 6, 110: 12,
     }  # fmt: skip
-    # narrower by research/stems-push.md, section 18; 121 is left as it was, and 128 does not use the lower end 8
+    # narrower by research/stems-push.md, section 18
     ends = {n: (low, high) for n, low, high in doc["rows"]}
-    assert {n: ends[n] for n in (116, 119, 120, 121, 127, 128)} == {
-        116: (8, 9), 119: (8, 14), 120: (4, 7), 121: (3, 10), 127: (15, 24), 128: (6, 20),
+    assert {n: ends[n] for n in (112, 113, 116, 119, 120, 121, 127, 128)} == {
+        112: (7, 9), 113: (7, 10), 116: (8, 9), 119: (8, 14), 120: (4, 7), 121: (3, 9), 127: (16, 24), 128: (9, 20),
     }  # fmt: skip
     # the entries that state only an order agree with the count
     atlas = yaml.safe_load(

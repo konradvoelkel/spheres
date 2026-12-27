@@ -45,7 +45,7 @@
  },
  "atlas-motivic-exceptional": {
   "path": "/motivic-exceptional/",
-  "inputs": "58901f573138b1d2"
+  "inputs": "07a122d9ee5fdc1e"
  },
  "atlas-c2-su": {
   "path": "/c2-su/",
@@ -85,7 +85,7 @@
  },
  "section-maps": {
   "path": "/maps/",
-  "inputs": "0430a9c10d707af0"
+  "inputs": "ba246ac1a3b5acbd"
  },
  "section-open": {
   "path": "/open/",

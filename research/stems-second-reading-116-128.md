@@ -1,7 +1,7 @@
 # Second reading: the stable stems 116, 119, 120, 127 and 128
 
 A reading by a second instance of Claude (2026-12-26), not by a mathematician; nobody else has refereed it. The task was to refute claims of another instance about the order of the 2-primary part of five stems.
-The five ranges are in `data/ext/stem-ranges-lwx-2.json`, with 4–7 for stem 120 (Konrad, 2026-12-26). At least $2^8$ in stem 128 (§6) and the consequences for other stems (§7) are not entered. Program: [`scripts/stems/weight_rule.py`](../scripts/stems/weight_rule.py), written without the code of the first reading; every number below is one of its outputs, or says otherwise.
+The five ranges are in `data/ext/stem-ranges-lwx-2.json`, with 4–7 for stem 120 (Konrad, 2026-12-26). The better lower ends in 127 and 128 and the consequences for 112, 113 and 121 (§7) are in since 2026-12-27, after another reading. Program: [`scripts/stems/weight_rule.py`](../scripts/stems/weight_rule.py), written without the code of the first reading; every number below is one of its outputs, or says otherwise.
 
 ## 1. Verdicts
 
@@ -23,7 +23,7 @@ A range $a$–$b$ means at least $2^a$ and at most $2^b$ elements.
 | so stem 120 is 3–7 | holds, from the second row alone; 4–7 with $\bar\kappa^6\neq0$ |
 
 *Holds* means: the proof is complete as far as this reader can see, and the tables were read independently with the same result. It is conditional on the tables named in §5.
-The two improvements (120 and 128) are this reader's own. The proof for 120 has been read by one more instance of Claude, which did not check the table entries it uses; the one for 128 has had one reader only.
+The two improvements (120 and 128) are this reader's own. The proof for 120 has been read by one more instance of Claude, which did not check the table entries it uses; the one for 128 was read again on 2026-12-27, with a program of its own, and gives $2^9$ (`stems-push.md` §18).
 
 The proof of the first reading has one slip in a hypothesis (§3), and both programs had one gap (§4). Neither changes a result.
 
@@ -141,7 +141,7 @@ The upper ends do not move. With only the two classes of (128,12) permanent, as 
 **Stem 120, at least $2^4$ (ours; first proved here, read once more).** $\bar\kappa^6\ne0$ (Behrens, Hill, Hopkins and Mahowald, arXiv 1708.06854v4, Proposition 12.1). Its filtration is at least 24. If $g^6$ (120,24) were hit, it would be at least 25, and the only class of stem 120 there is the image of J in (120,59). An element detected by that class is not zero in the $K(1)$-local sphere, while $\bar\kappa$ goes to $\pi_{20}L_{K(1)}S=0$.
 So $g^6$ is not hit. Then at most two of the six permanent classes can be hit. The published range uses the same proposition, but only for "at least $2^2$".
 
-**Stem 128, at least $2^8$ (ours, one reader).** $h_0x_{128,10,2}$ and $h_5x_{97,10}$ in (128,11) start with weight 68. Torsion at (127,13) and (127,14) costs one each. In weight 66 there is no torsion from (127,15) to (127,18), and the sources of the earlier boundaries allow 66. The lift is a multiple of τ and nothing shorter than $d_7$ arrives at (127,18,66), so $d_7$ lies in $F^{67}$; $h_1x_{126,17}$ has weight 66. $d_8$ and $d_{10}$ fall in the same way, and nothing else is left.
+**Stem 128, at least $2^8$ (ours; now $2^9$, `stems-push.md` §18).** $h_0x_{128,10,2}$ and $h_5x_{97,10}$ in (128,11) start with weight 68. Torsion at (127,13) and (127,14) costs one each. In weight 66 there is no torsion from (127,15) to (127,18), and the sources of the earlier boundaries allow 66. The lift is a multiple of τ and nothing shorter than $d_7$ arrives at (127,18,66), so $d_7$ lies in $F^{67}$; $h_1x_{126,17}$ has weight 66. $d_8$ and $d_{10}$ fall in the same way, and nothing else is left.
 
 ## 7. The three rows
 

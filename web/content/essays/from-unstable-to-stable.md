@@ -138,6 +138,14 @@ Our tables of generators show it, in Toda's names:
 
 For $n=4$ and $n=8$ there are 3 and 7 fields, as many as the dimension of $S^3$ and $S^7$ allows, and $w_{n-1}=0$. For $n=16$ there are 8 fields on $S^{15}$, and $w_{15}$ comes from $S^7$.
 
+Where does the period 8 in $\rho(n)$ come from? From spinors. Let $2^{h(r)}$ be the dimension of the smallest real spin representation of $\operatorname{Spin}(r)$. Quillen's table of these numbers, which he calls Radon–Hurwitz numbers too, begins [@Quillen1971Spinor, (6.2), p. 210]
+
+| $r$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| $2^{h(r)}$ | 1 | 2 | 4 | 4 | 8 | 8 | 8 | 8 | 16 |
+
+and goes on with $h(r+8)=h(r)+4$, by [Bott periodicity](/notes/bott-periodicity/). If $\mathbb{R}^n$ is a sum of spin representations, the products $e_1e_2,\dots,e_1e_r$ in the Clifford algebra act on it, and at each point of $S^{n-1}$ they give $r-1$ tangent vectors that are orthogonal to each other. So there are $r-1$ fields as soon as $2^{h(r)}$ divides $n$, and $\rho(n)$ is the largest such $r$ (our check, for $n<3000$).
+
 ## Odd primes
 
 For $n$ even the sequence above fails at odd primes. In stem 7 and for $n=2$ it would be $\mathbb{Z}/3\to\mathbb{Z}/15\to\mathbb{Z}/2$, which is not exact: the elements of order 5 in $\mathbb{Z}/15$ go to zero in $\mathbb{Z}/2$ but do not come from $\mathbb{Z}/3$.
