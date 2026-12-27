@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 235 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 243 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 199 confirmed, 14 not read again, 22 partly.
+State: 210 confirmed, 10 not read again, 23 partly.
 
 ## `rows-110`
 
@@ -4278,7 +4278,7 @@ The lists for the stem $`97`. All are lines of the table.
 An element that comes from the top cell of S/2 is killed by 2.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_1`, `stableStem_1`, `twoPrimary_stableStem_2`, `stableStem_2`, `twoPrimary_stableStem_3`, `stableStem_3`, `twoPrimary_stableStem_4`, `stableStem_4`, `twoPrimary_stableStem_5`, `stableStem_5`, `twoPrimary_stableStem_6`, `stableStem_6`, `twoPrimary_stableStem_7`, `stableStem_7`, `twoPrimary_stableStem_8`, `stableStem_8`, `twoPrimary_stableStem_9`, `stableStem_9`, `twoPrimary_stableStem_10`, `stableStem_10`, `twoPrimary_stableStem_11`, `stableStem_11`, `twoPrimary_stableStem_12`, `stableStem_12`, `twoPrimary_stableStem_13`, `stableStem_13`, `twoPrimary_stableStem_14`, `stableStem_14`, `twoPrimary_stableStem_15`, `stableStem_15`, `twoPrimary_stableStem_16`, `stableStem_16`, `twoPrimary_stableStem_17`, `stableStem_17`, `twoPrimary_stableStem_18`, `stableStem_18`, `twoPrimary_stableStem_19`, `stableStem_19`, `twoPrimary_stableStem_20`, `stableStem_20`, `twoPrimary_stableStem_21`, `stableStem_21`, `twoPrimary_stableStem_22`, `stableStem_22`, `twoPrimary_stableStem_24`, `stableStem_24`, `twoPrimary_stableStem_25`, `stableStem_25`, `twoPrimary_stableStem_26`, `stableStem_26`, `twoPrimary_stableStem_27`, `stableStem_27`, `twoPrimary_stableStem_28`, `stableStem_28`, `twoPrimary_stableStem_29`, `stableStem_29`, `twoPrimary_stableStem_30`, `stableStem_30`, `twoPrimary_stableStem_31`, `stableStem_31`, `twoPrimary_stableStem_32`, `stableStem_32`, `twoPrimary_stableStem_33`, `stableStem_33`, `twoPrimary_stableStem_34`, `stableStem_34`, `twoPrimary_stableStem_35`, `stableStem_35`, `twoPrimary_stableStem_36`, `stableStem_36`, `twoPrimary_stableStem_37`, `stableStem_37`, `twoPrimary_stableStem_38`, `stableStem_38`, `twoPrimary_stableStem_39`, `stableStem_39`, `twoPrimary_stableStem_40`, `stableStem_40`, `twoPrimary_stableStem_41`, `stableStem_41`, `twoPrimary_stableStem_42`, `stableStem_42`, `twoPrimary_stableStem_43`, `stableStem_43`, `twoPrimary_stableStem_44`, `stableStem_44`, `twoPrimary_stableStem_46`, `stableStem_46`, `twoPrimary_stableStem_48`, `stableStem_48`, `twoPrimary_stableStem_49`, `stableStem_49`, `twoPrimary_stableStem_50`, `stableStem_50`, `twoPrimary_stableStem_52`, `stableStem_52`, `twoPrimary_stableStem_53`, `stableStem_53`, `twoPrimary_stableStem_54`, `stableStem_54`, `twoPrimary_stableStem_55`, `stableStem_55`, `twoPrimary_stableStem_56`, `stableStem_56`, `twoPrimary_stableStem_57`, `stableStem_57`, `twoPrimary_stableStem_58`, `stableStem_58`, `twoPrimary_stableStem_59`, `stableStem_59`, `twoPrimary_stableStem_60`, `stableStem_60`, `twoPrimary_stableStem_61`, `stableStem_61`, `twoPrimary_stableStem_62`, `stableStem_62`, `twoPrimary_stableStem_64`, `stableStem_64`, `twoPrimary_stableStem_65`, `stableStem_65`, `twoPrimary_stableStem_75`, `stableStem_75`, `twoPrimary_stableStem_76`, `stableStem_76`, `twoPrimary_stableStem_88`, `stableStem_88`, `twoPrimary_stableStem_89`, `stableStem_89`, `twoPrimary_stableStem_74`, `twoPrimary_stableStem_78`, `twoPrimary_stableStem_81`, `twoPrimary_stableStem_71`, `stableStem_71`, `twoPrimary_stableStem_79`, `stableStem_79`, `twoPrimary_stableStem_69`, `twoPrimary_stableStem_73`, `twoPrimary_stableStem_77`, `twoPrimary_stableStem_80`, `twoPrimary_stableStem_47`, `twoPrimary_stableStem_51`, `stableStem_51`, `twoPrimary_stableStem_63`, `twoPrimary_stableStem_67`, `twoPrimary_stableStem_83`, `stableStem_83`, `twoPrimary_stableStem_87`, `stableStem_87`, `twoPrimary_stableStem_95`, `twoPrimary_stableStem_98`, `twoPrimary_stableStem_70`, `stableStem_70`, `twoPrimary_stableStem_82`, `stableStem_82`, `twoPrimary_stableStem_90`, `stableStem_90`, `twoPrimary_stableStem_91`, `stableStem_91`, `twoPrimary_stableStem_92`, `stableStem_92`, `twoPrimary_stableStem_97`, `stableStem_97`
+- Used in: `twoPrimary_stableStem_68`, `stableStem_68`, `twoPrimary_stableStem_85`, `twoPrimary_stableStem_84`, `stableStem_84`, `twoPrimary_stableStem_1`, `stableStem_1`, `twoPrimary_stableStem_2`, `stableStem_2`, `twoPrimary_stableStem_3`, `stableStem_3`, `twoPrimary_stableStem_4`, `stableStem_4`, `twoPrimary_stableStem_5`, `stableStem_5`, `twoPrimary_stableStem_6`, `stableStem_6`, `twoPrimary_stableStem_7`, `stableStem_7`, `twoPrimary_stableStem_8`, `stableStem_8`, `twoPrimary_stableStem_9`, `stableStem_9`, `twoPrimary_stableStem_10`, `stableStem_10`, `twoPrimary_stableStem_11`, `stableStem_11`, `twoPrimary_stableStem_12`, `stableStem_12`, `twoPrimary_stableStem_13`, `stableStem_13`, `twoPrimary_stableStem_14`, `stableStem_14`, `twoPrimary_stableStem_15`, `stableStem_15`, `twoPrimary_stableStem_16`, `stableStem_16`, `twoPrimary_stableStem_17`, `stableStem_17`, `twoPrimary_stableStem_18`, `stableStem_18`, `twoPrimary_stableStem_19`, `stableStem_19`, `twoPrimary_stableStem_20`, `stableStem_20`, `twoPrimary_stableStem_21`, `stableStem_21`, `twoPrimary_stableStem_22`, `stableStem_22`, `twoPrimary_stableStem_24`, `stableStem_24`, `twoPrimary_stableStem_25`, `stableStem_25`, `twoPrimary_stableStem_26`, `stableStem_26`, `twoPrimary_stableStem_27`, `stableStem_27`, `twoPrimary_stableStem_28`, `stableStem_28`, `twoPrimary_stableStem_29`, `stableStem_29`, `twoPrimary_stableStem_30`, `stableStem_30`, `twoPrimary_stableStem_31`, `stableStem_31`, `twoPrimary_stableStem_32`, `stableStem_32`, `twoPrimary_stableStem_33`, `stableStem_33`, `twoPrimary_stableStem_34`, `stableStem_34`, `twoPrimary_stableStem_35`, `stableStem_35`, `twoPrimary_stableStem_36`, `stableStem_36`, `twoPrimary_stableStem_37`, `stableStem_37`, `twoPrimary_stableStem_38`, `stableStem_38`, `twoPrimary_stableStem_39`, `stableStem_39`, `twoPrimary_stableStem_40`, `stableStem_40`, `twoPrimary_stableStem_41`, `stableStem_41`, `twoPrimary_stableStem_42`, `stableStem_42`, `twoPrimary_stableStem_43`, `stableStem_43`, `twoPrimary_stableStem_44`, `stableStem_44`, `twoPrimary_stableStem_46`, `stableStem_46`, `twoPrimary_stableStem_48`, `stableStem_48`, `twoPrimary_stableStem_49`, `stableStem_49`, `twoPrimary_stableStem_50`, `stableStem_50`, `twoPrimary_stableStem_52`, `stableStem_52`, `twoPrimary_stableStem_53`, `stableStem_53`, `twoPrimary_stableStem_54`, `stableStem_54`, `twoPrimary_stableStem_55`, `stableStem_55`, `twoPrimary_stableStem_56`, `stableStem_56`, `twoPrimary_stableStem_57`, `stableStem_57`, `twoPrimary_stableStem_58`, `stableStem_58`, `twoPrimary_stableStem_59`, `stableStem_59`, `twoPrimary_stableStem_60`, `stableStem_60`, `twoPrimary_stableStem_61`, `stableStem_61`, `twoPrimary_stableStem_62`, `stableStem_62`, `twoPrimary_stableStem_64`, `stableStem_64`, `twoPrimary_stableStem_65`, `stableStem_65`, `twoPrimary_stableStem_75`, `stableStem_75`, `twoPrimary_stableStem_76`, `stableStem_76`, `twoPrimary_stableStem_88`, `stableStem_88`, `twoPrimary_stableStem_89`, `stableStem_89`, `twoPrimary_stableStem_74`, `twoPrimary_stableStem_78`, `twoPrimary_stableStem_81`, `twoPrimary_stableStem_71`, `stableStem_71`, `twoPrimary_stableStem_79`, `stableStem_79`, `twoPrimary_stableStem_69`, `twoPrimary_stableStem_73`, `twoPrimary_stableStem_77`, `twoPrimary_stableStem_80`, `twoPrimary_stableStem_47`, `twoPrimary_stableStem_51`, `stableStem_51`, `twoPrimary_stableStem_63`, `twoPrimary_stableStem_67`, `twoPrimary_stableStem_83`, `stableStem_83`, `twoPrimary_stableStem_87`, `stableStem_87`, `twoPrimary_stableStem_95`, `twoPrimary_stableStem_98`, `twoPrimary_stableStem_70`, `stableStem_70`, `twoPrimary_stableStem_82`, `stableStem_82`, `twoPrimary_stableStem_90`, `stableStem_90`, `twoPrimary_stableStem_91`, `stableStem_91`, `twoPrimary_stableStem_92`, `stableStem_92`, `twoPrimary_stableStem_97`, `stableStem_97`
 - Source: this atlas, the long exact sequence of a cofibre sequence
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. This is the long exact sequence of S -> S -> S/2 -> S^1. The composite of the map to the top cell with multiplication by 2 is zero. It is true for every stem.
 
@@ -5938,13 +5938,13 @@ In Lean (`TwoPrimaryTwoTowers.lean`, `Stem81Two.two_w`, fingerprint `0c1090da0d2
 
 ## `tables-to-31`
 
-The lines of the stems 1 to 31, without 23: each list has all lines of the table, with their fates. The table leaves nothing open in these stems and in the stems after them, so every differential into and out of them has a target or a length there.
+The lines of the stems 1 to 31, without 23: each list has all lines of the table, with their fates. The table gives the length of every differential into and out of these stems.
 
 - Kind: table
 - Used in: `twoPrimary_stableStem_1`, `stableStem_1`, `twoPrimary_stableStem_2`, `stableStem_2`, `twoPrimary_stableStem_3`, `stableStem_3`, `twoPrimary_stableStem_4`, `stableStem_4`, `twoPrimary_stableStem_5`, `stableStem_5`, `twoPrimary_stableStem_6`, `stableStem_6`, `twoPrimary_stableStem_7`, `stableStem_7`, `twoPrimary_stableStem_8`, `stableStem_8`, `twoPrimary_stableStem_9`, `stableStem_9`, `twoPrimary_stableStem_10`, `stableStem_10`, `twoPrimary_stableStem_11`, `stableStem_11`, `twoPrimary_stableStem_12`, `stableStem_12`, `twoPrimary_stableStem_13`, `stableStem_13`, `twoPrimary_stableStem_14`, `stableStem_14`, `twoPrimary_stableStem_15`, `stableStem_15`, `twoPrimary_stableStem_16`, `stableStem_16`, `twoPrimary_stableStem_17`, `stableStem_17`, `twoPrimary_stableStem_18`, `stableStem_18`, `twoPrimary_stableStem_19`, `stableStem_19`, `twoPrimary_stableStem_20`, `stableStem_20`, `twoPrimary_stableStem_21`, `stableStem_21`, `twoPrimary_stableStem_22`, `stableStem_22`, `twoPrimary_stableStem_24`, `stableStem_24`, `twoPrimary_stableStem_25`, `stableStem_25`, `twoPrimary_stableStem_26`, `stableStem_26`, `twoPrimary_stableStem_27`, `stableStem_27`, `twoPrimary_stableStem_28`, `stableStem_28`, `twoPrimary_stableStem_29`, `stableStem_29`, `twoPrimary_stableStem_30`, `stableStem_30`, `twoPrimary_stableStem_31`, `stableStem_31`
-- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, these stems and the ones after them: no line has the target [NULL] and a level other than 9000
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, these stems and the ones after them: no line has the target [NULL] and a level from 5000 on, other than 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. All lines agree, in the card and in Lean. No line has the target [NULL] and a level other than 9000, in these stems and in the ones after them; there is no line with a level below 5000 and [NULL]. The orders and groups agree with Toda up to 19 and with Isaksen-Wang-Xu, Ravenel and Kochman above. None is disputed.
 
 In Lean (`TopCellStemsTo31.lean`, `table1`, fingerprint `6001e1badfeb`):
 
@@ -6153,7 +6153,7 @@ In the stems 1 to 31, without 23, in the filtrations of the field `lifts`, every
 - Used in: `twoPrimary_stableStem_1`, `stableStem_1`, `twoPrimary_stableStem_2`, `stableStem_2`, `twoPrimary_stableStem_3`, `stableStem_3`, `twoPrimary_stableStem_4`, `stableStem_4`, `twoPrimary_stableStem_5`, `stableStem_5`, `twoPrimary_stableStem_6`, `stableStem_6`, `twoPrimary_stableStem_7`, `stableStem_7`, `twoPrimary_stableStem_8`, `stableStem_8`, `twoPrimary_stableStem_9`, `stableStem_9`, `twoPrimary_stableStem_10`, `stableStem_10`, `twoPrimary_stableStem_11`, `stableStem_11`, `twoPrimary_stableStem_12`, `stableStem_12`, `twoPrimary_stableStem_13`, `stableStem_13`, `twoPrimary_stableStem_14`, `stableStem_14`, `twoPrimary_stableStem_15`, `stableStem_15`, `twoPrimary_stableStem_16`, `stableStem_16`, `twoPrimary_stableStem_17`, `stableStem_17`, `twoPrimary_stableStem_18`, `stableStem_18`, `twoPrimary_stableStem_19`, `stableStem_19`, `twoPrimary_stableStem_20`, `stableStem_20`, `twoPrimary_stableStem_21`, `stableStem_21`, `twoPrimary_stableStem_22`, `stableStem_22`, `twoPrimary_stableStem_24`, `stableStem_24`, `twoPrimary_stableStem_25`, `stableStem_25`, `twoPrimary_stableStem_26`, `stableStem_26`, `twoPrimary_stableStem_27`, `stableStem_27`, `twoPrimary_stableStem_28`, `stableStem_28`, `twoPrimary_stableStem_29`, `stableStem_29`, `twoPrimary_stableStem_30`, `stableStem_30`, `twoPrimary_stableStem_31`, `stableStem_31`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: in each of these filtrations there are as many lines of a level below 5000 as classes that are left
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The field lifts is in every stem exactly the set of filtrations in which every permanent line has a level below 5000. No [NULL] in these lines. Every source in S/2 is a permanent line of the table of S/2. Stem 15, filtration 5, is rightly not in the list.
 
 In Lean (`TopCell.lean`, `Lifts.lifts`, fingerprint `47cf73e43078`):
 
@@ -6176,7 +6176,7 @@ The multiplications by 2 in the stems 3, 7, 11, 15, 18, 19, 20, 27, 31. In each 
 - Used in: `twoPrimary_stableStem_1`, `stableStem_1`, `twoPrimary_stableStem_2`, `stableStem_2`, `twoPrimary_stableStem_3`, `stableStem_3`, `twoPrimary_stableStem_4`, `stableStem_4`, `twoPrimary_stableStem_5`, `stableStem_5`, `twoPrimary_stableStem_6`, `stableStem_6`, `twoPrimary_stableStem_7`, `stableStem_7`, `twoPrimary_stableStem_8`, `stableStem_8`, `twoPrimary_stableStem_9`, `stableStem_9`, `twoPrimary_stableStem_10`, `stableStem_10`, `twoPrimary_stableStem_11`, `stableStem_11`, `twoPrimary_stableStem_12`, `stableStem_12`, `twoPrimary_stableStem_13`, `stableStem_13`, `twoPrimary_stableStem_14`, `stableStem_14`, `twoPrimary_stableStem_15`, `stableStem_15`, `twoPrimary_stableStem_16`, `stableStem_16`, `twoPrimary_stableStem_17`, `stableStem_17`, `twoPrimary_stableStem_18`, `stableStem_18`, `twoPrimary_stableStem_19`, `stableStem_19`, `twoPrimary_stableStem_20`, `stableStem_20`, `twoPrimary_stableStem_21`, `stableStem_21`, `twoPrimary_stableStem_22`, `stableStem_22`, `twoPrimary_stableStem_24`, `stableStem_24`, `twoPrimary_stableStem_25`, `stableStem_25`, `twoPrimary_stableStem_26`, `stableStem_26`, `twoPrimary_stableStem_27`, `stableStem_27`, `twoPrimary_stableStem_28`, `stableStem_28`, `twoPrimary_stableStem_29`, `stableStem_29`, `twoPrimary_stableStem_30`, `stableStem_30`, `twoPrimary_stableStem_31`, `stableStem_31`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: all lines of these stems with a level above 5000; each target is the source of the next line
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. All doubles agree, all jumps are 1, no target is [NULL], and each target is a permanent line. The stems with a tower are 3, 7, 11, 15, 18, 19, 20, 27 and 31, as the card says. In 15 the double from (15,4) goes to base 1 of (15,5), and the next one starts from base 1, so the chain is not broken.
 
 In Lean (`TopCell.lean`, `Hypotheses.tower`, fingerprint `5d3077343122`):
 
@@ -6192,13 +6192,13 @@ In Lean (`TopCell.lean`, `Hypotheses.tower`, fingerprint `5d3077343122`):
 
 ## `tables-to-62`
 
-The lines of the stems 32 to 62, without 45, 47 and 51: each list has all lines of the table, with their fates. The table leaves nothing open in these stems and in the stems after them, so every differential into and out of them has a target or a length there.
+The lines of the stems 32 to 62, without 45, 47 and 51: each list has all lines of the table, with their fates. The table gives the length of every differential into and out of these stems.
 
 - Kind: table
 - Used in: `twoPrimary_stableStem_32`, `stableStem_32`, `twoPrimary_stableStem_33`, `stableStem_33`, `twoPrimary_stableStem_34`, `stableStem_34`, `twoPrimary_stableStem_35`, `stableStem_35`, `twoPrimary_stableStem_36`, `stableStem_36`, `twoPrimary_stableStem_37`, `stableStem_37`, `twoPrimary_stableStem_38`, `stableStem_38`, `twoPrimary_stableStem_39`, `stableStem_39`, `twoPrimary_stableStem_40`, `stableStem_40`, `twoPrimary_stableStem_41`, `stableStem_41`, `twoPrimary_stableStem_42`, `stableStem_42`, `twoPrimary_stableStem_43`, `stableStem_43`, `twoPrimary_stableStem_44`, `stableStem_44`, `twoPrimary_stableStem_46`, `stableStem_46`, `twoPrimary_stableStem_48`, `stableStem_48`, `twoPrimary_stableStem_49`, `stableStem_49`, `twoPrimary_stableStem_50`, `stableStem_50`, `twoPrimary_stableStem_52`, `stableStem_52`, `twoPrimary_stableStem_53`, `stableStem_53`, `twoPrimary_stableStem_54`, `stableStem_54`, `twoPrimary_stableStem_55`, `stableStem_55`, `twoPrimary_stableStem_56`, `stableStem_56`, `twoPrimary_stableStem_57`, `stableStem_57`, `twoPrimary_stableStem_58`, `stableStem_58`, `twoPrimary_stableStem_59`, `stableStem_59`, `twoPrimary_stableStem_60`, `stableStem_60`, `twoPrimary_stableStem_61`, `stableStem_61`, `twoPrimary_stableStem_62`, `stableStem_62`
-- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, these stems and the ones after them: no line has the target [NULL] and a level other than 9000
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, these stems and the ones after them: no line has the target [NULL] and a level from 5000 on, other than 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. All lines agree and nothing is open. All 2-primary groups agree with Table 1 of Isaksen-Wang-Xu, v3. The errors of that table corrected by Burklund-Isaksen-Xu are in the stems 70 and 71, outside this package. Older print differs. Stem 40: 2^7 is also in Kochman and Ravenel; the survey of Isaksen-Wang-Xu has 2^6, which the project already records as a slip. Kochman 1990 differs in 55 (2+16), 56 (2^3), 57 (2^4), 61 (2^2) and 62 (order 2^7). Kochman and Mahowald 1995 correct 54, 55 and 61 to the present values, but still have 56 = (Z/2)^2, 57 = (Z/2)^4 and 62 = Z/4 + (Z/2)^2. For 56 and 57 the reason is d_3(Q_2) = gt (Isaksen-Wang-Xu, d_3 on Q_2 with value tau^2 gt), which removes one class in each; the table has it. For 62 the order 2^4 agrees and only the extension on the class of filtration 8 differs. These are superseded values, not open disputes.
 
 In Lean (`TopCellStemsTo62.lean`, `table32`, fingerprint `f510e04bf4da`):
 
@@ -6443,7 +6443,7 @@ In the stems 32 to 62, without 45, 47 and 51, in the filtrations of the field `l
 - Used in: `twoPrimary_stableStem_32`, `stableStem_32`, `twoPrimary_stableStem_33`, `stableStem_33`, `twoPrimary_stableStem_34`, `stableStem_34`, `twoPrimary_stableStem_35`, `stableStem_35`, `twoPrimary_stableStem_36`, `stableStem_36`, `twoPrimary_stableStem_37`, `stableStem_37`, `twoPrimary_stableStem_38`, `stableStem_38`, `twoPrimary_stableStem_39`, `stableStem_39`, `twoPrimary_stableStem_40`, `stableStem_40`, `twoPrimary_stableStem_41`, `stableStem_41`, `twoPrimary_stableStem_42`, `stableStem_42`, `twoPrimary_stableStem_43`, `stableStem_43`, `twoPrimary_stableStem_44`, `stableStem_44`, `twoPrimary_stableStem_46`, `stableStem_46`, `twoPrimary_stableStem_48`, `stableStem_48`, `twoPrimary_stableStem_49`, `stableStem_49`, `twoPrimary_stableStem_50`, `stableStem_50`, `twoPrimary_stableStem_52`, `stableStem_52`, `twoPrimary_stableStem_53`, `stableStem_53`, `twoPrimary_stableStem_54`, `stableStem_54`, `twoPrimary_stableStem_55`, `stableStem_55`, `twoPrimary_stableStem_56`, `stableStem_56`, `twoPrimary_stableStem_57`, `stableStem_57`, `twoPrimary_stableStem_58`, `stableStem_58`, `twoPrimary_stableStem_59`, `stableStem_59`, `twoPrimary_stableStem_60`, `stableStem_60`, `twoPrimary_stableStem_61`, `stableStem_61`, `twoPrimary_stableStem_62`, `stableStem_62`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: in each of these filtrations there are as many lines of a level below 5000 as classes that are left
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. All lists agree. The table of S/2 has open lines in the stems 61 to 63: (62,5) and (62,10) with an open differential, and (61,11), (61,14) and (63,15) hit from an unknown source. None of them is the source of a lift; all sources used are permanent. In the stem 62 all four classes have level 0, so the group is elementary; this is the point where Kochman-Mahowald 1995 has Z/4.
 
 In Lean (`TopCell.lean`, `Lifts.lifts`, fingerprint `47cf73e43078`):
 
@@ -6466,7 +6466,7 @@ The multiplications by 2 in the stems 34, 35, 38, 39, 40, 42, 43, 44, 48, 54, 55
 - Used in: `twoPrimary_stableStem_32`, `stableStem_32`, `twoPrimary_stableStem_33`, `stableStem_33`, `twoPrimary_stableStem_34`, `stableStem_34`, `twoPrimary_stableStem_35`, `stableStem_35`, `twoPrimary_stableStem_36`, `stableStem_36`, `twoPrimary_stableStem_37`, `stableStem_37`, `twoPrimary_stableStem_38`, `stableStem_38`, `twoPrimary_stableStem_39`, `stableStem_39`, `twoPrimary_stableStem_40`, `stableStem_40`, `twoPrimary_stableStem_41`, `stableStem_41`, `twoPrimary_stableStem_42`, `stableStem_42`, `twoPrimary_stableStem_43`, `stableStem_43`, `twoPrimary_stableStem_44`, `stableStem_44`, `twoPrimary_stableStem_46`, `stableStem_46`, `twoPrimary_stableStem_48`, `stableStem_48`, `twoPrimary_stableStem_49`, `stableStem_49`, `twoPrimary_stableStem_50`, `stableStem_50`, `twoPrimary_stableStem_52`, `stableStem_52`, `twoPrimary_stableStem_53`, `stableStem_53`, `twoPrimary_stableStem_54`, `stableStem_54`, `twoPrimary_stableStem_55`, `stableStem_55`, `twoPrimary_stableStem_56`, `stableStem_56`, `twoPrimary_stableStem_57`, `stableStem_57`, `twoPrimary_stableStem_58`, `stableStem_58`, `twoPrimary_stableStem_59`, `stableStem_59`, `twoPrimary_stableStem_60`, `stableStem_60`, `twoPrimary_stableStem_61`, `stableStem_61`, `twoPrimary_stableStem_62`, `stableStem_62`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: all lines of these stems with a level above 5000; each target is the source of the next line
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. All doubles agree; no target is [NULL]. The jumps greater than 1 are 40 (8 to 10), 54 (9 to 12) and 60 (12 to 15), as the card says, and print has the same three hidden extensions. For 54 print was once wrong: Remark 7.10 corrects Isaksen's Stable stems, and Lemma 7.18 left the target open between two classes; Remark 7.10 (synthetic) and the table give (54,12). The group is Z/2 + Z/4 with either target.
 
 In Lean (`TopCell.lean`, `Hypotheses.tower`, fingerprint `5d3077343122`):
 
@@ -6482,15 +6482,15 @@ In Lean (`TopCell.lean`, `Hypotheses.tower`, fingerprint `5d3077343122`):
 
 ## `tables-to-89`
 
-The lines of the stems 64, 65, 75, 76, 88 and 89: each list has all lines of the table, with their fates. The table leaves nothing open in these stems and in the stems after them, so every differential into and out of them has a target or a length there.
+The lines of the stems 64, 65, 75, 76, 84, 88 and 89: each list has all lines of the table, with their fates. The table gives the length of every differential into and out of these stems.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_64`, `stableStem_64`, `twoPrimary_stableStem_65`, `stableStem_65`, `twoPrimary_stableStem_75`, `stableStem_75`, `twoPrimary_stableStem_76`, `stableStem_76`, `twoPrimary_stableStem_88`, `stableStem_88`, `twoPrimary_stableStem_89`, `stableStem_89`
-- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, these stems and the ones after them: no line has the target [NULL] and a level other than 9000
+- Used in: `twoPrimary_stableStem_64`, `stableStem_64`, `twoPrimary_stableStem_65`, `stableStem_65`, `twoPrimary_stableStem_75`, `stableStem_75`, `twoPrimary_stableStem_76`, `stableStem_76`, `twoPrimary_stableStem_84`, `stableStem_84`, `twoPrimary_stableStem_88`, `stableStem_88`, `twoPrimary_stableStem_89`, `stableStem_89`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, these stems and the ones after them: no line has the target [NULL] and a level from 5000 on, other than 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. All lines agree and nothing is open in these stems and the ones after them. The stem 87, before 88, has three open lines, (87,5), (87,7) and (87,10); they do not touch 88, since every line of the stem 88 has its fate. All groups agree with Table 1 of Isaksen-Wang-Xu. The stem 64 differs in older print: Kochman 1990 has two summands Z/4 with the same order 2^8, Kochman-Mahowald 1995 has the order 2^7.
 
-In Lean (`TopCellStemsTo89.lean`, `table64`, fingerprint `e50b4156020d`):
+In Lean (`TopCellStemsTo89.lean`, `table64`, fingerprint `b294d213ca3e`):
 
 ```lean
 def table64 : TopCellTable where
@@ -6535,6 +6535,17 @@ def table76 : TopCellTable where
   lifts := [8, 9]
   doubles := [(7, 1)]
 
+def table84 : TopCellTable where
+  stem := 84
+  rows := [(4, .permanent), (4, .supports 3), (5, .hit 2), (6, .hit 2), (6, .permanent),
+    (7, .hit 2), (8, .hit 2), (9, .permanent), (10, .permanent), (14, .permanent), (15, .hit 9),
+    (15, .supports 2), (16, .supports 2), (17, .supports 2), (18, .hit 2), (18, .supports 2),
+    (18, .supports 4), (19, .hit 2), (19, .supports 3), (20, .hit 2), (21, .supports 2),
+    (21, .supports 4), (22, .supports 2), (23, .hit 4), (24, .hit 3), (27, .hit 4),
+    (30, .supports 3), (36, .hit 4), (37, .hit 2), (38, .hit 2)]
+  lifts := [4, 6, 9, 10, 14]
+  doubles := []
+
 def table88 : TopCellTable where
   stem := 88
   rows := [(8, .permanent), (8, .permanent), (9, .permanent), (9, .supports 2), (10, .hit 2),
@@ -6567,13 +6578,13 @@ The lists for the stem $`64`. All lines are lines of the table.
 
 ## `lifts-to-89`
 
-In the stems 64, 65, 75, 76, 88 and 89, in the filtrations of the field `lifts`, every element of the stem comes from the top cell of S/2, up to elements of higher filtration.
+In the stems 64, 65, 75, 76, 84, 88 and 89, in the filtrations of the field `lifts`, every element of the stem comes from the top cell of S/2, up to elements of higher filtration.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_64`, `stableStem_64`, `twoPrimary_stableStem_65`, `stableStem_65`, `twoPrimary_stableStem_75`, `stableStem_75`, `twoPrimary_stableStem_76`, `stableStem_76`, `twoPrimary_stableStem_88`, `stableStem_88`, `twoPrimary_stableStem_89`, `stableStem_89`
+- Used in: `twoPrimary_stableStem_64`, `stableStem_64`, `twoPrimary_stableStem_65`, `stableStem_65`, `twoPrimary_stableStem_75`, `stableStem_75`, `twoPrimary_stableStem_76`, `stableStem_76`, `twoPrimary_stableStem_84`, `stableStem_84`, `twoPrimary_stableStem_88`, `stableStem_88`, `twoPrimary_stableStem_89`, `stableStem_89`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: in each of these filtrations there are as many lines of a level below 5000 as classes that are left
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. All lists agree; all sources are permanent lines of S/2. One line of S/2, (77,22), is hit from an unknown source; it is not used. Stem 88, filtration 8, is rightly not in the list.
 
 In Lean (`TopCell.lean`, `Lifts.lifts`, fingerprint `47cf73e43078`):
 
@@ -6590,13 +6601,13 @@ In Lean (`TopCell.lean`, `Lifts.lifts`, fingerprint `47cf73e43078`):
 
 ## `towers-to-89`
 
-The multiplications by 2 in the stems 64, 65, 75, 76, 88. In each of them they form one tower, and each raises the filtration by exactly 1, but for the stems 64 (2 to 4). In the other stems of the list the table has none, and the hypothesis is empty.
+The multiplications by 2 in the stems 64, 65, 75, 76, 88. In each of them they form one tower, and each raises the filtration by exactly 1, but for the stem 64 (2 to 4). In the other stems of the list the table has none, and the hypothesis is empty.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_64`, `stableStem_64`, `twoPrimary_stableStem_65`, `stableStem_65`, `twoPrimary_stableStem_75`, `stableStem_75`, `twoPrimary_stableStem_76`, `stableStem_76`, `twoPrimary_stableStem_88`, `stableStem_88`, `twoPrimary_stableStem_89`, `stableStem_89`
+- Used in: `twoPrimary_stableStem_64`, `stableStem_64`, `twoPrimary_stableStem_65`, `stableStem_65`, `twoPrimary_stableStem_75`, `stableStem_75`, `twoPrimary_stableStem_76`, `stableStem_76`, `twoPrimary_stableStem_84`, `stableStem_84`, `twoPrimary_stableStem_88`, `stableStem_88`, `twoPrimary_stableStem_89`, `stableStem_89`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: all lines of these stems with a level above 5000; each target is the source of the next line
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. All doubles agree; no target is [NULL]. The only jump greater than 1 is 64 (2 to 4), h_1 h_6 to h_1^2 h_5^2, also in print. In 65 and 76 there are two classes in the target filtration; the table names base 1 in both, and both classes there have a level below 5000, so nothing is missed. Wording: 'but for the stems 64' should be 'but for the stem 64'. *Since then:* The wording is corrected.
 
 In Lean (`TopCell.lean`, `Hypotheses.tower`, fingerprint `5d3077343122`):
 
@@ -6618,7 +6629,7 @@ Stem 15: two classes are left in (15,5). There is an element u on one of them, o
 - Used in: `twoPrimary_stableStem_15`, `stableStem_15`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: (15,5), base 0, level 0
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Bases 0 and 1 are both permanent. Base 0 has level 0 and is reached from (16,5) of S/2; base 1 is the double of (15,4) and supports the next double. In print u is eta kappa, on h_1 d_0, and 2 eta = 0 gives 2u = 0 without the table. This may be added as a source. The Lean fields say what the claim says.
 
 In Lean (`TopCell.lean`, `HypothesesPlus.two_u`, fingerprint `ff46100580ec`):
 
@@ -6646,7 +6657,7 @@ Stem 88: two classes are left in (88,8). There is an element u on one of them, o
 - Used in: `twoPrimary_stableStem_88`, `stableStem_88`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: (88,8), base 1, level 0
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Both classes are permanent. Base 1 has level 0 and is reached from (89,8) base 0 of S/2, a permanent line; base 0 has level 9999 and goes to (88,9). So the element u exists, in filtration exactly 8, with 2u = 0. This rests on the table alone; I found no separate printed statement.
 
 In Lean (`TopCell.lean`, `HypothesesPlus.two_u`, fingerprint `ff46100580ec`):
 
@@ -6668,13 +6679,91 @@ In Lean (`TopCell.lean`, `HypothesesPlus.two_u`, fingerprint `ff46100580ec`):
 
 ## `odd-parts-low`
 
-The odd parts of the stems 1 to 62 (without 23, 45, 47 and 51), 64, 65, 75, 76, 88 and 89, each as it stands in the statement of the theorem.
+The odd parts of the stems 1 to 62 (without 23, 45, 47 and 51), 64, 65, 75, 76, 84, 88 and 89, each as it stands in the statement of the theorem.
 
 - Kind: print
-- Used in: `stableStem_1`, `stableStem_2`, `stableStem_3`, `stableStem_4`, `stableStem_5`, `stableStem_6`, `stableStem_7`, `stableStem_8`, `stableStem_9`, `stableStem_10`, `stableStem_11`, `stableStem_12`, `stableStem_13`, `stableStem_14`, `stableStem_15`, `stableStem_16`, `stableStem_17`, `stableStem_18`, `stableStem_19`, `stableStem_20`, `stableStem_21`, `stableStem_22`, `stableStem_24`, `stableStem_25`, `stableStem_26`, `stableStem_27`, `stableStem_28`, `stableStem_29`, `stableStem_30`, `stableStem_31`, `stableStem_32`, `stableStem_33`, `stableStem_34`, `stableStem_35`, `stableStem_36`, `stableStem_37`, `stableStem_38`, `stableStem_39`, `stableStem_40`, `stableStem_41`, `stableStem_42`, `stableStem_43`, `stableStem_44`, `stableStem_46`, `stableStem_48`, `stableStem_49`, `stableStem_50`, `stableStem_52`, `stableStem_53`, `stableStem_54`, `stableStem_55`, `stableStem_56`, `stableStem_57`, `stableStem_58`, `stableStem_59`, `stableStem_60`, `stableStem_61`, `stableStem_62`, `stableStem_64`, `stableStem_65`, `stableStem_75`, `stableStem_76`, `stableStem_88`, `stableStem_89`
-- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 1.1.13 (image of J) and Theorem 1.1.14 (cokernel), p. 5; Tables A3.4 (p. 369) and A3.5 (p. 370); Table A3.3 for the stems up to 19
+- Used in: `stableStem_1`, `stableStem_2`, `stableStem_3`, `stableStem_4`, `stableStem_5`, `stableStem_6`, `stableStem_7`, `stableStem_8`, `stableStem_9`, `stableStem_10`, `stableStem_11`, `stableStem_12`, `stableStem_13`, `stableStem_14`, `stableStem_15`, `stableStem_16`, `stableStem_17`, `stableStem_18`, `stableStem_19`, `stableStem_20`, `stableStem_21`, `stableStem_22`, `stableStem_24`, `stableStem_25`, `stableStem_26`, `stableStem_27`, `stableStem_28`, `stableStem_29`, `stableStem_30`, `stableStem_31`, `stableStem_32`, `stableStem_33`, `stableStem_34`, `stableStem_35`, `stableStem_36`, `stableStem_37`, `stableStem_38`, `stableStem_39`, `stableStem_40`, `stableStem_41`, `stableStem_42`, `stableStem_43`, `stableStem_44`, `stableStem_46`, `stableStem_48`, `stableStem_49`, `stableStem_50`, `stableStem_52`, `stableStem_53`, `stableStem_54`, `stableStem_55`, `stableStem_56`, `stableStem_57`, `stableStem_58`, `stableStem_59`, `stableStem_60`, `stableStem_61`, `stableStem_62`, `stableStem_64`, `stableStem_65`, `stableStem_75`, `stableStem_76`, `stableStem_84`, `stableStem_88`, `stableStem_89`
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 1.1.13 (image of J) and Theorem 1.1.14 (cokernel), p. 5; Tables A3.4 (p. 369) and A3.5 (p. 370); Theorem 1.1.14 covers the cokernel at 3 up to the stem 30, Table A3.4 the stems after it
 - Source: Toda, Composition methods in homotopy groups of spheres, table of the stable stems up to 19
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 1, from the stem 20
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **partly**. All 60 odd parts in the statements are right. By script: the image of J from Theorem 1.1.13 for every odd prime, plus Tables A3.4 and A3.5, gives exactly the Lean groups, including the 33 with Unit, and Table 1 of Isaksen-Wang-Xu agrees in every stem. The Z/9 in the stem 75 is the element x_75 with 3 x_75 not zero, not the image of J, which is Z/3 there. The conclusions of all 60 whole-stem theorems agree with the product of the two parts. What is wrong is a citation: Table A3.3 is the table at the prime 2 and says nothing on odd parts; take it out here. Theorem 1.1.14 covers the cokernel at 3 only up to the stem 30, so from 31 on the source at 3 is Table A3.4; for 5 and larger primes it covers all these stems (at 7 the first class is in the stem 82). *Since then:* The places are corrected.
+
+In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
+
+```lean
+  odd : Nonempty (oddPart G ≃+ O)
+
+  finite : Finite G
+```
+
+<details><summary>The comment in Lean</summary>
+
+The odd part is $`O`.
+
+</details>
+
+## `table-68`
+
+The lines of the stem 68. The table gives the length of every differential into and out of it.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_68`, `stableStem_68`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 68 and 69
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- **Not read again yet**
+
+In Lean (`TopCellStemsLow.lean`, `table68`, fingerprint `b75915ecfa87`):
+
+```lean
+def table68 : TopCellTable where
+  stem := 68
+  rows := [(4, .supports 3), (5, .supports 4), (6, .permanent), (7, .permanent), (7, .supports 7),
+    (8, .hit 2), (8, .supports 2), (9, .supports 2), (10, .hit 2), (10, .supports 2), (11, .hit 3),
+    (11, .supports 3), (12, .hit 2), (12, .supports 5), (13, .permanent), (13, .supports 2),
+    (14, .supports 2), (15, .hit 4), (16, .hit 3), (19, .hit 4), (22, .supports 3), (28, .hit 4),
+    (29, .hit 2), (30, .hit 2)]
+  lifts := [6, 7, 13]
+  doubles := []
+```
+
+<details><summary>The comment in Lean</summary>
+
+The lists for the stem $`68`. All lines are lines of the table. That the class in filtration $`7` comes from the top cell is from print.
+
+</details>
+
+## `lifts-68`
+
+Stem 68: in the filtrations 6, 7 and 13 every element of the stem comes from the top cell of S/2, up to elements of higher filtration. For h_3 A' in (68,7) the table leaves this open; in print there is an element on it whose double is zero.
+
+- Kind: table, and print for one class
+- Used in: `twoPrimary_stableStem_68`, `stableStem_68`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: (68,6), base 0, and (68,13), base 1, level 0; (68,7) level 9994 with target [NULL]
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 7.23 with its proof
+- **Not read again yet**
+
+In Lean (`TopCell.lean`, `Lifts.lifts`, fingerprint `47cf73e43078`):
+
+```lean
+  lifts : ∀ s ∈ T.lifts, ∀ y ∈ (filtration finite_S).stage s,
+    ∃ x, y - q x ∈ (filtration finite_S).stage (s + 1)
+```
+
+<details><summary>The comment in Lean</summary>
+
+*In the listed filtrations every element comes from the top cell*, up to elements of higher filtration (table).
+
+</details>
+
+## `odd-parts-68`
+
+The odd parts of the stems 68 and 84: Z/3, and Z/3 + Z/3.
+
+- Kind: print
+- Used in: `stableStem_68`, `stableStem_84`
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorems 1.1.13 and 1.1.14; Tables A3.4 and A3.5
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 1, rows 68 and 84
 - **Not read again yet**
 
 In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
@@ -6688,5 +6777,142 @@ In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
 <details><summary>The comment in Lean</summary>
 
 The odd part is $`O`.
+
+</details>
+
+## `table-85`
+
+The lines of the stem 85. The table gives the length of every differential into and out of it; nine classes are left. In (85,6) it has a d_9 whose target it names.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_85`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 85 and 86
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- **Not read again yet**
+
+In Lean (`TwoPrimaryTwoTowers.lean`, `table85`, fingerprint `18220239a7db`):
+
+```lean
+def table85 : TopCellTable where
+  stem := 85
+  rows := [(3, .supports 2), (4, .supports 2), (5, .permanent), (5, .permanent), (5, .supports 2),
+    (6, .supports 2), (6, .supports 9), (7, .permanent), (8, .hit 4), (9, .permanent),
+    (10, .hit 2), (11, .hit 2), (11, .permanent), (13, .permanent), (14, .permanent),
+    (14, .permanent), (15, .hit 3), (15, .hit 5), (16, .hit 2), (16, .hit 5), (16, .supports 2),
+    (17, .hit 2), (17, .permanent), (17, .supports 2), (18, .hit 2), (18, .supports 2),
+    (19, .supports 4), (20, .hit 3), (21, .supports 3), (23, .supports 4), (26, .hit 4),
+    (26, .hit 4), (27, .hit 2), (28, .hit 2), (29, .hit 2), (29, .hit 4), (30, .hit 2),
+    (31, .hit 2), (32, .hit 2), (32, .supports 4), (33, .hit 2), (34, .hit 2), (35, .supports 2),
+    (36, .supports 2), (37, .hit 4)]
+  lifts := [7, 9, 11, 14, 17]
+  doubles := []
+```
+
+<details><summary>The comment in Lean</summary>
+
+The lists for the stem $`85`: lines of the table. The classes in filtration $`7` and one of the two in $`14` come from the top cell by statements from print. That `doubles` is empty says nothing; the two doubles are fields of `Stem85Two`.
+
+</details>
+
+## `lifts-85`
+
+Stem 85: in the filtrations 7, 9, 11, 14 and 17 every element of the stem comes from the top cell of S/2, up to elements of higher filtration. For h_2 h_4 Q_3 in (85,7) and for the class of (85,14), base 0, the table leaves this open. For (85,7) it is in print that no hidden extension by 2 begins there; since the only other double in higher filtration goes from 13 to 14, there is then an element on the class with double zero. For (85,14) the only possible target is (85,17), and print has no such extension.
+
+- Kind: table, and print for two classes
+- Used in: `twoPrimary_stableStem_85`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: (85,9), (85,11), (85,14), base 1, and (85,17), levels 0, 1 and 10; (85,7) level 9996 and (85,14), base 0, level 9997, with target [NULL]
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 7.45; Tables 15 and 17, which have no extension by 2 on (85,14)
+- **Not read again yet**
+
+In Lean (`TopCell.lean`, `Lifts.lifts`, fingerprint `47cf73e43078`):
+
+```lean
+  lifts : ∀ s ∈ T.lifts, ∀ y ∈ (filtration finite_S).stage s,
+    ∃ x, y - q x ∈ (filtration finite_S).stage (s + 1)
+```
+
+<details><summary>The comment in Lean</summary>
+
+*In the listed filtrations every element comes from the top cell*, up to elements of higher filtration (table).
+
+</details>
+
+## `u-85`
+
+Stem 85: there is an element u in filtration exactly 5 with 2u = 0, on the class of base 0.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_85`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: (85,5), base 0, level 0
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimaryTwoTowers.lean`, `Stem85Two.two_u`, fingerprint `5bb3928090d5`):
+
+```lean
+  two_u : 2 • u = 0
+
+  u : S.Group
+
+  u_mem : u ∈ (filtration finite_S).stage 5
+
+  u_not_mem : u ∉ (filtration finite_S).stage 6
+```
+
+<details><summary>The comment in Lean</summary>
+
+*It is killed by $`2`* (table).
+
+</details>
+
+## `x-85`
+
+Stem 85: twice an element x on h_1 f_2 in (85,5) is on h_2 h_4 Q_3 in (85,7), so it is not in filtration 8. The atlas concludes this by an argument that nobody outside has checked; print and the table leave it open.
+
+- Kind: ours
+- Used in: `twoPrimary_stableStem_85`
+- Source: this atlas, entry classical_stable_pi_85; research/stems-push.md, section 4
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 17, the row (85,5,44): the possible extension
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: (85,5), base 1, level 9998 with target [NULL]
+- **Not read again yet**
+
+In Lean (`TwoPrimaryTwoTowers.lean`, `Stem85Two.two_x`, fingerprint `8d16002b5418`):
+
+```lean
+  two_x : 2 • x ∉ (filtration finite_S).stage 8
+
+  x : S.Group
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The first double* (ours), from the filtration $`5` to exactly $`7`, on $`h_2h_4Q_3`.
+
+</details>
+
+## `y-85`
+
+Stem 85: twice an element y in filtration 13 is in filtration exactly 14.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_85`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: (85,13), base 0, level 9999 to (85,14), base 1
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimaryTwoTowers.lean`, `Stem85Two.two_y`, fingerprint `ec9c91966323`):
+
+```lean
+  two_y : 2 • y ∉ (filtration finite_S).stage 15
+
+  y : S.Group
+
+  y_mem : y ∈ (filtration finite_S).stage 13
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The second double* (table), from the filtration $`13` to exactly $`14`.
 
 </details>

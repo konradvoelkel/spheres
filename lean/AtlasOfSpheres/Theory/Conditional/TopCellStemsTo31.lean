@@ -5,7 +5,7 @@ import AtlasOfSpheres.Theory.Conditional.WholeStems
 # Conditional: the stems 1 to 31
 
 *Conditional.* 30 stems from the tables of Lin, Wang and Xu, with the reader of `TopCell.lean`.
-The tables decide every differential of these stems and of the stems after them, and the
+The tables give the length of every differential in these stems and in the stems after them, and the
 multiplications by $`2` form at most one tower. So all hypotheses are lines of the tables and
 standard facts; no statement from print is added. They are not proved in Lean, so nothing here
 proves a stem.

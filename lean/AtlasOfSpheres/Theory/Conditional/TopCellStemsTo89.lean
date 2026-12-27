@@ -1,10 +1,10 @@
 import AtlasOfSpheres.Theory.Conditional.TopCellStemsTo31
 
 /-!
-# Conditional: the stems 64, 65, 75, 76, 88 and 89
+# Conditional: the stems 64, 65, 75, 76, 84, 88 and 89
 
-*Conditional.* 6 stems from the tables of Lin, Wang and Xu, with the reader of `TopCell.lean`.
-The tables decide every differential of these stems and of the stems after them, and the
+*Conditional.* 7 stems from the tables of Lin, Wang and Xu, with the reader of `TopCell.lean`.
+The tables give the length of every differential in these stems and in the stems after them, and the
 multiplications by $`2` form at most one tower. So all hypotheses are lines of the tables and
 standard facts; no statement from print is added. They are not proved in Lean, so nothing here
 proves a stem.
@@ -13,7 +13,7 @@ The groups of these stems are in print: up to the stem $`19` by Toda, the others
 Isaksen, Wang and Xu. The theorems here say that the tables of Lin, Wang and Xu give the same
 groups.
 
-For each stem $`n` (six stems):
+For each stem $`n` (seven stems):
 
 * `table‹n›`: the lists, and `exists_model_table‹n›`: the hypotheses do not contradict each other.
 * `twoPrimary_stableStem_‹n›`: the 2-primary group.
@@ -199,6 +199,46 @@ theorem stableStem_76 (h : HasOddPart (StableStem 76) (ZMod 5))
       right_inv _ := rfl
       map_add' _ _ := rfl }
   exact nonempty_of_twoPrimary_tower (h.nonempty_addEquiv (twoPrimary_stableStem_76 H)) g
+
+/-! ## The stem 84 -/
+
+/-- The lists for the stem $`84`. All lines are lines of the table. -/
+def table84 : TopCellTable where
+  stem := 84
+  rows := [(4, .permanent), (4, .supports 3), (5, .hit 2), (6, .hit 2), (6, .permanent),
+    (7, .hit 2), (8, .hit 2), (9, .permanent), (10, .permanent), (14, .permanent), (15, .hit 9),
+    (15, .supports 2), (16, .supports 2), (17, .supports 2), (18, .hit 2), (18, .supports 2),
+    (18, .supports 4), (19, .hit 2), (19, .supports 3), (20, .hit 2), (21, .supports 2),
+    (21, .supports 4), (22, .supports 2), (23, .hit 4), (24, .hit 3), (27, .hit 4),
+    (30, .supports 3), (36, .hit 4), (37, .hit 2), (38, .hit 2)]
+  lifts := [4, 6, 9, 10, 14]
+  doubles := []
+
+/-- The hypotheses for the stem $`84` do not contradict each other. -/
+theorem exists_model_table84 :
+    ∃ (G : Type) (_ : AddCommGroup G), Nonempty (table84.Hypotheses G) :=
+  ⟨_, _, TopCellTable.exists_model
+    (cs := [([4], 0), ([6], 0), ([9], 0), ([10], 0), ([14], 0)])
+    (by decide +kernel)⟩
+
+/-- *Conditional*: the 2-primary stem $`84`, if the hypotheses hold. -/
+theorem twoPrimary_stableStem_84 (H : table84.Hypotheses (TwoPrimaryStem 84)) :
+    Nonempty (TwoPrimaryStem 84 ≃+ (Fin 5 → ZMod 2)) :=
+  TopCellTable.nonempty_addEquiv_of_nil (by decide +kernel) rfl H
+
+/-- *Conditional: the whole stem $`84`*, the statement of `classical_stable_pi_84_lwx`. -/
+theorem stableStem_84 (h : HasOddPart (StableStem 84) (ZMod 3 × ZMod 3))
+    (H : table84.Hypotheses (TwoPrimaryStem 84)) :
+    Nonempty (StableStem 84 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 3 × ZMod
+      3)) := by
+  let g : (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 3 × ZMod 3) ≃+
+      (ZMod 2 × (ZMod 2 × (ZMod 2 × (ZMod 2 × ZMod 2)))) × (ZMod 3 × ZMod 3) :=
+    { toFun x := ((x.1.1, x.1.2.1, x.1.2.2.1, x.1.2.2.2.1, x.1.2.2.2.2), x.2.1, x.2.2)
+      invFun x := ((x.1.1, x.1.2.1, x.1.2.2.1, x.1.2.2.2.1, x.1.2.2.2.2), (x.2.1, x.2.2))
+      left_inv _ := rfl
+      right_inv _ := rfl
+      map_add' _ _ := rfl }
+  exact nonempty_of_twoPrimary (h.nonempty_addEquiv (twoPrimary_stableStem_84 H)) g
 
 /-! ## The stem 88 -/
 

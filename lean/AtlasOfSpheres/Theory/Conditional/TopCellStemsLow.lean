@@ -1,10 +1,10 @@
 import AtlasOfSpheres.Theory.Conditional.MapModel
-import AtlasOfSpheres.Theory.Conditional.TopCellModel
+import AtlasOfSpheres.Theory.Conditional.TopCellStemsTo31
 
 /-!
-# Conditional: the stems 66, 69, 72, 73, 77 and 80 at 2
+# Conditional: the stems 66, 68, 69, 72, 73, 77 and 80
 
-*Conditional.* The 2-primary parts of six stems from the tables of Lin, Wang and Xu, for $`66` and
+*Conditional.* The 2-primary parts of seven stems from the tables of Lin, Wang and Xu, for $`66` and
 $`72` with the reader for $`S \to S/2` (`MapOfStems.lean`), for the others with the reader of
 `TopCell.lean`. The statements from print that are added are named at the definition of the
 lists. The hypotheses are not proved in Lean, so nothing here proves a stem.
@@ -12,13 +12,13 @@ lists. The hypotheses are not proved in Lean, so nothing here proves a stem.
 For each stem $`n`:
 
 * `table‹n›`: the lists, and `exists_model_table‹n›`: the hypotheses do not contradict each other.
-* `twoPrimary_stableStem_‹n›`: the 2-primary group.
+* `twoPrimary_stableStem_‹n›`: the 2-primary group; `stableStem_68`: the whole group.
 
 ## References
 
 * W. Lin, G. Wang, Z. Xu, tables, Zenodo 14875701: `S0_AdamsE2_ss.csv` and `cofseq_S0__C2__S0.csv`.
-* D. C. Isaksen, G. Wang, Z. Xu, arXiv 2001.04511v3, Lemmas 5.46, 5.61, 5.63, 5.69 and 7.30, and
-  Proposition 7.16.
+* D. C. Isaksen, G. Wang, Z. Xu, arXiv 2001.04511v3, Lemmas 5.46, 5.61, 5.63, 5.69, 7.23 and
+  7.30, and Proposition 7.16.
 -/
 
 noncomputable section
@@ -26,6 +26,44 @@ noncomputable section
 namespace AtlasOfSpheres.Conditional
 
 open TauCeti StemTable
+
+/-! ## The stem 68 -/
+
+/-- The lists for the stem $`68`. All lines are lines of the table. That the class in filtration
+$`7` comes from the top cell is from print. -/
+def table68 : TopCellTable where
+  stem := 68
+  rows := [(4, .supports 3), (5, .supports 4), (6, .permanent), (7, .permanent), (7, .supports 7),
+    (8, .hit 2), (8, .supports 2), (9, .supports 2), (10, .hit 2), (10, .supports 2), (11, .hit 3),
+    (11, .supports 3), (12, .hit 2), (12, .supports 5), (13, .permanent), (13, .supports 2),
+    (14, .supports 2), (15, .hit 4), (16, .hit 3), (19, .hit 4), (22, .supports 3), (28, .hit 4),
+    (29, .hit 2), (30, .hit 2)]
+  lifts := [6, 7, 13]
+  doubles := []
+
+/-- The hypotheses for the stem $`68` do not contradict each other. -/
+theorem exists_model_table68 :
+    ∃ (G : Type) (_ : AddCommGroup G), Nonempty (table68.Hypotheses G) :=
+  ⟨_, _, TopCellTable.exists_model
+    (cs := [([6], 0), ([7], 0), ([13], 0)])
+    (by decide +kernel)⟩
+
+/-- *Conditional*: the 2-primary stem $`68`, if the hypotheses hold. -/
+theorem twoPrimary_stableStem_68 (H : table68.Hypotheses (TwoPrimaryStem 68)) :
+    Nonempty (TwoPrimaryStem 68 ≃+ (Fin 3 → ZMod 2)) :=
+  TopCellTable.nonempty_addEquiv_of_nil (by decide +kernel) rfl H
+
+/-- *Conditional: the whole stem $`68`*, the statement of `iwx_stable_stems_20_90.k68`. -/
+theorem stableStem_68 (h : HasOddPart (StableStem 68) (ZMod 3))
+    (H : table68.Hypotheses (TwoPrimaryStem 68)) :
+    Nonempty (StableStem 68 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+  let g : (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3 ≃+ (ZMod 2 × (ZMod 2 × ZMod 2)) × ZMod 3 :=
+    { toFun x := ((x.1.1, x.1.2.1, x.1.2.2), x.2)
+      invFun x := ((x.1.1, x.1.2.1, x.1.2.2), x.2)
+      left_inv _ := rfl
+      right_inv _ := rfl
+      map_add' _ _ := rfl }
+  exact nonempty_of_twoPrimary (h.nonempty_addEquiv (twoPrimary_stableStem_68 H)) g
 
 /-! ## The stem 69 -/
 

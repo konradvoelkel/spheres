@@ -2,7 +2,7 @@ import AtlasOfSpheres.Theory.Conditional.TopCellModel
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary71
 
 /-!
-# Conditional: the stems 74, 78 and 81, each up to two groups
+# Conditional: the stems 74, 78, 81 and 85, each up to two groups
 
 *Conditional.* The hypotheses are not proved in Lean, so nothing here proves a stem.
 
@@ -17,21 +17,29 @@ groups are left.
   $`\mathbb{Z}/8 \oplus (\mathbb{Z}/2)^4`.
 * `twoPrimary_stableStem_81`: $`\mathbb{Z}/8 \oplus \mathbb{Z}/4 \oplus (\mathbb{Z}/2)^5` or
   $`\mathbb{Z}/16 \oplus (\mathbb{Z}/2)^6`.
-* `exists_model_stem74Two`, `exists_model_stem78Two`, `exists_model_stem81Two`: the hypotheses do
-  not contradict each other. Each model has the first of the two groups.
+* `twoPrimary_stableStem_85`: $`(\mathbb{Z}/4)^2 \oplus (\mathbb{Z}/2)^5` or
+  $`\mathbb{Z}/8 \oplus (\mathbb{Z}/2)^6`.
+* `exists_model_stem74Two`, `exists_model_stem78Two`, `exists_model_stem81Two`,
+  `exists_model_stem85Two`: the hypotheses do not contradict each other. Each model has the first of
+  the two groups.
 
-*In print* the first group is stated in each case, in the table of Isaksen, Wang and Xu. We do not
-know an argument in print that excludes the second one. That no further hidden extension by $`2` is
-listed there is not enough: they say after their Definition 2.10 that the hidden extensions do not
-determine the multiplication by $`2`, with an element of the stem $`45` as the example.
+*In print* the first group is stated in the stems $`74`, $`78` and $`81`, in the table of Isaksen,
+Wang and Xu. We do not know an argument in print that excludes the second one.
+That no further hidden extension by $`2` is listed there is not enough: they say after their
+Definition 2.10 that the hidden extensions do not determine the multiplication by $`2`, with an
+element of the stem $`45` as the example.
 
-*The deduction for the stems 74 and 78.* The multiples of $`4` lie in a filtration in which only two
-multiples of $`2` are left, so $`|4G| \leq 2`.
+*The stem 85* is not in print. The double from the filtration $`5` to $`7` is a conclusion of ours,
+by an argument that nobody outside has checked. Without it the group could also be
+$`(\mathbb{Z}/2)^7 \oplus \mathbb{Z}/4`.
+
+*The deduction for the stems 74, 78 and 85.* The multiples of $`4` lie in a filtration in which only
+two multiples of $`2` are left, so $`|4G| \leq 2`.
 
 ## References
 
 * D. C. Isaksen, G. Wang, Z. Xu, _Stable homotopy groups of spheres: from dimension 0 to 90_,
-  arXiv 2001.04511v3, Table 1, Definition 2.10 and Lemma 5.16.
+  arXiv 2001.04511v3, Table 1, Definition 2.10 and Lemmas 5.16, 7.45 and 7.46.
 * W. Lin, G. Wang, Z. Xu, tables, Zenodo 14875701.
 -/
 
@@ -392,6 +400,89 @@ theorem twoPrimary_stableStem_81 (H : Stem81Two (TwoPrimaryStem 81)) :
       Nonempty (TwoPrimaryStem 81 ≃+ (Fin 6 → ZMod 2) × ZMod (2 ^ 4)) :=
   H.nonempty_addEquiv_or
 
+/-! ## The stem 85 -/
+
+/-- The lists for the stem $`85`: lines of the table. The classes in filtration $`7` and one of the
+two in $`14` come from the top cell by statements from print. That `doubles` is empty says nothing;
+the two doubles are fields of `Stem85Two`. -/
+def table85 : TopCellTable where
+  stem := 85
+  rows := [(3, .supports 2), (4, .supports 2), (5, .permanent), (5, .permanent), (5, .supports 2),
+    (6, .supports 2), (6, .supports 9), (7, .permanent), (8, .hit 4), (9, .permanent),
+    (10, .hit 2), (11, .hit 2), (11, .permanent), (13, .permanent), (14, .permanent),
+    (14, .permanent), (15, .hit 3), (15, .hit 5), (16, .hit 2), (16, .hit 5), (16, .supports 2),
+    (17, .hit 2), (17, .permanent), (17, .supports 2), (18, .hit 2), (18, .supports 2),
+    (19, .supports 4), (20, .hit 3), (21, .supports 3), (23, .supports 4), (26, .hit 4),
+    (26, .hit 4), (27, .hit 2), (28, .hit 2), (29, .hit 2), (29, .hit 4), (30, .hit 2),
+    (31, .hit 2), (32, .hit 2), (32, .supports 4), (33, .hit 2), (34, .hit 2), (35, .supports 2),
+    (36, .supports 2), (37, .hit 4)]
+  lifts := [7, 9, 11, 14, 17]
+  doubles := []
+
+/-- *The hypotheses for the stem $`85` at $`2`.* None is proved in Lean. -/
+structure Stem85Two (G : Type*) [AddCommGroup G] extends table85.Lifts G where
+  /-- An element in filtration $`5`, from the top cell of $`S/2`. -/
+  u : S.Group
+  /-- Its filtration. -/
+  u_mem : u ∈ (filtration finite_S).stage 5
+  /-- Its filtration is not higher. -/
+  u_not_mem : u ∉ (filtration finite_S).stage 6
+  /-- *It is killed by $`2`* (table). -/
+  two_u : 2 • u = 0
+  /-- An element on $`h_1f_2`, in filtration $`5`. -/
+  x : S.Group
+  /-- *The first double* (ours), from the filtration $`5` to exactly $`7`, on $`h_2h_4Q_3`. -/
+  two_x : 2 • x ∉ (filtration finite_S).stage 8
+  /-- An element in filtration $`13`. -/
+  y : S.Group
+  /-- Its filtration. -/
+  y_mem : y ∈ (filtration finite_S).stage 13
+  /-- *The second double* (table), from the filtration $`13` to exactly $`14`. -/
+  two_y : 2 • y ∉ (filtration finite_S).stage 15
+
+/-- *One of two groups, from the hypotheses.* -/
+theorem Stem85Two.nonempty_addEquiv_or {G : Type*} [AddCommGroup G] (H : Stem85Two G) :
+    Nonempty (G ≃+ (Fin 5 → ZMod 2) × (Fin 2 → ZMod (2 ^ 2))) ∨
+      Nonempty (G ≃+ (Fin 6 → ZMod (2 ^ 1)) × (Fin 0 → ZMod (2 ^ 2)) × (Fin 1 → ZMod (2 ^ 3))) := by
+  have hs : table85.Sound := by decide +kernel
+  have hK : Nat.card H.S.Group = 2 ^ 9 := card_eq hs H.toLifts
+  have : Finite H.S.Group := finite_group hs H.toLifts
+  have hanti := (filtration H.finite_S).antitone
+  let F := (filtration H.finite_S).stage
+  let M := multiples H.S.Group 2
+  have h7 : ∀ g, 2 • g ∈ F 7 := fun g ↦
+    (stage_eq hs H.toLifts (by lia : (6 : ℤ) ≤ 7) (by decide +kernel)).le (H.raises 5 _
+      ((stage_eq hs H.toLifts (by lia : (0 : ℤ) ≤ 5) (by decide +kernel)).le
+        ((filtration H.finite_S).stage_zero ▸ AddSubgroup.mem_top g)))
+  have hle : Nat.card M ≤ 4 := card_multiples_le_of_mem (t := 5) (m := 2) hs (by decide +kernel)
+    H.toLifts (by decide) (by lia) H.u_mem H.u_not_mem H.two_u
+  let W := M ⊓ F 8
+  have hWM : W < M := lt_of_le_of_ne inf_le_left fun h ↦ H.two_x (h.ge ⟨H.x, rfl⟩).2
+  have hW0 : ⊥ < W := by
+    refine bot_lt_iff_ne_bot.2 fun h ↦ ?_
+    have h1 : 2 • H.y ∈ W := ⟨⟨H.y, rfl⟩, hanti (by lia) (H.raises 13 _ H.y_mem)⟩
+    rw [h, AddSubgroup.mem_bot] at h1
+    exact H.two_y (h1 ▸ zero_mem _)
+  have c1 := two_mul_card_le_of_lt hWM
+  have c2 := two_mul_card_le_of_lt hW0
+  rw [AddSubgroup.card_bot] at c2
+  have h4 : multiples H.S.Group 4 ≤ W := by
+    rintro _ ⟨g, rfl⟩
+    have h1 : 4 • g = 2 • 2 • g := by rw [← mul_nsmul]
+    exact ⟨⟨2 • g, h1.symm⟩, (congrArg (· ∈ F 8) h1).mpr (H.raises 7 _ (h7 g))⟩
+  refine (nonempty_or_of_card_multiples_four (n := 5) (k := 0) hK ?_
+    ((AddSubgroup.card_le_of_le h4).trans (by lia))).imp (·.map H.equiv.symm.trans)
+      (·.map H.equiv.symm.trans)
+  change Nat.card M = 4
+  lia
+
+/-- *Conditional*: the 2-primary stem $`85` is one of two groups, if the hypotheses hold. -/
+theorem twoPrimary_stableStem_85 (H : Stem85Two (TwoPrimaryStem 85)) :
+    Nonempty (TwoPrimaryStem 85 ≃+ (Fin 5 → ZMod 2) × (Fin 2 → ZMod (2 ^ 2))) ∨
+      Nonempty (TwoPrimaryStem 85 ≃+
+        (Fin 6 → ZMod (2 ^ 1)) × (Fin 0 → ZMod (2 ^ 2)) × (Fin 1 → ZMod (2 ^ 3))) :=
+  H.nonempty_addEquiv_or
+
 /-! ## Models -/
 
 /-- The chains of the model for the stem $`74`. -/
@@ -405,35 +496,17 @@ def modelChains78 : List (List ℤ × ℤ) :=
 def modelChains81 : List (List ℤ × ℤ) :=
   [([3, 4, 5], 0), ([12, 13], 0), ([7], 0), ([8], 0), ([11], 0), ([40], 0), ([41], 0)]
 
-lemma chainsFit74 : table74.ChainsFit modelChains74 where
-  ok := by decide +kernel
-  alive := by decide +kernel
-  late := by decide +kernel
-  perm := by decide +kernel
-  split := by decide +kernel
-  coord := by decide +kernel
-  source := by decide +kernel
-  target := by decide +kernel
+/-- The chains of the model for the stem $`85`. -/
+def modelChains85 : List (List ℤ × ℤ) :=
+  [([5, 7], 0), ([13, 14], 0), ([5], 0), ([9], 0), ([11], 0), ([14], 0), ([17], 0)]
 
-lemma chainsFit78 : table78.ChainsFit modelChains78 where
-  ok := by decide +kernel
-  alive := by decide +kernel
-  late := by decide +kernel
-  perm := by decide +kernel
-  split := by decide +kernel
-  coord := by decide +kernel
-  source := by decide +kernel
-  target := by decide +kernel
+lemma chainsFit74 : table74.ChainsFit modelChains74 := by decide +kernel
 
-lemma chainsFit81 : table81.ChainsFit modelChains81 where
-  ok := by decide +kernel
-  alive := by decide +kernel
-  late := by decide +kernel
-  perm := by decide +kernel
-  split := by decide +kernel
-  coord := by decide +kernel
-  source := by decide +kernel
-  target := by decide +kernel
+lemma chainsFit78 : table78.ChainsFit modelChains78 := by decide +kernel
+
+lemma chainsFit81 : table81.ChainsFit modelChains81 := by decide +kernel
+
+lemma chainsFit85 : table85.ChainsFit modelChains85 := by decide +kernel
 
 /-- An element of a model whose coordinates show that it is not in a stage. -/
 lemma not_mem_model {T : TopCellTable} {cs : List (List ℤ × ℤ)} (h : T.ChainsFit cs) {t : ℤ}
@@ -496,5 +569,22 @@ theorem exists_model_stem81Two :
     w := u (1, 0)
     w_mem := mem_model chainsFit81 (u (1, 0)) (by decide +kernel)
     two_w := not_mem_model chainsFit81 (2 • u (1, 0)) 1 (by decide) (by decide +kernel) }⟩⟩
+
+/-- *The hypotheses for the stem $`85` do not contradict each other.* The model is not the Adams
+spectral sequence. -/
+theorem exists_model_stem85Two :
+    ∃ (G : Type) (_ : AddCommGroup G), Nonempty (Stem85Two G) :=
+  let u := unit modelChains85
+  ⟨Model modelChains85, inferInstance, ⟨{
+    toLifts := (modelHypotheses chainsFit85).toLifts
+    u := u (2, 0)
+    u_mem := mem_model chainsFit85 (u (2, 0)) (by decide +kernel)
+    u_not_mem := not_mem_model chainsFit85 (u (2, 0)) 2 (by decide) (by decide +kernel)
+    two_u := (by decide +kernel : 2 • unit modelChains85 (2, 0) = 0)
+    x := u (0, 0)
+    two_x := not_mem_model chainsFit85 (2 • u (0, 0)) 0 (by decide) (by decide +kernel)
+    y := u (1, 0)
+    y_mem := mem_model chainsFit85 (u (1, 0)) (by decide +kernel)
+    two_y := not_mem_model chainsFit85 (2 • u (1, 0)) 1 (by decide) (by decide +kernel) }⟩⟩
 
 end AtlasOfSpheres.Conditional
