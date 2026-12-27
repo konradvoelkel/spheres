@@ -31830,7 +31830,7 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      **2-primary components, not the integral groups:** $\pi_{n+s}(S^n)\otimes\mathbb{Z}_{(2)}$ for 431 pairs $(n,s)$ with $33\le s\le50$. The orders are Baer's, except in 107 places where he leaves a range and the exact sequences leave one. His last page of the unstable Adams spectral sequence leaves several groups of that order; the maps between the spheres leave one. This is our conclusion, and nobody outside has refereed it.
+      **2-primary components, not the integral groups:** $\pi_{n+s}(S^n)\otimes\mathbb{Z}_{(2)}$ for 439 pairs $(n,s)$ with $33\le s\le50$. The orders are Baer's, except in 115 places where he leaves a range and the exact sequences leave one. His last page of the unstable Adams spectral sequence leaves several groups of that order; the maps between the spheres leave one. This is our conclusion, and nobody outside has refereed it.
     sketch: >-
       Notation as in `unstable_last_page_groups_stems_36_45`: $F^f$ is the Adams filtration, and $h_0$ on the last page shows doubling up to higher filtration. What it does not show is whether a class $c$ with $h_0c=0$ has a representative $x$ with $2x=0$. **(1) Carrying representatives.** $E$, $H$, $P$, $y\circ-$ and, for a suspension $z$, $-\circ z$ are homomorphisms, so they carry an element with $2^jx=0$ to another, and a multiple $2^jx$ to a multiple. If the image of the class is not 0 on the last page, it is the class of the image. So a class that is hit by one of order 2 has such a representative, and a class whose image is no class of a double is none either. The start is in the stable groups, in the known unstable groups and in filtrations above which nothing is left. **(2) Orders in the exact sequences** $\pi_{i+1}(S^{2n+1})\to\pi_{i-1}(S^n)\to\pi_i(S^{n+1})\to\pi_i(S^{2n+1})$, and the splittings for $n=2,4,8$. **(3) $S^3$, $S^5$, $S^9$: counting ranks.** $\Omega^2S^5\{2\}\simeq\Omega^2S^3\langle3\rangle\times W_2$ and $\Omega^2S^9\{2\}\simeq BW_2\times W_4$ (Cohen, Cohen–Selick), where $\{2\}$ is the fibre of the squaring map and $W_n$ that of the double suspension of $S^{2n-1}$. The long exact sequences turn orders and ranks of $E^2$ into the number of cyclic summands. No element of $\pi_*(S^3)$ has order 8 (James). **(4) No differential after $d_8$** meets these groups: each that the degrees allow has a source that comes from surviving classes, or a target that stays nonzero under a map to a group of known order. Groups where this fails are left out. In four places the published differentials give only the rank of a kernel; of these only $\pi_{69}(S^{20})$ is in the table, where $E$ onto $\pi_{70}(S^{21})$ decides. **(5) $\pi_{52}(S^3)$.** Its generator of filtration 13 is $\alpha\circ\bar\kappa^2$ with $\alpha\in\pi_{12}(S^3)$ of filtration 5. If it led a double $2y$, then $2y\circ\eta=0$; but $\eta\bar\kappa^2$ is detected in filtration 10, and the product is not 0 on the last page. So the group has exponent 2; those of $S^2$ and $S^4$ follow. **(6) Images of $J$ under $P$.** For $n$ even let $z$ be the element of order 2 in the image of $J$ in $\pi^s_s$, $s\equiv3$ mod 4. For most $n$ and $s$, $P(z)=[\iota_n,\iota_n]\circ z$ is not 0: Mahowald's maps $\Omega^nS^n\to QP^{n-1}$ carry it to an element that $KO_*(P^n)$ with $\psi^3$ detects. The class of $P(z)$ is therefore not hit. This excludes the last differentials that the data leave open at 30 of the groups. **(7) Elements of order 8 and 16.** The same maps send an element $D$ at the foot of the tower in high filtration to one of the same order $2^e$ in the $J$-homology of $P^{n-1}$, which $2^e$ kills. If the group had an element of order $2^{e+1}$, it would contain $\mathbb{Z}/2^{e+1}\oplus\mathbb{Z}/2^e$; candidates with such an element and without this subgroup drop out. Used at 18 groups, four of them with a further step. More in `research/unstable-groups-plan.md` §10 to §14.
     techniques:
@@ -31887,6 +31887,7 @@ tables:
       - {target: {n: 17}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
       - {target: {n: 18}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/4 + Z/8'}}
       - {target: {n: 19}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
+      - {target: {n: 20}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/64', plain: '(Z/2)^6 + Z/4 + Z/64'}, note: 'Baer: order between $2^{12}$ and $2^{14}$; the exact sequences leave $2^{14}$'}
       - {target: {n: 21}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
       - {target: {n: 22}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
       - {target: {n: 23}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
@@ -31947,6 +31948,7 @@ tables:
       - {target: {n: 5}, source: {i: 42}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
       - {target: {n: 6}, source: {i: 43}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
       - {target: {n: 8}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/64', plain: '(Z/2)^5 + Z/64'}, note: 'Baer: order between $2^{9}$ and $2^{12}$; the exact sequences leave $2^{11}$'}
+      - {target: {n: 12}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
       - {target: {n: 13}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
       - {target: {n: 14}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}, note: 'Baer: order between $2^{4}$ and $2^{5}$; the exact sequences leave $2^{5}$'}
       - {target: {n: 15}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
@@ -32058,6 +32060,7 @@ tables:
       - {target: {n: 21}, source: {i: 62}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/8', plain: '(Z/2)^7 + Z/8'}, note: 'Baer: order between $2^{9}$ and $2^{10}$; the exact sequences leave $2^{10}$'}
       - {target: {n: 22}, source: {i: 63}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/4 + Z/8'}, note: 'Baer: order between $2^{10}$ and $2^{11}$; the exact sequences leave $2^{11}$'}
       - {target: {n: 23}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/4 + Z/8'}, note: 'Baer: order between $2^{9}$ and $2^{11}$; the exact sequences leave $2^{11}$'}
+      - {target: {n: 24}, source: {i: 65}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^7 + Z/4 + (Z/8)^2'}, note: 'Baer: order between $2^{12}$ and $2^{15}$; the exact sequences leave $2^{15}$'}
       - {target: {n: 25}, source: {i: 66}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/4 + Z/8'}}
       - {target: {n: 26}, source: {i: 67}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}', plain: '(Z/2)^5 + (Z/4)^2'}}
       - {target: {n: 27}, source: {i: 68}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}}
@@ -32088,6 +32091,7 @@ tables:
       - {target: {n: 22}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^3 + Z/4 + (Z/8)^2'}}
       - {target: {n: 23}, source: {i: 65}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^5 + (Z/8)^2'}, note: 'Baer: order between $2^{10}$ and $2^{11}$; the exact sequences leave $2^{11}$'}
       - {target: {n: 27}, source: {i: 69}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^4 + (Z/8)^2'}}
+      - {target: {n: 28}, source: {i: 70}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/64', plain: '(Z/2)^5 + Z/4 + Z/8 + Z/64'}, note: 'Baer: order between $2^{14}$ and $2^{16}$; the exact sequences leave $2^{16}$'}
       - {target: {n: 29}, source: {i: 71}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^4 + (Z/8)^2'}}
       - {target: {n: 30}, source: {i: 72}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^2 + (Z/8)^2'}}
       - {target: {n: 31}, source: {i: 73}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^2 + (Z/8)^2'}}
@@ -32228,6 +32232,8 @@ tables:
       - {target: {n: 27}, source: {i: 75}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4', plain: '(Z/2)^6 + Z/4'}}
       - {target: {n: 29}, source: {i: 77}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4', plain: '(Z/2)^8 + Z/4'}}
       - {target: {n: 30}, source: {i: 78}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^7 + Z/4 + Z/8'}}
+      - {target: {n: 31}, source: {i: 79}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/4', plain: '(Z/2)^10 + Z/4'}, note: 'Baer: order between $2^{11}$ and $2^{12}$; the exact sequences leave $2^{12}$'}
+      - {target: {n: 32}, source: {i: 80}, value: {latex: '(\mathbb{Z}/2)^{14}\oplus\mathbb{Z}/4', plain: '(Z/2)^14 + Z/4'}, note: 'Baer: order between $2^{15}$ and $2^{16}$; the exact sequences leave $2^{16}$'}
       - {target: {n: 33}, source: {i: 81}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/4', plain: '(Z/2)^10 + Z/4'}}
       - {target: {n: 34}, source: {i: 82}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/32', plain: '(Z/2)^6 + (Z/4)^2 + Z/32'}}
       - {target: {n: 35}, source: {i: 83}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}', plain: '(Z/2)^6 + (Z/4)^2'}}
@@ -32254,6 +32260,7 @@ tables:
       - {target: {n: 29}, source: {i: 78}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/4 + Z/8'}}
       - {target: {n: 30}, source: {i: 79}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + (Z/4)^2 + Z/8'}}
       - {target: {n: 31}, source: {i: 80}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^3 + (Z/8)^2'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
+      - {target: {n: 32}, source: {i: 81}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/8)^{3}', plain: '(Z/2)^4 + (Z/8)^3'}, note: 'Baer: order between $2^{11}$ and $2^{13}$; the exact sequences leave $2^{13}$'}
       - {target: {n: 33}, source: {i: 82}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^3 + (Z/8)^2'}}
       - {target: {n: 34}, source: {i: 83}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/4 + Z/8'}}
       - {target: {n: 35}, source: {i: 84}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
@@ -32276,6 +32283,7 @@ tables:
       - {target: {n: 31}, source: {i: 81}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}, note: 'Baer: order between $2^{7}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
       - {target: {n: 34}, source: {i: 84}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/4 + Z/8'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
       - {target: {n: 35}, source: {i: 85}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}, note: 'Baer: order between $2^{7}$ and $2^{8}$; the exact sequences leave $2^{8}$'}
+      - {target: {n: 36}, source: {i: 86}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/64', plain: '(Z/2)^6 + Z/4 + Z/64'}, note: 'Baer: order between $2^{12}$ and $2^{14}$; the exact sequences leave $2^{14}$'}
       - {target: {n: 37}, source: {i: 87}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
       - {target: {n: 38}, source: {i: 88}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
       - {target: {n: 39}, source: {i: 89}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
@@ -32388,7 +32396,7 @@ tables:
     status: open_unknown
     conclusion: atlas
     statement: >-
-      The order of the 2-primary component of 52 groups $\pi_{n+s}(S^n)$, $34\le s\le50$, for which table `baer_orders_stems_33_50` has only a range. The groups are not determined. No text read here states these orders: they are the atlas's own conclusion, and nobody outside has refereed it.
+      The order of the 2-primary component of 44 groups $\pi_{n+s}(S^n)$, $34\le s\le50$, for which table `baer_orders_stems_33_50` has only a range. The groups are not determined. No text read here states these orders: they are the atlas's own conclusion, and nobody outside has refereed it.
     sketch: >-
       Baer's last page leaves some differentials open; each order here follows once these are decided. **Counting.** The kernels and images of $E$, $H$ and $P$ in the EHP sequences, for all spheres at once, with the known groups and the stable stems. **Whitehead products.** If $[\iota_n,\alpha]=0$, some element of $\pi_*(S^{n+1})$ has the Hopf invariant $\alpha$, and if one class only can carry it, that class supports no differential. The orders of $[\iota_n,\alpha]$ for $\alpha$ in the stems up to 24 are Mukai's; only the statement that such a product is 0 is used. A few more products are 0 by an argument of our own: if $v=[\iota_n,\alpha]$, then $v\circ\theta=[\iota_n,\alpha\circ\theta]$, and for $\theta=2,\eta,\nu$ this contradicts the products on the page. For the other places Baer's statement that no differential longer than $d_8$ occurs there is used. The note of each cell says which.
     techniques:
@@ -32406,21 +32414,17 @@ tables:
         The cited statements were read at their locators; their proofs were not checked, and Baer's data are not refereed. Found by one instance of Claude with a program and by hand; a second one judged every order with a program of its own, which uses neither Baer's ranges nor the orders claimed. It found two wrong, of $\pi_{65}(S^{22})$ and $\pi_{66}(S^{22})$, which are given here as corrected. On known groups up to stem 34 neither program gave a wrong order. Three further orders that only the first program has are left out. A test counts in the exact sequences that the orders fit together.
     added: '2026-12-27'
     cells:
-      - {target: {n: 20}, source: {i: 54}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 14}, note: 'by counting in the exact sequences; Baer: between $2^{12}$ and $2^{14}$'}}}
       - {target: {n: 20}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}, note: 'by counting in the exact sequences; Baer: between $2^{9}$ and $2^{11}$'}}}
       - {target: {n: 16}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}, note: 'by counting in the exact sequences; Baer: between $2^{6}$ and $2^{7}$'}}}
-      - {target: {n: 12}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}, note: 'by counting in the exact sequences, with a Whitehead product computed by us, given that no differential longer than $d_8$ occurs here; Baer: between $2^{8}$ and $2^{9}$'}}}
       - {target: {n: 12}, source: {i: 50}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 13}, note: 'by counting in the exact sequences, with a Whitehead product computed by us, given that no differential longer than $d_8$ occurs here; Baer: between $2^{12}$ and $2^{13}$'}}}
       - {target: {n: 18}, source: {i: 58}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}, note: 'by counting in the exact sequences, with orders of Whitehead products (Mukai); Baer: between $2^{10}$ and $2^{11}$'}}}
       - {target: {n: 22}, source: {i: 62}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}, note: 'by counting in the exact sequences; Baer: between $2^{11}$ and $2^{12}$'}}}
       - {target: {n: 23}, source: {i: 63}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}, note: 'by counting in the exact sequences, with orders of Whitehead products (Mukai); Baer: between $2^{10}$ and $2^{12}$'}}}
       - {target: {n: 24}, source: {i: 64}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 16, log_max: 16}, note: 'by counting in the exact sequences, with orders of Whitehead products (Mukai); Baer: between $2^{14}$ and $2^{16}$'}}}
       - {target: {n: 20}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}, note: 'by counting in the exact sequences, with orders of Whitehead products (Mukai); Baer: between $2^{9}$ and $2^{10}$'}}}
-      - {target: {n: 24}, source: {i: 65}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 15}, note: 'by counting in the exact sequences, with orders of Whitehead products (Mukai); Baer: between $2^{12}$ and $2^{15}$'}}}
       - {target: {n: 20}, source: {i: 62}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 16, log_max: 16}, note: 'by counting in the exact sequences, with orders of Whitehead products (Mukai); Baer: between $2^{14}$ and $2^{16}$'}}}
       - {target: {n: 24}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 15}, note: 'by counting in the exact sequences, with orders of Whitehead products (Mukai); Baer: between $2^{12}$ and $2^{15}$'}}}
       - {target: {n: 25}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}, note: 'by counting in the exact sequences, with orders of Whitehead products (Mukai); Baer: between $2^{10}$ and $2^{11}$'}}}
-      - {target: {n: 28}, source: {i: 70}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 16, log_max: 16}, note: 'by counting in the exact sequences; Baer: between $2^{14}$ and $2^{16}$'}}}
       - {target: {n: 10}, source: {i: 53}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}, note: 'by counting in the exact sequences, given that no differential longer than $d_8$ occurs here; Baer: between $2^{11}$ and $2^{12}$'}}}
       - {target: {n: 22}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}, note: 'by counting in the exact sequences, with orders of Whitehead products (Mukai); Baer: between $2^{9}$ and $2^{11}$'}}}
       - {target: {n: 23}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}, note: 'by counting in the exact sequences, with orders of Whitehead products (Mukai); Baer: between $2^{5}$ and $2^{6}$'}}}
@@ -32450,14 +32454,10 @@ tables:
       - {target: {n: 12}, source: {i: 60}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}, note: 'by counting in the exact sequences; Baer: between $2^{9}$ and $2^{11}$'}}}
       - {target: {n: 18}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 16, log_max: 16}, note: 'by counting in the exact sequences, given that no differential longer than $d_8$ occurs here; Baer: between $2^{16}$ and $2^{17}$'}}}
       - {target: {n: 28}, source: {i: 76}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}, note: 'by counting in the exact sequences, with a Whitehead product computed by us; Baer: between $2^{9}$ and $2^{10}$'}}}
-      - {target: {n: 31}, source: {i: 79}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}, note: 'by counting in the exact sequences, with a Whitehead product computed by us; Baer: between $2^{11}$ and $2^{12}$'}}}
-      - {target: {n: 32}, source: {i: 80}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 16, log_max: 16}, note: 'by counting in the exact sequences, with a Whitehead product computed by us; Baer: between $2^{15}$ and $2^{16}$'}}}
       - {target: {n: 28}, source: {i: 77}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}, note: 'by counting in the exact sequences, with a Whitehead product computed by us, given that no differential longer than $d_8$ occurs here; Baer: between $2^{6}$ and $2^{8}$'}}}
-      - {target: {n: 32}, source: {i: 81}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 13}, note: 'by counting in the exact sequences, with a Whitehead product computed by us, given that no differential longer than $d_8$ occurs here; Baer: between $2^{11}$ and $2^{13}$'}}}
       - {target: {n: 28}, source: {i: 78}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 14}, note: 'by counting in the exact sequences, with a Whitehead product computed by us, given that no differential longer than $d_8$ occurs here; Baer: between $2^{12}$ and $2^{15}$'}}}
       - {target: {n: 32}, source: {i: 82}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 13}, note: 'by counting in the exact sequences, with orders of Whitehead products (Mukai), given that no differential longer than $d_8$ occurs here; Baer: between $2^{9}$ and $2^{13}$'}}}
       - {target: {n: 33}, source: {i: 83}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}, note: 'by counting in the exact sequences, with orders of Whitehead products (Mukai), given that no differential longer than $d_8$ occurs here; Baer: between $2^{7}$ and $2^{9}$'}}}
-      - {target: {n: 36}, source: {i: 86}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 14}, note: 'by counting in the exact sequences, given that no differential longer than $d_8$ occurs here; Baer: between $2^{12}$ and $2^{14}$'}}}
   - id: baer_orders_stems_33_50
     atlas: classical_unstable
     title: Orders of the 2-primary groups in the stems 33 to 50 (Baer)
@@ -32467,7 +32467,7 @@ tables:
     regime: unstable
     status: open_unknown
     statement: >-
-      The order of the 2-primary component of $\pi_{n+s}(S^n)$ for $33\le s\le50$ and $2\le n\le45$ below the stable range, exactly or between two powers of 2. The source gives the orders and not the groups. The ranges are the source's own; the tables `baer_orders_narrowed_stems_36_50` and `exact_orders_stems_34_50` narrow some of them. Left out are the groups that the atlas has (stem 33 for $n\le9$ and $n\ge28$, those of order 2, table `baer_order_two_stems_36_48`, the 25 that the last page forces, table `unstable_last_page_groups_stems_36_45`, the 431 found from all spheres at once, table `unstable_groups_stems_33_50`, the 32 found by comparing spheres, table `unstable_compared_groups_stems_34_49`, and the last ones before the stable range, tables `thomeier_near_stable_stems_34_89` and `near_stable_groups_stems_35_87`) and those that contain a $\mathbb{Z}$, of which the source gives no order.
+      The order of the 2-primary component of $\pi_{n+s}(S^n)$ for $33\le s\le50$ and $2\le n\le45$ below the stable range, exactly or between two powers of 2. The source gives the orders and not the groups. The ranges are the source's own; the tables `baer_orders_narrowed_stems_36_50` and `exact_orders_stems_34_50` narrow some of them. Left out are the groups that the atlas has (stem 33 for $n\le9$ and $n\ge28$, those of order 2, table `baer_order_two_stems_36_48`, the 25 that the last page forces, table `unstable_last_page_groups_stems_36_45`, the 439 found from all spheres at once, table `unstable_groups_stems_33_50`, the 32 found by comparing spheres, table `unstable_compared_groups_stems_34_49`, and the last ones before the stable range, tables `thomeier_near_stable_stems_34_89` and `near_stable_groups_stems_35_87`) and those that contain a $\mathbb{Z}$, of which the source gives no order.
     sketch: >-
       A computer proof: a program finds differentials of the unstable Adams spectral sequence from those of the stable one for the sphere and for $S/2$ (Isaksen–Wang–Xu, Lin–Wang–Xu; assumed as published, to stem 80), by the maps of the EHP sequence and the Leibniz rule. Where differentials stay open, the order is known only between two bounds.
     techniques:
@@ -32486,11 +32486,9 @@ tables:
     cells:
       - {target: {n: 12}, source: {i: 45}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 8}}}}
       - {target: {n: 12}, source: {i: 46}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 14}}}}
-      - {target: {n: 20}, source: {i: 54}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 14}}}}
       - {target: {n: 10}, source: {i: 45}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
       - {target: {n: 20}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 11}}}}
       - {target: {n: 16}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
-      - {target: {n: 12}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
       - {target: {n: 12}, source: {i: 50}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 13}}}}
       - {target: {n: 16}, source: {i: 54}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 18, log_max: 18}}}}
       - {target: {n: 7}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 10}}}}
@@ -32505,14 +32503,12 @@ tables:
       - {target: {n: 8}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 16, log_max: 18}}}}
       - {target: {n: 10}, source: {i: 51}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
       - {target: {n: 20}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 10}}}}
-      - {target: {n: 24}, source: {i: 65}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 15}}}}
       - {target: {n: 6}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
       - {target: {n: 10}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 10}}}}
       - {target: {n: 20}, source: {i: 62}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 16}}}}
       - {target: {n: 24}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 15}}}}
       - {target: {n: 25}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 11}}}}
       - {target: {n: 26}, source: {i: 68}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
-      - {target: {n: 28}, source: {i: 70}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 16}}}}
       - {target: {n: 4}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 16, log_max: 17}}}}
       - {target: {n: 10}, source: {i: 53}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 12}}}}
       - {target: {n: 12}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 12}}}}
@@ -32575,8 +32571,6 @@ tables:
       - {target: {n: 20}, source: {i: 68}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 21}, source: {i: 69}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 28}, source: {i: 76}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 10}}}}
-      - {target: {n: 31}, source: {i: 79}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 12}}}}
-      - {target: {n: 32}, source: {i: 80}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 16}}}}
       - {target: {n: 6}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 13}}}}
       - {target: {n: 7}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 8}}}}
       - {target: {n: 8}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 15}}}}
@@ -32592,7 +32586,6 @@ tables:
       - {target: {n: 18}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 10}}}}
       - {target: {n: 19}, source: {i: 68}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
       - {target: {n: 28}, source: {i: 77}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 8}}}}
-      - {target: {n: 32}, source: {i: 81}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 13}}}}
       - {target: {n: 5}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 8}}}}
       - {target: {n: 6}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 12}}}}
       - {target: {n: 7}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 5}}}}
@@ -32612,7 +32605,6 @@ tables:
       - {target: {n: 28}, source: {i: 78}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 15}}}}
       - {target: {n: 32}, source: {i: 82}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 13}}}}
       - {target: {n: 33}, source: {i: 83}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 9}}}}
-      - {target: {n: 36}, source: {i: 86}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 14}}}}
   - id: iwx_stable_stems_20_90
     atlas: classical_stable
     title: Stable stems 20 to 90, after Isaksen–Wang–Xu
@@ -33530,7 +33522,7 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      The integral groups $\pi_{n+k}(S^n)$ for 286 pairs $(n,k)$ with $33\le k\le42$, put together by the atlas from their primary parts: the 2-primary parts of the tables `unstable_groups_stems_33_50`, `unstable_compared_groups_stems_34_49`, `unstable_last_page_groups_stems_36_45`, `baer_order_two_stems_36_48`, `stem_33_low_spheres` and `yang_wu_stem_33_near_stable`, and Toda's $p$-primary parts for odd $p$, for even $n$ through Serre's isomorphism $\pi_{i-1}(S^{n-1})_{(p)}\oplus\pi_i(S^{2n-1})_{(p)}\cong\pi_i(S^n)_{(p)}$. In 274 of them the 2-primary part is a conclusion from the data of an unrefereed preprint, as said there. No source read prints these integral groups.
+      The integral groups $\pi_{n+k}(S^n)$ for 290 pairs $(n,k)$ with $33\le k\le42$, put together by the atlas from their primary parts: the 2-primary parts of the tables `unstable_groups_stems_33_50`, `unstable_compared_groups_stems_34_49`, `unstable_last_page_groups_stems_36_45`, `baer_order_two_stems_36_48`, `stem_33_low_spheres` and `yang_wu_stem_33_near_stable`, and Toda's $p$-primary parts for odd $p$, for even $n$ through Serre's isomorphism $\pi_{i-1}(S^{n-1})_{(p)}\oplus\pi_i(S^{2n-1})_{(p)}\cong\pi_i(S^n)_{(p)}$. In 278 of them the 2-primary part is a conclusion from the data of an unrefereed preprint, as said there. No source read prints these integral groups.
     techniques:
       - {id: ehp_spectral_sequence, role: contributory}
       - {id: adams_spectral_sequence, role: contributory}
@@ -33594,6 +33586,7 @@ tables:
       - {target: {n: 17}, source: {i: 51}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/24 + (Z/2)^6'}}
       - {target: {n: 18}, source: {i: 52}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/24 + Z/4 + (Z/2)^4'}}
       - {target: {n: 19}, source: {i: 53}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/8 + (Z/2)^5'}}
+      - {target: {n: 20}, source: {i: 54}, value: {latex: '\mathbb{Z}/960\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/960 + Z/4 + (Z/2)^6'}}
       - {target: {n: 21}, source: {i: 55}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/8 + (Z/2)^5'}}
       - {target: {n: 22}, source: {i: 56}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/24 + (Z/2)^3'}}
       - {target: {n: 23}, source: {i: 57}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + (Z/2)^3'}}
@@ -33667,6 +33660,7 @@ tables:
       - {target: {n: 9}, source: {i: 46}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/6 + (Z/2)^2'}}
       - {target: {n: 10}, source: {i: 47}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/6 + (Z/2)^4'}}
       - {target: {n: 11}, source: {i: 48}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/6 + (Z/2)^3'}}
+      - {target: {n: 12}, source: {i: 49}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/24 + Z/6 + (Z/2)^5'}}
       - {target: {n: 13}, source: {i: 50}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/6 + (Z/2)^4'}}
       - {target: {n: 14}, source: {i: 51}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/12 + (Z/2)^3'}}
       - {target: {n: 15}, source: {i: 52}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/24 + (Z/2)^4'}}
@@ -33794,6 +33788,7 @@ tables:
       - {target: {n: 21}, source: {i: 62}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/8 + (Z/2)^7'}}
       - {target: {n: 22}, source: {i: 63}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/24 + Z/4 + (Z/2)^6'}}
       - {target: {n: 23}, source: {i: 64}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/8 + Z/4 + (Z/2)^6'}}
+      - {target: {n: 24}, source: {i: 65}, value: {latex: '(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}', plain: '(Z/8)^2 + Z/4 + (Z/2)^7'}}
       - {target: {n: 25}, source: {i: 66}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/8 + Z/4 + (Z/2)^6'}}
       - {target: {n: 26}, source: {i: 67}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{5}', plain: '(Z/4)^2 + (Z/2)^5'}}
       - {target: {n: 27}, source: {i: 68}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/4 + (Z/2)^7'}}
@@ -33825,6 +33820,7 @@ tables:
       - {target: {n: 22}, source: {i: 64}, value: {latex: '(\mathbb{Z}/24)^{2}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: '(Z/24)^2 + Z/4 + (Z/2)^3'}}
       - {target: {n: 23}, source: {i: 65}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/24 + Z/8 + (Z/2)^5'}}
       - {target: {n: 27}, source: {i: 69}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/24 + Z/8 + (Z/2)^4'}}
+      - {target: {n: 28}, source: {i: 70}, value: {latex: '\mathbb{Z}/960\oplus\mathbb{Z}/24\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/960 + Z/24 + Z/4 + (Z/2)^5'}}
       - {target: {n: 29}, source: {i: 71}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/24 + Z/8 + (Z/2)^4'}}
       - {target: {n: 30}, source: {i: 72}, value: {latex: '(\mathbb{Z}/24)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: '(Z/24)^2 + (Z/2)^2'}}
       - {target: {n: 31}, source: {i: 73}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + Z/8 + (Z/2)^2'}}
@@ -33844,7 +33840,7 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      The integral groups $\pi_{n+k}(S^n)$ for 219 pairs $(n,k)$ with $43\le k\le50$, put together by the atlas from their primary parts: the 2-primary parts of the tables `unstable_groups_stems_33_50`, `unstable_compared_groups_stems_34_49`, `unstable_last_page_groups_stems_36_45` and `baer_order_two_stems_36_48`, and Toda's $p$-primary parts for odd $p$, for even $n$ through Serre's isomorphism $\pi_{i-1}(S^{n-1})_{(p)}\oplus\pi_i(S^{2n-1})_{(p)}\cong\pi_i(S^n)_{(p)}$. All the 2-primary parts rest on the data of an unrefereed preprint, most of them through a conclusion of ours, as said there. No source read prints these integral groups.
+      The integral groups $\pi_{n+k}(S^n)$ for 223 pairs $(n,k)$ with $43\le k\le50$, put together by the atlas from their primary parts: the 2-primary parts of the tables `unstable_groups_stems_33_50`, `unstable_compared_groups_stems_34_49`, `unstable_last_page_groups_stems_36_45` and `baer_order_two_stems_36_48`, and Toda's $p$-primary parts for odd $p$, for even $n$ through Serre's isomorphism $\pi_{i-1}(S^{n-1})_{(p)}\oplus\pi_i(S^{2n-1})_{(p)}\cong\pi_i(S^n)_{(p)}$. All the 2-primary parts rest on the data of an unrefereed preprint, most of them through a conclusion of ours, as said there. No source read prints these integral groups.
     techniques:
       - {id: ehp_spectral_sequence, role: contributory}
       - {id: adams_spectral_sequence, role: contributory}
@@ -34021,6 +34017,8 @@ tables:
       - {target: {n: 27}, source: {i: 75}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/4 + (Z/2)^6'}}
       - {target: {n: 29}, source: {i: 77}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{8}', plain: 'Z/4 + (Z/2)^8'}}
       - {target: {n: 30}, source: {i: 78}, value: {latex: '\mathbb{Z}/264\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/264 + Z/4 + (Z/2)^7'}}
+      - {target: {n: 31}, source: {i: 79}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{10}', plain: 'Z/4 + (Z/2)^10'}}
+      - {target: {n: 32}, source: {i: 80}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{14}', plain: 'Z/4 + (Z/2)^14'}}
       - {target: {n: 33}, source: {i: 81}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{10}', plain: 'Z/4 + (Z/2)^10'}}
       - {target: {n: 34}, source: {i: 82}, value: {latex: '\mathbb{Z}/480\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/480 + (Z/4)^2 + (Z/2)^6'}}
       - {target: {n: 35}, source: {i: 83}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{6}', plain: '(Z/4)^2 + (Z/2)^6'}}
@@ -34047,6 +34045,7 @@ tables:
       - {target: {n: 29}, source: {i: 78}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/24 + Z/4 + (Z/2)^3'}}
       - {target: {n: 30}, source: {i: 79}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/12\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + Z/12 + Z/4 + (Z/2)^2'}}
       - {target: {n: 31}, source: {i: 80}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/24 + Z/8 + (Z/2)^3'}}
+      - {target: {n: 32}, source: {i: 81}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/24 + (Z/8)^2 + (Z/2)^4'}}
       - {target: {n: 33}, source: {i: 82}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/24 + Z/8 + (Z/2)^3'}}
       - {target: {n: 34}, source: {i: 83}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + Z/4 + (Z/2)^2'}}
       - {target: {n: 35}, source: {i: 84}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/24 + (Z/2)^4'}}
@@ -34073,6 +34072,7 @@ tables:
       - {target: {n: 31}, source: {i: 81}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/24 + (Z/2)^6'}}
       - {target: {n: 34}, source: {i: 84}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/24 + Z/4 + (Z/2)^4'}}
       - {target: {n: 35}, source: {i: 85}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/24 + (Z/2)^5'}}
+      - {target: {n: 36}, source: {i: 86}, value: {latex: '\mathbb{Z}/960\oplus\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/960 + Z/12 + (Z/2)^6'}}
       - {target: {n: 37}, source: {i: 87}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/24 + (Z/2)^5'}}
       - {target: {n: 38}, source: {i: 88}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + Z/6 + (Z/2)^2'}}
       - {target: {n: 39}, source: {i: 89}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/24 + (Z/2)^3'}}
