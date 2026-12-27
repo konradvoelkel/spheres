@@ -797,3 +797,12 @@ Each argument of our own named here was read by a second instance of Claude with
 
 - `c2_stems_on_cells`. Isaksen–Wang–Xu, arXiv 2001.04511v3: Table 10, rows $(3,2)$ and $(16,9)$ (p. 116), Table 15, row $(23,6,13)$ (p. 125), Table 18, row $(21,5,11)$ (p. 127); Guillou–Isaksen, arXiv 2404.14627v1, Table 12.1 (p. 55); Beaudry et al., arXiv 2212.07858v3, Lemma 11.6 (pp. 54–55); Mahowald 1967, Table 4.1, rows 18, 19, 21, 22, 23 (p. 7) and p. 12, which agrees in all five places. All as rendered; statements only, except Lemma 11.6. Table 1 of Isaksen–Wang–Xu (p. 5): the second reader had only its text.
 - **The groups are our conclusion**, unrefereed (`research/ext-c2-groups.md`, §8). A second instance of Claude derived all five before opening the argument and found no fault in its steps. The last page itself, which both use, is ours too.
+
+## Log, 2026-12-27 (Claude: odd parts after Imanishi and Oka)
+
+- Imanishi 1967 (J. Math. Kyoto Univ. 7): pp. 221–223, 236–239, as rendered; Theorems 1 and 2 evaluated in `tests/test_imanishi_odd_parts.py`, 264 groups that the atlas had, none different.
+- Oka 1969 (J. Sci. Hiroshima Univ. Ser. A-I 33): pp. 161–166, 180–183, 185–195, as rendered; Theorem 0.6 compared with Imanishi in 157 degrees; one misprint, p. 189. $\operatorname{SU}(5)$ in degrees 34 and 36 and $\operatorname{SU}(6)$ in 36 have only this theorem as a source at 3; its proof was not followed.
+- Oka 1972 (Hiroshima Math. J. 2): pp. 99–100, Theorems A and B; Ravenel 2003, Table A3.4 (p. 369), has five of the seven brackets. Oka 1971, pp. 305–306, and Oka 1975 III, pp. 407–408, 432–437: nothing entered.
+- Morisugi 1987 (J. Math. Kyoto Univ. 27): pp. 367–368; Lundell 1992, pp. 255–257. Our check sees orders only and does not settle $n\equiv6\pmod 8$.
+- Shimomura 2000 (Hiroshima Math. J. 30): pp. 345–346, with Belmont–Shimomura, arXiv v2, p. 2. Mimura–Oda 1981 (J. Math. Kyoto Univ. 21): pp. 171–172, 182–186. Harris 1963 (Trans. AMS 106): pp. 174–175, nothing entered. Nomura 1980: skimmed only.
+- **The steps of ours** ($\operatorname{SU}(6)$, $\operatorname{SU}(7)$, $\operatorname{Sp}(3)$, $\operatorname{Sp}(4)$, 22 cells of $\operatorname{SO}(n)$) are unrefereed. A second instance of Claude derived the 120 cells again with Adams operations and exact sequences before looking at the values: no difference; in a few cells at 3 only the order.
