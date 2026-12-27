@@ -184,7 +184,7 @@ All on page images of the journal versions.
 - **Checked:** the table on p. 970 against the atlas for $\operatorname{SU}(n)$, $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$ in the degrees 6 to 15: every cell the atlas determines agrees. The formulas for $\operatorname{SU}(n)$ against 19 cells of the tables from
   Mimura–Toda (1964) and Ôguchi (1964): no difference. For $\operatorname{Sp}(n)$ the odd part is a summand of that of $\operatorname{SU}(2n)$ in the 34 cells where both are known. Ôguchi's relations (pp. 91–93, Tables II and III)
   agree with the orders at 2 of $\pi_{14}(\operatorname{Sp}(3))$, $\pi_{18}(\operatorname{Sp}(4))$, $\pi_{22}(\operatorname{Sp}(5))$.
-- **Not covered:** Ôguchi's generators for $\operatorname{Sp}(n)$ are not entered. He takes the groups from Mimura–Toda, Homotopy groups of symplectic groups (1964), of which we have no copy.
+- Ôguchi's generators for $\operatorname{Sp}(n)$, $2\leq n\leq5$, are entered as second names (`aliases`) beside those of Mimura–Toda 1964, matched by us. Three of the relations are corrected (`oguchi_1964_5_2_epsilon`).
 
 ## Log, 2026-12-25 (Claude, Ext over ℝ computed; Iriye's second table)
 
@@ -816,3 +816,9 @@ Each argument of our own named here was read by a second instance of Claude with
 
 - Notes `two_primary_outside_j_61_to_63` to `_91_and_92` (all but `_69_and_70`) and `two_primary_small_complexes_63_to_92`: rows of the dataset of Lin, Wang and Xu (files of February 2025), read by a program and not computed again; its `instructions.pdf`, pp. 4, 10, 13, 15; arXiv 2412.10879v2, p. 8; Isaksen–Wang–Xu v3, pp. 79, 110, 111, 116, 134; Bruner–Rognes, p. 339: as rendered.
 - **The reading as brackets is ours**, unrefereed, and so are the arguments for the last entries in stems 74 and 88 and for a differential behind the bracket of $\Delta^2g_2$ (92). A second instance of Claude derived the rule again and found 20 brackets of Isaksen–Wang–Xu's Table 10 with it, none contradicted. For every bracket the tables, or for three of them Ext, were asked whether another element in the class of the last entry gives zero; none does. The bracket of $\Delta h_2^2A'$ rests on the machine rows alone.
+
+## Log, 2026-12-27 (Claude: the symplectic groups after Mimura and Toda)
+
+- `mimura_toda_1964_sp_3_4`, `sp_3_to_5_elements_to_24`, `mimura_toda_1964_symplectic_misprints`. Mimura–Toda, Homotopy groups of symplectic groups (1964), pp. 251–273, all as rendered, with the proofs: the table (p. 252), Theorem 2.2 (p. 256), §§3–5, Lemma 5.3. All 141 groups compared by a program. A second instance of Claude listed the generators again from pp. 256–268 before opening the entry: no difference.
+- `sp_4n_plus_2_even`, `sp_4n_plus_2_odd`, `sp_4n_plus_3`, `sp_4n_plus_4_odd`. Harris 1963, the tables on pp. 174–175, as rendered; statements only, the proofs were not read.
+- `oguchi_1964_5_2_epsilon`. Ôguchi 1964, pp. 66–67, 85–103 and 107, as rendered. **The corrected relations are our conclusion**, unrefereed; the second reader derived the same three first. An earlier paper of Ôguchi (1963), quoted there, was not available.

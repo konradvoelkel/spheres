@@ -445,8 +445,8 @@ theorem lundell_1992_sp.n3_i23 :
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n3_i23
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n3_i24  sha256:4e8228958e975be0
-/-- Atlas table cell `lundell_1992_sp.n3_i24`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n3_i24  sha256:9852ef126a5f176d
+/-- Atlas table cell `lundell_1992_sp.n3_i24`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n3_i24 :
@@ -455,8 +455,8 @@ theorem lundell_1992_sp.n3_i24 :
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n3_i24
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n3_i26  sha256:902c69cb6e3e6b90
-/-- Atlas table cell `lundell_1992_sp.n3_i26`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n3_i26  sha256:dec7e9a890fcbc51
+/-- Atlas table cell `lundell_1992_sp.n3_i26`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/5765760 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n3_i26 :
@@ -465,8 +465,8 @@ theorem lundell_1992_sp.n3_i26 :
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n3_i26
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i25  sha256:cba31ce1afef8fc2
-/-- Atlas table cell `lundell_1992_sp.n4_i25`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i25  sha256:ca002fcc0d8d21c6
+/-- Atlas table cell `lundell_1992_sp.n4_i25`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/48. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n4_i25 :
@@ -475,8 +475,8 @@ theorem lundell_1992_sp.n4_i25 :
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n4_i25
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i26  sha256:a4d30337e30a09fc
-/-- Atlas table cell `lundell_1992_sp.n4_i26`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i26  sha256:2b97cc3b50786788
+/-- Atlas table cell `lundell_1992_sp.n4_i26`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/51891840 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n4_i26 :
@@ -485,8 +485,8 @@ theorem lundell_1992_sp.n4_i26 :
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n4_i26
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i27  sha256:f78849bccdc0292b
-/-- Atlas table cell `lundell_1992_sp.n4_i27`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i27  sha256:d0b1a2734d023341
+/-- Atlas table cell `lundell_1992_sp.n4_i27`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n4_i27 :
@@ -495,8 +495,8 @@ theorem lundell_1992_sp.n4_i27 :
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n4_i27
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i28  sha256:9e6b6549afc576bf
-/-- Atlas table cell `lundell_1992_sp.n4_i28`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i28  sha256:58c72499ed0239d3
+/-- Atlas table cell `lundell_1992_sp.n4_i28`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n4_i28 :
@@ -505,8 +505,8 @@ theorem lundell_1992_sp.n4_i28 :
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n4_i28
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i30  sha256:1d0dc72030f6c611
-/-- Atlas table cell `lundell_1992_sp.n4_i30`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i30  sha256:44cbac60cdc7384b
+/-- Atlas table cell `lundell_1992_sp.n4_i30`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/518918400 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n4_i30 :
@@ -515,8 +515,8 @@ theorem lundell_1992_sp.n4_i30 :
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n4_i30
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i29  sha256:4f550ad210dfce1a
-/-- Atlas table cell `lundell_1992_sp.n5_i29`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i29  sha256:cf01e0d5a6abfd91
+/-- Atlas table cell `lundell_1992_sp.n5_i29`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/4)^2 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n5_i29 :
@@ -525,8 +525,8 @@ theorem lundell_1992_sp.n5_i29 :
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n5_i29
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i30  sha256:39344756e5cb982c
-/-- Atlas table cell `lundell_1992_sp.n5_i30`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i30  sha256:6c78744af1aa1a42
+/-- Atlas table cell `lundell_1992_sp.n5_i30`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/14529715200 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n5_i30 :
@@ -535,8 +535,8 @@ theorem lundell_1992_sp.n5_i30 :
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n5_i30
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i31  sha256:a9f4a8ecd77f40ff
-/-- Atlas table cell `lundell_1992_sp.n5_i31`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i31  sha256:45527e5772344daf
+/-- Atlas table cell `lundell_1992_sp.n5_i31`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n5_i31 :
@@ -545,8 +545,8 @@ theorem lundell_1992_sp.n5_i31 :
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n5_i31
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i32  sha256:96471f8bd74afbe0
-/-- Atlas table cell `lundell_1992_sp.n5_i32`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i32  sha256:8105a1669b7a9b5a
+/-- Atlas table cell `lundell_1992_sp.n5_i32`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n5_i32 :
@@ -555,8 +555,8 @@ theorem lundell_1992_sp.n5_i32 :
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n5_i32
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i34  sha256:119bb5e423ee6a8a
-/-- Atlas table cell `lundell_1992_sp.n5_i34`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i34  sha256:e2be79d8144c3317
+/-- Atlas table cell `lundell_1992_sp.n5_i34`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/8821612800 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n5_i34 :
@@ -565,8 +565,8 @@ theorem lundell_1992_sp.n5_i34 :
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n5_i34
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n6_i33  sha256:b5878d4d1b249799
-/-- Atlas table cell `lundell_1992_sp.n6_i33`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n6_i33  sha256:cf9c54844d025de6
+/-- Atlas table cell `lundell_1992_sp.n6_i33`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/72. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n6_i33 :
@@ -575,8 +575,8 @@ theorem lundell_1992_sp.n6_i33 :
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n6_i33
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n6_i34  sha256:4a03ee76805bd60c
-/-- Atlas table cell `lundell_1992_sp.n6_i34`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n6_i34  sha256:dac22cc1d63a438f
+/-- Atlas table cell `lundell_1992_sp.n6_i34`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/4446092851200 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n6_i34 :
@@ -585,8 +585,8 @@ theorem lundell_1992_sp.n6_i34 :
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n6_i34
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n6_i35  sha256:2e673171215cb9fe
-/-- Atlas table cell `lundell_1992_sp.n6_i35`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n6_i35  sha256:e6c0dc79ca931400
+/-- Atlas table cell `lundell_1992_sp.n6_i35`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n6_i35 :
@@ -595,8 +595,8 @@ theorem lundell_1992_sp.n6_i35 :
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n6_i35
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n6_i36  sha256:af6943ee1ca879fe
-/-- Atlas table cell `lundell_1992_sp.n6_i36`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n6_i36  sha256:0b4319315a554a37
+/-- Atlas table cell `lundell_1992_sp.n6_i36`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
 Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n6_i36 :
@@ -884,5 +884,115 @@ theorem sp_3_4_degrees_35_36_odd_part.n4_i36 :
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp_3_4_degrees_35_36_odd_part.n4_i36
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i17  sha256:9a020fc6cf83918c
+/-- Atlas table cell `mimura_toda_1964_sp_3_4.n3_i17`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+theorem mimura_toda_1964_sp_3_4.n3_i17 :
+    Nonempty (Additive (CompactSpPi 3 17) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n3_i17
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i18  sha256:67a9f2d03140bf15
+/-- Atlas table cell `mimura_toda_1964_sp_3_4.n3_i18`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/15120. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+theorem mimura_toda_1964_sp_3_4.n3_i18 :
+    Nonempty (Additive (CompactSpPi 3 18) ≃+ ZMod 15120) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n3_i18
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i19  sha256:ed08cf583d2f8ef1
+/-- Atlas table cell `mimura_toda_1964_sp_3_4.n3_i19`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+theorem mimura_toda_1964_sp_3_4.n3_i19 :
+    Nonempty (Additive (CompactSpPi 3 19) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n3_i19
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i20  sha256:b0c38d6018bd3b57
+/-- Atlas table cell `mimura_toda_1964_sp_3_4.n3_i20`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+theorem mimura_toda_1964_sp_3_4.n3_i20 :
+    Nonempty (Additive (CompactSpPi 3 20) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n3_i20
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i21  sha256:747cd086f7f66ebb
+/-- Atlas table cell `mimura_toda_1964_sp_3_4.n3_i21`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+theorem mimura_toda_1964_sp_3_4.n3_i21 :
+    Nonempty (Additive (CompactSpPi 3 21) ≃+ ZMod 12 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n3_i21
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i22  sha256:4866e352175d258a
+/-- Atlas table cell `mimura_toda_1964_sp_3_4.n3_i22`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/332640 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+theorem mimura_toda_1964_sp_3_4.n3_i22 :
+    Nonempty (Additive (CompactSpPi 3 22) ≃+ ZMod 332640 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n3_i22
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i23  sha256:b84a7228e5b6cf82
+/-- Atlas table cell `mimura_toda_1964_sp_3_4.n3_i23`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+theorem mimura_toda_1964_sp_3_4.n3_i23 :
+    Nonempty (Additive (CompactSpPi 3 23) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n3_i23
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n4_i21  sha256:604e155810da510d
+/-- Atlas table cell `mimura_toda_1964_sp_3_4.n4_i21`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+theorem mimura_toda_1964_sp_3_4.n4_i21 :
+    Nonempty (Additive (CompactSpPi 4 21) ≃+ ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n4_i21
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n4_i22  sha256:233c38a4aff59e8a
+/-- Atlas table cell `mimura_toda_1964_sp_3_4.n4_i22`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/19958400. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+theorem mimura_toda_1964_sp_3_4.n4_i22 :
+    Nonempty (Additive (CompactSpPi 4 22) ≃+ ZMod 19958400) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n4_i22
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n4_i23  sha256:1ba561f40ad5de2f
+/-- Atlas table cell `mimura_toda_1964_sp_3_4.n4_i23`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+theorem mimura_toda_1964_sp_3_4.n4_i23 :
+    Nonempty (Additive (CompactSpPi 4 23) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n4_i23
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n4_i24  sha256:f0abece5aad12571
+/-- Atlas table cell `mimura_toda_1964_sp_3_4.n4_i24`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+theorem mimura_toda_1964_sp_3_4.n4_i24 :
+    Nonempty (Additive (CompactSpPi 4 24) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n4_i24
 
 end AtlasOfSpheres.ClassicalSp
