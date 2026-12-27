@@ -7,7 +7,7 @@ theorems are worth is decided here. What such a theorem gives and does not give:
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 209 confirmed, 7 not read again, 25 partly.
+State: 216 confirmed, 25 partly.
 
 ## `rows-110`
 
@@ -6238,13 +6238,15 @@ In Lean (`TwoPrimaryTwoTowers.lean`, `Stem85Two.f_two_y`, fingerprint `356c67fdc
 
 ## `d1h6-95`
 
-Stem 95: there is an element a on d_1 h_6 in (95,5) with 2a = 0. Reason: let kappa_1 be an element on d_1 in stem 32 with eta kappa_1 = 0 and 2 kappa_1 = 0, k an extension of it to the 32-fold suspension of S/2, and t in pi_63(S/2) an element over theta_5, on the class over h_6 (d_2(h_6) = h_0 h_5^2). Then a = k t. Since 2 on S/2 is i eta p, 2t = i(eta theta_5) and 2a = kappa_1 eta theta_5 = 0. That a = k t is on d_1 h_6 is the step to check. The filtration of a is exactly 5: the class is permanent and not hit.
+Stem 95: there is an element a on d_1 h_6 in (95,5) with 2a = 0. Reason: let kappa_1 be an element on d_1 in stem 32 with eta kappa_1 = 0 and 2 kappa_1 = 0, k an extension of it to the 32-fold suspension of S/2, and t in pi_63(S/2) an element over theta_5, on the class i(h_6) from the bottom cell (d_2(h_6) = h_0 h_5^2). Then a = k t. Since 2 on S/2 is i eta p, 2t = i(eta theta_5) and 2a = kappa_1 eta theta_5 = 0. k can be taken in filtration 4, on the class d_1 over the bottom cell, and t has filtration 1, so k t is on the product d_1 h_6 up to filtration 6. The filtration of a is exactly 5: the class is permanent and not hit.
 
 - Kind: ours
 - Used in: `twoPrimary_stableStem_95_or`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (95,5), base 0: level 9000, and stem 96 below filtration 5; S0_AdamsE2_ss.csv, stems 32 and 33; C2_AdamsE2_ss.csv, stems 33 and 63
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__Ceta__S0.csv, iC = 2, (32,4): target base 0, level 2; C2_AdamsE2_ss.csv, stem 33
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Tables 5 and 10: h_6 d_1 detects the bracket <kappa_1, 2, theta_5>
 - Source: this atlas, research/stems-push.md §21, the item on 95 (it states that an element on d_1 h_6 has order 2, without the reason)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. kappa_1 exists. The eta row says that an element on d_1 comes from C eta, so eta kills it. Stem 32 at 2 has the classes (32,2), (32,4), (32,6), (32,15), and all four rows for 2 have level 0, so elements of order 2 lie on each and 2 kills the whole stem; the choice with eta kappa_1 = 0 therefore also has 2 kappa_1 = 0. t exists. h_6[0] in (63,1) of S/2 is permanent and goes to (62,2) with a jump of 1, so p t is an element theta_5 on h_5^2. Any t with p t = theta_5 is on h_6[0], because S/2 has nothing else in (63,0) to (63,2). The card's words "the class over h_6" should read "the class i(h_6), from the bottom cell". The filtration step holds, and needs neither Moss nor a check of crossings. By duality k is an element of pi_33(S/2) with p k = kappa_1. It can be taken in filtration 4 on d_1[1]: this class is permanent and maps to d_1 with jump 0, and the correction needed to reach the chosen kappa_1 lies on (32,6) and (32,15), which lift to the permanent classes (33,6) and (33,15) of S/2. A composite of maps of filtration 4 and 1 is detected modulo filtration 6 by the product of their classes in Ext, here the class of k, which restricts to d_1 on the bottom cell, times i(h_6); this is d_1 h_6. The class is not hit (stem 96 starts in filtration 5), so the filtration is exactly 5. 2a = k(2t) = k i eta p t = kappa_1 eta theta_5 = 0, since 2 on S/2 is i eta p. Unmentioned, and worth adding to the card: that k can be taken in filtration 4 (the rows (33,4), (33,6), (33,15) of S/2), the row for eta, and a printed source: Isaksen, Wang, Xu list h_6 d_1 as detecting the bracket <kappa_1, 2, theta_5>, and k t is an element of this bracket. I did not see the order 2 itself in print. The Lean fields say no more than the claim. *Since then:* The claim now says that k has filtration 4, and that i(h_6) comes from the bottom cell; the row for eta and the printed bracket are added as sources, as the reader gave them.
 
 In Lean (`TwoPrimary95.lean`, `Stem95Two.two_a`, fingerprint `131157c777a5`):
 
@@ -6264,13 +6266,13 @@ In Lean (`TwoPrimary95.lean`, `Stem95Two.two_a`, fingerprint `131157c777a5`):
 
 ## `c-doubles-95`
 
-Stem 95: an element c on h_2 g_3 in (95,5), a permanent class (the card j-table-95). 2c is on h_0 h_2 g_3 in (95,6), a product with h_0 that is not hit, so 2c is not in filtration 7. The next double 4c has filtration at least 11: the row of (95,6) for the multiplication by 2 has no target and jump at least 5. If the row is about one element on the class only, two of them differ by an element of filtration at least 7, whose double has filtration at least 11 by the rows of (95,7) and by the card beta-95.
+Stem 95: an element c on h_2 g_3 in (95,5), a permanent class (the card j-table-95). 2c is on h_0 h_2 g_3 in (95,6), a product with h_0 that is not hit, so 2c is not in filtration 7. The next double 4c has filtration at least 11: the row of (95,6) for the multiplication by 2 has no target and jump at least 5. If the row is about one element on the class only, two of them differ by an element of filtration at least 7, whose double has filtration at least 11 by the cards d-double-95 and beta-95.
 
 - Kind: table; ours
 - Used in: `twoPrimary_stableStem_95_or`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, stem 95, iC = 2: (95,6), base 0, target [NULL], level 9995; S0_AdamsE2_ss.csv, (95,6), base 0: level 9000; S0_AdamsE2_basis.csv, (95,5) and (95,6)
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. 2c is on h_0 h_2 g_3 by the product in Ext, and stem 96 has nothing below filtration 5 that could hit (95,6). The row gives an element e on this class with 2e in filtration at least 11. The step from e to 2c is right: 2c - e is in F^7, which is generated by D, beta and F^11, because (95,8) and (95,10) leave nothing; 2D is in F^11 by the card d-double-95, and 2 beta is in F^10 = F^11. The card says "the rows of (95,7)"; it should name the card d-double-95. It depends on the card j-table-95 (ours): the table leaves h_2 g_3 open from d_11 on. I did not recheck that argument. The Lean fields say no more than the claim. *Since then:* The claim now names the card d-double-95.
 
 In Lean (`TwoPrimary95.lean`, `Stem95Two.four_c_mem`, fingerprint `7f654cbda6f1`):
 
@@ -6296,7 +6298,7 @@ Stem 95: an element D on Delta h_1 h_3 h_6 in (95,7), a permanent class that is 
 - Used in: `twoPrimary_stableStem_95_or`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, stem 95, iC = 2: (95,7), base 1, target [NULL], level 9996; S0_AdamsE2_ss.csv, (95,7), base 1: level 9000, and stem 96
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. the class is permanent and the other class of (95,7) supports a d_2. The only class of stem 96 below filtration 6 is (96,5), open from d_11 on, so nothing hits (95,7). A jump of at least 4 gives filtration at least 11. The row speaks of one element on the class, and the Lean fields ask for one element only, so no crossing problem arises.
 
 In Lean (`TwoPrimary95.lean`, `Stem95Two.two_D_mem`, fingerprint `643c08709b0b`):
 
@@ -6322,7 +6324,7 @@ Stem 95: an element beta on h_1 x_{94,8} in (95,9). The class is permanent by th
 - Used in: `twoPrimary_stableStem_95_or`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (95,9) and (95,10)
 - Source: this atlas, the cards h1x94-8, h1x94-8-95 and j-table-95
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. not hit can be read off the table: of the possible sources, (96,5) is open only from d_11 on and (96,6) is permanent. Both classes of (95,10) support differentials, so F^10 = F^11 and 2 beta is in F^11, as the card says. That the class is permanent (the table leaves a d_7 to (94,16) open) is ours; I read the card but did not redo the weight argument.
 
 In Lean (`TwoPrimary95.lean`, `Stem95Two.β_mem`, fingerprint `c90a64de9b90`):
 
@@ -6345,7 +6347,7 @@ The 2-primary stem 102 is killed by 4: it is (Z/2)^7 + Z/4 by the conditional th
 - Kind: ours
 - Used in: `twoPrimary_stableStem_95_or`
 - Source: this atlas, TwoPrimary102.lean, twoPrimary_stableStem_102; research/stems-push.md §16; the atlas entry classical_stable_pi_102
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. no circle. From stem 95 the theorem uses the convergence, the element beta, the class of 2 beta and the product with sigma. It uses neither the order of stem 95, nor c, D or 4c, nor the list. In the library only the collecting file AtlasOfSpheres.lean names TwoPrimary95. The card two-beta-95 uses the table of stem 95 and Delta_1 g_2, not the list. The prose of §16, step 2, uses that twice an element of F^11 is twice an element of the image of J; this comes from the table, not from the list, and the Lean proof does not use it. The Lean field asks only that 4 kills a group T, which is weaker than the claim. The result stays conditional on x_{103,7} and h_3 Delta_1 g_2 being permanent, by arguments of ours that I did not redo.
 
 In Lean (`TwoPrimary95.lean`, `Stem95Two.four_T`, fingerprint `b24f84a4a658`):
 
@@ -6361,13 +6363,13 @@ In Lean (`TwoPrimary95.lean`, `Stem95Two.four_T`, fingerprint `b24f84a4a658`):
 
 ## `sigma-two-beta`
 
-The multiplication by sigma from the stem 95 to the stem 102 does not kill 2 beta: 2 beta is on h_0 x_{95,10} in (95,11) by the card two-beta-95, and the product of this class with h_3 is not zero and not hit by the card h0h3x95-10. The element beta is that of the card beta-95.
+The multiplication by sigma from the stem 95 to the stem 102 does not kill 2 beta: 2 beta is on h_0 x_{95,10} in (95,11) by the card two-beta-95, and the product of this class with h_3 is not zero and not hit by the card h0h3x95-10, which rests on the cards x103-7 and h3-delta1-g2. The element beta is that of the card beta-95.
 
 - Kind: ours
 - Used in: `twoPrimary_stableStem_95_or`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__Csigma__S0.csv, iC = 2, (95,11), base 1: target base 0, level 9999; S0_AdamsE2_ss.csv, (102,12), base 0: level 9000
 - Source: this atlas, the cards two-beta-95 and h0h3x95-10
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. 2 beta is on h_0 x_{95,10} in filtration 11, so sigma(2 beta) is on the class of (102,12), and it is not zero if that class is not hit. The table does not say this: level 9000 only means permanent, and the table leaves open a d_5 from (103,7) and a d_3 from (103,9), which end in exactly this place. Both are excluded only by our cards x103-7 and h3-delta1-g2, which this card reaches through h0h3x95-10; it would be better to name them here. The same beta may be used in both theorems: two elements on the class differ by an element of F^10 = F^11, whose double is in F^12, so every beta has its double on the same class. No circle: the inputs are tables and those cards, not the list for the stem 95. *Since then:* The claim now names the cards x103-7 and h3-delta1-g2.
 
 In Lean (`TwoPrimary95.lean`, `Stem95Two.σ_two_β`, fingerprint `309deb1b3bd6`):
 
@@ -6389,7 +6391,7 @@ The multiplication by sigma kills the image of J of the stem 95. Its elements ar
 - Used in: `twoPrimary_stableStem_95_or`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stem 102 from the filtration 44 on, and stem 95 from 43 on
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. sigma has filtration 1, so the products are in F^44 of stem 102, where all three classes are hit. The rows for sigma agree: on each of the six classes there is an element that sigma kills. Six classes in F^43 fit Z/64. The Lean field is the claim.
 
 In Lean (`TwoPrimary95.lean`, `Stem95Two.σ_J`, fingerprint `ac759c53eae3`):
 

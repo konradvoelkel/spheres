@@ -560,7 +560,7 @@ Here the theorem says "one of these two groups", and there is a reason to doubt 
 | 101 | $(\mathbb Z/2)^7$ or $(\mathbb Z/2)^5\oplus\mathbb Z/4$ | whether something on $h_2x_{98,14}$ is divisible by 2 |
 
 - **74, 78, 81.** The table of Isaksen, Wang and Xu states the first group. We know no argument in print that excludes the second. That they list no further hidden extension is not enough: after their Definition 2.10 they say that hidden extensions do not determine the multiplication by 2, with an element of the stem 45 as the example.
-- **98.** The open differential, on $M_1h_2$, has two possible targets, and the theorem holds for both. That it is not zero is ours, from print and tables over $\mathbb C$.
+- **98.** The open differential, on $M_1h_2$, has two possible targets, and the theorem holds for both. That it is not zero is ours, from print and tables over $\mathbb C$. The element on $h_2x_{95,7}$ is not a product of $\nu$ with an element on $x_{95,7}$, because that class supports a $d_2$; so the doubles in the stem 95 say nothing here.
 - **101.** One permanent cycle, $x_{101,7}$, is ours.
 - *Models.* For 98 and 101 there is a model with each of the two groups, so the hypotheses really do not decide. For 74, 78 and 81 there is a model with the first group only.
 - *What we tried for 74, 78 and 81.* The method of the stem 85 below needs a map that sees the critical double. For 74 this double is hit in tmf. For 78 the tables of LWX for the cone on $2$ and $\eta$ leave the deciding row open. For 81 neither $\eta$ nor $\nu$ sees the element in filtration 12. In 78 and 81 the double is a multiple of $\tau$ in the weight concerned, so the cofibre of $\tau$ does not see it.
@@ -583,7 +583,7 @@ Modulo $V$, four elements generate $K$: $a$ on $d_1h_6$ with $2a=0$, $c$ on $h_2
 | not 0 | 8 | $\mathbb Z/8\oplus\mathbb Z/4\oplus(\mathbb Z/2)^5$ |
 | not 0 | 16 | $\mathbb Z/8\oplus(\mathbb Z/4)^2\oplus(\mathbb Z/2)^3$ |
 
-A fifth group needs $4c=2\beta$. This is excluded, because $\sigma\cdot2\beta\neq0$ and $4\sigma c=0$ in the stem 102. What would decide between the four is whether $4c$ is zero, and whether $2D$ is a sum of $4c$ and $2\beta$. The model has the first group.
+A fifth group needs $4c=2\beta$. This is excluded, because $\sigma\cdot2\beta\neq0$ and $4\sigma c=0$ in the stem 102. What would decide between the four is whether $4c$ is zero, and whether $2D$ is a sum of $4c$ and $2\beta$. There is a model with each of the four groups, so the hypotheses do not decide.
 
 ## 22. Models and wrong inputs
 
@@ -593,7 +593,7 @@ For the stems with hypotheses of their own we left out one hypothesis at a time 
 
 ## 23. The reading of the new cards
 
-Since 2026-12-27 fresh agents have read all cards, 234, of which 209 are confirmed, 25 confirmed in part and none refuted. Each had the sources and the raw tables. The readers of the stems on which the argument is ours had our notes of the push as well, since those are the source. What is left of the cards that are confirmed in part is in their notes. What the readings changed or left open:
+Since 2026-12-27 fresh agents have read all cards, 241, of which 216 are confirmed, 25 confirmed in part and none refuted. Each had the sources and the raw tables. The readers of the stems on which the argument is ours had our notes of the push as well, since those are the source. What is left of the cards that are confirmed in part is in their notes. What the readings changed or left open:
 
 - **85:** the missing step $4x=0$, with its argument, from one reader; a second one, who had not seen that report, confirmed it and gave the shorter reason in step 1 of §21.
 - **78:** one line of the table for this stem is from print (IWX Lemma 5.16), not from LWX; with the table alone the order would be $2^8$.

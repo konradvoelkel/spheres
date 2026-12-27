@@ -10,8 +10,8 @@ import AtlasOfSpheres.Theory.Conditional.TwoPrimaryTwoTowers
   $`(\mathbb{Z}/2)^6 \oplus (\mathbb{Z}/4)^2`, $`(\mathbb{Z}/2)^4 \oplus (\mathbb{Z}/4)^3`,
   $`(\mathbb{Z}/2)^5 \oplus \mathbb{Z}/4 \oplus \mathbb{Z}/8` or
   $`(\mathbb{Z}/2)^3 \oplus (\mathbb{Z}/4)^2 \oplus \mathbb{Z}/8`.*
-* `exists_model_stem95Two`: the hypotheses do not contradict each other. The model has the first
-  group.
+* `exists_model_stem95Two`: for each of the four groups there is a model of the hypotheses. So they
+  do not contradict each other, and do not decide between the four.
 
 The order and the summand $`\mathbb{Z}/64` are in `JStems.lean`, with fewer hypotheses.
 
@@ -377,77 +377,128 @@ theorem twoPrimary_stableStem_95_or (H : Stem95Two (TwoPrimaryStem 95)) :
         (Fin 3 → ZMod (2 ^ 1)) × (Fin 2 → ZMod (2 ^ 2)) × (Fin 1 → ZMod (2 ^ 3)))) :=
   H.exists_addEquiv
 
-/-! ## A model -/
+/-! ## Models -/
 
-/-- The chains of the model; the last one is the image of $`J`. -/
-def modelChains95 : List (List ℤ × ℤ) :=
-  [([5, 6], 0), ([5], 0), ([7], 0), ([9, 11], 0), ([11], 0), ([16], 0), ([16], 0), ([19], 0),
-    ([43, 44, 45, 46, 47, 48], 0)]
+/-- *Chains for a model of the stem $`95`*: they fit the lists, and the first four have the elements
+$`c`, $`a`, $`D` and $`\beta` at the bottom. All conditions are computations. -/
+structure ChainsFit95 (cs : List (List ℤ × ℤ)) (j : Fin cs.length) : Prop where
+  /-- They fit the lists. -/
+  fit : jTable95.ChainsFit cs j
+  /-- There are at least four chains. -/
+  four : 3 < cs.length
+  /-- The chain of $`\beta` has two steps. -/
+  length_β : cs[3].1.length = 2
+  /-- The filtration of $`a`. -/
+  a_mem : ∀ c : Fin cs.length, 2 ^ below cs[c].1 5 ∣ (unit cs (1, 0) c).val
+  /-- It is not higher. -/
+  a_not_mem : ¬ ∀ c : Fin cs.length, 2 ^ below cs[c].1 6 ∣ (unit cs (1, 0) c).val
+  /-- $`2a = 0`. -/
+  two_a : 2 • unit cs (1, 0) = 0
+  /-- The filtration of $`c`. -/
+  c_mem : ∀ c : Fin cs.length, 2 ^ below cs[c].1 5 ∣ (unit cs (0, 0) c).val
+  /-- The filtration of $`2c`. -/
+  two_c_not_mem : ¬ ∀ c : Fin cs.length, 2 ^ below cs[c].1 7 ∣ ((2 • unit cs (0, 0)) c).val
+  /-- The filtration of $`4c`. -/
+  four_c_mem : ∀ c : Fin cs.length, 2 ^ below cs[c].1 11 ∣ ((2 • 2 • unit cs (0, 0)) c).val
+  /-- The filtration of $`D`. -/
+  D_mem : ∀ c : Fin cs.length, 2 ^ below cs[c].1 7 ∣ (unit cs (2, 0) c).val
+  /-- It is not higher. -/
+  D_not_mem : ¬ ∀ c : Fin cs.length, 2 ^ below cs[c].1 8 ∣ (unit cs (2, 0) c).val
+  /-- The filtration of $`2D`. -/
+  two_D_mem : ∀ c : Fin cs.length, 2 ^ below cs[c].1 11 ∣ ((2 • unit cs (2, 0)) c).val
+  /-- The filtration of $`\beta`. -/
+  β_mem : ∀ c : Fin cs.length, 2 ^ below cs[c].1 9 ∣ (unit cs (3, 0) c).val
+  /-- It is not higher. -/
+  β_not_mem : ¬ ∀ c : Fin cs.length, 2 ^ below cs[c].1 10 ∣ (unit cs (3, 0) c).val
+  /-- $`2\beta \neq 0`, in its own coordinate. -/
+  two_β : (2 • unit cs (3, 0)) ⟨3, four⟩ ≠ 0
+  /-- The chain of $`\beta` ends below the image of $`J`. -/
+  below_β : below cs[3].1 43 = cs[3].1.length
 
-lemma chainsFit95 : jTable95.ChainsFit modelChains95 ⟨8, by decide⟩ where
-  ok := by decide +kernel
-  alive := by decide +kernel
-  late := by decide +kernel
-  perm := by decide +kernel
-  split := by decide +kernel
-  coord := by decide +kernel
-  source := by decide +kernel
-  target := by decide +kernel
-  image := by decide +kernel
-  below_start := by decide +kernel
-
-/-- *The hypotheses for the stem $`95` do not contradict each other.* The model is not the Adams
-spectral sequence. In it $`4c = 2D = 0`, and $`\sigma` is a coordinate. -/
-theorem exists_model_stem95Two :
-    ∃ (G : Type) (_ : AddCommGroup G), Nonempty (Stem95Two G) := by
-  obtain ⟨H, f, hf⟩ := JTable.exists_model_group chainsFit95
-  let u := unit modelChains95
-  have hm : ∀ {t : ℤ} (y : Model modelChains95),
-      (∀ c : Fin modelChains95.length, 2 ^ below modelChains95[c].1 t ∣ (y c).val) →
-        f y ∈ (filtration H.finite_S).stage t :=
-    fun y h ↦ (hf _ y).2 (chainsFit95.mem_filt.2 h)
-  have hn : ∀ {t : ℤ} (y : Model modelChains95),
-      (¬ ∀ c : Fin modelChains95.length, 2 ^ below modelChains95[c].1 t ∣ (y c).val) →
-        f y ∉ (filtration H.finite_S).stage t :=
-    fun y h h1 ↦ h (chainsFit95.mem_filt.1 ((hf _ y).1 h1))
-  refine ⟨Model modelChains95, inferInstance, ⟨{
+/-- *The hypotheses hold in the model of the chains.* The map $`\sigma` is the coordinate of
+$`\beta`. -/
+theorem ChainsFit95.nonempty {cs : List (List ℤ × ℤ)} {j : Fin cs.length} (h : ChainsFit95 cs j) :
+    Nonempty (Stem95Two (Model cs)) := by
+  obtain ⟨H, f, hf⟩ := JTable.exists_model_group h.fit
+  let u := unit cs
+  have h4 := h.four
+  have hm : ∀ {t : ℤ} (y : Model cs), (∀ c : Fin cs.length, 2 ^ below cs[c].1 t ∣ (y c).val) →
+      f y ∈ (filtration H.finite_S).stage t :=
+    fun y h1 ↦ (hf _ y).2 (h.fit.mem_filt.2 h1)
+  have hn : ∀ {t : ℤ} (y : Model cs), (¬ ∀ c : Fin cs.length, 2 ^ below cs[c].1 t ∣ (y c).val) →
+      f y ∉ (filtration H.finite_S).stage t :=
+    fun y h1 h2 ↦ h1 (h.fit.mem_filt.1 ((hf _ y).1 h2))
+  exact ⟨{
     toSplitting := H.toSplitting
     a := f (u (1, 0))
-    a_mem := hm _ (by decide +kernel)
-    a_not_mem := hn _ (by decide +kernel)
-    two_a := by
-      rw [← map_nsmul, show 2 • u (1, 0) = 0 by decide +kernel, map_zero]
+    a_mem := hm _ h.a_mem
+    a_not_mem := hn _ h.a_not_mem
+    two_a := by rw [← map_nsmul, h.two_a, map_zero]
     c := f (u (0, 0))
-    c_mem := hm _ (by decide +kernel)
+    c_mem := hm _ h.c_mem
     two_c_not_mem := by
       rw [← map_nsmul]
-      exact hn _ (by decide +kernel)
+      exact hn _ h.two_c_not_mem
     four_c_mem := by
       rw [← map_nsmul, ← map_nsmul]
-      exact hm _ (by decide +kernel)
+      exact hm _ h.four_c_mem
     D := f (u (2, 0))
-    D_mem := hm _ (by decide +kernel)
-    D_not_mem := hn _ (by decide +kernel)
+    D_mem := hm _ h.D_mem
+    D_not_mem := hn _ h.D_not_mem
     two_D_mem := by
       rw [← map_nsmul]
-      exact hm _ (by decide +kernel)
+      exact hm _ h.two_D_mem
     β := f (u (3, 0))
-    β_mem := hm _ (by decide +kernel)
-    β_not_mem := hn _ (by decide +kernel)
-    T := ZMod (2 ^ 2)
-    σ := (Pi.evalAddMonoidHom (fun c : Fin modelChains95.length ↦
-      ZMod (2 ^ modelChains95[c].1.length)) ⟨3, by decide⟩).comp f.symm.toAddMonoidHom
-    four_T := by decide +kernel
+    β_mem := hm _ h.β_mem
+    β_not_mem := hn _ h.β_not_mem
+    T := ZMod (2 ^ cs[3].1.length)
+    σ := (Pi.evalAddMonoidHom (fun c : Fin cs.length ↦ ZMod (2 ^ cs[c].1.length)) ⟨3, h4⟩).comp
+      f.symm.toAddMonoidHom
+    four_T := by
+      rw [h.length_β]
+      decide +kernel
     σ_two_β := by
       rw [← map_nsmul]
-      change f.symm (f (2 • u (3, 0))) ⟨3, by decide⟩ ≠ 0
+      change f.symm (f (2 • u (3, 0))) ⟨3, h4⟩ ≠ 0
       rw [f.symm_apply_apply]
-      decide +kernel
+      exact h.two_β
     σ_J := fun y hy ↦ by
       obtain ⟨x, rfl⟩ := f.surjective y
-      have h1 := chainsFit95.mem_filt.1 ((hf _ x).1 hy) ⟨3, by decide⟩
-      change f.symm (f x) ⟨3, by decide⟩ = 0
+      have h1 := h.fit.mem_filt.1 ((hf _ x).1 hy) ⟨3, h4⟩
+      change f.symm (f x) ⟨3, h4⟩ = 0
       rw [f.symm_apply_apply]
-      exact (ZMod.val_eq_zero _).1 (Nat.eq_zero_of_dvd_of_lt h1 (ZMod.val_lt _)) }⟩⟩
+      refine (ZMod.val_eq_zero _).1 (Nat.eq_zero_of_dvd_of_lt h1 ?_)
+      change _ < 2 ^ below cs[3].1 43
+      rw [h.below_β]
+      exact ZMod.val_lt _ }⟩
+
+/-- The chain of the image of $`J`. -/
+def jChain95 : List ℤ × ℤ := ([43, 44, 45, 46, 47, 48], 0)
+
+/-- *The chains of the four models*, one for each group. A chain with $`k` filtrations is a summand
+$`\mathbb{Z}/2^k`. -/
+def modelChains95 : Fin 4 → List (List ℤ × ℤ) :=
+  ![[([5, 6], 0), ([5], 0), ([7], 0), ([9, 11], 0), ([11], 0), ([16], 0), ([16], 0), ([19], 0),
+      jChain95],
+    [([5, 6], 0), ([5], 0), ([7, 11], 0), ([9, 11], 0), ([16], 0), ([16], 0), ([19], 0), jChain95],
+    [([5, 6, 11], 0), ([5], 0), ([7], 0), ([9, 11], 0), ([16], 0), ([16], 0), ([19], 0), jChain95],
+    [([5, 6, 11], 0), ([5], 0), ([7, 16], 0), ([9, 11], 0), ([16], 0), ([19], 0), jChain95]]
+
+/-- *The hypotheses for the stem $`95` do not contradict each other, and do not decide between the
+four groups*: for each group there is a model. The models are not the Adams spectral sequence. -/
+theorem exists_model_stem95Two (i : Fin 4) : Nonempty (Stem95Two (Model (modelChains95 i))) := by
+  fin_cases i
+  · exact ChainsFit95.nonempty (j := ⟨8, by decide⟩) (by
+      refine ⟨⟨?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+        decide +kernel)
+  · exact ChainsFit95.nonempty (j := ⟨7, by decide⟩) (by
+      refine ⟨⟨?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+        decide +kernel)
+  · exact ChainsFit95.nonempty (j := ⟨7, by decide⟩) (by
+      refine ⟨⟨?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+        decide +kernel)
+  · exact ChainsFit95.nonempty (j := ⟨6, by decide⟩) (by
+      refine ⟨⟨?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+        decide +kernel)
 
 end AtlasOfSpheres.Conditional
