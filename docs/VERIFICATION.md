@@ -805,3 +805,15 @@ The checksums are the first 16 digits of SHA-256.
 - **Exotic spheres with a symmetry** (`exotic-spheres`, erratum `kuhn_quigley_wang_2026_parity`). Kuhn–Quigley–Wang (`3a4755192b89d81b`, version 1), pp. 1–8, 30, 31, 36, 37, in the text. A preprint; no proof was checked.
 - **Two open problems**: `curtis_conjecture` (`995055a3e9fa6a00`, p. 8), `kuhn_binary_digits_ext` (`4e358102730b85ca`, p. 438). A short search on 2026-12-27 found no solution of either.
 - **Linked circles** (`hopf-fibrations`, errata `hopf_1931_product_theorem`, `hopf_1930_negative_powers`, a citation in `classical_degree`). Read on page images: Hopf 1931 (`3b44afbdd530e77b`), pp. 637–642, 653, 654, 657–659, 662–665; 1926 (`335f65566c1dd59b`), pp. 215–219; 1930 (`305c2506ae606578`), p. 85. **Ours:** that every map $\mathbb{CP}^2\to S^2$ is trivial up to homotopy, as the answer to Hopf's question on p. 642.
+
+## Log, 2026-12-27 (Claude: after works of Donald Davis and Mark Behrens)
+
+The checksums are the first 16 digits of SHA-256.
+
+- **The part that repeats** (new essay). Davis, *Computing $v_1$-periodic homotopy groups …*, in the author's DVI file (`f6d27cccbb03b5ea`), converted; the lines of its pictures are lost, the theorems are not. Read on page images: pp. 4, 6, 22, 23; in the text: pp. 3–7, 43, 44. The numbers of the theorems do not show in the conversion; they are taken from the references to them in the text. Davis–Sun (`98652668b9404600`), pp. 1–8, in the text. No proof was checked. **Ours:** the comparison with the tables, the stems from which the periodic part is present, the degrees in the last table, and the formula with $a-n$, which is our reading of Thompson's groups $J_i(B^{qn})$, tested in 486 cases (`tests/test_davis_works.py`).
+- **How much room a projective space needs** (`vector-bundles`). Davis's table of immersions, rows $n\leq32$; *Immersions of RP^{2^e-1}* (`f1c788f37d1940e0`), pp. 1–2. The later literature was only searched.
+- **Open problem** `davis_products_with_h`: *An infinite family …* (`7266da483d27e871`), pp. 145–148, on page images.
+- **At the prime 3** (`the-root-invariant`). Behrens, *Root invariants in the Adams spectral sequence* (`c2ccd498f6a0527f`), pp. 4 and 45, on page images; Corollary 11.2 on p. 4. The proofs were not checked.
+- **A congruence behind each class** (`odd-primes`). Behrens 2009 (`0e3dd22d8aeb5cef`), pp. 3, 4, 28; Behrens–Laures (`cf07b3c3033eff81`), pp. 9, 14–16. **Ours:** the explicit right side of the congruence at $p=5$ (`tests/test_behrens_works.py`).
+- **Errata** `behrens_beta_with_large_index`, `behrens_2007_nu_cubed`: read on page images of the preprints (the second: `9f2513b98b11098d`, p. 30).
+- **The Barratt–Mahowald conjecture** (`exponents`, the note `two_primary_exponents_of_odd_spheres`, erratum `selick_1984_barratt_mahowald_scheme`). Davis–Mahowald 1989 (`7bc62ff513e2fe81`), p. 49 on the page image, Theorem 1.1 in the text; Selick 1984, p. 97, on the page image again. A mistake of the atlas from 2026-12-04: Selick's scheme was entered without a second source. The largest orders on $S^{11}$ and $S^{13}$ are compared in `tests/test_davis_works.py`.

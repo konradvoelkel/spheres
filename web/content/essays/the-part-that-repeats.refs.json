@@ -1,0 +1,31 @@
+[
+  {
+    "id": "Davis1995Computing",
+    "authors": ["Donald M. Davis"],
+    "title": "Computing v₁-periodic homotopy groups of spheres and some compact Lie groups",
+    "year": 1995,
+    "venue": "Handbook of Algebraic Topology (I. M. James, ed.)",
+    "pages": "993–1048",
+    "url": "https://www.lehigh.edu/~dmd1/survey.html",
+    "read": "Read in the author's file, whose pages are cited: pp. 3–7, 22, 23, 43 and 44. The proofs were not checked."
+  },
+  {
+    "id": "Davis1991SU",
+    "authors": ["Donald M. Davis"],
+    "title": "The v₁-periodic homotopy groups of SU(n) at odd primes",
+    "year": 1991,
+    "venue": "Journal of the London Mathematical Society 43",
+    "pages": "529–544",
+    "read": "Not read; it is the source that Davis 1995 names for the theorem."
+  },
+  {
+    "id": "DavisSun2007",
+    "authors": ["Donald M. Davis", "Zhi-Wei Sun"],
+    "title": "A number-theoretic approach to homotopy exponents of SU(n)",
+    "year": 2007,
+    "venue": "Journal of Pure and Applied Algebra 209",
+    "pages": "57–69",
+    "arxiv": "math/0508083",
+    "read": "Read in the first author's file, whose pages are cited: pp. 1–8."
+  }
+]

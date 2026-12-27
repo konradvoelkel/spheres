@@ -86,6 +86,10 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`kuhn-bibliography.md`](kuhn-bibliography.md) | the works of Nicholas J. Kuhn, with what was obtained and read |
 | [`hopf-ideas.md`](hopf-ideas.md) | ideas for the atlas from the early works of Heinz Hopf; 1 to 5 are built, 6 to 8 undecided |
 | [`hopf-bibliography.md`](hopf-bibliography.md) | the works of Heinz Hopf, with what was obtained and read |
+| [`davis-ideas.md`](davis-ideas.md) | ideas for the atlas from the works of Donald M. Davis; 1 to 5 are built, 6 to 10 undecided |
+| [`davis-bibliography.md`](davis-bibliography.md) | the works of Donald M. Davis, with what was obtained and read |
+| [`behrens-ideas.md`](behrens-ideas.md) | ideas for the atlas from the works of Mark Behrens; 1 to 3 are built, 4 to 9 undecided |
+| [`behrens-bibliography.md`](behrens-bibliography.md) | the works of Mark Behrens, with what was obtained and read |
 | [`suslin-ideas.md`](suslin-ideas.md) | ideas for the atlas from the works of Andrei Suslin; 1 to 9 are built, 10 and 11 undecided |
 | [`suslin-bibliography.md`](suslin-bibliography.md) | the works of Andrei Suslin, with what was obtained and read |
 | [`james-ideas.md`](james-ideas.md) | ideas for the atlas from the works of Ioan James; all nine are built |

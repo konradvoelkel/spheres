@@ -36,15 +36,15 @@ Even spheres need no separate treatment, since at odd primes the groups of $S^{2
 ## The prime 2
 
 At 2 the answer is not known in general. James proved that passing from $S^{2n-1}$ to $S^{2n+1}$ multiplies the exponent by at most 4 ([James 1957](/refs/#ref-James1957), Corollary 1.22). Selick improved the factor to 2 for even $n$
-([Selick 1984](/refs/#ref-Selick1984), Theorem 1). Barratt and Mahowald conjectured the factors 4, 2, 1, 2 for $n\equiv1,2,3,0\pmod4$, and Mahowald showed that elements of these orders exist.
+([Selick 1984](/refs/#ref-Selick1984), Theorem 1). Barratt and Mahowald conjectured the exact value: on $S^{2n+1}$ with $n\geq3$ it is $2^n$ for $n\equiv0,3\pmod4$ and $2^{n-1}$ for $n\equiv1,2\pmod4$ [@DavisMahowald1989, p. 49]. Elements of these orders exist: they come from the [image of J](/notes/image-of-j/).
 
-| | $S^3$ | $S^5$ | $S^7$ | $S^9$ |
-|---|---|---|---|---|
-| James's bound | 4 | 16 | 64 | 256 |
-| with Selick's factor | 4 | 8 | 32 | 64 |
-| conjectured, and attained | 4 | 8 | 8 | 16 |
+| | $S^3$ | $S^5$ | $S^7$ | $S^9$ | $S^{11}$ | $S^{13}$ | $S^{15}$ |
+|---|---|---|---|---|---|---|---|
+| James's bound | 4 | 16 | 64 | 256 | 1024 | 4096 | 16384 |
+| with Selick's factor | 4 | 8 | 32 | 64 | 256 | 512 | 2048 |
+| conjectured, and attained | 4 | 8 | 8 | 16 | 16 | 32 | 128 |
 
-By these results the exponent is known on $S^3$ and $S^5$ and lies between the last two rows on $S^7$ and $S^9$. The table uses only the papers cited here, and the atlas has not searched for later improvements.
+By these results the exponent is known on $S^3$ and $S^5$ and lies between the last two rows on the other spheres. (Selick states the conjecture with factors that give 64 and 128 on $S^{11}$ and $S^{13}$, and this page followed that until December 2026. See [the correction](/corrections/selick_1984_barratt_mahowald_scheme/).) The [periodic part](/notes/the-part-that-repeats/#the-prime-2) of the groups has the orders of the last row as well, from $S^7$ on. The table uses only the papers cited here, and the atlas has not searched for later improvements.
 
 ## Two cells instead of one
 
@@ -86,6 +86,8 @@ where $p$ runs over the odd primes and $\rho(m)$ counts the numbers from 1 to $m
 | $n=7$ | 8 | 216 | 27000 |
 
 Two theorems about spheres meet in this formula. For $k=2$ the space is $\mathbb{RP}^{n-1}$ up to homotopy, and the number is the one from Adams's theorem on vector fields. For odd $n$ the odd factor $p^{(n-1)/2}$ is the exponent of $S^n$ from the section above: what bounds the order of an element bounds the number of copies.
+
+(For $\operatorname{SU}(n)$ at odd primes see [The part that repeats](/notes/the-part-that-repeats/#the-groups-operatornamesun).)
 
 ## The groups $\operatorname{Sp}(n)$
 
