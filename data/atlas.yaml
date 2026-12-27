@@ -2350,6 +2350,7 @@ vocabularies:
       plain: I^#0
       latex: \mathbf{I}^{#0}
       role: sheaf
+      lean: 'FundamentalIdealPow {k} nat#0'
       description: The $n$-th power of the fundamental ideal of $\W$, as a sheaf; $\KMW_n/h$ for $n\geq1$, and $\W$ for $n\leq0$.
     - id: CokUnitGW44
       plain: coker(K^MW_4 -> GW^4_4)
@@ -2404,6 +2405,7 @@ vocabularies:
       plain: K^MW_#0/6h
       latex: \KMW_{#0}/6h
       role: sheaf
+      lean: 'KMWMod6h {k} #0'
       description: >-
         The quotient $\KMW_n/6h\KMW_n$ of Milnor–Witt K-theory, $h=1+\langle-1\rangle$, as in Du's Theorem C (Du 2026, arXiv
         2612.28733); for $n=4$ it is Asok–Fasel's $\mathbf{T}^{\prime}_4$.

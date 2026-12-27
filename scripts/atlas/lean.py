@@ -34,6 +34,7 @@ from .domain import (
 )
 from .kinds import KINDS
 from .lean_maps import (
+    completed_map,
     eta_completion_statement,
     eta_on_completion,
     map_rule_atlas,
@@ -136,7 +137,15 @@ def _ctx(dom: Domain, base: str, symbols: Symbols) -> tuple[Ctx, str]:
     kinds = {a.id: a.kind for a in dom.atlases.values()}
     half = base not in TWO_NOT_INVERTIBLE
     return (
-        Ctx(fld, dom.voc, symbols, kinds, ell=BASE_ELL.get(base), half=half),
+        Ctx(
+            fld,
+            dom.voc,
+            symbols,
+            kinds,
+            base,
+            ell=BASE_ELL.get(base),
+            half=half,
+        ),
         binder,
     )
 
@@ -621,6 +630,8 @@ def map_rule_block(
         )
     else:
         statement, binder, names = map_statement(dom, mr, ctx, binder)
+        if completed_map(dom, mr):
+            value += f"; completed at {(mr.localization or {})['at']}"
     if not mr.title:
         mr = replace(mr, title=f"{mr.property} along the map {mr.map}")
     return Block(
@@ -638,7 +649,8 @@ def map_rule_block(
 
 
 def _integral(mr: MapRule) -> None:
-    """Only a map rule that holds on the integral groups has a statement (SPEC §13.19)."""
+    """A map rule that holds only on localized groups, and is not one of `eta_on_completion` or
+    `completed_map`, has no statement (SPEC §13.19)."""
     loc = mr.localization
     if not loc:
         return
@@ -655,7 +667,7 @@ def _item_blocks(
 ) -> Sequence[Block | Skip]:
     """The statement of an item, or one per cell of a table. Its localization is the first reason to have none."""
     if isinstance(it, MapRule):
-        if not eta_on_completion(dom, it):
+        if not (eta_on_completion(dom, it) or completed_map(dom, it)):
             _integral(it)
         return [map_rule_block(dom, it, qualifier, symbols)]
     localization(dom, it)

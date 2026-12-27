@@ -396,14 +396,18 @@ import AtlasOfSpheres.Exceptional.Tables
 import AtlasOfSpheres.Maps
 import AtlasOfSpheres.MotivicExceptional.Entries
 import AtlasOfSpheres.MotivicExceptional.Families
+import AtlasOfSpheres.MotivicExceptional.Tables
 import AtlasOfSpheres.MotivicSL.Entries
 import AtlasOfSpheres.MotivicSL.Families
 import AtlasOfSpheres.MotivicSL.Rules
+import AtlasOfSpheres.MotivicSL.Tables
 import AtlasOfSpheres.MotivicSp.Families
 import AtlasOfSpheres.MotivicSp.Rules
+import AtlasOfSpheres.MotivicSp.Tables
 import AtlasOfSpheres.MotivicSpin.Entries
 import AtlasOfSpheres.MotivicSpin.Families
 import AtlasOfSpheres.MotivicSpin.Rules
+import AtlasOfSpheres.MotivicSpin.Tables
 import AtlasOfSpheres.MotivicStable.Entries
 import AtlasOfSpheres.MotivicStable.Families
 import AtlasOfSpheres.MotivicStable.Rules
@@ -417,4 +421,5 @@ import AtlasOfSpheres.Unstable.S_3_2
 import AtlasOfSpheres.Unstable.S_5_2
 import AtlasOfSpheres.Unstable.S_5_3
 import AtlasOfSpheres.Unstable.S_6_3
+import AtlasOfSpheres.Unstable.Tables
 -- ATLAS-IMPORTS-END

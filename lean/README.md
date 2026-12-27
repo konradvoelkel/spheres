@@ -206,7 +206,7 @@ Commit it all with the changelog entry and run `LEAN=1 ./check.sh`. Without `LAN
 In `AtlasOfSpheres/`. The titles are those of the files. `tests/test_lean_readme.py` fails when a file is missing here or stands under the wrong folder.
 
 **Modules.** Part of the library consists of Lean `module`s with TauCeti's header (`module`, `public import`, `@[expose] public section`): all of `ForMathlib/` and `ForTauCeti/`;
-`TauCeti.lean`; of `Theory/`: `Equivariant/` except `EquivariantGroups` and `EquivariantGroupsValues`; `Classical/{SphereReflection, ProjectivePlane, Freudenthal, LoopCup, FirstStem,
+`TauCeti.lean`; of `Theory/`: `Equivariant/` except `EquivariantGroups`, `EquivariantGroupsValues` and `EquivariantGroupsMaps`; `Classical/{SphereReflection, ProjectivePlane, Freudenthal, LoopCup, FirstStem,
 AdamsFiltration}`; `Foundations/{FlipFirst, CubeCompression, CubeExtension, CubeLifting, FibreHomology, SimplyConnectedCW, ConnectedMapHomology}`; `Simplicial/{MappingPath, SingularPath}`. That
 is 55 files besides the 55 in `ForMathlib/` and `ForTauCeti/` (2026-12-26; `grep -rlx module AtlasOfSpheres`). The other files, the generated ones among them, are to follow from
 the bottom up. A changed proof in a module does not rebuild the modules that import it. Two rules follow:
@@ -238,6 +238,7 @@ Maps of cubes relative to their boundary (extension, lifting, compression, subdi
 
 | File | What it is |
 |---|---|
+| `PadicFields.lean` | The ring of integers of a finite extension of `ℚ_p` and the number of elements of its residue field |
 | `CubeExtension.lean` | Extending maps from the boundary of a cube |
 | `CubeLifting.lean` | Maps that lift cubes relative to their boundary |
 | `CubeCompression.lean` | Maps that compress cubes relative to their boundary, up to homotopy: such a map is bijective or onto on `π_n` at every base point, and an `m`-connected map compresses `n`-cubes for `n ≤ m` |
@@ -318,10 +319,12 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 | `EquivariantSquare.lean` | `f ∧ f` with the exchange of the factors, a `C₂`-map `S^{n+nσ} → S^{m+mσ}` with fixed points `f`; hence **the geometric fixed points `π^{C₂}_{s,w} → π_{s-w}` are onto for `s ≥ 2w` and split for `s > 2w`** |
 | `EquivariantEvenHopf.lean` | the Hopf map is even, so its suspension is a `C₂`-map `S^{4σ} → S³`; hence `η` and `η²` are underlying classes in weight 4, and **`π^{C₂}_{2,5} ≅ ℤ/2`** |
 | `EquivariantHopfShift.lean` | composition with the even Hopf map, `π^{C₂}_{s,w} → π^{C₂}_{s+1,w+4}`, and the naturality of the transfer; **`π^{C₂}_{1,0} ≅ (ℤ/2)² ⊕ π₁`**, **`π^{C₂}_{2,1} ≅ ℤ/2 ⊕ π₁`** |
+| `EquivariantNegOne.lean` | $\eta$ is not an underlying class in weight $-2$, because its product with the $\eta$ of weight 4 would be a torsion class in $\pi^{C_2}_{2,2} \cong \mathbb{Z}$; hence $\pi^{C_2}_{1,-1} \cong \mathbb{Z}/2 \oplus \pi_2$ |
 | `EquivariantCompression.lean` | The equivariant Whitehead theorem for the spheres `S^{bσ}`, in a range: a based `C₂`-map that is `m₁`-connected on the fixed points and `m₂`-connected on the underlying spaces induces a map of `Map_*(S^{bσ}, −)^{C₂}` that is bijective on `π_n` for `n < m₁`, `n + b < m₂`, cell by cell |
 | `EquivariantFixedPoints.lean` | The fixed-point map of the `C₂`-equivariant stable stems |
 | `EquivariantGroups.lean` | `SU(n)` with complex conjugation and `Sp(n)` with conjugation by `i` as `C₂`-spaces, which matrices are fixed, and their homotopy groups `C2SUPi`, `C2SpPi` |
 | `EquivariantGroupsValues.lean` | The fixed groups are `SO(n)` and `U(n)`; the groups $\pi^{C_2}_{b,b}$ ($b \le 2$) and $\pi^{C_2}_{1+b,b}$ ($b \le 1$) of `SU(n)` and `Sp(n)`; $\pi_1(\operatorname{SO}(n)) \cong \mathbb{Z}/2$ and $\pi_1(\operatorname{U}(n)) \cong \mathbb{Z}$ |
+| `EquivariantGroupsMaps.lean` | The maps out of $\pi^{C_2}_{a,b}$ of `SU(n)` and `Sp(n)`: the fixed points into $\pi_{a-b}(\operatorname{SO}(n))$ (`c2SUFixed`), bijective for $b = 0$ or $a \le 2$ and onto for $a \le 3$, and into $\pi_{a-b}(\operatorname{SU}(n))$ (`c2SpFixed`), bijective for $b = 0$ and $a \ge 2$; the first column into $\pi^{C_2}_{a,b}$ of a representation sphere (`c2EvalSU`, `c2EvalSp`), bijective for `SU(2)` and `Sp(1)` |
 | `EquivariantHomotopy.lean` | Homotopy classes, the group law and the underlying map of `π^{C₂}_{a,b}(S^{p,q})` |
 | `EquivariantMapping.lean` | Spaces of equivariant maps |
 | `EquivariantRange.lean` | The range in which fixed points determine equivariant maps |
@@ -525,6 +528,7 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `MotivicSuspensionSet.lean` | The motivic homotopy sheaves of sets on maps of pointed spaces, and their `𝔾ₘ`-suspension in every degree `n ≥ 0`; in positive degree it is the suspension of the groups |
 | `MotivicSuspensionSetZero.lean` | The simplicial suspension on the motivic homotopy sheaves of sets in degree zero, `π_{0+w,w}(E) ⟶ π_{1+w,w}(E')`, through the exchange `Ω_{𝔾ₘ}^w Ω ⟶ Ω Ω_{𝔾ₘ}^w` and `π_0(Ω K) ≃ π_1(K)` |
 | `MotivicStabilizationSet.lean` | The stabilization `π_{n+b,b}(S^{d+q,q}) ⟶ π_{s,w}(𝟙)` out of the sheaves of sets, for every `n ≥ 0` (degree 0 through the simplicial suspension on sets), into the underlying sheaf of sets |
+| `MotivicStableGroups.lean` | The stable split groups `SL` and `Sp` as functors from rings to groups, the colimits along `A ↦ 1 ⊕ A`, and the inclusions of `SLₙ` and `Sp₂ₙ` on the pointed motivic spaces |
 | `MotivicStable.lean` | The stable motivic homotopy sheaves of the sphere, `π_{s,w}(𝟙)` |
 | `MotivicSuspension.lean` | The map `R E ⟶ Ω^{2,1} R E'` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'` |
 | `MotivicSuspensionMap.lean` | The suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'` |
@@ -593,6 +597,7 @@ use Morel's axioms (`SmKTheory`, `MilnorWittExactSequence`, `MilnorWittFiltratio
 | `MilnorWittExactSequence.lean` | The exact sequence of `K^{MW}_*(F(T))` (Morel, Theorem 2.24) |
 | `MilnorWittFiltration.lean` | The filtration of `K^{MW}_*(F(T))` by the degrees of the entries |
 | `SmKTheory.lean` | Milnor–Witt and Milnor K-theory on all morphisms of smooth schemes |
+| `SmKTheoryMaps.lean` | Maps of these sheaves; the powers `𝐈ⁿ` of the fundamental ideal and `K^{MW}_n/6h` |
 
 ### `Theory/KTheory/`: Vector bundles, Quillen's K-theory, Grothendieck–Witt theory and $\mathbf{KQ}$
 

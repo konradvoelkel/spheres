@@ -74,7 +74,7 @@ Choices made with the code on 2026-12-18:
 | C4 | Our own exporter for the page of an argument, not LeanArchitect; look at Verso Blueprint again when it has a licence. The page type "Proof" is not on the public site yet | LeanArchitect ignores docstrings and has to be imported |
 | C8 | A quotient $A/n$ inside a value completed at $p$ is read as it stands ($K^M_2/8$) | `_killed` in `scripts/atlas/lean_terms.py` |
 | C9 | Two completed items carry the bound on `cd` for all primes, where the source needs one prime | the statements are weaker than the theorem, not wrong |
-| C10 | $q$ for a $p$-adic field is the number of elements of the residue field of its valuation ring (Konrad, 2026-12-21) | not built (§3.1) |
+| C10 | $q$ for a $p$-adic field is the number of elements of the residue field of its valuation ring (Konrad, 2026-12-21) | `residueOrder` in `Theory/Foundations/PadicFields.lean` |
 | C11 | CI checks a pull request with `LANE=1` | `.github/workflows/ci.yml` |
 | C13 | `theorem` is a step on the page of an argument, `lemma` is folded | one constant in `scripts/argument_page.py` |
 | C14 | New docstrings use LaTeX, and "Proof: …" as a second paragraph | |
@@ -84,6 +84,8 @@ Choices made with the code on 2026-12-18:
 | C18 | The interface is `TauCeti.IsFiberSequence` | one rename, before it is offered |
 | C20 | The evaluation maps of the classical groups are the first column $A\mapsto Ae_0$ | its fibre is the block $\operatorname{diag}(1,B)$ along which the atlas stabilizes |
 | C21 | `StarNormSqClass K` ($\bar a a=\lVert a\rVert^2$) is a class of ours | decide before offering it |
+| C22 | A motivic group with fixed primes inverted is its tensor product with $\mathbb{Z}[1/N]$, as before for the characteristic (2026-12-27; Konrad can overturn it) | `TENSOR_KINDS` in `scripts/atlas/lean_terms.py` |
+| C23 | $\mathbf{I}^n$ is the image of $\eta^{n+1}\colon\mathbf{K}^{MW}_n\to\mathbf{W}$, and $\mu_n$ as a sheaf the $n$-torsion of $\mathbb{G}_m$ (2026-12-27) | that $\mathbf{I}^n\cong\mathbf{K}^{MW}_n/h$ for $n\geq1$ is not proved in Lean |
 
 Numbers used without a letter:
 
@@ -127,10 +129,8 @@ In this order, unless TauCeti changes it.
 `build/lean.json` (written by `scripts/build_browser_data.py`) lists them with the reason under `skipped`.
 
 - **Can start now.**
-  - `g2_spin7_injective_at_2`: the groups are finitely generated, so localize at 2, or use an isomorphism modulo odd torsion; read the locator (Mimura) first.
-  - `ormsby_padic_hz_quotient`: define $q$ as in C10, then allow powers and $q$ in a bound, $\mathbb{Z}/2^{\nu_2(q^{m+1}-1)}$; rewrite the entry.
   - The symbols `Hmot`, `KadamsQ` and `pi_kq`: with the hidden theorem as a named hypothesis (24).
-  - $\operatorname{Spin}(n)$ and $E_6$ to $E_8$ with an involution, the stable split groups and the symbols of the first unstable sheaves:
+  - $\operatorname{Spin}(n)$ and $E_6$ to $E_8$ with an involution, the stable split $\operatorname{Spin}$ and the symbols of the first unstable sheaves:
     `research/motivic-groups.md` §6.
 - **After completion** (`dugger_isaksen_*`, `heller_ormsby_p_complete_*`, `stahn_tau_local_betti_*`, `gheorghe_isaksen_tau_local_betti`, `bgi_*`): the completions
   exist as notions on both sides, a map between them does not. Check first whether it can be defined without stability. Otherwise 38 (a). The τ-local rules
@@ -215,7 +215,7 @@ of the build before stating 1,864 and 5,100 classes.
 
 ### 3.5 Over $C_2$
 
-- **The forgetful map in other weights.** Done: stems 1 and 2 in the weights 0 to 5, except `s2_w0`, by composition with the even Hopf map of weight 4 (`EquivariantHopfShift.lean`).
+- **The forgetful map in other weights.** Done: stems 1 and 2 in the weights 0 to 5, except `s2_w0`, by composition with the even Hopf map of weight 4 (`EquivariantHopfShift.lean`), and `s1_wm1` (`EquivariantNegOne.lean`).
   Open: `s2_w0` and `s3_w1`, which say the same up to $\pi_2$. They need that $\eta^2$ is not an underlying class in weight $-1$; composition with the even Hopf map reduces this to
   $\eta^3\neq0$ in $\pi_3$, which is not in the library. Also open: $\eta$ in the weights $-3$ and below.
 - **The stable underlying map** $\pi^{C_2}_{s,w}\to\pi^s_s$, in this order: (1) the sign suspension for $b=0$: `repCube 0` is the south pole; show `smash 0 0 0 1 (southPole, c) = c`

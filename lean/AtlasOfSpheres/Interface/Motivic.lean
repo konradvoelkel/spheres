@@ -1,5 +1,6 @@
 import AtlasOfSpheres.Interface.Classical
 import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.Basic
+import AtlasOfSpheres.Theory.Foundations.PadicFields
 import AtlasOfSpheres.Theory.Motivic.GmSheaf
 import AtlasOfSpheres.Theory.Motivic.StronglyA1Invariant
 import AtlasOfSpheres.Theory.Motivic.LocalizedSheaves
@@ -17,6 +18,7 @@ import AtlasOfSpheres.Theory.MilnorWitt.MilnorWittSheaf
 import AtlasOfSpheres.Theory.MilnorWitt.GWtilde
 import AtlasOfSpheres.Theory.MilnorWitt.WittSheaves
 import AtlasOfSpheres.Theory.Morel.SmKTheory
+import AtlasOfSpheres.Theory.Morel.SmKTheoryMaps
 import AtlasOfSpheres.Theory.KTheory.GrothendieckWittHigher
 import AtlasOfSpheres.Theory.KTheory.AsokFaselSheaves
 import AtlasOfSpheres.Theory.Motivic.EtaMotivic

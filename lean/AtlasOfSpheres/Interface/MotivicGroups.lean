@@ -1,6 +1,8 @@
 import AtlasOfSpheres.Interface.Motivic
 import AtlasOfSpheres.Theory.Motivic.MotivicGroups
 import AtlasOfSpheres.Theory.Motivic.MotivicSpin
+import AtlasOfSpheres.Theory.Motivic.MotivicStableGroups
+import AtlasOfSpheres.Theory.Motivic.MotivicSuspensionSet
 import AtlasOfSpheres.Theory.KTheory.KTheorySheaf
 
 /-!
@@ -8,10 +10,12 @@ import AtlasOfSpheres.Theory.KTheory.KTheorySheaf
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. The motivic
 spaces in which the statements of the atlases `motivic_sl`, `motivic_sp`, `motivic_spin` and
-`motivic_exceptional` are written (SPEC §13.54, §13.56). Their homotopy sheaves are those of every motivic space, `UnstablePiSet`,
-`UnstablePiGrp` and `UnstablePi` (`Interface/Motivic.lean`).
+`motivic_exceptional` are written (SPEC §13.54, §13.56). Their homotopy sheaves are those of every
+motivic space, `UnstablePiSet`, `UnstablePiGrp` and `UnstablePi` (`Interface/Motivic.lean`).
 
 * `MotSL k n`, `MotSp k n`: the space of `SLₙ`, and of the symplectic group of matrices of size `n`.
+* `MotSLStable k`, `MotSpStable k`: the spaces of the stable groups `SL = ⋃ SLₙ` and `Sp = ⋃ Sp₂ₙ`
+  (`Theory/Motivic/MotivicStableGroups.lean`), with the maps `stabMotSL` and `stabMotSp` into them.
 * `MotSpin k n`: the space of the split `Spinₙ` (`Theory/Motivic/MotivicSpin.lean`).
 * `MotG2 k`: the space of the split `G₂`. The groups `F₄`, `E₆`, `E₇`, `E₈` have no space here yet.
 * `KQSheaf k n`: Quillen K-theory `𝐊^Q_n`, the stable values of `SLₙ`.
@@ -50,5 +54,35 @@ K-theory, which is not formalized. -/
 def KQSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k :=
   if n < 0 then ZeroSheaf k else if n = 0 then ZSheaf k
   else quillenKSheaf (Spec (.of k)) n.toNat
+
+/-- The pointed motivic space over `k` of the stable group `SL`, the union of the `SLₙ`. -/
+abbrev MotSLStable (k : Type u) [CommRing k] : MotSpace k :=
+  grpSpace (Spec (.of k)) slStableFunctor
+
+/-- The pointed motivic space over `k` of the stable group `Sp`, the union of the `Sp₂ₙ`. -/
+abbrev MotSpStable (k : Type u) [CommRing k] : MotSpace k :=
+  grpSpace (Spec (.of k)) spStableFunctor
+
+/-- The map `π_{a,b}(X)(k) → π_{a,b}(Y)(k)` of a map of pointed motivic spaces, on the sections over
+`Spec k` of the sheaves of sets, for every `a ≥ b`: `motivicPiSetMap`
+(`Theory/Motivic/MotivicSuspensionSet.lean`). -/
+def motivicMapSet (k : Type u) [CommRing k] {X Y : MotSpace k} (f : X ⟶ Y) (a b : ℕ) (h : b ≤ a) :
+    (UnstablePiSet k X a b h).sections → (UnstablePiSet k Y a b h).sections :=
+  (motivicPiSetMap f (a - b) b).hom.app (Opposite.op (smBase (Spec (.of k))))
+
+/-- `π_{a,b}(SLₙ)(k) → π_{a,b}(SL)(k)`, induced by the inclusion, for every `a ≥ b`: a function on
+the sections of the sheaves of sets. The map of the atlas map `stab_msl`. -/
+def stabMotSL (k : Type u) [CommRing k] (n a b : ℕ) (h : b ≤ a) :
+    (UnstablePiSet k (MotSL k n) a b h).sections →
+      (UnstablePiSet k (MotSLStable k) a b h).sections :=
+  motivicMapSet k (slToStable _ n) a b h
+
+/-- `π_{a,b}(Sp_n)(k) → π_{a,b}(Sp)(k)`, induced by the inclusion, for matrices of even size `n` and
+every `a ≥ b`: a function on the sections of the sheaves of sets. The map of the atlas map
+`stab_msp`. -/
+def stabMotSp (k : Type u) [CommRing k] (n a b : ℕ) (h : b ≤ a) :
+    (UnstablePiSet k (MotSp k n) a b h).sections →
+      (UnstablePiSet k (MotSpStable k) a b h).sections :=
+  motivicMapSet k (spToStable _ (n / 2)) a b h
 
 end AtlasOfSpheres

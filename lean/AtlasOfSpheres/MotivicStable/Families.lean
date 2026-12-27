@@ -481,4 +481,14 @@ theorem quigley_v1_periodic_tau_eta3_r (i : ℤ) (h : i ≥ 1) (S_ℝ : SphereCo
   sorry
 -- ATLAS-STUB-END: quigley_v1_periodic_tau_eta3_r
 
+-- ATLAS-STUB-BEGIN: ormsby_padic_hz_quotient  sha256:f9c5c40050f4c778
+/-- Atlas family `ormsby_padic_hz_quotient`: The first stem $`s=-1` over a $`p`-adic field: an extension of motivic cohomology by $`\mathbb{Z}/2`.
+Status `open_unknown`; verification `citation_checked`; base $`p`-adic field $`F` (finite over $`\mathbb{Q}_p`) (requires: `residue_char_odd`).
+Value: ? (surjects onto `Z/2^{\nu_2(q^{@{m+1}}-1)}`); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/ormsby_padic_hz_quotient/). -/
+theorem ormsby_padic_hz_quotient (p : ℕ) [Fact p.Prime] (k : Type*) [Field k] [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k] (hp2 : p ≠ 2) (m : ℤ) (h : m ≥ 1) (h1 : 0 ≤ m + 1) (S_k : SphereCompletion k 2) :
+    ∃ f : (CompletedStablePi k S_k (-1) ((-1) - m)).sections →+ ZMod (twoPart ((residueOrder p k : ℤ) ^ (Int.toNat (m + 1)) - 1)), Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ormsby_padic_hz_quotient
+
 end AtlasOfSpheres.MotivicStable

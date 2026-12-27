@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -748,16 +749,61 @@ def test_the_spin_coverings_are_stated_on_their_groups() -> None:
     )
 
 
-def test_g2_in_spin7_has_a_term_but_its_rule_stays_localized() -> None:
+def test_g2_in_spin7_is_stated_after_the_tensor_product() -> None:
     """`g2InSpin7` (G2Spin7.lean) is the map of `g2_in_spin7` between the cells of G₂ and SO(7) in the same degree;
-    its one rule holds only at 2 and keeps no statement."""
+    its one rule holds at 2, between finitely generated groups: the map tensored with ℤ_2."""
     assert LM.map_term(
         "g2_in_spin7", "Additive (G2Pi i.toNat)", "Additive (SOPi 7 i.toNat)"
     ) == ("g2InSpin7 i.toNat")
     with pytest.raises(LT.Unexpressible):
         LM.map_term("g2_in_spin7", "Additive (G2Pi 5)", "Additive (SOPi 7 6)")
-    sk = {s.key: s for s in L.inventory(DOM, PLAIN)[1]}
-    assert sk["g2_spin7_injective_at_2"].category == "localized"
+    by = {b.key: b for b in L.inventory(DOM, PLAIN)[0]}
+    rule = by["g2_spin7_injective_at_2"]
+    assert "[Nontrivial (Fin i.toNat)]" in rule.binders
+    assert rule.statement == (
+        "Function.Injective (localizedHom ℤ_[2] (g2InSpin7 i.toNat))"
+    )
+
+
+def test_every_bound_variable_has_its_own_name() -> None:
+    """The sheaves and groups in the middle of extensions: a name bound twice would hide the first one."""
+    twice = []
+    for b in L.inventory(DOM, PLAIN)[0]:
+        names = re.findall(r"\((X\d+) : ", b.statement)
+        if len(names) != len(set(names)):
+            twice.append(b.key)
+    assert twice == []
+    by = {b.key: b for b in L.inventory(DOM, PLAIN)[0]}
+    nested = by["msp_third_unstable_even_w1"].statement
+    assert nested.startswith("∃ (X1 : AbSheaf k) (X2 : AbSheaf k), ")
+    assert "AbSheaf.IsExtension (X1) X2 " in nested
+
+
+def test_fixed_primes_inverted_on_a_motivic_atlas() -> None:
+    """F[1/N] is F ⊗ ℤ[1/N] for every sheaf of abelian groups (SPEC §5.7); an extension inside the value is a
+    sheaf between the localized ends."""
+    by = {b.key: b for b in L.inventory(DOM, PLAIN)[0]}
+    away = "(Localization.Away (3 : ℤ))"
+    assert by["mexc_g2_pi3_away_from_3"].statement == (
+        "AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotG2 k) (Int.toNat (3 + b)) b.toNat) "
+        f"{away}) (AbSheaf.tensor (FundamentalIdealPow k (Int.toNat (5 - b))) {away})"
+    )
+    assert by["mexc_g2_pi4_weight_4"].statement == (
+        "∃ (X1 : AbSheaf k), AbSheaf.IsExtension "
+        f"(AbSheaf.tensor (AbSheaf.modN (KMSm k 1) 2) {away}) X1 "
+        f"(AbSheaf.tensor (AbSheaf.const k (ZMod 2)) {away}) ∧ AbSheaf.IsExtension "
+        f"(AbSheaf.tensor (AbSheaf.modN (KMSm k 3) 2) {away}) "
+        f"(AbSheaf.tensor (UnstablePi k (MotG2 k) 8 4) {away}) (X1)"
+    )
+
+
+def test_the_residue_field_of_a_p_adic_field_in_a_bound() -> None:
+    """q is the number of elements of the residue field (choice C10 of research/lean-plan.md)."""
+    by = {b.key: b for b in L.inventory(DOM, PLAIN)[0]}
+    assert (
+        "ZMod (twoPart ((residueOrder p k : ℤ) ^ (Int.toNat (m + 1)) - 1))"
+        in by["ormsby_padic_hz_quotient"].statement
+    )
 
 
 def test_every_item_kind_renders() -> None:
@@ -876,6 +922,38 @@ def test_c2_unstable_zero_is_a_subsingleton_and_maps_are_functions() -> None:
     )  # both ends real definitions: the rule counts for its source
     # every map is a real definition since 2026-12-15
     assert all("AtlasMap" not in b.statement for b in blocks)
+
+
+def test_maps_out_of_the_groups_with_an_involution_are_functions() -> None:
+    # EquivariantGroupsMaps.lean: fixed points into SO(n) and SU(n), first columns into representation spheres
+    blocks, _ = L.blocks(DOM, PLAIN)
+    by = {b.key: b for b in blocks}
+    nab = "n.toNat a.toNat b.toNat"
+    for key, statement in {
+        "c2su_fixed_iso": f"Function.Bijective (c2SUFixed {nab})",
+        "c2su_fixed_onto": f"Function.Surjective (c2SUFixed {nab})",
+        "c2sp_fixed_iso": f"Function.Bijective (c2SpFixed {nab})",
+        "eval_c2su_iso": "Function.Bijective (c2EvalSU n.toNat (Int.toNat (2 * n - 1))"
+        " a.toNat b.toNat (by omega) (by omega))",
+        "eval_c2sp_iso": "Function.Bijective (c2EvalSp n.toNat (Int.toNat (4 * n - 1))"
+        " (Int.toNat (2 * n)) a.toNat b.toNat (by omega) (by omega) (by omega))",
+    }.items():
+        assert by[key].statement == statement
+        assert "NeZero" not in by[key].binders  # they hold for a = b too
+
+
+def test_maps_into_the_stable_split_groups_are_functions_on_sets() -> None:
+    # MotivicStableGroups.lean; also for a - b ≥ 2, where the source is a sheaf of abelian groups
+    blocks, _ = L.blocks(DOM, PLAIN)
+    by = {b.key: b for b in blocks}
+    kab = "a.toNat b.toNat (by omega)"
+    for key, statement in {
+        "stab_msl_iso": f"Function.Bijective (stabMotSL k n.toNat {kab})",
+        "stab_msl_edge": f"Function.Surjective (stabMotSL k n.toNat {kab})",
+        "stab_msp_iso": f"Function.Bijective (stabMotSp k n.toNat {kab})",
+        "stab_msp_edge": f"Function.Surjective (stabMotSp k n.toNat {kab})",
+    }.items():
+        assert by[key].statement == statement
 
 
 def test_motivic_unstable_cells_take_the_level_of_their_degree() -> None:
