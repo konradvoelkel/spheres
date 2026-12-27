@@ -1,9 +1,13 @@
 import AtlasOfSpheres.Interface.Motivic
+import AtlasOfSpheres.Theory.Motivic.MotivicEvaluation
 import AtlasOfSpheres.Theory.Motivic.MotivicExceptional
 import AtlasOfSpheres.Theory.Motivic.MotivicGroups
 import AtlasOfSpheres.Theory.Motivic.MotivicSpin
+import AtlasOfSpheres.Theory.Motivic.MotivicSpinStable
 import AtlasOfSpheres.Theory.Motivic.MotivicStableGroups
 import AtlasOfSpheres.Theory.Motivic.MotivicSuspensionSet
+import AtlasOfSpheres.Theory.Motivic.SpinCoincidenceSix
+import AtlasOfSpheres.Theory.Motivic.SplitG2Spin
 import AtlasOfSpheres.Theory.KTheory.KTheorySheaf
 
 /-!
@@ -17,7 +21,15 @@ motivic space, `UnstablePiSet`, `UnstablePiGrp` and `UnstablePi` (`Interface/Mot
 * `MotSL k n`, `MotSp k n`: the space of `SLₙ`, and of the symplectic group of matrices of size `n`.
 * `MotSLStable k`, `MotSpStable k`: the spaces of the stable groups `SL = ⋃ SLₙ` and `Sp = ⋃ Sp₂ₙ`
   (`Theory/Motivic/MotivicStableGroups.lean`), with the maps `stabMotSL` and `stabMotSp` into them.
-* `MotSpin k n`: the space of the split `Spinₙ` (`Theory/Motivic/MotivicSpin.lean`).
+* `MotSpin k n`: the space of the split `Spinₙ` (`Theory/Motivic/MotivicSpin.lean`), and
+  `MotSpinStable k` with the map `stabMotSpin` for the stable group `Spin = ⋃ Spinₙ`
+  (`Theory/Motivic/MotivicSpinStable.lean`).
+* `motSLInSpin`, `motSpInSpin`, `motG2InSpin`: the maps on homotopy sheaves of the isomorphisms
+  `SL₂ ≅ Spin₃`, `SL₄ ≅ Spin₆` and `Sp₄ ≅ Spin₅` (`Theory/Motivic/SpinCoincidences.lean`,
+  `SpinCoincidenceSix.lean`) and of `G₂ → Spin₇` (`Theory/Motivic/SplitG2Spin.lean`).
+* `MotPunctured k i₀`, `MotQuadric k n`: the targets `𝔸ⁿ ∖ 0` and `{v | q v = 1}` of the evaluation
+  maps `evalMotSL`, `evalMotSp` and `evalMotSpin`, and `PiZigzag.onSections`, the bijection of an
+  identification of two spaces up to equivalence (`Theory/Motivic/MotivicEvaluation.lean`).
 * `MotG2 k`: the space of the split `G₂`.
 * `MotF4 k`, `MotE6 k`, `MotE7 k`, `MotE8 k`: the spaces of the other split simply connected
   exceptional groups (`Theory/Motivic/MotivicExceptional.lean`), and `MotExceptional k n` for the
@@ -110,5 +122,149 @@ def stabMotSp (k : Type u) [CommRing k] (n a b : ℕ) (h : b ≤ a) :
     (UnstablePiSet k (MotSp k n) a b h).sections →
       (UnstablePiSet k (MotSpStable k) a b h).sections :=
   motivicMapSet k (spToStable _ (n / 2)) a b h
+
+/-- The pointed motivic space over `k` of the stable split group `Spin`, the union of the
+`Spin₂ₘ₊₁`. -/
+abbrev MotSpinStable (k : Type u) [CommRing k] : MotSpace k :=
+  grpSpace (Spec (.of k)) spinStableFunctor
+
+/-- `π_{a,b}(Spinₙ)(k) → π_{a,b}(Spin)(k)`, induced by the inclusion, for every `a ≥ b`: a function
+on the sections of the sheaves of sets. The map of the atlas map `stab_mspin`. -/
+def stabMotSpin (k : Type u) [CommRing k] (n a b : ℕ) (h : b ≤ a) :
+    (UnstablePiSet k (MotSpin k n) a b h).sections →
+      (UnstablePiSet k (MotSpinStable k) a b h).sections :=
+  motivicMapSet k (spinToStable _ n) a b h
+
+/-! ## The coincidences and `G₂ → Spin₇` -/
+
+/-- An isomorphism of motivic spaces is a bijection on the sections of the homotopy sheaves. -/
+lemma bijective_motivicMapSet (k : Type u) [CommRing k] {X Y : MotSpace k} (f : X ⟶ Y) [IsIso f]
+    (a b : ℕ) (h : b ≤ a) : Function.Bijective (motivicMapSet k f a b h) := by
+  have hc {X Y Z : MotSpace k} (f : X ⟶ Y) (g : Y ⟶ Z) (x) :
+      motivicMapSet k g a b h (motivicMapSet k f a b h x) = motivicMapSet k (f ≫ g) a b h x := by
+    have e := motivicPiSetMap_comp f g (a - b) b
+    exact (congrArg (fun φ ↦ φ.hom.app (Opposite.op (smBase (Spec (.of k)))) x) e).symm
+  have hi (X : MotSpace k) (x) : motivicMapSet k (𝟙 X) a b h x = x := by
+    have e := motivicPiSetMap_id X (a - b) b
+    exact congrArg (fun φ ↦ φ.hom.app (Opposite.op (smBase (Spec (.of k)))) x) e
+  refine Function.bijective_iff_has_inverse.2
+    ⟨motivicMapSet k (inv f) a b h, fun x ↦ ?_, fun x ↦ ?_⟩
+  · rw [hc, IsIso.hom_inv_id, hi]
+  · rw [hc, IsIso.inv_hom_id, hi]
+
+/-- `SL₂ ≅ Spin₃` on the pointed motivic spaces. -/
+def motSLTwoSpin (k : Type u) [CommRing k] : MotSL k 2 ≅ MotSpin k 3 := grpSpaceIso _ slTwoSpin
+
+/-- `SL₄ ≅ Spin₆` on the pointed motivic spaces. -/
+def motSLFourSpin (k : Type u) [CommRing k] : MotSL k 4 ≅ MotSpin k 6 := grpSpaceIso _ slFourSpin
+
+/-- `Sp₄ ≅ Spin₅` on the pointed motivic spaces. -/
+def motSpFourSpin (k : Type u) [CommRing k] : MotSp k 4 ≅ MotSpin k 5 := grpSpaceIso _ spFourSpin
+
+/-- The isomorphism `SLₙ ≅ Spinₘ` for `(n, m) = (2, 3)` and `(4, 6)`. -/
+def motSLInSpinMap (k : Type u) [CommRing k] (n m : ℕ) (h : n = 2 ∧ m = 3 ∨ n = 4 ∧ m = 6) :
+    MotSL k n ⟶ MotSpin k m :=
+  if h₂ : n = 2 ∧ m = 3 then
+    eqToHom (by rw [h₂.1]) ≫ (motSLTwoSpin k).hom ≫ eqToHom (by rw [h₂.2])
+  else
+    have h₄ : n = 4 ∧ m = 6 := h.resolve_left h₂
+    eqToHom (by rw [h₄.1]) ≫ (motSLFourSpin k).hom ≫ eqToHom (by rw [h₄.2])
+
+/-- `π_{a,b}(SLₙ)(k) → π_{a,b}(Spinₘ)(k)` for `(n, m) = (2, 3)` and `(4, 6)`, induced by the
+isomorphisms `SL₂ ≅ Spin₃` and `SL₄ ≅ Spin₆`, for every `a ≥ b`. The map of the atlas map
+`msl_in_mspin`. -/
+def motSLInSpin (k : Type u) [CommRing k] (n m a b : ℕ) (hn : n = 2 ∧ m = 3 ∨ n = 4 ∧ m = 6)
+    (h : b ≤ a) : (UnstablePiSet k (MotSL k n) a b h).sections →
+      (UnstablePiSet k (MotSpin k m) a b h).sections :=
+  motivicMapSet k (motSLInSpinMap k n m hn) a b h
+
+/-- `SL₂ ≅ Spin₃` and `SL₄ ≅ Spin₆` are bijective on every homotopy sheaf. -/
+theorem bijective_motSLInSpin (k : Type u) [CommRing k] (n m a b : ℕ)
+    (hn : n = 2 ∧ m = 3 ∨ n = 4 ∧ m = 6) (h : b ≤ a) :
+    Function.Bijective (motSLInSpin k n m a b hn h) := by
+  have : IsIso (motSLInSpinMap k n m hn) := by
+    rw [motSLInSpinMap]
+    split_ifs <;> infer_instance
+  exact bijective_motivicMapSet k _ a b h
+
+/-- `π_{a,b}(Sp₄)(k) → π_{a,b}(Spin₅)(k)`, induced by the isomorphism `Sp₄ ≅ Spin₅`, for every
+`a ≥ b`. The map of the atlas map `msp_in_mspin`. -/
+def motSpInSpin (k : Type u) [CommRing k] (a b : ℕ) (h : b ≤ a) :
+    (UnstablePiSet k (MotSp k 4) a b h).sections →
+      (UnstablePiSet k (MotSpin k 5) a b h).sections :=
+  motivicMapSet k (motSpFourSpin k).hom a b h
+
+/-- `Sp₄ ≅ Spin₅` is bijective on every homotopy sheaf. -/
+theorem bijective_motSpInSpin (k : Type u) [CommRing k] (a b : ℕ) (h : b ≤ a) :
+    Function.Bijective (motSpInSpin k a b h) :=
+  bijective_motivicMapSet k _ a b h
+
+/-- `π_{a,b}(G₂)(k) → π_{a,b}(Spin₇)(k)`, induced by the action of `G₂` on the split octonions, for
+every `a ≥ b`. The map of the atlas map `mg2_in_mspin`. -/
+def motG2InSpin (k : Type u) [CommRing k] (a b : ℕ) (h : b ≤ a) :
+    (UnstablePiSet k (MotG2 k) a b h).sections →
+      (UnstablePiSet k (MotSpin k 7) a b h).sections :=
+  motivicMapSet k (grpSpaceMap _ gTwoSpin) a b h
+
+/-! ## The evaluation maps -/
+
+/-- The pointed motivic space `𝔸ⁿ ∖ 0` over `k`, with coordinates in `ι`, pointed at the basis
+vector of `i₀`. -/
+abbrev MotPunctured (k : Type u) [CommRing k] {ι : Type} [Fintype ι] [DecidableEq ι] (i₀ : ι) :
+    MotSpace k :=
+  puncturedSpace (Spec (.of k)) i₀
+
+/-- The pointed motivic space over `k` of the quadric `{v | q v = 1}` of the split form of
+rank `n`. -/
+abbrev MotQuadric (k : Type u) [CommRing k] (n : ℕ) (hn : 2 ≤ n) : MotSpace k :=
+  quadricSpace n hn (Spec (.of k))
+
+/-- The bijection `π_{a,b}(X)(k) ≃ π_{a,b}(Y)(k)` of an identification of two pointed motivic
+spaces up to equivalence. -/
+def PiZigzag.onSections {k : Type u} [CommRing k] {X Y : MotSpace k} (e : PiZigzag X Y) (a b : ℕ)
+    (h : b ≤ a) : (UnstablePiSet k X a b h).sections ≃ (UnstablePiSet k Y a b h).sections :=
+  (((sheafToPresheaf _ _).mapIso (e.piSet (a - b) b)).app
+    (Opposite.op (smBase (Spec (.of k))))).toEquiv
+
+/-- The isomorphism of groups `π_{a,b}(X)(k) ≃ π_{a,b}(Y)(k)`, for `a > b`, of an identification of
+two pointed motivic spaces up to equivalence. -/
+def PiZigzag.onGroups {k : Type u} [CommRing k] {X Y : MotSpace k} (e : PiZigzag X Y) (a b : ℕ)
+    (h : b + 1 ≤ a) : (UnstablePiGrp k X a b h).sections ≃+ (UnstablePiGrp k Y a b h).sections :=
+  (((sheafToPresheaf _ _).mapIso (e.piGrp (a - b - 1) b)).app
+    (Opposite.op (smBase (Spec (.of k))))).addGroupIsoToAddEquiv
+
+/-- The homomorphism `π_{a,b}(X)(k) → π_{a,b}(Y)(k)` of a map of pointed motivic spaces, for
+`a > b`, on the sections over `Spec k` of the sheaves of groups. -/
+def motivicMapGrp (k : Type u) [CommRing k] {X Y : MotSpace k} (f : X ⟶ Y) (a b : ℕ)
+    (h : b + 1 ≤ a) : (UnstablePiGrp k X a b h).sections →+ (UnstablePiGrp k Y a b h).sections :=
+  ((motivicPiGrpMap f (a - b - 1) b).hom.app (Opposite.op (smBase (Spec (.of k))))).hom
+
+/-- `π_{a,b}(SLₙ)(k) → π_{a,b}(𝔸ⁿ ∖ 0)(k)`, induced by the first column of a matrix, for every
+`a ≥ b`. The map of the atlas map `eval_msl`, before `𝔸ⁿ ∖ 0` is identified with `S^{2n-1,n}`. -/
+def evalMotSL (k : Type u) [CommRing k] (n a b : ℕ) (hn : 1 ≤ n) (h : b ≤ a) :
+    (UnstablePiSet k (MotSL k n) a b h).sections →
+      (UnstablePiSet k (MotPunctured k (⟨0, hn⟩ : Fin n)) a b h).sections :=
+  motivicMapSet k (slEval _ n hn) a b h
+
+/-- `π_{a,b}(Sp_n)(k) → π_{a,b}(𝔸ⁿ ∖ 0)(k)`, induced by the first column of a matrix, for matrices
+of even size `n` and every `a ≥ b`. The coordinates of `𝔸ⁿ` are in `Fin (n / 2) ⊕ Fin (n / 2)`. The
+map of the atlas map `eval_msp`, before `𝔸ⁿ ∖ 0` is identified with `S^{2n-1,n}`. -/
+def evalMotSp (k : Type u) [CommRing k] (n a b : ℕ) (hn : 1 ≤ n / 2) (h : b ≤ a) :
+    (UnstablePiSet k (MotSp k n) a b h).sections →
+      (UnstablePiSet k (MotPunctured k (.inl ⟨0, hn⟩ : Fin (n / 2) ⊕ Fin (n / 2)))
+        a b h).sections :=
+  motivicMapSet k (spEval _ (n / 2) hn) a b h
+
+/-- *The evaluation `π_{a,b}(Spinₙ)(k) → π_{a,b}(S^{p,q})(k)` has a section*, for an identification
+`e` of the quadric `{v | q v = 1}` with `S^{p,q}`: it is onto on the sheaves of sets, and for
+`a > b` there is a homomorphism of groups in the other direction whose composite with it is the
+identity. The evaluation is `u ↦ u v₀ u⁻¹` (`spinEval`). For the atlas map `eval_mspin`. -/
+def MotSpinEvalSplits (k : Type u) [CommRing k] (n p q a b : ℕ) (hn : 2 ≤ n) (h : b ≤ a)
+    (e : PiZigzag (MotQuadric k n hn) (MotSphere k p q)) : Prop :=
+  Function.Surjective (e.onSections a b h ∘ motivicMapSet k (spinEval _ n hn) a b h) ∧
+    ∀ h' : b + 1 ≤ a, ∃ g : (UnstablePiGrp k (MotSphere k p q) a b h').sections →+
+        (UnstablePiGrp k (MotSpin k n) a b h').sections,
+      ((e.onGroups a b h').toAddMonoidHom.comp (motivicMapGrp k (spinEval _ n hn) a b h')).comp g =
+        AddMonoidHom.id _
 
 end AtlasOfSpheres
