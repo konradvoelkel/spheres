@@ -198,6 +198,7 @@ over finite fields until after v1.0.
   2. Only when the task comes up: the homotopy fibre of a realized Kan fibration (`KanSimplexContinuousFibers.lean`, over simplices and cubes) for a simplicial `IsFiberSequence`; $\mathrm{Ex}^\infty$ as a fibrant replacement
      (`AlgebraicTopology/SimplicialSet/KanQuillen.lean`).
   By file names there is nothing on the suspension theorem, Blakers–Massey, the Hopf invariant, Milnor K-theory or motivic spaces; `Hurewicz.lean` is only the case of an acyclic space.
+- [ ] Prove in Lean that our $\mathbf{I}^n$ (the image of $\eta^{n+1}$ in $\mathbf{W}$, C23) is $\mathbf{K}^{MW}_n/h$ for $n\geq1$ (Konrad, 2026-12-27). $n=1$ first; $n\geq2$ rests on the Milnor conjecture. The sources: `research/lean-plan.md` §3.2.
 
 ### Code and CI
 
