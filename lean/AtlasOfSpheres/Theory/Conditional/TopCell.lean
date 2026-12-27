@@ -14,14 +14,15 @@ enough.
 
 * `TopCellTable`: the lines of a stem, the filtrations in which every class comes from the top cell,
   and the multiplications by $`2`.
-* `TopCellTable.Hypotheses`: that the lists are right for a group.
+* `TopCellTable.Lifts`, `TopCellTable.Hypotheses`: that the lists are right for a group, without and
+  with the multiplications by $`2`.
 * `TopCellTable.card_eq`, `TopCellTable.card_multiples_le`: the order $`2^N`, and
-  $`|2G| \leq 2^h` for $`h` doubles.
+  $`|2G| \leq 2^m`, for $`m` classes that are not known to come from the top cell.
 * `TopCellTable.nonempty_addEquiv_of_isTower`, `TopCellTable.nonempty_addEquiv_of_nil`: *the group*,
   if the doubles form one tower, or if there are none.
 
 *The deduction.* The image $`K` of the top cell has all classes in the listed filtrations, so
-$`|K| \geq 2^{N - h}`. It is killed by $`2`, so $`|2G| \leq 2^h`.
+$`|K| \geq 2^{N - m}`. It is killed by $`2`, so $`|2G| \leq 2^m`.
 
 ## Generality
 
@@ -52,17 +53,24 @@ variable (T : TopCellTable)
 /-- The number of permanent lines. -/
 def permanents : ℕ := T.rows.countP (·.2 = .permanent)
 
+/-- The number of permanent lines in the listed filtrations. -/
+def lifted : ℕ := T.rows.countP (fun x ↦ x.2 = .permanent ∧ x.1 ∈ T.lifts)
+
+/-- *The lines make sense*: the differentials have length at least $`2`, and the filtrations lie
+between $`0` and $`200`. -/
+def Sound : Prop :=
+  ∀ x ∈ T.rows, x.2.Alive 2 ∧ (x.2.Alive 200 → x.2 = .permanent) ∧ 0 ≤ x.1 ∧ x.1 < 200
+
+instance : Decidable T.Sound := inferInstanceAs (Decidable (∀ _ ∈ _, _))
+
 /-- *The lists fit together*: nothing here is about topology, and `decide` checks it. -/
-def Fits : Prop :=
-  (∀ x ∈ T.rows, x.2.Alive 2 ∧ (x.2.Alive 200 → x.2 = .permanent) ∧ 0 ≤ x.1 ∧ x.1 < 200) ∧
-    T.permanents =
-      T.rows.countP (fun x ↦ x.2 = .permanent ∧ x.1 ∈ T.lifts) + T.doubles.length
+def Fits : Prop := T.Sound ∧ T.permanents = T.lifted + T.doubles.length
 
 instance : Decidable T.Fits := inferInstanceAs (Decidable (_ ∧ _))
 
-/-- *The lists are right for the group $`G`.* The fields are the hypotheses of the conditional
-theorems; none is proved in Lean. -/
-structure Hypotheses (G : Type*) [AddCommGroup G] where
+/-- *The lines and the filtrations from the top cell are right for the group $`G`.* The fields are
+hypotheses of the conditional theorems; none is proved in Lean. -/
+structure Lifts (G : Type*) [AddCommGroup G] where
   /-- The Adams spectral sequence of $`S` (standard), converging in the stem. -/
   S : ConvergingStem T.stem
   /-- Finiteness of the filtration (standard). -/
@@ -85,25 +93,28 @@ structure Hypotheses (G : Type*) [AddCommGroup G] where
   filtration (table). -/
   lifts : ∀ s ∈ T.lifts, ∀ y ∈ (filtration finite_S).stage s,
     ∃ x, y - q x ∈ (filtration finite_S).stage (s + 1)
+
+attribute [instance] Lifts.groupM
+
+/-- *All lists are right for the group $`G`.* -/
+structure Hypotheses (G : Type*) [AddCommGroup G] extends T.Lifts G where
   /-- *The multiplications by $`2`* (table). -/
   tower : (filtration finite_S).Tower T.doubles
-
-attribute [instance] Hypotheses.groupM
 
 variable {T} {G : Type*} [AddCommGroup G]
 
 /-- The orders of the quotients of the filtration. -/
-lemma card_gr (h : T.Fits) (H : T.Hypotheses G) (s : ℤ) :
+lemma card_gr (h : T.Sound) (H : T.Lifts G) (s : ℤ) :
     Nat.card ((filtration H.finite_S).Gr s) = 2 ^ T.rows.count (s, .permanent) :=
-  H.rows.card_gr (b := 200) (fun x hx ↦ (h.1 x hx).1) (fun x hx ↦ (h.1 x hx).2.1)
+  H.rows.card_gr (b := 200) (fun x hx ↦ (h x hx).1) (fun x hx ↦ (h x hx).2.1)
     (convergesTo H.finite_S H.rows.finite) s
 
 /-- The product over the filtrations of the permanent lines with a property. -/
-lemma prod_count (h : T.Fits) (p : ℤ → Prop) [DecidablePred p] :
+lemma prod_count (h : T.Sound) (p : ℤ → Prop) [DecidablePred p] :
     ∏ s ∈ Finset.range 200, (if p (s : ℤ) then 2 ^ T.rows.count ((s : ℤ), .permanent) else 1) =
       2 ^ T.rows.countP (fun x ↦ x.2 = .permanent ∧ p x.1) := by
   rw [List.countP_eq_length_filter, ← prod_two_pow_countP (fun x : Row ↦ x.1) _ (M := 200)
-    fun x hx ↦ (h.1 x (List.mem_of_mem_filter hx)).2.2]
+    fun x hx ↦ (h x (List.mem_of_mem_filter hx)).2.2]
   refine Finset.prod_congr rfl fun s _ ↦ ?_
   rw [List.countP_filter]
   split_ifs with hs
@@ -120,26 +131,26 @@ lemma prod_count (h : T.Fits) (p : ℤ → Prop) [DecidablePred p] :
     simp only [Bool.and_eq_true, decide_eq_true_eq] at hx
     exact hs (hx.1 ▸ hx.2.2)
 
-lemma stage_200 (h : T.Fits) (H : T.Hypotheses G) : (filtration H.finite_S).stage 200 = ⊥ :=
+lemma stage_200 (h : T.Sound) (H : T.Lifts G) : (filtration H.finite_S).stage 200 = ⊥ :=
   FiniteFiltration.stage_eq_bot _ fun s hs ↦ by
-    rw [card_gr h H, List.count_eq_zero.2 fun hx ↦ absurd (h.1 _ hx).2.2.2 (by simpa using hs),
+    rw [card_gr h H, List.count_eq_zero.2 fun hx ↦ absurd (h _ hx).2.2.2 (by simpa using hs),
       pow_zero]
 
 /-- *The order*: $`2` to the number of permanent lines. -/
-theorem card_eq (h : T.Fits) (H : T.Hypotheses G) : Nat.card H.S.Group = 2 ^ T.permanents := by
+theorem card_eq (h : T.Sound) (H : T.Lifts G) : Nat.card H.S.Group = 2 ^ T.permanents := by
   rw [(filtration H.finite_S).card_eq_prod (N := 200) (stage_200 h H)]
   refine (Finset.prod_congr rfl fun s _ ↦ ?_).trans ((prod_count h fun _ ↦ True).trans ?_)
   · rw [card_gr h H, ite_eq_left trivial]
   · simp only [and_true, permanents]
 
-/-- *At most $`2^h` multiples of $`2`*, for $`h` doubles. -/
-theorem card_multiples_le (h : T.Fits) (H : T.Hypotheses G) :
-    Nat.card (multiples H.S.Group 2) ≤ 2 ^ T.doubles.length := by
+/-- *At most $`2^m` multiples of $`2`*, for $`m` classes outside the listed filtrations. -/
+theorem card_multiples_le (h : T.Sound) {m : ℕ} (hm : T.permanents = T.lifted + m)
+    (H : T.Lifts G) : Nat.card (multiples H.S.Group 2) ≤ 2 ^ m := by
   have hf : Finite H.S.Group :=
     Nat.finite_of_card_ne_zero (by rw [card_eq h H]; positivity)
-  have h1 : 2 ^ T.rows.countP (fun x ↦ x.2 = .permanent ∧ x.1 ∈ T.lifts) ≤
+  have h1 : 2 ^ T.lifted ≤
       Nat.card (killedBy H.S.Group 2) := by
-    rw [← prod_count h (· ∈ T.lifts)]
+    rw [lifted, ← prod_count h (· ∈ T.lifts)]
     refine (filtration H.finite_S).prod_le_card _ fun s _ ↦ ?_
     split_ifs with hs
     · rw [← card_gr h H, ← AddSubgroup.card_top (G := (filtration H.finite_S).Gr s)]
@@ -156,7 +167,7 @@ theorem card_multiples_le (h : T.Fits) (H : T.Hypotheses G) :
   have h2 := StemSpectralSequence.card_ker_mul_card_range (nsmulAddMonoidHom (α := H.S.Group) 2)
   have h3 : Nat.card (killedBy H.S.Group 2) * Nat.card (multiples H.S.Group 2) =
       2 ^ T.permanents := h2.trans (card_eq h H)
-  rw [h.2, pow_add] at h3
+  rw [hm, pow_add] at h3
   exact Nat.le_of_mul_le_mul_left ((Nat.mul_le_mul_right _ h1).trans h3.le) (by positivity)
 
 /-- *The reader for one tower.* With $`h` doubles in one tower and $`r + 1` classes from the top
@@ -166,17 +177,18 @@ theorem nonempty_addEquiv_of_isTower (h : T.Fits) (ht : FiniteFiltration.IsTower
     (H : T.Hypotheses G) :
     Nonempty (G ≃+ (Fin r → ZMod 2) × ZMod (2 ^ (T.doubles.length + 1))) := by
   obtain ⟨z, hz⟩ := H.tower.exists_ne_zero ht h0 H.raises
-  exact (nonempty_addEquiv_of_tower (by rw [card_eq h H, hr]) (card_multiples_le h H) hz).map
+  exact (nonempty_addEquiv_of_tower (by rw [card_eq h.1 H.toLifts, hr])
+    (card_multiples_le h.1 h.2 H.toLifts) hz).map
     H.equiv.symm.trans
 
 /-- *The reader without doubles*: the group is $`(\mathbb{Z}/2)^N`. -/
 theorem nonempty_addEquiv_of_nil (h : T.Fits) (h0 : T.doubles = []) (H : T.Hypotheses G) :
     Nonempty (G ≃+ (Fin T.permanents → ZMod 2)) := by
-  have hle := card_multiples_le h H
+  have hle := card_multiples_le h.1 h.2 H.toLifts
   rw [h0, List.length_nil, pow_zero] at hle
-  have : Finite H.S.Group := Nat.finite_of_card_ne_zero (by rw [card_eq h H]; positivity)
+  have : Finite H.S.Group := Nat.finite_of_card_ne_zero (by rw [card_eq h.1 H.toLifts]; positivity)
   have : Subsingleton (multiples H.S.Group 2) := Finite.card_le_one_iff_subsingleton.1 hle
-  exact (nonempty_addEquiv_of_card (card_eq h H) fun x ↦
+  exact (nonempty_addEquiv_of_card (card_eq h.1 H.toLifts) fun x ↦
     congrArg Subtype.val (Subsingleton.elim (⟨2 • x, x, rfl⟩ : multiples H.S.Group 2) 0)).map
       H.equiv.symm.trans
 

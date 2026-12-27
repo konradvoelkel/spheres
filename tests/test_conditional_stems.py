@@ -1044,9 +1044,7 @@ def compare_rows(
     """The list `rows<n>` against the table; `own` has our values, by filtration."""
 
     def fate(s: int, to: str, level: int) -> str:
-        if (s in own and to == "[NULL]" and level != 9000) or own.get(
-            s
-        ) == "hit 8":
+        if s in own and to == "[NULL]" and level != 9000:
             return own[s]
         if level == 9000:
             return "permanent"
@@ -1065,35 +1063,54 @@ def compare_rows(
 
 @pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
 def test_the_facts_for_the_stem_98_are_in_the_data_set() -> None:
-    """The rows and the fields of Stem98Two marked as table (TwoPrimary98.lean)."""
+    """The lists of the two cases (TwoPrimary98.lean)."""
     stem, two = data_set()
-    sphere, above = stem("S0", 98), stem("S0", 99)
-    # the class of (98,15) is permanent and not hit in the table; ours: hit by a d_8
-    assert [x[2] for x in sphere if x[0] == 15] == [9000]
-    compare_rows(98, sphere, {15: "hit 8"})
-    # card_in and seven: the open line of the stem 99
+    sphere = stem("S0", 98)
+    text = (
+        ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary98.lean"
+    ).read_text(encoding="utf-8")
+    table = Counter(
+        (
+            s,
+            "permanent"
+            if level == 9000
+            else f"hit {level}"
+            if level < 5000
+            else f"supports {10000 - level}",
+        )
+        for s, _, level, _ in sphere
+    )
+    left = Counter(s for s, _, level, _ in sphere if level == 9000)
+    assert left == Counter([6, 8, 11, 14, 14, 15, 50])
+    for name, s, r in [("Seven", 14, 7), ("Eight", 15, 8)]:
+        block = text[text.index(f"def table98{name} ") :].split("\n\n")[0]
+        ours = Counter(
+            (int(a), f)
+            for a, f in re.findall(
+                r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block
+            )
+        )
+        expected = (
+            table - Counter([(s, "permanent")]) + Counter([(s, f"hit {r}")])
+        )
+        assert ours == expected
+        lifts = re.findall(r"\d+", re.findall("lifts := (.*)", block)[0])
+        assert {int(x) for x in lifts} == set(left - Counter([s])) - {8}
+    # the open differential
     assert [
         (s, b, 10000 - level)
-        for s, b, level, to in above
+        for s, b, level, to in stem("S0", 99)
         if to == "[NULL]" and level != 9000
     ] == [(7, "0", 7)]
-    assert sorted(x[2] for x in above if x[0] == 7) == [9000, 9993, 9997]
-    # lines and detects_f: permanent classes of S/2 with jump 0
-    moore = {(s, b): level for s, b, level, _ in stem("C2", 99)}
-    left = {(s, b) for s, b, level, _ in sphere if level == 9000}
-    assert left == {
-        (6, "0"),
-        (8, "1"),
-        (11, "0"),
-        (14, "0"),
-        (14, "1"),
-        (15, "0"),
-        (50, "0"),
-    }
+    # in S/2 the image of e_0 g A is hit by a d_3, so S/2 does not decide the d_7
+    moore = {(s, b): (level, to) for s, b, level, to in stem("C2", 98)}
+    assert moore[14, "2"] == (3, "1")
+    # lifts: permanent classes of S/2 with jump 0
+    above = {(s, b): level for s, b, level, _ in stem("C2", 99)}
     for s in (6, 11, 14, 50):
         assert two["1", 99, s, "0"] == ("0", 10000)
-        assert moore[s, "0"] == 9000
-    # detects_g: the source and the jump are not named, the jump is at most 7
+        assert above[s, "0"] == 9000
+    # the source and the jump are not named, the jump is at most 7
     assert two["2", 98, 14, "1"] == ("[NULL]", 7)
     # the question that is left open
     assert two["2", 98, 8, "1"] == ("[NULL]", 9997)
@@ -1321,9 +1338,11 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         "Stem109Two.diff_108",
         "Stem109Two.tower",
         "HasOddPart.odd",
-        "Hypotheses.lifts",
+        "Lifts.lifts",
         "Hypotheses.tower",
-        "Hypotheses.two_q",
+        "Lifts.two_q",
+        "Stem98Two",
+        "table98Seven",
         *(f"table{n}" for n in TOP_CELL),
     } <= cards
     # the stems 86 to 106: a field with a type of its own is data, the others are statements
@@ -1338,7 +1357,6 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         ("TwoPrimary102.lean", ["Stem102Two"]),
         ("TwoPrimary96.lean", ["Stem96Two"]),
         ("TwoPrimary86.lean", ["Stem86Two"]),
-        ("TwoPrimary98.lean", ["Stem98Two"]),
         ("TwoPrimary101.lean", ["Stem101Two"]),
     ]:
         shown = {
