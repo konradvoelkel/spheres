@@ -33,7 +33,7 @@ namespace AtlasOfSpheres.Conditional
 open TauCeti
 
 /-- *The first case*, $`d_7(M_1h_2) = e_0gA`. The line (14, hit 7) says this; all others are
-lines of the table. -/
+lines of the table. That `doubles` is empty says nothing: `Lifts` does not use this list. -/
 def table98Seven : TopCellTable where
   stem := 98
   rows := [(6, .permanent), (8, .permanent), (8, .supports 2), (9, .supports 2), (9, .supports 3),

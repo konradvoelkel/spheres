@@ -1230,6 +1230,101 @@ def test_the_lists_for_the_top_cell_are_in_the_data_set(n: int) -> None:
     assert set(lifts) | {s for s, _ in doubles} == set(left)
 
 
+# JStems.lean: our fates for lines the table leaves open, the open lines of the stem above, the
+# lifts and doubles from print or from products with h_0, the first class of the image of J
+J_STEMS = {
+    47: ([], [], [], set(), 20),
+    51: ([], [], [], set(), 25),
+    63: ([], [], [], set(), 26),
+    67: ([(5, 9993, "permanent")], [], [], {(5, 1)}, 33),
+    83: ([(5, 9991, "permanent")], [], [], {(5, 1)}, 41),
+    87: (
+        [
+            (5, 9989, "permanent"),
+            (7, 9993, "permanent"),
+            (10, 9996, "supports 6"),
+        ],
+        [],
+        [5],
+        {(7, 2)},
+        41,
+    ),
+    95: (
+        [(5, 9989, "permanent"), (9, 9993, "permanent")],
+        [(5, 11), (8, 3)],
+        [],
+        set(),
+        43,
+    ),
+}
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+@pytest.mark.parametrize("n", J_STEMS)
+def test_the_lists_with_the_image_of_j_are_in_the_data_set(n: int) -> None:
+    """The tables of JStems.lean."""
+    stem, two = data_set()
+    own, above, printed, more, start = J_STEMS[n]
+    text = (
+        ROOT / "lean/AtlasOfSpheres/Theory/Conditional/JStems.lean"
+    ).read_text(encoding="utf-8")
+    block = text[text.index(f"def jTable{n} ") :].split("\n\n")[0]
+    rows = Counter(
+        (int(s), f)
+        for s, f in re.findall(
+            r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block
+        )
+    )
+
+    def numbers(field: str) -> list[int]:
+        line = re.findall(rf"{field} := (.*)", block)[0]
+        return [int(x) for x in re.findall(r"\d+", line)]
+
+    def fate(s: int, level: int, to: str) -> str:
+        for x in own:
+            if to == "[NULL]" and x[:2] == (s, level):
+                return x[2]
+        if level == 9000:
+            return "permanent"
+        assert to != "[NULL]"
+        return f"hit {level}" if level < 5000 else f"supports {10000 - level}"
+
+    assert rows == Counter(
+        (s, fate(s, level, to)) for s, _, level, to in stem("S0", n)
+    )
+    assert [
+        (s, 10000 - level)
+        for s, _, level, to in stem("S0", n + 1)
+        if to == "[NULL]" and 5000 < level != 9000
+    ] == above
+    left = Counter({s: k for (s, f), k in rows.items() if f == "permanent"})
+    reached = Counter(
+        s
+        for (cell, m, s, _), (_, level) in two.items()
+        if (cell, m) == ("2", n) and level < 5000
+    )
+    for s in numbers("lifts"):
+        assert s in printed or reached[s] == left[s]
+    length = numbers("length")[0]
+    assert numbers("start") == [start]
+    assert [s for s in sorted(left) if s >= start] == list(
+        range(start, start + length)
+    )
+    steps = {
+        (s, 10000 - level)
+        for (cell, m, s, _), (_, level) in two.items()
+        if (cell, m) == ("2", n) and level > 5000
+    }
+    # the image of J is one tower in the table too; Lean does not use it
+    assert {x for x in steps if x[0] >= start} == {
+        (s, 1) for s in range(start, start + length - 1)
+    }
+    if n != 95:
+        flat = numbers("doubles")
+        doubles = set(zip(flat[::2], flat[1::2], strict=True))
+        assert doubles == {x for x in steps if x[0] < start} | more
+
+
 def test_the_whole_stems_have_the_statements_of_the_entries() -> None:
     """The conclusions in WholeStems.lean are those of ClassicalStable/Entries.lean."""
     folder = ROOT / "lean/AtlasOfSpheres"
@@ -1251,6 +1346,15 @@ def test_the_whole_stems_have_the_statements_of_the_entries() -> None:
     for n in (86, 93, 94, 96, 102):
         assert conclusion(whole, f"stableStem_{n}") == conclusion(
             entries, f"classical_stable_pi_{n} :"
+        )
+    second = (folder / "Theory/Conditional/JStems.lean").read_text(
+        encoding="utf-8"
+    )
+    for n, source in [(51, "iwx"), (83, "bix"), (87, "iwx_2023")]:
+        name = f"classical_stable_pi_{n}_{source}"
+        assert name in second
+        assert conclusion(second, f"stableStem_{n} ") == conclusion(
+            entries, f"{name} :"
         )
     top = (folder / "Theory/Conditional/TopCellStems.lean").read_text(
         encoding="utf-8"
@@ -1344,6 +1448,8 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         "Stem98Two",
         "table98Seven",
         *(f"table{n}" for n in TOP_CELL),
+        *(f"jTable{n}" for n in J_STEMS),
+        "Splitting.e_injective",
     } <= cards
     # the stems 86 to 106: a field with a type of its own is data, the others are statements
     for file, structures in [

@@ -37,9 +37,9 @@ structure ChainsFit (T : TopCellTable) (cs : List (List ℤ × ℤ)) : Prop exte
   target : ∀ k, (hk : k < T.doubles.length) →
     (cs.getD 0 ([], 0)).1[k + 1]? = some (T.doubles[k].1 + T.doubles[k].2)
 
-/-- *The hypotheses hold in a model.* -/
-theorem exists_model {T : TopCellTable} {cs : List (List ℤ × ℤ)} (h : T.ChainsFit cs) :
-    Nonempty (T.Hypotheses (Model cs)) := ⟨{
+/-- The hypotheses in a model. -/
+def modelHypotheses {T : TopCellTable} {cs : List (List ℤ × ℤ)} (h : T.ChainsFit cs) :
+    T.Hypotheses (Model cs) where
   S := h.sphere T.stem
   finite_S := h.isFinite T.stem
   equiv := AddEquiv.refl _
@@ -61,7 +61,11 @@ theorem exists_model {T : TopCellTable} {cs : List (List ℤ × ℤ)} (h : T.Cha
       double_not_mem := fun k hk h1 ↦ unit_not_mem h.ok (h.target k hk)
         ((congrArg (· ∈ h.filt.stage _) (two_nsmul_unit (0, k))).mp ((h.stage_iff T.stem).1 h1))
       next := fun k hk _ ↦ (congrArg (· ∈ (filtration (h.isFinite T.stem)).stage _)
-        (sub_eq_zero.2 (two_nsmul_unit (cs := cs) (0, k)))).mpr (zero_mem _) } }⟩
+        (sub_eq_zero.2 (two_nsmul_unit (cs := cs) (0, k)))).mpr (zero_mem _) }
+
+/-- *The hypotheses hold in a model.* -/
+theorem exists_model {T : TopCellTable} {cs : List (List ℤ × ℤ)} (h : T.ChainsFit cs) :
+    Nonempty (T.Hypotheses (Model cs)) := ⟨modelHypotheses h⟩
 
 end TopCellTable
 

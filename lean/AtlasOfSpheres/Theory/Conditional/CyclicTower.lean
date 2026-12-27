@@ -138,15 +138,17 @@ def IsTower (L : List (ℤ × ℤ)) : Prop :=
 instance (L : List (ℤ × ℤ)) : Decidable (IsTower L) :=
   inferInstanceAs (Decidable (List.IsChain _ L))
 
-/-- *A tower of $`h` steps gives an element $`z` with $`2^hz \neq 0`.* The hypothesis `h2` says that
-$`2` raises the filtration; it holds in every Adams spectral sequence at $`2`.
+/-- *A tower of $`h` steps gives an element $`z` with $`2^hz` in no higher filtration than the last
+row says.* The rows are linked: each begins where the one before it ends, and the doubles of the
+elements above its source lie above its target.
 
 Proof: $`2^kz_0` has the class of $`z_k`, by induction. The two differ by an element of
-$`F^{s + 1}`, and the double of that lies in $`F^{s + 2}`, above the target of a row of jump
-$`1`. -/
-theorem Tower.exists_ne_zero {F : FiniteFiltration G} {L : List (ℤ × ℤ)} (t : F.Tower L)
-    (hL : IsTower L) (h0 : L ≠ []) (h2 : ∀ s, ∀ x ∈ F.stage s, 2 • x ∈ F.stage (s + 1)) :
-    ∃ z : G, 2 ^ L.length • z ≠ 0 := by
+$`F^{s + 1}`, whose double lies above the target of the row. -/
+theorem Tower.exists_not_mem {F : FiniteFiltration G} {L : List (ℤ × ℤ)} (t : F.Tower L)
+    (hL : L.IsChain fun x y ↦
+      y.1 = x.1 + x.2 ∧ ∀ g ∈ F.stage (y.1 + 1), 2 • g ∈ F.stage (y.1 + y.2 + 1))
+    (h0 : L ≠ []) :
+    ∃ z : G, 2 ^ L.length • z ∉ F.stage ((L.getLast h0).1 + (L.getLast h0).2 + 1) := by
   have hlen : 0 < L.length := List.length_pos_iff.2 h0
   have hchain := List.isChain_iff_getElem.1 hL
   have key : ∀ k (hk : k < L.length),
@@ -159,16 +161,27 @@ theorem Tower.exists_ne_zero {F : FiniteFiltration G} {L : List (ℤ × ℤ)} (t
       obtain ⟨h3, h4⟩ := hchain k hk
       have h5 := ih (by lia)
       rw [← h3] at h5
-      have h6 := h2 _ _ (add_mem h5 (t.next k hk h3))
-      rw [h4]
+      have h6 := h4 _ (add_mem h5 (t.next k hk h3))
       convert h6 using 1
       rw [pow_succ, mul_nsmul]
       simp only [smul_sub, smul_add]
       abel
   refine ⟨t.z 0, fun hz ↦ ?_⟩
   have h7 := key (L.length - 1) (by lia)
-  rw [Nat.sub_add_cancel hlen, hz, zero_sub, neg_mem_iff] at h7
-  exact t.double_not_mem _ (by lia) h7
+  rw [List.getLast_eq_getElem] at hz
+  rw [Nat.sub_add_cancel hlen] at h7
+  refine t.double_not_mem (L.length - 1) (by lia) ?_
+  simpa using sub_mem hz h7
+
+/-- *A tower of $`h` steps gives an element $`z` with $`2^hz \neq 0`.* The hypothesis `h2` says that
+$`2` raises the filtration; it holds in every Adams spectral sequence at $`2`. -/
+theorem Tower.exists_ne_zero {F : FiniteFiltration G} {L : List (ℤ × ℤ)} (t : F.Tower L)
+    (hL : IsTower L) (h0 : L ≠ []) (h2 : ∀ s, ∀ x ∈ F.stage s, 2 • x ∈ F.stage (s + 1)) :
+    ∃ z : G, 2 ^ L.length • z ≠ 0 := by
+  obtain ⟨z, hz⟩ := t.exists_not_mem (hL.imp fun x y h ↦ ⟨h.1, fun g hg ↦ by
+    rw [h.2]
+    exact h2 _ g hg⟩) h0
+  exact ⟨z, fun h ↦ hz (h ▸ zero_mem _)⟩
 
 end FiniteFiltration
 
