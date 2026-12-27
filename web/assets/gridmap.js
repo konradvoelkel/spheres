@@ -29,6 +29,11 @@ export function zoomAbout(v, f, px, py, minZ, maxZ = MAX_Z) {
   return { z, tx: px - ((px - v.tx) * z) / v.z, ty: py - ((py - v.ty) * z) / v.z };
 }
 
+/** The zoom that the stripes and the frame of the marks are drawn for (`--z`, 12-grid-map.css): the nearest power of 2.
+ *  The browser computes the style of every element in the grid anew when it changes, 0.3 s for the unstable groups, so
+ *  it must not follow each frame of a zoom. */
+export const markZoom = (z) => 2 ** Math.round(Math.log2(z));
+
 /** Show every n-th ruler label so that labels at least `min` px apart stay legible. */
 export const rulerStep = (gap, z, min) => Math.max(1, Math.ceil(min / Math.max(gap * z, 0.001)));
 
@@ -109,6 +114,7 @@ class GridMap {
   #planned = 0;
   #flight = 0;
   #drawnZ = null;
+  #marksFor = null;
   #started = false;
   /** Draws the next part of a large grid, and says whether there was any (set by the explorer). */
   grow = () => false;
@@ -256,9 +262,12 @@ class GridMap {
     this.rows.draw(ty, z, world.h);
     if (z === this.#drawnZ) return;
     this.#drawnZ = z;
-    this.wrap.classList.toggle("far", z < FAR);
-    this.key.hidden = z >= FAR;
-    this.wrap.style.setProperty("--z", String(z));
+    const far = z < FAR;
+    this.wrap.classList.toggle("far", far);
+    this.key.hidden = !far;
+    if (!far || markZoom(z) === this.#marksFor) return;
+    this.#marksFor = markZoom(z);
+    this.wrap.style.setProperty("--z", String(this.#marksFor));
   }
 
   /** Go to a view with the next frame; true if it is another one. */

@@ -745,11 +745,7 @@ test("a cell without a value is framed too when it is selected", async ({ page }
   await expect(page.locator("#drawer")).toBeVisible();
 });
 
-test("a copied formula pastes as TeX; the drawer leads down to its notes", async ({
-  page,
-  baseURL,
-  browserName,
-}) => {
+test("a copied formula pastes as TeX; the drawer leads down to its notes", async ({ page, baseURL, browserName }) => {
   test.skip(browserName !== "chromium", ONLY_CHROMIUM);
   const w = watch(page, baseURL);
   await page.goto("/classical-stable/t/toda_stable_stems/");
