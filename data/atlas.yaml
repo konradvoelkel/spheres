@@ -68935,6 +68935,8 @@ problems:
     status: open
     statement: >-
       Let $\alpha$ be an element of weight $w$ in the 2-completed stable stems over $\mathbb{R}$, and $\varepsilon=-\langle-1\rangle$. If $(1-\varepsilon)\alpha$ is not zero, is $w$ even? If so, two usual conventions for the sign in products give the same ring.
+    remaining: >-
+      All of it. The search of the authors found no counterexample; we did not search for later work.
     history:
       - {date: 2024, event: 'conjectured by Dugger, Dundas, Isaksen and Østvær, after a search in a large range', ref: DuggerDundasIsaksenOstvaer2024, locator: 'Conjecture (p. 5)'}
     about: [atlas: motivic_stable]

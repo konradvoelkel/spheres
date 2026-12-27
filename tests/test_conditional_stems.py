@@ -2063,12 +2063,17 @@ def test_the_bounds_for_the_orders_contain_those_of_the_atlas() -> None:
     better = {}
     for n, (low, high) in ranges.items():
         if n in table:
-            assert table[n][0] <= settled[n][0] <= low, n
-            assert high <= settled[n][1] <= table[n][1], n
-            assert low <= capped[n][0] <= capped[n][1] == high, n
-            if low < capped[n][0]:
-                better[n] = (low, capped[n][0])
-    assert better == {100: (5, 6), 107: (6, 7), 117: (4, 5), 121: (3, 7)}
+            assert table[n][0] <= settled[n][0] <= capped[n][0] <= low, n
+            assert high <= capped[n][1] <= settled[n][1] <= table[n][1], n
+            if capped[n] != (low, high):
+                better[n] = (capped[n], (low, high))
+    # the five differentials of research/stems-push.md §22 are not among the hypotheses
+    assert better == {
+        113: ((7, 10), (7, 8)),
+        114: ((6, 11), (6, 8)),
+        115: ((12, 14), (12, 13)),
+        124: ((5, 7), (6, 7)),
+    }
     # §25 has the stems without a theorem on the group
     note = (ROOT / "research/conditional-stems.md").read_text(encoding="utf-8")
     rows = re.findall(
