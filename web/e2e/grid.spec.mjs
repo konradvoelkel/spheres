@@ -409,7 +409,7 @@ test(
     await expect(page.locator("#drawer")).toBeHidden();
     // the whole grid: zoomed out, the cells are marks
     await page.getByRole("button", { name: "Show the whole grid" }).click();
-    await expect(map).toHaveClass(/\bfar\b/);
+    await page.waitForSelector(".gridwrap.map.far"); // not `expect`, which holds up the flight in Firefox and WebKit
     // a key says what the marks mean; a group known at one prime only is not marked like a whole one
     await expect(page.locator(".map-key")).toContainText("only a part of the group");
     const ground = (selector) =>
@@ -803,7 +803,7 @@ test("a browser that refuses to change the address (Safari after 100 changes) st
 // and base, was read this way once (2026-12-27); here some of each atlas's first page.
 test("the panel of a cell: no word of the program, and every link leads somewhere", async ({ page, baseURL }) => {
   test.skip(LIVE, "reads the built pages from the disk");
-  test.setTimeout(120_000);
+  test.setTimeout(300_000); // WebKit; Chromium takes half a minute
   const w = watch(page, baseURL);
   const links = new Set();
   const atlases = JSON.parse(readFileSync("dist/atlas.json", "utf8")).atlases.map((a) => `/${a.path}/`);
@@ -842,5 +842,5 @@ test("the panel of a cell: no word of the program, and every link leads somewher
   });
   expect(links.size).toBeGreaterThan(500);
   expect(dead).toEqual([]);
-  expect(w.errors.filter((e) => !e.includes("downloadable font"))).toEqual([]); // Firefox: cut off by the next page
+  expect(w.errors).toEqual([]);
 });
