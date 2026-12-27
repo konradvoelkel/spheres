@@ -81,16 +81,6 @@ def modelHypotheses {T : TopCellTable} {cs : List (List ℤ × ℤ)} (h : T.Chai
 theorem exists_model {T : TopCellTable} {cs : List (List ℤ × ℤ)} (h : T.ChainsFit cs) :
     Nonempty (T.Hypotheses (Model cs)) := ⟨modelHypotheses h⟩
 
-/-- *The hypotheses with one more element hold in a model*: the element is a unit vector. -/
-theorem exists_model_plus {T : TopCellTable} {cs : List (List ℤ × ℤ)} (h : T.ChainsFit cs) {t : ℕ}
-    (i : ℕ) (hi : (cs.getD i ([], 0)).1[0]? = some (t : ℤ)) (h2 : 2 • unit cs (i, 0) = 0) :
-    Nonempty (T.HypothesesPlus t (Model cs)) :=
-  ⟨{ toHypotheses := modelHypotheses h
-     u := unit cs (i, 0)
-     u_mem := (h.stage_iff T.stem).2 (unit_mem h.ok hi)
-     u_not_mem := fun h1 ↦ unit_not_mem h.ok hi ((h.stage_iff T.stem).1 h1)
-     two_u := h2 }⟩
-
 end TopCellTable
 
 end AtlasOfSpheres.Conditional

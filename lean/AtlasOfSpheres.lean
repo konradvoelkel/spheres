@@ -80,9 +80,6 @@ import AtlasOfSpheres.Theory.Conditional.TopCell
 import AtlasOfSpheres.Theory.Conditional.TopCellModel
 import AtlasOfSpheres.Theory.Conditional.TopCellStems
 import AtlasOfSpheres.Theory.Conditional.TopCellStemsLow
-import AtlasOfSpheres.Theory.Conditional.TopCellStemsTo31
-import AtlasOfSpheres.Theory.Conditional.TopCellStemsTo62
-import AtlasOfSpheres.Theory.Conditional.TopCellStemsTo89
 import AtlasOfSpheres.Theory.Conditional.JSummand
 import AtlasOfSpheres.Theory.Conditional.JSummandModel
 import AtlasOfSpheres.Theory.Conditional.JStems
@@ -122,6 +119,7 @@ import AtlasOfSpheres.Theory.Conditional.TwoPrimary96Model
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary98
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary98Model
 import AtlasOfSpheres.Theory.Conditional.WholeStems
+import AtlasOfSpheres.Theory.Conditional.WholeStemsLow
 import AtlasOfSpheres.Theory.Steenrod.MotivicBitCheck
 import AtlasOfSpheres.Theory.Steenrod.MotivicBitData
 import AtlasOfSpheres.Theory.Steenrod.MotivicBitExt

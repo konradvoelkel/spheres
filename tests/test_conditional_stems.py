@@ -1229,8 +1229,8 @@ def test_the_lists_for_the_top_cell_are_in_the_data_set(n: int) -> None:
     )
     for s in lifts:
         if s in printed:
-            jump = {68: 6, 77: 5, 90: 2}[n]
-            assert two["2", n, s, "0"] == ("[NULL]", 10000 - jump)
+            base, jump = {68: ("0,1", 6), 77: ("0", 5), 90: ("0", 2)}[n]
+            assert two["2", n, s, base] == ("[NULL]", 10000 - jump)
         else:
             gone = [x for x in own if x[0] == s and x[1] == 9000]
             assert reached[s] == left[s] + len(gone)
@@ -1344,96 +1344,6 @@ J_STEMS = {
         43,
     ),
 }
-
-# files, stems, and the filtrations with one more element killed by 2 (`HypothesesPlus`)
-LOW_STEMS = [
-    ("TopCellStemsTo31", [n for n in range(1, 32) if n != 23], {15: 5}),
-    (
-        "TopCellStemsTo62",
-        [n for n in range(32, 63) if n not in (45, 47, 51)],
-        {},
-    ),
-    ("TopCellStemsTo89", [64, 65, 75, 76, 84, 88, 89], {88: 8}),
-]
-
-
-@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
-@pytest.mark.parametrize(("file", "stems", "plus"), LOW_STEMS)
-def test_the_low_stems_are_in_the_data_set(
-    file: str, stems: list[int], plus: dict[int, int]
-) -> None:
-    """All lists of a file; here the tables have the length of all differentials."""
-    folder = Path(os.environ["LWX_DIR"])
-
-    def lines(name: str) -> list[dict[str, str]]:
-        raw = (folder / name).read_bytes()
-        text = raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8-sig")
-        return list(csv.DictReader(io.StringIO(text)))
-
-    sphere: dict[int, list[tuple[int, str, int, str]]] = {}
-    for r in lines("S0_AdamsE2_ss.csv"):
-        sphere.setdefault(int(r["stem"]), []).append(
-            (int(r["s"]), r["base"], int(r["level"]), r["diff"])
-        )
-    two: dict[int, dict[tuple[int, str], tuple[str, int]]] = {}
-    for r in lines("cofseq_S0__C2__S0.csv"):
-        if r["iC"] == "2":
-            two.setdefault(int(r["stem"]), {})[int(r["s"]), r["base"]] = (
-                r["diff"],
-                int(r["level"]),
-            )
-    text = (
-        ROOT / f"lean/AtlasOfSpheres/Theory/Conditional/{file}.lean"
-    ).read_text(encoding="utf-8")
-    assert [
-        int(n) for n in re.findall(r"^def table(\d+) ", text, re.M)
-    ] == stems
-    for n in stems:
-        block = text[text.index(f"def table{n} ") :].split("\n\n")[0]
-        table = sphere.get(n, [])
-        for _, _, level, to in table + sphere.get(n + 1, []):
-            assert to != "[NULL]" or level == 9000 or level < 5000
-        rows = Counter(
-            (int(s), f)
-            for s, f in re.findall(
-                r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block
-            )
-        )
-        assert rows == Counter(
-            (
-                s,
-                "permanent"
-                if level == 9000
-                else f"hit {level}"
-                if level < 5000
-                else f"supports {10000 - level}",
-            )
-            for s, _, level, _ in table
-        )
-        left = {s for (s, f) in rows if f == "permanent"}
-        here = two.get(n, {})
-        reached = Counter(s for (s, _), (_, v) in here.items() if v < 5000)
-        lifts = re.findall(r"lifts := \[(.*)\]", block)[0]
-        assert [int(x) for x in re.findall(r"\d+", lifts)] == sorted(
-            s for s in left if reached[s] == rows[s, "permanent"]
-        )
-        part = [s for s in left if 0 < reached[s] < rows[s, "permanent"]]
-        assert part == ([plus[n]] if n in plus else [])
-        assert (f"table{n}.HypothesesPlus" in text) == (n in plus)
-        if n in plus:
-            assert f"table{n}.HypothesesPlus {plus[n]} " in text
-        steps = sorted((k, v) for k, v in here.items() if v[1] > 5000)
-        doubles = re.findall(r"doubles := \[(.*)\]", block)[0]
-        assert [
-            (int(a), int(b))
-            for a, b in re.findall(r"\((\d+), (\d+)\)", doubles)
-        ] == [(s, 10000 - level) for (s, _), (_, level) in steps]
-        # one tower: a target is a class that is left, and the source of the next line
-        fates = {(s, b): level for s, b, level, _ in table}
-        ends = [(s + 10000 - level, to) for (s, _), (to, level) in steps]
-        assert all(fates[x] == 9000 for x in ends)
-        assert ends[:-1] == [k for k, _ in steps[1:]]
-
 
 # lifts: filtration and base of the lines from the top cell; doubles: base and filtration of both ends
 TWO_TOWERS = {
@@ -1655,18 +1565,21 @@ def test_the_whole_stems_have_the_statements_of_the_entries() -> None:
         assert conclusion(text, f"stableStem_{n}") == conclusion(
             tables, f"iwx_stable_stems_20_90.k{n} :"
         )
-    for file, stems, _ in LOW_STEMS:
-        text = (folder / f"Theory/Conditional/{file}.lean").read_text(
-            encoding="utf-8"
+    # the stems whose 2-primary group is in CompleteStems.lean
+    text = (folder / "Theory/Conditional/WholeStemsLow.lean").read_text(
+        encoding="utf-8"
+    )
+    complete = COMPLETE.read_text(encoding="utf-8")
+    low = re.findall(r"^theorem stableStem_(\d+) ", text, re.M)
+    assert low == re.findall(r"^theorem twoPrimary_stem(\d+) ", complete, re.M)
+    assert len(low) == 65
+    for n in low:
+        name = re.findall(
+            rf"whole stem \$`{n}`\*, the statement\s+of\s+`(.*?)`", text
+        )[0]
+        assert conclusion(text, f"stableStem_{n} ") == conclusion(
+            entries if name.startswith("classical") else tables, f"{name} :"
         )
-        for n in stems:
-            name = re.findall(
-                rf"whole stem \$`{n}`\*, the statement\s+of\s+`(.*?)`", text
-            )[0]
-            source = entries if name.startswith("classical") else tables
-            assert conclusion(text, f"stableStem_{n}") == conclusion(
-                source, f"{name} :"
-            )
     text = (folder / "Theory/Conditional/TwoPrimary71.lean").read_text(
         encoding="utf-8"
     )

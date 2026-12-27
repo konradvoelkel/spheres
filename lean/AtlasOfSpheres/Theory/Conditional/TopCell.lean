@@ -223,30 +223,6 @@ theorem nonempty_addEquiv_of_isTower (h : T.Fits) (ht : FiniteFiltration.IsTower
     (card_multiples_le h.1 h.2 H.toLifts) hz).map
     H.equiv.symm.trans
 
-/-- *All lists are right, and one more element is known that is killed by $`2`*: in filtration $`t`,
-where only some of the classes come from the top cell. -/
-structure HypothesesPlus (T : TopCellTable) (t : ℕ) (G : Type*) [AddCommGroup G] extends
-    T.Hypotheses G where
-  /-- The element. -/
-  u : S.Group
-  /-- Its filtration. -/
-  u_mem : u ∈ (filtration finite_S).stage t
-  /-- Its filtration is not higher. -/
-  u_not_mem : u ∉ (filtration finite_S).stage (t + 1)
-  /-- *It is killed by $`2`* (table). -/
-  two_u : 2 • u = 0
-
-/-- *The reader for one tower and one more element killed by $`2`.* -/
-theorem nonempty_addEquiv_of_isTower_plus (h : T.Sound) {t : ℕ}
-    (hm : T.permanents = T.lifted + 1 + T.doubles.length) (h1 : (t : ℤ) ∉ T.lifts) (h2 : t < 200)
-    (ht : FiniteFiltration.IsTower T.doubles) (h0 : T.doubles ≠ []) {r : ℕ}
-    (hr : T.permanents = r + T.doubles.length + 1) (H : T.HypothesesPlus t G) :
-    Nonempty (G ≃+ (Fin r → ZMod 2) × ZMod (2 ^ (T.doubles.length + 1))) := by
-  obtain ⟨z, hz⟩ := H.tower.exists_ne_zero ht h0 H.raises
-  exact (nonempty_addEquiv_of_tower (by rw [card_eq h H.toLifts, hr])
-    (card_multiples_le_of_mem h hm H.toLifts h1 h2 H.u_mem H.u_not_mem H.two_u) hz).map
-    H.equiv.symm.trans
-
 /-- *The reader without doubles*: the group is $`(\mathbb{Z}/2)^N`. -/
 theorem nonempty_addEquiv_of_nil (h : T.Fits) (h0 : T.doubles = []) (H : T.Hypotheses G) :
     Nonempty (G ≃+ (Fin T.permanents → ZMod 2)) := by

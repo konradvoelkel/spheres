@@ -1,5 +1,6 @@
 import AtlasOfSpheres.Theory.Conditional.MapModel
-import AtlasOfSpheres.Theory.Conditional.TopCellStemsTo31
+import AtlasOfSpheres.Theory.Conditional.TopCellModel
+import AtlasOfSpheres.Theory.Conditional.WholeStemsLow
 
 /-!
 # Conditional: the stems 66, 68, 69, 72, 73, 77 and 80
