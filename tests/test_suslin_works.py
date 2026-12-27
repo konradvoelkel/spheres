@@ -106,7 +106,10 @@ def test_three_by_three() -> None:
 
 
 def test_characteristic_number_of_a_quadric() -> None:
-    """s_d = 2(d + 2 - 2^d): not divisible by 4 for d = 2^(n-1) - 1."""
+    """Not divisible by 4 for d = 2^(n-1) - 1.
+
+    s_d = 2(d + 2 - 2^d) for the tangent bundle, minus this for the normal one.
+    """
     for n in range(2, 8):
         d = 2 ** (n - 1) - 1
         assert 2 * (d + 2 - 2**d) == 2 * (
