@@ -263,10 +263,12 @@ def motivicPiGrpMap {X Y : MotSpaceFtOn S} (f : X ⟶ Y) (n w : ℕ) :
   (nisSheafify S AddGrpCat.{u}).map
     (Functor.whiskerRight (MotSpaceFtOn.motivicPiPresheafMap f n w) GrpCat.toAddGrp)
 
+/-- The identity of a space induces the identity on the homotopy sheaves. -/
 lemma motivicPiGrpMap_id (X : MotSpaceFtOn S) (n w : ℕ) : motivicPiGrpMap (𝟙 X) n w = 𝟙 _ := by
   rw [motivicPiGrpMap, MotSpaceFtOn.motivicPiPresheafMap_id, Functor.whiskerRight_id']
   exact CategoryTheory.Functor.map_id _ _
 
+/-- The map on the homotopy sheaves is compatible with composition. -/
 lemma motivicPiGrpMap_comp {X Y Z : MotSpaceFtOn S} (f : X ⟶ Y) (g : Y ⟶ Z) (n w : ℕ) :
     motivicPiGrpMap (f ≫ g) n w = motivicPiGrpMap f n w ≫ motivicPiGrpMap g n w := by
   rw [motivicPiGrpMap, MotSpaceFtOn.motivicPiPresheafMap_comp, Functor.whiskerRight_comp]

@@ -49,12 +49,12 @@ def gmLoopsMap {P Q : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (φ : P ⟶ Q) : gmLoop
   app V := GrpCat.ofHom
     (((φ.app (op ((SmFtSite.gmProd S).obj V.unop))).hom.comp (Subgroup.subtype _)).codRestrict _
       fun x ↦ MonoidHom.mem_ker.2
-        ((congrArg (fun g ↦ g.hom x.1)
+        ((congrArg (fun g ↦ g.hom x.val)
           (φ.naturality ((SmFtSite.gmUnit S).app V.unop).op)).symm.trans
-          ((congrArg (φ.app V).hom (MonoidHom.mem_ker.1 x.2)).trans (map_one _))))
+          ((congrArg (φ.app V).hom (MonoidHom.mem_ker.1 x.property)).trans (map_one _))))
   naturality V W f := by
     ext x
-    exact Subtype.ext (congrArg (fun g ↦ g.hom x.1)
+    exact Subtype.ext (congrArg (fun g ↦ g.hom x.val)
       (φ.naturality ((SmFtSite.gmProd S).map f.unop).op))
 
 /-- The iterated `𝔾ₘ`-loops of a map of presheaves of groups. -/
@@ -63,10 +63,12 @@ def gmLoopsIterMap : ∀ (w : ℕ) {P Q : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (_ 
   | 0, _, _, φ => φ
   | w + 1, _, _, φ => gmLoopsIterMap w (gmLoopsMap φ)
 
+/-- The $`\mathbb{G}_m`-loops of the identity are the identity. -/
 lemma gmLoopsMap_id (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) : gmLoopsMap (𝟙 P) = 𝟙 _ := by
   ext V x
   rfl
 
+/-- The $`\mathbb{G}_m`-loops are compatible with composition. -/
 lemma gmLoopsMap_comp {P Q R : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (φ : P ⟶ Q) (ψ : Q ⟶ R) :
     gmLoopsMap (φ ≫ ψ) = gmLoopsMap φ ≫ gmLoopsMap ψ := by
   ext V x
@@ -76,12 +78,14 @@ instance {P Q : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (φ : P ⟶ Q) [IsIso φ] : I
   ⟨gmLoopsMap (inv φ), by rw [← gmLoopsMap_comp, IsIso.hom_inv_id, gmLoopsMap_id],
     by rw [← gmLoopsMap_comp, IsIso.inv_hom_id, gmLoopsMap_id]⟩
 
+/-- The iterated $`\mathbb{G}_m`-loops are compatible with composition. -/
 lemma gmLoopsIterMap_comp : ∀ (w : ℕ) {P Q R : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (φ : P ⟶ Q)
     (ψ : Q ⟶ R), gmLoopsIterMap w (φ ≫ ψ) = gmLoopsIterMap w φ ≫ gmLoopsIterMap w ψ
   | 0, _, _, _, _, _ => rfl
   | w + 1, _, _, _, φ, ψ =>
     (congrArg (gmLoopsIterMap w) (gmLoopsMap_comp φ ψ)).trans (gmLoopsIterMap_comp w _ _)
 
+/-- The iterated $`\mathbb{G}_m`-loops of the identity are the identity. -/
 lemma gmLoopsIterMap_id : ∀ (w : ℕ) (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}),
     gmLoopsIterMap w (𝟙 P) = 𝟙 _
   | 0, _ => rfl
