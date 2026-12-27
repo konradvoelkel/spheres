@@ -70096,9 +70096,6 @@ problems:
     title: Even weights and the motivic sign
     status: open
     statement: >-
-      Let $\alpha$ be an element of weight $w$ in the 2-completed stable stems over $\mathbb{R}$, and $\varepsilon=-\langle-1\rangle$. If $(1-\varepsilon)\alpha$ is not zero, is $w$ even? If so, two usual conventions for the sign in products give the same ring.
-    remaining: >-
-      All of it. The search of the authors found no counterexample; we did not search for later work.
       Let $\alpha$ be an element of weight $w$ in the 2-completed stable stems over $\mathbb{R}$, and $\varepsilon=-\langle-1\rangle$. If $(1-\varepsilon)\alpha$ is not zero, is $w$ even? If so, two usual conventions for the sign in products give the same ring (our conclusion). Over $\mathbb{C}$ the statement is false: $\tau\nu$ has weight 1, and $(1-\varepsilon)\tau\nu=2\tau\nu$ is not zero.
     remaining: 'All of it. The search of the authors found no counterexample; we did not search for later work.'
     history:
@@ -71272,7 +71269,7 @@ errata:
     kind: error
     title: 'Golasiński–Mukai 2004: the Gottlieb group $G_{18}(S^{10})$'
     statement: >-
-      The paper gives $G_{18}(S^{10})=\{\varepsilon_{10}\}\cong\mathbb{Z}/2$, because $[\iota_n,\bar\nu_n]=[\iota_n,\eta_n\sigma_{n+1}]\neq0$ for all $n\equiv2$ modulo 8, $n\geq10$. By Toda's tables this product is zero for $n=10$, so the group is all of $\pi_{18}(S^{10})\cong(\mathbb{Z}/2)^2$.
+      The paper gives $G_{18}(S^{10})=\{\varepsilon_{10}\}\cong\mathbb{Z}/2$, because $[\iota_n,\bar\nu_n]=[\iota_n,\eta_n\sigma_{n+1}]\neq0$ for all $n\equiv2$ modulo 8, $n\geq10$. By Toda's tables this product is zero for $n=10$, so the group is all of $\pi_{18}(S^{10})\cong(\mathbb{Z}/2)^2$. The table of Mukai (2008) repeats the mistake: it gives the order 2 for both products and all $n\equiv2$ modulo 8, $n\geq10$.
     correction:
       ref: GolasinskiMukai2004
       place: 'Proposition 6.2 (p. 29), the line before it on p. 28, and the table on p. 34, row $k=8$, column $n=10$'
@@ -71280,6 +71277,7 @@ errata:
       correct: '$\pi_{18}(S^{10})=\{\bar\nu_{10},\varepsilon_{10}\}\cong(\mathbb{Z}/2)^2$; the general statement can only start at $n=18$'
     sources:
       - {ref: GolasinskiMukai2004, locator: 'pp. 28–29 and the table on p. 34', says: 'the product is non-zero for all $n\equiv2$ modulo 8, $n\geq10$, cited from a memoir of Mahowald'}
+      - {ref: Mukai2008, locator: 'Table 1 (p. 356), rows $\eta\sigma$ and $\bar\nu$, column 2', says: 'order 2, with no exception'}
       - {ref: Toda1962, locator: 'Theorem 12.17 (p. 155)', says: '$\pi_{27}(S^{10})$ and $\pi_{28}(S^{11})$ have the same three generators of order 2, $\sigma_n\eta_{n+7}\mu_{n+8}$, $\nu_n\kappa_{n+3}$ and $\bar\mu_n$'}
     resolution:
       state: resolved

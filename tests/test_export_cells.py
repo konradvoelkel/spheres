@@ -260,7 +260,7 @@ def test_groups_as_numbers_and_the_table(real: dict[str, Any]) -> None:
         2,
     ]
     # known only rationally: no numbers for the group
-    assert group("classical_unstable", "4_49") is None
+    assert group("classical_unstable", "4_48") is None
     shown = [
         (c, s)
         for c in real["cells"]
