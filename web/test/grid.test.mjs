@@ -99,6 +99,16 @@ test("visibility and counters", () => {
     itemHit: 1,
     items: 2,
   });
+  // a result that only contributes counts unless the main technique is asked for
+  const items = { x: { tp: ["a1_hurewicz"], tc: [] }, y: { tp: [], tc: ["contractions"] } };
+  const of = (q) => {
+    const { hit, itemHit } = counts(cells, items, parseState(q, D));
+    return [hit, itemHit];
+  };
+  assert.deepEqual(of("?tech=contractions&hl=primary"), [0, 0]);
+  assert.deepEqual(of("?tech=contractions&hl=contrib"), [1, 1]);
+  assert.deepEqual(of("?tech=contractions,a1_hurewicz&hl=contrib"), [2, 2]);
+  assert.deepEqual(of(""), [0, 0]);
   assert.equal(visible(v1, parseState("?verif=checked", D)), false);
   assert.equal(visible(v2, parseState("?status=proved", D)), false);
 });

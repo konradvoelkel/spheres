@@ -48,6 +48,8 @@ _CMP = {
 # Far above what the atlas has (610 characters, 9 levels): no expression may exhaust the interpreter's stack.
 MAX_LENGTH = 4000
 MAX_DEPTH = 60
+# Combinations of the parameters that one family or sequence may try (at most 292365 do); 5 seconds or so.
+MAX_TRIES = 3_000_000
 
 
 # ---- functions -----------------------------------------------------------------------------

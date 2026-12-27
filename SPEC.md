@@ -268,7 +268,7 @@ constant; comparisons, also chained; `and`, `or`, `not`; and these functions, `p
 | `factorial(n)` | $n!$, for $0\le n\le1000$ | `factorialZ n` |
 | `gcd24(n)` | $\gcd(n,24)$ | `gcd24 n` |
 
-An expression has at most 4,000 characters and 60 levels. Where a function or `%` is not defined, the item gets E050.
+An expression has at most 4,000 characters and 60 levels. Where a function or `%` is not defined, or a family would try more than 3 million combinations of its parameters, the item gets E050.
 
 An item that needs a function without a Lean rendering has no statement (category `expression`).
 

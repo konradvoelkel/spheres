@@ -39,7 +39,7 @@ from .candidates import (
     weaker,
 )
 from .coefficients import characteristic, loc_key, localize_nf
-from .expr import ExprError, compile_expr, early_tests, possible
+from .expr import MAX_TRIES, ExprError, compile_expr, early_tests, possible
 from .kinds import (
     EXCEPTIONAL,
     INFTY,
@@ -669,6 +669,7 @@ class Atlas:
             box.append(INFTY)  # the row of the stable group
         out: list[Candidate] = []
         seen: set[Any] = set()
+        tries = 0
 
         def rec(i: int, env: dict[str, int]) -> None:
             if i == len(params):
@@ -695,6 +696,13 @@ class Atlas:
                     )
                 )
                 return
+            nonlocal tries
+            tries += len(box)
+            if tries > MAX_TRIES:
+                raise ExprError(
+                    f"family {f['id']!r}: more than {MAX_TRIES} combinations of the parameters; "
+                    "a condition on the first ones would narrow the search"
+                )
             for v in box:
                 env[params[i]] = v
                 if possible(early[i], env):
