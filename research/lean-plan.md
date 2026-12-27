@@ -160,7 +160,6 @@ functor; that completions exist; `GW` in characteristic 2; `GW00EqGWSm` and `GW1
   `SPshFrame.shiftLoops`; (4) `stablePi.isIso_ι` for every `HomotopyData`, and the start index `max(-w, w-s+2)`, now written three times, once.
 - **Deprecated aliases** to delete once unused: all of `MotivicSpectrumHomotopy.lean` and `C2SpectrumHomotopy.lean`, and those in `MotivicSpectrum`,
   `MotivicCompletion`, `C2HomotopyData`, `C2Completion`.
-- **`GroupOne.lean`** is obsolete: its lemma is `rfl` since Lean v4.38. Delete it with its uses in `Commutative.lean`, `PathHomotopy.lean` and `Fibration.lean`.
 - One name for each cast along an equality of degrees (`HomotopyGroup.castEquiv`), and the nine library duplicates listed in `lean-upstream.md`.
 
 ### 3.4 Classical homotopy theory (does not wait for TauCeti)
@@ -229,12 +228,10 @@ of the build before stating 1,864 and 5,100 classes.
 
 ### 3.6 Motivic homotopy and stability (paused)
 
-- **V4**, `gm_smash_discrete_vanishing` and `gm_smash_higher_contractions`. The route (ours): a pointed presheaf of sets that has one point on ∅, sends distinguished
-  squares to pullbacks and is $\mathbb{A}^1$-invariant is motivically fibrant as a discrete space, so its homotopy is its own. Built: $S^{q,q}\cong\mathbb{G}_m^{\wedge q}$
-  and the model sheaf $Q_q$, which is local, $\mathbb{A}^1$-invariant and fibrant (`GmSmash*.lean`, `OneLocus.lean`). Open: the values $\pi_{b,b}(Q_q)$ for $b\ge q+1$ (M to L); and
-  **V4.3**, that $Q_q$ and $\mathbb{G}_m^{\wedge q}$ have the same fibrant replacement, because sheafification is invisible to it (L).
-- **V5**, `simplicial_circle_contracted` and `simplicial_circle_higher_vanishing` (ours): the circle is $B\mathbb{Z}$, fibrant up to equivalence if $H^1_{Nis}(U,\mathbb{Z})=0$ for smooth
-  $U$ (L).
+- **V6**, `simplicial_sphere_degree`: $\pi_{s,0}(S^{s,0})=\mathbb{Z}$. The other items on simplicial spheres are proved (`SphereContraction.lean`, `CircleContraction.lean`): the fibrant
+  replacement $R$ of $S^s$ maps to the locally constant functions $C(-,K)$ into a Kan complex $K\simeq S^s$, injectively on homotopy groups, and over a connected scheme this is a
+  weak equivalence $R(V)\to K$. Open: from there to the sheaf $\pi_s(K)$ (S–M), and that $\pi_s(K)=\mathbb{Z}$, which needs $\pi_n(K)\cong\pi_n(\mathrm{Sing}|K|)$, not in TauCeti (L); for $s=1$
+  one can take $K=B\mathbb{Z}$.
 - **M5–M9**, packages for missing statements. M5, the completed sphere, exists by its universal property (D4); a construction as $\operatorname{holim}\mathbb{1}/\ell^n$ needs
   cofibres. What M6 (completed values), M7 (completed map rules) and M9 (`Hmot`) left is in §3.1; M8 (stabilization on sheaves of sets) is done. In `lean-track-plan.md` M5 and
   M6 meant the two points of D12.

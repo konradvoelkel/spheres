@@ -22,16 +22,16 @@ $`p`-adic fields.
 
 *Generality.* That $`\mathcal{O}` is local is not proved here, so the residue field is written as
 the quotient by the Jacobson radical, which in a local ring is the maximal ideal. The definitions
-make sense for every extension of $`\mathbb{Q}_p`; they are meant for the finite ones. If the quotient
-were infinite, `Nat.card` would be 0. No source was read for this file.
+make sense for every extension of $`\mathbb{Q}_p`; they are meant for the finite ones. If the
+quotient were infinite, `Nat.card` would be 0. No source was read for this file.
 -/
 
 namespace AtlasOfSpheres
 
 variable (p : ℕ) [Fact p.Prime] (k : Type*) [Field k] [Algebra ℚ_[p] k]
 
-/-- The ring of integers of an extension $`k` of $`\mathbb{Q}_p`: the elements that are integral over
-$`\mathbb{Z}_p`. -/
+/-- The ring of integers of an extension $`k` of $`\mathbb{Q}_p`: the elements that are integral
+over $`\mathbb{Z}_p`. -/
 def padicFieldIntegers : Subring k where
   carrier := {x | ((algebraMap ℚ_[p] k).comp PadicInt.Coe.ringHom).IsIntegralElem x}
   zero_mem' := RingHom.isIntegralElem_zero _

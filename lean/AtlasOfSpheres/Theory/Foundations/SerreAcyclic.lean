@@ -146,7 +146,8 @@ section SimplyConnected
 variable {E B : TopCat.{0}} (F : Type) [Field F] {p : E ⟶ B}
 
 /-- A one-dimensional module over a field is isomorphic to the field. -/
-noncomputable def lineIso {M : ModuleCat.{0} F} (hM : Module.finrank F M = 1) : M ≅ ModuleCat.of F F :=
+noncomputable def lineIso {M : ModuleCat.{0} F} (hM : Module.finrank F M = 1) :
+    M ≅ ModuleCat.of F F :=
   have : Module.Finite F M := Module.finite_of_finrank_eq_succ hM
   (LinearEquiv.ofFinrankEq M F (hM.trans (Module.finrank_self F).symm)).toModuleIso
 
@@ -188,8 +189,8 @@ theorem isZero_homology_of_cwComplex [T2Space B] [CWComplex (univ : Set B)]
     (e q n)
 
 /-- *Nothing is left above the fibre.* Let `p : E → B` be a Serre fibration over a simply connected
-space whose fibres have the homology of `Sᵈ` over the field `F`. If `p_* = 0` in positive degrees and
-`H_{n+d+1}(B)` and `H_n(B)` have the same finite dimension for all `n`, then `H_m(E) = 0` for
+space whose fibres have the homology of `Sᵈ` over the field `F`. If `p_* = 0` in positive degrees
+and `H_{n+d+1}(B)` and `H_n(B)` have the same finite dimension for all `n`, then `H_m(E) = 0` for
 `m ≥ d + 1`. -/
 theorem isZero_homology_of_simplyConnected [SimplyConnectedSpace B] (hp : serreFibrations p)
     {d : ℕ} (hd : 1 ≤ d) (hconn : ∀ b, PathConnectedSpace (p.fiber b))
@@ -258,9 +259,11 @@ theorem nonempty_homologyIso_of_cwComplex [T2Space B] [CWComplex (univ : Set B)]
     TauCeti.finrank_singularHomology₀_eq_one _
   let e₀ (n : ℕ) := e 0 n ≪≫
     ((singularHomologyFunctor (ModuleCat.{0} F) n).mapIso (lineIso F h₂)).app B
-  let e₁ := e d n ≪≫ ((singularHomologyFunctor (ModuleCat.{0} F) n).mapIso (lineIso F (hF' b))).app B
+  let e₁ := e d n ≪≫
+    ((singularHomologyFunctor (ModuleCat.{0} F) n).mapIso (lineIso F (hF' b))).app B
   have hT (n q : ℕ) (hq : q ≠ 0) (hq' : q ≠ d) :=
-    (((singularHomologyFunctor (ModuleCat.{0} F) n).map_isZero (hF b q hq hq')).obj B).of_iso (e q n)
+    (((singularHomologyFunctor (ModuleCat.{0} F) n).map_isZero (hF b q hq hq')).obj B).of_iso
+      (e q n)
   obtain rfl : n = m - d := by lia
   have hS := serreGysin_exact_twistedHomology (E := E) (B := B) univ F
     (fun n j ↦ (hpath (map n j 0)).some) (subset_univ _) (p := p.hom) hp hd hT (subset_univ _) m hm

@@ -10,8 +10,8 @@ $`\pi_k` for $`1 \leq k \leq 2m - 2` (`AtlasOfSpheres.Freudenthal.exists_iterate
 composite of the maps $`\sigma : S^n \to \Omega S^{n+1}`, by Freudenthal's theorem.
 
 Let $`J : Z \to L` be a based map to a space that receives such a map $`g : S^m \to L`. If $`J` is
-onto on $`\pi_m`, then $`g` factors through $`J` up to homotopy, and so the homomorphism $`J_*` has a
-section on every $`\pi_k` on which $`g_*` is bijective
+onto on $`\pi_m`, then $`g` factors through $`J` up to homotopy, and so the homomorphism $`J_*` has
+a section on every $`\pi_k` on which $`g_*` is bijective
 (`AtlasOfSpheres.Freudenthal.exists_section_of_surjective`).
 
 ## Main results
@@ -84,7 +84,8 @@ theorem exists_iteratedSuspension (c : ℕ) : ∀ (m p : ℕ), 2 ≤ m → m + c
     rintro m _ hm rfl
     let e := (_root_.genLoopHomeoOfIsEmpty (Fin 0) (Sphere.pt m)).symm
     have he : e (Sphere.pt m) = GenLoop.const := GenLoop.ext _ _ fun _ ↦ rfl
-    exact ⟨e.toContinuousMap, he, fun k _ ↦ (HomotopyGroup.homeomorphEquivOfEq (N := Fin (k + 1)) e he).bijective⟩
+    exact ⟨e.toContinuousMap, he, fun k _ ↦
+      (HomotopyGroup.homeomorphEquivOfEq (N := Fin (k + 1)) e he).bijective⟩
   | succ c ih =>
     intro m p hm hp
     have : NeZero m := ⟨by omega⟩
@@ -105,8 +106,9 @@ theorem exists_iteratedSuspension (c : ℕ) : ∀ (m p : ℕ), 2 ≤ m → m + c
 /-- *A map that is onto on* $`\pi_m` *and has a comparison map from* $`S^m` *splits on homotopy
 groups*, wherever the comparison map is bijective.
 
-Proof: the class of $`g` in $`\pi_m(L)` is $`J_*[\rho]`. So $`g` is homotopic to $`J \circ r`, relative
-to the base point, for the map $`r : S^m \to Z` of `ρ`, and $`r_* \circ g_*^{-1}` is a section. -/
+Proof: the class of $`g` in $`\pi_m(L)` is $`J_*[\rho]`. So $`g` is homotopic to $`J \circ r`,
+relative to the base point, for the map $`r : S^m \to Z` of `ρ`, and $`r_* \circ g_*^{-1}` is a
+section. -/
 theorem exists_section_of_surjective {Z : Type u} {L : Type v} [TopologicalSpace Z]
     [TopologicalSpace L] {z : Z} {l : L} {m : ℕ} [NeZero m] (g : C(Sphere m, L))
     (hg : g (Sphere.pt m) = l) (J : C(Z, L)) (hJ : J z = l)

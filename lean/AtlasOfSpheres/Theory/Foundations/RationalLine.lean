@@ -10,10 +10,11 @@ public import Mathlib.RingTheory.Localization.Module
 /-!
 # Groups of rational rank zero and one
 
-A commutative group $`A` is a _rational line_ if $`A \otimes \mathbb{Q} \cong \mathbb{Q}`. This file states the
-property by elements (`AtlasOfSpheres.IsRationalLine`): some $`a \in A` has infinite order, and every
-$`x \in A` has a nonzero power that is a power of $`a`. In this form it can be followed through the
-long exact sequences of homotopy groups, which are not known to consist of finitely generated groups.
+A commutative group $`A` is a _rational line_ if $`A \otimes \mathbb{Q} \cong \mathbb{Q}`. This file
+states the property by elements (`AtlasOfSpheres.IsRationalLine`): some $`a \in A` has infinite
+order, and every $`x \in A` has a nonzero power that is a power of $`a`. In this form it can be
+followed through the long exact sequences of homotopy groups, which are not known to consist of
+finitely generated groups.
 
 ## Main definitions
 

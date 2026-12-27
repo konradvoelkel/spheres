@@ -13,10 +13,14 @@ import AtlasOfSpheres.Theory.Motivic.MotivicStable
 import AtlasOfSpheres.Theory.Motivic.MotivicStabilization
 import AtlasOfSpheres.Theory.Motivic.MotivicStabilizationSet
 import AtlasOfSpheres.Theory.MilnorWitt.MotivicGmValues
+import AtlasOfSpheres.Theory.Motivic.CircleContraction
+import AtlasOfSpheres.Theory.Motivic.GmSmashContraction
+import AtlasOfSpheres.Theory.Motivic.GmSmashWeights
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorKM
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorWittSheaf
 import AtlasOfSpheres.Theory.MilnorWitt.GWtilde
 import AtlasOfSpheres.Theory.MilnorWitt.WittSheaves
+import AtlasOfSpheres.Theory.Morel.FundamentalIdealSections
 import AtlasOfSpheres.Theory.Morel.SmKTheory
 import AtlasOfSpheres.Theory.Morel.SmKTheoryMaps
 import AtlasOfSpheres.Theory.KTheory.GrothendieckWittHigher
