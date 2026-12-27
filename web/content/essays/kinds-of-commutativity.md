@@ -44,7 +44,7 @@ For other groups there is no such formula. We counted with a small program: 9 ki
 
 In motivic homotopy theory the place of the subgroups is taken by the finite separable extensions of a field, and the sphere has a norm for each of them. On $\pi_{0,0}$, the ring of [quadratic forms](/notes/why-quadratic-forms/), it is a multiplicative transfer that Rost defined.
 
-Now [invert $\eta$](/notes/eta-is-not-nilpotent/#what-the-η-periodic-atlas-shows). In $\pi_{0,0}$ this sets the hyperbolic plane $h=\langle1\rangle+\langle-1\rangle$ to zero, and one gets the Witt ring. Does the new ring still have norms? Then the norm of $h$ from $k(\sqrt a)$ to $k$ would have to be zero too. But in the Witt ring of $k$ it is
+Now [invert $\eta$](/notes/eta-is-not-nilpotent/#what-the-periodic-atlas-shows). In $\pi_{0,0}$ this sets the hyperbolic plane $h=\langle1\rangle+\langle-1\rangle$ to zero, and one gets the Witt ring. Does the new ring still have norms? Then the norm of $h$ from $k(\sqrt a)$ to $k$ would have to be zero too. But in the Witt ring of $k$ it is
 
 $$
 N(h)=\langle2\rangle-\langle2a\rangle
