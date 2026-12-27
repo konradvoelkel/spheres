@@ -6,7 +6,7 @@ img.about-logo {
   height: auto;
   margin: 0 0 1rem 1.5rem;
 }
-@media (max-width: 600px) {
+@media (max-width: 37.5rem) {
   img.about-logo {
     float: none;
     display: block;

@@ -6,6 +6,7 @@ import io
 import socket
 import threading
 from email.message import Message
+from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler
 from typing import Any
 
@@ -100,3 +101,76 @@ def test_addresses_are_forgotten_without_a_new_request() -> None:
     while ls.per_client.events and time.monotonic() < end:
         time.sleep(0.01)
     assert not ls.per_client.events
+
+
+@pytest.mark.parametrize(
+    "peer, forwarded, client",
+    [
+        # behind the server's own proxy: the visitor it names, the first of the list
+        ("127.0.0.1", "203.0.113.9", "203.0.113.9"),
+        ("::1", "203.0.113.9, 10.0.0.1", "203.0.113.9"),
+        ("127.0.0.1", None, "127.0.0.1"),
+        # from anywhere else the header is the visitor's own claim, and a way around the limits
+        ("198.51.100.7", "203.0.113.9", "198.51.100.7"),
+    ],
+)
+def test_only_the_proxy_says_who_the_client_is(
+    peer: str, forwarded: str | None, client: str
+) -> None:
+    h: Any = _Handler(0, b"")
+    h.client_address = (peer, 50000)
+    if forwarded:
+        h.headers["X-Forwarded-For"] = forwarded
+    assert httputil.client_of(h) == client
+
+
+def test_an_answer_says_its_type_and_length_and_carries_the_security_headers() -> (
+    None
+):
+    class Hello(BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            httputil.send(self, 201, b"hello", "text/plain", {"X-More": "1"})
+
+        do_HEAD = do_GET
+
+    srv = httputil.BoundedServer(("127.0.0.1", 0), Hello)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        for method, body in (("GET", b"hello"), ("HEAD", b"")):
+            c = HTTPConnection("127.0.0.1", srv.server_port, timeout=10)
+            c.request(method, "/")
+            r = c.getresponse()
+            assert (r.status, r.read()) == (201, body)
+            got = dict(r.getheaders())
+            want = {
+                "Content-Type": "text/plain",
+                "Content-Length": "5",
+                "X-More": "1",
+                **httputil.SECURITY_HEADERS,
+            }
+            assert want.items() <= got.items()
+            c.close()
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+def test_a_connection_that_gets_no_thread_gives_its_place_back(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Otherwise the service would stop answering once the system had refused it as many threads as it has places."""
+    srv = httputil.BoundedServer(
+        ("127.0.0.1", 0), BaseHTTPRequestHandler, at_once=3
+    )
+
+    def refused(self: threading.Thread) -> None:
+        raise RuntimeError("can't start new thread")
+
+    monkeypatch.setattr(threading.Thread, "start", refused)
+    try:
+        for _ in range(3):
+            with pytest.raises(RuntimeError):
+                srv.process_request(None, None)
+        assert srv.places.acquire(blocking=False)
+    finally:
+        srv.server_close()

@@ -130,6 +130,13 @@ def test_a_condition_without_a_value_is_a_finding(
     assert "E050" in {f["code"] for f in r.errors}, r.findings
 
 
+def test_a_family_that_would_search_for_hours_is_a_finding() -> None:
+    f = {**minimal()["families"][0], "id": "wide"}
+    f["params"] = [*f["params"], *"uvwxyz"]
+    r = apply(ATLAS, contribution(f, "families"), SCHEMA)
+    assert any("combinations" in e["message"] for e in r.errors), r.findings
+
+
 def test_an_integer_is_written_as_one() -> None:
     r = apply(
         ATLAS, contribution({**GOOD, "target": {"p": 3.0, "q": 2}}), SCHEMA

@@ -157,6 +157,11 @@ def test_a_run_between_two_zeros_cancels(
     assert (len(said) == 1 and wrong in said[0]) if wrong else said == []
 
 
+def test_a_sequence_with_too_many_parameters_is_a_finding() -> None:
+    d = with_sequence({(2, 4): "Z/2"}, params=[*"niuvwxyz"])
+    assert any("combinations" in f.message for f in check_all(d))
+
+
 def test_a_conjecture_beside_a_proved_value_is_not_read() -> None:
     """The entry with a conjectured value stands before the table's proved one in the cell; the sequence goes past it."""
     around = {(5, 6): "0", (2, 4): "Z/2", (5, 5): "0"}

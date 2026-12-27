@@ -31,7 +31,7 @@ from .candidates import (
     weaker,
 )
 from .coefficients import characteristic
-from .expr import ExprError, compile_expr
+from .expr import MAX_TRIES, ExprError, compile_expr
 from .kinds import KINDS, Idx, cell_key
 
 # a run of known groups between two zeros is followed at most this far
@@ -148,6 +148,10 @@ def lay_out(A: Any, item: dict[str, Any]) -> Sequence:
             [bound, *(abs(v) for v in disp.values() if isinstance(v, int))]
         )
     box = range(-1, 2 * bound + 3)
+    if len(box) ** len(params) > MAX_TRIES:
+        raise ExprError(
+            f"sequence {item['id']!r}: more than {MAX_TRIES} combinations of the parameters"
+        )
 
     def place(p: Pos) -> None:
         if p in seq.cells:
