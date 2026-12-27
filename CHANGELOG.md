@@ -11,6 +11,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 - **$\pi_{74}(E_8)$ at the primes from 7 on**, by two computations of ours, not refereed (2026-12-27).
 - **The odd parts of $\operatorname{SU}(6)$ to $\operatorname{SU}(10)$ up to degree 36**: 20 groups that were open at 3, found in two ways. With them no odd part of a classical group is open up to degree 36. Ours, not refereed (2026-12-27).
 - **The motivic stable stems over ℂ to stem 40**: the differentials and hidden extensions, the groups in every weight, four new cells and 129 generators. The step from the tables to the groups is ours, without a second reader.
+- **17 more homotopy groups of spheres**, in the stems 35 to 79, for example $\pi_{86}(S^{35})$ and $\pi_{144}(S^{65})$: the stable group splits off, because it does on a smaller sphere.
 - **Generators of the motivic stable groups over ℝ** in the Milnor–Witt stems 0 to 3, and a correction to their source: $\rho\eta\sigma$ has order 8, not 4.
 - **Better lower bounds for the 2-primary stable stems 134 to 173**: in 19 stems, from products of $\eta_7$ and $\theta_6$ with known elements. The stems 165, 166, 172 and 173 are now known to have elements of order 2.
 - **The order $2^5$ of $\pi_{29}(\operatorname{Sp}(3))$ at 2**, by $KO$-theory; the group stays open. Ours, not refereed (2026-12-27).

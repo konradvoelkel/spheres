@@ -39371,6 +39371,52 @@ tables:
       - {target: {n: 76}, source: {i: 163}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23', plain: '(Z/2)^6 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23'}}
       - {target: {n: 77}, source: {i: 164}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23', plain: '(Z/2)^6 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23'}}
       - {target: {n: 78}, source: {i: 165}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23', plain: '(Z/2)^6 + Z/4 + Z/16 + (Z/3)^2 + Z/5 + Z/23'}}
+  - id: metastable_groups_by_splitting
+    atlas: classical_unstable
+    title: Groups that split off the stable stem on a smaller sphere
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      The integral groups $\pi_{n+s}(S^n)$ for 17 pairs $(n,s)$ with $35\le s\le79$. In each the 2-primary part is $\pi^s_s\oplus\pi^s_{s+1}(P_n)$ at 2, with $P_n=\mathbb{RP}^\infty/\mathbb{RP}^{n-1}$, because the known group of a smaller sphere $S^m$ is a sum of this kind; the note of each cell names $S^m$. This is our conclusion, and nobody outside has refereed it.
+    sketch: >-
+      At 2 and for $s\le3n-4$ the sequence $\pi^s_{s+1}\to\pi^s_{s+1}(P_n)\to\pi_{n+s}(S^n)\to\pi^s_s$ is exact (Mahowald, Theorem I). Let the 2-primary part of $\pi_{m+s}(S^m)$ be isomorphic to $\pi^s_s\oplus\pi^s_{s+1}(P_m)$. Then its order forces the first map to be 0 and the last one to be onto, and a short exact sequence of finite abelian groups splits if the
+      middle is isomorphic to the sum of the ends. So there is a section $\pi^s_s\to\pi_{m+s}(S^m)$, and its suspension is a section on $S^n$ for every $n>m$. The stable classes of stem $s+1$ lift to $S^m$, so to $S^n$, and the first map is 0 there too. **The groups $\pi^s_{n+k}(P_n)$** come from the program of `so_metastable_stunted_projective`, which leaves one group for each cell but one (for $n=20$ with step 13 of `research/stunted-projective-groups.md`). (On $S^{34}$ and $S^{42}$ it leaves $\mathbb{Z}/8\oplus\mathbb{Z}/4$ and $\mathbb{Z}/16\oplus\mathbb{Z}/2$; the second is no subgroup of $\pi_{85}(S^{34})$ or $\pi_{101}(S^{42})$, which have no element of order 16.) For $n=32$, $k=15$ it leaves
+      $(\mathbb{Z}/32)^2$, $\mathbb{Z}/64\oplus\mathbb{Z}/16$ and $\mathbb{Z}/128\oplus\mathbb{Z}/8$, each with $(\mathbb{Z}/2)^3$; of the groups that the last page of Baer's spectral sequence for $\pi_{78}(S^{32})$ allows, only $(\mathbb{Z}/32)^2\oplus(\mathbb{Z}/2)^7$ is among the three that follow. **Odd primes.** For odd $n$ the group is stable at $p$, as $s<p(n+1)-3$; for even $n$ it is $\pi_{n+s-1}(S^{n-1})\oplus\pi_{n+s}(S^{2n-1})$ (Serre), and both are stable.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+      - {id: ehp_spectral_sequence, role: primary}
+    citations:
+      - {ref: Mahowald1967Metastable, locator: 'Theorem I (p. 1)', note: 'the exact sequence'}
+      - {ref: Serre1953, locator: 'Ch. IV, Corollaries 1 and 2 to Proposition 5 (p. 282)', note: 'n even, p odd'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The argument is ours, without a second reader. It rests on the group of $S^m$, which is itself a conclusion of the atlas in every case, and on the stable stems. Where the atlas has the group of a larger sphere already, the rule gives the same: 770 places, among them groups of Mimura, Toda, Oda and Thomeier, no contradiction; many of the others were found by a similar argument. In the stems 35, 45, 46 and 47 the group is among those that Baer's last page allows. For seven of the others an earlier computation of $\pi^s_*(P_n)$ by another program had left lists of two to four, and the group is on each. `tests/test_metastable_splitting.py` computes $\pi^s_*(P_n)$ and the comparison again.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 20}, source: {i: 55}, value: {latex: '\mathbb{Z}/28728\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/28728 + Z/4 + (Z/2)^6'}, note: 'from $S^{19}$'}
+      - {target: {n: 32}, source: {i: 77}, value: {latex: '\mathbb{Z}/720\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/720 + (Z/2)^7'}, note: 'from $S^{27}$'}
+      - {target: {n: 32}, source: {i: 78}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/96\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/480 + Z/96 + (Z/2)^7'}, note: 'from $S^{29}$'}
+      - {target: {n: 30}, source: {i: 77}, value: {latex: '\mathbb{Z}/131040\oplus\mathbb{Z}/24\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/131040 + Z/24 + Z/4 + (Z/2)^3'}, note: 'from $S^{29}$'}
+      - {target: {n: 32}, source: {i: 79}, value: {latex: '\mathbb{Z}/131040\oplus\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{9}', plain: 'Z/131040 + Z/12 + (Z/2)^9'}, note: 'from $S^{29}$'}
+      - {target: {n: 35}, source: {i: 86}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/24 + (Z/8)^2 + (Z/2)^3'}, note: 'from $S^{34}$'}
+      - {target: {n: 43}, source: {i: 102}, value: {latex: '\mathbb{Z}/171864\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/171864 + Z/8 + (Z/2)^4'}, note: 'from $S^{42}$'}
+      - {target: {n: 58}, source: {i: 128}, value: {latex: '\mathbb{Z}/48\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/48 + Z/4 + (Z/2)^6'}, note: 'from $S^{57}$'}
+      - {target: {n: 59}, source: {i: 129}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/16 + Z/4 + (Z/2)^6'}, note: 'from $S^{57}$'}
+      - {target: {n: 60}, source: {i: 130}, value: {latex: '\mathbb{Z}/2016\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/2016 + (Z/4)^2 + (Z/2)^6'}, note: 'from $S^{57}$'}
+      - {target: {n: 61}, source: {i: 131}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/16 + Z/4 + (Z/2)^6'}, note: 'from $S^{57}$'}
+      - {target: {n: 62}, source: {i: 136}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/12\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/12 + (Z/4)^2 + Z/2'}, note: 'from $S^{61}$'}
+      - {target: {n: 63}, source: {i: 137}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/4)^{3}\oplus\mathbb{Z}/2', plain: 'Z/24 + (Z/4)^3 + Z/2'}, note: 'from $S^{61}$'}
+      - {target: {n: 65}, source: {i: 139}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/4)^{3}\oplus\mathbb{Z}/2', plain: 'Z/24 + (Z/4)^3 + Z/2'}, note: 'from $S^{61}$'}
+      - {target: {n: 63}, source: {i: 142}, value: {latex: '\mathbb{Z}/1082400\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{10}', plain: 'Z/1082400 + Z/4 + (Z/2)^10'}, note: 'from $S^{62}$'}
+      - {target: {n: 65}, source: {i: 144}, value: {latex: '\mathbb{Z}/1082400\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{10}', plain: 'Z/1082400 + Z/4 + (Z/2)^10'}, note: 'from $S^{62}$'}
+      - {target: {n: 66}, source: {i: 145}, value: {latex: '\mathbb{Z}/1082400\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{9}', plain: 'Z/1082400 + Z/4 + (Z/2)^9'}, note: 'from $S^{62}$'}
   - id: metastable_groups_stems_51_89_wider
     atlas: classical_unstable
     title: Groups 13 to 18 below the stable range

@@ -17,6 +17,7 @@ The site does not need any of the programs below: it reads these files. They mat
 | `c2-adams-2` | `ext_c2_groups.py --write`, with the matrices of `ext_c2_maps.py`, the differentials of `ext_c2_adams.py` and the printed tables in `c2-guillou-isaksen` | five minutes, 1 GB |
 | `motivic-r-adams-2` | `ext_motivic_r_adams.py --write`, with the products of `ext_motivic_r_products.py` and the rules of `ext_motivic_r_groups.py`; the printed values it uses are in the first script | two to four minutes |
 | `motivic-c-adams-2` | `ext_motivic_c_adams.py --write`; the printed values it uses are in the script | a second |
+| `stunted-projective-2-n43.txt.gz` (text, no JSON) | the same program with the arguments `43 47 24 17`; read by `tests/test_metastable_splitting.py` for $\pi_{102}(S^{43})$ |
 | `stunted-projective-2.txt.gz` (text, no JSON) | `stunted_ext.cpp`, in C++; its head has the command and says what the lines mean; $15\leq n\leq42$. Read by `stunted_projective.py` | three seconds |
 | `low-stems-2` | `low_stems.py` (without `--write`; it writes by default) | reads `motivic-c-large.csv.gz`, `mod-tau-2`, `names-c-2` |
 
