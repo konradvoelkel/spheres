@@ -161,8 +161,8 @@ theorem mexc_e7_e8_pi4_contracted (k : Type*) [Field k] [PerfectField k] (hchar 
   sorry
 -- ATLAS-STUB-END: mexc_e7_e8_pi4_contracted
 
--- ATLAS-STUB-BEGIN: mexc_e7_pi5_contracted  sha256:bb9463acb75baee6
-/-- Atlas family `mexc_e7_pi5_contracted`: $`\pi_{5+b,b}(E_7)`, $`b\geq1`.
+-- ATLAS-STUB-BEGIN: mexc_e7_pi5_contracted  sha256:b9546a839ce76a3c
+/-- Atlas family `mexc_e7_pi5_contracted`: $`\pi_{5+b,b}(E_7)`, $`1\leq b\leq5`.
 Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite).
 Value: `K^MW_@{6-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_e7_pi5_contracted/). -/
 theorem mexc_e7_pi5_contracted (k : Type*) [Field k] [PerfectField k] [Infinite k] (b : ℤ) (h : b ≥ 1 ∧ b ≤ 5) (h1 : 0 ≤ 5 + b) (h2 : 0 ≤ b) :

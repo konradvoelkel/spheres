@@ -1822,9 +1822,11 @@ These bases hold all primes $p\geq5$ (or $\geq7$, $\geq11$) at once, so that the
 
 ### 13.42 Recent preprints whose proofs were not checked
 
-- **Field.** `proofs_unchecked: true` on a reference: a recent preprint, not refereed, whose author stands behind the proofs (unlike §13.27). Its results keep their `status` (Konrad, 2026-12-22). The field says nothing about the statements, which are read at their
+- **Field.** `proofs_unchecked: true` on a reference: a recent preprint, not refereed, whose author stands behind the proofs (unlike §13.27; for papers of a language model see the third point). Its results keep their `status` (Konrad, 2026-12-22). The field says nothing about the statements, which are read at their
   locators as always. So for Du 2026 (arXiv 2612.28733; written with the help of ChatGPT, the author takes responsibility) and Asok–Bachmann–Hopkins's survey (arXiv 2607.26190; theorems announced with sketches, its map rule `announced`).
 - **Pages.** An entry, family, table or rule that cites such a work says "… is a recent preprint; its proofs were not checked here"; so do a map rule on its page and an entry of `/corrections/`; `/refs/` has a badge. The drawer does not repeat it.
+- **Papers written by a language model that no person signs for** (the collection `openai/math`; Konrad, 2026-12-27). What has a Lean proof there counts as true, exactly as far as the Lean statement goes; the sources say that the proof is a machine proof. The rest is treated
+  like a recent preprint: the reference has the field, author `OpenAI`, and a link to a fixed commit. A problem that only such a paper claims to settle keeps its status; the claim is a step of the history that begins with "claimed", and the statement names it.
 - **Removal**, when the proofs are checked here or the paper is refereed.
 
 ### 13.43 The atlas's own conclusions, and what the pages say of a value
