@@ -778,3 +778,13 @@ The checksums are the first 16 digits of SHA-256.
 
 - **Degrees with symmetry** (new essay, erratum `tom_dieck_petrie_1978_congruences`). Read on page images: tom Dieck–Petrie (`10c7890ec4b190bc`), pp. 273, 275, 277–279, 285–287; the lecture of 1986 (`0375d371245a73ed`), pp. 616, 617. **Ours:** the congruences computed again from tables of marks for $C_2$, $S_3$, $A_5$, and the orders of the Picard groups (`tests/test_tomdieck_works.py`); the stable maps $L\to L^k$; the count of the degree in the map of degree 1. Dress's paper on solvable groups was not read. That the group in Example 2 contains $\mathbb{Z}/2$ is stated there without proof.
 - **Heights from symmetries** (`the-chromatic-picture`). Read on page images: *Kobordismentheorie klassifizierender Räume* (`4ec4b8693f523360`), pp. 31–33, without the proofs. **Ours:** the action on $\mathbb{CP}^{p-1}$, and that it can serve as $m_1$.
+
+## Log, 2026-12-27 (Claude: after works of Shôrô Araki and Graeme Segal)
+
+The checksums are the first 16 digits of SHA-256.
+
+- **A table inside a larger one** (`degrees-with-symmetry`). Read on page images: *Idempotents of Burnside rings* (`46d7bbae545e8776`), pp. 1193, 1194, 1210, 1211. **Ours:** that the sign representation carries the whole table of $C_2$-equivariant stems; degree 0 for $\Sigma_5$ computed in `tests/test_araki_works.py`. That $\Sigma_6$ has these perfect subgroups was not computed again.
+- **Dividing the sphere by q** (`toda-brackets`). Read on page images: Araki–Toda I (`2354f66ad31de1d9`), pp. 75, 94, 97, 114, 115; II (`450766eac057c1d2`), pp. 82, 88, 91, 107. The orders in Theorem 4.1 computed again for $q\leq48$ from the stems 0 to 3. The group structures and the counts of products were not.
+- **What the completion forgets** (`segals-conjecture`). Read on the page: *The representation ring* (`5faf3aee1a87722f`), p. 125, in the text. **Ours:** the element $e$ for $A_5$, the character for the cyclic group with 6 elements. Atiyah's theorem is quoted as common knowledge.
+- **Copies instead of additions** (`permutations`). Read on page images: McDuff–Segal (`0aec469720328093`), pp. 283, 284.
+- **Two errata**: `segal_1971_rational_groups`, `segal_1971_units_of_profinite_integers` (`8e2649486d0dd6e4`, p. 61, on the page image). The page of Greenlees–Quigley was read earlier for the atlas. The note in `segal_rational_c2_finite` names the first; its statement stays true.

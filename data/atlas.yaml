@@ -4361,6 +4361,47 @@ references:
       Read in the manuscript (the "Alaska notes", 435 pages). Locators "ms p." are the manuscript's printed page
       numbers (ms p. 15 is PDF p. 24, ms p. 95 is PDF p. 104, ms p. 119 is PDF p. 128); whether they agree with
       the published volume (AMS, 1996) was not checked.
+  - id: ArakiToda1965
+    type: article
+    authors: [Shôrô Araki, Hirosi Toda]
+    title: Multiplicative structures in mod $q$ cohomology theories, I
+    year: 1965
+    venue: Osaka Journal of Mathematics
+    volume: '2'
+    pages: 71–115
+    doi: 10.18910/8121
+    url: https://ir.library.osaka-u.ac.jp/repo/ouka/all/8121/ojm02_01_04.pdf
+    contains: >-
+      The order of the identity of the Moore spectrum mod $q$ (Theorem 1.1, p. 75), its stable self-maps in degrees up to 2 (Theorem 4.1, p. 97), and when cohomology mod $q$ has a product (Theorem 5.9, pp. 114–115).
+    read: >-
+      Read: pp. 75, 94, 97, 114 and 115.
+  - id: ArakiToda1966
+    type: article
+    authors: [Shôrô Araki, Hirosi Toda]
+    title: Multiplicative structures in mod $q$ cohomology theories, II
+    year: 1966
+    venue: Osaka Journal of Mathematics
+    volume: '3'
+    pages: 81–120
+    doi: 10.18910/4430
+    url: https://ir.library.osaka-u.ac.jp/repo/ouka/all/4430/ojm03_01_09.pdf
+    contains: >-
+      The products on K-theory mod $q$: there are $q$ (Theorem 6.1, p. 82), all associative (Corollary 10.8, p. 107), and the commutative ones are counted (pp. 88 and 91).
+    read: >-
+      Read: pp. 82, 88, 91 and 107.
+  - id: Araki1982Idempotents
+    type: article
+    authors: [Shôrô Araki]
+    title: Equivariant stable homotopy theory and idempotents of Burnside rings
+    year: 1982
+    venue: Publications of the Research Institute for Mathematical Sciences
+    volume: '18'
+    pages: 1193–1212
+    doi: 10.2977/prims/1195183305
+    contains: >-
+      The stable equivariant groups split by classes of perfect subgroups $H$, and the part of $H$ is a group for $N_GH/H$ (Theorem A, p. 1193). Examples: the symmetric groups on 5 and 6 things (p. 1211).
+    read: >-
+      Read: pp. 1193, 1194, 1210 and 1211.
   - id: tomDieck1972Kobordismentheorie
     type: article
     authors: [Tammo tom Dieck]
@@ -7302,6 +7343,32 @@ references:
       Read in the preprint (30 pp.): the title page (p. 1, dated July 20, 1998) and pp. 24–25 (Section 11). A
       version appears in the book Topological modular forms (AMS Mathematical Surveys and Monographs 201, 2014),
       not read or compared.
+  - id: Segal1968Representation
+    type: article
+    authors: [Graeme B. Segal]
+    title: The representation ring of a compact Lie group
+    year: 1968
+    venue: Publications Mathématiques de l'IHÉS
+    volume: '34'
+    pages: 113–128
+    doi: 10.1007/BF02684592
+    contains: >-
+      Which characters vanish in the completion of the representation ring (Proposition 3.10, p. 125).
+    read: >-
+      Read: p. 125; the proof there was not checked.
+  - id: McDuffSegal1976
+    type: article
+    authors: [Dusa McDuff, Graeme B. Segal]
+    title: Homology fibrations and the "group-completion" theorem
+    year: 1976
+    venue: Inventiones Mathematicae
+    volume: '31'
+    pages: 279–284
+    doi: 10.1007/BF01403148
+    contains: >-
+      The group completion theorem with examples, among them symmetric groups with the product of sets as composition (example (iv), pp. 283–284).
+    read: >-
+      Read: pp. 283 and 284.
   - id: Segal1971
     type: incollection
     authors: [Graeme B. Segal]
@@ -7317,7 +7384,7 @@ references:
     notation: >-
       For $G=C_2$ and the atlas's $\pi^{C_2}_{s,w}$, the trivial representation $\mathbb{R}^n$ is $(s,w)=(n,0)$.
     read: >-
-      Read: pp. 59–61, in a scan.
+      Read: pp. 59–62, in a scan.
   - id: Andrews2018
     type: article
     authors: [Michael J. Andrews]
@@ -22068,7 +22135,7 @@ families:
         note: '{S^V; S^W}_G is finite unless dim V^H = dim W^H for some subgroup H of G'
       - ref: Segal1971
         locator: Proposition 5 and the sentence before the Corollary (p. 61)
-        note: ω^α_G(X) ⊗ Q ≅ ⊕_H H^{α_H}(X^H; Q)^{W_H}, α_H = dim V^H − dim W^H; {S^V; S^W}_G is finitely generated
+        note: ω^α_G(X) ⊗ Q ≅ ⊕_H H^{α_H}(X^H; Q)^{W_H}, α_H = dim V^H − dim W^H; {S^V; S^W}_G is finitely generated. Orientations are missing in the print, which does not matter for the Corollary
       - ref: GreenleesQuigley2022
         locator: Proposition 6.1 (v2, p. 6)
         role: confirmation
@@ -61627,6 +61694,51 @@ errata:
       basis: other
     atlas_choice: 'The atlas uses the theorem for $n\geq13$.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
+    added: '2026-12-27'
+  - id: segal_1971_rational_groups
+    kind: error
+    title: 'Segal 1971: the rational equivariant groups forget orientations'
+    statement: >-
+      Proposition 5 gives $\omega^\alpha_G(X)\otimes\mathbb{Q}$ as the sum of the groups $H^{\alpha_H}(X^H;\mathbb{Q})^{W_H}$. This holds only if $W_H$ also acts through the orientations of $V^H$ and $W^H$, where $\alpha=V-W$.
+    correction:
+      ref: Segal1971
+      place: 'Proposition 5 (p. 61)'
+      printed: '$\bigoplus_HH^{\alpha_H}(X^H;\mathbb{Q})^{W_H}$'
+      correct: 'the same with $H^{\alpha_H}(X^H;\mathbb{Q})$ twisted by the action of $W_H$ on the orientations of $V^H$ and $W^H$'
+    sources:
+      - {ref: Segal1971, locator: 'Proposition 5 (p. 61)', says: 'no twist; for $G=C_2$, a point and $\alpha=\sigma-1$ the formula gives $\mathbb{Q}$'}
+      - {ref: GreenleesQuigley2022, locator: 'Proposition 6.1 (v2, p. 6)', says: 'the rank is $0$ in this degree'}
+    resolution:
+      state: resolved
+      text: >-
+        A stable map from $S^1$ to $S^\sigma$ that respects a reflection acting on $S^\sigma$ only has a degree $d$ with $d=-d$, so $d=0$, and the group is finite. The Corollary after the Proposition, on which groups can be infinite, stays true.
+      by:
+        - {ref: GreenleesQuigley2022, locator: 'Proposition 6.1 (v2, p. 6)'}
+      basis: other
+    atlas_choice: 'The atlas uses only the Corollary, and for the rational groups the later source.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 61 read on the page image; the argument with the degree is ours'}
+    added: '2026-12-27'
+  - id: segal_1971_units_of_profinite_integers
+    kind: error
+    title: 'Segal 1971: the units of $\hat{\mathbb{Z}}$'
+    statement: >-
+      For the equivariant J-homomorphism the paper chooses a generator $\alpha$ of a topologically cyclic group $\Gamma$ with $\hat{\mathbb{Z}}^*=\{\pm1\}\times\Gamma$. There is no such $\Gamma$.
+    correction:
+      ref: Segal1971
+      place: 'The equivariant $J$-homomorphism (p. 61)'
+      printed: '$\hat{\mathbb{Z}}^*$ is the product of $(\pm1)$ with a topologically cyclic group'
+      correct: 'true for the 2-adic units; $\hat{\mathbb{Z}}^*/(\pm1)$ is not topologically cyclic'
+    sources:
+      - {ref: Segal1971, locator: 'p. 61', says: 'the decomposition of $\hat{\mathbb{Z}}^*$, and a theory $J_G^*$ made from $\psi^\alpha-1$'}
+    resolution:
+      state: resolved
+      text: >-
+        The quotient $(\mathbb{Z}/24)^*/(\pm1)$ of $\hat{\mathbb{Z}}^*/(\pm1)$ is $(\mathbb{Z}/2)^2$, which has no single generator. One can complete at one prime $p$ at a time and take a generator of $\mathbb{Z}_p^*/(\pm1)$.
+      by:
+        - {ref: Segal1971, locator: 'p. 61; the units modulo 24 by hand'}
+      basis: atlas
+    atlas_choice: 'No value of the atlas uses the statement.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 61 read on the page image; the argument is ours'}
     added: '2026-12-27'
   - id: tom_dieck_petrie_1978_congruences
     kind: misprint

@@ -58,6 +58,12 @@ The subgroups of $\tilde A_4$ give the multiples of $\nu$. For a subgroup $H$ wi
 
 With five things one gets a famous manifold. $\tilde A_5$ has 120 elements, and $S^3/\tilde A_5$ is Poincaré's homology sphere. It is covered by $S^3/\tilde A_4$ with 5 sheets, so 5 times its class is $\nu$. As $5\cdot5=25\equiv1$ modulo 24, its class is $5\nu$ (our step). It generates the stem as well, but $H_3(\tilde A_5)=\mathbb{Z}/120$ is larger than the stem. This is why $n=5$ is missing in the last line of the table above.
 
+## Copies instead of additions
+
+The slogan rests on adding sets: $\Sigma_m\times\Sigma_n\to\Sigma_{m+n}$. One can also multiply them, $\Sigma_m\times\Sigma_n\to\Sigma_{mn}$. McDuff and Segal asked what the same construction gives if one takes only sets with $1,p,p^2,\dots$ elements and multiplies [@McDuffSegal1976, example (iv), pp. 283–284]. The answer is the stable stems again, but with $p$ inverted: the primary part at $p$ has gone.
+
+One can see why. Passing from $n$ to $pn$ things now means taking $p$ copies of everything, and in the stems this is multiplication by $p$. Doing it for ever makes $p$ invertible. A transposition becomes two transpositions for $p=2$, and $2\eta=0$. Of the 24 classes in stem 3 only $\mathbb{Z}/3$ remains.
+
 ## From permutations to matrices
 
 A permutation is a matrix with a single 1 in each row and column. Let the 1 be any number $\neq0$ of a field $F$, and one has the *monomial* matrices. How much of the K-theory of $F$ do they give? In degree 1 and 2 everything. In degree 3 what is missing is a group with a geometric origin [@Suslin1990Bloch, Theorem 5.1, p. 194]:

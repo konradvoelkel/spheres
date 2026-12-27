@@ -124,6 +124,36 @@ shows that $\pi_2$ of the mod 2 Moore spectrum $C2$ has order 4. So it is $\math
 
 **In the image of J** a bracket can be computed with fractions: [ten examples](/notes/image-of-j/#brackets-inside-the-image).
 
+## Dividing the sphere by q
+
+The group $\mathbb{Z}/4$ above has a consequence. Let $S/q$ be the cofibre of multiplication by $q$ on the sphere, the Moore spectrum, with $i\colon S^0\to S/q$ and $\pi\colon S/q\to S^1$. One should think that multiplying by $q$ on $S/q$ is zero. For $q=2$ it is not, as $2\tilde\eta\neq0$. The general rule is [@ArakiToda1965, Theorem 1.1, p. 75]:
+
+$$
+q\cdot1_{S/q}=\begin{cases}i\,\eta\,\pi&\text{if }q\equiv2\pmod4,\\0&\text{otherwise.}\end{cases}
+$$
+
+Araki and Toda computed the stable maps $\Sigma^kS/q\to S/q$ for small $k$ [@ArakiToda1965, Theorem 4.1, p. 97]. We write $(q,24)$ for the greatest common divisor:
+
+| $k$ | $q$ odd | $q\equiv0$ mod 4 | $q\equiv2$ mod 4 |
+|---|---|---|---|
+| $-1$ | $\mathbb{Z}/q$ | $\mathbb{Z}/q$ | $\mathbb{Z}/q$ |
+| $0$ | $\mathbb{Z}/q$ | $\mathbb{Z}/q\oplus\mathbb{Z}/2$ | $\mathbb{Z}/2q$ |
+| $1$ | $0$ | $(\mathbb{Z}/2)^3$ | $(\mathbb{Z}/2)^2$ |
+| $2$ | $\mathbb{Z}/(q,24)$ | $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/(q,24)$ | $(\mathbb{Z}/2)^2\oplus\mathbb{Z}/(q,24)$ |
+
+(We checked the orders with the stems 0 to 3.)
+
+**Is $S/q$ a ring,** as $\mathbb{Z}/q$ is? A product with a unit would make $q$ zero on $S/q$, since $q$ times the unit is zero. So for $q=2,6,10,\dots$ there is no product, and $\eta$ is to blame. For all other $q$ there is one [@ArakiToda1965, Theorem 5.9, pp. 114–115]. One can count modulo 4 on the sphere, but not modulo 2.
+
+In K-theory $\eta$ is zero, and products exist for all $q$. But something of $\eta$ is left. Araki and Toda count the products on K-theory modulo $q$ that are compatible with K-theory and with the Bockstein map $\delta$ [@ArakiToda1966, Theorem 6.1 (p. 82), Corollaries 7.8 (p. 88), 7.12 and 7.14 (p. 91)]:
+
+| | $q$ odd | $q\equiv0$ mod 4 | $q\equiv2$ mod 4 |
+|---|---|---|---|
+| products | $q$ | $q$ | $q$ |
+| of them commutative | 1 | 2 | 0 |
+
+All of them are associative [@ArakiToda1966, Corollary 10.8, p. 107]. (For odd $q$ the 1 comes from [@ArakiToda1965, Corollary 3.11, p. 94].) Modulo 2 there are two products, and each is the other one read backwards: they differ by $\beta(\delta x\cdot\delta y)$, with the Bott map $\beta$ [@ArakiToda1966, Corollary 7.8, p. 88].
+
 ## Over the complex numbers
 
 Motivic brackets have a weight as well, and it adds up. Over $\mathbb{C}$, after 2-completion, $\langle2,\eta,2\rangle$ lies in weight 1 and $\eta^2$ in weight 2. The value is $\tau\eta^2$ [@Isaksen2019StableStems, Table 23]: the element [$\tau$](/notes/what-tau-is/) makes up the difference.

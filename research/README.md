@@ -74,6 +74,10 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`voevodsky-bibliography.md`](voevodsky-bibliography.md) | the works of Vladimir Voevodsky, with what was obtained and read |
 | [`tomdieck-ideas.md`](tomdieck-ideas.md) | ideas for the atlas from the works of Tammo tom Dieck; 1 to 5 are built, 6 to 11 undecided |
 | [`tomdieck-bibliography.md`](tomdieck-bibliography.md) | the works of Tammo tom Dieck, with what was obtained and read |
+| [`araki-ideas.md`](araki-ideas.md) | ideas for the atlas from the works of Shôrô Araki; 1 to 4 are built, 5 to 9 undecided |
+| [`araki-bibliography.md`](araki-bibliography.md) | the works of Shôrô Araki, with what was obtained and read |
+| [`segal-ideas.md`](segal-ideas.md) | ideas for the atlas from the works of Graeme Segal; 1 to 4 are built, 5 to 7 undecided |
+| [`segal-bibliography.md`](segal-bibliography.md) | the works of Graeme Segal, with what was obtained and read |
 | [`suslin-ideas.md`](suslin-ideas.md) | ideas for the atlas from the works of Andrei Suslin; 1 to 9 are built, 10 and 11 undecided |
 | [`suslin-bibliography.md`](suslin-bibliography.md) | the works of Andrei Suslin, with what was obtained and read |
 | [`james-ideas.md`](james-ideas.md) | ideas for the atlas from the works of Ioan James; all nine are built |
