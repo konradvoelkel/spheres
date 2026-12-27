@@ -38,8 +38,9 @@ SL_∞/SL_n and Sp_∞/Sp_{2n} have one sphere as a cell in every, or every seco
 - **Done, one weight further**: SL_n in weights n+2 to n and Sp_{2m} in weight 2m+2, over fields with an algebraically closed subfield: [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md).
 - **Done, lower weights**: π_n(SL_n) in all weights ≤ n, π_3(SL_2) = π_3(S^{3,2}) in weights ≤ 3, and π_{n+1}(SL_n) in weights n−1 and n−2; π_{2m+1}(Sp_{2m}) in weights 2m+3 to 2m−2 and π_{2m+2}(Sp_{2m}) in weights 2m+1 to 2m−1: [`motivic-groups-lower-weights.md`](motivic-groups-lower-weights.md).
 - **Done, small rank**: π_4(SL_3) and π_4(S^{3,2}) in all weights ≥ 1, as the 2-stem of S^{7,4} is stable: [`motivic-groups-small-rank.md`](motivic-groups-small-rank.md).
-- **Done, spheres**: π_4 of S^{5,3}, π_5 of S^{6,3} and the first two stems of S^{p,2} and S^{p,3} in weights ≥ 1, by the EHP sequence: the same note.
-- **Next**: Spin_n, whose cells are the quadrics.
+- **Done, spheres**: π_4 of S^{5,3}, π_5 of S^{6,3} and the first two stems of S^{p,2} and S^{p,3} in all weights, by the EHP sequence: the same note.
+- **Done, weight 0**: the sheaves themselves for SL_3, SL_2 and the exceptional groups, π_{n+1}(SL_n) in all weights, and π_4(Spin_10) ([`motivic-groups-exceptional-lower.md`](motivic-groups-exceptional-lower.md) §6, §7).
+- **Next**: Spin_n for n ≥ 11, whose cells are the quadrics; π_{2m+1} and π_{2m+2} of Sp_{2m} in weights below 2m−2.
 - **Ends** where the 3-stem is needed, and for small n where the spheres are not stable.
 
 ## 4. Programme 2: the rank-one spaces and the exceptional ladder

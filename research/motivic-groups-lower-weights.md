@@ -193,3 +193,39 @@ For w = −3 this is the table of §3, for n = 3 and w = −4 it is `motivic-gro
 (iii) *The splitting.* prod_w has a bounded exponent e. The multiplication by e on V factors as φ : L_j → V. L_j[e] is a successive extension of the sheaves K_i/e, i = 2q − j − 1 ≤ j − 5. φ maps L_j[e] into prod_w, as L_j → V → L_j is e (*). Over Q̄ a map K_i/e → prod_w is a constant of prod_{w+i}(Q̄), w + i ≤ −4, and prod_w(Q̄) = 0 for w ≤ −3. So φ kills L_j[e], φ = e·σ, and σ is a section. ∎
 
 *Tests.* Contraction takes w to w + 1: L_j contracts to L_{j−1}, as H^{2q−j−1,q−1} is the piece q − 1 of K^Q_{j−1}, and H^{i,1} = 0 for i ≤ 0. Rationally SL_n has K_{d}-pieces of the degrees d = 2, …, n, which give H^{2d−(n+2),d} in π_{n+1}: for b = 0, j = n + 2, these are the pieces 2 ≤ q ≤ n = j − 2 of L_{n+2}.
+
+## 9. Sp_4 and Sp_6 in all lower weights
+
+Draft of 2026-12-27, not yet gone through by a second session. Under (Q̄), m = 2 or 3, b ≤ 2m − 2, w = b − 2m − 2 ≤ −4, j = −w. Notation of §4 and §5: g = (24,m+2), r, t. For i ≥ 4 let L'_i be the successive extension of the divisible sheaves H^{2q−i,q} with 2 ≤ q ≤ i − 2, q ≡ i mod 2, and L''_i that with 2 ≤ q ≤ i − 3, q ≡ i − 1 mod 2. (L'_4 = H^{0,2}, L'_5 = H^{1,3}, L''_5 = H^{−1,2}, L''_6 = H^{0,3}.)
+
+**π_{2m+1}(Sp_{2m})_{−b}:**
+
+| m | value |
+|---|---|
+| 3 | [K_{j+1}/2 ǀ K_j/2 ǀ K_{j−1}/r ǀ K_{j−2}/2 ǀ K_{j−3}/2] ⊕ L'_j |
+| 2 | K_{j+2}/4 ⊕ [K_{j+1}/2 ǀ K_j/2 ǀ K_{j−1}/120] ⊕ I^{j+1} ⊕ L'_j, and for b = 0 also ⊕ Z/2 |
+
+**π_{2m+2}(Sp_{2m})_{−b}:**
+
+| m | value |
+|---|---|
+| 3, b = 4 | I⁷ ⊕ K_6/t ⊕ [K_4/2 ǀ K_3/2 ǀ K_2/r ǀ K_1/2] ⊕ Z/2 ⊕ H^{−1,2} |
+| 3, b ≤ 3 | I^{j+3} ⊕ K_{j+2}/t ⊕ [K_j/2 ǀ K_{j−1}/2 ǀ K_{j−2}/r ǀ K_{j−3}/2 ǀ K_{j−4}/2] ⊕ L''_{j+1} |
+| 2 | K_{j+4}/2 ⊕ I^{j+3} ⊕ [K_{j+2}/t ǀ K_{j+1}/2 ǀ K_j/2] ⊕ K_{j+1}/g ⊕ [K_j/2 ǀ K_{j−1}/2 ǀ K_{j−2}/r] ⊕ L''_{j+1} |
+
+For b = 0 these are the sheaves themselves. Example: **π_5(Sp_4) = K_8/4 ⊕ [K_7/2 ǀ K_6/2 ǀ K_5/120] ⊕ I⁷ ⊕ L'_6 ⊕ Z/2**, L'_6 with the layers H^{2,4} and H^{−2,2}.
+
+*Proof.* (i) *The sheaves of KQ.* GW^{2−b}_i is a line of KQ. Its layers: the integral slices of KQ are Σ^{2q,q}HZ, q even, and give H^{*,*}(Z); they do not support differentials on the parts below the diagonal, which are divisible. The slices with Z/2 give, after the first differential, the layers K_a/2 that belong to the constants of order 2. The constants of finite order are found over Q̄: the group with coefficients is KO_{i−2(2−b)}. For the second sheaf, i = j, this is KO_{2m−2+b}, for the third, i = j + 1, it is KO_{2m−1+b}. So a constant of order 2 occurs only where the index is 1 or 2 mod 8:
+
+| | second sheaf | third sheaf |
+|---|---|---|
+| m = 2 | b = 0 (and b = 7, 8) | b = 6, 7 |
+| m = 3 | b = 5, 6 | b = 4, 5 |
+
+For m ≥ 4 there are more of them in weights ≤ 2m − 2, so these m are left out. For m = 2, 3 the layers in weights w ≤ −4 are: second sheaf, m = 3: K_j, K_{j−2}/2, K_{j−3}/2, L'_j; m = 2: K^MW_j, L'_j, and Z/2 for b = 0. Third sheaf, m = 3: H^{j−1,j}, K_{j−3}/2, K_{j−4}/2, L''_{j+1}; m = 2: K_{j+1}/2 and K_j/2 (f, ηf), H^{j−1,j}, L''_{j+1}.
+(ii) *Relations.* The parts H^{j−1,j} of the 1-stem and H^{j−2,j} of the 2-stem on the bottom cell are covered by GW^{2−b}_{j+1} and GW^{2−b}_{j+2} up to bounded exponent, so they are covered. The other divisible parts go to 0 modulo these. Products of symbols with constants give no relation that is not in the tables of §4 and §5.
+(iii) *Λ.* The cokernels have bounded exponent, L'_j and L''_{j+1} are divisible, so Λ maps onto them. The kernel on the diagonal part is found as in §4 and §5: c·K_{j−1} and c'·K_{j−2}, with ηc = η_top, ηc' = θ, and the constants of order 2 below them, with ηv' = v, ηv = (r/2)c, and in the third sheaf the same with u, v, c'.
+(iv) *Splitting.* L[e], L = L'_j or L''_{j+1}, has layers K_a/e with a ≤ j − 5; a map from them to the rest is over Q̄ a constant in weight w + a ≤ −5, and there is none. So L splits off as in §8 (iii).
+(v) *The constants of weight b.* m = 2, b = 0: Z/2 = KO_2 lifts to an element of order 2, as (L'_6 and the rest)(Q̄) is torsion-free or 0; products of positive length with it vanish over Q̄; so Z/2 splits off. m = 3, b = 4: u has weight 4, order 2, and ηu = v; the constant layer splits off as a sheaf. ∎
+
+*Tests.* Over C, a = i + b: the torsion constants are π_5(Sp(2)) = Z/2, and none for π_6(Sp(2)) = 0 and π_7 = Z, π_8(Sp(2)) = 0; for Sp(3): π_12 = Z/2, and none for π_7 = Z, π_8 = π_9 = π_10 = 0, π_11 = Z. Rationally Sp_{2m} has the degrees 2, 4, …, 2m, which give H^{2d−1−i,d} in π_i: for π_5(Sp_4) these are H^{−2,2} and H^{2,4}, for π_6(Sp_4) H^{−3,2} and H^{1,4}, for π_7(Sp_6) H^{−4,2}, H^{0,4}, H^{4,6}, for π_8(Sp_6) H^{−5,2}, H^{−1,4}, H^{3,6}: the layers of L'_6, L''_7, L'_8, L''_9. Contraction takes w to w + 1.

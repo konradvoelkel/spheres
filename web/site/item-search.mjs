@@ -85,6 +85,9 @@ export function titleParts(it, kind) {
       "",
     );
     const stmt = valueStmt(it, "", !/complet|invert|primary|prime/.test(rest));
+    // a sum too long for a title is counted, not written out: the page's heading and its first line have the value
+    const terms = stmt.split(" ⊕ ").length;
+    if (!rest && terms > 3 && stmt.length > 70) return [`${full}, a sum of ${terms} sheaves`, groups || [": homotopy"]];
     if (!rest && groups) return [stmt, groups];
     // a value that is a long sum states its group by itself: no tail where none fits
     if (!rest) return [stmt, [`: a ${words} homotopy group`, stable ? `: ${words} stem` : ""]];

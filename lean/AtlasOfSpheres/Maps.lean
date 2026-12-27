@@ -486,21 +486,21 @@ theorem afh_alpha1_squared_realization_splits (p q a b : ℤ) (h : p = 3 ∧ q =
   sorry
 -- ATLAS-STUB-END: afh_alpha1_squared_realization_splits
 
--- ATLAS-STUB-BEGIN: weight_3_second_stem_stable  sha256:d303c24fb7b41654
-/-- Atlas map rule `weight_3_second_stem_stable`: Second stem of $`S^{p,3}`, $`p\geq7`, is stable in positive weights.
+-- ATLAS-STUB-BEGIN: weight_3_second_stem_stable  sha256:7444ddf2fcaab5c5
+/-- Atlas map rule `weight_3_second_stem_stable`: Second stem of $`S^{p,3}`, $`p\geq7`, is stable.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
 Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
-theorem weight_3_second_stem_stable (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (p q a b : ℤ) (h : q = 3 ∧ p - q ≥ 4 ∧ (a - p) - (b - q) = 2 ∧ b ≥ 1) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
+theorem weight_3_second_stem_stable (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (p q a b : ℤ) (h : q = 3 ∧ p - q ≥ 4 ∧ (a - p) - (b - q) = 2) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
     Function.Bijective (motivicStab k p.toNat q.toNat a.toNat b.toNat (-p + a) (-q + b) (by omega) (by omega) (by omega) (by omega)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: weight_3_second_stem_stable
 
--- ATLAS-STUB-BEGIN: weight_2_second_stem_stable  sha256:bad98e34d49a7566
-/-- Atlas map rule `weight_2_second_stem_stable`: Second stem of $`S^{p,2}`, $`p\geq6`, is stable in positive weights.
+-- ATLAS-STUB-BEGIN: weight_2_second_stem_stable  sha256:8fbec3e826614a3c
+/-- Atlas map rule `weight_2_second_stem_stable`: Second stem of $`S^{p,2}`, $`p\geq6`, is stable.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
 Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
-theorem weight_2_second_stem_stable (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (p q a b : ℤ) (h : q = 2 ∧ p - q ≥ 4 ∧ (a - p) - (b - q) = 2 ∧ b ≥ 1) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
+theorem weight_2_second_stem_stable (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (p q a b : ℤ) (h : q = 2 ∧ p - q ≥ 4 ∧ (a - p) - (b - q) = 2) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
     Function.Bijective (motivicStab k p.toNat q.toNat a.toNat b.toNat (-p + a) (-q + b) (by omega) (by omega) (by omega) (by omega)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry

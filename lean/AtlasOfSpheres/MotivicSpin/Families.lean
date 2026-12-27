@@ -271,4 +271,24 @@ theorem mspin_7_9_pi4_weight_6 (k : Type*) [Field k] [CharZero k] (hac : Contain
   sorry
 -- ATLAS-STUB-END: mspin_7_9_pi4_weight_6
 
+-- ATLAS-STUB-BEGIN: mspin_10_pi4_low  sha256:49d6fecdd6e82030
+/-- Atlas family `mspin_10_pi4_low`: $`\pi_4(\operatorname{Spin}_{10})` in weights $`0` to $`3`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `(K^M_@{6-b}/4 . K^M_@{5-b}) . GW^@{4-b}_@{5-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_10_pi4_low/). -/
+theorem mspin_10_pi4_low (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (b : ℤ) (h : b ≥ 0 ∧ b ≤ 3) (h1 : 0 ≤ 4 + b) (h2 : 0 ≤ b) :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k (6 - b)) 4) X1 (KMSm k (5 - b)) ∧ AbSheaf.IsExtension (X1) (UnstablePi k (MotSpin k 10) (Int.toNat (4 + b)) b.toNat) (GWSheaf k (4 - b) (5 - b)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_10_pi4_low
+
+-- ATLAS-STUB-BEGIN: mspin_7_9_pi4_weight_0  sha256:642fb20dba8d3bc6
+/-- Atlas family `mspin_7_9_pi4_weight_0`: $`\pi_4(\operatorname{Spin}_7)` and $`\pi_4(\operatorname{Spin}_9)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_6/8 . GW^4_5 + K^M_7/2 + K^M_5/2 . K^M_4/2`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_7_9_pi4_weight_0/). -/
+theorem mspin_7_9_pi4_weight_0 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n b : ℤ) (h : (n = 7 ∨ n = 9) ∧ b = 0) (h1 : 0 ≤ n) (h2 : 0 ≤ 4 + b) (h3 : 0 ≤ b) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 5) 2) X1 (AbSheaf.modN (KMSm k 4) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 6) 8) X2 (GWSheaf k 4 5) ∧ AbSheaf.Iso (UnstablePi k (MotSpin k n.toNat) (Int.toNat (4 + b)) b.toNat) (AbSheaf.sum (X2) (AbSheaf.sum (AbSheaf.modN (KMSm k 7) 2) (X1))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_7_9_pi4_weight_0
+
 end AtlasOfSpheres.MotivicSpin
