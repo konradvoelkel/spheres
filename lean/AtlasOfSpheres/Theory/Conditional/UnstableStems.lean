@@ -30,7 +30,7 @@ What is proved in Lean about spheres is used and is no hypothesis: `Known` colle
 
 `EHPAt` is for places where the three groups before the last are finite: taking 2-primary parts is
 not exact on sequences with infinite groups. The last one is $`\pi_9(S^9)` in one case, and there
-$`P` is injective on it, so that $`H = 0`. Where an infinite group comes before the wanted one,
+$`H = 0`, as $`\pi_9(S^5)` is finite. Where an infinite group comes before the wanted one,
 `Edge` takes the place of `EHPAt`.
 
 ## References
@@ -154,7 +154,8 @@ structure Inputs where
   edge₄ : Edge X E 2 (2 • ν - E 3 1 ν')
   /-- $`[\iota_5, \iota_5] = \nu_5 \circ \eta_8 \in \pi_9(S^5)`. -/
   w₅ : X 4 3
-  /-- It is not zero. -/
+  /-- It is not zero. With `edge₅` and the group $`\pi_9(S^5)` this is equivalent to
+  $`\pi_{10}(S^6) = 0` at $`2`. -/
   w₅_ne : w₅ ≠ 0
   /-- Its order is $`2`. -/
   two_w₅ : 2 • w₅ = 0
