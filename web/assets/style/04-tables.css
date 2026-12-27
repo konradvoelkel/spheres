@@ -112,6 +112,13 @@ a.badge.lean_proved:focus-visible {
   overflow-x: auto;
   position: relative;
 }
+/* Many rows: the browser lays them out when they come near the screen. Until then the box has about their height. */
+@media screen {
+  .tablewrap.long {
+    content-visibility: auto;
+    contain-intrinsic-height: auto calc(var(--rows) * var(--row, 2.6rem));
+  }
+}
 /* Long URLs and Lean names may break anywhere, so a table never outgrows its box because of them: its
    scrollbar sits below the last row and nobody sees it in a long table (Konrad, 2026-12-06, /tools/).
    That alone lets a column shrink to one letter, so the build gives every column the width its content needs
@@ -186,6 +193,51 @@ table.plain td {
 }
 .display {
   overflow-x: auto;
+}
+
+/* A phone: the cells of a row under one another, so that the last columns are not off the screen. The values of a sphere or a stem
+   keep the group, the value and the status on one line, with the source below. */
+@media screen and (max-width: 48rem) {
+  .tablewrap > table:is(.groups.values, .problem-table, .open-cells) {
+    display: block;
+    min-width: 0;
+  }
+  :is(.groups.values, .problem-table, .open-cells) > thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  :is(.groups.values, .problem-table, .open-cells) > caption,
+  :is(.groups.values, .problem-table, .open-cells) > tbody,
+  :is(.problem-table, .open-cells) > tbody > tr > * {
+    display: block;
+  }
+  :is(.groups.values, .problem-table, .open-cells) > tbody > tr {
+    display: flow-root;
+    border-bottom: 1px solid var(--line);
+    padding: 0.4rem 0;
+  }
+  .tablewrap :is(.groups.values, .problem-table, .open-cells) > tbody > tr > * {
+    border: 0;
+    min-width: 0;
+    padding: 0.1rem 0.2rem;
+    position: static;
+  }
+  .groups.values > tbody > tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.8rem;
+  }
+  .groups.values > tbody > tr > td:last-child {
+    flex-basis: 100%;
+    font-size: 0.9em;
+  }
+  :is(.problem-table, .open-cells) td[data-l]::before {
+    content: attr(data-l) ": ";
+    color: var(--muted);
+  }
+  .open-guess {
+    display: inline;
+  }
 }
 
 /* A table page's values as the source lays them out (web/site/pages/items.mjs valuesMatrix): rows n, columns k */

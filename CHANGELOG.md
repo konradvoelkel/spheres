@@ -5,6 +5,8 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Lighter and faster pages** (2026-12-27): scripts, styles and fonts are kept by the browser instead of asked for on every page; the home page starts with a small table; long tables are laid out when they come into view; primes, bars and "mod" are plain HTML.
+- **Shorter pages** (2026-12-27): the sphere pages say the normal status once and fold the generators at odd primes; "About these values" is folded below its first line; long lists of cells are ranges; the printed tables for $C_2$ have [their own page](https://spheres.konradvoelkel.com/ext/c2/tables/). On a phone the tables of values and of open problems have no column off the screen.
 - **Lean statements for 182 more items**: 171 orders of groups that stay open, and sums, first stems, bounds and a map; none is proved (2026-12-27).
 - **Lean statements for the split $F_4$, $E_6$, $E_7$ and $E_8$**: 64 items that had none are now stated, on TauCeti's Chevalley groups; none is proved. The plan for the other items without a statement: `research/lean-missing-statements.md` (2026-12-27).
 - **A new open problem**: [which Kervaire classes survive at an odd prime](https://spheres.konradvoelkel.com/open/#problem-odd_primary_kervaire_classes)? Settled for $p\geq5$; at $p=3$ there is a claimed answer by a language model of OpenAI (2026-12-27).

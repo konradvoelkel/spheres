@@ -13,6 +13,7 @@ import { cellUrl, idUrl, itemUrl } from "../links.mjs";
 import { arxiv, cite, computedLine, crumbs, SUB, zenodo } from "./ext.mjs";
 
 const PATH = "/ext/c2/";
+const TABLES_PATH = "/ext/c2/tables/";
 const REF = PRINTED.ref;
 if (!refs[REF]) throw new Error(`ext: no reference ${REF}`);
 const read = (locator) => cite(REF, locator);
@@ -281,7 +282,7 @@ const adamsPart =
   ADAMS_COWEIGHTS.map(differentialTable).join("") +
   '<h3 id="last-page">What stays</h3><p>For each stem a basis over 𝔽₂ of the last page. In coweight 0 the endless tower is left out; it is the ℤ₂ in the group.</p>\n' +
   ADAMS_COWEIGHTS.map(lastPage).join("") +
-  '<h2 id="groups">Which groups follow</h2><p><strong>The step from the last page to the groups is our own argument, which nobody has refereed.</strong> The last page gives the order. For the structure we use 2 = h − ρη and the hidden extensions by ρ, h and η, which Guillou and Isaksen list completely in this range (Tables 12.1, 13.1 and 13.2 <a href="#table-12.1">below</a>). ' +
+  '<h2 id="groups">Which groups follow</h2><p><strong>The step from the last page to the groups is our own argument, which nobody has refereed.</strong> The last page gives the order. For the structure we use 2 = h − ρη and the hidden extensions by ρ, h and η, which Guillou and Isaksen list completely in this range (Tables 12.1, 13.1 and 13.2 of <a href="${TABLES_PATH}#table-12.1">the printed tables</a>). ' +
   `They bound the subgroups 2ⁿM and M[2ⁿ] of each group M. For some places we also use elements on the cells of stunted projective spectra (section 8 of the note). In ${forced} of ${judged} places one group is left. The numbered proofs are in ${note}.</p>` +
   `<p>We compared the result with the groups that the atlas has from other sources: ${tested.forced} are the only group left, ${tested.among} are among several, and none is excluded; the build fails if one is. In stems 12 and higher most of them come from the charts of the same paper, so they do not test its tables. ` +
   `The ${tables[ENTERED].cells.length} groups that the atlas did not have entered it from here, as <a href="${itemUrl(ENTERED)}">an item of its own</a>; ${tables[ON_CELLS].cells.length} more needed the elements on the cells and are <a href="${itemUrl(ON_CELLS)}">a second item</a>. In coweight 8 the lists of hidden extensions end, and we have only the order.</p>` +
@@ -301,8 +302,8 @@ const FOUND = {
   9.1: "Our computation has each of these differentials, with this length and this target.",
   10.1: "Here h₀ times the class is not zero, though the names do not show it. In the first four rows k ≥ 0 is any number. Our computation has each extension that lies in its range.",
   10.2: "Here h₁ times the class is not zero, though the names do not show it. Our computation has all of them.",
-  11.3: 'The theorem says that no other generator of the part of the negative cone supports a d₂ in stems below 31 and coweights −1 to 8. Rows in stems up to 28 come out of <a href="#adams">our computation</a>, but two of them are its input.',
-  11.4: 'All rows in stems up to 28 come out of <a href="#adams">our computation</a>.',
+  11.3: 'The theorem says that no other generator of the part of the negative cone supports a d₂ in stems below 31 and coweights −1 to 8. Rows in stems up to 28 come out of <a href="/ext/c2/#adams">our computation</a>, but two of them are its input.',
+  11.4: 'All rows in stems up to 28 come out of <a href="/ext/c2/#adams">our computation</a>.',
   12.1: "On the last page ρ times the class is zero, but ρ times an element that it detects is not. The theorem says that these are all in stems below 26 and coweights −1 to 7; we use the list as complete. In the family k ≥ 0 is any number.",
   13.1: "The same for the element h = 2 + ρη, which h₀ detects. All in stems below 26 and coweights −1 to 7.",
   13.2: "The same for η. All with a source in stems below 25 and coweights −1 to 7.",
@@ -378,9 +379,9 @@ page(PATH, {
     COWEIGHTS.map(
       (c) => `<h3 id="coweight-${c}">Coweight ${minus(c)}</h3>${extChart(drawn(c), 0, T.stems_to)}<details><summary>The classes of coweight ${minus(c)}</summary>${list(c)}</details>`,
     ).join("\n") +
-    `\n${adamsPart}<h2 id="printed">The printed tables</h2><p>Guillou and Isaksen worked out the part of the negative cone in coweights −2 to 8 and stems to 30, and in coweights −9 to −2 in stems below 8 (${read("Theorem 10.8, p. 40")}). We typed these tables from arXiv version 1 and compared them with the pages; the mathematics is theirs. ` +
-    "The rest of their result is in charts, which we have not read off here. Tables 9.1 to 10.2 are about Ext, the others about the Adams spectral sequence.</p>\n" +
-    PRINTED.tables.map(printed).join("") +
+    `\n${adamsPart}<h2 id="printed">The printed tables</h2><p>The tables of Guillou and Isaksen that we compared with, typed from their paper, are on <a href="${TABLES_PATH}">a page of their own</a>:</p>` +
+    // the anchors of the tables stay here, for links from outside
+    `<ul>${PRINTED.tables.map((t) => `<li id="table-${t.table}"><a href="${TABLES_PATH}#table-${t.table}">${t.title}</a> <span class="legend">${esc(t.locator)}</span></li>`).join("")}</ul>\n` +
     `<h2 id="decided">Two points the paper leaves open</h2><p>Both are about Ext<sub>NC</sub>, and our computation decides them. No person has reviewed the program; a second one gives the same ranks (<a href="#checks">below</a>).</p><ul>` +
     `<li>Does d₉ of ${m("\\frac{\\gamma}{\\rho^9\\tau} h_2 c_1")} hit ${m("\\frac{\\gamma}{\\tau^7} h_0^3 h_4^2")} in stem 30, coweight 6 (${read("§9, p. 31")})? No: ` +
     `${m("\\frac{\\gamma}{\\rho^9\\tau} h_2 c_1")} survives, and ${m("\\frac{\\gamma}{\\rho^{10}\\tau} h_2 c_1")} supports a <a href="#n7-22-4">d₁₀</a>. The other class <a href="#n6-30-5">survives</a> too.</li>` +
@@ -392,4 +393,27 @@ page(PATH, {
     "<li>By the cofibre of ρ, the last page and Table 12.1 give the orders of the classical stems. They are right in coweights 2 to 7 and stems up to 24.</li>" +
     "<li>No group of the atlas is larger than the number of classes allows, as above.</li></ul><p>None of this is proved in Lean.</p>\n" +
     '<p>Download: our table, <a href="/data/ext/c2-2.json" download>c2-2.json</a>; the Adams spectral sequence and the groups, <a href="/data/ext/c2-adams-2.json" download>c2-adams-2.json</a>; the printed ones, <a href="/data/ext/c2-guillou-isaksen.json" download>c2-guillou-isaksen.json</a>.</p>',
+});
+const tablesTitle = "C₂-equivariant Ext: the printed tables of Guillou and Isaksen";
+const tablesDescription = "Bockstein and Adams differentials and hidden extensions in the negative cone of C₂-equivariant Ext at 2, typed from Guillou–Isaksen 2024.";
+page(TABLES_PATH, {
+  sided: true,
+  above: SUB(TABLES_PATH),
+  title: tablesTitle,
+  description: tablesDescription,
+  ld: pageGraph({
+    path: TABLES_PATH,
+    title: tablesTitle,
+    description: tablesDescription,
+    trail: [
+      ["How the groups are computed", "/ext/"],
+      ["Over C₂", PATH],
+      ["The printed tables", null],
+    ],
+  }),
+  body:
+    `${crumbs("C₂-equivariant Ext: the printed tables")}\n<h1>The printed tables of Guillou and Isaksen</h1>\n` +
+    `<p class="lede">Guillou and Isaksen worked out the part of the negative cone in coweights −2 to 8 and stems to 30, and in coweights −9 to −2 in stems below 8 (${read("Theorem 10.8, p. 40")}). We typed these tables from arXiv version 1 and compared them with the pages; the mathematics is theirs. ` +
+    `The rest of their result is in charts, which we have not read off here. Tables 9.1 to 10.2 are about Ext, the others about the Adams spectral sequence. Our own computation is on <a href="${PATH}">the page about Ext over C₂</a>.</p>\n` +
+    PRINTED.tables.map(printed).join("").replaceAll("<h3 ", "<h2 ").replaceAll("</h3>", "</h2>"),
 });

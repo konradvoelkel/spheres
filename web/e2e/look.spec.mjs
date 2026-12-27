@@ -4,7 +4,8 @@ import { FIRST_SCREEN, ONLY_CHROMIUM, watch } from "./common.mjs";
 
 // SEO audit 2026-12-07, fix 11: KaTeX's stylesheet as served lets formulas show in a fallback font while theirs loads.
 test("KaTeX's fonts: font-display swap, never block", async ({ request }) => {
-  const css = await (await request.get("/assets/katex/katex.min.css")).text();
+  const html = await (await request.get("/ext/")).text();
+  const css = await (await request.get(/href="([^"]*katex\.min\.css)"/.exec(html)[1])).text();
   expect(css).toContain("@font-face");
   expect(css.match(/font-display:\s*swap/g)?.length).toBe(css.match(/@font-face/g).length);
   expect(css).not.toMatch(/font-display:\s*block/);

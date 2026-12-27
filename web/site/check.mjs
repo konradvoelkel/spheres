@@ -66,7 +66,7 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
   for (const m of html.matchAll(/data-(?:src|cards)="([^"]*)"/g))
     if (!DATA.has(m[1])) problems.push(`${relative(OUT, f)}: data module ${m[1]} missing`);
   if (
-    /<script(?! src="\/assets\/theme\.js">|[^>]*(type="module" src="\/assets\/(app|download|progress)\.js"|type="application\/(ld\+)?json"))/.test(
+    /<script(?! src="\/assets\/data\/site\.[0-9a-f]{12}\/theme\.js">|[^>]*(type="module" src="\/assets\/data\/site\.[0-9a-f]{12}\/(app|download|progress)\.js"|type="application\/(ld\+)?json"))/.test(
       html,
     )
   )

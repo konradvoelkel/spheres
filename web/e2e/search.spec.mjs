@@ -387,7 +387,10 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await bib.textContent());
   // the box under the grid, from the data; the completeness line follows the base
   const box = page.locator(".databox");
-  await expect(box.locator("dt")).toHaveText(["Source", "Reliability", "Completeness"]);
+  await expect(box).toContainText("by Claude"); // the reliability, always visible
+  await expect(box.locator("dt").first()).toBeHidden();
+  await box.locator("summary").click();
+  await expect(box.locator("dt")).toHaveText(["Source", "Completeness"]);
   await expect(box).toContainText("by Claude");
   await expect(box.locator("[data-complete] [data-view]:visible")).toHaveCount(1);
   await expect(box.locator("[data-complete] [data-view]:visible")).toContainText("Over ℂ");
