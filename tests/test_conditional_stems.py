@@ -740,13 +740,104 @@ def test_the_facts_for_the_stem_93_are_in_the_data_set() -> None:
     assert maps["2", 93, 11, "1"] == ("[NULL]", 9998)
 
 
+HUNDRED_TWO = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary102.lean"
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_facts_for_the_stem_102_are_in_the_data_set() -> None:
+    """The rows and the fields of Stem102Two marked as table (TwoPrimary102.lean)."""
+    folder = Path(os.environ["LWX_DIR"])
+
+    def lines(name: str) -> list[dict[str, str]]:
+        raw = (folder / name).read_bytes()
+        text = raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8-sig")
+        return list(csv.DictReader(io.StringIO(text)))
+
+    def stem(name: str, n: int) -> list[tuple[int, str, int, str]]:
+        return [
+            (int(r["s"]), r["base"], int(r["level"]), r["diff"])
+            for r in lines(f"{name}_AdamsE2_ss.csv")
+            if r["stem"] == str(n)
+        ]
+
+    def maps(name: str) -> dict[tuple[str, int, int, str], tuple[str, int]]:
+        return {
+            (r["iC"], int(r["stem"]), int(r["s"]), r["base"]): (
+                r["diff"],
+                int(r["level"]),
+            )
+            for r in lines(f"cofseq_S0__{name}__S0.csv")
+        }
+
+    sphere, above, below = stem("S0", 102), stem("S0", 103), stem("S0", 101)
+    # the one line whose target the source does not name
+    unnamed = [x for x in sphere if x[3] == "[NULL]" and x[2] != 9000]
+    assert unnamed == [(30, "0", 9996, "[NULL]")]
+    assert sum(x[0] == 30 and x[2] == 9996 for x in sphere) == 2
+    assert [x[2] for x in below if x[0] == 34] == [4, 4]
+
+    def fate(level: int) -> str:
+        if level == 9000:
+            return "permanent"
+        return f"hit {level}" if level < 5000 else f"supports {10000 - level}"
+
+    text = HUNDRED_TWO.read_text(encoding="utf-8")
+    block = text[
+        text.index("def rows102") : text.index("/-! ## The hypotheses")
+    ]
+    ours = re.findall(r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block)
+    assert Counter((int(s), f) for s, f in ours) == Counter(
+        (s, fate(level)) for s, _, level, _ in sphere
+    )
+    # card_in: the open lines of the stem 103; seven, nine
+    assert [
+        (s, b, 10000 - level)
+        for s, b, level, to in above
+        if to == "[NULL]" and level != 9000
+    ] == [(7, "0", 5), (9, "0", 3)]
+    assert sorted(x[2] for x in above if x[0] == 7) == [2, 9995]
+    assert [x[2] for x in above if x[0] == 9] == [9997]
+    # lines, detects_f: permanent classes of S/2 with jump 0; ten
+    moore = {(s, b): (level, to) for s, b, level, to in stem("C2", 103)}
+    two = maps("C2")
+    for s, base, target in [
+        (6, "0", "0"),
+        (8, "0", "1"),
+        (8, "1", "2"),
+        (10, "0", "1"),
+        (12, "0", "0"),
+    ]:
+        assert two["1", 103, s, base] == (target, 10000)
+        assert moore[s, base] == (9000, "[NULL]")
+    left = [(s, b) for s, b, level, _ in sphere if level == 9000]
+    assert left == [
+        (6, "0"),
+        (8, "2"),
+        (8, "1"),
+        (10, "1"),
+        (10, "2"),
+        (12, "0"),
+        (13, "0"),
+        (13, "1"),
+        (17, "0"),
+    ]
+    # detects_B: the lift has a d_3; h3_B
+    assert (9, "0", 9997, "0") in stem("C2", 96)
+    assert maps("Csigma")["2", 95, 11, "1"] == ("0", 9999)
+    # gone_105, nu_17
+    last = stem("S0", 105)
+    assert not [x for x in last if 14 <= x[0] <= 17 and x[3] == "[NULL]"]
+    assert (18, "1", 9000, "[NULL]") in last
+    assert maps("Cnu")["2", 102, 17, "0"] == ("1", 9999)
+
+
 def test_the_cards_of_the_hypotheses_are_up_to_date() -> None:
     subprocess.run(
         [sys.executable, ROOT / "scripts/conditional_cards.py"], check=True
     )
 
 
-# Fields of the structures for the stems 93, 94, 105 and 106 that need no card: spectral sequences, groups,
+# Fields of the structures for the stems 93, 94, 102, 105 and 106 that need no card: spectral sequences, groups,
 # maps and elements that the other fields speak about, and the general facts of the cards
 # `convergence` and `finite` (finite filtrations and pages, one spectral sequence for two stems).
 DATA_FIELDS = set(
@@ -756,7 +847,7 @@ DATA_FIELDS = set(
         E_eq EM_eq raises finite_A finite_B finite_C finite_M finite_M' finite_S finite_S'
         finite_T finite_two finite_106 finite_107 finite_M_106 L U W f p r t x η η' raises_L
         finite_L finite_N finite_T_94 finite_92 finite_93 finite_95
-        P Q R θ θ' w x' z bracket""",
+        P Q R θ θ' w x' z bracket β ν finite_105""",
     )
 )
 
@@ -815,7 +906,7 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         "Stem109Two.diff_108",
         "Stem109Two.tower",
     } <= cards
-    # the stems 93, 94, 105 and 106: a field with a type of its own is data, the others are statements
+    # the stems 93, 94, 102, 105 and 106: a field with a type of its own is data, the others are statements
     for file, structures in [
         (
             "TwoPrimary105.lean",
@@ -824,6 +915,7 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         ("TwoPrimary106.lean", ["Stem106Two"]),
         ("TwoPrimary94.lean", ["Stem94Two"]),
         ("TwoPrimary93.lean", ["ThetaBracket", "Stem93Two"]),
+        ("TwoPrimary102.lean", ["Stem102Two"]),
     ]:
         shown = {
             x.split("#")[1]

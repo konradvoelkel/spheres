@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 119 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 129 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 107 confirmed, 12 partly.
+State: 107 confirmed, 10 not read again, 12 partly.
 
 ## `rows-110`
 
@@ -3097,5 +3097,257 @@ In Lean (`TwoPrimary93.lean`, `Stem93Two.thirteen`, fingerprint `b5e9ce15b510`):
 <details><summary>The comment in Lean</summary>
 
 *What is left in filtration $`13`* is spanned by these three classes (table).
+
+</details>
+
+## `rows-102`
+
+The Adams spectral sequence of the sphere at 2 has in stem 102 these 59 classes on its page 2, with these ranks of differentials. Nothing is said about d_r from (103,7) for r >= 5 and from (103,9) for r >= 3: these are the two open lines that can reach the stem. The source leaves the target of base 0 in (102,30) open, with level 9996; it supports a d_4, because both classes of (101,34) are hit by a d_4 and only the two classes left in (102,30) can do this.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_102`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 101, 102 and 103; the open lines are (103,7), base 0, level 9995, and (103,9), base 0, level 9997; for the d_4: (102,30), base 0 and 2, level 9996, and (101,34), base 0 and 1, level 4
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- **Not read again yet**
+
+In Lean (`TwoPrimary102.lean`, `rows102`, fingerprint `d76551490c2f`):
+
+```lean
+def rows102 : List Row :=
+  [(6, .permanent), (8, .permanent), (8, .permanent), (8, .supports 2), (9, .supports 2),
+    (10, .permanent), (10, .permanent), (10, .supports 2), (11, .supports 2), (12, .permanent),
+    (13, .permanent), (13, .permanent), (14, .hit 2), (14, .supports 3), (15, .supports 2),
+    (16, .supports 2), (16, .supports 3), (16, .supports 3), (17, .permanent), (17, .supports 3),
+    (18, .hit 3), (18, .hit 6), (19, .supports 2), (19, .supports 3), (20, .supports 2),
+    (20, .supports 2), (21, .hit 2), (21, .supports 2), (21, .supports 3), (22, .supports 2),
+    (23, .supports 2), (23, .supports 2), (24, .hit 2), (24, .hit 4), (24, .supports 2),
+    (25, .hit 2), (25, .supports 3), (27, .hit 2), (30, .hit 2), (30, .supports 4),
+    (30, .supports 4), (31, .hit 2), (32, .hit 2), (33, .supports 2), (33, .supports 4),
+    (34, .supports 2), (35, .hit 4), (35, .supports 2), (36, .hit 4), (36, .supports 2),
+    (37, .supports 2), (38, .supports 2), (39, .hit 4), (39, .supports 2), (40, .supports 2),
+    (41, .supports 4), (48, .hit 4), (49, .hit 2), (50, .hit 2)]
+
+  card_two : ∀ s, Nat.card (StemSpectralSequence.group S.E 2 (102, s)) =
+    2 ^ rows102.countP (·.1 = s)
+
+  card_out : ∀ r (hr : 2 ≤ r) s, Nat.card (StemSpectralSequence.diff S.E r (102, s)
+    (101, s + r)).range = 2 ^ rows102.count (s, .supports r)
+
+  card_in : ∀ r (hr : 2 ≤ r) s, ¬ (s - r = 7 ∧ 5 ≤ r ∨ s - r = 9 ∧ 3 ≤ r) →
+    Nat.card (StemSpectralSequence.diff S.E r (103, s - r) (102, s)).range =
+      2 ^ rows102.count (s, .hit r)
+```
+
+<details><summary>The comment in Lean</summary>
+
+The lines of the stem $`102`.
+
+</details>
+
+## `x103-7`
+
+x_{103,7} is a permanent cycle, by its weight and the table of the cofibre of tau; the other class of (103,7) is hit by a d_2.
+
+- Kind: ours, from tables over C; table
+- Used in: `twoPrimary_stableStem_102`
+- Source: this atlas, research/stem-bounds.md §6 (stem 103); data/ext/motivic-c-large.csv.gz
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (103,7): base 0 of level 9995, base 1 of level 2
+- **Not read again yet**
+
+In Lean (`TwoPrimary102.lean`, `Stem102Two.seven`, fingerprint `424afa259db1`):
+
+```lean
+  seven : permanentCycles S.E (103, 7) = ⊤
+```
+
+<details><summary>The comment in Lean</summary>
+
+*$`x_{103,7}` is a permanent cycle*, and the other class of $`(103, 7)` is hit.
+
+</details>
+
+## `h3-delta1-g2`
+
+h_3 Delta_1 g_2 is a permanent cycle, as a product of two: Delta_1 g_2 in (96,8) is one by an argument of ours.
+
+- Kind: ours, from tables over C and one machine row
+- Used in: `twoPrimary_stableStem_102`
+- Source: this atlas, research/stems-push.md §13
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (103,9): one class, level 9997
+- **Not read again yet**
+
+In Lean (`TwoPrimary102.lean`, `Stem102Two.nine`, fingerprint `d16e190f462c`):
+
+```lean
+  nine : permanentCycles S.E (103, 9) = ⊤
+```
+
+<details><summary>The comment in Lean</summary>
+
+*$`h_3\Delta_1g_2` is a permanent cycle.*
+
+</details>
+
+## `moore-exact-102`
+
+An element of stem 102 that comes from the top cell of S/2 is killed by 2, and 2 raises the filtration.
+
+- Kind: standard
+- Used in: `twoPrimary_stableStem_102`
+- Source: this atlas, the long exact sequence of a cofibre sequence; 2 has filtration 1
+- **Not read again yet**
+
+In Lean (`TwoPrimary102.lean`, `Stem102Two.two_q`, fingerprint `1d358c6bfe82`):
+
+```lean
+  two_q : ∀ x, 2 • q.hom x = 0
+
+  raises : ∀ s, ∀ x ∈ (filtration finite_S).stage s, 2 • x ∈ (filtration finite_S).stage (s + 1)
+
+  raises_N : ∀ s, ∀ x ∈ (filtration finite_N).stage s, 2 • x ∈ (filtration finite_N).stage (s + 1)
+```
+
+<details><summary>The comment in Lean</summary>
+
+Exactness (standard).
+
+</details>
+
+## `lines-102`
+
+In stem 102 in the filtrations 6, 8 and 12 every permanent cycle is, up to classes that are hit, the image of a permanent cycle of S/2 in stem 103 in the same filtration.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_102`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 1, stem 103: (6,0), (8,0), (8,1), (12,0) go to the bases 0, 1, 2, 0 with level 10000; C2_AdamsE2_ss.csv: all four are of level 9000
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary102.lean`, `Stem102Two.lines`, fingerprint `63640286da9d`):
+
+```lean
+  lines : ∀ s ∈ [(6 : ℤ), 8, 12], ∀ b ∈ permanentCycles S.E (102, s + 0),
+    ∃ a ∈ permanentCycles M.E (103, s), b - q.page s a ∈ boundaries S.E (102, s + 0)
+```
+
+<details><summary>The comment in Lean</summary>
+
+*In the filtrations $`6`, $`8` and $`12` what is left comes from $`S/2`* (table: rows with jump $`0`).
+
+</details>
+
+## `two-beta-95`
+
+Stem 95 has an element beta on h_1 x_{94,8} (95,9) whose double is detected by h_0 x_{95,10} (95,11). If beta is on b and 2 beta lies in F^k, some lift of b to Ext(S/2) survives long enough, and its next differential is the image of the class of 2 beta. The lift is (96,9), base 0, and it has a d_3 that is not zero.
+
+- Kind: ours, from table
+- Used in: `twoPrimary_stableStem_102`
+- Source: this atlas, research/stems-push.md §16, step 1; the card h1x94-8 (the class is a permanent cycle)
+- Source: Lin, Wang, Xu, Zenodo 14875701, C2_AdamsE2_ss.csv, (96,9), base 0: level 9997, target base 0 of (95,12)
+- **Not read again yet**
+
+In Lean (`TwoPrimary102.lean`, `Stem102Two.detects_B`, fingerprint `0f3a72e563ff`):
+
+```lean
+  detects_B : DetectsAt 11 B (2 • β)
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The double of `β` lies on $`h_0x_{95,10}`.*
+
+</details>
+
+## `h0h3x95-10`
+
+The product of h_0 x_{95,10} with h_3 is the class of (102,12), and is not hit. The only sources that the table leaves open are those of the cards x103-7 and h3-delta1-g2.
+
+- Kind: table; ours
+- Used in: `twoPrimary_stableStem_102`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__Csigma__S0.csv, iC = 2, (95,11), base 1: target base 0, level 9999; S0_AdamsE2_ss.csv, (102,12), base 0: level 9000
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary102.lean`, `Stem102Two.h3_B`, fingerprint `0301f6e91fc9`):
+
+```lean
+  h3_B : σ.page 11 B ∉ boundaries S.E (102, 11 + 1)
+```
+
+<details><summary>The comment in Lean</summary>
+
+*$`h_0h_3x_{95,10}` is not hit* (table, and the two permanent cycles above).
+
+</details>
+
+## `ten-102`
+
+The permanent cycles of (102,10) are spanned, up to classes that are hit, by h_1 h_3 x_{94,8}, which detects sigma beta, and by a class that detects the image of an element of S/2.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_102`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (102,10): base 1 and 2 of level 9000, base 0 supports a d_2; S0_AdamsE2_basis.csv (base 2 is the product); cofseq_S0__C2__S0.csv, iC = 1, (103,10), base 0: target base 1, level 10000; C2_AdamsE2_ss.csv, (103,10), base 0: level 9000
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary102.lean`, `Stem102Two.ten`, fingerprint `e285ec2439a8`):
+
+```lean
+  ten : ∀ b ∈ permanentCycles S.E (102, 10), ∃ k l : ℕ,
+    b - (k • c + l • f) ∈ boundaries S.E (102, 10)
+
+  detects_c : DetectsAt 10 c (σ.hom β)
+
+  detects_f : DetectsAt 10 f (q.hom x)
+```
+
+<details><summary>The comment in Lean</summary>
+
+*What is left in filtration $`10`* is spanned by these two classes (table).
+
+</details>
+
+## `gone-105`
+
+In stem 105 nothing is left in the filtrations 14 to 17.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_102`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stem 105, filtrations 14 to 17: no line has the target [NULL]
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- **Not read again yet**
+
+In Lean (`TwoPrimary102.lean`, `Stem102Two.gone_105`, fingerprint `cc67376bb9f1`):
+
+```lean
+  gone_105 : ∀ s, 14 ≤ s → s < 18 → Nat.card (StemSpectralSequence.group N.E 200 (105, s)) = 1
+```
+
+<details><summary>The comment in Lean</summary>
+
+*In the filtrations $`14` to $`17` nothing is left* (table).
+
+</details>
+
+## `nu-17`
+
+An element of stem 102 of filtration exactly 17 has a product with nu of filtration exactly 18: h_2 times the class is h_0^2 P^2 j h_6, which is not hit.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_102`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__Cnu__S0.csv, iC = 2, (102,17), base 0: target base 1, level 9999; S0_AdamsE2_ss.csv, (102,17), base 0, and (105,18), base 1: level 9000; (102,17), base 1, supports a d_3
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary102.lean`, `Stem102Two.nu_17`, fingerprint `030fecc10c07`):
+
+```lean
+  nu_17 : ∀ y ∈ (filtration finite_S).stage 17, y ∉ (filtration finite_S).stage 18 →
+    ν.hom y ∉ (filtration finite_N).stage 19
+```
+
+<details><summary>The comment in Lean</summary>
+
+*An element on the class in filtration $`17` has a product with $`\nu` in filtration $`18`* (table).
 
 </details>

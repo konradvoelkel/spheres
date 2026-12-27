@@ -80,6 +80,8 @@ import AtlasOfSpheres.Theory.Conditional.DoublingLemma
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary108
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary108Model
 import AtlasOfSpheres.Theory.Conditional.ShiftMap
+import AtlasOfSpheres.Theory.Conditional.TwoPrimary102
+import AtlasOfSpheres.Theory.Conditional.TwoPrimary102Model
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary105
 import AtlasOfSpheres.Theory.Conditional.CoordinateModel
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary105Model
