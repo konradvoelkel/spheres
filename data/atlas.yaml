@@ -63209,7 +63209,8 @@ errata:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        The table read on the page images. Against Ravenel's Table A3.5 the numbers of generators outside the image of $J$ agree in all other stems to 759 from 405 to 759 except 583/584 (erratum `ravenel_2003_table_a3_5_degrees`), 684, 685 and 722, where Aubry puts a question mark, and 724 and 728, where one generator stands in different stems; in 723 the numbers agree, but Aubry's generator has a question mark. Up to 404 they agree with the atlas's own table.
+        The table read on the page images. Against Ravenel's Table A3.5 the numbers of generators outside the image of $J$ agree in all stems from 405 to 759 except 583/584 (erratum `ravenel_2003_table_a3_5_degrees`), 684, 685 and 722, where Aubry puts a question mark, and 724 and 728, where one generator stands in different stems; in 723 the numbers agree, but Aubry's generator has a question mark. Up to 404 they agree with the atlas's own table.
+    added: '2026-12-27'
   - id: bendersky_davis_1992_exponents
     kind: error
     title: 'Bendersky–Davis 1992: two 2-exponents of $\operatorname{SU}(n)$ are 1 too large'
