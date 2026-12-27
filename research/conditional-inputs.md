@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 190 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 203 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 169 confirmed, 2 not read again, 19 partly.
+State: 169 confirmed, 15 not read again, 19 partly.
 
 ## `rows-110`
 
@@ -267,7 +267,7 @@ structure Reading {P : Type*} [AddCommGroup P] (D : FiniteFiltration P) (K : Add
 For a stem n >= 1: the map S -> S/2 gives a map of the Adams spectral sequences that converges to the map of the homotopy groups; both filtrations are finite; the sphere's sequence has the 2-primary stem as its limit; and an element goes to zero in S/2 if and only if it is twice an element. The last field, the rows, has cards of its own.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_66`, `twoPrimary_stableStem_72`, `twoPrimary_stableStem_110_of_map`, `stableStem_110_of_map`, `twoPrimary_stem‹n›`
+- Used in: `twoPrimary_stableStem_23`, `stableStem_23`, `twoPrimary_stableStem_45`, `stableStem_45`, `twoPrimary_stableStem_66`, `twoPrimary_stableStem_72`, `twoPrimary_stableStem_110_of_map`, `stableStem_110_of_map`, `twoPrimary_stem‹n›`
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorem 2.1.1 (pp. 41-42), Lemma 2.1.12 (p. 46), Theorem 3.4.5 (p. 87): convergence and finiteness. That a map of spectra gives a map of the sequences is standard; no page found
 - Read again on 2026-12-26 by a second fresh agent (claude-opus-5-6): **confirmed**. True for n >= 1; for n = 0 it is false (the 2-adic integers, an infinite filtration), and no stem 0 is used. The kernel is right because 2 is bijective on the odd part. No page was found that states the naturality of the sequence as a theorem; it is immediate from the construction. *Since then:* n >= 1 and the places in Ravenel are added.
 
@@ -304,7 +304,7 @@ structure CofibreMap (n : ℤ) (L : List (ℤ × ℤ)) (G : Type*) [AddCommGroup
 For the rows of S -> S/2 (for the stems 108 and 109: of S/2 -> S^1) with target in one filtration: the targets are independent; a target of a row of jump 0 is the image, on page 2, of a permanent cycle; no combination of the targets but zero is hit in the target of the map.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_66`, `twoPrimary_stableStem_72`, `twoPrimary_stableStem_110_of_map`, `stableStem_110_of_map`, `twoPrimary_stem‹n›`, `twoPrimary_stableStem_109`, `stableStem_109`, `twoPrimary_stableStem_108`, `stableStem_108`
+- Used in: `twoPrimary_stableStem_23`, `stableStem_23`, `twoPrimary_stableStem_45`, `stableStem_45`, `twoPrimary_stableStem_66`, `twoPrimary_stableStem_72`, `twoPrimary_stableStem_110_of_map`, `stableStem_110_of_map`, `twoPrimary_stem‹n›`, `twoPrimary_stableStem_109`, `stableStem_109`, `twoPrimary_stableStem_108`, `stableStem_108`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 0; C2_AdamsE2_ss.csv. For the stem 109: iC = 1 in stem 110; S0_AdamsE2_ss.csv
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15; (3.4) gives a target only modulo boundaries
 - Source: this atlas, scripts/conditional_map.py computes the image on page 2 from the relations of the data set; it is the target, not only modulo boundaries, in all rows of jump 0 that are used
@@ -343,7 +343,7 @@ structure MapRows (φ : X ⟶ Y) (L : List (ℤ × ℤ)) (t : ℕ) where
 For a row with a jump: the target detects the image of some element of the stem. This is a statement about homotopy and cannot be seen on page 2. There is one such row in the stem 110 and there are 20 in 19 of the other stems.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_66`, `twoPrimary_stableStem_72`, `twoPrimary_stableStem_110_of_map`, `stableStem_110_of_map`, `twoPrimary_stem‹n›`
+- Used in: `twoPrimary_stableStem_23`, `stableStem_23`, `twoPrimary_stableStem_66`, `twoPrimary_stableStem_72`, `twoPrimary_stableStem_110_of_map`, `stableStem_110_of_map`, `twoPrimary_stem‹n›`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 0, levels below 10000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
 - Source: Lin, Wang, Xu, arXiv 2412.10879v2, Proposition 2.5(1), p. 8: what an extension says about elements
@@ -4278,7 +4278,7 @@ The lists for the stem $`97`. All are lines of the table.
 An element that comes from the top cell of S/2 is killed by 2.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_69`, `twoPrimary_stableStem_73`, `twoPrimary_stableStem_77`, `twoPrimary_stableStem_80`, `twoPrimary_stableStem_47`, `twoPrimary_stableStem_51`, `stableStem_51`, `twoPrimary_stableStem_63`, `twoPrimary_stableStem_67`, `twoPrimary_stableStem_83`, `stableStem_83`, `twoPrimary_stableStem_87`, `stableStem_87`, `twoPrimary_stableStem_95`, `twoPrimary_stableStem_98`, `twoPrimary_stableStem_70`, `stableStem_70`, `twoPrimary_stableStem_82`, `stableStem_82`, `twoPrimary_stableStem_90`, `stableStem_90`, `twoPrimary_stableStem_91`, `stableStem_91`, `twoPrimary_stableStem_92`, `stableStem_92`, `twoPrimary_stableStem_97`, `stableStem_97`
+- Used in: `twoPrimary_stableStem_79`, `stableStem_79`, `twoPrimary_stableStem_69`, `twoPrimary_stableStem_73`, `twoPrimary_stableStem_77`, `twoPrimary_stableStem_80`, `twoPrimary_stableStem_47`, `twoPrimary_stableStem_51`, `stableStem_51`, `twoPrimary_stableStem_63`, `twoPrimary_stableStem_67`, `twoPrimary_stableStem_83`, `stableStem_83`, `twoPrimary_stableStem_87`, `stableStem_87`, `twoPrimary_stableStem_95`, `twoPrimary_stableStem_98`, `twoPrimary_stableStem_70`, `stableStem_70`, `twoPrimary_stableStem_82`, `stableStem_82`, `twoPrimary_stableStem_90`, `stableStem_90`, `twoPrimary_stableStem_91`, `stableStem_91`, `twoPrimary_stableStem_92`, `stableStem_92`, `twoPrimary_stableStem_97`, `stableStem_97`
 - Source: this atlas, the long exact sequence of a cofibre sequence
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. This is the long exact sequence of S -> S -> S/2 -> S^1. The composite of the map to the top cell with multiplication by 2 is zero. It is true for every stem.
 
@@ -5065,5 +5065,340 @@ def steps : List (ℤ × ℤ) :=
 <details><summary>The comment in Lean</summary>
 
 *The multiplications by $`2` in the image of $`J`* (table).
+
+</details>
+
+## `j-table-79`
+
+The lines of the stem 79. The class x_1 in (79,5), which the table leaves open from d_3 on, supports a d_3. The class tau h_1^3 x_{76,6} in (79,9), permanent in the table, is hit by the d_4 of h_0 e_2 in (80,5), which the table leaves open. Both are from print. Nothing else is open in the stems 79 and 80.
+
+- Kind: table and print
+- Used in: `twoPrimary_stableStem_79`, `stableStem_79`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 79 and 80: (79,5) level 9997 and (80,5), base 1, level 9996, both with target [NULL]; (79,9) level 9000
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 5.16: d_3(x_1) = tau h_1 m_1; Lemma 5.46: d_4(h_0 e_2) = tau h_1^3 x_{76,6}
+- **Not read again yet**
+
+In Lean (`JStems.lean`, `jTable79`, fingerprint `b60f3fec98fd`):
+
+```lean
+def jTable79 : JTable where
+  stem := 79
+  rows := [(3, .permanent), (5, .supports 3), (6, .hit 2), (7, .hit 2), (7, .permanent),
+    (8, .permanent), (8, .permanent), (9, .hit 4), (10, .permanent), (11, .permanent),
+    (13, .permanent), (14, .permanent), (15, .hit 2), (16, .supports 2), (17, .hit 3),
+    (17, .hit 3), (17, .supports 2), (18, .hit 2), (18, .supports 2), (19, .hit 2),
+    (19, .supports 4), (20, .supports 4), (23, .supports 4), (24, .hit 2), (26, .hit 4),
+    (29, .hit 4), (29, .supports 2), (30, .supports 2), (31, .supports 2), (32, .supports 2),
+    (32, .supports 4), (33, .hit 2), (33, .supports 2), (34, .hit 2), (34, .supports 3),
+    (35, .supports 3), (36, .permanent), (37, .hit 4), (37, .permanent), (38, .permanent),
+    (39, .permanent), (40, .permanent)]
+  lifts := [3, 8, 10, 11, 13, 14, 40]
+  doubles := [(7, 1)]
+  start := 36
+  length := 5
+```
+
+<details><summary>The comment in Lean</summary>
+
+The lists for the stem $`79`. The lines (5, supports 3) and (9, hit 4) are from print; all other lines are lines of the table.
+
+</details>
+
+## `j-lifts-79`
+
+Stem 79: in the filtrations 3, 8, 10, 11, 13, 14 and 40 every element of the stem comes from the top cell of S/2, up to elements of higher filtration. For h_1 h_4 h_6 in (79,3) and for the class h_0 h_2 x_{76,6} in (79,8) the table does not say this; in print there are elements on them whose double is zero. (In the table twice the second class is the class in (79,9), but that one is hit.)
+
+- Kind: table, and print for two classes
+- Used in: `twoPrimary_stableStem_79`, `stableStem_79`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, stem 79, iC = 2: (79,8), base 0, and (79,10), (79,11), (79,13), (79,14), (79,40), levels 0 and 1; (79,3) level 9993 with target [NULL]; (79,8), base 1, level 9999 to (79,9)
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemmas 7.38 and 7.39 with their proofs: 2 <eta_4, 2, theta_5> = 0 and 2 nu alpha = 0 for alpha on h_4 A
+- **Not read again yet**
+
+In Lean (`TopCell.lean`, `Lifts.lifts`, fingerprint `47cf73e43078`):
+
+```lean
+  lifts : ∀ s ∈ T.lifts, ∀ y ∈ (filtration finite_S).stage s,
+    ∃ x, y - q x ∈ (filtration finite_S).stage (s + 1)
+```
+
+<details><summary>The comment in Lean</summary>
+
+*In the listed filtrations every element comes from the top cell*, up to elements of higher filtration (table).
+
+</details>
+
+## `e-invariant-79`
+
+Stem 79: the e-invariant is a homomorphism of the 2-primary stem to a cyclic group of order 2^5, and it is not zero on the element of the highest filtration, 40.
+
+- Kind: standard
+- Used in: `twoPrimary_stableStem_79`, `stableStem_79`
+- Source: Adams, On the groups J(X), IV, Topology 5 (1966), Theorems 1.5 and 1.6
+- Source: Ravenel, Complex cobordism, 2nd ed., Lemma 3.4.15 and Theorem 3.4.16 (b) (p. 92); Theorem 1.1.13
+- **Not read again yet**
+
+In Lean (`JSummand.lean`, `Splitting.e_top`, fingerprint `ee6b59572d97`):
+
+```lean
+  e_top : ∀ y ∈ (filtration finite_S).stage (T.start + T.length - 1), e y = 0 → y = 0
+
+  e : S.Group →+ ZMod (2 ^ T.length)
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The $`e`-invariant is not zero on the element of the highest filtration* (standard).
+
+</details>
+
+## `j-steps-79`
+
+The multiplications by 2 in the image of J in the stem 79: from each filtration to the next, from 36 to 40. In each of these filtrations one class is left.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_79`, `stableStem_79`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, stem 79, iC = 2: level 9999 from 36 to 39; S0_AdamsE2_ss.csv: one line of level 9000 in each
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`JSummand.lean`, `Splitting.jTower`, fingerprint `294a51c59caa`):
+
+```lean
+  jTower : (filtration finite_S).Tower T.steps
+
+def steps : List (ℤ × ℤ) :=
+  (List.range (T.length - 1)).map fun k : ℕ ↦ ((T.start : ℤ) + (k : ℤ), 1)
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The multiplications by $`2` in the image of $`J`* (table).
+
+</details>
+
+## `j-tower-79`
+
+Stem 79: the multiplication by 2 from the filtration 7 to 8, on the class h_2 x_{76,6}. It is the only one outside the image of J.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_79`, `stableStem_79`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, stem 79, iC = 2: (79,7) level 9999
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 1, row 79: (Z/2)^6 + Z/4
+- **Not read again yet**
+
+In Lean (`JSummand.lean`, `Hypotheses.tower`, fingerprint `5d3077343122`):
+
+```lean
+  tower : (filtration finite_S).Tower T.doubles
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The multiplications by $`2`* outside the image of $`J` (table).
+
+</details>
+
+## `table-23`
+
+The lines of the stem 23, all from the table, and three rows for S -> S/2: in the filtrations 4 and 5 with jump 0, and on the class of the image of J in (23,9) with jump 1. The list of doubles is used in the model only.
+
+- Kind: table and print
+- Used in: `twoPrimary_stableStem_23`, `stableStem_23`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 23 and 24; cofseq_S0__C2__S0.csv, stem 23, iC = 0: (23,4), (23,5) level 10000, (23,9), base 1, level 9999; C2_AdamsE2_ss.csv, stems 23 and 24
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary23.lean`, `table23`, fingerprint `a80e8ab78c2d`):
+
+```lean
+def table23 : StemTable where
+  stem := 23
+  rows := [(4, .permanent), (5, .permanent), (6, .permanent), (7, .supports 2), (8, .supports 2),
+    (9, .permanent), (9, .permanent), (10, .permanent), (11, .permanent), (12, .permanent)]
+  image := [(4, 0), (5, 0), (9, 1)]
+  doubles := [(9, 1), (10, 1), (11, 1), (5, 1), (6, 3)]
+
+  map : CofibreMap 23 table23.image G
+
+  rows : HasRows map.X.E 23 table23.rows
+```
+
+<details><summary>The comment in Lean</summary>
+
+The lists for the stem $`23`. All lines are lines of the table; the target of the second double is from print. The rows for $`S \to S/2` are those with a named target.
+
+</details>
+
+## `e-invariant-23`
+
+Stem 23: the e-invariant is a homomorphism of the 2-primary stem to a cyclic group of order 16, and there is an element z of filtration at least 9 with e(8z) not zero, a generator of the image of J.
+
+- Kind: standard
+- Used in: `twoPrimary_stableStem_23`, `stableStem_23`
+- Source: Adams, On the groups J(X), IV, Topology 5 (1966), Theorem 1.6
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 1.1.13; Lemma 3.4.15 and Theorem 3.4.16 (b) (p. 92)
+- **Not read again yet**
+
+In Lean (`TwoPrimary23.lean`, `Stem23Two.e_top`, fingerprint `245e6deeca8e`):
+
+```lean
+  e_top : e (8 • z) ≠ 0
+
+  z_mem : z ∈ (filtration map.finite_X).stage 9
+```
+
+<details><summary>The comment in Lean</summary>
+
+*It is not zero on $`8z`* (standard).
+
+</details>
+
+## `two-x-23`
+
+Stem 23: twice an element x on h_4 c_0 or h_2 g in (23,5) is detected by h_0 h_2 g in (23,6): there is an element y on it, or of higher filtration, with 2x - y of filtration at least 7. (The hypothesis alone says little; with the next one it says that 4x has filtration exactly 9.)
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_23`, `stableStem_23`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, stem 23, iC = 2: (23,5) level 9999
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary23.lean`, `Stem23Two.two_x`, fingerprint `8728b2ffc4bf`):
+
+```lean
+  two_x : 2 • x - y ∈ (filtration map.finite_X).stage 7
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The first double*, from the filtration $`5` to $`6` (table: a product with $`h_0`).
+
+</details>
+
+## `two-y-23`
+
+Stem 23: twice the element y on h_0 h_2 g in (23,6) is detected by P h_1 d_0 in (23,9), so it is not in filtration 10. This is a hidden extension; the table names no target for it.
+
+- Kind: print
+- Used in: `twoPrimary_stableStem_23`, `stableStem_23`
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 15, first row: (23,6,13), tau h_0 h_2 g to P h_1 d_0
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, stem 23, iC = 2: (23,6) level 9997, target [NULL]
+- **Not read again yet**
+
+In Lean (`TwoPrimary23.lean`, `Stem23Two.two_y`, fingerprint `e6951986d68b`):
+
+```lean
+  two_y : 2 • y ∉ (filtration map.finite_X).stage 10
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The second double*, from the filtration $`6` to exactly $`9` (print).
+
+</details>
+
+## `table-45`
+
+The lines of the stem 45 and four rows for S -> S/2: in the filtration 3, twice in 5 and in 9, all with jump 0.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_45`, `stableStem_45`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 45 and 46; cofseq_S0__C2__S0.csv, stem 45, iC = 0; C2_AdamsE2_ss.csv, stems 45 and 46
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`CompleteStems.lean`, `stem45`, fingerprint `d8f3afcb0907`):
+
+```lean
+def stem45 : StemTable where
+  stem := 45
+  rows := [(3, .permanent), (4, .permanent), (5, .permanent), (5, .permanent), (6, .permanent),
+    (7, .permanent), (9, .permanent), (12, .supports 4), (15, .supports 2), (16, .supports 2),
+    (17, .hit 3)]
+  image := [(3, 0), (5, 0), (5, 0), (9, 0)]
+  doubles := [(3, 1), (5, 1), (6, 1)]
+
+  map : CofibreMap 45 stem45.image G
+
+  rows : HasRows map.X.E 45 stem45.rows
+```
+
+<details><summary>The comment in Lean</summary>
+
+The rows of the stem $`45`: Adams spectral sequence, $`S \to S/2`, doubles.
+
+</details>
+
+## `theta-45`
+
+Stem 45: there is an element theta_{4.5}, on h_3^2 h_5 in (45,3), such that 4 theta_{4.5} is detected by h_0 h_5 d_0 in (45,6): it differs from an element w on this class by an element of filtration at least 7.
+
+- Kind: print
+- Used in: `twoPrimary_stableStem_45`, `stableStem_45`
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, §2.1.2, the paragraph on the 45-stem after Definition 2.10 (p. 15); it is stated there without proof
+- **Not read again yet**
+
+In Lean (`TwoPrimary45.lean`, `Stem45Two.four_theta`, fingerprint `67e951e2e3fd`):
+
+```lean
+  four_theta : 4 • theta - w ∈ (filtration map.finite_X).stage 7
+
+  w_mem : w ∈ (filtration map.finite_X).stage 6
+```
+
+<details><summary>The comment in Lean</summary>
+
+*$`4\theta_{4.5}` is detected by $`h_0h_5d_0`* (print).
+
+</details>
+
+## `two-w-45`
+
+Stem 45: twice an element w on h_0 h_5 d_0 in (45,6) is detected by h_0^2 h_5 d_0 in (45,7), a product with h_0; so it is not in filtration 8.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_45`, `stableStem_45`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, stem 45, iC = 2: (45,6) level 9999; S0_AdamsE2_ss.csv, stem 45: (45,7) level 9000
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary45.lean`, `Stem45Two.two_w`, fingerprint `3da1a8089093`):
+
+```lean
+  two_w : 2 • w ∉ (filtration map.finite_X).stage 8
+```
+
+<details><summary>The comment in Lean</summary>
+
+*Its double has filtration exactly $`7`* (table: a product with $`h_0`).
+
+</details>
+
+## `odd-parts-d`
+
+The odd parts of three stable stems: Z/3 + Z/9 + Z/5 + Z/7 + Z/13 in the stem 23; Z/9 + Z/5 in the stem 45, none of it in the image of J; Z/3 + Z/25 + Z/11 + Z/41 in the stem 79, all in the image of J.
+
+- Kind: print
+- Used in: `stableStem_23`, `stableStem_45`, `stableStem_79`
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 1.1.13 (image of J) and Theorem 1.1.14 (cokernel), p. 5; Tables A3.4 (p. 369) and A3.5 (p. 370), the stems 23, 45 and 79
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 1, rows 23, 45 and 79
+- **Not read again yet**
+
+In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
+
+```lean
+  odd : Nonempty (oddPart G ≃+ O)
+
+  finite : Finite G
+```
+
+<details><summary>The comment in Lean</summary>
+
+The odd part is $`O`.
 
 </details>

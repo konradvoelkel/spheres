@@ -1315,6 +1315,13 @@ J_STEMS = {
     51: ([], [], [], set(), 25),
     63: ([], [], [], set(), 26),
     67: ([(5, 9993, "permanent")], [], [], {(5, 1)}, 33),
+    79: (
+        [(5, 9997, "supports 3"), (9, 9000, "hit 4")],
+        [(5, 4)],
+        [3, 8],
+        set(),
+        36,
+    ),
     83: ([(5, 9991, "permanent")], [], [], {(5, 1)}, 41),
     87: (
         [
@@ -1335,6 +1342,10 @@ J_STEMS = {
         43,
     ),
 }
+
+# doubles of the table that are not in the list: a line without a target, which only says that the
+# jump is large, and a double whose target is hit
+NO_DOUBLES = {79: {(3, 7), (8, 1)}}
 
 
 @pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
@@ -1400,7 +1411,41 @@ def test_the_lists_with_the_image_of_j_are_in_the_data_set(n: int) -> None:
     if n != 95:
         flat = numbers("doubles")
         doubles = set(zip(flat[::2], flat[1::2], strict=True))
-        assert doubles == {x for x in steps if x[0] < start} | more
+        left_out = NO_DOUBLES.get(n, set())
+        assert left_out <= steps
+        assert doubles == {x for x in steps if x[0] < start} - left_out | more
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_table_of_the_stem_23_is_in_the_data_set() -> None:
+    """The lists of TwoPrimary23.lean; the row that leaves the filtration 6 has no target there."""
+    stem, two = data_set()
+    text = (
+        ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary23.lean"
+    ).read_text(encoding="utf-8")
+    block = text[text.index("def table23 ") :].split("\n\n")[0]
+    rows = Counter(re.findall(r"\((\d+), \.(\w+)(?: (\d+))?\)", block))
+    assert rows == Counter(
+        (str(s), "permanent", "")
+        if level == 9000
+        else (str(s), "hit", str(level))
+        if level < 5000
+        else (str(s), "supports", str(10000 - level))
+        for s, _, level, _ in stem("S0", 23)
+    )
+    assert not [x for x in stem("S0", 24) if x[3] == "[NULL]" and x[2] != 9000]
+
+    def steps(cell: str) -> set[tuple[int, int]]:
+        return {
+            (s, 10000 - level)
+            for (c, m, s, _), (_, level) in two.items()
+            if (c, m) == (cell, 23) and level > 5000
+        }
+
+    # the class P h_1 d_0 in filtration 9 has a line without a target for S -> S/2
+    assert steps("0") == {(4, 0), (5, 0), (9, 1)}
+    assert "image := [(4, 0), (5, 0), (9, 1)]" in block
+    assert steps("2") == {(5, 1), (6, 3), (9, 1), (10, 1), (11, 1)}
 
 
 def test_the_whole_stems_have_the_statements_of_the_entries() -> None:
@@ -1434,6 +1479,16 @@ def test_the_whole_stems_have_the_statements_of_the_entries() -> None:
         assert conclusion(second, f"stableStem_{n} ") == conclusion(
             entries, f"{name} :"
         )
+    tables = (folder / "ClassicalStable/Tables.lean").read_text(
+        encoding="utf-8"
+    )
+    for n, file in [(23, "TwoPrimary23"), (45, "TwoPrimary45"), (79, "JStems")]:
+        text = (folder / f"Theory/Conditional/{file}.lean").read_text(
+            encoding="utf-8"
+        )
+        assert conclusion(text, f"stableStem_{n}") == conclusion(
+            tables, f"iwx_stable_stems_20_90.k{n} :"
+        )
     top = (folder / "Theory/Conditional/TopCellStems.lean").read_text(
         encoding="utf-8"
     )
@@ -1461,7 +1516,7 @@ DATA_FIELDS = set(
         E_eq EM_eq raises finite_A finite_B finite_C finite_M finite_M' finite_S finite_S'
         finite_T finite_two finite_106 finite_107 finite_M_106 L U W f p r t x η η' raises_L
         finite_L finite_N finite_T_94 finite_92 finite_93 finite_95
-        P Q R θ θ' w x' z bracket β ν finite_105 δ d v a α ε""",
+        P Q R θ θ' w x' z bracket β ν finite_105 δ d v a α ε theta""",
     )
 )
 
@@ -1531,6 +1586,7 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         "Splitting.jTower",
         "mapTable66",
         "mapTable72",
+        "table23",
     } <= cards
     # the stems 86 to 106: a field with a type of its own is data, the others are statements
     for file, structures in [
@@ -1545,6 +1601,8 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         ("TwoPrimary96.lean", ["Stem96Two"]),
         ("TwoPrimary86.lean", ["Stem86Two"]),
         ("TwoPrimary101.lean", ["Stem101Two"]),
+        ("TwoPrimary23.lean", ["Stem23Two"]),
+        ("TwoPrimary45.lean", ["Stem45Two"]),
     ]:
         shown = {
             x.split("#")[1]
