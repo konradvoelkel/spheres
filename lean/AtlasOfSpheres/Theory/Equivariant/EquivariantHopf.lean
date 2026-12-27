@@ -401,13 +401,17 @@ lemma exists_injective_repPi (hq : q ≤ p) (n c a : ℕ) [NeZero n] (ha : a = n
     (repPiSucc c _).symm.toMonoidHom, (repPiZero c _).injective.comp
       ((injective_signRestrictHom_zero (hW c) hs).comp (repPiSucc c _).symm.injective)⟩
 
-/-- The same, with the image: it is the kernel of a homomorphism to $`\pi_{n+1+c}(S^p)`. -/
+/-- The same, with the image: it is the kernel of a homomorphism to $`\pi_{n+1+c}(S^p)`, which is
+onto if the underlying map is onto in this stem as well. -/
 lemma exists_mulExact_repPi (hq : q ≤ p) (n c a : ℕ) [NeZero n] (ha : a = n + 2 + c)
     [NeZero (n + 1 + c)] (h : Function.Surjective (c2Underlying p q a c hq (by omega))) :
     ∃ (r : RepPi p q (1 + c) (Fin (n + 1)) →* RepPi p q c (Fin (n + 1)))
       (j : RepPi p q c (Fin (n + 1)) →* SpherePi p (n + 1 + c)),
-      Function.Injective r ∧ Function.MulExact r j := by
+      Function.Injective r ∧ Function.MulExact r j ∧
+        (Function.Surjective (c2Underlying p q (n + 1 + c) c hq (by omega)) →
+          Function.Surjective j) := by
   have : NeZero (a - c) := ⟨by omega⟩
+  have : NeZero (n + 1 + c - c) := ⟨by omega⟩
   let o : Fin (n + 1) ≃ Option (Fin n) := finSuccEquivLast
   have hs := surjective_map_of_equiv fixedIncl rfl
     ((finCongr (by omega : a - c = n + 1 + 1)).trans (finSuccEquivLast.trans o.optionCongr))
@@ -419,12 +423,16 @@ lemma exists_mulExact_repPi (hq : q ≤ p) (n c a : ℕ) [NeZero n] (ha : a = n 
   refine ⟨(B.symm.toMonoidHom.comp (signRestrictHom (N := Option (Fin n)) (hW c) 0)).comp
     A.toMonoidHom, (C.toMonoidHom.comp (fixedInclHom (hW c) _)).comp B.toMonoidHom,
     B.symm.injective.comp ((injective_signRestrictHom_zero (hW c) hs).comp A.injective),
-    fun x ↦ ?_⟩
-  refine (C.map_eq_one_iff.trans (he (B x))).trans ⟨?_, ?_⟩
-  · rintro ⟨y, hy⟩
-    exact ⟨A.symm y, by simp [hy]⟩
-  · rintro ⟨y, rfl⟩
-    exact ⟨A y, by simp⟩
+    fun x ↦ ?_, fun h' ↦ ?_⟩
+  · refine (C.map_eq_one_iff.trans (he (B x))).trans ⟨?_, ?_⟩
+    · rintro ⟨y, hy⟩
+      exact ⟨A.symm y, by simp [hy]⟩
+    · rintro ⟨y, rfl⟩
+      exact ⟨A y, by simp⟩
+  · exact (C.surjective.comp (surjective_map_of_equiv fixedIncl rfl
+      ((finCongr (by omega : n + 1 + c - c = n + 1)).trans o)
+      (surjective_fixedInclHom_of_c2Underlying p q c (n + 1 + c) hq (by omega) h'))).comp
+        B.surjective
 
 end Sequence
 
@@ -490,7 +498,7 @@ lemma nonempty_mulEquiv_int_of_mulExact {A B C : Type*} [Group A] [Group B] [Gro
 theorem c2StablePi_two_two : Nonempty (C2StablePi 2 2 ≃+ ℤ) := by
   have : NeZero (6 - 4) := ⟨by norm_num⟩
   have : NeZero (5 - 3) := ⟨by norm_num⟩
-  obtain ⟨r, j, hr, he⟩ := exists_mulExact_repPi (p := 4) (q := 2) (by norm_num) 1 3 6 rfl
+  obtain ⟨r, j, hr, he, -⟩ := exists_mulExact_repPi (p := 4) (q := 2) (by norm_num) 1 3 6 rfl
     (surjective_c2Underlying_sign 3 1 4 2 (by norm_num) (by norm_num) (by norm_num)
       (surjective_sphereSuspensionHom (by norm_num))
       (surjective_c2Underlying_triv 2 1 3 2 (by norm_num) (by norm_num)

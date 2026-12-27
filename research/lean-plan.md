@@ -217,15 +217,15 @@ of the build before stating 1,864 and 5,100 classes.
 
 - **The forgetful map in other weights.** `EquivariantForget.lean` splits $\pi^{C_2}_{s,0}\cong\pi_s\oplus\pi^{C_2}_{s+1,1}$ for $s\ge0$, so the cells `s1_w0` and
   `s2_w1` of Araki and Iriye say the same, and so do `s2_w0` and `s3_w1`, up to the known stem. Missing for both: $\pi^{C_2}_{2,1}\cong\mathbb{Z}/2\oplus\pi_1$, in other words
-  the stable stem $\pi_1$ of $\mathbb{RP}^\infty_+$.
+  the stable stem $\pi_1$ of $\mathbb{RP}^\infty_+$. That is $\mathrm{tr}(\eta)\ne0$ in $\pi^{C_2}_{1,0}$: no element of $\pi^{C_2}_{1,-1}$ has
+  underlying map $\eta$. A route (ours, not checked): $Sq^2Sq^2=Sq^3Sq^1$ in the Borel cohomology of the cofibre; it needs Steenrod operations there. Whether $\eta$ is an underlying
+  class in weight $w$ should depend only on $w$ mod 4 (our expectation, not proved); weight 4 is done (`EquivariantEvenHopf.lean`), and the cells `s1_wm*` need the same.
 - **The stable underlying map** $\pi^{C_2}_{s,w}\to\pi^s_s$, in this order: (1) the sign suspension for $b=0$: `repCube 0` is the south pole; show `smash 0 0 0 1 (southPole, c) = c`
   coordinatewise (`dep = 2`, `den = 4`), so `signCubeSmash 0 = repCube 1`; (2) the two permutations act by $\pm1$: `permSphere (signPerm p q)` has degree
   $(-1)^{p-q}$, but acts by a sign only stably, since $(-\iota)\circ\alpha=-\alpha+[\iota,\iota]\circ H(\alpha)$; `congrEquiv (trivRot a b)` is $(-1)^b$ for $n\ge2$;
   (3) `sphereSuspensionHom` commutes with a reindexing that fixes the last coordinate, hence the ρ-suspension; (4) signs $\varepsilon_n$ that make a cocone. Then: `C2StablePi` does not
   depend on its start, and `c2Stab` is a homomorphism.
 - `fixed_points_split_2w` (a section on the line $s=2w$, $0\le w\le30$) does not follow from the square $f\wedge f$, which is not additive there; no route is written.
-- `s1_w0` and `s2_w1` say the same: $\pi_{1,0}\cong\pi_1\oplus\pi_{2,1}$, since the underlying map is split in weight 0. What is missing is $\mathrm{tr}(\eta)\ne0$ in $\pi_{1,0}$,
-  that is, no element of $\pi_{1,-1}$ has underlying map $\eta$. A route (ours, not checked): $Sq^2Sq^2=Sq^3Sq^1$ in the Borel cohomology of the cofibre; it needs Steenrod operations there.
 - **Spheres as one-point compactifications** (L, optional): `LSph V` as the one model, its smash product by $x\wedge y=(x,y)$; about 1,500 lines would become 300 to
   400. Open: fixed points, $S^0$, and `ComplexRealization.lean`.
 
