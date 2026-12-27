@@ -249,6 +249,7 @@ Maps of cubes relative to their boundary (extension, lifting, compression, subdi
 | `SerreEdge.lean` | For a Serre fibration with path-connected fibres over a CW complex: if `H_n(E) → H_n(B)` is zero, the position `(n, 0)` of the Serre spectral sequence vanishes on the late pages |
 | `ConstantCoefficients.lean` | A local system on a simply connected space is constant; over a simply connected CW complex `H_n(B; H_q(F))` is ordinary homology with coefficients in the homology of one fibre |
 | `SerreAcyclic.lean` | For a Serre fibration over a simply connected space whose fibres have the homology of `Sᵈ` over a field: if `p_* = 0` in positive degrees and `H_{n+d+1}(B)`, `H_n(B)` have the same finite dimension, then `H_m(E) = 0` for `m ≥ d + 1` |
+| `RationalSphere.lean` | Spaces with the homology of `Sᵈ` over a field; all `K(ℤ, 1)` have it, and one `K(ℤ, d)` decides for all; a map with an acyclic homotopy fibre is a homology isomorphism |
 | `ConnectedMapHomology.lean` | The step from `m`-connected to `(m + 1)`-connected for a map to a simply connected space, by the homology of the fibres of its mapping-path fibration and Hurewicz's theorem (`Freudenthal.isNConnected_succ`); the general part of the proof of Freudenthal's theorem |
 | `FlipFirst.lean` | The reflection of `ℝⁿ⁺¹` in its first coordinate, its coordinates and its determinant `-1` (`flipFirst`, `det_flipFirst`) |
 | `DivisionAlgebraMatrices.lean` | Left multiplication by a quaternion and by an octonion as `4 × 4` and `8 × 8` matrices, orthogonal for a unit vector (`quaternionMat`, `octonionMat`) |
@@ -277,6 +278,7 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 | `CoverProducts.lean` | The products in the loops `L` on `K(ℤ, 3)` modulo two: the map `S² → L` (suspension, then the loop map of `S³ → K`) extends to a `6`-connected map `CP³ → L`; so `H₃(L; 𝔽₂) = 0`, `H₆(L; 𝔽₂)` has one nonzero class, and a class `x ∈ H²` with `x ⌣ x ≠ 0` shows, by the product formula on `S² × L`, that a product with the boundary loop of the `3`-cell is not zero: `π₅(S³) ≠ 0` |
 | `FreudenthalEven.lean` | `π₂ₙ(Sⁿ) → π₂ₙ₊₁(Sⁿ⁺¹)` and `π₂ₙ(Sⁿ) → πˢₙ` are onto for `n` even, from the cup square on `ΩSⁿ⁺¹` over `ℤ` |
 | `LoopPowers.lean` | For `n` even: the powers of the class of degree `n` on `ΩSⁿ⁺¹` detect its homology over a field of characteristic zero, since `ρ^*(xʲ) = 1 × xʲ + j (s × xʲ⁻¹)` |
+| `RationalOddSpheres.lean` | Serre: for `n ≥ 3` odd and `k > n` the group `πₖ(Sⁿ)` is torsion, and every `K(ℤ, n)` has the rational homology of `Sⁿ` |
 | `SphereReflection.lean` | A linear isometry of determinant `-1` fixing the base point acts on `π_n(Sⁿ)` by inversion: the case `det = -1` of `ForTauCeti/AlgebraicTopology/Sphere/ReflectionMap.lean`; needed by E4b |
 
 ### `Theory/Equivariant/`: $C_2$-equivariant homotopy
