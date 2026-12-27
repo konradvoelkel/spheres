@@ -1909,3 +1909,113 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__Cnu__S0.csv, iC = 2, (102,17), base 0: target base 1, level 9999; S0_AdamsE2_ss.csv, (102,17), base 0, and (105,18), base 1: level 9000; (102,17), base 1, supports a d_3'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: rows-96
+    lean: TwoPrimary96.lean#rows96
+    with: [TwoPrimary96.lean#Stem96Two.card_two, TwoPrimary96.lean#Stem96Two.card_out, TwoPrimary96.lean#Stem96Two.card_in]
+    used_in: [twoPrimary_stableStem_96]
+    kind: table
+    claim: 'The Adams spectral sequence of the sphere at 2 has in stem 96 these 44 classes on its page 2, with these ranks of differentials. Nothing is said about d_r on (96,5) for r >= 11 and on (96,8) for r >= 3: these are the two open lines of the stem. No line of stem 97 is open.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 95, 96 and 97; the open lines are (96,5), base 0, level 9989, and (96,8), base 0, level 9997'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+  - id: ph6-96
+    lean: TwoPrimary96.lean#Stem96Two.five
+    used_in: [twoPrimary_stableStem_96]
+    kind: ours, from tables
+    claim: 'p h_6 in (96,5) is a permanent cycle.'
+    sources:
+      - {ref: 'this atlas', locator: 'research/stem-bounds.md §6'}
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (96,5): one class, level 9989'}
+  - id: delta1-g2-96
+    lean: TwoPrimary96.lean#Stem96Two.eight
+    used_in: [twoPrimary_stableStem_96]
+    kind: ours, from tables over C and one machine row; table
+    claim: 'Both classes of (96,8) are permanent cycles. For Delta_1 g_2 (base 0) this is an argument of ours that leaves no value for d_3, d_8 and d_11; for the other class (base 1) it is in the table.'
+    sources:
+      - {ref: 'this atlas', locator: 'research/stems-push.md §13'}
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (96,8): base 0 of level 9997, base 1 of level 9000'}
+  - id: moore-exact-96
+    lean: TwoPrimary96.lean#Stem96Two.two_q
+    with: [TwoPrimary96.lean#Stem96Two.raises, TwoPrimary96.lean#Stem96Two.two_eta]
+    used_in: [twoPrimary_stableStem_96]
+    kind: standard
+    claim: 'An element of stem 96 that comes from the top cell of S/2 is killed by 2; 2 raises the filtration; 2 eta = 0.'
+    sources:
+      - {ref: 'this atlas', locator: 'the long exact sequence of a cofibre sequence; 2 has filtration 1; the stem 1 is Z/2'}
+  - id: lines-96
+    lean: TwoPrimary96.lean#Stem96Two.lines
+    used_in: [twoPrimary_stableStem_96]
+    kind: table
+    claim: 'In stem 96 in the filtrations 6, 13, 17 and 47 every permanent cycle is, up to classes that are hit, the image of a permanent cycle of S/2 in stem 97 in the same filtration.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 1, stem 97: (6,0), (13,0), (17,0), (47,0) go to the bases 0, 2, 0, 0 with level 10000; C2_AdamsE2_ss.csv: all four are of level 9000; S0_AdamsE2_ss.csv: one class is left in each of the four filtrations'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: sixteen-96
+    lean: TwoPrimary96.lean#Stem96Two.w_mem
+    with: [TwoPrimary96.lean#Stem96Two.w_not_mem]
+    used_in: [twoPrimary_stableStem_96]
+    kind: table
+    claim: 'The class that is left in (96,16) detects the image of an element of S/2. The two lines give the length 2 of the jump, but not the partner: in S/2 the one class of (97,14) has a jump of length 2 with unnamed target, and the class of (96,16) is reached by a jump of length 2 from an unnamed source.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 1, (97,14), base 0: level 9998, target [NULL]; iC = 2, (96,16), base 0: level 2, [NULL]; C2_AdamsE2_ss.csv, (97,14), base 0: level 9000; S0_AdamsE2_ss.csv, (96,16): level 9000'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: four-delta-96
+    lean: TwoPrimary96.lean#Stem96Two.four_delta
+    with: [TwoPrimary96.lean#Stem96Two.detects_d]
+    used_in: [twoPrimary_stableStem_96]
+    kind: ours, from computed tables over C
+    claim: 'There is an element delta on Delta_1 g_2, and four times any element of the form delta + y, with y of filtration at least 9, is not zero and has filtration at most 16. In the cofibre of tau, stem 96 and weight 50, every element over the image of delta has a fourfold that is detected in filtration at most 16; in this weight the sphere has no class killed by a power of tau in the filtrations 9 to 16, so the statement goes over to the classical sphere.'
+    sources:
+      - {ref: 'this atlas', locator: 'research/stems-push.md §17, step 1'}
+      - {ref: 'Isaksen, Wang, Xu, Zenodo 6987227', locator: 'algNovikov-machine.csv and algNovikov-Einfty.csv, stem 96, weight 50'}
+  - id: h1Dh1h3h6-96
+    lean: TwoPrimary96.lean#Stem96Two.detects_f
+    with: [TwoPrimary96.lean#Stem96Two.f_not_mem, TwoPrimary96.lean#Stem96Two.span]
+    used_in: [twoPrimary_stableStem_96]
+    kind: table
+    claim: 'The other class of (96,8), h_1 Delta h_1 h_3 h_6, is not hit, detects the image of an element of S/2, and spans with Delta_1 g_2 all that there is in (96,8).'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (96,8): two classes, base 1 of level 9000; cofseq_S0__C2__S0.csv, iC = 1, (97,8), base 0: target base 1, level 10000; C2_AdamsE2_ss.csv, (97,8), base 0: level 9000'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: two-twelve-96
+    lean: TwoPrimary96.lean#Stem96Two.two_twelve
+    used_in: [twoPrimary_stableStem_96]
+    kind: table
+    claim: 'Twice an element of stem 96 of filtration exactly 12 has filtration exactly 13: h_0 times the class is the class of (96,13), which is not hit.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2, (96,12), base 0,1: target base 2, level 9999; S0_AdamsE2_ss.csv, (96,13), base 2: level 9000'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: eta-twelve-96
+    lean: TwoPrimary96.lean#Stem96Two.eta_twelve
+    used_in: [twoPrimary_stableStem_96]
+    kind: table
+    claim: 'An element of stem 96 of filtration exactly 12 has a product with eta of filtration exactly 13: h_1 times the class is a class of (97,13) that is not hit.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__Ceta__S0.csv, iC = 2, (96,12), base 0,1: target base 0, level 9999; S0_AdamsE2_ss.csv, (97,13), base 0: level 9000'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: two-x-96
+    lean: TwoPrimary96.lean#Stem96Two.two_x
+    with: [TwoPrimary96.lean#Stem96Two.x_mem, TwoPrimary96.lean#Stem96Two.x_not_mem]
+    used_in: [twoPrimary_stableStem_96]
+    kind: table
+    claim: 'There is an element x on p h_6, which is not hit, and its double is detected by h_0 p h_6 in (96,6), which is not hit either.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_basis.csv: the monomial of (96,6) is h_0 times that of (96,5); S0_AdamsE2_ss.csv, (96,6), base 0: level 9000; no differential reaches (96,5)'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+  - id: two-x-eta-96
+    lean: TwoPrimary96.lean#Stem96Two.two_x_sub
+    with: [TwoPrimary96.lean#Stem96Two.two_a]
+    used_in: [twoPrimary_stableStem_96]
+    kind: ours, from tables over C and print
+    claim: 'The element x can be chosen so that 2x = eta alpha + (terms of filtration at least 12), where alpha in stem 95 lies in the bracket of kappa_1, 2 and theta_5 and is detected by h_6 d_1. Over C in weight 50 one chooses x with 2x = 0 in the cofibre of tau; then 2x is tau times an element of weight 51, where nothing is left in filtration 8.'
+    sources:
+      - {ref: 'this atlas', locator: 'research/stems-push.md §17, step 4'}
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Table 5, the entry h_6 d_1'}
+  - id: eta-eta-alpha-96
+    lean: TwoPrimary96.lean#Stem96Two.eta_a
+    used_in: [twoPrimary_stableStem_96]
+    kind: ours, from table and print
+    claim: 'For this alpha, eta squared times alpha has filtration at least 14: eta alpha is the bracket of eta, kappa_1 and 2 times theta_5, so it lies in the stem 34 times theta_5, and eta times these products has filtration at least 14.'
+    sources:
+      - {ref: 'this atlas', locator: 'research/stems-push.md §17, step 4'}
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__Ctheta5__S0.csv, iC = 2, stems 34 and 35'}

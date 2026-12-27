@@ -53,6 +53,7 @@ import AtlasOfSpheres.Theory.Steenrod.MotivicExt
 import AtlasOfSpheres.Theory.Steenrod.MotivicExtPairs
 import AtlasOfSpheres.Theory.Steenrod.NovikovFiltration
 import AtlasOfSpheres.Theory.Conditional.FilteredGroups
+import AtlasOfSpheres.Theory.Conditional.GroupInvariants
 import AtlasOfSpheres.Theory.Conditional.PageOrders
 import AtlasOfSpheres.Theory.Conditional.ThreePrimary
 import AtlasOfSpheres.Theory.Conditional.ThreePrimaryModel
@@ -96,6 +97,8 @@ import AtlasOfSpheres.Theory.Conditional.RankTableCheck
 import AtlasOfSpheres.Theory.Conditional.ThreePrimaryTable
 import AtlasOfSpheres.Theory.Conditional.ThreePrimaryRange
 import AtlasOfSpheres.Theory.Conditional.ThreePrimaryRangeModel
+import AtlasOfSpheres.Theory.Conditional.TwoPrimary96
+import AtlasOfSpheres.Theory.Conditional.TwoPrimary96Model
 import AtlasOfSpheres.Theory.Steenrod.MotivicBitCheck
 import AtlasOfSpheres.Theory.Steenrod.MotivicBitData
 import AtlasOfSpheres.Theory.Steenrod.MotivicBitExt

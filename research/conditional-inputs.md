@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 129 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 142 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 107 confirmed, 10 not read again, 12 partly.
+State: 107 confirmed, 23 not read again, 12 partly.
 
 ## `rows-110`
 
@@ -3349,5 +3349,331 @@ In Lean (`TwoPrimary102.lean`, `Stem102Two.nu_17`, fingerprint `030fecc10c07`):
 <details><summary>The comment in Lean</summary>
 
 *An element on the class in filtration $`17` has a product with $`\nu` in filtration $`18`* (table).
+
+</details>
+
+## `rows-96`
+
+The Adams spectral sequence of the sphere at 2 has in stem 96 these 44 classes on its page 2, with these ranks of differentials. Nothing is said about d_r on (96,5) for r >= 11 and on (96,8) for r >= 3: these are the two open lines of the stem. No line of stem 97 is open.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_96`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 95, 96 and 97; the open lines are (96,5), base 0, level 9989, and (96,8), base 0, level 9997
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- **Not read again yet**
+
+In Lean (`TwoPrimary96.lean`, `rows96`, fingerprint `fdb58d425f1c`):
+
+```lean
+def rows96 : List Row :=
+  [(5, .permanent), (6, .permanent), (8, .permanent), (8, .permanent), (9, .hit 2),
+    (9, .supports 4), (10, .hit 2), (12, .permanent), (12, .supports 2), (13, .hit 3),
+    (13, .permanent), (13, .supports 2), (14, .hit 2), (14, .hit 3), (15, .hit 2),
+    (15, .permanent), (16, .permanent), (17, .hit 3), (17, .permanent), (18, .hit 3),
+    (18, .supports 4), (20, .supports 2), (21, .hit 2), (21, .supports 2), (22, .supports 3),
+    (22, .supports 3), (23, .hit 3), (24, .hit 2), (24, .supports 2), (25, .supports 2),
+    (27, .hit 4), (30, .supports 2), (30, .supports 4), (31, .hit 2), (32, .hit 2), (33, .hit 2),
+    (33, .supports 4), (36, .hit 4), (38, .hit 3), (39, .supports 2), (40, .supports 2),
+    (41, .supports 4), (46, .hit 2), (47, .permanent)]
+
+  card_two : ∀ s, Nat.card (StemSpectralSequence.group S.E 2 (96, s)) =
+    2 ^ rows96.countP (·.1 = s)
+
+  card_out : ∀ r (hr : 2 ≤ r) s, ¬ (s = 5 ∧ 11 ≤ r ∨ s = 8 ∧ 3 ≤ r) →
+    Nat.card (StemSpectralSequence.diff S.E r (96, s) (95, s + r)).range =
+      2 ^ rows96.count (s, .supports r)
+
+  card_in : ∀ r (hr : 2 ≤ r) s, Nat.card (StemSpectralSequence.diff S.E r (97, s - r)
+    (96, s)).range = 2 ^ rows96.count (s, .hit r)
+```
+
+<details><summary>The comment in Lean</summary>
+
+The lines of the stem $`96`.
+
+</details>
+
+## `ph6-96`
+
+p h_6 in (96,5) is a permanent cycle.
+
+- Kind: ours, from tables
+- Used in: `twoPrimary_stableStem_96`
+- Source: this atlas, research/stem-bounds.md §6
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (96,5): one class, level 9989
+- **Not read again yet**
+
+In Lean (`TwoPrimary96.lean`, `Stem96Two.five`, fingerprint `750617367ced`):
+
+```lean
+  five : permanentCycles S.E (96, 5) = ⊤
+```
+
+<details><summary>The comment in Lean</summary>
+
+*$`ph_6` is a permanent cycle.*
+
+</details>
+
+## `delta1-g2-96`
+
+Both classes of (96,8) are permanent cycles. For Delta_1 g_2 (base 0) this is an argument of ours that leaves no value for d_3, d_8 and d_11; for the other class (base 1) it is in the table.
+
+- Kind: ours, from tables over C and one machine row; table
+- Used in: `twoPrimary_stableStem_96`
+- Source: this atlas, research/stems-push.md §13
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (96,8): base 0 of level 9997, base 1 of level 9000
+- **Not read again yet**
+
+In Lean (`TwoPrimary96.lean`, `Stem96Two.eight`, fingerprint `d3fa3d446fff`):
+
+```lean
+  eight : permanentCycles S.E (96, 8) = ⊤
+```
+
+<details><summary>The comment in Lean</summary>
+
+*$`\Delta_1g_2` is a permanent cycle*, and so is the other class of filtration $`8`.
+
+</details>
+
+## `moore-exact-96`
+
+An element of stem 96 that comes from the top cell of S/2 is killed by 2; 2 raises the filtration; 2 eta = 0.
+
+- Kind: standard
+- Used in: `twoPrimary_stableStem_96`
+- Source: this atlas, the long exact sequence of a cofibre sequence; 2 has filtration 1; the stem 1 is Z/2
+- **Not read again yet**
+
+In Lean (`TwoPrimary96.lean`, `Stem96Two.two_q`, fingerprint `e0f37f85d3ad`):
+
+```lean
+  two_q : ∀ x, 2 • q.hom x = 0
+
+  raises : ∀ s, ∀ x ∈ (filtration finite_S).stage s, 2 • x ∈ (filtration finite_S).stage (s + 1)
+
+  two_eta : ∀ x, 2 • η.hom x = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+Exactness (standard).
+
+</details>
+
+## `lines-96`
+
+In stem 96 in the filtrations 6, 13, 17 and 47 every permanent cycle is, up to classes that are hit, the image of a permanent cycle of S/2 in stem 97 in the same filtration.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_96`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 1, stem 97: (6,0), (13,0), (17,0), (47,0) go to the bases 0, 2, 0, 0 with level 10000; C2_AdamsE2_ss.csv: all four are of level 9000; S0_AdamsE2_ss.csv: one class is left in each of the four filtrations
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary96.lean`, `Stem96Two.lines`, fingerprint `4f1ac11a35c6`):
+
+```lean
+  lines : ∀ s ∈ [(6 : ℤ), 13, 17, 47], ∀ b ∈ permanentCycles S.E (96, s + 0),
+    ∃ a ∈ permanentCycles M.E (97, s), b - q.page s a ∈ boundaries S.E (96, s + 0)
+```
+
+<details><summary>The comment in Lean</summary>
+
+*In four filtrations what is left comes from $`S/2`* (table: rows with jump $`0`).
+
+</details>
+
+## `sixteen-96`
+
+The class that is left in (96,16) detects the image of an element of S/2. The two lines give the length 2 of the jump, but not the partner: in S/2 the one class of (97,14) has a jump of length 2 with unnamed target, and the class of (96,16) is reached by a jump of length 2 from an unnamed source.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_96`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 1, (97,14), base 0: level 9998, target [NULL]; iC = 2, (96,16), base 0: level 2, [NULL]; C2_AdamsE2_ss.csv, (97,14), base 0: level 9000; S0_AdamsE2_ss.csv, (96,16): level 9000
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary96.lean`, `Stem96Two.w_mem`, fingerprint `635af9f27968`):
+
+```lean
+  w_mem : q.hom w ∈ (filtration finite_S).stage 16
+
+  w_not_mem : q.hom w ∉ (filtration finite_S).stage 17
+```
+
+<details><summary>The comment in Lean</summary>
+
+*Its image lies on the class in filtration $`16`* (table: a row with jump $`2`).
+
+</details>
+
+## `four-delta-96`
+
+There is an element delta on Delta_1 g_2, and four times any element of the form delta + y, with y of filtration at least 9, is not zero and has filtration at most 16. In the cofibre of tau, stem 96 and weight 50, every element over the image of delta has a fourfold that is detected in filtration at most 16; in this weight the sphere has no class killed by a power of tau in the filtrations 9 to 16, so the statement goes over to the classical sphere.
+
+- Kind: ours, from computed tables over C
+- Used in: `twoPrimary_stableStem_96`
+- Source: this atlas, research/stems-push.md §17, step 1
+- Source: Isaksen, Wang, Xu, Zenodo 6987227, algNovikov-machine.csv and algNovikov-Einfty.csv, stem 96, weight 50
+- **Not read again yet**
+
+In Lean (`TwoPrimary96.lean`, `Stem96Two.four_delta`, fingerprint `f689a61dca87`):
+
+```lean
+  four_delta : ∀ y ∈ (filtration finite_S).stage 9,
+    2 • 2 • (δ + y) ∉ (filtration finite_S).stage 17
+
+  detects_d : DetectsAt 8 d δ
+```
+
+<details><summary>The comment in Lean</summary>
+
+*No element on $`\Delta_1g_2` is killed by $`4`*, and four times the element has filtration at most $`16` (from the cofibre of $`\tau`).
+
+</details>
+
+## `h1Dh1h3h6-96`
+
+The other class of (96,8), h_1 Delta h_1 h_3 h_6, is not hit, detects the image of an element of S/2, and spans with Delta_1 g_2 all that there is in (96,8).
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_96`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (96,8): two classes, base 1 of level 9000; cofseq_S0__C2__S0.csv, iC = 1, (97,8), base 0: target base 1, level 10000; C2_AdamsE2_ss.csv, (97,8), base 0: level 9000
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary96.lean`, `Stem96Two.detects_f`, fingerprint `e357b530e51a`):
+
+```lean
+  detects_f : DetectsAt 8 f (q.hom v)
+
+  f_not_mem : f ∉ boundaries S.E (96, 8)
+
+  span : ∀ b ∈ permanentCycles S.E (96, 8), ∃ k l : ℕ, b - (k • d + l • f) ∈ boundaries S.E (96, 8)
+```
+
+<details><summary>The comment in Lean</summary>
+
+It detects the image of `v` (table: a row with jump $`0`).
+
+</details>
+
+## `two-twelve-96`
+
+Twice an element of stem 96 of filtration exactly 12 has filtration exactly 13: h_0 times the class is the class of (96,13), which is not hit.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_96`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2, (96,12), base 0,1: target base 2, level 9999; S0_AdamsE2_ss.csv, (96,13), base 2: level 9000
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary96.lean`, `Stem96Two.two_twelve`, fingerprint `08e2d77cd32e`):
+
+```lean
+  two_twelve : ∀ z ∈ (filtration finite_S).stage 12, z ∉ (filtration finite_S).stage 13 →
+    2 • z ∉ (filtration finite_S).stage 14
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The double of an element of filtration $`12` has filtration $`13`* (table: a row with jump $`1`).
+
+</details>
+
+## `eta-twelve-96`
+
+An element of stem 96 of filtration exactly 12 has a product with eta of filtration exactly 13: h_1 times the class is a class of (97,13) that is not hit.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_96`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__Ceta__S0.csv, iC = 2, (96,12), base 0,1: target base 0, level 9999; S0_AdamsE2_ss.csv, (97,13), base 0: level 9000
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary96.lean`, `Stem96Two.eta_twelve`, fingerprint `ff37ff7f942a`):
+
+```lean
+  eta_twelve : ∀ z ∈ (filtration finite_S).stage 12, z ∉ (filtration finite_S).stage 13 →
+    η.hom z ∉ (filtration finite_T).stage 14
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The product of an element of filtration $`12` with $`\eta` has filtration $`13`* (table: a row with jump $`1`).
+
+</details>
+
+## `two-x-96`
+
+There is an element x on p h_6, which is not hit, and its double is detected by h_0 p h_6 in (96,6), which is not hit either.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_96`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_basis.csv: the monomial of (96,6) is h_0 times that of (96,5); S0_AdamsE2_ss.csv, (96,6), base 0: level 9000; no differential reaches (96,5)
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- **Not read again yet**
+
+In Lean (`TwoPrimary96.lean`, `Stem96Two.two_x`, fingerprint `05de4071a2cb`):
+
+```lean
+  two_x : 2 • x ∉ (filtration finite_S).stage 7
+
+  x_mem : x ∈ (filtration finite_S).stage 5
+
+  x_not_mem : x ∉ (filtration finite_S).stage 6
+```
+
+<details><summary>The comment in Lean</summary>
+
+*Its double lies on $`h_0ph_6`* (table: a product in Ext that is not hit).
+
+</details>
+
+## `two-x-eta-96`
+
+The element x can be chosen so that 2x = eta alpha + (terms of filtration at least 12), where alpha in stem 95 lies in the bracket of kappa_1, 2 and theta_5 and is detected by h_6 d_1. Over C in weight 50 one chooses x with 2x = 0 in the cofibre of tau; then 2x is tau times an element of weight 51, where nothing is left in filtration 8.
+
+- Kind: ours, from tables over C and print
+- Used in: `twoPrimary_stableStem_96`
+- Source: this atlas, research/stems-push.md §17, step 4
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 5, the entry h_6 d_1
+- **Not read again yet**
+
+In Lean (`TwoPrimary96.lean`, `Stem96Two.two_x_sub`, fingerprint `4c29ae0550e0`):
+
+```lean
+  two_x_sub : 2 • x - a ∈ (filtration finite_S).stage 12
+
+  two_a : 2 • a = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The double of `x` is `a`, up to filtration $`12`.*
+
+</details>
+
+## `eta-eta-alpha-96`
+
+For this alpha, eta squared times alpha has filtration at least 14: eta alpha is the bracket of eta, kappa_1 and 2 times theta_5, so it lies in the stem 34 times theta_5, and eta times these products has filtration at least 14.
+
+- Kind: ours, from table and print
+- Used in: `twoPrimary_stableStem_96`
+- Source: this atlas, research/stems-push.md §17, step 4
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__Ctheta5__S0.csv, iC = 2, stems 34 and 35
+- **Not read again yet**
+
+In Lean (`TwoPrimary96.lean`, `Stem96Two.eta_a`, fingerprint `01b7f8dee46a`):
+
+```lean
+  eta_a : η.hom a ∈ (filtration finite_T).stage 14
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The product of `a` with $`\eta` has filtration $`14`.*
 
 </details>
