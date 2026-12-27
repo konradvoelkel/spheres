@@ -69244,6 +69244,8 @@ problems:
     status: open
     statement: >-
       Does every closed smooth spin manifold of dimension 4 satisfy $b_2\geq\frac{11}8|\text{signature}|$? In terms of the intersection form $2pE_8\oplus qH$ the question is whether $q\geq3p$.
+    remaining: >-
+      The forms with $p\geq4$ and $q<3p$ for which an equivariant map between spheres exists. The first is $p=4$, $q=11$. There a proof has to use more of the equations than the homotopy class of a map.
     history:
       - {date: 2022, event: 'Hopkins, Lin, Shi and Xu find the exact bound that equivariant maps between spheres can give; it proves the conjecture for p up to 3 and leaves the rest', ref: HopkinsLinShiXu2022, locator: 'arXiv v3, Conjectures 1.7 and 1.9 (p. 4), Theorem 1.21 and Remark 1.23 (p. 9)'}
     about: [atlas: classical_stable]
@@ -69259,6 +69261,8 @@ problems:
     status: open
     statement: >-
       Let $L_n^f$ be the finite localizations, which are made with telescopes. Is $\mathbb{S}_{(p)}\to\lim_nL_n^f\mathbb{S}$ an isomorphism on homotopy groups, at least in high degrees? For the chromatic localizations $L_n$ this is a theorem of Hopkins and Ravenel, in all degrees.
+    remaining: >-
+      The sphere is a summand of the limit. Whether the other summand is zero, or zero in high degrees, is open.
     history:
       - {date: 1992, event: 'the chromatic version, by Hopkins and Ravenel', ref: Ravenel1992Orange, locator: 'Theorem 7.5.7'}
       - {date: 2023, event: 'Blumberg, Mandell and Yuan call the telescopic version not known, and out of reach for K(S); the sphere is a summand of the limit', ref: BlumbergMandellYuan2023, locator: 'arXiv v2, p. 4'}
