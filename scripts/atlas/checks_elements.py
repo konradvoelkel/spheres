@@ -370,6 +370,8 @@ def _tau_multiples(
     """The cells of the window below a basis element x in which tau^k x belongs to the basis too: all of them if x
     realizes to a basis element, none if it realizes to a multiple of one or to 0 (SPEC §13.39). An element that realizes
     to 0 may have a few such multiples, those by tau^k with k < `tau_torsion`."""
+    if (tb.get("base") or {}).get("id") == "R":  # no tau in pi_{0,-1}
+        return []
     to = _realized_in(A, tb["atlas"])
     at = el["source"]
     if to and "tau_torsion" in el:

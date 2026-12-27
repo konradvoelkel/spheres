@@ -74,6 +74,7 @@ export function generatorsLine(k) {
 // The generators over ℂ (`realizes_to`): a row stands in the highest weight of its element, and its multiples by τ belong
 // to the lower weights if it realizes to a classical basis element, or for the powers of τ below `tau_torsion`.
 const OVER_C = (B.element_tables || []).filter((t) => t.atlas === "motivic_stable" && t.base.id === "C");
+const OVER_R = (B.element_tables || []).filter((t) => t.atlas === "motivic_stable" && t.base.id === "R");
 const CLASSICAL_BASIS = new Map(TABLES.flatMap((t) => t.elements.filter((e) => e.basis).map((e) => [e.name, e.order])));
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);
 /** The order of the element in the weight w: that of a multiple by τ is the order of the classical element, where that is smaller. */
@@ -91,6 +92,13 @@ export function motivicLine(s, w) {
   if (!mine.length) return "";
   const list = mine.map((e) => tex(tauTimes(e.source.w - w, e.name)) + (e.order === "infinite" ? "" : ` (order ${orderIn(e, w)})`));
   return `${list.join(", ")}, for the group completed at 2`;
+}
+
+/** The same over ℝ, where τ is no element and each group has its own rows. */
+export function realLine(s, w) {
+  const mine = OVER_R.flatMap((t) => t.elements).filter((e) => e.basis && e.source.s === s && e.source.w === w);
+  if (!mine.length) return "";
+  return `${mine.map((e) => tex(e.name) + (e.order === "infinite" ? "" : ` (order ${e.order})`)).join(", ")}, for the group completed at 2`;
 }
 
 // The unstable groups at 2 and at the odd primes to 19 (SPEC §13.53): Toda's generators with the element each suspends to.

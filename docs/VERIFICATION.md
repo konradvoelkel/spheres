@@ -1207,3 +1207,8 @@ Three independent readers went through the 42 new errata, tried to defend each a
 ## Log, 2026-12-27 (Claude: the stems 31 to 40 over ℂ)
 
 - **`c_motivic_stems_31_to_33_high_weights`, `c_motivic_elements_31_to_40`**: Isaksen–Wang–Xu, arXiv 2001.04511v3, Tables 1, 2, 4, 6, 7, 14, 15, 18, 21 (pp. 97, 98, 101, 102, 110, 113, 123, 125, 127, 131), the rows with stem 31 to 42, on the rendered pages (Tables 1 and 2 in the text layer); Theorems 5.1, 5.7, 5.37, 5.58, 7.4 and 7.14. *Stable stems*, arXiv 1407.8418v2, Tables 8, 20, 21, 25, 27, 29, 31 (pp. 99, 115, 116, 120–123) in the text layer: the same rows to stem 41. The groups, orders and multiples by τ are ours: `research/c-motivic-stems-23-to-30.md`, steps 20 to 28. The program finds the same groups as the classical stems in every weight up to $\frac12s+1$, and orders that fit the homotopy of the cofibre of τ from another program. No second reader.
+
+## Log, 2026-12-27 (Claude: generators over ℝ; products as lower bounds)
+
+- **`r_motivic_elements_mw_0_to_3`**: Dugger–Isaksen, arXiv 1502.01007v1, §8 (pp. 18–21) in the text layer, p. 21 and Figure 4 (p. 31) on the rendered page. The generators are theirs except in (7,4), (8,5) and (9,6), see erratum `dugger_isaksen_2017_order_rho_eta_sigma`; that argument and the realizations are ours, no second reader. The orders give the groups of the atlas in all 27 cells of the two tables from this source (`tests/test_r_motivic_elements.py`). The published version was not seen.
+- **Ranges of the stems 134 to 173**: 24 products of permanent cycles, computed in the ring of the data set of Lin, Wang and Xu (`research/stem-bounds.md` §6). No second reader.
