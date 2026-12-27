@@ -3010,8 +3010,8 @@ references:
     contains: >-
       Answers to the questions on Asok–Fasel, Asok–Bachmann–Hopkins, Morel and Bachmann that the Dissent page
       listed as "Didn't understand" on, sent to Aravind Asok and Jean Fasel. Unpublished. Cited only where no
-      publication read here states the same (since 2026-12-22): the third point, on Theorem 7.2.2(3) of
-      Asok–Bachmann–Hopkins at $d=2$.
+      publication read here states the same: the third point, on Theorem 7.2.2(3) of
+      Asok–Bachmann–Hopkins at $d=2$, beside our own argument.
   - id: FaselPersonalCommunication2026b
     type: misc
     authors: [Jean Fasel]
@@ -23638,8 +23638,6 @@ families:
       b: b
     base:
       id: char0_field
-      requires:
-        - contains_alg_closed
     level: sheaf
     group_kind: abelian
     regime: unstable
@@ -23651,9 +23649,10 @@ families:
       extension:
         sub: \KMW_{@{4-b}}/12h
         quotient: \GWsh^{@{2-b}}_{@{3-b}}
-        split: unknown
-    statement: 'For $p\geq5$ and $0\leq b\leq2$ there is an exact sequence $0\to\KMW_{4-b}/12h\to\pi_{p-1+b,b}(S^{p,2})\to\GWsh^{2-b}_{3-b}\to0$, $h=1+\langle-1\rangle$. The stable first stem has $\KM_{4-b}/24$ in place of $\KMW_{4-b}/12h$; the difference is $\mathbf{I}^{5-b}$, the multiples of $\eta\nu$, which is not $0$ on these spheres. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: 'By the EHP sequence of $S^{4,2}$ the sheaf is $\pi_3(S^{4,2})=\KMW_4\cdot\nu\oplus\pi_2(S^{3,2})$ modulo $\KMW_4\cdot[\iota,\iota]$, and $[\iota,\iota]=\pm2\nu\pm E\nu^\prime$. In $\pi_2(S^{3,2})$ the class $\nu^\prime$ generates $\KMW_4/6h$. $S^{5,2}$ is $2$-connected, so the later suspensions are isomorphisms. The proof: `research/motivic-groups-small-rank.md`, §8.'
+        split: 'no'
+        note: 'a section would give a lift e of ηη_top with ηe = 0, but stably ηe = η²η_top = 12ν ≠ 0'
+    statement: 'For $p\geq5$ and $0\leq b\leq2$ there is an exact sequence $0\to\KMW_{4-b}/12h\to\pi_{p-1+b,b}(S^{p,2})\to\GWsh^{2-b}_{3-b}\to0$, $h=1+\langle-1\rangle$. The stable first stem has $\KM_{4-b}/24$ in place of $\KMW_{4-b}/12h$; the difference is $\mathbf{I}^{5-b}$, the multiples of $\eta\nu$, which is not $0$ on these spheres. Here $k$ has characteristic $0$.'
+    sketch: 'By the EHP sequence of $S^{4,2}$ the sheaf is $\pi_3(S^{4,2})=\KMW_4\cdot\nu\oplus\pi_2(S^{3,2})$ modulo $\KMW_4\cdot[\iota,\iota]$, and $[\iota,\iota]=2u\nu+vE\nu^\prime$ with units $u$, $v$ of $\GW(k)$; the second term is the commutator of $\operatorname{SL}_2$. In $\pi_2(S^{3,2})$ the class $\nu^\prime$ generates $\KMW_4/6h$. $S^{5,2}$ is $2$-connected, so the later suspensions are isomorphisms. The proof: `research/motivic-groups-small-rank.md`, §8.'
     techniques:
       - id: motivic_ehp
         role: primary
@@ -23663,17 +23662,17 @@ families:
         role: contributory
     citations:
       - ref: AsokWickelgrenWilliams2017
-        locator: 'Theorem 3.2.1, Theorem 4.4.1 and Proposition 5.2.3 (v2)'
-        note: 'the EHP sequence and its range; HP is multiplication by h; P is onto the Witt sheaf π_{9,6}(A³∖0) over fields with a quadratically closed subfield'
+        locator: 'Theorem 3.2.1 and Proposition 4.3.5 (v2)'
+        note: 'the EHP sequence and its range; the Hopf invariant of the Whitehead square is 1 minus the exchange, so 2 on S^{4,2}'
       - ref: Du2026SheavesSimplicialDimensionOne
         locator: 'Theorem C (v1, p. 3)'
         note: 'π_2(SL_2) and its contractions'
-      - ref: AsokBachmannHopkins2023
-        locator: 'Theorem 6.3.3 (v3)'
-        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
-      - ref: Adams1966
-        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
-        note: 'the e-invariant on the 3-stem'
+      - ref: Du2026SheavesSimplicialDimensionOne
+        locator: 'Lemma 7.2 (v1, p. 30)'
+        note: 'the commutator of SL_2 is the symplectic boundary up to a unit of GW(k)'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1)'
+        note: 'the stable first stem, for the comparison'
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -23696,8 +23695,6 @@ families:
       b: b
     base:
       id: char0_field
-      requires:
-        - contains_alg_closed
     level: sheaf
     group_kind: abelian
     regime: unstable
@@ -23706,8 +23703,8 @@ families:
     value:
       latex: '\KMW_{1}/12h\oplus\mathbb{Z}/2'
       plain: 'K^MW_1/12h + Z/2'
-    statement: 'For $p\geq5$: $\pi_{p+2,3}(S^{p,2})\cong\KMW_1/12h\oplus\mathbb{Z}/2$, $h=1+\langle-1\rangle$. The second summand is $\GWsh^{-1}_0$. The stable first stem has $\KM_{4-b}/24$ in place of $\KMW_{4-b}/12h$; the difference is $\mathbf{I}^{5-b}$, the multiples of $\eta\nu$, which is not $0$ on these spheres. Over $\mathbb{C}$ and for $p=5$ it is $\mathbb{Z}/2=\pi_7(S^5)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: 'By the EHP sequence of $S^{4,2}$ the sheaf is $\pi_3(S^{4,2})=\KMW_4\cdot\nu\oplus\pi_2(S^{3,2})$ modulo $\KMW_4\cdot[\iota,\iota]$, and $[\iota,\iota]=\pm2\nu\pm E\nu^\prime$. In $\pi_2(S^{3,2})$ the class $\nu^\prime$ generates $\KMW_4/6h$. $S^{5,2}$ is $2$-connected, so the later suspensions are isomorphisms. The proof: `research/motivic-groups-small-rank.md`, §8.'
+    statement: 'For $p\geq5$: $\pi_{p+2,3}(S^{p,2})\cong\KMW_1/12h\oplus\mathbb{Z}/2$, $h=1+\langle-1\rangle$. The second summand is $\GWsh^{-1}_0$. The stable first stem has $\KM_{4-b}/24$ in place of $\KMW_{4-b}/12h$; the difference is $\mathbf{I}^{5-b}$, the multiples of $\eta\nu$, which is not $0$ on these spheres. Over $\mathbb{C}$ and for $p=5$ it is $\mathbb{Z}/2=\pi_7(S^5)$. Here $k$ has characteristic $0$.'
+    sketch: 'By the EHP sequence of $S^{4,2}$ the sheaf is $\pi_3(S^{4,2})=\KMW_4\cdot\nu\oplus\pi_2(S^{3,2})$ modulo $\KMW_4\cdot[\iota,\iota]$, and $[\iota,\iota]=2u\nu+vE\nu^\prime$ with units $u$, $v$ of $\GW(k)$; the second term is the commutator of $\operatorname{SL}_2$. In $\pi_2(S^{3,2})$ the class $\nu^\prime$ generates $\KMW_4/6h$. $S^{5,2}$ is $2$-connected, so the later suspensions are isomorphisms. The proof: `research/motivic-groups-small-rank.md`, §8.'
     techniques:
       - id: motivic_ehp
         role: primary
@@ -23717,17 +23714,17 @@ families:
         role: contributory
     citations:
       - ref: AsokWickelgrenWilliams2017
-        locator: 'Theorem 3.2.1, Theorem 4.4.1 and Proposition 5.2.3 (v2)'
-        note: 'the EHP sequence and its range; HP is multiplication by h; P is onto the Witt sheaf π_{9,6}(A³∖0) over fields with a quadratically closed subfield'
+        locator: 'Theorem 3.2.1 and Proposition 4.3.5 (v2)'
+        note: 'the EHP sequence and its range; the Hopf invariant of the Whitehead square is 1 minus the exchange, so 2 on S^{4,2}'
       - ref: Du2026SheavesSimplicialDimensionOne
         locator: 'Theorem C (v1, p. 3)'
         note: 'π_2(SL_2) and its contractions'
-      - ref: AsokBachmannHopkins2023
-        locator: 'Theorem 6.3.3 (v3)'
-        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
-      - ref: Adams1966
-        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
-        note: 'the e-invariant on the 3-stem'
+      - ref: Du2026SheavesSimplicialDimensionOne
+        locator: 'Lemma 7.2 (v1, p. 30)'
+        note: 'the commutator of SL_2 is the symplectic boundary up to a unit of GW(k)'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1)'
+        note: 'the stable first stem, for the comparison'
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -23750,8 +23747,6 @@ families:
       b: b
     base:
       id: char0_field
-      requires:
-        - contains_alg_closed
     level: sheaf
     group_kind: abelian
     regime: unstable
@@ -23760,8 +23755,8 @@ families:
     value:
       latex: '\KMW_{@{4-b}}/12h'
       plain: 'K^MW_@{4-b}/12h'
-    statement: 'For $p\geq5$ and $b\geq4$: $\pi_{p-1+b,b}(S^{p,2})\cong\KMW_{4-b}/12h$, $h=1+\langle-1\rangle$, that is $\GW/12h$ for $b=4$ and $\W$ for $b\geq5$. The stable first stem has $\KM_{4-b}/24$ in place of $\KMW_{4-b}/12h$; the difference is $\mathbf{I}^{5-b}$, the multiples of $\eta\nu$, which is not $0$ on these spheres. Over $\mathbb{C}$ and for $p=5$, $b=4$ it is $\mathbb{Z}/24=\pi_8(S^5)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: 'By the EHP sequence of $S^{4,2}$ the sheaf is $\pi_3(S^{4,2})=\KMW_4\cdot\nu\oplus\pi_2(S^{3,2})$ modulo $\KMW_4\cdot[\iota,\iota]$, and $[\iota,\iota]=\pm2\nu\pm E\nu^\prime$. In $\pi_2(S^{3,2})$ the class $\nu^\prime$ generates $\KMW_4/6h$. $S^{5,2}$ is $2$-connected, so the later suspensions are isomorphisms. The proof: `research/motivic-groups-small-rank.md`, §8.'
+    statement: 'For $p\geq5$ and $b\geq4$: $\pi_{p-1+b,b}(S^{p,2})\cong\KMW_{4-b}/12h$, $h=1+\langle-1\rangle$, that is $\GW/12h$ for $b=4$ and $\W$ for $b\geq5$. The stable first stem has $\KM_{4-b}/24$ in place of $\KMW_{4-b}/12h$; the difference is $\mathbf{I}^{5-b}$, the multiples of $\eta\nu$, which is not $0$ on these spheres. Over $\mathbb{C}$ and for $p=5$, $b=4$ it is $\mathbb{Z}/24=\pi_8(S^5)$. Here $k$ has characteristic $0$.'
+    sketch: 'By the EHP sequence of $S^{4,2}$ the sheaf is $\pi_3(S^{4,2})=\KMW_4\cdot\nu\oplus\pi_2(S^{3,2})$ modulo $\KMW_4\cdot[\iota,\iota]$, and $[\iota,\iota]=2u\nu+vE\nu^\prime$ with units $u$, $v$ of $\GW(k)$; the second term is the commutator of $\operatorname{SL}_2$. In $\pi_2(S^{3,2})$ the class $\nu^\prime$ generates $\KMW_4/6h$. $S^{5,2}$ is $2$-connected, so the later suspensions are isomorphisms. The proof: `research/motivic-groups-small-rank.md`, §8.'
     techniques:
       - id: motivic_ehp
         role: primary
@@ -23771,17 +23766,17 @@ families:
         role: contributory
     citations:
       - ref: AsokWickelgrenWilliams2017
-        locator: 'Theorem 3.2.1, Theorem 4.4.1 and Proposition 5.2.3 (v2)'
-        note: 'the EHP sequence and its range; HP is multiplication by h; P is onto the Witt sheaf π_{9,6}(A³∖0) over fields with a quadratically closed subfield'
+        locator: 'Theorem 3.2.1 and Proposition 4.3.5 (v2)'
+        note: 'the EHP sequence and its range; the Hopf invariant of the Whitehead square is 1 minus the exchange, so 2 on S^{4,2}'
       - ref: Du2026SheavesSimplicialDimensionOne
         locator: 'Theorem C (v1, p. 3)'
         note: 'π_2(SL_2) and its contractions'
-      - ref: AsokBachmannHopkins2023
-        locator: 'Theorem 6.3.3 (v3)'
-        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
-      - ref: Adams1966
-        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
-        note: 'the e-invariant on the 3-stem'
+      - ref: Du2026SheavesSimplicialDimensionOne
+        locator: 'Lemma 7.2 (v1, p. 30)'
+        note: 'the commutator of SL_2 is the symplectic boundary up to a unit of GW(k)'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1)'
+        note: 'the stable first stem, for the comparison'
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -57308,8 +57303,8 @@ entries:
         role: contributory
     citations:
       - ref: AsokWickelgrenWilliams2017
-        locator: 'Theorem 3.2.1, Theorem 4.4.1 and Proposition 5.2.3 (v2)'
-        note: 'the EHP sequence and its range; HP is multiplication by h; P is onto the Witt sheaf π_{9,6}(A³∖0) over fields with a quadratically closed subfield'
+        locator: 'Theorem 3.2.1 and Proposition 4.3.5 (v2)'
+        note: 'the EHP sequence and its range; the Hopf invariant of the Whitehead square is 1 minus the exchange, so 2 on S^{4,2}'
       - ref: WickelgrenWilliams2018EHP
         locator: 'Theorems 1.1 and 1.3 (v3)'
         note: 'the 2-local fibre sequence X → ΩΣX → ΩΣX∧X'
@@ -57378,8 +57373,8 @@ entries:
         role: contributory
     citations:
       - ref: AsokWickelgrenWilliams2017
-        locator: 'Theorem 3.2.1, Theorem 4.4.1 and Proposition 5.2.3 (v2)'
-        note: 'the EHP sequence and its range; HP is multiplication by h; P is onto the Witt sheaf π_{9,6}(A³∖0) over fields with a quadratically closed subfield'
+        locator: 'Theorem 3.2.1 and Proposition 4.3.5 (v2)'
+        note: 'the EHP sequence and its range; the Hopf invariant of the Whitehead square is 1 minus the exchange, so 2 on S^{4,2}'
       - ref: WickelgrenWilliams2018EHP
         locator: 'Theorems 1.1 and 1.3 (v3)'
         note: 'the 2-local fibre sequence X → ΩΣX → ΩΣX∧X'
@@ -57448,8 +57443,8 @@ entries:
         role: contributory
     citations:
       - ref: AsokWickelgrenWilliams2017
-        locator: 'Theorem 3.2.1, Theorem 4.4.1 and Proposition 5.2.3 (v2)'
-        note: 'the EHP sequence and its range; HP is multiplication by h; P is onto the Witt sheaf π_{9,6}(A³∖0) over fields with a quadratically closed subfield'
+        locator: 'Theorem 3.2.1 and Proposition 4.3.5 (v2)'
+        note: 'the EHP sequence and its range; the Hopf invariant of the Whitehead square is 1 minus the exchange, so 2 on S^{4,2}'
       - ref: WickelgrenWilliams2018EHP
         locator: 'Theorems 1.1 and 1.3 (v3)'
         note: 'the 2-local fibre sequence X → ΩΣX → ΩΣX∧X'
@@ -57518,8 +57513,8 @@ entries:
         role: contributory
     citations:
       - ref: AsokWickelgrenWilliams2017
-        locator: 'Theorem 3.2.1, Theorem 4.4.1 and Proposition 5.2.3 (v2)'
-        note: 'the EHP sequence and its range; HP is multiplication by h; P is onto the Witt sheaf π_{9,6}(A³∖0) over fields with a quadratically closed subfield'
+        locator: 'Theorem 3.2.1 and Proposition 4.3.5 (v2)'
+        note: 'the EHP sequence and its range; the Hopf invariant of the Whitehead square is 1 minus the exchange, so 2 on S^{4,2}'
       - ref: WickelgrenWilliams2018EHP
         locator: 'Theorems 1.1 and 1.3 (v3)'
         note: 'the 2-local fibre sequence X → ΩΣX → ΩΣX∧X'
@@ -57588,8 +57583,8 @@ entries:
         role: contributory
     citations:
       - ref: AsokWickelgrenWilliams2017
-        locator: 'Theorem 3.2.1, Theorem 4.4.1 and Proposition 5.2.3 (v2)'
-        note: 'the EHP sequence and its range; HP is multiplication by h; P is onto the Witt sheaf π_{9,6}(A³∖0) over fields with a quadratically closed subfield'
+        locator: 'Theorem 3.2.1 and Proposition 4.3.5 (v2)'
+        note: 'the EHP sequence and its range; the Hopf invariant of the Whitehead square is 1 minus the exchange, so 2 on S^{4,2}'
       - ref: WickelgrenWilliams2018EHP
         locator: 'Theorems 1.1 and 1.3 (v3)'
         note: 'the 2-local fibre sequence X → ΩΣX → ΩΣX∧X'
@@ -57658,8 +57653,8 @@ entries:
         role: contributory
     citations:
       - ref: AsokWickelgrenWilliams2017
-        locator: 'Theorem 3.2.1, Theorem 4.4.1 and Proposition 5.2.3 (v2)'
-        note: 'the EHP sequence and its range; HP is multiplication by h; P is onto the Witt sheaf π_{9,6}(A³∖0) over fields with a quadratically closed subfield'
+        locator: 'Theorem 3.2.1 and Proposition 4.3.5 (v2)'
+        note: 'the EHP sequence and its range; the Hopf invariant of the Whitehead square is 1 minus the exchange, so 2 on S^{4,2}'
       - ref: WickelgrenWilliams2018EHP
         locator: 'Theorems 1.1 and 1.3 (v3)'
         note: 'the 2-local fibre sequence X → ΩΣX → ΩΣX∧X'
@@ -57728,8 +57723,8 @@ entries:
         role: contributory
     citations:
       - ref: AsokWickelgrenWilliams2017
-        locator: 'Theorem 3.2.1, Theorem 4.4.1 and Proposition 5.2.3 (v2)'
-        note: 'the EHP sequence and its range; HP is multiplication by h; P is onto the Witt sheaf π_{9,6}(A³∖0) over fields with a quadratically closed subfield'
+        locator: 'Theorem 3.2.1 and Proposition 4.3.5 (v2)'
+        note: 'the EHP sequence and its range; the Hopf invariant of the Whitehead square is 1 minus the exchange, so 2 on S^{4,2}'
       - ref: WickelgrenWilliams2018EHP
         locator: 'Theorems 1.1 and 1.3 (v3)'
         note: 'the 2-local fibre sequence X → ΩΣX → ΩΣX∧X'
@@ -73765,8 +73760,9 @@ errata:
       $0\to\KM_{d+2-r}/24\to\pi_{4+r,r}(S^{3+d,d})\to\GWsh^{d-r}_{d+1-r}$ whose right map is onto for $r\geq d-3$. The
       proof derives it from point (1) of the same theorem together with Theorem 7.2.1. But Theorem 7.2.1 is stated for
       $d\geq4$ only, and point (1), read as printed, fails for $d\leq3$ (erratum `abh_2023_thm_7_2_2_range`), so for
-      $d=2$ and $d=3$ the printed proof does not reach the statement. For $d=2$ the sequence is not of that form, the
-      left-hand term being more complicated. For $d=3$ the statement holds by another route: at $r=0$ it is
+      $d=2$ and $d=3$ the printed proof does not reach the statement. For $d=2$ the statement is
+      false: at $r=5$ both outer terms are $0$, but $\pi_{9,5}(S^{5,2})$ contains $\eta\nu$, which over $\mathbb{C}$
+      realizes to the generator of $\pi_9(S^5)=\mathbb{Z}/2$. For $d=3$ the statement holds by another route: at $r=0$ it is
       Asok–Fasel–Williams' sequence on $S^{6,3}=(\mathbb{P}^1)^{\wedge3}$ (`afw_pi_4_0_of_s_6_3`), and contracting that
       short exact sequence $r$ times gives the form of (3) for every $r\geq0$.
     correction:
@@ -73784,6 +73780,9 @@ errata:
       - ref: AsokBachmannHopkins2023
         locator: Theorem 7.2.1 (v3, p. 70)
         says: 'stated "for any integer $d\geq4$"'
+      - ref: Toda1962
+        locator: Proposition 5.8 (p. 43)
+        says: '$\pi_9(S^5)=\mathbb{Z}/2$, generated by $\nu_5\eta_8$'
       - ref: FaselPersonalCommunication2026
         locator: third point
         says: 'for $d=2,3$ "the sequence is not of that form"; the left-hand term is more complicated, estimated in Asok–Fasel''s threefolds paper (Theorem 3) and, for $d=3$, in their splitting paper (Theorem 3)'
@@ -73812,10 +73811,16 @@ errata:
       - atlas: motivic_unstable
         target: {p: 5, q: 2}
         source: {a: 8, b: 4}
+      - atlas: motivic_unstable
+        target: {p: 5, q: 2}
+        source: {a: 9, b: 5}
     resolution:
       state: resolved
       text: >-
-        For $d=2$ settled by personal communication, Jean Fasel (2026-12-10): he says that for $d=2$ and $d=3$ the
+        For $d=2$ by our own argument. At $r=5$ the outer terms are $\KM_{-1}/24=0$ and $\GWsh^{-3}_{-2}=\W^{-1}=0$, so (3)
+        would give $\pi_{9,5}(S^{5,2})=0$. The composite $S^{9,5}\to S^{8,4}\to S^{5,2}$ of $\eta$ and $\nu$ realizes over $\mathbb{C}$ to
+        $\nu_5\eta_8\neq0$. It is not $0$ over any field $k$ of characteristic $0$: otherwise it would vanish over a finitely generated subfield, which embeds in
+        $\mathbb{C}$. The left-hand term is $\KMW_{4-r}/12h$ in place of $\KM_{4-r}/24$ (`research/motivic-groups-small-rank.md`, §8). Jean Fasel had written before (2026-12-10) that for $d=2$ and $d=3$ the
         sequence is not of that form, the left-hand term being more complicated; the cases he names are the first stems
         of $\mathbb{A}^2\smallsetminus0$ and $\mathbb{A}^3\smallsetminus0$ (the spheres $S^{2d-1,d}$ of Theorem 7.2.1, to
         which point (1) relates $S^{3+d,d}$), where the kernel involves $\mathbf{I}^5$ and a quotient of $\KM_4/12$
@@ -73824,6 +73829,8 @@ errata:
         the first stem of $S^{4,2}$, one simplicial suspension below the sphere $S^{5,2}$ of (3) at $d=2$; that is a
         statement about a neighbouring cell (`fasel_first_stem_p1_wedge_2`), not about $\pi_{4+r,r}(S^{5,2})$.
       by:
+        - ref: Toda1962
+          locator: Proposition 5.8 (p. 43)
         - ref: FaselPersonalCommunication2026
           locator: third point
         - ref: AsokFaselWilliams2020
@@ -73832,13 +73839,13 @@ errata:
           locator: Theorem 3 (v5, p. 2)
         - ref: AsokFasel2015JAMS
           locator: Theorem 3 (v4, p. 3)
-      basis: other
+      basis: atlas
     atlas_choice: >-
       The atlas enters Theorem 7.2.2(3) for $d\geq4$ only: `abh_first_stem_s3` and `abh_first_stem_suspended` start at
       $d=4$, where the printed proof applies. At $d=3$ the cells take their values from Asok–Fasel–Williams and
       Asok–Wickelgren–Williams (`afw_pi_4_0_of_s_6_3`, `afw_pi_9_5_of_s_6_3`, `aww_first_stem_s_j_3`), which are of the
       form of (3) on $S^{6,3}=\Sigma(\mathbb{A}^3\smallsetminus0)$; the cells $1\leq r\leq4$ at $d=3$, which follow by
-      contraction, are not entered yet. For $d=2$ the atlas concludes its own value, with $\KMW_{4-r}/12h$ in place of $\KM_{4-r}/24$, over fields that contain an algebraically closed subfield (`s_p_2_first_stem_low`, `s_p_2_first_stem_weight_3`, `s_p_2_first_stem_high`).
+      contraction, are not entered yet. For $d=2$ the atlas concludes its own value, with $\KMW_{4-r}/12h$ in place of $\KM_{4-r}/24$, in characteristic $0$ (`s_p_2_first_stem_low`, `s_p_2_first_stem_weight_3`, `s_p_2_first_stem_high`).
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -73852,6 +73859,7 @@ errata:
         understand": does (3) hold for $d=2,3$, and by which argument?) from 2026-12-07; an error since 2026-12-10. On 2026-12-11 the error was narrowed to $d=2$. That contracting Asok–Fasel–Williams' sequence
         gives the form of (3) for $r>0$ is the atlas's step (contraction is exact, $(\KM_n)_{-1}=\KM_{n-1}$ and
         $(\GWsh^j_i)_{-1}=\GWsh^{j-1}_{i-1}$), checked against their $\pi_{9,5}(S^{6,3})\cong\mathbb{Z}/24$ at $r=5$.
+        The argument for $d=2$ is ours, of 2026-12-27; no mathematician has read it. Until then the case rested on the e-mail.
     added: '2026-12-07'
   - id: abh_2023_thm_7_2_2_part_2_even_d
     kind: misprint
