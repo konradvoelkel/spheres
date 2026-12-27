@@ -7,10 +7,10 @@ test("home opens on the classical unstable atlas and lists every atlas", async (
   const w = watch(page, baseURL);
   await page.goto("/");
   await expect(page.locator("h1")).toHaveText("Homotopy groups of spheres: tables in 8 atlases");
-  await expect(page.locator("nav.lcars a[data-atlas]")).toHaveCount(21);
+  await expect(page.locator("nav.lcars a[data-atlas]")).toHaveCount(22);
   await expect(page.locator('nav.lcars a[aria-current="page"]')).toHaveAttribute("data-atlas", "classical_unstable");
   await expect(page.locator("#grid button.cell").first()).toBeVisible();
-  await expect(page.locator(".cards.atlases .card")).toHaveCount(21);
+  await expect(page.locator(".cards.atlases .card")).toHaveCount(22);
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
 });
@@ -117,7 +117,7 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   const openRow = page.locator('tr[id="cell-classical_unstable-2_58"]');
   await expect(openRow).toHaveCount(1);
   await expect(openRow).toBeInViewport();
-  await expect(openRow.locator(".open-guess")).toContainText("wild guess, not mathematics:");
+  await expect(openRow.locator(".open-guess")).toContainText("⚂");
   // /maps/: "proved" is the literature's, and the Lean link says how far Lean is (Konrad, 2026-12-07)
   await page.goto("/maps/#rule-heller_ormsby_iso"); // the address until 2026-12-23: forwarded to its map's page (SPEC §13.50)
   await expect(page).toHaveURL(/\/maps\/c2_stable_realization\/#rule-heller_ormsby_iso$/);

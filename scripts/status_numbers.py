@@ -64,7 +64,7 @@ GROUPS = {
         "motivic_exceptional",
     ),
     "c2_groups": ("c2_su", "c2_spin", "c2_sp", "c2_exceptional"),
-    "spectra": ("classical_spectra",),
+    "spectra": ("classical_spectra", "motivic_spectra"),
 }
 # The rows of the table `lean-by-atlas`, in this order; an atlas that is not named here follows under its id.
 ATLAS_ROWS = (
@@ -89,6 +89,7 @@ ATLAS_ROWS = (
     ("c2_exceptional", "`C₂`: exceptional groups"),
     ("etale", "étale"),
     ("classical_spectra", "spectra: `ko`, `ku`, `tmf`, `L_{K(1)}S`"),
+    ("motivic_spectra", "motivic spectra: `kq`, `kgl`"),
 )
 LEVELS = ("citation_checked", "unverified")
 # Sections with a `verification` on every item, in the order of the table.

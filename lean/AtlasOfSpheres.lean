@@ -169,6 +169,7 @@ import AtlasOfSpheres.ForTauCeti.Algebra.Homology.SpectralSequence.TwoRowsApart
 import AtlasOfSpheres.ForTauCeti.AlgebraicGeometry.FiniteTypeSmall
 import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.Commutative
 import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.Fibration
+import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.MayerVietoris
 import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.GroupOne
 import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.PathHomotopy
 import AtlasOfSpheres.ForTauCeti.RingTheory.MilnorK.RatFuncResidueAtX
@@ -237,10 +238,15 @@ import AtlasOfSpheres.Theory.Motivic.ConstantKan
 import AtlasOfSpheres.Theory.Simplicial.CodiscreteLine
 import AtlasOfSpheres.Theory.Simplicial.CircleClassifying
 import AtlasOfSpheres.Theory.Simplicial.WeakEquivalencePi
+import AtlasOfSpheres.Theory.Simplicial.WeakEquivalenceBijective
 import AtlasOfSpheres.Theory.Motivic.CircleModel
 import AtlasOfSpheres.Theory.Motivic.MotivicTrivialFibration
 import AtlasOfSpheres.Theory.Motivic.MotivicWeakComparison
 import AtlasOfSpheres.Theory.Motivic.MotivicFibrantCoproduct
+import AtlasOfSpheres.Theory.Motivic.AffinePoints
+import AtlasOfSpheres.Theory.Motivic.MotivicMayerVietoris
+import AtlasOfSpheres.Theory.Motivic.SteinbergRelation
+import AtlasOfSpheres.Theory.Motivic.MotivicSteinberg
 import AtlasOfSpheres.Theory.Motivic.ComponentsPresheaf
 import AtlasOfSpheres.Theory.Motivic.SphereContraction
 import AtlasOfSpheres.Theory.Motivic.GmSmashContraction

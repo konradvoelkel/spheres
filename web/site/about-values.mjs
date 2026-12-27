@@ -76,13 +76,14 @@ const completeText = (n) =>
     .filter(Boolean)
     .join(", ");
 export const minus = (x) => String(x).replace("-", "−");
-/** "About these values", under the grid: Source, Reliability, Completeness. `here`: the items used on the page. */
+/** "About these values", under the grid: how reliable they are, and folded the sources and the completeness. `here`: the items used on the page. */
 export function dataBox(a, pg, cells, here, st) {
   return (
     `<section class="databox" aria-labelledby="databox-${a.id}"><h2 id="databox-${a.id}">About these values</h2>` +
+    `<p>${reliabilityText(a)}</p>` +
+    "<details><summary>The source tables and their ranges, the works, how complete the grid is</summary>" +
     `<dl class="facts"><dt>Source</dt><dd>${sourceText(a, pg, cells, here)}</dd>` +
-    `<dt>Reliability</dt><dd>${reliabilityText(a)}</dd>` +
-    `<dt>Completeness</dt><dd data-complete>${completenessSpans(a, pg, cells, st)}</dd></dl></section>`
+    `<dt>Completeness</dt><dd data-complete>${completenessSpans(a, pg, cells, st)}</dd></dl></details></section>`
   );
 }
 
@@ -214,9 +215,9 @@ export function atlasIntro(a) {
   const n = B.counts.per_atlas[a.id] || 0;
   return v.whole
     ? `The atlas holds ${fmtN(v.whole)} ${isSphereAtlas(a.id) ? `${atlasWords(a.id)} homotopy groups` : homotopyGroups(a.id)} with a value` +
-        `${v.part ? ` and ${fmtN(v.part)} known in part` : ""} on ${a.pages.length} ${pageWord(a.id)}s, ` +
+        `${v.part ? ` and ${fmtN(v.part)} known in part` : ""} on ${a.pages.length} ${pageWord(a.id, a.pages.length)}, ` +
         `from ${plural(n, "result")}, each with its status and its source down to the theorem; the grid below shows ` +
         `one ${pageWord(a.id)} at a time.`
-    : `Nothing is catalogued in this atlas yet; the grid shows, for each of its ${a.pages.length} ${pageWord(a.id)}s, what ` +
+    : `Nothing is catalogued in this atlas yet; the grid shows, for each of its ${a.pages.length} ${pageWord(a.id, a.pages.length)}, what ` +
         "the maps from the other atlases say.";
 }

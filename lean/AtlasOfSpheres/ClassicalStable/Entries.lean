@@ -88,57 +88,57 @@ theorem classical_stable_pi_110_three_primary_beta_9_8 :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_110_three_primary_beta_9_8
 
--- ATLAS-STUB-BEGIN: classical_stable_pi_112_three_primary_coker_j  sha256:a1497beef0c87604
+-- ATLAS-STUB-BEGIN: classical_stable_pi_112_three_primary_coker_j  sha256:3c8ad723f2a22d72
 /-- Atlas `classical_stable_pi_112_three_primary_coker_j`: The 3-primary 112-stem is nonzero.
 Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: ? (contains Z/3); completed at 3: the cell is `G ⊗ ℤ_[3]`.
+Value: ? (contains Z/3) (3-primary torsion of order 3^1 to 3^3); completed at 3: the cell is `G ⊗ ℤ_[3]`.
 See [the atlas](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_112_three_primary_coker_j/). -/
 theorem classical_stable_pi_112_three_primary_coker_j :
-    ∃ f : ZMod 3 →+ TensorProduct ℤ (StableStem 112) ℤ_[3], Function.Injective f := by
+    (∃ f : ZMod 3 →+ TensorProduct ℤ (StableStem 112) ℤ_[3], Function.Injective f) ∧ (∃ e : ℕ, 1 ≤ e ∧ e ≤ 3 ∧ Nat.card (TensorProduct ℤ (StableStem 112) ℤ_[3]) = 3 ^ e) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_112_three_primary_coker_j
 
--- ATLAS-STUB-BEGIN: classical_stable_pi_114_three_primary_beta_9_7  sha256:9ed74d2a18f82125
-/-- Atlas `classical_stable_pi_114_three_primary_beta_9_7`: The 3-primary 114-stem is nonzero.
-Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: ? (contains Z/3); completed at 3: the cell is `G ⊗ ℤ_[3]`.
+-- ATLAS-STUB-BEGIN: classical_stable_pi_114_three_primary_beta_9_7  sha256:d59e77efe2c5fe6c
+/-- Atlas `classical_stable_pi_114_three_primary_beta_9_7`: The 3-primary 114-stem is $`\mathbb{Z}/3`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`.
 See [the atlas](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_114_three_primary_beta_9_7/). -/
 theorem classical_stable_pi_114_three_primary_beta_9_7 :
-    ∃ f : ZMod 3 →+ TensorProduct ℤ (StableStem 114) ℤ_[3], Function.Injective f := by
+    Nonempty (TensorProduct ℤ (StableStem 114) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_114_three_primary_beta_9_7
 
--- ATLAS-STUB-BEGIN: classical_stable_pi_118_three_primary_beta_9_6  sha256:f458a1d3ad3f1b5b
+-- ATLAS-STUB-BEGIN: classical_stable_pi_118_three_primary_beta_9_6  sha256:92ff32c560553e0d
 /-- Atlas `classical_stable_pi_118_three_primary_beta_9_6`: The 3-primary 118-stem is nonzero.
 Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: ? (contains Z/3); completed at 3: the cell is `G ⊗ ℤ_[3]`.
+Value: ? (contains Z/3) (3-primary torsion of order 3^1 to 3^2); completed at 3: the cell is `G ⊗ ℤ_[3]`.
 See [the atlas](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_118_three_primary_beta_9_6/). -/
 theorem classical_stable_pi_118_three_primary_beta_9_6 :
-    ∃ f : ZMod 3 →+ TensorProduct ℤ (StableStem 118) ℤ_[3], Function.Injective f := by
+    (∃ f : ZMod 3 →+ TensorProduct ℤ (StableStem 118) ℤ_[3], Function.Injective f) ∧ (∃ e : ℕ, 1 ≤ e ∧ e ≤ 2 ∧ Nat.card (TensorProduct ℤ (StableStem 118) ℤ_[3]) = 3 ^ e) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_118_three_primary_beta_9_6
 
--- ATLAS-STUB-BEGIN: classical_stable_pi_122_three_primary_beta_9_5  sha256:4d6f3d85249524ce
+-- ATLAS-STUB-BEGIN: classical_stable_pi_122_three_primary_beta_9_5  sha256:3fa86a74a9711207
 /-- Atlas `classical_stable_pi_122_three_primary_beta_9_5`: The 3-primary 122-stem is nonzero.
 Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: ? (contains Z/3); completed at 3: the cell is `G ⊗ ℤ_[3]`.
+Value: ? (contains Z/3) (3-primary torsion of order 3^1 to 3^4); completed at 3: the cell is `G ⊗ ℤ_[3]`.
 See [the atlas](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_122_three_primary_beta_9_5/). -/
 theorem classical_stable_pi_122_three_primary_beta_9_5 :
-    ∃ f : ZMod 3 →+ TensorProduct ℤ (StableStem 122) ℤ_[3], Function.Injective f := by
+    (∃ f : ZMod 3 →+ TensorProduct ℤ (StableStem 122) ℤ_[3], Function.Injective f) ∧ (∃ e : ℕ, 1 ≤ e ∧ e ≤ 4 ∧ Nat.card (TensorProduct ℤ (StableStem 122) ℤ_[3]) = 3 ^ e) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_122_three_primary_beta_9_5
 
--- ATLAS-STUB-BEGIN: classical_stable_pi_126_three_primary_beta_9_4  sha256:12166a2e05b737d2
+-- ATLAS-STUB-BEGIN: classical_stable_pi_126_three_primary_beta_9_4  sha256:570fb68988c367a1
 /-- Atlas `classical_stable_pi_126_three_primary_beta_9_4`: The 3-primary 126-stem is nonzero.
 Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: ? (contains Z/3); completed at 3: the cell is `G ⊗ ℤ_[3]`.
+Value: ? (contains Z/3) (3-primary torsion of order 3^1 to 3^2); completed at 3: the cell is `G ⊗ ℤ_[3]`.
 See [the atlas](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_126_three_primary_beta_9_4/). -/
 theorem classical_stable_pi_126_three_primary_beta_9_4 :
-    ∃ f : ZMod 3 →+ TensorProduct ℤ (StableStem 126) ℤ_[3], Function.Injective f := by
+    (∃ f : ZMod 3 →+ TensorProduct ℤ (StableStem 126) ℤ_[3], Function.Injective f) ∧ (∃ e : ℕ, 1 ≤ e ∧ e ≤ 2 ∧ Nat.card (TensorProduct ℤ (StableStem 126) ℤ_[3]) = 3 ^ e) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_126_three_primary_beta_9_4

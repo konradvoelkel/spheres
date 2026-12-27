@@ -134,6 +134,8 @@ mimura_toda_1964_su.n4_i5
 mimura_toda_1970_p_geq_5.n4_i3
 mimura_toda_1970_p_geq_5.n4_i4
 mimura_toda_1970_p_geq_5.n4_i5
+msl_in_mspin_iso
+msp_in_mspin_iso
 pi_i_s1_vanishing
 segal_rational_c2_finite
 serre_rational_stable_q

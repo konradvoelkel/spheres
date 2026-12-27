@@ -75,7 +75,7 @@ test("group pages: π₁₇(S¹⁰) with value and source on the page of S¹⁰,
   const html = await (await request.get("/classical-unstable/s/10/")).text();
   expect(canon(html)).toBe("/classical-unstable/s/10/");
   expect(html).not.toContain('<meta name="robots" content="noindex">');
-  expect(html).not.toContain("/assets/app.js");
+  expect(html).not.toContain("/app.js");
   expect(html).toMatch(
     /<meta name="description" content="Homotopy groups of the 10-sphere: π₁₀\(S¹⁰\) = ℤ, π₁₁\(S¹⁰\) = ℤ\/2, /,
   );
@@ -87,7 +87,10 @@ test("group pages: π₁₇(S¹⁰) with value and source on the page of S¹⁰,
   const row = page.locator("tr#pi-17");
   await expect(row).toContainText("π_{17}(S^{10})");
   await expect(row).toContainText("Z/240");
-  await expect(row.locator(".badge.proved")).toHaveText("proved in the literature");
+  // the normal case: ✓, explained above the table
+  await expect(row.locator(".badge.proved")).toHaveCount(0);
+  await expect(row.locator('[title="proved in the literature, citation checked by Claude"]')).toHaveText("✓");
+  await expect(page.locator("main")).toContainText("✓ means: the value is proved in the literature, and Claude, an AI model, has read the cited statement.");
   await expect(row).toContainText("Toda 1962");
   await expect(row.locator('a[href="/classical-unstable/#cell=10_17"]')).toHaveCount(1);
   await expect(row.locator('a[href="/classical-stable/stem/7/"]')).toHaveCount(1); // in the stable range
@@ -283,6 +286,7 @@ test("the sections beside the long pages", async ({ browser, baseURL }, testInfo
     "/ext/motivic-r/",
     "/ext/motivic-r/classes/",
     "/ext/c2/",
+    "/ext/c2/tables/",
     "/ext/mod-tau/",
     "/real-forms/",
   ]) {
@@ -401,7 +405,9 @@ test("Techniques under Notes, where to start; wild guesses beside the open cells
   const guesses = page.locator("table.open-cells .open-guess");
   expect(await guesses.count()).toBeGreaterThan(100);
   await expect(guesses.first()).toContainText("⚂");
-  await expect(guesses.first()).toContainText("wild guess, not mathematics:");
+  // said once, above the table
+  await expect(guesses.first()).not.toContainText("wild guess, not mathematics");
+  await expect(page.locator("main")).toContainText("not mathematics");
   await expect(page.locator("table.open-cells tr:has(.badge.conjecture) .open-guess")).toHaveCount(0);
   await page.goto("/open/motivic-unstable/");
   // Konrad's first example, π_{2,2}(S^{3,2}) over Spec ℤ (guessed 0), was proved 0 on 2026-12-06 and left the list;
@@ -468,13 +474,13 @@ test(
       expect(r.ok(), p).toBeTruthy();
       expect((await r.body()).length, p).toBeLessThan(2 * 1024 * 1024);
     }
-    // with JavaScript: the grid's data is one module per atlas beside app.js, its name hashed; / and its atlas share it
+    // with JavaScript: the grid's data is one module per atlas, its name hashed; / and its atlas share it
     const ctx = await browser.newContext({ baseURL });
     const page = await ctx.newPage();
     const w = watch(page, baseURL);
     const modules = [];
     page.on("request", (r) => {
-      if (/\/assets\/data\//.test(r.url())) modules.push(new URL(r.url()).pathname);
+      if (/\/assets\/data\/[^/]*$/.test(r.url())) modules.push(new URL(r.url()).pathname);
     });
     for (const p of ["/", "/classical-unstable/"]) {
       await page.goto(p);
@@ -501,7 +507,10 @@ test(
     // (SEO audit 2026-12-07: a hidden copy made extracted text read "Z/2Z/2")
     await expect(a.locator(".sr-only")).toHaveCount(0);
     expect(await a.textContent()).toBe("Z/2");
+    expect(await np.locator("#grid a.cell").count()).toBeGreaterThan(80); // the corner of the home page
+    await np.goto("/classical-unstable/");
     expect(await np.locator("#grid a.cell").count()).toBeGreaterThan(500);
+    await np.goto("/");
     // the console's JavaScript rows stay out (assets/nojs.css), the atlas links show, on a phone unfolded
     for (const vp of [
       { width: 1280, height: 800 },
@@ -606,7 +615,7 @@ test("phones, the concept map, open problems first, the start cell, new notes, a
   expect(await svg.text()).toContain('<svg xmlns="http://www.w3.org/2000/svg"');
   // every atlas has a box on both pictures; the floors stand on /maps/ only, and as a file (SPEC §13.55)
   for (const picture of ["figure.concept-map", "figure.floor-map"])
-    await expect(page.locator(`${picture} svg a.cm-node`)).toHaveCount(21);
+    await expect(page.locator(`${picture} svg a.cm-node`)).toHaveCount(22);
   await expect(page.locator("figure.floor-map svg")).toContainText("with involution");
   for (const href of await page.locator("figure.concept-map a.cm-lab").evaluateAll((as) => as.map((a) => a.getAttribute("href"))))
     if (href.startsWith("/maps/#")) await expect(page.locator(href.slice("/maps/".length))).toHaveCount(1);

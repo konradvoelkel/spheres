@@ -31,8 +31,8 @@ from families, rules and the maps between the theories, and write the Lean state
 the result, which loads nothing from other servers. `service/` is the form for suggestions, with its moderation and the
 publisher that rebuilds the site.
 
-In Lean 4, on mathlib and TauCeti, there are <!--n:lean.statements-->7,961<!--/n--> statements, and
-for <!--n:lean.proved-->211<!--/n--> of them there is a proof: <!--n:lean.proved.classical-->66<!--/n--> classical ones,
+In Lean 4, on mathlib and TauCeti, there are <!--n:lean.statements-->8,038<!--/n--> statements, and
+for <!--n:lean.proved-->213<!--/n--> of them there is a proof: <!--n:lean.proved.classical-->66<!--/n--> classical ones,
 among them Freudenthal's suspension theorem, the first stem $\mathbb{Z}/2$ and the splittings of $\pi_i(S^4)$ and
 $\pi_i(S^8)$; <!--n:lean.proved.groups-->60<!--/n--> about the classical groups; <!--n:lean.proved.c2-->67<!--/n--> over
 $C_2$, among them the equivariant suspension theorem; and <!--n:lean.proved.motivic-->9<!--/n--> motivic ones about

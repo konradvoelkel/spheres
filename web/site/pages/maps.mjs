@@ -4,6 +4,7 @@ import { esc, inline } from "../../lib/md.mjs";
 import { leanAnchor, proofShort } from "../../lib/lean.mjs";
 import { WRITE } from "../config.mjs";
 import { B, bases, LEAN_BY, maps, V } from "../bundle.mjs";
+import { dataDate } from "../dates.mjs";
 import { metaText, plural } from "../text.mjs";
 import { atlasPath, atlasTag, atlasWords, crumbsNav, homotopyGroups, itemLink, mapUrl, titleHtml } from "../links.mjs";
 import { afterParen, PROP_LABEL, statusBadge, verifBadge } from "../badges.mjs";
@@ -83,6 +84,8 @@ const GROUPS = [
       "unit_k1_7",
       "complexification",
       "tmf_to_ko",
+      "unit_kq",
+      "forgetful_kq",
     ],
   ],
   [
@@ -263,6 +266,7 @@ for (const [groupId, group, , ids] of GROUPS)
     page(path, {
       title,
       description,
+      lastmod: dataDate([m, ...found]),
       narrow: true,
       script: WRITE,
       ld: pageGraph({ path, title, description, trail: [["Maps", "/maps/"], [title, null]] }),

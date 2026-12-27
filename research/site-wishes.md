@@ -9,6 +9,9 @@ what is to be done goes back to `TODO.md`. They come from the search audit of 20
   started with a corner, 2026-12-26), `/open/classical-unstable/` 0.2–0.3 s. What is left is the first layout of the table in the page and of the
   corner that replaces it, and the 23 MB data module (the generators are 6 MB of it; bands). Worked: TBT under 200 ms. The home page repeats 97 % of `/classical-unstable/`: a
   window of the grid there would do (Konrad decides).
+  Reading that data as JSON (`fetch`, then `json()`) instead of as a module: 0.4 s instead of 1.2 in Firefox, 0.5 instead of 0.7 in Chromium
+  (a busy desktop, 2026-12-27). It needs `connect-src 'self'`, which the server sends while the write path is on; with it off the grid would stay the
+  static table, against SPEC §13.23 (Konrad decides).
 - Extracted text: a superscript over a subscript (`.katex.ktx .ss`, 7,769 on 404 pages, e.g. $\pi^s_{21}$ in tables) still reads in pieces,
   since its `sup` and `sub` are blocks; `writing-mode: vertical-lr` on `.ss` joins the text but moved glyphs by up to 23 px (tried 2026-12-21).
   The single marks (`u.tx`) read whole since 2026-12-21. The 480 formulas KaTeX renders read about three times.
@@ -24,7 +27,7 @@ what is to be done goes back to `TODO.md`. They come from the search audit of 20
 - Sources per row: 174 of 1,387 classical sphere rows and 51 of 127 stem rows (counted 2026-12-21) show only the works inline, since their table has several
   citations (Toda 1966; Toda 1967, 1968; Ravenel 2003; Behrens–Hill–Hopkins–Mahowald); the locators are in the Sources list. Locators per row, and Hopf 1931 as the
   first source of π₃(S²), need data saying which citation covers which row.
-- For machines: JSON for the 163 stem and classical sphere pages (or llms.txt sends single lookups to the pages); scripts and styles with a hash in the name, then immutable.
+- For machines: JSON for the 163 stem and classical sphere pages (or llms.txt sends single lookups to the pages).
 
 ## Finding one's way, citing, data
 

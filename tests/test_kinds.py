@@ -91,6 +91,13 @@ CELLS: dict[str, tuple[Any, dict[str, int], dict[str, Any], str, str]] = {
         r"\mathrm{tmf}",
         r"\pi_{7}(\mathrm{tmf})",
     ),
+    "motivic_spectra": (
+        ({"e": 1}, {"s": 9, "w": 4}),
+        {"e": 1, "s": 9, "w": 4, "m": 5},
+        {"mw": (5, 4), "top": (9, 4)},
+        r"\mathbf{kq}",
+        r"\pi_{9,4}(\mathbf{kq})",
+    ),
     "exceptional": (
         CL,
         {"n": 4, "i": 7, "group": 2},  # F₄ is in the second row
@@ -181,6 +188,8 @@ EDGES: dict[tuple[str, ...], tuple[list[Any], list[Any]]] = {
         [(1, 0), (2, 3), (3, -1), (102, -1), (107, 0)],
         [(0, 1), (4, 1), (100, 1), (111, 1)],
     ),
+    # by number: kq, kgl; any weight
+    ("motivic_spectra",): ([(1, 0, 0), (2, 3, -1)], [(0, 1, 0), (3, 1, 0)]),
     # the split groups: any size for SL, even sizes for Sp, the ranks for the exceptional ones
     ("motivic_sl",): (
         [(1, 0, 0), (2, 1, 1), (INFTY, 3, 0)],
@@ -283,6 +292,9 @@ IMAGES: dict[tuple[str, str], Any] = {
     },
     ("complexification", "classical_spectra"): None,  # from ko only
     ("tmf_to_ko", "classical_spectra"): ({"e": 1}, {"k": 7}),
+    ("unit_kq", "motivic_stable"): ({"e": 1}, {"s": 7, "w": 3}),
+    ("forgetful", "motivic_spectra"): ({"e": 2}, {"s": 9, "w": 4}),
+    ("complex_betti", "motivic_spectra"): ({"e": 1}, {"k": 9}),
     **{("stabilization", g): ({"n": INFTY}, {"i": 7}) for g in GROUPS},
     # SL₄ and Sp₄ both have the first column in A⁴∖0 = S^{7,4}; Sp₄(ℂ) is homotopy equivalent to Sp(2)
     ("stabilization", "motivic_sl"): ({"n": INFTY}, SPLIT[1]),

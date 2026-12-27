@@ -15,7 +15,7 @@ test("the Ext pages: a class of the chart leads to its line, τ = 1 to the other
   await page.locator("#c-14-4 a").click();
   await expect(page).toHaveURL(/\/ext\/motivic-c\/#c-14-4-8$/);
   await expect(page.locator("#c-14-4-8 b")).toHaveText("d₀");
-  await expect(page.locator("#gaps + p + div tbody tr")).toHaveCount(4);
+  await expect(page.locator("#gaps")).toHaveCount(0); // every cell over ℂ in these stems has a value
   await page.goto("/ext/classical/");
   await expect(page.locator("svg.ext-chart")).toHaveCount(3);
   await page.locator('svg.ext-chart a[href="#c-62-2"]').click();
@@ -53,13 +53,13 @@ test("the Ext pages: a class of the chart leads to its line, τ = 1 to the other
   expect(w.errors).toEqual([]);
 });
 
-test("over ℂ to stem 30: differentials, hidden extensions, and the groups they give", async ({ page, baseURL }) => {
+test("over ℂ to stem 40: differentials, hidden extensions, and the groups they give", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/ext/motivic-c/");
   await expect(page.locator("svg.ext-chart .d2")).toHaveCount(1); // in the chart to stem 30 alone
   await expect(page.locator("svg.ext-chart .d3")).toHaveCount(1);
-  await expect(page.locator("#printed-differentials ~ .tablewrap").first().locator("tbody tr")).toHaveCount(14);
-  await expect(page.locator("#hidden ~ .tablewrap").first().locator("tbody tr")).toHaveCount(15);
+  await expect(page.locator("#printed-differentials ~ .tablewrap").first().locator("tbody tr")).toHaveCount(30);
+  await expect(page.locator("#hidden ~ .tablewrap").first().locator("tbody tr")).toHaveCount(25);
   await page.locator("#printed-differentials ~ .tablewrap").first().getByRole("link", { name: "h₄", exact: true }).click();
   await expect(page.locator("#c-15-1-8")).toBeInViewport();
   await expect(page.locator("#c-15-1-8")).toContainText("d₂ = h₀h₃²");
@@ -67,11 +67,11 @@ test("over ℂ to stem 30: differentials, hidden extensions, and the groups they
   await expect(page.locator("#c-14-4-8")).toContainText("survives");
   await expect(page.locator("#c-29-9-17")).toContainText("survives; τ times it is hit by d₃ of Δh₂²");
   await expect(page.locator("#c-31-8-18")).toContainText("d₃(τd₀e₀) = Pc₀d₀, d₄(τ²d₀e₀ + h₀⁷h₅) = P²d₀");
-  await expect(page.locator("#c-31-5-17")).not.toContainText("survives"); // beyond stem 30 nothing is said
+  await expect(page.locator("#c-31-5-17")).toContainText("survives");
   await expect(page.locator("#e-infinity ~ .tablewrap").first().locator("tbody tr").nth(14)).toContainText("w ≤ 8: ℤ/32 ⊕ ℤ/2");
   await expect(page.locator("#e-infinity ~ .tablewrap").first().locator("tbody tr").nth(22)).toContainText("w = 14: ℤ/8");
   const data = await (await page.request.get("/data/ext/motivic-c-adams-2.json")).json();
-  expect(data.differentials.length).toBe(14);
+  expect(data.differentials.length).toBe(30);
   expect(w.errors).toEqual([]);
 });
 
@@ -180,7 +180,11 @@ test("Ext over C₂: charts and lists of the negative cone, the counts link the 
   expect(hrefs.length).toBeGreaterThan(700);
   expect(hrefs.filter((x) => !ids.has(x))).toEqual([]);
   await expect(page.locator('main nav.subnav [aria-current="page"]')).toHaveText("Over C₂");
+  // the printed tables on their own page; an old anchor leads to the line that links it
+  await expect(page.locator('[id="table-9.1"] a')).toHaveAttribute("href", "/ext/c2/tables/#table-9.1");
+  await page.goto("/ext/c2/tables/");
   await expect(page.locator('[id="table-9.1"] ~ .tablewrap').first().locator("tbody tr")).toHaveCount(28);
+  await page.goto("/ext/c2/");
   // stem 15 in coweight 1: twelve classes of the negative cone, none over ℝ, and a link to the cell of the atlas
   const cell = page.locator("#counts-negative + .tablewrap tbody tr").nth(15).locator("td").last();
   await expect(cell).toHaveText("0 + 12");

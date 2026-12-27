@@ -115,6 +115,7 @@ textVars.signs_table = {
       ["motivic_sl", "three rows of rings: the split groups over a field, SLₙ, Spinₙ, Spₙ, G₂ to E₈"],
       ["c2_su", "two rows of rings: the compact groups with the involution of the split form"],
       ["classical_spectra", "one bar, unbroken, as for the stable spheres: the spectra ko, ku, tmf and the K(1)-local sphere"],
+      ["motivic_spectra", "three bars, unbroken, as for the stable motivic spheres: the spectra kq and kgl over a field"],
       ["classical_unstable", "one bar in pieces: unstable"],
       ["etale", "dots instead of bars: the ℓ-completed spheres (the maps to it add no bar to the other signs)"],
     ]
@@ -210,6 +211,7 @@ for (const [slug, title, desc] of [
   // About has the atlas's citation with copy buttons and the reader's access date (app.js)
   page(`/${slug}/`, {
     title,
+    ...(slug === "data" ? { searchTitle: "Homotopy groups of spheres as data: JSON and CSV" } : {}),
     description: desc,
     body: blocks(writeOnly(readFileSync(join(ROOT, "web/content", `${slug}.md`), "utf8")), slug, textVars),
     ...(["about", "conventions", "data", "news"].includes(slug) ? { sided: true, text: true } : { narrow: true }),

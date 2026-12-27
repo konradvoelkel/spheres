@@ -8,7 +8,7 @@ import { inline, tex } from "../lib/md.mjs";
 import { afterText, isOwn, leanProved, propWords } from "./badges.mjs";
 import { atlases, B, bases, CELL_OF, cellId, LEAN_BY, LN, maps, OPEN_IDS, techniques, V } from "./bundle.mjs";
 import { ATLAS_PRIMES, baseChar, defaultBase, fillBases, guessFor, locMark, MAP_RANK } from "./console.mjs";
-import { generatorsLine, lieGroupLine, motivicLine, unstableLine } from "./elements.mjs";
+import { generatorsLine, lieGroupLine, motivicLine, realLine, unstableLine } from "./elements.mjs";
 import { errataFor } from "./errata.mjs";
 import { groupPages } from "./group-index.mjs";
 import { cellUrl, kindOf, OPEN_SPLIT, openPath, pageUrl, titlePlain } from "./links.mjs";
@@ -26,6 +26,8 @@ const gens = (atlas, c, base) =>
       ? unstableLine(c.target.n, c.source.i - c.target.n)
       : atlas === "motivic_stable" && base === "C"
         ? motivicLine(c.source.s, c.source.w)
+        : atlas === "motivic_stable" && base === "R"
+          ? realLine(c.source.s, c.source.w)
         : atlas === "classical_su" || atlas === "classical_sp"
           ? lieGroupLine(atlas, c.target.n, c.source.i)
           : "";

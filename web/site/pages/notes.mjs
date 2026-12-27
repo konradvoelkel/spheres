@@ -1,6 +1,7 @@
 // /notes/, a line per note, and a page per note, /notes/<id>/ (SPEC §13.50).
 import { esc, inline } from "../../lib/md.mjs";
 import { atlases, GU, NOTES, NOTES_BY_ID } from "../bundle.mjs";
+import { dataDate } from "../dates.mjs";
 import { descText, metaText, plainLabel, plural, sentencesFit } from "../text.mjs";
 import { cellUrl, crumbsNav, noteUrl, pageUrl } from "../links.mjs";
 import { verifBadge } from "../badges.mjs";
@@ -69,6 +70,7 @@ const noteLine = (n) => {
 };
 page("/notes/", {
   title: "Notes",
+  searchTitle: "Notes and essays on homotopy groups of spheres",
   description: "Why the numbers are what they are: numerology of the homotopy groups of spheres, with sources.",
   sub: NOTES_SUB,
   sided: true,
@@ -128,6 +130,7 @@ for (const [k, [label]] of Object.entries(NOTE_KIND)) {
     page(path, {
       title,
       description,
+      lastmod: dataDate([n]),
       narrow: true,
       ld: pageGraph({
         path,

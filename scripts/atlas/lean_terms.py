@@ -211,6 +211,7 @@ FOLDER = {
     "classical_sp": "ClassicalSp",
     "exceptional": "Exceptional",
     "classical_spectra": "ClassicalSpectra",
+    "motivic_spectra": "MotivicSpectra",
     "motivic_sl": "MotivicSL",
     "motivic_sp": "MotivicSp",
     "motivic_spin": "MotivicSpin",
@@ -253,7 +254,7 @@ VALID: dict[str, Callable[[Names], list[str]]] = {
     "classical_sp": _sphere_valid,
     "motivic_sl": _split_group_valid,
     "motivic_sp": lambda v: [*_split_group_valid(v), f"{v['n']} % 2 = 0"],
-    "motivic_spin": _split_group_valid,
+    "motivic_spin": lambda v: [f"3 ≤ {v['n']}", *_split_group_valid(v)[1:]],
     "motivic_exceptional": lambda v: [
         *_split_group_valid(v),
         " ∨ ".join(f"{v['n']} = {n}" for n in EXCEPTIONAL),
@@ -289,6 +290,7 @@ COORDS: dict[str, Callable[[Names], dict[str, str]]] = {
     "motivic_unstable": _bigraded_coords,
     "c2_unstable": _bigraded_coords,
     "motivic_stable": _stable_coords,
+    "motivic_spectra": _stable_coords,
     "c2_stable": _stable_coords,
     "classical_unstable": _sphere_coords,
     "etale": _sphere_coords,
@@ -332,7 +334,7 @@ SKIP_CATEGORIES: dict[str, str] = {
     "exceptional": "an exceptional group has no Lean definition",
     "c2_group": "the compact groups with an involution have no Lean definition",
     "spin": "the split spin groups have no Lean definition",
-    "spectrum": "the spectra ko, ku, tmf and the K(1)-local sphere have no Lean definition",
+    "spectrum": "the spectra ko, ku, tmf, kq, kgl and the K(1)-local sphere have no Lean definition",
     "other": "other",
 }
 
@@ -872,6 +874,7 @@ SHEAF_CELLS: dict[str, Cell] = {
     "motivic_sp": _split_group("MotSp"),
     "motivic_spin": _split_group("MotSpin"),
     "motivic_exceptional": _split_exceptional,
+    "motivic_spectra": _no_spectrum,
 }
 GROUP_CELLS: dict[str, Cell] = {
     "classical_unstable": _classical_unstable,
@@ -1225,12 +1228,17 @@ def _bind(
 # for even n, and the stem 0
 FINITE_STEM = re.compile(r"StableStem ([1-9]\d*)")
 FINITE_PI = re.compile(r"Additive \(SpherePi (\d+) (\d+)\)")
+# Sp(n) is rationally the product of the spheres S^3, S^7, ..., S^(4n - 1)
+FINITE_SP = re.compile(r"Additive \(CompactSpPi (\d+) (\d+)\)")
 
 
 def _is_finite_cell(cell: str) -> bool:
     """Whether the classical cell (Lean, with numbers as indices) is a finite group, by Serre's theorem."""
     if FINITE_STEM.fullmatch(cell):
         return True
+    if m := FINITE_SP.fullmatch(cell):
+        n, i = int(m[1]), int(m[2])
+        return i % 4 != 3 or i > 4 * n - 1
     m = FINITE_PI.fullmatch(cell)
     if not m:
         return False

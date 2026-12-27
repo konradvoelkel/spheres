@@ -40862,4 +40862,174 @@ theorem exact_orders_stems_34_50.n33_i83 :
   sorry
 -- ATLAS-STUB-END: exact_orders_stems_34_50.n33_i83
 
+-- ATLAS-STUB-BEGIN: metastable_groups_by_splitting.n20_i55  sha256:da15d9721ef4295e
+/-- Atlas table cell `metastable_groups_by_splitting.n20_i55`: Groups that split off the stable stem on a smaller sphere.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/28728 + Z/4 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_by_splitting/). -/
+theorem metastable_groups_by_splitting.n20_i55 :
+    Nonempty (Additive (SpherePi 20 55) ≃+ ZMod 28728 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_by_splitting.n20_i55
+
+-- ATLAS-STUB-BEGIN: metastable_groups_by_splitting.n30_i77  sha256:882031a7bf0891ff
+/-- Atlas table cell `metastable_groups_by_splitting.n30_i77`: Groups that split off the stable stem on a smaller sphere.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/131040 + Z/24 + Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_by_splitting/). -/
+theorem metastable_groups_by_splitting.n30_i77 :
+    Nonempty (Additive (SpherePi 30 77) ≃+ ZMod 131040 × ZMod 24 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_by_splitting.n30_i77
+
+-- ATLAS-STUB-BEGIN: metastable_groups_by_splitting.n32_i77  sha256:048ea3816ad48d68
+/-- Atlas table cell `metastable_groups_by_splitting.n32_i77`: Groups that split off the stable stem on a smaller sphere.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/720 + (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_by_splitting/). -/
+theorem metastable_groups_by_splitting.n32_i77 :
+    Nonempty (Additive (SpherePi 32 77) ≃+ ZMod 720 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_by_splitting.n32_i77
+
+-- ATLAS-STUB-BEGIN: metastable_groups_by_splitting.n32_i78  sha256:a040080b3fa18c38
+/-- Atlas table cell `metastable_groups_by_splitting.n32_i78`: Groups that split off the stable stem on a smaller sphere.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/480 + Z/96 + (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_by_splitting/). -/
+theorem metastable_groups_by_splitting.n32_i78 :
+    Nonempty (Additive (SpherePi 32 78) ≃+ ZMod 480 × ZMod 96 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_by_splitting.n32_i78
+
+-- ATLAS-STUB-BEGIN: metastable_groups_by_splitting.n32_i79  sha256:6615033e50808f6b
+/-- Atlas table cell `metastable_groups_by_splitting.n32_i79`: Groups that split off the stable stem on a smaller sphere.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/131040 + Z/12 + (Z/2)^9. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_by_splitting/). -/
+theorem metastable_groups_by_splitting.n32_i79 :
+    Nonempty (Additive (SpherePi 32 79) ≃+ ZMod 131040 × ZMod 12 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_by_splitting.n32_i79
+
+-- ATLAS-STUB-BEGIN: metastable_groups_by_splitting.n35_i86  sha256:631acbbce917096d
+/-- Atlas table cell `metastable_groups_by_splitting.n35_i86`: Groups that split off the stable stem on a smaller sphere.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + (Z/8)^2 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_by_splitting/). -/
+theorem metastable_groups_by_splitting.n35_i86 :
+    Nonempty (Additive (SpherePi 35 86) ≃+ ZMod 24 × (ZMod 8 × ZMod 8) × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_by_splitting.n35_i86
+
+-- ATLAS-STUB-BEGIN: metastable_groups_by_splitting.n43_i102  sha256:8420384e7136e091
+/-- Atlas table cell `metastable_groups_by_splitting.n43_i102`: Groups that split off the stable stem on a smaller sphere.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/171864 + Z/8 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_by_splitting/). -/
+theorem metastable_groups_by_splitting.n43_i102 :
+    Nonempty (Additive (SpherePi 43 102) ≃+ ZMod 171864 × ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_by_splitting.n43_i102
+
+-- ATLAS-STUB-BEGIN: metastable_groups_by_splitting.n58_i128  sha256:8a8f1ffdc39f2162
+/-- Atlas table cell `metastable_groups_by_splitting.n58_i128`: Groups that split off the stable stem on a smaller sphere.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/48 + Z/4 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_by_splitting/). -/
+theorem metastable_groups_by_splitting.n58_i128 :
+    Nonempty (Additive (SpherePi 58 128) ≃+ ZMod 48 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_by_splitting.n58_i128
+
+-- ATLAS-STUB-BEGIN: metastable_groups_by_splitting.n59_i129  sha256:c5b760bd4c55a4e8
+/-- Atlas table cell `metastable_groups_by_splitting.n59_i129`: Groups that split off the stable stem on a smaller sphere.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/16 + Z/4 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_by_splitting/). -/
+theorem metastable_groups_by_splitting.n59_i129 :
+    Nonempty (Additive (SpherePi 59 129) ≃+ ZMod 16 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_by_splitting.n59_i129
+
+-- ATLAS-STUB-BEGIN: metastable_groups_by_splitting.n60_i130  sha256:5535c532b54d346c
+/-- Atlas table cell `metastable_groups_by_splitting.n60_i130`: Groups that split off the stable stem on a smaller sphere.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2016 + (Z/4)^2 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_by_splitting/). -/
+theorem metastable_groups_by_splitting.n60_i130 :
+    Nonempty (Additive (SpherePi 60 130) ≃+ ZMod 2016 × (ZMod 4 × ZMod 4) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_by_splitting.n60_i130
+
+-- ATLAS-STUB-BEGIN: metastable_groups_by_splitting.n61_i131  sha256:fb68d634dc8156eb
+/-- Atlas table cell `metastable_groups_by_splitting.n61_i131`: Groups that split off the stable stem on a smaller sphere.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/16 + Z/4 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_by_splitting/). -/
+theorem metastable_groups_by_splitting.n61_i131 :
+    Nonempty (Additive (SpherePi 61 131) ≃+ ZMod 16 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_by_splitting.n61_i131
+
+-- ATLAS-STUB-BEGIN: metastable_groups_by_splitting.n62_i136  sha256:d49102a8c2fcc808
+/-- Atlas table cell `metastable_groups_by_splitting.n62_i136`: Groups that split off the stable stem on a smaller sphere.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + Z/12 + (Z/4)^2 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_by_splitting/). -/
+theorem metastable_groups_by_splitting.n62_i136 :
+    Nonempty (Additive (SpherePi 62 136) ≃+ ZMod 24 × ZMod 12 × (ZMod 4 × ZMod 4) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_by_splitting.n62_i136
+
+-- ATLAS-STUB-BEGIN: metastable_groups_by_splitting.n63_i137  sha256:b905e8b97672916c
+/-- Atlas table cell `metastable_groups_by_splitting.n63_i137`: Groups that split off the stable stem on a smaller sphere.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + (Z/4)^3 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_by_splitting/). -/
+theorem metastable_groups_by_splitting.n63_i137 :
+    Nonempty (Additive (SpherePi 63 137) ≃+ ZMod 24 × (ZMod 4 × ZMod 4 × ZMod 4) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_by_splitting.n63_i137
+
+-- ATLAS-STUB-BEGIN: metastable_groups_by_splitting.n63_i142  sha256:aade3f1680a1afde
+/-- Atlas table cell `metastable_groups_by_splitting.n63_i142`: Groups that split off the stable stem on a smaller sphere.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/1082400 + Z/4 + (Z/2)^10. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_by_splitting/). -/
+theorem metastable_groups_by_splitting.n63_i142 :
+    Nonempty (Additive (SpherePi 63 142) ≃+ ZMod 1082400 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_by_splitting.n63_i142
+
+-- ATLAS-STUB-BEGIN: metastable_groups_by_splitting.n65_i139  sha256:84f67ab128644c82
+/-- Atlas table cell `metastable_groups_by_splitting.n65_i139`: Groups that split off the stable stem on a smaller sphere.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + (Z/4)^3 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_by_splitting/). -/
+theorem metastable_groups_by_splitting.n65_i139 :
+    Nonempty (Additive (SpherePi 65 139) ≃+ ZMod 24 × (ZMod 4 × ZMod 4 × ZMod 4) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_by_splitting.n65_i139
+
+-- ATLAS-STUB-BEGIN: metastable_groups_by_splitting.n65_i144  sha256:639a6660d9c5e153
+/-- Atlas table cell `metastable_groups_by_splitting.n65_i144`: Groups that split off the stable stem on a smaller sphere.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/1082400 + Z/4 + (Z/2)^10. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_by_splitting/). -/
+theorem metastable_groups_by_splitting.n65_i144 :
+    Nonempty (Additive (SpherePi 65 144) ≃+ ZMod 1082400 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_by_splitting.n65_i144
+
+-- ATLAS-STUB-BEGIN: metastable_groups_by_splitting.n66_i145  sha256:da4a3db2a1439004
+/-- Atlas table cell `metastable_groups_by_splitting.n66_i145`: Groups that split off the stable stem on a smaller sphere.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/1082400 + Z/4 + (Z/2)^9. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_by_splitting/). -/
+theorem metastable_groups_by_splitting.n66_i145 :
+    Nonempty (Additive (SpherePi 66 145) ≃+ ZMod 1082400 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_by_splitting.n66_i145
+
 end AtlasOfSpheres.ClassicalUnstable

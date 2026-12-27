@@ -41,6 +41,7 @@ const TABLES_SUB = subnav("Atlases on this page", [
 ]);
 page("/tables/", {
   title: "Source tables",
+  searchTitle: "Published tables of homotopy groups of spheres",
   sub: TABLES_SUB,
   sided: true,
   description:

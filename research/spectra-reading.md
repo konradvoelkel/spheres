@@ -438,7 +438,8 @@ data from memory) or must cite arXiv v1 explicitly. Decided 2026-12-21: arXiv v1
 
 ### Over ℂ (2-complete)
 
-- **read**: π_{*,*}(kq_ℂ) = Z[τ, h₁, 2v₁², v₁⁴]/(2h₁, τh₁³, (2v₁²)² = 4v₁⁴) as a ring, with no hidden extensions possible.
+- **read**: π_{*,*}(kq_ℂ) = Z[τ, h₁, 2v₁², v₁⁴]/(2h₁, τh₁³, (2v₁²)² = 4v₁⁴) as a ring (the relation h₁·2v₁² = 0 is missing in
+  print: `belmont_isaksen_kong_2024_theorem_3_3`), with no hidden extensions possible.
   Source: Belmont–Isaksen–Kong, arXiv 2204.05937v1, Theorem 3.3 and Remark 3.4, pp. 12–13. Here kq is their "ko", the very
   effective cover (p. 8), and the computation is 2-complete. Table 2 (p. 13) is the table of generators, with ψ³.
 - **read**: the same ring for the Isaksen–Shkembi "ko", Z₂[τ, h₁, a, b]/(2h₁, τh₁³, h₁a, a² = 4b). Source: Isaksen–Shkembi,
@@ -463,6 +464,8 @@ data from memory) or must cite arXiv v1 explicitly. Decided 2026-12-21: arXiv v1
 ### Over 𝔽_q (2-complete)
 
 - Kong–Quigley §4.2 (p. 14): **charts only** (Figures 4, 5).
+- **read** (2026-12-27): the same for q ≡ 3 mod 4, Proposition 4.5, p. 27; so Morris has the even weights over every 𝔽_q, q odd. All
+  spectra there are 2-complete. Remark 3.6 must say s < 0 (`morris_2025_remark_3_6`).
 - **read**: for q ≡ 1 mod 4 and s ≥ 0, π_{s,w}(kq) ≅ KO_{s−2w}(𝔽_q) for w ≡ 0 mod 4, and KSp_{s−2w}(𝔽_q) for w ≡ 2 mod 4.
   Source: Morris, arXiv 2509.02786v2, §3, p. 15.
 - **read**: π_{s,w}kq ≅ π_{s,w}HZ for s ≤ 0. Source: Morris 2509, Remark 3.6, p. 15.

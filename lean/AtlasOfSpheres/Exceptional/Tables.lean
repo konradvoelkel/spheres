@@ -6601,4 +6601,14 @@ theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i9 :
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i9
 
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i74  sha256:3eda97f0da2ef353
+/-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i74`: Components at the primes $`p\geq7` of $`E_8`.
+Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
+Value: Z/343 + Z/121 + Z/13 + Z/19 + Z/31 + Z/37; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i74 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 74)) (Localization.Away (30 : ℤ)) ≃+ ZMod 343 × ZMod 121 × ZMod 13 × ZMod 19 × ZMod 31 × ZMod 37) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i74
+
 end AtlasOfSpheres.Exceptional

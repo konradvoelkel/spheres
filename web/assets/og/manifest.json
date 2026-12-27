@@ -83,9 +83,13 @@
   "path": "/classical-spectra/",
   "inputs": "86ba7674d87ecd34"
  },
+ "atlas-motivic-spectra": {
+  "path": "/motivic-spectra/",
+  "inputs": "f93a0591c010dc7c"
+ },
  "section-maps": {
   "path": "/maps/",
-  "inputs": "e560ddbc2531bcf8"
+  "inputs": "10be3ffbedd617a9"
  },
  "section-open": {
   "path": "/open/",
@@ -105,7 +109,7 @@
  },
  "section-tables": {
   "path": "/tables/",
-  "inputs": "a62512ed85e114dc"
+  "inputs": "1a01809a5d94af0b"
  },
  "section-notes": {
   "path": "/notes/",

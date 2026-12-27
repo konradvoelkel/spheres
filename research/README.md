@@ -19,7 +19,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`stems-push.md`](stems-push.md) | a push for new stems (2026-12-26): 85, 86, 93, 94, 96, 102, 105, 108, 109, 110 concluded here, 101 at 2, orders and short lists at 2 in 95 and 98, and narrower ranges in 112 to 116, 119 to 121 and 124 to 128; the full LWX data and how to read them |
 | [`stems-second-reading-116-128.md`](stems-second-reading-116-128.md) | a second reading of narrower ranges for the stems 116, 119, 120, 127 and 128: the weight rule with its proof, the verdicts, the weak points |
 | [`c2-stem-15-8.md`](c2-stem-15-8.md) | the proof for the $C_2$-equivariant stem (15,8), and what it says about a row of Mahowald's table of 1967 |
-| [`c-motivic-stems-23-to-30.md`](c-motivic-stems-23-to-30.md) | the $\mathbb{C}$-motivic stems 23 to 30 at 2: from the published differentials and hidden extensions to 19 groups, their generators and four equations, as numbered steps |
+| [`c-motivic-stems-23-to-30.md`](c-motivic-stems-23-to-30.md) | the $\mathbb{C}$-motivic stems 23 to 40 at 2: from the published differentials and hidden extensions to 23 groups, their generators and four equations, as numbered steps |
 | [`ext-r-groups.md`](ext-r-groups.md) | from the last page of the Adams spectral sequence over ℝ to the groups: numbered proofs, verdicts, tests, fourteen groups by hand |
 | [`ext-c2-groups.md`](ext-c2-groups.md) | the Adams spectral sequence over $C_2$ to stem 25, coweights −1 to 7: how the differentials are found, and the step from the last page to the groups, as numbered steps |
 | [`motivic-nilpotence.md`](motivic-nilpotence.md) | which torsion elements of the motivic stable stems are nilpotent: the line $s=2w$ over every field, a half-plane over ℂ, and counterexamples at every odd prime over ℂ and ℝ |
@@ -40,9 +40,10 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`lean-plan.md`](lean-plan.md) | the plan: what is proved, what comes next and in which order, what is missing in the libraries |
 | [`lean-missing-statements.md`](lean-missing-statements.md) | the items without a Lean statement: eleven packages in order, and what stays without |
 | [`conditional-stems.md`](conditional-stems.md) | stable stems from named hypotheses that are not proved in Lean: what this gives; all stems up to 98 and 101, 102, 104 to 106, 108 to 110, 123 and 124 (nine of them only at 2, up to two to five groups), and bounds for the orders at 2 to 127; a first test on six unstable groups; no stem is proved |
-| [`conditional-stems-plan.md`](conditional-stems-plan.md) | packages for more of it; A to F are built, the rest is proposed |
+| [`conditional-stems-plan.md`](conditional-stems-plan.md) | packages for more of it; A to F and I are built, the rest is proposed |
 | [`conditional-three-primary.csv`](conditional-three-primary.csv) | the differentials at 3 in the stems 108 to 159 that the conditional theorem uses, each with a reason and a source; read by `scripts/conditional_three.py` |
 | [`conditional-inputs.md`](conditional-inputs.md) | the hypotheses of these theorems as cards, with sources and the result of a reading by a fresh agent; written by a script from `conditional-inputs.yaml` |
+| [`steinberg-relation.md`](steinberg-relation.md) | the Steinberg relation in motivic homotopy (Hu–Kriz, Hoyois): a proof from Zariski gluing and $\mathbb A^1$-invariance, in Lean for all pointed fibrant spaces over a quasi-compact separated base; open: the translation to the suspended map, the symbols, and the comparison of the fibrant spaces with the literature |
 | [`lean-upstream.md`](lean-upstream.md) | files prepared for mathlib and TauCeti, and how TauCeti takes work |
 | [`lean-weaker-statements.md`](lean-weaker-statements.md) | statements that say less than their item; §3 is a proposal |
 | [`lean-k-theory-sheaves.md`](lean-k-theory-sheaves.md) | why the K-theory sheaves are defined as they are |

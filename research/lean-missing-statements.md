@@ -11,7 +11,7 @@ Package 2 needs even less theory than package 1. It comes second because almost 
 |---|---|---|---|---|---|
 | 1 | Split $F_4$, $E_6$, $E_7$, $E_8$ | 64 | none: TauCeti has the Chevalley groups | done | |
 | 2 | Known orders, and other renderings | 182 | none | done | |
-| 3 | Maps between split groups | 10 | small | medium | low |
+| 3 | Maps between split groups | 10 | small | done | |
 | 4 | Complex realization of split groups | 8 | medium | medium | medium |
 | 5 | Groups with an involution | 27 | medium | large | medium |
 | 6 | Cokernel sheaves of the first unstable groups | 14 | medium | medium | medium |
@@ -40,11 +40,12 @@ Built on 2026-12-27. SPEC §5.7 has the rules. The generator now counts 7961 sta
 - **$K^{MW}_n/12h$ (3):** `KMWMod12h`, beside `KMWMod6h`.
 - **An extension inside a bound (1), a section of the fixed-point map (1):** only the generator.
 
-### 3. Maps between split groups (10)
+### 3. Maps between split groups (10): done
 
-- **Items:** `stab_mspin_iso`, `stab_mspin_edge`, `stab_mspin_pi2`, `eval_msl_2_iso`, `eval_msp_2_iso`, `eval_mspin_split`, `msl_in_mspin_iso`, `msp_in_mspin_iso`, `mg2_in_mspin_iso`, `mg2_in_mspin_onto`.
-- **Missing:** the stable split $\operatorname{Spin}$ as a colimit; the exceptional isomorphisms $SL_2\cong\operatorname{Spin}_3$, $Sp_4\cong\operatorname{Spin}_5$, $SL_4\cong\operatorname{Spin}_6$; $G_2\to\operatorname{Spin}_7$; the evaluations at a vector; and in the generator the maps out of sheaves of sets.
-- **How to see that it is right:** the maps are group homomorphisms, natural in the ring, and composed with $\operatorname{Spin}_n\to SO_n$ they are the known representations.
+Built on 2026-12-27. The generator now counts 7971 statements and 450 items without one, 4 of these with an open value.
+
+- **The spin groups:** `Theory/Motivic/SpinCoincidences.lean`, `SpinCoincidenceSix.lean` and `SplitG2Spin.lean` have $SL_2\cong\operatorname{Spin}_3$, $Sp_4\cong\operatorname{Spin}_5$, $SL_4\cong\operatorname{Spin}_6$ and $G_2\to\operatorname{Spin}_7$ over every ring; `MotivicSpinStable.lean` has the stable $\operatorname{Spin}$. So `msl_in_mspin_iso` and `msp_in_mspin_iso` are proved.
+- **Evaluations:** `MotivicEvaluation.lean`. The target is $\mathbb{A}^n\smallsetminus0$ or the quadric $q=1$, and the statement says that it can be identified with $S^{p,q}$. That these identifications exist is not proved. The next step is the punctured plane: glue $\mathbb{A}^1\times\mathbb{G}_m$ and $\mathbb{G}_m\times\mathbb{A}^1$ along $\mathbb{G}_m\times\mathbb{G}_m$.
 
 ### 4. Complex realization of split groups (8)
 

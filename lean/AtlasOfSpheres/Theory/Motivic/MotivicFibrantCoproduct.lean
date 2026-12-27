@@ -219,11 +219,11 @@ theorem IsMotivicFibrant.isWeakHomotopyEquivalence_prod_of_square (hR : IsMotivi
   rw [e]
   infer_instance
 
-/-- The distinguished square of two disjoint open subschemes that cover, over representatives of the
-site. -/
-def disjointSquare {X₀ V₀ : SmFtSite.Sk S} (O : ((SmFtSite.sk S).obj X₀).obj.left.Opens)
+/-- The distinguished square of two open subschemes that cover, over representatives of the site. -/
+def openSquare {X₀ V₀ : SmFtSite.Sk S} (O : ((SmFtSite.sk S).obj X₀).obj.left.Opens)
     [CompactSpace O.toScheme] (p₀ : (SmFtSite.sk S).obj V₀ ⟶ (SmFtSite.sk S).obj X₀)
-    [IsOpenImmersion p₀.hom.left] [IsEmpty (Limits.pullback (C := Scheme.{u}) O.ι p₀.hom.left)]
+    [IsOpenImmersion p₀.hom.left]
+    [CompactSpace (Limits.pullback (C := Scheme.{u}) O.ι p₀.hom.left)]
     (hc : ∀ z, z ∈ O ∨ z ∈ Set.range p₀.hom.left) : SmFtSite.SmallDistSquare S where
   X := X₀
   O := O
@@ -268,7 +268,7 @@ lemma IsMotivicFibrant.isWeakHomotopyEquivalence_prod_sk (hR : IsMotivicFibrant 
       exact h
     exact hd a' _ (ha'.trans hz)
   have hO : CompactSpace O.toScheme := a₀.schemeIsoToHomeo.compactSpace
-  let D₀ : SmFtSite.SmallDistSquare S := disjointSquare O p₀ hc
+  let D₀ : SmFtSite.SmallDistSquare S := openSquare O p₀ hc
   let D := D₀.toDistSquare
   have hDW : IsEmpty D.W.obj.left := hE
   have h := hR.isWeakHomotopyEquivalence_prod_of_square D fun n ↦
