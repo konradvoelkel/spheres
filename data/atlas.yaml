@@ -31513,6 +31513,121 @@ tables:
       - {target: {n: 76}, source: {i: 163}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23', plain: '(Z/2)^6 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23'}}
       - {target: {n: 77}, source: {i: 164}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23', plain: '(Z/2)^6 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23'}}
       - {target: {n: 78}, source: {i: 165}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23', plain: '(Z/2)^6 + Z/4 + Z/16 + (Z/3)^2 + Z/5 + Z/23'}}
+  - id: metastable_groups_stems_51_89_wider
+    atlas: classical_unstable
+    title: Groups 13 to 18 below the stable range
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      The integral groups $\pi_{n+s}(S^n)$ for 84 pairs $(n,s)$ with $51\le s\le89$ and $13\le s-n\le18$. At 2 there is an exact sequence $0\to K\to\pi_{n+s}(S^n)\to\pi^s_s$ with $K$ the part that dies stably; here the stable classes lift, except in $\pi_{123}(S^{55})$, $\pi_{122}(S^{54})$, $\pi_{124}(S^{55})$ and $\pi_{123}(S^{54})$. This is our conclusion, and nobody outside has refereed it. The groups with $s-n\ge17$ are less sure: no known group tests the method there.
+    sketch: >-
+      Notation and the steps on the image of $J$ and on $K(1)$-localization as in `metastable_groups_stems_69_87`. **$K$.** $K$ is the cokernel of $\pi^s_{s+1}\to\pi^s_{s+1}(P_n)$. The Adams spectral sequence of $P_n$ was computed for all $n$ mod 32, with the inclusions, projections and products; the differentials follow from naturality, the Leibniz rule, Hopf invariant one and the $K(1)$-local values. **Lifts.** Now $s-n\ge13$, and a stable $x$ may meet $i_*\sigma^2$, $i_*\kappa$, $i_*\eta_4$ or $i_*\eta\kappa$ on the bottom cell. If $x$ lifts to $S^{m+1}$, its obstruction $\varphi(x)$ on $S^m$ comes from $\pi^s_s(P_n)$ for each smaller $n$ in the range, since $\varphi$ is natural and defined on all of $\pi^s_s$. For $m\equiv0,1$ mod 4 the cell $m$ meets the cell $m-2$ by $\eta$, and $\eta\kappa$, $\eta\eta_4$ are neither 0 nor divisible by 2: so $i_*\kappa$ and $i_*\eta_4$ do not occur. For $m\equiv0$ mod 4 the bracket $\langle2,\eta,\eta\kappa\rangle\ni\nu\kappa$ excludes $i_*\eta\kappa$. **Extensions.** A lift of an element of order $2^i$ has $2^i$ times itself in $K$; the filtration, $\eta$, and $2\langle\alpha,2,\theta_5\rangle=\alpha\eta\theta_5$ leave no value that a change of the lift does not remove. **The four exceptions.** $h_2^2h_6$ has the algebraic Hopf invariant $h_3^2$ on $S^{56}$, so it does not lift to $S^{55}$, and $i_*\sigma^2$ goes to $0$; and $d_3(h_3h_6)=h_0p'$ needs $h_3h_6$, which is born on $S^{56}$, so on $S^{55}$ and $S^{54}$ twice the lift of $p'$ is not 0. The known groups $\pi_{58}(S^{22})$, $\pi_{59}(S^{23})$, $\pi_{59}(S^{22})$ and $\pi_{60}(S^{23})$ have the same form.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+      - {id: ehp_spectral_sequence, role: primary}
+      - {id: toda_brackets, role: contributory}
+    citations:
+      - {ref: Mahowald1967Metastable, locator: 'Theorem I (p. 1); Table 4.1 (pp. 6–7)', note: 'the exact sequence; the groups $K$, for comparison'}
+      - {ref: MillerPriddy1978, locator: '§4, p. 342, diagram (8) and the proof of the Proposition', note: 'the fibre $C$ of the unit map, and $KO^*(C)=0$, stated there with reference to Snaith'}
+      - {ref: IsaksenWangXu2023, locator: 'Table 1 (pp. 6–7), Table 10 and Lemma 6.24', note: 'the stable stems; the classes that detect $\langle\alpha,2,\theta_5\rangle$'}
+      - {ref: LinWangXu2024Dataset, locator: S0_AdamsE2_ss.csv, note: 'the filtrations of the stable classes'}
+      - {ref: Serre1953, locator: 'Ch. IV, Corollaries 1 and 2 to Proposition 5 (p. 282)', note: 'n even, p odd'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The cited statements were read at their locators; the proofs behind them were not checked. The new steps are ours. Two instances of Claude worked on this: one computed $K$ and the groups, the other judged all of them, proved the step for $i_*\eta\kappa$ again and gave other proofs where a table of the first had gaps. The order of $K$ agrees with the count from Baer's preprint, which is not an input, except in three places where that leaves a differential open. Against the known groups up to stem 50 the method gave 17 right answers and no wrong one, but two of its rules were repaired after such a comparison, and none of the 17 has $s-n\ge17$. For $s\ge67$ nothing else confirms the lifts. In the stems 82 and 84 to 87 the stable group is itself a conclusion of the atlas. A test compares the orders with the stable groups and $K$.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 33}, source: {i: 84}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + (Z/8)^2 + (Z/2)^2'}}
+      - {target: {n: 34}, source: {i: 85}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/24 + (Z/8)^2 + Z/4 + Z/2'}}
+      - {target: {n: 36}, source: {i: 87}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/24 + Z/8 + Z/4 + (Z/2)^5'}}
+      - {target: {n: 37}, source: {i: 88}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/24 + Z/8 + Z/4 + (Z/2)^3'}}
+      - {target: {n: 38}, source: {i: 89}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/24 + Z/8 + (Z/2)^3'}}
+      - {target: {n: 37}, source: {i: 89}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/6 + (Z/2)^6'}}
+      - {target: {n: 38}, source: {i: 90}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/480 + Z/6 + (Z/2)^3'}}
+      - {target: {n: 39}, source: {i: 91}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/6 + (Z/2)^3'}}
+      - {target: {n: 36}, source: {i: 89}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/16 + Z/4 + (Z/2)^6'}}
+      - {target: {n: 37}, source: {i: 90}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/8 + (Z/2)^5'}}
+      - {target: {n: 38}, source: {i: 91}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/4 + (Z/2)^4'}}
+      - {target: {n: 39}, source: {i: 92}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 40}, source: {i: 93}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {target: {n: 37}, source: {i: 91}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/16 + Z/4 + (Z/2)^2'}}
+      - {target: {n: 38}, source: {i: 92}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/16 + Z/4 + (Z/2)^2'}}
+      - {target: {n: 39}, source: {i: 93}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/16 + Z/4 + (Z/2)^2'}}
+      - {target: {n: 40}, source: {i: 94}, value: {latex: '\mathbb{Z}/960\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/960 + Z/8 + Z/4 + (Z/2)^3'}}
+      - {target: {n: 41}, source: {i: 95}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/16 + Z/4 + (Z/2)^2'}}
+      - {target: {n: 37}, source: {i: 92}, value: {latex: '\mathbb{Z}/6960\oplus\mathbb{Z}/3', plain: 'Z/6960 + Z/3'}}
+      - {target: {n: 38}, source: {i: 93}, value: {latex: '\mathbb{Z}/6960\oplus\mathbb{Z}/12', plain: 'Z/6960 + Z/12'}}
+      - {target: {n: 39}, source: {i: 94}, value: {latex: '\mathbb{Z}/6960\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/6960 + Z/6 + (Z/2)^2'}}
+      - {target: {n: 40}, source: {i: 95}, value: {latex: '\mathbb{Z}/6960\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/6960 + Z/6 + (Z/2)^4'}}
+      - {target: {n: 41}, source: {i: 96}, value: {latex: '\mathbb{Z}/6960\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/6960 + Z/6 + (Z/2)^2'}}
+      - {target: {n: 42}, source: {i: 97}, value: {latex: '\mathbb{Z}/6960\oplus\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/6960 + Z/12 + Z/2'}}
+      - {target: {n: 42}, source: {i: 98}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/480 + Z/4 + (Z/2)^2'}}
+      - {target: {n: 43}, source: {i: 99}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/4 + (Z/2)^2'}}
+      - {target: {n: 41}, source: {i: 98}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/8 + Z/4 + (Z/2)^4'}}
+      - {target: {n: 42}, source: {i: 99}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{3}', plain: '(Z/4)^2 + (Z/2)^3'}}
+      - {target: {n: 43}, source: {i: 100}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/4 + (Z/2)^5'}}
+      - {target: {n: 44}, source: {i: 101}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/8 + (Z/2)^5'}}
+      - {target: {n: 42}, source: {i: 100}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + Z/4 + (Z/2)^3'}}
+      - {target: {n: 43}, source: {i: 101}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/8 + (Z/2)^4'}}
+      - {target: {n: 44}, source: {i: 102}, value: {latex: '\mathbb{Z}/960\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/960 + Z/4 + (Z/2)^5'}}
+      - {target: {n: 45}, source: {i: 103}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/8 + (Z/2)^4'}}
+      - {target: {n: 41}, source: {i: 100}, value: {latex: '\mathbb{Z}/171864\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/171864 + Z/8 + (Z/2)^3'}}
+      - {target: {n: 42}, source: {i: 101}, value: {latex: '\mathbb{Z}/171864\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/171864 + Z/8 + Z/4 + (Z/2)^2'}}
+      - {target: {n: 44}, source: {i: 103}, value: {latex: '\mathbb{Z}/171864\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/171864 + Z/4 + (Z/2)^6'}}
+      - {target: {n: 45}, source: {i: 104}, value: {latex: '\mathbb{Z}/171864\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/171864 + Z/4 + (Z/2)^4'}}
+      - {target: {n: 46}, source: {i: 105}, value: {latex: '\mathbb{Z}/171864\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/171864 + (Z/2)^4'}}
+      - {target: {n: 44}, source: {i: 104}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/4 + (Z/2)^7'}}
+      - {target: {n: 45}, source: {i: 105}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
+      - {target: {n: 46}, source: {i: 106}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/4', plain: 'Z/480 + Z/4'}}
+      - {target: {n: 54}, source: {i: 122}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/480 + Z/6 + (Z/2)^2'}}
+      - {target: {n: 55}, source: {i: 123}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/6 + (Z/2)^2'}}
+      - {target: {n: 54}, source: {i: 123}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}}
+      - {target: {n: 55}, source: {i: 124}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
+      - {target: {n: 59}, source: {i: 131}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{9}', plain: 'Z/12 + (Z/2)^9'}}
+      - {target: {n: 57}, source: {i: 130}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{8}', plain: 'Z/8 + Z/4 + (Z/2)^8'}}
+      - {target: {n: 58}, source: {i: 131}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{7}', plain: '(Z/4)^2 + (Z/2)^7'}}
+      - {target: {n: 59}, source: {i: 132}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{9}', plain: 'Z/4 + (Z/2)^9'}}
+      - {target: {n: 60}, source: {i: 133}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{9}', plain: 'Z/8 + (Z/2)^9'}}
+      - {target: {n: 61}, source: {i: 135}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/4)^{3}\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/24 + (Z/4)^3 + (Z/2)^3'}}
+      - {target: {n: 60}, source: {i: 135}, value: {latex: '\mathbb{Z}/72\oplus\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/72 + Z/12 + (Z/2)^5'}}
+      - {target: {n: 61}, source: {i: 136}, value: {latex: '\mathbb{Z}/72\oplus\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/72 + Z/12 + (Z/2)^3'}}
+      - {target: {n: 62}, source: {i: 137}, value: {latex: '\mathbb{Z}/72\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/72 + Z/6 + (Z/2)^2'}}
+      - {target: {n: 61}, source: {i: 137}, value: {latex: '\mathbb{Z}/20\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/20 + (Z/2)^5'}}
+      - {target: {n: 62}, source: {i: 138}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/20\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/480 + Z/20 + (Z/2)^2'}}
+      - {target: {n: 61}, source: {i: 138}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/8 + Z/4 + (Z/2)^6'}}
+      - {target: {n: 62}, source: {i: 139}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{5}', plain: '(Z/4)^2 + (Z/2)^5'}}
+      - {target: {n: 63}, source: {i: 140}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/4 + (Z/2)^7'}}
+      - {target: {n: 64}, source: {i: 141}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{9}', plain: 'Z/4 + (Z/2)^9'}}
+      - {target: {n: 65}, source: {i: 143}, value: {latex: '\mathbb{Z}/96\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/96 + (Z/4)^2 + (Z/2)^5'}}
+      - {target: {n: 67}, source: {i: 149}, value: {latex: '\mathbb{Z}/168\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{8}', plain: 'Z/168 + Z/8 + (Z/2)^8'}}
+      - {target: {n: 69}, source: {i: 151}, value: {latex: '\mathbb{Z}/168\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{8}', plain: 'Z/168 + Z/8 + (Z/2)^8'}}
+      - {target: {n: 68}, source: {i: 151}, value: {latex: '\mathbb{Z}/758520\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/758520 + Z/8 + Z/4 + (Z/2)^7'}}
+      - {target: {n: 69}, source: {i: 152}, value: {latex: '\mathbb{Z}/758520\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/758520 + Z/8 + Z/4 + (Z/2)^5'}}
+      - {target: {n: 70}, source: {i: 153}, value: {latex: '\mathbb{Z}/758520\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/758520 + Z/8 + (Z/2)^5'}}
+      - {target: {n: 69}, source: {i: 153}, value: {latex: '(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{7}', plain: '(Z/6)^2 + (Z/2)^7'}}
+      - {target: {n: 70}, source: {i: 154}, value: {latex: '\mathbb{Z}/480\oplus(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/480 + (Z/6)^2 + (Z/2)^4'}}
+      - {target: {n: 71}, source: {i: 155}, value: {latex: '(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{4}', plain: '(Z/6)^2 + (Z/2)^4'}}
+      - {target: {n: 69}, source: {i: 154}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/12\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/24 + Z/12 + Z/4 + (Z/2)^6'}}
+      - {target: {n: 70}, source: {i: 155}, value: {latex: '(\mathbb{Z}/12)^{2}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}', plain: '(Z/12)^2 + Z/4 + (Z/2)^5'}}
+      - {target: {n: 71}, source: {i: 156}, value: {latex: '(\mathbb{Z}/12)^{2}\oplus(\mathbb{Z}/2)^{7}', plain: '(Z/12)^2 + (Z/2)^7'}}
+      - {target: {n: 72}, source: {i: 157}, value: {latex: '(\mathbb{Z}/12)^{2}\oplus(\mathbb{Z}/2)^{8}', plain: '(Z/12)^2 + (Z/2)^8'}}
+      - {target: {n: 73}, source: {i: 159}, value: {latex: '\mathbb{Z}/240\oplus(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/240 + (Z/8)^2 + (Z/2)^5'}}
+      - {target: {n: 71}, source: {i: 158}, value: {latex: '\mathbb{Z}/5520\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{8}', plain: 'Z/5520 + Z/4 + (Z/2)^8'}}
+      - {target: {n: 72}, source: {i: 159}, value: {latex: '\mathbb{Z}/5520\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{10}', plain: 'Z/5520 + Z/4 + (Z/2)^10'}}
+      - {target: {n: 73}, source: {i: 160}, value: {latex: '\mathbb{Z}/5520\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{8}', plain: 'Z/5520 + Z/4 + (Z/2)^8'}}
+      - {target: {n: 74}, source: {i: 162}, value: {latex: '\mathbb{Z}/480\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/480 + (Z/4)^2 + (Z/2)^6'}}
+      - {target: {n: 75}, source: {i: 163}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{6}', plain: '(Z/4)^2 + (Z/2)^6'}}
+      - {target: {n: 73}, source: {i: 162}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/8 + Z/4 + (Z/2)^6'}}
+      - {target: {n: 74}, source: {i: 163}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{5}', plain: '(Z/4)^2 + (Z/2)^5'}}
+      - {target: {n: 75}, source: {i: 164}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/4 + (Z/2)^7'}}
+      - {target: {n: 76}, source: {i: 165}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/8 + (Z/2)^7'}}
   - id: metastable_groups_stems_61_67
     atlas: classical_unstable
     title: Groups near the stable range around θ₅, stems 61 to 67
@@ -31687,7 +31802,7 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      **2-primary components, not the integral groups:** $\pi_{n+s}(S^n)\otimes\mathbb{Z}_{(2)}$ for 417 pairs $(n,s)$ with $33\le s\le50$. The orders are Baer's, except in 96 places where he leaves a range and the exact sequences leave one. His last page of the unstable Adams spectral sequence leaves several groups of that order; the maps between the spheres leave one. This is our conclusion, and nobody outside has refereed it.
+      **2-primary components, not the integral groups:** $\pi_{n+s}(S^n)\otimes\mathbb{Z}_{(2)}$ for 420 pairs $(n,s)$ with $33\le s\le50$. The orders are Baer's, except in 99 places where he leaves a range and the exact sequences leave one. His last page of the unstable Adams spectral sequence leaves several groups of that order; the maps between the spheres leave one. This is our conclusion, and nobody outside has refereed it.
     sketch: >-
       Notation as in `unstable_last_page_groups_stems_36_45`: $F^f$ is the Adams filtration, and $h_0$ on the last page shows doubling up to higher filtration. What it does not show is whether a class $c$ with $h_0c=0$ has a representative $x$ with $2x=0$. **(1) Carrying representatives.** $E$, $H$, $P$, $y\circ-$ and, for a suspension $z$, $-\circ z$ are homomorphisms, so they carry an element with $2^jx=0$ to another, and a multiple $2^jx$ to a multiple. If the image of the class is not 0 on the last page, it is the class of the image. So a class that is hit by one of order 2 has such a representative, and a class whose image is no class of a double is none either. The start is in the stable groups, in the known unstable groups and in filtrations above which nothing is left. **(2) Orders in the exact sequences** $\pi_{i+1}(S^{2n+1})\to\pi_{i-1}(S^n)\to\pi_i(S^{n+1})\to\pi_i(S^{2n+1})$, and the splittings for $n=2,4,8$. **(3) $S^3$, $S^5$, $S^9$: counting ranks.** $\Omega^2S^5\{2\}\simeq\Omega^2S^3\langle3\rangle\times W_2$ and $\Omega^2S^9\{2\}\simeq BW_2\times W_4$ (Cohen, Cohen–Selick), where $\{2\}$ is the fibre of the squaring map and $W_n$ that of the double suspension of $S^{2n-1}$. The long exact sequences turn orders and ranks of $E^2$ into the number of cyclic summands. No element of $\pi_*(S^3)$ has order 8 (James). **(4) No differential after $d_8$** meets these groups: each that the degrees allow has a source that comes from surviving classes, or a target that stays nonzero under a map to a group of known order. Groups where this fails are left out. In four places the published differentials give only the rank of a kernel; of these only $\pi_{69}(S^{20})$ is in the table, where $E$ onto $\pi_{70}(S^{21})$ decides. **(5) $\pi_{52}(S^3)$.** Its generator of filtration 13 is $\alpha\circ\bar\kappa^2$ with $\alpha\in\pi_{12}(S^3)$ of filtration 5. If it led a double $2y$, then $2y\circ\eta=0$; but $\eta\bar\kappa^2$ is detected in filtration 10, and the product is not 0 on the last page. So the group has exponent 2; those of $S^2$ and $S^4$ follow. **(6) Images of $J$ under $P$.** For $n$ even let $z$ be the element of order 2 in the image of $J$ in $\pi^s_s$, $s\equiv3$ mod 4. For most $n$ and $s$, $P(z)=[\iota_n,\iota_n]\circ z$ is not 0: Mahowald's maps $\Omega^nS^n\to QP^{n-1}$ carry it to an element that $KO_*(P^n)$ with $\psi^3$ detects. The class of $P(z)$ is therefore not hit. This excludes the last differentials that the data leave open at 30 of the groups. **(7) Elements of order 8 and 16.** The same maps send an element $D$ at the foot of the tower in high filtration to one of the same order $2^e$ in the $J$-homology of $P^{n-1}$, which $2^e$ kills. If the group had an element of order $2^{e+1}$, it would contain $\mathbb{Z}/2^{e+1}\oplus\mathbb{Z}/2^e$; candidates with such an element and without this subgroup drop out. Used at 18 groups, four of them with a further step. More in `research/unstable-groups-plan.md` §10 to §14.
     techniques:
@@ -32066,6 +32181,8 @@ tables:
       - {target: {n: 4}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
       - {target: {n: 5}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4', plain: '(Z/2)^4 + Z/4'}, note: 'Baer: order between $2^{5}$ and $2^{6}$; the exact sequences leave $2^{6}$'}
       - {target: {n: 6}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^6 + (Z/8)^2'}, note: 'Baer: order between $2^{11}$ and $2^{12}$; the exact sequences leave $2^{12}$'}
+      - {target: {n: 7}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/8', plain: '(Z/2)^8 + Z/8'}, note: 'Baer: order between $2^{10}$ and $2^{11}$; the exact sequences leave $2^{11}$'}
+      - {target: {n: 8}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{14}\oplus\mathbb{Z}/8', plain: '(Z/2)^14 + Z/8'}, note: 'Baer: order between $2^{16}$ and $2^{17}$; the exact sequences leave $2^{17}$'}
       - {target: {n: 22}, source: {i: 70}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/4 + Z/8'}}
       - {target: {n: 23}, source: {i: 71}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}}
       - {target: {n: 24}, source: {i: 72}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/4', plain: '(Z/2)^9 + Z/4'}}
@@ -32113,6 +32230,7 @@ tables:
       - {target: {n: 23}, source: {i: 73}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
       - {target: {n: 24}, source: {i: 74}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^3 + (Z/8)^2'}}
       - {target: {n: 25}, source: {i: 75}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
+      - {target: {n: 26}, source: {i: 76}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}, note: 'Baer: order between $2^{5}$ and $2^{6}$; the exact sequences leave $2^{6}$'}
       - {target: {n: 27}, source: {i: 77}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
       - {target: {n: 29}, source: {i: 79}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
       - {target: {n: 30}, source: {i: 80}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/4 + Z/8'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
@@ -32230,7 +32348,7 @@ tables:
     regime: unstable
     status: open_unknown
     statement: >-
-      The order of the 2-primary component of $\pi_{n+s}(S^n)$ for $33\le s\le50$ and $2\le n\le45$ below the stable range, exactly or between two powers of 2. The source gives the orders and not the groups. The ranges are the source's own; table `baer_orders_narrowed_stems_36_50` narrows three of them. Left out are the groups that the atlas has (stem 33 for $n\le9$ and $n\ge28$, those of order 2, table `baer_order_two_stems_36_48`, the 25 that the last page forces, table `unstable_last_page_groups_stems_36_45`, the 417 found from all spheres at once, table `unstable_groups_stems_33_50`, the 32 found by comparing spheres, table `unstable_compared_groups_stems_34_49`, and the last ones before the stable range, tables `thomeier_near_stable_stems_34_89` and `near_stable_groups_stems_35_87`) and those that contain a $\mathbb{Z}$, of which the source gives no order.
+      The order of the 2-primary component of $\pi_{n+s}(S^n)$ for $33\le s\le50$ and $2\le n\le45$ below the stable range, exactly or between two powers of 2. The source gives the orders and not the groups. The ranges are the source's own; table `baer_orders_narrowed_stems_36_50` narrows three of them. Left out are the groups that the atlas has (stem 33 for $n\le9$ and $n\ge28$, those of order 2, table `baer_order_two_stems_36_48`, the 25 that the last page forces, table `unstable_last_page_groups_stems_36_45`, the 420 found from all spheres at once, table `unstable_groups_stems_33_50`, the 32 found by comparing spheres, table `unstable_compared_groups_stems_34_49`, and the last ones before the stable range, tables `thomeier_near_stable_stems_34_89` and `near_stable_groups_stems_35_87`) and those that contain a $\mathbb{Z}$, of which the source gives no order.
     sketch: >-
       A computer proof: a program finds differentials of the unstable Adams spectral sequence from those of the stable one for the sphere and for $S/2$ (Isaksen–Wang–Xu, Lin–Wang–Xu; assumed as published, to stem 80), by the maps of the EHP sequence and the Leibniz rule. Where differentials stay open, the order is known only between two bounds.
     techniques:
@@ -32346,8 +32464,6 @@ tables:
       - {target: {n: 20}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 15}}}}
       - {target: {n: 30}, source: {i: 77}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 13}}}}
       - {target: {n: 32}, source: {i: 79}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 16}}}}
-      - {target: {n: 7}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 11}}}}
-      - {target: {n: 8}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 16, log_max: 17}}}}
       - {target: {n: 9}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 11}}}}
       - {target: {n: 10}, source: {i: 58}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 12}}}}
       - {target: {n: 11}, source: {i: 59}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 8}}}}
@@ -32398,7 +32514,6 @@ tables:
       - {target: {n: 18}, source: {i: 68}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 10}}}}
       - {target: {n: 19}, source: {i: 69}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
       - {target: {n: 20}, source: {i: 70}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 16}}}}
-      - {target: {n: 26}, source: {i: 76}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 6}}}}
       - {target: {n: 28}, source: {i: 78}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 15}}}}
       - {target: {n: 32}, source: {i: 82}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 13}}}}
       - {target: {n: 33}, source: {i: 83}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 9}}}}
@@ -33631,7 +33746,7 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      The integral groups $\pi_{n+k}(S^n)$ for 208 pairs $(n,k)$ with $43\le k\le50$, put together by the atlas from their primary parts: the 2-primary parts of the tables `unstable_groups_stems_33_50`, `unstable_compared_groups_stems_34_49`, `unstable_last_page_groups_stems_36_45` and `baer_order_two_stems_36_48`, and Toda's $p$-primary parts for odd $p$, for even $n$ through Serre's isomorphism $\pi_{i-1}(S^{n-1})_{(p)}\oplus\pi_i(S^{2n-1})_{(p)}\cong\pi_i(S^n)_{(p)}$. All the 2-primary parts rest on the data of an unrefereed preprint, most of them through a conclusion of ours, as said there. No source read prints these integral groups.
+      The integral groups $\pi_{n+k}(S^n)$ for 211 pairs $(n,k)$ with $43\le k\le50$, put together by the atlas from their primary parts: the 2-primary parts of the tables `unstable_groups_stems_33_50`, `unstable_compared_groups_stems_34_49`, `unstable_last_page_groups_stems_36_45` and `baer_order_two_stems_36_48`, and Toda's $p$-primary parts for odd $p$, for even $n$ through Serre's isomorphism $\pi_{i-1}(S^{n-1})_{(p)}\oplus\pi_i(S^{2n-1})_{(p)}\cong\pi_i(S^n)_{(p)}$. All the 2-primary parts rest on the data of an unrefereed preprint, most of them through a conclusion of ours, as said there. No source read prints these integral groups.
     techniques:
       - {id: ehp_spectral_sequence, role: contributory}
       - {id: adams_spectral_sequence, role: contributory}
@@ -33792,6 +33907,8 @@ tables:
       - {target: {n: 4}, source: {i: 52}, value: {latex: '\mathbb{Z}/30\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/30 + (Z/2)^6'}}
       - {target: {n: 5}, source: {i: 53}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/12 + (Z/2)^4'}}
       - {target: {n: 6}, source: {i: 54}, value: {latex: '\mathbb{Z}/552\oplus\mathbb{Z}/24\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/552 + Z/24 + Z/6 + (Z/2)^5'}}
+      - {target: {n: 7}, source: {i: 55}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{8}', plain: 'Z/24 + (Z/2)^8'}}
+      - {target: {n: 8}, source: {i: 56}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{13}', plain: 'Z/24 + Z/6 + (Z/2)^13'}}
       - {target: {n: 22}, source: {i: 70}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/24 + Z/4 + (Z/2)^5'}}
       - {target: {n: 23}, source: {i: 71}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/4 + (Z/2)^7'}}
       - {target: {n: 24}, source: {i: 72}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{9}', plain: 'Z/4 + (Z/2)^9'}}
@@ -33843,6 +33960,7 @@ tables:
       - {target: {n: 23}, source: {i: 73}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + Z/6 + (Z/2)^2'}}
       - {target: {n: 24}, source: {i: 74}, value: {latex: '(\mathbb{Z}/24)^{2}\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: '(Z/24)^2 + Z/6 + (Z/2)^2'}}
       - {target: {n: 25}, source: {i: 75}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + Z/6 + (Z/2)^2'}}
+      - {target: {n: 26}, source: {i: 76}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + Z/6 + (Z/2)^2'}}
       - {target: {n: 27}, source: {i: 77}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/24 + (Z/2)^4'}}
       - {target: {n: 29}, source: {i: 79}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/24 + (Z/2)^5'}}
       - {target: {n: 30}, source: {i: 80}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/24 + Z/4 + (Z/2)^4'}}

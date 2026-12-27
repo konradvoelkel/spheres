@@ -26,49 +26,28 @@ FIXTURE = ROOT / "fixtures" / "unstable_propagation.json"
 TABLE = "unstable_groups_stems_33_50"
 # The cells of the table without a certificate, and what they rest on instead.
 OTHERWISE: dict[up.Cell, str] = {
-    (16, 34): "an element of order 8 or 16 from J, §14 of the note",
-    (18, 34): "an element of order 8 or 16 from J, §14 of the note",
-    (6, 35): "search over all cells, and by hand",
-    (7, 35): "search over all cells, and by hand",
-    (8, 35): "a product of two groups of the atlas",
-    (19, 35): "search over all cells, and by hand",
-    (6, 36): "search over all cells, and by hand",
-    (15, 36): "search over all cells, and by hand",
-    (18, 37): "search over all cells, and by hand",
-    (4, 38): "a product of two groups of the atlas",
-    (5, 38): "count of ranks, below",
-    (9, 38): "an element of order 8 or 16 from J, §14 of the note",
-    (10, 38): "an element of order 8 or 16 from J, §14 of the note",
-    (11, 38): "an element of order 8 or 16 from J, §14 of the note",
-    (13, 38): "an element of order 8 or 16 from J, §14 of the note",
-    (14, 38): "an element of order 8 or 16 from J, §14 of the note",
-    (22, 38): "an element of order 8 or 16 from J, §14 of the note",
-    (23, 38): "search over all cells, and by hand",
-    (24, 38): "search over all cells, and by hand",
+    (16, 34): "rule for J, by hand (research/unstable-groups-plan.md, 14)",
+    (19, 35): "image of E from (18, 35), by hand; a second program agrees",
+    (15, 36): "image of E from (14, 36), by hand; a second program agrees",
+    (18, 37): "search over several cells at once",
+    (22, 38): "rule for J, by hand (section 14)",
+    (23, 38): "follows from (22, 38)",
+    (24, 38): "follows from (22, 38)",
     (5, 39): "count of ranks, below",
-    (22, 39): "search over all cells, and by hand",
     (21, 41): "one doubling is open here; search over all cells at once",
-    (7, 42): "an element of order 8 or 16 from J, §14 of the note",
-    (8, 42): "a product of two groups of the atlas",
-    (15, 42): "an element of order 8 or 16 from J, §14 of the note",
-    (16, 42): "an element of order 8 or 16 from J, §14 of the note",
-    (17, 42): "an element of order 8 or 16 from J, §14 of the note",
-    (6, 43): "exact sequences with a group of §14",
-    (8, 43): "a product of two groups of the atlas",
-    (9, 43): "count of ranks on S^9",
-    (27, 43): "search over all cells, and by hand",
-    (28, 43): "search over all cells, and by hand",
-    (29, 43): "search over all cells, and by hand",
-    (20, 44): "search over all cells, and by hand",
-    (4, 45): "a product of two groups of the atlas",
-    (26, 45): "search over all cells, and by hand",
-    (9, 46): "an element of order 8 or 16 from J, §14 of the note",
-    (10, 47): "exact sequences with a group of §14",
-    (11, 47): "an element of order 8 or 16 from J, §14 of the note",
-    (21, 47): "search over all cells, and by hand",
-    (22, 49): "search over all cells, and by hand",
-    (35, 49): "search over all cells, and by hand",
-    (34, 50): "an element of order 8 or 16 from J, §14 of the note",
+    (6, 43): "the bounds leave one group, each rank alone does not",
+    (8, 43): "follows from (15, 36)",
+    (9, 43): "count of ranks on S^9; also follows from (15, 36)",
+    (27, 43): "search over several cells at once",
+    (28, 43): "28_43_3 is permanent, by hand (section 15); E from (27, 43)",
+    (29, 43): "E from (28, 43) is onto",
+    (26, 45): "kernel and image of E into (27, 45), by hand",
+    (9, 46): "rule for J, by hand (section 14)",
+    (10, 47): "follows from (11, 47)",
+    (11, 47): "rule for J, by hand (section 14)",
+    (21, 47): "one doubling is open here; by hand (section 15)",
+    (22, 49): "E from (21, 49) is an isomorphism, by the orders",
+    (35, 49): "search over several cells at once",
 }
 
 
@@ -173,11 +152,15 @@ def replayed() -> dict[up.Cell, up.State]:
         r: [(n, s) for _, n, s in rows]
         for r, rows in groupby(data()["splittings"], lambda x: x[0])
     }
+    ruled = {
+        r: [(n, s) for _, n, s in rows]
+        for r, rows in groupby(data()["orders_in_j"], lambda x: x[0])
+    }
     steps = {
         r: list(rows) for r, rows in groupby(data()["steps"], lambda x: x[0])
     }
     changed = set(states)
-    for r in range(1, max([*steps, *splittings]) + 1):
+    for r in range(1, max([*steps, *splittings, *ruled]) + 1):
         for c in changed:
             states[c].close()
         for c in splittings.get(r, ()):
@@ -186,6 +169,10 @@ def replayed() -> dict[up.Cell, up.State]:
             g = tuple(x for p in parts if p is not None for x in p)
             assert None not in parts
             assert sum(g) == states[c].total
+            states[c].learn(up.ranks_of(g), ())
+            states[c].close()
+        for c in ruled.get(r, ()):
+            (g,) = up.with_order_in_j(states[c], up.ORDER_IN_J[c])
             states[c].learn(up.ranks_of(g), ())
             states[c].close()
         found = []
@@ -230,7 +217,7 @@ def test_page_and_certificate_leave_one_group() -> None:
 
 def test_the_atlas_has_these_groups() -> None:
     expected = groups("groups")
-    assert len(expected) == 440
+    assert len(expected) == 464
     assert expected.items() <= up.atlas_groups(tables(), derived=True).items()
     table = next(t for t in tables() if t["id"] == TABLE)
     there = {c for c, _ in up.two_primary(table)}

@@ -1,4 +1,4 @@
-"""`metastable_groups_stems_51_89`, `metastable_groups_stems_69_87` and `metastable_stabilization_iso`: the stable group plus K (research/unstable-groups-plan.md §9)."""
+"""`metastable_groups_stems_51_89`, `metastable_groups_stems_69_87`, `metastable_groups_stems_51_89_wider` and `metastable_stabilization_iso`: the stable group plus K (research/unstable-groups-plan.md §9)."""
 
 import re
 import sys
@@ -73,6 +73,131 @@ def test_each_group_is_the_stable_one_plus_k() -> None:
         assert any(got == g + extra for g in stable[s]), (n, s)
         checked += 1
     assert checked == 236
+
+
+# s - n: {n: exponent of the order of K}, from Adams spectral sequences of P_n
+# computed outside this repository (research/unstable-groups-plan.md, section 16).
+WIDER_K: dict[int, dict[int, int]] = {
+    13: {
+        38: 2,
+        39: 1,
+        40: 3,
+        41: 5,
+        42: 3,
+        43: 3,
+        44: 5,
+        45: 5,
+        46: 2,
+        55: 1,
+        59: 3,
+        60: 5,
+        61: 5,
+        62: 2,
+        64: 4,
+        65: 7,
+        69: 5,
+        70: 2,
+        71: 1,
+        72: 3,
+        73: 5,
+        75: 3,
+        76: 5,
+    },
+    14: {
+        37: 4,
+        38: 6,
+        39: 2,
+        40: 11,
+        41: 3,
+        42: 8,
+        43: 4,
+        44: 11,
+        45: 4,
+        46: 5,
+        54: 6,
+        55: 2,
+        59: 4,
+        61: 4,
+        62: 5,
+        63: 2,
+        69: 4,
+        70: 6,
+        71: 2,
+        73: 3,
+        74: 8,
+        75: 4,
+    },
+    15: {
+        36: 6,
+        37: 4,
+        38: 2,
+        39: 5,
+        40: 5,
+        42: 4,
+        43: 5,
+        44: 6,
+        45: 3,
+        54: 2,
+        58: 4,
+        60: 6,
+        61: 3,
+        62: 2,
+        67: 5,
+        68: 6,
+        69: 4,
+        70: 2,
+        72: 5,
+        74: 4,
+    },
+    16: {
+        37: 4,
+        38: 5,
+        39: 3,
+        41: 6,
+        42: 6,
+        44: 7,
+        57: 6,
+        61: 4,
+        69: 4,
+        71: 3,
+        73: 6,
+    },
+    17: {34: 5, 36: 8, 37: 5, 38: 2, 42: 5},
+    18: {33: 4, 37: 0, 41: 4},
+}
+# (n, s) where one stable class does not lift, or K is hit once.
+ONE_LESS = {(55, 68), (54, 68), (55, 69), (54, 69)}
+
+
+def test_the_wider_groups_have_the_order_of_stable_plus_k() -> None:
+    def length(group: Counter[int]) -> int:
+        return sum(
+            (q.bit_length() - 1) * c for q, c in group.items() if q % 2 == 0
+        )
+
+    stable = stable_groups()
+    cells = TABLES["metastable_groups_stems_51_89_wider"]["cells"]
+    for cell in cells:
+        n = cell["target"]["n"]
+        s = cell["source"]["i"] - n
+        got = orders(cell["value"]["plain"])
+        want = odd(stable[s][0])
+        if n % 2 == 0:
+            want += odd(stable[s + 1 - n][0])
+        assert odd(got) == want, (n, s)
+        less = (n, s) in ONE_LESS
+        assert length(got) == length(stable[s][0]) + WIDER_K[s - n][n] - less, (
+            n,
+            s,
+        )
+    assert len(cells) == sum(map(len, WIDER_K.values())) == 84
+
+
+def test_ext_of_projective_spaces_bounds_the_wider_k() -> None:
+    """Ext is E_2: never smaller than K. Up to s - n = 14, by n mod 16."""
+    for k in (13, 14):
+        for n, order in WIDER_K[k].items():
+            assert sum(mg.towers(48 + n % 16, k + 1)) >= order, (n, k)
 
 
 def test_k_from_ext_of_projective_spaces() -> None:
