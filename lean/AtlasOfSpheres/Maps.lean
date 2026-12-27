@@ -619,4 +619,14 @@ theorem g2_spin7_injective_at_2 (i : ℤ) (h : i ≥ 2) [NeZero i.toNat] [Nontri
   sorry
 -- ATLAS-STUB-END: g2_spin7_injective_at_2
 
+-- ATLAS-STUB-BEGIN: c2_fixed_points_split_below_target  sha256:a9dfddc5c1b39df6
+/-- Atlas map rule `c2_fixed_points_split_below_target`: The fixed point map splits for $`b\leq q`.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: `split_surjective`. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem c2_fixed_points_split_below_target (p q a b : ℤ) (h : b ≤ q ∧ a - b ≥ 1) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) [NeZero (a.toNat - b.toNat)] :
+    ∃ g : SpherePi (p.toNat - q.toNat) (a.toNat - b.toNat) →* C2Pi p.toNat q.toNat a.toNat b.toNat, (c2FixedPointsHom p.toNat q.toNat a.toNat b.toNat).comp g = MonoidHom.id _ := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_fixed_points_split_below_target
+
 end AtlasOfSpheres.Maps

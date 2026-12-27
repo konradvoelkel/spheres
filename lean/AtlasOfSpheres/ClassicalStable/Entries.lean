@@ -583,35 +583,35 @@ theorem classical_stable_pi_86 :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_86
 
--- ATLAS-STUB-BEGIN: classical_stable_pi_108_two_primary_order  sha256:25fc69b582a5494d
+-- ATLAS-STUB-BEGIN: classical_stable_pi_108_two_primary_order  sha256:440772bfeae4240c
 /-- Atlas `classical_stable_pi_108_two_primary_order`: The order of the 2-primary 108-stem.
 Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: ? (contains Z/2); completed at 2: the cell is `G ⊗ ℤ_[2]`.
+Value: ? (contains Z/2) (2-primary torsion of order 2^3); completed at 2: the cell is `G ⊗ ℤ_[2]`.
 See [the atlas](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_108_two_primary_order/). -/
 theorem classical_stable_pi_108_two_primary_order :
-    ∃ f : ZMod 2 →+ TensorProduct ℤ (StableStem 108) ℤ_[2], Function.Injective f := by
+    (∃ f : ZMod 2 →+ TensorProduct ℤ (StableStem 108) ℤ_[2], Function.Injective f) ∧ (Nat.card (TensorProduct ℤ (StableStem 108) ℤ_[2]) = 2 ^ 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_108_two_primary_order
 
--- ATLAS-STUB-BEGIN: classical_stable_pi_96_two_primary_order  sha256:33f32101e6d91dc2
+-- ATLAS-STUB-BEGIN: classical_stable_pi_96_two_primary_order  sha256:0171e71b29510637
 /-- Atlas `classical_stable_pi_96_two_primary_order`: The order of the 2-primary 96-stem.
 Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: ? (contains (Z/2)^2); completed at 2: the cell is `G ⊗ ℤ_[2]`.
+Value: ? (contains (Z/2)^2) (2-primary torsion of order 2^10); completed at 2: the cell is `G ⊗ ℤ_[2]`.
 See [the atlas](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_96_two_primary_order/). -/
 theorem classical_stable_pi_96_two_primary_order :
-    ∃ f : ZMod 2 × ZMod 2 →+ TensorProduct ℤ (StableStem 96) ℤ_[2], Function.Injective f := by
+    (∃ f : ZMod 2 × ZMod 2 →+ TensorProduct ℤ (StableStem 96) ℤ_[2], Function.Injective f) ∧ (Nat.card (TensorProduct ℤ (StableStem 96) ℤ_[2]) = 2 ^ 10) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_96_two_primary_order
 
--- ATLAS-STUB-BEGIN: classical_stable_pi_98_two_primary_order  sha256:3fb4a16296ee962f
+-- ATLAS-STUB-BEGIN: classical_stable_pi_98_two_primary_order  sha256:abb87da56992ae3b
 /-- Atlas `classical_stable_pi_98_two_primary_order`: The order of the 2-primary 98-stem.
 Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: ? (contains Z/2); completed at 2: the cell is `G ⊗ ℤ_[2]`.
+Value: ? (contains Z/2) (2-primary torsion of order 2^6); completed at 2: the cell is `G ⊗ ℤ_[2]`.
 See [the atlas](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_98_two_primary_order/). -/
 theorem classical_stable_pi_98_two_primary_order :
-    ∃ f : ZMod 2 →+ TensorProduct ℤ (StableStem 98) ℤ_[2], Function.Injective f := by
+    (∃ f : ZMod 2 →+ TensorProduct ℤ (StableStem 98) ℤ_[2], Function.Injective f) ∧ (Nat.card (TensorProduct ℤ (StableStem 98) ℤ_[2]) = 2 ^ 6) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_98_two_primary_order
@@ -692,5 +692,38 @@ theorem classical_stable_pi_101 :
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_101
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_101_two_primary_order  sha256:edc0fb7d36ef6f09
+/-- Atlas `classical_stable_pi_101_two_primary_order`: The order of the 2-primary 101-stem.
+Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: ? (2-primary torsion of order 2^7); completed at 2: the cell is `G ⊗ ℤ_[2]`.
+See [the atlas](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_101_two_primary_order/). -/
+theorem classical_stable_pi_101_two_primary_order :
+    Nat.card (TensorProduct ℤ (StableStem 101) ℤ_[2]) = 2 ^ 7 := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_101_two_primary_order
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_105_two_primary_order  sha256:b020140641d78534
+/-- Atlas `classical_stable_pi_105_two_primary_order`: The order of the 2-primary 105-stem.
+Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: ? (2-primary torsion of order 2^6); completed at 2: the cell is `G ⊗ ℤ_[2]`.
+See [the atlas](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_105_two_primary_order/). -/
+theorem classical_stable_pi_105_two_primary_order :
+    Nat.card (TensorProduct ℤ (StableStem 105) ℤ_[2]) = 2 ^ 6 := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_105_two_primary_order
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_95_two_primary_order  sha256:690260b6d3d37a20
+/-- Atlas `classical_stable_pi_95_two_primary_order`: The order of the 2-primary 95-stem.
+Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: ? (2-primary torsion of order 2^16); completed at 2: the cell is `G ⊗ ℤ_[2]`.
+See [the atlas](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_95_two_primary_order/). -/
+theorem classical_stable_pi_95_two_primary_order :
+    Nat.card (TensorProduct ℤ (StableStem 95) ℤ_[2]) = 2 ^ 16 := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_95_two_primary_order
 
 end AtlasOfSpheres.ClassicalStable

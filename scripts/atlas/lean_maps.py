@@ -40,6 +40,7 @@ from .lean_terms import (
     Z,
     c2_set,
     cell,
+    degree_floor,
     lean_expr,
     mot_sub,
     need_field,
@@ -229,6 +230,24 @@ def eta_completion_statement(
     )
 
 
+def _own_statement(
+    mr: MapRule, map_id: str, t: dict[str, Ix], s: dict[str, Ix], ctx: Ctx
+) -> str | None:
+    """The statement for a map whose Lean function takes the indices themselves and not the two cells."""
+    if map_id in C2_GROUP_MAPS:
+        f = _c2_group_map(mr, map_id, t, s, ctx)
+    elif map_id in STABLE_SPLIT_GROUPS:
+        f = _stable_split_group(mr, map_id, t, s, ctx)
+    elif (
+        map_id == "fixed_points_c2_unstable"
+        and mr.property == "split_surjective"
+    ):
+        return _split_fixed_points(t, s, ctx)
+    else:
+        return None
+    return PROPERTY[mr.property].format(f=f)
+
+
 def map_statement(
     dom: Domain, mr: MapRule, ctx: Ctx, binder: str
 ) -> tuple[str, str, list[str]]:
@@ -246,14 +265,9 @@ def map_statement(
         t["n"] = int(one[1])
     if MAPS.get((m.kind, fk), ("", None))[0] != tk:
         raise Unexpressible("the map's kinds do not match kinds.py", "map")
-    if m.id in C2_GROUP_MAPS:
-        f = _c2_group_map(mr, m.id, t, s, ctx)
-        statement = PROPERTY[mr.property].format(f=f)
-        return statement, binder, names
-    if m.id in STABLE_SPLIT_GROUPS:
-        f = _stable_split_group(mr, m.id, t, s, ctx)
-        statement = PROPERTY[mr.property].format(f=f)
-        return statement, binder, names
+    own = _own_statement(mr, m.id, t, s, ctx)
+    if own:
+        return own, binder, names
     a, comm = _source_cell(mr, m.id, fk, t, s, ctx)
     tt, ss = affine(m.kind, fk, tk, single=m.id in MAP_TERMS)
     ranks = RANKS.get((m.kind, fk))
@@ -299,6 +313,24 @@ def map_statement(
     n = lean_expr(mr.multiple, ctx.env) if mr.multiple is not None else ""
     statement = PROPERTY[mr.property].format(f=f, a=a, b=b, ell=ell, n=n)
     return statement, binder, names
+
+
+def _split_fixed_points(
+    t: Mapping[str, Ix], s: Mapping[str, Ix], ctx: Ctx
+) -> str:
+    """The unstable fixed-point map has a section that is a homomorphism. The rule must imply a - b ≥ 1, where the
+    map is one (`c2FixedPointsHom`, Equivariant.lean)."""
+    degree = degree_floor(s["a"], s["b"], [*ctx.facts, *ctx.hyps])
+    if degree is None or degree < 1:
+        raise Unexpressible(
+            "property split_surjective of a map out of a pointed set", "map"
+        )
+    p, q, a, b = (nexpr(i, ctx) for i in (t["p"], t["q"], s["a"], s["b"]))
+    ctx.inst(f"[NeZero ({a} - {b})]")
+    return (
+        f"∃ g : SpherePi ({p} - {q}) ({a} - {b}) →* C2Pi {p} {q} {a} {b}, "
+        f"(c2FixedPointsHom {p} {q} {a} {b}).comp g = MonoidHom.id _"
+    )
 
 
 # the maps with a function out of a motivic unstable sheaf of sets (`motivicStabSet`, Interface/Motivic.lean;

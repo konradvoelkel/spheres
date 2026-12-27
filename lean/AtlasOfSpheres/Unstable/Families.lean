@@ -402,4 +402,64 @@ theorem pi2_sl2_contractions_nonsplit (k : Type*) [Field k] [PerfectField k] (hc
   sorry
 -- ATLAS-STUB-END: pi2_sl2_contractions_nonsplit
 
+-- ATLAS-STUB-BEGIN: abh_s2_first_stem_char0  sha256:9c3f384fd0068c64
+/-- Atlas family `abh_s2_first_stem_char0`: First stem of $`S^{2+d,d}`, char. $`0`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: `? . K^M_@{d+2-r}/24 . GW^@{d-r}_@{d+1-r}` (surjects onto `pi_{@{4+r},@{r}}(S^{@{3+d},@{d}})`). See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/abh_s2_first_stem_char0/). -/
+theorem abh_s2_first_stem_char0 (k : Type*) [Field k] [CharZero k] (d r : ℤ) (h : d ≥ 4 ∧ r ≥ 0 ∧ r ≥ d - 3 ∧ r ≤ d + 2) (h1 : 0 ≤ 2 + d) (h2 : 0 ≤ d) (h3 : 0 ≤ 3 + r) (h4 : 0 ≤ r) (h5 : 0 ≤ 3 + d) (h6 : 0 ≤ 4 + r) :
+    (∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k ((d + 2) - r)) 24) X1 (GWSheaf k (d - r) ((d + 1) - r)) ∧ AbSheaf.SurjectsOnto (UnstablePi k (MotSphere k (Int.toNat (2 + d)) d.toNat) (Int.toNat (3 + r)) r.toNat) (X1)) ∧ (AbSheaf.SurjectsOnto (UnstablePi k (MotSphere k (Int.toNat (2 + d)) d.toNat) (Int.toNat (3 + r)) r.toNat) (UnstablePi k (MotSphere k (Int.toNat (3 + d)) d.toNat) (Int.toNat (4 + r)) r.toNat)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: abh_s2_first_stem_char0
+
+-- ATLAS-STUB-BEGIN: pi1_s1_gm_contractions_open  sha256:fac192209d525e77
+/-- Atlas family `pi1_s1_gm_contractions_open`: Contractions of the fundamental sheaf of $`S^1\wedge\mathbb{G}_m^{\wedge i}`, $`i>2`.
+Status `open_unknown`; verification `citation_checked`; base perfect field $`k` (requires: none).
+Value: ? (surjects onto `K^MW_@{i-b}`). See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/pi1_s1_gm_contractions_open/). -/
+theorem pi1_s1_gm_contractions_open (k : Type*) [Field k] [PerfectField k] (i b : ℤ) (h : i ≥ 3 ∧ b ≥ 1) (h1 : 0 ≤ 1 + i) (h2 : 0 ≤ i) (h3 : 0 ≤ 1 + b) (h4 : 0 ≤ b) :
+    GrpSheaf.SurjectsOnto (UnstablePiGrp k (MotSphere k (Int.toNat (1 + i)) i.toNat) (Int.toNat (1 + b)) b.toNat) (KMWSm k (i - b)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi1_s1_gm_contractions_open
+
+-- ATLAS-STUB-BEGIN: pi1_s1_gm_odd_contractions  sha256:5a7818cebba71632
+/-- Atlas family `pi1_s1_gm_odd_contractions`: $`\pi_{1+b,b}` of $`S^{i+1,i}`, odd $`i\geq3`.
+Status `open_unknown`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: ? (surjects onto `K^MW_@{i-b} + K^M_@{3*i-b}/3`). See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/pi1_s1_gm_odd_contractions/). -/
+theorem pi1_s1_gm_odd_contractions (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (i b : ℤ) (h : i ≥ 3 ∧ i % 2 = 1 ∧ b ≥ 1) (h1 : 0 ≤ 1 + i) (h2 : 0 ≤ i) (h3 : 0 ≤ 1 + b) (h4 : 0 ≤ b) :
+    GrpSheaf.SurjectsOnto (UnstablePiGrp k (MotSphere k (Int.toNat (1 + i)) i.toNat) (Int.toNat (1 + b)) b.toNat) (AbSheaf.sum (KMWSm k (i - b)) (AbSheaf.modN (KMSm k ((3 * i) - b)) 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi1_s1_gm_odd_contractions
+
+-- ATLAS-STUB-BEGIN: s_p_2_first_stem_high  sha256:e1e4892c975764fc
+/-- Atlas family `s_p_2_first_stem_high`: First stem of $`S^{p,2}`, weights $`\geq4`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^MW_@{4-b}/12h`. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/s_p_2_first_stem_high/). -/
+theorem s_p_2_first_stem_high (k : Type*) [Field k] [CharZero k] (s b : ℤ) (h : s ≥ 3 ∧ b ≥ 4) (h1 : 0 ≤ s + 2) (h2 : 0 ≤ (s + 1) + b) (h3 : 0 ≤ b) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k (Int.toNat (s + 2)) 2) (Int.toNat ((s + 1) + b)) b.toNat) (KMWMod12h k (4 - b)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: s_p_2_first_stem_high
+
+-- ATLAS-STUB-BEGIN: s_p_2_first_stem_low  sha256:00de7846bd75f2dc
+/-- Atlas family `s_p_2_first_stem_low`: First stem of $`S^{p,2}`, weight $`\leq2`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^MW_@{4-b}/12h . GW^@{2-b}_@{3-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/s_p_2_first_stem_low/). -/
+theorem s_p_2_first_stem_low (k : Type*) [Field k] [CharZero k] (s b : ℤ) (h : s ≥ 3 ∧ b ≥ 0 ∧ b ≤ 2) (h1 : 0 ≤ s + 2) (h2 : 0 ≤ (s + 1) + b) (h3 : 0 ≤ b) :
+    AbSheaf.IsExtension (KMWMod12h k (4 - b)) (UnstablePi k (MotSphere k (Int.toNat (s + 2)) 2) (Int.toNat ((s + 1) + b)) b.toNat) (GWSheaf k (2 - b) (3 - b)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: s_p_2_first_stem_low
+
+-- ATLAS-STUB-BEGIN: s_p_2_first_stem_weight_3  sha256:2b01ae11c3e1f046
+/-- Atlas family `s_p_2_first_stem_weight_3`: First stem of $`S^{p,2}`, weight $`3`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^MW_1/12h + Z/2`. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/s_p_2_first_stem_weight_3/). -/
+theorem s_p_2_first_stem_weight_3 (k : Type*) [Field k] [CharZero k] (s b : ℤ) (h : s ≥ 3 ∧ b = 3) (h1 : 0 ≤ s + 2) (h2 : 0 ≤ (s + 1) + b) (h3 : 0 ≤ b) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k (Int.toNat (s + 2)) 2) (Int.toNat ((s + 1) + b)) b.toNat) (AbSheaf.sum (KMWMod12h k 1) (AbSheaf.const k (ZMod 2))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: s_p_2_first_stem_weight_3
+
 end AtlasOfSpheres.Unstable

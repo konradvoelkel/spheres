@@ -39,8 +39,8 @@ the list: there the text often names generators too, but the statement gives the
 | `levine_weight_zero_faithful`, `zargar_weight_zero_away_from_p` | the constant functor $c$ |
 | `rondigs_z_p_first_stem` | the unit map to $\mathbf{kq}$ |
 
-**The text says that an extension does not split, Lean says only that the group is an extension**, as the value in the data does: `mexc_e6_pi5_low`, `mexc_f4_pi4_low` (found on 2026-12-27
-when the split exceptional groups got their statements; the other extensions of the atlas were not gone through). A faithful statement needs "no exact sequence with these ends and this middle has a section".
+**The text says that an extension does not split, Lean says only that the group is an extension**, as the value in the data does: `mexc_e6_pi5_low`, `mexc_f4_pi4_low`, `s_p_2_first_stem_low` (found on 2026-12-27
+when they got their statements; the other extensions of the atlas were not gone through). A faithful statement needs "no exact sequence with these ends and this middle has a section".
 
 **The statement is a bound, and the text has more** (two or more alternatives for the $2$-primary part): `classical_stable_pi_{70,71,82,83,84,85,86,87,90}_iwx`.
 
