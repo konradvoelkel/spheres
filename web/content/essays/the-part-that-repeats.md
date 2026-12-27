@@ -35,7 +35,7 @@ $$
 p^{\min(n,\ \nu_p(a)+1,\ a-n)}\quad\text{if }a>n,\qquad\text{and none if }a\leq n.
 $$
 
-So the higher the sphere, the later these classes begin. That is as it must be: on a sphere of infinite dimension they never come. For $a>n+\nu_p(a)$ Thompson proved that the homotopy of the sphere maps onto the group $J_{qa-2}(B^{qn})$, which has this order [@Thompson1990, Theorem 1.3, p. 537, and (3.8), p. 552]. For the other $a$ the rule is our own reading of the tables. We compared it with all our values for $p=3,5,7$, in more than 550 cases, and it fails in two:
+So the higher the sphere, the later these classes begin. That is as it must be: on a sphere of infinite dimension they never come. For $a>n+\nu_p(a)$ Thompson proved that the homotopy of the sphere maps onto the group $J_{qa-2}(B^{qn})$, which has this order [@Thompson1990, Theorem 1.3, p. 537, and (3.8), p. 552]. For the other $a$ the rule is our own reading of the tables. We compared it with all our values for $p=3,5,7$ with $n\leq16$ and $a\leq13$, in more than 550 cases, and it fails in two:
 
 - $\pi_{15}(S^5)$ has the 3-part [$\mathbb{Z}/9$](/classical-unstable/#cell=5_15), not $\mathbb{Z}/3\oplus\mathbb{Z}/3$;
 - $\pi_{47}(S^9)$ has the 5-part $\mathbb{Z}/25$.
