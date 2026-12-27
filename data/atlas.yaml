@@ -30371,7 +30371,7 @@ tables:
       date: '2026-12-27'
       note: >-
         Our own argument, unrefereed; Toda pp. 39–50 read as rendered. Ranks, 3-primary orders and the exact sequence of one sign coordinate are tested (`tests/test_c2_unstable_groups.py`). No other source gives these
-        64 groups, and nobody has read the proofs a second time.
+        64 groups. A second reader derived them again from the exact sequence of one sign coordinate and read the proofs (§23 of the note).
     added: '2026-12-27'
     cells:
       - {target: {p: 4, q: 1}, source: {a: 7, b: 3}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}

@@ -123,17 +123,30 @@ def test_the_three_primary_orders() -> None:
     """§16.6: at 3, pi_{a-b}(S^{p-q}) and the invariants in pi_{a-b+1}(S^p) + pi_a(S^p)."""
 
     def at_three(n: int, i: int) -> int:
-        g = pi(n, i) if n else []
+        g = pi(n, i) if n and i >= n else []
         assert g is not None
         return prod(3 for x in g if x and x % 3 == 0)
 
+    def fixed(p: int, i: int) -> int:
+        """Under a reflection of S^p, p even: pi_i(S^p) = pi_{i-1}(S^{p-1}) + pi_i(S^{2p-1}), with signs -1 and 1."""
+        return at_three(2 * p - 1, i) if p % 2 == 0 else 1
+
+    beyond = 0
     for p, q, a, b, g in window():
-        if p in (3, 5):
-            expected = at_three(p - q, a - b)
-            expected *= at_three(p, a - b + 1) if q % 2 == 0 else 1
-            expected *= at_three(p, a) if (b + q) % 2 == 0 else 1
-            found = prod(3 for x in g if x and x % 3 == 0)
-            assert found == expected, (p, q, a, b)
+        if (p, q) == (2, 1):
+            continue
+        n = a - b
+        expected = at_three(p - q, n)
+        expected *= at_three(p, n + 1) if q % 2 == 0 else fixed(p, n + 1)
+        if q % 2 == 0:
+            expected *= at_three(p, a) if b % 2 == 0 else 1
+        else:
+            plus = fixed(p, a)
+            expected *= plus if b % 2 == 0 else at_three(p, a) // plus
+        found = prod(3 for x in g if x and x % 3 == 0)
+        assert found == expected, (p, q, a, b)
+        beyond += (p, q) in groups.FAR
+    assert beyond == 64
 
 
 # The unstable Adams spectral sequence for [Sigma^n RP^b, S^3]: words of Lambda(3) on the classes x^1, ..., x^b.
