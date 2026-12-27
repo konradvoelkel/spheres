@@ -18,7 +18,7 @@ type Groups = dict[uc.Cell, ug.Partition]
 
 
 def groups(table: str) -> Groups:
-    """The cells of a table by (n, stem), as exponents of 2."""
+    """The 2-primary parts by (n, stem), as exponents of 2."""
     tables = {
         t["id"]: t
         for t in load_plain(HERE.parent / "data/atlas.yaml")["tables"]
@@ -26,18 +26,12 @@ def groups(table: str) -> Groups:
     out = {}
     for c in tables[table]["cells"]:
         n, i = c["target"]["n"], c["source"]["i"]
-        out[n, i - n] = tuple(
-            sorted(
-                (
-                    int(m[1]).bit_length() - 1
-                    for m in re.finditer(
-                        r"Z/(\d+)\)?(?:\^(\d+))?", c["value"]["plain"]
-                    )
-                    for _ in range(int(m[2] or 1))
-                ),
-                reverse=True,
-            )
-        )
+        exponents = [
+            (int(m[1]) & -int(m[1])).bit_length() - 1
+            for m in re.finditer(r"Z/(\d+)\)?(?:\^(\d+))?", c["value"]["plain"])
+            for _ in range(int(m[2] or 1))
+        ]
+        out[n, i - n] = tuple(sorted((e for e in exponents if e), reverse=True))
     return out
 
 
@@ -68,10 +62,8 @@ def test_the_known_groups_of_the_comparison_are_in_the_atlas() -> None:
     stable = groups_of_stems()
     assert {s: stable[s] for s in uc.STABLE} == uc.STABLE
     assert {s: sum(stable[s]) for s in uc.STEMS} == uc.STEMS
-    # π_s(S/2): π_s modulo 2, and the elements of order 2 in the stem below
-    assert {
-        s: len(stable[s]) + len(stable[s - 1]) for s in uc.STEMS_MOD_2
-    } == uc.STEMS_MOD_2
+    unstable = groups("integral_unstable_stems_25_31")
+    assert {cell: sum(unstable[cell]) for cell in uc.UNSTABLE} == uc.UNSTABLE
 
 
 def groups_of_stems() -> dict[int, ug.Partition]:
@@ -81,7 +73,10 @@ def groups_of_stems() -> dict[int, ug.Partition]:
         for t in load_plain(HERE.parent / "data/atlas.yaml")["tables"]
     }
     out = {}
-    for c in tables["iwx_stable_stems_20_90"]["cells"]:
+    for c in (
+        *tables["iwx_stable_stems_20_21"]["cells"],
+        *tables["iwx_stable_stems_20_90"]["cells"],
+    ):
         exponents = [
             (int(m[1]) & -int(m[1])).bit_length() - 1
             for m in re.finditer(r"Z/(\d+)\)?(?:\^(\d+))?", c["value"]["plain"])

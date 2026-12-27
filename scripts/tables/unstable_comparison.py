@@ -11,8 +11,9 @@ such a homomorphism exists. On S^3 no element has order 8 (James 1957).
 
 DIR is the unpacked archive adams-ehp-v1.0.0 (doi 10.5281/zenodo.22820890).
 Prints for each cell the groups before and after, and for each differential
-longer than Baer's last, d_8, that the degrees allow, the map under which its
-target stays nonzero. --write saves the pages the test uses.
+longer than Baer's last, d_8, that the degrees allow, what excludes it: a map
+under which its target stays nonzero, or a reason why its sources are cycles.
+--write saves the pages the test uses.
 """
 
 import argparse
@@ -73,6 +74,7 @@ CELLS: dict[Cell, tuple[int, ug.Partition]] = {
 }
 # the 2-primary stable stems whose last page is used below: log of the order
 STEMS = {
+    20: 3,
     25: 2,
     26: 2,
     27: 3,
@@ -90,8 +92,10 @@ STEMS = {
     48: 6,
     49: 2,
 }
-# the same for S/2: |π_s/2| times the number of elements of order 2 in π_{s-1}
-STEMS_MOD_2 = {25: 4, 26: 4, 27: 3, 28: 2, 43: 4, 44: 2}
+# the same for groups π_{n+s}(S^n) that are known from elsewhere, by (n, s)
+UNSTABLE = {(3, 25): 5, (19, 27): 5, (21, 26): 5, (21, 27): 5}
+# a class that is a product of two permanent cycles, the second of them stable
+PRODUCTS = {"3_45_9": ("3_25_5", "28_20_4")}
 
 
 def presentations(page: ug.Page, h0: ug.Doubling) -> set[tuple[int, ...]]:
@@ -276,26 +280,62 @@ class Data:
     def witness(self, v: Set[str]) -> str:
         """A map under which this sum of classes stays nonzero on a last page
         that has exactly the order of the known group: the suspension to the
-        stable stem, James's map H and then that, or on an odd sphere the map
-        to S/2. Empty if there is none."""
+        stable stem, or James's map H and then that. Empty if there is none."""
         n, s, _ = self.degree(next(iter(v)))
-        if self.suspend(v, max(0, s + 2 - n)):
-            return f"stable stem {s}" if s in STEMS else ""
-        if n % 2 and (w := self.image(v, "C2")):
-            t = self.degree(next(iter(w)))[1]
-            return f"S/2, stem {t}" if t in STEMS_MOD_2 else ""
+        if s in STEMS and self.suspend(v, max(0, s + 2 - n)):
+            return f"stable stem {s}"
         if w := self.image(v, "H"):
             m, t, _ = self.degree(next(iter(w)))
-            if self.suspend(w, max(0, t + 2 - m)) and t in STEMS:
+            if (m, t) in UNSTABLE:
+                return f"H, stem {t} of S^{m}"
+            if t in STEMS and self.suspend(w, max(0, t + 2 - m)):
                 return f"H, stable stem {t}"
+        return ""
+
+    def cycle(self, x: str) -> str:
+        """Why the class x carries no differential longer than d_8: it is a
+        product of permanent cycles, or h0 times one, or it is suspended from a
+        class that has no such differential for degree reasons."""
+        n, s, f = self.degree(x)
+        for y in self.cells[n, s]:
+            if y in PRODUCTS and x in (y, self.row[y]["h0target"]):
+                return "product"
+        for m in range(n - 1, 1, -1):
+            last = max(
+                (self.degree(y)[2] for y in self.cells[m, s - 1]), default=0
+            )
+            below = [y for y in self.cells[m, s] if self.degree(y)[2] == f]
+            if last <= f + 8 and any(
+                self.suspend(v, n - m) == {x}
+                for k in range(1, len(below) + 1)
+                for v in combinations(below, k)
+            ):
+                return f"from S^{m}"
         return ""
 
     def check_orders(self) -> None:
         """The last page has the order of the known groups in the stems used."""
         for s, log in STEMS.items():
             assert len(self.cells[s + 2, s]) == log, s
-        for s, log in STEMS_MOD_2.items():
-            assert len(self.cells[0, s]) == log, s
+        for cell, log in UNSTABLE.items():
+            assert len(self.cells[cell]) == log, cell
+
+    def check_products(self, table: Path) -> None:
+        """The products of PRODUCTS are in the published table, and their
+        factors lie on last pages without a longer differential."""
+        want = {(*factors, x) for x, factors in PRODUCTS.items()}
+        with table.open() as file:
+            want -= {
+                (r["factor1"], r["factor2"], r["result"])
+                for r in csv.DictReader(file)
+            }
+        assert not want
+        for a, b in PRODUCTS.values():
+            n, s, _ = self.degree(a)
+            m, t, _ = self.degree(b)
+            assert (n, s) in UNSTABLE
+            assert m == n + s >= t + 2
+            assert t in STEMS
 
 
 def main() -> None:
@@ -305,17 +345,25 @@ def main() -> None:
     args = parser.parse_args()
     data = Data(args.dir / "charts" / "data" / "E8_76.csv")
     data.check_orders()
+    data.check_products(args.dir / "data" / "compositions.csv")
     cases = {cell: data.case(cell) for cell in sorted(CELLS)}
     for cell, case in cases.items():
         before, after = compare(cell, case)
         print(*cell, *sorted(before), "->", *sorted(after))
         targets: dict[tuple[int, int], set[str]] = defaultdict(set)
-        for _, y, _, _ in data.long(cell):
+        sources: dict[tuple[int, int], set[str]] = defaultdict(set)
+        for x, y, _, _ in data.long(cell):
             targets[data.degree(y)[1:]].add(y)
+            sources[data.degree(y)[1:]].add(x)
         for (s, f), found in sorted(targets.items()):
             for k in range(1, len(found) + 1):
                 for v in combinations(sorted(found), k):
-                    w = data.witness(set(v)) or "NOT EXCLUDED"
+                    why = {data.cycle(x) for x in sources[s, f]}
+                    w = data.witness(set(v)) or (
+                        "NOT EXCLUDED"
+                        if "" in why
+                        else "sources: " + ", ".join(sorted(why))
+                    )
                     print(f"    into stem {s}, filtration {f}: {w}")
     if args.write:
         text = {f"{n},{s}": case for (n, s), case in cases.items()}
