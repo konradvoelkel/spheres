@@ -45516,10 +45516,10 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      **The components at the primes $p\geq7$ together, not the integral groups:** $\pi_i(E_8)\otimes\mathbb{Z}[1/30]$ for $3\leq i\leq81$, $i\neq74$, the
+      **The components at the primes $p\geq7$ together, not the integral groups:** $\pi_i(E_8)\otimes\mathbb{Z}[1/30]$ for $3\leq i\leq81$, the
       atlas writing $\mathbb{Z}$ for $\mathbb{Z}[1/30]$. At $p\geq11$ from Mimura–Toda. At $7$ by $E_8\simeq_7B_1^4(7)\times B_{11}^4(7)$: the torsion
-      there is $\mathbb{Z}/343$ in the degrees $50$, $62$ and $74$, from $B_1^4(7)$, and $\mathbb{Z}/2401$ in degree $70$, from $B_{11}^4(7)$. Degree $74$ has no cell,
-      because its value at $19$ rests on a correction (erratum `mimura_toda_1970_table_6_e8_degree_74`). At $5$ the group $E_8$ has torsion in its homology and does not split in this way.
+      there is $\mathbb{Z}/343$ in the degrees $50$, $62$ and $74$, from $B_1^4(7)$, and $\mathbb{Z}/2401$ in degree $70$, from $B_{11}^4(7)$. In degree $74$ the part at $19$ is
+      $\mathbb{Z}/19$, by our computation, where Table 6 prints $\mathbb{Z}_{p^2}$ (erratum `mimura_toda_1970_table_6_e8_degree_74`); the other primes there are as printed. At $5$ the group $E_8$ has torsion in its homology and does not split in this way.
       No text read here states these sums.
     sketch: >-
       Write $B^k$ for $B_1^k(7)$, with the spheres $S^3,S^{15},S^{27},S^{39},S^{51},S^{63}$ for $k=6$. (1) The $7$-part of $\pi_{2N}(\operatorname{SU}(N))\cong\mathbb{Z}/N!$ lies in
@@ -45539,7 +45539,7 @@ tables:
       date: '2026-12-27'
       note: >-
         The statements were read on the page images, their proofs were not followed in full. Lemma 10.2 of the source (p. 678) lists the same degrees at $7$.
-        The orders $7^3$ agree with a computation of the $v_1$-periodic groups of $\operatorname{SU}(n)$ from Stirling numbers. A second instance of Claude computed all cells again, without the splittings: from the Adams operations on the indecomposables of the representation ring of the group itself (Bousfield's description of the $v_1$-periodic groups), compared with the sphere fibrations. All agree.
+        The orders $7^3$ agree with a computation of the $v_1$-periodic groups of $\operatorname{SU}(n)$ from Stirling numbers. A second instance of Claude computed all cells again, without the splittings: from the Adams operations on the indecomposables of the representation ring of the group itself (Bousfield's description of the $v_1$-periodic groups), compared with the sphere fibrations. All agree, in degree $74$ too, where the first computation was from the factors of $E_8$ at each prime.
     added: '2026-12-27'
     cells:
       - {target: {n: 8}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
@@ -45613,6 +45613,7 @@ tables:
       - {target: {n: 8}, source: {i: 71}, value: {latex: '0', plain: '0'}}
       - {target: {n: 8}, source: {i: 72}, value: {latex: '0', plain: '0'}}
       - {target: {n: 8}, source: {i: 73}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 74}, value: {latex: '\mathbb{Z}/343\oplus\mathbb{Z}/121\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19\oplus\mathbb{Z}/31\oplus\mathbb{Z}/37', plain: 'Z/343 + Z/121 + Z/13 + Z/19 + Z/31 + Z/37'}}
       - {target: {n: 8}, source: {i: 75}, value: {latex: '0', plain: '0'}}
       - {target: {n: 8}, source: {i: 76}, value: {latex: '0', plain: '0'}}
       - {target: {n: 8}, source: {i: 77}, value: {latex: '0', plain: '0'}}
@@ -72849,8 +72850,8 @@ errata:
         - {ref: MimuraToda1970, locator: 'Table 1 (p. 328), (1.5) and Theorem 1.1 (p. 318), Theorem 3.2 (p. 324)'}
       basis: source
     atlas_choice: >-
-      `mimura_toda_1970_p_geq_11` has no cell for $\pi_{74}(E_8)$; the computation's $\mathbb{Z}/19$ rests on the atlas's own step
-      and is not entered.
+      `mimura_toda_1970_p_geq_11`, which follows the source, has no cell for $\pi_{74}(E_8)$. The group with $\mathbb{Z}/19$ is in
+      `mimura_nishida_toda_1977_e8_p_geq_7`, marked as concluded by the atlas: two computations of ours give it.
     verification:
       level: citation_checked
       by: claude-opus-5-5
