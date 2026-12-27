@@ -45,7 +45,7 @@ import deal
 
 from . import terms as T
 from .domain import Domain, Item, Value
-from .kinds import INFTY, KINDS
+from .kinds import EXCEPTIONAL, INFTY, KINDS
 
 # base id -> (field term or None, binders)
 BASE_FIELD: dict[str, tuple[str | None, str]] = {
@@ -248,7 +248,10 @@ VALID: dict[str, Callable[[Names], list[str]]] = {
     "motivic_sl": _split_group_valid,
     "motivic_sp": lambda v: [*_split_group_valid(v), f"{v['n']} % 2 = 0"],
     "motivic_spin": _split_group_valid,
-    "motivic_exceptional": _split_group_valid,
+    "motivic_exceptional": lambda v: [
+        *_split_group_valid(v),
+        " ∨ ".join(f"{v['n']} = {n}" for n in EXCEPTIONAL),
+    ],
     **dict.fromkeys(C2_GROUP_KINDS, _split_group_valid),
 }
 
@@ -680,15 +683,29 @@ def _split_group(name: str) -> Callable[[Indices, Indices, Ctx], Any]:
     return group
 
 
+# the motivic spaces of the split exceptional groups by their rank (Interface/MotivicGroups.lean)
+SPLIT_EXCEPTIONAL = {
+    2: "MotG2",
+    4: "MotF4",
+    6: "MotE6",
+    7: "MotE7",
+    8: "MotE8",
+}
+
+
 def _split_exceptional(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
-    """π_{a,b} of the split G₂; the other four have no motivic space in Lean yet."""
+    """π_{a,b} of the split G₂, F₄, E₆, E₇ or E₈. A rank that is a variable goes into `MotExceptional`, a function on
+    ℕ whose value at other numbers means nothing; the hypotheses of the statement keep it to the five ranks."""
     k = need_field(ctx, "the motivic atlas")
-    if t["n"] != 2:
+    n = t["n"]
+    if isinstance(n, Z):
+        return _unstable_pi(k, f"MotExceptional {k} {nexpr(n, ctx)}", s, ctx)
+    if n not in SPLIT_EXCEPTIONAL:
         raise Unexpressible(
             "this split exceptional group has no Lean definition",
             "exceptional",
         )
-    return _unstable_pi(k, f"MotG2 {k}", s, ctx)
+    return _unstable_pi(k, f"{SPLIT_EXCEPTIONAL[n]} {k}", s, ctx)
 
 
 def _no_spectrum(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:

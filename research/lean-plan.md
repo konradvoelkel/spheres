@@ -126,18 +126,12 @@ In this order, unless TauCeti changes it.
 
 ### 3.1 Items without a statement
 
-`build/lean.json` (written by `scripts/build_browser_data.py`) lists them with the reason under `skipped`.
+The packages in their order, with the items, the missing definitions and what stays without a statement: [`lean-missing-statements.md`](lean-missing-statements.md).
+`build/lean.json` (written by `scripts/build_browser_data.py`) lists the items with the reason under `skipped`.
 
-- **Can start now.**
-  - The symbols `Hmot`, `KadamsQ` and `pi_kq`: with the hidden theorem as a named hypothesis (24).
-  - $\operatorname{Spin}(n)$ and $E_6$ to $E_8$ with an involution, the stable split $\operatorname{Spin}$ and the symbols of the first unstable sheaves:
-    `research/motivic-groups.md` §6.
-- **After completion** (`dugger_isaksen_*`, `heller_ormsby_p_complete_*`, `stahn_tau_local_betti_*`, `gheorghe_isaksen_tau_local_betti`, `bgi_*`): the completions
-  exist as notions on both sides, a map between them does not. Check first whether it can be defined without stability. Otherwise 38 (a). The τ-local rules
-  need τ and a product on `SH(ℂ)` as well.
-- **Wait for something else:** `j_so_injective`, `j_so_surjective` (the stable $J$ is built with the sign $+1$, `JStableHom.lean`; its place in the
-  generated statements waits for TauCeti's stable $SO$, `HomotopySpheres` 4A.1; the proofs rest on Adams' theorem, `JStable.lean`); `afh_rational_*` on pointed sets (36); `spin9_f4_iso` (the stabilizer of a point of $\mathbb{OP}^2$ as $\operatorname{Spin}(9)$; parked,
-  several thousand lines).
+Details that the packages rely on: `research/motivic-groups.md` §6 (groups with an involution, the stable split $\operatorname{Spin}$, the first unstable sheaves);
+the stable $J$ is built with the sign $+1$ (`JStableHom.lean`), its place in the generated statements waits for TauCeti's stable $SO$ (`HomotopySpheres` 4A.1), and the proofs
+rest on Adams' theorem (`JStable.lean`); for the maps after completion, check first whether they can be defined without stability, otherwise 38 (a).
 
 What can make a statement false or weaker: completion is not a tensor product in general; complete the sphere, not its homotopy sheaves; where the data
 say "not known to be onto", the statement must not say more. The source of `pi1_s1_gm_open` has an epimorphism onto $K^{MW}_i$ that the entry does not

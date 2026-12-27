@@ -1,4 +1,5 @@
 import AtlasOfSpheres.Interface.Motivic
+import AtlasOfSpheres.Theory.Motivic.MotivicExceptional
 import AtlasOfSpheres.Theory.Motivic.MotivicGroups
 import AtlasOfSpheres.Theory.Motivic.MotivicSpin
 import AtlasOfSpheres.Theory.Motivic.MotivicStableGroups
@@ -17,7 +18,10 @@ motivic space, `UnstablePiSet`, `UnstablePiGrp` and `UnstablePi` (`Interface/Mot
 * `MotSLStable k`, `MotSpStable k`: the spaces of the stable groups `SL = ⋃ SLₙ` and `Sp = ⋃ Sp₂ₙ`
   (`Theory/Motivic/MotivicStableGroups.lean`), with the maps `stabMotSL` and `stabMotSp` into them.
 * `MotSpin k n`: the space of the split `Spinₙ` (`Theory/Motivic/MotivicSpin.lean`).
-* `MotG2 k`: the space of the split `G₂`. The groups `F₄`, `E₆`, `E₇`, `E₈` have no space here yet.
+* `MotG2 k`: the space of the split `G₂`.
+* `MotF4 k`, `MotE6 k`, `MotE7 k`, `MotE8 k`: the spaces of the other split simply connected
+  exceptional groups (`Theory/Motivic/MotivicExceptional.lean`), and `MotExceptional k n` for the
+  one of rank `n`, `G₂` included.
 * `KQSheaf k n`: Quillen K-theory `𝐊^Q_n`, the stable values of `SLₙ`.
 -/
 
@@ -46,6 +50,28 @@ abbrev MotSpin (k : Type u) [CommRing k] (n : ℕ) : MotSpace k :=
 octonions. -/
 abbrev MotG2 (k : Type u) [CommRing k] : MotSpace k :=
   grpSpace (Spec (.of k)) g2Functor
+
+/-- The pointed motivic space over `k` of the split group `F₄`. -/
+abbrev MotF4 (k : Type u) [CommRing k] : MotSpace k :=
+  grpSpace (Spec (.of k)) f4Functor
+
+/-- The pointed motivic space over `k` of the split simply connected group `E₆`. -/
+abbrev MotE6 (k : Type u) [CommRing k] : MotSpace k :=
+  grpSpace (Spec (.of k)) e6Functor
+
+/-- The pointed motivic space over `k` of the split simply connected group `E₇`. -/
+abbrev MotE7 (k : Type u) [CommRing k] : MotSpace k :=
+  grpSpace (Spec (.of k)) e7Functor
+
+/-- The pointed motivic space over `k` of the split group `E₈`. -/
+abbrev MotE8 (k : Type u) [CommRing k] : MotSpace k :=
+  grpSpace (Spec (.of k)) e8Functor
+
+/-- The pointed motivic space over `k` of the split simply connected exceptional group of rank `n`,
+for `n` one of `2, 4, 6, 7, 8`; for the other `n` a point without meaning. For statements in which
+the rank is a variable. -/
+abbrev MotExceptional (k : Type u) [CommRing k] (n : ℕ) : MotSpace k :=
+  grpSpace (Spec (.of k)) (exceptionalFunctor n)
 
 /-- The Nisnevich sheaf `𝐊^Q_n` of Quillen K-theory over `k`, for all integers `n`: `quillenKSheaf`
 (`Theory/KTheory/KTheorySheaf.lean`) for `n ≥ 1`, `ℤ` for `n = 0` and `0` for `n < 0`. The last two

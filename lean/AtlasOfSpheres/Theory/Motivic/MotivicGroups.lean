@@ -32,9 +32,8 @@ built in.
 
 ## Generality
 
-`grpSpace` takes any functor from commutative rings to groups. The next instances are the simply
-connected Chevalley groups of all types (`TauCeti.DynkinType.chevalleyGroup`), which would give
-`F₄`, `E₆`, `E₇` and `E₈` at once; their files are not among those the atlas builds today.
+`grpSpace` takes any functor from commutative rings to groups. `F₄`, `E₆`, `E₇` and `E₈` come from
+the simply connected Chevalley groups of TauCeti (`MotivicExceptional.lean`).
 
 ## References
 

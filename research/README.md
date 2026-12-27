@@ -38,6 +38,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | Note | What it holds |
 |---|---|
 | [`lean-plan.md`](lean-plan.md) | the plan: what is proved, what comes next and in which order, what is missing in the libraries |
+| [`lean-missing-statements.md`](lean-missing-statements.md) | the items without a Lean statement: eleven packages in order, and what stays without |
 | [`conditional-stems.md`](conditional-stems.md) | stable stems from named hypotheses that are not proved in Lean: what this gives; all stems up to 98 and 101, 102, 104 to 106, 108 to 110, 123 and 124 (nine of them only at 2, up to two to five groups), and bounds for the orders at 2 to 127; a first test on six unstable groups; no stem is proved |
 | [`conditional-stems-plan.md`](conditional-stems-plan.md) | packages for more of it; A to F are built, the rest is proposed |
 | [`conditional-three-primary.csv`](conditional-three-primary.csv) | the differentials at 3 in the stems 108 to 159 that the conditional theorem uses, each with a reason and a source; read by `scripts/conditional_three.py` |
