@@ -325,7 +325,7 @@ lemma orderModel_check : ∀ c ∈ orderCounts,
 
 /-- A spectral sequence whose permanent lines lie in the filtration $`0` converges to a group killed
 by $`2`. -/
-lemma exists_convergesTo {E : StemSpectralSequence} {n : ℤ} {L : List Row} (hR : HasRows E n L)
+lemma HasRows.exists_convergesTo {E : StemSpectralSequence} {n : ℤ} {L : List Row} (hR : HasRows E n L)
     (hk : E.KilledBy 2) (h1 : ∀ x ∈ L, x.2.Alive 2) (h0 : ∀ x ∈ L, x.2.Alive 3 → x.2 = .permanent)
     (h4 : ∀ x ∈ L, x.2 = .permanent → x.1 = 0) :
     ∃ (G : Type) (_ : AddCommGroup G), Nonempty (ConvergesTo E n G) := by
@@ -361,7 +361,7 @@ theorem exists_model_orderBounds : ∃ E, OrderInputs E ∧ ∀ c ∈ orderCount
   · obtain ⟨-, h1, h2, h3, -⟩ := orderModel_check c hc
     exact ⟨_, hasRows_manyRows c.1 _ orderModelLines_ok, h1, h2, h3.ge, by rw [h3]; lia⟩
   · obtain ⟨h0, h1, -, -, h4⟩ := orderModel_check c hc
-    exact exists_convergesTo (hasRows_manyRows c.1 _ orderModelLines_ok) (killedBy_manyRows _)
+    exact HasRows.exists_convergesTo (hasRows_manyRows c.1 _ orderModelLines_ok) (killedBy_manyRows _)
       (fun x hx ↦ (h1 x hx).1) (fun x hx h ↦ h0 x hx ⟨(h1 x hx).1, (h1 x hx).2, h⟩) h4
 
 end AtlasOfSpheres.Conditional
