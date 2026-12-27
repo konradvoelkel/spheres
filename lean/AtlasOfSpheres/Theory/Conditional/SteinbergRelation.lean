@@ -42,8 +42,8 @@ namespace AtlasOfSpheres.Conditional.Steinberg
 /-! ## The core of the proof -/
 
 /-- Extension from $`\mathbb{G}_m \times \mathbb{G}_m` to `V`. The groups belong to
-`V`, `V₁` $`= \mathbb{G}_m \times \mathbb{G}_m`, `T` and `T'`, opens of the plane, to its part `X₁` over
-$`\mathbb{G}_m`, to the line $`\mathbb{G}_m \times 1` and to the base `O`. -/
+`V`, `V₁` $`= \mathbb{G}_m \times \mathbb{G}_m`, `T` and `T'`, opens of the plane, to its part
+`X₁` over $`\mathbb{G}_m`, to the line $`\mathbb{G}_m \times 1` and to the base `O`. -/
 theorem exists_extension {GV GV₁ GT GT' GX₁ GLine GO : Type*} [Group GV] [Group GV₁] [Group GT]
     [Group GT'] [Group GX₁] [Group GLine] [Group GO] {P₂ P₁ : Type*} (pt : P₂)
     (rV : GV →* GV₁) (r₁ : GV₁ →* GT') (rT : GT →* GT') (rX : GX₁ →* GV₁)
