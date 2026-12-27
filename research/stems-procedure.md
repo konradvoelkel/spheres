@@ -2,7 +2,7 @@
 
 > 2026-12-23. **Built and tested blind:** rule F, products in the cofibres of 2, η and ν (§5; `scripts/stems/duality_transport.py`, option `--duality`). It is ours and nobody has refereed it. A second instance of Claude has read §5 on 2026-12-26 and found no fault; $2\theta_4=0$ has a source over $\mathbb C$ since then.
 > **Decided** (Konrad, 2026-12-24, §8): the ledger is extended now, a general engine is planned for later (`several-spectra-plan.md`). **Built since:** proof trees and hidden extensions across τ (`tau-extensions.md`, with the newer numbers).
-> **Proposed:** the rest of §4 and of §7. No value of the atlas
+> **Built 2026-12-27:** the full Leibniz rule, in the engine (§11). **Proposed:** the rest of §4 and of §7. No value of the atlas
 > changes through this note, and none of our programs' values beyond stem 90 is entered anywhere.
 
 The question: `cmot` gives Ext over $\mathbb C$, `algnov` the Adams spectral sequence of $C\tau$. What people do after that looks like one trick after the other. Which of the tricks are instances of a rule that a
@@ -83,7 +83,7 @@ targets; the last ones are done by hand with the two theorems (§7 there). The c
 | B1, B2, T (cells of $C\tau$) | Ext, differentials of $C\tau$, maps $i$, $p$ | death with a page, or permanent | yes | a zero in the table that is only "unknown"; $\ker i$ | have it; B1 9,832 deaths, B2 and T 6,220 permanent cycles |
 | D, K (targets) | verdicts | targets are permanent; values excluded | yes | "not zero on $E_r$" needs all that *may* be hit | have it; D 3,456 |
 | L, P (products by permanent cycles) | products by 30 factors | both | yes, for the factors that are permanent | the value holds only up to shorter differentials | have it |
-| L with any factor, any two classes | full product table | both | yes | the same | not; the table exists for 30 factors only |
+| L with any factor, any two classes | products by all factors of degree $\leq36$ or $\leq60$ | both | for one class $y$ of degree $\leq60$ and any $x$ | the same, and a term that is not in the table | have it in the engine, rule `product` (§11) |
 | tau, H | verdicts, $C\tau$ | differentials of τ-multiples | yes | the target must be killed by τ in Ext, exactly | have it |
 | M (cofibres of 2, η, ν) | their Ext, differentials mod τ | $d_r$ on classes killed by $h$ | yes | the lift is known only up to a coset | have it |
 | **F** (pairing of the cofibres) | M's input, products | $d_r(ya)$, both factors arbitrary | yes, for 30 factors $y$ | §5 | **new** |
@@ -264,7 +264,7 @@ An estimate, not a measurement: with the rules of §7, up to 98 % of the differe
 |---|---|---|---|
 | 1 | *Done:* premises in the ledger, `facts.csv` (§4) | no new verdict; without it nothing further can be trusted or checked | small |
 | 2 | *Done, but not for orders of stems:* exactness for τ, then extensions across τ | hoped for up to 41 of the 103 missing to stem 80; it brought 18 | medium; needs stems where little is open |
-| 3 | Full Leibniz rule for all pairs, and all classical $d_2$ as a table | up to 8 of 23 differentials | a longer product table from `cmot_products`; a run to be asked for |
+| 3 | *Done, §11:* full Leibniz rule for one class of degree at most 60. Not done: all classical $d_2$ as a table | hoped for up to 8 of 23 differentials; §11 has what it brought | for the $d_2$: a table from another program |
 | 4 | Differentials from hidden extensions in $C\tau$, for τ-multiples too | 4 of 23 differentials, 15 of the missing extensions | medium |
 | 5 | mmf over $\mathbb C$ | 1 of 23 differentials, 15 extensions | large: φ, Ext over the motivic $A(2)$ beyond 140 |
 | 6 | Generalized Leibniz rule with the test for crossings, Moss's theorem | brackets as facts, the basis for shuffles | large: here a general engine pays |
@@ -284,11 +284,69 @@ Shall the ledger be extended as in §4, premises first (row 1, then row 2 of §7
 
 ## 10. To repeat it
 
+The ledger; the engine with the rule of §11 is at the end of §11.
+
 ```bash
 # the ledger with rule F: the options of research/tau-multiples.md and research/hidden-extensions.md, and
 uv run python scripts/stems/complex_transport.py ... --complexes DIR --products DIR --duality orders --out DIR     # about two and a half minutes
 uv run python scripts/stems/cofibre_blind_test.py --cofibre DIR --reference DIR --ledger LEDGER.csv
 uv run pytest tests/test_duality_transport.py
+```
+
+## 11. The full Leibniz rule
+
+*Built 2026-12-27: the rule `product` in `scripts/stems/spectra_engine.py`, option `--product T` of `spectra_tables.py`; tests in `tests/test_spectra_engine.py`. That the Adams spectral sequence is multiplicative is standard; the way it is read here is ours and nobody has refereed it. The counts were only computed.*
+
+**Statement.** Let $y,x\in E_2$ of the sphere over $\mathbb C$ both survive to $E_r$, let $u$ represent $d_r(y)$ and $v$ represent $d_r(x)$. Then $yx$ survives to $E_r$, and $ux+yv$ represents $d_r(yx)$. The representatives of $d_r(yx)$ are the coset of $B_r$ that contains it,
+$B_r$ being what differentials shorter than $d_r$ hit.
+
+*Proof.* $E_r$ is an algebra, $d_r$ is a derivation, and the products on $E_r$ come from those of Ext. ∎
+
+**How it is read.** $C_r(\cdot)$ is the set of the engine that contains all representatives, "high" a set that contains $B_r$.
+
+1. *Forwards.* $yx$ survives to the smaller of the two pages, and $C_r(yx)\subseteq C_r(y)\,x+y\,C_r(x)+\text{high}$.
+2. *Backwards.* If $x$ survives to $E_r$, then $yv\in C_r(yx)+ux$ for the true $v$ and every representative $u$. A $v$ for which no $u\in C_r(y)$ satisfies this is struck out. If none is left, $x$ is gone before $E_r$.
+3. *The product is zero in Ext.* Then $ux+yv\in B_r$: a relation for $v$, and, if there is one value, a class that is hit by a shorter differential.
+
+**Conditions.**
+
+- **Page.** Nothing is said beyond the page to which both survive. So an $h_4$, $e_0$, $i$, … with $d_2\neq0$ gives a $d_2$ only, however $yx$ goes on.
+- **Therefore not the 13 factors alone.** Of the 13 that rule P does not use, 11 support a $d_2$, one a $d_3$ ($\Delta h_2^2$), and $d_1$ is by now known to be a permanent cycle. What reaches further are *products* of factors that live longer: $h_0h_4$ and $h_0^3h_5$ ($d_3$), $h_3h_5$ ($d_4$), or such as $h_1h_4$, which are permanent though no product of permanent factors.
+  The program takes as $y$ any sum of products of factors and τ of degree at most $T$ that lives to $E_3$, except those that are sums of products of others that live as long (they say nothing new). If $y$ turns out to be permanent it is used as a map, like the factors of rule P.
+- **τ-multiples.** $\tau^ky$ is a class of its own, with its own page: $d_2(e_0g)\neq0$, and $\tau e_0g$ lives to $E_3$. That is one of the $y$ used most. Nothing is divided by τ.
+- **Weights.** Every class sits in one weight, products add them, and a value is looked for in one weight only. So a τ-torsion class is a possible value like any other.
+- **Crossing.** There is no condition, as $y$, $x$ and $yx$ are compared on one page. The price: when $ux+yv$ may be zero on $E_r$, nothing follows for longer differentials.
+- **Unknown is not zero.** $ux$ needs the product by $u$, which is no factor. The program writes $u$ as a sum of words in the factors. If there is none, or a product on the way lies outside the table, nothing is concluded.
+
+**Products.** Two tables of `cmot_tables`: to stem + filtration 232 with the 30 factors of degree at most 36, and to 170 with the 78 of degree at most 60 (option `--more-products`). Every class of Ext to degree 60 is a sum of words in the second set. Different words for one class give the same product: 7,213 random cases with a product that is not zero, no exception.
+Of the 48 new factors the permanent ones are used as in rule P too, for instance $Mh_1$, $\Delta h_1d_0$, $\tau g^2$, $h_2g^2$.
+
+**What it gives.** The engine to stem 96 *without classical data*, basis elements in all studied weights:
+
+| | open, stems 0 to 90 | open, 91 to 96 | rank of the forced deaths, of 2,047 in print | named differentials not found, of 461 |
+|---|---|---|---|---|
+| before | 442 | 287 | 1,906 | 27 |
+| the rule, 30 factors | 434 | 259 | 1,911 | 26 |
+| 78 factors, without the rule | 268 | 210 | 1,949 | 19 |
+| the rule, 78 factors | **189** | **117** | **1,964** | **16** |
+| *for comparison: before, with the classical data* | 217 | 125 | 1,961 | 17 |
+
+- **Blind test**, charts of Isaksen–Wang–Xu to stem 90, no input: 4,971 degrees compared page by page, **no violation** in any run. No verdict of the engine or of the old ledger is lost, and there is no contradiction inside the engine.
+- **Lin–Wang–Xu**, classical, no input: all 1,363 bidegrees of the stems 1 to 96, page by page, no violation.
+- **Of the 23 differentials of §6** 5 are found now: $h_2^2G_0$, $\Delta^2h_1h_3g$, $\Delta^3h_1h_3$, $\tau gQ_2$ and $\tau Q_3$. The first four the engine had before, though only with classical data for some; **only $\tau Q_3$ is new**. The other 18 stay, two of them ($D_2'$, $h_0x_{76,6}$) because a name in print is a sum for us.
+  The hope for 8 was too high: most of the others wait for one fact from a shuffle or from elsewhere, for instance $\Delta h_0^2h_3g_2$ for $d_5(A')$, which IWX cite.
+- **The real gain is another one:** our own tables now reach what needed the published classical data before.
+- **Classically**, beyond what Lin, Wang and Xu have, two classes of stem 95 are permanent: one in (95,5), one in (95,9). These are $h_2g_3$ and $h_1x_{94,8}$, which `stem-bounds.md` §6 gives by other arguments. So this confirms them and is no new value.
+- **To stem 112**, without classical data: 721 basis elements in all weights are open, before it was 1,761 (the rule with 30 factors: 1,669). Of the 906 that the old ledger left open *with* classical data, the engine decided 390 before and decides 652 now; 254 stay, 183 of them in the stems 91 to 112.
+  The blind test to stem 90 passes again (1,966 deaths, 16 named differentials not found), and so does the comparison with Lin–Wang–Xu in 1,917 bidegrees to stem 112. *Not blind-tested over ℂ:* the τ-multiples and torsion classes beyond stem 90, as nothing in print has them.
+- **No group changes**, and no bound that we know of (`ext_pages.py` was not run with the new ledger). Beyond stem 90 everything classical that is new here is in the data of Lin, Wang and Xu already, but for the two classes in stem 95. The open factors 2 in the stems 104 and 123 are not touched.
+- **Replay:** all 1,099,794 facts of the run to stem 96 with 78 factors follow from their premises alone, and all 1,069,874 of the run with 30. The runs to stem 112 were not replayed.
+- **Mutations:** of 20 changes to the rule that take a condition out, the tests find 17; the other three change no result.
+
+**Not done.** Products on the cofibres of 2, η, ν ($d_r(ym)=d_r(y)m+y\,d_r(m)$); pairs in which both classes have degree above 60; a table of all classical $d_2$. A run to stem 112 with the classical data. The proof trees were not read one by one, and no second reader has seen the rule.
+
+```bash
+uv run python scripts/stems/spectra_tables.py --tables DIR --cofibre DIR --complexes DIR --products DIR --more-products DIR --product 60 --duality orders --groups FILE --groups-cofibre DIR --max-stem 96 --out OUT     # 9 minutes, 4.7 GB; to stem 112 37 minutes, 7.9 GB
 ```
 
 ## Appendix: how the lemmas of IWX were sorted

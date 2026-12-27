@@ -98,6 +98,8 @@ class Replay:
             for t in en.cofibres:
                 if t.f.name == name:
                     en.leibniz(t, deg, x)  # type: ignore[arg-type]
+        elif f.rule == "product":
+            en.product(*args)  # type: ignore[arg-type]
         elif f.rule == "outside":
             for argument in en.outside:
                 argument()
