@@ -99,8 +99,8 @@ export function whyHtml(atlas, source) {
 // In the drawer a note shows its title and first sentence; the rest opens on demand (the same notes sit on several
 // cells, k = 3, 7, 11, 15, 19: UX review 2026-12-04). The notes page shows them in full.
 // On the home page and the unstable page (`brief`) a long note keeps only its first sentence and the link: in full the notes made
-// a third to a half of the page, and the unstable page passed its 2 MB. The home page then came within 10 KB of it.
-const BRIEF_FROM = 500; // characters of the source
+// a third to a half of the page, and the unstable page passed its 2 MB.
+const BRIEF_FROM = 400; // characters of the source
 export function noteTemplate(id, brief = false) {
   const n = NOTES_BY_ID[id];
   const [first, whole] = splitFirstSentence(n.text);

@@ -69,7 +69,28 @@ const etaBraid = () =>
     closedBraid(3, ETA_BRAID, "A braid of three strands with six crossings, its ends joined to three rings").svg
   }</div><figcaption class="legend">The braid of η, with the ends joined. Any two of the three rings can be pulled apart; ` +
   "all three together cannot. These are the Borromean rings.</figcaption></figure>";
+/** A step between two states of signed points, on /notes/permutations/: the points are renamed, and a new pair appears. */
+const signedPoints = () => {
+  const Y = (i) => 20 + i * 24;
+  const left = ["+", "+", "+", "−", "−"];
+  const right = ["+", "+", "+", "+", "−", "−", "−"];
+  const to = [1, 0, 2, 6, 5];
+  const sign = (x, y, t) => `<text x="${x}" y="${y + 5}" text-anchor="middle">${t}</text>`;
+  const s =
+    left.map((t, i) => sign(20, Y(i + 1), t)).join("") +
+    right.map((t, i) => sign(260, Y(i), t)).join("") +
+    to.map((j, i) => `<path d="M34 ${Y(i + 1)}C120 ${Y(i + 1)} 160 ${Y(j)} 244 ${Y(j)}"/>`).join("") +
+    `<path class="pair" d="M244 ${Y(3)}C196 ${Y(3)} 196 ${Y(4)} 244 ${Y(4)}"/>`;
+  return (
+    '<figure class="signed-points"><svg viewBox="0 0 280 184" width="280" height="184" role="img" aria-label="Three positive ' +
+    "and two negative points on the left, four positive and three negative on the right. Five lines join the old points to " +
+    `new places; the two new points are joined to each other">${s}</svg><figcaption class="legend">A step from three ` +
+    "positive and two negative points to four and three. The old points change places, and a pair appears. The degree is 1 " +
+    "on both sides. Drawn after Quillen.</figcaption></figure>"
+  );
+};
 const vars = {
+  signedpoints: { html: signedPoints() },
   etabraid: { html: etaBraid() },
   orders: { html: ordersTable() },
   ruler: { html: ruler() },

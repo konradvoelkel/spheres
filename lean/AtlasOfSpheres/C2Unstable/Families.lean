@@ -47,4 +47,14 @@ theorem c2_equivariant_degree (p q : ℤ) (h : p - q ≥ 2 ∧ q ≥ 2) (h1 : 0 
   exact c2_degree_main P b (by omega) (by omega)
 -- ATLAS-STUB-END: c2_equivariant_degree
 
+-- ATLAS-STUB-BEGIN: c2_degree_fixed_circle  sha256:f70c69cba812f691
+/-- Atlas family `c2_degree_fixed_circle`: Degree with a fixed circle.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/f/c2_degree_fixed_circle/). -/
+theorem c2_degree_fixed_circle (q : ℤ) (h : q ≥ 1) (h1 : 0 ≤ q + 1) [NeZero ((Int.toNat (q + 1)) - q.toNat)] :
+    Nonempty (Additive (C2Pi (Int.toNat (q + 1)) q.toNat (Int.toNat (q + 1)) q.toNat) ≃+ ℤ × ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_degree_fixed_circle
+
 end AtlasOfSpheres.C2Unstable

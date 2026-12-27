@@ -649,4 +649,26 @@ theorem classical_stable_pi_96 :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_96
 
+-- ATLAS-STUB-BEGIN: classical_stable_pi_105  sha256:47328290599be7ef
+/-- Atlas `classical_stable_pi_105`: The 105-stem.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6.
+See [the atlas](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_105/). -/
+theorem classical_stable_pi_105 :
+    Nonempty (StableStem 105 ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_105
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_106_two_primary_bound  sha256:e7b1a7dafbbf2c2c
+/-- Atlas `classical_stable_pi_106_two_primary_bound`: An element of order 4 in the 106-stem.
+Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: ? (contains Z/4); completed at 2: the cell is `G ⊗ ℤ_[2]`.
+See [the atlas](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_106_two_primary_bound/). -/
+theorem classical_stable_pi_106_two_primary_bound :
+    ∃ f : ZMod 4 →+ TensorProduct ℤ (StableStem 106) ℤ_[2], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_106_two_primary_bound
+
 end AtlasOfSpheres.ClassicalStable

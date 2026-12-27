@@ -16,7 +16,7 @@ next stem can hit: each at most one, at filtration s + r or above. A class that 
 (`Seen`), and an undetermined class for which no target is left is permanent (`without_target`). Direct: the image of J, Adams's elements mu, and the image of the kernel of the e-invariant in tmf (`direct`).
 Lemma 5.65 of Isaksen, Wang and Xu (arXiv 2001.04511v3) settles the one that is open from stem 92: d_5(g_3) = h_6 d_0^2.
 Their table for the cofibre of tau (Zenodo 6987227) settles d_5(D_11) from stem 109: it is not zero. `SETTLED` has these and
-two more differentials, `PERMANENT` and `BY_WEIGHT` the classes that are permanent cycles for other reasons, `NOT_HIT` and `HIT` what we know
+four more differentials, `PERMANENT` and `BY_WEIGHT` the classes that are permanent cycles for other reasons, `NOT_HIT` what we know
 about targets.
 
 Test, in every run: the known 2-primary order lies in the range in each stem from 1 to 90 for which the atlas has the
@@ -34,8 +34,16 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data/ext/stem-ranges-lwx-2.json"
 FIRST, LAST = 91, 173
 # Classes of which the one differential d_r that is not zero is known, with its r: Lemma 5.65 for d_5(g_3); for d_5(D_11) the entry
-# `classical_stable_pi_109_two_primary_lwx`; for d_8(M_1 h_2) and d_4(h_0 x_{108,6}) research/stems-push.md, sections 11 and 12, ours.
-SETTLED = {(92, 4): 5, (109, 5): 5, (99, 7): 8, (108, 7): 4}
+# `classical_stable_pi_109_two_primary_lwx`; for d_8(M_1 h_2) and d_4(h_0 x_{108,6}) research/stems-push.md, sections 11 and 12, ours; for
+# d_6(x_{113,10}), which contains x_{112,16}, and d_4(d_0 x_{107,12}), which contains x_{120,20}, section 18 there, ours.
+SETTLED = {
+    (92, 4): 5,
+    (109, 5): 5,
+    (99, 7): 8,
+    (108, 7): 4,
+    (113, 10): 6,
+    (121, 16): 4,
+}
 # Undetermined in the data set, but permanent cycles; (stem, filtration, number in the basis of the data set).
 # research/stem-bounds.md, section 6.
 PERMANENT = {
@@ -61,15 +69,30 @@ PERMANENT = {
     (128, 2, "0"),
 }
 # Permanent cycles by the weights over C, research/stems-push.md, section 18, ours: h_4 x_{105,15} + h_3^2 x_{106,14}, [H_1] x_{66,7},
-# x_{128,12}. Apart from PERMANENT, because scripts/stems/weight_rule.py starts from that set and finds these three itself.
-BY_WEIGHT = {(120, 16, "0,1"), (128, 12, "1"), (128, 12, "2")}
-# Permanent cycles that no undetermined differential of the next stem hits: (stem, filtration), one class in each.
+# x_{128,12}, h_0 x_{128,10,2}, h_5 x_{97,10}. Apart from PERMANENT, because scripts/stems/weight_rule.py starts from that set and finds
+# these five itself.
+BY_WEIGHT = {
+    (120, 16, "0,1"),
+    (128, 11, "0"),
+    (128, 11, "1"),
+    (128, 12, "1"),
+    (128, 12, "2"),
+}
+# Permanent cycles that no undetermined differential of the next stem hits: (stem, filtration), one dimension in each.
 # research/stems-push.md, section 18, ours; (120, 24) is g^6, by kappabar^6 != 0 (Behrens, Hill, Hopkins and Mahowald, Proposition 12.1).
 # The ranges use them for the count in their own stem only, not to conclude that a source without a target is permanent.
-NOT_HIT = {(116, 20), (116, 21), (120, 21), (120, 24), (127, 19), (127, 21)}
-# Classes that a differential of the next stem does hit although the data set leaves it open: d_4(d_0 x_{107,12}) is x_{120,20}, perhaps
-# plus h_0^2 d_0 x_{106,14}; the source is (121, 16). research/stems-push.md, section 18, ours. The count for stem 121 does not use it.
-HIT = {(120, 20): (121, 16)}
+NOT_HIT = {
+    (116, 20),
+    (116, 21),
+    (120, 21),
+    (120, 24),
+    (127, 16),
+    (127, 19),
+    (127, 21),
+    (128, 17),
+    (128, 18),
+    (128, 20),
+}
 # Orders that a source gives, as exponents of 2: in stem 120 kappabar^6 is not zero in the cokernel of J (Behrens, Hill, Hopkins, Mahowald,
 # arXiv 1708.06854v4, Table 1 and Proposition 12.1) and the image of J is Z/2; in stem 126 there are theta_6 and a nonzero
 # element of Kervaire invariant 0 (`classical_stable_pi_126_two_primary_coker_j_kervaire_zero`).
@@ -211,7 +234,7 @@ def without_target(
 def ranges(
     rows: list[dict[str, str]], lemma: bool = True, seen: Seen | None = None
 ) -> dict[int, tuple[int, int]]:
-    """The two ends by counting classes; `lemma` turns on SETTLED, PERMANENT, BY_WEIGHT, NOT_HIT and HIT, `seen` what the image of J and tmf see."""
+    """The two ends by counting classes; `lemma` turns on SETTLED, PERMANENT, BY_WEIGHT and NOT_HIT, `seen` what the image of J and tmf see."""
     survive: dict[int, list[int]] = defaultdict(list)
     undecided: dict[int, list[tuple[int, int]]] = defaultdict(list)
     # classes recorded as hit without a source; as many undetermined classes of the next stem die on them
@@ -252,11 +275,6 @@ def ranges(
         free = [
             x for x in sources if not (lemma and (stem + 1, x[0]) in SETTLED)
         ]
-        for (n, target), (_, s) in HIT.items():
-            if lemma and n == stem and any(x[0] == s for x in free):
-                left.remove(target)
-                free = [x for x in free if x[0] != s]
-                settled += 1
         hit = 0
         for s, d in free:
             reach = [t for t in left if t >= s + d]
@@ -304,7 +322,7 @@ def main() -> None:
                 "zenodo:14272279",
                 "arxiv:2001.04511v3, Lemma 5.65",
                 "zenodo:6987227, d_5(DD11)",
-                "research/stem-bounds.md, section 6, and research/stems-push.md, sections 11 to 14 and 18 (eleven permanent cycles, three differentials and six classes that are not hit; unrefereed)",
+                "research/stem-bounds.md, section 6, and research/stems-push.md, sections 11 to 14 and 18 (thirteen permanent cycles, four differentials and ten classes that are not hit; unrefereed)",
                 "Bruner-Rognes, Table 9.4 and Theorem 11.89",
                 "arxiv:2011.08956v4, Theorem 1.2",
                 "arxiv:2105.02601v3, Remarks 1.3 and 1.4",

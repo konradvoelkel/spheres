@@ -54,6 +54,7 @@ What was decided, when, by whom, and why, as far as it still holds. A decision t
 | 2026-12-17 | The console previews no other atlas while hovering: more distracting than useful | Konrad |
 | 2026-12-23 | "Dissent" is called "Corrections"; the atlas says "we" | Konrad |
 | 2026-12-26 | The ranges from the weight rule for the stems 116, 119, 120, 127 and 128 enter, with $2^4$ to $2^7$ in 120; at least $2^8$ in stem 128 waits (`research/stems-push.md` §18) | Konrad |
+| 2026-12-27 | Enter as concluded here: the group in stem 105, a $\mathbb{Z}/4$ in 106, short lists for 95, 98 and 101, and narrower ranges in 112, 113, 121, 127 ($2^{16}$) and 128 ($2^9$) (`research/stems-push.md` §§18 to 21) | Konrad |
 | 2026-12-26 | A correction that our own argument settles is marked as concluded by the atlas, not as open: in the end Lean shows what is true | Konrad |
 | 2026-12-23 | One faint drawing for each area of the site, no marks beside headings (SPEC §13.51) | Konrad |
 | 2026-12-07 | The site is public and indexed. Robots of every kind are allowed, except on `/api/` and `/mod/`; `robots.txt` says yes to search, AI input and AI training; sphere pages with nothing beyond the vanishing range are `noindex` | Konrad |

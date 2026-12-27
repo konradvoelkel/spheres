@@ -16,12 +16,14 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`stem-bounds.md`](stem-bounds.md) | upper bounds for the 2-primary stable stems 91 to 177 |
 | [`stems-beyond-90.md`](stems-beyond-90.md) | the plan of the computation beyond stem 90, and which factor of 2 is open in which stem |
 | [`stems-procedure.md`](stems-procedure.md) | from Ext to the stems: which arguments are rules that a program can apply |
-| [`stems-push.md`](stems-push.md) | a push for new stems (2026-12-26): 85, 86, 93, 94, 96, 102, 108, 109, 110 concluded here, the orders at 2 in 95, 98 and 101, and narrower ranges in 116, 119, 120, 127 and 128; the full LWX data and how to read them |
+| [`stems-push.md`](stems-push.md) | a push for new stems (2026-12-26): 85, 86, 93, 94, 96, 102, 105, 108, 109, 110 concluded here, orders and short lists at 2 in 95, 98 and 101, and narrower ranges in 112, 113, 116, 119 to 121, 127 and 128; the full LWX data and how to read them |
 | [`stems-second-reading-116-128.md`](stems-second-reading-116-128.md) | a second reading of narrower ranges for the stems 116, 119, 120, 127 and 128: the weight rule with its proof, the verdicts, the weak points |
 | [`c2-stem-15-8.md`](c2-stem-15-8.md) | the proof for the $C_2$-equivariant stem (15,8), and what it says about a row of Mahowald's table of 1967 |
 | [`c-motivic-stems-23-to-30.md`](c-motivic-stems-23-to-30.md) | the $\mathbb{C}$-motivic stems 23 to 30 at 2: from the published differentials and hidden extensions to 19 groups, their generators and four equations, as numbered steps |
 | [`ext-r-groups.md`](ext-r-groups.md) | from the last page of the Adams spectral sequence over ℝ to the groups: numbered proofs, verdicts, tests, fourteen groups by hand |
+| [`ext-c2-groups.md`](ext-c2-groups.md) | the Adams spectral sequence over $C_2$ to stem 25, coweights −1 to 7: how the differentials are found, and the step from the last page to the groups, as numbered steps |
 | [`c2-lower-bounds-ko.md`](c2-lower-bounds-ko.md) | a proof of the lower bounds for $C_2$-equivariant stems that $ko_{C_2}$ sees, without the preprints that state them |
+| [`c2-unstable-splitting.md`](c2-unstable-splitting.md) | proofs of the unstable $C_2$-groups that split into classical ones: few sign coordinates in the source, or none in the target |
 | [`tau-multiples.md`](tau-multiples.md) | differentials on τ-multiples; §9 has the proofs of the step to the sphere |
 | [`tau-extensions.md`](tau-extensions.md) | hidden extensions across τ; the ledger of arguments with proof trees |
 | [`hidden-extensions.md`](hidden-extensions.md) | hidden extensions that the cofibre of τ forces |
@@ -70,6 +72,8 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`mahowald-bibliography.md`](mahowald-bibliography.md) | the works of Mark Mahowald, with what was obtained and read |
 | [`snaith-ideas.md`](snaith-ideas.md) | ideas for the atlas from the works of Victor Snaith; 1 to 4 are built, 5 to 8 undecided |
 | [`snaith-bibliography.md`](snaith-bibliography.md) | the works of Victor Snaith, with what was obtained and read |
+| [`quillen-ideas.md`](quillen-ideas.md) | ideas for the atlas from the works of Daniel Quillen; all nine are built |
+| [`quillen-bibliography.md`](quillen-bibliography.md) | the works of Daniel Quillen, with what was obtained and read |
 | [`miller-ideas.md`](miller-ideas.md) | ideas for the atlas from the works of Haynes Miller; ten, of which 1 to 7 are built |
 | [`miller-bibliography.md`](miller-bibliography.md) | the works of Haynes Miller, with what was obtained and read |
 | [`site-wishes.md`](site-wishes.md) | wishes for the site that nobody misses, to strike or take up |

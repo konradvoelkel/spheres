@@ -140,6 +140,26 @@
 .braid .s2 {
   color: var(--t-etale);
 }
+/* A step between signed points, on /notes/permutations/. */
+.signed-points {
+  margin: 1.5rem 0;
+}
+.signed-points svg {
+  max-width: 100%;
+  height: auto;
+}
+.signed-points text {
+  fill: currentcolor;
+  font-size: 20px;
+}
+.signed-points path {
+  fill: none;
+  stroke: var(--t-classical);
+  stroke-width: 2;
+}
+.signed-points .pair {
+  stroke: var(--t-motivic);
+}
 /* An essay with citations (/notes/history/): the author under the title, numbers in brackets, the list at the end. */
 .byline {
   margin-top: -0.4rem;

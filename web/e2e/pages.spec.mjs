@@ -16,7 +16,7 @@ test("a stem says why: its notes and essays; the essays, also on a phone", async
   await expect(page.locator('ul.why a[href="/notes/kervaire_invariant_one/"]')).toBeVisible();
   await page.goto("/notes/");
   const essays = await page.locator("ul.essay-group a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-  expect(essays.length).toBe(28); // and the history, which stands above the groups
+  expect(essays.length).toBe(29); // and the history, which stands above the groups
   await expect(page.locator('#essays ~ p a[href="/notes/history/"]')).toBeVisible();
   await expect(page.locator("ul.essay-paths li")).toHaveCount(3);
   essays.push("/notes/history/");
@@ -854,7 +854,7 @@ test("notes and maps: a page each, linked from a line; old addresses arrive", as
   const w = watch(page, baseURL);
   await page.setViewportSize({ width: 1280, height: 800 });
   for (const [path, line, most] of [
-    ["/notes/", (id) => id, 10],
+    ["/notes/", (id) => id, 11], // one line for each note; 10.3 screens with the notes on the stems 81 to 92
     ["/maps/", (id) => `map-${id}`, 11],
   ]) {
     await page.goto(path);
@@ -1089,14 +1089,14 @@ test("pages claim no more than the data (SPEC §13.43)", async ({ page }) => {
 });
 
 test("an open group with a settled bound says both (SPEC §2.3.3)", async ({ page }) => {
-  await page.goto("/classical-stable/e/classical_stable_pi_105_two_primary_order/");
+  await page.goto("/classical-stable/e/classical_stable_pi_101_two_primary_order/");
   await expect(page.locator(".answer")).toContainText("open; order concluded here: 2-primary torsion of order");
   await expect(page.locator("main .badge.open_unknown").first()).toHaveText("group open");
   await expect(page.locator("main .badge.own").first()).toHaveText("order concluded here");
   await page.goto("/classical-unstable/t/baer_orders_stems_33_50/");
   await expect(page.locator(".answer")).toContainText("open; order bounds proved");
   await expect(page.locator("main .badge.own")).toHaveCount(0);
-  await page.goto("/classical-stable/?base=two_primary#cell=_.105");
+  await page.goto("/classical-stable/?base=two_primary#cell=_.101");
   const status = page.locator("#drawer dt", { hasText: /^Status$/ }).locator("xpath=following-sibling::dd[1]");
   await expect(status).toContainText("open / unknown; its order is concluded here from the sources cited");
 });

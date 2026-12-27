@@ -35,6 +35,41 @@ $$
 
 The first two groups are $\mathbb{Z}$. An element of $\pi_{2n+1}(\operatorname{SU}(n+1))$ is a vector bundle on $S^{2n+2}$; its image in $\mathbb{Z}$ is, up to sign, the Chern class $c_{n+1}$, and these classes are exactly the multiples of $n!$, as Bott showed [@Bott1958, p. 56; @MimuraToda1991, Ch. IV, proof of Theorem 6.13 (2), p. 217]. So $\pi_6(\operatorname{SU}(3))=\mathbb{Z}/6$, although $\pi_6(\operatorname{SU})=0$.
 
+## Loops with even cells
+
+Bott's theorem says among other things that the loops in $\operatorname{SU}$ form the space $BU$. For a finite $n$ one can say how the loops in $\operatorname{SU}(n)$ are built. The loops that are given by Laurent polynomials are enough: up to homotopy they are all loops, and they form a complex with cells in even dimensions only, one for each element of a basis of the homology. This holds for every compact connected Lie group. Quillen stated it in 1975 in unpublished notes [@QuillenNotebooks, 1975-1, p. 28]. In today's words the polynomial loops are the affine Grassmannian [@Zhu2016Grassmannians, Theorem 1.6.1, p. 21], and the cells are its Schubert cells.
+
+For $\operatorname{SU}(n)$ there is one cell for each row $\lambda=(\lambda_1,\dots,\lambda_n)$ of whole numbers with sum 0. Its dimension is
+
+$$
+2\Bigl(\sum_{i<j}|\lambda_i-\lambda_j|-\#\{i<j:\lambda_i>\lambda_j\}\Bigr).
+$$
+
+We wrote this formula down from the general theory and compared it with the homology, a polynomial ring on generators of degree $2,4,\dots,2n-2$ [@Lam2011AffineSchubert, p. 3], for $n\leq5$ in low degrees. The numbers of cells:
+
+| Dimension | 0 | 2 | 4 | 6 | 8 | 10 | 12 |
+|---|---|---|---|---|---|---|---|
+| $\Omega\operatorname{SU}(2)$ | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| $\Omega\operatorname{SU}(3)$ | 1 | 1 | 2 | 2 | 3 | 3 | 4 |
+| $\Omega\operatorname{SU}(4)$ | 1 | 1 | 2 | 3 | 4 | 5 | 7 |
+| $\Omega\operatorname{SU}(5)$ | 1 | 1 | 2 | 3 | 5 | 6 | 9 |
+| $\Omega\operatorname{SU}=BU$ | 1 | 1 | 2 | 3 | 5 | 7 | 11 |
+
+The last row counts partitions, as the cells of a Grassmannian do. The first is $\Omega S^3$. No cell can cancel another one, since all dimensions are even; the homotopy groups of $S^3$ are hidden in the way the cells are attached.
+
+## The same groups in physics
+
+On 15 December 1983 Quillen copied a table of Edward Witten's [@QuillenNotebooks, 1983-14, p. 16]. It is about the strong nuclear force with a large number $F$ of kinds of quarks. The possible states of lowest energy form a space, which depends on the colour group, and its homotopy groups have a meaning.
+
+| Colour group | Space | $\pi_2$ | $\pi_3$ | $\pi_4$ | $\pi_5$ |
+|---|---|---|---|---|---|
+| $\operatorname{SU}(N)$ | $\operatorname{SU}(F)$ | $0$ | $\mathbb{Z}$ | $0$ | $\mathbb{Z}$ |
+| $\operatorname{O}(N)$ | $\operatorname{SU}(F)/\operatorname{O}(F)$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $0$ | $\mathbb{Z}$ |
+| $\operatorname{Sp}(N)$ | $\operatorname{SU}(2F)/\operatorname{Sp}(F)$ | $0$ | $0$ | $0$ | $\mathbb{Z}$ |
+| | Meaning | some colour charges are confined | there is a baryon number | an ambiguity in the quantum theory | the number of colours is a whole number |
+
+The spaces are among those of Bott's theorem. In the stable range the second and third row are the groups $\pi_{i-2}$ of $\operatorname{O}$ and of $\operatorname{Sp}$ [@Bott1959, Corollary to Theorem II, (1.5), pp. 314–315]. The physics is Witten's as Quillen noted it; we did not read Witten's papers.
+
 ## KGL: the period (2,1)
 
 Topological K-theory turns Bott's theorem into periodic spectra $\mathrm{KU}$ and $\mathrm{KO}$, with $\pi_{i+1}(\mathrm{KU})=\pi_i(\operatorname{SU})$ for $i\geq2$ and $\pi_{i+1}(\mathrm{KO})=\pi_i(\operatorname{SO})$ for $i\geq1$. Over a field $k$ the counterpart of $\mathrm{KU}$ is the motivic spectrum $\mathrm{KGL}$ of algebraic

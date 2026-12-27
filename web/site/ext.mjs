@@ -34,6 +34,7 @@ export const REAL_ADAMS = load("motivic-r-adams-2");
 /** The part of the negative cone in Ext over C₂ (scripts/tables/ext_c2.py), and the printed tables of Guillou and Isaksen about it. */
 export const C2_CONE = load("c2-2");
 export const C2_PRINTED = load("c2-guillou-isaksen");
+export const C2_ADAMS = load("c2-adams-2");
 /** The printed differentials and hidden extensions over ℂ to its `last_stem`, and what follows (scripts/tables/ext_motivic_c_adams.py). */
 export const C_ADAMS = load("motivic-c-adams-2");
 /** The files under /data/ext/, by the page they belong to. */
@@ -131,14 +132,13 @@ export const powerOf2 = (n) => (n ? `2${n > 1 ? supNum(n) : ""}` : "1");
 /** A class by its name, else by its place. */
 export const className = (c) => esc(c.label ?? `(${[c.stem, c.f, c.w].filter((x) => x !== null).join(", ")})`);
 
-/** The length of the 2-primary part of the k-th stable stem as the atlas has it (a proved value); null if it has none. */
-export function stemLength(k) {
+/** The k-th stable stem in plain text as the atlas has it (a proved value that is finite at 2); null if it has none. */
+export function stemGroup(k) {
   const cell = STEM_CELLS.get(k);
   if (!cell) return null;
   for (const v of cellValues(cell, GS.bases, BASE_LOC))
-    if (v.x.status === "proved" && (v.key === "Z" || v.key === "completion:2")) {
-      const n = twoLength(v.x.plain);
-      if (n !== null) return n;
-    }
+    if (v.x.status === "proved" && (v.key === "Z" || v.key === "completion:2") && twoLength(v.x.plain) !== null) return v.x.plain;
   return null;
 }
+/** The length of its 2-primary part. */
+export const stemLength = (k) => twoLength(stemGroup(k) ?? "");
