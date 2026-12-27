@@ -15,15 +15,23 @@ variable {S : Scheme.{u}}
 
 /-- Mayer–Vietoris -/
 structure MayerVietoris (G : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) (P : (SmFtSite S)ᵒᵖ ⥤ Type u) where
-  d (D : SmFtSite.DistSquare S) : G.obj (op D.W) → P.obj (op D.X)
-  d_natural {D D' : SmFtSite.DistSquare S} (fX : D.X ⟶ D'.X) (fU : D.U ⟶ D'.U) (fV : D.V ⟶ D'.V)
+  d (D : SmFtSite.DistSquare S) [IsOpenImmersion D.p.hom.left] : G.obj (op D.W) → P.obj (op D.X)
+  d_natural {D D' : SmFtSite.DistSquare S} [IsOpenImmersion D.p.hom.left]
+    [IsOpenImmersion D'.p.hom.left] (fX : D.X ⟶ D'.X) (fU : D.U ⟶ D'.U) (fV : D.V ⟶ D'.V)
     (fW : D.W ⟶ D'.W) (hU : fU ≫ D'.j = D.j ≫ fX) (hV : fV ≫ D'.p = D.p ≫ fX)
     (hWU : fW ≫ D'.wu = D.wu ≫ fU) (hWV : fW ≫ D'.wv = D.wv ≫ fV) (w) :
     d D (G.map fW.op w) = P.map fX.op (d D' w)
-  d_eq_iff (D : SmFtSite.DistSquare S) (w) : d D w = d D 1 ↔
-    ∃ u v, w = G.map D.wu.op u * G.map D.wv.op v
-  glue (D : SmFtSite.DistSquare S) (u v) (h : G.map D.wu.op u = G.map D.wv.op v) :
+  d_left (D : SmFtSite.DistSquare S) [IsOpenImmersion D.p.hom.left] (u) :
+    d D (G.map D.wu.op u) = d D 1
+  exists_mul_of_d_eq (D : SmFtSite.DistSquare S) [IsOpenImmersion D.p.hom.left] (w)
+    (hw : d D w = d D 1) : ∃ u v, w = G.map D.wu.op u * G.map D.wv.op v
+  glue (D : SmFtSite.DistSquare S) [IsOpenImmersion D.p.hom.left] (u v)
+    (h : G.map D.wu.op u = G.map D.wv.op v) :
     ∃ x, G.map D.j.op x = u ∧ G.map D.p.op x = v
+
+instance isOpenImmersion_awaySquare_p (X : SmFtSite S) (f g : Fun X)
+    (h : ∃ a b, a * f + b * g = 1) : IsOpenImmersion (awaySquare X f g h).p.hom.left :=
+  inferInstanceAs (IsOpenImmersion (X.scheme.basicOpen g).ι)
 
 /-- invariance -/
 structure LineInvariant (G : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) (P : (SmFtSite S)ᵒᵖ ⥤ Type u) :
@@ -79,12 +87,19 @@ lemma MayerVietoris.d_away (hM : MayerVietoris G P) {X X' : SmFtSite S} {f g : F
       P.map r.op (hM.d (awaySquare X' f' g' h') w) :=
   hM.d_natural (D := awaySquare X f g h) (D' := awaySquare X' f' g' h') r rf rg rw' hf hg h₁ h₂ w
 
-lemma MayerVietoris.d_away_eq_iff (hM : MayerVietoris G P) {X : SmFtSite S} {f g : Fun X}
-    (h : ∃ a b, a * f + b * g = 1) (w : G.obj (op (inter X f g h))) :
-    hM.d (awaySquare X f g h) w = hM.d (awaySquare X f g h) (1 : G.obj (op (inter X f g h))) ↔
-      ∃ (u : G.obj (op (away X f))) (v : G.obj (op (away X g))),
-        w = G.map (inter₁ h).op u * G.map (inter₂ h).op v :=
-  hM.d_eq_iff (awaySquare X f g h) w
+lemma MayerVietoris.d_away_left (hM : MayerVietoris G P) {X : SmFtSite S} {f g : Fun X}
+    (h : ∃ a b, a * f + b * g = 1) (u : G.obj (op (away X f))) :
+    hM.d (awaySquare X f g h) (G.map (inter₁ h).op u) =
+      hM.d (awaySquare X f g h) (1 : G.obj (op (inter X f g h))) :=
+  hM.d_left (awaySquare X f g h) u
+
+lemma MayerVietoris.exists_mul_of_d_away_eq (hM : MayerVietoris G P) {X : SmFtSite S}
+    {f g : Fun X} (h : ∃ a b, a * f + b * g = 1) (w : G.obj (op (inter X f g h)))
+    (hw : hM.d (awaySquare X f g h) w =
+      hM.d (awaySquare X f g h) (1 : G.obj (op (inter X f g h)))) :
+    ∃ (u : G.obj (op (away X f))) (v : G.obj (op (away X g))),
+      w = G.map (inter₁ h).op u * G.map (inter₂ h).op v :=
+  hM.exists_mul_of_d_eq (awaySquare X f g h) w hw
 
 /-- the inclusion of a smaller open -/
 def awayMap (X : SmFtSite S) (e f : Fun X) :
@@ -125,8 +140,8 @@ lemma MayerVietoris.exists_mul (hM : MayerVietoris G P) (X : SmFtSite S) (e f g 
       hM.d (awaySquare X f (e * g) h) (1 : G.obj (op (inter X f (e * g) h))) := by
     apply hP
     rw [← nat, ← nat, map_one, map_map, hfc]
-    exact (hM.d_away_eq_iff h₁ _).2 ⟨α, 1, by rw [map_one, mul_one]⟩
-  obtain ⟨v, t, hvt⟩ := (hM.d_away_eq_iff h _).1 hd
+    exact hM.d_away_left h₁ α
+  obtain ⟨v, t, hvt⟩ := hM.exists_mul_of_d_away_eq h _ hd
   have h3 := congrArg (G.map fW.op) hvt
   rw [map_map, hfc, map_mul (G.map fW.op).hom, map_map, map_map, hfu, hfv] at h3
   obtain ⟨γ, hγ, -⟩ := hM.exists_glue (away X e) _ _ h₁ ((G.map (awayMap X e f).op v)⁻¹ * α)
