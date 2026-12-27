@@ -228,11 +228,6 @@ of the build before stating 1,864 and 5,100 classes.
 
 ### 3.6 Motivic homotopy and stability (paused)
 
-- **V4**, `gm_smash_higher_contractions`: $\pi_{b,b}(\mathbb{G}_m^{\wedge q})=0$ for $b\ge q+1$. Built: $S^{q,q}\cong\mathbb{G}_m^{\wedge q}$, the model sheaf $Q_q$, which is discrete and fibrant
-  (`GmSmash*.lean`, `OneLocus.lean`), and that the fibrant replacement $R$ of $\mathbb{G}_m^{\wedge q}$ maps to $Q_q$ injectively on homotopy groups (`GmSmashContraction.lean`; so
-  `gm_smash_discrete_vanishing`, and V4.3 is not needed). Open: (1) that $R\to Q_q$ is an objectwise trivial fibration (over a connected scheme it has a section; products and 2-out-of-3 do
-  the rest); (2) that a section of $Q_q$ over $\mathbb{G}_m^b\times V$ that is trivial on each unit section is trivial: some entry of the tuple would be $1$ on two of the unit sections, so it
-  is $1$ (M).
 - **V6**, `simplicial_sphere_degree`: $\pi_{s,0}(S^{s,0})=\mathbb{Z}$. The other items on simplicial spheres are proved (`SphereContraction.lean`, `CircleContraction.lean`): the fibrant
   replacement $R$ of $S^s$ maps to the locally constant functions $C(-,K)$ into a Kan complex $K\simeq S^s$, injectively on homotopy groups. Open: that this map is
   also onto on connected schemes (M), and that $\pi_s(K)=\mathbb{Z}$, which needs $\pi_n(K)\cong\pi_n(\mathrm{Sing}|K|)$, not in TauCeti (L); for $s=1$ one can take $K=B\mathbb{Z}$.

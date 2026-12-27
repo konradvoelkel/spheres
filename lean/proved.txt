@@ -78,6 +78,7 @@ gm_higher_contractions
 gm_pi_0_0
 gm_pi_1_1
 gm_smash_discrete_vanishing
+gm_smash_higher_contractions
 greenlees_quigley_rational_c2_fixed_line
 greenlees_quigley_rational_c2_stem_zero_even
 greenlees_quigley_rational_c2_stem_zero_odd

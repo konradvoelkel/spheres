@@ -524,6 +524,9 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `SphereContraction.lean` | The contractions of the homotopy sheaves of the simplicial spheres vanish: a constant space is compared with the locally constant functions into a Kan complex |
 | `CircleContraction.lean` | The simplicial circle has no motivic homotopy sheaves above `π₁` |
 | `GmSmashContraction.lean` | The spheres `S^{q,q} = 𝔾ₘ^{∧q}` have no motivic homotopy sheaves in positive simplicial degree: a space is compared with a fibrant presheaf that agrees with it over connected schemes |
+| `GmSmashFibration.lean` | The fibrant replacement of a space maps to a fibrant presheaf with discrete values by an objectwise trivial fibration, if the two agree over connected schemes |
+| `GmSmashFaces.lean` | A section of the local model of `𝔾ₘ^{∧q}` over `𝔾ₘ^b × V` that is the base point on each unit section is the base point, for `b > q` |
+| `GmSmashWeights.lean` | `π_{b,b}(S^{q,q})` is a point for `b > q` |
 | `MotivicHomotopy.lean` | The motivic homotopy sheaves `π_{a,b}`, for `a ≥ b + 1` |
 | `MotivicHomotopySet.lean` | The motivic homotopy sheaves `π_{a,b}` as sheaves of sets, for `a ≥ b` |
 | `MotivicLiftUnique.lean` | The suspension map does not depend on the chosen extension |

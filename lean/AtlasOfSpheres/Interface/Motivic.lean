@@ -15,6 +15,7 @@ import AtlasOfSpheres.Theory.Motivic.MotivicStabilizationSet
 import AtlasOfSpheres.Theory.MilnorWitt.MotivicGmValues
 import AtlasOfSpheres.Theory.Motivic.CircleContraction
 import AtlasOfSpheres.Theory.Motivic.GmSmashContraction
+import AtlasOfSpheres.Theory.Motivic.GmSmashWeights
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorKM
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorWittSheaf
 import AtlasOfSpheres.Theory.MilnorWitt.GWtilde

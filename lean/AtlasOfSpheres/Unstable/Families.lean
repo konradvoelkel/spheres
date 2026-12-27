@@ -206,7 +206,10 @@ Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/g
 theorem gm_smash_higher_contractions (k : Type*) [Field k] [PerfectField k] (q b : ℤ) (h : q ≥ 2 ∧ b ≥ q + 1) (h1 : 0 ≤ q) (h2 : 0 ≤ b) :
     SetSheaf.Iso (UnstablePiSet k (MotSphere k q.toNat q.toNat) b.toNat b.toNat) (AbSheaf.toSet (ZeroSheaf k)) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  have e : MotSphere k q.toNat q.toNat = motSphereFt _ 0 q.toNat :=
+    congrArg (fun p ↦ motSphereFt _ p q.toNat) (Nat.sub_self _)
+  rw [e, UnstablePiSet, Nat.sub_self]
+  exact nonempty_motivicPiSet_gmSmash k (by omega)
 -- ATLAS-STUB-END: gm_smash_higher_contractions
 
 -- ATLAS-STUB-BEGIN: abh_first_stem_suspended  sha256:d24398416774934d
