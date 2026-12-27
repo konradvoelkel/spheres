@@ -26,6 +26,8 @@ import AtlasOfSpheres.Theory.Foundations.ConnectedCW
 import AtlasOfSpheres.Theory.Foundations.FibreHomology
 import AtlasOfSpheres.Theory.Foundations.SerreGysin
 import AtlasOfSpheres.Theory.Foundations.SerreGysinHomology
+import AtlasOfSpheres.Theory.Foundations.SerreEdge
+import AtlasOfSpheres.Theory.Foundations.ConstantCoefficients
 import AtlasOfSpheres.Theory.Foundations.ConnectedMapHomology
 import AtlasOfSpheres.Theory.Classical.AdamsFiltration
 import AtlasOfSpheres.Theory.Classical.Freudenthal
