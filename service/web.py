@@ -74,6 +74,8 @@ def parse_index(s: str) -> str | None:
     out: dict[str, int | str] = {}
     for part in s.split(","):
         k, _, v = part.strip().partition("=")
+        if k.strip() in out:
+            return None
         if (k.strip(), v.strip()) == ("n", "inf"):
             out["n"] = "inf"
             continue

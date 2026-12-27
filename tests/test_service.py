@@ -289,6 +289,17 @@ def test_the_form_says_what_is_wrong(api: tuple[str, Store, web.App]) -> None:
     assert store.submissions() == []
 
 
+def test_a_malformed_request_gets_an_answer(
+    api: tuple[str, Store, web.App],
+) -> None:
+    base, store, _ = api
+    many = {**FORM, **{f"x{i}": "1" for i in range(100)}}
+    assert req(base + "/api/submit", many)[0] == 413
+    for twice in ("p=2,p=3", "n=3,n=inf", "n=inf,n=3"):
+        assert req(base + "/api/submit", {**FORM, "target": twice})[0] == 400
+    assert store.submissions() == []
+
+
 def test_submit_rate_limit(api: tuple[str, Store, web.App]) -> None:
     base, _store, _ = api
     codes = [req(base + "/api/submit", FORM)[0] for _ in range(11)]
@@ -459,6 +470,21 @@ def test_mod_accept_needs_valid_yaml_and_tokens(
         ["add", "references", "TestRef2026"],
         ["add", "entries", "test_pi_4_0_of_s_3_2"],
     ]
+
+
+def test_mod_answers_a_malformed_request(
+    moderation: tuple[str, Store, modmod.Mod],
+) -> None:
+    base, store, m = moderation
+    sid = store.add_submission({"reference": "R", "description": "D"})
+    huge = f"{base}/mod/s/{'9' * 20}"
+    assert req(huge)[0] == 404 and req(huge + "/reject", {})[0] == 404
+    for act, field in (("validate", "csrf"), ("accept", "csrf2")):
+        path = f"/mod/s/{sid}/{act}"
+        assert req(base + path, {"yaml": "x", field: "é"})[0] == 403
+    path = f"/mod/s/{sid}/validate"
+    st, page = req(base + path, {"yaml": "a: 2026-13-40", "csrf": m.csrf(path)})
+    assert st == 200 and "Cannot apply" in page
 
 
 def test_mod_reject(
