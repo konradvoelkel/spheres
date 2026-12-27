@@ -201,7 +201,7 @@ def index(value: object) -> str:
 
 def describe(s: dict[str, Any]) -> str:
     kind = "mistake reported" if s.get("about") else "new information"
-    lines = [f"#{s['id']}  {clean(s['created'], 10)}  {kind}"]
+    lines = [f"#{s['id']}  {clean(s['created'])[:10]}  {kind}"]
     cell = [
         clean(s.get("atlas") or "", 40),
         f"target {index(s['target'])}" if s.get("target") else "",

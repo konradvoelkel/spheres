@@ -18,7 +18,7 @@ from typing import Any
 import pytest
 
 from service import notify, web
-from service.store import Store
+from service.store import Store, today
 
 T0 = dt.datetime(2026, 12, 27, 12, 0, tzinfo=dt.UTC)
 MINUTE, HOUR, DAY = (
@@ -209,6 +209,7 @@ def test_the_mail_holds_nothing_private(world: World) -> None:
     assert "https://spheres.konradvoelkel.com/mod/" in text
     assert "mistake reported" in text and "Toda 1962" in text
     assert "target n=3; source k=7" in text
+    assert f"#1  {today()}  mistake" in text
 
 
 def test_text_of_a_submission_stays_on_its_line(world: World) -> None:
