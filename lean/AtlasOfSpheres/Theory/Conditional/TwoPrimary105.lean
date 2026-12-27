@@ -627,10 +627,13 @@ end Stem105Two
 theorem twoPrimary_stableStem_105 (H : Stem105Two (TwoPrimaryStem 105)) :
     Nonempty (TwoPrimaryStem 105 ≃+ (Fin 6 → ZMod 2)) := H.nonempty_addEquiv
 
+/-- The stem $`105` has nothing at $`3` (Ravenel, 2nd ed., Table A3.4, p. 369). -/
+def NoThree105 : Prop := ∀ x : StableStem 105, 3 • x = 0 → x = 0
+
 /-- *Conditional: the stem $`105` is $`(\mathbb{Z}/2)^6`*, if the hypotheses at $`2` hold and no
 other prime occurs. None of them is proved in Lean. -/
 theorem stableStem_105 (h₀ : OnlyTwoAndThree (StableStem 105))
-    (h₃ : ∀ x : StableStem 105, 3 • x = 0 → x = 0) (H : Stem105Two (TwoPrimaryStem 105)) :
+    (h₃ : NoThree105) (H : Stem105Two (TwoPrimaryStem 105)) :
     Nonempty (StableStem 105 ≃+ (Fin 6 → ZMod 2)) := by
   obtain ⟨e⟩ := nonempty_addEquiv_prod_primaryComponent h₀
   obtain ⟨e₂⟩ := twoPrimary_stableStem_105 H

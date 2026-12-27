@@ -124,7 +124,7 @@ def motivic_table() -> dict[tuple[int, int], list[tuple[int, int]]]:
     out: dict[tuple[int, int], list[tuple[int, int]]] = defaultdict(list)
     with gzip.open(ROOT / "data/ext/motivic-c-large.csv.gz", "rt") as f:
         for r in csv.DictReader(f):
-            if r["stem"] in ("108", "109"):
+            if r["stem"] in ("105", "108", "109"):
                 out[int(r["stem"]), int(r["filtration"])].append(
                     (int(r["weight"]), int(r["tau_torsion"] or 0))
                 )
@@ -262,6 +262,90 @@ def test_the_rows_of_the_stem_108_are_those_of_the_data_set() -> None:
         if (r["stem"], r["s"]) == ("108", "8")
     ]
     assert moore == [("0", "9995")]
+
+
+FIVE = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary105.lean"
+
+
+def rows105() -> list[tuple[int, str]]:
+    text = FIVE.read_text(encoding="utf-8")
+    block = text[text.index("def rows105") : text.index("structure Stem98")]
+    return [
+        (int(s), fate)
+        for s, fate in re.findall(
+            r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block
+        )
+    ]
+
+
+def test_the_rows_of_the_stem_105_count_the_classical_ext() -> None:
+    table = Counter(
+        {
+            s: n
+            for s in range(60)
+            if (n := sum(not torsion for _, torsion in motivic(105, s)))
+        }
+    )
+    assert Counter(s for s, _ in rows105()) == table
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_facts_for_the_stem_105_are_in_the_data_set() -> None:
+    """The rows of the stem, then the facts of TwoPrimary105.lean marked as table, by field."""
+    folder = Path(os.environ["LWX_DIR"])
+
+    def lines(name: str) -> list[dict[str, str]]:
+        raw = (folder / name).read_bytes()
+        text = raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8-sig")
+        return list(csv.DictReader(io.StringIO(text)))
+
+    def fate(r: dict[str, str]) -> str:
+        level = int(r["level"])
+        if level < 5000:
+            return f"hit {level}"
+        if r["diff"] != "[NULL]":
+            return f"supports {10000 - level}"
+        return "permanent" if level == 9000 else f"open {10000 - level}"
+
+    def table(name: str) -> dict[int, list[tuple[int, str, str]]]:
+        out: dict[int, list[tuple[int, str, str]]] = defaultdict(list)
+        for r in lines(f"{name}_AdamsE2_ss.csv"):
+            out[int(r["stem"])].append((int(r["s"]), r["base"], fate(r)))
+        return out
+
+    sphere, moore, sigma = table("S0"), table("C2"), table("Csigma")
+    assert Counter(rows105()) == Counter((s, f) for s, _, f in sphere[105])
+    # card_in: one open line comes from the stem 106; card_106_low, card_106_6
+    assert [x for x in sphere[106] if "open" in x[2]] == [(6, "0", "open 12")]
+    assert [x for x in sphere[106] if x[0] < 7] == [(6, "0", "open 12")]
+    # gap, card_eleven
+    left = [s for s, _, f in sphere[98] if f == "permanent"]
+    assert not [x for x in sphere[98] if "open" in x[2]]
+    assert not [x for x in sphere[99] if "open" in x[2] and x[0] > 8]
+    assert left == [6, 8, 11, 14, 14, 15, 50]
+    # g_not_hit: the stem 107 of C sigma begins in filtration 5
+    assert min(s for s, _, _ in sigma[107]) == 5
+    # card_M_low, card_M_6, card_M_8, card_M_9
+    low = [x for x in moore[106] if x[0] < 10]
+    assert [x[0] for x in low] == [6, 8, 8, 9]
+    assert [x[2] for x in low] == ["open 13", "hit 2", "supports 2", "open 7"]
+    # not_hit: the class is left, and only (106, 6) and (106, 9) are open
+    assert (21, "2", "permanent") in moore[105]
+    assert [x[0] for x in moore[106] if "open" in x[2]] == [6, 9]
+
+    def rows(name: str, stem: int, s: int, base: str) -> list[tuple[str, int]]:
+        return [
+            (r["diff"], int(r["level"]))
+            for r in lines(f"cofseq_S0__{name}__S0.csv")
+            if (r["stem"], r["s"], r["base"]) == (str(stem), str(s), base)
+        ]
+
+    # j_eight, nu_eleven, detects_c, fifty; the rows of S -> S/2 for not_hit
+    assert ("0,2", 9999) in rows("Cnu", 98, 8, "1")
+    assert ("0", 9997) in rows("Cnu", 98, 11, "0")
+    assert ("0,1", 9998) in rows("Csigma", 98, 8, "1")
+    assert ("0", 9998) in rows("Csigma", 98, 50, "0")
+    assert ("2", 10000) in rows("C2", 105, 21, "0")
 
 
 def two_part(plain: str) -> Counter[int]:
