@@ -131,8 +131,8 @@ function groupLength(plain) {
 const lengths = new Map();
 /** The item with the groups that entered the atlas from this page. */
 const ENTERED = "c2_stems_adams";
-/** What the values rest on: Araki and Iriye, the charts of Guillou and Isaksen alone, our groups over ℝ, the last page below, or an entry for one group. */
-const origins = { iriye: 0, charts: 0, real: 0, adams: 0, single: 0 };
+/** What the values rest on: Araki and Iriye, the charts of Guillou and Isaksen alone, our groups over ℝ, the last page below, that page with elements on the cells of projective spaces, or an entry for one group. */
+const origins = { iriye: 0, charts: 0, real: 0, adams: 0, cells: 0, single: 0 };
 for (const cell of A.pages.flatMap((p) => p.cells)) {
   const { s, w } = cell.source;
   const bound = counted.get(`${s},${s - w}`);
@@ -150,6 +150,7 @@ for (const cell of A.pages.flatMap((p) => p.cells)) {
     if (from.some((id) => id.includes("iriye"))) origins.iriye += 1;
     else if (from.some((id) => id.startsWith("r_stems_") || id === "c2_stems_adams_8_11")) origins.real += 1;
     else if (from.every((id) => id === ENTERED)) origins.adams += 1;
+    else if (from.every((id) => id === "c2_stems_on_cells")) origins.cells += 1;
     else if (from.every((id) => id === "gi_c2_stable_stems")) origins.charts += 1;
     else if (from.every((id) => id.startsWith("c2_stable_pi_"))) origins.single += 1;
     else throw new Error(`ext: where does the C₂-equivariant group in (${s}, ${w}) come from: ${from.join(", ")}?`);
@@ -368,7 +369,7 @@ page(PATH, {
     `The build compares this with every finite group that <a href="${atlasCanon("c2_stable")}">the atlas</a> has in this range, ${compared} of them, and fails if one is too large. In ${equal} the order is exactly 2ⁿ (in bold); in the others there must be differentials. ` +
     `For example stem 15 in coweight 1 has ${counted.get("15,1").join(" + ")} classes and a group of order ${powerOf2(lengths.get("15,1"))}. A sign ∞ stands for a tower without end.</p>\n` +
     `<p>The comparison is not independent in every place. In ${origins.iriye} of the ${compared} the atlas has a value of Araki and Iriye, found by other methods. In ${origins.charts} the group rests only on the charts of the same paper (${read("Figure 14.5")}). ` +
-    `In ${origins.real} it comes from the groups over ℝ that we found ourselves with Ext over ℝ, ${origins.adams} are read off the last page <a href="#groups">below</a>, and ${origins.single} are entries of their own.</p>\n` +
+    `In ${origins.real} it comes from the groups over ℝ that we found ourselves with Ext over ℝ, ${origins.adams} are read off the last page <a href="#groups">below</a>, ${origins.cells} follow from it with elements on the cells of projective spaces, and ${origins.single} are entries of their own.</p>\n` +
     `<h3 id="counts-negative">Coweights ${minus(COUNT_COWEIGHTS[0])} to 1</h3>${countTable(COUNT_COWEIGHTS.filter((c) => c < 2))}` +
     `<h3 id="counts-positive">Coweights 2 to ${COUNT_COWEIGHTS.at(-1)}</h3>${countTable(COUNT_COWEIGHTS.filter((c) => c >= 2))}` +
     `<h2 id="chart">Charts</h2><p>${COWEIGHTS.map((c) => `<a href="#coweight-${c}">Coweight ${minus(c)}</a>`).join(", ")}.</p>\n` +
