@@ -6,7 +6,7 @@ import { page } from "../frame.mjs";
 import { ownValue } from "../grid-data.mjs";
 import { atlasHead, BASE_LOC, STEM_CELLS, stemUrl } from "../group-index.mjs";
 import { pageGraph } from "../jsonld.mjs";
-import { atlasPath, crumbsNav, itemUrl } from "../links.mjs";
+import { atlasPath, crumbsNav } from "../links.mjs";
 
 const PATH = "/orders-of-stable-stems/";
 const SUP = (n) => [...String(n)].map((d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join("");
@@ -68,7 +68,7 @@ page(PATH, {
     '<h2 id="oeis">Compared with the OEIS</h2>\n' +
     '<p>The <a href="https://oeis.org/A048648">On-Line Encyclopedia of Integer Sequences, A048648</a>, lists the orders up to k = 83 (its revision of 28 June 2026, ' +
     `compared on 26 December 2026). 81 of the 83 agree with ours. In the stems 70 and 71 it has 512 and ${digits(2n * at(71))}, twice our ${at(70)} and ${digits(at(71))}: these are the ` +
-    `orders of the groups that Isaksen, Wang and Xu print, which <a href="${itemUrl("iwx_2023_stems_70_71")}">Burklund, Isaksen and Xu correct</a>. ` +
+    `orders of the groups that Isaksen, Wang and Xu print, which <a href="/corrections/iwx_2023_stems_70_71/">Burklund, Isaksen and Xu correct</a>. ` +
     "The two lists have sources in common, so the agreement is no independent check.</p>\n" +
     '<h2 id="list">As a list</h2>\n' +
     `<p>k = 1 to ${gap - 1}, separated by commas:</p>\n<pre><code>${rows
