@@ -77,7 +77,7 @@ export function tex(src, display = false, where = "") {
         strict: "error",
         macros: { ...MACROS },
         output: "htmlAndMathml",
-      });
+      }).replaceAll("\\allowbreak", ""); // a copied formula pastes as it was written
     html = unNot(html);
   }
   cache.set(key, html);
