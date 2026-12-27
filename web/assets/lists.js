@@ -1,5 +1,5 @@
 // The pages around the atlas: the contribution form, the list of submissions, the order of the references.
-import { button, el, groupBy, idx } from "./dom.js";
+import { button, el, groupBy, idx, setAddress } from "./dom.js";
 import { sitePath } from "./grid-core.js";
 
 /** What the pages need to name and link items, written into them at build time. Anyone may submit any text as an id, so
@@ -204,7 +204,7 @@ export function initRefSort() {
     const u = new URL(location.href);
     if (key === "new") u.searchParams.delete("sort");
     else u.searchParams.set("sort", key);
-    history.replaceState(null, "", u);
+    setAddress(u);
   };
   bar.addEventListener("click", (ev) => {
     const btn = ev.target.closest("button[data-sort]");

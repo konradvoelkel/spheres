@@ -794,6 +794,34 @@ def push_from_elsewhere(seed: Path, name: str) -> str:
     return git(seed, "rev-parse", "HEAD").strip()
 
 
+def test_publisher_builds_nothing_from_a_state_it_could_not_fetch(
+    store: Store, repos: tuple[Path, Path], tmp_path: Path
+) -> None:
+    origin, clone = repos
+    before = git(clone, "rev-parse", "HEAD")
+    sid = store.add_submission({"reference": "R", "description": "D"})
+    store.decide(sid, "accepted", None, CONTRIB)
+    p = Publisher(store, clone, tmp_path / "www", build_cmd=["touch", "built"])
+    away = origin.rename(tmp_path / "away.git")
+    p.run_once()
+    s = sub(store, sid)
+    assert s["status"] == "failed" and "git fetch" in s["error"]
+    assert not s["commit_sha"] and git(clone, "rev-parse", "HEAD") == before
+    assert not (clone / "built").exists()
+    # published but not built: the retry builds what is on origin by then
+    away.rename(origin)
+    store.update_submission(sid, status="accepted")
+    p.build_cmd = ["false"]
+    p.run_once()
+    assert sub(store, sid)["commit_sha"]
+    newer = push_from_elsewhere(tmp_path / "seed", "later.txt")
+    store.update_submission(sid, status="accepted")
+    p.build_cmd = ["test", "-f", "later.txt"]
+    p.run_once()
+    assert sub(store, sid)["status"] == "published"
+    assert git(clone, "rev-parse", "HEAD").strip() == newer
+
+
 def test_publisher_starts_from_origin_whatever_its_clone_holds(
     store: Store, repos: tuple[Path, Path], tmp_path: Path
 ) -> None:

@@ -42,6 +42,16 @@ export const idx = (o) =>
     .map(([k, x]) => `${k}=${x}`)
     .join(",");
 
+/** Write the state of the page into its address. Safari allows 100 such changes in ten seconds and throws at the next one:
+ *  the address then lags behind, and the page goes on. */
+export function setAddress(url) {
+  try {
+    history.replaceState(null, "", url);
+  } catch {
+    /* the next change writes the whole state again */
+  }
+}
+
 /** The values of `xs` by key, in the order the keys first appear. */
 export function groupBy(xs, key) {
   const groups = new Map();
