@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **A new open problem**: [which Kervaire classes survive at an odd prime](https://spheres.konradvoelkel.com/open/#problem-odd_primary_kervaire_classes)? Settled for $p\geq5$; at $p=3$ there is a claimed answer by a language model of OpenAI (2026-12-27).
 - **Curtis's conjecture**: the [problem](https://spheres.konradvoelkel.com/open/#problem-curtis_conjecture) stays open and now names a claimed proof by a language model of OpenAI, which nobody we know of has checked (2026-12-27).
 - **The 4-sphere has more than one smooth structure**: two Lean proofs of December 2026, by language models, are entered in the [problem on smooth structures](https://spheres.konradvoelkel.com/open/#problem-smooth_structures_on_spheres), the essay on exotic spheres and the list of machine proofs. The entry had equated uniqueness with $\Theta_n=0$ in every dimension, which is wrong in dimension 4 (2026-12-27).
 - **Chromatic splitting**: the [open problem](https://spheres.konradvoelkel.com/open/#problem-chromatic_splitting_conjecture) and the essay on the chromatic picture no longer call everything from height 3 on open. The weak form is false in a range of cases (Beaudry–Schlank); three claims by a language model of OpenAI on the strong form are listed as claims (2026-12-27).

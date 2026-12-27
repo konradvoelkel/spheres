@@ -8766,6 +8766,17 @@ references:
     read: >-
       Read: the introduction, the statement of the key lemma on Dickson algebras, and the last section. The whole proof was not checked.
     proofs_unchecked: true
+  - id: OpenAI2026KervaireThree
+    type: preprint
+    authors: [OpenAI]
+    title: The Kervaire Invariant Problem at the Prime Three
+    year: 2026
+    url: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Kervaire-Invariant-Problem-at-the-Prime-Three-September-24-2026/paper.pdf
+    contains: >-
+      Theorem 1.1 (p. 1): at the prime 3 exactly $b_0$, $b_2$ and $b_3$ survive in the Adams spectral sequence, in the stems 10, 106 and 322, each with a representative of order 3. Written by a language model; no person signs for the proof.
+    read: >-
+      Read: the introduction and parts of the proof. The proof was not checked.
+    proofs_unchecked: true
   - id: BeaudryEtAl2022ExoticPicard
     type: preprint
     authors: [Agnès Beaudry, Irina Bobkova, Paul G. Goerss, Hans-Werner Henn, Viet-Cuong Pham, Vesna Stojanoska]
@@ -70554,6 +70565,27 @@ problems:
       note: >-
         Nishida read on the page images of pp. 707 and 731 (docs/VERIFICATION.md).
     added: '2026-12-04'
+  - id: odd_primary_kervaire_classes
+    title: Which Kervaire classes survive at an odd prime?
+    status: partly
+    statement: >-
+      For $p$ odd the Adams spectral sequence has classes $b_j$, $j\geq0$, on the 2-line, in stem $2(p-1)p^{j+1}-2$. They correspond to the $h_j^2$ at $p=2$, whose survival is the [Kervaire invariant one problem](/open/solved/#problem-kervaire_invariant_problem).
+      Which of them survive? $b_0$ always does, and detects $\beta_1$. For $p\geq5$ no other one does (Ravenel). For $p=3$ the class $b_1$ (stem 34) dies and $b_2$ (stem 106) survives.
+      A paper of September 2026, written by a language model of OpenAI, claims the rest: $b_3$ (stem 322) survives and no later one does. We did not check the proof, and no person has published a review that we know of.
+    remaining: >-
+      $p=3$ and $j\geq3$: a check of the claimed answer.
+    history:
+      - {date: 1978, event: 'p ≥ 5: b_j does not survive for j ≥ 1; at p = 3 the argument fails, b_1 dies and b_2 survives', ref: Ravenel2003, locator: 'Theorem 3.4.4(c) (p. 87), Theorem 6.4.2 (p. 213)', note: 'first in a paper of Ravenel of 1978; that b_0 survives is in 3.4.4(c) too'}
+      - {date: 2003, event: 'the fate of b_j at p = 3 for j > 2 is called unknown', ref: Ravenel2003, locator: 'after Proposition 6.4.11 (p. 217)', note: 'the date is that of the second edition'}
+      - {date: '2026-09-24', event: 'claimed for p = 3: exactly b_0, b_2 and b_3 survive, each with a representative of order 3', ref: OpenAI2026KervaireThree, locator: 'Theorem 1.1 (p. 1)', note: 'written by a language model; proof not checked. A review by another program of OpenAI asks for one more step in Lemma 4.4'}
+    about: [atlas: classical_stable, {atlas: classical_stable, source: {k: 10}}, {atlas: classical_stable, source: {k: 34}}, {atlas: classical_stable, source: {k: 106}}]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Ravenel's book read at the pages named, in the text of the author's file; of the paper by OpenAI the statement. No proof was checked.
+    added: '2026-12-27'
   - id: smooth_structures_on_spheres
     title: Which spheres have a unique smooth structure?
     status: partly
