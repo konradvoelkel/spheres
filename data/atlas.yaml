@@ -30245,7 +30245,7 @@ tables:
       date: '2026-12-27'
       note: >-
         Our own argument, unrefereed; Toda pp. 39–50 and 61 read as rendered. The same program gives 59 cells that other items have, and all agree. The maps out of projective spaces agree with
-        an unstable Adams spectral sequence (`tests/test_c2_unstable_groups.py`).
+        an unstable Adams spectral sequence (`tests/test_c2_unstable_groups.py`). A second reader (Claude) derived the isomorphisms and bounds for the orders before reading, and checked the steps and all 95 cells, with Toda's values as cited.
     added: '2026-12-27'
     cells:
       - {target: {p: 2, q: 1}, source: {a: 3, b: 2}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}', plain: 'Z + Z'}}
