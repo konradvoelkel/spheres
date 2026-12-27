@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { htmlText } from "../assets/grid-core.js";
-import { extractedWords, forEachPage, ldOf, metaOf, unEsc, watch } from "./common.mjs";
+import { extractedWords, forEachPage, ldOf, metaOf, ONLY_CHROMIUM, unEsc, watch } from "./common.mjs";
 
 test("every page in the sitemap is HTML with one h1", async ({ request, baseURL }) => {
   const xml = readFileSync("dist/sitemap.xml", "utf8");
@@ -358,7 +358,9 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   context,
   request,
   baseURL,
+  browserName,
 }) => {
+  test.skip(browserName !== "chromium", ONLY_CHROMIUM);
   const w = watch(page, baseURL);
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   const today = await page.evaluate(() => {

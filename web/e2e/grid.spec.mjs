@@ -1,7 +1,7 @@
 // The explorer: the grid, its map, the console, the drawer, the signs.
 import { test, expect } from "@playwright/test";
 import { existsSync, readFileSync } from "node:fs";
-import { FIRST_SCREEN, LIVE, watch } from "./common.mjs";
+import { FIRST_SCREEN, LIVE, ONLY_CHROMIUM, watch } from "./common.mjs";
 
 test("home opens on the classical unstable atlas and lists every atlas", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
@@ -546,7 +546,13 @@ test("a selected cell stays framed, and the console opens the corresponding cell
   expect(w.errors).toEqual([]);
 });
 
-test("links to other atlases keep the base, and a cell's link can be copied", async ({ page, context, baseURL }) => {
+test("links to other atlases keep the base, and a cell's link can be copied", async ({
+  page,
+  context,
+  baseURL,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", ONLY_CHROMIUM);
   const w = watch(page, baseURL);
   // a map into this atlas, evaluated over C in the other: pi^s_3 -> pi_{3,1}(1) over C, where it is Z/24 (ℂ is the
   // motivic stable atlas's default base since 2026-12-07: no query)
@@ -615,7 +621,7 @@ test("a large grid is drawn in two steps; the rest comes past the edge, with the
   await expect(rows).toHaveCount(90);
   await expect(page.locator("#grid thead th")).toHaveCount(92);
   await expect(page.locator("#grid caption")).not.toContainText("Drawn up to");
-  await expect.poll(async () => Math.round((await top()) - before)).toBe(80);
+  await expect.poll(async () => Math.abs((await top()) - before - 80)).toBeLessThan(1.5); // WebKit: 79
   await expect(page.locator("#grid td.selected button")).toHaveAttribute("aria-label", /^i = 36, n = 35:/);
   await expect(page.locator(".map-rows span.selected")).toHaveText("35");
   await open();
@@ -640,7 +646,10 @@ test("on a phone a large grid starts with a corner and grows in two steps", asyn
   await expect(page.locator("#grid td[data-start]")).toBeInViewport();
   // past the right edge: the part a wide screen starts with; the button draws all of it
   await page.locator(".gridwrap.map").focus();
-  for (let i = 0; i < 40 && (await rows.count()) === 20; i++) await page.keyboard.press("ArrowRight");
+  for (let i = 0; i < 80 && (await rows.count()) === 20; i++) {
+    await page.keyboard.press("ArrowRight");
+    await page.waitForTimeout(50); // Firefox and WebKit draw more slowly than the keys come
+  }
   await expect(rows).toHaveCount(35);
   await page.getByRole("button", { name: "Show the whole grid" }).click();
   await expect(rows).toHaveCount(90);
@@ -732,7 +741,9 @@ test("a cell without a value is framed too when it is selected", async ({ page }
 test("a copied formula pastes as TeX; the drawer leads down to its notes", async ({
   page,
   baseURL,
+  browserName,
 }) => {
+  test.skip(browserName !== "chromium", ONLY_CHROMIUM);
   const w = watch(page, baseURL);
   await page.goto("/classical-stable/t/toda_stable_stems/");
   const copied = await page.evaluate(() => {
@@ -831,5 +842,5 @@ test("the panel of a cell: no word of the program, and every link leads somewher
   });
   expect(links.size).toBeGreaterThan(500);
   expect(dead).toEqual([]);
-  expect(w.errors).toEqual([]);
+  expect(w.errors.filter((e) => !e.includes("downloadable font"))).toEqual([]); // Firefox: cut off by the next page
 });

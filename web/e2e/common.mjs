@@ -45,6 +45,9 @@ export const metaOf = (html) => ({
   description: unEsc(html.match(/<meta name="description" content="([^"]*)"/)[1]),
 });
 
+// The tests run in Chromium. For Firefox and WebKit (`--browser=…`, CONTRIBUTING.md): what only Chromium lets a test do.
+export const ONLY_CHROMIUM = "reads the clipboard or the fonts used, which only Chromium allows";
+
 // "Comes early": it starts on the first screen, 812 px high on the phone and 800 px on the desktop. The limit was 700 px until 2026-12-23; the fonts of
 // GitHub's runner are wider, and there 706 to 744 px failed seven times with nothing wrong (research/fast-ci.md §2).
 export const FIRST_SCREEN = 780;

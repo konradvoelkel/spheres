@@ -1,6 +1,6 @@
 // The look: fonts, frame, light and dark, widths, folded lists.
 import { test, expect } from "@playwright/test";
-import { FIRST_SCREEN, watch } from "./common.mjs";
+import { FIRST_SCREEN, ONLY_CHROMIUM, watch } from "./common.mjs";
 
 // SEO audit 2026-12-07, fix 11: KaTeX's stylesheet as served lets formulas show in a fallback font while theirs loads.
 test("KaTeX's fonts: font-display swap, never block", async ({ request }) => {
@@ -12,7 +12,8 @@ test("KaTeX's fonts: font-display swap, never block", async ({ request }) => {
 
 // The site ships its text font (web/assets/fonts/), so that line breaks do not depend on the reader's system: four runs of
 // GitHub's checks failed on 2026-12-17 because DejaVu Sans is wider than Noto Sans.
-test("the text is set in the site's own font, signs and marks too", async ({ page }) => {
+test("the text is set in the site's own font, signs and marks too", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", ONLY_CHROMIUM);
   await page.goto("/classical-unstable/");
   await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
   const cdp = await page.context().newCDPSession(page);
