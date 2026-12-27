@@ -62244,7 +62244,7 @@ entries:
     value:
       latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}'
       plain: '(Z/2)^5 + (Z/4)^2 + (Z/3)^2'
-    statement: '$\pi^s_{85}\cong(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}$. No text read here states this group: it is the atlas''s own conclusion, by an argument nobody outside has refereed. The published sources leave two groups at the prime 2, $(\mathbb{Z}/2)^5\oplus(\mathbb{Z}/4)^2$ and $(\mathbb{Z}/2)^7\oplus\mathbb{Z}/4$, decided by one hidden 2-extension, from $h_1f_2$ in filtration 5 to $h_2h_4Q_3$ (Isaksen–Wang–Xu, Table 17; undetermined in the dataset of Lin, Wang and Xu). We conclude that it holds. Over $\mathbb{C}$, the proof of Lemma 5.26 of Isaksen–Wang–Xu together with the differential $d_9$ on the class $x_{85,6}+h_0^3c_3$ in the dataset of Lin, Wang and Xu forces the class $h_1f_2$ of weight 45 to die; the element in question is detected by $\tau h_1f_2$, of weight 44, and its image in the cofibre of $\tau$ by $h_0^3c_3$. In motivic Ext, $h_0\cdot h_0^3c_3=\tau^2h_2h_4Q_3$. A Toda bracket, the geometric boundary theorem for the cofibre sequence of $\tau$ on the Moore spectrum (whose Ext in the degree $(86,6,44)$ holds only multiples of $\tau$), and the fact that $\tau\,i(h_2h_4Q_3)$ is a permanent cycle that is not hit there carry the extension to the sphere; Betti realization gives the classical one. The odd part is that of both sources. **Weak points:** the argument is ours and unrefereed; it takes the Toda bracket of Lemma 5.26 from print and the $d_9$ from the machine-proved dataset; the two analogous known cases (stems 66 and 86) do not meet its hypothesis, so the mechanism has not been tested on a known case.'
+    statement: '$\pi^s_{85}\cong(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}$. No text read here states this group: it is the atlas''s own conclusion, by an argument nobody outside has refereed. The published sources leave two groups at the prime 2, $(\mathbb{Z}/2)^5\oplus(\mathbb{Z}/4)^2$ and $(\mathbb{Z}/2)^7\oplus\mathbb{Z}/4$, decided by one hidden 2-extension, from $h_1f_2$ in filtration 5 to $h_2h_4Q_3$ (Isaksen–Wang–Xu, Table 17; undetermined in the dataset of Lin, Wang and Xu). We conclude that $h_1f_2$ supports one, by two arguments. *First*, over $\mathbb{C}$: by the proof of Lemma 5.26 of Isaksen–Wang–Xu and the $d_9$ on $x_{85,6}+h_0^3c_3$ in the dataset, the element in question is detected by $\tau h_1f_2$, and its image in the cofibre of $\tau$ by $h_0^3c_3$. As $h_0\cdot h_0^3c_3=\tau^2h_2h_4Q_3$ in motivic Ext, a Toda bracket and the geometric boundary theorem put $2\{h_1f_2\}$ on $h_2h_4Q_3$. *Second*: a map of filtration 1 from the cofibre of 2 to the cofibre of $\nu$ sends the lift of $h_1f_2$ to $h_4^2D_3$, which supports a $d_9$ in the dataset; over $\mathbb{C}$ no class of the right weight hits its target earlier. So the lift is not a permanent cycle, and no element on $h_1f_2$ has order 2. This gives the group again, but not the class on which the double lies. Moreover $4\{h_1f_2\}=0$: the group of the cofibre of $\tau$ in the stem 85 and the weight 44, $(\mathbb{Z}/2)^4\oplus\mathbb{Z}/4$, leaves no room for an element of order 8, and Table 1 of Isaksen–Wang–Xu has no such group. The steps are in `research/stems-push.md`, §4. The odd part is that of both sources. **Weak points:** both arguments are ours and unrefereed, and they share their sources: the machine-proved dataset, the tables of Isaksen–Wang–Xu and our tables modulo $\tau$. The first takes the Toda bracket of Lemma 5.26 from print, and its mechanism has not been tested on a known case; the second rests on the $d_9$ on $h_4^2D_3$, which Isaksen–Wang–Xu leave open, and on a list of classes by weight.'
     techniques:
       - id: adams_spectral_sequence
         role: primary
@@ -62260,9 +62260,12 @@ entries:
       - ref: IsaksenWangXu2023
         locator: 'Table 9, row (85, 6, 44) (v3, p. 115)'
         note: 'the differential d_9 left undecided there'
+      - ref: IsaksenWangXu2023
+        locator: 'Theorem 5.68 and Table 9, row (91, 6, 48); Lemmas 5.49 and 7.45 (v3)'
+        note: 'for the second argument: the differentials, and an element of order 2 on h_2h_4Q_3'
       - ref: LinWangXu2024Dataset
-        locator: 'S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stem 85; Table of Proofs, rows 2670051 and 2670052'
-        note: 'd_9 on (85,6) is not zero; nine surviving classes; the extension on the class of filtration 5 is undetermined'
+        locator: 'S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stem 85; Table of Proofs, rows 2670051, 2670052 and 2653689'
+        note: 'd_9 on (85,6) is not zero; nine surviving classes; the extension on the class of filtration 5 is undetermined; row 2653689: d_9 on h_4^2D_3 in stem 91'
       - ref: LinWangXu2024Machine
         locator: '§§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)'
         note: 'how the tables are read, and what a machine proof consists of'
@@ -62272,9 +62275,9 @@ entries:
     supersedes: classical_stable_pi_85_iwx
     verification:
       level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-26'
-      note: 'The cited statements were read at the locators during the push for new stems of 2026-12-26 (Lemma 5.26 and its proof in the text layer of v3), the dataset by scripts. The value is the atlas’s own conclusion: one derivation, rebuilt step by step by a second reader, with no outside referee'
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The cited statements were read at the locators during the push for new stems of 2026-12-26 (Lemma 5.26 and its proof in the text layer of v3), the dataset by scripts. The value is the atlas’s own conclusion: two arguments, each read step by step by a second instance of Claude, with no outside referee. Theorem 5.68, Table 9, Table 17 and the Lemmas 5.49 and 7.45 were read on 2026-12-27 in the text layer of v3'
     lean:
       status: none
     added: '2026-12-26'

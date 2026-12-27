@@ -89,7 +89,7 @@ The order at 2 and a short list of groups: 95 ($2^{16}$), 98 ($2^6$), §§11, 13
   *The test itself.* An earlier version of this item expected $d_{10}(T)$ on $D[1]$, $D=x_{84,15}+x_{84,15,2}$, and concluded that $z[0]$ must be hit early in $C\nu$ or the first argument is wrong. That does not follow: $d_9(T)=gMg[0]$ fits both, with $2\{h_1f_2\}$ on $h_2h_4Q_3$ up to
   an element on $gMg$. Whether classically $d_8(x_{87,7}[4])$ or $d_5(\Delta h_1H_1[4])$ is $z[0]$ stays open; neither argument needs it.
   *Weak points:* the $d_9$ on $h_4^2D_3$ is from LWX's program alone (IWX leave it open); step 3 is a list of classes by weight from our tables; IWX's theorem on the differentials was not proved again.
-- **The step $4\{h_1f_2\}=0$** is missing in the text of the entry `classical_stable_pi_85`. It is excluded by IWX, Table 1, and proved in `conditional-inputs.md`, card `x-85`.
+- **The step $4\{h_1f_2\}=0$:** an element of order 8 is excluded by IWX, Table 1, and by an argument of ours in `conditional-inputs.md`, card `x-85`.
 
 ## 5. Stem 86: what was tried first
 The group is argued in §10; what stands here is the way to it, and how to read the data.

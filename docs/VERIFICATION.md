@@ -1146,3 +1146,9 @@ Three independent readers went through the 42 new errata, tried to defend each a
 
 - Lundell 1992 (`1bf7c65a8b2f1c57`), pp. 258 and 260, on the page images: $\pi_{14}(\operatorname{SO}(n))$ for $n=10,11,12$ and $\pi_{15}(\operatorname{SO}(10))$ stand there. `so_degree_14`, `so_degree_15` and `su_7_9_11_odd_part` (Imanishi 1967, Theorem 1) are no longer marked as concluded by the atlas.
 - `classical_stable_pi_90_lwx` is marked so now, as its note always said. `classical_stable_pi_101` puts the 2-primary part (ours) and Nakamura's 3-primary part together; no new reading.
+
+## Log, 2026-12-27 (Claude: the stem 85, a second argument and the step 4x = 0)
+
+- `classical_stable_pi_85`: the group is unchanged. Added: a second argument through the cofibre of $\nu$, and why $4\{h_1f_2\}=0$. Read for it in Isaksen–Wang–Xu (2001.04511v3), text layer: Theorem 5.68, Table 9 with the row (91, 6, 48), Tables 1, 4 and 17, Lemmas 5.49, 7.45 and 7.46.
+  The dataset of Lin, Wang and Xu by scripts: the rows of the sphere, of $C2$ and $C\nu$ in the stems 85, 86, 90 and 91, and the record 2653689 of the proofs ($d_9$ on $h_4^2D_3$). The proofs of the program and the proof of Theorem 5.68 were not checked.
+- **Both arguments are ours**, unrefereed, and share these sources. A second instance of Claude tried to refute the second one, with its own reader for the tables; it closed gaps in four steps (`research/stems-push.md` §4). That $2\{h_1f_2\}$ is on $h_2h_4Q_3$ rests on the first argument alone.
