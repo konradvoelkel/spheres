@@ -151,6 +151,7 @@ lemma mem_evenValues {a : A} :
 lemma one_mem_evenValues : (1 : A) ∈ evenValues φ :=
   ⟨1, SetLike.GradedOne.one_mem, map_one φ⟩
 
+/-- The values on the even part are closed under products. -/
 lemma mul_mem_evenValues {a b : A} (ha : a ∈ evenValues φ) (hb : b ∈ evenValues φ) :
     a * b ∈ evenValues φ := by
   obtain ⟨x, hx, rfl⟩ := ha
@@ -190,7 +191,7 @@ end Tools
 lemma apply_mul_apply_reverse (u : splitSpin R n) :
     φ ((u : (SplitClifford R n)ˣ) : SplitClifford R n) *
       φ (reverse ((u : (SplitClifford R n)ˣ) : SplitClifford R n)) = 1 := by
-  rw [← map_mul, u.2.2.2.2, map_one]
+  rw [← map_mul, u.property.2.2.2, map_one]
 
 /-- What a homomorphism `ρ : G → A` needs to lift to `Spinₙ` along the representation `φ`. -/
 structure SpinLiftData {G : Type*} [Group G] (ρ : G →* A) : Prop where
@@ -268,7 +269,7 @@ lemma apply_spinLift (g : G) :
 lemma splitSpin_ext {u v : splitSpin R n}
     (h : φ ((u : (SplitClifford R n)ˣ) : SplitClifford R n) = φ ((v : (SplitClifford R n)ˣ) :)) :
     u = v :=
-  Subtype.ext (Units.ext (D.even_ext u.2.1 v.2.1 h))
+  Subtype.ext (Units.ext (D.even_ext u.property.1 v.property.1 h))
 
 /-- If every value of `φ` on `Spinₙ` is a value of `ρ`, and `ρ` is injective, the lift is an
 isomorphism. -/

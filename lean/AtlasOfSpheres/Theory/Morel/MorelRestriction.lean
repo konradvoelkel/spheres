@@ -57,7 +57,8 @@ theorem exists_parameter_mem_ker {A B : Type*} [CommRing A] [IsRegularLocalRing 
       IsRegularLocalRing (A ⧸ Ideal.span {π}) := by
   have : IsRegularLocalRing (A ⧸ RingHom.ker f) :=
     IsRegularLocalRing.of_ringEquiv (RingHom.quotientKerEquivOfSurjective hf).symm
-  obtain ⟨π, hπ, hπ2⟩ := Ideal.exists_mem_notMem_maximalIdeal_sq_of_quotient _ h
+  obtain ⟨π, hπ, hπ2⟩ := Ideal.exists_mem_notMem_maximalIdeal_sq_of_quotient _
+    (IsNoetherian.noetherian (RingHom.ker f)) h
   have hπm : π ∈ maximalIdeal A := le_maximalIdeal (RingHom.ker_ne_top f) hπ
   have := IsRegularLocalRing.quotient_span_singleton hπm hπ2
   exact ⟨π, hπ, fun h0 ↦ hπ2 (h0 ▸ zero_mem _), inferInstance, this⟩

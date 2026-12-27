@@ -46,6 +46,7 @@ def vecThree : SplitModule R 3 →ₗ[R] Matrix (Fin 2) (Fin 2) R where
     ext i j
     fin_cases i <;> fin_cases j <;> simp
 
+/-- The split form of rank `3`, written out. -/
 lemma splitForm_three (v : SplitModule R 3) : splitForm R 3 v =
     v.1 ⟨0, by decide⟩ * v.2.1 ⟨0, by decide⟩ + v.2.2 ⟨0, by decide⟩ * v.2.2 ⟨0, by decide⟩ := by
   rw [splitForm_apply]
@@ -59,6 +60,7 @@ def repThree : SplitClifford R 3 →ₐ[R] Matrix (Fin 2) (Fin 2) R :=
     ext i j
     fin_cases i <;> fin_cases j <;> simp [vecThree, Matrix.mul_apply] <;> ring⟩
 
+/-- The representation on a vector is the matrix of the vector. -/
 lemma repThree_ι (v : SplitModule R 3) : repThree R (ι _ v) = vecThree R v :=
   lift_ι_apply _ _ v
 
@@ -68,6 +70,7 @@ def mkThree (x y z : R) : SplitModule R 3 := (![x], ![y], ![z])
 
 lemma vecThree_mk (x y z : R) : vecThree R (mkThree x y z) = !![z, x; y, -z] := rfl
 
+/-- Every matrix is the value of an even element. -/
 lemma repThree_even (a : Matrix (Fin 2) (Fin 2) R) :
     ∃ x ∈ evenOdd (splitForm R 3) 0, repThree R x = a := by
   have key (v w) : vecThree R v * vecThree R w ∈ evenValues (repThree R) := by
@@ -83,9 +86,11 @@ lemma repThree_even (a : Matrix (Fin 2) (Fin 2) R) :
     (Submodule.smul_mem _ _ (key _ _))) (Submodule.smul_mem _ _ (key _ _)))
     (Submodule.smul_mem _ _ (key _ _))
 
+/-- The split form of rank `3` in coordinates. -/
 lemma splitForm_mkThree (x y z : R) : splitForm R 3 (mkThree x y z) = x * y + z * z :=
   splitForm_three R _
 
+/-- Every matrix is the value of an odd element. -/
 lemma repThree_odd (a : Matrix (Fin 2) (Fin 2) R) :
     ∃ x ∈ evenOdd (splitForm R 3) 1, repThree R x = a :=
   exists_odd_of_even (e := mkThree 0 0 1) (by simp [splitForm_mkThree]) (repThree_even R _)
@@ -100,6 +105,7 @@ def adjTwo : Matrix (Fin 2) (Fin 2) R →ₗ[R] Matrix (Fin 2) (Fin 2) R where
     ext i j
     fin_cases i <;> fin_cases j <;> simp
 
+/-- On even elements the reversal becomes the adjugate. -/
 lemma repThree_reverse {x : SplitClifford R 3} (hx : x ∈ evenOdd (splitForm R 3) 0) :
     repThree R (reverse x) = adjTwo R (repThree R x) := by
   refine apply_reverse_of_anti (adjTwo R) ?_ (fun a b ↦ ?_) (ε := -1) (by ring) (fun v ↦ ?_) hx
@@ -120,29 +126,29 @@ lemma dataThree : SpinLiftData (repThree R)
     (by intro _; simp [finrank_matrix])
   exists_even g := repThree_even R _
   normalizes g v := by
-    have hd : g.1 0 0 * g.1 1 1 - g.1 0 1 * g.1 1 0 = 1 := by
+    have hd : g.val 0 0 * g.val 1 1 - g.val 0 1 * g.val 1 0 = 1 := by
       rw [← Matrix.det_fin_two]
-      exact g.2
-    let N := g.1 * vecThree R v * adjTwo R g.1
+      exact g.property
+    let N := g.val * vecThree R v * adjTwo R g.val
     refine ⟨mkThree (N 0 1) (N 1 0) (N 0 0), ?_⟩
     have hN : vecThree R (mkThree (N 0 1) (N 1 0) (N 0 0)) = N := by
       ext i j
       fin_cases i <;> fin_cases j <;> simp [N, vecThree, mkThree, adjTwo, Matrix.mul_apply]
       ring
-    have hg : adjTwo R g.1 * g.1 = 1 := by
-      ext i j
-      fin_cases i <;> fin_cases j <;> simp [adjTwo, Matrix.mul_apply] <;>
-        first | linear_combination hd | ring
-    rw [repThree_ι, repThree_ι, hN, SpecialLinearGroup.coeMonoidHom_apply, mul_assoc _ _ g.1, hg,
+    have hg : adjTwo R g.val * g.val = 1 := by
+      rw [show adjTwo R g.val = g.val.adjugate from (Matrix.adjugate_fin_two g.val).symm,
+        Matrix.adjugate_mul, g.property, one_smul]
+    rw [repThree_ι, repThree_ι, hN, SpecialLinearGroup.coeMonoidHom_apply, mul_assoc _ _ g.val, hg,
       mul_one]
   reverse_eq g x hx h := by
     rw [repThree_reverse R hx, h]
-    exact (Matrix.adjugate_fin_two g.1).symm
+    exact (Matrix.adjugate_fin_two g.val).symm
 
+/-- The lift `SL₂(R) ⟶ Spin₃(R)` is bijective. -/
 lemma bijective_spinThree : Function.Bijective (dataThree R).spinLift := by
   refine (dataThree R).spinLift_bijective SpecialLinearGroup.coeMonoidHom_injective fun u ↦ ?_
   have h := apply_mul_apply_reverse (repThree R) u
-  rw [repThree_reverse R u.2.1] at h
+  rw [repThree_reverse R u.property.1] at h
   have h₀ := congrFun (congrFun h 0) 0
   refine ⟨⟨repThree R _, ?_⟩, rfl⟩
   rw [Matrix.det_fin_two]
@@ -162,6 +168,7 @@ def vecFive : SplitModule R 5 →ₗ[R] Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 
   map_smul' r v := by
     ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;> simp
 
+/-- The split form of rank `5`, written out. -/
 lemma splitForm_five (v : SplitModule R 5) : splitForm R 5 v =
     v.1 ⟨0, by decide⟩ * v.2.1 ⟨0, by decide⟩ + v.1 ⟨1, by decide⟩ * v.2.1 ⟨1, by decide⟩ +
       v.2.2 ⟨0, by decide⟩ * v.2.2 ⟨0, by decide⟩ := by
@@ -176,6 +183,7 @@ def repFive : SplitClifford R 5 →ₐ[R] Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fi
     ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;>
       simp [vecFive, Matrix.mul_apply] <;> ring⟩
 
+/-- The representation on a vector is the matrix of the vector. -/
 lemma repFive_ι (v : SplitModule R 5) : repFive R (ι _ v) = vecFive R v :=
   lift_ι_apply _ _ v
 
@@ -183,9 +191,11 @@ variable {R} in
 /-- The vector with given coordinates. -/
 def mkFive (x₀ x₁ y₀ y₁ z : R) : SplitModule R 5 := (![x₀, x₁], ![y₀, y₁], ![z])
 
+/-- The matrix of the vector with given coordinates. -/
 lemma vecFive_mk (x₀ x₁ y₀ y₁ z : R) : vecFive R (mkFive x₀ x₁ y₀ y₁ z) = fromBlocks
     !![z, x₀; y₀, -z] !![0, x₁; -x₁, 0] !![0, -y₁; y₁, 0] !![z, y₀; x₀, -z] := rfl
 
+/-- The split form of rank `5` in coordinates. -/
 lemma splitForm_mkFive (x₀ x₁ y₀ y₁ z : R) :
     splitForm R 5 (mkFive x₀ x₁ y₀ y₁ z) = x₀ * y₀ + x₁ * y₁ + z * z :=
   splitForm_five R _
@@ -256,6 +266,7 @@ lemma repFive_even (a : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) R) :
   · obtain ⟨v, w, h⟩ := five_row R j
     exact h ▸ mul_mem_evenValues m₀ (key v w)
 
+/-- Every matrix is the value of an odd element. -/
 lemma repFive_odd (a : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) R) :
     ∃ x ∈ evenOdd (splitForm R 5) 1, repFive R x = a :=
   exists_odd_of_even (e := mkFive 0 0 0 0 1) (by simp [splitForm_mkFive]) (repFive_even R _)
@@ -267,9 +278,11 @@ def adjSymp (l : Type) [Fintype l] [DecidableEq l] :
   map_add' a b := by rw [transpose_add, mul_add, add_mul]
   map_smul' r a := by rw [transpose_smul, Matrix.mul_smul, Matrix.smul_mul, RingHom.id_apply]
 
+/-- The symplectic adjoint of the identity matrix. -/
 lemma adjSymp_one (l : Type) [Fintype l] [DecidableEq l] : adjSymp R l 1 = 1 := by
   simp [adjSymp, J_squared]
 
+/-- The symplectic adjoint reverses products. -/
 lemma adjSymp_mul (l : Type) [Fintype l] [DecidableEq l] (a b : Matrix (l ⊕ l) (l ⊕ l) R) :
     adjSymp R l (a * b) = adjSymp R l b * adjSymp R l a := by
   have h : J l R * -J l R = 1 := by rw [mul_neg, J_squared, neg_neg]
@@ -278,10 +291,12 @@ lemma adjSymp_mul (l : Type) [Fintype l] [DecidableEq l] (a b : Matrix (l ⊕ l)
   calc _ = -J l R * bᵀ * 1 * aᵀ * J l R := by simp only [mul_one, mul_assoc]
     _ = _ := by rw [← h]; simp only [mul_assoc]
 
+/-- The matrices of the vectors are their own symplectic adjoints. -/
 lemma adjSymp_vecFive (v : SplitModule R 5) : adjSymp R (Fin 2) (vecFive R v) = vecFive R v := by
   ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;>
     simp [adjSymp, vecFive, J, fromBlocks_transpose, fromBlocks_multiply, fromBlocks_neg]
 
+/-- On even elements the reversal becomes the symplectic adjoint. -/
 lemma repFive_reverse {x : SplitClifford R 5} (hx : x ∈ evenOdd (splitForm R 5) 0) :
     repFive R (reverse x) = adjSymp R (Fin 2) (repFive R x) :=
   apply_reverse_of_anti _ (adjSymp_one R _) (adjSymp_mul R _) (ε := 1) (one_mul 1)
@@ -312,9 +327,9 @@ lemma conj_vecFive_zero (g : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) R) (v : 
 
 /-- The conjugate of the matrix of a vector by a symplectic matrix has a block of trace `0`. -/
 lemma conj_vecFive_trace (g : symplecticGroup (Fin 2) R) (v : SplitModule R 5) :
-    (g.1 * vecFive R v * adjSymp R (Fin 2) g.1) (.inl 1) (.inl 1) =
-      -(g.1 * vecFive R v * adjSymp R (Fin 2) g.1) (.inl 0) (.inl 0) := by
-  have hJ := (SymplecticGroup.mem_iff' (A := g.1)).1 g.2
+    (g.val * vecFive R v * adjSymp R (Fin 2) g.val) (.inl 1) (.inl 1) =
+      -(g.val * vecFive R v * adjSymp R (Fin 2) g.val) (.inl 0) (.inl 0) := by
+  have hJ := (SymplecticGroup.mem_iff' (A := g.val)).1 g.property
   have h (i j) := congrFun (congrFun hJ i) j
   have h₀₁ := h (.inl 0) (.inl 1)
   have h₀₂ := h (.inl 0) (.inr 0)
@@ -338,7 +353,7 @@ lemma adjSymp_adjSymp (l : Type) [Fintype l] [DecidableEq l] (a : Matrix (l ⊕ 
 
 /-- Conjugation by a symplectic matrix preserves the matrices of the vectors. -/
 lemma vecFive_of_conj (g : symplecticGroup (Fin 2) R) (v : SplitModule R 5) :
-    let N := g.1 * vecFive R v * adjSymp R (Fin 2) g.1
+    let N := g.val * vecFive R v * adjSymp R (Fin 2) g.val
     vecFive R (mkFive (N (.inl 0) (.inl 1)) (N (.inl 0) (.inr 1)) (N (.inl 1) (.inl 0))
       (N (.inr 1) (.inl 0)) (N (.inl 0) (.inl 0))) = N := by
   intro N
@@ -346,19 +361,25 @@ lemma vecFive_of_conj (g : symplecticGroup (Fin 2) R) (v : SplitModule R 5) :
     simp only [N, adjSymp_mul, adjSymp_adjSymp, adjSymp_vecFive, mul_assoc]
   have h (i j) := congrFun (congrFun hN i) j
   have t : N (.inl 1) (.inl 1) = -N (.inl 0) (.inl 0) := conj_vecFive_trace R g v
-  have z (i) : N (.inl i) (.inr i) = 0 ∧ N (.inr i) (.inl i) = 0 := conj_vecFive_zero R g.1 v i
+  have z (i) : N (.inl i) (.inr i) = 0 ∧ N (.inr i) (.inl i) = 0 := conj_vecFive_zero R g.val v i
   clear_value N
-  have a := h (.inr 0) (.inr 0)
-  have b := h (.inr 0) (.inr 1)
-  have c := h (.inr 1) (.inr 0)
-  have d := h (.inr 1) (.inr 1)
-  have e := h (.inl 1) (.inr 0)
-  have f := h (.inr 0) (.inl 1)
-  simp [adjSymp, J, Matrix.mul_apply, Matrix.one_apply] at a b c d e f
+  have a : N (.inl 0) (.inl 0) = N (.inr 0) (.inr 0) := by
+    simpa [adjSymp, J, Matrix.mul_apply, Matrix.one_apply] using h (.inr 0) (.inr 0)
+  have b : N (.inl 1) (.inl 0) = N (.inr 0) (.inr 1) := by
+    simpa [adjSymp, J, Matrix.mul_apply, Matrix.one_apply] using h (.inr 0) (.inr 1)
+  have c : N (.inl 0) (.inl 1) = N (.inr 1) (.inr 0) := by
+    simpa [adjSymp, J, Matrix.mul_apply, Matrix.one_apply] using h (.inr 1) (.inr 0)
+  have d : N (.inl 1) (.inl 1) = N (.inr 1) (.inr 1) := by
+    simpa [adjSymp, J, Matrix.mul_apply, Matrix.one_apply] using h (.inr 1) (.inr 1)
+  have e : -N (.inl 0) (.inr 1) = N (.inl 1) (.inr 0) := by
+    simpa [adjSymp, J, Matrix.mul_apply, Matrix.one_apply] using h (.inl 1) (.inr 0)
+  have f : -N (.inr 1) (.inl 0) = N (.inr 0) (.inl 1) := by
+    simpa [adjSymp, J, Matrix.mul_apply, Matrix.one_apply] using h (.inr 0) (.inl 1)
+  have d' : -N (.inr 0) (.inr 0) = N (.inr 1) (.inr 1) := by rw [← d, t, a]
   rw [vecFive_mk]
   ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;> simp [*]
-  rw [← d, t, a]
 
+/-- The standard representation of `Sp₄` lifts to `Spin₅`. -/
 lemma dataFive : SpinLiftData (repFive R) (symplecticGroup (Fin 2) R).subtype where
   even_inj _ := eq_zero_of_even _ (repFive_even R) (repFive_odd R)
     (by intro _; simp [finrank_matrix])
@@ -366,25 +387,26 @@ lemma dataFive : SpinLiftData (repFive R) (symplecticGroup (Fin 2) R).subtype wh
     (by intro _; simp [finrank_matrix])
   exists_even g := repFive_even R _
   normalizes g v := by
-    let N := g.1 * vecFive R v * adjSymp R (Fin 2) g.1
+    let N := g.val * vecFive R v * adjSymp R (Fin 2) g.val
     refine ⟨mkFive (N (.inl 0) (.inl 1)) (N (.inl 0) (.inr 1)) (N (.inl 1) (.inl 0))
       (N (.inr 1) (.inl 0)) (N (.inl 0) (.inl 0)), ?_⟩
-    have hg : adjSymp R (Fin 2) g.1 * g.1 = 1 := by
+    have hg : adjSymp R (Fin 2) g.val * g.val = 1 := by
       have := congrArg Subtype.val (inv_mul_cancel g)
       exact this
-    have hJ := (SymplecticGroup.mem_iff' (A := g.1)).1 g.2
+    have hJ := (SymplecticGroup.mem_iff' (A := g.val)).1 g.property
     have h₁ (i j) := congrFun (congrFun hJ i) j
     have hN : vecFive R (mkFive (N (.inl 0) (.inl 1)) (N (.inl 0) (.inr 1)) (N (.inl 1) (.inl 0))
       (N (.inr 1) (.inl 0)) (N (.inl 0) (.inl 0))) = N := vecFive_of_conj R g v
-    rw [repFive_ι, repFive_ι, hN, Submonoid.subtype_apply, mul_assoc _ _ g.1, hg, mul_one]
+    rw [repFive_ι, repFive_ι, hN, Submonoid.subtype_apply, mul_assoc _ _ g.val, hg, mul_one]
   reverse_eq g x hx h := by
     rw [repFive_reverse R hx, h]
     rfl
 
+/-- The lift `Sp₄(R) ⟶ Spin₅(R)` is bijective. -/
 lemma bijective_spinFive : Function.Bijective (dataFive R).spinLift := by
   refine (dataFive R).spinLift_bijective Subtype.val_injective fun u ↦ ?_
   have h := apply_mul_apply_reverse (repFive R) u
-  rw [repFive_reverse R u.2.1] at h
+  rw [repFive_reverse R u.property.1] at h
   refine ⟨⟨repFive R _, ?_⟩, rfl⟩
   rw [SymplecticGroup.mem_iff]
   set a := repFive R ((u : (SplitClifford R 5)ˣ) : SplitClifford R 5)
