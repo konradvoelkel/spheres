@@ -143,6 +143,9 @@ const isThin = (r) =>
   [r.contains, r.notation, r.read, r.note].filter(Boolean).join(" ").split(/\s+/).length < THIN_WORDS &&
   citing(r).length < THIN_CITING;
 
+/** The start of a text, cut after a whole word, with "…" where something is left out. */
+const firstWords = (text, max) => (text.length <= max ? text : `${text.slice(0, max + 1).replace(/[\s,;:]+\S*$/, "")}…`);
+
 /** The page of a work: what it contains, what of it was read, what cites it, what is wrong in it or settled by it. */
 function refPage(r) {
   const by = citing(r);
@@ -151,7 +154,9 @@ function refPage(r) {
   const title = refPageTitle(r);
   const links = refLinks(r);
   const n = by.length;
-  const venue = [r.venue, r.volume].filter(Boolean).join(" ");
+  // Without a venue, works of the same authors and year are told apart by the first words of their titles.
+  const twins = B.references.filter((x) => shortRef(x) === shortRef(r)).length > 1;
+  const venue = [r.venue, r.volume].filter(Boolean).join(" ") || (twins ? firstWords(descText(metaText(r.title)), 45) : "");
   const description =
     `${shortRef(r)}${venue && shortRef(r).length + venue.length < 60 ? ` (${venue})` : ""}: what we use from ` +
     `this work, how much of it we read, and ${n ? `the ${n === 1 ? "one result" : `${n} results`} that cite${n === 1 ? "s" : ""} it` : "where to find it"}.`;
