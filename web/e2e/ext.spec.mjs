@@ -254,6 +254,27 @@ test("the first unknown stable stem: the question as heading, the answers, and l
   expect(w.errors).toEqual([]);
 });
 
+test("the new results: a summary by area, the lists folded, and links to it", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/new-results/");
+  await expect(page.locator("h1")).toHaveText("New results");
+  await expect(page.locator("#in-short + ul > li")).toHaveCount(8);
+  await expect(page.locator("main")).toContainText("no mathematician has refereed any");
+  await expect(page.locator('main table a[href="/classical-stable/stem/85/"]')).toHaveCount(1);
+  // app.js turns the folded lines into buttons
+  const entry = page.locator('#list-stems a[href="/classical-stable/e/classical_stable_pi_85/"]');
+  await expect(entry).toBeHidden();
+  await page.getByRole("button", { name: "The entries: The stable stems" }).click();
+  await expect(entry).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  for (const path of ["/", "/about/", "/news/", "/first-unknown-stable-stem/"]) {
+    await page.goto(path);
+    await expect(page.locator('main a[href^="/new-results/"]'), path).toHaveCount(1);
+  }
+  expect(w.errors).toEqual([]);
+});
+
 test("the orders of the stable stems: one line to copy, a row per known stem, linked from the atlas", async ({ page }) => {
   await page.goto("/orders-of-stable-stems/");
   await expect(page.locator("main pre code")).toContainText(/^2, 2, 24, 1, 1, 2, 240, 4, 8, 6, 504,/);

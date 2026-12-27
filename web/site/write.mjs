@@ -173,6 +173,7 @@ writeFileSync(
     `- [Groups not determined](${ORIGIN}/open/groups/): what is known about each group the literature does not determine, by theory\n` +
     `- [Solved problems](${ORIGIN}/open/solved/): the settled problems, proved or refuted, with the dated steps\n` +
     `- [About](${ORIGIN}/about/): what the atlas is, how to cite\n` +
+    `- [New results](${ORIGIN}/new-results/): the groups that the atlas concludes itself, what was known before, and how far to trust them\n` +
     `- [Conventions](${ORIGIN}/conventions/): notation, the marks in the grids, what the statuses mean\n` +
     `- [Progress](${ORIGIN}/progress/): how many groups of each atlas are known, against a goal\n` +
     `- [Lean](${ORIGIN}/lean/): the Lean statements and which are proved\n` +

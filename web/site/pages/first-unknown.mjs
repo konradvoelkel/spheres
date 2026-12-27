@@ -49,7 +49,7 @@ page(PATH, {
     `${crumbsNav('<a href="/">Atlases</a>', `<a href="${atlasPath(GS.id)}">Stable stems</a>`, "The first unknown stem")}\n` +
     `<h1>${TITLE}</h1>\n` +
     `<p class="lede"><strong>By the standard published table it is stem 84. With newer data it is stem 85. With our own unrefereed ` +
-    "conclusions it is stem 95.</strong> " +
+    'conclusions it is stem 95.</strong> (<a href="/new-results/#stable-stems">What we conclude ourselves</a>.) ' +
     `The k-th stable stem ${pi("k")} is the group π<sub>n+k</sub>(S<sup>n</sup>), which is the same for all n ≥ k + 2. Every one is known ` +
     "up to k = 83.</p>\n" +
     '<h2 id="published">The answer in the books: stem 84</h2>\n' +
@@ -89,7 +89,7 @@ page(PATH, {
     `<p><strong>From stem 95 on the atlas mostly has only orders and bounds.</strong> The 2-primary part of ${pi(95)} has ` +
     `<a href="${itemUrl("classical_stable_pi_95_two_primary_order")}">${rangeText(95)}</a>; it is one of four groups, and we do not know which. The order and the list are conclusions of ours, unrefereed, ` +
     `like those in <a href="${itemUrl("classical_stable_pi_98_two_primary_order")}">stem 98</a>. In ` +
-    `<a href="${itemUrl("classical_stable_pi_101_two_primary")}">stem 101</a> we conclude the 2-primary part, (ℤ/2)⁷, but not the 3-primary one. Up to stem ${lastRange} the dataset gives ` +
+    `<a href="${itemUrl("classical_stable_pi_101_two_primary")}">stem 101</a> we conclude the 2-primary part, (ℤ/2)⁷; the 3-primary part, (ℤ/3)², is Nakamura’s. Up to stem ${lastRange} the dataset gives ` +
     `<a href="${LARGE.path}#ranges">a range for the order at 2 in every stem</a>, and in a few stems, like <a href="${itemUrl("classical_stable_pi_97_lwx")}">stem 97</a>, the group; in <a href="${itemUrl("classical_stable_pi_109")}">stem 109</a> and ` +
     `<a href="${itemUrl("classical_stable_pi_110")}">stem 110</a> we conclude it with the 3-primary part as well. We conclude four more groups by arguments of our own, unrefereed: ` +
     `<a href="${itemUrl("classical_stable_pi_96")}">${pi(96)} = ${group(96)}</a>, the least certain of them, because its ℤ/8 rests on one computed value, ` +
