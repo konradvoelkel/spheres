@@ -767,3 +767,35 @@ test("an address of a cell the table does not have says so; a click clears it", 
   await expect(page.locator(".no-cell")).toHaveCount(0);
   expect(w.errors).toEqual([]);
 });
+
+test("the home page leads to a group as people type it, and says why where there is none", async ({ page, baseURL }) => {
+  const { foreign, errors } = watch(page, baseURL);
+  await page.goto("/");
+  const field = page.getByRole("searchbox", { name: "Go to a group" });
+  const say = page.locator("form.find-group [role=status]");
+  await field.fill("pi_3(S^5)");
+  await field.press("Enter");
+  await expect(say).toHaveText("π_3(S^5) = 0, since 3 is smaller than 5.");
+  await field.fill("π₇(S⁴)");
+  await expect(say).toHaveText("");
+  await field.press("Enter");
+  await expect(page).toHaveURL(/\/classical-unstable\/#cell=4_7$/);
+  await expect(page.locator("#drawer")).toContainText("12");
+  // one address of every kind opens its cell or page
+  for (const [typed, url] of [
+    ["20-stem", /\/classical-stable\/stem\/20\/$/],
+    ["pi_7(SU(3))", /\/su\/#cell=3_7$/],
+    ["pi_6(G_2)", /\/exceptional\/#cell=2_6$/],
+    ["pi_{3,2}(S^{2,1})", /\/motivic-unstable\/s\/2-1\/#cell=2\.1_3\.2$/],
+    ["pi^{C_2}_{1,0}", /\/c2-stable\/#cell=_\.1\.0$/],
+  ]) {
+    await page.goto("/");
+    await field.fill(typed);
+    await page.getByRole("button", { name: "Go", exact: true }).click();
+    await expect(page).toHaveURL(url);
+    if (!typed.endsWith("stem")) await expect(page.locator("#drawer")).toBeVisible();
+    await expect(page.locator(".no-cell")).toHaveCount(0);
+  }
+  expect(foreign).toEqual([]);
+  expect(errors).toEqual([]);
+});

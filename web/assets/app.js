@@ -1,10 +1,12 @@
 // The script of every page that has one: it starts what the page contains.
 //   explorer.js  the grid with its console; cells.js, drawer.js and cell-links.js draw its parts, grid-core.js, coef.js
 //                and gridmap.js hold the logic without the page
+//   find.js      "Go to a group" on the home page; find-core.js reads what is typed
 //   lists.js     the contribution form, the list of submissions, the references
 import { today } from "./cite.js";
 import { copyText } from "./dom.js";
 import { loadGrid } from "./explorer.js";
+import { initFind } from "./find.js";
 import { initContribute, initRefSort, initSubmissions } from "./lists.js";
 
 /** Citations in the HTML carry the build's date as their access date; the reader's today replaces it. */
@@ -31,6 +33,7 @@ function forgetVotes() {
 
 const grid = document.querySelector("table#grid[data-src]");
 if (grid) loadGrid(grid);
+initFind();
 initAccessed();
 initCopy();
 initContribute();

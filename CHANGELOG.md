@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **"Go to a group"** on the home page, below the grid: type `pi_23(S^9)`, `20-stem`, `pi_7(SU(3))` or `pi_{3,2}(S^{2,1})` and the cell opens. Where the atlas has no such group, a sentence says why.
 - **The Adams spectral sequence of the $C_2$-equivariant sphere at 2** is on [Over C₂](https://spheres.konradvoelkel.com/ext/c2/) for coweights $-1$ to $7$ and stems to 25: a differential or a reason against one for every class, the last page, and the groups it leaves possible. Fifteen groups in the stems 14 to 22 are new in the atlas. The step to the groups is our own argument, not refereed (`research/ext-c2-groups.md`).
 - **Unstable $C_2$-equivariant groups**: 284 new cells $\pi^{C_2}_{a,b}(S^{p,q})$, for few sign coordinates in the source ($b\leq q$) or a target with trivial action ($b=3,4$). They split into classical homotopy groups and maps out of suspended projective planes. The argument is ours, not refereed (`research/c2-unstable-splitting.md`); it agrees with the 113 cells known before.
 - **The groups of $\operatorname{Sp}(2)$ and $\operatorname{SU}(4)$ in degrees 30 to 36 are known integrally** ([`/sp/`](https://spheres.konradvoelkel.com/sp/), [`/su/`](https://spheres.konradvoelkel.com/su/)): the odd parts are added to Oda's 2-primary ones. With them come the odd parts of $\pi_i(\operatorname{Sp}(3))$ for $i=30,31,32,35$. The argument at 3 is ours, not refereed.

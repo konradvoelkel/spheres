@@ -197,7 +197,6 @@ over finite fields until after v1.0.
 
 - [ ] A stem's page answers "why": links to the notes about the stem, and one line for each other theory (ℂ, ℝ, $C_2$). The generators are in.
 - [ ] A measured error rate: draw 100 shown values at random; a second reader sees only the cell and the locator; publish the sample and the rate on `/about/`.
-- [ ] A search box that understands `pi_23(S^9)` and "20-stem"; a message for a cell address that cannot be read.
 - [ ] `/data/cells.json`: a field for "recent preprint, proofs not checked" and one for "proved in Lean"; `factors` and `order` for finitely generated groups; one flat CSV.
 - [ ] `v1.0.0` as a promise: addresses and cell names stay, a changed value leaves a dated trace, the data files of each release can be downloaded. This would not need the DOI; Konrad decides what the number means.
 - [ ] A field `covers` on a citation (the ranges are in prose now), so that a cell shows the one locator that applies.

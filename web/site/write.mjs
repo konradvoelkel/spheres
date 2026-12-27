@@ -40,6 +40,8 @@ mkdirSync(join(OUT, "assets/katex"), { recursive: true });
 for (const f of [
   "nojs.css",
   "app.js",
+  "find.js",
+  "find-core.js",
   "explorer.js",
   "cells.js",
   "cell-links.js",

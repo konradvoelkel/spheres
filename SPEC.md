@@ -1157,6 +1157,9 @@ Done. The addresses of schema 1 have no redirects.
   atlas defined over the base shown, into an atlas that has it, uses that base. "Copy link" in the drawer copies the address of the
   cell without `&from=`.
 
+"Go to a group", below the grid of the home page, opens a cell from its usual spelling: `pi_23(S^9)`, `π₂₃(S⁹)`, `20-stem`, `pi_7(SU(3))`, `pi_6(G_2)`, and with two degrees `pi_{3,2}(S^{2,1})`,
+motivic, or $C_2$-equivariant where `C_2` is written. Where the atlas has no such group, a sentence says why. The typed text stays in the browser. `web/assets/find-core.js` reads it (tests: `web/test/find.test.mjs`).
+
 ### 13.9 Reading the explorer
 
 - **Drawer order.** Value, base, status, verification and source; then "In other atlases"; then the statement and citations of the
