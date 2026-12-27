@@ -12,7 +12,8 @@ export function watch(page, baseURL) {
   });
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => {
-    if (m.type() === "error") errors.push(m.text());
+    // Firefox reports a font that the next page cut off
+    if (m.type() === "error" && !m.text().includes("downloadable font")) errors.push(m.text());
   });
   return { foreign, errors };
 }

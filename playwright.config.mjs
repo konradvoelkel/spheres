@@ -18,7 +18,9 @@ export default defineConfig({
   timeout: 30_000,
   // 15 s for a page to show what is expected, not the default 5: with four workers on a runner of four cores, one of them
   // building a second site, four tests ran out of the 5 s with nothing wrong (main, 2026-12-23).
-  expect: { timeout: 15_000 },
+  // E2E_WAIT=<ms> for Firefox: there `expect` itself slows the page while it waits, a large grid from 5 s to 16 to 28 s
+  // (2026-12-27); page.waitForSelector does not, and neither is a reader's Firefox slow.
+  expect: { timeout: Number(process.env.E2E_WAIT) || 15_000 },
   retries: 0,
   reporter: "line",
   use: {
