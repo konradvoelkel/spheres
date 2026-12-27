@@ -8029,6 +8029,26 @@ references:
       A survey from lectures: the classical and the Adams–Novikov spectral sequence, the chromatic filtration, the elements $\alpha$ and $\beta$.
     read: >-
       Read as arXiv v1: pp. 8 and 44.
+  - id: CrowleySchickSteimle2018
+    type: preprint
+    authors: [Diarmuid Crowley, Thomas Schick, Wolfgang Steimle]
+    title: 'Harmonic spinors and metrics of positive curvature via the Gromoll filtration and Toda brackets'
+    year: 2018
+    arxiv: '1612.04660'
+    contains: >-
+      Exotic spheres of order 2 with non-zero $\alpha$-invariant in all dimensions $8j+1$ and $8j+2$ that come from families of diffeomorphisms of the 6-disc (Theorems 1.1 and 1.11); a table of the Gromoll filtration in dimensions 7 to 18 (p. 24).
+    read: >-
+      Read as arXiv v3: pp. 1–24, some proofs only skimmed.
+  - id: Krannich2020Mapping
+    type: preprint
+    authors: [Manuel Krannich]
+    title: 'Mapping class groups of highly connected $(4k+2)$-manifolds'
+    year: 2020
+    arxiv: '1902.10097'
+    contains: >-
+      The mapping class groups of $\#^g(S^n\times S^n)$ for odd $n\geq3$ as extensions, with abelian quotients for $n\leq9$ (Table 3, p. 4); the status of the conjecture on the sphere $\Sigma_Q$ (Remark 3.8, p. 14).
+    read: >-
+      Read as arXiv v2: pp. 1–6 and 13–15.
   - id: HuangWuYang2026
     type: preprint
     authors: [Ruizhi Huang, Jie Wu, Juxin Yang]
@@ -54229,12 +54249,14 @@ notes:
       Take a compact smooth manifold of dimension $2k$ to $2k+3$ that is $(k-1)$-connected and whose boundary is a homotopy sphere. Which exotic
       spheres occur as boundaries? For $k>232$ only those that bound a parallelizable manifold: the class of the boundary in $\pi^s_*/\operatorname{im}J$ is zero. In
       small dimensions this fails, in the 8-stem and the 16-stem (examples of Frank and Stolz). In homotopy theory the main case says: for $n>31$ the kernel of
-      $\pi^s_{8n-1}\to\pi_{8n-1}(MO\langle4n\rangle)$ is exactly the image of J, a conjecture of Galatius and Randal-Williams.
+      $\pi^s_{8n-1}\to\pi_{8n-1}(MO\langle4n\rangle)$ is exactly the image of J, a conjecture of Galatius and Randal-Williams. Their conjecture in the form for the boundary $\Sigma_Q$ of a plumbing of two disc bundles over
+      $S^{n+1}$, $n$ odd, holds except for $n=11$: the 23-stem is the only exception.
     about:
       - {atlas: classical_stable, source: {k: 8}}
       - {atlas: classical_stable, source: {k: 16}}
     citations:
       - {ref: BurklundHahnSenger2023, locator: 'Theorem 1.1, Remark 1.2 and Theorem 1.4 (arXiv v3, p. 2)'}
+      - {ref: Krannich2020Mapping, locator: 'Conjecture 3.7 and Remark 3.8 (arXiv v2, p. 14), for the exception $n=11$, after Burklund, Hahn and Senger'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -56335,6 +56357,29 @@ problems:
         pp. 1 and 2 of arXiv v1 read on the page images.
     added: '2026-12-27'
 errata:
+  - id: crowley_schick_gromoll_table_dimension_17
+    kind: misprint
+    title: 'Crowley–Schick–Steimle 2018: the group of 17-spheres'
+    statement: >-
+      The table of the Gromoll filtration gives $(\mathbb{Z}/2)^2$ as the group of homotopy spheres of dimension 17. It has 16 elements. The table of the earlier paper by Crowley and Schick (arXiv 1204.6474, p. 12) has the same entry.
+    correction:
+      ref: CrowleySchickSteimle2018
+      place: 'Appendix A, table on p. 24, dimension 17'
+      printed: '$(\mathbb{Z}/2)^2$'
+      correct: 'a group of order 16'
+    sources:
+      - {ref: CrowleySchickSteimle2018, locator: 'table on p. 24', says: '$(\mathbb{Z}/2)^2$'}
+      - {ref: KervaireMilnor1963, locator: 'table of the orders of $\Theta_n$ (p. 504)', says: '16 for $n=17$'}
+    resolution:
+      state: resolved
+      text: >-
+        The order is $2\cdot8$: two spheres bound a parallelizable manifold, and the 17-stem modulo the image of J is $(\mathbb{Z}/2)^3$. Nothing in the paper depends on the entry.
+      by:
+        - {ref: KervaireMilnor1963, locator: 'table of the orders of $\Theta_n$ (p. 504)'}
+      basis: source
+    atlas_choice: 'The [essay on exotic spheres](/notes/exotic-spheres/) has the order 16.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both tables on the page images of the arXiv versions; Kervaire and Milnor, p. 504, in the published paper'}
+    added: '2026-12-27'
   - id: goerss_2008_survey_adams_facts
     kind: misprint
     title: 'Goerss 2008: four formulas on the Adams spectral sequence'

@@ -1,0 +1,66 @@
+Every exotic sphere of dimension at least 6 is two discs glued along their boundary. So all of its secret is in one diffeomorphism of a disc. This essay looks at that diffeomorphism more closely: how it can be taken apart into a family of diffeomorphisms of a smaller disc, how a Toda bracket makes one, and what a sphere does to other manifolds. The essay on [exotic spheres](/notes/exotic-spheres/) has the groups $\Theta_n$ themselves.
+
+## One diffeomorphism, or a family
+
+Take a diffeomorphism of the disc $D^n$ that is the identity near the boundary. Extended by the identity it is a diffeomorphism of the sphere $S^n$, and one can use it to glue two discs $D^{n+1}$ to a sphere $\Sigma^{n+1}$. For $n\geq5$ this gives an isomorphism [@KrannichKupersMezher2025, (3), p. 4]
+
+$$
+\pi_0\operatorname{Diff}(D^{n},\partial)\cong\Theta_{n+1}.
+$$
+
+Now think of $D^n$ as $D^{n-k}\times D^k$. A family of diffeomorphisms of the small disc $D^k$, with parameters in $D^{n-k}$, is one diffeomorphism of $D^n$: one that moves each point only in the last $k$ directions. This gives a map
+
+$$
+\pi_{n-k}\operatorname{Diff}(D^k,\partial)\to\pi_0\operatorname{Diff}(D^n,\partial)\cong\Theta_{n+1},
+$$
+
+and its image $\Gamma_{(k)}$ consists of the spheres that come from the disc $D^k$. The smaller $k$ can be, the more special the sphere. This is the *Gromoll filtration*, here with the numbering of Crowley, Schick and Steimle [@CrowleySchickSteimle2018, p. 2].
+
+In dimension 7 it shows something at once. All 28 spheres come from $D^6$. At most 14 of them come from $D^5$, by a theorem of Weiss, and only the usual one comes from $D^4$ [@CrowleySchickSteimle2018, table on p. 24]. So Milnor's generator needs all six directions.
+
+## A bracket makes a sphere that does not bound
+
+The deepest spheres known are of another kind. A sphere $\Sigma$ of dimension $8j+1$ or $8j+2$ has an invariant $\alpha(\Sigma)\in\mathbb{Z}/2$: the index of the Dirac operator, or in the stems the part that belongs to Adams's elements $\mu$ and $\eta\mu$. If it is 1, the sphere bounds no spin manifold at all. The first such spheres have dimensions 9 and 10.
+
+**All these dimensions have such a sphere that comes from $D^6$**, and it can be chosen of order 2 [@CrowleySchickSteimle2018, Theorem 1.1 and its proof, pp. 2 and 8]. The proof writes it down as a [Toda bracket](/notes/toda-brackets/). Let $a$ be the element of order 2 in $\Theta_7\cong\mathbb{Z}/28$, the sum of 14 Milnor spheres. Then every element of
+
+$$
+\langle\eta,2,a\rangle\subset\Theta_9,\qquad\langle\eta^2,2,a\rangle\subset\Theta_{10}
+$$
+
+has $\alpha=1$, and in the higher dimensions $\mu_{8j-7}$ and $\eta\mu_{8j-7}$ take the place of $\eta$ and $\eta^2$ [@CrowleySchickSteimle2018, Theorem 1.11, p. 8]. (The paper works with the space $PL_6/O_6$ for the disc $D^6$; we have written the image in $\Theta_*=\pi_*(PL/O)$.)
+
+This is odd at first sight. The sphere $a$ bounds a manifold with trivial tangent bundle, and no stable stem sees it. The bracket turns it into spheres that the stems see and that bound nothing with a spin structure. It has a consequence for the whole system of spheres. At an odd prime the spheres that bound a parallelizable manifold are a direct factor, and even the space $PL/O$ is a product of two spaces, one for each kind. At the prime 2 there is no such factor [@CrowleySchickSteimle2018, Theorem 1.12, p. 8]. The reason fits in two lines: in a factor made of the first kind only, the bracket $\langle\eta,2,a\rangle$ would again be of the first kind. But those spheres have $\alpha=0$.
+
+## What two points of a sphere can see
+
+Can one tell an exotic sphere from the round one by looking at a few points at a time? For one point the answer is no. For two it is yes, as far as the stems go. Take all configurations of at most $k$ points in $\Sigma$, with a frame at each point, together with the maps that forget a point or split one into two nearby points. Krannich, Kupers and Mezher show: for $1<k<\infty$ and dimension $d\not\equiv1$ modulo 4, two homotopy spheres have the same system of this kind exactly if their difference bounds a parallelizable manifold [@KrannichKupersMezher2025, Theorem A, p. 2; a preprint, we did not check the proof]. So two points see the class of the sphere in $\pi^s_d/\operatorname{im}J$ and nothing else, and a hundred points see no more.
+
+| dimension | 7 | 8 | 10 | 11 | 14 | 15 | 16 | 18 | 19 |
+|---|---|---|---|---|---|---|---|---|---|
+| spheres | 28 | 2 | 6 | 992 | 2 | 16256 | 2 | 16 | 523264 |
+| kinds that two points distinguish | 1 | 2 | 6 | 1 | 2 | 2 | 2 | 16 | 2 |
+
+(The second row is the order of $\Theta_d/bP_{d+1}$, from the table in the essay on [exotic spheres](/notes/exotic-spheres/).) What is seen lies in the maps between the configuration spaces. No single one of these spaces, taken alone, distinguishes two spheres (p. 3).
+
+## A sphere acts on other manifolds
+
+Let $W_g$ be the connected sum of $g$ copies of $S^n\times S^n$, a manifold of dimension $2n$ with $n\geq3$. Its diffeomorphisms, up to isotopy and preserving the orientation, form a group, and Galatius and Randal-Williams computed the largest abelian quotient of (almost) this group. For $g\geq5$ it is the sum of a bordism group and a small group that depends on $n$ only: $(\mathbb{Z}/2)^2$ for even $n$, $0$ for $n=3,7$, and $\mathbb{Z}/4$ for the other odd $n$ [@GalatiusRandalWilliams2016, Theorem 1.3, p. 2; for diffeomorphisms that fix a disc]. The bordism group is in many cases $\pi^s_{2n+1}/\operatorname{im}J$. So the stems can be read off from the symmetries of the simplest manifolds:
+
+| $n$ | 3 | 4 | 5 | 6 | 7 | 9 |
+|---|---|---|---|---|---|---|
+| $\pi^s_{2n+1}/\operatorname{im}J$ | $0$ | $(\mathbb{Z}/2)^2$ | $0$ | $\mathbb{Z}/3$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ |
+| the small group | $0$ | $(\mathbb{Z}/2)^2$ | $\mathbb{Z}/4$ | $(\mathbb{Z}/2)^2$ | $0$ | $\mathbb{Z}/4$ |
+| abelian quotient | $0$ | $(\mathbb{Z}/2)^4$ | $\mathbb{Z}/4$ | $(\mathbb{Z}/2)^2\oplus\mathbb{Z}/3$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2\oplus\mathbb{Z}/4$ |
+
+The last row is printed for $n\leq7$ by Galatius and Randal-Williams [@GalatiusRandalWilliams2016, Table 1, p. 2] and for $n=9$ by Krannich [@Krannich2020Mapping, Table 3, p. 4]. The first row is from our stems, and the sums agree. The $\mathbb{Z}/3$ for $n=6$ is $\alpha_1\beta_1$ in the 13-stem.
+
+Now add an exotic sphere $\Sigma$ of dimension $2n$ to $W_g$. The new manifold is homeomorphic to the old one. Its symmetries can be different, and the reason is a product in the stems. If $\eta\cdot[\Sigma]$ is not zero, in the same bordism group as before, then the abelian quotient of $W_g\#\Sigma$ is smaller than that of $W_g$ by a factor 2. For $g\geq2$ this is the only way for the two to differ [@Krannich2021Characteristic, Theorem B, p. 2]. It happens in the first possible dimension: the exotic 8-sphere is the class $\varepsilon$, and $\eta\varepsilon\neq0$ [@Krannich2021Characteristic, Proposition 2.11, p. 11]. At the prime 3 there is a similar effect in the third homology, for the 10-spheres of order divisible by 3 (Theorem D and Corollary E, p. 2). The product behind it is $\nu\beta_1$, that is $\alpha_1\beta_1$ again.
+
+## One exception, in dimension 23
+
+Take two copies of a disc bundle of rank $n+1$ over $S^{n+1}$, for odd $n$, that generates the bundles with a section, and plumb them together, so that they cross in one point. The boundary is a homotopy sphere $\Sigma_Q$ of dimension $2n+1$. Galatius and Randal-Williams expected that $\Sigma_Q$ always bounds a parallelizable manifold as well, as in all cases that had been computed. Burklund, Hahn and Senger and Burklund and Senger settled the question, with one exception: **it holds for all odd $n\geq3$ except $n=11$** [@Krannich2020Mapping, Conjecture 3.7 and Remark 3.8, p. 14]. So in dimension 23 there is a sphere that bounds a very simple manifold, a union of two disc bundles, and that the 23-stem sees modulo the image of J.
+
+## A bundle that only smooth eyes can see
+
+Families of discs also know something about vector bundles. Let $f\colon S^{17}\to S^{11}$ be the non-zero class, which is $\nu^2$ in the 6-stem, and pull the tangent bundle of $S^{11}$ back along $f$. Crowley, Schick and Steimle show that the result is not trivial as a vector bundle of rank 11 over $S^{17}$. If one allows homeomorphisms of the fibres $\mathbb{R}^{11}$, it becomes trivial [@CrowleySchickSteimle2020, Corollary 1.2, p. 2]. They know of no earlier example over a sphere. The bundle comes from a family of diffeomorphisms of $D^{11}$ with five parameters. The homotopy sphere that this family makes has dimension 17 and the class $\eta\eta_4$ in $\pi^s_{17}/\operatorname{im}J$, with Mahowald's $\eta_4$ in the 16-stem (Lemma 2.2, p. 3).

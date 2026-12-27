@@ -138,4 +138,4 @@ So the 2-exponent of $\operatorname{Sp}(n)$ is at least the largest $e(k,n)$. Fo
 
 ## The stable stems have no exponent
 
-All this is for a fixed sphere. In the stable stems the orders are unbounded, because the image of J contains cyclic groups of order $p^{t}$ for every $t$. An element of large order only needs a large sphere to live on.
+All this is for a fixed sphere. In the stable stems the orders are unbounded, because the image of J contains cyclic groups of order $p^{t}$ for every $t$. An element of large order only needs a large sphere to live on. How fast can the orders grow? Mathew shows that every element of 2-power order in the stems $1$ to $n$ is killed by $2^{\lceil n/2\rceil+3}$, and for odd $p$ by $p^{\lceil(n+3)/(2p-2)\rceil+1}$ [@Mathew2016, Theorem 2.8, p. 4]. In our tables the orders stay far below these bounds. But they are the right size for another question. If one asks for the power of $p$ that kills all these stems *at once*, as one spectrum, then at least $2^{\lfloor(n-1)/2\rfloor}$ is needed, and $p^{\lfloor(n-1)/(2p-2)\rfloor}$ for odd $p$.

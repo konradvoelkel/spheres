@@ -53,7 +53,7 @@ With $k=2m+1$ the number $(k^2-1)/8$ is $m(m+1)/2$. **Milnor's spheres are the t
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | class of $M_k$ in $\Theta_7\cong\mathbb{Z}/28$ | 0 | 1 | 3 | 6 | 10 | 15 | 21 | 0 | 8 | 17 | 27 | 10 |
 
-So $M_3$ generates the group, and $M_{15}$ is the usual sphere again. The triangular numbers take 16 of the 28 values. Without orientations this gives 11 of the 15 smooth structures. The other four, with the classes $\pm2,\pm5,\pm9,\pm12$, are not of this kind, though they are sums of such spheres. (This passage from 7 to 28 goes back to Eells and Kuiper. We have not read their paper and give our own computation.)
+So $M_3$ generates the group, and $M_{15}$ is the usual sphere again. The triangular numbers take 16 of the 28 values. Without orientations this gives 11 of the 15 smooth structures. The other four, with the classes $\pm2,\pm5,\pm9,\pm12$, are not of this kind, though they are sums of such spheres. (This passage from 7 to 28 goes back to Eells and Kuiper. We have not read their paper and give our own computation. Crowley and Escher report their result as 15 of the 27 exotic spheres [@CrowleyEscher2000, p. 1], which agrees.)
 
 ## Dimension 8 and the cokernel of J
 
@@ -140,6 +140,8 @@ Up to dimension 20 one can then read off the case $p=3$ from a table of $C_3$-eq
 In dimension 10 there are six smooth spheres. For the two of them whose class has no 3-part, 0 and the element of order 2, every representation is possible: such a sphere is a sum $\Sigma'+\Sigma'+\Sigma'$, and one lets the group permute the three summands around a round sphere [@KuhnQuigleyWang2026, Proposition 1.1, p. 2]. For the other four, the fixed points of a symmetry of order 3 have dimension exactly 4 (if there are any).
 
 For primes $p\ge5$ every exotic sphere of dimension less than $2p^3-2p^2+2p-5$ has a non-trivial action of $C_p$ [@KuhnQuigleyWang2026, Theorem F, p. 6]. For $p=5$ this is 205, for $p=7$ it is 597. Below this bound the only classes outside the image of J are products with members of the $\beta$-family. Whether every exotic sphere has a symmetry of order $p$ is an open problem.
+
+How an exotic sphere is glued from discs, and what it does to other manifolds, is the subject of [another essay](/notes/spheres-from-discs/).
 
 ## Spheres with one smooth structure
 

@@ -214,6 +214,15 @@ export const ESSAYS = [
     notes: [],
   },
   {
+    slug: "spheres-from-discs",
+    title: "Exotic spheres from families of discs",
+    line: "How an exotic sphere is glued, what two of its points know, and what it does to the symmetries of other manifolds.",
+    description:
+      "The Gromoll filtration, a Toda bracket that makes exotic spheres, mapping class groups read off from the stable " +
+      "stems, and the exception in dimension 23.",
+    notes: [],
+  },
+  {
     slug: "commutators",
     title: "Homotopy groups as commutators",
     line: "Words that become trivial when any letter is removed, modulo the obvious ones: that is πₙ(S²).",
@@ -421,7 +430,7 @@ export const ESSAY_GROUPS = [
   ],
   [
     "Groups, bundles and manifolds",
-    ["bott-periodicity", "exceptional-groups", "vector-bundles", "exotic-spheres", "kervaire-invariant-one"],
+    ["bott-periodicity", "exceptional-groups", "vector-bundles", "exotic-spheres", "spheres-from-discs", "kervaire-invariant-one"],
   ],
 ].map(([label, slugs]) => [
   label,
@@ -457,7 +466,7 @@ export const ESSAY_PATHS = [
 export const HISTORY_CHAPTERS = [
   ["A zero that lasted fourteen years", ["hopf-fibrations"]],
   ["The path space", ["why-24", "from-unstable-to-stable", "braids", "commutators", "families-of-maps"]],
-  ["The groups that act", ["image-of-j", "permutations", "matrices-over-the-sphere", "from-the-sphere-to-the-integers", "two-halves-of-zeta", "bott-periodicity", "exotic-spheres"]],
+  ["The groups that act", ["image-of-j", "permutations", "matrices-over-the-sphere", "from-the-sphere-to-the-integers", "two-halves-of-zeta", "bott-periodicity", "exotic-spheres", "spheres-from-discs"]],
   ["Tables", ["toda-brackets", "exceptional-groups"]],
   ["One prime at a time", ["odd-primes", "eta-is-not-nilpotent", "exponents"]],
   ["Colours", ["the-chromatic-picture", "a-logarithm-for-units", "the-root-invariant", "the-part-that-repeats"]],

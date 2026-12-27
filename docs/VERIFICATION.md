@@ -849,3 +849,12 @@ The checksums are the first 16 digits of SHA-256.
 - **A logarithm for units** (new essay). Rezk, arXiv v2 (`ff61acd0253e52cb`), pp. 1–3, 5 and 6; Rezk, arXiv v1 (`6cce80b85dad3463`), pp. 1–6 and 8, on page images. **Ours:** all numbers from the example by hand on (`tests/test_logarithm.py`), and the names of the modular forms, which rest on $E_4^3-E_6^2=1728\,\Delta$ and on the eigenvalues.
 - **Errata** `golasinski_mukai_2004_g18_s10` (Toda, *Composition methods*, p. 155, on the page image; the argument is ours), `golasinski_mukai_2004_g34_s25`, `mahowald_1967_whitehead_product_eta_eta_sigma` (the memoir itself not looked at), `kaji_ohsita_theriault_2015_exponents` (`02d4145d825e6dbd`, pp. 17, 27 and 28), `rezk_2008_power_operations_signs`.
 - **Spheres that are not spheres** (`the-chromatic-picture`): arXiv 2212.07858v3 (`b0a666c342de2c74`), pp. 2 and 3 on page images, p. 1 as text; arXiv 1210.7033 (`48d425364b669311`), p. 2. Erratum `goerss_2008_survey_adams_facts`: arXiv 0802.1006 (`d3d4c720d2bf4d1e`), pp. 8 and 44.
+
+## Log, 2026-12-27 (Claude: after works of Crowley, Krannich, Galatius and Mathew)
+
+The checksums are the first 16 digits of SHA-256.
+
+- **Exotic spheres from families of discs** (new essay). On page images: Crowley–Schick–Steimle, arXiv 1612.04660v3 (`d22365237233209b`), pp. 1, 2, 8, 23 and 24; arXiv 2012.13634v1 (`9c26a21bfe2937be`), pp. 2 and 3; Krannich–Kupers–Mezher, arXiv 2509.19074v2 (`253cecac885fde63`), pp. 2–4; Krannich, arXiv 1902.10097v2 (`acf3ea9d4c15b2d7`), pp. 2, 4 and 14, and arXiv 1802.02609v2 (`252c9478873ca04d`), pp. 2 and 11; Galatius–Randal-Williams, arXiv 1407.4680v2 (`a5a9181aff5cc4cb`), p. 2. The papers of Burklund, Hahn and Senger behind the exception $n=11$ are cited through Krannich. **Ours:** both tables, from our stems (`tests/test_spheres_from_discs.py`), and the brackets written in $\pi_*(PL/O)$.
+- **Exponents**: Mathew, arXiv 1501.07561v2 (`25dbb9c0c9f63531`), p. 4 on the page image. The comparison with all our stems (up to 127, where known) is a test.
+- **Exotic spheres**: the number 15 of 27 from Crowley–Escher, arXiv math/0004147v1 (`11eb8f4369fe908d`), p. 1 on the page image; it is the result of Eells and Kuiper at second hand.
+- **Erratum** `crowley_schick_gromoll_table_dimension_17`: both tables on page images (arXiv 1204.6474, p. 12: `1fa66d23c782b84c`).
