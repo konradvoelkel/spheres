@@ -69226,6 +69226,8 @@ problems:
     status: open
     statement: >-
       The Khovanov spectrum of a link splits into pieces. Is there a link for which one of the pieces is a suspension of $\mathbb{CP}^2$, two cells glued by $\eta$ and nothing else?
+    remaining: >-
+      Everything: no such link is known, and no reason why there should be none. The searches named here stop at 11 to 15 crossings.
     history:
       - {date: 2012, event: 'asked by Lipshitz and Sarkar in a preprint, printed in 2014; they found none with up to 11 crossings', ref: LipshitzSarkar2014Square, locator: 'arXiv v3, Question 5.2 (p. 37)'}
       - {date: 2012, event: 'none in the computations of Seed either, for knots and hyperbolic links with up to 14 crossings and many knots with 15', ref: Seed2012, locator: 'arXiv v1, Remark 3 (p. 3)'}
