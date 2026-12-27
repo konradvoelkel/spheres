@@ -29,6 +29,8 @@ $$
 This is an element $\alpha_t$ of stem $8t-1$, and it is never zero. (In stem 39 it is 5 times a generator.) Now repeat the construction. The cofibre $V(1)$ of $\alpha$ has a top cell in dimension 10 and, by Smith and Toda, a self-map $\beta\colon\Sigma^{48}V(1)\to V(1)$. It gives $\beta_t$ in stem $48t-10$
 [@Ravenel1992Orange, Examples 2.4.1 and 2.4.2].
 
+**How far can one go?** One can try to repeat the construction again and again: from $V(n-1)$ with a self-map $v_n$ to its cofibre $V(n)$, in which $p,v_1,\dots,v_n$ are all zero. Toda showed in 1971 that $V(1)$ exists for $p\geq3$, $V(2)$ for $p\geq5$ and $V(3)$ for $p\geq7$. Nothing further was known for fifty years. In October 2026 Angeltveit posted a proof that $V(4)$ exists for all $p\geq11$ [@Angeltveit2026, Theorem 1.1 and pp. 1–2] (a preprint, we did not check the proof). It improves a paper from OpenAI that has the prime 1009 only, and a second paper from there claims that every $V(n)$ exists for some prime. The bound 11 is not an accident: the proof needs a multiplication on $V(3)$, and that is known from $p=11$ on.
+
 Two theorems make this a pattern. They use the Morava K-theories $K(n)$ at $p$, homology theories with coefficients $\mathbb{F}_p[v_n^{\pm1}]$ and $|v_n|=2(p^n-1)$. For $p=5$ the degrees are 8, 48, 248, … A finite $p$-local complex has *type* $n$
 if $K(n)$ is the first of $K(0)=H\mathbb{Q},K(1),K(2),\dots$ that does not vanish on it. The sphere has type 0, $S/5$ type 1, $V(1)$ type 2.
 

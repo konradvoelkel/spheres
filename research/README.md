@@ -86,6 +86,8 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`kuhn-bibliography.md`](kuhn-bibliography.md) | the works of Nicholas J. Kuhn, with what was obtained and read |
 | [`hopf-ideas.md`](hopf-ideas.md) | ideas for the atlas from the early works of Heinz Hopf; 1 to 5 are built, 6 to 8 undecided |
 | [`hopf-bibliography.md`](hopf-bibliography.md) | the works of Heinz Hopf, with what was obtained and read |
+| [`burklund-ideas.md`](burklund-ideas.md) | ideas for the atlas from the works of Robert Burklund, Andrew Senger, Gregory Arone, Stephan Stolz, Markus Szymik, Gerd Laures and Vigleik Angeltveit; 1 to 8 are built, 9 to 15 undecided |
+| [`burklund-bibliography.md`](burklund-bibliography.md) | the works of Robert Burklund, with what was obtained and read |
 | [`crowley-ideas.md`](crowley-ideas.md) | ideas for the atlas from the works of Diarmuid Crowley, Manuel Krannich, Søren Galatius and Akhil Mathew; 1 to 7 are built, 8 to 12 undecided |
 | [`crowley-bibliography.md`](crowley-bibliography.md) | the works of Diarmuid Crowley, with what was obtained and read |
 | [`golasinski-ideas.md`](golasinski-ideas.md) | ideas for the atlas from the works of Marek Golasiński and Juno Mukai; 1 to 3 are built, 4 to 6 undecided |

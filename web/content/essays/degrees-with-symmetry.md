@@ -74,6 +74,14 @@ How many kinds are there? Take all spaces with an action of $G$ that look like s
 |---|---|---|---|---|---|
 | kinds of spheres with given dimensions | 1 | 2 | 3 | 1 | 2 |
 
+For a cyclic group $C_n$ the whole answer is a formula [@Angeltveit2021, Theorem A, p. 1]. The kinds of spheres with given dimensions form the group
+
+$$
+\prod_{d\mid n,\ d>2}(\mathbb{Z}/d)^\times/\{\pm1\},
+$$
+
+and every one of them contains a representation, or a difference of two. This gives the 2 and the 3 in the table, 2 kinds for $C_8$ and 8 for $C_{15}$. The Brauer group, the next invariant of a ring after the Picard group, is always zero for a Burnside ring [@Szymik2010, Theorem 5.1, p. 6].
+
 For $C_p$ it is $(p-1)/2$, and all of them are the $L^k$. For $C_2$ there is only one, and the two whole numbers that name a place in our table of $C_2$-equivariant stems say everything.
 
 ## A map of degree one, and one that is not seen

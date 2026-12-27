@@ -223,6 +223,15 @@ export const ESSAYS = [
     notes: [],
   },
   {
+    slug: "how-big-are-the-stems",
+    title: "How big are the stable stems?",
+    line: "Height, width and size of the groups: what is proved, what the tables show, and two conjectures that cannot both be true.",
+    description:
+      "Bounds for the orders and the number of generators of the stable stems, from Adams to a theorem of 2026, next to " +
+      "what our tables show.",
+    notes: [],
+  },
+  {
     slug: "commutators",
     title: "Homotopy groups as commutators",
     line: "Words that become trivial when any letter is removed, modulo the obvious ones: that is πₙ(S²).",
@@ -426,7 +435,7 @@ export const ESSAY_GROUPS = [
   ],
   [
     "Classical stems",
-    ["hopf-fibrations", "image-of-j", "toda-brackets", "odd-primes", "exponents", "the-part-that-repeats", "the-chromatic-picture", "the-root-invariant"],
+    ["hopf-fibrations", "image-of-j", "toda-brackets", "odd-primes", "exponents", "how-big-are-the-stems", "the-part-that-repeats", "the-chromatic-picture", "the-root-invariant"],
   ],
   [
     "Groups, bundles and manifolds",
@@ -470,7 +479,7 @@ export const HISTORY_CHAPTERS = [
   ["Tables", ["toda-brackets", "exceptional-groups"]],
   ["One prime at a time", ["odd-primes", "eta-is-not-nilpotent", "exponents"]],
   ["Colours", ["the-chromatic-picture", "a-logarithm-for-units", "the-root-invariant", "the-part-that-repeats"]],
-  ["The machine", ["reading-an-ext-chart"]],
+  ["The machine", ["reading-an-ext-chart", "how-big-are-the-stems"]],
   ["An involution enters", ["c2-and-real-motivic", "degrees-with-symmetry", "segals-conjecture"]],
   [
     "Spheres over a field",

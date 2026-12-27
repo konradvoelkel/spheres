@@ -156,6 +156,14 @@ All of them are associative [@ArakiToda1966, Corollary 10.8, p. 107]. (For odd $
 
 **How associative can a product be?** For a prime $p\geq5$ the product on $S/p$ is commutative and associative, but only up to homotopy. For no prime can it be made strictly associative, that is with all higher homotopies [@Schwede2013Topological, Remark 8.5, p. 45]. The failure only comes later as $p$ grows: at $p=2$ there is no product, at $p=3$ [no associative one](/notes/odd-primes/#modulo-3-multiplication-is-not-associative), and at every $p$ something fails in the end.
 
+**Higher powers do better.** One would not expect help from dividing by more. Mahowald conjectured that no quotient $S/\alpha$ of the sphere, except by $\alpha=0$, has a strictly associative product. Burklund showed in 2022 that this is wrong [@Burklund2022Moore, Theorems 1.1 and 1.2, p. 1]. The spectrum $S/8$ has such a product, and so has $S/p^2$ for every odd $p$. Products can even be commutative to some degree, measured by a number $n$: for $n=1$ they are strictly associative, and the larger $n$, the more homotopies make them commutative. Such an $\mathbb{E}_n$-product exists on
+
+$$
+S/2^q\ \text{ for } q\geq\tfrac32(n+1),\qquad S/p^q\ \text{ for } q\geq n+1,\ p\text{ odd},
+$$
+
+so on $S/8$ for $n=1$, on $S/32$ for $n=2$, on $S/64$ for $n=3$. The reason is a picture. Every obstruction to the product can be given a place in the [Adams chart](/notes/reading-an-ext-chart/) of $S/2^q$. For large $q$ all these places lie above the line of slope $1/2$, where the chart is empty [@Burklund2022Moore, Theorem 3.1 and Figure 1, pp. 6–7]. In stable homotopy itself the obstruction groups are not zero; only the row in which the obstruction must appear shows that it vanishes.
+
 The formula with $\eta$ is more than a remark about the sphere. In any homotopy theory that is made from spaces or spectra, every object $A$ has a map $\eta\colon\Sigma A\to A$ with $2\eta=0$, and twice the identity of $A/2$ is $i\eta\pi$ [@MuroSchwedeStrickland2007, Proposition 15, p. 8]. For complexes of abelian groups one can take $\eta=0$. Muro, Schwede and Strickland found a system that satisfies all the usual axioms for exact triangles and has no such $\eta$: the free modules over $\mathbb{Z}/4$, with the triangle in which all three maps are multiplication by 2. So it comes from no homotopy theory at all.
 
 ## Over the complex numbers

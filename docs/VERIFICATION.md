@@ -858,3 +858,15 @@ The checksums are the first 16 digits of SHA-256.
 - **Exponents**: Mathew, arXiv 1501.07561v2 (`25dbb9c0c9f63531`), p. 4 on the page image. The comparison with all our stems (up to 127, where known) is a test.
 - **Exotic spheres**: the number 15 of 27 from Crowley–Escher, arXiv math/0004147v1 (`11eb8f4369fe908d`), p. 1 on the page image; it is the result of Eells and Kuiper at second hand.
 - **Erratum** `crowley_schick_gromoll_table_dimension_17`: both tables on page images (arXiv 1204.6474, p. 12: `1fa66d23c782b84c`).
+
+## Log, 2026-12-27 (Claude: after works of Burklund, Senger, Stolz, Arone, Angeltveit and Szymik)
+
+The checksums are the first 16 digits of SHA-256. All cited pages were read on page images, unless said otherwise.
+
+- **How big are the stable stems?** (new essay). Burklund, arXiv 2203.00670 (`7b6c1919fd5f93ab`), pp. 2–5; Schlank's report for the congress of 2026 (`73cd9f80c3684d21`), pp. 434, 435, 447 and 448. **Ours:** both tables (`tests/test_how_big_are_the_stems.py`) and the remark that the two conjectures contradict each other.
+- **Toda brackets**: Burklund, arXiv 2203.14787v2 (`22970ed6b856ce52`), pp. 1, 2, 6 and 7.
+- **Exotic spheres from families of discs**, three passages: Kramer–Stolz (`7be746857129f274`), pp. 2–4; Senger–Zhang, arXiv v3 (`fba823a3a7e79e51`), pp. 1–3; Rosenberg–Stolz (`523a4e52245c277b`), pp. 3 and 4; Burklund–Senger, arXiv 2007.05127 (`71cdabe972e94f50`), pp. 3, 9 and 26. The papers of Eells–Kuiper, Wall and Frank were not read. **Ours:** the numbers of spheres without positive scalar curvature, and the agreement with the triangular numbers.
+- **The chromatic picture**: Angeltveit, arXiv 2610.23215v1 (`d55f1e9aec13bb71`), pp. 1–3; a preprint, the proof was not checked; Toda 1971 and the two papers from OpenAI are cited through it.
+- **Degrees with symmetry**: Angeltveit, arXiv 2109.04625v1 (`163e1db07267d486`), pp. 1 and 2; Szymik, arXiv 2002.04878 (`c098763f3be996f4`), p. 6. The numbers for $C_8$ and $C_{15}$ are ours.
+- **Image of J**: Krause–Senger, arXiv 2409.20523v1 (`6738bba06ffbda6a`), p. 1. **Braids**: Arone, arXiv math/0505388v1 (`9738cde41c16e52e`), pp. 1–3; Arone–Ching, arXiv 1902.00803 (`435e351b554c07c9`), p. 16. The papers of Smale and Vassiliev are cited through Arone.
+- **Errata** `burklund_senger_2020_coker_j_23` and `angeltveit_2021_rank_of_ro_cp`.

@@ -43,5 +43,40 @@
     "year": 2021,
     "arxiv": "1802.02609",
     "read": "Read as arXiv v2, whose pages are cited: pp. 1–4, 10 and 11."
+  },
+  {
+    "id": "KramerStolz2007",
+    "authors": [
+      "Linus Kramer",
+      "Stephan Stolz"
+    ],
+    "title": "A diffeomorphism classification of manifolds which are like projective planes",
+    "year": 2007,
+    "arxiv": "math/0505621",
+    "venue": "Journal of Differential Geometry",
+    "doi": "10.4310/jdg/1191860392",
+    "read": "Read as the arXiv version, whose pages are cited: pp. 1–4."
+  },
+  {
+    "id": "SengerZhang2025",
+    "authors": [
+      "Andrew Senger",
+      "Adela YiYu Zhang"
+    ],
+    "title": "Inertia groups of (n−1)-connected 2n-manifolds",
+    "year": 2025,
+    "arxiv": "2211.00782",
+    "read": "Read as arXiv v3, whose pages are cited: pp. 1–5."
+  },
+  {
+    "id": "RosenbergStolz2022",
+    "authors": [
+      "Jonathan Rosenberg",
+      "Stephan Stolz"
+    ],
+    "title": "Positive scalar curvature – constructions and obstructions",
+    "year": 2022,
+    "arxiv": "2202.05904",
+    "read": "Read as the arXiv version, whose pages are cited: pp. 3 and 4."
   }
 ]

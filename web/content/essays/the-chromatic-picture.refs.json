@@ -114,5 +114,15 @@
     "arxiv": "1210.7033",
     "doi": "10.1112/jtopol/jtu024",
     "read": "Read as arXiv preprint, whose pages are cited: p. 2."
+  },
+  {
+    "id": "Angeltveit2026",
+    "authors": [
+      "Vigleik Angeltveit"
+    ],
+    "title": "The Smith–Toda complex V(4) exists for p ≥ 11",
+    "year": 2026,
+    "arxiv": "2610.23215",
+    "read": "Read as arXiv v1, whose pages are cited: pp. 1–3. The author says that ChatGPT was used in the work."
   }
 ]

@@ -34,7 +34,7 @@ This is odd at first sight. The sphere $a$ bounds a manifold with trivial tangen
 
 ## What two points of a sphere can see
 
-Can one tell an exotic sphere from the round one by looking at a few points at a time? For one point the answer is no. For two it is yes, as far as the stems go. Take all configurations of at most $k$ points in $\Sigma$, with a frame at each point, together with the maps that forget a point or split one into two nearby points. Krannich, Kupers and Mezher show: for $1<k<\infty$ and dimension $d\not\equiv1$ modulo 4, two homotopy spheres have the same system of this kind exactly if their difference bounds a parallelizable manifold [@KrannichKupersMezher2025, Theorem A, p. 2; a preprint, we did not check the proof]. So two points see the class of the sphere in $\pi^s_d/\operatorname{im}J$ and nothing else, and a hundred points see no more.
+Can one tell an exotic sphere from the round one by looking at a few points at a time? For one point the answer is no. For two it is yes, as far as the stems go. Take all configurations of at most $k$ points in $\Sigma$, with a frame at each point, together with the maps that forget a point or split one into two nearby points. Krannich, Kupers and Mezher show: for $1<k<\infty$ and dimension $d\not\equiv1$ modulo 4, two homotopy spheres have the same system of this kind exactly if their difference bounds a parallelizable manifold [@KrannichKupersMezher2025, Theorem A, p. 2] (a preprint, we did not check the proof). So two points see the class of the sphere in $\pi^s_d/\operatorname{im}J$ and nothing else, and a hundred points see no more.
 
 | dimension | 7 | 8 | 10 | 11 | 14 | 15 | 16 | 18 | 19 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -45,7 +45,7 @@ Can one tell an exotic sphere from the round one by looking at a few points at a
 
 ## A sphere acts on other manifolds
 
-Let $W_g$ be the connected sum of $g$ copies of $S^n\times S^n$, a manifold of dimension $2n$ with $n\geq3$. Its diffeomorphisms, up to isotopy and preserving the orientation, form a group, and Galatius and Randal-Williams computed the largest abelian quotient of (almost) this group. For $g\geq5$ it is the sum of a bordism group and a small group that depends on $n$ only: $(\mathbb{Z}/2)^2$ for even $n$, $0$ for $n=3,7$, and $\mathbb{Z}/4$ for the other odd $n$ [@GalatiusRandalWilliams2016, Theorem 1.3, p. 2; for diffeomorphisms that fix a disc]. The bordism group is in many cases $\pi^s_{2n+1}/\operatorname{im}J$. So the stems can be read off from the symmetries of the simplest manifolds:
+Let $W_g$ be the connected sum of $g$ copies of $S^n\times S^n$, a manifold of dimension $2n$ with $n\geq3$. Its diffeomorphisms, up to isotopy and preserving the orientation, form a group, and Galatius and Randal-Williams computed the largest abelian quotient of (almost) this group. For $g\geq5$ it is the sum of a bordism group and a small group that depends on $n$ only: $(\mathbb{Z}/2)^2$ for even $n$, $0$ for $n=3,7$, and $\mathbb{Z}/4$ for the other odd $n$ [@GalatiusRandalWilliams2016, Theorem 1.3, p. 2] (for diffeomorphisms that fix a disc). The bordism group is in many cases $\pi^s_{2n+1}/\operatorname{im}J$. So the stems can be read off from the symmetries of the simplest manifolds:
 
 | $n$ | 3 | 4 | 5 | 6 | 7 | 9 |
 |---|---|---|---|---|---|---|
@@ -59,7 +59,35 @@ Now add an exotic sphere $\Sigma$ of dimension $2n$ to $W_g$. The new manifold i
 
 ## One exception, in dimension 23
 
-Take two copies of a disc bundle of rank $n+1$ over $S^{n+1}$, for odd $n$, that generates the bundles with a section, and plumb them together, so that they cross in one point. The boundary is a homotopy sphere $\Sigma_Q$ of dimension $2n+1$. Galatius and Randal-Williams expected that $\Sigma_Q$ always bounds a parallelizable manifold as well, as in all cases that had been computed. Burklund, Hahn and Senger and Burklund and Senger settled the question, with one exception: **it holds for all odd $n\geq3$ except $n=11$** [@Krannich2020Mapping, Conjecture 3.7 and Remark 3.8, p. 14]. So in dimension 23 there is a sphere that bounds a very simple manifold, a union of two disc bundles, and that the 23-stem sees modulo the image of J.
+Take two copies of a disc bundle of rank $n+1$ over $S^{n+1}$, for odd $n$, that generates the bundles with a section, and plumb them together, so that they cross in one point. The boundary is a homotopy sphere $\Sigma_Q$ of dimension $2n+1$. Galatius and Randal-Williams expected that $\Sigma_Q$ always bounds a parallelizable manifold as well, as in all cases that had been computed. Burklund, Hahn and Senger and Burklund and Senger settled the question, with one exception: **it holds for all odd $n\geq3$ except $n=11$** [@Krannich2020Mapping, Conjecture 3.7 and Remark 3.8, p. 14]. So in dimension 23 there is a sphere that bounds a very simple manifold, a union of two disc bundles, and that the 23-stem sees modulo the image of J. Its class is $\eta^3\bar\kappa$.
+
+One can allow more general manifolds. A sphere of dimension $2n-1$ that bounds an $(n-1)$-connected manifold also bounds a parallelizable one, for every $n>2$ except 9 and 12 [@BurklundSenger2020, Theorem 1.4, p. 3]. The exception $n=12$ is the one above. For $n=9$ the spheres of dimension 17 with the class $\eta\eta_4$ bound an 8-connected manifold.
+
+## Manifolds that swallow spheres
+
+Gluing in an exotic sphere need not change a manifold at all. The exotic 8-sphere disappears in the quaternionic plane: $\mathbb{HP}^2\#\Sigma\cong\mathbb{HP}^2$. More generally let $M$ be a simply connected manifold of dimension $2m\neq4$ whose homology is that of a projective plane, one $\mathbb{Z}$ in each of the degrees $0,m,2m$. Kramer and Stolz showed that then $M\#\Sigma\cong M$ for every homotopy sphere $\Sigma$ [@KramerStolz2007, Theorem A, p. 2].
+
+Such planes are easy to find, and they return to where the exotic spheres began. Take the bundle of 4-discs over $S^4$ with Euler class 1 and Pontryagin class $2(1+2t)$. Its boundary is [Milnor's sphere](/notes/exotic-spheres/#dimension-7) $M_k$ with $k=1+2t$. If that is the usual 7-sphere, one can close it with an 8-disc and gets a smooth plane. By the theorem of Eells and Kuiper this happens exactly if $t(t+1)/56$ is an integer [@KramerStolz2007, Proposition 1.2, p. 4], so for
+
+$$
+t\equiv0,7,48,55\pmod{56}.
+$$
+
+This agrees with the count of the triangular numbers modulo 28 in the other essay. The case $t=0$ is $\mathbb{HP}^2$. The next one is $t=7$, with $k=15$: a smooth manifold with the homology of $\mathbb{HP}^2$ and with $p_1^2=4\cdot15^2=900$ instead of 4. In dimension 16 the same works with $S^8$, with $16256$ in place of $56$, and the first new plane has $t=127$.
+
+For which manifolds does this happen? For those of dimension $2n$ with no homology below the middle, that is the $(n-1)$-connected ones with $n\geq3$, there is a complete answer. They never swallow an exotic sphere, except in the dimensions 8, 16 and 18 [@SengerZhang2025, Theorem 1.3, p. 2]:
+
+| dimension | what can be swallowed | when |
+|---|---|---|
+| 8 | $\Theta_8\cong\mathbb{Z}/2$ | if 8 does not divide $p_1$ |
+| 16 | $\Theta_{16}\cong\mathbb{Z}/2$ | if 24 does not divide $p_2$ |
+| 18 | $\mathbb{Z}/8\subset\Theta_{18}\cong\mathbb{Z}/8\oplus\mathbb{Z}/2$ | if the stable normal bundle is not trivial on some 9-sphere |
+
+In the stems these are the classes $\varepsilon$, $\eta_4$ and $[h_2h_4]$ (Theorem 1.7, p. 3). An example in dimension 18 is the non-trivial bundle of 9-spheres over $S^9$ (Remark 1.4, p. 2). A theorem of Wall from 1967 would give another answer. It is not correct, as Frank noticed in 1974 (Remark 1.8, p. 3).
+
+## Which spheres can be curved?
+
+A round sphere has positive curvature everywhere. The weakest sense of this is positive *scalar* curvature, an average over all directions. For a simply connected closed spin manifold of dimension at least 5 Stolz found the exact condition: a metric of positive scalar curvature exists if and only if $\alpha=0$ [@RosenbergStolz2022, Theorem 1.6, p. 4]. So the same invariant that the bracket above makes non-zero forbids such a metric. As $\alpha$ is a homomorphism, it cuts the group in two equal halves in every dimension where it is not zero. In dimension 9, 4 of the 8 spheres have no metric of positive scalar curvature, in dimension 10 it is 3 of 6, in dimension 17 it is 8 of 16, and in dimension 18 again 8 of 16. In the dimensions that are not 1 or 2 modulo 8 every exotic sphere has one.
 
 ## A bundle that only smooth eyes can see
 
