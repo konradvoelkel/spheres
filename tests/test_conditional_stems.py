@@ -1565,6 +1565,13 @@ def test_the_whole_stems_have_the_statements_of_the_entries() -> None:
         assert conclusion(text, f"stableStem_{n}") == conclusion(
             tables, f"iwx_stable_stems_20_90.k{n} :"
         )
+    text = (folder / "Theory/Conditional/WholeStemsTo80.lean").read_text(
+        encoding="utf-8"
+    )
+    for n in re.findall(r"^theorem stableStem_(\d+) ", text, re.M):
+        assert conclusion(text, f"stableStem_{n} ") == conclusion(
+            tables, f"iwx_stable_stems_20_90.k{n} :"
+        )
     # the stems whose 2-primary group is in CompleteStems.lean
     text = (folder / "Theory/Conditional/WholeStemsLow.lean").read_text(
         encoding="utf-8"

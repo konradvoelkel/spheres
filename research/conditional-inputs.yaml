@@ -139,7 +139,7 @@ inputs:
       note: 'All ten targets lie in the span of lines of level 9000, and no combination of them lies in the span of the hit classes of its filtration. The only undetermined differential out of stem 111 starts in filtration 15 and has length at least 5, so it lands in filtration 20 or higher. Level 9000 alone says only ''permanent cycle''; ''not hit'' follows from the complete list of hit classes.'
   - id: moore-map
     lean: MapOfStems.lean#CofibreMap
-    used_in: [twoPrimary_stableStem_23, stableStem_23, twoPrimary_stableStem_45, stableStem_45, twoPrimary_stableStem_66, twoPrimary_stableStem_72, twoPrimary_stableStem_110_of_map, stableStem_110_of_map, 'twoPrimary_stem‹n›', 'stableStem_‹n›']
+    used_in: [twoPrimary_stableStem_23, stableStem_23, twoPrimary_stableStem_45, stableStem_45, twoPrimary_stableStem_66, stableStem_66, twoPrimary_stableStem_72, stableStem_72, twoPrimary_stableStem_110_of_map, stableStem_110_of_map, 'twoPrimary_stem‹n›', 'stableStem_‹n›']
     kind: standard
     claim: 'For a stem n >= 1: the map S -> S/2 gives a map of the Adams spectral sequences that converges to the map of the homotopy groups; both filtrations are finite; the sphere''s sequence has the 2-primary stem as its limit; and an element goes to zero in S/2 if and only if it is twice an element. The last field, the rows, has cards of its own.'
     sources:
@@ -154,7 +154,7 @@ inputs:
       after: 'n >= 1 and the places in Ravenel are added.'
   - id: map-rows
     lean: MapOfStems.lean#MapRows
-    used_in: [twoPrimary_stableStem_23, stableStem_23, twoPrimary_stableStem_45, stableStem_45, twoPrimary_stableStem_66, twoPrimary_stableStem_72, twoPrimary_stableStem_110_of_map, stableStem_110_of_map, 'twoPrimary_stem‹n›', 'stableStem_‹n›', twoPrimary_stableStem_109, stableStem_109, twoPrimary_stableStem_108, stableStem_108]
+    used_in: [twoPrimary_stableStem_23, stableStem_23, twoPrimary_stableStem_45, stableStem_45, twoPrimary_stableStem_66, stableStem_66, twoPrimary_stableStem_72, stableStem_72, twoPrimary_stableStem_110_of_map, stableStem_110_of_map, 'twoPrimary_stem‹n›', 'stableStem_‹n›', twoPrimary_stableStem_109, stableStem_109, twoPrimary_stableStem_108, stableStem_108]
     kind: table
     claim: 'For the rows of S -> S/2 (for the stems 108 and 109: of S/2 -> S^1) with target in one filtration: the targets are independent; a target of a row of jump 0 is the image, on page 2, of a permanent cycle; no combination of the targets but zero is hit in the target of the map.'
     sources:
@@ -171,7 +171,7 @@ inputs:
       after: 'The rows for the stem 109 and the remark on boundaries are added.'
   - id: map-rows-jump
     lean: MapOfStems.lean#MapRows.jump
-    used_in: [twoPrimary_stableStem_23, stableStem_23, twoPrimary_stableStem_66, twoPrimary_stableStem_72, twoPrimary_stableStem_110_of_map, stableStem_110_of_map, 'twoPrimary_stem‹n›', 'stableStem_‹n›']
+    used_in: [twoPrimary_stableStem_23, stableStem_23, twoPrimary_stableStem_66, stableStem_66, twoPrimary_stableStem_72, stableStem_72, twoPrimary_stableStem_110_of_map, stableStem_110_of_map, 'twoPrimary_stem‹n›', 'stableStem_‹n›']
     kind: table
     claim: 'For a row with a jump: the target detects the image of some element of the stem. This is a statement about homotopy and cannot be seen on page 2. There is one such row in the stem 110 and there are 20 in 19 of the other stems.'
     sources:
@@ -2517,7 +2517,7 @@ inputs:
       note: 'The 45 Lean lines agree with the literal table. No line of the stems 97 and 98 is open. The differentials from 98 to 97 and from 97 to 96 match line by line. This stem depends on the machine table alone; I found no second source for it in what I read.'
   - id: top-cell-exact
     lean: TopCell.lean#Lifts.two_q
-    used_in: [twoPrimary_stableStem_68, stableStem_68, twoPrimary_stableStem_85, twoPrimary_stableStem_74, twoPrimary_stableStem_78, twoPrimary_stableStem_81, twoPrimary_stableStem_71, stableStem_71, twoPrimary_stableStem_79, stableStem_79, twoPrimary_stableStem_69, twoPrimary_stableStem_73, twoPrimary_stableStem_77, twoPrimary_stableStem_80, twoPrimary_stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, twoPrimary_stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87, twoPrimary_stableStem_95, twoPrimary_stableStem_98, twoPrimary_stableStem_70, stableStem_70, twoPrimary_stableStem_82, stableStem_82, twoPrimary_stableStem_90, stableStem_90, twoPrimary_stableStem_91, stableStem_91, twoPrimary_stableStem_92, stableStem_92, twoPrimary_stableStem_97, stableStem_97]
+    used_in: [twoPrimary_stableStem_68, stableStem_68, twoPrimary_stableStem_85, twoPrimary_stableStem_74, twoPrimary_stableStem_78, twoPrimary_stableStem_81, twoPrimary_stableStem_71, stableStem_71, twoPrimary_stableStem_79, stableStem_79, twoPrimary_stableStem_69, stableStem_69, twoPrimary_stableStem_73, stableStem_73, twoPrimary_stableStem_77, stableStem_77, twoPrimary_stableStem_80, stableStem_80, twoPrimary_stableStem_47, stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, stableStem_63, twoPrimary_stableStem_67, stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87, twoPrimary_stableStem_95, twoPrimary_stableStem_98, twoPrimary_stableStem_70, stableStem_70, twoPrimary_stableStem_82, stableStem_82, twoPrimary_stableStem_90, stableStem_90, twoPrimary_stableStem_91, stableStem_91, twoPrimary_stableStem_92, stableStem_92, twoPrimary_stableStem_97, stableStem_97]
     kind: standard
     claim: 'An element that comes from the top cell of S/2 is killed by 2.'
     sources:
@@ -2630,7 +2630,7 @@ inputs:
       note: 'In both cases, in all listed filtrations. Filtrations 6, 11 and 50 have one class each, with a row of jump 0 from S/2, in both cases. Filtration 14, first case: e_0gA is hit, so only x_{98,14} is left modulo boundaries, and (99,14), base 0, goes to it with jump 0. An element on x_{98,14} + e_0gA differs from the lift by filtration 15, as the field allows. Filtration 14, second case: the classes x_{98,14}, e_0gA and their sum are left. The first has the row of jump 0, the second the row of level 7, and sums of lifts are lifts. There is a second proof without the row of level 7: here filtration 15 and filtration 50 are the same step, so 2y lies in filtration 50 for y in filtration 14; the element there has a nonzero image in S/2, so 2y = 0 and y comes from the top cell. Filtration 15, first case: M^2c_0 = h_0^3h_3x_{91,11} by the relations, it is not hit in this case, and it detects epsilon theta_{4.5}^2. As 2 epsilon = 0, this element comes from the top cell. The table says the same without the print: iC = 1, (99,15), base 0, goes to (98,15), base 0, with level 10000; the card could cite this row. In the second case filtration 15 is rightly not in the list. Filtration 8 is rightly not in either list, because the table leaves the double of h_2x_{95,7} open. The other fields are standard: convergence, finiteness, 2 raises the filtration, exactness. The field `rows` is the card tables-98 with the card M1h2.'
   - id: j-table-47
     lean: JStems.lean#jTable47
-    used_in: [twoPrimary_stableStem_47]
+    used_in: [twoPrimary_stableStem_47, stableStem_47]
     kind: table
     claim: 'The lines of the stem 47; the table leaves none open, in the stem or into it.'
     sources:
@@ -2660,7 +2660,7 @@ inputs:
       note: 'The 12 rows agree with the file; nothing is open in 51 or 52. Seven classes are left, order 2^7 = 2*8*8, as printed.'
   - id: j-table-63
     lean: JStems.lean#jTable63
-    used_in: [twoPrimary_stableStem_63]
+    used_in: [twoPrimary_stableStem_63, stableStem_63]
     kind: table
     claim: 'The lines of the stem 63; the table leaves none open, in the stem or into it.'
     sources:
@@ -2675,7 +2675,7 @@ inputs:
       note: 'The rows agree with the file; nothing is open in 63 or 64. Eleven classes are left, order 2^11 = 2^2*4*128, as printed.'
   - id: j-table-67
     lean: JStems.lean#jTable67
-    used_in: [twoPrimary_stableStem_67]
+    used_in: [twoPrimary_stableStem_67, stableStem_67]
     kind: table and print
     claim: 'The lines of the stem 67. The class in (67,5) that the table leaves open from d_7 on is a permanent cycle; this is from print. Nothing is open in the stem 68.'
     sources:
@@ -2740,7 +2740,7 @@ inputs:
       note: 'The table lines are right; the four additions are our own unrefereed arguments. The rows agree but for (95,5) base 1 and (95,9), and the levels are as cited. The notes do claim and argue all four: h_2 g_3 and h_1 x_{94,8} (only target (94,16), by d_11 and d_7; the file shows no other), p h_6 (d_11, d_14), Delta_1 g_2 (d_3, d_8, d_11). I found no gap by reading, but did not recompute the motivic tables; Delta_1 g_2 is the weakest (the notes name a machine row on d_4 of x_{99,7}[0] in C eta that they could not prove). `Splitting` has no field for `doubles`, and the theorem uses only `rows`, `lifts`, `start`, `length`. If a source of the stem 96 did hit something, the order would fall below 2^16.'
   - id: j-lifts
     lean: TopCell.lean#Lifts.lifts
-    used_in: [twoPrimary_stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, twoPrimary_stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87, twoPrimary_stableStem_95]
+    used_in: [twoPrimary_stableStem_47, stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, stableStem_63, twoPrimary_stableStem_67, stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87, twoPrimary_stableStem_95]
     kind: table, and print for one class
     claim: 'In the listed filtrations every element of the stem comes from the top cell of S/2, up to elements of higher filtration: stem 47: 5, 8, 13, 24; stem 51: 8, 9, 27; stem 63: 3, 7, 9, 32; stem 67: 6, 8, 11, 35; stem 83: 7, 10, 11, 13, 43; stem 87: 5, 6, 9, 12, 13, 15, 44; stem 95: 11, 16, 19, 48. The class h_1^2 c_3 in (87,5) has no such line in the table, since it is open there; the proof in print gives an element on it whose double is zero.'
     sources:
@@ -2757,7 +2757,7 @@ inputs:
       after: 'Lemma 6.31 is added.'
   - id: j-tower
     lean: JSummand.lean#Hypotheses.tower
-    used_in: [twoPrimary_stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, twoPrimary_stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87]
+    used_in: [twoPrimary_stableStem_47, stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, stableStem_63, twoPrimary_stableStem_67, stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87]
     kind: table and print
     claim: 'The multiplications by 2 outside the image of J: stem 47: 10 to 13; stem 51: 5 to 6 to 9; stem 63: 6 to 9; stem 67: 5 to 6; stem 83: 5 to 6 to 7; stem 87: 7 to 9. Each reaches exactly the filtration named, and where one row ends and the next begins they speak of the same class. Two of them, 5 to 6 in the stems 67 and 83, are products with h_0 in Ext on a class that the table leaves open, so the file has no line for them; 7 to 9 in the stem 87 is from print.'
     sources:
@@ -2790,7 +2790,7 @@ inputs:
       note: '51: Z/3; 83: 9*49*43 from im J and Z/5 from alpha_1 beta_1^2; 87: 3*5*23. Tables A3.4 and A3.5 have nothing else in these stems. For p = 7 the first classes outside im J are in 82 and 93, for p >= 11 beyond 87.'
   - id: table-66
     lean: TopCellStemsLow.lean#mapTable66
-    used_in: [twoPrimary_stableStem_66]
+    used_in: [twoPrimary_stableStem_66, stableStem_66]
     kind: table and print
     claim: 'The lines of the stem 66, all from the table; seven rows for S -> S/2, in the filtrations 4, 8 and 11 with jump 1 and in 6, 10, 15 and 34 with jump 0; and the multiplications by 2 from 10 to 11 to 12. The two classes of (66,11) are one with a row for S -> S/2 and one that is twice an element. The table leaves open whether the class in (67,5) hits something from filtration 12 on; that it is a permanent cycle is from print.'
     sources:
@@ -2807,7 +2807,7 @@ inputs:
       note: 'All 23 lines and all seven image rows agree by program; the targets are permanent, independent and not hit, no line of S/2 in stem 67 is open, and the four rows of jump 0 are the page-2 images. The doubles are h_0-multiplications: (66,10)[1] = B_5+D_2'', (66,11)[1] = h_0 times it, (66,12)[1] = h_0^2 times it, so source and target match; the class with the image row is the other one, [0] = h_0 D_2'', to (66,12)[1] of S/2 with jump 1. The open (67,5)[0,1] = Q_3+n_1 is a permanent cycle by Lemma 5.69; the open row S/2 -> top cell from (67,5) has jump at least 6 and touches nothing used. Group (Z/2)^6 + Z/8 as in both tables.'
   - id: table-72
     lean: TopCellStemsLow.lean#mapTable72
-    used_in: [twoPrimary_stableStem_72]
+    used_in: [twoPrimary_stableStem_72, stableStem_72]
     kind: table and print
     claim: 'The lines of the stem 72 and eight rows for S -> S/2: in the filtrations 4, 5, 6, 8, 13, 15 and 35 with jump 0, in 11 with jump 1. The table also has a multiplication by 2 from (72,11) to (72,12); its target is hit, so the list does not have it. The class in (72,12) that the table calls permanent is hit by the d_5 of h_4 D_2 in (73,7), the only differential that the table leaves open; this is from print. In S/2 the table leaves open whether the class in (73,6), which lies over P h_1 h_6 in (72,6), hits something from filtration 13 on. It does not, since an element on P h_1 h_6 has order 2; this is from print too.'
     sources:
@@ -2825,7 +2825,7 @@ inputs:
       after: 'The multiplication in the table is named.'
   - id: table-69
     lean: TopCellStemsLow.lean#table69
-    used_in: [twoPrimary_stableStem_69]
+    used_in: [twoPrimary_stableStem_69, stableStem_69]
     kind: table and print
     claim: 'The lines of the stem 69. One of the two classes of (69,9) is hit by the d_5 from (70,4), which the table leaves open; this is from print. A second open line of the stem 70, (70,14), base 1, has an unnamed target: it supports a d_4 onto (69,18), which the list has as hit.'
     sources:
@@ -2843,7 +2843,7 @@ inputs:
       after: 'The source is added.'
   - id: table-73
     lean: TopCellStemsLow.lean#table73
-    used_in: [twoPrimary_stableStem_73]
+    used_in: [twoPrimary_stableStem_73, stableStem_73]
     kind: table and print
     claim: 'The lines of the stem 73. The class h_4 D_2 in (73,7) that the table leaves open supports a d_5; this is from print. Nothing is open in the stem 74.'
     sources:
@@ -2859,7 +2859,7 @@ inputs:
       note: 'The 22 lines agree, with the open (73,7)[0] = h_4 D_2 as the only one filled from print; it allows r >= 5, and Lemma 5.63 gives d_5. Nothing is open in the stem 74. Group (Z/2)^7 as in both tables ((Z/2)^5 and (Z/2)^2).'
   - id: table-77
     lean: TopCellStemsLow.lean#table77
-    used_in: [twoPrimary_stableStem_77]
+    used_in: [twoPrimary_stableStem_77, stableStem_77]
     kind: table
     claim: 'The lines of the stem 77; the table leaves none open, in the stem or into it.'
     sources:
@@ -2874,7 +2874,7 @@ inputs:
       note: 'The 39 lines agree, nothing is open in the stems 77 and 78, and all differentials from the stem 78 match the lines that are hit. Group (Z/2)^5 + Z/4 as in both tables.'
   - id: table-80
     lean: TopCellStemsLow.lean#table80
-    used_in: [twoPrimary_stableStem_80]
+    used_in: [twoPrimary_stableStem_80, stableStem_80]
     kind: table and print
     claim: 'The lines of the stem 80. The class h_0 e_2 in (80,5) that the table leaves open supports a d_4; this is from print. Nothing is open in the stem 81.'
     sources:
@@ -2890,7 +2890,7 @@ inputs:
       note: 'The 33 lines agree; (80,5)[1] = h_0 e_2 is the only open one and allows r >= 4, and h_1^3 x_{76,6} is the only class of (79,9). Nothing is open in the stem 81. Group (Z/2)^9 as in both tables ((Z/2)^8 and Z/2).'
   - id: low-lifts
     lean: TopCell.lean#Lifts.lifts
-    used_in: [twoPrimary_stableStem_69, twoPrimary_stableStem_73, twoPrimary_stableStem_77, twoPrimary_stableStem_80]
+    used_in: [twoPrimary_stableStem_69, stableStem_69, twoPrimary_stableStem_73, stableStem_73, twoPrimary_stableStem_77, stableStem_77, twoPrimary_stableStem_80, stableStem_80]
     kind: table, and print for one class
     claim: 'In the listed filtrations every element of the stem comes from the top cell of S/2, up to elements of higher filtration: stem 69: 3, 4, 9, 11; stem 73: 7, 8, 14, 17, 36, 37; stem 77: 3, 5, 7, 8, 12; stem 80: 4, 6, 9, 10, 12, 16, 39. For the class h_3^2 h_6 in (77,3) the table leaves it open; in print, it detects the bracket <sigma^2, 2, theta_5>, and twice this bracket is zero.'
     sources:
@@ -2906,7 +2906,7 @@ inputs:
       note: 'By program, the targets of the rows from the top cell, together with the hit classes, span all permanent cycles in each listed filtration except (77,3); so the hypothesis holds for every linear combination. In (69,9) both classes have a row of jump 0, so it does not matter which is hit. For (77,3): h_3^2 h_6 detects <sigma^2, 2, theta_5>, and 2 sigma^2 = 0 and eta sigma^2 = 0, so Proposition 7.16 gives an element of order 2 detected by the only class there; Remark 7.17 names h_3^2 h_6. That eta sigma^2 = 0 is used in the paper''s proof of Lemma 7.31.'
   - id: low-tower
     lean: TopCell.lean#Hypotheses.tower
-    used_in: [twoPrimary_stableStem_69, twoPrimary_stableStem_73, twoPrimary_stableStem_77, twoPrimary_stableStem_80]
+    used_in: [twoPrimary_stableStem_69, stableStem_69, twoPrimary_stableStem_73, stableStem_73, twoPrimary_stableStem_77, stableStem_77, twoPrimary_stableStem_80, stableStem_80]
     kind: table and print
     claim: 'The only multiplication by 2 in the lists for the stems 69, 73, 77 and 80: in the stem 77 from the filtration 6 to 8. The table says only that the jump is at least 2; that the target is in the filtration 8 is from print.'
     sources:
@@ -2924,7 +2924,7 @@ inputs:
   - id: e-invariant
     lean: JSummand.lean#Splitting.e_top
     with: [JSummand.lean#Splitting.e]
-    used_in: [twoPrimary_stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, twoPrimary_stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87, twoPrimary_stableStem_95]
+    used_in: [twoPrimary_stableStem_47, stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, stableStem_63, twoPrimary_stableStem_67, stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87, twoPrimary_stableStem_95]
     kind: standard
     claim: 'The e-invariant is a homomorphism of the 2-primary stem to a cyclic group of order 2^5, 2^3, 2^7, 2^3, 2^3, 2^4 and 2^6 in the stems 47, 51, 63, 67, 83, 87 and 95. It is not zero on the element of the highest filtration, 24, 27, 32, 35, 43, 44 and 48; that is the element of order 2 in the image of J. That it is injective on the whole image of J is proved in Lean.'
     sources:
@@ -2933,7 +2933,7 @@ inputs:
   - id: j-steps
     lean: JSummand.lean#Splitting.jTower
     with: [JSummand.lean#steps]
-    used_in: [twoPrimary_stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, twoPrimary_stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87, twoPrimary_stableStem_95]
+    used_in: [twoPrimary_stableStem_47, stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, stableStem_63, twoPrimary_stableStem_67, stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87, twoPrimary_stableStem_95]
     kind: table
     claim: 'The multiplications by 2 in the image of J: in the stems 47, 51, 63, 67, 83, 87 and 95 from each filtration to the next, from 20 to 24, 25 to 27, 26 to 32, 33 to 35, 41 to 43, 41 to 44 and 43 to 48. In each of these filtrations one class is left.'
     sources:
@@ -3574,3 +3574,12 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2: (85,13), base 0, level 9999 to (85,14), base 1'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: odd-parts-80
+    lean: WholeStems.lean#HasOddPart.odd
+    with: [WholeStems.lean#HasOddPart.finite]
+    used_in: [stableStem_47, stableStem_63, stableStem_66, stableStem_67, stableStem_69, stableStem_72, stableStem_73, stableStem_77, stableStem_80]
+    kind: print
+    claim: 'The odd parts of the stems 47: Z/3 + Z/9 + Z/5 + Z/7 + Z/13; 63: Z/3 + Z/5 + Z/17; 67: Z/3; 72: Z/3; and none in the stems 66, 69, 73, 77 and 80.'
+    sources:
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorems 1.1.13 and 1.1.14; Tables A3.4 and A3.5'}
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Table 1, these rows'}
