@@ -54,6 +54,8 @@ At the limit the rule contains an old theorem of P. A. Smith: if $X$ has no homo
 
 How large can the loss be for other groups? Balmer and Sanders knew that it is at most $r$ if the index is $p^r$, and guessed that $r$ occurs. For abelian $p$-groups the answer is known [@BarthelHausmannNaumannNikolausNoelStapleton2019, Theorem 2.1, p. 5]: the loss is at most the *rank*, the number of cyclic factors, and this is best possible. So the guess holds for $C_2\times C_2$, where the loss can be 2, and fails for $C_4$, where it is at most 1.
 
+**The circle.** For infinite groups one can at least look at the rational picture. Greenlees found that for a compact Lie group $G$ the rational primes are the closed subgroups up to conjugacy, and that one lies in another exactly if the smaller group is normal in the larger and the quotient is a torus [@Greenlees2019Balmer, Theorem 1.3, p. 4]. For the circle these are the groups $C_1,C_2,C_3,\dots$ and the circle itself, and every $C_n$ lies below the circle. So the picture has one generic point and countably many closed points, like that of the prime numbers, with every whole number $n\geq1$ in the role of a prime.
+
 ## Over the real numbers
 
 Over a field $k$ the endomorphisms of the sphere are not $\mathbb{Z}$ but the quadratic forms $\mathrm{GW}(k)$, and [with weights](/notes/why-quadratic-forms/) the Milnor–Witt K-theory $K^{MW}_*(k)$. Its homogeneous prime ideals were found by Thornton. For $k=\mathbb{R}$ they are [@HellerOrmsby2018, Theorem 2.1, pp. 5–6]:

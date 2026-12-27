@@ -52,6 +52,25 @@ What are the pieces? Shôrô Araki answered this in 1982. Let $H$ be a perfect s
 
 Now let $\Sigma_5$ or $\Sigma_6$ act on $\mathbb{R}$ by the sign of the permutation. All even permutations act trivially, so nothing is lost by passing to the points fixed by $H$. This means that our whole [table of $C_2$-equivariant stems](/c2-stable/) stands in the table for $\Sigma_5$ once, and in that for $\Sigma_6$ three times, as direct summands (the last step is ours). Who computes stems for $\Sigma_5$ computes those of a reflection on the way.
 
+## Which groups are infinite?
+
+By Serre every stable stem except $\pi_0$ is finite. With a symmetry more groups are infinite, and one can say which. Take the maps from the sphere of a representation $V$ to $S^0$, where $V$ may also be a difference of two representations. Such a map has a degree on the points fixed by $H$ only if this part of the sphere has dimension 0. And the degree must survive the symmetry: if an element $g$ with $gHg^{-1}=H$ reverses the orientation of $V^H$, then $d_H=-d_H$, so $d_H=0$. There are no other conditions [@GreenleesQuigley2022, Theorem 2.3, p. 4]:
+
+$$
+\operatorname{rank}\pi_V^G=\#\{H\text{ up to conjugacy}\mid\dim V^H=0,\ \text{no such }g\text{ reverses }V^H\}.
+$$
+
+For $V=0$ all $H$ count, which gives the rank of the Burnside ring. For the group $C_2$ write $V=a+b\sigma$ with the sign representation $\sigma$. The conditions are $a=0$ for $H=C_2$, and $a+b=0$ with $b$ even for $H=1$. These are the two lines of infinite groups in our [table](/c2-stable/). For $S_3$ write $V=a+b\sigma+c\varphi$, where $\varphi$ is the plane with its triangle and $\sigma$ the sign:
+
+| $H$ | $\dim V^H=0$ | orientation |
+|---|---|---|
+| 1 | $a+b+2c=0$ | $b+c$ even |
+| $C_2$ | $a+c=0$ | |
+| $C_3$ | $a+b=0$ | $b$ even |
+| $S_3$ | $a=0$ | |
+
+So $\pi_V$ has rank 2 for $V=2-2\sigma$, rank 1 for $V=3-\sigma-\varphi$, and it is finite for $V=1-\sigma$, although $V^H$ has dimension 0 for two subgroups. For Klein's four-group with its three sign representations $\sigma_1,\sigma_2,\sigma_3$ we count rank 5 for $V=0$, rank 2 for $\sigma_1-\sigma_2$ and rank 1 for $3-\sigma_1-\sigma_2-\sigma_3$. (The table and the examples are ours. The paper has other values in the last two cases; [we think that these are errors](/corrections/greenlees_quigley_2022_orientations/).)
+
 ## Different spheres of the same shape
 
 So far a sphere was mapped to itself. Let now $G=C_p$ be the group of $p$-th roots of unity, for an odd prime $p$. It acts on $\mathbb{C}$ by multiplication, and also by $\zeta\cdot z=\zeta^kz$, with $k$ prime to $p$. Call these representations $L$ and $L^k$. In both only 0 is fixed. The map

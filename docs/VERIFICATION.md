@@ -1035,3 +1035,13 @@ The checksums are the first 16 digits of SHA-256. All cited pages were read on p
 
 - **Read by scripts:** the rows of the data set of Lin, Wang and Xu named in `research/stems-push.md` §22, for the sphere, the cofibre of η and the complex CW_nu_eta_2 with its boundary map; the row of $D_{11}$ in the table of Isaksen, Wang and Xu for $C\tau$.
 - **Ours, unrefereed:** the five differentials and the seven ranges. More than one instance of Claude read each differential; the exclusions by weights into stem 126 are from one program. Two programs, written apart, give the same ranges in all 83 stems.
+## Log, 2026-12-27 (Claude: after works of Greenlees, Dugger and Hill)
+
+The checksums are the first 16 digits of SHA-256. All cited pages were read on page images.
+
+- **Kinds of commutativity** (new essay). Blumberg–Hill, arXiv 1309.1750v3 (`f8d9e0ab46c248cf`), pp. 1, 3, 4 and 26; Hill–Meng–Li, arXiv 2212.11250v1 (`e96d9c8d851b60c4`), pp. 1 and 2; DeMark and six others, arXiv 2604.00335v1 (`909b6e614fec9fc3`), pp. 1 and 7. Balchin–Barnes–Roitzheim is cited through these. **Ours:** the explanation with $x\cdot gx$, the lists for $C_4$ and $C_p$, and the counts for $S_3$, $C_6$ and Klein's group; `tests/test_kinds_of_commutativity.py` recounts the Catalan numbers up to $C_{16}$, not the pairs.
+- **Degrees with symmetry**: Greenlees–Quigley, arXiv 2205.02382v2 (`a194a8044893218e`), pp. 4 and 7–11. The table for $S_3$ and the examples are ours (`tests/test_infinite_ranks.py`).
+- **Hopf fibrations**: Dugger–Isaksen, arXiv math/0309197v1 (`1aac148dfff77785`), pp. 1 and 2, and arXiv math/0609301 (`69bba39b0b5de952`), pp. 3 and 6. The table is computed by us from the condition; the example with 3, 5 and 7 squares is ours.
+- **The primes of the stable homotopy category**, the circle: Greenlees, arXiv 1706.07868 (`b8862273e2f99d30`), p. 4.
+- **The motivic sign** and the problem `weights_and_the_motivic_sign`: Dugger–Dundas–Isaksen–Østvær, arXiv 2212.03938 (`cdc74f3a95a71e8e`), pp. 4 and 5.
+- **Errata** `greenlees_quigley_2022_orientations`, `greenlees_2025_fixed_dimensions`, `hill_hopkins_ravenel_2017_nu_cubed` (arXiv 1502.07611v2, `e85c76f821445ea3`, p. 47).

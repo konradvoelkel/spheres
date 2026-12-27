@@ -96,6 +96,8 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`kuhn-bibliography.md`](kuhn-bibliography.md) | the works of Nicholas J. Kuhn, with what was obtained and read |
 | [`hopf-ideas.md`](hopf-ideas.md) | ideas for the atlas from the early works of Heinz Hopf; 1 to 5 are built, 6 to 8 undecided |
 | [`hopf-bibliography.md`](hopf-bibliography.md) | the works of Heinz Hopf, with what was obtained and read |
+| [`greenlees-ideas.md`](greenlees-ideas.md) | ideas for the atlas from the works of John Greenlees, Daniel Dugger and Michael Hill; 1 to 6 are built, 7 to 12 undecided |
+| [`greenlees-bibliography.md`](greenlees-bibliography.md) | the works of John Greenlees, with what was obtained and read |
 | [`balmer-ideas.md`](balmer-ideas.md) | ideas for the atlas from the works of Paul Balmer, Neil Strickland, Oscar Randal-Williams and Tyler Lawson; 1 to 7 are built, 8 to 15 undecided |
 | [`balmer-bibliography.md`](balmer-bibliography.md) | the works of Paul Balmer, with what was obtained and read |
 | [`burklund-ideas.md`](burklund-ideas.md) | ideas for the atlas from the works of Robert Burklund, Andrew Senger, Gregory Arone, Stephan Stolz, Markus Szymik, Gerd Laures and Vigleik Angeltveit; 1 to 8 are built, 9 to 15 undecided |

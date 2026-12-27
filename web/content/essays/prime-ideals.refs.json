@@ -49,5 +49,16 @@
     "arxiv": "1906.02941",
     "venue": "Advances in Mathematics",
     "read": "Read as the arXiv version, whose pages are cited: pp. 2, 3 and 5."
+  },
+  {
+    "id": "Greenlees2019Balmer",
+    "authors": [
+      "John P. C. Greenlees"
+    ],
+    "title": "The Balmer spectrum of rational equivariant cohomology theories",
+    "year": 2019,
+    "arxiv": "1706.07868",
+    "venue": "Journal of Pure and Applied Algebra",
+    "read": "Read as the arXiv version, whose pages are cited: p. 4."
   }
 ]

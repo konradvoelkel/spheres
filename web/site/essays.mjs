@@ -223,6 +223,15 @@ export const ESSAYS = [
     notes: [],
   },
   {
+    slug: "kinds-of-commutativity",
+    title: "Kinds of commutativity",
+    line: "With a symmetry there is more than one way to be commutative: two for a reflection, five for a quarter turn, and a Catalan number for each cyclic group of prime power order.",
+    description:
+      "Norms, transfers and four rules: how many kinds of commutative ring spectra there are for a finite group, " +
+      "and why Catalan numbers count them.",
+    notes: [],
+  },
+  {
     slug: "prime-ideals",
     title: "The primes of the stable homotopy category",
     line: "Finite complexes have prime ideals as numbers have: a ladder over each prime, two pictures with a symmetry, and one prime that only algebra sees.",
@@ -432,6 +441,7 @@ export const ESSAY_GROUPS = [
       "what-tau-is",
       "c2-and-real-motivic",
       "degrees-with-symmetry",
+      "kinds-of-commutativity",
       "segals-conjecture",
       "slices-and-lines",
       "from-unstable-to-stable",
@@ -489,7 +499,7 @@ export const HISTORY_CHAPTERS = [
   ["One prime at a time", ["odd-primes", "eta-is-not-nilpotent", "exponents"]],
   ["Colours", ["the-chromatic-picture", "prime-ideals", "a-logarithm-for-units", "the-root-invariant", "the-part-that-repeats"]],
   ["The machine", ["reading-an-ext-chart", "how-big-are-the-stems"]],
-  ["An involution enters", ["c2-and-real-motivic", "degrees-with-symmetry", "segals-conjecture"]],
+  ["An involution enters", ["c2-and-real-motivic", "degrees-with-symmetry", "kinds-of-commutativity", "segals-conjecture"]],
   [
     "Spheres over a field",
     [
