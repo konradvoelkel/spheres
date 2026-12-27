@@ -223,6 +223,15 @@ export const ESSAYS = [
     notes: [],
   },
   {
+    slug: "stretching-spheres",
+    title: "How far must a sphere stretch?",
+    line: "Hopf invariant d² costs only a stretching of about √d, and η can shrink all volumes from some dimension on. For the third stem this is open.",
+    description:
+      "The size of a homotopy class: Lipschitz constants and the Hopf invariant, " +
+      "maps that shrink volumes, and how long a contraction takes.",
+    notes: [],
+  },
+  {
     slug: "stems-in-physics",
     title: "Stems in physics",
     line: "Phases of matter see η and η², a string on the three-sphere sees ν: what is theorem, what is conjecture, what is physical argument.",
@@ -475,6 +484,7 @@ export const ESSAY_GROUPS = [
       "braids",
       "commutators",
       "families-of-maps",
+      "stretching-spheres",
       "a-logarithm-for-units",
       "two-halves-of-zeta",
     ],
@@ -519,7 +529,7 @@ export const ESSAY_PATHS = [
 ].map(([label, slugs]) => [label, slugs.map((slug) => bySlug(slug, `essay path ${label}`))]);
 /** Chapters of the history (their headings) and the essays on the same matter; the links go both ways. */
 export const HISTORY_CHAPTERS = [
-  ["A zero that lasted fourteen years", ["hopf-fibrations"]],
+  ["A zero that lasted fourteen years", ["hopf-fibrations", "stretching-spheres"]],
   ["The path space", ["why-24", "from-unstable-to-stable", "braids", "commutators", "families-of-maps"]],
   ["The groups that act", ["image-of-j", "permutations", "matrices-over-the-sphere", "from-the-sphere-to-the-integers", "two-halves-of-zeta", "bott-periodicity", "exotic-spheres", "spheres-from-discs"]],
   ["Tables", ["toda-brackets", "exceptional-groups"]],

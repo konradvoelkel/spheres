@@ -8420,6 +8420,26 @@ references:
     year: 1992
     venue: 'Annals of Mathematics Studies 128, Princeton University Press'
     read: 'Read: §§1.4, 1.5, 2.4, 2.5 (in part), 7.5 and 8.6 (in part), in the author''s file of the book; page numbers are that file''s.'
+  - id: KassWickelgren2021
+    type: preprint
+    authors: [Jesse Leo Kass, Kirsten Wickelgren]
+    title: 'An arithmetic count of the lines on a smooth cubic surface'
+    year: 2021
+    arxiv: '1708.01175'
+    contains: >-
+      The count of the 27 lines as an element of $\operatorname{GW}(k)$ (Theorem 2, p. 3).
+    read: >-
+      Read as arXiv v2: pp. 1 to 4.
+  - id: Guth2013Areas
+    type: preprint
+    authors: [Larry Guth]
+    title: 'Contraction of areas vs. topology of mappings'
+    year: 2013
+    arxiv: '1211.1057'
+    contains: >-
+      Which classes in $\pi_m(S^n)$ have maps with arbitrarily small $k$-dilation (Main Theorem, p. 1), and what is known for small groups (pp. 67–68).
+    read: >-
+      Read as arXiv v3: pp. 1 to 4 and 67 to 69.
   - id: HuangWuYang2026
     type: preprint
     authors: [Ruizhi Huang, Jie Wu, Juxin Yang]
@@ -69846,6 +69866,22 @@ notes:
       note: >-
         A preprint; the proof was not checked. Isaksen's question is as Nishimura quotes it.
 problems:
+  - id: small_dilation_of_homotopy_classes
+    title: Which homotopy classes have maps that shrink volumes?
+    status: open
+    statement: >-
+      Given a class in $\pi_m(S^n)$ and a number $k$, are there maps in this class whose $k$-dilation is as small as one likes? The first undecided group is $\pi_6(S^3)=\mathbb{Z}/12$ with $k=3$, for the 10 elements of order greater than 2.
+    remaining: 'Most classes. For $n=m-1$ the question is answered.'
+    history:
+      - {date: 2013, event: 'Guth decides the case n = m − 1, and lists what is known for small groups', ref: Guth2013Areas, locator: 'arXiv v3, Main Theorem (p. 1) and § 13 (pp. 67–68)'}
+    about: [atlas: classical_unstable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Pages 1 to 3, 67 and 68 of arXiv v3 read on the page images. A short search on the web found later papers on the subject, but none that decides these cases; we did not read them.
+    added: '2026-12-27'
   - id: complex_projective_plane_in_a_knot
     title: Does the spectrum of a knot or link contain the projective plane?
     status: open
@@ -69853,6 +69889,7 @@ problems:
       The Khovanov spectrum of a link splits into pieces. Is there a link for which one of the pieces is a suspension of $\mathbb{CP}^2$, two cells glued by $\eta$ and nothing else?
     remaining: >-
       Everything: no such link is known, and no reason why there should be none. The searches named here stop at 11 to 15 crossings.
+    remaining: 'All of it, for knots and for links. No link with 11 crossings or fewer is an example.'
     history:
       - {date: 2012, event: 'asked by Lipshitz and Sarkar in a preprint, printed in 2014; they found none with up to 11 crossings', ref: LipshitzSarkar2014Square, locator: 'arXiv v3, Question 5.2 (p. 37)'}
       - {date: 2012, event: 'none in the computations of Seed either, for knots and hyperbolic links with up to 14 crossings and many knots with 15', ref: Seed2012, locator: 'arXiv v1, Remark 3 (p. 3)'}
@@ -69871,6 +69908,7 @@ problems:
       Does every closed smooth spin manifold of dimension 4 satisfy $b_2\geq\frac{11}8|\text{signature}|$? In terms of the intersection form $2pE_8\oplus qH$ the question is whether $q\geq3p$.
     remaining: >-
       The forms with $p\geq4$ and $q<3p$ for which an equivariant map between spheres exists. The first is $p=4$, $q=11$. There a proof has to use more of the equations than the homotopy class of a map.
+    remaining: 'The cases with p at least 4. Beyond them equivariant maps between spheres alone do not suffice.'
     history:
       - {date: 2022, event: 'Hopkins, Lin, Shi and Xu find the exact bound that equivariant maps between spheres can give; it proves the conjecture for p up to 3 and leaves the rest', ref: HopkinsLinShiXu2022, locator: 'arXiv v3, Conjectures 1.7 and 1.9 (p. 4), Theorem 1.21 and Remark 1.23 (p. 9)'}
     about: [atlas: classical_stable]
@@ -69888,6 +69926,7 @@ problems:
       Let $L_n^f$ be the finite localizations, which are made with telescopes. Is $\mathbb{S}_{(p)}\to\lim_nL_n^f\mathbb{S}$ an isomorphism on homotopy groups, at least in high degrees? For the chromatic localizations $L_n$ this is a theorem of Hopkins and Ravenel, in all degrees.
     remaining: >-
       The sphere is a summand of the limit. Whether the other summand is zero, or zero in high degrees, is open.
+    remaining: 'All of it, at every prime. We did not search for later work.'
     history:
       - {date: 1992, event: 'the chromatic version, by Hopkins and Ravenel', ref: Ravenel1992Orange, locator: 'Theorem 7.5.7'}
       - {date: 2023, event: 'Blumberg, Mandell and Yuan call the telescopic version not known, and out of reach for K(S); the sphere is a summand of the limit', ref: BlumbergMandellYuan2023, locator: 'arXiv v2, p. 4'}
@@ -69906,6 +69945,7 @@ problems:
       Let $\alpha$ be an element of weight $w$ in the 2-completed stable stems over $\mathbb{R}$, and $\varepsilon=-\langle-1\rangle$. If $(1-\varepsilon)\alpha$ is not zero, is $w$ even? If so, two usual conventions for the sign in products give the same ring.
     remaining: >-
       All of it. The search of the authors found no counterexample; we did not search for later work.
+    remaining: 'All of it. The search of the authors found no counterexample; we did not search for later work.'
     history:
       - {date: 2024, event: 'conjectured by Dugger, Dundas, Isaksen and Østvær, after a search in a large range', ref: DuggerDundasIsaksenOstvaer2024, locator: 'Conjecture (p. 5)'}
     about: [atlas: motivic_stable]
@@ -69923,6 +69963,7 @@ problems:
       Is a map between finite spectra zero if it induces zero on all stable homotopy groups? In the form completed at a prime $p$: is $\pi_*$ faithful on finite spectra? If so, the ring of stable stems, completed at $p$, is injective as a module over itself, and its only finitely presented ideals are 0 and the whole ring.
     remaining: >-
       All of it, at every prime. We did not check the literature after 2013.
+    remaining: 'All of it, at every prime. We did not check the literature after 2013.'
     history:
       - {date: 1966, event: stated by Freyd, ref: SheppersonStrickland2012, locator: 'Conjecture 1.1 and the text after it (pp. 1–2)', second_hand: true}
       - {date: 2013, event: 'no proof and no counterexample in sight; the consequences are listed', ref: SheppersonStrickland2012, locator: 'p. 2, Theorem 1.3'}
@@ -70781,6 +70822,50 @@ problems:
         pp. 1 and 2 of arXiv v1 read on the page images.
     added: '2026-12-27'
 errata:
+  - id: guth_2013_torsion_elements
+    kind: misprint
+    title: 'Guth 2013: which elements of the seventh group of S⁴ are suspensions'
+    statement: >-
+      After Proposition 1.2 on $\pi_7(S^4)=\mathbb{Z}\oplus\mathbb{Z}/12$ the paper says that the non-torsion elements are all suspensions. The torsion elements are.
+    correction:
+      ref: Guth2013Areas
+      place: 'arXiv v3, p. 3, the paragraph after Proposition 1.2'
+      printed: 'The non-torsion elements are all suspensions'
+      correct: 'The torsion elements are all suspensions'
+    sources:
+      - {ref: Guth2013Areas, locator: 'arXiv v3, p. 67', says: 'the elements of $\pi_7(S^4)$ that have Hopf invariant zero are suspensions of elements of $\pi_6(S^3)$'}
+    resolution:
+      state: resolved
+      text: >-
+        Suspensions have Hopf invariant 0, and the elements of infinite order have a nonzero one. The same paper has it right on p. 67, and Proposition 1.2 itself is not affected.
+      by:
+        - {ref: Guth2013Areas, locator: 'arXiv v3, p. 67'}
+      basis: source
+    atlas_choice: 'The [essay on stretching spheres](/notes/stretching-spheres/#small-groups) uses the statement of p. 67.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 3 and 67 of arXiv v3 on the page images; the published version was not seen'}
+    added: '2026-12-27'
+  - id: kass_wickelgren_2021_rank
+    kind: misprint
+    title: 'Kass–Wickelgren 2021: a form of rank 26 for 27 lines'
+    statement: >-
+      The introduction gives an example of 27 lines over $\mathbb{Q}$, two of type $\langle3\rangle$, thirteen of type $\langle1\rangle$ and twelve of type $\langle-1\rangle$. In the form that belongs to them the last coefficient is printed as 11.
+    correction:
+      ref: KassWickelgren2021
+      place: 'arXiv v2, p. 3, the paragraph after Theorem 2'
+      printed: '$2\cdot\langle3\rangle+13\cdot\langle1\rangle+11\cdot\langle-1\rangle$'
+      correct: '$2\cdot\langle3\rangle+13\cdot\langle1\rangle+12\cdot\langle-1\rangle$'
+    sources:
+      - {ref: KassWickelgren2021, locator: 'arXiv v2, p. 3', says: 'the same sentence has twelve lines of type $\langle-1\rangle$, and says that the two forms have the same rank'}
+    resolution:
+      state: resolved
+      text: >-
+        With 12 the ranks are both 27, the signatures both 3 and the discriminants both 1, and the Hasse invariants at 3 differ, as the paper says.
+      by:
+        - {ref: KassWickelgren2021, locator: 'arXiv v2, p. 3'}
+      basis: source
+    atlas_choice: 'The [essay on quadratic forms](/notes/why-quadratic-forms/#counting-lines) has the example with 12.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 3 of arXiv v2 on the page image; the invariants are recomputed in tests/test_lines_on_a_cubic.py; the published version was not seen'}
+    added: '2026-12-27'
   - id: bauer_2004_four_summands
     kind: error
     title: 'Bauer 2004: the condition for a sum of four manifolds'

@@ -53,6 +53,9 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 - **Seven more motivic stable stems over $p$-adic fields**: the Witt group $W(F)$, by a theorem of Ormsby and Röndigs, since $-1$ is a sum of four squares in every $p$-adic field.
 - **Two comparisons with outside data are tests now**: our Adams $d_2$ agrees with the published one of Beauvais-Feisthauer, Chatham and Chua in all 898 places to stem 112 where we know it fully; our orders of the stable stems agree with OEIS A048648 in 81 of 83 stems (at 70 and 71 the entry has values that have been corrected since).
 - **The records of other people's formalizations and programs**: of nine partly unconfirmed ones, eight are settled. The open pull requests are as of 2026-12-26.
+- [Counting lines](https://spheres.konradvoelkel.com/notes/why-quadratic-forms/#counting-lines) with quadratic forms, a new section, and a misprint (Kass–Wickelgren 2021).
+- [Cutting a cake fairly](https://spheres.konradvoelkel.com/notes/braids/#cutting-a-cake-fairly), a new section: prime powers and a line of Pascal's triangle.
+- **New essay** [How far must a sphere stretch?](https://spheres.konradvoelkel.com/notes/stretching-spheres/), with a new open problem and a misprint (Guth 2013).
 - **New essay** [Stems in physics](https://spheres.konradvoelkel.com/notes/stems-in-physics/): phases of matter, and a string on the three-sphere.
 - **New essay** [Knots and the Steenrod square](https://spheres.konradvoelkel.com/notes/knots/), with a new open problem.
 - **New essay** [Four-manifolds and the stems](https://spheres.konradvoelkel.com/notes/four-manifolds/): the K3 surface as η, the 11/8 conjecture as a new open problem, and a Dehn twist that is 12ν. One new correction (Bauer 2004). No value of a table changes.
