@@ -49,7 +49,7 @@ $$
 \chi^*(M)=b_0+b_1+\dots+b_r ,\qquad b_i=\dim H_i(M;\mathbb{F}_2).
 $$
 
-A framing of the normal bundle of $M$ in $\mathbb{R}^{d+n}$ is a map from $M$ to the space of $n$-frames, and this map has a degree $c$ modulo 2, a cousin of the degree of the Gauss map. Then the Hopf invariant modulo 2 is $c-\chi^*(M)$ [@Kervaire1956Courbure, §§3 and 6, p. 242, for $d=1,3,7$].
+A framing of the normal bundle of $M$ in $\mathbb{R}^{d+n}$ is a map from $M$ to the space of $n$-frames, and this map has a degree $c$ modulo 2, a cousin of the degree of the Gauss map. Then the Hopf invariant modulo 2 is $c-\chi^*(M)$; the dimensions $d=1,3,7$ are treated separately [@Kervaire1956Courbure, §§3 and 6, p. 242].
 
 If the tangent bundle of $M$ is framed, there is a normal framing which together with it gives the constant frame of $\mathbb{R}^{d+n}$, up to homotopy. For this one the degree $c$ is 0 (our step). What remains is $\chi^*(M)$.
 
