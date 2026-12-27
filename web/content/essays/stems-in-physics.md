@@ -1,4 +1,4 @@
-Physicists meet the first stems when they ask what stays the same under every continuous change of a system. The answers are finite groups such as $\mathbb{Z}/2$, $\mathbb{Z}/16$ and $\mathbb{Z}/24$. We describe two places where this happens, and we say each time what is a theorem, what is a conjecture and what is a physical argument. A third place, Witten's anomaly, is in the [essay on Bott periodicity](/notes/bott-periodicity/).
+Physicists meet the first stems when they ask what stays the same under every continuous change of a system. The answers are finite groups such as $\mathbb{Z}/2$, $\mathbb{Z}/16$ and $\mathbb{Z}/24$. We describe two places where this happens, and we say each time what is a theorem, what is a conjecture and what is a physical argument. A third place, a table of Witten's about the strong force, is in the [essay on Bott periodicity](/notes/bott-periodicity/).
 
 ## Phases of matter
 
@@ -24,7 +24,7 @@ A finite group in dimension $n$ gives a phase in dimension $n$, and a group $\ma
 | Pin$^+$ | $\mathbb{Z}/2$ | $0$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\mathbb{Z}/16$ | $0$ | $0$ |
 | Pin$^-$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\mathbb{Z}/8$ | $0$ | $0$ | $0$ | $\mathbb{Z}/16$ |
 
-and from them the phases [@FreedHopkins2021, Corollaries 9.81, 9.83 and 9.85, pp. 91–92]:
+and from them the phases [@FreedHopkins2021, Corollaries 9.81, 9.83 and 9.85, pp. 91–92]. The finite groups follow from the theorem. The group $\mathbb{Z}$ in the first row needs the conjecture.
 
 | spacetime dimension $n$ | 0 | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|
@@ -34,22 +34,22 @@ and from them the phases [@FreedHopkins2021, Corollaries 9.81, 9.83 and 9.85, pp
 
 **Where are the stems?** In the first row the two groups $\mathbb{Z}/2$ are $\pi_1^s$ and $\pi_2^s$. The generators are the circle with the framing that turns once, which is $\eta$, and the torus $\eta^2$, product of two such circles. A phase of this kind notices whether a circle carries the twist $\eta$.
 
-**Where does 16 come from?** Fermions that do not interact are classified by the groups of real K-theory, and for Pin$^+$ and $n=4$ this gives $\mathbb{Z}$: any number of copies of the basic system would be a phase of its own. Interactions change this. Sixteen copies can be deformed into the trivial system, and fewer cannot. In the same way $\mathbb{Z}$ becomes $\mathbb{Z}/8$ for Pin$^-$ and $n=2$. Physicists had found both numbers by other arguments. In homotopy theory they come from the map from bordism to real K-theory.
+**Where does 16 come from?** That $\mathbb{Z}/16$ is the group of topological phases follows from the theorem. Its relation to simple systems is conjectural. Fermions that do not interact should be classified by the groups of real K-theory, and their class among all phases should come from the map from bordism to real K-theory [@FreedHopkins2021, Conjecture 9.70, p. 88, and pp. 89–90]. For Pin$^+$ and $n=4$ the first group is $\mathbb{Z}$: without interaction any number of copies of the basic system would be a phase of its own. The map to all phases is $\mathbb{Z}\to\mathbb{Z}/16$. So with interaction sixteen copies can be deformed into the trivial system, and fewer cannot. In the same way $\mathbb{Z}$ becomes $\mathbb{Z}/8$ for Pin$^-$ and $n=2$. Physicists had found both numbers by other arguments (p. 92).
 
 ## A sphere with a whirl
 
 The second example is about the third stem. In two dimensions there is a theory of a small string that moves on the sphere $S^3$, with a magnetic field of a certain kind, whose total flux is an integer $k$. The theory has supersymmetry, a symmetry between two kinds of particles. The question is whether supersymmetry survives or is broken by the dynamics.
 
-Gaiotto, Johnson-Freyd and Witten argue as follows [@GaiottoJohnsonFreydWitten2019, pp. 6, 14 and 17].
+Gaiotto, Johnson-Freyd and Witten argue as follows [@GaiottoJohnsonFreydWitten2019, pp. 6, 13, 14 and 17].
 
 - For $k=0$ supersymmetry should be broken. For every $k\neq0$ there is a natural candidate for the behaviour at long distances in which it survives. (Physical argument; they call it a conjecture.)
 - If 24 divides $k$, the theory can be deformed into one with broken supersymmetry. (Physical argument.) The deformation uses a four-dimensional space whose boundary is $S^3$ with flux 24, a [K3 surface with a point removed](/notes/why-24/).
 - If 24 does not divide $k$, there should be no such deformation. (Conjecture.) Stolz and Teichner proposed that every such theory has a class in the homotopy of topological modular forms, which no deformation changes. For the sphere with flux $k$ it is $k$ modulo 24.
 
-The group $\pi_3\,\mathrm{tmf}=\mathbb{Z}/24$ is the third stem, and the sphere with flux $k$ is $k\nu$: the flux changes the framing of $S^3$. (This last identification is ours; the paper speaks only of modular forms.)
+The group $\pi_3\,\mathrm{tmf}=\mathbb{Z}/24$ is the third stem, and the sphere with flux $k$ is $k\nu$: the flux changes the framing of $S^3$. (This last identification is ours; the paper mentions neither framings nor the stems.)
 
-The authors remark that it is not at all obvious from physics why 24 should be special. In topology one has known it [since the 1950s](/notes/why-24/).
+The authors remark that it is not obvious from physics why 24 should be special. In topology one has known it [since the 1950s](/notes/why-24/).
 
 ## What the two have in common
 
-Both times a system is attached to a closed manifold with extra structure, and what survives all deformations is the class of the manifold up to bordism. By Pontryagin the stems are the bordism groups of manifolds with the most structure, a framing. Physical systems need less: spinors, or what a string needs. Therefore they see less of the stems, $\eta$ and $\eta^2$ in the first case and $\nu$ in the second. If the proposal of Stolz and Teichner is right, a string can see of the stems at most what is left of them in the homotopy of topological modular forms.
+Both times the bordism of manifolds with extra structure decides what survives all deformations. A phase is, roughly, a character of a bordism group. The string should remember the class of its target in topological modular forms, and this class depends only on the bordism class of the target as a string manifold. By Pontryagin the stems are the bordism groups of manifolds with the most structure, a framing. Physical systems need less: spinors, or what a string needs. Therefore they see less of the stems: in the dimensions above $\eta$ and $\eta^2$ in the first case, and $\nu$ in the second. In stem 3 topological modular forms lose nothing: see [Why 24](/notes/why-24/).

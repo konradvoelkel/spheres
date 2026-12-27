@@ -53,7 +53,7 @@ In characteristic 2 we have $\langle-1\rangle=\langle1\rangle$, hence $2=0$ in $
 In topology [every element of positive stem is nilpotent](/notes/nilpotence/), by Nishida's theorem. For $\eta$ one can see it directly. Let $\nu$ be the
 next Hopf map, $S^7\to S^4$, in stem 3. Then $\eta^3=12\nu$ [@DuggerIsaksen2013, §1.7] and $\eta\nu=0$ [@Toda1962, Theorem 14.1 i)], at the prime 2, which suffices as $2\eta=0$. So $\eta^4=12\nu\eta=0$. (The whole [stem 4](/classical-stable/stem/4/) is zero.)
 
-The relation has a trace in arithmetic. In the K-theory of a field, $\eta$ becomes the class $\{-1\}$ of the number $-1$ [@Suslin1990Bloch, Lemma 5.2, p. 192]. So $\{-1,-1,-1,-1\}=0$ in $K_4(\mathbb{Q})$. In Milnor K-theory, which has only the products of numbers and their obvious relations, the same product is not zero, because $\mathbb{Q}$ has real embeddings. Hence $K^{\mathrm M}_4(\mathbb{Q})\to K_4(\mathbb{Q})$ is not injective. Suslin mentions this fact and owes it to Weibel [@Suslin1987Fields, p. 232, footnote 2]; that $\eta^4=0$ is the reason is our remark. Below degree 4 there is no such example.
+The relation has a trace in arithmetic. In the K-theory of a field, $\eta$ becomes the class $\{-1\}$ of the number $-1$ [@Suslin1990Bloch, Lemma 5.2, p. 192]. So $\{-1,-1,-1,-1\}=0$ in $K_4(\mathbb{Q})$. In Milnor K-theory, which has only the products of numbers and their obvious relations, the same product is not zero, because $\mathbb{Q}$ has real embeddings. Hence $K^{\mathrm M}_4(\mathbb{Q})\to K_4(\mathbb{Q})$ is not injective. Suslin mentions this fact and owes it to Weibel [@Suslin1987Fields, p. 232, footnote 2]; that $\eta^4=0$ is the reason is our remark. Below degree 4 there is no such example: $K^{\mathrm M}_3\to K_3$ is injective for every field [@WeibelKBook, Chapter VI, Proposition 4.3.2].
 
 There is also a motivic $\nu\in\pi_{3,2}$, which gives the classical one on complex points. But $\eta^3$ lies in $\pi_{3,3}$, so the relation cannot be the same. There is also the topological Hopf map $\eta_{\mathrm{top}}\in\pi_{1,0}$, made
 without $\mathbb{G}_m$. In characteristic 0 one has
@@ -93,7 +93,7 @@ $$
 
 [@AndrewsMiller2017, Corollary 9.2.2, p. 18 of the author's version]. In (stem, filtration, weight) the class $v_1^4$ has degree $(8,4,4)$ and $v_n$ has degree $(2^{n+1}-2,1,2^n-1)$. The differentials $d_2v_{n+1}=v_n^2h_1$ for $n\geq2$ remove almost everything [@AndrewsMiller2017, Theorem 9.4.1, p. 25]. What stays is $v_1^4$, which becomes $\mu$, and $v_2$, which becomes $\sigma$, each up to a power of $h_1$, and the differential on $v_3$ gives $\sigma^2=0$.
 
-**Where do the $v_n$ come from?** Some class of Ext over $\mathbb{C}$ must become $v_n$ when $h_1$ is inverted, up to a power of $h_1$. Isaksen, Kong, Li, Ruan and Zhu found the one in the lowest stem [@IsaksenKong2025, Propositions 2.7 and 2.8, p. 5]. For $n\geq3$ it lies in stem $5\cdot2^{n-1}-3$ and is called $e_0g^k$ with $k=2^{n-3}-1$:
+**Where do the $v_n$ come from?** Some class of Ext over $\mathbb{C}$ must become $v_n$ when $h_1$ is inverted, up to a power of $h_1$. Isaksen, Kong, Li, Ruan and Zhu found the one in the lowest stem [@IsaksenKong2025, p. 2 and Propositions 2.7 and 2.8, p. 5]. For $n\geq3$ it lies in stem $5\cdot2^{n-1}-3$ and is called $e_0g^k$ with $k=2^{n-3}-1$:
 
 | | $v_2$ | $v_3$ | $v_4$ | $v_5$ | $v_6$ |
 |---|---|---|---|---|---|
@@ -123,7 +123,7 @@ with $\tilde\alpha$ in stem $m=2$ and $\sigma$ in stem 3. So the group is $W(k)$
 | $k=\overline{\mathbb{F}}_2$ | $\mathbb{Z}/2$ | 0 | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ |
 | generator over $\overline{\mathbb{F}}_2$ | $1$ | | $\tilde\alpha$ | $\sigma$ | $\tilde\alpha^2$ | $\tilde\alpha\sigma$ | $\tilde\alpha^3$ | $\tilde\alpha^2\sigma$ | $\tilde\alpha^4$ |
 
-Between two algebraically closed fields nothing in the forms differs; the characteristic alone does it. One can see why the pattern repeats after 2 steps and not after 4. In other characteristics two steps change symmetric forms into antisymmetric ones, and only four steps lead back. In characteristic 2 there is no difference between the two, since $-1=1$ (our explanation). (The paper is a preprint, and its proof of this theorem is short.)
+Both fields have the same Witt ring $\mathbb{Z}/2$, and still the stems differ. One can see why the pattern repeats after 2 steps and not after 4. In other characteristics two steps change symmetric forms into antisymmetric ones, and only four steps lead back. In characteristic 2 there is no difference between the two, since $-1=1$ (our explanation). (The paper is a preprint. Its proof compares with the complex numbers, where the generator lies in stem 4, and does not spell out this step.)
 
 This spectrum sees a class of the sphere only if no power of $\eta$ kills it. Over $\mathbb{C}$, after completion at 2, multiplication by $\eta$ is an isomorphism
 for $w>\frac35s+1$ [@GheorgheIsaksen2016, Theorem 4.8]. It does not lead out of this region, so there the two agree (our step).

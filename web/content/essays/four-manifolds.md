@@ -4,7 +4,7 @@ Dimension 4 is the place where the smooth world is strangest, and one would not 
 
 Two surfaces in a closed oriented four-manifold $M$ meet in finitely many points. Counting them with signs gives a symmetric bilinear form on $H^2(M)$. For a manifold that is simply connected this form says almost everything about its topology. Which forms occur?
 
-We look at spin manifolds. There the form is even. An indefinite even form is made of two blocks: the form $E_8$ of rank 8, which is definite, and the plane $H=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. By a theorem of Rokhlin the number of blocks $E_8$ in a smooth manifold is even. So the form is
+We look at spin manifolds. There the form is even. An indefinite even form is made of two blocks: the form $E_8$ of rank 8, which is definite, and the plane $H=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. By a theorem of Rokhlin the number of blocks $E_8$ in a smooth manifold is even. A definite form other than 0 cannot occur, by a theorem of Donaldson [@HopkinsLinShiXu2022, Theorem 1.6, p. 3]. So the form is
 
 $$
 2p\,E_8\oplus q\,H,\qquad\text{with }b_2=16p+2q\text{ and signature }\pm16p.
@@ -16,7 +16,7 @@ The K3 surface, which is the set of zeros of a quartic such as $x^4+y^4+z^4+w^4$
 
 ## An equation becomes a map of spheres
 
-The Seiberg–Witten equations on $M$ are a map between two spaces of infinite dimension. Up to a part that is small, the map is linear, and one can cut it down to finite dimensions. What is left is a map between spheres. It is symmetric under the group $\operatorname{Pin}(2)$, which consists of the quaternions $e^{i\theta}$ and $je^{i\theta}$. For a spin manifold with $b_1=0$ one gets, stably, an equivariant map [@HopkinsLinShiXu2022, Theorem 1.14, pp. 6–7]
+The Seiberg–Witten equations on $M$ are a map between two spaces of infinite dimension. Up to a compact part the map is linear, and one can cut it down to finite dimensions. What is left is a map between spheres. It is symmetric under the group $\operatorname{Pin}(2)$, which consists of the quaternions $e^{i\theta}$ and $je^{i\theta}$. For a spin manifold with $b_1=0$ one gets, stably, an equivariant map [@HopkinsLinShiXu2022, Theorem 1.14, pp. 6–7]
 
 $$
 S^{p\mathbb{H}}\to S^{q\tilde{\mathbb{R}}},
@@ -32,15 +32,15 @@ $$
 
 The result has no real part, so it lies in a space of dimension 3. If $x$ is replaced by $e^{i\theta}x$, nothing changes, and if $x$ is replaced by $jx$, the sign changes, since $\bar j\,i\,j=-i$. On the unit sphere this is the [Hopf map](/notes/hopf-fibrations/) $S^3\to S^2$. (The formula is our example.)
 
-So a question about manifolds has turned into one about spheres: for which $p$ and $q$ is there an equivariant map that fixes $0$ and $\infty$? Where there is none, there is no manifold. Furuta showed with K-theory that $q\geq2p+1$ is necessary. Hopkins, Lin, Shi and Xu found the full answer for $p\geq2$ [@HopkinsLinShiXu2022, Theorem 1.21, p. 9]. The map exists exactly if
+So a question about manifolds has turned into one about spheres: for which $p$ and $q$ is there an equivariant map that fixes $0$ and $\infty$? Where there is none, there is no manifold. Furuta showed with K-theory that $q\geq2p+1$ is necessary for $p\geq1$. Hopkins, Lin, Shi and Xu found the full answer for $p\geq2$ [@HopkinsLinShiXu2022, Theorem 1.21, p. 9]. The map exists exactly if
 
 | $p$ modulo 8 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
 | $q-2p$ is at least | 2 | 2 | 3 | 3 | 2 | 2 | 3 | 4 |
 
-The period 8 is that of [Bott](/notes/bott-periodicity/). The proof goes through cell structures and uses elements of the stems, among them $\eta$, $\nu$ and the image of J.
+The period 8 is also that of [Bott](/notes/bott-periodicity/) (our remark). The proof goes through cell structures and uses elements of the stems, among them $\eta$, $\nu$ and the image of J.
 
-It follows that every closed simply connected smooth spin manifold of dimension 4, except $S^4$, $S^2\times S^2$ and K3, satisfies [@HopkinsLinShiXu2022, Corollary 1.13, p. 5]
+It follows that every closed simply connected smooth spin manifold of dimension 4 that is not homeomorphic to $S^4$, $S^2\times S^2$ or K3 satisfies [@HopkinsLinShiXu2022, Corollary 1.13, p. 5]
 
 $$
 b_2\geq\tfrac{10}8|\text{signature}|+4.
@@ -54,7 +54,7 @@ Compare the smallest $q$ in the three statements:
 | an equivariant map exists | 3 | 6 | 9 | 11 | 12 | 14 | 17 | 20 |
 | conjecture | 3 | 6 | 9 | 12 | 15 | 18 | 21 | 24 |
 
-For $p\leq3$ the lines agree, so there the conjecture holds. The first open case is $p=4$, $q=11$. Because the middle line is exact, the spheres alone cannot decide it: the map exists. One would have to use more of the equations than the homotopy class of a map [@HopkinsLinShiXu2022, Remark 1.23, p. 9].
+For $p\leq3$ the last two lines agree, so there the conjecture holds. The first open case is $p=4$, $q=11$. Because the middle line is exact, the spheres alone cannot decide it: the map exists. One would have to use more of the equations than the homotopy class of a map [@HopkinsLinShiXu2022, Remark 1.23, p. 9].
 
 ## K3 is η
 
@@ -70,15 +70,15 @@ Bauer proved that the connected sum of manifolds corresponds to the product of t
 | four copies | $\eta^4=0$, but not zero if one keeps the circle |
 | five and more | $0$ |
 
-[@Bauer2004, Proposition 4.5, pp. 15–16]. The integer invariants see nothing here: they are zero for every sum of two manifolds with $b_2^+>0$. The homotopy classes still see something for two, three and four summands. That $\eta^4=0$ in topology ends the table.
+[@Bauer2004, Proposition 4.5, pp. 15–16]. The integer invariants see nothing here: they are zero for every sum of two manifolds with $b_2^+>0$. The homotopy classes still see something for two, three and four summands. From five summands on the invariant lies in a group without torsion, and so it is zero.
 
-With this Bauer could show, for example: if a sum of two symplectic manifolds with $b_1=0$ and $b_2^+\equiv3$ modulo 4 is cut in two, neither part has $b_2^+\equiv1$ modulo 4 [@Bauer2004, Corollary 1.2, p. 2].
+With this Bauer could show, for example: if a sum of two symplectic manifolds, each with $b_1=0$ and $b_2^+\equiv3$ modulo 4, is cut in two, neither part has $b_2^+\equiv1$ modulo 4 [@Bauer2004, Corollary 1.2, p. 2].
 
 For four summands the condition in the paper needs [a correction](/corrections/bauer_2004_four_summands/). It does not concern four copies of K3.
 
 ## A twist that is 12ν
 
-Cut $K3\,\#\,K3$ along the sphere $S^3$ in the neck, turn one side once around an axis by a full rotation, slowly, and glue again. This is the *Dehn twist* along $S^3$. Turning twice can be undone, because $\pi_1\operatorname{SO}(4)=\mathbb{Z}/2$. Can one undo it once?
+Cut $K3\,\#\,K3$ along the sphere $S^3$ in the neck, and glue it again so that the slices of the neck turn slowly around an axis, from 0 to a full rotation. This is the *Dehn twist* along $S^3$. Turning twice can be undone, because $\pi_1\operatorname{SO}(4)=\mathbb{Z}/2$. Can one undo it once?
 
 With homeomorphisms one can. With diffeomorphisms one cannot, as Kronheimer and Mrowka showed [@KronheimerMrowka2020, Theorem 1.1, p. 1]. If the twist could be undone, a certain family of four-manifolds over a circle would be a product. The family has an element in the third stem, one degree higher than that of $K3\,\#\,K3$ because of the circle. The circle contributes one more $\eta$, and the element is
 
@@ -86,8 +86,8 @@ $$
 \eta\cdot\eta\cdot\eta=\eta^3=12\nu\neq0
 $$
 
-[@KronheimerMrowka2020, Corollary 4.2, p. 8, and pp. 12–13]. The proof uses that [24 is the order of the third stem](/notes/why-24/), and that $\eta^3$ is not zero in it.
+[@KronheimerMrowka2020, Proposition 5.1, p. 11, and pp. 12–13]. The proof uses that $\eta^3$ is not zero in [the third stem](/notes/why-24/).
 
 It has been known since the 1960s that many differences between smooth four-manifolds disappear after one adds copies of $S^2\times S^2$, and for a long time one copy was enough in all known cases. Lin showed that the Dehn twist on $K3\,\#\,K3$ is not undone by one copy [@Lin2023, Theorem 1.2, p. 3]. For this one needs the full symmetry $\operatorname{Pin}(2)$ again.
 
-A similar twist in higher dimensions is governed by [the Kervaire invariant](/notes/kervaire-invariant-one/).
+Another motion called a Dehn twist, on the tangent vectors of a sphere, has an order that [the Kervaire invariant](/notes/kervaire-invariant-one/) decides.

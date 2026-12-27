@@ -26,10 +26,10 @@ When does a spectrum know more than its homology? When cells are glued by someth
 Lipshitz and Sarkar found a recipe for $\operatorname{Sq}^2$ on Khovanov homology that a computer can follow [@LipshitzSarkar2014Square, Theorem 2]. The result for the torus knot $T(3,4)$, which is the knot $8_{19}$ of the tables: at $j=11$ it has a group $\mathbb{Z}/2$ in degree 3 and a group $\mathbb{Z}$ in degree 4. Two spectra have this cohomology:
 
 $$
-\Sigma^2\mathbb{RP}^2\vee S^4\qquad\text{and}\qquad\Sigma^{-1}(\mathbb{RP}^5/\mathbb{RP}^2).
+\Sigma\mathbb{RP}^2\vee S^4\qquad\text{and}\qquad\Sigma^{-1}(\mathbb{RP}^5/\mathbb{RP}^2).
 $$
 
-In the second one the top cell is also glued to the bottom cell, by $\eta$. Only $\operatorname{Sq}^2$ can decide, and it is not zero: the knot has the second one [@LipshitzSarkar2014Square, Theorem 1, p. 2].
+In the second one the top cell is also glued to the bottom cell, by $\eta$. Only $\operatorname{Sq}^2$ can decide, and it is not zero: the knot has the second one [@LipshitzSarkar2014Square, Theorem 1, p. 2, and Table 1, p. 38].
 
 ## Six pieces
 
@@ -44,11 +44,11 @@ All prime knots and links with up to 11 crossings are made of only six kinds of 
 | $\mathbb{RP}^2\wedge\mathbb{RP}^2$ | 2, 3, 3, 4 | 2 four times, $\eta$ between 4 and 2 |
 | $\mathbb{CP}^2$ | 2, 4 | $\eta$ |
 
-In the list of allowed pieces $\mathbb{CP}^2$ is the simplest one with $\eta$. But it does not occur: not up to 11 crossings, and not in the computations of Seed, which contain all knots up to 14 crossings and many with 15 [@Seed2012, Remark 3, p. 3]. The knot $10_{145}$ has all the other five. Whether some knot or link contains $\mathbb{CP}^2$ is one of our [open problems](/open/).
+In the list of allowed pieces $\mathbb{CP}^2$ is the simplest one with $\eta$. But it does not occur: not up to 11 crossings, and not in the computations of Seed, which contain all knots up to 14 crossings and many with 15 [@Seed2012, pp. 1–2 and Remark 3, p. 3]. The knot $10_{145}$ has all the other five. Whether some knot or link contains $\mathbb{CP}^2$ is one of our [open problems](/open/).
 
 (The column on the right is our description; [@LipshitzSarkar2014Square] gives the pieces and the values of $\operatorname{Sq}^2$.)
 
-## Two knots that only η can tell apart
+## Two knots with the same homology
 
 If two knots have the same Khovanov homology, can their spectra differ? Seed found such pairs [@Seed2012, Theorem 1 and Table 1, pp. 2–3]. One consists of a knot with 11 crossings and one with 13, called $11n70$ and $13n2566$. At $j=-7$ the first contains the piece $\mathbb{RP}^5/\mathbb{RP}^2$, the second the piece $\mathbb{RP}^2\wedge\mathbb{RP}^2$; the rest makes up for the difference in homology.
 
@@ -56,8 +56,8 @@ There is also an application to a geometric question. The *four-ball genus* $g_4
 
 ## Do higher stems occur?
 
-Two links side by side have the smash product of their spectra [@LawsonLipshitzSarkar2020, Theorem 1, p. 3]. The formula of Cartan computes squares on products, and it follows that for every $n$ some knot has $\operatorname{Sq}^n\neq0$ [@LawsonLipshitzSarkar2020, Corollary 1.4, p. 3]. For links one can take $n$ trefoils: their spectrum contains the smash product of $n$ copies of $\mathbb{RP}^2$, and there $\operatorname{Sq}^n$ is $\operatorname{Sq}^1$ on each factor.
+Two links side by side have the smash product of their spectra [@LawsonLipshitzSarkar2020, Theorem 1, p. 3]. The formula of Cartan computes squares on products, and it follows that for every $n$ some link has $\operatorname{Sq}^n\neq0$. Connected sums do the same for the reduced version of the spectrum (Theorem 2, p. 3), and so there are also such knots [@LawsonLipshitzSarkar2020, Corollary 1.4, p. 3]. For links one can take $n$ trefoils: their spectrum contains the smash product of $n$ copies of $\mathbb{RP}^2$, and there $\operatorname{Sq}^n$ is $\operatorname{Sq}^1$ on each factor.
 
-This does not mean that $\nu$ or $\sigma$ is used. In these examples 2 and $\eta$ suffice. With 13 crossings there is one knot whose spectrum has a piece spread over four dimensions, $13n3663$ [@LobbOrsonSchutz2022, Example 9.1, pp. 47–48]. For the torus knot $T(4,5)$ the authors leave open whether $\eta^2$ occurs, and we have not seen a small knot in which $\nu$ must occur.
+This does not mean that $\nu$ or $\sigma$ is used. In these examples 2 and $\eta$ suffice. With 13 crossings there is one knot whose spectrum has a piece spread over four dimensions, $13n3663$ [@LobbOrsonSchutz2022, Example 9.1, pp. 47–48]. For the torus knot $T(4,5)$ the authors leave open whether $\eta^2$ occurs (p. 47), and we have not seen a small knot in which $\nu$ must occur.
 
 Another way from dimension three and four to the stems goes through the [Seiberg–Witten equations](/notes/four-manifolds/).

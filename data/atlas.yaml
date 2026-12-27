@@ -9811,7 +9811,7 @@ rules:
     localization: {kind: inversion, at: char}
   - id: rondigs_eta_periodic_char2_negative
     atlas: eta_periodic
-    title: The η-periodic sphere is connective in characteristic $2$
+    title: 'Nothing below stem 0 in characteristic $2$'
     kind: vanishing
     where: m < 0
     base: {id: char2_field}
@@ -26549,7 +26549,7 @@ families:
     added: '2026-12-05'
   - id: rondigs_eta_periodic_char2
     atlas: eta_periodic
-    title: 'Characteristic $2$: Witt sheaves in all stems but 1'
+    title: 'η-periodic stems in characteristic $2$'
     params: [m]
     where: m == 0 or m >= 2
     source: {m: m}
@@ -70099,6 +70099,8 @@ problems:
       Let $\alpha$ be an element of weight $w$ in the 2-completed stable stems over $\mathbb{R}$, and $\varepsilon=-\langle-1\rangle$. If $(1-\varepsilon)\alpha$ is not zero, is $w$ even? If so, two usual conventions for the sign in products give the same ring.
     remaining: >-
       All of it. The search of the authors found no counterexample; we did not search for later work.
+      Let $\alpha$ be an element of weight $w$ in the 2-completed stable stems over $\mathbb{R}$, and $\varepsilon=-\langle-1\rangle$. If $(1-\varepsilon)\alpha$ is not zero, is $w$ even? If so, two usual conventions for the sign in products give the same ring (our conclusion). Over $\mathbb{C}$ the statement is false: $\tau\nu$ has weight 1, and $(1-\varepsilon)\tau\nu=2\tau\nu$ is not zero.
+    remaining: 'All of it. The search of the authors found no counterexample; we did not search for later work.'
     history:
       - {date: 2024, event: 'conjectured by Dugger, Dundas, Isaksen and Østvær, after a search in a large range', ref: DuggerDundasIsaksenOstvaer2024, locator: 'Conjecture (p. 5)'}
     about: [atlas: motivic_stable]
