@@ -16,6 +16,7 @@ OWN = {
     "c2_circle_target_vanishing",
     "c2_degree_fixed_circle",
 }
+ABOVE = "c2_unstable_above_groups"  # tests/test_c2_unstable_above.py
 
 
 @cache
@@ -29,7 +30,7 @@ def known() -> dict[tuple[str, tuple[int, ...]], str]:
         if base not in slot["pick"]:
             continue
         c = slot["cands"][slot["pick"][base]]
-        if c.localization is None and c.origin_id not in OWN:
+        if c.localization is None and c.origin_id not in {*OWN, ABOVE}:
             out[atlas, tuple(x[1] for x in key if x != "|")] = c.plain
     return out
 

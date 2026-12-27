@@ -1,7 +1,8 @@
 # Unstable $C_2$-equivariant groups from classical ones
 
-**Ours, unrefereed.** Splittings of $\pi^{C_2}_{a,b}(S^{p,q})$ into classical homotopy groups and maps out of suspended projective planes, for few sign coordinates in the source ($b\le q$, $b\le4$) or none in the target ($q=0$).
+**Ours, unrefereed.** Splittings of $\pi^{C_2}_{a,b}(S^{p,q})$ into classical homotopy groups and maps out of suspended projective planes, for few sign coordinates in the source ($b\le q$, $b\le4$) or none in the target ($q=0$); from §9 on for $b>q\ge1$ in low stems.
 Items: `c2_fixed_points_split_below_target`, `c2_circle_target_vanishing`, `c2_degree_fixed_circle`, `c2_unstable_split_groups`, `c2_unstable_projective_groups`. Program: `scripts/tables/c2_unstable.py`, tests: `tests/test_c2_unstable.py`.
+For §§9 to 15: `c2_unstable_above_groups`, `scripts/tables/c2_unstable_above.py`, `tests/test_c2_unstable_above.py`.
 The stable splitting is Bredon's and Araki–Iriye's; for the unstable one Hauschild 1977 (*Zerspaltung äquivarianter Homotopiemengen*) is the likely source, which we do not have.
 
 ## 1. Notation and cited facts
@@ -86,4 +87,120 @@ The test also compares the ranks with the rational cohomology of $\mathbb{RP}^{b
 A second reader derived the formulas again and wrote a separate program from Toda's generators: it gives the same 284 cells of the two tables. For $b\le q$, $n\le p-2$ and $k\le p-2$ the stable group $\pi^{C_2}_{a-p,b-q}$ is $\pi^s_{n-(p-q)}\oplus K_b$;
 this agrees with the stable table of the atlas in 141 cells, 24 of them new. None of these 24 has a $\mathbb{Z}/4$: those rest on §5. For $S^{4,2}$ and $b\le2$ the groups also fit the $C_2$-Hopf fibration $S^{3,2}\to S^{7,4}\to S^{4,2}$.
 
-Not covered: $b>q\ge1$, where the fixed point map need not be onto; $q=1,3$ outside the range above; $b\ge5$. There the twist and the attaching maps of $S(b\sigma)$ matter.
+## 9. More sign coordinates in the source: the range
+
+Let $b=q+d$, $d\ge1$, $r=p-q$, $n=a-b\ge1$, $m=n-r$, so $k=a-p=m+d$. $P_i^j$ is the stunted projective spectrum with cells $i,\dots,j$, the Thom spectrum of $iL$ over $\mathbb{RP}^{j-i}$; $H^*(P_i^j;\mathbb{F}_2)$ has a basis $x^i,\dots,x^j$ with $Sq^sx^t=\binom tsx^{t+s}$. $\Sigma^{-1}M=S^{-1}\cup_2e^0$.
+
+1. *The underlying range.* Suppose $\pi_j(S^p)\to\pi^s_{j-p}$ is bijective for all $j\le a$. This holds for $k\le p-2$, and also for $p=3$, $k=2$ ($\eta_3^2\mapsto\eta^2$) and $p=7$, $k=6$ ($\nu_7^2\mapsto\nu^2$, Toda, Proposition 5.11).
+   Let $Q'X=\mathrm{colim}_j\,\Omega^j\Sigma^jX$, with trivial suspension coordinates only. Then $(Q'X)^G=Q(S^r)$. By the five lemma, one free cell at a time, $K_b(X)\to K_b(Q'X)$ is bijective, and also with $n-1$ for $n$: the induction needs the groups $\pi_j$ only for $j\le a$.
+2. *The square.* Put $G=\pi^{C_2}_{a,b}(Q'X)$. The map from the sequence (B) of $X$ to that of $Q'X$ is bijective on the terms $K$. A diagram chase gives an exact sequence
+   $$0\to E\to\pi^{C_2}_{a,b}(S^{p,q})\to\pi_n(S^r)\times_{\pi^s_m}G\to0,\qquad E=\pi^s_{m+1}\big/\big(\varphi(G')+\mathrm{im}\,\pi_{n+1}(S^r)\big),$$
+   with $\varphi\colon G\to\pi^s_m$ the fixed point map and $G'$ the group $G$ for $m+1$. For $r=0$, and for $r=1$, $n\ge2$, read $\pi_n(S^r)=0$.
+   The maps $\pi_{r+m}(S^r)\to\pi^s_m$ outside $m\le r-2$ are, by Toda's Chapter V: $\eta_2\mapsto\eta$, $\eta_2^2\mapsto\eta^2$, $\eta_2^3\mapsto12\nu$, $\eta_2\nu'\mapsto0$; $\eta_3^2\mapsto\eta^2$, $\nu'\mapsto2\nu$, $\nu'\eta_6\mapsto0$; $\nu_4\mapsto\nu$, $E\nu'\mapsto2\nu$, and $0$ in the stems 4 and 5.
+3. *The spectrum.* The dual of $S(b\sigma)_+$ is $\Sigma^{1-b\sigma}S(b\sigma)_+$, and maps into a free $G$-spectrum are taken on orbits. So $K_b(Q'X)=\pi_m(P_{-d}^{q-1})$, and the map $S(b\sigma)_+\to S^0$ gives $c\colon S^{-1}\to P_{-d}^{-1}\to P_{-d}^{q-1}$.
+   For $d=1$ it is the inclusion of the cell $-1$; by naturality in $d$, $c$ splits off the cell $-1$ of $P_{-d}^{-1}$. Hence $G=\pi_m(C_d^q)$ for the cofibre $C_d^q$ of $c$, with cells $-d,\dots,-2,0,1,\dots,q-1$, and
+   $H^*(C_d^q)\subset H^*(P_{-d}^{q-1})$ is spanned by the $x^i$, $i\ne-1$. The groups $G$ depend only on $d,q,m$. The map $C_d^q\to C_{d-1}^q$ that collapses the cell $-d$ commutes with $\varphi$, as it is Bredon's $\beta$ (restriction to one sign coordinate less).
+4. *Case $n=1$.* Then $r\le1$ or $m<0$. For $r=1$ the group acts on $K$ through its image in the abelian group $G$, so $K$ is central; the quotient is cyclic, so the group is abelian.
+5. *One cell with $b=q$.* By 1, §6 also holds for $p=q=3$, $k\le2$: $\pi^{C_2}_{5,3}(S^{3,3})=\pi_2(P_0^2)=\pi^s_2\oplus\pi_1(M)=(\mathbb{Z}/2)^2$.
+
+## 10. One sign coordinate more, $d=1$
+
+1. $C_1^q=\mathbb{RP}^{q-1}_+$. Stably $\mathbb{RP}^1=S^1$, $\mathbb{RP}^2=\Sigma M$, $\mathbb{RP}^3=\Sigma M\vee S^3$. So $\pi_{a,q+1}$ is governed by $G=\pi^s_m\oplus\pi^s_m(\mathbb{RP}^{q-1})$.
+2. $\pi_j(M)$ for $j=0,\dots,6$: $2,2,4,2^2,2,0,2$ (§5, $p=8$). The generator $\tilde\eta\in\pi_2(M)$ lifts $\eta$; $\pi_3(M)$ is spanned by $i\nu$ and $\tilde\eta\eta$; $\tilde\eta\eta^2$ lifts $\eta^3=12\nu$, so it generates $\pi_4(M)$.
+3. $\varphi$ is the attaching map of $P_{-1}^{q-1}$ from $\mathbb{RP}^{q-1}_+$ to the cell $-1$: it is 2 on the cell 0, $\eta$ on the cell 1 ($Sq^2x^{-1}=x^1$), and on $\pi_3(\Sigma M)=\mathbb{Z}/4$ it sends the generator into $\langle\eta,2,\eta\rangle=\{6\nu,-6\nu\}$.
+4. On the cell 3 it is an odd multiple of $\nu$ at 2 ($Sq^4x^{-1}=x^3$). Only its parity matters: at 3, multiplication by 2 is bijective.
+
+## 11. Two to four sign coordinates more
+
+Below $\eta$, $\nu$ stand on the cell that is named.
+1. $C_2^1=\Sigma^{-2}C\eta$, as $Sq^2x^{-2}=x^0$. $\pi_j(C\eta)$, $j=2,\dots,6$: $\mathbb{Z}$, $\mathbb{Z}/12$, $0$, $\mathbb{Z}/24$, $\mathbb{Z}/2$ (from $\eta^3=12\nu$, $\eta\nu=0$, $\pi^s_4=\pi^s_5=0$).
+2. $C_2^2=C_2^1\vee S^1$: the attaching map lies in $\pi_0(C_2^1)=\mathbb{Z}$, which homology detects, and there it is 0.
+3. $C_2^3$: the 2-cell is attached by $(u,2)\in\mathbb{Z}/12\oplus\mathbb{Z}$, $u$ odd because $Sq^4x^{-2}=x^2$. So $\pi_1=\mathbb{Z}/24$, and $\pi_2=\mathbb{Z}/2$, $\eta$ on the cell 1.
+   $\pi_3$ is an extension of $\mathbb{Z}/2$ (a lift $\zeta$ of $\eta$ on the 2-cell) by $\mathbb{Z}/24\oplus\mathbb{Z}/2$, the second summand being $\eta^2$ on the cell 1. $2\zeta\in\langle(u,2),\eta,2\rangle$ has the components $\langle\nu,\eta,2\rangle\subset\pi^s_5=0$ and $\eta^2$, up to twice the first group; so $\zeta$ can be chosen of order 4, and $\pi_3=\mathbb{Z}/24\oplus\mathbb{Z}/4$.
+   $\pi_4$: $(\mathbb{Z}/2\oplus\mathbb{Z}/24)/(1,2)=\mathbb{Z}/4$, as $\nu\cdot\nu$ generates $\pi_6(C\eta)$, and $\zeta\eta$ of order 2: $\mathbb{Z}/4\oplus\mathbb{Z}/2$.
+4. $C_2^4=C_2^3\vee S^3$: the attaching map lies in $\pi_2(C_2^3)=\mathbb{Z}/2$, detected by $Sq^2x^1$, which is $0$.
+5. $C_3^1$: cells $-3,-2$ form $\Sigma^{-3}M$, and $Sq^2x^{-2}=x^0$, so the 0-cell is attached by $\pm\tilde\eta$, of order 4. $\pi_0=\mathbb{Z}\oplus\mathbb{Z}/2$ (four times the 0-cell; $i\nu$), $\pi_1=\pi_2=0$.
+   $\pi_3$ is an extension of $\mathbb{Z}/24$ by $\pi_6(M)=\mathbb{Z}/2=\{i\nu^2\}$. It splits: a lift $x$ of $\nu$ has Adams filtration at least 1, so $8x$ has at least 4, but $i\nu^2$ has exactly 2, as $h_2^2$ on the bottom cell is not zero in Ext and nothing can hit it.
+6. $C_3^2$: the 1-cell is attached by the element of order 2 of $\pi_0(C_3^1)$, as homology sees 0 and $Sq^4x^{-3}=x^1$. So $\pi_0=\mathbb{Z}$; $\pi_1=\mathbb{Z}$, generated by $g$ of degree 2 on the 1-cell; $\pi_2=\mathbb{Z}/2$, a lift $\hat\eta$ of $\eta$; $\pi_3=\mathbb{Z}/24\oplus\mathbb{Z}/2$, as $i\nu^2$ dies and $\hat\eta\eta$ has order 2.
+7. $C_3^3$: the 2-cell has degree 2 on the 1-cell, so it is attached by $\pm g$. $g\eta=0$, since $\pi_2(C_3^2)$ is detected on the 1-cell. So $\pi_0=\mathbb{Z}$, $\pi_1=0$, $\pi_2=\mathbb{Z}/2$. $\pi_3$ has order 96 and maps isomorphically to $\pi_3(C_2^3)$: the lifts of $\nu$, $\eta^2$ and $\eta$ correspond. $C_3^4=C_3^3\vee S^3$ as in 4.
+8. $C_4^1$: $P_{-4}^{-2}=S^{-4}\vee\Sigma^{-3}M$, as $4L$ is trivial over $\mathbb{RP}^2$. The 0-cell is attached by $(\text{odd}\cdot\nu,\tilde\eta)$ at 2 ($Sq^4x^{-4}=x^0$, $Sq^2x^{-2}=x^0$). As in 5, $\pi_0=\mathbb{Z}\oplus\mathbb{Z}/2$, $\pi_1=0$, and $\pi_2=0$, since $\nu\cdot\nu$ generates $\pi^s_6$. The 1-, 2- and 3-cells are attached as in 6 and 7:
+   $\pi_0,\pi_1,\pi_2$ are $\mathbb{Z},\mathbb{Z},\mathbb{Z}/2$ for $q=2$ and $\mathbb{Z},0,\mathbb{Z}/2$ for $q=3,4$.
+9. *Result.* $\pi_m(C_d^q)$ ($2$ is $\mathbb{Z}/2$, and so on):
+
+| $d$ | $q$ | $m=0$ | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|---|
+| 1 | 1 | $\mathbb{Z}$ | 2 | 2 | 24 | 0 |
+| 1 | 2 | $\mathbb{Z}$ | $2+\mathbb{Z}$ | 2² | 24+2 | 24 |
+| 1 | 3 | $\mathbb{Z}$ | 2² | 2² | 24+4 | 2² |
+| 1 | 4 | $\mathbb{Z}$ | 2² | 2² | $\mathbb{Z}$+24+4 | 2³ |
+| 2 | 1 | $\mathbb{Z}$ | 12 | 0 | 24 | 2 |
+| 2 | 2 | $\mathbb{Z}$ | $\mathbb{Z}$+12 | 2 | 24+2 | 24+2 |
+| 2 | 3 | $\mathbb{Z}$ | 24 | 2 | 24+4 | 4+2 |
+| 2 | 4 | $\mathbb{Z}$ | 24 | 2 | $\mathbb{Z}$+24+4 | 4+2² |
+| 3 | 1 | $\mathbb{Z}$+2 | 0 | 0 | 24+2 | |
+| 3 | 2 | $\mathbb{Z}$ | $\mathbb{Z}$ | 2 | 24+2 | |
+| 3 | 3 | $\mathbb{Z}$ | 0 | 2 | 24+4 | |
+| 3 | 4 | $\mathbb{Z}$ | 0 | 2 | $\mathbb{Z}$+24+4 | |
+| 4 | 1 | $\mathbb{Z}$+2 | 0 | 0 | | |
+| 4 | 2 | $\mathbb{Z}$ | $\mathbb{Z}$ | 2 | | |
+| 4 | 3, 4 | $\mathbb{Z}$ | 0 | 2 | | |
+
+10. *$\varphi$ for $d\ge2$* follows from §10.3 and the collapse maps. For $m=0$ it is $2^d$. For $m=1$ it is onto for $d=2$, $q\ge2$, and 0 for $d\ge3$. For $m=2$ it is onto for $q\ge2$. For $m=3$ the image is $2\pi^s_3$ for $q=2,3$.
+    For $m=3$, $q=4$ it is onto for all $d\le4$: the Hopf map $S^{15,8}\to S^{8,4}$ of the octonions has the fixed points $\nu_4\colon S^7\to S^4$.
+
+## 12. The groups in the range
+
+1. For $q=1$, and whenever $m\le r-2$: $\pi_n(S^r)\cong\pi^s_m$ and $\pi_{n+1}(S^r)\to\pi^s_{m+1}$ is onto, so the group is $\pi_m(C_d^q)$. For $S^{p,1}$ with $k\le p-2$ this always applies, except $p=3$, $m=1$. In particular $\pi^{C_2}_{a,2}(S^{p,1})\cong\pi^s_{a-p-1}$ for $p<a\le2p-2$, $p\ge4$.
+2. The other cells are the kernel of a map of sums of cyclic groups to $\pi^s_m$, which the program computes, and $E$.
+3. $E\ne0$ in five cells of the window, each time $\mathbb{Z}/2$. The extension splits:
+   - $(p,q;a,b)=(5,4;8,7)$: the quotient is $\mathbb{Z}$.
+   - $(5,2;8,3)$, $(5,3;8,4)$, $(6,3;9,4)$, $(6,3;10,5)$, all with $m=2$: the quotient is generated by elements $u\circ\eta$ with $u\in\pi^{C_2}_{a-1,b}(S^{p,q})$ ($m=1$, $E=0$). Here $\eta$ is a suspension in the trivial coordinates and has order 2, so $u\circ\eta$ has order at most 2.
+4. *$m=-1$.* Then $\pi_n(S^r)=0$, and the group is $\pi_{-1}(C_d^q)$, the cokernel of $\pi_r(S^r)=\mathbb{Z}$ in $\pi_{-1}(P_{-d}^{q-1})$. New in the window is only $\pi^{C_2}_{5,4}(S^{3,1})=\pi_2(M)/\tilde\eta=0$ (§11.5).
+
+## 13. One sign coordinate, outside the range
+
+1. *The sequence.* The cofibre sequence $G_+\wedge S^{a-1}\to S^{n+(b-1)\sigma}\to S^{n+b\sigma}$ gives
+   $$\pi^{C_2}_{a,b-1}(X)\xrightarrow{\ \mathrm{res}\ }\pi_a(X)\xrightarrow{\ \mathrm{tr}\ }\pi^{C_2}_{a,b}(X)\to\pi^{C_2}_{a-1,b-1}(X)\xrightarrow{\ \mathrm{res}\ }\pi_{a-1}(X),$$
+   with $\mathrm{res}$ the underlying class (for $a-b\geq1$). Also $\mathrm{res}\,\mathrm{tr}(x)=x+(-1)^b\rho\circ x$, where $\rho$ is the action on $S^p$, of degree $(-1)^q$.
+2. *$q=1$, $b=2$.* By §2, $\pi^{C_2}_{n+\sigma}(S^{p,1})=\pi_{n+1}(S^p)\oplus\pi_n(S^{p-1})$, and $\mathrm{res}(x,f)=\theta(x)+Ef$ with $\theta(x)=x-(-\iota_p)\circ x=2x-[\iota_p,\iota_p]\circ H(x)$ in our range. By Toda (5.8), $\theta(\nu_4)=\pm E\nu'$.
+3. *$q=2$, $b=3$.* By §3.4, $\pi^{C_2}_{n+2\sigma}(S^{p,2})=\pi_n(S^{p-2})\oplus\pi_{n+1}(S^p)\oplus\pi_{n+2}(S^p)$, and $\mathrm{res}(f,x,y)=E^2f+\eta_p\circ Ex+2y$ if $H(x)=0$ or $p=3$: $\delta$ runs twice through its loop, and $\lambda$ turns two coordinates once.
+4. *A subgroup, $q$ even, $b=3$.* $S(3\sigma)/S(\sigma)=S^\sigma\wedge S(2\sigma)_+$. The untwisting of §3.2 over $S(2\sigma)$ gives $[\Sigma^{n+1}S(3\sigma)/S(\sigma),S^{p,q}]^G=[\Sigma^{n+1}\mathbb{RP}^2,S^p]=M(p,k)$, as $\mathbb{RP}^2$ is the Thom space of $L$ over $\mathbb{RP}^1$.
+   So a class of $K_3$ whose component $x$ is $0$ comes from $M(p,k)$.
+5. *$q$ odd, $b=2$.* The untwisting by two coordinates gives $K_2(S^{p,1})\cong K_2(S^{p,3})$. So for $p=3$ it is $M(3,k)$ (§6.4).
+6. The cells. "Order" is the product of the cokernel of one $\mathrm{res}$ and the kernel of the next.
+
+| $(p,q)$, $n$, $b$ | cokernel | kernel | group | why |
+|---|---|---|---|---|
+| $(3,1)$, 4, 2 | $\pi_6(S^3)/(2,\eta_3^3)=2$ | $x=\eta_3^2$: 2 | 2² | $x$ lifts to $v\circ\eta$, $2v=0$, $v$ from $n=3$ |
+| $(3,1)$, 5, 2 | $\pi_7(S^3)=2$, as $\eta_3\circ E\nu'=0$ | $(3\nu',\eta_2^3)$: 4 | 4+2 | twice a lift lies in $K_2=M(3,4)=2^2$ |
+| $(4,1)$, 5, 2 | $\pi_7(S^4)/E\nu'=\mathbb{Z}$ | $x=\eta_4^2$: 2 | $\mathbb{Z}$+2 | $v\circ\eta$ |
+| $(4,1)$, 7, 2 | $\pi_9(S^4)/E\nu'\eta_7^2=2$ | $(\nu_4\eta_7,\nu'\eta_6)$, $(E\nu'\eta_7,0)$: 2² | 2³ | both are $w\circ\eta$ with $w$ from $n=6$ |
+| $(5,1)$, 7, 2 | $0$, as $\nu_5\eta_8=E(\nu_4\eta_7)$ | $\{2x+a+2b=0\}\subset\mathbb{Z}/24\oplus\mathbb{Z}\oplus\mathbb{Z}/12$ | $\mathbb{Z}$+24 | |
+| $(5,1)$, 8, 2 | $0$ | $x=\nu_5\eta_8$, $f=E\nu'\eta_7$: 2² | 2² | |
+| $(6,1)$, 9, 2 | $\pi_{11}(S^6)=\mathbb{Z}$, as $\theta[\iota_6,\iota_6]=0$ | $f=\nu_5\eta_8$: 2 | $\mathbb{Z}$ | see 7 |
+| $(3,2)$, 3, 3 | $\pi_6(S^3)/(2,\eta_3^3)=2$ | $y=\eta_3^2$: 2 | 2² | $v\circ\eta$ |
+| $(3,2)$, 4, 3 | $\pi_7(S^3)=2$ | $(\eta_3^2,3\nu')$: 4 | 4+2 | twice a lift comes from $M(3,4)=2^2$, by 4 |
+| $(5,2)$, 6, 3 | $\pi_9(S^5)=2$, as $\eta_5\nu_6=0$, $E^2(\nu'\eta_6)=0$ | $\{y+6x+f\equiv0\ (12)\}$: 24+2 | 24+2² | 12 times a lift of $(f,y)=(-\nu',\nu_5)$ comes from $M(5,4)=2^2$; $x=\eta_5^2$ by $v\circ\eta$ |
+| $(3,2)$, 2, 4 | $\pi_6(S^3)/6\nu'=\mathbb{Z}/6$ | $\mathbb{Z}$ | $\mathbb{Z}$+6 | see 8 |
+
+7. *$S^{6,1}$, $n=9$, $b=2$.* The group is an extension of $\mathbb{Z}/2$ by $\mathbb{Z}=\{\mathrm{tr}[\iota_6,\iota_6]\}$. The equivariant Whitehead product $[\iota_{6,1},\iota_{6,1}]\colon S^{9+2\sigma}\to S^{5+\sigma}$ has the fixed points $[\iota_5,\iota_5]=\nu_5\eta_8$ and the underlying class $[\iota_6,\iota_6]$, but
+   $\mathrm{res}\,\mathrm{tr}[\iota_6,\iota_6]=2[\iota_6,\iota_6]$ by 1. If the extension were split, all underlying classes would be even multiples. So the group is $\mathbb{Z}$, generated by the Whitehead product.
+8. *$S^{3,2}$, $n=2$, $b=4$.* $\pi^{C_2}_{3+3\sigma}$ is generated by $\mathrm{tr}(\pi_6(S^3))$, on which $\mathrm{res}=0$ by 1, and $v\circ\eta$, $v$ the torsion element of $\pi^{C_2}_{2+3\sigma}=\mathbb{Z}\oplus\mathbb{Z}/2$. Stably $v$ is $\eta$ on the cell 0 of $C_1^2$, and the cell $-2$ of $C_2^2$ is attached to it by $\eta$; so $\mathrm{res}(v)=\eta_3^2$ and
+   $\mathrm{res}(v\circ\eta)=\eta_3^3=6\nu'$. The kernel of $\mathrm{res}$ on $\pi^{C_2}_{2+3\sigma}$ does not contain $v$, so it is $\mathbb{Z}$.
+
+## 14. Hopf fibrations
+
+1. $\pi^{C_2}_{a,b}(S^{2,2})\cong\pi^{C_2}_{a,b}(S^{3,2})$ for $b\ge1$, $a-b\ge1$. Let $g$ act on $S^3\subset\mathbb{C}^2$ by $(z_1,z_2)\mapsto(z_1,-z_2)$: this is $S^{3,2}$, and $\mathbb{CP}^1$ with base point $[1:0]$ is $S^{2,2}$. The fibre over the base point is $S^1$ with trivial action, and $\pi^{C_2}_{i+b\sigma}(S^1)=0$ for $i\ge0$, $b\geq1$:
+   the orbit space of $S^{i+b\sigma}$ is contractible or simply connected. On fixed points the map is $S^1\to S^0$ onto the base point, a fibration. For $S^{2,1}$ see §7.
+2. $\pi^{C_2}_{a,b}(S^{4,2})\cong\pi^{C_2}_{a,b}(S^{7,4})\oplus\pi^{C_2}_{a-1,b}(S^{3,2})$ for $a-b\ge2$. Let $g$ act on $\mathbb{H}$ by conjugation with $i$. The quaternionic Hopf fibration becomes $S^{3,2}\to S^{7,4}\to S^{4,2}$, and the inclusion of the fibre is null-homotopic by a cone to a fixed point.
+3. So the cells of $S^{3,2}$ in §§9 to 13 give cells of $S^{2,1}$, $S^{2,2}$ and $S^{4,2}$.
+
+## 15. How §§9 to 14 were tested
+
+- 71 cells of the window with $b>q$ and $a-b\ge1$, $m\ge0$ had a value before, four of them from §7: all agree. The table of §11.9 agrees with the stable table of the atlas for $m\le q-2$, where $C_d^q\to C_d^\infty$ is bijective (24 groups).
+- A minimal resolution over the Steenrod algebra of $H^*(C_d^q)$ gives the 2-primary orders and the $h_0$-multiplications of all 68 groups of §11.9.
+- $\pi_m(P_{-d}^{q-1})$, from §11.9 as an extension of $\ker\varphi$ by $\mathrm{coker}\,\varphi$, is $\pi_{j+m+d}(V_{j+b,b})$ for large $j\equiv-d$ mod 8. All 56 orders with $1\le m+d\leq5$ agree with Paechter's tables (1956, pp. 249–250).
+- The ranks agree with rational cohomology, and for odd $p$ the 3-primary orders with the invariants of the involution.
+- Two routes give the same group: $S^{3,1}$, $a=5$, $b=2$ (§9 and §13.2); $S^{3,2}$, $a=5$, $b=3$ (§9 and §13.3); $S^{4,2}$ for $b=3,4$ (§9 and §14.2); $S^{2,2}$ for $b\le2$ (§3 and §14.1).
+
+Not covered: the cells with $a\ge2p-1$ apart from §§13 and 14. In particular the extensions for $S^{3,1}$ ($n=6$, $b=2$), $S^{3,2}$ ($n=5$, $b=3$), $S^{4,1}$ ($n=6$, $b=2$), $S^{5,2}$ ($n=7$, $b=3$) and $S^{6,2}$ ($n=8$, $b=3$) are open: the exact sequence of §13.1 gives them up to an extension.
