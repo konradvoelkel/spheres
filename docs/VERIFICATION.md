@@ -830,3 +830,12 @@ The checksums are the first 16 digits of SHA-256.
 - **Not every table is the table of a space** (`hopf-fibrations`). Baues–Frankland (`0f87adfa55bc0f1c`), pp. 7, 16 and 17.
 - **Erratum** `baues_jibladze_2004_missing_differential`: arXiv v1 (`6f71f925885087b9`), p. 17 on the page image. The erratum `mahowald_tangora_1967_table_1_1_2` now cites Bruner directly.
 - **Minami's conjecture.** Benson–Li, Theorem 1.4 and Remark 1.1 (v1, p. 3), read again: the indices begin at $f_2$, $p_4$, $D_3(2)$ and $p'_4$. The entry had said "for all j".
+
+## Log, 2026-12-27 (Claude: after works of Jie Wu, Mikhailov and Crabb)
+
+The checksums are the first 16 digits of SHA-256.
+
+- **Homotopy groups as commutators** (new essay). Bartholdi–Mikhailov, arXiv v3 (`09fc0e4aa4e77199`), pp. 1, 2, 13, 16 and 17 on page images; Wu, arXiv v3 (`85822e6fb970cc16`), pp. 31–32; Mikhailov–Passi–Wu (`2e659bd20fcc85e6`), p. 5; Mikhailov–Wu (`817148255d8c6503`), pp. 2 and 7; Ivanov–Mikhailov–Wu (`dd07df95bb2182c5`), pp. 1–2. **Ours:** the computations with the leading terms (`tests/test_wu_works.py`), which prove that the word of order 2 is not cheap. That the orders in the group are exactly 2 and 3 is the paper's.
+- **Barratt's conjecture** (`exponents`, problem `barratt_order_of_the_identity`): three preprints, `a2ba8ce7d499bebe` pp. 1–3, `021dfa02500e399d` pp. 1–4, `a834a09a20307e6a` pp. 1–2. No proof was checked; the Lean code was not looked at.
+- **Which groups suffice** (`from-unstable-to-stable`): Čadek–Crabb, arXiv v2 (`96563f48f59c214b`), pp. 2 and 3 on page images.
+- **Errata** `wu_2009_words_for_eta`, `ivanov_mikhailov_wu_2017_normal_subgroup` (`6d3364bf5295261c`, pp. 2 and 16), `li_pan_wu_2023_quaternionic_cohomotopy` (`461695766388f19f`, p. 11), `cadek_crabb_2006_first_james_number`: on page images of the arXiv versions; the journal versions were not seen.

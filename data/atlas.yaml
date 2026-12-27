@@ -7989,6 +7989,88 @@ references:
       The spheres of origin of the image of J in the stems $8j-1$ (Theorem 1.1), and the Barratt–Mahowald conjecture on the 2-primary exponents of odd spheres (p. 49).
     read: >-
       Read: Theorem 1.1 and p. 49. The proofs were not checked.
+  - id: HuangWuYang2026
+    type: article
+    authors: [Ruizhi Huang, Jie Wu, Juxin Yang]
+    title: Counterexamples to the Barratt conjecture at the prime two
+    year: 2026
+    arxiv: '2612.20061'
+    contains: >-
+      For $r\geq2$ the identity of $P^9(2^r)\wedge\mathbb{HP}^2$ has order $2^r$, and $\pi_{54}$ of this space has exponent $2^{r+2}$ (abstract and Theorem 1.3, p. 3).
+    read: >-
+      Read as arXiv v1: pp. 1–4.
+  - id: IoninKuzminskiyMikhailovSemidetnov2026Barratt
+    type: article
+    authors: [Vasily Ionin, Artem Kuzminskiy, Roman Mikhailov, Artem Semidetnov]
+    title: A counterexample to Barratt's conjecture
+    year: 2026
+    arxiv: '2612.20276'
+    contains: >-
+      For $X=P^{21}(4)\wedge\mathbb{HP}^2$ the identity has order 4 and $\pi_{102}(X)$ has exponent 16 (Theorem, p. 1). The authors say that the theorem has been verified in Lean 4.
+    read: >-
+      Read as arXiv v1: pp. 1–3. The Lean code was not looked at.
+  - id: HuangLiWuYang2026Barratt
+    type: article
+    authors: [Ruizhi Huang, Pengcheng Li, Jie Wu, Juxin Yang]
+    title: Counterexamples to the Barratt conjecture at every prime
+    year: 2026
+    arxiv: '2612.22515'
+    contains: >-
+      For every prime $p$ a double suspension with four cells whose identity has order $p^r$ and whose homotopy groups have no exponent at $p$ (Theorem 1.1, p. 2).
+    read: >-
+      Read as arXiv v1: pp. 1–2.
+  - id: Wu2009Brunnian
+    type: article
+    authors: [Jie Wu]
+    title: On Brunnian-type links and the link invariants given by homotopy groups of spheres
+    year: 2009
+    arxiv: '0909.4973'
+    contains: >-
+      $\pi_n(S^2)$ as a quotient of subgroups of a free group ((6.8) and (6.9), p. 31), with words for generators of $\pi_3$, $\pi_4$ and $\pi_5$ (p. 32).
+    read: >-
+      Read as arXiv v3: pp. 31 and 32. The words on p. 32 have a misprint, see the erratum `wu_2009_words_for_eta`.
+  - id: IvanovMikhailovWu2017
+    type: article
+    authors: [Sergei O. Ivanov, Roman Mikhailov, Jie Wu]
+    title: Homotopy theory and generalized dimension subgroups
+    year: 2017
+    venue: Journal of Algebra
+    volume: '484'
+    pages: 224–246
+    arxiv: '1506.08324'
+    doi: 10.1016/j.jalgebra.2017.04.012
+    contains: >-
+      $\pi_3(\Sigma\mathbb{RP}^2)=\mathbb{Z}/4$ from three normal subgroups of a free group (pp. 2 and 16).
+    read: >-
+      Read as arXiv v1: pp. 2 and 16.
+  - id: LiPanWu2023
+    type: article
+    authors: [Pengcheng Li, Jianzhong Pan, Jie Wu]
+    title: On modular cohomotopy groups
+    year: 2023
+    venue: Israel Journal of Mathematics
+    volume: '253'
+    pages: 887–915
+    arxiv: '2203.09105'
+    doi: 10.1007/s11856-022-2409-0
+    contains: >-
+      Cohomotopy groups with coefficients in the metastable range; examples for projective spaces (p. 11).
+    read: >-
+      Read as arXiv v2: pp. 1 and 11.
+  - id: CadekCrabb2006
+    type: article
+    authors: [Martin Čadek, Michael Crabb]
+    title: G-structures on spheres
+    year: 2006
+    venue: Proceedings of the London Mathematical Society (3)
+    volume: '93'
+    pages: 791–816
+    arxiv: math/0510149
+    doi: 10.1017/S0024611506015966
+    contains: >-
+      Which of the groups $\mathrm{SO}(k)$, $\mathrm{SU}(k)$, $\mathrm{Sp}(k)$ are structure groups of the tangent bundle of a sphere, and through which representations (Theorem 2.1, p. 3).
+    read: >-
+      Read as arXiv v2, whose pages are cited: pp. 1–4.
   - id: Bruner1984Differential
     type: article
     authors: [Robert R. Bruner]
@@ -56175,7 +56257,132 @@ problems:
       note: >-
         pp. 289, 290, 294 and 295 read on the page images. The original statements of Bredon, of Löffler and of Mahowald and Ravenel were not read.
     added: '2026-12-27'
+  - id: barratt_order_of_the_identity
+    title: Barratt's conjecture on the order of the identity
+    status: refuted
+    statement: >-
+      Let $X$ be a double suspension of a connected space, and let $p^r$ times the identity $X\to X$ be trivial. The conjecture says that $p^{r+1}$ kills all homotopy groups of $X$. It holds for Moore spaces $P^m(p^r)$, $p\geq5$. By three preprints of December 2026 it is false: for $X=P^{21}(4)\wedge\mathbb{HP}^2$ the identity has order 4 and $\pi_{102}(X)$ has exponent 16, and at every prime there is an $X$ with four cells that has no exponent at all.
+    asked: Barratt; recorded by Cohen, Moore and Neisendorfer in 1979
+    history:
+      - {date: 1979, event: 'recorded in a report for the Aarhus symposium of 1978', ref: HuangLiWuYang2026Barratt, locator: 'Introduction (v1, p. 1)', second_hand: true}
+      - {date: '2026-12-12', event: 'a counterexample at the prime 2; the authors report a verification in Lean', ref: IoninKuzminskiyMikhailovSemidetnov2026Barratt, locator: 'Theorem (v1, p. 1)'}
+      - {date: '2026-12-12', event: 'counterexamples at the prime 2, found independently', ref: HuangWuYang2026, locator: 'Theorem 1.3 (v1, p. 3)'}
+      - {date: '2026-12-14', event: 'counterexamples without any exponent, at every prime', ref: HuangLiWuYang2026Barratt, locator: 'Theorem 1.1 and Example 1.2 (v1, p. 2)'}
+    about: [atlas: classical_unstable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The statements read on the pages of the three preprints. No proof was checked, and the Lean code was not looked at.
+    added: '2026-12-27'
+  - id: two_primary_part_of_pi_n_s3_nonzero
+    title: Is the 2-primary part of $\pi_n(S^3)$ non-zero for all $n>10$?
+    status: open
+    statement: >-
+      The 2-primary parts of $\pi_9(S^3)=\mathbb{Z}/3$ and $\pi_{10}(S^3)=\mathbb{Z}/15$ are zero. Ivanov, Mikhailov and Wu conjecture that these are the last such groups. Ravenel made the same remark to them. That $\pi_n(S^3)$ itself is never zero for $n\geq3$ is known. The table of the atlas agrees up to $n=34$.
+    asked: Ivanov, Mikhailov and Wu, 2015
+    remaining: >-
+      The degrees $n\equiv1,2$ modulo 8. In all others Curtis proved it. We did not search the later literature.
+    history:
+      - {date: 2015, event: 'conjectured; in the degrees not 1 or 2 modulo 8 known since Curtis', ref: IvanovMikhailovWu2016, locator: 'the paragraph after Theorem 1 (v1, pp. 1–2), Conjecture and footnote (p. 2)'}
+    about: [atlas: classical_unstable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        pp. 1 and 2 of arXiv v1 read on the page images.
+    added: '2026-12-27'
 errata:
+  - id: wu_2009_words_for_eta
+    kind: misprint
+    title: 'Wu 2009: the words for $\eta^2$ and $\eta^3$ in a free group'
+    statement: >-
+      With $x_1x_2x_3x_4=1$ the generator of $\pi_4(S^2)$ is printed as $[[x_1x_2x_3,x_2],[x_1x_2x_3,x_1]]$. An element of the group must become trivial if any $x_i$ is set to 1. For $x_3=1$ this word becomes $[[x_1x_2,x_2],[x_1x_2,x_1]]$, which is not trivial in the free group on $x_1,x_2$. The paper's own recipe has $s_0x_1=x_1x_2$ in place of $x_2$, and with it the word is right. The word for $\pi_5(S^2)$ has slips of the same kind.
+    correction:
+      ref: Wu2009Brunnian
+      place: 'p. 32, items (2) and (3) and Proposition 6.2'
+      printed: '$[[x_1x_2x_3,x_2],[x_1x_2x_3,x_1]]$; in (3), with $c=x_1x_2x_3x_4$, $[[[c,x_3],[c,x_2]],[[c,x_2x_3],[c,x_1]]]$'
+      correct: '$[[x_1x_2x_3,x_1x_2],[x_1x_2x_3,x_1]]$; $[[[c,x_1x_2x_3],[c,x_1x_2]],[[c,x_1x_2x_3],[c,x_1]]]$'
+    sources:
+      - {ref: Wu2009Brunnian, locator: '(6.6) (p. 31) and items (2), (3) (p. 32)', says: 'the formula for $s_0$ and the words that do not follow it'}
+    resolution:
+      state: resolved
+      text: >-
+        By the formula (6.6) of the paper itself. A test of the atlas checks that the corrected words vanish for each letter and the printed ones do not.
+      by:
+        - {ref: Wu2009Brunnian, locator: '(6.6) (p. 31)'}
+      basis: atlas
+    atlas_choice: 'The [essay on commutators](/notes/commutators/) uses a word of Bartholdi and Mikhailov.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 31 and 32 of arXiv v3 read on the page images'}
+    added: '2026-12-27'
+  - id: ivanov_mikhailov_wu_2017_normal_subgroup
+    kind: misprint
+    title: 'Ivanov–Mikhailov–Wu 2017: a normal subgroup for $\Sigma\mathbb{RP}^2$'
+    statement: >-
+      The introduction describes $\pi_3(\Sigma\mathbb{RP}^2)=\mathbb{Z}/4$ by three normal subgroups of the free group on $a,b,c$, the first being generated by $a^2$ and $c$. By the example in §5 it is the kernel of the map $a\mapsto\sigma^2$, $b\mapsto\sigma$, $c\mapsto1$. This kernel does not contain $a^2$. It is generated by $ab^{-2}$ and $c$.
+    correction:
+      ref: IvanovMikhailovWu2017
+      place: 'arXiv v1, p. 2'
+      printed: '$R=\langle a^2,c\rangle^F$'
+      correct: '$R=\langle ab^{-2},c\rangle^F$'
+    sources:
+      - {ref: IvanovMikhailovWu2017, locator: 'p. 2 and the example in §5 (p. 16)', says: 'the subgroup, and the map whose kernel it should be'}
+    resolution:
+      state: resolved
+      text: >-
+        The map on p. 16 sends $a^2$ to $\sigma^4$. The journal version was not seen.
+      by:
+        - {ref: IvanovMikhailovWu2017, locator: 'the face maps on p. 16'}
+      basis: source
+    atlas_choice: 'The atlas cites the paper only here. The group $\pi_3(\Sigma\mathbb{RP}^2)=\mathbb{Z}/4$ is not affected.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both pages of arXiv v1 read on the page images'}
+    added: '2026-12-27'
+  - id: li_pan_wu_2023_quaternionic_cohomotopy
+    kind: error
+    title: 'Li–Pan–Wu 2023: maps from $\mathbb{HP}^n$ to $S^{4n-3}$'
+    statement: >-
+      Corollary 3.5 gives $\pi^{4n-3}(\mathbb{HP}^n)\cong\mathbb{Z}/12$ or $\mathbb{Z}/24$ for $n\equiv1$ modulo 6. For $n=7$ it is $\mathbb{Z}/6$. Only the two top cells of $\mathbb{HP}^n$ matter, and the upper one is attached to the lower one by $(n-1)\nu$. So the group is $\pi_{4n}(S^{4n-3})=\mathbb{Z}/24$ modulo $n-1$, that is $\mathbb{Z}/\gcd(n-1,24)$.
+    correction:
+      ref: LiPanWu2023
+      place: 'Corollary 3.5 (arXiv v2, p. 11)'
+      printed: '$\mathbb{Z}/12$ or $\mathbb{Z}/24$'
+      correct: '$\mathbb{Z}/\gcd(n-1,24)$, that is $\mathbb{Z}/6$, $\mathbb{Z}/12$ or $\mathbb{Z}/24$ for $n\equiv1$ modulo 6 and $n>1$'
+    sources:
+      - {ref: LiPanWu2023, locator: 'Corollary 3.5 (v2, p. 11)', says: '$\mathbb{Z}/12$ or $\mathbb{Z}/24$ when $n\equiv1$ mod 6'}
+    resolution:
+      state: resolved
+      text: >-
+        By the cofibre sequence of $\mathbb{HP}^n/\mathbb{HP}^{n-2}=S^{4n-4}\cup e^{4n}$. The attaching map is a classical fact, for $n=2$ it is the Hopf map. The argument is ours.
+      by:
+        - {ref: LiPanWu2023, locator: 'Corollary 3.5 (v2, p. 11)'}
+      basis: atlas
+    atlas_choice: 'The atlas has no table of cohomotopy groups and cites the paper only here.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'arXiv v2 read on the page image; the journal version was not seen'}
+    added: '2026-12-27'
+  - id: cadek_crabb_2006_first_james_number
+    kind: misprint
+    title: 'Čadek–Crabb 2006: the first quaternionic James number is 1'
+    statement: >-
+      The formula for the 2-adic value of the quaternionic James number $c(r)$ is $\max\{2r-1,\,2i+\nu_2(i)\mid1\leq i\leq r-1\}$. For $r=1$ it gives $c(1)=2$. Then case (E) of Theorem 2.1 would say that $\mathrm{SU}(6)\to S^{11}$ has no reduction to $\mathrm{Sp}(2)$. But $S^{11}=\mathrm{Sp}(3)/\mathrm{Sp}(2)$ is one. So $c(1)=1$, and the formula holds from $r=2$ on.
+    correction:
+      ref: CadekCrabb2006
+      place: '§2, the definition of $c(r)$ (arXiv v2, p. 2)'
+      printed: 'the formula without a condition on $r$'
+      correct: 'for $r\geq2$, and $c(1)=1$'
+    sources:
+      - {ref: CadekCrabb2006, locator: '§2 (p. 2) and Theorem 2.1 (E) (p. 3)', says: 'the formula, and the condition $m\equiv0$ modulo $c(m-k)$'}
+    resolution:
+      state: resolved
+      text: >-
+        With $m=3$ and $k=2$, by the inclusion of $\mathrm{Sp}(3)$ in $\mathrm{SU}(6)$. The example is ours.
+      by:
+        - {ref: CadekCrabb2006, locator: 'Theorem 2.1 (E) (p. 3)'}
+      basis: atlas
+    atlas_choice: 'The table of James numbers in [From unstable to stable](/notes/from-unstable-to-stable/) begins with $c_2=24$.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 2 and 3 of arXiv v2 read on the page images; the journal version was not seen'}
+    added: '2026-12-27'
   - id: baues_jibladze_2004_missing_differential
     kind: error
     title: 'Baues–Jibladze 2004: one $d_2$ is missing in the list'

@@ -86,6 +86,10 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`kuhn-bibliography.md`](kuhn-bibliography.md) | the works of Nicholas J. Kuhn, with what was obtained and read |
 | [`hopf-ideas.md`](hopf-ideas.md) | ideas for the atlas from the early works of Heinz Hopf; 1 to 5 are built, 6 to 8 undecided |
 | [`hopf-bibliography.md`](hopf-bibliography.md) | the works of Heinz Hopf, with what was obtained and read |
+| [`wu-ideas.md`](wu-ideas.md) | ideas for the atlas from the works of Jie Wu and Roman Mikhailov; 1 to 5 are built, 6 to 9 undecided |
+| [`wu-bibliography.md`](wu-bibliography.md) | the works of Jie Wu and Roman Mikhailov, with what was obtained and read |
+| [`crabb-ideas.md`](crabb-ideas.md) | ideas for the atlas from the works of Michael Crabb; 1 and 2 are built, 3 to 6 undecided |
+| [`crabb-bibliography.md`](crabb-bibliography.md) | the works of Michael Crabb, with what was obtained and read |
 | [`kervaire-ideas.md`](kervaire-ideas.md) | ideas for the atlas from the works of Michel Kervaire; 1 is built, 2 to 4 undecided |
 | [`kervaire-bibliography.md`](kervaire-bibliography.md) | the works of Michel Kervaire, with what was obtained and read |
 | [`milnor-ideas.md`](milnor-ideas.md) | ideas for the atlas from the works of John Milnor; 1 is built, 2 to 5 undecided |
