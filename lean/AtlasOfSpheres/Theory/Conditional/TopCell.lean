@@ -143,6 +143,23 @@ theorem card_eq (h : T.Sound) (H : T.Lifts G) : Nat.card H.S.Group = 2 ^ T.perma
   · rw [card_gr h H, ite_eq_left trivial]
   · simp only [and_true, permanents]
 
+/-- *The elements killed by $`2` have all classes in the listed filtrations.* -/
+lemma Lifts.card_classes_ge (H : T.Lifts G) (h : T.Sound) {s : ℤ} (hs : s ∈ T.lifts) :
+    2 ^ T.rows.count (s, .permanent) ≤
+      Nat.card ((filtration H.finite_S).classes (killedBy H.S.Group 2) s) := by
+  have hf : Finite H.S.Group :=
+    Nat.finite_of_card_ne_zero (by rw [card_eq h H]; positivity)
+  rw [← card_gr h H, ← AddSubgroup.card_top (G := (filtration H.finite_S).Gr s)]
+  refine Nat.le_of_dvd Nat.card_pos (AddSubgroup.card_dvd_of_le fun g _ ↦ ?_)
+  obtain ⟨⟨y, hy⟩, rfl⟩ := QuotientAddGroup.mk_surjective g
+  obtain ⟨x, hx⟩ := H.lifts s hs y hy
+  have hqx : H.q x ∈ (filtration H.finite_S).stage s := by
+    simpa using sub_mem hy ((filtration H.finite_S).antitone (by lia) hx)
+  refine AddSubgroup.mem_map.2 ⟨⟨H.q x, hqx⟩, ?_, ?_⟩
+  · exact H.two_q x
+  · refine (QuotientAddGroup.eq_iff_sub_mem.2 ?_).symm
+    exact hx
+
 /-- *At most $`2^m` multiples of $`2`*, for $`m` classes outside the listed filtrations. -/
 theorem card_multiples_le (h : T.Sound) {m : ℕ} (hm : T.permanents = T.lifted + m)
     (H : T.Lifts G) : Nat.card (multiples H.S.Group 2) ≤ 2 ^ m := by
@@ -153,16 +170,7 @@ theorem card_multiples_le (h : T.Sound) {m : ℕ} (hm : T.permanents = T.lifted 
     rw [lifted, ← prod_count h (· ∈ T.lifts)]
     refine (filtration H.finite_S).prod_le_card _ fun s _ ↦ ?_
     split_ifs with hs
-    · rw [← card_gr h H, ← AddSubgroup.card_top (G := (filtration H.finite_S).Gr s)]
-      refine Nat.le_of_dvd Nat.card_pos (AddSubgroup.card_dvd_of_le fun g _ ↦ ?_)
-      obtain ⟨⟨y, hy⟩, rfl⟩ := QuotientAddGroup.mk_surjective g
-      obtain ⟨x, hx⟩ := H.lifts s hs y hy
-      have hqx : H.q x ∈ (filtration H.finite_S).stage s := by
-        simpa using sub_mem hy ((filtration H.finite_S).antitone (by lia) hx)
-      refine AddSubgroup.mem_map.2 ⟨⟨H.q x, hqx⟩, ?_, ?_⟩
-      · exact H.two_q x
-      · refine (QuotientAddGroup.eq_iff_sub_mem.2 ?_).symm
-        exact hx
+    · exact H.card_classes_ge h hs
     · exact Nat.card_pos
   have h2 := StemSpectralSequence.card_ker_mul_card_range (nsmulAddMonoidHom (α := H.S.Group) 2)
   have h3 : Nat.card (killedBy H.S.Group 2) * Nat.card (multiples H.S.Group 2) =

@@ -111,6 +111,7 @@ import AtlasOfSpheres.Theory.Conditional.ThreePrimaryRangeModel
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary23
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary45
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary71
+import AtlasOfSpheres.Theory.Conditional.TwoPrimaryTwoTowers
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary86
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary86Model
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary96

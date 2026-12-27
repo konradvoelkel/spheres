@@ -1344,6 +1344,67 @@ J_STEMS = {
     ),
 }
 
+# lifts: filtration and base of the lines from the top cell; doubles: base and filtration of both ends
+TWO_TOWERS = {
+    74: (
+        {8, 16, 38},
+        {((6, 1), (8, 0)), ((7, 0), (8, 1)), ((14, 0), (16, 0))},
+        0,
+    ),
+    78: ({6, 9, 13}, {((8, 2), (9, 1)), ((10, 1), (13, 0))}, 1),
+    81: (
+        {5, 7, 8, 11, 13, 40, 41},
+        {((3, 0), (4, 0)), ((4, 0), (5, 1)), ((12, 0), (13, 0))},
+        0,
+    ),
+}
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+@pytest.mark.parametrize("n", TWO_TOWERS)
+def test_the_stems_with_two_towers_are_in_the_data_set(n: int) -> None:
+    """The tables and the doubles of TwoPrimaryTwoTowers.lean."""
+    stem, two = data_set()
+    lifts, doubles, hit = TWO_TOWERS[n]
+    text = (
+        ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimaryTwoTowers.lean"
+    ).read_text(encoding="utf-8")
+    block = text[text.index(f"def table{n} ") :].split("\n\n")[0]
+    rows = Counter(
+        (int(s), f)
+        for s, f in re.findall(
+            r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block
+        )
+    )
+
+    def fate(level: int, to: str) -> str:
+        if level == 9000:
+            return "permanent"
+        assert to != "[NULL]"
+        return f"hit {level}" if level < 5000 else f"supports {10000 - level}"
+
+    table = Counter((s, fate(level, to)) for s, _, level, to in stem("S0", n))
+    # stem 78: one line of the table is hit, from print
+    table[8, "permanent"] -= hit
+    table[8, "hit 3"] += hit
+    assert +table == rows
+    line = re.findall(r"lifts := (.*)", block)[0]
+    assert {int(x) for x in re.findall(r"\d+", line)} == lifts
+    here = {
+        (s, b): x for (cell, m, s, b), x in two.items() if (cell, m) == ("2", n)
+    }
+    reached = Counter(s for (s, _), (_, level) in here.items() if level < 5000)
+    assert all(reached[s] == rows[s, "permanent"] for s in lifts)
+    if n == 78:
+        assert here[8, "0"][1] < 5000
+    # each double has the filtration and the class that Lean names, and there are no others
+    assert {
+        ((s, int(b)), (s + 10000 - level, int(to)))
+        for (s, b), (to, level) in here.items()
+        if level > 5000
+    } == doubles
+
+
 # doubles of the table that are not in the list: lines without a target, which only say that the
 # jump is large, a double that is a hypothesis of its own, and a double whose target is hit
 J_FILES = {71: "TwoPrimary71"}
@@ -1596,6 +1657,9 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         "mapTable66",
         "mapTable72",
         "table23",
+        "table74",
+        "table78",
+        "table81",
     } <= cards
     # the stems 86 to 106: a field with a type of its own is data, the others are statements
     for file, structures in [
@@ -1613,6 +1677,10 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         ("TwoPrimary23.lean", ["Stem23Two"]),
         ("TwoPrimary45.lean", ["Stem45Two"]),
         ("TwoPrimary71.lean", ["Stem71Two"]),
+        (
+            "TwoPrimaryTwoTowers.lean",
+            ["Stem74Two", "Stem78Two", "Stem81Two"],
+        ),
     ]:
         shown = {
             x.split("#")[1]

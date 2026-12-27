@@ -2517,7 +2517,7 @@ inputs:
       note: 'The 45 Lean lines agree with the literal table. No line of the stems 97 and 98 is open. The differentials from 98 to 97 and from 97 to 96 match line by line. This stem depends on the machine table alone; I found no second source for it in what I read.'
   - id: top-cell-exact
     lean: TopCell.lean#Lifts.two_q
-    used_in: [twoPrimary_stableStem_71, stableStem_71, twoPrimary_stableStem_79, stableStem_79, twoPrimary_stableStem_69, twoPrimary_stableStem_73, twoPrimary_stableStem_77, twoPrimary_stableStem_80, twoPrimary_stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, twoPrimary_stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87, twoPrimary_stableStem_95, twoPrimary_stableStem_98, twoPrimary_stableStem_70, stableStem_70, twoPrimary_stableStem_82, stableStem_82, twoPrimary_stableStem_90, stableStem_90, twoPrimary_stableStem_91, stableStem_91, twoPrimary_stableStem_92, stableStem_92, twoPrimary_stableStem_97, stableStem_97]
+    used_in: [twoPrimary_stableStem_74, twoPrimary_stableStem_78, twoPrimary_stableStem_81, twoPrimary_stableStem_71, stableStem_71, twoPrimary_stableStem_79, stableStem_79, twoPrimary_stableStem_69, twoPrimary_stableStem_73, twoPrimary_stableStem_77, twoPrimary_stableStem_80, twoPrimary_stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, twoPrimary_stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87, twoPrimary_stableStem_95, twoPrimary_stableStem_98, twoPrimary_stableStem_70, stableStem_70, twoPrimary_stableStem_82, stableStem_82, twoPrimary_stableStem_90, stableStem_90, twoPrimary_stableStem_91, stableStem_91, twoPrimary_stableStem_92, stableStem_92, twoPrimary_stableStem_97, stableStem_97]
     kind: standard
     claim: 'An element that comes from the top cell of S/2 is killed by 2.'
     sources:
@@ -3283,3 +3283,116 @@ inputs:
       verdict: confirmed
       read: 'rav.txt Theorems 1.1.13 and 1.1.14 (p. 5), Tables A3.4 (p. 369) and A3.5 (p. 370), extracted text; iwx.txt Table 1, row 71'
       note: 'The odd primes with p - 1 dividing 36 are 3, 5, 7, 13, 19 and 37; the orders are 27, 5, 7, 13, 19 and 37. Neither table has a line for the stem 71, and for the primes from 7 on the first class outside the image of J is in the stem 82. Table 1 has 16*27*5*7*13*19*37.'
+  - id: table-74
+    lean: TwoPrimaryTwoTowers.lean#table74
+    with: []
+    used_in: [twoPrimary_stableStem_74]
+    kind: table
+    claim: 'The lines of the stem 74, and the filtrations 8, 16 and 38, in which every element of the stem comes from the top cell of S/2. The table leaves nothing open in the stems 74 and 75.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 74 and 75'}
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2: (74,8), bases 0 and 1, (74,16) and (74,38), levels 0, 1 and 3'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: x-74
+    lean: TwoPrimaryTwoTowers.lean#Stem74Two.two_x
+    with: [TwoPrimaryTwoTowers.lean#Stem74Two.x, TwoPrimaryTwoTowers.lean#Stem74Two.x_not_mem, TwoPrimaryTwoTowers.lean#Stem74Two.two_x_not_mem]
+    used_in: [twoPrimary_stableStem_74]
+    kind: table and print
+    claim: 'Stem 74: twice an element x on the class that is left in (74,6), in print h_3 (Q_3 + n_1), is in filtration 8 and not in 9, on x_{74,8}.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2: (74,6), base 1, level 9998 to (74,8), base 0'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Lemma 7.35'}
+  - id: y-74
+    lean: TwoPrimaryTwoTowers.lean#Stem74Two.two_y_not_mem
+    with: [TwoPrimaryTwoTowers.lean#Stem74Two.y]
+    used_in: [twoPrimary_stableStem_74]
+    kind: table
+    claim: 'Stem 74: twice an element y on h_0 P h_2 h_6 in (74,7) is on h_0^2 P h_2 h_6 in (74,8).'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2: (74,7) level 9999 to (74,8), base 1'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: xy-74
+    lean: TwoPrimaryTwoTowers.lean#Stem74Two.two_sub_not_mem
+    used_in: [twoPrimary_stableStem_74]
+    kind: table
+    claim: 'Stem 74: the doubles of x and y are on different classes of (74,8), so their difference is not in filtration 9 either.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2: (74,6), base 1, and (74,7): the targets are the bases 0 and 1'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: z-74
+    lean: TwoPrimaryTwoTowers.lean#Stem74Two.two_z
+    with: [TwoPrimaryTwoTowers.lean#Stem74Two.z, TwoPrimaryTwoTowers.lean#Stem74Two.z_mem]
+    used_in: [twoPrimary_stableStem_74]
+    kind: table
+    claim: 'Stem 74: twice an element z on h_2 x_{71,13} in (74,14) is in filtration exactly 16, on d_0 g^3.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2: (74,14), base 0, level 9998 to (74,16), base 0'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: table-78
+    lean: TwoPrimaryTwoTowers.lean#table78
+    used_in: [twoPrimary_stableStem_78]
+    kind: table and print
+    claim: 'The lines of the stem 78, and the filtrations 6, 9 and 13, in which every element of the stem comes from the top cell of S/2. The class h_0^2 t_1 in (78,8), permanent in the table, is hit by the d_3 of x_1 in (79,5), which the table leaves open. This is from print. The other class that the table leaves open into the stem, h_0 e_2 in (80,5), does not concern it.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 78 and 79; (79,5), base 1, level 9997 with target [NULL]'}
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Lemma 5.16: d_3(x_1)'}
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2: (78,6), base 1, (78,9), bases 0 and 1, and (78,13), base 0, level 0'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: u-78
+    lean: TwoPrimaryTwoTowers.lean#Stem78Two.two_u
+    with: [TwoPrimaryTwoTowers.lean#Stem78Two.u, TwoPrimaryTwoTowers.lean#Stem78Two.u_mem, TwoPrimaryTwoTowers.lean#Stem78Two.u_not_mem]
+    used_in: [twoPrimary_stableStem_78]
+    kind: table
+    claim: 'Stem 78: there is an element u on h_1^2 x_{76,6} in (78,8), of filtration exactly 8, with 2u = 0.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2: (78,8), base 0, level 0'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: x-78
+    lean: TwoPrimaryTwoTowers.lean#Stem78Two.two_x
+    with: [TwoPrimaryTwoTowers.lean#Stem78Two.x]
+    used_in: [twoPrimary_stableStem_78]
+    kind: table
+    claim: 'Stem 78: twice an element x on h_0^6 h_4 h_6 in (78,8) is on h_0^7 h_4 h_6 in (78,9), so it is not in filtration 10.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2: (78,8), base 2, level 9999 to (78,9), base 1'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: y-78
+    lean: TwoPrimaryTwoTowers.lean#Stem78Two.two_y
+    with: [TwoPrimaryTwoTowers.lean#Stem78Two.y, TwoPrimaryTwoTowers.lean#Stem78Two.y_mem]
+    used_in: [twoPrimary_stableStem_78]
+    kind: table and print
+    claim: 'Stem 78: twice an element y on e_0 A'' in (78,10) is in filtration exactly 13, on M Delta h_1^2 h_3.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2: (78,10), base 1, level 9997 to (78,13), base 0'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Lemma 7.37'}
+  - id: table-81
+    lean: TwoPrimaryTwoTowers.lean#table81
+    used_in: [twoPrimary_stableStem_81]
+    kind: table
+    claim: 'The lines of the stem 81, and the filtrations 5, 7, 8, 11, 13, 40 and 41, in which every element of the stem comes from the top cell of S/2. The table leaves nothing open in the stems 81 and 82 that concerns these lines.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 81 and 82'}
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2: (81,5), base 1, (81,7), (81,8), (81,11), (81,13), (81,40), (81,41), levels 0 and 1'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: tower-81
+    lean: TopCell.lean#Hypotheses.tower
+    used_in: [twoPrimary_stableStem_81]
+    kind: table
+    claim: 'Stem 81: the multiplications by 2 from the filtration 3 to 4 to 5, on h_2 h_4 h_6.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2: (81,3) and (81,4), level 9999'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: w-81
+    lean: TwoPrimaryTwoTowers.lean#Stem81Two.two_w
+    with: [TwoPrimaryTwoTowers.lean#Stem81Two.w, TwoPrimaryTwoTowers.lean#Stem81Two.w_mem]
+    used_in: [twoPrimary_stableStem_81]
+    kind: table
+    claim: 'Stem 81: twice an element w on Delta^2 p in (81,12) is in filtration exactly 13.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2: (81,12), level 9999 to (81,13), base 0'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
