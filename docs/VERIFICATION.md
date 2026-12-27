@@ -822,3 +822,8 @@ Each argument of our own named here was read by a second instance of Claude with
 - `mimura_toda_1964_sp_3_4`, `sp_3_to_5_elements_to_24`, `mimura_toda_1964_symplectic_misprints`. Mimura–Toda, Homotopy groups of symplectic groups (1964), pp. 251–273, all as rendered, with the proofs: the table (p. 252), Theorem 2.2 (p. 256), §§3–5, Lemma 5.3. All 141 groups compared by a program. A second instance of Claude listed the generators again from pp. 256–268 before opening the entry: no difference.
 - `sp_4n_plus_2_even`, `sp_4n_plus_2_odd`, `sp_4n_plus_3`, `sp_4n_plus_4_odd`. Harris 1963, the tables on pp. 174–175, as rendered; statements only, the proofs were not read.
 - `oguchi_1964_5_2_epsilon`. Ôguchi 1964, pp. 66–67, 85–103 and 107, as rendered. **The corrected relations are our conclusion**, unrefereed; the second reader derived the same three first. An earlier paper of Ôguchi (1963), quoted there, was not available.
+
+## Log, 2026-12-27 (Claude: groups that rested on Mahowald's table of 1967)
+
+- `c2_stable_pi_15_12`, `_16_12`, `_17_12`, `mahowald_1967_so_metastable`, `so_metastable_stunted_projective`. The basis is now our own computation of $\pi_{n+k}(P_n)$ (`research/stunted-projective-groups.md`, §§2, 3 and 6), unrefereed; Mahowald 1967, Table 4.1, is a confirmation. A second instance of Claude followed steps 20 to 25 (step 26 there), computed Ext again with the Λ-algebra in part of the range, and compared the differentials with 40 $C_2$-stems of the atlas. Not derived by hand: the differentials for $n=23$ to $37$. Guillou–Isaksen, Figure 14.5 (v1, pp. 95–97), as rendered.
+- `mahowald_image_of_j_nonvanishing`: only the roles of the citations changed; nothing read anew.
