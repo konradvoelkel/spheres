@@ -775,3 +775,8 @@ The checksums are the first 16 digits of SHA-256. The notebooks are scans of han
 
 - **Read by scripts:** the rows of the data set of Lin, Wang and Xu named in the entries, for the sphere and the cofibres of 2, η, ν and σ. **Read in the text layer:** Ravenel 2003, Tables A3.4 and A3.5, pp. 369–370, for stem 105.
 - **Ours, unrefereed:** the group in 105, the $\mathbb{Z}/4$ in 106, the lists, and five ranges (`research/stems-push.md` §§18 to 21). A second instance of Claude built each argument again with a program of its own. For 105 it replaced the last step by a shorter one. The reduction of stem 98 to three differentials holds in one direction only and is used in that direction.
+
+## Log, 2026-12-27 (Claude: a sharper count for the ranges of the stems 91 to 173)
+
+- **`data/ext/stem-ranges-lwx-2.json`**, no entry: 19 lower ends rise, no upper end moves. No source was read again; the inputs are those of the logs above. The rule is in `research/stem-bounds.md` §6, ours and unrefereed. Two programs, written apart by the same instance of Claude, give the same 83 ranges.
+- **A test corrected.** The blind test described there withheld differentials only, and so did not test the lower end. It now also calls permanent classes undetermined: 2640 cases to stem 90, none wrong.

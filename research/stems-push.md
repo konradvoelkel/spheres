@@ -354,7 +354,7 @@ And $g^6$ (120,24) is not hit: $\bar\kappa^6\ne0$ (Behrens, Hill, Hopkins and Ma
 (b) The $d_4$ in the cofibres of 2 and σ are machine rows of LWX.
 *What would refute it:* a differential onto one of the classes of the table.
 
-**Added on 2026-12-27** (Konrad's word of that day; ours, unrefereed, read by a second instance of Claude with a program of its own): 7 to 9 in stem 112, 7 to 10 in 113, 3 to 9 in 121, 16 to 24 in 127 and 9 to 20 in 128.
+**Added on 2026-12-27** (Konrad's word of that day; ours, unrefereed, read by a second instance of Claude with a program of its own): 7 to 9 in stem 112, 7 to 10 in 113, 3 to 9 in 121, 16 to 24 in 127 and 9 to 20 in 128. The sharper count of the same day (`stem-bounds.md` §6) gives 5 to 10 in 117, 7 to 9 in 121 and 10 to 20 in 128 from the same inputs.
 - *112, 113.* In the complex CW_2_A_eta of LWX $d_6(x_{113,10})$ contains $x_{112,16}$. So $x_{113,10}$ supports a differential, and each of the two stems loses a class at the upper end.
 - *121.* $d_4(d_0x_{107,12})$ contains $x_{120,20}$ (above), so $d_0x_{107,12}$ (121,16) does not survive: the upper end falls to 9.
 - *128, lower end.* Both classes of (128,11) are permanent: the rule excludes $d_7$ onto $h_1x_{126,17}$ and $d_8$ onto $h_1x_{126,18}$ (weights), and $d_{10}$ onto (127,21). In $C\tau$ no differential arrives at $x_{128,18}$ (weight 65), $x_{128,20}$ and $h_1x_{127,16}$ (weight 66), so stem 129 does not hit them. The count then gives $2^9$.
