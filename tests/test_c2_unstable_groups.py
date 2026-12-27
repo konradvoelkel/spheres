@@ -29,6 +29,9 @@ def window() -> list[tuple[int, int, int, int, c2.Group]]:
 
 def earlier(p: int, q: int, a: int, b: int) -> c2.Group | None:
     """The value from §§1 to 15 or from elsewhere."""
+    if (p, q, a, b) == (3, 2, 3, 2):
+        # `c2_degree_fixed_circle`, an item that `known` leaves out
+        return [0, 0]
     g = c2.cell(p, q, a, b, pi)
     if g is None:
         g = above.cell(p, q, a, b, pi)
