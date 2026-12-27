@@ -794,7 +794,7 @@ Each argument of our own named here was read by a second instance of Claude with
 ## Log, 2026-12-26 (Claude: the Adams spectral sequence over C₂)
 
 - `c2_stems_adams`, `data/ext/c2-adams-2.json`. Guillou–Isaksen, arXiv 2404.14627v1, read as rendered: Propositions 3.6, 3.7 (p. 10), 8.1 (p. 27), 11.4 (p. 45), Theorems 11.7 (p. 46), 11.10 (p. 49), 11.14 (p. 51), §12 (p. 52), 12.6 with Table 12.1 (pp. 54–55), 13.1 with Table 13.1 (pp. 57–58), 13.11 with Table 13.2 (p. 60), Figure 14.5 (pp. 91–98): statements, proofs only in part. Landweber 1969, Theorem 2.2 (pp. 125–126), from the earlier reading; Heller–Ormsby, arXiv 1401.4728v3, Lemma 2.9.
-- **The groups are our conclusion**, unrefereed. A second instance of Claude found all 15 right, with a second proof (`research/ext-c2-groups.md`, §7); $(20,15)$, $(21,15)$ and $(22,16)$ rest on a step of ours over $\mathbb{R}$ (`research/ext-r-groups.md`, step (d)).
+- **The groups are our conclusion**, unrefereed. A second instance of Claude found all 15 right, with a second proof (`research/ext-c2-groups.md`, §7); $(20,15)$, $(21,15)$ and $(22,16)$ have a proof by elements on cells (§8 E there), without step (d) of `research/ext-r-groups.md`.
 - `guillou_isaksen_table_12_1_c_0`: Tables 12.1 (p. 55) and 13.2 (p. 60), as rendered.
 
 ## Log, 2026-12-26 (Claude: after works of Frederick R. Cohen)
@@ -958,3 +958,9 @@ The checksums are the first 16 digits of SHA-256.
 - **Barratt's conjecture** (`exponents`, problem `barratt_order_of_the_identity`): three preprints, `a2ba8ce7d499bebe` pp. 1–3, `021dfa02500e399d` pp. 1–4, `a834a09a20307e6a` pp. 1–2. No proof was checked; the Lean code was not looked at.
 - **Which groups suffice** (`from-unstable-to-stable`): Čadek–Crabb, arXiv v2 (`96563f48f59c214b`), pp. 2 and 3 on page images.
 - **Errata** `wu_2009_words_for_eta`, `ivanov_mikhailov_wu_2017_normal_subgroup` (`6d3364bf5295261c`, pp. 2 and 16), `li_pan_wu_2023_quaternionic_cohomotopy` (`461695766388f19f`, p. 11), `cadek_crabb_2006_first_james_number`: on page images of the arXiv versions; the journal versions were not seen.
+- `mahowald_1967_table_4_1_misprints`. Mahowald 1967, Table 4.1 (p. 6), as rendered; the entry at $k=8$, column 8, computed with `scripts/tables/stunted_projective.py` for $n=16$ and $n=24$.
+
+## Log, 2026-12-27 (Claude: five $C_2$-stable groups by stunted projective spectra)
+
+- `c2_stems_on_cells`. Isaksen–Wang–Xu, arXiv 2001.04511v3: Table 10, rows $(3,2)$ and $(16,9)$ (p. 116), Table 15, row $(23,6,13)$ (p. 125), Table 18, row $(21,5,11)$ (p. 127); Guillou–Isaksen, arXiv 2404.14627v1, Table 12.1 (p. 55); Beaudry et al., arXiv 2212.07858v3, Lemma 11.6 (pp. 54–55); Mahowald 1967, Table 4.1, rows 18, 19, 21, 22, 23 (p. 7) and p. 12, which agrees in all five places. All as rendered; statements only, except Lemma 11.6. Table 1 of Isaksen–Wang–Xu (p. 5): the second reader had only its text.
+- **The groups are our conclusion**, unrefereed (`research/ext-c2-groups.md`, §8). A second instance of Claude derived all five before opening the argument and found no fault in its steps. The last page itself, which both use, is ours too.
