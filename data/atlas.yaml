@@ -74321,6 +74321,7 @@ errata:
     atlas_choice: >-
       Theorem 1.6, on the nonzero groups of $S^n$, $n\equiv3,5\pmod8$, is derived from 1.5 with the same range. The atlas has a proof of its own that does not use 1.5, and that nobody has refereed (`research/nonzero-groups-odd-spheres.md`).
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 66–70, 98–100 and 106–108 and the correction of 1984 read; the proofs were not checked'}
+    added: '2026-12-27'
   - id: james_1971_lemma_5_5
     kind: error
     title: 'James 1971, Lemma 5.5: $D^4=0$ fails on $S^2$'
