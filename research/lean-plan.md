@@ -218,11 +218,6 @@ of the build before stating 1,864 and 5,100 classes.
 - **The forgetful map in other weights.** `EquivariantForget.lean` splits $\pi^{C_2}_{s,0}\cong\pi_s\oplus\pi^{C_2}_{s+1,1}$ for $s\ge0$, so the cells `s1_w0` and
   `s2_w1` of Araki and Iriye say the same, and so do `s2_w0` and `s3_w1`, up to the known stem. Missing for both: $\pi^{C_2}_{2,1}\cong\mathbb{Z}/2\oplus\pi_1$, in other words
   the stable stem $\pi_1$ of $\mathbb{RP}^\infty_+$.
-- **`s1_w2`, $\pi^{C_2}_{1,2}=0$** (by hand, not in Lean): at the edge of the equivariant suspension theorem $\pi_{p+1}(S^p)=\mathbb{Z}/2$ maps onto the group, and its generator is the
-  image of η under the fibre inclusion. The equivariant Hopf map $S^{1+2\sigma}\to S^{1+\sigma}$ has underlying class η, so by naturality this image is the Hopf map
-  composed with a class of $\pi^{C_2}_{0,1}=0$. Missing: that Hopf map, its underlying class, the naturality. $\pi^{C_2}_{2,3}=0$ is the same with $\eta^2$.
-- **$\pi^{C_2}_{2,4}\cong(\mathbb{Z}/2)^2$**: `c2StablePi_two_four` gives $\mathbb{Z}/2$ times a kernel; left is that $\pi_{p+2}(S^p)$ injects. The sufficient condition of
-  `EquivariantStemOne.lean` fails here ($[\Sigma^p\mathbb{RP}^2,S^p]\cong\mathbb{Z}/4$ with image $\mathbb{Z}/2$); it needs that the top cell of $\mathbb{RP}^3$ splits off stably (by hand).
 - **The stable underlying map** $\pi^{C_2}_{s,w}\to\pi^s_s$, in this order: (1) the sign suspension for $b=0$: `repCube 0` is the south pole; show `smash 0 0 0 1 (southPole, c) = c`
   coordinatewise (`dep = 2`, `den = 4`), so `signCubeSmash 0 = repCube 1`; (2) the two permutations act by $\pm1$: `permSphere (signPerm p q)` has degree
   $(-1)^{p-q}$, but acts by a sign only stably, since $(-\iota)\circ\alpha=-\alpha+[\iota,\iota]\circ H(\alpha)$; `congrEquiv (trivRot a b)` is $(-1)^b$ for $n\ge2$;

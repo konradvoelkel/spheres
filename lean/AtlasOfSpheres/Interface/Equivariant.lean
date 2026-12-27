@@ -14,6 +14,7 @@ import AtlasOfSpheres.Theory.Equivariant.EquivariantSignDegree
 import AtlasOfSpheres.Theory.Equivariant.EquivariantStemOne
 import AtlasOfSpheres.Theory.Equivariant.EquivariantRational
 import AtlasOfSpheres.Theory.Equivariant.EquivariantForget
+import AtlasOfSpheres.Theory.Equivariant.EquivariantHopf
 
 /-!
 # The notions of the `C₂`-equivariant atlases
