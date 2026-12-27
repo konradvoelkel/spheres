@@ -164,6 +164,18 @@ $$
 
 so on $S/8$ for $n=1$, on $S/32$ for $n=2$, on $S/64$ for $n=3$. The reason is a picture. Every obstruction to the product can be given a place in the [Adams chart](/notes/reading-an-ext-chart/) of $S/2^q$. For large $q$ all these places lie above the line of slope $1/2$, where the chart is empty [@Burklund2022Moore, Theorem 3.1 and Figure 1, pp. 6–7]. In stable homotopy itself the obstruction groups are not zero; only the row in which the obstruction must appear shows that it vanishes.
 
+**With quadratic forms** the question can be asked for more than numbers. In motivic homotopy theory one can divide the sphere by any quadratic form $\alpha$, or by a power of $\eta$. Over a field of characteristic 0 Röndigs found [@Rondigs2019Moore, Theorems 5.3 and 5.4, Lemmas 5.5 and 5.7, pp. 9–11]:
+
+| divide by | is there a product with unit? |
+|---|---|
+| a form of rank $2,6,10,\dots$ | no |
+| $\langle1\rangle+\langle-1\rangle+\langle1\rangle+\dots$ ($n$ terms) | yes, if $n\not\equiv2$ mod 4 |
+| $\eta$ | no |
+| $\eta^2,\eta^3,\dots$ | yes |
+| any square $\alpha^2$ | yes |
+
+A rank divisible by 4 is not enough. Take two times $\langle1\rangle$ and eleven hyperbolic planes, a form of rank 24. Over $\mathbb{R}$ there is no product, because on real points the hyperbolic planes disappear and the form becomes the number 2. When $\sqrt{-1}$ is added to the field, the same form becomes 24, and there is a product [@Rondigs2019Moore, p. 10].
+
 The formula with $\eta$ is more than a remark about the sphere. In any homotopy theory that is made from spaces or spectra, every object $A$ has a map $\eta\colon\Sigma A\to A$ with $2\eta=0$, and twice the identity of $A/2$ is $i\eta\pi$ [@MuroSchwedeStrickland2007, Proposition 15, p. 8]. For complexes of abelian groups one can take $\eta=0$. Muro, Schwede and Strickland found a system that satisfies all the usual axioms for exact triangles and has no such $\eta$: the free modules over $\mathbb{Z}/4$, with the triangle in which all three maps are multiplication by 2. So it comes from no homotopy theory at all.
 
 ## Over the complex numbers

@@ -93,10 +93,37 @@ $$
 
 [@AndrewsMiller2017, Corollary 9.2.2, p. 18 of the author's version]. In (stem, filtration, weight) the class $v_1^4$ has degree $(8,4,4)$ and $v_n$ has degree $(2^{n+1}-2,1,2^n-1)$. The differentials $d_2v_{n+1}=v_n^2h_1$ for $n\geq2$ remove almost everything [@AndrewsMiller2017, Theorem 9.4.1, p. 25]. What stays is $v_1^4$, which becomes $\mu$, and $v_2$, which becomes $\sigma$, each up to a power of $h_1$, and the differential on $v_3$ gives $\sigma^2=0$.
 
+**Where do the $v_n$ come from?** Some class of Ext over $\mathbb{C}$ must become $v_n$ when $h_1$ is inverted, up to a power of $h_1$. Isaksen, Kong, Li, Ruan and Zhu found the one in the lowest stem [@IsaksenKong2025, Propositions 2.7 and 2.8, p. 5]. For $n\geq3$ it lies in stem $5\cdot2^{n-1}-3$ and is called $e_0g^k$ with $k=2^{n-3}-1$:
+
+| | $v_2$ | $v_3$ | $v_4$ | $v_5$ | $v_6$ |
+|---|---|---|---|---|---|
+| class | $c_0$ | $e_0$ | $e_0g$ | $e_0g^3$ | $e_0g^7$ |
+| (stem, filtration, weight) | $(8,3,5)$ | $(17,4,10)$ | $(37,8,22)$ | $(77,16,46)$ | $(157,32,94)$ |
+
+The name is misleading. Over $\mathbb{C}$ there is no class $g$ of which these would be multiples; only $\tau g$ exists. In topology $e_0g^k$ exists for all $k$. The class over $\mathbb{C}$ with the weight $12k+10$ that the name promises exists only for $k=0,1,3,7,15,\dots$ [@IsaksenKong2025, pp. 1–2]. For the other $k$ the weight is one less. Our table reaches $k=10$, and there it is so.
+
+One well-known differential can be read off: $e_0$ is $h_1^3v_3$ and $d_0$ is $h_1^2v_2^2$, so $d_2v_3=v_2^2h_1$ becomes $d_2(e_0)=h_1^2d_0$.
+
 Our [table of Ext over $\mathbb{C}$](/ext/motivic-c/) knows nothing of this formula, and one can compare. In the stems 1 to 134 and in every filtration $f\geq\frac12s+1$ the table has as many classes as the ring has monomials, in every weight. Just below this line it no longer fits: the class $h_0h_2$ in stem 3 is killed by $h_1$. The comparison is ours.
 
 Over other fields of characteristic $\neq2$ the Witt ring takes the place of $\mathbb{Z}/2$. [Stem 0](/notes/eta_inverted_sphere/) is $W(k)$. Localized at 2, the stems $4n-1$ and $4n$ with $n\geq1$ are the cokernel and the kernel of $8n$ on
 $W(k)_{(2)}$, and the other positive stems vanish [@BachmannHopkins2020EtaPeriodic, Theorem 8.1]. This is [much like the K(1)-local sphere](/notes/beyond_eta_periodic_stems/).
+
+**In characteristic 2** the pattern is different. There the forms of the Witt ring $W(k)$ are symmetric bilinear forms, and Röndigs found in 2026 [@Rondigs2026Integers, Theorem 5.7, p. 20]
+
+$$
+\pi_*(\mathbb{1}_k[\eta^{-1}])=W(k)[\eta^{\pm1},\tilde\alpha,\sigma]/(\sigma^2),
+$$
+
+with $\tilde\alpha$ in stem $m=2$ and $\sigma$ in stem 3. So the group is $W(k)$ in every stem $m\geq0$ except $m=1$:
+
+| $m$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| $k=\mathbb{C}$ | $\mathbb{Z}/2$ | 0 | 0 | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | 0 | 0 | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ |
+| $k=\overline{\mathbb{F}}_2$ | $\mathbb{Z}/2$ | 0 | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ |
+| generator over $\overline{\mathbb{F}}_2$ | $1$ | | $\tilde\alpha$ | $\sigma$ | $\tilde\alpha^2$ | $\tilde\alpha\sigma$ | $\tilde\alpha^3$ | $\tilde\alpha^2\sigma$ | $\tilde\alpha^4$ |
+
+Between two algebraically closed fields nothing in the forms differs; the characteristic alone does it. (The paper is a preprint, and its proof of this theorem is short.)
 
 This spectrum sees a class of the sphere only if no power of $\eta$ kills it. Over $\mathbb{C}$, after completion at 2, multiplication by $\eta$ is an isomorphism
 for $w>\frac35s+1$ [@GheorgheIsaksen2016, Theorem 4.8]. It does not lead out of this region, so there the two agree (our step).

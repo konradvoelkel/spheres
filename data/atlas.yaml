@@ -27,9 +27,9 @@ atlases:
     kind: eta_periodic
     path: eta-periodic
     description: >-
-      Homotopy groups $\pi_m(\mathbb{1}_k[\eta^{-1}])$ of the $\eta$-periodic motivic sphere over a field of
-      characteristic $\neq2$; with $\eta$ inverted, $\pi_{s,w}$ depends only on the Milnor–Witt stem $m=s-w$.
-    bases: [perfect_field, char0_field, C, R, number_field, F_q]
+      Homotopy groups $\pi_m(\mathbb{1}_k[\eta^{-1}])$ of the $\eta$-periodic motivic sphere over a
+      field; with $\eta$ inverted, $\pi_{s,w}$ depends only on the Milnor–Witt stem $m=s-w$.
+    bases: [perfect_field, char0_field, C, R, number_field, F_q, char2_field]
     display: {m_min: -1, m_max: 24}
   - id: classical_unstable
     label: Classical, unstable
@@ -8120,6 +8120,26 @@ references:
       Which classes of the stems are seen by the height 2 analogue of real K-theory for $C_4$ (Theorem 9.8, p. 46).
     read: >-
       Read as arXiv v2: p. 47.
+  - id: BlumbergMandellYuan2023
+    type: preprint
+    authors: [Andrew J. Blumberg, Michael A. Mandell, Allen Yuan]
+    title: 'Chromatic convergence for the algebraic K-theory of the sphere spectrum'
+    year: 2023
+    arxiv: '2110.03733'
+    contains: >-
+      The fibre of the map from $K(\mathbb{S})$ to the limit of its chromatic localizations (Theorems 1.6 to 1.8, pp. 2 and 3) and open questions on the telescopic version (pp. 3 and 4).
+    read: >-
+      Read as arXiv v2: pp. 2 to 4.
+  - id: IsaksenKong2025
+    type: preprint
+    authors: [Daniel C. Isaksen, Hana Jia Kong, Guchuan Li, Yangyang Ruan, Heyi Zhu]
+    title: 'A sparse periodic family in the cohomology of the $\mathbb{C}$-motivic Steenrod algebra'
+    year: 2025
+    arxiv: '2504.16220'
+    contains: >-
+      Which of the classes $e_0g^k$ exist over $\mathbb{C}$ with weight $12k+10$, and what they become when $h_1$ is inverted.
+    read: >-
+      Read as arXiv v1: pp. 1, 2, 5 and 6.
   - id: HuangWuYang2026
     type: preprint
     authors: [Ruizhi Huang, Jie Wu, Juxin Yang]
@@ -9181,6 +9201,24 @@ rules:
     added: '2026-12-05'
     exponent: {bound: unnamed, depends_on: [m, w]}
     localization: {kind: inversion, at: char}
+  - id: rondigs_eta_periodic_char2_negative
+    atlas: eta_periodic
+    title: The η-periodic sphere is connective in characteristic $2$
+    kind: vanishing
+    where: m < 0
+    base: {id: char2_field}
+    status: proved
+    statement: >-
+      $\pi_m(\mathbb{1}_F[\eta^{-1}])=0$ for $m<0$ over every field $F$ of characteristic $2$.
+    techniques: []
+    citations:
+      - {ref: Rondigs2026Integers, locator: 'Theorem 5.7 (v2, p. 20)', note: 'the ring W[η^±1, α̃, σ]/(σ²) has no monomials in negative stems'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'read on the page image; see the family rondigs_eta_periodic_char2'
+    added: '2026-12-27'
   - id: bh_eta_periodic_negative
     atlas: eta_periodic
     title: The η-periodic sphere is connective
@@ -20677,6 +20715,60 @@ families:
           under narrower hypotheses (char k ≠ 2, −1 a sum of four squares, cd k < ∞): π_{m+nα}(η⁻¹S) ≅ W(k) for m ≥ 0, m ≡ 0, 3 (mod 4), and 0 otherwise, as a ring W(k)[η^±1, σ, μ]/(σ²), |σ| = 3+4α, |μ| = 4+5α; the groups over k, by the α₁-periodic slice spectral sequence. For such k, W(k) is 2-primary torsion killed by 8 (level ≤ 4; standard, not read here), so Theorem 8.1 gives the same: W[1/2] = 0 in stems ≡ 1, 2 (mod 4). Earlier (2019) than Bachmann–Hopkins, by another method
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-05'}
     added: '2026-12-05'
+  - id: rondigs_eta_periodic_char2
+    atlas: eta_periodic
+    title: 'Characteristic $2$: Witt sheaves in all stems but 1'
+    params: [m]
+    where: m == 0 or m >= 2
+    source: {m: m}
+    base: {id: char2_field}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {sheaf: W}
+    statement: >-
+      Over a field $F$ of characteristic $2$ the $\eta$-periodic homotopy sheaves form the ring $W[\eta^{\pm1},\tilde\alpha,\sigma]/(\sigma^2)$ with $\tilde\alpha$ in stem 2 and $\sigma$ in stem 3. So $\pi_m(\mathbb{1}_F[\eta^{-1}])\cong W$ for $m=0$ and for every $m\geq2$. Here $W$ is the sheaf of Witt rings of symmetric bilinear forms.
+    sketch: >-
+      The stem $m=2a$ has the generator $\tilde\alpha^a$, the stem $m=2a+3$ the generator $\tilde\alpha^a\sigma$. Together these are all $m\geq0$ except 1, each once.
+    techniques: []
+    citations:
+      - {ref: Rondigs2026Integers, locator: 'Theorem 5.7 (v2, p. 20)', note: 'the ring W[η^±1, α̃, σ]/(σ²), with α̃ in π_(2+(2)) and σ in π_(3+(4))'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Theorem 5.7 and its proof read on the page image. A preprint; the proof is short and rests on Lemma 5.6 and on
+        a comparison with the complex numbers. The reading by Milnor–Witt stems is the atlas's.
+    added: '2026-12-27'
+  - id: rondigs_eta_periodic_char2_zero
+    atlas: eta_periodic
+    title: 'Characteristic $2$: nothing in stem 1'
+    params: [m]
+    where: m == 1
+    source: {m: m}
+    base: {id: char2_field}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      Over a field $F$ of characteristic $2$, $\pi_m(\mathbb{1}_F[\eta^{-1}])=0$ for $m=1$.
+    sketch: >-
+      The ring $W[\eta^{\pm1},\tilde\alpha,\sigma]/(\sigma^2)$ has no monomial in stem 1.
+    techniques: []
+    citations:
+      - {ref: Rondigs2026Integers, locator: 'Theorem 5.7 (v2, p. 20)', note: 'the ring W[η^±1, α̃, σ]/(σ²), with α̃ in π_(2+(2)) and σ in π_(3+(4))'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Theorem 5.7 and its proof read on the page image. A preprint; the proof is short and rests on Lemma 5.6 and on
+        a comparison with the complex numbers. The reading by Milnor–Witt stems is the atlas's.
+    added: '2026-12-27'
   - id: bh_eta_periodic_over_c
     atlas: eta_periodic
     title: Over $\mathbb{C}$, $\mathbb{Z}/2$ in stems $\equiv0,3\pmod4$
@@ -55611,6 +55703,22 @@ notes:
       note: "Statements read in the text layer, pp. 188–193 of the article and pp. 3, 29, 38 of the second preprint also on the page images (pp. 156, 189). The bidegrees in the atlas's indexing are the atlas's translation. Checked against the atlas: $\\pi_{10,6}(S^{6,3})=0$ over perfect fields (`afw_pi_10_6_of_s_6_3`), and over $\\mathbb{C}$ the groups $\\pi_{5,3}$ and $\\pi_{6,4}$ of $S^{3,2}$ are $\\mathbb{Z}/2$ and $\\mathbb{Z}/12$. The long homotopies and diagrams of the proofs were not checked; the reason given for minimality ($\\eta_4\\nu_5$, $\\nu_5\\eta_8$) is the atlas's, from Toda's tables."
     discovered: 2024
 problems:
+  - id: telescopic_convergence_of_the_sphere
+    title: Is the sphere the limit of its telescopic localizations?
+    status: open
+    statement: >-
+      Let $L_n^f$ be the finite localizations, which are made with telescopes. Is $\mathbb{S}_{(p)}\to\lim_nL_n^f\mathbb{S}$ an isomorphism on homotopy groups, at least in high degrees? For the chromatic localizations $L_n$ this is a theorem of Hopkins and Ravenel, in all degrees.
+    history:
+      - {date: 1992, event: 'the chromatic version, by Hopkins and Ravenel', ref: Ravenel1992Orange, locator: 'Theorem 7.5.7'}
+      - {date: 2023, event: 'Blumberg, Mandell and Yuan call the telescopic version not known, and out of reach for K(S); the sphere is a summand of the limit', ref: BlumbergMandellYuan2023, locator: 'arXiv v2, p. 4'}
+    about: [atlas: classical_stable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Pages 3 and 4 of arXiv v2 read on the page images. We did not search for later work.
+    added: '2026-12-27'
   - id: weights_and_the_motivic_sign
     title: Even weights and the motivic sign
     status: open
@@ -56460,6 +56568,50 @@ problems:
         pp. 1 and 2 of arXiv v1 read on the page images.
     added: '2026-12-27'
 errata:
+  - id: isaksen_kong_2025_periodic_family
+    kind: misprint
+    title: 'Isaksen–Kong–Li–Ruan–Zhu 2025: which class becomes vₙ'
+    statement: >-
+      The introduction says twice that $e_0g^{2^n-1}$ becomes $v_{n-2}$ when $h_1$ is inverted. By degree, and by Proposition 2.8 of the same paper, it becomes $v_{n+3}$.
+    correction:
+      ref: IsaksenKong2025
+      place: 'arXiv v1, p. 2, the section on $h_1$-localization, two places'
+      printed: '$e_0g^{2^n-1}$ maps to $v_{n-2}$'
+      correct: '$e_0g^{2^n-1}$ maps to $v_{n+3}$, or $e_0g^{2^{n-3}-1}$ maps to $v_n$'
+    sources:
+      - {ref: IsaksenKong2025, locator: 'arXiv v1, p. 2 and Proposition 2.8 (p. 5)', says: 'the class in degree $(2^{n-3}-1)\cdot(20,4,12)+(17,4,10)$ maps to $v_n$, up to powers of $h_1$'}
+    resolution:
+      state: resolved
+      text: >-
+        For $n=0$ the class is $e_0$ in degree $(17,4,10)$, and $h_1^3v_3$ has this degree, while there is no $v_{-2}$. In general $h_1^{2^{n+2}-1}v_{n+3}$ has the degree of $e_0g^{2^n-1}$.
+      by:
+        - {ref: IsaksenKong2025, locator: 'arXiv v1, Proposition 2.8 (p. 5)'}
+      basis: source
+    atlas_choice: 'The [essay on $\eta$](/notes/eta-is-not-nilpotent/#what-the-periodic-atlas-shows) has a table with the degrees.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 2, 5 and 6 of arXiv v1 on the page images; degrees recomputed in tests/test_periodic_classes.py'}
+    added: '2026-12-27'
+  - id: beaudry_2017_d3_alpha_family
+    kind: misprint
+    title: 'Beaudry 2019: the differential d₃ on α₁'
+    statement: >-
+      In the list of the differentials $d_3(\alpha_{i/j})$ the first line is $\alpha_1^4$ for $i=j=1$. The class $\alpha_1$ detects $\eta$ and has no differential. The line belongs to $i=3$, $j=1$, and it is then a case of the second line.
+    correction:
+      ref: Beaudry2017AlphaFamily
+      place: 'arXiv v1, p. 4, the display for $d_3(\alpha_{i/j})$, first line'
+      printed: '$\alpha_1^4$ for $i=j=1$'
+      correct: '$\alpha_1^4$ for $i=3$, $j=1$'
+    sources:
+      - {ref: Beaudry2017AlphaFamily, locator: 'arXiv v1, p. 4', says: 'the second line: $\alpha_1^3\alpha_{4k+1}$ for $i=4k+3$, $j=1$'}
+    resolution:
+      state: resolved
+      text: >-
+        By degree. The class $\alpha_i$ lies in stem $2i-1$, and $\alpha_1^4$ in stem 4, so the source must lie in stem 5, which gives $i=3$. The second line with $k=0$ says the same.
+      by:
+        - {ref: Beaudry2017AlphaFamily, locator: 'arXiv v1, p. 4'}
+      basis: source
+    atlas_choice: 'In the atlas $\eta$ is an element of the first stem, and $\eta^4=0$ by this differential.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 4 of arXiv v1 on the page image; the published version was not seen'}
+    added: '2026-12-27'
   - id: greenlees_quigley_2022_orientations
     kind: error
     title: 'Greenlees–Quigley 2022: orientations for three groups of order 4 to 2p'

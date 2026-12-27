@@ -891,3 +891,13 @@ The checksums are the first 16 digits of SHA-256. All cited pages were read on p
 - **The primes of the stable homotopy category**, the circle: Greenlees, arXiv 1706.07868 (`b8862273e2f99d30`), p. 4.
 - **The motivic sign** and the problem `weights_and_the_motivic_sign`: Dugger–Dundas–Isaksen–Østvær, arXiv 2212.03938 (`cdc74f3a95a71e8e`), pp. 4 and 5.
 - **Errata** `greenlees_quigley_2022_orientations`, `greenlees_2025_fixed_dimensions`, `hill_hopkins_ravenel_2017_nu_cubed` (arXiv 1502.07611v2, `e85c76f821445ea3`, p. 47).
+
+## Log, 2026-12-27 (Claude: recent motivic and chromatic papers)
+
+The checksums are the first 16 digits of SHA-256. All cited pages were read on page images.
+
+- **Families** `rondigs_eta_periodic_char2`, `rondigs_eta_periodic_char2_zero` and the rule `rondigs_eta_periodic_char2_negative`: Röndigs, arXiv 2610.03069v2 (`8f387a9449c17891`), Lemma 5.6 to Theorem 5.8, pp. 19 and 20. The theorem names the ring; the list by stems is ours. The proof compares with the complex numbers, where the generator of the polynomial part lies in stem 4 and not in stem 2; we did not follow this step in detail.
+- **η is not nilpotent**: Isaksen–Kong–Li–Ruan–Zhu, arXiv 2504.16220v1 (`77bc9f0109c31236`), pp. 1, 2, 5 and 6. The weights for $k\leq10$ are compared with our table of Ext in `tests/test_periodic_classes.py`, by degree only. The remark on $d_2(e_0)$ is ours.
+- **Toda brackets**, dividing by forms: Röndigs, arXiv 1910.00834v1 (`0add9c3358b6b17c`), pp. 9–11. The explanation with real points is ours.
+- **From the sphere to the integers** and the problem `telescopic_convergence_of_the_sphere`: Blumberg–Mandell–Yuan, arXiv 2110.03733v2 (`815cef3839ab90c3`), pp. 2–4. The table of negative groups is ours, from the K-groups of the integers.
+- **Errata** `isaksen_kong_2025_periodic_family`; `beaudry_2017_d3_alpha_family` (arXiv 1712.09083v1, `3d4c7649b82acff6`, p. 4).
