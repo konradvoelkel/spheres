@@ -74,7 +74,7 @@ Choices made with the code on 2026-12-18:
 | C4 | Our own exporter for the page of an argument, not LeanArchitect; look at Verso Blueprint again when it has a licence. The page type "Proof" is not on the public site yet | LeanArchitect ignores docstrings and has to be imported |
 | C8 | A quotient $A/n$ inside a value completed at $p$ is read as it stands ($K^M_2/8$) | `_killed` in `scripts/atlas/lean_terms.py` |
 | C9 | Two completed items carry the bound on `cd` for all primes, where the source needs one prime | the statements are weaker than the theorem, not wrong |
-| C10 | $q$ for a $p$-adic field is the number of elements of the residue field of its valuation ring (Konrad, 2026-12-21) | not built (§3.1) |
+| C10 | $q$ for a $p$-adic field is the number of elements of the residue field of its valuation ring (Konrad, 2026-12-21) | `residueOrder` in `Theory/Foundations/PadicFields.lean` |
 | C11 | CI checks a pull request with `LANE=1` | `.github/workflows/ci.yml` |
 | C13 | `theorem` is a step on the page of an argument, `lemma` is folded | one constant in `scripts/argument_page.py` |
 | C14 | New docstrings use LaTeX, and "Proof: …" as a second paragraph | |
@@ -84,6 +84,8 @@ Choices made with the code on 2026-12-18:
 | C18 | The interface is `TauCeti.IsFiberSequence` | one rename, before it is offered |
 | C20 | The evaluation maps of the classical groups are the first column $A\mapsto Ae_0$ | its fibre is the block $\operatorname{diag}(1,B)$ along which the atlas stabilizes |
 | C21 | `StarNormSqClass K` ($\bar a a=\lVert a\rVert^2$) is a class of ours | decide before offering it |
+| C22 | A motivic group with fixed primes inverted is its tensor product with $\mathbb{Z}[1/N]$, as before for the characteristic (2026-12-27; Konrad can overturn it) | `TENSOR_KINDS` in `scripts/atlas/lean_terms.py` |
+| C23 | $\mathbf{I}^n$ is the image of $\eta^{n+1}\colon\mathbf{K}^{MW}_n\to\mathbf{W}$, and $\mu_n$ as a sheaf the $n$-torsion of $\mathbb{G}_m$ (2026-12-27) | that $\mathbf{I}^n\cong\mathbf{K}^{MW}_n/h$ for $n\geq1$ is not proved in Lean |
 
 Numbers used without a letter:
 
@@ -127,8 +129,6 @@ In this order, unless TauCeti changes it.
 `build/lean.json` (written by `scripts/build_browser_data.py`) lists them with the reason under `skipped`.
 
 - **Can start now.**
-  - `g2_spin7_injective_at_2`: the groups are finitely generated, so localize at 2, or use an isomorphism modulo odd torsion; read the locator (Mimura) first.
-  - `ormsby_padic_hz_quotient`: define $q$ as in C10, then allow powers and $q$ in a bound, $\mathbb{Z}/2^{\nu_2(q^{m+1}-1)}$; rewrite the entry.
   - The symbols `Hmot`, `KadamsQ` and `pi_kq`: with the hidden theorem as a named hypothesis (24).
   - $\operatorname{Spin}(n)$ and $E_6$ to $E_8$ with an involution, the stable split $\operatorname{Spin}$ and the symbols of the first unstable sheaves:
     `research/motivic-groups.md` §6.

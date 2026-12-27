@@ -15,6 +15,8 @@ into the stable split groups; `complex_stable`
 and `c2_stable_realization` the real stable realizations `motivicComplexStable` and `motivicC2Stable`
 (`StableRealization.lean`, `StableC2Realization.lean`). No map is a placeholder: a rule of a map without a
 definition gets no statement.
+A rule that holds after completion at p, between finitely generated groups, is about the map tensored with `ℤ_[p]`
+(`localizedHom`, `completed_map`).
 """
 
 from __future__ import annotations
@@ -29,6 +31,7 @@ from .lean_terms import (
     BASE_ELL,
     BASE_FIELD,
     FACT_PRIMES,
+    LOCALIZED_KINDS,
     REAL_KINDS,
     SPHERE_KINDS,
     Ctx,
@@ -183,6 +186,20 @@ def eta_on_completion(dom: Domain, mr: MapRule) -> bool:
     )
 
 
+def completed_map(dom: Domain, mr: MapRule) -> bool:
+    """Whether the map rule is stated as `f ⊗ ℤ_[p]` (`localizedHom`, Interface/Values.lean): completed at p,
+    between atlases of finitely generated groups."""
+    loc = mr.localization or {}
+    m = dom.maps[mr.map]
+    return (
+        loc.get("kind") == "completion"
+        and not loc.get("eta")
+        and int(loc["at"]) in FACT_PRIMES
+        and mr.property in C2_PROPERTIES
+        and {dom.atlases[a].kind for a in (m.from_, m.to)} <= LOCALIZED_KINDS
+    )
+
+
 def eta_completion_statement(
     dom: Domain, mr: MapRule, ctx: Ctx, binder: str
 ) -> tuple[str, str, list[str]]:
@@ -222,7 +239,11 @@ def map_statement(
         raise Unexpressible(
             f"index {ctx.fld} clashes with the base field", "name"
         )
-    names, t, s = quantify(fk, mr.where, ctx)
+    one = fk == "exceptional" and re.fullmatch(r"n == (\d+) and (.+)", mr.where)
+    names, t, s = quantify(fk, one[2] if one else mr.where, ctx)
+    if one:  # a map out of one exceptional group: its number is no variable
+        names.remove("n")
+        t["n"] = int(one[1])
     if MAPS.get((m.kind, fk), ("", None))[0] != tk:
         raise Unexpressible("the map's kinds do not match kinds.py", "map")
     if m.id in C2_GROUP_MAPS:
@@ -235,6 +256,9 @@ def map_statement(
         return statement, binder, names
     a, comm = _source_cell(mr, m.id, fk, t, s, ctx)
     tt, ss = affine(m.kind, fk, tk, single=m.id in MAP_TERMS)
+    ranks = RANKS.get((m.kind, fk))
+    if one and ranks is not None and int(one[1]) in ranks:
+        tt["n"] = str(ranks[int(one[1])])
     to_base = m.to_base or ""
     # a map into an ℓ-adic atlas binds ℓ, after the source base's binders
     ell = BASE_ELL.get(to_base)
@@ -267,6 +291,11 @@ def map_statement(
         there = replace(ctx, fld=None, env={}, ell=ell) if no_field else ctx
         b, _ = cell(tk, "sections", _integers(tt), _integers(ss), there)
         f = map_term(m.id, a, b)
+    if completed_map(dom, mr):
+        if not comm:
+            # π_i is commutative for i ≥ 2
+            ctx.inst(f"[Nontrivial (Fin {nexpr(s['i'], ctx)})]")
+        f = f"localizedHom ℤ_[{(mr.localization or {})['at']}] ({f})"
     n = lean_expr(mr.multiple, ctx.env) if mr.multiple is not None else ""
     statement = PROPERTY[mr.property].format(f=f, a=a, b=b, ell=ell, n=n)
     return statement, binder, names

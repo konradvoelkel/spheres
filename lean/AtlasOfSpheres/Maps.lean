@@ -579,4 +579,14 @@ theorem stab_msp_iso (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h : a
   sorry
 -- ATLAS-STUB-END: stab_msp_iso
 
+-- ATLAS-STUB-BEGIN: g2_spin7_injective_at_2  sha256:29301cb52c1c762a
+/-- Atlas map rule `g2_spin7_injective_at_2`: $`G_2\to\operatorname{Spin}(7)` is one-to-one at 2.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: injective; completed at 2. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem g2_spin7_injective_at_2 (i : ℤ) (h : i ≥ 2) [NeZero i.toNat] [Nontrivial (Fin i.toNat)] :
+    Function.Injective (localizedHom ℤ_[2] (g2InSpin7 i.toNat)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: g2_spin7_injective_at_2
+
 end AtlasOfSpheres.Maps

@@ -66,6 +66,12 @@ abbrev IntLocalization (r : ℕ) [Fact r.Prime] : Type :=
 abbrev ModN (A : Type*) [AddCommGroup A] (n : ℕ) : Type _ :=
   A ⧸ (zsmulAddGroupHom (α := A) (n : ℤ)).range
 
+/-- `f ⊗ R : A ⊗ R → B ⊗ R` for a homomorphism `f` of abelian groups and a ring `R`: with `R = ℤ_[p]`
+the map that `f` induces on the groups completed at `p`, for finitely generated `A` and `B`. -/
+noncomputable def localizedHom (R : Type*) [CommRing R] {A B : Type*} [AddCommGroup A]
+    [AddCommGroup B] (f : A →+ B) : TensorProduct ℤ A R →ₗ[ℤ] TensorProduct ℤ B R :=
+  LinearMap.rTensor R f.toIntLinearMap
+
 /-- `A . B`: `G` is an extension `0 → A → G → B → 0`. -/
 def IsExtension (A G B : Type*) [AddCommGroup A] [AddCommGroup G] [AddCommGroup B] : Prop :=
   ∃ (f : A →+ G) (g : G →+ B), Function.Injective f ∧ Function.Surjective g ∧ f.range = g.ker

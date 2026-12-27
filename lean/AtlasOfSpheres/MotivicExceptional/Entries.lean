@@ -33,4 +33,48 @@ theorem mexc_g2_pi2_weight_1_rondigs (k : Type*) [Field k] [PerfectField k] [Inf
   sorry
 -- ATLAS-STUB-END: mexc_g2_pi2_weight_1_rondigs
 
+-- ATLAS-STUB-BEGIN: mexc_g2_pi4_weight_5  sha256:2206280f73b7da2a
+/-- Atlas `mexc_g2_pi4_weight_5`: $`\pi_{9,5}(G_2)[1/3]`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_2/2 + Z/2`; primes inverted: cell and value are tensored with `ℤ[1/3]`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/e/mexc_g2_pi4_weight_5/). -/
+theorem mexc_g2_pi4_weight_5 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotG2 k) 9 5) (Localization.Away (3 : ℤ))) (AbSheaf.tensor (AbSheaf.sum (AbSheaf.modN (KMSm k 2) 2) (AbSheaf.const k (ZMod 2))) (Localization.Away (3 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_g2_pi4_weight_5
+
+-- ATLAS-STUB-BEGIN: mexc_g2_pi4_weight_6  sha256:3292b2c38176c148
+/-- Atlas `mexc_g2_pi4_weight_6`: $`\pi_{10,6}(G_2)[1/3]`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_1/2`; primes inverted: cell and value are tensored with `ℤ[1/3]`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/e/mexc_g2_pi4_weight_6/). -/
+theorem mexc_g2_pi4_weight_6 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotG2 k) 10 6) (Localization.Away (3 : ℤ))) (AbSheaf.tensor (AbSheaf.modN (KMSm k 1) 2) (Localization.Away (3 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_g2_pi4_weight_6
+
+-- ATLAS-STUB-BEGIN: mexc_g2_pi4_weight_7  sha256:587eb85c6e67b00d
+/-- Atlas `mexc_g2_pi4_weight_7`: $`\pi_{11,7}(G_2)[1/3]=\mathbb{Z}/2`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: Z/2; primes inverted: cell and value are tensored with `ℤ[1/3]`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/e/mexc_g2_pi4_weight_7/). -/
+theorem mexc_g2_pi4_weight_7 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotG2 k) 11 7) (Localization.Away (3 : ℤ))) (AbSheaf.tensor (AbSheaf.const k (ZMod 2)) (Localization.Away (3 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_g2_pi4_weight_7
+
+-- ATLAS-STUB-BEGIN: mexc_g2_pi4_weight_4  sha256:890b7321ff7001fb
+/-- Atlas `mexc_g2_pi4_weight_4`: $`\pi_{8,4}(G_2)[1/3]`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_3/2 . K^M_1/2 . Z/2`; primes inverted: cell and value are tensored with `ℤ[1/3]`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/e/mexc_g2_pi4_weight_4/). -/
+theorem mexc_g2_pi4_weight_4 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 1) 2) (Localization.Away (3 : ℤ))) X1 (AbSheaf.tensor (AbSheaf.const k (ZMod 2)) (Localization.Away (3 : ℤ))) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 3) 2) (Localization.Away (3 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotG2 k) 8 4) (Localization.Away (3 : ℤ))) (X1) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_g2_pi4_weight_4
+
 end AtlasOfSpheres.MotivicExceptional

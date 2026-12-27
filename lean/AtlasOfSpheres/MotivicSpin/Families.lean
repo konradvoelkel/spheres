@@ -231,4 +231,24 @@ theorem mspin_first_unstable_weight_m (k : Type*) [Field k] [PerfectField k] (hc
   sorry
 -- ATLAS-STUB-END: mspin_first_unstable_weight_m
 
+-- ATLAS-STUB-BEGIN: mspin_7_9_pi3  sha256:ec94e08f903770b0
+/-- Atlas family `mspin_7_9_pi3`: Contractions of $`\pi_3(\operatorname{Spin}_7)` and $`\pi_3(\operatorname{Spin}_9)`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `I^@{5-b} + K^MW_@{4-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_7_9_pi3/). -/
+theorem mspin_7_9_pi3 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n b : ℤ) (h : (n = 7 ∨ n = 9) ∧ b ≥ 1 ∧ b ≤ 4) (h1 : 0 ≤ n) (h2 : 0 ≤ 3 + b) (h3 : 0 ≤ b) (h4 : 0 ≤ 5 - b) :
+    AbSheaf.Iso (UnstablePi k (MotSpin k n.toNat) (Int.toNat (3 + b)) b.toNat) (AbSheaf.sum (FundamentalIdealPow k (Int.toNat (5 - b))) (KMWSm k (4 - b))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_7_9_pi3
+
+-- ATLAS-STUB-BEGIN: mspin_first_unstable_contracted_odd  sha256:0a7e2e6eb2913276
+/-- Atlas family `mspin_first_unstable_contracted_odd`: Contractions of $`\pi_{m-2}(\operatorname{Spin}_{2m-1})`, $`m` odd.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `I^@{m-b} . GW^@{-b}_@{m-1-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_contracted_odd/). -/
+theorem mspin_first_unstable_contracted_odd (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m b : ℤ) (h : m ≥ 5 ∧ m < 1000 ∧ m % 2 = 1 ∧ b ≥ 1 ∧ b ≤ m - 1) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ (m - 2) + b) (h3 : 0 ≤ b) (h4 : 0 ≤ m - b) :
+    AbSheaf.IsExtension (FundamentalIdealPow k (Int.toNat (m - b))) (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((m - 2) + b)) b.toNat) (GWSheaf k (-b) ((m - 1) - b)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_first_unstable_contracted_odd
+
 end AtlasOfSpheres.MotivicSpin
