@@ -59,6 +59,7 @@ import AtlasOfSpheres.Theory.Steenrod.NovikovFiltration
 import AtlasOfSpheres.Theory.Conditional.FilteredGroups
 import AtlasOfSpheres.Theory.Conditional.GroupInvariants
 import AtlasOfSpheres.Theory.Conditional.OneExtension
+import AtlasOfSpheres.Theory.Conditional.PageElements
 import AtlasOfSpheres.Theory.Conditional.PageOrders
 import AtlasOfSpheres.Theory.Conditional.ThreePrimary
 import AtlasOfSpheres.Theory.Conditional.ThreePrimaryModel
@@ -96,6 +97,8 @@ import AtlasOfSpheres.Theory.Conditional.TwoPrimary108Model
 import AtlasOfSpheres.Theory.Conditional.ShiftMap
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary101
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary101Model
+import AtlasOfSpheres.Theory.Conditional.TwoPrimary101Whole
+import AtlasOfSpheres.Theory.Conditional.TwoPrimary101WholeModel
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary102
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary102Model
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary104

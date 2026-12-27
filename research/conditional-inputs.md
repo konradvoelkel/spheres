@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 259 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 267 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 233 confirmed, 26 partly.
+State: 233 confirmed, 8 not read again, 26 partly.
 
 ## `rows-110`
 
@@ -3967,7 +3967,7 @@ The odd part is $`O`.
 The Adams spectral sequence of the sphere at 2 has in stem 101 these 61 classes on its page 2, with these ranks of differentials. The table leaves one line of the stem open, (101,7), base 0, from d_9 on, and nothing is said here about its differentials; it is written as permanent, which is the card x101-7. The table has two classes in (101,34) that are hit by a d_4 and names the source of one; two classes of (102,30) support a d_4, and the target of one is not named. Both are written as d_4.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_101`
+- Used in: `twoPrimary_stableStem_101`, `twoPrimary_stableStem_101_whole`, `stableStem_101`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 100, 101 and 102; the open line is (101,7), base 0, level 9991; for the d_4: (101,34), bases 0 and 1, level 4, and (102,30), bases 0 and 2, level 9996
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. One line is not the table's: (101,7), base 0, as the card says. The table and the list both have 61 lines, and the number of classes agrees with the basis file in every filtration. They differ in one line only: (101,7), base 0, is level 9991 in the table and permanent in the list. All sources and targets between the stems 102 and 101 and between 101 and 100 match in length, except this open d_9. The two d_4 onto (101,34) are right. (102,30) has three classes; the sum of the bases 1 and 2 is hit by a d_2, so two are left on page 4. Base 2 goes to base 1 of (101,34). For base 0 the table refutes the values 0 and base 1 (rows 153439 and 153440), so its value is base 0 or the sum of both, and this is why the target is [NULL]. In both cases the rank of the d_4 is 2. No other line of stem 102 is open.
@@ -4011,7 +4011,7 @@ The lines of the stem $`101`.
 x_{101,7} in (101,7) is a permanent cycle: no d_r with r >= 9 leaves (101,7).
 
 - Kind: ours, from tables
-- Used in: `twoPrimary_stableStem_101`
+- Used in: `twoPrimary_stableStem_101`, `twoPrimary_stableStem_101_whole`, `stableStem_101`
 - Source: this atlas, research/stems-push.md §14
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (101,7): bases 0, 1, 2 with levels 9991, 9998, 9000; the table leaves a d_9 open
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. As our own argument; not proved in print, and it needs one input from tables of the cofibre of tau. The levels 9991, 9998 and 9000 are right, and the open targets are g Delta^2 d_1 in (100,16) and g^5 in (100,20). I could not break the argument. The table itself has D_11[0] in (109,5) of the cofibre of sigma at level 9000, so step 2 is a printed result of the table and not only ours; rows 2655791 to 2655798 give the d_11 and the d_15. Step 3 is right, because D_11 is the only class of the sphere in stem 109 of filtration at most 5. Step 4 is right too. The classes h_1xh_6, h_1^2x_{99,7}, g_2Q_2, g^2A and h_2x_{98,14} are images with jump 0 from the top cell of the cofibre of sigma. The class h_0x_{101,8} has a sigma extension with jump 1 to h_0h_3x_{101,8}, and this class is not hit if d_5(D_11) contains h_1 Delta h_6 g. The weakest input is this d_5: the sphere table leaves it open (level 9995), and it comes from the cofibre of tau, where the table of Isaksen-Wang-Xu has d_5 of DD11 onto D h_1h_6g. I did not check our own second table.
@@ -4034,7 +4034,7 @@ In Lean (`TwoPrimary101.lean`, `Stem101Two.seven`, fingerprint `de69973f6e4a`):
 The map from the sphere to S/2 kills the elements that are divisible by 2.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_101`
+- Used in: `twoPrimary_stableStem_101`, `twoPrimary_stableStem_101_whole`, `stableStem_101`
 - Source: this atlas, the long exact sequence of a cofibre sequence
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The composite S -> S -> S/2, the first map being 2, is zero. So the image of 2x in S/2 is zero.
 
@@ -4055,7 +4055,7 @@ Exactness (standard).
 An element of stem 101 of filtration exactly 9, 11 or 14 has a nonzero image in S/2.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_101`
+- Used in: `twoPrimary_stableStem_101`, `twoPrimary_stableStem_101_whole`, `stableStem_101`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 0, stem 101: (9,1) to base 3, (11,1) to base 3 and (14,0) to base 1, all of level 10000; (9,2) to base 0 of (101,10), level 9999, that is a jump of 1; C2_AdamsE2_ss.csv, stem 101: these four targets are of level 9000; S0_AdamsE2_ss.csv, stem 101: these are all classes of level 9000 in the filtrations 9, 11 and 14, and there is none in 10, 12 and 13
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The rows and levels are as in the card. Filtration 9 has two classes, h_1^2x_{99,7} (base 1) and h_0x_{101,8} (base 2), so there are three kinds of elements. If the class is base 1 or the sum, the image is detected by base 3 of (101,9) in S/2, because base 2 goes to 0 on page 2. If the class is base 2, two such elements differ by one of filtration at least 11, so the image of each of them is detected by base 0 of (101,10). In the filtrations 11 and 14 there is one class each, with jump 0. None of the four targets is hit. In stem 102 of S/2 only (102,7), base 0, from d_8 on, (102,8), base 0, from d_7 on, and (102,30) are open, and their targets have filtration at least 15. So the statement holds for every element of exact filtration 9, 11 or 14. The weakest row is the jump of 1 for h_0x_{101,8} (row 2673111, reason SynCs, a machine step without a printed proof text).
@@ -4070,6 +4070,183 @@ In Lean (`TwoPrimary101.lean`, `Stem101Two.i_ne_zero`, fingerprint `dcfa74d5fd39
 <details><summary>The comment in Lean</summary>
 
 *An element of filtration exactly $`9`, $`11` or $`14` has a nonzero image in $`S/2`* (table: rows with jump $`0` and $`1`).
+
+</details>
+
+## `mod-two-101`
+
+The map from the sphere to S/2 is a map of spectral sequences and kills the doubles. It does not send h_2 x_{98,14}, the only class in (101,15), to zero on page 2. This is about page 2 only; that the image is not hit later is not claimed here.
+
+- Kind: table; standard
+- Used in: `twoPrimary_stableStem_101_whole`, `stableStem_101`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 0, stem 101, (15,0); S0_AdamsE2_basis.csv and C2_AdamsE2_basis.csv, (101,15)
+- **Not read again yet**
+
+In Lean (`TwoPrimary101Whole.lean`, `Stem101TwoWhole.φ_injective`, fingerprint `fc4b8f46114b`):
+
+```lean
+  φ_injective : Function.Injective (onPageTwo φ 15)
+
+  φ_two : ∀ x, onGroups φ (2 • x) = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+The class $`h_2x_{98,14}` does not go to zero (table).
+
+</details>
+
+## `open-in-mod-two-101`
+
+In the Adams spectral sequence of S/2 no d_r with r other than 7 and 8 arrives at (101,15). The two open lines of the table that could are (102,8), base 0, from d_7 on and (102,7), base 0, from d_8 on. Every other class in the filtrations up to 13 of stem 102 is permanent, is hit, or supports a differential that goes elsewhere.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_101_whole`, `stableStem_101`
+- Source: Lin, Wang, Xu, Zenodo 14875701, C2_AdamsE2_ss.csv, stem 102, all lines of filtration at most 13; (101,15)
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- **Not read again yet**
+
+In Lean (`TwoPrimary101Whole.lean`, `ToW.diff_P`, fingerprint `d9304329081d`):
+
+```lean
+  diff_P : ∀ r (hr : 2 ≤ r), r ≠ 7 → r ≠ 8 → P.diff r ((101, 15) - (-1, r)) (101, 15) = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+The differentials of $`S/2` into $`(101, 15)` are zero, but for the $`d_7` and the $`d_8`, which are open (table).
+
+</details>
+
+## `complex-101`
+
+W is the complex with cells in the dimensions 0, 1, 3, 7 and 15, attached by 2, eta, nu and sigma (CW_2_eta_nu_sigma in the table), and S/2 maps to it. The one class of S/2 in (101,15) goes to base 1 of (101,15) in W, which is not zero on page 2.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_101_whole`, `stableStem_101`
+- Source: Lin, Wang, Xu, Zenodo 14875701, map_C2_to_CW_2_eta.csv, map_CW_2_eta_to_CW_2_eta_nu.csv, map_CW_2_eta_nu_to_CW_2_eta_nu_sigma.csv, and the files _basis and _relations of the four complexes
+- **Not read again yet**
+
+In Lean (`TwoPrimary101Whole.lean`, `ToW.q_injective`, fingerprint `427c4d54cc8c`):
+
+```lean
+  q_injective : Function.Injective (mapAt q 2 (101, 15))
+```
+
+<details><summary>The comment in Lean</summary>
+
+No class at $`(101, 15)` goes to zero in $`W` (computed from the maps).
+
+</details>
+
+## `rows-w-101`
+
+In W no d_2, d_4, d_5 or d_6 arrives at (101,15). The possible sources (102,13), (102,11), (102,10) and (102,9) have only classes that are hit before, are permanent, or support a shorter differential.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_101_whole`, `stableStem_101`
+- Source: Lin, Wang, Xu, Zenodo 14875701, CW_2_eta_nu_sigma_AdamsE2_ss.csv, stem 102, filtrations 9, 10, 11 and 13
+- **Not read again yet**
+
+In Lean (`TwoPrimary101Whole.lean`, `ToW.diff_W`, fingerprint `827c7279bb12`):
+
+```lean
+  diff_W : ∀ r (hr : 2 ≤ r), r ≤ 6 → r ≠ 3 → W.diff r ((101, 15) - (-1, r)) (101, 15) = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+No $`d_2`, $`d_4`, $`d_5` or $`d_6` arrives at $`(101, 15)` in $`W` (table).
+
+</details>
+
+## `d3-w-101`
+
+In W the d_3 from (102,12) to (101,15) is zero. The table leaves it open, on base 0 of (102,12), the class h_6 v with v base 0 of (39,11).
+
+- Kind: ours
+- Used in: `twoPrimary_stableStem_101_whole`, `stableStem_101`
+- Source: Lin, Wang, Xu, Zenodo 14875701, CW_2_eta_nu_sigma_AdamsE2_ss.csv, (102,12), base 0, level 9997, target [NULL]; base 1, level 2; (39,11) to (39,13)
+- Source: this atlas, research/stems-push.md §23, step 4
+- **Not read again yet**
+
+In Lean (`TwoPrimary101Whole.lean`, `ToW.diff_W_three`, fingerprint `53de960475ee`):
+
+```lean
+  diff_W_three : W.diff 3 (102, 12) (101, 15) = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+Nor does a $`d_3`, which is open in the table (ours).
+
+</details>
+
+## `d7-w-101`
+
+In W the d_7 from (102,8) to (101,15) is zero. The table has the class in question, base 0, h_3 x_{95,7}, as a permanent cycle; its reason was not looked up here. Our own argument is in synthetic spectra, from sigma nu = 0. The other two classes of (102,8) are hit and permanent.
+
+- Kind: ours; table
+- Used in: `twoPrimary_stableStem_101_whole`, `stableStem_101`
+- Source: Lin, Wang, Xu, Zenodo 14875701, CW_2_eta_nu_sigma_AdamsE2_ss.csv, (102,8), bases 0 and 2, level 9000, base 1, level 2; for the argument (91,11), (94,12) to (94,14) and (95,7)
+- Source: this atlas, research/stems-push.md §23, step 3
+- **Not read again yet**
+
+In Lean (`TwoPrimary101Whole.lean`, `ToW.diff_W_seven`, fingerprint `729695197f9d`):
+
+```lean
+  diff_W_seven : W.diff 7 (102, 8) (101, 15) = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+*Nor does a $`d_7`* (ours): the main step.
+
+</details>
+
+## `source-d8-101`
+
+In (102,7) of S/2 there are two classes. Base 1 is a permanent cycle, and base 0 goes in W to base 3 of (102,7), which is hit by the d_2 on (103,5), base 0.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_101_whole`, `stableStem_101`
+- Source: Lin, Wang, Xu, Zenodo 14875701, C2_AdamsE2_ss.csv, (102,7); CW_2_eta_nu_sigma_AdamsE2_ss.csv, (102,7), base 3, level 2, and (103,5), base 0, level 9998; the three map files as in the card complex-101
+- **Not read again yet**
+
+In Lean (`TwoPrimary101Whole.lean`, `ToW.seven`, fingerprint `3f96534af442`):
+
+```lean
+  seven : ∀ a : (P.page 2 le_rfl).X (102, 7), ∃ p ∈ permanentCycles P (102, 7),
+    mapAt q 2 (102, 7) le_rfl (a - p) ∈ (W.diff 2 (103, 5) (102, 7) le_rfl).range
+```
+
+<details><summary>The comment in Lean</summary>
+
+At $`(102, 7)` in $`S/2` each class is, up to a permanent cycle, one whose image is hit by a $`d_2` in $`W` (two tables, and the maps).
+
+</details>
+
+## `odd-part-101`
+
+The odd part of the stable stem 101 is (Z/3)^2, with nothing at 5 and at the larger primes. The image of J is zero in this stem.
+
+- Kind: print
+- Used in: `stableStem_101`
+- Source: Nakamura, Some differentials in the mod 3 Adams spectral sequence (1975), Table B, p. 18, stem 101
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 1.1.13 and Theorem 1.1.14, p. 5; Table A3.5; Table A3.4 with Theorem 7.5.3, which leaves one of two elements out
+- **Not read again yet**
+
+In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
+
+```lean
+  odd : Nonempty (oddPart G ≃+ O)
+
+  finite : Finite G
+```
+
+<details><summary>The comment in Lean</summary>
+
+The odd part is $`O`.
 
 </details>
 

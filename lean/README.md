@@ -697,6 +697,7 @@ The theorems have hypotheses (printed theorems, rows of tables, steps of ours) t
 | File | What it is |
 |---|---|
 | `FilteredGroups.lean` | A finite filtration of an abelian group: its order from the quotients, and when elements of order `p` exclude a hidden extension. The control: `ℤ/9` has the same quotients as `(ℤ/3)²` |
+| `PageElements.lean` | Two ways to see that a differential is zero: its target injects into a page where it is, or its source goes to a class that is hit |
 | `PageOrders.lean` | Orders of groups on the pages of a spectral sequence of abelian groups, indexed by stem and filtration (`card_next`: `|E_{r+1}|·|im d_r| = |ker d_r|`), and convergence to a group |
 | `ThreePrimary.lean` | *Conditional:* the 3-primary parts of the stems 109 and 110 are `(ℤ/3)³` and `(ℤ/3)²`, if the hypotheses `PageInputs`, `ConvergesTo` and `Lifts109` or `Lift110` hold (`threePrimary_stableStem_109`, `threePrimary_stableStem_110`) |
 | `ThreePrimaryModel.lean` | These hypotheses do not contradict each other (`exists_model`), and without `Lift110` they allow `ℤ/9` (`exists_model_zmod_nine`). The model is not the Adams–Novikov spectral sequence |
@@ -757,6 +758,8 @@ The theorems have hypotheses (printed theorems, rows of tables, steps of ours) t
 | `TwoPrimary98Model.lean` | A model for each of the two groups |
 | `TwoPrimary101.lean` | *Conditional:* the 2-primary part of the stem 101 is `(ℤ/2)⁷` or `(ℤ/2)⁵ × ℤ/4` |
 | `TwoPrimary101Model.lean` | A model for each of the two groups |
+| `TwoPrimary101Whole.lean` | *Conditional:* with a comparison of `S/2` with a complex of five cells, the 2-primary part is `(ℤ/2)⁷`, and the whole stem 101 |
+| `TwoPrimary101WholeModel.lean` | These hypotheses do not contradict each other, and the other group does not satisfy them |
 | `TopCell.lean` | *Conditional:* a second general reader, from the rows for the map of `S/2` to its top cell (`TopCellTable.nonempty_addEquiv_of_isTower`) |
 | `TopCellModel.lean` | The hypotheses of `TopCell.lean` do not contradict each other (`TopCellTable.exists_model`) |
 | `TopCellStems.lean` | *Conditional:* the stems 70, 82, 90, 91, 92 and 97 |

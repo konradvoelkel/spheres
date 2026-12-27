@@ -19,7 +19,7 @@
 - **109 at 2 and the whole stem** (§13): the one differential that the table leaves open is a theorem, from facts over $\mathbb C$ and in the cofibre of τ. The table alone allows the other answer.
 - **The 3-primary stems 109 to 158** (§15): one theorem and one table for all 50. Lean shows that the table leaves no differential open and gives the groups; the table contains deductions of ours.
 - **The whole stem 108** (§16): two lines that the table leaves open are settled by theorems, one from the table of the stem 109 and one from a lemma of ours on the Adams tower.
-- **Every stem from 1 to 98** (§17 to §22) now has a theorem of this kind, and so have 101, 102, 105, 106, 108, 109 and 110. In 74, 78, 81, 98 and 101 the hypotheses leave two groups, in 106 three, and in 95 four.
+- **Every stem from 1 to 98** (§17 to §22) now has a theorem of this kind, and so have 101, 102, 105, 106, 108, 109 and 110. In 74, 78, 81 and 98 the hypotheses leave two groups, in 106 three, and in 95 four.
 - **What is left out**: 99, 100, 103, 104, 107 and everything from 111 on at the prime 2. There the table leaves differentials open for which we have no argument.
 - **The inputs as cards** ([`conditional-inputs.md`](conditional-inputs.md)): each hypothesis with its source and Lean statement, and what fresh readers found (§11, §14, §15, §16, §23).
 - **Recommendation.** Worth it as a form of bookkeeping for a stem we want to publish; not worth a campaign for single stems. If it goes on, then with general theorems: `conditional-stems-plan.md`.
@@ -557,11 +557,13 @@ Here the theorem says "one of these two groups", and there is a reason to doubt 
 | 78 | $(\mathbb Z/4)^2\oplus(\mathbb Z/2)^3$ or $\mathbb Z/8\oplus(\mathbb Z/2)^4$ | the same |
 | 81 | $\mathbb Z/8\oplus\mathbb Z/4\oplus(\mathbb Z/2)^5$ or $\mathbb Z/16\oplus(\mathbb Z/2)^6$ | whether eight times a certain element is zero |
 | 98 | $(\mathbb Z/2)^6$ or $(\mathbb Z/2)^4\oplus\mathbb Z/4$ | whether twice the element on $h_2x_{95,7}$ is zero |
-| 101 | $(\mathbb Z/2)^7$ or $(\mathbb Z/2)^5\oplus\mathbb Z/4$ | whether something on $h_2x_{98,14}$ is divisible by 2 |
+| 101, by the rows alone | $(\mathbb Z/2)^7$ or $(\mathbb Z/2)^5\oplus\mathbb Z/4$ | whether something on $h_2x_{98,14}$ is divisible by 2; two hypotheses of ours say no, see below |
 
 - **74, 78, 81.** The table of Isaksen, Wang and Xu states the first group. We know no argument in print that excludes the second. That they list no further hidden extension is not enough: after their Definition 2.10 they say that hidden extensions do not determine the multiplication by 2, with an element of the stem 45 as the example.
 - **98.** The open differential, on $M_1h_2$, has two possible targets, and the theorem holds for both. That it is not zero is ours, from print and tables over $\mathbb C$. The element on $h_2x_{95,7}$ is not a product of $\nu$ with an element on $x_{95,7}$, because that class supports a $d_2$; so the doubles in the stem 95 say nothing here.
-- **101.** One permanent cycle, $x_{101,7}$, is ours.
+- **101.** One permanent cycle, $x_{101,7}$, is ours. *With more hypotheses* (`TwoPrimary101Whole.lean`) the group at 2 is $(\mathbb Z/2)^7$, and `stableStem_101` adds $(\mathbb Z/3)^2$ after Nakamura; the atlas has an entry for each prime and none for the whole stem.
+  In $S/2$ two open differentials, a $d_7$ and a $d_8$, could hit the image of $h_2x_{98,14}$. Lean proves both zero by a comparison with a complex $W$ of five cells. Two facts about $W$ are ours and unrefereed (`stems-push.md` §23): the $d_7$ on $h_3x_{95,7}$ is zero, which is also what the table has, and a $d_3$ on (102,12), open in the table, is zero.
+  There is a model, in which $S/2$ and $W$ have no differentials; so it tests that the hypotheses agree with each other and not the comparison itself. The group with $\mathbb Z/4$ does not satisfy them.
 - *Models.* For 98 and 101 there is a model with each of the two groups, so the hypotheses really do not decide. For 74, 78 and 81 there is a model with the first group only.
 - *What we tried for 74, 78 and 81.* The method of the stem 85 below needs a map that sees the critical double. For 74 this double is hit in tmf. For 78 the tables of LWX for the cone on $2$ and $\eta$ leave the deciding row open. For 81 neither $\eta$ nor $\nu$ sees the element in filtration 12. In 78 and 81 the double is a multiple of $\tau$ in the weight concerned, so the cofibre of $\tau$ does not see it.
 
@@ -627,7 +629,7 @@ The readers are language models of the same kind as the author. This is no indep
 
 ## 24. All stems at a glance
 
-98 stems have a theorem on the whole group, `stableStem_‹n›`, whose conclusion is the statement of the atlas. The other ten have one at 2 only, `twoPrimary_stableStem_‹n›`. A test compares this table with the Lean files.
+99 stems have a theorem on the whole group, `stableStem_‹n›`, whose conclusion is the statement of the atlas (for 101 the atlas has the parts at 2 and at 3 as two entries). The other nine have one at 2 only, `twoPrimary_stableStem_‹n›`. A test compares this table with the Lean files.
 
 | Stems | What the theorem gives | File |
 |---|---|---|
@@ -639,7 +641,8 @@ The readers are language models of the same kind as the author. This is no indep
 | 70, 82, 90, 91, 92, 97 | the whole group | `TopCellStems.lean` |
 | 86, 93, 94, 96, 102 | the whole group | `WholeStems.lean` |
 | 105, 108, 109, 110 | the whole group | `TwoPrimary105.lean`, `TwoPrimary108.lean`, `TwoPrimary109.lean`, `Stem110.lean` |
-| 74, 78, 81, 98, 101 | at 2, one of two groups | `TwoPrimaryTwoTowers.lean`, `TwoPrimary98.lean`, `TwoPrimary101.lean` |
+| 101 | the whole group | `TwoPrimary101Whole.lean`; with fewer hypotheses one of two groups at 2 in `TwoPrimary101.lean` |
+| 74, 78, 81, 98 | at 2, one of two groups | `TwoPrimaryTwoTowers.lean`, `TwoPrimary98.lean` |
 | 95 | at 2, $\mathbb Z/64$ and one of four groups of order $2^{10}$ | `TwoPrimary95.lean`; the order alone, with fewer hypotheses, in `JStems.lean` |
 | 104 | at 2, one of five groups | `TwoPrimary104.lean` |
 | 106 | at 2, one of three groups | `TwoPrimary106.lean` |

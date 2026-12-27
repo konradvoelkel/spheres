@@ -36,8 +36,7 @@ structure Fit101 (cs : List (List ℤ × ℤ)) : Prop extends ChainFit rows101 c
     2 ^ below cs[c].1 s ∣ (2 • a).val → 2 ^ below cs[c].1 (s + 1) ∣ (2 • a).val
 
 /-- The model from its chains. -/
-theorem Fit101.nonempty {cs : List (List ℤ × ℤ)} (h : Fit101 cs) :
-    Nonempty (Stem101Two (Model cs)) := ⟨{
+def Fit101.hypotheses {cs : List (List ℤ × ℤ)} (h : Fit101 cs) : Stem101Two (Model cs) where
   S := h.sphere 101
   finite_S := h.isFinite 101
   equiv := AddEquiv.refl _
@@ -53,7 +52,10 @@ theorem Fit101.nonempty {cs : List (List ℤ × ℤ)} (h : Fit101 cs) :
   i_ne_zero := fun s hs (y : Model cs) hy hy' h0 ↦ by
     obtain ⟨x, rfl⟩ := toModTwo_eq_zero.1 h0
     exact hy' ((h.stage_iff 101).2 (h.mem_filt.2 fun c ↦
-      h.coord s hs c (x c) (h.mem_filt.1 ((h.stage_iff 101).1 hy) c))) }⟩
+      h.coord s hs c (x c) (h.mem_filt.1 ((h.stage_iff 101).1 hy) c)))
+
+theorem Fit101.nonempty {cs : List (List ℤ × ℤ)} (h : Fit101 cs) :
+    Nonempty (Stem101Two (Model cs)) := ⟨h.hypotheses⟩
 
 /-- All seven classes in chains of length one. -/
 def elementary101 : List (List ℤ × ℤ) :=
