@@ -15,7 +15,7 @@ the fibres is ordinary homology with coefficients in the homology of one fibre.
 * `AtlasOfSpheres.Gysin.twistedHomologyIsoSingularHomology`: `H_n(B; H_q(F)) ≅ H_n(B; H_q(p⁻¹(b)))`,
   with local coefficients on the left and constant ones on the right.
 
-**Generality.** The first result holds for any ring and all universes. The second is stated for
+*Generality.* The first result holds for any ring and all universes. The second is stated for
 spaces in `Type` and a commutative ring in `Type`, as `SerreGysinHomology`, which uses it.
 -/
 

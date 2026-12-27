@@ -31,7 +31,7 @@ homology of `Sⁿ`. Write `n = m + 3` with `m` even.
 * `AtlasOfSpheres.LoopPowers.eilenbergMacLaneSphere_odd`: the rational homology of `K(ℤ, n)`, `n` odd.
 * `AtlasOfSpheres.LoopPowers.isMulTorsion_spherePi_odd`: the theorem.
 
-**Generality.** The results on the homology of `ΩSⁿ⁺¹` hold over every field of characteristic zero.
+*Generality.* The results on the homology of `ΩSⁿ⁺¹` hold over every field of characteristic zero.
 
 ## References
 

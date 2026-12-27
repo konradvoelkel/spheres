@@ -25,7 +25,7 @@ for `H_m(E)`.
 * `AtlasOfSpheres.Gysin.nonempty_homologyIso_of_simplyConnected`: `H_{m-d}(B) ≅ H_m(E)` for
   `m ≥ d + 1` where `H_m(B) = H_{m+1}(B) = 0`, from the same exact sequence.
 
-**Generality.** The first result holds for every commutative ring. The theorem needs a field, where
+*Generality.* The first result holds for every commutative ring. The theorem needs a field, where
 an injective map between spaces of the same finite dimension is bijective. All spaces are in `Type`,
 as in `SerreGysinHomology`. The base is replaced by its CW approximation in the last step.
 

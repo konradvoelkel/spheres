@@ -54,6 +54,10 @@ gm_discrete_vanishing
 gm_higher_contractions
 gm_pi_0_0
 gm_pi_1_1
+greenlees_quigley_rational_c2_fixed_line
+greenlees_quigley_rational_c2_stem_zero_even
+greenlees_quigley_rational_c2_stem_zero_odd
+heller_ormsby_rational_c2_integer_degrees
 heller_ormsby_rational_c2_zero
 hopf_edge_suspension_iso
 hopf_splitting_s4_s8
@@ -104,6 +108,7 @@ mimura_toda_1970_p_geq_5.n4_i3
 mimura_toda_1970_p_geq_5.n4_i4
 mimura_toda_1970_p_geq_5.n4_i5
 pi_i_s1_vanishing
+segal_rational_c2_finite
 serre_rational_stable_q
 serre_rational_stable_zero
 serre_rational_unstable_q

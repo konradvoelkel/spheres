@@ -36,7 +36,7 @@ The stable stems follow by Freudenthal's theorem from the odd spheres.
   `AtlasOfSpheres.RationalSphere.nonempty_spherePi_tensor_rat`,
   `AtlasOfSpheres.RationalSphere.nonempty_stableStem_tensor_zero`: the forms used by the atlas.
 
-**Generality.** The coefficients are $`\mathbb{Q}`, because the Hurewicz theorem modulo torsion is
+*Generality.* The coefficients are $`\mathbb{Q}`, because the Hurewicz theorem modulo torsion is
 stated for it. The homotopy fibre is only studied for $`2`-connected maps, where it is simply
 connected. All spaces are in `Type`.
 

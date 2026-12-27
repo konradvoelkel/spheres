@@ -18,7 +18,7 @@ is the map `p_* : H_n(E) → H_n(B)`. So if `p_*` is zero in degree `n`, nothing
 * `AtlasOfSpheres.Gysin.isZero_serreSpectralSequence_page_X_of_map_eq_zero`: if `p_* = 0` on `H_n`,
   the position `(n, 0)` vanishes on the late pages.
 
-**Generality.** Any ring of coefficients. The first result holds over a relative CW complex; the
+*Generality.* Any ring of coefficients. The first result holds over a relative CW complex; the
 second needs `B` itself to be a CW complex, because it compares with the homology of `B`.
 
 ## References

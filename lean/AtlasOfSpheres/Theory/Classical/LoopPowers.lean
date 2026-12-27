@@ -24,7 +24,7 @@ on rational homology in all positive degrees.
 * `AtlasOfSpheres.LoopPowers.slantEquiv_cupPow`: the two components of `ρ^* (xʲ⁺¹)`.
 * `AtlasOfSpheres.LoopPowers.exists_cupPow_ne_zero`: a power of `x` detects each nonzero class.
 
-**Generality.** The formula holds over every commutative ring, the detection over a field of
+*Generality.* The formula holds over every commutative ring, the detection over a field of
 characteristic zero. The index `j` counts from the first power, because the slant decomposition of
 TauCeti is stated for degrees `a + n`.
 

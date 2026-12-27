@@ -29,7 +29,7 @@ rational homotopy groups of spheres needs about this notion.
 * `AtlasOfSpheres.RationalSphere.eilenbergMacLaneSphere_of_exists`: one space `K(ℤ, d)` decides for
   all of them, because they have the same weak homotopy type.
 
-**Generality.** `F` is any field in `Type` and the spaces are in `Type`, as the comparison theorems
+*Generality.* `F` is any field in `Type` and the spaces are in `Type`, as the comparison theorems
 of TauCeti need it.
 -/
 
