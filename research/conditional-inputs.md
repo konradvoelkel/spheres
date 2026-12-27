@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 152 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 153 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 116 confirmed, 23 not read again, 13 partly.
+State: 128 confirmed, 11 not read again, 14 partly.
 
 ## `rows-110`
 
@@ -2504,7 +2504,7 @@ In Lean (`TwoPrimary106.lean`, `Stem106Two.q_h_mem`, fingerprint `1e3f538a8e4a`)
 The Adams spectral sequence of the sphere at 2 has in stem 94 these 58 classes on its page 2, with these ranks of differentials. Nothing is said about d_r from (95,5) for r >= 11 and from (95,9) for r >= 7: these are the two open lines that can reach the stem.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_94`
+- Used in: `twoPrimary_stableStem_94`, `stableStem_94`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 94 and 95; the open lines are (95,5), base 1, level 9989, and (95,9), base 0, level 9993
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. A script compared the 58 rows of the Lean list with the 58 lines of the file: they are equal, with multiplicity. In the stems 93 to 96 every listed differential has as many sources as targets. The only open lines of stem 95 are (95,5)[1] from page 11 on and (95,9)[0] from page 7 on, and exactly these are left out in card_in (s - r = 5 with r >= 11, s - r = 9 with r >= 7). There is no open line in stem 94, so card_out decides nothing silently.
@@ -2547,7 +2547,7 @@ The lines of the stem $`94`.
 Both classes of (95,5) are permanent cycles: d_1 h_6 by the table, h_2 g_3 by the argument of the card h2g3-permanent (the target (94,16) is zero over C in the weight 50 of the lift).
 
 - Kind: ours, from tables over C; table
-- Used in: `twoPrimary_stableStem_94`
+- Used in: `twoPrimary_stableStem_94`, `stableStem_94`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (95,5): base 0 of level 9000, base 1 open, level 9989
 - Source: this atlas, data/ext/motivic-c-large.csv.gz, stem 94; the card h2g3-permanent
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. [0] = d_1 h_6 has level 9000 and [1] = h_2 g_3 is open from page 11 on. Both motivic classes in (95,5) have weight 50. In (94,16) the generators have weights 55, 52 and 49, and the first two are killed by tau, so weight 50 is zero there. Earlier targets of weight 50 with tau-torsion on page 2 are only (94,13)[1] and (94,14)[2]. The second one is not zero and not hit in the cofibre of tau, so no class of the sphere hits it. For the first one the cofibre of tau has a d_2 from the lift in (95,11) onto it, and the d_2 of the weight 51 class in (95,10) is the torsion class (94,12)[2]; this gives a d_3 onto it in the sphere, by the usual zigzag, which I did not prove in detail. After page 11 nothing is left in stem 94 from filtration 17 on. So the statement holds, but it rests on computed tables of this atlas, not on a printed theorem.
@@ -2569,7 +2569,7 @@ In Lean (`TwoPrimary94.lean`, `Stem94Two.five`, fingerprint `349b318c839c`):
 There is an element of filtration exactly 9 in stem 95, on h_1 x_{94,8}: the class is a permanent cycle by the argument of the card h1x94-8, and is not hit, because the product of the element with nu has filtration exactly 11 (card nu-y). On the page 7 it is the only class of (95,9).
 
 - Kind: ours, from tables over C
-- Used in: `twoPrimary_stableStem_94`
+- Used in: `twoPrimary_stableStem_94`, `stableStem_94`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (95,9): base 0 open, level 9993; base 1 supports a d_2
 - Source: this atlas, the cards h1x94-8 and nu-y
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The Lean fields hold; a shorter reason for "not hit" exists. x_{94,8} has weight 49, so h_1 x_{94,8} has weight 50, and the argument of five-95 applies again: the d_7 lands in a zero group, and the two torsion places are excluded as before. Filtration exactly 9 follows from "permanent and not hit". Not hit can be read directly in the table: below filtration 8 the stem 96 has only (96,5)[0], open from page 11 on, and (96,6)[0], permanent, and neither can reach (95,9). So the way over nu y is not needed here. On page 7 the group has order 2: [1] supports a d_2, and [0] has no differential before d_7.
@@ -2595,7 +2595,7 @@ It has filtration $`9`: the class is a permanent cycle.
 Below filtration 16 every element of F^s is, up to F^{s+1}, one whose double lies in F^16. In the filtrations 4, 6 (one class of two) and 9 there are elements of order 2, from S/2. For the other class in 6 and the classes in 10 and 11 the table of the product with 2 is open only from the jumps 10, 6 and 5 on, and these reach filtration 16.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_94`
+- Used in: `twoPrimary_stableStem_94`, `stableStem_94`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 1, stem 95: (4,0), (6,1), (9,0), of level 10000; iC = 2, stem 94: (6,0) level 9990, (10,0) level 9994, (11,0) level 9995, targets [NULL]
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The column iC = 2 is indexed by the stem of the sphere itself, seen on low stems, so iC = 2 in stem 94 is the product with 2 on stem 94. An open row of level 10000-r says the class lies in Z_{r-1} of the extension spectral sequence. By the definition of these cycles there is an element x' on the class with 2x' in filtration s+r; this is about some x', not every one, and Lean also says only "there is". The jumps are 10 from 6, 6 from 10 and 5 from 11, and each sum is 16. The classes (94,4)[0], (94,6)[1] and (94,9)[1] are images of permanent classes of S/2 with jump 0, so they carry elements killed by 2. The cycles form a subgroup, so the sum of the two classes in filtration 6 is covered. If the class of x is hit or the position is empty, x' = 0 works. So the statement is right for every x in F^s and every s < 16. The real double may be zero or not; the statement leaves that open.
@@ -2618,7 +2618,7 @@ In Lean (`TwoPrimary94.lean`, `Stem94Two.double`, fingerprint `df8fea41ab5c`):
 In stem 94 of the cofibre of eta nothing is left in filtration 16 and higher.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_94`
+- Used in: `twoPrimary_stableStem_94`, `stableStem_94`
 - Source: Lin, Wang, Xu, Zenodo 14875701, Ceta_AdamsE2_ss.csv, stem 94, filtrations 16 to 46: no line has the target [NULL]
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. All lines of stem 94 from filtration 16 to 46 are hit or support a differential of length at most 5, and there is no line above 46. The open lines of stem 94 are in the filtrations 5, 7 and 8 only. Stem 95 of C eta has no open line at all, so no unknown d_r from there exists. Even if there were one, it could only make these groups smaller, and they are already trivial.
@@ -2640,7 +2640,7 @@ In Lean (`TwoPrimary94.lean`, `Stem94Two.gone_T`, fingerprint `89b419b23338`):
 The sequence S^1 -> S -> C eta -> S^2 is exact on homotopy: what goes to zero in C eta is a multiple of eta, and eta times an image from the top cell is zero. Also 2 eta = 0.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_94`
+- Used in: `twoPrimary_stableStem_94`, `stableStem_94`
 - Source: this atlas, the long exact sequence of a cofibre sequence
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The sequence is pi_93(S) by eta to pi_94(S), then to pi_94(C eta), and pi_95(C eta) to pi_93(S) by eta to pi_94(S). The top cell has dimension 2, so stem 95 of C eta goes to stem 93, and the filtration shift is 0; eta shifts it by 1. All indices in Lean agree. 2 eta = 0 is standard.
 
@@ -2665,7 +2665,7 @@ Exactness (standard).
 In stem 93 classes are left on a late page only in the filtrations 5, 10, 11, 13, 14 and 15.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_94`
+- Used in: `twoPrimary_stableStem_94`, `stableStem_94`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stem 93: the lines with target [NULL]; there is no open line in the stems 93 and 94
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The lines with target [NULL] are (5,0), (10,1), (11,1), (13,0), (13,2), (13,3), (14,0) and (15,0), all of level 9000. So the list 5, 10, 11, 13, 14, 15 is right. No line of the stems 93 and 94 is open, and all differentials are much shorter than 200.
@@ -2688,7 +2688,7 @@ In Lean (`TwoPrimary94.lean`, `Stem94Two.gone_93`, fingerprint `e70b76408a8b`):
 An element of stem 93 of filtration exactly 5 is on h_1 g_3, and its product with eta has filtration exactly 6: h_1^2 g_3 is not zero and is not hit.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_94`
+- Used in: `twoPrimary_stableStem_94`, `stableStem_94`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__Ceta__S0.csv, iC = 2, (93,5), base 0: target (94,6)[1], level 9999; S0_AdamsE2_ss.csv, (94,6), base 1: level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. In (93,5) the only nonzero permanent cycle is [0] = h_1 g_3, because [1] supports a d_4 and nothing is hit there. I computed h_1 times it as (94,6)[1] = h_1^2 g_3. That class is of level 9000, and stem 95 has nothing below filtration 5, so it cannot be hit. So eta z is not in F^7, for every z of filtration exactly 5.
@@ -2711,7 +2711,7 @@ In Lean (`TwoPrimary94.lean`, `Stem94Two.eta_five`, fingerprint `fed2a9436059`):
 In stem 93 in the filtrations 10 and 11 every permanent cycle is, up to classes that are hit, the image of a permanent cycle of the cofibre of eta in stem 95 in the same filtration.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_94`
+- Used in: `twoPrimary_stableStem_94`, `stableStem_94`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__Ceta__S0.csv, iC = 1, stem 95: (10,0) and (11,0) go to base 1, level 10000; Ceta_AdamsE2_ss.csv: both are of level 9000 (in (95,10) as the sum of base 0 and 2)
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. In (93,10) the permanent cycles are spanned by [1] and nothing is hit. In (93,11) they are spanned by [1] and by [0], which is hit by a d_3. In C eta the classes (95,10)[0] and (95,11)[0] go to these two with jump 0. (95,11)[0] is of level 9000; for (95,10) the lines [0]+[2] and [2] are both of level 9000, so [0] is permanent too. The table gives targets modulo hit classes, and Lean asks for no more.
@@ -2734,7 +2734,7 @@ In Lean (`TwoPrimary94.lean`, `Stem94Two.lines`, fingerprint `3d8ff7e91fe6`):
 x_{92,12} is a permanent cycle in (92,12), and in stem 92 nothing is left in filtration 13 and higher.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_94`
+- Used in: `twoPrimary_stableStem_94`, `stableStem_94`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (92,12), base 0: level 9000; the lines of stem 92 from filtration 13 on: none has the target [NULL]
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. (92,12)[0] = x_{92,12} is of level 9000. From filtration 13 on every line of stem 92 is hit or supports a differential, of length at most 6. The one open line of the stem is (92,4), a source, and does not matter here. I computed h_1 x_{92,12} = (93,13)[2], so detects_c holds if u is chosen on x_{92,12}. The field u_mem alone says only that u lies in F^12; the choice of u is fixed by detects_c together with thirteen.
@@ -2760,7 +2760,7 @@ It has filtration $`12`: the class is a permanent cycle (table).
 Stem 93 has an element, on h_0^4 Delta h_2^2 h_6 in filtration 11, whose double is detected in filtration 13, by P^2 d_0 h_6. The remark of the source leaves a possible error term M^2 h_2, which is h_0 x_{93,12} in the same filtration; it does no harm, because the card thirteen-93 names the three classes of (93,13) and holds with either class of the double.
 
 - Kind: print
-- Used in: `twoPrimary_stableStem_94`
+- Used in: `twoPrimary_stableStem_94`, `stableStem_94`
 - Source: Burklund, Isaksen, Xu, arXiv 2408.00987v1, Proposition 3.29 and Remark 3.30 (pp. 19-20)
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **partly**. The Lean field holds; the card's sentence on the error term is wrong. The source says there is a motivic and also classical 2 extension from h_0^4 Delta h_2^2 h_6 to P^2 d_0 h_6, so the claim on the double is right. But the possible error term of Remark 3.30, tau^2 M^2 h_2, is not in filtration 19. M^2 is in (90,12), so M^2 h_2 is in (93,13), the same filtration as P^2 d_0 h_6, and the weights agree (50 - 2 = 48). It is not zero classically: I computed h_2 M^2 = (93,13)[3] = h_0 x_{93,12}, of level 9000. So the comparison with the cofibre of tau alone leaves the class of the double open up to [3]. The synthetic proof of the Proposition names P^2 h_6 d_0 itself. The theorem does not suffer in either case: in Lean p is any class that detects 2g, and [3] is the class f, so p, c, f span the same group. The card should say this instead of "filtration 19, where the classical stem 93 has nothing". *Since then:* The sentence on the error term is corrected: it lies in filtration 13, and its class is one of the three of the card thirteen-93. The Lean statement did not change.
 
@@ -2781,7 +2781,7 @@ In Lean (`TwoPrimary94.lean`, `Stem94Two.detects_g`, fingerprint `873d9c2d3585`)
 The permanent cycles of (93,13) are spanned, up to classes that are hit, by P^2 d_0 h_6, by h_1 x_{92,12}, which detects eta u, and by h_0 x_{93,12}, which detects the image of an element of the cofibre of eta.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_94`
+- Used in: `twoPrimary_stableStem_94`, `stableStem_94`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (93,13): base 0, 2, 3 of level 9000, base 1 supports a d_6; S0_AdamsE2_basis.csv: the names; cofseq_S0__Ceta__S0.csv, iC = 1, (95,13), base 2: target base 3, level 10000; Ceta_AdamsE2_ss.csv, (95,13), base 2: level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The permanent cycles of (93,13) are spanned by [0] = P^2 d_0 h_6, [2] = h_1 x_{92,12} and [3] = h_0 x_{93,12}; [1] supports a d_6 and nothing is hit. The products are computed. (95,13)[2] of C eta is of level 9000 and goes to [3] with jump 0, so detects_f holds. If 2g is detected by [0] plus any sum of [2] and [3], the three classes still span everything, so the statement holds whichever representative is taken, also with the error term M^2 h_2 = [3]. It would fail only if the class of 2g did not contain [0], and Proposition 3.29 excludes this.
@@ -2806,7 +2806,7 @@ In Lean (`TwoPrimary94.lean`, `Stem94Two.thirteen`, fingerprint `f4db08df196e`):
 In stem 93 what is left in the filtrations 14 and 15 is h_0 times a permanent cycle: h_0 P^2 d_0 h_6 and h_0^2 P^2 d_0 h_6.
 
 - Kind: table (product in Ext)
-- Used in: `twoPrimary_stableStem_94`
+- Used in: `twoPrimary_stableStem_94`, `stableStem_94`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2, (93,13), base 0, and (93,14), base 0: level 9999, target base 0; S0_AdamsE2_ss.csv, (93,14) and (93,15)
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. In (93,14) and (93,15) the class [1] is hit by a d_2 and [0] is of level 9000. I computed h_0 (93,13)[0] = (93,14)[0] and h_0 (93,14)[0] = (93,15)[0]. The rows with iC = 2 have level 9999 and target [0], as the card says. So modulo hit classes each permanent cycle is h_0 times a permanent cycle.
@@ -2831,7 +2831,7 @@ In Lean (`TwoPrimary94.lean`, `Stem94Two.h0_lines`, fingerprint `ec084cda98ae`):
 Twice the identity of S/2 is the composite S/2 -> S^1 -> S^0 -> S/2 with eta in the middle.
 
 - Kind: print
-- Used in: `twoPrimary_stableStem_94`
+- Used in: `twoPrimary_stableStem_94`, `stableStem_94`
 - Source: Beaudry, Goerss, Henn, arXiv 1712.08182v4, Lemma 3.1.5 (p. 21), with 2j = 0
 - Source: Toda, Composition methods in homotopy groups of spheres (1962), Corollary 3.7 (p. 51), the form with a Toda bracket
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **partly**. The statement is true and a printed place gives it; the place named on the card was not found on this disk. I did not find Toda's paper of 1963 on this disk and did not read it. Lemma 3.1.5 says: if x in pi_n X has order 2, there is y in pi_{n+1}(X smash S/2) over x with 2y = j(x eta). This gives the Lean statement: for any w take x = r w, then w - y comes from the bottom cell, and 2j = 0, so 2w = j(eta r w). The proof there also has the universal case, that the group pi_1(S/2 smash S/2) is Z/4 with twice a generator equal to iota eta. Gheorghe states that multiplication by 2 on S/2 is not null, with pi_2(S/2) = Z/4, but not the formula. Toda's Corollary 3.7 is the bracket form: the bracket of 2, alpha, 2 contains alpha eta. The card should name Lemma 3.1.5. *Since then:* The card now names the lemma that was read, and Toda's book for the bracket.
@@ -2853,7 +2853,7 @@ In Lean (`TwoPrimary94.lean`, `Stem94Two.two_W`, fingerprint `a84669e18720`):
 Since 2 eta = 0, eta extends over S/2: there is a map e from the suspension of S/2 to S whose composite with the bottom cell is eta. And an element killed by 2 comes from S/2.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_94`
+- Used in: `twoPrimary_stableStem_94`, `stableStem_94`
 - Source: this atlas, the long exact sequence of a cofibre sequence
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. 2 eta = 0 gives a map from the suspension of S/2 to S that is eta on the bottom cell. On homotopy it goes from pi_93(S/2) to pi_94(S), as in Lean, and e(j z) = eta z. An element of pi_92 killed by 2 lifts to pi_93(S/2). Signs do not matter because 2 eta = 0. The choice of the extension is not unique, but one fixed choice is enough.
 
@@ -2876,7 +2876,7 @@ It extends $`\eta` (standard).
 The Adams spectral sequence of the sphere at 2 has in stem 93 these 47 classes on its page 2, with these fates. Eight are permanent cycles that are not hit. No line of the stems 93 and 94 is open.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_93`
+- Used in: `twoPrimary_stableStem_93`, `stableStem_93`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 93 and 94
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. I compared the Lean list with the file by a program. Both have 47 lines and they are equal, and the basis file has 47 monomials in stem 93. The eight lines of level 9000 are in filtrations 5, 10, 11, 13 (three times), 14 and 15. No line of stem 93 or 94 has [NULL] at a level other than 9000. The one open line nearby is g_3 at (92,4), level 9995; its differential leaves stem 92 and does not touch stem 93, so HasRows decides nothing silently. A point that can confuse: IWX Lemma 5.65 has d_5(h_1 g_3) = h_1 h_6 d_0^2 over C, while the table has h_1 g_3 permanent. Both can hold. IWX also have d_3(Delta h_2^2 h_6) = tau h_1 h_6 d_0^2, and the classical file has the same as d_3 from (93,7) to (92,10), base 1. So on page 5 the target is killed by tau: h_1 g_3 does not survive over C, but tau h_1 g_3 can, and h_1 g_3 can classically.
@@ -2910,7 +2910,7 @@ The lines of the stem $`93`.
 Twice the identity of S/2 is the composite S/2 -> S^1 -> S^0 -> S/2 with eta in the middle. Since 2 theta_4 = 0, theta_4 extends over S/2, and since 2 theta_5 = 0, theta_5 lifts to S/2; the products with theta_4 and eta commute, and 2 eta = 0.
 
 - Kind: print
-- Used in: `twoPrimary_stableStem_93`
+- Used in: `twoPrimary_stableStem_93`, `stableStem_93`
 - Source: Beaudry, Goerss, Henn, arXiv 1712.08182v4, Lemma 3.1.5 (p. 21), with 2j = 0
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Remark 7.11 (2 theta_5 = 0)
 - Source: this atlas, the long exact sequence of a cofibre sequence
@@ -2939,7 +2939,7 @@ In Lean (`TwoPrimary93.lean`, `ThetaBracket.two_W`, fingerprint `a957c10e4e1a`):
 theta_4 theta_5 is divisible by 2, for an element theta_5 of the bracket of 2, theta_4, theta_4, 2, which has order 2.
 
 - Kind: print
-- Used in: `twoPrimary_stableStem_93`
+- Used in: `twoPrimary_stableStem_93`, `stableStem_93`
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 5.83 with its proof
 - Source: Burklund, Xu, arXiv 2302.11869v3, proof of Theorem 7.20: the same theta_5 lies in the bracket and has order 2
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. IWX say it as the card does: theta_4 theta_5 lies in theta_4 <2, theta_4, theta_4, 2> = <theta_4, 2, theta_4, theta_4> 2, so it is divisible by 2. The bracket is strictly defined because theta_4^2 = 0 and the 2-primary stem 61 is zero. Xu's Corollary 1.3 only says that some theta_5 has order 2, not that this one lies in the bracket. Burklund and Xu join the two facts without comment. This does no harm, because all of the 2-primary stem 62 has exponent 2. The proof in Lean uses only that eta theta_4 theta_5 = 0, which is weaker.
@@ -2961,7 +2961,7 @@ In Lean (`TwoPrimary93.lean`, `ThetaBracket.theta_mul`, fingerprint `08cda230d8d
 The product of a lift of theta_5 to S/2 with an extension of theta_4 over S/2, an element of the bracket of theta_4, 2, theta_5, is detected by h_1 g_3: it is not in filtration 6. This holds for every choice of lift and extension, because the indeterminacy has filtration at least 13 in the cofibre of tau. There the bracket is detected by h_0^3 h_4^2 h_6 in filtration 6: this is one sentence of the source, which gives no proof for it, so over C the element has filtration at most 6, and in weight 48 only tau h_1 g_3 is left there.
 
 - Kind: ours, from print; tables over C
-- Used in: `twoPrimary_stableStem_93`
+- Used in: `twoPrimary_stableStem_93`, `stableStem_93`
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, proof of Lemma 5.65 (the detection); Example 3.1 (the bracket does not contain zero)
 - Source: this atlas, data/ext/motivic-c-large.csv.gz, stem 93, weight 48, filtrations up to 6
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stem 93: the classes of the filtrations 3, 4, 5 and 6 other than h_1 g_3 support differentials
@@ -2984,7 +2984,7 @@ In Lean (`TwoPrimary93.lean`, `Stem93Two.y_not_mem`, fingerprint `ee17401f9349`)
 An element of stem 93 that comes from the top cell of S/2 is killed by 2.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_93`
+- Used in: `twoPrimary_stableStem_93`, `stableStem_93`
 - Source: this atlas, the long exact sequence of a cofibre sequence
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. S/2 -> S^1 -> S^1 with the second map 2 is part of the cofibre sequence. The map goes from stem 94 of S/2 to stem 93 of S, as in the Lean statement, and the composite is zero.
 
@@ -3005,7 +3005,7 @@ Exactness (standard).
 In stem 93 in filtration 10 every permanent cycle is, up to classes that are hit, the image of a permanent cycle of S/2 in stem 94 in the same filtration.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_93`
+- Used in: `twoPrimary_stableStem_93`, `stableStem_93`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 1, (94,10), base 1: target base 1, level 10000; C2_AdamsE2_ss.csv, (94,10), base 1: level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. In (93,10) base 1 is permanent, base 0 supports a d_2 and base 2 a d_6, and nothing is hit. So the permanent cycles are 0 and base 1. The line 1,94,10,1,1,10000 sends the permanent class (94,10), base 1, to it with jump 0. The Lean statement says the same and allows a difference in the boundaries, as (3.4) needs.
@@ -3028,7 +3028,7 @@ In Lean (`TwoPrimary93.lean`, `Stem93Two.ten`, fingerprint `86b0b3f40452`):
 Stem 93 has an element of filtration exactly 11, on h_0^4 Delta h_2^2 h_6, whose double is detected in filtration 13, by P^2 d_0 h_6, possibly plus h_0 x_{93,12}.
 
 - Kind: print; table
-- Used in: `twoPrimary_stableStem_93`
+- Used in: `twoPrimary_stableStem_93`, `stableStem_93`
 - Source: Burklund, Isaksen, Xu, arXiv 2408.00987v1, Proposition 3.29 and Remark 3.30 (pp. 19-20)
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (93,11), base 1: level 9000
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. BIX claim the 2-extension to P^2 h_6 d_0 without an error term. The error term tau^2 M^2 h_2 belongs only to the other argument, by the cofibre of tau. The weights fit the card: M^2 h_2 has weight 50, and the only permanent classical class that comes from weight 50 is h_0 x_{93,12}. The Lean field leaves p free, so either value is allowed. There is a second argument from the LWX files alone. The class of P^2 d_0 h_6 goes to S/2 with jump at least 1, so into filtration 14 or more, and there only (93,14), base 2, is left, which is already the image of h_0 x_{93,12}. So P^2 d_0 h_6 or P^2 d_0 h_6 + h_0 x_{93,12} detects a double. If the element of filtration 5 has order 2, only an element of filtration 11 can have this double. The choice of z does not matter, since a change lies in filtration 13 or more and its double in filtration 14 or more.
@@ -3054,7 +3054,7 @@ In Lean (`TwoPrimary93.lean`, `Stem93Two.detects_z`, fingerprint `e61fba65ad58`)
 h_0^2 times the class of the double is h_0^2 P^2 d_0 h_6 in filtration 15, and is not hit.
 
 - Kind: table (product in Ext)
-- Used in: `twoPrimary_stableStem_93`
+- Used in: `twoPrimary_stableStem_93`, `stableStem_93`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2, (93,13), base 0, and (93,14), base 0: level 9999, target base 0; (93,13), base 3, comes from S/2, so its double is zero; S0_AdamsE2_ss.csv, (93,15), base 0: level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The basis file writes (93,14), base 0, and (93,15), base 0, as h_0 and h_0^2 times the monomial of (93,13), base 0, so the product in Ext is read off directly. Both are permanent and not hit. If p contains h_0 x_{93,12}, its h_0^2-multiple is h_0^3 x_{93,12} = (93,15), base 1, which is hit by a d_2, so the sum is still not hit. A summand h_1 x_{92,12} would vanish because h_0 h_1 = 0. The statement holds for every possible p.
@@ -3078,7 +3078,7 @@ In Lean (`TwoPrimary93.lean`, `Stem93Two.h0_tower`, fingerprint `bf30410f56bb`):
 The permanent cycles of (93,13) are spanned, up to classes that are hit, by the class of the double, by h_1 x_{92,12} and by h_0 x_{93,12}. The last two detect images of elements of S/2.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_93`
+- Used in: `twoPrimary_stableStem_93`, `stableStem_93`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (93,13): base 0, 2, 3 of level 9000, base 1 supports a d_6; cofseq_S0__C2__S0.csv, iC = 1: (94,13), base 1, goes to base 2 with level 10000, and (94,12), base 1, to base 3 with level 9999; C2_AdamsE2_ss.csv: both are of level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Bases 0, 2 and 3 are permanent, base 1 supports a d_6, and nothing in (93,13) is hit. So the permanent cycles are spanned by bases 0, 2, 3, and also by p, base 2 and base 3 when p contains base 0. The line of base 3 has jump 1, so by (3.3) its value is known only up to base 2, the image of jump 0. One corrects the element of S/2 by the one for base 2, so an x' as in the Lean field exists. Bases 2 and 3 are h_1 x_{92,12} and h_0 x_{93,12} by the generator file.
@@ -3105,7 +3105,7 @@ In Lean (`TwoPrimary93.lean`, `Stem93Two.thirteen`, fingerprint `b5e9ce15b510`):
 The Adams spectral sequence of the sphere at 2 has in stem 102 these 59 classes on its page 2, with these ranks of differentials. Nothing is said about d_r from (103,7) for r >= 5 and from (103,9) for r >= 3: these are the two open lines that can reach the stem. The source leaves the target of base 0 in (102,30) open, with level 9996; it supports a d_4, because both classes of (101,34) are hit by a d_4 and only the two classes left in (102,30) can do this.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_102`
+- Used in: `twoPrimary_stableStem_102`, `stableStem_102`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 101, 102 and 103; the open lines are (103,7), base 0, level 9995, and (103,9), base 0, level 9997; for the d_4: (102,30), base 0 and 2, level 9996, and (101,34), base 0 and 1, level 4
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. A small program compared the 59 lines of rows102 with the 59 lines of the file: they are the same. The known differentials out of stem 102 match the hit classes of stem 101, and those out of stem 103 match the hit classes of stem 102, place by place and length by length. The only undetermined lines of stem 103 are (103,7) base 0 (level 9995, open from d_5) and (103,9) base 0 (level 9997, open from d_3), so the exception in card_in is exactly right. The d_4 is forced by the table: (101,34) has the bases 1 and 0 with level 4, so both are hit. A d_2 from (102,32) or a d_3 from (102,31) cannot do it, because these places hold only classes that are hit by a d_2, and nothing below (102,30) is left on E_5. In (102,30) one of three dimensions is hit by a d_2, so E_4 has dimension 2 and d_4 has rank 2 there. This rests on the entry that base 0 of (101,34) is hit; the source records this without a source class. If that entry were wrong, a class of (102,30) would survive and the order would be larger.
@@ -3149,7 +3149,7 @@ The lines of the stem $`102`.
 x_{103,7} is a permanent cycle, by its weight and the table of the cofibre of tau; the other class of (103,7) is hit by a d_2.
 
 - Kind: ours, from tables over C; table
-- Used in: `twoPrimary_stableStem_102`
+- Used in: `twoPrimary_stableStem_102`, `stableStem_102`
 - Source: this atlas, research/stem-bounds.md §6 (stem 103); data/ext/motivic-c-large.csv.gz
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (103,7): base 0 of level 9995, base 1 of level 2
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. By an argument of the atlas; the cited files do not contain all of its input. The table leaves only d_5 to (102,12), d_6 to (102,13) and d_10 to (102,17); everything else in stem 102 is gone on the page in question. The lift has weight 55. d_5: a value with class 1 alone supports a d_2; class 2 is killed by tau, so it is zero classically; the sum 1+2 has in the cofibre of tau the image 1+2 (in the basis there), which is a permanent cycle and is not hit (only class 1 is hit), while the lift is permanent there. d_6: only tau^2 times class 0 has weight 55, and it supports a d_2 on (101,15) class 0, which is killed only by tau^3. d_10: in weight 54 there are tau times class 1 and class 2; the first supports a d_2 on tau times (101,19) class 4, which is not zero. The note does not name the sum of the two; it is excluded too, because class 2 is a cycle. The run e112 has the same result: for tau times the class nothing is open before page 11. Weakest input: the machine tables over C and of the cofibre of tau, and the map between them. The file mod-tau-2.json of the repository ends in stem 96, so the table that is needed for stem 103 is not in data/ext; the card should name algnov-180.csv or the tables to stem 112. In Lean the statement for the whole place is right, since base 1 is hit and so is a cycle. If this class were not permanent, one class of filtration 12, 13 or 17 would be hit, the order would be 2^8, and the theorem would be false.
@@ -3171,7 +3171,7 @@ In Lean (`TwoPrimary102.lean`, `Stem102Two.seven`, fingerprint `424afa259db1`):
 h_3 Delta_1 g_2 is a permanent cycle, as a product of two: Delta_1 g_2 in (96,8) is one by an argument of ours.
 
 - Kind: ours, from tables over C and one machine row
-- Used in: `twoPrimary_stableStem_102`
+- Used in: `twoPrimary_stableStem_102`, `stableStem_102`
 - Source: this atlas, research/stems-push.md §13
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (103,9): one class, level 9997
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. By an argument of the atlas, with one machine row that has no proof by hand. Base 0 of (96,8) is Delta_1 g_2 and the only class of (103,9) is h_3 times it, so one permanent cycle gives the other. Step 1: A and A+B are excluded because h_2 Delta_1 g_2 is h_0^2 times generator 203 of (99,7), that is base 1 of (99,9), a permanent cycle, while h_2 A is not zero on E_3 and h_2 B = 0. Step 2: h_1 times the lift of B is not zero over C but is hit by a d_2 modulo tau; the table of C eta modulo tau has the d_3 from (97,10) to (96,13) of weight 52 that gives eta i(b) in filtration 13. Steps 3 and 4: in the table of groups modulo tau the class of filtration 8 goes under eta to an element of filtration 9 that eta kills, up to filtration 52, and eta G has filtration 12, as claimed. Step 5: tau times 98.10.1 is itself hit by the d_3 from (99,7), so eta z has filtration at least 11, and tau times 98.11.1 is the only candidate. Step 6: in C eta the image is base 0 of (98,11), level 9000; it is not hit if the row 2528046 (d_4 = 0 on base 3 of (99,7)) is right. I read this row but did not prove it. The weakest inputs are this row and the permanence over C of the class 97.9.1, which the note takes from its engine; the ledger e112, a different run, leaves this class open, and I did not find the entry in the runs that I opened. If the card failed with a d_3 on B, then h_3 B would be hit, the order would be 2^8 and sigma beta would lose its order 4 by this argument, so the theorem would be false.
@@ -3193,7 +3193,7 @@ In Lean (`TwoPrimary102.lean`, `Stem102Two.nine`, fingerprint `d16e190f462c`):
 An element of stem 102 that comes from the top cell of S/2 is killed by 2, and 2 raises the filtration.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_102`
+- Used in: `twoPrimary_stableStem_102`, `stableStem_102`
 - Source: this atlas, the long exact sequence of a cofibre sequence; 2 has filtration 1
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The composite of the map to the top cell with 2 is zero in the long exact sequence, and 2 has Adams filtration 1. The map q goes from stem 103 of S/2 to stem 102 of S and raises the filtration by 0. All three statements are standard and the indices are right.
 
@@ -3218,7 +3218,7 @@ Exactness (standard).
 In stem 102 in the filtrations 6, 8 and 12 every permanent cycle is, up to classes that are hit, the image of a permanent cycle of S/2 in stem 103 in the same filtration.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_102`
+- Used in: `twoPrimary_stableStem_102`, `stableStem_102`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 1, stem 103: (6,0), (8,0), (8,1), (12,0) go to the bases 0, 1, 2, 0 with level 10000; C2_AdamsE2_ss.csv: all four are of level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The four rows are (6,0) to 0, (8,0) to 1, (8,1) to 2 and (12,0) to 0, all of level 10000, so of jump 0; the four classes of S/2 have level 9000. In (102,8) base 0 supports a d_2, so the permanent cycles are spanned by the bases 1 and 2; in (102,6) and (102,12) there is one class. By linearity every permanent cycle is an image, and the statement in Lean allows classes that are hit as well.
@@ -3241,7 +3241,7 @@ In Lean (`TwoPrimary102.lean`, `Stem102Two.lines`, fingerprint `63640286da9d`):
 Stem 95 has an element beta on h_1 x_{94,8} (95,9) whose double is detected by h_0 x_{95,10} (95,11). If beta has filtration s and 2 beta lies in F^k, some lift of b to Ext(S/2) survives to the page k - s, and there its differential is the image of the class of 2 beta, up to classes that are hit and to elements of lower filtration. The lift is (96,9), base 0. Its d_3 is not zero, so 2 beta is not in F^12; its d_2 is zero, which excludes h_2 x_{92,10} and the sum. The elements of lower filtration can be subtracted because Delta_1 g_2 is a permanent cycle (the card h3-delta1-g2).
 
 - Kind: ours, from table
-- Used in: `twoPrimary_stableStem_102`
+- Used in: `twoPrimary_stableStem_102`, `stableStem_102`
 - Source: this atlas, research/stems-push.md §16, step 1; the card h1x94-8 (the class is a permanent cycle)
 - Source: Lin, Wang, Xu, Zenodo 14875701, C2_AdamsE2_ss.csv, (96,9), base 0: level 9997, target base 0 of (95,12)
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The argument also needs Delta_1 g_2, which the card does not say, and the wording of the general step is misleading. The general step holds in this form: if beta has filtration s and 2 beta is in F^k, k > s, there is a class e in the homotopy of C2 modulo filtration k over beta; if its leading class is a lift of b in filtration s, this lift survives to E_{k-s} and d_{k-s} of it is the image in Ext(C2) of the class of 2 beta, up to classes that are hit. Here s = 9. Since (95,10) has nothing left, k = 11: d_2 of the lift is the image of the class of 2 beta. Both classes of (96,9) of C2 have d_2 = 0, the image of A = h_2 x_{92,10} is base 2 of (95,11) and is not zero, and the image of B is zero, so 2 beta is on B or in F^12; A and A+B are excluded. If 2 beta were in F^12 it would be in F^13, because (95,12) of the sphere is 0, and then a lift would have d_3 = 0. Every lift has d_3 not zero: base 0 goes to base 0 of (95,12), nothing hits this before, and the other class, base 1 = i(h_2 x_{93,8}), has a d_4 and so d_3 = 0. The d_3 can be seen by hand from d_3(x_{94,8}) = h_1 x_{92,10} in (93,11). So the d_3 is not "the image of the class of 2 beta", as the card can be read; it only excludes filtration 12 and more. Elements of lower filtration: a leading class in filtration 5 to 8 has image 0 on the top cell, so it comes from the bottom cell, and it can be subtracted if it lifts to the sphere modulo filtration 13. This holds for ph_6 (open only from d_11), (96,6) and base 1 of (96,8), but for Delta_1 g_2 it needs d_3 = 0, so it uses the card h3-delta1-g2. The Lean field survives even without this: if d_3(Delta_1 g_2) were B, then B would be hit and DetectsAt 11 B only says that 2 beta is in F^12, which is true; then h3_B would fail. The step holds for every beta on b, so also for some beta. It needs that h_1 x_{94,8} is a permanent cycle; the source leaves this open from d_7. The only possible target is (94,16), whose class that is not killed by tau has weight 49, below the weight 50 of the lift, and the argument of section 6 and the ledger e112 exclude it. *Since then:* The general step is now worded with the indices, and the card names what it needs from h3-delta1-g2.
@@ -3263,7 +3263,7 @@ In Lean (`TwoPrimary102.lean`, `Stem102Two.detects_B`, fingerprint `0f3a72e563ff
 The product of h_0 x_{95,10} with h_3 is the class of (102,12), and is not hit. The only sources that the table leaves open are those of the cards x103-7 and h3-delta1-g2.
 
 - Kind: table; ours
-- Used in: `twoPrimary_stableStem_102`
+- Used in: `twoPrimary_stableStem_102`, `stableStem_102`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__Csigma__S0.csv, iC = 2, (95,11), base 1: target base 0, level 9999; S0_AdamsE2_ss.csv, (102,12), base 0: level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The row (95,11), base 1, target base 0, level 9999 is a jump by 1, and the relation in Ext gives the same: h_0 h_3 x_{95,10} = h_0^2 g_2 D_2, the one class of (102,12). Level 9000 says that it is permanent, not that nothing hits it. Its only possible sources are d_3 from (103,9) and d_5 from (103,7); the other classes of stem 103 below filtration 11 are permanent, hit or have known differentials. So the card follows from x103-7 and h3-delta1-g2 and from nothing less. Since A is a multiple of h_2, h_3 A = 0, and a detection of 2 beta by A+B would give the same product.
@@ -3285,7 +3285,7 @@ In Lean (`TwoPrimary102.lean`, `Stem102Two.h3_B`, fingerprint `0301f6e91fc9`):
 The permanent cycles of (102,10) are spanned, up to classes that are hit, by h_1 h_3 x_{94,8}, which detects sigma beta, and by a class that detects the image of an element of S/2.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_102`
+- Used in: `twoPrimary_stableStem_102`, `stableStem_102`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (102,10): base 1 and 2 of level 9000, base 0 supports a d_2; S0_AdamsE2_basis.csv (base 2 is the product); cofseq_S0__C2__S0.csv, iC = 1, (103,10), base 0: target base 1, level 10000; C2_AdamsE2_ss.csv, (103,10), base 0: level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Base 0 of (102,10) supports a d_2, the bases 1 and 2 have level 9000. Base 2 is the monomial h_1 h_3 x_{94,8}, and base 0 of (95,9) is h_1 x_{94,8}; so h_3 times the class of beta is c, in filtration 9 + 1 = 10. Base 0 of (103,10) of C2 is permanent and goes to base 1 with jump 0, so f detects the image of an element x. The coefficients k and l in Lean are natural numbers, which is enough in a space over F_2.
@@ -3312,7 +3312,7 @@ In Lean (`TwoPrimary102.lean`, `Stem102Two.ten`, fingerprint `e285ec2439a8`):
 In stem 105 nothing is left in the filtrations 14 to 17.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_102`
+- Used in: `twoPrimary_stableStem_102`, `stableStem_102`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stem 105, filtrations 14 to 17: no line has the target [NULL]
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. (105,14) is hit by a d_2; in (105,15) both classes support a differential; in (105,16) one class is hit and two support; in (105,17) base 1 is hit by a d_2, base 2 by a d_4, and base 0 supports a d_3. No line is undetermined. So the groups are trivial from page 5 on, and page 200 in Lean is right. The range 14 <= s < 18 is the one that the proof uses.
@@ -3334,7 +3334,7 @@ In Lean (`TwoPrimary102.lean`, `Stem102Two.gone_105`, fingerprint `cc67376bb9f1`
 An element of stem 102 of filtration exactly 17 has a product with nu of filtration exactly 18: h_2 times the class is h_0^2 P^2 j h_6, which is not hit. One line of the table that can reach this place is open, C_1 in (106,6) from d_12 on; C_1 is a permanent cycle by an argument of ours (the same as in the theorem for the stem 105).
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_102`
+- Used in: `twoPrimary_stableStem_102`, `stableStem_102`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__Cnu__S0.csv, iC = 2, (102,17), base 0: target base 1, level 9999; S0_AdamsE2_ss.csv, (102,17), base 0, and (105,18), base 1: level 9000; (102,17), base 1, supports a d_3; the open line is (106,6), base 0, level 9988
 - Source: this atlas, research/stem-bounds.md §6 (C_1 is a permanent cycle)
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
@@ -3358,10 +3358,10 @@ In Lean (`TwoPrimary102.lean`, `Stem102Two.nu_17`, fingerprint `030fecc10c07`):
 The Adams spectral sequence of the sphere at 2 has in stem 96 these 44 classes on its page 2, with these ranks of differentials. Nothing is said about d_r on (96,5) for r >= 11 and on (96,8) for r >= 3: these are the two open lines of the stem. No line of stem 97 is open.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_96`
+- Used in: `twoPrimary_stableStem_96`, `stableStem_96`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 95, 96 and 97; the open lines are (96,5), base 0, level 9989, and (96,8), base 0, level 9997
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The 44 lines of the stem 96 and the 44 rows in Lean are the same multiset. The lines "hit by d_r" match the lines "supports d_r" of the next stem, for 95/96, 96/97 and 97/98. The only lines of 96 with [NULL] and a level other than 9000 are (96,5) base 0, level 9989 (open from d_11), and (96,8) base 0, level 9997 (open from d_3). Lean leaves out exactly s = 5, r >= 11 and s = 8, r >= 3. In stem 97 every [NULL] line has level 9000, so nothing open enters the stem. Every hit line in 96 names its source, so the pages of card_in are exact.
 
 In Lean (`TwoPrimary96.lean`, `rows96`, fingerprint `fdb58d425f1c`):
 
@@ -3399,10 +3399,10 @@ The lines of the stem $`96`.
 p h_6 in (96,5) is a permanent cycle.
 
 - Kind: ours, from tables
-- Used in: `twoPrimary_stableStem_96`
+- Used in: `twoPrimary_stableStem_96`, `stableStem_96`
 - Source: this atlas, research/stem-bounds.md §6
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (96,5): one class, level 9989
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. An unrefereed argument; I found no fault. The steps hold on the tables. Ext(C2) in stem 63 has only i(h_6) in filtration at most 2. Ext(C2) in stem 97 begins in filtration 6, so nothing hits i(p h_6), which is base 1 of (96,5) and has level 9000. In stem 95 nothing survives in 8 and 10; (95,9) is excluded by sigma, since h_1 h_3 x_{94,8} in (102,10) is permanent and not hit. The classes in 11 (two), 16 (two) and 19 (one) and the top class (95,48) all have level 0 in iC=2, so they are images from C2. The rest has order at most 2 in the image of J. So the correction y has filtration at least 11, and p h_6 is permanent. The inputs from print are that p detects nu theta_4 and that h_0^2 g_3 detects theta_4 theta_5; the weakest is the second one, with the rows of C2. If the card failed, p h_6 would support d_11 or d_14, the order would be 2^9 and the field five would be false; the theorem would then say nothing.
 
 In Lean (`TwoPrimary96.lean`, `Stem96Two.five`, fingerprint `750617367ced`):
 
@@ -3421,10 +3421,10 @@ In Lean (`TwoPrimary96.lean`, `Stem96Two.five`, fingerprint `750617367ced`):
 Both classes of (96,8) are permanent cycles. For Delta_1 g_2 (base 0) this is an argument of ours that leaves no value for d_3, d_8 and d_11; for the other class (base 1) it is in the table.
 
 - Kind: ours, from tables over C and one machine row; table
-- Used in: `twoPrimary_stableStem_96`
+- Used in: `twoPrimary_stableStem_96`, `stableStem_96`
 - Source: this atlas, research/stems-push.md §13
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (96,8): base 0 of level 9997, base 1 of level 9000
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. An unrefereed argument that rests on one machine row; not proved by hand here. Base 1 of (96,8) has level 9000. For base 0 I checked these steps. A and B are the two free classes of weight 51 in (95,11); h_2 kills B and not A. In the machine table eta is nonzero on both 3090 and 3092, with the same value in (96,13). eta^2 x-hat has no value in the table (3294 has an empty h1target), and eta G is 3409 in (98,12). The image of h_2 x_{95,10} in C-eta has jump 0 and level 9000. The lines (99,7) bases 2 and 3 of C-eta are open only from d_7, so the d_4 is excluded by the row 2528046, which is a naturality row. The possible summand tau times 98.10.1 in step 5 does no harm, because it is eta times an element on h_6 e_0^2 and can be subtracted before one maps to C-eta. Not checked: the diagrams behind the machine rows, the permanence of 97.9.1 over C beyond its survival in the cofibre of tau, and the claims of step 1 on the filtrations 16 to 19. The weakest input is the machine row. If the card failed, the order would be 2^9, no delta would exist, and the theorem would say nothing.
 
 In Lean (`TwoPrimary96.lean`, `Stem96Two.eight`, fingerprint `d3fa3d446fff`):
 
@@ -3443,9 +3443,9 @@ In Lean (`TwoPrimary96.lean`, `Stem96Two.eight`, fingerprint `d3fa3d446fff`):
 An element of stem 96 that comes from the top cell of S/2 is killed by 2; 2 raises the filtration; 2 eta = 0.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_96`
+- Used in: `twoPrimary_stableStem_96`, `stableStem_96`
 - Source: this atlas, the long exact sequence of a cofibre sequence; 2 has filtration 1; the stem 1 is Z/2
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The map from S/2 in stem 97 to the sphere in stem 96 is the map to the top cell; it does not lower the filtration, and its composite with 2 is zero. 2 has filtration 1. 2 eta = 0. The indices are right.
 
 In Lean (`TwoPrimary96.lean`, `Stem96Two.two_q`, fingerprint `e0f37f85d3ad`):
 
@@ -3468,10 +3468,10 @@ Exactness (standard).
 In stem 96 in the filtrations 6, 13, 17 and 47 every permanent cycle is, up to classes that are hit, the image of a permanent cycle of S/2 in stem 97 in the same filtration.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_96`
+- Used in: `twoPrimary_stableStem_96`, `stableStem_96`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 1, stem 97: (6,0), (13,0), (17,0), (47,0) go to the bases 0, 2, 0, 0 with level 10000; C2_AdamsE2_ss.csv: all four are of level 9000; S0_AdamsE2_ss.csv: one class is left in each of the four filtrations
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The four rows go to the bases 0, 2, 0, 0 with level 10000, and the four sources have level 9000. In (96,13) the permanent cycles are spanned by base 2 and the hit class 1+2; in (96,17) base 1 is hit. So one class is left in each filtration, and the Lean statement modulo boundaries is what the table says. No open differential enters the stem 96, so the targets stay nonzero.
 
 In Lean (`TwoPrimary96.lean`, `Stem96Two.lines`, fingerprint `4f1ac11a35c6`):
 
@@ -3488,13 +3488,13 @@ In Lean (`TwoPrimary96.lean`, `Stem96Two.lines`, fingerprint `4f1ac11a35c6`):
 
 ## `sixteen-96`
 
-The class that is left in (96,16) detects the image of an element of S/2. The two lines give the length 2 of the jump, but not the partner: in S/2 the one class of (97,14) has a jump of length 2 with unnamed target, and the class of (96,16) is reached by a jump of length 2 from an unnamed source.
+The class that is left in (96,16) detects the image of an element of S/2. The table does not name the source: the class of (96,16) is reached by a jump of length at most 2, and the classes of S/2 that are still open are those of (97,14), from jump 2 on, and of (97,15), base 0, from jump 1 on.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_96`
-- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 1, (97,14), base 0: level 9998, target [NULL]; iC = 2, (96,16), base 0: level 2, [NULL]; C2_AdamsE2_ss.csv, (97,14), base 0: level 9000; S0_AdamsE2_ss.csv, (96,16): level 9000
+- Used in: `twoPrimary_stableStem_96`, `stableStem_96`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 1, (97,14), base 0: level 9998, target [NULL], and (97,15), base 0: level 9999, target [NULL]; iC = 2, (96,16), base 0: level 2, [NULL]; C2_AdamsE2_ss.csv, (97,14) and (97,15), base 0: level 9000; S0_AdamsE2_ss.csv, (96,16): level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **partly**. The Lean statement holds; one sentence of the card says more than the table. The line (97,14), level 9998, target [NULL] means "open from jump 2 on", not "has a jump of length 2". The row 2023482 behind it says only that jump 1 is zero. The line (97,15), base 0, level 9999, target [NULL] is open from jump 1 on and can hit (96,16) too. For (96,16) the level 2 is a bound: jumps of 3 and more are excluded (row 2586072). So the table does not say which of (97,14) and (97,15) is the source. The Lean statement does not need it. The class (96,16) is recorded as hit by the map to the top cell, so some element of S/2 goes to filtration exactly 16. Exactness gives the same: with delta as in four-delta-96, 4 delta lies on (96,16), and 8 delta = 0 because the classes in 17 and 47 are not divisible by 2. So w exists. The card should name both possible sources and call the jumps "at most 2". *Since then:* The card now says what the lines leave open, with both possible sources.
 
 In Lean (`TwoPrimary96.lean`, `Stem96Two.w_mem`, fingerprint `635af9f27968`):
 
@@ -3515,10 +3515,10 @@ In Lean (`TwoPrimary96.lean`, `Stem96Two.w_mem`, fingerprint `635af9f27968`):
 There is an element delta on Delta_1 g_2, and four times any element of the form delta + y, with y of filtration at least 9, is not zero and has filtration at most 16. In the cofibre of tau, stem 96 and weight 50, every element over the image of delta has a fourfold that is detected in filtration at most 16; in this weight the sphere has no class killed by a power of tau in the filtrations 9 to 16, so the statement goes over to the classical sphere.
 
 - Kind: ours, from computed tables over C
-- Used in: `twoPrimary_stableStem_96`
+- Used in: `twoPrimary_stableStem_96`, `stableStem_96`
 - Source: this atlas, research/stems-push.md §17, step 1
 - Source: Isaksen, Wang, Xu, Zenodo 6987227, algNovikov-machine.csv and algNovikov-Einfty.csv, stem 96, weight 50
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Line 3194 (96,8) has h0target v2^10 v3[4-2] + a term in filtration 40; line 3222 (96,15) has h0target line 3225 (96,16). The table of the last page has the same: "x96,8" with a hidden 2-extension to D^2 M h2 in 15, then D^2 M h0 h2 in 16. The other classes of weight 50 (lines 3191, 3193, 3225, 3231) have no 2-extension, so every element over the image has a fourfold in filtration exactly 16. Transfer, for every y in F^9: in weight at most 49 the cofibre of tau has in stem 96 only P^11 c0, of weight 49. So delta + y minus an element j of the image of J, with 2j = 0, lifts to D of weight 50. On E_2 weight 50 has no class killed by a power of tau in the filtrations 9 to 16. The classes that are hit there have sources of weight at least 50 ((97,7), (97,8), (97,10), (97,11), (97,12), (97,13)), so they die in weight 50 already, and no tau-torsion arises later. D is therefore detected in (96,8) and maps to an element over x96,8. 4D has filtration at most 16, is not killed by a power of tau, and its class stays nonzero classically. As 4j = 0, four times (delta + y) is not in F^17. Elements y on 17 have weight 50 and are covered; the image of J is covered by j. The Lean statement is exactly this. The lift does not need the permanence of Delta_1 g_2 over C separately; the classical delta is enough. The value of 2 on the cofibre of tau is machine data; I did not compute it again.
 
 In Lean (`TwoPrimary96.lean`, `Stem96Two.four_delta`, fingerprint `f689a61dca87`):
 
@@ -3540,10 +3540,10 @@ In Lean (`TwoPrimary96.lean`, `Stem96Two.four_delta`, fingerprint `f689a61dca87`
 The other class of (96,8), h_1 Delta h_1 h_3 h_6, is not hit, detects the image of an element of S/2, and spans with Delta_1 g_2 all that there is in (96,8).
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_96`
+- Used in: `twoPrimary_stableStem_96`, `stableStem_96`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (96,8): two classes, base 1 of level 9000; cofseq_S0__C2__S0.csv, iC = 1, (97,8), base 0: target base 1, level 10000; C2_AdamsE2_ss.csv, (97,8), base 0: level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Base 1 is the monomial h_1 times generator 28 times h_6, that is h_1 Delta h_1 h_3 h_6, of level 9000. The row (97,8), base 0, goes to base 1 with level 10000, and its source has level 9000. No class of (96,8) is hit. (96,8) has dimension 2, so d and f span it, also if d is Delta_1 g_2 plus f.
 
 In Lean (`TwoPrimary96.lean`, `Stem96Two.detects_f`, fingerprint `e357b530e51a`):
 
@@ -3566,10 +3566,10 @@ It detects the image of `v` (table: a row with jump $`0`).
 Twice an element of stem 96 of filtration exactly 12 has filtration exactly 13: h_0 times the class is the class of (96,13), which is not hit.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_96`
+- Used in: `twoPrimary_stableStem_96`, `stableStem_96`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2, (96,12), base 0,1: target base 2, level 9999; S0_AdamsE2_ss.csv, (96,13), base 2: level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The permanent class of (96,12) is base 0+1; base 1 alone supports a d_2, and nothing there is hit. The row has target base 2 and level 9999, a jump of 1. The hit part of (96,13) is the class 1+2, so base 2 is not hit. The statement holds for every z of filtration exactly 12.
 
 In Lean (`TwoPrimary96.lean`, `Stem96Two.two_twelve`, fingerprint `08e2d77cd32e`):
 
@@ -3589,10 +3589,10 @@ In Lean (`TwoPrimary96.lean`, `Stem96Two.two_twelve`, fingerprint `08e2d77cd32e`
 An element of stem 96 of filtration exactly 12 has a product with eta of filtration exactly 13: h_1 times the class is a class of (97,13) that is not hit.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_96`
+- Used in: `twoPrimary_stableStem_96`, `stableStem_96`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__Ceta__S0.csv, iC = 2, (96,12), base 0,1: target base 0, level 9999; S0_AdamsE2_ss.csv, (97,13), base 0: level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The target is base 0 of (97,13), h_1 times generator 212, of level 9000. Only base 2 is hit there, and no line of stem 98 up to filtration 17 is open, so the target is not hit later. The jump is 1, as in Lean.
 
 In Lean (`TwoPrimary96.lean`, `Stem96Two.eta_twelve`, fingerprint `ff37ff7f942a`):
 
@@ -3612,10 +3612,10 @@ In Lean (`TwoPrimary96.lean`, `Stem96Two.eta_twelve`, fingerprint `ff37ff7f942a`
 There is an element x on p h_6, which is not hit, and its double is detected by h_0 p h_6 in (96,6), which is not hit either.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_96`
+- Used in: `twoPrimary_stableStem_96`, `stableStem_96`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_basis.csv: the monomial of (96,6) is h_0 times that of (96,5); S0_AdamsE2_ss.csv, (96,6), base 0: level 9000; no differential reaches (96,5)
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The monomials are 26,1,69,1 (p h_6) and 0,1,26,1,69,1 (h_0 p h_6). (96,6) has level 9000. Stem 97 begins in filtration 7, so nothing hits either class. With ph6-96 an x exists, and 2x is not in F^7 for every such x.
 
 In Lean (`TwoPrimary96.lean`, `Stem96Two.two_x`, fingerprint `05de4071a2cb`):
 
@@ -3638,10 +3638,10 @@ In Lean (`TwoPrimary96.lean`, `Stem96Two.two_x`, fingerprint `05de4071a2cb`):
 The element x can be chosen so that 2x = eta alpha + (terms of filtration at least 12), where alpha in stem 95 lies in the bracket of kappa_1, 2 and theta_5 and is detected by h_6 d_1. Over C in weight 50 one chooses x with 2x = 0 in the cofibre of tau; then 2x is tau times an element of weight 51, where nothing is left in filtration 8.
 
 - Kind: ours, from tables over C and print
-- Used in: `twoPrimary_stableStem_96`
+- Used in: `twoPrimary_stableStem_96`, `stableStem_96`
 - Source: this atlas, research/stems-push.md §17, step 4
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 5, the entry h_6 d_1
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Lift x, up to the image of J, to X of weight 50. Line 3191 (p h_6) has no 2-extension. If i(X) contains the image of delta or the class in 15, subtract delta or 2 delta; this does not change the class of x. So 2i(X) = 0 and 2X = tau X' with X' of weight 51. In weight 51 the first class is h_1 h_6 d_1 in (96,6), and h_0 p h_6 is tau times it, so X' is on it. Then X' - eta alpha lies in filtration at least 7. In weight 51 Ext is zero in (96,7) and (96,8), since both classes of (96,8) have weight 50. So 2x - eta alpha is in F^9, which is F^12 classically. In weight 51 the class of (96,10) survives and is killed by tau; the card does not say so, but it does no harm. a = eta alpha has 2a = 0. The same x has filtration exactly 5 and 2x not in F^7, so all the fields for x hold for one x.
 
 In Lean (`TwoPrimary96.lean`, `Stem96Two.two_x_sub`, fingerprint `4c29ae0550e0`):
 
@@ -3659,13 +3659,13 @@ In Lean (`TwoPrimary96.lean`, `Stem96Two.two_x_sub`, fingerprint `4c29ae0550e0`)
 
 ## `eta-eta-alpha-96`
 
-For this alpha, eta squared times alpha has filtration at least 14: eta alpha is the bracket of eta, kappa_1 and 2 times theta_5, so it lies in the stem 34 times theta_5, and eta times these products has filtration at least 14.
+For this alpha, eta squared times alpha has filtration at least 14: eta alpha is the bracket of eta, kappa_1 and 2 times theta_5, so it lies in the stem 34 times theta_5, and eta times these products has filtration at least 14: the generators of the stem 34 on the classes of filtration 3, 4 and 6 can be chosen with eta-multiple 0. The bracket is defined only classically, because eta kappa_1 is not 0 over C.
 
 - Kind: ours, from table and print
-- Used in: `twoPrimary_stableStem_96`
+- Used in: `twoPrimary_stableStem_96`, `stableStem_96`
 - Source: this atlas, research/stems-push.md §17, step 4
-- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__Ctheta5__S0.csv, iC = 2, stems 34 and 35
-- **Not read again yet**
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__Ctheta5__S0.csv, iC = 2, stems 34 and 35; cofseq_S0__Ceta__S0.csv, iC = 2, stem 34, filtrations 3, 4 and 6: level 0
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. It holds in a stronger form. The bracket of eta, kappa_1, 2 needs eta kappa_1 = 0. Over C eta kappa_1 is not zero, but tau eta kappa_1 is (used in the proof of Lemma 7.36), so it is defined classically. Then eta alpha = beta theta_5 with beta in stem 34, of filtration at least 3. The table of C-eta gives elements on (34,3), (34,4) and (34,6) that eta kills. So eta beta lies in F^9 of stem 35, that is on (35,9) and the image of J. The rows (35,9), (35,17), (35,18), (35,19) of the cofibre of theta_5 have level 0, so theta_5 kills all of it. So eta a = 0 for the theta_5 of the table, and for another theta_5 of order 2 the change lies in F^14. The rows (34,6) and (34,8) alone, open from jump 7 and 5, would give only F^13 before the product with eta, and (35,5), open from jump 7, only F^12. So the argument needs the rows of C-eta as well; the card should cite them. *Since then:* The rows of the cofibre of eta are now cited.
 
 In Lean (`TwoPrimary96.lean`, `Stem96Two.eta_a`, fingerprint `01b7f8dee46a`):
 
@@ -3684,7 +3684,7 @@ In Lean (`TwoPrimary96.lean`, `Stem96Two.eta_a`, fingerprint `01b7f8dee46a`):
 The Adams spectral sequence of the sphere at 2 has in stem 86 these 45 classes on its page 2, with these ranks of differentials. The table leaves three lines of stem 87 open, and nothing is said here about their differentials: d_r from (87,5) for r >= 11, from (87,7) for r >= 7 and from (87,10) for r >= 4. The source leaves the target of base 0 in (86,22) open, with level 9996; it supports a d_4, because both classes of (85,26) are hit by a d_4 and only the two classes left in (86,22) can do this. The class of (86,16) that the table calls permanent is written as hit by a d_6: this is the card d6-Dh1H1.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_86`
+- Used in: `twoPrimary_stableStem_86`, `stableStem_86`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 85, 86 and 87; the open lines are (87,5), (87,7) and (87,10), base 0 each, levels 9989, 9993 and 9996; for the d_4: (86,22), base 0 and 2, level 9996, and (85,26), base 0 and 1, level 4
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
 - **Not read again yet**
@@ -3727,7 +3727,7 @@ The lines of the stem $`86`.
 h_1^2 c_3 in (87,5) is a permanent cycle.
 
 - Kind: print
-- Used in: `twoPrimary_stableStem_86`
+- Used in: `twoPrimary_stableStem_86`, `stableStem_86`
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 7.49 (it is treated as an element of the E_infinity page) and the tables of the differentials, which have no line for it
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (87,5): one class, level 9989
 - **Not read again yet**
@@ -3749,7 +3749,7 @@ In Lean (`TwoPrimary86.lean`, `Stem86Two.five`, fingerprint `e1febd484a9d`):
 x_{87,7} is a permanent cycle: its d_4 and its d_7 are zero, and no other differential is left.
 
 - Kind: print
-- Used in: `twoPrimary_stableStem_86`
+- Used in: `twoPrimary_stableStem_86`, `stableStem_86`
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 5.52 (d_4) and Lemma 5.77 (d_7)
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (87,7): one class, level 9993
 - **Not read again yet**
@@ -3771,7 +3771,7 @@ In Lean (`TwoPrimary86.lean`, `Stem86Two.seven`, fingerprint `f6a5bfbf2ddf`):
 Delta h_1 H_1 in (87,10) has d_4 = 0, no d_5, and a d_6 that is not zero and hits the one class of (86,16) that is left.
 
 - Kind: print
-- Used in: `twoPrimary_stableStem_86`
+- Used in: `twoPrimary_stableStem_86`, `stableStem_86`
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 5.53 (d_4) and Lemma 5.78 (d_6)
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (87,10): one class, level 9996; (86,16), base 0: level 9000, so the table does not know this differential
 - **Not read again yet**
@@ -3795,7 +3795,7 @@ In Lean (`TwoPrimary86.lean`, `Stem86Two.ten`, fingerprint `ddccd6bdc342`):
 An element of stem 86 that comes from the top cell of S/2 is killed by 2.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_86`
+- Used in: `twoPrimary_stableStem_86`, `stableStem_86`
 - Source: this atlas, the long exact sequence of a cofibre sequence
 - **Not read again yet**
 
@@ -3816,7 +3816,7 @@ Exactness (standard).
 In stem 86 in each of the filtrations 5, 6, 10, 13 and 14 there is a class that is not hit and that is the image of a permanent cycle of S/2 in stem 87 in the same filtration.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_86`
+- Used in: `twoPrimary_stableStem_86`, `stableStem_86`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 1, stem 87: (5,0), (6,0), (10,0), (13,0), (14,0) go to the bases 0, 1, 0, 0, 1 with level 10000; C2_AdamsE2_ss.csv: all five are of level 9000; S0_AdamsE2_ss.csv: the five targets are of level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
 - **Not read again yet**
@@ -3839,7 +3839,7 @@ In Lean (`TwoPrimary86.lean`, `Stem86Two.lines`, fingerprint `5f70601757fa`):
 There is an element of order 2 in stem 86 of filtration exactly 7, detected by h_1 x_{85,6} or by h_1 x_{85,6} + h_0 h_2 h_6 g. This is the extension that Isaksen, Wang and Xu leave open.
 
 - Kind: ours, from print and tables over C
-- Used in: `twoPrimary_stableStem_86`
+- Used in: `twoPrimary_stableStem_86`, `stableStem_86`
 - Source: this atlas, research/stems-push.md §10
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 17, the line (86,7,45), and Theorem 7.14
 - **Not read again yet**
@@ -3865,7 +3865,7 @@ In Lean (`TwoPrimary86.lean`, `Stem86Two.two_alpha`, fingerprint `2d83544b7704`)
 There is an element delta on h_2 h_6 g with 2 delta detected by h_0 h_2 h_6 g in filtration 7 and 4 delta detected by P h_1 h_6 d_0 in filtration 10.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_86`
+- Used in: `twoPrimary_stableStem_86`, `stableStem_86`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: (86,6), base 0: target base 1, level 9999; (86,7), base 1: target base 0, level 9997; S0_AdamsE2_ss.csv, (86,7), base 1, and (86,10), base 0: level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
 - **Not read again yet**
@@ -3893,7 +3893,7 @@ In Lean (`TwoPrimary86.lean`, `Stem86Two.two_delta_not_mem`, fingerprint `ecaa6a
 There is an element epsilon on h_0^3 h_6 i in filtration 11 with 2 epsilon detected in filtration 12 and 4 epsilon in filtration 13.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_86`
+- Used in: `twoPrimary_stableStem_86`, `stableStem_86`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: (86,11), base 1: target base 1, level 9999; (86,12), base 1: target base 0, level 9999; S0_AdamsE2_ss.csv, (86,12), base 1, and (86,13), base 0: level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
 - **Not read again yet**
@@ -3921,7 +3921,7 @@ In Lean (`TwoPrimary86.lean`, `Stem86Two.two_eps_not_mem`, fingerprint `013930c1
 Every element of the 2-primary stem 86 is killed by 8: both groups that Isaksen, Wang and Xu leave possible have exponent 8.
 
 - Kind: print
-- Used in: `twoPrimary_stableStem_86`
+- Used in: `twoPrimary_stableStem_86`, `stableStem_86`
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 1, stem 86; Corollary 1.3
 - **Not read again yet**
 
@@ -3934,5 +3934,30 @@ In Lean (`TwoPrimary86.lean`, `Stem86Two.eight`, fingerprint `79fb58729889`):
 <details><summary>The comment in Lean</summary>
 
 *$`8\pi = 0`* (print: both groups that are possible have this property).
+
+</details>
+
+## `odd-parts`
+
+The odd parts of five stable stems: Z/3 + Z/5 in the stem 86, Z/9 + Z/5 + Z/7 in the stem 93, (Z/3)^2 in the stem 94, nothing in the stem 96, (Z/3)^2 in the stem 102. Nothing at other odd primes. The image of J has odd torsion only in the stems 4k - 1, so in none of these five.
+
+- Kind: print
+- Used in: `stableStem_86`, `stableStem_93`, `stableStem_94`, `stableStem_96`, `stableStem_102`
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 1.1.13 (image of J) and Theorem 1.1.14 (cokernel, in dimensions up to 3pq - 6), p. 5
+- Source: Ravenel, Complex cobordism, 2nd ed., Table A3.4 (p. 369), stems 86, 93, 94, 96 and 102; Table A3.5 (p. 370)
+- Source: Isaksen, Wang, Xu, Stable homotopy groups of spheres (PNAS 2020), arXiv v1, Theorem 2.1 and Table 1, row 86 (p. 5)
+- **Not read again yet**
+
+In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
+
+```lean
+  odd : Nonempty (oddPart G ≃+ O)
+
+  finite : Finite G
+```
+
+<details><summary>The comment in Lean</summary>
+
+The odd part is $`O`.
 
 </details>

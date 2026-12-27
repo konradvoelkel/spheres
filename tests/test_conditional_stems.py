@@ -1009,6 +1009,30 @@ def test_the_facts_for_the_stem_86_are_in_the_data_set() -> None:
     assert two["2", 86, 7, "0"] == ("[NULL]", 9997)
 
 
+def test_the_whole_stems_have_the_statements_of_the_entries() -> None:
+    """The conclusions in WholeStems.lean are those of ClassicalStable/Entries.lean."""
+    folder = ROOT / "lean/AtlasOfSpheres"
+    whole = (folder / "Theory/Conditional/WholeStems.lean").read_text(
+        encoding="utf-8"
+    )
+    entries = (folder / "ClassicalStable/Entries.lean").read_text(
+        encoding="utf-8"
+    )
+
+    def conclusion(text: str, name: str) -> str:
+        body = text[text.index(f"theorem {name}") :]
+        found = re.search(
+            r"Nonempty \(StableStem \d+ ≃\+ .*?\) := by", body, re.S
+        )
+        assert found
+        return " ".join(found[0].split())
+
+    for n in (86, 93, 94, 96, 102):
+        assert conclusion(whole, f"stableStem_{n}") == conclusion(
+            entries, f"classical_stable_pi_{n} :"
+        )
+
+
 def test_the_cards_of_the_hypotheses_are_up_to_date() -> None:
     subprocess.run(
         [sys.executable, ROOT / "scripts/conditional_cards.py"], check=True
@@ -1083,6 +1107,7 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         "lifts109",
         "Stem109Two.diff_108",
         "Stem109Two.tower",
+        "HasOddPart.odd",
     } <= cards
     # the stems 86, 93, 94, 96, 102, 105 and 106: a field with a type of its own is data, the others are statements
     for file, structures in [
