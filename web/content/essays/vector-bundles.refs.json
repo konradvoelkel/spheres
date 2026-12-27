@@ -18,5 +18,41 @@
     "year": 2025,
     "arxiv": "2511.15616",
     "read": "Read as arXiv v2 (17 October 2026): the introduction. A preprint; the proofs were not read."
+  },
+  {
+    "id": "DavisDulaGonzalezMahowald2008",
+    "authors": ["Donald M. Davis", "Giora Dula", "Jesús González", "Mark Mahowald"],
+    "title": "Immersions of RP^{2^e−1}",
+    "year": 2008,
+    "venue": "Algebraic & Geometric Topology 8",
+    "pages": "997–1030",
+    "arxiv": "math/0701327",
+    "read": "Read in the first author's file, whose pages are cited: pp. 1 and 2."
+  },
+  {
+    "id": "DavisImmersions",
+    "authors": ["Donald M. Davis"],
+    "title": "Table of immersions and embeddings of real projective spaces",
+    "year": 2011,
+    "venue": "web page; the year is that of the latest entry",
+    "url": "https://www.lehigh.edu/~dmd1/immtable",
+    "read": "Read: the rows for n up to 32."
+  },
+  {
+    "id": "CadavidGonzalezGuzman2016",
+    "authors": ["Natalia Cadavid-Aguilar", "Jesús González", "Aldo Guzmán-Sáenz"],
+    "title": "The stability of the higher topological complexity of real projective spaces: an approach to their immersion dimension",
+    "year": 2016,
+    "arxiv": "1609.07565",
+    "read": "Read: pp. 1, 16 and 17."
+  },
+  {
+    "id": "Davis2011App",
+    "authors": ["Donald M. Davis"],
+    "title": "Algebraic topology: there’s an app for that",
+    "year": 2011,
+    "venue": "Math Horizons",
+    "url": "https://www.lehigh.edu/~dmd1/horizons.pdf",
+    "read": "Read. An article for a wide audience."
   }
 ]

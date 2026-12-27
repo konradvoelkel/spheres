@@ -33,6 +33,28 @@ The denominators of the same zeta values are the orders of the [image of J](/not
 In stem 7 the J-homomorphism is onto, so the quotient is zero and $\Theta_7=bP_8$ is cyclic of order 28. Reversing the orientation is the inverse in this group. It fixes the elements 0 and 14 and pairs the other 26, so there are 15 smooth 7-spheres
 if one forgets the orientation.
 
+**The first examples.** Milnor found exotic spheres in 1956 in a familiar place [@Milnor1956, §3, pp. 402–403]. Glue two copies of $\mathbb{R}^4\times S^3$ along $\mathbb{R}^4\setminus0$ by
+
+$$
+(u,v)\mapsto\Bigl(\frac{u}{|u|^2},\ \frac{u^hvu^j}{|u|}\Bigr),\qquad h+j=1,
+$$
+
+with the multiplication of quaternions. The result is a bundle of 3-spheres over $S^4$, a cousin of the [Hopf map](/notes/hopf-fibrations/) $S^7\to S^4$, which is the case $h=1$, $j=0$. Write $k=h-j$, an odd number. A function with only two critical points shows that the total space $M_k$ is homeomorphic to $S^7$. And $M_k$ bounds a bundle of 4-discs, whose signature is 1 and whose first Pontrjagin class is $\pm2k$ times a generator. If $M_k$ were the usual sphere, one could close it with an 8-disc to a smooth manifold with $p_1^2=4k^2$ and signature 1. Hirzebruch's formula $45\sigma=7p_2-p_1^2$ then says that $45+4k^2$ is divisible by 7, that is $k^2\equiv1$ modulo 7. So $M_3$ is exotic.
+
+Milnor could not say whether $M_k$ is the usual sphere for any $k$ except $\pm1$. The count above answers this. For a closed 8-manifold with a spin structure the number $(p_1^2-4\sigma)/896$ is an integer, as it is the $\hat A$-genus. So for a manifold with boundary a homotopy sphere it gives an invariant modulo 1 of the boundary. The generator of $bP_8$ bounds a manifold with $p_1=0$ and signature 8, and has $-\frac1{28}$. So the 28 classes have 28 different values. For $M_k$ one gets, with a suitable orientation,
+
+$$
+\frac{4k^2-4}{896}=\frac{k^2-1}{8}\cdot\frac1{28}.
+$$
+
+With $k=2m+1$ the number $(k^2-1)/8$ is $m(m+1)/2$. **Milnor's spheres are the triangular numbers modulo 28**:
+
+| $k$ | 1 | 3 | 5 | 7 | 9 | 11 | 13 | 15 | 17 | 19 | 21 | 23 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| class of $M_k$ in $\Theta_7\cong\mathbb{Z}/28$ | 0 | 1 | 3 | 6 | 10 | 15 | 21 | 0 | 8 | 17 | 27 | 10 |
+
+So $M_3$ generates the group, and $M_{15}$ is the usual sphere again. The triangular numbers take 16 of the 28 values. Without orientations this gives 11 of the 15 smooth structures. The other four, with the classes $\pm2,\pm5,\pm9,\pm12$, are not of this kind, though they are sums of such spheres. (This passage from 7 to 28 goes back to Eells and Kuiper. We have not read their paper and give our own computation.)
+
 ## Dimension 8 and the cokernel of J
 
 In even dimensions nothing bounds, and every exotic sphere comes from a stable stem. For small $n$ the quotient is ([Kervaire–Milnor 1963](/refs/#ref-KervaireMilnor1963), p. 512)

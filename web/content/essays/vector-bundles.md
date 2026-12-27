@@ -42,6 +42,28 @@ $c_d(E)=0$. This is a theorem of Murthy (1994), quoted in [@AsokFasel2015JAMS, p
 Over $\mathbb{R}$ the Chern class is not enough, by an example of Swan, quoted in [@AsokFaselLerbet2025, p. 2]; we add the short argument. Let $X$ be the quadric $x^2+y^2+z^2=1$ over $\mathbb{R}$ and $T$ its tangent bundle, so $r=d=2$. The normal bundle is trivial, so $T\oplus\mathcal{O}\cong\mathcal{O}^3$ and $c_2(T)=0$. But if $T$ split off a trivial line
 bundle, the real sphere would have a nowhere vanishing vector field. So $e(T)\neq0$ by the second row of the table with $r=d=2$. The Chern class forgets the [quadratic forms](/notes/why-quadratic-forms/) in $\KMW$.
 
+## How much room a projective space needs
+
+An *immersion* of a manifold in $\mathbb{R}^m$ is a smooth map that may cross itself but has no folds and no corners. The projective plane does not lie in $\mathbb{R}^3$ without crossings, but it can be immersed there: Boy's surface. How large must $m$ be for $\mathbb{RP}^n$?
+
+This is a question about vector bundles. Let $\xi$ be the tautological line bundle on $\mathbb{RP}^n$. The tangent bundle plus a trivial line is $(n+1)\xi$. In an immersion the normal bundle fills up what is missing, so stably it is $-(n+1)\xi$. By a theorem of Hirsch this condition is enough: for $n>8$ the space $\mathbb{RP}^n$ immerses in $\mathbb{R}^{n+k}$ if and only if a certain multiple of $\xi$, namely $(2^{\varphi(n)}-n-1)\xi$, is a bundle of rank $k$ plus a trivial one [@DavisDulaGonzalezMahowald2008, Lemma 2.1, p. 2]. Here $\varphi(n)$ counts the numbers $0<i\leq n$ that are 0, 1, 2 or 4 modulo 8, and $2^{\varphi(n)}$ is the order of $\xi-1$ in real K-theory. These are the numbers of [Bott periodicity](/notes/bott-periodicity/).
+
+So we ask again how many trivial lines [split off](#splitting-off-a-line). Donald Davis keeps a list of what is known [@DavisImmersions]. From it, the smallest $m$ for $\mathbb{RP}^n$:
+
+| $n$ | 2 | 3 | 4–6 | 7 | 8, 9 | 10, 11 | 12 | 13–15 | 16, 17 | 18, 19 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| $m$ | 3 | 4 | 7 | 8 | 15 | 16 | 18 | 22 | 31 | 32 |
+
+| $n$ | 20 | 21–23 | 24 | 25–27 | 28 | 29 | 30 | 31 | 32 |
+|---|---|---|---|---|---|---|---|---|---|
+| $m$ | 34 | 38 | 38 or 39 | 46 | 47 | 47 to 50 | 47 to 51 | 53 | 63 |
+
+The jump at each power of 2 has an easy reason. The total Stiefel–Whitney class of the normal bundle is $(1+x)^{-n-1}$. For $n=2^i$ its last term is $x^{n-1}$, so the normal bundle has rank at least $n-1$, and $m\geq2n-1$. In general the class shows that $m\geq2^{i+1}-1$ for $2^i\leq n<2^{i+1}$. For other $n$ one needs K-theory, bordism and topological modular forms, and for the immersions themselves obstruction theory.
+
+The smallest open case is $\mathbb{RP}^{24}$ in $\mathbb{R}^{38}$, by the state of the list (its latest entry is from 2011); a paper of 2016 still calls the case $n=24$ open [@CadavidGonzalezGuzman2016, p. 16].
+
+There is a use for these numbers. A robot arm whose joint can point along any line through the origin of $\mathbb{R}^{n+1}$ needs a plan that takes it from each position to each other one. No plan can depend continuously on the two positions. The least number of cases into which one must divide the task is, for $n\neq1,3,7$, one more than the smallest $m$ above, by a theorem of Farber, Tabachnikov and Yuzvinsky [@Davis2011App].
+
 ## Rows that are no matrix
 
 The simplest bundles are given by a row. If $a_0b_0+\dots+a_rb_r=1$ over a ring $A$, the columns $x$ with $\sum a_ix_i=0$ form a bundle $P$ of rank $r$ with $P\oplus A\cong A^{r+1}$. It is trivial if and only if $(a_0,\dots,a_r)$ is the first row of a matrix with determinant 1. Such a row is a map to $\mathbb{A}^{r+1}\smallsetminus0$, and the question is whether it lifts to $\operatorname{SL}_{r+1}$.

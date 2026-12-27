@@ -922,3 +922,28 @@ The checksums are the first 16 digits of SHA-256.
 - **Exotic spheres with a symmetry** (`exotic-spheres`, erratum `kuhn_quigley_wang_2026_parity`). Kuhn–Quigley–Wang (`3a4755192b89d81b`, version 1), pp. 1–8, 30, 31, 36, 37, in the text. A preprint; no proof was checked.
 - **Two open problems**: `curtis_conjecture` (`995055a3e9fa6a00`, p. 8), `kuhn_binary_digits_ext` (`4e358102730b85ca`, p. 438). A short search on 2026-12-27 found no solution of either.
 - **Linked circles** (`hopf-fibrations`, errata `hopf_1931_product_theorem`, `hopf_1930_negative_powers`, a citation in `classical_degree`). Read on page images: Hopf 1931 (`3b44afbdd530e77b`), pp. 637–642, 653, 654, 657–659, 662–665; 1926 (`335f65566c1dd59b`), pp. 215–219; 1930 (`305c2506ae606578`), p. 85. **Ours:** that every map $\mathbb{CP}^2\to S^2$ is trivial up to homotopy, as the answer to Hopf's question on p. 642.
+
+## Log, 2026-12-27 (Claude: after works of Donald Davis and Mark Behrens)
+
+The checksums are the first 16 digits of SHA-256.
+
+- **The part that repeats** (new essay). Davis, *Computing $v_1$-periodic homotopy groups …*, in the author's DVI file (`f6d27cccbb03b5ea`), converted; the lines of its pictures are lost, the theorems are not. Read on page images: pp. 4, 6, 22, 23; in the text: pp. 3–7, 43, 44. The numbers of the theorems do not show in the conversion; they are taken from the references to them in the text. Davis–Sun (`98652668b9404600`), pp. 1–8, in the text. No proof was checked. **Ours:** the comparison with the tables, the stems from which the periodic part is present, the degrees in the last table, and the formula with $a-n$, which is our reading of Thompson's groups $J_i(B^{qn})$, tested in 486 cases (`tests/test_davis_works.py`).
+- **How much room a projective space needs** (`vector-bundles`). Davis's table of immersions, rows $n\leq32$; *Immersions of RP^{2^e-1}* (`f1c788f37d1940e0`), pp. 1–2. The later literature was only searched.
+- **Open problem** `davis_products_with_h`: *An infinite family …* (`7266da483d27e871`), pp. 145–148, on page images.
+- **At the prime 3** (`the-root-invariant`). Behrens, *Root invariants in the Adams spectral sequence* (`c2ccd498f6a0527f`), pp. 4 and 45, on page images; Corollary 11.2 on p. 4. The proofs were not checked.
+- **A congruence behind each class** (`odd-primes`). Behrens 2009 (`0e3dd22d8aeb5cef`), pp. 3, 4, 28; Behrens–Laures (`cf07b3c3033eff81`), pp. 9, 14–16. **Ours:** the explicit right side of the congruence at $p=5$ (`tests/test_behrens_works.py`).
+- **Errata** `behrens_beta_with_large_index`, `behrens_2007_nu_cubed`: read on page images of the preprints (the second: `9f2513b98b11098d`, p. 30).
+- **The Barratt–Mahowald conjecture** (`exponents`, the note `two_primary_exponents_of_odd_spheres`, erratum `selick_1984_barratt_mahowald_scheme`). Davis–Mahowald 1989 (`7bc62ff513e2fe81`), p. 49 on the page image, Theorem 1.1 in the text; Selick 1984, p. 97, on the page image again. A mistake of the atlas from 2026-12-04: Selick's scheme was entered without a second source. The largest orders on $S^{11}$ and $S^{13}$ are compared in `tests/test_davis_works.py`.
+
+## Log, 2026-12-27 (Claude: after works of Kervaire, Milnor, Bruner and Baues)
+
+The checksums are the first 16 digits of SHA-256.
+
+- **Reading the class off a manifold** (`hopf-fibrations`). Kervaire 1956 (the volume: `f4866a03076f469e`), pp. 231 and 242 on page images, pp. 219–244 in a text made by OCR. For $d=1,3,7$ the identity with the Hopf invariant is proved on p. 242; for all odd $d$ it is announced in a footnote on p. 220. **Ours:** that the degree $c$ is 0 for the normal framing that belongs to a tangential one, and the table. The class of $SO(3)$ is $2\nu$ in the literature, which agrees.
+- **The first examples** (`exotic-spheres`). Milnor 1956 (`8a4401c89e3ab156`), pp. 402 and 403 on page images, pp. 399–404 in the text. **Ours:** the computation modulo 28 with the $\hat A$-genus, and the count 16 and 11. The result is known (Eells–Kuiper 1962, not read).
+- **One formula behind many differentials** (`reading-an-ext-chart`). Bruner 1984 (`1a7d793ca742c4e5`), all pages on images; Bruner–Nassau–Tilson (`872ec4e511a7006e`), pp. 3–5. **Ours:** the evaluation in the table.
+- **At most three times the stem** (`the-root-invariant`) and the problem `bredon_loeffler_conjecture`. Bruner–Greenlees (`00cae5bd8580fe71`), pp. 289, 290, 294 and 295 on page images.
+- **The same element with three discs** (`braids`). Baues–Mikhailov (`be95fe01004ca18d`), pp. 9–14 on page images. **Ours:** the example of degree $k$.
+- **Not every table is the table of a space** (`hopf-fibrations`). Baues–Frankland (`0f87adfa55bc0f1c`), pp. 7, 16 and 17.
+- **Erratum** `baues_jibladze_2004_missing_differential`: arXiv v1 (`6f71f925885087b9`), p. 17 on the page image. The erratum `mahowald_tangora_1967_table_1_1_2` now cites Bruner directly.
+- **Minami's conjecture.** Benson–Li, Theorem 1.4 and Remark 1.1 (v1, p. 3), read again: the indices begin at $f_2$, $p_4$, $D_3(2)$ and $p'_4$. The entry had said "for all j".
