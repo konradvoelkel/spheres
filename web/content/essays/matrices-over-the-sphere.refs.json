@@ -1,0 +1,74 @@
+[
+  {
+    "id": "Waldhausen1982Operations",
+    "authors": ["Friedhelm Waldhausen"],
+    "title": "Operations in the algebraic K-theory of spaces",
+    "year": 1982,
+    "venue": "Algebraic K-Theory, Oberwolfach 1980, Part II, Lecture Notes in Mathematics 967",
+    "pages": "390–409",
+    "url": "https://www.math.uni-bielefeld.de/~fw/",
+    "read": "Read: pp. 390–392, 399, 400 and 407–409."
+  },
+  {
+    "id": "Waldhausen1984Chromatic",
+    "authors": ["Friedhelm Waldhausen"],
+    "title": "Algebraic K-theory of spaces, localization, and the chromatic filtration of stable homotopy",
+    "year": 1984,
+    "venue": "Algebraic Topology, Aarhus 1982, Lecture Notes in Mathematics 1051",
+    "pages": "173–195",
+    "url": "https://www.math.uni-bielefeld.de/~fw/",
+    "read": "Read: pp. 173–180 and 192–194."
+  },
+  {
+    "id": "Waldhausen1987Concordance",
+    "authors": ["Friedhelm Waldhausen"],
+    "title": "Algebraic K-theory of spaces, concordance, and stable homotopy theory",
+    "year": 1987,
+    "venue": "Algebraic Topology and Algebraic K-Theory, Annals of Mathematics Studies 113",
+    "pages": "392–417",
+    "url": "https://www.math.uni-bielefeld.de/~fw/",
+    "read": "Read: pp. 392 and 393. The proof was not read."
+  },
+  {
+    "id": "BokstedtWaldhausen1987",
+    "authors": ["Marcel Bökstedt", "Friedhelm Waldhausen"],
+    "title": "The map BSG → A(*) → QS⁰",
+    "year": 1987,
+    "venue": "Algebraic Topology and Algebraic K-Theory, Annals of Mathematics Studies 113",
+    "pages": "418–431",
+    "url": "https://www.math.uni-bielefeld.de/~fw/",
+    "read": "Read: pp. 418–425. The proof of the properties of the transfer was not checked."
+  },
+  {
+    "id": "Rognes2002TwoPrimary",
+    "authors": ["John Rognes"],
+    "title": "Two-primary algebraic K-theory of pointed spaces",
+    "year": 2002,
+    "venue": "Topology 41",
+    "pages": "873–926",
+    "doi": "10.1016/S0040-9383(01)00005-2",
+    "read": "Read: pp. 873–879, 915 and 916. The computation was not checked."
+  },
+  {
+    "id": "Rognes2003Whitehead",
+    "authors": ["John Rognes"],
+    "title": "The smooth Whitehead spectrum of a point at odd regular primes",
+    "year": 2003,
+    "venue": "Geometry & Topology 7",
+    "pages": "155–184",
+    "doi": "10.2140/gt.2003.7.155",
+    "arxiv": "math/0304384",
+    "read": "Read: pp. 155–158, 173, 174 and 178–180. The results assume the Lichtenbaum–Quillen conjecture, which has been proved since."
+  },
+  {
+    "id": "BlumbergMandell2019",
+    "authors": ["Andrew J. Blumberg", "Michael A. Mandell"],
+    "title": "The homotopy groups of the algebraic K-theory of the sphere spectrum",
+    "year": 2019,
+    "venue": "Geometry & Topology 23",
+    "pages": "101–134",
+    "doi": "10.2140/gt.2019.23.101",
+    "arxiv": "1408.0133",
+    "read": "Read in version 3 of the preprint: pp. 1–5."
+  }
+]

@@ -2512,7 +2512,7 @@ vocabularies:
       latex: '\mathbf{S}_{#0}'
       role: sheaf
       description: >-
-        Asok–Fasel's sheaf $\mathbf{S}_n$, the cokernel of a map $\mathbf{K}^{\mathrm{Q}}_n\to\KM_n$; a quotient of $\KM_n/(n-1)!$, equal to it after $n-2$ contractions. Suslin's conjecture says that it is equal to it before contraction: proved for $n=3$ and $n=5$ (Asok–Fasel–Williams 2020), $n=4$ (Röndigs 2022, characteristic $\neq2,3$), and in a preprint for all $n$ over infinite perfect fields (Feng–Yang–Yin 2026).
+        Asok–Fasel's sheaf $\mathbf{S}_n$, the cokernel of a map $\mathbf{K}^{\mathrm{Q}}_n\to\KM_n$; a quotient of $\KM_n/(n-1)!$, equal to it after $n-2$ contractions. Suslin's conjecture says that it is equal to it before contraction: for $n=3$ it is equivalent to Milnor's conjecture on quadratic forms in degree 3 (Suslin 1984, Proposition 4.5), which Merkurjev and Suslin proved (1990, Proposition 11.10); proved for $n=5$ (Asok–Fasel–Williams 2020), $n=4$ (Röndigs 2022, characteristic $\neq2,3$), and in a preprint for all $n$ over infinite perfect fields (Feng–Yang–Yin 2026).
     - id: SAFc
       plain: "S_#0^(-#1)"
       latex: '(\mathbf{S}_{#0})_{-#1}'
@@ -3385,6 +3385,69 @@ references:
     read: >-
       Read: the README and the tables for the $E_2$-page, by scripts and in single rows. Line numbers count the
       header as line 1.
+  - id: Hopf1926
+    type: article
+    authors: [Heinz Hopf]
+    title: Abbildungsklassen n-dimensionaler Mannigfaltigkeiten
+    year: 1926
+    venue: Mathematische Annalen
+    volume: '96'
+    pages: 209–224
+    doi: 10.1007/BF01209163
+    contains: >-
+      For a closed oriented $n$-manifold $\mu$, $n\ge1$, and every integer $g$ there is exactly one homotopy class of maps $\mu\to S^n$ of degree $g$ (Satz III, p. 218).
+    read: >-
+      Read: pp. 215–219.
+  - id: Hopf1930Algebra
+    type: article
+    authors: [Heinz Hopf]
+    title: Zur Algebra der Abbildungen von Mannigfaltigkeiten
+    year: 1930
+    venue: Journal für die reine und angewandte Mathematik
+    volume: '163'
+    pages: 71–88
+    doi: 10.1515/crll.1930.163.71
+    contains: >-
+      A map of closed oriented $n$-manifolds induces a ring homomorphism in the opposite direction on the intersection rings (Satz I). The maps of $\mathbb{CP}^n$ to itself, up to their effect in homology, are given by an integer $u$ and have degree $u^n$ (Satz VI, p. 85).
+    read: >-
+      Read: p. 85.
+  - id: KuhnQuigleyWang2026
+    type: preprint
+    authors: [Nicholas J. Kuhn, J.D. Quigley, Oliver H. Wang]
+    title: Exotic representation spheres
+    year: 2026
+    arxiv: '2612.27664'
+    contains: >-
+      Which exotic spheres have a smooth action of $C_p$, $p$ odd, with given dimension of the fixed points, in terms of $C_p$-equivariant stems (Theorems A and B). Explicit results for $p=3$ up to dimension 20 (Theorem 8.1).
+    read: >-
+      Read in version 1: pp. 1–8, 30, 31, 36 and 37. The proofs were not checked.
+  - id: Kuhn2018AdamsFiltration
+    type: article
+    authors: [Nicholas J. Kuhn]
+    title: Adams filtration and generalized Hurewicz maps for infinite loopspaces
+    year: 2018
+    venue: Inventiones Mathematicae
+    volume: '214'
+    pages: 957–998
+    arxiv: '1403.7501'
+    doi: 10.1007/s00222-018-0814-0
+    contains: >-
+      Classes of high Adams filtration go to zero under the Hurewicz map of an infinite loop space (Theorem 1.6). Curtis's conjecture (Conjecture 1.15, p. 8).
+    read: >-
+      Read in version 3 of the preprint: p. 8.
+  - id: BrotoHungKuhnPalmieriPriddyYagita2007
+    type: incollection
+    authors: [Carles Broto, Nguyễn H. V. Hưng, Nicholas J. Kuhn, John H. Palmieri, Stewart Priddy, Nobuaki Yagita]
+    title: The problem session
+    year: 2007
+    venue: Proceedings of the School and Conference in Algebraic Topology, Hanoi 2004, Geometry & Topology Monographs
+    volume: '11'
+    pages: 435–441
+    arxiv: '0903.5034'
+    contains: >-
+      Problem 3.1 (Kuhn): does $\operatorname{Ext}_A^{s,t}(\mathbb{F}_2,\mathbb{F}_2)$ vanish if $t$ has more than $s$ binary digits 1?
+    read: >-
+      Read: p. 438.
   - id: Hopf1931
     type: article
     authors: [Heinz Hopf]
@@ -3398,7 +3461,7 @@ references:
       The maps $S^3\to S^2$ form infinitely many classes (Satz I), by the invariant $\gamma$, the linking number of the preimages of two points (Satz II and p. 638).
       The map $z=(x_1+ix_2)/(x_3+ix_4)$ has great circles as preimages, any two of them linked with linking number $\pm1$, so $\gamma=\pm1$ (p. 655).
     read: >-
-      Read in a scan of the journal: the introduction with Satz I and II (pp. 637–638) and the example of the map with great circles as fibres (p. 655).
+      Read in a scan of the journal: the introduction (pp. 637–642), the example of the map with great circles as fibres (pp. 654–655), §7 and the second proof (pp. 659, 664–665).
   - id: Mondal2025
     type: preprint
     authors: [Trishan Mondal]
@@ -4458,6 +4521,84 @@ references:
       Read in the manuscript (the "Alaska notes", 435 pages). Locators "ms p." are the manuscript's printed page
       numbers (ms p. 15 is PDF p. 24, ms p. 95 is PDF p. 104, ms p. 119 is PDF p. 128); whether they agree with
       the published volume (AMS, 1996) was not checked.
+  - id: ArakiToda1965
+    type: article
+    authors: [Shôrô Araki, Hirosi Toda]
+    title: Multiplicative structures in mod $q$ cohomology theories, I
+    year: 1965
+    venue: Osaka Journal of Mathematics
+    volume: '2'
+    pages: 71–115
+    doi: 10.18910/8121
+    url: https://ir.library.osaka-u.ac.jp/repo/ouka/all/8121/ojm02_01_04.pdf
+    contains: >-
+      The order of the identity of the Moore spectrum mod $q$ (Theorem 1.1, p. 75), its stable self-maps in degrees up to 2 (Theorem 4.1, p. 97), and when cohomology mod $q$ has a product (Theorem 5.9, pp. 114–115).
+    read: >-
+      Read: pp. 75, 94, 97, 114 and 115.
+  - id: ArakiToda1966
+    type: article
+    authors: [Shôrô Araki, Hirosi Toda]
+    title: Multiplicative structures in mod $q$ cohomology theories, II
+    year: 1966
+    venue: Osaka Journal of Mathematics
+    volume: '3'
+    pages: 81–120
+    doi: 10.18910/4430
+    url: https://ir.library.osaka-u.ac.jp/repo/ouka/all/4430/ojm03_01_09.pdf
+    contains: >-
+      The products on K-theory mod $q$: there are $q$ (Theorem 6.1, p. 82), all associative (Corollary 10.8, p. 107), and the commutative ones are counted (pp. 88 and 91).
+    read: >-
+      Read: pp. 82, 88, 91 and 107.
+  - id: Araki1982Idempotents
+    type: article
+    authors: [Shôrô Araki]
+    title: Equivariant stable homotopy theory and idempotents of Burnside rings
+    year: 1982
+    venue: Publications of the Research Institute for Mathematical Sciences
+    volume: '18'
+    pages: 1193–1212
+    doi: 10.2977/prims/1195183305
+    contains: >-
+      The stable equivariant groups split by classes of perfect subgroups $H$, and the part of $H$ is a group for $N_GH/H$ (Theorem A, p. 1193). Examples: the symmetric groups on 5 and 6 things (p. 1211).
+    read: >-
+      Read: pp. 1193, 1194, 1210 and 1211.
+  - id: tomDieck1972Kobordismentheorie
+    type: article
+    authors: [Tammo tom Dieck]
+    title: Kobordismentheorie klassifizierender Räume und Transformationsgruppen
+    year: 1972
+    venue: Mathematische Zeitschrift
+    volume: '126'
+    pages: 31–39
+    doi: 10.1007/BF01580352
+    contains: >-
+      The cobordism classes of manifolds with an action of an abelian $p$-group without a common fixed point form the ideal $(p,m_1,\dots,m_{n-1})$, where $n$ is the number of cyclic factors (Sätze 1 and 2, p. 32).
+    read: >-
+      Read: pp. 31–33.
+  - id: tomDieckPetrie1978
+    type: article
+    authors: [Tammo tom Dieck, Ted Petrie]
+    title: Geometric modules over the Burnside ring
+    year: 1978
+    venue: Inventiones Mathematicae
+    volume: '47'
+    pages: 273–287
+    doi: 10.1007/BF01579214
+    contains: >-
+      Congruences between the degrees of a stable equivariant map on the fixed points of all subgroups (Theorem 3, p. 278), with examples (pp. 285–287).
+    read: >-
+      Read: pp. 273, 275, 277–279 and 285–287.
+  - id: tomDieck1987ICM
+    type: incollection
+    authors: [Tammo tom Dieck]
+    title: Geometric representation theory of compact Lie groups
+    year: 1987
+    venue: 'Proceedings of the International Congress of Mathematicians, Berkeley 1986, volume 1'
+    pages: 615–622
+    contains: >-
+      The group of stable homotopy representations is the Picard group of the Burnside ring (Theorem 2, p. 616).
+    read: >-
+      Read: pp. 616 and 617.
   - id: tomDieck1987
     type: book
     authors: [Tammo tom Dieck]
@@ -4513,7 +4654,7 @@ references:
       $(\Omega\Sigma A,A)$ (Theorem (5.6), p. 183), and of homology and cohomology rings (Corollaries (5.7),
       (5.8)). Applications (the suspension triad) are left to a sequel.
     read: >-
-      Read: pp. 170–171 and 182–184, in the JSTOR scan.
+      Read: pp. 170–171, 176–178 and 182–184, in the JSTOR scan.
   - id: WangXu2017
     type: article
     authors: [Guozhen Wang, Zhouli Xu]
@@ -5412,6 +5553,164 @@ references:
       the stable stems.
     read: >-
       Read in a scan of the journal version: pp. 67–68, p. 69 (to Theorem 1.6), and the reference list.
+  - id: Suslin1977StablyFree
+    type: article
+    authors: [Andrei Suslin]
+    title: On stably free modules
+    year: 1977
+    venue: Mathematics of the USSR, Sbornik
+    volume: '31'
+    pages: 479–491
+    doi: 10.1070/SM1977v031n04ABEH003717
+    contains: >-
+      For a unimodular row $(a_0,\dots,a_r)$ over a commutative ring, $(a_0^{n_0},\dots,a_r^{n_r})$ is the first row of a matrix of determinant 1 if $r!$ divides $n_0\cdots n_r$ (Theorem 2). The matrices now called Suslin matrices (§5).
+    read: >-
+      Read in the Russian original, Mat. Sbornik 102 (144), 1977, pp. 537–550: pp. 537, 539 and 547–549. Our page numbers are those of the original; the translation was not compared.
+  - id: Suslin1980Cancellation
+    type: incollection
+    authors: [Andrei Suslin]
+    title: The cancellation problem for projective modules and related questions
+    year: 1980
+    venue: 'Proceedings of the International Congress of Mathematicians, Helsinki 1978, volume 1'
+    pages: 323–330
+    read: >-
+      Read, in Russian: pp. 326 and 327.
+  - id: Suslin1984HomologyGL
+    type: article
+    authors: [Andrei Suslin]
+    title: Homology of $\operatorname{GL}_n$, characteristic classes and Milnor K-theory
+    year: 1984
+    venue: Trudy Matematicheskogo Instituta imeni V. A. Steklova
+    volume: '165'
+    pages: 188–204
+    url: https://www.mathnet.ru/eng/tm2280
+    contains: >-
+      $H_n(\operatorname{GL}_n)/H_n(\operatorname{GL}_{n-1})\cong\KM_n$ for infinite fields, and the conjecture on the image of $K_n\to\KM_n$ (pp. 188, 200).
+    read: >-
+      Read, in Russian: pp. 188 and 200.
+  - id: Suslin1987Fields
+    type: incollection
+    authors: [Andrei Suslin]
+    title: Algebraic K-theory of fields
+    year: 1987
+    venue: 'Proceedings of the International Congress of Mathematicians, Berkeley 1986, volume 1'
+    pages: 222–244
+    read: >-
+      Read: pp. 230, 232, 235 and 237.
+  - id: Suslin1990Bloch
+    type: article
+    authors: [Andrei Suslin]
+    title: $K_3$ of a field and the Bloch group
+    year: 1990
+    venue: Trudy Matematicheskogo Instituta imeni V. A. Steklova
+    volume: '183'
+    pages: 180–199
+    url: https://www.mathnet.ru/eng/tm1914
+    contains: >-
+      $K_3$ of an infinite field modulo Milnor K-theory is an extension of the Bloch group by a group made of roots of unity (Theorem 5.2, p. 197).
+    read: >-
+      Read, in Russian: pp. 181, 183, 192–194, 197 and 198. The English translation (Proceedings of the Steklov Institute 1991, no. 4, pp. 217–239) was not compared.
+  - id: MerkurjevSuslin1990K3
+    type: article
+    authors: [Alexander Merkurjev, Andrei Suslin]
+    title: The group $K_3$ for a field
+    year: 1990
+    venue: Izvestiya Akademii Nauk SSSR, Seriya Matematicheskaya
+    volume: '54'
+    pages: 522–545
+    url: https://www.mathnet.ru/eng/im1085
+    contains: >-
+      The torsion of the indecomposable part of $K_3$; $K_3$ of all number fields (pp. 523, 544); Milnor's conjecture on quadratic forms in degree 3 (Proposition 11.10, p. 542).
+    read: >-
+      Read, in Russian: pp. 523, 540 and 542–544. The English translation was not compared.
+  - id: SuslinVoevodsky1996
+    type: article
+    authors: [Andrei Suslin, Vladimir Voevodsky]
+    title: Singular homology of abstract algebraic varieties
+    year: 1996
+    venue: Inventiones Mathematicae
+    volume: '123'
+    pages: 61–94
+    doi: 10.1007/BF01232367
+    read: >-
+      Read in the preprint: pp. 6 and 29, whose page numbers we use. The printed version was not compared.
+  - id: Suslin1999Milnor
+    type: incollection
+    authors: [Andrei Suslin]
+    title: Voevodsky's proof of the Milnor conjecture
+    year: 1999
+    venue: 'Current Developments in Mathematics 1997, International Press'
+    pages: 173–188
+    read: >-
+      Read: pp. 184 and 186.
+  - id: SuslinVoevodsky2000
+    type: incollection
+    authors: [Andrei Suslin, Vladimir Voevodsky]
+    title: Bloch–Kato conjecture and motivic cohomology with finite coefficients
+    year: 2000
+    venue: 'The arithmetic and geometry of algebraic cycles, Kluwer'
+    pages: 117–189
+    read: >-
+      Read in the preprint: pp. 25 and 26, whose page numbers we use. The printed version was not compared.
+  - id: James1957Multiplication1
+    type: article
+    authors: [I. M. James]
+    title: Multiplication on spheres (I)
+    year: 1957
+    venue: Proceedings of the American Mathematical Society
+    volume: '8'
+    pages: 192–196
+    doi: 10.2307/2032838
+    contains: >-
+      A multiplication on $S^n$ is commutative up to homotopy only for $n=1$ (Theorem 1.1).
+    read: >-
+      Read: pp. 192–194.
+  - id: James1957Multiplication2
+    type: article
+    authors: [I. M. James]
+    title: Multiplication on spheres. II
+    year: 1957
+    venue: Transactions of the American Mathematical Society
+    volume: '84'
+    pages: 545–558
+    doi: 10.2307/1992830
+    contains: >-
+      The multiplications on $S^n$ correspond to $\pi_{2n}(S^n)$ (Theorem 1.1); of the twelve on $S^3$ eight are associative up to homotopy (Theorem 1.3); on $S^7$ none is (Theorem 1.4).
+    read: >-
+      Read: pp. 545, 546, 548 and 549.
+  - id: James1959Stiefel
+    type: article
+    authors: [I. M. James]
+    title: Spaces associated with Stiefel manifolds
+    year: 1959
+    venue: Proceedings of the London Mathematical Society (3)
+    volume: '9'
+    pages: 115–140
+    doi: 10.1112/plms/s3-9.1.115
+    read: >-
+      Read: p. 121.
+  - id: James1971Products
+    type: article
+    authors: [I. M. James]
+    title: Products between homotopy groups
+    year: 1971
+    venue: Compositio Mathematica
+    volume: '23'
+    pages: 329–345
+    url: https://www.numdam.org/item/CM_1971__23_3_329_0/
+    read: >-
+      Read: pp. 339 and 340.
+  - id: James1976Stiefel
+    type: book
+    authors: [I. M. James]
+    title: The topology of Stiefel manifolds
+    year: 1976
+    venue: London Mathematical Society Lecture Note Series, Cambridge University Press
+    volume: '24'
+    contains: >-
+      Real, complex and quaternionic Stiefel manifolds: cross-sections, James numbers, Samelson products, and the question when two vectors of a frame can change places.
+    read: >-
+      Read: the preface and pp. 10, 38, 65, 70, 76, 93, 106, 123, 139–142 and 153.
   - id: Quillen1976LetterMilnor
     type: incollection
     authors: [Daniel Quillen]
@@ -5460,6 +5759,18 @@ references:
       The real dimension $2^h$ of the spin representations of $\operatorname{Spin}(n)$, Table (6.2), and the mod 2 cohomology of $B\operatorname{Spin}(n)$, Theorem 6.5.
     read: >-
       Read: pp. 210–211.
+  - id: Waldhausen1982Manifold
+    type: incollection
+    authors: [Friedhelm Waldhausen]
+    title: Algebraic K-theory of spaces, a manifold approach
+    year: 1982
+    venue: Current Trends in Algebraic Topology, Part 1, CMS Conference Proceedings
+    volume: '2'
+    pages: 141–184
+    contains: >-
+      The image of $J$ in the stems $8k$ and $8k+1$, $k\ge1$, goes to zero in $K_*(\mathbb{Z})$ (Corollary 3.6). For every prime $p$ the cokernel of $\pi_{2p-1}K(\mathbb{S})\to K_{2p-1}(\mathbb{Z})$ has the $p$-part $\mathbb{Z}/p$ (Corollary 3.7).
+    read: >-
+      Read in the author's copy, whose pages are numbered from 1: pp. 23 and 24. Both corollaries assume that a certain factor vanishes, which Waldhausen proved later.
   - id: Mitchell1994LQ
     type: incollection
     authors: [Stephen A. Mitchell]
@@ -6178,6 +6489,76 @@ references:
     read: >-
       Read in the JSTOR scan: the introduction (pp. 793–794) and Theorem 5.3 with its remark (p. 833); the
       proofs were not read.
+  - id: KapranovVoevodsky1991
+    type: article
+    authors: [Mikhail Kapranov, Vladimir Voevodsky]
+    title: $\infty$-groupoids and homotopy types
+    year: 1991
+    venue: Cahiers de Topologie et Géométrie Différentielle Catégoriques
+    volume: '32'
+    pages: 29–46
+    url: https://www.numdam.org/item/CTGDC_1991__32_1_29_0/
+    contains: >-
+      States that $\infty$-groupoids with strict composition and weak inverses model all homotopy types (Theorem 3.7, Corollary 3.8, p. 45). Refuted by Simpson.
+    read: >-
+      Read: p. 45; the rest in outline.
+  - id: Simpson1998Strict
+    type: preprint
+    authors: [Carlos Simpson]
+    title: Homotopy types of strict 3-groupoids
+    year: 1998
+    arxiv: math/9810059
+    contains: >-
+      No strict 3-groupoid has the 3-type of $S^2$ (Proposition 5.1, p. 16).
+    read: >-
+      Read as arXiv v1: pp. 16–18.
+  - id: Voevodsky1996Milnor
+    type: preprint
+    authors: [Vladimir Voevodsky]
+    title: The Milnor conjecture
+    year: 1996
+    venue: K-theory Preprint Archives 170 (December 1996)
+    contains: >-
+      The first proof of Milnor's conjecture on $K^{\mathrm M}_n/2$. Motivic spheres $S^{p,q}$ and the sign of exchanging two of them (p. 29).
+    read: >-
+      Read: p. 29; the rest in outline.
+  - id: Voevodsky2003ReducedPower
+    type: article
+    authors: [Vladimir Voevodsky]
+    title: Reduced power operations in motivic cohomology
+    year: 2003
+    venue: Publications Mathématiques de l'IHÉS
+    volume: '98'
+    pages: 1–57
+    arxiv: math/0107109
+    url: https://www.numdam.org/item/PMIHES_2003__98__1_0/
+    contains: >-
+      The motivic Steenrod operations, with Cartan formula (Proposition 9.7), Adem relations (Theorems 10.2 and 10.3) and the dual algebra (Theorem 12.6). The terms with $\rho$ are misprinted; Riou has the correct ones.
+    read: >-
+      Read: pp. 2, 34, 36, 46 and 53.
+  - id: Riou2012Steenrod
+    type: preprint
+    authors: [Joël Riou]
+    title: Opérations de Steenrod motiviques
+    year: 2012
+    arxiv: '1207.3121'
+    contains: >-
+      Fills gaps in Voevodsky's construction of the motivic Steenrod operations; the Adem relations with their correct terms (Theorems 4.5.1 and 4.5.2).
+    read: >-
+      Read as arXiv v1: pp. 2 and 40.
+  - id: MorelVoevodsky1999
+    type: article
+    authors: [Fabien Morel, Vladimir Voevodsky]
+    title: $\mathbb{A}^1$-homotopy theory of schemes
+    year: 1999
+    venue: Publications Mathématiques de l'IHÉS
+    volume: '90'
+    pages: 45–143
+    url: https://www.numdam.org/item/PMIHES_1999__90__45_0/
+    contains: >-
+      Constructs the unstable motivic homotopy category; the spheres $S^{p,q}$ (p. 111), $\mathbb{A}^n\smallsetminus0$ as a sphere (Example 2.20, p. 113).
+    read: >-
+      Read: pp. 45–49, 94, 113 and the references.
   - id: Voevodsky2002
     type: incollection
     authors: [Vladimir Voevodsky]
@@ -7204,6 +7585,32 @@ references:
       Read in the preprint (30 pp.): the title page (p. 1, dated July 20, 1998) and pp. 24–25 (Section 11). A
       version appears in the book Topological modular forms (AMS Mathematical Surveys and Monographs 201, 2014),
       not read or compared.
+  - id: Segal1968Representation
+    type: article
+    authors: [Graeme B. Segal]
+    title: The representation ring of a compact Lie group
+    year: 1968
+    venue: Publications Mathématiques de l'IHÉS
+    volume: '34'
+    pages: 113–128
+    doi: 10.1007/BF02684592
+    contains: >-
+      Which characters vanish in the completion of the representation ring (Proposition 3.10, p. 125).
+    read: >-
+      Read: p. 125; the proof there was not checked.
+  - id: McDuffSegal1976
+    type: article
+    authors: [Dusa McDuff, Graeme B. Segal]
+    title: Homology fibrations and the "group-completion" theorem
+    year: 1976
+    venue: Inventiones Mathematicae
+    volume: '31'
+    pages: 279–284
+    doi: 10.1007/BF01403148
+    contains: >-
+      The group completion theorem with examples, among them symmetric groups with the product of sets as composition (example (iv), pp. 283–284).
+    read: >-
+      Read: pp. 283 and 284.
   - id: Segal1971
     type: incollection
     authors: [Graeme B. Segal]
@@ -7219,7 +7626,7 @@ references:
     notation: >-
       For $G=C_2$ and the atlas's $\pi^{C_2}_{s,w}$, the trivial representation $\mathbb{R}^n$ is $(s,w)=(n,0)$.
     read: >-
-      Read: pp. 59–61, in a scan.
+      Read: pp. 59–62, in a scan.
   - id: Andrews2018
     type: article
     authors: [Michael J. Andrews]
@@ -13659,11 +14066,15 @@ families:
       - ref: AsokFaselHopkins2022Localization
         locator: §5.1 (arXiv v3)
         note: 'quotes Suslin: a matrix in SL_m over every ring with first row (a_1, a_2, a_3^2, …, a_m^(m−1))'
+      - ref: Suslin1977StablyFree
+        locator: Proposition 1.6 (p. 539 of the Russian original)
+        role: original
+        note: 'the matrix, over every commutative ring'
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Bachmann–Hopkins (arXiv v3); Asok–Fasel, spheres (arXiv 1204.4538v3); Adams 1966 (scan of the journal; the values are quoted there from Toda’s tables); Riou (arXiv 0907.2710v2); Asok–Fasel–Hopkins (arXiv 1909.05185v3; the text of Suslin 1977 was not opened). Used in the arXiv version, and not compared with a published one: Asok–Bachmann–Hopkins. The argument was written in one session and gone through step by step in another. That $e=1$ was proved twice, by the argument of the sketch and by one with effective covers over $\mathbb{Z}[1/q]$, which does not use the matrices of Suslin; another session went through both step by step. The proof: `research/motivic-groups-proofs.md`.'
+      note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Bachmann–Hopkins (arXiv v3); Asok–Fasel, spheres (arXiv 1204.4538v3); Adams 1966 (scan of the journal; the values are quoted there from Toda’s tables); Riou (arXiv 0907.2710v2); Asok–Fasel–Hopkins (arXiv 1909.05185v3); Suslin 1977, Proposition 1.6 (p. 539 of the Russian original, read on 2026-12-27). Used in the arXiv version, and not compared with a published one: Asok–Bachmann–Hopkins. The argument was written in one session and gone through step by step in another. That $e=1$ was proved twice, by the argument of the sketch and by one with effective covers over $\mathbb{Z}[1/q]$, which does not use the matrices of Suslin; another session went through both step by step. The proof: `research/motivic-groups-proofs.md`.'
     added: '2026-12-26'
   - id: msl_second_unstable_w2_2
     atlas: motivic_sl
@@ -13714,6 +14125,10 @@ families:
       - ref: AsokFaselHopkins2022Localization
         locator: §5.1 (arXiv v3)
         note: 'quotes Suslin: a matrix in SL_m over every ring with first row (a_1, a_2, a_3^2, …, a_m^(m−1))'
+      - ref: Suslin1977StablyFree
+        locator: Proposition 1.6 (p. 539 of the Russian original)
+        role: original
+        note: 'the matrix, over every commutative ring'
       - ref: Kervaire1960
         locator: the table of π_(2m+r)(U(m)) on p. 161, r = 2
         note: π_(2n+2)(SU(n)) = ℤ/2 ⊕ ℤ/(n+1)! for n even ≥ 4
@@ -13721,7 +14136,7 @@ families:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Bachmann–Hopkins (arXiv v3); Asok–Fasel, spheres (arXiv 1204.4538v3); Adams 1966 (scan of the journal; the values are quoted there from Toda’s tables); Riou (arXiv 0907.2710v2); Asok–Fasel–Hopkins (arXiv 1909.05185v3; the text of Suslin 1977 was not opened); Kervaire 1960 (scan of the journal). Used in the arXiv version, and not compared with a published one: Asok–Bachmann–Hopkins. The argument was written in one session and gone through step by step in another. That $e=1$ was proved twice, by the argument of the sketch and by one with effective covers over $\mathbb{Z}[1/q]$, which does not use the matrices of Suslin; another session went through both step by step. The proof: `research/motivic-groups-proofs.md`.'
+      note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Bachmann–Hopkins (arXiv v3); Asok–Fasel, spheres (arXiv 1204.4538v3); Adams 1966 (scan of the journal; the values are quoted there from Toda’s tables); Riou (arXiv 0907.2710v2); Asok–Fasel–Hopkins (arXiv 1909.05185v3); Suslin 1977, Proposition 1.6 (p. 539 of the Russian original, read on 2026-12-27); Kervaire 1960 (scan of the journal). Used in the arXiv version, and not compared with a published one: Asok–Bachmann–Hopkins. The argument was written in one session and gone through step by step in another. That $e=1$ was proved twice, by the argument of the sketch and by one with effective covers over $\mathbb{Z}[1/q]$, which does not use the matrices of Suslin; another session went through both step by step. The proof: `research/motivic-groups-proofs.md`.'
     added: '2026-12-26'
   - id: msl_second_unstable_w1_1
     atlas: motivic_sl
@@ -13776,11 +14191,15 @@ families:
       - ref: AsokFaselHopkins2022Localization
         locator: §5.1 (arXiv v3)
         note: 'quotes Suslin: a matrix in SL_m over every ring with first row (a_1, a_2, a_3^2, …, a_m^(m−1))'
+      - ref: Suslin1977StablyFree
+        locator: Proposition 1.6 (p. 539 of the Russian original)
+        role: original
+        note: 'the matrix, over every commutative ring'
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Bachmann–Hopkins (arXiv v3); Asok–Fasel, spheres (arXiv 1204.4538v3); Adams 1966 (scan of the journal; the values are quoted there from Toda’s tables); Riou (arXiv 0907.2710v2); Asok–Fasel–Hopkins (arXiv 1909.05185v3; the text of Suslin 1977 was not opened). Used in the arXiv version, and not compared with a published one: Asok–Bachmann–Hopkins. The argument was written in one session and gone through step by step in another. That $e=1$ was proved twice, by the argument of the sketch and by one with effective covers over $\mathbb{Z}[1/q]$, which does not use the matrices of Suslin; another session went through both step by step. The proof: `research/motivic-groups-proofs.md`.'
+      note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Bachmann–Hopkins (arXiv v3); Asok–Fasel, spheres (arXiv 1204.4538v3); Adams 1966 (scan of the journal; the values are quoted there from Toda’s tables); Riou (arXiv 0907.2710v2); Asok–Fasel–Hopkins (arXiv 1909.05185v3); Suslin 1977, Proposition 1.6 (p. 539 of the Russian original, read on 2026-12-27). Used in the arXiv version, and not compared with a published one: Asok–Bachmann–Hopkins. The argument was written in one session and gone through step by step in another. That $e=1$ was proved twice, by the argument of the sketch and by one with effective covers over $\mathbb{Z}[1/q]$, which does not use the matrices of Suslin; another session went through both step by step. The proof: `research/motivic-groups-proofs.md`.'
     added: '2026-12-26'
   - id: msl_second_unstable_w1_2
     atlas: motivic_sl
@@ -13835,6 +14254,10 @@ families:
       - ref: AsokFaselHopkins2022Localization
         locator: §5.1 (arXiv v3)
         note: 'quotes Suslin: a matrix in SL_m over every ring with first row (a_1, a_2, a_3^2, …, a_m^(m−1))'
+      - ref: Suslin1977StablyFree
+        locator: Proposition 1.6 (p. 539 of the Russian original)
+        role: original
+        note: 'the matrix, over every commutative ring'
       - ref: Kervaire1960
         locator: the table of π_(2m+r)(U(m)) on p. 161, r = 2
         note: π_(2n+2)(SU(n)) = ℤ/2 ⊕ ℤ/(n+1)! for n even ≥ 4
@@ -13842,7 +14265,7 @@ families:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Bachmann–Hopkins (arXiv v3); Asok–Fasel, spheres (arXiv 1204.4538v3); Adams 1966 (scan of the journal; the values are quoted there from Toda’s tables); Riou (arXiv 0907.2710v2); Asok–Fasel–Hopkins (arXiv 1909.05185v3; the text of Suslin 1977 was not opened); Kervaire 1960 (scan of the journal). Used in the arXiv version, and not compared with a published one: Asok–Bachmann–Hopkins. The argument was written in one session and gone through step by step in another. That $e=1$ was proved twice, by the argument of the sketch and by one with effective covers over $\mathbb{Z}[1/q]$, which does not use the matrices of Suslin; another session went through both step by step. The proof: `research/motivic-groups-proofs.md`.'
+      note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Bachmann–Hopkins (arXiv v3); Asok–Fasel, spheres (arXiv 1204.4538v3); Adams 1966 (scan of the journal; the values are quoted there from Toda’s tables); Riou (arXiv 0907.2710v2); Asok–Fasel–Hopkins (arXiv 1909.05185v3); Suslin 1977, Proposition 1.6 (p. 539 of the Russian original, read on 2026-12-27); Kervaire 1960 (scan of the journal). Used in the arXiv version, and not compared with a published one: Asok–Bachmann–Hopkins. The argument was written in one session and gone through step by step in another. That $e=1$ was proved twice, by the argument of the sketch and by one with effective covers over $\mathbb{Z}[1/q]$, which does not use the matrices of Suslin; another session went through both step by step. The proof: `research/motivic-groups-proofs.md`.'
     added: '2026-12-26'
 
   - id: msl_second_unstable_w1_3_mod_4_not_3
@@ -24797,7 +25220,8 @@ families:
       suspensions have degree $k$, so the group is infinite and the degree an isomorphism.
     techniques: []
     citations:
-      - {ref: Hopf1931, locator: 'Introduction, p. 638 and footnote 1', note: 'maps S^n → S^n are classified by the degree, after Brouwer (1911) and Hopf (Math. Annalen 96, 1926); the paper of 1926 was not read'}
+      - {ref: Hopf1931, locator: 'Introduction, p. 638 and footnote 1', note: 'maps S^n → S^n are classified by the degree, after Brouwer (1911) and Hopf (Math. Annalen 96, 1926)'}
+      - {ref: Hopf1926, locator: 'Satz III, p. 218', note: 'for every closed oriented n-manifold in place of the first sphere, n ≥ 1'}
       - {ref: Hatcher2002, locator: 'Corollary 4.25 and its proof (p. 361)', note: 'π_n(S^n) ≈ Z, generated by the identity map, for all n ≥ 1; the degree map π_n(S^n) → Z is an isomorphism'}
       - {ref: Hatcher2002, locator: '§2.2, the degree, property (c) (p. 134)', note: 'that maps of equal degree are homotopic is "a fundamental theorem of Hopf from around 1925", proved in Corollary 4.25'}
     verification:
@@ -27288,7 +27712,7 @@ families:
         note: '{S^V; S^W}_G is finite unless dim V^H = dim W^H for some subgroup H of G'
       - ref: Segal1971
         locator: Proposition 5 and the sentence before the Corollary (p. 61)
-        note: ω^α_G(X) ⊗ Q ≅ ⊕_H H^{α_H}(X^H; Q)^{W_H}, α_H = dim V^H − dim W^H; {S^V; S^W}_G is finitely generated
+        note: ω^α_G(X) ⊗ Q ≅ ⊕_H H^{α_H}(X^H; Q)^{W_H}, α_H = dim V^H − dim W^H; {S^V; S^W}_G is finitely generated. Orientations are missing in the print, which does not matter for the Corollary
       - ref: GreenleesQuigley2022
         locator: Proposition 6.1 (v2, p. 6)
         role: confirmation
@@ -67313,7 +67737,7 @@ problems:
       date: '2026-12-05'
       note: >-
         Read on the page images: Voevodsky's scan pp. 4, 12; Levine arXiv math/0510334v1 pp. 5, 59; Bachmann–Elmanto–Morrow
-        arXiv 2508.09915v1 pp. 5–6. Voevodsky's 2004 paper was not read; that step is Levine's report. That Levine's
+        arXiv 2508.09915v1 pp. 5–6; on 2026-12-27 Theorem 6.6 of Voevodsky's 2004 paper (v1, p. 15). That Levine's
         $\sigma_0$ is the zeroth slice rests on his identification of the two towers over a perfect field (p. 5,
         Theorem 9.0.3, not read in full).
     added: '2026-12-05'
@@ -67646,7 +68070,7 @@ problems:
       order 2 (the strong Kervaire invariant problem in dimension 126), and is $\theta_5^2=0$ for some $\theta_5$ in stem 62? By a theorem of Barratt, Jones and
       Mahowald, a $\theta_j$ with $2\theta_j=0$ and $\theta_j^2=0$ gives a $\theta_{j+1}$ of order 2. So a yes to the second question
       gives a yes to the first.
-      The first question can be asked on one sphere: it is whether the Whitehead square $[\iota_{127},\iota_{127}]$ is divisible by 2.
+      The first question can be asked on one sphere: it is whether the Whitehead square $[\iota_{127},\iota_{127}]$ is divisible by 2. By a theorem of James it is also the question whether two points of $S^{126}$ [can change places](/notes/kervaire-invariant-one/#can-two-points-change-places).
     asked: Lin–Wang–Xu, 2024
     remaining: Both questions; a yes to the second gives a yes to the first.
     history:
@@ -67730,7 +68154,114 @@ problems:
       note: >-
         Pages 1 to 4 of arXiv v1 read. `open` is the state the source gives.
     added: '2026-12-26'
+  - id: curtis_conjecture
+    title: Which stable stems are seen by the homology of $QS^0$? (Curtis's conjecture)
+    status: open
+    statement: >-
+      The Hurewicz map $\pi^s_n\to H_n(QS^0;\mathbb{F}_2)$, $n>0$, looks at a stable class through the unstable space $QS^0=\operatorname{colim}\Omega^kS^k$. Curtis's conjecture says that only the classes of odd Hopf invariant and those of odd Kervaire invariant are seen.
+      Then the seen classes would live in the dimensions 1, 3, 7 and 2, 6, 14, 30, 62, 126 only.
+    asked: Curtis, 1975
+    remaining: >-
+      Everything beyond special families. We found partial results in a search, the latest of 2018, and no proof.
+    history:
+      - {date: 1975, event: 'stated by Curtis', ref: Kuhn2018AdamsFiltration, locator: 'Conjecture 1.15 (arXiv v3, p. 8)', second_hand: true}
+      - {date: 2018, event: 'called a famous conjecture, still open', ref: Kuhn2018AdamsFiltration, locator: 'Conjecture 1.15 (arXiv v3, p. 8)'}
+    about: [atlas: classical_stable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Kuhn's page read; Curtis's paper was not. The list of dimensions follows from the known cases of the Hopf and the Kervaire invariant; dimension 126 rests on a preprint.
+    added: '2026-12-27'
+  - id: kuhn_binary_digits_ext
+    title: Does Ext vanish where $t$ has more than $s$ binary digits 1?
+    status: open
+    statement: >-
+      Let $\alpha(t)$ be the number of digits 1 of $t$ in base 2. Kuhn conjectured that $\operatorname{Ext}_A^{s,t}(\mathbb{F}_2,\mathbb{F}_2)=0$ if $\alpha(t)>s$, where $t$ is the stem plus the filtration $s$. For $s=1$ this says that the classes $h_j$ stand at powers of 2, for $s=2$ that the products $h_ih_j$ stand at sums of two.
+      All 27,262 classes of our [large table](/ext/classical/) satisfy it.
+    asked: Kuhn, 2004
+    remaining: >-
+      The general case. The same is a theorem for the domain of Singer's transfer (the Peterson conjecture, proved by Wood). We found no later result in a search.
+    history:
+      - {date: 2004, event: 'asked; checked by Bruner in the range known then', ref: BrotoHungKuhnPalmieriPriddyYagita2007, locator: 'Problem 3.1 (p. 438)'}
+    about: [atlas: classical_stable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        p. 438 read. The table was compared by `tests/test_kuhn_works.py`.
+    added: '2026-12-27'
 errata:
+  - id: kuhn_quigley_wang_2026_parity
+    kind: error
+    title: 'Kuhn–Quigley–Wang 2026: a difference of stems is odd, not even'
+    statement: >-
+      Example 8.20 applies Theorem 8.19 to the classes $\beta_{p/2}$ for $p\ge5$, and to $\beta_{6/2}$ at $p=3$. The theorem needs that the stem of a class and that of its Mahowald invariant differ by an even number, and the example says that they do. But every $\alpha_{i/j}$ lies in an odd stem and every $\beta_{i/j}$ in an even one, so the difference is odd.
+      At $p=3$ the class $\alpha_{3/2}$ lies in stem 11 and $\beta_{3/2}$ in stem 38. So the theorem does not give the actions on exotic spheres that the example derives. Whether they exist is not decided by this.
+    correction:
+      ref: KuhnQuigleyWang2026
+      place: 'Example 8.20 (version 1, p. 37)'
+      printed: 'the gaps between $\alpha_{i/j}$ and $\beta_{i/j}$ are even'
+      correct: 'they are odd'
+    sources:
+      - {ref: KuhnQuigleyWang2026, locator: 'Theorem 8.19 and Example 8.20 (v1, p. 37)', says: 'the theorem for $n-m$ even; the example'}
+    resolution:
+      state: resolved
+      text: >-
+        With $q=2p-2$ the stem of $\alpha_{i/j}$ is $iq-1$ and that of $\beta_{i/j}$ is $i(p+1)q-jq-2$, and $q$ is even.
+      by:
+        - {ref: KuhnQuigleyWang2026, locator: 'Example 8.20 (v1, p. 37); the degrees by hand'}
+      basis: atlas
+    atlas_choice: 'The atlas does not use the example. The essay on exotic spheres uses Theorems A, B, F and 8.1, which do not depend on it.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 37 of version 1 read; the parity is ours'}
+    added: '2026-12-27'
+  - id: hopf_1931_product_theorem
+    kind: misprint
+    title: 'Hopf 1931: a factor is missing in the product theorem for 3-manifolds'
+    statement: >-
+      In §7 the product theorem is carried over from $S^3$ to closed oriented 3-manifolds. For a map $g$ of degree $c$ it is printed as $\gamma(fg)=\gamma(f)$. It must be $c\cdot\gamma(f)$, as in Satz IIb. The proof of Satz III on the same page needs the factor: it gets infinitely many classes from maps of every degree.
+    correction:
+      ref: Hopf1931
+      place: '§7 (p. 659)'
+      printed: '$\gamma(fg)=\gamma(f)$'
+      correct: '$\gamma(fg)=c\cdot\gamma(f)$'
+    sources:
+      - {ref: Hopf1931, locator: '§7 (p. 659)', says: 'the formula without the factor'}
+      - {ref: Hopf1931, locator: 'Satz IIb (p. 638)', says: 'the formula with the factor, for $S^3$'}
+    resolution:
+      state: resolved
+      text: >-
+        The paper settles it itself, by Satz IIb and by the use made of the formula.
+      by:
+        - {ref: Hopf1931, locator: 'Satz IIb (p. 638)'}
+      basis: source
+    atlas_choice: 'No value of the atlas is affected.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on page images'}
+    added: '2026-12-27'
+  - id: hopf_1930_negative_powers
+    kind: misprint
+    title: 'Hopf 1930: the maps of $\mathbb{CP}^n$ of negative type have the wrong sign'
+    statement: >-
+      For every integer $u$ there is a map of $\mathbb{CP}^n$ to itself that multiplies a line by $u$. For $u\geq0$ it is $\zeta_i=z_i^u$. For $u\leq0$ the paper prints $\zeta_i=\bar z_i^{\,u}$. For $u<0$ and $n\geq2$ this is not defined at points where two coordinates vanish, and it has no continuous extension to them. The exponent must be $-u$.
+    correction:
+      ref: Hopf1930Algebra
+      place: 'equation (21b) (p. 85)'
+      printed: '$\zeta_i=\bar z_i^{\,u}$ for $u\leq0$'
+      correct: '$\zeta_i=\bar z_i^{\,-u}$ for $u\leq0$'
+    sources:
+      - {ref: Hopf1930Algebra, locator: '(21b) (p. 85)', says: 'the formula, and that it maps a line with degree $u$'}
+    resolution:
+      state: resolved
+      text: >-
+        With the exponent $-u\geq0$ the coordinates never vanish all at once, and on the line $z_2=\dots=z_n=0$ the map has degree $u$, as the text wants. For $n=1$ the printed formula is defined as well, and has the same degree.
+      by:
+        - {ref: Hopf1930Algebra, locator: 'the sentence after (21b) (p. 85)'}
+      basis: source
+    atlas_choice: 'No value of the atlas is affected.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
+    added: '2026-12-27'
   - id: mimura_toda_1964_generators
     kind: misprint
     title: 'Mimura–Toda 1964: a generator of $\pi_{20}(\operatorname{Sp}(2))$ is left out, and four symbols are wrong'
@@ -73790,6 +74321,304 @@ errata:
     atlas_choice: >-
       Theorem 1.6, on the nonzero groups of $S^n$, $n\equiv3,5\pmod8$, is derived from 1.5 with the same range. The atlas has a proof of its own that does not use 1.5, and that nobody has refereed (`research/nonzero-groups-odd-spheres.md`).
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 66–70, 98–100 and 106–108 and the correction of 1984 read; the proofs were not checked'}
+  - id: james_1971_lemma_5_5
+    kind: error
+    title: 'James 1971, Lemma 5.5: $D^4=0$ fails on $S^2$'
+    statement: >-
+      Let $D\colon\pi_r(S^q)\to\pi_{r+1}(S^q)$ be the relative Samelson product with the generator of $\pi_1(\operatorname{SO}(q))$. The lemma says that $D^4=0$ for $q\geq2$, because $\eta_q\eta_{q+1}\eta_{q+2}\eta_{q+3}=0$. For $q=2$ this product is $\eta_2\circ\eta_3^3=6\,(\eta_2\circ\nu')$ in $\pi_6(S^2)=\mathbb{Z}/12$, which is not zero, and it is $D^4\iota_2$ by the formula (5.4) of the paper.
+    correction:
+      ref: James1971Products
+      place: 'Lemma (5.5), p. 340'
+      printed: 'If $q\geq2$ then $D^4$ is trivial'
+      correct: 'true for $q\geq3$, false for $q=2$'
+    sources:
+      - {ref: James1971Products, locator: 'Lemma (5.5) and (5.4) (p. 340)', says: '$D^4\colon\pi_r(S^q)\to\pi_{r+4}(S^q)$ is trivial for $q\geq2$'}
+      - {ref: James1976Stiefel, locator: 'Proposition (16.9) (p. 106)', says: 'the same, with no condition on $q$'}
+      - {ref: Toda1962, locator: '(5.3) (p. 42)', says: '$\eta_3^3=2\nu''$ at the prime 2, an element of order 2'}
+    resolution:
+      state: resolved
+      text: >-
+        Composition with $\eta_2$ is an isomorphism $\pi_6(S^3)\to\pi_6(S^2)$, so $\eta_3^3\neq0$ gives $\eta_2\eta_3\eta_4\eta_5\neq0$. For $q\geq3$ the product is $E^{q-3}(\eta_3^3\eta_6)=0$, as $\eta_3^3$ is an even multiple and $\pi_7(S^3)=\mathbb{Z}/2$.
+      by:
+        - {ref: Toda1962, locator: '(5.3) (p. 42)'}
+      basis: atlas
+    atlas_choice: 'No value of the atlas uses the lemma.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both places by James read on page images; the theorem that $D^6=0$ on the homotopy of rotation groups, which the paper derives, was not checked'}
+    added: '2026-12-27'
+  - id: james_1976_preface_dimension
+    kind: error
+    title: 'James 1976, preface: the swap of two points, one dimension off'
+    statement: >-
+      Let $X_n$ be the space of pairs $(x,y)$ on $S^n$ with $x\neq\pm y$. The preface says that $X_n$ can be deformed into itself so that $(x,y)$ becomes $(y,x)$ for $n=1,3,7,15$ and $31$, and that this is unknown for $n=63,127,\dots$ For odd $n$ it is never possible. The theorem in the book is about the sphere $S^{n-1}$.
+    correction:
+      ref: James1976Stiefel
+      place: 'Preface, p. viii'
+      printed: '$S^n\times S^n$, the $n$-sphere'
+      correct: '$S^{n-1}\times S^{n-1}$, the $(n-1)$-sphere, with $n>1$'
+    sources:
+      - {ref: James1976Stiefel, locator: 'Preface (p. viii)', says: 'the deformation is possible on $S^n$ for $n=1,3,7,15,31$'}
+      - {ref: James1976Stiefel, locator: 'Theorem (22.6) (p. 141)', says: 'for odd $n$ it is possible on $S^{n-1}$ if and only if $[\iota_n,\iota_n]$ can be halved'}
+    resolution:
+      state: resolved
+      text: >-
+        $X_n$ contracts to the pairs of orthogonal vectors. There the swap can be turned, in the plane of $x$ and $y$, into $(x,y)\mapsto(x,-y)$. For odd $n$ this map has degree $-1$ on the sphere $S^{n-1}$ of all $y$ orthogonal to $x$, whose class is of infinite order in the homology of $X_n$. For $n=1$ the space has two components, which are exchanged.
+      by:
+        - {ref: James1976Stiefel, locator: 'Theorem (22.6) (p. 141)'}
+      basis: atlas
+    atlas_choice: 'The essay on the Kervaire invariant uses the theorem.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. viii read on the page image, p. 141 in the text layer'}
+    added: '2026-12-27'
+  - id: james_1976_barratt_mahowald_range
+    kind: misprint
+    title: 'James 1976, p. 93: $n\leq13$ for $n\geq13$'
+    statement: >-
+      The book quotes the theorem of Barratt and Mahowald that $0\to\pi_{r+1}(\operatorname{O},\operatorname{O}_n)\to\pi_r(\operatorname{O}_n)\to\pi_r(\operatorname{O})\to0$ is exact and splits for $r\leq2n-3$, and prints the condition $n\leq13$. It is $n\geq13$.
+    correction:
+      ref: James1976Stiefel
+      place: 'p. 93'
+      printed: '$n\leq13$'
+      correct: '$n\geq13$'
+    sources:
+      - {ref: James1976Stiefel, locator: 'p. 93', says: 'exact and split if $n\leq13$ and $r\leq2n-3$'}
+      - {ref: Mahowald1968On, locator: 'Theorem 2 (p. 639)', says: 'the splitting for $n\geq13$'}
+    resolution:
+      state: resolved
+      text: >-
+        For $n=3$ and $r=3$ the statement is false: $\pi_3(\operatorname{O}_3)\to\pi_3(\operatorname{O})$ is not onto, because a vector bundle of rank 3 on $S^4$ has its Pontryagin class divisible by 4, and the stable generator has $\pm2$. Mahowald states the splitting with $n\geq13$.
+      by:
+        - {ref: Mahowald1968On, locator: 'Theorem 2 (p. 639)'}
+      basis: other
+    atlas_choice: 'The atlas uses the theorem for $n\geq13$.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
+    added: '2026-12-27'
+  - id: segal_1971_rational_groups
+    kind: error
+    title: 'Segal 1971: the rational equivariant groups forget orientations'
+    statement: >-
+      Proposition 5 gives $\omega^\alpha_G(X)\otimes\mathbb{Q}$ as the sum of the groups $H^{\alpha_H}(X^H;\mathbb{Q})^{W_H}$. This holds only if $W_H$ also acts through the orientations of $V^H$ and $W^H$, where $\alpha=V-W$.
+    correction:
+      ref: Segal1971
+      place: 'Proposition 5 (p. 61)'
+      printed: '$\bigoplus_HH^{\alpha_H}(X^H;\mathbb{Q})^{W_H}$'
+      correct: 'the same with $H^{\alpha_H}(X^H;\mathbb{Q})$ twisted by the action of $W_H$ on the orientations of $V^H$ and $W^H$'
+    sources:
+      - {ref: Segal1971, locator: 'Proposition 5 (p. 61)', says: 'no twist; for $G=C_2$, a point and $\alpha=\sigma-1$ the formula gives $\mathbb{Q}$'}
+      - {ref: GreenleesQuigley2022, locator: 'Proposition 6.1 (v2, p. 6)', says: 'the rank is $0$ in this degree'}
+    resolution:
+      state: resolved
+      text: >-
+        A stable map from $S^1$ to $S^\sigma$ that respects a reflection acting on $S^\sigma$ only has a degree $d$ with $d=-d$, so $d=0$, and the group is finite. The Corollary after the Proposition, on which groups can be infinite, stays true.
+      by:
+        - {ref: GreenleesQuigley2022, locator: 'Proposition 6.1 (v2, p. 6)'}
+      basis: other
+    atlas_choice: 'The atlas uses only the Corollary, and for the rational groups the later source.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 61 read on the page image; the argument with the degree is ours'}
+    added: '2026-12-27'
+  - id: segal_1971_units_of_profinite_integers
+    kind: error
+    title: 'Segal 1971: the units of $\hat{\mathbb{Z}}$'
+    statement: >-
+      For the equivariant J-homomorphism the paper chooses a generator $\alpha$ of a topologically cyclic group $\Gamma$ with $\hat{\mathbb{Z}}^*=\{\pm1\}\times\Gamma$. There is no such $\Gamma$.
+    correction:
+      ref: Segal1971
+      place: 'The equivariant $J$-homomorphism (p. 61)'
+      printed: '$\hat{\mathbb{Z}}^*$ is the product of $(\pm1)$ with a topologically cyclic group'
+      correct: 'true for the 2-adic units; $\hat{\mathbb{Z}}^*/(\pm1)$ is not topologically cyclic'
+    sources:
+      - {ref: Segal1971, locator: 'p. 61', says: 'the decomposition of $\hat{\mathbb{Z}}^*$, and a theory $J_G^*$ made from $\psi^\alpha-1$'}
+    resolution:
+      state: resolved
+      text: >-
+        The quotient $(\mathbb{Z}/24)^*/(\pm1)$ of $\hat{\mathbb{Z}}^*/(\pm1)$ is $(\mathbb{Z}/2)^2$, which has no single generator. One can complete at one prime $p$ at a time and take a generator of $\mathbb{Z}_p^*/(\pm1)$.
+      by:
+        - {ref: Segal1971, locator: 'p. 61; the units modulo 24 by hand'}
+      basis: atlas
+    atlas_choice: 'No value of the atlas uses the statement.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 61 read on the page image; the argument is ours'}
+    added: '2026-12-27'
+  - id: tom_dieck_petrie_1978_congruences
+    kind: misprint
+    title: 'tom Dieck–Petrie 1978: an index and a case in the congruences'
+    statement: >-
+      In the congruences (20) between the numbers of fixed points of a finite $G$-set the coefficient is printed with $H$ and $K$ exchanged, and in the example $G=A_5$ one of the three congruences modulo 2 is missing.
+    correction:
+      ref: tomDieckPetrie1978
+      place: '(20) (p. 277)'
+      printed: '$|NK/NK\cap NH|$'
+      correct: '$|NH/NH\cap NK|$'
+    sources:
+      - {ref: tomDieckPetrie1978, locator: '(20) (p. 277)', says: 'the coefficient $|NK/NK\cap NH|$'}
+      - {ref: tomDieckPetrie1978, locator: '(47) (p. 285)', says: 'the coefficient $|NH/NH\cap NK|$ in the general formula'}
+      - {ref: tomDieckPetrie1978, locator: 'Example 3 (ii) (p. 286)', says: 'the congruence $z(\mathbb{Z}/n)\equiv-z(D_n)$ modulo 2 for $n=3,5$; it is also needed for $n=2$'}
+    resolution:
+      state: resolved
+      text: >-
+        For $G=S_3$, $H=1$ and a set with one point the printed formula gives $4\equiv0$ modulo 6, the corrected one $6\equiv0$. For $A_5$ the printed conditions describe a group of index 720, but the index is $\prod|NH/H|=1440$.
+      by:
+        - {ref: tomDieckPetrie1978, locator: '(47) (p. 285); the index on p. 277'}
+      basis: atlas
+    atlas_choice: 'The essay on degrees with symmetry uses the corrected conditions.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 277, 285 and 286 read on page images; computed in tests/test_tomdieck_works.py'}
+    added: '2026-12-27'
+  - id: kapranov_voevodsky_1991_strict_groupoids
+    kind: error
+    title: 'Kapranov–Voevodsky 1991: strict groupoids do not see $S^2$'
+    statement: >-
+      The paper states that $n$-groupoids whose compositions are strictly associative and satisfy the exchange law strictly, while inverses exist only up to higher arrows, model all homotopy $n$-types. This is false for $n=3$: the 3-type of $S^2$ does not occur.
+    correction:
+      ref: KapranovVoevodsky1991
+      place: 'Theorem 3.7 and Corollary 3.8 (p. 45)'
+      printed: 'an equivalence with the homotopy category of CW complexes, and with $n$-types for each $n$'
+      correct: 'false for $n=3$ and for $n=\infty$'
+    sources:
+      - {ref: KapranovVoevodsky1991, locator: 'Theorem 3.7 and Corollary 3.8 (p. 45)', says: 'both equivalences'}
+      - {ref: Simpson1998Strict, locator: 'Proposition 5.1 and Corollary 5.2 (v1, p. 16)', says: 'no strict 3-groupoid realizes the 3-type of $S^2$, for any realization with the expected homotopy groups; so Corollary 3.8 fails if Propositions 2.7 and 3.5 of the paper hold'}
+    resolution:
+      state: resolved
+      text: >-
+        In a strict 3-groupoid with $\pi_1=0$ and $\pi_2=\mathbb{Z}$ the group $\pi_3$ splits off. For $S^2$ this would give a class in $H^3(S^2;\mathbb{Z})=0$ that is not zero on $\pi_3(S^2)=\mathbb{Z}$. Simpson does not say which step of the paper fails.
+      by:
+        - {ref: Simpson1998Strict, locator: 'Propositions 5.1 and 5.3 (v1, pp. 16–18)'}
+      basis: other
+    atlas_choice: 'No value of the atlas uses the statement.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both places read on page images; the proof of Proposition 5.3 was not read'}
+    added: '2026-12-27'
+  - id: morel_voevodsky_1999_example_2_20
+    kind: misprint
+    title: 'Morel–Voevodsky 1999: the category in which $\mathbb{A}^n\smallsetminus0$ is a sphere'
+    statement: >-
+      Example 2.20 gives the isomorphism $\mathbb{A}^n\smallsetminus0\cong S^{2n-1,n}$ in the simplicial homotopy category $\mathcal{H}^s_\bullet(S)$. For $n\geq2$ it holds only after $\mathbb{A}^1$ is made contractible, that is in $\mathcal{H}_\bullet(S)$.
+    correction:
+      ref: MorelVoevodsky1999
+      place: '§3, Example 2.20 (p. 113)'
+      printed: 'in $\mathcal{H}^s_\bullet(S)$'
+      correct: 'in $\mathcal{H}_\bullet(S)$'
+    sources:
+      - {ref: MorelVoevodsky1999, locator: '§3, Example 2.20 (p. 113)', says: 'a canonical isomorphism in $\mathcal{H}^s_\bullet(S)$'}
+    resolution:
+      state: resolved
+      text: >-
+        Before $\mathbb{A}^1$ is contracted a scheme is a sheaf of sets, without higher homotopy, and $\mathbb{A}^n\smallsetminus0$ has many components. The right-hand side is a suspension for $n\geq2$, so it is connected. The next paragraph of the page speaks of results about $\mathcal{H}(S)$.
+      by:
+        - {ref: MorelVoevodsky1999, locator: '§3, Example 2.20 and the following paragraph (p. 113)'}
+      basis: atlas
+    atlas_choice: 'The atlas uses the isomorphism in $\mathbb{A}^1$-homotopy theory.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 113 read on the page image; the argument is ours'}
+    added: '2026-12-27'
+  - id: voevodsky_2002_filtration_of_gw
+    kind: error
+    title: 'Voevodsky 2002: the ideal that filters $\operatorname{GW}(k)$'
+    statement: >-
+      The text expects the slice filtration on $\pi_{0,0}(\mathbb{1})=\operatorname{GW}(k)$ to be given by the powers of the ideal of forms of even dimension. It is the ideal of forms of rank 0.
+    correction:
+      ref: Voevodsky2002
+      place: '§7 (p. 28)'
+      printed: 'the ideal of forms of even dimension'
+      correct: 'the ideal of virtual forms of rank 0'
+    sources:
+      - {ref: Voevodsky2002, locator: '§7 (p. 28)', says: 'powers of the ideal of forms of even dimension; the graded piece for $q=0$ is $\mathbb{Z}$'}
+      - {ref: Levine2013, locator: 'Theorem 2', says: 'powers of the augmentation ideal'}
+    resolution:
+      state: resolved
+      text: >-
+        The forms of even dimension have index 2 in $\operatorname{GW}(k)$, but the first graded piece is $\mathbb{Z}$, as the same page says. Forms of even dimension give the right ideal in the Witt ring $W(k)$. Levine proved the statement with the ideal of rank 0, for perfect fields of characteristic not 2.
+      by:
+        - {ref: Levine2013, locator: 'Theorem 2'}
+      basis: other
+    atlas_choice: 'The atlas uses the ideal of rank 0.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 28 read on the page image; Levine as read for an earlier entry'}
+    added: '2026-12-27'
+  - id: voevodsky_2003_adem_relations
+    kind: misprint
+    title: 'Voevodsky 2003: the terms with $\rho$ in the Adem relations'
+    statement: >-
+      In the Adem relation for $\operatorname{Sq}^a\operatorname{Sq}^b$ with $a+b$ odd, the term with $\rho$ is printed with wrong degrees and outside the sum. In the formula for $\operatorname{Sq}^{2i+1}$ of a product one degree is also wrong.
+    correction:
+      ref: Voevodsky2003ReducedPower
+      place: 'Theorem 10.2 (p. 36)'
+      printed: '$\rho\operatorname{Sq}^{a+b+j}\operatorname{Sq}^{j-1}$ for $a$ even, $\rho\operatorname{Sq}^{a+b+j-1}\operatorname{Sq}^j$ for $a$ odd'
+      correct: '$\sum_{j\text{ odd}}\binom{b-1-j}{a-2j}\rho\operatorname{Sq}^{a+b-j-1}\operatorname{Sq}^j$ for $a$ even; for $a$ odd the binomial coefficient is $\binom{b-1-j}{a-1-2j}$'
+    sources:
+      - {ref: Voevodsky2003ReducedPower, locator: 'Theorem 10.2 (p. 36)', says: 'the terms as printed'}
+      - {ref: Voevodsky2003ReducedPower, locator: 'Proposition 9.7 (p. 34)', says: 'in $\operatorname{Sq}^{2i+1}(u\wedge v)$ the term $\operatorname{Sq}^{2r}(u)\wedge\operatorname{Sq}^{2i-2r-1}(v)$; the degree requires $\operatorname{Sq}^{2i-2r+1}(v)$'}
+      - {ref: Riou2012Steenrod, locator: 'Théorème 4.5.1 (v1, p. 40)', says: 'the correct relations, with the remark that the printed terms with $\rho$ contain misprints'}
+    resolution:
+      state: resolved
+      text: >-
+        The degrees of the printed terms do not add up to $a+b$ for $j\geq1$. Riou gives the correct relations. We tested them on products of $H^{*,*}(B\mu_2)$ for $a+b<10$.
+      by:
+        - {ref: Riou2012Steenrod, locator: 'Théorème 4.5.1 (v1, p. 40)'}
+      basis: other
+    atlas_choice: 'The atlas uses the relations as Riou states them.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'all three pages read on page images; the relations computed again'}
+    added: '2026-12-27'
+  - id: suslin_1977_forms_i_r
+    kind: misprint
+    title: 'Suslin 1977, §5: a sign in the forms $I_r$ for even $r$'
+    statement: >-
+      The matrices $\alpha_r(v,w)$ of the paper, now called Suslin matrices, are self-adjoint or orthogonal or symplectic for a form $I_r$, by the remainder of $r$ modulo 4 (Lemma 5.3). For even $r$ the page defines $I_r$ as the block matrix with $I_{r-1}$ twice on the diagonal. With this definition the parts a) and c) of the lemma are false, for example for $r=2$.
+    correction:
+      ref: Suslin1977StablyFree
+      place: '§5, definition of $I_r$ for $r=2k$ (p. 548 of the Russian original)'
+      printed: '$I_r=\begin{pmatrix}I_{r-1}&0\\0&I_{r-1}\end{pmatrix}$'
+      correct: '$I_r=\begin{pmatrix}I_{r-1}&0\\0&-I_{r-1}\end{pmatrix}$'
+    sources:
+      - {ref: Suslin1977StablyFree, locator: '§5 (p. 548 of the Russian original)', says: 'the definition of $I_r$ and Lemma 5.3'}
+    resolution:
+      state: resolved
+      text: >-
+        With the minus sign all four parts of the lemma hold for $r\leq6$, by our computation with random rows, and Lemma 5.2 holds as well. The English translation was not seen.
+      by:
+        - {ref: Suslin1977StablyFree, locator: 'Lemma 5.3 (p. 548 of the Russian original)'}
+      basis: atlas
+    atlas_choice: 'The atlas uses only Proposition 1.6 of the paper.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image; computed in `tests/test_suslin_works.py`'}
+    added: '2026-12-27'
+  - id: suslin_1987_transfer_bloch
+    kind: error
+    title: 'Suslin 1987: a transfer on the Bloch group for every extension'
+    statement: >-
+      The lecture says that for every finite extension $E/F$ the transfer of $K_3$ gives a transfer $B(E)\to B(F)$ on Bloch groups. For $\mathbb{C}/\mathbb{R}$ there is none.
+    correction:
+      ref: Suslin1987Fields
+      place: '§6, before Proposition 6.2 (p. 237)'
+      printed: 'for every finite $E/F$'
+      correct: 'for example if $E$ and $F$ have the same roots of unity'
+    sources:
+      - {ref: Suslin1987Fields, locator: '§6 (p. 237)', says: 'the transfer of $K_3$ defines $B(E)\to B(F)$ if $E/F$ is finite'}
+      - {ref: Suslin1990Bloch, locator: 'Remark 5.2 (p. 198)', says: 'a transfer exists if the roots of unity of $E$ become monomial matrices over $F$; the example $\mathbb{C}/\mathbb{R}$ shows that this is needed'}
+    resolution:
+      state: resolved
+      text: >-
+        The later paper of the same author restricts the statement. In the example, the element $c=[x]+[1-x]$ has order 6 in $B(\mathbb{R})$ (Proposition 1.1, p. 183) and is zero in $B(\mathbb{C})$ (Lemma 1.5, p. 181). A transfer would give $2c=0$.
+      by:
+        - {ref: Suslin1990Bloch, locator: 'Remark 5.2 (p. 198)'}
+      basis: authors
+    atlas_choice: 'The atlas has no table of Bloch groups.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both places read on page images; the remark was read up to the foot of p. 198'}
+    added: '2026-12-27'
+  - id: suslin_1999_two_formulas
+    kind: misprint
+    title: 'Suslin 1999, Voevodsky''s proof: an index and a sign'
+    statement: >-
+      In the coproduct of the motivic Steenrod operation $P^i$ the second sum is printed over $a+b=i-2$. In the formula for the characteristic number $s_d$ of the quadric of dimension $d=2^{n-1}-1$ the sign is reversed: for $n=2$ the quadric is a conic with $s_1=2$, and the formula gives $-2$.
+    correction:
+      ref: Suslin1999Milnor
+      place: 'Theorem 6.2 (3) (p. 186); after Theorem 4.11 (p. 184)'
+      printed: '$a+b=i-2$; $2(2^{2^{n-1}-1}-2^{n-1}-1)$'
+      correct: '$a+b=i-1$; $2(2^{n-1}+1-2^{2^{n-1}-1})$'
+    sources:
+      - {ref: Suslin1999Milnor, locator: 'Theorem 6.2 (3) (p. 186)', says: 'the coproduct, with $a+b=i-2$ in the second sum'}
+      - {ref: Suslin1999Milnor, locator: 'after Theorem 4.11 (p. 184)', says: '$s_d=2(2^{2^{n-1}-1}-2^{n-1}-1)$'}
+    resolution:
+      state: resolved
+      text: >-
+        For $\ell=2$ the operation $P^i$ has degree $2i$. A term $\tau\,\beta P^a\otimes\beta P^b$ has degree $2a+2b+2$, so $a+b=i-1$. The tangent bundle of a quadric in $\mathbb{P}^{d+1}$ gives $s_d=2(d+2-2^d)$. Neither point matters for the proof, which needs $s_d$ only modulo 4.
+      by:
+        - {ref: Suslin1999Milnor, locator: 'Theorem 6.2 (p. 186)'}
+      basis: atlas
+    atlas_choice: 'The atlas uses neither formula.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on page images'}
     added: '2026-12-27'
 efforts:
   - id: mathlib_homotopy_group

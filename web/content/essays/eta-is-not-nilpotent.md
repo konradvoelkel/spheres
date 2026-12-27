@@ -53,6 +53,8 @@ In characteristic 2 we have $\langle-1\rangle=\langle1\rangle$, hence $2=0$ in $
 In topology [every element of positive stem is nilpotent](/notes/nilpotence/), by Nishida's theorem. For $\eta$ one can see it directly. Let $\nu$ be the
 next Hopf map, $S^7\to S^4$, in stem 3. Then $\eta^3=12\nu$ [@DuggerIsaksen2013, §1.7] and $\eta\nu=0$ [@Toda1962, Theorem 14.1 i)], at the prime 2, which suffices as $2\eta=0$. So $\eta^4=12\nu\eta=0$. (The whole [stem 4](/classical-stable/stem/4/) is zero.)
 
+The relation has a trace in arithmetic. In the K-theory of a field, $\eta$ becomes the class $\{-1\}$ of the number $-1$ [@Suslin1990Bloch, Lemma 5.2, p. 192]. So $\{-1,-1,-1,-1\}=0$ in $K_4(\mathbb{Q})$. In Milnor K-theory, which has only the products of numbers and their obvious relations, the same product is not zero, because $\mathbb{Q}$ has real embeddings. Hence $K^{\mathrm M}_4(\mathbb{Q})\to K_4(\mathbb{Q})$ is not injective. Suslin mentions this fact and owes it to Weibel [@Suslin1987Fields, p. 232, footnote 2]; that $\eta^4=0$ is the reason is our remark. Below degree 4 there is no such example.
+
 There is also a motivic $\nu\in\pi_{3,2}$, which gives the classical one on complex points. But $\eta^3$ lies in $\pi_{3,3}$, so the relation cannot be the same. There is also the topological Hopf map $\eta_{\mathrm{top}}\in\pi_{1,0}$, made
 without $\mathbb{G}_m$. In characteristic 0 one has
 

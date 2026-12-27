@@ -853,3 +853,72 @@ The checksums are the first 16 digits of SHA-256. The notebooks are scans of han
 - Bendersky–Davis 1992, pp. 465, 466, 468–470, 482, 489–493, as rendered: Theorem 1.1, Propositions 2.2, 5.2, 5.4, 5.5, Corollary 5.3, the table on p. 493; computed again in `tests/test_su_v1_periodic.py`. Davis–Sun, arXiv math/0508083v5, p. 15 as rendered.
 - `mahowald_1982_theorem_1_5_range`. Mahowald 1982, pp. 65–70, 98–100, 106–108, as rendered, and the correction of 1984, which does not name the theorem. Toda 1962, pp. 186–187, as rendered.
 - `mahowald_image_of_j_nonvanishing`. **The proof for the whole range is ours**, unrefereed. Another instance of Claude read it step by step and computed $KO_*(\mathbb{RP}^{2m})$ a second way (Adams 1965, p. 165). Adams 1966, pp. 65–69, and Toda 1962, pp. 31, 42, 48, 49, 56, as rendered. The papers of Snaith and Kuhn, and Mori, Corollary 5.12, were not read.
+
+## Log, 2026-12-27 (Claude: after works of Ioan James)
+
+The checksums are the first 16 digits of SHA-256.
+
+- **Multiplications** (`hopf-fibrations`). Read on page images: *Multiplication on spheres* I (`cb112a14c6f73e23`), pp. 192–194, and II (`344d0d2ee8ae40c9`), pp. 545, 546, 548, 549. The number 120 is the order of our $\pi_{14}(S^7)$; James does not print it. **Ours:** the difference $\pm(2m-1)\omega$ between $xy$ and $yx$, and the row of orders.
+- **Two points change places** (`kervaire-invariant-one`). Read: *The topology of Stiefel manifolds* (`bd36e04986106e0a`), pp. viii, 10, 139 and 140 on page images, pp. 141–142 in the text layer; Selick 1983, p. 432, read before. **Ours:** the arguments for $S^2$, $S^6$ and the odd dimensions, and the table, which combines James, Selick and Hill–Hopkins–Ravenel.
+- **Words, the Hopf construction** (`from-unstable-to-stable`). Read on page images: *Reduced product spaces* (`2eab856ed3d7df71`), pp. 176–178; *On the suspension sequence* (`bd24035ac11ce7f1`), pp. 95–98. **Ours:** the case $n=2$, $r=6$ as a proof that the bound of Theorem 7.7 is sharp: $\alpha\in\pi_5(S^2)$ is a multiple of $\eta_2\circ\eta_3\circ\eta_4$, so $[\alpha,\iota_2]=[\eta_2,\iota_2]\circ\eta_4\circ\eta_5$, and $[\eta_2,\iota_2]=0$. The last equation is the known result of Hilton and Whitehead, from memory; their paper was not read.
+- **Vector fields over $\mathbb{C}$ and $\mathbb{H}$**. Read in the book on page images: pp. 38, 65, 70, 76. Atiyah–Todd, Adams–Walker and Sigrist–Suter are cited from it and were not read. The numbers $b_k$ and $c_k$ are computed again (`tests/test_james_works.py`); that $b_k$ is the smallest $n$ with whole coefficients is tested for $k\leq4$.
+- **Commutators and James numbers** (`bott-periodicity`). Read in the book on page images: pp. 123, 153, 38. **Ours:** the proof that $\pi_{2n+4}(\operatorname{SU}(n))$ has the order $(n+2)!/U$; it is compared with our two formulas for $3\leq n\leq50$.
+- **Three errata.** `james_1971_lemma_5_5`: *Products between homotopy groups* (`f43ade1c6377b5bf`), p. 340, and the book, p. 106; `james_1976_preface_dimension`: the book, pp. viii and 141; `james_1976_barratt_mahowald_range`: the book, p. 93. The counterexamples are ours. Whether James or others corrected them later was not looked up.
+
+## Log, 2026-12-27 (Claude: after works of Andrei Suslin)
+
+The checksums are the first 16 digits of SHA-256. The Russian papers were read in the originals; the translations in the texts are ours.
+
+- **K-theory of fields** (`image-of-j`). Read on page images: *Algebraic K-theory of fields* (`6cf738d9ede25a87`, the volume), pp. 230, 232, 235, 237; Merkurjev–Suslin, *The group $K_3$ for a field* (`bc7df4efcf73449b`), pp. 523, 540, 542–544. **Ours:** the images of $\nu$ in $K_3(\mathbb{R})$ and $K_3(\mathbb{C})$, from the table and $K_3(\mathbb{Z})=\mathbb{Z}/48$; the numbers $w$ of quadratic fields, computed for $n<500$ (`tests/test_suslin_works.py`).
+- **Unimodular rows** (`vector-bundles`, and four entries `msl_…`). Read on page images: *On stably free modules* (`fb0309abff5d3286`), pp. 537, 539, 547–549; the lecture of 1978 (`cb90bec860dab4d6`, the volume), pp. 326, 327; *Homology of $\operatorname{GL}_n$* (`4080b087bff4d884`), pp. 188, 200. **Ours:** the necessity of $r!$ by $\pi_{2r}(\operatorname{SU}(r))$. The preprint of 2026 on the conjecture was read for another entry, not again.
+- **The sheaf $\mathbf{S}_n$**: the description now says that the case $n=3$ is Milnor's conjecture in degree 3 (Suslin 1984, Proposition 4.5) and was proved in 1990 (Proposition 11.10 of Merkurjev–Suslin, "for any field").
+- **Bloch group** (`permutations`). Read on page images: *$K_3$ of a field and the Bloch group* (`9a49173498aaaa40`), pp. 181, 183, 192–194, 197, 198. The picture with tetrahedra is common knowledge and not from the paper.
+- **Homology of $\mathbb{G}_m$, $\tau$** (`what-tau-is`). Read on page images: Suslin–Voevodsky 1996 in the preprint (`2c7671dbd48077f2`), pp. 6, 29; *Voevodsky's proof of the Milnor conjecture* (`d747feb1a0391106`), pp. 184, 186. **Ours:** the case of $\mathbb{G}_m$ from Theorem 3.1, and the reduction modulo $n$.
+- **Two curves** (`why-quadratic-forms`). Read on page images: Suslin–Voevodsky 2000 in the preprint (`9f8d18123fe35352`), pp. 25, 26. The two polynomials are computed again.
+- **$\{-1\}^4$** (`eta-is-not-nilpotent`). Read: the lecture of 1986, p. 232, footnote 2. **Ours:** that $\eta^4=0$ is the reason.
+- **Three errata**: `suslin_1977_forms_i_r`, `suslin_1987_transfer_bloch`, `suslin_1999_two_formulas`. The first and third are computed again.
+
+## Log, 2026-12-27 (Claude: after works of Vladimir Voevodsky)
+
+The checksums are the first 16 digits of SHA-256.
+
+- **Strict groupoids** (`hopf-fibrations`, `history`, erratum `kapranov_voevodsky_1991_strict_groupoids`). Read on page images: Kapranov–Voevodsky (`d5042087c6239375`), p. 45; Simpson (`beccaa785dae828f`), pp. 16–18. The proof of Simpson's Proposition 5.3 was not read. That going around twice gives $[x,y]$ is common knowledge, not from these papers.
+- **Steenrod squares over a field** (`what-tau-is`, erratum `voevodsky_2003_adem_relations`). Read on page images: *Reduced power operations* (`b23a099d5fe77ef9`), pp. 34, 36, 46, 53, and p. 2 in the text; Riou (`05426ec4b5654718`), p. 40, and p. 2 in the text. **Ours:** the test on products of $H^{*,*}(B\mu_2)$ (`tests/test_voevodsky_works.py`), for $a+b<10$ and five factors.
+- **Seventeen conjectures** (`slices-and-lines`). Read on page images: *Open problems* (`76acf314f67553b4`), pp. 11, 22, 28, 31; the other pages by a helper. Hoyois (`7f35ebaccf2172d9`), p. 34; Levine (`5f268002b5ec36a7`), Theorems 6.4.2 and 7.4.2 in the text, without their proofs. That they are Voevodsky's Conjectures 7 and 16 is our reading.
+- **Two more errata**: `morel_voevodsky_1999_example_2_20` (`170d4a97b4ac3d0b`, p. 113), `voevodsky_2002_filtration_of_gw`.
+- **The sign in 1996** (`the-motivic-sign`). Read on the page image: *The Milnor conjecture* (`3e97acb126cc3b23`), p. 29.
+- **The zero slice**: Theorem 6.6 of the paper of 2004 (`ee84d52217938f15`) read in the text; the note in `voevodsky_zero_slice` says so now.
+
+## Log, 2026-12-27 (Claude: after works of Tammo tom Dieck)
+
+The checksums are the first 16 digits of SHA-256.
+
+- **Degrees with symmetry** (new essay, erratum `tom_dieck_petrie_1978_congruences`). Read on page images: tom Dieck–Petrie (`10c7890ec4b190bc`), pp. 273, 275, 277–279, 285–287; the lecture of 1986 (`0375d371245a73ed`), pp. 616, 617. **Ours:** the congruences computed again from tables of marks for $C_2$, $S_3$, $A_5$, and the orders of the Picard groups (`tests/test_tomdieck_works.py`); the stable maps $L\to L^k$; the count of the degree in the map of degree 1. Dress's paper on solvable groups was not read. That the group in Example 2 contains $\mathbb{Z}/2$ is stated there without proof.
+- **Heights from symmetries** (`the-chromatic-picture`). Read on page images: *Kobordismentheorie klassifizierender Räume* (`4ec4b8693f523360`), pp. 31–33, without the proofs. **Ours:** the action on $\mathbb{CP}^{p-1}$, and that it can serve as $m_1$.
+
+## Log, 2026-12-27 (Claude: after works of Shôrô Araki and Graeme Segal)
+
+The checksums are the first 16 digits of SHA-256.
+
+- **A table inside a larger one** (`degrees-with-symmetry`). Read on page images: *Idempotents of Burnside rings* (`46d7bbae545e8776`), pp. 1193, 1194, 1210, 1211. **Ours:** that the sign representation carries the whole table of $C_2$-equivariant stems; degree 0 for $\Sigma_5$ computed in `tests/test_araki_works.py`. That $\Sigma_6$ has these perfect subgroups was not computed again.
+- **Dividing the sphere by q** (`toda-brackets`). Read on page images: Araki–Toda I (`2354f66ad31de1d9`), pp. 75, 94, 97, 114, 115; II (`450766eac057c1d2`), pp. 82, 88, 91, 107. The orders in Theorem 4.1 computed again for $q\leq48$ from the stems 0 to 3. The group structures and the counts of products were not.
+- **What the completion forgets** (`segals-conjecture`). Read on the page: *The representation ring* (`5faf3aee1a87722f`), p. 125, in the text. **Ours:** the element $e$ for $A_5$, the character for the cyclic group with 6 elements. Atiyah's theorem is quoted as common knowledge.
+- **Copies instead of additions** (`permutations`). Read on page images: McDuff–Segal (`0aec469720328093`), pp. 283, 284.
+- **Two errata**: `segal_1971_rational_groups`, `segal_1971_units_of_profinite_integers` (`8e2649486d0dd6e4`, p. 61, on the page image). The page of Greenlees–Quigley was read earlier for the atlas. The note in `segal_rational_c2_finite` names the first; its statement stays true.
+
+## Log, 2026-12-27 (Claude: after works of Friedhelm Waldhausen)
+
+The checksums are the first 16 digits of SHA-256.
+
+- **Matrices over the sphere** (new essay). Read on page images: Waldhausen 1987 (`e29a0440e5dc6fca`), pp. 392, 393; Bökstedt–Waldhausen (`aa77db82039610db`), pp. 418–425; *Operations* (`1349171cde60ed28`), pp. 390–392, 399, 400, 407–409; the lecture of 1982 (`5cb14543a3fb5788`), pp. 173–180, 192–194; Rognes 2002 (`e0a029862d422c45`), p. 915. Read in the text: Rognes 2003 (`8ec674a34ca3e8d8`), pp. 173, 174, 178–180; Blumberg–Mandell (`225a4a350a37aea4`), Theorem 1.2. No proof was checked. **Ours:** the joint table; the 3-part agrees with Rognes's Example 4.8, the 5-part comes from the formula of Theorem 4.7 there (`tests/test_waldhausen_works.py`); that $k\geq11$ is enough for the loop of concordances.
+- **The image of J in K-theory** (`image-of-j`, reference `Waldhausen1982Manifold`). Read on page images: `b4c42298d990fd4e`, pp. 23, 24.
+
+## Log, 2026-12-27 (Claude: after works of Stefan Schwede, Nicholas Kuhn and Heinz Hopf)
+
+The checksums are the first 16 digits of SHA-256.
+
+- **From the sphere to the integers** (new essay). Kuhn, *The Whitehead conjecture …* (`66e704292557ceee`), pp. 1–6, on page images; *Goodwillie towers …* (`a86fc5897753d9c0`), Theorem 6.7, in the text; Schwede, *Equivariant properties …* (`d0a9a343f6402fe1`), pp. 1–3 and 25–31, in the text. No proof was checked. **Ours:** the orders up to stem 10, from Ext and without looking for differentials; the alternating sum of ranks in the stems 1 to 16; the groups for $A_4$ and $\Sigma_5$, computed twice independently (`tests/test_kuhn_works.py`, `tests/test_schwede_works.py`). Nothing was read by Dold–Thom, Goodwillie or Behrens; they are named after these texts and common knowledge.
+- **Dividing the sphere by q** (`toda-brackets`, two paragraphs). Read on page images: Schwede (`92029c961d27c280`), pp. 18, 45; Muro–Schwede–Strickland (`61a635f14e46d775`), p. 8, and pp. 1–2 by a helper. The vanishing of the $p$-parts on p. 18 was compared with our stems for $p=3,5$.
+- **Exotic spheres with a symmetry** (`exotic-spheres`, erratum `kuhn_quigley_wang_2026_parity`). Kuhn–Quigley–Wang (`3a4755192b89d81b`, version 1), pp. 1–8, 30, 31, 36, 37, in the text. A preprint; no proof was checked.
+- **Two open problems**: `curtis_conjecture` (`995055a3e9fa6a00`, p. 8), `kuhn_binary_digits_ext` (`4e358102730b85ca`, p. 438). A short search on 2026-12-27 found no solution of either.
+- **Linked circles** (`hopf-fibrations`, errata `hopf_1931_product_theorem`, `hopf_1930_negative_powers`, a citation in `classical_degree`). Read on page images: Hopf 1931 (`3b44afbdd530e77b`), pp. 637–642, 653, 654, 657–659, 662–665; 1926 (`335f65566c1dd59b`), pp. 215–219; 1930 (`305c2506ae606578`), p. 85. **Ours:** that every map $\mathbb{CP}^2\to S^2$ is trivial up to homotopy, as the answer to Hopf's question on p. 642.

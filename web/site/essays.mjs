@@ -196,6 +196,33 @@ export const ESSAYS = [
     notes: [],
   },
   {
+    slug: "degrees-with-symmetry",
+    title: "Degrees with symmetry",
+    line: "A map that respects a group has one degree for each subgroup. Which lists of numbers occur?",
+    description:
+      "Degrees of equivariant maps between spheres: congruences for a reflection, a triangle and the icosahedron, " +
+      "and a map that no degree sees.",
+    notes: [],
+  },
+  {
+    slug: "matrices-over-the-sphere",
+    title: "Matrices over the sphere",
+    line: "K-theory with stable maps as entries contains the stems once more, and the diffeomorphisms of discs.",
+    description:
+      "Waldhausen's K-theory of the sphere spectrum: the stable stems as a summand, a new class from the Hopf map, " +
+      "and all groups up to degree 18.",
+    notes: [],
+  },
+  {
+    slug: "from-the-sphere-to-the-integers",
+    title: "From the sphere to the integers",
+    line: "Points without an order lead from the stable stems to the integers, and at each step everything dies.",
+    description:
+      "Symmetric products of spheres: Whitehead's conjecture, proved by Kuhn, the spectra that resolve the stable stems, " +
+      "and the way with a finite group acting.",
+    notes: [],
+  },
+  {
     slug: "the-root-invariant",
     title: "The root invariant",
     line: "Projective spaces turn 2 into η, η into ν, ν into σ and σ into σ².",
@@ -335,10 +362,13 @@ export const ESSAY_GROUPS = [
     [
       "why-24",
       "permutations",
+      "matrices-over-the-sphere",
+      "from-the-sphere-to-the-integers",
       "why-quadratic-forms",
       "eta-is-not-nilpotent",
       "what-tau-is",
       "c2-and-real-motivic",
+      "degrees-with-symmetry",
       "segals-conjecture",
       "slices-and-lines",
       "from-unstable-to-stable",
@@ -388,12 +418,12 @@ export const ESSAY_PATHS = [
 export const HISTORY_CHAPTERS = [
   ["A zero that lasted fourteen years", ["hopf-fibrations"]],
   ["The path space", ["why-24", "from-unstable-to-stable", "braids"]],
-  ["The groups that act", ["image-of-j", "permutations", "two-halves-of-zeta", "bott-periodicity", "exotic-spheres"]],
+  ["The groups that act", ["image-of-j", "permutations", "matrices-over-the-sphere", "from-the-sphere-to-the-integers", "two-halves-of-zeta", "bott-periodicity", "exotic-spheres"]],
   ["Tables", ["toda-brackets", "exceptional-groups"]],
   ["One prime at a time", ["odd-primes", "eta-is-not-nilpotent", "exponents"]],
   ["Colours", ["the-chromatic-picture", "the-root-invariant"]],
   ["The machine", ["reading-an-ext-chart"]],
-  ["An involution enters", ["c2-and-real-motivic", "segals-conjecture"]],
+  ["An involution enters", ["c2-and-real-motivic", "degrees-with-symmetry", "segals-conjecture"]],
   [
     "Spheres over a field",
     [
