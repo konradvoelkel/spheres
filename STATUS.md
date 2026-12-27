@@ -12,35 +12,35 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | What | Count |
 |---|---|
 | Atlases | 21: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale, classical_su, classical_so, classical_sp, exceptional, c2_su, c2_spin, c2_sp, c2_exceptional, motivic_sl, motivic_sp, motivic_spin, motivic_exceptional, classical_spectra |
-| Entries | 136 (proved 106, open_unknown 30) |
-| Families | 330 |
-| Tables | 130, with 5968 values |
-| Rules | 72 |
+| Entries | 138 (proved 107, open_unknown 31) |
+| Families | 331 |
+| Tables | 139, with 6316 values |
+| Rules | 73 |
 | Maps | 70 |
-| Map rules | 119 |
-| References | 371 (4 not yet seen) |
+| Map rules | 120 |
+| References | 383 (4 not yet seen) |
 | Techniques | 33 |
-| Notes | 92 (numerology 41, interpretation 31, beyond 20) |
-| Problems | 25 (proved 9, open 7, partly 7, refuted 2) |
-| Errata | 148 (resolved 143, open 5) |
-| Efforts | 123 (formalization 99, tool 24; 9 partly unconfirmed) |
+| Notes | 99 (numerology 47, interpretation 31, beyond 21) |
+| Problems | 26 (proved 9, partly 8, open 7, refuted 2) |
+| Errata | 153 (resolved 148, open 5) |
+| Efforts | 123 (formalization 99, tool 24; 1 partly unconfirmed) |
 | Formalization targets | 19 |
-| Lean statements | 5159 generated; 458 items without a statement (spectrum 229, symbol 98, exceptional 61, c2_group 21, localized 21, map 18, index 5, direct_sum 2, qualifier 2, bound 1); 626 open values, counted as open |
+| Lean statements | 5511 generated; 459 items without a statement (spectrum 229, symbol 98, exceptional 61, c2_group 21, localized 21, map 19, index 5, direct_sum 2, qualifier 2, bound 1); 626 open values, counted as open |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 
 | Section | `citation_checked` | `unverified` |
 |---|---:|---:|
-| Entries | 135 | 1 |
-| Families | 328 | 2 |
-| Tables | 117 | 13 |
-| Rules | 72 | 0 |
-| Map rules | 118 | 1 |
+| Entries | 137 | 1 |
+| Families | 329 | 2 |
+| Tables | 126 | 13 |
+| Rules | 73 | 0 |
+| Map rules | 119 | 1 |
 | Exact sequences | 8 | 0 |
 | Maps | 70 | 0 |
-| Notes | 88 | 4 |
-| Problems | 25 | 0 |
-| Errata | 148 | 0 |
+| Notes | 95 | 4 |
+| Problems | 26 | 0 |
+| Errata | 153 | 0 |
 <!-- status-numbers:end -->
 
 ## What exists
@@ -77,7 +77,7 @@ and C (Claude drafts and reviews a pull request) are off (`research/leads-pipeli
   above gives the counts per section. There is no expert-review level (Konrad, 2026-12-07); an item whose Lean
   statements are all proved is shown as "proved in Lean".
 - Every finding code of the validator has a failing fixture. The Python code passes ruff and mypy `strict`.
-- The Lean statements type-check against mathlib and TauCeti; no axiom of our own is left (2026-12-16). **<!--n:lean.proved-->206<!--/n--> are proved**, with only the
+- The Lean statements type-check against mathlib and TauCeti; no axiom of our own is left (2026-12-16). **<!--n:lean.proved-->211<!--/n--> are proved**, with only the
   three standard axioms under them; every other proof is `sorry`:
   - <!--n:lean.proved.classical_unstable-->60<!--/n--> classical unstable: $\pi_i(S^n)=0$ for $i<n$, $\pi_n(S^n)\cong\mathbb{Z}$ for every $n\geq1$, the circle,
     $\pi_3(S^2)\cong\mathbb{Z}$, the Hopf isomorphism $\pi_i(S^2)\cong\pi_i(S^3)$, and Freudenthal's suspension theorem (`Freudenthal.lean`:
@@ -100,7 +100,7 @@ and C (Claude drafts and reviews a pull request) are off (`research/leads-pipeli
     $\pi^{C_2}_{0,0}\cong\mathbb{Z}\oplus\pi^s_0$, $\pi^{C_2}_{0,1}=0$, $\pi^{C_2}_{0,2}\cong\mathbb{Z}$, from unstable values in the range and at its edge, and $\pi^{C_2}_{0,0}\otimes\mathbb{Q}\cong\mathbb{Q}\oplus\mathbb{Q}$;
     and $\pi^{C_2}_{0,3}\cong\mathbb{Z}/2$, $\pi^{C_2}_{1,3}\cong\mathbb{Z}/2$: the based $C_2$-maps $S^{3\sigma}\to S^p$ are the homotopy fibre of the fixed points of $\Omega^\sigma\Omega^\sigma S^p$
     in the whole space, and the boundary map of that fibration is the doubling on $\pi_*(S^p)$ (the free 3-cell of $S^{3\sigma}$ is attached by degree 2);
-  - <!--n:lean.proved.motivic-->4<!--/n--> motivic (`MotivicGmValues.lean`), the homotopy sheaves of $S^{1,1}=\mathbb{G}_m$: $\pi_{0,0}=\mathbb{G}_m$, $\pi_{1,1}=\mathbb{Z}$, a point in
+  - <!--n:lean.proved.motivic-->9<!--/n--> motivic (`MotivicGmValues.lean`), the homotopy sheaves of $S^{1,1}=\mathbb{G}_m$: $\pi_{0,0}=\mathbb{G}_m$, $\pi_{1,1}=\mathbb{Z}$, a point in
     $\pi_{b,b}$ for $b\ge2$, and $0$ off that line.
 - <!--n:lean.completed.statements-->289<!--/n--> of the statements (<!--n:lean.completed.items-->36<!--/n--> items of the stable motivic atlas) are about the sphere completed at a prime. They are stated for every
   completion of the sphere, an object of $\operatorname{SH}(k)$ with the universal property of the localization at $\mathbb{1}/\ell$

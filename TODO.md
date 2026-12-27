@@ -107,18 +107,12 @@ the atlas, not an item here.
 - [ ] New literature: until the weekly stage of the leads pipeline runs, go through the daily leads by hand (read up to
   2026-12-26) and hand what is relevant to the literature campaign.
 - [ ] Baer 2026 (arXiv 2609.23984; SPEC §2.3.2), what is left: the groups behind the orders, where a source gives them (first the joint work with Balderrama, Belmont and Isaksen that the paper announces for the metastable groups).
-- [ ] Toda 2003 at 3, what is left: the groups in the cells $(5,76)$ (a case that he leaves open), $(5,77)$, $(7,76)$ (the extension) and $(5,79)$ (table 6.5 and Theorem 6.4 differ); their generators and those of the even spheres that contain them (9 cells, `left_out`).
-  $\pi_{117}(S^{39})$, just outside our table, would be $(\mathbb{Z}/3)^2$ at 3.
-- [ ] $C_2$-unstable atlas, beyond the equivariant degree (in since 2026-12-08): low stems. An arXiv search
-  (2026-12-08) found no further unstable values; tom Dieck II.4 gives none for $p-q\leq1$.
-- [ ] `p_adic_field`: the property `finite_cd_level_4` needs a source at a locator (Lam, or Serre's *Galois
-  Cohomology*; neither on arXiv). `cd_le_2` and `nonreal` are in since 2026-12-08.
-- [ ] Numerology (Konrad, 2026-12-06: a "why" for every number in the stable stems), what is left at 2 outside the image of J and the $\mu$ family: the stems 81 to 92 (38 generators without a note), the 20 generators of the stems 61 to 80 for which the notes give no reason, and a bracket for $\theta_{4.5}$ (45).
+- [ ] $C_2$-unstable atlas: the cells with $b>q\geq1$, and $q=1,3$ outside the range of `research/c2-unstable-splitting.md` §6. Hauschild 1977 (Zerspaltung), which probably has the general splitting, is to be obtained.
+- [ ] Numerology (Konrad, 2026-12-06: a "why" for every number in the stable stems), what is left at 2 outside the image of J and the $\mu$ family: 19 generators of the stems 61 to 80 and 12 of the stems 81 to 92, for which we know no reason or only one for the order (the notes list them), and a bracket for $\theta_{4.5}$ (45); 85 and 86 wait for their generators.
 - [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at 3 in the stems 80 to 92 below the stable range ($S^n$ with $2n\leq k$, where the groups are not known) and from stem 93 on, and at 2 in stem 33 from $S^{10}$ on, where the groups are not known; the stable stems 85, 86 and from 93 on, and 30 to 92 by our own computation; the motivic stems over ℂ from stem 31 on, and over ℝ.
-- [ ] Optional: compare the $d_2$ of the data set Zenodo 8021736 (`d2.csv`) with our own differentials; so far only the number of classes it leaves is used.
 - [ ] Bendersky–Davis 1992 (2-primary $v_1$-periodic homotopy of $\operatorname{SU}(n)$): only Theorem 1.1 was looked at, nothing entered. The atlas has no place for $v_1$-periodic groups; they could stand as an essay, or as a check of the 2-primary groups of $\operatorname{SU}(n)$.
-- [ ] The odd parts of $\pi_i(\operatorname{Sp}(2))$ and $\pi_i(\operatorname{SU}(4))$, $30\leq i\leq36$: the 2-parts are in, at 3 the argument of `sp2_degree_29_integral` is needed for each degree; it completes 14 groups.
-- [ ] Over ℝ (SPEC §13.58). Milnor–Witt degree 11 from stem 25 on needs a longer resolution. In coweights 8 to 11 with $2w-s<5$ realization carries `r_stems_adams_8_11` to $C_2$: 2-primary groups that `c2_stable` lacks, for example at $(17,8)$ and $(18,9)$.
+- [ ] $\pi_i(\operatorname{Sp}(3))$ at 3 for $i=33,34,36$, where the order is still ambiguous.
+- [ ] Over ℝ (SPEC §13.58): Milnor–Witt degree 11 from stem 25 on needs a longer resolution.
 - [ ] Frontier (`scripts/frontier.py`): the next cells of the list (the atlas-internal gaps of the first 32 are closed,
   2026-12-08; the negative stems over ℂ are in by Gheorghe–Isaksen, `gheorghe_isaksen_negative_stems`).
 - [ ] Stable-range imports (M4): over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær. The range rule
@@ -137,7 +131,7 @@ over finite fields until after v1.0.
   the C₂-equivariant ones. Its top says what has been read since.
 - [ ] Hornbostel's question on motivic nilpotence (Question 2.1; `/open/`): does the motivic Kahn–Priddy theorem of Balderrama (arXiv 2604.12679) bear on it? His way asks for an unstable one.
 - [ ] The groups acting on spheres, what is left (SPEC §13.34). In: $\operatorname{SO}(n)$ to degree 29 at 2 (Yang et al.; integrally to 25),
-  SU(3), SU(4), Sp(2) to degree 27 integrally and to 36 at 2. Open: (1) at 2, $\pi_{29}(\operatorname{SO}(n))$ for $7\leq n\leq14$, and $\pi_{28}(\operatorname{SO}(11))$ (one of two groups, entry `yang_2026_so_28_n11`); the odd parts are in.
+  SU(3) to degree 27 integrally and to 36 at 2, SU(4) and Sp(2) to 36 integrally. Open: (1) at 2, $\pi_{29}(\operatorname{SO}(n))$ for $7\leq n\leq14$, and $\pi_{28}(\operatorname{SO}(11))$ (one of two groups, entry `yang_2026_so_28_n11`); the odd parts are in.
   (2) $\operatorname{SO}(n)$ above degree 29: in for $n-1\leq i\leq n+13$ to degree 36 (`mahowald_1967_so_metastable`). The same theorem gives $i\leq n+28$ from the rows 15 to 29 of Mahowald's Table 4.1 (p. 7), and the places with the letters A, B, C by his Proposition 4.1 (p. 5); both
   need a second source first. In stems 24 to 28 the groups of spheres fit the rows 15 to 18; for $n+k=30$ the order of A by Proposition 4.1, as we read it, does not fit $\pi_{29+n}(S^n)$. A computation of the stable homotopy of $\mathbb{RP}^\infty/\mathbb{RP}^{n-1}$ would settle it.
   (3) $\operatorname{SU}(n)$ beyond $\pi_{2n+9}$ and $\operatorname{Sp}(n)$ beyond $\pi_{4n+16}$. (4) Kachi 1968 (Shinshu), the proofs, Oda 1978 and Furukawa 1978 outside degree 26, the proofs were not read; Mimura–Toda 1970 confirms the components at $p\geq5$ of $G_2$ and $F_4$ (cited); its proof on p. 326 has a false step that does not touch Theorem 4.2 (Dissent `mimura_toda_1970_thm_4_2_spin_step`).
@@ -154,14 +148,14 @@ over finite fields until after v1.0.
   J from $\operatorname{SO}(n)$ is from memory, not to be entered. After our own values (§13.60): a form in the schema for a value known by its layers and for a splitting with localized summands; $\pi_4$ of $S^{3,2}$ and $G_2$ at the prime 3, for which there is an argument that needs a second reader; a source for the
   Adem relations of the motivic Steenrod algebra at odd primes, so that the tables away from small primes can be `citation_checked`.
 - [ ] Pages for the steps of a computation (`research/ext-and-spectra-plan.md` §5). In: Ext classical, over $\mathbb{C}$, $\mathbb{R}$ and $C_2$.
-  Open: P6 from stem 31 on, P8 ($BP_*BP$), and over $C_2$ the Adams differentials on all classes, the last page and the groups. In Lean over $\mathbb{C}$:
+  Open: P6 from stem 31 on, P8 ($BP_*BP$), and over $C_2$ the groups in $(18,15)$, $(19,16)$, $(21,16)$, $(22,15)$ and $(23,16)$. In Lean over $\mathbb{C}$:
   the weight grading of the statement (it is the ungraded module), and the products $h_i\cdot$ in Lean.
 - [ ] The motivic spectra $kgl$ and $kq$ with their covers (SPEC §13.40; `research/ext-and-spectra-plan.md` §7, W7 and W8), for which sources are missing; whether to build with open cells waits for Konrad, as do rows or pages for the covers of $KQ$ (K3) and the $v_1$-periodic part on the page of a stem. Elements over ℂ and in the stems 61 to 90: §6 there, W9 and W10.
 - [ ] Bounds for the stems 91 to 177 (`research/stem-bounds.md`): products of known families as further lower bounds. The arguments of §6 there, for the stems 94 to 96, 102, 103, 105 and 106, are read by other instances of Claude only, not refereed.
 - [ ] The stems 99 to 127 one by one, from the data set of Lin, Wang and Xu (ranges: `/ext/large/#ranges`): in
   104 and 123 one factor 2 of the order, each one differential (`research/stems-beyond-90.md`, "One open factor 2"). Settle them, and for the 3-primary part beyond stem 106 (upper bounds to stem 158: `research/odd-primes.md` §3, shown on `/ext/odd/3/`). The tables of `/ext/odd/` are from runs of up to 11 minutes (`data/ext/README.md`); the runs of an hour and 32 GB per prime are to be done when the machine is free. Open there for Konrad (§4): the bounds as cells, Table A3.5 to stem 1000 as entries, two entries for `/corrections/`, publishing `oddnov`.
-- [ ] The push for new stems, `research/stems-push.md`: 85, 86, 93, 94, 96, 102, 108, 109 and 110 are in the atlas as concluded here, and the orders at 2 in 95, 98, 101 and 105 (ours, unrefereed; the weak points of the last rounds are in §§10 to 17). Open: the groups in 95, 98, 101 and 105; 104 (§6); stem 273 at 3 (§7);
-  for stem 96 a proof of $d_8(x_{97,7}[0])=x_{96,15}[0]$ in the cofibre of 2 that does not use the cofibre of τ (§17); for stem 101 a second proof of $d_4(z)$ (§14, weak point a); for §18 a second program for the four entries of $C\tau$, and a second reader for the lower end $2^8$ in stem 128.
+- [ ] The push for new stems, `research/stems-push.md`: 85, 86, 93, 94, 96, 102, 105, 108, 109 and 110 are in the atlas as concluded here, and orders with short lists at 2 in 95, 98 and 101 (ours, unrefereed; the weak points are in §§10 to 21). Open: the groups in 95 and 101; in 98 three differentials of the complex CW_sigma_nu_eta (§21); in 106 the order; 104 (§6); stem 273 at 3 (§7);
+  for stem 96 a proof of $d_8(x_{97,7}[0])=x_{96,15}[0]$ in the cofibre of 2 that does not use the cofibre of τ (§17); for stem 101 a second proof of $d_4(z)$ (§14, weak point a); for §18 a second program for the four entries of $C\tau$ and for the ones the lower ends in 127 and 128 use.
 - [ ] From Ext to the stems by rules (`research/stems-procedure.md` §7, rows 3 to 5): the full Leibniz rule with all classical $d_2$ (needs a longer product table, a run to ask for), differentials from hidden extensions in $C\tau$,
   extensions as facts that rule E reads (`research/tau-extensions.md` §7), what the extensions beyond stem 90 say about the stems. The arguments have been read by a second instance of Claude, not by a person who knows the subject.
 - [ ] Unstable groups in the stems 33 to 50 (`research/unstable-groups-plan.md`): from the published orders to the groups, 122 of them outside the metastable range. Stages 1 and 2 are done; the 25 groups they force are in (`unstable_last_page_groups_stems_36_45`). Open: whether stage 3 is worth it, two more cells that need one argument more ($\pi_{58}(S^{15})$, $\pi_{48}(S^3)$; §7), and carrying the 2-primary $\pi_{36}(S^3)$ over to $S^2$.
@@ -192,7 +186,7 @@ over finite fields until after v1.0.
   `resolve`; wait for the engine on `domain.py`, M9 above, and test it there); in `sequences.py` an unproved candidate that ranks before a proved one
   (`_read` skips it) and a sequence whose first atlas has other bases than its second (`bases`), neither built; the example tests of
   `tests/test_lean_render.py` stay (they fix the exact text of the Lean files).
-- [ ] Efforts (SPEC §13.17): 9 records are partly unconfirmed, the note of each says why; refresh the open pull requests now and then.
+- [ ] Efforts (SPEC §13.17): refresh the open pull requests now and then; `resolution_lean_2026` stays partly unconfirmed until there is an audit.
 - [ ] Computational roadmap (named on the about page, not started): mark which items rest on a machine computation
   (minimal resolutions, Ext, computer-found differentials) and which on deduction alone, and which programs could
   produce certificates for them; then a page beside `/lean/`.
@@ -208,7 +202,7 @@ over finite fields until after v1.0.
 - [ ] `v1.0.0` as a promise: addresses and cell names stay, a changed value leaves a dated trace, the data files of each release can be downloaded. This would not need the DOI; Konrad decides what the number means.
 - [ ] A field `covers` on a citation (the ranges are in prose now), so that a cell shows the one locator that applies.
 - [ ] The filter by technique: one label per table, or drop the filter. On 2026-12-23, 996 of 7,653 values of the classical unstable atlas had a label and none of the 1,918 of the group atlases.
-- [ ] A page that compares the orders of the stems with OEIS A048648: 81 of 83 agree; it differs at 70 and 71, where it has the table that Burklund, Isaksen and Xu call incorrect (erratum `iwx_2023_stems_70_71`).
+- [ ] A page that compares the orders of the stems with OEIS A048648. The comparison is a test (`tests/test_stem_orders_oeis.py`): 81 of 83 agree.
 - [ ] What falls if a source falls: for each work the cells that rest on it, through rules and maps too.
 - [ ] A page of the atlas's own mistakes, linked from `/corrections/`.
 - [ ] The étale atlas into the classical one: 300 of its 332 values were the classical ones carried over by completion (2026-12-23).

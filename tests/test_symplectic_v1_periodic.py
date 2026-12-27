@@ -53,6 +53,7 @@ def known() -> dict[tuple[int, int], list[int]]:
             (_, n), _, (_, i) = key
             if (
                 c.status == "proved"
+                and c.localization is None
                 and isinstance(n, int)
                 and i % 4 == 2
                 and i >= 4 * n + 2

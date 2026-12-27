@@ -87,9 +87,10 @@ The factor 8 follows the rule for the image of J at the prime 2. In stem $4n-1$ 
 ## The same number elsewhere
 
 - **Algebraic K-theory of the integers.** The unit map $\mathbb{S}\to K(\mathbb{Z})$ goes from $\mathbb{Z}/24$ to $K_3(\mathbb{Z})\cong\mathbb{Z}/48$. At the prime 2 the image of $\nu$ is twice a generator
-  ([Hesselholt](/refs/#ref-Hesselholt2008Whitehead), §6).
+  ([Hesselholt](/refs/#ref-Hesselholt2008Whitehead), §6). The essay on the image of J tells [what happens in the other stems](/notes/image-of-j/#what-the-k-theory-of-the-integers-keeps).
+- **Permutations.** The 12 even permutations of four things have a double cover, a group with 24 elements, and its third homology is the 3-stem: see [permutations and the first stems](/notes/permutations/).
 - **Topological modular forms.** $\pi_3\,\mathrm{tmf}\cong\mathbb{Z}/24$ as well. The discriminant $\Delta$ is not the image of a homotopy class of tmf, but $24\Delta$ is
   ([Hopkins 2002](/refs/#ref-Hopkins2002ICM), Proposition 4.6).
 
-In the K3 argument and in the Bernoulli number the 24 is part of a proof. In the last two examples the atlas records that a map exists and what is known of it. It does not claim that one 24 explains
+In the K3 argument and in the Bernoulli number the 24 is part of a proof. In the permutations it is the order of a group. In the first two examples of this list the atlas records that a map exists and what is known of it. It does not claim that one 24 explains
 the other.
