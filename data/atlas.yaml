@@ -16405,6 +16405,302 @@ families:
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
     added: '2026-12-27'
+  - id: mexc_e7_pi6_contracted
+    atlas: motivic_exceptional
+    title: '$\pi_{6+b,b}(E_7)$, $3\leq b\leq7$'
+    params:
+      - b
+    where: b >= 3 and b <= 7
+    target:
+      n: 7
+    source:
+      a: 6 + b
+      b: b
+    base:
+      id: char0_field
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\GWsh^{@{6-b}}_{@{7-b}}'
+      plain: 'GW^@{6-b}_@{7-b}'
+    statement: 'In characteristic $0$ and for $3\leq b\leq7$: $\pi_{6+b,b}(E_7)\cong\GWsh^{6-b}_{7-b}$, the first stem of $\mathrm{KQ}$ in weight $6-b$. This is $\KM_1/2\oplus\mathbb{Z}/2$ for $b=6$ and $\mathbb{Z}/2$ for $b=7$. For $b=1$, $2$ it is the first stem of the very effective cover $\mathrm{kq}$. Over $\mathbb{C}$ weights $6$ and $7$ are $\pi_{12}(E_7)=\pi_{13}(E_7)=\mathbb{Z}/2$.'
+    sketch: 'In the sequence of $E_7\to E_8\to E_8/E_7$ the sheaf $\pi_7(E_8/E_7)$ is the first stable stem on $S^{12,6}$, and $\pi_7(E_8)$ hits exactly the multiples of $\nu$, since $\pi_{14}(E_7)=0$ over $\mathbb{C}$. The proof: `research/motivic-groups-grassmannian.md`, §7.'
+    techniques:
+      - id: affine_grassmannians
+        role: primary
+      - id: unstable_connectivity
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
+    added: '2026-12-27'
+  - id: mexc_e7_pi6_high
+    atlas: motivic_exceptional
+    title: '$\pi_{6+b,b}(E_7)=0$, $b\geq8$'
+    params:
+      - b
+    where: b >= 8
+    target:
+      n: 7
+    source:
+      a: 6 + b
+      b: b
+    base:
+      id: char0_field
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '0'
+      plain: '0'
+    statement: 'In characteristic $0$ and for $b\geq8$: $\pi_{6+b,b}(E_7)=0$. Over $\mathbb{C}$ weight $8$ is $\pi_{14}(E_7)=0$.'
+    sketch: 'In the sequence of $E_7\to E_8\to E_8/E_7$ the sheaf $\pi_7(E_8/E_7)$ is the first stable stem on $S^{12,6}$, and $\pi_7(E_8)$ hits exactly the multiples of $\nu$, since $\pi_{14}(E_7)=0$ over $\mathbb{C}$. The proof: `research/motivic-groups-grassmannian.md`, §7.'
+    techniques:
+      - id: affine_grassmannians
+        role: primary
+      - id: unstable_connectivity
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
+    added: '2026-12-27'
+  - id: mexc_e6_pi5_low
+    atlas: motivic_exceptional
+    title: '$\pi_{5+b,b}(E_6)$, $b=4$, $5$'
+    params:
+      - b
+    where: b >= 4 and b <= 5
+    target:
+      n: 6
+    source:
+      a: 5 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{@{7-b}}/12\mathbin{.}\KM_{@{6-b}}'
+      plain: 'K^M_@{7-b}/12 . K^M_@{6-b}'
+    statement: 'For $b=4$, $5$ the sheaf $\pi_{5+b,b}(E_6)$ is a non-split extension of $\KM_{6-b}$ by $\KM_{7-b}/12$: the generator $\sigma$ of weight $6$ has $\eta\sigma=6\nu$. In the weights $1$ to $3$ there is a third layer, $\mathbf{H}^{4-b,5-b}$, and how it is attached is not decided. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $E_6\to E_7\to E_7/E_6$: $\pi_5(E_7)\to\pi_5(E_7/E_6)$ is $\eta$ up to a unit, with kernel $2\KM_{6-b}$, and $\pi_6(E_7/E_6)$ is the first stable stem on $S^{10,5}$, modulo $\eta$. The proof: `research/motivic-groups-grassmannian.md`, §7.'
+    techniques:
+      - id: affine_grassmannians
+        role: primary
+      - id: unstable_connectivity
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
+    added: '2026-12-27'
+  - id: mexc_e6_pi5_weight_6
+    atlas: motivic_exceptional
+    title: '$\pi_{11,6}(E_6)$'
+    params:
+      - b
+    where: b == 6
+    target:
+      n: 6
+    source:
+      a: 5 + b
+      b: b
+    base:
+      id: char0_field
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_1/12\oplus\mathbb{Z}'
+      plain: 'K^M_1/12 + Z'
+    statement: 'In characteristic $0$: $\pi_{11,6}(E_6)\cong\KM_1/12\oplus\mathbb{Z}$. Over $\mathbb{C}$ this is $\pi_{11}(E_6)=\mathbb{Z}$, a subgroup of index $2$ in $\pi_{11}(E_7)$.'
+    sketch: 'By the sequence of $E_6\to E_7\to E_7/E_6$: $\pi_5(E_7)\to\pi_5(E_7/E_6)$ is $\eta$ up to a unit, with kernel $2\KM_{6-b}$, and $\pi_6(E_7/E_6)$ is the first stable stem on $S^{10,5}$, modulo $\eta$. The proof: `research/motivic-groups-grassmannian.md`, §7.'
+    techniques:
+      - id: affine_grassmannians
+        role: primary
+      - id: unstable_connectivity
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
+    added: '2026-12-27'
+  - id: mexc_e6_pi5_weight_7
+    atlas: motivic_exceptional
+    title: '$\pi_{12,7}(E_6)$'
+    params:
+      - b
+    where: b == 7
+    target:
+      n: 6
+    source:
+      a: 5 + b
+      b: b
+    base:
+      id: char0_field
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbb{Z}/12'
+      plain: 'Z/12'
+    statement: 'In characteristic $0$: $\pi_{12,7}(E_6)\cong\mathbb{Z}/12$, generated by the image of $\nu$. Over $\mathbb{C}$ this is $\pi_{12}(E_6)=\mathbb{Z}/12$.'
+    sketch: 'By the sequence of $E_6\to E_7\to E_7/E_6$: $\pi_5(E_7)\to\pi_5(E_7/E_6)$ is $\eta$ up to a unit, with kernel $2\KM_{6-b}$, and $\pi_6(E_7/E_6)$ is the first stable stem on $S^{10,5}$, modulo $\eta$. The proof: `research/motivic-groups-grassmannian.md`, §7.'
+    techniques:
+      - id: affine_grassmannians
+        role: primary
+      - id: unstable_connectivity
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
+    added: '2026-12-27'
+  - id: mexc_e6_pi5_high
+    atlas: motivic_exceptional
+    title: '$\pi_{5+b,b}(E_6)=0$, $b\geq8$'
+    params:
+      - b
+    where: b >= 8
+    target:
+      n: 6
+    source:
+      a: 5 + b
+      b: b
+    base:
+      id: char0_field
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '0'
+      plain: '0'
+    statement: 'In characteristic $0$ and for $b\geq8$: $\pi_{5+b,b}(E_6)=0$.'
+    sketch: 'By the sequence of $E_6\to E_7\to E_7/E_6$: $\pi_5(E_7)\to\pi_5(E_7/E_6)$ is $\eta$ up to a unit, with kernel $2\KM_{6-b}$, and $\pi_6(E_7/E_6)$ is the first stable stem on $S^{10,5}$, modulo $\eta$. The proof: `research/motivic-groups-grassmannian.md`, §7.'
+    techniques:
+      - id: affine_grassmannians
+        role: primary
+      - id: unstable_connectivity
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
+    added: '2026-12-27'
   - id: mexc_e7_e8_pi4_contracted
     atlas: motivic_exceptional
     title: Contractions of $\pi_4$ of $E_7$ and $E_8$
@@ -22079,7 +22375,7 @@ families:
 
   - id: s_p_2_first_stem_low
     atlas: motivic_unstable
-    title: 'First stem of $S^{p,2}$, weights $0$ to $2$'
+    title: 'First stem of $S^{p,2}$, weight $\leq2$'
     params:
       - s
       - b

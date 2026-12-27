@@ -23,6 +23,8 @@ test("the split groups: a page for each group, its picker, a cell and the compac
   await expect(page.locator(".sphere-pick summary")).toContainText("choose a group (4)");
   const cell = page.locator('#grid button.cell[aria-label*="a = 10, b = 6"]');
   await expect(cell).toContainText("Z/120");
+  // the grid starts at weight 0, and weight 6 lies above its window
+  await page.getByRole("button", { name: "Whole grid" }).click();
   await cell.click();
   await expect(page.locator("#drawer")).toContainText("Theorem 7.5");
   await expect(page.locator('#drawer a[href^="/sp/#cell=2_10"]').first()).toBeVisible();
