@@ -190,7 +190,9 @@ writePage("/contribute/", {
     '<label for="f-email">E-mail, for questions</label>' +
     '<input id="f-email" type="email" name="email" maxlength="200" autocomplete="email" ' +
     'aria-describedby="email-hint">\n' +
-    '<p class="legend" id="email-hint">Only the moderators see it; it is not published and not passed on.</p>\n' +
+    '<p class="legend" id="email-hint">Only the moderators see it; it is not published and not passed on. ' +
+    'Without an address we cannot write back; the decision and its reason appear on the ' +
+    '<a href="/submissions/">submissions page</a>.</p>\n' +
     "</fieldset>\n" +
     '<div class="hp" aria-hidden="true"><label for="f-website">Leave this field empty</label>' +
     '<input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>\n' +
