@@ -629,4 +629,104 @@ theorem c2_fixed_points_split_below_target (p q a b : ℤ) (h : b ≤ q ∧ a - 
   sorry
 -- ATLAS-STUB-END: c2_fixed_points_split_below_target
 
+-- ATLAS-STUB-BEGIN: eval_msl_2_iso  sha256:0841508f19fb137b
+/-- Atlas map rule `eval_msl_2_iso`: $`\operatorname{SL}_2` is $`\mathbb{A}^2\smallsetminus0`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem eval_msl_2_iso (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h : n = 2) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) (h5 : 0 ≤ 2 * n - 1) :
+    ∃ e : PiZigzag (MotPunctured k (⟨0, by omega⟩ : Fin n.toNat)) (MotSphere k (Int.toNat (2 * n - 1)) n.toNat), Function.Bijective (e.onSections a.toNat b.toNat (by omega) ∘ evalMotSL k n.toNat a.toNat b.toNat (by omega) (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: eval_msl_2_iso
+
+-- ATLAS-STUB-BEGIN: eval_msp_2_iso  sha256:f5ba17168c893796
+/-- Atlas map rule `eval_msp_2_iso`: $`\operatorname{Sp}_2=\operatorname{SL}_2` is $`\mathbb{A}^2\smallsetminus0`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem eval_msp_2_iso (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h : n = 2) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : n % 2 = 0) (h5 : 0 ≤ a) (h6 : 0 ≤ 2 * n - 1) :
+    ∃ e : PiZigzag (MotPunctured k (.inl ⟨0, by omega⟩ : Fin (n.toNat / 2) ⊕ Fin (n.toNat / 2))) (MotSphere k (Int.toNat (2 * n - 1)) n.toNat), Function.Bijective (e.onSections a.toNat b.toNat (by omega) ∘ evalMotSp k n.toNat a.toNat b.toNat (by omega) (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: eval_msp_2_iso
+
+-- ATLAS-STUB-BEGIN: eval_mspin_split  sha256:829b71b7f35ae74d
+/-- Atlas map rule `eval_mspin_split`: $`\operatorname{Spin}_4` and $`\operatorname{Spin}_8` split.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
+Value: `split_surjective`. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem eval_mspin_split (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h : n = 4 ∨ n = 8) (h1 : 3 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) (h5 : 0 ≤ n - 1) :
+    ∃ e : PiZigzag (MotQuadric k n.toNat (by omega)) (MotSphere k (Int.toNat (n - 1)) (n.toNat / 2)), MotSpinEvalSplits k n.toNat (Int.toNat (n - 1)) (n.toNat / 2) a.toNat b.toNat (by omega) (by omega) e := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: eval_mspin_split
+
+-- ATLAS-STUB-BEGIN: mg2_in_mspin_iso  sha256:af45ed86ee9be5ce
+/-- Atlas map rule `mg2_in_mspin_iso`: $`G_2\to\operatorname{Spin}_7` on $`\pi_1`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem mg2_in_mspin_iso (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (a b : ℤ) (h : a - b ≤ 1) (h1 : b ≤ a) (h2 : 0 ≤ b) (h3 : 0 ≤ a) :
+    Function.Bijective (motG2InSpin k a.toNat b.toNat (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mg2_in_mspin_iso
+
+-- ATLAS-STUB-BEGIN: mg2_in_mspin_onto  sha256:4340119db51157ed
+/-- Atlas map rule `mg2_in_mspin_onto`: $`G_2\to\operatorname{Spin}_7` on $`\pi_2`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Value: surjective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem mg2_in_mspin_onto (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (a b : ℤ) (h : a - b = 2) (h1 : b ≤ a) (h2 : 0 ≤ b) (h3 : 0 ≤ a) :
+    Function.Surjective (motG2InSpin k a.toNat b.toNat (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mg2_in_mspin_onto
+
+-- ATLAS-STUB-BEGIN: msp_in_mspin_iso  sha256:79ca0003d65f4f40
+/-- Atlas map rule `msp_in_mspin_iso`: $`\operatorname{Sp}_4=\operatorname{Spin}_5`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem msp_in_mspin_iso (k : Type*) [Field k] [PerfectField k] (a b : ℤ) (h : b ≤ a) (h1 : 0 ≤ b) (h2 : 0 ≤ a) :
+    Function.Bijective (motSpInSpin k a.toNat b.toNat (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  exact bijective_motSpInSpin k _ _ _
+-- ATLAS-STUB-END: msp_in_mspin_iso
+
+-- ATLAS-STUB-BEGIN: stab_mspin_edge  sha256:b7d93a6c1e6b1da4
+/-- Atlas map rule `stab_mspin_edge`: Edge of the stable range of $`\operatorname{Spin}_n`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: surjective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stab_mspin_edge (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n a b : ℤ) (h : a - b = (n / 2) - 1) (h1 : 3 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Surjective (stabMotSpin k n.toNat a.toNat b.toNat (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stab_mspin_edge
+
+-- ATLAS-STUB-BEGIN: stab_mspin_iso  sha256:d8cbf1bd8e412a82
+/-- Atlas map rule `stab_mspin_iso`: Stable range of $`\operatorname{Spin}_n`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stab_mspin_iso (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n a b : ℤ) (h : a - b ≤ (n / 2) - 2) (h1 : 3 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Bijective (stabMotSpin k n.toNat a.toNat b.toNat (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stab_mspin_iso
+
+-- ATLAS-STUB-BEGIN: stab_mspin_pi2  sha256:1ddd8e6427c3d85c
+/-- Atlas map rule `stab_mspin_pi2`: $`\pi_2(\operatorname{Spin}_7)` is stable.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stab_mspin_pi2 (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (n a b : ℤ) (h : n ≥ 7 ∧ a - b = 2) (h1 : 3 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Bijective (stabMotSpin k n.toNat a.toNat b.toNat (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stab_mspin_pi2
+
+-- ATLAS-STUB-BEGIN: msl_in_mspin_iso  sha256:36e3c74c83f8e845
+/-- Atlas map rule `msl_in_mspin_iso`: $`\operatorname{SL}_2=\operatorname{Spin}_3`, $`\operatorname{SL}_4=\operatorname{Spin}_6`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem msl_in_mspin_iso (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h : n = 2 ∨ n = 4) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Bijective (motSLInSpin k n.toNat a.toNat b.toNat (by omega) (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  exact bijective_motSLInSpin k _ _ _ _ _
+-- ATLAS-STUB-END: msl_in_mspin_iso
+
 end AtlasOfSpheres.Maps
