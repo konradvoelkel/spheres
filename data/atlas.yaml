@@ -15961,6 +15961,66 @@ families:
       date: '2026-12-26'
       note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Hoyois–Wendt III (arXiv v1); Asok–Fasel, KO-degree (arXiv 1403.4588v2); Asok–Fasel, threefolds (arXiv 1204.0770v5). Used in the arXiv version, and not compared with a published one: Asok–Hoyois–Wendt III. The argument was written in one session and gone through step by step in another. The proof: `research/motivic-groups-proofs.md`.'
     added: '2026-12-26'
+  - id: mexc_e_pi3_weight_0
+    atlas: motivic_exceptional
+    title: '$\pi_3$ of $E_6$, $E_7$ and $E_8$ over fields with an algebraically closed subfield'
+    params:
+      - n
+    where: (n == 6 or n == 7 or n == 8)
+    target:
+      n: n
+    source:
+      a: 3
+      b: 0
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbf{H}^{0,2}'
+      plain: 'Hsh^{0,2}'
+    statement: '$\pi_3(E_6)\cong\pi_3(E_7)\cong\pi_3(E_8)\cong\mathbf{H}^{0,2}$, a uniquely divisible sheaf: the cokernel of the unit map $\KMW_4\to\GWsh^4_4$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Weight $0$ needs, besides the argument in positive weights, the cokernel of the unit map in $\GWsh^4_4$ and $\GWsh^4_5$: by the slices of $\mathrm{KQ}$ it is $\mathbf{H}^{0,2}$ and $\mathbf{H}^{-1,2}$. These sheaves are uniquely divisible, the rest is an extension that they split off from. The proof: `research/motivic-groups-exceptional-lower.md`, §6.'
+    techniques:
+      - id: slice_spectral_sequence
+        role: primary
+      - id: unstable_connectivity
+        role: contributory
+      - id: hermitian_k_theory
+        role: contributory
+    citations:
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the first slice differential of KQ'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
+    added: '2026-12-27'
   - id: mexc_e_pi3_contracted
     atlas: motivic_exceptional
     title: Contractions of $\pi_3$ of $E_6$, $E_7$, $E_8$
@@ -17043,7 +17103,126 @@ families:
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
     added: '2026-12-27'
-
+  - id: mspin_10_pi4_weight_4
+    atlas: motivic_spin
+    title: '$\pi_{8,4}(\operatorname{Spin}_{10})$'
+    params:
+      - b
+    where: b == 4
+    target:
+      n: 10
+    source:
+      a: 4 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_{2}/4\mathbin{.}\KM_{1})\mathbin{.}\GWsh^{0}_{1}'
+      plain: '(K^M_2/4 . K^M_1) . GW^0_1'
+    statement: '$\pi_{8,4}(\operatorname{Spin}_{10})$ is an extension of $\GWsh^0_1=\KM_1/2\oplus\mathbb{Z}/2$ by a non-split extension of $\KM_1$ by $\KM_2/4$. Over $\mathbb{C}$ it is $\mathbb{Z}/2=\pi_8(\operatorname{Spin}(10))$ modulo the divisible group $\KM_1(\mathbb{C})$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: '$\operatorname{Spin}_{12}/\operatorname{Spin}_{10}$ is $4$-connected, so $\pi_4(\operatorname{Spin}_{10})\to\GWsh^4_5$ is onto. The kernel is generated by $g$ in weight $5$ and $\delta$ in weight $6$ with $4\delta=0$, $\eta\delta=0$, $\eta g=2\delta$. That $\KM_{6-b}/4\cdot\delta$ injects follows from $\operatorname{Spin}_{10}/\operatorname{Spin}_9=S^{9,5}$ and $\pi_4(\operatorname{Spin}_9)$, and the quotient $\KM_{5-b}$ is seen in $\pi_4(E_6)$. The proof: `research/motivic-groups-exceptional-lower.md`, §7.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: p1_freudenthal
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'π_(2m)(SO(2m)) = ℤ/4 for m odd ≥ 5'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
+    added: '2026-12-27'
+  - id: mspin_10_pi4_weight_5
+    atlas: motivic_spin
+    title: '$\pi_{9,5}(\operatorname{Spin}_{10})$'
+    params:
+      - b
+    where: b == 5
+    target:
+      n: 10
+    source:
+      a: 4 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_{1}/4\oplus\mathbb{Z})\mathbin{.}\mathbb{Z}/2'
+      plain: '(K^M_1/4 + Z) . Z/2'
+    statement: '$\pi_{9,5}(\operatorname{Spin}_{10})$ is an extension of $\GWsh^3_0=\mathbb{Z}/2$ by $\KM_1/4\oplus\mathbb{Z}$. Over $\mathbb{C}$ it is $\mathbb{Z}\oplus\mathbb{Z}/2=\pi_9(\operatorname{Spin}(10))$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: '$\operatorname{Spin}_{12}/\operatorname{Spin}_{10}$ is $4$-connected, so $\pi_4(\operatorname{Spin}_{10})\to\GWsh^4_5$ is onto. The kernel is generated by $g$ in weight $5$ and $\delta$ in weight $6$ with $4\delta=0$, $\eta\delta=0$, $\eta g=2\delta$. That $\KM_{6-b}/4\cdot\delta$ injects follows from $\operatorname{Spin}_{10}/\operatorname{Spin}_9=S^{9,5}$ and $\pi_4(\operatorname{Spin}_9)$, and the quotient $\KM_{5-b}$ is seen in $\pi_4(E_6)$. The proof: `research/motivic-groups-exceptional-lower.md`, §7.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: p1_freudenthal
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'π_(2m)(SO(2m)) = ℤ/4 for m odd ≥ 5'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
+    added: '2026-12-27'
   - id: mexc_g2_pi4_high
     atlas: motivic_exceptional
     title: $\pi_4(G_2)[1/3]=0$ in weights $\geq8$
@@ -59126,126 +59305,6 @@ entries:
         Read in the arXiv version named, in the text layer. Homotopy sheaves of a product are products.
     lean: {status: none}
     added: '2026-12-24'
-  - id: mspin_10_pi4_weight_4
-    atlas: motivic_spin
-    title: '$\pi_{8,4}(\operatorname{Spin}_{10})$'
-    target:
-      n: 10
-    source:
-      a: 8
-      b: 4
-    base:
-      id: char0_field
-      requires:
-        - contains_alg_closed
-    level: sheaf
-    group_kind: abelian
-    regime: unstable
-    status: proved
-    conclusion: atlas
-    value:
-      latex: '(\KM_{2}/4\mathbin{.}\KM_{1})\mathbin{.}\GWsh^{0}_{1}'
-      plain: '(K^M_2/4 . K^M_1) . GW^0_1'
-    statement: '$\pi_{8,4}(\operatorname{Spin}_{10})$ is an extension of $\GWsh^0_1=\KM_1/2\oplus\mathbb{Z}/2$ by a non-split extension of $\KM_1$ by $\KM_2/4$. Over $\mathbb{C}$ it is $\mathbb{Z}/2=\pi_8(\operatorname{Spin}(10))$ modulo the divisible group $\KM_1(\mathbb{C})$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: '$\operatorname{Spin}_{12}/\operatorname{Spin}_{10}$ is $4$-connected, so $\pi_4(\operatorname{Spin}_{10})\to\GWsh^4_5$ is onto. The kernel is generated by $g$ in weight $5$ and $\delta$ in weight $6$ with $4\delta=0$, $\eta\delta=0$, $\eta g=2\delta$. That $\KM_{6-b}/4\cdot\delta$ injects follows from $\operatorname{Spin}_{10}/\operatorname{Spin}_9=S^{9,5}$ and $\pi_4(\operatorname{Spin}_9)$, and the quotient $\KM_{5-b}$ is seen in $\pi_4(E_6)$. The proof: `research/motivic-groups-exceptional-lower.md`, §7.'
-    techniques:
-      - id: unstable_connectivity
-        role: primary
-      - id: p1_freudenthal
-        role: contributory
-      - id: complex_realization
-        role: contributory
-    citations:
-      - ref: AsokBachmannHopkins2023
-        locator: 'Theorem 7.2.1 (v3)'
-        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
-      - ref: RondigsSpitzweckOstvaer2024
-        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
-        note: 'the first stable stem, and that of KQ'
-      - ref: AsokHoyoisWendt2018AffineIII
-        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
-        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
-      - ref: AsokHoyoisWendt2018AffineIII
-        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
-        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
-      - ref: Kervaire1960
-        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
-        note: 'π_(2m)(SO(2m)) = ℤ/4 for m odd ≥ 5'
-      - ref: Weibel2013KBook
-        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
-        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
-      - ref: Jannsen2010
-        locator: '§2 (v1, pp. 3–4)'
-        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
-    verification:
-      level: citation_checked
-      by: claude-opus-5-6
-      date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
-    lean:
-      status: none
-    added: '2026-12-27'
-
-  - id: mspin_10_pi4_weight_5
-    atlas: motivic_spin
-    title: '$\pi_{9,5}(\operatorname{Spin}_{10})$'
-    target:
-      n: 10
-    source:
-      a: 9
-      b: 5
-    base:
-      id: char0_field
-      requires:
-        - contains_alg_closed
-    level: sheaf
-    group_kind: abelian
-    regime: unstable
-    status: proved
-    conclusion: atlas
-    value:
-      latex: '(\KM_{1}/4\oplus\mathbb{Z})\mathbin{.}\mathbb{Z}/2'
-      plain: '(K^M_1/4 + Z) . Z/2'
-    statement: '$\pi_{9,5}(\operatorname{Spin}_{10})$ is an extension of $\GWsh^3_0=\mathbb{Z}/2$ by $\KM_1/4\oplus\mathbb{Z}$. Over $\mathbb{C}$ it is $\mathbb{Z}\oplus\mathbb{Z}/2=\pi_9(\operatorname{Spin}(10))$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: '$\operatorname{Spin}_{12}/\operatorname{Spin}_{10}$ is $4$-connected, so $\pi_4(\operatorname{Spin}_{10})\to\GWsh^4_5$ is onto. The kernel is generated by $g$ in weight $5$ and $\delta$ in weight $6$ with $4\delta=0$, $\eta\delta=0$, $\eta g=2\delta$. That $\KM_{6-b}/4\cdot\delta$ injects follows from $\operatorname{Spin}_{10}/\operatorname{Spin}_9=S^{9,5}$ and $\pi_4(\operatorname{Spin}_9)$, and the quotient $\KM_{5-b}$ is seen in $\pi_4(E_6)$. The proof: `research/motivic-groups-exceptional-lower.md`, §7.'
-    techniques:
-      - id: unstable_connectivity
-        role: primary
-      - id: p1_freudenthal
-        role: contributory
-      - id: complex_realization
-        role: contributory
-    citations:
-      - ref: AsokBachmannHopkins2023
-        locator: 'Theorem 7.2.1 (v3)'
-        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
-      - ref: RondigsSpitzweckOstvaer2024
-        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
-        note: 'the first stable stem, and that of KQ'
-      - ref: AsokHoyoisWendt2018AffineIII
-        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
-        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
-      - ref: AsokHoyoisWendt2018AffineIII
-        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
-        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
-      - ref: Kervaire1960
-        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
-        note: 'π_(2m)(SO(2m)) = ℤ/4 for m odd ≥ 5'
-      - ref: Weibel2013KBook
-        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
-        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
-      - ref: Jannsen2010
-        locator: '§2 (v1, pp. 3–4)'
-        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
-    verification:
-      level: citation_checked
-      by: claude-opus-5-6
-      date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
-    lean:
-      status: none
-    added: '2026-12-27'
-
   - id: mexc_g2_pi2
     atlas: motivic_exceptional
     title: '$\pi_2(G_2)$'
@@ -60829,66 +60888,6 @@ entries:
     lean:
       status: none
     added: '2026-12-26'
-  - id: mexc_e6_pi3_weight_0
-    atlas: motivic_exceptional
-    title: '$\pi_3(E_6)$'
-    target:
-      n: 6
-    source:
-      a: 3
-      b: 0
-    base:
-      id: char0_field
-      requires:
-        - contains_alg_closed
-    level: sheaf
-    group_kind: abelian
-    regime: unstable
-    status: proved
-    conclusion: atlas
-    value:
-      latex: '\mathbf{H}^{0,2}'
-      plain: 'Hsh^{0,2}'
-    statement: 'The sheaf $\pi_3(E_6)$ is $\mathbf{H}^{0,2}$, where $\mathbf{H}^{0,2}$ is uniquely divisible. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: 'Weight $0$ needs, besides the argument in positive weights, the cokernel of the unit map in $\GWsh^4_4$ and $\GWsh^4_5$: by the slices of $\mathrm{KQ}$ it is $\mathbf{H}^{0,2}$ and $\mathbf{H}^{-1,2}$. These sheaves are uniquely divisible, the rest is an extension that they split off from. The proof: `research/motivic-groups-exceptional-lower.md`, §6.'
-    techniques:
-      - id: slice_spectral_sequence
-        role: primary
-      - id: unstable_connectivity
-        role: contributory
-      - id: hermitian_k_theory
-        role: contributory
-    citations:
-      - ref: RondigsOstvaer2016
-        locator: 'Theorem 5.5 (arXiv 1311.5833v2)'
-        note: 'the first slice differential of KQ'
-      - ref: RondigsSpitzweckOstvaer2024
-        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
-        note: 'the first stable stem, and that of KQ'
-      - ref: AsokBachmannHopkins2023
-        locator: 'Theorem 7.2.1 (v3)'
-        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
-      - ref: AsokHoyoisWendt2018AffineIII
-        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
-        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
-      - ref: AsokHoyoisWendt2018AffineIII
-        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
-        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
-      - ref: Weibel2013KBook
-        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
-        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
-      - ref: Jannsen2010
-        locator: '§2 (v1, pp. 3–4)'
-        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
-    verification:
-      level: citation_checked
-      by: claude-opus-5-6
-      date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
-    lean:
-      status: none
-    added: '2026-12-27'
-
   - id: mexc_e6_pi4_weight_0
     atlas: motivic_exceptional
     title: '$\pi_4(E_6)$'
@@ -60995,66 +60994,6 @@ entries:
       status: none
     added: '2026-12-27'
 
-  - id: mexc_e7_pi3_weight_0
-    atlas: motivic_exceptional
-    title: '$\pi_3(E_7)$'
-    target:
-      n: 7
-    source:
-      a: 3
-      b: 0
-    base:
-      id: char0_field
-      requires:
-        - contains_alg_closed
-    level: sheaf
-    group_kind: abelian
-    regime: unstable
-    status: proved
-    conclusion: atlas
-    value:
-      latex: '\mathbf{H}^{0,2}'
-      plain: 'Hsh^{0,2}'
-    statement: 'The sheaf $\pi_3(E_7)$ is $\mathbf{H}^{0,2}$, where $\mathbf{H}^{0,2}$ is uniquely divisible. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: 'Weight $0$ needs, besides the argument in positive weights, the cokernel of the unit map in $\GWsh^4_4$ and $\GWsh^4_5$: by the slices of $\mathrm{KQ}$ it is $\mathbf{H}^{0,2}$ and $\mathbf{H}^{-1,2}$. These sheaves are uniquely divisible, the rest is an extension that they split off from. The proof: `research/motivic-groups-exceptional-lower.md`, §6.'
-    techniques:
-      - id: slice_spectral_sequence
-        role: primary
-      - id: unstable_connectivity
-        role: contributory
-      - id: hermitian_k_theory
-        role: contributory
-    citations:
-      - ref: RondigsOstvaer2016
-        locator: 'Theorem 5.5 (arXiv 1311.5833v2)'
-        note: 'the first slice differential of KQ'
-      - ref: RondigsSpitzweckOstvaer2024
-        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
-        note: 'the first stable stem, and that of KQ'
-      - ref: AsokBachmannHopkins2023
-        locator: 'Theorem 7.2.1 (v3)'
-        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
-      - ref: AsokHoyoisWendt2018AffineIII
-        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
-        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
-      - ref: AsokHoyoisWendt2018AffineIII
-        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
-        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
-      - ref: Weibel2013KBook
-        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
-        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
-      - ref: Jannsen2010
-        locator: '§2 (v1, pp. 3–4)'
-        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
-    verification:
-      level: citation_checked
-      by: claude-opus-5-6
-      date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
-    lean:
-      status: none
-    added: '2026-12-27'
-
   - id: mexc_e7_pi4_weight_0
     atlas: motivic_exceptional
     title: '$\pi_4(E_7)$'
@@ -61076,66 +61015,6 @@ entries:
       latex: '\mathbf{H}^{-1,2}'
       plain: 'Hsh^{-1,2}'
     statement: 'The sheaf $\pi_4(E_7)$ is $\mathbf{H}^{-1,2}$, where $\mathbf{H}^{-1,2}$ is uniquely divisible. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: 'Weight $0$ needs, besides the argument in positive weights, the cokernel of the unit map in $\GWsh^4_4$ and $\GWsh^4_5$: by the slices of $\mathrm{KQ}$ it is $\mathbf{H}^{0,2}$ and $\mathbf{H}^{-1,2}$. These sheaves are uniquely divisible, the rest is an extension that they split off from. The proof: `research/motivic-groups-exceptional-lower.md`, §6.'
-    techniques:
-      - id: slice_spectral_sequence
-        role: primary
-      - id: unstable_connectivity
-        role: contributory
-      - id: hermitian_k_theory
-        role: contributory
-    citations:
-      - ref: RondigsOstvaer2016
-        locator: 'Theorem 5.5 (arXiv 1311.5833v2)'
-        note: 'the first slice differential of KQ'
-      - ref: RondigsSpitzweckOstvaer2024
-        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
-        note: 'the first stable stem, and that of KQ'
-      - ref: AsokBachmannHopkins2023
-        locator: 'Theorem 7.2.1 (v3)'
-        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
-      - ref: AsokHoyoisWendt2018AffineIII
-        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
-        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
-      - ref: AsokHoyoisWendt2018AffineIII
-        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
-        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
-      - ref: Weibel2013KBook
-        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
-        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
-      - ref: Jannsen2010
-        locator: '§2 (v1, pp. 3–4)'
-        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
-    verification:
-      level: citation_checked
-      by: claude-opus-5-6
-      date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
-    lean:
-      status: none
-    added: '2026-12-27'
-
-  - id: mexc_e8_pi3_weight_0
-    atlas: motivic_exceptional
-    title: '$\pi_3(E_8)$'
-    target:
-      n: 8
-    source:
-      a: 3
-      b: 0
-    base:
-      id: char0_field
-      requires:
-        - contains_alg_closed
-    level: sheaf
-    group_kind: abelian
-    regime: unstable
-    status: proved
-    conclusion: atlas
-    value:
-      latex: '\mathbf{H}^{0,2}'
-      plain: 'Hsh^{0,2}'
-    statement: 'The sheaf $\pi_3(E_8)$ is $\mathbf{H}^{0,2}$, where $\mathbf{H}^{0,2}$ is uniquely divisible. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
     sketch: 'Weight $0$ needs, besides the argument in positive weights, the cokernel of the unit map in $\GWsh^4_4$ and $\GWsh^4_5$: by the slices of $\mathrm{KQ}$ it is $\mathbf{H}^{0,2}$ and $\mathbf{H}^{-1,2}$. These sheaves are uniquely divisible, the rest is an extension that they split off from. The proof: `research/motivic-groups-exceptional-lower.md`, §6.'
     techniques:
       - id: slice_spectral_sequence

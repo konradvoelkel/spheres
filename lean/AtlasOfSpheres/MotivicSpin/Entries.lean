@@ -22,26 +22,4 @@ theorem mspin_4_pi2 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k �
   sorry
 -- ATLAS-STUB-END: mspin_4_pi2
 
--- ATLAS-STUB-BEGIN: mspin_10_pi4_weight_4  sha256:43245482fba03d39
-/-- Atlas `mspin_10_pi4_weight_4`: $`\pi_{8,4}(\operatorname{Spin}_{10})`.
-Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `(K^M_2/4 . K^M_1) . GW^0_1`.
-See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/e/mspin_10_pi4_weight_4/). -/
-theorem mspin_10_pi4_weight_4 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
-    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 4) X1 (KMSm k 1) ∧ AbSheaf.IsExtension (X1) (UnstablePi k (MotSpin k 10) 8 4) (GWSheaf k 0 1) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: mspin_10_pi4_weight_4
-
--- ATLAS-STUB-BEGIN: mspin_10_pi4_weight_5  sha256:f49976e90511a4e0
-/-- Atlas `mspin_10_pi4_weight_5`: $`\pi_{9,5}(\operatorname{Spin}_{10})`.
-Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `(K^M_1/4 + Z) . Z/2`.
-See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/e/mspin_10_pi4_weight_5/). -/
-theorem mspin_10_pi4_weight_5 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
-    AbSheaf.IsExtension (AbSheaf.sum (AbSheaf.modN (KMSm k 1) 4) (ZSheaf k)) (UnstablePi k (MotSpin k 10) 9 5) (AbSheaf.const k (ZMod 2)) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: mspin_10_pi4_weight_5
-
 end AtlasOfSpheres.MotivicSpin
