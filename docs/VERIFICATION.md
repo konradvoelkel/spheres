@@ -764,3 +764,7 @@ Each argument of our own named here was read by a second instance of Claude with
 
 - `motivic_nishida_nilpotence`, `research/motivic-nilpotence.md`. Read as rendered: Hornbostel, arXiv version 4, pp. 5, 9; Balderrama, arXiv 2604.12679v1, pp. 11–12; Stahn, version 2, pp. 16–18; Bachmann–Hoyois, version 5, pp. 24 (Corollary 5.13), 95; Mattis–Tubach, arXiv 2511.09476v2, p. 12. Read as text only: Gepner–Heller, version 1, pp. 4, 37–38; Gheorghe, version 1, Proposition 1.2; Gheorghe–Wang–Xu, version 3, pp. 3–4.
 - **The three theorems of the note are ours**, unrefereed; a second instance of Claude found no gap. Krause's thesis (Bonn 2018), which may contain the counterexample, was not read.
+
+## Log, 2026-12-27 (Claude: unstable groups over $C_2$, $b>q$)
+
+- `c2_unstable_above_groups`. Read as rendered: Toda 1962, pp. 41–45; Paechter 1956, pp. 249–250, tables (a) to (f). **The groups are our own argument**, unrefereed; Paechter's tables are a comparison. A second instance of Claude computed 133 cells before seeing the table and confirmed all 176 of the first version; it added seven, which a third reading confirmed.
