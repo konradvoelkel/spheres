@@ -27,7 +27,7 @@ what is to be done goes back to `TODO.md`. They come from the search audit of 20
 - Sources per row: 174 of 1,387 classical sphere rows and 51 of 127 stem rows (counted 2026-12-21) show only the works inline, since their table has several
   citations (Toda 1966; Toda 1967, 1968; Ravenel 2003; Behrens–Hill–Hopkins–Mahowald); the locators are in the Sources list. Locators per row, and Hopf 1931 as the
   first source of π₃(S²), need data saying which citation covers which row.
-- For machines: JSON for the 163 stem and classical sphere pages (or llms.txt sends single lookups to the pages); scripts and styles with a hash in the name, then immutable.
+- For machines: JSON for the 163 stem and classical sphere pages (or llms.txt sends single lookups to the pages).
 
 ## Finding one's way, citing, data
 

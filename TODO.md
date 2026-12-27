@@ -65,7 +65,8 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 
 ### Faults
 
-- [ ] Server repo (role `spheres`), not here: `immutable` with a year's max-age for the font files, a redirect for `//about/` (answers 200), HSTS
+- [ ] The full SEO audit of the live site before v0.11.0, once the lighter pages are deployed (Konrad, 2026-12-27).
+- [ ] Server repo (role `spheres`), not here: a redirect for `//about/` (answers 200), HSTS
   `includeSubDomains`, `security.txt`.
 
 ### Accessibility (Google's Modern Web Guidance at `64a6d70`, read 2026-12-21; the quick fixes are in)

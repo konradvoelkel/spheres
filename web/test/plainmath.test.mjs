@@ -79,7 +79,7 @@ test("plainmath: extracted text reads as TeX (hidden _ and ^, braces around long
 test("md.tex: a negated relation KaTeX draws is one character, no private-use glyph", () => {
   for (const [s, c] of [
     ["i\\not\\equiv1\\pmod 8", "≢"],
-    ["\\bar\\kappa^4\\neq0", "≠"],
+    ["\\overline{\\kappa}^4\\neq0", "≠"],
   ]) {
     const h = tex(s);
     assert.doesNotMatch(h, /\uE020/, s);
