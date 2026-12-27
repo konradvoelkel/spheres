@@ -59,6 +59,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`motivic-groups-small-rank.md`](motivic-groups-small-rank.md) | programme 1: $\pi_4$ of $\operatorname{SL}_3$, $S^{3,2}$ and $S^{5,3}$ in all weights, the splitting of $S^{4,2}$ and $S^{8,4}$, $\pi_5$ of $S^{6,3}$, and the first two stems of $S^{p,2}$ and $S^{p,3}$, all down to weight $0$; the second stem of $\mathbb{A}^4\smallsetminus0$ is stable |
 | [`motivic-groups-spin.md`](motivic-groups-spin.md) | the first unstable sheaf of $\operatorname{Spin}_n$ for all $n\geq9$, over fields that contain an algebraically closed subfield of characteristic $0$ |
 | [`motivic-groups-exceptional-lower.md`](motivic-groups-exceptional-lower.md) | $\pi_3$ and $\pi_4$ of the exceptional groups, $\operatorname{Spin}_7$ and $\operatorname{Spin}_9$ in low weights and in weight $0$, and $\pi_4(\operatorname{Spin}_{10})$ |
+| [`motivic-groups-grassmannian.md`](motivic-groups-grassmannian.md) | $\pi_i(E_8)$ for $i\leq7$ (the last in positive weights), $\pi_i(E_7)$ for $i\leq5$ and $\pi_4(E_6)$, by the affine Grassmannian |
 | [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md) | programme 1: $\pi_{n+1}(\operatorname{SL}_n)$ in weights $n+2$ to $n$, and $\pi_{2m+2}(\operatorname{Sp}_{2m})$ in weight $2m+2$ |
 | [`leads-pipeline.md`](leads-pipeline.md) | from new preprints to pull requests; the first stage runs on the server |
 | [`history-lens.md`](history-lens.md) | the history essay: its point of view and what it leaves out |

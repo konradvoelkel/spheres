@@ -39,6 +39,7 @@ SL_∞/SL_n and Sp_∞/Sp_{2n} have one sphere as a cell in every, or every seco
 - **Done, lower weights**: π_n(SL_n) in all weights ≤ n, π_3(SL_2) = π_3(S^{3,2}) in weights ≤ 3, and π_{n+1}(SL_n) in weights n−1 and n−2; π_{2m+1}(Sp_{2m}) in weights 2m+3 to 2m−2 and π_{2m+2}(Sp_{2m}) in weights 2m+1 to 2m−1: [`motivic-groups-lower-weights.md`](motivic-groups-lower-weights.md).
 - **Done, small rank**: π_4(SL_3) and π_4(S^{3,2}) in all weights ≥ 1, as the 2-stem of S^{7,4} is stable: [`motivic-groups-small-rank.md`](motivic-groups-small-rank.md).
 - **Done, spheres**: π_4 of S^{5,3}, π_5 of S^{6,3} and the first two stems of S^{p,2} and S^{p,3} in all weights, by the EHP sequence: the same note.
+- **Done, E_8 to degree 7 (the last in positive weights), E_7 to degree 5, E_6 to degree 4** ([`motivic-groups-grassmannian.md`](motivic-groups-grassmannian.md)): the low cells of the affine Grassmannian form a projective space, so these groups agree with K(Z(2),3) in low degrees.
 - **Done, weight 0**: the sheaves themselves for SL_3, SL_2 and the exceptional groups, π_{n+1}(SL_n) in all weights, and π_4(Spin_10) ([`motivic-groups-exceptional-lower.md`](motivic-groups-exceptional-lower.md) §6, §7).
 - **Done**: the first unstable sheaf of Spin_n for all n ≥ 9 ([`motivic-groups-spin.md`](motivic-groups-spin.md)); π_5, π_6 of Sp_4 and π_7, π_8 of Sp_6 in all weights.
 - **Next**: the second unstable sheaf of Spin_n; π_{2m+1} and π_{2m+2} of Sp_{2m}, m ≥ 4, in weights below 2m−2, where more constants of order 2 occur; the extensions by GW for Spin_n.

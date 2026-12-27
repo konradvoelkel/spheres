@@ -184,7 +184,7 @@ atlases:
       $\mathbb{A}^1$-homotopy sheaves and groups $\pi_{a,b}(G)$ of the split, simply connected exceptional groups $G_2$, $F_4$, $E_6$, $E_7$,
       $E_8$, defined over $\mathbb{Z}$ (Chevalley) and pulled back to the base; $\pi_{a,b}$ is the $b$-fold contraction of the sheaf $\pi_{a-b}$.
     bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, char2_field, Spec_Z]
-    display: {n_min: 2, n_max: 8, i_min: 0, i_max: 4, b_min: 0, b_max: 8}
+    display: {n_min: 2, n_max: 8, i_min: 0, i_max: 7, b_min: 0, b_max: 8}
     default_target: {n: 2}
   - id: classical_spectra
     label: Classical spectra
@@ -6420,6 +6420,18 @@ references:
     pages: 1157–1212
     arxiv: '1311.5833'
     read: 'Read as arXiv v2 (30 May 2017): Theorems 4.18 and 5.5. The published version was not compared.'
+
+  - id: Bachmann2019AffineGrassmannians
+    type: article
+    authors: [Tom Bachmann]
+    title: 'Affine Grassmannians in $\mathbb{A}^1$-homotopy theory'
+    year: 2019
+    venue: Selecta Mathematica
+    volume: '25'
+    pages: Paper No. 25
+    arxiv: '1801.08471'
+    doi: 10.1007/s00029-019-0471-1
+    read: 'Read as arXiv v3 (25 March 2019): Theorem 20 with its proof. The published version was not compared.'
 
   - id: Bachmann2018
     type: article
@@ -15961,66 +15973,6 @@ families:
       date: '2026-12-26'
       note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Hoyois–Wendt III (arXiv v1); Asok–Fasel, KO-degree (arXiv 1403.4588v2); Asok–Fasel, threefolds (arXiv 1204.0770v5). Used in the arXiv version, and not compared with a published one: Asok–Hoyois–Wendt III. The argument was written in one session and gone through step by step in another. The proof: `research/motivic-groups-proofs.md`.'
     added: '2026-12-26'
-  - id: mexc_e_pi3_weight_0
-    atlas: motivic_exceptional
-    title: '$\pi_3$ of $E_6$, $E_7$ and $E_8$ over fields with an algebraically closed subfield'
-    params:
-      - n
-    where: (n == 6 or n == 7 or n == 8)
-    target:
-      n: n
-    source:
-      a: 3
-      b: 0
-    base:
-      id: char0_field
-      requires:
-        - contains_alg_closed
-    level: sheaf
-    group_kind: abelian
-    regime: unstable
-    status: proved
-    conclusion: atlas
-    value:
-      latex: '\mathbf{H}^{0,2}'
-      plain: 'Hsh^{0,2}'
-    statement: '$\pi_3(E_6)\cong\pi_3(E_7)\cong\pi_3(E_8)\cong\mathbf{H}^{0,2}$, a uniquely divisible sheaf: the cokernel of the unit map $\KMW_4\to\GWsh^4_4$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: 'Weight $0$ needs, besides the argument in positive weights, the cokernel of the unit map in $\GWsh^4_4$ and $\GWsh^4_5$: by the slices of $\mathrm{KQ}$ it is $\mathbf{H}^{0,2}$ and $\mathbf{H}^{-1,2}$. These sheaves are uniquely divisible, the rest is an extension that they split off from. The proof: `research/motivic-groups-exceptional-lower.md`, §6.'
-    techniques:
-      - id: slice_spectral_sequence
-        role: primary
-      - id: unstable_connectivity
-        role: contributory
-      - id: hermitian_k_theory
-        role: contributory
-    citations:
-      - ref: RondigsOstvaer2016
-        locator: 'Theorem 5.5 (arXiv 1311.5833v2)'
-        note: 'the first slice differential of KQ'
-      - ref: RondigsSpitzweckOstvaer2024
-        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
-        note: 'the first stable stem, and that of KQ'
-      - ref: AsokBachmannHopkins2023
-        locator: 'Theorem 7.2.1 (v3)'
-        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
-      - ref: AsokHoyoisWendt2018AffineIII
-        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
-        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
-      - ref: AsokHoyoisWendt2018AffineIII
-        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
-        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
-      - ref: Weibel2013KBook
-        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
-        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
-      - ref: Jannsen2010
-        locator: '§2 (v1, pp. 3–4)'
-        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
-    verification:
-      level: citation_checked
-      by: claude-opus-5-6
-      date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
-    added: '2026-12-27'
   - id: mexc_e_pi3_contracted
     atlas: motivic_exceptional
     title: Contractions of $\pi_3$ of $E_6$, $E_7$, $E_8$
@@ -16068,6 +16020,391 @@ families:
       date: '2026-12-26'
       note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Hoyois–Wendt III (arXiv v1); Asok–Fasel, KO-degree (arXiv 1403.4588v2); Asok–Fasel, threefolds (arXiv 1204.0770v5). Used in the arXiv version, and not compared with a published one: Asok–Hoyois–Wendt III. The argument was written in one session and gone through step by step in another. The proof: `research/motivic-groups-proofs.md`.'
     added: '2026-12-26'
+  - id: mexc_e_low_degrees
+    atlas: motivic_exceptional
+    title: '$\pi_i$ of $E_6$, $E_7$, $E_8$ as motivic cohomology of weight $2$'
+    params:
+      - n
+      - i
+    where: ((n == 8 and i <= 6) or (n == 7 and i <= 4) or (n == 6 and i == 3)) and i >= 3
+    target:
+      n: n
+    source:
+      a: i
+      b: 0
+    base:
+      id: perfect_field
+      requires:
+        - infinite
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbf{H}^{@{3-i},2}'
+      plain: 'Hsh^{@{3-i},2}'
+    statement: 'Over an infinite perfect field $\pi_i(E_n)\cong\mathbf{H}^{3-i,2}$, the sheaf of $H^{3-i}(-;\mathbb{Z}(2))$, for $i\leq6$ if $n=8$, for $i\leq4$ if $n=7$ and for $i\leq3$ if $n=6$: up to these degrees the map $E_n\to K(\mathbb{Z}(2),3)$ is an equivalence. For $i=1$, $2$ this is $\KM_2$ and $\mathbf{K}^{\mathrm{ind}}_3$. For $i\geq4$ the sheaf is uniquely divisible; whether $H^{j,2}$ is $0$ for $j\leq0$ is a case of the conjecture of Beilinson and Soulé. Classically $E_8\to K(\mathbb{Z},3)$ is an equivalence up to degree $14$.'
+    sketch: 'The $\mathbb{G}_m$-loops on $G$ are the affine Grassmannian $\mathrm{Gr}_G$. Its low cells form a projective space $\mathbb{P}^r$, from a path of type $A_r$ in the affine Dynkin diagram, $r=6,4,3$ for $E_8$, $E_7$, $E_6$. So the fibre of $G\to K(\mathbb{Z}(2),3)$ has contraction $0$ up to degree $r$. A sheaf $\mathbf{M}$ with $\mathbf{M}_{-1}=0$ has no cohomology on $BG$ and on $K(\mathbb{Z}(2),4)$, so the fibre itself is $r$-connected. The proof: `research/motivic-groups-grassmannian.md`, §2 and §3.'
+    techniques:
+      - id: affine_grassmannians
+        role: primary
+      - id: unstable_connectivity
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Remark 3.3.9 and Example 3.3.8 (v3)'
+        note: 'K(Z(n),2n) is built from S^{2n,n}, over a perfect field; a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
+    added: '2026-12-27'
+  - id: mexc_e_low_degrees_contracted
+    atlas: motivic_exceptional
+    title: 'Contractions of $\pi_i$ of $E_6$, $E_7$, $E_8$ in low degrees'
+    params:
+      - n
+      - i
+      - b
+    where: ((n == 8 and i <= 6) or (n == 7 and i <= 4) or (n == 6 and i == 3)) and i >= 3 and b >= 1
+    target:
+      n: n
+    source:
+      a: i + b
+      b: b
+    base:
+      id: perfect_field
+      requires:
+        - infinite
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '0'
+      plain: '0'
+    statement: 'Over an infinite perfect field $\pi_{i+b,b}(E_n)=0$ for $b\geq1$ and $3\leq i\leq6$ if $n=8$, $3\leq i\leq4$ if $n=7$, $i=3$ if $n=6$: the contraction of $\mathbf{H}^{3-i,2}$ is $\mathbf{H}^{2-i,1}=0$ (`mexc_e_low_degrees`).'
+    sketch: 'The $\mathbb{G}_m$-loops on $G$ are the affine Grassmannian $\mathrm{Gr}_G$. Its low cells form a projective space $\mathbb{P}^r$, from a path of type $A_r$ in the affine Dynkin diagram, $r=6,4,3$ for $E_8$, $E_7$, $E_6$. So the fibre of $G\to K(\mathbb{Z}(2),3)$ has contraction $0$ up to degree $r$. A sheaf $\mathbf{M}$ with $\mathbf{M}_{-1}=0$ has no cohomology on $BG$ and on $K(\mathbb{Z}(2),4)$, so the fibre itself is $r$-connected. The proof: `research/motivic-groups-grassmannian.md`, §2 and §3.'
+    techniques:
+      - id: affine_grassmannians
+        role: primary
+      - id: unstable_connectivity
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Remark 3.3.9 and Example 3.3.8 (v3)'
+        note: 'K(Z(n),2n) is built from S^{2n,n}, over a perfect field; a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
+    added: '2026-12-27'
+  - id: mexc_e7_pi5_contracted
+    atlas: motivic_exceptional
+    title: '$\pi_{5+b,b}(E_7)$, $b\geq1$'
+    params:
+      - b
+    where: b >= 1 and b <= 5
+    target:
+      n: 7
+    source:
+      a: 5 + b
+      b: b
+    base:
+      id: perfect_field
+      requires:
+        - infinite
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KMW_{@{6-b}}'
+      plain: 'K^MW_@{6-b}'
+    statement: 'Over an infinite perfect field $\pi_{5+b,b}(E_7)\cong\KMW_{6-b}$ for all $b\geq1$, that is $\GWsh$ for $b=6$ and $\W$ for $b\geq7$. In weight $6$ over $\mathbb{C}$ this is $\pi_{11}(E_7)=\mathbb{Z}$.'
+    sketch: 'In the sequence of $E_7\to E_8\to E_8/E_7$ the quotient is $5$-connected with $\pi_6=\KMW_6$, and $\pi_i(E_8)=\mathbf{H}^{3-i,2}$ for $i\leq6$, a sheaf whose contraction is $0$. The proof: `research/motivic-groups-grassmannian.md`, §4.'
+    techniques:
+      - id: affine_grassmannians
+        role: primary
+      - id: unstable_connectivity
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Remark 3.3.9 and Example 3.3.8 (v3)'
+        note: 'K(Z(n),2n) is built from S^{2n,n}, over a perfect field; a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
+    added: '2026-12-27'
+  - id: mexc_e7_pi5_weight_6
+    atlas: motivic_exceptional
+    title: '$\pi_{11,6}(E_7)$'
+    params:
+      - b
+    where: b == 6
+    target:
+      n: 7
+    source:
+      a: 5 + b
+      b: b
+    base:
+      id: perfect_field
+      requires:
+        - infinite
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\GWsh'
+      plain: 'GW'
+    statement: 'Over an infinite perfect field $\pi_{11,6}(E_7)\cong\KMW_0=\GWsh$. Over $\mathbb{C}$ it is $\pi_{11}(E_7)=\mathbb{Z}$.'
+    sketch: 'In the sequence of $E_7\to E_8\to E_8/E_7$ the quotient is $5$-connected with $\pi_6=\KMW_6$, and $\pi_i(E_8)=\mathbf{H}^{3-i,2}$ for $i\leq6$, a sheaf whose contraction is $0$. The proof: `research/motivic-groups-grassmannian.md`, §4.'
+    techniques:
+      - id: affine_grassmannians
+        role: primary
+      - id: unstable_connectivity
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Remark 3.3.9 and Example 3.3.8 (v3)'
+        note: 'K(Z(n),2n) is built from S^{2n,n}, over a perfect field; a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
+    added: '2026-12-27'
+  - id: mexc_e7_pi5_high
+    atlas: motivic_exceptional
+    title: '$\pi_{5+b,b}(E_7)$, $b\geq7$'
+    params:
+      - b
+    where: b >= 7
+    target:
+      n: 7
+    source:
+      a: 5 + b
+      b: b
+    base:
+      id: perfect_field
+      requires:
+        - infinite
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\W'
+      plain: 'W'
+    statement: 'Over an infinite perfect field $\pi_{5+b,b}(E_7)\cong\KMW_{6-b}=\W$ for $b\geq7$.'
+    sketch: 'In the sequence of $E_7\to E_8\to E_8/E_7$ the quotient is $5$-connected with $\pi_6=\KMW_6$, and $\pi_i(E_8)=\mathbf{H}^{3-i,2}$ for $i\leq6$, a sheaf whose contraction is $0$. The proof: `research/motivic-groups-grassmannian.md`, §4.'
+    techniques:
+      - id: affine_grassmannians
+        role: primary
+      - id: unstable_connectivity
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Remark 3.3.9 and Example 3.3.8 (v3)'
+        note: 'K(Z(n),2n) is built from S^{2n,n}, over a perfect field; a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
+    added: '2026-12-27'
+  - id: mexc_e7_pi5
+    atlas: motivic_exceptional
+    title: '$\pi_5(E_7)$'
+    params:
+      - n
+    where: n == 7
+    target:
+      n: n
+    source:
+      a: 5
+      b: 0
+    base:
+      id: char0_field
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KMW_6\mathbin{.}\mathbf{H}^{-2,2}'
+      plain: 'K^MW_6 . Hsh^{-2,2}'
+    statement: 'In characteristic $0$ there is a short exact sequence $0\to\KMW_6\to\pi_5(E_7)\to\mathbf{H}^{-2,2}\to0$, where $\mathbf{H}^{-2,2}$ is uniquely divisible.'
+    sketch: 'In the sequence of $E_7\to E_8\to E_8/E_7$ the quotient is $5$-connected with $\pi_6=\KMW_6$, and $\pi_i(E_8)=\mathbf{H}^{3-i,2}$ for $i\leq6$. The boundary $\mathbf{H}^{-3,2}\to\KMW_6$ is $0$, since its source is uniquely divisible and the $56$-dimensional representation detects $\KM_6$ up to torsion. The proof: `research/motivic-groups-grassmannian.md`, §4.'
+    techniques:
+      - id: affine_grassmannians
+        role: primary
+      - id: unstable_connectivity
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Remark 3.3.9 and Example 3.3.8 (v3)'
+        note: 'K(Z(n),2n) is built from S^{2n,n}, over a perfect field; a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
+    added: '2026-12-27'
+  - id: mexc_e8_pi7_contracted
+    atlas: motivic_exceptional
+    title: '$\pi_{7+b,b}(E_8)$, $1\leq b\leq7$'
+    params:
+      - b
+    where: b >= 1 and b <= 7
+    target:
+      n: 8
+    source:
+      a: 7 + b
+      b: b
+    base:
+      id: perfect_field
+      requires:
+        - infinite
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KMW_{@{8-b}}'
+      plain: 'K^MW_@{8-b}'
+    statement: 'Over an infinite perfect field $\pi_{7+b,b}(E_8)\cong\KMW_{8-b}$ for all $b\geq1$, that is $\GWsh$ for $b=8$ and $\W$ for $b\geq9$. In weight $8$ over $\mathbb{C}$ this is $\pi_{15}(E_8)=\mathbb{Z}$.'
+    sketch: 'The fibre $E$ of $E_8\to K(\mathbb{Z}(2),3)$ is $6$-connected. The next cells of the affine Grassmannian of $E_8$ give $\pi_7(E)_{-1}=\KMW_7$: outside an open set equivalent to $\mathbb{P}^8$ there is one more cell of dimension $7$, whose first relation is a unit times the cell of $\mathbb{P}^1$. The proof: `research/motivic-groups-grassmannian.md`, §6.'
+    techniques:
+      - id: affine_grassmannians
+        role: primary
+      - id: unstable_connectivity
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Remark 3.3.9 and Example 3.3.8 (v3)'
+        note: 'K(Z(n),2n) is built from S^{2n,n}, over a perfect field; a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
+    added: '2026-12-27'
+  - id: mexc_e8_pi7_weight_8
+    atlas: motivic_exceptional
+    title: '$\pi_{15,8}(E_8)$'
+    params:
+      - b
+    where: b == 8
+    target:
+      n: 8
+    source:
+      a: 7 + b
+      b: b
+    base:
+      id: perfect_field
+      requires:
+        - infinite
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\GWsh'
+      plain: 'GW'
+    statement: 'Over an infinite perfect field $\pi_{15,8}(E_8)\cong\KMW_0=\GWsh$. Over $\mathbb{C}$ it is $\pi_{15}(E_8)=\mathbb{Z}$. In weights $b\geq9$, outside the table, the sheaf is $\W$.'
+    sketch: 'The fibre $E$ of $E_8\to K(\mathbb{Z}(2),3)$ is $6$-connected. The next cells of the affine Grassmannian of $E_8$ give $\pi_7(E)_{-1}=\KMW_7$: outside an open set equivalent to $\mathbb{P}^8$ there is one more cell of dimension $7$, whose first relation is a unit times the cell of $\mathbb{P}^1$. The proof: `research/motivic-groups-grassmannian.md`, §6.'
+    techniques:
+      - id: affine_grassmannians
+        role: primary
+      - id: unstable_connectivity
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Remark 3.3.9 and Example 3.3.8 (v3)'
+        note: 'K(Z(n),2n) is built from S^{2n,n}, over a perfect field; a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
+    added: '2026-12-27'
   - id: mexc_e7_e8_pi4_contracted
     atlas: motivic_exceptional
     title: Contractions of $\pi_4$ of $E_7$ and $E_8$
@@ -16117,10 +16454,10 @@ families:
     added: '2026-12-26'
   - id: mexc_e6_pi4
     atlas: motivic_exceptional
-    title: $\pi_4(E_6)$ in weights $2$ to $5$
+    title: $\pi_4(E_6)$ in weights $1$ to $5$
     params:
       - b
-    where: b >= 2 and b <= 5
+    where: b >= 1 and b <= 5
     target:
       n: 6
     source:
@@ -16136,8 +16473,8 @@ families:
     value:
       latex: \KM_{@{5-b}}
       plain: K^M_@{5-b}
-    statement: 'For $\operatorname{char}k=0$ and $2\leq b\leq5$: $\pi_{4+b,b}(E_6)\cong\KM_{5-b}$. Over $\mathbb{C}$ weight $5$ is $\pi_9(E_6)=\mathbb{Z}$.'
-    sketch: 'For $H$ the derived group of a Levi subgroup $L$ of $G$, the torsor $G\to G/H$ is Zariski-locally trivial: $G\to G/L$ has a section over the big cell and $L=H\rtimes\mathbb{G}_m$. $E_7/E_6$ is $4$-connected with $\pi_5$ generated by $S^{10,5}$, so $\pi_4(E_6)_{-b}$ is a quotient of $\KMW_{5-b}$ for $b\geq1$. The generator is killed by $\eta$, since $y\eta g=-2\delta$ in $\operatorname{Spin}_{10}$ and $\delta$ dies in $\operatorname{SL}_6\subset E_6$. It is not divisible: the fifth Chern character of the $27$-dimensional representation maps $\KM_{5-b}\to\mathbf{K}^{\mathrm{Q}}_{5-b}$ by $\pm1$ times the natural map, which is injective for $5-b\leq3$.'
+    statement: 'For $\operatorname{char}k=0$ and $1\leq b\leq5$: $\pi_{4+b,b}(E_6)\cong\KM_{5-b}$. Over $\mathbb{C}$ weight $5$ is $\pi_9(E_6)=\mathbb{Z}$.'
+    sketch: 'For $H$ the derived group of a Levi subgroup $L$ of $G$, the torsor $G\to G/H$ is Zariski-locally trivial: $G\to G/L$ has a section over the big cell and $L=H\rtimes\mathbb{G}_m$. $E_7/E_6$ is $4$-connected with $\pi_5$ generated by $S^{10,5}$, so $\pi_4(E_6)_{-b}$ is a quotient of $\KMW_{5-b}$ for $b\geq1$. The generator is killed by $\eta$, since $y\eta g=-2\delta$ in $\operatorname{Spin}_{10}$ and $\delta$ dies in $\operatorname{SL}_6\subset E_6$. It is not divisible: the fifth Chern character of the $27$-dimensional representation maps $\KM_{5-b}\to\mathbf{K}^{\mathrm{Q}}_{5-b}$ by $\pm1$ times the natural map, which is injective for $5-b\leq3$. Weight $1$: by the sequence of $E_6\to E_7\to E_7/E_6$ and $\pi_5(E_7)_{-1}=\KMW_5$ the sheaf is $\KMW_4/\eta$ (`research/motivic-groups-grassmannian.md`, §5).'
     techniques:
       - id: unstable_connectivity
         role: primary
@@ -62119,8 +62456,6 @@ entries:
       b: 0
     base:
       id: char0_field
-      requires:
-        - contains_alg_closed
     level: sheaf
     group_kind: abelian
     regime: unstable
@@ -62129,208 +62464,30 @@ entries:
     value:
       latex: '\KM_{5}\oplus\mathbf{H}^{-1,2}'
       plain: 'K^M_5 + Hsh^{-1,2}'
-    statement: 'The sheaf $\pi_4(E_6)$ is the direct sum of $\KM_{5}$ and $\mathbf{H}^{-1,2}$, where $\mathbf{H}^{-1,2}$ is uniquely divisible. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: 'Weight $0$ needs, besides the argument in positive weights, the cokernel of the unit map in $\GWsh^4_4$ and $\GWsh^4_5$: by the slices of $\mathrm{KQ}$ it is $\mathbf{H}^{0,2}$ and $\mathbf{H}^{-1,2}$. These sheaves are uniquely divisible, the rest is an extension that they split off from. The proof: `research/motivic-groups-exceptional-lower.md`, §6.'
+    statement: 'The sheaf $\pi_4(E_6)$ is the direct sum of $\KM_{5}$ and $\mathbf{H}^{-1,2}$, where $\mathbf{H}^{-1,2}$ is uniquely divisible. Here $k$ has characteristic $0$.'
+    sketch: 'In the sequence of $E_6\to E_7\to E_7/E_6$ the quotient is $4$-connected with $\pi_5=\KMW_5$, and $\pi_4(E_7)=\mathbf{H}^{-1,2}$. The image of $\pi_5(E_7)$ is $\eta\KMW_6$: the rest of it would be divisible, and the $27$-dimensional representation with $c_5$ is $\pm4!$ on $\KM_5$. The same map splits the sequence. The proof: `research/motivic-groups-grassmannian.md`, §5.'
     techniques:
-      - id: slice_spectral_sequence
+      - id: affine_grassmannians
         role: primary
       - id: unstable_connectivity
         role: contributory
-      - id: hermitian_k_theory
-        role: contributory
-    citations:
-      - ref: RondigsOstvaer2016
-        locator: 'Theorem 5.5 (arXiv 1311.5833v2)'
-        note: 'the first slice differential of KQ'
-      - ref: RondigsSpitzweckOstvaer2024
-        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
-        note: 'the first stable stem, and that of KQ'
-      - ref: AsokBachmannHopkins2023
-        locator: 'Theorem 7.2.1 (v3)'
-        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
-      - ref: AsokHoyoisWendt2018AffineIII
-        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
-        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
-      - ref: AsokHoyoisWendt2018AffineIII
-        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
-        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
-      - ref: Weibel2013KBook
-        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
-        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
-      - ref: Jannsen2010
-        locator: '§2 (v1, pp. 3–4)'
-        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
-    verification:
-      level: citation_checked
-      by: claude-opus-5-6
-      date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
-    lean:
-      status: none
-    added: '2026-12-27'
-
-  - id: mexc_e6_pi4_weight_1
-    atlas: motivic_exceptional
-    title: '$\pi_{5,1}(E_6)$'
-    target:
-      n: 6
-    source:
-      a: 5
-      b: 1
-    base:
-      id: char0_field
-      requires:
-        - contains_alg_closed
-    level: sheaf
-    group_kind: abelian
-    regime: unstable
-    status: proved
-    conclusion: atlas
-    value:
-      latex: '\KM_{4}'
-      plain: 'K^M_4'
-    statement: '$\pi_{5,1}(E_6)\cong\KM_4$: the family `mexc_e6_pi4` goes on in weight $1$ over these fields. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: 'As for `mexc_e6_pi4`: $\pi_4(E_6)_{-1}$ is a quotient of $\KM_4$, and the composite $\KM_4\to\pi_4(E_6)_{-1}\to\mathbf{K}^{\mathrm{Q}}_4$ is the natural map up to sign. It is injective, since the differentials of the motivic spectral sequence into $\KM_4$ have finite order and start at groups that are divisible over these fields. The proof: `research/motivic-groups-exceptional-lower.md`, §1.'
-    techniques:
-      - id: unstable_connectivity
-        role: primary
       - id: contractions
         role: contributory
     citations:
-      - ref: AsokHoyoisWendt2018AffineIII
-        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
-        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
-      - ref: Weibel2013KBook
-        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
-        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
-      - ref: Jannsen2010
-        locator: '§2 (v1, pp. 3–4)'
-        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
-    verification:
-      level: citation_checked
-      by: claude-opus-5-6
-      date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
-    lean:
-      status: none
-    added: '2026-12-27'
-
-  - id: mexc_e7_pi4_weight_0
-    atlas: motivic_exceptional
-    title: '$\pi_4(E_7)$'
-    target:
-      n: 7
-    source:
-      a: 4
-      b: 0
-    base:
-      id: char0_field
-      requires:
-        - contains_alg_closed
-    level: sheaf
-    group_kind: abelian
-    regime: unstable
-    status: proved
-    conclusion: atlas
-    value:
-      latex: '\mathbf{H}^{-1,2}'
-      plain: 'Hsh^{-1,2}'
-    statement: 'The sheaf $\pi_4(E_7)$ is $\mathbf{H}^{-1,2}$, where $\mathbf{H}^{-1,2}$ is uniquely divisible. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: 'Weight $0$ needs, besides the argument in positive weights, the cokernel of the unit map in $\GWsh^4_4$ and $\GWsh^4_5$: by the slices of $\mathrm{KQ}$ it is $\mathbf{H}^{0,2}$ and $\mathbf{H}^{-1,2}$. These sheaves are uniquely divisible, the rest is an extension that they split off from. The proof: `research/motivic-groups-exceptional-lower.md`, §6.'
-    techniques:
-      - id: slice_spectral_sequence
-        role: primary
-      - id: unstable_connectivity
-        role: contributory
-      - id: hermitian_k_theory
-        role: contributory
-    citations:
-      - ref: RondigsOstvaer2016
-        locator: 'Theorem 5.5 (arXiv 1311.5833v2)'
-        note: 'the first slice differential of KQ'
-      - ref: RondigsSpitzweckOstvaer2024
-        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
-        note: 'the first stable stem, and that of KQ'
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
       - ref: AsokBachmannHopkins2023
-        locator: 'Theorem 7.2.1 (v3)'
-        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+        locator: 'Remark 3.3.9 and Example 3.3.8 (v3)'
+        note: 'K(Z(n),2n) is built from S^{2n,n}, over a perfect field; a preprint'
       - ref: AsokHoyoisWendt2018AffineIII
         locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
-        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
-      - ref: AsokHoyoisWendt2018AffineIII
-        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
-        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
-      - ref: Weibel2013KBook
-        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
-        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
-      - ref: Jannsen2010
-        locator: '§2 (v1, pp. 3–4)'
-        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
-    lean:
-      status: none
-    added: '2026-12-27'
-
-  - id: mexc_e8_pi4_weight_0
-    atlas: motivic_exceptional
-    title: '$\pi_4(E_8)$'
-    target:
-      n: 8
-    source:
-      a: 4
-      b: 0
-    base:
-      id: char0_field
-      requires:
-        - contains_alg_closed
-    level: sheaf
-    group_kind: abelian
-    regime: unstable
-    status: proved
-    conclusion: atlas
-    value:
-      latex: '\mathbf{H}^{-1,2}'
-      plain: 'Hsh^{-1,2}'
-    statement: 'The sheaf $\pi_4(E_8)$ is $\mathbf{H}^{-1,2}$, where $\mathbf{H}^{-1,2}$ is uniquely divisible. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: 'Weight $0$ needs, besides the argument in positive weights, the cokernel of the unit map in $\GWsh^4_4$ and $\GWsh^4_5$: by the slices of $\mathrm{KQ}$ it is $\mathbf{H}^{0,2}$ and $\mathbf{H}^{-1,2}$. These sheaves are uniquely divisible, the rest is an extension that they split off from. The proof: `research/motivic-groups-exceptional-lower.md`, §6.'
-    techniques:
-      - id: slice_spectral_sequence
-        role: primary
-      - id: unstable_connectivity
-        role: contributory
-      - id: hermitian_k_theory
-        role: contributory
-    citations:
-      - ref: RondigsOstvaer2016
-        locator: 'Theorem 5.5 (arXiv 1311.5833v2)'
-        note: 'the first slice differential of KQ'
-      - ref: RondigsSpitzweckOstvaer2024
-        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
-        note: 'the first stable stem, and that of KQ'
-      - ref: AsokBachmannHopkins2023
-        locator: 'Theorem 7.2.1 (v3)'
-        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
-      - ref: AsokHoyoisWendt2018AffineIII
-        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
-        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
-      - ref: AsokHoyoisWendt2018AffineIII
-        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
-        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
-      - ref: Weibel2013KBook
-        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
-        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
-      - ref: Jannsen2010
-        locator: '§2 (v1, pp. 3–4)'
-        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
-    verification:
-      level: citation_checked
-      by: claude-opus-5-6
-      date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
     lean:
       status: none
     added: '2026-12-27'
