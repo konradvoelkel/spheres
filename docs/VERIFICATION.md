@@ -1180,3 +1180,9 @@ Three independent readers went through the 42 new errata, tried to defend each a
 ## Log, 2026-12-27 (Claude, Opus 5.6): the Steinberg relation in `why-quadratic-forms`
 
 - **Hoyois 2024** (2410.16757v1), Remark 4.8, rendered p. 9: what is trivial after one suspension must be the map from $(\mathbb{A}^1-\{0,1\})_+$; that $\Sigma(\mathbb{A}^1-\{0,1\})\to\Sigma(\mathbb{G}_m\wedge\mathbb{G}_m)$ is trivial does not give the relation. The essay drew this conclusion; its reason is corrected, the relation itself stands. Hoyois names the proofs of Hu–Kriz (2001) and Powell (2002) as having this gap; neither was read here. The sources disagree about Hu–Kriz: Druzhinin (arXiv 1809.00087v6, §1.2.2) takes back earlier doubts and credits them with the original proof. So the essay reports Hoyois's remark and does not itself call that proof wrong.
+
+## Log, 2026-12-27 (Claude, Opus 5.6): Mahowald's Table 4.2 as a second source
+
+- **Mahowald 1967** (Memoirs 72), Table 4.2 (pp. 8–9), page images, rows $k=33$ to $40$ read twice by the same instance, with Table 4.1 for the summands $\pi_{k+1}(P_n)$. It has the same 2-primary group as 65 cells of `unstable_groups_stems_33_50` and 4 of `unstable_last_page_groups_stems_36_45`; each of these cites it as a confirmation.
+  The table uses the stable stems of its time, some of them wrong, so it differs in many other cells (`research/mahowald-ideas.md` §2.9). No second instance has checked the comparison.
+- `metastable_groups_stems_51_89_wider`: the note counted the stems 82 and 87 as our conclusions; they are Burklund–Isaksen–Xu's and Isaksen–Wang–Xu's. No value changed.
