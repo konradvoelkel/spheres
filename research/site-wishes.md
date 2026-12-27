@@ -34,8 +34,8 @@ what is to be done goes back to `TODO.md`. They come from the search audit of 20
 - `/open/` and its pages per atlas: the lists of open groups as tables (Konrad, 2026-12-23: later). Columns: group, what is known (the
   2-complete, odd and rational parts, the order or its range), what is missing in one phrase (such as "whether $2\cdot[h_1f_2]=0$" for stem 85),
   source. It replaces the lists on `/open/groups/` and, on `/open/classical-stable/`, the column "What the other atlases
-  say", which said "nothing yet" in 28 of 29 rows on 2026-12-23. The list of open stable stems lacks 94, 101, 109, 110, 117, 124 and 127, because it is
-  made from entries with status `open_unknown`: list every stem of the window without an integral group.
+  say", which said "nothing yet" in 28 of 29 rows on 2026-12-23. The list of
+  open stable stems is made from entries with status `open_unknown`; stems known only in part are named above it, and belong in the table.
 - `/techniques/`: a classical group in teaching order (Freudenthal, Hopf, Serre, EHP, Adams, ANSS). Classical console: "2-primary part" is a coefficient, not a base; motivic console: "char 2".
 - Copy and print: CSV/LaTeX of a grid, table pages in Toda's n×k layout (copied formulas paste as TeX since
   2026-12-21).
