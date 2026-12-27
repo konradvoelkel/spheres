@@ -1,4 +1,4 @@
-"""The tables in the conditional theorems on the stems 109 and 110 (lean/AtlasOfSpheres/Theory/Conditional/): at 3 the
+"""The tables in the conditional theorems on stable stems (lean/AtlasOfSpheres/Theory/Conditional/): at 3 the
 atlas's table of the Adams-Novikov E_2 term, with the image of J on line 1; at 2 the rows of Lin, Wang and Xu."""
 
 import csv
@@ -1565,12 +1565,14 @@ def test_the_whole_stems_have_the_statements_of_the_entries() -> None:
         assert conclusion(text, f"stableStem_{n}") == conclusion(
             tables, f"iwx_stable_stems_20_90.k{n} :"
         )
-    text = (folder / "Theory/Conditional/WholeStemsTo80.lean").read_text(
+    text = (folder / "Theory/Conditional/WholeStemsTo85.lean").read_text(
         encoding="utf-8"
     )
     for n in re.findall(r"^theorem stableStem_(\d+) ", text, re.M):
-        assert conclusion(text, f"stableStem_{n} ") == conclusion(
-            tables, f"iwx_stable_stems_20_90.k{n} :"
+        assert conclusion(text, f"stableStem_{n} ") == (
+            conclusion(entries, "classical_stable_pi_85 :")
+            if n == "85"
+            else conclusion(tables, f"iwx_stable_stems_20_90.k{n} :")
         )
     # the stems whose 2-primary group is in CompleteStems.lean
     text = (folder / "Theory/Conditional/WholeStemsLow.lean").read_text(
@@ -1619,7 +1621,7 @@ DATA_FIELDS = set(
         """A B C D E K M M' N P R S S' T c e g h i i' j q u y σ ν nuTilde lift double equiv
         E_eq EM_eq raises finite_A finite_B finite_C finite_M finite_M' finite_S finite_S'
         finite_T finite_two finite_106 finite_107 finite_M_106 L U W f p r t x η η' raises_L
-        finite_L finite_N finite_T_94 finite_92 finite_93 finite_95
+        groupT finite_L finite_N finite_T_94 finite_92 finite_93 finite_95
         P Q R θ θ' w x' z bracket β ν finite_105 δ d v a α ε theta b""",
     )
 )
@@ -1731,3 +1733,21 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
                 f for f in fields if f"{structure}.{f}" not in shown
             } - DATA_FIELDS
             assert not missing, (structure, missing)
+
+
+def test_the_double_in_the_stem_85_is_left_in_the_cofibre_of_tau() -> None:
+    """Stem85Two.f_two_y: in the stem 85 and the weight 44 of the table of the cofibre of tau the class in filtration
+    14 is left, and it is h_0 times a class that is left in filtration 13. That the group is killed by 4 is not tested."""
+    rows = json.loads(
+        (ROOT / "data/ext/mod-tau-2.json").read_text(encoding="utf-8")
+    )["rows"]
+    hit = {r[8] for r in rows if r[8] is not None}
+    left = [
+        i
+        for i, r in enumerate(rows)
+        if (r[0], r[2]) == (85, 44) and r[8] is None and i not in hit
+    ]
+    assert [rows[i][1] for i in left] == [6, 10, 13, 13, 14]
+    assert [
+        (rows[i][1], rows[j][1]) for i in left for j in rows[i][4] if j in left
+    ] == [(13, 14)]

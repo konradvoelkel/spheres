@@ -2,14 +2,14 @@ import AtlasOfSpheres.Theory.Conditional.TopCellModel
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary71
 
 /-!
-# Conditional: the stems 74, 78, 81 and 85, each up to two groups
+# Conditional: the stems 74, 78 and 81, each up to two groups, and the stem 85
 
 *Conditional.* The hypotheses are not proved in Lean, so nothing here proves a stem.
 
 In these stems the multiplications by $`2` form several towers, and the rows leave open whether a
 multiple of an element at the bottom of one tower lies in another tower, in higher filtration. The
 rows give the order, the number of cyclic summands and the number of multiples of $`2`; then two
-groups are left.
+groups are left. For the stem $`85` the cofibre of $`\tau` decides.
 
 * `twoPrimary_stableStem_74`: $`(\mathbb{Z}/4)^3 \oplus \mathbb{Z}/2` or
   $`\mathbb{Z}/8 \oplus \mathbb{Z}/4 \oplus (\mathbb{Z}/2)^2`.
@@ -17,11 +17,10 @@ groups are left.
   $`\mathbb{Z}/8 \oplus (\mathbb{Z}/2)^4`.
 * `twoPrimary_stableStem_81`: $`\mathbb{Z}/8 \oplus \mathbb{Z}/4 \oplus (\mathbb{Z}/2)^5` or
   $`\mathbb{Z}/16 \oplus (\mathbb{Z}/2)^6`.
-* `twoPrimary_stableStem_85`: $`(\mathbb{Z}/4)^2 \oplus (\mathbb{Z}/2)^5` or
-  $`\mathbb{Z}/8 \oplus (\mathbb{Z}/2)^6`.
+* `twoPrimary_stableStem_85`: $`(\mathbb{Z}/4)^2 \oplus (\mathbb{Z}/2)^5`.
 * `exists_model_stem74Two`, `exists_model_stem78Two`, `exists_model_stem81Two`,
   `exists_model_stem85Two`: the hypotheses do not contradict each other. Each model has the first of
-  the two groups.
+  the groups.
 
 *In print* the first group is stated in the stems $`74`, $`78` and $`81`, in the table of Isaksen,
 Wang and Xu. We do not know an argument in print that excludes the second one.
@@ -34,7 +33,10 @@ by an argument that nobody outside has checked. Without it the group could also 
 $`(\mathbb{Z}/2)^7 \oplus \mathbb{Z}/4`.
 
 *The deduction for the stems 74, 78 and 85.* The multiples of $`4` lie in a filtration in which only
-two multiples of $`2` are left, so $`|4G| \leq 2`.
+two multiples of $`2` are left, so $`|4G| \leq 2`. In the stem $`85` these two are $`0` and $`2y`,
+for $`y` on $`\Delta^2x`. Over $`\mathbb{C}`, in the weight $`44`, the element $`2y` goes to an
+element that is not zero in the homotopy of the cofibre of $`\tau`, and this group is killed by
+$`4`. So $`2y` is no multiple of $`4`, and $`4G = 0`.
 
 ## References
 
@@ -433,17 +435,30 @@ structure Stem85Two (G : Type*) [AddCommGroup G] extends table85.Lifts G where
   x : S.Group
   /-- *The first double* (ours), from the filtration $`5` to exactly $`7`, on $`h_2h_4Q_3`. -/
   two_x : 2 • x ∉ (filtration finite_S).stage 8
-  /-- An element in filtration $`13`. -/
+  /-- An element on $`\Delta^2x`, in filtration $`13`. -/
   y : S.Group
   /-- Its filtration. -/
   y_mem : y ∈ (filtration finite_S).stage 13
-  /-- *The second double* (table), from the filtration $`13` to exactly $`14`. -/
-  two_y : 2 • y ∉ (filtration finite_S).stage 15
+  /-- The homotopy of the cofibre of $`\tau` over $`\mathbb{C}`, in the stem $`85` and the weight
+  $`44`. -/
+  T : Type
+  [groupT : AddCommGroup T]
+  /-- *The map to the cofibre of $`\tau`* (ours, from tables over $`\mathbb{C}`). In the weight
+  $`44` the stem over $`\mathbb{C}` is the whole 2-primary stem. -/
+  f : S.Group →+ T
+  /-- *The group of the cofibre of $`\tau` is killed by $`4`* (computed):
+  $`(\mathbb{Z}/2)^4 \oplus \mathbb{Z}/4`. -/
+  four_T : ∀ t : T, 4 • t = 0
+  /-- *The second double is not zero there* (table): $`2y` is on $`\Delta^2h_0x`, in filtration
+  $`14`, and this class comes from the bottom cell. -/
+  f_two_y : f (2 • y) ≠ 0
 
-/-- *One of two groups, from the hypotheses.* -/
-theorem Stem85Two.nonempty_addEquiv_or {G : Type*} [AddCommGroup G] (H : Stem85Two G) :
-    Nonempty (G ≃+ (Fin 5 → ZMod 2) × (Fin 2 → ZMod (2 ^ 2))) ∨
-      Nonempty (G ≃+ (Fin 6 → ZMod (2 ^ 1)) × (Fin 0 → ZMod (2 ^ 2)) × (Fin 1 → ZMod (2 ^ 3))) := by
+attribute [instance] Stem85Two.groupT
+
+/-- *The group, from the hypotheses.* The multiples of $`4` lie in a subgroup with the two elements
+$`0` and $`2y`. If $`4g = 2y`, then $`2y` goes to $`4f(g) = 0` in the cofibre of $`\tau`. -/
+theorem Stem85Two.nonempty_addEquiv {G : Type*} [AddCommGroup G] (H : Stem85Two G) :
+    Nonempty (G ≃+ (Fin 5 → ZMod 2) × (Fin 2 → ZMod (2 ^ 2))) := by
   have hs : table85.Sound := by decide +kernel
   have hK : Nat.card H.S.Group = 2 ^ 9 := card_eq hs H.toLifts
   have : Finite H.S.Group := finite_group hs H.toLifts
@@ -458,30 +473,39 @@ theorem Stem85Two.nonempty_addEquiv_or {G : Type*} [AddCommGroup G] (H : Stem85T
     H.toLifts (by decide) (by lia) H.u_mem H.u_not_mem H.two_u
   let W := M ⊓ F 8
   have hWM : W < M := lt_of_le_of_ne inf_le_left fun h ↦ H.two_x (h.ge ⟨H.x, rfl⟩).2
-  have hW0 : ⊥ < W := by
-    refine bot_lt_iff_ne_bot.2 fun h ↦ ?_
-    have h1 : 2 • H.y ∈ W := ⟨⟨H.y, rfl⟩, hanti (by lia) (H.raises 13 _ H.y_mem)⟩
-    rw [h, AddSubgroup.mem_bot] at h1
-    exact H.two_y (h1 ▸ zero_mem _)
+  have hyW : 2 • H.y ∈ W := ⟨⟨H.y, rfl⟩, hanti (by lia) (H.raises 13 _ H.y_mem)⟩
+  have hy0 : 2 • H.y ≠ 0 := fun h ↦ H.f_two_y (by rw [h, map_zero])
+  have hW0 : ⊥ < W := bot_lt_iff_ne_bot.2 fun h ↦ hy0 (AddSubgroup.mem_bot.1 (h.le hyW))
   have c1 := two_mul_card_le_of_lt hWM
   have c2 := two_mul_card_le_of_lt hW0
   rw [AddSubgroup.card_bot] at c2
-  have h4 : multiples H.S.Group 4 ≤ W := by
-    rintro _ ⟨g, rfl⟩
+  have hW : Nat.card W = 2 := by lia
+  have h4 : ∀ g : H.S.Group, 4 • g = 0 := fun g ↦ by
     have h1 : 4 • g = 2 • 2 • g := by rw [← mul_nsmul]
-    exact ⟨⟨2 • g, h1.symm⟩, (congrArg (· ∈ F 8) h1).mpr (H.raises 7 _ (h7 g))⟩
-  refine (nonempty_or_of_card_multiples_four (n := 5) (k := 0) hK ?_
-    ((AddSubgroup.card_le_of_le h4).trans (by lia))).imp (·.map H.equiv.symm.trans)
-      (·.map H.equiv.symm.trans)
-  change Nat.card M = 4
-  lia
+    have hgW : 4 • g ∈ W :=
+      ⟨⟨2 • g, h1.symm⟩, (congrArg (· ∈ F 8) h1).mpr (H.raises 7 _ (h7 g))⟩
+    by_contra h0
+    obtain ⟨a, b, -, hab⟩ := Nat.card_eq_two_iff.1 hW
+    have hu (z : W) : z = a ∨ z = b := by simpa using hab.ge (Set.mem_univ z)
+    have hgy : 4 • g = 2 • H.y := by
+      have h2 := hu ⟨4 • g, hgW⟩
+      have h3 := hu ⟨2 • H.y, hyW⟩
+      have h5 := hu 0
+      by_contra hne
+      have n1 : (⟨4 • g, hgW⟩ : W) ≠ ⟨2 • H.y, hyW⟩ := fun h ↦ hne (congrArg Subtype.val h)
+      have n2 : (⟨4 • g, hgW⟩ : W) ≠ 0 := fun h ↦ h0 (congrArg Subtype.val h)
+      have n3 : (⟨2 • H.y, hyW⟩ : W) ≠ 0 := fun h ↦ hy0 (congrArg Subtype.val h)
+      grind
+    exact H.f_two_y (by rw [← hgy, map_nsmul, H.four_T])
+  have hM : Nat.card (multiples H.S.Group 2) = 2 ^ 2 := by change Nat.card M = 4; lia
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  exact (nonempty_addEquiv_of_two_layers (n := 5) (k := 2) hK (fun g ↦ h4 g) hM).map
+    H.equiv.symm.trans
 
-/-- *Conditional*: the 2-primary stem $`85` is one of two groups, if the hypotheses hold. -/
+/-- *Conditional*: the 2-primary stem $`85`, if the hypotheses hold. -/
 theorem twoPrimary_stableStem_85 (H : Stem85Two (TwoPrimaryStem 85)) :
-    Nonempty (TwoPrimaryStem 85 ≃+ (Fin 5 → ZMod 2) × (Fin 2 → ZMod (2 ^ 2))) ∨
-      Nonempty (TwoPrimaryStem 85 ≃+
-        (Fin 6 → ZMod (2 ^ 1)) × (Fin 0 → ZMod (2 ^ 2)) × (Fin 1 → ZMod (2 ^ 3))) :=
-  H.nonempty_addEquiv_or
+    Nonempty (TwoPrimaryStem 85 ≃+ (Fin 5 → ZMod 2) × (Fin 2 → ZMod (2 ^ 2))) :=
+  H.nonempty_addEquiv
 
 /-! ## Models -/
 
@@ -585,6 +609,9 @@ theorem exists_model_stem85Two :
     two_x := not_mem_model chainsFit85 (2 • u (0, 0)) 0 (by decide) (by decide +kernel)
     y := u (1, 0)
     y_mem := mem_model chainsFit85 (u (1, 0)) (by decide +kernel)
-    two_y := not_mem_model chainsFit85 (2 • u (1, 0)) 1 (by decide) (by decide +kernel) }⟩⟩
+    T := Model modelChains85
+    f := AddMonoidHom.id _
+    four_T := (by decide +kernel : ∀ t : Model modelChains85, 4 • t = 0)
+    f_two_y := (by decide +kernel : 2 • unit modelChains85 (1, 0) ≠ 0) }⟩⟩
 
 end AtlasOfSpheres.Conditional

@@ -33,8 +33,8 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | Note | What it holds |
 |---|---|
 | [`lean-plan.md`](lean-plan.md) | the plan: what is proved, what comes next and in which order, what is missing in the libraries |
-| [`conditional-stems.md`](conditional-stems.md) | stable stems from named hypotheses that are not proved in Lean: what this gives, the stems 108, 109 and 110; no stem is proved |
-| [`conditional-stems-plan.md`](conditional-stems-plan.md) | packages for more of it; A to E are built, the rest is proposed |
+| [`conditional-stems.md`](conditional-stems.md) | stable stems from named hypotheses that are not proved in Lean: what this gives; all stems up to 98 and 101, 102, 105, 106, 108 to 110 (six of them up to two or three groups, 95 in part); no stem is proved |
+| [`conditional-stems-plan.md`](conditional-stems-plan.md) | packages for more of it; A to F are built, the rest is proposed |
 | [`conditional-three-primary.csv`](conditional-three-primary.csv) | the differentials at 3 in the stems 108 to 159 that the conditional theorem uses, each with a reason and a source; read by `scripts/conditional_three.py` |
 | [`conditional-inputs.md`](conditional-inputs.md) | the hypotheses of these theorems as cards, with sources and the result of a reading by a fresh agent; written by a script from `conditional-inputs.yaml` |
 | [`lean-upstream.md`](lean-upstream.md) | files prepared for mathlib and TauCeti, and how TauCeti takes work |

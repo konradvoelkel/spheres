@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 233 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 234 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 199 confirmed, 11 not read again, 23 partly.
+State: 209 confirmed, 25 partly.
 
 ## `rows-110`
 
@@ -4278,7 +4278,7 @@ The lists for the stem $`97`. All are lines of the table.
 An element that comes from the top cell of S/2 is killed by 2.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_68`, `stableStem_68`, `twoPrimary_stableStem_85`, `twoPrimary_stableStem_74`, `twoPrimary_stableStem_78`, `twoPrimary_stableStem_81`, `twoPrimary_stableStem_71`, `stableStem_71`, `twoPrimary_stableStem_79`, `stableStem_79`, `twoPrimary_stableStem_69`, `stableStem_69`, `twoPrimary_stableStem_73`, `stableStem_73`, `twoPrimary_stableStem_77`, `stableStem_77`, `twoPrimary_stableStem_80`, `stableStem_80`, `twoPrimary_stableStem_47`, `stableStem_47`, `twoPrimary_stableStem_51`, `stableStem_51`, `twoPrimary_stableStem_63`, `stableStem_63`, `twoPrimary_stableStem_67`, `stableStem_67`, `twoPrimary_stableStem_83`, `stableStem_83`, `twoPrimary_stableStem_87`, `stableStem_87`, `twoPrimary_stableStem_95`, `twoPrimary_stableStem_98`, `twoPrimary_stableStem_70`, `stableStem_70`, `twoPrimary_stableStem_82`, `stableStem_82`, `twoPrimary_stableStem_90`, `stableStem_90`, `twoPrimary_stableStem_91`, `stableStem_91`, `twoPrimary_stableStem_92`, `stableStem_92`, `twoPrimary_stableStem_97`, `stableStem_97`
+- Used in: `twoPrimary_stableStem_68`, `stableStem_68`, `twoPrimary_stableStem_85`, `stableStem_85`, `twoPrimary_stableStem_74`, `twoPrimary_stableStem_78`, `twoPrimary_stableStem_81`, `twoPrimary_stableStem_71`, `stableStem_71`, `twoPrimary_stableStem_79`, `stableStem_79`, `twoPrimary_stableStem_69`, `stableStem_69`, `twoPrimary_stableStem_73`, `stableStem_73`, `twoPrimary_stableStem_77`, `stableStem_77`, `twoPrimary_stableStem_80`, `stableStem_80`, `twoPrimary_stableStem_47`, `stableStem_47`, `twoPrimary_stableStem_51`, `stableStem_51`, `twoPrimary_stableStem_63`, `stableStem_63`, `twoPrimary_stableStem_67`, `stableStem_67`, `twoPrimary_stableStem_83`, `stableStem_83`, `twoPrimary_stableStem_87`, `stableStem_87`, `twoPrimary_stableStem_95`, `twoPrimary_stableStem_98`, `twoPrimary_stableStem_70`, `stableStem_70`, `twoPrimary_stableStem_82`, `stableStem_82`, `twoPrimary_stableStem_90`, `stableStem_90`, `twoPrimary_stableStem_91`, `stableStem_91`, `twoPrimary_stableStem_92`, `stableStem_92`, `twoPrimary_stableStem_97`, `stableStem_97`
 - Source: this atlas, the long exact sequence of a cofibre sequence
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. This is the long exact sequence of S -> S -> S/2 -> S^1. The composite of the map to the top cell with multiplication by 2 is zero. It is true for every stem.
 
@@ -5026,8 +5026,8 @@ The e-invariant is a homomorphism of the 2-primary stem to a cyclic group of ord
 - Kind: standard
 - Used in: `twoPrimary_stableStem_47`, `stableStem_47`, `twoPrimary_stableStem_51`, `stableStem_51`, `twoPrimary_stableStem_63`, `stableStem_63`, `twoPrimary_stableStem_67`, `stableStem_67`, `twoPrimary_stableStem_83`, `stableStem_83`, `twoPrimary_stableStem_87`, `stableStem_87`, `twoPrimary_stableStem_95`
 - Source: Adams, On the groups J(X), IV, Topology 5 (1966), Theorems 1.5 and 1.6
-- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 3.4.16 (b) (p. 92): the image of J is the subgroup spanned in E_infinity by the iterates of the periodicity operator, that is by these classes; Theorem 1.1.13 for its order
-- **Not read again yet**
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 3.4.16 (b) (p. 92): the image of J is the subgroup spanned in E_infinity by the iterates of the periodicity operator, that is by these classes; Lemma 3.4.15 for the stem 63. Adams: the e-invariant maps the image of J onto the cyclic group; Theorem 1.1.13: the image of J has the same order, so the map is injective there
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The source fits; stem 63 is covered through Lemma 3.4.15, and the card should say how Adams and Ravenel combine. The deduction holds. (1) 3.4.16 (b) says which classes of E_infinity im J corresponds to. In 8k+3 these are the Pi_2-iterates of h_2, h_0 h_2, h_0^2 h_2 (Pi_2 raises the stem by 8, the filtration by 4), which gives 25-27, 33-35, 41-43 for k = 6, 8, 10; in 8k-1 they are Pi_n^i h_n h_0^(2^(n-1)-j), 0 < j <= n+1, which gives 20-24 for 47 (n=4, i=1), 41-44 for 87 (n=3, i=5), 43-48 for 95 (n=5, i=1) and 26-32 for 63 (n=6, i=0). (2) So the only class of the highest filtration (24, 27, 32, 35, 43, 44, 48; by the table there is one and nothing above it) detects an element of im J. (3) Adams: e'_R composed with J is onto Z/m(2s); im J has this order, by Theorem 1.5 itself in 51, 67, 83, and by Ravenel 1.1.13 (or 1.5.22) in 47, 63, 87, 95, where Theorem 1.6 alone leaves m(2s) or 2m(2s). So e'_R is injective on im J and not zero on that element. The 2-parts are 2^5, 2^3, 2^7, 2^3, 2^3, 2^4, 2^6, equal to the number of classes. Caution: 3.4.16 (b) as printed lists only odd i and says that the even ones are determined by 3.4.15; the stem 63 has i = 0, and there 3.4.15 gives the top class directly, Pi_4(h_0^15 h_5) = h_0^31 h_6 in filtration 32. The word "odd" looks like a slip (39 = 2^3 - 1 + 2*16 has i = 2 and is not reached by 3.4.15), so cite 3.4.15 as well. 3.4.21 (a) shows only that the top classes are not hit, not that they are permanent; the table gives that. 3.4.16 is stated in the book with references, not with a full proof. *Since then:* Lemma 3.4.15 is added to the sources, and how Adams and Ravenel combine.
 
 In Lean (`JSummand.lean`, `Splitting.e_top`, fingerprint `ee6b59572d97`):
 
@@ -5051,7 +5051,7 @@ The multiplications by 2 in the image of J: in the stems 47, 51, 63, 67, 83, 87 
 - Used in: `twoPrimary_stableStem_47`, `stableStem_47`, `twoPrimary_stableStem_51`, `stableStem_51`, `twoPrimary_stableStem_63`, `stableStem_63`, `twoPrimary_stableStem_67`, `stableStem_67`, `twoPrimary_stableStem_83`, `stableStem_83`, `twoPrimary_stableStem_87`, `stableStem_87`, `twoPrimary_stableStem_95`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2, the seven stems: level 9999 from the first to the last but one of these filtrations; S0_AdamsE2_ss.csv: one line of level 9000 in each
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. In each filtration from `start` to `start + length - 1` there is exactly one line of level 9000, and above it the stem has no line at all. Each filtration but the last has exactly one line iC = 2, of level 9999 (jump 1), whose base is the class left there and whose diff is the class left in the next filtration, also where the base index changes (47: 20 to 21 to 22; 63: 26 to 27, 28 to 29 to 30; 87: 41 to 42; 95: 44 to 45 to 46). So each target is the class from which the next step starts, and `next` holds. The numbers of steps are 4, 2, 6, 2, 2, 3, 5. The top class has a line of level 0 (it comes from S/2), which agrees with order 2.
 
 In Lean (`JSummand.lean`, `Splitting.jTower`, fingerprint `294a51c59caa`):
 
@@ -5969,7 +5969,7 @@ The lines of the stem 68. The table gives the length of every differential into 
 - Used in: `twoPrimary_stableStem_68`, `stableStem_68`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 68 and 69
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The Lean list and the table agree line by line, with multiplicity. Three permanent classes are left, in 6, 7 and 13, so the order is 2^3, as in print. Nothing in stem 68 is open. In stem 69 only (69,18) is written without a known source; it is a class that is hit, not a possible source of a differential into 68.
 
 In Lean (`TopCellStemsLow.lean`, `table68`, fingerprint `b75915ecfa87`):
 
@@ -5999,8 +5999,8 @@ Stem 68: in the filtrations 6, 7 and 13 every element of the stem comes from the
 - Used in: `twoPrimary_stableStem_68`, `stableStem_68`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: (68,6), base 0, and (68,13), base 1, level 0; (68,7) level 9994 with target [NULL]
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 7.23 with its proof
-- **Not read again yet**
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 7.23 with its proof; Table 10 for the bracket
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Yes, Lemma 7.23 gives more than "no hidden extension". The class h_3 A' detects the bracket <sigma, kappa, tau eta theta_4.5>. An element of the bracket on this class has the double sigma <kappa, tau eta theta_4.5, 2>, and this is zero because the group that holds the second bracket is zero. So there is an element of filtration exactly 7 with double zero. The filtrations 6 and 13 have level 0 in the table. In each of the three filtrations only one class is left, so one such element is enough for the Lean statement. The card should name Table 10 beside the lemma. *Since then:* Table 10 is added to the sources.
 
 In Lean (`TopCell.lean`, `Lifts.lifts`, fingerprint `47cf73e43078`):
 
@@ -6023,7 +6023,7 @@ The odd parts of the stems 68 and 84: Z/3, and Z/3 + Z/3.
 - Used in: `stableStem_68`, `stableStem_84`
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorems 1.1.13 and 1.1.14; Tables A3.4 and A3.5
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 1, rows 68 and 84
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Table A3.4 has x_68 in stem 68, and alpha_1 gamma_2 and beta_1 beta_5 in stem 84, all of order 3. Table A3.5 has nothing at 5 in these stems. The image of J has no odd part there, because the stems are divisible by 4. IWX say 3 and 3^2, and nothing v_1-periodic. Theorem 1.1.14 reaches at the prime 3 only to stem 30, so it does not carry these two stems; at primes from 5 on it does reach them.
 
 In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
 
@@ -6041,13 +6041,13 @@ The odd part is $`O`.
 
 ## `table-85`
 
-The lines of the stem 85. The table gives the length of every differential into and out of it; nine classes are left. In (85,6) it has a d_9 whose target it names.
+The lines of the stem 85. The table gives the length of every differential into and out of it; nine classes are left. In (85,6) it has a d_9 whose target it names; print leaves this one open, so the order 2^9 rests on the machine table (print: 2^9 or 2^10).
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_85`
+- Used in: `twoPrimary_stableStem_85`, `stableStem_85`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 85 and 86
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The Lean list and the table agree line by line, with multiplicity. Nine permanent classes are left, so the order is 2^9. The line (85,26), base 0, is a class that is hit by a source without a name; (86,22) is open only for long differentials; neither changes the count. Print does not settle the d_9: Theorem 5.68 and Table 9 say that it might be non-zero, and Table 1 leaves the orders 2^9 and 2^10. So 2^9 rests on the machine table, and the card should say this. *Since then:* The card says so now.
 
 In Lean (`TwoPrimaryTwoTowers.lean`, `table85`, fingerprint `18220239a7db`):
 
@@ -6075,14 +6075,15 @@ The lists for the stem $`85`: lines of the table. The classes in filtration $`7`
 
 ## `lifts-85`
 
-Stem 85: in the filtrations 7, 9, 11, 14 and 17 every element of the stem comes from the top cell of S/2, up to elements of higher filtration. For h_2 h_4 Q_3 in (85,7) and for the class of (85,14), base 0, the table leaves this open. For (85,7) it is in print that no hidden extension by 2 begins there; since the only other double in higher filtration goes from 13 to 14, there is then an element on the class with double zero. For (85,14) the only possible target is (85,17), and print has no such extension.
+Stem 85: in the filtrations 7, 9, 11, 14 and 17 every element of the stem comes from the top cell of S/2, up to elements of higher filtration. For h_2 h_4 Q_3 in (85,7) and for the class of (85,14), base 0, the table leaves this open. For (85,14), base 0: twice an element of filtration 14 lies in filtration 17, where one class is left; it goes to gamma g^3 in tmf, whose stem 85 is Z/2, so the double is zero. For (85,7): in print there is an element, and the possible classes of its double are excluded one by one, (85,9) by the table, (85,11) and Mg^2 by print, Delta^2 x and h_0 Delta^2 x by the cofibre of tau, (85,17) by tmf. The first and the last step are ours.
 
-- Kind: table, and print for two classes
-- Used in: `twoPrimary_stableStem_85`
+- Kind: table; ours, from print and tables, for two classes
+- Used in: `twoPrimary_stableStem_85`, `stableStem_85`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: (85,9), (85,11), (85,14), base 1, and (85,17), levels 0, 1 and 10; (85,7) level 9996 and (85,14), base 0, level 9997, with target [NULL]
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 7.45; Tables 15 and 17, which have no extension by 2 on (85,14)
-- **Not read again yet**
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 7.45; proof of Lemma 7.90
+- Source: Lin, Wang, Xu, Zenodo 14875701, tmf_AdamsE2_ss.csv, stem 85: one line of level 9000, in filtration 17
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **partly**. The statement is true as far as I can see, but the reasons on the card are too short. That a row is missing in Tables 15 and 17 does not determine a multiplication. Filtration 14: for z there, 2z lies in filtration 17, and the only class left there goes to gamma g^3 in tmf, which is not zero. Stem 85 of tmf at 2 has only this class, so it is Z/2, and so 2z = 0 for EVERY z in filtration 14. Filtration 7: take beta = nu_4 {tau Q_3 + tau n_1}, which lives in weight 45. The table excludes (85,9) as the class of a double. Lemma 7.45 excludes (85,11) and Mg^2. The classes Delta^2 x and h_0 Delta^2 x have weight 44 and are not zero on the last page for the cofibre of tau, so they do not detect a multiple of tau, and beta is one after passing to weight 44. The class in 17 is excluded by tmf. So there is an element on h_2 h_4 Q_3 with double zero. The levels 0, 1 and 10 of the other classes are as the card says. To fix: give the tmf argument for 14, and the cofibre of tau and tmf for 7. *Since then:* The card has these arguments now, and the kind says that two steps are ours.
 
 In Lean (`TopCell.lean`, `Lifts.lifts`, fingerprint `47cf73e43078`):
 
@@ -6102,10 +6103,10 @@ In Lean (`TopCell.lean`, `Lifts.lifts`, fingerprint `47cf73e43078`):
 Stem 85: there is an element u in filtration exactly 5 with 2u = 0, on the class of base 0.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_85`
+- Used in: `twoPrimary_stableStem_85`, `stableStem_85`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: (85,5), base 0, level 0
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The line has level 0, so an element on the class of base 0 (h_2 h_6 c_1) comes from the top cell and is killed by 2. The Lean fields say this. The class is permanent and nothing hits it.
 
 In Lean (`TwoPrimaryTwoTowers.lean`, `Stem85Two.two_u`, fingerprint `5bb3928090d5`):
 
@@ -6130,11 +6131,11 @@ In Lean (`TwoPrimaryTwoTowers.lean`, `Stem85Two.two_u`, fingerprint `5bb3928090d
 Stem 85: twice an element x on h_1 f_2 in (85,5) is on h_2 h_4 Q_3 in (85,7), so it is not in filtration 8. The atlas concludes this by an argument that nobody outside has checked; print and the table leave it open.
 
 - Kind: ours
-- Used in: `twoPrimary_stableStem_85`
+- Used in: `twoPrimary_stableStem_85`, `stableStem_85`
 - Source: this atlas, entry classical_stable_pi_85; research/stems-push.md, section 4
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 17, the row (85,5,44): the possible extension
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: (85,5), base 1, level 9998 with target [NULL]
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **partly**. The double is ours: IWX put a question mark at it and the table leaves it open; I did not check that argument anew. The text of the entry has a true gap, because it does not say why 4x = 0. The gap can be closed in two ways, both mine and not refereed, so (Z/2)^6+Z/8 is excluded. FIRST WAY, without the double. Every class left in 85 has weight at least 44, and no class of weight 44 there is tau-torsion, so pi_{85,44} over C is the whole 2-primary stem 85. For the cofibre of tau pi_{85,44} is computed as (Z/2)^4+Z/4, so 4x goes to zero there, so 4x is a multiple of tau. By the lifts 4x is 0 or 2y. But 2y is on h_0 Delta^2 x, up to Mg^2 which is a multiple of tau, and h_0 Delta^2 x is not zero on the last page for the cofibre of tau, so 2y is not a multiple of tau. Hence 4x = 0. SECOND WAY, with the double. Take beta = nu_4 {tau Q_3 + tau n_1}, with eta beta = 0 (proof of Lemma 7.90) and 2 beta = 0 (card lifts-85). Write 2x = beta + a w + b eta z + c y + (filtration 14), with w on (85,9) and z on (84,10), 2w = 0. Multiply by eta; the left side is zero. The class h_1 w on (86,10) is permanent and not hit, so a = 0. The product eta^2 z has filtration at least 13 and weight 47, and no class of this weight lets it be on h_1 Delta^2 x, so its filtration is at least 15. The class h_1 Delta^2 x in (86,14), base 1, is permanent and not hit, so c = 0. So 4x = 0. Weights alone do not close the gap: over C it is not known that h_1 f_2 survives (possible d_10), so x may exist only in weight 44, the weight of Delta^2 x. IWX Table 1 lists only groups without an 8 for this stem, which agrees but is no proof. To fix: add the step 4x = 0 to the entry, and in Lean a hypothesis 4x = 0 (kind: ours) for the single group. *Since then:* The step 4x = 0 is now a theorem in Lean, from the first of the two ways (card ctau-85). The entry of the atlas does not have the step yet.
 
 In Lean (`TwoPrimaryTwoTowers.lean`, `Stem85Two.two_x`, fingerprint `8d16002b5418`):
 
@@ -6150,32 +6151,6 @@ In Lean (`TwoPrimaryTwoTowers.lean`, `Stem85Two.two_x`, fingerprint `8d16002b541
 
 </details>
 
-## `y-85`
-
-Stem 85: twice an element y in filtration 13 is in filtration exactly 14.
-
-- Kind: table
-- Used in: `twoPrimary_stableStem_85`
-- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: (85,13), base 0, level 9999 to (85,14), base 1
-- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
-
-In Lean (`TwoPrimaryTwoTowers.lean`, `Stem85Two.two_y`, fingerprint `ec9c91966323`):
-
-```lean
-  two_y : 2 • y ∉ (filtration finite_S).stage 15
-
-  y : S.Group
-
-  y_mem : y ∈ (filtration finite_S).stage 13
-```
-
-<details><summary>The comment in Lean</summary>
-
-*The second double* (table), from the filtration $`13` to exactly $`14`.
-
-</details>
-
 ## `odd-parts-80`
 
 The odd parts of the stems 47: Z/3 + Z/9 + Z/5 + Z/7 + Z/13; 63: Z/3 + Z/5 + Z/17; 67: Z/3; 72: Z/3; and none in the stems 66, 69, 73, 77 and 80.
@@ -6184,7 +6159,7 @@ The odd parts of the stems 47: Z/3 + Z/9 + Z/5 + Z/7 + Z/13; 63: Z/3 + Z/5 + Z/1
 - Used in: `stableStem_47`, `stableStem_63`, `stableStem_66`, `stableStem_67`, `stableStem_69`, `stableStem_72`, `stableStem_73`, `stableStem_77`, `stableStem_80`
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorems 1.1.13 and 1.1.14; Tables A3.4 and A3.5
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 1, these rows
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The image of J by Theorem 1.1.13: 47 has 9, 5, 7 and 13; 63 has 3, 5 and 17; 67 has 3; the other six stems are not of the form 4k-1 and have no odd part in the image of J. Beside it Table A3.4 has one class of order 3 in 47 and one in 72, and nothing in 63, 66, 67, 69, 73, 77 and 80. Table A3.5 has nothing at 5 in any of the nine stems. IWX Table 1 agrees in all nine rows. In 47 the extra Z/3 splits off from Z/9 because the image of J is a direct summand, as Ravenel says after 1.1.13. The nine Lean hypotheses have these groups, with the trivial group Unit for "none". Theorem 1.1.14 does not reach these stems at 3 (only to 30); at 5 it reaches to 114 and at larger primes further, so there it does carry the claim.
 
 In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
 
@@ -6197,5 +6172,66 @@ In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
 <details><summary>The comment in Lean</summary>
 
 The odd part is $`O`.
+
+</details>
+
+## `odd-parts-85`
+
+The odd part of the stem 85: Z/3 + Z/3.
+
+- Kind: print
+- Used in: `stableStem_85`
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorems 1.1.13 and 1.1.14; Tables A3.4 and A3.5
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 1, row 85
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. 85 = 1 mod 4, so im J has no odd torsion. p = 3: Table A3.4 has exactly two elements in stem 85, <a1,a1,b2^3> = b1 mu and a1 b6/3, and its footnote says that all elements have order 3 unless otherwise indicated, so Z/3 + Z/3. p = 5: Table A3.5 has the stems 83 and 86, nothing in 85. p = 7: only b1 (82) and a1 b1 (93) near 85, by Thm 1.1.14 (range 246); p >= 11 starts far above. IWX Table 1 has 3^2 in the column of odd torsion, which by the caption is (Z/3)^2 (a cyclic group would be printed 9, as in stem 75), and no v1-periodic part. Open: the 3-primary table itself was not recomputed, and IWX probably take it from the same source, so these are not two independent witnesses.
+
+In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
+
+```lean
+  odd : Nonempty (oddPart G ≃+ O)
+
+  finite : Finite G
+```
+
+<details><summary>The comment in Lean</summary>
+
+The odd part is $`O`.
+
+</details>
+
+## `ctau-85`
+
+Stem 85: there is a homomorphism f from the 2-primary stem to the group of the cofibre of tau in the stem 85 and the weight 44. That group is killed by 4. For y on Delta^2 x in (85,13), the element f(2y) is not zero. Why f exists: the stem over C in the weight 44 is the whole 2-primary stem, and f is the map to the cofibre of tau. For tau from the weight 44 to 43 has as kernel a quotient of Ext^(0,86) = 0, and its cokernel lies in Ext^(1,86) = Z/2 on alpha_43, which supports a d_3; below the weight 43 these groups are zero. The tables agree: what is left over C in the stem 85 has weight at least 44, and what a power of tau kills is gone in the weight 44. So f is the edge map of the Adams-Novikov spectral sequence to Ext^(3,88).
+
+- Kind: ours, from print and computed tables over C
+- Used in: `twoPrimary_stableStem_85`, `stableStem_85`
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 5.3.7 (b): d_3 on alpha_43
+- Source: Isaksen, Wang, Xu, Zenodo 6987157, Adams-motivic-Einfty.csv, stem 85: weights and tau-torsion
+- Source: Isaksen, Wang, Xu, Zenodo 6987227, algNovikov-machine.csv, stem 85, weight 44: a second computation of the group; without the class alpha_1^2 alpha_42, which this file omits, it is (Z/2)^3 + Z/4
+- Source: Isaksen, Wang, Xu, Zenodo 6987227, algNovikov-Einfty.csv, stem 85, weight 44: D^2 x and D^2 h0 x, both from the bottom cell (B)
+- Source: this atlas, data/ext/mod-tau-2.json, stem 85, weight 44: the classes that are left, with h_0 from filtration 13 to 14 (a test)
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: (85,13), base 0, level 9999 to (85,14), base 1
+- Source: this atlas, computed groups of the cofibre of tau, stem 85, weight 44: exponents 1, 1, 1, 1, 2 (a file of the computation, not in the repository)
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. (1) f exists, and the reason on the card is right: the tau-free classes of stem 85 have weights 44 to 48, every tau-torsion class (weight w, killed by tau^k) has w-k >= 44, so none is left in weight 44; hence E_infinity in weight 44 injects into the classical one and hits all of it, and hidden tau-extensions cannot matter. This holds in each case of the unknown d10(h1 f2) and d9(tau x85,6): the possible survivors h1 f2, tau h1 f2, tau x85,6 all have weight >= 44, and the targets are in stem 84. The file leaves out some h1-periodic classes; P^10 h1^5 has weight 45 and is killed by tau. A better argument needs none of these tables: ker(tau: pi_{85,44} -> pi_{85,43}) is a quotient of Ext^{0,86} = 0, its cokernel embeds in Ext^{1,86} = Z/2 on alpha_43, and alpha_43 supports d3 = alpha_1^4 alpha_41 (Ravenel 5.3.7(b), t = 3 mod 4), so it does not lift; below weight 43 all Ext groups involved vanish. So pi_{85,44} is the whole 2-primary stem, i.e. every element has Adams-Novikov filtration >= 3 and f is the edge map to Ext^{3,88}. (2) 4T = 0 holds in two computations: g95-cmot.csv gives (Z/2)^4 + Z/4; the machine file of IWX has in weight 44 five surviving generators, in filtrations 6, 10, 13, 13, 14, where three of them (6, 10, 13) have double v0 v1^2 v2^5 v3^3[3-1] = Delta^2 h0 x and the other two have double 0, giving (Z/2)^3 + Z/4. The missing Z/2 is alpha_1^2 alpha_42 (filtration 42), which the IWX files omit; it is alpha_1-periodic, so it is not a double, as 2 alpha_1 = 0. My script finds the same agreement up to one such Z/2 in 308 of 336 bidegrees up to stem 89; 18 were not built and 10 differ, and I did not explain each of these. (3) f(2y) != 0 for EVERY y detected by Delta^2 x: f(y) is detected by Delta^2 x (cell B) in filtration 13; the ambiguity of y lies in filtration >= 14, so that of 2y lies in >= 15; f(2y) is detected by Delta^2 h0 x in filtration 14, which survives in the algebraic Novikov spectral sequence: the differentials from stem 86, weight 44, near it hit only filtrations 15 (d5 from h0^2 h6 i) and 16 (d2 from Delta^3 h3^2), and the d2 from filtrations 7 to 9 hit 9 to 11. M g^2 has weight 48, so in weight 44 it is tau^4 M g^2 and goes to 0. The same y has 2y of exact filtration 14, because h0 Delta^2 x = Delta^2 h0 x is an ordinary h0-product, and LWX has both classes of (85,14) permanent and not hit. So the fields y_mem, two_y and f_two_y hold for one y at once. Recommended change: give the argument with Ext^0 and alpha_43 as the reason for f, and keep the weights as a check; mention that Delta^2 h0 x is also the double of elements in filtrations 6 and 10 of T (harmless, since only 4T = 0 is used). Open: neither computation of T was rerun, and I do not know whether they are independent of each other's software or method; two_x and the order 2^9 are not part of this card and were not checked beyond the LWX lines. *Since then:* The argument with Ext^(0,86) and Ext^(1,86) and the second computation are from this reading; they are on the card now. When it was read, the structure in Lean had also the field two_y, that 2y is not in filtration 15; it is not needed and was removed. The card showed then the same fields but y_mem, which the note treats.
+
+In Lean (`TwoPrimaryTwoTowers.lean`, `Stem85Two.f_two_y`, fingerprint `356c67fdcca6`):
+
+```lean
+  f_two_y : f (2 • y) ≠ 0
+
+  T : Type
+
+  f : S.Group →+ T
+
+  four_T : ∀ t : T, 4 • t = 0
+
+  y : S.Group
+
+  y_mem : y ∈ (filtration finite_S).stage 13
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The second double is not zero there* (table): $`2y` is on $`\Delta^2h_0x`, in filtration $`14`, and this class comes from the bottom cell.
 
 </details>

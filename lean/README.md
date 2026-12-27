@@ -681,6 +681,43 @@ The theorems have hypotheses (printed theorems, rows of tables, steps of ours) t
 | `ThreePrimaryTable.lean` | *Generated* by `scripts/conditional_three.py`: the table at 3 for the stems 108 to 159 |
 | `ThreePrimaryRange.lean` | *Conditional:* the 3-primary parts of the stems 109 to 158, if the table and the inputs on extensions hold (`threePrimary_stem`); part of the table is our own deduction |
 | `ThreePrimaryRangeModel.lean` | These hypotheses do not contradict each other (`exists_model_range`); without the inputs on extensions the stems 110 and 111 could be `ℤ/9` (`exists_model_range_zmod_nine`) |
+| `ShiftMap.lean` | Maps from one stem to another that raise the filtration (products, the map to a top cell); an element of a given filtration makes a class a permanent cycle (`permanentCycles_eq_top`) |
+| `GroupInvariants.lean` | A finite abelian p-group is known from the orders of its multiples `pʲG` (`nonempty_addEquiv_of_card_multiples`) |
+| `OneExtension.lean` | Stems with at most one extension: two groups are left (`nonempty_or_of_card_multiples_le`) |
+| `CoordinateModel.lean` | Tools for models: groups with a basis in given filtrations, maps between them, and one spectral sequence with limits in two stems |
+| `ChainModel.lean` | A model of a stem from its table and its chains of multiplications by 2 (`ChainFit`) |
+| `TwoPrimary105.lean` | *Conditional:* the stem 105 is `(ℤ/2)⁶` (`stableStem_105`); the class `C₁` is permanent by an argument in the cofibre of σ |
+| `TwoPrimary105Model.lean` | The hypotheses at 2 for the stem 105 do not contradict each other |
+| `TwoPrimary106.lean` | *Conditional:* the 2-primary part of the stem 106 is `ℤ/4 × (ℤ/2)ᵏ` with `k = 2`, `3` or `4` |
+| `TwoPrimary106Model.lean` | A model of these hypotheses for each `k` |
+| `TwoPrimary86.lean` | *Conditional:* the 2-primary part of the stem 86 is `(ℤ/2)⁴ × (ℤ/8)²`, by counting |
+| `TwoPrimary86Model.lean` | The hypotheses at 2 for the stem 86 do not contradict each other |
+| `TwoPrimary93.lean` | *Conditional:* the 2-primary part of the stem 93 is `ℤ/16 × (ℤ/2)⁴`; a bracket relation without brackets |
+| `TwoPrimary93Model.lean` | The hypotheses at 2 for the stem 93 do not contradict each other |
+| `TwoPrimary94.lean` | *Conditional:* the 2-primary part of the stem 94 is `ℤ/4 × (ℤ/2)⁵`; `η²u` is divisible by 2 if `2u = 0` |
+| `TwoPrimary94Model.lean` | The hypotheses at 2 for the stem 94 do not contradict each other |
+| `TwoPrimary96.lean` | *Conditional:* the 2-primary part of the stem 96 is `ℤ/8 × (ℤ/4)² × (ℤ/2)³` |
+| `TwoPrimary96Model.lean` | The hypotheses at 2 for the stem 96 do not contradict each other |
+| `TwoPrimary102.lean` | *Conditional:* the 2-primary part of the stem 102 is `ℤ/4 × (ℤ/2)⁷` |
+| `TwoPrimary102Model.lean` | The hypotheses at 2 for the stem 102 do not contradict each other |
+| `WholeStems.lean` | *Conditional:* a finite abelian group from its 2-primary part and its odd part (`HasOddPart`, a hypothesis), and the whole stems 86, 93, 94, 96 and 102 |
+| `TwoPrimary98.lean` | *Conditional:* the 2-primary part of the stem 98 is `(ℤ/2)⁶` or `(ℤ/2)⁴ × ℤ/4` |
+| `TwoPrimary98Model.lean` | A model for each of the two groups |
+| `TwoPrimary101.lean` | *Conditional:* the 2-primary part of the stem 101 is `(ℤ/2)⁷` or `(ℤ/2)⁵ × ℤ/4` |
+| `TwoPrimary101Model.lean` | A model for each of the two groups |
+| `TopCell.lean` | *Conditional:* a second general reader, from the rows for the map of `S/2` to its top cell (`TopCellTable.nonempty_addEquiv_of_isTower`) |
+| `TopCellModel.lean` | The hypotheses of `TopCell.lean` do not contradict each other (`TopCellTable.exists_model`) |
+| `TopCellStems.lean` | *Conditional:* the stems 70, 82, 90, 91, 92 and 97 |
+| `TopCellStemsLow.lean` | *Conditional:* the 2-primary parts of the stems 66, 68, 69, 72, 73, 77 and 80 |
+| `JSummand.lean` | *Conditional:* a reader for stems in which the image of `J` is a direct summand, by the `e`-invariant (`JTable.nonempty_addEquiv`) |
+| `JSummandModel.lean` | The hypotheses of `JSummand.lean` do not contradict each other (`JTable.exists_model`) |
+| `JStems.lean` | *Conditional:* the 2-primary parts of the stems 47, 51, 63, 67, 79, 83, 87, and of 95 up to a group of order `2¹⁰` |
+| `TwoPrimary23.lean` | *Conditional:* the stem 23, where a class outside the image of `J` lies in its lowest filtration; with a model |
+| `TwoPrimary45.lean` | *Conditional:* the stem 45, decided by a printed hidden extension by 4; with a model |
+| `TwoPrimary71.lean` | *Conditional:* the stem 71, with two towers outside the image of `J`; with a model |
+| `TwoPrimaryTwoTowers.lean` | *Conditional:* two groups are left at 2 in the stems 74, 78 and 81; the 2-primary part of the stem 85 is `(ℤ/2)⁵ × (ℤ/4)²`, with a map to the cofibre of τ |
+| `WholeStemsLow.lean` | *Conditional:* the odd parts added to the 65 stems of `CompleteStems.lean` whose group is found there |
+| `WholeStemsTo85.lean` | *Conditional:* the whole stems 47, 63, 66, 67, 69, 72, 73, 77, 80 and 85 |
 
 ### Prepared for mathlib and TauCeti
 
