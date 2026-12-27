@@ -7989,6 +7989,46 @@ references:
       The spheres of origin of the image of J in the stems $8j-1$ (Theorem 1.1), and the Barratt–Mahowald conjecture on the 2-primary exponents of odd spheres (p. 49).
     read: >-
       Read: Theorem 1.1 and p. 49. The proofs were not checked.
+  - id: GolasinskiMukai2004
+    type: preprint
+    authors: [Marek Golasiński, Juno Mukai]
+    title: 'Gottlieb groups of spheres'
+    year: 2004
+    arxiv: math/0408256
+    contains: >-
+      The elements $\alpha$ of $\pi_{n+k}(S^n)$ with $[\iota_n,\alpha]=0$, for $k\leq13$ up to a few open cases; a table for $n\leq26$ (pp. 34–35).
+    read: >-
+      Read as arXiv v1: pp. 1–9, 21 and 28–35. The article of 2008 in Topology and the later book were not seen.
+  - id: KajiOhsitaTheriault2015
+    type: preprint
+    authors: [Shizuo Kaji, Akihiro Ohsita, Stephen Theriault]
+    title: 'Mod $p$ decompositions of the loop spaces of compact symmetric spaces'
+    year: 2015
+    arxiv: '1409.7958'
+    contains: >-
+      The loop space of $G/H$ as a product of spheres, loop spaces of spheres and of sphere bundles over spheres, for $p\geq5$ large (Theorem 5.4, p. 17).
+    read: >-
+      Read as arXiv v1: pp. 17, 27 and 28.
+  - id: Rezk2008Power
+    type: preprint
+    authors: [Charles Rezk]
+    title: 'Power operations for Morava $E$-theory of height 2 at the prime 2'
+    year: 2008
+    arxiv: '0812.1320'
+    contains: >-
+      The ring of power operations for the curve $y^2+axy+y=x^3$, with trace, norm and logarithm (§2, pp. 1–4).
+    read: >-
+      Read as arXiv v1: pp. 1–8.
+  - id: Goerss2008Survey
+    type: preprint
+    authors: [Paul G. Goerss]
+    title: The Adams–Novikov spectral sequence and the homotopy groups of spheres
+    year: 2008
+    arxiv: '0802.1006'
+    contains: >-
+      A survey from lectures: the classical and the Adams–Novikov spectral sequence, the chromatic filtration, the elements $\alpha$ and $\beta$.
+    read: >-
+      Read as arXiv v1: pp. 8 and 44.
   - id: HuangWuYang2026
     type: preprint
     authors: [Ruizhi Huang, Jie Wu, Juxin Yang]
@@ -56295,6 +56335,141 @@ problems:
         pp. 1 and 2 of arXiv v1 read on the page images.
     added: '2026-12-27'
 errata:
+  - id: goerss_2008_survey_adams_facts
+    kind: misprint
+    title: 'Goerss 2008: four formulas on the Adams spectral sequence'
+    statement: >-
+      The survey quotes facts about Ext with slips. The vanishing range is printed as $0<t-s<2s+\varepsilon$, which would exclude the class $h_1$ of $\eta$. The relation $h_i^2h_{i+2}=h_{i+1}^2$ mixes the filtrations 3 and 2. The differential on $h_i$ and Toda's differential on $\beta_{p/p}$ have the wrong powers.
+    correction:
+      ref: Goerss2008Survey
+      place: 'Theorem 2.3 (3), Theorem 2.5 and Remark 2.6 (p. 8), Remark 9.13 (p. 44)'
+      printed: '$0<t-s<2s+\varepsilon$; $h_i^2h_{i+2}=h_{i+1}^2$; $d_2h_i=h_{i-1}h_0^2$; $d_{2p-1}\beta_{p/p}=\alpha_1\beta_1^{p-1}$'
+      correct: '$0<t-s<2s-\varepsilon$; $h_i^2h_{i+2}=h_{i+1}^3$; $d_2h_i=h_0h_{i-1}^2$; $d_{2p-1}\beta_{p/p}=\alpha_1\beta_1^p$'
+    sources:
+      - {ref: Goerss2008Survey, locator: 'pp. 8 and 44', says: 'the four formulas as printed'}
+      - {ref: Ravenel2003, locator: 'Theorems 3.4.5 (p. 87) and 4.4.22', says: 'the vanishing range, and $d_{2p-1}(\beta_{p/p})=a\alpha_1\beta_1^p$'}
+    resolution:
+      state: resolved
+      text: >-
+        By the degrees. For Toda's differential: $\beta_{p/p}$ is in stem $p^2q-2$ with $q=2p-2$, and $\alpha_1\beta_1^p$ in stem $p^2q-3$.
+      by:
+        - {ref: Ravenel2003, locator: 'Theorems 3.4.5 (p. 87) and 4.4.22'}
+      basis: atlas
+    atlas_choice: 'The atlas cites the survey only here.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both pages of the survey read on the page images'}
+    added: '2026-12-27'
+  - id: golasinski_mukai_2004_g18_s10
+    kind: error
+    title: 'Golasiński–Mukai 2004: the Gottlieb group $G_{18}(S^{10})$'
+    statement: >-
+      The paper gives $G_{18}(S^{10})=\{\varepsilon_{10}\}\cong\mathbb{Z}/2$, because $[\iota_n,\bar\nu_n]=[\iota_n,\eta_n\sigma_{n+1}]\neq0$ for all $n\equiv2$ modulo 8, $n\geq10$. By Toda's tables this product is zero for $n=10$, so the group is all of $\pi_{18}(S^{10})\cong(\mathbb{Z}/2)^2$.
+    correction:
+      ref: GolasinskiMukai2004
+      place: 'Proposition 6.2 (p. 29), the line before it on p. 28, and the table on p. 34, row $k=8$, column $n=10$'
+      printed: '$\{\varepsilon_{10}\}\cong\mathbb{Z}/2$'
+      correct: '$\pi_{18}(S^{10})=\{\bar\nu_{10},\varepsilon_{10}\}\cong(\mathbb{Z}/2)^2$; the general statement can only start at $n=18$'
+    sources:
+      - {ref: GolasinskiMukai2004, locator: 'pp. 28–29 and the table on p. 34', says: 'the product is non-zero for all $n\equiv2$ modulo 8, $n\geq10$, cited from a memoir of Mahowald'}
+      - {ref: Toda1962, locator: 'Theorem 12.17 (p. 155)', says: '$\pi_{27}(S^{10})$ and $\pi_{28}(S^{11})$ have the same three generators of order 2, $\sigma_n\eta_{n+7}\mu_{n+8}$, $\nu_n\kappa_{n+3}$ and $\bar\mu_n$'}
+    resolution:
+      state: resolved
+      text: >-
+        The argument is ours. The suspension of a Whitehead product is zero. By Toda's Theorem 12.17 the suspension $\pi_{27}(S^{10})\to\pi_{28}(S^{11})$ takes the three generators to the three generators, so it is injective at the prime 2; $\pi_{18}(S^{10})$ has no odd torsion. So $[\iota_{10},\alpha]=0$ for every $\alpha$ in $\pi_{18}(S^{10})$. The count along the EHP sequence gives the same.
+      by:
+        - {ref: Toda1962, locator: 'Theorem 12.17 (p. 155)'}
+      basis: atlas
+    atlas_choice: 'The [essay on families of maps](/notes/families-of-maps/) follows Toda.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'the table (p. 34) and Toda, p. 155, on the page images, pp. 28–29 in the text of arXiv v1; the published version and the memoir were not seen'}
+    added: '2026-12-27'
+  - id: golasinski_mukai_2004_g34_s25
+    kind: misprint
+    title: 'Golasiński–Mukai 2004: the Gottlieb group $G_{34}(S^{25})$'
+    statement: >-
+      The table at the end gives $\mathbb{Z}/2$ for $n=25$, $k=9$. By the paper's own Proposition 6.4 the group is $(\mathbb{Z}/2)^2$, since $25=2^5-7$ is one of the exceptional spheres.
+    correction:
+      ref: GolasinskiMukai2004
+      place: 'table on p. 35, row $k=9$, column $n=25$'
+      printed: '$2$'
+      correct: '$(2)^2$, generated by $\nu_{25}^3$ and $\eta_{25}\varepsilon_{26}$'
+    sources:
+      - {ref: GolasinskiMukai2004, locator: 'Proposition 6.4 (p. 31) and the table (p. 35)', says: 'two values for the same group'}
+    resolution:
+      state: resolved
+      text: >-
+        The proposition is proved in the text. The table entry fits the general case $n\equiv1$ modulo 8 and forgets the exception.
+      by:
+        - {ref: GolasinskiMukai2004, locator: 'Proposition 6.4 (p. 31)'}
+      basis: source
+    atlas_choice: 'The [essay on families of maps](/notes/families-of-maps/) compares only groups in the range of our tables, and this one is outside.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both pages of arXiv v1 read on the page images; the published version was not seen'}
+    added: '2026-12-27'
+  - id: mahowald_1967_whitehead_product_eta_eta_sigma
+    kind: error
+    title: 'Mahowald 1967: Whitehead products with $\eta^2\sigma$'
+    statement: >-
+      Mahowald's memoir has $[\iota_n,\eta_n^2\sigma_{n+2}]\neq0$ for all $n\equiv1$ modulo 8, $n\geq9$. Golasiński and Mukai prove that it is zero for $n=2^i-7$, $i\geq4$, so for $n=9,25,57,\ldots$, and non-zero for the other $n$. The reason is Mahowald's own family $\eta_i$ in the stems $2^i$, found ten years later.
+    correction:
+      ref: Mahowald1967Metastable
+      place: 'the Whitehead products of $\eta^2\sigma$ for $n\equiv1$ modulo 8'
+      printed: 'non-zero for all these $n$, as reported by Golasiński and Mukai'
+      correct: 'zero exactly for $n=2^i-7$'
+    sources:
+      - {ref: GolasinskiMukai2004, locator: 'p. 2 and Theorem 4.8 (p. 21)', says: 'how the result of the memoir should be stated'}
+      - {ref: Mahowald1967Metastable, locator: 'as reported by Golasiński and Mukai, p. 2; we did not read the memoir for this', says: 'the products are non-zero for all these $n$'}
+    resolution:
+      state: resolved
+      text: >-
+        By the proof on p. 21. The memoir itself was not looked at for this.
+      by:
+        - {ref: GolasinskiMukai2004, locator: 'Theorem 4.8 (p. 21)'}
+      basis: source
+    atlas_choice: 'The [essay on families of maps](/notes/families-of-maps/) has the corrected statement.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 2 and 21 of arXiv v1; what the memoir says is taken from there'}
+    added: '2026-12-27'
+  - id: kaji_ohsita_theriault_2015_exponents
+    kind: error
+    title: 'Kaji–Ohsita–Theriault 2015: exponents of symmetric spaces'
+    statement: >-
+      Theorem 7.3 lists homotopy exponents of the classical symmetric spaces for $p\geq5$, for example $p^{2n-1}$ for $U(n)/(U(m)\times U(n-m))$ and $p^{4n-1}$ for $\mathrm{Sp}(n)/U(n)$. The number in each case is the dimension of the largest sphere in the space. The exponent of $S^{2m+1}$ is $p^m$, so the values are $p^{n-1}$ and $p^{2n-1}$.
+    correction:
+      ref: KajiOhsitaTheriault2015
+      place: 'Theorem 7.3 (arXiv v1, p. 28), all rows'
+      printed: '$p^{2m+1}$, where $S^{2m+1}$ is the largest sphere'
+      correct: '$p^m$; where the paper has an upper bound $p^{2m+2}$ it is $p^{m+1}$'
+    sources:
+      - {ref: KajiOhsitaTheriault2015, locator: 'Theorem 5.4 (p. 17), Theorem 7.1 and the paragraph before Theorem 7.3 (p. 27)', says: 'the spheres in each space, and the exponent $p^m$ of a space whose largest sphere is $S^{2m+1}$'}
+    resolution:
+      state: resolved
+      text: >-
+        By the paper's own argument on p. 27, which has the right rule. The published version was not compared.
+      by:
+        - {ref: KajiOhsitaTheriault2015, locator: 'the paragraph before Theorem 7.3 (p. 27)'}
+      basis: source
+    atlas_choice: 'The atlas cites the paper only here.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 17, 27 and 28 of arXiv v1 read on the page images'}
+    added: '2026-12-27'
+  - id: rezk_2008_power_operations_signs
+    kind: misprint
+    title: 'Rezk 2008: a sign and a summand in the power operations'
+    statement: >-
+      In the calculation for $E^0\mathbb{CP}^\infty$ the series $Q_0(u)$ begins with $-3u^2$. It has to begin with $+3u^2$. And the norm satisfies $N(1+x)\equiv1+Tx$ modulo $I^2$, not $N(1+x)\equiv Tx$.
+    correction:
+      ref: Rezk2008Power
+      place: '§4 (p. 8) and §2.8 (p. 4)'
+      printed: '$Q_0(u)=-3u^2-2au^3+\cdots$; $N(1+x)\equiv Tx$'
+      correct: '$Q_0(u)=3u^2-2au^3+\cdots$; $N(1+x)\equiv1+Tx$'
+    sources:
+      - {ref: Rezk2008Power, locator: '§3 (p. 6), the expansion of $u^\prime$, and §2.8 (p. 4)', says: 'the coefficient $ad+3$ of $u^2$, whose part without $d$ is $Q_0$; and $N(m)=m^3$ for whole numbers'}
+    resolution:
+      state: resolved
+      text: >-
+        By p. 6 of the note itself, and for the norm by $N(1)=1$.
+      by:
+        - {ref: Rezk2008Power, locator: '§3 (p. 6)'}
+      basis: source
+    atlas_choice: 'The [essay on the logarithm](/notes/a-logarithm-for-units/) uses neither formula.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 4, 6 and 8 of arXiv v1 read on the page images'}
+    added: '2026-12-27'
   - id: wu_2009_words_for_eta
     kind: misprint
     title: 'Wu 2009: the words for $\eta^2$ and $\eta^3$ in a free group'

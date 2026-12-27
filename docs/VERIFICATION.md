@@ -839,3 +839,13 @@ The checksums are the first 16 digits of SHA-256.
 - **Barratt's conjecture** (`exponents`, problem `barratt_order_of_the_identity`): three preprints, `a2ba8ce7d499bebe` pp. 1–3, `021dfa02500e399d` pp. 1–4, `a834a09a20307e6a` pp. 1–2. No proof was checked; the Lean code was not looked at.
 - **Which groups suffice** (`from-unstable-to-stable`): Čadek–Crabb, arXiv v2 (`96563f48f59c214b`), pp. 2 and 3 on page images.
 - **Errata** `wu_2009_words_for_eta`, `ivanov_mikhailov_wu_2017_normal_subgroup` (`6d3364bf5295261c`, pp. 2 and 16), `li_pan_wu_2023_quaternionic_cohomotopy` (`461695766388f19f`, p. 11), `cadek_crabb_2006_first_james_number`: on page images of the arXiv versions; the journal versions were not seen.
+
+## Log, 2026-12-27 (Claude: after works of Golasiński, Mukai, Theriault, Gray and Rezk)
+
+The checksums are the first 16 digits of SHA-256.
+
+- **Families of maps, and one point** (new essay). Golasiński–Mukai, arXiv v1 (`aafdcea834aec410`), pp. 1, 3–5, 7–10, 21, 28–35 on page images; Cutler–Theriault, arXiv v3 (`67a3f30eba776295`), pp. 1 and 3 on page images, p. 2 as text. The papers behind the numbers 12, 24, 40 and 120 were not read. **Ours:** the count along the EHP sequence and the comparison with the printed table (`tests/test_families_of_maps.py`), and $\pi_2$ of the gauge groups of $\mathrm{SU}(2)$.
+- **Exponents**: Theriault, arXiv v1 (`32d1e9e955fca3e1`), pp. 1 and 3; Davis–Theriault (`f8703c302162f0aa`), pp. 196 and 198, all on page images. The remark on the stem $2p-3$ is ours; it agrees with the column of factors in the table.
+- **A logarithm for units** (new essay). Rezk, arXiv v2 (`ff61acd0253e52cb`), pp. 1–3, 5 and 6; Rezk, arXiv v1 (`6cce80b85dad3463`), pp. 1–6 and 8, on page images. **Ours:** all numbers from the example by hand on (`tests/test_logarithm.py`), and the names of the modular forms, which rest on $E_4^3-E_6^2=1728\,\Delta$ and on the eigenvalues.
+- **Errata** `golasinski_mukai_2004_g18_s10` (Toda, *Composition methods*, p. 155, on the page image; the argument is ours), `golasinski_mukai_2004_g34_s25`, `mahowald_1967_whitehead_product_eta_eta_sigma` (the memoir itself not looked at), `kaji_ohsita_theriault_2015_exponents` (`02d4145d825e6dbd`, pp. 17, 27 and 28), `rezk_2008_power_operations_signs`.
+- **Spheres that are not spheres** (`the-chromatic-picture`): arXiv 2212.07858v3 (`b0a666c342de2c74`), pp. 2 and 3 on page images, p. 1 as text; arXiv 1210.7033 (`48d425364b669311`), p. 2. Erratum `goerss_2008_survey_adams_facts`: arXiv 0802.1006 (`d3d4c720d2bf4d1e`), pp. 8 and 44.

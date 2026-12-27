@@ -196,6 +196,24 @@ export const ESSAYS = [
     notes: [],
   },
   {
+    slug: "families-of-maps",
+    title: "Families of maps, and one point",
+    line: "Which elements a point can trace while a sphere is mapped to itself, and why gauge groups come in 6, 8 or 16 kinds.",
+    description:
+      "Gottlieb groups of spheres, checked against the tables of the atlas, and the numbers 12, 24, 40, 60 and 120 behind " +
+      "gauge groups over the 4-sphere.",
+    notes: [],
+  },
+  {
+    slug: "a-logarithm-for-units",
+    title: "A logarithm for units",
+    line: "It kills Eisenstein series and multiplies the discriminant by 2073: Rezk's logarithm, with an example by hand.",
+    description:
+      "Rezk's logarithm from the units of a ring spectrum, on K-theory and on modular forms: Euler factors that nobody put " +
+      "in, computed by hand.",
+    notes: [],
+  },
+  {
     slug: "commutators",
     title: "Homotopy groups as commutators",
     line: "Words that become trivial when any letter is removed, modulo the obvious ones: that is πₙ(S²).",
@@ -392,6 +410,8 @@ export const ESSAY_GROUPS = [
       "from-unstable-to-stable",
       "braids",
       "commutators",
+      "families-of-maps",
+      "a-logarithm-for-units",
       "two-halves-of-zeta",
     ],
   ],
@@ -436,11 +456,11 @@ export const ESSAY_PATHS = [
 /** Chapters of the history (their headings) and the essays on the same matter; the links go both ways. */
 export const HISTORY_CHAPTERS = [
   ["A zero that lasted fourteen years", ["hopf-fibrations"]],
-  ["The path space", ["why-24", "from-unstable-to-stable", "braids", "commutators"]],
+  ["The path space", ["why-24", "from-unstable-to-stable", "braids", "commutators", "families-of-maps"]],
   ["The groups that act", ["image-of-j", "permutations", "matrices-over-the-sphere", "from-the-sphere-to-the-integers", "two-halves-of-zeta", "bott-periodicity", "exotic-spheres"]],
   ["Tables", ["toda-brackets", "exceptional-groups"]],
   ["One prime at a time", ["odd-primes", "eta-is-not-nilpotent", "exponents"]],
-  ["Colours", ["the-chromatic-picture", "the-root-invariant", "the-part-that-repeats"]],
+  ["Colours", ["the-chromatic-picture", "a-logarithm-for-units", "the-root-invariant", "the-part-that-repeats"]],
   ["The machine", ["reading-an-ext-chart"]],
   ["An involution enters", ["c2-and-real-motivic", "degrees-with-symmetry", "segals-conjecture"]],
   [
