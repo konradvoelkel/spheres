@@ -24,11 +24,11 @@ Every item cites its own sources. This page says, for the tables where it is not
 ## The exceptional groups (SPEC §13.37)
 
 - **Values.** Mimura (1967) to degree 22 for $G_2$ and 21 for $F_4$; degree 23 settles his two open extensions, for $G_2$ by Miyauchi–Mukai–Ohara, for $F_4$ by an argument of the atlas's own, written out in `f4_degree_23`; $\pi_{22}(F_4)$ after Kachi–Mimura (1999).
-  $E_6$, $E_7$, $E_8$ at the prime 2 after Kachi (1968), $i\le22$, $25$, $28$, with $E_7$ in degree 23 empty (a misprint, erratum `kachi_1968_e7_degree_23`); the primes from 5 on in §13.41.
+  $E_6$, $E_7$, $E_8$ at the prime 2 after Kachi (1968), $i\le22$, $25$, $28$, with $E_7$ in degree 23 after his Proposition 4.4 (his table has a misprint, erratum `kachi_1968_e7_degree_23`); the primes from 5 on in §13.41. Put together, the parts give the integral groups of $E_6$ to degree 22, $E_7$ to 25 and $E_8$ to 28 (`e6_`, `e7_`, `e8_integral_from_primary_parts`).
 
-## Primes inverted: the bases `p_geq_5` and `p_geq_11` (SPEC §13.41)
+## Primes inverted: the bases `p_geq_5`, `p_geq_7` and `p_geq_11` (SPEC §13.41)
 
-- **Data.** `mimura_toda_1970_p_geq_5` ($F_4$, $E_6$; every row recomputed from the factors of Table 1) and `mimura_toda_1970_p_geq_11` ($E_7$, $E_8$, without degree 74 of $E_8$: erratum `mimura_toda_1970_table_6_e8_degree_74`). $E_7$ and $E_8$ are not quasi $p$-regular at 5 and 7, so they have no value on `p_geq_5`.
+- **Data.** `mimura_toda_1970_p_geq_5` ($F_4$, $E_6$; every row recomputed from the factors of Table 1) and `mimura_toda_1970_p_geq_11` ($E_7$, $E_8$, without degree 74 of $E_8$: erratum `mimura_toda_1970_table_6_e8_degree_74`). $E_7$ and $E_8$ are not quasi $p$-regular at 5 and 7. There the splittings of Mimura–Nishida–Toda (1977) into factors of $\operatorname{SU}(n)$ give `mimura_nishida_toda_1977_e7_p_geq_5` and, on the base `p_geq_7`, `mimura_nishida_toda_1977_e8_p_geq_7`; the homology of $E_8$ has torsion at 5, so it has no value on `p_geq_5`.
 
 ## The unstable groups: generators (SPEC §13.53)
 

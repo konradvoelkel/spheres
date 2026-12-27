@@ -105,7 +105,7 @@ atlases:
     description: >-
       Homotopy groups $\pi_i(G)$ of the compact, simply connected exceptional groups $G_2$, $F_4$, $E_6$, $E_7$, $E_8$; one row per group, named by its
       rank.
-    bases: [integral, two_primary, three_primary, p_geq_5, p_geq_11]
+    bases: [integral, two_primary, three_primary, p_geq_5, p_geq_7, p_geq_11]
     display: {n_min: 2, n_max: 8, i_min: 1, i_max: 81}
   - id: c2_su
     label: $C_2$-equivariant special unitary groups
@@ -324,6 +324,16 @@ vocabularies:
       symbol: p\geq5
       properties: [p_geq_5]
       localization: {kind: inversion, at: [2, 3]}
+    - id: p_geq_7
+      label: primes ≥ 7 together (2, 3 and 5 inverted)
+      description: >-
+        The components at all primes $p\geq7$ together: for a finitely generated abelian group $A$, the group
+        $A\otimes\mathbb{Z}[1/30]$, which keeps the $p$-primary components for $p\geq7$ and makes a free summand
+        $\mathbb{Z}[1/30]$ (written $\mathbb{Z}$ in a value, with the mark $[1/30]$). Like `p_geq_5`, not a specialization of
+        `integral`. For $E_8$, whose homology has torsion at $2$, $3$ and $5$ only.
+      symbol: p\geq7
+      properties: [p_geq_7]
+      localization: {kind: inversion, at: [2, 3, 5]}
     - id: p_geq_11
       label: primes ≥ 11 together (2, 3, 5 and 7 inverted)
       description: >-
@@ -4003,6 +4013,18 @@ references:
       an unstable analogue at $p=2$ for the simplicial $BC_2$.
     read: >-
       Read as arXiv v1 (14 Apr 2026), pp. 1–4 and 10–12.
+  - id: MattisTubach2025
+    type: preprint
+    authors: [Klaus Mattis, Swann Tubach]
+    title: Nilpotence of η in étale motivic spectra
+    year: 2025
+    arxiv: '2511.09476'
+    contains: >-
+      In étale motivic homotopy theory $\eta$ is weakly nilpotent over every scheme (Theorem A), and Nishida's theorem holds: over an
+      étale locally étale bounded scheme every torsion map $S^{p,q}\to\mathbb{S}$ is weakly nilpotent, and nilpotent if the scheme is
+      étale bounded (Corollary 5.4).
+    read: >-
+      Read as arXiv v2 (9 Dec 2025), pp. 1–2 and 11–13.
   - id: Balderrama2021K1Local
     type: preprint
     authors: [William Balderrama]
@@ -4920,6 +4942,34 @@ references:
     pages: 535–559
     read: >-
       Read: Theorem 1.3 and the diagram (2.1) (p. 537), pp. 538–539, and (3.4) to (3.8) (p. 552). The proofs were not checked.
+  - id: BenderskyDavis1992
+    type: article
+    authors: [Martin Bendersky, Donald M. Davis]
+    title: 2-primary $v_1$-periodic homotopy groups of $\operatorname{SU}(n)$
+    year: 1992
+    venue: American Journal of Mathematics
+    volume: '114'
+    pages: 465–494
+    contains: >-
+      Theorem 1.1: for $n>2$ the group $v_1^{-1}\pi_{2k}(\operatorname{SU}(n))$ at 2, a cyclic group of order $2^{e(k,n)-d(k,n)}$ and, for even $n$, up to two summands $\mathbb{Z}/2$; of $v_1^{-1}\pi_{2k-1}(\operatorname{SU}(n))$ only the order. Here $e(k,n)$ is the least exponent of 2 in
+      $\sum_i(-1)^{i+j}\binom jii^k$, $n\leq j\leq k$, and $d(k,n)$ is 0 or 1. Proposition 2.2: the same groups of odd spheres. Proposition 5.2: for each $n$ and all $L$ from some unnamed bound on, the cyclic group of this order is a summand of the actual group $\pi_{2L}(\operatorname{SU}(n))$. Section 5: the 2-exponent of $\operatorname{SU}(n)$ is at least that of the periodic groups, with a table for $3\leq n\leq17$.
+    notation: >-
+      $v_1^{-1}\pi_i(X)$ is the direct limit of the groups $\pi_{i+2^{t+1}k}(X)$ over $k$, for a large $t$, along Adams maps of Moore spaces; it is a summand of some later group, not of $\pi_i(X)$. The first page gives the year of the volume as 1991.
+    read: >-
+      Read: all statements (pp. 465–470, 473, 482, 489–493). The proofs were read once and not checked.
+  - id: DavisSun2007
+    type: article
+    authors: [Donald M. Davis, Zhi-Wei Sun]
+    title: A number-theoretic approach to homotopy exponents of $\operatorname{SU}(n)$
+    year: 2007
+    venue: Journal of Pure and Applied Algebra
+    volume: '209'
+    pages: 57–69
+    arxiv: math/0508083
+    contains: >-
+      Theorem 1.1: for every prime $p$ and $n\geq2$ some $\pi_i(\operatorname{SU}(n))$ has an element of order $p^m$ with $m=n-1+\nu_p(\lfloor n/p\rfloor!)$. Section 4 treats $p=2$ and even $n$.
+    read: >-
+      Read in arXiv v5: pp. 1–8, 14 and 15.
   - id: Selick1978
     type: article
     authors: [Paul Selick]
@@ -5263,7 +5313,7 @@ references:
     notation: >-
       All spaces are localized at 2.
     read: >-
-      Read in a JSTOR scan of the journal version, pp. 65–68 and 108–110.
+      Read in a JSTOR scan of the journal version, pp. 65–70, 98–100 and 106–110.
   - id: Ravenel1984
     type: article
     authors: [Douglas C. Ravenel]
@@ -5481,7 +5531,7 @@ references:
     read: >-
       Read in the journal version, pp. 21–22, where §1 states the results on the stable stems $\pi^S_r$:
       Theorems 1.1–1.6 (image of the stable $J$-homomorphism $J:\pi_r(SO)\to\pi^S_r$ and the elements $\mu_r$).
-      Also §7, pp. 41–46, on the $e$-invariants, and pp. 53–56 (§11: Toda brackets, the numbers $m(t)$). The proofs of §§8–12 were not read; a correction appeared in Topology 7 (1968), 331 (not read).
+      Also §7, pp. 41–46, on the $e$-invariants, pp. 53–56 (§11: Toda brackets, the numbers $m(t)$), and pp. 65–69 of §12 (Lemma 12.5 to Proposition 12.17, as rendered). The proofs of §§8–12 were not checked; a correction appeared in Topology 7 (1968), 331 (not read).
   - id: KervaireMilnor1958
     type: incollection
     authors: [John W. Milnor, Michel A. Kervaire]
@@ -6780,7 +6830,7 @@ references:
       tables used Pontrjagin's erroneous $\pi_5(S^3)=0$, among them J. H. C. Whitehead's for $p=2$ (erratum
       `pontryagin_pi_5_s_3_zero`).
     read: >-
-      Read: p. 249 (a scan of parts I–V).
+      Read: pp. 249–250 (a scan of parts I–V).
   - id: Hopkins2002ICM
     type: incollection
     authors: [Michael J. Hopkins]
@@ -7965,6 +8015,119 @@ references:
     arxiv: '2612.21622'
     read: >-
       Read as arXiv v1 (14 December 2026): pp. 1–2.
+    proofs_unchecked: true
+  - id: MimuraNishidaToda1977
+    type: article
+    authors: [Mamoru Mimura, Goro Nishida, Hirosi Toda]
+    title: Mod $p$ decomposition of compact Lie groups
+    year: 1977
+    venue: Publications of the Research Institute for Mathematical Sciences
+    volume: '13'
+    pages: 627–680
+    doi: 10.2977/prims/1195189602
+    contains: >-
+      Theorem 8.1 (p. 668): the product decompositions of the exceptional groups at the primes where they have no torsion. Theorem 3.5 (p. 640): the same for $\operatorname{SU}(n)$. Propositions 6.3 and 6.6 (pp. 650, 654): the first homotopy groups of the factors.
+    notation: >-
+      $B_m^k(p)$ is a factor built from the spheres $S^{2m+1+jq}$, $0\leq j<k$, $q=2(p-1)$.
+    read: >-
+      Read: pp. 640, 648–651, 654, 668 and 677–679. The proofs were not followed in full.
+  - id: Hauschild1977Zerspaltung
+    type: article
+    authors: [H. Hauschild]
+    title: Zerspaltung äquivarianter Homotopiemengen
+    year: 1977
+    venue: Mathematische Annalen
+    volume: '230'
+    pages: 279–292
+    doi: 10.1007/BF01367581
+    contains: >-
+      Satz 3.4 (p. 282): for representations $V$, $W$ with $|V^H|=|W^H|$ for all $H$, the set $[S^V\wedge M,S^W\wedge Y^+]^G$ is a product over the orbit types of $V$. Satz 4.5 (p. 287): $[SV,SW]^G$ by degrees.
+    notation: >-
+      $|V|$ is the dimension, $SV$ the unit sphere of $V$ and $S^V$ the one-point compactification; $[A|B]^G_0$ are based classes, $[A|B]^G$ unbased ones. So the $S^{1+q\sigma}$ of the atlas is $SV$ for $V=2+q\sigma$.
+    read: >-
+      Read: pp. 279–289.
+  - id: Nakamura1975
+    type: article
+    authors: [Osamu Nakamura]
+    title: Some differentials in the mod 3 Adams spectral sequence
+    year: 1975
+    venue: Bulletin of Science and Engineering Division, University of the Ryukyus (Mathematics and Natural Sciences)
+    volume: '19'
+    pages: 1–25
+    contains: >-
+      The 3-primary stable stems: Table A (pp. 7–9) to stem 76, after May and Oka, and Table B (pp. 17–18, Theorem 3.19) for the stems 77 to 103.
+    notation: >-
+      Its $\lambda$ and $\mu$ are the $x_{68}$ and $x_{75}$ of the atlas.
+    read: >-
+      Read: Tables A and B, Theorem 3.19 and the remark on p. 18. The proofs of the differentials were not followed.
+  - id: Aubry1984
+    type: article
+    authors: [Marc Aubry]
+    title: Calculs de groupes d'homotopie stables de la sphère, par la suite spectrale d'Adams–Novikov
+    year: 1984
+    venue: Mathematische Zeitschrift
+    volume: '185'
+    pages: 45–91
+    doi: 10.1007/BF01214973
+    contains: >-
+      Théorème principal (p. 46): the 5-primary stable stems 1 to 759, in a table of generators (pp. 48–51), and for $p\geq5$ the $p$-primary part below the stem $3p^2q+4pq$, $q=2(p-1)$.
+    notation: >-
+      $\alpha_{t/2}$ and $\varphi$ have order $p^2$, $\alpha_{t/3}$ order $p^3$; the paper's $\beta_{5/5}$ stands only in products, as in $\alpha_1\beta_{5/5}$ (stem 205).
+    read: >-
+      Read: pp. 45–51, with the table. The proofs were not read.
+  - id: DavisTheriault2008
+    type: article
+    authors: [Donald M. Davis, Stephen D. Theriault]
+    title: Odd-primary homotopy exponents of compact simple Lie groups
+    year: 2008
+    venue: Geometry & Topology Monographs
+    volume: '13'
+    pages: 195–201
+    arxiv: math/0601441
+    doi: 10.2140/gtm.2008.13.195
+    contains: >-
+      Theorem 1.1 and Corollary 1.3 (pp. 195–196): bounds for $\operatorname{SU}(n)$, and the two cases where they meet. Table 1 (p. 198): the exceptional groups.
+    notation: >-
+      $\exp_p(X)=e$ means that $p^e$ is the largest order of a cyclic $p$-summand in the homotopy groups of $X$.
+    read: >-
+      Read as the arXiv version of the published paper: pp. 195–199.
+  - id: Mukai2008
+    type: article
+    authors: [Juno Mukai]
+    title: Determination of the order of the $P$-image by Toda brackets
+    year: 2008
+    venue: Geometry & Topology Monographs
+    volume: '13'
+    pages: 355–383
+    arxiv: '0904.1006'
+    doi: 10.2140/gtm.2008.13.355
+    contains: >-
+      Theorem 1 with Tables 1 and 2 (pp. 355–357): the 2-primary order of $[\iota_n,\alpha]$ for the generators $\alpha$ of the stems $k\leq24$ and $n\geq k+2$, by $n$ modulo $8$.
+    notation: >-
+      Its $P$ is Toda's $\Delta$, and $[\iota_n,\alpha]=P(E^{n+1}\alpha)$ up to sign ($E^{n-1}$ in the text of p. 355).
+    read: >-
+      Read as the arXiv version of the published paper: pp. 355–357. The proofs were not read.
+  - id: MiyauchiMukai2026
+    type: preprint
+    authors: [Toshiyuki Miyauchi, Juno Mukai]
+    title: Relations in the 24-th homotopy groups of spheres
+    year: 2026
+    arxiv: '2606.12046'
+    contains: >-
+      Theorem 1.1 (p. 1): $\langle\bar\nu,\sigma,\bar\nu\rangle=\langle\nu,\eta,\bar\sigma\rangle=\eta\eta^*\sigma$. Theorem 1.3 (p. 2): relations for $\bar\nu_6\omega_{14}$ and $\bar\nu_7\omega_{15}$.
+    read: >-
+      Read as arXiv v1 (10 June 2026): pp. 1–2.
+    proofs_unchecked: true
+  - id: Nishimura2026
+    type: preprint
+    authors: [Osamu Nishimura]
+    title: A fourfold Toda bracket that is not defined, although both threefold subbrackets contain zero
+    year: 2026
+    arxiv: '2611.29239'
+    contains: >-
+      Theorem A (p. 1): the stable bracket $\langle\nu^2,2,\eta^2,\nu\rangle$ is not defined. Theorem B (p. 2): the same unstably on $S^n$, $n\geq10$.
+    read: >-
+      Read as arXiv v1 (22 November 2026): pp. 1–3.
     proofs_unchecked: true
 rules:
   - id: morel_vanishing
@@ -10506,11 +10669,12 @@ map_rules:
     sketch: >-
       A section sends $f\colon S^{a-b}\to S^{p-q}$ to $f\wedge S^{b\sigma}$, followed by the inclusion
       $S^{(p-q)+b\sigma}\subset S^{p,q}$. It is a homomorphism, as the sum uses a trivial coordinate. Since the same holds one
-      degree higher, Bredon's exact sequence gives the kernel. Stably this is Bredon's splitting for $w\leq0$. The unstable
-      argument is ours (`research/c2-unstable-splitting.md`, §2).
+      degree higher, Bredon's exact sequence gives the kernel. Stably this is Bredon's splitting for $w\leq0$, unstably it is
+      a case of Hauschild's splitting theorem, in a form stated there without proof (Bemerkung 3.5 b)). The argument given here is ours (`research/c2-unstable-splitting.md`, §2).
     citations:
       - {ref: Bredon1968, locator: 'pp. 286–287', note: 'the exact sequence of the fixed point map φ for any G-space'}
       - {ref: Bredon1968, locator: '(11) (p. 291)', note: 'the stable statement: φ is onto and splits for k ≤ 0'}
+      - {ref: Hauschild1977Zerspaltung, locator: 'Satz 3.4 and Bemerkung 3.5 b) (p. 282)', role: original, note: 'the general splitting: take $V=W=b\sigma$, $M=S^{a-b}$, $Y=S^{(p-q)+(q-b)\sigma}$; the remark, that the base point of $Y$ need not be separate, is without proof'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -18559,6 +18723,7 @@ families:
     citations:
       - {ref: Bredon1968, locator: 'pp. 286–287', note: 'the exact sequence of the fixed point map'}
       - {ref: tomDieck1987, locator: 'II (4.11) (pp. 125–126)', note: 'the theorem for simply connected fixed points, which this continues'}
+      - {ref: Hauschild1977Zerspaltung, locator: 'Satz 4.5 a) (p. 287)', role: original, note: 'with $V=W=2+q\sigma$, whose unit sphere is $S^{1+q\sigma}$: the unbased classes are $\mathbb{Z}\times\mathbb{Z}$ as a set; the group structure and the degrees are our step'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -19956,7 +20121,7 @@ families:
     value:
       latex: '?'
       plain: '?'
-      bounds: {nonzero: true, note: 'nonzero: an element of 2-power order coming from the image of J (Mahowald 1982, Theorem 1.6)'}
+      bounds: {nonzero: true, note: 'nonzero: an element of 2-power order coming from the image of J (Mahowald 1982, Theorem 1.6; for the whole range by our own proof)'}
     statement: >-
       For $n\equiv3,5\pmod 8$, $n>3$, the group $\pi_{n+k}(S^n)$ is nonzero for every stem $k\ge n$. Where the atlas
       knows the group (Toda's tables up to stem 19) it is nonzero, as are the 2-primary groups of stems 20–33; elsewhere
@@ -19965,21 +20130,31 @@ families:
       Localized at 2, Mahowald compares the EHP spectral sequence with a stable EHP sequence built from stunted
       projective spaces and the image-of-J spectrum, after inverting $v_1$. Theorem 1.5 lifts the classes of
       $J_j(P^{2n})$ to $\pi_j(\Omega^{2n+1}S^{2n+1})$; for $n\equiv3,5\pmod 8$ the calculations of §7 show that these
-      groups are nonzero in every degree $j\ge n$.
+      groups are nonzero in every degree $j\ge n$. The range of Theorem 1.5 is too large, and the printed end of its proof
+      does not treat $n\le j\le2n-2$ for $n\ge11$ (erratum `mahowald_1982_theorem_1_5_range`). So the family does not rest on it alone: a
+      proof of ours for all $k\ge33$, which nobody has refereed, extends $[\iota_n,\iota_n]$ to a Moore space, composes with
+      powers of the Adams map and detects the result in the KO-homology of $\mathbb{RP}^{n-1}$
+      (`research/nonzero-groups-odd-spheres.md`); for $k\le32$ the groups are in the tables of the atlas.
     techniques:
       - {id: ehp_spectral_sequence, role: primary}
       - {id: bo_resolution, role: contributory}
     citations:
       - {ref: Mahowald1982, locator: 'Theorem 1.6 (p. 68)', note: 'π_{j+n}(S^n) ≠ 0 for all j ≥ n when n ≡ 3, 5 mod 8, n > 3 (2-local throughout the paper)'}
-      - {ref: Mahowald1982, locator: 'Theorem 1.5 (p. 68) and the paragraph after Theorem 1.6 (p. 69)', note: 'Theorem 1.6 follows from 1.5 and the calculations of §7 (the table after 7.9), not read in detail'}
+      - {ref: Mahowald1982, locator: 'Theorem 1.5 (p. 68) and the paragraph after Theorem 1.6 (p. 69)', note: 'the derivation of 1.6 from 1.5 and the table after 7.9; the range of 1.5 is too large, see the erratum'}
+      - {ref: Mahowald1982, locator: 'pp. 65–67 and Theorem 7.10 (p. 99)', role: confirmation, note: 'the Snaith maps to projective spaces, and the images of ν and σ; used in our proof'}
+      - {ref: Adams1966, locator: 'Lemma 12.5 to Proposition 12.17 (pp. 65–69)', role: confirmation, note: 'the Adams map and the elements μ, used in our proof'}
+      - {ref: BenderskyDavis1992, locator: 'Proposition 2.2 (pp. 468–469)', role: confirmation, note: 'the orders of the periodic groups, used in our proof'}
+      - {ref: Toda1962, locator: 'Lemmas 5.13 and 5.14 (pp. 48–49), Lemma 6.5 (p. 56), Corollary 3.7 (p. 31)', role: confirmation, note: 'σ‴ and μ₃, both of order 2, used in our proof'}
+      - {ref: IvanovMikhailovWu2016, locator: 'Introduction (v1, p. 1)', role: confirmation, note: 'for S⁵; they also name Mori, Corollary 5.12 (iv), a proof not read here'}
     verification:
       level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-04'
+      by: claude-opus-5-6
+      date: '2026-12-27'
       note: >-
-        Theorem 1.6 read on the page image (p. 68). The correction (Annals 120, 1984, 399) was not read. The theorem agrees
-        with every cell the atlas has on these spheres (integral $k\le19$, 2-primary $20\le k\le33$: all nonzero); the open
-        status of the groups is the atlas's.
+        Read as rendered: Mahowald, pp. 66–70, 98–100 and 106–108, and the correction of 1984, which does not name Theorems 1.5
+        and 1.6. The theorem agrees with every group the atlas has on these spheres (all $k\le32$, and the near-stable
+        groups up to $S^{83}$: all nonzero at 2). The second proof is ours. A further session read it step by step against the sources and
+        computed the KO-groups it needs in a second way; nobody outside the atlas has refereed it. The open status of the groups is the atlas's.
     added: '2026-12-04'
   - id: bh_eta_periodic_stem_0
     atlas: eta_periodic
@@ -30123,6 +30298,222 @@ tables:
       - {source: {s: 13, w: 2}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\pi^s_{11}', plain: 'Z/8 + Z/3 + pi^s_11'}}
       - {source: {s: 12, w: 0}, value: {latex: '\pi^s_{12}', plain: 'pi^s_12'}}
       - {source: {s: 13, w: 1}, value: {latex: '\pi^s_{12}', plain: 'pi^s_12'}}
+  - id: c2_unstable_above_groups
+    atlas: c2_unstable
+    title: Unstable $C_2$-groups with more signs in the source
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      Cells $\pi^{C_2}_{a,b}(S^{p,q})$ with $b=q+d$, $1\leq d\leq4$, $1\leq q\leq4$, and the cell $\pi^{C_2}_{5,3}(S^{3,3})$. Write $m=(a-b)-(p-q)$. For $a\leq2p-2$ the group is an extension of
+      $\pi_{a-b}(S^{p-q})\times_{\pi^s_m}\pi_m(C_d^q)$ by the cokernel of the map to $\pi^s_{m+1}$ one degree higher; $C_d^q$ is a finite spectrum with the cells $-d,\dots,-2,0,\dots,q-1$, made from
+      a stunted projective spectrum. If moreover $m\leq p-q-2$, the group is $\pi_m(C_d^q)$; for example $\pi^{C_2}_{a,2}(S^{p,1})\cong\pi^s_{a-p-1}$ for $p\geq4$, $p<a\leq2p-2$.
+      Outside that range there are single cells, and those that the Hopf maps $S^{3,2}\to S^{2,1}$, $S^{3,2}\to S^{2,2}$ and $S^{7,4}\to S^{4,2}$ give. The table holds the cells of the display window that no other item gives.
+    sketch: >-
+      Bredon's exact sequence of the fixed point map is compared with the one after suspension by trivial coordinates; the free parts agree. The groups $\pi_m(C_d^q)$, $q\leq4$, come from the attaching maps, which Steenrod operations detect.
+      Outside the range: the exact sequence of one sign coordinate, with the underlying classes from Toda's Chapter V. Extensions that are not settled are left out. Numbered proofs: `research/c2-unstable-splitting.md`, §§9 to 14; program: `scripts/tables/c2_unstable_above.py`.
+    techniques:
+      - {id: equivariant_obstruction_theory, role: primary}
+      - {id: hopf_fiber_sequences, role: contributory}
+    citations:
+      - {ref: Bredon1968, locator: 'pp. 286–287', note: 'the exact sequence of the fixed point map'}
+      - {ref: Toda1962, locator: 'Lemma 5.7, Propositions 5.1 to 5.11 and (5.3) to (5.11) (pp. 39–47)', note: 'the 2-primary groups, generators, composites and the Whitehead squares of ι_4, ι_5 and ι_6'}
+      - {ref: Paechter1956, locator: 'Tables (a) to (f) (pp. 249–250)', role: confirmation, note: 'the homotopy groups of Stiefel manifolds, which in the stable range are those of stunted projective spectra'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Our own argument, unrefereed; Toda pp. 39–50 and Paechter pp. 249–250 read as rendered. The same program gives 67 cells that other items have, and all agree; the finite spectra were checked against Ext and
+        against Paechter's tables (`tests/test_c2_unstable_above.py`).
+    added: '2026-12-27'
+    cells:
+      - {target: {p: 2, q: 1}, source: {a: 5, b: 3}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 2, q: 1}, source: {a: 6, b: 3}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 2, q: 1}, source: {a: 7, b: 3}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {p: 2, q: 1}, source: {a: 8, b: 3}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {p: 2, q: 1}, source: {a: 6, b: 4}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/6', plain: 'Z + Z/6'}}
+      - {target: {p: 3, q: 1}, source: {a: 4, b: 2}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 3, q: 1}, source: {a: 5, b: 2}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 3, q: 1}, source: {a: 6, b: 2}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 3, q: 1}, source: {a: 7, b: 2}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {p: 3, q: 1}, source: {a: 8, b: 2}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {p: 3, q: 1}, source: {a: 5, b: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 3, q: 1}, source: {a: 5, b: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {p: 4, q: 1}, source: {a: 5, b: 2}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 4, q: 1}, source: {a: 6, b: 2}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 4, q: 1}, source: {a: 7, b: 2}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 4, q: 1}, source: {a: 8, b: 2}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z + Z/12 + Z/2'}}
+      - {target: {p: 4, q: 1}, source: {a: 9, b: 2}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {p: 4, q: 1}, source: {a: 6, b: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 5, q: 1}, source: {a: 6, b: 2}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 5, q: 1}, source: {a: 7, b: 2}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 5, q: 1}, source: {a: 8, b: 2}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 5, q: 1}, source: {a: 9, b: 2}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/24', plain: 'Z + Z/24'}}
+      - {target: {p: 5, q: 1}, source: {a: 10, b: 2}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 5, q: 1}, source: {a: 7, b: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 5, q: 1}, source: {a: 8, b: 3}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}
+      - {target: {p: 5, q: 1}, source: {a: 8, b: 4}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 6, q: 1}, source: {a: 7, b: 2}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 6, q: 1}, source: {a: 8, b: 2}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 6, q: 1}, source: {a: 9, b: 2}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 6, q: 1}, source: {a: 10, b: 2}, value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}}
+      - {target: {p: 6, q: 1}, source: {a: 11, b: 2}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 6, q: 1}, source: {a: 8, b: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 6, q: 1}, source: {a: 9, b: 3}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}
+      - {target: {p: 6, q: 1}, source: {a: 10, b: 3}, value: {latex: '0', plain: '0'}}
+      - {target: {p: 6, q: 1}, source: {a: 9, b: 4}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 6, q: 1}, source: {a: 10, b: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {p: 6, q: 1}, source: {a: 10, b: 5}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 7, q: 1}, source: {a: 8, b: 2}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 7, q: 1}, source: {a: 9, b: 2}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 7, q: 1}, source: {a: 10, b: 2}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 7, q: 1}, source: {a: 11, b: 2}, value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}}
+      - {target: {p: 7, q: 1}, source: {a: 12, b: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {p: 7, q: 1}, source: {a: 9, b: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 7, q: 1}, source: {a: 10, b: 3}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}
+      - {target: {p: 7, q: 1}, source: {a: 11, b: 3}, value: {latex: '0', plain: '0'}}
+      - {target: {p: 7, q: 1}, source: {a: 12, b: 3}, value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}}
+      - {target: {p: 7, q: 1}, source: {a: 13, b: 3}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 7, q: 1}, source: {a: 10, b: 4}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 7, q: 1}, source: {a: 11, b: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {p: 7, q: 1}, source: {a: 12, b: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {p: 7, q: 1}, source: {a: 13, b: 4}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {p: 7, q: 1}, source: {a: 11, b: 5}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 7, q: 1}, source: {a: 12, b: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {p: 7, q: 1}, source: {a: 13, b: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {p: 8, q: 1}, source: {a: 9, b: 2}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 8, q: 1}, source: {a: 10, b: 2}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 8, q: 1}, source: {a: 11, b: 2}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 8, q: 1}, source: {a: 12, b: 2}, value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}}
+      - {target: {p: 8, q: 1}, source: {a: 13, b: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {p: 8, q: 1}, source: {a: 10, b: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 8, q: 1}, source: {a: 11, b: 3}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}
+      - {target: {p: 8, q: 1}, source: {a: 12, b: 3}, value: {latex: '0', plain: '0'}}
+      - {target: {p: 8, q: 1}, source: {a: 13, b: 3}, value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}}
+      - {target: {p: 8, q: 1}, source: {a: 14, b: 3}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 8, q: 1}, source: {a: 11, b: 4}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 8, q: 1}, source: {a: 12, b: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {p: 8, q: 1}, source: {a: 13, b: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {p: 8, q: 1}, source: {a: 14, b: 4}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {p: 8, q: 1}, source: {a: 12, b: 5}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 8, q: 1}, source: {a: 13, b: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {p: 8, q: 1}, source: {a: 14, b: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {p: 2, q: 2}, source: {a: 4, b: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 2, q: 2}, source: {a: 5, b: 3}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 2, q: 2}, source: {a: 6, b: 3}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 2, q: 2}, source: {a: 7, b: 3}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {p: 2, q: 2}, source: {a: 5, b: 4}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 2, q: 2}, source: {a: 6, b: 4}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/6', plain: 'Z + Z/6'}}
+      - {target: {p: 3, q: 2}, source: {a: 4, b: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 3, q: 2}, source: {a: 5, b: 3}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 3, q: 2}, source: {a: 6, b: 3}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 3, q: 2}, source: {a: 7, b: 3}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {p: 3, q: 2}, source: {a: 8, b: 3}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {p: 3, q: 2}, source: {a: 5, b: 4}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 3, q: 2}, source: {a: 6, b: 4}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/6', plain: 'Z + Z/6'}}
+      - {target: {p: 4, q: 2}, source: {a: 6, b: 3}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z + Z/2'}}
+      - {target: {p: 4, q: 2}, source: {a: 7, b: 3}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {p: 4, q: 2}, source: {a: 8, b: 3}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
+      - {target: {p: 4, q: 2}, source: {a: 9, b: 3}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/24\oplus\mathbb{Z}/12\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z + Z/24 + Z/12 + Z/4 + Z/2'}}
+      - {target: {p: 4, q: 2}, source: {a: 7, b: 4}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}\oplus\mathbb{Z}\oplus\mathbb{Z}/6', plain: 'Z + Z + Z + Z/6'}}
+      - {target: {p: 5, q: 2}, source: {a: 7, b: 3}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 5, q: 2}, source: {a: 8, b: 3}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {p: 5, q: 2}, source: {a: 9, b: 3}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + (Z/2)^2'}}
+      - {target: {p: 5, q: 2}, source: {a: 10, b: 3}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/4 + Z/2'}}
+      - {target: {p: 5, q: 2}, source: {a: 8, b: 4}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/12', plain: 'Z + Z/12'}}
+      - {target: {p: 6, q: 2}, source: {a: 8, b: 3}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 6, q: 2}, source: {a: 9, b: 3}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 6, q: 2}, source: {a: 10, b: 3}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z + Z/24 + Z/2'}}
+      - {target: {p: 6, q: 2}, source: {a: 11, b: 3}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/4 + Z/2'}}
+      - {target: {p: 6, q: 2}, source: {a: 9, b: 4}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/12', plain: 'Z + Z/12'}}
+      - {target: {p: 6, q: 2}, source: {a: 10, b: 4}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 6, q: 2}, source: {a: 10, b: 5}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 7, q: 2}, source: {a: 9, b: 3}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 7, q: 2}, source: {a: 10, b: 3}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 7, q: 2}, source: {a: 11, b: 3}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {p: 7, q: 2}, source: {a: 12, b: 3}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {p: 7, q: 2}, source: {a: 10, b: 4}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/12', plain: 'Z + Z/12'}}
+      - {target: {p: 7, q: 2}, source: {a: 11, b: 4}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 7, q: 2}, source: {a: 12, b: 4}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {p: 7, q: 2}, source: {a: 13, b: 4}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + (Z/2)^2'}}
+      - {target: {p: 7, q: 2}, source: {a: 11, b: 5}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 7, q: 2}, source: {a: 12, b: 5}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 7, q: 2}, source: {a: 13, b: 5}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {p: 7, q: 2}, source: {a: 12, b: 6}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 7, q: 2}, source: {a: 13, b: 6}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 8, q: 2}, source: {a: 10, b: 3}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 8, q: 2}, source: {a: 11, b: 3}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 8, q: 2}, source: {a: 12, b: 3}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {p: 8, q: 2}, source: {a: 13, b: 3}, value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}}
+      - {target: {p: 8, q: 2}, source: {a: 11, b: 4}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/12', plain: 'Z + Z/12'}}
+      - {target: {p: 8, q: 2}, source: {a: 12, b: 4}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 8, q: 2}, source: {a: 13, b: 4}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {p: 8, q: 2}, source: {a: 14, b: 4}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {p: 8, q: 2}, source: {a: 12, b: 5}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 8, q: 2}, source: {a: 13, b: 5}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 8, q: 2}, source: {a: 14, b: 5}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {p: 8, q: 2}, source: {a: 13, b: 6}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 8, q: 2}, source: {a: 14, b: 6}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 3, q: 3}, source: {a: 5, b: 3}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 3, q: 3}, source: {a: 5, b: 4}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 4, q: 3}, source: {a: 5, b: 4}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 4, q: 3}, source: {a: 6, b: 4}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 4, q: 3}, source: {a: 6, b: 5}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 5, q: 3}, source: {a: 7, b: 4}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 5, q: 3}, source: {a: 8, b: 4}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {p: 5, q: 3}, source: {a: 8, b: 5}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/12', plain: 'Z + Z/12'}}
+      - {target: {p: 6, q: 3}, source: {a: 9, b: 4}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {p: 6, q: 3}, source: {a: 10, b: 4}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4', plain: 'Z/24 + Z/4'}}
+      - {target: {p: 6, q: 3}, source: {a: 10, b: 5}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 7, q: 3}, source: {a: 10, b: 4}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 7, q: 3}, source: {a: 11, b: 4}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/24\oplus\mathbb{Z}/4', plain: 'Z + Z/24 + Z/4'}}
+      - {target: {p: 7, q: 3}, source: {a: 12, b: 4}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {p: 7, q: 3}, source: {a: 11, b: 5}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 7, q: 3}, source: {a: 12, b: 5}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/24\oplus\mathbb{Z}/4', plain: 'Z + Z/24 + Z/4'}}
+      - {target: {p: 7, q: 3}, source: {a: 13, b: 5}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
+      - {target: {p: 7, q: 3}, source: {a: 12, b: 6}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 7, q: 3}, source: {a: 13, b: 6}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/24\oplus\mathbb{Z}/4', plain: 'Z + Z/24 + Z/4'}}
+      - {target: {p: 7, q: 3}, source: {a: 13, b: 7}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 8, q: 3}, source: {a: 11, b: 4}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 8, q: 3}, source: {a: 12, b: 4}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4', plain: 'Z/24 + Z/4'}}
+      - {target: {p: 8, q: 3}, source: {a: 13, b: 4}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {p: 8, q: 3}, source: {a: 12, b: 5}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 8, q: 3}, source: {a: 13, b: 5}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4', plain: 'Z/24 + Z/4'}}
+      - {target: {p: 8, q: 3}, source: {a: 14, b: 5}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/4 + (Z/2)^2'}}
+      - {target: {p: 8, q: 3}, source: {a: 13, b: 6}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 8, q: 3}, source: {a: 14, b: 6}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4', plain: 'Z/24 + Z/4'}}
+      - {target: {p: 8, q: 3}, source: {a: 14, b: 7}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 4, q: 4}, source: {a: 6, b: 5}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 5, q: 4}, source: {a: 6, b: 5}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 5, q: 4}, source: {a: 7, b: 5}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 5, q: 4}, source: {a: 8, b: 5}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 5, q: 4}, source: {a: 7, b: 6}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 5, q: 4}, source: {a: 8, b: 6}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}
+      - {target: {p: 5, q: 4}, source: {a: 8, b: 7}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 6, q: 4}, source: {a: 8, b: 5}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 6, q: 4}, source: {a: 9, b: 5}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 6, q: 4}, source: {a: 10, b: 5}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z + Z/8 + Z/2'}}
+      - {target: {p: 6, q: 4}, source: {a: 9, b: 6}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/12', plain: 'Z + Z/12'}}
+      - {target: {p: 6, q: 4}, source: {a: 10, b: 6}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 6, q: 4}, source: {a: 10, b: 7}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 7, q: 4}, source: {a: 10, b: 5}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 7, q: 4}, source: {a: 11, b: 5}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/24\oplus\mathbb{Z}/4', plain: 'Z + Z/24 + Z/4'}}
+      - {target: {p: 7, q: 4}, source: {a: 12, b: 5}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {p: 7, q: 4}, source: {a: 11, b: 6}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 7, q: 4}, source: {a: 12, b: 6}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/24\oplus\mathbb{Z}/4', plain: 'Z + Z/24 + Z/4'}}
+      - {target: {p: 7, q: 4}, source: {a: 13, b: 6}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
+      - {target: {p: 7, q: 4}, source: {a: 12, b: 7}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 7, q: 4}, source: {a: 13, b: 7}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/24\oplus\mathbb{Z}/4', plain: 'Z + Z/24 + Z/4'}}
+      - {target: {p: 7, q: 4}, source: {a: 13, b: 8}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 8, q: 4}, source: {a: 12, b: 5}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}\oplus\mathbb{Z}/24\oplus\mathbb{Z}/4', plain: 'Z + Z + Z/24 + Z/4'}}
+      - {target: {p: 8, q: 4}, source: {a: 13, b: 5}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {p: 8, q: 4}, source: {a: 13, b: 6}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}\oplus\mathbb{Z}/24\oplus\mathbb{Z}/4', plain: 'Z + Z + Z/24 + Z/4'}}
+      - {target: {p: 8, q: 4}, source: {a: 14, b: 6}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/4 + (Z/2)^4'}}
+      - {target: {p: 8, q: 4}, source: {a: 14, b: 7}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}\oplus\mathbb{Z}/24\oplus\mathbb{Z}/4', plain: 'Z + Z + Z/24 + Z/4'}}
   - id: c2_stems_adams_8_11
     atlas: c2_stable
     title: $C_2$-equivariant stable stems 15–24, coweights 8 to 11
@@ -31233,7 +31624,7 @@ tables:
       - {id: adams_spectral_sequence, role: primary}
       - {id: ehp_spectral_sequence, role: contributory}
     citations:
-      - {ref: Baer2026, locator: 'data set (Zenodo 10.5281/zenodo.22820890, v1.0.0), charts/data/E8_76.csv; section "Higher differentials"', note: 'the last page with the products by $h_0$ and the suspension; the paper rules out $d_r$, $r>8$, in the first 50 stems by work not all of whose details its author has verified, so (2) does not use this'}
+      - {ref: Baer2026, locator: 'data set (Zenodo 10.5281/zenodo.22820890, v1.0.0), charts/data/E8_76.csv; paper/lambda.tex there, section "Higher differentials" (not in arXiv v1)', note: 'the last page with the products by $h_0$ and the suspension; the paper rules out $d_r$, $r>8$, in the first 50 stems by work not all of whose details its author has verified, so (2) does not use this'}
       - {ref: Baer2026, locator: 'Tables 2 to 5 (v1, pp. 14–17)', note: 'the orders: they agree'}
       - {ref: Ravenel2003, locator: '3.3.1–3.3.6 (pp. 77–78)', note: 'the homology of $\Lambda(n)$ is the $E_2$-term of a spectral sequence converging to the 2-component of $\pi_*(S^n)$'}
       - {ref: IsaksenWangXu2020PNAS, locator: 'Table 1 (v1, pp. 3–5)', note: 'the stable stems 35 and 43'}
@@ -31270,6 +31661,69 @@ tables:
       - {target: {n: 35}, source: {i: 79}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
       - {target: {n: 38}, source: {i: 82}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: 'Z/8 + Z/16'}}
       - {target: {n: 7}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+  - id: unstable_compared_groups_stems_34_49
+    atlas: classical_unstable
+    title: 2-primary groups from comparing spheres, stems 34 to 49
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      **2-primary components, not the integral groups:** $\pi_{n+s}(S^n)\otimes\mathbb{Z}_{(2)}$ for 32 pairs $(n,s)$ with $34\le s\le49$, $2\le n\le43$. Baer's last page of the unstable Adams spectral sequence leaves two groups for 28 of them and three for $\pi_{47}(S^{11})$. The exponent of $S^3$, or the suspension to or from a group that is known, leaves one; three are groups of $S^3$ carried to $S^2$. This is our conclusion, and nobody outside has refereed it.
+    sketch: >-
+      Notation as in `unstable_last_page_groups_stems_36_45`: $F^f$ is the Adams filtration of the group $G$, and $h_0$ on the last page shows doubling up to higher filtration. **(1) $S^3$.** No element of $\pi_*(S^3)$ has order 8 (James). So $\pi_{44}(S^3)$ and $\pi_{48}(S^3)$ are not the candidates with $\mathbb{Z}/8$. The Hopf bundle carries them and $\pi_{36}(S^3)$ to $S^2$. **(2) Stems 37, 38, 43, 45, 49, the stable group.** A second candidate needs an element $2x$ in the top part of $G$ which $h_0$ does not show. The suspension takes that part to classes of the stable group that are not divisible by 2: in the stem 43 to a generator of $\mathbb{Z}/8$, in the stems 37 and 49 into $(\mathbb{Z}/2)^2$, in the stem 38 to the class of filtration 6 in $\mathbb{Z}/2\oplus\mathbb{Z}/4$. In the stem 45, $n=9$, it takes that part one-to-one to the stable group, but $x$ itself to an element of order at most 2. So there is no such $x$. **(3) Stem 44, $n=19,21,30,34$.** A generator of $\pi_{61}(S^{17})\cong\mathbb{Z}/8$ goes to an element of order 8 in $G$ and on to a generator of the stable $\mathbb{Z}/8$. So $G$ is $\mathbb{Z}/8$ plus the kernel, which $h_0$ determines. **(4) Stems 36 and 37, $n\le21$.** The classes whose doubles are in question come from elements of order 2 on $S^7$, $S^9$ or $S^{10}$; for $\pi_{46}(S^9)$ and $\pi_{46}(S^{10})$ a hidden double would stay nonzero on the next sphere, where all doubles are 0. **(5) No differential after $d_8$.** Every target that the degrees allow stays nonzero in a last page of the known order: under the suspension in the stable stem or under James's map $H$ in the stems 25 to 27, 42 and 43; or its sources carry no such differential: in the stem 45 they come from $S^{17}$, where there is no target, and for $\pi_{48}(S^3)$ the source is the product of an element of $\pi_{28}(S^3)$ and $\bar\kappa$, or $h_0$ times it. The steps cell by cell: `research/unstable-groups-plan.md` §8.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+      - {id: ehp_spectral_sequence, role: primary}
+      - {id: hopf_fiber_sequences, role: contributory}
+    citations:
+      - {ref: Baer2026, locator: 'data set (Zenodo 10.5281/zenodo.22820890, v1.0.0), charts/data/E8_76.csv', note: 'the last page with $h_0$, the suspension and $H$; one product from data/compositions.csv'}
+      - {ref: Baer2026, locator: 'Propositions 2.1 and 2.2 (v1, pp. 3–4)', note: 'that these maps and the products respect the differentials. The map to $\mathbb{S}/2$ (Theorem 2.5, p. 4, with a sketch of a proof) is not used in our steps, but in the source for some of $d_2$ to $d_8$'}
+      - {ref: James1957, locator: 'Corollary 1.22 (p. 80)', note: 'for $n$ even $\pi_*(S^{n+1})$ has no element of order $2^{n+1}$; here $n=2$'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Table 1 (v1, pp. 3–5)', note: 'the stable stems'}
+      - {ref: Hatcher2002, locator: Example 4.51, note: '$\pi_i(S^3)\cong\pi_i(S^2)$, $i\ge3$'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        James's corollary was read on the page. A program (`scripts/tables/unstable_comparison.py`; a test repeats it from saved pages) tried all choices of the unknown doublings, kept those for which a homomorphism with the published suspension exists, and found in each place the group that the argument gives; in 19 other places with two candidates, where the atlas has the group from another source, the comparison with the stable group leaves exactly that one. A second reading by another instance of Claude (2026-12-27), with a program of its own that compares all spheres of a stem at once and without knowing the results, found the same 32 groups. In the stems 1 to 32, with all unstable groups of the stem withheld, that program found the known group in 306 of 403 places, left it among several in 97 and contradicted it in none. The data rest on a program by the author of an unrefereed preprint; its proofs were not checked, and it was not rerun.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 2}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}, note: '$\pi_{36}(S^3)$, table `stem_33_low_spheres` (Oda 1979)'}
+      - {target: {n: 10}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
+      - {target: {n: 11}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 9}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 10}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 11}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 21}, source: {i: 58}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: 'Z/2 + Z/8'}}
+      - {target: {n: 30}, source: {i: 67}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
+      - {target: {n: 31}, source: {i: 68}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 32}, source: {i: 69}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 30}, source: {i: 68}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^2 + Z/4 + Z/16'}}
+      - {target: {n: 31}, source: {i: 69}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^2 + Z/4 + Z/16'}}
+      - {target: {n: 32}, source: {i: 70}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/16)^{2}', plain: '(Z/2)^2 + Z/4 + (Z/16)^2'}}
+      - {target: {n: 33}, source: {i: 71}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^2 + Z/4 + Z/16'}}
+      - {target: {n: 3}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
+      - {target: {n: 2}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
+      - {target: {n: 15}, source: {i: 58}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: 'Z/2 + Z/8'}}
+      - {target: {n: 16}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 17}, source: {i: 60}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: 'Z/2 + Z/8'}}
+      - {target: {n: 35}, source: {i: 78}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 37}, source: {i: 80}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 19}, source: {i: 63}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 21}, source: {i: 65}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 30}, source: {i: 74}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/32', plain: 'Z/8 + Z/32'}}
+      - {target: {n: 34}, source: {i: 78}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
+      - {target: {n: 9}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}}
+      - {target: {n: 3}, source: {i: 48}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: 'Z/2 + Z/4'}}
+      - {target: {n: 2}, source: {i: 48}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: 'Z/2 + Z/4'}}
+      - {target: {n: 37}, source: {i: 86}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 38}, source: {i: 87}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 42}, source: {i: 91}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
+      - {target: {n: 43}, source: {i: 92}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
   - id: baer_orders_narrowed_stems_36_50
     atlas: classical_unstable
     title: Twelve narrower orders of 2-primary groups in the stems 36 to 50
@@ -31318,7 +31772,7 @@ tables:
     regime: unstable
     status: open_unknown
     statement: >-
-      The order of the 2-primary component of $\pi_{n+s}(S^n)$ for $33\le s\le50$ and $2\le n\le45$ below the stable range, exactly or between two powers of 2. The source gives the orders and not the groups. The ranges are the source's own; table `baer_orders_narrowed_stems_36_50` narrows twelve of them. Left out are the groups that the atlas has (stem 33 for $n\le9$ and $n\ge28$, those of order 2, table `baer_order_two_stems_36_48`, the 25 that the last page forces, table `unstable_last_page_groups_stems_36_45`, and the last ones before the stable range, tables `thomeier_near_stable_stems_34_89` and `near_stable_groups_stems_35_87`) and those that contain a $\mathbb{Z}$, of which the source gives no order.
+      The order of the 2-primary component of $\pi_{n+s}(S^n)$ for $33\le s\le50$ and $2\le n\le45$ below the stable range, exactly or between two powers of 2. The source gives the orders and not the groups. The ranges are the source's own; table `baer_orders_narrowed_stems_36_50` narrows twelve of them. Left out are the groups that the atlas has (stem 33 for $n\le9$ and $n\ge28$, those of order 2, table `baer_order_two_stems_36_48`, the 25 that the last page forces, table `unstable_last_page_groups_stems_36_45`, the 32 found by comparing spheres, table `unstable_compared_groups_stems_34_49`, and the last ones before the stable range, tables `thomeier_near_stable_stems_34_89` and `near_stable_groups_stems_35_87`) and those that contain a $\mathbb{Z}$, of which the source gives no order.
     sketch: >-
       A computer proof: a program finds differentials of the unstable Adams spectral sequence from those of the stable one for the sphere and for $S/2$ (Isaksen–Wang–Xu, Lin–Wang–Xu; assumed as published, to stem 80), by the maps of the EHP sequence and the Leibniz rule. Where differentials stay open, the order is known only between two bounds.
     techniques:
@@ -31353,7 +31807,6 @@ tables:
       - {target: {n: 25}, source: {i: 58}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
       - {target: {n: 26}, source: {i: 59}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 27}, source: {i: 60}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
-      - {target: {n: 2}, source: {i: 36}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
       - {target: {n: 3}, source: {i: 37}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 4}, source: {i: 38}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
       - {target: {n: 5}, source: {i: 39}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
@@ -31425,8 +31878,6 @@ tables:
       - {target: {n: 6}, source: {i: 42}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 6}}}}
       - {target: {n: 7}, source: {i: 43}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 1, log_max: 2}}}}
       - {target: {n: 8}, source: {i: 44}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 5}}}}
-      - {target: {n: 10}, source: {i: 46}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
-      - {target: {n: 11}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 12}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 13}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 14}, source: {i: 50}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
@@ -31447,9 +31898,6 @@ tables:
       - {target: {n: 5}, source: {i: 42}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 6}, source: {i: 43}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 8}, source: {i: 45}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 12}}}}
-      - {target: {n: 9}, source: {i: 46}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
-      - {target: {n: 10}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
-      - {target: {n: 11}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 12}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
       - {target: {n: 13}, source: {i: 50}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 14}, source: {i: 51}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 5}}}}
@@ -31459,16 +31907,12 @@ tables:
       - {target: {n: 18}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 19}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 20}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
-      - {target: {n: 21}, source: {i: 58}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 24}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 25}, source: {i: 62}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
       - {target: {n: 26}, source: {i: 63}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
       - {target: {n: 27}, source: {i: 64}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 28}, source: {i: 65}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 29}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
-      - {target: {n: 30}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
-      - {target: {n: 31}, source: {i: 68}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
-      - {target: {n: 32}, source: {i: 69}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 33}, source: {i: 70}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
       - {target: {n: 34}, source: {i: 71}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
       - {target: {n: 35}, source: {i: 72}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
@@ -31498,10 +31942,6 @@ tables:
       - {target: {n: 26}, source: {i: 64}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
       - {target: {n: 27}, source: {i: 65}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
       - {target: {n: 28}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 10}}}}
-      - {target: {n: 30}, source: {i: 68}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
-      - {target: {n: 31}, source: {i: 69}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
-      - {target: {n: 32}, source: {i: 70}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
-      - {target: {n: 33}, source: {i: 71}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 4}, source: {i: 43}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 4}}}}
       - {target: {n: 5}, source: {i: 44}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 6}, source: {i: 45}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
@@ -31567,7 +32007,6 @@ tables:
       - {target: {n: 34}, source: {i: 74}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
       - {target: {n: 35}, source: {i: 75}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 2}, source: {i: 43}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
-      - {target: {n: 3}, source: {i: 44}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 4}, source: {i: 45}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
       - {target: {n: 5}, source: {i: 46}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
       - {target: {n: 6}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 8}}}}
@@ -31600,7 +32039,6 @@ tables:
       - {target: {n: 33}, source: {i: 74}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
       - {target: {n: 34}, source: {i: 75}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 35}, source: {i: 76}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
-      - {target: {n: 2}, source: {i: 44}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 3}, source: {i: 45}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
       - {target: {n: 4}, source: {i: 46}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 16, log_max: 16}}}}
       - {target: {n: 5}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
@@ -31647,9 +32085,6 @@ tables:
       - {target: {n: 12}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 12}}}}
       - {target: {n: 13}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 6}}}}
       - {target: {n: 14}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 8}}}}
-      - {target: {n: 15}, source: {i: 58}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
-      - {target: {n: 16}, source: {i: 59}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
-      - {target: {n: 17}, source: {i: 60}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 18}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 19}, source: {i: 62}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 20}, source: {i: 63}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
@@ -31663,7 +32098,6 @@ tables:
       - {target: {n: 28}, source: {i: 71}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 9}}}}
       - {target: {n: 29}, source: {i: 72}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 30}, source: {i: 73}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
-      - {target: {n: 35}, source: {i: 78}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 2}, source: {i: 46}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 3}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 4}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 14}}}}
@@ -31677,9 +32111,7 @@ tables:
       - {target: {n: 13}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 14}, source: {i: 58}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
       - {target: {n: 18}, source: {i: 62}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
-      - {target: {n: 19}, source: {i: 63}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 20}, source: {i: 64}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
-      - {target: {n: 21}, source: {i: 65}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 22}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 11}}}}
       - {target: {n: 23}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 6}}}}
       - {target: {n: 24}, source: {i: 68}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 8}}}}
@@ -31688,15 +32120,11 @@ tables:
       - {target: {n: 27}, source: {i: 71}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 28}, source: {i: 72}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
       - {target: {n: 29}, source: {i: 73}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
-      - {target: {n: 30}, source: {i: 74}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
-      - {target: {n: 34}, source: {i: 78}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
       - {target: {n: 2}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
-      - {target: {n: 3}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
       - {target: {n: 4}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 13}}}}
       - {target: {n: 5}, source: {i: 50}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 6}, source: {i: 51}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 2, log_max: 3}}}}
       - {target: {n: 8}, source: {i: 53}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 13}}}}
-      - {target: {n: 9}, source: {i: 54}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 10}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
       - {target: {n: 11}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 5}}}}
       - {target: {n: 12}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 10}}}}
@@ -31723,7 +32151,6 @@ tables:
       - {target: {n: 33}, source: {i: 78}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
       - {target: {n: 34}, source: {i: 79}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
       - {target: {n: 35}, source: {i: 80}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
-      - {target: {n: 2}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
       - {target: {n: 4}, source: {i: 50}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
       - {target: {n: 5}, source: {i: 51}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 6}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 5}}}}
@@ -31892,7 +32319,6 @@ tables:
       - {target: {n: 36}, source: {i: 78}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 11}}}}
       - {target: {n: 37}, source: {i: 79}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 36}, source: {i: 79}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
-      - {target: {n: 37}, source: {i: 80}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 38}, source: {i: 81}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 36}, source: {i: 80}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 37}, source: {i: 81}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
@@ -31923,13 +32349,9 @@ tables:
       - {target: {n: 42}, source: {i: 90}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
       - {target: {n: 43}, source: {i: 91}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 36}, source: {i: 85}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
-      - {target: {n: 37}, source: {i: 86}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
-      - {target: {n: 38}, source: {i: 87}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 39}, source: {i: 88}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
       - {target: {n: 40}, source: {i: 89}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 41}, source: {i: 90}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
-      - {target: {n: 42}, source: {i: 91}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
-      - {target: {n: 43}, source: {i: 92}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
       - {target: {n: 36}, source: {i: 86}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 14}}}}
       - {target: {n: 37}, source: {i: 87}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 38}, source: {i: 88}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
@@ -32393,7 +32815,7 @@ tables:
       $\pi^s_k$ for $91\le k\le106$, $k\neq101$: the elements of Ravenel's Table A3.4 (3-primary stable homotopy
       without the image of $J$; order 3 unless indicated, $x_{93}$ of order 9) plus the 3-component of the image of
       $J$, $\mathbb{Z}/3^{m+1}$ in stem $4t-1$ with $t=s\cdot3^m$, $3\nmid s$. The sum is the atlas's step. Stem 101 is
-      left out (Table A3.4 and Theorem 7.5.3 differ there), and so are 107 and 108, which the table lists beyond the
+      left out (Table A3.4 and Theorem 7.5.3 differ there; see `nakamura_1975_three_primary_stem_101`), and so are 107 and 108, which the table lists beyond the
       end of Theorem 7.5.3. The 2-primary parts of these stems are not known to the atlas, so no integral value
       follows.
     sketch: >-
@@ -32407,6 +32829,7 @@ tables:
       - {ref: Ravenel2003, locator: 'Appendix 3, p. 366, the omitted v₁-periodic summands Z/(p^{m+1}) in stem (2p−2)t − 1, t = s·p^m', note: 'the image of J at p = 3, added by the atlas'}
       - {ref: Ravenel2003, locator: 'Theorem 1.1.13 (p. 5)', note: 'im J is a cyclic direct summand in stem 4k − 1 whose 3-component is Z_(3)/(3k)'}
       - {ref: Ravenel2003, locator: 'Theorem 7.5.3, list O (pp. 278–279)', note: 'the computation behind the table; agrees with it in stems 91–100 and 102–106'}
+      - {ref: Nakamura1975, locator: 'Table B (pp. 17–18), stems 91 to 103', role: confirmation, note: 'the same groups, from the mod 3 Adams spectral sequence'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -32432,6 +32855,34 @@ tables:
       - {source: {k: 104}, value: {latex: '\mathbb{Z}/3', plain: Z/3}, note: '3-primary component only. α₁β₁²γ₂'}
       - {source: {k: 105}, value: {latex: '0', plain: '0'}, note: '3-primary component only. Nothing in Table A3.4; no im J'}
       - {source: {k: 106}, value: {latex: '\mathbb{Z}/3', plain: Z/3}, note: '3-primary component only. x₁₀₆ = β₇ ± β₉/₉'}
+    localization: {kind: completion, at: 3}
+  - id: nakamura_1975_three_primary_stem_101
+    atlas: classical_stable
+    title: '3-primary stable stem 101 (Nakamura 1975)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    statement: >-
+      **3-primary component only (completed at 3); not the integral group.** The 3-primary part of $\pi^s_{101}$ is $(\mathbb{Z}/3)^2$, computed by Nakamura with the
+      mod 3 Adams spectral sequence. Ravenel's Table A3.4 has the same two elements of order 3, $\beta_1^2\gamma_2$ and $\beta_1^2x_{81}$; the list in his Theorem 7.5.3 leaves out the first (erratum `ravenel_2003_theorem_7_5_3_stem_101`).
+      Our computation of the Adams–Novikov spectral sequence agrees with Nakamura (`research/odd-primes.md`, §3).
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: Nakamura1975, locator: 'Table B (p. 18), $t-s=101$; Theorem 3.19 (p. 17)', role: original, note: '$Z_3+Z_3$'}
+      - {ref: Ravenel2003, locator: 'Table A3.4 (p. 369) and Theorem 7.5.3 (pp. 278–279)', role: confirmation, note: 'the table has two elements of order 3; the theorem lists only $\underline{2}\beta_1^2\beta_5=\beta_1^2x_{81}$'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Table B read on the page image; the proofs of the differentials were not followed. After the published differentials, all that our table of $E_2$ leaves in stem 101 is $(\mathbb{Z}/3)^2$ in filtration 7, and the image of $J$ is zero there. No extension is hidden: both generators are multiples of $\beta_1$, which has order 3.
+        Tables A and B were compared with the 3-primary parts of the atlas in all stems 1 to 103: they differ only in stem 75 (erratum `nakamura_1975_table_a_stem_75`).
+    added: '2026-12-27'
+    cells:
+      - {source: {k: 101}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: (Z/3)^2}, note: '3-primary component only. No im J (stem ≢ 3 mod 4)'}
     localization: {kind: completion, at: 3}
   - id: ravenel_five_primary_stems_91_126
     atlas: classical_stable
@@ -32461,6 +32912,7 @@ tables:
       - {ref: Ravenel2003, locator: 'Appendix 3, p. 366, the omitted v₁-periodic summands Z/(p^{m+1}) in stem (2p−2)t − 1, t = s·p^m', note: 'the image of J at p = 5, added by the atlas'}
       - {ref: Ravenel2003, locator: 'Theorem 1.1.13 and Theorem 1.1.14 (p. 5)', note: 'im J as a cyclic direct summand; the p-component of coker J through dimension 3pq − 6 = 114 at p = 5, each generator of order p'}
       - {ref: Ravenel2003, locator: 'Theorem 7.6.5, first installment (p. 284), and the opening of §7.6 (p. 281)', note: 'the computation behind the table (to the 1000-stem); the same four elements in stems 91–126'}
+      - {ref: Aubry1984, locator: 'Théorème principal (p. 46) and its table (pp. 48–49), degrees 91 to 126', role: confirmation, note: 'the same groups, computed independently'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -36703,6 +37155,270 @@ tables:
       - {target: {n: 8}, source: {i: 79}, value: {latex: '0', plain: '0'}}
       - {target: {n: 8}, source: {i: 80}, value: {latex: '0', plain: '0'}}
       - {target: {n: 8}, source: {i: 81}, value: {latex: '0', plain: '0'}}
+  - id: mimura_nishida_toda_1977_e7_p_geq_5
+    atlas: exceptional
+    title: 'Components at the primes $p\geq5$ of $E_7$'
+    base: {id: p_geq_5}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      **The components at the primes $p\geq5$ together, not the integral groups:** $\pi_i(E_7)\otimes\mathbb{Z}[1/6]$ for $3\leq i\leq41$, the
+      atlas writing $\mathbb{Z}$ for $\mathbb{Z}[1/6]$. At $p\geq11$ from Mimura–Toda. At $5$ and $7$ by the decompositions of
+      Mimura–Nishida–Toda, $E_7\simeq_5B_1^5(5)\times B_7^2(5)$ and $E_7\simeq_7B_1^3(7)\times B_5^3(7)\times S^{19}$, and their first homotopy
+      groups of the factors. In this range the torsion at $5$ is $\mathbb{Z}/25$ in the degrees $30$ and $38$, both from $B_7^2(5)$; at $7$ it is
+      $\mathbb{Z}/7$ in degree $30$, the class $\alpha_1$ of $S^{19}$, and $\mathbb{Z}/49$ in degree $38$, from $B_1^3(7)$.
+      No text read here states these sums.
+    sketch: >-
+      Of $B_1^k(p)$ the source gives the degrees with torsion here, not the groups. (1) $B_1^3(7)$ is the only factor of $\operatorname{SU}(19)$ at $7$
+      that can have torsion in degree $38$, since the classes $\alpha_i$ of $S^{2j+1}$ lie in degree $2j+12i$. (2) $\pi_{38}(\operatorname{SU}(19))\cong\mathbb{Z}/19!$ by
+      Borel–Hirzebruch, and $7^2$ is the $7$-part of $19!$. Step (1) is ours; Davis–Theriault use the same argument.
+    techniques: []
+    citations:
+      - {ref: MimuraNishidaToda1977, locator: 'Theorem 8.1 (p. 668)', role: original, note: 'the decompositions of $E_7$ at $5$ and $7$'}
+      - {ref: MimuraNishidaToda1977, locator: 'Proposition 6.3 (p. 650) and Proposition 6.6 (p. 654)', role: original, note: 'the groups of $B_m^k(p)$ for $m\geq2$, and the degrees with torsion for $m=1$'}
+      - {ref: MimuraNishidaToda1977, locator: 'Theorem 3.5 (p. 640)', note: 'the factors of $\operatorname{SU}(n)$, with the length as in erratum `mimura_nishida_toda_1977_theorem_3_5_index`'}
+      - {ref: MimuraToda1970, locator: 'Table 5 (p. 329) and Lemma 4.3 (p. 328)', note: 'the primes $p\geq11$ and the free part (`mimura_toda_1970_p_geq_11`)'}
+      - {ref: DavisTheriault2008, locator: 'Proof of Theorem 1.1 (p. 199)', note: '$\pi_{2n-2}(\operatorname{SU}(n-1))\cong\mathbb{Z}/(n-1)!$ after Borel–Hirzebruch, and its $p$-component in one factor'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The statements were read on the page images, their proofs were not followed in full. Lemma 10.2 of the source (p. 678) lists the same degrees at $7$.
+        The two orders $7^2$ and $5^2$ agree with a computation of the $v_1$-periodic groups of $\operatorname{SU}(n)$ from Stirling numbers. A second instance of Claude computed all cells again, without the splittings: from the Adams operations on the indecomposables of the representation ring of the group itself (Bousfield's description of the $v_1$-periodic groups), compared with the sphere fibrations. All agree.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 7}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 11}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 15}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 16}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 17}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 18}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 19}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 20}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 21}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 22}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 23}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 24}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 25}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 26}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 27}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 29}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 30}, value: {latex: '\mathbb{Z}/25\oplus\mathbb{Z}/7\oplus\mathbb{Z}/11', plain: 'Z/25 + Z/7 + Z/11'}}
+      - {target: {n: 7}, source: {i: 31}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 32}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 33}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 34}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 35}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 36}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 37}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 38}, value: {latex: '\mathbb{Z}/25\oplus\mathbb{Z}/49\oplus\mathbb{Z}/11\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19', plain: 'Z/25 + Z/49 + Z/11 + Z/13 + Z/19'}}
+      - {target: {n: 7}, source: {i: 39}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 40}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 41}, value: {latex: '0', plain: '0'}}
+  - id: mimura_nishida_toda_1977_e8_p_geq_7
+    atlas: exceptional
+    title: 'Components at the primes $p\geq7$ of $E_8$'
+    base: {id: p_geq_7}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      **The components at the primes $p\geq7$ together, not the integral groups:** $\pi_i(E_8)\otimes\mathbb{Z}[1/30]$ for $3\leq i\leq81$, $i\neq74$, the
+      atlas writing $\mathbb{Z}$ for $\mathbb{Z}[1/30]$. At $p\geq11$ from Mimura–Toda. At $7$ by $E_8\simeq_7B_1^4(7)\times B_{11}^4(7)$: the torsion
+      there is $\mathbb{Z}/343$ in the degrees $50$, $62$ and $74$, from $B_1^4(7)$, and $\mathbb{Z}/2401$ in degree $70$, from $B_{11}^4(7)$. Degree $74$ has no cell,
+      because its value at $19$ rests on a correction (erratum `mimura_toda_1970_table_6_e8_degree_74`). At $5$ the group $E_8$ has torsion in its homology and does not split in this way.
+      No text read here states these sums.
+    sketch: >-
+      Write $B^k$ for $B_1^k(7)$, with the spheres $S^3,S^{15},S^{27},S^{39},S^{51},S^{63}$ for $k=6$. (1) The $7$-part of $\pi_{2N}(\operatorname{SU}(N))\cong\mathbb{Z}/N!$ lies in
+      $B^4$, $B^5$, $B^6$ for $N=25$, $31$, $37$; so $\pi_{50}(B^4)$, $\pi_{62}(B^5)$, $\pi_{74}(B^6)$ are cyclic of order $7^3$, $7^4$, $7^5$. (2) The fibration $B^4\to B^5\to S^{51}$, with
+      $\pi_{63}(S^{51})_{(7)}=0$, $\pi_{62}(S^{51})_{(7)}=\mathbb{Z}/7$ and $\pi_{61}(B^4)=0$ (Proposition 6.6), gives $\pi_{62}(B^4)=\mathbb{Z}/7^3$. (3) In the same way, over $S^{63}$ and then
+      $S^{51}$, $\pi_{74}(B^5)=\mathbb{Z}/7^4$ and $\pi_{74}(B^4)=\mathbb{Z}/7^3$. Steps (1) to (3) are ours.
+    techniques: []
+    citations:
+      - {ref: MimuraNishidaToda1977, locator: 'Theorem 8.1 (p. 668)', role: original, note: 'the decomposition of $E_8$ at $7$'}
+      - {ref: MimuraNishidaToda1977, locator: 'Proposition 6.3 (p. 650) and Proposition 6.6 (p. 654)', role: original, note: 'the groups of $B_{11}^4(7)$, and the degrees with torsion of $B_1^k(7)$'}
+      - {ref: MimuraNishidaToda1977, locator: 'Theorem 3.5 (p. 640)', note: 'the factors of $\operatorname{SU}(n)$, with the length as in erratum `mimura_nishida_toda_1977_theorem_3_5_index`'}
+      - {ref: MimuraToda1970, locator: 'Table 6 (p. 329) and Lemma 4.3 (p. 328)', note: 'the primes $p\geq11$ and the free part (`mimura_toda_1970_p_geq_11`)'}
+      - {ref: DavisTheriault2008, locator: 'Proof of Theorem 1.1 (p. 199)', note: '$\pi_{2n-2}(\operatorname{SU}(n-1))\cong\mathbb{Z}/(n-1)!$ after Borel–Hirzebruch, and its $p$-component in one factor'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The statements were read on the page images, their proofs were not followed in full. Lemma 10.2 of the source (p. 678) lists the same degrees at $7$.
+        The orders $7^3$ agree with a computation of the $v_1$-periodic groups of $\operatorname{SU}(n)$ from Stirling numbers. A second instance of Claude computed all cells again, without the splittings: from the Adams operations on the indecomposables of the representation ring of the group itself (Bousfield's description of the $v_1$-periodic groups), compared with the sphere fibrations. All agree.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 8}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 11}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 15}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 16}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 17}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 18}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 19}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 20}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 21}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 22}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 23}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 24}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 25}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 26}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 27}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 29}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 30}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 31}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 32}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 33}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 34}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 35}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 36}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 37}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 38}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 39}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 40}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 41}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 42}, value: {latex: '\mathbb{Z}/11', plain: 'Z/11'}}
+      - {target: {n: 8}, source: {i: 43}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 44}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 45}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 46}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 47}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 48}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 49}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 50}, value: {latex: '\mathbb{Z}/343\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19', plain: 'Z/343 + Z/13 + Z/19'}}
+      - {target: {n: 8}, source: {i: 51}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 52}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 53}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 54}, value: {latex: '\mathbb{Z}/121\oplus\mathbb{Z}/17', plain: 'Z/121 + Z/17'}}
+      - {target: {n: 8}, source: {i: 55}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 56}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 57}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 58}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 59}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 60}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 61}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 62}, value: {latex: '\mathbb{Z}/343\oplus\mathbb{Z}/11\oplus\mathbb{Z}/169\oplus\mathbb{Z}/19\oplus\mathbb{Z}/31', plain: 'Z/343 + Z/11 + Z/169 + Z/19 + Z/31'}}
+      - {target: {n: 8}, source: {i: 63}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 64}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 65}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 66}, value: {latex: '\mathbb{Z}/121\oplus\mathbb{Z}/17\oplus\mathbb{Z}/23', plain: 'Z/121 + Z/17 + Z/23'}}
+      - {target: {n: 8}, source: {i: 67}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 68}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 69}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 70}, value: {latex: '\mathbb{Z}/2401\oplus\mathbb{Z}/169\oplus\mathbb{Z}/17\oplus\mathbb{Z}/19\oplus\mathbb{Z}/23\oplus\mathbb{Z}/29', plain: 'Z/2401 + Z/169 + Z/17 + Z/19 + Z/23 + Z/29'}}
+      - {target: {n: 8}, source: {i: 71}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 72}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 73}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 75}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 76}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 77}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 78}, value: {latex: '\mathbb{Z}/121\oplus\mathbb{Z}/289\oplus\mathbb{Z}/23\oplus\mathbb{Z}/29', plain: 'Z/121 + Z/289 + Z/23 + Z/29'}}
+      - {target: {n: 8}, source: {i: 79}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 80}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 81}, value: {latex: '0', plain: '0'}}
+  - id: e7_integral_from_primary_parts
+    atlas: exceptional
+    title: '$E_7$ in degrees 16 to 25, from its primary parts'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      The integral groups $\pi_i(E_7)$ for $16\leq i\leq25$, put together from the primary components: at $2$ from Kachi, at $3$ from
+      Kachi–Mimura, at the primes $p\geq5$ from Mimura–Nishida–Toda and Mimura–Toda, which have no torsion below degree $30$. The free part
+      is one $\mathbb{Z}$ in each degree of a primitive generator ($3,11,15,19,23,27,35$). No text read here states these integral groups.
+    techniques: []
+    citations:
+      - {ref: KachiNagoya1968, locator: '§1, the table of $E_7$ (p. 110); Proposition 4.4 (p. 132) for degree 23', note: 'the 2-primary components (`kachi_1968_e678_two_primary`)'}
+      - {ref: KachiMimura1999, locator: 'Theorem 1, the table (pp. 47–48)', note: 'the 3-primary components (`kachi_mimura_1999_three_primary`)'}
+      - {ref: MimuraNishidaToda1977, locator: 'Theorem 8.1 (p. 668); Propositions 6.3 and 6.6 (pp. 650, 654)', note: 'no torsion at $5$ and $7$ below degree $30$ (`mimura_nishida_toda_1977_e7_p_geq_5`)'}
+      - {ref: MimuraToda1970, locator: 'Table 5 (p. 329) and Lemma 4.3 (p. 328)', note: 'the primes $p\geq11$, the free part'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The components at $2$ and $3$ are taken from the two tables of the atlas. Combining the components is the atlas's step.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 7}, source: {i: 16}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 17}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 18}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}
+      - {target: {n: 7}, source: {i: 19}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 7}, source: {i: 20}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 21}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {n: 7}, source: {i: 22}, value: {latex: '\mathbb{Z}/108', plain: 'Z/108'}}
+      - {target: {n: 7}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
+      - {target: {n: 7}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 7}, source: {i: 25}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+  - id: e8_integral_from_primary_parts
+    atlas: exceptional
+    title: '$E_8$ in degrees 23 to 28, from its primary parts'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      The integral groups $\pi_i(E_8)$ for $23\leq i\leq28$, put together from the primary components: at $2$ from Kachi, at $3$ from
+      Kachi–Mimura, at $7$ from Mimura–Nishida–Toda, at the primes $p\geq11$ from Mimura–Toda; the last two have no torsion below degree $42$. At $5$ there is no torsion in these
+      degrees by the cells of the 3-connected cover. No text read here states these integral groups.
+    sketch: >-
+      At $5$: (1) $H^*(\tilde E_8;\mathbb{Z}/5)$ is exterior on classes of degree $15,23,27,35,39,47$ in degrees below $50$ (Mimura–Toda 1991), so localized at $5$ the
+      cover has cells of dimension $15,23,27$ and then from $35$ on. (2) Its groups in the degrees $23$ to $28$ are built from the $5$-primary stems $8$ to $13$ of $S^{15}$, $0$ to $5$ of $S^{23}$, $0$ and $1$ of $S^{27}$; the cover is 14-connected, so these degrees are stable.
+      These have no torsion, as the first stems with torsion at $5$ are $7$ and $15$. (3) The groups are therefore free at $5$. Steps (2) and (3) are ours.
+    techniques: []
+    citations:
+      - {ref: KachiNagoya1968, locator: '§1, the table of $E_8$ (p. 109)', note: 'the 2-primary components (`kachi_1968_e678_two_primary`)'}
+      - {ref: KachiMimura1999, locator: 'Theorem 1, the table (pp. 47–48)', note: 'the 3-primary components (`kachi_mimura_1999_three_primary`)'}
+      - {ref: MimuraToda1991, locator: 'Ch. VII, proof of Theorem 5.16 (p. 418); Ch. VI, Theorem 7.15 (p. 362)', note: 'the cohomology of the 3-connected cover at $5$; the complex $S^{15}\cup e^{23}\cup e^{27}$ below degree $28$'}
+      - {ref: MimuraNishidaToda1977, locator: 'Theorem 8.1 (p. 668); Propositions 6.3 and 6.6 (pp. 650, 654)', note: 'no torsion at $7$ below degree $50$ (`mimura_nishida_toda_1977_e8_p_geq_7`)'}
+      - {ref: MimuraToda1970, locator: 'Table 6 (p. 329) and Lemma 4.3 (p. 328)', note: 'the primes $p\geq11$, the free part'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The components at $2$ and $3$ are taken from the two tables of the atlas. The value in degree $23$ agrees with erratum `mimura_toda_1991_pi_23_e8`. A second instance of Claude found the argument at $5$ on its own, from the Serre spectral sequence of the cover, and put the parts together again.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 8}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 8}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 8}, source: {i: 25}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {n: 8}, source: {i: 26}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 27}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 28}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
   - id: yang_2026_so_27
     atlas: classical_so
     title: '2-primary components of $\pi_{27}(\operatorname{SO}(n))$ (Yang et al. 2026)'
@@ -37408,7 +38124,7 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      For $n\geq13$ and $i<2(n-1)$ a theorem of Barratt and Mahowald splits $\pi_i(\operatorname{SO}(n))$ into the stable group and $\pi_{i+1}(V_{2n,n})$, a stable homotopy group of the stunted projective space $P_n=\mathbb{RP}^\infty/\mathbb{RP}^{n-1}$. Mahowald's table gives the 2-primary part of $\pi_{n+k}(P_n)$ by $n$ modulo 16. The cells are $30\leq i\leq36$ and $0\leq i+1-n\leq14$, without the six places where the table has a letter instead of a group. The odd components are ours: no source at hand states these integral groups.
+      For $n\geq13$ and $i<2(n-1)$ a theorem of Barratt and Mahowald splits $\pi_i(\operatorname{SO}(n))$ into the stable group and $\pi_{i+1}(V_{2n,n})$, a stable homotopy group of the stunted projective space $P_n=\mathbb{RP}^\infty/\mathbb{RP}^{n-1}$. Mahowald's table gives the 2-primary part of $\pi_{n+k}(P_n)$ by $n$ modulo 16. At $\pi_{31}(\operatorname{SO}(18))$ we correct it: a factor $\mathbb{Z}/2$ is missing there. The cells are $30\leq i\leq36$ and $0\leq i+1-n\leq14$, without the six places where the table has a letter instead of a group. The odd components are ours: no source at hand states these integral groups.
     sketch: >-
       At 2: $\pi_i(\operatorname{SO}(n))\cong\pi_i(\operatorname{SO})\oplus\pi_{i+1}(P_n)$. At odd primes, for $n=2m+1$, $\pi_i(\operatorname{SO}(n))\cong\pi_i(\operatorname{Sp}(m))$, which is stable for $i<4m+2$ and so without odd torsion. For $n=2m+2$ there is one more summand, $\pi_i(S^{n-1})$. Its stem $i+1-n$ is at most $n-2$, where suspension is an isomorphism at odd primes; so the summand is the odd part of the stable stem $i+1-n$.
     techniques: []
@@ -37421,10 +38137,10 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        Both pages read as images; the table was copied twice, independently, with the same result. In the degrees up to 29 the same rows and the same rule give every group of $\operatorname{SO}(n)$, $n\geq13$, that the atlas has from other sources (`tests/test_mahowald_so_table.py`). The proofs were not read. Mahowald warns (p. 12) that not all group extensions in the table are settled. Its rows 15 to 29 and the places with letters are not entered: nothing at hand confirms them.
+        Both pages read as images; the table was copied twice, independently, with the same result. In the degrees up to 29 the same rows and the same rule give every group of $\operatorname{SO}(n)$, $n\geq13$, that the atlas has from other sources (`tests/test_mahowald_so_table.py`). The proofs were not read. Mahowald warns (p. 12) that not all group extensions in the table are settled. The value at $n=18$, $i=31$ is not the printed one: it is our conclusion, proved twice and not refereed (`research/stunted-projective-groups.md`, steps 15 and 17). Of its rows 15 to 29 and the places with letters only those are entered that our own computation decides (`so_metastable_stunted_projective`).
     added: '2026-12-26'
     cells:
-      - {target: {n: 18}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
+      - {target: {n: 18}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{3}', plain: 'Z + (Z/2)^3'}, note: 'our own value; the table has one factor $\mathbb{Z}/2$ less (erratum `mahowald_1967_table_4_1_extensions`)'}
       - {target: {n: 19}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
       - {target: {n: 19}, source: {i: 32}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
       - {target: {n: 20}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
@@ -37523,6 +38239,52 @@ tables:
       - {target: {n: 36}, source: {i: 35}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}', plain: 'Z + Z'}}
       - {target: {n: 36}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
       - {target: {n: 37}, source: {i: 36}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+  - id: so_metastable_stunted_projective
+    atlas: classical_so
+    title: '$\pi_i(\operatorname{SO}(n))$, $30\leq i\leq36$: 18 more groups'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\pi_i(\operatorname{SO}(n))$ for $17\leq n\leq22$: all of them in degree $30$, and those with $n+14\leq i\leq36$, $i<2(n-1)$. At 2 they are the stable group and $\pi_{i+1}$ of the stunted projective space $P_n=\mathbb{RP}^\infty/\mathbb{RP}^{n-1}$, which we computed. Eleven of the twelve groups with $i\geq n+14$ are also in Mahowald's table of 1967; for $\pi_{36}(P_{21})$ it has $(\mathbb{Z}/2)^4$ in place of $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$ (erratum `mahowald_1967_table_4_1_extensions`). In degree $30$ it has the letter $\overline B$ with a rule for its order.
+    sketch: >-
+      The splitting and the odd parts are as in `mahowald_1967_so_metastable`. For $\pi_{n+k}(P_n)$: Ext over the Steenrod algebra for all $P_n$, $15\leq n\leq26$, with the maps $S^n\to P_n\to P_{n+1}\to S^{n+1}$ and the products. The differentials follow by naturality from those of the sphere, from the comparison with $\operatorname{Ext}_{A(2)}$, from Adams's theorem on vector fields and from the $e$-invariant. They give every order. The same computation for $P_n$ smashed with the Moore spectrum of $\mathbb{Z}/2$ gives the number of cyclic summands, and with it all but four of the groups; in these four a short argument excludes the other possibility. Numbered steps: `research/stunted-projective-groups.md`.
+    techniques: [{id: adams_spectral_sequence, role: primary}]
+    citations:
+      - {ref: Mahowald1968On, locator: 'Theorem 2 (p. 639)', note: 'the splitting, with the degree corrected as in `mahowald_1967_so_metastable`'}
+      - {ref: Mahowald1967Metastable, locator: '§4 (p. 5) and Table 4.1, rows 15 to 17 (p. 7)', note: 'the 2-primary groups for $i\geq n+14$, but one'}
+      - {ref: Ravenel2003, locator: 'Theorems 1.5.15 and 1.5.16 (pp. 30–31)', note: 'the theorem on vector fields, and the splitting of the top cell of a stunted projective space; used in degree 30 only'}
+      - {ref: Adams1966, locator: '§1 (pp. 21–22) and §7 (pp. 41–46)', note: 'the e-invariant on the image of J'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(7.25), (7.26) (v4, p. 65)', note: 'the odd-primary comparison with Sp(m) and spheres, after Harris 1961'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The groups of $P_n$ are our conclusion, by a program (`scripts/tables/stunted_projective.py`) and the four arguments; nobody has refereed it. The program does not know the table. It gives the table's group in all places with $17\leq n\leq22$, $k\leq17$ in this range where the table has one, but two, both in the erratum: $\pi_{36}(P_{21})$ and $\pi_{32}(P_{18})$. A second reader, also Claude, computed Ext again by another program and derived the six groups in degree $30$ and the four arguments anew (steps 17 to 19). Three groups of the $C_2$-equivariant sphere, read from the charts of Guillou and Isaksen, belong to the columns $3$, $5$ and $6$ mod $16$ and agree; in column $5$ it is $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. Tests: `tests/test_stunted_projective.py`. The proofs of the cited theorems were not read.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 17}, source: {i: 30}, value: {latex: '\mathbb{Z}/64\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/64 + (Z/2)^2'}}
+      - {target: {n: 17}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{4}', plain: 'Z + (Z/2)^4'}}
+      - {target: {n: 18}, source: {i: 30}, value: {latex: '\mathbb{Z}/192', plain: 'Z/192'}}
+      - {target: {n: 18}, source: {i: 32}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/480 + Z/4 + (Z/2)^3'}}
+      - {target: {n: 18}, source: {i: 33}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/4 + Z/2'}}
+      - {target: {n: 19}, source: {i: 30}, value: {latex: '\mathbb{Z}/64', plain: 'Z/64'}}
+      - {target: {n: 19}, source: {i: 33}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + (Z/2)^3'}}
+      - {target: {n: 19}, source: {i: 34}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}}
+      - {target: {n: 19}, source: {i: 35}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + Z/8 + (Z/2)^2'}}
+      - {target: {n: 20}, source: {i: 30}, value: {latex: '\mathbb{Z}/8064\oplus\mathbb{Z}/4', plain: 'Z/8064 + Z/4'}}
+      - {target: {n: 20}, source: {i: 34}, value: {latex: '\mathbb{Z}/960\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/960 + Z/4 + (Z/2)^3'}}
+      - {target: {n: 20}, source: {i: 35}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: 'Z + Z/4 + (Z/2)^4'}}
+      - {target: {n: 20}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8'}}
+      - {target: {n: 21}, source: {i: 30}, value: {latex: '\mathbb{Z}/64', plain: 'Z/64'}}
+      - {target: {n: 21}, source: {i: 35}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + Z/4 + (Z/2)^2'}}
+      - {target: {n: 21}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 22}, source: {i: 30}, value: {latex: '\mathbb{Z}/64\oplus\mathbb{Z}/2', plain: 'Z/64 + Z/2'}}
+      - {target: {n: 22}, source: {i: 36}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/2', plain: 'Z/480 + Z/2'}}
   - id: tmf_integral
     atlas: classical_spectra
     title: '$\pi_k(\mathrm{tmf})$ for $k<192$, from its primary parts'
@@ -38304,7 +39066,7 @@ element_tables:
       - {name: '\alpha_{3,5}', source: {k: 23}, order: 5, basis: true, note: 'generates the image of J at 5'}
       - {name: '\alpha_{2,7}', source: {k: 23}, order: 7, basis: true, note: 'generates the image of J at 7'}
       - {name: '\alpha_{1,13}', source: {k: 23}, order: 13, basis: true, note: 'generates the image of J at 13'}
-      - {name: '\eta\eta^*\sigma', called: [{name: '\delta', up_to: '$\eta\rho_{23}$'}], source: {k: 24}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 h4 c0'}}
+      - {name: '\eta\eta^*\sigma', called: [{name: '\delta', up_to: '$\eta\rho_{23}$'}], source: {k: 24}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 h4 c0'}, note: 'equal to the Toda brackets $\langle\bar\nu,\sigma,\bar\nu\rangle$ and $\langle\nu,\eta,\bar\sigma\rangle$ (Miyauchi–Mukai 2026, Theorem 1.1; a preprint)'}
       - {name: '\eta\rho_{23}', aliases: ['\bar\mu\sigma'], source: {k: 24}, order: 2, basis: true, filtration: 11, detected_by: {class: 'P^2 c0'}, note: 'the classes do not show this product (Isaksen–Wang–Xu, Table 18)'}
       - {name: '\eta^2\rho_{23}', aliases: ['\eta\bar\mu\sigma'], source: {k: 25}, order: 2, basis: true, filtration: 12, detected_by: {class: 'P^2 h1 c0'}}
       - {name: '\mu_{25}', called: [{name: '\mu_3', up_to: '$\eta^2\rho_{23}$'}], source: {k: 25}, order: 2, basis: true, filtration: 13, detected_by: {class: 'P^3 h1'}, note: 'the next of Adams''s elements after $\mu$ and $\bar\mu$'}
@@ -55903,6 +56665,60 @@ notes:
       date: '2026-12-15'
       note: "Statements read in the text layer, pp. 188–193 of the article and pp. 3, 29, 38 of the second preprint also on the page images (pp. 156, 189). The bidegrees in the atlas's indexing are the atlas's translation. Checked against the atlas: $\\pi_{10,6}(S^{6,3})=0$ over perfect fields (`afw_pi_10_6_of_s_6_3`), and over $\\mathbb{C}$ the groups $\\pi_{5,3}$ and $\\pi_{6,4}$ of $S^{3,2}$ are $\\mathbb{Z}/2$ and $\\mathbb{Z}/12$. The long homotopies and diagrams of the proofs were not checked; the reason given for minimality ($\\eta_4\\nu_5$, $\\nu_5\\eta_8$) is the atlas's, from Toda's tables."
     discovered: 2024
+  - id: exponents_of_exceptional_groups
+    kind: beyond
+    title: The largest odd torsion in the exceptional groups
+    text: >-
+      Let $\exp_p(G)=e$ if $p^e$ is the largest order of a cyclic $p$-summand in the groups $\pi_i(G)$, all $i$ together. For most exceptional groups and odd primes it is known:
+      $6$ for $G_2$ at $3$ and $5$, then $5$; $12$ for $F_4$ and $E_6$ at $3$ and $11$, then $11$; $18$ for $E_7$ at $17$, then $17$; $30$ for $E_8$ at $29$, then $29$. At the other primes from $5$ on Davis and Theriault leave at most four values, such as
+      $18$ to $20$ for $E_7$ at $5$ and $29$ to $32$ for $E_8$ at $7$; $E_7$ and $E_8$ at $3$ are not treated. The lower bounds come from $v_1$-periodic homotopy, the upper ones from maps to spheres.
+      The orders in the atlas are still small: $7^4$ in $\pi_{70}(E_8)$, $5^2$ in $\pi_{30}(E_7)$. For $\operatorname{SU}(n)$ with $n>p$ the exact value, $n$, is known only for $n=p+1$ and $n=2p$.
+    about:
+      - {atlas: exceptional, target: {n: 7}, source: {i: 30}}
+      - {atlas: exceptional, target: {n: 8}, source: {i: 70}}
+    citations:
+      - {ref: DavisTheriault2008, locator: 'Theorem 1.10 with Table 1 (pp. 197–198); Corollary 1.3 (p. 196)', role: original}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Table 1 read on the page image. "Known only" is the state of 2008.
+  - id: whitehead_products_with_iota
+    kind: beyond
+    title: When the Whitehead product with $\iota_n$ vanishes
+    text: >-
+      The kernel of the suspension just outside the stable range consists of Whitehead products $[\iota_n,\alpha]$. Mukai gives their 2-primary orders for the generators $\alpha$ of the stems $k\leq24$ and
+      $n\geq k+2$, by $n$ modulo $8$. For $\eta$ the order is $2$, and $1$ if $n\equiv3$ mod $4$. For $\eta^2$ it is $1$ if $n\equiv2,3$ mod $4$, else $2$. For $\nu$ it is $8$ if $4\mid n$ ($4$ if $n=12$), $4$ if $n\equiv2$ mod $4$, $2$ for odd $n$, but $1$ if $n\equiv7$ mod $8$ or $n=2^i-3$.
+      For $\sigma$ it is $16$ for even $n$ and $2$ for odd $n$, but $1$ if $n\equiv15$ mod $16$. Some entries are left open, as $[\iota_n,\sigma^2]$ for $n\equiv8$ mod $16$.
+    about:
+      - {atlas: classical_unstable, target: {n: 12}, source: {i: 26}}
+      - {atlas: classical_unstable, target: {n: 10}, source: {i: 26}}
+    citations:
+      - {ref: Mukai2008, locator: 'Theorem 1 (p. 355), Tables 1 and 2 with the displayed formula for $\nu$ (pp. 356–357)', role: transcribed_from}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The tables read on the page images. The atlas's lists of generators have 15 of these products by name in the range $n\geq k+2$ (with $\eta$, $\nu$, $\sigma$, $\mu$ or $\rho$): all 15 orders agree.
+  - id: undefined_fourfold_toda_bracket
+    kind: beyond
+    title: A fourfold Toda bracket that does not exist
+    text: >-
+      A fourfold bracket $\langle\alpha_1,\alpha_2,\alpha_3,\alpha_4\rangle$ can only be defined if both threefold brackets inside it contain zero. Isaksen asked for an example in the stable stems where this is not enough. By a preprint of Nishimura,
+      $\langle\nu^2,2,\eta^2,\nu\rangle$ is one: $\langle\nu^2,2,\eta^2\rangle=\{0,\nu^3,\eta\varepsilon,\nu^3+\eta\varepsilon\}$ and $\langle2,\eta^2,\nu\rangle=\{0,\nu^2\}$ contain zero, but no choice of the middle null-homotopy makes both vanish at once.
+      If it were defined, the bracket would lie in stem $13$.
+    about:
+      - {atlas: classical_stable, source: {k: 13}}
+    citations:
+      - {ref: Nishimura2026, locator: 'Theorem A (v1, p. 1); Isaksen''s question as quoted on p. 1', role: original}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        A preprint; the proof was not checked. Isaksen's question is as Nishimura quotes it.
 problems:
   - id: ravenel_telescope_conjecture
     title: Ravenel's telescope conjecture
@@ -56035,24 +56851,26 @@ problems:
     status: partly
     statement: >-
       Hornbostel asks over which fields $k$ and in which bidegrees every torsion element of $\pi_{*,*}(\mathbb{1}_k)$ is
-      nilpotent, the motivic form of Nishida's theorem (`nilpotence_barratt`). Over $\mathbb{C}$ the answer is no:
-      $\eta\in\pi_{1,1}$ and $\mu_9\in\pi_{9,5}$ are $2$-torsion and not nilpotent; over every field that is not formally
-      real $\eta$ is torsion and not nilpotent. Over $\mathbb{C}$ it holds in weight $0$, by Levine's comparison and Nishida. On the
-      zero line $\pi_{d,d}\cong K^{MW}_{-d}$ Zibrowius settles it: it holds for $d\le0$, and for all $d$ exactly when the
-      field is formally real. An unstable motivic Kahn–Priddy theorem at a prime $p$ would give nilpotence of
-      $p$-power torsion in $\pi_{s,w}$, $s\geq1$; at $p=2$ it fails over fields that are not formally real. Over
-      $\mathbb{R}$ a non-nilpotent $d_1\in\pi_{32,18}$ exists, torsion by unpublished computations of Isaksen. Odd-primary
-      torsion is open in Hornbostel's paper. A stable motivic Kahn–Priddy theorem with $B_{\mathrm{\acute et}}C_p$ (Balderrama 2026)
-      says nothing about nilpotence.
+      nilpotent, as in Nishida's theorem (`nilpotence_barratt`). Over $\mathbb{C}$, $\eta\in\pi_{1,1}$ and $\mu_9\in\pi_{9,5}$ are
+      $2$-torsion and not nilpotent; over $\mathbb{R}$ a torsion class $d_1\in\pi_{32,18}$ is not (unpublished computations of Isaksen). On the line
+      $s=w$ Zibrowius settles it for perfect $k$ of characteristic $\neq2$: yes for $s\le0$, and for all $s$ exactly when $k$ is formally real. An unstable motivic
+      Kahn–Priddy theorem at $p$ would give it for $p$-power torsion in stems $s\geq1$; at $p=2$ it fails over fields that are not
+      formally real. Three partial answers are ours, unrefereed
+      (`research/motivic-nilpotence.md`): yes on $s=2w>0$ over every field for torsion prime to the characteristic, by
+      Balderrama's stable theorem and Bachmann–Hoyois norms; yes over $\mathbb{C}$ for $2w\leq s$; no at every odd
+      prime over $\mathbb{C}$ and $\mathbb{R}$, by a class in $\pi_{2p^2-2p-2,p^2-p}$ ($\beta_1$ over $\mathbb{C}$).
     asked: Hornbostel, 2015
     remaining: >-
-      Which bidegrees off the zero line, and over which fields; over $\mathbb{C}$ weight 0 is settled.
+      Over $\mathbb{C}$, which bidegrees with $2w>s$; over other fields, which bidegrees off the lines $s=w$ and
+      $s=2w$, and on $s=2w>0$ in characteristic $p$ the $p$-power torsion.
     history:
       - {date: '2015-11', event: 'stated (Question 2.1)', ref: Hornbostel2017, locator: 'Question 2.1 (v4, p. 5)', note: 'already in v1 of 23 Nov 2015 (p. 3)'}
       - {date: '2015-11', event: 'no over C: η and μ9 are 2-torsion and not nilpotent; yes over C in weight 0', ref: Hornbostel2017, locator: 'Corollary 1.2(i) (v4, p. 2); discussion after Question 2.1 (v4, p. 5); before Theorem 2.8 (v4, p. 9)', note: 'μ9 not nilpotent by Andrews–Miller (Theorem 1.1 there, not read); η not nilpotent by Morel; both in v1'}
+      - {date: '2016-06', event: 'over C, after completion at an odd prime, the groups with w ≤ s/2 + 1 are the classical stems, as at 2 (Gheorghe–Isaksen); β1 in weight p² − p; no word on nilpotence of β1', ref: Stahn2016, locator: 'Propositions 5.6 and 5.9 (v2, pp. 16–17); table in §5.3 (v2, p. 18)', note: 'dated by arXiv v1, which was not compared'}
       - {date: '2017-01', event: 'the unstable motivic Kahn–Priddy theorem at p would give nilpotence of p-power torsion; it fails at p = 2 over fields that are not formally real', ref: Hornbostel2017, locator: 'Definition 2.2 (v4, p. 6); Theorems 2.7 and 2.8 (v4, p. 9)', note: 'v1 states the failure only over C, in other bidegrees (Corollary 2.8 there)'}
       - {date: '2017-01', event: 'over R: a non-nilpotent d1 in π_{32,18}', ref: Hornbostel2017, locator: 'Corollary 2.11 (v4, p. 12); §2 (v4, p. 5)', note: 'rests on unpublished computations of Isaksen in bidegrees (32,18) and (31,18); 4d1 = 0 is also reported from Isaksen'}
       - {date: '2017-01', event: 'answered on the zero line (Zibrowius): yes for d ≤ 0 over perfect fields of characteristic ≠ 2; for all d iff the field is formally real', ref: Hornbostel2017, locator: 'Appendix, Proposition A.1 and the statement before it (v4, p. 18)'}
+      - {date: '2025-11', event: 'in étale motivic homotopy theory yes: over an étale bounded scheme every torsion map S^{p,q} → S is nilpotent', ref: MattisTubach2025, locator: 'Corollary 5.4 (v2, p. 12)', note: 'dated by arXiv v1, which was not compared'}
       - {date: '2026-04', event: 'a stable motivic Kahn–Priddy theorem with the étale classifying space B_ét C_p, over any qcqs base with p invertible; nothing on nilpotence', ref: Balderrama2026KahnPriddy, locator: 'Theorem 1.8 (= 3.1), Corollary 1.9 (= 3.2) and Remark 1.10 (v1, pp. 3–4, 11–12)'}
     about:
       - {atlas: motivic_stable}
@@ -56066,6 +56884,9 @@ problems:
         text layer; v1 (13 pp.) compared in its text layer for Question 2.1, Corollary 1.2 and Corollary 2.8. Andrews–Miller
         and Isaksen's unpublished computations are reported by Hornbostel and were not read. Balderrama arXiv 2604.12679v1 read
         2026-12-22 in the text layer, pp. 1–4 and 10–12.
+        Read as rendered on 2026-12-27: Hornbostel pp. 5 and 9, Balderrama pp. 11–12, Mattis–Tubach p. 12, Stahn pp. 16–18.
+        The three conclusions marked as ours are argued in the research note from cited results, and were read a second time, by another instance of Claude, on 2026-12-27; none of the sources read here states them. A. Krause's thesis (Bonn 2018), on
+        periodicity over $\mathbb{C}$, was not read.
     added: '2026-12-05'
   - id: af_lifting_first_p_torsion
     title: Does the first $p$-torsion of $\pi_*(S^3)$ lift to $\mathrm{SL}_2$ over $\mathbb{C}$?
@@ -58319,6 +59140,44 @@ errata:
       date: '2026-12-26'
       note: The table read on the rendered pages of a scan. The calculation with the exact sequences is in `tests/test_c2_stems_from_r.py`, Ext of the two spaces in `tests/test_stunted_projective_ext.py`. A second reader, also Claude, read the entries again and found the second argument for (b).
     added: '2026-12-26'
+  - id: mahowald_1967_table_4_1_extensions
+    kind: error
+    title: 'Mahowald 1967, Table 4.1: $k=15$, $n\equiv5,13$; $k=11$, $n\equiv12$; $k=14$, $n\equiv2$ (16)'
+    statement: >-
+      Table 4.1 gives the 2-primary part of $\pi_{n+k}(P_n)$. **(a)** For $k=15$ and $n\equiv5$, $13$ mod $16$ it prints $(\mathbb{Z}/2)^4$. But for odd $n$ the two lowest cells form a Moore space $M=S^n\cup_2e^{n+1}$, where $2$ is the composite $M\to S^{n+1}\xrightarrow{\eta}S^n\to M$. As $2\kappa=0$, there is a $\tilde\kappa\in\pi_{n+15}(M)$ over $\kappa$, and $2\tilde\kappa=i\eta\kappa$. This is not zero in $P_n$ for these $n$. For $n=21$ the group is $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$, of the printed order.
+
+
+      **(b)** For $k=11$ and $n\equiv12$ it prints $\mathbb{Z}/16\oplus\mathbb{Z}/8$. In Ext of $P_{28}$ there is a tower of five classes $x,h_0x,\dots,h_0^4x$ that survive, so the group has an element of order $32$. With the printed order $2^7$ and two generators it is $\mathbb{Z}/32\oplus\mathbb{Z}/4$.
+
+
+      **(c)** For $k=14$ and $n\equiv2$ it prints $(\mathbb{Z}/2)^2$. For $n=18$ the sequence $\pi^s_{14}\to\pi_{32}(P_{18})\to\pi_{32}(P_{19})\to\pi^s_{13}$ has $\pi^s_{13}=0$ at $2$, $\pi_{32}(P_{19})=\mathbb{Z}/2$ as printed, and $\pi^s_{14}=(\mathbb{Z}/2)^2$, generated by $\sigma^2$ and $\kappa$. The first map is injective: in the Adams spectral sequence no differential reaches the images of $h_3^2$ and $d_0$. So the order is $2^3$, and the group is $(\mathbb{Z}/2)^3$.
+    sources:
+      - ref: Mahowald1967Metastable
+        locator: Table 4.1 (pp. 6–7), row $k=15$, columns $5$ and $13$; row $k=11$, column $12$; row $k=14$, column $2$
+        says: the printed groups
+      - ref: Mahowald1967Metastable
+        locator: §4 (pp. 5, 12)
+        says: how to read the table; not all group extensions are settled
+    about:
+      - {atlas: classical_so, target: {n: 21}, source: {i: 35}}
+      - {atlas: classical_so, target: {n: 18}, source: {i: 31}}
+      - {atlas: c2_stable, source: {s: 15, w: 11}}
+      - {atlas: c2_stable, source: {s: 11, w: 4}}
+    resolution:
+      state: resolved
+      text: >-
+        Concluded here, by our own computation, which nobody has refereed (`research/stunted-projective-groups.md`). Published groups agree with it in the same columns. In stem $15$ and weight $11$ the $C_2$-equivariant group is $\pi_4(P_{-11})$, because $\pi^s_4=\pi^s_5=0$; Guillou and Isaksen's charts give $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. In stem $11$ and weight $4$ Araki and Iriye have $\pi_7(P_{-4})\oplus\pi^s_7$ with $\mathbb{Z}/32\oplus\mathbb{Z}/4$ at 2 in the first summand. For (c), $\pi_0(P_{-14})$ in the same column has order $8$ too: the torsion of $\pi^{C_2}_{14,14}$ is $(\mathbb{Z}/2)^2$, and $\eta$ is not a fixed point of an element of $\pi^{C_2}_{15,14}$. That these results bear on Mahowald's table is our conclusion.
+      by:
+        - {ref: GuillouIsaksen2024, locator: 'Figure 14.5, coweights 0 and 4 (v1, pp. 91–99)'}
+        - {ref: DuggerIsaksen2017, locator: 'Table 1 (v1, p. 10), after Araki–Iriye 1982 and Iriye 1982'}
+      basis: atlas
+    atlas_choice: The atlas uses its own groups, in `so_metastable_stunted_projective` and, at $\pi_{31}(\operatorname{SO}(18))$, in `mahowald_1967_so_metastable`.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: The table read on the rendered pages of a scan. The two equivariant groups are the atlas's (`gi_c2_stable_stems`, `araki_iriye_wide_stems`), read there earlier. Tests for (a) and (c) in `tests/test_stunted_projective.py`; (b) is a run of the same program for $15\leq n\leq42$. A second reader, also Claude, read the three entries on the page again and confirmed the Ext groups for $n=13$, $18$, $21$, $28$ and $29$ by another program.
+    added: '2026-12-27'
   - id: iriye_1982_theorem_1_9_x
     kind: misprint
     title: 'Iriye 1982, Theorem 1.9 x): the second index $-32+15$ should be $-32n+15$'
@@ -62445,6 +63304,213 @@ errata:
       basis: source
     atlas_choice: 'The essay on the image of J uses the table.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 7 and 60 read on the page image of the author''s file; the printed book was not compared, and the author''s list of errata could not be fetched'}
+  - id: nakamura_1975_table_a_stem_75
+    kind: error
+    title: 'Nakamura 1975, Table A: the 3-primary stem 75 is $\mathbb{Z}/9\oplus\mathbb{Z}/3$'
+    statement: >-
+      Table A gives $Z_3+Z_3+Z_3$ in stem 75, generated by $\mu$, $\alpha_1\beta_1^2\beta_2^2$ and $\alpha_{19}$. The order is right, but there is an extension: $3\mu=\pm\alpha_1\beta_1^2\beta_2^2$, so the group is $\mathbb{Z}/9\oplus\mathbb{Z}/3$.
+      The table collects earlier results of May and Oka; the new part of the paper starts in stem 77.
+    correction:
+      ref: Nakamura1975
+      place: 'Table A (p. 9), $t-s=75$'
+      printed: '$Z_3+Z_3+Z_3$'
+      correct: '$Z_9+Z_3$'
+    sources:
+      - {ref: Nakamura1975, locator: 'Table A (p. 9), $t-s=75$', says: '$Z_3+Z_3+Z_3$, with the generators $\mu$, $\alpha_1\beta_1^2\beta_2^2$, $\alpha_{19}$'}
+      - {ref: Ravenel2003, locator: '§7.5 (p. 281)', says: 'a nontrivial extension in the 75-stem'}
+    about:
+      - {atlas: classical_stable, source: {k: 75}}
+    resolution:
+      state: resolved
+      text: >-
+        Ravenel proves the extension with Toda brackets, and the table of Isaksen, Wang and Xu has $\mathbb{Z}/9$ and $\mathbb{Z}/3$ in this stem.
+      by:
+        - {ref: Ravenel2003, locator: '§7.5 (p. 281)'}
+      basis: source
+    atlas_choice: 'The atlas has $\mathbb{Z}/9\oplus\mathbb{Z}/3$ at 3 in this stem.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Table A and p. 281 of Ravenel read on the page images.
+    added: '2026-12-27'
+  - id: mimura_nishida_toda_1977_theorem_3_5_index
+    kind: misprint
+    title: 'Mimura–Nishida–Toda 1977, Theorem 3.5: the length of the factors'
+    statement: >-
+      The theorem writes $\operatorname{SU}(n)$ at $p$ as the product of the $B_m^{k(n,m)}(p)$, $1\leq m<p$, with $k(n,m)=\left[\frac{n-m-1}{p-1}\right]$. As $B_m^k(p)$ is built from $k$ spheres $S^{2m+1+2j(p-1)}$, $0\leq j<k$, the length has to be one more: for $\operatorname{SU}(2)=S^3$ and $m=1$ the formula as printed gives $0$.
+    correction:
+      ref: MimuraNishidaToda1977
+      place: 'Theorem 3.5 (p. 640)'
+      printed: '$k(n,m)=\left[\frac{n-m-1}{p-1}\right]$'
+      correct: '$k(n,m)=\left[\frac{n-m-1}{p-1}\right]+1$'
+    sources:
+      - {ref: MimuraNishidaToda1977, locator: 'Theorem 3.5 (p. 640)', says: 'the formula as printed'}
+      - {ref: MimuraNishidaToda1977, locator: '(8.3) (p. 668)', says: '$B_m^k(p)$ maps to $\operatorname{SU}(m+1+(k-1)(p-1))/\operatorname{SU}(m)$'}
+    resolution:
+      state: resolved
+      text: >-
+        Settled by the dimensions of the spheres in $\operatorname{SU}(n)$, which are $3,5,\ldots,2n-1$: our own count.
+      by:
+        - {ref: MimuraNishidaToda1977, locator: '(8.3) (p. 668)'}
+      basis: atlas
+    atlas_choice: 'The atlas uses the factors with the corrected length.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Pp. 640 and 668 read on the page images.
+    added: '2026-12-27'
+  - id: ravenel_2003_theorem_7_5_3_stem_101
+    kind: misprint
+    title: 'Ravenel 2003, Theorem 7.5.3: the list in the stems 100 and 101'
+    statement: >-
+      The list of the 3-primary stems has $\underline{2}\beta_1^2\beta_5$ twice, under 100 and under 101, and $\beta_1^2\gamma_2$ not at all. With $|\beta_1|=10$, $|\beta_5|=74$, $|\gamma_2|=81$ and an increase of $7$ for $\underline{2}$, both elements lie in stem 101. Table A3.4 has both there, as $\beta_1^2\gamma_2$ and $\beta_1^2x_{81}$,
+      and $\beta_2\beta_5$ alone in 100.
+    correction:
+      ref: Ravenel2003
+      place: 'Theorem 7.5.3 (p. 279), stems 100 and 101'
+      printed: '100: $\beta_2\beta_5$, $\underline{2}\beta_1^2\beta_5$; 101: $\underline{2}\beta_1^2\beta_5$'
+      correct: '100: $\beta_2\beta_5$; 101: $\beta_1^2\gamma_2$, $\underline{2}\beta_1^2\beta_5$'
+    sources:
+      - {ref: Ravenel2003, locator: 'Theorem 7.5.3 (p. 279)', says: 'the two lines as printed; the pair with a differential under 100 is left out here'}
+      - {ref: Ravenel2003, locator: 'Table A3.4 (p. 369)', says: '$\beta_2\beta_5$ in 100; $\beta_1^2\gamma_2$ and $\beta_1^2x_{81}$ in 101'}
+      - {ref: Nakamura1975, locator: 'Table B (p. 18)', says: '$Z_3$ in 100, $Z_3+Z_3$ in 101'}
+    about:
+      - {atlas: classical_stable, source: {k: 101}}
+    resolution:
+      state: resolved
+      text: >-
+        Settled by the table of the same book and by Nakamura.
+      by:
+        - {ref: Ravenel2003, locator: 'Table A3.4 (p. 369)'}
+      basis: source
+    atlas_choice: 'The atlas has $\mathbb{Z}/3$ in stem 100 and $(\mathbb{Z}/3)^2$ in 101, at 3.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Both pages read on the page images of the second edition (online).
+    added: '2026-12-27'
+  - id: ravenel_2003_table_a3_5_degrees
+    kind: misprint
+    title: 'Ravenel 2003, Table A3.5: entries whose degree does not fit'
+    statement: >-
+      Ten products and one bracket in the table of the 5-primary stems do not have the degree of their line. With $|\beta_{i/j}|=48i-8j-2$, $|\gamma_2|=437$ and an increase of $8k-1$ for an underlined $k$, the corrected entries below have the degree of their line, except two whose line changes: $\beta_1^2\beta_2\beta_9$ lies in
+      stem $584$, not $583$, and $\underline{4}\beta_1^2\beta_2\beta_{14}$ in $855$, not $856$. $\beta_{10/9}$ does not exist. In $817$ the relation is concerned, in $617$ an entry of the bracket. The bracket printed for $x'_{724}$, $\langle\beta_1^2,\beta_1^2\beta_{11},\alpha_1\alpha_1\rangle$, does not have degree $724$ either; what is meant we do not know. Besides, in $491$ a comma is missing in $\langle\beta_1,\alpha_2,\gamma_2\rangle$, and in $979$ the stroke after $\alpha_1$ is superfluous.
+    correction:
+      ref: Ravenel2003
+      place: 'Table A3.5 (pp. 371–374), stems 579, 583, 617, 680, 713, 761, 817, 824, 856, 891, 894'
+      printed: '579: $\beta_9\underline{2}\beta_1^5$; 583; 617: $\underline{2}\beta_2\beta_6$; 680: $\underline{2}\beta_1^65\gamma_2$; 713: $\underline{\beta}{}_1^2\beta_{13}$; 761: $\underline{3}\beta_1\beta_{14}$; 817: $\underline{2}\beta_2\beta_{15/5}$; 824: $\beta_1^2\beta_1\beta_{14}$; 856: $\underline{4}\beta_1^2\beta_1\beta_{14}$; 891: $\alpha_1\beta_{5/4}\beta_{15/3}$; 894: $\beta_1^{12}\beta_{10/9}$'
+      correct: '579: $\beta_8\underline{2}\beta_1^5$; 584; 617: $\underline{2}\beta_1\beta_6$; 680: $\underline{2}\beta_1^6\gamma_2$; 713: $\underline{3}\beta_1^2\beta_{13}$; 761: $\underline{3}\beta_1^2\beta_{14}$; 817: $\underline{2}\beta_1\beta_2\beta_{15/5}$; 824: $\beta_1^2\beta_2\beta_{14}$; 855: $\underline{4}\beta_1^2\beta_2\beta_{14}$; 891: $\alpha_1\beta_{5/4}\beta_{15/5}$; 894: $\beta_1^{12}\beta_{10/5}$'
+    sources:
+      - {ref: Ravenel2003, locator: 'Table A3.5 (pp. 371–374)', says: 'the lines as printed'}
+      - {ref: Aubry1984, locator: 'the table (pp. 50–51)', says: '$\beta_1^2\beta_2\beta_9$ in degree 584, nothing outside the image of $J$ in 583'}
+    resolution:
+      state: resolved
+      text: >-
+        Settled by the degrees, which is our own count; for stem 584 Aubry's table says the same. Neighbouring lines have the same forms: $\beta_7\underline{2}\beta_1^5$ in 531, $\underline{2}\beta_1\beta_6$ in the bracket for $x_{857}$, $\beta_{5/4}\beta_{15/5}$ in 884. Left open is the bracket for $x'_{724}$.
+      by:
+        - {ref: Aubry1984, locator: 'the table (p. 50), degree 584'}
+      basis: atlas
+    atlas_choice: 'None: the atlas takes values from this table only up to stem 126.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The lines read on the page images of the second edition (online). The degrees of the products, relations and brackets of the whole table to stem 999 were counted, by a program and by hand. We did not compare the author's own list of errata.
+    added: '2026-12-27'
+  - id: aubry_1984_table_generators
+    kind: misprint
+    title: 'Aubry 1984, the table: names of generators that do not fit'
+    statement: >-
+      Some generators in the table of the 5-primary stems do not have the degree of their line. With $|\alpha_t|=8t-1$ and $|\beta_{i/j}|=48i-8j-2$ the corrected names below have it. The name $\beta_{4/4}$ for $\beta_{5/4}$ stands in 427, 465, 503 and 667; line 617 has $\beta_{5/4}$ in the same bracket. In 639 and 719 only the index after
+      the stroke is wrong: by the theorem $\alpha_{80/2}$ and $\alpha_{90/2}$ have order $25$. The groups are not affected, except that in 599 $\alpha_{75}$ has order $125$; the theorem names $\alpha_{sp^2/3}$ for $s=1,2$ only, and this is $s=3$.
+    correction:
+      ref: Aubry1984
+      place: 'The table (pp. 48–50), degrees 215, 379, 427, 465, 488, 503, 599, 639, 667, 675, 719'
+      printed: '215: $\alpha_{29}$; 379: $\langle\beta_7\beta_7,\alpha_1,\alpha_1\rangle$; 427, 465, 503: $\beta_{4/4}^2$; 488: $\beta_1^3\beta_3$; 503: $\ldots,\alpha_1,\alpha_2\rangle$; 599: $\alpha_{74}$; 639: $\alpha_{80/5}$; 667: $\beta_{4/4}$; 675: $\langle\beta_1^9,\alpha_1,\alpha_1\rangle$; 719: $\alpha_{90/5}$'
+      correct: '215: $\alpha_{27}$; 379: $\langle\beta_1\beta_7,\alpha_1,\alpha_1\rangle$; 427, 465, 503: $\beta_{5/4}^2$; 488: $\beta_1^3\beta_8$; 503: $\ldots,\alpha_1,\alpha_1\rangle$; 599: $\alpha_{75/3}$; 639: $\alpha_{80/2}$; 667: $\beta_{5/4}$; 675: $\langle\beta_9,\alpha_1,\alpha_1\rangle$; 719: $\alpha_{90/2}$'
+    sources:
+      - {ref: Aubry1984, locator: 'the table (pp. 48–50)', says: 'the generators as printed'}
+      - {ref: Aubry1984, locator: 'Théorème principal (p. 46)', says: '$\alpha_{sp^2/3}$ has order $p^3$ for $s=1,2$'}
+    resolution:
+      state: resolved
+      text: >-
+        Settled by the degrees, our own count, and by the notation of the theorem. Ravenel's Table A3.5 has $\beta_1^3\beta_8$ in stem 488.
+      by:
+        - {ref: Aubry1984, locator: 'Théorème principal (p. 46), and the table in the degrees 231, 248, 591 and 617'}
+      basis: atlas
+    atlas_choice: 'None: the atlas cites the table only for the stems 91 to 126.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The table read on the page images. Against Ravenel's Table A3.5 the numbers of generators outside the image of $J$ agree in all other stems to 759 from 405 to 759 except 583/584 (erratum `ravenel_2003_table_a3_5_degrees`), 684, 685 and 722, where Aubry puts a question mark, and 724 and 728, where one generator stands in different stems; in 723 the numbers agree, but Aubry's generator has a question mark. Up to 404 they agree with the atlas's own table.
+  - id: bendersky_davis_1992_exponents
+    kind: error
+    title: 'Bendersky–Davis 1992: two 2-exponents of $\operatorname{SU}(n)$ are 1 too large'
+    statement: >-
+      The table gives the exponent of 2 in $v_1^{-1}\pi_*(\operatorname{SU}(n))$, the largest value of $e(k,n)-d(k,n)$, for $3\leq n\leq17$. For $n=6$ it prints $8$. The value $e(k,6)=8$ occurs only for $k\equiv13\pmod{32}$. There $e(k,5)=3$, so the third case of Theorem 1.1 gives $d(k,6)=1$, and
+      the largest order is $2^7$. Proposition 5.5 leaves this case out of its list of the $k$ with $d(k,6)=1$. The exact sequence of $\operatorname{SU}(5)\to\operatorname{SU}(6)\to S^{11}$ agrees with the theorem: for these $k$ the outer groups have the orders $2^3$ and $2^4$, by Theorem 1.1 and Proposition 2.2. For $n=14$ the table prints $22$, but $e(k,14)\leq21$ for every $k$,
+      with equality for $k=2061$, where $d=0$. The other thirteen numbers are right.
+    correction:
+      ref: BenderskyDavis1992
+      place: '§5, table and Proposition 5.5 (p. 493)'
+      printed: '$8$ for $n=6$, $22$ for $n=14$; for $n=6$, $d(k,n)=1$ if $k\equiv0,4,8$ mod $16$'
+      correct: '$7$ for $n=6$, $21$ for $n=14$; for $n=6$ also if $k\equiv13$ mod $32$'
+    sources:
+      - {ref: BenderskyDavis1992, locator: 'Theorem 1.1 (p. 466)', says: 'third case: $d(k,n)=1$ if $k\equiv1$, $n\equiv2$ mod $4$, $\nu(k-n+1)\geq n-3$ and $e(k,n)=e(k,n-1)+n-1$'}
+      - {ref: BenderskyDavis1992, locator: 'Proposition 5.5 and the table (p. 493)', says: '$d(k,6)=1$ only for $k\equiv0,4,8$ mod $16$; the exponents $8$ for $n=6$ and $22$ for $n=14$'}
+      - {ref: DavisSun2007, locator: '§4 (arXiv v5, p. 15)', says: 'repeats the third case for $k=2^L+n-1$: the differential is nonzero exactly if $e$ jumps by $n-1$'}
+    about:
+      - {atlas: classical_su, target: {n: 6}, source: {i: 26}}
+    resolution:
+      state: resolved
+      text: >-
+        For $n=6$ the theorem of the paper settles it; for $n=14$ our computation, which goes through all residues of $k$ and which nobody has refereed (`tests/test_su_v1_periodic.py`). The revised account of the groups by Davis and Potocka (2007) was not seen.
+      by:
+        - {ref: BenderskyDavis1992, locator: 'Theorem 1.1 (p. 466) and Proposition 2.2 (pp. 468–469)'}
+      basis: atlas
+    atlas_choice: 'No group of the atlas depends on it.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'the pages were read as rendered; the numbers were computed again'}
+    added: '2026-12-27'
+  - id: mahowald_1982_theorem_1_5_range
+    kind: error
+    title: 'Mahowald 1982, Theorem 1.5: the range of $j$ is too large'
+    statement: >-
+      The theorem says that $\pi_{j+2n+1}(S^{2n+1})\to J_j(P^{2n})$ is onto for $j\geq2n+1$, $j\not\equiv-2\pmod8$ (2-primary parts). For $n=1$, $j=4$ and for $n=5$, $j=12$ the target is $(\mathbb{Z}/2)^2$ by the paper's own tables, but $\pi_7(S^3)=\mathbb{Z}/2$ and
+      $\pi_{23}(S^{11})=\mathbb{Z}/2$. Proposition 7.19 of the same paper names the first case: there the cokernel is $\mathbb{Z}/2$. More generally, Theorem 7.10 excludes $j=2n+2$ whenever $j\equiv4\pmod8$, and whenever $j\equiv0\pmod8$ is not a power of 2:
+      then $\pi_j(S^0)\to J_j(P)$ is not onto, while $J_j(P^{2n})\to J_j(P)$ is, because $\pi_{2n+2}(P_{2n+1})=0$. The theorem from which 1.5 is derived, 7.18, assumes $j\geq2n+8$.
+    correction:
+      ref: Mahowald1982
+      place: 'Theorem 1.5 (p. 68)'
+      printed: 'onto if $j\geq2n+1$ and $j\not\equiv-2$ mod $8$'
+      correct: 'false for $j=2n+2$ if $j\equiv4$ mod $8$, or if $j\equiv0$ mod $8$ is not a power of 2'
+    sources:
+      - {ref: Mahowald1982, locator: 'Theorem 1.5 (p. 68)', says: 'the composite is onto if $j\geq2n+1$ and $j\not\equiv-2$ mod $8$'}
+      - {ref: Mahowald1982, locator: 'the table of $J_j(P^{8n+2})$ (p. 98)', says: '$\mathbb{Z}/2+\mathbb{Z}/2$ for $j\equiv1,4$ mod $8$'}
+      - {ref: Mahowald1982, locator: 'Theorem 7.10 (p. 99)', says: 'the cokernel of $\pi_j(S^0)\to J_j(P)$ is $\mathbb{Z}/2$ for $j\equiv4$ mod $8$ and for $j\equiv0$ mod $8$, $j\neq2^i$'}
+      - {ref: Mahowald1982, locator: 'Theorem 7.18 (p. 106) and Proposition 7.19 (p. 108)', says: '7.18 has $j\geq2n+8$; by 7.19 the cokernel for $n\leq3$ is $\mathbb{Z}/2$ in one degree and zero in the others'}
+      - {ref: Toda1962, locator: 'Ch. XIV, Tables I and II (pp. 186–187)', says: '$\pi_7(S^3)=\mathbb{Z}/2$ and $\pi_{23}(S^{11})=\mathbb{Z}/2$'}
+    about:
+      - {atlas: classical_unstable, target: {n: 3}, source: {i: 7}}
+      - {atlas: classical_unstable, target: {n: 11}, source: {i: 23}}
+    resolution:
+      state: resolved
+      text: >-
+        The two groups settle that the printed range is too large. Where it should begin is not settled: in all groups of odd spheres that the atlas has at 2, the group is large enough from $j=2n+3$ on; at $j=2n+2$ only $S^3$, $S^{11}$ and $S^{55}$ ($j=56$) have too small a group (`tests/test_su_v1_periodic.py`). The comparison is ours, and nobody has refereed it. The author's correction of 1984 does not name the theorem.
+      by:
+        - {ref: Toda1962, locator: 'Ch. XIV, Tables I and II (pp. 186–187)'}
+      basis: atlas
+    atlas_choice: >-
+      Theorem 1.6, on the nonzero groups of $S^n$, $n\equiv3,5\pmod8$, is derived from 1.5 with the same range. The atlas has a proof of its own that does not use 1.5, and that nobody has refereed (`research/nonzero-groups-odd-spheres.md`).
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 66–70, 98–100 and 106–108 and the correction of 1984 read; the proofs were not checked'}
     added: '2026-12-27'
 efforts:
   - id: mathlib_homotopy_group

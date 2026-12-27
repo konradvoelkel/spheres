@@ -105,7 +105,7 @@ where the base alone does not give a requirement: with the mark † and the hypo
 | `C2` | the group $C_2$ | the equivariant atlases |
 | `integral` | spaces, integrally | the classical atlases |
 | `two_primary`, `three_primary` | the group completed at 2, at 3 | §13.11; not a specialization of `integral` |
-| `p_geq_5`, `p_geq_11` | 2, 3 inverted; 2, 3, 5, 7 inverted | §13.41 |
+| `p_geq_5`, `p_geq_7`, `p_geq_11` | 2, 3 inverted; 2, 3, 5 inverted; 2, 3, 5, 7 inverted | §13.41 |
 | `l_adic` | $\ell$-completed | the étale atlas (§15.2) |
 
 Requirements: `perfect`, `infinite`, `char_ne_2`, `char_ne_3`, `char_0`, `char_pos`, `nonreal`, `finite_cd_level_4`, `cd_le_2`,
@@ -1683,7 +1683,7 @@ sequences:
 $\operatorname{SU}(n)$, $\operatorname{SO}(n)$ and $\operatorname{Sp}(n)$ act transitively on spheres, and the fibration $G(n-1)\to G(n)\to S^{dn-1}$ ($d=1,2,4$ for $\operatorname{SO}$, $\operatorname{SU}$, $\operatorname{Sp}$) ties their
 homotopy to that of the spheres. They stand under the heading "Groups acting on spheres"; the site's counts of "atlases of spheres" do not include them.
 
-- **Kinds** `classical_su`, `classical_so`, `classical_sp`: target $n$ (the size of the matrices), source $i$, the group at the identity. One grid, $n$ against $i$. The windows go as far as the tables: degree 36 for $\operatorname{SU}(n)$, $n\le12$, and $\operatorname{Sp}(n)$, $n\le6$, partly only at 2; degree 36 for $\operatorname{SO}(n)$, $n\le37$, above degree 29 only in the rows $i\le n+13$ (at 2, $\pi_{28}(\operatorname{SO}(11))$ and $\pi_{29}(\operatorname{SO}(n))$, $7\le n\le14$, are open in the source).
+- **Kinds** `classical_su`, `classical_so`, `classical_sp`: target $n$ (the size of the matrices), source $i$, the group at the identity. One grid, $n$ against $i$. The windows go as far as the tables: degree 36 for $\operatorname{SU}(n)$, $n\le12$, and $\operatorname{Sp}(n)$, $n\le6$, partly only at 2; degree 36 for $\operatorname{SO}(n)$, $n\le37$, above degree 29 only in the rows $i\le n+13$ and, for $17\le n\le22$, $i<2(n-1)$ (at 2, $\pi_{28}(\operatorname{SO}(11))$ and $\pi_{29}(\operatorname{SO}(n))$, $7\le n\le14$, are open in the source).
 - **Stable range.** $\pi_i(G(n))$ is Bott's group for $i<d(n+1)-2$.
 - **Maps.** `evaluation` $A\mapsto Ae$ to $S^{dn-1}$, same $i$; `j_homomorphism` from $\pi_i(\operatorname{SO}(n))$ to $\pi_{i+n}(S^n)$; `covering` for $\operatorname{Sp}(1)\to\operatorname{SO}(3)$,
   $\operatorname{Sp}(2)\to\operatorname{SO}(5)$ and $\operatorname{SU}(4)\to\operatorname{SO}(6)$. A map kind may be defined for some cells only.
@@ -1696,6 +1696,8 @@ homotopy to that of the spheres. They stand under the heading "Groups acting on 
   These are no map rules; `tests/test_harris_splittings.py` compares every cell where all terms are known.
 - **$\operatorname{Sp}(2)$ at odd primes.** At $p\geq5$, $\pi_i(\operatorname{Sp}(2))\cong\pi_i(S^3)\oplus\pi_i(S^7)$ for all $i$ (Mimura–Toda 1964, p. 239). At 3 two exact sequences, with some products with $\beta_1(7)$, determine the orders in degrees 8 to 36: the one of the bundle over $S^7$,
   and one of our own with the groups of Toda's $Q_2^5$, the fibre of $S^5\to\Omega^2S^7$ (entry `sp2_degrees_30_to_36_integral`, `tests/test_sp2_odd_parts.py`).
+- **$v_1$-periodic groups at 2** have no atlas and give no value: each is a summand of some later group, not of the one in its own degree. They are a check. The large cyclic group of the periodic group is a summand of $\pi_{4k-2}(\operatorname{Sp}(n))$ (`tests/test_symplectic_v1_periodic.py`) and
+  of $\pi_{2k}(\operatorname{SU}(n))$, $k\geq n>2$ (`tests/test_su_v1_periodic.py`), wherever the atlas has the group. That is an observation, not a theorem.
 - **Sources**: `data/README.md`.
 - **Lean**: `lean/README.md`, "The groups in Lean".
 
@@ -1790,18 +1792,18 @@ The atlases of spectra other than the sphere stand under a heading of their own,
 - **The site.** The console has a row "Spectra" under the groups; the sign is that of the stable spheres. Names of rows are in small letters everywhere, since KO, KU and TMF are other spectra. `signs.isSphereAtlas` says which atlases the site counts as atlases of spheres.
 - **Not built.** `motivic_kgl` and `motivic_kq` over fields, their values symbols of the base ($K$-groups, Grothendieck–Witt and Witt groups), concrete over ℂ, ℝ and finite fields; the covers: those of KGL are shifts of kgl, so a rule; for KQ rows or pages is open (K3).
 
-### 13.41 Primes inverted: the bases `p_geq_5` and `p_geq_11`
+### 13.41 Primes inverted: the bases `p_geq_5`, `p_geq_7` and `p_geq_11`
 
-These bases hold all primes $p\geq5$ (or $\geq11$) at once, so that the tables of Mimura–Toda (1970) enter as printed.
+These bases hold all primes $p\geq5$ (or $\geq7$, $\geq11$) at once, so that the tables of Mimura–Toda (1970) enter as printed.
 
 - **Field.** `localization: {kind: inversion, at: [2, 3]}`: the groups tensored with $\mathbb{Z}[1/6]$, which keeps the $p$-primary components for $p\geq5$. `at` is a list of distinct primes in increasing order (schema `inverted_primes`; otherwise E034). On a base or an
   item; not on a map rule or implication (E081).
 - **Values.** Written as the localized group: a free summand $\mathbb{Z}[1/6]$ is `Z` (as $\mathbb{Z}[1/p]$ with the characteristic inverted), the torsion the sum of the printed rows, $\pi_{26}(E_6)\otimes\mathbb{Z}[1/6]=$ `Z/5 + Z/7 + Z/13`.
   **E047**: torsion of order divisible by an inverted prime; `Z_p` and `Q` are E035 and E036.
-- **Bases.** `p_geq_5` (label "primes ≥ 5 together (2 and 3 inverted)", button "p ≥ 5") and `p_geq_11` (`at: [2, 3, 5, 7]`, ⊗ ℤ[1/210], button "p ≥ 11") in the atlas `exceptional`; like `three_primary` not specializations of `integral`, so no map
+- **Bases.** `p_geq_5` (label "primes ≥ 5 together (2 and 3 inverted)", button "p ≥ 5"), `p_geq_7` (`at: [2, 3, 5]`, ⊗ ℤ[1/30]) and `p_geq_11` (`at: [2, 3, 5, 7]`, ⊗ ℤ[1/210], button "p ≥ 11") in the atlas `exceptional`; like `three_primary` not specializations of `integral`, so no map
   evaluates there and no rule carries a value to them. Another set of inverted primes is one more base and a button label in `web/site/console.mjs`.
 - **Comparison.** `localize_nf` brings an integral value to it (`terms.invert`: the rank stays, torsion at the inverted primes vanishes), for W068 on a shared base. Because a localized base shares no base with `integral`, **W049** compares each value on a localized
-  base (`two_primary`, `three_primary`, `p_geq_5`, `p_geq_11`) with the explicit integral values of the same cell, the integral one localized first: `Z/720 + Z/6` agrees with `Z/5`.
+  base (`two_primary`, `three_primary`, `p_geq_5`, `p_geq_7`, `p_geq_11`) with the explicit integral values of the same cell, the integral one localized first: `Z/720 + Z/6` agrees with `Z/5`.
 - **Grid.** The mark is `[1/6]` (the product of the inverted primes), with the words "value with 2 and 3 inverted (⊗ ℤ[1/6])"; the view [1/char] does not count it as its own (`markMatches`), and the wild guesses do not rest on it. In the
   export `at` may be such a list.
 - **Lean.** In the atlases of finitely generated groups (`LOCALIZED_KINDS`), the cell tensored with `Localization.Away (N : ℤ)`, $N$ the product of the inverted primes; `Z` is that ring, `Z/n` for $n$ prime to $N$ is `ZMod n` (`ctx.loc = ("inversion", N)`). Elsewhere no statement.

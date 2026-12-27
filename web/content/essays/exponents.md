@@ -117,6 +117,8 @@ The first number of each row is known from Bott periodicity: it is the 2-part of
 
 So the 2-exponent of $\operatorname{Sp}(n)$ is at least the largest $e(k,n)$. For $n=1,\dots,7$ this gives elements of order $2^2,2^5,2^7,2^{12},2^{13},2^{16},2^{20}$, and for every $n$ an element of order at least $2^{2n-1}$ [@BenderskyDavisMahowald1995, Corollary 5.4 and Theorem 5.5, p. 369].
 
+For $\operatorname{SU}(n)$ there is a formula of the same kind [@BenderskyDavis1992, Theorem 1.1, p. 466]. In the [table of $\operatorname{SU}(n)$](/su/) its cyclic group is a summand in all 74 places that we could compare. So $\operatorname{SU}(n)$ has an element of order $2^m$ in some degree, with $m=2,4,6,7,8,11,12$ for $n=3,\dots,9$. The paper prints 8 for $n=6$; see the [correction](/corrections/bendersky_davis_1992_exponents/).
+
 ## The stable stems have no exponent
 
 All this is for a fixed sphere. In the stable stems the orders are unbounded, because the image of J contains cyclic groups of order $p^{t}$ for every $t$. An element of large order only needs a large sphere to live on.

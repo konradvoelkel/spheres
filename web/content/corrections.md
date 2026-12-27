@@ -2,6 +2,7 @@ What the atlas itself had wrong since the site became public on 7 December 2026.
 
 | What | Was | Is | Since, and why |
 |---|---|---|---|
+| $\pi_{31}(\operatorname{SO}(18))$ | $\mathbb{Z}\oplus(\mathbb{Z}/2)^2$ | $\mathbb{Z}\oplus(\mathbb{Z}/2)^3$ | 2026-12-27, a day after it was entered. [Mahowald's table of 1967](/corrections/mahowald_1967_table_4_1_extensions/) has a factor 2 too few. |
 | Real realization of $\mathbb{A}^3\smallsetminus0$ in weight $j$, onto $\pi_3(S^2)$ | onto for every $j\geq0$ | onto for $j\leq5$; beyond, the image is $2^{j-5}\mathbb{Z}$ | 2026-12-23. The atlas followed Asok–Fasel (2015) and overlooked the correction by Asok, Fasel and Williams (2020), which it had already recorded elsewhere. |
 | $\pi_{22}(\operatorname{SO}(9))$ | $\mathbb{Z}/1247400\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$ | $\mathbb{Z}/2494800\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$ | 2026-12-17, a few hours after it was entered. [Mimura's table](/corrections/mimura_1967_spin9_22/) has a factor 2 too few. |
 | The fixed point map $\pi^{C_2}_{s,w}\to\pi_{s-w}$ on the line $s=2w$ | split for every $w$ | onto for every $w$, split for $0\leq w\leq30$; open from $w=31$ | 2026-12-16. The atlas had taken over [a wrong citation](/corrections/dugger_isaksen_2017_split_citation/). |

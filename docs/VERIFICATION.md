@@ -673,6 +673,15 @@ Each argument of our own named here was read by a second instance of Claude with
 - **Compared:** `tests/test_mahowald_so_table.py`: the rows 0 to 14 against all groups of $\operatorname{SO}(n)$, $n\geq13$, to degree 29, integral and 2-primary; the validator's exact-sequence checks. Two independent copies of the rows agree.
 - **Not entered:** the rows 15 to 29 and the places with letters (`TODO.md`, the groups acting on spheres).
 
+## Log, 2026-12-27 (Claude: SO(n) in degrees 30 to 36, by a computation)
+
+- Table `so_metastable_stunted_projective`, 18 cells, and erratum `mahowald_1967_table_4_1_extensions`. Read on the page images: Mahowald 1967, pp. 5 to 7 and 50 (Table 4.1, Propositions 4.1 and 7.5); Mahowald 1968, p. 639. Ravenel 2003, Theorems 1.5.15 and 1.5.16 (pp. 30–31), in the text layer; read on the page image before.
+- **Our own**, unrefereed: the 2-primary groups of $P_n$ (`research/stunted-projective-groups.md`), the odd parts as before. The $K$-theory of step 5 is derived there from the Thom isomorphism; Adams's paper on vector fields was not opened.
+- **Compared:** with Mahowald's rows 0 to 17, with three groups of the $C_2$-equivariant sphere from Guillou and Isaksen's charts, with an independent resolution for the dimensions of Ext (`tests/test_stunted_projective.py`).
+- **A value of the atlas changed:** $\pi_{31}(\operatorname{SO}(18))$ is $\mathbb{Z}\oplus(\mathbb{Z}/2)^3$; Mahowald's row 14, column 2 (p. 6, page image) has $2^2$. Proved twice (steps 15 and 17), part (c) of the erratum. In `gi_c2_stable_stems` the cell $(14,14)$ belongs to the same column and agrees with our order.
+- **Second reading** (Claude): Ext by another program (2926 dimensions, no difference), the six groups of degree 30 and the four arguments by hand anew (steps 17 to 19); pp. 5 to 7 of the memoir on the page images.
+- **The letters** A, B, C of the table are not used. In degree 30 the entries are the computed groups.
+
 ## Log, 2026-12-26 (Claude: three essays after Mahowald)
 
 - **The root invariant** (new essay). Read: Behrens (Geom. Topol. Monogr. 10, 2007), Theorem 4.1 and Definition 4.2 (p. 9), the values on p. 10, p. 23 and Theorem 11.1 (p. 30) on page images; Mahowald–Ravenel 1987, §8, on page images of the second author's file. Ours: the computation of $R(2)$, the comparison of
@@ -775,3 +784,25 @@ The checksums are the first 16 digits of SHA-256. The notebooks are scans of han
 
 - **Read by scripts:** the rows of the data set of Lin, Wang and Xu named in the entries, for the sphere and the cofibres of 2, η, ν and σ. **Read in the text layer:** Ravenel 2003, Tables A3.4 and A3.5, pp. 369–370, for stem 105.
 - **Ours, unrefereed:** the group in 105, the $\mathbb{Z}/4$ in 106, the lists, and five ranges (`research/stems-push.md` §§18 to 21). A second instance of Claude built each argument again with a program of its own. For 105 it replaced the last step by a shorter one. The reduction of stem 98 to three differentials holds in one direction only and is used in that direction.
+## Log, 2026-12-27 (Claude: motivic nilpotence)
+
+- `motivic_nishida_nilpotence`, `research/motivic-nilpotence.md`. Read as rendered: Hornbostel, arXiv version 4, pp. 5, 9; Balderrama, arXiv 2604.12679v1, pp. 11–12; Stahn, version 2, pp. 16–18; Bachmann–Hoyois, version 5, pp. 24 (Corollary 5.13), 95; Mattis–Tubach, arXiv 2511.09476v2, p. 12. Read as text only: Gepner–Heller, version 1, pp. 4, 37–38; Gheorghe, version 1, Proposition 1.2; Gheorghe–Wang–Xu, version 3, pp. 3–4.
+- **The three theorems of the note are ours**, unrefereed; a second instance of Claude found no gap. Krause's thesis (Bonn 2018), which may contain the counterexample, was not read.
+
+## Log, 2026-12-27 (Claude: unstable groups over $C_2$, $b>q$)
+
+- `c2_unstable_above_groups`. Read as rendered: Toda 1962, pp. 41–45; Paechter 1956, pp. 249–250, tables (a) to (f). **The groups are our own argument**, unrefereed; Paechter's tables are a comparison. A second instance of Claude computed 133 cells before seeing the table and confirmed all 176 of the first version; it added seven, which a third reading confirmed.
+
+## Log, 2026-12-27 (Claude: unstable groups by comparison; $E_7$ and $E_8$ at 5 and 7; the 3-primary stem 101)
+
+- `unstable_compared_groups_stems_34_49`. Baer's data set v1.0.0 (Zenodo 22820890), last page and maps, read by `scripts/tables/unstable_comparison.py`; James 1957, Corollary 1.22 (p. 80), as rendered. **The step to the groups and the exclusion of differentials after $d_8$ are ours**, unrefereed. A second instance of Claude found the same 32 groups with a program of its own, before it saw them; its blind test on 403 known cells had no wrong answer. Baer's proofs and program were not checked.
+- `mimura_nishida_toda_1977_e7_p_geq_5`, `mimura_nishida_toda_1977_e8_p_geq_7`. Mimura–Nishida–Toda 1977: Theorem 8.1 (p. 668), Propositions 6.3 (p. 650) and 6.6 (p. 654), Lemma 10.2 (p. 678), Theorem 3.5 (p. 640), as rendered. All 117 cells were computed again. **Ours:** $\mathbb{Z}/49$ in $\pi_{38}(E_7)$, $\mathbb{Z}/343$ in $\pi_{50}$ and $\pi_{62}$ of $E_8$, and that $\pi_i(E_8)$ has no 5-torsion for $23\leq i\leq28$; each has a second proof by another instance of Claude.
+- `nakamura_1975_three_primary_stem_101`. Nakamura 1975, Tables A (pp. 7–9) and B (pp. 17–18); Aubry 1984, pp. 45–51; Ravenel 2003, Table A3.5, pp. 371–373, and Theorem 7.5.3; as rendered.
+- Hauschild 1977, pp. 279–289, as rendered: the splitting for $b\leq q$, Satz 3.4 with Bemerkung 3.5 b), which has no proof there.
+- Davis–Theriault 2008, Table 1 (p. 198); Mukai 2008, Tables 1 and 2 (pp. 356–357), as rendered. As text only: Miyauchi–Mukai, arXiv 2606.12046v1, pp. 1–2; Nishimura, arXiv 2611.29239v1, pp. 1–3.
+
+## Log, 2026-12-27 (Claude: $\operatorname{SU}(n)$ at 2 and Bendersky–Davis; nonzero groups of odd spheres)
+
+- Bendersky–Davis 1992, pp. 465, 466, 468–470, 482, 489–493, as rendered: Theorem 1.1, Propositions 2.2, 5.2, 5.4, 5.5, Corollary 5.3, the table on p. 493; computed again in `tests/test_su_v1_periodic.py`. Davis–Sun, arXiv math/0508083v5, p. 15 as rendered.
+- `mahowald_1982_theorem_1_5_range`. Mahowald 1982, pp. 65–70, 98–100, 106–108, as rendered, and the correction of 1984, which does not name the theorem. Toda 1962, pp. 186–187, as rendered.
+- `mahowald_image_of_j_nonvanishing`. **The proof for the whole range is ours**, unrefereed. Another instance of Claude read it step by step and computed $KO_*(\mathbb{RP}^{2m})$ a second way (Adams 1965, p. 165). Adams 1966, pp. 65–69, and Toda 1962, pp. 31, 42, 48, 49, 56, as rendered. The papers of Snaith and Kuhn, and Mori, Corollary 5.12, were not read.

@@ -72,7 +72,7 @@ So **coker $J$ at 3 in stem 107 has order at most 3**, and the two elements of t
 The class in filtration 5 is $\beta_2$ times a class of stem 81, filtration 3, where all classes are permanent by the same table, and nothing can hit it (a source would have filtration 0). So the order is 3. Theorem 7.5.3 ends before this stem. Wan uses the order $3^2$ from the table to conclude that the class in filtration 13
 survives (v3, p. 10 f.); that step does not hold. Whether anything else there depends on it was not examined.
 
-**Stem 101.** The atlas leaves it out, because Table A3.4 and Theorem 7.5.3 differ. The computation leaves order $3^2$ there, both in filtration 7, and 3 in stem 100: as in the table.
+**Stem 101.** Table A3.4 has two elements of order 3, Theorem 7.5.3 leaves one of them out. The computation leaves $(\mathbb Z/3)^2$ there, all in filtration 7, and 3 in stem 100. Nakamura (1975, Table B) has $(\mathbb Z/3)^2$ too, and the atlas enters it from there.
 
 ## 3. What it gives the atlas
 
@@ -117,7 +117,7 @@ Settled by this, as far as the inputs hold:
 - The differentials at 3 beyond stem 108, one by one, as was done at 2: Belmont–Shimomura's three, the families of Davies, comparison with tmf at 3. This is the actual mathematics, and would sharpen the table of §3.
 - Hidden extensions by 3: the bounds are orders, not groups.
 - A second reading of the argument for stem 107. The papers of Davies and Wan were read in part only.
-- Older computations at 3 (Nakamura, Tangora), Aubry's for $p\ge5$ and Oka's were not read (§6).
+- Older computations: Tangora's at 3 and Oka's were not read. Nakamura (1975) agrees in stem 101, order $3^2$, and in every stem to 103 but 75, where an extension is missing. Aubry (1984) agrees at 5 with §2 to stem 404, and from there to 759 with Ravenel's table but for the stems 724 and 728 and those that have a question mark in Aubry's table (684, 685, 722, 723: whether $\gamma_3$ exists; Ravenel, Theorem 7.6.1, says no). In 583 Ravenel's table has a misprint for 584.
 - Which of the points 3 to 6 of §4 to build is Konrad's decision.
 
 ## 6. The primes 7 to 23
@@ -125,7 +125,7 @@ Settled by this, as far as the inputs hold:
 **Has nobody done this before?** Partly. For $p\ge5$ the groups are published below stem $(3p^2+4p)q$, $q=2p-2$:
 
 - Toda computed the $p$-primary part for stems $\le(p^2+2p)q-4$, Aubry for $p\ge5$ all of it below $(3p^2+4p)q$ (read: the report in Bruner–Rognes, *The Adams Spectral Sequence for Topological Modular Forms*,
-  preliminary version, p. 464; the record of Aubry, Math. Z. 185 (1984), 45–92, has the keyword "up to the $3p^2q+4pq$-stem". The paper itself was not read).
+  preliminary version, p. 464; and Aubry, Math. Z. 185 (1984), 45–91, p. 46).
 - Ravenel has all lines of $E_2$ up to $(p^2+p)q$ in closed form (read: Theorem 4.4.20, p. 134) and $p=5$ to stem 1000.
 - A machine table for $p\ge7$ was not found (searches of 2026-12-23). That is no proof that there is none.
 

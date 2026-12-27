@@ -22,8 +22,12 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`c-motivic-stems-23-to-30.md`](c-motivic-stems-23-to-30.md) | the $\mathbb{C}$-motivic stems 23 to 30 at 2: from the published differentials and hidden extensions to 19 groups, their generators and four equations, as numbered steps |
 | [`ext-r-groups.md`](ext-r-groups.md) | from the last page of the Adams spectral sequence over ℝ to the groups: numbered proofs, verdicts, tests, fourteen groups by hand |
 | [`ext-c2-groups.md`](ext-c2-groups.md) | the Adams spectral sequence over $C_2$ to stem 25, coweights −1 to 7: how the differentials are found, and the step from the last page to the groups, as numbered steps |
+| [`motivic-nilpotence.md`](motivic-nilpotence.md) | which torsion elements of the motivic stable stems are nilpotent: the line $s=2w$ over every field, a half-plane over ℂ, and counterexamples at every odd prime over ℂ and ℝ |
 | [`c2-lower-bounds-ko.md`](c2-lower-bounds-ko.md) | a proof of the lower bounds for $C_2$-equivariant stems that $ko_{C_2}$ sees, without the preprints that state them |
+| [`c2-unstable-splitting.md`](c2-unstable-splitting.md) | proofs of unstable $C_2$-groups from classical ones: few sign coordinates in the source, none in the target, or up to four more in the source in low stems |
+| [`stunted-projective-groups.md`](stunted-projective-groups.md) | the 2-primary stable homotopy of stunted projective spaces in 18 places, and with it groups of $\operatorname{SO}(n)$ in degrees 30 to 36: orders by program, four extensions by hand |
 | [`c2-unstable-splitting.md`](c2-unstable-splitting.md) | proofs of the unstable $C_2$-groups that split into classical ones: few sign coordinates in the source, or none in the target |
+| [`nonzero-groups-odd-spheres.md`](nonzero-groups-odd-spheres.md) | a proof that $\pi_{n+k}(S^n)\neq0$ for $n\equiv3,5$ mod 8, $n>3$, $k\geq n$, without Theorem 1.5 of Mahowald 1982 |
 | [`tau-multiples.md`](tau-multiples.md) | differentials on τ-multiples; §9 has the proofs of the step to the sphere |
 | [`tau-extensions.md`](tau-extensions.md) | hidden extensions across τ; the ledger of arguments with proof trees |
 | [`hidden-extensions.md`](hidden-extensions.md) | hidden extensions that the cofibre of τ forces |
@@ -51,7 +55,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`ext-and-spectra-plan.md`](ext-and-spectra-plan.md) | Ext, named elements and other spectra: decisions, reasons, what is open |
 | [`spectra-reading.md`](spectra-reading.md) | what was read for the atlases of spectra, with locators |
 | [`several-spectra-plan.md`](several-spectra-plan.md) | the general engine for several spectra: stages 0 to 3 built and the reference, the cofibre of σ measured (§12) |
-| [`unstable-groups-plan.md`](unstable-groups-plan.md) | from the published orders of the unstable groups in the stems 33 to 50 to the groups: stages, the lists of possible groups, 25 forced ones (in the atlas) |
+| [`unstable-groups-plan.md`](unstable-groups-plan.md) | from the published orders of the unstable groups in the stems 33 to 50 to the groups: stages, the lists of possible groups, 25 forced ones and 32 found by comparing spheres (in the atlas) |
 | [`motivic-groups.md`](motivic-groups.md) | the split groups as motivic spaces: why these, why no value over $\operatorname{Spec}\mathbb{Z}$; open values |
 | [`homogeneous-spaces-plan.md`](homogeneous-spaces-plan.md) | homogeneous and spherical spaces, from Stiefel varieties to affine Grassmannians: four programmes, with the literature |
 | [`motivic-groups-metastable.md`](motivic-groups-metastable.md) | programme 1: one more sheaf of $\operatorname{Sp}_{2m}$ and $\operatorname{SL}_n$ in high weights |
