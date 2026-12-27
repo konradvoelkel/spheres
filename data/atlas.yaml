@@ -55485,13 +55485,14 @@ problems:
       $2$-torsion and not nilpotent; over $\mathbb{R}$ a torsion class $d_1\in\pi_{32,18}$ is not (unpublished computations of Isaksen). On the line
       $s=w$ Zibrowius settles it for perfect $k$ of characteristic $\neq2$: yes for $s\le0$, and for all $s$ exactly when $k$ is formally real. An unstable motivic
       Kahn–Priddy theorem at $p$ would give it for $p$-power torsion in stems $s\geq1$; at $p=2$ it fails over fields that are not
-      formally real. Our conclusions, unrefereed (`research/motivic-nilpotence.md`): Balderrama's stable theorem gives it on the line
-      $s=2w>0$ over every field, for torsion prime to the characteristic; over $\mathbb{C}$ it holds for $2w\leq s$; at every odd
-      prime a class $\beta_1$ in $\pi_{2p^2-2p-2,p^2-p}$ over $\mathbb{C}$ is torsion and not nilpotent, and over $\mathbb{R}$ there is
-      such an element too.
+      formally real. Three partial answers are ours, unrefereed
+      (`research/motivic-nilpotence.md`): yes on $s=2w>0$ over every field for torsion prime to the characteristic, by
+      Balderrama's stable theorem and Bachmann–Hoyois norms; yes over $\mathbb{C}$ for $2w\leq s$; no at every odd
+      prime over $\mathbb{C}$ and $\mathbb{R}$, by a class in $\pi_{2p^2-2p-2,p^2-p}$ ($\beta_1$ over $\mathbb{C}$).
     asked: Hornbostel, 2015
     remaining: >-
-      Over $\mathbb{C}$, which bidegrees with $2w>s$; over other fields, which bidegrees off the lines $s=w$ and $s=2w$.
+      Over $\mathbb{C}$, which bidegrees with $2w>s$; over other fields, which bidegrees off the lines $s=w$ and
+      $s=2w$, and on $s=2w>0$ in characteristic $p$ the $p$-power torsion.
     history:
       - {date: '2015-11', event: 'stated (Question 2.1)', ref: Hornbostel2017, locator: 'Question 2.1 (v4, p. 5)', note: 'already in v1 of 23 Nov 2015 (p. 3)'}
       - {date: '2015-11', event: 'no over C: η and μ9 are 2-torsion and not nilpotent; yes over C in weight 0', ref: Hornbostel2017, locator: 'Corollary 1.2(i) (v4, p. 2); discussion after Question 2.1 (v4, p. 5); before Theorem 2.8 (v4, p. 9)', note: 'μ9 not nilpotent by Andrews–Miller (Theorem 1.1 there, not read); η not nilpotent by Morel; both in v1'}
@@ -55514,7 +55515,7 @@ problems:
         and Isaksen's unpublished computations are reported by Hornbostel and were not read. Balderrama arXiv 2604.12679v1 read
         2026-12-22 in the text layer, pp. 1–4 and 10–12.
         Read as rendered on 2026-12-27: Hornbostel pp. 5 and 9, Balderrama pp. 11–12, Mattis–Tubach p. 12, Stahn pp. 16–18.
-        The three conclusions marked as ours are argued in the research note from cited results; none of the sources read here states them. A. Krause's thesis (Bonn 2018), on
+        The three conclusions marked as ours are argued in the research note from cited results, and were read a second time, by another instance of Claude, on 2026-12-27; none of the sources read here states them. A. Krause's thesis (Bonn 2018), on
         periodicity over $\mathbb{C}$, was not read.
     added: '2026-12-05'
   - id: af_lifting_first_p_torsion
