@@ -2368,6 +2368,13 @@ vocabularies:
       description: >-
         The quotient $\KMW_n/6h\KMW_n$ of Milnor–Witt K-theory, $h=1+\langle-1\rangle$, as in Du's Theorem C (Du 2026, arXiv
         2612.28733); for $n=4$ it is Asok–Fasel's $\mathbf{T}^{\prime}_4$.
+    - id: KMWmod12h
+      plain: K^MW_#0/12h
+      latex: \KMW_{#0}/12h
+      role: sheaf
+      description: >-
+        The quotient $\KMW_n/12h\KMW_n$ of Milnor–Witt K-theory, $h=1+\langle-1\rangle$. It is an extension of $\KM_n/24$ by
+        $\mathbf{I}^{n+1}$, over fields of characteristic $0$ that contain an algebraically closed subfield.
     - id: KSp
       plain: KSp_#0
       latex: \mathbf{K}^{\mathrm{Sp}}_{#0}
@@ -10625,6 +10632,36 @@ map_rules:
       note: >-
         The conclusion is our own; no source states it. The argument was written in one session of Claude and gone through in another, which
         supplied the step with $N$; no mathematician has read it.
+    added: '2026-12-27'
+
+  - id: weight_2_second_stem_stable
+    title: 'Second stem of $S^{p,2}$, $p\geq6$, is stable in positive weights'
+    map: stab_motivic
+    where: w == 2 and s >= 4 and m == 2 and b >= 1
+    property: iso
+    base: {id: char0_field, requires: [contains_alg_closed]}
+    level: sheaf
+    status: proved
+    statement: >-
+      Over a field of characteristic $0$ that contains an algebraically closed subfield, for $p\geq6$ and $b\geq1$,
+      $\pi_{p+b,b}(S^{p,2})\to\pi_{b,b-2}(\mathbb{1})$ is an isomorphism of sheaves. The first stem of these spheres is not
+      stable (`s_p_2_first_stem_low`).
+    sketch: >-
+      $\pi_6(S^{6,2})$ is the quotient of $\pi_5(S^{5,2})$ by the Whitehead square $[\iota,\iota]$, which is the class
+      $\nu\eta$ of weight $4$ and generates the two unstable layers. $S^{6,2}$ is $3$-connected, so the later suspensions are isomorphisms.
+      The proof: `research/motivic-groups-small-rank.md`, §8.
+    techniques:
+      - {id: motivic_ehp, role: primary}
+      - {id: complex_realization, role: contributory}
+    citations:
+      - {ref: AsokWickelgrenWilliams2017, locator: 'Theorem 3.2.1 (v2)', note: 'the EHP sequence and its range'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The conclusion is our own; no source states it. The argument was written in one session of Claude and gone through in another; no
+        mathematician has read it.
     added: '2026-12-27'
 
   - id: gant_williams_unstable_betti
@@ -20831,6 +20868,173 @@ families:
         written; the loop-space decomposition, the short exact sequences and $\pi_3(\mathbb{A}^4\smallsetminus0)\cong\KMW_4$
         in the sketch are the atlas's.
     added: '2026-12-11'
+
+  - id: s_p_2_first_stem_low
+    atlas: motivic_unstable
+    title: 'First stem of $S^{p,2}$, $p\geq5$, in weights $0$ to $2$'
+    params:
+      - s
+      - b
+    where: s >= 3 and b >= 0 and b <= 2
+    target:
+      p: s + 2
+      q: 2
+    source:
+      a: s + 1 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KMW_{@{4-b}}/12h\mathbin{.}\GWsh^{@{2-b}}_{@{3-b}}'
+      plain: 'K^MW_@{4-b}/12h . GW^@{2-b}_@{3-b}'
+      extension:
+        sub: \KMW_{@{4-b}}/12h
+        quotient: \GWsh^{@{2-b}}_{@{3-b}}
+        split: unknown
+    statement: 'For $p\geq5$ and $0\leq b\leq2$ there is an exact sequence $0\to\KMW_{4-b}/12h\to\pi_{p-1+b,b}(S^{p,2})\to\GWsh^{2-b}_{3-b}\to0$, $h=1+\langle-1\rangle$. The stable first stem has $\KM_{4-b}/24$ in place of $\KMW_{4-b}/12h$; the difference is $\mathbf{I}^{5-b}$, the multiples of $\eta\nu$, which is not $0$ on these spheres. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the EHP sequence of $S^{4,2}$ the sheaf is $\pi_3(S^{4,2})=\KMW_4\cdot\nu\oplus\pi_2(S^{3,2})$ modulo $\KMW_4\cdot[\iota,\iota]$, and $[\iota,\iota]=\pm2\nu\pm E\nu^\prime$. In $\pi_2(S^{3,2})$ the class $\nu^\prime$ generates $\KMW_4/6h$. $S^{5,2}$ is $2$-connected, so the later suspensions are isomorphisms. The proof: `research/motivic-groups-small-rank.md`, §8.'
+    techniques:
+      - id: motivic_ehp
+        role: primary
+      - id: complex_realization
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokWickelgrenWilliams2017
+        locator: 'Theorem 3.2.1, Theorem 4.4.1 and Proposition 5.2.3 (v2)'
+        note: 'the EHP sequence and its range; HP is multiplication by h; P is onto the Witt sheaf π_{9,6}(A³∖0) over fields with a quadratically closed subfield'
+      - ref: Du2026SheavesSimplicialDimensionOne
+        locator: 'Theorem C (v1, p. 3)'
+        note: 'π_2(SL_2) and its contractions'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    added: '2026-12-27'
+
+  - id: s_p_2_first_stem_weight_3
+    atlas: motivic_unstable
+    title: 'First stem of $S^{p,2}$, $p\geq5$, in weight $3$'
+    params:
+      - s
+      - b
+    where: s >= 3 and b == 3
+    target:
+      p: s + 2
+      q: 2
+    source:
+      a: s + 1 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KMW_{1}/12h\oplus\mathbb{Z}/2'
+      plain: 'K^MW_1/12h + Z/2'
+    statement: 'For $p\geq5$: $\pi_{p+2,3}(S^{p,2})\cong\KMW_1/12h\oplus\mathbb{Z}/2$, $h=1+\langle-1\rangle$. The second summand is $\GWsh^{-1}_0$. The stable first stem has $\KM_{4-b}/24$ in place of $\KMW_{4-b}/12h$; the difference is $\mathbf{I}^{5-b}$, the multiples of $\eta\nu$, which is not $0$ on these spheres. Over $\mathbb{C}$ and for $p=5$ it is $\mathbb{Z}/2=\pi_7(S^5)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the EHP sequence of $S^{4,2}$ the sheaf is $\pi_3(S^{4,2})=\KMW_4\cdot\nu\oplus\pi_2(S^{3,2})$ modulo $\KMW_4\cdot[\iota,\iota]$, and $[\iota,\iota]=\pm2\nu\pm E\nu^\prime$. In $\pi_2(S^{3,2})$ the class $\nu^\prime$ generates $\KMW_4/6h$. $S^{5,2}$ is $2$-connected, so the later suspensions are isomorphisms. The proof: `research/motivic-groups-small-rank.md`, §8.'
+    techniques:
+      - id: motivic_ehp
+        role: primary
+      - id: complex_realization
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokWickelgrenWilliams2017
+        locator: 'Theorem 3.2.1, Theorem 4.4.1 and Proposition 5.2.3 (v2)'
+        note: 'the EHP sequence and its range; HP is multiplication by h; P is onto the Witt sheaf π_{9,6}(A³∖0) over fields with a quadratically closed subfield'
+      - ref: Du2026SheavesSimplicialDimensionOne
+        locator: 'Theorem C (v1, p. 3)'
+        note: 'π_2(SL_2) and its contractions'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    added: '2026-12-27'
+
+  - id: s_p_2_first_stem_high
+    atlas: motivic_unstable
+    title: 'First stem of $S^{p,2}$, $p\geq5$, in weights $\geq4$'
+    params:
+      - s
+      - b
+    where: s >= 3 and b >= 4
+    target:
+      p: s + 2
+      q: 2
+    source:
+      a: s + 1 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KMW_{@{4-b}}/12h'
+      plain: 'K^MW_@{4-b}/12h'
+    statement: 'For $p\geq5$ and $b\geq4$: $\pi_{p-1+b,b}(S^{p,2})\cong\KMW_{4-b}/12h$, $h=1+\langle-1\rangle$, that is $\GW/12h$ for $b=4$ and $\W$ for $b\geq5$. The stable first stem has $\KM_{4-b}/24$ in place of $\KMW_{4-b}/12h$; the difference is $\mathbf{I}^{5-b}$, the multiples of $\eta\nu$, which is not $0$ on these spheres. Over $\mathbb{C}$ and for $p=5$, $b=4$ it is $\mathbb{Z}/24=\pi_8(S^5)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the EHP sequence of $S^{4,2}$ the sheaf is $\pi_3(S^{4,2})=\KMW_4\cdot\nu\oplus\pi_2(S^{3,2})$ modulo $\KMW_4\cdot[\iota,\iota]$, and $[\iota,\iota]=\pm2\nu\pm E\nu^\prime$. In $\pi_2(S^{3,2})$ the class $\nu^\prime$ generates $\KMW_4/6h$. $S^{5,2}$ is $2$-connected, so the later suspensions are isomorphisms. The proof: `research/motivic-groups-small-rank.md`, §8.'
+    techniques:
+      - id: motivic_ehp
+        role: primary
+      - id: complex_realization
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokWickelgrenWilliams2017
+        locator: 'Theorem 3.2.1, Theorem 4.4.1 and Proposition 5.2.3 (v2)'
+        note: 'the EHP sequence and its range; HP is multiplication by h; P is onto the Witt sheaf π_{9,6}(A³∖0) over fields with a quadratically closed subfield'
+      - ref: Du2026SheavesSimplicialDimensionOne
+        locator: 'Theorem C (v1, p. 3)'
+        note: 'π_2(SL_2) and its contractions'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    added: '2026-12-27'
+
   - id: abh_p1_smash_stable
     atlas: motivic_unstable
     title: Stabilization of $\pi_{n+1}((\mathbb{P}^1)^{\wedge n})$, characteristic $0$
@@ -52454,6 +52658,426 @@ entries:
       status: none
     added: '2026-12-27'
 
+  - id: pi_5_s_5_2_weight_1
+    atlas: motivic_unstable
+    title: '$\pi_{6,1}(S^{5,2})$'
+    target:
+      p: 5
+      q: 2
+    source:
+      a: 6
+      b: 1
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{5}/2\oplus\KM_{2}/3\oplus(\KM_{4}/2\mathbin{.}(\KM_{3}/2\mathbin{.}(\KM_{2}/8\mathbin{.}\KM_{1}/2)))\oplus\mathbb{Z}/2'
+      plain: 'K^M_5/2 + K^M_2/3 + K^M_4/2 . K^M_3/2 . K^M_2/8 . K^M_1/2 + Z/2'
+    statement: '$\pi_{6,1}(S^{5,2})$, a contraction of $\pi_5(S^{5,2})$, is the direct sum of $\KM_{5}/2$, $\KM_{2}/3$, a sheaf with the layers $\KM_{4}/2$, $\KM_{3}/2$, $\KM_{2}/8$, $\KM_{1}/2$ from the bottom and $\mathbb{Z}/2$. Over $\mathbb{C}$ it is $\mathbb{Z}/2=\pi_6(S^5)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The EHP sequence of $S^{4,2}$, whose homotopy sheaves are those of $S^{7,4}$ and $S^{3,2}$ (`hopf_split_s_4_2`), with $[\iota,\iota]=\pm2\nu\pm E\nu^\prime$. The extensions follow from the relations among the generators of $\pi_*(S^5)$, as for $S^{5,3}$; the value is that of $\pi_4(S^{5,3})$ one weight further down. The proof: `research/motivic-groups-small-rank.md`, §8.'
+    techniques:
+      - id: motivic_ehp
+        role: primary
+      - id: complex_realization
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokWickelgrenWilliams2017
+        locator: 'Theorem 3.2.1, Theorem 4.4.1 and Proposition 5.2.3 (v2)'
+        note: 'the EHP sequence and its range; HP is multiplication by h; P is onto the Witt sheaf π_{9,6}(A³∖0) over fields with a quadratically closed subfield'
+      - ref: WickelgrenWilliams2018EHP
+        locator: 'Theorems 1.1 and 1.3 (v3)'
+        note: 'the 2-local fibre sequence X → ΩΣX → ΩΣX∧X'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: Du2026SheavesSimplicialDimensionOne
+        locator: 'Theorem C (v1, p. 3)'
+        note: 'π_2(SL_2) and its contractions'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
+  - id: pi_5_s_5_2_weight_2
+    atlas: motivic_unstable
+    title: '$\pi_{7,2}(S^{5,2})$'
+    target:
+      p: 5
+      q: 2
+    source:
+      a: 7
+      b: 2
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{4}/2\oplus\KM_{1}/3\oplus(\KM_{3}/2\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/8))\oplus\mathbb{Z}/2'
+      plain: 'K^M_4/2 + K^M_1/3 + K^M_3/2 . K^M_2/2 . K^M_1/8 + Z/2'
+    statement: '$\pi_{7,2}(S^{5,2})$, a contraction of $\pi_5(S^{5,2})$, is the direct sum of $\KM_{4}/2$, $\KM_{1}/3$, a sheaf with the layers $\KM_{3}/2$, $\KM_{2}/2$, $\KM_{1}/8$ from the bottom and $\mathbb{Z}/2$. Over $\mathbb{C}$ it is $\mathbb{Z}/2=\pi_7(S^5)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The EHP sequence of $S^{4,2}$, whose homotopy sheaves are those of $S^{7,4}$ and $S^{3,2}$ (`hopf_split_s_4_2`), with $[\iota,\iota]=\pm2\nu\pm E\nu^\prime$. The extensions follow from the relations among the generators of $\pi_*(S^5)$, as for $S^{5,3}$; the value is that of $\pi_4(S^{5,3})$ one weight further down. The proof: `research/motivic-groups-small-rank.md`, §8.'
+    techniques:
+      - id: motivic_ehp
+        role: primary
+      - id: complex_realization
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokWickelgrenWilliams2017
+        locator: 'Theorem 3.2.1, Theorem 4.4.1 and Proposition 5.2.3 (v2)'
+        note: 'the EHP sequence and its range; HP is multiplication by h; P is onto the Witt sheaf π_{9,6}(A³∖0) over fields with a quadratically closed subfield'
+      - ref: WickelgrenWilliams2018EHP
+        locator: 'Theorems 1.1 and 1.3 (v3)'
+        note: 'the 2-local fibre sequence X → ΩΣX → ΩΣX∧X'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: Du2026SheavesSimplicialDimensionOne
+        locator: 'Theorem C (v1, p. 3)'
+        note: 'π_2(SL_2) and its contractions'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
+  - id: pi_5_s_5_2_weight_3
+    atlas: motivic_unstable
+    title: '$\pi_{8,3}(S^{5,2})$'
+    target:
+      p: 5
+      q: 2
+    source:
+      a: 8
+      b: 3
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{3}/2\oplus(\KM_{2}/2\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/24'
+      plain: 'K^M_3/2 + K^M_2/2 . K^M_1/2 + Z/24'
+    statement: '$\pi_{8,3}(S^{5,2})$, a contraction of $\pi_5(S^{5,2})$, is the direct sum of $\KM_{3}/2$, a sheaf with the layers $\KM_{2}/2$, $\KM_{1}/2$ from the bottom and $\mathbb{Z}/24$. Over $\mathbb{C}$ it is $\mathbb{Z}/24=\pi_8(S^5)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The EHP sequence of $S^{4,2}$, whose homotopy sheaves are those of $S^{7,4}$ and $S^{3,2}$ (`hopf_split_s_4_2`), with $[\iota,\iota]=\pm2\nu\pm E\nu^\prime$. The extensions follow from the relations among the generators of $\pi_*(S^5)$, as for $S^{5,3}$; the value is that of $\pi_4(S^{5,3})$ one weight further down. The proof: `research/motivic-groups-small-rank.md`, §8.'
+    techniques:
+      - id: motivic_ehp
+        role: primary
+      - id: complex_realization
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokWickelgrenWilliams2017
+        locator: 'Theorem 3.2.1, Theorem 4.4.1 and Proposition 5.2.3 (v2)'
+        note: 'the EHP sequence and its range; HP is multiplication by h; P is onto the Witt sheaf π_{9,6}(A³∖0) over fields with a quadratically closed subfield'
+      - ref: WickelgrenWilliams2018EHP
+        locator: 'Theorems 1.1 and 1.3 (v3)'
+        note: 'the 2-local fibre sequence X → ΩΣX → ΩΣX∧X'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: Du2026SheavesSimplicialDimensionOne
+        locator: 'Theorem C (v1, p. 3)'
+        note: 'π_2(SL_2) and its contractions'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
+  - id: pi_5_s_5_2_weight_4
+    atlas: motivic_unstable
+    title: '$\pi_{9,4}(S^{5,2})$'
+    target:
+      p: 5
+      q: 2
+    source:
+      a: 9
+      b: 4
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{2}/2\oplus\KM_{1}/2\oplus\mathbb{Z}/2'
+      plain: 'K^M_2/2 + K^M_1/2 + Z/2'
+    statement: '$\pi_{9,4}(S^{5,2})$, a contraction of $\pi_5(S^{5,2})$, is the direct sum of $\KM_{2}/2$, $\KM_{1}/2$ and $\mathbb{Z}/2$. Over $\mathbb{C}$ it is $\mathbb{Z}/2=\pi_9(S^5)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The EHP sequence of $S^{4,2}$, whose homotopy sheaves are those of $S^{7,4}$ and $S^{3,2}$ (`hopf_split_s_4_2`), with $[\iota,\iota]=\pm2\nu\pm E\nu^\prime$. The extensions follow from the relations among the generators of $\pi_*(S^5)$, as for $S^{5,3}$; the value is that of $\pi_4(S^{5,3})$ one weight further down. The proof: `research/motivic-groups-small-rank.md`, §8.'
+    techniques:
+      - id: motivic_ehp
+        role: primary
+      - id: complex_realization
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokWickelgrenWilliams2017
+        locator: 'Theorem 3.2.1, Theorem 4.4.1 and Proposition 5.2.3 (v2)'
+        note: 'the EHP sequence and its range; HP is multiplication by h; P is onto the Witt sheaf π_{9,6}(A³∖0) over fields with a quadratically closed subfield'
+      - ref: WickelgrenWilliams2018EHP
+        locator: 'Theorems 1.1 and 1.3 (v3)'
+        note: 'the 2-local fibre sequence X → ΩΣX → ΩΣX∧X'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: Du2026SheavesSimplicialDimensionOne
+        locator: 'Theorem C (v1, p. 3)'
+        note: 'π_2(SL_2) and its contractions'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
+  - id: pi_5_s_5_2_weight_5
+    atlas: motivic_unstable
+    title: '$\pi_{10,5}(S^{5,2})$'
+    target:
+      p: 5
+      q: 2
+    source:
+      a: 10
+      b: 5
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{1}/2\oplus\mathbb{Z}/2'
+      plain: 'K^M_1/2 + Z/2'
+    statement: '$\pi_{10,5}(S^{5,2})$, a contraction of $\pi_5(S^{5,2})$, is the direct sum of $\KM_{1}/2$ and $\mathbb{Z}/2$. Over $\mathbb{C}$ it is $\mathbb{Z}/2=\pi_{10}(S^5)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The EHP sequence of $S^{4,2}$, whose homotopy sheaves are those of $S^{7,4}$ and $S^{3,2}$ (`hopf_split_s_4_2`), with $[\iota,\iota]=\pm2\nu\pm E\nu^\prime$. The extensions follow from the relations among the generators of $\pi_*(S^5)$, as for $S^{5,3}$; the value is that of $\pi_4(S^{5,3})$ one weight further down. The proof: `research/motivic-groups-small-rank.md`, §8.'
+    techniques:
+      - id: motivic_ehp
+        role: primary
+      - id: complex_realization
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokWickelgrenWilliams2017
+        locator: 'Theorem 3.2.1, Theorem 4.4.1 and Proposition 5.2.3 (v2)'
+        note: 'the EHP sequence and its range; HP is multiplication by h; P is onto the Witt sheaf π_{9,6}(A³∖0) over fields with a quadratically closed subfield'
+      - ref: WickelgrenWilliams2018EHP
+        locator: 'Theorems 1.1 and 1.3 (v3)'
+        note: 'the 2-local fibre sequence X → ΩΣX → ΩΣX∧X'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: Du2026SheavesSimplicialDimensionOne
+        locator: 'Theorem C (v1, p. 3)'
+        note: 'π_2(SL_2) and its contractions'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
+  - id: pi_5_s_5_2_weight_6
+    atlas: motivic_unstable
+    title: '$\pi_{11,6}(S^{5,2})$'
+    target:
+      p: 5
+      q: 2
+    source:
+      a: 11
+      b: 6
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbb{Z}/2'
+      plain: 'Z/2'
+    statement: '$\pi_{11,6}(S^{5,2})$, a contraction of $\pi_5(S^{5,2})$, is $\mathbb{Z}/2$. Over $\mathbb{C}$ it is $\mathbb{Z}/2=\pi_{11}(S^5)$. For $b\geq7$ the group $\pi_{5+b,b}(S^{5,2})$ is $0$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The EHP sequence of $S^{4,2}$, whose homotopy sheaves are those of $S^{7,4}$ and $S^{3,2}$ (`hopf_split_s_4_2`), with $[\iota,\iota]=\pm2\nu\pm E\nu^\prime$. The extensions follow from the relations among the generators of $\pi_*(S^5)$, as for $S^{5,3}$; the value is that of $\pi_4(S^{5,3})$ one weight further down. The proof: `research/motivic-groups-small-rank.md`, §8.'
+    techniques:
+      - id: motivic_ehp
+        role: primary
+      - id: complex_realization
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokWickelgrenWilliams2017
+        locator: 'Theorem 3.2.1, Theorem 4.4.1 and Proposition 5.2.3 (v2)'
+        note: 'the EHP sequence and its range; HP is multiplication by h; P is onto the Witt sheaf π_{9,6}(A³∖0) over fields with a quadratically closed subfield'
+      - ref: WickelgrenWilliams2018EHP
+        locator: 'Theorems 1.1 and 1.3 (v3)'
+        note: 'the 2-local fibre sequence X → ΩΣX → ΩΣX∧X'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: Du2026SheavesSimplicialDimensionOne
+        locator: 'Theorem C (v1, p. 3)'
+        note: 'π_2(SL_2) and its contractions'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
   - id: pi_3_0_of_s_5_3
     atlas: motivic_unstable
     title: $\pi_3$ of $\mathbb{A}^3\smallsetminus0$
@@ -66196,7 +66820,7 @@ errata:
       $d=4$, where the printed proof applies. At $d=3$ the cells take their values from Asok–Fasel–Williams and
       Asok–Wickelgren–Williams (`afw_pi_4_0_of_s_6_3`, `afw_pi_9_5_of_s_6_3`, `aww_first_stem_s_j_3`), which are of the
       form of (3) on $S^{6,3}=\Sigma(\mathbb{A}^3\smallsetminus0)$; the cells $1\leq r\leq4$ at $d=3$, which follow by
-      contraction, are not entered yet. For $d=2$ the cells $\pi_{4+r,r}(S^{5,2})$ stay open.
+      contraction, are not entered yet. For $d=2$ the atlas concludes its own value, with $\KMW_{4-r}/12h$ in place of $\KM_{4-r}/24$, over fields that contain an algebraically closed subfield (`s_p_2_first_stem_low`, `s_p_2_first_stem_weight_3`, `s_p_2_first_stem_high`).
     verification:
       level: citation_checked
       by: claude-opus-5-5

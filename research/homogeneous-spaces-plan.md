@@ -38,6 +38,7 @@ SL_∞/SL_n and Sp_∞/Sp_{2n} have one sphere as a cell in every, or every seco
 - **Done, one weight further**: SL_n in weights n+2 to n and Sp_{2m} in weight 2m+2, over fields with an algebraically closed subfield: [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md).
 - **Done, lower weights**: π_n(SL_n) in all weights ≤ n, π_3(SL_2) = π_3(S^{3,2}) in weights ≤ 3, and π_{n+1}(SL_n) in weights n−1 and n−2; π_{2m+1}(Sp_{2m}) in weights 2m+3 to 2m−2 and π_{2m+2}(Sp_{2m}) in weights 2m+1 to 2m−1: [`motivic-groups-lower-weights.md`](motivic-groups-lower-weights.md).
 - **Done, small rank**: π_4(SL_3) and π_4(S^{3,2}) in all weights ≥ 1, as the 2-stem of S^{7,4} is stable: [`motivic-groups-small-rank.md`](motivic-groups-small-rank.md).
+- **Done, spheres**: π_4 of S^{5,3}, π_5 of S^{6,3} and the first two stems of S^{p,2} and S^{p,3} in weights ≥ 1, by the EHP sequence: the same note.
 - **Next**: Spin_n, whose cells are the quadrics.
 - **Ends** where the 3-stem is needed, and for small n where the spheres are not stable.
 
@@ -57,7 +58,7 @@ The cells of F_4/G_2 and E_6/F_4 are carried over from the compact groups and ne
 
 π_i(Gr_G) = π_i(G)_{−1}, and Gr_G is filtered by projective Schubert varieties with cells S^{2i,i} only.
 
-- For SL_2 this is a filtration of Ω^{1,1}S^{3,2} with one cell S^{2i,i} for each i. Question: does its spectral sequence give π_3 and π_4 of S^{3,2} in weights 1 to 3, where we have nothing?
+- For SL_2 this is a filtration of Ω^{1,1}S^{3,2} with one cell S^{2i,i} for each i. π_3 and π_4 of S^{3,2} are now known by another route ([`motivic-groups-small-rank.md`](motivic-groups-small-rank.md)), so the filtration can be tested against them.
 - The map Gr_{SL_n} → BGL and its Thom spectrum, see programme 4.
 - A guess: in our rule at odd primes a degree d is linked to d+p−1. In geometric Satake the cohomology of Gr_G is described by the centralizer of a principal nilpotent, and the link may be the (p−1)-st power of that nilpotent.
 

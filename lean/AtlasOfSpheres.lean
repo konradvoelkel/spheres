@@ -373,6 +373,7 @@ import AtlasOfSpheres.Unstable.S_1_1
 import AtlasOfSpheres.Unstable.S_2_1
 import AtlasOfSpheres.Unstable.S_3_1
 import AtlasOfSpheres.Unstable.S_3_2
+import AtlasOfSpheres.Unstable.S_5_2
 import AtlasOfSpheres.Unstable.S_5_3
 import AtlasOfSpheres.Unstable.S_6_3
 -- ATLAS-IMPORTS-END
