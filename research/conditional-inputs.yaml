@@ -2092,3 +2092,85 @@ inputs:
     sources:
       - {ref: 'this atlas', locator: 'research/stems-push.md §17, step 4'}
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__Ctheta5__S0.csv, iC = 2, stems 34 and 35'}
+  - id: rows-86
+    lean: TwoPrimary86.lean#rows86
+    with: [TwoPrimary86.lean#Stem86Two.card_two, TwoPrimary86.lean#Stem86Two.card_out, TwoPrimary86.lean#Stem86Two.card_in]
+    used_in: [twoPrimary_stableStem_86]
+    kind: table
+    claim: 'The Adams spectral sequence of the sphere at 2 has in stem 86 these 45 classes on its page 2, with these ranks of differentials. The table leaves three lines of stem 87 open, and nothing is said here about their differentials: d_r from (87,5) for r >= 11, from (87,7) for r >= 7 and from (87,10) for r >= 4. The source leaves the target of base 0 in (86,22) open, with level 9996; it supports a d_4, because both classes of (85,26) are hit by a d_4 and only the two classes left in (86,22) can do this. The class of (86,16) that the table calls permanent is written as hit by a d_6: this is the card d6-Dh1H1.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 85, 86 and 87; the open lines are (87,5), (87,7) and (87,10), base 0 each, levels 9989, 9993 and 9996; for the d_4: (86,22), base 0 and 2, level 9996, and (85,26), base 0 and 1, level 4'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+  - id: h1h1c3
+    lean: TwoPrimary86.lean#Stem86Two.five
+    used_in: [twoPrimary_stableStem_86]
+    kind: print
+    claim: 'h_1^2 c_3 in (87,5) is a permanent cycle.'
+    sources:
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Lemma 7.49 (it is treated as an element of the E_infinity page) and the tables of the differentials, which have no line for it'}
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (87,5): one class, level 9989'}
+  - id: x87-7
+    lean: TwoPrimary86.lean#Stem86Two.seven
+    used_in: [twoPrimary_stableStem_86]
+    kind: print
+    claim: 'x_{87,7} is a permanent cycle: its d_4 and its d_7 are zero, and no other differential is left.'
+    sources:
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Lemma 5.52 (d_4) and Lemma 5.77 (d_7)'}
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (87,7): one class, level 9993'}
+  - id: d6-Dh1H1
+    lean: TwoPrimary86.lean#Stem86Two.ten
+    used_in: [twoPrimary_stableStem_86]
+    kind: print
+    claim: 'Delta h_1 H_1 in (87,10) has d_4 = 0, no d_5, and a d_6 that is not zero and hits the one class of (86,16) that is left.'
+    sources:
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Lemma 5.53 (d_4) and Lemma 5.78 (d_6)'}
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (87,10): one class, level 9996; (86,16), base 0: level 9000, so the table does not know this differential'}
+  - id: moore-exact-86
+    lean: TwoPrimary86.lean#Stem86Two.two_q
+    used_in: [twoPrimary_stableStem_86]
+    kind: standard
+    claim: 'An element of stem 86 that comes from the top cell of S/2 is killed by 2.'
+    sources:
+      - {ref: 'this atlas', locator: 'the long exact sequence of a cofibre sequence'}
+  - id: lines-86
+    lean: TwoPrimary86.lean#Stem86Two.lines
+    used_in: [twoPrimary_stableStem_86]
+    kind: table
+    claim: 'In stem 86 in each of the filtrations 5, 6, 10, 13 and 14 there is a class that is not hit and that is the image of a permanent cycle of S/2 in stem 87 in the same filtration.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 1, stem 87: (5,0), (6,0), (10,0), (13,0), (14,0) go to the bases 0, 1, 0, 0, 1 with level 10000; C2_AdamsE2_ss.csv: all five are of level 9000; S0_AdamsE2_ss.csv: the five targets are of level 9000'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: alpha-86
+    lean: TwoPrimary86.lean#Stem86Two.two_alpha
+    with: [TwoPrimary86.lean#Stem86Two.alpha_mem, TwoPrimary86.lean#Stem86Two.alpha_not_mem]
+    used_in: [twoPrimary_stableStem_86]
+    kind: ours, from print and tables over C
+    claim: 'There is an element of order 2 in stem 86 of filtration exactly 7, detected by h_1 x_{85,6} or by h_1 x_{85,6} + h_0 h_2 h_6 g. This is the extension that Isaksen, Wang and Xu leave open.'
+    sources:
+      - {ref: 'this atlas', locator: 'research/stems-push.md §10'}
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Table 17, the line (86,7,45), and Theorem 7.14'}
+  - id: delta-86
+    lean: TwoPrimary86.lean#Stem86Two.two_delta_not_mem
+    with: [TwoPrimary86.lean#Stem86Two.two_delta, TwoPrimary86.lean#Stem86Two.four_delta, TwoPrimary86.lean#Stem86Two.four_delta_not_mem]
+    used_in: [twoPrimary_stableStem_86]
+    kind: table
+    claim: 'There is an element delta on h_2 h_6 g with 2 delta detected by h_0 h_2 h_6 g in filtration 7 and 4 delta detected by P h_1 h_6 d_0 in filtration 10.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2: (86,6), base 0: target base 1, level 9999; (86,7), base 1: target base 0, level 9997; S0_AdamsE2_ss.csv, (86,7), base 1, and (86,10), base 0: level 9000'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: eps-86
+    lean: TwoPrimary86.lean#Stem86Two.two_eps_not_mem
+    with: [TwoPrimary86.lean#Stem86Two.two_eps, TwoPrimary86.lean#Stem86Two.four_eps, TwoPrimary86.lean#Stem86Two.four_eps_not_mem]
+    used_in: [twoPrimary_stableStem_86]
+    kind: table
+    claim: 'There is an element epsilon on h_0^3 h_6 i in filtration 11 with 2 epsilon detected in filtration 12 and 4 epsilon in filtration 13.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2: (86,11), base 1: target base 1, level 9999; (86,12), base 1: target base 0, level 9999; S0_AdamsE2_ss.csv, (86,12), base 1, and (86,13), base 0: level 9000'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: exponent-86
+    lean: TwoPrimary86.lean#Stem86Two.eight
+    used_in: [twoPrimary_stableStem_86]
+    kind: print
+    claim: 'Every element of the 2-primary stem 86 is killed by 8: both groups that Isaksen, Wang and Xu leave possible have exponent 8.'
+    sources:
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Table 1, stem 86; Corollary 1.3'}

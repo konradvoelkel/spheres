@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 142 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 152 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 116 confirmed, 13 not read again, 13 partly.
+State: 116 confirmed, 23 not read again, 13 partly.
 
 ## `rows-110`
 
@@ -3676,5 +3676,263 @@ In Lean (`TwoPrimary96.lean`, `Stem96Two.eta_a`, fingerprint `01b7f8dee46a`):
 <details><summary>The comment in Lean</summary>
 
 *The product of `a` with $`\eta` has filtration $`14`.*
+
+</details>
+
+## `rows-86`
+
+The Adams spectral sequence of the sphere at 2 has in stem 86 these 45 classes on its page 2, with these ranks of differentials. The table leaves three lines of stem 87 open, and nothing is said here about their differentials: d_r from (87,5) for r >= 11, from (87,7) for r >= 7 and from (87,10) for r >= 4. The source leaves the target of base 0 in (86,22) open, with level 9996; it supports a d_4, because both classes of (85,26) are hit by a d_4 and only the two classes left in (86,22) can do this. The class of (86,16) that the table calls permanent is written as hit by a d_6: this is the card d6-Dh1H1.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_86`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 85, 86 and 87; the open lines are (87,5), (87,7) and (87,10), base 0 each, levels 9989, 9993 and 9996; for the d_4: (86,22), base 0 and 2, level 9996, and (85,26), base 0 and 1, level 4
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- **Not read again yet**
+
+In Lean (`TwoPrimary86.lean`, `rows86`, fingerprint `3ad95cd27424`):
+
+```lean
+def rows86 : List Row :=
+  [(4, .supports 4), (5, .permanent), (6, .permanent), (6, .permanent), (7, .permanent),
+    (7, .permanent), (8, .supports 2), (9, .supports 2), (10, .permanent), (10, .supports 5),
+    (11, .permanent), (11, .supports 5), (12, .permanent), (12, .supports 3), (13, .permanent),
+    (14, .permanent), (14, .supports 2), (15, .supports 2), (16, .hit 3), (16, .hit 6),
+    (16, .supports 2), (17, .hit 2), (17, .supports 3), (19, .hit 2), (22, .hit 2),
+    (22, .supports 4), (22, .supports 4), (23, .hit 2), (24, .hit 2), (25, .supports 2),
+    (25, .supports 4), (26, .supports 2), (27, .hit 4), (27, .supports 2), (28, .hit 4),
+    (28, .supports 2), (29, .supports 2), (30, .supports 2), (31, .hit 4), (31, .supports 2),
+    (32, .supports 2), (33, .supports 4), (40, .hit 4), (41, .hit 2), (42, .hit 2)]
+
+  card_two : ∀ s, Nat.card (StemSpectralSequence.group S.E 2 (86, s)) =
+    2 ^ rows86.countP (·.1 = s)
+
+  card_out : ∀ r (hr : 2 ≤ r) s,
+    Nat.card (StemSpectralSequence.diff S.E r (86, s) (85, s + r)).range =
+      2 ^ rows86.count (s, .supports r)
+
+  card_in : ∀ r (hr : 2 ≤ r) s,
+    ¬ (s - r = 5 ∧ 11 ≤ r ∨ s - r = 7 ∧ 7 ≤ r ∨ s - r = 10 ∧ 4 ≤ r) →
+    Nat.card (StemSpectralSequence.diff S.E r (87, s - r) (86, s)).range =
+      2 ^ rows86.count (s, .hit r)
+```
+
+<details><summary>The comment in Lean</summary>
+
+The lines of the stem $`86`.
+
+</details>
+
+## `h1h1c3`
+
+h_1^2 c_3 in (87,5) is a permanent cycle.
+
+- Kind: print
+- Used in: `twoPrimary_stableStem_86`
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 7.49 (it is treated as an element of the E_infinity page) and the tables of the differentials, which have no line for it
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (87,5): one class, level 9989
+- **Not read again yet**
+
+In Lean (`TwoPrimary86.lean`, `Stem86Two.five`, fingerprint `e1febd484a9d`):
+
+```lean
+  five : permanentCycles S.E (87, 5) = ⊤
+```
+
+<details><summary>The comment in Lean</summary>
+
+*$`h_1^2c_3` is a permanent cycle* (print).
+
+</details>
+
+## `x87-7`
+
+x_{87,7} is a permanent cycle: its d_4 and its d_7 are zero, and no other differential is left.
+
+- Kind: print
+- Used in: `twoPrimary_stableStem_86`
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 5.52 (d_4) and Lemma 5.77 (d_7)
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (87,7): one class, level 9993
+- **Not read again yet**
+
+In Lean (`TwoPrimary86.lean`, `Stem86Two.seven`, fingerprint `f6a5bfbf2ddf`):
+
+```lean
+  seven : permanentCycles S.E (87, 7) = ⊤
+```
+
+<details><summary>The comment in Lean</summary>
+
+*$`x_{87,7}` is a permanent cycle* (print).
+
+</details>
+
+## `d6-Dh1H1`
+
+Delta h_1 H_1 in (87,10) has d_4 = 0, no d_5, and a d_6 that is not zero and hits the one class of (86,16) that is left.
+
+- Kind: print
+- Used in: `twoPrimary_stableStem_86`
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 5.53 (d_4) and Lemma 5.78 (d_6)
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (87,10): one class, level 9996; (86,16), base 0: level 9000, so the table does not know this differential
+- **Not read again yet**
+
+In Lean (`TwoPrimary86.lean`, `Stem86Two.ten`, fingerprint `ddccd6bdc342`):
+
+```lean
+  ten : ∀ r (hr : 2 ≤ r) s, s - r = 10 → 4 ≤ r →
+    Nat.card (StemSpectralSequence.diff S.E r (87, s - r) (86, s)).range =
+      2 ^ rows86.count (s, .hit r)
+```
+
+<details><summary>The comment in Lean</summary>
+
+*$`\Delta h_1H_1` supports a $`d_6`, onto the one class of $`(86, 16)` that is left, and no other differential* (print).
+
+</details>
+
+## `moore-exact-86`
+
+An element of stem 86 that comes from the top cell of S/2 is killed by 2.
+
+- Kind: standard
+- Used in: `twoPrimary_stableStem_86`
+- Source: this atlas, the long exact sequence of a cofibre sequence
+- **Not read again yet**
+
+In Lean (`TwoPrimary86.lean`, `Stem86Two.two_q`, fingerprint `de6365f5bb29`):
+
+```lean
+  two_q : ∀ x, 2 • q.hom x = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+Exactness (standard).
+
+</details>
+
+## `lines-86`
+
+In stem 86 in each of the filtrations 5, 6, 10, 13 and 14 there is a class that is not hit and that is the image of a permanent cycle of S/2 in stem 87 in the same filtration.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_86`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 1, stem 87: (5,0), (6,0), (10,0), (13,0), (14,0) go to the bases 0, 1, 0, 0, 1 with level 10000; C2_AdamsE2_ss.csv: all five are of level 9000; S0_AdamsE2_ss.csv: the five targets are of level 9000
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary86.lean`, `Stem86Two.lines`, fingerprint `5f70601757fa`):
+
+```lean
+  lines : ∀ s ∈ [(5 : ℤ), 6, 10, 13, 14], ∃ a ∈ permanentCycles M.E (87, s),
+    q.page s a ∉ boundaries S.E (86, s + 0)
+```
+
+<details><summary>The comment in Lean</summary>
+
+*In five filtrations there is a class that comes from $`S/2` and is not hit* (table: rows with jump $`0`).
+
+</details>
+
+## `alpha-86`
+
+There is an element of order 2 in stem 86 of filtration exactly 7, detected by h_1 x_{85,6} or by h_1 x_{85,6} + h_0 h_2 h_6 g. This is the extension that Isaksen, Wang and Xu leave open.
+
+- Kind: ours, from print and tables over C
+- Used in: `twoPrimary_stableStem_86`
+- Source: this atlas, research/stems-push.md §10
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 17, the line (86,7,45), and Theorem 7.14
+- **Not read again yet**
+
+In Lean (`TwoPrimary86.lean`, `Stem86Two.two_alpha`, fingerprint `2d83544b7704`):
+
+```lean
+  two_alpha : 2 • α = 0
+
+  alpha_mem : α ∈ (filtration finite_S).stage 7
+
+  alpha_not_mem : α ∉ (filtration finite_S).stage 8
+```
+
+<details><summary>The comment in Lean</summary>
+
+*It has order $`2`.* This decides between the two groups.
+
+</details>
+
+## `delta-86`
+
+There is an element delta on h_2 h_6 g with 2 delta detected by h_0 h_2 h_6 g in filtration 7 and 4 delta detected by P h_1 h_6 d_0 in filtration 10.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_86`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: (86,6), base 0: target base 1, level 9999; (86,7), base 1: target base 0, level 9997; S0_AdamsE2_ss.csv, (86,7), base 1, and (86,10), base 0: level 9000
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary86.lean`, `Stem86Two.two_delta_not_mem`, fingerprint `ecaa6a545fb0`):
+
+```lean
+  two_delta_not_mem : 2 • δ ∉ (filtration finite_S).stage 8
+
+  two_delta : 2 • δ ∈ (filtration finite_S).stage 7
+
+  four_delta : 2 • 2 • δ ∈ (filtration finite_S).stage 10
+
+  four_delta_not_mem : 2 • 2 • δ ∉ (filtration finite_S).stage 11
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The double lies on $`h_0h_2h_6g`* (table: a row with jump $`1`).
+
+</details>
+
+## `eps-86`
+
+There is an element epsilon on h_0^3 h_6 i in filtration 11 with 2 epsilon detected in filtration 12 and 4 epsilon in filtration 13.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_86`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: (86,11), base 1: target base 1, level 9999; (86,12), base 1: target base 0, level 9999; S0_AdamsE2_ss.csv, (86,12), base 1, and (86,13), base 0: level 9000
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary86.lean`, `Stem86Two.two_eps_not_mem`, fingerprint `013930c14a98`):
+
+```lean
+  two_eps_not_mem : 2 • ε ∉ (filtration finite_S).stage 13
+
+  two_eps : 2 • ε ∈ (filtration finite_S).stage 12
+
+  four_eps : 2 • 2 • ε ∈ (filtration finite_S).stage 13
+
+  four_eps_not_mem : 2 • 2 • ε ∉ (filtration finite_S).stage 14
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The double lies on $`h_0^4h_6i`* (table: a row with jump $`1`).
+
+</details>
+
+## `exponent-86`
+
+Every element of the 2-primary stem 86 is killed by 8: both groups that Isaksen, Wang and Xu leave possible have exponent 8.
+
+- Kind: print
+- Used in: `twoPrimary_stableStem_86`
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 1, stem 86; Corollary 1.3
+- **Not read again yet**
+
+In Lean (`TwoPrimary86.lean`, `Stem86Two.eight`, fingerprint `79fb58729889`):
+
+```lean
+  eight : ∀ x : S.Group, 2 • 2 • 2 • x = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+*$`8\pi = 0`* (print: both groups that are possible have this property).
 
 </details>
