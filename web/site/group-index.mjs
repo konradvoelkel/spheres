@@ -25,6 +25,8 @@ export const STEM_CELLS = new Map(
 );
 export const STEM_PAGE = new Map([...STEM_CELLS.keys()].map((k) => [k, `${atlasPath(GS.id)}stem/${k}/`]));
 export const stemUrl = (k) => STEM_PAGE.get(k) || null;
+/** The number of a stem, linked where the stem has a page. */
+export const stemLink = (k) => (stemUrl(k) ? `<a href="${stemUrl(k)}">${k}</a>` : String(k));
 /** The entries of the classical stable atlas about one stem: integral, at a prime, superseded (each its own page). */
 export const STEM_ENTRIES = new Map();
 if (GS)

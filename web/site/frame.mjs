@@ -216,6 +216,8 @@ export function page(
   },
 ) {
   if (pages.has(path)) throw new Error(`duplicate page ${path}`);
+  const dead = body.match(/href="(?:null|undefined)[^"]*"[^<]{0,60}/);
+  if (dead) throw new Error(`${path} links to a page that does not exist: ${dead[0]}`);
   const group = groupOf(path);
   const top = path.split("/")[1];
   const atlas = atlasesByPath[top]?.id;

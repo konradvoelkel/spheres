@@ -26,7 +26,7 @@ import {
   rangeText,
 } from "../ext.mjs";
 import { ownValue } from "../grid-data.mjs";
-import { atlasCanon, stemUrl } from "../group-index.mjs";
+import { atlasCanon, stemLink, stemUrl } from "../group-index.mjs";
 import { cellUrl, crumbsNav, itemUrl, shortRef } from "../links.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { page, subnav } from "../frame.mjs";
@@ -568,7 +568,7 @@ page(EXT.motivic.path, {
       [...RANGES.keys()]
         .map(
           (k) =>
-            `<tr><td><a href="${stemUrl(k)}">${k}</a></td><td>${rangeText(k).replace(" elements", "")}</td><td>${powerOf2(LARGE.stems.get(k).bound)}</td></tr>`,
+            `<tr><td>${stemLink(k)}</td><td>${rangeText(k).replace(" elements", "")}</td><td>${powerOf2(LARGE.stems.get(k).bound)}</td></tr>`,
         )
         .join("") +
       '</tbody></table></div><p><a href="/data/ext/stem-ranges-lwx-2.json" download>The ranges [JSON]</a>, as exponents of 2</p>\n' +
