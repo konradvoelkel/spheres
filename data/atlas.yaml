@@ -10501,6 +10501,7 @@ rules:
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. The source of the splitting works in characteristic $\neq2$; that $\operatorname{SL}_2\times\operatorname{SL}_2$ acts on the matrices of size $2$ with the determinant as invariant form holds over every field.
+    lean_weaker: 'It has isomorphisms of the homotopy sheaves, for each $(a,b)$ by itself, not the isomorphism of schemes they come from.'
     added: '2026-12-24'
   - id: mspin_8_splitting
     atlas: motivic_spin
@@ -10521,6 +10522,7 @@ rules:
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. 
+    lean_weaker: 'It has isomorphisms of the homotopy sheaves, for each $(a,b)$ by itself, not the isomorphism of schemes they come from.'
     added: '2026-12-24'
   - id: c2spin_3_4_weight_0
     atlas: c2_spin
@@ -11917,6 +11919,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Bredon pp. 286–289 read on the page images, p. 291 as text. The section is ours and unrefereed.
+    lean_weaker: 'It has the fixed point map and its section; the kernel and the formula for $b=1$ are missing.'
     added: '2026-12-26'
   - id: c2_fixed_points_below_underlying
     title: Fixed points detect everything below the underlying dimension
@@ -18115,6 +18118,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
+    lean_weaker: 'It says only that the sheaf is an extension, not that the extension does not split.'
     added: '2026-12-27'
   - id: mexc_e6_pi5_weight_6
     atlas: motivic_exceptional
@@ -18496,6 +18500,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
+    lean_weaker: 'It says only that the sheaf is an extension, not that the extension does not split.'
     added: '2026-12-27'
 
   - id: mexc_g2_pi4_low
@@ -23695,6 +23700,7 @@ families:
       note: >-
         All three read on the rendered pages. That the cell is the stable $\pi_{n+1,n}\mathbb{1}$, $n=r-d$, is the atlas's
         reading of `abh_p1_freudenthal_iso` (Milnor–Witt stem $1\leq\min(3,d)-2$); the bound itself is Theorem 7.2.2(3).
+    lean_weaker: 'It says only that the sheaf contains this subsheaf; the map to the Grothendieck–Witt sheaf, whose kernel it is, is missing.'
     added: '2026-12-07'
   - id: abh_rso_first_stem_stable_range
     atlas: motivic_unstable
@@ -23826,6 +23832,7 @@ families:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: Read on the rendered pages 70–71; statement and proof agree for $d$ odd.
+    lean_weaker: 'It says only that there is an epimorphism onto the first stem of $S^{3+d,d}$, not that it is the suspension, and says nothing of its kernel.'
     added: '2026-12-07'
   - id: abh_s2_first_stem_even
     atlas: motivic_unstable
@@ -23875,6 +23882,7 @@ families:
       by: claude-opus-5-5
       date: '2026-12-15'
       note: ABH pp. 70–71 read on the rendered pages (2026-12-07, again 2026-12-15), Asok–Wickelgren–Williams' Theorem 4.4.1 on 2026-12-06. Unverified until 2026-12-15 because of the printed $h^0$, now settled as a misprint.
+    lean_weaker: 'It says only that there is an epimorphism onto the first stem of $S^{3+d,d}$, not that it is the suspension, and says nothing of its kernel.'
     added: '2026-12-07'
   - id: fasel_first_stem_p1_wedge_2
     atlas: motivic_unstable
@@ -23990,6 +23998,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean_weaker: 'It says only that the sheaf is an extension; the comparison with the stable first stem is missing.'
     added: '2026-12-27'
 
   - id: s_p_2_first_stem_weight_3
@@ -24522,6 +24531,7 @@ families:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: 'the theorem is stated; its proof is only sketched in the source'
+    lean_weaker: 'It says only that the sheaf contains this subsheaf, not that the inclusion comes from $\nu_n$.'
     added: '2026-12-04'
   - id: pi_i_s1_vanishing
     atlas: classical_unstable
@@ -24816,6 +24826,7 @@ families:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: 'Theorem 5.3.1(2) is stated for k not formally real; for formally real k part (3) covers all j ≥ 0, so the range j ≤ 2q holds over every perfect field of characteristic ≠ 2'
+    lean_weaker: 'It says only that there is a surjection, not that it is the James–Hopf invariant.'
     added: '2026-12-04'
   - id: aww_rational_hopf_real
     atlas: motivic_unstable
@@ -24844,6 +24855,7 @@ families:
       - {ref: AsokWickelgrenWilliams2017, locator: 'Theorem 5.3.1(1), (3) (v2, p. 52)'}
       - {ref: AsokWickelgrenWilliams2017, locator: 'Corollary 5.1.10(2) (v2, p. 45)', note: 'W ⊗ Q ≠ 0 over a formally real field'}
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
+    lean_weaker: 'It says only that there is a surjection, not that it is the James–Hopf invariant.'
     added: '2026-12-04'
   - id: zargar_weight_zero_away_from_p
     atlas: motivic_stable
@@ -24889,6 +24901,7 @@ families:
         Zargar's p is the exponential characteristic; the family records only p > 0, the case p = 1 being Levine's. The
         decomposition "prime-to-p part ⊕ p-primary part" is the atlas's reading of a torsion group A with
         A[1/p] ≅ π^s_n[1/p]; the source states the localized isomorphism and the rational vanishing.
+    lean_weaker: 'It says only that there is an injective map, not that it comes from the constant functor or that it is an isomorphism.'
     added: '2026-12-04'
   - id: levine_weight_zero
     atlas: motivic_stable
@@ -24957,6 +24970,7 @@ families:
         The source states faithfulness in its introduction with a two-line proof sketch in footnote 1, not as a
         numbered theorem. The injectivity on π_n and the direct summand over subfields of C are the atlas's reading of
         "faithful" and "left splitting".
+    lean_weaker: 'It says only that there is an injective map, not that it comes from the constant functor.'
     added: '2026-12-04'
   - id: rso_second_stem_kernel
     atlas: motivic_stable
@@ -25063,6 +25077,7 @@ families:
     citations:
       - {ref: Rondigs2026Integers, locator: 'Theorem 5.2 (v2, p. 18)', note: 'a surjection for s = 1, R = Z or Z_(p)'}
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: read on the page image}
+    lean_weaker: 'It says only that there is a surjective map, not that it is the unit map to $\mathbf{kq}$.'
     added: '2026-12-04'
   - id: c2_sign_suspended_self_maps
     atlas: c2_unstable
@@ -25301,6 +25316,7 @@ families:
         book (Lemma 7.33, not read in Morel). The cell is open as of Morel 2012; later literature on π_1(S^1 ∧ G_m^∧i),
         i ≥ 3, was not found in the sources read. Until 2026-12-10 the family recorded the contracted epimorphism as a
         bound; it was dropped that day, because no proof was known for $i\geq3$, and restored on 2026-12-22 after Wittich's Corollary 2.4 and Du's Theorem 3.5 were read.
+    lean_weaker: 'It says only that there is an epimorphism, not that it is the contracted Hurewicz map.'
     added: '2026-12-04'
   - id: pi2_sl2_contractions_nonsplit
     atlas: motivic_unstable
@@ -25425,6 +25441,7 @@ families:
       date: '2026-12-22'
       note: >-
         Theorem 7.1, (7.1) and the assumption of §7 read in the text layer (p. 29), the introduction on the page image of p. 3. Proofs not read.
+    lean_weaker: 'It says only that the sheaf contains this subsheaf, not that it is a direct summand.'
     added: '2026-12-22'
   - id: pi2_s1_gm_even_summand
     atlas: motivic_unstable
@@ -25454,6 +25471,7 @@ families:
       date: '2026-12-22'
       note: >-
         Theorem 7.1 and the assumption of §7 read in the text layer (p. 29). Proofs not read.
+    lean_weaker: 'It says only that the sheaf contains this subsheaf, not that it is a direct summand.'
     added: '2026-12-22'
   - id: pi1_s1_gm_odd_contractions
     atlas: motivic_unstable
@@ -25488,6 +25506,7 @@ families:
       date: '2026-12-22'
       note: >-
         Corollaries 4.2, 4.3 (p. 10) and Theorems 5.13, 5.14 (p. 23) read in the text layer; Du's notation $K_i=\KMW_i$, $\mathbf{k}_j(\ell)=\KM_j/\ell$ on pp. 1–2. Proofs not read.
+    lean_weaker: 'It says only that there is an epimorphism onto two of the summands; the summand $2\KM_{2i-b}$, the kernel, and that the extension is central are missing.'
     added: '2026-12-22'
   - id: pi1_s1_gm_far_contractions_odd
     atlas: motivic_unstable
@@ -25921,6 +25940,7 @@ families:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: 'that the families start at j = 0 is read from the proof of Theorem 3.5 (i ∈ N, base element at i = 0); the open status of the groups is the atlas''s'
+    lean_weaker: 'It says only that the groups contain an element of order 2; the image of the elements in the homotopy of tmf, and that they form periodic families, is missing.'
     added: '2026-12-04'
   - id: bbq_192_periodic_tmf_detected_simple_torsion
     atlas: classical_stable
@@ -25957,6 +25977,7 @@ families:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: 'the cell π^s_17 (m = 17, j = 0) is left to Toda''s table, where the group is known; the stems m are the atlas''s arithmetic from the degrees |η| = 1, |ν| = 3, |κ| = 14, |κ̄| = 20, |Δ| = 24 in tmf_*; the paper lists the classes x, not the stems'
+    lean_weaker: 'It says only that the groups contain an element of order 2; the image of the elements in the homotopy of tmf, and that they form periodic families, is missing.'
     added: '2026-12-04'
   - id: afh_rational_punctured_affine_space
     atlas: motivic_unstable
@@ -26276,6 +26297,7 @@ families:
         `adams_image_of_j_stems_91_124` (2026-12-04, logged in docs/VERIFICATION.md), not re-read. The numbers
         $m(2s)$ are the atlas's computation (`adams_m` in scripts/atlas/expr.py); they agree with the integral values of
         every known stem $4s-1\leq83$.
+    lean_weaker: 'It says only that the group contains a cyclic group of this order, not that this is the image of $J$ or a direct summand.'
     added: '2026-12-06'
   - id: serre_stem_1
     atlas: classical_unstable
@@ -26936,6 +26958,7 @@ families:
       date: '2026-12-26'
       note: >-
         Read as rendered: Theorem 4.3 and its proof in §7, the end of the proof that the obstruction has filtration at least 9 (pp. 50–51), Corollary 8.1, Lemma 8.2, the proof of Theorem A and Appendix B. Not read: §§5–6 in full and Appendices A, C and D, on which the proof rests; Lemma 8.2 rests on Appendix D. We did not run the programs. The computer step: the Adams $E_2$-terms of $V(1)$ and of $V(1)\wedge L(1)_{23}$ with some products, and one unstable calculation, called (D): for $n=161$, $s=9$ the unstable and the stable $E_2$-term for maps into $S^{23}$ are two-dimensional and the suspension map has rank 2. Two programs without common code (one in Rust, one in SageMath) agree; a separate checker certifies the stable calculations, each in a declared range ($t\leq168$, $s\leq22$ for $V(1)\wedge L(1)_{23}$), but not (D). The paper is not refereed and says that AI tools were used. The counting of differentials in §7.3 was followed. For $j=0$ the groups known in the atlas, all $n$ for $m\leq30$ and $n\geq41$ for $m=40$, contain $\mathbb{Z}/3$.
+    lean_weaker: 'It says only that the groups contain an element of order 3, not which one, or that the elements come from a sphere of fixed dimension.'
     added: '2026-12-26'
   - id: imw_s2_s3_contains_z3
     atlas: classical_unstable
@@ -27048,6 +27071,7 @@ families:
         pp. 2–4. The theorem names no bidegrees: the cell is the atlas's, from P = (8, 4) in (stem, weight), h₁ = (1, 1),
         τ = (0, −1), h₀ = (0, 0), h₃ = (7, 4), anchored by v₁⁴η ∈ π_{9,5} on p. 3. Reading (2, η)-completion as
         2-completion on this base is the atlas's (Hu–Kriz–Ormsby).
+    lean_weaker: 'It says only that the groups are not zero, not that the $v_1$-periodic class named in the text is not zero.'
     added: '2026-12-05'
     localization: {kind: completion, at: 2}
   - id: quigley_v1_periodic_tau_eta2_fq
@@ -27086,6 +27110,7 @@ families:
         pp. 2–4. The theorem names no bidegrees: the cell is the atlas's, from P = (8, 4) in (stem, weight), h₁ = (1, 1),
         τ = (0, −1), h₀ = (0, 0), h₃ = (7, 4), anchored by v₁⁴η ∈ π_{9,5} on p. 3. Reading (2, η)-completion as
         2-completion on this base is the atlas's (Hu–Kriz–Ormsby).
+    lean_weaker: 'It says only that the groups are not zero, not that the $v_1$-periodic class named in the text is not zero.'
     added: '2026-12-05'
     localization: {kind: completion, at: 2}
   - id: quigley_v1_periodic_tau_eta3_fq
@@ -27124,6 +27149,7 @@ families:
         pp. 2–4. The theorem names no bidegrees: the cell is the atlas's, from P = (8, 4) in (stem, weight), h₁ = (1, 1),
         τ = (0, −1), h₀ = (0, 0), h₃ = (7, 4), anchored by v₁⁴η ∈ π_{9,5} on p. 3. Reading (2, η)-completion as
         2-completion on this base is the atlas's (Hu–Kriz–Ormsby).
+    lean_weaker: 'It says only that the groups are not zero, not that the $v_1$-periodic class named in the text is not zero.'
     added: '2026-12-05'
     localization: {kind: completion, at: 2}
   - id: quigley_v1_periodic_tau_eta2_number_field
@@ -27162,6 +27188,7 @@ families:
         pp. 2–4. The theorem names no bidegrees: the cell is the atlas's, from P = (8, 4) in (stem, weight), h₁ = (1, 1),
         τ = (0, −1), h₀ = (0, 0), h₃ = (7, 4), anchored by v₁⁴η ∈ π_{9,5} on p. 3. Reading (2, η)-completion as
         2-completion on this base is the atlas's (Hu–Kriz–Ormsby).
+    lean_weaker: 'It says only that the groups are not zero, not that the $v_1$-periodic class named in the text is not zero.'
     added: '2026-12-05'
     localization: {kind: completion, at: 2}
   - id: quigley_v1_periodic_tau_eta3_number_field
@@ -27200,6 +27227,7 @@ families:
         pp. 2–4. The theorem names no bidegrees: the cell is the atlas's, from P = (8, 4) in (stem, weight), h₁ = (1, 1),
         τ = (0, −1), h₀ = (0, 0), h₃ = (7, 4), anchored by v₁⁴η ∈ π_{9,5} on p. 3. Reading (2, η)-completion as
         2-completion on this base is the atlas's (Hu–Kriz–Ormsby).
+    lean_weaker: 'It says only that the groups are not zero, not that the $v_1$-periodic class named in the text is not zero.'
     added: '2026-12-05'
     localization: {kind: completion, at: 2}
   - id: kmxz_ko_image_z2_c2
@@ -27235,6 +27263,7 @@ families:
       date: '2026-12-26'
       note: >-
         Theorem 1.1, both propositions and both tables read as rendered. The lower bound shown here does not depend on this preprint or on the one it builds on: `research/c2-lower-bounds-ko.md` has a proof of our own, unrefereed, read by two Claude readers. That the image is not larger rests on the preprint, which is not refereed and takes families of elements from a second one that we did not check. Compared with every cell of the atlas in which the image is not zero and the group is known, over $C_2$ and, through realization, over $\mathbb{R}$: no group is too small. That the integral group maps onto the image is our step.
+    lean_weaker: 'It says only that the group maps onto this one, not that this is the image in the homotopy of $ko_{C_2}$.'
     added: '2026-12-26'
     localization: {kind: completion, at: 2}
   - id: kmxz_ko_image_z2_r
@@ -27271,6 +27300,7 @@ families:
       date: '2026-12-26'
       note: >-
         Theorem 1.1, both propositions and both tables read as rendered. The lower bound shown here does not depend on this preprint or on the one it builds on: `research/c2-lower-bounds-ko.md` has a proof of our own, unrefereed, read by two Claude readers. That the image is not larger rests on the preprint, which is not refereed and takes families of elements from a second one that we did not check. Compared with every cell of the atlas in which the image is not zero and the group is known, over $C_2$ and, through realization, over $\mathbb{R}$: no group is too small. The step from $C_2$ to $\mathbb{R}$ is ours.
+    lean_weaker: 'It says only that the group maps onto this one, not that this is the image in the homotopy of $ko_{C_2}$.'
     added: '2026-12-26'
     localization: {kind: completion, at: 2}
   - id: kmxz_ko_image_z2_squared_c2
@@ -27306,6 +27336,7 @@ families:
       date: '2026-12-26'
       note: >-
         Theorem 1.1, both propositions and both tables read as rendered. The lower bound shown here does not depend on this preprint or on the one it builds on: `research/c2-lower-bounds-ko.md` has a proof of our own, unrefereed, read by two Claude readers. That the image is not larger rests on the preprint, which is not refereed and takes families of elements from a second one that we did not check. Compared with every cell of the atlas in which the image is not zero and the group is known, over $C_2$ and, through realization, over $\mathbb{R}$: no group is too small. That the integral group maps onto the image is our step.
+    lean_weaker: 'It says only that the group maps onto this one, not that this is the image in the homotopy of $ko_{C_2}$.'
     added: '2026-12-26'
     localization: {kind: completion, at: 2}
   - id: kmxz_ko_image_z2_squared_r
@@ -27342,6 +27373,7 @@ families:
       date: '2026-12-26'
       note: >-
         Theorem 1.1, both propositions and both tables read as rendered. The lower bound shown here does not depend on this preprint or on the one it builds on: `research/c2-lower-bounds-ko.md` has a proof of our own, unrefereed, read by two Claude readers. That the image is not larger rests on the preprint, which is not refereed and takes families of elements from a second one that we did not check. Compared with every cell of the atlas in which the image is not zero and the group is known, over $C_2$ and, through realization, over $\mathbb{R}$: no group is too small. The step from $C_2$ to $\mathbb{R}$ is ours.
+    lean_weaker: 'It says only that the group maps onto this one, not that this is the image in the homotopy of $ko_{C_2}$.'
     added: '2026-12-26'
     localization: {kind: completion, at: 2}
   - id: quigley_v1_periodic_tau_eta2_r
@@ -27376,6 +27408,7 @@ families:
       date: '2026-12-26'
       note: >-
         The statements and the proof read as rendered, pp. 23–24. The bidegree is ours, from $P=(8,4)$, $h_1=(1,1)$, $\tau=(0,-1)$ in (stem, weight); it agrees with the tridegree $(8i+j,4i+j,4i+j-1)$ in the proof of Proposition 5.5. Independently: `research/c2-lower-bounds-ko.md`, §3 (ours, unrefereed), constructs an element of this group over $C_2$, and by realization over $\mathbb{R}$, whose underlying class is $\eta\mu_{8i+1}\neq0$; that it is the class named here is not shown. For $i=1$ the known 2-completed group over $\mathbb{R}$ is not zero.
+    lean_weaker: 'It says only that the groups are not zero, not that the $v_1$-periodic class named in the text is not zero.'
     added: '2026-12-26'
     localization: {kind: completion, at: 2}
   - id: quigley_v1_periodic_tau_eta3_r
@@ -27410,6 +27443,7 @@ families:
       date: '2026-12-26'
       note: >-
         The statements and the proof read as rendered, pp. 23–24. The bidegree is ours, from $P=(8,4)$, $h_1=(1,1)$, $\tau=(0,-1)$ in (stem, weight); it agrees with the tridegree $(8i+j,4i+j,4i+j-1)$ in the proof of Proposition 5.5. Independently: `research/c2-lower-bounds-ko.md`, §3 (ours, unrefereed), constructs an element of this group over $C_2$, and by realization over $\mathbb{R}$, whose underlying class is $\eta^2\mu_{8i+1}\neq0$; that it is the class named here is not shown. For $i=1$ the known 2-completed group over $\mathbb{R}$ is not zero.
+    lean_weaker: 'It says only that the groups are not zero, not that the $v_1$-periodic class named in the text is not zero.'
     added: '2026-12-26'
     localization: {kind: completion, at: 2}
   - id: quigley_v1_periodic_tau_eta3_c2
@@ -27444,6 +27478,7 @@ families:
       date: '2026-12-26'
       note: >-
         The statements and the proof read as rendered, pp. 23–24. The bidegree is ours, from $P=(8,4)$, $h_1=(1,1)$, $\tau=(0,-1)$ in (stem, weight); it agrees with the tridegree $(8i+j,4i+j,4i+j-1)$ in the proof of Proposition 5.5. Independently: `research/c2-lower-bounds-ko.md`, §3 (ours, unrefereed), constructs an element of this group over $C_2$, whose underlying class is $\eta^2\mu_{8i+1}\neq0$; that it is the class named here is not shown. For $i=1$ the known 2-completed group over $\mathbb{R}$ is not zero. The group is finite, since $s\neq0$ and $s\neq w$, so the integral group is not zero either (our step).
+    lean_weaker: 'It says only that the groups are not zero, not that the $v_1$-periodic class named in the text is not zero.'
     added: '2026-12-26'
     localization: {kind: completion, at: 2}
   - id: davies_144_periodic_3_primary
@@ -27484,6 +27519,7 @@ families:
       date: '2026-12-26'
       note: >-
         The statements and the table read as rendered, and the proof of Proposition 4.2. For $13$, $23$, $85$, $95$ also Theorem B and the proofs of Proposition 3.6 and Corollary 3.31 of Carrick–Davies. For $95$ no printed proof is complete: Proposition 3.6 does not name $\alpha_1\beta_1\beta_{6+9t/3}$, and the proof of Corollary 3.31 argues in $\mathrm{tmf}$, where this product is zero. The argument of Proposition 3.6 covers it too: $d_5(\Delta^{4+6t})=\pm\alpha\beta^2\Delta^{3+6t}$ does not lift to $\mathrm{j}^2$, and we checked by degrees that nothing else can hit the class. None of the four uses Proposition 3.34 there. For $t=0$ the products in $13$, $23$ and $95$ are named in our tables of the 3-primary stems, and stem $85$ contains $(\mathbb{Z}/3)^2$ there. The list of stems was computed by a script from these statements. The families start at $j=0$ because the statements allow every index $s,t\geq0$. Checked against the known stems of the atlas. That a nonzero 3-local class gives an element of order 3 is our step (the stems are finite). $49$ and $129$ rest only on Proposition 4.7, whose proof uses Corollary 4.4. For $129$ its reduction to $i=0$ uses $3\beta_{3^ns/j,i+2}=\beta_{3^ns/j,i+1}$ the wrong way round. For $49$ only $i=0$ occurs, but the proof of Proposition 4.3 for $j>3^{n-1}$ does not convince us: adding $9N$ to the exponent $3^ns$ does not raise its divisibility by 3. This matters first for $\beta_{27/23}$ in stem 338.
+    lean_weaker: 'It says only that the groups contain an element of order 3, not that it is a product of classes $\beta$ and $\alpha_1$.'
     added: '2026-12-26'
   - id: cd_192_periodic_order_8
     atlas: classical_stable
@@ -27534,6 +27570,7 @@ families:
         order 8 in the 2-completion is one in $\pi^s_d$. Checked against the atlas: the 2-primary $\pi^s_{23}$
         ($\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2$) contains $\mathbb{Z}/8$; $\pi^s_{71}$ is open there. The
         open status of the groups is the atlas's.
+    lean_weaker: 'It says only that the groups contain an element of this order; which one, and that these elements form a periodic family, is missing.'
     added: '2026-12-05'
   - id: cd_192_periodic_order_4
     atlas: classical_stable
@@ -27579,6 +27616,7 @@ families:
         against the atlas: the 2-primary $\pi^s_{47}$ ($\mathbb{Z}/32\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$) and
         $\pi^s_{74}$ ($(\mathbb{Z}/4)^3\oplus\mathbb{Z}/2$ in the IWX table) contain $\mathbb{Z}/4$; $\pi^s_{119}$ is
         open there.
+    lean_weaker: 'It says only that the groups contain an element of this order; which one, and that these elements form a periodic family, is missing.'
     added: '2026-12-05'
   - id: cd_192_periodic_order_2
     atlas: classical_stable
@@ -27630,6 +27668,7 @@ families:
         $j=0$ as for `cd_192_periodic_order_8`. Checked against the atlas: the 2-primary groups in stems 26, 48, 72, 73
         are nonzero; stems 95, 120, 122 are open there (at 120 and 122 the 2-primary cokernel of J contains
         $(\mathbb{Z}/2)^2$ and $\mathbb{Z}/2$).
+    lean_weaker: 'It says only that the groups contain an element of this order; which one, and that these elements form a periodic family, is missing.'
     added: '2026-12-05'
   - id: bq_192_periodic_simple_eta_torsion
     atlas: classical_stable
@@ -27680,6 +27719,7 @@ families:
         ($c\in\mathit{tmf}_{k-4}C$, element in $\pi_{k-6}S$); it agrees with Theorem A. The bound $\mathbb{Z}/2$ is the
         atlas's step (a nonzero element of a finite 2-group gives one of order 2), not the paper's. The open status of
         the groups is the atlas's; Table 1 (pp. 9–12, tmf-homology) was not read.
+    lean_weaker: 'It says only that the groups contain an element of order 2, not that $\eta$ annihilates it or what its image in the homotopy of tmf is.'
     added: '2026-12-05'
   - id: mrw_beta_family_nonzero
     atlas: classical_stable
@@ -27736,6 +27776,7 @@ families:
         arithmetic. On 2026-12-06 Toda 1959, Theorem 4.15, read on the page image of p. 321; Toda's
         stem $2(rp+s)(p-1)-2(r-s)$ with $r=t$, $s=t-1$ is $2(p^2-1)t-2p$ (the atlas's arithmetic). On 2026-12-16 Smith
         1970, Theorem 5.3, read on the page image of p. 833; his stem $2tp^2-2p-2t$ is the same.
+    lean_weaker: 'It says only that the group contains an element of order $p$, not that $\beta_t$ is one.'
     added: '2026-12-05'
   - id: mrw_alpha1_beta_products_nonzero
     atlas: classical_stable
@@ -27789,6 +27830,7 @@ families:
         $\mathbb{Z}/5$ (Isaksen–Wang–Xu), the 5-primary $\pi^s_{93}$ is $\mathbb{Z}/5$, $\alpha_1\beta_2$ (Ravenel); the
         7-primary part of $\pi^s_{93}$ is new to the atlas. On 2026-12-06 Toda 1959, Theorem 4.15, read on the page image
         of p. 321; Toda's stem $2(rp+s+1)(p-1)-2(r-s)-1$ with $r=s'$, $s=s'-1$ is $2(p^2-1)s'-3$ (the atlas's arithmetic).
+    lean_weaker: 'It says only that the group contains an element of order $p$, not that the product $\alpha_1\beta_s$ is one.'
     added: '2026-12-05'
   - id: dfjk_rational_stems_spec_z
     atlas: motivic_stable
@@ -27950,6 +27992,7 @@ families:
       by: claude-opus-5-5
       date: '2026-12-15'
       note: "Read on the page images of arXiv 1002.5007v2, pp. 1, 2, 15–18 (2026-12-06). Index translation: dimension $(i-1)(1-\\alpha)-\\epsilon\\alpha$ is $(s,w)=(-\\epsilon,-i+1-\\epsilon)$, Milnor–Witt stem $i-1$ (checked against Figure 3, p. 15). The extension, from the $E_2$-term of Theorem 5.12, is the atlas's step of 2026-12-15; until then the family had the surjection only and covered $s=-2$ too."
+    lean_weaker: 'It says only that there is a map onto this group, not that it is the unit map to $H\mathbb{Z}_2$ or that its kernel is $\mathbb{Z}/2$.'
     added: '2026-12-06'
     localization:
       kind: completion
@@ -28000,6 +28043,7 @@ families:
         definition (p. 33). The restriction to $j\geq1$ for $n=2,3$ and the cap $j\leq n+2$ are the atlas's. Footnote 1
         (p. 5): Morel's Lemma 1.15 is published for infinite fields, so "a cautious reader may want to furthermore
         assume $k$ is infinite and perfect"; the atlas follows the theorem as stated.
+    lean_weaker: 'It says only that there is an epimorphism, not that it is the degree map in Hermitian K-theory.'
     added: '2026-12-06'
   - id: af_ko_degree_onto_first_stem
     atlas: motivic_stable
@@ -28044,6 +28088,7 @@ families:
         definition $\pi^{s\mathbb{A}^1}_{1,j}=\operatorname{colim}_n\pi_{n+1,n+j}((\mathbb{P}^1)^{\wedge n})$ and Theorem 5,
         which give $j\geq-3$ (and Remark 4.4.6 doubts surjectivity below). The cells stay $-3\leq j\leq3$ (the statement says why). The translation to
         $\pi_{1+j,j}(\mathbb{1})$ is the atlas's (stabilization as in the conventions).
+    lean_weaker: 'It says only that there is an epimorphism, not that it is the degree map in Hermitian K-theory.'
     added: '2026-12-06'
   - id: abh_first_stem_punctured_low
     atlas: motivic_unstable
@@ -28094,6 +28139,7 @@ families:
         j). On 2026-12-07 (claude-opus-5-5) the value became an open "?" with the bound, so that the stable value can reach
         these cells; Röndigs–Spitzweck–Østvær 2024, Theorem 1.1, read on the rendered page. That the cell is the stable one
         is the atlas's reading of `abh_p1_freudenthal_iso`.
+    lean_weaker: 'It says only that the sheaf contains this subsheaf; the map to the Grothendieck–Witt sheaf, whose kernel it is, is missing.'
     added: '2026-12-06'
   - id: toda_1960_alpha_p3
     atlas: classical_unstable
@@ -28138,6 +28184,7 @@ families:
         are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of the built
         bundle): every proved integral or 3-local value on the family's 594 cells in the window has a summand of order
         divisible by 3 (342 comparisons, no disagreement).
+    lean_weaker: 'It says only that the group contains an element of order $p$, not that $\alpha_j(n)$ is one or that it is a suspension from $S^3$.'
     added: '2026-12-07'
   - id: toda_1960_alpha_p5
     atlas: classical_unstable
@@ -28175,6 +28222,7 @@ families:
         are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of the built
         bundle): every proved integral or 5-local value on the family's 297 cells in the window has a summand of order
         divisible by 5 (127 comparisons, no disagreement).
+    lean_weaker: 'It says only that the group contains an element of order $p$, not that $\alpha_j(n)$ is one or that it is a suspension from $S^3$.'
     added: '2026-12-07'
   - id: toda_1960_alpha_p7
     atlas: classical_unstable
@@ -28212,6 +28260,7 @@ families:
         are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of the built
         bundle): every proved integral or 7-local value on the family's 198 cells in the window has a summand of order
         divisible by 7 (74 comparisons, no disagreement).
+    lean_weaker: 'It says only that the group contains an element of order $p$, not that $\alpha_j(n)$ is one or that it is a suspension from $S^3$.'
     added: '2026-12-07'
   - id: toda_1960_alpha_p11
     atlas: classical_unstable
@@ -28249,6 +28298,7 @@ families:
         $\mathbb{Z}/11$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
         the built bundle): every proved integral or 11-local value on the family's 99 cells in the window has a summand
         of order divisible by 11 (51 comparisons, no disagreement).
+    lean_weaker: 'It says only that the group contains an element of order $p$, not that $\alpha_j(n)$ is one or that it is a suspension from $S^3$.'
     added: '2026-12-07'
   - id: toda_1960_alpha_p13
     atlas: classical_unstable
@@ -28286,6 +28336,7 @@ families:
         $\mathbb{Z}/13$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
         the built bundle): every proved integral or 13-local value on the family's 99 cells in the window has a summand
         of order divisible by 13 (23 comparisons, no disagreement).
+    lean_weaker: 'It says only that the group contains an element of order $p$, not that $\alpha_j(n)$ is one or that it is a suspension from $S^3$.'
     added: '2026-12-07'
   - id: toda_1960_alpha_p17
     atlas: classical_unstable
@@ -28323,6 +28374,7 @@ families:
         $\mathbb{Z}/17$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
         the built bundle): every proved integral or 17-local value on the family's 66 cells in the window has a summand
         of order divisible by 17 (19 comparisons, no disagreement).
+    lean_weaker: 'It says only that the group contains an element of order $p$, not that $\alpha_j(n)$ is one or that it is a suspension from $S^3$.'
     added: '2026-12-07'
   - id: toda_1960_alpha_p19
     atlas: classical_unstable
@@ -28360,6 +28412,7 @@ families:
         $\mathbb{Z}/19$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
         the built bundle): every proved integral or 19-local value on the family's 66 cells in the window has a summand
         of order divisible by 19 (17 comparisons, no disagreement).
+    lean_weaker: 'It says only that the group contains an element of order $p$, not that $\alpha_j(n)$ is one or that it is a suspension from $S^3$.'
     added: '2026-12-07'
   - id: toda_1960_alpha_p23
     atlas: classical_unstable
@@ -28397,6 +28450,7 @@ families:
         $\mathbb{Z}/23$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
         the built bundle): no proved integral or 23-local value lies on the family's 33 cells in the window, so nothing
         to compare.
+    lean_weaker: 'It says only that the group contains an element of order $p$, not that $\alpha_j(n)$ is one or that it is a suspension from $S^3$.'
     added: '2026-12-07'
   - id: toda_1960_alpha_p29
     atlas: classical_unstable
@@ -28434,6 +28488,7 @@ families:
         $\mathbb{Z}/29$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
         the built bundle): no proved integral or 29-local value lies on the family's 33 cells in the window, so nothing
         to compare.
+    lean_weaker: 'It says only that the group contains an element of order $p$, not that $\alpha_j(n)$ is one or that it is a suspension from $S^3$.'
     added: '2026-12-07'
   - id: toda_1960_alpha_p31
     atlas: classical_unstable
@@ -28471,6 +28526,7 @@ families:
         $\mathbb{Z}/31$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
         the built bundle): no proved integral or 31-local value lies on the family's 33 cells in the window, so nothing
         to compare.
+    lean_weaker: 'It says only that the group contains an element of order $p$, not that $\alpha_j(n)$ is one or that it is a suspension from $S^3$.'
     added: '2026-12-07'
   - id: toda_1960_alpha_p37
     atlas: classical_unstable
@@ -28508,6 +28564,7 @@ families:
         $\mathbb{Z}/37$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
         the built bundle): no proved integral or 37-local value lies on the family's 33 cells in the window, so nothing
         to compare.
+    lean_weaker: 'It says only that the group contains an element of order $p$, not that $\alpha_j(n)$ is one or that it is a suspension from $S^3$.'
     added: '2026-12-07'
   - id: hm_kappa_bar_192_periodic
     atlas: classical_stable
@@ -28547,6 +28604,7 @@ families:
         Read on the page images of the preliminary report, pp. 24–25. The stems $20+192j$, the case $j=0$ (where
         $\pi^s_{20}=\mathbb{Z}/24$ contains $\mathbb{Z}/8$) and the step from "order 8" to the bound "contains
         $\mathbb{Z}/8$" are the atlas's. The report sketches its proofs.
+    lean_weaker: 'It says only that the groups contain an element of this order; which one, and that these elements form a periodic family, is missing.'
     added: '2026-12-07'
   - id: segal_rational_c2_finite
     atlas: c2_stable
@@ -28805,6 +28863,7 @@ families:
         Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8) of the 2014 preprint; §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition 3.3 on pp. 5 and 7, the
         proof of Theorem 3.12 on p. 10. The paper's $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$,
         $\sigma\in\pi_{7,4}$). The published version (Proc. AMS 2018) was not read; its numbering may differ.
+    lean_weaker: 'It says only that the groups are not zero, not that the class named in the text is not zero.'
     added: '2026-12-07'
     localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
   - id: andrews_w1_periodic_nu2_c
@@ -28841,6 +28900,7 @@ families:
         Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8) of the 2014 preprint; §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition 3.3 on pp. 5 and 7, the
         proof of Theorem 3.12 on p. 10. The paper's $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$,
         $\sigma\in\pi_{7,4}$). The published version (Proc. AMS 2018) was not read; its numbering may differ.
+    lean_weaker: 'It says only that the groups are not zero, not that the class named in the text is not zero.'
     added: '2026-12-07'
     localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
   - id: andrews_w1_periodic_nu3_c
@@ -28877,6 +28937,7 @@ families:
         Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8) of the 2014 preprint; §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition 3.3 on pp. 5 and 7, the
         proof of Theorem 3.12 on p. 10. The paper's $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$,
         $\sigma\in\pi_{7,4}$). The published version (Proc. AMS 2018) was not read; its numbering may differ.
+    lean_weaker: 'It says only that the groups are not zero, not that the class named in the text is not zero.'
     added: '2026-12-07'
     localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
   - id: andrews_w1_periodic_eta2_eta4_c
@@ -28915,6 +28976,7 @@ families:
         Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8) of the 2014 preprint; §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition 3.3 on pp. 5 and 7, the
         proof of Theorem 3.12 on p. 10. The paper's $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$,
         $\sigma\in\pi_{7,4}$). The published version (Proc. AMS 2018) was not read; its numbering may differ.
+    lean_weaker: 'It says only that the groups are not zero, not that the class named in the text is not zero.'
     added: '2026-12-07'
     localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
   - id: andrews_w1_periodic_sigmabar_c
@@ -28951,6 +29013,7 @@ families:
         Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8) of the 2014 preprint; §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition 3.3 on pp. 5 and 7, the
         proof of Theorem 3.12 on p. 10. The paper's $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$,
         $\sigma\in\pi_{7,4}$). The published version (Proc. AMS 2018) was not read; its numbering may differ.
+    lean_weaker: 'It says only that the groups are not zero, not that the class named in the text is not zero.'
     added: '2026-12-07'
     localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
   - id: andrews_w1_periodic_sigmabar_nu_c
@@ -28987,6 +29050,7 @@ families:
         Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8) of the 2014 preprint; §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition 3.3 on pp. 5 and 7, the
         proof of Theorem 3.12 on p. 10. The paper's $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$,
         $\sigma\in\pi_{7,4}$). The published version (Proc. AMS 2018) was not read; its numbering may differ.
+    lean_weaker: 'It says only that the groups are not zero, not that the class named in the text is not zero.'
     added: '2026-12-07'
     localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
   - id: ormsby_padic_stem_minus_two
@@ -30025,6 +30089,7 @@ families:
         Theorem 7.2.2(2), (3) and the proof read on the rendered pp. 70–71 of v3 (2026-12-07, claude-opus; again on
         2026-12-21, claude-opus-5-5). Combining (2) with (3), the range of $d$ and $r$ (that of `abh_first_stem_s3`) and
         the undetermined subsheaf are the atlas's.
+    lean_weaker: 'It says only that there is an epimorphism onto the first stem of $S^{3+d,d}$, not that it is the suspension, and says nothing of its kernel.'
     added: '2026-12-21'
 
 # ---- 2026-12-21 (claude-opus-5-5): restricted to d >= 4 like abh_first_stem_s3 (Dissent
@@ -31396,6 +31461,7 @@ families:
       date: '2026-12-24'
       note: >-
         Read in the versions named, in the text layer. Our steps, for the stable group: $\operatorname{U}\cong\operatorname{SU}\times S^\sigma$ as $C_2$-spaces, and $S^\sigma$ has no homotopy in the degrees named. For $b\geq1$ the group is $\pi_{i+(b-1)\sigma}(k\mathbb{R})$. In the basis of the source, for $i\geq0$ and $b\geq1$, the classes are the $a^r\bar v^jU^m$ of Bott periodic K-theory with Reality, whose group in degree $i+(b-1)\sigma$ is $\pi_{i-b+1}(\mathrm{KO})$. For $b=0$ it is $\pi_i(\operatorname{SO})$. For finite $n$: $\operatorname{SU}(m+1)/\operatorname{SU}(m)=S^{m+(m+1)\sigma}$, and obstruction theory.
+    lean_weaker: 'It leaves out the cells with $i=0$, where Lean has only a pointed set.'
     added: '2026-12-24'
   - id: c2su_stable_z2
     atlas: c2_su
@@ -31426,6 +31492,7 @@ families:
       date: '2026-12-24'
       note: >-
         Read in the versions named, in the text layer. Our steps, for the stable group: $\operatorname{U}\cong\operatorname{SU}\times S^\sigma$ as $C_2$-spaces, and $S^\sigma$ has no homotopy in the degrees named. For $b\geq1$ the group is $\pi_{i+(b-1)\sigma}(k\mathbb{R})$. In the basis of the source, for $i\geq0$ and $b\geq1$, the classes are the $a^r\bar v^jU^m$ of Bott periodic K-theory with Reality, whose group in degree $i+(b-1)\sigma$ is $\pi_{i-b+1}(\mathrm{KO})$. For $b=0$ it is $\pi_i(\operatorname{SO})$. For finite $n$: $\operatorname{SU}(m+1)/\operatorname{SU}(m)=S^{m+(m+1)\sigma}$, and obstruction theory.
+    lean_weaker: 'It leaves out the cells with $i=0$, where Lean has only a pointed set.'
     added: '2026-12-24'
   - id: c2su_connected
     atlas: c2_su
@@ -40242,9 +40309,9 @@ tables:
       - {source: {k: 108}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component only. β₂β₆/₃; no im J'}
       - {source: {k: 124}, value: {latex: '0', plain: '0'}, note: '3-primary component only. coker J is 0; no im J'}
     localization: {kind: completion, at: 3}
-  - id: three_primary_stems_111_127_bounds
+  - id: three_primary_stems_111_126_bounds
     atlas: classical_stable
-    title: 'Orders of the 3-primary stable stems 111 to 127: bounds'
+    title: 'Orders of the 3-primary stable stems 111 to 126: bounds'
     base: {id: integral}
     level: sections
     group_kind: abelian
@@ -40252,11 +40319,11 @@ tables:
     status: open_unknown
     conclusion: atlas
     statement: >-
-      **3-primary components only (completed at 3), and only bounds.** The order of the 3-primary part of $\pi^s_k$ for $111\le k\le127$, where it is not settled (`three_primary_stems_107_124_settled`): at most what the published
+      **3-primary components only (completed at 3), and only bounds.** The order of the 3-primary part of $\pi^s_k$ for $111\le k\le126$, where it is not settled (`three_primary_stems_107_124_settled`): at most what the published
       differentials leave of the cokernel of $J$, times the image of $J$; at least the image of $J$. The stems 112, 118, 122 and 126 have entries of their own. The atlas's own conclusion, not refereed. The groups are not determined.
     sketch: >-
       The $E_2$ term of the Adams–Novikov spectral sequence at 3 is our computation (`/ext/odd/3/`); eight published differentials and their multiples are taken out. A further differential can only make the order smaller.
-      The bounds are for the order: which extensions there are is not known. The bounds go on to stem 158 on that page. Details: `research/odd-primes.md`, §3.
+      The bounds are for the order: which extensions there are is not known. The grid ends there; the bounds go on to stem 158 on that page. Details: `research/odd-primes.md`, §3.
     techniques:
       - {id: adams_novikov_spectral_sequence, role: primary}
     citations:
@@ -40269,6 +40336,7 @@ tables:
       date: '2026-12-27'
       note: >-
         The differentials were read in the sources when the table `adams-novikov-3` was made (2026-12-23); its $E_2$ term agrees with the independent data of Belmont and Wang, and the lengths it leaves agree with Ravenel's Table A3.4 in every stem to 108 but 107 (erratum for that stem). `tests/test_three_primary_bounds.py` computes every cell again from the table. The conclusion is ours, with no outside referee.
+    lean_weaker: 'It has the bounds for the order and a cyclic subgroup, not that this subgroup is the image of $J$.'
     added: '2026-12-27'
     cells:
       - {source: {k: 111}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/3'], order: {p: 3, log_min: 1, log_max: 3}, note: '3-primary component only. coker J of order at most 3²; im J Z/3 (t = 28)'}}}
@@ -40281,7 +40349,6 @@ tables:
       - {source: {k: 121}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 0, log_max: 2}, note: '3-primary component only. coker J of order at most 3²; no im J'}}}
       - {source: {k: 123}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/3'], order: {p: 3, log_min: 1, log_max: 2}, note: '3-primary component only. coker J of order at most 3; im J Z/3 (t = 31)'}}}
       - {source: {k: 125}, value: {latex: '?', plain: '?', bounds: {order: {p: 3, log_min: 0, log_max: 1}, note: '3-primary component only. coker J of order at most 3; no im J'}}}
-      - {source: {k: 127}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/3'], order: {p: 3, log_min: 1, log_max: 3}, note: '3-primary component only. coker J of order at most 3²; im J Z/3 (t = 32)'}}}
     localization: {kind: completion, at: 3}
   - id: ravenel_five_primary_stems_91_126
     atlas: classical_stable
@@ -42229,6 +42296,7 @@ tables:
         of pp. 3 and 12–14 (claude-opus-5-5, 2026-12-05): the splitting (Im J)_ℓ → π_k S_ℓ → π_k L_K(1)S and the orders
         ℓ^{1+ν_ℓ(2s)} (ℓ-adic valuation of u^{2s} − 1 for a topological generator u of Z_ℓ^×) are the atlas's reading, and
         agree with the odd parts of m(2s)
+    lean_weaker: 'It says only that the group contains these subgroups, or maps onto them, not that they are the image of $J$ and $\mu_k$ or direct summands.'
     added: '2026-12-04'
     cells:
       - source:
@@ -42447,6 +42515,7 @@ tables:
         12–14, 43–48. Section 11 (the construction of the classes $v_2^{16}x$) was not read; those cells rely on the
         summary on p. 44. The subgroups in the cells (a nonzero 2-primary element gives $\mathbb{Z}/2$; the image of
         $J$ added in the stems $8j$) are the atlas's step. The open status of the groups is the atlas's.
+    lean_weaker: 'It says only that the group contains an element of order 2, not which class it is, that it is outside the image of $J$, or that its Kervaire invariant is 0.'
     added: '2026-12-05'
     cells:
       - {source: {k: 100}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/2'], note: 'coker J contains κ̄^5, nonzero in π_* tmf (Table 1, p. 46)'}}}
@@ -61335,6 +61404,7 @@ entries:
         a bound: Lemma 2.10 and its proof re-read on the rendered page (p. 11); that the square at 2 computes the 2-localization, and the summand, are the atlas's. On
         2026-12-25 entered as the whole integral group, from Gant–Williams (arXiv 2510.10033v3, text layer).
     lean: {status: none}
+    lean_weaker: 'It has the group, not its generators.'
     added: '2026-12-05'
   - id: belmont_isaksen_c_motivic_pi_15_5
     atlas: motivic_stable
@@ -61462,6 +61532,7 @@ entries:
         2026-12-07. That $\eta_4\neq0$ follows from $\eta^2\eta_4\neq0$ is the atlas's step; "detects" alone says the
         same. The published version (Proc. AMS 2018) was not read.
     lean: {status: none}
+    lean_weaker: 'It says only that the groups are not zero, not that the class named in the text is not zero.'
     added: '2026-12-08'
     localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
   - id: wo_pi_19_0_fq_1mod4
@@ -61694,6 +61765,7 @@ entries:
       date: '2026-12-04'
       note: 'only the 2-primary part is stated (entry classical_stable_pi_51_two_primary); the open status is the atlas''s (odd primes not read)'
     lean: {status: none}
+    lean_weaker: 'It says only that the group contains this one; that this is the whole 2-primary part, and which elements generate it, is missing.'
     added: '2026-12-04'
   - id: classical_stable_pi_51_iwx
     atlas: classical_stable
@@ -61805,6 +61877,7 @@ entries:
       date: '2026-12-04'
       note: 'only the 2-primary part is stated (entry classical_stable_pi_60_two_primary); the open status is the atlas''s (odd primes not read)'
     lean: {status: none}
+    lean_weaker: 'It says only that the group contains this one; that this is the whole 2-primary part, and which elements generate it, is missing.'
     added: '2026-12-04'
   - id: classical_stable_pi_60_iwx
     atlas: classical_stable
@@ -61998,6 +62071,7 @@ entries:
         step
     lean:
       status: none
+    lean_weaker: 'It says only that the group contains an element of order 2, not that this element is a $\theta_5$.'
     added: '2026-12-04'
   - id: classical_stable_pi_70_iwx
     atlas: classical_stable
@@ -62039,6 +62113,7 @@ entries:
       note: "the open status is the source's: the PNAS Table 1 lists alternatives, and the later determination is announced, not proved; IsaksenWangXu2023 Table 1 row 70 read on the rendered p. 6 of v3 on 2026-12-07 (claude-opus-5-5)"
     lean:
       status: none
+    lean_weaker: 'It says only that the group is not zero; that it is one of the groups listed in the text is missing.'
     added: '2026-12-04'
   - id: classical_stable_pi_70_lwx
     atlas: classical_stable
@@ -62124,6 +62199,7 @@ entries:
       note: "the open status is the source's: the PNAS Table 1 lists alternatives, and the later determination is announced, not proved; IsaksenWangXu2023 Table 1 row 71 read on the rendered p. 6 of v3 on 2026-12-07 (claude-opus-5-5)"
     lean:
       status: none
+    lean_weaker: 'It says only what is common to the alternatives of the text, that the group contains the odd torsion and the $v_1$-periodic part named there; that the group is one of the listed ones is missing.'
     added: '2026-12-04'
   - id: classical_stable_pi_71_lwx
     atlas: classical_stable
@@ -62231,6 +62307,7 @@ entries:
       date: '2026-12-04'
       note: "the open status is the source's: Table 1 lists alternatives"
     lean: {status: none}
+    lean_weaker: 'It says only what is common to the alternatives of the text, that the group contains the odd torsion and the $v_1$-periodic part named there; that the group is one of the listed ones is missing.'
     added: '2026-12-04'
   - id: classical_stable_pi_82_two_primary
     atlas: classical_stable
@@ -62326,6 +62403,7 @@ entries:
       date: '2026-12-04'
       note: "the open status is the source's: Table 1 lists alternatives"
     lean: {status: none}
+    lean_weaker: 'It says only what is common to the alternatives of the text, that the group contains the odd torsion and the $v_1$-periodic part named there; that the group is one of the listed ones is missing.'
     added: '2026-12-04'
   - id: classical_stable_pi_83_two_primary
     atlas: classical_stable
@@ -62387,6 +62465,7 @@ entries:
       date: '2026-12-04'
       note: "the open status is the source's: Table 1 lists alternatives"
     lean: {status: none}
+    lean_weaker: 'It says only what is common to the alternatives of the text, that the group contains the odd torsion and the $v_1$-periodic part named there; that the group is one of the listed ones is missing.'
     added: '2026-12-04'
   - id: classical_stable_pi_84_lwx
     atlas: classical_stable
@@ -62535,6 +62614,7 @@ entries:
       note: rows of the 2023 tables read on the page images of v3 and the dataset by a script on 2026-12-15 (the survey on 2026-12-04). That one extension, from filtration 5 to 7, is all that is left is the atlas's reading of the dataset; Table 17 of the paper has it among the possible ones
     lean:
       status: none
+    lean_weaker: 'It says only what is common to the alternatives of the text, that the group contains the odd torsion and the $v_1$-periodic part named there; that the group is one of the listed ones is missing.'
     added: '2026-12-04'
   - id: classical_stable_pi_86
     atlas: classical_stable
@@ -62633,6 +62713,7 @@ entries:
       note: row 86 of the 2023 table and Table 17 read on the page images of v3 on 2026-12-15; the survey read on 2026-12-04
     lean:
       status: none
+    lean_weaker: 'It says only what is common to the alternatives of the text, that the group contains the odd torsion and the $v_1$-periodic part named there; that the group is one of the listed ones is missing.'
     added: '2026-12-04'
   - id: classical_stable_pi_87_iwx
     atlas: classical_stable
@@ -62663,6 +62744,7 @@ entries:
       date: '2026-12-04'
       note: "the open status is the source's: Table 1 lists alternatives"
     lean: {status: none}
+    lean_weaker: 'It says only what is common to the alternatives of the text, that the group contains the odd torsion and the $v_1$-periodic part named there; that the group is one of the listed ones is missing.'
     added: '2026-12-04'
   - id: classical_stable_pi_87_iwx_2023
     atlas: classical_stable
@@ -62730,6 +62812,7 @@ entries:
       date: '2026-12-04'
       note: "the open status is the source's: Table 1 lists alternatives"
     lean: {status: none}
+    lean_weaker: 'It says only what is common to the alternatives of the text, that the group contains the odd torsion and the $v_1$-periodic part named there; that the group is one of the listed ones is missing.'
     added: '2026-12-04'
   - id: classical_stable_pi_90_lwx
     atlas: classical_stable
@@ -62961,6 +63044,7 @@ entries:
       note: 'The dataset was read by a script from the archive logged on 2026-12-15. The value is the atlas’s own conclusion, with no second reader. The same reading (order and number of cyclic summands, with the open entries as ranges) agrees with the atlas’s 2-primary group in all 88 stems up to 90 that have one'
     lean:
       status: none
+    lean_weaker: 'It says only that the group contains this subgroup; the order of the whole group is missing.'
     added: '2026-12-23'
   - id: classical_stable_pi_94
     atlas: classical_stable
@@ -63064,6 +63148,7 @@ entries:
       note: 'The rows of the datasets were read by scripts; the lemmas of Isaksen–Wang–Xu in the text layer of v3. The order is the atlas’s own conclusion: a second instance of Claude, asked to refute the argument, found no wrong step and completed three; the list was read the same way on 2026-12-27; there is no outside referee. The multiplications by η on the cofibre of τ agree in two programs, the published table and `algnov`'
     lean:
       status: none
+    lean_weaker: 'It has the order; that the group is one of the short list in the text is missing.'
     added: '2026-12-26'
   - id: classical_stable_pi_96
     atlas: classical_stable
@@ -63167,6 +63252,7 @@ entries:
       note: 'The rows of the datasets were read by scripts; the lemmas of Isaksen–Wang–Xu in the text layer of v3. The order is the atlas’s own conclusion: a second instance of Claude, asked to refute the argument, found no wrong step and completed three; there is no outside referee'
     lean:
       status: none
+    lean_weaker: 'It has the order and a subgroup; which classes generate the subgroup, and that they are outside the image of $J$, is missing.'
     added: '2026-12-26'
   - id: classical_stable_pi_97_lwx
     atlas: classical_stable
@@ -63272,6 +63358,7 @@ entries:
       note: 'Theorem 8.1 of Andrews–Miller and the lemmas of Isaksen–Wang–Xu were read at the locators (text layer), the rows of the datasets by scripts. The order is the atlas’s own conclusion: a second instance of Claude, asked to refute the argument, repaired two steps and found no contradiction; the list was read the same way on 2026-12-27; there is no outside referee'
     lean:
       status: none
+    lean_weaker: 'It has the order; that the group is one of the short list in the text is missing.'
     added: '2026-12-26'
   - id: classical_stable_pi_101
     atlas: classical_stable
@@ -63397,6 +63484,7 @@ entries:
       note: 'The rows of the datasets were read by scripts. The order is the atlas’s own conclusion: a second instance of Claude, asked to refute the argument, found no wrong step and computed the value that had been taken from a quotation; the list was read the same way on 2026-12-27; there is no outside referee'
     lean:
       status: none
+    lean_weaker: 'It has the order; that the group is one of the short list in the text is missing.'
     added: '2026-12-26'
   - id: classical_stable_pi_102
     atlas: classical_stable
@@ -63578,6 +63666,7 @@ entries:
       note: 'The rows of the datasets were read by scripts; Proposition 4.2 was read for the table bhhm_coker_j_two_primary_stems_96_122. The bound is the atlas’s own conclusion: a second instance of Claude read the argument with a program of its own; there is no outside referee'
     lean:
       status: none
+    lean_weaker: 'It says only that the group contains an element of order 4, not that $C_1$ detects one.'
     added: '2026-12-27'
   - id: classical_stable_pi_108
     atlas: classical_stable
@@ -63673,6 +63762,7 @@ entries:
       note: 'The rows of the datasets were read by scripts, products in Ext computed again from the relations of the dataset. The order is the atlas’s own conclusion: the lemma was found by a second instance of Claude that had been asked to refute a longer argument, and a third reading went through its proof and the rows; there is no outside referee'
     lean:
       status: none
+    lean_weaker: 'It has the order and a subgroup; which classes generate the subgroup, and that they are outside the image of $J$, is missing.'
     added: '2026-12-26'
   - id: classical_stable_pi_109
     atlas: classical_stable
@@ -63835,6 +63925,7 @@ entries:
         have $r\ge5$, so nothing hits filtration 2) are the atlas's. The tables of Behrens–Hill–Hopkins–Mahowald
         (v4, pp. 44–45) list no 3-primary element in this stem.
     lean: {status: none}
+    lean_weaker: 'It says that the group contains an element of order 3, not that this is $\beta_{9/8}$.'
     added: '2026-12-07'
     localization: {kind: completion, at: 3}
   - id: classical_stable_pi_110_two_primary_lwx
@@ -63899,7 +63990,7 @@ entries:
     statement: >-
       **3-primary component only (completed at 3).** The 3-primary part of the cokernel of $J$ in stem 112 contains the
       nonzero class $\beta_{6/3}\beta_1^3$ (Table 1), so $S^{112}$ has an exotic smooth structure. The group is not
-      determined. That its order is at most $3^3$ is the atlas's conclusion from its table of the Adams–Novikov spectral sequence (`three_primary_stems_111_127_bounds`).
+      determined. That its order is at most $3^3$ is the atlas's conclusion from its table of the Adams–Novikov spectral sequence (`three_primary_stems_111_126_bounds`).
     sketch: >-
       The classes $\beta_{k/j}$ are the $v_2$-periodic composites through generalized Moore spectra, nonzero by
       Miller–Ravenel–Wilson; the paper adds that its 3-primary classes are 144-periodic, citing Behrens–Pemmaraju.
@@ -63916,6 +64007,7 @@ entries:
         ($|\beta_{6/3}|=82$, $|\beta_1|=10$ at $p=3$). That a nonzero 3-primary element gives $\mathbb{Z}/3$ is the
         atlas's step; the open status is the atlas's. The atlas's 3-primary Ravenel table stops at stem 106.
     lean: {status: none}
+    lean_weaker: 'It says that the group contains an element of order 3, not that this is $\beta_{6/3}\beta_1^3$ or that it is outside the image of $J$.'
     added: '2026-12-05'
     localization: {kind: completion, at: 3}
   - id: classical_stable_pi_114_three_primary_beta_9_7
@@ -63971,7 +64063,7 @@ entries:
         note: 'contains the class β_{9/6}'
     statement: >-
       **3-primary component only (completed at 3).** The 3-primary stem 118 contains the nonzero class
-      $\beta_{9/6}$, a permanent cycle of Adams–Novikov filtration 2. The group is not determined. That its order is at most $3^2$ is the atlas's conclusion from its table of the Adams–Novikov spectral sequence (`three_primary_stems_111_127_bounds`).
+      $\beta_{9/6}$, a permanent cycle of Adams–Novikov filtration 2. The group is not determined. That its order is at most $3^2$ is the atlas's conclusion from its table of the Adams–Novikov spectral sequence (`three_primary_stems_111_126_bounds`).
     sketch: >-
       Belmont–Shimomura construct a $v_2^9$ self map on the generalized Moore spectrum $S/(3,v_1^8)$; the families
       $\beta_{9t+9/j}$ built with it are permanent cycles, and $t=0$ gives $\beta_{9/j}$.
@@ -63988,6 +64080,7 @@ entries:
         have $r\ge5$, so nothing hits filtration 2) are the atlas's. The tables of Behrens–Hill–Hopkins–Mahowald
         (v4, pp. 44–45) list no 3-primary element in this stem.
     lean: {status: none}
+    lean_weaker: 'It says that the group contains an element of order 3, not that this is $\beta_{9/6}$.'
     added: '2026-12-07'
     localization: {kind: completion, at: 3}
   - id: classical_stable_pi_122_three_primary_beta_9_5
@@ -64008,7 +64101,7 @@ entries:
         note: 'contains the class β_{9/5}'
     statement: >-
       **3-primary component only (completed at 3).** The 3-primary stem 122 contains the nonzero class
-      $\beta_{9/5}$, a permanent cycle of Adams–Novikov filtration 2. The group is not determined. That its order is at most $3^4$ is the atlas's conclusion from its table of the Adams–Novikov spectral sequence (`three_primary_stems_111_127_bounds`).
+      $\beta_{9/5}$, a permanent cycle of Adams–Novikov filtration 2. The group is not determined. That its order is at most $3^4$ is the atlas's conclusion from its table of the Adams–Novikov spectral sequence (`three_primary_stems_111_126_bounds`).
     sketch: >-
       Belmont–Shimomura construct a $v_2^9$ self map on the generalized Moore spectrum $S/(3,v_1^8)$; the families
       $\beta_{9t+9/j}$ built with it are permanent cycles, and $t=0$ gives $\beta_{9/j}$.
@@ -64025,6 +64118,7 @@ entries:
         have $r\ge5$, so nothing hits filtration 2) are the atlas's. The tables of Behrens–Hill–Hopkins–Mahowald
         (v4, pp. 44–45) list no 3-primary element in this stem.
     lean: {status: none}
+    lean_weaker: 'It says that the group contains an element of order 3, not that this is $\beta_{9/5}$.'
     added: '2026-12-07'
     localization: {kind: completion, at: 3}
   - id: classical_stable_pi_125_nonzero
@@ -64052,6 +64146,7 @@ entries:
       - {ref: WangXu2017, locator: 'Proposition 1.12 and its proof (v4, p. 4)'}
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
     lean: {status: none}
+    lean_weaker: 'It says only that the group is not zero, not that a class $\bar\kappa^4\{w\}$ outside the image of $J$ is.'
     added: '2026-12-04'
   - id: classical_stable_pi_126_theta6
     atlas: classical_stable
@@ -64110,7 +64205,7 @@ entries:
         note: 'contains the class β_{9/4}'
     statement: >-
       **3-primary component only (completed at 3).** The 3-primary stem 126 contains the nonzero class
-      $\beta_{9/4}$, a permanent cycle of Adams–Novikov filtration 2. The group is not determined. That its order is at most $3^2$ is the atlas's conclusion from its table of the Adams–Novikov spectral sequence (`three_primary_stems_111_127_bounds`).
+      $\beta_{9/4}$, a permanent cycle of Adams–Novikov filtration 2. The group is not determined. That its order is at most $3^2$ is the atlas's conclusion from its table of the Adams–Novikov spectral sequence (`three_primary_stems_111_126_bounds`).
     sketch: >-
       Belmont–Shimomura construct a $v_2^9$ self map on the generalized Moore spectrum $S/(3,v_1^8)$; the families
       $\beta_{9t+9/j}$ built with it are permanent cycles, and $t=0$ gives $\beta_{9/j}$.
@@ -64127,6 +64222,7 @@ entries:
         have $r\ge5$, so nothing hits filtration 2) are the atlas's. The tables of Behrens–Hill–Hopkins–Mahowald
         (v4, pp. 44–45) list no 3-primary element in this stem.
     lean: {status: none}
+    lean_weaker: 'It says that the group contains an element of order 3, not that this is $\beta_{9/4}$.'
     added: '2026-12-07'
     localization: {kind: completion, at: 3}
   - id: classical_stable_pi_126_two_primary_coker_j_kervaire_zero
@@ -64182,6 +64278,7 @@ entries:
         2-primary Adams spectral sequence, so the 2-primary part is nonzero and contains $\mathbb{Z}/2$; this and the
         count with $\theta_6$ are the atlas's steps.
     lean: {status: none}
+    lean_weaker: 'It says only that the group contains an element of order 2, not that this element is outside the image of $J$ and of Kervaire invariant 0.'
     added: '2026-12-05'
   - id: c2_stable_pi_15_8
     atlas: c2_stable

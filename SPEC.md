@@ -819,6 +819,10 @@ and not linked; a test fails on any in the real data.
 
 The rules below are those of `scripts/atlas/lean_terms.py`, `lean.py` and `lean_maps.py`. What they cannot express has no statement and a category that says why; nothing is stated in part without a mark.
 
+**What a statement leaves out.** The optional field `lean_weaker` of an entry, family, table, rule or map rule says in a sentence or two what its generated statement leaves out of the text; the page shows it above the statement as "The Lean statement says less than the text." (Konrad, 2026-12-27).
+`tests/test_lean_weaker.py` asks for it wherever the value has a bound `nonzero`, `contains` or `surjects_onto`, unless the item stands in the test's list of those where nothing is missing. A proof of such a statement does not prove the item: the test fails when one is proved, and then the words "proved in Lean" on that page have to change first.
+The list with what a faithful statement needs: `research/lean-weaker-statements.md`.
+
 **Values.**
 - A group: $\mathbb{Z}$ is `ℤ`, $\mathbb{Z}/n$ `ZMod n`, a sum `×`, $0$ `Unit`, $A/n$ `ModN A n`, an extension $A.B$ `IsExtension` (`IsExtension'` where the group is not known to be commutative). A sheaf: `ZSheaf`, `AbSheaf.sum`, `AbSheaf.modN`, `AbSheaf.IsExtension`,
   `ZeroSheaf`; a group or a cell of an atlas without sheaves inside a sheaf is the constant sheaf `AbSheaf.const`. The statement is the existence of an isomorphism, `Nonempty (… ≃+ …)` or `AbSheaf.Iso`; it names no generator. The

@@ -33,6 +33,10 @@ In stem 101 only the 2-primary part is ours; the 3-primary part, $(\mathbb{Z}/3)
 
 {{list_stems}}
 
+**At the prime 3, stems 107 to 126.** Our table of the Adams–Novikov spectral sequence, with eight published differentials, leaves the 3-primary part $\mathbb{Z}/81\oplus\mathbb{Z}/3$ in stem 107, $\mathbb{Z}/3$ in 108 and 114, and $0$ in 124. In the other stems from 111 to 126 it gives upper bounds for the order. In stem 107 Ravenel's Table A3.4 lists one element more, which we think depends on the other. No second program computed all of the products that this uses.
+
+{{list_stems_three}}
+
 ## Unstable groups of spheres
 
 ### Stems 33 to 50

@@ -2,7 +2,7 @@
 import { esc, inline } from "../lib/md.mjs";
 import { leanAnchor, proofLabel } from "../lib/lean.mjs";
 import { ORIGIN } from "./config.mjs";
-import { B, EFFORTS, LEAN_BY, LEAN_PAGE, NOTES_BY_ID } from "./bundle.mjs";
+import { B, EFFORTS, LEAN_BY, LEAN_PAGE, NOTES_BY_ID, statedItem } from "./bundle.mjs";
 import { metaText, plural } from "./text.mjs";
 import { effortUrl, itemLink, itemUrl, kindOf, leanPageUrl, noteUrl, problemUrl } from "./links.mjs";
 import { adapterLine, companionsHtml, countOf, kindWord, leanSrcUrl, stmtBlock } from "./lean-blocks.mjs";
@@ -244,6 +244,11 @@ export function leanSection(id, facts = "") {
   );
 }
 
+/** What the Lean statement leaves out of the text (`lean_weaker`, SPEC §5.7), or "". */
+export const weakerHtml = (id) => {
+  const says = statedItem(id)?.lean_weaker;
+  return says ? `<p class="lean-weaker"><strong>The Lean statement says less than the text.</strong> ${inline(says, id)}</p>` : "";
+};
 function statementsHtml(id, statements, facts) {
   const n = statements.length;
   const nProved = provedOf(statements);
@@ -251,6 +256,7 @@ function statementsHtml(id, statements, facts) {
   if (LEAN_PAGE.has(id))
     return [
       leanFacts(statements, facts),
+      weakerHtml(id),
       `<p><a href="${leanPageUrl(id)}">The ${plural(n, "statement")} in Lean 4</a>, one per ` +
         `${kindWord(statements[0].kind, 1)}${proved && ` (${proved})`}, are on a page of their own; each value's row ` +
         "above links its statement.</p>",
@@ -260,7 +266,7 @@ function statementsHtml(id, statements, facts) {
     code += `<p><button type="button" data-copy="${leanAnchor(statements[0].key)}-code" hidden>Copy statement</button></p>`;
   if (n > 3)
     code = `<details class="lean"><summary>The ${n} statements, ${proved || "none proved yet"}</summary>${code}</details>`;
-  return [leanFacts(statements, facts), code, adapterLine(statements)];
+  return [leanFacts(statements, facts), weakerHtml(id), code, adapterLine(statements)];
 }
 
 function skippedHtml(id, skipped, hasStatements) {

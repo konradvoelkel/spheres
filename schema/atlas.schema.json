@@ -1374,6 +1374,11 @@
         "verification": {
           "$ref": "#/$defs/verification"
         },
+        "lean_weaker": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the generated Lean statement leaves out of the text, one or two sentences beginning with \"It\"; shown above the statement (SPEC 5.6)."
+        },
         "added": {
           "type": "string",
           "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
@@ -1679,6 +1684,11 @@
         "verification": {
           "$ref": "#/$defs/verification"
         },
+        "lean_weaker": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the generated Lean statement leaves out of the text, one or two sentences beginning with \"It\"; shown above the statement (SPEC 5.6)."
+        },
         "added": {
           "type": "string",
           "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
@@ -1860,6 +1870,11 @@
         "verification": {
           "$ref": "#/$defs/verification"
         },
+        "lean_weaker": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the generated Lean statement leaves out of the text, one or two sentences beginning with \"It\"; shown above the statement (SPEC 5.6)."
+        },
         "added": {
           "type": "string",
           "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
@@ -2022,6 +2037,11 @@
         },
         "verification": {
           "$ref": "#/$defs/verification"
+        },
+        "lean_weaker": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the generated Lean statement leaves out of the text, one or two sentences beginning with \"It\"; shown above the statement (SPEC 5.6)."
         },
         "added": {
           "type": "string",
@@ -2303,6 +2323,11 @@
         },
         "verification": {
           "$ref": "#/$defs/verification"
+        },
+        "lean_weaker": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the generated Lean statement leaves out of the text, one or two sentences beginning with \"It\"; shown above the statement (SPEC 5.6)."
         },
         "added": {
           "type": "string",

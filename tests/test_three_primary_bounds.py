@@ -1,4 +1,4 @@
-"""The 3-primary stems 107 to 127 (`three_primary_stems_*`) from the table of the Adams–Novikov spectral sequence at 3."""
+"""The 3-primary stems 107 to 126 (`three_primary_stems_*`) from the table of the Adams–Novikov spectral sequence at 3."""
 
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ def entries() -> dict[int, dict[str, Any]]:
         for e in real_plain()["entries"]
         if e["atlas"] == "classical_stable"
         and e.get("localization") == {"kind": "completion", "at": 3}
-        and 111 <= e["source"]["k"] <= 127
+        and 111 <= e["source"]["k"] <= 126
     }
 
 
@@ -64,12 +64,12 @@ def test_settled_stems() -> None:
 
 def test_bounds() -> None:
     rest = left()
-    got = cells("three_primary_stems_111_127_bounds")
+    got = cells("three_primary_stems_111_126_bounds")
     own = entries()
     assert set(own) == KNOWN
     got |= {k: v for k, v in own.items() if k != 114}
     # 109 and 110 have their groups in entries of their own
-    assert set(got) == set(range(111, 128)) - {114, 124}
+    assert set(got) == set(range(111, 127)) - {114, 124}
     for k, value in got.items():
         j = image_of_j(k)
         assert value["bounds"]["order"] == {
