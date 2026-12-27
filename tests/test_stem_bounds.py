@@ -106,9 +106,17 @@ def test_the_published_ranges() -> None:
     assert {n: ends[n] for n in (114, 115, 124, 125, 126)} == {114: (6, 8), 115: (12, 13), 124: (6, 7), 125: (2, 4), 126: (5, 8)}  # fmt: skip
     # lower ends that need the targets below the stem counted once (research/stem-bounds.md, section 6)
     assert {n: ends[n][0] for n in (100, 107, 117, 129, 130, 132, 134, 135, 140, 141, 146, 147, 149, 152, 154, 157)} == {
-        100: 6, 107: 7, 117: 5, 129: 14, 130: 9, 132: 4, 134: 8, 135: 13, 140: 3, 141: 5, 146: 8, 147: 7, 149: 2, 152: 8,
+        100: 6, 107: 7, 117: 5, 129: 14, 130: 9, 132: 4, 134: 9, 135: 14, 140: 3, 141: 6, 146: 8, 147: 8, 149: 3, 152: 8,
         154: 3, 157: 2,
     }  # fmt: skip
+    # products of eta_7 and theta_6 with permanent cycles, same section: these ends were 0, 0, 1, 0, 0 without them
+    assert {n: ends[n][0] for n in (165, 166, 168, 172, 173)} == {
+        165: 1,
+        166: 1,
+        168: 3,
+        172: 1,
+        173: 1,
+    }
     # the entries that state only an order agree with the count
     atlas = yaml.safe_load(
         (EXT.parent / "atlas.yaml").read_text(encoding="utf-8")

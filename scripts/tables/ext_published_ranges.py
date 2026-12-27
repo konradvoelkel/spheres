@@ -27,6 +27,7 @@ import argparse
 import csv
 import io
 import json
+import sys
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
@@ -92,6 +93,35 @@ BY_WEIGHT = {
     (128, 11, "1"),
     (128, 12, "1"),
     (128, 12, "2"),
+}
+# Permanent cycles because they are products of a class of PERMANENT or BY_WEIGHT with permanent cycles of the data set, but which the data
+# set leaves undetermined: h_1 h_7 times P h_1, d_0, P c_0, P^2 h_1, g, P d_0, P^2 c_0, Delta h_1 h_3, P^3 c_0, d_0 g, t, x, Delta h_1 d_0, f_1,
+# P h_1 h_5, P^4 c_0, g_2, d_0 h_5; h_6^2 times P h_1, g, h_0^2 i, n, g_2; h_3 x_{128,12}. `closure` finds them and compares.
+PRODUCTS = {
+    (135, 7, "0"),
+    (135, 13, "4"),
+    (137, 7, "2"),
+    (142, 6, "1"),
+    (144, 9, "0"),
+    (145, 11, "3"),
+    (146, 6, "0"),
+    (148, 6, "2"),
+    (149, 11, "5"),
+    (150, 10, "2"),
+    (152, 13, "1"),
+    (157, 7, "1"),
+    (160, 8, "3"),
+    (160, 17, "1"),
+    (162, 10, "3"),
+    (164, 8, "1"),
+    (165, 7, "2"),
+    (167, 11, "1"),
+    (168, 6, "0"),
+    (168, 8, "1"),
+    (168, 21, "1"),
+    (170, 6, "1"),
+    (172, 6, "1"),
+    (173, 7, "1"),
 }
 # Classes that no undetermined differential of the next stem hits: (stem, filtration), one dimension in each.
 # research/stems-push.md, section 18, ours; (120, 24) is g^6, by kappabar^6 != 0 (Behrens, Hill, Hopkins and Mahowald, Proposition 12.1).
@@ -222,6 +252,95 @@ def seen_by_tmf(
             v ^= vectors.get((*k, int(i)), 0)
         out[k] += hit[k].add(v)
     return dict(out)
+
+
+def reduced(rows: dict[int, int], v: int) -> int:
+    """v modulo the span of `rows`, which are keyed by their highest bit."""
+    while v and v.bit_length() in rows:
+        v ^= rows[v.bit_length()]
+    return v
+
+
+def extend(rows: dict[int, int], v: int) -> bool:
+    if left := reduced(rows, v):
+        rows[left.bit_length()] = left
+    return bool(left)
+
+
+def opened_first(rows: list[tuple[int, int | None, int]], x: int) -> str:
+    """The undetermined row with the first open page among those that x needs: x takes its place."""
+
+    def page(row: tuple[int, int | None, int]) -> int:
+        _, diff, level = row
+        return 10000 - level if diff is None and 9000 != level > 5000 else 10**4
+
+    span: dict[int, int] = {}
+    for row in sorted(rows, key=page, reverse=True):
+        extend(span, row[0])
+        if not reduced(span, x):
+            if page(row) == 10**4:
+                raise ValueError("a permanent cycle already")
+            return ",".join(
+                str(i) for i in range(row[0].bit_length()) if row[0] >> i & 1
+            )
+    raise ValueError("not in the span of the rows")
+
+
+def closure(folder: Path) -> set[tuple[int, int, str]]:
+    """The undetermined classes that are permanent because products of permanent cycles are: from the classes of PERMANENT and BY_WEIGHT,
+    multiplied by all permanent cycles of the data set until nothing new comes. A new cycle is a sum of rows of the data set, and it
+    replaces the undetermined row that has the first open page."""
+    sys.path.insert(0, str(ROOT / "scripts/stems"))
+    import weight_rule
+
+    weight_rule.STEMS = LAST + 1
+    sphere = weight_rule.Sphere(folder)
+
+    def times(k: Place, v: int, m: Place, u: int) -> int:
+        out = 0
+        for (i, a), (j, b) in product(
+            sphere.basis[k].items(), sphere.basis[m].items()
+        ):
+            if v >> i & 1 and u >> j & 1:
+                word = Counter(dict(a)) + Counter(dict(b))
+                out ^= sphere.reduce(tuple(sorted(word.items())))
+        return out
+
+    cycles: dict[Place, list[int]] = defaultdict(list)
+    span: dict[Place, dict[int, int]] = defaultdict(dict)
+
+    def add(k: Place, v: int) -> bool:
+        new = extend(span[k], v)
+        if new:
+            cycles[k].append(v)
+        return new
+
+    for k, rows in list(sphere.rows.items()):
+        for base, _, level in rows:
+            if k[0] <= LAST and (level == 9000 or level < 5000):
+                add(k, base)
+    queue = [
+        ((stem, s), weight_rule.vector(base))
+        for stem, s, base in sorted(PERMANENT | BY_WEIGHT)
+    ]
+    for k, v in queue:
+        add(k, v)
+    out = set()
+    for k, v in queue:
+        # by h_0 and by everything of positive stem
+        factors = [
+            (m, u)
+            for m, some in cycles.items()
+            for u in some
+            if m == (0, 1) or 0 < m[0] <= LAST - k[0]
+        ]
+        for m, u in factors:
+            target = k[0] + m[0], k[1] + m[1]
+            x = times(k, v, m, u)
+            if x and add(target, x):
+                queue.append((target, x))
+                out.add((*target, opened_first(sphere.rows[target], x)))
+    return out
 
 
 def read(path: Path) -> list[dict[str, str]]:
@@ -379,12 +498,15 @@ def ranges(
     seen: Seen | None = None,
     last: int = LAST,
 ) -> dict[int, tuple[int, int]]:
-    """The two ends by counting classes; `lemma` turns on SETTLED, PERMANENT, BY_WEIGHT and NOT_HIT, `seen` what the image of J and tmf see."""
+    """The two ends by counting classes; `lemma` turns on SETTLED, PERMANENT, BY_WEIGHT, PRODUCTS and NOT_HIT, `seen` what the image of J and tmf see."""
     table = Table()
     for r in rows:
         stem, s, level = int(r["stem"]), int(r["s"]), int(r["level"])
         k = stem, s
-        known = lemma and (stem, s, r["base"]) in PERMANENT | BY_WEIGHT | HIT
+        known = (
+            lemma
+            and (stem, s, r["base"]) in PERMANENT | BY_WEIGHT | PRODUCTS | HIT
+        )
         if level == 9000 or (
             known and r["diff"] == "[NULL]" and 5000 < level < 9999
         ):
@@ -414,6 +536,8 @@ def main() -> None:
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args()
     table = read(args.folder / "S0_AdamsE2_ss.csv")
+    if (found := closure(args.folder)) != PRODUCTS:
+        raise SystemExit(f"PRODUCTS: {sorted(found ^ PRODUCTS)}")
     counted = ranges(table, seen=Seen(seen_by_tmf(args.folder, table)))
     known = json.loads(
         (ROOT / "tests/fixtures/two_primary_orders_1_90.json").read_text()
@@ -447,7 +571,7 @@ def main() -> None:
                 "zenodo:14272279",
                 "arxiv:2001.04511v3, Lemma 5.65",
                 "zenodo:6987227, d_5(DD11)",
-                "research/stem-bounds.md, section 6, and research/stems-push.md, sections 11 to 14, 18 and 22 (fourteen permanent cycles, nine differentials and twelve classes that are not hit; unrefereed)",
+                "research/stem-bounds.md, section 6, and research/stems-push.md, sections 11 to 14, 18 and 22 (38 permanent cycles, nine differentials and twelve classes that are not hit; unrefereed)",
                 "Bruner-Rognes, Table 9.4 and Theorem 11.89",
                 "arxiv:2011.08956v4, Theorem 1.2",
                 "arxiv:2105.02601v3, Remarks 1.3 and 1.4",
