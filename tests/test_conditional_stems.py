@@ -1751,3 +1751,44 @@ def test_the_double_in_the_stem_85_is_left_in_the_cofibre_of_tau() -> None:
     assert [
         (rows[i][1], rows[j][1]) for i in left for j in rows[i][4] if j in left
     ] == [(13, 14)]
+
+
+def test_the_overview_of_all_stems_is_that_of_the_lean_files() -> None:
+    """§24 of research/conditional-stems.md: which stems have a theorem on the whole group, which only at 2."""
+    whole: dict[int, str] = {}
+    two: set[int] = set()
+    for file in (ROOT / "lean/AtlasOfSpheres/Theory/Conditional").glob(
+        "*.lean"
+    ):
+        text = file.read_text(encoding="utf-8")
+        for n in re.findall(r"^theorem stableStem_(\d+)\s", text, re.M):
+            whole[int(n)] = file.name
+        two |= {
+            int(n)
+            for n in re.findall(
+                r"^theorem twoPrimary_(?:stem|stableStem_)(\d+)\s", text, re.M
+            )
+        }
+    note = (ROOT / "research/conditional-stems.md").read_text(encoding="utf-8")
+    note = note[note.index("## 24.") :]
+    shown: dict[int, str] = {}
+    only_two: set[int] = set()
+    for stems, what, files in re.findall(
+        r"^\| (\d[^|]*) \| ([^|]*) \| ([^|]*) \|$", note, re.M
+    ):
+        if what.startswith("nothing"):
+            continue
+        numbers = [int(x) for x in re.findall(r"\d+", stems)]
+        if stems.startswith("1 to 62"):
+            numbers = sorted(set(range(1, 63)) - {23, 45, 47, 51}) + numbers[6:]
+        if what == "the whole group":
+            for n in numbers:
+                shown[n] = files
+        else:
+            only_two |= set(numbers)
+    assert shown.keys() == whole.keys()
+    assert all(whole[n] in shown[n] for n in whole)
+    assert only_two == two - whole.keys()
+    assert set(range(1, 99)) <= whole.keys() | two
+    assert f"{len(whole)} stems have a theorem on the whole group" in note
+    assert len(only_two) == 7

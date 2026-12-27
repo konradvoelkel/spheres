@@ -590,3 +590,22 @@ Since 2026-12-27 fresh agents have read all cards, 234, of which 209 are confirm
 - **The weakest inputs.** 98: that $M_1h_2$ supports a differential. 102, 96 and 95: that $\Delta_1g_2$ is permanent, which uses a machine row that we could not prove. 93: IWX Lemma 5.65 has a sentence without proof. 86: the element of order 2 rests on IWX Lemma 5.78 and an argument of ours. 85: the double of $x$. 97: only the machine table.
 
 The readers are language models of the same kind as the author. This is no independent expert.
+
+## 24. All stems at a glance
+
+98 stems have a theorem on the whole group, `stableStem_‹n›`, whose conclusion is the statement of the atlas. The other seven have one at 2 only, `twoPrimary_stableStem_‹n›`. A test compares this table with the Lean files.
+
+| Stems | What the theorem gives | File |
+|---|---|---|
+| 1 to 62 without 23, 45, 47, 51; 64, 65, 75, 76, 84, 88, 89 | the whole group | `WholeStemsLow.lean` |
+| 23, 45, 71 | the whole group | `TwoPrimary23.lean`, `TwoPrimary45.lean`, `TwoPrimary71.lean` |
+| 51, 79, 83, 87 | the whole group | `JStems.lean` |
+| 47, 63, 66, 67, 69, 72, 73, 77, 80, 85 | the whole group | `WholeStemsTo85.lean` |
+| 68 | the whole group | `TopCellStemsLow.lean` |
+| 70, 82, 90, 91, 92, 97 | the whole group | `TopCellStems.lean` |
+| 86, 93, 94, 96, 102 | the whole group | `WholeStems.lean` |
+| 105, 108, 109, 110 | the whole group | `TwoPrimary105.lean`, `TwoPrimary108.lean`, `TwoPrimary109.lean`, `Stem110.lean` |
+| 74, 78, 81, 98, 101 | at 2, one of two groups | `TwoPrimaryTwoTowers.lean`, `TwoPrimary98.lean`, `TwoPrimary101.lean` |
+| 95 | at 2, up to a group $K$ of order $2^{10}$ with $\lvert2K\rvert\le2^5$ | `JStems.lean` |
+| 106 | at 2, one of three groups | `TwoPrimary106.lean` |
+| 99, 100, 103, 104, 107, from 111 on | nothing at 2; at 3 the stems to 158 (§15) | – |
