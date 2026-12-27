@@ -5,7 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
-- **Lighter pages**: the data behind the grid of the motivic stems has 15 MB instead of 77, since a note that stands on many cells is kept once. The build of the site needs 1.4 GB of memory instead of 2.5.
+- **Lighter pages**: the data behind the grid of the motivic stems has 15 MB instead of 77, since a note that stands on many cells is kept once. The build of the site needs 1.4 GB of memory instead of 2.5. Checking the data takes a third of the time (41 seconds of processor time instead of 115).
 - **The pages of open cells say what they leave out**: how many cells are known only in part, for example at one prime.
 - **The Adams spectral sequence of the $C_2$-equivariant sphere at 2** is on [Over C₂](https://spheres.konradvoelkel.com/ext/c2/) for coweights $-1$ to $7$ and stems to 25: a differential or a reason against one for every class, the last page, and the groups it leaves possible. Fifteen groups in the stems 14 to 22 are new in the atlas. The step to the groups is our own argument, not refereed (`research/ext-c2-groups.md`).
 - **Unstable $C_2$-equivariant groups**: 284 new cells $\pi^{C_2}_{a,b}(S^{p,q})$, for few sign coordinates in the source ($b\leq q$) or a target with trivial action ($b=3,4$). They split into classical homotopy groups and maps out of suspended projective planes. The argument is ours, not refereed (`research/c2-unstable-splitting.md`); it agrees with the 113 cells known before.

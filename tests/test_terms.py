@@ -333,3 +333,16 @@ def test_tidy_resolves_a_bare_cell_symbol(atlas: Atlas) -> None:
     # nor a symbol that is one summand of several (in the C2 atlases it marks the fixed-point summand)
     t = T.parse("Z/2 + pi^s_3", atlas.voc)
     assert T.tidy(t, res) == t
+
+
+def test_a_normal_form_is_remembered_only_without_a_resolver(
+    atlas: Atlas,
+) -> None:
+    """`normalize` works a term out once per vocabulary; what a symbol stands for at one cell must not get in."""
+    voc = T.Vocabulary(atlas.voc.symbols, atlas.voc.normalize_rules)
+    t = T.parse("pi^s_3", voc)
+    plain = T.normalize(t, voc)
+    assert not plain.concrete and voc.forms[t] == plain
+    with_value = T.normalize(t, voc, lambda _s: T.parse("Z/24", voc))
+    assert with_value == T.NF(torsion=(3, 8))
+    assert T.normalize(t, voc) is plain

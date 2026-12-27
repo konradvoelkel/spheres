@@ -442,7 +442,7 @@ def _bases_against_values(A: Atlas, d: dict[str, Any]) -> Findings:
                 bases[key].append((el, ("element_tables", i, "elements", j)))
     if not bases:
         return
-    table = A.resolve(A.candidates())
+    table = A.table()
     for (atlas, ck, base, loc, _table), rows in bases.items():
         loc_d = json.loads(loc)
         want = _orders_nf(
