@@ -107,6 +107,12 @@ Here $3\alpha_{3/2}=\alpha_3$ and $3\alpha_{6/2}=\alpha_6$. One expects $R(\alph
 
 One more value holds at every odd prime: $R(\beta_1)=\beta_1^p$ [@Behrens2006Root, Corollary 11.2]. For $p=3$ it goes from the stem 10 to the stem 30.
 
+## At most three times the stem
+
+The root invariant of an element in stem $n$ lies in stem $2n$ at least. Is there an upper bound? Mahowald and Ravenel conjectured that it never more than triples the stem. This is the same as an older conjecture of Bredon and Löffler: a $C_2$-equivariant map from the sphere of $n$ trivial and $k$ sign directions to $S^0$ restricts to zero on the fixed points, if $k>2n>0$ [@BrunerGreenlees1995, Conjecture 1.3, p. 290]. The bound would be sharp: the values $R(\eta^2)=\nu^2$ and $R(\eta^3)=\nu^3$ in the table above are three times as far out.
+
+Bruner and Greenlees tested the algebraic version in Ext on the elements of the stems below 30, by computer. It holds there [@BrunerGreenlees1995, §5, p. 295]. The conjecture is [open](/open/) as far as we know.
+
 ## What it is good for
 
 **It climbs the chromatic ladder.** The stable stems are sorted by [height](/notes/the-chromatic-picture/). Multiplication by $p$ belongs to height 0, the image of J to height 1. The root invariant tends to raise the height by one. At odd primes it does so from the start [@Behrens2007Root, p. 10]:
