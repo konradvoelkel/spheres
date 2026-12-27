@@ -415,36 +415,6 @@ theorem sp2_degree_29_integral.n2_i29 :
   sorry
 -- ATLAS-STUB-END: sp2_degree_29_integral.n2_i29
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n3_i21  sha256:cdbc423d196cfb2b
-/-- Atlas table cell `lundell_1992_sp.n3_i21`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
-Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
-theorem lundell_1992_sp.n3_i21 :
-    Nonempty (Additive (CompactSpPi 3 21) ≃+ ZMod 12 × ZMod 2) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: lundell_1992_sp.n3_i21
-
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n3_i22  sha256:584772da16658293
-/-- Atlas table cell `lundell_1992_sp.n3_i22`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
-Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/332640 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
-theorem lundell_1992_sp.n3_i22 :
-    Nonempty (Additive (CompactSpPi 3 22) ≃+ ZMod 332640 × ZMod 2) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: lundell_1992_sp.n3_i22
-
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n3_i23  sha256:93afe592560fab20
-/-- Atlas table cell `lundell_1992_sp.n3_i23`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 21 to 36 (Lundell 1992).
-Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
-theorem lundell_1992_sp.n3_i23 :
-    Nonempty (Additive (CompactSpPi 3 23) ≃+ ZMod 2 × ZMod 2) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: lundell_1992_sp.n3_i23
-
 -- ATLAS-STUB-BEGIN: lundell_1992_sp.n3_i24  sha256:9852ef126a5f176d
 /-- Atlas table cell `lundell_1992_sp.n3_i24`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
