@@ -36339,6 +36339,133 @@ tables:
       - {target: {p: 8, q: 4}, source: {a: 13, b: 6}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}\oplus\mathbb{Z}/24\oplus\mathbb{Z}/4', plain: 'Z + Z + Z/24 + Z/4'}}
       - {target: {p: 8, q: 4}, source: {a: 14, b: 6}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/4 + (Z/2)^4'}}
       - {target: {p: 8, q: 4}, source: {a: 14, b: 7}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}\oplus\mathbb{Z}/24\oplus\mathbb{Z}/4', plain: 'Z + Z + Z/24 + Z/4'}}
+  - id: c2_unstable_three_sphere_groups
+    atlas: c2_unstable
+    title: Unstable $C_2$-groups from the group structure of $S^3$
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      For $a-b\geq1$ and $b\geq1$: $\pi^{C_2}_{a,b}(S^{3,1})\cong\pi^{C_2}_{a,b+1}(S^{3,2})$ and $\pi^{C_2}_{a,b}(S^{3,3})\cong[\Sigma^{a-b}\mathbb{RP}^b,S^3]$; for $b\geq2$ also $\pi^{C_2}_{a,b}(S^{2,1})\cong\pi^{C_2}_{a,b}(S^{2,2})\cong\pi^{C_2}_{a,b}(S^{3,2})$.
+      The quaternionic Hopf maps give $\pi^{C_2}_{a,b}(S^{4,2})\cong\pi^{C_2}_{a,b}(S^{7,4})\oplus\pi^{C_2}_{a-1,b}(S^{3,2})$ and $\pi^{C_2}_{a,b}(S^{4,4})\cong\pi^{C_2}_{a,b}(S^{7,4})\oplus[\Sigma^{a-b}\mathbb{RP}^{b-1},S^3]$.
+      The table holds the cells of the display window with $b\geq q\geq1$ that these isomorphisms give and no other item gives. With them no such cell with target $S^{2,q}$, $S^{3,q}$, $S^{4,2}$ or $S^{4,4}$ is open.
+    sketch: >-
+      $S^{3,q}$ is the group $S^3$ with an automorphism ($q$ even) or an antiautomorphism ($q$ odd). The holonomy of the bundle over $\mathbb{HP}^\infty$ is an equivariant map from the loops in a sign coordinate, and it moves that coordinate from the target to the source.
+      The groups $[\Sigma^n\mathbb{RP}^b,S^3]$, $b\leq7$, come from the attaching maps, and $\pi^{C_2}_{n+b\sigma}(S^{3,2})$, $b\leq6$, from pairs of cells, Samelson products and the exact sequence of one sign coordinate.
+      Numbered proofs: `research/c2-unstable-splitting.md`, §§16 to 20; program: `scripts/tables/c2_unstable_groups.py`.
+    techniques:
+      - {id: hopf_fiber_sequences, role: primary}
+      - {id: equivariant_obstruction_theory, role: contributory}
+    citations:
+      - {ref: Bredon1968, locator: 'pp. 286–287', note: 'the exact sequence of the fixed point map'}
+      - {ref: Toda1962, locator: 'Lemma 5.7, Propositions 5.1 to 5.15 and (5.3) to (5.11) (pp. 39–50); Theorem 7.1 (p. 61)', note: 'the 2-primary groups, generators and composites; ε_3'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Our own argument, unrefereed; Toda pp. 39–50 and 61 read as rendered. The same program gives 59 cells that other items have, and all agree. The maps out of projective spaces agree with
+        an unstable Adams spectral sequence (`tests/test_c2_unstable_groups.py`).
+    added: '2026-12-27'
+    cells:
+      - {target: {p: 2, q: 1}, source: {a: 3, b: 2}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}', plain: 'Z + Z'}}
+      - {target: {p: 2, q: 1}, source: {a: 4, b: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 2, q: 1}, source: {a: 5, b: 4}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 2, q: 1}, source: {a: 7, b: 4}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 2, q: 1}, source: {a: 8, b: 4}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {p: 2, q: 1}, source: {a: 9, b: 4}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/6', plain: 'Z/24 + Z/6'}}
+      - {target: {p: 2, q: 1}, source: {a: 6, b: 5}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 2, q: 1}, source: {a: 7, b: 5}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 2, q: 1}, source: {a: 8, b: 5}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 2, q: 1}, source: {a: 9, b: 5}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {p: 2, q: 1}, source: {a: 10, b: 5}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {p: 3, q: 1}, source: {a: 6, b: 3}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/6', plain: 'Z + Z/6'}}
+      - {target: {p: 3, q: 1}, source: {a: 7, b: 3}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 3, q: 1}, source: {a: 8, b: 3}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {p: 3, q: 1}, source: {a: 9, b: 3}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/6', plain: 'Z/24 + Z/6'}}
+      - {target: {p: 3, q: 1}, source: {a: 6, b: 4}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 3, q: 1}, source: {a: 7, b: 4}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 3, q: 1}, source: {a: 8, b: 4}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 3, q: 1}, source: {a: 9, b: 4}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {p: 3, q: 1}, source: {a: 10, b: 4}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {p: 3, q: 1}, source: {a: 6, b: 5}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {p: 3, q: 1}, source: {a: 7, b: 5}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 3, q: 1}, source: {a: 8, b: 5}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 3, q: 1}, source: {a: 9, b: 5}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {p: 3, q: 1}, source: {a: 10, b: 5}, value: {latex: '\mathbb{Z}/120', plain: 'Z/120'}}
+      - {target: {p: 3, q: 1}, source: {a: 11, b: 5}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + (Z/2)^2'}}
+      - {target: {p: 2, q: 2}, source: {a: 7, b: 4}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 2, q: 2}, source: {a: 8, b: 4}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {p: 2, q: 2}, source: {a: 6, b: 5}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 2, q: 2}, source: {a: 7, b: 5}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 2, q: 2}, source: {a: 8, b: 5}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 2, q: 2}, source: {a: 9, b: 5}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {p: 2, q: 2}, source: {a: 7, b: 6}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 2, q: 2}, source: {a: 8, b: 6}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 2, q: 2}, source: {a: 9, b: 6}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {p: 2, q: 2}, source: {a: 10, b: 6}, value: {latex: '\mathbb{Z}/120', plain: 'Z/120'}}
+      - {target: {p: 3, q: 2}, source: {a: 7, b: 4}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 3, q: 2}, source: {a: 8, b: 4}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {p: 3, q: 2}, source: {a: 9, b: 4}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/6', plain: 'Z/24 + Z/6'}}
+      - {target: {p: 3, q: 2}, source: {a: 6, b: 5}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 3, q: 2}, source: {a: 7, b: 5}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 3, q: 2}, source: {a: 8, b: 5}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 3, q: 2}, source: {a: 9, b: 5}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {p: 3, q: 2}, source: {a: 10, b: 5}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {p: 3, q: 2}, source: {a: 7, b: 6}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 3, q: 2}, source: {a: 8, b: 6}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 3, q: 2}, source: {a: 9, b: 6}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {p: 3, q: 2}, source: {a: 10, b: 6}, value: {latex: '\mathbb{Z}/120', plain: 'Z/120'}}
+      - {target: {p: 3, q: 2}, source: {a: 11, b: 6}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + (Z/2)^2'}}
+      - {target: {p: 4, q: 2}, source: {a: 8, b: 4}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {p: 4, q: 2}, source: {a: 9, b: 4}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/8 + (Z/2)^4'}}
+      - {target: {p: 4, q: 2}, source: {a: 10, b: 4}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/24)^{2}\oplus(\mathbb{Z}/12)^{2}\oplus\mathbb{Z}/2', plain: 'Z + (Z/24)^2 + (Z/12)^2 + Z/2'}}
+      - {target: {p: 4, q: 2}, source: {a: 7, b: 5}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 4, q: 2}, source: {a: 8, b: 5}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}', plain: 'Z + Z'}}
+      - {target: {p: 4, q: 2}, source: {a: 9, b: 5}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {p: 4, q: 2}, source: {a: 10, b: 5}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}}
+      - {target: {p: 4, q: 2}, source: {a: 11, b: 5}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/24)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z + (Z/24)^2 + Z/4 + Z/2'}}
+      - {target: {p: 4, q: 2}, source: {a: 7, b: 6}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/6', plain: 'Z + Z/6'}}
+      - {target: {p: 4, q: 2}, source: {a: 8, b: 6}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 4, q: 2}, source: {a: 9, b: 6}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}', plain: 'Z + Z'}}
+      - {target: {p: 4, q: 2}, source: {a: 10, b: 6}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/3', plain: 'Z/24 + Z/3'}}
+      - {target: {p: 4, q: 2}, source: {a: 11, b: 6}, value: {latex: '\mathbb{Z}/120\oplus\mathbb{Z}/2', plain: 'Z/120 + Z/2'}}
+      - {target: {p: 4, q: 2}, source: {a: 12, b: 6}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/24)^{2}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/24)^2 + Z/4 + (Z/2)^2'}}
+      - {target: {p: 3, q: 3}, source: {a: 6, b: 3}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/4', plain: 'Z/12 + Z/4'}}
+      - {target: {p: 3, q: 3}, source: {a: 7, b: 3}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {p: 3, q: 3}, source: {a: 6, b: 4}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 3, q: 3}, source: {a: 7, b: 4}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {p: 3, q: 3}, source: {a: 8, b: 4}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 3, q: 3}, source: {a: 6, b: 5}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {p: 3, q: 3}, source: {a: 7, b: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {p: 3, q: 3}, source: {a: 8, b: 5}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 3, q: 3}, source: {a: 9, b: 5}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {p: 3, q: 3}, source: {a: 7, b: 6}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 3, q: 3}, source: {a: 8, b: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {p: 3, q: 3}, source: {a: 9, b: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {p: 3, q: 3}, source: {a: 10, b: 6}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 3, q: 3}, source: {a: 8, b: 7}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 3, q: 3}, source: {a: 9, b: 7}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {p: 3, q: 3}, source: {a: 10, b: 7}, value: {latex: '\mathbb{Z}/15', plain: 'Z/15'}}
+      - {target: {p: 3, q: 3}, source: {a: 11, b: 7}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 4, q: 4}, source: {a: 7, b: 5}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 4, q: 4}, source: {a: 8, b: 5}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/4', plain: 'Z + Z/4'}}
+      - {target: {p: 4, q: 4}, source: {a: 9, b: 5}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {p: 4, q: 4}, source: {a: 7, b: 6}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/6', plain: 'Z + Z/6'}}
+      - {target: {p: 4, q: 4}, source: {a: 8, b: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {p: 4, q: 4}, source: {a: 9, b: 6}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 4, q: 4}, source: {a: 10, b: 6}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/6', plain: 'Z/24 + Z/6'}}
+      - {target: {p: 4, q: 4}, source: {a: 8, b: 7}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 4, q: 4}, source: {a: 9, b: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {p: 4, q: 4}, source: {a: 10, b: 7}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {p: 4, q: 4}, source: {a: 11, b: 7}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 4, q: 4}, source: {a: 9, b: 8}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {p: 4, q: 4}, source: {a: 10, b: 8}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/3', plain: 'Z/12 + Z/3'}}
+      - {target: {p: 4, q: 4}, source: {a: 11, b: 8}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/15', plain: 'Z + Z/15'}}
+      - {target: {p: 4, q: 4}, source: {a: 12, b: 8}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
   - id: c2_stems_adams_8_11
     atlas: c2_stable
     title: $C_2$-equivariant stable stems 15–24, coweights 8 to 11
