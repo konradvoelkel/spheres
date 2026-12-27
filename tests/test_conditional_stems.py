@@ -1849,3 +1849,60 @@ def test_the_doubles_in_the_stem_95_are_in_the_data_set() -> None:
         (49, 2),
         (50, 2),
     ]
+
+
+def order_lists() -> tuple[list[tuple[int, ...]], list[tuple[int, ...]]]:
+    """The counts and the bounds of TwoPrimaryOrders.lean."""
+    text = (
+        ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimaryOrders.lean"
+    ).read_text(encoding="utf-8")
+
+    def numbers(name: str) -> list[tuple[int, ...]]:
+        block = text[text.index(f"def {name} ") :].split("\n\n")[0]
+        return [
+            tuple(int(x) for x in row.split(","))
+            for row in re.findall(r"\((\d+(?:, \d+)+)\)", block)
+        ]
+
+    return numbers("orderCounts"), numbers("orderBounds")
+
+
+def test_the_bounds_for_the_orders_contain_those_of_the_atlas() -> None:
+    """The ranges of the atlas use more, so they lie inside those of the conditional theorem."""
+    counts, bounds = order_lists()
+    assert [c[0] for c in counts] == list(range(91, 126))
+    ranges = {
+        n: (low, high)
+        for n, low, high in json.loads(
+            (ROOT / "data/ext/stem-ranges-lwx-2.json").read_text(
+                encoding="utf-8"
+            )
+        )["rows"]
+    }
+    for n, low, high in bounds:
+        assert low <= ranges[n][0] <= ranges[n][1] <= high, n
+    # the table of §25 has the stems without a theorem on the group
+    note = (ROOT / "research/conditional-stems.md").read_text(encoding="utf-8")
+    note = note[note.index("## 25.") :]
+    rows = [
+        [int(x) for x in re.findall(r"\| (\d+)(?= )", line)]
+        for line in note.splitlines()
+        if line.startswith(("| Stem", "| $k$", "| to"))
+    ]
+    by_stem = {n: (low, high) for n, low, high in bounds}
+    assert {n: (a, b) for n, a, b in zip(*rows, strict=True)} == {
+        n: by_stem[n] for n in [99, 100, 103, 104, 107, *range(111, 125)]
+    }
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_counts_for_the_orders_are_those_of_the_data_set() -> None:
+    """The four numbers for each stem in TwoPrimaryOrders.lean."""
+    stem, _ = data_set()
+    for n, lines, known, open_ in order_lists()[0]:
+        levels = [(level, to) for _, _, level, to in stem("S0", n)]
+        assert len(levels) == lines
+        assert known == sum(x > 5000 and to != "[NULL]" for x, to in levels)
+        assert open_ == sum(
+            5000 < x != 9000 and to == "[NULL]" for x, to in levels
+        )

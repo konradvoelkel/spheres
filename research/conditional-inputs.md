@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 241 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 242 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 216 confirmed, 25 partly.
+State: 216 confirmed, 1 not read again, 25 partly.
 
 ## `rows-110`
 
@@ -6402,5 +6402,41 @@ In Lean (`TwoPrimary95.lean`, `Stem95Two.σ_J`, fingerprint `ac759c53eae3`):
 <details><summary>The comment in Lean</summary>
 
 *The image of $`J` goes to zero* (table): in the stem $`102` nothing is left in the filtrations from $`44` on.
+
+</details>
+
+## `order-counts`
+
+The Adams spectral sequence of the sphere at 2, stems 91 to 125: for each stem the number N of classes in a basis of the page 2, the number a of lines with a known non-zero differential out of the class (level above 5000 with a target), and the number o of open lines (level above 5000, not 9000, with target [NULL]). The hypothesis: the total rank of all differentials out of the stem is at least a and at most a + o. The lines of level 9000 and the lines that are hit are permanent cycles, so they do not add to this rank; the sources of the known differentials are independent. No argument of ours is used. Convergence to the 2-primary stem is a separate hypothesis of the theorem.
+
+- Kind: table
+- Used in: `twoPrimary_stem_order_bounds`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, all lines of the stems 91 to 125
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- **Not read again yet**
+
+In Lean (`TwoPrimaryOrders.lean`, `orderCounts`, fingerprint `c964afea735d`):
+
+```lean
+def orderCounts : List (ℤ × ℕ × ℕ × ℕ) :=
+  [(91, 35, 18, 0), (92, 44, 11, 1), (93, 47, 27, 0), (94, 58, 12, 0), (95, 71, 39, 2),
+    (96, 44, 16, 2), (97, 45, 18, 0), (98, 39, 20, 0), (99, 48, 12, 1), (100, 53, 23, 4),
+    (101, 61, 21, 1), (102, 59, 32, 1), (103, 46, 17, 2), (104, 51, 20, 1), (105, 49, 24, 0),
+    (106, 49, 19, 1), (107, 54, 24, 3), (108, 53, 20, 1), (109, 67, 28, 1), (110, 73, 32, 0),
+    (111, 71, 29, 0), (112, 62, 26, 3), (113, 65, 26, 1), (114, 56, 28, 3), (115, 58, 17, 2),
+    (116, 68, 27, 0), (117, 80, 32, 2), (118, 80, 38, 4), (119, 75, 29, 4), (120, 73, 32, 3),
+    (121, 69, 33, 6), (122, 70, 26, 1), (123, 80, 37, 1), (124, 105, 37, 0), (125, 105, 61, 2)]
+
+def CountedRows (E : StemSpectralSequence) (n : ℤ) (N a o : ℕ) : Prop :=
+  ∃ L : List Row, HasRows E n L ∧ (∀ x ∈ L, x.2.Alive 2 ∧ 0 ≤ x.1) ∧ L.length = N ∧
+    a ≤ L.countP (·.2.IsSource) ∧ L.countP (·.2.IsSource) ≤ a + o
+
+def OrderInputs (E : StemSpectralSequence) : Prop :=
+  ∀ c ∈ orderCounts, CountedRows E c.1 c.2.1 c.2.2.1 c.2.2.2
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The counts* (table): the stem, the number of lines, the number of lines with a known differential out of the class, and the number of open lines.
 
 </details>

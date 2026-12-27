@@ -3801,3 +3801,12 @@ inputs:
       verdict: confirmed
       read: 'S0_AdamsE2_ss.csv, stem 102: after "102,41,0,0,9996" only "102,48,0,0,4", "102,49,0,0,2", "102,50,0,0,2"; stem 95 from 43 on: (95,43), (95,44), (95,45) base 1, (95,46), (95,47), (95,48) of level 9000, and "95,45,0,0,4"; cofseq_S0__Csigma__S0.csv, iC = 2, stem 95, filtrations 43 to 48: all of level 0.'
       note: 'sigma has filtration 1, so the products are in F^44 of stem 102, where all three classes are hit. The rows for sigma agree: on each of the six classes there is an element that sigma kills. Six classes in F^43 fit Z/64. The Lean field is the claim.'
+  - id: order-counts
+    lean: TwoPrimaryOrders.lean#orderCounts
+    with: [TwoPrimaryOrders.lean#CountedRows, TwoPrimaryOrders.lean#OrderInputs]
+    used_in: [twoPrimary_stem_order_bounds]
+    kind: table
+    claim: 'The Adams spectral sequence of the sphere at 2, stems 91 to 125: for each stem the number N of classes in a basis of the page 2, the number a of lines with a known non-zero differential out of the class (level above 5000 with a target), and the number o of open lines (level above 5000, not 9000, with target [NULL]). The hypothesis: the total rank of all differentials out of the stem is at least a and at most a + o. The lines of level 9000 and the lines that are hit are permanent cycles, so they do not add to this rank; the sources of the known differentials are independent. No argument of ours is used. Convergence to the 2-primary stem is a separate hypothesis of the theorem.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, all lines of the stems 91 to 125'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}

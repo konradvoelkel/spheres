@@ -620,4 +620,21 @@ The readers are language models of the same kind as the author. This is no indep
 | 74, 78, 81, 98, 101 | at 2, one of two groups | `TwoPrimaryTwoTowers.lean`, `TwoPrimary98.lean`, `TwoPrimary101.lean` |
 | 95 | at 2, $\mathbb Z/64$ and one of four groups of order $2^{10}$ | `TwoPrimary95.lean`; the order alone, with fewer hypotheses, in `JStems.lean` |
 | 106 | at 2, one of three groups | `TwoPrimary106.lean` |
-| 99, 100, 103, 104, 107, from 111 on | nothing at 2; at 3 the stems to 158 (§15) | – |
+| 99, 100, 103, 104, 107, from 111 on | nothing on the group at 2; to 124 bounds for the order (§25); at 3 the stems to 158 (§15) | – |
+
+## 25. Bounds for the orders to stem 124
+
+`TwoPrimaryOrders.lean` has a theorem on the order alone, for every stem from 91 to 124. The hypothesis is four counts for each stem to 125, read off the table of LWX: the stem, the number $N$ of its lines, the number $a$ of lines with a known differential, the number $o$ of open lines. No argument of ours is used.
+
+*The deduction.* A differential out of the stem $n+1$ is one into the stem $n$. So $N-(a+o)-(a'+o')\le k\le N-a-a'$ for the order $2^k$, with $a'$, $o'$ for the stem $n+1$. In 93, 97 and 110 nothing is open, and the order is exact.
+
+The stems without a theorem on the group:
+
+| Stem | 99 | 100 | 103 | 104 | 107 | 111 | 112 | 113 | 114 | 115 | 116 | 117 | 118 | 119 | 120 | 121 | 122 | 123 | 124 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| $k$ from | 8 | 4 | 6 | 6 | 6 | 13 | 6 | 7 | 6 | 12 | 7 | 4 | 5 | 7 | 0 | 3 | 5 | 5 | 5 |
+| to | 13 | 9 | 9 | 7 | 10 | 16 | 10 | 11 | 11 | 14 | 9 | 10 | 13 | 14 | 8 | 10 | 7 | 6 | 7 |
+
+- The ranges of the atlas (`data/ext/stem-ranges-lwx-2.json`) lie inside these. They are often narrower, because they use where a differential can end, tmf, the image of $J$, and permanent cycles that are ours.
+- From 125 on most lower ends are empty, so the list stops there.
+- The model has all open lines permanent, so its orders are the upper ends.
