@@ -745,7 +745,7 @@ Each argument of our own named here was read by a second instance of Claude with
 ## Log, 2026-12-26 (Claude: the Adams spectral sequence over C₂)
 
 - `c2_stems_adams`, `data/ext/c2-adams-2.json`. Guillou–Isaksen, arXiv 2404.14627v1, read as rendered: Propositions 3.6, 3.7 (p. 10), 8.1 (p. 27), 11.4 (p. 45), Theorems 11.7 (p. 46), 11.10 (p. 49), 11.14 (p. 51), §12 (p. 52), 12.6 with Table 12.1 (pp. 54–55), 13.1 with Table 13.1 (pp. 57–58), 13.11 with Table 13.2 (p. 60), Figure 14.5 (pp. 91–98): statements, proofs only in part. Landweber 1969, Theorem 2.2 (pp. 125–126), from the earlier reading; Heller–Ormsby, arXiv 1401.4728v3, Lemma 2.9.
-- **The groups are our conclusion**, unrefereed. A second instance of Claude found all 15 right, with a second proof (`research/ext-c2-groups.md`, §7); $(20,15)$, $(21,15)$ and $(22,16)$ rest on a step of ours over $\mathbb{R}$ (`research/ext-r-groups.md`, step (d)).
+- **The groups are our conclusion**, unrefereed. A second instance of Claude found all 15 right, with a second proof (`research/ext-c2-groups.md`, §7); $(20,15)$, $(21,15)$ and $(22,16)$ have a proof by elements on cells (§8 E there), without step (d) of `research/ext-r-groups.md`.
 - `guillou_isaksen_table_12_1_c_0`: Tables 12.1 (p. 55) and 13.2 (p. 60), as rendered.
 
 ## Log, 2026-12-26 (Claude: after works of Frederick R. Cohen)
@@ -792,3 +792,8 @@ Each argument of our own named here was read by a second instance of Claude with
 - `mahowald_1982_theorem_1_5_range`. Mahowald 1982, pp. 65–70, 98–100, 106–108, as rendered, and the correction of 1984, which does not name the theorem. Toda 1962, pp. 186–187, as rendered.
 - `mahowald_image_of_j_nonvanishing`. **The proof for the whole range is ours**, unrefereed. Another instance of Claude read it step by step and computed $KO_*(\mathbb{RP}^{2m})$ a second way (Adams 1965, p. 165). Adams 1966, pp. 65–69, and Toda 1962, pp. 31, 42, 48, 49, 56, as rendered. The papers of Snaith and Kuhn, and Mori, Corollary 5.12, were not read.
 - `mahowald_1967_table_4_1_misprints`. Mahowald 1967, Table 4.1 (p. 6), as rendered; the entry at $k=8$, column 8, computed with `scripts/tables/stunted_projective.py` for $n=16$ and $n=24$.
+
+## Log, 2026-12-27 (Claude: five $C_2$-stable groups by stunted projective spectra)
+
+- `c2_stems_on_cells`. Isaksen–Wang–Xu, arXiv 2001.04511v3: Table 10, rows $(3,2)$ and $(16,9)$ (p. 116), Table 15, row $(23,6,13)$ (p. 125), Table 18, row $(21,5,11)$ (p. 127); Guillou–Isaksen, arXiv 2404.14627v1, Table 12.1 (p. 55); Beaudry et al., arXiv 2212.07858v3, Lemma 11.6 (pp. 54–55); Mahowald 1967, Table 4.1, rows 18, 19, 21, 22, 23 (p. 7) and p. 12, which agrees in all five places. All as rendered; statements only, except Lemma 11.6. Table 1 of Isaksen–Wang–Xu (p. 5): the second reader had only its text.
+- **The groups are our conclusion**, unrefereed (`research/ext-c2-groups.md`, §8). A second instance of Claude derived all five before opening the argument and found no fault in its steps. The last page itself, which both use, is ours too.

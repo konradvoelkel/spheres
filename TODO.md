@@ -147,7 +147,7 @@ over finite fields until after v1.0.
   J from $\operatorname{SO}(n)$ is from memory, not to be entered. After our own values (§13.60): a form in the schema for a value known by its layers and for a splitting with localized summands; $\pi_4$ of $S^{3,2}$ and $G_2$ at the prime 3, for which there is an argument that needs a second reader; a source for the
   Adem relations of the motivic Steenrod algebra at odd primes, so that the tables away from small primes can be `citation_checked`.
 - [ ] Pages for the steps of a computation (`research/ext-and-spectra-plan.md` §5). In: Ext classical, over $\mathbb{C}$, $\mathbb{R}$ and $C_2$.
-  Open: P6 from stem 31 on, P8 ($BP_*BP$), and over $C_2$ the groups in $(18,15)$, $(19,16)$, $(21,16)$, $(22,15)$ and $(23,16)$. In Lean over $\mathbb{C}$:
+  Open: P6 from stem 31 on and P8 ($BP_*BP$). In Lean over $\mathbb{C}$:
   the weight grading of the statement (it is the ungraded module), and the products $h_i\cdot$ in Lean.
 - [ ] The motivic spectra $kgl$ and $kq$ with their covers (SPEC §13.40; `research/ext-and-spectra-plan.md` §7, W7 and W8), for which sources are missing; whether to build with open cells waits for Konrad, as do rows or pages for the covers of $KQ$ (K3) and the $v_1$-periodic part on the page of a stem. Elements over ℂ and in the stems 61 to 90: §6 there, W9 and W10.
 - [ ] Bounds for the stems 91 to 177 (`research/stem-bounds.md`): products of known families as further lower bounds. The arguments of §6 there, for the stems 94 to 96, 102, 103, 105 and 106, are read by other instances of Claude only, not refereed.

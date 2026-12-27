@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Five more $C_2$-equivariant stable stems, 2-completed**: $(18,15)$, $(19,16)$, $(21,16)$, $(22,15)$ and $(23,16)$, for example $(\mathbb{Z}/16)^2\oplus(\mathbb{Z}/8)^2\oplus(\mathbb{Z}/2)^3$ at $(23,16)$. The Adams spectral sequence had left several groups there. Elements on the cells of stunted projective spectra decide them; the argument is ours and nobody has refereed it.
 - **The nonzero groups on $S^n$, $n\equiv3,5\bmod8$** (one in every stem $k\geq n$), rested on a theorem of Mahowald (1982) whose printed proof does not cover the whole range. We now have a proof of our own, not refereed (`research/nonzero-groups-odd-spheres.md`). The range of a companion theorem is too large, which is a new [correction](https://spheres.konradvoelkel.com/corrections/).
 - **The 2-primary groups of $\operatorname{SU}(n)$ compared with the periodic groups of Bendersky and Davis (1992)**: in all 74 groups in even degrees that we could compare, the cyclic group of their formula is a summand. Two entries of their table of 2-exponents are corrected.
 - **32 more 2-primary homotopy groups of spheres in the stems 34 to 49**, where only the order was known here, among them $\pi_{48}(S^3)$: $\mathbb{Z}/4\oplus\mathbb{Z}/2$ and $\pi_{58}(S^{15})$: $\mathbb{Z}/8\oplus\mathbb{Z}/2$. Concluded by us from Baer's last page (a preprint and its data), by comparing spheres with each other and with the stable groups; not refereed (`research/unstable-groups-plan.md`, §8).
