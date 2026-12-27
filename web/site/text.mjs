@@ -89,6 +89,8 @@ const UNI = [
     ["Gm", "𝔾ₘ"],
   ].map(([c, u]) => [new RegExp(`\\\\${c}(?![a-zA-Z])`, "g"), u]),
   [/\\colon\s*/g, ": "],
+  [/\\[,;: ]\s*/g, " "], // the spaces of a formula
+  [/\\!/g, ""],
   [/\\mathbb\{A\}/g, "𝔸"],
   [/\\mathbb\{P\}/g, "ℙ"],
   [/\\mathbb\{G\}/g, "𝔾"],
@@ -142,8 +144,10 @@ export function plainLabel(md) {
   if (!PLAIN.has(md)) PLAIN.set(md, toPlain(md));
   return PLAIN.get(md);
 }
+/** The braces that are printed, as in $\{h_5n\}$, set aside until those that only group are gone. */
+const keepBraces = (s) => s.replace(/\\\{/g, "\u0004").replace(/\\\}/g, "\u0005");
 function toPlain(md) {
-  let s = String(md)
+  let s = keepBraces(String(md))
     .replace(/\$/g, "")
     .replace(/\\mathbb\{1\}/g, "𝟙");
   for (const [re, to] of UNI) s = s.replace(re, to);
@@ -158,13 +162,15 @@ function toPlain(md) {
   return s
     .replace(/\\[a-zA-Z]+/g, "")
     .replace(/[{}]/g, "")
+    .replace(/\u0004/g, "{")
+    .replace(/\u0005/g, "}")
     .replace(/\s+/g, " ")
     .trim();
 }
 /** Like plainLabel, for <title> and meta descriptions: keeps the group of a multi-character index, so that
  *  S^{2,1} and π_{n+1} stay what a reader would type (plainLabel gives S²,¹ and πₙ₊₁). */
 export function metaText(md) {
-  let s = String(md)
+  let s = keepBraces(String(md))
     // a space after a formula stays when its last command takes the spaces behind it ("ℝP^∞ — the")
     .replace(/\$([^$]*)\$(?=\s)/g, "$1\u0003")
     .replace(/\$/g, "")
@@ -178,8 +184,8 @@ export function metaText(md) {
     );
   return s
     .replace(/[{}]/g, "")
-    .replace(/\u0001/g, "{")
-    .replace(/\u0002/g, "}")
+    .replace(/[\u0001\u0004]/g, "{")
+    .replace(/[\u0002\u0005]/g, "}")
     .replace(/\s+/g, " ")
     .trim();
 }

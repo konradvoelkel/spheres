@@ -19,3 +19,12 @@ test("a family's remark is read with its parameters as letters", () => {
   assert.equal(templateText("onto $\\pi_{@{r-d+1},@{2*d-1}}$, the @{p}-primary part"), "onto $\\pi_{r-d+1,2d-1}$, the p-primary part");
   assert.deepEqual(rawFormulas(inline(templateText("as $\\pi_{@{r-d}}\\mathbf{kq}$"))), []);
 });
+
+test("printed braces and thin spaces survive in plain text, and a lone backslash is noticed", async () => {
+  const { metaText, plainLabel } = await import("../site/text.mjs");
+  for (const f of [plainLabel, metaText]) {
+    assert.equal(f("a class in $\\{q\\}$"), "a class in {q}");
+    assert.equal(f("$j!\\,S(k,j)$"), "j! S(k,j)");
+  }
+  assert.equal(rawFormulas("<p>They write \\q\\ for it</p>").length, 1);
+});
