@@ -12,6 +12,8 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 - [ ] After the deploy: "Validate fix" in Search Console for the Dataset error (357 pages without `description`, Konrad).
 - [ ] Search Console: 543 of 674 pages indexed on 2026-12-16, 39 of 127 stems; look again about 2026-12-30. Konrad, after the next deploy: "Request
   indexing" for the classical spheres S¹ to S⁵ and stems 1, 2, 7, 8, 10.
+- [ ] Konrad, in Search Console after the deploy of the new titles: submit the sitemap again; "Request indexing" for `/new-results/`, `/orders-of-stable-stems/`,
+  `/exceptional/`, then `/motivic-spin/`, `/c2-su/`, `/c2-spin/`, `/c2-sp/`, `/c2-exceptional/` and `/progress/`.
 - [ ] Konrad: links to the atlas: a DOI (Zenodo), then Wikidata; the nLab pages on stable and motivic homotopy groups of spheres,
   Wikipedia's "Homotopy groups of spheres", Lean Zulip (`#maths`), the TauCeti and mathlib project lists, an arXiv or survey citation.
 - [ ] The privacy page (`web/content/privacy.md`) could be revised: 38 suggestions from a comparison with the code
@@ -64,7 +66,12 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 
 ### Faults
 
-- [ ] The full SEO audit of the live site before v0.11.0 (Konrad, 2026-12-27); in work.
+- [ ] The home page's data file (21 MB, 0.5 MB compressed) causes most of the 1.6 s in which a phone does not react (Google's test,
+  2026-12-27): split it, so that the first view loads a small part. `JSON.parse` in the module was slower in a test.
+- [ ] A page or essay on the classical Hurewicz theorem: a search for it leads to our $\mathbb{A}^1$ version. Needs a source read first.
+- [ ] Four nearly empty Lean pages: fill them or merge them into `/lean/statements/` (`classical-spectra`, `c2-exceptional`, `c2-spin`, `etale`; 39 to 109 words).
+- [ ] Mid-January 2027: look at Search Console again. On 2026-12-27: 24,495 impressions and 19 clicks in 24 days, 40 of the 127 stable stems in the
+  index, 113 table pages shown 5,373 times without a click (new descriptions since then).
 - [ ] Server repo (role `spheres`), not here: a redirect for `//about/` (answers 200), HSTS
   `includeSubDomains`, `security.txt`.
 
@@ -122,7 +129,7 @@ the atlas, not an item here.
 - [ ] Mahowald 1967, Table 4.2: 69 cells of the stems 33 to 40 cite it as a second source. Left: the 2-primary parts of 6 cells of `near_stable_groups_stems_35_87` and the orders at $(20,35)$ and $(16,36)$ of `exact_orders_stems_34_50`, which it has too (`research/mahowald-ideas.md` §2.9);
   and whether cells that an older table prints should keep the mark "concluded here", which now belongs to the whole table.
 - [ ] `f4_degree_23`: record in `docs/VERIFICATION.md` that a second instance of Claude went through the argument on 2026-12-27 and found no error; `/new-results/` says so already.
-- [ ] $C_2$-unstable atlas: 79 cells of the window with $b\geq q\geq1$ are open, all with $p\geq4$ (`research/c2-unstable-splitting.md` §§23 and 24); a second reader for §24.
+- [ ] $C_2$-unstable atlas: 79 cells of the window with $b\geq q\geq1$ are open, all with $p\geq4$ (`research/c2-unstable-splitting.md` §§23 and 24).
 - [ ] Numerology (Konrad, 2026-12-06: a "why" for every number in the stable stems), what is left at 2 outside the image of J and the $\mu$ family: no reason is known to us for the generators $R$ (62), $Q_3$ (67), $x_{76,9}$ (76), $h_1h_4D_3$ (77) and $h_0^6h_4h_6$ (78), and only one for the order for $B_5+D_2'$ (66), $h_2h_4h_6$ (81) and $x_{87,7}$ (87); a bracket for $\theta_{4.5}$ (45); 85 and 86 wait for their generators.
 - [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at 3 in the stems 80 to 92 below the stable range ($S^n$ with $2n\leq k$, where the groups are not known) and from stem 93 on, and at 2 in stem 33 from $S^{10}$ on, where the groups are not known; the stable stems 85, 86 and from 93 on, and 30 to 92 by our own computation; the motivic stems over ℂ from stem 41 on, and over ℝ from Milnor–Witt stem 4 on.
 - [ ] $\pi_{29}(\operatorname{Sp}(3))$ at 2: the order is $2^5$ (`sp3_degree_29_two_part_order`, ours, needs a second reader and sources for the K-theory it uses); the group is open.
@@ -164,7 +171,7 @@ over finite fields until after v1.0.
   Open: P6 from stem 31 on and P8 ($BP_*BP$). In Lean over $\mathbb{C}$:
   the weight grading of the statement (it is the ungraded module), and the products $h_i\cdot$ in Lean.
 - [ ] The motivic spectra $kgl$ and $kq$ (SPEC §13.62; `research/ext-and-spectra-plan.md` §7, W7 and W8): sources for the open cells, that is kgl in negative weights, kq over ℝ and in odd weights over $\mathbb{F}_q$; a source for $KSp$ of finite fields with the 2-complete identification. Rows or pages for the covers of $KQ$ (K3) wait for Konrad. Elements over ℂ and in the stems 61 to 90: §6 there, W9 and W10.
-- [ ] `/new-results/`, what nobody has read a second time: the corrections of 2026-12-27 to the page (`3d5db638`) and the comparison with Mahowald's Table 4.2, on which its counts depend; the readings of the stable stems 84, 90, 91, 92 and 97; $\pi_{65}(S^9)$ at 3 (`toda_pi_65_s_9_three_primary`). Of the work of 2026-12-27, without a second reader: `su_6_to_10_degrees_31_36_odd_part`, `sp3_degree_29_two_part_order` (unverified), `metastable_groups_by_splitting`, the stems 31 to 40 over $\mathbb{C}$, the generators over $\mathbb{R}$, $\mathbf{kq}$ and $\mathbf{kgl}$.
+- [ ] `/new-results/`, what nobody has read a second time: the corrections of 2026-12-27 to the page (`3d5db638`) and the comparison with Mahowald's Table 4.2, on which its counts depend; the readings of the stable stems 84, 90, 91, 92 and 97; $\pi_{65}(S^9)$ at 3 (`toda_pi_65_s_9_three_primary`). Of the work of 2026-12-27, without a second reader: `sp3_degree_29_two_part_order` (unverified), `metastable_groups_by_splitting`, the stems 31 to 40 over $\mathbb{C}$, the generators over $\mathbb{R}$, $\mathbf{kq}$ and $\mathbf{kgl}$.
 - [ ] Bounds for the stems 91 to 177 (`research/stem-bounds.md`): a second reading of the 24 products in §6 there. The arguments of §6 there, for the stems 94 to 96, 102, 103, 105 and 106, are read by other instances of Claude only, not refereed.
 - [ ] The stems 99 to 127 one by one, from the data set of Lin, Wang and Xu (ranges: `/ext/large/#ranges`): in
   104 and 123 one factor 2 of the order, each one differential (`research/stems-beyond-90.md`, "One open factor 2"). Settle them, and for the 3-primary part beyond stem 106 (upper bounds to stem 158: `research/odd-primes.md` §3, shown on `/ext/odd/3/`). The tables of `/ext/odd/` are from runs of up to 11 minutes (`data/ext/README.md`); the runs of an hour and 32 GB per prime are to be done when the machine is free. Open there for Konrad (§4): Table A3.5 to stem 1000 as entries, two entries for `/corrections/`, publishing `oddnov`.
@@ -238,7 +245,7 @@ over finite fields until after v1.0.
 
 ## Release 0.11.0 (soon; the tag waits for Konrad)
 
-- [ ] Before the tag, which needs Konrad's explicit command: the SEO audit above, the work of the session of 27 December on small open tasks, the versions, the entry on `/news/` (a local draft exists), and the numbers in it checked again.
+- [ ] Before the tag, which needs Konrad's explicit command: the versions, the entry on `/news/` (a local draft exists), and the numbers in it checked again.
 - [ ] The entry on `/news/` thanks Alon Amit, with Claude (Konrad, 2026-12-27; he agreed). Draft: "Our thanks to Alon Amit, who pointed us to the papers of Thomeier and Toda on the unstable groups. With
   Claude, he compared our groups with his own data: all 910 of our 3-primary groups up to stem 79, and 265 groups and 57 orders near the stable range in the stems 34 to 89. No difference was found."
   If his Lean proof of `bernoulli_denominators` is in by then, name it too.

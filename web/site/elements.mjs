@@ -2,6 +2,7 @@
 // atlas's own computation (data/ext/low-stems-2.json); names and hidden products are read in the sources cited.
 import { esc, inline, tex } from "../lib/md.mjs";
 import { B } from "./bundle.mjs";
+import { dataDate } from "./dates.mjs";
 import { className, EXT } from "./ext.mjs";
 import { foldRow } from "./frame.mjs";
 import { SPHERE_CELLS, sphereUrl, stemUrl } from "./group-index.mjs";
@@ -335,3 +336,7 @@ export function elementsHtml(k) {
     `<p class="legend">Read in: ${citeInline([...cites.values()].map(({ note: _, ...c }) => c), esc("elements"))}</p>\n`
   );
 }
+
+/** The newest date of the element tables that have an element with `on`: what a sphere's or a stem's page shows of them. */
+export const elementsDate = (on) =>
+  dataDate((B.element_tables || []).filter((t) => /^classical_(un)?stable$/.test(t.atlas) && t.elements.some(on)));

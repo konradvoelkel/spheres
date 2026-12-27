@@ -587,7 +587,7 @@ vocabularies:
       label: Hopf fibrations
       category: geometric
       description: >-
-        The bundles $S^3\to S^2$, $S^7\to S^4$, $S^{15}\to S^8$ and their homotopy sequences; over a field, the $\mathbb{G}_m$-torsor $\mathbb{A}^2\smallsetminus0\to\mathbb{P}^1$.
+        The bundles $S^3\to S^2$, $S^7\to S^4$, $S^{15}\to S^8$ with fibers $S^1$, $S^3$, $S^7$ and their homotopy sequences; over a field, the $\mathbb{G}_m$-torsor $\mathbb{A}^2\smallsetminus0\to\mathbb{P}^1$.
       references: [Hopf1931, Hopf1935, Hatcher2002, Morel2012]
       summary:
         text: >-
@@ -45468,9 +45468,9 @@ tables:
     sketch: >-
       At $p\geq5$ the groups are Imanishi's. The rest is at $3$. (1) Harris: $\operatorname{SU}(2m)$ and $\operatorname{SU}(2m+1)$ split into $\operatorname{Sp}(m)$ and one more factor, the same for $\operatorname{SU}(2m-1)$ and $\operatorname{SU}(2m)$: $X$ for $\operatorname{SU}(5)$, $\operatorname{SU}(6)$, $Y$ for $\operatorname{SU}(7)$, $\operatorname{SU}(8)$, $Z$ for $\operatorname{SU}(9)$, $\operatorname{SU}(10)$, $W$ for $\operatorname{SU}(11)$, $\operatorname{SU}(12)$. There are fibrations $X\to Y\to S^{13}$, $Y\to Z\to S^{17}$ and $Z\to W\to S^{21}$. The groups of $\operatorname{Sp}(m)$, $X$, $W$, of $Z$ up to degree $34$, and of the spheres are in the atlas.
       (2) *Degrees $33$ and $34$.* $\pi_i(X)=\pi_i(Z)=0$ for $i=33,34$, and $\pi_{34}(S^{17})=\pi_{35}(S^{17})=0$, so $\pi_i(Y)=0$ too. Only $\operatorname{Sp}(m)$ is left.
-      (3) *Degrees $32$ and $36$ of $\operatorname{SU}/\operatorname{SU}(n)$.* With $T_n^+$ and $j$ as in `su_5_6_degrees_31_35_odd_part`, steps (3) to (6): $\pi_{2m-1}$ of $Y$ or $Z$ is $\pi_{2m}^s(T_n^+)$ for $m=16,18$ and $n=7$ or $9$. The only class outside the image of $J$ near these degrees is $\beta_1$ one degree lower, on the cell $21$ or $25$, and it goes to $\alpha_1\beta_1\neq0$ on the cell below. No cell contributes to the degree above. So $\pi_{2m}^s(T_n^+)\cong j_{2m}(T_n^+)$, and elementary divisors give $\pi_{31}(Y)=\mathbb{Z}/9$, $\pi_{35}(Y)=\mathbb{Z}/3$, $\pi_{35}(Z)=\mathbb{Z}/3$.
+      (3) *Degrees $32$ and $36$ of $\operatorname{SU}/\operatorname{SU}(n)$.* With $T_n^+$ and $j$ as in `su_5_6_degrees_31_35_odd_part`, steps (3) to (6): $\pi_{2m-1}$ of $Y$ or $Z$ is $\pi_{2m}^s(T_n^+)$ for $(m,n)=(16,7)$, $(18,7)$ and $(18,9)$. The only class outside the image of $J$ near these degrees is $\beta_1$ one degree lower, on the cell $21$ or $25$, and it goes to $\alpha_1\beta_1\neq0$ on the cell below. No cell contributes to the degree $2m$. So $\pi_{2m}^s(T_n^+)\cong j_{2m}(T_n^+)$, and elementary divisors give $\pi_{31}(Y)=\mathbb{Z}/9$, $\pi_{35}(Y)=\mathbb{Z}/3$, $\pi_{35}(Z)=\mathbb{Z}/3$.
       (4) *Even degrees.* In $0\to\pi_{36}(Z)\to\pi_{36}(W)=\mathbb{Z}/243\to\pi_{36}(S^{21})=\mathbb{Z}/3\to\pi_{35}(Z)\to\pi_{35}(W)=\mathbb{Z}/3\to0$ the two groups in degree $35$ have the same order, so $\pi_{36}(Z)=\mathbb{Z}/81$. In $0\to\pi_{36}(X)\to\pi_{36}(Y)\to\pi_{36}(S^{13})\to\pi_{35}(X)\to\pi_{35}(Y)\to0$ the orders are $9$, $?$, $27$, $27$, $3$, so $\pi_{36}(Y)$ has order $27$. Counting in the sequence of $Y\to Z\to S^{17}$ shows that it is a subgroup of $\pi_{36}(Z)$, so cyclic. In degree $32$: $\pi_{33}(S^{17})=0$, so $\pi_{32}(Y)$ is a subgroup of $\pi_{32}(Z)=\mathbb{Z}/81$, and $\pi_{32}(S^{17})=\mathbb{Z}/3\to\pi_{31}(Y)=\mathbb{Z}/9\to\pi_{31}(Z)=\mathbb{Z}/9\to0$ shows that its index is $3$.
-      (5) *A second way to the orders.* The largest cyclic summand of $\pi_{2k}(\operatorname{SU}(n))$ at $p$ has exponent $\min_{n\leq j\leq k}\nu_p(j!\,S(k,j))$ in every group the atlas has. With this number for $\pi_{32}$ and $\pi_{36}$ the exact sequences alone give (3).
+      (5) *A check of the orders.* The largest cyclic summand of $\pi_{2k}(\operatorname{SU}(n))$ at $p$ has exponent $\min_{n\leq j\leq k}\nu_p(j!\,S(k,j))$ in every group the atlas has. With this number the exact sequences give $\pi_{31}(Y)$ and $\pi_{35}(Z)$ of (3) again. For $\pi_{35}(Y)$ they do not: the number is the order of $\pi_{36}(Y)$ only if this group is cyclic, which (4) takes from (3), and the orders $81$ for $\pi_{36}(Y)$ and $9$ for $\pi_{35}(Y)$ fit the sequences too.
     techniques: []
     citations:
       - {ref: Harris1961, locator: '(1) (p. 407); §6, the proof of (4), case k = n (p. 413)', note: 'the splittings of SU(2m) and SU(2m+1) away from 2'}
@@ -45480,7 +45480,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        The argument is ours and unrefereed. No source was read anew for it. `tests/test_su_7_to_10.py` derives all groups at $3$ from the exact sequences and the number of step (5), without the K-theory of step (3), and finds the same; and it compares that number with every even degree of $\operatorname{SU}(n)$, $n\geq3$, in the atlas at the primes 3 to 13. In the odd degrees the recipe of step (3) was tested on 125 groups of the atlas and 402 of Imanishi's (`tests/test_stunted_projective_odd_parts.py`).
+        The argument is ours and unrefereed. No source was read anew for it. `tests/test_su_7_to_10.py` derives the groups at $3$ from the exact sequences and the number of step (5), without the K-theory of step (3), and finds the same; for $\pi_{35}(Y)$ and $\pi_{36}(Y)$ it assumes that $\pi_{36}(Y)$ is cyclic. It also compares that number with every even degree of $\operatorname{SU}(n)$, $n\geq3$, in the atlas at the primes 3 to 13. In the odd degrees the recipe of step (3) was tested on 125 groups of the atlas and 402 of Imanishi's (`tests/test_stunted_projective_odd_parts.py`). A second instance of Claude found no wrong value (2026-12-27): it computed 18 of the 20 groups again by a program of its own with the same idea, and for $\pi_{34}$ of $\operatorname{SU}(6)$ and $\operatorname{SU}(7)$ the order, while it only followed the argument for the extension.
     added: '2026-12-27'
     cells:
       - {target: {n: 6}, source: {i: 33}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
@@ -62567,7 +62567,7 @@ entries:
         Read arXiv v1, p. 4, after Theorem 1.2: "For n = 1, there is a split short exact sequence 0 → K^M_3(F)/2 →
         π_{3,1}𝟙 → μ_24(F) → 0", with π_{3,1}𝟙 → π_{3,1}kq = H^{1,1} the inclusion of the 24th roots of unity into
         F^×. The value K^M_3/2 ⊕ μ_24 is that splitting. Lemma 5.9 (p. 39) read for the implication; the evaluation
-        at C in its note is the atlas's. Found by the literature campaign.
+        at C in its note is the atlas's.
     lean:
       status: none
     added: '2026-12-04'
@@ -62678,7 +62678,7 @@ entries:
       note: >-
         Read arXiv v1, Theorem 1.2 (p. 4), "In particular, π_{n+2,n}𝟙 = 0 for n ≥ 5 and π_{6,4}𝟙 ≅ Z/2", and Theorem
         5.8 (p. 38) for the generator ν². The theorem also holds over fields of exponential characteristic c ≠ 2 after
-        inverting c (p. 4); recorded here for characteristic 0 only. Found by the literature campaign.
+        inverting c (p. 4); recorded here for characteristic 0 only.
     lean:
       status: none
     added: '2026-12-04'
@@ -77860,7 +77860,7 @@ errata:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: Remark 1.5.3 read on the page image of arXiv 2607.26190v1, p. 16; the convention on p. 6 through the text layer, which is clean there. The Milnor–Witt stem, the readings, $K^{MW}_1(\mathbb{C})=\mathbb{C}^\times$ (as $I(\mathbb{C})=0$) and the remark on the range of Theorem 3 are the atlas's. Flagged as a possible index question by the literature campaign's reader on 2026-12-05 (finding f3). On 2026-12-15 p. 16 re-read for the rational model. Entered as unclear on 2026-12-11.
+      note: Remark 1.5.3 read on the page image of arXiv 2607.26190v1, p. 16; the convention on p. 6 through the text layer, which is clean there. The Milnor–Witt stem, the readings, $K^{MW}_1(\mathbb{C})=\mathbb{C}^\times$ (as $I(\mathbb{C})=0$) and the remark on the range of Theorem 3 are the atlas's. Flagged as a possible index question when we first read the paper on 2026-12-05. On 2026-12-15 p. 16 re-read for the rational model. Entered as unclear on 2026-12-11.
     added: '2026-12-11'
   - id: abh_survey_bijectivity_claim
     kind: unclear

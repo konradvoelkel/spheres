@@ -7,6 +7,7 @@ import { closedBraid } from "../../lib/braid.mjs";
 import { exponentInJ, factorsOfJ, orderOfJ } from "../../lib/image-of-j.mjs";
 import { ROOT } from "../config.mjs";
 import { NOTES_BY_ID, refs } from "../bundle.mjs";
+import { fileDate } from "../dates.mjs";
 import { ESSAYS, HISTORY, HISTORY_CHAPTERS, essayUrl, nextInGroup } from "../essays.mjs";
 import { stemLink } from "../group-index.mjs";
 import { crumbsNav, noteUrl, refUrl } from "../links.mjs";
@@ -191,6 +192,7 @@ ESSAYS.forEach((e) => {
   page(path, {
     title: e.title,
     description: e.description,
+    lastmod: fileDate(`web/content/essays/${e.slug}.md`, `web/content/essays/${e.slug}.refs.json`),
     sided: true,
     text: true,
     ld: pageGraph({

@@ -2,8 +2,19 @@
 // site link the line (/refs/#ref-<id>), where the work and its link are; the line links the page.
 import { esc, inline } from "../../lib/md.mjs";
 import { WRITE } from "../config.mjs";
-import { B, ERRATA, ERRATA_BY_ID, LIT_NUMBERS, NOTES, PROBLEMS, PROBLEMS_BY_ID, RESTING } from "../bundle.mjs";
+import {
+  B,
+  ERRATA,
+  ERRATA_BY_ID,
+  LIT_NUMBERS,
+  NOTES,
+  NOTES_BY_ID,
+  PROBLEMS,
+  PROBLEMS_BY_ID,
+  RESTING,
+} from "../bundle.mjs";
 import { refBibtex } from "../citation.mjs";
+import { dataDate } from "../dates.mjs";
 import { atlasTag, itemLink, itemUrl, kindOf, noteUrl, problemUrl, refUrl, shortRef } from "../links.mjs";
 import { erratumUrl } from "../errata.mjs";
 import { refAlpha, refLinks, UNSEEN } from "../sources.mjs";
@@ -173,6 +184,11 @@ function refPage(r) {
   page(path, {
     title,
     description,
+    // what cites the work and what is wrong in it, by the dates of these records
+    lastmod: dataDate([
+      ...by.map((id) => kindOf(id)[1] ?? NOTES_BY_ID[id.replace(/^note:/, "")] ?? PROBLEMS_BY_ID[id]).filter(Boolean),
+      ...errata.map((id) => ERRATA_BY_ID[id]),
+    ]),
     noindex: isThin(r) ? "follow" : false,
     ld: { "@graph": [...graph["@graph"], workLd(r)] },
     body:
@@ -218,6 +234,7 @@ writeLater.push([
 
 page("/refs/", {
   title: "References",
+  searchTitle: "References on homotopy groups of spheres",
   description: "The literature cited by the atlases, with the results that cite each source.",
   script: true,
   ld: {

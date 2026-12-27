@@ -1,5 +1,6 @@
 """The 3-primary groups of SU(6) to SU(10) in the degrees 31 to 36, a second time: from exact sequences and one number per
-even degree, without the K-theory of stunted projective spaces (`su_6_to_10_degrees_31_36_odd_part`)."""
+even degree, without the K-theory of stunted projective spaces (`su_6_to_10_degrees_31_36_odd_part`). For pi_35 and pi_36
+of SU(7) and SU(8) this is a check and no second proof: it takes for granted that the part Y of pi_36 is cyclic."""
 
 from __future__ import annotations
 
@@ -83,6 +84,7 @@ def test_the_exact_sequences_give_the_groups() -> None:
     assert sphere(21, 37) == sphere(21, 35) == sphere(13, 37) == 1
     z[36] = [3 ** largest(3, 9, 18)]
     z[35] = [z[36][0] * sphere(21, 36) * prod(w[35]) // w[36][0]]
+    # assumed: pi_36(Y) is cyclic; the sequences alone also allow the orders 81 for pi_36(Y) and 9 for pi_35(Y)
     y[36] = [3 ** largest(3, 7, 18)]
     order = y[36][0] * prod(x[35]) // (prod(x[36]) * sphere(13, 36))
     assert order == 3

@@ -1192,7 +1192,7 @@ Three independent readers went through the 42 new errata, tried to defend each a
 
 ## Log, 2026-12-27 (Claude: odd parts of SU(6) to SU(10), degrees 31 to 36)
 
-- `su_6_to_10_degrees_31_36_odd_part`, 20 cells, **ours**, unrefereed; nothing new was read. At 3 the odd degrees 31 and 35 come from the K-theory of stunted projective spaces, the rest from Harris's splittings and exact sequences. `tests/test_su_7_to_10.py` finds the same groups without that K-theory, from the order of the largest cyclic summand in even degrees; that number agrees with the atlas in all 525 comparisons at the primes 3 to 13. No second reader yet.
+- `su_6_to_10_degrees_31_36_odd_part`, 20 cells, **ours**, unrefereed; nothing new was read. At 3 the odd degrees 31 and 35 come from the K-theory of stunted projective spaces, the rest from Harris's splittings and exact sequences. `tests/test_su_7_to_10.py` finds the same groups without that K-theory, from the order of the largest cyclic summand in even degrees, if the part of $\pi_{36}$ of $\operatorname{SU}(7)$ and $\operatorname{SU}(8)$ beyond $\operatorname{Sp}$ is cyclic; that number agrees with the atlas in all 525 comparisons at the primes 3 to 13. A second instance of Claude computed 18 of the 20 groups again by a program of its own with the same idea; for $\pi_{34}$ of $\operatorname{SU}(6)$ and $\operatorname{SU}(7)$ it confirmed the order and only followed the extension. No value was wrong; steps (3) and (5) of the sketch were corrected in wording.
 
 ## Log, 2026-12-27 (Claude: Oka 1975 III, the 5-primary ring)
 
@@ -1213,7 +1213,7 @@ Three independent readers went through the 42 new errata, tried to defend each a
 - **`r_motivic_elements_mw_0_to_3`**: Dugger–Isaksen, arXiv 1502.01007v1, §8 (pp. 18–21) in the text layer, p. 21 and Figure 4 (p. 31) on the rendered page. The generators are theirs except in (7,4), (8,5) and (9,6), see erratum `dugger_isaksen_2017_order_rho_eta_sigma`; that argument and the realizations are ours, no second reader. The orders give the groups of the atlas in all 27 cells of the two tables from this source (`tests/test_r_motivic_elements.py`). The published version was not seen.
 - **Ranges of the stems 134 to 173**: 24 products of permanent cycles, computed in the ring of the data set of Lin, Wang and Xu (`research/stem-bounds.md` §6). No second reader.
 - **`metastable_groups_by_splitting`**: ours, no second reader. Nothing new was read: Mahowald 1967, Theorem I, and Serre 1953 as in `metastable_groups_stems_51_89_wider`. $\pi^s_*(P_n)$ computed with the atlas's program (`tests/test_metastable_splitting.py`). The rule gives the known group in all 770 places where it can be compared.
-- **`c2_unstable_beyond_range_groups`**, six more cells: ours (`research/c2-unstable-splitting.md` §24), no second reader, nothing new read. The tests for ranks, 3-primary orders and the exact sequence of one sign coordinate cover them.
+- **`c2_unstable_beyond_range_groups`**, six more cells: ours (`research/c2-unstable-splitting.md` §24), nothing new read. A second instance of Claude worked out all six again, by the same exact sequence, and derived the lemma of steps 1 and 2 again; no value was wrong, one reason in step 4 was. The tests for ranks, 3-primary orders and the exact sequence of one sign coordinate cover them.
 
 ## Log, 2026-12-27 (Claude, Opus 5.6): the Steinberg relation in `why-quadratic-forms`
 

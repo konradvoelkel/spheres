@@ -959,6 +959,10 @@ target's own value.
 - **The build fails** (`web/site/check.mjs`) on an unfilled placeholder, a tag shown as text, a broken link or anchor, a page above 2 MB, a missing data module, a script
   other than the site's own or an inline handler, JSON-LD that does not parse, a missing or repeated title or description, a title above 130 or a description
   outside 50 to 160 characters, a wrong canonical address, or a sitemap that is not exactly the pages that may be indexed.
+- **Dates in the sitemap** (`web/site/dates.mjs`): `<lastmod>` says when the content of a page last changed: the newest date (added, checked) of the items it shows, or for a text,
+  a data file or the Lean part the last commit that changed the file. Never the build's date; without the whole git history, pages of the second kind have none.
+- **Titles in search results**: a page whose own title does not name the subject ("Notes", "References") gives a longer one for `<title>` (`searchTitle`); a table's description
+  says how many groups it holds and which.
 - **`site/deploy.sh`**, two modes, `DEPLOY_MODE` in the gitignored `site/deploy.local.env`. `rebuild`, the one in use, asks the publisher on the server to build `origin/main`
   (§14.5); HEAD must be `origin/main`. `files`, the script's default and the way without a publisher, uploads a tree built with `SPHERES_WRITE=0`: it checks that `dist/` is
   complete, that HEAD contains `origin/main` and that `data/` equals it. `DRY_RUN` may only be `1` or unset; the first line of output says which. Every push and

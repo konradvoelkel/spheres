@@ -9,7 +9,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 - **The page of a stable stem names its $v_1$-periodic part** at 2, 3, 5 and 7, with the reason (2026-12-27).
 - **The 3-primary parts of the stems 107 to 126** are cells: four are settled, the others have upper bounds. Concluded here, not refereed (2026-12-27).
 - **$\pi_{74}(E_8)$ at the primes from 7 on**, by two computations of ours, not refereed (2026-12-27).
-- **The odd parts of $\operatorname{SU}(6)$ to $\operatorname{SU}(10)$ up to degree 36**: 20 groups that were open at 3, found in two ways. With them no odd part of a classical group is open up to degree 36. Ours, not refereed (2026-12-27).
+- **The odd parts of $\operatorname{SU}(6)$ to $\operatorname{SU}(10)$ up to degree 36**: 20 groups that were open at 3. With them no odd part of a classical group is open up to degree 36. Ours, not refereed (2026-12-27).
 - **The motivic stable stems over ℂ to stem 40**: the differentials and hidden extensions, the groups in every weight, four new cells and 129 generators. The step from the tables to the groups is ours, without a second reader.
 - **Six more $C_2$-unstable groups** on $S^{5,1}$, $S^{5,3}$ and $S^{6,3}$, among them the last extensions in the first degree beyond the metastable range.
 - **17 more homotopy groups of spheres**, in the stems 35 to 79, for example $\pi_{86}(S^{35})$ and $\pi_{144}(S^{65})$: the stable group splits off, because it does on a smaller sphere.
@@ -19,6 +19,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 - **All products at the primes from 5 on, for a while**: a section of the essay on odd primes, after Oka 1975 (2026-12-27).
 - **A page says when its Lean statement is weaker than its text**: 98 items (2026-12-27).
 - **Credit to A. Krause**: his thesis (Bonn 2018) already has a non-nilpotent element of the completed motivic sphere over ℂ at every prime. Our counterexample to motivic nilpotence at odd primes adds the bidegree, the integral lift and the case of ℝ (2026-12-27).
+- **Clearer in search results** (2026-12-27): the description of a table says which groups it holds; the titles of the group atlases name $\operatorname{SU}(n)$, $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$ and $G_2$ to $E_8$; the lists (open problems, references, notes and others) name homotopy groups of spheres; the sitemap says for nearly every page when its content last changed.
 - **The Steinberg relation** in [Why quadratic forms](https://spheres.konradvoelkel.com/notes/why-quadratic-forms/): our reason for it was not enough, by a remark of Marc Hoyois (2024); the relation is true and the text corrected (2026-12-27).
 - **The Steinberg relation in motivic homotopy is proved in Lean**, without hypotheses and without `sorry` (2026-12-27): over a quasi-compact separated base, for every pointed motivically fibrant space. The argument follows Hu and Kriz and Hoyois. On paper only: that this is the usual statement, that the suspended Steinberg map is null (`research/steinberg-relation.md`).
 - **Lighter and faster pages** (2026-12-27): scripts, styles and fonts are kept by the browser instead of asked for on every page; the home page starts with a small table; long tables are laid out when they come into view; primes, bars and "mod" are plain HTML.

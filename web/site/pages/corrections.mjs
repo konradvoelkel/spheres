@@ -78,6 +78,7 @@ const settled = ERRATA.filter((e) => !isOpen(e));
 const basis = (b) => settled.filter((e) => e.resolution.basis === b).length;
 page("/corrections/", {
   title: "Corrections",
+  searchTitle: "Corrections to papers on homotopy groups of spheres",
   sub: subnav("Sections of this page", [
     [
       "Corrections",

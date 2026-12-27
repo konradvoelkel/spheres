@@ -5,10 +5,20 @@ import { esc, inline, tex } from "../lib/md.mjs";
 import { ORIGIN } from "./config.mjs";
 import { atlases, B, bases, BOUND_ONLY, entries, refs, SUPERSEDED_BY, VDATE } from "./bundle.mjs";
 import { cap, clip, descText, fmtN, lcFirst, metaText, plainLabel, plural, SUB, SUP, scriptsHtml } from "./text.mjs";
-import { atlasPath, atlasTag, atlasWords, crumbsNav, itemUrl, shortRef, titleHtml } from "./links.mjs";
+import { atlasPath, atlasTag, atlasWords, crumbsNav, homotopyGroups, itemUrl, shortRef, titleHtml } from "./links.mjs";
+import { tableScope } from "./table-scope.mjs";
 import { isOwn, STATUS_LABEL } from "./badges.mjs";
 import { atlasCanon, atlasHead } from "./group-index.mjs";
-import { atlasDatasetRef, breadcrumbs, CC_BY, creatorsRef, datasetVersion, download, personRef, siteRef } from "./jsonld.mjs";
+import {
+  atlasDatasetRef,
+  breadcrumbs,
+  CC_BY,
+  creatorsRef,
+  datasetVersion,
+  download,
+  personRef,
+  siteRef,
+} from "./jsonld.mjs";
 import { itemTitle } from "./item-parts.mjs";
 
 // Titles: the atlas's own words ("the 61-stem") are not what is searched for; a title leads with the value as a
@@ -151,11 +161,11 @@ function sourceFit(it, room) {
   const c = (it.citations || []).find((x) => refs[x.ref]);
   if (!c) return "";
   const who = shortRef(refs[c.ref]);
-  const loc = c.locator || "";
+  const loc = metaText(c.locator || "");
   const tries = [
     loc && `${who}, ${loc}`,
     loc && `${who}, ${loc.split(";")[0]}`,
-    loc && `${who}, ${loc.split(" (")[0]}`,
+    loc && `${who}, ${loc.split(" (")[0].replace(/(?:,|\s+and|\s+with)$/, "")}`,
     who,
   ].filter(Boolean);
   return tries.find((x) => x.length <= room) || who;
@@ -173,6 +183,24 @@ export const KIND_WORDS_OF = { entry: "entry", family: "parameterized result", t
  *  class" read as if the theorem were open (SEO audit 2026-12-22). */
 const partlyKnown = (it) =>
   it.status === "open_unknown" && !!(it.value?.bounds || it.cells?.some((c) => c.value?.bounds));
+/** "75 classical unstable homotopy groups of spheres, for n from 1 to 8 and stems k from −1 to 11": people search for the
+ *  groups, and "75 values" named none (SEO audit 2026-12-27). */
+const tableLead = (t) => {
+  const loc = t.localization || bases[t.base.id]?.localization;
+  const n = t.cells.length;
+  const part =
+    !loc || !LOC_WORD[loc.kind]
+      ? ""
+      : Array.isArray(loc.at) && loc.kind === "inversion"
+        ? `, away from ${loc.at.join(", ").replace(/, (\d+)$/, " and $1")}`
+        : `, ${LOC_WORD[loc.kind](loc)}`;
+  // "43 homotopy groups of G₂ and F₄, in degree i from 1 to 22", without "the exceptional groups"
+  const scope = tableScope(t);
+  const named = /^(?:classical_(?:su|so|sp)|exceptional)$/.test(t.atlas) && /^, for (.*?)(, in .*)$/.exec(scope);
+  return named
+    ? `${fmtN(n)} homotopy group${n === 1 ? "" : "s"} of ${named[1]}${part}${named[2]}`
+    : `${fmtN(n)} ${homotopyGroups(t.atlas, n)}${part}${scope}`;
+};
 const itemLead = (it, k) =>
   k === "entry"
     ? valueStmt(it, overBase(it)) || lcFirst(stemWords(metaText(it.title)))
@@ -183,7 +211,7 @@ const itemLead = (it, k) =>
       : k === "table"
         ? it.status === "open_unknown"
           ? `${partlyKnown(it) ? "bounds on " : ""}${plural(it.cells.length, "cell")}`
-          : `${plural(it.cells.length, "value")}${isOwn(it) ? ", put together from the sources cited" : ""}`
+          : tableLead(it)
         : (it.exponent
             ? "bounds the exponent of"
             : it.from_base
@@ -204,7 +232,11 @@ function itemDesc(it, k, distinct = false) {
         : STATUS_WORD[it.status];
   const named = lcFirst(stemWords(itemTitle(it)));
   // the first head that leaves room for the source
-  const heads = distinct ? [`${status}: ${named}; ${lead}.`, `${status}: ${named}.`] : [`${status}: ${lead}.`];
+  const heads = distinct
+    ? [`${status}: ${named}; ${lead}.`, `${status}: ${named}.`]
+    : k === "table" && it.status !== "open_unknown"
+      ? [`${lead}. ${status}.`]
+      : [`${status}: ${lead}.`];
   const withSrc = (head) => {
     const src = sourceFit(it, 160 - head.length - " Source: .".length);
     return src ? `${head} Source: ${src}.` : head;

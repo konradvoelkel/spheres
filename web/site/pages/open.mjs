@@ -181,6 +181,7 @@ const OPEN_ATLASES = subnav("Open cells on this page, by atlas", [
 ]);
 page("/open/", {
   title: "Open problems",
+  searchTitle: "Open problems on homotopy groups of spheres",
   description: "What is still unsolved about homotopy groups of spheres, and what is left of each problem; conjectures and open cells across the atlases.",
   sub: OPEN_SUB,
   sided: true,

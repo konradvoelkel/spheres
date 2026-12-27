@@ -44,6 +44,7 @@ import { pageGraph } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
 import { citeBox } from "../citation.mjs";
 import { minus } from "../about-values.mjs";
+import { byRow, groupName, tableScope } from "../table-scope.mjs";
 import { coordsOf } from "../grid-data.mjs";
 import { alsoWritten, baseFacts, boundsHtml, itemTitle, relatedList, valueBlock } from "../item-parts.mjs";
 import { crumb, itemDate, itemH1, itemMeta, LOC_WORD, overBase, supersededBanner, verifNote } from "../item-search.mjs";
@@ -299,46 +300,9 @@ for (const f of B.families) {
   page(`${atlasPath(f.atlas)}f/${f.id}/`, { ...itemMeta(f, "family"), body, script: true });
 }
 
-/** The Lie group of a cell of SU(n), SO(n), Sp(n) or the exceptional groups, or the spectrum: "SO(10)", "G₂", "tmf". */
-const groupName = (c) => plainLabel(c.group_tex.replace(/^.*?\}\((.*)\)$/, "$1"));
-/** One cell for each Lie group or spectrum of a table, in the order of their numbers (`t`: the index that holds it). */
-const byRow = (cs, t) =>
-  [...new Map(cs.map((c) => [c.target[t], c])).values()].sort((x, y) => x.target[t] - y.target[t]);
-/** "G₂", "G₂ and F₄", "SO(10) to SO(16)". */
-const listed = (xs) => (xs.length > 2 ? `${xs[0]} to ${xs.at(-1)}` : xs.join(" and "));
-
 /** A table's answer: how many groups it gives, over which indices, laid out how, from which source. */
 function tableAnswer(t, matrix) {
-  const a = atlases[t.atlas];
   const cs = t.cells_rendered;
-  const sk = a.source_keys;
-  const tk = a.target_keys;
-  const span = (v, xs) => {
-    const lo = Math.min(...xs);
-    const hi = Math.max(...xs);
-    return lo === hi ? `${v} = ${minus(lo)}` : `${v} from ${minus(lo)} to ${minus(hi)}`;
-  };
-  const scope = !cs.length
-    ? ""
-    : !isSphereAtlas(t.atlas)
-      ? `, for ${listed(byRow(cs, tk[0]).map(groupName))}, in ${span(
-          `degree ${sk[0] === "a" ? "i" : sk[0]}`,
-          cs.map((c) => (sk[0] === "a" ? c.source.a - c.source.b : c.source[sk[0]])), // the split groups are indexed by (a, b), i = a − b
-        )}`
-      : sk.length === 1 && tk.length === 1
-        ? `, for ${span(
-            tk[0],
-            cs.map((c) => c.target[tk[0]]),
-          )} and stems ${span(
-            "k",
-            cs.map((c) => c.source[sk[0]] - c.target[tk[0]]),
-          )}`
-        : sk.length === 1 && !tk.length
-          ? `, in stems ${span(
-              sk[0],
-              cs.map((c) => c.source[sk[0]]),
-            )}`
-          : "";
   const st = BOUND_ONLY.has(t.id)
     ? ", bounds only"
     : settledWords(t)
@@ -348,7 +312,7 @@ function tableAnswer(t, matrix) {
         : "";
   return answerP(
     `This table gives ${fmtN(cs.length)} ${esc(homotopyGroups(t.atlas, cs.length))}` +
-      `${scope}${st}` +
+      `${tableScope(t)}${st}` +
       (isOwn(t) && !settledWords(t) ? ", concluded here from the sources cited" : ""),
     t,
   );
