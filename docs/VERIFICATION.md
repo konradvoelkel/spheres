@@ -759,3 +759,8 @@ Each argument of our own named here was read by a second instance of Claude with
 - **The root invariant**. Read: Miller 1990 (`6487a685d4981171`), pp. 211–212. The paper of Jones was not read. The table of the essay is tested against the bound.
 - **The circle transfer** (`image-of-j`). Read on page images: Miller 1982 (`1b75b15b092d34d9`), pp. 438–441, 448. **Ours:** the stems $8k+3$.
 - **The odd edge** (`odd-primes`). Read: Miller 1981, Theorem 8.10, p. 306, on the page image; Harper–Miller 1982 (`2e7f0fe55374c12e`), pp. 319–321. The edge is tested in the eight tables.
+
+## Log, 2026-12-27 (Claude: motivic nilpotence)
+
+- `motivic_nishida_nilpotence`, `research/motivic-nilpotence.md`. Read as rendered: Hornbostel, arXiv version 4, pp. 5, 9; Balderrama, arXiv 2604.12679v1, pp. 11–12; Stahn, version 2, pp. 16–18; Bachmann–Hoyois, version 5, pp. 24 (Corollary 5.13), 95; Mattis–Tubach, arXiv 2511.09476v2, p. 12. Read as text only: Gepner–Heller, version 1, pp. 4, 37–38; Gheorghe, version 1, Proposition 1.2; Gheorghe–Wang–Xu, version 3, pp. 3–4.
+- **The three theorems of the note are ours**, unrefereed; a second instance of Claude found no gap. Krause's thesis (Bonn 2018), which may contain the counterexample, was not read.

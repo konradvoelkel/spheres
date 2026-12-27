@@ -129,7 +129,7 @@ over finite fields until after v1.0.
 
 - [ ] Reading list over all areas (`research/literature/reading-list-2026-12-23.md`, local): what to read further, to read for the first time and to obtain, each with what it would give. Next: the tables over ℝ and
   the C₂-equivariant ones. Its top says what has been read since.
-- [ ] Hornbostel's question on motivic nilpotence (Question 2.1; `/open/`): does the motivic Kahn–Priddy theorem of Balderrama (arXiv 2604.12679) bear on it? His way asks for an unstable one.
+- [ ] Motivic nilpotence (`research/motivic-nilpotence.md`): compare the counterexample at odd primes with Krause's thesis (Bonn 2018, not on arXiv, to be obtained); the question off the line $s=2w$ over fields other than $\mathbb{C}$.
 - [ ] The groups acting on spheres, what is left (SPEC §13.34). In: $\operatorname{SO}(n)$ to degree 29 at 2 (Yang et al.; integrally to 25),
   SU(3) to degree 27 integrally and to 36 at 2, SU(4) and Sp(2) to 36 integrally. Open: (1) at 2, $\pi_{29}(\operatorname{SO}(n))$ for $7\leq n\leq14$, and $\pi_{28}(\operatorname{SO}(11))$ (one of two groups, entry `yang_2026_so_28_n11`); the odd parts are in.
   (2) $\operatorname{SO}(n)$ above degree 29: in for $n-1\leq i\leq n+13$ to degree 36 (`mahowald_1967_so_metastable`). The same theorem gives $i\leq n+28$ from the rows 15 to 29 of Mahowald's Table 4.1 (p. 7), and the places with the letters A, B, C by his Proposition 4.1 (p. 5); both
