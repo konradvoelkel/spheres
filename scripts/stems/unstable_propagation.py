@@ -423,6 +423,7 @@ type Tri = tuple[int, int, int]  # sphere, stem, filtration
 type Class = tuple[Tri, int]  # a vector of the last page
 
 TOP_STEM = 50
+LAST = TOP_STEM + 1  # of the maps; differentials come from one stem more
 CHART = "charts/data/E{}_76.csv"
 
 # Open at the source, or missing there; not 0 by the orders of the groups that
@@ -636,7 +637,7 @@ class Maps:
         return t, v
 
     def _inside(self, t: Tri) -> bool:
-        return 1 <= t[1] <= TOP_STEM and t[0] >= 2 and bool(self.a.reps.get(t))
+        return 1 <= t[1] <= LAST and t[0] >= 2 and bool(self.a.reps.get(t))
 
     def _apply(
         self, table: Mapping[Tri, Mapping[int, tuple[Tri, int]]], t: Tri, v: int
@@ -714,7 +715,7 @@ class Maps:
         for row in rows_of(self.a.root / "data" / "compositions.csv"):
             y, i = tri(row["factor1"])
             z, k = tri(row["factor2"])
-            if y[1] + z[1] <= TOP_STEM and y in reps and z in reps:
+            if y[1] + z[1] <= LAST and y in reps and z in reps:
                 products[y, z][i, k] = self._names(row["result"])[1]
         self.h0: dict[Tri, Matrix] = {}
         for (y, z), table in products.items():
@@ -902,7 +903,7 @@ class Late:
         self.dims = {
             t: len(v)
             for t, v in archive.reps.items()
-            if v and 2 <= t[0] <= t[1] + 2 and 1 <= t[1] <= TOP_STEM + 1
+            if v and 2 <= t[0] <= t[1] + 2 and 1 <= t[1] <= LAST + 1
         }
         self.open = archive.open
         self.maps = [m for m in maps.maps if usable(m)]
@@ -999,7 +1000,7 @@ class Late:
                     if space & ~self.cycles[k.target]:
                         continue
                 elif (
-                    max(a[1], s + 1) > TOP_STEM
+                    max(a[1], s) > LAST
                     or a[0] > a[1]
                     or (x, a) in self.undefined
                     or (x[0] == "∘" and a in self.unclear)
@@ -1037,7 +1038,7 @@ class Late:
                 todo |= self._set(
                     t,
                     self.cycles[t] if t in sources else self._full(t),
-                    self.hit[t] if t in targets else 1,
+                    self.hit[t] if t in targets or t[1] > LAST else 1,
                 )
             todo |= {
                 i
@@ -1511,7 +1512,11 @@ def run(
             and c not in out
         ):
             pages[c][t[2]] = len(v), maps.h0.get(t, (0,) * len(v))
-    used = [m for m in maps.maps if usable(m)]
+    used = [
+        m
+        for m in maps.maps
+        if usable(m) and max(m.source[1], m.target[1]) <= TOP_STEM
+    ]
     return Propagation(pages, given, used, doubles), late
 
 
