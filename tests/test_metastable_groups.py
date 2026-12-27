@@ -89,6 +89,8 @@ WIDER_K: dict[int, dict[int, int]] = {
         45: 5,
         46: 2,
         55: 1,
+        57: 5,
+        58: 3,
         59: 3,
         60: 5,
         61: 5,
@@ -100,6 +102,7 @@ WIDER_K: dict[int, dict[int, int]] = {
         71: 1,
         72: 3,
         73: 5,
+        74: 3,
         75: 3,
         76: 5,
     },
@@ -116,13 +119,18 @@ WIDER_K: dict[int, dict[int, int]] = {
         46: 5,
         54: 6,
         55: 2,
+        57: 3,
+        58: 8,
         59: 4,
         61: 4,
         62: 5,
         63: 2,
+        64: 13,
+        68: 11,
         69: 4,
         70: 6,
         71: 2,
+        72: 11,
         73: 3,
         74: 8,
         75: 4,
@@ -133,11 +141,14 @@ WIDER_K: dict[int, dict[int, int]] = {
         38: 2,
         39: 5,
         40: 5,
+        41: 5,
         42: 4,
         43: 5,
         44: 6,
         45: 3,
         54: 2,
+        56: 5,
+        57: 5,
         58: 4,
         60: 6,
         61: 3,
@@ -146,7 +157,9 @@ WIDER_K: dict[int, dict[int, int]] = {
         68: 6,
         69: 4,
         70: 2,
+        71: 5,
         72: 5,
+        73: 5,
         74: 4,
     },
     16: {
@@ -156,14 +169,26 @@ WIDER_K: dict[int, dict[int, int]] = {
         41: 6,
         42: 6,
         44: 7,
+        55: 3,
         57: 6,
         61: 4,
         69: 4,
         71: 3,
         73: 6,
     },
-    17: {34: 5, 36: 8, 37: 5, 38: 2, 42: 5},
-    18: {33: 4, 37: 0, 41: 4},
+    17: {
+        34: 5,
+        36: 8,
+        37: 5,
+        38: 2,
+        42: 5,
+        62: 3,
+    },
+    18: {
+        33: 4,
+        37: 0,
+        41: 4,
+    },
 }
 # (n, s) where one stable class does not lift, or K is hit once.
 ONE_LESS = {(55, 68), (54, 68), (55, 69), (54, 69)}
@@ -190,7 +215,7 @@ def test_the_wider_groups_have_the_order_of_stable_plus_k() -> None:
             n,
             s,
         )
-    assert len(cells) == sum(map(len, WIDER_K.values())) == 84
+    assert len(cells) == sum(map(len, WIDER_K.values())) == 99
 
 
 def test_ext_of_projective_spaces_bounds_the_wider_k() -> None:

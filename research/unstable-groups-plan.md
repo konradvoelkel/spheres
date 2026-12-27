@@ -341,7 +341,7 @@ The filtration of $w$ is at least 11 by a product in Baer's data, so $H(w)$ has 
 
 ## 16. Beyond stem 50, further from the stable range (2026-12-27)
 
-**What is new.** 84 integral groups with $51\le s\le89$ and $13\le s-n\le18$: `metastable_groups_stems_51_89_wider`. The proof is in the entry; it uses neither Baer's data nor a periodicity.
+**What is new.** 99 integral groups with $51\le s\le89$ and $13\le s-n\le18$: `metastable_groups_stems_51_89_wider`. The proof is in the entry; it uses neither Baer's data nor a periodicity.
 
 **What each group rests on.** The step of §12, which is ours and rests on $KO^*(C)=0$ (Miller and Priddy, who cite Snaith) and on the second stage of the Goodwillie tower; the machine-computed stable groups of Lin, Wang and Xu; our own computation of $\pi_*^s(P_n)$ for all $n$ mod 32. The step for $i_*\eta\kappa$ decides five groups: $(60,75)$, $(67,82)$, $(68,83)$, $(71,87)$, $(72,87)$.
 
@@ -349,7 +349,9 @@ The filtration of $w$ is at least 11 by a product in Baer's data, so $H(w)$ has 
 
 **The test on known groups.** 17 right, none wrong, no answer in 75 places. Two rules were repaired after a known group contradicted them, so $(55,69)$ and $(54,69)$ are no blind successes. No answer has $s-n\ge17$.
 
-**Open next to this.** 28 groups with a list of two to four candidates, and 84 without. One hidden extension in $\pi_*^s(P_n)$, $n\equiv9$ mod 16, decides on $(41,56)$, $(57,72)$ and $(73,88)$; $\mathbb{Z}/8$ or $\mathbb{Z}/4\oplus\mathbb{Z}/2$ in $\pi^s_{n+17}(P_n)$, $n\equiv3$ mod 8, helps with five more.
+**Fifteen of them came later,** with their own second reading. Five classes that the dataset of Lin, Wang and Xu leaves undecided had been counted as stable: $h_0e_2$ (stem 80), $x_1$ (79), $p_1+h_0^2h_3h_6$ (70), $h_4D_2$ (73), $\Delta h_1H_1$ (87). Isaksen, Wang and Xu give a differential on each. Without them no group changes, here or in §12; the 68 groups in the stems concerned were gone through again. $(57,70)$ and $(62,79)$ become settled. $(58,71)$, $(74,87)$, $(58,72)$, $(68,82)$, $(72,86)$ split because a smaller sphere does. For $(57,71)$, $(56,71)$, $(55,71)$, $(71,86)$ and $(57,72)$ the filtration of $\alpha\eta\theta_5$ is higher than that of the one candidate in $K$. In $(64,78)$ an extension in $K$ is excluded, as $P_n^{n+1}$ is a wedge for even $n$. $(41,56)$, $(57,72)$ and $(73,88)$ have $n\equiv9$ mod 16, where $K=(\mathbb{Z}/2)^5$ by the known $\pi_{33}(S^9)$. Less sure than the others: $(62,79)$; $(71,86)$, which needs that no class of filtration 7 in the stem 86 is born late; and $(72,86)$, which follows from it.
+
+**Open next to this.** 22 groups with a list of two to five candidates, and 75 without. $\mathbb{Z}/8$ or $\mathbb{Z}/4\oplus\mathbb{Z}/2$ in $\pi^s_{n+17}(P_n)$, $n\equiv3$ mod 8, helps with five more.
 
 ## 17. Exact orders where the preprint has ranges (2026-12-27)
 
