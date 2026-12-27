@@ -357,7 +357,7 @@ The filtration of $w$ is at least 11 by a product in Baer's data, so $H(w)$ has 
 
 Table `exact_orders_stems_34_50`: 44 orders in the stems 34 to 50, ours and unrefereed, on Baer's last page. Besides the counting of §10 there are these inputs.
 
-- **Mukai's orders of $[\iota_n,\alpha]$** (GTM 13, Tables 1 and 2 and the relations after Lemma 3.6), $\alpha$ in the stems up to 24. If $[\iota_n,\alpha]=0$, an element of $\pi_*(S^{n+1})$ has the Hopf invariant $\alpha$; if only one class can carry it, that class is permanent.
+- **Mukai's orders of $[\iota_n,\alpha]$** (GTM 13, Tables 1 and 2 and the relations after Lemma 3.6), $\alpha$ in the stems up to 24. If $[\iota_n,\alpha]=0$, an element of $\pi_*(S^{n+1})$ has the Hopf invariant $\alpha$; if only one class can carry it, that class is permanent. The table serves only for upper bounds on the image of $P$. Its order 2 for $[\iota_{10},\eta\sigma]$ and $[\iota_{10},\bar\nu]$ is a mistake, as Toda's groups give 0; at $n=26$ Baer's orders speak for the same. An entry that is too large does no harm here.
 - **Products that are 0 by our own argument:** $[\iota_{21},\nu^*]$, $[\iota_{29},\nu^*]$, $[\iota_{13},\eta\eta^*\sigma]$, $[\iota_{13},\eta^2\bar\rho]$, $[\iota_{27},\nu\bar\sigma]$, $[\iota_{30},\bar\sigma]$, $[\iota_{11},\zeta_{27}]$, where $\zeta_{27}$ generates the image of $J$ in the stem 27. The pattern: if $v=[\iota_n,\alpha]$ is detected by a class that is hit after one suspension, then $v\circ\theta=[\iota_n,\alpha\circ\theta]$ for $\theta=2,\eta,\nu$; the right side is 0, and the product on the page is not.
 - **Differentials longer than $d_8$.** For 34 to 50 Baer's program finds none; where an order needs this, its note says so.
 

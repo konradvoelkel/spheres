@@ -2572,8 +2572,12 @@ references:
     pages: 355–383
     arxiv: '0904.1006'
     doi: 10.2140/gtm.2008.13.355
+    contains: >-
+      Theorem 1 with Tables 1 and 2 (pp. 355–357): the 2-primary order of $[\iota_n,\alpha]$ for the generators $\alpha$ of the stems $k\leq24$ and $n\geq k+2$, by $n$ modulo $8$.
+    notation: >-
+      Its $P$ is Toda's $\Delta$, and $[\iota_n,\alpha]=P(E^{n+1}\alpha)$ up to sign ($E^{n-1}$ in the text of p. 355).
     read: >-
-      Read as arXiv v1: Theorem 1 with Tables 1 and 2 (pp. 355–357), and Lemmas 3.3, 3.4 and 3.6 (pp. 373–377). The proofs were not checked. The published version was not compared.
+      Read as the arXiv version of the published paper: pp. 355–357, and Lemmas 3.3, 3.4 and 3.6 (pp. 373–377). The proofs were not read.
   - id: Theriault2008
     type: preprint
     authors: [Stephen D. Theriault]
@@ -32398,7 +32402,7 @@ tables:
     statement: >-
       The order of the 2-primary component of 44 groups $\pi_{n+s}(S^n)$, $34\le s\le50$, for which table `baer_orders_stems_33_50` has only a range. The groups are not determined. No text read here states these orders: they are the atlas's own conclusion, and nobody outside has refereed it.
     sketch: >-
-      Baer's last page leaves some differentials open; each order here follows once these are decided. **Counting.** The kernels and images of $E$, $H$ and $P$ in the EHP sequences, for all spheres at once, with the known groups and the stable stems. **Whitehead products.** If $[\iota_n,\alpha]=0$, some element of $\pi_*(S^{n+1})$ has the Hopf invariant $\alpha$, and if one class only can carry it, that class supports no differential. The orders of $[\iota_n,\alpha]$ for $\alpha$ in the stems up to 24 are Mukai's; only the statement that such a product is 0 is used. A few more products are 0 by an argument of our own: if $v=[\iota_n,\alpha]$, then $v\circ\theta=[\iota_n,\alpha\circ\theta]$, and for $\theta=2,\eta,\nu$ this contradicts the products on the page. For the other places Baer's statement that no differential longer than $d_8$ occurs there is used. The note of each cell says which.
+      Baer's last page leaves some differentials open; each order here follows once these are decided. **Counting.** The kernels and images of $E$, $H$ and $P$ in the EHP sequences, for all spheres at once, with the known groups and the stable stems. **Whitehead products.** If $[\iota_n,\alpha]=0$, some element of $\pi_*(S^{n+1})$ has the Hopf invariant $\alpha$, and if one class only can carry it, that class supports no differential. The orders of $[\iota_n,\alpha]$ for $\alpha$ in the stems up to 24 are Mukai's. They are used only as upper bounds, most often that a product is 0. Table 1 has a known mistake at $n=10$, order 2 for $[\iota_{10},\eta\sigma]$ and $[\iota_{10},\bar\nu]$, which are 0; an entry that is too large does no harm to an upper bound. A few more products are 0 by an argument of our own: if $v=[\iota_n,\alpha]$, then $v\circ\theta=[\iota_n,\alpha\circ\theta]$, and for $\theta=2,\eta,\nu$ this contradicts the products on the page. For the other places Baer's statement that no differential longer than $d_8$ occurs there is used. The note of each cell says which.
     techniques:
       - {id: ehp_spectral_sequence, role: primary}
       - {id: adams_spectral_sequence, role: primary}
