@@ -38207,7 +38207,7 @@ tables:
       - {target: {n: 7}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
   - id: unstable_groups_stems_33_50
     atlas: classical_unstable
-    title: 2-primary groups from all spheres at once, stems 33 to 50
+    title: 2-primary groups from all spheres, stems 33 to 50
     base: {id: two_primary}
     level: sections
     group_kind: abelian
@@ -39873,7 +39873,7 @@ tables:
       - {target: {n: 32}, source: {i: 63}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/16320\oplus(\mathbb{Z}/2)^{2}', plain: Z + Z/16320 + (Z/2)^2}}
   - id: integral_unstable_stems_33_42
     atlas: classical_unstable
-    title: Integral unstable groups in the 33- to 42-stems, from primary parts
+    title: Integral unstable groups in the 33- to 42-stems
     base: {id: integral}
     level: sections
     group_kind: abelian

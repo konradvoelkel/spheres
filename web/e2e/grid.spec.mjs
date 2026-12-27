@@ -89,7 +89,7 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   await expect(page.locator("nav.lcars")).not.toContainText("Wild");
   const drawer = page.locator("#drawer");
   const dt = drawer.locator("dt");
-  await grid.locator('button.cell[aria-label^="i = 35, n = 2:"]').click(); // π₃₅(S²): open / unknown
+  await grid.locator('button.cell[aria-label^="i = 58, n = 2:"]').click(); // π₅₈(S²): open / unknown
   await expect(drawer).toBeVisible();
   await expect(drawer.locator("dt", { hasText: /^Status$/ }).locator("xpath=following-sibling::dd[1]")).toHaveText(
     "open / unknown; the bound under “Known” is proved in the literature", // SPEC §2.3.3
@@ -102,7 +102,7 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   await expect(guess).toContainText("not mathematics: as if suspension (stabilization) were an isomorphism here");
   // ... and links to its own row among its atlas's open cells, /open/<atlas>/ (Konrad, 2026-12-07)
   const openLink = drawer.locator("dt", { hasText: /^Open problems$/ }).locator("xpath=following-sibling::dd[1]//a");
-  await expect(openLink).toHaveAttribute("href", "/open/classical-unstable/#cell-classical_unstable-2_35");
+  await expect(openLink).toHaveAttribute("href", "/open/classical-unstable/#cell-classical_unstable-2_58");
   // a cell with a known value has none
   await drawer.locator("[data-close]").click();
   // far from the cell opened before: focus brings it into view on the map, as Tab would
@@ -112,8 +112,8 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   await expect(drawer.locator("dt", { hasText: /^Wild guess$/ })).toHaveCount(0);
   await expect(drawer.locator("dt", { hasText: /^Open problems$/ })).toHaveCount(0);
   // the row exists, once, and is the target
-  await page.goto("/open/classical-unstable/#cell-classical_unstable-2_35");
-  const openRow = page.locator('tr[id="cell-classical_unstable-2_35"]');
+  await page.goto("/open/classical-unstable/#cell-classical_unstable-2_58");
+  const openRow = page.locator('tr[id="cell-classical_unstable-2_58"]');
   await expect(openRow).toHaveCount(1);
   await expect(openRow).toBeInViewport();
   await expect(openRow.locator(".open-guess")).toContainText("wild guess, not mathematics:");
