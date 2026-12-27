@@ -16,7 +16,10 @@ test("typeset formulas, code and BibTeX are not", () => {
 });
 
 test("a family's remark is read with its parameters as letters", () => {
-  assert.equal(templateText("onto $\\pi_{@{r-d+1},@{2*d-1}}$, the @{p}-primary part"), "onto $\\pi_{r-d+1,2d-1}$, the p-primary part");
+  assert.equal(
+    templateText("onto $\\pi_{@{r-d+1},@{2*d-1}}$, the @{p}-primary part"),
+    "onto $\\pi_{r-d+1,2d-1}$, the p-primary part",
+  );
   assert.deepEqual(rawFormulas(inline(templateText("as $\\pi_{@{r-d}}\\mathbf{kq}$"))), []);
 });
 
