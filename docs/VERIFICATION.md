@@ -780,3 +780,8 @@ The checksums are the first 16 digits of SHA-256. The notebooks are scans of han
 
 - **`data/ext/stem-ranges-lwx-2.json`**, no entry: 19 lower ends rise, no upper end moves. No source was read again; the inputs are those of the logs above. The rule is in `research/stem-bounds.md` §6, ours and unrefereed. Two programs, written apart by the same instance of Claude, give the same 83 ranges.
 - **A test corrected.** The blind test described there withheld differentials only, and so did not test the lower end. It now also calls permanent classes undetermined: 2640 cases to stem 90, none wrong.
+
+## Log, 2026-12-27 (Claude: five differentials, ranges in the stems 113 to 115 and 124 to 127)
+
+- **Read by scripts:** the rows of the data set of Lin, Wang and Xu named in `research/stems-push.md` §22, for the sphere, the cofibre of η and the complex CW_nu_eta_2 with its boundary map; the row of $D_{11}$ in the table of Isaksen, Wang and Xu for $C\tau$.
+- **Ours, unrefereed:** the five differentials and the seven ranges. More than one instance of Claude read each differential; the exclusions by weights into stem 126 are from one program. Two programs, written apart, give the same ranges in all 83 stems.

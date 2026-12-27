@@ -100,11 +100,13 @@ def test_the_published_ranges() -> None:
     ends = {n: (low, high) for n, low, high in doc["rows"]}
     # narrower by research/stems-push.md, section 18
     assert {n: ends[n] for n in (112, 113, 116, 119, 120, 121, 127, 128)} == {
-        112: (7, 9), 113: (7, 10), 116: (8, 9), 119: (8, 14), 120: (4, 7), 121: (7, 9), 127: (16, 24), 128: (10, 20),
+        112: (7, 9), 113: (7, 8), 116: (8, 9), 119: (8, 14), 120: (4, 7), 121: (7, 9), 127: (18, 24), 128: (10, 20),
     }  # fmt: skip
+    # and by section 22
+    assert {n: ends[n] for n in (114, 115, 124, 125, 126)} == {114: (6, 8), 115: (12, 13), 124: (6, 7), 125: (2, 4), 126: (5, 8)}  # fmt: skip
     # lower ends that need the targets below the stem counted once (research/stem-bounds.md, section 6)
-    assert {n: ends[n][0] for n in (100, 107, 117, 126, 129, 130, 132, 134, 135, 140, 141, 146, 147, 149, 152, 154, 157)} == {
-        100: 6, 107: 7, 117: 5, 126: 3, 129: 14, 130: 9, 132: 4, 134: 8, 135: 13, 140: 3, 141: 5, 146: 8, 147: 7, 149: 2, 152: 8,
+    assert {n: ends[n][0] for n in (100, 107, 117, 129, 130, 132, 134, 135, 140, 141, 146, 147, 149, 152, 154, 157)} == {
+        100: 6, 107: 7, 117: 5, 129: 14, 130: 9, 132: 4, 134: 8, 135: 13, 140: 3, 141: 5, 146: 8, 147: 7, 149: 2, 152: 8,
         154: 3, 157: 2,
     }  # fmt: skip
     # the entries that state only an order agree with the count

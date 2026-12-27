@@ -45,10 +45,18 @@ Node = str | tuple[str, Place, int]
 SETTLED = {
     (92, 4): 5,
     (109, 5): 5,
+    # M_1 h_2: a d_7 onto e_0 g A (98,14) or a d_8 onto h_0^3 h_3 x_{91,11} (98,15), which one is open; one class of stem 98 dies in
+    # either case, and with 7 in place of 8 every range is the same
     (99, 7): 8,
     (108, 7): 4,
     (113, 10): 6,
     (121, 16): 4,
+    # research/stems-push.md, section 22
+    (114, 6): 5,
+    (114, 12): 5,
+    (115, 6): 4,
+    (126, 6): 3,
+    (126, 21): 4,
 }
 # Undetermined in the data set, but permanent cycles; (stem, filtration, number in the basis of the data set).
 # research/stem-bounds.md, section 6.
@@ -75,16 +83,17 @@ PERMANENT = {
     (128, 2, "0"),
 }
 # Permanent cycles by the weights over C, research/stems-push.md, section 18, ours: h_4 x_{105,15} + h_3^2 x_{106,14}, [H_1] x_{66,7},
-# x_{128,12}, h_0 x_{128,10,2}, h_5 x_{97,10}. Apart from PERMANENT, because scripts/stems/weight_rule.py starts from that set and finds
-# these five itself.
+# x_{128,12}, h_0 x_{128,10,2}, h_5 x_{97,10}; section 22: h_2 x_{124,7}. Apart from PERMANENT, because
+# scripts/stems/weight_rule.py starts from that set and finds these six itself.
 BY_WEIGHT = {
     (120, 16, "0,1"),
+    (127, 8, "1"),
     (128, 11, "0"),
     (128, 11, "1"),
     (128, 12, "1"),
     (128, 12, "2"),
 }
-# Permanent cycles that no undetermined differential of the next stem hits: (stem, filtration), one dimension in each.
+# Classes that no undetermined differential of the next stem hits: (stem, filtration), one dimension in each.
 # research/stems-push.md, section 18, ours; (120, 24) is g^6, by kappabar^6 != 0 (Behrens, Hill, Hopkins and Mahowald, Proposition 12.1).
 # The ranges use them for the count in their own stem and in the stem above, whose classes lose a target.
 NOT_HIT = {
@@ -92,6 +101,8 @@ NOT_HIT = {
     (116, 21),
     (120, 21),
     (120, 24),
+    (126, 17),
+    (126, 18),
     (127, 16),
     (127, 19),
     (127, 21),
@@ -99,8 +110,8 @@ NOT_HIT = {
     (128, 18),
     (128, 20),
 }
-# Undetermined in the data set, but permanent cycles because a differential of SETTLED hits them: x_{112,16}.
-HIT = {(112, 16, "0")}
+# Undetermined in the data set, but permanent cycles because a differential of SETTLED hits them: x_{112,16}, h_5 x_{94,8}.
+HIT = {(112, 16, "0"), (125, 9, "3")}
 # Orders that a source gives, as exponents of 2: in stem 120 kappabar^6 is not zero in the cokernel of J (Behrens, Hill, Hopkins, Mahowald,
 # arXiv 1708.06854v4, Table 1 and Proposition 12.1) and the image of J is Z/2; in stem 126 there are theta_6 and a nonzero
 # element of Kervaire invariant 0 (`classical_stable_pi_126_two_primary_coker_j_kervaire_zero`).
@@ -436,7 +447,7 @@ def main() -> None:
                 "zenodo:14272279",
                 "arxiv:2001.04511v3, Lemma 5.65",
                 "zenodo:6987227, d_5(DD11)",
-                "research/stem-bounds.md, section 6, and research/stems-push.md, sections 11 to 14 and 18 (thirteen permanent cycles, four differentials and ten classes that are not hit; unrefereed)",
+                "research/stem-bounds.md, section 6, and research/stems-push.md, sections 11 to 14, 18 and 22 (fourteen permanent cycles, nine differentials and twelve classes that are not hit; unrefereed)",
                 "Bruner-Rognes, Table 9.4 and Theorem 11.89",
                 "arxiv:2011.08956v4, Theorem 1.2",
                 "arxiv:2105.02601v3, Remarks 1.3 and 1.4",
