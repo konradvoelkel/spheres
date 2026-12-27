@@ -5,6 +5,9 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+## 2026-12-27 — v0.11.0: eleven more stems, ten new atlases, forty essays
+
+- Announced on [`/news/`](https://spheres.konradvoelkel.com/news/). 213 statements are proved in Lean (158 in `v0.10.0`).
 - **Motivic $K$-theory**, a new atlas: the homotopy groups of [$\mathbf{kq}$ and $\mathbf{kgl}$](https://spheres.konradvoelkel.com/motivic-spectra/) over a field, over ℂ after completion at 2, and over finite fields, with maps from the motivic stems and to ko and ku. Open cells mark what has no source (2026-12-27).
 - **The page of a stable stem names its $v_1$-periodic part** at 2, 3, 5 and 7, with the reason (2026-12-27).
 - **The 3-primary parts of the stems 107 to 126** are cells: four are settled, the others have upper bounds. Concluded here, not refereed (2026-12-27).
