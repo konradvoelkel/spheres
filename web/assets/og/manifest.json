@@ -85,7 +85,7 @@
  },
  "section-maps": {
   "path": "/maps/",
-  "inputs": "b32e9d9dd716f73e"
+  "inputs": "c917c47f0626b683"
  },
  "section-open": {
   "path": "/open/",
@@ -105,7 +105,7 @@
  },
  "section-tables": {
   "path": "/tables/",
-  "inputs": "41d93615152b4a53"
+  "inputs": "4ff4de79d542f753"
  },
  "section-notes": {
   "path": "/notes/",
