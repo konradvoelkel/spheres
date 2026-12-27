@@ -7879,7 +7879,8 @@ references:
     doi: '10.1090/memo/0072'
     read: >-
       Read in a scan: §4 (pp. 5 and 12), Table 4.1 (the 2-primary stable homotopy of stunted projective spaces $P_n$, by $n$ mod
-      16; pp. 6–7) and the remarks on group extensions (pp. 12 and 51).
+      16; pp. 6–7), Table 4.2 (2-primary groups $\pi_{n+k}(S^n)$; pp. 8–9), its rows $k=33$ to $40$ compared with our groups, and the remarks on group
+      extensions (pp. 12 and 51).
   - id: GreenleesQuigley2022
     type: article
     authors:
@@ -38925,7 +38926,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        The cited statements were read at their locators; the proofs behind them were not checked. The new steps are ours. Two instances of Claude worked on this: one computed $K$ and the groups, the other judged all of them, proved the step for $i_*\eta\kappa$ again and gave other proofs where a table of the first had gaps. The order of $K$ agrees with the count from Baer's preprint, which is not an input, except in three places where that leaves a differential open. Against the known groups up to stem 50 the method gave 17 right answers and no wrong one, but two of its rules were repaired after such a comparison, and none of the 17 has $s-n\ge17$. For $s\ge67$ nothing else confirms the lifts. In the stems 82 and 84 to 87 the stable group is itself a conclusion of the atlas. A test compares the orders with the stable groups and $K$.
+        The cited statements were read at their locators; the proofs behind them were not checked. The new steps are ours. Two instances of Claude worked on this: one computed $K$ and the groups, the other judged all of them, proved the step for $i_*\eta\kappa$ again and gave other proofs where a table of the first had gaps. The order of $K$ agrees with the count from Baer's preprint, which is not an input, except in three places where that leaves a differential open. Against the known groups up to stem 50 the method gave 17 right answers and no wrong one, but two of its rules were repaired after such a comparison, and none of the 17 has $s-n\ge17$. For $s\ge67$ nothing else confirms the lifts. In the stems 84 to 86 the stable group is itself a conclusion of the atlas. A test compares the orders with the stable groups and $K$.
     added: '2026-12-27'
     cells:
       - {target: {n: 33}, source: {i: 84}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + (Z/8)^2 + (Z/2)^2'}}
@@ -39163,14 +39164,14 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        The groups were read off by a program (`scripts/stems/unstable_groups.py`; a test repeats step (1)). For the stems up to 32 the group the atlas has is among those the page allows in all 454 places that could be listed in full, and it is the only one in 142. A second reading by another instance of Claude (2026-12-26), with a program of its own and without knowing the results, found the same 25 groups and the argument (2). The data rest on a program by the author of an unrefereed preprint; its proofs were not checked, and it was not rerun.
+        The groups were read off by a program (`scripts/stems/unstable_groups.py`; a test repeats step (1)). For the stems up to 32 the group the atlas has is among those the page allows in all 454 places that could be listed in full, and it is the only one in 142. A second reading by another instance of Claude (2026-12-26), with a program of its own and without knowing the results, found the same 25 groups and the argument (2). The data rest on a program by the author of an unrefereed preprint; its proofs were not checked, and it was not rerun. 4 of the groups, in the stems 36 to 36, are printed in Table 4.2 of Mahowald's memoir of 1967 too, and those cells cite it. The table uses the stable stems of its time, some of them wrong, and differs from ours in other places (`research/mahowald-ideas.md` §2.9).
     added: '2026-12-26'
     cells:
       - {target: {n: 9}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
-      - {target: {n: 22}, source: {i: 58}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/32', plain: 'Z/2 + Z/32'}}
-      - {target: {n: 26}, source: {i: 62}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: 'Z/2 + Z/8'}}
-      - {target: {n: 27}, source: {i: 63}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
-      - {target: {n: 30}, source: {i: 66}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/16', plain: 'Z/2 + Z/16'}}
+      - {target: {n: 22}, source: {i: 58}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/32', plain: 'Z/2 + Z/32'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 36 (p. 8)', role: confirmation}]}
+      - {target: {n: 26}, source: {i: 62}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: 'Z/2 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 36 (p. 8)', role: confirmation}]}
+      - {target: {n: 27}, source: {i: 63}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 36 (p. 8)', role: confirmation}]}
+      - {target: {n: 30}, source: {i: 66}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/16', plain: 'Z/2 + Z/16'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 36 (p. 8)', role: confirmation}]}
       - {target: {n: 7}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
       - {target: {n: 22}, source: {i: 59}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
       - {target: {n: 23}, source: {i: 60}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: 'Z/2 + Z/4'}}
@@ -39222,26 +39223,26 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        The theorems cited were read at the places given. Several programs that were written apart, for steps (1) and (3), found the groups; readers with programs of their own, who tried to refute them, found them again, and the few that no second program reaches were done by hand. The first reader's program, given only the stable stems, reproduces 408 known unstable groups in the stems 1 to 32 and 86 in the stems 33 to 50, none wrong. All of these share Baer's data, from a program by the author of an unrefereed preprint. A further reader computed the Ext groups and the maps again and replayed the proofs of the differentials in these stems: no error that touches an order was found. The one differential among those used that is entered by hand there without a proof, $d_3$ in the 46-stem of $S^{10}$, follows from the products (`research/unstable-groups-plan.md` §10).
+        The theorems cited were read at the places given. Several programs that were written apart, for steps (1) and (3), found the groups; readers with programs of their own, who tried to refute them, found them again, and the few that no second program reaches were done by hand. The first reader's program, given only the stable stems, reproduces 408 known unstable groups in the stems 1 to 32 and 86 in the stems 33 to 50, none wrong. All of these share Baer's data, from a program by the author of an unrefereed preprint. A further reader computed the Ext groups and the maps again and replayed the proofs of the differentials in these stems: no error that touches an order was found. The one differential among those used that is entered by hand there without a proof, $d_3$ in the 46-stem of $S^{10}$, follows from the products (`research/unstable-groups-plan.md` §10). 65 of the groups, in the stems 33 to 39, are printed in Table 4.2 of Mahowald's memoir of 1967 too, and those cells cite it. The table uses the stable stems of its time, some of them wrong, and differs from ours in other places (`research/mahowald-ideas.md` §2.9).
     added: '2026-12-27'
     cells:
       - {target: {n: 10}, source: {i: 43}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}, note: 'Baer: order between $2^{4}$ and $2^{5}$; the exact sequences leave $2^{5}$'}
       - {target: {n: 11}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
-      - {target: {n: 13}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
+      - {target: {n: 13}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 33 (p. 8)', role: confirmation}]}
       - {target: {n: 14}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/4 + Z/8'}}
-      - {target: {n: 15}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/4 + Z/8'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
+      - {target: {n: 15}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/4 + Z/8'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$', citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 33 (p. 8)', role: confirmation}]}
       - {target: {n: 16}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^5 + Z/4 + (Z/8)^2'}, note: 'Baer: order between $2^{11}$ and $2^{13}$; the exact sequences leave $2^{13}$'}
-      - {target: {n: 17}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/4 + Z/8'}}
-      - {target: {n: 18}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/4)^{2}', plain: '(Z/2)^3 + (Z/4)^2'}}
-      - {target: {n: 19}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: '(Z/2)^5 + Z/4'}}
+      - {target: {n: 17}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/4 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 33 (p. 8)', role: confirmation}]}
+      - {target: {n: 18}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/4)^{2}', plain: '(Z/2)^3 + (Z/4)^2'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 33 (p. 8)', role: confirmation}]}
+      - {target: {n: 19}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: '(Z/2)^5 + Z/4'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 33 (p. 8)', role: confirmation}]}
       - {target: {n: 20}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: '(Z/2)^5 + Z/4'}}
-      - {target: {n: 21}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}}
-      - {target: {n: 22}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}}
-      - {target: {n: 23}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4', plain: '(Z/2)^4 + Z/4'}}
-      - {target: {n: 24}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: '(Z/2)^5 + Z/4'}}
-      - {target: {n: 25}, source: {i: 58}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4', plain: '(Z/2)^4 + Z/4'}}
-      - {target: {n: 26}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}}
-      - {target: {n: 27}, source: {i: 60}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}}
+      - {target: {n: 21}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 33 (p. 8)', role: confirmation}]}
+      - {target: {n: 22}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 33 (p. 8)', role: confirmation}]}
+      - {target: {n: 23}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4', plain: '(Z/2)^4 + Z/4'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 33 (p. 8)', role: confirmation}]}
+      - {target: {n: 24}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: '(Z/2)^5 + Z/4'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 33 (p. 8)', role: confirmation}]}
+      - {target: {n: 25}, source: {i: 58}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4', plain: '(Z/2)^4 + Z/4'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 33 (p. 8)', role: confirmation}]}
+      - {target: {n: 26}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 33 (p. 8)', role: confirmation}]}
+      - {target: {n: 27}, source: {i: 60}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 33 (p. 8)', role: confirmation}]}
       - {target: {n: 3}, source: {i: 37}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
       - {target: {n: 4}, source: {i: 38}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/4 + Z/8'}}
       - {target: {n: 5}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
@@ -39251,21 +39252,21 @@ tables:
       - {target: {n: 9}, source: {i: 43}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
       - {target: {n: 10}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
       - {target: {n: 11}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
-      - {target: {n: 13}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
+      - {target: {n: 13}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 34 (p. 8)', role: confirmation}]}
       - {target: {n: 14}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/4 + Z/8'}}
-      - {target: {n: 15}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
-      - {target: {n: 16}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^7 + (Z/8)^2'}, note: 'Baer: order between $2^{11}$ and $2^{13}$; the exact sequences leave $2^{13}$'}
-      - {target: {n: 17}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
-      - {target: {n: 18}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/4 + Z/8'}}
-      - {target: {n: 19}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
-      - {target: {n: 20}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/64', plain: '(Z/2)^6 + Z/4 + Z/64'}, note: 'Baer: order between $2^{12}$ and $2^{14}$; the exact sequences leave $2^{14}$'}
-      - {target: {n: 21}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
-      - {target: {n: 22}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
-      - {target: {n: 23}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
-      - {target: {n: 24}, source: {i: 58}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^3 + (Z/8)^2'}}
-      - {target: {n: 25}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
-      - {target: {n: 26}, source: {i: 60}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
-      - {target: {n: 27}, source: {i: 61}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/4 + Z/8'}}
+      - {target: {n: 15}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$', citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 34 (p. 8)', role: confirmation}]}
+      - {target: {n: 16}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^7 + (Z/8)^2'}, note: 'Baer: order between $2^{11}$ and $2^{13}$; the exact sequences leave $2^{13}$', citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 34 (p. 8)', role: confirmation}]}
+      - {target: {n: 17}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$', citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 34 (p. 8)', role: confirmation}]}
+      - {target: {n: 18}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/4 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 34 (p. 8)', role: confirmation}]}
+      - {target: {n: 19}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 34 (p. 8)', role: confirmation}]}
+      - {target: {n: 20}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/64', plain: '(Z/2)^6 + Z/4 + Z/64'}, note: 'Baer: order between $2^{12}$ and $2^{14}$; the exact sequences leave $2^{14}$', citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 34 (p. 8)', role: confirmation}]}
+      - {target: {n: 21}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 34 (p. 8)', role: confirmation}]}
+      - {target: {n: 22}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 34 (p. 8)', role: confirmation}]}
+      - {target: {n: 23}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 34 (p. 8)', role: confirmation}]}
+      - {target: {n: 24}, source: {i: 58}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^3 + (Z/8)^2'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 34 (p. 8)', role: confirmation}]}
+      - {target: {n: 25}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 34 (p. 8)', role: confirmation}]}
+      - {target: {n: 26}, source: {i: 60}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 34 (p. 8)', role: confirmation}]}
+      - {target: {n: 27}, source: {i: 61}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/4 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 34 (p. 8)', role: confirmation}]}
       - {target: {n: 28}, source: {i: 62}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/16', plain: '(Z/2)^3 + (Z/4)^2 + Z/16'}}
       - {target: {n: 29}, source: {i: 63}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/4 + Z/8'}}
       - {target: {n: 2}, source: {i: 37}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
@@ -39279,22 +39280,22 @@ tables:
       - {target: {n: 11}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
       - {target: {n: 12}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/8', plain: '(Z/2)^7 + Z/8'}, note: 'Baer: order between $2^{9}$ and $2^{10}$; the exact sequences leave $2^{10}$'}
       - {target: {n: 13}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
-      - {target: {n: 14}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/4 + Z/8'}}
-      - {target: {n: 15}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^3 + (Z/8)^2'}, note: 'Baer: order between $2^{7}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
-      - {target: {n: 16}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{3}', plain: '(Z/2)^3 + (Z/8)^3'}, note: 'Baer: order between $2^{9}$ and $2^{12}$; the exact sequences leave $2^{12}$'}
-      - {target: {n: 17}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^3 + (Z/8)^2'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
-      - {target: {n: 18}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^2 + Z/4 + (Z/8)^2'}}
-      - {target: {n: 19}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^4 + (Z/8)^2'}}
+      - {target: {n: 14}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/4 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 35 (p. 8)', role: confirmation}]}
+      - {target: {n: 15}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^3 + (Z/8)^2'}, note: 'Baer: order between $2^{7}$ and $2^{9}$; the exact sequences leave $2^{9}$', citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 35 (p. 8)', role: confirmation}]}
+      - {target: {n: 16}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{3}', plain: '(Z/2)^3 + (Z/8)^3'}, note: 'Baer: order between $2^{9}$ and $2^{12}$; the exact sequences leave $2^{12}$', citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 35 (p. 8)', role: confirmation}]}
+      - {target: {n: 17}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^3 + (Z/8)^2'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$', citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 35 (p. 8)', role: confirmation}]}
+      - {target: {n: 18}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^2 + Z/4 + (Z/8)^2'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 35 (p. 8)', role: confirmation}]}
+      - {target: {n: 19}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^4 + (Z/8)^2'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 35 (p. 8)', role: confirmation}]}
       - {target: {n: 21}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/4 + Z/8'}}
-      - {target: {n: 22}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
-      - {target: {n: 23}, source: {i: 58}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
-      - {target: {n: 24}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
-      - {target: {n: 25}, source: {i: 60}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
-      - {target: {n: 26}, source: {i: 61}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
-      - {target: {n: 27}, source: {i: 62}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
-      - {target: {n: 28}, source: {i: 63}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}}
-      - {target: {n: 29}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
-      - {target: {n: 30}, source: {i: 65}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/4 + Z/8'}}
+      - {target: {n: 22}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 35 (p. 8)', role: confirmation}]}
+      - {target: {n: 23}, source: {i: 58}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 35 (p. 8)', role: confirmation}]}
+      - {target: {n: 24}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 35 (p. 8)', role: confirmation}]}
+      - {target: {n: 25}, source: {i: 60}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 35 (p. 8)', role: confirmation}]}
+      - {target: {n: 26}, source: {i: 61}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 35 (p. 8)', role: confirmation}]}
+      - {target: {n: 27}, source: {i: 62}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 35 (p. 8)', role: confirmation}]}
+      - {target: {n: 28}, source: {i: 63}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 35 (p. 8)', role: confirmation}]}
+      - {target: {n: 29}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 35 (p. 8)', role: confirmation}]}
+      - {target: {n: 30}, source: {i: 65}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/4 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 35 (p. 8)', role: confirmation}]}
       - {target: {n: 2}, source: {i: 38}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
       - {target: {n: 3}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
       - {target: {n: 4}, source: {i: 40}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}}
@@ -39306,13 +39307,13 @@ tables:
       - {target: {n: 13}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
       - {target: {n: 14}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: '(Z/2)^2 + Z/8 + Z/16'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
       - {target: {n: 15}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}, note: 'Baer: order between $2^{4}$ and $2^{5}$; the exact sequences leave $2^{5}$'}
-      - {target: {n: 17}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
-      - {target: {n: 18}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
-      - {target: {n: 19}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
-      - {target: {n: 20}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8'}}
-      - {target: {n: 21}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
-      - {target: {n: 28}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
-      - {target: {n: 29}, source: {i: 65}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 17}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 36 (p. 8)', role: confirmation}]}
+      - {target: {n: 18}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 36 (p. 8)', role: confirmation}]}
+      - {target: {n: 19}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 36 (p. 8)', role: confirmation}]}
+      - {target: {n: 20}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 36 (p. 8)', role: confirmation}]}
+      - {target: {n: 21}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 36 (p. 8)', role: confirmation}]}
+      - {target: {n: 28}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 36 (p. 8)', role: confirmation}]}
+      - {target: {n: 29}, source: {i: 65}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 36 (p. 8)', role: confirmation}]}
       - {target: {n: 2}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
       - {target: {n: 3}, source: {i: 40}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
       - {target: {n: 4}, source: {i: 41}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
@@ -39321,7 +39322,7 @@ tables:
       - {target: {n: 8}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/64', plain: '(Z/2)^5 + Z/64'}, note: 'Baer: order between $2^{9}$ and $2^{12}$; the exact sequences leave $2^{11}$'}
       - {target: {n: 12}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
       - {target: {n: 13}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
-      - {target: {n: 14}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}, note: 'Baer: order between $2^{4}$ and $2^{5}$; the exact sequences leave $2^{5}$'}
+      - {target: {n: 14}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}, note: 'Baer: order between $2^{4}$ and $2^{5}$; the exact sequences leave $2^{5}$', citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 37 (p. 8)', role: confirmation}]}
       - {target: {n: 15}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
       - {target: {n: 16}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}}
       - {target: {n: 17}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
@@ -39345,8 +39346,8 @@ tables:
       - {target: {n: 11}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^3 + Z/4 + Z/16'}}
       - {target: {n: 13}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: '(Z/2)^3 + Z/8 + Z/16'}}
       - {target: {n: 14}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: '(Z/2)^2 + Z/8 + Z/16'}}
-      - {target: {n: 15}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: '(Z/2)^3 + Z/8 + Z/16'}}
-      - {target: {n: 17}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: '(Z/2)^3 + Z/8 + Z/16'}}
+      - {target: {n: 15}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: '(Z/2)^3 + Z/8 + Z/16'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 38 (p. 9)', role: confirmation}]}
+      - {target: {n: 17}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: '(Z/2)^3 + Z/8 + Z/16'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 38 (p. 9)', role: confirmation}]}
       - {target: {n: 18}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^2 + Z/4 + Z/16'}}
       - {target: {n: 19}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/16', plain: '(Z/2)^2 + Z/16'}}
       - {target: {n: 20}, source: {i: 58}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: 'Z/2 + Z/4 + Z/32'}}
@@ -39372,23 +39373,23 @@ tables:
       - {target: {n: 15}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/16', plain: '(Z/2)^5 + Z/16'}}
       - {target: {n: 16}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/16', plain: '(Z/2)^7 + Z/16'}}
       - {target: {n: 17}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/16', plain: '(Z/2)^5 + Z/16'}}
-      - {target: {n: 18}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/16', plain: '(Z/2)^3 + Z/16'}}
+      - {target: {n: 18}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/16', plain: '(Z/2)^3 + Z/16'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 39 (p. 9)', role: confirmation}]}
       - {target: {n: 19}, source: {i: 58}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/16', plain: '(Z/2)^3 + Z/16'}}
-      - {target: {n: 20}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^3 + Z/4 + Z/16'}}
-      - {target: {n: 21}, source: {i: 60}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/16', plain: '(Z/2)^4 + Z/16'}}
+      - {target: {n: 20}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^3 + Z/4 + Z/16'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 39 (p. 9)', role: confirmation}]}
+      - {target: {n: 21}, source: {i: 60}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/16', plain: '(Z/2)^4 + Z/16'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 39 (p. 9)', role: confirmation}]}
       - {target: {n: 22}, source: {i: 61}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: '(Z/2)^4 + Z/8 + Z/16'}, note: 'Baer: order between $2^{10}$ and $2^{11}$; the exact sequences leave $2^{11}$'}
-      - {target: {n: 23}, source: {i: 62}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/16', plain: '(Z/2)^8 + Z/16'}, note: 'Baer: order between $2^{11}$ and $2^{12}$; the exact sequences leave $2^{12}$'}
-      - {target: {n: 24}, source: {i: 63}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/16', plain: '(Z/2)^10 + Z/16'}, note: 'Baer: order between $2^{13}$ and $2^{14}$; the exact sequences leave $2^{14}$'}
-      - {target: {n: 25}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/16', plain: '(Z/2)^8 + Z/16'}}
+      - {target: {n: 23}, source: {i: 62}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/16', plain: '(Z/2)^8 + Z/16'}, note: 'Baer: order between $2^{11}$ and $2^{12}$; the exact sequences leave $2^{12}$', citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 39 (p. 9)', role: confirmation}]}
+      - {target: {n: 24}, source: {i: 63}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/16', plain: '(Z/2)^10 + Z/16'}, note: 'Baer: order between $2^{13}$ and $2^{14}$; the exact sequences leave $2^{14}$', citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 39 (p. 9)', role: confirmation}]}
+      - {target: {n: 25}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/16', plain: '(Z/2)^8 + Z/16'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 39 (p. 9)', role: confirmation}]}
       - {target: {n: 26}, source: {i: 65}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^6 + Z/4 + Z/16'}, note: 'Baer: order between $2^{11}$ and $2^{12}$; the exact sequences leave $2^{12}$'}
-      - {target: {n: 27}, source: {i: 66}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/16', plain: '(Z/2)^6 + Z/16'}, note: 'Baer: order between $2^{9}$ and $2^{10}$; the exact sequences leave $2^{10}$'}
-      - {target: {n: 28}, source: {i: 67}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/16', plain: '(Z/2)^6 + Z/16'}, note: 'Baer: order between $2^{9}$ and $2^{10}$; the exact sequences leave $2^{10}$'}
-      - {target: {n: 29}, source: {i: 68}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/16', plain: '(Z/2)^6 + Z/16'}}
-      - {target: {n: 30}, source: {i: 69}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/16', plain: '(Z/2)^6 + Z/16'}}
-      - {target: {n: 31}, source: {i: 70}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/16', plain: '(Z/2)^8 + Z/16'}}
-      - {target: {n: 32}, source: {i: 71}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/16', plain: '(Z/2)^10 + Z/16'}}
-      - {target: {n: 33}, source: {i: 72}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/16', plain: '(Z/2)^8 + Z/16'}}
-      - {target: {n: 34}, source: {i: 73}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/16', plain: '(Z/2)^7 + Z/16'}}
+      - {target: {n: 27}, source: {i: 66}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/16', plain: '(Z/2)^6 + Z/16'}, note: 'Baer: order between $2^{9}$ and $2^{10}$; the exact sequences leave $2^{10}$', citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 39 (p. 9)', role: confirmation}]}
+      - {target: {n: 28}, source: {i: 67}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/16', plain: '(Z/2)^6 + Z/16'}, note: 'Baer: order between $2^{9}$ and $2^{10}$; the exact sequences leave $2^{10}$', citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 39 (p. 9)', role: confirmation}]}
+      - {target: {n: 29}, source: {i: 68}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/16', plain: '(Z/2)^6 + Z/16'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 39 (p. 9)', role: confirmation}]}
+      - {target: {n: 30}, source: {i: 69}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/16', plain: '(Z/2)^6 + Z/16'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 39 (p. 9)', role: confirmation}]}
+      - {target: {n: 31}, source: {i: 70}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/16', plain: '(Z/2)^8 + Z/16'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 39 (p. 9)', role: confirmation}]}
+      - {target: {n: 32}, source: {i: 71}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/16', plain: '(Z/2)^10 + Z/16'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 39 (p. 9)', role: confirmation}]}
+      - {target: {n: 33}, source: {i: 72}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/16', plain: '(Z/2)^8 + Z/16'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 39 (p. 9)', role: confirmation}]}
+      - {target: {n: 34}, source: {i: 73}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/16', plain: '(Z/2)^7 + Z/16'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 39 (p. 9)', role: confirmation}]}
       - {target: {n: 3}, source: {i: 43}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
       - {target: {n: 4}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
       - {target: {n: 5}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}

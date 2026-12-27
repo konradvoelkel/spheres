@@ -1185,3 +1185,8 @@ Three independent readers went through the 42 new errata, tried to defend each a
 
 - **New families, no new argument**: `pi_4_s_3_2_weight_high` ($\W/8$), and with the value $0$ `pi_3_s_3_2_weight_high`, `pi_5_s_5_2_weight_high`, `pi_4_s_5_3_weight_high`, `pi_5_s_6_3_weight_high`. Until now they stood only in the text of the entries of the last weight. The rows "≥ 7" and "≥ 8" of the tables in `research/motivic-groups-small-rank.md` §§3, 5, 7, 8 were compared with them; a second session had confirmed these rows. The citations are those of the last weight; no source was opened again.
 - **`fasel_first_stem_p1_wedge_2`** is `proved` instead of `announced` (Konrad, 2026-12-27): the case $a-b=3$ of `hopf_split_s_4_2`, whose proof is ours (the same note, §6), with Morel's $\pi_3(\mathbb{A}^4\smallsetminus0)\cong\KMW_4$. No mathematician has read our proof.
+## Log, 2026-12-27 (Claude, Opus 5.6): Mahowald's Table 4.2 as a second source
+
+- **Mahowald 1967** (Memoirs 72), Table 4.2 (pp. 8–9), page images, rows $k=33$ to $40$ read twice by the same instance, with Table 4.1 for the summands $\pi_{k+1}(P_n)$. It has the same 2-primary group as 65 cells of `unstable_groups_stems_33_50` and 4 of `unstable_last_page_groups_stems_36_45`; each of these cites it as a confirmation.
+  The table uses the stable stems of its time, some of them wrong, so it differs in many other cells (`research/mahowald-ideas.md` §2.9). No second instance has checked the comparison.
+- `metastable_groups_stems_51_89_wider`: the note counted the stems 82 and 87 as our conclusions; they are Burklund–Isaksen–Xu's and Isaksen–Wang–Xu's. No value changed.
