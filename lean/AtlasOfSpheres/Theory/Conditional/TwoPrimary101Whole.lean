@@ -27,8 +27,8 @@ Only this stem.
 ## References
 
 * W. Lin, G. Wang, Z. Xu, tables, Zenodo 14875701: `C2_AdamsE2_ss.csv`,
-  `CW_2_eta_nu_sigma_AdamsE2_ss.csv` and the maps between them. That $`d_7 = 0` in $`W`, and that a
-  $`d_3` there is zero, has an argument of ours, which nobody has refereed.
+  `CW_2_eta_nu_sigma_AdamsE2_ss.csv` and the maps between them. That a $`d_3` in $`W` is zero has
+  an argument of ours, which nobody has refereed.
 * O. Nakamura, _Some differentials in the mod 3 Adams spectral sequence_ (1975), Table B, for the
   prime $`3`.
 -/
@@ -56,7 +56,8 @@ structure ToW (P : StemSpectralSequence) where
   diff_W : ∀ r (hr : 2 ≤ r), r ≤ 6 → r ≠ 3 → W.diff r ((101, 15) - (-1, r)) (101, 15) = 0
   /-- Nor does a $`d_3`, which is open in the table (ours). -/
   diff_W_three : W.diff 3 (102, 12) (101, 15) = 0
-  /-- *Nor does a $`d_7`* (ours): the main step. -/
+  /-- *Nor does a $`d_7`* (table), the main step: $`h_3x_{95,7}` is there the product of $`f_1` with
+  a permanent cycle in $`(62, 4)`. -/
   diff_W_seven : W.diff 7 (102, 8) (101, 15) = 0
   /-- At $`(102, 7)` in $`S/2` each class is, up to a permanent cycle, one whose image is hit by a
   $`d_2` in $`W` (two tables, and the maps). -/

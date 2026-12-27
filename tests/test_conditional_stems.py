@@ -1367,6 +1367,11 @@ def test_the_comparison_for_the_stem_101_is_in_the_data_set() -> None:
         ("1", 2),
         ("2", 9000),
     ]
+    # why (102,8), base 0, is permanent: f_1 times the class in (62,4)
+    assert (4, "0", 9000, "[NULL]") in stem("S0", 40)
+    assert [x for x in stem(w, 62) if x[0] == 4] == [(4, "0", 9000, "[NULL]")]
+    raw = Path(os.environ["LWX_DIR"], f"{w}_AdamsE2_relations.csv")
+    assert "37,1,29;3,1,191,1,0" in raw.read_text(encoding="utf-16")
     # seven
     assert sorted((b, lv) for s, b, lv, _ in stem("C2", 102) if s == 7) == [
         ("0", 9992),
@@ -1829,6 +1834,30 @@ def test_the_whole_stems_have_the_statements_of_the_entries() -> None:
         )
 
 
+def test_the_unstable_groups_are_the_2_parts_of_the_table_of_toda() -> None:
+    """The conclusion of unstable_stems_three_four against toda_unstable_table (ClassicalUnstable/Tables.lean)."""
+    folder = ROOT / "lean/AtlasOfSpheres"
+    text = (folder / "Theory/Conditional/UnstableStems.lean").read_text(
+        encoding="utf-8"
+    )
+    text = text[text.index("theorem unstable_stems_three_four") :]
+    ours = {
+        (int(n), int(i)): sorted(int(x) for x in re.findall(r"ZMod (\d+)", g))
+        for n, i, g in re.findall(
+            r"SpherePi (\d+) (\d+)\)\)( ≃\+ [^)]*)?\)", text
+        )
+    }
+    table = (folder / "ClassicalUnstable/Tables.lean").read_text(
+        encoding="utf-8"
+    )
+    assert len(ours) == 6
+    for (n, i), group in ours.items():
+        entry = re.findall(rf"SpherePi {n} {i}\) ≃\+ (.*?)\) := by", table)
+        assert len(entry) == 1
+        orders = [int(x) for x in re.findall(r"ZMod (\d+)", entry[0])]
+        assert group == sorted(x & -x for x in orders if x % 2 == 0)
+
+
 def test_the_cards_of_the_hypotheses_are_up_to_date() -> None:
     subprocess.run(
         [sys.executable, ROOT / "scripts/conditional_cards.py"], check=True
@@ -1844,7 +1873,7 @@ DATA_FIELDS = set(
         """A B C D E K M M' N P R S S' T c e g h i i' j q u y σ ν nuTilde lift double equiv
         E_eq EM_eq raises finite_A finite_B finite_C finite_M finite_M' finite_S finite_S'
         finite_T finite_two finite_106 finite_107 finite_M_106 L U W f p r t x η η' raises_L
-        groupT Y φ toW finite_L finite_N finite_T_94 finite_92 finite_93 finite_95
+        groupT Y φ toW ν' w₅ H exact_E exact_H finite_L finite_N finite_T_94 finite_92 finite_93 finite_95
         P Q R θ θ' w x' z bracket β ν finite_105 δ d v a α ε theta b""",
     )
 )
@@ -1944,6 +1973,7 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         ("TwoPrimary86.lean", ["Stem86Two"]),
         ("TwoPrimary101.lean", ["Stem101Two"]),
         ("TwoPrimary101Whole.lean", ["ToW", "Stem101TwoWhole"]),
+        ("UnstableStems.lean", ["EHPAt", "Inputs"]),
         ("TwoPrimary23.lean", ["Stem23Two"]),
         ("TwoPrimary45.lean", ["Stem45Two"]),
         ("TwoPrimary71.lean", ["Stem71Two"]),

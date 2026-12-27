@@ -28,16 +28,16 @@ What is proved in Lean about spheres is used and is no hypothesis: `Known` colle
 
 ## Generality
 
-`EHPAt` is stated where the four groups are finite: taking 2-primary parts is not exact on
-sequences with infinite groups. At the two places of the stems $`3` and $`4` where an infinite
-group is next to a wanted one, `Edge` takes its place.
+`EHPAt` is for places where the three groups before the last are finite: taking 2-primary parts is
+not exact on sequences with infinite groups. The last one is $`\pi_9(S^9)` in one case, and there
+$`P` is injective on it, so that $`H = 0`. Where an infinite group comes before the wanted one,
+`Edge` takes the place of `EHPAt`.
 
 ## References
 
-* I. M. James, _On the suspension sequence_, Ann. of Math. 65 (1957), for the sequence; not read
-  for this file.
-* H. Toda, _Composition methods in homotopy groups of spheres_ (1962), Chapter V, for the groups
-  and the values of $`P`.
+* I. M. James, _On the suspension sequence_, Ann. of Math. 65 (1957), Theorems 1.1 and 1.2 (p. 74).
+* H. Toda, _Composition methods in homotopy groups of spheres_ (1962), Chapter V, pp. 39–44, for the
+  groups and the values of $`P` and $`H`; $`P` is $`\Delta` there.
 -/
 
 noncomputable section
@@ -56,7 +56,7 @@ section
 variable (X : ℕ → ℕ → Type) [∀ k j, AddCommGroup (X k j)] (E : ∀ k j, X k j →+ X k (j + 1))
 
 /-- *The EHP sequence at* $`S^n \to S^{n+1}` *in the stem* $`k`, on 2-primary parts, with
-$`n = j + 2`, for finite groups. The groups of $`S^{2n+1}` are in the stems $`a = k - n + 1` and
+$`n = j + 2`, where they are exact. The groups of $`S^{2n+1}` are in the stems $`a = k - n + 1` and
 $`b = k - n`. -/
 structure EHPAt (k j a b : ℕ) where
   /-- The map $`P`, a kind of Whitehead product with $`\iota_n`. -/
@@ -144,7 +144,7 @@ structure Inputs where
   ν_span : ∀ y, ∃ x, ∃ m : ℤ, y = E 3 1 x + m • ν
   /-- The complement is infinite cyclic and meets the suspensions in zero. -/
   ν_free : ∀ m : ℤ, m • ν ∈ (E 3 1).range → m = 0
-  /-- The generator $`\nu'` of $`\pi_6(S^3)`. -/
+  /-- An element of $`\pi_6(S^3)` with the 2-primary part $`\pm\nu'`. -/
   ν' : X 3 1
   /-- Its order is divisible by $`4`. -/
   order_ν' : 4 ∣ addOrderOf ν'

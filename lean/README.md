@@ -773,6 +773,9 @@ The theorems have hypotheses (printed theorems, rows of tables, steps of ours) t
 | `TwoPrimaryTwoTowers.lean` | *Conditional:* two groups are left at 2 in the stems 74, 78 and 81; the 2-primary part of the stem 85 is `(ℤ/2)⁵ × (ℤ/4)²`, with a map to the cofibre of τ |
 | `WholeStemsLow.lean` | *Conditional:* the odd parts added to the 65 stems of `CompleteStems.lean` whose group is found there |
 | `WholeStemsTo85.lean` | *Conditional:* the whole stems 47, 63, 66, 67, 69, 72, 73, 77, 80 and 85 |
+| `TwoPart.lean` | 2-primary parts of maps, products and finite groups, and counting along an exact sequence |
+| `UnstableStems.lean` | *Conditional:* six known unstable groups at 2, from `π₆(S³)` to `π₁₀(S⁶)`, by the EHP sequence; what Lean knows about spheres is used and proved (`known_spheres`) |
+| `UnstableStemsModel.lean` | These hypotheses do not contradict each other |
 
 ### Prepared for mathlib and TauCeti
 

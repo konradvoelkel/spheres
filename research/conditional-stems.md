@@ -557,12 +557,12 @@ Here the theorem says "one of these two groups", and there is a reason to doubt 
 | 78 | $(\mathbb Z/4)^2\oplus(\mathbb Z/2)^3$ or $\mathbb Z/8\oplus(\mathbb Z/2)^4$ | the same |
 | 81 | $\mathbb Z/8\oplus\mathbb Z/4\oplus(\mathbb Z/2)^5$ or $\mathbb Z/16\oplus(\mathbb Z/2)^6$ | whether eight times a certain element is zero |
 | 98 | $(\mathbb Z/2)^6$ or $(\mathbb Z/2)^4\oplus\mathbb Z/4$ | whether twice the element on $h_2x_{95,7}$ is zero |
-| 101, by the rows alone | $(\mathbb Z/2)^7$ or $(\mathbb Z/2)^5\oplus\mathbb Z/4$ | whether something on $h_2x_{98,14}$ is divisible by 2; two hypotheses of ours say no, see below |
+| 101, by the rows alone | $(\mathbb Z/2)^7$ or $(\mathbb Z/2)^5\oplus\mathbb Z/4$ | whether something on $h_2x_{98,14}$ is divisible by 2; more hypotheses say no, see below |
 
 - **74, 78, 81.** The table of Isaksen, Wang and Xu states the first group. We know no argument in print that excludes the second. That they list no further hidden extension is not enough: after their Definition 2.10 they say that hidden extensions do not determine the multiplication by 2, with an element of the stem 45 as the example.
 - **98.** The open differential, on $M_1h_2$, has two possible targets, and the theorem holds for both. That it is not zero is ours, from print and tables over $\mathbb C$. The element on $h_2x_{95,7}$ is not a product of $\nu$ with an element on $x_{95,7}$, because that class supports a $d_2$; so the doubles in the stem 95 say nothing here.
 - **101.** One permanent cycle, $x_{101,7}$, is ours. *With more hypotheses* (`TwoPrimary101Whole.lean`) the group at 2 is $(\mathbb Z/2)^7$, and `stableStem_101` adds $(\mathbb Z/3)^2$ after Nakamura; the atlas has an entry for each prime and none for the whole stem.
-  In $S/2$ two open differentials, a $d_7$ and a $d_8$, could hit the image of $h_2x_{98,14}$. Lean proves both zero by a comparison with a complex $W$ of five cells. Two facts about $W$ are ours and unrefereed (`stems-push.md` §23): the $d_7$ on $h_3x_{95,7}$ is zero, which is also what the table has, and a $d_3$ on (102,12), open in the table, is zero.
+  In $S/2$ two open differentials, a $d_7$ and a $d_8$, could hit the image of $h_2x_{98,14}$. Lean proves both zero by a comparison with a complex $W$ of five cells. One fact about $W$ is ours and unrefereed (`stems-push.md` §23): a $d_3$ on (102,12), open in the table, is zero. That the $d_7$ on $h_3x_{95,7}$ is zero was ours too. The reader of the cards found a short reason: in $W$ the class is the product of $f_1$ in the stem 40 with the class in (62,4), and both are permanent cycles in the table.
   There is a model, in which $S/2$ and $W$ have no differentials; so it tests that the hypotheses agree with each other and not the comparison itself. The group with $\mathbb Z/4$ does not satisfy them.
 - *Models.* For 98 and 101 there is a model with each of the two groups, so the hypotheses really do not decide. For 74, 78 and 81 there is a model with the first group only.
 - *What we tried for 74, 78 and 81.* The method of the stem 85 below needs a map that sees the critical double. For 74 this double is hit in tmf. For 78 the tables of LWX for the cone on $2$ and $\eta$ leave the deciding row open. For 81 neither $\eta$ nor $\nu$ sees the element in filtration 12. In 78 and 81 the double is a multiple of $\tau$ in the weight concerned, so the cofibre of $\tau$ does not see it.
@@ -695,3 +695,24 @@ The stems without a theorem on the group, and 104, 123 and 124, with the range o
 - In the stems 91 to 98, 101, 102, 105 and 108 to 110 the second theorem gives the order exactly.
 - From 125 on most lower ends of the first list are empty, so the first three lists stop there.
 - The models have all open lines permanent, so their orders are the upper ends.
+
+## 26. A first test on unstable groups
+
+`UnstableStems.lean` derives six groups of Toda's table at 2 from the EHP sequence of James. They are known; the test is of the method.
+
+| Group | At 2 | What decides it |
+|---|---|---|
+| $\pi_6(S^3)$ | $\mathbb Z/4$ | the count, and $2\nu'=\eta_3^3\neq0$ |
+| $\pi_8(S^5)$ | $\mathbb Z/8$ | $[\iota_4,\iota_4]=\pm(2\nu_4-E\nu')$ generates the kernel of $E$ |
+| $\pi_7(S^3)$ | $\mathbb Z/2$ | the count |
+| $\pi_8(S^4)$ | $(\mathbb Z/2)^2$ | the splitting by the Hopf map, which is a theorem in Lean |
+| $\pi_9(S^5)$ | $\mathbb Z/2$ | the count, with $P(\eta_9)\neq0$ |
+| $\pi_{10}(S^6)$ | 0 | $[\iota_5,\iota_5]\neq0$ generates the kernel of $E$ |
+
+- **More is real here than in the stable theorems.** The groups and the suspension are those of the spheres. $\pi_{n+1}(S^n)$ and $\pi_{n+2}(S^n)$, Freudenthal's theorem and the splittings of $S^2$ and $S^4$ are theorems, collected in `known_spheres`. $H$ and $P$ do not exist in Lean, so the pieces of the sequence are hypotheses.
+- **The count** (`EHPAt.card`) is one line: $|\pi_{i+1}(S^{n+1})|\cdot|\operatorname{im}P|=|\pi_i(S^n)|\cdot|\operatorname{im}H|$. It gives orders; for groups each place needs its own input.
+- **A trap.** Taking 2-primary parts is not exact on sequences with an infinite group. The sequence cannot be assumed everywhere in this form: before $\pi_{10}(S^6)$ comes $\pi_{11}(S^{11})=\mathbb Z$, with 2-primary part 0, and the group would come out as $\mathbb Z/2$. At two places the kernel of $E$ is therefore a hypothesis about whole groups (`Edge`).
+- **Close to the conclusion.** Toda reads $[\iota_5,\iota_5]=\nu_5\eta_8$ off from $\pi_{10}(S^6)=0$, so for this group little is gained.
+- There is a model of all hypotheses, with the groups of the table.
+
+**What it says about the stems 33 to 50.** The count carries over as it stands. The work is in the input: for each place the images of $P$ and $H$, which come from Baer's data and arguments of ours. For a table of hundreds of places they would have to be written by a program, as in §11, with the open places named. Not built.
