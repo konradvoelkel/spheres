@@ -75,7 +75,7 @@ BASE_FIELD: dict[str, tuple[str | None, str]] = {
 # base id -> the prime ℓ its binder introduces (for ℓ-adic completions)
 BASE_ELL: dict[str, str] = {"l_adic": "ℓ"}
 # the primes p with an instance `Fact p.Prime` (mathlib: 2, 3; AtlasOfSpheres/Core.lean: the others), needed by ℤ_[p]
-FACT_PRIMES = frozenset({2, 3, 5, 7, 11, 13, 17, 19})
+FACT_PRIMES = frozenset({2, 3, 5, 7, 11, 13, 17, 19, 23})
 REQUIRE = {
     "perfect": "[PerfectField k]",
     "infinite": "[Infinite k]",

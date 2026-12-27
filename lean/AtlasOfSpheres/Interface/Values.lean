@@ -54,6 +54,8 @@ instance fact_prime_thirteen : Fact (Nat.Prime 13) := ⟨by norm_num⟩
 instance fact_prime_seventeen : Fact (Nat.Prime 17) := ⟨by norm_num⟩
 /-- `19` is prime. -/
 instance fact_prime_nineteen : Fact (Nat.Prime 19) := ⟨by norm_num⟩
+/-- `23` is prime. -/
+instance fact_prime_twenty_three : Fact (Nat.Prime 23) := ⟨by norm_num⟩
 
 /-- The integers localized at the prime `r`, `ℤ_(r)`: the ring of the base `Spec_Z_p`. A real
 definition. -/
