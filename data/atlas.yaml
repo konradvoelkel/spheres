@@ -4397,6 +4397,18 @@ references:
       $(\operatorname{SU}(2n+1),\operatorname{SO}(2n+1))$, $(\operatorname{SU}(2n),\operatorname{Sp}(n))$, $(\operatorname{Spin}(2n),\operatorname{Spin}(2n-1))$ and $(E_6,F_4)$. Theorem 2 (p. 296): the Bott suspension.
     read: >-
       Read: pp. 295–301; the proofs were not checked, pp. 302–305 were not read.
+  - id: Harris1963
+    type: article
+    authors: [Bruno Harris]
+    title: Some calculations of homotopy groups of symmetric spaces
+    year: 1963
+    venue: Transactions of the American Mathematical Society
+    volume: '106'
+    pages: 174–184
+    contains: >-
+      Tables (pp. 174–175) of the first unstable groups of $\operatorname{SO}(2n)/\operatorname{U}(n)$, of $\operatorname{U}(2n)/\operatorname{Sp}(n)$ and of $\operatorname{Sp}(n)$: $\pi_{4n+2}$ and $\pi_{4n+3}$ for $n\geq2$, and $\pi_{4n+4}$ for odd $n\geq3$.
+    read: >-
+      Read: pp. 174–175, the tables. The proofs were not read.
   - id: May1996
     type: book
     authors: [J. Peter May]
@@ -7380,6 +7392,21 @@ references:
       Read: p. 217, which has the table of results; Theorem 4.1 (p. 232), (4.2) and Lemma 4.2 (p. 233);
       Lemma 2.3 with its proof (p. 220); (5.1), (5.2) and the text between them (p. 239); the other proofs of
       §§4–6 were not read.
+  - id: MimuraToda1964Sp
+    type: article
+    authors: [Mamoru Mimura, Hirosi Toda]
+    title: Homotopy groups of symplectic groups
+    year: 1964
+    venue: Journal of Mathematics of Kyoto University
+    volume: '3'
+    pages: 251–273
+    doi: 10.1215/kjm/1250524819
+    contains: >-
+      $\pi_{4n+2}$ to $\pi_{4n+4}$ of $\operatorname{Sp}(n)$ for all $n$ (Theorem 2.2), a table of $\pi_i(\operatorname{Sp}(n))$ for $i\leq23$ and in part $i=24$ (p. 252), and generators of the 2-primary components for $n\geq3$ (§§3 and 4).
+    notation: >-
+      In the table $\infty$ stands for $\mathbb{Z}$, an integer $r$ for $\mathbb{Z}/r$, and a group in the stable range stands in parentheses. $[\alpha]$ is an element of $\pi_i(\operatorname{Sp}(n))$ that the projection to $S^{4n-1}$ takes to $\alpha$.
+    read: >-
+      Read in full.
   - id: MimuraToda1970
     type: article
     authors: [Mamoru Mimura, Hirosi Toda]
@@ -7553,7 +7580,7 @@ references:
     notation: >-
       All groups there are 2-primary components.
     read: >-
-      Read in a scan: pp. 90–98 and 100–103 (§§5–7, symplectic and unitary groups), Tables II and III (pp. 106–107) and the corrigenda (p. 111).
+      Read in a scan: pp. 66–67, 81–82, 85–87 and 90–103 (§§5–7, symplectic and unitary groups), Tables II and III (pp. 106–107) and the corrigenda (p. 111).
   - id: Behrens2007Root
     type: article
     authors: [Mark Behrens]
@@ -9666,6 +9693,7 @@ rules:
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 4 (p. 256)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
+      - {ref: MimuraToda1964Sp, locator: 'the table (p. 252); §3 (pp. 256–260)', role: confirmation, note: 'n = 3, computed'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -22908,6 +22936,8 @@ families:
       $\pi_{4n+2}(\operatorname{Sp}(n))\cong\mathbb{Z}/(2n+1)!$ for even $n$.
     techniques: []
     citations:
+      - {ref: Harris1963, locator: 'the table of π_{4n+r}(Sp_n) (p. 175)', role: original, note: 'for n ≥ 2'}
+      - {ref: MimuraToda1964Sp, locator: 'Theorem 2.2 (p. 256), proof pp. 253–254; (2.3) (p. 254)', note: 'with proof'}
       - {ref: MimuraToda1991, locator: 'Ch. IV, Corollary 6.14 (3) with its proof (p. 218)', note: 'printed for π_(4n−2)(Sp(n)), a misprint for π_(4n+2) (erratum mimura_toda_1991_cor_6_14_3)'}
       - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.13 (3) with its proof (pp. 216–217)', note: 'the image of π_(4n+3)(Sp(n + 1)) in π_(4n+3)(S^(4n+3)); one factorial is misprinted (erratum mimura_toda_1991_thm_6_13_3)'}
     verification:
@@ -22934,6 +22964,8 @@ families:
       $\pi_{4n+2}(\operatorname{Sp}(n))\cong\mathbb{Z}/2(2n+1)!$ for odd $n$.
     techniques: []
     citations:
+      - {ref: Harris1963, locator: 'the table of π_{4n+r}(Sp_n) (p. 175)', role: original, note: 'for n ≥ 2'}
+      - {ref: MimuraToda1964Sp, locator: 'Theorem 2.2 (p. 256), proof pp. 253–254; (2.3) (p. 254)', note: 'with proof'}
       - {ref: MimuraToda1991, locator: 'Ch. IV, Corollary 6.14 (3) with its proof (p. 218)', note: 'printed for π_(4n−2)(Sp(n)), a misprint for π_(4n+2) (erratum mimura_toda_1991_cor_6_14_3)'}
       - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.13 (3) with its proof (pp. 216–217)', note: 'the image of π_(4n+3)(Sp(n + 1)) in π_(4n+3)(S^(4n+3)); one factorial is misprinted (erratum mimura_toda_1991_thm_6_13_3)'}
     verification:
@@ -23168,6 +23200,8 @@ families:
       $\pi_{4n+3}(\operatorname{Sp}(n))\cong\mathbb{Z}/2$ for all $n\geq1$.
     techniques: []
     citations:
+      - {ref: Harris1963, locator: 'the table of π_{4n+r}(Sp_n) (p. 175)', role: original, note: 'for n ≥ 2'}
+      - {ref: MimuraToda1964Sp, locator: 'Theorem 2.2 (p. 256), proof pp. 254–255', note: 'with proof'}
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 2 (p. 256)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
@@ -23194,6 +23228,7 @@ families:
       $\pi_{4n+4}(\operatorname{Sp}(n))\cong(\mathbb{Z}/2)^2$ for even $n$.
     techniques: []
     citations:
+      - {ref: MimuraToda1964Sp, locator: 'Theorem 2.2 (p. 256), proof p. 255', role: original, note: 'with proof'}
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 3 (p. 256)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
@@ -23220,6 +23255,8 @@ families:
       $\pi_{4n+4}(\operatorname{Sp}(n))\cong\mathbb{Z}/2$ for odd $n$.
     techniques: []
     citations:
+      - {ref: Harris1963, locator: 'the table of π_{4n+r}(Sp_n) (p. 175)', role: original, note: 'for n ≥ 2'}
+      - {ref: MimuraToda1964Sp, locator: 'Theorem 2.2 (p. 256), proof p. 255', note: 'with proof'}
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 3 (p. 256)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
     verification:
@@ -23248,6 +23285,7 @@ families:
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 4 (p. 256)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
+      - {ref: MimuraToda1964Sp, locator: 'the table (p. 252); §3 (pp. 256–260)', role: confirmation, note: 'n = 4, computed'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -23300,6 +23338,7 @@ families:
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 5 (p. 256)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
+      - {ref: MimuraToda1964Sp, locator: 'the table (p. 252); §3 (pp. 256–260)', role: confirmation, note: 'n = 4, computed'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -23326,6 +23365,7 @@ families:
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 5 (p. 256)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
+      - {ref: MimuraToda1964Sp, locator: 'the table (p. 252); §3 (pp. 256–260)', role: confirmation, note: 'n = 3, computed'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -23352,6 +23392,7 @@ families:
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 6 (p. 256)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
+      - {ref: MimuraToda1964Sp, locator: 'the table (p. 252); §3 (pp. 256–260)', role: confirmation, note: 'n = 3 and 4, computed'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -23378,6 +23419,7 @@ families:
     citations:
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 7 (p. 256)', role: confirmation, note: 'the same group for every n ≤ 100, as a formula in n'}
+      - {ref: MimuraToda1964Sp, locator: 'the table (p. 252); §3 (pp. 256–260)', role: confirmation, note: 'n = 3 and 4, computed'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -35504,6 +35546,39 @@ tables:
       - {target: {n: 2}, source: {i: 21}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/2', plain: 'Z/32 + Z/2'}}
       - {target: {n: 2}, source: {i: 22}, value: {latex: '\mathbb{Z}/5280\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/5280 + (Z/2)^2'}}
       - {target: {n: 2}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+  - id: mimura_toda_1964_sp_3_4
+    atlas: classical_sp
+    title: '$\operatorname{Sp}(3)$ and $\operatorname{Sp}(4)$, degrees 17 to 24 (Mimura–Toda 1964)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_i(\operatorname{Sp}(3))$ for $17\leq i\leq23$ and $\pi_i(\operatorname{Sp}(4))$ for $21\leq i\leq24$, the groups that the paper computes beyond its general formulas, from the exact sequences of $\operatorname{Sp}(n)\to\operatorname{Sp}(n+1)\to S^{4n+3}$. Generators at the prime 2: `sp_3_to_5_elements_to_24`.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1964Sp, locator: 'the table (p. 252); §3 (pp. 256–260), with Lemmas 3.1 to 3.5 and 5.3', role: original}
+      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 4 to 10 (p. 256)', role: confirmation, note: 'the same groups, as formulas in n'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Read as rendered, with the proofs. All 141 groups of the paper's table ($n\leq6$, $i\leq24$) were compared by a program with the atlas; one differs, a misprint (erratum `mimura_toda_1964_symplectic_misprints`). The orders at 2 follow again from the boundary maps (`tests/test_lie_group_elements.py`).
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 3}, source: {i: 17}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 3}, source: {i: 18}, value: {latex: '\mathbb{Z}/15120', plain: 'Z/15120'}}
+      - {target: {n: 3}, source: {i: 19}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 3}, source: {i: 20}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 3}, source: {i: 21}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/12 + Z/2'}}
+      - {target: {n: 3}, source: {i: 22}, value: {latex: '\mathbb{Z}/332640\oplus\mathbb{Z}/2', plain: 'Z/332640 + Z/2'}}
+      - {target: {n: 3}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 4}, source: {i: 21}, value: {latex: '\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/6 + Z/2'}}
+      - {target: {n: 4}, source: {i: 22}, value: {latex: '\mathbb{Z}/19958400', plain: 'Z/19958400'}}
+      - {target: {n: 4}, source: {i: 23}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 4}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
   - id: kervaire_1960_so
     atlas: classical_so
     title: '$\pi_{n+r}(\operatorname{SO}(n))$ for $-1\leq r\leq4$ (Kervaire 1960)'
@@ -35909,14 +35984,14 @@ tables:
     localization: {kind: inversion, at: [2], note: 'the components at all odd primes together; the 2-primary component is not stated'}
   - id: lundell_1992_sp
     atlas: classical_sp
-    title: '$\operatorname{Sp}(3)$ to $\operatorname{Sp}(6)$, degrees 21 to 36 (Lundell 1992)'
+    title: '$\operatorname{Sp}(3)$ to $\operatorname{Sp}(6)$, degrees 24 to 36 (Lundell 1992)'
     base: {id: integral}
     level: sections
     group_kind: abelian
     regime: unstable
     status: proved
     statement: >-
-      $\pi_{4n+r}(\operatorname{Sp}(n))$ for $3\leq n\leq6$ and $r=9,10,11,12,14$, up to degree 36. Lundell collects the groups as formulas in $n$, for all $n$, from work of Ôshima, Morisugi and Imanishi; the cells are these formulas evaluated. $\pi_{4n+10}$ and $\pi_{4n+14}$ have a large cyclic summand, whose order is a factorial divided by a quaternionic James number $X\{n+3,3\}$ or $X\{n+4,4\}$, times $1$ or $2$.
+      $\pi_{4n+r}(\operatorname{Sp}(n))$ for $3\leq n\leq6$ and $r=9,10,11,12,14$, up to degree 36. The degrees 21 to 23 of $\operatorname{Sp}(3)$ are in `mimura_toda_1964_sp_3_4`. Lundell collects the groups as formulas in $n$, for all $n$, from work of Ôshima, Morisugi and Imanishi; the cells are these formulas evaluated. $\pi_{4n+10}$ and $\pi_{4n+14}$ have a large cyclic summand, whose order is a factorial divided by a quaternionic James number $X\{n+3,3\}$ or $X\{n+4,4\}$, times $1$ or $2$.
     techniques: []
     citations:
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 8 to 11 and 13 (pp. 256–257)', note: 'the formulas'}
@@ -35926,12 +36001,9 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        Read as rendered. Evaluated by a program and compared: with the odd parts of $\pi_i(\operatorname{SO}(2n+1))$, equal by Harris, for all nine of these cells where the atlas has that group, and with the orders in the exact sequences of $\operatorname{Sp}(n)\to\operatorname{Sp}(n+1)\to S^{4n+3}$ at $2$, $3$, $5$ and $7$. For $k=8$ and even $n$ one factor of the formula is $1/2$; it is read as the trivial group, which gives the known $\pi_{17}(\operatorname{Sp}(2))$. The proofs were not read.
+        Read as rendered. Evaluated by a program and compared: with the odd parts of $\pi_i(\operatorname{SO}(2n+1))$, equal by Harris, for all six of these cells where the atlas has that group, and with the orders in the exact sequences of $\operatorname{Sp}(n)\to\operatorname{Sp}(n+1)\to S^{4n+3}$ at $2$, $3$, $5$ and $7$. For $k=8$ and even $n$ one factor of the formula is $1/2$; it is read as the trivial group, which gives the known $\pi_{17}(\operatorname{Sp}(2))$. The proofs were not read.
     added: '2026-12-26'
     cells:
-      - {target: {n: 3}, source: {i: 21}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/12 + Z/2'}}
-      - {target: {n: 3}, source: {i: 22}, value: {latex: '\mathbb{Z}/332640\oplus\mathbb{Z}/2', plain: 'Z/332640 + Z/2'}}
-      - {target: {n: 3}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
       - {target: {n: 3}, source: {i: 24}, value: {latex: '\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/6 + Z/2'}}
       - {target: {n: 3}, source: {i: 26}, value: {latex: '\mathbb{Z}/5765760\oplus\mathbb{Z}/2', plain: 'Z/5765760 + Z/2'}}
       - {target: {n: 4}, source: {i: 25}, value: {latex: '\mathbb{Z}/48', plain: 'Z/48'}}
@@ -47185,10 +47257,12 @@ element_tables:
     status: proved
     statement: >-
       Generators of the 2-primary part of $\pi_i(\operatorname{Sp}(2))$ for $3\leq i\leq23$, with the names of Mimura and Toda. $i_*$ is the map from $S^3=\operatorname{Sp}(1)$, and $[\alpha]$ an element that the projection
-      $\operatorname{Sp}(2)\to S^7$ takes to $\alpha$, fixed only up to the image of $i_*$. The elements of the spheres have Toda's names. Groups that are not listed have no 2-primary part.
+      $\operatorname{Sp}(2)\to S^7$ takes to $\alpha$, fixed only up to the image of $i_*$. The elements of the spheres have Toda's names. Other names are those of Ôguchi, whose elements have the same projections. Groups that are not listed have no 2-primary part.
     citations:
       - {ref: MimuraToda1964, locator: 'Theorem 5.1 and (5.1), pp. 238–239', role: original, note: 'generators and extensions'}
       - {ref: MimuraToda1964, locator: 'Lemma 5.2, p. 240', role: original, note: 'the generator $i_*\bar\mu_3$ in degree 20'}
+      - {ref: MimuraToda1964Sp, locator: 'pp. 257, 261–264 and 267', role: confirmation, note: 'the generators in the degrees 10 to 17, 20, 21 and 23, quoted there; all three in degree 20'}
+      - {ref: Oguchi1964, locator: 'Lemmas (4.4) to (4.6) (pp. 85–87); Table II (p. 106)', note: 'the other names'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on page images. The orders are those of the table on p. 217, and with the boundary maps of Proposition 3.2 every group has the right order (tests/test_lie_group_elements.py)'}
     added: '2026-12-26'
     elements:
@@ -47196,32 +47270,99 @@ element_tables:
       - {name: 'i_*\eta_3', target: {n: 2}, source: {i: 4}, order: 2, basis: true}
       - {name: 'i_*\eta_3^2', target: {n: 2}, source: {i: 5}, order: 2, basis: true}
       - {name: '[12\iota_7]', target: {n: 2}, source: {i: 7}, order: infinite, basis: true}
-      - {name: '[\nu_7]', target: {n: 2}, source: {i: 10}, order: 8, basis: true}
+      - {name: '[\nu_7]', aliases: ['\gamma''''^{2}_{10}'], target: {n: 2}, source: {i: 10}, order: 8, basis: true}
       - {name: 'i_*\varepsilon_3', target: {n: 2}, source: {i: 11}, order: 2, basis: true}
       - {name: 'i_*\mu_3', target: {n: 2}, source: {i: 12}, order: 2, basis: true}
       - {name: 'i_*\eta_3\varepsilon_4', target: {n: 2}, source: {i: 12}, order: 2, basis: true}
       - {name: '[\nu_7]\nu_{10}', target: {n: 2}, source: {i: 13}, order: 4, basis: true, note: 'twice it is $i_*\varepsilon''$ (5.1)'}
       - {name: 'i_*\eta_3\mu_4', target: {n: 2}, source: {i: 13}, order: 2, basis: true}
-      - {name: '[2\sigma'']', target: {n: 2}, source: {i: 14}, order: 16, basis: true, note: '$4[2\sigma'']=\pm i_*\mu''$ (5.1)'}
-      - {name: '[\sigma''\eta_{14}]', target: {n: 2}, source: {i: 15}, order: 2, basis: true}
+      - {name: '[2\sigma'']', aliases: ['s^{2}_{14}'], target: {n: 2}, source: {i: 14}, order: 16, basis: true, note: '$4[2\sigma'']=\pm i_*\mu''$ (5.1)'}
+      - {name: '[\sigma''\eta_{14}]', aliases: ['s^{2}_{15}'], target: {n: 2}, source: {i: 15}, order: 2, basis: true}
       - {name: '[\sigma''\eta_{14}]\eta_{15}', target: {n: 2}, source: {i: 16}, order: 2, basis: true}
       - {name: '[\nu_7]\nu_{10}^2', target: {n: 2}, source: {i: 16}, order: 2, basis: true}
       - {name: '[\nu_7]\sigma_{10}', target: {n: 2}, source: {i: 17}, order: 8, basis: true}
-      - {name: '[\zeta_7]', target: {n: 2}, source: {i: 18}, order: 8, basis: true}
+      - {name: '[\zeta_7]', aliases: ['s^{2}_{18}'], target: {n: 2}, source: {i: 18}, order: 8, basis: true}
       - {name: 'i_*\bar\varepsilon_3', target: {n: 2}, source: {i: 18}, order: 2, basis: true}
       - {name: 'i_*\mu_3\sigma_{12}', target: {n: 2}, source: {i: 19}, order: 2, basis: true}
       - {name: 'i_*\eta_3\bar\varepsilon_4', target: {n: 2}, source: {i: 19}, order: 2, basis: true}
       - {name: '[\nu_7]\sigma_{10}\nu_{17}', target: {n: 2}, source: {i: 20}, order: 2, basis: true}
       - {name: 'i_*\bar\mu_3', target: {n: 2}, source: {i: 20}, order: 2, basis: true, note: 'left out in Theorem 5.1; from Lemma 5.2 (p. 240)'}
       - {name: 'i_*\eta_3\mu_4\sigma_{13}', target: {n: 2}, source: {i: 20}, order: 2, basis: true}
-      - {name: '[\sigma''\sigma_{14}]', target: {n: 2}, source: {i: 21}, order: 32, basis: true, note: '8 times it is $\pm i_*\mu''\sigma_{14}$ (5.1)'}
+      - {name: '[\sigma''\sigma_{14}]', aliases: ['s^{2}_{21}'], target: {n: 2}, source: {i: 21}, order: 32, basis: true, note: '8 times it is $\pm i_*\mu''\sigma_{14}$ (5.1)'}
       - {name: 'i_*\eta_3\bar\mu_4', target: {n: 2}, source: {i: 21}, order: 2, basis: true}
-      - {name: '[\rho'''']', target: {n: 2}, source: {i: 22}, order: 32, basis: true, note: '8 times it is $\pm i_*\bar\mu''$ (5.1)'}
+      - {name: '[\rho'''']', aliases: ['s^{2}_{22}'], target: {n: 2}, source: {i: 22}, order: 32, basis: true, note: '8 times it is $\pm i_*\bar\mu''$ (5.1)'}
       - {name: '[\sigma''\bar\nu_{14}]', target: {n: 2}, source: {i: 22}, order: 2, basis: true}
-      - {name: '[\sigma''\varepsilon_{14}]', target: {n: 2}, source: {i: 22}, order: 2, basis: true}
+      - {name: '[\sigma''\varepsilon_{14}]', aliases: ['\hat s^{2}_{22}'], target: {n: 2}, source: {i: 22}, order: 2, basis: true}
       - {name: '[\sigma''\mu_{14}]', target: {n: 2}, source: {i: 23}, order: 2, basis: true}
-      - {name: '[E\zeta'']', target: {n: 2}, source: {i: 23}, order: 2, basis: true}
-      - {name: '[\eta_7\bar\varepsilon_8]', target: {n: 2}, source: {i: 23}, order: 2, basis: true}
+      - {name: '[E\zeta'']', target: {n: 2}, source: {i: 23}, order: 2, basis: true, note: 'the later paper takes $[\sigma''\eta_{14}]\varepsilon_{15}$ (p. 267), which has the same projection by Toda''s (12.4)'}
+      - {name: '[\eta_7\bar\varepsilon_8]', target: {n: 2}, source: {i: 23}, order: 2, basis: true, note: 'the later paper takes $[\nu_7]\sigma_{10}\nu_{17}^2$ (p. 267)'}
+  - id: sp_3_to_5_elements_to_24
+    atlas: classical_sp
+    title: 'Generators of $\pi_i(\operatorname{Sp}(n))$, $n=3,4,5$, at the prime 2'
+    base: {id: integral}
+    localization: {kind: completion, at: 2}
+    status: proved
+    statement: >-
+      Generators of the 2-primary part of $\pi_i(\operatorname{Sp}(3))$ for $3\leq i\leq23$ and of $\pi_i(\operatorname{Sp}(4))$ and $\pi_i(\operatorname{Sp}(5))$ for $3\leq i\leq24$, with the names of Mimura and Toda. $i_*$ is the map from the smaller group that has the element. $[\alpha]$ is an element that the projection
+      $\operatorname{Sp}(n)\to S^{4n-1}$ takes to $\alpha$, for $\alpha$ on $S^{11}$, $S^{15}$, $S^{19}$ and $n=3,4,5$; it is fixed only up to the image of $\pi_i(\operatorname{Sp}(n-1))$. The elements of the spheres have Toda's names. Other names are those of Ôguchi, whose elements have the same projections. Groups that are not listed have no 2-primary part.
+    citations:
+      - {ref: MimuraToda1964Sp, locator: '§3 (pp. 256–260); §4 (pp. 261–268); Lemma 5.3 (p. 270)', role: original, note: 'the generators'}
+      - {ref: Oguchi1964, locator: '§5, Lemmas (5.1), (5.3), (5.5) and Propositions (5.2), (5.4) (pp. 91–93); Table II (p. 106)', note: 'his names and the multiples'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read as rendered. The orders are those of the table on p. 252, and with the boundary maps of the paper every group has the right order (tests/test_lie_group_elements.py)'}
+    added: '2026-12-27'
+    elements:
+      - {name: 'i_*\iota_3', target: {n: 3}, source: {i: 3}, order: infinite, basis: true}
+      - {name: 'i_*\eta_3', target: {n: 3}, source: {i: 4}, order: 2, basis: true}
+      - {name: 'i_*\eta_3^2', target: {n: 3}, source: {i: 5}, order: 2, basis: true}
+      - {name: 'i_*[12\iota_7]', target: {n: 3}, source: {i: 7}, order: infinite, basis: true}
+      - {name: '[5!\iota_{11}]', target: {n: 3}, source: {i: 11}, order: infinite, basis: true, note: 'Ôguchi has a generator at 2, $\omega''''^{3}_{11}$, that goes to $8\iota_{11}$'}
+      - {name: 'i_*\mu_3', target: {n: 3}, source: {i: 12}, order: 2, basis: true, note: 'equal to $[5!\iota_{11}]\eta_{11}$ (p. 261)'}
+      - {name: 'i_*\eta_3\mu_4', target: {n: 3}, source: {i: 13}, order: 2, basis: true}
+      - {name: '[4\nu_{11}]', aliases: ['\gamma''''^{3}_{14}'], target: {n: 3}, source: {i: 14}, order: 32, basis: true, note: '$2[4\nu_{11}]=i_*[2\sigma'']$ for a suitable choice (4.3)'}
+      - {name: 'i_*[\sigma''\eta_{14}]', target: {n: 3}, source: {i: 15}, order: 2, basis: true, note: 'equal to $[4\nu_{11}]\eta_{14}$ (Ôguchi, (5.2)(6))'}
+      - {name: 'i_*[\sigma''\eta_{14}]\eta_{15}', target: {n: 3}, source: {i: 16}, order: 2, basis: true}
+      - {name: '[8\sigma_{11}]', target: {n: 3}, source: {i: 18}, order: 16, basis: true, note: 'Ôguchi has $\omega''''^{3}_{11}\sigma_{11}$ here, and twice it is $-i_*[\zeta_7]$ ((5.2)(2))'}
+      - {name: '[\eta_{11}\sigma_{12}]', aliases: ['s^{3}_{19}'], target: {n: 3}, source: {i: 19}, order: 2, basis: true}
+      - {name: 'i_*\bar\mu_3', target: {n: 3}, source: {i: 20}, order: 2, basis: true}
+      - {name: '[\eta_{11}\sigma_{12}]\eta_{19}', target: {n: 3}, source: {i: 20}, order: 2, basis: true}
+      - {name: 'i_*[\sigma''\sigma_{14}]', target: {n: 3}, source: {i: 21}, order: 4, basis: true, note: 'equal to $\pm[4\nu_{11}]\sigma_{14}$ (Ôguchi, (5.2)(8))'}
+      - {name: 'i_*\eta_3\bar\mu_4', target: {n: 3}, source: {i: 21}, order: 2, basis: true}
+      - {name: 'i_*[\rho'''']', target: {n: 3}, source: {i: 22}, order: 32, basis: true}
+      - {name: 'i_*[\sigma''\varepsilon_{14}]', target: {n: 3}, source: {i: 22}, order: 2, basis: true, note: '$i_*[\sigma''\bar\nu_{14}]=0$ (p. 268)'}
+      - {name: 'i_*[\sigma''\mu_{14}]', target: {n: 3}, source: {i: 23}, order: 2, basis: true}
+      - {name: 'i_*[\sigma''\eta_{14}]\varepsilon_{15}', target: {n: 3}, source: {i: 23}, order: 2, basis: true}
+      - {name: 'i_*\iota_3', target: {n: 4}, source: {i: 3}, order: infinite, basis: true}
+      - {name: 'i_*\eta_3', target: {n: 4}, source: {i: 4}, order: 2, basis: true}
+      - {name: 'i_*\eta_3^2', target: {n: 4}, source: {i: 5}, order: 2, basis: true}
+      - {name: 'i_*[12\iota_7]', target: {n: 4}, source: {i: 7}, order: infinite, basis: true}
+      - {name: 'i_*[5!\iota_{11}]', target: {n: 4}, source: {i: 11}, order: infinite, basis: true}
+      - {name: 'i_*\mu_3', target: {n: 4}, source: {i: 12}, order: 2, basis: true}
+      - {name: 'i_*\eta_3\mu_4', target: {n: 4}, source: {i: 13}, order: 2, basis: true}
+      - {name: '[2\cdot7!\,\iota_{15}]', target: {n: 4}, source: {i: 15}, order: infinite, basis: true, note: 'Ôguchi has a generator at 2, $\omega''''^{4}_{15}$, that goes to $32\iota_{15}$'}
+      - {name: '[\nu_{15}]', aliases: ['\gamma''''^{4}_{18}'], target: {n: 4}, source: {i: 18}, order: 128, basis: true, note: '$8[\nu_{15}]$ is an odd multiple of the image of Ôguchi''s $\omega''''^{3}_{11}\sigma_{11}$ (his Lemma (5.3)(2))'}
+      - {name: 'i_*[\eta_{11}\sigma_{12}]', target: {n: 4}, source: {i: 19}, order: 2, basis: true, note: 'equal to $[\nu_{15}]\eta_{18}$ (Ôguchi, (5.4)(4))'}
+      - {name: 'i_*\bar\mu_3', target: {n: 4}, source: {i: 20}, order: 2, basis: true}
+      - {name: 'i_*[\eta_{11}\sigma_{12}]\eta_{19}', target: {n: 4}, source: {i: 20}, order: 2, basis: true}
+      - {name: '[\nu_{15}]\nu_{18}', target: {n: 4}, source: {i: 21}, order: 2, basis: true}
+      - {name: 'i_*\eta_3\bar\mu_4', target: {n: 4}, source: {i: 21}, order: 2, basis: true}
+      - {name: '[4\sigma_{15}]', aliases: ['s^{4}_{22}'], target: {n: 4}, source: {i: 22}, order: 128, basis: true, note: '$4[4\sigma_{15}]=\pm i_*[\rho'''']$ (Ôguchi, Lemma (5.3)(3))'}
+      - {name: '[\bar\nu_{15}]', target: {n: 4}, source: {i: 23}, order: 2, basis: true, note: 'goes to $\bar\nu_{15}$ and not to $\varepsilon_{15}$ (Lemma 5.3; erratum `oguchi_1964_5_2_epsilon`)'}
+      - {name: '[\nu_{15}]\nu_{18}^2', target: {n: 4}, source: {i: 24}, order: 2, basis: true}
+      - {name: '[\bar\nu_{15}]\eta_{23}', target: {n: 4}, source: {i: 24}, order: 2, basis: true, note: 'the paper names the second generator $\alpha=[\bar\nu_{15}]\eta_{23}+[\nu_{15}]\nu_{18}^2$ (p. 260)'}
+      - {name: 'i_*\iota_3', target: {n: 5}, source: {i: 3}, order: infinite, basis: true}
+      - {name: 'i_*\eta_3', target: {n: 5}, source: {i: 4}, order: 2, basis: true}
+      - {name: 'i_*\eta_3^2', target: {n: 5}, source: {i: 5}, order: 2, basis: true}
+      - {name: 'i_*[12\iota_7]', target: {n: 5}, source: {i: 7}, order: infinite, basis: true}
+      - {name: 'i_*[5!\iota_{11}]', target: {n: 5}, source: {i: 11}, order: infinite, basis: true}
+      - {name: 'i_*\mu_3', target: {n: 5}, source: {i: 12}, order: 2, basis: true}
+      - {name: 'i_*\eta_3\mu_4', target: {n: 5}, source: {i: 13}, order: 2, basis: true}
+      - {name: 'i_*[2\cdot7!\,\iota_{15}]', target: {n: 5}, source: {i: 15}, order: infinite, basis: true}
+      - {name: '[9!\,\iota_{19}]', target: {n: 5}, source: {i: 19}, order: infinite, basis: true, note: 'Ôguchi has a generator at 2, $\omega''''^{5}_{19}$, that goes to $128\iota_{19}$'}
+      - {name: 'i_*\bar\mu_3', target: {n: 5}, source: {i: 20}, order: 2, basis: true, note: 'equal to $[9!\,\iota_{19}]\eta_{19}$ (p. 265)'}
+      - {name: 'i_*\eta_3\bar\mu_4', target: {n: 5}, source: {i: 21}, order: 2, basis: true}
+      - {name: '[2\nu_{19}]', aliases: ['\gamma''''^{5}_{22}'], target: {n: 5}, source: {i: 22}, order: 512, basis: true, note: '$4[2\nu_{19}]=\pm i_*[4\sigma_{15}]$ (Ôguchi, Lemma (5.5)(2))'}
+      - {name: 'i_*[\bar\nu_{15}]', target: {n: 5}, source: {i: 23}, order: 2, basis: true}
+      - {name: 'i_*[\bar\nu_{15}]\eta_{23}', target: {n: 5}, source: {i: 24}, order: 2, basis: true}
   - id: c_motivic_elements_to_20
     atlas: motivic_stable
     title: Generators of the $\mathbb{C}$-motivic stable stems 0 to 20
@@ -57292,6 +57433,7 @@ errata:
       - {ref: MimuraToda1964, locator: 'Theorem 5.1 (p. 239)', says: '$Z_2+Z_2+Z_2$ in degree 20 with two generators'}
       - {ref: MimuraToda1964, locator: 'Lemma 5.2 (p. 240)', says: 'the cokernel in degree 20 is generated by $\bar\mu_3$ and $\eta_3\mu_4\sigma_{13}$'}
       - {ref: MimuraToda1964, locator: 'Theorem 6.1 and (6.2) (pp. 245–246)', says: 'prints $i_*\varepsilon_3$ in degree 3 and in degree 18'}
+      - {ref: MimuraToda1964Sp, locator: '§4 (p. 264)', says: 'all three generators in degree 20, $i_*\bar\mu_3$ among them'}
     about:
       - {atlas: classical_sp, target: {n: 2}, source: {i: 20}}
       - {atlas: classical_su, target: {n: 4}, source: {i: 3}}
@@ -57299,13 +57441,39 @@ errata:
     resolution:
       state: resolved
       text: >-
-        The paper itself settles all five, by its Lemma 5.2, its Proposition 3.2 and the degrees.
+        The paper itself settles all five, by its Lemma 5.2, its Proposition 3.2 and the degrees. The authors' next paper lists all three generators in degree 20.
       by:
         - {ref: MimuraToda1964, locator: 'Lemma 5.2 (p. 240); Proposition 3.2 ii) (p. 227)'}
       basis: source
     atlas_choice: 'The table of generators has the corrected names. The groups are not affected.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on page images; the exact sequences were computed again (`tests/test_lie_group_elements.py`)'}
     added: '2026-12-26'
+  - id: mimura_toda_1964_symplectic_misprints
+    kind: misprint
+    title: 'Mimura–Toda 1964, symplectic groups: $\pi_{13}(\operatorname{Sp}(1))$ is $\mathbb{Z}/12\oplus\mathbb{Z}/2$'
+    statement: >-
+      The table of the groups has $12+3$ for $\pi_{13}(\operatorname{Sp}(1))=\pi_{13}(S^3)$; the group is $\mathbb{Z}/12\oplus\mathbb{Z}/2$. Three formulas have a wrong index: $\nu_7^2$ for the generator of $\pi_{17}(S^{11})$, $\pi_{12}(S^{11})$ in an exact sequence for $\pi_{21}(S^{11})$, and $\Delta\iota_{23}$ for $\Delta\eta_{23}$ in the proof of Lemma 5.3. The other 140 groups of the table agree with the atlas.
+    correction:
+      ref: MimuraToda1964Sp
+      place: 'the table, $i=13$, $n=1$ (p. 252); p. 262, last lines; p. 264, the last sequence but one; p. 272, first formula'
+      printed: '$12+3$; $\nu_7^2$; $\pi_{12}(S^{11})$; $\Delta\iota_{23}$'
+      correct: '$12+2$; $\nu_{11}^2$; $\pi_{21}(S^{11})$; $\Delta\eta_{23}$'
+    sources:
+      - {ref: MimuraToda1964Sp, locator: 'the table (p. 252)', says: '$12+3$ for $i=13$, $n=1$'}
+      - {ref: Toda1962, locator: 'Ch. XIV, Table I (p. 186)', says: '$\pi_{13}(S^3)$ is $\mathbb{Z}/12\oplus\mathbb{Z}/2$'}
+    about:
+      - {atlas: classical_sp, target: {n: 1}, source: {i: 13}}
+    resolution:
+      state: resolved
+      text: >-
+        The paper takes $\pi_i(S^3)$ from Toda's book, which has $12+2$. The indices are settled by the degrees, and the last one by the end of the same proof.
+      by:
+        - {ref: Toda1962, locator: 'Ch. XIV, Table I (p. 186)'}
+        - {ref: MimuraToda1964Sp, locator: 'p. 272, the last formula of the proof'}
+      basis: source
+    atlas_choice: 'The group is that of $S^3$.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read as rendered; the table compared with the atlas by a program'}
+    added: '2026-12-27'
   - id: toda_1960_corollary_so
     kind: error
     title: 'Toda 1960, Corollary: the $p$-torsion of $\pi_{4n+2}(\operatorname{SO}(j))$ is claimed for too many $j$'
@@ -62795,6 +62963,34 @@ errata:
       note: >-
         Both formulas read as rendered and compared by a program for $6\leq n<2000$: they differ exactly for $n\equiv5\pmod8$. The order count was done by the same program for these $n$ up to $129$.
     added: '2026-12-26'
+  - id: oguchi_1964_5_2_epsilon
+    kind: error
+    title: 'Ôguchi 1964, Proposition (5.2): $\bar\nu_{15}$ lifts to $\operatorname{Sp}(4)$, not $\varepsilon_{15}$'
+    statement: >-
+      The proof of (5.2)(9) uses an element of $\pi_{23}(\operatorname{Sp}(4))$ that the projection to $S^{15}$ takes to $\varepsilon_{15}$, quoted from an earlier paper. By Lemma 5.3 of Mimura and Toda the generator of $\pi_{23}(\operatorname{Sp}(4))\cong\mathbb{Z}/2$ goes to $\bar\nu_{15}$. So the composites with $\varepsilon$ and $\bar\nu$ are exchanged, and three relations change.
+    correction:
+      ref: Oguchi1964
+      place: 'Proposition (5.2), (9), (10) and (12) (p. 91); Table III (p. 107), the same composites'
+      printed: '$\gamma''''^3_{14}\varepsilon_{14}=\hat s^2_{22}(3)=0$; $\gamma''''^3_{14}\bar\nu_{14}=s^2_{15}(3)\sigma_{15}$; $s^3_{19}\nu_{19}=s^2_{15}(3)\sigma_{15}$'
+      correct: '$\gamma''''^3_{14}\varepsilon_{14}=\hat s^2_{22}(3)=s^2_{15}(3)\sigma_{15}\neq0$; $\gamma''''^3_{14}\bar\nu_{14}=0$; $s^3_{19}\nu_{19}=0$'
+    sources:
+      - {ref: Oguchi1964, locator: 'Proposition (5.2) (9), (10), (12) with proof (pp. 91–93)', says: 'an element of $\pi_{23}(Sp_4)$ goes to $\varepsilon_{15}$'}
+      - {ref: MimuraToda1964Sp, locator: 'Lemma 5.3 (p. 270) with proof (pp. 270–272); p. 259', says: 'the generator of $\pi_{23}(Sp(4))$ goes to $\bar\nu_{15}$'}
+      - {ref: MimuraToda1964Sp, locator: 'p. 268', says: '$i_*[\sigma''\varepsilon_{14}]$ is a generator of $\pi_{22}(Sp(3))$'}
+    about:
+      - {atlas: classical_sp, target: {n: 4}, source: {i: 23}}
+      - {atlas: classical_sp, target: {n: 3}, source: {i: 22}}
+    resolution:
+      state: resolved
+      text: >-
+        Mimura and Toda prove their lemma with $\mathrm{Sq}^8\neq0$ from degree $15$ to $23$ in $\operatorname{Sp}(6)$. A count of ours, unrefereed, agrees: $\pi_{23}(\operatorname{Sp}(3))$ is the quotient of $\pi_{24}(S^{15})=(\mathbb{Z}/2)^3$ by the image of $\pi_{24}(\operatorname{Sp}(4))$. The image contains $\nu_{15}^3$, as $\nu_{15}$ lifts. If $\varepsilon_{15}$ lifted, it would contain $\eta_{15}\varepsilon_{16}$ too, and $\pi_{23}(\operatorname{Sp}(3))$ would have order at most $2$; it is $(\mathbb{Z}/2)^2$, also in Lundell's table. The three corrected relations are our conclusion from Ôguchi's own proofs. We have not seen the earlier paper.
+      by:
+        - {ref: MimuraToda1964Sp, locator: 'Lemma 5.3 (p. 270)'}
+        - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 10 (p. 256)'}
+      basis: other
+    atlas_choice: 'The table `sp_3_to_5_elements_to_24` follows Mimura and Toda. Ôguchi''s groups and his other relations for $\operatorname{Sp}(n)$ agree with theirs.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'Both passages read as rendered. Ôguchi''s $\varepsilon_n$ and $\bar\nu_n$ are Toda''s ((1.1)(5), (1.2)(3), pp. 66–67), so it is no matter of names. In his §§6 and 7 they enter the proof of Proposition (6.9)(2) on $\operatorname{U}(6)$, and through it (6.14)(5). His $\pi_{22}(\operatorname{U}(6))$ does not change (our check): by (4.8)(16) the elements $u^4_{14}\varepsilon_{14}$ and $u^4_{14}\bar\nu_{14}$ agree in $\operatorname{U}(5)$ up to a multiple of the generator $u^4_{22}$ of order 16, so $\Delta\theta''$ is still outside the multiples of $u^4_{22}$ (our check).'}
+    added: '2026-12-27'
   - id: lundell_1992_su_k10_odd_part
     kind: error
     title: 'Lundell 1992, $\pi_{2n+9}(\operatorname{SU}(n))$: the parts at 3 and 7'

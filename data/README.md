@@ -19,7 +19,7 @@ Every item cites its own sources. This page says, for the tables where it is not
 ## The groups acting on spheres (SPEC §13.34)
 
 - **Beyond the stable range.** $\pi_{2n}$ to $\pi_{2n+6}$ of $\operatorname{SU}(n)$ and $\pi_{4n+2}$ to $\pi_{4n+8}$ of $\operatorname{Sp}(n)$ are families in $n$, with orders in `factorial` and `gcd24` (§2.3); the last of them after Mimura's
-  survey (Handbook of Algebraic Topology, 1995, p. 971), which states them without proof. Kervaire's groups $\pi_{n+r}(\operatorname{SO}(n))$, periodic in $n$ modulo 8, are written out as cells. The next groups, to $\pi_{2n+9}$ of $\operatorname{SU}(n)$ and $\pi_{4n+16}$ of $\operatorname{Sp}(n)$, are cells after Lundell's tables (1992), whose formulas in $n$ `tests/test_lundell_tables.py` evaluates. Where two sources have a cell, the earlier table has it and cites the later one as confirmation.
+  survey (Handbook of Algebraic Topology, 1995, p. 971), which states them without proof. For $\operatorname{Sp}(n)$, $\pi_{4n+2}$ to $\pi_{4n+4}$ come from Harris (1963) and Mimura and Toda (1964), who also compute $\operatorname{Sp}(3)$ to degree 23 and $\operatorname{Sp}(4)$ to degree 24. Kervaire's groups $\pi_{n+r}(\operatorname{SO}(n))$, periodic in $n$ modulo 8, are written out as cells. The next groups, to $\pi_{2n+9}$ of $\operatorname{SU}(n)$ and $\pi_{4n+16}$ of $\operatorname{Sp}(n)$, are cells after Lundell's tables (1992), whose formulas in $n$ `tests/test_lundell_tables.py` evaluates. Where two sources have a cell, the earlier table has it and cites the later one as confirmation.
 
 ## The exceptional groups (SPEC §13.37)
 
