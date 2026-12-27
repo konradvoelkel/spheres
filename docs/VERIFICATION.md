@@ -671,7 +671,8 @@ Each argument of our own named here was read by a second instance of Claude with
 - Table `so_metastable_stunted_projective`, 18 cells, and erratum `mahowald_1967_table_4_1_extensions`. Read on the page images: Mahowald 1967, pp. 5 to 7 and 50 (Table 4.1, Propositions 4.1 and 7.5); Mahowald 1968, p. 639. Ravenel 2003, Theorems 1.5.15 and 1.5.16 (pp. 30–31), in the text layer; read on the page image before.
 - **Our own**, unrefereed: the 2-primary groups of $P_n$ (`research/stunted-projective-groups.md`), the odd parts as before. The $K$-theory of step 5 is derived there from the Thom isomorphism; Adams's paper on vector fields was not opened.
 - **Compared:** with Mahowald's rows 0 to 17, with three groups of the $C_2$-equivariant sphere from Guillou and Isaksen's charts, with an independent resolution for the dimensions of Ext (`tests/test_stunted_projective.py`).
-- **Differs from the atlas:** $\pi_{31}(\operatorname{SO}(18))$, step 15 of the note; not changed.
+- **A value of the atlas changed:** $\pi_{31}(\operatorname{SO}(18))$ is $\mathbb{Z}\oplus(\mathbb{Z}/2)^3$; Mahowald's row 14, column 2 (p. 6, page image) has $2^2$. Proved twice (steps 15 and 17), part (c) of the erratum. In `gi_c2_stable_stems` the cell $(14,14)$ belongs to the same column and agrees with our order.
+- **Second reading** (Claude): Ext by another program (2926 dimensions, no difference), the six groups of degree 30 and the four arguments by hand anew (steps 17 to 19); pp. 5 to 7 of the memoir on the page images.
 - **The letters** A, B, C of the table are not used. In degree 30 the entries are the computed groups.
 
 ## Log, 2026-12-26 (Claude: three essays after Mahowald)

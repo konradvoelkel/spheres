@@ -212,3 +212,97 @@ def test_the_cells() -> None:
         assert got == want, (n, i)
         seen.add((n, i))
     assert seen == NEW
+
+
+def known_orders() -> dict[P.Place, int]:
+    """log2 |pi_(n+k)(P_n)| from the groups of SO(n) in the atlas, without the 18 new cells and pi_31(SO(18))."""
+    out: dict[P.Place, int] = {}
+    for t in real_plain()["tables"]:
+        if (
+            t["atlas"] != "classical_so"
+            or t["base"]["id"] not in ("integral", "two_primary")
+            or t["id"] == "so_metastable_stunted_projective"
+        ):
+            continue
+        for c in t["cells"]:
+            n, i = c["target"]["n"], c["source"]["i"]
+            if not (isinstance(n, int) and isinstance(i, int)):
+                continue
+            if n < 13 or not n <= i < 2 * (n - 1) or (n, i) == (18, 31):
+                continue
+            g = mahowald.parsed(c["value"]["plain"].replace("Z_2", "Z"))
+            two = sum(
+                (a.bit_length() - 1) * m
+                for a, m in g.items()
+                if a % 2 == 0 and a
+            )
+            out[n, i + 1 - n] = two - (i % 8 in (0, 1))
+    return out
+
+
+def test_degree_30_by_exact_sequences() -> None:
+    """Step 18: intervals for the orders from S^n -> P_n -> P_(n+1) alone; no Ext goes in."""
+    known, last = known_orders(), 36
+    o = {
+        (n, k): (known.get((n, k), 0), known.get((n, k), 99))
+        for n in range(13, last + 1)
+        for k in range(1, 20)
+    }
+    r = {(n, k): (0, P.STEMS[k]) for n in range(13, last) for k in range(1, 20)}
+
+    def cut(d: dict[P.Place, P.Range], at: P.Place, low: int, high: int) -> int:
+        old = d[at]
+        d[at] = max(old[0], low), min(old[1], high)
+        assert d[at][0] <= d[at][1], (at, old, low, high)
+        return d[at] != old
+
+    changed = 1
+    while changed:
+        changed = 0
+        for n, k in r:
+            if k < 2 or k >= n - 1:
+                continue
+            s, up, old = P.STEMS[k], (n + 1, k - 1), (n, k - 1)
+            (a, b), (c, d) = o[n, k], o[up]
+            (x, y), (u, v) = r[n, k], r[old]
+            changed += cut(o, (n, k), s - y + c - v, s - x + d - u)
+            changed += cut(o, up, a - s + x + u, b - s + y + v)
+            changed += cut(r, (n, k), s + c - v - b, s + d - u - a)
+            changed += cut(r, old, s + c - y - b, min(d, s + d - x - a))
+    got = [o[n, 31 - n] for n in range(17, 23)]
+    assert got == [(6, 8), (6, 6), (6, 6), (9, 9), (6, 6), (7, 7)]
+    assert o[18, 14][1] == 3 and known[19, 13] == 1
+
+
+def test_pi_32_of_p18() -> None:
+    """Step 17, with the resolution of `test_stunted_projective_ext`: what is in the stems 32 and 33."""
+    found = ext(18, 15, 5)
+    dims = {at: d for at, (d, _) in found.items() if d}
+    assert [dims.get((14, s), 0) for s in range(6)] == [0, 1, 1, 1, 1, 1]
+    assert [dims.get((15, s), 0) for s in range(3)] == [0, 1, 3]
+    e = P.computation().ext
+    i = e.map("i 18", "S", "18")
+    assert i[14, 2] == [1] and i[14, 4] == [1] and i[15, 1] == [1]
+    # i(d0) is no product, and neither is its image in P/2
+    for name in ("18", "Q18"):
+        for h, k in (("h0", 0), ("h1", 1), ("h2", 3), ("h3", 7)):
+            m = e.product(name, P.FACTORS[h])
+            assert not any(m.get((14 - k, 3), [])), (name, h)
+    # P_15/2: the one class of stem 33 in filtration 1
+    q = e.dims["Q15"]
+    assert q[18, 1] == 1 and q[17, 3] == 1 and (17, 4) not in q
+    h2 = e.product("Q15", (3, 1))
+    assert not any(h2.get((18, 1), [])) and h2[17, 3][0]
+    # it goes to a class of P_18/2 other than the image of h4
+    x = 1
+    for n in (15, 16, 17):
+        x = sum_of(e.map(f"gQ {n}", f"Q{n}", f"Q{n + 1}")[33 - n, 1], x)
+    h4 = e.map("j 18", "18", "Q18")[15, 1][0]
+    assert x and h4 and x != h4 and e.dims["Q18"][15, 1] == 2
+
+
+def sum_of(columns: list[int], x: int) -> int:
+    out = 0
+    for i, c in enumerate(columns):
+        out ^= c if x >> i & 1 else 0
+    return out
