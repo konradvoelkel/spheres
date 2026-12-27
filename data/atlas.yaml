@@ -81973,6 +81973,58 @@ efforts:
       material was generated entirely by LLM agents (OpenAI's Codex and Chat). The proofs are about the spheres of homotopy
       type theory; that these agree with the classical ones is a known theorem, not formalized. The values are proved
       classically (Toda 1962), so the cells' status and verification stay as they are; this is not a proof in Lean.
+  - id: plby_homotopy_groups_of_spheres
+    kind: formalization
+    title: 'plby/lean-proofs: π₆(S³) ≅ ℤ/12, π₆(S²) ≅ ℤ/12 and seven infinite cyclic or trivial groups'
+    system: lean4_project
+    status: project_in_progress
+    what: >-
+      Nine statements on mathlib's homotopy groups of the Euclidean unit spheres, at every base point (`Statements.lean`):
+      $\pi_6(S^3)\cong\mathbb{Z}/12$ and $\pi_6(S^2)\cong\mathbb{Z}/12$; $\pi_1(S^1)$, $\pi_2(S^2)$, $\pi_3(S^2)$, $\pi_3(S^3)$ and
+      $\pi_7(S^7)$ infinite cyclic; $\pi_2(S^1)=0$ and $\pi_1(S^2)=0$. For $\pi_6(S^3)$ the proof uses the fibration
+      $S^3\to\operatorname{Sp}(2)\to S^7$ and shows that the image of $\pi_7(\operatorname{Sp}(2))$ in $\pi_7(S^7)\cong\mathbb{Z}$ is
+      $12\mathbb{Z}$; $\pi_6(S^2)$ follows through the Hopf map.
+    where:
+      - url: https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/Wikipedia/HomotopyGroupsOfSpheres/Statements.lean
+        label: Statements.lean (the nine statements)
+        decls:
+          - Wikipedia.HomotopyGroupsOfSpheres.pi6_sphere_three
+          - Wikipedia.HomotopyGroupsOfSpheres.pi6_sphere_two
+      - url: https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/Wikipedia/HomotopyGroupsOfSpheres/QuaternionicDegreeTwelve.lean
+        label: QuaternionicDegreeTwelve.lean (the factor 12)
+        decls:
+          - Wikipedia.HomotopyGroupsOfSpheres.QuaternionicFibration.projected_degree_iff_twelve_dvd
+      - url: https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/Wikipedia/HomotopyGroupsOfSpheres.md
+        label: the project's own overview
+      - url: https://leanprover.github.io/lean-eval-leaderboard/problems/pi6_sphere_three_mulEquiv_zmod_twelve/
+        label: 'the same statement for S³ as a problem of the Lean-Eval benchmark'
+    people:
+      - plby (GitHub)
+    year: 2026
+    about:
+      - toda_unstable_table
+    translatable:
+      to_mathlib: partly
+      note: The spheres and homotopy groups are mathlib's, as in the atlas; the proof fills several hundred files on Lean v4.33.0, an older version than the atlas's.
+    checked:
+      on: '2026-12-27'
+      by: claude-opus-5-6
+      sources:
+        - https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/Wikipedia/HomotopyGroupsOfSpheres/Statements.lean
+        - https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/Wikipedia/HomotopyGroupsOfSpheres/SphereThreeSix.lean
+        - https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/Wikipedia/HomotopyGroupsOfSpheres/SphereTwoSix.lean
+        - https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/Wikipedia/HomotopyGroupsOfSpheres/QuaternionicDegreeTwelve.lean
+        - https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/Wikipedia/HomotopyGroupsOfSpheres.md
+    unconfirmed: true
+    note: >-
+      Cells: toda_unstable_table n3_i6 and n2_i6 (not proved in the atlas's own Lean files on 2026-12-27), and n1_i1, n1_i2, n2_i1,
+      n2_i2, n2_i3, n3_i3, n7_i7. Suggested by a reader (submission #2). Read at the pinned commit, not built for the
+      atlas, hence `unconfirmed`: the statements, the last steps for the two sixth groups and the overview; most of the
+      663 entries of the folder were not read. No `sorry` in the files read. The submitter has not rebuilt it either. The project has a configuration
+      for the tool Comparator that permits only Lean's three standard axioms; the atlas did not run it. The values agree
+      with the table. The proof for $S^2$ imports modules of the same project's `HopfProblem`, which claims a complex structure on $S^6$;
+      the atlas did not examine that claim. The repository names no licence of its own: `src/latest/LICENSE` speaks only of files from external
+      sources (Apache-2.0).
 formalization_targets:
   - item: mimura_toda_1964_su
     statement: mimura_toda_1964_su.n3_i6
