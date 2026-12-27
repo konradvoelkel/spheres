@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 import pytest
+from atlas.checks import check_all
 from atlas.kinds import cell_key
 from atlas.model import Atlas
 from conftest import CHECKED, ValidateCodes, minimal
@@ -128,6 +129,32 @@ def test_a_contradiction_is_an_error(
     validate_codes: ValidateCodes,
 ) -> None:
     assert validate_codes(with_sequence(values)) == (["E096"] if bad else [])
+
+
+@pytest.mark.parametrize(
+    "groups, wrong",
+    [
+        # 0 → π_4(S^2) → π_5(S^3) → π_5(S^5) → 0: each three neighbours are possible, and the whole need not be
+        (("Z/2", "Z/4", "Z/2"), ""),
+        (("Z/2", "Z/4", "Z/4"), "order"),
+        (("Z", "Z^2", "Z"), ""),
+        (("Z", "Z", "Z"), "rank"),
+        # an open group in between: nothing to add up
+        (("Z/2", None, "Z/4"), ""),
+    ],
+)
+def test_a_run_between_two_zeros_cancels(
+    groups: tuple[str | None, ...], wrong: str
+) -> None:
+    cells = {(5, 6): "0", (2, 3): "0"}
+    cells |= {
+        at: g
+        for at, g in zip([(2, 4), (3, 5), (5, 5)], groups, strict=True)
+        if g
+    }
+    d = with_sequence(cells)
+    said = [f.message for f in check_all(d) if f.code == "E096"]
+    assert (len(said) == 1 and wrong in said[0]) if wrong else said == []
 
 
 def test_a_conjecture_beside_a_proved_value_is_not_read() -> None:
