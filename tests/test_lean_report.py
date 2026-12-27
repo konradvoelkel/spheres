@@ -129,9 +129,10 @@ def test_every_order_is_stated() -> None:
         "classical_stable_pi_105_two_primary_order",
     } == ONLY_ORDER
     items = {i for i, _ in ORDER_CELLS}
-    stated = [s for s in REP["statements"] if s["item"] in items]
+    stated = [b for b in L.blocks(DOM, PLAIN)[0] if b.item in items]
     assert len(stated) == len(ORDER_CELLS)
-    assert all("Nat.card" in s["statement"] for s in stated)
+    assert all("Nat.card" in b.statement for b in stated)
+    assert items <= {s["item"] for s in REP["statements"]}
 
 
 def test_report_counts_agree_with_the_generator() -> None:
