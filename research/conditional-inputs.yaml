@@ -3909,10 +3909,18 @@ inputs:
     with: [TwoPrimary123.lean#jTable123Twelve, TwoPrimary123.lean#jTable123Permanent]
     used_in: [twoPrimary_stableStem_123]
     kind: table
-    claim: 'The Adams spectral sequence of the sphere at 2 has in stem 123 these 80 classes on its page 2, with these fates. The table leaves one differential open in the stem, on (123,9), base "0,1", from d_12 on. Its only targets in stem 122 are (122,21) by a d_12, and (122,62), which is in the image of J (eta times mu) and not hit. So the open class supports a d_12 or is permanent, and the two lists are these two cases. No line of the stem 124 is open, so nothing else is hit.'
+    claim: 'The Adams spectral sequence of the sphere at 2 has in stem 123 these 80 classes on its page 2, with these fates. The table leaves one differential open in the stem, on (123,9), base "0,1", from d_12 on. Its only targets in stem 122 are (122,21) by a d_12, and (122,62), which is eta times mu and not hit (standard, not a row of the table). So the open class supports a d_12 or is permanent, and the two lists are these two cases. No line of the stem 124 is open, so nothing else is hit.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 122, 123 and 124; the open line is (123,9), base "0,1", level 9988, target [NULL]'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '13342c931bdc'
+      verdict: confirmed
+      read: 'S0_AdamsE2_ss.csv, stems 122 to 124, compared by my own script (chk5.py); proofs-part1 to part3.csv, top-level rows for (123,9) and (122,21); Lin, Wang, Xu 2412.10876v2, Notation 3.5; Adams, J(X) IV, Theorems 1.2 and 1.4 (p. 22 for 1.4)'
+      note: 'The table has 80 lines in stem 123, and both Lean lists have 80. As multisets they agree with the table except for the open line, which is "supports 12" in one list and "permanent" in the other. (123,9), base "0,1", level 9988, is the only open line of the stem. In stem 122 only (122,21), base 1, and (122,62) are left in filtration 21 or higher, so the possible targets are these two, by a d_12 or a d_53. (122,62) is P^15 h_1^2, that is eta times mu_121; by Adams, Theorem 1.4, mu_122 generates a direct summand Z/2, so the class is not hit. This is print, not the table. Every line of stem 124 that is not permanent has a named target, so no differential from stem 124 is free to hit a class that is left. Every line "hit" in the stems 122 and 123 is matched by a source with the same length one stem higher.'
+      after: 'The claim now says that (122,62) survives by a standard theorem, not by a row.'
   - id: lifts-123
     lean: TopCell.lean#Lifts.lifts
     used_in: [twoPrimary_stableStem_123]
@@ -3921,6 +3929,13 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 1, stem 124: (17,0) and (63,0) to base 0, level 10000; iC = 2, stem 123: (17,0) and (63,0) level 0, (18,"0,1") level 11, target [NULL]; S0_AdamsE2_ss.csv, the classes of level 9000'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '47cf73e43078'
+      verdict: confirmed
+      read: 'cofseq_S0__C2__S0.csv, stems 122 to 125; C2_AdamsE2_ss.csv, stems 122 to 126; proofs-part1 to part3.csv, rows 1978188 and 2586086; Lin, Wang, Xu 2412.10876v2, (3.3), (3.4), Notation 3.6'
+      note: 'The rows are as cited: (124,17) to (123,17) and (124,63) to (123,63) with jump 0, and (123,18), base "0,1", with iC = 2, level 11, target [NULL]. The two proof rows exclude the jumps 13 and 12 for this class, which fits "jump at most 11" as an upper bound. That [NULL] with a low level means this for a cofibre sequence is a reading; Notation 3.6 does not spell it out. The field for 18 follows also without this row: for z in filtration 18, 2z lies in filtration 19 or higher, which is the image of J, Z/8 with generator g. If 2z were an odd multiple of g, then g would be a double, against the splitting of the image of J. So 2z = 2bg, and z - bg has order 2 and the same class, so by exactness it comes from the top cell. This does not use the fate of (123,9), so the field holds in both cases. The rows for 17 and 63 do not use it either. Possible sources for 18 are (124,12), base 1, (124,14), base 2, and (124,16), base 1, whose maps to the top cell are open from the jumps 6, 4 and 2 on, all three just reaching filtration 18; and the classes (124,8), (124,10) and (124,11) with open differentials.'
   - id: e-123
     lean: JSummand.lean#Splitting.e_top
     with: [JSummand.lean#Splitting.e]
@@ -3931,6 +3946,13 @@ inputs:
       - {ref: 'Adams, On the groups J(X), IV', locator: 'Theorems 1.5 and 1.6'}
       - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 3.4.16'}
       - {ref: 'Bruner, Rognes, arXiv 2105.02601v3', locator: 'Remarks 1.3 and 1.4: the filtrations 61, 62 and 63'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: 'ee6b59572d97'
+      verdict: confirmed
+      read: 'Adams, J(X) IV, p. 22, Theorems 1.5 and 1.6; Ravenel, 2nd ed., Theorems 1.1.13 and 3.4.16 (b); Bruner, Rognes 2105.02601v3, Remarks 1.3 and 1.4'
+      note: '123 = 3 mod 8, so Adams, Theorem 1.5, applies as printed, with s = 31: the image of J is cyclic of order m(62) and a direct summand, split by e''_R. The 2-part is that of 8*31, which is 8 (Ravenel 1.1.13). The classes are P^15 of h_2, h_0 h_2 and h_0^2 h_2, in the filtrations 61, 62 and 63 (Ravenel 3.4.16 (b); Bruner-Rognes, Remark 1.3). They are the only lines of the stem above filtration 53. So the class in 63 detects the element of order 2 in the image of J, and e is not zero there. Theorem 1.6 of Adams and Remark 1.4 of Bruner-Rognes are for the stems 7 mod 8 and are not needed here; Remark 1.3 is the right one.'
   - id: j-steps-123
     lean: JSummand.lean#Splitting.jTower
     with: [JSummand.lean#steps]
@@ -3939,4 +3961,53 @@ inputs:
     claim: 'The multiplications by 2 in the image of J of the stem 123: from filtration 61 to 62 and from 62 to 63. They are products with h_0.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2, stem 123: (61,0) and (62,0) to base 0 with level 9999'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '294a51c59caa'
+      verdict: confirmed
+      read: 'cofseq_S0__C2__S0.csv, stem 123, iC = 0, 1, 2; S0_AdamsE2_basis.csv, (123,61) to (123,63); S0_AdamsE2_ss.csv'
+      note: '(61,0) and (62,0) have level 9999 with target base 0 in 62 and 63. The monomials are x, h_0 x and h_0^2 x with the same generator 926, so they are products with h_0. Each of the three filtrations has one line, permanent. The rows for S/2 agree: (123,61) is not zero in S/2, (123,62) and (123,63) go to zero.'
+  - id: cases-124
+    lean: TwoPrimary124.lean#Stem124Two.mem
+    with: [TwoPrimary124.lean#hits124]
+    used_in: [twoPrimary_stableStem_124]
+    kind: table
+    claim: 'The table leaves seven classes in stem 124, in the filtrations 10, 13, 14, 15, 16, 19 and 23. Two differentials into the stem are open: on (125,9), base 3, from d_7 on, and on (125,11), base 3, from d_5 on. What is not zero hits one of these classes: (124,16), (124,19) or (124,23), by d_7, d_10 or d_14 from the first and by d_5, d_8 or d_12 from the second, and not the same class twice. These are the 13 cases.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stem 125: the lines with target [NULL] and level 9993 and 9995; stem 124: the lines of level 9000'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+  - id: tables-124
+    lean: TwoPrimary124.lean#Stem124Two.lifts
+    with: [TwoPrimary124.lean#rows124, TwoPrimary124.lean#table124]
+    used_in: [twoPrimary_stableStem_124]
+    kind: table
+    claim: 'The Adams spectral sequence of the sphere at 2 has in stem 124 the classes of the list on its page 2, with these fates; in the cases in which an open differential hits a class, that class is hit instead of permanent. No line of the stem 124 itself is open.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 123, 124 and 125'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+  - id: lifts-124
+    lean: TopCell.lean#Lifts.lifts
+    used_in: [twoPrimary_stableStem_124]
+    kind: table
+    claim: 'In stem 124 every element of filtration 10, 13, 16, 19 or 23 comes from the top cell of S/2, up to elements of higher filtration. In each of these filtrations at most one class is left. The rows have jump 0 for 10, 13, 19 and 23 and jump 1 for 16. If a class is hit, there is nothing to show in its filtration.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 1, stem 125: (10,2), (13,3), (19,0) and (23,0) level 10000, (15,1) to base 4 level 9999; iC = 2, stem 124: (10,4), (13,1), (19,0) and (23,0) level 0, (16,4) level 1'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: fourteen-124
+    lean: TwoPrimary124.lean#Stem124Two.fourteen
+    used_in: [twoPrimary_stableStem_124]
+    kind: table
+    claim: 'In stem 124 twice an element of filtration at least 14 has filtration at least 16. On (124,15), base "1,3", the multiplication by 2 has jump 1. On (124,14), base 2, it is open from jump 5 on, so some element on this class has a double in filtration 19 or higher; two elements on it differ by an element of filtration 15 or higher.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2, stem 124: (14,2) target [NULL], level 9995; (15,"1,3") to base 4, level 9999'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: fifteen-124
+    lean: TwoPrimary124.lean#Stem124Two.fifteen
+    used_in: [twoPrimary_stableStem_124]
+    kind: table
+    claim: 'If the class (124,16), base 4, is not hit, then an element on (124,15), base "1,3", has a double that this class detects, so the double is not zero.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2, stem 124: (15,"1,3") to base 4, level 9999'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
