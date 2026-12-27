@@ -27,7 +27,7 @@ def kernel(n: int, k: int) -> list[P.Group]:
         first, last, far = (17, 37, 0) if n <= 35 else (24, 41, 32)
     found = computation(first, last, far).possible(n - far, k)[k]
     by_hand = P.BY_HAND.get((n, k), lambda g: True)
-    return [g for g in found if sum(g) and by_hand(g)]
+    return [g for g in found if sum(g) and by_hand(g)]  # type: ignore[no-untyped-call]
 
 
 def two(group: Counter[int]) -> P.Group:

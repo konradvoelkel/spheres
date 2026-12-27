@@ -37918,12 +37918,12 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      64 cells $\pi^{C_2}_{a,b}(S^{p,q})$ with $4\leq p\leq6$, $1\leq q\leq4$, $b\geq q$ and $2p-1\leq a\leq2p+1$. For $a=2p-1$, $b>q$ the group is an extension of the group of the metastable range by the subgroup that the transfer of the Whitehead square $[\iota_p,\iota_p]$ generates;
-      this subgroup is $0$ for $b=2q+1$ and for $b=p+1$, infinite cyclic if $p$ and $b$ are even, and of order at most $2$ in all other cases. Cells whose extension is not settled are left out.
+      70 cells $\pi^{C_2}_{a,b}(S^{p,q})$ with $4\leq p\leq6$, $1\leq q\leq4$, $b\geq q$ and $2p-1\leq a\leq2p+1$. For $a=2p-1$, $b>q$ the group is an extension of the group of the metastable range by the subgroup that the transfer of the Whitehead square $[\iota_p,\iota_p]$ generates;
+      this subgroup is $0$ for $b=2q+1$ and for $b=p+1$, infinite cyclic if $p$ and $b$ are even, and of order at most $2$ in all other cases. Other cells of this range are open.
     sketch: >-
       The fibre of the stabilization in trivial coordinates is known in the first degree outside the range. An equivariant Whitehead square, one with the two factors interchanged, and Hopf maps show where the transfer vanishes.
       The other cells follow from the exact sequence of one sign coordinate, with underlying classes from Toda's Chapter V, James's Hopf invariant and one Steenrod operation over a projective space.
-      Numbered proofs: `research/c2-unstable-splitting.md`, §§21 to 23; program: `scripts/tables/c2_unstable_groups.py`.
+      Numbered proofs: `research/c2-unstable-splitting.md`, §§21 to 24; program: `scripts/tables/c2_unstable_groups.py`.
     techniques:
       - {id: equivariant_obstruction_theory, role: primary}
       - {id: hopf_fiber_sequences, role: contributory}
@@ -37935,8 +37935,8 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        Our own argument, unrefereed; Toda pp. 39–50 read as rendered. Ranks, 3-primary orders and the exact sequence of one sign coordinate are tested (`tests/test_c2_unstable_groups.py`). No other source gives these
-        64 groups. A second reader derived them again from the exact sequence of one sign coordinate and read the proofs (§23 of the note).
+        Our own argument, unrefereed; Toda pp. 39–50 read as rendered. Ranks, 3-primary orders and the exact sequence of one sign coordinate are tested (`tests/test_c2_unstable_groups.py`). No other source gives the
+        64 groups. A second reader derived 64 of them again from the exact sequence of one sign coordinate and read the proofs (§23 of the note).
     added: '2026-12-27'
     cells:
       - {target: {p: 4, q: 1}, source: {a: 7, b: 3}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}
@@ -38003,6 +38003,12 @@ tables:
       - {target: {p: 6, q: 4}, source: {a: 11, b: 7}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
       - {target: {p: 6, q: 4}, source: {a: 12, b: 7}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z + Z/8 + Z/2'}}
       - {target: {p: 6, q: 4}, source: {a: 11, b: 8}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}', plain: 'Z + Z'}}
+      - {target: {p: 5, q: 1}, source: {a: 9, b: 5}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
+      - {target: {p: 5, q: 3}, source: {a: 9, b: 3}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/12 + Z/4 + Z/2'}}
+      - {target: {p: 5, q: 3}, source: {a: 9, b: 4}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}}
+      - {target: {p: 5, q: 3}, source: {a: 9, b: 5}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {p: 5, q: 3}, source: {a: 10, b: 6}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {p: 6, q: 3}, source: {a: 11, b: 5}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/4 + Z/2'}}
   - id: c2_stems_adams_8_11
     atlas: c2_stable
     title: $C_2$-equivariant stable stems 15–24, coweights 8 to 11

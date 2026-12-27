@@ -2,6 +2,7 @@
 
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
 import pytest
 import yaml
@@ -11,14 +12,17 @@ Element = dict[str, int]
 
 
 @pytest.fixture(scope="module")
-def atlas() -> dict[str, list[dict]]:
+def atlas() -> dict[str, list[dict[str, Any]]]:
     loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
-    return yaml.load(
+    data: dict[str, list[dict[str, Any]]] = yaml.load(
         (ROOT / "data/atlas.yaml").read_text(encoding="utf-8"), loader
     )
+    return data
 
 
-def test_the_orders_give_the_groups(atlas) -> None:
+def test_the_orders_give_the_groups(
+    atlas: dict[str, list[dict[str, Any]]],
+) -> None:
     """Every group of the source's table and of the table of negative stems, cell by cell, is the sum over the rows."""
     rows = next(
         t
