@@ -44,7 +44,7 @@ variable {k}
 /-- The homotopy groups of degree at least `2` of the fibrant replacement of the circle vanish. -/
 theorem piGrp_circle_eq_one (n : ℕ) (V : (SmFtSite 𝒮)ᵒᵖ)
     (a : ((motSphereFt 𝒮 1 0).fibrantReplacement.piGrp (n + 1)).obj V) : a = 1 := by
-  obtain ⟨l, hl⟩ := SPsh.exists_constant_map circleToIntB anodyneExtensions_circleToIntB
+  obtain ⟨l, hl, -⟩ := SPsh.exists_constant_map circleToIntB anodyneExtensions_circleToIntB
     (motSphereCircleIso k) (isMotivicFibrant_fibrantReplacement (motSphereFt 𝒮 1 0)) _
     (SPsh.toFibrantReplacement_mem _)
   have := subsingleton_pi_constantSPsh_intB V

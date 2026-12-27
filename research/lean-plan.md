@@ -229,8 +229,9 @@ of the build before stating 1,864 and 5,100 classes.
 ### 3.6 Motivic homotopy and stability (paused)
 
 - **V6**, `simplicial_sphere_degree`: $\pi_{s,0}(S^{s,0})=\mathbb{Z}$. The other items on simplicial spheres are proved (`SphereContraction.lean`, `CircleContraction.lean`): the fibrant
-  replacement $R$ of $S^s$ maps to the locally constant functions $C(-,K)$ into a Kan complex $K\simeq S^s$, injectively on homotopy groups. Open: that this map is
-  also onto on connected schemes (M), and that $\pi_s(K)=\mathbb{Z}$, which needs $\pi_n(K)\cong\pi_n(\mathrm{Sing}|K|)$, not in TauCeti (L); for $s=1$ one can take $K=B\mathbb{Z}$.
+  replacement $R$ of $S^s$ maps to the locally constant functions $C(-,K)$ into a Kan complex $K\simeq S^s$, injectively on homotopy groups, and over a connected scheme this is a
+  weak equivalence $R(V)\to K$. Open: from there to the sheaf $\pi_s(K)$ (S–M), and that $\pi_s(K)=\mathbb{Z}$, which needs $\pi_n(K)\cong\pi_n(\mathrm{Sing}|K|)$, not in TauCeti (L); for $s=1$
+  one can take $K=B\mathbb{Z}$.
 - **M5–M9**, packages for missing statements. M5, the completed sphere, exists by its universal property (D4); a construction as $\operatorname{holim}\mathbb{1}/\ell^n$ needs
   cofibres. What M6 (completed values), M7 (completed map rules) and M9 (`Hmot`) left is in §3.1; M8 (stabilization on sheaves of sets) is done. In `lean-track-plan.md` M5 and
   M6 meant the two points of D12.

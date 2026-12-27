@@ -27,6 +27,8 @@ fibrant (`ConstantKan.lean`).
 * `R ⟶ W ⟶ T` agrees on `L` with the restriction `R ⟶ T`, a weak homotopy equivalence at every
   scheme. So `R ⟶ W ⟶ T` is one as well (`MotivicWeakComparison.lean`), and `l` is injective on
   homotopy groups (`SPsh.exists_constant_map`).
+* Over a connected scheme `K ⟶ R ⟶ W = K` is a weak homotopy equivalence too, because it is the
+  identity on `L`. By two out of six `l` is one there.
 * Restriction along the unit section `V ⟶ 𝔾ₘ × V` is an isomorphism on `W`, so it is injective on
   the homotopy groups of `R`.
 
@@ -63,6 +65,21 @@ lemma toBase_uniq {V : SmFtSite 𝒮} (f : V ⟶ base k) : f = toBase V :=
   SmFtSite.hom_ext ((Category.comp_id _).symm.trans (f.hom.w.trans (Category.comp_id _)))
 
 end SmFtSite
+
+/-- Over a connected scheme the locally constant functions are the constant ones. -/
+theorem constantSPsh.isIso_eval {K : SSet.{u}} (V : SmFtSite 𝒮) [ConnectedSpace V.scheme]
+    (v : V.scheme) : IsIso (constantSPsh.eval (k := k) (K := K) (V := op V) v) := by
+  have (n : SimplexCategoryᵒᵖ) :
+      IsIso ((constantSPsh.eval (k := k) (K := K) (V := op V) v).app n) := by
+    refine (isIso_iff_bijective _).2 ⟨fun s t h ↦ ?_, fun a ↦
+      ⟨(LocallyConstant.const V.scheme a : LocallyConstant V.scheme (K.obj n)), rfl⟩⟩
+    let s' : LocallyConstant V.scheme (K.obj n) := s
+    let t' : LocallyConstant V.scheme (K.obj n) := t
+    have h' : s' v = t' v := h
+    exact LocallyConstant.ext (f := s') (g := t') fun x ↦
+      (s'.apply_eq_of_preconnectedSpace x v).trans
+        (h'.trans (t'.apply_eq_of_preconnectedSpace v x))
+  exact NatIso.isIso_of_isIso_app _
 
 namespace SPsh
 
@@ -135,14 +152,16 @@ def constantToComponents (R : SPsh 𝒮) (ψ : K ⟶ R.obj (op (base k))) :
     exact (congrArg (mapComponents f.unop) (mk_componentPoint V'.unop c)).symm
 
 /-- *A fibrant replacement `R` of a constant space `L` maps to `C(-, K)` injectively on homotopy
-groups*, for an anodyne map `L ⟶ K` to a Kan complex. -/
+groups*, for an anodyne map `L ⟶ K` to a Kan complex. Over a connected scheme it is a
+weak homotopy equivalence. -/
 theorem exists_constant_map [KanComplex K] [Nonempty (K _⦋0⦌)] {L : SSet.{u}} (κ : L ⟶ K)
     (hκ : anodyneExtensions κ) {A R : SPsh 𝒮} (α : A ≅ (SPsh.const 𝒮).obj L)
     (hR : IsMotivicFibrant R) (i : A ⟶ R) (hi : (motivicJ 𝒮).rlp.llp i) :
-    ∃ l : R ⟶ constantSPsh k K, ∀ (V : (SmFtSite 𝒮)ᵒᵖ) (n : ℕ) (x : (R.obj V) _⦋0⦌)
+    ∃ l : R ⟶ constantSPsh k K, (∀ (V : (SmFtSite 𝒮)ᵒᵖ) (n : ℕ) (x : (R.obj V) _⦋0⦌)
       (y : ((constantSPsh k K).obj V) _⦋0⦌) (hx : (l.app V).app _ x = y),
       Function.Injective (KanComplex.π.map (l.app V) hx :
-        KanComplex.π (n + 1) (R.obj V) x → KanComplex.π (n + 1) ((constantSPsh k K).obj V) y) := by
+        KanComplex.π (n + 1) (R.obj V) x → KanComplex.π (n + 1) ((constantSPsh k K).obj V) y)) ∧
+      ∀ (V : SmFtSite 𝒮) [ConnectedSpace V.scheme], IsWeakHomotopyEquivalence (l.app (op V)) := by
   have hRK (V : (SmFtSite 𝒮)ᵒᵖ) : KanComplex (R.obj V) := hR.kanComplex V.unop
   let j : (SPsh.const 𝒮).obj L ⟶ R := α.inv ≫ i
   -- the extension to `K`
@@ -186,7 +205,32 @@ theorem exists_constant_map [KanComplex K] [Nonempty (K _⦋0⦌)] {L : SSet.{u}
     exact (congrArg (κ ≫ ·) e₃).trans (hj _)
   have hw := isWeakHomotopyEquivalence_app_of_comp_eq hR i hi hT R.toComponents (l ≫ g)
     hR.isWeakHomotopyEquivalence_toComponents hg
-  refine ⟨l, fun V n x y hx a b hab ↦ ?_⟩
+  have hκw : IsWeakHomotopyEquivalence κ := hκ.isWeakHomotopyEquivalence
+  refine ⟨l, fun V n x y hx a b hab ↦ ?_, fun V _ ↦ ?_⟩
+  rotate_left
+  · obtain ⟨v⟩ := (inferInstance : Nonempty V.scheme)
+    have hev : IsIso (constantSPsh.eval (K := K) (V := op V) v) := constantSPsh.isIso_eval V v
+    have h₁ : κ ≫ ((ofBase R ψ).app (op V) ≫ l.app (op V)) ≫ constantSPsh.eval v = κ := by
+      have e : j ≫ l = (SPsh.const 𝒮).map κ ≫ constToConstant := by
+        refine (Category.assoc _ _ _).trans ((congrArg (α.inv ≫ ·) hl).trans ?_)
+        simp [q]
+      refine (Category.assoc _ _ _).symm.trans ?_
+      refine (congrArg (· ≫ constantSPsh.eval v) ((Category.assoc _ _ _).symm.trans
+        ((congrArg (· ≫ l.app (op V)) (hj V)).trans
+          (NatTrans.congr_app e (op V))))).trans ?_
+      refine (Category.assoc _ _ _).trans ?_
+      exact (congrArg (κ ≫ ·) (constToConstant_eval (V := op V) v)).trans (Category.comp_id _)
+    have h₂ : IsWeakHomotopyEquivalence
+        (((ofBase R ψ).app (op V) ≫ l.app (op V)) ≫ constantSPsh.eval v) := by
+      have : IsWeakHomotopyEquivalence
+          (κ ≫ ((ofBase R ψ).app (op V) ≫ l.app (op V)) ≫ constantSPsh.eval v) := by
+        rw [h₁]
+        exact hκw
+      exact .of_precomp κ _
+    have h₃ : IsWeakHomotopyEquivalence ((ofBase R ψ).app (op V) ≫ l.app (op V)) :=
+      .of_postcomp _ (constantSPsh.eval v)
+    have h₄ : IsWeakHomotopyEquivalence (l.app (op V) ≫ g.app (op V)) := hw (op V)
+    exact .of_comp_of_comp ((ofBase R ψ).app (op V)) (l.app (op V)) (g.app (op V))
   have := hw V
   refine π_map_injective_of_isWeakHomotopyEquivalence ((l ≫ g).app V) n
     (rfl : ((l ≫ g).app V).app _ x = _) ?_
@@ -224,7 +268,7 @@ theorem gmLoops_piGrp_sphere_eq_one (n m : ℕ) (V : (SmFtSite 𝒮)ᵒᵖ)
     rw [Subsingleton.elim (terminal.from d.Z) d.p]
     exact ⟨d.hp⟩
   have : Nonempty (d.Z _⦋0⦌) := ⟨d.i.app _ (yonedaEquiv (PtSSet.sphere.{u} n).hom)⟩
-  obtain ⟨l, hl⟩ := SPsh.exists_constant_map d.i d.hi (motSphereConstIso k n)
+  obtain ⟨l, hl, -⟩ := SPsh.exists_constant_map d.i d.hi (motSphereConstIso k n)
     (isMotivicFibrant_fibrantReplacement (motSphereFt 𝒮 n 0)) _ (SPsh.toFibrantReplacement_mem _)
   let R := (MotSpaceFtOn.forget 𝒮).obj (motSphereFt 𝒮 n 0).fibrantReplacement
   let f : op (V.unop.gmProdObj) ⟶ V := ((SmFtSite.gmUnit 𝒮).app V.unop).op
