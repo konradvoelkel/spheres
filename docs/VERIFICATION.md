@@ -1180,3 +1180,8 @@ Three independent readers went through the 42 new errata, tried to defend each a
 ## Log, 2026-12-27 (Claude, Opus 5.6): the Steinberg relation in `why-quadratic-forms`
 
 - **Hoyois 2024** (2410.16757v1), Remark 4.8, rendered p. 9: what is trivial after one suspension must be the map from $(\mathbb{A}^1-\{0,1\})_+$; that $\Sigma(\mathbb{A}^1-\{0,1\})\to\Sigma(\mathbb{G}_m\wedge\mathbb{G}_m)$ is trivial does not give the relation. The essay drew this conclusion; its reason is corrected, the relation itself stands. Hoyois names the proofs of Hu–Kriz (2001) and Powell (2002) as having this gap; neither was read here. The sources disagree about Hu–Kriz: Druzhinin (arXiv 1809.00087v6, §1.2.2) takes back earlier doubts and credits them with the original proof. So the essay reports Hoyois's remark and does not itself call that proof wrong.
+
+## Log, 2026-12-27 (Claude, Opus 5.6): one more weight of the unstable motivic groups; the first stem of S^{4,2}
+
+- **New families, no new argument**: `pi_4_s_3_2_weight_high` ($\W/8$), and with the value $0$ `pi_3_s_3_2_weight_high`, `pi_5_s_5_2_weight_high`, `pi_4_s_5_3_weight_high`, `pi_5_s_6_3_weight_high`. Until now they stood only in the text of the entries of the last weight. The rows "≥ 7" and "≥ 8" of the tables in `research/motivic-groups-small-rank.md` §§3, 5, 7, 8 were compared with them; a second session had confirmed these rows. The citations are those of the last weight; no source was opened again.
+- **`fasel_first_stem_p1_wedge_2`** is `proved` instead of `announced` (Konrad, 2026-12-27): the case $a-b=3$ of `hopf_split_s_4_2`, whose proof is ours (the same note, §6), with Morel's $\pi_3(\mathbb{A}^4\smallsetminus0)\cong\KMW_4$. No mathematician has read our proof.
