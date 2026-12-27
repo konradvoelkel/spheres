@@ -137,13 +137,13 @@ lemma idSphereCube_injOn (t t' : Fin p → I) (h : idSphereCube p q hq t = idSph
   · exact congrFun hN i
   · exact congrFun hM j
 
-/-- `idSphereCube : I^p → Sᵖ` is surjective when `p - q ≠ 0`. -/
-lemma idSphereCube_surjective [NeZero (p - q)] : Function.Surjective (idSphereCube p q hq) := by
+/-- `idSphereCube : I^p → Sᵖ` is surjective when `p ≠ 0`. -/
+lemma idSphereCube_surjective [NeZero p] : Function.Surjective (idSphereCube p q hq) := by
   intro z
   have hΨ := isSmashMap_cubeSmashMap (p - q) q
   obtain ⟨⟨tN, y⟩, hw⟩ := hΨ.surjective ((c2UnderlyingHomeomorph p q hq).symm z)
   by_cases hz : (c2UnderlyingHomeomorph p q hq).symm z = RepSphere.pt (p - q) q
-  · have hp : 0 < p := by have := NeZero.ne (p - q); omega
+  · have hp : 0 < p := NeZero.pos p
     refine ⟨fun _ ↦ 0, ?_⟩
     rw [(idSphereCube_eq_pt_iff p q hq _).2 ⟨⟨0, hp⟩, Or.inl rfl⟩]
     rw [← c2UnderlyingHomeomorph_pt p q hq, ← hz, Homeomorph.apply_symm_apply]

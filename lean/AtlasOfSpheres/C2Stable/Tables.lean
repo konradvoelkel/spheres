@@ -208,7 +208,7 @@ Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/araki_
 theorem araki_iriye_low_stems.s2_w5 :
     Nonempty (C2StablePi 2 5 ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_two_five
 -- ATLAS-STUB-END: araki_iriye_low_stems.s2_w5
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.s2_wm1  sha256:f994c63152ffb5c9

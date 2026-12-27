@@ -12,6 +12,7 @@ araki_iriye_low_stems.s1_w4
 araki_iriye_low_stems.s2_w2
 araki_iriye_low_stems.s2_w3
 araki_iriye_low_stems.s2_w4
+araki_iriye_low_stems.s2_w5
 araki_iriye_low_stems.sm1_w0
 araki_iriye_low_stems.sm1_w1
 araki_iriye_low_stems.sm1_w2
