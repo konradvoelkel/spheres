@@ -97,6 +97,7 @@ theorem rlp_codiscrete [Nonempty A] :
     exact ConcreteCategory.congr_hom (Y.map_id (op ⦋0⦌)) _
   exact (congrArg g h').trans (hi'.extend_apply _ _ x)
 
+/-- A codiscrete simplicial set on a nonempty set is a Kan complex. -/
 instance [Nonempty A] : KanComplex (codiscrete A) := by
   have : Fibration (stdSimplex.isTerminalObj₀.from (codiscrete A)) :=
     (modelCategoryQuillen.fibration_iff _).2
@@ -106,6 +107,7 @@ instance [Nonempty A] : KanComplex (codiscrete A) := by
     infer_instance
   exact isFibrant_of_fibration (stdSimplex.isTerminalObj₀.from (codiscrete A))
 
+/-- A codiscrete simplicial set on a nonempty set is weakly contractible. -/
 instance [Nonempty A] : IsWeaklyContractible (codiscrete A) :=
   (isWeaklyContractible_iff_isWeakHomotopyEquivalence _).2
     (isWeakHomotopyEquivalence_of_rlp_monomorphisms rlp_codiscrete)
@@ -129,20 +131,22 @@ def segment (a : ℤ) (N : ℕ) : (codiscrete IntU.{u}).Subcomplex where
   obj n := {s | IsStep (n := n.unop.len) s ∧ ∀ i, a ≤ (s i).down ∧ (s i).down ≤ a + N}
   map f _ hs := ⟨fun _ _ hij ↦ hs.1 _ _ (f.unop.toOrderHom.monotone hij), fun _ ↦ hs.2 _⟩
 
+/-- A segment lies in the line. -/
 lemma segment_le_line (a : ℤ) (N : ℕ) : segment.{u} a N ≤ line := fun _ _ h ↦ h.1
 
+/-- A segment lies in the next longer one. -/
 lemma segment_le_succ (a : ℤ) (N : ℕ) : segment.{u} a N ≤ segment a (N + 1) := fun _ _ h ↦
   ⟨h.1, fun i ↦ ⟨(h.2 i).1, by have := (h.2 i).2; push_cast; omega⟩⟩
 
 /-- The retraction of a segment onto the next shorter one. -/
 def segmentRetract (a : ℤ) (N : ℕ) :
     (segment.{u} a (N + 1) : SSet.{u}) ⟶ (segment.{u} a N : SSet.{u}) where
-  app n := TypeCat.ofHom fun s ↦ ⟨fun i ↦ ⟨min (s.1 i).down (a + N)⟩, by
+  app n := TypeCat.ofHom fun s ↦ ⟨fun i ↦ ⟨min (s.val i).down (a + N)⟩, by
     refine ⟨fun i j hij ↦ ?_, fun i ↦ ?_⟩
-    · have := s.2.1 i j hij
+    · have := s.property.1 i j hij
       dsimp only
       omega
-    · have := s.2.2 i
+    · have := s.property.2 i
       dsimp only
       omega⟩
   naturality _ _ _ := rfl
@@ -151,18 +155,18 @@ def segmentRetract (a : ℤ) (N : ℕ) :
 def segmentHomotopy (a : ℤ) (N : ℕ) :
     (segment.{u} a (N + 1) : SSet.{u}) ⊗ Δ[1] ⟶ (segment.{u} a (N + 1) : SSet.{u}) where
   app n := TypeCat.ofHom fun x ↦
-    ⟨fun i ↦ ⟨min (x.1.1 i).down (a + N + ((stdSimplex.objEquiv x.2).toOrderHom i : ℕ))⟩, by
+    ⟨fun i ↦ ⟨min (x.1.val i).down (a + N + ((stdSimplex.objEquiv x.2).toOrderHom i : ℕ))⟩, by
       refine ⟨fun i j hij ↦ ?_, fun i ↦ ?_⟩
-      · have h := x.1.2.1 i j hij
+      · have h := x.1.property.1 i j hij
         have ht : ((stdSimplex.objEquiv x.2).toOrderHom i : ℕ) ≤
           (stdSimplex.objEquiv x.2).toOrderHom j :=
             (stdSimplex.objEquiv x.2).toOrderHom.monotone hij
         have hj := ((stdSimplex.objEquiv x.2).toOrderHom j).isLt
-        have h2 := x.1.2.2 j
+        have h2 := x.1.property.2 j
         push_cast at h2
         dsimp only [SimplexCategory.len_mk] at hj ⊢
         omega
-      · have h2 := x.1.2.2 i
+      · have h2 := x.1.property.2 i
         dsimp only
         omega⟩
   naturality _ _ _ := rfl
@@ -177,8 +181,8 @@ instance isWeaklyContractible_segment (a : ℤ) (N : ℕ) :
     refine .of_homotopy (x := x) (.ofEq ?_)
     ext n s
     refine funext fun i ↦ ULift.down_injective ?_
-    have := s.2.2 i
-    change a = (s.1 i).down
+    have := s.property.2 i
+    change a = (s.val i).down
     push_cast at this
     omega
   | succ N ih =>
@@ -187,37 +191,37 @@ instance isWeaklyContractible_segment (a : ℤ) (N : ℕ) :
         ⟨segmentHomotopy a N, ?_, ?_, ?_⟩ (.ofEq ?_)
       · ext n s
         refine funext fun i ↦ ULift.down_injective ?_
-        change min (s.1 i).down (a + N + ((0 : ℕ) : ℤ)) = min (s.1 i).down (a + N)
+        change min (s.val i).down (a + N + ((0 : ℕ) : ℤ)) = min (s.val i).down (a + N)
         simp
       · ext n s
         refine funext fun i ↦ ULift.down_injective ?_
-        change min (s.1 i).down (a + N + ((1 : ℕ) : ℤ)) = (s.1 i).down
-        have := (s.2.2 i).2
+        change min (s.val i).down (a + N + ((1 : ℕ) : ℤ)) = (s.val i).down
+        have := (s.property.2 i).2
         push_cast at this ⊢
         omega
       · ext n x
-        exact x.1.2.elim
+        exact x.1.property.elim
       · ext n s
         refine funext fun i ↦ ULift.down_injective ?_
-        change min (s.1 i).down (a + N) = (s.1 i).down
-        have := (s.2.2 i).2
+        change min (s.val i).down (a + N) = (s.val i).down
+        have := (s.property.2 i).2
         omega
     exact (isWeaklyContractible_iff_of_isWeakHomotopyEquivalence (segmentRetract.{u} a N)).2 ih
 
 /-- *The line is weakly contractible.* -/
 instance isWeaklyContractible_line : IsWeaklyContractible (line.{u} : SSet.{u}) := by
   refine isWeaklyContractible_iff_forall_finite_exists_comp_eq.2 fun X _ f ↦ ?_
-  let g (x : X _⦋0⦌) : ℤ := ((f.app _ x).1 0).down
+  let g (x : X _⦋0⦌) : ℤ := ((f.app _ x).val 0).down
   obtain ⟨M, hM⟩ : ∃ M : ℕ, ∀ x, |g x| ≤ M := by
     obtain ⟨M, hM⟩ := (Set.finite_range fun x ↦ (g x).natAbs).bddAbove
     refine ⟨M, fun x ↦ ?_⟩
     rw [Int.abs_eq_natAbs]
     exact_mod_cast hM ⟨x, rfl⟩
-  have h (n) (x : X.obj n) : (f.app n x).1 ∈ (segment.{u} (-M) (2 * M)).obj n := by
-    refine ⟨(f.app n x).2, fun i ↦ ?_⟩
+  have h (n) (x : X.obj n) : (f.app n x).val ∈ (segment.{u} (-M) (2 * M)).obj n := by
+    refine ⟨(f.app n x).property, fun i ↦ ?_⟩
     have e := codiscrete_app_apply (f ≫ line.ι) x i
     have h := abs_le.1 (hM (X.map (SimplexCategory.const ⦋0⦌ n.unop i).op x))
-    have e' : ((f.app n x).1 i).down = g (X.map (SimplexCategory.const ⦋0⦌ n.unop i).op x) :=
+    have e' : ((f.app n x).val i).down = g (X.map (SimplexCategory.const ⦋0⦌ n.unop i).op x) :=
       congrArg ULift.down e
     push_cast
     omega
@@ -225,7 +229,7 @@ instance isWeaklyContractible_line : IsWeaklyContractible (line.{u} : SSet.{u}) 
     { app n := TypeCat.ofHom fun x ↦ ⟨_, h n x⟩
       naturality m n φ := by
         ext x
-        exact Subtype.ext (congrArg (fun y : line.toSSet.obj n ↦ y.1)
+        exact Subtype.ext (congrArg (fun y : line.toSSet.obj n ↦ y.val)
           (ConcreteCategory.congr_hom (f.naturality φ) x)) },
     Subcomplex.homOfLE (segment_le_line _ _), rfl⟩
 

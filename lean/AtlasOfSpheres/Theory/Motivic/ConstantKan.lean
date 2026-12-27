@@ -163,6 +163,7 @@ lemma fibration_map {W : (SmFtSite 𝒮)ᵒᵖ} (f : V ⟶ W)
     rfl)
   exact (Category.assoc _ _ _).trans (Eq.trans hw (hb w))
 
+/-- The locally constant functions with values in a Kan complex form a Kan complex. -/
 instance : KanComplex ((constantSPsh k K).obj V) := by
   have := nonempty_obj (K := K)
   refine (isFibrant_iff _).2 ((SSet.modelCategoryQuillen.fibration_iff _).2 ?_)

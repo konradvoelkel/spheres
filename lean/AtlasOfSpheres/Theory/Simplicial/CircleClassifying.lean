@@ -92,8 +92,10 @@ lemma intCover_eq_iff {n : SimplexCategoryᵒᵖ} (s t : (codiscrete IntU.{u}).o
   change -(s i).down + (t i).down = -(s j).down + (t j).down ↔ _
   omega
 
+/-- `Bℤ` is a Kan complex. -/
 instance : KanComplex intBSSet.{u} := SimplicialObject.kanComplex_comp_forget_addCommGrpCat _
 
+/-- The universal cover of `Bℤ` is a Kan fibration. -/
 instance : Fibration intCover.{u} := by
   let _ : ∀ n, AddGroup ((codiscrete IntU.{u}).obj n) := fun n ↦
     inferInstanceAs (AddGroup (Fin (n.unop.len + 1) → IntU.{u}))
@@ -112,9 +114,9 @@ def unitEdge : (Δ[1] : SSet.{u}) ⟶ codiscrete IntU.{u} where
 /-- A simplex of `∂Δ[1]` is constant. -/
 lemma boundary_one_const {n : SimplexCategoryᵒᵖ} (x : (∂Δ[1] : SSet.{u}).obj n)
     (i j : Fin (n.unop.len + 1)) :
-    (stdSimplex.objEquiv x.1).toOrderHom i = (stdSimplex.objEquiv x.1).toOrderHom j := by
-  have h : ¬ Function.Surjective (stdSimplex.objEquiv x.1).toOrderHom := x.2
-  generalize (stdSimplex.objEquiv x.1).toOrderHom = f at h ⊢
+    (stdSimplex.objEquiv x.val).toOrderHom i = (stdSimplex.objEquiv x.val).toOrderHom j := by
+  have h : ¬ Function.Surjective (stdSimplex.objEquiv x.val).toOrderHom := x.property
+  generalize (stdSimplex.objEquiv x.val).toOrderHom = f at h ⊢
   change Fin (n.unop.len + 1) →o Fin 2 at f
   change ¬ Function.Surjective f at h
   by_contra hij
@@ -145,12 +147,13 @@ def circleToIntB : PtSSet.circle.{u}.right ⟶ intBSSet.{u} :=
         exact (map_zero (intB.{u}.map f).hom).symm } (by
     refine NatTrans.ext (funext fun n ↦ ?_)
     ext x
-    exact (intCover_eq_iff (unitEdge.app n x.1) (0 : Fin (n.unop.len + 1) → IntU.{u})).2
+    exact (intCover_eq_iff (unitEdge.app n x.val) (0 : Fin (n.unop.len + 1) → IntU.{u})).2
       fun i j ↦ congrArg (fun a : Fin 2 ↦ (0 : ℤ) - ((a : ℕ) : ℤ)) (boundary_one_const x i j))
 
 /-- The quotient map `Δ[1] ⟶ S¹`. -/
 def circleEdge : (Δ[1] : SSet.{u}) ⟶ PtSSet.circle.{u}.right := pushout.inl _ _
 
+/-- The map from the circle to `Bℤ` on the edge is the image of the edge of the universal cover. -/
 lemma circleEdge_circleToIntB : circleEdge.{u} ≫ circleToIntB = unitEdge ≫ intCover :=
   pushout.inl_desc _ _ _
 

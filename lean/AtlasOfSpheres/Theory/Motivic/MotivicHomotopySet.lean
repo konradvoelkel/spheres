@@ -88,6 +88,7 @@ def gmLoopSpace : ℕ → MotSpaceFtOn S → MotSpaceFtOn S
   | 0, Z => Z
   | w + 1, Z => gmLoopSpace w (gmHomotopyFiber Z)
 
+/-- The iterated `𝔾ₘ`-loops of a fibrant motivic space are fibrant. -/
 instance gmLoopSpace_isFibrant : ∀ (w : ℕ) (Z : MotSpaceFtOn S) [Z.IsFibrant],
     (gmLoopSpace w Z).IsFibrant
   | 0, _, h => h

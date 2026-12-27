@@ -219,6 +219,84 @@ theorem IsMotivicFibrant.isWeakHomotopyEquivalence_prod_of_square (hR : IsMotivi
   rw [e]
   infer_instance
 
+/-- The distinguished square of two disjoint open subschemes that cover, over representatives of the
+site. -/
+def disjointSquare {X₀ V₀ : SmFtSite.Sk S} (O : ((SmFtSite.sk S).obj X₀).obj.left.Opens)
+    [CompactSpace O.toScheme] (p₀ : (SmFtSite.sk S).obj V₀ ⟶ (SmFtSite.sk S).obj X₀)
+    [IsOpenImmersion p₀.hom.left] [IsEmpty (Limits.pullback (C := Scheme.{u}) O.ι p₀.hom.left)]
+    (hc : ∀ z, z ∈ O ∨ z ∈ Set.range p₀.hom.left) : SmFtSite.SmallDistSquare S where
+  X := X₀
+  O := O
+  V := V₀
+  p := p₀
+  isIso := by
+    set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal O.ι.opensRange.compl
+    refine (isIso_iff_isOpenImmersion_and_surjective _).2 ⟨inferInstance, ⟨fun z ↦ ?_⟩⟩
+    have hzO : I.subschemeι z ∉ O := by
+      have :=
+        (Scheme.IdealSheafData.mem_range_subschemeι_vanishingIdeal_opensRange_compl_iff
+          O.ι _).1 ⟨z, rfl⟩
+      rwa [Scheme.Opens.range_ι] at this
+    obtain ⟨y, hy⟩ : I.subschemeι z ∈ Set.range p₀.hom.left := (hc _).resolve_left fun h ↦ hzO h
+    obtain ⟨w, -, hw⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback y z hy
+    exact ⟨w, hw⟩
+  compactSpace_O := inferInstance
+  compactSpace_W := inferInstance
+
+/-- `R(X) ⟶ R(U) × R(V)` is a weak homotopy equivalence for a disjoint union `X` of `U` and `V`,
+where `X` and `V` are representatives of the site. -/
+lemma IsMotivicFibrant.isWeakHomotopyEquivalence_prod_sk (hR : IsMotivicFibrant R)
+    {X₀ V₀ : SmFtSite.Sk S} {U : SmFtSite S} (j₀ : U ⟶ (SmFtSite.sk S).obj X₀)
+    (p₀ : (SmFtSite.sk S).obj V₀ ⟶ (SmFtSite.sk S).obj X₀) [IsOpenImmersion j₀.hom.left]
+    [IsOpenImmersion p₀.hom.left] (hd : ∀ (a : U.obj.left) (b : ((SmFtSite.sk S).obj V₀).obj.left),
+      j₀.hom.left a ≠ p₀.hom.left b)
+    (hc : ∀ z, z ∈ Set.range j₀.hom.left ∨ z ∈ Set.range p₀.hom.left) :
+    IsWeakHomotopyEquivalence (prod.lift (R.map j₀.op) (R.map p₀.op)) := by
+  let O := j₀.hom.left.opensRange
+  let a₀ : U.obj.left ≅ O.toScheme := j₀.hom.left.isoOpensRange
+  have ha₀ : a₀.hom ≫ O.ι = j₀.hom.left := j₀.hom.left.isoOpensRange_hom_ι
+  have hE : IsEmpty (Limits.pullback (C := Scheme.{u}) O.ι p₀.hom.left) := by
+    refine ⟨fun z ↦ ?_⟩
+    have hz : O.ι (pullback.fst (C := Scheme.{u}) O.ι p₀.hom.left z) =
+        p₀.hom.left (pullback.snd (C := Scheme.{u}) O.ι p₀.hom.left z) := by
+      rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, pullback.condition]
+    obtain ⟨a', ha'⟩ : O.ι (pullback.fst (C := Scheme.{u}) O.ι p₀.hom.left z) ∈
+        Set.range j₀.hom.left := by
+      have h : O.ι (pullback.fst (C := Scheme.{u}) O.ι p₀.hom.left z) ∈ O := by
+        rw [← SetLike.mem_coe, ← Scheme.Opens.range_ι]
+        exact ⟨_, rfl⟩
+      exact h
+    exact hd a' _ (ha'.trans hz)
+  have hO : CompactSpace O.toScheme := a₀.schemeIsoToHomeo.compactSpace
+  let D₀ : SmFtSite.SmallDistSquare S := disjointSquare O p₀ hc
+  let D := D₀.toDistSquare
+  have hDW : IsEmpty D.W.obj.left := hE
+  have h := hR.isWeakHomotopyEquivalence_prod_of_square D fun n ↦
+    (motivicFrame S).rlp_JBase hR _ (MorphismProperty.ofHoms.mk (SmallGenIndex.square D₀ n))
+  -- comparison of the two squares
+  let a : U ≅ D.U := SmFtSite.isoMk a₀ (by
+    refine (Category.assoc a₀.hom O.ι ((SmFtSite.sk S).obj X₀).obj.hom).symm.trans ?_
+    exact (congrArg (· ≫ ((SmFtSite.sk S).obj X₀).obj.hom) ha₀).trans
+      (j₀.hom.w.trans (Category.comp_id _)))
+  have haj : a.hom ≫ D.j = j₀ := SmFtSite.hom_ext ha₀
+  let b : (SmFtSite.sk S).obj V₀ ≅ D.V := SmFtSite.isoMk (Iso.refl _)
+    ((Category.id_comp _).trans (p₀.hom.w.trans (Category.comp_id _)))
+  have hbp : b.hom ≫ D.p = p₀ := SmFtSite.hom_ext (Category.id_comp _)
+  have hK (V : SmFtSite S) : KanComplex (R.obj (op V)) := hR.kanComplex V
+  have : IsIso (R.map a.hom.op) := (R.mapIso a.op).isIso_hom
+  have : IsIso (R.map b.hom.op) := (R.mapIso b.op).isIso_hom
+  refine isWeakHomotopyEquivalence_prodLift_of_iso (𝟙 _) _ _ _ _ (R.map a.hom.op)
+    (R.map b.hom.op) ?_ ?_ h
+  · exact (Category.id_comp _).trans ((congrArg (fun t ↦ R.map t.op) haj.symm).trans
+      (R.map_comp _ _))
+  · exact (Category.id_comp _).trans ((congrArg (fun t ↦ R.map t.op) hbp.symm).trans
+      (R.map_comp _ _))
+
+/-- An isomorphism of the site is an isomorphism of schemes. -/
+lemma isIso_hom_left {A B : SmFtSite S} (e : A ≅ B) : IsIso e.hom.hom.left :=
+  ⟨e.inv.hom.left, congrArg (fun t ↦ t.hom.left) e.hom_inv_id,
+    congrArg (fun t ↦ t.hom.left) e.inv_hom_id⟩
+
 /-- *`R(X) ⟶ R(U) × R(V)` is a weak homotopy equivalence* for a motivically fibrant `R`, when `X` is
 the disjoint union of the open subschemes `U` and `V`. -/
 theorem IsMotivicFibrant.isWeakHomotopyEquivalence_prod (hR : IsMotivicFibrant R)
@@ -232,110 +310,31 @@ theorem IsMotivicFibrant.isWeakHomotopyEquivalence_prod (hR : IsMotivicFibrant R
   let V₀ : SmFtSite.Sk S := E.functor.obj V
   let x : X ≅ (SmFtSite.sk S).obj X₀ := E.unitIso.app X
   let v : V ≅ (SmFtSite.sk S).obj V₀ := E.unitIso.app V
-  have hiso {A B : SmFtSite S} (e : A ≅ B) : IsIso e.hom.hom.left :=
-    ⟨e.inv.hom.left, congrArg (fun t ↦ t.hom.left) e.hom_inv_id,
-      congrArg (fun t ↦ t.hom.left) e.inv_hom_id⟩
-  have := hiso x
-  have := hiso v
-  have := hiso v.symm
+  have := isIso_hom_left x
+  have hv : IsIso v.inv.hom.left := isIso_hom_left v.symm
   let j₀ : U ⟶ (SmFtSite.sk S).obj X₀ := j ≫ x.hom
   let p₀ : (SmFtSite.sk S).obj V₀ ⟶ (SmFtSite.sk S).obj X₀ := v.inv ≫ p ≫ x.hom
+  have hvp : v.hom ≫ p₀ = p ≫ x.hom := by simp [p₀]
   have hj₀ : IsOpenImmersion j₀.hom.left :=
     inferInstanceAs (IsOpenImmersion (j.hom.left ≫ x.hom.hom.left))
-  have hv : IsIso v.inv.hom.left := hiso v.symm
   have hp₀ : IsOpenImmersion p₀.hom.left :=
     inferInstanceAs (IsOpenImmersion (v.inv.hom.left ≫ p.hom.left ≫ x.hom.hom.left))
-  let O := j₀.hom.left.opensRange
-  let a₀ : U.obj.left ≅ O.toScheme := j₀.hom.left.isoOpensRange
-  have ha₀ : a₀.hom ≫ O.ι = j₀.hom.left := j₀.hom.left.isoOpensRange_hom_ι
   have hinj : Function.Injective x.hom.hom.left :=
     (inferInstance : IsOpenImmersion x.hom.hom.left).base_open.injective
-  have hd₀ (a : O.toScheme) (b : ((SmFtSite.sk S).obj V₀).obj.left) :
-      O.ι a ≠ p₀.hom.left b := by
-    intro h
-    obtain ⟨a', ha'⟩ : O.ι a ∈ Set.range j₀.hom.left := by
-      have : O.ι a ∈ O := by
-        rw [← SetLike.mem_coe, ← Scheme.Opens.range_ι]
-        exact ⟨a, rfl⟩
-      exact this
-    exact hd a' (v.inv.hom.left b) (hinj (ha'.trans h))
-  have hE : IsEmpty (Limits.pullback (C := Scheme.{u}) O.ι p₀.hom.left) := by
-    refine ⟨fun z ↦ hd₀ (pullback.fst (C := Scheme.{u}) O.ι p₀.hom.left z)
-      (pullback.snd (C := Scheme.{u}) O.ι p₀.hom.left z) ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, pullback.condition]
-  have hO : CompactSpace O.toScheme := a₀.schemeIsoToHomeo.compactSpace
-  let D₀ : SmFtSite.SmallDistSquare S :=
-    { X := X₀
-      O := O
-      V := V₀
-      p := p₀
-      isIso := by
-        set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal O.ι.opensRange.compl
-        refine (isIso_iff_isOpenImmersion_and_surjective _).2 ⟨inferInstance, ⟨fun z ↦ ?_⟩⟩
-        have hzO : I.subschemeι z ∉ Set.range j₀.hom.left := by
-          have :=
-            (Scheme.IdealSheafData.mem_range_subschemeι_vanishingIdeal_opensRange_compl_iff
-              O.ι _).1 ⟨z, rfl⟩
-          rw [Scheme.Opens.range_ι] at this
-          exact this
-        obtain ⟨y, hy⟩ : I.subschemeι z ∈ Set.range p₀.hom.left := by
-          have hsurj : Function.Surjective x.hom.hom.left := x.hom.hom.left.surjective
-          obtain ⟨w, hw⟩ := hsurj (I.subschemeι z)
-          rcases hc w with ⟨t, ht⟩ | ⟨t, ht⟩
-          · refine (hzO ⟨t, ?_⟩).elim
-            rw [← hw, ← ht]
-            rfl
-          · refine ⟨v.hom.hom.left t, ?_⟩
-            rw [← hw, ← ht]
-            have : v.hom ≫ p₀ = p ≫ x.hom := by simp [p₀]
-            exact congrArg (fun q : V ⟶ (SmFtSite.sk S).obj X₀ ↦ q.hom.left t) this
-        obtain ⟨w, -, hw⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback y z hy
-        exact ⟨w, hw⟩
-      compactSpace_O := hO
-      compactSpace_W := inferInstance }
-  let D := D₀.toDistSquare
-  have hDW : IsEmpty D.W.obj.left := hE
-  have h := hR.isWeakHomotopyEquivalence_prod_of_square D fun n ↦
-    (motivicFrame S).rlp_JBase hR _ (MorphismProperty.ofHoms.mk (SmallGenIndex.square D₀ n))
-  -- comparison of the two squares
-  let a : U ≅ D.U :=
-    { hom := SmFtSite.homMk a₀.hom (by
-        refine (Category.assoc a₀.hom O.ι ((SmFtSite.sk S).obj X₀).obj.hom).symm.trans ?_
-        exact (congrArg (· ≫ ((SmFtSite.sk S).obj X₀).obj.hom) ha₀).trans
-          (j₀.hom.w.trans (Category.comp_id _)))
-      inv := SmFtSite.homMk a₀.inv (by
-        refine (Iso.inv_comp_eq a₀).2 (Eq.symm ?_)
-        refine (Category.assoc a₀.hom O.ι ((SmFtSite.sk S).obj X₀).obj.hom).symm.trans ?_
-        exact (congrArg (· ≫ ((SmFtSite.sk S).obj X₀).obj.hom) ha₀).trans
-          (j₀.hom.w.trans (Category.comp_id _)))
-      hom_inv_id := SmFtSite.hom_ext a₀.hom_inv_id
-      inv_hom_id := SmFtSite.hom_ext a₀.inv_hom_id }
-  have haj : a.hom ≫ D.j = j ≫ x.hom := SmFtSite.hom_ext ha₀
-  let b : V ≅ D.V :=
-    { hom := SmFtSite.homMk v.hom.hom.left (by
-        change v.hom.hom.left ≫ p₀.hom.left ≫ _ = _
-        have h₁ : p₀.hom.left ≫ ((SmFtSite.sk S).obj X₀).obj.hom =
-          ((SmFtSite.sk S).obj V₀).obj.hom := p₀.hom.w.trans (Category.comp_id _)
-        exact (congrArg (v.hom.hom.left ≫ ·) h₁).trans (v.hom.hom.w.trans (Category.comp_id _)))
-      inv := SmFtSite.homMk v.inv.hom.left (by
-        change _ = p₀.hom.left ≫ _
-        have h₁ : p₀.hom.left ≫ ((SmFtSite.sk S).obj X₀).obj.hom =
-          ((SmFtSite.sk S).obj V₀).obj.hom := p₀.hom.w.trans (Category.comp_id _)
-        exact (v.inv.hom.w.trans (Category.comp_id _)).trans h₁.symm)
-      hom_inv_id := SmFtSite.hom_ext (congrArg (fun t ↦ t.hom.left) v.hom_inv_id)
-      inv_hom_id := SmFtSite.hom_ext (congrArg (fun t ↦ t.hom.left) v.inv_hom_id) }
-  have hbp : b.hom ≫ D.p = p ≫ x.hom := by
-    have h₁ : v.hom ≫ p₀ = p ≫ x.hom := by simp [p₀]
-    exact SmFtSite.hom_ext (congrArg (fun t ↦ t.hom.left) h₁)
+  have h := hR.isWeakHomotopyEquivalence_prod_sk j₀ p₀
+    (fun a b h ↦ hd a (v.inv.hom.left b) (hinj h)) fun z ↦ by
+      obtain ⟨w, rfl⟩ := x.hom.hom.left.surjective z
+      rcases hc w with ⟨t, rfl⟩ | ⟨t, rfl⟩
+      · exact .inl ⟨t, rfl⟩
+      · exact .inr ⟨v.hom.hom.left t,
+          congrArg (fun q : V ⟶ (SmFtSite.sk S).obj X₀ ↦ q.hom.left t) hvp⟩
   have hK (V : SmFtSite S) : KanComplex (R.obj (op V)) := hR.kanComplex V
-  have : IsIso (R.map a.hom.op) := (R.mapIso a.op).isIso_hom
-  have : IsIso (R.map b.hom.op) := (R.mapIso b.op).isIso_hom
+  have : IsIso (R.map v.hom.op) := (R.mapIso v.op).isIso_hom
   have : IsIso (R.map x.hom.op) := (R.mapIso x.op).isIso_hom
-  refine isWeakHomotopyEquivalence_prodLift_of_iso (R.map x.hom.op) _ _ _ _ (R.map a.hom.op)
-    (R.map b.hom.op) ?_ ?_ h
-  · exact (R.map_comp _ _).symm.trans ((congrArg (fun t ↦ R.map t.op) haj.symm).trans
-      (R.map_comp _ _))
-  · exact (R.map_comp _ _).symm.trans ((congrArg (fun t ↦ R.map t.op) hbp.symm).trans
+  refine isWeakHomotopyEquivalence_prodLift_of_iso (R.map x.hom.op) _ _ _ _ (𝟙 _)
+    (R.map v.hom.op) ?_ ?_ h
+  · exact (R.map_comp _ _).symm.trans (Category.comp_id _).symm
+  · exact (R.map_comp _ _).symm.trans ((congrArg (fun t ↦ R.map t.op) hvp.symm).trans
       (R.map_comp _ _))
 
 /-! ## Finite families -/
@@ -347,6 +346,91 @@ structure IsDisjointCover {ι : Type u} {X : SmFtSite S} {Y : ι → SmFtSite S}
   eq_of_eq {i i' : ι} (a : (Y i).obj.left) (b : (Y i').obj.left) :
     (j i).hom.left a = (j i').hom.left b → i = i'
   exists_eq (x : X.obj.left) : ∃ i, x ∈ Set.range (j i).hom.left
+
+/-- The union of the members of a disjoint cover other than the last: it is the disjoint union of
+them, and `X` is the disjoint union of it and of the last member. -/
+lemma IsDisjointCover.exists_union {α : Type u} [Finite α] {X : SmFtSite S}
+    {Y : Option α → SmFtSite S} {j : ∀ i, Y i ⟶ X} (h : IsDisjointCover j) :
+    ∃ (X' : SmFtSite S) (a : X' ⟶ X) (b : ∀ i, Y (some i) ⟶ X'), IsOpenImmersion a.hom.left ∧
+      IsDisjointCover b ∧ (∀ i, b i ≫ a = j (some i)) ∧
+        ∀ x, x ∈ Set.range a.hom.left ↔ ∃ i, x ∈ Set.range (j (some i)).hom.left := by
+  have ho := h.isOpenImmersion
+  -- the union of the members of the family other than the last
+  let O : X.obj.left.Opens := ⨆ i, (j (some i)).hom.left.opensRange
+  have hO (x : X.obj.left) : x ∈ O ↔ ∃ i, x ∈ Set.range (j (some i)).hom.left :=
+    TopologicalSpace.Opens.mem_iSup
+  have hcO : CompactSpace O.toScheme := by
+    refine isCompact_iff_compactSpace.1 ?_
+    have : (O : Set X.obj.left) = ⋃ i, Set.range (j (some i)).hom.left := by
+      ext x
+      rw [SetLike.mem_coe, hO, Set.mem_iUnion]
+    rw [this]
+    exact isCompact_iUnion fun i ↦ isCompact_range (j (some i)).hom.left.continuous
+  have : O.toScheme.IsSeparated := .of_hom O.ι
+  let X' : SmFtSite S := SmFtSite.mk' (O.ι ≫ X.obj.hom)
+  let a : X' ⟶ X := SmFtSite.homMk O.ι rfl
+  have ha : IsOpenImmersion a.hom.left := inferInstanceAs (IsOpenImmersion O.ι)
+  have hr (i : α) : Set.range (j (some i)).hom.left ⊆ Set.range a.hom.left := by
+    change _ ⊆ Set.range O.ι
+    rw [Scheme.Opens.range_ι]
+    exact fun x hx ↦ (hO x).2 ⟨i, hx⟩
+  let b (i : α) : Y (some i) ⟶ X' :=
+    SmFtSite.homMk (IsOpenImmersion.lift a.hom.left (j (some i)).hom.left (hr i)) (by
+      have h₁ : IsOpenImmersion.lift a.hom.left (j (some i)).hom.left (hr i) ≫ a.hom.left =
+        (j (some i)).hom.left := IsOpenImmersion.lift_fac _ _ _
+      refine Eq.trans (Category.assoc _ _ _).symm ?_
+      exact (congrArg (· ≫ X.obj.hom) h₁).trans ((j (some i)).hom.w.trans (Category.comp_id _)))
+  have hb (i : α) : b i ≫ a = j (some i) := SmFtSite.hom_ext (IsOpenImmersion.lift_fac _ _ _)
+  have hb' (i : α) (y : (Y (some i)).obj.left) :
+      a.hom.left ((b i).hom.left y) = (j (some i)).hom.left y :=
+    congrArg (fun t ↦ t.hom.left y) (hb i)
+  have hrO (x : X.obj.left) :
+      x ∈ Set.range a.hom.left ↔ ∃ i, x ∈ Set.range (j (some i)).hom.left := by
+    rw [← hO, ← SetLike.mem_coe, ← Scheme.Opens.range_ι]
+    rfl
+  refine ⟨X', a, b, ha, ?_, hb, hrO⟩
+  exact
+    { isOpenImmersion i := by
+        have : IsOpenImmersion ((b i).hom.left ≫ a.hom.left) := by
+          have e : (b i).hom.left ≫ a.hom.left = (j (some i)).hom.left :=
+            congrArg (fun t ↦ t.hom.left) (hb i)
+          rw [e]
+          exact ho _
+        exact IsOpenImmersion.of_comp _ a.hom.left
+      eq_of_eq {i i'} y z hyz := Option.some_injective _ (h.eq_of_eq y z (by
+        rw [← hb', ← hb', hyz]))
+      exists_eq x := by
+        obtain ⟨i, y, hy⟩ := (hrO _).1 ⟨x, rfl⟩
+        exact ⟨i, y, ha.base_open.injective ((hb' i y).trans hy)⟩ }
+
+/-- A product over `Option α` of Kan complexes is a Kan complex, if the product over `α` is one. -/
+lemma kanComplex_piOption {α : Type u} (Y : Option α → SSet.{u}) [KanComplex (Y none)]
+    [KanComplex (∏ᶜ fun i ↦ Y (some i))] : KanComplex (∏ᶜ Y) := by
+  have : KanComplex (⊤_ SSet.{u}) := kanComplex_of_isTerminal terminalIsTerminal
+  have h₃ : Fibration (terminal.from (∏ᶜ fun i ↦ Y (some i))) := inferInstance
+  have h₄ := (HomotopicalAlgebra.fibration_iff _).1 h₃
+  have : Fibration (Pi.π (Y) none) :=
+    (HomotopicalAlgebra.fibration_iff _).2 (MorphismProperty.of_isPullback
+      (isPullback_piOption Y) h₄)
+  exact isFibrant_of_fibration (Pi.π (Y) none)
+
+/-- On the empty scheme, `R` is weakly equivalent to the empty product. -/
+lemma IsMotivicFibrant.isWeakHomotopyEquivalence_pi_empty (hR : IsMotivicFibrant R)
+    {X : SmFtSite S} {Y : PEmpty.{u + 1} → SmFtSite S} (j : ∀ i, Y i ⟶ X)
+    (h : IsDisjointCover j) : KanComplex (∏ᶜ fun i ↦ R.obj (op (Y i))) ∧
+      IsWeakHomotopyEquivalence (Pi.lift fun i ↦ R.map (j i).op) := by
+  have hX : IsEmpty X.obj.left := ⟨fun x ↦ (h.exists_eq x).choose.elim⟩
+  have hT : IsTerminal (∏ᶜ fun i ↦ R.obj (op (Y i))) :=
+    IsTerminal.ofUniqueHom (fun _ ↦ Pi.lift fun i ↦ i.elim)
+      fun _ _ ↦ Pi.hom_ext _ _ fun i ↦ i.elim
+  refine ⟨kanComplex_of_isTerminal hT, ?_⟩
+  have h₀ := (isWeaklyContractible_iff_isWeakHomotopyEquivalence
+    (stdSimplex.isTerminalObj₀.from _)).1 (hR.isWeaklyContractible_empty X)
+  have e : (Pi.lift fun i ↦ R.map (j i).op) = stdSimplex.isTerminalObj₀.from _ ≫
+      ((stdSimplex.isTerminalObj₀ : IsTerminal (Δ[0] : SSet.{u})).uniqueUpToIso hT).hom :=
+    hT.hom_ext _ _
+  rw [e]
+  infer_instance
 
 /-- *`R(X) ⟶ ∏ R(Y i)` is a weak homotopy equivalence* for a motivically fibrant `R`, when `X` is
 the disjoint union of finitely many open subschemes `Y i`. -/
@@ -379,89 +463,23 @@ theorem IsMotivicFibrant.isWeakHomotopyEquivalence_pi (hR : IsMotivicFibrant R) 
           (limit.lift_π (Fan.mk _ fun i ↦ R.map (j (e i)).op) (Discrete.mk i)).symm)
     rw [e']
     infer_instance
-  | h_empty =>
-    intro X Y j h
-    have hX : IsEmpty X.obj.left := ⟨fun x ↦ (h.exists_eq x).choose.elim⟩
-    have hT : IsTerminal (∏ᶜ fun i ↦ R.obj (op (Y i))) :=
-      IsTerminal.ofUniqueHom (fun _ ↦ Pi.lift fun i ↦ i.elim)
-        fun _ _ ↦ Pi.hom_ext _ _ fun i ↦ i.elim
-    refine ⟨kanComplex_of_isTerminal hT, ?_⟩
-    have h₀ := (isWeaklyContractible_iff_isWeakHomotopyEquivalence
-      (stdSimplex.isTerminalObj₀.from _)).1 (hR.isWeaklyContractible_empty X)
-    have e : (Pi.lift fun i ↦ R.map (j i).op) = stdSimplex.isTerminalObj₀.from _ ≫
-        ((stdSimplex.isTerminalObj₀ : IsTerminal (Δ[0] : SSet.{u})).uniqueUpToIso hT).hom :=
-      hT.hom_ext _ _
-    rw [e]
-    infer_instance
+  | h_empty => exact fun j h ↦ hR.isWeakHomotopyEquivalence_pi_empty j h
   | @h_option α _ ih =>
     intro X Y j h
     have ho := h.isOpenImmersion
-    -- the union of the members of the family other than the last
-    let O : X.obj.left.Opens := ⨆ i, (j (some i)).hom.left.opensRange
-    have hO (x : X.obj.left) : x ∈ O ↔ ∃ i, x ∈ Set.range (j (some i)).hom.left :=
-      TopologicalSpace.Opens.mem_iSup
-    have hcO : CompactSpace O.toScheme := by
-      refine isCompact_iff_compactSpace.1 ?_
-      have : (O : Set X.obj.left) = ⋃ i, Set.range (j (some i)).hom.left := by
-        ext x
-        rw [SetLike.mem_coe, hO, Set.mem_iUnion]
-      rw [this]
-      exact isCompact_iUnion fun i ↦ isCompact_range (j (some i)).hom.left.continuous
-    have : O.toScheme.IsSeparated := .of_hom O.ι
-    let X' : SmFtSite S := SmFtSite.mk' (O.ι ≫ X.obj.hom)
-    let a : X' ⟶ X := SmFtSite.homMk O.ι rfl
-    have ha : IsOpenImmersion a.hom.left := inferInstanceAs (IsOpenImmersion O.ι)
-    have hr (i : α) : Set.range (j (some i)).hom.left ⊆ Set.range a.hom.left := by
-      change _ ⊆ Set.range O.ι
-      rw [Scheme.Opens.range_ι]
-      exact fun x hx ↦ (hO x).2 ⟨i, hx⟩
-    let b (i : α) : Y (some i) ⟶ X' :=
-      SmFtSite.homMk (IsOpenImmersion.lift a.hom.left (j (some i)).hom.left (hr i)) (by
-        have h₁ : IsOpenImmersion.lift a.hom.left (j (some i)).hom.left (hr i) ≫ a.hom.left =
-          (j (some i)).hom.left := IsOpenImmersion.lift_fac _ _ _
-        refine Eq.trans (Category.assoc _ _ _).symm ?_
-        exact (congrArg (· ≫ X.obj.hom) h₁).trans ((j (some i)).hom.w.trans (Category.comp_id _)))
-    have hb (i : α) : b i ≫ a = j (some i) := SmFtSite.hom_ext (IsOpenImmersion.lift_fac _ _ _)
-    have hb' (i : α) (y : (Y (some i)).obj.left) :
-        a.hom.left ((b i).hom.left y) = (j (some i)).hom.left y :=
-      congrArg (fun t ↦ t.hom.left y) (hb i)
-    obtain ⟨h₁, h₂⟩ := ih b
-      { isOpenImmersion i := by
-          have : IsOpenImmersion ((b i).hom.left ≫ a.hom.left) := by
-            have e : (b i).hom.left ≫ a.hom.left = (j (some i)).hom.left :=
-              congrArg (fun t ↦ t.hom.left) (hb i)
-            rw [e]
-            exact ho _
-          exact IsOpenImmersion.of_comp _ a.hom.left
-        eq_of_eq {i i'} y z hyz := Option.some_injective _ (h.eq_of_eq y z (by
-          rw [← hb', ← hb', hyz]))
-        exists_eq x := by
-          have hx : a.hom.left x ∈ O := by
-            have : a.hom.left x ∈ Set.range O.ι := ⟨x, rfl⟩
-            rwa [Scheme.Opens.range_ι] at this
-          obtain ⟨i, y, hy⟩ := (hO _).1 hx
-          exact ⟨i, y, ha.base_open.injective ((hb' i y).trans hy)⟩ }
+    obtain ⟨X', a, b, ha, hbc, hb, hr⟩ := h.exists_union
+    obtain ⟨h₁, h₂⟩ := ih b hbc
     have hp : IsWeakHomotopyEquivalence (prod.lift (R.map a.op) (R.map (j none).op)) := by
       refine hR.isWeakHomotopyEquivalence_prod a (j none) (fun y z hyz ↦ ?_) fun x ↦ ?_
-      · have hx : a.hom.left y ∈ O := by
-          have : a.hom.left y ∈ Set.range O.ι := ⟨y, rfl⟩
-          rwa [Scheme.Opens.range_ι] at this
-        obtain ⟨i, y', hy'⟩ := (hO _).1 hx
+      · obtain ⟨i, y', hy'⟩ := (hr _).1 ⟨y, rfl⟩
         exact Option.some_ne_none i (h.eq_of_eq y' z (hy'.trans hyz))
       · obtain ⟨i, hi⟩ := h.exists_eq x
         cases i with
         | none => exact Or.inr hi
-        | some i => exact Or.inl (hr i hi)
-    have hk : KanComplex (∏ᶜ fun i ↦ R.obj (op (Y i))) := by
-      have : KanComplex (⊤_ SSet.{u}) := kanComplex_of_isTerminal terminalIsTerminal
-      have h₃ : Fibration (terminal.from (∏ᶜ fun i ↦ R.obj (op (Y (some i))))) := inferInstance
-      have h₄ := (HomotopicalAlgebra.fibration_iff _).1 h₃
-      have : Fibration (Pi.π (fun i ↦ R.obj (op (Y i))) none) :=
-        (HomotopicalAlgebra.fibration_iff _).2 (MorphismProperty.of_isPullback
-          (isPullback_piOption fun i ↦ R.obj (op (Y i))) h₄)
-      exact isFibrant_of_fibration (Pi.π (fun i ↦ R.obj (op (Y i))) none)
-    refine ⟨hk, isWeakHomotopyEquivalence_piOption (Y := fun i ↦ R.obj (op (Y i))) _ (R.map a.op)
-      (fun i ↦ R.map (b i).op) (fun i ↦ ?_) hp h₂⟩
+        | some i => exact Or.inl ((hr x).2 ⟨i, hi⟩)
+    refine ⟨kanComplex_piOption fun i ↦ R.obj (op (Y i)),
+      isWeakHomotopyEquivalence_piOption (Y := fun i ↦ R.obj (op (Y i))) _ (R.map a.op)
+        (fun i ↦ R.map (b i).op) (fun i ↦ ?_) hp h₂⟩
     rw [← R.map_comp, ← op_comp, hb]
 
 end SPsh
