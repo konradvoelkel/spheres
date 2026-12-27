@@ -937,3 +937,7 @@ The checksums are the first 16 digits of SHA-256. The cited pages were read on p
 ## Log, 2026-12-27 (Claude: second reading of the motivic passages)
 
 Another session read the passages on counting lines, characteristic 2 and the motivic sign against the cited papers and recomputed the formulas. Changed after it: that all 27 lines of the Fermat cubic have $D=1$ is now proved in the text (our argument); the theorem on four lines has its hypotheses; the injectivity in degree 3 is cited as the atlas cites it elsewhere; the remark that the conjecture on weights fails over $\mathbb{C}$ rests on pp. 4 and 5 of Dugger–Dundas–Isaksen–Østvær, where $\tau\nu$ is the example.
+
+## Log, 2026-12-27 (Claude: second reading of five new texts)
+
+Two independent readers compared the essays on four-manifolds, knots, stems in physics and stretching spheres, and the section on fair division, with their sources, in the text of the files. About 30 places were changed. The main ones: in *Knots* the first of the two spectra is $\Sigma\mathbb{RP}^2\vee S^4$; in *Stems in physics* the relation of $\mathbb{Z}/16$ to free fermions is now marked as conjectural (Freed–Hopkins, Conjecture 9.70 and pp. 89–90), as is the group $\mathbb{Z}$ in the first row; in *Four-manifolds* the exceptions to the 10/8+4 bound are up to homeomorphism. The changed places were compared with the sources once more.

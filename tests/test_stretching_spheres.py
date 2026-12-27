@@ -22,7 +22,7 @@ def rows() -> list[tuple[int, int, str, list[str]]]:
 
 def test_the_table_follows_the_theorems() -> None:
     table = rows()
-    assert len(table) == 12
+    assert len(table) == 14
     for m, n, elements, answers in table:
         for k, answer in zip((3, 4, 5), answers, strict=True):
             if k > n:

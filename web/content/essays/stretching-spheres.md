@@ -22,11 +22,11 @@ In $\pi_3(S^2)=\mathbb{Z}$ the number of elements with an $L$-Lipschitz map ther
 
 The elements of finite order leave no trace in this growth. For them another measure is better. The *$k$-dilation* of a map is the largest factor by which it stretches $k$-dimensional volumes. For $k=1$ it is the Lipschitz constant. A map can stretch strongly in one direction and shrink in the others; then its 1-dilation is large and its 3-dilation may be tiny.
 
-If the 1-dilation is less than 1, the map is not onto, and so it can be contracted. Tsui and Wang proved that also a 2-dilation less than 1 makes a map contractible. For 3 this is false: there are maps $S^4\to S^3$ in the class of $\eta$ whose 3-dilation is as small as one likes [@Guth2013Areas, p. 1].
+If the 1-dilation is less than 1, the map is not onto, and so it can be contracted. Tsui and Wang proved that also a 2-dilation less than 1 makes a map $S^m\to S^n$ contractible, if $m,n\geq2$. For 3 this is false: there are maps $S^4\to S^3$ in the class of $\eta$ whose 3-dilation is as small as one likes [@Guth2013Areas, p. 1].
 
 **Theorem** (Guth) [@Guth2013Areas, Main Theorem, p. 1]. Let $m\geq4$. The nonzero element $\eta$ of $\pi_m(S^{m-1})=\mathbb{Z}/2$ has maps with arbitrarily small $k$-dilation if and only if $k>\frac{m+1}2$.
 
-One half is a construction, and it works for every class in $\pi_m(S^n)$ with $m>n$. The other half needs something that recognizes $\eta$, and here the [Steenrod squares](/notes/hopf-fibrations/) come in: if a square is nonzero on the space $S^n\cup_fD^{m+1}$, then the $k$-dilation of $f$ has a positive lower bound for every $k\leq\frac{m+1}2$. So $\eta$, $\nu$ and $\sigma$ resist being shrunk, for the same reason for which one can prove that they are not zero.
+One half is a construction, and it works for every class in $\pi_m(S^n)$ with $m>n$ and every $k>\frac{m+1}2$. The other half needs something that recognizes $\eta$, and here the [Steenrod squares](/notes/hopf-fibrations/) come in: if a square is nonzero on the space $S^n\cup_fD^{m+1}$, then the $k$-dilation of $f$ has a positive lower bound for every $k\leq\frac{m+1}2$. So $\eta$, $\nu$ and $\sigma$ resist being shrunk in these dimensions, for the same reason for which one can prove that they are not zero.
 
 ## Small groups
 
@@ -41,16 +41,18 @@ Suspensions can be shrunk further than other maps: if $\alpha$ in $\pi_m(S^n)$, 
 | $\pi_5(S^4)=\mathbb{Z}/2$ | $\eta$ | no | yes | – |
 | $\pi_6(S^4)=\mathbb{Z}/2$ | $\eta^2$ | **open** | yes | – |
 | $\pi_7(S^4)=\mathbb{Z}\oplus\mathbb{Z}/12$ | infinite order | no | no | – |
+| $\pi_7(S^4)=\mathbb{Z}\oplus\mathbb{Z}/12$ | the element of order 2 | yes | yes | – |
+| $\pi_7(S^4)=\mathbb{Z}\oplus\mathbb{Z}/12$ | the 10 other elements of finite order $>1$ | **open** | yes | – |
 | $\pi_6(S^5)=\mathbb{Z}/2$ | $\eta$ | no | yes | yes |
 | $\pi_7(S^5)=\mathbb{Z}/2$ | $\eta^2$ | **open** | yes | yes |
 | $\pi_8(S^5)=\mathbb{Z}/24$ | $12\nu=\eta^3$ | **open** | yes | yes |
-| $\pi_8(S^5)=\mathbb{Z}/24$ | other even multiples of $\nu$ | **open** | **open** | yes |
+| $\pi_8(S^5)=\mathbb{Z}/24$ | other nonzero even multiples of $\nu$ | **open** | **open** | yes |
 | $\pi_8(S^5)=\mathbb{Z}/24$ | odd multiples of $\nu$ | no | no | yes |
 
 The classes that can be shrunk in dimension $k$ form a subgroup $V_k$ of $\pi_m(S^n)$, and $V_2\subseteq V_3\subseteq\dots\subseteq V_n$ is a filtration of the homotopy group [@Guth2013Areas, p. 68]. It does not depend on the metrics. Like the filtrations by the [Adams spectral sequence](/notes/reading-an-ext-chart/) and by the [sphere of origin](/notes/from-unstable-to-stable/) it puts the elements in an order from simple to complicated, but it comes from geometry. Whether it is related to the others beyond the cases above is not known to us. The open entries are [an open problem of the atlas](/open/#problem-small_dilation_of_homotopy_classes).
 
 ## How long does a contraction take?
 
-Now let $f\colon S^m\to S^n$ be a map that can be contracted, and $L$-Lipschitz. The contraction is a map from the ball $D^{m+1}$. How much must it stretch? A construction step by step gives a tower of exponentials. Chambers, Manin and Weinberger found a contraction for which the bound is quadratic in $L$ [@ChambersManinWeinberger2018, Theorem 1.2 and Corollary 1.3, p. 2]. Berdnikov and Manin made it linear: there is a contraction with constant at most $C(L+1)$, where $C$ depends only on $m$ and $n$ [@BerdnikovManin2022, Theorem A (iii), p. 3, and the list of examples after it].
+Now let $f\colon S^m\to S^n$ be a map that can be contracted, and $L$-Lipschitz. The contraction is a map from the ball $D^{m+1}$. How much must it stretch? The usual construction step by step gives a tower of exponentials, as Gromov pointed out [@ChambersManinWeinberger2018, p. 3]. Chambers, Manin and Weinberger found a contraction for which the bound is quadratic in $L$ [@ChambersManinWeinberger2018, Theorem 1.2 and the text after it, p. 2]. Berdnikov and Manin made it linear: there is a contraction with constant at most $C(L+1)$, where $C$ depends only on $m$ and $n$ [@BerdnikovManin2022, Theorem A (iii), p. 3, and the list of examples after it].
 
-So a contractible map can be contracted without much more stretching than it has already. The constant $C$ is unknown, and the authors of the first paper expect that one must understand the homotopy groups of spheres geometrically to estimate it.
+So a contractible map can be contracted without much more stretching than it has already. Neither paper gives an estimate for its constant. For the one in the quadratic bound Chambers, Manin and Weinberger expect that this needs a geometric understanding of the homotopy groups of spheres [@ChambersManinWeinberger2018, p. 3].
