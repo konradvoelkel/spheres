@@ -31708,7 +31708,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        The theorems cited were read at the places given. Several programs that were written apart, for steps (1) and (3), found the groups; readers with programs of their own, who tried to refute them, found them again, and the few that no second program reaches were done by hand. The first reader's program, given only the stable stems, reproduces 408 known unstable groups in the stems 1 to 32 and 86 in the stems 33 to 50, none wrong. All of these share Baer's data, from a program by the author of an unrefereed preprint. A further reader computed the Ext groups and the maps again and replayed the proofs of the differentials in these stems: no error that touches an order was found. One differential, entered by hand, stays without a proof; the note of each group that rest on it says so.
+        The theorems cited were read at the places given. Several programs that were written apart, for steps (1) and (3), found the groups; readers with programs of their own, who tried to refute them, found them again, and the few that no second program reaches were done by hand. The first reader's program, given only the stable stems, reproduces 408 known unstable groups in the stems 1 to 32 and 86 in the stems 33 to 50, none wrong. All of these share Baer's data, from a program by the author of an unrefereed preprint. A further reader computed the Ext groups and the maps again and replayed the proofs of the differentials in these stems: no error that touches an order was found. The one differential among those used that is entered by hand there without a proof, $d_3$ in the 46-stem of $S^{10}$, follows from the products (`research/unstable-groups-plan.md` §10).
     added: '2026-12-27'
     cells:
       - {target: {n: 10}, source: {i: 43}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}, note: 'Baer: order between $2^{4}$ and $2^{5}$; the exact sequences leave $2^{5}$'}
@@ -31756,7 +31756,7 @@ tables:
       - {target: {n: 9}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
       - {target: {n: 11}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
       - {target: {n: 13}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
-      - {target: {n: 14}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/4 + Z/8'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
+      - {target: {n: 14}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/4 + Z/8'}}
       - {target: {n: 15}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^3 + (Z/8)^2'}, note: 'Baer: order between $2^{7}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
       - {target: {n: 18}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^2 + Z/4 + (Z/8)^2'}}
       - {target: {n: 22}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
@@ -31942,7 +31942,7 @@ tables:
       - {target: {n: 37}, source: {i: 81}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
       - {target: {n: 2}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
       - {target: {n: 5}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
-      - {target: {n: 8}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: '(Z/2)^6 + Z/8 + Z/16'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
+      - {target: {n: 8}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: '(Z/2)^6 + Z/8 + Z/16'}}
       - {target: {n: 15}, source: {i: 60}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
       - {target: {n: 16}, source: {i: 61}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/16', plain: '(Z/2)^5 + Z/16'}}
       - {target: {n: 17}, source: {i: 62}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/16', plain: '(Z/2)^4 + Z/16'}}
@@ -31965,8 +31965,8 @@ tables:
       - {target: {n: 5}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
       - {target: {n: 6}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}, note: 'Baer: order between $2^{4}$ and $2^{5}$; the exact sequences leave $2^{5}$'}
       - {target: {n: 7}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
-      - {target: {n: 8}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: '(Z/2)^8 + Z/8 + Z/16'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
-      - {target: {n: 28}, source: {i: 74}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/64', plain: '(Z/2)^6 + Z/4 + Z/64'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
+      - {target: {n: 8}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: '(Z/2)^8 + Z/8 + Z/16'}}
+      - {target: {n: 28}, source: {i: 74}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/64', plain: '(Z/2)^6 + Z/4 + Z/64'}}
       - {target: {n: 29}, source: {i: 75}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/32', plain: '(Z/2)^5 + Z/32'}}
       - {target: {n: 33}, source: {i: 79}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/32', plain: '(Z/2)^6 + Z/32'}, note: 'Baer: order between $2^{9}$ and $2^{11}$; the exact sequences leave $2^{11}$'}
       - {target: {n: 34}, source: {i: 80}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/32', plain: '(Z/2)^4 + Z/32'}, note: 'Baer: order between $2^{8}$ and $2^{9}$; the exact sequences leave $2^{9}$'}
@@ -31976,13 +31976,13 @@ tables:
       - {target: {n: 41}, source: {i: 87}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/16', plain: '(Z/2)^5 + Z/16'}}
       - {target: {n: 4}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
       - {target: {n: 5}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}}
-      - {target: {n: 9}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/16', plain: '(Z/2)^4 + (Z/4)^2 + Z/16'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
-      - {target: {n: 22}, source: {i: 69}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/32', plain: '(Z/2)^6 + (Z/4)^2 + Z/32'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
-      - {target: {n: 23}, source: {i: 70}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^8 + Z/4 + Z/32'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
-      - {target: {n: 25}, source: {i: 72}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^8 + Z/4 + Z/32'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
-      - {target: {n: 26}, source: {i: 73}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^5 + Z/4 + Z/32'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
-      - {target: {n: 27}, source: {i: 74}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^4 + Z/4 + Z/32'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
-      - {target: {n: 28}, source: {i: 75}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/32', plain: '(Z/2)^4 + (Z/4)^2 + Z/32'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
+      - {target: {n: 9}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/16', plain: '(Z/2)^4 + (Z/4)^2 + Z/16'}}
+      - {target: {n: 22}, source: {i: 69}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/32', plain: '(Z/2)^6 + (Z/4)^2 + Z/32'}}
+      - {target: {n: 23}, source: {i: 70}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^8 + Z/4 + Z/32'}}
+      - {target: {n: 25}, source: {i: 72}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^8 + Z/4 + Z/32'}}
+      - {target: {n: 26}, source: {i: 73}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^5 + Z/4 + Z/32'}}
+      - {target: {n: 27}, source: {i: 74}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^4 + Z/4 + Z/32'}}
+      - {target: {n: 28}, source: {i: 75}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/32', plain: '(Z/2)^4 + (Z/4)^2 + Z/32'}}
       - {target: {n: 29}, source: {i: 76}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^4 + Z/4 + Z/32'}}
       - {target: {n: 35}, source: {i: 82}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^4 + Z/4 + Z/32'}, note: 'Baer: order between $2^{10}$ and $2^{11}$; the exact sequences leave $2^{11}$'}
       - {target: {n: 36}, source: {i: 83}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: '(Z/2)^4 + Z/4 + Z/32'}, note: 'Baer: order between $2^{10}$ and $2^{11}$; the exact sequences leave $2^{11}$'}
@@ -32097,7 +32097,7 @@ tables:
       - {target: {n: 21}, source: {i: 65}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
       - {target: {n: 30}, source: {i: 74}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/32', plain: 'Z/8 + Z/32'}}
       - {target: {n: 34}, source: {i: 78}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
-      - {target: {n: 9}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}, note: 'rests on a differential that is entered by hand in the data and not proved there, $d_3$ in the 46-stem of $S^{10}$'}
+      - {target: {n: 9}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}}
       - {target: {n: 3}, source: {i: 48}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: 'Z/2 + Z/4'}}
       - {target: {n: 2}, source: {i: 48}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: 'Z/2 + Z/4'}}
       - {target: {n: 37}, source: {i: 86}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
