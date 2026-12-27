@@ -615,7 +615,7 @@ test("phones, the concept map, open problems first, the start cell, new notes, a
   expect(await svg.text()).toContain('<svg xmlns="http://www.w3.org/2000/svg"');
   // every atlas has a box on both pictures; the floors stand on /maps/ only, and as a file (SPEC §13.55)
   for (const picture of ["figure.concept-map", "figure.floor-map"])
-    await expect(page.locator(`${picture} svg a.cm-node`)).toHaveCount(21);
+    await expect(page.locator(`${picture} svg a.cm-node`)).toHaveCount(22);
   await expect(page.locator("figure.floor-map svg")).toContainText("with involution");
   for (const href of await page.locator("figure.concept-map a.cm-lab").evaluateAll((as) => as.map((a) => a.getAttribute("href"))))
     if (href.startsWith("/maps/#")) await expect(page.locator(href.slice("/maps/".length))).toHaveCount(1);

@@ -1228,12 +1228,17 @@ def _bind(
 # for even n, and the stem 0
 FINITE_STEM = re.compile(r"StableStem ([1-9]\d*)")
 FINITE_PI = re.compile(r"Additive \(SpherePi (\d+) (\d+)\)")
+# Sp(n) is rationally the product of the spheres S^3, S^7, ..., S^(4n - 1)
+FINITE_SP = re.compile(r"Additive \(CompactSpPi (\d+) (\d+)\)")
 
 
 def _is_finite_cell(cell: str) -> bool:
     """Whether the classical cell (Lean, with numbers as indices) is a finite group, by Serre's theorem."""
     if FINITE_STEM.fullmatch(cell):
         return True
+    if m := FINITE_SP.fullmatch(cell):
+        n, i = int(m[1]), int(m[2])
+        return i % 4 != 3 or i > 4 * n - 1
     m = FINITE_PI.fullmatch(cell)
     if not m:
         return False
