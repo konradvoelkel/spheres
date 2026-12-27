@@ -117,6 +117,18 @@ def test_a_sheaf_with_an_index_is_read_with_it() -> None:
     )
 
 
+def test_a_cell_of_a_family_of_sheaves_carries_its_own_index() -> None:
+    cands = {
+        c.key: c for c in Atlas(minimal()).candidates() if c.origin_id == "line"
+    }
+    at = cell_key({"p": 5, "q": 3}, {"a": 3, "b": 1})
+    assert (cands[at].plain, cands[at].n) == ("K^MW_2", 2)
+    assert cands[at].term == T.Sym("KMW", (2,))
+    # in degree 0 the sheaf has a name of its own, without an index
+    zero = cell_key({"p": 5, "q": 3}, {"a": 5, "b": 3})
+    assert (cands[zero].plain, cands[zero].term) == ("GW", T.Sym("GW"))
+
+
 def test_an_evaluation_holds_only_for_the_degrees_it_names() -> None:
     d = minimal()
     d["vocabularies"]["sheaves"][0]["evaluations"] = [

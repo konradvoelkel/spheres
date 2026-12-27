@@ -42,7 +42,7 @@ export function refBibtex(r) {
     add("pages", r.pages ? r.pages.replace("–", "--") : "");
   }
   if (r.type === "book") {
-    add(r.venue && /notes|series/i.test(r.venue) ? "series" : "publisher", bibText(r.venue));
+    if (r.venue) add(/notes|series/i.test(r.venue) ? "series" : "publisher", bibText(r.venue));
     add("volume", r.volume);
   }
   if (r.type === "incollection") {

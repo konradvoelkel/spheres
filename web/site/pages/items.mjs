@@ -2,6 +2,7 @@
 import { generatorsLine, lieGroupLine } from "../elements.mjs";
 import { leanAnchor, leanDefAnchor, proofLabel, proofShort } from "../../lib/lean.mjs";
 import { esc, inline, tex } from "../../lib/md.mjs";
+import { templateTex } from "../../lib/raw-formula.mjs";
 import { asciiTex } from "../../lib/groups.mjs";
 import { isSphereAtlas, isSpectra } from "../../lib/signs.mjs";
 import { ORIGIN } from "../config.mjs";
@@ -247,7 +248,7 @@ for (const f of B.families) {
     `<dt>Base</dt><dd>${baseFacts(f)}</dd>` +
     (f.value.bounds
       ? `<dt>Known on each cell</dt><dd>${boundsHtml(f.value.bounds, f.id, true)}` +
-        (/@\{/.test(JSON.stringify([f.value.bounds.contains, f.value.bounds.surjects_onto]))
+        ([...(f.value.bounds.contains || []), ...(f.value.bounds.surjects_onto || [])].some((x) => templateTex(x) === null)
           ? ' <span class="legend">(@{…} is evaluated per cell; the drawer shows the result)</span>'
           : "") +
         "</dd>"
