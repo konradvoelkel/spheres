@@ -278,3 +278,28 @@ Ours and unrefereed; at 2. $P^m$ is the real projective space, $P\colon\pi^s_s\t
 **Not read:** Snaith and Kuhn, whom Mahowald cites for the maps. $KO_*(P^n)$ was computed again; $\psi^3$ on it is from memory (Adams, Vector fields on spheres).
 
 **Left over** with one group from one program only: $(24,39)$, $(26,39)$, $(18,41)$, $(20,43)$, $(22,45)$, $(26,46)$. With two groups left: $(23,38)$, $(24,38)$, $(18,40)$, $(21,47)$.
+
+## 14. Elements of order 8 and 16 from J (2026-12-27)
+
+Ours and unrefereed; at 2. $J$ is the fibre of $\psi^3-1$ on $KO$, and $v\colon\pi_{n+s}(S^n)\to J_s(P^{n-1})$ comes from Mahowald's map $\Omega^nS^n\to QP^{n-1}$ (§13); it is compatible with $E$ and with $H$. Here $s>n$.
+
+**Rule.** Let $2^e$ kill $J_s(P^{n-1})$, and let $D\in\pi_{n+s}(S^n)$ have order exactly $2^e$ with $v(D)$ of order $2^e$. If the group has an element $y$ of order at least $2^{e+1}$, then it contains $\mathbb{Z}/2^{e+1}\oplus\mathbb{Z}/2^e$.
+
+*Proof.* $v$ is 0 on the element of order 2 in $\langle y\rangle$, since that is a multiple of $2^ey$, and not on the one in $\langle D\rangle$. So the two cyclic groups meet in 0. ∎
+
+**The exponent.** For $s\equiv6$ mod 8, $KO_s(P^m)=0$ and $J_s$ is a quotient of $KO_{s+1}$: exponent 16 in the stem 38 and, for $m\le10$, in the stem 46. For $s\equiv2$ mod 8, $J_s$ is an extension of $KO_s(P^m)=\mathbb{Z}/2$ by $\mathbb{Z}/8$, which splits: the generator comes from the bottom cell, where it lifts to an element of order 2. So the exponent is 8. For $m=15$ the top cell splits off and adds $J_{s-15}(S^0)$. The table on p. 98 of Mahowald's paper is not used.
+
+**The element $D$.** It lies at the foot of the tower of $h_0$ in high filtration.
+
+- *Value.* On $S^5$ to $S^7$ take $\nu_n\circ\rho_{39}$, on $S^9$ to $S^{12}$ $\sigma_n\circ\rho_{31}$ and $\sigma_n\circ\rho_{39}$, on $S^{8k+1}$ in the stems 34, 42, 50 the suspension of an element whose $H$ generates the image of $J$. From sphere to sphere the tower continues by $E$ and $h_0$, and $KO_{s+1}(P^{p-1})\to KO_{s+1}(P^p)$ is an isomorphism or has index 2 in the same places. So $v(D)$ generates the cyclic summand of order $2^e$.
+- *Order.* $8\nu_n=0$ for $n\ge5$ and $16\sigma_n=0$ for $n\ge9$. In the other cases with $s\equiv2$ mod 8, $8D$ could only be the stable class $\eta\circ\mu$, whose value in $KO_s$ is not 0, while $v(8D)=0$.
+- *Survival.* If a later differential hit the tower, $2^{e-1}D$ would lie in the filtration of $\eta\circ\mu$ or be 0, against its value.
+
+**Four groups need more.**
+
+- *$(16,34)$, $(16,42)$.* Let $y$ have order 16. $S^{17}$ has exponent 8 there, so $8y=P(w)$, and $H(8y)=0$ gives $2w=0$. $v(8y)=0$. If the $e$-invariant of $w$ is not 0, compare with $D'=E(4D)$, $D$ on $S^{15}$: it dies on $S^{17}$, so $D'=P(w')$ with $w'$ of the same $e$-invariant, and $v(P(w))=v(D')\ne0$, a contradiction. If it is 0 and $w\ne0$, the filtrations of $8y$ and $P(w)$ differ.
+- *$(22,38)$.* If $y$ had order 32, $16y$ would lie in filtration 8 or more, where $v$ is injective; but $v(16y)=0$.
+- *$(14,38)$.* The programs leave a second group, $\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$. On $S^{15}$ a multiple of 4 is detected in filtration 11, and it is $4E^2(z)$ with $z$ on $S^{13}$; so $4E(z)$ on $S^{14}$ is not in the tower, and the multiples of 4 are not cyclic.
+- *$(11,47)$.* $J_{47}(P^{10})=\mathbb{Z}/16$, so stably $16y$ is not the element of order 2 in the image of $J$, because $Q S^0\to QP^\infty\to QS^0$ is an equivalence (Kahn–Priddy; from memory, not read). An element $t$ of order 16 with $8t$ stably that element would be $16y=8t$ if $y$ had order 32.
+
+**Two readings.** Two further instances of Claude read the rule without sight of each other. Both found it right; one supplied the order and the value of $D$, which the first version stated without proof, and replaced the element $D$ on $S^7$.
