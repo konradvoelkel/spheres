@@ -20,12 +20,14 @@ hypothesis the tower of the image of $`J` does not count, and one more tower is 
 
 ## Generality
 
-Any stem, any lists; the prime is $`2`. The multiplications by $`2` inside the image of $`J` are not
-needed: the $`e`-invariant shows that it is cyclic.
+Any stem, any lists; the prime is $`2`. Of the $`e`-invariant only this is used: it is a homomorphism
+to a cyclic group of the right order and not zero on the element of the highest filtration. That it
+is injective on the image of $`J` is proved (`JTable.e_injective`).
 
 ## References
 
 * J. F. Adams, _On the groups $`J(X)`, IV_, Theorems 1.5 and 1.6.
+* D. C. Ravenel, _Complex cobordism and stable homotopy groups of spheres_, 2nd ed., Theorem 3.4.16.
 -/
 
 noncomputable section
@@ -57,6 +59,59 @@ theorem nonempty_addEquiv_of_retraction {G C : Type*} [AddCommGroup G] [AddCommG
     · rw [hf]
       exact sub_add_cancel _ _
 
+/-- A subgroup of order $`2^{n + 1}` with an element $`z` such that $`2^nz \neq 0` is cyclic, and a
+homomorphism that is not zero on $`2^nz` is injective on it. -/
+theorem eq_zero_of_top {G C : Type*} [AddCommGroup G] [AddCommGroup C] {e : G →+ C}
+    {A : AddSubgroup G} {n : ℕ} (hA : Nat.card A = 2 ^ (n + 1)) {z : G} (hz : z ∈ A)
+    (h : 2 ^ n • z ≠ 0) (he : e (2 ^ n • z) = 0 → 2 ^ n • z = 0) :
+    ∀ y ∈ A, e y = 0 → y = 0 := by
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have hzero : 2 ^ (n + 1) • z = 0 := by
+    have h1 := card_nsmul_eq_zero' (x := (⟨z, hz⟩ : A))
+    rw [hA] at h1
+    exact congrArg Subtype.val h1
+  have ho : addOrderOf z = 2 ^ (n + 1) := addOrderOf_eq_prime_pow h hzero
+  have hez : addOrderOf (e z) = 2 ^ (n + 1) := by
+    refine addOrderOf_eq_prime_pow (fun h1 ↦ h (he ?_)) ?_
+    · rw [map_nsmul, h1]
+    · rw [← map_nsmul, hzero, map_zero]
+  have : Finite A := Nat.finite_of_card_ne_zero (by rw [hA]; positivity)
+  have hgen : AddSubgroup.zmultiples z = A :=
+    AddSubgroup.eq_of_le_of_card_ge (AddSubgroup.zmultiples_le_of_mem hz)
+      (by rw [hA, Nat.card_zmultiples, ho])
+  intro y hy hy0
+  rw [← hgen] at hy
+  obtain ⟨m, rfl⟩ := AddSubgroup.mem_zmultiples_iff.1 hy
+  rw [map_zsmul, ← addOrderOf_dvd_iff_zsmul_eq_zero, hez] at hy0
+  rwa [← addOrderOf_dvd_iff_zsmul_eq_zero, ho]
+
+/-- *A tower that fills a stage of the filtration.* A homomorphism that is not zero on the elements of
+the last filtration is injective on the stage.
+
+Proof: let $`z` be the element at the bottom. Then $`2^{n + 1}z` is in the last filtration and not
+zero, so `eq_zero_of_top` applies. -/
+theorem FiniteFiltration.Tower.eq_zero_of_top {G C : Type*} [AddCommGroup G] [AddCommGroup C]
+    {F : FiniteFiltration G} {L : List (ℤ × ℤ)} (t : F.Tower L) (hL : FiniteFiltration.IsTower L)
+    (h2 : ∀ s, ∀ x ∈ F.stage s, 2 • x ∈ F.stage (s + 1)) {n : ℕ} (hlen : L.length = n + 1) {a : ℤ}
+    (ha : ∀ hk : 0 < L.length, L[0].1 = a) (hcard : Nat.card (F.stage a) = 2 ^ (n + 2))
+    {e : G →+ C} (he : ∀ y ∈ F.stage (a + (n + 1 : ℕ)), e y = 0 → y = 0) :
+    ∀ y ∈ F.stage a, e y = 0 → y = 0 := by
+  have hpos : 0 < L.length := by lia
+  have hmem : t.z 0 ∈ F.stage a := ha hpos ▸ t.mem 0 hpos
+  have hne := t.pow_nsmul_ne_zero hL (List.length_pos_iff.1 hpos) h2
+  rw [hlen] at hne
+  have hup : ∀ k : ℕ, 2 ^ k • t.z 0 ∈ F.stage (a + k) := by
+    intro k
+    induction k with
+    | zero => simpa using hmem
+    | succ k ih =>
+      have h1 := h2 _ _ ih
+      rw [pow_succ, mul_nsmul]
+      convert h1 using 2
+      push_cast
+      ring
+  exact Conditional.eq_zero_of_top hcard hmem hne (he _ (hup (n + 1)))
+
 /-- *The lists for a stem with the image of $`J`.* The doubles are those outside the image. -/
 structure JTable extends TopCellTable where
   /-- The filtration in which the image of $`J` begins. -/
@@ -70,10 +125,10 @@ variable (T : JTable)
 
 /-- *The lines make sense, and the image of $`J` has the length that the lines say.* -/
 def SoundJ : Prop :=
-  T.Sound ∧ T.start ≤ 200 ∧
+  T.Sound ∧ T.start ≤ 200 ∧ 2 ≤ T.length ∧
     T.permanents = T.rows.countP (fun x ↦ x.2 = .permanent ∧ x.1 < (T.start : ℤ)) + T.length
 
-instance : Decidable T.SoundJ := inferInstanceAs (Decidable (_ ∧ _ ∧ _))
+instance : Decidable T.SoundJ := inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))
 
 /-- *The lists fit together*; `decide` checks it. -/
 def Fits : Prop :=
@@ -95,13 +150,25 @@ def IsTower : Prop :=
 
 instance : Decidable T.IsTower := inferInstanceAs (Decidable (List.IsChain _ _))
 
-/-- *The lines and the filtrations from the top cell are right for the group $`G`*, and the
-$`e`-invariant is injective on the image of $`J`. -/
+/-- The multiplications by $`2` in the image of $`J`: from each filtration to the next. -/
+def steps : List (ℤ × ℤ) :=
+  (List.range (T.length - 1)).map fun k : ℕ ↦ ((T.start : ℤ) + (k : ℤ), 1)
+
+lemma isTower_steps : FiniteFiltration.IsTower T.steps := by
+  refine List.isChain_iff_getElem.2 fun k hk ↦ ?_
+  simp only [steps, List.getElem_map, List.getElem_range, and_true]
+  push_cast
+  ring
+
+/-- *The lines and the filtrations from the top cell are right for the group $`G`*, and so are the
+multiplications by $`2` in the image of $`J`; the $`e`-invariant is not zero at its top. -/
 structure Splitting (G : Type*) [AddCommGroup G] extends T.toTopCellTable.Lifts G where
   /-- The $`e`-invariant (standard). -/
   e : S.Group →+ ZMod (2 ^ T.length)
-  /-- *The $`e`-invariant is injective on the elements of the highest filtrations* (standard). -/
-  e_injective : ∀ y ∈ (filtration finite_S).stage T.start, e y = 0 → y = 0
+  /-- *The $`e`-invariant is not zero on the element of the highest filtration* (standard). -/
+  e_top : ∀ y ∈ (filtration finite_S).stage (T.start + T.length - 1), e y = 0 → y = 0
+  /-- *The multiplications by $`2` in the image of $`J`* (table). -/
+  jTower : (filtration finite_S).Tower T.steps
 
 /-- *All lists are right for the group $`G`.* -/
 structure Hypotheses (G : Type*) [AddCommGroup G] extends T.Splitting G where
@@ -114,7 +181,7 @@ variable {T} {G : Type*} [AddCommGroup G]
 lemma card_stage (h : T.SoundJ) (H : T.Splitting G) :
     Nat.card ((filtration H.finite_S).stage T.start) = 2 ^ T.length := by
   have h1 := (filtration H.finite_S).card_eq_prod_mul ⊤ T.start
-  rw [AddSubgroup.card_top, TopCellTable.card_eq h.1 H.toLifts, top_inf_eq, h.2.2,
+  rw [AddSubgroup.card_top, TopCellTable.card_eq h.1 H.toLifts, top_inf_eq, h.2.2.2,
     pow_add] at h1
   have h2 : ∏ s ∈ Finset.range T.start, Nat.card ((filtration H.finite_S).classes ⊤ s) =
       2 ^ T.rows.countP (fun x ↦ x.2 = .permanent ∧ x.1 < (T.start : ℤ)) := by
@@ -159,13 +226,32 @@ lemma two_nsmul_mem (h : T.SoundJ) (H : T.Splitting G) {s : ℤ} (hs : T.LiftsAb
         exact h5
   exact fun g hg ↦ key (T.start - s).toNat (s + 1) (by lia) (by lia) g hg
 
+/-- *The $`e`-invariant is injective on the image of $`J`.*
+
+Proof: let $`z` be the element at the bottom of the tower and $`2^k` the order of the image of
+$`J`. Then $`2^{k - 1}z` is in the highest filtration and not zero, so $`z` has order $`2^k` and
+generates, and $`e(z)` has order $`2^k` too. -/
+lemma e_injective (h : T.SoundJ) (H : T.Splitting G) :
+    ∀ y ∈ (filtration H.finite_S).stage T.start, H.e y = 0 → y = 0 := by
+  obtain ⟨n, hn⟩ : ∃ n, T.length = n + 2 := ⟨T.length - 2, by have := h.2.2.1; lia⟩
+  have hcard := card_stage h H
+  have htop := H.e_top
+  have hlen : T.steps.length = n + 1 := by
+    rw [steps, List.length_map, List.length_range, hn]
+    rfl
+  have hfirst : ∀ hk : 0 < T.steps.length, T.steps[0].1 = T.start := fun hk ↦ by simp [steps]
+  rw [hn] at hcard
+  have hs : (T.start : ℤ) + T.length - 1 = T.start + (n + 1 : ℕ) := by lia
+  rw [hs] at htop
+  exact H.jTower.eq_zero_of_top T.isTower_steps H.raises hlen hfirst hcard htop
+
 /-- The $`e`-invariant is bijective on the image of $`J`. -/
 lemma bijective_e (h : T.SoundJ) (H : T.Splitting G) : Function.Bijective
     (H.e.comp ((filtration H.finite_S).stage T.start).subtype) := by
   have hinj : Function.Injective
       (H.e.comp ((filtration H.finite_S).stage T.start).subtype) := by
     rw [injective_iff_map_eq_zero]
-    exact fun y hy ↦ Subtype.ext (H.e_injective y y.2 hy)
+    exact fun y hy ↦ Subtype.ext (e_injective h H y y.2 hy)
   have : Finite ((filtration H.finite_S).stage T.start) :=
     Nat.finite_of_card_ne_zero (by rw [card_stage h H]; positivity)
   exact (Nat.bijective_iff_injective_and_card _).2
@@ -221,7 +307,8 @@ theorem nonempty_addEquiv (h : T.Fits) (ht : T.IsTower)
         exact H.raises _ g hg
       · exact (filtration H.finite_S).antitone (h.2.2 _ (List.getElem_mem _))
           (two_nsmul_mem h.1 H.toSplitting h8 g hg)
-  obtain ⟨z, hz⟩ := H.tower.exists_not_mem hlink h0
+  have hz := H.tower.pow_nsmul_not_mem hlink h0
+  set z := H.tower.z 0
   obtain ⟨j, hj⟩ := hbij.2 (H.e z)
   have hx : z - (j : H.S.Group) ∈ H.e.ker := by
     rw [AddMonoidHom.mem_ker, map_sub, sub_eq_zero]

@@ -66,7 +66,7 @@ theorem exists_model_jTable47 :
       coord := by decide +kernel
       source := by decide +kernel
       target := by decide +kernel
-      len := by decide +kernel
+      image := by decide +kernel
       below_start := by decide +kernel }⟩
 
 /-- *Conditional*: the 2-primary stem $`47`, if the hypotheses hold. -/
@@ -104,7 +104,7 @@ theorem exists_model_jTable51 :
       coord := by decide +kernel
       source := by decide +kernel
       target := by decide +kernel
-      len := by decide +kernel
+      image := by decide +kernel
       below_start := by decide +kernel }⟩
 
 /-- *Conditional*: the 2-primary stem $`51`, if the hypotheses hold. -/
@@ -160,7 +160,7 @@ theorem exists_model_jTable63 :
       coord := by decide +kernel
       source := by decide +kernel
       target := by decide +kernel
-      len := by decide +kernel
+      image := by decide +kernel
       below_start := by decide +kernel }⟩
 
 /-- *Conditional*: the 2-primary stem $`63`, if the hypotheses hold. -/
@@ -202,7 +202,7 @@ theorem exists_model_jTable67 :
       coord := by decide +kernel
       source := by decide +kernel
       target := by decide +kernel
-      len := by decide +kernel
+      image := by decide +kernel
       below_start := by decide +kernel }⟩
 
 /-- *Conditional*: the 2-primary stem $`67`, if the hypotheses hold. -/
@@ -245,7 +245,7 @@ theorem exists_model_jTable83 :
       coord := by decide +kernel
       source := by decide +kernel
       target := by decide +kernel
-      len := by decide +kernel
+      image := by decide +kernel
       below_start := by decide +kernel }⟩
 
 /-- *Conditional*: the 2-primary stem $`83`, if the hypotheses hold. -/
@@ -303,7 +303,7 @@ theorem exists_model_jTable87 :
       coord := by decide +kernel
       source := by decide +kernel
       target := by decide +kernel
-      len := by decide +kernel
+      image := by decide +kernel
       below_start := by decide +kernel }⟩
 
 /-- *Conditional*: the 2-primary stem $`87`, if the hypotheses hold. -/
@@ -367,7 +367,7 @@ theorem exists_model_jTable95 :
       coord := by decide +kernel
       source := by decide +kernel
       target := by decide +kernel
-      len := by decide +kernel
+      image := by decide +kernel
       below_start := by decide +kernel }).map (·.toSplitting)⟩
 
 /-- *Conditional*: the 2-primary stem $`95` is $`K \oplus \mathbb{Z}/64` with $`|K| = 2^{10}` and

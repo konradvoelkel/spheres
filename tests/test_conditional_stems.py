@@ -1393,7 +1393,7 @@ def test_the_lists_with_the_image_of_j_are_in_the_data_set(n: int) -> None:
         for (cell, m, s, _), (_, level) in two.items()
         if (cell, m) == ("2", n) and level > 5000
     }
-    # the image of J is one tower in the table too; Lean does not use it
+    # the image of J is one tower (`JTable.steps`)
     assert {x for x in steps if x[0] >= start} == {
         (s, 1) for s in range(start, start + length - 1)
     }
@@ -1527,7 +1527,8 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         "table98Seven",
         *(f"table{n}" for n in TOP_CELL),
         *(f"jTable{n}" for n in J_STEMS),
-        "Splitting.e_injective",
+        "Splitting.e_top",
+        "Splitting.jTower",
         "mapTable66",
         "mapTable72",
     } <= cards
