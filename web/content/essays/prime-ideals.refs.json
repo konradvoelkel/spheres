@@ -1,0 +1,65 @@
+[
+  {
+    "id": "BalmerSanders2017",
+    "authors": [
+      "Paul Balmer",
+      "Beren Sanders"
+    ],
+    "title": "The spectrum of the equivariant stable homotopy category of a finite group",
+    "year": 2017,
+    "arxiv": "1508.03969",
+    "venue": "Inventiones Mathematicae",
+    "read": "Read as arXiv v2, whose pages are cited: pp. 1–5."
+  },
+  {
+    "id": "Balmer2020Guide",
+    "authors": [
+      "Paul Balmer"
+    ],
+    "title": "A guide to tensor-triangular classification",
+    "year": 2020,
+    "arxiv": "1912.08963",
+    "venue": "Handbook of Homotopy Theory",
+    "read": "Read as the arXiv version, whose pages are cited: pp. 5 and 6."
+  },
+  {
+    "id": "BarthelHausmannNaumannNikolausNoelStapleton2019",
+    "authors": [
+      "Tobias Barthel",
+      "Markus Hausmann",
+      "Niko Naumann",
+      "Thomas Nikolaus",
+      "Justin Noel",
+      "Nathaniel Stapleton"
+    ],
+    "title": "The Balmer spectrum of the equivariant homotopy category of a finite abelian group",
+    "year": 2019,
+    "arxiv": "1709.04828",
+    "venue": "Inventiones Mathematicae",
+    "read": "Read as the arXiv version, whose pages are cited: pp. 3 and 5."
+  },
+  {
+    "id": "HellerOrmsby2018",
+    "authors": [
+      "Jeremiah Heller",
+      "Kyle Ormsby"
+    ],
+    "title": "Primes and fields in stable motivic homotopy theory",
+    "year": 2018,
+    "arxiv": "1608.02876",
+    "venue": "Transactions of the American Mathematical Society",
+    "read": "Read as the arXiv version, whose pages are cited: pp. 2–6, 15–17 and 20."
+  },
+  {
+    "id": "BalmerGallauer2022",
+    "authors": [
+      "Paul Balmer",
+      "Martin Gallauer"
+    ],
+    "title": "Three real Artin–Tate motives",
+    "year": 2022,
+    "arxiv": "1906.02941",
+    "venue": "Advances in Mathematics",
+    "read": "Read as the arXiv version, whose pages are cited: pp. 2, 3 and 5."
+  }
+]

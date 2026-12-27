@@ -870,3 +870,13 @@ The checksums are the first 16 digits of SHA-256. All cited pages were read on p
 - **Degrees with symmetry**: Angeltveit, arXiv 2109.04625v1 (`163e1db07267d486`), pp. 1 and 2; Szymik, arXiv 2002.04878 (`c098763f3be996f4`), p. 6. The numbers for $C_8$ and $C_{15}$ are ours.
 - **Image of J**: Krause–Senger, arXiv 2409.20523v1 (`6738bba06ffbda6a`), p. 1. **Braids**: Arone, arXiv math/0505388v1 (`9738cde41c16e52e`), pp. 1–3; Arone–Ching, arXiv 1902.00803 (`435e351b554c07c9`), p. 16. The papers of Smale and Vassiliev are cited through Arone.
 - **Errata** `burklund_senger_2020_coker_j_23` and `angeltveit_2021_rank_of_ro_cp`.
+
+## Log, 2026-12-27 (Claude: after works of Balmer, Strickland, Randal-Williams and Lawson)
+
+The checksums are the first 16 digits of SHA-256. All cited pages were read on page images.
+
+- **The primes of the stable homotopy category** (new essay). Balmer–Sanders, arXiv 1508.03969v2 (`f10e30c697390648`), pp. 2–5; Balmer, arXiv 1912.08963 (`90e011ad76749c2d`), pp. 5 and 6; Barthel and five others, arXiv 1709.04828 (`b72215c0fe3c18d8`), pp. 3 and 5; Heller–Ormsby, arXiv 1608.02876 (`004197880c892cf4`), pp. 2, 3, 5, 6, 15–17 and 20; Balmer–Gallauer, arXiv 1906.02941 (`495ec7c46b33816a`), pp. 2, 3 and 5; Shepperson–Strickland, arXiv 1206.0137v2 (`61bb9f390354d05f`), pp. 1 and 2. The papers of Thornton and Freyd are cited through these. **Ours:** the column "what is counted", the example of the free set $C_p$, the table of supports, the count of 14 as a check (`tests/test_prime_ideals.py`).
+- **Kervaire invariant one**: Keating–Randal-Williams, arXiv 2104.13154v2 (`55bbe6f08b6979ba`), pp. 1, 3, 4 and 6. The entry for $n=62$ is our combination with the preprint of Lin, Wang and Xu.
+- **Exotic spheres from families of discs**: Gripaios–Randal-Williams, arXiv 2601.20828v1 (`f1559dddc0dbdc83`), pp. 1, 3, 4 and 8.
+- **The chromatic picture**: Lawson, arXiv 1703.00935v2 (`170afff8d95b2c8f`), pp. 5–7; Lawson–Naumann, arXiv 1101.3897v3 (`635856f7e133183e`), pp. 3 and 48. Senger's theorem for odd primes is cited through Lawson. **Hopf fibrations**: Lawson, arXiv 1311.0796v1 (`716bc0138eb5c921`), pp. 2 and 6.
+- **Erratum** `lawson_naumann_2012_series`, **problem** `freyd_generating_hypothesis`.

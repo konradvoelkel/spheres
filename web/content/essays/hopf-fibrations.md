@@ -143,6 +143,8 @@ $$
 [\iota_4,[\iota_4,\iota_4]]=\alpha_1\alpha_1\in\pi_{10}(S^4),\qquad[\iota_6,[\iota_6,\iota_6]]=3\beta_1\in\pi_{16}(S^6).
 $$
 
+**An echo in algebra.** The ring $\mathbb{F}_2[x]/(x^3)$ is the cohomology of the projective planes, with $x$ in degree 1, 2, 4 or 8. By Adams it is the cohomology of no space if $x$ has another degree. Lawson asked for less than a space: a strictly commutative ring spectrum, or a chain complex with a product that is commutative up to all higher homotopies. The answer stays the same, 1, 2, 4 and 8, if the operation $Q^0$ is the identity on it as for spaces [@Lawson2015, Proposition 11, p. 6]. But if commutativity is only asked for up to homotopy, in the sense of the power operations, then every degree $2^k$ is possible (Theorem 1, p. 2).
+
 ## A shape that strict rules cannot build
 
 The fact that $[\iota_2,\iota_2]=2\eta$ is not zero once decided a question about foundations. Can every space be described by algebra: points, paths between points, paths between paths, and so on, with rules for composing them? For points and paths this is the fundamental groupoid. In 1991 Kapranov and Voevodsky published a theorem that it works in all dimensions, with compositions that are associative and commute with each other exactly, and only the inverses taken up to higher paths [@KapranovVoevodsky1991, Theorem 3.7, p. 45].

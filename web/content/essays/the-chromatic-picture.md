@@ -61,6 +61,14 @@ Now work modulo $p$ and add $x$ to itself $p$ times. The result begins with a mu
 
 The rest of the picture stands on sheets that Quillen wrote on 12 March 1969 and did not publish. Up to a change of the coordinate, after an extension of the coefficients, there is one law for each height [@QuillenNotebooks, 1969-5, pp. 1–3]. The symmetries of the law of height $n$ form a $p$-adic Lie group of dimension $n^2$, the units of a maximal order in a division algebra over $\mathbb{Q}_p$. A "problem sheet" asks for the cohomology of this group, and for a cohomology theory at each height on which the symmetries act like Adams operations [@QuillenNotebooks, 1969-5, pp. 5–6]. Jack Morava built such theories and studied this group in the years after; the [history](/notes/history/#colours) tells more. Rationally the sheet has the answer: an exterior algebra on classes of degree $1,3,\dots,2n-1$ [@QuillenNotebooks, 1969-5, p. 7]. The same classes return [below](#with-rational-coefficients).
 
+## How commutative can they be?
+
+The theories in this story have products. Is $xy=yx$ true in them in the strictest sense, with all higher homotopies? For complex cobordism it is. For its piece at a prime $p$, the Brown–Peterson spectrum $BP$ with $\pi_*BP=\mathbb{Z}_{(p)}[v_1,v_2,\dots]$, the question was open for decades. Lawson showed in 2017 that the answer is no at $p=2$: there is no $\mathbb{E}_{12}$-product, so of the infinitely many levels of commutativity at most 11 are reached [@Lawson2018, Theorem 1.1.2, p. 5]. For odd $p$ Senger showed the same with $2(p^2+2)$ in place of 12 (cited there, p. 7).
+
+The proof is of the kind that settled the [Hopf invariant](/notes/hopf-fibrations/#why-there-are-no-more). The homology of $BP$ modulo 2 consists of the squares in the dual Steenrod algebra $\mathbb{F}_2[\xi_1,\xi_2,\dots]$. All primary operations respect the squares, so they give no contradiction. But there is a secondary operation, and it takes $\xi_1^2$, of degree 2, to $\xi_5$, of degree 31, up to products (Theorem 1.1.1, p. 5). The element $\xi_5$ is not a square.
+
+If one keeps only $v_1,\dots,v_n$, the spectrum is called $BP\langle n\rangle$. It has a strictly commutative product for $n=0$ and 1, where it is the ordinary homology and a piece of K-theory. For $n=2$ and $p=2$ there is one too, made from elliptic curves with a point of order 3 [@LawsonNaumann2012, Theorem 1.1, p. 3]. From $n=4$ on there is none.
+
 ## Heights from symmetries
 
 The heights can also be seen with manifolds and nothing else. On the manifolds whose stable tangent bundle is complex let a group $G=(\mathbb{Z}/p)^n$ act. Suppose that no point is fixed by all of $G$. What does this say about the class of the manifold in cobordism?

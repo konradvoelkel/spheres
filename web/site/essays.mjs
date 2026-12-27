@@ -223,6 +223,15 @@ export const ESSAYS = [
     notes: [],
   },
   {
+    slug: "prime-ideals",
+    title: "The primes of the stable homotopy category",
+    line: "Finite complexes have prime ideals as numbers have: a ladder over each prime, two pictures with a symmetry, and one prime that only algebra sees.",
+    description:
+      "Prime ideals of finite spectra: the ladder over each prime number, the picture for a group with p elements, " +
+      "and what is known over a field.",
+    notes: [],
+  },
+  {
     slug: "how-big-are-the-stems",
     title: "How big are the stable stems?",
     line: "Height, width and size of the groups: what is proved, what the tables show, and two conjectures that cannot both be true.",
@@ -435,7 +444,7 @@ export const ESSAY_GROUPS = [
   ],
   [
     "Classical stems",
-    ["hopf-fibrations", "image-of-j", "toda-brackets", "odd-primes", "exponents", "how-big-are-the-stems", "the-part-that-repeats", "the-chromatic-picture", "the-root-invariant"],
+    ["hopf-fibrations", "image-of-j", "toda-brackets", "odd-primes", "exponents", "how-big-are-the-stems", "the-part-that-repeats", "the-chromatic-picture", "prime-ideals", "the-root-invariant"],
   ],
   [
     "Groups, bundles and manifolds",
@@ -478,7 +487,7 @@ export const HISTORY_CHAPTERS = [
   ["The groups that act", ["image-of-j", "permutations", "matrices-over-the-sphere", "from-the-sphere-to-the-integers", "two-halves-of-zeta", "bott-periodicity", "exotic-spheres", "spheres-from-discs"]],
   ["Tables", ["toda-brackets", "exceptional-groups"]],
   ["One prime at a time", ["odd-primes", "eta-is-not-nilpotent", "exponents"]],
-  ["Colours", ["the-chromatic-picture", "a-logarithm-for-units", "the-root-invariant", "the-part-that-repeats"]],
+  ["Colours", ["the-chromatic-picture", "prime-ideals", "a-logarithm-for-units", "the-root-invariant", "the-part-that-repeats"]],
   ["The machine", ["reading-an-ext-chart", "how-big-are-the-stems"]],
   ["An involution enters", ["c2-and-real-motivic", "degrees-with-symmetry", "segals-conjecture"]],
   [
