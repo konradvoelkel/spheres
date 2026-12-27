@@ -2,7 +2,7 @@
 
 **Ours, unrefereed.** Splittings of $\pi^{C_2}_{a,b}(S^{p,q})$ into classical homotopy groups and maps out of suspended projective planes, for few sign coordinates in the source ($b\le q$, $b\le4$) or none in the target ($q=0$).
 Items: `c2_fixed_points_split_below_target`, `c2_circle_target_vanishing`, `c2_degree_fixed_circle`, `c2_unstable_split_groups`, `c2_unstable_projective_groups`. Program: `scripts/tables/c2_unstable.py`, tests: `tests/test_c2_unstable.py`.
-The stable splitting is Bredon's and Araki–Iriye's; the unstable one, for $b\le q$, is a case of Hauschild 1977 (*Zerspaltung äquivarianter Homotopiemengen*, Satz 3.4 with Bemerkung 3.5 b), p. 282; $V=W=b\sigma$, $M=S^{a-b}$). His theorem needs $|V^H|=|W^H|$ for all $H$, so it says nothing for $b>q$.
+The stable splitting is Bredon's and Araki–Iriye's; the unstable one, for $b\le q$, is a case of Hauschild 1977 (*Zerspaltung äquivarianter Homotopiemengen*, Satz 3.4 with Bemerkung 3.5 b), p. 282; $V=W=b\sigma$, $M=S^{a-b}$). The remark, which we need because our $Y$ has no separate base point, is stated there without proof; so the argument of §2 stays. The theorem needs $|V^H|=|W^H|$ for all $H$, so it says nothing for $b>q$.
 
 ## 1. Notation and cited facts
 
