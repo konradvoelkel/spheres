@@ -7788,7 +7788,7 @@ references:
       Read: the plain-text tables `S0_AdamsE2_ss.csv` (differentials of the sphere, to $t=261$) and `S0_AdamsE2_basis.csv` (its classes), the table of tmf and that of the map to it, `cofseq_S0__C2__S0.csv`
       (multiplication by 2, from the cofibre sequence of the Moore spectrum) and the first parts of the Table of
       Proofs, in the files dated February 2025. The atlas reads the tables by a script of its own and did not
-      rerun the programs. Read as well: `cofseq_S0__X__Z.csv` for the ten complexes $X$ and the spheres named in the notes on the stems 61 to 92, and the
+      rerun the programs. Read as well: the tables `cofseq_S0__…__Z.csv` for ten complexes and the spheres named in the notes on the stems 61 to 92, and the
       map `map_CW_nu_eta_2_to_S0_by_sigma.csv`, with the files of the complexes they need; pp. 1–19 of `instructions.pdf`.
   - id: Baer2026
     type: preprint
@@ -69706,7 +69706,7 @@ errata:
     kind: misprint
     title: 'Čadek–Crabb 2006: the first quaternionic James number is 1'
     statement: >-
-      The formula for the 2-adic value of the quaternionic James number $c(r)$ is $\max\{2r-1,\,2i+\nu_2(i)\mid1\leq i\leq r-1\}$. For $r=1$ it gives $c(1)=2$. Then case (E) of Theorem 2.1 would say that $\mathrm{SU}(6)\to S^{11}$ has no reduction to $\mathrm{Sp}(2)$. But $S^{11}=\mathrm{Sp}(3)/\mathrm{Sp}(2)$ is one. So $c(1)=1$, and the formula holds from $r=2$ on.
+      The formula for the 2-adic value of the quaternionic James number $c(r)$ is $\max\{2r-1, 2i+\nu_2(i)\mid1\leq i\leq r-1\}$. For $r=1$ it gives $c(1)=2$. Then case (E) of Theorem 2.1 would say that $\mathrm{SU}(6)\to S^{11}$ has no reduction to $\mathrm{Sp}(2)$. But $S^{11}=\mathrm{Sp}(3)/\mathrm{Sp}(2)$ is one. So $c(1)=1$, and the formula holds from $r=2$ on.
     correction:
       ref: CadekCrabb2006
       place: '§2, the definition of $c(r)$ (arXiv v2, p. 2)'

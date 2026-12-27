@@ -89,7 +89,7 @@ where $p$ runs over the odd primes and $\rho(m)$ counts the numbers from 1 to $m
 
 Two theorems about spheres meet in this formula. For $k=2$ the space is $\mathbb{RP}^{n-1}$ up to homotopy, and the number is the one from Adams's theorem on vector fields. For odd $n$ the odd factor $p^{(n-1)/2}$ is the exponent of $S^n$ from the section above: what bounds the order of an element bounds the number of copies.
 
-(For $\operatorname{SU}(n)$ at odd primes see [The part that repeats](/notes/the-part-that-repeats/#the-groups-operatornamesun).)
+(For $\operatorname{SU}(n)$ at odd primes see [The part that repeats](/notes/the-part-that-repeats/#the-groups-operatorname-su-n).)
 
 ## The groups $\operatorname{Sp}(n)$
 
