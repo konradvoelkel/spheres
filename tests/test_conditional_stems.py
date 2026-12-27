@@ -1162,18 +1162,24 @@ TOP_CELL = {
     91: ([(9, 9000, "hit 5")], [(4, 5)], []),
     92: ([(4, 9995, "supports 5")], [], []),
     97: ([], [], []),
+    # TopCellStemsLow.lean
+    69: ([(9, 9000, "hit 5")], [(4, 5), (14, 4)], []),
+    73: ([(7, 9995, "supports 5")], [], []),
+    77: ([], [], [3]),
+    80: ([(5, 9996, "supports 4")], [], []),
 }
 
 
 @pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
 @pytest.mark.parametrize("n", TOP_CELL)
 def test_the_lists_for_the_top_cell_are_in_the_data_set(n: int) -> None:
-    """The tables of TopCellStems.lean."""
+    """The tables of TopCellStems.lean and TopCellStemsLow.lean."""
     stem, two = data_set()
     own, above, printed = TOP_CELL[n]
     sphere = stem("S0", n)
+    low = "Low" if n in (69, 73, 77, 80) else ""
     text = (
-        ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TopCellStems.lean"
+        ROOT / f"lean/AtlasOfSpheres/Theory/Conditional/TopCellStems{low}.lean"
     ).read_text(encoding="utf-8")
     block = text[text.index(f"def table{n} ") :].split("\n\n")[0]
     rows = Counter(
@@ -1193,18 +1199,22 @@ def test_the_lists_for_the_top_cell_are_in_the_data_set(n: int) -> None:
         )
     ]
 
+    rest = list(own)
+
     def fate(s: int, level: int, to: str) -> str:
-        for x in own:
+        for x in rest:
             if to == "[NULL]" and x[:2] == (s, level):
+                rest.remove(x)
                 return x[2]
         if level == 9000:
             return "permanent"
-        assert to != "[NULL]"
+        assert to != "[NULL]" or level < 5000
         return f"hit {level}" if level < 5000 else f"supports {10000 - level}"
 
     assert rows == Counter(
         (s, fate(s, level, to)) for s, _, level, to in sphere
     )
+    assert not rest
     assert [
         (s, 10000 - level)
         for s, _, level, to in stem("S0", n + 1)
@@ -1218,16 +1228,84 @@ def test_the_lists_for_the_top_cell_are_in_the_data_set(n: int) -> None:
     )
     for s in lifts:
         if s in printed:
-            assert two["2", n, s, "0"] == ("[NULL]", 9998)
+            jump = {77: 5, 90: 2}[n]
+            assert two["2", n, s, "0"] == ("[NULL]", 10000 - jump)
         else:
-            assert reached[s] == left[s]
+            gone = [x for x in own if x[0] == s and x[1] == 9000]
+            assert reached[s] == left[s] + len(gone)
     steps = {
         (s, 10000 - level)
         for (cell, m, s, _), (to, level) in two.items()
-        if (cell, m) == ("2", n) and level > 5000 and to != "[NULL]"
+        if (cell, m) == ("2", n)
+        and level > 5000
+        and (to != "[NULL]" or (n, s) == (77, 6))
     }
     assert set(doubles) == steps
     assert set(lifts) | {s for s, _ in doubles} == set(left)
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_lists_for_the_stems_66_and_72_are_in_the_data_set() -> None:
+    """The tables of TopCellStemsLow.lean with rows for S -> S/2."""
+    stem, two = data_set()
+    text = (
+        ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TopCellStemsLow.lean"
+    ).read_text(encoding="utf-8")
+    for n, hit in [(66, []), (72, [(12, "hit 5")])]:
+        block = text[text.index(f"def mapTable{n} ") :].split("\n\n")[0]
+        rows = Counter(
+            (int(s), f)
+            for s, f in re.findall(
+                r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block
+            )
+        )
+        table = Counter(
+            (
+                s,
+                "permanent"
+                if level == 9000
+                else f"hit {level}"
+                if level < 5000
+                else f"supports {10000 - level}",
+            )
+            for s, _, level, _ in stem("S0", n)
+        )
+        gone = Counter((s, "permanent") for s, _ in hit)
+        assert rows == table - gone + Counter(hit)
+        for field, cell in [("image", "0"), ("doubles", "2")]:
+            ours = Counter(
+                (int(a), int(b))
+                for a, b in re.findall(
+                    r"\((\d+), (\d+)\)",
+                    re.findall(f"{field} := (.*)", block)[0],
+                )
+            )
+            assert ours == Counter(
+                (s, 10000 - level)
+                for (c, m, s, _), (to, level) in two.items()
+                if (c, m) == (cell, n)
+                and level > 5000
+                and to != "[NULL]"
+                and not (cell == "2" and (s + 10000 - level, "hit 5") in hit)
+            )
+    # what print has to settle
+    assert [
+        (s, 10000 - level)
+        for s, _, level, to in stem("S0", 67)
+        if to == "[NULL]" and level != 9000
+    ] == [(5, 7)]
+    assert [
+        (s, 10000 - level)
+        for s, _, level, to in stem("S0", 73)
+        if to == "[NULL]" and level != 9000
+    ] == [(7, 5)]
+    assert [
+        (n, s, 10000 - level)
+        for n in (67, 73)
+        for s, _, level, to in stem("C2", n)
+        if to == "[NULL]" and 5000 < level != 9000
+    ] == [(73, 6, 7)]
+    assert two["2", 72, 6, "0"] == ("[NULL]", 9993)
 
 
 # JStems.lean: our fates for lines the table leaves open, the open lines of the stem above, the
@@ -1450,6 +1528,8 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         *(f"table{n}" for n in TOP_CELL),
         *(f"jTable{n}" for n in J_STEMS),
         "Splitting.e_injective",
+        "mapTable66",
+        "mapTable72",
     } <= cards
     # the stems 86 to 106: a field with a type of its own is data, the others are statements
     for file, structures in [

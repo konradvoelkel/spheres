@@ -139,7 +139,7 @@ inputs:
       note: 'All ten targets lie in the span of lines of level 9000, and no combination of them lies in the span of the hit classes of its filtration. The only undetermined differential out of stem 111 starts in filtration 15 and has length at least 5, so it lands in filtration 20 or higher. Level 9000 alone says only ''permanent cycle''; ''not hit'' follows from the complete list of hit classes.'
   - id: moore-map
     lean: MapOfStems.lean#CofibreMap
-    used_in: [twoPrimary_stableStem_110_of_map, stableStem_110_of_map, 'twoPrimary_stem‹n›']
+    used_in: [twoPrimary_stableStem_66, twoPrimary_stableStem_72, twoPrimary_stableStem_110_of_map, stableStem_110_of_map, 'twoPrimary_stem‹n›']
     kind: standard
     claim: 'For a stem n >= 1: the map S -> S/2 gives a map of the Adams spectral sequences that converges to the map of the homotopy groups; both filtrations are finite; the sphere''s sequence has the 2-primary stem as its limit; and an element goes to zero in S/2 if and only if it is twice an element. The last field, the rows, has cards of its own.'
     sources:
@@ -154,7 +154,7 @@ inputs:
       after: 'n >= 1 and the places in Ravenel are added.'
   - id: map-rows
     lean: MapOfStems.lean#MapRows
-    used_in: [twoPrimary_stableStem_110_of_map, stableStem_110_of_map, 'twoPrimary_stem‹n›', twoPrimary_stableStem_109, stableStem_109, twoPrimary_stableStem_108, stableStem_108]
+    used_in: [twoPrimary_stableStem_66, twoPrimary_stableStem_72, twoPrimary_stableStem_110_of_map, stableStem_110_of_map, 'twoPrimary_stem‹n›', twoPrimary_stableStem_109, stableStem_109, twoPrimary_stableStem_108, stableStem_108]
     kind: table
     claim: 'For the rows of S -> S/2 (for the stems 108 and 109: of S/2 -> S^1) with target in one filtration: the targets are independent; a target of a row of jump 0 is the image, on page 2, of a permanent cycle; no combination of the targets but zero is hit in the target of the map.'
     sources:
@@ -171,7 +171,7 @@ inputs:
       after: 'The rows for the stem 109 and the remark on boundaries are added.'
   - id: map-rows-jump
     lean: MapOfStems.lean#MapRows.jump
-    used_in: [twoPrimary_stableStem_110_of_map, stableStem_110_of_map, 'twoPrimary_stem‹n›']
+    used_in: [twoPrimary_stableStem_66, twoPrimary_stableStem_72, twoPrimary_stableStem_110_of_map, stableStem_110_of_map, 'twoPrimary_stem‹n›']
     kind: table
     claim: 'For a row with a jump: the target detects the image of some element of the stem. This is a statement about homotopy and cannot be seen on page 2. There is one such row in the stem 110 and there are 20 in 19 of the other stems.'
     sources:
@@ -2517,7 +2517,7 @@ inputs:
       note: 'The 45 Lean lines agree with the literal table. No line of the stems 97 and 98 is open. The differentials from 98 to 97 and from 97 to 96 match line by line. This stem depends on the machine table alone; I found no second source for it in what I read.'
   - id: top-cell-exact
     lean: TopCell.lean#Lifts.two_q
-    used_in: [twoPrimary_stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, twoPrimary_stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87, twoPrimary_stableStem_95, twoPrimary_stableStem_98, twoPrimary_stableStem_70, stableStem_70, twoPrimary_stableStem_82, stableStem_82, twoPrimary_stableStem_90, stableStem_90, twoPrimary_stableStem_91, stableStem_91, twoPrimary_stableStem_92, stableStem_92, twoPrimary_stableStem_97, stableStem_97]
+    used_in: [twoPrimary_stableStem_69, twoPrimary_stableStem_73, twoPrimary_stableStem_77, twoPrimary_stableStem_80, twoPrimary_stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, twoPrimary_stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87, twoPrimary_stableStem_95, twoPrimary_stableStem_98, twoPrimary_stableStem_70, stableStem_70, twoPrimary_stableStem_82, stableStem_82, twoPrimary_stableStem_90, stableStem_90, twoPrimary_stableStem_91, stableStem_91, twoPrimary_stableStem_92, stableStem_92, twoPrimary_stableStem_97, stableStem_97]
     kind: standard
     claim: 'An element that comes from the top cell of S/2 is killed by 2.'
     sources:
@@ -2726,3 +2726,75 @@ inputs:
       - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 1.1.13 (image of J) and Theorem 1.1.14 (cokernel, in dimensions up to 3pq - 6), p. 5'}
       - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Table A3.4 (p. 369) and Table A3.5 (p. 370), the stems 51, 83 and 87'}
       - {ref: 'Isaksen, Wang, Xu, Stable homotopy groups of spheres (PNAS 2020), arXiv v1', locator: 'Theorem 2.1 and Table 1, rows 51, 83 and 87 (pp. 4-5)'}
+  - id: table-66
+    lean: TopCellStemsLow.lean#mapTable66
+    used_in: [twoPrimary_stableStem_66]
+    kind: table and print
+    claim: 'The lines of the stem 66, all from the table; seven rows for S -> S/2, in the filtrations 4, 8 and 11 with jump 1 and in 6, 10, 15 and 34 with jump 0; and the multiplications by 2 from 10 to 11 to 12. The two classes of (66,11) are one with a row for S -> S/2 and one that is twice an element. The table leaves open whether the class in (67,5) hits something from filtration 12 on; that it is a permanent cycle is from print.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 66 and 67: (67,5), base 0,1, level 9993, target [NULL]; cofseq_S0__C2__S0.csv, stem 66, iC = 0 and 2; C2_AdamsE2_ss.csv, stems 66 and 67'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Lemma 5.69 (1) with its proof'}
+  - id: table-72
+    lean: TopCellStemsLow.lean#mapTable72
+    used_in: [twoPrimary_stableStem_72]
+    kind: table and print
+    claim: 'The lines of the stem 72 and eight rows for S -> S/2: in the filtrations 4, 5, 6, 8, 13, 15 and 35 with jump 0, in 11 with jump 1. The class in (72,12) that the table calls permanent is hit by the d_5 of h_4 D_2 in (73,7), the only differential that the table leaves open; this is from print. In S/2 the table leaves open whether the class in (73,6), which lies over P h_1 h_6 in (72,6), hits something from filtration 13 on. It does not, since an element on P h_1 h_6 has order 2; this is from print too.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 72 and 73: (72,12) level 9000, (73,7), base 0, level 9995, target [NULL]; cofseq_S0__C2__S0.csv, stem 72, iC = 0; C2_AdamsE2_ss.csv, stem 73: (73,6), base 0, level 9993'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Lemma 5.63: d_5(h_4 D_2) = tau^4 d_1 g^2; Lemma 7.30 with its proof: 2 <mu_9, 2, theta_5> = 0'}
+  - id: table-69
+    lean: TopCellStemsLow.lean#table69
+    used_in: [twoPrimary_stableStem_69]
+    kind: table and print
+    claim: 'The lines of the stem 69. One of the two classes of (69,9) is hit by the d_5 from (70,4), which the table leaves open; this is from print. A second open line of the stem 70, (70,14), base 1, has an unnamed target: it supports a d_4 onto (69,18), which the list has as hit.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 69 and 70: (69,9), bases 0 and 1, level 9000; (70,4), base 0,1, level 9995; (70,14), base 1, level 9996; (69,18), base 0, level 4, all three with [NULL]'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Lemma 5.61'}
+  - id: table-73
+    lean: TopCellStemsLow.lean#table73
+    used_in: [twoPrimary_stableStem_73]
+    kind: table and print
+    claim: 'The lines of the stem 73. The class h_4 D_2 in (73,7) that the table leaves open supports a d_5; this is from print. Nothing is open in the stem 74.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 73 and 74: (73,7), base 0, level 9995, target [NULL]'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Lemma 5.63: d_5(h_4 D_2) = tau^4 d_1 g^2'}
+  - id: table-77
+    lean: TopCellStemsLow.lean#table77
+    used_in: [twoPrimary_stableStem_77]
+    kind: table
+    claim: 'The lines of the stem 77; the table leaves none open, in the stem or into it.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 77 and 78'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+  - id: table-80
+    lean: TopCellStemsLow.lean#table80
+    used_in: [twoPrimary_stableStem_80]
+    kind: table and print
+    claim: 'The lines of the stem 80. The class h_0 e_2 in (80,5) that the table leaves open supports a d_4; this is from print. Nothing is open in the stem 81.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 80 and 81: (80,5), base 1, level 9996, target [NULL]'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Lemma 5.46: d_4(h_0 e_2) = tau h_1^3 x_{76,6}'}
+  - id: low-lifts
+    lean: TopCell.lean#Lifts.lifts
+    used_in: [twoPrimary_stableStem_69, twoPrimary_stableStem_73, twoPrimary_stableStem_77, twoPrimary_stableStem_80]
+    kind: table, and print for one class
+    claim: 'In the listed filtrations every element of the stem comes from the top cell of S/2, up to elements of higher filtration: stem 69: 3, 4, 9, 11; stem 73: 7, 8, 14, 17, 36, 37; stem 77: 3, 5, 7, 8, 12; stem 80: 4, 6, 9, 10, 12, 16, 39. For the class h_3^2 h_6 in (77,3) the table leaves it open; in print, it detects the bracket <sigma^2, 2, theta_5>, and twice this bracket is zero.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2, the four stems: levels 0 to 2; only (77,3) has level 9995 with target [NULL]'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Proposition 7.16 and Remark 7.17; Table 10, row (77,40)'}
+  - id: low-tower
+    lean: TopCell.lean#Hypotheses.tower
+    used_in: [twoPrimary_stableStem_69, twoPrimary_stableStem_73, twoPrimary_stableStem_77, twoPrimary_stableStem_80]
+    kind: table
+    claim: 'The only multiplication by 2 in the lists for the stems 69, 73, 77 and 80: in the stem 77 from the filtration 6 to 8.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2: (77,6), level 9998, target [NULL]; only one class of (77,8) is left'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
