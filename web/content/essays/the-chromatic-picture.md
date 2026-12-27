@@ -148,14 +148,19 @@ $$
 | $n=p=3$; $p\ge5$ and $p\le n<\sqrt2(p-1)$ | false | false |
 | all other $n\ge3$ | open | open; claimed to be false for $n=3$, $p\ge5$ |
 
-The first two rows are in [@BeaudryGoerssHenn2022, pp. 4–6]. The third is a preprint of October 2026 [@BeaudrySchlank2026, Theorem 1.1]; its proof was found by Claude, and the two authors say that they verified it. We did not check it independently, but the idea is short. Take the class $\beta_1$ in stem $2p(p-1)-2$. On the one hand, for $p\ge5$ its power $\beta_1^{(p-1)^2}$ is not zero at height $p-1$. On the other hand it has filtration at least $2(p-1)^2$, and in $L_{K(n)}S$ everything of filtration above $n^2$ is zero if $p-1$ does not divide $n$. So for $p\le n<\sqrt2(p-1)$ the map kills an element that is not zero, and it is not the inclusion of a summand. For $p=5$ this is $\beta_1^{16}$ in stem 608. For $n=p=3$ one takes $\beta_1^5$ in stem 50.
+The first two rows are in [@BeaudryGoerssHenn2022, pp. 4–6]. The third is a preprint of October 2026 [@BeaudrySchlank2026, Theorem 1.1]; its proof was found by Claude, and the two authors say that they verified it. We took what they cite as given and followed the rest. The idea is short. Take the class $\beta_1$ in stem $2p(p-1)-2$, which has filtration 2 in the Adams–Novikov spectral sequence, and let $p\ge5$.
 
-For primes that are large compared with $n$ the question stays open. Here there are claims in papers written by a language model of OpenAI, which nobody has signed for and whose proofs we did not check: for $p>n+1$ the predicted summands are right, but only as the layers of a filtration [@OpenAI2026FilteredSplitting, Theorem 1.1], and for $n=3$ and $p\ge5$ they are not summands [@OpenAI2026SplittingHeightThree, Corollary 1.2].
+- The power $\beta_1^{(p-1)^2}$ is not zero in $L_{K(p-1)}S$ (this rests on a theorem of Nave). So it is not zero in $L_{n-1}S$ either, as $p-1\le n-1$.
+- It has filtration at least $2(p-1)^2$. In $L_{K(n)}S$ everything of filtration above $n^2$ is zero if $p-1$ does not divide $n$. Here it does not, since $p-1<n<2(p-1)$; and $2(p-1)^2>n^2$ is the bound on $n$.
 
-For $n\ge3$ the rational part is settled by the theorem of the last section. A preprint of November 2026 proves the weak form after localization at $K(n-1)$, for odd $p$ if $p-1$ does not divide $n-1$
+So the map kills an element that is not zero, and it is not the inclusion of a summand. For $p=5$ this is $\beta_1^{16}$ in stem 608. For $n=p=3$ one takes $\beta_1^5$ in stem 50, of filtration at least $10>9$; that it is not zero at height 2 is a theorem of Henn, Karamanov and Mahowald.
+
+For primes that are large compared with $n$ the question stays open. Here there are claims in papers written by a language model of OpenAI, which nobody has signed for and whose proofs we did not check. For $p>n+1$ the overlap $L_{n-1}L_{K(n)}S$ is said to have a filtration whose layers are the predicted summands; whether it splits is left open [@OpenAI2026FilteredSplitting, Theorem 1.1]. For $n=3$ and $p\ge5$ it is said not to be their direct sum [@OpenAI2026SplittingHeightThree, Corollary 1.2].
+
+The rational part is settled for all $n$ and $p$ by the theorem in [With rational coefficients](#with-rational-coefficients). A preprint of November 2026 proves the weak form after localization at $K(n-1)$, for odd $p$ if $p-1$ does not divide $n-1$
 [@BarthelMannRaySchlankSengerWeinsteinZhou2026, Corollary B]. The dated steps are on [the page of open problems](/open/#problem-chromatic_splitting_conjecture).
 
-Morava counted what the strong form would mean for $L_nS$: how many copies of $\mathbb{Q}/\mathbb{Z}_{(p)}$ its homotopy groups contain [@Morava2014, §2]. *If* it holds up to height $n$, there are $3^{n-1}$, the first of them in degree $-2n$. (For $n=3$ the strong form is false at $p=3$ and claimed to be false for $p\ge5$, as said above. Whether the count survives without it, we have not checked.)
+Morava counted what the strong form would mean for $L_nS$: how many copies of $\mathbb{Q}/\mathbb{Z}_{(p)}$ its homotopy groups contain [@Morava2014, §2]. *If* it holds up to height $n$, there are $3^{n-1}$, the first of them in degree $-2n$. (At $p=2$ this fails from $n=2$ on. For $n=3$ it fails at $p=3$ and, if the claim above is right, for $p\ge5$. So the last row rests on a hypothesis that is false or claimed to be false at every prime. Whether the count survives without it, we have not checked.)
 
 | $n$ | Copies of $\mathbb{Q}/\mathbb{Z}_{(p)}$ in $\pi_*L_nS$ |
 |---|---|
