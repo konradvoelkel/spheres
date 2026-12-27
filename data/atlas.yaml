@@ -30789,6 +30789,69 @@ tables:
       - {target: {n: 35}, source: {i: 79}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
       - {target: {n: 38}, source: {i: 82}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/16', plain: 'Z/8 + Z/16'}}
       - {target: {n: 7}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+  - id: unstable_compared_groups_stems_34_49
+    atlas: classical_unstable
+    title: 2-primary groups from comparing spheres, stems 34 to 49
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      **2-primary components, not the integral groups:** $\pi_{n+s}(S^n)\otimes\mathbb{Z}_{(2)}$ for 32 pairs $(n,s)$ with $34\le s\le49$, $2\le n\le43$. Baer's last page of the unstable Adams spectral sequence leaves two groups for 28 of them and three for $\pi_{47}(S^{11})$. The exponent of $S^3$, or the suspension to or from a group that is known, leaves one; three are groups of $S^3$ carried to $S^2$. This is our conclusion, and nobody outside has refereed it.
+    sketch: >-
+      Notation as in `unstable_last_page_groups_stems_36_45`: $F^f$ is the Adams filtration of the group $G$, and $h_0$ on the last page shows doubling up to higher filtration. **(1) $S^3$.** No element of $\pi_*(S^3)$ has order 8 (James). So $\pi_{44}(S^3)$ and $\pi_{48}(S^3)$ are not the candidates with $\mathbb{Z}/8$. The Hopf bundle carries them and $\pi_{36}(S^3)$ to $S^2$. **(2) Stems 37, 38, 43, 45, 49, the stable group.** A second candidate needs an element $2x$ in the top part of $G$ which $h_0$ does not show. The suspension takes that part to classes of the stable group that are not divisible by 2: in the stem 43 to a generator of $\mathbb{Z}/8$, in the stems 37 and 49 into $(\mathbb{Z}/2)^2$, in the stem 38 to the class of filtration 6 in $\mathbb{Z}/2\oplus\mathbb{Z}/4$. In the stem 45, $n=9$, it takes that part one-to-one to the stable group, but $x$ itself to an element of order at most 2. So there is no such $x$. **(3) Stem 44, $n=19,21,30,34$.** A generator of $\pi_{61}(S^{17})\cong\mathbb{Z}/8$ goes to an element of order 8 in $G$ and on to a generator of the stable $\mathbb{Z}/8$. So $G$ is $\mathbb{Z}/8$ plus the kernel, which $h_0$ determines. **(4) Stems 36 and 37, $n\le21$.** The classes whose doubles are in question come from elements of order 2 on $S^7$, $S^9$ or $S^{10}$; for $\pi_{46}(S^9)$ and $\pi_{46}(S^{10})$ a hidden double would stay nonzero on the next sphere, where all doubles are 0. **(5) No differential after $d_8$.** Every target that the degrees allow stays nonzero in a last page of the known order: under the suspension in the stable stem, under James's map $H$ in the stem 27, or, on odd spheres, under Mahowald's map in the page of $\mathbb{S}/2$. The steps cell by cell: `research/unstable-groups-plan.md` §8.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+      - {id: ehp_spectral_sequence, role: primary}
+      - {id: hopf_fiber_sequences, role: contributory}
+    citations:
+      - {ref: Baer2026, locator: 'data set (Zenodo 10.5281/zenodo.22820890, v1.0.0), charts/data/E8_76.csv', note: 'the last page with $h_0$, the suspension, $H$ and the map to $\mathbb{S}/2$'}
+      - {ref: Baer2026, locator: 'Propositions 2.1 and 2.2 (v1, pp. 3–4), Theorem 2.5 (p. 4)', note: 'that these maps are maps of spectral sequences; for Theorem 2.5 the source gives a sketch of a proof'}
+      - {ref: James1957, locator: 'Corollary 1.22 (p. 80)', note: 'for $n$ even $\pi_*(S^{n+1})$ has no element of order $2^{n+1}$; here $n=2$'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Table 1 (v1, pp. 3–5)', note: 'the stable stems'}
+      - {ref: Hatcher2002, locator: Example 4.51, note: '$\pi_i(S^3)\cong\pi_i(S^2)$, $i\ge3$'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        James's corollary and Baer's Theorem 2.5 were read on the pages. A program (`scripts/tables/unstable_comparison.py`; a test repeats it from saved pages) tried all choices of the unknown doublings, kept those for which a homomorphism with the published suspension exists, and found in each place the group that the argument gives; in 19 other places with two candidates, where the atlas has the group from another source, the comparison with the stable group leaves exactly that one. The data rest on a program by the author of an unrefereed preprint; its proofs were not checked, and it was not rerun.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 2}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}, note: '$\pi_{36}(S^3)$, table `stem_33_low_spheres` (Oda 1979)'}
+      - {target: {n: 10}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
+      - {target: {n: 11}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 9}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 10}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 11}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 21}, source: {i: 58}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: 'Z/2 + Z/8'}}
+      - {target: {n: 30}, source: {i: 67}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
+      - {target: {n: 31}, source: {i: 68}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 32}, source: {i: 69}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 30}, source: {i: 68}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^2 + Z/4 + Z/16'}}
+      - {target: {n: 31}, source: {i: 69}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^2 + Z/4 + Z/16'}}
+      - {target: {n: 32}, source: {i: 70}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/16)^{2}', plain: '(Z/2)^2 + Z/4 + (Z/16)^2'}}
+      - {target: {n: 33}, source: {i: 71}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^2 + Z/4 + Z/16'}}
+      - {target: {n: 3}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
+      - {target: {n: 2}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
+      - {target: {n: 15}, source: {i: 58}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: 'Z/2 + Z/8'}}
+      - {target: {n: 16}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 17}, source: {i: 60}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: 'Z/2 + Z/8'}}
+      - {target: {n: 35}, source: {i: 78}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 37}, source: {i: 80}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 19}, source: {i: 63}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 21}, source: {i: 65}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 30}, source: {i: 74}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/32', plain: 'Z/8 + Z/32'}}
+      - {target: {n: 34}, source: {i: 78}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
+      - {target: {n: 9}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}}
+      - {target: {n: 3}, source: {i: 48}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: 'Z/2 + Z/4'}}
+      - {target: {n: 2}, source: {i: 48}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: 'Z/2 + Z/4'}}
+      - {target: {n: 37}, source: {i: 86}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 38}, source: {i: 87}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 42}, source: {i: 91}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
+      - {target: {n: 43}, source: {i: 92}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
   - id: baer_orders_narrowed_stems_36_50
     atlas: classical_unstable
     title: Twelve narrower orders of 2-primary groups in the stems 36 to 50
@@ -30837,7 +30900,7 @@ tables:
     regime: unstable
     status: open_unknown
     statement: >-
-      The order of the 2-primary component of $\pi_{n+s}(S^n)$ for $33\le s\le50$ and $2\le n\le45$ below the stable range, exactly or between two powers of 2. The source gives the orders and not the groups. The ranges are the source's own; table `baer_orders_narrowed_stems_36_50` narrows twelve of them. Left out are the groups that the atlas has (stem 33 for $n\le9$ and $n\ge28$, those of order 2, table `baer_order_two_stems_36_48`, the 25 that the last page forces, table `unstable_last_page_groups_stems_36_45`, and the last ones before the stable range, tables `thomeier_near_stable_stems_34_89` and `near_stable_groups_stems_35_87`) and those that contain a $\mathbb{Z}$, of which the source gives no order.
+      The order of the 2-primary component of $\pi_{n+s}(S^n)$ for $33\le s\le50$ and $2\le n\le45$ below the stable range, exactly or between two powers of 2. The source gives the orders and not the groups. The ranges are the source's own; table `baer_orders_narrowed_stems_36_50` narrows twelve of them. Left out are the groups that the atlas has (stem 33 for $n\le9$ and $n\ge28$, those of order 2, table `baer_order_two_stems_36_48`, the 25 that the last page forces, table `unstable_last_page_groups_stems_36_45`, the 32 found by comparing spheres, table `unstable_compared_groups_stems_34_49`, and the last ones before the stable range, tables `thomeier_near_stable_stems_34_89` and `near_stable_groups_stems_35_87`) and those that contain a $\mathbb{Z}$, of which the source gives no order.
     sketch: >-
       A computer proof: a program finds differentials of the unstable Adams spectral sequence from those of the stable one for the sphere and for $S/2$ (Isaksen–Wang–Xu, Lin–Wang–Xu; assumed as published, to stem 80), by the maps of the EHP sequence and the Leibniz rule. Where differentials stay open, the order is known only between two bounds.
     techniques:
@@ -30872,7 +30935,6 @@ tables:
       - {target: {n: 25}, source: {i: 58}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
       - {target: {n: 26}, source: {i: 59}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 27}, source: {i: 60}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
-      - {target: {n: 2}, source: {i: 36}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
       - {target: {n: 3}, source: {i: 37}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 4}, source: {i: 38}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
       - {target: {n: 5}, source: {i: 39}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
@@ -30944,8 +31006,6 @@ tables:
       - {target: {n: 6}, source: {i: 42}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 6}}}}
       - {target: {n: 7}, source: {i: 43}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 1, log_max: 2}}}}
       - {target: {n: 8}, source: {i: 44}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 5}}}}
-      - {target: {n: 10}, source: {i: 46}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
-      - {target: {n: 11}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 12}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 13}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 14}, source: {i: 50}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
@@ -30966,9 +31026,6 @@ tables:
       - {target: {n: 5}, source: {i: 42}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 6}, source: {i: 43}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 8}, source: {i: 45}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 12}}}}
-      - {target: {n: 9}, source: {i: 46}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
-      - {target: {n: 10}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
-      - {target: {n: 11}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 12}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
       - {target: {n: 13}, source: {i: 50}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 14}, source: {i: 51}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 5}}}}
@@ -30978,16 +31035,12 @@ tables:
       - {target: {n: 18}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 19}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 20}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
-      - {target: {n: 21}, source: {i: 58}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 24}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 25}, source: {i: 62}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
       - {target: {n: 26}, source: {i: 63}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
       - {target: {n: 27}, source: {i: 64}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 28}, source: {i: 65}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 29}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
-      - {target: {n: 30}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
-      - {target: {n: 31}, source: {i: 68}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
-      - {target: {n: 32}, source: {i: 69}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 33}, source: {i: 70}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
       - {target: {n: 34}, source: {i: 71}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
       - {target: {n: 35}, source: {i: 72}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
@@ -31017,10 +31070,6 @@ tables:
       - {target: {n: 26}, source: {i: 64}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
       - {target: {n: 27}, source: {i: 65}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
       - {target: {n: 28}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 10}}}}
-      - {target: {n: 30}, source: {i: 68}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
-      - {target: {n: 31}, source: {i: 69}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
-      - {target: {n: 32}, source: {i: 70}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
-      - {target: {n: 33}, source: {i: 71}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 4}, source: {i: 43}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 4}}}}
       - {target: {n: 5}, source: {i: 44}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 6}, source: {i: 45}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
@@ -31086,7 +31135,6 @@ tables:
       - {target: {n: 34}, source: {i: 74}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
       - {target: {n: 35}, source: {i: 75}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 2}, source: {i: 43}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
-      - {target: {n: 3}, source: {i: 44}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 4}, source: {i: 45}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
       - {target: {n: 5}, source: {i: 46}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
       - {target: {n: 6}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 8}}}}
@@ -31119,7 +31167,6 @@ tables:
       - {target: {n: 33}, source: {i: 74}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
       - {target: {n: 34}, source: {i: 75}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 35}, source: {i: 76}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
-      - {target: {n: 2}, source: {i: 44}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 3}, source: {i: 45}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
       - {target: {n: 4}, source: {i: 46}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 16, log_max: 16}}}}
       - {target: {n: 5}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
@@ -31166,9 +31213,6 @@ tables:
       - {target: {n: 12}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 12}}}}
       - {target: {n: 13}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 6}}}}
       - {target: {n: 14}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 8}}}}
-      - {target: {n: 15}, source: {i: 58}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
-      - {target: {n: 16}, source: {i: 59}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
-      - {target: {n: 17}, source: {i: 60}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 18}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 19}, source: {i: 62}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 20}, source: {i: 63}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
@@ -31182,7 +31226,6 @@ tables:
       - {target: {n: 28}, source: {i: 71}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 9}}}}
       - {target: {n: 29}, source: {i: 72}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 30}, source: {i: 73}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
-      - {target: {n: 35}, source: {i: 78}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 2}, source: {i: 46}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 3}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 4}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 14}}}}
@@ -31196,9 +31239,7 @@ tables:
       - {target: {n: 13}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 14}, source: {i: 58}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
       - {target: {n: 18}, source: {i: 62}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
-      - {target: {n: 19}, source: {i: 63}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 20}, source: {i: 64}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
-      - {target: {n: 21}, source: {i: 65}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 22}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 11}}}}
       - {target: {n: 23}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 6}}}}
       - {target: {n: 24}, source: {i: 68}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 8}}}}
@@ -31207,15 +31248,11 @@ tables:
       - {target: {n: 27}, source: {i: 71}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 28}, source: {i: 72}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
       - {target: {n: 29}, source: {i: 73}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
-      - {target: {n: 30}, source: {i: 74}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
-      - {target: {n: 34}, source: {i: 78}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
       - {target: {n: 2}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
-      - {target: {n: 3}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
       - {target: {n: 4}, source: {i: 49}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 13}}}}
       - {target: {n: 5}, source: {i: 50}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 6}, source: {i: 51}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 2, log_max: 3}}}}
       - {target: {n: 8}, source: {i: 53}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 13}}}}
-      - {target: {n: 9}, source: {i: 54}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 10}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
       - {target: {n: 11}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 5}}}}
       - {target: {n: 12}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 10}}}}
@@ -31242,7 +31279,6 @@ tables:
       - {target: {n: 33}, source: {i: 78}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
       - {target: {n: 34}, source: {i: 79}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
       - {target: {n: 35}, source: {i: 80}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
-      - {target: {n: 2}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
       - {target: {n: 4}, source: {i: 50}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
       - {target: {n: 5}, source: {i: 51}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 6}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 5}}}}
@@ -31411,7 +31447,6 @@ tables:
       - {target: {n: 36}, source: {i: 78}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 11}}}}
       - {target: {n: 37}, source: {i: 79}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 36}, source: {i: 79}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 7}}}}
-      - {target: {n: 37}, source: {i: 80}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 38}, source: {i: 81}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 36}, source: {i: 80}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 37}, source: {i: 81}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
@@ -31442,13 +31477,9 @@ tables:
       - {target: {n: 42}, source: {i: 90}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
       - {target: {n: 43}, source: {i: 91}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 36}, source: {i: 85}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
-      - {target: {n: 37}, source: {i: 86}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
-      - {target: {n: 38}, source: {i: 87}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 39}, source: {i: 88}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
       - {target: {n: 40}, source: {i: 89}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 41}, source: {i: 90}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
-      - {target: {n: 42}, source: {i: 91}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
-      - {target: {n: 43}, source: {i: 92}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 3, log_max: 3}}}}
       - {target: {n: 36}, source: {i: 86}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 14}}}}
       - {target: {n: 37}, source: {i: 87}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 38}, source: {i: 88}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
