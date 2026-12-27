@@ -8224,7 +8224,7 @@ references:
     year: 2026
     arxiv: '2612.20061'
     contains: >-
-      For $r\geq2$ the identity of $P^9(2^r)\wedge\mathbb{HP}^2$ has order $2^r$, and $\pi_{54}$ of this space has exponent $2^{r+2}$ (abstract and Theorem 1.3, p. 3).
+      For $r\geq2$ the identity of $P^9(2^r)\wedge\mathbb{HP}^2$ has order $2^r$, and $\pi_{54}$ of this space has exponent $2^{r+2}$ (abstract and Theorem 1.3, p. 2).
     read: >-
       Read as arXiv v1: pp. 1–4.
   - id: IoninKuzminskiyMikhailovSemidetnov2026Barratt
@@ -55784,7 +55784,7 @@ problems:
     title: Which homotopy classes have maps that shrink volumes?
     status: open
     statement: >-
-      Given a class in $\pi_m(S^n)$ and a number $k$, are there maps in this class whose $k$-dilation is as small as one likes? The first undecided group is $\pi_6(S^3)=\mathbb{Z}/12$ with $k=3$, for the 10 elements of order greater than 2.
+      Given a class in $\pi_m(S^n)$ and a number $k$, are there maps in this class whose $k$-dilation is as small as one likes? The first undecided cases are in $\pi_6$ with $k=3$: the 10 elements of order greater than 2 in $\pi_6(S^3)=\mathbb{Z}/12$, and the non-zero element of $\pi_6(S^4)=\mathbb{Z}/2$.
     remaining: 'Most classes. For $n=m-1$ the question is answered.'
     history:
       - {date: 2013, event: 'Guth decides the case n = m − 1, and lists what is known for small groups', ref: Guth2013Areas, locator: 'arXiv v3, Main Theorem (p. 1) and § 13 (pp. 67–68)'}
@@ -55801,9 +55801,9 @@ problems:
     status: open
     statement: >-
       The Khovanov spectrum of a link splits into pieces. Is there a link for which one of the pieces is a suspension of $\mathbb{CP}^2$, two cells glued by $\eta$ and nothing else?
-    remaining: 'All of it, for knots and for links. No link with 11 crossings or fewer is an example.'
+    remaining: 'All of it, for knots and for links. No prime link with up to 11 crossings is an example, and no knot or hyperbolic link with up to 14.'
     history:
-      - {date: 2012, event: 'asked by Lipshitz and Sarkar in a preprint, printed in 2014; they found none with up to 11 crossings', ref: LipshitzSarkar2014Square, locator: 'arXiv v3, Question 5.2 (p. 37)'}
+      - {date: 2012, event: 'asked by Lipshitz and Sarkar in a preprint, printed in 2014; they found none among the prime links with up to 11 crossings', ref: LipshitzSarkar2014Square, locator: 'arXiv v3, Question 5.2 (p. 37)'}
       - {date: 2012, event: 'none in the computations of Seed either, for knots and hyperbolic links with up to 14 crossings and many knots with 15', ref: Seed2012, locator: 'arXiv v1, Remark 3 (p. 3)'}
     about: [atlas: classical_stable]
     verification:
@@ -55818,9 +55818,9 @@ problems:
     status: open
     statement: >-
       Does every closed smooth spin manifold of dimension 4 satisfy $b_2\geq\frac{11}8|\text{signature}|$? In terms of the intersection form $2pE_8\oplus qH$ the question is whether $q\geq3p$.
-    remaining: 'The cases with p at least 4. Beyond them equivariant maps between spheres alone do not suffice.'
+    remaining: 'The cases with p at least 4. For these cases equivariant maps between spheres alone do not suffice.'
     history:
-      - {date: 2022, event: 'Hopkins, Lin, Shi and Xu find the exact bound that equivariant maps between spheres can give; it proves the conjecture for p up to 3 and leaves the rest', ref: HopkinsLinShiXu2022, locator: 'arXiv v3, Conjectures 1.7 and 1.9 (p. 4), Theorem 1.21 and Remark 1.23 (p. 9)'}
+      - {date: 2022, event: 'Hopkins, Lin, Shi and Xu find the exact bound that equivariant maps between spheres can give; it gives the conjecture for p up to 3, which was known before, and no further', ref: HopkinsLinShiXu2022, locator: 'arXiv v3, Conjectures 1.7 and 1.9 (p. 4), Theorem 1.21 and Remark 1.23 (p. 9)'}
     about: [atlas: classical_stable]
     verification:
       level: citation_checked
@@ -55836,7 +55836,7 @@ problems:
       Let $L_n^f$ be the finite localizations, which are made with telescopes. Is $\mathbb{S}_{(p)}\to\lim_nL_n^f\mathbb{S}$ an isomorphism on homotopy groups, at least in high degrees? For the chromatic localizations $L_n$ this is a theorem of Hopkins and Ravenel, in all degrees.
     remaining: 'All of it, at every prime. We did not search for later work.'
     history:
-      - {date: 1992, event: 'the chromatic version, by Hopkins and Ravenel', ref: Ravenel1992Orange, locator: 'Theorem 7.5.7'}
+      - {date: 1992, event: 'the chromatic version, by Hopkins and Ravenel', ref: Ravenel1992Orange, locator: 'Theorem 7.5.7', note: 'the book was not read for this entry'}
       - {date: 2023, event: 'Blumberg, Mandell and Yuan call the telescopic version not known, and out of reach for K(S); the sphere is a summand of the limit', ref: BlumbergMandellYuan2023, locator: 'arXiv v2, p. 4'}
     about: [atlas: classical_stable]
     verification:
@@ -56626,13 +56626,13 @@ problems:
     title: Does multiplication by $h_i$ kill anything in Ext before the stem $2^{i-1}-1$?
     status: open
     statement: >-
-      Let $a\neq0$ be a class in $\operatorname{Ext}_A(\mathbb{F}_2,\mathbb{F}_2)$ in a stem between $1$ and $2^{i-1}-2$. Davis conjectured that $ah_i\neq0$. It is a theorem if the stem is at least 4 and at most $2^j$ with $i\geq2j+1$. In the next stem, $2^{i-1}-1$, there is always a class that is killed, namely $h_{i-1}$, as $h_{i-1}h_i=0$.
+      Let $a\neq0$ be a class in $\operatorname{Ext}_A(\mathbb{F}_2,\mathbb{F}_2)$ in a stem between $1$ and $2^{i-1}-2$. The conjecture, which Davis learned from Mahowald, says that $ah_i\neq0$. It is a theorem if the stem is at least 4 and at most $2^j$ with $i\geq2j+1$. In the next stem, $2^{i-1}-1$, there is always a class that is killed, namely $h_{i-1}$, as $h_{i-1}h_i=0$.
       In our [large table](/ext/classical/) the conjecture holds for $i=3,\dots,7$.
-    asked: Davis, 1981
+    asked: Mahowald, 1976; printed by Davis, 1981
     remaining: >-
       The range between the theorem and the conjecture, for $i\geq8$. We found no later result in a search.
     history:
-      - {date: 1981, event: 'conjectured, and proved in a smaller range', ref: Davis1981Infinite, locator: 'Conjecture 1.1 and Theorem 1.2 (p. 145)'}
+      - {date: 1981, event: 'printed as a conjecture that Mahowald mentioned in 1976, and proved in a smaller range', ref: Davis1981Infinite, locator: 'Conjecture 1.1 and Theorem 1.2 (p. 145)'}
     about: [atlas: classical_stable]
     verification:
       level: citation_checked
@@ -56645,7 +56645,7 @@ problems:
     title: Does the root invariant at most triple the stem?
     status: open
     statement: >-
-      Let $C_2$ act on the sphere $S^{n+k\sigma}$ with $k$ sign directions. If $k>2n>0$, then every stable equivariant map $S^{n+k\sigma}\to S^0$ is zero on the fixed points $S^n\to S^0$ (after completion at 2). In other words, the root invariant of an element of stem $n$ lies in a stem of at most $3n$. The bound is attained by $R(\eta^2)=\nu^2$ and $R(\eta^3)=\nu^3$. Mahowald and Ravenel stated the second form.
+      Let $C_2$ act on the sphere $S^{n+k\sigma}$ with $k$ sign directions. If $k>2n>0$, then every stable equivariant map $S^{n+k\sigma}\to S^0$ is zero on the fixed points $S^n\to S^0$ (after completion at 2). In other words, the root invariant of an element of stem $n$ lies in a stem of at most $3n$. The bound is attained by $R(\eta^2)=\nu^2$ and $R(\eta^3)=\nu^3$ (known values, not from the paper cited here; there the algebraic bound is sharp at $h_1^2$ and $h_1^3$). Mahowald and Ravenel stated the second form.
     asked: Bredon and Löffler; Mahowald and Ravenel
     remaining: >-
       All of it. An algebraic version in Ext holds for the stems below 30 by computer. We found no proof in a search, which was not thorough.
@@ -56668,7 +56668,7 @@ problems:
     history:
       - {date: 1979, event: 'recorded in a report for the Aarhus symposium of 1978', ref: HuangLiWuYang2026Barratt, locator: 'Introduction (v1, p. 1)', second_hand: true}
       - {date: '2026-12-12', event: 'a counterexample at the prime 2; the authors report a verification in Lean', ref: IoninKuzminskiyMikhailovSemidetnov2026Barratt, locator: 'Theorem (v1, p. 1)'}
-      - {date: '2026-12-12', event: 'counterexamples at the prime 2, found independently', ref: HuangWuYang2026, locator: 'Theorem 1.3 (v1, p. 3)'}
+      - {date: '2026-12-12', event: 'counterexamples at the prime 2, found independently', ref: HuangWuYang2026, locator: 'Theorem 1.3 (v1, p. 2)'}
       - {date: '2026-12-14', event: 'counterexamples without any exponent, at every prime', ref: HuangLiWuYang2026Barratt, locator: 'Theorem 1.1 and Example 1.2 (v1, p. 2)'}
     about: [atlas: classical_unstable]
     verification:
@@ -56745,7 +56745,7 @@ errata:
     kind: error
     title: 'Bauer 2004: the condition for a sum of four manifolds'
     statement: >-
-      Proposition 4.5 and Corollary 1.6 say that the invariant of a connected sum of four suitable almost complex manifolds is not zero exactly if $b_2^+\equiv4$ modulo 8. The proof gives the condition that 8 divides $d$, and this means $b_2^+\equiv12$ modulo 16.
+      Proposition 4.5 and Corollary 1.6 say that the invariant of a connected sum of four suitable almost complex manifolds is not zero exactly if $b_2^+\equiv4$ modulo 8, and the last sentence of the corollary uses the same condition. The proof gives the condition that 8 divides $d$, and this means $b_2^+\equiv12$ modulo 16.
     correction:
       ref: Bauer2004
       place: 'arXiv v1, Corollary 1.6 (p. 3) and Proposition 4.5 with its last line (p. 16)'
@@ -56811,14 +56811,14 @@ errata:
     added: '2026-12-27'
   - id: greenlees_quigley_2022_orientations
     kind: error
-    title: 'Greenlees–Quigley 2022: orientations for three groups of order 4 to 2p'
+    title: 'Greenlees–Quigley 2022: orientations for Klein, quaternion and dihedral groups'
     statement: >-
       Theorem 2.3 gives the rank of $\pi_V^G$ as a number of conjugacy classes of subgroups $H$, namely those for which $V^H$ has dimension 0 and is not reversed by the normalizer of $H$. In the examples for Klein's four-group, for $Q_8$ and for the dihedral groups of order $2p$ some of the lattices are not the right ones. For Klein's group the rank of $\pi_V$ at $V=\sigma_i-\sigma_j$ is 2, not 3.
     correction:
       ref: GreenleesQuigley2022
       place: 'arXiv v2, §§6.4–6.6 (pp. 8–11), the lattices $N_e^+$, for $Q_8$ also $N_{C_2}^+$, for $D_{2p}$ also $N_{C_2}$ and $N_{C_p}^+$'
       printed: 'for Klein''s group: $\sigma_i-\sigma_j$ lies in $N_e^+$; for $D_{2p}$: $1-\sigma$ lies in $N_{C_2}$, and only $2\phi_1$ lies in $N_{C_p}^+$'
-      correct: 'for Klein''s group: $\sigma_i-\sigma_j$ is reversed by $k$ and does not lie in $N_e^+$, but $3-\sigma_i-\sigma_j-\sigma_k$ does; for $D_{2p}$: $\sigma$ lies in $N_{C_2}$, $\phi_1$ in $N_{C_p}^+$ and $3-\sigma-\phi_1$ in $N_e^+$'
+      correct: 'for Klein''s group: $\sigma_i-\sigma_j$ is reversed by $i$ and $j$ and does not lie in $N_e^+$, but $3-\sigma_i-\sigma_j-\sigma_k$ does; for $D_{2p}$: $\sigma$ lies in $N_{C_2}$, $\phi_1$ in $N_{C_p}^+$ and $3-\sigma-\phi_1$ in $N_e^+$'
     sources:
       - {ref: GreenleesQuigley2022, locator: 'arXiv v2, Theorem 2.3 (p. 4) and Proposition 6.5 (p. 9)', says: 'the general rule, and rank 3 for $V=\sigma_a-\sigma_{a''}$'}
     resolution:
@@ -56869,7 +56869,7 @@ errata:
     resolution:
       state: resolved
       text: >-
-        The relation is Toda's. The proof needs that $\varepsilon$ has a non-zero image. This still follows if $\eta^2\sigma$ goes to zero in the spectrum in question, as it does in topological modular forms, where the seventh homotopy group is zero.
+        The relation is Toda's. The proof needs that $\varepsilon$ has a non-zero image. This still follows if $\eta^2\sigma$ goes to zero in the spectrum in question, as it does in topological modular forms, where the seventh homotopy group is zero. We have not checked this for the spectrum of the paper.
       by:
         - {ref: Isaksen2019StableStems, locator: 'Table 34 (v2, p. 124)'}
       basis: source
@@ -56968,21 +56968,21 @@ errata:
     added: '2026-12-27'
   - id: goerss_2008_survey_adams_facts
     kind: misprint
-    title: 'Goerss 2008: four formulas on the Adams spectral sequence'
+    title: 'Goerss 2008: five formulas on two spectral sequences'
     statement: >-
-      The survey quotes facts about Ext with slips. The vanishing range is printed as $0<t-s<2s+\varepsilon$, which would exclude the class $h_1$ of $\eta$. The relation $h_i^2h_{i+2}=h_{i+1}^2$ mixes the filtrations 3 and 2. The differential on $h_i$ and Toda's differential on $\beta_{p/p}$ have the wrong powers.
+      The survey quotes facts about Ext with slips. The vanishing range is printed as $0<t-s<2s+\varepsilon$, which would exclude the class $h_1$ of $\eta$. The relation $h_i^2h_{i+2}=h_{i+1}^2$ mixes the filtrations 3 and 2. The differential on $h_i$, Toda's differential on $\beta_{p/p}$ and Ravenel's differentials on $\beta_{p^{i+1}/p^{i+1}}$ have the wrong powers.
     correction:
       ref: Goerss2008Survey
       place: 'Theorem 2.3 (3), Theorem 2.5 and Remark 2.6 (p. 8), Remark 9.13 (p. 44)'
-      printed: '$0<t-s<2s+\varepsilon$; $h_i^2h_{i+2}=h_{i+1}^2$; $d_2h_i=h_{i-1}h_0^2$; $d_{2p-1}\beta_{p/p}=\alpha_1\beta_1^{p-1}$'
-      correct: '$0<t-s<2s-\varepsilon$; $h_i^2h_{i+2}=h_{i+1}^3$; $d_2h_i=h_0h_{i-1}^2$; $d_{2p-1}\beta_{p/p}=\alpha_1\beta_1^p$'
+      printed: '$0<t-s<2s+\varepsilon$; $h_i^2h_{i+2}=h_{i+1}^2$; $d_2h_i=h_{i-1}h_0^2$; $d_{2p-1}\beta_{p/p}=\alpha_1\beta_1^{p-1}$; $d_{2p-1}\beta_{p^{i+1}/p^{i+1}}=\alpha_1\beta_{p^i/p^i}^{p-1}$'
+      correct: '$0<t-s<2s-\varepsilon$; $h_i^2h_{i+2}=h_{i+1}^3$; $d_2h_i=h_0h_{i-1}^2$; $d_{2p-1}\beta_{p/p}=\alpha_1\beta_1^p$; $d_{2p-1}\beta_{p^{i+1}/p^{i+1}}=\alpha_1\beta_{p^i/p^i}^p$'
     sources:
-      - {ref: Goerss2008Survey, locator: 'pp. 8 and 44', says: 'the four formulas as printed'}
+      - {ref: Goerss2008Survey, locator: 'pp. 8 and 44', says: 'the five formulas as printed'}
       - {ref: Ravenel2003, locator: 'Theorems 3.4.5 (p. 87) and 4.4.22', says: 'the vanishing range, and $d_{2p-1}(\beta_{p/p})=a\alpha_1\beta_1^p$'}
     resolution:
       state: resolved
       text: >-
-        By the degrees. For Toda's differential: $\beta_{p/p}$ is in stem $p^2q-2$ with $q=2p-2$, and $\alpha_1\beta_1^p$ in stem $p^2q-3$.
+        By the degrees. For Toda's differential: $\beta_{p/p}$ is in stem $p^2q-2$ with $q=2p-2$, and $\alpha_1\beta_1^p$ in stem $p^2q-3$. The same count holds with $p^{i+2}$ in place of $p^2$.
       by:
         - {ref: Ravenel2003, locator: 'Theorems 3.4.5 (p. 87) and 4.4.22'}
       basis: atlas
@@ -57041,38 +57041,38 @@ errata:
       Mahowald's memoir has $[\iota_n,\eta_n^2\sigma_{n+2}]\neq0$ for all $n\equiv1$ modulo 8, $n\geq9$. Golasiński and Mukai prove that it is zero for $n=2^i-7$, $i\geq4$, so for $n=9,25,57,\ldots$, and non-zero for the other $n$. The reason is Mahowald's own family $\eta_i$ in the stems $2^i$, found ten years later.
     correction:
       ref: Mahowald1967Metastable
-      place: 'the Whitehead products of $\eta^2\sigma$ for $n\equiv1$ modulo 8'
-      printed: 'non-zero for all these $n$, as reported by Golasiński and Mukai'
+      place: 'Theorem C with Table 2 (pp. 3–4), row $i=1$, column $\eta^2\rho_j$'
+      printed: 'order 2 for all these $n$'
       correct: 'zero exactly for $n=2^i-7$'
     sources:
       - {ref: GolasinskiMukai2004, locator: 'p. 2 and Theorem 4.8 (p. 21)', says: 'how the result of the memoir should be stated'}
-      - {ref: Mahowald1967Metastable, locator: 'as reported by Golasiński and Mukai, p. 2; we did not read the memoir for this', says: 'the products are non-zero for all these $n$'}
+      - {ref: Mahowald1967Metastable, locator: 'Theorem C and Table 2 (pp. 3–4)', says: 'the products have order 2 for all these $n$'}
     resolution:
       state: resolved
       text: >-
-        By the proof on p. 21. The memoir itself was not looked at for this.
+        By the proof on p. 21. Golasiński and Mukai credit a private communication of Mahowald (p. 2).
       by:
         - {ref: GolasinskiMukai2004, locator: 'Theorem 4.8 (p. 21)'}
       basis: source
     atlas_choice: 'The [essay on families of maps](/notes/families-of-maps/) has the corrected statement.'
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 2 and 21 of arXiv v1; what the memoir says is taken from there'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 2 and 21 of arXiv v1, and pp. 3 and 4 of the memoir in a scan'}
     added: '2026-12-27'
   - id: kaji_ohsita_theriault_2015_exponents
     kind: error
     title: 'Kaji–Ohsita–Theriault 2015: exponents of symmetric spaces'
     statement: >-
-      Theorem 7.3 lists homotopy exponents of the classical symmetric spaces for $p\geq5$, for example $p^{2n-1}$ for $U(n)/(U(m)\times U(n-m))$ and $p^{4n-1}$ for $\mathrm{Sp}(n)/U(n)$. The number in each case is the dimension of the largest sphere in the space. The exponent of $S^{2m+1}$ is $p^m$, so the values are $p^{n-1}$ and $p^{2n-1}$.
+      Theorem 7.3 lists homotopy exponents of the classical symmetric spaces for $p\geq5$, for example $p^{2n-1}$ for $U(n)/(U(m)\times U(n-m))$ and $p^{4n-1}$ for $\mathrm{Sp}(n)/U(n)$. In most rows the printed number is the dimension of the largest sphere in the space; in the rows AII and DIII it is larger by two. The exponent of $S^{2m+1}$ is $p^m$, so the two values are $p^{n-1}$ and $p^{2n-1}$.
     correction:
       ref: KajiOhsitaTheriault2015
       place: 'Theorem 7.3 (arXiv v1, p. 28), all rows'
-      printed: '$p^{2m+1}$, where $S^{2m+1}$ is the largest sphere'
-      correct: '$p^m$; where the paper has an upper bound $p^{2m+2}$ it is $p^{m+1}$'
+      printed: 'AI: $p^{4n+1}$ and $p^{4n-1}$; AII: $p^{4n-1}$; AIII: $p^{2n-1}$; BDI, CI, CII: $p^{4n-1}$; DIII: $p^{4n-3}$'
+      correct: 'AI: $p^{2n}$ and $p^{2n-1}$; AII: $p^{2n-2}$; AIII: $p^{n-1}$; BDI, CI, CII: $p^{2n-1}$; DIII: $p^{2n-3}$; for $p-1=n$ the upper bound in the rows AI and AII is one power higher'
     sources:
       - {ref: KajiOhsitaTheriault2015, locator: 'Theorem 5.4 (p. 17), Theorem 7.1 and the paragraph before Theorem 7.3 (p. 27)', says: 'the spheres in each space, and the exponent $p^m$ of a space whose largest sphere is $S^{2m+1}$'}
     resolution:
       state: resolved
       text: >-
-        By the paper's own argument on p. 27, which has the right rule. The published version was not compared.
+        By the paper's own argument on p. 27, which has the right rule, and the spheres of Theorem 5.4. For example $\mathrm{SU}(4)/\mathrm{Sp}(2)=S^5$ has the exponent $p^2$. The published version was not compared.
       by:
         - {ref: KajiOhsitaTheriault2015, locator: 'the paragraph before Theorem 7.3 (p. 27)'}
       basis: source
@@ -57193,11 +57193,11 @@ errata:
     kind: error
     title: 'Baues–Jibladze 2004: one $d_2$ is missing in the list'
     statement: >-
-      The paper lists all non-zero $d_2$ of the Adams spectral sequence at 2 up to internal degree 39, found by a computer program. It has $d_2(j)=h_0Pe_0$ and $d_2(h_0j)=h_0^2Pe_0$, from stem 26 to stem 25, but not the next one, $d_2(h_0^2j)=h_0^3Pe_0$. As $d_2$ commutes with $h_0$ and $h_0^3Pe_0\neq0$, it is non-zero. The chart below the list draws all three.
+      The paper lists all non-zero $d_2$ of the Adams spectral sequence at 2 up to internal degree 39. It has $d_2(j)=h_0Pe_0$ and $d_2(h_0j)=h_0^2Pe_0$, from stem 26 to stem 25, but not the next one, $d_2(h_0^2j)=h_0^3Pe_0$. As $d_2$ commutes with $h_0$ and $h_0^3Pe_0\neq0$, it is non-zero. The chart below the list draws all three.
     correction:
       ref: BauesJibladze2004
-      place: 'the second list on p. 17'
-      printed: 'two further differentials, on $\hat g^{36}_7$ and $\hat g^{37}_8$'
+      place: 'the first list on p. 17 (generators of degree below 36)'
+      printed: 'no differential on $\hat g^{35}_9$'
       correct: 'also $d_{(2)}(\hat g^{35}_9)=\hat g^{36}_{11}$'
     sources:
       - {ref: BauesJibladze2004, locator: 'the lists and the chart on p. 17', says: 'the lists without, the chart with this differential'}
@@ -57215,14 +57215,14 @@ errata:
     kind: disagreement
     title: Which exponents did Barratt and Mahowald conjecture?
     statement: >-
-      Selick's introduction (1984) states the conjecture on the 2-primary exponents of $\pi_*(S^{2n+1})$ by factors: from $S^{2n-1}$ to $S^{2n+1}$ the exponent grows by 4, 2, 1, 2 for $n\equiv1,2,3,0\pmod4$. That gives $64$ on $S^{11}$ and $128$ on $S^{13}$, and Mahowald is said to have shown that such orders occur. Davis and Mahowald (1989) refer to that paper and state other values: $2^n$ for $n\equiv0,3$ and $2^{n-1}$ for $n\equiv1,2$, so $16$ on $S^{11}$ and $32$ on $S^{13}$. The two agree for $n\equiv0,3$ and on $S^3$ and $S^5$.
+      Selick's introduction (1984) states the conjecture on the 2-primary exponents of $\pi_*(S^{2n+1})$ by factors: from $S^{2n-1}$ to $S^{2n+1}$ the exponent grows by 4, 2, 1, 2 for $n\equiv1,2,3,0\pmod4$. That gives $64$ on $S^{11}$ and $128$ on $S^{13}$, and Mahowald is said to have shown that such orders occur. Davis and Mahowald (1989) refer to that paper and state other values: $2^n$ for $n\equiv0,3$ and $2^{n-1}$ for $n\equiv1,2$, so $16$ on $S^{11}$ and $32$ on $S^{13}$. The two agree for $n\equiv0,3$. Davis and Mahowald state theirs for $n\geq3$ only.
     sources:
       - {ref: Selick1984, locator: '§1 (p. 97)', says: 'the factors 4, 2, 1, 2'}
       - {ref: DavisMahowald1989, locator: 'p. 49', says: 'the exponents $2^n$ and $2^{n-1}$, for $n\geq3$'}
     resolution:
       state: resolved
       text: >-
-        The values of Davis and Mahowald are what the image of J gives. In the stem 31 an element of order 64 has sphere of origin $S^{14}$ at the earliest by their Theorem 1.1, and so none lives on $S^{11}$. The periodic part of the homotopy of $S^{2n+1}$ has the same orders for $n\geq3$. In our tables, up to the stem 31, the largest 2-primary orders on $S^{11}$ and $S^{13}$ are 16 and 32. Whether the exponents are larger in higher stems is part of the conjecture, which is open.
+        The values of Davis and Mahowald are what the image of J gives. In the stem 31 an element of order 64 of the image of J has sphere of origin $S^{14}$ at the earliest by their Theorem 1.1, and so no such element lives on $S^{11}$. The periodic part of the homotopy of $S^{2n+1}$ has the same orders for $n\geq3$. In our tables, up to the stem 31, the largest 2-primary orders on $S^{11}$ and $S^{13}$ are 16 and 32. Whether the exponents are larger in higher stems is part of the conjecture, which is open.
       by:
         - {ref: DavisMahowald1989, locator: 'p. 49 and Theorem 1.1'}
       basis: source
@@ -57258,7 +57258,7 @@ errata:
     kind: error
     title: 'Behrens 2007: $\nu^3$ is not $\sigma\eta^2$'
     statement: >-
-      After Theorem 11.1 the paper lists the root invariants in its table that are not periodic of height 2, and among them "$\nu^3=\sigma\eta^2$". In the stable stem 9 the relation is $\nu^3=\eta^2\sigma+\eta\varepsilon$, and $\eta\varepsilon\neq0$. The table itself has $\nu^3$ as the value on $\eta^3$, and is not affected.
+      After Theorem 11.1 the paper lists the root invariants in its table that are not periodic of height 2, and among them "$\nu^3=\sigma\eta^2$". In the stable stem 9 the relation is $\nu^3=\eta^2\sigma+\eta\varepsilon$, and $\eta\varepsilon\neq0$. The printed relation holds on the second page of the Adams spectral sequence, as $h_2^3=h_1^2h_3$, but not in the homotopy group. The table itself has $\nu^3$ as the value on $\eta^3$, and is not affected.
     correction:
       ref: Behrens2007Root
       place: 'the paragraph after Theorem 11.1 (p. 30)'
@@ -63055,13 +63055,13 @@ errata:
     sources:
       - {ref: James1971Products, locator: 'Lemma (5.5) and (5.4) (p. 340)', says: '$D^4\colon\pi_r(S^q)\to\pi_{r+4}(S^q)$ is trivial for $q\geq2$'}
       - {ref: James1976Stiefel, locator: 'Proposition (16.9) (p. 106)', says: 'the same, with no condition on $q$'}
-      - {ref: Toda1962, locator: '(5.3) (p. 42)', says: '$\eta_3^3=2\nu''$ at the prime 2, an element of order 2'}
+      - {ref: Toda1962, locator: '(5.3) (p. 40)', says: '$\eta_3^3=2\nu''$ at the prime 2, an element of order 2'}
     resolution:
       state: resolved
       text: >-
         Composition with $\eta_2$ is an isomorphism $\pi_6(S^3)\to\pi_6(S^2)$, so $\eta_3^3\neq0$ gives $\eta_2\eta_3\eta_4\eta_5\neq0$. For $q\geq3$ the product is $E^{q-3}(\eta_3^3\eta_6)=0$, as $\eta_3^3$ is an even multiple and $\pi_7(S^3)=\mathbb{Z}/2$.
       by:
-        - {ref: Toda1962, locator: '(5.3) (p. 42)'}
+        - {ref: Toda1962, locator: '(5.3) (p. 40)'}
       basis: atlas
     atlas_choice: 'No value of the atlas uses the lemma.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both places by James read on page images; the theorem that $D^6=0$ on the homotopy of rotation groups, which the paper derives, was not checked'}
@@ -63190,7 +63190,7 @@ errata:
       ref: KapranovVoevodsky1991
       place: 'Theorem 3.7 and Corollary 3.8 (p. 45)'
       printed: 'an equivalence with the homotopy category of CW complexes, and with $n$-types for each $n$'
-      correct: 'false for $n=3$ and for $n=\infty$'
+      correct: 'false for every $n\geq3$ and for $n=\infty$'
     sources:
       - {ref: KapranovVoevodsky1991, locator: 'Theorem 3.7 and Corollary 3.8 (p. 45)', says: 'both equivalences'}
       - {ref: Simpson1998Strict, locator: 'Proposition 5.1 and Corollary 5.2 (v1, p. 16)', says: 'no strict 3-groupoid realizes the 3-type of $S^2$, for any realization with the expected homotopy groups; so Corollary 3.8 fails if Propositions 2.7 and 3.5 of the paper hold'}
@@ -63277,7 +63277,7 @@ errata:
     kind: misprint
     title: 'Suslin 1977, §5: a sign in the forms $I_r$ for even $r$'
     statement: >-
-      The matrices $\alpha_r(v,w)$ of the paper, now called Suslin matrices, are self-adjoint or orthogonal or symplectic for a form $I_r$, by the remainder of $r$ modulo 4 (Lemma 5.3). For even $r$ the page defines $I_r$ as the block matrix with $I_{r-1}$ twice on the diagonal. With this definition the parts a) and c) of the lemma are false, for example for $r=2$.
+      The matrices $\alpha_r(v,w)$ of the paper, now called Suslin matrices, are self-adjoint or orthogonal or symplectic for a form $I_r$, by the remainder of $r$ modulo 4 (Lemma 5.3). For even $r$ the page defines $I_r$ as the block matrix with $I_{r-1}$ twice on the diagonal. With this definition the lemma is false, for example for $r=2$ and $r=3$.
     correction:
       ref: Suslin1977StablyFree
       place: '§5, definition of $I_r$ for $r=2k$ (p. 548 of the Russian original)'
@@ -63295,50 +63295,26 @@ errata:
     atlas_choice: 'The atlas uses only Proposition 1.6 of the paper.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image; computed in `tests/test_suslin_works.py`'}
     added: '2026-12-27'
-  - id: suslin_1987_transfer_bloch
-    kind: error
-    title: 'Suslin 1987: a transfer on the Bloch group for every extension'
-    statement: >-
-      The lecture says that for every finite extension $E/F$ the transfer of $K_3$ gives a transfer $B(E)\to B(F)$ on Bloch groups. For $\mathbb{C}/\mathbb{R}$ there is none.
-    correction:
-      ref: Suslin1987Fields
-      place: '§6, before Proposition 6.2 (p. 237)'
-      printed: 'for every finite $E/F$'
-      correct: 'for example if $E$ and $F$ have the same roots of unity'
-    sources:
-      - {ref: Suslin1987Fields, locator: '§6 (p. 237)', says: 'the transfer of $K_3$ defines $B(E)\to B(F)$ if $E/F$ is finite'}
-      - {ref: Suslin1990Bloch, locator: 'Remark 5.2 (p. 198)', says: 'a transfer exists if the roots of unity of $E$ become monomial matrices over $F$; the example $\mathbb{C}/\mathbb{R}$ shows that this is needed'}
-    resolution:
-      state: resolved
-      text: >-
-        The later paper of the same author restricts the statement. In the example, the element $c=[x]+[1-x]$ has order 6 in $B(\mathbb{R})$ (Proposition 1.1, p. 183) and is zero in $B(\mathbb{C})$ (Lemma 1.5, p. 181). A transfer would give $2c=0$.
-      by:
-        - {ref: Suslin1990Bloch, locator: 'Remark 5.2 (p. 198)'}
-      basis: authors
-    atlas_choice: 'The atlas has no table of Bloch groups.'
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both places read on page images; the remark was read up to the foot of p. 198'}
-    added: '2026-12-27'
   - id: suslin_1999_two_formulas
     kind: misprint
-    title: 'Suslin 1999, Voevodsky''s proof: an index and a sign'
+    title: 'Suslin 1999, Voevodsky''s proof: an index in the coproduct'
     statement: >-
-      In the coproduct of the motivic Steenrod operation $P^i$ the second sum is printed over $a+b=i-2$. In the formula for the characteristic number $s_d$ of the quadric of dimension $d=2^{n-1}-1$ the sign is reversed: for $n=2$ the quadric is a conic with $s_1=2$, and the formula gives $-2$.
+      In the coproduct of the motivic Steenrod operation $P^i$ the second sum is printed over $a+b=i-2$. It is over $a+b=i-1$.
     correction:
       ref: Suslin1999Milnor
-      place: 'Theorem 6.2 (3) (p. 186); after Theorem 4.11 (p. 184)'
-      printed: '$a+b=i-2$; $2(2^{2^{n-1}-1}-2^{n-1}-1)$'
-      correct: '$a+b=i-1$; $2(2^{n-1}+1-2^{2^{n-1}-1})$'
+      place: 'Theorem 6.2 (3) (p. 186)'
+      printed: '$a+b=i-2$'
+      correct: '$a+b=i-1$'
     sources:
       - {ref: Suslin1999Milnor, locator: 'Theorem 6.2 (3) (p. 186)', says: 'the coproduct, with $a+b=i-2$ in the second sum'}
-      - {ref: Suslin1999Milnor, locator: 'after Theorem 4.11 (p. 184)', says: '$s_d=2(2^{2^{n-1}-1}-2^{n-1}-1)$'}
     resolution:
       state: resolved
       text: >-
-        For $\ell=2$ the operation $P^i$ has degree $2i$. A term $\tau\,\beta P^a\otimes\beta P^b$ has degree $2a+2b+2$, so $a+b=i-1$. The tangent bundle of a quadric in $\mathbb{P}^{d+1}$ gives $s_d=2(d+2-2^d)$. Neither point matters for the proof, which needs $s_d$ only modulo 4.
+        For $\ell=2$ the operation $P^i$ has degree $2i$. A term $\tau\,\beta P^a\otimes\beta P^b$ has degree $2a+2b+2$, so $a+b=i-1$.
       by:
         - {ref: Suslin1999Milnor, locator: 'Theorem 6.2 (p. 186)'}
       basis: atlas
-    atlas_choice: 'The atlas uses neither formula.'
+    atlas_choice: 'The atlas does not use the formula.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on page images'}
     added: '2026-12-27'
 efforts:
