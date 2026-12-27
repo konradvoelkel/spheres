@@ -357,3 +357,16 @@ def test_quotients_of_divisible_groups_are_dropped(
     )
     # over the reals nothing is dropped
     assert T.drop_quotients(t, lambda s, n: A.zero_mod(s, n, "R")) == t
+
+
+def test_a_normal_form_is_remembered_only_without_a_resolver(
+    atlas: Atlas,
+) -> None:
+    """`normalize` works a term out once per vocabulary; what a symbol stands for at one cell must not get in."""
+    voc = T.Vocabulary(atlas.voc.symbols, atlas.voc.normalize_rules)
+    t = T.parse("pi^s_3", voc)
+    plain = T.normalize(t, voc)
+    assert not plain.concrete and voc.forms[t] == plain
+    with_value = T.normalize(t, voc, lambda _s: T.parse("Z/24", voc))
+    assert with_value == T.NF(torsion=(3, 8))
+    assert T.normalize(t, voc) is plain

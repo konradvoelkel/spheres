@@ -177,6 +177,10 @@ class Vocabulary:
     parsed: dict[str, Term] = field(
         default_factory=dict, compare=False, repr=False
     )
+    # term -> normal form, filled by normalize()
+    forms: dict[Term, NF] = field(
+        default_factory=dict, compare=False, repr=False
+    )
 
     def by_length(self) -> list[Symbol]:
         return sorted(
@@ -600,6 +604,17 @@ def _idempotent(voc: Vocabulary, nf: NF) -> bool:
 Resolver = Callable[[Sym], "Term | None"]
 
 
+def normalize(t: Term, voc: Vocabulary, resolve: Resolver | None = None) -> NF:
+    """The normal form of a concrete term. Without a resolver each term is brought to it, and the result checked,
+    once per vocabulary: a few thousand terms stand in all cells. Raises TermError and ExprError."""
+    if resolve is not None:
+        return _normal_form(t, voc, resolve)
+    nf = voc.forms.get(t)
+    if nf is None:
+        nf = voc.forms[t] = _normal_form(t, voc)
+    return nf
+
+
 @deal.raises(TermError, ExprError)
 @deal.post(nf_ok)
 @deal.ensure(
@@ -607,7 +622,9 @@ Resolver = Callable[[Sym], "Term | None"]
         result is None or resolve is not None or _idempotent(voc, result)
     )
 )
-def normalize(t: Term, voc: Vocabulary, resolve: Resolver | None = None) -> NF:
+def _normal_form(
+    t: Term, voc: Vocabulary, resolve: Resolver | None = None
+) -> NF:
     if not is_concrete(t):
         raise TermError("instantiate a family's value before normalizing it")
     return _nf(t, voc, resolve, 0)

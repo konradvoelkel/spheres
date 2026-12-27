@@ -97,7 +97,7 @@ def check_ext_bound(A: Atlas, d: dict[str, Any]) -> Findings:
     if not any(A.kind(a) in TABLES for a in A.atlases):
         return
     try:
-        table = A.resolve(A.base_candidates())
+        table = A.base_table()
     except (ExprError, KeyError):
         return  # reported by check_cells
     values = _explicit(A, d)
