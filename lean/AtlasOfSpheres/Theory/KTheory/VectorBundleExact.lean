@@ -60,7 +60,8 @@ def HasProjectiveStalks {Y : Scheme.{u}} (M : Y.Modules) : Prop :=
 /-- The stalks of a vector bundle are projective. -/
 theorem hasProjectiveStalks_of_isFiniteLocallyFree {Y : Scheme.{u}} {M : Y.Modules}
     (h : Scheme.Modules.isFiniteLocallyFree Y M) : HasProjectiveStalks M := fun y ↦
-  FiniteLocallyFreeSheaf.projective_stalk (⟨M, h⟩ : FiniteLocallyFreeSheaf Y) y
+  @Module.Projective.of_free _ _ _ _ _
+    (FiniteLocallyFreeSheaf.free_stalk (⟨M, h⟩ : FiniteLocallyFreeSheaf Y) y)
 
 /-- On stalks, an extension by a module with projective stalks splits: the map of the stalks of the
 subsheaf has a retraction. -/

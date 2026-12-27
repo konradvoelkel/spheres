@@ -101,7 +101,7 @@ the use of AI is named in the pull request.
 (mathlib of 2026-11-30, TauCeti of 2026-12-06) to 2026-12-20 (TauCeti `main-2026-12-17`, mathlib `b19a33d`). TauCeti grows
 daily: search the current versions again before a pull request. Not every new file is general; the files with nothing to
 offer are listed at the end, with the duplicates of library lemmas found on the way. What the two pins since then mean for our
-files is in "Since the pin of 2026-12-20", "Since the pin of 2026-12-24" and "Since the pin of 2026-12-25".
+files is in "Since the pin of 2026-12-20", "Since the pin of 2026-12-24", "Since the pin of 2026-12-25" and "Since the pin of 2026-12-26".
 
 ## `ForMathlib/`
 
@@ -248,6 +248,19 @@ duplicate: `continuous_comp_curry` (`Theory/Equivariant/EquivariantMapping.lean`
 - Whitehead's theorem for abelian spaces ([7deb510](https://github.com/TauCetiProject/TauCeti/commit/7deb51067ca));
 - $K_2$ of a finite field is trivial ([41b5440](https://github.com/TauCetiProject/TauCeti/commit/41b54405d11));
 - the group schemes $\operatorname{GPin}(q)$ and $\operatorname{GSpin}(q)$ ([5bafd70](https://github.com/TauCetiProject/TauCeti/commit/5bafd70dcab)).
+
+## Since the pin of 2026-12-26
+
+Read on 2026-12-27 in TauCeti `main-2026-12-26` (rev `7e5df54`; mathlib and Lean unchanged) with `scripts/tauceti_pin.py`: 2,023 commits, 45 of the
+241 modules we import changed, none deleted or renamed. 80 new names agree with one of ours. Those in files near the atlas were compared: other objects, or the same
+construction for other spaces (`homotopyFiberMap` is for topological pairs, ours for simplicial presheaves; `boundaryHom` for quasifibrations, ours for Serre
+fibrations), so nothing was dropped; the rest were judged by their file only. What an open item could use:
+
+- Whitehead's theorem for Kan complexes ([d088840](https://github.com/TauCetiProject/TauCeti/commit/d0888401e)): perhaps for `simplicial_sphere_degree` (V6 in `lean-plan.md` §3.6);
+- the admissible basis of the mod 2 Steenrod algebra and its Milnor dual ([eeb6a03](https://github.com/TauCetiProject/TauCeti/commit/eeb6a0363));
+- the Hopf invariant of a map followed by a map of spheres ([4255fba](https://github.com/TauCetiProject/TauCeti/commit/4255fba10));
+- the homology of the loops on a suspension ([ba6b803](https://github.com/TauCetiProject/TauCeti/commit/ba6b8037f)), quasifibrations ([6f7dc9d](https://github.com/TauCetiProject/TauCeti/commit/6f7dc9d6c));
+- the affine quadric is homotopy equivalent to a sphere ([60aa5d3](https://github.com/TauCetiProject/TauCeti/commit/60aa5d34a)).
 
 ## New files with nothing general (2026-12-20)
 
