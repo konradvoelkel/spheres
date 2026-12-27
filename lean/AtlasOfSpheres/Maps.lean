@@ -486,4 +486,97 @@ theorem afh_alpha1_squared_realization_splits (p q a b : ℤ) (h : p = 3 ∧ q =
   sorry
 -- ATLAS-STUB-END: afh_alpha1_squared_realization_splits
 
+-- ATLAS-STUB-BEGIN: c2su_fixed_iso  sha256:f42961cb4619ca76
+/-- Atlas map rule `c2su_fixed_iso`: $`\operatorname{SU}(n)` and its fixed points.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem c2su_fixed_iso (n a b : ℤ) (h : b = 0 ∨ a ≤ 2) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Bijective (c2SUFixed n.toNat a.toNat b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  exact bijective_c2SUFixed (by omega) (by omega) (by omega)
+-- ATLAS-STUB-END: c2su_fixed_iso
+
+-- ATLAS-STUB-BEGIN: c2su_fixed_onto  sha256:89c508afda4159c5
+/-- Atlas map rule `c2su_fixed_onto`: $`\operatorname{SU}(n)`: onto the fixed points.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: surjective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem c2su_fixed_onto (n a b : ℤ) (h : b ≥ 1 ∧ a = 3) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Surjective (c2SUFixed n.toNat a.toNat b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  exact surjective_c2SUFixed (by omega) (by omega) (by omega)
+-- ATLAS-STUB-END: c2su_fixed_onto
+
+-- ATLAS-STUB-BEGIN: eval_c2sp_iso  sha256:2622ef7d989026cd
+/-- Atlas map rule `eval_c2sp_iso`: $`\operatorname{Sp}(1)` is $`S^{1+2\sigma}`.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem eval_c2sp_iso (n a b : ℤ) (h : n = 1) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) (h5 : 0 ≤ 4 * n - 1) (h6 : 0 ≤ 2 * n) :
+    Function.Bijective (c2EvalSp n.toNat (Int.toNat (4 * n - 1)) (Int.toNat (2 * n)) a.toNat b.toNat (by omega) (by omega) (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  subst h
+  exact bijective_c2EvalSp_one a.toNat b.toNat
+-- ATLAS-STUB-END: eval_c2sp_iso
+
+-- ATLAS-STUB-BEGIN: eval_c2su_iso  sha256:25eb53f344229a23
+/-- Atlas map rule `eval_c2su_iso`: $`\operatorname{SU}(2)` is $`S^{1+2\sigma}`.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem eval_c2su_iso (n a b : ℤ) (h : n = 2) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) (h5 : 0 ≤ 2 * n - 1) :
+    Function.Bijective (c2EvalSU n.toNat (Int.toNat (2 * n - 1)) a.toNat b.toNat (by omega) (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  subst h
+  exact bijective_c2EvalSU_two a.toNat b.toNat
+-- ATLAS-STUB-END: eval_c2su_iso
+
+-- ATLAS-STUB-BEGIN: c2sp_fixed_iso  sha256:32688aa267cfa51b
+/-- Atlas map rule `c2sp_fixed_iso`: $`\operatorname{Sp}(n)` and its fixed points.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem c2sp_fixed_iso (n a b : ℤ) (h : b = 0 ∧ a ≥ 2) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Bijective (c2SpFixed n.toNat a.toNat b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  obtain ⟨rfl, ha⟩ := h
+  exact bijective_c2SpFixed (by omega)
+-- ATLAS-STUB-END: c2sp_fixed_iso
+
+-- ATLAS-STUB-BEGIN: stab_msl_edge  sha256:a6fac96b8fe78e5f
+/-- Atlas map rule `stab_msl_edge`: Edge of the stable range of $`\operatorname{SL}_n`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
+Value: surjective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stab_msl_edge (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h : a - b = n - 1) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Surjective (stabMotSL k n.toNat a.toNat b.toNat (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stab_msl_edge
+
+-- ATLAS-STUB-BEGIN: stab_msl_iso  sha256:bce0efd2ff8f4731
+/-- Atlas map rule `stab_msl_iso`: Stable range of $`\operatorname{SL}_n`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stab_msl_iso (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h : a - b ≤ n - 2) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Bijective (stabMotSL k n.toNat a.toNat b.toNat (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stab_msl_iso
+
+-- ATLAS-STUB-BEGIN: stab_msp_edge  sha256:7c95591757630650
+/-- Atlas map rule `stab_msp_edge`: Edge of the stable range of $`\operatorname{Sp}_n`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
+Value: surjective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stab_msp_edge (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h : a - b = n) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : n % 2 = 0) (h5 : 0 ≤ a) :
+    Function.Surjective (stabMotSp k n.toNat a.toNat b.toNat (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stab_msp_edge
+
+-- ATLAS-STUB-BEGIN: stab_msp_iso  sha256:c388828d866a384c
+/-- Atlas map rule `stab_msp_iso`: Stable range of $`\operatorname{Sp}_n`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stab_msp_iso (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h : a - b ≤ n - 1) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : n % 2 = 0) (h5 : 0 ≤ a) :
+    Function.Bijective (stabMotSp k n.toNat a.toNat b.toNat (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stab_msp_iso
+
 end AtlasOfSpheres.Maps

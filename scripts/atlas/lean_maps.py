@@ -8,7 +8,10 @@ real fixed-point map `c2StableFixedPoints` (`EquivariantFixedPoints.lean`), `sta
 homotopy groups `EtalePi` of the Bousfield–Kan completion (`BousfieldKan.lean`), `complex_unstable` and
 `real_unstable` the real realizations `motivicComplex`, `motivicReal` and `motivicRealGrp` (`RealizationMaps.lean`) and,
 out of the sheaf of sets, the function `motivicComplexSet` (`ComplexRealizationSet.lean`);
-a map out of an unstable C₂ cell is a function, stated only as bijective, injective or surjective; `complex_stable`
+a map out of an unstable C₂ cell is a function, stated only as bijective, injective or surjective, and so are
+`fixed_points_c2su`, `fixed_points_c2sp`, `eval_c2su` and `eval_c2sp` (`c2SUFixed`, `c2SpFixed`, `c2EvalSU`, `c2EvalSp`,
+`EquivariantGroupsMaps.lean`) out of the groups with an involution, and `stab_msl`, `stab_msp` (`stabMotSL`, `stabMotSp`, `MotivicStableGroups.lean`)
+into the stable split groups; `complex_stable`
 and `c2_stable_realization` the real stable realizations `motivicComplexStable` and `motivicC2Stable`
 (`StableRealization.lean`, `StableC2Realization.lean`). No map is a placeholder: a rule of a map without a
 definition gets no statement.
@@ -36,6 +39,7 @@ from .lean_terms import (
     cell,
     lean_expr,
     mot_sub,
+    need_field,
     nexpr,
     quantify,
 )
@@ -219,9 +223,17 @@ def map_statement(
             f"index {ctx.fld} clashes with the base field", "name"
         )
     names, t, s = quantify(fk, mr.where, ctx)
-    a, comm = _source_cell(mr, m.id, fk, t, s, ctx)
     if MAPS.get((m.kind, fk), ("", None))[0] != tk:
         raise Unexpressible("the map's kinds do not match kinds.py", "map")
+    if m.id in C2_GROUP_MAPS:
+        f = _c2_group_map(mr, m.id, t, s, ctx)
+        statement = PROPERTY[mr.property].format(f=f)
+        return statement, binder, names
+    if m.id in STABLE_SPLIT_GROUPS:
+        f = _stable_split_group(mr, m.id, t, s, ctx)
+        statement = PROPERTY[mr.property].format(f=f)
+        return statement, binder, names
+    a, comm = _source_cell(mr, m.id, fk, t, s, ctx)
     tt, ss = affine(m.kind, fk, tk, single=m.id in MAP_TERMS)
     to_base = m.to_base or ""
     # a map into an ℓ-adic atlas binds ℓ, after the source base's binders
@@ -296,6 +308,59 @@ def _source_cell(
             "map",
         )
     return a, comm
+
+
+# the inclusions into the stable split groups, functions on the sheaves of sets (Interface/MotivicGroups.lean): for
+# every a ≥ b, on the group levels too, where they are the underlying functions
+STABLE_SPLIT_GROUPS = {"stab_msl": "stabMotSL", "stab_msp": "stabMotSp"}
+
+
+def _stable_split_group(
+    mr: MapRule, map_id: str, t: dict[str, Ix], s: dict[str, Ix], ctx: Ctx
+) -> str:
+    """`stabMotSL k n a b` or `stabMotSp k n a b`, π_{a,b}(G_n)(k) → π_{a,b}(G)(k)."""
+    if mr.property not in C2_PROPERTIES:
+        raise Unexpressible(
+            f"property {mr.property} of a map out of a sheaf of sets", "map"
+        )
+    k = need_field(ctx, "the motivic atlas")
+    n, a, b = (nexpr(i, ctx) for i in (t["n"], s["a"], s["b"]))
+    return f"{STABLE_SPLIT_GROUPS[map_id]} {k} {n} {a} {b}{OMEGA}"
+
+
+# the maps out of a C₂ group cell with a Lean function (EquivariantGroupsMaps.lean)
+C2_GROUP_MAPS = {
+    "fixed_points_c2su": "c2SUFixed",
+    "fixed_points_c2sp": "c2SpFixed",
+    "eval_c2su": "c2EvalSU",
+    "eval_c2sp": "c2EvalSp",
+}
+
+
+def _c2_group_map(
+    mr: MapRule,
+    map_id: str,
+    t: dict[str, Ix],
+    s: dict[str, Ix],
+    ctx: Ctx,
+) -> str:
+    """A map out of `π^{C₂}_{a,b}` of SU(n) or Sp(n), a function because the cell is only a pointed set for a = b:
+    `c2SUFixed n a b` into `SOPi n (a - b)`, `c2SpFixed n a b` into `SUPi n (a - b)`, `c2EvalSU n p a b` and
+    `c2EvalSp n p q a b` into `C2Pi p q a b`."""
+    if mr.property not in C2_PROPERTIES:
+        raise Unexpressible(
+            f"property {mr.property} of a map out of a pointed set", "map"
+        )
+    n, a, b = (nexpr(i, ctx) for i in (t["n"], s["a"], s["b"]))
+    f = C2_GROUP_MAPS[map_id]
+    kind = "c2_sp" if f == "c2EvalSp" else "c2_su"
+    target = _integers(affine("evaluation", kind, "c2_unstable")[0])
+    if f in ("c2SUFixed", "c2SpFixed"):
+        return f"{f} {n} {a} {b}"
+    p, q = (nexpr(target[i], ctx) for i in "pq")
+    if f == "c2EvalSU":
+        return f"{f} {n} {p} {a} {b}{OMEGA * 2}"
+    return f"{f} {n} {p} {q} {a} {b}{OMEGA * 3}"
 
 
 def _integers(d: dict[str, str]) -> dict[str, Ix]:

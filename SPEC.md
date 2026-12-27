@@ -609,10 +609,10 @@ All files are in `Theory/Equivariant/`. $C_2$ is `ℤˣ`; the representation sph
   groups. **Proved**: they are topological groups, the Jacobi identity of $\mathfrak{e}_8$ (`e8Bracket_jacobi`, `ExceptionalJacobi.lean`), the stabilizer $\operatorname{SU}(3)$ in $G_2$ and
   low homotopy groups of $G_2$ and $F_4$ (`G2LowHomotopy.lean`, `G2PiFive.lean`, `F4LowHomotopy.lean`). **Not proved**: that they are the compact, simply connected Lie groups of these types. Some facts behind the definitions are only checked numerically (`lean/numerics/yokota_check.py`).
 - **With an involution** (`Theory/Equivariant/EquivariantGroups.lean`): `C2SUPi`, `C2SpPi`. **Not proved**: that these $C_2$-spaces are the complex points of the split groups
-  up to equivariant homotopy. $\operatorname{Spin}(n)$ and the exceptional groups with an involution, and the stable groups, have no definition, so their items have no statement.
+  up to equivariant homotopy. $\operatorname{Spin}(n)$ and the exceptional groups with an involution, and the stable groups, have no definition, so their items have no statement. The maps out of these groups are in `EquivariantGroupsMaps.lean`.
 - **Split groups** (`Interface/MotivicGroups.lean`): `MotSL`, `MotSp` (indexed by the size $n$ of the matrices, $n$ even), `MotSpin`, `MotG2` are the pointed motivic spaces of a functor from rings
   to groups (`grpSpace`). **Not proved**: that the functors are represented by smooth affine group schemes, and that `splitSpin` (`Theory/Motivic/MotivicSpin.lean`) is the simply connected Chevalley
-  group. The split $F_4$, $E_6$, $E_7$, $E_8$ and the stable split groups have no definition.
+  group. The stable groups $\operatorname{SL}$ and $\operatorname{Sp}$ are the unions of the $\operatorname{SL}_n$ and $\operatorname{Sp}_{2n}$ (`MotivicStableGroups.lean`). The split $F_4$, $E_6$, $E_7$, $E_8$ and the stable $\operatorname{Spin}$ have no definition.
 - **`KQSheaf k n`**, the stable values of $\operatorname{SL}_n$: for $n\geq1$ the sheaf of Quillen K-theory of based free modules (`quillenKSheaf`, `Theory/KTheory/KTheorySheaf.lean`), $\mathbb{Z}$ for
   $n=0$ and $0$ for $n<0$ by definition. That these are the sheaves of $K_0$ and of negative K-theory is not proved.
 

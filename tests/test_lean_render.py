@@ -878,6 +878,38 @@ def test_c2_unstable_zero_is_a_subsingleton_and_maps_are_functions() -> None:
     assert all("AtlasMap" not in b.statement for b in blocks)
 
 
+def test_maps_out_of_the_groups_with_an_involution_are_functions() -> None:
+    # EquivariantGroupsMaps.lean: fixed points into SO(n) and SU(n), first columns into representation spheres
+    blocks, _ = L.blocks(DOM, PLAIN)
+    by = {b.key: b for b in blocks}
+    nab = "n.toNat a.toNat b.toNat"
+    for key, statement in {
+        "c2su_fixed_iso": f"Function.Bijective (c2SUFixed {nab})",
+        "c2su_fixed_onto": f"Function.Surjective (c2SUFixed {nab})",
+        "c2sp_fixed_iso": f"Function.Bijective (c2SpFixed {nab})",
+        "eval_c2su_iso": "Function.Bijective (c2EvalSU n.toNat (Int.toNat (2 * n - 1))"
+        " a.toNat b.toNat (by omega) (by omega))",
+        "eval_c2sp_iso": "Function.Bijective (c2EvalSp n.toNat (Int.toNat (4 * n - 1))"
+        " (Int.toNat (2 * n)) a.toNat b.toNat (by omega) (by omega) (by omega))",
+    }.items():
+        assert by[key].statement == statement
+        assert "NeZero" not in by[key].binders  # they hold for a = b too
+
+
+def test_maps_into_the_stable_split_groups_are_functions_on_sets() -> None:
+    # MotivicStableGroups.lean; also for a - b ≥ 2, where the source is a sheaf of abelian groups
+    blocks, _ = L.blocks(DOM, PLAIN)
+    by = {b.key: b for b in blocks}
+    kab = "a.toNat b.toNat (by omega)"
+    for key, statement in {
+        "stab_msl_iso": f"Function.Bijective (stabMotSL k n.toNat {kab})",
+        "stab_msl_edge": f"Function.Surjective (stabMotSL k n.toNat {kab})",
+        "stab_msp_iso": f"Function.Bijective (stabMotSp k n.toNat {kab})",
+        "stab_msp_edge": f"Function.Surjective (stabMotSp k n.toNat {kab})",
+    }.items():
+        assert by[key].statement == statement
+
+
 def test_motivic_unstable_cells_take_the_level_of_their_degree() -> None:
     # π_{a,b} is abelian for a - b ≥ 2, a sheaf of groups for a - b = 1, of sets for a = b (Core.lean)
     def lvl(
