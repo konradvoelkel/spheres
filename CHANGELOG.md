@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Stem 101 as a whole**, $(\mathbb{Z}/2)^7\oplus(\mathbb{Z}/3)^2$: our 2-primary part with Nakamura's part at 3. Three entries for $\operatorname{SO}(n)$ and $\operatorname{SU}(n)$ no longer count as concluded here, because Lundell and Imanishi state them.
 - **A mail to the moderator when a submission waits** (2026-12-27; `service/notify.py`, `SPEC.md` §14.6): looked for every six hours, with nothing in it that is not public. Not switched on yet; the privacy page says it.
 - **New results**: `/new-results/` collects what the atlas concludes itself, not refereed and without a claim of originality, area by area: what was known before, what is added, how, and how far to trust it. Counts and lists come from the data (2026-12-27).
 - **A suggestion can end as "noted, no change"**, with a public answer: for one that is right or useful but changes no entry.

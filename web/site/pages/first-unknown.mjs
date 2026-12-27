@@ -24,7 +24,7 @@ const gaps = [...STEM_CELLS.keys()].filter((k) => group(k) === null).sort((a, b)
 const noBound = LARGE.complete_to_stem.classical + 1;
 const lastRange = [...RANGES.keys()].at(-1);
 const exact = (k) => RANGES.get(k)[0] === RANGES.get(k)[1];
-if (gaps.slice(0, 4).join() !== "95,98,99,100" || ![85, 86, 93, 94, 96, 102, 105, 108, 109, 110].every(group) || !exact(93) || !exact(94) || ![95, 98, 101].every(exact) || exact(99) || LARGE.stems.has(noBound))
+if (gaps.slice(0, 4).join() !== "95,98,99,100" || ![85, 86, 90, 93, 94, 96, 101, 102, 105, 108, 109, 110].every(group) || !exact(93) || !exact(94) || ![95, 98, 101].every(exact) || exact(99) || LARGE.stems.has(noBound))
   throw new Error(`first-unknown: the first gaps are now ${gaps.slice(0, 4)}; rewrite the page`);
 
 const TITLE = "What is the first unknown stable stem?";
@@ -68,7 +68,8 @@ page(PATH, {
     "(ℤ/2)⁵ ⊕ (ℤ/4)² ⊕ (ℤ/3)² and (ℤ/2)⁷ ⊕ ℤ/4 ⊕ (ℤ/3)². What decides is one hidden extension: whether twice an element detected by h₁f₂ is zero. " +
     `We argue that it is not, so <a href="${itemUrl("classical_stable_pi_85")}">${pi(85)} = ${group(85)}</a>, concluded here and not refereed by anyone outside. ` +
     "In stem 86 the paper of Isaksen, Wang and Xu leaves two groups of the same order as well, again because of one hidden extension. We argue that it does not occur, so " +
-    `<a href="${itemUrl("classical_stable_pi_86")}">${pi(86)} = ${group(86)}</a>, on the same terms. The stems 87 to 90 are known.</p>\n` +
+    `<a href="${itemUrl("classical_stable_pi_86")}">${pi(86)} = ${group(86)}</a>, on the same terms. The stems 87 to 89 are known. In stem 90 the same paper leaves two groups, and the dataset decides: ` +
+    `<a href="${itemUrl("classical_stable_pi_90_lwx")}">${pi(90)} = ${group(90)}</a>, concluded here from the two.</p>\n` +
     "<p>For the stems 91 and 92 no text we have read gives the group. The same dataset and one lemma of Isaksen, Wang and Xu determine them: " +
     `<a href="${itemUrl("classical_stable_pi_91_lwx")}">${pi(91)} = ${group(91)}</a> and ` +
     `<a href="${itemUrl("classical_stable_pi_92_lwx")}">${pi(92)} = ${group(92)}</a>, again concluded here. ` +
@@ -89,7 +90,7 @@ page(PATH, {
     `<p><strong>From stem 95 on the atlas mostly has only orders and bounds.</strong> The 2-primary part of ${pi(95)} has ` +
     `<a href="${itemUrl("classical_stable_pi_95_two_primary_order")}">${rangeText(95)}</a>; it is one of four groups, and we do not know which. The order and the list are conclusions of ours, unrefereed, ` +
     `like those in <a href="${itemUrl("classical_stable_pi_98_two_primary_order")}">stem 98</a>. In ` +
-    `<a href="${itemUrl("classical_stable_pi_101_two_primary")}">stem 101</a> we conclude the 2-primary part, (ℤ/2)⁷; the 3-primary part, (ℤ/3)², is Nakamura’s. Up to stem ${lastRange} the dataset gives ` +
+    `<a href="${itemUrl("classical_stable_pi_101")}">stem 101</a> we conclude the group, ${group(101)}; its 3-primary part is Nakamura’s. Up to stem ${lastRange} the dataset gives ` +
     `<a href="${LARGE.path}#ranges">a range for the order at 2 in every stem</a>, and in a few stems, like <a href="${itemUrl("classical_stable_pi_97_lwx")}">stem 97</a>, the group; in <a href="${itemUrl("classical_stable_pi_109")}">stem 109</a> and ` +
     `<a href="${itemUrl("classical_stable_pi_110")}">stem 110</a> we conclude it with the 3-primary part as well. We conclude four more groups by arguments of our own, unrefereed: ` +
     `<a href="${itemUrl("classical_stable_pi_96")}">${pi(96)} = ${group(96)}</a>, the least certain of them, because its ℤ/8 rests on one computed value, ` +

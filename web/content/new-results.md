@@ -4,7 +4,7 @@ This page collects what the atlas concludes itself, area by area: what was known
 
 ## In short
 
-- **[Stable stems](#stable-stems).** The groups in the {{stems_n}} stems {{stems}}, for example $\pi_{85}^s\cong{{g85}}$, the 2-primary part in stem {{two_only}}, and short lists for the stems {{lists}}.
+- **[Stable stems](#stable-stems).** The groups in the {{stems_n}} stems {{stems}}, for example $\pi_{85}^s\cong{{g85}}$, and short lists for the stems {{lists}}.
 - **[Unstable groups of spheres](#unstable-groups-of-spheres).** {{baer_n}} groups at the prime 2 in the stems {{baer_stems}}, {{near_n}} whole groups near the stable range in the stems {{near_stems}}, and {{three_n}} groups at the prime 3. For example $\pi_{50}(S^3)\cong{{s3_50}}$ and $\pi_{125}(S^{63})\cong{{s63_125}}$.
 - **[Classical and exceptional groups](#classical-and-exceptional-groups).** {{lie_n}} values, most of them odd parts, for example $\pi_{23}(F_4)\cong{{f4_23}}$ and the odd part ${{su5_31}}$ of $\pi_{31}(\operatorname{SU}(5))$.
 - **[With an action of $C_2$](#with-an-action-of-c-2).** {{c2u_n}} unstable groups and {{c2s_n}} stable ones, for example $\pi^{C_2}_{23,16}\cong{{c2_23_16}}$ after completion at 2.
@@ -19,17 +19,17 @@ This page collects what the atlas concludes itself, area by area: what was known
 
 ## Stable stems
 
-**Before.** Isaksen, Wang and Xu computed the 2-primary stems up to 90 ([Table 1](/refs/#ref-IsaksenWangXu2023)). From stem 84 on they leave some groups open, 84, 85 and 86 among them. [Burklund, Isaksen and Xu](/refs/#ref-BurklundIsaksenXu2024) settled the stems 82 and 83. Lin, Wang and Xu published [a dataset](/refs/#ref-LinWangXu2024Dataset) of differentials and extensions, found and proved by machine, that goes much further. It has no list of groups. The parts at 3 and 5 are in [Ravenel's tables](/refs/#ref-Ravenel2003), at 3 up to stem 108 (his Theorem 7.5.3 stops at 106).
+**Before.** Isaksen, Wang and Xu computed the 2-primary stems up to 90 ([Table 1](/refs/#ref-IsaksenWangXu2023)). From stem 84 on they leave some groups open, 84, 85, 86 and 90 among them. [Burklund, Isaksen and Xu](/refs/#ref-BurklundIsaksenXu2024) settled the stems 82 and 83. Lin, Wang and Xu published [a dataset](/refs/#ref-LinWangXu2024Dataset) of differentials and extensions, found and proved by machine, that goes much further. It has no list of groups. The parts at 3 and 5 are in [Ravenel's tables](/refs/#ref-Ravenel2003), at 3 up to stem 108 (his Theorem 7.5.3 stops at 106).
 
 **Here.** These groups are our conclusions:
 
 {{stems_table}}
 
-In stem {{two_only}} the 2-primary part, ${{g101}}$, is ours; the 3-primary part, $(\mathbb{Z}/3)^2$, is [Nakamura's](/classical-stable/t/nakamura_1975_three_primary_stem_101/). In stem 95 the 2-primary part has order $2^{16}$ and is one of four groups, in stem 98 it has order $2^6$ and is one of two. Stem 106 contains a $\mathbb{Z}/4$. In stem 90, where Isaksen, Wang and Xu leave two groups, [our value](/classical-stable/stem/90/) is also our own reading of the dataset; its entry does not carry the mark, so we do not count it. The first stem without a group is {{gap}}; [a page of its own](/first-unknown-stable-stem/) tells that story.
+In stem 101 only the 2-primary part is ours; the 3-primary part, $(\mathbb{Z}/3)^2$, is [Nakamura's](/classical-stable/t/nakamura_1975_three_primary_stem_101/). In stem 95 the 2-primary part has order $2^{16}$ and is one of four groups, in stem 98 it has order $2^6$ and is one of two. Stem 106 contains a $\mathbb{Z}/4$. In stem 90 Isaksen, Wang and Xu leave two groups, and the dataset decides between them. The first stem without a group is {{gap}}; [a page of its own](/first-unknown-stable-stem/) tells that story.
 
-**How.** The stems 84 and 97 are read off the dataset, and 91 and 92 with one lemma of Isaksen, Wang and Xu. At 2, stem 109 needs in addition a comparison over $\mathbb{C}$, and stem 110 a product in the homotopy of $\mathrm{tmf}$ ([Bruner and Rognes](/refs/#ref-BrunerRognes2021)). The others needed an argument for a hidden extension or an open differential, by comparison with motivic homotopy over $\mathbb{C}$ or with small complexes such as the cofibre of 2. The 3-primary parts of 109 and 110 come from the Adams–Novikov spectral sequence, with our table of its $E_2$ page and published differentials.
+**How.** The stems 84 and 97 are read off the dataset, and 90, 91 and 92 with one lemma each of Isaksen, Wang and Xu. At 2, stem 109 needs in addition a comparison over $\mathbb{C}$, and stem 110 a product in the homotopy of $\mathrm{tmf}$ ([Bruner and Rognes](/refs/#ref-BrunerRognes2021)). The others needed an argument for a hidden extension or an open differential, by comparison with motivic homotopy over $\mathbb{C}$ or with small complexes such as the cofibre of 2. The 3-primary parts of 109 and 110 come from the Adams–Novikov spectral sequence, with our table of its $E_2$ page and published differentials.
 
-**How sure.** Everything rests on the dataset, which we read and did not compute again. The arguments for 85, 86, 93, 94, 96, 101, 102, 105 and 108 were checked by a second instance of Claude, which repaired steps in several. The groups in 109 and 110 were derived again by two others. The readings of 84, 91, 92 and 97 had no second reader; the same way of reading contradicts no known group up to stem 90. **The weakest is stem 96:** its $\mathbb{Z}/8$ rests on one computed value, which two programs give; without it three groups are possible.
+**How sure.** Everything rests on the dataset, which we read and did not compute again. The arguments for 85, 86, 93, 94, 96, 101, 102, 105 and 108 were checked by a second instance of Claude, which repaired steps in several. The groups in 109 and 110 were derived again by two others. The readings of 84, 90, 91, 92 and 97 had no second reader; the same way of reading contradicts no known group in the stems below. **The weakest is stem 96:** its $\mathbb{Z}/8$ rests on one computed value, which two programs give; without it three groups are possible.
 
 {{list_stems}}
 
@@ -163,8 +163,6 @@ The other entries were settled by a source, by the authors or in another way. Wh
 
 - **Parts put together.** Mostly a source gives the 2-primary part, and the odd part comes from another source or from a short argument of ours. For example {{int_n}} groups of spheres in the stems 23 to 31, after Oda, Mimura and Toda, and the integral groups of $\mathrm{tmf}$.
 - **Short steps.** A stated result, one contraction or one covering further; for the first unstable sheaf of $\operatorname{Spin}_n$ with $n$ odd also with our correction of the source.
-
-{{elsewhere_n}} further items carry the mark although a source states their values: odd parts for $\operatorname{SU}(7)$, $\operatorname{SU}(9)$ and $\operatorname{SU}(11)$ are in [Imanishi](/refs/#ref-Imanishi1967), and groups of $\operatorname{SO}(10)$ to $\operatorname{SO}(12)$ in degrees 14 and 15 in [Lundell's tables](/refs/#ref-Lundell1992) (1992, pp. 258 and 260). We found this while making this page; the mark is wrong there.
 
 {{list_rest}}
 

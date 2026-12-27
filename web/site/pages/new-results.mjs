@@ -65,7 +65,7 @@ const whole = new Map(stems.filter((x) => x.base.id === "integral").map((x) => [
 const atTwo = stems.filter((x) => x.base.id === "two_primary" && !whole.has(x.coords.k));
 const open = members.get("stems").filter((x) => x.status !== "proved" && !whole.has(x.coords.k));
 const wholeStems = [...whole.keys()].sort((a, b) => a - b);
-if (wholeStems.join() !== "84,85,86,91,92,93,94,96,97,102,105,108,109,110" || atTwo.map((x) => x.coords.k).join() !== "101" || open.map((x) => x.coords.k).join() !== "95,98,106")
+if (wholeStems.join() !== "84,85,86,90,91,92,93,94,96,97,101,102,105,108,109,110" || atTwo.length || open.map((x) => x.coords.k).join() !== "95,98,106")
   fail(`the stems are now ${wholeStems}; at 2 ${atTwo.map((x) => x.coords.k)}; open ${open.map((x) => x.coords.k)}. Rewrite the page`);
 const gap = [...STEM_CELLS.keys()].sort((a, b) => a - b).find((k) => k > 90 && !whole.has(k));
 const runs = (ks) => {
@@ -130,10 +130,8 @@ const vars = {
   caveat: { html: caveat },
   stems_n: wholeStems.length,
   stems: runs(wholeStems),
-  two_only: atTwo[0].coords.k,
   lists: "95 and 98",
   g85: whole.get(85).value.latex,
-  g101: atTwo[0].value.latex,
   gap,
   stems_table: { html: stemsTable },
   baer_n: n("baer"),
@@ -155,7 +153,6 @@ const vars = {
   s9_65: item("toda_pi_65_s_9_three_primary").value.latex,
   lie_n: n("lie"),
   combined_n: left("lie", "combined"),
-  elsewhere_n: inGroups("elsewhere").length,
   f4_23: item("f4_degree_23").value?.latex ?? item("f4_degree_23").cells[0].value.latex,
   so_meta_n: count(item("so_metastable_stunted_projective")),
   su5_31: cell("su_5_6_degrees_31_35_odd_part", { n: 5 }, { i: 31 }),
