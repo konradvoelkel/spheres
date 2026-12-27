@@ -1,8 +1,9 @@
 # Unstable $C_2$-equivariant groups from classical ones
 
-**Ours, unrefereed.** Splittings of $\pi^{C_2}_{a,b}(S^{p,q})$ into classical homotopy groups and maps out of suspended projective planes, for few sign coordinates in the source ($b\le q$, $b\le4$) or none in the target ($q=0$); from §9 on for $b>q\ge1$ in low stems.
+**Ours, unrefereed.** Splittings of $\pi^{C_2}_{a,b}(S^{p,q})$ into classical homotopy groups and maps out of suspended projective planes, for few sign coordinates in the source ($b\le q$, $b\le4$) or none in the target ($q=0$); from §9 on for $b>q\ge1$ in low stems; from §16 on for the targets up to $S^4$ through the group $S^3$.
 Items: `c2_fixed_points_split_below_target`, `c2_circle_target_vanishing`, `c2_degree_fixed_circle`, `c2_unstable_split_groups`, `c2_unstable_projective_groups`. Program: `scripts/tables/c2_unstable.py`, tests: `tests/test_c2_unstable.py`.
 For §§9 to 15: `c2_unstable_above_groups`, `scripts/tables/c2_unstable_above.py`, `tests/test_c2_unstable_above.py`.
+For §§16 to 20: `c2_unstable_three_sphere_groups`, `scripts/tables/c2_unstable_groups.py`, `tests/test_c2_unstable_groups.py`.
 The stable splitting is Bredon's and Araki–Iriye's; for the unstable one Hauschild 1977 (*Zerspaltung äquivarianter Homotopiemengen*) is the likely source, which we do not have.
 
 ## 1. Notation and cited facts
@@ -218,6 +219,93 @@ Below $\eta$, $\nu$ stand on the cell that is named.
 - The ranks agree with rational cohomology, and for odd $p$ the 3-primary orders with the invariants of the involution.
 - Two routes give the same group: $S^{3,1}$, $a=5$, $b=2$ (§9 and §13.2); $S^{3,2}$, $a=5$, $b=3$ (§9 and §13.3); $S^{4,2}$ for $b=3,4$ (§9 and §14.2); $S^{2,2}$ for $b\le2$ (§3 and §14.1).
 
-Not covered: the cells with $a\ge2p-1$ apart from §§13 and 14.
+The cells with $a\ge2p-1$ apart from §§13 and 14 are the subject of §16 and what follows.
 
 A second reader derived §9 again, computed the 133 cells with $a\leq2p-2$ by hand from the cells and attaching maps, with Ext from a separate program, and checked each extension in §§12.3 and 13.6: all 176 cells agree. That reader added §13.9 and the seven cells that rest on it, among them one of $S^{2,1}$ and one of $S^{4,2}$ by §14; a third reader derived the seven groups before reading §13.9, partly in another way (the second proofs in (c) and (d)), and then checked its steps.
+
+## 16. The 3-sphere as a group: one sign coordinate moved
+
+In §§16 to 20, $U\colon\pi^{C_2}_{n+b\sigma}(X)\to\pi_{n+b}(X)$ is the underlying class, $K_b(n)$ is the free part (§1) and $A_b(n)=\pi^{C_2}_{n+b\sigma}(S^{3,2})$. As $\pi_n(S^1)=0$ for $n\ge2$, $A_b(n)=K_b(n)$ for $n\ge2$.
+
+1. $H$ is the group $S^3$ of unit quaternions, $\tau$ an automorphism with $\tau^2=1$, and $\alpha(x)=\tau(x)^{-1}$. For $\tau=\mathrm{id}$, $H_\tau=S^{3,0}$ and $H_\alpha=S^{3,3}$; for $\tau$ the conjugation by $i$, $H_\tau=S^{3,2}$ and $H_\alpha=S^{3,1}$.
+2. *Holonomy.* Let $G$ act on $S^{4N+3}\subset\mathbb{H}^{N+1}$ and on $B=\mathbb{HP}^N$ ($N$ large) by $\tau$ in each coordinate, with the fixed base point $e=(1,0,\dots)$. The bundle $S^{4N+3}\to B$ with group $H$ has an invariant connection, the orthogonal complement of the fibres. Let $\mathrm{hol}(\gamma)$ be the holonomy of a loop $\gamma$ from $e$.
+   In $\Omega^\sigma B$ the generator sends $\gamma$ to $t\mapsto\tau\gamma(1-t)$. If $\tilde\gamma$ is the horizontal lift from $e$ to $eh$, then $\tau\tilde\gamma(1-t)\tau(h)^{-1}$ is the lift from $e$ to $e\tau(h)^{-1}$. So $\mathrm{hol}\colon\Omega^\sigma B\to H_\alpha$ is a $G$-map. It is an equivalence of underlying spaces below dimension $4N$.
+3. *Fixed points.* A fixed $\gamma$ is a path from the base point to $B^G$ and its mirror image. For $\tau=\mathrm{id}$ these paths form a contractible space, and the component of $1$ in $H_\alpha^G=\{\pm1\}$ is a point. For $H_\alpha=S^{3,1}$ take the component $\mathbb{CP}^N$ of $B^G$: the paths that end there form the fibre $H^\tau\backslash H=S^2$ of $\mathbb{CP}^\infty\to\mathbb{HP}^\infty$,
+   and $\mathrm{hol}$ is $k\mapsto\tau(k)^{-1}k$, which is injective on $H^\tau\backslash H$ and maps it onto the 2-sphere $H_\alpha^G$.
+   In the same way $\mathrm{hol}\colon\Omega B\to H_\tau$ is a $G$-equivalence on the components of the base point, with ordinary loops.
+4. So for $i\ge1$, $c\ge0$: $\pi^{C_2}_{i+c\sigma}(H_\alpha)\cong\pi^{C_2}_{i+(c+1)\sigma}(B)\cong\pi^{C_2}_{i-1+(c+1)\sigma}(H_\tau)$, and $U$ corresponds to $U$ up to sign. For $a-b\ge1$, $b\ge0$ (with §4 for the second):
+   $$\pi^{C_2}_{a,b}(S^{3,1})\cong\pi^{C_2}_{a,b+1}(S^{3,2}),\qquad\pi^{C_2}_{a,b}(S^{3,3})\cong\pi^{C_2}_{a,b+1}(S^{3,0})=[\Sigma^{a-b}\mathbb{RP}^b,S^3].$$
+   For $b=2$ the second is §6.4.
+5. *$S^{2,1}$, $n=1$.* For $b\ge2$, §7.2 also holds in degree $b\sigma$: $S^{b\sigma}$ is simply connected, so a pointed $G$-map to $S^\sigma$ lifts to a $G$-map to $\mathbb{R}$ with the action $x\mapsto-x$, and this is null. So $\pi^{C_2}_{a,b}(S^{3,2})\cong\pi^{C_2}_{a,b}(S^{2,1})$ for all $a-b\ge1$, $b\ge2$. For $S^{2,2}$ see §14.1.
+6. *Odd primes.* Let $\ell$ be odd. Then $K_b(n)_{(\ell)}$ is the group of invariants of $g$ in $[\Sigma^{n+1}S^{b-1}_+,S^p]_{(\ell)}$, an extension of $\pi_{n+1}(S^p)$ by $\pi_a(S^p)$, where $g$ acts by $\rho$ on the first and $(-1)^b\rho$ on the second. The extension splits, and the mean of a section and its conjugate is an equivariant section.
+   So $K_b(n)_{(\ell)}\cong\pi_{n+1}(S^p)_{(\ell)}^{\rho}\oplus\pi_a(S^p)_{(\ell)}^{(-1)^b\rho}$.
+
+## 17. Maps from suspended projective spaces to $S^3$
+
+Let $B_b(n)=[\Sigma^n\mathbb{RP}^b,S^3]=[\Sigma^{n+1}\mathbb{RP}^b,\mathbb{HP}^\infty]$, $n\ge1$. $B_2(n)=M(3,n-1)$ and $B_3(n)=\pi_{n+3}(S^3)\oplus M(3,n-1)$ by §3.6. We write $\bar x$ for an extension of $x$ over the Moore space and $yq$ for $y$ on its top cell. Composites from (T): $\eta_3\circ E\nu'=0$, $\eta_3^3=6\nu'$; the 2-primary groups $\pi_9(S^3)$, $\pi_{10}(S^3)$ are 0.
+
+1. *$b=4$.* $\mathbb{RP}^4/\mathbb{RP}^2=\Sigma^2\mathbb{RP}^2$, and its attaching map to $\mathbb{RP}^2$ is, after suspension, $\tilde\eta\circ q$: it is 0 on the 3-cell (§3.6) and $\eta$ from the 4-cell to the 2-cell, as $Sq^2x^2=x^4$. So there are exact sequences with
+   $\delta_n\colon M(3,n)\to M(3,n+1)$, $\delta_n(yq)=(y\eta)q$ and $\delta_n(\bar x)\in\{x,2,\eta\}q$:
+   $$0\to\mathrm{coker}\,\delta_n\to B_4(n)\to\ker\delta_{n-1}\to0.$$
+   $\delta_0(\iota q)=\eta_3q$. $\delta_1(\eta_3q)=\eta_3^2q$. $\delta_2(\bar\eta_3)=\pm\nu'q$ (Toda's definition of $\nu'$, (5.3)). $\delta_3(\nu'q)=(\nu'\eta_6)q$, $\delta_3(\eta_3\bar\eta_4)=(\eta_3\circ E\nu')q=0$. $\delta_4(\nu'\eta_6q)=(\nu'\eta_6^2)q$, $\delta_4(\eta_3\eta_4\bar\eta_5)=(\eta_3^2\circ E^2\nu')q=0$.
+   The orders of $B_4(n)$, $n=1,\dots,4$, are $2,2,4,4$.
+   *$n=3$:* let $g$ lift $\eta_3^2q$. Its value $z\in\pi_6(S^3)$ on the 3-cell satisfies $\eta_3^2\circ\eta_5+2z=0$, so $z=\pm3\nu'$, of order 4. Restriction to $\Sigma^3\mathbb{RP}^3=\Sigma^3\mathbb{RP}^2\vee S^6$ is a homomorphism, so $B_4(3)=\mathbb{Z}/4$.
+   *$n=4$:* the cokernel is generated by $\nu'\bar\eta_6$, whose value on the 3-cell is $\nu'\eta_6\ne0$; twice any class has the value 0 there, as $2\pi_7(S^3)=0$. So $B_4(4)=(\mathbb{Z}/2)^2$.
+2. *$b=5$.* The 5-cell has degree 0 on the 4-cell and $\eta$ on the 3-cell ($Sq^2x^3=x^5$); on the 2-cell it has a class in $\pi_2^s$. Let $h$ be the attaching map. $B_4(1)\to\pi_5(S^3)$: $\bar\eta_3\mapsto\eta_3^2$, injective. $B_4(2)\to\pi_6(S^3)$: the lift of $\eta_3^2$ goes to $6\nu'$, injective.
+   $B_4(3)\to\pi_7(S^3)$: $g\mapsto z\eta_6+\eta_3^2\circ(\ldots)=\nu'\eta_6$, as $\eta_3^2\eta_5^2=6\nu'\eta_6=0$; onto, with kernel $\mathbb{Z}/2$. $B_4(4)\to\pi_8(S^3)$: $\nu'\bar\eta_6\mapsto\nu'\eta_6^2$; onto, with kernel $\mathbb{Z}/2$. $B_4(5)\to\pi_9(S^3)=\mathbb{Z}/3$ is 0.
+   So $B_5(n)=\mathbb{Z}/6,\ 0,\ \mathbb{Z}/2,\ \mathbb{Z}/6$ for $n=1,\dots,4$.
+3. *$b=6$.* $\mathbb{RP}^6/\mathbb{RP}^4=\Sigma^4\mathbb{RP}^2$. The sequence is as in 1 with $B_4(n)\to M(3,n+2)$, which on the bottom cell is the map of 2.
+   $n=1,2$: injective by 2. $n=3$: the generator of $\mathbb{Z}/4$ goes to a class that is $\nu'\eta_6$ on the bottom cell, a generator of $M(3,5)=\mathbb{Z}/4$; bijective. $n=4$: $M(3,6)=\mathbb{Z}/2$ is detected on the bottom cell ($\pi_9(S^3)/2=0$); onto, with kernel $\mathbb{Z}/2$. The next group $M(3,7)$ is 0.
+   With $M(3,4)=(\mathbb{Z}/2)^2$ for $n=1$: $B_6(n)=\mathbb{Z}/2,\ 0,\ 0,\ \mathbb{Z}/2$.
+4. *$b=7$.* $\mathbb{RP}^7$ is parallelizable, so its top cell splits off stably, and $\Sigma^6$ of the attaching map is stable, so 0. Hence $B_6(5)\to\pi_{11}(S^3)$ is 0, as $B_6(5)=[\Sigma^6\mathbb{RP}^6,\mathbb{HP}^\infty]$. $B_6(2)=B_6(3)=0$, $B_6(4)=\mathbb{Z}/2\to\pi_{10}(S^3)=\mathbb{Z}/15$ is 0, and $B_6(1)\to\pi_7(S^3)$ is 0, as $B_6(1)$ comes from the 6-cell, on which the 7-cell has degree 0.
+   So there are extensions of $B_6(n)$ by $\pi_{n+7}(S^3)$: $n=2$: $\mathbb{Z}/3$; $n=3$: $\mathbb{Z}/15$. $n=1$: $\Sigma(\mathbb{RP}^7/\mathbb{RP}^5)=S^7\vee S^8$ gives $\pi_7(S^3)\oplus\pi_8(S^3)=(\mathbb{Z}/2)^2$ onto the group.
+   $n=4$: twice a lift $F$ is $0$ or $\varepsilon_3$ on the top cell. Stably $F=(F_6,t)$ on $\mathbb{RP}^6\vee S^7$, $2t=0$ in $\pi_8^s=(\mathbb{Z}/2)^2$, but $\varepsilon_3\mapsto\varepsilon\ne0$ (Toda, Theorem 7.1). So the group is $(\mathbb{Z}/2)^2$.
+
+## 18. The groups $A_b(n)=\pi^{C_2}_{n+b\sigma}(S^{3,2})$, $b\le6$
+
+1. *Pairs of cells.* $S(4\sigma)/S(2\sigma)=S^{2\sigma}\wedge S(2\sigma)_+$. For a $G$-map $\gamma$ from it, $\delta(v)(s)=\lambda(v)^{-1}\gamma(v)(\lambda(v)s)$ is invariant under $v\mapsto-v$, where $\lambda(v)$ turns both the source $S^{2\sigma}$ and the target. So $[\Sigma^{n+1}S(4\sigma)/S(2\sigma),S^{3,2}]^G\cong\pi_{n+3}(S^3)\oplus\pi_{n+4}(S^3)$.
+2. *The boundary.* With $K_2(n)=\pi_{n+1}(S^3)\oplus\pi_{n+2}(S^3)\ni(x,y)$ as in §3.4, the boundary $\beta\colon K_2(n)\to\pi_{n+2}(S^3)\oplus\pi_{n+3}(S^3)$ is
+   $$\beta(x,y)=(\eta_3\circ Ex+2y,\ \eta_3\circ Ey).$$
+   Proof: $S(4\sigma)=S(2\sigma)*S(2\sigma)$, with coordinates $u,v$. The class of $\gamma(u)=\lambda(u)\delta_0(2u)$ on the boundary torus, untwisted over $v$, is $(u,w)\mapsto\lambda(u)\delta_0(2u+w)$ with $w=2v$. As $S^3$ is a group and $\lambda(u)$ an inner automorphism, $\lambda(u)z=\eta_3(u\wedge z)\cdot z$ (§13.9 (b)).
+   For $\delta_0=x$ this is $\eta_3\circ Ex$ on $u$. For $\delta_0=y$: the factor $y(2u+w)$ has degree 2 on $u$ and, on $u\wedge w$, the Hopf construction $2\eta$ of the map $(2,1)$, so $2(y\circ\eta)=0$; the factor $\eta_3(u\wedge y(2u+w))$ has on $u\wedge w$ the class $\eta_3\circ Ey$.
+   So $0\to\mathrm{coker}(\beta|K_2(n+1))\to K_4(n)\to\ker(\beta|K_2(n))\to0$.
+3. *$A_4(3)=(\mathbb{Z}/2)^2$.* On $K_2(3)=\pi_4\oplus\pi_5$: $\beta(\eta_3,0)=(\eta_3^2,0)$, $\beta(0,\eta_3^2)=(0,\eta_3^3)$; the kernel is 0. On $K_2(4)=\pi_5\oplus\pi_6$ the image is $(2\pi_6(S^3),0)$, as $\eta_3^3=6\nu'$ and $\eta_3\circ E\nu'=0$. The cokernel is $\mathbb{Z}/2\oplus\pi_7(S^3)$.
+4. *$A_4(4)=\mathbb{Z}/8\oplus\mathbb{Z}/2$.* $\beta=0$ on $K_2(5)=\pi_6\oplus\pi_7$, so the cokernel is $Q=\pi_7(S^3)\oplus\pi_8(S^3)=(\mathbb{Z}/2)^2$. The kernel in $K_2(4)$ is $\mathbb{Z}/4$, generated by $(\eta_3^2,3\nu')$. The order is 16.
+   James's sequence $X\to\Omega\Sigma X\xrightarrow{H}\Omega\Sigma(X\wedge X)$ is natural, so for $X=S^{2,2}$ it is a sequence of $G$-maps, and at 2 a fibration of underlying spaces. So at 2
+   $$K_4(S^{2,2};3)\xrightarrow{E}K_4(S^{3,2};4)\xrightarrow{H}K_4(S^{5,4};4)=\mathbb{Z}\oplus\mathbb{Z}/24\oplus\mathbb{Z}/4$$
+   is exact (the last group by §3.6). By §14.1 every class on the left is $\eta\circ f$, $\eta\colon S^{3,2}\to S^{2,2}$ the Hopf map, $f\in K_4(3)$. By 3, $f$ comes from $\pi_6\oplus\pi_7$ on the last two cells. $\eta$ commutes with the circle action that contains $\lambda$, so $E(\eta\circ f)$ has the components $\eta_3\circ E\nu'=0$ and $\eta_3\circ E(\nu'\eta_6)=0$.
+   So $H$ is injective, and $A_4(4)$ is a subgroup of order 16 of $\mathbb{Z}/8\oplus\mathbb{Z}/4$: $\mathbb{Z}/8\oplus\mathbb{Z}/2$ or $(\mathbb{Z}/4)^2$. In the second case $Q$ would be the subgroup of all elements of order at most 2, with quotient $(\mathbb{Z}/2)^2$, not $\mathbb{Z}/4$.
+   Let $L$ generate $\mathbb{Z}/8$. $4L$ restricts to 0 in $A_3(4)=\mathbb{Z}/4\oplus\mathbb{Z}/2$, so it is $\mathrm{tr}(\nu'\eta_6^2)$.
+5. *$A_4(5)=\mathbb{Z}/24\oplus\mathbb{Z}/6$.* $\beta=0$ on $K_2(5)$ and $K_2(6)$. So the order is $|\pi_6||\pi_7||\pi_8||\pi_9|=144$. At 2, the kernel of $A_4(5)\to A_3(5)=\mathbb{Z}/24\oplus\mathbb{Z}/2$ is a quotient of $\pi_9(S^3)=\mathbb{Z}/3$, and the orders are equal. At 3 use §16.6.
+6. *Samelson products.* The commutator gives $\langle f,g\rangle\in\pi^{C_2}_{V+W}(S^{3,2})$ for $f\in\pi^{C_2}_V$, $g\in\pi^{C_2}_W$, and $U\langle f,g\rangle=\langle\iota_3,\iota_3\rangle\circ(Uf\wedge Ug)$. $\langle\iota_3,\iota_3\rangle=\pm\nu'$ generates $\pi_6(S^3)$: it is adjoint to the image of $[\iota_4,\iota_4]=\pm(2\nu_4-E\nu')$ in $\pi_7(\mathbb{HP}^\infty)$, where $\nu_4\mapsto0$ and $E\nu'\mapsto\nu'$. Let
+   - $\iota\in A_2(1)$ the identity; $e\in A_2(2)$ the class $(\iota_3,0)$ of §13.3, $Ue=\eta_3$; $v\in A_3(2)$ of §13.8, $Uv=\eta_3^2$;
+   - $Y$ a generator of $A_3(1)=\mathbb{Z}$, $\varphi(Y)=2$ (§11.10; $Y$ and the classes of $A_4(1)$ lie in the range of §9). $UY=\eta_3$: otherwise $Y$ would lift to $A_4(1)$, where $\varphi$ takes values in $4\mathbb{Z}$.
+7. *$b=5$.* $U\colon A_4(n+1)\to\pi_{n+5}(S^3)$ is onto for $n=1,\dots,5$: $U\langle\iota,\iota\rangle=\pm\nu'$, $U\langle\iota,e\rangle=\nu'\eta_6$, $U(\langle\iota,e\rangle\circ\eta)=\nu'\eta_6^2$, and $U\,\mathrm{tr}(z)=2z$ for $b=4$, which is onto $\pi_9=\mathbb{Z}/3$ and $\pi_{10}=\mathbb{Z}/15$. So by §13.1 $A_5(n)=\ker(U\colon A_4(n)\to\pi_{n+4}(S^3))$ for $n=1,\dots,5$:
+   $n=1$: $\mathbb{Z}$. $n=2$: $U$ is injective on the torsion $\mathrm{tr}(\pi_6(S^3))=\mathbb{Z}/6$ of $A_4(2)$, so the kernel is $\mathbb{Z}$. $n=3$: $\mathbb{Z}/2$. $n=4$: $U$ is 0 on $4L$ and not on $\langle\iota,e\rangle\circ\eta$, of order 2; so $A_4(4)=\langle L\rangle\oplus\langle\iota,e\rangle\eta$ and the kernel is $\mathbb{Z}/8$. $n=5$: $\mathbb{Z}/24\oplus\mathbb{Z}/2$.
+8. *$b=6$.* $U\langle\iota,Y\rangle=\nu'\eta_6$ and $U\langle\iota,v\rangle=\nu'\eta_6^2$, so $U\colon A_5(n+1)\to\pi_{n+6}(S^3)$ is onto for $n=1,2$. For $n=3$ it is 0, as $A_5(4)=\mathbb{Z}/8$ and $\pi_9=\mathbb{Z}/3$. For $n=4$: $A_5(5)\to\pi_{10}(S^3)=\mathbb{Z}/15$ is 0, since by §16.6 the 3-primary part of $A_6(4)$ is that of $\pi_{10}(S^3)$. So
+   $A_6(1)=\mathbb{Z}$, $A_6(2)=\mathbb{Z}$; $A_6(3)=\pi_9(S^3)=\mathbb{Z}/3$, as $U$ is injective on $A_5(3)=\mathbb{Z}/2$; $A_6(4)=\mathbb{Z}/15\oplus\mathbb{Z}/8$.
+9. *$A_6(5)=\mathbb{Z}/24\oplus(\mathbb{Z}/2)^2$.* Let $X=S^{3,2}$ and $Q'$ be as in §9.
+   *$U\colon A_5(6)\to\pi_{11}(S^3)=\{\varepsilon_3\}$ is 0:* $\varepsilon_3$ is not 0 stably, and in $Q'X$ the map $U$ is the attaching map $P_{-3}^1\to S^{-3}$ of the cell $-4$ on $\pi_5$. $P_{-4}^{-1}=\Sigma^{-4}\mathbb{RP}^3_+$ splits off its bottom cell, so the map is 0 on $P_{-3}^{-1}$; and $\pi_5(P_{-3}^{-1})\to\pi_5(P_{-3}^1)$ is onto, since $\pi_5^s=\pi_4^s=0$.
+   *$\mathrm{tr}(\varepsilon_3)$ spans a direct summand:* $P_{-4}^{-1}=S^{-4}\vee P_{-3}^{-1}$; let $W=P_{-4}^1/P_{-3}^{-1}$, with cells $-4,0,1$. The 1-cell is attached by an element of $\pi_0(S^{-4}\cup e^0)$, which homology detects, as $\pi_4^s=0$; it is 0. So $W=(S^{-4}\cup e^0)\vee S^1$ and $\pi_4(W)=\pi_8^s\oplus\pi_3^s$. The projection $A_6(5)\to\pi_8^s=(\mathbb{Z}/2)^2$ sends $\mathrm{tr}(\varepsilon_3)$ to $\varepsilon\ne0$.
+   *The quotient* is the kernel of $A_5(5)\to\pi_{10}(S^3)$, which is all of $\mathbb{Z}/24\oplus\mathbb{Z}/2$ by 8.
+10. *$A_6(0)=\mathbb{Z}/6$,* which is $\pi^{C_2}_{6,5}(S^{3,1})$ by §16.4. $A_b(0)$ is a group, as $S^{3,2}$ is one, and §13.1 holds. $U\colon A_{b-1}(1)\to\pi_b(S^3)$ is onto for $b=3$ ($\iota$), $b=4$ ($Y$) and $b=5$: let $A_4(1)=\mathbb{Z}Y_4$, $\varphi(Y_4)=4$; if $UY_4=0$, then $\varphi=4$ would occur in $A_5(1)$, but it is a multiple of 8 stably. As $\pi_1(S^3)=\pi_2(S^3)=0$, $A_b(0)=0$ for $b\le5$.
+    For $b=6$ let $A_5(1)=\mathbb{Z}Y_5$, so $\varphi(Y_5)=8$. Stably (§11.10, $q=2$) $\varphi$ is $8$ on a generator for $d=3$ and $16$ for $d=4$, so $U$ of that generator has order 2 in $\pi_3^s=\mathbb{Z}/24$. $\pi_6(S^3)\to\pi_3^s$ is injective, so $UY_5=6\nu'$ and $A_6(0)=\pi_6(S^3)/6\nu'$.
+
+## 19. $S^{4,2}$ and $S^{4,4}$
+
+1. Let $\tau$ be as in §16 and let $G$ act on $\mathbb{H}^2$ by $(z_1,z_2)\mapsto(\tau z_1,\pm\tau z_2)$, with the sign $+$ for the conjugation by $i$ and $-$ for $\tau=\mathrm{id}$. The Hopf fibration becomes $H_\tau\to S^{7,4}\to S^{4,q}$ with $q=2$ and $q=4$. Its boundary $\partial\colon\pi^{C_2}_{i+b\sigma}(S^{4,q})\to\pi^{C_2}_{i-1+b\sigma}(H_\tau)$ is, by §16.4, the map induced by $\mathrm{hol}\colon\Omega^\sigma S^{4,q}\to H_\alpha$.
+   The composite $H_\alpha\xrightarrow{E^\sigma}\Omega^\sigma S^{4,q}\to H_\alpha$ ($S^{4,q}=S^\sigma\wedge H_\alpha$) has the underlying degree $\pm1$. For $q=2$ it has the degree $\pm1$ on the fixed points $S^2$: $E^\sigma$ followed by the midpoint of a path is the inclusion $S^2=\mathbb{CP}^1\subset\mathbb{CP}^\infty$, and so is $\mathrm{hol}^{-1}$ followed by the midpoint, up to sign, since $\pi_2(S^2)\to\pi_2(\mathbb{CP}^\infty)$ is bijective for the fibre $S^2$ in §16.3.
+   So $\partial$ has a section for $i\ge1$, $b\ge1$, and
+   $$\pi^{C_2}_{a,b}(S^{4,2})\cong\pi^{C_2}_{a,b}(S^{7,4})\oplus\pi^{C_2}_{a-1,b}(S^{3,2}),\qquad\pi^{C_2}_{a,b}(S^{4,4})\cong\pi^{C_2}_{a,b}(S^{7,4})\oplus[\Sigma^{a-b}\mathbb{RP}^{b-1},S^3]$$
+   for $a-b\ge1$. (For $a-b=1$ the groups are abelian, as $\pi_1$ of the fixed points $S^2$, $S^0$ is 0.) The first is §14.2 for $a-b\ge2$.
+2. *$\pi^{C_2}_{1+b\sigma}(S^{7,4})$* for $b=4+d$, $1\le d\le4$, is $\pi_{-2}(P_{-d}^3)=\pi_{-2}(P_{-d}^{-2})$, by §9 (a cell $-1$ splits off), and by §11.8 it is $0$, $\mathbb{Z}$, $\pi_1(M)=\mathbb{Z}/2$ and $\pi_2^s\oplus\pi_1(M)=(\mathbb{Z}/2)^2$ for $d=1,\dots,4$. The groups $\pi^{C_2}_{2+b\sigma}(S^{7,4})$ are in the atlas: $0$ for $4\le b\le7$ and $\mathbb{Z}/12$ for $b=8$. The others are in §§3 and 9.
+
+## 20. How §§16 to 19 were tested
+
+- The program gives 154 cells of the window. 59 of them had a value from §§1 to 15 or from elsewhere: all agree. The other 95 are new; they are all cells with $b\ge q\ge1$ of $S^{2,1}$, $S^{2,2}$, $S^{3,1}$, $S^{3,2}$, $S^{3,3}$, $S^{4,2}$ and $S^{4,4}$ that were open.
+- §16.4 without new input: $\pi^{C_2}_{a,b}(S^{3,1})$ and $\pi^{C_2}_{a,b+1}(S^{3,2})$ agree in the cells where §§9 to 13 give both sides by separate arguments.
+- The unstable Adams spectral sequence for $[\Sigma^n\mathbb{RP}^b,S^3]$, from the Λ-algebra $\Lambda(3)$ with the Steenrod operations of $\mathbb{RP}^b$, gives the 2-primary order and the number of cyclic summands of all 16 groups in §17.1 to §17.4.
+- The ranks agree with the rational cohomology of $\mathbb{RP}^{b-1}$, and for odd $p$ the 3-primary orders with the invariants of the involution.
+- A twisted form of the Λ-algebra for $S^{3,2}$ agrees with $A_4(n)$, $n\le5$, with $A_5(1)$, $A_5(2)$ and $A_6(1)$. For the other groups of §18 this form is not a complex, so it says nothing: $A_5(3),A_5(4),A_5(5)$ and $A_6(2),\dots,A_6(5)$ rest on §18 alone.
+
+*For a second reader.* Every new cell of $S^{2,1}$, $S^{2,2}$, $S^{3,1}$ and $S^{3,2}$, and one summand of $S^{4,2}$, rests on §18; $S^{3,3}$ and one summand of $S^{4,4}$ rest on §17. The steps with most room for error are §18.2 (the sign coordinates act on the target too), §18.9 and §17.4 ($n=4$).

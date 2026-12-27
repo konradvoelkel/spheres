@@ -1,0 +1,225 @@
+"""Unstable C_2-groups from the group structure of S^3 (`scripts/tables/c2_unstable_groups.py`,
+`research/c2-unstable-splitting.md`, §§16 to 20): the table, every value from elsewhere, and four independent tests."""
+
+from __future__ import annotations
+
+from collections.abc import Iterator
+from functools import cache
+from math import prod
+
+import c2_unstable as c2
+import c2_unstable_above as above
+import c2_unstable_groups as groups
+from conftest import real_plain
+from test_c2_unstable import (
+    SPHERE,
+    known,
+    pi,
+    rank,
+    rational_rank,
+    written_out,
+)
+
+
+def window() -> list[tuple[int, int, int, int, c2.Group]]:
+    return list(groups.cells(pi))
+
+
+def earlier(p: int, q: int, a: int, b: int) -> c2.Group | None:
+    """The value from §§1 to 15 or from elsewhere."""
+    g = c2.cell(p, q, a, b, pi)
+    if g is None:
+        g = above.cell(p, q, a, b, pi)
+    old = known().get(("c2_unstable", (p, q, a, b)))
+    if g is None and old is not None:
+        g = written_out(old)
+    return None if g is None else above.primary(g)
+
+
+def test_the_earlier_values_agree() -> None:
+    seen = 0
+    for p, q, a, b, g in window():
+        old = earlier(p, q, a, b)
+        if old is not None:
+            assert old == g, (p, q, a, b)
+            seen += 1
+    assert seen == 59
+
+
+def test_the_table_is_what_the_program_gives() -> None:
+    table = next(t for t in real_plain()["tables"] if t["id"] == SPHERE)
+    entered = {
+        (
+            x["target"]["p"],
+            x["target"]["q"],
+            x["source"]["a"],
+            x["source"]["b"],
+        ): (x["value"]["latex"], x["value"]["plain"])
+        for x in table["cells"]
+    }
+    assert len(entered) == 95
+    assert entered == {
+        (p, q, a, b): c2.write(g)
+        for p, q, a, b, g in window()
+        if earlier(p, q, a, b) is None
+    }
+
+
+def test_one_sign_coordinate_moves() -> None:
+    """§16.4 between groups that §§9 to 14 give separately: S^{3,1} and S^{3,2}."""
+    seen = 0
+    for n in range(1, 7):
+        for b in range(2, 5):
+            left = above.cell(3, 1, n + b, b, pi)
+            right = above.cell(3, 2, n + b, b + 1, pi)
+            if left is not None and right is not None:
+                assert above.primary(left) == above.primary(right), (n, b)
+                seen += 1
+    assert seen >= 5
+
+
+def test_the_ranks() -> None:
+    for p, q, a, b, g in window():
+        if (p, q) != (2, 1):
+            assert rank(g) == rational_rank(p, q, a, b), (p, q, a, b)
+
+
+def test_the_three_primary_orders() -> None:
+    """§16.6: at 3, pi_{a-b}(S^{p-q}) and the invariants in pi_{a-b+1}(S^p) + pi_a(S^p)."""
+
+    def at_three(n: int, i: int) -> int:
+        g = pi(n, i) if n else []
+        assert g is not None
+        return prod(3 for x in g if x and x % 3 == 0)
+
+    for p, q, a, b, g in window():
+        if p == 3:
+            expected = at_three(p - q, a - b)
+            expected *= at_three(p, a - b + 1) if q % 2 == 0 else 1
+            expected *= at_three(p, a) if (b + q) % 2 == 0 else 1
+            found = prod(3 for x in g if x and x % 3 == 0)
+            assert found == expected, (p, q, a, b)
+
+
+# The unstable Adams spectral sequence for [Sigma^n RP^b, S^3]: words of Lambda(3) on the classes x^1, ..., x^b.
+type Word = tuple[int, ...]
+
+
+def odd(n: int, k: int) -> bool:
+    return 0 <= k <= n and n & k == k
+
+
+@cache
+def admissible(w: Word) -> frozenset[Word]:
+    for t in range(len(w) - 1):
+        i, n = w[t], w[t + 1] - 2 * w[t] - 1
+        if n >= 0:
+            out: frozenset[Word] = frozenset()
+            for j in range(n):
+                if odd(n - j - 1, j):
+                    out ^= admissible(
+                        (*w[:t], i + n - j, 2 * i + 1 + j, *w[t + 2 :])
+                    )
+            return out
+    return frozenset([w])
+
+
+def boundary(w: Word, i: int, b: int) -> frozenset[tuple[Word, int]]:
+    out: frozenset[tuple[Word, int]] = frozenset()
+    for t, n in enumerate(w):
+        for j in range(1, n + 1):
+            if odd(n - j, j):
+                v = admissible((*w[:t], n - j, j - 1, *w[t + 1 :]))
+                out ^= frozenset((x, i) for x in v)
+    for j in range(1, b - i + 1):
+        if odd(i, j):
+            out ^= frozenset((x, i + j) for x in admissible((*w, j - 1)))
+    return out
+
+
+def words(length: int, stem: int, top: int) -> Iterator[Word]:
+    if length == 0:
+        if stem == 0:
+            yield ()
+        return
+    for i in range(min(top, stem) + 1):
+        for w in words(length - 1, stem - i, 2 * i):
+            yield (i, *w)
+
+
+def unstable_ext(b: int, n: int, last: int = 7) -> list[tuple[int, int]]:
+    """By filtration: the dimension and the rank of the multiplication by lambda_0."""
+
+    def basis(s: int, total: int) -> dict[tuple[Word, int], int]:
+        pairs = [
+            (w, i)
+            for i in range(1, b + 1)
+            if s >= 0 and total + i >= 0
+            for w in words(s, total + i, 2)
+        ]
+        return {x: k for k, x in enumerate(pairs)}
+
+    def reduce(v: int, pivots: dict[int, tuple[int, int]], t: int = 0):  # type: ignore[no-untyped-def]
+        while v and v.bit_length() in pivots:
+            x, y = pivots[v.bit_length()]
+            v, t = v ^ x, t ^ y
+        return v, t
+
+    def vector(xs: frozenset[tuple[Word, int]], ix) -> int:  # type: ignore[no-untyped-def]
+        return sum(1 << ix[x] for x in xs)
+
+    levels = []
+    for s in range(last + 2):
+        here, above_, below = (
+            basis(s, n - 3),
+            basis(s + 1, n - 4),
+            basis(s - 1, n - 2),
+        )
+        pivots: dict[int, tuple[int, int]] = {}
+        cycles = []
+        for x, k in here.items():
+            v, t = reduce(vector(boundary(*x, b), above_), pivots, 1 << k)
+            if v:
+                pivots[v.bit_length()] = v, t
+            else:
+                cycles.append(t)
+        bounds: dict[int, tuple[int, int]] = {}
+        for x in below:
+            v, _ = reduce(vector(boundary(*x, b), here), bounds)
+            if v:
+                bounds[v.bit_length()] = v, 0
+        levels.append((here, cycles, bounds))
+    out = []
+    for s in range(last + 1):
+        here, cycles, bounds = levels[s]
+        up, _, hit = levels[s + 1]
+        spanned, doubled = dict(bounds), dict(hit)
+        dim = rank_ = 0
+        for z in cycles:
+            v, _ = reduce(z, spanned)
+            if not v:
+                continue
+            spanned[v.bit_length()] = v, 0
+            dim += 1
+            twice: frozenset[tuple[Word, int]] = frozenset()
+            for (w, i), k in here.items():
+                if z >> k & 1:
+                    twice ^= frozenset((u, i) for u in admissible((0, *w)))
+            v, _ = reduce(vector(twice, up), doubled)
+            if v:
+                doubled[v.bit_length()] = v, 0
+                rank_ += 1
+        out.append((dim, rank_))
+    return out
+
+
+def test_the_maps_out_of_projective_spaces() -> None:
+    """§17: the 2-primary order and the number of cyclic summands of the 16 groups."""
+    for b, row in groups.PROJECTIVE.items():
+        for n, g in enumerate(row, start=1):
+            table = unstable_ext(b, n)
+            even = [x & -x for x in g if x % 2 == 0]
+            assert sum(dim for dim, _ in table) == sum(
+                x.bit_length() - 1 for x in even
+            ), (b, n)
+            assert sum(dim - r for dim, r in table) == len(even), (b, n)
