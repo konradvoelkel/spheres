@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 87 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 95 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 51 confirmed, 30 not read again, 6 partly.
+State: 79 confirmed, 8 not read again, 8 partly.
 
 ## `rows-110`
 
@@ -398,7 +398,7 @@ The stable stem 110 is finite; the same for 105, 108 and 109.
 - Kind: standard
 - Used in: `stableStem_110`, `stableStem_110_of_map`, `stableStem_109`, `stableStem_108`, `stableStem_105`
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorem 1.1.8 (Serre, p. 3)
-- Read again on 2026-12-26 by a fresh agent (claude-opus-5-6): **confirmed**. Stated for unstable groups of spheres; the stable stem 110 is one of them by Freudenthal's theorem.
+- Read again on 2026-12-26 by a fresh agent (claude-opus-5-6): **confirmed**. Stated for unstable groups of spheres; the stable stem 110 is one of them by Freudenthal's theorem. *Since then:* The stem 105 was added on 2026-12-27; the reader of the cards for 105 confirms it.
 
 In Lean (`Stem110.lean`, `OnlyTwoAndThree.finite`, fingerprint `0320926eb8d0`):
 
@@ -419,7 +419,7 @@ The stable stem 110 has no element of prime order 5 or more; the same for 105, 1
 - Kind: print
 - Used in: `stableStem_110`, `stableStem_110_of_map`, `stableStem_109`, `stableStem_108`, `stableStem_105`
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorem 1.1.13 (image of J) and Theorem 1.1.14 (cokernel, in dimensions up to 3pq - 6), p. 5
-- Read again on 2026-12-26 by a fresh agent (claude-opus-5-6): **confirmed**. At 5 the range 3pq-6 is 114, so 110 is inside, and it grows with p. The listed cokernel is in stems 38, 45, 76, 83, 86, 93, 114 at 5 and 82, 93 below 114 at 7, nothing in 110; for larger p the first class is above 110. The image of J has no odd torsion in degree 110. *Since then:* The stem 108 was added later; the reader of the cards for 108 confirms it: nothing there at 5, at 7 or from 11 on.
+- Read again on 2026-12-26 by a fresh agent (claude-opus-5-6): **confirmed**. At 5 the range 3pq-6 is 114, so 110 is inside, and it grows with p. The listed cokernel is in stems 38, 45, 76, 83, 86, 93, 114 at 5 and 82, 93 below 114 at 7, nothing in 110; for larger p the first class is above 110. The image of J has no odd torsion in degree 110. *Since then:* The stem 108 was added later; the reader of the cards for 108 confirms it: nothing there at 5, at 7 or from 11 on. The stem 105 was added on 2026-12-27; the reader of the cards for 105 confirms it. im J at an odd prime lies only in stems 4k-1, and 105 is not one. At 5 the range is stem 114 and the cokernel has stems 38, 45, 76, 83, 86, 93, 114; at 7 the first ones are 82 and 93, both ranges contain 105; at 11 and higher the first class is above 105.
 
 In Lean (`Stem110.lean`, `OnlyTwoAndThree.no_order`, fingerprint `4d738faa40b9`):
 
@@ -1596,7 +1596,7 @@ The Adams spectral sequence of the sphere at 2 has in stem 105 these 49 classes 
 - Used in: `twoPrimary_stableStem_105`, `stableStem_105`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 105 and 106; the open line is (106,6), level 9988
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. all 49 rows agree, and so do the ranks into and out of the stem, read a second time from the rows of 104 and 106. No row of 105 is open; the only open row of 106 is (106,6)[0], level 9988, so d_r is zero for r < 12 as `card_in` says. Stem 106 is empty below filtration 6 and has one class there.
 
 In Lean (`TwoPrimary105.lean`, `rows105`, fingerprint `e399ed87fdf6`):
 
@@ -1639,10 +1639,10 @@ The lines of the stem $`105`.
 In stem 98 nothing is left on the last page in the filtrations 7, 9, 10, 12, 13 and 16 to 49.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_105`, `stableStem_105`
+- Used in: `twoPrimary_stableStem_105`, `stableStem_105`, `twoPrimary_stableStem_106`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stem 98; no open line in the stem, and the open ones of stem 99 end elsewhere
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. no row in the listed filtrations is permanent or open. The open line (99,7)[0] (level 9993) can reach (98,14) and (98,15), which are not in the list; so "end elsewhere" is right, but these two positions are not certain to survive. No card needs that they survive.
 
 In Lean (`TwoPrimary105.lean`, `Stem98.gap`, fingerprint `ace1147b4320`):
 
@@ -1662,9 +1662,9 @@ In Lean (`TwoPrimary105.lean`, `Stem98.gap`, fingerprint `ace1147b4320`):
 Since sigma nu = 0, nu lifts to an element of pi_11(C sigma), of Adams filtration 1. The product with it is a map from the stem 95 of the sphere to the stem 106 of C sigma, raises the filtration by 1 and is on page 2 the product with a class over h_2. Followed by the map to the top cell it is the product with nu. The structure ShiftMap says only: a homomorphism, maps on page 2, and that an element on a class goes to one on its image.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_105`, `stableStem_105`
+- Used in: `twoPrimary_stableStem_105`, `stableStem_105`, `twoPrimary_stableStem_106`
 - Source: this atlas, standard; sigma nu = 0, for instance by Toda. No place is named for the lift
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. the table itself gives the lift: a permanent class of filtration 1 over h_2. The rule `detects` is the usual one for a product with an element of filtration 1; I did not look up sigma nu = 0 in Toda.
 
 In Lean (`TwoPrimary105.lean`, `CSigmaLift.nuTilde`, fingerprint `3c64ffeebf6f`):
 
@@ -1685,9 +1685,9 @@ The product with $`\tilde\nu \in \pi_{11}(C\sigma)` over $`\nu`, of filtration $
 The sequence S -> C sigma -> S^8 -> S^1 is exact on homotopy: what goes to zero on the top cell comes from the sphere, and sigma times an image from C sigma is zero.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_105`, `stableStem_105`
+- Used in: `twoPrimary_stableStem_105`, `stableStem_105`, `twoPrimary_stableStem_106`
 - Source: this atlas, the long exact sequence of a cofibre sequence
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. this is the long exact sequence.
 
 In Lean (`TwoPrimary105.lean`, `CSigmaLift.exact`, fingerprint `a2c4e7b6acb0`):
 
@@ -1708,10 +1708,10 @@ Exactness (standard).
 The map S -> C nu is zero on the multiples of nu. It is not zero on an element of stem 98 of filtration exactly 8. So no multiple of nu has filtration exactly 8. The row has a jump: the image has filtration 9.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_105`, `stableStem_105`
+- Used in: `twoPrimary_stableStem_105`, `stableStem_105`, `twoPrimary_stableStem_106`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__Cnu__S0.csv, iC = 0, (98,8), base 1: target (98,9)[0,2], level 9999; Cnu_AdamsE2_ss.csv, (98,9)[0,2]: level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. [1] is the only class left in (98,8), and elements of filtration 11 and higher go to filtration 11 and higher, so the statement holds for every such x. The target is not hit: the open lines of stem 99 of C nu start too late to reach filtration 9.
 
 In Lean (`TwoPrimary105.lean`, `CSigmaLift.j_eight`, fingerprint `6cf1201f07f3`):
 
@@ -1732,10 +1732,10 @@ In Lean (`TwoPrimary105.lean`, `CSigmaLift.j_eight`, fingerprint `6cf1201f07f3`)
 h_2 g_3 in (95,5) is a permanent cycle. The table of Lin, Wang and Xu leaves one differential open, a d_11 to (94,16). Over C the class has a lift of weight 50, and Ext over C is zero in (94,16) in weight 50. So it is enough that the lift reaches this page in weight 50; the places with tau-torsion before are looked at one by one, with the table of the cofibre of tau.
 
 - Kind: ours, from tables over C
-- Used in: `twoPrimary_stableStem_105`, `stableStem_105`
+- Used in: `twoPrimary_stableStem_105`, `stableStem_105`, `twoPrimary_stableStem_106`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (95,5), base 1: open, level 9989
 - Source: this atlas, data/ext/motivic-c-large.csv.gz, stem 94; research/stems-push.md; the reasoning of a second reader of the stem 105
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. With our own computed tables of the cofibre of tau. h_2 g_3 has weight 50, and (94,16) is zero in weight 50. Before page 11 the tau-torsion of weight 50 is at two places only: (94,13)[1] is hit by a d_3 (d_2 of the weight 51 class of (95,10) is the torsion class (94,12)[2], and in Ctau the lift of that class has a d_2 onto (94,13)[1]); and (94,14)[2] is not zero in Ctau and not hit there, so it cannot be a d_9 of our class. From page 12 on nothing is left classically in stem 94, filtration 17 and higher.
 
 In Lean (`TwoPrimary105.lean`, `CSigmaLift.g_mem`, fingerprint `feae497f4187`):
 
@@ -1756,9 +1756,9 @@ In Lean (`TwoPrimary105.lean`, `CSigmaLift.g_mem`, fingerprint `feae497f4187`):
 h_2 times h_2 g_3 is zero in Ext.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_105`, `stableStem_105`
+- Used in: `twoPrimary_stableStem_105`, `stableStem_105`, `twoPrimary_stableStem_106`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_basis.csv and _relations.csv: the product h_2^2 g_3; S0_AdamsE2_ss.csv, (98,6)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. h_2 g_3 = (95,5)[1], and h_2 times it reduces to zero. The other class [0] = d_1 h_6 has a nonzero product, so g must be [1], as the card says.
 
 In Lean (`TwoPrimary105.lean`, `CSigmaLift.h2_g`, fingerprint `9e5edd808a00`):
 
@@ -1777,9 +1777,9 @@ $`h_2 \cdot h_2g_3 = 0` (product in Ext).
 The product of the lift of nu with h_2 g_3 is the image of C_1 in (106,6) of C sigma, and is not hit: the stem 107 of C sigma begins in filtration 5.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_105`, `stableStem_105`
+- Used in: `twoPrimary_stableStem_105`, `stableStem_105`, `twoPrimary_stableStem_106`
 - Source: Lin, Wang, Xu, Zenodo 14875701, Csigma_AdamsE2_ss.csv, stem 107, the lowest filtration; Csigma_AdamsE2_basis.csv, (106,6)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. I computed h_2 g_3 times h_2[8] = (106,6)[1] = C_1 on the bottom cell, so it is not zero. Stem 107 has nothing below filtration 5, so no d_r with r >= 2 reaches filtration 6.
 
 In Lean (`TwoPrimary105.lean`, `CSigmaLift.g_not_hit`, fingerprint `fd2c2b33adb4`):
 
@@ -1798,10 +1798,10 @@ In Lean (`TwoPrimary105.lean`, `CSigmaLift.g_not_hit`, fingerprint `fd2c2b33adb4
 There is an element on h_1 x_{94,8} in (95,9), so the class is a permanent cycle. The table leaves a d_7 to (94,16) open; the reason is that of the card on h_2 g_3, with the same weight.
 
 - Kind: ours, from tables over C
-- Used in: `twoPrimary_stableStem_105`, `stableStem_105`
+- Used in: `twoPrimary_stableStem_105`, `stableStem_105`, `twoPrimary_stableStem_106`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (95,9), base 0: open, level 9993
 - Source: this atlas, data/ext/motivic-c-large.csv.gz, stem 94
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. With the same computed tables. the argument is the same. (94,11) and (94,12) have no torsion of weight 50 that matters, (94,13)[1] is already gone on page 4, (94,14)[2] survives in Ctau, (94,16) is zero in weight 50. Classically nothing is left for d_8 and longer.
 
 In Lean (`TwoPrimary105.lean`, `CSigmaLift.y_mem`, fingerprint `c65fa983b4a8`):
 
@@ -1817,13 +1817,13 @@ It has this filtration; the class is a permanent cycle (ours, as for $`h_2g_3`).
 
 ## `nu-y`
 
-The product of this element with nu has filtration exactly 11: it is on h_2 x_{95,10}. The class h_1 x_{94,8} lifts to (99,9)[0] in C nu, with a d_3 onto the image of a class in (98,12). By the standard comparison the product is then detected in (98,11).
+The product of this element with nu has filtration exactly 11: it is on h_2 x_{95,10}. The product h_1 h_2 x_{94,8} is zero in Ext, and the class over h_1 x_{94,8} in C nu has a d_3 onto a class over h_1^2 x_{92,10} = (94,12)[1]. This class is d_2 of x_{95,10}, so a cycle on h_1 x_{94,8} needs a correction by x_{95,10}, and the correction gives the product on h_2 x_{95,10}, which is not hit.
 
 - Kind: ours, from a table
-- Used in: `twoPrimary_stableStem_105`, `stableStem_105`
+- Used in: `twoPrimary_stableStem_105`, `stableStem_105`, `twoPrimary_stableStem_106`
 - Source: Lin, Wang, Xu, Zenodo 14875701, Cnu_AdamsE2_ss.csv, (99,9)[0]: d_3 onto (98,12)[0], level 9997, and (98,12)[0]: hit by a d_3; Cnu_AdamsE2_basis.csv; S0_AdamsE2_ss.csv, (98,11)
 - Source: this atlas, the comparison is the 3x3 argument for a boundary in a cofibre sequence
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **partly**. The Lean statement is confirmed; the reason on the card has a wrong step. (98,12)[0] of C nu is **not** the image of a class of the sphere: it is h_1 x_{92,10} on h_1[4] and lies over h_1^2 x_{92,10} = (94,12)[1], which is not zero on page 2. The right argument: (94,12)[1] is d_2 of x_{95,10}, so a cycle on h_1 x_{94,8} needs a correction by x_{95,10}, and this correction gives nu y on h_2 x_{95,10} = (98,11)[0], which is not hit. So filtration exactly 11 is true, for every y on this class; the card should be rewritten. *Since then:* The reason in the claim is rewritten after this reading.
 
 In Lean (`TwoPrimary105.lean`, `CSigmaLift.nu_y_mem`, fingerprint `1f8d65fbf8fb`):
 
@@ -1844,9 +1844,9 @@ In Lean (`TwoPrimary105.lean`, `CSigmaLift.nu_y_mem`, fingerprint `1f8d65fbf8fb`
 In stem 98 and filtration 11 one class is left from page 7 on. (There are two on page 2; the other one supports a d_6.)
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_105`, `stableStem_105`
+- Used in: `twoPrimary_stableStem_105`, `stableStem_105`, `twoPrimary_stableStem_106`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (98,11): levels 9000 and 9994
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. [1] is gone from page 7 on. The open line (99,7)[0] starts with d_7 and cannot hit filtration 11, so the order is 2 on every page from 7 on.
 
 In Lean (`TwoPrimary105.lean`, `CSigmaLift.card_eleven`, fingerprint `5bce81a6f2f6`):
 
@@ -1863,13 +1863,13 @@ One class is left in $`(98, 11)` (table).
 
 ## `fourteen-98`
 
-A multiple of nu in filtration at least 14 of stem 98 is on zero or on e_0 g A, and that class is the image of a permanent cycle in (106,14) of C sigma. The other class, x_{98,14}, does not occur: multiples of nu from stem 95 lift to weight 52 over C, there h_2 kills what they can be on, and h_2 x_{98,14} is not zero.
+A multiple of nu in filtration at least 14 of stem 98 is on zero or on e_0 g A, and that class is the image of a permanent cycle in (106,14) of C sigma. The other class, x_{98,14}, does not occur. It has weight 51 over C. An element x of stem 95 lifts to weight 49, up to the image of J, and nu x to weight 51; this lift goes to zero in the cofibre of tau, so it is tau times an element of weight 52, where x_{98,14} has no multiple by a power of tau. A second reason: in weight 50 an element on tau x_{98,14} is not zero in the cofibre of tau.
 
 - Kind: ours, from tables over C; table
-- Used in: `twoPrimary_stableStem_105`, `stableStem_105`
+- Used in: `twoPrimary_stableStem_105`, `stableStem_105`, `twoPrimary_stableStem_106`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (98,14); cofseq_S0__Csigma__S0.csv, iC = 1, (106,14), base 1, level 10000; the product h_2 x_{98,14} is the class of (101,15)
 - Source: this atlas, data/ext/motivic-c-large.csv.gz, stem 98, weights; computed tables of the cofibre of tau in stem 95
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **partly**. The Lean statement is confirmed by my own argument; the reason on the card is not enough and one sentence is wrong. "Multiples of nu lift to weight 52" fails for the element on Delta h_1 h_3 h_6 = (95,7)[1], whose class has weight 49; and "h_2 kills what they can be on" does not exclude a hidden product with nu. What works: up to the image of J (its product with nu is in filtration 50) every x of stem 95 has Adams-Novikov filtration at least 3, so it lifts to weight 49 and nu x to weight 51, hence tau^k nu x in weight 50 is divisible by tau. But x_{98,14} has weight 51 and a d_4 onto the torsion class (97,18)[3] (Ctau, (98,14), weight 51), so an element on tau x_{98,14} is seen in Ctau by the class of (98,17), weight 50, which survives; so it is not divisible by tau, also after adding the class e_0 g A. *Since then:* The claim is rewritten. The first reason in it, for the product and not for x, is that of a reader of the stem 106; the second is that of this reader. So the statement now has two arguments, and neither is in print.
 
 In Lean (`TwoPrimary105.lean`, `CSigmaLift.fourteen`, fingerprint `583c32354925`):
 
@@ -1889,9 +1889,9 @@ In Lean (`TwoPrimary105.lean`, `CSigmaLift.fourteen`, fingerprint `583c32354925`
 Every permanent cycle in stem 98 and filtration 15 is the image of a permanent cycle in (106,15) of C sigma.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_105`, `stableStem_105`
+- Used in: `twoPrimary_stableStem_105`, `stableStem_105`, `twoPrimary_stableStem_106`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__Csigma__S0.csv, iC = 1, stem 106, filtration 15, the row to (98,15); Csigma_AdamsE2_ss.csv, (106,15)[0,2]: level 9000
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. (98,15) has one class on page 2, so "every permanent cycle" is this class and zero.
 
 In Lean (`TwoPrimary105.lean`, `CSigmaLift.fifteen`, fingerprint `2471cf9b21c0`):
 
@@ -1911,10 +1911,10 @@ In Lean (`TwoPrimary105.lean`, `CSigmaLift.fifteen`, fingerprint `2471cf9b21c0`)
 On the part of stem 98 in filtration at least 50 (one class, from the image of J) the product with sigma is injective.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_105`, `stableStem_105`
+- Used in: `twoPrimary_stableStem_105`, `stableStem_105`, `twoPrimary_stableStem_106`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__Csigma__S0.csv, iC = 2, (98,50): target (105,52), level 9998; S0_AdamsE2_ss.csv, (105,52)
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. filtration 50 and higher has order 2. It also follows from theory: the element is eta mu, and sigma eta mu = eta^2 rho is not zero in the K(1)-local sphere.
 
 In Lean (`TwoPrimary105.lean`, `CSigmaLift.fifty`, fingerprint `c668981ea6d7`):
 
@@ -1935,7 +1935,7 @@ Let u be an element of stem 98 on h_2 x_{95,7} in filtration 8. Then 2u has filt
 - Kind: table
 - Used in: `twoPrimary_stableStem_105`, `stableStem_105`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_basis.csv and _relations.csv, h_0 h_2 = 0; S0_AdamsE2_ss.csv, (98,8), base 1
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. true for every u on this class.
 
 In Lean (`TwoPrimary105.lean`, `SigmaMultiple.two_u_mem`, fingerprint `84695f3387d6`):
 
@@ -1959,7 +1959,7 @@ $`2u` has filtration at least $`10` ($`h_0h_2x_{95,7} = 0`).
 - Used in: `twoPrimary_stableStem_105`, `stableStem_105`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 1, stem 102; C2_AdamsE2_ss.csv, stem 102, (102,9)[1], (102,10)[1], (102,14)[0], (102,15)[0]; S0_AdamsE2_ss.csv, stem 101; cofseq_S0__Cnu__S0.csv, iC = 2, (98,8)
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. what is left in stem 101 above filtration 9 is (101,11)[1], (101,14)[0], (101,15)[0], and each carries an element of order 2, as does (101,9)[1]. So 2 nu u = 0 for every u on the class; the second class (101,9)[2], whose double is open, does not enter.
 
 In Lean (`TwoPrimary105.lean`, `SigmaMultiple.nu_u`, fingerprint `7a546170fb5e`):
 
@@ -1981,7 +1981,7 @@ An element of stem 98 of filtration exactly 11 has a product with nu that is not
 - Used in: `twoPrimary_stableStem_105`, `stableStem_105`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__Cnu__S0.csv, iC = 2, (98,11), base 0: target (101,14), level 9997; S0_AdamsE2_ss.csv, (101,14): level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. b may be changed only by elements of filtration 14 and higher, whose products have filtration 15 and higher, so the statement holds for every b. The one open row of stem 102 is (102,30).
 
 In Lean (`TwoPrimary105.lean`, `SigmaMultiple.nu_eleven`, fingerprint `c1c959b25a1f`):
 
@@ -2002,7 +2002,7 @@ e = kappa-bar times an element on e_0 A in stem 78 is on e_0 g A in (98,14).
 - Kind: table (product in Ext)
 - Used in: `twoPrimary_stableStem_105`, `stableStem_105`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_basis.csv and _relations.csv: g times e_0 A is the class (98,14)[1]; S0_AdamsE2_ss.csv, stem 78
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. the factor must be [1] = e_0 A; the other class x_{78,10} supports a d_2.
 
 In Lean (`TwoPrimary105.lean`, `SigmaMultiple.detects_e`, fingerprint `32a0d144c034`):
 
@@ -2027,7 +2027,7 @@ If a permanent cycle b in (98,14) has a product with h_2 that is hit in (101,15)
 - Kind: table (product in Ext)
 - Used in: `twoPrimary_stableStem_105`, `stableStem_105`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_basis.csv, (101,15): h_2 times the generator of (98,14); S0_AdamsE2_ss.csv, (98,14) and (101,15)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. the permanent cycles are 0, [0], [1], [0]+[1]; those with a product that is hit are 0 and [1] = c. This is the statement, with the c of the card `e0ga`.
 
 In Lean (`TwoPrimary105.lean`, `SigmaMultiple.nu_fourteen`, fingerprint `2290668520db`):
 
@@ -2048,9 +2048,9 @@ K is the kernel of the map from stem 98 to the K(1)-local sphere. The element u 
 
 - Kind: ours; standard
 - Used in: `twoPrimary_stableStem_105`, `stableStem_105`
-- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 5.3.7 (the image of J and its like at 2)
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 5.3.7 (the image of J and its like at 2) and the list on p. 366
 - Source: this atlas, u can be changed by an element on the class of filtration 50
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. u can be corrected by the element of filtration 50, which is not zero K(1)-locally; no other statement on u changes. kappa-bar goes to zero because the K(1)-local sphere has nothing in stem 20. Theorem 5.3.7 does not speak of the K(1)-local sphere, so the list on p. 366, or a source for its homotopy, should be named too. *Since then:* The list on p. 366 is now cited.
 
 In Lean (`TwoPrimary105.lean`, `SigmaMultiple.u_mem`, fingerprint `80d5f3ea8459`):
 
@@ -2075,7 +2075,7 @@ sigma e = 0, because sigma kappa-bar = 0: it lies in K in stem 27, and stem 27 a
 - Kind: print
 - Used in: `twoPrimary_stableStem_105`, `stableStem_105`
 - Source: Ravenel, Complex cobordism, 2nd ed., Table A3.3, stem 27
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. the table has no row for stem 27 and p. 366 gives Z/8 of im J there, so the kernel K is zero in this stem. sigma kappa-bar lies in K.
 
 In Lean (`TwoPrimary105.lean`, `SigmaMultiple.σ_e`, fingerprint `ab1793182440`):
 
@@ -2097,7 +2097,7 @@ The product with sigma is zero on the elements of K in filtration at least 15 of
 - Used in: `twoPrimary_stableStem_105`, `stableStem_105`
 - Source: Lin, Wang, Xu, Zenodo 14875701, Csigma_AdamsE2_ss.csv, (106,15)[0,2]: level 9000; cofseq_S0__Csigma__S0.csv, iC = 1; S0_AdamsE2_ss.csv, stem 98
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. some z on (98,15) comes from C sigma, so sigma z = 0; if z were not in K, sigma z would be sigma eta mu, not zero, K(1)-locally. K has nothing in filtration 16 and higher, so the part of K in filtration 15 is 0 and z.
 
 In Lean (`TwoPrimary105.lean`, `SigmaMultiple.σ_K`, fingerprint `b9c1d5986fb9`):
 
@@ -2119,7 +2119,7 @@ sigma u is on (105,10), on the sum of the two basis classes 0 and 1.
 - Used in: `twoPrimary_stableStem_105`, `stableStem_105`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__Csigma__S0.csv, iC = 2, (98,8), base 1: target (105,10)[0,1], level 9998; Csigma_AdamsE2_ss.csv, (106,8)[1]: d_2
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. a change of u by filtration 11 and higher moves sigma u only in filtration 12 and higher, so it holds for the same u as in `k1-98`. Nothing hits (105,10).
 
 In Lean (`TwoPrimary105.lean`, `Stem105Two.detects_c`, fingerprint `e21fe749e9ce`):
 
@@ -2142,7 +2142,7 @@ The sequence S -> S/2 -> S^1 is exact on homotopy: the double of an element goes
 - Kind: standard
 - Used in: `twoPrimary_stableStem_105`, `stableStem_105`
 - Source: this atlas, the long exact sequence of a cofibre sequence
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. this is the long exact sequence of S/2, with the right stems (106 -> 105).
 
 In Lean (`TwoPrimary105.lean`, `Stem105Two.exact`, fingerprint `784a60484aa3`):
 
@@ -2167,7 +2167,7 @@ No class of S/2 in (106,10) goes to the class of sigma u on the top cell: h_0 ti
 - Kind: table (product in Ext)
 - Used in: `twoPrimary_stableStem_105`, `stableStem_105`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_basis.csv, (105,10) and (105,11): h_0 times the basis classes 0 and 1 of (105,10) are the two basis classes of (105,11)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. c = [0]+[1], so h_0 c = [0]+[1] is not zero, and an image from the page 2 of S/2 is killed by h_0. This needs c to be the class of `sigma-u`, and it is.
 
 In Lean (`TwoPrimary105.lean`, `Stem105Two.not_over`, fingerprint `6befd30261d7`):
 
@@ -2188,7 +2188,7 @@ The map S -> S/2 is injective on page 2 in (106,6): C_1 is not a multiple of h_0
 - Kind: table
 - Used in: `twoPrimary_stableStem_105`, `stableStem_105`
 - Source: Lin, Wang, Xu, Zenodo 14875701, C2_AdamsE2_basis.csv, (106,6): the one class is C_1 times the bottom cell
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. stem 106 has nothing in filtration 5, so C_1 is not a multiple of h_0.
 
 In Lean (`TwoPrimary105.lean`, `Stem105Two.i_injective`, fingerprint `4006ffe09a0b`):
 
@@ -2210,7 +2210,7 @@ S/2 has in stem 106 on page 2 below filtration 8 one class, in filtration 6; in 
 - Used in: `twoPrimary_stableStem_105`, `stableStem_105`
 - Source: Lin, Wang, Xu, Zenodo 14875701, C2_AdamsE2_ss.csv, stem 106, filtrations 0 to 9
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. the dimensions are 0 below 8 but for one in filtration 6, then 2 and 1. All four Lean fields agree.
 
 In Lean (`TwoPrimary105.lean`, `Stem105Two.card_M_9`, fingerprint `0394b9109592`):
 
@@ -2237,9 +2237,9 @@ K is the kernel of the map from stem 105 to the K(1)-local sphere. Every double 
 
 - Kind: print
 - Used in: `twoPrimary_stableStem_105`, `stableStem_105`
-- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 5.3.7, stems 8k + 1
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 5.3.7, stems 8k + 1, and the list on p. 366: (Z/2)^2
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stem 105: the permanent classes in filtration 22 and higher are (105,52) and (105,53)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. the two classes are eta^2 rho and mu, and both are seen K(1)-locally, so K is zero there. As in `k1-98` the better place is the list on p. 366, since the statement needs that the group is (Z/2)^2 and not Z/4. *Since then:* The list on p. 366 is now cited.
 
 In Lean (`TwoPrimary105.lean`, `Stem105Two.two_mem`, fingerprint `467abe179dd7`):
 
@@ -2265,7 +2265,7 @@ A permanent cycle of (105,21) that is not hit goes to a class of S/2 in (105,21)
 - Used in: `twoPrimary_stableStem_105`, `stableStem_105`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 0, (105,21): target (105,21)[2], level 10000; S0_AdamsE2_ss.csv and C2_AdamsE2_ss.csv, (105,21); C2_AdamsE2_ss.csv, stem 106: the open lines are those of filtration 6 and 9
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. b is [0] or [0]+[1], with images [2] and [2]+[3]; known differentials hit exactly the span of [1]+[3] and [3], so neither is hit. A d_r with r < 12 would start in filtration 10 or higher, where stem 106 of S/2 has no open line.
 
 In Lean (`TwoPrimary105.lean`, `Stem105Two.not_hit`, fingerprint `db1e375148ef`):
 
@@ -2287,7 +2287,7 @@ The stable stem 105 has no element of order 3.
 - Kind: print
 - Used in: `stableStem_105`
 - Source: Ravenel, Complex cobordism, 2nd ed., Table A3.4 (p. 369): no element in stem 105; the image of J is zero there because 106 is not divisible by 4
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. the table goes from 104 to 106, and im J at 3 lies in stems 4t-1. The one candidate by degree, alpha_1 beta_1^2 beta_{6/3} (3 + 20 + 82), is not in the table; from memory it is the target of the differential on beta_{9/9}, which fits the name x_106 = beta_7 +- beta_{9/9}.
 
 In Lean (`TwoPrimary105.lean`, `NoThree105`, fingerprint `4ebfa53d2d08`):
 
@@ -2298,5 +2298,203 @@ def NoThree105 : Prop := ∀ x : StableStem 105, 3 • x = 0 → x = 0
 <details><summary>The comment in Lean</summary>
 
 The stem $`105` has nothing at $`3` (Ravenel, 2nd ed., Table A3.4, p. 369).
+
+</details>
+
+## `rows-106`
+
+What is left of stem 106, or may be left, is one class in each of the filtrations 6, 8, 10, 12, 15 and 54. Below 6 there is nothing on page 2, in 6 and in 8 one class. In all other filtrations nothing is left on a late page.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_106`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stem 106: the lines with target [NULL]
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- **Not read again yet**
+
+In Lean (`TwoPrimary106.lean`, `Stem106Two.gone`, fingerprint `4671e05cf6f2`):
+
+```lean
+  gone : ∀ s, 7 ≤ s → s ∉ [(8 : ℤ), 10, 12, 15, 54] →
+    Nat.card (StemSpectralSequence.group S.E 200 (106, s)) = 1
+
+  card_low : ∀ s, 0 ≤ s → s < 6 → Nat.card (StemSpectralSequence.group S.E 2 (106, s)) = 1
+
+  card_6 : Nat.card (StemSpectralSequence.group S.E 2 (106, 6)) = 2
+
+  card_8 : Nat.card (StemSpectralSequence.group S.E 2 (106, 8)) = 2
+```
+
+<details><summary>The comment in Lean</summary>
+
+*Nothing is left in the other filtrations* (table).
+
+</details>
+
+## `not-hit-106`
+
+The class C_1 in (106,6) is not hit: the stem 107 begins in filtration 5.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_106`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stem 107, lowest filtration
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- **Not read again yet**
+
+In Lean (`TwoPrimary106.lean`, `Stem106Two.not_hit_6`, fingerprint `14c2921d5907`):
+
+```lean
+  not_hit_6 : ∀ a ∈ boundaries S.E (106, 6), a = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+*It is not hit*: the stem $`107` begins in filtration $`5` (table).
+
+</details>
+
+## `lines-106`
+
+In the filtrations 10, 12, 15 and 54 one class at most is left, up to classes that are hit, and it is the image of a permanent cycle of S/2 in stem 107 in the same filtration. The statement also holds if the classes in 12 and 15 are hit, which is open.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_106`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 1, stem 107: (10,0), (12,0), (15,1), (54,0), all of level 10000; C2_AdamsE2_ss.csv: these four are of level 9000; S0_AdamsE2_ss.csv, stem 106
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary106.lean`, `Stem106Two.lines`, fingerprint `763764672887`):
+
+```lean
+  lines : ∀ s ∈ [(10 : ℤ), 12, 15, 54], ∃ a ∈ permanentCycles M.E (107, s),
+    ∀ b ∈ permanentCycles S.E (106, s + 0), b ∈ boundaries S.E (106, s + 0) ∨
+      b - q.page s a ∈ boundaries S.E (106, s + 0)
+```
+
+<details><summary>The comment in Lean</summary>
+
+*One class is left at most in each of these filtrations, and it comes from $`S/2`* (table: rows with jump $`0`).
+
+</details>
+
+## `ten-106`
+
+The class in (106,10) is a permanent cycle and is not hit. The open lines of stem 107, in filtration 6, 7 and 9, can only reach filtration 12 and higher.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_106`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (106,10), base 0, and the open lines of stem 107: levels 9994, 9995, 9994
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- **Not read again yet**
+
+In Lean (`TwoPrimary106.lean`, `Stem106Two.ten`, fingerprint `df85d8c96ce6`):
+
+```lean
+  ten : ∃ b ∈ permanentCycles S.E (106, 10), b ∉ boundaries S.E (106, 10)
+```
+
+<details><summary>The comment in Lean</summary>
+
+*In filtration $`10` a class is left* (table).
+
+</details>
+
+## `high-106`
+
+Stem 106 has an element of filtration at least 54 that is not zero: eta times the element mu of stem 105.
+
+- Kind: print
+- Used in: `twoPrimary_stableStem_106`
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 5.3.7, stems 8k + 2
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (106,54): level 9000
+- **Not read again yet**
+
+In Lean (`TwoPrimary106.lean`, `Stem106Two.high`, fingerprint `2377096c5120`):
+
+```lean
+  high : ∃ y ∈ (filtration finite_S).stage 54, y ≠ 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+*In filtration $`54` too*: $`\eta` times the element $`\mu` of the stem $`105` (print).
+
+</details>
+
+## `moore-exact-106`
+
+The sequence S/2 -> S^1 -> S^1 is exact on homotopy: the elements killed by 2 are the images from S/2.
+
+- Kind: standard
+- Used in: `twoPrimary_stableStem_106`
+- Source: this atlas, the long exact sequence of a cofibre sequence
+- **Not read again yet**
+
+In Lean (`TwoPrimary106.lean`, `Stem106Two.exact`, fingerprint `e503b356c629`):
+
+```lean
+  exact : ∀ y, 2 • y = 0 → ∃ x, q.hom x = y
+
+  two_q : ∀ x, 2 • q.hom x = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+Exactness (standard).
+
+</details>
+
+## `moore-107`
+
+S/2 has in stem 107 on page 2 nothing below filtration 5 and one class in filtration 5; the class in filtration 6, which lies over C_1, supports a d_2, so that nothing is left there on page 3.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_106`
+- Source: Lin, Wang, Xu, Zenodo 14875701, C2_AdamsE2_ss.csv, stem 107, filtrations 0 to 6
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- **Not read again yet**
+
+In Lean (`TwoPrimary106.lean`, `Stem106Two.card_M_6`, fingerprint `79dc117f1cb3`):
+
+```lean
+  card_M_6 : Nat.card (StemSpectralSequence.group M.E 3 (107, 6)) = 1
+
+  card_M_low : ∀ s, 0 ≤ s → s < 5 → Nat.card (StemSpectralSequence.group M.E 2 (107, s)) = 1
+
+  card_M_5 : Nat.card (StemSpectralSequence.group M.E 2 (107, 5)) = 2
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The one class in filtration $`6` lies over $`C_1` and supports a $`d_2`* (table).
+
+</details>
+
+## `h4g3-106`
+
+The class of S/2 in (107,5), the image of h_4 g_3, detects an element h, and h goes on the top cell to an element of filtration exactly 8, on h_3 x_{99,7}. The line has jump 3.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_106`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 1, (107,5), base 0: target (106,8)[0], level 9997; C2_AdamsE2_ss.csv, (107,5): level 9000; S0_AdamsE2_ss.csv, (106,8): level 9000
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary106.lean`, `Stem106Two.q_h_mem`, fingerprint `1e3f538a8e4a`):
+
+```lean
+  q_h_mem : q.hom h ∈ (filtration finite_S).stage 8
+
+  q_h_not_mem : q.hom h ∉ (filtration finite_S).stage 9
+
+  h_mem : h ∈ (filtration finite_M).stage 5
+
+  h_not_mem : h ∉ (filtration finite_M).stage 6
+```
+
+<details><summary>The comment in Lean</summary>
+
+*On the top cell it lies on $`h_3x_{99,7}`* (table: a row with jump $`3`).
 
 </details>

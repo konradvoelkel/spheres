@@ -348,6 +348,68 @@ def test_the_facts_for_the_stem_105_are_in_the_data_set() -> None:
     assert ("2", 10000) in rows("C2", 105, 21, "0")
 
 
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_facts_for_the_stem_106_are_in_the_data_set() -> None:
+    """The fields of Stem106Two marked as table (TwoPrimary106.lean)."""
+    folder = Path(os.environ["LWX_DIR"])
+
+    def lines(name: str) -> list[dict[str, str]]:
+        raw = (folder / name).read_bytes()
+        text = raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8-sig")
+        return list(csv.DictReader(io.StringIO(text)))
+
+    def stem(name: str, n: int) -> list[tuple[int, str, int, str]]:
+        return [
+            (int(r["s"]), r["base"], int(r["level"]), r["diff"])
+            for r in lines(f"{name}_AdamsE2_ss.csv")
+            if r["stem"] == str(n)
+        ]
+
+    sphere, above = stem("S0", 106), stem("S0", 107)
+    moore, moore_above = stem("C2", 107), stem("C2", 108)
+    # card_low, card_6, card_8, gone, ten: what is left, or may be left
+    left = [(s, b) for s, b, level, to in sphere if to == "[NULL]"]
+    assert left == [
+        (6, "0"),
+        (8, "0"),
+        (10, "0"),
+        (12, "1"),
+        (15, "1"),
+        (54, "0"),
+    ]
+    assert min(s for s, *_ in sphere) == 6
+    assert [b for s, b, *_ in sphere if s in (6, 8)] == ["0", "0"]
+    # not_hit_6, and no open line of the stem 107 reaches the filtrations 8, 10 and 54
+    assert min(s for s, *_ in above) == 5
+    open_above = [
+        (s, s + 10000 - level)
+        for s, _, level, to in above
+        if to == "[NULL]" and level != 9000
+    ]
+    assert open_above == [(6, 12), (7, 12), (9, 15)]
+    # card_M_low, card_M_5, card_M_6, h_mem, h_not_mem
+    assert [x for x in moore if x[0] < 7] == [
+        (5, "0", 9000, "[NULL]"),
+        (6, "0", 9998, "1"),
+    ]
+    assert min(s for s, *_ in moore_above) > 3
+    # q_h_mem, lines: the lines of S/2 -> S^1
+    top = {
+        (int(r["s"]), r["base"]): (r["diff"], int(r["level"]))
+        for r in lines("cofseq_S0__C2__S0.csv")
+        if r["iC"] == "1" and r["stem"] == "107"
+    }
+    assert top[5, "0"] == ("0", 9997)
+    for s, base, target in [
+        (10, "0", "0"),
+        (12, "0", "1"),
+        (15, "1", "1"),
+        (54, "0", "0"),
+    ]:
+        assert top[s, base] == (target, 10000)
+        assert (s, base, 9000, "[NULL]") in moore
+
+
 def two_part(plain: str) -> Counter[int]:
     """The exponents of the cyclic 2-groups in a value such as (Z/2)^3 + Z/24."""
     out: Counter[int] = Counter()
@@ -524,6 +586,19 @@ def test_the_cards_of_the_hypotheses_are_up_to_date() -> None:
     )
 
 
+# Fields of the structures for the stems 105 and 106 that need no card: spectral sequences, groups,
+# maps and elements that the other fields speak about, and the general facts of the cards
+# `convergence` and `finite` (finite filtrations and pages, one spectral sequence for two stems).
+DATA_FIELDS = set(
+    re.findall(
+        r"\S+",
+        """A B C D E K M M' N P R S S' T c e g h i i' j q u y σ ν nuTilde lift double equiv
+        E_eq EM_eq raises finite_A finite_B finite_C finite_M finite_M' finite_S finite_S'
+        finite_T finite_two finite_106 finite_107 finite_M_106""",
+    )
+)
+
+
 def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
     """The fields of the structures that are hypotheses, and the two statements on extensions."""
     folder = ROOT / "lean/AtlasOfSpheres/Theory/Conditional"
@@ -578,3 +653,25 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         "Stem109Two.diff_108",
         "Stem109Two.tower",
     } <= cards
+    # the stems 105 and 106: a field with a type of its own is data, the others are statements
+    for file, structures in [
+        (
+            "TwoPrimary105.lean",
+            ["Stem98", "CSigmaLift", "SigmaMultiple", "Stem105Two"],
+        ),
+        ("TwoPrimary106.lean", ["Stem106Two"]),
+    ]:
+        shown = {
+            x.split("#")[1]
+            for r in yaml.safe_load(text)["inputs"]
+            for x in [r["lean"], *r.get("with", [])]
+        }
+        source = (folder / file).read_text(encoding="utf-8")
+        for structure in structures:
+            body = source[source.index(f"structure {structure} ") :]
+            body = body[: body.index("\n\n")]
+            fields = set(re.findall(r"^  (\w+'?) :", body, re.M))
+            missing = {
+                f for f in fields if f"{structure}.{f}" not in shown
+            } - DATA_FIELDS
+            assert not missing, (structure, missing)

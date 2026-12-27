@@ -214,6 +214,7 @@ inputs:
       verdict: confirmed
       read: 'Ravenel p. 3, Theorem 1.1.8'
       note: 'Stated for unstable groups of spheres; the stable stem 110 is one of them by Freudenthal''s theorem.'
+      after: 'The stem 105 was added on 2026-12-27; the reader of the cards for 105 confirms it.'
   - id: primes-from-5
     lean: Stem110.lean#OnlyTwoAndThree.no_order
     used_in: [stableStem_110, stableStem_110_of_map, stableStem_109, stableStem_108, stableStem_105]
@@ -228,7 +229,7 @@ inputs:
       verdict: confirmed
       read: 'Ravenel p. 5, Theorems 1.1.13 and 1.1.14'
       note: 'At 5 the range 3pq-6 is 114, so 110 is inside, and it grows with p. The listed cokernel is in stems 38, 45, 76, 83, 86, 93, 114 at 5 and 82, 93 below 114 at 7, nothing in 110; for larger p the first class is above 110. The image of J has no odd torsion in degree 110.'
-      after: 'The stem 108 was added later; the reader of the cards for 108 confirms it: nothing there at 5, at 7 or from 11 on.'
+      after: 'The stem 108 was added later; the reader of the cards for 108 confirms it: nothing there at 5, at 7 or from 11 on. The stem 105 was added on 2026-12-27; the reader of the cards for 105 confirms it. im J at an odd prime lies only in stems 4k-1, and 105 is not one. At 5 the range is stem 114 and the cokernel has stems 38, 45, 76, 83, 86, 93, 114; at 7 the first ones are 82 and 93, both ranges contain 105; at 11 and higher the first class is above 105.'
   - id: orders-3
     lean: ThreePrimary.lean#PageInputs.order_E2
     with: [ThreePrimary.lean#tableE2]
@@ -883,109 +884,209 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 105 and 106; the open line is (106,6), level 9988'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: 'e399ed87fdf6'
+      verdict: confirmed
+      read: 'S0 ss, all rows of stems 104, 105, 106; S0 basis, dimensions. Compared by program with `rows105`.'
+      note: 'all 49 rows agree, and so do the ranks into and out of the stem, read a second time from the rows of 104 and 106. No row of 105 is open; the only open row of 106 is (106,6)[0], level 9988, so d_r is zero for r < 12 as `card_in` says. Stem 106 is empty below filtration 6 and has one class there.'
   - id: gap-98
     lean: TwoPrimary105.lean#Stem98.gap
-    used_in: [twoPrimary_stableStem_105, stableStem_105]
+    used_in: [twoPrimary_stableStem_105, stableStem_105, twoPrimary_stableStem_106]
     kind: table
     claim: 'In stem 98 nothing is left on the last page in the filtrations 7, 9, 10, 12, 13 and 16 to 49.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stem 98; no open line in the stem, and the open ones of stem 99 end elsewhere'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: 'ace1147b4320'
+      verdict: confirmed
+      read: 'S0 ss, stems 98 and 99.'
+      note: 'no row in the listed filtrations is permanent or open. The open line (99,7)[0] (level 9993) can reach (98,14) and (98,15), which are not in the list; so "end elsewhere" is right, but these two positions are not certain to survive. No card needs that they survive.'
   - id: nu-tilde
     lean: TwoPrimary105.lean#CSigmaLift.nuTilde
     with: [TwoPrimary105.lean#CSigmaLift.q]
-    used_in: [twoPrimary_stableStem_105, stableStem_105]
+    used_in: [twoPrimary_stableStem_105, stableStem_105, twoPrimary_stableStem_106]
     kind: standard
     claim: 'Since sigma nu = 0, nu lifts to an element of pi_11(C sigma), of Adams filtration 1. The product with it is a map from the stem 95 of the sphere to the stem 106 of C sigma, raises the filtration by 1 and is on page 2 the product with a class over h_2. Followed by the map to the top cell it is the product with nu. The structure ShiftMap says only: a homomorphism, maps on page 2, and that an element on a class goes to one on its image.'
     sources:
       - {ref: 'this atlas', locator: 'standard; sigma nu = 0, for instance by Toda. No place is named for the lift'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '3c64ffeebf6f'
+      verdict: confirmed
+      read: 'Csigma generators and ss, (11,1)[0] = h_2[8], level 9000.'
+      note: 'the table itself gives the lift: a permanent class of filtration 1 over h_2. The rule `detects` is the usual one for a product with an element of filtration 1; I did not look up sigma nu = 0 in Toda.'
   - id: sigma-exact
     lean: TwoPrimary105.lean#CSigmaLift.exact
     with: [TwoPrimary105.lean#CSigmaLift.σ_q]
-    used_in: [twoPrimary_stableStem_105, stableStem_105]
+    used_in: [twoPrimary_stableStem_105, stableStem_105, twoPrimary_stableStem_106]
     kind: standard
     claim: 'The sequence S -> C sigma -> S^8 -> S^1 is exact on homotopy: what goes to zero on the top cell comes from the sphere, and sigma times an image from C sigma is zero.'
     sources:
       - {ref: 'this atlas', locator: 'the long exact sequence of a cofibre sequence'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: 'a2c4e7b6acb0'
+      verdict: confirmed
+      read: 'the Lean statement; the shifts 106 -> 98 -> 105 are right.'
+      note: 'this is the long exact sequence.'
   - id: c-nu-eight
     lean: TwoPrimary105.lean#CSigmaLift.j_eight
     with: [TwoPrimary105.lean#CSigmaLift.j_nu]
-    used_in: [twoPrimary_stableStem_105, stableStem_105]
+    used_in: [twoPrimary_stableStem_105, stableStem_105, twoPrimary_stableStem_106]
     kind: table
     claim: 'The map S -> C nu is zero on the multiples of nu. It is not zero on an element of stem 98 of filtration exactly 8. So no multiple of nu has filtration exactly 8. The row has a jump: the image has filtration 9.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__Cnu__S0.csv, iC = 0, (98,8), base 1: target (98,9)[0,2], level 9999; Cnu_AdamsE2_ss.csv, (98,9)[0,2]: level 9000'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '6cf1201f07f3'
+      verdict: confirmed
+      read: 'cofseq Cnu, iC=0, (98,8)[1] -> (98,9)[0,2], level 9999; Cnu ss, (98,9) and stem 99; S0 ss, (98,8).'
+      note: '[1] is the only class left in (98,8), and elements of filtration 11 and higher go to filtration 11 and higher, so the statement holds for every such x. The target is not hit: the open lines of stem 99 of C nu start too late to reach filtration 9.'
   - id: h2g3-permanent
     lean: TwoPrimary105.lean#CSigmaLift.g_mem
     with: [TwoPrimary105.lean#CSigmaLift.g]
-    used_in: [twoPrimary_stableStem_105, stableStem_105]
+    used_in: [twoPrimary_stableStem_105, stableStem_105, twoPrimary_stableStem_106]
     kind: ours, from tables over C
     claim: 'h_2 g_3 in (95,5) is a permanent cycle. The table of Lin, Wang and Xu leaves one differential open, a d_11 to (94,16). Over C the class has a lift of weight 50, and Ext over C is zero in (94,16) in weight 50. So it is enough that the lift reaches this page in weight 50; the places with tau-torsion before are looked at one by one, with the table of the cofibre of tau.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (95,5), base 1: open, level 9989'}
       - {ref: 'this atlas', locator: 'data/ext/motivic-c-large.csv.gz, stem 94; research/stems-push.md; the reasoning of a second reader of the stem 105'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: 'feae497f4187'
+      verdict: confirmed
+      read: 'S0 ss, (95,5)[1], level 9989, and stem 94; mc, stems 94 and 95; Ctau, stems 94 and 95, weights 49 to 51.'
+      note: 'With our own computed tables of the cofibre of tau. h_2 g_3 has weight 50, and (94,16) is zero in weight 50. Before page 11 the tau-torsion of weight 50 is at two places only: (94,13)[1] is hit by a d_3 (d_2 of the weight 51 class of (95,10) is the torsion class (94,12)[2], and in Ctau the lift of that class has a d_2 onto (94,13)[1]); and (94,14)[2] is not zero in Ctau and not hit there, so it cannot be a d_9 of our class. From page 12 on nothing is left classically in stem 94, filtration 17 and higher.'
   - id: h2-h2g3
     lean: TwoPrimary105.lean#CSigmaLift.h2_g
-    used_in: [twoPrimary_stableStem_105, stableStem_105]
+    used_in: [twoPrimary_stableStem_105, stableStem_105, twoPrimary_stableStem_106]
     kind: table
     claim: 'h_2 times h_2 g_3 is zero in Ext.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_basis.csv and _relations.csv: the product h_2^2 g_3; S0_AdamsE2_ss.csv, (98,6)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '9e5edd808a00'
+      verdict: confirmed
+      read: 'S0 basis and relations.'
+      note: 'h_2 g_3 = (95,5)[1], and h_2 times it reduces to zero. The other class [0] = d_1 h_6 has a nonzero product, so g must be [1], as the card says.'
   - id: c1-in-c-sigma
     lean: TwoPrimary105.lean#CSigmaLift.g_not_hit
-    used_in: [twoPrimary_stableStem_105, stableStem_105]
+    used_in: [twoPrimary_stableStem_105, stableStem_105, twoPrimary_stableStem_106]
     kind: table
     claim: 'The product of the lift of nu with h_2 g_3 is the image of C_1 in (106,6) of C sigma, and is not hit: the stem 107 of C sigma begins in filtration 5.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'Csigma_AdamsE2_ss.csv, stem 107, the lowest filtration; Csigma_AdamsE2_basis.csv, (106,6)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: 'fd2c2b33adb4'
+      verdict: confirmed
+      read: 'Csigma basis, generators, relations, ss, stems 106 and 107.'
+      note: 'I computed h_2 g_3 times h_2[8] = (106,6)[1] = C_1 on the bottom cell, so it is not zero. Stem 107 has nothing below filtration 5, so no d_r with r >= 2 reaches filtration 6.'
   - id: h1x94-8
     lean: TwoPrimary105.lean#CSigmaLift.y_mem
-    used_in: [twoPrimary_stableStem_105, stableStem_105]
+    used_in: [twoPrimary_stableStem_105, stableStem_105, twoPrimary_stableStem_106]
     kind: ours, from tables over C
     claim: 'There is an element on h_1 x_{94,8} in (95,9), so the class is a permanent cycle. The table leaves a d_7 to (94,16) open; the reason is that of the card on h_2 g_3, with the same weight.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (95,9), base 0: open, level 9993'}
       - {ref: 'this atlas', locator: 'data/ext/motivic-c-large.csv.gz, stem 94'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: 'c65fa983b4a8'
+      verdict: confirmed
+      read: 'S0 ss, (95,9)[0], level 9993; mc (weight 50); Ctau, stems 94 and 95.'
+      note: 'With the same computed tables. the argument is the same. (94,11) and (94,12) have no torsion of weight 50 that matters, (94,13)[1] is already gone on page 4, (94,14)[2] survives in Ctau, (94,16) is zero in weight 50. Classically nothing is left for d_8 and longer.'
   - id: nu-y
     lean: TwoPrimary105.lean#CSigmaLift.nu_y_mem
     with: [TwoPrimary105.lean#CSigmaLift.nu_y_not_mem]
-    used_in: [twoPrimary_stableStem_105, stableStem_105]
+    used_in: [twoPrimary_stableStem_105, stableStem_105, twoPrimary_stableStem_106]
     kind: ours, from a table
-    claim: 'The product of this element with nu has filtration exactly 11: it is on h_2 x_{95,10}. The class h_1 x_{94,8} lifts to (99,9)[0] in C nu, with a d_3 onto the image of a class in (98,12). By the standard comparison the product is then detected in (98,11).'
+    claim: 'The product of this element with nu has filtration exactly 11: it is on h_2 x_{95,10}. The product h_1 h_2 x_{94,8} is zero in Ext, and the class over h_1 x_{94,8} in C nu has a d_3 onto a class over h_1^2 x_{92,10} = (94,12)[1]. This class is d_2 of x_{95,10}, so a cycle on h_1 x_{94,8} needs a correction by x_{95,10}, and the correction gives the product on h_2 x_{95,10}, which is not hit.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'Cnu_AdamsE2_ss.csv, (99,9)[0]: d_3 onto (98,12)[0], level 9997, and (98,12)[0]: hit by a d_3; Cnu_AdamsE2_basis.csv; S0_AdamsE2_ss.csv, (98,11)'}
       - {ref: 'this atlas', locator: 'the comparison is the 3x3 argument for a boundary in a cofibre sequence'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '1f8d65fbf8fb'
+      verdict: partly
+      read: 'Cnu ss, (99,9)[0]: d_3 onto (98,12)[0]; Cnu basis; S0 ss, (95,10), (94,12), (98,11); products.'
+      note: 'The Lean statement is confirmed; the reason on the card has a wrong step. (98,12)[0] of C nu is **not** the image of a class of the sphere: it is h_1 x_{92,10} on h_1[4] and lies over h_1^2 x_{92,10} = (94,12)[1], which is not zero on page 2. The right argument: (94,12)[1] is d_2 of x_{95,10}, so a cycle on h_1 x_{94,8} needs a correction by x_{95,10}, and this correction gives nu y on h_2 x_{95,10} = (98,11)[0], which is not hit. So filtration exactly 11 is true, for every y on this class; the card should be rewritten.'
+      after: 'The reason in the claim is rewritten after this reading.'
   - id: eleven-98
     lean: TwoPrimary105.lean#CSigmaLift.card_eleven
-    used_in: [twoPrimary_stableStem_105, stableStem_105]
+    used_in: [twoPrimary_stableStem_105, stableStem_105, twoPrimary_stableStem_106]
     kind: table
     claim: 'In stem 98 and filtration 11 one class is left from page 7 on. (There are two on page 2; the other one supports a d_6.)'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (98,11): levels 9000 and 9994'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '5bce81a6f2f6'
+      verdict: confirmed
+      read: 'S0 ss, (98,11): [0] level 9000, [1] level 9994 (d_6); stem 99.'
+      note: '[1] is gone from page 7 on. The open line (99,7)[0] starts with d_7 and cannot hit filtration 11, so the order is 2 on every page from 7 on.'
   - id: fourteen-98
     lean: TwoPrimary105.lean#CSigmaLift.fourteen
-    used_in: [twoPrimary_stableStem_105, stableStem_105]
+    used_in: [twoPrimary_stableStem_105, stableStem_105, twoPrimary_stableStem_106]
     kind: ours, from tables over C; table
-    claim: 'A multiple of nu in filtration at least 14 of stem 98 is on zero or on e_0 g A, and that class is the image of a permanent cycle in (106,14) of C sigma. The other class, x_{98,14}, does not occur: multiples of nu from stem 95 lift to weight 52 over C, there h_2 kills what they can be on, and h_2 x_{98,14} is not zero.'
+    claim: 'A multiple of nu in filtration at least 14 of stem 98 is on zero or on e_0 g A, and that class is the image of a permanent cycle in (106,14) of C sigma. The other class, x_{98,14}, does not occur. It has weight 51 over C. An element x of stem 95 lifts to weight 49, up to the image of J, and nu x to weight 51; this lift goes to zero in the cofibre of tau, so it is tau times an element of weight 52, where x_{98,14} has no multiple by a power of tau. A second reason: in weight 50 an element on tau x_{98,14} is not zero in the cofibre of tau.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (98,14); cofseq_S0__Csigma__S0.csv, iC = 1, (106,14), base 1, level 10000; the product h_2 x_{98,14} is the class of (101,15)'}
       - {ref: 'this atlas', locator: 'data/ext/motivic-c-large.csv.gz, stem 98, weights; computed tables of the cofibre of tau in stem 95'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '583c32354925'
+      verdict: partly
+      read: 'S0 ss, stem 95 and (98,14); cofseq Csigma, iC=1, (106,14)[1] -> (98,14)[1], level 10000; Csigma ss, (106,14)[1]: 9000; mc and Ctau, stems 97 to 99.'
+      note: 'The Lean statement is confirmed by my own argument; the reason on the card is not enough and one sentence is wrong. "Multiples of nu lift to weight 52" fails for the element on Delta h_1 h_3 h_6 = (95,7)[1], whose class has weight 49; and "h_2 kills what they can be on" does not exclude a hidden product with nu. What works: up to the image of J (its product with nu is in filtration 50) every x of stem 95 has Adams-Novikov filtration at least 3, so it lifts to weight 49 and nu x to weight 51, hence tau^k nu x in weight 50 is divisible by tau. But x_{98,14} has weight 51 and a d_4 onto the torsion class (97,18)[3] (Ctau, (98,14), weight 51), so an element on tau x_{98,14} is seen in Ctau by the class of (98,17), weight 50, which survives; so it is not divisible by tau, also after adding the class e_0 g A.'
+      after: 'The claim is rewritten. The first reason in it, for the product and not for x, is that of a reader of the stem 106; the second is that of this reader. So the statement now has two arguments, and neither is in print.'
   - id: fifteen-98
     lean: TwoPrimary105.lean#CSigmaLift.fifteen
-    used_in: [twoPrimary_stableStem_105, stableStem_105]
+    used_in: [twoPrimary_stableStem_105, stableStem_105, twoPrimary_stableStem_106]
     kind: table
     claim: 'Every permanent cycle in stem 98 and filtration 15 is the image of a permanent cycle in (106,15) of C sigma.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__Csigma__S0.csv, iC = 1, stem 106, filtration 15, the row to (98,15); Csigma_AdamsE2_ss.csv, (106,15)[0,2]: level 9000'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '2471cf9b21c0'
+      verdict: confirmed
+      read: 'cofseq Csigma, iC=1, (106,15)[0] -> (98,15)[0], level 10000; Csigma ss, (106,15): [0,2] and [2] level 9000.'
+      note: '(98,15) has one class on page 2, so "every permanent cycle" is this class and zero.'
   - id: fifty-98
     lean: TwoPrimary105.lean#CSigmaLift.fifty
-    used_in: [twoPrimary_stableStem_105, stableStem_105]
+    used_in: [twoPrimary_stableStem_105, stableStem_105, twoPrimary_stableStem_106]
     kind: table
     claim: 'On the part of stem 98 in filtration at least 50 (one class, from the image of J) the product with sigma is injective.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__Csigma__S0.csv, iC = 2, (98,50): target (105,52), level 9998; S0_AdamsE2_ss.csv, (105,52)'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: 'c668981ea6d7'
+      verdict: confirmed
+      read: 'cofseq Csigma, iC=2, (98,50)[0] -> (105,52)[0], level 9998; S0 ss, (105,52): 9000.'
+      note: 'filtration 50 and higher has order 2. It also follows from theory: the element is eta mu, and sigma eta mu = eta^2 rho is not zero in the K(1)-local sphere.'
   - id: two-u
     lean: TwoPrimary105.lean#SigmaMultiple.two_u_mem
     with: [TwoPrimary105.lean#SigmaMultiple.u]
@@ -994,6 +1095,13 @@ inputs:
     claim: 'Let u be an element of stem 98 on h_2 x_{95,7} in filtration 8. Then 2u has filtration at least 10, because h_0 h_2 x_{95,7} = 0.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_basis.csv and _relations.csv, h_0 h_2 = 0; S0_AdamsE2_ss.csv, (98,8), base 1'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '84695f3387d6'
+      verdict: confirmed
+      read: 'products: h_0 times (98,8)[1] = 0; h_2 x_{95,7} = (98,8)[1].'
+      note: 'true for every u on this class.'
   - id: two-nu-u
     lean: TwoPrimary105.lean#SigmaMultiple.nu_u
     used_in: [twoPrimary_stableStem_105, stableStem_105]
@@ -1002,6 +1110,13 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 1, stem 102; C2_AdamsE2_ss.csv, stem 102, (102,9)[1], (102,10)[1], (102,14)[0], (102,15)[0]; S0_AdamsE2_ss.csv, stem 101; cofseq_S0__Cnu__S0.csv, iC = 2, (98,8)'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '7a546170fb5e'
+      verdict: confirmed
+      read: 'cofseq C2, iC=1, (102,9)[1], (102,14)[0], (102,15)[0] level 10000, (102,10)[1] level 9999; C2 ss, stem 102: these are 9000; S0 ss, stem 101; h_2 (98,8)[1] = (101,9)[1].'
+      note: 'what is left in stem 101 above filtration 9 is (101,11)[1], (101,14)[0], (101,15)[0], and each carries an element of order 2, as does (101,9)[1]. So 2 nu u = 0 for every u on the class; the second class (101,9)[2], whose double is open, does not enter.'
   - id: nu-eleven
     lean: TwoPrimary105.lean#SigmaMultiple.nu_eleven
     used_in: [twoPrimary_stableStem_105, stableStem_105]
@@ -1010,6 +1125,13 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__Cnu__S0.csv, iC = 2, (98,11), base 0: target (101,14), level 9997; S0_AdamsE2_ss.csv, (101,14): level 9000'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: 'c1c959b25a1f'
+      verdict: confirmed
+      read: 'cofseq Cnu, iC=2, (98,11)[0] -> (101,14)[0], level 9997; S0 ss, (101,14): 9000, and stem 102.'
+      note: 'b may be changed only by elements of filtration 14 and higher, whose products have filtration 15 and higher, so the statement holds for every b. The one open row of stem 102 is (102,30).'
   - id: e0ga
     lean: TwoPrimary105.lean#SigmaMultiple.detects_e
     with: [TwoPrimary105.lean#SigmaMultiple.c, TwoPrimary105.lean#SigmaMultiple.e]
@@ -1018,6 +1140,13 @@ inputs:
     claim: 'e = kappa-bar times an element on e_0 A in stem 78 is on e_0 g A in (98,14).'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_basis.csv and _relations.csv: g times e_0 A is the class (98,14)[1]; S0_AdamsE2_ss.csv, stem 78'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '32a0d144c034'
+      verdict: confirmed
+      read: 'products: g times e_0 A, (78,10)[1], is (98,14)[1]; S0 ss, (78,10)[1] and (20,4)[0]: 9000.'
+      note: 'the factor must be [1] = e_0 A; the other class x_{78,10} supports a d_2.'
   - id: nu-fourteen
     lean: TwoPrimary105.lean#SigmaMultiple.nu_fourteen
     used_in: [twoPrimary_stableStem_105, stableStem_105]
@@ -1025,6 +1154,13 @@ inputs:
     claim: 'If a permanent cycle b in (98,14) has a product with h_2 that is hit in (101,15), then b is zero or the class of e, up to boundaries. For h_2 x_{98,14} is the class of (101,15), and it is not hit.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_basis.csv, (101,15): h_2 times the generator of (98,14); S0_AdamsE2_ss.csv, (98,14) and (101,15)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '2290668520db'
+      verdict: confirmed
+      read: 'products: h_2 times (98,14)[0], [1], [2] = (101,15)[0], 0, 0; S0 ss, (98,14): [0], [1] level 9000, [2] d_2; (101,15): 9000, and no open line of stem 102 reaches it.'
+      note: 'the permanent cycles are 0, [0], [1], [0]+[1]; those with a product that is hit are 0 and [1] = c. This is the statement, with the c of the card `e0ga`.'
   - id: k1-98
     lean: TwoPrimary105.lean#SigmaMultiple.u_mem
     with: [TwoPrimary105.lean#SigmaMultiple.K, TwoPrimary105.lean#SigmaMultiple.e_mem]
@@ -1032,8 +1168,16 @@ inputs:
     kind: ours; standard
     claim: 'K is the kernel of the map from stem 98 to the K(1)-local sphere. The element u can be chosen in K, and e lies in K because kappa-bar does.'
     sources:
-      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 5.3.7 (the image of J and its like at 2)'}
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 5.3.7 (the image of J and its like at 2) and the list on p. 366'}
       - {ref: 'this atlas', locator: 'u can be changed by an element on the class of filtration 50'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '80d5f3ea8459'
+      verdict: confirmed
+      read: 'Ravenel, Theorem 5.3.7 and the list on p. 366 (Z/2 for k = 2 mod 8, zero in stem 20).'
+      note: 'u can be corrected by the element of filtration 50, which is not zero K(1)-locally; no other statement on u changes. kappa-bar goes to zero because the K(1)-local sphere has nothing in stem 20. Theorem 5.3.7 does not speak of the K(1)-local sphere, so the list on p. 366, or a source for its homotopy, should be named too.'
+      after: 'The list on p. 366 is now cited.'
   - id: sigma-kappa-bar
     lean: TwoPrimary105.lean#SigmaMultiple.σ_e
     used_in: [twoPrimary_stableStem_105, stableStem_105]
@@ -1041,6 +1185,13 @@ inputs:
     claim: 'sigma e = 0, because sigma kappa-bar = 0: it lies in K in stem 27, and stem 27 at 2 is the image of J.'
     sources:
       - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Table A3.3, stem 27'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: 'ab1793182440'
+      verdict: confirmed
+      read: 'Ravenel, p. 366 and Table A3.3, pp. 366-367; S0 ss, stem 27.'
+      note: 'the table has no row for stem 27 and p. 366 gives Z/8 of im J there, so the kernel K is zero in this stem. sigma kappa-bar lies in K.'
   - id: sigma-k-15
     lean: TwoPrimary105.lean#SigmaMultiple.σ_K
     used_in: [twoPrimary_stableStem_105, stableStem_105]
@@ -1049,6 +1200,13 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'Csigma_AdamsE2_ss.csv, (106,15)[0,2]: level 9000; cofseq_S0__Csigma__S0.csv, iC = 1; S0_AdamsE2_ss.csv, stem 98'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: 'b9c1d5986fb9'
+      verdict: confirmed
+      read: 'as for `fifteen-98` and `fifty-98`; S0 ss, stem 98.'
+      note: 'some z on (98,15) comes from C sigma, so sigma z = 0; if z were not in K, sigma z would be sigma eta mu, not zero, K(1)-locally. K has nothing in filtration 16 and higher, so the part of K in filtration 15 is 0 and z.'
   - id: sigma-u
     lean: TwoPrimary105.lean#Stem105Two.detects_c
     with: [TwoPrimary105.lean#Stem105Two.c]
@@ -1058,6 +1216,13 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__Csigma__S0.csv, iC = 2, (98,8), base 1: target (105,10)[0,1], level 9998; Csigma_AdamsE2_ss.csv, (106,8)[1]: d_2'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: 'e21fe749e9ce'
+      verdict: confirmed
+      read: 'cofseq Csigma, iC=2, (98,8)[1] -> (105,10)[0,1], level 9998; iC=0, (105,10)[0,1], level 2; Csigma ss, (106,8)[1]: d_2; S0 ss, stem 106.'
+      note: 'a change of u by filtration 11 and higher moves sigma u only in filtration 12 and higher, so it holds for the same u as in `k1-98`. Nothing hits (105,10).'
   - id: moore-exact-105
     lean: TwoPrimary105.lean#Stem105Two.exact
     with: [TwoPrimary105.lean#Stem105Two.i_two, TwoPrimary105.lean#Stem105Two.q_i]
@@ -1066,6 +1231,13 @@ inputs:
     claim: 'The sequence S -> S/2 -> S^1 is exact on homotopy: the double of an element goes to zero in S/2, an element killed by 2 comes from S/2, and the composite of the two maps is zero.'
     sources:
       - {ref: 'this atlas', locator: 'the long exact sequence of a cofibre sequence'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '784a60484aa3'
+      verdict: confirmed
+      read: 'the Lean statement.'
+      note: 'this is the long exact sequence of S/2, with the right stems (106 -> 105).'
   - id: not-over-105
     lean: TwoPrimary105.lean#Stem105Two.not_over
     used_in: [twoPrimary_stableStem_105, stableStem_105]
@@ -1073,6 +1245,13 @@ inputs:
     claim: 'No class of S/2 in (106,10) goes to the class of sigma u on the top cell: h_0 times this class is not zero.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_basis.csv, (105,10) and (105,11): h_0 times the basis classes 0 and 1 of (105,10) are the two basis classes of (105,11)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '6befd30261d7'
+      verdict: confirmed
+      read: 'products: h_0 times (105,10)[0], [1], [2] = (105,11)[0], [1], 0.'
+      note: 'c = [0]+[1], so h_0 c = [0]+[1] is not zero, and an image from the page 2 of S/2 is killed by h_0. This needs c to be the class of `sigma-u`, and it is.'
   - id: c1-in-moore
     lean: TwoPrimary105.lean#Stem105Two.i_injective
     used_in: [twoPrimary_stableStem_105, stableStem_105]
@@ -1080,6 +1259,13 @@ inputs:
     claim: 'The map S -> S/2 is injective on page 2 in (106,6): C_1 is not a multiple of h_0.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'C2_AdamsE2_basis.csv, (106,6): the one class is C_1 times the bottom cell'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '4006ffe09a0b'
+      verdict: confirmed
+      read: 'C2 basis and relations: C_1 goes to (106,6)[0].'
+      note: 'stem 106 has nothing in filtration 5, so C_1 is not a multiple of h_0.'
   - id: moore-106
     lean: TwoPrimary105.lean#Stem105Two.card_M_9
     with: [TwoPrimary105.lean#Stem105Two.card_M_low, TwoPrimary105.lean#Stem105Two.card_M_6, TwoPrimary105.lean#Stem105Two.card_M_8]
@@ -1089,6 +1275,13 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'C2_AdamsE2_ss.csv, stem 106, filtrations 0 to 9'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '0394b9109592'
+      verdict: confirmed
+      read: 'C2 basis, dimensions; C2 ss, stem 106: (106,8)[1] hit by d_2, [0] supports d_2; (106,9)[0] level 9993; (106,6)[0] level 9987.'
+      note: 'the dimensions are 0 below 8 but for one in filtration 6, then 2 and 1. All four Lean fields agree.'
   - id: k1-105
     lean: TwoPrimary105.lean#Stem105Two.two_mem
     with: [TwoPrimary105.lean#Stem105Two.K, TwoPrimary105.lean#Stem105Two.K_inf]
@@ -1096,8 +1289,16 @@ inputs:
     kind: print
     claim: 'K is the kernel of the map from stem 105 to the K(1)-local sphere. Every double lies in K, because the image of the map is killed by 2. And K has no element but zero in filtration 22 and higher: the two classes there, in 52 and 53, are the image of J and its like.'
     sources:
-      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 5.3.7, stems 8k + 1'}
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 5.3.7, stems 8k + 1, and the list on p. 366: (Z/2)^2'}
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stem 105: the permanent classes in filtration 22 and higher are (105,52) and (105,53)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '467abe179dd7'
+      verdict: confirmed
+      read: 'Ravenel, Theorem 5.3.7 and p. 366 ((Z/2)^2 for k = 1 mod 8); S0 ss, stem 105, filtration 22 and higher: only (105,52) and (105,53) are left.'
+      note: 'the two classes are eta^2 rho and mu, and both are seen K(1)-locally, so K is zero there. As in `k1-98` the better place is the list on p. 366, since the statement needs that the group is (Z/2)^2 and not Z/4.'
+      after: 'The list on p. 366 is now cited.'
   - id: not-hit-105
     lean: TwoPrimary105.lean#Stem105Two.not_hit
     used_in: [twoPrimary_stableStem_105, stableStem_105]
@@ -1106,6 +1307,13 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 0, (105,21): target (105,21)[2], level 10000; S0_AdamsE2_ss.csv and C2_AdamsE2_ss.csv, (105,21); C2_AdamsE2_ss.csv, stem 106: the open lines are those of filtration 6 and 9'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: 'db1e375148ef'
+      verdict: confirmed
+      read: 'cofseq C2, iC=0, (105,21)[0] -> [2], level 10000; products: S -> S/2 sends [0], [1] to [2], [3]; C2 ss, (105,21) and stem 106.'
+      note: 'b is [0] or [0]+[1], with images [2] and [2]+[3]; known differentials hit exactly the span of [1]+[3] and [3], so neither is hit. A d_r with r < 12 would start in filtration 10 or higher, where stem 106 of S/2 has no open line.'
   - id: no-three-105
     lean: TwoPrimary105.lean#NoThree105
     used_in: [stableStem_105]
@@ -1113,3 +1321,79 @@ inputs:
     claim: 'The stable stem 105 has no element of order 3.'
     sources:
       - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Table A3.4 (p. 369): no element in stem 105; the image of J is zero there because 106 is not divisible by 4'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '4ebfa53d2d08'
+      verdict: confirmed
+      read: 'Ravenel, Table A3.4, p. 369, and p. 366.'
+      note: 'the table goes from 104 to 106, and im J at 3 lies in stems 4t-1. The one candidate by degree, alpha_1 beta_1^2 beta_{6/3} (3 + 20 + 82), is not in the table; from memory it is the target of the differential on beta_{9/9}, which fits the name x_106 = beta_7 +- beta_{9/9}.'
+  - id: rows-106
+    lean: TwoPrimary106.lean#Stem106Two.gone
+    with: [TwoPrimary106.lean#Stem106Two.card_low, TwoPrimary106.lean#Stem106Two.card_6, TwoPrimary106.lean#Stem106Two.card_8]
+    used_in: [twoPrimary_stableStem_106]
+    kind: table
+    claim: 'What is left of stem 106, or may be left, is one class in each of the filtrations 6, 8, 10, 12, 15 and 54. Below 6 there is nothing on page 2, in 6 and in 8 one class. In all other filtrations nothing is left on a late page.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stem 106: the lines with target [NULL]'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+  - id: not-hit-106
+    lean: TwoPrimary106.lean#Stem106Two.not_hit_6
+    used_in: [twoPrimary_stableStem_106]
+    kind: table
+    claim: 'The class C_1 in (106,6) is not hit: the stem 107 begins in filtration 5.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stem 107, lowest filtration'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+  - id: lines-106
+    lean: TwoPrimary106.lean#Stem106Two.lines
+    used_in: [twoPrimary_stableStem_106]
+    kind: table
+    claim: 'In the filtrations 10, 12, 15 and 54 one class at most is left, up to classes that are hit, and it is the image of a permanent cycle of S/2 in stem 107 in the same filtration. The statement also holds if the classes in 12 and 15 are hit, which is open.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 1, stem 107: (10,0), (12,0), (15,1), (54,0), all of level 10000; C2_AdamsE2_ss.csv: these four are of level 9000; S0_AdamsE2_ss.csv, stem 106'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: ten-106
+    lean: TwoPrimary106.lean#Stem106Two.ten
+    used_in: [twoPrimary_stableStem_106]
+    kind: table
+    claim: 'The class in (106,10) is a permanent cycle and is not hit. The open lines of stem 107, in filtration 6, 7 and 9, can only reach filtration 12 and higher.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (106,10), base 0, and the open lines of stem 107: levels 9994, 9995, 9994'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+  - id: high-106
+    lean: TwoPrimary106.lean#Stem106Two.high
+    used_in: [twoPrimary_stableStem_106]
+    kind: print
+    claim: 'Stem 106 has an element of filtration at least 54 that is not zero: eta times the element mu of stem 105.'
+    sources:
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 5.3.7, stems 8k + 2'}
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (106,54): level 9000'}
+  - id: moore-exact-106
+    lean: TwoPrimary106.lean#Stem106Two.exact
+    with: [TwoPrimary106.lean#Stem106Two.two_q]
+    used_in: [twoPrimary_stableStem_106]
+    kind: standard
+    claim: 'The sequence S/2 -> S^1 -> S^1 is exact on homotopy: the elements killed by 2 are the images from S/2.'
+    sources:
+      - {ref: 'this atlas', locator: 'the long exact sequence of a cofibre sequence'}
+  - id: moore-107
+    lean: TwoPrimary106.lean#Stem106Two.card_M_6
+    with: [TwoPrimary106.lean#Stem106Two.card_M_low, TwoPrimary106.lean#Stem106Two.card_M_5]
+    used_in: [twoPrimary_stableStem_106]
+    kind: table
+    claim: 'S/2 has in stem 107 on page 2 nothing below filtration 5 and one class in filtration 5; the class in filtration 6, which lies over C_1, supports a d_2, so that nothing is left there on page 3.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'C2_AdamsE2_ss.csv, stem 107, filtrations 0 to 6'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+  - id: h4g3-106
+    lean: TwoPrimary106.lean#Stem106Two.q_h_mem
+    with: [TwoPrimary106.lean#Stem106Two.q_h_not_mem, TwoPrimary106.lean#Stem106Two.h_mem, TwoPrimary106.lean#Stem106Two.h_not_mem]
+    used_in: [twoPrimary_stableStem_106]
+    kind: table
+    claim: 'The class of S/2 in (107,5), the image of h_4 g_3, detects an element h, and h goes on the top cell to an element of filtration exactly 8, on h_3 x_{99,7}. The line has jump 3.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 1, (107,5), base 0: target (106,8)[0], level 9997; C2_AdamsE2_ss.csv, (107,5): level 9000; S0_AdamsE2_ss.csv, (106,8): level 9000'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}

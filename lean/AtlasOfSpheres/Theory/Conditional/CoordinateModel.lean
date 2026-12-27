@@ -13,7 +13,7 @@ that converges in two stems.
 * `outOf`: the projection of a model to its graded group, the other direction of `intoIn`.
 * `ShiftMap.ofRaises`: a homomorphism that raises the filtration by $`j` is a map between stems,
   if neither side has differentials; `ShiftMap.comp` and `ShiftMap.precomp` add them.
-* `pairIn`, `pairIn_E`: one spectral sequence with limits in two stems.
+* `otherStem`, `realizeIn_E_eq`: one spectral sequence with limits in two stems.
 
 ## Generality
 

@@ -230,18 +230,19 @@ lemma nu_y_mem105 : qSigma105.hom (nuTilde105.hom (basis [5, 9] 1)) ∈ stem98.F
   (congrArg (· ∈ stem98.F.stage 11) nu_y95).mpr ((stage_realizeOnly 98 _ 11).ge
     (basis_mem (l := [8, 11]) (h := nonneg98) (s := 11) 1 (by decide)))
 
-/-- The facts for $`C_1` hold in the model. -/
-def lift105 : CSigmaLift sphere105' stem98 (D := Coord list105) σ105 where
+/-- The facts for $`C_1` hold in the model, for each spectral sequence `S` with a map to that of
+$`C\sigma` that is exact. -/
+def liftModel {S : ConvergingStem 106} (i : S ⟶ cSigma106)
+    (hi : ∀ y, qSigma105.hom y = 0 → ∃ z, onGroups i z = y) :
+    CSigmaLift S stem98 (D := Coord list105) σ105 where
   A := stem95
   T := cSigma106
   finite_A := isFinite_only 95 _
   finite_T := isFinite_only 106 _
-  i := iSigma105
+  i := i
   q := qSigma105
   nuTilde := nuTilde105
-  exact := (by decide +kernel : ∀ y : Coord [6, 11],
-    coordMap (pick [6, 11] [8, 11] [.none, some 1]) y = 0 →
-      ∃ z : Coord list106, coordMap (pick list106 [6, 11] [some 0]) z = y)
+  exact := hi
   σ_q := (by decide +kernel : ∀ y : Coord [6, 11],
     σ105 (coordMap (pick [6, 11] [8, 11] [.none, some 1]) y) = 0)
   N := ZMod 2
@@ -279,6 +280,12 @@ def lift105 : CSigmaLift sphere105' stem98 (D := Coord list105) σ105 where
   fifteen b _ := ⟨0, zero_mem _, (map_zero _).trans
     (page_eq_zero (h := nonneg98) (by decide) b).symm⟩
   fifty x hx _ := stage98_eq_zero (by lia) hx
+
+/-- The facts for $`C_1`, for the sphere of this model. -/
+def lift105 : CSigmaLift sphere105' stem98 (D := Coord list105) σ105 :=
+  liftModel iSigma105 (by decide +kernel : ∀ y : Coord [6, 11],
+    coordMap (pick [6, 11] [8, 11] [.none, some 1]) y = 0 →
+      ∃ z : Coord list106, coordMap (pick list106 [6, 11] [some 0]) z = y)
 
 lemma nu_eleven105 : ∀ b : Coord [8, 11], coordMap (pick [8, 11] [12] [some 1]) b = 0 → b 0 = 0 →
     ∀ c, b c = 0 := by decide +kernel
