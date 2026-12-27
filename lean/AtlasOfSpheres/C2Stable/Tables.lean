@@ -88,7 +88,7 @@ Value: `(Z/2)^2 + pi^s_1`. See [the atlas](https://spheres.konradvoelkel.com/c2-
 theorem araki_iriye_low_stems.s1_w0 :
     Nonempty (C2StablePi 1 0 ≃+ (ZMod 2 × ZMod 2) × StableStem 1) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_one_zero
 -- ATLAS-STUB-END: araki_iriye_low_stems.s1_w0
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.s1_w1  sha256:3a5a42a630610b5e
@@ -168,7 +168,7 @@ Value: `Z/2 + pi^s_1`. See [the atlas](https://spheres.konradvoelkel.com/c2-stab
 theorem araki_iriye_low_stems.s2_w1 :
     Nonempty (C2StablePi 2 1 ≃+ ZMod 2 × StableStem 1) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_two_one
 -- ATLAS-STUB-END: araki_iriye_low_stems.s2_w1
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.s2_w2  sha256:8c2eb74ad6a1ef63
