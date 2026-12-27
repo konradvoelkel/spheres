@@ -56,6 +56,7 @@ export const ESSAYS = [
   },
   {
     slug: "hopf-fibrations",
+    technique: "hopf_fiber_sequences", // its page links here
     title: "Hopf fibrations and division algebras",
     line: "ℝ, ℂ, ℍ, 𝕆, the four bundles they give, and why there is no fifth.",
     description:

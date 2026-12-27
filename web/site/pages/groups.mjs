@@ -13,6 +13,7 @@ import {
   thinPage,
 } from "../../lib/groups.mjs";
 import { atlases, B, entries, GS, GU, mapRules, NOTES, refs, rules, SUPERSEDED_BY, V } from "../bundle.mjs";
+import { newest } from "../dates.mjs";
 import { plainLabel, plural } from "../text.mjs";
 import {
   atlasPath,
@@ -47,7 +48,7 @@ import {
   STEM_PAGE,
   stemUrl,
 } from "../group-index.mjs";
-import { bornHtml, elementsHtml, sphereElementsHtml } from "../elements.mjs";
+import { bornHtml, elementsDate, elementsHtml, sphereElementsHtml } from "../elements.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
 import { leanOf, ownValue } from "../grid-data.mjs";
@@ -357,7 +358,10 @@ for (const n of SPHERE_NS) {
   );
   const sTitle = `π_{${n}+k}(${S}): homotopy groups of ${sphereWords(n)}`;
   const sDesc = desc.length >= 50 ? desc : `${desc} The ${esc(atlasWords(a.id))} atlas.`;
-  const changed = newestDate(itemsOf(rows.flatMap((r) => r.vals)));
+  const changed = newest(
+    newestDate(itemsOf(rows.flatMap((r) => r.vals))),
+    elementsDate((e) => e.target?.n === n),
+  );
   page(sphereUrl(n), {
     title: sTitle,
     description: sDesc,
@@ -584,7 +588,10 @@ for (const [k, c] of STEM_CELLS) {
   const stTitles = [`${value}: ${name} (${k}-stem)`, `${value}: ${name}`, `${value} (${k}-stem)`];
   const stTitle = stTitles.find((t) => t.length <= 70) ?? stTitles.at(-1);
   const shown = [...vals, ...unstable.flatMap(([, x]) => cellValues(x, GU.bases, BASE_LOC).slice(0, 1))];
-  const changed = newestDate([...itemsOf(shown), ...(STEM_ENTRIES.get(k) || [])]);
+  const changed = newest(
+    newestDate([...itemsOf(shown), ...(STEM_ENTRIES.get(k) || [])]),
+    elementsDate((e) => !e.target && e.source.k === k),
+  );
   page(STEM_PAGE.get(k), {
     title: stTitle,
     description: desc,

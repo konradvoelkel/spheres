@@ -12,6 +12,8 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 - [ ] After the deploy: "Validate fix" in Search Console for the Dataset error (357 pages without `description`, Konrad).
 - [ ] Search Console: 543 of 674 pages indexed on 2026-12-16, 39 of 127 stems; look again about 2026-12-30. Konrad, after the next deploy: "Request
   indexing" for the classical spheres S¹ to S⁵ and stems 1, 2, 7, 8, 10.
+- [ ] Konrad, in Search Console after the deploy of the new titles: submit the sitemap again; "Request indexing" for `/new-results/`, `/orders-of-stable-stems/`,
+  `/exceptional/`, then `/motivic-spin/`, `/c2-su/`, `/c2-spin/`, `/c2-sp/`, `/c2-exceptional/` and `/progress/`.
 - [ ] Konrad: links to the atlas: a DOI (Zenodo), then Wikidata; the nLab pages on stable and motivic homotopy groups of spheres,
   Wikipedia's "Homotopy groups of spheres", Lean Zulip (`#maths`), the TauCeti and mathlib project lists, an arXiv or survey citation.
 - [ ] The privacy page (`web/content/privacy.md`) could be revised: 38 suggestions from a comparison with the code
@@ -65,7 +67,12 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 
 ### Faults
 
-- [ ] The full SEO audit of the live site before v0.11.0, once the lighter pages are deployed (Konrad, 2026-12-27).
+- [ ] The home page's data file (21 MB, 0.5 MB compressed) causes most of the 1.6 s in which a phone does not react (Google's test,
+  2026-12-27): split it, so that the first view loads a small part. `JSON.parse` in the module was slower in a test.
+- [ ] A page or essay on the classical Hurewicz theorem: a search for it leads to our $\mathbb{A}^1$ version. Needs a source read first.
+- [ ] Four nearly empty Lean pages: fill them or merge them into `/lean/statements/` (`classical-spectra`, `c2-exceptional`, `c2-spin`, `etale`; 39 to 109 words).
+- [ ] Mid-January 2027: look at Search Console again. On 2026-12-27: 24,495 impressions and 19 clicks in 24 days, 40 of the 127 stable stems in the
+  index, 113 table pages shown 5,373 times without a click (new descriptions since then).
 - [ ] Server repo (role `spheres`), not here: a redirect for `//about/` (answers 200), HSTS
   `includeSubDomains`, `security.txt`.
 

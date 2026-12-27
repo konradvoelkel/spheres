@@ -577,7 +577,7 @@ vocabularies:
       label: Hopf fibrations
       category: geometric
       description: >-
-        The bundles $S^3\to S^2$, $S^7\to S^4$, $S^{15}\to S^8$ and their homotopy sequences; over a field, the $\mathbb{G}_m$-torsor $\mathbb{A}^2\smallsetminus0\to\mathbb{P}^1$.
+        The bundles $S^3\to S^2$, $S^7\to S^4$, $S^{15}\to S^8$ with fibers $S^1$, $S^3$, $S^7$ and their homotopy sequences; over a field, the $\mathbb{G}_m$-torsor $\mathbb{A}^2\smallsetminus0\to\mathbb{P}^1$.
       references: [Hopf1931, Hopf1935, Hatcher2002, Morel2012]
       summary:
         text: >-
@@ -61065,7 +61065,7 @@ entries:
         Read arXiv v1, p. 4, after Theorem 1.2: "For n = 1, there is a split short exact sequence 0 → K^M_3(F)/2 →
         π_{3,1}𝟙 → μ_24(F) → 0", with π_{3,1}𝟙 → π_{3,1}kq = H^{1,1} the inclusion of the 24th roots of unity into
         F^×. The value K^M_3/2 ⊕ μ_24 is that splitting. Lemma 5.9 (p. 39) read for the implication; the evaluation
-        at C in its note is the atlas's. Found by the literature campaign.
+        at C in its note is the atlas's.
     lean:
       status: none
     added: '2026-12-04'
@@ -61176,7 +61176,7 @@ entries:
       note: >-
         Read arXiv v1, Theorem 1.2 (p. 4), "In particular, π_{n+2,n}𝟙 = 0 for n ≥ 5 and π_{6,4}𝟙 ≅ Z/2", and Theorem
         5.8 (p. 38) for the generator ν². The theorem also holds over fields of exponential characteristic c ≠ 2 after
-        inverting c (p. 4); recorded here for characteristic 0 only. Found by the literature campaign.
+        inverting c (p. 4); recorded here for characteristic 0 only.
     lean:
       status: none
     added: '2026-12-04'
@@ -76328,7 +76328,7 @@ errata:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: Remark 1.5.3 read on the page image of arXiv 2607.26190v1, p. 16; the convention on p. 6 through the text layer, which is clean there. The Milnor–Witt stem, the readings, $K^{MW}_1(\mathbb{C})=\mathbb{C}^\times$ (as $I(\mathbb{C})=0$) and the remark on the range of Theorem 3 are the atlas's. Flagged as a possible index question by the literature campaign's reader on 2026-12-05 (finding f3). On 2026-12-15 p. 16 re-read for the rational model. Entered as unclear on 2026-12-11.
+      note: Remark 1.5.3 read on the page image of arXiv 2607.26190v1, p. 16; the convention on p. 6 through the text layer, which is clean there. The Milnor–Witt stem, the readings, $K^{MW}_1(\mathbb{C})=\mathbb{C}^\times$ (as $I(\mathbb{C})=0$) and the remark on the range of Theorem 3 are the atlas's. Flagged as a possible index question when we first read the paper on 2026-12-05. On 2026-12-15 p. 16 re-read for the rational model. Entered as unclear on 2026-12-11.
     added: '2026-12-11'
   - id: abh_survey_bijectivity_claim
     kind: unclear

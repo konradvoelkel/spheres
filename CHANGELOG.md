@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Clearer in search results** (2026-12-27): the description of a table says which groups it holds; the titles of the group atlases name $\operatorname{SU}(n)$, $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$ and $G_2$ to $E_8$; the lists (open problems, references, notes and others) name homotopy groups of spheres; the sitemap says for nearly every page when its content last changed.
 - **The Steinberg relation** in [Why quadratic forms](https://spheres.konradvoelkel.com/notes/why-quadratic-forms/): our reason for it was not enough, by a remark of Marc Hoyois (2024); the relation is true and the text corrected (2026-12-27).
 - **Lighter and faster pages** (2026-12-27): scripts, styles and fonts are kept by the browser instead of asked for on every page; the home page starts with a small table; long tables are laid out when they come into view; primes, bars and "mod" are plain HTML.
 - **Shorter pages** (2026-12-27): the sphere pages say the normal status once and fold the generators at odd primes; "About these values" is folded below its first line; long lists of cells are ranges; the printed tables for $C_2$ have [their own page](https://spheres.konradvoelkel.com/ext/c2/tables/). On a phone the tables of values and of open problems have no column off the screen.

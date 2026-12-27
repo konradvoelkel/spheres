@@ -13,6 +13,7 @@ import { descText, markScripts, plainLabel, untilStable } from "./text.mjs";
 import { pageMeta, pages, writePage } from "./output.mjs";
 import { ATLAS_BUTTON } from "./console.mjs";
 import { atlasCanon, atlasHead } from "./group-index.mjs";
+import { pageDate } from "./dates.mjs";
 import { breadcrumbs, jsonLd } from "./jsonld.mjs";
 import { EXT_FILES } from "./ext.mjs";
 
@@ -109,6 +110,7 @@ const KATEX_PRELOAD = (body) =>
 
 /**
  * title: the page's own title; " · Atlas of Spheres" is appended unless fullTitle.
+ * searchTitle: what <title> says in place of it, where the page's own title ("Notes") does not name the subject.
  * noindex: utility pages (forms, lists loaded by JavaScript) stay out of search and the sitemap; "follow" says so.
  * ld: schema.org data for this page (without @context).
  * text: a sided page of prose keeps the line length of a narrow one.
@@ -200,6 +202,7 @@ export function page(
   path,
   {
     title,
+    searchTitle = title,
     fullTitle = false,
     description,
     body,
@@ -233,16 +236,17 @@ export function page(
   const head0 = (group ?? groupOf(`/${top}/`))?.[1][0][0];
   const current = head0 ?? (path === "/" || atlas ? "/" : `/${top}/`);
   const name = descText(title);
+  const searched = descText(searchTitle);
   const meta = {
     // the site's name only where the title leaves room for it (search results cut titles at about 60 characters)
-    title: fullTitle || name.length > 50 ? name : `${name} · ${SITE}`,
+    title: fullTitle || searched.length > 50 ? searched : `${searched} · ${SITE}`,
     description: descText(description),
     canonical,
     noindex,
     og: ogImage(path)?.[0],
-    // the newest date of the items the page shows; none on a page of text: the build's date, which stood there, changes
-    // with every deploy and says nothing (SEO audit 2026-12-16)
-    lastmod,
+    // when the content of the page last changed (dates.mjs), never the build's date, which changes with every deploy and says
+    // nothing (SEO audit 2026-12-16)
+    lastmod: lastmod ?? pageDate(path),
   };
   pageMeta.set(path, meta);
   const jsonld = jsonLd(ld || breadcrumbs(defaultTrail(path, name)));

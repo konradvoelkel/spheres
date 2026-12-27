@@ -259,8 +259,8 @@ test("dates: an item page's lastmod is its own newest date, shown in a <time> an
     expect(lastmod.get(path), path).toBe(shown);
     expect(ldOf(html)[0]["@graph"].find((x) => x["@type"] === "WebPage").dateModified, path).toBe(shown);
   }
-  // a sphere's or a stem's page has the newest date of the items it shows, a page of text none: the build's date, which
-  // stood on 283 pages, changed with every deploy (SEO audit 2026-12-16)
+  // a sphere's or a stem's page has the newest date of the items it shows, never the build's date, which stood on 283
+  // pages and changed with every deploy (SEO audit 2026-12-16)
   const groups = [...lastmod].filter(([p]) => /\/(s|stem)\/[^/]+\/$/.test(p));
   expect(groups.length).toBeGreaterThan(200);
   expect(new Set(groups.map(([, d]) => d)).size).toBeGreaterThan(2);
@@ -273,7 +273,13 @@ test("dates: an item page's lastmod is its own newest date, shown in a <time> an
   expect(ldOf(stem)[0]["@graph"].find((x) => x["@type"] === "WebPage").dateModified).toBe(
     lastmod.get("/classical-stable/stem/3/"),
   );
-  expect(lastmod.has("/about/")).toBe(false);
+  // a text has the date of its file's last commit, a work, a note, a map or a technique that of its records
+  const locs = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  // none only where the data have no date: a note not checked yet, a work that no dated record cites
+  const undated = locs.filter((p) => !lastmod.has(p));
+  expect(undated.filter((p) => !/^\/(notes|refs)\/./.test(p))).toEqual([]);
+  expect(undated.length).toBeLessThan(40);
+  for (const [p, d] of lastmod) expect(d, p).toMatch(/^\d{4}-\d\d-\d\d$/);
 });
 
 test("titles and descriptions: the value first, the searched words, no echo of the title, no cut source", async ({
@@ -313,7 +319,14 @@ test("titles and descriptions: the value first, the searched words, no echo of t
     expect(h1Of(html), a).toBe(metaOf(html).title.replace(/ · Atlas of Spheres$/, ""));
   }
   const hopf = metaOf(await (await request.get("/techniques/hopf_fiber_sequences/")).text()).description;
-  expect(hopf).toContain("The Hopf bundle S¹→S³→S² gives πᵢ(S³)≅πᵢ(S²) for i≥3");
+  expect(hopf).toMatch(/^The Hopf fibrations S³→S², S⁷→S⁴ and S¹⁵→S⁸ are bundles/);
+  expect(await (await request.get("/techniques/hopf_fiber_sequences/")).text()).toContain(
+    'href="/notes/hopf-fibrations/"',
+  );
+  const toda = metaOf(await (await request.get("/classical-unstable/t/toda_1962_unstable_tables/")).text()).description;
+  expect(toda).toMatch(/^[\d,]+ classical unstable homotopy groups of spheres, for n from /);
+  expect(metaOf(await (await request.get("/su/")).text()).title).toContain("SU(n)");
+  expect(metaOf(await (await request.get("/notes/")).text()).title).toMatch(/homotopy groups of spheres/);
   for (const t of readdirSync("dist/techniques").filter((d) => !d.includes("."))) {
     const { title, description } = metaOf(readFileSync(`dist/techniques/${t}/index.html`, "utf8"));
     expect(description, t).toMatch(/[.)]$/);

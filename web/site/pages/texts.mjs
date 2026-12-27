@@ -210,6 +210,7 @@ for (const [slug, title, desc] of [
   // About has the atlas's citation with copy buttons and the reader's access date (app.js)
   page(`/${slug}/`, {
     title,
+    ...(slug === "data" ? { searchTitle: "Homotopy groups of spheres as data: JSON and CSV" } : {}),
     description: desc,
     body: blocks(writeOnly(readFileSync(join(ROOT, "web/content", `${slug}.md`), "utf8")), slug, textVars),
     ...(["about", "conventions", "data", "news"].includes(slug) ? { sided: true, text: true } : { narrow: true }),

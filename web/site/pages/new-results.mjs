@@ -197,6 +197,7 @@ const text = readFileSync(join(ROOT, "web/content/new-results.md"), "utf8");
 
 page(PATH, {
   title: TITLE,
+  searchTitle: "New results on homotopy groups of spheres",
   description: DESCRIPTION,
   sided: true,
   text: true,

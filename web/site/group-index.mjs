@@ -79,7 +79,23 @@ export const valueCount = (pg) =>
 export const atlasHead = (aid) => cap(homotopyGroups(aid));
 // An atlas's landing page in search: "table" and "homotopy groups of spheres" in its title, what the table holds in its
 // description, the atlas's own description added where it fits whole (SEO audit 2026-12-07).
-export const atlasTitle = (aid) => `Table of ${homotopyGroups(aid)}`;
+// The groups by the names people type, SU(n) before "special unitary groups" (SEO audit 2026-12-27).
+const GROUP_NAMES = {
+  classical_su: "SU(n)",
+  classical_so: "SO(n)",
+  classical_sp: "Sp(n)",
+  exceptional: "G₂, F₄, E₆, E₇, E₈",
+  c2_su: "SU(n)",
+  c2_spin: "Spin(n)",
+  c2_sp: "Sp(n)",
+  c2_exceptional: "G₂, F₄, E₆, E₇, E₈",
+  motivic_sl: "SLₙ",
+  motivic_sp: "Spₙ",
+  motivic_spin: "Spinₙ",
+  motivic_exceptional: "G₂, F₄, E₆, E₇, E₈",
+};
+export const atlasTitle = (aid) =>
+  `Table of ${GROUP_NAMES[aid] ? homotopyGroups(aid).replace(" of the ", ` of ${GROUP_NAMES[aid]}, the `) : homotopyGroups(aid)}`;
 export function atlasDesc(a) {
   const v = valuesIn(a);
   const n = B.counts.per_atlas[a.id] || 0;
