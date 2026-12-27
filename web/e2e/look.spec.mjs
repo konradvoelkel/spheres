@@ -308,6 +308,7 @@ test(
       ["/conventions/", "About", "Conventions"],
       ["/data/", "About", "Data"],
       ["/progress/", "About", "Progress"],
+      ["/new-results/", "About", "New results"],
       ["/news/", "About", "What's new"],
     ]) {
       await page.goto(path);

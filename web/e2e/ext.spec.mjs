@@ -272,7 +272,7 @@ test("the new results: a summary by area, the lists folded, and links to it", as
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   for (const path of ["/", "/about/", "/news/", "/first-unknown-stable-stem/"]) {
     await page.goto(path);
-    await expect(page.locator('main a[href^="/new-results/"]'), path).toHaveCount(1);
+    await expect(page.locator('main a[href^="/new-results/"]:not(nav a)'), path).toHaveCount(1);
   }
   expect(w.errors).toEqual([]);
 });

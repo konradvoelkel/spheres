@@ -1650,7 +1650,7 @@ Strong enough to be the site's own look, quiet enough for a reader who never saw
 
 - **Top.** The site's name on an elbow that turns into a bar; the menu above it, under 79rem below it.
 - **Menu and groups** (`GROUPS` in `web/site/frame.mjs`). Eleven entries: Atlases, Maps, Ext, Open problems, Lean, Tools, Notes, Corrections, References, Contribute, About. Techniques stands under Notes; Source tables under
-  References; Other tools under Tools; Conventions, Data, Progress and What's new under About; Submissions under Contribute (with the write path on). Each page of a group begins with a row of buttons naming its sisters.
+  References; Other tools under Tools; Conventions, Data, Progress, New results and What's new under About; Submissions under Contribute (with the write path on). Each page of a group begins with a row of buttons naming its sisters.
 - **Foot.** Version (to What's new), commit, source code, licences, Impressum, Privacy.
 - **Panels.** On an item's page the key statement (`p.answer`) and the table of facts stand on a tinted ground with an edge in the colour of the atlas's theory (`data-theory` on `body`, `--edge`). Only these two.
 - On paper none of this is drawn.
@@ -2033,7 +2033,7 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 
 ### 13.61 The new results on one page
 
-`/new-results/` says what the atlas concludes itself, for homotopy theorists: first a box that cannot be overlooked (not refereed, no claim of originality, only a pointer for researchers to what may deserve a closer look), then a summary by area, then for each area what was known before and from whom, what is added, how, and how far to trust it. The programs and Lean get one link each. No entry in the menu; links from `/about/`, `/news/`, the home page and `/first-unknown-stable-stem/`.
+`/new-results/` says what the atlas concludes itself, for homotopy theorists: first a box that cannot be overlooked (not refereed, no claim of originality, only a pointer for researchers to what may deserve a closer look), then a summary by area, then for each area what was known before and from whom, what is added, how, and how far to trust it. The programs and Lean get one link each. It stands in the row of buttons under About (§13.32); the text links to it from `/about/`, `/news/`, the home page and `/first-unknown-stable-stem/`.
 
 - The text is `web/content/new-results.md`. Counts, groups and lists are filled in from the data by `web/site/pages/new-results.mjs`. A table counts its cells, a group of two tables counts once, an entry or a family is one.
 - `web/content/new-results.json` places every item with `conclusion: atlas` in one group of one kind: `own` (we found no source that states the value), `order` (only the order is ours), `assembled` (published parts put together), `small` (a short step from a stated result), `elsewhere` (a source states it after all). `combined` gives the cells of a table that only combine published theorems; they are not counted. Only `own` and `order` are counted as new; `assembled` and `small` are listed under "What we do not count"; of `elsewhere` the page gives only the number.
