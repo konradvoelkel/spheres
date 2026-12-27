@@ -1292,6 +1292,16 @@ def test_deploy_app_ships_every_script_the_service_imports(
     )
 
 
+def test_what_deploy_app_ships_can_check_the_atlas(shipped: Path) -> None:
+    """The validator also reads files (the Ext tables): run it on the whole atlas from the copy, as /mod does."""
+    isolated(
+        shipped,
+        "scripts/validate_atlas.py",
+        str(ROOT / "data/atlas.yaml"),
+        str(ROOT / "schema/atlas.schema.json"),
+    )
+
+
 def test_deploy_app_ships_every_script_the_leads_import(shipped: Path) -> None:
     """Each module of the leads pipeline and of what it ships with can be imported from the copy alone."""
     modules = [

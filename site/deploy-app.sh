@@ -7,7 +7,7 @@
 #
 # What ships is an allowlist, not the repo: the service modules (without the local dev server and
 # the fake Claude), scripts/atlas/ and the three scripts it imports (fmt_atlas, validate_atlas,
-# sync_lean_stubs), and the leads pipeline (scripts/leads/, find_leads, leads_pr, status_numbers,
+# sync_lean_stubs), the Ext tables it reads (data/ext/), and the leads pipeline (scripts/leads/, find_leads, leads_pr, status_numbers,
 # schema/leads.schema.json and the two modules of scripts/literature/ it uses; its units are oneshot
 # timers and need no restart, like that of service/notify.py). The publisher builds the site from its own clone of origin/main; it does
 # not need anything from here.
@@ -44,8 +44,8 @@ VPS_UV=${VPS_UV:-/usr/local/bin/uv}
 UNITS=(spheres-web spheres-mod spheres-publish)
 
 # What goes to the server is committed and pushed: uncommitted code would run there untested and unrecorded.
-if [ -n "$(git status --porcelain -- service/ scripts/ schema/ pyproject.toml uv.lock)" ]; then
-  echo "deploy-app.sh: uncommitted changes in service/, scripts/, schema/ or the lockfile; commit them first" >&2
+if [ -n "$(git status --porcelain -- service/ scripts/ schema/ data/ext/ pyproject.toml uv.lock)" ]; then
+  echo "deploy-app.sh: uncommitted changes in service/, scripts/, schema/, data/ext/ or the lockfile; commit them first" >&2
   exit 1
 fi
 git fetch --quiet origin main
@@ -82,6 +82,9 @@ cp service/requirements.txt "$out/service/"
 cp scripts/atlas/*.py "$out/scripts/atlas/"
 # imported lazily by atlas.contrib (apply) and the publisher (Lean statements of new items)
 cp scripts/fmt_atlas.py scripts/validate_atlas.py scripts/sync_lean_stubs.py "$out/scripts/"
+# the Ext tables the validator reads (atlas.checks_ext, atlas.checks_elements)
+mkdir -p "$out/data/ext"
+cp data/ext/*.json data/ext/*.csv.gz "$out/data/ext/"
 # the leads pipeline (research/leads-pipeline.md; units spheres-leads and spheres-leads-pr of the role):
 # its package with configuration, its two programs, the scripts it imports, and its file schema
 mkdir -p "$out/scripts/leads" "$out/scripts/literature" "$out/schema"
