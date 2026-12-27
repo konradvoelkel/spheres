@@ -40,7 +40,7 @@ The roadmaps to watch, all pull requests of `TauCetiProject/TauCetiRoadmap`:
 | Grothendieck–Witt and Witt rings, $K^{MW}$ | our draft `research/roadmaps/MilnorWittKTheory/`, `QuadraticFormInvariantsPartII` |
 
 **Paused until then**, not abandoned: the rest of the Betti realization functor; the completed $C_2$-sphere; the values $\pi_{b,b}$ of the smash powers of
-$\mathbb{G}_m$; stability (§3.6); model structures and base change for motivic spaces; the rational homology of $K(\mathbb{Z},n)$ and Serre's rational theorem.
+$\mathbb{G}_m$; stability (§3.6); model structures and base change for motivic spaces.
 **The pause ends** when #5273 and #7211 are merged and two questions are answered: who owns `GW` of symmetric bilinear forms, and where Morel's unstable theory
 goes. Then the statements move onto TauCeti's definitions, with §3.2 as the checklist.
 
@@ -175,12 +175,6 @@ $H_{m+1}(K;H_0F)\to H_{m-d}(K;H_dF)\to H_m(E)\to H_m(K;H_0F)\to H_{m-d-1}(K;H_dF
 3. any base, by `arbitraryBaseSerreSpectralSequence…TwistedHomology` and `serreSpectralObjectPullbackAbutmentIso` (80 to 150 lines). Bundles over CW complexes
    do not need it.
 
-**Serre's rational theorem** (`serre_rational_*`; ours, paused, needs the sequence above). For odd $n$ by induction: if $S^n\to K(\mathbb{Z},n)$ is a rational
-homology isomorphism, the fibration $K(\mathbb{Z},n)\to *\to K(\mathbb{Z},n+1)$ gives $K(\mathbb{Z},n+1)$ the Betti numbers of $\Omega S^{n+2}$. The map
-$\Omega S^{n+2}\to K(\mathbb{Z},n+1)$ is not zero in the degrees $j(n+1)$, because $(S^{n+1})^j\to K(\mathbb{Z},n+1)$ pulls the $j$-th power of the generator back to
-$j!$ times the top class. So it is an isomorphism, its fibre is rationally acyclic, and the rational Hurewicz theorem gives $\pi_i(S^{n+2})\otimes\mathbb{Q}=0$. For
-even $n$ the unit tangent bundle $S^{n-1}\to V\to S^n$ has the rational homology of $S^{2n-1}$.
-
 **Blakers–Massey, and Freudenthal for $n$-connected spaces.** No atlas statement depends on them, and TauCeti plans them. The route is Rezk's
 ([*Proof of the Blakers–Massey theorem*](https://rezk.web.illinois.edu/freudenthal-and-blakers-massey.pdf), 19 January 2015, 9 pages, read in full) with one change
 (ours, not checked in Lean): his fibrewise truncation and descent (1.11–1.16) are replaced by Hatcher, Proposition 4K.1 (pp. 476–478), which only subdivides a cube.
@@ -221,17 +215,17 @@ of the build before stating 1,864 and 5,100 classes.
 
 ### 3.5 Over $C_2$
 
-- **`s1_w2`, $\pi^{C_2}_{1,2}=0$** (by hand, not in Lean): at the edge of the equivariant suspension theorem $\pi_{p+1}(S^p)=\mathbb{Z}/2$ maps onto the group, and its generator is the
-  image of η under the fibre inclusion. The equivariant Hopf map $S^{1+2\sigma}\to S^{1+\sigma}$ has underlying class η, so by naturality this image is the Hopf map
-  composed with a class of $\pi^{C_2}_{0,1}=0$. Missing: that Hopf map, its underlying class, the naturality. $\pi^{C_2}_{2,3}=0$ is the same with $\eta^2$.
-- **$\pi^{C_2}_{2,4}\cong(\mathbb{Z}/2)^2$**: `c2StablePi_two_four` gives $\mathbb{Z}/2$ times a kernel; left is that $\pi_{p+2}(S^p)$ injects. The sufficient condition of
-  `EquivariantStemOne.lean` fails here ($[\Sigma^p\mathbb{RP}^2,S^p]\cong\mathbb{Z}/4$ with image $\mathbb{Z}/2$); it needs that the top cell of $\mathbb{RP}^3$ splits off stably (by hand).
+- **The forgetful map in other weights.** `EquivariantForget.lean` splits $\pi^{C_2}_{s,0}\cong\pi_s\oplus\pi^{C_2}_{s+1,1}$ for $s\ge0$, so the cells `s1_w0` and
+  `s2_w1` of Araki and Iriye say the same, and so do `s2_w0` and `s3_w1`, up to the known stem. Missing for both: $\pi^{C_2}_{2,1}\cong\mathbb{Z}/2\oplus\pi_1$, in other words
+  the stable stem $\pi_1$ of $\mathbb{RP}^\infty_+$.
 - **The stable underlying map** $\pi^{C_2}_{s,w}\to\pi^s_s$, in this order: (1) the sign suspension for $b=0$: `repCube 0` is the south pole; show `smash 0 0 0 1 (southPole, c) = c`
   coordinatewise (`dep = 2`, `den = 4`), so `signCubeSmash 0 = repCube 1`; (2) the two permutations act by $\pm1$: `permSphere (signPerm p q)` has degree
   $(-1)^{p-q}$, but acts by a sign only stably, since $(-\iota)\circ\alpha=-\alpha+[\iota,\iota]\circ H(\alpha)$; `congrEquiv (trivRot a b)` is $(-1)^b$ for $n\ge2$;
   (3) `sphereSuspensionHom` commutes with a reindexing that fixes the last coordinate, hence the ρ-suspension; (4) signs $\varepsilon_n$ that make a cocone. Then: `C2StablePi` does not
   depend on its start, and `c2Stab` is a homomorphism.
-- `fixed_points_split`, `fixed_points_onto_2w` and `fixed_points_split_2w` do not follow from the exact sequence alone; no route is written.
+- `fixed_points_split_2w` (a section on the line $s=2w$, $0\le w\le30$) does not follow from the square $f\wedge f$, which is not additive there; no route is written.
+- `s1_w0` and `s2_w1` say the same: $\pi_{1,0}\cong\pi_1\oplus\pi_{2,1}$, since the underlying map is split in weight 0. What is missing is $\mathrm{tr}(\eta)\ne0$ in $\pi_{1,0}$,
+  that is, no element of $\pi_{1,-1}$ has underlying map $\eta$. A route (ours, not checked): $Sq^2Sq^2=Sq^3Sq^1$ in the Borel cohomology of the cofibre; it needs Steenrod operations there.
 - **Spheres as one-point compactifications** (L, optional): `LSph V` as the one model, its smash product by $x\wedge y=(x,y)$; about 1,500 lines would become 300 to
   400. Open: fixed points, $S^0$, and `ComplexRealization.lean`.
 
@@ -285,8 +279,8 @@ Moved here from `TODO.md` on 2026-12-26. What a definition rests on and what abo
   both suspensions are compared with TauCeti's up to coordinate permutations (`EquivariantUnderlying.lean`), what is open is
   the sign suspension for `b = 0` (`S^{0σ} = S⁰`, smashing with the south pole), that the two permutations act by `±1`
   on the stable stems, and with that a cocone of the underlying maps on the `ρ`-suspensions, up to signs. For the fixed-point map `c2StableFixedPoints`: that it commutes with `c2Stab` and the unstable
-  `c2FixedPoints` (the same two identities, through `c2SuspensionIter` and `c2SignSuspensionIter`), and the proofs of
-  `fixed_points_split`, `fixed_points_onto_2w` and `fixed_points_split_2w`.
+  `c2FixedPoints` (the same two identities, through `c2SuspensionIter` and `c2SignSuspensionIter`), and the proof of
+  `fixed_points_split_2w`.
 - Refactoring towards mathlib (§3.3, §3.7). Konrad decides when a file of
   `research/lean-upstream.md` goes upstream. Small things left:
   - `essentiallySmall_homologicalComplex` (`GrothendieckWittSheaf.lean`), `isDistinguishedAt_of_dvd`, `prime_coe`: TauCeti has
@@ -352,9 +346,6 @@ Moved here from `TODO.md` on 2026-12-26. What a definition rests on and what abo
 - Open problems with two stated alternatives (stems 70, 71, 82–87) as Lean statements.
 - Ext in Lean beyond t ≤ 30 (over ℂ, classical, modulo τ): the fast check (`MotivicBitCheck.lean`) stops at 30 because it encodes ξ₁ to ξ₄ only. Next: a fifth variable, rows by weight and
   only modulo τ, one proof per degree; from t = 34 on `pairCheck` must allow units with a higher power of τ. The plan and the measurements are in `research/verified-programs.md` §7.
-- `fixed_points_split` ($s>2w$) by the section $F(t,u,v)=f(t,u)\wedge f(t,v)$, additive because $t$ is shared (sharing more coordinates gives
-  the smaller weights; needed at one stage past Freudenthal's range only), and `fixed_points_onto_2w` by $f\wedge f$ in the same file. To build:
-  $S^n\wedge S^n$ with the swap as $S^{2n,n}$, and the degree of the diagonal on fixed points.
 - PaperLib reused without depending on it (efforts `paperlib_*`):
   mirror its `adamsDenom` to kernel-check the values of `adamsM` (`Core.lean`) for $s=4,\dots,22$ (mathlib only,
   Apache-2.0 attribution).

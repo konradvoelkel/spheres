@@ -18,7 +18,7 @@ Value: Q; rationalized: the cell is `G ⊗ ℚ`. See [the atlas](https://spheres
 theorem greenlees_quigley_rational_c2_fixed_line (s w : ℤ) (h : s = w ∧ s ≠ 0) :
     Nonempty (TensorProduct ℤ (C2StablePi s w) ℚ ≃+ ℚ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact nonempty_c2StablePi_tensor_rat (.inl h)
 -- ATLAS-STUB-END: greenlees_quigley_rational_c2_fixed_line
 
 -- ATLAS-STUB-BEGIN: greenlees_quigley_rational_c2_stem_zero_even  sha256:c3dedc2ce3fdb5c7
@@ -28,7 +28,7 @@ Value: Q; rationalized: the cell is `G ⊗ ℚ`. See [the atlas](https://spheres
 theorem greenlees_quigley_rational_c2_stem_zero_even (s w : ℤ) (h : s = 0 ∧ w ≠ 0 ∧ w % 2 = 0) :
     Nonempty (TensorProduct ℤ (C2StablePi s w) ℚ ≃+ ℚ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact nonempty_c2StablePi_tensor_rat (.inr ⟨h.1, h.2.1, Int.even_iff.2 h.2.2⟩)
 -- ATLAS-STUB-END: greenlees_quigley_rational_c2_stem_zero_even
 
 -- ATLAS-STUB-BEGIN: greenlees_quigley_rational_c2_stem_zero_odd  sha256:71b1a3a29692ab9d
@@ -38,7 +38,7 @@ Value: 0; rationalized: the cell is `G ⊗ ℚ`. See [the atlas](https://spheres
 theorem greenlees_quigley_rational_c2_stem_zero_odd (s w : ℤ) (h : s = 0 ∧ w % 2 ≠ 0) :
     Nonempty (TensorProduct ℤ (C2StablePi s w) ℚ ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact nonempty_c2StablePi_tensor_zero (by omega) (.inr (Int.odd_iff.2 (by omega)))
 -- ATLAS-STUB-END: greenlees_quigley_rational_c2_stem_zero_odd
 
 -- ATLAS-STUB-BEGIN: heller_ormsby_rational_c2_integer_degrees  sha256:c5c97a21570688c6
@@ -48,7 +48,7 @@ Value: 0; rationalized: the cell is `G ⊗ ℚ`. See [the atlas](https://spheres
 theorem heller_ormsby_rational_c2_integer_degrees (s w : ℤ) (h : w = 0 ∧ s ≠ 0) :
     Nonempty (TensorProduct ℤ (C2StablePi s w) ℚ ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact nonempty_c2StablePi_tensor_zero (by omega) (.inl h.2)
 -- ATLAS-STUB-END: heller_ormsby_rational_c2_integer_degrees
 
 -- ATLAS-STUB-BEGIN: heller_ormsby_rational_c2_zero  sha256:2f36f225181fde57
@@ -69,7 +69,7 @@ Value: 0; rationalized: the cell is `G ⊗ ℚ`. See [the atlas](https://spheres
 theorem segal_rational_c2_finite (s w : ℤ) (h : s ≠ 0 ∧ s ≠ w) :
     Nonempty (TensorProduct ℤ (C2StablePi s w) ℚ ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact nonempty_c2StablePi_tensor_zero h.2 (.inl h.1)
 -- ATLAS-STUB-END: segal_rational_c2_finite
 
 -- ATLAS-STUB-BEGIN: kmxz_ko_image_z2_c2  sha256:d4977f88740f3f4e

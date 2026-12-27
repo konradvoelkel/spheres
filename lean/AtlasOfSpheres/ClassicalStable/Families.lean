@@ -93,7 +93,13 @@ Value: 0; rationalized: the cell is `G ⊗ ℚ`. See [the atlas](https://spheres
 theorem serre_rational_stable_zero (k : ℤ) (h : k ≥ -1 ∧ k ≠ 0) :
     Nonempty (TensorProduct ℤ (StableStem k) ℚ ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  rcases lt_or_gt_of_ne h.2 with hk | hk
+  · have := stableStem_subsingleton_of_neg hk
+    have := RationalSphere.subsingleton_tensorProduct_rat (A := StableStem k) fun a ↦ by
+      rw [Subsingleton.elim a 0]; exact IsOfFinAddOrder.zero
+    exact RationalSphere.nonempty_addEquiv_unit _
+  · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hk.le
+    exact RationalSphere.nonempty_stableStem_tensor_zero (by omega)
 -- ATLAS-STUB-END: serre_rational_stable_zero
 
 -- ATLAS-STUB-BEGIN: mrw_alpha1_beta_products_nonzero  sha256:45bb2b7444b8436e

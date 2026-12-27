@@ -28,7 +28,7 @@ Value: `split_surjective`. See [the atlas](https://spheres.konradvoelkel.com/map
 theorem fixed_points_split (s w : ℤ) (h : s > 2 * w) :
     ∃ g : StableStem (s - w) →+ C2StablePi s w, (c2StableFixedPoints s w).comp g = AddMonoidHom.id _ := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact exists_section_c2StableFixedPoints (by omega)
 -- ATLAS-STUB-END: fixed_points_split
 
 -- ATLAS-STUB-BEGIN: freudenthal_edge  sha256:47f3e025ad88af54
@@ -291,7 +291,7 @@ Value: surjective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
 theorem fixed_points_onto_2w (s w : ℤ) (h : s = 2 * w) :
     Function.Surjective (c2StableFixedPoints s w) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact surjective_c2StableFixedPoints (by omega)
 -- ATLAS-STUB-END: fixed_points_onto_2w
 
 -- ATLAS-STUB-BEGIN: fixed_points_split_2w  sha256:211a2889ff315c73
