@@ -231,4 +231,44 @@ theorem mspin_first_unstable_weight_m (k : Type*) [Field k] [PerfectField k] (hc
   sorry
 -- ATLAS-STUB-END: mspin_first_unstable_weight_m
 
+-- ATLAS-STUB-BEGIN: mspin_7_9_pi4_low  sha256:2fe5422222ee5e49
+/-- Atlas family `mspin_7_9_pi4_low`: $`\pi_4(\operatorname{Spin}_7)` and $`\pi_4(\operatorname{Spin}_9)` in weights $`1` to $`3`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_@{6-b}/8 . GW^@{4-b}_@{5-b} + K^M_@{7-b}/2 + K^M_@{5-b}/2 . K^M_@{4-b}/2`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_7_9_pi4_low/). -/
+theorem mspin_7_9_pi4_low (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n b : ℤ) (h : (n = 7 ∨ n = 9) ∧ b ≥ 1 ∧ b ≤ 3) (h1 : 0 ≤ n) (h2 : 0 ≤ 4 + b) (h3 : 0 ≤ b) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k (5 - b)) 2) X1 (AbSheaf.modN (KMSm k (4 - b)) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k (6 - b)) 8) X2 (GWSheaf k (4 - b) (5 - b)) ∧ AbSheaf.Iso (UnstablePi k (MotSpin k n.toNat) (Int.toNat (4 + b)) b.toNat) (AbSheaf.sum (X2) (AbSheaf.sum (AbSheaf.modN (KMSm k (7 - b)) 2) (X1))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_7_9_pi4_low
+
+-- ATLAS-STUB-BEGIN: mspin_7_9_pi4_weight_4  sha256:0c34af560a3727ff
+/-- Atlas family `mspin_7_9_pi4_weight_4`: $`\pi_{8,4}(\operatorname{Spin}_7)` and $`\pi_{8,4}(\operatorname{Spin}_9)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_2/8 . GW^0_1 + K^M_3/2 + K^M_1/2 + Z/2`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_7_9_pi4_weight_4/). -/
+theorem mspin_7_9_pi4_weight_4 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n = 7 ∨ n = 9) (h1 : 0 ≤ n) :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 8) X1 (GWSheaf k 0 1) ∧ AbSheaf.Iso (UnstablePi k (MotSpin k n.toNat) 8 4) (AbSheaf.sum (X1) (AbSheaf.sum (AbSheaf.modN (KMSm k 3) 2) (AbSheaf.sum (AbSheaf.modN (KMSm k 1) 2) (AbSheaf.const k (ZMod 2))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_7_9_pi4_weight_4
+
+-- ATLAS-STUB-BEGIN: mspin_7_9_pi4_weight_5  sha256:c7d0ca9afed5bf0e
+/-- Atlas family `mspin_7_9_pi4_weight_5`: $`\pi_{9,5}(\operatorname{Spin}_7)` and $`\pi_{9,5}(\operatorname{Spin}_9)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_1/8 . GW^3_0 + K^M_2/2 + Z/2`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_7_9_pi4_weight_5/). -/
+theorem mspin_7_9_pi4_weight_5 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n = 7 ∨ n = 9) (h1 : 0 ≤ n) :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 1) 8) X1 (GWSheaf k 3 0) ∧ AbSheaf.Iso (UnstablePi k (MotSpin k n.toNat) 9 5) (AbSheaf.sum (X1) (AbSheaf.sum (AbSheaf.modN (KMSm k 2) 2) (AbSheaf.const k (ZMod 2)))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_7_9_pi4_weight_5
+
+-- ATLAS-STUB-BEGIN: mspin_7_9_pi4_weight_6  sha256:526ea670e861f969
+/-- Atlas family `mspin_7_9_pi4_weight_6`: $`\pi_{10,6}(\operatorname{Spin}_7)` and $`\pi_{10,6}(\operatorname{Spin}_9)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `Z/8 + K^M_1/2`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_7_9_pi4_weight_6/). -/
+theorem mspin_7_9_pi4_weight_6 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n = 7 ∨ n = 9) (h1 : 0 ≤ n) :
+    AbSheaf.Iso (UnstablePi k (MotSpin k n.toNat) 10 6) (AbSheaf.sum (AbSheaf.const k (ZMod 8)) (AbSheaf.modN (KMSm k 1) 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_7_9_pi4_weight_6
+
 end AtlasOfSpheres.MotivicSpin

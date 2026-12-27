@@ -48,12 +48,12 @@ Under (Q̄):
 
 ## 4. What is open
 
-- π_4(F_4) and π_3(F_4) in weight 0; π_4(G_2) at the prime 3.
-- π_4 of Spin_7 and Spin_9 at the prime 3; away from 3 it is π_4(S^{7,4}) ⊕ π_4(F_4) (*proofs* §12).
+- π_4(F_4) and π_3(F_4) in weight 0.
+- The extension in the first stem of S^{7,4}, which π_4 of Spin_7 and Spin_9 inherits (§5).
 
 ## 5. At the prime 3: π_4(G_2), π_4(Spin_7) and π_4(Spin_9)
 
-Written in one session on 2026-12-27 and gone through by a second one, which supplied the steps marked (*) and the value of Spin_7 in the weights 1 and 2; the first has read these. Under (Q̄), so W[1/2] = 0, unless another field is named. π_4(S^{3,2}) and the second stem of S^{7,4} are those of [`motivic-groups-small-rank.md`](motivic-groups-small-rank.md).
+Written in one session on 2026-12-27 and gone through by a second one, which supplied the steps marked (*) and the value of Spin_7 in the weights 1 and 2; the first has read these. A third session went through the part on Spin_7 and Spin_9 and supplied the steps marked (**). Under (Q̄), so W[1/2] = 0, unless another field is named. π_4(S^{3,2}) and the second stem of S^{7,4} are those of [`motivic-groups-small-rank.md`](motivic-groups-small-rank.md).
 
 **G_2 with 2 inverted.** Let V = G_2/SL_2; V → S^{6,3} has the fibre SL_3/SL_2 = S^{5,3}. The composite S^{5,3} → ΩS^{6,3} → SL_3 → S^{5,3} has degree ±2 (§3), so with 2 inverted ∂ : ΩS^{6,3} → S^{5,3} has a section s, and (x,v) ↦ s(x)·v is an equivalence S^{5,3} × ΩV → ΩS^{6,3}. All spaces are simply connected or groups, so localization inverts 2 on their homotopy sheaves (Asok–Bachmann–Hopkins, Theorem 2.1.25) (*). The cofibre of S^{5,3} → ΩS^{6,3} is 3-connected with the lowest sheaf K^MW_6, and it is S^{5,3}₊∧ΩV; so V[1/2] is 4-connected and π_5(V)[1/2] = K^MW_6[1/2] (*). From SL_2 → G_2 → V:
 
@@ -76,7 +76,8 @@ K^MW_{6−b}[1/2] –∂→ π_4(SL_2)_{−b}[1/2] → π_4(G_2)_{−b}[1/2] →
 
 The rows b ≥ 6 hold over every field of characteristic 0 (*): with 2 inverted the (−1)-part is W ⊗ (π_4(S³) ⊕ π_5(S^{11}))[1/2] = 0 ([`motivic-groups-odd-primes.md`](motivic-groups-odd-primes.md), §4), and the (+1)-part embeds in the value over k(i), where the argument above applies.
 
-**Spin_7 and Spin_9.** Spin_9/Spin_7 = S^{15,8} is 6-connected, so both have the same π_4. *With 2 inverted* (*): Spin_{2n+1}/Spin_{2n−1} is S^{4n−1,2n} in this range, for n ≥ 4 6-connected; so π_4(Spin_7)[1/2] = π_4(Spin_∞)[1/2] = H^{3,4}[1/2], the layer of K^Q_5 of even weight. So the 3-part is H^{3−b,4−b}, divisible, and 0 for b ≥ 3. In G_2 → Spin_7 → S^{7,4} it is the extension 0 → K_{2−b}/3 → H –3→ H → 0, not split.
+**Spin_7 and Spin_9.** Spin_9/Spin_7 = Q_15 = S^{15,8}, for the spin embedding of Spin_7, is 6-connected, so both have the same π_4. *With 2 inverted* (*): Spin_{2n+1}/Spin_{2n−1} fibres over Q_{2n} with the fibre Q_{2n−1}, and S^{2n−1,n} → ΩS^{2n,n} → S^{2n−1,n} has rank ±2, a unit; the suspension is onto on π_i for i ≤ 2n−3, so π_j of the quotient is 0 for j ≤ 2n−2, and 2n−2 ≥ 6 for n ≥ 4 (**). So, for b ≥ 1, π_4(Spin_7)_{−b}[1/2] = π_4(Spin_∞)_{−b}[1/2] = H^{3−b,4−b}[1/2], the layer of K^Q_5 of even weight; the other such layer, H^{−1−b,2−b}, is 0 for b ≥ 1 (**). So the 3-part is H = H^{3−b,4−b}, divisible, and 0 for b ≥ 3.
+In G_2 → Spin_7 → S^{7,4} it is an extension 0 → K_{2−b}/3 → H → H → 0, not split, at the prime 3 (**): ∂ maps K_{6−b}/3 ⊂ π_4(S^{7,4})_{−b} isomorphically to the same layer of π_3(G_2)_{−b}, as π_3(Spin_7)_{−b} is K_{4−b} there, and the divisible part goes to 0. So π_4(Spin_7)_{−b} → H is onto. Its kernel is the cokernel of π_5(S^{7,4})_{−b} → π_4(G_2)_{−b} = K_{5−b}/3 ⊕ K_{2−b}/3 and lies in H[3] = K_{2−b}/3, so K_{5−b}/3 dies. The source has the layers K_{5−b}/3 and H^{2−b,4−b}, which have no map to K_{2−b}/3 but 0. A divisible sheaf has no summand K_{2−b}/3.
 *Integrally* (*). Let P_b = π_4(S^{7,4})_{−b} modulo K_{6−b}/3, an extension of GW^{4−b}_{5−b} by K_{6−b}/8. The map φ : Q_7 → Spin_7 of `motivic-groups-proofs.md` §9 kills K_{6−b}/3, as H has no torsion constant in weight 6, and composed with Spin_7 → Q_7 it is ±3. With π_4(Spin_7)_{−b} = π_4(F_4)_{−b} ⊕ M, φ gives P_b → M. Away from 3 it is an isomorphism. At 3 it is a map H → M over ±3 on H; on H[3] = K_{2−b}/3 it is an endomorphism of K_{2−b}/3, so 0 or an isomorphism, and 0 would split M → H. So it is an isomorphism there, and P_b → M is one. Hence for all b ≥ 1
 
 **π_4(Spin_7)_{−b} = π_4(Spin_9)_{−b} = (K_{6−b}/8 . GW^{4−b}_{5−b}) ⊕ π_4(F_4)_{−b}.**

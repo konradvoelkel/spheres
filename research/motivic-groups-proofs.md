@@ -153,7 +153,7 @@ The quotient GW^{5−b}_{6−b}/H(K_{6−b}) is 0 for b ≥ 6, Z/2 (the determin
 
 **π_{4+b,b}(F_4) contains K_{7−b}/2, and modulo it K_{5−b}/2.** The d_3 into H^s(π_11) come from H^{4−b}(F;Z/2)·xη_top and are 0. d_4 into H^s(π_11) and d_2 into H^{s'}(π_9) come from H^{3−b}(F;Z/2)·ι, ι the generator of H^0(π_8) in weight 3. Look at ι over Q(i). The first k-invariant of F_4 there is Sq² + a·Sq¹ + b, a ∈ H^1, b ∈ H^2 of Q(i). On the fundamental class of S^{8,q} it is binom(q,2)ρ² + aqρ + b = b, with ρ = {−1} = 0. As x exists in weight 4, b = 0. So d_2(ι) = 0. Q(i) has cohomological dimension 2, so there are no further differentials on ι. ∎
 For general k the same formula, with b = 0 from x and aρ = 0 from the class in weight 5, gives **d_2(ι) = ρ²z_9** in weight 3. So in étale homotopy ρ²z_9 is 0 up to higher filtration, and for ρ² ≠ 0 the statement about K_2/2·z_9 is not to be expected in weight 3. The middle layers for b ≤ 3 (the image of the indecomposable part of K^Q_{6−b}) stay open.
-With G_2 = F_4 away from 3 (§9) the 2-primary part of π_4(G_2) is the same, and π_4(Spin_7) = π_4(Spin_9) = π_4(S^{7,4}) ⊕ π_4(F_4) away from 3.
+With G_2 = F_4 away from 3 (§9) the 2-primary part of π_4(G_2) is the same, and π_4(Spin_7) = π_4(Spin_9) = π_4(S^{7,4}) ⊕ π_4(F_4) away from 3. At the prime 3: [`motivic-groups-exceptional-lower.md`](motivic-groups-exceptional-lower.md) §5.
 
 ## 13. Complex realization of SL_n and other groups
 
