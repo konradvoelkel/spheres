@@ -838,6 +838,86 @@ def test_code_at_its_place(
     assert [p for c, p in found if c == code] == [where], found
 
 
+# ---- a formula that cannot be read, at every place a formula stands
+
+
+def rule_of(d: dict[str, Any], **kw: Any) -> None:
+    """The rule of the fixture as one of another kind."""
+    d["rules"][0].update(kw)
+
+
+def map_rule_into_a_multiple(d: dict[str, Any]) -> None:
+    d["map_rules"][0].update(property="image_in", image_in={"multiple": BAD})
+
+
+BAD = "i +"
+FORMULAS: list[tuple[Callable[[dict[str, Any]], None], str]] = [
+    (lambda d: d["families"][0].update(where=BAD), "families[line].where"),
+    (
+        lambda d: d["families"][0]["target"].update(p=BAD),
+        "families[line].target.p",
+    ),
+    (
+        lambda d: d["families"][0]["source"].update(b=BAD),
+        "families[line].source.b",
+    ),
+    (
+        lambda d: d["families"][0]["value"].update(index=BAD),
+        "families[line].value.index",
+    ),
+    (
+        lambda d: d["families"][0].update(
+            value={"latex": "\\mathbb{Z}/2", "plain": "Z/@{b +}"}
+        ),
+        "families[line].value.plain",
+    ),
+    (lambda d: rule_of(d, where=BAD), "rules[vanish].where"),
+    (
+        lambda d: rule_of(
+            d, kind="exponent", exponent={"prime": 2, "power": BAD}
+        ),
+        "rules[vanish].exponent.power",
+    ),
+    (lambda d: d["map_rules"][0].update(where=BAD), "map_rules[freud].where"),
+    (map_rule_into_a_multiple, "map_rules[freud].image_in.multiple"),
+    (lambda d: sequence(d, where=BAD), "sequences[seq].where"),
+    (
+        lambda d: d["vocabularies"]["sheaves"][0]["normalize"][1].update(
+            when=BAD
+        ),
+        "vocabularies.sheaves[KMW].normalize[1].when",
+    ),
+    (
+        lambda d: d["vocabularies"]["sheaves"][0].update(
+            evaluations=[
+                {
+                    "base": "C",
+                    "when": BAD,
+                    "latex": "0",
+                    "plain": "0",
+                    "citations": [{"ref": "Ref1", "locator": "Thm 1"}],
+                    "verification": {"level": "unverified"},
+                }
+            ]
+        ),
+        "vocabularies.sheaves[KMW].evaluations[0].when",
+    ),
+]
+
+
+@pytest.mark.parametrize(
+    ("change", "where"), FORMULAS, ids=[w for _, w in FORMULAS]
+)
+def test_a_formula_that_cannot_be_read_is_found_where_it_stands(
+    change: Callable[[dict[str, Any]], None], where: str
+) -> None:
+    d = minimal()
+    change(d)
+    assert not schema_findings(d, SCHEMA_JSON)
+    found = [(x.code, format_path(d, x.path)) for x in check_all(d)]
+    assert ("E050", where) in found, found
+
+
 def test_every_code_has_a_case() -> None:
     assert set(CODES) == set(CASES), set(CODES) ^ set(CASES)
 
