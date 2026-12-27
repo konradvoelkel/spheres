@@ -123,6 +123,7 @@ ORDERS = {s["key"] for s in REP["open"] if s["item"] in ONLY_ORDER}
 def test_every_order_is_an_open_value() -> None:
     assert set(ONLY_ORDER) == {
         "baer_orders_narrowed_stems_36_50",
+        "exact_orders_stems_34_50",
         "baer_orders_stems_33_50",
         "classical_stable_pi_95_two_primary_order",
         "classical_stable_pi_101_two_primary_order",

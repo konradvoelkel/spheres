@@ -141,7 +141,7 @@ def test_the_stems_33_to_42() -> None:
         assert group(c["value"]["plain"]) == assembled(n, k), (n, k)
         if n % 2:  # 3-primary: in Toda's table or in a row for all large n
             assert (n, k, 3) in values() or n > 35, (n, k)
-    assert len(table["cells"]) == 283
+    assert len(table["cells"]) == 290
 
 
 def test_the_stems_43_to_50() -> None:

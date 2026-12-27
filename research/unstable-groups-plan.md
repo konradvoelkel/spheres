@@ -159,7 +159,7 @@ In the other cells the targets are nonzero in the stable stem, except these. Und
 
 ## 10. All spheres at once, stems 33 to 50 (2026-12-27)
 
-420 more groups, table `unstable_groups_stems_33_50`. The argument is ours and unrefereed; everything rests on Baer's data (pages, products, maps $E$, $H$, $P$). Groups are 2-primary parts, cells are $(n,s)$, and $x_f$ has a class of filtration $f$.
+439 more groups, table `unstable_groups_stems_33_50`. The argument is ours and unrefereed; everything rests on Baer's data (pages, products, maps $E$, $H$, $P$). Groups are 2-primary parts, cells are $(n,s)$, and $x_f$ has a class of filtration $f$.
 
 **Carrying representatives.** For a cell and each $j$ two subspaces of the last page are kept in each filtration: classes that have a representative $x$ with $2^jx=0$ (or $2^jx\in F^{f+r}$), and classes that detect some $2^jx$; each with a lower and an upper bound.
 
@@ -184,7 +184,7 @@ So $t$ is an alternating sum of orders. The rank of $E^2$ on the last page bound
 
 **Five by hand.** On $(15,38)$ the programs leave two groups: $4\nu\bar\kappa\ne0$ in $\pi^s_{23}$ and $P(4\nu\bar\kappa)\ne0$, so the class of filtration 8 that suspends to $P(2\nu\bar\kappa)$ has a double of filtration 10; with $h_0$ from 7 to 8 this is $\mathbb{Z}/8$ beside $\mathbb{Z}/16$. On $(17,38)$ $P$ takes the class of filtration 7 to one whose double is $P$ of the class of filtration 10: again $\mathbb{Z}/8$. $(8,45)$ is $(7,45)\oplus(15,38)$, and in the same way $(8,39)$ is $(7,39)\oplus(15,32)$. On $(3,50)$ a third double of filtration 12 would make the rank at least 5 and the number of doubles at most 2. On $(5,48)$ the open $d_4$ is zero by the orders of the neighbours, and the count gives one double.
 
-**Checks.** With the stable stems as the only groups given, the reader's program finds 408 known groups in the stems 1 to 32 and 86 in the stems 33 to 50, none wrong. That a group agrees with several programs tests the arguments, not Baer's data, which all share. `scripts/stems/unstable_propagation.py` derives 398 of the 420 groups again and writes each chain of steps down; `tests/test_unstable_propagation.py` checks the chains from saved data, without the program. The test names the other 22 and what they rest on: §14, a product, a count of ranks, or a search over all cells with an argument by hand (§15).
+**Checks.** With the stable stems as the only groups given, the reader's program finds 408 known groups in the stems 1 to 32 and 86 in the stems 33 to 50, none wrong. That a group agrees with several programs tests the arguments, not Baer's data, which all share. `scripts/stems/unstable_propagation.py` derives 398 of the 439 groups again and writes each chain of steps down; `tests/test_unstable_propagation.py` checks the chains from saved data, without the program. The test names the other 41 and what they rest on: §14, a product, a count of ranks, or a search over all cells with an argument by hand (§15).
 
 ## 11. A second way through all spheres, stems 33 to 50 (2026-12-27)
 
@@ -318,7 +318,7 @@ Ours and unrefereed; at 2, on Baer's data; notation of §10 and §14, $x_f$ has 
 
 *Proof.* If $T=\mathbb{Z}/2^e$ has a generator whose value generates a quotient of order $2^e$, then $T$ maps isomorphically and splits off. $KO_{s+1}(P^m)$ is cyclic for $m$ even, and $P^m\to P^{m+2}$ multiplies a generator by $2^d$, where $2^d$ is the quotient of the orders. *Start:* an element of $\pi_{n+s}(S^n)$ whose $H$ generates the image of $J$ (on $S^8$, $S^{16}$) or is $\eta\rho$ (on $S^{11}$, $S^{19}$) has a generating value after one suspension, respectively at once. *Step:* if $t$ on $S^n$ has a generating value, then $E^2(2^it)$ has $2^{i+d}$ times a generator, and the page names the class that detects it; so the value at the foot of the next tower is fixed up to a unit. The same goes backwards. Above the tower only the stable class $\eta\mu$ is left, of order 2 and with a value in $KO_s$; it changes nothing. ∎ Where the string of $h_0$ is broken, as in the stem 38 of $S^9$ to $S^{13}$, this proves the hidden extension.
 
-**Arguments cell by cell.** 38 groups that one program alone had settled were gone through again by a second reader, by hand from the page. 33 hold; for $(5,49)$ there is a gap, and it is not entered. The ideas:
+**Arguments cell by cell.** 38 groups that one program alone had settled were gone through again by a second reader, by hand from the page. 33 hold; for $(5,49)$ there was a gap, closed in §17. The ideas:
 
 - *A kernel that splits off.* If the kernel $K$ of a power of $E$ is elementary and no element of it but 0 is a double, then $K$ is a summand. That a class is no double follows from $2x\circ\eta=0$, from $h_0$, or from its value under $v$.
 - *Stem 45, $n=23$ to 26.* The image $C$ of $(25,45)$ in $(27,45)$ is $4\,4\,1^4$; the two classes that $E^2$ kills split off, and on $S^{26}$ $P(\pi^s_{20})=\mathbb{Z}/8$ does.
@@ -337,11 +337,11 @@ The filtration of $w$ is at least 11 by a product in Baer's data, so $H(w)$ has 
 
 **$(7,48)$, $(8,48)$, $(26,50)$.** $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^8$, by the program and by hand: the cokernel of $E$ from $S^6$ has representatives of order 2, so the image splits off. $S^8$ splits. $(26,50)$ comes from two programs without common lists.
 
-**A third reading** went through the arguments of this section and found no wrong group. In $(5,49)$ one differential, from filtration 9 to 14, stays open; the group is not in the atlas.
+**A third reading** went through the arguments of this section and found no wrong group. In $(5,49)$ it left one differential open, from filtration 9 to 14; see §17.
 
 ## 16. Beyond stem 50, further from the stable range (2026-12-27)
 
-**What is new.** 84 integral groups with $51\le s\le89$ and $13\le s-n\le18$: `metastable_groups_stems_51_89_wider`. The proof is in the entry; it uses neither Baer's data nor a periodicity.
+**What is new.** 99 integral groups with $51\le s\le89$ and $13\le s-n\le18$: `metastable_groups_stems_51_89_wider`. The proof is in the entry; it uses neither Baer's data nor a periodicity.
 
 **What each group rests on.** The step of §12, which is ours and rests on $KO^*(C)=0$ (Miller and Priddy, who cite Snaith) and on the second stage of the Goodwillie tower; the machine-computed stable groups of Lin, Wang and Xu; our own computation of $\pi_*^s(P_n)$ for all $n$ mod 32. The step for $i_*\eta\kappa$ decides five groups: $(60,75)$, $(67,82)$, $(68,83)$, $(71,87)$, $(72,87)$.
 
@@ -349,4 +349,24 @@ The filtration of $w$ is at least 11 by a product in Baer's data, so $H(w)$ has 
 
 **The test on known groups.** 17 right, none wrong, no answer in 75 places. Two rules were repaired after a known group contradicted them, so $(55,69)$ and $(54,69)$ are no blind successes. No answer has $s-n\ge17$.
 
-**Open next to this.** 28 groups with a list of two to four candidates, and 84 without. One hidden extension in $\pi_*^s(P_n)$, $n\equiv9$ mod 16, decides on $(41,56)$, $(57,72)$ and $(73,88)$; $\mathbb{Z}/8$ or $\mathbb{Z}/4\oplus\mathbb{Z}/2$ in $\pi^s_{n+17}(P_n)$, $n\equiv3$ mod 8, helps with five more.
+**Fifteen of them came later,** with their own second reading. Five classes that the dataset of Lin, Wang and Xu leaves undecided had been counted as stable: $h_0e_2$ (stem 80), $x_1$ (79), $p_1+h_0^2h_3h_6$ (70), $h_4D_2$ (73), $\Delta h_1H_1$ (87). Isaksen, Wang and Xu give a differential on each. Without them no group changes, here or in §12; the 68 groups in the stems concerned were gone through again. $(57,70)$ and $(62,79)$ become settled. $(58,71)$, $(74,87)$, $(58,72)$, $(68,82)$, $(72,86)$ split because a smaller sphere does. For $(57,71)$, $(56,71)$, $(55,71)$, $(71,86)$ and $(57,72)$ the filtration of $\alpha\eta\theta_5$ is higher than that of the one candidate in $K$. In $(64,78)$ an extension in $K$ is excluded, as $P_n^{n+1}$ is a wedge for even $n$. $(41,56)$, $(57,72)$ and $(73,88)$ have $n\equiv9$ mod 16, where $K=(\mathbb{Z}/2)^5$ by the known $\pi_{33}(S^9)$. Less sure than the others: $(62,79)$; $(71,86)$, which needs that no class of filtration 7 in the stem 86 is born late; and $(72,86)$, which follows from it.
+
+**Open next to this.** 22 groups with a list of two to five candidates, and 75 without. $\mathbb{Z}/8$ or $\mathbb{Z}/4\oplus\mathbb{Z}/2$ in $\pi^s_{n+17}(P_n)$, $n\equiv3$ mod 8, helps with five more.
+
+## 17. Exact orders where the preprint has ranges (2026-12-27)
+
+Table `exact_orders_stems_34_50`: 44 orders in the stems 34 to 50, ours and unrefereed, on Baer's last page. Besides the counting of §10 there are these inputs.
+
+- **Mukai's orders of $[\iota_n,\alpha]$** (GTM 13, Tables 1 and 2 and the relations after Lemma 3.6), $\alpha$ in the stems up to 24. If $[\iota_n,\alpha]=0$, an element of $\pi_*(S^{n+1})$ has the Hopf invariant $\alpha$; if only one class can carry it, that class is permanent. The table serves only for upper bounds on the image of $P$. Its order 2 for $[\iota_{10},\eta\sigma]$ and $[\iota_{10},\bar\nu]$ is a mistake, as Toda's groups give 0; at $n=26$ Baer's orders speak for the same. An entry that is too large does no harm here.
+- **Products that are 0 by our own argument:** $[\iota_{21},\nu^*]$, $[\iota_{29},\nu^*]$, $[\iota_{13},\eta\eta^*\sigma]$, $[\iota_{13},\eta^2\bar\rho]$, $[\iota_{27},\nu\bar\sigma]$, $[\iota_{30},\bar\sigma]$, $[\iota_{11},\zeta_{27}]$, where $\zeta_{27}$ generates the image of $J$ in the stem 27. The pattern: if $v=[\iota_n,\alpha]$ is detected by a class that is hit after one suspension, then $v\circ\theta=[\iota_n,\alpha\circ\theta]$ for $\theta=2,\eta,\nu$; the right side is 0, and the product on the page is not.
+- **Differentials longer than $d_8$.** For 34 to 50 Baer's program finds none; where an order needs this, its note says so.
+
+**An error on the way.** The first version had $2^7$ and $2^{11}$ for $\pi_{65}(S^{22})$ and $\pi_{66}(S^{22})$. Two readers refuted it: the kernel of $E$ on $\pi_{64}(S^{21})$, a group of order $2^6$, has order at least 4, and $H$ goes to a group of order 4, so the order is at most $2^6$. A leading class had been taken that is already a boundary. The other arguments were searched for the same mistake; there is none.
+
+**Two readings.** The second reader's program uses neither the ranges nor the orders claimed. Left out are $(12,33)$, $(12,34)$ and $(20,50)$, where a step has one source only.
+
+**Nineteen more groups.** Eight from two programs: $(6,45)$ is $(\mathbb{Z}/2)^3$, $(30,46)$ is $\mathbb{Z}/32\oplus(\mathbb{Z}/2)^6$, $(31,49)$ is $(\mathbb{Z}/8)^2\oplus(\mathbb{Z}/2)^3$, $(9,41)$ is $(\mathbb{Z}/2)^9$, $(22,43)$ is $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2$, $(23,41)$ is $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$, $(23,43)$ is $(\mathbb{Z}/8)^2\oplus\mathbb{Z}/2$, $(24,43)$ is $(\mathbb{Z}/8)^3\oplus\mathbb{Z}/2$. Each comes from two programs that do not know each other's lists; both take the orders and the zeros above as given. Three from one program and a second reader's proof by hand. $(11,46)$ is $E^2$ of $(9,46)$, that is, $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^5$ modulo an element of order 2 that is not divisible by 8: $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^4$. $(21,35)$: the kernel of $E$ to $S^{22}$ is $(\mathbb{Z}/2)^2$, one of its elements is a double and the other is not, and the quotient is $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^4$; so the group is $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$. $(5,49)$ is $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$: if the differential left open in §15 were not 0, the order would be $2^6$, and Cohen's splitting would give six cyclic summands; but one element of order 4 is seen on the page.
+
+Eight come from the orders of this section. Given the order, the program of the comparison below leaves one group, and the program of §14 finds the same one, without the lists of the first: $(20,34)$ and $(36,50)$ are $\mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$, $(12,37)$ is $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^6$, $(24,41)$ is $(\mathbb{Z}/8)^2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^7$, $(28,42)$ is $\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$, $(31,48)$ is $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{10}$, $(32,48)$ is $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{14}$, $(32,49)$ is $(\mathbb{Z}/8)^3\oplus(\mathbb{Z}/2)^4$. Both use the same orders, so an error there would not show.
+
+**A comparison of the whole table.** Another program, written without sight of ours, starts from the known groups, Baer's data and 104 zeros of ours, and gives for each place a list of the groups that are possible. In 323 of 420 places the list has one group, the one of our table; in 96 it has several, ours among them; in one it has no list. It contradicts none. This tests the steps from the zeros to the groups, not the zeros.
