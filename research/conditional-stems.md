@@ -585,6 +585,7 @@ Here the theorem says "one of these two groups", and there is a reason to doubt 
 - If the class in (124,16) is not hit, it detects a double, and so does the class in (124,19). So there are two summands $\mathbb Z/4$ if neither differential hits anything, and at least one if only one of them does.
 - The row for (124,19) does not name its source. The first reader of the cards found it; before, the list had seven groups. The second reader found that it also follows from $S/2$, where the image of the class is hit.
 - There is a model with each of the five groups.
+- *With one more hypothesis* (`twoPrimary_stableStem_124_three`) three groups are left, $(\mathbb Z/2)^4\oplus\mathbb Z/4$, $(\mathbb Z/2)^2\oplus(\mathbb Z/4)^2$ and $(\mathbb Z/2)^3\oplus(\mathbb Z/4)^2$, with a model of each: the open class in (125,9), $h_5x_{94,8}$, hits nothing in the stem. This is an argument of ours (`stems-push.md` §22, step 4): $d_3(x_{126,6})$ is this class, up to one that is permanent.
 
 **The stem 85** (`stableStem_85` in `WholeStemsTo85.lean`): $(\mathbb Z/2)^5\oplus(\mathbb Z/4)^2$ at 2, and the statement of the atlas entry. Writing it down found a gap: the entry gives the two doubles, $x$ in filtration $5\to7$ and $y$ in $13\to14$, and does not say why $4x=0$. If $4x=2y$, the group is $(\mathbb Z/2)^6\oplus\mathbb Z/8$. A reader of the cards found an argument that closes it:
 
@@ -614,7 +615,7 @@ For the stems with hypotheses of their own we left out one hypothesis at a time 
 
 ## 23. The reading of the new cards
 
-Since 2026-12-27 fresh agents have read all cards, 257, of which 231 are confirmed, 26 confirmed in part and none refuted. Each had the sources and the raw tables. The readers of the stems on which the argument is ours had our notes of the push as well, since those are the source. What is left of the cards that are confirmed in part is in their notes. What the readings changed or left open:
+Since 2026-12-27 fresh agents have read all cards, 258, of which 232 are confirmed, 26 confirmed in part and none refuted. Each had the sources and the raw tables. The readers of the stems on which the argument is ours had our notes of the push as well, since those are the source. What is left of the cards that are confirmed in part is in their notes. What the readings changed or left open:
 
 - **85:** the missing step $4x=0$, with its argument, from one reader; a second one, who had not seen that report, confirmed it and gave the shorter reason in step 1 of §21.
 - **78:** one line of the table for this stem is from print (IWX Lemma 5.16), not from LWX; with the table alone the order would be $2^8$.
@@ -643,7 +644,7 @@ The readers are language models of the same kind as the author. This is no indep
 | 104 | at 2, one of five groups | `TwoPrimary104.lean` |
 | 106 | at 2, one of three groups | `TwoPrimary106.lean` |
 | 123 | at 2, one of three groups | `TwoPrimary123.lean` |
-| 124 | at 2, one of five groups | `TwoPrimary124.lean` |
+| 124 | at 2, one of five groups; with one hypothesis of ours, one of three | `TwoPrimary124.lean` |
 | 99, 100, 103, 107, 111 to 122, from 125 on | nothing on the group at 2; to 124 bounds for the order (§25); at 3 the stems to 158 (§15) | – |
 
 ## 25. Bounds for the orders to stem 124

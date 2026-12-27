@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 257 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 258 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 231 confirmed, 26 partly.
+State: 232 confirmed, 26 partly.
 
 ## `rows-110`
 
@@ -6923,5 +6923,28 @@ In Lean (`TwoPrimary124.lean`, `Stem124Two.nineteen`, fingerprint `d0b5f23d8b6d`
 <details><summary>The comment in Lean</summary>
 
 *If the class in the filtration $`19` is not hit, it detects a double* (table: the class is hit by a multiplication by $`2`, whose source is not named).
+
+</details>
+
+## `nine-124`
+
+The open class in (125,9), base 3, h_5 x_{94,8}, hits nothing in stem 124. Reason: d_3 of x_{126,6} contains it. The product h_2 x_{126,6} is (129,7), base 0, and its d_3 is (128,10), base 3, which is h_2 h_5 x_{94,8} and not zero on page 3. So d_3(x_{126,6}) is h_5 x_{94,8} or its sum with (125,9), base 2, whose product with h_2 is hit by a d_2. Base 1 cannot occur, because it supports a d_3 itself. Base 2 is permanent; so on page 4 the class h_5 x_{94,8} is zero or equal to a permanent class, and all its later differentials are zero.
+
+- Kind: ours, from the table
+- Used in: `twoPrimary_stableStem_124_three`
+- Source: this atlas, research/stems-push.md, section 22, step 4 (ours, unrefereed)
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv: (126,6), base 0, level 9997, target [NULL]; (129,7), base 0, to base 3, level 9997; (125,9), base 2, level 9000, and base 3, level 9993; (128,10), base 2, level 2; S0_AdamsE2_basis.csv and _relations.csv for the products with h_2
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. I could not refute the card. (125,9) base 3 is the monomial h_5 x_{94,8}, and (129,7) base 0 is h_2 x_{126,6}, the only class there. The product with h_2 holds exactly: h_2 x_{94,8} = h_1 x_{96,8} = h_0^2 x_{97,7} in (97,9), and h_5 x_{97,7} = h_3 D_2 h_6 in (128,8), so h_2 h_5 x_{94,8} = h_0^2 h_3 D_2 h_6, which is (128,10) base 3. Base 2 of (125,9) is h_6 times generator 82 of (62,8), and its product with h_2 is the monomial (128,10) base 2, hit by the d_2 on (129,8) base 1. On page 3 the place (125,9) has the bases 1, 2, 3: the bases 0 and 4 support independent d_2, and no d_2 comes in, because (126,7) supports none. Base 1 is not a d_3-cycle (d_3 is (124,12) base 0, not zero on page 3; row 720643), while the bases 2 and 3 have d_3 = 0, so d_3(x_{126,6}) lies in the span of the bases 2 and 3. The card does not state this exclusion of base 1, and it is needed: h_2 times base 1 is (128,10) base 2 too, so the product with h_2 alone does not exclude a summand base 1. (128,10) base 3 has level 3 with source (129,7) base 0, and the d_2 into the place hits only base 2, so base 3 is not zero on page 3. The d_3 on (129,7) base 0 is in the proof table: row 1647730 gets it by naturality along RP1_256 to S0, from a d_3 on RP1_6 (129,6) base 1 that is found by excluding the other values (row 1647723) and carried through RP1_8, RP1_10, RP1_12 and RP1_256. The table also rejects d_3(x_{126,6}) = 0 and = base 2 by the same Leibniz argument with h_2 (rows 2047477, 2047478); so base 3 and base 2 + base 3 are left, which would explain why the value is open in the table. If d_3 is base 3, that class is zero on page 4; if it is the sum, base 3 equals base 2 on page 4, and base 2 is permanent (level 9000; row 2022864, by naturality from C2h6). In both cases no differential from d_4 on is left on the class, in particular none of length 7, 10 or 14, and no other class of (125,9) reaches these pages. So the permanence of base 2 is needed only in the second case. The field `nine` says just this: the lengths 7, 10, 14 belong to (125,9) and 5, 8, 12 to (125,11), the two sets are disjoint, and the 13 cases are all combinations of at most one hit from each place with different targets; four cases stay, the empty one with 7 classes and (16,5), (19,8), (23,12) with 6 each. From the five pairs (5,0) and (5,1) drop out, and (6,1), (6,2), (7,2) give (n,j) = (4,1), (2,2), (3,2), which are the three groups. A small point on the card: x_{126,6} has level 9997 with [NULL], so the table itself gives no value; the statement is ours. Not checked: the case exclusions behind row 1647723 one by one, the proofs of the map data and of the row for base 2 further back, the relations of the Ext table by a computation of our own, the hypotheses of `Stem124Two` (another card), and whether the Lean file compiles. The paper speaks of 22 proof files with more than 21 million rows; I searched only the three files that are on the disk. *Since then:* The claim now says why base 1 cannot occur.
+
+In Lean (`TwoPrimary124.lean`, `Stem124TwoNine.nine`, fingerprint `7b80acf669be`):
+
+```lean
+  nine : ∀ x ∈ c, x.2 ∉ [(7 : ℤ), 10, 14]
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The class in $`(125, 9)` hits nothing* (ours): no hit has one of its lengths $`7`, $`10` and $`14`.
 
 </details>
