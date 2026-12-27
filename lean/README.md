@@ -544,6 +544,12 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `MotivicPoint.lean` | A first value: the homotopy sheaves of the point are trivial |
 | `MotivicSpace.lean` | Motivic spaces and motivic spheres |
 | `MotivicSpin.lean` | The split `Spinₙ` as a functor on rings, inside the units of the Clifford algebra of the split form; not proved: that it is the simply connected Chevalley group scheme |
+| `MotivicSpinStable.lean` | The stable split `Spin`, the colimit of the `Spin₂ₘ₊₁`, and the inclusions of all `Spinₙ` on the pointed motivic spaces |
+| `SplitClifford.lean` | Homomorphisms into the split `Spinₙ` from a representation of its Clifford algebra by matrices |
+| `SpinCoincidences.lean` | **`SL₂ ≅ Spin₃` and `Sp₄ ≅ Spin₅`** as functors on rings, with no condition on the ring |
+| `SpinCoincidenceSix.lean` | **`SL₄ ≅ Spin₆`** as functors on rings |
+| `SplitG2Spin.lean` | The homomorphism from the split `G₂` to the split `Spin₇` through the octonions: injective, and on vectors it is the action of `G₂` |
+| `MotivicEvaluation.lean` | The evaluations `SLₙ, Sp₂ₘ → 𝔸ⁿ ∖ 0` and `Spinₙ → {q = 1}` on the pointed motivic spaces, and identifications of pointed spaces up to isomorphism of all homotopy sheaves (`PiZigzag`) |
 | `MotivicStabilization.lean` | The stabilization `π_{a,b}(S^{p,q}) ⟶ π_{a-p,b-q}(𝟙)` of the motivic homotopy sheaves |
 | `MotivicSuspensionSet.lean` | The motivic homotopy sheaves of sets on maps of pointed spaces, and their `𝔾ₘ`-suspension in every degree `n ≥ 0`; in positive degree it is the suspension of the groups |
 | `MotivicSuspensionSetZero.lean` | The simplicial suspension on the motivic homotopy sheaves of sets in degree zero, `π_{0+w,w}(E) ⟶ π_{1+w,w}(E')`, through the exchange `Ω_{𝔾ₘ}^w Ω ⟶ Ω Ω_{𝔾ₘ}^w` and `π_0(Ω K) ≃ π_1(K)` |
@@ -817,7 +823,7 @@ What the Lean definitions of the atlases of groups are. What about them is not p
 
 ### The split groups as motivic spaces (SPEC §13.54)
 
-- **Lean.** `Interface/MotivicGroups.lean` names the spaces `MotSL`, `MotSp`, `MotSpin`, `MotG2`, `MotF4`, `MotE6`, `MotE7`, `MotE8` and the sheaf `KQSheaf` of Quillen K-theory; a value whose sheaf has a Lean form is stated on them. The stable $\operatorname{Spin}$, and most maps, have no statement (`research/lean-missing-statements.md`).
+- **Lean.** `Interface/MotivicGroups.lean` names the spaces `MotSL`, `MotSp`, `MotSpin`, `MotG2`, `MotF4`, `MotE6`, `MotE7`, `MotE8` and the sheaf `KQSheaf` of Quillen K-theory; a value whose sheaf has a Lean form is stated on them. So are the maps between split groups; their realizations and some sheaves have no statement (`research/lean-missing-statements.md`).
 
 ### The split spin groups (SPEC §13.56)
 

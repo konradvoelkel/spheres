@@ -10,8 +10,10 @@ homotopy groups `EtalePi` of the Bousfield–Kan completion (`BousfieldKan.lean`
 out of the sheaf of sets, the function `motivicComplexSet` (`ComplexRealizationSet.lean`);
 a map out of an unstable C₂ cell is a function, stated only as bijective, injective or surjective, and so are
 `fixed_points_c2su`, `fixed_points_c2sp`, `eval_c2su` and `eval_c2sp` (`c2SUFixed`, `c2SpFixed`, `c2EvalSU`, `c2EvalSp`,
-`EquivariantGroupsMaps.lean`) out of the groups with an involution, and `stab_msl`, `stab_msp` (`stabMotSL`, `stabMotSp`, `MotivicStableGroups.lean`)
-into the stable split groups; `complex_stable`
+`EquivariantGroupsMaps.lean`) out of the groups with an involution, and the maps out of the split groups
+(`Interface/MotivicGroups.lean`): `stab_msl`, `stab_msp`, `stab_mspin` into the stable groups, `msl_in_mspin`,
+`msp_in_mspin`, `mg2_in_mspin` into the spin groups, and `eval_msl`, `eval_msp`, `eval_mspin` onto a punctured affine
+space or a quadric, which the statement identifies with the motivic sphere; `complex_stable`
 and `c2_stable_realization` the real stable realizations `motivicComplexStable` and `motivicC2Stable`
 (`StableRealization.lean`, `StableC2Realization.lean`). No map is a placeholder: a rule of a map without a
 definition gets no statement.
@@ -236,8 +238,10 @@ def _own_statement(
     """The statement for a map whose Lean function takes the indices themselves and not the two cells."""
     if map_id in C2_GROUP_MAPS:
         f = _c2_group_map(mr, map_id, t, s, ctx)
-    elif map_id in STABLE_SPLIT_GROUPS:
-        f = _stable_split_group(mr, map_id, t, s, ctx)
+    elif map_id in STABLE_SPLIT_GROUPS | SPLIT_INCLUSIONS:
+        f = _split_group_map(mr, map_id, t, s, ctx)
+    elif map_id in SPLIT_EVALUATIONS:
+        return _split_evaluation(mr, map_id, t, s, ctx)
     elif (
         map_id == "fixed_points_c2_unstable"
         and mr.property == "split_surjective"
@@ -258,11 +262,15 @@ def map_statement(
         raise Unexpressible(
             f"index {ctx.fld} clashes with the base field", "name"
         )
-    one = fk == "exceptional" and re.fullmatch(r"n == (\d+) and (.+)", mr.where)
-    names, t, s = quantify(fk, one[2] if one else mr.where, ctx)
-    if one:  # a map out of one exceptional group: its number is no variable
+    one = (fk == "exceptional" or m.id in ONE_GROUP) and re.fullmatch(
+        r"n == (\d+)(?: and (.+))?", mr.where
+    )
+    names, t, s = quantify(fk, (one[2] or "") if one else mr.where, ctx)
+    if one:  # a map out of one group: its number is no variable
         names.remove("n")
         t["n"] = int(one[1])
+        # what makes a number of a group valid is no hypothesis on the other indices
+        ctx.hyps = [h for h in ctx.hyps if not re.search(r"\bn\b", h)]
     if MAPS.get((m.kind, fk), ("", None))[0] != tk:
         raise Unexpressible("the map's kinds do not match kinds.py", "map")
     own = _own_statement(mr, m.id, t, s, ctx)
@@ -371,22 +379,85 @@ def _source_cell(
     return a, comm
 
 
-# the inclusions into the stable split groups, functions on the sheaves of sets (Interface/MotivicGroups.lean): for
-# every a ≥ b, on the group levels too, where they are the underlying functions
-STABLE_SPLIT_GROUPS = {"stab_msl": "stabMotSL", "stab_msp": "stabMotSp"}
+# the maps out of the split groups, functions on the sheaves of sets (Interface/MotivicGroups.lean): for every
+# a ≥ b, on the group levels too; that they are the underlying functions of the homomorphisms there is not proved
+STABLE_SPLIT_GROUPS = {
+    "stab_msl": "stabMotSL",
+    "stab_msp": "stabMotSp",
+    "stab_mspin": "stabMotSpin",
+}
+SPLIT_INCLUSIONS = {
+    "msl_in_mspin": "motSLInSpin",
+    "msp_in_mspin": "motSpInSpin",
+    "mg2_in_mspin": "motG2InSpin",
+}
+# those out of one group only, whose Lean function does not take its number; the number must be this one
+ONE_GROUP = {"msp_in_mspin": 4, "mg2_in_mspin": 2}
 
 
-def _stable_split_group(
+def _split_group_map(
     mr: MapRule, map_id: str, t: dict[str, Ix], s: dict[str, Ix], ctx: Ctx
 ) -> str:
-    """`stabMotSL k n a b` or `stabMotSp k n a b`, π_{a,b}(G_n)(k) → π_{a,b}(G)(k)."""
+    """`stabMotSL k n a b` and the like, π_{a,b}(G_n)(k) → π_{a,b}(G)(k); `motSLInSpin k n a b` into Spin of rank 3n/2;
+    `motSpInSpin k a b` and `motG2InSpin k a b`."""
     if mr.property not in C2_PROPERTIES:
         raise Unexpressible(
             f"property {mr.property} of a map out of a sheaf of sets", "map"
         )
     k = need_field(ctx, "the motivic atlas")
+    a, b = (nexpr(i, ctx) for i in (s["a"], s["b"]))
+    if map_id in ONE_GROUP:
+        if t["n"] != ONE_GROUP[map_id]:
+            raise Unexpressible(f"{map_id} from the group {t['n']}", "map")
+        return f"{SPLIT_INCLUSIONS[map_id]} {k} {a} {b}{OMEGA}"
+    n = nexpr(t["n"], ctx)
+    if map_id in STABLE_SPLIT_GROUPS:
+        return f"{STABLE_SPLIT_GROUPS[map_id]} {k} {n} {a} {b}{OMEGA}"
+    # n = 2 or n = 4, into Spin of rank 3n/2 (kinds.RANKS), which is a part of the type of the map
+    return f"{SPLIT_INCLUSIONS[map_id]} {k} {n} {a} {b}{OMEGA * 2}"
+
+
+# the evaluations of the split groups: the Lean function and the base coordinate of the punctured affine space
+SPLIT_EVALUATIONS = {
+    "eval_msl": ("evalMotSL", "(⟨0, by omega⟩ : Fin {n})"),
+    "eval_msp": (
+        "evalMotSp",
+        "(.inl ⟨0, by omega⟩ : Fin ({n} / 2) ⊕ Fin ({n} / 2))",
+    ),
+    "eval_mspin": None,
+}
+
+
+def _split_evaluation(
+    mr: MapRule, map_id: str, t: dict[str, Ix], s: dict[str, Ix], ctx: Ctx
+) -> str:
+    """There is an identification `e` of the target of the Lean map, 𝔸ⁿ ∖ 0 or a quadric, with the motivic sphere
+    (`PiZigzag`, MotivicEvaluation.lean), and the map followed by `e` has the property. Any other identification
+    would do as well, because `e` is a bijection on the homotopy sheaves."""
+    k = need_field(ctx, "the motivic atlas")
     n, a, b = (nexpr(i, ctx) for i in (t["n"], s["a"], s["b"]))
-    return f"{STABLE_SPLIT_GROUPS[map_id]} {k} {n} {a} {b}{OMEGA}"
+    if map_id == "eval_mspin":
+        # the quadric of rank n is S^{n-1, n/2}; `n / 2` is not affine, so not from `affine`
+        p, q = nexpr(Z("n - 1"), ctx), f"({n} / 2)"
+        if mr.property != "split_surjective":
+            raise Unexpressible(f"property {mr.property} of {map_id}", "map")
+        return (
+            f"∃ e : PiZigzag (MotQuadric {k} {n} (by omega)) (MotSphere {k} {p} {q}), "
+            f"MotSpinEvalSplits {k} {n} {p} {q} {a} {b}{OMEGA * 2} e"
+        )
+    if mr.property not in C2_PROPERTIES:
+        raise Unexpressible(
+            f"property {mr.property} of a map out of a sheaf of sets", "map"
+        )
+    f, base = SPLIT_EVALUATIONS[map_id] or ("", "")
+    kind = "motivic_sl" if map_id == "eval_msl" else "motivic_sp"
+    target = _integers(affine("evaluation", kind, "motivic_unstable")[0])
+    p, q = (nexpr(target[i], ctx) for i in "pq")
+    composite = f"e.onSections {a} {b}{OMEGA} ∘ {f} {k} {n} {a} {b}{OMEGA * 2}"
+    return (
+        f"∃ e : PiZigzag (MotPunctured {k} {base.format(n=n)}) (MotSphere {k} {p} {q}), "
+        + PROPERTY[mr.property].format(f=composite)
+    )
 
 
 # the maps out of a C₂ group cell with a Lean function (EquivariantGroupsMaps.lean)

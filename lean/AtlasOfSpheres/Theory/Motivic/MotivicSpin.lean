@@ -21,8 +21,9 @@ TauCeti only, no `sorry`, no axioms beyond the standard three. For the atlas `mo
 ## What is not proved
 
 * That this functor is the simply connected Chevalley group scheme of type `B` or `D`, or a smooth
-  affine group scheme at all; that it is a double covering of the split `SOₙ`; the coincidences
-  `Spin₃ = SL₂`, `Spin₅ = Sp₄`, `Spin₆ = SL₄`.
+  affine group scheme at all; that it is a double covering of the split `SOₙ`. The coincidences
+  `Spin₃ = SL₂`, `Spin₅ = Sp₄` and `Spin₆ = SL₄` are proved in `SpinCoincidences.lean` and
+  `SpinCoincidenceSix.lean`.
 * Any homotopy sheaf.
 -/
 
