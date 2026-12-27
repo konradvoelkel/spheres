@@ -24,9 +24,8 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`ext-c2-groups.md`](ext-c2-groups.md) | the Adams spectral sequence over $C_2$ to stem 25, coweights −1 to 7: how the differentials are found, and the step from the last page to the groups, as numbered steps |
 | [`motivic-nilpotence.md`](motivic-nilpotence.md) | which torsion elements of the motivic stable stems are nilpotent: the line $s=2w$ over every field, a half-plane over ℂ, and counterexamples at every odd prime over ℂ and ℝ |
 | [`c2-lower-bounds-ko.md`](c2-lower-bounds-ko.md) | a proof of the lower bounds for $C_2$-equivariant stems that $ko_{C_2}$ sees, without the preprints that state them |
-| [`c2-unstable-splitting.md`](c2-unstable-splitting.md) | proofs of unstable $C_2$-groups from classical ones: few sign coordinates in the source, none in the target, or up to four more in the source in low stems |
+| [`c2-unstable-splitting.md`](c2-unstable-splitting.md) | proofs of unstable $C_2$-groups from classical ones: few sign coordinates in the source, none in the target, or up to four more in the source in low stems; from §16 on the targets up to $S^4$ through the group $S^3$, and single cells up to $S^6$ |
 | [`stunted-projective-groups.md`](stunted-projective-groups.md) | the 2-primary stable homotopy of stunted projective spaces in 18 places, and with it groups of $\operatorname{SO}(n)$ in degrees 30 to 36: orders by program, four extensions by hand |
-| [`c2-unstable-splitting.md`](c2-unstable-splitting.md) | proofs of the unstable $C_2$-groups that split into classical ones: few sign coordinates in the source, or none in the target |
 | [`nonzero-groups-odd-spheres.md`](nonzero-groups-odd-spheres.md) | a proof that $\pi_{n+k}(S^n)\neq0$ for $n\equiv3,5$ mod 8, $n>3$, $k\geq n$, without Theorem 1.5 of Mahowald 1982 |
 | [`tau-multiples.md`](tau-multiples.md) | differentials on τ-multiples; §9 has the proofs of the step to the sphere |
 | [`tau-extensions.md`](tau-extensions.md) | hidden extensions across τ; the ledger of arguments with proof trees |
