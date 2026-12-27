@@ -115,6 +115,56 @@ function groupValueHtml(v, where, c = null, used = null) {
       `:</span> ${h}`;
   return h;
 }
+
+// The same stem over ℂ, over ℝ and with an action of C₂, by weight: [atlas, base, heading].
+const THEORIES = [
+  ["motivic_stable", "C", "Over ℂ"],
+  ["motivic_stable", "R", "Over ℝ"],
+  ["c2_stable", "C2", "C₂-equivariant"],
+].filter(([aid]) => atlases[aid]);
+const theoryCells = new Map();
+for (const aid of new Set(THEORIES.map(([aid]) => aid)))
+  for (const pg of atlases[aid].pages)
+    for (const c of pg.cells) theoryCells.set(`${aid} ${c.source.s} ${c.source.w}`, { ...c, page: pg.key });
+const lastWeight = (aid) => Math.max(...atlases[aid].pages.flatMap((pg) => pg.cells.map((c) => c.source.w)));
+const THEORY_WEIGHTS = [...new Set(THEORIES.map(([aid]) => aid))].map((aid) => [aid, lastWeight(aid)]);
+/** One row per weight from 0 to the stem, neighbours with the same three entries in one row. Empty where no group is known. */
+function otherTheoriesHtml(k) {
+  const rows = [];
+  for (let w = 0; w <= k; w++) {
+    const cells = THEORIES.map(([aid, base]) => {
+      const c = theoryCells.get(`${aid} ${k} ${w}`);
+      const v = c && cellValues(c, [base], BASE_LOC)[0];
+      if (!v || v.x.status === "open_unknown" || v.key === "Q") return null;
+      return { html: groupValueHtml(v, `stem page ${aid}`, c), url: cellUrl(aid, c.page, c.target || {}, c.source) };
+    });
+    if (cells.every((x) => !x)) continue;
+    const same = cells.map((x) => x?.html ?? "").join("|");
+    const last = rows.at(-1);
+    if (last && last.same === same && last.to === w - 1) last.to = w;
+    else rows.push({ from: w, to: w, same, cells });
+  }
+  if (!rows.length) return "";
+  const value = (x) =>
+    !x ? '<td class="legend">not in the atlas</td>' : `<td>${x.html.includes("<a ") ? x.html : `<a href="${x.url}">${x.html}</a>`}</td>`;
+  return (
+    `<h2 id="other-theories">Stem ${k} in other theories</h2><p>There a sphere has a weight beside its dimension: over a field it counts the ` +
+    "circles G<sub>m</sub>, with an action of C<sub>2</sub> the coordinates that change their sign. " +
+    `Over ℂ and in weight 0 stands the classical stem (<a href="${itemUrl("levine_weight_zero")}">Levine</a>). A value links its cell in the grid; ` +
+    "for several weights in one row it is the first." +
+    (THEORY_WEIGHTS.some(([, w]) => w < k)
+      ? ` The grids end at weight ${THEORY_WEIGHTS.map(([aid, w]) => `${w} (${atlasTag(aid)})`).join(" and ")}.`
+      : "") +
+    "</p>\n" +
+    '<div class="tablewrap"><table class="groups"><thead><tr><th scope="col">Weight</th>' +
+    THEORIES.map(([aid, , head]) => `<th scope="col"><a href="${atlasPath(aid)}">${head}</a></th>`).join("") +
+    "</tr></thead><tbody>" +
+    rows
+      .map((x) => `<tr><th scope="row">${x.from === x.to ? x.from : `${x.from} to ${x.to}`}</th>${x.cells.map(value).join("")}</tr>`)
+      .join("") +
+    "</tbody></table></div>\n"
+  );
+}
 /** Status, verification (as the item has it, so that its date and checker show), proved in Lean for this very value. */
 function groupStatusHtml(a, c, v) {
   const [, it] = kindOf(valueItem(v.cand));
@@ -558,6 +608,7 @@ for (const [k, c] of STEM_CELLS) {
       `${table}\n` +
       "</tbody></table></div>\n" +
       `${elementsHtml(k)}${whyHtml(a.id, c.source)}${stemEntriesHtml(k)}\n${adamsHtml(k, vals.some((v) => leanOf(a, c, v.cand).lq))}` +
+      otherTheoriesHtml(k) +
       (uRows
         ? `<h2 id="unstable">The unstable groups of stem ${k}</h2><p>π<sub>n+${k}</sub>(S<sup>n</sup>) on the ` +
           "spheres the classical unstable atlas has, up to the stable range; each links its row on the sphere's " +

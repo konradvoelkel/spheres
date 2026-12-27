@@ -1095,3 +1095,14 @@ test("an open group with a settled bound says both (SPEC §2.3.3)", async ({ pag
   const status = page.locator("#drawer dt", { hasText: /^Status$/ }).locator("xpath=following-sibling::dd[1]");
   await expect(status).toContainText("open / unknown; its order is concluded here from the sources cited");
 });
+
+test("the page of a stem has the same stem over ℂ, over ℝ and with C₂, by weight", async ({ page }) => {
+  await page.goto("/classical-stable/stem/3/");
+  const rows = page.locator("#other-theories ~ .tablewrap").first().locator("tbody tr");
+  await expect(rows).toHaveCount(4); // the weights 0 to 3, all different
+  await expect(rows.last().locator("td")).toHaveCount(3);
+  await expect(rows.first().locator("td a").first()).toHaveAttribute("href", /^\/motivic-stable\/#cell=/);
+  await page.goto("/classical-stable/stem/60/"); // equal weights in one row, and where the grids end
+  await expect(page.locator("#other-theories ~ .tablewrap").first()).toContainText("1 to 18");
+  await expect(page.locator("#other-theories + p")).toContainText("The grids end at weight 18");
+});

@@ -6,6 +6,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 ## Unreleased
 
 - **The data files give the groups as numbers**: rank, invariant factors and order where the whole group is known, and a mark on values from recent preprints whose proofs were not checked. New: [one table of all cells](https://spheres.konradvoelkel.com/data/cells.csv) as CSV.
+- **A stem in other theories**: the page of each stable stem lists the same stem over ℂ, over ℝ and with an action of $C_2$, weight by weight.
 - **What rests on a work**: the page of each work says how many cells show a value that cites it, by atlas, and how many of them cite nothing else.
 - **"Go to a group"** on the home page, below the grid: type `pi_23(S^9)`, `20-stem`, `pi_7(SU(3))` or `pi_{3,2}(S^{2,1})` and the cell opens. Where the atlas has no such group, a sentence says why.
 - **The Adams spectral sequence of the $C_2$-equivariant sphere at 2** is on [Over C₂](https://spheres.konradvoelkel.com/ext/c2/) for coweights $-1$ to $7$ and stems to 25: a differential or a reason against one for every class, the last page, and the groups it leaves possible. Fifteen groups in the stems 14 to 22 are new in the atlas. The step to the groups is our own argument, not refereed (`research/ext-c2-groups.md`).

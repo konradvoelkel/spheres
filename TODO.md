@@ -195,7 +195,6 @@ over finite fields until after v1.0.
 
 ### Ideas, undecided (study of 2026-12-23)
 
-- [ ] A stem's page answers "why": links to the notes about the stem, and one line for each other theory (ℂ, ℝ, $C_2$). The generators are in.
 - [ ] A measured error rate: draw 100 shown values at random; a second reader sees only the cell and the locator; publish the sample and the rate on `/about/`.
 - [ ] `/data/cells.json`: a field for "proved in Lean" (the site build decides which cells count, `web/site/grid-data.mjs`).
 - [ ] `v1.0.0` as a promise: addresses and cell names stay, a changed value leaves a dated trace, the data files of each release can be downloaded. This would not need the DOI; Konrad decides what the number means.

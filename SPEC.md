@@ -877,7 +877,7 @@ be read without JavaScript, few pinned dependencies.
 | `/<atlas-path>/e/<id>/` | **canonical entry page**: statement, value, sketch, citations with locators, techniques, implications, verification, Lean, "cite this" (BibTeX and stable address), dataset version |
 | `/<atlas-path>/f/<id>/`, `/t/<id>/`, `/r/<id>/` | a family with its conditions and cells; a table; a rule |
 | `/<atlas-path>/t/<id>/lean/` | a table's Lean statements, one per value (§5.5) |
-| `/classical-unstable/s/<n>/`, `/classical-stable/stem/<k>/` | what the atlas knows of one sphere, of one stem |
+| `/classical-unstable/s/<n>/`, `/classical-stable/stem/<k>/` | what the atlas knows of one sphere, of one stem; a stem's page also has the same stem over ℂ, over ℝ and with an action of $C_2$, by weight from 0 to the stem |
 | `/maps/`, `/maps/<id>/` | the maps between atlases and the exact sequences; per map its example, map rules and sources (§13.50) |
 | `/open/`, `/open/groups/`, `/open/<atlas-path>/`, `/open/solved/` | open problems (§13.4, §13.13, §13.22); the groups not determined, together and by atlas; the settled problems |
 | `/first-unknown-stable-stem/` | §13.45 |
