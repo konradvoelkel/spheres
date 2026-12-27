@@ -17,9 +17,9 @@ twice a class of filtration $`6`, a hidden extension.
 * `stableStem_23`: the whole stem, with the odd part as a hypothesis.
 * `exists_model_stem23Two`: the hypotheses do not contradict each other.
 
-*The deduction.* Let $`z` generate the image of $`J`. The $`e`-invariant splits off a cyclic group of
-order $`16`. There is an element $`x` such that $`4x` has filtration exactly $`9`. All multiples of
-$`4z` have filtration at least $`11`, so $`4x` is not one of them, and the complement has an
+*The deduction.* Let $`z` generate the image of $`J`. The $`e`-invariant splits off a cyclic group
+of order $`16`. There is an element $`x` such that $`4x` has filtration exactly $`9`. All multiples
+of $`4z` have filtration at least $`11`, so $`4x` is not one of them, and the complement has an
 element of order $`8`.
 
 ## References
@@ -36,8 +36,8 @@ namespace AtlasOfSpheres.Conditional
 
 open TauCeti ConvergingStem StemTable
 
-/-- The lists for the stem $`23`. All lines are lines of the table; the target of the second double is
-from print. The rows for $`S \to S/2` are those with a named target. -/
+/-- The lists for the stem $`23`. All lines are lines of the table; the target of the second double
+is from print. The rows for $`S \to S/2` are those with a named target. -/
 def table23 : StemTable where
   stem := 23
   rows := [(4, .permanent), (5, .permanent), (6, .permanent), (7, .supports 2), (8, .supports 2),
@@ -103,7 +103,7 @@ structure Stem23Two (G : Type*) [AddCommGroup G] where
   e : map.X.Group →+ ZMod 16
   /-- *It is not zero on $`8z`* (standard). -/
   e_top : e (8 • z) ≠ 0
-  /-- An element of filtration $`5`. -/
+  /-- An element on $`h_2g`, in filtration $`5`. The filtration is not needed. -/
   x : map.X.Group
   /-- An element on the product of $`h_0` with the class of $`x`. -/
   y : map.X.Group

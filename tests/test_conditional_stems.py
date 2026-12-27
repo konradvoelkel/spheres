@@ -1315,6 +1315,7 @@ J_STEMS = {
     51: ([], [], [], set(), 25),
     63: ([], [], [], set(), 26),
     67: ([(5, 9993, "permanent")], [], [], {(5, 1)}, 33),
+    71: ([], [], [3], set(), 33),
     79: (
         [(5, 9997, "supports 3"), (9, 9000, "hit 4")],
         [(5, 4)],
@@ -1343,9 +1344,10 @@ J_STEMS = {
     ),
 }
 
-# doubles of the table that are not in the list: a line without a target, which only says that the
-# jump is large, and a double whose target is hit
-NO_DOUBLES = {79: {(3, 7), (8, 1)}}
+# doubles of the table that are not in the list: lines without a target, which only say that the
+# jump is large, a double that is a hypothesis of its own, and a double whose target is hit
+J_FILES = {71: "TwoPrimary71"}
+NO_DOUBLES = {71: {(3, 6), (4, 2)}, 79: {(3, 7), (8, 1)}}
 
 
 @pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
@@ -1355,7 +1357,8 @@ def test_the_lists_with_the_image_of_j_are_in_the_data_set(n: int) -> None:
     stem, two = data_set()
     own, above, printed, more, start = J_STEMS[n]
     text = (
-        ROOT / "lean/AtlasOfSpheres/Theory/Conditional/JStems.lean"
+        ROOT
+        / f"lean/AtlasOfSpheres/Theory/Conditional/{J_FILES.get(n, 'JStems')}.lean"
     ).read_text(encoding="utf-8")
     block = text[text.index(f"def jTable{n} ") :].split("\n\n")[0]
     rows = Counter(
@@ -1489,6 +1492,12 @@ def test_the_whole_stems_have_the_statements_of_the_entries() -> None:
         assert conclusion(text, f"stableStem_{n}") == conclusion(
             tables, f"iwx_stable_stems_20_90.k{n} :"
         )
+    text = (folder / "Theory/Conditional/TwoPrimary71.lean").read_text(
+        encoding="utf-8"
+    )
+    assert conclusion(text, "stableStem_71") == conclusion(
+        entries, "classical_stable_pi_71_lwx :"
+    )
     top = (folder / "Theory/Conditional/TopCellStems.lean").read_text(
         encoding="utf-8"
     )
@@ -1516,7 +1525,7 @@ DATA_FIELDS = set(
         E_eq EM_eq raises finite_A finite_B finite_C finite_M finite_M' finite_S finite_S'
         finite_T finite_two finite_106 finite_107 finite_M_106 L U W f p r t x η η' raises_L
         finite_L finite_N finite_T_94 finite_92 finite_93 finite_95
-        P Q R θ θ' w x' z bracket β ν finite_105 δ d v a α ε theta""",
+        P Q R θ θ' w x' z bracket β ν finite_105 δ d v a α ε theta b""",
     )
 )
 
@@ -1603,6 +1612,7 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         ("TwoPrimary101.lean", ["Stem101Two"]),
         ("TwoPrimary23.lean", ["Stem23Two"]),
         ("TwoPrimary45.lean", ["Stem45Two"]),
+        ("TwoPrimary71.lean", ["Stem71Two"]),
     ]:
         shown = {
             x.split("#")[1]

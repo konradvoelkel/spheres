@@ -15,14 +15,14 @@ hypothesis the tower of the image of $`J` does not count, and one more tower is 
   image of $`J` begins, and that they are right for a group.
 * `JTable.exists_addEquiv`: *the image of $`J` splits off*, with the order of the complement.
 * `JTable.nonempty_addEquiv`: *the group* is
-  $`((\mathbb{Z}/2)^r \oplus \mathbb{Z}/2^{h + 1}) \oplus \mathbb{Z}/2^k`, for $`h` doubles in one tower
-  outside the image of $`J`, which has order $`2^k`.
+  $`((\mathbb{Z}/2)^r \oplus \mathbb{Z}/2^{h + 1}) \oplus \mathbb{Z}/2^k`, for $`h` doubles in one
+  tower outside the image of $`J`, which has order $`2^k`.
 
 ## Generality
 
-Any stem, any lists; the prime is $`2`. Of the $`e`-invariant only this is used: it is a homomorphism
-to a cyclic group of the right order and not zero on the element of the highest filtration. That it
-is injective on the image of $`J` is proved (`JTable.e_injective`).
+Any stem, any lists; the prime is $`2`. Of the $`e`-invariant only this is used: it is a
+homomorphism to a cyclic group of the right order and not zero on the element of the highest
+filtration. That it is injective on the image of $`J` is proved (`JTable.e_injective`).
 
 ## References
 
@@ -85,8 +85,8 @@ theorem eq_zero_of_top {G C : Type*} [AddCommGroup G] [AddCommGroup C] {e : G �
   rw [map_zsmul, ← addOrderOf_dvd_iff_zsmul_eq_zero, hez] at hy0
   rwa [← addOrderOf_dvd_iff_zsmul_eq_zero, ho]
 
-/-- *A tower that fills a stage of the filtration.* A homomorphism that is not zero on the elements of
-the last filtration is injective on the stage.
+/-- *A tower that fills a stage of the filtration.* A homomorphism that is not zero on the elements
+of the last filtration is injective on the stage.
 
 Proof: let $`z` be the element at the bottom. Then $`2^{n + 1}z` is in the last filtration and not
 zero, so `eq_zero_of_top` applies. -/
@@ -257,8 +257,8 @@ lemma bijective_e (h : T.SoundJ) (H : T.Splitting G) : Function.Bijective
   exact (Nat.bijective_iff_injective_and_card _).2
     ⟨hinj, (card_stage h H).trans (Nat.card_zmod _).symm⟩
 
-/-- *The kernel of the $`e`-invariant*: a complement of the image of $`J`, its order, and a bound for
-the number of its multiples of $`2`. -/
+/-- *The kernel of the $`e`-invariant*: a complement of the image of $`J`, its order, and a bound
+for the number of its multiples of $`2`. -/
 lemma complement (h : T.SoundJ) (H : T.Splitting G) {n m : ℕ}
     (hn : T.permanents = n + T.length) (hm : T.permanents = T.lifted + (m + (T.length - 1))) :
     Nonempty (H.S.Group ≃+ H.e.ker × ZMod (2 ^ T.length)) ∧ Nat.card H.e.ker = 2 ^ n ∧
@@ -276,8 +276,8 @@ lemma complement (h : T.SoundJ) (H : T.Splitting G) {n m : ℕ}
     rw [card_multiples_congr f, card_multiples_prod, h5, pow_add] at h4
     exact Nat.le_of_mul_le_mul_right h4 (by positivity)
 
-/-- *The image of $`J` splits off*, and the order of the complement is known. Here $`m` is the number
-of the classes outside the image of $`J` and the listed filtrations. -/
+/-- *The image of $`J` splits off*, and the order of the complement is known. Here $`m` is the
+number of the classes outside the image of $`J` and the listed filtrations. -/
 theorem exists_addEquiv (h : T.SoundJ) {n m : ℕ} (hn : T.permanents = n + T.length)
     (hm : T.permanents = T.lifted + (m + (T.length - 1))) (H : T.Splitting G) :
     ∃ (K : Type) (_ : AddCommGroup K), Nonempty (G ≃+ K × ZMod (2 ^ T.length)) ∧

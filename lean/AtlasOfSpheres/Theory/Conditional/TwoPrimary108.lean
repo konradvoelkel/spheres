@@ -261,8 +261,8 @@ end Stem108Two
 
 /-! ## The prime 3 -/
 
-/-- (P3) *Print.* The class $`\beta_2\beta_{6/3}` in filtration $`4` is a product of permanent cycles,
-so its $`d_9` is zero. The table alone would allow a $`d_9` onto $`(107, 13)`. -/
+/-- (P3) *Print.* The class $`\beta_2\beta_{6/3}` in filtration $`4` is a product of permanent
+cycles, so its $`d_9` is zero. The table alone would allow a $`d_9` onto $`(107, 13)`. -/
 def D9Zero (E : StemSpectralSequence) : Prop := E.diff 9 (108, 4) (107, 13) = 0
 
 /-- *The stem $`108` at $`3` on all late pages*: $`3` in filtration $`4`. -/

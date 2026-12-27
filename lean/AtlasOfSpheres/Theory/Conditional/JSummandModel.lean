@@ -69,15 +69,19 @@ def jTower {T : JTable} {cs : List (List ℤ × ℤ)} {j : Fin cs.length} (h : T
     rw [hs k hk] at h2
     exact_mod_cast h2
 
-/-- *The hypotheses hold in a model.* -/
-theorem exists_model {T : JTable} {cs : List (List ℤ × ℤ)} {j : Fin cs.length}
-    (h : T.ChainsFit cs j) : Nonempty (T.Hypotheses (Model cs)) := by
+/-- *The hypotheses hold in a model*, whose group is that of the chains with its filtration. -/
+theorem exists_model_group {T : JTable} {cs : List (List ℤ × ℤ)} {j : Fin cs.length}
+    (h : T.ChainsFit cs j) : ∃ (H : T.Hypotheses (Model cs)) (f : Model cs ≃+ H.S.Group),
+      ∀ s x, f x ∈ (filtration H.finite_S).stage s ↔ x ∈ h.filt.stage s := by
   have len : cs[j].1.length = T.length := by rw [h.image, List.length_map, List.length_range]
-  obtain ⟨H, hH⟩ : ∃ H : T.toTopCellTable.Hypotheses (Model cs),
+  obtain ⟨H, f, hf, e, he, ⟨t⟩⟩ : ∃ (H : T.toTopCellTable.Hypotheses (Model cs))
+      (f : Model cs ≃+ H.S.Group),
+      (∀ s x, f x ∈ (filtration H.finite_S).stage s ↔ x ∈ h.filt.stage s) ∧
       ∃ e : H.S.Group →+ ZMod (2 ^ T.length),
         (∀ y ∈ (filtration H.finite_S).stage T.start, e y = 0 → y = 0) ∧
           Nonempty ((filtration H.finite_S).Tower T.steps) := by
-    refine ⟨TopCellTable.modelHypotheses h.toChainsFit,
+    refine ⟨TopCellTable.modelHypotheses h.toChainsFit, AddEquiv.refl _,
+      fun _ _ ↦ h.stage_iff T.stem,
       (ZMod.ringEquivCongr (congrArg (2 ^ ·) len)).toAddEquiv.toAddMonoidHom.comp
         (Pi.evalAddMonoidHom (fun c : Fin cs.length ↦ ZMod (2 ^ cs[c].1.length)) j), ?_, ⟨?_⟩⟩
     swap
@@ -91,13 +95,18 @@ theorem exists_model {T : JTable} {cs : List (List ℤ × ℤ)} {j : Fin cs.leng
     · have h2 := h1 c
       rw [h.below_start c hc] at h2
       exact (ZMod.val_eq_zero _).1 (Nat.eq_zero_of_dvd_of_lt h2 (ZMod.val_lt _))
-  obtain ⟨e, he, ⟨t⟩⟩ := hH
   exact ⟨{
     toLifts := H.toLifts
     e := e
     e_top := fun y hy ↦ he y ((filtration H.finite_S).antitone (by have := h.length_pos; lia) hy)
     jTower := t
-    tower := H.tower }⟩
+    tower := H.tower }, f, hf⟩
+
+/-- *The hypotheses hold in a model.* -/
+theorem exists_model {T : JTable} {cs : List (List ℤ × ℤ)} {j : Fin cs.length}
+    (h : T.ChainsFit cs j) : Nonempty (T.Hypotheses (Model cs)) :=
+  let ⟨H, _⟩ := exists_model_group h
+  ⟨H⟩
 
 end JTable
 

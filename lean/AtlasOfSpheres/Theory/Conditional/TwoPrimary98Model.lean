@@ -5,8 +5,8 @@ import AtlasOfSpheres.Theory.Conditional.TwoPrimary98
 # Models for the stem 98 at 2
 
 * `table98Seven_undecided`, `table98Eight_undecided`: *in each of the two cases the hypotheses hold
-  in a model of exponent $`2` and in a model with an element of order $`4`.* So they do not contradict
-  each other, and they do not decide the group.
+  in a model of exponent $`2` and in a model with an element of order $`4`.* So they do not
+  contradict each other, and they do not decide the group.
 
 In the models with an element of order $`4` twice the element on $`h_2x_{95,7}`, in the filtration
 $`8`, is an element on the class that $`M_1h_2` does not hit, in the filtration $`15` or $`14`.

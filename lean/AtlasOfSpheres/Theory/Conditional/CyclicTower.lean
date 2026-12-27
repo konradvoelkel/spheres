@@ -138,7 +138,8 @@ def IsTower (L : List (ℤ × ℤ)) : Prop :=
 instance (L : List (ℤ × ℤ)) : Decidable (IsTower L) :=
   inferInstanceAs (Decidable (List.IsChain _ L))
 
-/-- *A tower of $`h` steps: $`2^hz_0` is in no higher filtration than the last row says.* The rows are linked: each begins where the one before it ends, and the doubles of the
+/-- *A tower of $`h` steps: $`2^hz_0` is in no higher filtration than the last row says.* The rows
+are linked: each begins where the one before it ends, and the doubles of the
 elements above its source lie above its target.
 
 Proof: $`2^kz_0` has the class of $`z_k`, by induction. The two differ by an element of
