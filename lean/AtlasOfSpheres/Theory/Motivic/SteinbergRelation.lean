@@ -13,12 +13,13 @@ $`\alpha \in G(\mathbb{G}_m \times \mathbb{G}_m)` that is trivial on both axes i
 point $`(a, b)` with $`a + b = 1`* (`SteinbergRelation`). The properties are
 
 * `MayerVietoris G P`: for two opens that cover, classes that agree on the intersection glue, and
-  there is a natural boundary from `G` of the intersection to `P` whose fibre over the base point
-  consists of the products of classes on the two opens;
+  there is a natural boundary from `G` of the intersection to `P`, trivial on classes from the first
+  open, such that a class with trivial boundary is a product of classes on the two opens;
 * `LineInvariant G P`: every class over $`U \times \mathbb{A}^1` comes from `U`.
 
 `MotivicSteinberg.lean` proves both for $`G = \pi_{n+1}(Z(-))` and $`P = \pi_n(Z(-))`, for every
-motivically fibrant space `Z`, so there the relation has no hypotheses left.
+motivically fibrant space `Z` (with $`Z(U)` replaced by the isomorphic `Map(y U, Z)`), so there the
+relation has no hypotheses left.
 
 ## The argument
 
@@ -56,8 +57,8 @@ variable {S : Scheme.{u}}
 
 /-- *Mayer–Vietoris* for a presheaf of groups `G` and a presheaf of sets `P`, on the distinguished
 squares of two open subschemes: a natural boundary `d` from `G` of the intersection to `P` of the
-whole, exact as far as the argument needs it, and gluing. For $`G = \pi_{n+1}` and $`P = \pi_n` of a
-fibrant space it is `SPsh.mayerVietoris`. -/
+whole, exact as far as the argument needs it, and gluing. For $`G = \pi_{n+1}` and $`P = \pi_n` of
+the maps from representables to a fibrant space it is `SPsh.mayerVietoris`. -/
 structure MayerVietoris (G : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) (P : (SmFtSite S)ᵒᵖ ⥤ Type u) where
   /-- The boundary, from the intersection to the whole. -/
   d (D : SmFtSite.DistSquare S) [IsOpenImmersion D.p.hom.left] : G.obj (op D.W) → P.obj (op D.X)
@@ -172,7 +173,8 @@ and a class on $`e \neq 0`*.
 
 Proof: the boundary of the class for the cover of `X` by $`f \neq 0` and $`eg \neq 0` becomes
 trivial over $`e \neq 0`, where the class extends to the first open, so it is trivial. Then the
-class is a product, and the second factor glues over $`e \neq 0`. -/
+class is a product $`v \cdot t`, and $`v^{-1}` times the class agrees with $`t` where both are
+defined, so the two glue over $`e \neq 0`. -/
 lemma MayerVietoris.exists_mul (hM : MayerVietoris G P) (X : SmFtSite S) (e f g : Fun X)
     (h : ∃ a b, a * f + b * (e * g) = 1) (hP : Function.Injective (P.map (awayι X e).op))
     (α : G.obj (op (away (away X e) (pull (awayι X e) f)))) :
@@ -444,7 +446,8 @@ theorem steinbergRelation (hM : MayerVietoris G P) (hL : LineInvariant G P) :
       rw [map_map, map_map, comp_vPt a _ _ _ _ _ k₁ (pull_comp _ _ _).symm (by simp),
         comp_vPt b _ _ _ _ _ k₂ (by rw [← pull_comp, ← hab, map_sub, map_one]) (by simp),
         hβ V _ _ hs.unit hs'.unit k₁ hs.unit_spec (by rw [IsUnit.unit_spec]; ring),
-        hβ' V _ _ hs'.unit hs.unit k₂ hs'.unit_spec (by rw [IsUnit.unit_spec]; ring), map_map, gmPt_gmSwap])
+        hβ' V _ _ hs'.unit hs.unit k₂ hs'.unit_spec (by rw [IsUnit.unit_spec]; ring), map_map,
+        gmPt_gmSwap])
   -- the class on the line at a point where `1 - t` is invertible
   have ev (a : Fun U) (ha : IsUnit (1 + a * (-1))) :
       G.map (affPt (S := S) (n := PUnit.{u + 1}) fun _ ↦ a).op δ = G.map (vPt a (-1) ha).op β := by

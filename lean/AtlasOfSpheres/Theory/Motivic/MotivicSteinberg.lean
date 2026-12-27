@@ -20,15 +20,17 @@ space:
   (`SPsh.IsMotivicFibrant.isWeakHomotopyEquivalence_hoPushoutπ`);
 * `SPsh.lineInvariant`.
 
-The model structure gives descent and invariance only for representatives of the site; the file
-carries them over to all objects.
+Fibrancy is defined by lifting against generating maps over representatives of the site. The file
+carries descent for two opens, and the surjectivity of
+$`\pi_n(Z(U)) \to \pi_n(Z(U \times \mathbb{A}^1))`, over to all objects.
 
 ## What is not proved
 
-For $`n = 0` and all `Z` the theorem says that the suspension of
+On paper, for $`n = 0` and all `Z` the theorem says that the suspension of
 $`(\mathbb{A}^1 \smallsetminus \{0, 1\})_+ \to \mathbb{G}_m \wedge \mathbb{G}_m`,
 $`a \mapsto (a, 1 - a)`, is null in the pointed motivic homotopy category, the form in which Hoyois
-states it. This translation is not in Lean.
+states it. This translation is not in Lean. It also uses that the fibrant spaces of this library are
+those of the motivic model structure, which is not formalized.
 
 ## Generality
 
@@ -62,8 +64,8 @@ variable {W : SPsh S}
 
 /-- Whether maps to `W` see the comparison map of a square as a weak equivalence depends only on the
 isomorphism class of the square. -/
-lemma isWeakHomotopyEquivalence_hoPushoutπ_of_iso {D D' : SmFtSite.DistSquare S} (f : SquareMap D D')
-    [IsIso f.fX]
+lemma isWeakHomotopyEquivalence_hoPushoutπ_of_iso {D D' : SmFtSite.DistSquare S}
+    (f : SquareMap D D') [IsIso f.fX]
     [IsIso f.fU] [IsIso f.fV] [IsIso f.fW]
     (h : IsWeakHomotopyEquivalence ((maps W).map (hoPushoutπ D').op)) :
     IsWeakHomotopyEquivalence ((maps W).map (hoPushoutπ D).op) := by

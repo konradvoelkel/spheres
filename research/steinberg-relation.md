@@ -10,9 +10,11 @@
 
 *Why this is the theorem.* For fibrant $Z$ we have $[\Sigma(X_+),Z]=\pi_1(Z(X))$, and $[\Sigma(\mathbb G_m\wedge\mathbb G_m),Z]$ is the subgroup of the $\alpha\in\pi_1(Z(\mathbb G_m^2))$ that are trivial on both axes. It is the whole subgroup, and injects, because the axes split off after one suspension. So the statement for $n=0$ and all $Z$ says that $\Sigma\,\mathrm{st}$ induces the trivial map on $[-,Z]$ for all $Z$, that is, that it is null. This translation is not in Lean yet. It also uses that the library's fibrant spaces are those of the literature, which is not formalized. Hoyois proves a little more: already the Zariski localization makes $\Sigma\,\mathrm{st}$ null.
 
+This covers quasi-compact separated $S$. The general case follows on paper by base change from $\operatorname{Spec}\mathbb Z$, where $\mathrm{st}$ is already defined.
+
 **What it adds.** In `MilnorWitt.lean` the relation $[a][1-a]=0$ is one of the four relations by which $K^{MW}_*$ is *defined* there. Here nothing of the kind is assumed: $K^{MW}$ does not occur, and the relation is about maps of spaces. No circle.
 
-**The base point.** With $\mathbb A^1\smallsetminus\{0,1\}$ in place of $(\mathbb A^1\smallsetminus\{0,1\})_+$ the statement is weaker and gives no relation between symbols; Hoyois (p. 1) says that Hu and Kriz prove only that one, and cites Druzhinin, arXiv 1809.00087v3. In v6, 1.2.2, Druzhinin withdraws these doubts and credits Hu and Kriz with the original proof. They do not write out how the point over $a=0$ is joined to the base point; the lines that do it lie in their $V$. In our form the added base point is there: $\pi_{n+1}(Z(X))$ is taken at the base point of $Z$, and $\alpha$ at $(a,1-a)$ is compared with 1, not with a constant.
+**The base point.** With $\mathbb A^1\smallsetminus\{0,1\}$ in place of $(\mathbb A^1\smallsetminus\{0,1\})_+$ the statement is weaker and gives only that $[a][1-a]$ does not depend on $a$, not that it is 0; Hoyois (p. 1) says that Hu and Kriz prove only that one, and cites Druzhinin, arXiv 1809.00087v3. In v6, 1.2.2, Druzhinin withdraws these doubts and credits Hu and Kriz with the original proof. They do not write out how the point over $a=0$ is joined to the base point; the lines that do it lie in their $V$. In our form the added base point is there: $\pi_{n+1}(Z(X))$ is taken at the base point of $Z$, and $\alpha$ at $(a,1-a)$ is compared with 1, not with a constant.
 
 ## 2. The argument
 
@@ -31,20 +33,20 @@ It follows Hoyois, but without the blow-up and without a suspension: only gluing
 
 *The equations, checked by hand.* $V$: $y-1=xz$. For $(a,1-a,-1)$: $-a=-a$, and $y=1-a\neq0$. For $(0,1,z)$: $0=0$, $y=1$. For $(x,1,0)$: $0=0$, $y=1$. $W$: $x-1=yz$. For $(a,1-a,-1)$: $a-1=-(1-a)$, and $x=a\ne0$.
 
-*In Lean* step 1 is `MayerVietoris.exists_mul` (parts 1 and 2, for any two functions) and `exists_extension`, step 3 is `steinbergRelation`. Both $T'$ are described by the maps into them, so no isomorphism of schemes is written down, and maps are compared on coordinates (`AffinePoints.lean`), over every base at once.
+*In Lean* step 1 is `injective_map_plane` (the injectivity in part 1), `MayerVietoris.exists_mul` (the rest of part 1, and part 2, for functions $e,f,g$ such that $f$ and $eg$ generate the unit ideal) and `exists_extension` (part 3). Step 2 (by `gmSwap`) and step 3 are in `Steinberg.steinbergRelation`. Both $T'$ are described by the maps into them, so no isomorphism of schemes is written down, and maps are compared on coordinates (`AffinePoints.lean`), over every base at once.
 
 ## 3. The two inputs
 
 | Name | What it says | Proof in Lean |
 |---|---|---|
-| `MayerVietoris G P` | for two opens that cover: a natural boundary $G(V\cap W)\to P(V\cup W)$, trivial on classes from the first open; a class with trivial boundary is a product; classes that agree on the intersection glue | `SPsh.mayerVietoris`. The comparison map of the homotopy pushout is one of the localizing maps, and maps out of the homotopy pushout are a pullback along a Kan fibration (`MotivicMayerVietoris.lean`, `KanComplex/MayerVietoris.lean`) |
+| `MayerVietoris G P` | for two opens that cover: a natural boundary $G(V\cap W)\to P(V\cup W)$, trivial on classes from the first open; a class with trivial boundary is a product; classes that agree on the intersection glue | `SPsh.mayerVietoris`. On representatives of the site the comparison map of the homotopy pushout is one of the localizing maps, so maps to $Z$ see it as a weak equivalence (`isWeakHomotopyEquivalence_map_of_lift`, `MotivicFibrantCoproduct.lean`); `MotivicSteinberg.lean` carries this over to all squares of two opens. Maps out of the homotopy pushout are a pullback along a Kan fibration (`isPullback_hoPushout`, `MotivicFibrantCriterion.lean`), and that has the boundary (`KanComplex/MayerVietoris.lean`, `MotivicMayerVietoris.lean`) |
 | `LineInvariant G P` | every class over $U\times\mathbb A^1$ comes from $U$ | `SPsh.lineInvariant`, by the same lemma (`isWeakHomotopyEquivalence_map_of_lift`) |
 
-They hold for $G=\pi_{n+1}(Z(-))$ and $P=\pi_n(Z(-))$ for every fibrant $Z$. Neither mentions the Steinberg relation, $\mathbb G_m$ or Lemma 2 of Hu and Kriz; step 1 takes the place of that lemma.
+They hold for $G=\pi_{n+1}(Z(-))$ and $P=\pi_n(Z(-))$ for every fibrant $Z$; in Lean first for the isomorphic presheaf $V\mapsto\mathrm{Map}(yV,Z)$. Neither mentions the Steinberg relation, $\mathbb G_m$ or Lemma 2 of Hu and Kriz; step 1 takes the place of that lemma.
 
 ## 4. What is left
 
-1. *The translation* of §1 to $\Sigma\,\mathrm{st}$, for our library's model structure.
+1. *The translation* of §1 to $\Sigma\,\mathrm{st}$, for the motivic homotopy category; the library has the fibrant objects but not the model structure.
 2. *The symbols* $[a][1-a]=0$ in $\pi_1$ of a fibrant replacement of $S^1\wedge\mathbb G_m\wedge\mathbb G_m$, from the theorem for that one $Z$.
 3. That the library's fibrant spaces are those of the literature. This is open for the whole motivic part, not only here.
 

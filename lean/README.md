@@ -435,7 +435,7 @@ Bousfield–Kan completion. Every other folder may import this one; it imports n
 | `PointedLoopsExchange.lean` | The exchange `[K, [L, X]] ⟶ [L, [K, X]]` of internal homs in a braided monoidal closed category, and with the boundary of the interval for pointed simplicial sets |
 | `MappingPath.lean` | The mapping path fibration of a weak homotopy equivalence |
 | `WeakEquivalencePi.lean` | Weak homotopy equivalences of Kan complexes are injective on homotopy groups |
-| `WeakEquivalenceBijective.lean` | They are bijective, in every degree |
+| `WeakEquivalenceBijective.lean` | Weak homotopy equivalences of Kan complexes are bijective on homotopy groups, in every degree |
 | `CodiscreteLine.lean` | The simplicial set of all maps `[n] → ℤ`, and the subcomplex of the line, both contractible |
 | `CircleClassifying.lean` | The simplicial abelian group `Bℤ`, its cover, and the anodyne map `S¹ ⟶ Bℤ` |
 | `MappingObject.lean` | Simplicial mapping objects in a closed category over simplicial sets |
@@ -528,7 +528,7 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `MotivicWeakComparison.lean` | Two maps out of a fibrant replacement `R` of `A` that agree on `A`: if one is an objectwise weak equivalence, so is the other |
 | `MotivicFibrantCoproduct.lean` | A motivically fibrant presheaf takes finite disjoint unions to products, up to weak equivalence |
 | `AffinePoints.lean` | Maps to basic opens, affine spaces and `𝔾ₘ × 𝔾ₘ`, written by coordinates |
-| `MotivicMayerVietoris.lean` | The Mayer–Vietoris sequence of a distinguished square, for the homotopy groups of the values of a presheaf that satisfies descent for it |
+| `MotivicMayerVietoris.lean` | The boundary, exactness at the corner and gluing of the Mayer–Vietoris sequence of a distinguished square, for the homotopy groups of the values of a presheaf that satisfies descent for it |
 | `SteinbergRelation.lean` | The Steinberg relation for a presheaf of groups, from Mayer–Vietoris for two opens and invariance under `𝔸¹` |
 | `MotivicSteinberg.lean` | **The Steinberg relation** for every pointed motivically fibrant space `Z` over a quasi-compact separated base: a class in `π_{n+1}(Z(𝔾ₘ × 𝔾ₘ))` that is trivial on both axes is trivial at `(a, b)` with `a + b = 1` (`MotSpaceFtOn.steinbergRelation`; [`research/steinberg-relation.md`](../research/steinberg-relation.md)) |
 | `ComponentsPresheaf.lean` | The product `V ↦ ∏_c R(V_c)` over the connected components, over a field |

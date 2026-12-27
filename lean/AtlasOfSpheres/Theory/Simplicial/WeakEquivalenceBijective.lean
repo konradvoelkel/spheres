@@ -8,8 +8,9 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 A weak homotopy equivalence of Kan complexes (TauCeti's notion, through maps to Kan complexes) is a
 bijection on $`\pi_n` for every `n` and every base point of the source (`bijective_π_map`).
-`WeakEquivalencePi.lean` has injectivity in positive degrees; here are degree 0 and surjectivity,
-from the same factorization into a section and a trivial fibration.
+`WeakEquivalencePi.lean` has injectivity in positive degrees; here are degree 0, from the
+bijection on connected components, and surjectivity, from the same factorization into a section and
+a trivial fibration.
 
 ## Generality
 
