@@ -355,6 +355,7 @@ import AtlasOfSpheres.Exceptional.Tables
 import AtlasOfSpheres.Maps
 import AtlasOfSpheres.MotivicExceptional.Entries
 import AtlasOfSpheres.MotivicExceptional.Families
+import AtlasOfSpheres.MotivicSL.Entries
 import AtlasOfSpheres.MotivicSL.Families
 import AtlasOfSpheres.MotivicSL.Rules
 import AtlasOfSpheres.MotivicSp.Families

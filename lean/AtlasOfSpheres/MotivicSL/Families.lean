@@ -471,4 +471,14 @@ theorem msl_third_unstable_wm2_7_mod_8 (k : Type*) [Field k] [CharZero k] (hac :
   sorry
 -- ATLAS-STUB-END: msl_third_unstable_wm2_7_mod_8
 
+-- ATLAS-STUB-BEGIN: msl_3_pi4_high  sha256:70aa2b89d4d57b7c
+/-- Atlas family `msl_3_pi4_high`: $`\pi_4(\operatorname{SL}_3)` in weights $`\geq8`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_3_pi4_high/). -/
+theorem msl_3_pi4_high (k : Type*) [Field k] [CharZero k] (b : ℤ) (h : b ≥ 8) (h1 : 0 ≤ 4 + b) :
+    AbSheaf.Iso (UnstablePi k (MotSL k 3) (Int.toNat (4 + b)) b.toNat) (ZeroSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_3_pi4_high
+
 end AtlasOfSpheres.MotivicSL

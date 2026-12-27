@@ -50,3 +50,35 @@ Under (Q̄):
 
 - π_4(F_4) and π_3(F_4) in weight 0; π_4(G_2) at the prime 3.
 - π_4 of Spin_7 and Spin_9 at the prime 3; away from 3 it is π_4(S^{7,4}) ⊕ π_4(F_4) (*proofs* §12).
+
+## 5. At the prime 3: π_4(G_2), π_4(Spin_7) and π_4(Spin_9)
+
+Written in one session on 2026-12-27 and gone through by a second one, which supplied the steps marked (*) and the value of Spin_7 in the weights 1 and 2; the first has read these. Under (Q̄), so W[1/2] = 0, unless another field is named. π_4(S^{3,2}) and the second stem of S^{7,4} are those of [`motivic-groups-small-rank.md`](motivic-groups-small-rank.md).
+
+**G_2 with 2 inverted.** Let V = G_2/SL_2; V → S^{6,3} has the fibre SL_3/SL_2 = S^{5,3}. The composite S^{5,3} → ΩS^{6,3} → SL_3 → S^{5,3} has degree ±2 (§3), so with 2 inverted ∂ : ΩS^{6,3} → S^{5,3} has a section s, and (x,v) ↦ s(x)·v is an equivalence S^{5,3} × ΩV → ΩS^{6,3}. All spaces are simply connected or groups, so localization inverts 2 on their homotopy sheaves (Asok–Bachmann–Hopkins, Theorem 2.1.25) (*). The cofibre of S^{5,3} → ΩS^{6,3} is 3-connected with the lowest sheaf K^MW_6, and it is S^{5,3}₊∧ΩV; so V[1/2] is 4-connected and π_5(V)[1/2] = K^MW_6[1/2] (*). From SL_2 → G_2 → V:
+
+K^MW_{6−b}[1/2] –∂→ π_4(SL_2)_{−b}[1/2] → π_4(G_2)_{−b}[1/2] → 0.
+
+π_4(SL_2)_{−b}[1/2] = K_{6−b}/15 ⊕ K_{5−b}/3 ⊕ K_{2−b}/3. ∂ is given by the image of 1, an element of the weight 6 contraction, which is Z/15 = π_10(S³). S^{11,6} → V[1/2] realizes to a generator of π_11(V(C))[1/2], which goes onto Z/15, as π_10(G_2) = 0. So
+
+**π_4(G_2)_{−b}[1/2] = K_{5−b}/3 ⊕ K_{2−b}/3**, and with §2, since π_4(G_2)[1/3] is killed by a power of 2, integrally for b ≥ 1
+
+| b | π_4(G_2)_{−b} | over C |
+|---|---|---|
+| 1 | K_6/2 ⊕ [K_4/2 ǀ K_3/2] ⊕ K_4/3 ⊕ K_1/3 | |
+| 2 | K_5/2 ⊕ [K_3/2 ǀ K_2/2] ⊕ K_3/3 ⊕ Z/3 | π_6(G_2) = Z/3 |
+| 3 | K_4/2 ⊕ [K_2/2 ǀ K_1/2] ⊕ K_2/3 | π_7 = 0 |
+| 4 | K_3/2 ⊕ K_1/2 ⊕ Z/2 ⊕ K_1/3 | π_8 = Z/2 |
+| 5 | K_2/2 ⊕ Z/2 ⊕ μ_3 | π_9 = Z/6 |
+| 6 | K_1/2 | π_10 = 0 |
+| 7 | Z/2 | torsion of π_11 = Z ⊕ Z/2 |
+| ≥ 8 | 0 | |
+
+The rows b ≥ 6 hold over every field of characteristic 0 (*): with 2 inverted the (−1)-part is W ⊗ (π_4(S³) ⊕ π_5(S^{11}))[1/2] = 0 ([`motivic-groups-odd-primes.md`](motivic-groups-odd-primes.md), §4), and the (+1)-part embeds in the value over k(i), where the argument above applies.
+
+**Spin_7 and Spin_9.** Spin_9/Spin_7 = S^{15,8} is 6-connected, so both have the same π_4. *With 2 inverted* (*): Spin_{2n+1}/Spin_{2n−1} is S^{4n−1,2n} in this range, for n ≥ 4 6-connected; so π_4(Spin_7)[1/2] = π_4(Spin_∞)[1/2] = H^{3,4}[1/2], the layer of K^Q_5 of even weight. So the 3-part is H^{3−b,4−b}, divisible, and 0 for b ≥ 3. In G_2 → Spin_7 → S^{7,4} it is the extension 0 → K_{2−b}/3 → H –3→ H → 0, not split.
+*Integrally* (*). Let P_b = π_4(S^{7,4})_{−b} modulo K_{6−b}/3, an extension of GW^{4−b}_{5−b} by K_{6−b}/8. The map φ : Q_7 → Spin_7 of `motivic-groups-proofs.md` §9 kills K_{6−b}/3, as H has no torsion constant in weight 6, and composed with Spin_7 → Q_7 it is ±3. With π_4(Spin_7)_{−b} = π_4(F_4)_{−b} ⊕ M, φ gives P_b → M. Away from 3 it is an isomorphism. At 3 it is a map H → M over ±3 on H; on H[3] = K_{2−b}/3 it is an endomorphism of K_{2−b}/3, so 0 or an isomorphism, and 0 would split M → H. So it is an isomorphism there, and P_b → M is one. Hence for all b ≥ 1
+
+**π_4(Spin_7)_{−b} = π_4(Spin_9)_{−b} = (K_{6−b}/8 . GW^{4−b}_{5−b}) ⊕ π_4(F_4)_{−b}.**
+
+Over C, b = 3 to 6: no torsion, (Z/2)², (Z/2)², Z/8, as π_7 to π_10 of Spin(7).

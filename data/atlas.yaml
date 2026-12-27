@@ -7981,6 +7981,74 @@ rules:
           (ms p. 11, footnote 2); this is the published proof for finite fields, so the base includes them
     verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'consequence drawn by the atlas from the cited fiber sequence'}
     added: 2026-12-04
+  - id: hopf_split_s_4_2
+    atlas: motivic_unstable
+    title: '$\pi_{a,b}(S^{4,2})$ splits'
+    kind: direct_sum
+    where: p == 4 and q == 2 and a - b >= 2
+    summands:
+      - target:
+          p: 7
+          q: 4
+        source:
+          a: a
+          b: b
+      - target:
+          p: 3
+          q: 2
+        source:
+          a: a - 1
+          b: b
+    base:
+      id: perfect_field
+    status: proved
+    statement: '$\pi_{a,b}(S^{4,2})\cong\pi_{a,b}(S^{7,4})\oplus\pi_{a-1,b}(S^{3,2})$ for $a-b\geq2$. It is the motivic form of $\pi_i(S^4)\cong\pi_i(S^7)\oplus\pi_{i-1}(S^3)$ (`hopf_splitting_s4_s8`).'
+    sketch: 'In the fibre sequence $S^{3,2}\to S^{7,4}\to S^{4,2}$ the boundary $\Omega S^{4,2}\to S^{3,2}$ and the suspension $S^{3,2}\to\Omega S^{4,2}$ are isomorphisms on $\pi_1$, since $S^{7,4}$ is $2$-connected. So their composite has a unit of $\mathrm{GW}(k)$ as its degree and is an equivalence, and the long exact sequence splits. The proof: `research/motivic-groups-small-rank.md`, §6.'
+    techniques:
+      - id: hopf_fiber_sequences
+        role: primary
+    citations:
+      - ref: AsokPersonalCommunication2026
+        locator: point 1
+        note: 'the fibre sequence A²∖0 → A⁴∖0 → (P¹)^∧2; the first map is null-homotopic, which gives the splitting'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The splitting is stated by Asok in the e-mail cited, which calls it classical; no written source is known to us. The proof in the sketch is our own; no mathematician has read it.'
+    added: '2026-12-27'
+
+  - id: hopf_split_s_8_4
+    atlas: motivic_unstable
+    title: '$\pi_{a,b}(S^{8,4})$ in low degrees'
+    kind: direct_sum
+    where: p == 8 and q == 4 and a - b >= 4 and a - b <= 6
+    summands:
+      - target:
+          p: 7
+          q: 4
+        source:
+          a: a - 1
+          b: b
+    base:
+      id: char0_field
+    status: proved
+    statement: '$\pi_{a,b}(S^{8,4})\cong\pi_{a-1,b}(S^{7,4})$ for $4\leq a-b\leq6$. In all degrees $\pi_{a,b}(S^{8,4})\cong\pi_{a,b}(S^{15,8})\oplus\pi_{a-1,b}(S^{7,4})$, and $S^{15,8}$ is $6$-connected. It is the motivic form of $\pi_i(S^8)\cong\pi_i(S^{15})\oplus\pi_{i-1}(S^7)$ (`hopf_splitting_s4_s8`).'
+    sketch: 'In the fibre sequence $Q_7\to\operatorname{Spin}_9/\operatorname{Spin}_7=Q_{15}\to\operatorname{Spin}_9/\operatorname{Spin}_8=Q_8$ the boundary $\Omega S^{8,4}\to S^{7,4}$ and the suspension are isomorphisms on $\pi_3$, so their composite is an equivalence. The proof: `research/motivic-groups-small-rank.md`, §1 and §6.'
+    techniques:
+      - id: hopf_fiber_sequences
+        role: primary
+    citations:
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: Theorem 2.13 (arXiv 1807.03365v1)
+        note: Spin_9/Spin_7 = Q_15, Zariski-locally trivial
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The conclusion is our own; no source states it. The argument was written in one session of Claude and gone through in another; no mathematician has read it.'
+    added: '2026-12-27'
+
   - id: classical_vanishing
     atlas: classical_unstable
     title: Spheres are highly connected
@@ -16356,6 +16424,255 @@ families:
       date: '2026-12-26'
       note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Bachmann–Hopkins (arXiv v3); Asok–Hoyois–Wendt III (arXiv v1); Mimura 1967 (scan of the journal). Used in the arXiv version, and not compared with a published one: Asok–Bachmann–Hopkins, Asok–Hoyois–Wendt III. The argument was written in one session and gone through step by step in another. The proof: `research/motivic-groups-proofs.md`.'
     added: '2026-12-26'
+  - id: mspin_7_9_pi4_low
+    atlas: motivic_spin
+    title: '$\pi_4(\operatorname{Spin}_7)[1/3]$ and $\pi_4(\operatorname{Spin}_9)[1/3]$ in weights $1$ to $3$'
+    params:
+      - n
+      - b
+    where: (n == 7 or n == 9) and b >= 1 and b <= 3
+    target:
+      n: n
+    source:
+      a: 4 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_{@{6-b}}/8\mathbin{.}\GWsh^{@{4-b}}_{@{5-b}})\oplus\KM_{@{7-b}}/2\oplus(\KM_{@{5-b}}/2\mathbin{.}\KM_{@{4-b}}/2)'
+      plain: 'K^M_@{6-b}/8 . GW^@{4-b}_@{5-b} + K^M_@{7-b}/2 + K^M_@{5-b}/2 . K^M_@{4-b}/2'
+    statement: 'For $n=7,9$ and $1\leq b\leq3$: $\pi_{4+b,b}(\operatorname{Spin}_n)[1/3]\cong\pi_{4+b,b}(S^{7,4})[1/3]\oplus\pi_{4+b,b}(F_4)$. The first summand is an extension of $\GWsh^{4-b}_{5-b}[1/3]$ by $\KM_{6-b}/8$, the second is $\KM_{7-b}/2$ and a non-split extension of $\KM_{4-b}/2$ by $\KM_{5-b}/2$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Away from $3$ the map $x\mapsto(y\mapsto xyx^{-1})$ on unit split octonions splits $G_2\to\operatorname{Spin}_7\to Q_7\simeq S^{7,4}$, and $\operatorname{Spin}_9/\operatorname{Spin}_7=Q_{15}$ is $6$-connected. So $\pi_4(\operatorname{Spin}_9)=\pi_4(\operatorname{Spin}_7)=\pi_4(S^{7,4})\oplus\pi_4(G_2)$ away from $3$; the first is the first stem of $S^{7,4}$, the second is `mexc_g2_pi4_low`. The proof: `research/motivic-groups-proofs.md`, §9 and §12, and `research/motivic-groups-exceptional-lower.md`, §2.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: p1_freudenthal
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+      - ref: Isaksen2004Etale
+        locator: 'Theorem 2.6 and Corollary 2.7 (arXiv math/0106158v2)'
+        note: 'étale realization on the A¹-homotopy category; we use the form relative to the field'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
+    added: '2026-12-27'
+    localization:
+      kind: inversion
+      at:
+        - 3
+
+  - id: mspin_7_9_pi4_weight_4
+    atlas: motivic_spin
+    title: '$\pi_{8,4}(\operatorname{Spin}_7)[1/3]$ and $\pi_{8,4}(\operatorname{Spin}_9)[1/3]$'
+    params:
+      - n
+    where: (n == 7 or n == 9)
+    target:
+      n: n
+    source:
+      a: 8
+      b: 4
+    base:
+      id: char0_field
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_2/8\mathbin{.}\GWsh^{0}_{1})\oplus(\KM_3/2\mathbin{.}\KM_1/2\mathbin{.}\mathbb{Z}/2)'
+      plain: 'K^M_2/8 . GW^0_1 + K^M_3/2 . K^M_1/2 . Z/2'
+    statement: 'For $n=7,9$: $\pi_{8,4}(\operatorname{Spin}_n)[1/3]\cong\pi_{8,4}(S^{7,4})[1/3]\oplus\pi_{8,4}(F_4)$, the direct sum of an extension of $\GWsh^0_1$ by $\KM_2/8$ and a sheaf with the layers $\KM_3/2$, $\KM_1/2$, $\mathbb{Z}/2$. Here $k$ has characteristic $0$.'
+    sketch: 'Away from $3$ the map $x\mapsto(y\mapsto xyx^{-1})$ on unit split octonions splits $G_2\to\operatorname{Spin}_7\to Q_7\simeq S^{7,4}$, and $\operatorname{Spin}_9/\operatorname{Spin}_7=Q_{15}$ is $6$-connected. So $\pi_4(\operatorname{Spin}_9)=\pi_4(\operatorname{Spin}_7)=\pi_4(S^{7,4})\oplus\pi_4(G_2)$ away from $3$; the first is the first stem of $S^{7,4}$, the second is `mexc_g2_pi4_weight_4`. The proof: `research/motivic-groups-proofs.md`, §9 and §12.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: p1_freudenthal
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+      - ref: Isaksen2004Etale
+        locator: 'Theorem 2.6 and Corollary 2.7 (arXiv math/0106158v2)'
+        note: 'étale realization on the A¹-homotopy category; we use the form relative to the field'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-proofs.md`.'
+    added: '2026-12-27'
+    localization:
+      kind: inversion
+      at:
+        - 3
+
+  - id: mspin_7_9_pi4_weight_5
+    atlas: motivic_spin
+    title: '$\pi_{9,5}(\operatorname{Spin}_7)[1/3]$ and $\pi_{9,5}(\operatorname{Spin}_9)[1/3]$'
+    params:
+      - n
+    where: (n == 7 or n == 9)
+    target:
+      n: n
+    source:
+      a: 9
+      b: 5
+    base:
+      id: char0_field
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_1/8\mathbin{.}\GWsh^{3}_{0})\oplus\KM_2/2\oplus\mathbb{Z}/2'
+      plain: 'K^M_1/8 . GW^3_0 + K^M_2/2 + Z/2'
+    statement: 'For $n=7,9$: $\pi_{9,5}(\operatorname{Spin}_n)[1/3]\cong\pi_{9,5}(S^{7,4})[1/3]\oplus\pi_{9,5}(F_4)$, the direct sum of an extension of $\GWsh^{-1}_0=\GWsh^3_0=\mathbb{Z}/2$ by $\KM_1/8$, and $\KM_2/2\oplus\mathbb{Z}/2$. Here $k$ has characteristic $0$.'
+    sketch: 'Away from $3$ the map $x\mapsto(y\mapsto xyx^{-1})$ on unit split octonions splits $G_2\to\operatorname{Spin}_7\to Q_7\simeq S^{7,4}$, and $\operatorname{Spin}_9/\operatorname{Spin}_7=Q_{15}$ is $6$-connected. So $\pi_4(\operatorname{Spin}_9)=\pi_4(\operatorname{Spin}_7)=\pi_4(S^{7,4})\oplus\pi_4(G_2)$ away from $3$; the first is the first stem of $S^{7,4}$, the second is `mexc_g2_pi4_weight_5`. The proof: `research/motivic-groups-proofs.md`, §9 and §12.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: p1_freudenthal
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+      - ref: Isaksen2004Etale
+        locator: 'Theorem 2.6 and Corollary 2.7 (arXiv math/0106158v2)'
+        note: 'étale realization on the A¹-homotopy category; we use the form relative to the field'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-proofs.md`.'
+    added: '2026-12-27'
+    localization:
+      kind: inversion
+      at:
+        - 3
+
+  - id: mspin_7_9_pi4_weight_6
+    atlas: motivic_spin
+    title: '$\pi_{10,6}(\operatorname{Spin}_7)[1/3]$ and $\pi_{10,6}(\operatorname{Spin}_9)[1/3]$'
+    params:
+      - n
+    where: (n == 7 or n == 9)
+    target:
+      n: n
+    source:
+      a: 10
+      b: 6
+    base:
+      id: char0_field
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbb{Z}/8\oplus\KM_1/2'
+      plain: 'Z/8 + K^M_1/2'
+    statement: 'For $n=7,9$: $\pi_{10,6}(\operatorname{Spin}_n)[1/3]\cong\pi_{10,6}(S^{7,4})[1/3]\oplus\pi_{10,6}(F_4)$, the direct sum of $\mathbb{Z}/8\oplus\KM_1/2$. Here $k$ has characteristic $0$.'
+    sketch: 'Away from $3$ the map $x\mapsto(y\mapsto xyx^{-1})$ on unit split octonions splits $G_2\to\operatorname{Spin}_7\to Q_7\simeq S^{7,4}$, and $\operatorname{Spin}_9/\operatorname{Spin}_7=Q_{15}$ is $6$-connected. So $\pi_4(\operatorname{Spin}_9)=\pi_4(\operatorname{Spin}_7)=\pi_4(S^{7,4})\oplus\pi_4(G_2)$ away from $3$; the first is the first stem of $S^{7,4}$, the second is `mexc_g2_pi4_weight_6`. The proof: `research/motivic-groups-proofs.md`, §9 and §12.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: p1_freudenthal
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+      - ref: Isaksen2004Etale
+        locator: 'Theorem 2.6 and Corollary 2.7 (arXiv math/0106158v2)'
+        note: 'étale realization on the A¹-homotopy category; we use the form relative to the field'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-proofs.md`.'
+    added: '2026-12-27'
+    localization:
+      kind: inversion
+      at:
+        - 3
+
   - id: mspin_7_9_pi4_weight_7
     atlas: motivic_spin
     title: $\pi_{11,7}$ of $\operatorname{Spin}_7$ and $\operatorname{Spin}_9$ is $\mathbb{Z}/2$
@@ -16647,6 +16964,61 @@ families:
       date: '2026-12-26'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-metastable.md`.'
     added: '2026-12-26'
+
+  - id: msl_3_pi4_high
+    atlas: motivic_sl
+    title: '$\pi_4(\operatorname{SL}_3)$ in weights $\geq8$'
+    params:
+      - b
+    where: b >= 8
+    target:
+      n: 3
+    source:
+      a: 4 + b
+      b: b
+    base:
+      id: char0_field
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '0'
+      plain: '0'
+    statement: 'For $b\geq8$: $\pi_{4+b,b}(\operatorname{SL}_3)=0$. Here $k$ has characteristic $0$.'
+    sketch: 'The second stem of $S^{7,4}$ is stable: $S^{7,4}\to S^{15,8}\to S^{8,4}$ splits $\Omega S^{8,4}$. So the argument for $\operatorname{SL}_n$, $n\geq4$, holds for $n=3$: $\operatorname{SL}/\operatorname{SL}_3$ has the cells $S^{7,4}$, $S^{9,5}$, $S^{11,6}$, $S^{13,7}$, and the stable sheaves $\mathbf{K}^{\mathrm{Q}}$ do the rest. The proof: `research/motivic-groups-small-rank.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: AsokFasel2014Spheres
+        locator: 'Corollary 3.11 and Theorem 3.14 (v3, pp. 17, 20)'
+        note: 'the image of the next sphere and Suslin’s map'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    added: '2026-12-27'
+
   - id: msl_third_unstable_nu2
     atlas: motivic_sl
     title: $\pi_{2n+6,n+5}(\operatorname{SL}_n)$, $n\equiv0,1\pmod4$
@@ -21650,6 +22022,7 @@ families:
       note: >-
         Theorem C read on the page image of p. 3 and in the text layer; $h=0$ on $\W$ and the comparison with $\mathbb{C}$ are the atlas's. Proofs not read.
     added: '2026-12-22'
+
   - id: pi2_s1_gm_odd_summands
     atlas: motivic_unstable
     title: '$\pi_{2+m,m}$ of $S^{i+1,i}$, odd $i$: summands'
@@ -51151,6 +51524,73 @@ entries:
       status: none
     added: '2026-12-27'
 
+  - id: pi_4_s_3_2_weight_1
+    atlas: motivic_unstable
+    title: '$\pi_{5,1}(S^{3,2})$'
+    target:
+      p: 3
+      q: 2
+    source:
+      a: 5
+      b: 1
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbf{I}^{6}\oplus\KM_{5}/15\oplus\KM_{4}/3\oplus(\KM_{3}/2\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/12))\oplus\mathbb{Z}/2'
+      plain: 'I^6 + K^M_5/15 + K^M_4/3 + K^M_3/2 . K^M_2/2 . K^M_1/12 + Z/2'
+    statement: '$\pi_{5,1}(S^{3,2})$ is the direct sum of $\mathbf{I}^{6}$, $\KM_{5}/15$, $\KM_{4}/3$, a sheaf with the layers $\KM_{3}/2$, $\KM_{2}/2$, $\KM_{1}/12$ from the bottom and $\mathbb{Z}/2$. Over $\mathbb{C}$ it is $\mathbb{Z}/2=\pi_5(S^3)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The second stem of $S^{7,4}$ is stable: $S^{7,4}\to S^{15,8}\to S^{8,4}$ splits $\Omega S^{8,4}$. So the argument for $\operatorname{Sp}_{2m}$, $m\geq2$, holds for $\operatorname{Sp}_2=\operatorname{SL}_2$: $\operatorname{Sp}/\operatorname{Sp}_2$ has the cells $S^{7,4}$ and $S^{11,6}$, the second attached by $\pm3\nu$, and the sheaves $\GWsh^i_j$ of $\operatorname{Sp}$ do the rest. The proof: `research/motivic-groups-small-rank.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: symplectic_fiber_sequences
+        role: contributory
+      - id: hermitian_k_theory
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
   - id: pi_3_s_3_2_weight_2
     atlas: motivic_unstable
     title: '$\pi_{5,2}(S^{3,2})$'
@@ -51284,6 +51724,73 @@ entries:
         - a1_homotopy_sheaf
         - complex_realization
     added: '2026-12-04'
+  - id: pi_4_s_3_2_weight_2
+    atlas: motivic_unstable
+    title: '$\pi_{6,2}(S^{3,2})$'
+    target:
+      p: 3
+      q: 2
+    source:
+      a: 6
+      b: 2
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbf{I}^{5}\oplus\KM_{4}/15\oplus\KM_{3}/3\oplus(\KM_{2}/2\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/12'
+      plain: 'I^5 + K^M_4/15 + K^M_3/3 + K^M_2/2 . K^M_1/2 + Z/12'
+    statement: '$\pi_{6,2}(S^{3,2})$ is the direct sum of $\mathbf{I}^{5}$, $\KM_{4}/15$, $\KM_{3}/3$, a sheaf with the layers $\KM_{2}/2$, $\KM_{1}/2$ from the bottom and $\mathbb{Z}/12$. Over $\mathbb{C}$ it is $\mathbb{Z}/12=\pi_6(S^3)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The second stem of $S^{7,4}$ is stable: $S^{7,4}\to S^{15,8}\to S^{8,4}$ splits $\Omega S^{8,4}$. So the argument for $\operatorname{Sp}_{2m}$, $m\geq2$, holds for $\operatorname{Sp}_2=\operatorname{SL}_2$: $\operatorname{Sp}/\operatorname{Sp}_2$ has the cells $S^{7,4}$ and $S^{11,6}$, the second attached by $\pm3\nu$, and the sheaves $\GWsh^i_j$ of $\operatorname{Sp}$ do the rest. The proof: `research/motivic-groups-small-rank.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: symplectic_fiber_sequences
+        role: contributory
+      - id: hermitian_k_theory
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
   - id: pi_3_s_3_2_weight_3
     atlas: motivic_unstable
     title: '$\pi_{6,3}(S^{3,2})$'
@@ -51445,6 +51952,73 @@ entries:
     lean: {status: none}
     added: '2026-12-06'
     localization: {kind: completion, at: 3, note: 'the 3-primary part; the rest is 2-primary torsion'}
+  - id: pi_4_s_3_2_weight_3
+    atlas: motivic_unstable
+    title: '$\pi_{7,3}(S^{3,2})$'
+    target:
+      p: 3
+      q: 2
+    source:
+      a: 7
+      b: 3
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbf{I}^{4}\oplus\KM_{3}/15\oplus\KM_{2}/3\oplus\KM_{1}/2\oplus\mathbb{Z}/2'
+      plain: 'I^4 + K^M_3/15 + K^M_2/3 + K^M_1/2 + Z/2'
+    statement: '$\pi_{7,3}(S^{3,2})$ is the direct sum of $\mathbf{I}^{4}$, $\KM_{3}/15$, $\KM_{2}/3$, $\KM_{1}/2$ and $\mathbb{Z}/2$. Over $\mathbb{C}$ it is $\mathbb{Z}/2=\pi_7(S^3)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The second stem of $S^{7,4}$ is stable: $S^{7,4}\to S^{15,8}\to S^{8,4}$ splits $\Omega S^{8,4}$. So the argument for $\operatorname{Sp}_{2m}$, $m\geq2$, holds for $\operatorname{Sp}_2=\operatorname{SL}_2$: $\operatorname{Sp}/\operatorname{Sp}_2$ has the cells $S^{7,4}$ and $S^{11,6}$, the second attached by $\pm3\nu$, and the sheaves $\GWsh^i_j$ of $\operatorname{Sp}$ do the rest. The proof: `research/motivic-groups-small-rank.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: symplectic_fiber_sequences
+        role: contributory
+      - id: hermitian_k_theory
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
   - id: pi_3_s_3_2_weight_4
     atlas: motivic_unstable
     title: $\pi_{7,4}(S^{3,2})$
@@ -51492,6 +52066,73 @@ entries:
       status: none
     added: '2026-12-26'
 
+  - id: pi_4_s_3_2_weight_4
+    atlas: motivic_unstable
+    title: '$\pi_{8,4}(S^{3,2})$'
+    target:
+      p: 3
+      q: 2
+    source:
+      a: 8
+      b: 4
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbf{I}^{3}\oplus\KM_{2}/15\oplus\KM_{1}/3\oplus\mathbb{Z}/2'
+      plain: 'I^3 + K^M_2/15 + K^M_1/3 + Z/2'
+    statement: '$\pi_{8,4}(S^{3,2})$ is the direct sum of $\mathbf{I}^{3}$, $\KM_{2}/15$, $\KM_{1}/3$ and $\mathbb{Z}/2$. Over $\mathbb{C}$ it is $\mathbb{Z}/2=\pi_8(S^3)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The second stem of $S^{7,4}$ is stable: $S^{7,4}\to S^{15,8}\to S^{8,4}$ splits $\Omega S^{8,4}$. So the argument for $\operatorname{Sp}_{2m}$, $m\geq2$, holds for $\operatorname{Sp}_2=\operatorname{SL}_2$: $\operatorname{Sp}/\operatorname{Sp}_2$ has the cells $S^{7,4}$ and $S^{11,6}$, the second attached by $\pm3\nu$, and the sheaves $\GWsh^i_j$ of $\operatorname{Sp}$ do the rest. The proof: `research/motivic-groups-small-rank.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: symplectic_fiber_sequences
+        role: contributory
+      - id: hermitian_k_theory
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
   - id: pi_3_s_3_2_weight_5
     atlas: motivic_unstable
     title: $\pi_{8,5}(S^{3,2})$
@@ -51538,6 +52179,73 @@ entries:
     lean:
       status: none
     added: '2026-12-26'
+  - id: pi_4_s_3_2_weight_5
+    atlas: motivic_unstable
+    title: '$\pi_{9,5}(S^{3,2})$'
+    target:
+      p: 3
+      q: 2
+    source:
+      a: 9
+      b: 5
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbf{I}^{2}\oplus\KM_{1}/15\oplus\mu_{3}'
+      plain: 'I^2 + K^M_1/15 + mu_3'
+    statement: '$\pi_{9,5}(S^{3,2})$ is the direct sum of $\mathbf{I}^{2}$, $\KM_{1}/15$ and $\mu_{3}$. Over $\mathbb{C}$ it is $\mathbb{Z}/3=\pi_9(S^3)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The second stem of $S^{7,4}$ is stable: $S^{7,4}\to S^{15,8}\to S^{8,4}$ splits $\Omega S^{8,4}$. So the argument for $\operatorname{Sp}_{2m}$, $m\geq2$, holds for $\operatorname{Sp}_2=\operatorname{SL}_2$: $\operatorname{Sp}/\operatorname{Sp}_2$ has the cells $S^{7,4}$ and $S^{11,6}$, the second attached by $\pm3\nu$, and the sheaves $\GWsh^i_j$ of $\operatorname{Sp}$ do the rest. The proof: `research/motivic-groups-small-rank.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: symplectic_fiber_sequences
+        role: contributory
+      - id: hermitian_k_theory
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
   - id: pi_3_s_3_2_weight_6
     atlas: motivic_unstable
     title: $\pi_{9,6}(S^{3,2})=\mathbb{Z}/3$
@@ -51584,6 +52292,62 @@ entries:
     lean:
       status: none
     added: '2026-12-26'
+
+  - id: pi_4_s_3_2_weight_6
+    atlas: motivic_unstable
+    title: '$\pi_{10,6}(S^{3,2})$'
+    target:
+      p: 3
+      q: 2
+    source:
+      a: 10
+      b: 6
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbf{I}^{1}\oplus\mathbb{Z}/15'
+      plain: 'I^1 + Z/15'
+    statement: '$\pi_{10,6}(S^{3,2})$ is the direct sum of $\mathbf{I}^{1}$ and $\mathbb{Z}/15$. Over $\mathbb{C}$ it is $\mathbb{Z}/15=\pi_{10}(S^3)$. Over any field of characteristic $0$ it has the layers $\mathbf{I}/8\mathbf{I}$ and $\mathbb{Z}/15$, from the bottom. In all weights $b\geq7$, over the same fields: $\pi_{4+b,b}(S^{3,2})\cong\W/8$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The second stem of $S^{7,4}$ is stable: $S^{7,4}\to S^{15,8}\to S^{8,4}$ splits $\Omega S^{8,4}$. So the argument for $\operatorname{Sp}_{2m}$, $m\geq2$, holds for $\operatorname{Sp}_2=\operatorname{SL}_2$: $\operatorname{Sp}/\operatorname{Sp}_2$ has the cells $S^{7,4}$ and $S^{11,6}$, the second attached by $\pm3\nu$, and the sheaves $\GWsh^i_j$ of $\operatorname{Sp}$ do the rest. The proof: `research/motivic-groups-small-rank.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: symplectic_fiber_sequences
+        role: contributory
+      - id: hermitian_k_theory
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
   - id: pi_3_0_of_s_5_3
     atlas: motivic_unstable
     title: $\pi_3$ of $\mathbb{A}^3\smallsetminus0$
@@ -51614,6 +52378,262 @@ entries:
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     lean: {status: none}
     added: 2026-12-04
+  - id: pi_4_s_5_3_weight_1
+    atlas: motivic_unstable
+    title: '$\pi_{5,1}(S^{5,3})$'
+    target:
+      p: 5
+      q: 3
+    source:
+      a: 5
+      b: 1
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{6}/2\oplus\KM_{3}/3\oplus(\KM_{5}/2\mathbin{.}(\KM_{4}/2\mathbin{.}(\KM_{3}/8\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2))))\oplus\mathbf{H}^{0,2}'
+      plain: 'K^M_6/2 + K^M_3/3 + K^M_5/2 . K^M_4/2 . K^M_3/8 . K^M_2/2 . K^M_1/2 + Hsh^{0,2}'
+    statement: '$\pi_{5,1}(S^{5,3})$, a contraction of $\pi_4(\mathbb{A}^3\smallsetminus0)$, is the direct sum of $\KM_{6}/2$, $\KM_{3}/3$, a sheaf with the layers $\KM_{5}/2$, $\KM_{4}/2$, $\KM_{3}/8$, $\KM_{2}/2$, $\KM_{1}/2$ from the bottom and $\mathbf{H}^{0,2}$, where $\mathbf{H}^{0,2}$ is uniquely divisible. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The exact sequence of $\operatorname{SL}_2\to\operatorname{SL}_3\to\mathbb{A}^3\smallsetminus0$ with $\pi_4$ and $\pi_3$ of both groups. All layers are products of symbols with constants, so the maps are read off from $S^3\to\operatorname{SU}(3)\to S^5$. The extensions follow from the relations among $\eta_5$, $\eta_5^2$, $\nu_5$, $\nu_5\eta_8$ and $\nu_5\eta_8^2$. The proof: `research/motivic-groups-small-rank.md`, §5.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: complex_realization
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
+  - id: pi_4_s_5_3_weight_2
+    atlas: motivic_unstable
+    title: '$\pi_{6,2}(S^{5,3})$'
+    target:
+      p: 5
+      q: 3
+    source:
+      a: 6
+      b: 2
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{5}/2\oplus\KM_{2}/3\oplus(\KM_{4}/2\mathbin{.}(\KM_{3}/2\mathbin{.}(\KM_{2}/8\mathbin{.}\KM_{1}/2)))\oplus\mathbb{Z}/2'
+      plain: 'K^M_5/2 + K^M_2/3 + K^M_4/2 . K^M_3/2 . K^M_2/8 . K^M_1/2 + Z/2'
+    statement: '$\pi_{6,2}(S^{5,3})$, a contraction of $\pi_4(\mathbb{A}^3\smallsetminus0)$, is the direct sum of $\KM_{5}/2$, $\KM_{2}/3$, a sheaf with the layers $\KM_{4}/2$, $\KM_{3}/2$, $\KM_{2}/8$, $\KM_{1}/2$ from the bottom and $\mathbb{Z}/2$. Over $\mathbb{C}$ it is $\mathbb{Z}/2=\pi_6(S^5)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The exact sequence of $\operatorname{SL}_2\to\operatorname{SL}_3\to\mathbb{A}^3\smallsetminus0$ with $\pi_4$ and $\pi_3$ of both groups. All layers are products of symbols with constants, so the maps are read off from $S^3\to\operatorname{SU}(3)\to S^5$. The extensions follow from the relations among $\eta_5$, $\eta_5^2$, $\nu_5$, $\nu_5\eta_8$ and $\nu_5\eta_8^2$. The proof: `research/motivic-groups-small-rank.md`, §5.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: complex_realization
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
+  - id: pi_4_s_5_3_weight_3
+    atlas: motivic_unstable
+    title: '$\pi_{7,3}(S^{5,3})$'
+    target:
+      p: 5
+      q: 3
+    source:
+      a: 7
+      b: 3
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{4}/2\oplus\KM_{1}/3\oplus(\KM_{3}/2\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/8))\oplus\mathbb{Z}/2'
+      plain: 'K^M_4/2 + K^M_1/3 + K^M_3/2 . K^M_2/2 . K^M_1/8 + Z/2'
+    statement: '$\pi_{7,3}(S^{5,3})$, a contraction of $\pi_4(\mathbb{A}^3\smallsetminus0)$, is the direct sum of $\KM_{4}/2$, $\KM_{1}/3$, a sheaf with the layers $\KM_{3}/2$, $\KM_{2}/2$, $\KM_{1}/8$ from the bottom and $\mathbb{Z}/2$. Over $\mathbb{C}$ it is $\mathbb{Z}/2=\pi_7(S^5)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The exact sequence of $\operatorname{SL}_2\to\operatorname{SL}_3\to\mathbb{A}^3\smallsetminus0$ with $\pi_4$ and $\pi_3$ of both groups. All layers are products of symbols with constants, so the maps are read off from $S^3\to\operatorname{SU}(3)\to S^5$. The extensions follow from the relations among $\eta_5$, $\eta_5^2$, $\nu_5$, $\nu_5\eta_8$ and $\nu_5\eta_8^2$. The proof: `research/motivic-groups-small-rank.md`, §5.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: complex_realization
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
+  - id: pi_4_s_5_3_weight_4
+    atlas: motivic_unstable
+    title: '$\pi_{8,4}(S^{5,3})$'
+    target:
+      p: 5
+      q: 3
+    source:
+      a: 8
+      b: 4
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{3}/2\oplus(\KM_{2}/2\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/24'
+      plain: 'K^M_3/2 + K^M_2/2 . K^M_1/2 + Z/24'
+    statement: '$\pi_{8,4}(S^{5,3})$, a contraction of $\pi_4(\mathbb{A}^3\smallsetminus0)$, is the direct sum of $\KM_{3}/2$, a sheaf with the layers $\KM_{2}/2$, $\KM_{1}/2$ from the bottom and $\mathbb{Z}/24$. Over $\mathbb{C}$ it is $\mathbb{Z}/24=\pi_8(S^5)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The exact sequence of $\operatorname{SL}_2\to\operatorname{SL}_3\to\mathbb{A}^3\smallsetminus0$ with $\pi_4$ and $\pi_3$ of both groups. All layers are products of symbols with constants, so the maps are read off from $S^3\to\operatorname{SU}(3)\to S^5$. The extensions follow from the relations among $\eta_5$, $\eta_5^2$, $\nu_5$, $\nu_5\eta_8$ and $\nu_5\eta_8^2$. The proof: `research/motivic-groups-small-rank.md`, §5.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: complex_realization
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
   - id: pi_8_5_of_s_5_3_c
     atlas: motivic_unstable
     title: $\pi_{8,5}(\mathbb{A}^3\smallsetminus0)$ over $\mathbb{C}$
@@ -51702,6 +52722,184 @@ entries:
         (8,5) on S^{5,3} is the atlas's translation of the paper's (3,5).
     lean: {status: none}
     added: '2026-12-05'
+  - id: pi_4_s_5_3_weight_5
+    atlas: motivic_unstable
+    title: '$\pi_{9,5}(S^{5,3})$'
+    target:
+      p: 5
+      q: 3
+    source:
+      a: 9
+      b: 5
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{2}/2\oplus\KM_{1}/2\oplus\mathbb{Z}/2'
+      plain: 'K^M_2/2 + K^M_1/2 + Z/2'
+    statement: '$\pi_{9,5}(S^{5,3})$, a contraction of $\pi_4(\mathbb{A}^3\smallsetminus0)$, is the direct sum of $\KM_{2}/2$, $\KM_{1}/2$ and $\mathbb{Z}/2$. Over $\mathbb{C}$ it is $\mathbb{Z}/2=\pi_9(S^5)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The exact sequence of $\operatorname{SL}_2\to\operatorname{SL}_3\to\mathbb{A}^3\smallsetminus0$ with $\pi_4$ and $\pi_3$ of both groups. All layers are products of symbols with constants, so the maps are read off from $S^3\to\operatorname{SU}(3)\to S^5$. The extensions follow from the relations among $\eta_5$, $\eta_5^2$, $\nu_5$, $\nu_5\eta_8$ and $\nu_5\eta_8^2$. The proof: `research/motivic-groups-small-rank.md`, §5.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: complex_realization
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
+  - id: pi_4_s_5_3_weight_6
+    atlas: motivic_unstable
+    title: '$\pi_{10,6}(S^{5,3})$'
+    target:
+      p: 5
+      q: 3
+    source:
+      a: 10
+      b: 6
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{1}/2\oplus\mathbb{Z}/2'
+      plain: 'K^M_1/2 + Z/2'
+    statement: '$\pi_{10,6}(S^{5,3})$, a contraction of $\pi_4(\mathbb{A}^3\smallsetminus0)$, is the direct sum of $\KM_{1}/2$ and $\mathbb{Z}/2$. Over $\mathbb{C}$ it is $\mathbb{Z}/2=\pi_{10}(S^5)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The exact sequence of $\operatorname{SL}_2\to\operatorname{SL}_3\to\mathbb{A}^3\smallsetminus0$ with $\pi_4$ and $\pi_3$ of both groups. All layers are products of symbols with constants, so the maps are read off from $S^3\to\operatorname{SU}(3)\to S^5$. The extensions follow from the relations among $\eta_5$, $\eta_5^2$, $\nu_5$, $\nu_5\eta_8$ and $\nu_5\eta_8^2$. The proof: `research/motivic-groups-small-rank.md`, §5.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: complex_realization
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
+  - id: pi_4_s_5_3_weight_7
+    atlas: motivic_unstable
+    title: '$\pi_{11,7}(S^{5,3})$'
+    target:
+      p: 5
+      q: 3
+    source:
+      a: 11
+      b: 7
+    base:
+      id: char0_field
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbb{Z}/2'
+      plain: 'Z/2'
+    statement: '$\pi_{11,7}(S^{5,3})\cong\mathbb{Z}/2$, and $\pi_{4+b,b}(S^{5,3})=0$ for $b\geq8$. Over $\mathbb{C}$ it is $\pi_{11}(S^5)$. Here $k$ has characteristic $0$.'
+    sketch: 'The exact sequence of $\operatorname{SL}_2\to\operatorname{SL}_3\to\mathbb{A}^3\smallsetminus0$ with $\pi_4$ and $\pi_3$ of both groups. All layers are products of symbols with constants, so the maps are read off from $S^3\to\operatorname{SU}(3)\to S^5$. The extensions follow from the relations among $\eta_5$, $\eta_5^2$, $\nu_5$, $\nu_5\eta_8$ and $\nu_5\eta_8^2$. The proof: `research/motivic-groups-small-rank.md`, §5.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: complex_realization
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
   - id: afw_pi_4_0_of_s_6_3
     atlas: motivic_unstable
     title: $\pi_4$ of $(\mathbb{P}^1)^{\wedge3}$
@@ -55451,6 +56649,451 @@ entries:
     localization:
       kind: completion
       at: 2
+  - id: msl_3_pi4_weight_1
+    atlas: motivic_sl
+    title: '$\pi_{5,1}(\operatorname{SL}_3)$'
+    target:
+      n: 3
+    source:
+      a: 5
+      b: 1
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{6}/4\oplus\KM_{5}/30\oplus\KM_{4}/3\oplus\KM_{3}/12\oplus\KM_{1}/6\oplus\mathbf{H}^{0,2}'
+      plain: 'K^M_6/4 + K^M_5/30 + K^M_4/3 + K^M_3/12 + K^M_1/6 + Hsh^{0,2}'
+    statement: '$\pi_{5,1}(\operatorname{SL}_3)$ is the direct sum of $\KM_{6}/4$, $\KM_{5}/30$, $\KM_{4}/3$, $\KM_{3}/12$, $\KM_{1}/6$ and $\mathbf{H}^{0,2}$, where $\mathbf{H}^{0,2}$ is uniquely divisible. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The second stem of $S^{7,4}$ is stable: $S^{7,4}\to S^{15,8}\to S^{8,4}$ splits $\Omega S^{8,4}$. So the argument for $\operatorname{SL}_n$, $n\geq4$, holds for $n=3$: $\operatorname{SL}/\operatorname{SL}_3$ has the cells $S^{7,4}$, $S^{9,5}$, $S^{11,6}$, $S^{13,7}$, and the stable sheaves $\mathbf{K}^{\mathrm{Q}}$ do the rest. The proof: `research/motivic-groups-small-rank.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: AsokFasel2014Spheres
+        locator: 'Corollary 3.11 and Theorem 3.14 (v3, pp. 17, 20)'
+        note: 'the image of the next sphere and Suslin’s map'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
+  - id: msl_3_pi4_weight_2
+    atlas: motivic_sl
+    title: '$\pi_{6,2}(\operatorname{SL}_3)$'
+    target:
+      n: 3
+    source:
+      a: 6
+      b: 2
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{5}/4\oplus\KM_{4}/30\oplus\KM_{3}/3\oplus\KM_{2}/12\oplus\mathbb{Z}/6'
+      plain: 'K^M_5/4 + K^M_4/30 + K^M_3/3 + K^M_2/12 + Z/6'
+    statement: '$\pi_{6,2}(\operatorname{SL}_3)$ is the direct sum of $\KM_{5}/4$, $\KM_{4}/30$, $\KM_{3}/3$, $\KM_{2}/12$ and $\mathbb{Z}/6$. Over $\mathbb{C}$ it is $\mathbb{Z}/6=\pi_6(\operatorname{SU}(3))$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The second stem of $S^{7,4}$ is stable: $S^{7,4}\to S^{15,8}\to S^{8,4}$ splits $\Omega S^{8,4}$. So the argument for $\operatorname{SL}_n$, $n\geq4$, holds for $n=3$: $\operatorname{SL}/\operatorname{SL}_3$ has the cells $S^{7,4}$, $S^{9,5}$, $S^{11,6}$, $S^{13,7}$, and the stable sheaves $\mathbf{K}^{\mathrm{Q}}$ do the rest. The proof: `research/motivic-groups-small-rank.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: AsokFasel2014Spheres
+        locator: 'Corollary 3.11 and Theorem 3.14 (v3, pp. 17, 20)'
+        note: 'the image of the next sphere and Suslin’s map'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
+  - id: msl_3_pi4_weight_3
+    atlas: motivic_sl
+    title: '$\pi_{7,3}(\operatorname{SL}_3)$'
+    target:
+      n: 3
+    source:
+      a: 7
+      b: 3
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{4}/4\oplus\KM_{3}/30\oplus\KM_{2}/3\oplus\KM_{1}/12'
+      plain: 'K^M_4/4 + K^M_3/30 + K^M_2/3 + K^M_1/12'
+    statement: '$\pi_{7,3}(\operatorname{SL}_3)$ is the direct sum of $\KM_{4}/4$, $\KM_{3}/30$, $\KM_{2}/3$ and $\KM_{1}/12$. Over $\mathbb{C}$ it is $0=\pi_7(\operatorname{SU}(3))$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The second stem of $S^{7,4}$ is stable: $S^{7,4}\to S^{15,8}\to S^{8,4}$ splits $\Omega S^{8,4}$. So the argument for $\operatorname{SL}_n$, $n\geq4$, holds for $n=3$: $\operatorname{SL}/\operatorname{SL}_3$ has the cells $S^{7,4}$, $S^{9,5}$, $S^{11,6}$, $S^{13,7}$, and the stable sheaves $\mathbf{K}^{\mathrm{Q}}$ do the rest. The proof: `research/motivic-groups-small-rank.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: AsokFasel2014Spheres
+        locator: 'Corollary 3.11 and Theorem 3.14 (v3, pp. 17, 20)'
+        note: 'the image of the next sphere and Suslin’s map'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
+  - id: msl_3_pi4_weight_4
+    atlas: motivic_sl
+    title: '$\pi_{8,4}(\operatorname{SL}_3)$'
+    target:
+      n: 3
+    source:
+      a: 8
+      b: 4
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{3}/4\oplus\KM_{2}/30\oplus\KM_{1}/3\oplus\mu_{12}'
+      plain: 'K^M_3/4 + K^M_2/30 + K^M_1/3 + mu_12'
+    statement: '$\pi_{8,4}(\operatorname{SL}_3)$ is the direct sum of $\KM_{3}/4$, $\KM_{2}/30$, $\KM_{1}/3$ and $\mu_{12}$. Over $\mathbb{C}$ it is $\mathbb{Z}/12=\pi_8(\operatorname{SU}(3))$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The second stem of $S^{7,4}$ is stable: $S^{7,4}\to S^{15,8}\to S^{8,4}$ splits $\Omega S^{8,4}$. So the argument for $\operatorname{SL}_n$, $n\geq4$, holds for $n=3$: $\operatorname{SL}/\operatorname{SL}_3$ has the cells $S^{7,4}$, $S^{9,5}$, $S^{11,6}$, $S^{13,7}$, and the stable sheaves $\mathbf{K}^{\mathrm{Q}}$ do the rest. The proof: `research/motivic-groups-small-rank.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: AsokFasel2014Spheres
+        locator: 'Corollary 3.11 and Theorem 3.14 (v3, pp. 17, 20)'
+        note: 'the image of the next sphere and Suslin’s map'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
+  - id: msl_3_pi4_weight_5
+    atlas: motivic_sl
+    title: '$\pi_{9,5}(\operatorname{SL}_3)$'
+    target:
+      n: 3
+    source:
+      a: 9
+      b: 5
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{2}/4\oplus\KM_{1}/30\oplus\mu_{3}'
+      plain: 'K^M_2/4 + K^M_1/30 + mu_3'
+    statement: '$\pi_{9,5}(\operatorname{SL}_3)$ is the direct sum of $\KM_{2}/4$, $\KM_{1}/30$ and $\mu_{3}$. Over $\mathbb{C}$ it is $\mathbb{Z}/3=\pi_9(\operatorname{SU}(3))$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'The second stem of $S^{7,4}$ is stable: $S^{7,4}\to S^{15,8}\to S^{8,4}$ splits $\Omega S^{8,4}$. So the argument for $\operatorname{SL}_n$, $n\geq4$, holds for $n=3$: $\operatorname{SL}/\operatorname{SL}_3$ has the cells $S^{7,4}$, $S^{9,5}$, $S^{11,6}$, $S^{13,7}$, and the stable sheaves $\mathbf{K}^{\mathrm{Q}}$ do the rest. The proof: `research/motivic-groups-small-rank.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: AsokFasel2014Spheres
+        locator: 'Corollary 3.11 and Theorem 3.14 (v3, pp. 17, 20)'
+        note: 'the image of the next sphere and Suslin’s map'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
+  - id: msl_3_pi4_weight_6
+    atlas: motivic_sl
+    title: '$\pi_{10,6}(\operatorname{SL}_3)$'
+    target:
+      n: 3
+    source:
+      a: 10
+      b: 6
+    base:
+      id: char0_field
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_1/4\mathbin{.}\mathbb{Z}/30'
+      plain: 'K^M_1/4 . Z/30'
+      extension:
+        sub: \KM_1/4
+        quotient: \mathbb{Z}/30
+        split: unknown
+    statement: '$\pi_{10,6}(\operatorname{SL}_3)$ is an extension of $\mathbb{Z}/30$ by $\KM_1/4$. If $k$ contains an algebraically closed subfield, it is $\KM_1/4\oplus\mathbb{Z}/30$, as sheaves of abelian groups. Over $\mathbb{C}$ it is $\mathbb{Z}/30=\pi_{10}(\operatorname{SU}(3))$. Here $k$ has characteristic $0$.'
+    sketch: 'The second stem of $S^{7,4}$ is stable: $S^{7,4}\to S^{15,8}\to S^{8,4}$ splits $\Omega S^{8,4}$. So the argument for $\operatorname{SL}_n$, $n\geq4$, holds for $n=3$: $\operatorname{SL}/\operatorname{SL}_3$ has the cells $S^{7,4}$, $S^{9,5}$, $S^{11,6}$, $S^{13,7}$, and the stable sheaves $\mathbf{K}^{\mathrm{Q}}$ do the rest. The proof: `research/motivic-groups-small-rank.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: AsokFasel2014Spheres
+        locator: 'Corollary 3.11 and Theorem 3.14 (v3, pp. 17, 20)'
+        note: 'the image of the next sphere and Suslin’s map'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
+  - id: msl_3_pi4_weight_7
+    atlas: motivic_sl
+    title: '$\pi_{11,7}(\operatorname{SL}_3)$'
+    target:
+      n: 3
+    source:
+      a: 11
+      b: 7
+    base:
+      id: char0_field
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbb{Z}/4'
+      plain: 'Z/4'
+    statement: '$\pi_{11,7}(\operatorname{SL}_3)\cong\mathbb{Z}/4$. Over $\mathbb{C}$ it is $\pi_{11}(\operatorname{SU}(3))$. Here $k$ has characteristic $0$.'
+    sketch: 'The second stem of $S^{7,4}$ is stable: $S^{7,4}\to S^{15,8}\to S^{8,4}$ splits $\Omega S^{8,4}$. So the argument for $\operatorname{SL}_n$, $n\geq4$, holds for $n=3$: $\operatorname{SL}/\operatorname{SL}_3$ has the cells $S^{7,4}$, $S^{9,5}$, $S^{11,6}$, $S^{13,7}$, and the stable sheaves $\mathbf{K}^{\mathrm{Q}}$ do the rest. The proof: `research/motivic-groups-small-rank.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: AsokFasel2014Spheres
+        locator: 'Corollary 3.11 and Theorem 3.14 (v3, pp. 17, 20)'
+        note: 'the image of the next sphere and Suslin’s map'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
   - id: mspin_4_pi2
     atlas: motivic_spin
     title: '$\pi_2(\operatorname{Spin}_4)$'

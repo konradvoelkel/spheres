@@ -49,3 +49,60 @@ m = 1: g = (24,3) = 3, N = 8, (2m+3)! = 120, t = 120/8 = 15, r = 2·3! = 12.
 - The groups over C in the tables. For SL_3 in weight 3, π_7(SU(3)) = 0 is an input (N §6 kills θ with it); it can be replaced: over Q̄ the value is divisible, as π_8(SU/SU(3)) = 0, and of finite exponent (*). The others are not inputs for the orders.
 - Away from 6 the rule of [`motivic-groups-odd-primes.md`](motivic-groups-odd-primes.md), whose proof is different, gives K_{6−b}/5 for both, as here, and for SL_3 in weight 1 also H^{0,2}.
 - The fibre sequence SL_2 → SL_3 → A³∖0, with π_3 of L §6 (*): at 5 the two groups agree; at 3 all layers of SL_2 inject and the layer K_{4−b}/3 of SL_3 goes to A³∖0; at 2 the map I^{7−b} → K_{7−b}/4 has the image 2K_{7−b}/4 and the kernel I^{8−b}. No contradiction. For π_4(A³∖0)_{−b} it leaves the layers K_{7−b}/2, K_{6−b}/2, K_{5−b}/2, K_{4−b}/24, K_{3−b}/2, K_{2−b}/2 and H^{1−b,3−b}. Without the second and the third these are the layers of the second stable stem; the two are unstable, over C they are ν_5η² and ν_5η. The constants for b = 2 to 7 are Z/2, Z/2, Z/24, Z/2, Z/2, Z/2, that is π_6 to π_11 of S⁵.
+
+## 5. π_4(A³∖0)
+
+Written and read like the rest of this note: a second session confirmed every row, corrected three sentences and supplied the steps marked (*).
+
+SL_2 → SL_3 → A³∖0 = S^{5,3} gives, for every b ≥ 0, with i : SL_2 → SL_3,
+
+0 → coker(i on π_4)_{−b} → π_4(S^{5,3})_{−b} → ker(i on π_3)_{−b} → 0.
+
+All sheaves here are generated, up to the summands I^j, K^ind and H^{0,2}, by products of symbols with constants, and i is linear over symbols, so it is enough to know i on the constants over Q̄. There it is read off from the exact sequence of S³ → SU(3) → S⁵ (comparison of `motivic-groups-proofs.md`, §13). Under (Q̄), b ≥ 1:
+
+| Layer of SL_2 | generator, weight | goes to |
+|---|---|---|
+| π_4: I^{7−b} | s, 7 | 2x, x the generator of K_{7−b}/4: π_11(S³) = Z/2 → π_11(SU(3)) = Z/4 is injective, and s realizes to the generator, as it is the boundary of the lift of η on the cell S^{11,6} of Sp/Sp_2, which generates π_12(Sp/Sp(1)) = Z/2, and π_11(S³) → π_11(Sp) = Z is 0 (*). Kernel I^{8−b}, cokernel K_{7−b}/2 |
+| K_{6−b}/15 | 6 | the part of odd order of K_{6−b}/30: cokernel K_{6−b}/2 |
+| K_{5−b}/3 | 5 | K_{5−b}/3, isomorphically |
+| K_{4−b}/2, K_{3−b}/2 | 4, 3 | 0, as π_8(S³) → π_8(SU(3)) and π_7(S³) → π_7(SU(3)) = 0 are 0 |
+| K_{2−b}/12 | 2 | onto K_{2−b}/6 |
+| Z/2, b = 1 | 1 | 0, as the value for SL_3 has no torsion constant in weight 1 |
+| π_3: K_{6−b}/3 | 6 | K_{6−b}/3, isomorphically |
+| K_{5−b}/2, K_{4−b}/2 | 5, 4 | 0 (π_8 as above, π_7) |
+| K_{3−b}/12 | 3 | onto K_{3−b}/6, with the kernel K_{3−b}/2 |
+| K_{2−b}/2 | 2 | 0, as π_{5,2}(SL_3) has no torsion constant |
+| Z/2, b = 1 | 1 | injects into K_3^ind: over C, π_5(SU(3)) → π_5(S⁵) has degree 2. If Z/2 went to 0, K_3^ind(C) would inject into B = π_{4,1}(S^{5,3})(C), and Hom(Q/Z,B)/Hom(Q/Z,K_3^ind(C)) would be torsion-free; but 2-adically it is Z_2/2 (*) |
+
+In π_4(SL_3) the layers K_{4−b}/12 and, for b = 1, H^{0,2} are not met. So the cokernel is K_{7−b}/2 ⊕ K_{6−b}/2 ⊕ K_{4−b}/12 (⊕ H^{0,2} for b = 1), and the kernel is [K_{5−b}/2 ǀ K_{4−b}/2] ⊕ [K_{3−b}/2 ǀ K_{2−b}/2], as η·6c = 0 for the generator c in weight 3 (*). In π_4(S^{5,3}) the two parts are joined through the cokernel.
+
+*Constants.* Let q, p, n, y, g, x be the generators of the torsion of π_{4+b,b}(S^{5,3})(Q̄) = π_{4+b}(S⁵) for b = 2, …, 7, of orders 2, 2, 24, 2, 2, 2. In Toda's notation q = η_5, p = η_5², n = ν_5, y = ν_5η_8, g = ν_5η_8², x = ν_5². So
+
+ηq = p, ηp = 12n, ηn = y, ηy = g, ηg = 0, ηx = 0,
+
+where ηg = ν_5η_8³ = 12ν_5ν_8 = 0. As the constants of the value in each weight 2 to 7 are exactly these groups, the relations hold in the sheaves. Let D be the K^MW-module with generators n, q and the relations 24n = 0, η³n = 0, 2q = 0, η²q = 12n. It maps to the value, and onto the value modulo x·K_{7−b}/2 and H^{0,2}. That quotient has as many layers as D can have, so the map is an isomorphism, and D is a complement (*).
+
+**Under (Q̄), for b ≥ 1:** π_4(A³∖0)_{−b} = K_{7−b}/2 ⊕ K_{4−b}/3 ⊕ [K_{6−b}/2 ǀ K_{5−b}/2 ǀ K_{4−b}/8 ǀ K_{3−b}/2 ǀ K_{2−b}/2], and ⊕ H^{0,2} for b = 1. A top layer that is a constant sheaf splits off.
+
+| b | π_4(A³∖0)_{−b} | over C |
+|---|---|---|
+| ≥ 8 | 0 (characteristic 0) | |
+| 7 | Z/2 (characteristic 0) | π_11(S⁵) = Z/2 |
+| 6 | K_1/2 ⊕ Z/2 | π_10 = Z/2 |
+| 5 | K_2/2 ⊕ K_1/2 ⊕ Z/2 | π_9 = Z/2 |
+| 4 | K_3/2 ⊕ [K_2/2 ǀ K_1/2] ⊕ Z/24 | π_8 = Z/24 |
+| 3 | K_4/2 ⊕ K_1/3 ⊕ [K_3/2 ǀ K_2/2 ǀ K_1/8] ⊕ Z/2 | π_7 = Z/2 |
+| 2 | K_5/2 ⊕ K_2/3 ⊕ [K_4/2 ǀ K_3/2 ǀ K_2/8 ǀ K_1/2] ⊕ Z/2 | π_6 = Z/2 |
+| 1 | K_6/2 ⊕ K_3/3 ⊕ [K_5/2 ǀ K_4/2 ǀ K_3/8 ǀ K_2/2 ǀ K_1/2] ⊕ H^{0,2} | |
+
+*Against the stable group.* The second stable stem in the weight w = b − 3 has the layers K_{4−w}/2·ν², K_{1−w}/24·ζν, K_{−w}/2·η_top², K_{−1−w}/2·θ and H^{−2−w,−w}, that is K_{7−b}/2, K_{4−b}/24, K_{3−b}/2, K_{2−b}/2, H^{1−b,3−b}. So the suspension is an isomorphism up to the sub [K_{6−b}/2 ǀ K_{5−b}/2], the products of νηη_top and νη_top, which are 0 stably. The first layer dies in ΩS^{6,3}: it is P(η_top) in the EHP sequence S^{5,3} → ΩS^{6,3} → ΩS^{11,6}. The second dies in ΩS^{7,3} only: there it is the part of K^MW_{6−b}·[ι,ι] that h kills, [−1]·K_{5−b} (*). This finds both unstable layers again without SL_2 or SL_3.
+
+*Other tests* (*). Away from 2 the rule at odd primes gives K_{4−b}/3 and H^{1−b,3−b}; rationally the value is H^{1−b,3−b}.
+
+## 6. S^{4,2} and S^{8,4} split
+
+**Proposition.** Over a perfect field, in all degrees and weights, π_{a,b}(S^{4,2}) = π_{a,b}(S^{7,4}) ⊕ π_{a−1,b}(S^{3,2}). In characteristic 0, π_{a,b}(S^{8,4}) = π_{a,b}(S^{15,8}) ⊕ π_{a−1,b}(S^{7,4}).
+
+*Proof.* As in §1. S^{3,2} → S^{7,4} → S^{4,2} is the fibre sequence of the SL_2-torsor Sp_4/Sp_2 → Sp_4/(Sp_2 × Sp_2) = HP¹; Asok (personal communication) draws the first splitting from it by noting that S^{3,2} → S^{7,4} is null-homotopic. Another way: ∂ : ΩS^{4,2} → S^{3,2} is an isomorphism on π_1, as S^{7,4} is 2-connected, and so is E : S^{3,2} → ΩS^{4,2}, by Morel, as π_1(S^{3,2}) = K^MW_2 is abelian. So ∂∘E has a unit of GW(k) as its degree and is an equivalence, ∂ has a section, and the long exact sequence splits. For S^{8,4} this is §1, with S^{15,8} 6-connected. ∎
+
+So π_4(S^{4,2}) = π_4(S^{7,4}) ⊕ π_3(S^{3,2}) and π_5(S^{4,2}) = π_5(S^{7,4}) ⊕ π_4(S^{3,2}), known by §3 and by [`motivic-groups-lower-weights.md`](motivic-groups-lower-weights.md) §6. It is the motivic form of π_i(S⁴) = π_i(S⁷) ⊕ π_{i−1}(S³).

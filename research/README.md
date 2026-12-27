@@ -56,7 +56,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`homogeneous-spaces-plan.md`](homogeneous-spaces-plan.md) | homogeneous and spherical spaces, from Stiefel varieties to affine Grassmannians: four programmes, with the literature |
 | [`motivic-groups-metastable.md`](motivic-groups-metastable.md) | programme 1: one more sheaf of $\operatorname{Sp}_{2m}$ and $\operatorname{SL}_n$ in high weights |
 | [`motivic-groups-lower-weights.md`](motivic-groups-lower-weights.md) | programme 1: $\pi_n(\operatorname{SL}_n)$ and $\pi_3(S^{3,2})$ down to weight $0$, $\pi_{2m+1}(\operatorname{Sp}_{2m})$ to weight $2m-2$, and the third unstable sheaves two and three weights further |
-| [`motivic-groups-small-rank.md`](motivic-groups-small-rank.md) | programme 1: $\pi_4(\operatorname{SL}_3)$ and $\pi_4(S^{3,2})$ in all positive weights; the second stem of $\mathbb{A}^4\smallsetminus0$ is stable |
+| [`motivic-groups-small-rank.md`](motivic-groups-small-rank.md) | programme 1: $\pi_4$ of $\operatorname{SL}_3$, $S^{3,2}$ and $S^{5,3}$ in all positive weights, and the splitting of $S^{4,2}$ and $S^{8,4}$; the second stem of $\mathbb{A}^4\smallsetminus0$ is stable |
 | [`motivic-groups-exceptional-lower.md`](motivic-groups-exceptional-lower.md) | $\pi_4(E_6)$, $\pi_4(F_4)$, $\pi_4(G_2)$ away from $3$ and $\pi_3(G_2)$ in low weights |
 | [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md) | programme 1: $\pi_{n+1}(\operatorname{SL}_n)$ in weights $n+2$ to $n$, and $\pi_{2m+2}(\operatorname{Sp}_{2m})$ in weight $2m+2$ |
 | [`leads-pipeline.md`](leads-pipeline.md) | from new preprints to pull requests; the first stage runs on the server |
