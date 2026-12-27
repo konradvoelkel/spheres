@@ -1,0 +1,75 @@
+# The groups $\pi_{n+k}(P_n)$ at 2, and $\pi_i(\operatorname{SO}(n))$ from them
+
+**Claim (ours, unrefereed).** For $P_n=\mathbb{RP}^\infty/\mathbb{RP}^{n-1}$ the 2-primary groups $\pi_{n+k}(P_n)$ are
+
+| $k$ | $n=17$ | 18 | 19 | 20 | 21 | 22 |
+|---|---|---|---|---|---|---|
+| $31-n$ | $64,2^2$ | $64$ | $64$ | $128,4$ | $64$ | $64,2$ |
+| 15 | $2^4$ | $32,4,2^2$ | $8,2^2$ | $64,4,2^3$ | $4,2^2$ | $32,2$ |
+| 16 | | $8,4$ | $8,2^2$ | $4,2^4$ | $2^4$ | |
+| 17 | | | $8,2^2$ | $2^8$ | | |
+
+($64,2^2$ is $\mathbb{Z}/64\oplus(\mathbb{Z}/2)^2$.) Entry: `so_metastable_stunted_projective`; correction: `mahowald_1967_table_4_1_extensions`. The program is `scripts/tables/stunted_projective.py`; it takes seconds.
+Mahowald's Table 4.1 of 1967 has the rows 15 to 17 too. It is not used here; the comparison is in section 4.
+
+## 1. What is taken from the literature
+
+- **(S)** For $n\geq13$, $i<2(n-1)$, at 2: $\pi_i(\operatorname{SO}(n))\cong\pi_i(\operatorname{SO})\oplus\pi_{i+1}(P_n)$ (Barratt–Mahowald; Mahowald 1968, Theorem 2, p. 639; Mahowald 1967, p. 5). The odd parts are as in the entry `mahowald_1967_so_metastable`.
+- **(V)** The top cell of $\mathbb{RP}^{m-1}/\mathbb{RP}^{m-r-1}$ splits off if and only if $r\leq\rho(m)$, the Radon–Hurwitz number (James and Adams; Ravenel 2003, Theorems 1.5.15 and 1.5.16, pp. 30–31). $\rho(32)=10$.
+- **(D)** The differentials of the Adams spectral sequence of the sphere and the orders of the stable stems up to stem 22; they are listed in the program (`SPHERE`, `STEMS`).
+- **(J)** The complex $e$-invariant is injective on the image of J in the stems 7 and 15, which is $\mathbb{Z}/16$ and $\mathbb{Z}/32$ at 2 (Adams, *On the groups $J(X)$. IV*, §1 and §7).
+
+## 2. The orders
+
+1. *Ext.* `stunted_ext.cpp` computes minimal resolutions over the Steenrod algebra $A$ and over $A(2)$ for $S$, for $P_n$ with $15\leq n\leq26$, and for all of them smashed with the Moore spectrum $S/2$. It also computes the maps of $S^n\to P_n\to P_{n+1}\to S^{n+1}$,
+   of $X\to X/2\to X$, of $\operatorname{Ext}_A\to\operatorname{Ext}_{A(2)}$, and the products. Stems are counted from the bottom cell; the range is $k\leq24$, filtration $\leq17$. The long exact sequences are exact, and the resolution of
+   `tests/test_stunted_projective_ext.py`, an independent program, gives the same dimensions in the range that the test computes.
+2. *Rules.* The engine of the atlas (`scripts/stems/spectra_engine.py`) keeps, for each class, the pages on which it lives and the possible values of its differentials. It draws the conclusions of naturality for all maps of step 1, of the products with 17 permanent
+   cycles of the sphere, and of the geometric boundary in the cofibre sequences.
+3. *$A(2)$.* $\operatorname{Ext}_{A(2)}(X)$ is the $E_2$-term for $tmf\wedge X$, and $\operatorname{Ext}_A\to\operatorname{Ext}_{A(2)}$ a map of spectral sequences. Nothing about the homotopy of $tmf$ is put in.
+4. *Filtration 0.* If the dual of $x^{n+k}$ is in $\operatorname{Ext}^{0}$, it survives if and only if there is a map $S^{n+k}\to P_n$ of odd degree on this cell, that is, if the top cell of $P_n^{n+k}$ splits off at 2. By (V), with $m=n+k+1$ and $r=k+1$, this holds if and only if $k+1\leq\rho(n+k+1)$.
+   Of the groups above only those in degree $i=30$ ($m=32$) depend on this step.
+5. *The $e$-invariant on $P_n$, $n=2t$ even.* $X=\mathbb{RP}^{2M}/\mathbb{RP}^{2t-1}$ is the Thom space of $tL_{\mathbb{C}}$ over $\mathbb{RP}^{2M-2t}$, $L$ the line bundle. So $K^1(X)=0$, and $K^0(X)=\mathbb{Z}\,\nu\oplus\mathbb{Z}/2^f\,\lambda$ with $\nu$ the Thom class,
+   $\lambda=(L-1)\nu$, $f=M-t$. From $\psi^3\nu=(1+L+L^2)^t\nu=(2+L)^t\nu$ and $L^2=1$:
+   $$\psi^3\nu=3^t\nu+c\,\lambda,\qquad c=\tfrac12(3^t-1),\qquad\psi^3\lambda=\lambda.$$
+   A map $g\colon S^{2t+2j-1}\to X$ gives an extension of $K^0(X)$ by $\mathbb{Z}(t+j)$, where $\psi^3=3^{t+j}$. At 2 such extensions are given by numbers $A$, $s$: $\psi^3\tilde\nu=3^t\tilde\nu+c\tilde\lambda+A$, and $2^f\tilde\lambda=2^{f-w}s$, where $w=v_2(3^{t+j}-1)$.
+   Other lifts of $\nu$ and $\lambda$ change $(A,s)$ by multiples of $(3^{t+j}-3^t,0)$ and of $(-c,\,\text{odd}\cdot2^w)$ (up to units). Hence:
+   - The classes with $s=0$ form $\mathbb{Z}/2^{v_2(3^j-1)}$, the $e$-invariants of the bottom cell. So by (J) the image of J in the stems 7 and 15 goes injectively to $\pi_*(P_n)$, and its last class ($h_0^3h_3$, $h_0^7h_4$) is not hit by a differential.
+   - For $t=10$, $j=8$ ($n=20$, $k=15$): $3^{18}-1=8\cdot\text{odd}$, $3^8-1=32\cdot\text{odd}$, $c=4\cdot\text{odd}$. The group is $\mathbb{Z}^2$ modulo $(32,0)$ and $(-4,8)$ up to units; it has order $2^8$ and exponent $64$.
+6. *Exact sequences.* If $r(k)$ is the order of the image of $\pi_{n+1+k}(P_{n+1})\to\pi_k^s$, then $|\pi_{n+k}(P_n)|=|\pi^s_k|\,r(k)^{-1}\,|\pi_{n+k}(P_{n+1})|\,r(k-1)^{-1}$. This cuts down the intervals that the last pages give. If then everything that may survive must survive, or nothing more can, this goes back to step 2.
+
+Result: no contradiction, and one possible order for each $17\leq n\leq22$, $1\leq k\leq17$ with $n+k-1<2(n-1)$.
+
+## 3. The groups
+
+7. *Number of summands.* $|\pi_{n+k}(P_n/2)|=|G_k/2|\cdot|G_{k-1}[2]|$ with $G_k=\pi_{n+k}(P_n)$. So the orders for $P_n/2$, from the steps 2 to 4, give the number of cyclic summands of each $G_k$, upwards from $k=0$ ($\mathbb{Z}/2$ for odd $n$, $\mathbb{Z}$ for even $n$).
+8. *Filtration.* $|2^jG|$ is at least the rank of $h_0^j$ on the last page, and at most the order of the part of filtration $\geq s_0+j$, where $s_0$ is the lowest filtration that occurs.
+9. *Summands of order 2.* Let $\tilde x$ be a permanent class of $P_n/2$ in stem $k+1$ whose image $x$ in $P_n$ is not hit and whose image in the last page of $P_n/2$ in stem $k$ is not 0. Then there is an element of order 2 over $x$ which is not divisible by 2. So the rank of
+   $P_n/2\to P_n\to P_n/2$ on the last page is a lower bound for the number of summands $\mathbb{Z}/2$.
+
+After these steps one group is left in each place of the table above, except in four, where one other is left as well.
+
+10. *$n=18$, $k=15$: $\mathbb{Z}/32$ is a direct summand* (left: $64,2^3$ and $32,4,2^2$). Let $j$ be the fibre of $\psi^3-1$ on $KO$ at 2. By the Thom isomorphism for $8L$, $KO_{33}(P_{18})=KO_1(P_2)$ and $KO_{34}(P_{18})=KO_2(P_2)$. The bottom class of $S^1$ generates $KO_1(\mathbb{RP}^\infty)=\mathbb{Z}/2$, and $\eta$ times it
+    $KO_2(\mathbb{RP}^\infty)=\mathbb{Z}/2$. So in the sequence of $S^1\to\mathbb{RP}^\infty\to P_2$: $KO_1(P_2)=0$, and $KO_2(P_2)$ is the kernel $2\mathbb{Z}$ of $KO_1(S^1)=\mathbb{Z}\to\mathbb{Z}/2$. The bottom cell $S^2\to P_2$ goes to $S^2$, the suspension of $S^1$, with degree $2$;
+    so $KO_2(S^2)\to KO_2(P_2)$ is an isomorphism. As $KO_{33}(S^{18})=0$ too, $j_{33}(S^{18})\to j_{33}(P_{18})$ is an isomorphism of groups $\mathbb{Z}/32$. The image of J in $\pi_{15}^s$ goes isomorphically to it, through $\pi_{33}(P_{18})$. So it splits off.
+11. *$n=20$, $k=15$: no element of order 128* (left: $128,2^4$ and $64,4,2^3$). Let $y$ have this order. The last page is 0 in filtrations 0 and 1, so $64y\neq0$ has filtration $\geq8$. There is only one class there, the image of $h_0^7h_4$ on the bottom cell; so $64y=i(z)$ with $z$ of order 2 in the image of J.
+    By step 5 the $e$-invariant of $i(z)$ is not 0, but the group of extensions has exponent 64.
+12. *$n=21$, $k=15$: no element of order 8* (left: $8,2$ and $4,2^2$). The last page has one class $u_s$ in each of the filtrations $s=1,3,5,6$, and $h_0$ is 0 on them. Let $M=S^{21}\cup_2e^{22}\subset P_{21}$. $u_1=i(h_4)$, and $h_4$ survives in $M$; so an $X\in\pi_{36}(M)$ gives an element over $u_1$, and $4X=0$, because
+    $4$ is 0 on $M$. $u_5=i(h_1d_0)$, so it is the class of $i\eta\kappa$, of order 2. Elements over $u_6$ have order 2, as nothing lies above. If $Z$ is over $u_3$, $2Z$ has filtration $\geq5$, so $4Z=0$. These elements generate the group.
+    That it is not elementary, one sees directly: $2$ on $M$ is $M\to S^{22}\xrightarrow{\eta}S^{21}\to M$. For $\tilde\kappa\in\pi_{36}(M)$ over $\kappa$ (which has order 2), $2\tilde\kappa=i\eta\kappa\neq0$.
+13. *$n=20$, $k=16$: no element of order 8* (left: $8,2^3$ and $4,2^4$). The last page has one class $u_s$ for $s=1,2,3,5,6,7$, and $h_0$ is 0 on them. $P_{20}^{22}=S^{20}\vee M$: the 21-cell has degree 0 on $S^{20}$, and $Sq^2x^{20}=\binom{20}2x^{22}=0$. The map to $P_{21}$ takes $u_1$, $u_3$, $u_5$, $u_6$ to the classes of step 12, so $X$ and $i\eta\kappa$,
+    now from this copy of $M$, are over $u_1$ and $u_5$. $u_2=i(h_1h_4)$, and $\pi_{16}^s$ has exponent 2. Elements over $u_6$ and $u_7$ have order 2: twice them has filtration $\geq8$. So everything of filtration $\geq5$ has order 2, and for $Z$ over $u_3$ again $4Z=0$.
+
+## 4. Comparisons
+
+14. *$C_2$-equivariant groups.* As $\pi_4^s=\pi_5^s=0$, $\pi^{C_2}_{k,k-4}=\pi_4(P_{4-k})$ at 2. The column $4-k$ modulo 16 is $n=22,21,20,19$ for $k=14,15,16,17$ (the table of 1967 depends on $n$ modulo 16 only, outside its letters). The atlas has $(\mathbb{Z}/2)^2$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$ and
+    $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$ there, from the charts of Guillou and Isaksen (`gi_c2_stable_stems`) and, for $k=16$, `c2_stable_pi_16_12`: the groups found here.
+    For $k=16$ only the order comes from the charts; the atlas took the extension from Mahowald's table.
+15. *Mahowald's table, $17\leq n\leq22$, $k\leq17$, in the range of (S).* Where it has a group, it is the same, but for two places. At $k=15$, $n\equiv5$ it prints $(\mathbb{Z}/2)^4$; see step 12, and step 14 for a published group in this column.
+    At $k=14$, $n\equiv2$ it prints $(\mathbb{Z}/2)^2$, and we find $(\mathbb{Z}/2)^3$. The three classes are $h_1$ times the class of the 31-cell and the images of $h_3^2$ and $d_0$ on the bottom cell. In the same column $\pi_0(P_{-14})$ has order 8 as well: $\pi^{C_2}_{14,14}=\mathbb{Z}_2\oplus(\mathbb{Z}/2)^2$ (`c2_stems_adams`), and $\eta$ is no fixed point
+    of an element of $\pi^{C_2}_{15,14}$, as its root invariant is $\nu$. The atlas's $\pi_{31}(\operatorname{SO}(18))$ in `mahowald_1967_so_metastable` follows the printed table.
+16. *The place with order 7 at $k=11$, $n\equiv12$.* The same computation for $15\leq n\leq42$ gives $\mathbb{Z}/32\oplus\mathbb{Z}/4$ for $\pi_{39}(P_{28})$, where the table prints $\mathbb{Z}/16\oplus\mathbb{Z}/8$. Araki and Iriye's $\pi^{C_2}_{11,4}$ says the same for $\pi_7(P_{-4})$ (erratum).
+
+## 5. What it rests on
+
+The program and the engine (steps 1 to 9; the engine is the one of the atlas's stable stems), the literature of section 1, and the steps 10 to 13, which are by hand. The proofs of the cited theorems were not read. `tests/test_stunted_projective.py` runs the program and tests the comparisons and what the steps 10 to 13 use of the last pages.

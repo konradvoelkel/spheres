@@ -36950,7 +36950,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        Both pages read as images; the table was copied twice, independently, with the same result. In the degrees up to 29 the same rows and the same rule give every group of $\operatorname{SO}(n)$, $n\geq13$, that the atlas has from other sources (`tests/test_mahowald_so_table.py`). The proofs were not read. Mahowald warns (p. 12) that not all group extensions in the table are settled. Its rows 15 to 29 and the places with letters are not entered: nothing at hand confirms them.
+        Both pages read as images; the table was copied twice, independently, with the same result. In the degrees up to 29 the same rows and the same rule give every group of $\operatorname{SO}(n)$, $n\geq13$, that the atlas has from other sources (`tests/test_mahowald_so_table.py`). The proofs were not read. Mahowald warns (p. 12) that not all group extensions in the table are settled. Of its rows 15 to 29 and the places with letters only those are entered that our own computation decides (`so_metastable_stunted_projective`).
     added: '2026-12-26'
     cells:
       - {target: {n: 18}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
@@ -37052,6 +37052,52 @@ tables:
       - {target: {n: 36}, source: {i: 35}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}', plain: 'Z + Z'}}
       - {target: {n: 36}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
       - {target: {n: 37}, source: {i: 36}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+  - id: so_metastable_stunted_projective
+    atlas: classical_so
+    title: '$\pi_i(\operatorname{SO}(n))$, $30\leq i\leq36$: 18 more groups'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\pi_i(\operatorname{SO}(n))$ for $17\leq n\leq22$: all of them in degree $30$, and those with $n+14\leq i\leq36$, $i<2(n-1)$. At 2 they are the stable group and $\pi_{i+1}$ of the stunted projective space $P_n=\mathbb{RP}^\infty/\mathbb{RP}^{n-1}$, which we computed. Eleven of the twelve groups with $i\geq n+14$ are also in Mahowald's table of 1967; for $\pi_{36}(P_{21})$ it has $(\mathbb{Z}/2)^4$ in place of $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$ (erratum `mahowald_1967_table_4_1_extensions`). In degree $30$ it has a letter, not a group.
+    sketch: >-
+      The splitting and the odd parts are as in `mahowald_1967_so_metastable`. For $\pi_{n+k}(P_n)$: Ext over the Steenrod algebra for all $P_n$, $15\leq n\leq26$, with the maps $S^n\to P_n\to P_{n+1}\to S^{n+1}$ and the products. The differentials follow by naturality from those of the sphere, from the comparison with $\operatorname{Ext}_{A(2)}$, from Adams's theorem on vector fields and from the $e$-invariant. They give every order. The same computation for $P_n$ smashed with the Moore spectrum of $\mathbb{Z}/2$ gives the number of cyclic summands, and with it all but four of the groups; in these four a short argument excludes the other possibility. Numbered steps: `research/stunted-projective-groups.md`.
+    techniques: [{id: adams_spectral_sequence, role: primary}]
+    citations:
+      - {ref: Mahowald1968On, locator: 'Theorem 2 (p. 639)', note: 'the splitting, with the degree corrected as in `mahowald_1967_so_metastable`'}
+      - {ref: Mahowald1967Metastable, locator: '§4 (p. 5) and Table 4.1, rows 15 to 17 (p. 7)', note: 'the 2-primary groups for $i\geq n+14$, but one'}
+      - {ref: Ravenel2003, locator: 'Theorems 1.5.15 and 1.5.16 (pp. 30–31)', note: 'the theorem on vector fields, and the splitting of the top cell of a stunted projective space; used in degree 30 only'}
+      - {ref: Adams1966, locator: '§1 (pp. 21–22) and §7 (pp. 41–46)', note: 'the e-invariant on the image of J'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(7.25), (7.26) (v4, p. 65)', note: 'the odd-primary comparison with Sp(m) and spheres, after Harris 1961'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The groups of $P_n$ are our conclusion, by a program (`scripts/tables/stunted_projective.py`) and the four arguments; nobody has refereed it. The program does not know the table. It gives the table's group in all places with $17\leq n\leq22$, $k\leq17$ in this range where the table has one, but two: the erratum's, and $\pi_{32}(P_{18})$, where we find $(\mathbb{Z}/2)^3$ and the table has $(\mathbb{Z}/2)^2$. Three groups of the $C_2$-equivariant sphere, read from the charts of Guillou and Isaksen, belong to the columns $3$, $5$ and $6$ mod $16$ and agree; in column $5$ it is $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. Tests: `tests/test_stunted_projective.py`. The proofs of the cited theorems were not read.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 17}, source: {i: 30}, value: {latex: '\mathbb{Z}/64\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/64 + (Z/2)^2'}}
+      - {target: {n: 17}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{4}', plain: 'Z + (Z/2)^4'}}
+      - {target: {n: 18}, source: {i: 30}, value: {latex: '\mathbb{Z}/192', plain: 'Z/192'}}
+      - {target: {n: 18}, source: {i: 32}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/480 + Z/4 + (Z/2)^3'}}
+      - {target: {n: 18}, source: {i: 33}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/4 + Z/2'}}
+      - {target: {n: 19}, source: {i: 30}, value: {latex: '\mathbb{Z}/64', plain: 'Z/64'}}
+      - {target: {n: 19}, source: {i: 33}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + (Z/2)^3'}}
+      - {target: {n: 19}, source: {i: 34}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}}
+      - {target: {n: 19}, source: {i: 35}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + Z/8 + (Z/2)^2'}}
+      - {target: {n: 20}, source: {i: 30}, value: {latex: '\mathbb{Z}/8064\oplus\mathbb{Z}/4', plain: 'Z/8064 + Z/4'}}
+      - {target: {n: 20}, source: {i: 34}, value: {latex: '\mathbb{Z}/960\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/960 + Z/4 + (Z/2)^3'}}
+      - {target: {n: 20}, source: {i: 35}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: 'Z + Z/4 + (Z/2)^4'}}
+      - {target: {n: 20}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8'}}
+      - {target: {n: 21}, source: {i: 30}, value: {latex: '\mathbb{Z}/64', plain: 'Z/64'}}
+      - {target: {n: 21}, source: {i: 35}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + Z/4 + (Z/2)^2'}}
+      - {target: {n: 21}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 22}, source: {i: 30}, value: {latex: '\mathbb{Z}/64\oplus\mathbb{Z}/2', plain: 'Z/64 + Z/2'}}
+      - {target: {n: 22}, source: {i: 36}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/2', plain: 'Z/480 + Z/2'}}
   - id: tmf_integral
     atlas: classical_spectra
     title: '$\pi_k(\mathrm{tmf})$ for $k<192$, from its primary parts'
@@ -57753,6 +57799,40 @@ errata:
       date: '2026-12-26'
       note: The table read on the rendered pages of a scan. The calculation with the exact sequences is in `tests/test_c2_stems_from_r.py`, Ext of the two spaces in `tests/test_stunted_projective_ext.py`. A second reader, also Claude, read the entries again and found the second argument for (b).
     added: '2026-12-26'
+  - id: mahowald_1967_table_4_1_extensions
+    kind: error
+    title: 'Mahowald 1967, Table 4.1: extensions at $k=15$, $n\equiv5,13$ and at $k=11$, $n\equiv12$ (16)'
+    statement: >-
+      Table 4.1 gives the 2-primary part of $\pi_{n+k}(P_n)$. **(a)** For $k=15$ and $n\equiv5$, $13$ mod $16$ it prints $(\mathbb{Z}/2)^4$. But for odd $n$ the two lowest cells form a Moore space $M=S^n\cup_2e^{n+1}$, where $2$ is the composite $M\to S^{n+1}\xrightarrow{\eta}S^n\to M$. As $2\kappa=0$, there is a $\tilde\kappa\in\pi_{n+15}(M)$ over $\kappa$, and $2\tilde\kappa=i\eta\kappa$. This is not zero in $P_n$ for these $n$. For $n=21$ the group is $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$, of the printed order.
+
+
+      **(b)** For $k=11$ and $n\equiv12$ it prints $\mathbb{Z}/16\oplus\mathbb{Z}/8$. In Ext of $P_{28}$ there is a tower of five classes $x,h_0x,\dots,h_0^4x$ that survive, so the group has an element of order $32$. With the printed order $2^7$ and two generators it is $\mathbb{Z}/32\oplus\mathbb{Z}/4$.
+    sources:
+      - ref: Mahowald1967Metastable
+        locator: Table 4.1 (pp. 6–7), row $k=15$, columns $5$ and $13$; row $k=11$, column $12$
+        says: the printed groups
+      - ref: Mahowald1967Metastable
+        locator: §4 (pp. 5, 12)
+        says: how to read the table; not all group extensions are settled
+    about:
+      - {atlas: classical_so, target: {n: 21}, source: {i: 35}}
+      - {atlas: c2_stable, source: {s: 15, w: 11}}
+      - {atlas: c2_stable, source: {s: 11, w: 4}}
+    resolution:
+      state: resolved
+      text: >-
+        Concluded here, by our own computation, which nobody has refereed (`research/stunted-projective-groups.md`). Published groups agree with it in the same columns. In stem $15$ and weight $11$ the $C_2$-equivariant group is $\pi_4(P_{-11})$, because $\pi^s_4=\pi^s_5=0$; Guillou and Isaksen's charts give $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. In stem $11$ and weight $4$ Araki and Iriye have $\pi_7(P_{-4})\oplus\pi^s_7$ with $\mathbb{Z}/32\oplus\mathbb{Z}/4$ at 2 in the first summand. That these results bear on Mahowald's table is our conclusion.
+      by:
+        - {ref: GuillouIsaksen2024, locator: 'Figure 14.5, coweight 4 (v1, pp. 91–99)'}
+        - {ref: DuggerIsaksen2017, locator: 'Table 1 (v1, p. 10), after Araki–Iriye 1982 and Iriye 1982'}
+      basis: atlas
+    atlas_choice: The atlas uses its own groups, `so_metastable_stunted_projective`.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: The table read on the rendered pages of a scan. The two equivariant groups are the atlas's (`gi_c2_stable_stems`, `araki_iriye_wide_stems`), read there earlier. Tests for (a) in `tests/test_stunted_projective.py`; (b) is a run of the same program for $15\leq n\leq42$.
+    added: '2026-12-27'
   - id: iriye_1982_theorem_1_9_x
     kind: misprint
     title: 'Iriye 1982, Theorem 1.9 x): the second index $-32+15$ should be $-32n+15$'
