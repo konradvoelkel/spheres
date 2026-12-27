@@ -105,7 +105,7 @@ atlases:
     description: >-
       Homotopy groups $\pi_i(G)$ of the compact, simply connected exceptional groups $G_2$, $F_4$, $E_6$, $E_7$, $E_8$; one row per group, named by its
       rank.
-    bases: [integral, two_primary, three_primary, p_geq_5, p_geq_11]
+    bases: [integral, two_primary, three_primary, p_geq_5, p_geq_7, p_geq_11]
     display: {n_min: 2, n_max: 8, i_min: 1, i_max: 81}
   - id: c2_su
     label: $C_2$-equivariant special unitary groups
@@ -324,6 +324,16 @@ vocabularies:
       symbol: p\geq5
       properties: [p_geq_5]
       localization: {kind: inversion, at: [2, 3]}
+    - id: p_geq_7
+      label: primes ≥ 7 together (2, 3 and 5 inverted)
+      description: >-
+        The components at all primes $p\geq7$ together: for a finitely generated abelian group $A$, the group
+        $A\otimes\mathbb{Z}[1/30]$, which keeps the $p$-primary components for $p\geq7$ and makes a free summand
+        $\mathbb{Z}[1/30]$ (written $\mathbb{Z}$ in a value, with the mark $[1/30]$). Like `p_geq_5`, not a specialization of
+        `integral`. For $E_8$, whose homology has torsion at $2$, $3$ and $5$ only.
+      symbol: p\geq7
+      properties: [p_geq_7]
+      localization: {kind: inversion, at: [2, 3, 5]}
     - id: p_geq_11
       label: primes ≥ 11 together (2, 3, 5 and 7 inverted)
       description: >-
@@ -7821,6 +7831,119 @@ references:
     read: >-
       Read as arXiv v1 (14 December 2026): pp. 1–2.
     proofs_unchecked: true
+  - id: MimuraNishidaToda1977
+    type: article
+    authors: [Mamoru Mimura, Goro Nishida, Hirosi Toda]
+    title: Mod $p$ decomposition of compact Lie groups
+    year: 1977
+    venue: Publications of the Research Institute for Mathematical Sciences
+    volume: '13'
+    pages: 627–680
+    doi: 10.2977/prims/1195189602
+    contains: >-
+      Theorem 8.1 (p. 668): the product decompositions of the exceptional groups at the primes where they have no torsion. Theorem 3.5 (p. 640): the same for $\operatorname{SU}(n)$. Propositions 6.3 and 6.6 (pp. 650, 654): the first homotopy groups of the factors.
+    notation: >-
+      $B_m^k(p)$ is a factor built from the spheres $S^{2m+1+jq}$, $0\leq j<k$, $q=2(p-1)$.
+    read: >-
+      Read: pp. 640, 648–651, 654, 668 and 677–679. The proofs were not followed in full.
+  - id: Hauschild1977Zerspaltung
+    type: article
+    authors: [H. Hauschild]
+    title: Zerspaltung äquivarianter Homotopiemengen
+    year: 1977
+    venue: Mathematische Annalen
+    volume: '230'
+    pages: 279–292
+    doi: 10.1007/BF01367581
+    contains: >-
+      Satz 3.4 (p. 282): for representations $V$, $W$ with $|V^H|=|W^H|$ for all $H$, the set $[S^V\wedge M,S^W\wedge Y^+]^G$ is a product over the orbit types of $V$. Satz 4.5 (p. 287): $[SV,SW]^G$ by degrees.
+    notation: >-
+      $|V|$ is the dimension, $SV$ the unit sphere of $V$ and $S^V$ the one-point compactification; $[A|B]^G_0$ are based classes, $[A|B]^G$ unbased ones. So the $S^{1+q\sigma}$ of the atlas is $SV$ for $V=2+q\sigma$.
+    read: >-
+      Read: pp. 279–289.
+  - id: Nakamura1975
+    type: article
+    authors: [Osamu Nakamura]
+    title: Some differentials in the mod 3 Adams spectral sequence
+    year: 1975
+    venue: Bulletin of Science and Engineering Division, University of the Ryukyus (Mathematics and Natural Sciences)
+    volume: '19'
+    pages: 1–25
+    contains: >-
+      The 3-primary stable stems: Table A (pp. 7–9) to stem 76, after May and Oka, and Table B (pp. 17–18, Theorem 3.19) for the stems 77 to 103.
+    notation: >-
+      His $\lambda$ and $\mu$ are the $x_{68}$ and $x_{75}$ of the atlas.
+    read: >-
+      Read: Tables A and B, Theorem 3.19 and the remark on p. 18. The proofs of the differentials were not followed.
+  - id: Aubry1984
+    type: article
+    authors: [Marc Aubry]
+    title: Calculs de groupes d'homotopie stables de la sphère, par la suite spectrale d'Adams–Novikov
+    year: 1984
+    venue: Mathematische Zeitschrift
+    volume: '185'
+    pages: 45–91
+    doi: 10.1007/BF01214973
+    contains: >-
+      Théorème principal (p. 46): the 5-primary stable stems 1 to 759, in a table of generators (pp. 48–51), and for $p\geq5$ the $p$-primary part below the stem $3p^2q+4pq$, $q=2(p-1)$.
+    notation: >-
+      $\alpha_{t/2}$ and $\varphi$ have order $p^2$, $\alpha_{t/3}$ order $p^3$; his $\beta_{5/5}$ stands only in products, as in $\alpha_1\beta_{5/5}$ (stem 205).
+    read: >-
+      Read: pp. 45–51, with the table. The proofs were not read.
+  - id: DavisTheriault2008
+    type: article
+    authors: [Donald M. Davis, Stephen D. Theriault]
+    title: Odd-primary homotopy exponents of compact simple Lie groups
+    year: 2008
+    venue: Geometry & Topology Monographs
+    volume: '13'
+    pages: 195–201
+    arxiv: math/0601441
+    doi: 10.2140/gtm.2008.13.195
+    contains: >-
+      Theorem 1.1 and Corollary 1.3 (pp. 195–196): bounds for $\operatorname{SU}(n)$, and the two cases where they meet. Table 1 (p. 198): the exceptional groups.
+    notation: >-
+      $\exp_p(X)=e$ means that $p^e$ is the largest order of a cyclic $p$-summand in the homotopy groups of $X$.
+    read: >-
+      Read as the arXiv version of the published paper: pp. 195–199.
+  - id: Mukai2008
+    type: article
+    authors: [Juno Mukai]
+    title: Determination of the order of the $P$-image by Toda brackets
+    year: 2008
+    venue: Geometry & Topology Monographs
+    volume: '13'
+    pages: 355–383
+    arxiv: '0904.1006'
+    doi: 10.2140/gtm.2008.13.355
+    contains: >-
+      Theorem 1 with Tables 1 and 2 (pp. 355–357): the 2-primary order of $[\iota_n,\alpha]$ for the generators $\alpha$ of the stems $k\leq24$ and $n\geq k+2$, by $n$ modulo $8$.
+    notation: >-
+      His $P$ is Toda's $\Delta$, and $[\iota_n,\alpha]=P(E^{n+1}\alpha)$ up to sign ($E^{n-1}$ in the text of p. 355).
+    read: >-
+      Read as the arXiv version of the published paper: pp. 355–357. The proofs were not read.
+  - id: MiyauchiMukai2026
+    type: preprint
+    authors: [Toshiyuki Miyauchi, Juno Mukai]
+    title: Relations in the 24-th homotopy groups of spheres
+    year: 2026
+    arxiv: '2606.12046'
+    contains: >-
+      Theorem 1.1 (p. 1): $\langle\bar\nu,\sigma,\bar\nu\rangle=\langle\nu,\eta,\bar\sigma\rangle=\eta\eta^*\sigma$. Theorem 1.3 (p. 2): relations for $\bar\nu_6\omega_{14}$ and $\bar\nu_7\omega_{15}$.
+    read: >-
+      Read as arXiv v1 (10 June 2026): pp. 1–2.
+    proofs_unchecked: true
+  - id: Nishimura2026
+    type: preprint
+    authors: [Osamu Nishimura]
+    title: A fourfold Toda bracket that is not defined, although both threefold subbrackets contain zero
+    year: 2026
+    arxiv: '2611.29239'
+    contains: >-
+      Theorem A (p. 1): the stable bracket $\langle\nu^2,2,\eta^2,\nu\rangle$ is not defined. Theorem B (p. 2): the same unstably on $S^n$, $n\geq10$.
+    read: >-
+      Read as arXiv v1 (22 November 2026): pp. 1–3.
+    proofs_unchecked: true
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -10361,11 +10484,12 @@ map_rules:
     sketch: >-
       A section sends $f\colon S^{a-b}\to S^{p-q}$ to $f\wedge S^{b\sigma}$, followed by the inclusion
       $S^{(p-q)+b\sigma}\subset S^{p,q}$. It is a homomorphism, as the sum uses a trivial coordinate. Since the same holds one
-      degree higher, Bredon's exact sequence gives the kernel. Stably this is Bredon's splitting for $w\leq0$. The unstable
-      argument is ours (`research/c2-unstable-splitting.md`, §2).
+      degree higher, Bredon's exact sequence gives the kernel. Stably this is Bredon's splitting for $w\leq0$, unstably it is
+      a case of Hauschild's splitting theorem. The argument given here is ours (`research/c2-unstable-splitting.md`, §2).
     citations:
       - {ref: Bredon1968, locator: 'pp. 286–287', note: 'the exact sequence of the fixed point map φ for any G-space'}
       - {ref: Bredon1968, locator: '(11) (p. 291)', note: 'the stable statement: φ is onto and splits for k ≤ 0'}
+      - {ref: Hauschild1977Zerspaltung, locator: 'Satz 3.4 and Bemerkung 3.5 b) (p. 282)', role: original, note: 'the general splitting: take $V=W=b\sigma$, $M=S^{a-b}$, $Y=S^{(p-q)+(q-b)\sigma}$; the remark, that the base point of $Y$ need not be separate, is without proof'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -18078,6 +18202,7 @@ families:
     citations:
       - {ref: Bredon1968, locator: 'pp. 286–287', note: 'the exact sequence of the fixed point map'}
       - {ref: tomDieck1987, locator: 'II (4.11) (pp. 125–126)', note: 'the theorem for simply connected fixed points, which this continues'}
+      - {ref: Hauschild1977Zerspaltung, locator: 'Satz 4.5 a) (p. 287)', role: original, note: 'with $V=W=2+q\sigma$, whose unit sphere is $S^{1+q\sigma}$: the unbased classes are $\mathbb{Z}\times\mathbb{Z}$ as a set; the group structure and the degrees are our step'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -31912,7 +32037,7 @@ tables:
       $\pi^s_k$ for $91\le k\le106$, $k\neq101$: the elements of Ravenel's Table A3.4 (3-primary stable homotopy
       without the image of $J$; order 3 unless indicated, $x_{93}$ of order 9) plus the 3-component of the image of
       $J$, $\mathbb{Z}/3^{m+1}$ in stem $4t-1$ with $t=s\cdot3^m$, $3\nmid s$. The sum is the atlas's step. Stem 101 is
-      left out (Table A3.4 and Theorem 7.5.3 differ there), and so are 107 and 108, which the table lists beyond the
+      left out (Table A3.4 and Theorem 7.5.3 differ there; see `nakamura_1975_three_primary_stem_101`), and so are 107 and 108, which the table lists beyond the
       end of Theorem 7.5.3. The 2-primary parts of these stems are not known to the atlas, so no integral value
       follows.
     sketch: >-
@@ -31926,6 +32051,7 @@ tables:
       - {ref: Ravenel2003, locator: 'Appendix 3, p. 366, the omitted v₁-periodic summands Z/(p^{m+1}) in stem (2p−2)t − 1, t = s·p^m', note: 'the image of J at p = 3, added by the atlas'}
       - {ref: Ravenel2003, locator: 'Theorem 1.1.13 (p. 5)', note: 'im J is a cyclic direct summand in stem 4k − 1 whose 3-component is Z_(3)/(3k)'}
       - {ref: Ravenel2003, locator: 'Theorem 7.5.3, list O (pp. 278–279)', note: 'the computation behind the table; agrees with it in stems 91–100 and 102–106'}
+      - {ref: Nakamura1975, locator: 'Table B (pp. 17–18), stems 91 to 103', role: confirmation, note: 'the same groups, from the mod 3 Adams spectral sequence'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -31951,6 +32077,34 @@ tables:
       - {source: {k: 104}, value: {latex: '\mathbb{Z}/3', plain: Z/3}, note: '3-primary component only. α₁β₁²γ₂'}
       - {source: {k: 105}, value: {latex: '0', plain: '0'}, note: '3-primary component only. Nothing in Table A3.4; no im J'}
       - {source: {k: 106}, value: {latex: '\mathbb{Z}/3', plain: Z/3}, note: '3-primary component only. x₁₀₆ = β₇ ± β₉/₉'}
+    localization: {kind: completion, at: 3}
+  - id: nakamura_1975_three_primary_stem_101
+    atlas: classical_stable
+    title: '3-primary stable stem 101 (Nakamura 1975)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    statement: >-
+      **3-primary component only (completed at 3); not the integral group.** The 3-primary part of $\pi^s_{101}$ is $(\mathbb{Z}/3)^2$, computed by Nakamura with the
+      mod 3 Adams spectral sequence. Two places in Ravenel's book differ in this stem: Table A3.4 lists $\beta_1^2\gamma_2$ alone, and Theorem 7.5.3 also has $\underline{2}\beta_1^2\beta_5$, printed under stem 100.
+      Our computation of the Adams–Novikov spectral sequence agrees with Nakamura (`research/odd-primes.md`, §3).
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: Nakamura1975, locator: 'Table B (p. 18), $t-s=101$; Theorem 3.19 (p. 17)', role: original, note: '$Z_3+Z_3$'}
+      - {ref: Ravenel2003, locator: 'Table A3.4 (p. 369) and Theorem 7.5.3 (pp. 278–279)', role: confirmation, note: 'the theorem, with its second line under 100 moved to 101'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Table B read on the page image; the proofs of the differentials were not followed. After the published differentials, all that our table of $E_2$ leaves in stem 101 is $(\mathbb{Z}/3)^2$ in filtration 7, so no extension is hidden, and the image of $J$ is zero there.
+        Tables A and B were compared with the 3-primary parts of the atlas in all stems 1 to 103: they differ only in stem 75 (erratum `nakamura_1975_table_a_stem_75`).
+    added: '2026-12-27'
+    cells:
+      - {source: {k: 101}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: (Z/3)^2}, note: '3-primary component only. No im J (stem ≢ 3 mod 4)'}
     localization: {kind: completion, at: 3}
   - id: ravenel_five_primary_stems_91_126
     atlas: classical_stable
@@ -31980,6 +32134,7 @@ tables:
       - {ref: Ravenel2003, locator: 'Appendix 3, p. 366, the omitted v₁-periodic summands Z/(p^{m+1}) in stem (2p−2)t − 1, t = s·p^m', note: 'the image of J at p = 5, added by the atlas'}
       - {ref: Ravenel2003, locator: 'Theorem 1.1.13 and Theorem 1.1.14 (p. 5)', note: 'im J as a cyclic direct summand; the p-component of coker J through dimension 3pq − 6 = 114 at p = 5, each generator of order p'}
       - {ref: Ravenel2003, locator: 'Theorem 7.6.5, first installment (p. 284), and the opening of §7.6 (p. 281)', note: 'the computation behind the table (to the 1000-stem); the same four elements in stems 91–126'}
+      - {ref: Aubry1984, locator: 'Théorème principal (p. 46) and its table (pp. 48–49), degrees 91 to 126', role: confirmation, note: 'the same groups, computed independently'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -36232,6 +36387,270 @@ tables:
       - {target: {n: 8}, source: {i: 79}, value: {latex: '0', plain: '0'}}
       - {target: {n: 8}, source: {i: 80}, value: {latex: '0', plain: '0'}}
       - {target: {n: 8}, source: {i: 81}, value: {latex: '0', plain: '0'}}
+  - id: mimura_nishida_toda_1977_e7_p_geq_5
+    atlas: exceptional
+    title: 'Components at the primes $p\geq5$ of $E_7$'
+    base: {id: p_geq_5}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      **The components at the primes $p\geq5$ together, not the integral groups:** $\pi_i(E_7)\otimes\mathbb{Z}[1/6]$ for $3\leq i\leq41$, the
+      atlas writing $\mathbb{Z}$ for $\mathbb{Z}[1/6]$. At $p\geq11$ from Mimura–Toda. At $5$ and $7$ by the decompositions of
+      Mimura–Nishida–Toda, $E_7\simeq_5B_1^5(5)\times B_7^2(5)$ and $E_7\simeq_7B_1^3(7)\times B_5^3(7)\times S^{19}$, and their first homotopy
+      groups of the factors. In this range the torsion at $5$ is $\mathbb{Z}/25$ in the degrees $30$ and $38$, both from $B_7^2(5)$; at $7$ it is
+      $\mathbb{Z}/7$ in degree $30$, the class $\alpha_1$ of $S^{19}$, and $\mathbb{Z}/49$ in degree $38$, from $B_1^3(7)$.
+      No text read here states these sums.
+    sketch: >-
+      Of $B_1^k(p)$ the source gives the degrees with torsion here, not the groups. (1) $B_1^3(7)$ is the only factor of $\operatorname{SU}(19)$ at $7$
+      that can have torsion in degree $38$, since the classes $\alpha_i$ of $S^{2j+1}$ lie in degree $2j+12i$. (2) $\pi_{38}(\operatorname{SU}(19))\cong\mathbb{Z}/19!$ by
+      Borel–Hirzebruch, and $7^2$ is the $7$-part of $19!$. Step (1) is ours; Davis–Theriault use the same argument.
+    techniques: []
+    citations:
+      - {ref: MimuraNishidaToda1977, locator: 'Theorem 8.1 (p. 668)', role: original, note: 'the decompositions of $E_7$ at $5$ and $7$'}
+      - {ref: MimuraNishidaToda1977, locator: 'Proposition 6.3 (p. 650) and Proposition 6.6 (p. 654)', role: original, note: 'the groups of $B_m^k(p)$ for $m\geq2$, and the degrees with torsion for $m=1$'}
+      - {ref: MimuraNishidaToda1977, locator: 'Theorem 3.5 (p. 640)', note: 'the factors of $\operatorname{SU}(n)$'}
+      - {ref: MimuraToda1970, locator: 'Table 5 (p. 329) and Lemma 4.3 (p. 328)', note: 'the primes $p\geq11$ and the free part (`mimura_toda_1970_p_geq_11`)'}
+      - {ref: DavisTheriault2008, locator: 'Proof of Theorem 1.1 (p. 199)', note: '$\pi_{2n-2}(\operatorname{SU}(n-1))\cong\mathbb{Z}/(n-1)!$ after Borel–Hirzebruch, and its $p$-component in one factor'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The statements were read on the page images, their proofs were not followed in full. Lemma 10.2 of the source (p. 678) lists the same degrees at $7$.
+        The two orders $7^2$ and $5^2$ agree with a computation of the $v_1$-periodic groups of $\operatorname{SU}(n)$ from Stirling numbers. The argument has not been gone through by a second reader.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 7}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 11}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 15}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 16}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 17}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 18}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 19}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 20}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 21}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 22}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 23}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 24}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 25}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 26}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 27}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 29}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 30}, value: {latex: '\mathbb{Z}/25\oplus\mathbb{Z}/7\oplus\mathbb{Z}/11', plain: 'Z/25 + Z/7 + Z/11'}}
+      - {target: {n: 7}, source: {i: 31}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 32}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 33}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 34}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 35}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 36}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 37}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 38}, value: {latex: '\mathbb{Z}/25\oplus\mathbb{Z}/49\oplus\mathbb{Z}/11\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19', plain: 'Z/25 + Z/49 + Z/11 + Z/13 + Z/19'}}
+      - {target: {n: 7}, source: {i: 39}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 40}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 41}, value: {latex: '0', plain: '0'}}
+  - id: mimura_nishida_toda_1977_e8_p_geq_7
+    atlas: exceptional
+    title: 'Components at the primes $p\geq7$ of $E_8$'
+    base: {id: p_geq_7}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      **The components at the primes $p\geq7$ together, not the integral groups:** $\pi_i(E_8)\otimes\mathbb{Z}[1/30]$ for $3\leq i\leq81$, $i\neq74$, the
+      atlas writing $\mathbb{Z}$ for $\mathbb{Z}[1/30]$. At $p\geq11$ from Mimura–Toda. At $7$ by $E_8\simeq_7B_1^4(7)\times B_{11}^4(7)$: the torsion
+      there is $\mathbb{Z}/343$ in the degrees $50$, $62$ and $74$, from $B_1^4(7)$, and $\mathbb{Z}/2401$ in degree $70$, from $B_{11}^4(7)$. Degree $74$ has no cell,
+      because its value at $19$ rests on a correction (erratum `mimura_toda_1970_table_6_e8_degree_74`). At $5$ the group $E_8$ has torsion in its homology and does not split in this way.
+      No text read here states these sums.
+    sketch: >-
+      Write $B^k$ for $B_1^k(7)$, with the spheres $S^3,S^{15},S^{27},S^{39},S^{51},S^{63}$ for $k=6$. (1) The $7$-part of $\pi_{2N}(\operatorname{SU}(N))\cong\mathbb{Z}/N!$ lies in
+      $B^4$, $B^5$, $B^6$ for $N=25$, $31$, $37$; so $\pi_{50}(B^4)$, $\pi_{62}(B^5)$, $\pi_{74}(B^6)$ are cyclic of order $7^3$, $7^4$, $7^5$. (2) The fibration $B^4\to B^5\to S^{51}$, with
+      $\pi_{63}(S^{51})_{(7)}=0$, $\pi_{62}(S^{51})_{(7)}=\mathbb{Z}/7$ and $\pi_{61}(B^4)=0$ (Proposition 6.6), gives $\pi_{62}(B^4)=\mathbb{Z}/7^3$. (3) In the same way, over $S^{63}$ and then
+      $S^{51}$, $\pi_{74}(B^5)=\mathbb{Z}/7^4$ and $\pi_{74}(B^4)=\mathbb{Z}/7^3$. Steps (1) to (3) are ours.
+    techniques: []
+    citations:
+      - {ref: MimuraNishidaToda1977, locator: 'Theorem 8.1 (p. 668)', role: original, note: 'the decomposition of $E_8$ at $7$'}
+      - {ref: MimuraNishidaToda1977, locator: 'Proposition 6.3 (p. 650) and Proposition 6.6 (p. 654)', role: original, note: 'the groups of $B_{11}^4(7)$, and the degrees with torsion of $B_1^k(7)$'}
+      - {ref: MimuraNishidaToda1977, locator: 'Theorem 3.5 (p. 640)', note: 'the factors of $\operatorname{SU}(n)$'}
+      - {ref: MimuraToda1970, locator: 'Table 6 (p. 329) and Lemma 4.3 (p. 328)', note: 'the primes $p\geq11$ and the free part (`mimura_toda_1970_p_geq_11`)'}
+      - {ref: DavisTheriault2008, locator: 'Proof of Theorem 1.1 (p. 199)', note: '$\pi_{2n-2}(\operatorname{SU}(n-1))\cong\mathbb{Z}/(n-1)!$ after Borel–Hirzebruch, and its $p$-component in one factor'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The statements were read on the page images, their proofs were not followed in full. Lemma 10.2 of the source (p. 678) lists the same degrees at $7$.
+        The orders $7^3$ agree with a computation of the $v_1$-periodic groups of $\operatorname{SU}(n)$ from Stirling numbers. The argument has not been gone through by a second reader.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 8}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 11}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 15}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 16}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 17}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 18}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 19}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 20}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 21}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 22}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 23}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 24}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 25}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 26}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 27}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 29}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 30}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 31}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 32}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 33}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 34}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 35}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 36}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 37}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 38}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 39}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 40}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 41}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 42}, value: {latex: '\mathbb{Z}/11', plain: 'Z/11'}}
+      - {target: {n: 8}, source: {i: 43}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 44}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 45}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 46}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 47}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 48}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 49}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 50}, value: {latex: '\mathbb{Z}/343\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19', plain: 'Z/343 + Z/13 + Z/19'}}
+      - {target: {n: 8}, source: {i: 51}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 52}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 53}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 54}, value: {latex: '\mathbb{Z}/121\oplus\mathbb{Z}/17', plain: 'Z/121 + Z/17'}}
+      - {target: {n: 8}, source: {i: 55}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 56}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 57}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 58}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 59}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 60}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 61}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 62}, value: {latex: '\mathbb{Z}/343\oplus\mathbb{Z}/11\oplus\mathbb{Z}/169\oplus\mathbb{Z}/19\oplus\mathbb{Z}/31', plain: 'Z/343 + Z/11 + Z/169 + Z/19 + Z/31'}}
+      - {target: {n: 8}, source: {i: 63}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 64}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 65}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 66}, value: {latex: '\mathbb{Z}/121\oplus\mathbb{Z}/17\oplus\mathbb{Z}/23', plain: 'Z/121 + Z/17 + Z/23'}}
+      - {target: {n: 8}, source: {i: 67}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 68}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 69}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 70}, value: {latex: '\mathbb{Z}/2401\oplus\mathbb{Z}/169\oplus\mathbb{Z}/17\oplus\mathbb{Z}/19\oplus\mathbb{Z}/23\oplus\mathbb{Z}/29', plain: 'Z/2401 + Z/169 + Z/17 + Z/19 + Z/23 + Z/29'}}
+      - {target: {n: 8}, source: {i: 71}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 72}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 73}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 75}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 76}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 77}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 78}, value: {latex: '\mathbb{Z}/121\oplus\mathbb{Z}/289\oplus\mathbb{Z}/23\oplus\mathbb{Z}/29', plain: 'Z/121 + Z/289 + Z/23 + Z/29'}}
+      - {target: {n: 8}, source: {i: 79}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 80}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 81}, value: {latex: '0', plain: '0'}}
+  - id: e7_integral_from_primary_parts
+    atlas: exceptional
+    title: '$E_7$ in degrees 16 to 25, from its primary parts'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      The integral groups $\pi_i(E_7)$ for $16\leq i\leq25$, put together from the primary components: at $2$ from Kachi, at $3$ from
+      Kachi–Mimura, at the primes $p\geq5$ from Mimura–Nishida–Toda and Mimura–Toda, which have no torsion below degree $30$. The free part
+      is one $\mathbb{Z}$ in each degree of a primitive generator ($3,11,15,19,23,27,35$). No text read here states these integral groups.
+    techniques: []
+    citations:
+      - {ref: KachiNagoya1968, locator: '§1, the table of $E_7$ (p. 110); Proposition 4.4 (p. 132) for degree 23', note: 'the 2-primary components (`kachi_1968_e678_two_primary`)'}
+      - {ref: KachiMimura1999, locator: 'Theorem 1, the table (pp. 47–48)', note: 'the 3-primary components (`kachi_mimura_1999_three_primary`)'}
+      - {ref: MimuraNishidaToda1977, locator: 'Theorem 8.1 (p. 668); Propositions 6.3 and 6.6 (pp. 650, 654)', note: 'no torsion at $5$ and $7$ below degree $30$ (`mimura_nishida_toda_1977_e7_p_geq_5`)'}
+      - {ref: MimuraToda1970, locator: 'Table 5 (p. 329) and Lemma 4.3 (p. 328)', note: 'the primes $p\geq11$, the free part'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The components at $2$ and $3$ are taken from the two tables of the atlas. Combining the components is the atlas's step.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 7}, source: {i: 16}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 17}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 18}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}
+      - {target: {n: 7}, source: {i: 19}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 7}, source: {i: 20}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 21}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {n: 7}, source: {i: 22}, value: {latex: '\mathbb{Z}/108', plain: 'Z/108'}}
+      - {target: {n: 7}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
+      - {target: {n: 7}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 7}, source: {i: 25}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+  - id: e8_integral_from_primary_parts
+    atlas: exceptional
+    title: '$E_8$ in degrees 23 to 28, from its primary parts'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      The integral groups $\pi_i(E_8)$ for $23\leq i\leq28$, put together from the primary components: at $2$ from Kachi, at $3$ from
+      Kachi–Mimura, at $7$ from Mimura–Nishida–Toda, at the primes $p\geq11$ from Mimura–Toda; the last two have no torsion below degree $42$. At $5$ there is no torsion in these
+      degrees by the cells of the 3-connected cover. No text read here states these integral groups.
+    sketch: >-
+      At $5$: (1) $H^*(\tilde E_8;\mathbb{Z}/5)$ is exterior on classes of degree $15,23,27,35,39,47$ in degrees below $50$ (Mimura–Toda 1991), so localized at $5$ the
+      cover has cells of dimension $15,23,27$ and then from $35$ on. (2) Its groups in the degrees $23$ to $28$ are built from the $5$-primary stems $8$ to $13$ of $S^{15}$, $0$ to $5$ of $S^{23}$, $0$ and $1$ of $S^{27}$.
+      These have no torsion, as the first stems with torsion at $5$ are $7$ and $15$. (3) The groups are therefore free at $5$. Steps (2) and (3) are ours.
+    techniques: []
+    citations:
+      - {ref: KachiNagoya1968, locator: '§1, the table of $E_8$ (p. 109)', note: 'the 2-primary components (`kachi_1968_e678_two_primary`)'}
+      - {ref: KachiMimura1999, locator: 'Theorem 1, the table (pp. 47–48)', note: 'the 3-primary components (`kachi_mimura_1999_three_primary`)'}
+      - {ref: MimuraToda1991, locator: 'Ch. VII, proof of Theorem 5.16 (p. 418); Ch. VI, Theorem 7.15 (p. 362)', note: 'the cohomology of the 3-connected cover at $5$; the complex $S^{15}\cup e^{23}\cup e^{27}$ below degree $28$'}
+      - {ref: MimuraNishidaToda1977, locator: 'Theorem 8.1 (p. 668); Propositions 6.3 and 6.6 (pp. 650, 654)', note: 'no torsion at $7$ below degree $50$ (`mimura_nishida_toda_1977_e8_p_geq_7`)'}
+      - {ref: MimuraToda1970, locator: 'Table 6 (p. 329) and Lemma 4.3 (p. 328)', note: 'the primes $p\geq11$, the free part'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The components at $2$ and $3$ are taken from the two tables of the atlas. The value in degree $23$ agrees with erratum `mimura_toda_1991_pi_23_e8`. The argument at $5$ has not been gone through by a second reader.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 8}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 8}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 8}, source: {i: 25}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {n: 8}, source: {i: 26}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 27}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 28}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
   - id: yang_2026_so_27
     atlas: classical_so
     title: '2-primary components of $\pi_{27}(\operatorname{SO}(n))$ (Yang et al. 2026)'
@@ -37833,7 +38252,7 @@ element_tables:
       - {name: '\alpha_{3,5}', source: {k: 23}, order: 5, basis: true, note: 'generates the image of J at 5'}
       - {name: '\alpha_{2,7}', source: {k: 23}, order: 7, basis: true, note: 'generates the image of J at 7'}
       - {name: '\alpha_{1,13}', source: {k: 23}, order: 13, basis: true, note: 'generates the image of J at 13'}
-      - {name: '\eta\eta^*\sigma', called: [{name: '\delta', up_to: '$\eta\rho_{23}$'}], source: {k: 24}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 h4 c0'}}
+      - {name: '\eta\eta^*\sigma', called: [{name: '\delta', up_to: '$\eta\rho_{23}$'}], source: {k: 24}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 h4 c0'}, note: 'equal to the Toda brackets $\langle\bar\nu,\sigma,\bar\nu\rangle$ and $\langle\nu,\eta,\bar\sigma\rangle$ (Miyauchi–Mukai 2026, Theorem 1.1; a preprint)'}
       - {name: '\eta\rho_{23}', aliases: ['\bar\mu\sigma'], source: {k: 24}, order: 2, basis: true, filtration: 11, detected_by: {class: 'P^2 c0'}, note: 'the classes do not show this product (Isaksen–Wang–Xu, Table 18)'}
       - {name: '\eta^2\rho_{23}', aliases: ['\eta\bar\mu\sigma'], source: {k: 25}, order: 2, basis: true, filtration: 12, detected_by: {class: 'P^2 h1 c0'}}
       - {name: '\mu_{25}', called: [{name: '\mu_3', up_to: '$\eta^2\rho_{23}$'}], source: {k: 25}, order: 2, basis: true, filtration: 13, detected_by: {class: 'P^3 h1'}, note: 'the next of Adams''s elements after $\mu$ and $\bar\mu$'}
@@ -55337,6 +55756,60 @@ notes:
       date: '2026-12-15'
       note: "Statements read in the text layer, pp. 188–193 of the article and pp. 3, 29, 38 of the second preprint also on the page images (pp. 156, 189). The bidegrees in the atlas's indexing are the atlas's translation. Checked against the atlas: $\\pi_{10,6}(S^{6,3})=0$ over perfect fields (`afw_pi_10_6_of_s_6_3`), and over $\\mathbb{C}$ the groups $\\pi_{5,3}$ and $\\pi_{6,4}$ of $S^{3,2}$ are $\\mathbb{Z}/2$ and $\\mathbb{Z}/12$. The long homotopies and diagrams of the proofs were not checked; the reason given for minimality ($\\eta_4\\nu_5$, $\\nu_5\\eta_8$) is the atlas's, from Toda's tables."
     discovered: 2024
+  - id: exponents_of_exceptional_groups
+    kind: beyond
+    title: The largest odd torsion in the exceptional groups
+    text: >-
+      Let $\exp_p(G)=e$ if $p^e$ is the largest order of a cyclic $p$-summand in the groups $\pi_i(G)$, all $i$ together. For most exceptional groups and odd primes it is known:
+      $6$ for $G_2$ at $3$ and $5$, then $5$; $12$ for $F_4$ and $E_6$ at $3$ and $11$, then $11$; $18$ for $E_7$ at $17$, then $17$; $30$ for $E_8$ at $29$, then $29$. At the other primes from $5$ on Davis and Theriault leave at most four values, such as
+      $18$ to $20$ for $E_7$ at $5$ and $29$ to $32$ for $E_8$ at $7$; $E_7$ and $E_8$ at $3$ are not treated. The lower bounds come from $v_1$-periodic homotopy, the upper ones from maps to spheres.
+      The orders in the atlas are still small: $7^4$ in $\pi_{70}(E_8)$, $5^2$ in $\pi_{30}(E_7)$. For $\operatorname{SU}(n)$ with $n>p$ the exact value, $n$, is known only for $n=p+1$ and $n=2p$.
+    about:
+      - {atlas: exceptional, target: {n: 7}, source: {i: 30}}
+      - {atlas: exceptional, target: {n: 8}, source: {i: 70}}
+    citations:
+      - {ref: DavisTheriault2008, locator: 'Theorem 1.10 with Table 1 (pp. 197–198); Corollary 1.3 (p. 196)', role: original}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Table 1 read on the page image. "Known only" is the state of 2008.
+  - id: whitehead_products_with_iota
+    kind: beyond
+    title: When the Whitehead product with $\iota_n$ vanishes
+    text: >-
+      The kernel of the suspension just outside the stable range consists of Whitehead products $[\iota_n,\alpha]$. Mukai gives their 2-primary orders for the generators $\alpha$ of the stems $k\leq24$ and
+      $n\geq k+2$, by $n$ modulo $8$. For $\eta$ the order is $2$, and $1$ if $n\equiv3$ mod $4$. For $\eta^2$ it is $1$ if $n\equiv2,3$ mod $4$, else $2$. For $\nu$ it is $8$ if $4\mid n$ ($4$ if $n=12$), $4$ if $n\equiv2$ mod $4$, $2$ for odd $n$, but $1$ if $n\equiv7$ mod $8$ or $n=2^i-3$.
+      For $\sigma$ it is $16$ for even $n$ and $2$ for odd $n$, but $1$ if $n\equiv15$ mod $16$. Some entries are left open, as $[\iota_n,\sigma^2]$ for $n\equiv8$ mod $16$.
+    about:
+      - {atlas: classical_unstable, target: {n: 12}, source: {i: 26}}
+      - {atlas: classical_unstable, target: {n: 10}, source: {i: 26}}
+    citations:
+      - {ref: Mukai2008, locator: 'Theorem 1 (p. 355), Tables 1 and 2 with the displayed formula for $\nu$ (pp. 356–357)', role: transcribed_from}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The tables read on the page images. The atlas's lists of generators have 15 of these products by name in the range $n\geq k+2$ (with $\eta$, $\nu$, $\sigma$, $\mu$ or $\rho$): all 15 orders agree.
+  - id: undefined_fourfold_toda_bracket
+    kind: beyond
+    title: A fourfold Toda bracket that does not exist
+    text: >-
+      A fourfold bracket $\langle\alpha_1,\alpha_2,\alpha_3,\alpha_4\rangle$ can only be defined if both threefold brackets inside it contain zero. Isaksen asked for an example in the stable stems where this is not enough. By a preprint of Nishimura,
+      $\langle\nu^2,2,\eta^2,\nu\rangle$ is one: $\langle\nu^2,2,\eta^2\rangle=\{0,\nu^3,\eta\varepsilon,\nu^3+\eta\varepsilon\}$ and $\langle2,\eta^2,\nu\rangle=\{0,\nu^2\}$ contain zero, but no choice of the middle null-homotopy makes both vanish at once.
+      If it were defined, the bracket would lie in stem $13$.
+    about:
+      - {atlas: classical_stable, source: {k: 13}}
+    citations:
+      - {ref: Nishimura2026, locator: 'Theorem A (v1, p. 1); Isaksen''s question as quoted on p. 1', role: original}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        A preprint; the proof was not checked. Isaksen's question is as Nishimura quotes it.
 problems:
   - id: ravenel_telescope_conjecture
     title: Ravenel's telescope conjecture
@@ -61857,6 +62330,95 @@ errata:
     atlas_choice: 'The essay on the EHP sequence uses the theorem.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'p. 31 read on the page of the online edition; the printed book was not compared'}
     added: '2026-12-26'
+  - id: nakamura_1975_table_a_stem_75
+    kind: error
+    title: 'Nakamura 1975, Table A: the 3-primary stem 75 is $\mathbb{Z}/9\oplus\mathbb{Z}/3$'
+    statement: >-
+      Table A gives $Z_3+Z_3+Z_3$ in stem 75, generated by $\mu$, $\alpha_1\beta_1^2\beta_2^2$ and $\alpha_{19}$. The order is right, but there is an extension: $3\mu=\pm\alpha_1\beta_1^2\beta_2^2$, so the group is $\mathbb{Z}/9\oplus\mathbb{Z}/3$.
+      The table collects earlier results of May and Oka; the new part of the paper starts in stem 77.
+    correction:
+      ref: Nakamura1975
+      place: 'Table A (p. 9), $t-s=75$'
+      printed: '$Z_3+Z_3+Z_3$'
+      correct: '$Z_9+Z_3$'
+    sources:
+      - {ref: Nakamura1975, locator: 'Table A (p. 9), $t-s=75$', says: '$Z_3+Z_3+Z_3$, with the generators $\mu$, $\alpha_1\beta_1^2\beta_2^2$, $\alpha_{19}$'}
+      - {ref: Ravenel2003, locator: '§7.5 (p. 281)', says: 'a nontrivial extension in the 75-stem'}
+    about:
+      - {atlas: classical_stable, source: {k: 75}}
+    resolution:
+      state: resolved
+      text: >-
+        Ravenel proves the extension with Toda brackets, and the table of Isaksen, Wang and Xu has $\mathbb{Z}/9$ and $\mathbb{Z}/3$ in this stem.
+      by:
+        - {ref: Ravenel2003, locator: '§7.5 (p. 281)'}
+      basis: source
+    atlas_choice: 'The atlas has $\mathbb{Z}/9\oplus\mathbb{Z}/3$ at 3 in this stem.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Table A and p. 281 of Ravenel read on the page images.
+    added: '2026-12-27'
+  - id: ravenel_2003_table_a3_5_degrees
+    kind: misprint
+    title: 'Ravenel 2003, Table A3.5: five entries whose degree does not fit'
+    statement: >-
+      Five products in the table of the 5-primary stems do not have the degree of their line. With $|\beta_{i/j}|=48i-8j-2$, $|\gamma_2|=437$ and an increase of $8k-1$ for an underlined $k$: $\beta_1^2\beta_2\beta_9$ lies in stem $584$, not $583$; in $680$ the $5$ before $\gamma_2$ is superfluous, as
+      $\underline{2}\beta_1^6\gamma_2$ has this degree; in $713$ the numeral of the underlined symbol is missing; $\beta_1^2\beta_1\beta_{14}$ is not in $824$, but $\beta_1^2\beta_2\beta_{14}$ is; $\beta_{10/9}$ in $894$ does not exist, and $\beta_1^{12}\beta_{10/5}$ has this degree.
+    correction:
+      ref: Ravenel2003
+      place: 'Table A3.5 (pp. 372–374), stems 583, 680, 713, 824, 894'
+      printed: '583; $\underline{2}\beta_1^65\gamma_2$; $\underline{\beta}{}_1^2\beta_{13}$; $\beta_1^2\beta_1\beta_{14}$; $\beta_1^{12}\beta_{10/9}$'
+      correct: '584; $\underline{2}\beta_1^6\gamma_2$; $\underline{3}\beta_1^2\beta_{13}$; $\beta_1^2\beta_2\beta_{14}$; $\beta_1^{12}\beta_{10/5}$'
+    sources:
+      - {ref: Ravenel2003, locator: 'Table A3.5 (pp. 372–374)', says: 'the five lines as printed'}
+      - {ref: Aubry1984, locator: 'the table (pp. 50–51)', says: '$\beta_1^2\beta_2\beta_9$ in degree 584, nothing outside the image of $J$ in 583'}
+    resolution:
+      state: resolved
+      text: >-
+        Settled by the degrees, which is our own count; for stem 584 Aubry's table says the same.
+      by:
+        - {ref: Aubry1984, locator: 'the table (p. 50), degree 584'}
+      basis: atlas
+    atlas_choice: 'None: the atlas takes values from this table only up to stem 126.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The five lines read on the page images of the second edition. We did not compare the author's own list of errata, nor check the degrees of the whole table.
+    added: '2026-12-27'
+  - id: aubry_1984_table_generators
+    kind: misprint
+    title: 'Aubry 1984, the table of generators: four names whose degree does not fit'
+    statement: >-
+      Four generators in the table of the 5-primary stems do not have the degree of their line. With $|\alpha_t|=8t-1$, $|\beta_1|=38$, $|\beta_7|=326$ and $|\beta_8|=374$: in degree 215 the generator is $\alpha_{27}$, not $\alpha_{29}$, which stands again in 231; in 379 it is
+      $\langle\beta_1\beta_7,\alpha_1,\alpha_1\rangle$, not $\langle\beta_7\beta_7,\alpha_1,\alpha_1\rangle$; in 488 it is $\beta_1^3\beta_8$, not $\beta_1^3\beta_3$, which stands in 248; in 599 it is $\alpha_{75}$, not $\alpha_{74}$, which stands in 591. The groups are not affected, except that $\alpha_{75}$ has order $125$.
+    correction:
+      ref: Aubry1984
+      place: 'The table (pp. 48–50), degrees 215, 379, 488, 599'
+      printed: '$\alpha_{29}$; $\langle\beta_7\beta_7,\alpha_1,\alpha_1\rangle$; $\beta_1^3\beta_3$; $\alpha_{74}$'
+      correct: '$\alpha_{27}$; $\langle\beta_1\beta_7,\alpha_1,\alpha_1\rangle$; $\beta_1^3\beta_8$; $\alpha_{75/3}$'
+    sources:
+      - {ref: Aubry1984, locator: 'the table (pp. 48–50)', says: 'the four generators as printed'}
+      - {ref: Aubry1984, locator: 'Théorème principal (p. 46)', says: '$\alpha_{sp^2/3}$ has order $p^3$ for $s=1,2$'}
+    resolution:
+      state: resolved
+      text: >-
+        Settled by the degrees, our own count, and by the notation of the theorem. Ravenel's Table A3.5 has $\beta_1^3\beta_8$ in stem 488.
+      by:
+        - {ref: Aubry1984, locator: 'Théorème principal (p. 46), and the table in the degrees 231, 248 and 591'}
+      basis: atlas
+    atlas_choice: 'None: the atlas cites the table only for the stems 91 to 126.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The table read on the page images. Against Ravenel's Table A3.5 the numbers of generators outside the image of $J$ agree in all other stems to 759 from 405 to 759 except 583/584 (erratum `ravenel_2003_table_a3_5_degrees`), 684, 685 and 722, where Aubry puts a question mark, and 724 and 728, where one generator stands in different stems; in 723 the numbers agree, but Aubry's generator has a question mark. Up to 404 they agree with the atlas's own table.
+    added: '2026-12-27'
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization

@@ -105,7 +105,7 @@ where the base alone does not give a requirement: with the mark † and the hypo
 | `C2` | the group $C_2$ | the equivariant atlases |
 | `integral` | spaces, integrally | the classical atlases |
 | `two_primary`, `three_primary` | the group completed at 2, at 3 | §13.11; not a specialization of `integral` |
-| `p_geq_5`, `p_geq_11` | 2, 3 inverted; 2, 3, 5, 7 inverted | §13.41 |
+| `p_geq_5`, `p_geq_7`, `p_geq_11` | 2, 3 inverted; 2, 3, 5 inverted; 2, 3, 5, 7 inverted | §13.41 |
 | `l_adic` | $\ell$-completed | the étale atlas (§15.2) |
 
 Requirements: `perfect`, `infinite`, `char_ne_2`, `char_ne_3`, `char_0`, `char_pos`, `nonreal`, `finite_cd_level_4`, `cd_le_2`,
@@ -1784,18 +1784,18 @@ The atlases of spectra other than the sphere stand under a heading of their own,
 - **The site.** The console has a row "Spectra" under the groups; the sign is that of the stable spheres. Names of rows are in small letters everywhere, since KO, KU and TMF are other spectra. `signs.isSphereAtlas` says which atlases the site counts as atlases of spheres.
 - **Not built.** `motivic_kgl` and `motivic_kq` over fields, their values symbols of the base ($K$-groups, Grothendieck–Witt and Witt groups), concrete over ℂ, ℝ and finite fields; the covers: those of KGL are shifts of kgl, so a rule; for KQ rows or pages is open (K3).
 
-### 13.41 Primes inverted: the bases `p_geq_5` and `p_geq_11`
+### 13.41 Primes inverted: the bases `p_geq_5`, `p_geq_7` and `p_geq_11`
 
-These bases hold all primes $p\geq5$ (or $\geq11$) at once, so that the tables of Mimura–Toda (1970) enter as printed.
+These bases hold all primes $p\geq5$ (or $\geq7$, $\geq11$) at once, so that the tables of Mimura–Toda (1970) enter as printed.
 
 - **Field.** `localization: {kind: inversion, at: [2, 3]}`: the groups tensored with $\mathbb{Z}[1/6]$, which keeps the $p$-primary components for $p\geq5$. `at` is a list of distinct primes in increasing order (schema `inverted_primes`; otherwise E034). On a base or an
   item; not on a map rule or implication (E081).
 - **Values.** Written as the localized group: a free summand $\mathbb{Z}[1/6]$ is `Z` (as $\mathbb{Z}[1/p]$ with the characteristic inverted), the torsion the sum of the printed rows, $\pi_{26}(E_6)\otimes\mathbb{Z}[1/6]=$ `Z/5 + Z/7 + Z/13`.
   **E047**: torsion of order divisible by an inverted prime; `Z_p` and `Q` are E035 and E036.
-- **Bases.** `p_geq_5` (label "primes ≥ 5 together (2 and 3 inverted)", button "p ≥ 5") and `p_geq_11` (`at: [2, 3, 5, 7]`, ⊗ ℤ[1/210], button "p ≥ 11") in the atlas `exceptional`; like `three_primary` not specializations of `integral`, so no map
+- **Bases.** `p_geq_5` (label "primes ≥ 5 together (2 and 3 inverted)", button "p ≥ 5"), `p_geq_7` (`at: [2, 3, 5]`, ⊗ ℤ[1/30]) and `p_geq_11` (`at: [2, 3, 5, 7]`, ⊗ ℤ[1/210], button "p ≥ 11") in the atlas `exceptional`; like `three_primary` not specializations of `integral`, so no map
   evaluates there and no rule carries a value to them. Another set of inverted primes is one more base and a button label in `web/site/console.mjs`.
 - **Comparison.** `localize_nf` brings an integral value to it (`terms.invert`: the rank stays, torsion at the inverted primes vanishes), for W068 on a shared base. Because a localized base shares no base with `integral`, **W049** compares each value on a localized
-  base (`two_primary`, `three_primary`, `p_geq_5`, `p_geq_11`) with the explicit integral values of the same cell, the integral one localized first: `Z/720 + Z/6` agrees with `Z/5`.
+  base (`two_primary`, `three_primary`, `p_geq_5`, `p_geq_7`, `p_geq_11`) with the explicit integral values of the same cell, the integral one localized first: `Z/720 + Z/6` agrees with `Z/5`.
 - **Grid.** The mark is `[1/6]` (the product of the inverted primes), with the words "value with 2 and 3 inverted (⊗ ℤ[1/6])"; the view [1/char] does not count it as its own (`markMatches`), and the wild guesses do not rest on it. In the
   export `at` may be such a list.
 - **Lean.** In the atlases of finitely generated groups (`LOCALIZED_KINDS`), the cell tensored with `Localization.Away (N : ℤ)`, $N$ the product of the inverted primes; `Z` is that ring, `Z/n` for $n$ prime to $N$ is `ZMod n` (`ctx.loc = ("inversion", N)`). Elsewhere no statement.
