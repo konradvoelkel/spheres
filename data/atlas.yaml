@@ -9037,22 +9037,6 @@ references:
       $\exp_p(X)=e$ means that $p^e$ is the largest order of a cyclic $p$-summand in the homotopy groups of $X$.
     read: >-
       Read as the arXiv version of the published paper: pp. 195–199.
-  - id: Mukai2008
-    type: article
-    authors: [Juno Mukai]
-    title: Determination of the order of the $P$-image by Toda brackets
-    year: 2008
-    venue: Geometry & Topology Monographs
-    volume: '13'
-    pages: 355–383
-    arxiv: '0904.1006'
-    doi: 10.2140/gtm.2008.13.355
-    contains: >-
-      Theorem 1 with Tables 1 and 2 (pp. 355–357): the 2-primary order of $[\iota_n,\alpha]$ for the generators $\alpha$ of the stems $k\leq24$ and $n\geq k+2$, by $n$ modulo $8$.
-    notation: >-
-      Its $P$ is Toda's $\Delta$, and $[\iota_n,\alpha]=P(E^{n+1}\alpha)$ up to sign ($E^{n-1}$ in the text of p. 355).
-    read: >-
-      Read as the arXiv version of the published paper: pp. 355–357. The proofs were not read.
   - id: MiyauchiMukai2026
     type: preprint
     authors: [Toshiyuki Miyauchi, Juno Mukai]
