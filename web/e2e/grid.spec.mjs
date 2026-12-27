@@ -441,7 +441,8 @@ test(
     // keys on the focused map: 0 shows the whole grid, + zooms in
     await map.focus();
     await page.keyboard.press("0");
-    await expect(map).toHaveClass(/\bfar\b/);
+    // as above: under load the polling of `expect` holds up the frames of the flight (22 s without one were measured)
+    await page.waitForSelector(".gridwrap.map.far");
     await page.getByRole("button", { name: "Back to the start: the smallest spheres and stems" }).click();
     await expect.poll(t).toContain("scale(1)");
     // a linked cell far from the start comes into view, left of the open drawer
