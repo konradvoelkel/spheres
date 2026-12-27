@@ -613,6 +613,8 @@ def test_a_database_from_before_the_state_noted(tmp_path: Path) -> None:
     old = SCHEMA.replace("'noted',", "")
     assert old != SCHEMA
     with sqlite3.connect(db) as c:
+        # as on the server; the switch itself does not wait for a lock, so three starts could collide on it
+        c.execute("PRAGMA journal_mode=WAL")
         c.executescript(old)
         for _, col, decl in MIGRATIONS:
             c.execute(f"ALTER TABLE submissions ADD COLUMN {col} {decl}")

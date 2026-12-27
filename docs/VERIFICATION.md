@@ -1171,3 +1171,8 @@ Three independent readers went through the 42 new errata, tried to defend each a
 
 - **Ravenel 2003**, text layer of the author's file (book pages): 3.4.4(c) (p. 87), 6.4.1 and 6.4.2 (p. 213), 6.4.11 and the paragraph after its proof (p. 217: $\beta_{9/9}\pm\beta_7$ maps to $b_2$; the fate of $b_i$ at $p=3$ for $i>2$ not known). The stems 10, 34, 106, 322 are $4\cdot3^{j+1}-2$. Our table for stem 106 has the same class as generator of $\mathbb{Z}/3$.
 - **OpenAI**, *The Kervaire Invariant Problem at the Prime Three* (openai/math at `0364b3e0`): Theorem 1.1 (p. 1) read, the proof not checked. A review by Codex (OpenAI, 29 October 2026, 21 pp., on Ravenel's page) judges the proof right after an insertion in Lemma 4.4, which is not in the version read here. Ravenel's talk of 29 October 2026 presents it as a claim.
+## Log, 2026-12-27 (Claude: the stem 85, a second argument and the step 4x = 0)
+
+- `classical_stable_pi_85`: the group is unchanged. Added: a second argument through the cofibre of $\nu$, and why $4\{h_1f_2\}=0$. Read for it in Isaksen–Wang–Xu (2001.04511v3), text layer: Theorem 5.68, Table 9 with the row (91, 6, 48), Tables 1, 4 and 17, Lemmas 5.49, 7.45 and 7.46.
+  The dataset of Lin, Wang and Xu by scripts: the rows of the sphere, of $C2$ and $C\nu$ in the stems 85, 86, 90 and 91, and the record 2653689 of the proofs ($d_9$ on $h_4^2D_3$). The proofs of the program and the proof of Theorem 5.68 were not checked.
+- **Both arguments are ours**, unrefereed, and share these sources. A second instance of Claude tried to refute the second one, with its own reader for the tables; it closed gaps in four steps (`research/stems-push.md` §4). That $2\{h_1f_2\}$ is on $h_2h_4Q_3$ rests on the first argument alone.
