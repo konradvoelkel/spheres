@@ -274,9 +274,15 @@ test("the new results: a summary by area, the lists folded, and links to it", as
   await expect(entry).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-  for (const path of ["/", "/about/", "/news/", "/first-unknown-stable-stem/"]) {
+  // on /news/ the introduction and the entry of the release that brought the page
+  for (const [path, links] of [
+    ["/", 1],
+    ["/about/", 1],
+    ["/news/", 2],
+    ["/first-unknown-stable-stem/", 1],
+  ]) {
     await page.goto(path);
-    await expect(page.locator('main a[href^="/new-results/"]:not(nav a)'), path).toHaveCount(1);
+    await expect(page.locator('main a[href^="/new-results/"]:not(nav a)'), path).toHaveCount(links);
   }
   expect(w.errors).toEqual([]);
 });
