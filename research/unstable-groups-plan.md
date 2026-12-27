@@ -93,3 +93,30 @@ The first two are the same group, as $\pi_i(S^2)\cong\pi_i(S^3)$. The 18: $(16,4
 **A taste of stage 3.** The splittings of $\pi_i(S^2)$, $\pi_i(S^4)$ and $\pi_i(S^8)$, tried on all lists, contradict none and settle one more cell, $(2,34)$: it is $\pi_{36}(S^3)$, whose 2-primary part $(\mathbb{Z}/2)^3$ the atlas has. The atlas does not carry it to $S^2$ by itself.
 
 **So,** by the rule of §4: few groups are forced, and the cheapest part of stage 3 adds little. The other tools of stage 3 (James's sequence, the stable group, exponents) were not tried.
+
+## 9. Beyond stem 50: the metastable range (2026-12-27)
+
+Section 8 is the comparison of spheres (on its own branch until it is merged).
+
+**What is new.** 233 integral groups $\pi_{n+s}(S^n)$ with $51\le s\le89$, most of them with $5\le s-n\le12$: `metastable_groups_stems_51_89` (192) and `metastable_groups_stems_61_67` (41). Four infinite families in which the suspension to the stable group is an isomorphism: `metastable_stabilization_iso`.
+
+**The families, with proof.** Let $s=n+k$. $E^\infty\colon\pi_{n+s}(S^n)\to\pi^s_s$ is an isomorphism at 2 for
+
+| $k$ | $n$ | whole groups |
+|---|---|---|
+| 4 | $5$ mod 8, $n\ge5$ | isomorphism |
+| 5 | $4$ mod 8, $n\ge12$ | isomorphism |
+| 11 | $1$ mod 8, $n\ge9$ | isomorphism |
+| 12 | $0$ mod 8, $n\ge8$ | $\pi^s_s\oplus\mathbb{Z}/3$ |
+| 13 | $15$ mod 16 | isomorphism |
+
+*Proof.* Here $s\le3n-4$, so $\pi^s_{s+1}(P_n)\to\pi_{n+s}(S^n)\to\pi^s_s\to\pi^s_s(P_n)$ is exact at 2. $\mathrm{Ext}(P_n)$ is $0$ in the stems $n+k$ and $n+k+1$ (computed for all $n$ mod 16; for these $k$ nothing else matters), so both outer groups are $0$. At an odd prime $p$ and $n$ odd the group is stable, as $s<p(n+1)-3$. For $n$ even it is $\pi_{n+s-1}(S^{n-1})\oplus\pi_{n+s}(S^{2n-1})$ (Serre), and the second summand is the $p$-part of $\pi^s_{k+1}$: $0$ for $k=5$, $\mathbb{Z}/3$ for $k=12$. ∎
+
+**The kernel.** `scripts/stems/metastable_groups.py` has $K=\pi^s_{n+j}(P_n)$ for $5\le j\le13$ and all $n$ mod 16, and computes $\mathrm{Ext}(P_n)$ beside it. In 124 of the 144 places $\mathrm{Ext}$ with its $h_0$ is the group. In the other 20, all with $n+j\equiv6,7$ mod 8, the cell in dimension $n+j$ or $n+j+1$ supports differentials; their number is known from the image of $J$, and with it all agree. In Mahowald's Table 4.1 (1967) one place differs: $\pi_{n+11}(P_n)$, $n\equiv12$ mod 16, is printed as $\mathbb{Z}/16\oplus\mathbb{Z}/8$. There is an $h_0$-tower of length 5, and the order is $2^7$; so it is $\mathbb{Z}/32\oplus\mathbb{Z}/4$, in agreement with the known $\pi_{34}(S^{12})$.
+
+**What each group rests on.** The 2-primary stable stems and the filtrations of their classes, for all. The brackets $\langle\alpha,2,\theta_5\rangle$ of Isaksen, Wang and Xu in the stems 68 to 72 and 76 to 79 and for $\pi_{161}(S^{77})$. Our own stable groups in the stems 82 and 84 to 87. Baer's preprint for 29 groups of the second table.
+
+**Two readings.** The second reader wrote own programs, found all groups again, and repaired two steps (the bracket with $\kappa$; the class of order 2 in the stem 71). In three places of a list of two candidates, which is not in the atlas, it found the order wrong by a factor 2.
+
+**Open next to this.** The classes $p_1$ (70), $x_1$ (79), $h_2h_4h_6$ (81), $gh_6+h_2e_2$ (83), $h_1f_2$ (85) and $h_1^2c_3$ (87): does each lift to the spheres with $s-n\le12$? A second source for $\theta_5$ on $S^{55}$ and $S^{56}$.
+

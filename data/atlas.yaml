@@ -12608,6 +12608,32 @@ map_rules:
       note: >-
         Read on the rendered pages. The step from Bousfield's $j_{(p)}$ to the $K(1)$-local sphere is ours: $\pi_m(j_{(p)})\to\pi_m(J_{(p)})$ is an isomorphism for $m\geq2$ at $p=2$ and for $m\geq1$ at odd $p$, by the two triangles; the $K(1)$-localization is the $p$-completion of the localization at $K$-theory with coefficients $\mathbb{Z}_{(p)}$ (Propositions 2.5 and 2.11, pp. 262–263), and it does not change the finite groups in positive degrees.
     added: '2026-12-26'
+  - id: metastable_stabilization_iso
+    title: Four families of unstable groups that are already stable
+    map: stab_classical
+    where: (i == 2*n + 4 and n % 8 == 5) or (i == 2*n + 5 and n % 8 == 4 and n >= 12) or (i == 2*n + 11 and n % 8 == 1 and n >= 9) or (i == 2*n + 13 and n % 16 == 15)
+    property: iso
+    base: {id: integral}
+    status: proved
+    statement: >-
+      The suspension $\pi_{n+s}(S^n)\to\pi^s_s$ is an isomorphism, far below the range of Freudenthal's theorem, if $s=n+4$ and $n\equiv5$ mod 8; if $s=n+5$, $n\equiv4$ mod 8 and $n\ge12$; if $s=n+11$, $n\equiv1$ mod 8 and $n\ge9$; if $s=n+13$ and $n\equiv15$ mod 16. For $s=n+12$, $n\equiv0$ mod 8, it is one at 2, and the whole group is $\pi^s_s\oplus\mathbb{Z}/3$. This is our conclusion, and nobody outside has refereed it.
+    sketch: >-
+      At 2: for $s\le3n-4$ the sequence $\pi^s_{s+1}(P_n)\to\pi_{n+s}(S^n)\to\pi^s_s\to\pi^s_s(P_n)$ is exact, with $P_n$ the real projective space with the cells below $n$ taken away. In these cases $\mathrm{Ext}(P_n)$ is $0$ in the stems $s$ and $s+1$, a finite computation because it depends only on $n$ mod 16 here. So both outer groups are $0$. At an odd prime an odd sphere is stable in this range. For $n$ even $\pi_{n+s}(S^{2n-1})$ is added (Serre), the $p$-part of $\pi^s_{s-n+1}$: that is $0$ for $\pi^s_6$ and $\mathbb{Z}/3$ for $\pi^s_{13}$.
+    techniques:
+      - {id: ehp_spectral_sequence, role: primary}
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: Mahowald1967Metastable, locator: 'Theorem I (p. 1)', note: 'the exact sequence, quoted there from Toda 1962, 11.7'}
+      - {ref: Ravenel2003, locator: '1.5.8 (c) (p. 26) and 1.5.10 to 1.5.12 (p. 29); 3.3.14 (p. 83)', note: 'the range; the lambda algebra near the diagonal and $\mathrm{Ext}(P_n)$'}
+      - {ref: Mahowald1967Metastable, locator: 'Table 4.1 (pp. 6–7)', note: 'the two groups of $P_n$ are 0 there too'}
+      - {ref: Serre1953, locator: 'Ch. IV, Corollaries 1 and 2 to Proposition 5 (p. 282)', note: 'n even, p odd'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        $\mathrm{Ext}(P_n)$ was computed by three programs for all $n$ mod 16 (`scripts/stems/metastable_groups.py`; a test repeats two of the cases). A second reading by another instance of Claude (2026-12-27) confirmed the argument and found the ranges. The groups that the atlas has from other sources agree in all 31 places.
+    added: '2026-12-27'
 sequences:
   - id: james_ehp_odd
     title: James's EHP sequence for odd spheres
@@ -31149,6 +31175,304 @@ tables:
       - {target: {n: 83}, source: {i: 170}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23', plain: '(Z/2)^6 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23'}}
       - {target: {n: 84}, source: {i: 171}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23', plain: '(Z/2)^6 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23'}}
       - {target: {n: 85}, source: {i: 172}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23', plain: '(Z/2)^6 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23'}}
+  - id: metastable_groups_stems_51_89
+    atlas: classical_unstable
+    title: Groups near the stable range, stems 51 to 89
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      The integral groups $\pi_{n+s}(S^n)$ for 192 pairs $(n,s)$ with $51\le s\le89$, without the stems 61 to 66, most of them with $5\le s-n\le12$. At 2 each is $\pi^s_s\oplus K$ with a small group $K$ that depends only on $s-n$ and on $n$ mod 16; at an odd prime it is stable, for even $n$ with the odd part of $\pi^s_{s-n+1}$ added. That the sum splits in this way is our conclusion, and nobody outside has refereed it. In the stems 82 and 84 to 87 the stable group is itself a conclusion of the atlas; for 85 and 86 the last spheres, $n\ge s-3$, are here too, by Thomeier's theorems.
+    sketch: >-
+      Notation: $P_n$ is the real projective space with the cells below $n$ taken away, $f$ the Adams filtration. **(1) The sequence.** Near the stable range $\pi^s_{s+1}\to\pi^s_{s+1}(P_n)\to\pi_{n+s}(S^n)\to\pi^s_s\xrightarrow{\varphi}\pi^s_s(P_n)$ is exact at 2 (Toda). In the lambda algebra it is $\Lambda(n)\to\Lambda\to\Lambda/\Lambda(n)$; a class of filtration $f$ goes to filtration $f-1$ of $P_n$. **(2) $K$.** We computed $K=\pi^s_{s+1}(P_n)$ at 2 from $\mathrm{Ext}(P_n)$; where $s+1$ is $6$ or $7$ mod 8 the image of $J$ gives the differentials. **(3) $\varphi=0$.** The groups $\pi^s_{n+j}(P_n)$, $j\le13$, end in filtration 7 or before. So only stable classes of low filtration can have $\varphi\ne0$, and one whose filtration is at the bound only if its algebraic Hopf invariant on $P_n$ is not $0$. Each of the others lifts to $S^n$: as a composite with a factor that is stable there, or as a bracket $\langle\alpha,2,\theta_5\rangle$, defined for $n+|\alpha|\ge64$ because $2\theta_5=0$ from $S^{64}$ on. **(4) Splitting.** Let $x$ have order $2^i$ and filtration $f$. A lift $x'$ has $2^ix'\in K$ in filtration at least $f+i$; this is $0$ modulo $2^iK$ unless $f$ is small, and the few small classes have lifts of the same order: composites with a suspension, and the brackets, for which $2\langle\alpha,2,\theta_5\rangle=\alpha\eta\theta_5$. In the stem 71 the class of order 2 is a sum of two brackets, and twice it is $\nu^3\theta_5$ up to $2K$; that has filtration at least 6, and $K$ ends before. **(5) Odd primes.** For $s<2n$ an odd sphere is stable; an even one adds $\pi_{n+s}(S^{2n-1})$ (Serre).
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+      - {id: ehp_spectral_sequence, role: primary}
+      - {id: toda_brackets, role: primary}
+    citations:
+      - {ref: Mahowald1967Metastable, locator: 'Theorem I (p. 1)', note: 'the exact sequence, quoted there from Toda 1962, 11.7'}
+      - {ref: Ravenel2003, locator: '1.5.8 (c) (p. 26) and 1.5.10 to 1.5.12 (p. 29); 3.3.14 (p. 83)', note: 'the range; the lambda algebra near the diagonal and $\mathrm{Ext}(P_n)$'}
+      - {ref: Mahowald1967Metastable, locator: 'Table 4.1 (pp. 6–7)', note: 'the groups $K$; we agree but for $\pi_{23}(P_{12})$, where the table has $\mathbb{Z}/16\oplus\mathbb{Z}/8$ and $h_0$ gives an element of order 32: $\mathbb{Z}/32\oplus\mathbb{Z}/4$'}
+      - {ref: IsaksenWangXu2023, locator: 'Table 1 (pp. 6–7), Table 10 and Lemma 6.24', note: 'the stable stems; the classes that detect $\langle\alpha,2,\theta_5\rangle$, for $\alpha=\kappa$ in the lemma'}
+      - {ref: LinWangXu2024Dataset, locator: S0_AdamsE2_ss.csv, note: 'the filtrations of the stable classes'}
+      - {ref: Xu2016, locator: 'Corollary 1.3 (v1, p. 2)', note: '$2\theta_5=0$ stably'}
+      - {ref: Thomeier1966, locator: 'Satz 1.1–1.8 (pp. 227–228)', note: 'the spheres $n\ge s-3$ in the stems 85 and 86, from the stable group'}
+      - {ref: Serre1953, locator: 'Ch. IV, Corollaries 1 and 2 to Proposition 5 (p. 282)', note: 'n even, p odd: the p-component of π_i(S^n) is that of π_{i−1}(S^{n−1}) ⊕ π_i(S^{2n−1})'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The cited statements were read at their locators; the proofs behind them were not checked. The groups $K$ come out of three programs (`scripts/stems/metastable_groups.py` is one of them; a test repeats the columns $s-n\le8$). A second reading by another instance of Claude (2026-12-27), with programs of its own, found the same groups in all places; it repaired the lift for $\kappa$ and the step in the stem 71. A blind test of (3) and (4) without the lifts by hand gave 233 known groups of the stems 33 to 89 right and none wrong.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 39}, source: {i: 90}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3', plain: 'Z/2 + (Z/8)^2 + Z/3'}}
+      - {target: {n: 40}, source: {i: 91}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3', plain: 'Z/2 + (Z/8)^2 + Z/3'}}
+      - {target: {n: 41}, source: {i: 92}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3', plain: 'Z/2 + (Z/8)^2 + Z/3'}}
+      - {target: {n: 42}, source: {i: 93}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/3)^{2}', plain: 'Z/2 + (Z/8)^2 + (Z/3)^2'}}
+      - {target: {n: 43}, source: {i: 94}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + (Z/8)^2 + Z/3'}}
+      - {target: {n: 44}, source: {i: 95}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3', plain: '(Z/2)^5 + (Z/8)^2 + Z/3'}}
+      - {target: {n: 45}, source: {i: 96}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + (Z/8)^2 + Z/3'}}
+      - {target: {n: 46}, source: {i: 97}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3', plain: 'Z/2 + Z/4 + (Z/8)^2 + Z/3'}}
+      - {target: {n: 40}, source: {i: 92}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^3 + (Z/3)^2'}}
+      - {target: {n: 41}, source: {i: 93}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/3'}}
+      - {target: {n: 42}, source: {i: 94}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7', plain: '(Z/2)^3 + Z/8 + Z/3 + Z/9 + Z/7'}}
+      - {target: {n: 43}, source: {i: 95}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/3', plain: '(Z/2)^5 + Z/3'}}
+      - {target: {n: 44}, source: {i: 96}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/3', plain: '(Z/2)^8 + Z/3'}}
+      - {target: {n: 45}, source: {i: 97}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/3', plain: '(Z/2)^6 + Z/3'}}
+      - {target: {n: 46}, source: {i: 98}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5', plain: '(Z/2)^3 + Z/16 + (Z/3)^2 + Z/5'}}
+      - {target: {n: 41}, source: {i: 94}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 42}, source: {i: 95}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 43}, source: {i: 96}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 44}, source: {i: 97}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/3', plain: '(Z/2)^7 + Z/3'}}
+      - {target: {n: 45}, source: {i: 98}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: '(Z/2)^5 + Z/4'}}
+      - {target: {n: 46}, source: {i: 99}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4', plain: '(Z/2)^4 + Z/4'}}
+      - {target: {n: 47}, source: {i: 100}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 48}, source: {i: 101}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 42}, source: {i: 96}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3', plain: 'Z/2 + Z/4 + Z/16 + Z/3'}}
+      - {target: {n: 43}, source: {i: 97}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: 'Z/2 + Z/4 + Z/16'}}
+      - {target: {n: 44}, source: {i: 98}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/32\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7', plain: 'Z/2 + (Z/4)^2 + Z/32 + Z/9 + Z/7'}}
+      - {target: {n: 45}, source: {i: 99}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: 'Z/2 + Z/4 + Z/16'}}
+      - {target: {n: 46}, source: {i: 100}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^2 + Z/4 + Z/16'}}
+      - {target: {n: 47}, source: {i: 101}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^2 + Z/4 + Z/16'}}
+      - {target: {n: 48}, source: {i: 102}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/16)^{2}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^2 + Z/4 + (Z/16)^2 + Z/3 + Z/5'}}
+      - {target: {n: 49}, source: {i: 103}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^2 + Z/4 + Z/16'}}
+      - {target: {n: 43}, source: {i: 98}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5\oplus\mathbb{Z}/29', plain: 'Z/2 + Z/16 + (Z/3)^2 + Z/5 + Z/29'}}
+      - {target: {n: 44}, source: {i: 99}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5\oplus\mathbb{Z}/29', plain: 'Z/2 + Z/16 + (Z/3)^2 + Z/5 + Z/29'}}
+      - {target: {n: 45}, source: {i: 100}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5\oplus\mathbb{Z}/29', plain: 'Z/2 + Z/16 + (Z/3)^2 + Z/5 + Z/29'}}
+      - {target: {n: 46}, source: {i: 101}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{3}\oplus\mathbb{Z}/5\oplus\mathbb{Z}/29', plain: 'Z/2 + Z/16 + (Z/3)^3 + Z/5 + Z/29'}}
+      - {target: {n: 47}, source: {i: 102}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5\oplus\mathbb{Z}/29', plain: '(Z/2)^3 + Z/16 + (Z/3)^2 + Z/5 + Z/29'}}
+      - {target: {n: 48}, source: {i: 103}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5\oplus\mathbb{Z}/29', plain: '(Z/2)^5 + Z/16 + (Z/3)^2 + Z/5 + Z/29'}}
+      - {target: {n: 49}, source: {i: 104}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5\oplus\mathbb{Z}/29', plain: '(Z/2)^3 + Z/16 + (Z/3)^2 + Z/5 + Z/29'}}
+      - {target: {n: 50}, source: {i: 105}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5\oplus\mathbb{Z}/29', plain: '(Z/2)^2 + Z/16 + (Z/3)^2 + Z/5 + Z/29'}}
+      - {target: {n: 44}, source: {i: 100}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/3'}}
+      - {target: {n: 45}, source: {i: 101}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 46}, source: {i: 102}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7', plain: '(Z/2)^3 + Z/8 + Z/9 + Z/7'}}
+      - {target: {n: 47}, source: {i: 103}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 48}, source: {i: 104}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8'}}
+      - {target: {n: 49}, source: {i: 105}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 50}, source: {i: 106}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^2 + Z/16 + Z/3 + Z/5'}}
+      - {target: {n: 51}, source: {i: 107}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 45}, source: {i: 102}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
+      - {target: {n: 46}, source: {i: 103}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/8'}}
+      - {target: {n: 47}, source: {i: 104}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
+      - {target: {n: 48}, source: {i: 105}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^5 + Z/8 + Z/3'}}
+      - {target: {n: 49}, source: {i: 106}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}}
+      - {target: {n: 50}, source: {i: 107}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}}
+      - {target: {n: 51}, source: {i: 108}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 46}, source: {i: 104}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^2 + Z/8 + Z/3'}}
+      - {target: {n: 47}, source: {i: 105}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 48}, source: {i: 106}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7', plain: '(Z/2)^2 + (Z/8)^2 + Z/9 + Z/7'}}
+      - {target: {n: 49}, source: {i: 107}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 50}, source: {i: 108}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 51}, source: {i: 109}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 52}, source: {i: 110}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^2 + Z/4 + Z/16 + Z/3 + Z/5'}}
+      - {target: {n: 53}, source: {i: 111}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}}
+      - {target: {n: 47}, source: {i: 106}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7\oplus\mathbb{Z}/11\oplus\mathbb{Z}/31', plain: '(Z/2)^2 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31'}}
+      - {target: {n: 48}, source: {i: 107}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7\oplus\mathbb{Z}/11\oplus\mathbb{Z}/31', plain: '(Z/2)^2 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31'}}
+      - {target: {n: 49}, source: {i: 108}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7\oplus\mathbb{Z}/11\oplus\mathbb{Z}/31', plain: '(Z/2)^2 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31'}}
+      - {target: {n: 50}, source: {i: 109}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7\oplus\mathbb{Z}/11\oplus\mathbb{Z}/31', plain: '(Z/2)^2 + Z/8 + Z/3 + Z/9 + Z/7 + Z/11 + Z/31'}}
+      - {target: {n: 51}, source: {i: 110}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7\oplus\mathbb{Z}/11\oplus\mathbb{Z}/31', plain: '(Z/2)^4 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31'}}
+      - {target: {n: 52}, source: {i: 111}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7\oplus\mathbb{Z}/11\oplus\mathbb{Z}/31', plain: '(Z/2)^6 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31'}}
+      - {target: {n: 53}, source: {i: 112}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7\oplus\mathbb{Z}/11\oplus\mathbb{Z}/31', plain: '(Z/2)^4 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31'}}
+      - {target: {n: 54}, source: {i: 113}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7\oplus\mathbb{Z}/11\oplus\mathbb{Z}/31', plain: '(Z/2)^2 + Z/4 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31'}}
+      - {target: {n: 47}, source: {i: 107}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 48}, source: {i: 108}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/3', plain: 'Z/4 + Z/3'}}
+      - {target: {n: 49}, source: {i: 109}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 50}, source: {i: 110}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7', plain: 'Z/4 + Z/8 + Z/9 + Z/7'}}
+      - {target: {n: 51}, source: {i: 111}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
+      - {target: {n: 52}, source: {i: 112}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: '(Z/2)^5 + Z/4'}}
+      - {target: {n: 53}, source: {i: 113}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: '(Z/2)^3 + Z/4'}}
+      - {target: {n: 54}, source: {i: 114}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: 'Z/4 + Z/16 + Z/3 + Z/5'}}
+      - {target: {n: 59}, source: {i: 126}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^5 + Z/4 + Z/8 + Z/3'}}
+      - {target: {n: 60}, source: {i: 127}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^7 + Z/4 + Z/8 + Z/3'}}
+      - {target: {n: 61}, source: {i: 128}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^5 + Z/4 + Z/8 + Z/3'}}
+      - {target: {n: 62}, source: {i: 129}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + (Z/4)^2 + Z/8 + Z/3'}}
+      - {target: {n: 56}, source: {i: 124}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^3 + (Z/3)^2'}}
+      - {target: {n: 57}, source: {i: 125}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/3'}}
+      - {target: {n: 58}, source: {i: 126}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7', plain: '(Z/2)^3 + Z/8 + Z/3 + Z/9 + Z/7'}}
+      - {target: {n: 59}, source: {i: 127}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/3', plain: '(Z/2)^5 + Z/3'}}
+      - {target: {n: 60}, source: {i: 128}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/3', plain: '(Z/2)^8 + Z/3'}}
+      - {target: {n: 61}, source: {i: 129}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/3', plain: '(Z/2)^6 + Z/3'}}
+      - {target: {n: 62}, source: {i: 130}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5', plain: '(Z/2)^3 + Z/16 + (Z/3)^2 + Z/5'}}
+      - {target: {n: 58}, source: {i: 127}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 62}, source: {i: 131}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4', plain: '(Z/2)^4 + Z/4'}}
+      - {target: {n: 63}, source: {i: 132}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 64}, source: {i: 133}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 62}, source: {i: 132}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^7 + Z/4 + Z/16'}}
+      - {target: {n: 63}, source: {i: 133}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^7 + Z/4 + Z/16'}}
+      - {target: {n: 64}, source: {i: 134}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/16)^{2}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^7 + Z/4 + (Z/16)^2 + Z/3 + Z/5'}}
+      - {target: {n: 65}, source: {i: 135}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16', plain: '(Z/2)^7 + Z/4 + Z/16'}}
+      - {target: {n: 61}, source: {i: 132}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/27\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19\oplus\mathbb{Z}/37', plain: '(Z/2)^6 + Z/4 + Z/8 + Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37'}}
+      - {target: {n: 62}, source: {i: 133}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/27\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19\oplus\mathbb{Z}/37', plain: '(Z/2)^6 + Z/4 + Z/8 + Z/16 + Z/3 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37'}}
+      - {target: {n: 63}, source: {i: 134}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/27\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19\oplus\mathbb{Z}/37', plain: '(Z/2)^8 + Z/4 + Z/8 + Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37'}}
+      - {target: {n: 64}, source: {i: 135}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/27\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19\oplus\mathbb{Z}/37', plain: '(Z/2)^10 + Z/4 + Z/8 + Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37'}}
+      - {target: {n: 65}, source: {i: 136}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/27\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19\oplus\mathbb{Z}/37', plain: '(Z/2)^8 + Z/4 + Z/8 + Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37'}}
+      - {target: {n: 66}, source: {i: 137}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/27\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19\oplus\mathbb{Z}/37', plain: '(Z/2)^7 + Z/4 + Z/8 + Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37'}}
+      - {target: {n: 60}, source: {i: 132}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^10 + (Z/3)^2'}}
+      - {target: {n: 61}, source: {i: 133}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/3', plain: '(Z/2)^10 + Z/3'}}
+      - {target: {n: 62}, source: {i: 134}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7', plain: '(Z/2)^10 + Z/8 + Z/3 + Z/9 + Z/7'}}
+      - {target: {n: 63}, source: {i: 135}, value: {latex: '(\mathbb{Z}/2)^{12}\oplus\mathbb{Z}/3', plain: '(Z/2)^12 + Z/3'}}
+      - {target: {n: 64}, source: {i: 136}, value: {latex: '(\mathbb{Z}/2)^{15}\oplus\mathbb{Z}/3', plain: '(Z/2)^15 + Z/3'}}
+      - {target: {n: 65}, source: {i: 137}, value: {latex: '(\mathbb{Z}/2)^{12}\oplus\mathbb{Z}/3', plain: '(Z/2)^12 + Z/3'}}
+      - {target: {n: 66}, source: {i: 138}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5', plain: '(Z/2)^9 + Z/16 + (Z/3)^2 + Z/5'}}
+      - {target: {n: 67}, source: {i: 139}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/3', plain: '(Z/2)^9 + Z/3'}}
+      - {target: {n: 61}, source: {i: 134}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/8', plain: '(Z/2)^7 + Z/8'}}
+      - {target: {n: 62}, source: {i: 135}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/8', plain: '(Z/2)^7 + Z/8'}}
+      - {target: {n: 65}, source: {i: 138}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/8', plain: '(Z/2)^8 + Z/8'}}
+      - {target: {n: 66}, source: {i: 139}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}}
+      - {target: {n: 67}, source: {i: 140}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8'}}
+      - {target: {n: 66}, source: {i: 140}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/4)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: 'Z/2 + (Z/4)^3 + Z/8 + Z/3'}}
+      - {target: {n: 67}, source: {i: 141}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/4)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: 'Z/2 + (Z/4)^3 + Z/8 + Z/3'}}
+      - {target: {n: 68}, source: {i: 142}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/4)^{4}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5', plain: 'Z/2 + (Z/4)^4 + Z/16 + (Z/3)^2 + Z/5'}}
+      - {target: {n: 69}, source: {i: 143}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/4)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: 'Z/2 + (Z/4)^3 + Z/8 + Z/3'}}
+      - {target: {n: 66}, source: {i: 141}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/9', plain: 'Z/2 + Z/8 + (Z/3)^2 + Z/9'}}
+      - {target: {n: 67}, source: {i: 142}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: '(Z/2)^3 + Z/8 + Z/3 + Z/9'}}
+      - {target: {n: 68}, source: {i: 143}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: '(Z/2)^5 + Z/8 + Z/3 + Z/9'}}
+      - {target: {n: 69}, source: {i: 144}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: '(Z/2)^3 + Z/8 + Z/3 + Z/9'}}
+      - {target: {n: 70}, source: {i: 145}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/9', plain: 'Z/2 + Z/4 + Z/8 + Z/3 + Z/9'}}
+      - {target: {n: 63}, source: {i: 139}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/5', plain: '(Z/2)^2 + Z/4 + Z/5'}}
+      - {target: {n: 64}, source: {i: 140}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^2 + Z/4 + Z/3 + Z/5'}}
+      - {target: {n: 65}, source: {i: 141}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/5', plain: '(Z/2)^2 + Z/4 + Z/5'}}
+      - {target: {n: 67}, source: {i: 143}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/5', plain: '(Z/2)^4 + Z/4 + Z/5'}}
+      - {target: {n: 68}, source: {i: 144}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/5', plain: '(Z/2)^7 + Z/4 + Z/5'}}
+      - {target: {n: 69}, source: {i: 145}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/5', plain: '(Z/2)^5 + Z/4 + Z/5'}}
+      - {target: {n: 70}, source: {i: 146}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus(\mathbb{Z}/5)^{2}', plain: '(Z/2)^2 + Z/4 + Z/16 + Z/3 + (Z/5)^2'}}
+      - {target: {n: 65}, source: {i: 142}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}}
+      - {target: {n: 70}, source: {i: 147}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}', plain: '(Z/2)^6 + (Z/4)^2'}}
+      - {target: {n: 71}, source: {i: 148}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}}
+      - {target: {n: 72}, source: {i: 149}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}}
+      - {target: {n: 71}, source: {i: 149}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3', plain: '(Z/2)^4 + (Z/4)^2 + Z/32 + Z/3'}}
+      - {target: {n: 72}, source: {i: 150}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/32\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5', plain: '(Z/2)^4 + (Z/4)^2 + Z/8 + Z/32 + (Z/3)^2 + Z/5'}}
+      - {target: {n: 73}, source: {i: 151}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3', plain: '(Z/2)^4 + (Z/4)^2 + Z/16 + Z/3'}}
+      - {target: {n: 73}, source: {i: 152}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11\oplus\mathbb{Z}/41', plain: '(Z/2)^9 + Z/4 + Z/32 + Z/3 + Z/25 + Z/11 + Z/41'}}
+      - {target: {n: 74}, source: {i: 153}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11\oplus\mathbb{Z}/41', plain: '(Z/2)^8 + Z/4 + Z/32 + Z/3 + Z/25 + Z/11 + Z/41'}}
+      - {target: {n: 75}, source: {i: 155}, value: {latex: '(\mathbb{Z}/2)^{10}', plain: '(Z/2)^10'}}
+      - {target: {n: 75}, source: {i: 156}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^6 + Z/4 + Z/8 + (Z/3)^2'}}
+      - {target: {n: 75}, source: {i: 157}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/7', plain: '(Z/2)^6 + (Z/8)^2 + Z/3 + Z/7'}}
+      - {target: {n: 76}, source: {i: 158}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7', plain: '(Z/2)^6 + Z/4 + Z/8 + Z/16 + (Z/3)^2 + Z/5 + Z/7'}}
+      - {target: {n: 77}, source: {i: 159}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/7', plain: '(Z/2)^6 + (Z/8)^2 + Z/3 + Z/7'}}
+      - {target: {n: 75}, source: {i: 158}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/49\oplus\mathbb{Z}/43', plain: '(Z/2)^5 + (Z/8)^2 + Z/9 + Z/5 + Z/49 + Z/43'}}
+      - {target: {n: 76}, source: {i: 159}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/49\oplus\mathbb{Z}/43', plain: '(Z/2)^7 + (Z/8)^2 + Z/9 + Z/5 + Z/49 + Z/43'}}
+      - {target: {n: 77}, source: {i: 160}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/49\oplus\mathbb{Z}/43', plain: '(Z/2)^5 + (Z/8)^2 + Z/9 + Z/5 + Z/49 + Z/43'}}
+      - {target: {n: 78}, source: {i: 161}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/49\oplus\mathbb{Z}/43', plain: '(Z/2)^3 + Z/4 + (Z/8)^2 + Z/9 + Z/5 + Z/49 + Z/43'}}
+      - {target: {n: 72}, source: {i: 156}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/3)^{3}', plain: '(Z/2)^5 + (Z/3)^3'}}
+      - {target: {n: 73}, source: {i: 157}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^5 + (Z/3)^2'}}
+      - {target: {n: 77}, source: {i: 161}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^8 + (Z/3)^2'}}
+      - {target: {n: 78}, source: {i: 162}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{3}\oplus\mathbb{Z}/5', plain: '(Z/2)^5 + Z/16 + (Z/3)^3 + Z/5'}}
+      - {target: {n: 73}, source: {i: 158}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^6 + (Z/4)^2 + (Z/3)^2'}}
+      - {target: {n: 78}, source: {i: 163}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{3}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^5 + (Z/4)^3 + (Z/3)^2'}}
+      - {target: {n: 79}, source: {i: 164}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^6 + (Z/4)^2 + (Z/3)^2'}}
+      - {target: {n: 80}, source: {i: 165}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^7 + (Z/4)^2 + (Z/3)^2'}}
+      - {target: {n: 81}, source: {i: 166}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^6 + (Z/4)^2 + (Z/3)^2'}}
+      - {target: {n: 82}, source: {i: 167}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^6 + (Z/4)^2 + (Z/3)^2'}}
+      - {target: {n: 83}, source: {i: 168}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^7 + (Z/4)^2 + (Z/3)^2'}}
+      - {target: {n: 84}, source: {i: 169}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^7 + (Z/4)^2 + (Z/3)^2'}}
+      - {target: {n: 85}, source: {i: 170}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^6 + (Z/4)^2 + (Z/3)^2'}}
+      - {target: {n: 86}, source: {i: 171}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/3)^{2}', plain: 'Z + (Z/2)^5 + (Z/4)^2 + (Z/3)^2'}}
+      - {target: {n: 79}, source: {i: 165}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^5 + (Z/8)^2 + Z/16 + Z/3 + Z/5'}}
+      - {target: {n: 80}, source: {i: 166}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/16)^{2}\oplus(\mathbb{Z}/3)^{2}\oplus(\mathbb{Z}/5)^{2}', plain: '(Z/2)^5 + (Z/8)^2 + (Z/16)^2 + (Z/3)^2 + (Z/5)^2'}}
+      - {target: {n: 81}, source: {i: 167}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^5 + (Z/8)^2 + Z/16 + Z/3 + Z/5'}}
+      - {target: {n: 82}, source: {i: 168}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^4 + (Z/8)^2 + Z/16 + Z/3 + Z/5'}}
+      - {target: {n: 83}, source: {i: 169}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^4 + (Z/8)^2 + Z/16 + Z/3 + Z/5'}}
+      - {target: {n: 84}, source: {i: 170}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5', plain: '(Z/2)^4 + Z/4 + (Z/8)^2 + Z/16 + (Z/3)^2 + Z/5'}}
+      - {target: {n: 85}, source: {i: 171}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/8)^{3}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^4 + (Z/8)^3 + Z/3 + Z/5'}}
+      - {target: {n: 86}, source: {i: 172}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^4 + Z/4 + (Z/8)^2 + Z/3 + Z/5'}}
+      - {target: {n: 87}, source: {i: 173}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^5 + (Z/8)^2 + Z/3 + Z/5'}}
+      - {target: {n: 79}, source: {i: 166}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23', plain: '(Z/2)^8 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23'}}
+      - {target: {n: 80}, source: {i: 167}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23', plain: '(Z/2)^10 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23'}}
+      - {target: {n: 81}, source: {i: 168}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23', plain: '(Z/2)^8 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23'}}
+      - {target: {n: 82}, source: {i: 169}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23', plain: '(Z/2)^7 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23'}}
+      - {target: {n: 76}, source: {i: 164}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3', plain: '(Z/2)^7 + Z/4 + Z/3'}}
+      - {target: {n: 77}, source: {i: 165}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}}
+      - {target: {n: 78}, source: {i: 166}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7', plain: '(Z/2)^7 + Z/4 + Z/8 + Z/9 + Z/7'}}
+      - {target: {n: 79}, source: {i: 167}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/4', plain: '(Z/2)^9 + Z/4'}}
+      - {target: {n: 80}, source: {i: 168}, value: {latex: '(\mathbb{Z}/2)^{12}\oplus\mathbb{Z}/4', plain: '(Z/2)^12 + Z/4'}}
+      - {target: {n: 81}, source: {i: 169}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/4', plain: '(Z/2)^9 + Z/4'}}
+      - {target: {n: 82}, source: {i: 170}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^6 + Z/4 + Z/16 + Z/3 + Z/5'}}
+      - {target: {n: 83}, source: {i: 171}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4', plain: '(Z/2)^6 + Z/4'}}
+      - {target: {n: 77}, source: {i: 166}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
+      - {target: {n: 78}, source: {i: 167}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8', plain: '(Z/2)^5 + Z/8'}}
+      - {target: {n: 79}, source: {i: 168}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}}
+      - {target: {n: 80}, source: {i: 169}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^7 + Z/8 + Z/3'}}
+      - {target: {n: 81}, source: {i: 170}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/8'}}
+      - {target: {n: 82}, source: {i: 171}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: '(Z/2)^5 + Z/4'}}
+      - {target: {n: 83}, source: {i: 172}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+  - id: metastable_groups_stems_61_67
+    atlas: classical_unstable
+    title: Groups near the stable range around θ₅, stems 61 to 67
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      The integral groups $\pi_{n+s}(S^n)$ for 41 pairs $(n,s)$ with $61\le s\le67$ and $52\le n\le62$. In the stems 62 to 66 they are not the sum of the stable group and the part that dies stably: $\theta_5\in\pi^s_{62}$ comes from $S^n$ for $n\ge55$, but there $2\theta_5\ne0$. Most of the groups rest on the last page of Baer's unstable Adams spectral sequence, a preprint with computer proofs; the 12 marked ones do not. This is our conclusion, and nobody outside has refereed it.
+    sketch: >-
+      Notation and steps (1), (2) and (5) as in `metastable_groups_stems_51_89`; $K$ is the part that dies stably. Here the 64-cell of $P_n$ matters, so $K$ is not periodic with period 16. **(1)** The filtration alone shows that $\theta_5$ comes from $S^{57}$; that it comes from $S^{55}$ is read from Baer's page, where the class survives and no undecided differential touches it. **(2)** On that page $h_0\theta_5$ is the lowest class of the long cyclic summand of $K$. So $2\theta_5$ generates that summand. **(3)** $\eta_6\in\pi^s_{64}$ comes from $S^{62}$ and from no earlier sphere, but $2\eta_6=\eta^2\theta_5$ does. **(4)** $2(\theta_5\circ\nu)$ generates a summand $\mathbb{Z}/4$ of $K$ in the stem 65, and $8(\theta_5\circ\nu)=\theta_5\circ8\nu=0$. **(5)** The other classes lift and split as in the other stems; for $\pi_{n+67}(S^n)$, $55\le n\le58$, the lift of the class $n_1+Q_3$ uses that all of $K$ survives on Baer's page.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+      - {id: ehp_spectral_sequence, role: primary}
+    citations:
+      - {ref: Mahowald1967Metastable, locator: 'Theorem I (p. 1)', note: 'the exact sequence, quoted there from Toda 1962, 11.7'}
+      - {ref: Ravenel2003, locator: '1.5.8 (c) (p. 26) and 1.5.10 to 1.5.12 (p. 29); 3.3.14 (p. 83)', note: 'the range; the lambda algebra near the diagonal and $\mathrm{Ext}(P_n)$'}
+      - {ref: Baer2026, locator: 'data set (Zenodo 10.5281/zenodo.22820890, v1.0.0), the last page in the stems 61 to 66', note: 'the classes on $S^{52}$ to $S^{62}$ with the products by $h_0$'}
+      - {ref: Xu2016, locator: 'Corollary 1.3 (v1, p. 2)', note: '$\theta_5$ exists with $2\theta_5=0$'}
+      - {ref: IsaksenWangXu2023, locator: 'Table 1 (pp. 6–7)', note: the stable stems}
+      - {ref: Serre1953, locator: 'Ch. IV, Corollaries 1 and 2 to Proposition 5 (p. 282)', note: 'n even, p odd'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The cited statements were read at their locators. Baer's data come from a program by the author of an unrefereed preprint; its proofs were not checked. A second reading by another instance of Claude (2026-12-27), with programs of its own, found the same groups and which of them do not need the preprint. A second source for $\theta_5$ on $S^{55}$ and $S^{56}$ is missing.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 55}, source: {i: 116}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 56}, source: {i: 117}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 55}, source: {i: 117}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/64\oplus\mathbb{Z}/3', plain: '(Z/2)^4 + Z/64 + Z/3'}}
+      - {target: {n: 56}, source: {i: 118}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/64\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5', plain: '(Z/2)^4 + Z/8 + Z/64 + (Z/3)^2 + Z/5'}}
+      - {target: {n: 57}, source: {i: 119}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3', plain: '(Z/2)^4 + Z/32 + Z/3'}}
+      - {target: {n: 58}, source: {i: 120}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/32 + Z/3'}}
+      - {target: {n: 59}, source: {i: 121}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/32 + Z/3'}}
+      - {target: {n: 60}, source: {i: 122}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^3 + Z/4 + Z/32 + (Z/3)^2'}}
+      - {target: {n: 54}, source: {i: 117}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/128\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5\oplus\mathbb{Z}/17', plain: '(Z/2)^2 + Z/4 + Z/128 + (Z/3)^2 + Z/5 + Z/17'}}
+      - {target: {n: 55}, source: {i: 118}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/128\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/17', plain: '(Z/2)^4 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17'}}
+      - {target: {n: 56}, source: {i: 119}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/128\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/17', plain: '(Z/2)^6 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17'}}
+      - {target: {n: 57}, source: {i: 120}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/128\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/17', plain: '(Z/2)^4 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17'}, note: 'without the preprint: $\theta_5$ comes from $S^{57}$ by its filtration'}
+      - {target: {n: 58}, source: {i: 121}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/128\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/17', plain: '(Z/2)^3 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17'}, note: 'without the preprint: $\theta_5$ comes from $S^{57}$ by its filtration'}
+      - {target: {n: 59}, source: {i: 122}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/128\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/17', plain: '(Z/2)^2 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17'}, note: 'without the preprint: $\theta_5$ comes from $S^{57}$ by its filtration'}
+      - {target: {n: 60}, source: {i: 123}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/128\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/17', plain: '(Z/2)^2 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17'}, note: 'without the preprint: $\theta_5$ comes from $S^{57}$ by its filtration'}
+      - {target: {n: 61}, source: {i: 124}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/128\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/17', plain: '(Z/2)^2 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17'}, note: 'without the preprint: $\theta_5$ comes from $S^{57}$ by its filtration'}
+      - {target: {n: 52}, source: {i: 116}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/3', plain: '(Z/2)^8 + Z/3'}}
+      - {target: {n: 53}, source: {i: 117}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8'}}
+      - {target: {n: 54}, source: {i: 118}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7', plain: '(Z/2)^8 + Z/8 + Z/9 + Z/7'}}
+      - {target: {n: 57}, source: {i: 121}, value: {latex: '(\mathbb{Z}/2)^{10}', plain: '(Z/2)^10'}}
+      - {target: {n: 58}, source: {i: 122}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^7 + Z/16 + Z/3 + Z/5'}, note: 'without the preprint: $\theta_5$ comes from $S^{57}$ by its filtration'}
+      - {target: {n: 59}, source: {i: 123}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}, note: 'without the preprint: $\theta_5$ comes from $S^{57}$ by its filtration'}
+      - {target: {n: 60}, source: {i: 124}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}, note: 'without the preprint: $\theta_5$ comes from $S^{57}$ by its filtration'}
+      - {target: {n: 61}, source: {i: 125}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}, note: 'without the preprint: $\theta_5$ comes from $S^{57}$ by its filtration'}
+      - {target: {n: 62}, source: {i: 126}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^7 + Z/8 + Z/3'}}
+      - {target: {n: 53}, source: {i: 118}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^7 + Z/4 + Z/8 + Z/3'}}
+      - {target: {n: 54}, source: {i: 119}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^7 + Z/4 + Z/8 + Z/3'}}
+      - {target: {n: 55}, source: {i: 120}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^8 + Z/4 + Z/8 + Z/3'}}
+      - {target: {n: 56}, source: {i: 121}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^9 + Z/4 + Z/8 + (Z/3)^2'}}
+      - {target: {n: 57}, source: {i: 122}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^8 + Z/4 + Z/8 + Z/3'}}
+      - {target: {n: 58}, source: {i: 123}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^7 + Z/4 + Z/8 + Z/3'}}
+      - {target: {n: 59}, source: {i: 124}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/3', plain: '(Z/2)^7 + (Z/4)^2 + Z/3'}}
+      - {target: {n: 57}, source: {i: 123}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^5 + (Z/8)^2'}}
+      - {target: {n: 58}, source: {i: 124}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^6 + (Z/8)^2'}}
+      - {target: {n: 59}, source: {i: 125}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^6 + (Z/8)^2'}, note: 'without the preprint: $\theta_5$ comes from $S^{57}$ by its filtration'}
+      - {target: {n: 60}, source: {i: 126}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^6 + Z/4 + Z/8 + Z/16 + Z/3 + Z/5'}, note: 'without the preprint: $\theta_5$ comes from $S^{57}$ by its filtration'}
+      - {target: {n: 61}, source: {i: 127}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^6 + (Z/8)^2'}, note: 'without the preprint: $\theta_5$ comes from $S^{57}$ by its filtration'}
+      - {target: {n: 55}, source: {i: 122}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/4 + Z/8 + Z/3'}}
+      - {target: {n: 56}, source: {i: 123}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/4 + Z/8 + Z/3'}}
+      - {target: {n: 57}, source: {i: 124}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + Z/4 + Z/8 + Z/3'}}
+      - {target: {n: 58}, source: {i: 125}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{2}', plain: '(Z/2)^3 + Z/4 + Z/8 + (Z/3)^2'}}
   - id: baer_order_two_stems_36_48
     atlas: classical_unstable
     title: 2-primary groups of order 2 in the stems 36 to 48 (Baer)
