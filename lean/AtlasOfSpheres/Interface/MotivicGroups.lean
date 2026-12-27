@@ -140,17 +140,9 @@ def stabMotSpin (k : Type u) [CommRing k] (n a b : ℕ) (h : b ≤ a) :
 /-- An isomorphism of motivic spaces is a bijection on the sections of the homotopy sheaves. -/
 lemma bijective_motivicMapSet (k : Type u) [CommRing k] {X Y : MotSpace k} (f : X ⟶ Y) [IsIso f]
     (a b : ℕ) (h : b ≤ a) : Function.Bijective (motivicMapSet k f a b h) := by
-  have hc {X Y Z : MotSpace k} (f : X ⟶ Y) (g : Y ⟶ Z) (x) :
-      motivicMapSet k g a b h (motivicMapSet k f a b h x) = motivicMapSet k (f ≫ g) a b h x := by
-    have e := motivicPiSetMap_comp f g (a - b) b
-    exact (congrArg (fun φ ↦ φ.hom.app (Opposite.op (smBase (Spec (.of k)))) x) e).symm
-  have hi (X : MotSpace k) (x) : motivicMapSet k (𝟙 X) a b h x = x := by
-    have e := motivicPiSetMap_id X (a - b) b
-    exact congrArg (fun φ ↦ φ.hom.app (Opposite.op (smBase (Spec (.of k)))) x) e
-  refine Function.bijective_iff_has_inverse.2
-    ⟨motivicMapSet k (inv f) a b h, fun x ↦ ?_, fun x ↦ ?_⟩
-  · rw [hc, IsIso.hom_inv_id, hi]
-  · rw [hc, IsIso.inv_hom_id, hi]
+  have := (IsPiEquivalence.of_isIso f).set (a - b) b
+  exact (isIso_iff_bijective _).1 (inferInstanceAs (IsIso (((sheafToPresheaf _ _).map
+    (motivicPiSetMap f (a - b) b)).app (Opposite.op (smBase (Spec (.of k)))))))
 
 /-- `SL₂ ≅ Spin₃` on the pointed motivic spaces. -/
 def motSLTwoSpin (k : Type u) [CommRing k] : MotSL k 2 ≅ MotSpin k 3 := grpSpaceIso _ slTwoSpin
@@ -180,6 +172,12 @@ lemma motSLInSpinMap_four (k : Type u) [CommRing k] :
     motSLInSpinMap k 4 (.inr rfl) = (motSLFourSpin k).hom :=
   (Category.id_comp _).trans (Category.comp_id _)
 
+lemma isIso_motSLInSpinMap (k : Type u) [CommRing k] (n : ℕ) (hn : n = 2 ∨ n = 4) :
+    IsIso (motSLInSpinMap k n hn) := by
+  rcases hn with rfl | rfl
+  · rw [motSLInSpinMap_two]; infer_instance
+  · rw [motSLInSpinMap_four]; infer_instance
+
 /-- `π_{a,b}(SLₙ)(k) → π_{a,b}(Spin_{3n/2})(k)` for `n = 2` and `n = 4`, induced by the
 isomorphisms `SL₂ ≅ Spin₃` and `SL₄ ≅ Spin₆`, for every `a ≥ b`. The map of the atlas map
 `msl_in_mspin`. -/
@@ -188,13 +186,17 @@ def motSLInSpin (k : Type u) [CommRing k] (n a b : ℕ) (hn : n = 2 ∨ n = 4)
       (UnstablePiSet k (MotSpin k (3 * n / 2)) a b h).sections :=
   motivicMapSet k (motSLInSpinMap k n hn) a b h
 
-/-- `SL₂ ≅ Spin₃` and `SL₄ ≅ Spin₆` are bijective on every homotopy sheaf. -/
+/-- `SL₂ ≅ Spin₃` and `SL₄ ≅ Spin₆` are isomorphisms on all homotopy sheaves, not only on the
+sections over `Spec k`. -/
+theorem isPiEquivalence_motSLInSpinMap (k : Type u) [CommRing k] (n : ℕ) (hn : n = 2 ∨ n = 4) :
+    IsPiEquivalence (motSLInSpinMap k n hn) := by
+  have := isIso_motSLInSpinMap k n hn
+  exact .of_isIso _
+
+/-- `SL₂ ≅ Spin₃` and `SL₄ ≅ Spin₆` are bijective on the sections of every homotopy sheaf. -/
 theorem bijective_motSLInSpin (k : Type u) [CommRing k] (n a b : ℕ)
     (hn : n = 2 ∨ n = 4) (h : b ≤ a) : Function.Bijective (motSLInSpin k n a b hn h) := by
-  have : IsIso (motSLInSpinMap k n hn) := by
-    rcases hn with rfl | rfl
-    · rw [motSLInSpinMap_two]; infer_instance
-    · rw [motSLInSpinMap_four]; infer_instance
+  have := isIso_motSLInSpinMap k n hn
   exact bijective_motivicMapSet k _ a b h
 
 /-- `π_{a,b}(Sp₄)(k) → π_{a,b}(Spin₅)(k)`, induced by the isomorphism `Sp₄ ≅ Spin₅`, for every
@@ -204,7 +206,12 @@ def motSpInSpin (k : Type u) [CommRing k] (a b : ℕ) (h : b ≤ a) :
       (UnstablePiSet k (MotSpin k 5) a b h).sections :=
   motivicMapSet k (motSpFourSpin k).hom a b h
 
-/-- `Sp₄ ≅ Spin₅` is bijective on every homotopy sheaf. -/
+/-- `Sp₄ ≅ Spin₅` is an isomorphism on all homotopy sheaves, not only on the sections over
+`Spec k`. -/
+theorem isPiEquivalence_motSpFourSpin (k : Type u) [CommRing k] :
+    IsPiEquivalence (motSpFourSpin k).hom := .of_isIso _
+
+/-- `Sp₄ ≅ Spin₅` is bijective on the sections of every homotopy sheaf. -/
 theorem bijective_motSpInSpin (k : Type u) [CommRing k] (a b : ℕ) (h : b ≤ a) :
     Function.Bijective (motSpInSpin k a b h) :=
   bijective_motivicMapSet k _ a b h
@@ -268,7 +275,9 @@ def evalMotSp (k : Type u) [CommRing k] (n a b : ℕ) (hn : 1 ≤ n / 2) (h : b 
 /-- *The evaluation `π_{a,b}(Spinₙ)(k) → π_{a,b}(S^{p,q})(k)` has a section*, for an identification
 `e` of the quadric `{v | q v = 1}` with `S^{p,q}`: it is onto on the sheaves of sets, and for
 `a > b` there is a homomorphism of groups in the other direction whose composite with it is the
-identity. The evaluation is `u ↦ u v₀ u⁻¹` (`spinEval`). For the atlas map `eval_mspin`. -/
+identity. The evaluation is `u ↦ u v₀ u⁻¹` (`spinEval`). For the atlas map `eval_mspin`. This is
+said for each `(a, b)` by itself and on the sections over `Spec k`; the sources have a section of
+the map of spaces. -/
 def MotSpinEvalSplits (k : Type u) [CommRing k] (n p q a b : ℕ) (hn : 2 ≤ n) (h : b ≤ a)
     (e : PiZigzag (MotQuadric k n hn) (MotSphere k p q)) : Prop :=
   Function.Surjective (e.onSections a b h ∘ motivicMapSet k (spinEval _ n hn) a b h) ∧

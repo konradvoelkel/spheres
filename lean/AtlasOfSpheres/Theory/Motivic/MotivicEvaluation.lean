@@ -16,7 +16,7 @@ and `eval_mspin` of the atlases of the split groups.
   pointed at the basis vector of `i₀`. Its value on `U` is the set of the families `f` of functions
   on `U` whose nonvanishing loci cover `U`. For affine `U` these are the families that generate the
   unit ideal (`iSup_basicOpen_eq_top_iff`).
-* `quadricSpace S n`: the affine quadric `{v | q v = 1}` of the split form `q` of rank `n`, pointed
+* `quadricSpace n hn S`: the affine quadric `{v | q v = 1}` of the split form `q` of rank `n`, pointed
   at the vector `x₀ = y₀ = 1`. For `n = 2m` it is `∑ xᵢ yᵢ = 1`, often written `Q₂ₘ₋₁`.
 
 ## The maps
@@ -40,12 +40,16 @@ what the composite does.
 * That for connected spaces `IsPiEquivalence` is the same as a motivic weak equivalence (Whitehead's
   theorem). For spaces that are not connected it is weaker; both sides are connected in every
   statement that uses it.
+* That on the sheaves of groups and on the sheaves of sets a map of spaces induces the same map
+  (`motivicPiGrpMap`, `motivicPiSetMap`), along `motivicPiGrpToSetIso`. So `IsPiEquivalence` asks
+  for both.
 * Any homotopy sheaf.
 
 ## Generality
 
-Every base scheme. The quadric is defined for every rank `n ≥ 2` and also in characteristic `2`. No
-source was read for this file.
+Every base scheme. The quadric is defined for every rank `n ≥ 2` and also in characteristic `2`. For
+odd `n` in characteristic `2` it is the singular cone `∑ xᵢ yᵢ = (z + 1)²` and not the smooth quadric
+`Spinₙ / Spinₙ₋₁`; a statement for odd `n` has to exclude this. No source was read for this file.
 -/
 
 universe u
@@ -269,8 +273,8 @@ lemma motivicPiGrpMap_comp {X Y Z : MotSpaceFtOn S} (f : X ⟶ Y) (g : Y ⟶ Z) 
   exact CategoryTheory.Functor.map_comp _ _ _
 
 /-- A map of pointed motivic spaces that is an isomorphism on all homotopy sheaves `π_{a,b}`, on the
-sheaves of sets for `a ≥ b` and on the sheaves of groups for `a > b`. The second follows from the
-first; it is a field so that a statement on groups can use it. -/
+sheaves of sets for `a ≥ b` and on the sheaves of groups for `a > b`. The second should
+follow from the first; this is not proved, so it is a field. -/
 structure IsPiEquivalence {X Y : MotSpaceFtOn S} (f : X ⟶ Y) : Prop where
   set : ∀ n w, IsIso (motivicPiSetMap f n w)
   grp : ∀ n w, IsIso (motivicPiGrpMap f n w)
@@ -279,6 +283,16 @@ structure IsPiEquivalence {X Y : MotSpaceFtOn S} (f : X ⟶ Y) : Prop where
 lemma IsPiEquivalence.id (X : MotSpaceFtOn S) : IsPiEquivalence (𝟙 X) where
   set n w := by rw [motivicPiSetMap_id]; infer_instance
   grp n w := by rw [motivicPiGrpMap_id]; infer_instance
+
+/-- An isomorphism of pointed motivic spaces is an isomorphism on all homotopy sheaves. -/
+lemma IsPiEquivalence.of_isIso {X Y : MotSpaceFtOn S} (f : X ⟶ Y) [IsIso f] :
+    IsPiEquivalence f where
+  set n w := ⟨motivicPiSetMap (inv f) n w, by
+    rw [← motivicPiSetMap_comp, IsIso.hom_inv_id, motivicPiSetMap_id], by
+    rw [← motivicPiSetMap_comp, IsIso.inv_hom_id, motivicPiSetMap_id]⟩
+  grp n w := ⟨motivicPiGrpMap (inv f) n w, by
+    rw [← motivicPiGrpMap_comp, IsIso.hom_inv_id, motivicPiGrpMap_id], by
+    rw [← motivicPiGrpMap_comp, IsIso.inv_hom_id, motivicPiGrpMap_id]⟩
 
 lemma IsPiEquivalence.comp {X Y Z : MotSpaceFtOn S} {f : X ⟶ Y} {g : Y ⟶ Z}
     (hf : IsPiEquivalence f) (hg : IsPiEquivalence g) : IsPiEquivalence (f ≫ g) where

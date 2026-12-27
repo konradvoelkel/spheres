@@ -28,10 +28,14 @@ atlases of the split groups.
 
 * Anything about the inclusion `Spin₂ₘ₊₁ → Spin₂ₘ₊₂`, which is not of the form above: the line goes
   to the diagonal of the new plane, and in characteristic `2` the diagonal is its own orthogonal
-  complement. The composite with `Spin₂ₘ₊₂ → Spin₂ₘ₊₃` differs from `spinExtend` by an isometry of
-  the form of rank `2m + 3`, hence by an automorphism of the target. So the union does not depend on
-  the choice, and neither does the question whether a map into it is bijective or surjective on
-  homotopy sheaves. This is our argument in words, not in Lean.
+  complement. If `2` is invertible, the composite with `Spin₂ₘ₊₂ → Spin₂ₘ₊₃` differs from
+  `spinExtend` by an isometry of the form of rank `2m + 3`, hence by an automorphism of the target.
+  So the union does not depend on the choice, and neither does the question whether a map into it is
+  bijective or surjective on homotopy sheaves. This is our argument in words, not in Lean. In
+  characteristic `2` there is no such isometry (the line is orthogonal to everything, the diagonal
+  is not), and we do not claim that the two unions agree. The statements on `stab_mspin` assume that
+  the characteristic is not `2`.
+* That the maps `Spin₂ₘ₊₁ → Spin₂ₘ₊₃` are injective, so that the colimit is a union.
 * Any homotopy sheaf of the stable group, and the stable range.
 
 ## Generality
@@ -120,7 +124,7 @@ lemma PadLE.trans {n n' n'' : ℕ} (h : PadLE n n') (h' : PadLE n' n'') : PadLE 
 lemma PadLE.odd {m m' : ℕ} (h : m ≤ m') : PadLE (2 * m + 1) (2 * m' + 1) :=
   ⟨by omega, by omega⟩
 
-/-- Every `Spinₙ` has an inclusion into the next one of odd rank. -/
+/-- Every `Spinₙ` has an inclusion into the one of rank `2 ⌊n/2⌋ + 1`, which is `n` or `n + 1`. -/
 lemma PadLE.toOdd (n : ℕ) : PadLE n (2 * (n / 2) + 1) := ⟨by omega, by omega⟩
 
 variable {R}

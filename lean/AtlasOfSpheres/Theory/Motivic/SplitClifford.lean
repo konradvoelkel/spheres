@@ -8,7 +8,7 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Basic
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three. The common part of the maps
 `SL₂ → Spin₃`, `Sp₄ → Spin₅`, `SL₄ → Spin₆` (`SpinCoincidences.lean`) and `G₂ → Spin₇`
-(`G2InSpin7.lean`).
+(`SplitG2Spin.lean`).
 
 A representation of the split Clifford algebra is an algebra homomorphism `φ : C → A`. If it is
 injective on the even and on the odd part, a homomorphism `ρ : G → A` lifts to `Spinₙ` as soon as

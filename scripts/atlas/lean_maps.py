@@ -380,7 +380,7 @@ def _source_cell(
 
 
 # the maps out of the split groups, functions on the sheaves of sets (Interface/MotivicGroups.lean): for every
-# a ≥ b, on the group levels too, where they are the underlying functions
+# a ≥ b, on the group levels too; that they are the underlying functions of the homomorphisms there is not proved
 STABLE_SPLIT_GROUPS = {
     "stab_msl": "stabMotSL",
     "stab_msp": "stabMotSp",
