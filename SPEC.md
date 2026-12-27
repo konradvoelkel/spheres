@@ -2066,7 +2066,7 @@ submission from π-Base, dated problem statuses from erdosproblems.com, a review
 ### 14.2 Moderation and the Claude draft
 
 - `/mod/` stands behind the web server's password: the queue by state, each submission with all its fields (name and e-mail only here), and the actions **Draft with
-  Claude**, **Validate**, **Validate and accept**, **Reject** (a public reason is required, at most 2000 characters), **Retry publishing**. Without a draft the YAML box starts
+  Claude**, **Validate**, **Validate and accept**, **Noted, no change** (for a submission that is right or useful but changes no entry) and **Reject** (both need a public reason, at most 2000 characters), **Retry publishing**. Without a draft the YAML box starts
   from the item the submitter came from (`replace`), or from a skeleton entry filled from the form.
 - **Draft with Claude** (`service/drafting.py`) runs only when a moderator clicks. It sends the submission without name and e-mail, an excerpt of the dataset, the schema and
   the conventions to `claude-opus-5-5` (adaptive thinking, effort `high`, streaming, server-side fallbacks). The model may fetch the cited source (`web_fetch`, at most 4)

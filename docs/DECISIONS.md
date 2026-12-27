@@ -71,6 +71,7 @@ What was decided, when, by whom, and why, as far as it still holds. A decision t
 | 2026-12-04 | The publisher is the only writer of the site's folder on the server; a deploy only asks it to build, so that no deploy can undo an accepted suggestion | implementation |
 | 2026-12-04 | "Draft with Claude" in the moderation costs at most $5 a day; the model is `claude-opus-5-5` | Konrad; implementation |
 | 2026-12-21 | The Claude draft gets an excerpt of the dataset (150,000 tokens): the whole outgrew the model's context | implementation |
+| 2026-12-27 | A submission can end as "noted, no change", beside accepted and rejected: useful, but no entry changes | Konrad |
 | 2026-12-07 | Konrad is the only moderator for now; a separate Anthropic key when the project grows | Konrad |
 | 2026-12-07 | Pull requests are a second door beside the form, with the same rules and no contributor agreement | no explicit word of Konrad's found; in force with `CONTRIBUTING.md` |
 | 2026-12-23 | No votes. One link "Report a mistake" beside "Add information"; what the votes had stored is deleted (SPEC §14.3) | Konrad |

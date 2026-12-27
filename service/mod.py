@@ -310,7 +310,14 @@ class Mod:
         body = [
             f"<h1>Moderation</h1><p>Claude drafts today: ${spent:.2f} of ${self.cap:.2f}.</p>"
         ]
-        for st in ("pending", "failed", "accepted", "published", "rejected"):
+        for st in (
+            "pending",
+            "failed",
+            "accepted",
+            "published",
+            "noted",
+            "rejected",
+        ):
             items = groups.get(st, [])
             body.append(f"<h2>{st.capitalize()} ({len(items)})</h2>")
             if not items:
@@ -351,6 +358,13 @@ class Mod:
             parts += [
                 f'<h2 id="contribution">Contribution</h2>{result_html}',
                 self.contribution_form(sid, yaml_text),
+                "<h2>Noted, no change</h2>",
+                '<p class="muted">For one that is right or useful but changes no entry. The answer is public.</p>',
+                self.form(
+                    f"/mod/s/{sid}/note",
+                    '<label>Public answer<textarea name="reason" rows="3" required></textarea></label>',
+                    "Noted, no change",
+                ),
                 "<h2>Reject</h2>",
                 self.form(
                     f"/mod/s/{sid}/reject",
@@ -478,7 +492,7 @@ class Mod:
     # -- actions ----------------------------------------------------------------------------
     def post(self, h: BaseHTTPRequestHandler, path: str) -> None:
         m = re.fullmatch(
-            r"/mod/s/(\d{1,15})/(draft|validate|accept|reject|retry)", path
+            r"/mod/s/(\d{1,15})/(draft|validate|accept|note|reject|retry)", path
         )
         if m:
             return self.post_submission(h, path, int(m.group(1)), m.group(2))
@@ -584,9 +598,24 @@ class Mod:
     def do_reject(
         self, h: BaseHTTPRequestHandler, s: dict[str, Any], f: dict[str, Any]
     ) -> None:
+        return self.close(h, s, f, "rejected")
+
+    def do_note(
+        self, h: BaseHTTPRequestHandler, s: dict[str, Any], f: dict[str, Any]
+    ) -> None:
+        return self.close(h, s, f, "noted")
+
+    def close(
+        self,
+        h: BaseHTTPRequestHandler,
+        s: dict[str, Any],
+        f: dict[str, Any],
+        status: str,
+    ) -> None:
+        """Decide without a change to the atlas; the public reason is required."""
         reason = (f.get("reason") or "").strip()
         if s["status"] == "pending" and reason:
-            self.store.decide(s["id"], "rejected", reason[:2000])
+            self.store.decide(s["id"], status, reason[:2000])
         return self.redirect(h, f"/mod/s/{s['id']}")
 
     def do_retry(
