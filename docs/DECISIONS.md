@@ -72,6 +72,7 @@ What was decided, when, by whom, and why, as far as it still holds. A decision t
 | 2026-12-07 | Konrad is the only moderator for now; a separate Anthropic key when the project grows | Konrad |
 | 2026-12-07 | Pull requests are a second door beside the form, with the same rules and no contributor agreement | no explicit word of Konrad's found; in force with `CONTRIBUTING.md` |
 | 2026-12-23 | No votes. One link "Report a mistake" beside "Add information"; what the votes had stored is deleted (SPEC §14.3) | Konrad |
+| 2026-12-27 | The moderator gets a mail when submissions wait, looked for every six hours; it quotes the reference, which is public at once, and nothing private (SPEC §14.6) | Konrad |
 
 ## Repository, licences, code
 
