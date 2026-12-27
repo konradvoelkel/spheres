@@ -1391,6 +1391,11 @@ def sheaf(t: T.Term, ctx: Ctx) -> str:
 
 def _symbol_sheaf(t: T.Sym, ctx: Ctx) -> str:
     if t.id in SHEAF_LEAN:
+        if t.id in SHEAF_SECTIONS_LEAN and ctx.base == "char2_field":
+            raise Unexpressible(
+                f"the sheaf {t.id} on all morphisms is defined in Lean over perfect fields and where 2 is invertible",
+                "symbol",
+            )
         return _fill(_sheaf_on_all_morphisms(t.id, ctx.fld), t.idx, ctx)
     if t.id in GROUP_SYMBOL_SHEAF_LEAN:
         return _fill(GROUP_SYMBOL_SHEAF_LEAN[t.id], t.idx, ctx)
