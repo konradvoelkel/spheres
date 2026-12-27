@@ -111,7 +111,18 @@ For $r=s=n$ the test says that $n$ is a power of 2. That only 1, 2, 4 and 8 rema
 
 **The same over other fields.** Over a field like $\mathbb{F}_3$ or $\mathbb{C}$ there is no such map of projective spaces, because a sum of squares can be zero. Whether the test holds in characteristic $p>2$ was an open problem. Dugger and Isaksen remove the points where the sum of squares is zero, and compute the motivic cohomology of what is left. It is almost that of $\mathbb{RP}^{n-1}$, and Hopf's argument goes through: the test holds over every field of characteristic other than 2 [@DuggerIsaksen2007Hopf, Theorem 1.2, p. 1]. They say of this proof that it is perhaps not so clear where topology ends and algebra begins (p. 2).
 
-**A finer test.** Stronger theories than cohomology exclude more. The test above allows 11 squares times 15 squares to be 17 squares. With a theory that sees $v_1$ and $v_2$, Dugger and Isaksen get a condition for the existence that can be checked by hand [@DuggerIsaksen2008Etale, Theorem 1.1, p. 3]. The vector $(-126,126,-84,36)$ would have to be a whole-number combination of
+**More from K-theory.** Hopf's test allows 13 squares times 13 squares to be 16 squares. Vector bundles do not. Atiyah found a stronger condition over $\mathbb{R}$. Dugger and Isaksen proved one almost as strong for every field of characteristic other than 2, with algebraic K-theory: if there is a formula for $r$, $s$ and $n$, and $m$ is the integer part of $\frac{s-1}2$, then $2^{m-i+1}$ divides $\binom ni$ for all $i$ with $n-r<i\leq m$ [@DuggerIsaksen2004KTheory, Theorem 1.1, p. 1]. One may also exchange $r$ and $s$. We compared the two tests for all $r\leq s\leq16$. They differ for 14 pairs, and in all of them Hopf's test says 16:
+
+| smallest $n$ by both tests | pairs $(r,s)$ |
+|---|---|
+| 17 | (11,15), (12,15), (13,13) |
+| 18 | (11,16), (12,16), (13,14), (14,14) |
+| 19 | (13,15), (14,15) |
+| 20 | (13,16), (14,16), (15,15), (15,16), (16,16) |
+
+These are lower bounds, and they need not be the true numbers.
+
+**A finer test.** Stronger theories than cohomology exclude more. Both tests above allow 11 squares times 15 squares to be 17 squares. With a theory that sees $v_1$ and $v_2$, Dugger and Isaksen get a condition for the existence that can be checked by hand [@DuggerIsaksen2008Etale, Theorem 1.1, p. 3]. The vector $(-126,126,-84,36)$ would have to be a whole-number combination of
 
 $$
 (2,0,0,0),\quad(0,2,2,2),\quad(0,0,4,4),\quad(0,0,0,2).

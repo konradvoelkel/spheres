@@ -145,6 +145,18 @@ For primes $p\ge5$ every exotic sphere of dimension less than $2p^3-2p^2+2p-5$ h
 
 How an exotic sphere is glued from discs, and what it does to other manifolds, is the subject of [another essay](/notes/spheres-from-discs/).
 
+## Complex projective spaces
+
+A manifold can be exotic without being a sphere. Take the complex projective space $\mathbb{CP}^n$, of dimension $2n$. $\mathbb{CP}^3$ has only one smooth structure, and for $4\leq n\leq8$ there are others, by theorems of Kasilingam. Hou, Kong and Xu conjecture that [there are others for every $n\geq4$](/open/#problem-exotic_complex_projective_spaces) [@HouKongXu2026, Conjecture A and the text after it, p. 2].
+
+In November 2026 they proved two approximations. The $n$ with an exotic $\mathbb{CP}^n$ have density 1. And there is one for every $n\geq4$ whose remainder modulo 288 is not one of these 22 (the complement of their list, computed by us from [@HouKongXu2026, p. 2 and Theorem C, p. 3]):
+
+$$
+\begin{gathered}16,\ 18,\ 26,\ 30,\ 74,\ 79,\ 80,\ 84,\ 112,\ 146,\ 159,\\ 160,\ 170,\ 174,\ 175,\ 176,\ 180,\ 218,\ 234,\ 242,\ 255,\ 256.\end{gathered}
+$$
+
+So the first dimension not covered is $n=16$. The method is that of this essay, with $\mathbb{CP}^n$ in place of a sphere. A smooth structure gives a map from $\mathbb{CP}^n$ to $S^0$, stably. In the simplest case it is the projection to the top cell followed by the stem of an exotic sphere, $\mathbb{CP}^n\to S^{2n}\to S^0$, and the manifold is $\mathbb{CP}^n$ with an exotic sphere glued in. But a class of $\pi^s_{2n}$ can become zero on $\mathbb{CP}^n$, because the lower cells are attached to the top cell. Then the exotic sphere disappears when it is glued in. (This is a preprint, and we did not check the proofs.)
+
 ## Spheres with one smooth structure
 
 Isaksen, Wang and Xu restate the conjecture that in dimensions above 4 only $S^5$, $S^6$, $S^{12}$, $S^{56}$ and $S^{61}$ have a unique smooth structure

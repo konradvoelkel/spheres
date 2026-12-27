@@ -85,6 +85,20 @@ This is the form of the theorem in disguise. The numbers 2 and 6 are sums of fou
 
 The form can forbid what the numbers allow. No cubic surface over $\mathbb{Q}$ has 27 rational lines of which 13 have $D=1$, 12 have $D=-1$ and two have $D=3$. Rank, signature and discriminant would be right, but at the prime 3 the forms $\langle3\rangle+\langle3\rangle$ and $\langle1\rangle+\langle1\rangle$ differ [@KassWickelgren2021, p. 3].
 
+The cubic surfaces belong to a series. A hypersurface of degree $2d-1$ in $\mathbb{P}^{d+1}$ is expected to contain finitely many lines. Levine computed the form for all of them, over a perfect field whose characteristic does not divide $2(2d-1)$: up to hyperbolic planes it is $(2d-1)!!\,\langle1\rangle$, where $(2d-1)!!=1\cdot3\cdot5\cdots(2d-1)$ [@Levine2019Euler, Example 8.2, pp. 39–40]. With the number $N$ of lines over an algebraically closed field this gives the whole form, $\frac{N+s}2\langle1\rangle+\frac{N-s}2\langle-1\rangle$ with $s=(2d-1)!!$ (we computed the $N$ from the usual formula on the Grassmannian):
+
+| degree, in | $N$ | $s$ |
+|---|---|---|
+| 1 in $\mathbb{P}^2$ | 1 | 1 |
+| 3 in $\mathbb{P}^3$ | 27 | 3 |
+| 5 in $\mathbb{P}^4$ | 2875 | 15 |
+| 7 in $\mathbb{P}^5$ | 698005 | 105 |
+| 9 in $\mathbb{P}^6$ | 305093061 | 945 |
+
+So a real quintic threefold with 2875 different complex lines has at least 15 real ones, since each of these counts for $+1$ or $-1$.
+
+For twisted cubics, curves of degree 3, Levine and Pauli have no closed formula, but a table. For the quintic threefold $N=317206375$ and $s=765$ [@LevinePauli2022, table on p. 2]. The numbers $N$ and $s$ give the form over $\mathbb{R}$, and over every field of characteristic other than 2 and 3 in which 2 and 3 are squares.
+
 A smaller count of the same kind: four lines in space in general position are met by exactly two lines, if the field is algebraically closed. Over another field the two may be a conjugate pair. If each of the four lines is defined over $k$, and the characteristic is not 2, the answer as a form is $\langle1\rangle+\langle-1\rangle$ [@SrinivasanWickelgren2021, Theorem 1, p. 2]. The form of a line is $\langle\lambda-\mu\rangle$, the difference of two cross-ratios: of its four points on the given lines, and of the four planes that it spans with them. So if both lines are real, they have opposite signs.
 
 ## Why Milnor–Witt K-theory

@@ -10,7 +10,7 @@ about lines 1 and 2 are about the sphere with $p$ inverted.
 The slice tower is a Postnikov tower that counts suspensions by $\mathbb{P}^1$ only. Take the $q$-fold $\mathbb{P}^1$-suspensions of the suspension spectra of smooth schemes, and
 everything that can be built from them by cofibre sequences and sums. Let $f_qE\to E$ be the best approximation of $E$ by such a spectrum. The slice $s_qE$ is the cofibre of $f_{q+1}E\to f_qE$ [@Voevodsky2002, §2, Theorem 2.2].
 
-The [zeroth slice of the sphere](/open/#problem-voevodsky_zero_slice) is the spectrum $\mathbf{M}\mathbb{Z}$ of motivic cohomology, and every other slice is a module over it [@RondigsSpitzweckOstvaer2019, Theorem 2.7]. The other slices were
+The [zeroth slice of the sphere](/open/#problem-voevodsky_zero_slice) is the spectrum $\mathbf{M}\mathbb{Z}$ of motivic cohomology, and every other slice is a module over it [@RondigsSpitzweckOstvaer2019, Theorem 2.7]. Bachmann and Elmanto have a proof that says why it is the integers [@BachmannElmanto2019, Theorem 4.1, p. 6]. The sphere is [made of finite sets of points](/notes/why-quadratic-forms/#the-form-on-a-fibre) with a framing. The sets of $d$ points form a space, a Hilbert scheme, for each $d$, and each of these spaces is rational: up to smaller pieces it is an affine space. The zeroth slice does not see smaller pieces, and an affine space is a point. So of a set of points only the number $d$ is left. The other slices were
 [conjectured by Voevodsky](/open/#problem-voevodsky_slices_of_the_sphere). Levine wrote out a proof [@Levine2014, §8]; over all fields
 
 $$

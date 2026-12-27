@@ -100,7 +100,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`physics-ideas.md`](physics-ideas.md) | ideas for the atlas from papers in mathematical physics; 1 and 2 are built, 3 to 6 undecided |
 | [`four-manifolds-ideas.md`](four-manifolds-ideas.md) | ideas for the atlas from papers on four-manifolds and knots; 1 to 5 are built, 6 to 9 undecided |
 | [`motivic-chromatic-ideas.md`](motivic-chromatic-ideas.md) | ideas for the atlas from recent motivic and chromatic papers; 1 to 6 are built, 7 to 16 undecided |
-| [`motivic-tasters-ideas.md`](motivic-tasters-ideas.md) | ideas for the atlas from fifty papers by fourteen authors in motivic homotopy theory; fourteen, none built yet |
+| [`motivic-tasters-ideas.md`](motivic-tasters-ideas.md) | ideas for the atlas from fifty papers by fourteen authors in motivic homotopy theory; fourteen, all built |
 | [`greenlees-ideas.md`](greenlees-ideas.md) | ideas for the atlas from the works of John Greenlees, Daniel Dugger and Michael Hill; 1 to 6 are built, 7 to 12 undecided |
 | [`greenlees-bibliography.md`](greenlees-bibliography.md) | the works of John Greenlees, with what was obtained and read |
 | [`balmer-ideas.md`](balmer-ideas.md) | ideas for the atlas from the works of Paul Balmer, Neil Strickland, Oscar Randal-Williams and Tyler Lawson; 1 to 7 are built, 8 to 15 undecided |

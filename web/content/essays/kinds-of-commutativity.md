@@ -39,3 +39,17 @@ A ring has an addition too, and for sums there are transfers $K\to H$ in the sam
 For $C_p$ the three pairs are: no transfer and no norm, a transfer only, both. A norm without a transfer is impossible, by the formula above.
 
 For other groups there is no such formula. We counted with a small program: 9 kinds for the symmetries $S_3$ of a triangle, 10 for $C_6$, and 19 for Klein's four-group.
+
+## Where a norm forbids an equation
+
+In motivic homotopy theory the place of the subgroups is taken by the finite separable extensions of a field, and the sphere has a norm for each of them. On $\pi_{0,0}$, the ring of [quadratic forms](/notes/why-quadratic-forms/), it is a multiplicative transfer that Rost defined.
+
+Now [invert $\eta$](/notes/eta-is-not-nilpotent/#what-the-η-periodic-atlas-shows). In $\pi_{0,0}$ this sets the hyperbolic plane $h=\langle1\rangle+\langle-1\rangle$ to zero, and one gets the Witt ring. Does the new ring still have norms? Then the norm of $h$ from $k(\sqrt a)$ to $k$ would have to be zero too. But in the Witt ring of $k$ it is
+
+$$
+N(h)=\langle2\rangle-\langle2a\rangle
+$$
+
+[@BachmannHoyois2021, Example 12.12, pp. 65–66]. For $k=\mathbb{R}$ and $a=-1$ this is $\langle1\rangle+\langle1\rangle$, which has signature 2. One can see this without the formula: the signature of a norm from $\mathbb{C}$ is the rank, and $h$ has rank 2 (our check).
+
+So $\mathbb{1}[\eta^{-1}]$ is a commutative ring without all norms, over every base with a point of characteristic other than 2 [@BachmannHoyois2021, Example 12.11, p. 65]. If one insists on norms and inverts $\eta$ in that world, then over a field of characteristic other than 2 nothing at all is left, $1=0$ [@BachmannHoyois2021, Example 12.12, p. 65]. Inverting a number does no harm: $\mathbb{1}[1/n]$ keeps its norms [@BachmannHoyois2021, Proposition 12.8 and Lemma 12.9, p. 65].

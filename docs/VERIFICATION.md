@@ -1180,3 +1180,16 @@ Three independent readers went through the 42 new errata, tried to defend each a
 ## Log, 2026-12-27 (Claude, Opus 5.6): the Steinberg relation in `why-quadratic-forms`
 
 - **Hoyois 2024** (2410.16757v1), Remark 4.8, rendered p. 9: what is trivial after one suspension must be the map from $(\mathbb{A}^1-\{0,1\})_+$; that $\Sigma(\mathbb{A}^1-\{0,1\})\to\Sigma(\mathbb{G}_m\wedge\mathbb{G}_m)$ is trivial does not give the relation. The essay drew this conclusion; its reason is corrected, the relation itself stands. Hoyois names the proofs of Hu–Kriz (2001) and Powell (2002) as having this gap; neither was read here.
+
+## Log, 2026-12-27 (Claude, Opus 5.6): essays, a problem and four corrections from recent motivic papers
+
+Read as arXiv versions; no proof was checked, and no published version was compared.
+
+- **Hou, Kong, Xu 2026** (2611.08406v1), pp. 1–5: Conjecture A, Theorems B and C. The 266 residue classes modulo 288 and the 22 others are recomputed from the two printed lists.
+- **Ma, Shi, Xu, Zhang 2026** (2609.24390v3), pp. 1–2, and **Ma, Xu 2026** (2609.15253v2), pp. 1–3: the counterexamples to the relatives of Freyd's generating hypothesis. The original question is open in both.
+- **Bachmann, Elmanto 2019** (1912.01595v2), p. 6: Theorem 4.1 over every field; the step to $H\mathbb{Z}$ over perfect fields.
+- **Kylling, Röndigs, Østvær 2018** (1811.03940v1), pp. 3 and 43–44: the sign after (1.9) fails for $\zeta(-3)=1/120$; the factor $2^{r_1}$ in (5.2) contradicts (1.7), (1.8) and Theorem 5.1.
+- **Levine, Raksit 2018** (1808.08385v3), pp. 39–40: the forms in Examples 8.11 (1), (2) and 8.12 have the wrong rank.
+- **Isaksen 2020** (2001.01758v1), pp. 1–2: Corollary 1.2 has $h_1^3$ for $h_0^3$; page 1 has it right.
+- **For the essays**: Fasel and Hornslien (2604.12541), Asok, Bachmann and Hopkins (2607.26190), Ananyevskiy and Levine (2311.07486), Ananyevskiy and Fasel (2611.35285), Guo and others (2605.26334), Bachmann and Hoyois (1711.03061), Dugger and Isaksen (math/0407226), Levine (1806.10108), Levine and Pauli (2206.05729), Hoyois and others (2002.11439), Fasel (1103.4780), Dubouloz, Déglise and Østvær (2104.03222), at the pages named in the texts. The formulas and tables are recomputed in `tests/test_polynomial_maps.py`, `tests/test_combing_spheres.py` and `tests/test_motivic_tasters.py`.
+- Three independent readers compared the new texts with the sources. Their points were taken over; among them two wrong claims about who was first, and a statement for all fields that holds for perfect ones.

@@ -232,6 +232,24 @@ export const ESSAYS = [
     notes: [],
   },
   {
+    slug: "polynomial-maps",
+    title: "Which maps between spheres are polynomial?",
+    line: "Real polynomials miss the suspension of the Hopf map, complex ones reach every class. For η the matrix can be written down.",
+    description:
+      "Real, complex and holomorphic representatives of homotopy classes of spheres, with an explicit integral matrix " +
+      "for the generator of π₄(S³).",
+    notes: [],
+  },
+  {
+    slug: "combing-spheres",
+    title: "Combing a sphere over a field",
+    line: "The hairy ball theorem fails over ℂ, over the 2-adic numbers and over finite fields. What counts is how many squares add up to −1.",
+    description:
+      "Vector fields without zeros on the sphere x² + y² + z² = 1 over other fields, " +
+      "and why vector fields on real spheres are elements of a stem with symmetry.",
+    notes: [],
+  },
+  {
     slug: "stems-in-physics",
     title: "Stems in physics",
     line: "Phases of matter see η and η², a string on the three-sphere sees ν: what is theorem, what is conjecture, what is physical argument.",
@@ -485,6 +503,7 @@ export const ESSAY_GROUPS = [
       "commutators",
       "families-of-maps",
       "stretching-spheres",
+      "polynomial-maps",
       "a-logarithm-for-units",
       "two-halves-of-zeta",
     ],
@@ -495,7 +514,7 @@ export const ESSAY_GROUPS = [
   ],
   [
     "Groups, bundles and manifolds",
-    ["bott-periodicity", "exceptional-groups", "vector-bundles", "exotic-spheres", "spheres-from-discs", "four-manifolds", "knots", "stems-in-physics", "kervaire-invariant-one"],
+    ["bott-periodicity", "exceptional-groups", "vector-bundles", "combing-spheres", "exotic-spheres", "spheres-from-discs", "four-manifolds", "knots", "stems-in-physics", "kervaire-invariant-one"],
   ],
 ].map(([label, slugs]) => [
   label,
@@ -545,6 +564,8 @@ export const HISTORY_CHAPTERS = [
       "the-base-field",
       "slices-and-lines",
       "vector-bundles",
+      "combing-spheres",
+      "polynomial-maps",
       "what-a-weight-is",
       "what-tau-is",
       "maps-between-the-atlases",

@@ -2601,6 +2601,72 @@ vocabularies:
         base (the field, or $\mathbb{Z}$ over $\operatorname{Spec}\mathbb{Z}$): rational motivic
         cohomology $H^{2i-j}(-,\mathbb{Q}(i))$. Used for rationalized values only.
 references:
+  - id: HouKongXu2026
+    type: preprint
+    authors: [Yueshi Hou, Hana Jia Kong, Zhouli Xu]
+    title: Exotic smooth structures on complex projective spaces
+    year: 2026
+    arxiv: '2611.08406'
+    contains: >-
+      Conjecture A, and two theorems toward it: exotic smooth structures on $\mathbb{CP}^n$ exist for a set of $n$ of density 1 and for all $n\geq4$ in 266 residue classes modulo 288.
+    read: Read as arXiv v1 (5 Nov 2026), pp. 1–5.
+    proofs_unchecked: true
+  - id: MaShiXuZhang2026
+    type: preprint
+    authors: [Sihao Ma, XiaoLin Danny Shi, Zhouli Xu, Shangjie Zhang]
+    title: Equivariant generating hypotheses for finite groups
+    year: 2026
+    arxiv: '2609.24390'
+    contains: >-
+      Counterexamples to the equivariant generating hypothesis for every nontrivial finite group.
+    read: Read as arXiv v3 (15 Dec 2026), pp. 1–2.
+    proofs_unchecked: true
+  - id: MaXu2026Generating
+    type: preprint
+    authors: [Sihao Ma, Zhouli Xu]
+    title: Generating hypotheses along the motivic deformation
+    year: 2026
+    arxiv: '2609.15253'
+    contains: >-
+      Counterexamples at every prime to the generating hypothesis for $BP_*BP$-comodules, its local forms, and its cellular $\mathbb{C}$-motivic form.
+    read: Read as arXiv v2 (22 Sep 2026), pp. 1–3.
+    proofs_unchecked: true
+  - id: BachmannElmanto2019
+    type: preprint
+    authors: [Tom Bachmann, Elden Elmanto]
+    title: Voevodsky's slice conjectures via Hilbert schemes
+    year: 2019
+    arxiv: '1912.01595'
+    contains: >-
+      A proof over perfect fields that the zeroth slice of the sphere is $H\mathbb{Z}$, through the rationality of Hilbert schemes of framed points.
+    read: Read as arXiv v2 (5 Jul 2021), p. 6.
+  - id: KyllingRondigsOstvaer2018
+    type: preprint
+    authors: [Jonas Irgens Kylling, Oliver Röndigs, Paul Arne Østvær]
+    title: Hermitian K-theory, Dedekind zeta-functions, and quadratic forms over rings of integers in number fields
+    year: 2018
+    arxiv: '1811.03940'
+    contains: >-
+      Special values of zeta functions and the orders of hermitian K-groups. No cell takes a value from it.
+    read: Read as arXiv v1 (9 Nov 2018), pp. 3 and 43–44. The published version was not compared.
+  - id: LevineRaksit2018
+    type: preprint
+    authors: [Marc Levine, Arpon Raksit]
+    title: Motivic Gauss–Bonnet formulas
+    year: 2018
+    arxiv: '1808.08385'
+    contains: >-
+      The motivic Euler characteristic as a quadratic form, with examples for surfaces. No cell takes a value from it.
+    read: Read as arXiv v3 (26 Feb 2020), pp. 39–40. The published version was not compared.
+  - id: Isaksen2020MahowaldOperator
+    type: preprint
+    authors: [Daniel C. Isaksen]
+    title: The Mahowald operator in the cohomology of the Steenrod algebra
+    year: 2020
+    arxiv: '2001.01758'
+    contains: >-
+      The operator $M$ on Ext over $\mathbb{C}$, detected in the cohomology of a small Hopf algebra. No cell takes a value from it.
+    read: Read as arXiv v1 (6 Jan 2020), pp. 1–2 and 7. The published version was not compared.
   - id: MillerPriddy1978
     type: incollection
     authors: [Haynes R. Miller, Stewart B. Priddy]
@@ -70408,6 +70474,24 @@ notes:
       note: >-
         A preprint; the proof was not checked. Isaksen's question is as Nishimura quotes it.
 problems:
+  - id: exotic_complex_projective_spaces
+    title: Exotic complex projective spaces
+    status: open
+    statement: >-
+      Is there for every $n\geq4$ a smooth manifold that is homeomorphic and not diffeomorphic to $\mathbb{CP}^n$? Hou, Kong and Xu conjecture that there is. The question is one about stable cohomotopy: which stable maps $\mathbb{CP}^n\to S^0$ come from a smooth structure, and is one of them not zero?
+    asked: Hou, Kong and Xu, 2026
+    remaining: >-
+      The $n\geq4$ with one of 22 remainders modulo 288: 16, 18, 26, 30, 74, 79, 80, 84, 112, 146, 159, 160, 170, 174, 175, 176, 180, 218, 234, 242, 255, 256, as far as they are not covered by the theorem on density, which names no single $n$.
+    history:
+      - {date: 2026, event: 'stated as Conjecture A; true for a set of n of density 1 (Theorem B), and for all n ≥ 4 in 266 residue classes modulo 288 (Theorem C)', ref: HouKongXu2026, locator: 'Conjecture A, Theorem B (v1, p. 2), Theorem C (p. 3)', note: 'preprint; proofs not checked. The paper reports the earlier results: Farrell–Jones for n = 4m + 1, Kasilingam for n = 3 (only one structure) and 4 ≤ n ≤ 8, and others'}
+    about: [atlas: classical_stable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Hou–Kong–Xu read as arXiv v1, pp. 1–5. The number 266 and the 22 remaining classes are recomputed from the two printed lists (tests/test_motivic_tasters.py). The earlier papers were not read.
+    added: '2026-12-27'
   - id: small_dilation_of_homotopy_classes
     title: Which homotopy classes have maps that shrink volumes?
     status: open
@@ -70495,17 +70579,19 @@ problems:
     status: open
     statement: >-
       Is a map between finite spectra zero if it induces zero on all stable homotopy groups? In the form completed at a prime $p$: is $\pi_*$ faithful on finite spectra? If so, the ring of stable stems, completed at $p$, is injective as a module over itself, and its only finitely presented ideals are 0 and the whole ring.
-    remaining: 'All of it, at every prime. We did not check the literature after 2013.'
+    remaining: 'All of it, at every prime, as far as we know. The analogues with a finite group acting, for $BP_*BP$-comodules and over $\mathbb{C}$ are false (claimed in 2026).'
     history:
       - {date: 1966, event: stated by Freyd, ref: SheppersonStrickland2012, locator: 'Conjecture 1.1 and the text after it (pp. 1–2)', second_hand: true}
       - {date: 2013, event: 'no proof and no counterexample in sight; the consequences are listed', ref: SheppersonStrickland2012, locator: 'p. 2, Theorem 1.3'}
+      - {date: '2026-09', event: 'false for comodules over $BP_*BP$ and for cellular motivic spectra over $\mathbb{C}$, at every prime; the original question remains open', ref: MaXu2026Generating, locator: 'Abstract and p. 1; Theorem 1.2 (v2, p. 3)', note: 'preprint; proofs not checked'}
+      - {date: '2026-09', event: 'false for $G$-spectra, for every nontrivial finite group $G$; the original question remains open', ref: MaShiXuZhang2026, locator: 'Abstract and §1 (v3, p. 1)', note: 'preprint; proofs not checked'}
     about: [atlas: classical_stable]
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        Shepperson–Strickland read on the page images, pp. 1 and 2; the paper of Freyd was not read. Whether anything was settled after 2013 was not found out by a search of our own.
+        Shepperson–Strickland read on the page images, pp. 1 and 2; the paper of Freyd was not read. That the question was open in September 2026 is stated in both preprints of that month (first pages read).
     added: '2026-12-27'
   - id: ravenel_telescope_conjecture
     title: Ravenel's telescope conjecture
@@ -70842,6 +70928,7 @@ problems:
       - {date: 2002, event: 'stated (Conjecture 10); divisibility part unknown even over a field of characteristic 0', ref: Voevodsky2002, locator: 'Conjecture 10 and the paragraph after it (p. 12); Introduction (p. 4)', note: 'lecture at Irvine, 1998; published 2002'}
       - {date: 2004, event: 'proved over fields of characteristic 0', ref: Voevodsky2004ZeroSlice, locator: 'Theorem 6.6 (arXiv v1, p. 15)'}
       - {date: 2008, event: 'proved over perfect fields: σ_0 1 ≅ HZ, the 0th layer of the homotopy coniveau tower, which is the slice tower', ref: Levine2008, locator: 'Theorem 10.5.1 (arXiv v1, p. 59); Introduction (p. 5)'}
+      - {date: 2019, event: 'a new proof over perfect fields, by the rationality of Hilbert schemes of framed points; over every field the slice is the framed suspension spectrum of $\mathbb{Z}$', ref: BachmannElmanto2019, locator: 'Theorem 4.1 (arXiv v2, p. 6)', note: 'the step to HZ uses Conjecture 1.2 of the same paper, proved there for perfect fields, and Levine''s slice of KGL'}
       - {date: 2025, event: 'over every qcqs scheme, with HZ defined as s^0 KGL: the unit induces s^0(1) ≃ HZ; Conjectures 10, 12 and 17 established', ref: BachmannElmantoMorrow2025, locator: 'Theorem 1.6(1) (v1, p. 5); Remark 1.7 (p. 6)'}
     about:
       - {atlas: motivic_stable}
@@ -71391,6 +71478,96 @@ problems:
         pp. 1 and 2 of arXiv v1 read on the page images.
     added: '2026-12-27'
 errata:
+  - id: kro_2018_zeta_sign
+    kind: error
+    title: 'Kylling–Röndigs–Østvær 2018: the sign of a zeta value'
+    statement: >-
+      After formula (1.9), which gives $\zeta_F(1-q)$ for even $q\geq2$ up to sign, the sign is said to depend only on the number $r_1$ of real embeddings of $F$. It depends on $q$ too.
+    correction:
+      ref: KyllingRondigsOstvaer2018
+      place: 'arXiv v1, p. 3, the parenthesis after (1.9)'
+      printed: 'the sign in (1.9) is positive if $r_1$ is even and negative if $r_1$ is odd'
+      correct: 'the sign is $(-1)^{r_1q/2}$'
+    sources:
+      - {ref: KyllingRondigsOstvaer2018, locator: 'arXiv v1, p. 3', says: 'for a totally real field and even $q$, $\zeta_F(1-q)$ is a nonzero rational number'}
+    resolution:
+      state: resolved
+      text: >-
+        For $F=\mathbb{Q}$ we have $r_1=1$, and $\zeta(-1)=-\frac1{12}$ is negative, but $\zeta(-3)=\frac1{120}$ is positive. In general the functional equation has the factor $\cos(\pi q/2)$ to the power $r_1$. The orders in (1.9) are not affected.
+      by:
+        - {ref: KyllingRondigsOstvaer2018, locator: 'arXiv v1, p. 3'}
+      basis: atlas
+    atlas_choice: 'The atlas uses the formula nowhere.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 3 of arXiv v1 read; the published version was not seen'}
+    added: '2026-12-27'
+  - id: kro_2018_zeta_factor
+    kind: misprint
+    title: 'Kylling–Röndigs–Østvær 2018: a power of 2 too many in (5.2)'
+    statement: >-
+      Formula (5.2) gives $\zeta_F(1-2k)$, up to odd multiples, as a quotient of the orders of two étale cohomology groups of $\mathcal{O}_F[\frac12]$, times $2^{r_1}$. The factor does not belong there.
+    correction:
+      ref: KyllingRondigsOstvaer2018
+      place: 'arXiv v1, p. 44, formula (5.2)'
+      printed: '$\zeta_F(1-2k)=2^{r_1}\,\#H^2/\#H^1$ up to odd multiples'
+      correct: '$\zeta_F(1-2k)=\#H^2/\#H^1$ up to odd multiples'
+    sources:
+      - {ref: KyllingRondigsOstvaer2018, locator: 'arXiv v1, p. 3, (1.7) and (1.8)', says: '$\zeta_F(1-q)$ is, up to sign, the order of $H^2$ divided by $w_q(F)$, and $\zeta_F(-1)=\pm\#K_2(\mathcal{O}_F)/w_2(F)$; no power of 2'}
+      - {ref: KyllingRondigsOstvaer2018, locator: 'arXiv v1, p. 44, Theorem 5.1', says: 'the first equality for both kinds of values has no power of 2'}
+    resolution:
+      state: resolved
+      text: >-
+        For $F=\mathbb{Q}$ and $k=1$ the orders at 2 are $\#H^2=2$ and $\#H^1=8$, by (1.7) and (1.8), as $K_2(\mathbb{Z})=\mathbb{Z}/2$ and $w_2(\mathbb{Q})=24$. The quotient is $\frac14$, the 2-part of $\zeta(-1)=-\frac1{12}$. With the factor it would be $\frac12$. The factor belongs to the formula (1.9) with K-groups.
+      by:
+        - {ref: KyllingRondigsOstvaer2018, locator: 'arXiv v1, pp. 3 and 44'}
+      basis: source
+    atlas_choice: 'The atlas uses the formula nowhere.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 3 and 44 of arXiv v1 read; the paper of Kolster quoted there was not read, nor the published version'}
+    added: '2026-12-27'
+  - id: levine_raksit_2018_rank
+    kind: error
+    title: 'Levine–Raksit 2018: Euler characteristics of surfaces with the wrong rank'
+    statement: >-
+      Examples 8.11 and 8.12 give the quadratic Euler characteristic of a quadric surface, of a blow-up of the plane and of a conic bundle. The forms are right in the Witt ring, that is, up to hyperbolic planes. In the Grothendieck–Witt ring, where they are stated, the rank is wrong.
+    correction:
+      ref: LevineRaksit2018
+      place: 'arXiv v3, Examples 8.11 (1) and (2), p. 39, and Example 8.12, p. 40'
+      printed: '(1) $\langle2\rangle+\langle-2a_0a_1a_2a_3\rangle$; (2) $\langle1\rangle-\operatorname{Tr}_{Z/k}\langle1\rangle$; 8.12: $m\cdot H-\operatorname{Tr}_{k(Z)/k}\langle\delta\rangle$'
+      correct: '(1) $H+\langle2\rangle+\langle-2a_0a_1a_2a_3\rangle$; (2) $H+\langle1\rangle+\langle-1\rangle\operatorname{Tr}_{Z/k}\langle1\rangle$; 8.12: $m\cdot H+\operatorname{Tr}_{k(Z)/k}\langle-\delta\rangle$'
+    sources:
+      - {ref: LevineRaksit2018, locator: 'arXiv v3, pp. 39–40', says: 'for a cubic surface, with $Z$ of degree 5, $2H-\operatorname{Tr}_{Z/k}\langle\delta\rangle$'}
+    resolution:
+      state: resolved
+      text: >-
+        The rank is the Euler characteristic of the complex surface: 4 for a quadric, $3+r$ for the plane blown up in $r$ points, 9 for a cubic surface. The printed forms have the ranks 2, $1-r$ and $-1$. The missing summand $H=\langle1\rangle+\langle-1\rangle$ comes from the cohomology in degree 0 and 4, and $-\langle u\rangle$ and $\langle-u\rangle$ differ by $H$.
+      by:
+        - {ref: LevineRaksit2018, locator: 'arXiv v3, pp. 39–40'}
+      basis: atlas
+    atlas_choice: 'The atlas uses the examples nowhere.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 39–40 of arXiv v3 read; ranks and real signatures compared by us; the published version was not seen'}
+    added: '2026-12-27'
+  - id: isaksen_2020_mahowald_operator
+    kind: misprint
+    title: 'Isaksen 2020: for which classes the Mahowald operator is defined'
+    statement: >-
+      Corollary 1.2 on the elements $M^kx$ assumes that $h_1^3x=0$. The operator $M$ is defined for $x$ with $h_0^3x=0$.
+    correction:
+      ref: Isaksen2020MahowaldOperator
+      place: 'arXiv v1, p. 2, Corollary 1.2'
+      printed: '$h_1^3x=0$'
+      correct: '$h_0^3x=0$'
+    sources:
+      - {ref: Isaksen2020MahowaldOperator, locator: 'arXiv v1, p. 1', says: 'the Mahowald operator is the bracket $\langle g_2,h_0^3,-\rangle$'}
+      - {ref: Isaksen2020MahowaldOperator, locator: 'arXiv v1, p. 2', says: 'among the examples for $x$ after the corollary is $h_1$'}
+    resolution:
+      state: resolved
+      text: >-
+        The example $x=h_1$ below the corollary satisfies $h_0^3h_1=0$, but over $\mathbb{C}$ no power of $h_1$ is zero, so $h_1^3x\neq0$.
+      by:
+        - {ref: Isaksen2020MahowaldOperator, locator: 'arXiv v1, pp. 1–2'}
+      basis: source
+    atlas_choice: 'The atlas does not use the corollary.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 1–2 of arXiv v1 read; the published version was not seen'}
+    added: '2026-12-27'
   - id: guth_2013_torsion_elements
     kind: misprint
     title: 'Guth 2013: which elements of the seventh group of S⁴ are suspensions'
