@@ -880,7 +880,7 @@ be read without JavaScript, few pinned dependencies.
 | `/classical-unstable/s/<n>/`, `/classical-stable/stem/<k>/` | what the atlas knows of one sphere, of one stem; a stem's page also has the same stem over ℂ, over ℝ and with an action of $C_2$, by weight from 0 to the stem |
 | `/maps/`, `/maps/<id>/` | the maps between atlases and the exact sequences; per map its example, map rules and sources (§13.50) |
 | `/open/`, `/open/groups/`, `/open/<atlas-path>/`, `/open/solved/` | open problems (§13.4, §13.13, §13.22); the groups not determined, together and by atlas; the settled problems |
-| `/first-unknown-stable-stem/` | §13.45 |
+| `/first-unknown-stable-stem/`, `/orders-of-stable-stems/` | §13.45 |
 | `/ext/` and the pages below it, `/tables/`, `/real-forms/` | the Ext tables, charts and the explainer (§13.38, §13.44, §13.47); the tables of the atlas; the real forms (§13.59) |
 | `/tools/`, `/tools/speed/`, `/tools/others/` | the atlas's own programs (§13.38); what they cost (§13.50); computational tools of others (§13.17) |
 | `/corrections/`, `/corrections/<id>/` | mistakes in the literature and the atlas's own (§13.14); `/dissent/`, the former name, forwards |
@@ -1840,6 +1840,8 @@ These bases hold all primes $p\geq5$ (or $\geq11$) at once, so that the tables o
 `/first-unknown-stable-stem/`, "What is the first unknown stable stem?", answers the question people type into a search engine: the published table (stem 84), what the atlas has for stem 84, the first gap of the atlas, the stems after 90 that are
 conclusions of the atlas (`classical_stable_pi_91_lwx` and the entries after it), and the first stem with only a bound and without one. The build fails when the data no longer agree with the stems the prose names. Linked from
 the list of stems on `/classical-stable/`, the pages of the stems from 84 to 95 and `/open/`.
+
+`/orders-of-stable-stems/` lists the order of every stem whose group the atlas has, factorized, and as one line to copy up to the first gap; its text says where OEIS A048648 differs (stems 70 and 71; `tests/test_stem_orders_oeis.py`).
 
 The ranges for the 2-primary orders of the stems 91 to 173 (`data/ext/stem-ranges-lwx-2.json`, `/ext/large/#ranges`, the pages of the stems) are counted from the published data set of Lin, Wang and Xu by `scripts/tables/ext_published_ranges.py`, with two differentials settled from
 Isaksen–Wang–Xu (stems 92 and 109), permanent cycles from $\theta_6$ and $\eta_7$, and thirteen permanent cycles, four differentials and ten classes that are not hit, from arguments of ours that nobody has refereed (stems 94 to 103, 105 to 108, 112, 113, 116, 119 to 121, 127, 128); the lower ends come from the image of J and the image in tmf

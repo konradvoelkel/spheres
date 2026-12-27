@@ -52,7 +52,8 @@ export function groupIndex(a) {
       '<h2 id="by-stem">By stem</h2><p>One page per stem π<sub>k</sub>' +
       "<sup>s</sup>, with its value, status and source, and the entries of the atlas about it: " +
       `${[...STEM_CELLS.keys()].map((k) => `<a href="${stemUrl(k)}">${k}</a>`).join(" · ")}</p>` +
-      '<p><a href="/first-unknown-stable-stem/">What is the first unknown stable stem?</a></p>'
+      '<p><a href="/first-unknown-stable-stem/">What is the first unknown stable stem?</a> · ' +
+      '<a href="/orders-of-stable-stems/">The orders of the stable stems, as a list</a></p>'
     );
   }
   if (/^(?:classical_(?:su|so|sp)|exceptional|c2_(?:su|spin|sp|exceptional))$/.test(a.id))

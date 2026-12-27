@@ -6,6 +6,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 ## Unreleased
 
 - **The data files give the groups as numbers**: rank, invariant factors and order where the whole group is known, and a mark on values from recent preprints whose proofs were not checked. New: [one table of all cells](https://spheres.konradvoelkel.com/data/cells.csv) as CSV.
+- **The orders of the stable stems** as a list, compared with OEIS A048648: `/orders-of-stable-stems/`.
 - **Values over algebraically closed fields** are shown as groups: $\mathrm{GW}=\mathbb{Z}$, $\mathrm{W}=\mathbb{Z}/2$, and $K^M_n/m=0$ for $n\geq1$, each with its source (541 values).
 - **A stem in other theories**: the page of each stable stem lists the same stem over ℂ, over ℝ and with an action of $C_2$, weight by weight.
 - **What rests on a work**: the page of each work says how many cells show a value that cites it, by atlas, and how many of them cite nothing else.

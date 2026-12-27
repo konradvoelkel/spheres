@@ -254,6 +254,19 @@ test("the first unknown stable stem: the question as heading, the answers, and l
   expect(w.errors).toEqual([]);
 });
 
+test("the orders of the stable stems: one line to copy, a row per known stem, linked from the atlas", async ({ page }) => {
+  await page.goto("/orders-of-stable-stems/");
+  await expect(page.locator("main pre code")).toContainText(/^2, 2, 24, 1, 1, 2, 240, 4, 8, 6, 504,/);
+  const row = (k) => page.locator("table.groups tbody tr").filter({ has: page.locator(`th a[href="/classical-stable/stem/${k}/"]`) });
+  await expect(row(11).locator("td").nth(1)).toHaveText("2³ · 3² · 7");
+  await expect(row(93).locator("td").first()).toContainText("*"); // concluded by the atlas
+  await expect(row(95)).toHaveCount(0); // no group
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await page.goto("/classical-stable/");
+  await expect(page.locator('main a[href="/orders-of-stable-stems/"]')).toHaveCount(1);
+});
+
 test("the page of a stable stem to 60 names its generators and products (SPEC §13.52)", async ({ page }) => {
   await page.goto("/classical-stable/stem/20/");
   const rows = page.locator("table.elements tbody tr");
