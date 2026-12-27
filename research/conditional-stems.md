@@ -508,7 +508,7 @@ each of the two facts of 7; each of the two lifts of 3; the zero $d_9$ at 3; and
 The weakest inputs are ours, from tables over $\mathbb C$: that $h_2g_3$ and $h_1x_{94,8}$ in the stem 95 are permanent.
 
 **106** (`TwoPrimary106.lean`): $\mathbb Z/4\oplus(\mathbb Z/2)^k$ at 2, with $k=2$, $3$ or $4$. $C_1$ is permanent as before. An element that 2 kills lies in $F^7$, since its lift to $S/2$ would otherwise lie on a class with a $d_2$. So exactly one summand is $\mathbb Z/4$.
-Whether the classes in filtration 12 and 15 are hit is open; there is a model for each $k$. The atlas has no entry for this stem from us.
+Whether the classes in filtration 12 and 15 are hit is open; there is a model for each $k$. The atlas's entry says only that the group contains a $\mathbb Z/4$; that exactly one summand is $\mathbb Z/4$ and the others are $\mathbb Z/2$ is more, and rests on the inputs of the theorem.
 
 ## 18. The stems 86, 93, 94, 96 and 102
 

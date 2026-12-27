@@ -108,7 +108,7 @@ def series(notes: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     ]
 
 
-def test_the_stems_30_to_80_are_complete(
+def test_the_stems_30_to_92_are_complete(
     notes: dict[str, dict[str, Any]],
     ours: dict[int, dict[str, int]],
     groups: dict[int, Counter[int]],
@@ -128,7 +128,9 @@ def test_the_stems_30_to_80_are_complete(
             assert want <= groups[k], k
             for name in ours[k]:
                 assert name in text, (k, name)
-    assert sorted(stems) == list(range(30, 81))
+    # the table of generators leaves the stems 85 and 86 out
+    assert sorted(stems) == [k for k in range(30, 93) if k not in {85, 86}]
+    assert not {85, 86} & set(ours)
 
 
 def test_no_other_group_is_named(
@@ -176,14 +178,17 @@ def test_what_tmf_sees(
         "generates $\\mathbb{Z}/4$" in parts(notes[f"{BY_STEM}54_to_57"])[54][1]
     )
     assert 4 in tmf[54]
-    # Bruner and Rognes, Table 9.4: the degrees from 30 to 80 in which the torsion has a lift
+    # Bruner and Rognes, Table 9.4: the degrees from 30 to 92 in which the torsion has a lift, without 85, where we have no
+    # generators
     assert seen | {32, 54} == {
         *(32, 33, 34, 35, 39, 40, 41, 42, 45, 46, 52, 53, 54, 57, 59, 60),
-        *(65, 66, 68, 70, 80),
+        *(65, 66, 68, 70, 80, 90),
     }
     assert 8 in tmf[20]
     assert not tmf[44]
     assert 2 in tmf[80]
+    # what the note on the element of order 8 in stem 71 says about tmf
+    assert not tmf[71]
 
 
 @pytest.mark.parametrize("note", BY_REASON)
@@ -207,3 +212,91 @@ def test_named_elements(
         assert ours[32]["\\eta_5"] == 2
     else:
         assert all(ours[k][x] == 2 and 2 in tmf[k] for x, k in named)
+
+
+def test_stem_and_filtration(notes: dict[str, dict[str, Any]]) -> None:
+    """The brackets and products of the stems 81 to 92 (and the one new in 45) lie in the stem where they stand; no product has more
+    filtration than its class."""
+    # the elements in it, with their stem and filtration, and the class
+    known = {
+        "2": (0, 1),
+        "eta": (1, 1),
+        "nu": (3, 1),
+        "sigma": (7, 1),
+        "kappa": (14, 4),
+        "nu_4": (18, 2),
+        "sigmabar": (19, 3),
+        "kappabar": (20, 4),
+        "rho_23": (23, 9),
+        "mu_25": (25, 13),
+        "theta_4": (30, 2),
+        "T": (36, 6),
+        "kappabar_2": (44, 4),
+        "theta_4.5": (45, 3),
+        "w": (45, 9),
+        "theta_5": (62, 2),
+        "h1H1": (63, 6),
+        "X2": (63, 7),
+        "eta_6": (64, 2),
+        "Q3": (67, 5),
+        "h0Q3": (67, 6),
+        "h6d0": (77, 5),
+        "h0^6h4h6": (78, 8),
+        "h1h4h6": (79, 3),
+        "h2x76_6": (79, 7),
+        "x80,12": (80, 12),
+        "P2h1h6": (80, 10),
+        "h2h4h6": (81, 3),
+        "h6g": (83, 5),
+        "x87,7": (87, 7),
+        "P3h1h6": (88, 14),
+    }
+    # stem, filtration of the class, factors
+    products = [
+        (81, 5, "eta eta h1h4h6"),
+        (81, 7, "sigma sigma Q3"),
+        (81, 12, "nu h0^6h4h6"),
+        (81, 13, "eta x80,12"),
+        (82, 6, "kappabar theta_5"),
+        (82, 8, "nu h2x76_6"),
+        (82, 12, "eta eta P2h1h6"),
+        (83, 7, "nu nu h6d0"),
+        (83, 10, "kappabar h1H1"),
+        (83, 11, "kappabar X2"),
+        (83, 13, "nu x80,12"),
+        (84, 4, "nu h2h4h6"),
+        (84, 6, "kappabar eta_6"),
+        (87, 6, "eta sigma h1h4h6"),
+        (87, 9, "kappabar Q3"),
+        (87, 12, "rho_23 eta_6"),
+        (87, 13, "sigma x80,12"),
+        (88, 8, "kappabar_2 kappabar_2"),
+        (88, 8, "eta x87,7"),
+        (89, 7, "nu nu h6g"),
+        (90, 12, "theta_4.5 theta_4.5"),
+        (90, 16, "eta eta P3h1h6"),
+        (90, 18, "w w"),
+        (92, 6, "theta_4 theta_5"),
+    ]
+    # stem, entries; each entry after the second adds one to the stem
+    brackets = [
+        (45, "theta_4 2 kappa"),
+        (82, "sigmabar 2 theta_5"),
+        (83, "eta_6,kappa eta nu"),
+        (84, "nu,nu_4 2 theta_5"),
+        (84, "nu eta h2x76_6"),
+        (87, "h0Q3 nu_4 eta"),
+        (87, "theta_4 kappabar T"),
+        (88, "mu_25 2 theta_5"),
+        (92, "theta_4 2 theta_4 theta_4"),
+    ]
+    for stem, filtration, word in products:
+        xs = [known[x] for x in word.split()]
+        assert sum(k for k, _ in xs) == stem, word
+        assert sum(f for _, f in xs) <= filtration, word
+    for stem, word in brackets:
+        entries = word.split()
+        xs = [known[x] for e in entries for x in e.split(",")]
+        assert sum(k for k, _ in xs) + len(entries) - 2 == stem, word
+    covered = {k for n in series(notes) for k in about(n)}
+    assert {k for k, *_ in products} | {k for k, _ in brackets} <= covered

@@ -39,6 +39,26 @@ if $K(n)$ is the first of $K(0)=H\mathbb{Q},K(1),K(2),\dots$ that does not vanis
 The degree of that iterate is a multiple of $2(p^n-1)$, and so are the steps found this way. Often only a power of $v_n$ is available. At $p=2$ the Moore spectrum has a $v_1^4$-map and no smaller one [@Ravenel1992Orange, Example 2.4.1], which gives the step 8. At height 2 the atlas has
 [families with step 192](/classical-stable/f/hm_kappa_bar_192_periodic/), the degree of $v_2^{32}$ [@CarrickDavies2025, footnote 3].
 
+## Where the heights come from
+
+Complex cobordism has Chern classes for line bundles, and there is a power series $F$ with $c_1(L\otimes L')=F(c_1L,c_1L')$. It behaves like an addition: a *formal group law*. Quillen proved in 1969 that it is the universal one [@Quillen1969, p. 1293].
+
+Its first coefficients can be found by hand. Let $P_n$ be the class of $\mathbb{CP}^n$ in the cobordism ring. With $\psi(x)=x+\frac{P_1}2x^2+\frac{P_2}3x^3+\cdots$ one has $\psi(F(x,y))=\psi(x)+\psi(y)$. Comparing coefficients gives [@QuillenNotebooks, 1969-2, p. 38]
+
+$$
+F(x,y)=x+y-P_1\,xy+(P_1^2-P_2)(x^2y+xy^2)-(P_1^3-2P_1P_2+P_3)(x^3y+xy^3)+d\,x^2y^2+\cdots
+$$
+
+$$
+\text{with}\quad d=\tfrac12(-5P_1^3+8P_1P_2-3P_3).
+$$
+
+All coefficients are classes of manifolds. So $d$ is one, although it is not a polynomial in the $P_n$ with whole coefficients: in real dimension 6 the projective spaces no longer suffice.
+
+Now work modulo $p$ and add $x$ to itself $p$ times. The result begins with a multiple of $x^{p^n}$ for some $n\geq1$, or it is zero; this $n$ is the *height*. For $x+y+xy$, the law of K-theory, $p$-fold addition gives $(1+x)^p-1=x^p$, so its height is 1.
+
+The rest of the picture stands on sheets that Quillen wrote on 12 March 1969 and did not publish. Up to a change of the coordinate, after an extension of the coefficients, there is one law for each height [@QuillenNotebooks, 1969-5, pp. 1–3]. The symmetries of the law of height $n$ form a $p$-adic Lie group of dimension $n^2$, the units of a maximal order in a division algebra over $\mathbb{Q}_p$. A "problem sheet" asks for the cohomology of this group, and for a cohomology theory at each height on which the symmetries act like Adams operations [@QuillenNotebooks, 1969-5, pp. 5–6]. Jack Morava built such theories and studied this group in the years after; the [history](/notes/history/#colours) tells more. Rationally the sheet has the answer: an exterior algebra on classes of degree $1,3,\dots,2n-1$ [@QuillenNotebooks, 1969-5, p. 7]. The same classes return [below](#with-rational-coefficients).
+
 ## What the K(1)-local sphere sees
 
 The K(1)-local sphere $L_{K(1)}S$ keeps only what $K(1)$ sees. For odd $p$ it is the fibre of $\psi-1$ on a summand of $p$-complete K-theory, where $\psi$ is an Adams operation [@BarthelBeaudry2020, (4.4) and Remark 4.3].

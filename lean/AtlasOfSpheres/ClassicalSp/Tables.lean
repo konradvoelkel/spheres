@@ -745,4 +745,114 @@ theorem sp3_degree_29_odd_part.n3_i29 :
   sorry
 -- ATLAS-STUB-END: sp3_degree_29_odd_part.n3_i29
 
+-- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i30  sha256:b98b31ea3f2e5ee8
+/-- Atlas table cell `sp2_degrees_30_to_36_integral.n2_i30`: $`\pi_i(\operatorname{Sp}(2))` for $`30\leq i\leq36`, from the primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/65520 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp2_degrees_30_to_36_integral/). -/
+theorem sp2_degrees_30_to_36_integral.n2_i30 :
+    Nonempty (Additive (CompactSpPi 2 30) ≃+ ZMod 65520 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp2_degrees_30_to_36_integral.n2_i30
+
+-- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i31  sha256:8758c5c472ceaeda
+/-- Atlas table cell `sp2_degrees_30_to_36_integral.n2_i31`: $`\pi_i(\operatorname{Sp}(2))` for $`30\leq i\leq36`, from the primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp2_degrees_30_to_36_integral/). -/
+theorem sp2_degrees_30_to_36_integral.n2_i31 :
+    Nonempty (Additive (CompactSpPi 2 31) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp2_degrees_30_to_36_integral.n2_i31
+
+-- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i32  sha256:b0a1fe37937ba95d
+/-- Atlas table cell `sp2_degrees_30_to_36_integral.n2_i32`: $`\pi_i(\operatorname{Sp}(2))` for $`30\leq i\leq36`, from the primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/8 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp2_degrees_30_to_36_integral/). -/
+theorem sp2_degrees_30_to_36_integral.n2_i32 :
+    Nonempty (Additive (CompactSpPi 2 32) ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp2_degrees_30_to_36_integral.n2_i32
+
+-- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i33  sha256:391c4d653f0033e4
+/-- Atlas table cell `sp2_degrees_30_to_36_integral.n2_i33`: $`\pi_i(\operatorname{Sp}(2))` for $`30\leq i\leq36`, from the primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/120 + Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp2_degrees_30_to_36_integral/). -/
+theorem sp2_degrees_30_to_36_integral.n2_i33 :
+    Nonempty (Additive (CompactSpPi 2 33) ≃+ ZMod 120 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp2_degrees_30_to_36_integral.n2_i33
+
+-- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i34  sha256:b58c8f60c0eaa0b3
+/-- Atlas table cell `sp2_degrees_30_to_36_integral.n2_i34`: $`\pi_i(\operatorname{Sp}(2))` for $`30\leq i\leq36`, from the primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2040 + Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp2_degrees_30_to_36_integral/). -/
+theorem sp2_degrees_30_to_36_integral.n2_i34 :
+    Nonempty (Additive (CompactSpPi 2 34) ≃+ ZMod 2040 × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp2_degrees_30_to_36_integral.n2_i34
+
+-- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i35  sha256:5d79103727092aa4
+/-- Atlas table cell `sp2_degrees_30_to_36_integral.n2_i35`: $`\pi_i(\operatorname{Sp}(2))` for $`30\leq i\leq36`, from the primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp2_degrees_30_to_36_integral/). -/
+theorem sp2_degrees_30_to_36_integral.n2_i35 :
+    Nonempty (Additive (CompactSpPi 2 35) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp2_degrees_30_to_36_integral.n2_i35
+
+-- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i36  sha256:5eec15164c5ba4cf
+/-- Atlas table cell `sp2_degrees_30_to_36_integral.n2_i36`: $`\pi_i(\operatorname{Sp}(2))` for $`30\leq i\leq36`, from the primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/12 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp2_degrees_30_to_36_integral/). -/
+theorem sp2_degrees_30_to_36_integral.n2_i36 :
+    Nonempty (Additive (CompactSpPi 2 36) ≃+ ZMod 12 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp2_degrees_30_to_36_integral.n2_i36
+
+-- ATLAS-STUB-BEGIN: sp3_degrees_30_to_35_odd_part.n3_i30  sha256:44c2c3a5829efa4f
+/-- Atlas table cell `sp3_degrees_30_to_35_odd_part.n3_i30`: The odd parts of $`\pi_i(\operatorname{Sp}(3))`, $`i=30,31,32,35`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/135135; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp3_degrees_30_to_35_odd_part/). -/
+theorem sp3_degrees_30_to_35_odd_part.n3_i30 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 3 30)) (Localization.Away (2 : ℤ)) ≃+ ZMod 135135) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp3_degrees_30_to_35_odd_part.n3_i30
+
+-- ATLAS-STUB-BEGIN: sp3_degrees_30_to_35_odd_part.n3_i31  sha256:e9c2d7941de66eb1
+/-- Atlas table cell `sp3_degrees_30_to_35_odd_part.n3_i31`: The odd parts of $`\pi_i(\operatorname{Sp}(3))`, $`i=30,31,32,35`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp3_degrees_30_to_35_odd_part/). -/
+theorem sp3_degrees_30_to_35_odd_part.n3_i31 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 3 31)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp3_degrees_30_to_35_odd_part.n3_i31
+
+-- ATLAS-STUB-BEGIN: sp3_degrees_30_to_35_odd_part.n3_i32  sha256:202dba8bfdd03072
+/-- Atlas table cell `sp3_degrees_30_to_35_odd_part.n3_i32`: The odd parts of $`\pi_i(\operatorname{Sp}(3))`, $`i=30,31,32,35`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp3_degrees_30_to_35_odd_part/). -/
+theorem sp3_degrees_30_to_35_odd_part.n3_i32 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 3 32)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp3_degrees_30_to_35_odd_part.n3_i32
+
+-- ATLAS-STUB-BEGIN: sp3_degrees_30_to_35_odd_part.n3_i35  sha256:89f40ca0e1e24998
+/-- Atlas table cell `sp3_degrees_30_to_35_odd_part.n3_i35`: The odd parts of $`\pi_i(\operatorname{Sp}(3))`, $`i=30,31,32,35`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp3_degrees_30_to_35_odd_part/). -/
+theorem sp3_degrees_30_to_35_odd_part.n3_i35 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 3 35)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp3_degrees_30_to_35_odd_part.n3_i35
+
 end AtlasOfSpheres.ClassicalSp

@@ -1,5 +1,15 @@
 [
   {
+    "id": "Quillen1969",
+    "authors": ["Daniel Quillen"],
+    "title": "On the formal group laws of unoriented and complex cobordism theory",
+    "year": 1969,
+    "venue": "Bulletin of the American Mathematical Society",
+    "volume": "75",
+    "pages": "1293–1298",
+    "read": "Read: the first page, in the reprint in Topological Library, Part 1 (World Scientific, 2007), pp. 285–291; pp. 1297 and 1298 in the Bulletin."
+  },
+  {
     "id": "Ravenel1992Orange",
     "authors": ["Douglas C. Ravenel"],
     "title": "Nilpotence and Periodicity in Stable Homotopy Theory",

@@ -171,7 +171,7 @@ test("Ext over ℝ: a chart for each coweight, and every circle leads to its cla
   expect(w.errors).toEqual([]);
 });
 
-test("Ext over C₂: charts and lists of the negative cone, the counts link the groups, the printed tables", async ({ page, baseURL }) => {
+test("Ext over C₂: charts and lists of the negative cone, the counts link the groups, the Adams spectral sequence, the printed tables", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/ext/c2/");
   await expect(page.locator("main svg.ext-chart[viewBox]")).toHaveCount(22);
@@ -185,6 +185,11 @@ test("Ext over C₂: charts and lists of the negative cone, the counts link the 
   const cell = page.locator("#counts-negative + .tablewrap tbody tr").nth(15).locator("td").last();
   await expect(cell).toHaveText("0 + 12");
   await expect(cell.locator("a")).toHaveAttribute("href", /#cell=/);
+  // the Adams spectral sequence: a differential, and the group at (18,16), which entered the atlas from here
+  await expect(page.locator("#differentials ~ details").first().locator("tbody tr")).toHaveCount(5);
+  const group = page.locator("#groups ~ .tablewrap").first().locator("tbody tr").nth(17).locator("td").nth(3);
+  await expect(group).toHaveText("(ℤ/8)² ⊕ (ℤ/2)²");
+  await expect(group.locator("a")).toHaveAttribute("href", /#cell=/);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   expect(w.errors).toEqual([]);
