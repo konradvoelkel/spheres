@@ -63,6 +63,30 @@ unit: there $\langle u\rangle=1$.
 
 In our opinion this is the real reason: in algebra a finite set of oriented points is a commutative algebra that is its own dual, and such a duality is a symmetric form.
 
+## Counting lines
+
+The degree is a form, so everything that is counted with degrees can be counted with forms. The most famous count in geometry is that of Cayley and Salmon: on a smooth cubic surface over $\mathbb{C}$ there are 27 lines. Over $\mathbb{R}$ some of them may be missing; a real cubic surface has 3, 7, 15 or 27 real lines.
+
+Kass and Wickelgren gave each line a form [@KassWickelgren2021, Theorem 2, p. 3]. A plane through a line $\ell$ cuts the surface in $\ell$ and a conic, and the conic meets $\ell$ in two points. The map of $\ell$ to itself that exchanges these two points has two fixed points, defined over $L(\sqrt D)$ if $\ell$ is defined over $L$. The line counts as the form $\operatorname{Tr}_{L/k}\langle D\rangle$. Then for every smooth cubic surface over a field of characteristic $\neq2$
+
+$$
+\sum_{\text{lines}}\operatorname{Tr}_{L/k}\langle D\rangle=15\,\langle1\rangle+12\,\langle-1\rangle.
+$$
+
+The rank is $15+12=27$, the number over $\mathbb{C}$. The signature is $15-12=3$, and this is a law for the real lines: those with $D=1$ minus those with $D=-1$ are always 3, while pairs of complex lines contribute $\langle1\rangle+\langle-1\rangle$. Over a finite field one can read off the discriminant and gets a rule modulo 2.
+
+Take the surface $x^3+y^3+z^3+w^3=0$ over $\mathbb{Q}$. Three lines are rational, such as $x+y=z+w=0$. The other 24 come in 12 pairs over $\mathbb{Q}(\sqrt{-3})$. If $D=1$ for all of them, the sum is
+
+$$
+3\,\langle1\rangle+12\,\bigl(\langle2\rangle+\langle-6\rangle\bigr).
+$$
+
+This is the form of the theorem in disguise. The numbers 2 and 6 are sums of four squares, so $4\langle2\rangle=4\langle1\rangle$ and $4\langle-6\rangle=4\langle-1\rangle$. (The example is worked out by us; that $D=1$ here is shown in the paper over finite fields, p. 2.)
+
+The form can forbid what the numbers allow. No cubic surface over $\mathbb{Q}$ has 27 rational lines of which 13 have $D=1$, 12 have $D=-1$ and two have $D=3$. Rank, signature and discriminant would be right, but at the prime 3 the forms $\langle3\rangle+\langle3\rangle$ and $\langle1\rangle+\langle1\rangle$ differ [@KassWickelgren2021, p. 3].
+
+A smaller count of the same kind: four lines in space in general position are met by exactly two lines. As a form the answer is $\langle1\rangle+\langle-1\rangle$ [@SrinivasanWickelgren2021, Theorem 1, p. 2]. So if both lines are real, they have opposite signs.
+
 ## Why Milnor–Witt K-theory
 
 Since $\mathbb{G}_m$ is itself a sphere, there is more than the degree. A unit $u$ is a point of $\mathbb{G}_m$ and gives a map $[u]\colon S^0\to\mathbb{G}_m$. Over $\mathbb{C}$ topology does not see it, since $\mathbb{C}^\times$ is connected. The relations between these

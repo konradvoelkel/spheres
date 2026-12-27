@@ -122,6 +122,22 @@ At most $n$, for a reason of dimension. This number is also a lower bound for ho
 
 The proof lives in the homology of the symmetric groups with coefficients in the top homology of the configuration space. These are the same groups that describe [Goodwillie's approximations of a sphere](/notes/from-the-sphere-to-the-integers/). For odd spheres only the steps $p^k$ contribute, and for even spheres the steps $p^k$ and $2p^k$ [@AroneChing2020, Theorem 3.17, p. 16]. This is why prime powers and their doubles appear in a question about polynomials.
 
+## Cutting a cake fairly
+
+Can one cut every convex polygon into $n$ convex pieces that have the same area *and* the same perimeter? For $n=2$ turn a line that halves the area: after half a turn the two pieces have changed places, so in between the perimeters were equal. This is the Borsuk–Ulam theorem in its simplest case.
+
+For larger $n$ suppose that there is no such division. Then one can write down the perimeters of the pieces, subtract their average, and divide by the length. This gives a map from the space of $n$ different points in the plane to the sphere $S^{n-2}$ which respects all permutations. Blagojević and Ziegler showed that such a map exists exactly when $n$ is *not* a prime power [@BlagojevicZiegler2014, Theorem 1.2, p. 2]. So for a prime power the fair division exists; Karasev, Hubard and Aronov proved this too [@KarasevHubardAronov2014, Corollary 1.1, p. 1].
+
+**The reason is a line of Pascal's triangle.** The space of $n$ points can be shrunk to a complex of dimension $n-1$. The only obstruction to the map is therefore a degree, an element of $\pi_{n-2}(S^{n-2})=\mathbb{Z}$, and it is 1. A map that is changed on the cells of one dimension less changes this degree by a combination of $\binom n1,\binom n2,\dots,\binom n{n-1}$. So the obstruction can be removed exactly if these numbers have no common divisor. Their greatest common divisor is $p$ if $n=p^k$, and 1 otherwise [@BlagojevicZiegler2014, Lemma 4.2 and Proposition 4.3, p. 16]:
+
+| $n$ | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|
+| common divisor | 2 | 3 | 2 | 5 | 1 | 7 | 2 | 3 | 1 |
+
+A map that exists does not mean that a fair division fails to exist; only this proof fails. For $n=6$ the question stayed open, until Akopyan, Avvakumov and Karasev found a proof for every $n$, which uses one prime after the other [@AkopyanAvvakumovKarasev2018, Theorem 1.1, p. 1].
+
+In a related question the prime powers are the true border. Whatever continuous map one takes from a simplex of dimension $(r-1)(d+1)$ to $\mathbb{R}^d$, there should be $r$ disjoint faces whose images have a common point. This holds if $r$ is a prime power. For every other $r$ it is false in high dimensions; the first counterexample found was for $r=6$, a map of the simplex of dimension 100 to $\mathbb{R}^{19}$ [@Frick2015, pp. 1–3].
+
 ## Torsion without powers
 
 Homology and homotopy of $\Omega^2S^{2n+1}$ behave differently. In the integral homology all $p$-torsion has order exactly $p$ [@CohenLadaMay1976, III, Corollary 3.13, p. 235], and the same holds for the braid groups [@CohenLadaMay1976, III, Corollary A.4, p. 348]. In the homotopy groups of $S^{2n+1}$ the order $p^n$ occurs, for odd $p$; see [Exponents](/notes/exponents/).

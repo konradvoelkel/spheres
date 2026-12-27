@@ -1,0 +1,27 @@
+[
+  {
+    "id": "BerdnikovManin2022",
+    "authors": [
+      "Aleksandr Berdnikov",
+      "Fedor Manin"
+    ],
+    "title": "Scalable spaces",
+    "year": 2022,
+    "arxiv": "1912.00590",
+    "venue": "Inventiones mathematicae",
+    "read": "Read as arXiv v3, whose pages are cited: pp. 1–3."
+  },
+  {
+    "id": "ChambersManinWeinberger2018",
+    "authors": [
+      "Gregory R. Chambers",
+      "Fedor Manin",
+      "Shmuel Weinberger"
+    ],
+    "title": "Quantitative nullhomotopy and rational homotopy type",
+    "year": 2018,
+    "arxiv": "1611.03513",
+    "venue": "Geometric and Functional Analysis",
+    "read": "Read as arXiv v3, whose pages are cited: pp. 1–3."
+  }
+]

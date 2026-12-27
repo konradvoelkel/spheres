@@ -918,3 +918,18 @@ The checksums are the first 16 digits of SHA-256. The cited pages were read on p
 ## Log, 2026-12-27 (Claude: stems in physics)
 
 - **Stems in physics** (new essay): Freed–Hopkins, arXiv 1604.06527 (SHA-256 `65899044c221d805`), pp. 4, 36, 69, 88, 91 and 92; Gaiotto–Johnson-Freyd–Witten, arXiv 1902.10249 (`9f5a9021103ff858`), printed pp. 6, 14, 17 and 18; all on page images. `tests/test_stems_in_physics.py` derives the table of phases from the table of bordism groups. **Ours:** that $k$ units of flux are $k\nu$, and the last section. From general knowledge, without a source read here: that $\eta$ and $\eta^2$ generate the Spin bordism groups in dimensions 1 and 2.
+
+## Log, 2026-12-27 (Claude: counting lines)
+
+- **Why quadratic forms**, counting lines: Kass–Wickelgren, arXiv 1708.01175v2 (SHA-256 `9552346bb6145452`), pp. 1–4; Srinivasan–Wickelgren, arXiv 1810.03503v3 (`57d6b72555b7d937`), pp. 1 and 2; on page images. The example over $\mathbb{Q}$ is ours; `tests/test_lines_on_a_cubic.py` compares all invariants of the forms.
+- **Erratum** `kass_wickelgren_2021_rank`.
+- **η is not nilpotent**: the explanation of the period 2 in characteristic 2 is ours.
+
+## Log, 2026-12-27 (Claude: fair division)
+
+- **Braids**, cutting a cake fairly: Blagojević–Ziegler, arXiv 1202.5504v3 (SHA-256 `ec7fde52521889e5`), pp. 1–3, 16 and 17, and Frick, arXiv 1502.00947v2 (`69c75795134dcf33`), pp. 1–3, on page images; Karasev–Hubard–Aronov, arXiv 1306.2741v2 (`82aee62a877a2b0d`), p. 1, and Akopyan–Avvakumov–Karasev, arXiv 1804.03057v14 (`f4432ce09060d67a`), pp. 1 and 2, in the text of the file. `tests/test_fair_division.py` recomputes the common divisors up to 199.
+
+## Log, 2026-12-27 (Claude: stretching spheres)
+
+- **How far must a sphere stretch?** (new essay) and the problem `small_dilation_of_homotopy_classes`: Guth, arXiv 1211.1057v3 (SHA-256 `ed44a4710c44391a`), pp. 1–3, 67 and 68; Berdnikov–Manin, arXiv 1912.00590v3 (`c85c1c2bb90126fa`), pp. 1–3; Chambers–Manin–Weinberger, arXiv 1611.03513v3 (`26fc2131771a8477`), pp. 2 and 3; all on page images. **Ours:** the example with $\eta$ and a map of degree $d$, and the count of 10 open elements in $\pi_6(S^3)$. Gromov's papers were not read; his results are cited from the three papers. `tests/test_stretching_spheres.py` compares the table with the theorems.
+- **Erratum** `guth_2013_torsion_elements`.

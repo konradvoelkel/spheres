@@ -123,7 +123,7 @@ with $\tilde\alpha$ in stem $m=2$ and $\sigma$ in stem 3. So the group is $W(k)$
 | $k=\overline{\mathbb{F}}_2$ | $\mathbb{Z}/2$ | 0 | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ |
 | generator over $\overline{\mathbb{F}}_2$ | $1$ | | $\tilde\alpha$ | $\sigma$ | $\tilde\alpha^2$ | $\tilde\alpha\sigma$ | $\tilde\alpha^3$ | $\tilde\alpha^2\sigma$ | $\tilde\alpha^4$ |
 
-Between two algebraically closed fields nothing in the forms differs; the characteristic alone does it. (The paper is a preprint, and its proof of this theorem is short.)
+Between two algebraically closed fields nothing in the forms differs; the characteristic alone does it. One can see why the pattern repeats after 2 steps and not after 4. In other characteristics two steps change symmetric forms into antisymmetric ones, and only four steps lead back. In characteristic 2 there is no difference between the two, since $-1=1$ (our explanation). (The paper is a preprint, and its proof of this theorem is short.)
 
 This spectrum sees a class of the sphere only if no power of $\eta$ kills it. Over $\mathbb{C}$, after completion at 2, multiplication by $\eta$ is an isomorphism
 for $w>\frac35s+1$ [@GheorgheIsaksen2016, Theorem 4.8]. It does not lead out of this region, so there the two agree (our step).

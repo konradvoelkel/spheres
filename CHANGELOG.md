@@ -5,6 +5,9 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- [Counting lines](https://spheres.konradvoelkel.com/notes/why-quadratic-forms/#counting-lines) with quadratic forms, a new section, and a misprint (Kass–Wickelgren 2021).
+- [Cutting a cake fairly](https://spheres.konradvoelkel.com/notes/braids/#cutting-a-cake-fairly), a new section: prime powers and a line of Pascal's triangle.
+- **New essay** [How far must a sphere stretch?](https://spheres.konradvoelkel.com/notes/stretching-spheres/), with a new open problem and a misprint (Guth 2013).
 - **New essay** [Stems in physics](https://spheres.konradvoelkel.com/notes/stems-in-physics/): phases of matter, and a string on the three-sphere.
 - **New essay** [Knots and the Steenrod square](https://spheres.konradvoelkel.com/notes/knots/), with a new open problem.
 - **New essay** [Four-manifolds and the stems](https://spheres.konradvoelkel.com/notes/four-manifolds/): the K3 surface as η, the 11/8 conjecture as a new open problem, and a Dehn twist that is 12ν. One new correction (Bauer 2004). No value of a table changes.
