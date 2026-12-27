@@ -49,7 +49,7 @@ $$
 \chi^*(M)=b_0+b_1+\dots+b_r ,\qquad b_i=\dim H_i(M;\mathbb{F}_2).
 $$
 
-A framing of the normal bundle of $M$ in $\mathbb{R}^{d+n}$ is a map from $M$ to the space of $n$-frames, and this map has a degree $c$ modulo 2, a cousin of the degree of the Gauss map. Then the Hopf invariant modulo 2 is, for $d=1,3,7$, equal to $c-\chi^*(M)$ [@Kervaire1956Courbure, §§3 and 6, p. 242].
+A framing of the normal bundle of $M$ in $\mathbb{R}^{d+n}$ is a map from $M$ to the space of $n$-frames, and this map has a degree $c$ modulo 2, a cousin of the degree of the Gauss map. Then the Hopf invariant modulo 2 is $c-\chi^*(M)$; the dimensions $d=1,3,7$ are treated separately [@Kervaire1956Courbure, §§3 and 6, p. 242].
 
 If the tangent bundle of $M$ is framed, there is a normal framing which together with it gives the constant frame of $\mathbb{R}^{d+n}$, up to homotopy. For this one the degree $c$ is 0 (our step). What remains is $\chi^*(M)$.
 
@@ -142,6 +142,8 @@ The tables show the two products that are not zero. Toda's proof gives $[\iota_n
 $$
 [\iota_4,[\iota_4,\iota_4]]=\alpha_1\alpha_1\in\pi_{10}(S^4),\qquad[\iota_6,[\iota_6,\iota_6]]=3\beta_1\in\pi_{16}(S^6).
 $$
+
+**An echo in algebra.** The ring $\mathbb{F}_2[x]/(x^3)$ is the cohomology of the projective planes, with $x$ in degree 1, 2, 4 or 8. By Adams it is the cohomology of no space if $x$ has another degree. Lawson asked for less than a space: a strictly commutative ring spectrum, or a chain complex with a product that is commutative up to all higher homotopies. The answer stays the same, 1, 2, 4 and 8, if the operation $Q^0$ is the identity on it as for spaces [@Lawson2015, Proposition 11, p. 6]. But if commutativity is only asked for up to homotopy, in the sense of the power operations, then every degree $2^k$ is possible (Theorem 1, p. 2).
 
 ## A shape that strict rules cannot build
 

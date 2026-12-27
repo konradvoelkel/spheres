@@ -23,5 +23,16 @@
     "venue": "Journal of Homotopy and Related Structures",
     "arxiv": "1208.2184",
     "read": "Read as arXiv v2, whose pages are cited: pp. 7, 16 and 17."
+  },
+  {
+    "id": "Lawson2015",
+    "authors": [
+      "Tyler Lawson"
+    ],
+    "title": "A note on H∞ structures",
+    "year": 2015,
+    "arxiv": "1311.0796",
+    "venue": "Proceedings of the American Mathematical Society",
+    "read": "Read as arXiv v1, whose pages are cited: pp. 1–6."
   }
 ]

@@ -987,3 +987,34 @@ The checksums are the first 16 digits of SHA-256.
 
 - `c2_unstable_three_sphere_groups`, `c2_unstable_beyond_range_groups`. Toda 1962, pp. 40, 42, 43 and 61, as rendered. **The 159 groups are our own argument**, unrefereed; 59 cells known before agree with the program that gives the first table, the 64 cells of the second have no value from elsewhere.
 - Two further instances of Claude read them. One wrote down 19 of the 95 cells of the first table before opening the proofs, all equal, and followed the proofs of the rest; 12 disagreements with a scratch check are faults or omissions of the check (§20). The other derived the 64 cells of the second table by another exact sequence: 62 equal; for one it had only the order, for one it had made a slip at 3. Both used the values of Toda and the stable groups of §11 as cited.
+
+## Log, 2026-12-27 (Claude: after works of Crowley, Krannich, Galatius and Mathew)
+
+The checksums are the first 16 digits of SHA-256.
+
+- **Exotic spheres from families of discs** (new essay). On page images: Crowley–Schick–Steimle, arXiv 1612.04660v3 (`d22365237233209b`), pp. 1, 2, 8, 23 and 24; arXiv 2012.13634v1 (`9c26a21bfe2937be`), pp. 2 and 3; Krannich–Kupers–Mezher, arXiv 2509.19074v2 (`253cecac885fde63`), pp. 2–4; Krannich, arXiv 1902.10097v2 (`acf3ea9d4c15b2d7`), pp. 2, 4 and 14, and arXiv 1802.02609v2 (`252c9478873ca04d`), pp. 2 and 11; Galatius–Randal-Williams, arXiv 1407.4680v2 (`a5a9181aff5cc4cb`), p. 2. The papers of Burklund, Hahn and Senger behind the exception $n=11$ are cited through Krannich. **Ours:** both tables, from our stems (`tests/test_spheres_from_discs.py`), and the brackets written in $\pi_*(PL/O)$.
+- **Exponents**: Mathew, arXiv 1501.07561v2 (`25dbb9c0c9f63531`), p. 4 on the page image. The comparison with all our stems (up to 127, where known) is a test.
+- **Exotic spheres**: the number 15 of 27 from Crowley–Escher, arXiv math/0004147v1 (`11eb8f4369fe908d`), p. 1 on the page image; it is the result of Eells and Kuiper at second hand.
+- **Erratum** `crowley_schick_gromoll_table_dimension_17`: both tables on page images (arXiv 1204.6474, p. 12: `1fa66d23c782b84c`).
+
+## Log, 2026-12-27 (Claude: after works of Burklund, Senger, Stolz, Arone, Angeltveit and Szymik)
+
+The checksums are the first 16 digits of SHA-256. All cited pages were read on page images, unless said otherwise.
+
+- **How big are the stable stems?** (new essay). Burklund, arXiv 2203.00670 (`7b6c1919fd5f93ab`), pp. 2–5; Schlank's report for the congress of 2026 (`73cd9f80c3684d21`), pp. 434, 435, 447 and 448. **Ours:** both tables (`tests/test_how_big_are_the_stems.py`) and the remark that the two conjectures contradict each other.
+- **Toda brackets**: Burklund, arXiv 2203.14787v2 (`22970ed6b856ce52`), pp. 1, 2, 6 and 7.
+- **Exotic spheres from families of discs**, three passages: Kramer–Stolz (`7be746857129f274`), pp. 2–4; Senger–Zhang, arXiv v3 (`fba823a3a7e79e51`), pp. 1–3; Rosenberg–Stolz (`523a4e52245c277b`), pp. 3 and 4; Burklund–Senger, arXiv 2007.05127 (`71cdabe972e94f50`), pp. 3, 9 and 26. The papers of Eells–Kuiper, Wall and Frank were not read. **Ours:** the numbers of spheres without positive scalar curvature, and the agreement with the triangular numbers.
+- **The chromatic picture**: Angeltveit, arXiv 2610.23215v1 (`d55f1e9aec13bb71`), pp. 1–3; a preprint, the proof was not checked; Toda 1971 and the two papers from OpenAI are cited through it.
+- **Degrees with symmetry**: Angeltveit, arXiv 2109.04625v1 (`163e1db07267d486`), pp. 1 and 2; Szymik, arXiv 2002.04878 (`c098763f3be996f4`), p. 6. The numbers for $C_8$ and $C_{15}$ are ours.
+- **Image of J**: Krause–Senger, arXiv 2409.20523v1 (`6738bba06ffbda6a`), p. 1. **Braids**: Arone, arXiv math/0505388v1 (`9738cde41c16e52e`), pp. 1–3; Arone–Ching, arXiv 1902.00803 (`435e351b554c07c9`), p. 16. The papers of Smale and Vassiliev are cited through Arone.
+- **Errata** `burklund_senger_2020_coker_j_23` and `angeltveit_2021_rank_of_ro_cp`.
+
+## Log, 2026-12-27 (Claude: after works of Balmer, Strickland, Randal-Williams and Lawson)
+
+The checksums are the first 16 digits of SHA-256. All cited pages were read on page images.
+
+- **The primes of the stable homotopy category** (new essay). Balmer–Sanders, arXiv 1508.03969v2 (`f10e30c697390648`), pp. 2–5; Balmer, arXiv 1912.08963 (`90e011ad76749c2d`), pp. 5 and 6; Barthel and five others, arXiv 1709.04828 (`b72215c0fe3c18d8`), pp. 3 and 5; Heller–Ormsby, arXiv 1608.02876 (`004197880c892cf4`), pp. 2, 3, 5, 6, 15–17 and 20; Balmer–Gallauer, arXiv 1906.02941 (`495ec7c46b33816a`), pp. 2, 3 and 5; Shepperson–Strickland, arXiv 1206.0137v2 (`61bb9f390354d05f`), pp. 1 and 2. The papers of Thornton and Freyd are cited through these. **Ours:** the column "what is counted", the example of the free set $C_p$, the table of supports, the count of 14 as a check (`tests/test_prime_ideals.py`).
+- **Kervaire invariant one**: Keating–Randal-Williams, arXiv 2104.13154v2 (`55bbe6f08b6979ba`), pp. 1, 3, 4 and 6. The entry for $n=62$ is our combination with the preprint of Lin, Wang and Xu.
+- **Exotic spheres from families of discs**: Gripaios–Randal-Williams, arXiv 2601.20828v1 (`f1559dddc0dbdc83`), pp. 1, 3, 4 and 8.
+- **The chromatic picture**: Lawson, arXiv 1703.00935v2 (`170afff8d95b2c8f`), pp. 5–7; Lawson–Naumann, arXiv 1101.3897v3 (`635856f7e133183e`), pp. 3 and 48. Senger's theorem for odd primes is cited through Lawson. **Hopf fibrations**: Lawson, arXiv 1311.0796v1 (`716bc0138eb5c921`), pp. 2 and 6.
+- **Erratum** `lawson_naumann_2012_series`, **problem** `freyd_generating_hypothesis`.

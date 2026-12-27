@@ -214,6 +214,33 @@ export const ESSAYS = [
     notes: [],
   },
   {
+    slug: "spheres-from-discs",
+    title: "Exotic spheres from families of discs",
+    line: "How an exotic sphere is glued, what two of its points know, and what it does to the symmetries of other manifolds.",
+    description:
+      "The Gromoll filtration, a Toda bracket that makes exotic spheres, mapping class groups read off from the stable " +
+      "stems, and the exception in dimension 23.",
+    notes: [],
+  },
+  {
+    slug: "prime-ideals",
+    title: "The primes of the stable homotopy category",
+    line: "Finite complexes have prime ideals as numbers have: a ladder over each prime, two pictures with a symmetry, and one prime that only algebra sees.",
+    description:
+      "Prime ideals of finite spectra: the ladder over each prime number, the picture for a group with p elements, " +
+      "and what is known over a field.",
+    notes: [],
+  },
+  {
+    slug: "how-big-are-the-stems",
+    title: "How big are the stable stems?",
+    line: "Height, width and size of the groups: what is proved, what the tables show, and two conjectures that cannot both be true.",
+    description:
+      "Bounds for the orders and the number of generators of the stable stems, from Adams to a theorem of 2026, next to " +
+      "what our tables show.",
+    notes: [],
+  },
+  {
     slug: "commutators",
     title: "Homotopy groups as commutators",
     line: "Words that become trivial when any letter is removed, modulo the obvious ones: that is πₙ(S²).",
@@ -417,11 +444,11 @@ export const ESSAY_GROUPS = [
   ],
   [
     "Classical stems",
-    ["hopf-fibrations", "image-of-j", "toda-brackets", "odd-primes", "exponents", "the-part-that-repeats", "the-chromatic-picture", "the-root-invariant"],
+    ["hopf-fibrations", "image-of-j", "toda-brackets", "odd-primes", "exponents", "how-big-are-the-stems", "the-part-that-repeats", "the-chromatic-picture", "prime-ideals", "the-root-invariant"],
   ],
   [
     "Groups, bundles and manifolds",
-    ["bott-periodicity", "exceptional-groups", "vector-bundles", "exotic-spheres", "kervaire-invariant-one"],
+    ["bott-periodicity", "exceptional-groups", "vector-bundles", "exotic-spheres", "spheres-from-discs", "kervaire-invariant-one"],
   ],
 ].map(([label, slugs]) => [
   label,
@@ -457,11 +484,11 @@ export const ESSAY_PATHS = [
 export const HISTORY_CHAPTERS = [
   ["A zero that lasted fourteen years", ["hopf-fibrations"]],
   ["The path space", ["why-24", "from-unstable-to-stable", "braids", "commutators", "families-of-maps"]],
-  ["The groups that act", ["image-of-j", "permutations", "matrices-over-the-sphere", "from-the-sphere-to-the-integers", "two-halves-of-zeta", "bott-periodicity", "exotic-spheres"]],
+  ["The groups that act", ["image-of-j", "permutations", "matrices-over-the-sphere", "from-the-sphere-to-the-integers", "two-halves-of-zeta", "bott-periodicity", "exotic-spheres", "spheres-from-discs"]],
   ["Tables", ["toda-brackets", "exceptional-groups"]],
   ["One prime at a time", ["odd-primes", "eta-is-not-nilpotent", "exponents"]],
-  ["Colours", ["the-chromatic-picture", "a-logarithm-for-units", "the-root-invariant", "the-part-that-repeats"]],
-  ["The machine", ["reading-an-ext-chart"]],
+  ["Colours", ["the-chromatic-picture", "prime-ideals", "a-logarithm-for-units", "the-root-invariant", "the-part-that-repeats"]],
+  ["The machine", ["reading-an-ext-chart", "how-big-are-the-stems"]],
   ["An involution enters", ["c2-and-real-motivic", "degrees-with-symmetry", "segals-conjecture"]],
   [
     "Spheres over a field",

@@ -114,6 +114,14 @@ For instance, $8$ is a sum of three powers of 2 in one way only, $4+2+2$, so $H_
 
 The integers arise in a similar way. Over the universal cover of $\Omega^2S^3$ there is a spherical fibration whose Thom spectrum is $H\mathbb{Z}$ [@CohenMayTaylor1981, Theorem 1, p. 99].
 
+## Putting the roots of a polynomial in order
+
+A polynomial of degree $n$ without multiple roots has $n$ different complex roots. Walk around in the space of all such polynomials and come back: the roots have moved along a braid and may have changed places. So no continuous rule can put the roots of all polynomials in an order. How many rules does one need, each on an open set of polynomials, so that together they cover all?
+
+At most $n$, for a reason of dimension. This number is also a lower bound for how many case distinctions a program for finding roots must make, as Smale pointed out. Vassiliev showed that for a prime power $n=p^k$ all $n$ rules are needed. Arone showed that fewer than $n$ suffice if $n$ is neither a prime power nor twice a prime power, and also for $n=2p$ with an odd prime $p$ [@Arone2006Roots, Theorems 1.4 and 1.5, p. 3]. So for degree 6 five rules are enough, for degree 5 or 7 one needs them all. The first undecided degree is $18=2\cdot3^2$.
+
+The proof lives in the homology of the symmetric groups with coefficients in the top homology of the configuration space. These are the same groups that describe [Goodwillie's approximations of a sphere](/notes/from-the-sphere-to-the-integers/). For odd spheres only the steps $p^k$ contribute, and for even spheres the steps $p^k$ and $2p^k$ [@AroneChing2020, Theorem 3.17, p. 16]. This is why prime powers and their doubles appear in a question about polynomials.
+
 ## Torsion without powers
 
 Homology and homotopy of $\Omega^2S^{2n+1}$ behave differently. In the integral homology all $p$-torsion has order exactly $p$ [@CohenLadaMay1976, III, Corollary 3.13, p. 235], and the same holds for the braid groups [@CohenLadaMay1976, III, Corollary A.4, p. 348]. In the homotopy groups of $S^{2n+1}$ the order $p^n$ occurs, for odd $p$; see [Exponents](/notes/exponents/).

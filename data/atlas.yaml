@@ -8216,6 +8216,67 @@ references:
       A survey from lectures: the classical and the Adams–Novikov spectral sequence, the chromatic filtration, the elements $\alpha$ and $\beta$.
     read: >-
       Read as arXiv v1: pp. 8 and 44.
+  - id: CrowleySchickSteimle2018
+    type: preprint
+    authors: [Diarmuid Crowley, Thomas Schick, Wolfgang Steimle]
+    title: 'Harmonic spinors and metrics of positive curvature via the Gromoll filtration and Toda brackets'
+    year: 2018
+    arxiv: '1612.04660'
+    contains: >-
+      Exotic spheres of order 2 with non-zero $\alpha$-invariant in all dimensions $8j+1$ and $8j+2$ that come from families of diffeomorphisms of the 6-disc (Theorems 1.1 and 1.11); a table of the Gromoll filtration in dimensions 7 to 18 (p. 24).
+    read: >-
+      Read as arXiv v3: pp. 1–24, some proofs only skimmed.
+  - id: Krannich2020Mapping
+    type: preprint
+    authors: [Manuel Krannich]
+    title: 'Mapping class groups of highly connected $(4k+2)$-manifolds'
+    year: 2020
+    arxiv: '1902.10097'
+    contains: >-
+      The mapping class groups of $\#^g(S^n\times S^n)$ for odd $n\geq3$ as extensions, with abelian quotients for $n\leq9$ (Table 3, p. 4); the status of the conjecture on the sphere $\Sigma_Q$ (Remark 3.8, p. 14).
+    read: >-
+      Read as arXiv v2: pp. 1–6 and 13–15.
+  - id: BurklundSenger2020
+    type: preprint
+    authors: [Robert Burklund, Andrew Senger]
+    title: 'On the high-dimensional geography problem'
+    year: 2020
+    arxiv: '2007.05127'
+    contains: >-
+      Which homotopy spheres of dimension $2n-1$ bound $(n-1)$-connected manifolds (Theorem 1.4, p. 3), with the exceptions $n=9$ and $n=12$; abelian quotients of mapping class groups (Theorem 9.5, p. 26).
+    read: >-
+      Read as the arXiv version: pp. 1–5, 9–13 and 24–26. The published version was not seen.
+  - id: Angeltveit2021
+    type: preprint
+    authors: [Vigleik Angeltveit]
+    title: 'The Picard group of the category of $C_n$-equivariant stable homotopy theory'
+    year: 2021
+    arxiv: '2109.04625'
+    contains: >-
+      For cyclic $G$ every invertible $G$-spectrum is a representation sphere, and the group of them in closed form (Theorem A, p. 1).
+    read: >-
+      Read as arXiv v1: pp. 1–4.
+  - id: SheppersonStrickland2012
+    type: preprint
+    authors: [Leigh Shepperson, Neil Strickland]
+    title: 'Large self-injective rings and the generating hypothesis'
+    year: 2012
+    arxiv: '1206.0137'
+    contains: >-
+      Freyd’s generating hypothesis in the form completed at $p$ (Conjecture 1.1, p. 1) and its consequences for the ring of stable stems (Theorem 1.3, p. 2).
+    read: >-
+      Read as arXiv v2: pp. 1–3.
+  - id: LawsonNaumann2012
+    type: article
+    authors: [Tyler Lawson, Niko Naumann]
+    title: 'Commutativity conditions for truncated Brown–Peterson spectra of height 2'
+    year: 2012
+    venue: Journal of Topology
+    arxiv: '1101.3897'
+    contains: >-
+      A strictly commutative ring spectrum $\mathrm{tmf}_1(3)$ with homotopy $\mathbb{Z}_{(2)}[v_1,v_2]$ (Theorem 1.1, p. 3).
+    read: >-
+      Read as arXiv v3: pp. 1–7 and 46–54, in part.
   - id: HuangWuYang2026
     type: preprint
     authors: [Ruizhi Huang, Jie Wu, Juxin Yang]
@@ -67333,12 +67394,15 @@ notes:
       Take a compact smooth manifold of dimension $2k$ to $2k+3$ that is $(k-1)$-connected and whose boundary is a homotopy sphere. Which exotic
       spheres occur as boundaries? For $k>232$ only those that bound a parallelizable manifold: the class of the boundary in $\pi^s_*/\operatorname{im}J$ is zero. In
       small dimensions this fails, in the 8-stem and the 16-stem (examples of Frank and Stolz). In homotopy theory the main case says: for $n>31$ the kernel of
-      $\pi^s_{8n-1}\to\pi_{8n-1}(MO\langle4n\rangle)$ is exactly the image of J, a conjecture of Galatius and Randal-Williams.
+      $\pi^s_{8n-1}\to\pi_{8n-1}(MO\langle4n\rangle)$ is exactly the image of J, a conjecture of Galatius and Randal-Williams. Their conjecture in the form for the boundary $\Sigma_Q$ of a plumbing of two disc bundles over
+      $S^{n+1}$, $n$ odd, holds except for $n=11$: the 23-stem is the only exception.
     about:
       - {atlas: classical_stable, source: {k: 8}}
       - {atlas: classical_stable, source: {k: 16}}
     citations:
       - {ref: BurklundHahnSenger2023, locator: 'Theorem 1.1, Remark 1.2 and Theorem 1.4 (arXiv v3, p. 2)'}
+      - {ref: Krannich2020Mapping, locator: 'Conjecture 3.7 and Remark 3.8 (arXiv v2, p. 14), for the exception $n=11$, after Burklund, Hahn and Senger'}
+      - {ref: BurklundSenger2020, locator: 'Theorem 1.4 (p. 3): the exceptions are the dimensions 17, with the class $\eta\eta_4$, and 23, with $\eta^3\bar\kappa$'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -68841,6 +68905,22 @@ notes:
       note: >-
         A preprint; the proof was not checked. Isaksen's question is as Nishimura quotes it.
 problems:
+  - id: freyd_generating_hypothesis
+    title: Freyd's generating hypothesis
+    status: open
+    statement: >-
+      Is a map between finite spectra zero if it induces zero on all stable homotopy groups? In the form completed at a prime $p$: is $\pi_*$ faithful on finite spectra? If so, the ring of stable stems, completed at $p$, is injective as a module over itself, and its only finitely presented ideals are 0 and the whole ring.
+    history:
+      - {date: 1966, event: stated by Freyd, ref: SheppersonStrickland2012, locator: 'Conjecture 1.1 and the text after it (pp. 1–2)', second_hand: true}
+      - {date: 2013, event: 'no proof and no counterexample in sight; the consequences are listed', ref: SheppersonStrickland2012, locator: 'p. 2, Theorem 1.3'}
+    about: [atlas: classical_stable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Shepperson–Strickland read on the page images, pp. 1 and 2; the paper of Freyd was not read. Whether anything was settled after 2013 was not found out by a search of our own.
+    added: '2026-12-27'
   - id: ravenel_telescope_conjecture
     title: Ravenel's telescope conjecture
     status: refuted
@@ -69688,6 +69768,96 @@ problems:
         pp. 1 and 2 of arXiv v1 read on the page images.
     added: '2026-12-27'
 errata:
+  - id: lawson_naumann_2012_series
+    kind: misprint
+    title: 'Lawson–Naumann 2012: a coefficient of a power series'
+    statement: >-
+      In the proof of Proposition 8.5 the equation $c=-1+4t^{-3}c^3$ is solved by a series in $t^{-3}$. The coefficient of $t^{-9}$ is $-768$, not $-192$. The argument only needs that there is a solution with integral coefficients.
+    correction:
+      ref: LawsonNaumann2012
+      place: 'arXiv v3, p. 48, before Proposition 8.5'
+      printed: '$c=-1-4t^{-3}-48t^{-6}-192t^{-9}\cdots$'
+      correct: '$c=-1-4t^{-3}-48t^{-6}-768t^{-9}\cdots$'
+    sources:
+      - {ref: LawsonNaumann2012, locator: 'arXiv v3, p. 48', says: 'the equation for $c$, from which the series follows'}
+    resolution:
+      state: resolved
+      text: >-
+        By putting the series into the equation. The next coefficient is $4\,(3\cdot(-48)+3\cdot(-1)\cdot16)=-768$.
+      by:
+        - {ref: LawsonNaumann2012, locator: 'arXiv v3, p. 48'}
+      basis: source
+    atlas_choice: 'The [essay on the chromatic picture](/notes/the-chromatic-picture/) uses only Theorem 1.1.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 48 of arXiv v3 on the page image; the published version was not seen'}
+    added: '2026-12-27'
+  - id: burklund_senger_2020_coker_j_23
+    kind: error
+    title: 'Burklund–Senger 2020: the 23-stem modulo the image of J'
+    statement: >-
+      Theorem 9.5 computes an abelian quotient of a mapping class group from the 23-stem modulo the image of J and the class $\eta^3\bar\kappa$, and gives $\mathbb{Z}/4\oplus\mathbb{Z}/2$ for the latter. At the prime 3 a summand $\mathbb{Z}/3$ is missing, generated by $\alpha_1\beta_1^2$.
+    correction:
+      ref: BurklundSenger2020
+      place: 'Theorem 9.5 (p. 26), the two formulas for $n=11$'
+      printed: '$(\mathbb{Z}/4\oplus\mathbb{Z}/2)\oplus\mathbb{Z}/4$ and $(\mathbb{Z}/4\oplus\mathbb{Z}/2)\oplus(\mathbb{Z}/4\oplus\mathbb{Z}/2)$'
+      correct: 'the same with a further summand $\mathbb{Z}/3$'
+    sources:
+      - {ref: BurklundSenger2020, locator: 'Theorem 9.5 (p. 26)', says: '$\operatorname{coker}(J)_{23}/\eta^3\bar\kappa\cong\mathbb{Z}/4\oplus\mathbb{Z}/2$'}
+      - {ref: Ravenel2003, locator: 'Appendix 3, Table A3.4 (p. 369)', says: 'at the prime 3 the 23-stem has, besides the image of J, $\alpha_1\beta_1^2$, of order 3'}
+    resolution:
+      state: resolved
+      text: >-
+        The argument is ours. The 3-part of the 23-stem is $\mathbb{Z}/9\oplus\mathbb{Z}/3$, and the image of J has the 3-part $\mathbb{Z}/9$. The class $\eta^3\bar\kappa$ has order 2 and does not touch this. The first isomorphism of the theorem, with the quotient itself, is not affected.
+      by:
+        - {ref: Ravenel2003, locator: 'Appendix 3, Table A3.4 (p. 369)'}
+      basis: atlas
+    atlas_choice: 'The atlas has $\mathbb{Z}/9\oplus\mathbb{Z}/3$ as the 3-part of the 23-stem.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 26 of the arXiv version on the page image; the published version was not seen'}
+    added: '2026-12-27'
+  - id: angeltveit_2021_rank_of_ro_cp
+    kind: misprint
+    title: 'Angeltveit 2021: the rank of the representation ring of $C_p$'
+    statement: >-
+      Example 1.1 gives $RO(C_p)\cong\mathbb{Z}^{(p-1)/2}$ for an odd prime $p$. The rank is $(p+1)/2$: the trivial representation and $(p-1)/2$ rotations of the plane.
+    correction:
+      ref: Angeltveit2021
+      place: 'Example 1.1 (p. 2), twice'
+      printed: '$\mathbb{Z}^{(p-1)/2}$'
+      correct: '$\mathbb{Z}^{(p+1)/2}$'
+    sources:
+      - {ref: Angeltveit2021, locator: 'Example 1.1 (p. 2)', says: 'for $p=3$ there is no difference between $RO(C_3)$ and the group $\mathbb{Z}^2$, which is right for rank 2'}
+    resolution:
+      state: resolved
+      text: >-
+        By counting the irreducible real representations. The example itself needs the rank 2 for $p=3$.
+      by:
+        - {ref: Angeltveit2021, locator: 'Example 1.1 (p. 2)'}
+      basis: source
+    atlas_choice: 'The [essay on degrees with symmetry](/notes/degrees-with-symmetry/) uses only Theorem A.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 2 of arXiv v1 on the page image'}
+    added: '2026-12-27'
+  - id: crowley_schick_gromoll_table_dimension_17
+    kind: misprint
+    title: 'Crowley–Schick–Steimle 2018: the group of 17-spheres'
+    statement: >-
+      The table of the Gromoll filtration gives $(\mathbb{Z}/2)^2$ as the group of homotopy spheres of dimension 17. It has 16 elements. The table of the earlier paper by Crowley and Schick (arXiv 1204.6474, p. 12) has the same entry.
+    correction:
+      ref: CrowleySchickSteimle2018
+      place: 'Appendix A, table on p. 24, dimension 17'
+      printed: '$(\mathbb{Z}/2)^2$'
+      correct: 'a group of order 16'
+    sources:
+      - {ref: CrowleySchickSteimle2018, locator: 'table on p. 24', says: '$(\mathbb{Z}/2)^2$'}
+      - {ref: KervaireMilnor1963, locator: 'table of the orders of $\Theta_n$ (p. 504)', says: '16 for $n=17$'}
+    resolution:
+      state: resolved
+      text: >-
+        The order is $2\cdot8$: two spheres bound a parallelizable manifold, and the 17-stem modulo the image of J is $(\mathbb{Z}/2)^3$. Nothing in the paper depends on the entry.
+      by:
+        - {ref: KervaireMilnor1963, locator: 'table of the orders of $\Theta_n$ (p. 504)'}
+      basis: source
+    atlas_choice: 'The [essay on exotic spheres](/notes/exotic-spheres/) has the order 16.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both tables on the page images of the arXiv versions; Kervaire and Milnor, p. 504, in the published paper'}
+    added: '2026-12-27'
   - id: goerss_2008_survey_adams_facts
     kind: misprint
     title: 'Goerss 2008: four formulas on the Adams spectral sequence'
@@ -69894,6 +70064,7 @@ errata:
     title: 'Čadek–Crabb 2006: the first quaternionic James number is 1'
     statement: >-
       The formula for the 2-adic value of the quaternionic James number $c(r)$ is $\max\{2r-1, 2i+\nu_2(i)\mid1\leq i\leq r-1\}$. For $r=1$ it gives $c(1)=2$. Then case (E) of Theorem 2.1 would say that $\mathrm{SU}(6)\to S^{11}$ has no reduction to $\mathrm{Sp}(2)$. But $S^{11}=\mathrm{Sp}(3)/\mathrm{Sp}(2)$ is one. So $c(1)=1$, and the formula holds from $r=2$ on.
+      The formula for the 2-adic value of the quaternionic James number $c(r)$ is the largest of $2r-1$ and the numbers $2i+\nu_2(i)$ with $1\leq i\leq r-1$. For $r=1$ it gives $c(1)=2$. Then case (E) of Theorem 2.1 would say that $\mathrm{SU}(6)\to S^{11}$ has no reduction to $\mathrm{Sp}(2)$. But $S^{11}=\mathrm{Sp}(3)/\mathrm{Sp}(2)$ is one. So $c(1)=1$, and the formula holds from $r=2$ on.
     correction:
       ref: CadekCrabb2006
       place: '§2, the definition of $c(r)$ (arXiv v2, p. 2)'

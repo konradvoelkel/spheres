@@ -131,6 +131,8 @@ Two of these lines Quillen could not decide. The letter leaves open if the image
 
 In the stems 7 and 15 one field is enough: $7^4-1=2400$ is divisible by 240, and $7^8-1$ by 480. In the stems $8k+3$ no finite field sees the element of order 2, for example $12\nu=\eta^3$ in stem 3. The integers do see it, through their embedding into the real numbers.
 
+For the rings $\mathbb{Z}/p^n$ with $n\geq2$ the groups in even degrees need not vanish, unlike those of a finite field. Krause and Senger found where they do: for $i>0$ the group $K_{2i}(\mathbb{Z}/p^n)$ is not zero exactly if $p-1$ divides $i$ and $i\leq(p-1)p^{n-2}$ [@KrauseSenger2024, Theorem 1.2, p. 1]. For $\mathbb{Z}/4$ only $K_2$ is left, for $\mathbb{Z}/8$ only $K_2$ and $K_4$.
+
 ## Real, complex and other numbers
 
 What do larger fields see? For $\mathbb{R}$ and $\mathbb{C}$ Suslin showed that K-theory agrees with that of the topological groups if one counts modulo a whole number [@Suslin1987Fields, Theorem 2.9, p. 230]. So $K_n(\mathbb{R})$ and $K_n(\mathbb{C})$ are the following groups, up to a huge rational vector space that comes in addition [@Suslin1987Fields, Corollary 2.9.2, p. 230]:

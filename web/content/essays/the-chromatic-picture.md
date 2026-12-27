@@ -29,6 +29,8 @@ $$
 This is an element $\alpha_t$ of stem $8t-1$, and it is never zero. (In stem 39 it is 5 times a generator.) Now repeat the construction. The cofibre $V(1)$ of $\alpha$ has a top cell in dimension 10 and, by Smith and Toda, a self-map $\beta\colon\Sigma^{48}V(1)\to V(1)$. It gives $\beta_t$ in stem $48t-10$
 [@Ravenel1992Orange, Examples 2.4.1 and 2.4.2].
 
+**How far can one go?** One can try to repeat the construction again and again: from $V(n-1)$ with a self-map $v_n$ to its cofibre $V(n)$, in which $p,v_1,\dots,v_n$ are all zero. Toda showed in 1971 that $V(1)$ exists for $p\geq3$, $V(2)$ for $p\geq5$ and $V(3)$ for $p\geq7$. Nothing further was known for fifty years. In October 2026 Angeltveit posted a proof that $V(4)$ exists for all $p\geq11$ [@Angeltveit2026, Theorem 1.1 and pp. 1–2] (a preprint, we did not check the proof). It improves a paper from OpenAI that has the prime 1009 only, and a second paper from there claims that every $V(n)$ exists for some prime. The bound 11 is not an accident: the proof needs a multiplication on $V(3)$, and that is known from $p=11$ on.
+
 Two theorems make this a pattern. They use the Morava K-theories $K(n)$ at $p$, homology theories with coefficients $\mathbb{F}_p[v_n^{\pm1}]$ and $|v_n|=2(p^n-1)$. For $p=5$ the degrees are 8, 48, 248, … A finite $p$-local complex has *type* $n$
 if $K(n)$ is the first of $K(0)=H\mathbb{Q},K(1),K(2),\dots$ that does not vanish on it. The sphere has type 0, $S/5$ type 1, $V(1)$ type 2.
 
@@ -58,6 +60,14 @@ All coefficients are classes of manifolds. So $d$ is one, although it is not a p
 Now work modulo $p$ and add $x$ to itself $p$ times. The result begins with a multiple of $x^{p^n}$ for some $n\geq1$, or it is zero; this $n$ is the *height*. For $x+y+xy$, the law of K-theory, $p$-fold addition gives $(1+x)^p-1=x^p$, so its height is 1.
 
 The rest of the picture stands on sheets that Quillen wrote on 12 March 1969 and did not publish. Up to a change of the coordinate, after an extension of the coefficients, there is one law for each height [@QuillenNotebooks, 1969-5, pp. 1–3]. The symmetries of the law of height $n$ form a $p$-adic Lie group of dimension $n^2$, the units of a maximal order in a division algebra over $\mathbb{Q}_p$. A "problem sheet" asks for the cohomology of this group, and for a cohomology theory at each height on which the symmetries act like Adams operations [@QuillenNotebooks, 1969-5, pp. 5–6]. Jack Morava built such theories and studied this group in the years after; the [history](/notes/history/#colours) tells more. Rationally the sheet has the answer: an exterior algebra on classes of degree $1,3,\dots,2n-1$ [@QuillenNotebooks, 1969-5, p. 7]. The same classes return [below](#with-rational-coefficients).
+
+## How commutative can they be?
+
+The theories in this story have products. Is $xy=yx$ true in them in the strictest sense, with all higher homotopies? For complex cobordism it is. For its piece at a prime $p$, the Brown–Peterson spectrum $BP$ with $\pi_*BP=\mathbb{Z}_{(p)}[v_1,v_2,\dots]$, the question was open for decades. Lawson showed in 2017 that the answer is no at $p=2$: there is no $\mathbb{E}_{12}$-product, so of the infinitely many levels of commutativity at most 11 are reached [@Lawson2018, Theorem 1.1.2, p. 5]. For odd $p$ Senger showed the same with $2(p^2+2)$ in place of 12 (cited there, p. 7).
+
+The proof is of the kind that settled the [Hopf invariant](/notes/hopf-fibrations/#why-there-are-no-more). The homology of $BP$ modulo 2 consists of the squares in the dual Steenrod algebra $\mathbb{F}_2[\xi_1,\xi_2,\dots]$. All primary operations respect the squares, so they give no contradiction. But there is a secondary operation, and it takes $\xi_1^2$, of degree 2, to $\xi_5$, of degree 31, up to products (Theorem 1.1.1, p. 5). The element $\xi_5$ is not a square.
+
+If one keeps only $v_1,\dots,v_n$, the spectrum is called $BP\langle n\rangle$. It has a strictly commutative product for $n=0$ and 1, where it is the ordinary homology and a piece of K-theory. For $n=2$ and $p=2$ there is one too, made from elliptic curves with a point of order 3 [@LawsonNaumann2012, Theorem 1.1, p. 3]. From $n=4$ on there is none.
 
 ## Heights from symmetries
 
