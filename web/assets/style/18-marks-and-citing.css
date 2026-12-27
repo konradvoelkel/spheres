@@ -83,3 +83,21 @@ details.cite-cell summary {
     margin: 0 0 0.5rem;
   }
 }
+/* the caveat that opens /new-results/ */
+.caveat {
+  background: var(--staging-bg);
+  color: var(--staging-ink);
+  border: 3px solid var(--guess);
+  border-radius: var(--radius);
+  padding: 0.8rem 1.2rem;
+  margin: 1rem 0 1.5rem;
+  font-size: 1.1rem;
+}
+.caveat p {
+  margin: 0.5rem 0;
+}
+.caveat .caveat-big {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}

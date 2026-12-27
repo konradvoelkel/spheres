@@ -60,6 +60,7 @@ const GROUPS = [
       ["/conventions/", "Conventions"],
       ["/data/", "Data"],
       ["/progress/", "Progress"],
+      ["/new-results/", "New results"],
       ["/news/", "What's new"],
     ],
   ],

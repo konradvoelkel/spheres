@@ -1,0 +1,175 @@
+{{caveat}}
+
+This page collects what the atlas concludes itself, area by area: what was known before, what we add, how, and how far to trust it. A value stands here when we found no source that states it. A second instance of Claude has read most of the arguments. On the pages of the atlas such values are marked "concluded here", ∴ in the grids.
+
+## In short
+
+- **[Stable stems](#stable-stems).** The groups in the {{stems_n}} stems {{stems}}, for example $\pi_{85}^s\cong{{g85}}$, the 2-primary part in stem {{two_only}}, and short lists for the stems {{lists}}.
+- **[Unstable groups of spheres](#unstable-groups-of-spheres).** {{baer_n}} groups at the prime 2 in the stems {{baer_stems}}, {{near_n}} whole groups near the stable range in the stems {{near_stems}}, and {{three_n}} groups at the prime 3. For example $\pi_{50}(S^3)\cong{{s3_50}}$ and $\pi_{125}(S^{63})\cong{{s63_125}}$.
+- **[Classical and exceptional groups](#classical-and-exceptional-groups).** {{lie_n}} values, most of them odd parts, for example $\pi_{23}(F_4)\cong{{f4_23}}$ and the odd part ${{su5_31}}$ of $\pi_{31}(\operatorname{SU}(5))$.
+- **[With an action of $C_2$](#with-an-action-of-c-2).** {{c2u_n}} unstable groups and {{c2s_n}} stable ones, for example $\pi^{C_2}_{23,16}\cong{{c2_23_16}}$ after completion at 2.
+- **[Motivic homotopy](#motivic-homotopy).** The second and third unstable sheaves of $\operatorname{SL}_n$, and of $\operatorname{Sp}_{2m}$ in high weights, over fields that contain an algebraically closed field of characteristic 0; low sheaves of the exceptional groups, $\pi_3$ and $\pi_4$ of $\mathbb{A}^2\smallsetminus0$, and stable stems over $\mathbb{C}$ and $\mathbb{R}$.
+- **[Tables of Ext and bounds](#tables-of-ext-and-bounds).** Ext over $\mathbb{C}$ up to stem + filtration {{ext_max}}, and bounds for the 2-primary stable stems up to stem {{bound_last}}.
+- **[Corrections](#corrections-to-published-papers).** {{corr_n}} corrections to papers that we found in no publication.
+- **[Open questions](#open-questions).** Three partial answers to a question of Hornbostel on nilpotence, and one step on Voevodsky's conjecture about the slices of the sphere.
+
+**The least certain:** $\pi_{96}^s$; everything that rests on [Baer's preprint](/refs/#ref-Baer2026), which is most of the unstable stems 33 to 50; the few unstable groups near the stable range with $s-n\geq17$, $s$ the stem; and the motivic values away from small primes, which we have not checked to our own standard.
+
+{{lean}} The programs have [a page of their own](/tools/).
+
+## Stable stems
+
+**Before.** Isaksen, Wang and Xu computed the 2-primary stems up to 90 ([Table 1](/refs/#ref-IsaksenWangXu2023)). From stem 84 on they leave some groups open, 84, 85 and 86 among them. [Burklund, Isaksen and Xu](/refs/#ref-BurklundIsaksenXu2024) settled the stems 82 and 83. Lin, Wang and Xu published [a dataset](/refs/#ref-LinWangXu2024Dataset) of differentials and extensions, found and proved by machine, that goes much further. It has no list of groups. The parts at 3 and 5 are in [Ravenel's tables](/refs/#ref-Ravenel2003), at 3 up to stem 108 (his Theorem 7.5.3 stops at 106).
+
+**Here.** These groups are our conclusions:
+
+{{stems_table}}
+
+In stem {{two_only}} the 2-primary part, ${{g101}}$, is ours; the 3-primary part, $(\mathbb{Z}/3)^2$, is [Nakamura's](/classical-stable/t/nakamura_1975_three_primary_stem_101/). In stem 95 the 2-primary part has order $2^{16}$ and is one of four groups, in stem 98 it has order $2^6$ and is one of two. Stem 106 contains a $\mathbb{Z}/4$. In stem 90, where Isaksen, Wang and Xu leave two groups, [our value](/classical-stable/stem/90/) is also our own reading of the dataset; its entry does not carry the mark, so we do not count it. The first stem without a group is {{gap}}; [a page of its own](/first-unknown-stable-stem/) tells that story.
+
+**How.** The stems 84 and 97 are read off the dataset, and 91 and 92 with one lemma of Isaksen, Wang and Xu. At 2, stem 109 needs in addition a comparison over $\mathbb{C}$, and stem 110 a product in the homotopy of $\mathrm{tmf}$ ([Bruner and Rognes](/refs/#ref-BrunerRognes2021)). The others needed an argument for a hidden extension or an open differential, by comparison with motivic homotopy over $\mathbb{C}$ or with small complexes such as the cofibre of 2. The 3-primary parts of 109 and 110 come from the Adams–Novikov spectral sequence, with our table of its $E_2$ page and published differentials.
+
+**How sure.** Everything rests on the dataset, which we read and did not compute again. The arguments for 85, 86, 93, 94, 96, 101, 102, 105 and 108 were checked by a second instance of Claude, which repaired steps in several. The groups in 109 and 110 were derived again by two others. The readings of 84, 91, 92 and 97 had no second reader; the same way of reading contradicts no known group up to stem 90. **The weakest is stem 96:** its $\mathbb{Z}/8$ rests on one computed value, which two programs give; without it three groups are possible.
+
+{{list_stems}}
+
+## Unstable groups of spheres
+
+### Stems 33 to 50
+
+**Before.** Toda, Mimura, Mori, Oda and others computed the 2-primary groups up to stem 32, and some in stem 33. Table 4.2 of [Mahowald's memoir](/refs/#ref-Mahowald1967Metastable) of 1967 prints 2-primary groups up to stem 40, for $n\geq12$. It uses the stable stems of its time, which are [wrong](/corrections/mahowald_tangora_1967_table_1_1_2/) in the stems 33, 34, 37, 38 and 40. [Baer's preprint](/refs/#ref-Baer2026) of 2026 computes the unstable Adams spectral sequence of all spheres by machine. It gives the orders of the 2-primary groups up to stem 50, exactly or between two bounds, but not the groups.
+
+**Here.** The 2-primary group in {{baer_n}} places, and in {{orders_n}} more places, where the preprint has a range, the exact order or (twice) a narrower range. In {{baer_printed}} further places our group is the one that Mahowald's table prints, and in {{orders_printed}} our order is; the lists contain these, but we do not count them. In the stems 33 to 40 many of our other groups with $n\geq12$ differ from that table, most of them in the stems 37, 38 and 40. With some published 2-primary parts and Toda's groups at odd primes all this gives {{whole_n}} whole groups, among them $\pi_{50}(S^4)\cong{{s4_50}}$ and $\pi_{50}(S^3)\cong{{s3_50}}$.
+
+**How.** The last page of the spectral sequence allows several groups. The suspension, the Hopf invariant, the Whitehead product and compositions are homomorphisms between them; all spheres together usually leave one group.
+
+**How sure.** All these 2-primary groups and orders rest on Baer's data. The preprint is not refereed, and we did not check its proofs, though a second instance of Claude replayed those of the differentials in these stems and found no error that touches an order. About half of the exact orders also use the statement, in a manuscript that comes with Baer's data, that there is no differential after $d_8$. It rests partly on work that its author has not verified in every detail. The step from the page to the groups was done by several programs written apart. Given only the stable groups, one of them finds 408 known groups in the stems 1 to 32, none wrong. The programs share the data, so they would share an error in it. A second reading of the orders found two of them wrong, $\pi_{65}(S^{22})$ and $\pi_{66}(S^{22})$; they are corrected. Baer announces joint work with Balderrama, Belmont and Isaksen on the metastable groups that stabilize to the stems 0 to 66. It may confirm or correct some of these groups.
+
+{{list_baer}}
+
+{{list_whole}}
+
+{{list_orders}}
+
+### Near the stable range, stems 35 to 89
+
+**Before.** [Thomeier](/refs/#ref-Thomeier1966) described the last few groups before the stable range, sometimes only by their order or under a condition. [Mahowald's table](/refs/#ref-Mahowald1967Metastable) of 1967 has the homotopy of stunted projective spaces, from which the part that dies stably comes, and his Table 4.2 has the resulting 2-primary groups up to stem 40.
+
+**Here.** {{near_n}} whole groups $\pi_{n+s}(S^n)$ with $s-n\leq18$, not counting {{near_printed}} whose 2-primary part Mahowald prints, for example $\pi_{125}(S^{63})\cong{{s63_125}}$ and $\pi_{170}(S^{81})\cong{{s81_170}}$. At 2 such a group is as a rule the sum of the stable stem and a part that dies stably, a quotient of a homotopy group of a stunted projective space. The exceptions are in the stems 62 to 66, around $\theta_5$, and in four places in the stems 68 and 69.
+
+**How.** We computed the homotopy of the stunted projective spaces again; in the cases that occur here it differs from Mahowald's table in four classes. Then we showed for each stable class whether it comes from $S^n$, and that the sum splits. Beyond stem 40 we found this second step in no source.
+
+**How sure.** Two readings by separate instances of Claude, with separate programs. In the stems 84 to 86 the stable group is our conclusion too. Of the {{theta_n}} groups in the table around $\theta_5$ all but 12 use Baer's data. From stem 67 on nothing else confirms that the classes lift, and one step uses a fact about the Goodwillie tower for which we opened no source. **The weakest** are those with $s-n\geq17$: no known group tests the method there.
+
+{{list_near}}
+
+### At the prime 3, stems 56 to 79
+
+**Before.** [Toda's report](/refs/#ref-Toda2003) of 2003 has the 3-primary groups of odd spheres in this range up to a cyclic subgroup, and calls two stems not settled.
+
+**Here.** {{three_n}} groups that needed an argument. In 22 places in the stems 58, 59, 70 and 71 it shows that the cyclic subgroup is a direct summand, which Toda states only for other stems. In the other places it settles a case that Toda leaves open, or decides where the report contradicts itself or is wrong. For $S^5$ to $S^8$ in the stems 76 and 77 the result is what Toda prints as an example, for one of two possible cases. On $S^9$ we have ${{s9_65}}$ for $\pi_{65}(S^9)$ in place of the printed $(\mathbb{Z}/3)^2$. The lists have {{three_toda}} more groups that follow from what Toda states; we do not count them.
+
+**How sure.** Toda's report is not refereed. A second instance of Claude read the splittings in the stems 58 and 70 and the arguments for $S^5$ to $S^8$ and $S^{17}$ in the stems 76 and 77. $\pi_{65}(S^9)$ had no second reader.
+
+{{list_three}}
+
+## Classical and exceptional groups
+
+**Before.** Mimura and Toda, Kervaire, Kachi, Lundell, Oda and others have the groups in low degrees, often one prime at a time. [Oka](/refs/#ref-Oka1969) has odd parts, some up to an extension; [Imanishi](/refs/#ref-Imanishi1967) has them in a limited range of degrees. [Mahowald's table](/refs/#ref-Mahowald1967Metastable) of 1967 has 2-primary parts of $\pi_i(\operatorname{SO}(n))$ just beyond the stable range.
+
+**Here.** {{lie_n}} values that needed an argument of ours:
+
+- $\pi_{23}(F_4)\cong{{f4_23}}$, where Mimura leaves two groups;
+- odd parts of $\operatorname{SU}(n)$, $\operatorname{Sp}(n)$ and $\operatorname{SO}(n)$ in degrees 27 to 36, mostly at the prime 3: for example ${{su5_31}}$ in $\pi_{31}(\operatorname{SU}(5))$, where Oka leaves $\mathbb{Z}/27$ or $\mathbb{Z}/9\oplus\mathbb{Z}/3$.
+
+The lists below have {{combined_n}} more groups, odd parts of $\operatorname{SO}(n)$ that only combine theorems of Harris, Imanishi and others.
+
+We also computed {{so_meta_n}} groups $\pi_i(\operatorname{SO}(n))$ with $17\leq n\leq22$ and $30\leq i\leq36$ from stunted projective spaces. We do not count them, because Mahowald's table has their 2-primary parts. Two differ from it, with the same order: for $\pi_{30}(\operatorname{SO}(20))$ it gives $\mathbb{Z}/64\oplus\mathbb{Z}/8$ at 2 and we have $\mathbb{Z}/128\oplus\mathbb{Z}/4$; the other is $\pi_{35}(\operatorname{SO}(21))$.
+
+**How sure.** The arguments are short: exact sequences of fibre bundles, K-theory, Harris's splittings. A second instance of Claude checked most of the odd parts and derived some on its own. The argument for $F_4$ was written without a second reading; while this page was made, another instance went through it and found no error.
+
+{{list_lie}}
+
+## With an action of $C_2$
+
+**Before.** Bredon, Landweber, Araki and Iriye computed stable groups in low stems. [Guillou and Isaksen](/refs/#ref-GuillouIsaksen2024) have the Adams spectral sequence with its differentials and many hidden extensions, up to stem 25 and coweight 7; they do not list the groups. Of unstable groups with a sign representation we found few in print.
+
+**Here, unstable.** {{c2u_n}} groups $\pi^{C_2}_{a,b}(S^{p,q})$ with small $p$ and $q$, and the group structure and the degrees of the self-maps of $S^{1+q\sigma}$, whose homotopy classes Hauschild counted in 1977. With few sign coordinates in the source the group splits into classical ones; with more, it comes from finite spectra made of stunted projective spaces, or for the targets $S^{2,q}$, $S^{3,q}$, $S^{4,2}$ and $S^{4,4}$ from the group structure of $S^3$.
+
+**Here, stable.** {{c2s_n}} groups completed at 2, in the stems 14 to 24, among them $\pi^{C_2}_{23,16}\cong{{c2_23_16}}$.
+
+**How sure.** Two of the unstable formulas give 113 and 67 cells that the atlas had from other sources, and all agree. For the targets up to $S^{4,4}$ there are only 6 such cells, and the groups just beyond the metastable range have no outside check. Most of the stable groups take the published lists of hidden extensions as complete. 24 of them are groups over $\mathbb{R}$ from the next section, carried over. **Partly in print:** in 17 of the {{c2s_n}} stems, $(23,16)$ among them, our groups agree with [Mahowald's table](/refs/#ref-Mahowald1967Metastable) of 1967 for stunted projective spectra. It has them, or a summand whose complement is a classical stem, or a group of which ours is the quotient, though not as $C_2$-equivariant stems. In three, $(15,8)$, $(21,10)$ and $(23,12)$, we contradict that table.
+
+{{list_c2_unstable}}
+
+{{list_c2_stable}}
+
+## Motivic homotopy
+
+**Before.** The first unstable sheaves of $\operatorname{SL}_n$ ([2014a](/refs/#ref-AsokFasel2014Spheres)) and $\operatorname{Sp}_{2m}$ ([2014b](/refs/#ref-AsokFasel2014Duke)) are due to Asok and Fasel, an exact sequence for $\operatorname{Spin}_n$ with $n$ odd to [Wendt](/refs/#ref-Wendt2018WittCancellation) (for half of these $n$ [in a corrected form](/corrections/wendt_2018_proposition_a_3_even/)), $\pi_2(G_2)$ to [Asok, Hoyois and Wendt](/refs/#ref-AsokHoyoisWendt2019Octonions). Of the spheres, $\pi_2(\mathbb{A}^2\smallsetminus0)$ and $\pi_3(\mathbb{A}^3\smallsetminus0)$ are due to Asok and Fasel, and the first stem of $\mathbb{A}^d\smallsetminus0$ for $d\geq4$ to [Asok, Bachmann and Hopkins](/refs/#ref-AsokBachmannHopkins2023). The first two stable stems are due to Röndigs, Spitzweck and Østvær. The groups of the stable stems over $\mathbb{C}$ and $\mathbb{R}$ follow from tables of [Isaksen](/refs/#ref-Isaksen2019StableStems), [Isaksen, Wang and Xu](/refs/#ref-IsaksenWangXu2023) and [Belmont and Isaksen](/refs/#ref-BelmontIsaksen2022), who do not list them.
+
+**Here, unstable.** {{motivic_items}} entries and families, by weight, nearly all over fields of characteristic 0, and most only if the field contains an algebraically closed one, so not over $\mathbb{Q}$ or $\mathbb{R}$:
+
+- the second and third unstable sheaves of $\operatorname{SL}_n$, except for some residue classes of $n$ mod 8 in low weights;
+- those of $\operatorname{Sp}_4$ and $\operatorname{Sp}_6$, and for larger $m$ those of $\operatorname{Sp}_{2m}$ in high weights only (from $2m-2$ and $2m-1$ on); for some residue classes of $m$ the value stands only in the text of the entry, not in its table;
+- the first unstable sheaf of $\operatorname{Spin}_n$ for even $n$ as well, up to extensions;
+- for $E_6$, $E_7$ and $E_8$ over infinite perfect fields: $\pi_i(E_8)$ is the motivic cohomology sheaf $\mathbf{H}^{3-i,2}$ for $i\leq6$, and likewise for $E_7$ up to $i=4$ and $E_6$ up to $i=3$; further sheaves of $G_2$ to $E_8$ up to $\pi_7$;
+- $\pi_3$ and $\pi_4$ of $S^{3,2}=\mathbb{A}^2\smallsetminus0$ in every weight, for example $\pi_{9,6}(S^{3,2})\cong\mathbb{Z}/3$, and low sheaves of $S^{5,2}$, $S^{5,3}$ and $S^{6,3}$.
+
+**Here, stable.** {{cmot_n}} groups over $\mathbb{C}$ in the stems 10 to 30, in weights where they need not be the classical ones, and {{rmot_n}} over $\mathbb{R}$ in the stems 14 to 26, completed at 2.
+
+**How.** Unstably, fibre sequences such as $\operatorname{SL}_n\to\operatorname{SL}\to\operatorname{SL}/\operatorname{SL}_n$, whose quotient has few cells in the range, with the known low stable stems and K-theory; for $E_6$ to $E_8$ the affine Grassmannian. Stably, our tables of Ext with the published differentials and extensions.
+
+**How sure.** The unstable proofs are the longest on this page. Nearly all were written in one session of Claude and gone through in another; no mathematician has read them. The general sequence for $\operatorname{Spin}_n$ with $n$ even had no second reading. The second readings found four wrong values, two in the third sheaf of $\operatorname{SL}_n$ and two in low sheaves of $F_4$ and $E_6$; they are corrected. Most values use [Asok, Bachmann and Hopkins](/refs/#ref-AsokBachmannHopkins2023) on $\mathbb{P}^1$-stabilization, whose proofs we did not check, and {{du_n}} use [a recent preprint of Du](/refs/#ref-Du2026SheavesSimplicialDimensionOne), also unchecked. The stable groups take the published lists of hidden extensions as complete; a second instance of Claude checked those over $\mathbb{R}$, and those over $\mathbb{C}$ from stem 23 on. **The weakest** are the {{away_n}} tables of values away from small primes. They rest on [a preprint](/refs/#ref-BachmannHopkins2026Characteristic) of Bachmann and Hopkins and on relations for which we opened no source, and stay marked "unverified".
+
+{{list_motivic_groups}}
+
+{{list_motivic_spheres}}
+
+{{list_motivic_stems}}
+
+{{list_motivic_away}}
+
+## Tables of Ext and bounds
+
+**Before.** At the prime 2, Ext over $\mathbb{C}$ with its weights was published by Isaksen, Wang and Xu; we could compare up to stem + filtration 132. Classical Ext is published nearly as far as ours, to stem 256 by Beauvais-Feisthauer, Chatham and Chua (with products to stem 200) and to stem + filtration 261 by Lin, Wang and Xu. Modulo $\tau$, Isaksen, Wang and Xu published the spectral sequence of the sphere with its differentials. At the prime 3, Belmont and Wang computed the Adams–Novikov $E_2$ page to stem 158.
+
+**Here.**
+
+- [Ext over $\mathbb{C}$](/ext/large/) up to stem + filtration {{ext_max}}, complete to stem {{ext_c}}, with weights, $\tau$-torsion and products by the $h_i$.
+- [The $\mathbb{C}$-motivic Adams spectral sequence modulo $\tau$](/ext/mod-tau/) for the cofibres of 2, $\eta$ and $\nu$, with the differentials to stem {{modtau}} (one class there is not settled). We know of no published table to compare these three with.
+- [The Adams–Novikov $E_2$ page at 3](/ext/odd/3/), complete to stem {{odd3}}. We have entered no new stems from it alone.
+- [Upper bounds](/ext/large/#bounds) for the order of the 2-primary stable stems {{bound_first}} to {{bound_last}}, and [narrower ranges](/ext/large/#ranges) for the stems {{range_first}} to {{range_last}} from the dataset of Lin, Wang and Xu.
+
+**How sure.** The tables agree with the published ones wherever both exist; for the large table a second program of ours agrees in the number of classes up to stem 180. No person has reviewed the programs. **The weakest:** that the method for differentials modulo $\tau$ works for the three cofibres is an argument of ours, which no expert has read. The ranges add arguments of ours to published data; the bounds also use differentials that only our own program has.
+
+## Corrections to published papers
+
+Of the {{corr_all}} settled entries on [the page of corrections](/corrections/), {{corr_n}} are corrections that we found in no publication: {{corr_err}} errors, {{corr_mis}} misprints and a few gaps and unclear passages. The conclusion is ours, but many rest on published groups or on another line of the same paper. We name these because others may build on the statement:
+
+{{corr_list}}
+
+The other entries were settled by a source, by the authors or in another way. What the atlas had wrong stands [on the same page](/corrections/#dissent-own).
+
+## Open questions
+
+- **[Which torsion elements of the motivic stable stems are nilpotent?](/open/#problem-motivic_nishida_nilpotence)** (Hornbostel, 2015). We argue: on the line $s=2w>0$ all torsion prime to the characteristic is, over every field; over $\mathbb{C}$ all torsion with $2w\leq s$ is; and at every odd prime there is a torsion element over $\mathbb{C}$, and one over $\mathbb{R}$, that is not. The first uses Balderrama's stable motivic Kahn–Priddy theorem. It was known that the answer is no at the prime 2 over $\mathbb{C}$; over $\mathbb{R}$ Hornbostel reports the same from unpublished computations of Isaksen. Zibrowius settled the line $s=w$ over perfect fields of characteristic not 2. The counterexamples at odd primes may be in A. Krause's thesis (Bonn 2018), which we have not read. A second instance of Claude found no gap and repaired some steps.
+- **[Voevodsky's conjecture on the slices of the motivic sphere](/open/#problem-voevodsky_slices_of_the_sphere).** Levine wrote out a proof from the Hopkins–Morel theorem in 2013. Röndigs, Spitzweck and Østvær proved it over fields once the characteristic is inverted, so integrally in characteristic 0. A recent preprint of Bachmann and Hopkins supplies the main missing input at the characteristic. Putting the two together, which gives the integral statement over every field, is our step; it is short, and the preprint's proofs were not checked.
+- **[Nonzero groups on $S^n$ for $n\equiv3,5$ mod 8](/classical-unstable/f/mahowald_image_of_j_nonvanishing/).** That $\pi_{n+k}(S^n)\neq0$ for $n>3$ and $k\geq n$ is a theorem of Mahowald (1982). It is derived from a theorem whose range [is too large](/corrections/mahowald_1982_theorem_1_5_range/). We have a proof that uses neither theorem, though it uses other parts of the paper. A second instance of Claude read it; nobody has refereed it. So the result is not new, only the proof.
+
+## What we do not count
+
+{{unmarked_n}} more items carry the mark "concluded here" and are not counted above, because we would not call them new results.
+
+- **Parts put together.** Mostly a source gives the 2-primary part, and the odd part comes from another source or from a short argument of ours. For example {{int_n}} groups of spheres in the stems 23 to 31, after Oda, Mimura and Toda, and the integral groups of $\mathrm{tmf}$.
+- **Short steps.** A stated result, one contraction or one covering further; for the first unstable sheaf of $\operatorname{Spin}_n$ with $n$ odd also with our correction of the source.
+
+{{elsewhere_n}} further items carry the mark although a source states their values: odd parts for $\operatorname{SU}(7)$, $\operatorname{SU}(9)$ and $\operatorname{SU}(11)$ are in [Imanishi](/refs/#ref-Imanishi1967), and groups of $\operatorname{SO}(10)$ to $\operatorname{SO}(12)$ in degrees 14 and 15 in [Lundell's tables](/refs/#ref-Lundell1992) (1992, pp. 258 and 260). We found this while making this page; the mark is wrong there.
+
+{{list_rest}}
+
+Values that follow from a source by a mere change of notation do not carry the mark at all.
+
+## Where we looked
+
+Claude sorted {{lit_judged}} papers by title and abstract and read {{lit_read}} of them for statements on these groups, most only in part ({{lit_date}}). The [list of references](/refs/) says of nearly every work what was read, and which works we [could not see](/refs/#not-seen). So a value above may well be in a paper we did not open, or known to an expert who never wrote it down. If you know a source, please [tell us]({{tell}}); we will name it and take the value off this page. The same goes for mistakes.
