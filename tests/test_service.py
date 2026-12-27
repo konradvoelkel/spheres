@@ -146,6 +146,26 @@ def test_ledger_cap_is_hard(ledger: Ledger) -> None:
     assert ledger.reserve(5.0, 1.5, 4, "m") is not None
 
 
+def test_two_programs_share_one_cap(ledger: Ledger) -> None:
+    """The moderation and the leads pipeline book in the same file, each with a `Ledger` of its own, so the
+    lock inside the object does not help: the database has to refuse what would pass the cap."""
+    ready = threading.Barrier(8)
+    got: list[int | None] = []
+
+    def book() -> None:
+        own = Ledger(ledger.path)
+        ready.wait()
+        got.append(own.reserve(5.0, 1.5, 1, "m"))
+
+    threads = [threading.Thread(target=book) for _ in range(8)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert len(got) == 8 and sum(x is not None for x in got) == 3
+    assert ledger.spent_today() == pytest.approx(4.5)
+
+
 def test_the_ledger_is_its_own_database(tmp_path: Path) -> None:
     """Split of 2026-12-21: spheres.db (submissions with e-mail addresses) has no ledger, so the leads
     pipeline, which books in the ledger, needs no access to it (research/leads-pipeline.md §8)."""
