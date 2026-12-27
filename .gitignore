@@ -4,6 +4,7 @@ __pycache__/
 node_modules/
 build/
 dist/
+dist.part/
 site/deploy.local.env
 site/site.local.env
 lean/.lake/

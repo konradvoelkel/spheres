@@ -18,6 +18,7 @@ cites, in full.
 from __future__ import annotations
 
 import json
+from collections.abc import Iterator
 from typing import Any
 
 import export_cells as C
@@ -154,13 +155,12 @@ def documents(
     header: dict[str, Any],
     pages: dict[str, dict[str, list[dict[str, Any]]]],
     goals: list[dict[str, Any]],
-) -> dict[str, str]:
-    """Path under /data/ -> file text, for every page with raw data of its own. `pages` is atlas id ->
+) -> Iterator[tuple[str, str]]:
+    """(path under /data/, file text) for every page with raw data of its own. `pages` is atlas id ->
     export_cells.cells_by_page, `goals` progress.report."""
     origin = C.origin_of(bundle)
     refs = {r["id"]: r for r in plain.get("references", [])}
     by_id = {a["id"]: a for a in bundle["atlases"]}
-    out: dict[str, str] = {}
 
     def head(path: str, kind: str, title: str) -> dict[str, Any]:
         return {
@@ -175,11 +175,11 @@ def documents(
             "kind": kind,
         }
 
-    def write(
+    def file(
         path: str,
         doc: dict[str, Any],
         cells: list[dict[str, Any]] | None = None,
-    ) -> None:
+    ) -> tuple[str, str]:
         """Content first, then `references` in full, then the cells (one per line) where the page has some."""
         ids = cited(doc, set())
         for c in cells or []:
@@ -187,9 +187,8 @@ def documents(
         doc["references"] = [refs[i] for i in sorted(ids) if i in refs]
         rel = path.strip("/") + ".json"
         if cells is None:
-            out[rel] = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
-        else:
-            out[rel] = C.render(doc, cells)
+            return rel, json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
+        return rel, C.render(doc, cells)
 
     # the spheres of a paged atlas
     for aid, per in pages.items():
@@ -208,7 +207,7 @@ def documents(
                 cells,
                 f"cells of ${sphere[key]}$, {a['label']}",
             )
-            out[path.strip("/") + ".json"] = C.render(doc, cells)
+            yield path.strip("/") + ".json", C.render(doc, cells)
 
     # items with a page of their own
     every = [c for per in pages.values() for cs in per.values() for c in cs]
@@ -219,7 +218,7 @@ def documents(
             path = f"/{paths[it['atlas']]}/{letter}/{it['id']}/"
             doc = head(path, ITEM_KIND[coll], it["id"])
             doc["item"] = it
-            write(path, doc, on.get(it["id"], []))
+            yield file(path, doc, on.get(it["id"], []))
 
     # techniques
     users = _technique_users(plain)
@@ -228,7 +227,7 @@ def documents(
         doc = head(path, "technique", t["id"])
         doc["item"] = t
         doc["used_by"] = users.get(t["id"], [])
-        write(path, doc)
+        yield file(path, doc)
 
     # the list pages, and how far each atlas is
     lists = _list_pages(bundle, plain)
@@ -239,5 +238,4 @@ def documents(
     for path, (kind, content) in lists.items():
         doc = head(path, kind, kind)
         doc.update(content)
-        write(path, doc)
-    return out
+        yield file(path, doc)
