@@ -86,6 +86,34 @@ $\kappa$, the element of [stem 14](/classical-stable/stem/14/) detected by $d_0$
 
 Isaksen, Wang and Xu reached stem 90 in this way, with some uncertainties from stem 84 on [@IsaksenWangXu2023, Chapter 1, pp. 2–5]. The method is not automatic: a multiple $\tau x$ goes to zero in $C\tau$, so $C\tau$ says nothing directly about its differentials.
 
+Voevodsky had seen part of this connection before $C\tau$ was studied. His [list of problems](/notes/slices-and-lines/#seventeen-conjectures) builds, at an odd prime, a spectral sequence from an algebra without $\tau$, and notes after Charles Rezk that it looks exactly like the algebraic Novikov one [@Voevodsky2002, §6, p. 22].
+
+## Squares that carry τ and ρ
+
+On motivic cohomology modulo 2 there are Steenrod squares, as in topology. $\operatorname{Sq}^i$ raises the degree by $i$ and the weight by $\lfloor i/2\rfloor$. Because of the rounding the classical relations do not have equal weights on both sides, and something must make up for it. For two even squares it is $\tau$, of degree 0 and weight 1:
+
+$$
+\operatorname{Sq}^2\operatorname{Sq}^2=\tau\operatorname{Sq}^3\operatorname{Sq}^1.
+$$
+
+On the left the weight is 2, on the right $1+1+0$. With $\tau=1$ this is the relation of topology.
+
+Over a field in which $-1$ is not a square there is a second class, $\rho\in H^1(k;\mathbb{Z}/2(1))$, the class of $-1$, and $\operatorname{Sq}^1\tau=\rho$. It adds terms that topology does not have at all:
+
+$$
+\operatorname{Sq}^2\operatorname{Sq}^3=\operatorname{Sq}^5+\operatorname{Sq}^4\operatorname{Sq}^1+\rho\operatorname{Sq}^3\operatorname{Sq}^1.
+$$
+
+Voevodsky found the general rule [@Voevodsky2003ReducedPower, Theorem 10.2, p. 36], but the terms with $\rho$ were [misprinted](/corrections/voevodsky_2003_adem_relations/); the correct ones are in [@Riou2012Steenrod, Théorème 4.5.1, p. 40]. We checked them by letting both sides act on products of the cohomology of $B\mu_2$, where a class $u$ of degree 1 has the square $u^2=\tau v+\rho u$ and not $v$ alone.
+
+These terms have consequences. In topology the operations $Q_0=\operatorname{Sq}^1$, $Q_1$, $Q_2$, … are made one from the other by commutators. Over a field without $\sqrt{-1}$ this fails at the second step:
+
+$$
+\operatorname{Sq}^4Q_1+Q_1\operatorname{Sq}^4=Q_2+\rho\,Q_0Q_1\operatorname{Sq}^2
+$$
+
+[@Voevodsky2003ReducedPower, Example 13.7, p. 53]. The first proof of the Milnor conjecture had used the commutators; its author found the error and gave another definition (p. 2 there).
+
 ## What depends on ℂ
 
 At an odd prime $p$ the same theorems hold with $p$-power roots of unity [@GheorgheWangXu2021, §1.1 and §1.3]. So they do over every algebraically closed field of characteristic 0 (Remark 1.4 there). Over $\mathbb{R}$ the roots of unity are missing, no such map $\tau$ exists at the prime 2 [@BurklundHahnSenger2026, §1, p. 3], and

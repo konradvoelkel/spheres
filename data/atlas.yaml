@@ -6203,6 +6203,76 @@ references:
     read: >-
       Read in the JSTOR scan: the introduction (pp. 793–794) and Theorem 5.3 with its remark (p. 833); the
       proofs were not read.
+  - id: KapranovVoevodsky1991
+    type: article
+    authors: [Mikhail Kapranov, Vladimir Voevodsky]
+    title: $\infty$-groupoids and homotopy types
+    year: 1991
+    venue: Cahiers de Topologie et Géométrie Différentielle Catégoriques
+    volume: '32'
+    pages: 29–46
+    url: https://www.numdam.org/item/CTGDC_1991__32_1_29_0/
+    contains: >-
+      States that $\infty$-groupoids with strict composition and weak inverses model all homotopy types (Theorem 3.7, Corollary 3.8, p. 45). Refuted by Simpson.
+    read: >-
+      Read: p. 45; the rest in outline.
+  - id: Simpson1998Strict
+    type: preprint
+    authors: [Carlos Simpson]
+    title: Homotopy types of strict 3-groupoids
+    year: 1998
+    arxiv: math/9810059
+    contains: >-
+      No strict 3-groupoid has the 3-type of $S^2$ (Proposition 5.1, p. 16).
+    read: >-
+      Read as arXiv v1: pp. 16–18.
+  - id: Voevodsky1996Milnor
+    type: preprint
+    authors: [Vladimir Voevodsky]
+    title: The Milnor conjecture
+    year: 1996
+    venue: K-theory Preprint Archives 170 (December 1996)
+    contains: >-
+      The first proof of Milnor's conjecture on $K^{\mathrm M}_n/2$. Motivic spheres $S^{p,q}$ and the sign of exchanging two of them (p. 29).
+    read: >-
+      Read: p. 29; the rest in outline.
+  - id: Voevodsky2003ReducedPower
+    type: article
+    authors: [Vladimir Voevodsky]
+    title: Reduced power operations in motivic cohomology
+    year: 2003
+    venue: Publications Mathématiques de l'IHÉS
+    volume: '98'
+    pages: 1–57
+    arxiv: math/0107109
+    url: https://www.numdam.org/item/PMIHES_2003__98__1_0/
+    contains: >-
+      The motivic Steenrod operations, with Cartan formula (Proposition 9.7), Adem relations (Theorems 10.2 and 10.3) and the dual algebra (Theorem 12.6). The terms with $\rho$ are misprinted; Riou has the correct ones.
+    read: >-
+      Read: pp. 2, 34, 36, 46 and 53.
+  - id: Riou2012Steenrod
+    type: preprint
+    authors: [Joël Riou]
+    title: Opérations de Steenrod motiviques
+    year: 2012
+    arxiv: '1207.3121'
+    contains: >-
+      Fills gaps in Voevodsky's construction of the motivic Steenrod operations; the Adem relations with their correct terms (Theorems 4.5.1 and 4.5.2).
+    read: >-
+      Read as arXiv v1: pp. 2 and 40.
+  - id: MorelVoevodsky1999
+    type: article
+    authors: [Fabien Morel, Vladimir Voevodsky]
+    title: $\mathbb{A}^1$-homotopy theory of schemes
+    year: 1999
+    venue: Publications Mathématiques de l'IHÉS
+    volume: '90'
+    pages: 45–143
+    url: https://www.numdam.org/item/PMIHES_1999__90__45_0/
+    contains: >-
+      Constructs the unstable motivic homotopy category; the spheres $S^{p,q}$ (p. 111), $\mathbb{A}^n\smallsetminus0$ as a sphere (Example 2.20, p. 113).
+    read: >-
+      Read: pp. 45–49, 94, 113 and the references.
   - id: Voevodsky2002
     type: incollection
     authors: [Vladimir Voevodsky]
@@ -55361,7 +55431,7 @@ problems:
       date: '2026-12-05'
       note: >-
         Read on the page images: Voevodsky's scan pp. 4, 12; Levine arXiv math/0510334v1 pp. 5, 59; Bachmann–Elmanto–Morrow
-        arXiv 2508.09915v1 pp. 5–6. Voevodsky's 2004 paper was not read; that step is Levine's report. That Levine's
+        arXiv 2508.09915v1 pp. 5–6; on 2026-12-27 Theorem 6.6 of Voevodsky's 2004 paper (v1, p. 15). That Levine's
         $\sigma_0$ is the zeroth slice rests on his identification of the two towers over a perfect field (p. 5,
         Theorem 9.0.3, not read in full).
     added: '2026-12-05'
@@ -61520,6 +61590,98 @@ errata:
       basis: other
     atlas_choice: 'The atlas uses the theorem for $n\geq13$.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
+    added: '2026-12-27'
+  - id: kapranov_voevodsky_1991_strict_groupoids
+    kind: error
+    title: 'Kapranov–Voevodsky 1991: strict groupoids do not see $S^2$'
+    statement: >-
+      The paper states that $n$-groupoids whose compositions are strictly associative and satisfy the exchange law strictly, while inverses exist only up to higher arrows, model all homotopy $n$-types. This is false for $n=3$: the 3-type of $S^2$ does not occur.
+    correction:
+      ref: KapranovVoevodsky1991
+      place: 'Theorem 3.7 and Corollary 3.8 (p. 45)'
+      printed: 'an equivalence with the homotopy category of CW complexes, and with $n$-types for each $n$'
+      correct: 'false for $n=3$ and for $n=\infty$'
+    sources:
+      - {ref: KapranovVoevodsky1991, locator: 'Theorem 3.7 and Corollary 3.8 (p. 45)', says: 'both equivalences'}
+      - {ref: Simpson1998Strict, locator: 'Proposition 5.1 and Corollary 5.2 (v1, p. 16)', says: 'no strict 3-groupoid realizes the 3-type of $S^2$, for any realization with the expected homotopy groups; so Corollary 3.8 fails if Propositions 2.7 and 3.5 of the paper hold'}
+    resolution:
+      state: resolved
+      text: >-
+        In a strict 3-groupoid with $\pi_1=0$ and $\pi_2=\mathbb{Z}$ the group $\pi_3$ splits off. For $S^2$ this would give a class in $H^3(S^2;\mathbb{Z})=0$ that is not zero on $\pi_3(S^2)=\mathbb{Z}$. Simpson does not say which step of the paper fails.
+      by:
+        - {ref: Simpson1998Strict, locator: 'Propositions 5.1 and 5.3 (v1, pp. 16–18)'}
+      basis: other
+    atlas_choice: 'No value of the atlas uses the statement.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both places read on page images; the proof of Proposition 5.3 was not read'}
+    added: '2026-12-27'
+  - id: morel_voevodsky_1999_example_2_20
+    kind: misprint
+    title: 'Morel–Voevodsky 1999: the category in which $\mathbb{A}^n\smallsetminus0$ is a sphere'
+    statement: >-
+      Example 2.20 gives the isomorphism $\mathbb{A}^n\smallsetminus0\cong S^{2n-1,n}$ in the simplicial homotopy category $\mathcal{H}^s_\bullet(S)$. For $n\geq2$ it holds only after $\mathbb{A}^1$ is made contractible, that is in $\mathcal{H}_\bullet(S)$.
+    correction:
+      ref: MorelVoevodsky1999
+      place: '§3, Example 2.20 (p. 113)'
+      printed: 'in $\mathcal{H}^s_\bullet(S)$'
+      correct: 'in $\mathcal{H}_\bullet(S)$'
+    sources:
+      - {ref: MorelVoevodsky1999, locator: '§3, Example 2.20 (p. 113)', says: 'a canonical isomorphism in $\mathcal{H}^s_\bullet(S)$'}
+    resolution:
+      state: resolved
+      text: >-
+        Before $\mathbb{A}^1$ is contracted a scheme is a sheaf of sets, without higher homotopy, and $\mathbb{A}^n\smallsetminus0$ has many components. The right-hand side is a suspension for $n\geq2$, so it is connected. The next paragraph of the page speaks of results about $\mathcal{H}(S)$.
+      by:
+        - {ref: MorelVoevodsky1999, locator: '§3, Example 2.20 and the following paragraph (p. 113)'}
+      basis: atlas
+    atlas_choice: 'The atlas uses the isomorphism in $\mathbb{A}^1$-homotopy theory.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 113 read on the page image; the argument is ours'}
+    added: '2026-12-27'
+  - id: voevodsky_2002_filtration_of_gw
+    kind: error
+    title: 'Voevodsky 2002: the ideal that filters $\operatorname{GW}(k)$'
+    statement: >-
+      The text expects the slice filtration on $\pi_{0,0}(\mathbb{1})=\operatorname{GW}(k)$ to be given by the powers of the ideal of forms of even dimension. It is the ideal of forms of rank 0.
+    correction:
+      ref: Voevodsky2002
+      place: '§7 (p. 28)'
+      printed: 'the ideal of forms of even dimension'
+      correct: 'the ideal of virtual forms of rank 0'
+    sources:
+      - {ref: Voevodsky2002, locator: '§7 (p. 28)', says: 'powers of the ideal of forms of even dimension; the graded piece for $q=0$ is $\mathbb{Z}$'}
+      - {ref: Levine2013, locator: 'Theorem 2', says: 'powers of the augmentation ideal'}
+    resolution:
+      state: resolved
+      text: >-
+        The forms of even dimension have index 2 in $\operatorname{GW}(k)$, but the first graded piece is $\mathbb{Z}$, as the same page says. Forms of even dimension give the right ideal in the Witt ring $W(k)$. Levine proved the statement with the ideal of rank 0, for perfect fields of characteristic not 2.
+      by:
+        - {ref: Levine2013, locator: 'Theorem 2'}
+      basis: other
+    atlas_choice: 'The atlas uses the ideal of rank 0.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 28 read on the page image; Levine as read for an earlier entry'}
+    added: '2026-12-27'
+  - id: voevodsky_2003_adem_relations
+    kind: misprint
+    title: 'Voevodsky 2003: the terms with $\rho$ in the Adem relations'
+    statement: >-
+      In the Adem relation for $\operatorname{Sq}^a\operatorname{Sq}^b$ with $a+b$ odd, the term with $\rho$ is printed with wrong degrees and outside the sum. In the formula for $\operatorname{Sq}^{2i+1}$ of a product one degree is also wrong.
+    correction:
+      ref: Voevodsky2003ReducedPower
+      place: 'Theorem 10.2 (p. 36)'
+      printed: '$\rho\operatorname{Sq}^{a+b+j}\operatorname{Sq}^{j-1}$ for $a$ even, $\rho\operatorname{Sq}^{a+b+j-1}\operatorname{Sq}^j$ for $a$ odd'
+      correct: '$\sum_{j\text{ odd}}\binom{b-1-j}{a-2j}\rho\operatorname{Sq}^{a+b-j-1}\operatorname{Sq}^j$ for $a$ even; for $a$ odd the binomial coefficient is $\binom{b-1-j}{a-1-2j}$'
+    sources:
+      - {ref: Voevodsky2003ReducedPower, locator: 'Theorem 10.2 (p. 36)', says: 'the terms as printed'}
+      - {ref: Voevodsky2003ReducedPower, locator: 'Proposition 9.7 (p. 34)', says: 'in $\operatorname{Sq}^{2i+1}(u\wedge v)$ the term $\operatorname{Sq}^{2r}(u)\wedge\operatorname{Sq}^{2i-2r-1}(v)$; the degree requires $\operatorname{Sq}^{2i-2r+1}(v)$'}
+      - {ref: Riou2012Steenrod, locator: 'Théorème 4.5.1 (v1, p. 40)', says: 'the correct relations, with the remark that the printed terms with $\rho$ contain misprints'}
+    resolution:
+      state: resolved
+      text: >-
+        The degrees of the printed terms do not add up to $a+b$ for $j\geq1$. Riou gives the correct relations. We tested them on products of $H^{*,*}(B\mu_2)$ for $a+b<10$.
+      by:
+        - {ref: Riou2012Steenrod, locator: 'Théorème 4.5.1 (v1, p. 40)'}
+      basis: other
+    atlas_choice: 'The atlas uses the relations as Riou states them.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'all three pages read on page images; the relations computed again'}
     added: '2026-12-27'
   - id: suslin_1977_forms_i_r
     kind: misprint

@@ -29,6 +29,8 @@ $$
 Exchanging $S^1$ with $\mathbb{G}_m$ gives no sign, by convention: we use this exchange to identify the two products, and write the simplicial circles first. The price is that over $\mathbb{C}$ complex points respect products only up to the sign $(-1)^{b(c-d)}$
 [@Dugger2014Coherence, Proposition 1.19]. Another choice can change the rule, but not for the squares below (our own check).
 
+The sign was noticed as soon as the spheres had names. A preprint of Voevodsky of December 1996, the earliest text among those we have read that writes $S^{p,q}$, remarks that the exchange of two circles $\mathbb{G}_m$ is not $-1$ but $-\varepsilon$, with an element $\varepsilon$ that is $1$ if $-1$ is a square in $k$ [@Voevodsky1996Milnor, p. 29]. Mind the letter: this $\varepsilon$ is our $\langle-1\rangle$, the negative of the $\varepsilon$ used here and by Morel (our comparison).
+
 ## A check: $\eta^2$
 
 We test the rule by hand. The Hopf map $\eta$ lies in $\pi_{1,1}$: simplicial degree 0, weight 1. The rule says $\eta^2=\varepsilon\eta^2$, that is $(1+\langle-1\rangle)\,\eta^2=0$. The table has

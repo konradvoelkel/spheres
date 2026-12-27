@@ -294,16 +294,6 @@
     "read": "Read: the introduction."
   },
   {
-    "id": "MorelVoevodsky1999",
-    "authors": ["Fabien Morel", "Vladimir Voevodsky"],
-    "title": "$\\mathbb{A}^1$-homotopy theory of schemes",
-    "year": 1999,
-    "venue": "Publications Mathématiques de l'IHÉS",
-    "volume": "90",
-    "pages": "45–143",
-    "read": "Read: pp. 45–49, 94 and the references."
-  },
-  {
     "id": "LurieHTT",
     "authors": ["Jacob Lurie"],
     "title": "Higher Topos Theory",

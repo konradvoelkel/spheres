@@ -104,6 +104,14 @@ $$
 [\iota_4,[\iota_4,\iota_4]]=\alpha_1\alpha_1\in\pi_{10}(S^4),\qquad[\iota_6,[\iota_6,\iota_6]]=3\beta_1\in\pi_{16}(S^6).
 $$
 
+## A shape that strict rules cannot build
+
+The fact that $[\iota_2,\iota_2]=2\eta$ is not zero once decided a question about foundations. Can every space be described by algebra: points, paths between points, paths between paths, and so on, with rules for composing them? For points and paths this is the fundamental groupoid. In 1991 Kapranov and Voevodsky published a theorem that it works in all dimensions, with compositions that are associative and commute with each other exactly, and only the inverses taken up to higher paths [@KapranovVoevodsky1991, Theorem 3.7, p. 45].
+
+It already fails for $S^2$. A map $S^2\to S^2$ can be composed with another in two directions, side by side and one above the other. If the two compositions commute with each other exactly, then they are equal, and $x\cdot y=y\cdot x$ exactly: this is the usual proof that $\pi_2$ is commutative. In a space it only holds up to a homotopy, which carries $x$ around $y$. Going around twice is a loop of such maps, and it is the class $[x,y]$ in $\pi_3(S^2)$. If the rules are exact, there is nothing to go around, and all products $[x,y]$ are zero. For $x=y=\iota_2$ they must not be.
+
+Simpson turned this into a proof in 1998: no such algebraic object has the homotopy groups $\pi_2$ and $\pi_3$ of $S^2$ joined in the right way [@Simpson1998Strict, Proposition 5.1, p. 16]. The argument there is short in the end. With exact rules $\pi_3$ would split off, which would give a map from $S^2$ to a space with only $\pi_3=\mathbb{Z}$, not zero on $\pi_3(S^2)$. Such maps are the elements of $H^3(S^2;\mathbb{Z})$, and this group is zero (pp. 17–18). The picture with going around is well known; Simpson mentions the product only in the introduction. What replaced the exact rules is told [in the history](/notes/history/).
+
 ## What they do to the table
 
 The bundles have long exact sequences, and these split. For $m=2,4,8$ and $i\ge1$

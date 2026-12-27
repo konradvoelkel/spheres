@@ -760,3 +760,14 @@ The checksums are the first 16 digits of SHA-256. The Russian papers were read i
 - **Two curves** (`why-quadratic-forms`). Read on page images: Suslin–Voevodsky 2000 in the preprint (`9f8d18123fe35352`), pp. 25, 26. The two polynomials are computed again.
 - **$\{-1\}^4$** (`eta-is-not-nilpotent`). Read: the lecture of 1986, p. 232, footnote 2. **Ours:** that $\eta^4=0$ is the reason.
 - **Three errata**: `suslin_1977_forms_i_r`, `suslin_1987_transfer_bloch`, `suslin_1999_two_formulas`. The first and third are computed again.
+
+## Log, 2026-12-27 (Claude: after works of Vladimir Voevodsky)
+
+The checksums are the first 16 digits of SHA-256.
+
+- **Strict groupoids** (`hopf-fibrations`, `history`, erratum `kapranov_voevodsky_1991_strict_groupoids`). Read on page images: Kapranov–Voevodsky (`d5042087c6239375`), p. 45; Simpson (`beccaa785dae828f`), pp. 16–18. The proof of Simpson's Proposition 5.3 was not read. That going around twice gives $[x,y]$ is common knowledge, not from these papers.
+- **Steenrod squares over a field** (`what-tau-is`, erratum `voevodsky_2003_adem_relations`). Read on page images: *Reduced power operations* (`b23a099d5fe77ef9`), pp. 34, 36, 46, 53, and p. 2 in the text; Riou (`05426ec4b5654718`), p. 40, and p. 2 in the text. **Ours:** the test on products of $H^{*,*}(B\mu_2)$ (`tests/test_voevodsky_works.py`), for $a+b<10$ and five factors.
+- **Seventeen conjectures** (`slices-and-lines`). Read on page images: *Open problems* (`76acf314f67553b4`), pp. 11, 22, 28, 31; the other pages by a helper. Hoyois (`7f35ebaccf2172d9`), p. 34; Levine (`5f268002b5ec36a7`), Theorems 6.4.2 and 7.4.2 in the text, without their proofs. That they are Voevodsky's Conjectures 7 and 16 is our reading.
+- **Two more errata**: `morel_voevodsky_1999_example_2_20` (`170d4a97b4ac3d0b`, p. 113), `voevodsky_2002_filtration_of_gw`.
+- **The sign in 1996** (`the-motivic-sign`). Read on the page image: *The Milnor conjecture* (`3e97acb126cc3b23`), p. 29.
+- **The zero slice**: Theorem 6.6 of the paper of 2004 (`ee84d52217938f15`) read in the text; the note in `voevodsky_zero_slice` says so now.

@@ -70,6 +70,8 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`mahowald-bibliography.md`](mahowald-bibliography.md) | the works of Mark Mahowald, with what was obtained and read |
 | [`snaith-ideas.md`](snaith-ideas.md) | ideas for the atlas from the works of Victor Snaith; 1 to 4 are built, 5 to 8 undecided |
 | [`snaith-bibliography.md`](snaith-bibliography.md) | the works of Victor Snaith, with what was obtained and read |
+| [`voevodsky-ideas.md`](voevodsky-ideas.md) | ideas for the atlas from the works of Vladimir Voevodsky; 1 to 8 are built, 9 to 11 undecided |
+| [`voevodsky-bibliography.md`](voevodsky-bibliography.md) | the works of Vladimir Voevodsky, with what was obtained and read |
 | [`suslin-ideas.md`](suslin-ideas.md) | ideas for the atlas from the works of Andrei Suslin; 1 to 9 are built, 10 and 11 undecided |
 | [`suslin-bibliography.md`](suslin-bibliography.md) | the works of Andrei Suslin, with what was obtained and read |
 | [`james-ideas.md`](james-ideas.md) | ideas for the atlas from the works of Ioan James; all nine are built |
