@@ -71,6 +71,23 @@ u.tx {
   top: 0;
   margin-right: 0;
 }
+/* an accent over the letter before it, as wide as nothing */
+.katex.ktx b {
+  display: inline-block;
+  width: 0;
+  position: relative;
+  font-weight: normal;
+}
+/* the spaces of "mod": 1, 6 and 8 mu */
+.katex.ktx .s0 {
+  margin-right: 0.0556em;
+}
+.katex.ktx .s6 {
+  margin-right: 0.3333em;
+}
+.katex.ktx .s8 {
+  margin-right: 0.4444em;
+}
 .katex.ktx .s1 {
   margin-right: 0.1667em;
 }
